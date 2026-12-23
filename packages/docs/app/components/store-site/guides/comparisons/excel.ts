@@ -125,13 +125,6 @@ export const excel: GuideData = {
       name: "Microsoft Excel",
       love: "**How much it can do**, from bookkeeping to complex financial models. People also like opening the same files on several devices, and how it copes with big ones.",
       miss: "**Not losing work to a crash** comes up often. So do the subscription, weaker Mac and phone versions, clunky menus and slowness.",
-      quotes: [
-        {
-          text: "Thank you Excel, very cool. I love when you crash for absolutely no reason (logs didn't display any errors) and lose me 2 hours of progress.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/lilithrose.bsky.social/post/3mzq7bvbnqk2e",
-        },
-      ],
     },
     {
       name: "GridCraft",
@@ -148,20 +141,12 @@ export const excel: GuideData = {
     {
       name: "LibreOffice Calc",
       love: "That it **handles everyday spreadsheets**. Some also say their Excel files open well enough to switch.",
-      miss: "**Excel features that aren’t there**, and an easier interface. People used to Excel say the change slows them down.",
-      quotes: [
-        {
-          text: "… cancelling my Office 365 subscription after finally migrating my accounting related Excel sheets successfully into LibreOffice (and getting no complaints from my accountant about the output).",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/foosel.chaos.social.ap.brid.gy/post/3m4ebj35tcst2",
-        },
-      ],
+      miss: "**Excel features that aren’t there**, and an easier interface. One person found Calc slow and prone to crashes on large sheets.",
     },
     {
       name: "GenOffice Sheets",
       love: "One blogger uses it often and likes that it has charts and PivotTables.",
       miss: "**Smoother scrolling and quicker filtering.** One person’s workbook lags as they scroll through sheets of about 2,000 rows, and another finds filtering too slow. A third had a chart cut off when they turned a workbook into a PDF with GenOffice’s command-line tool.",
-      quotes: [],
     },
     {
       name: "Univer Sheets",
@@ -229,5 +214,5 @@ export const excel: GuideData = {
   takeaway:
     "**Yes, for the spreadsheets you keep yourself.** Start with LibreOffice Calc. Choose GridCraft if you’d rather have something that looks like Excel and your workbooks stay with you. Keep Excel for macros, Power Query and live editing, and for any workbook you send back and forth.",
   method:
-    "Features come from each project’s documentation and from using the apps. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more.\n\nFor compatibility, we used 20 public Excel workbooks: plain tables, reports and designed templates. We opened each one in GridCraft’s web version, LibreOffice Calc and GenOffice Sheets, compared the first screen with Excel’s, changed one cell, saved, and opened the copy in desktop Excel. GridCraft’s copies came from its web version, LibreOffice Calc’s from a script and GenOffice Sheets’ from its command-line tool. A workbook passes if the first screen shows every value, color, chart and picture Excel shows, Excel opens the copy without offering to repair it, and the copy looks right there too. Different fonts, missing bold and small spacing changes are fine. We set that rule after seeing three workbooks in GridCraft and before looking at the other apps. Two readers judged most pictures, one without knowing which app was which. The stricter answer counted unless a measurement or our own edit explained the difference. A third reader checked the other workbooks and the disputed points. Later we saw that LibreOffice Calc had turned a count of units into dollars. We decided that counts as a fail, and checked the number formats in every copy for the same change. For macros, we changed a cell in public workbooks using the command-line tools for GridCraft and GenOffice Sheets, then checked that the macro code inside was identical. LibreOffice Calc saved one such workbook. It kept the macros but rewrote the part of the file that holds them. We didn’t run the macros afterwards. We tried one workbook with a password in GridCraft and LibreOffice Calc. We made the PivotTable in GridCraft’s Mac app. The other GridCraft checks used its web version, which is the one in our Store.\n\nThe development score is the share of full months with a public release, over the last 12 months or since the first release if that’s more recent. LibreOffice Calc and Univer Sheets are counted through the projects they belong to. The charts show changes to the code and don’t affect the score.\n\nUser feedback comes from people’s own reports on forums, social networks, app stores, review sites and blogs. The grade is the share that are positive, with mixed reports counting as half. We don’t count reviews of Excel’s iPhone and iPad app. People use GitHub to report problems, so what they say there can appear among the quotes but never counts toward a grade.",
+    "Features come from each project’s documentation and from using the apps. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more.\n\nFor compatibility, we used 20 public Excel workbooks: plain tables, reports and designed templates. We opened each one in GridCraft’s web version, LibreOffice Calc and GenOffice Sheets, compared the first screen with Excel’s, changed one cell, saved, and opened the copy in desktop Excel. GridCraft’s copies came from its web version, LibreOffice Calc’s from a script and GenOffice Sheets’ from its command-line tool. We haven’t tested saving from GenOffice Sheets’ own window. A workbook passes if the first screen shows every value, color, chart and picture Excel shows, Excel opens the copy without offering to repair it, and the copy looks right there too. Different fonts, missing bold and small spacing changes are fine. We set that rule after seeing three workbooks in GridCraft and before looking at the other apps. Two readers judged most pictures, one without knowing which app was which. The stricter answer counted unless a measurement or our own edit explained the difference. A third reader checked the other workbooks and the disputed points. Later we saw that LibreOffice Calc had turned a count of units into dollars. We decided that counts as a fail, and checked the number formats in every copy for the same change. For macros, we changed a cell in public workbooks using the command-line tools for GridCraft and GenOffice Sheets, then checked that the macro code inside was identical. LibreOffice Calc saved one such workbook. It kept the macros but rewrote the part of the file that holds them. We didn’t run the macros afterwards. We tried one workbook with a password in GridCraft and LibreOffice Calc. We made the PivotTable in GridCraft’s Mac app. The other GridCraft checks used its web version, which is the one in our Store. The open-source version of Univer Sheets can’t open Excel files, so we put the data in with code for the pictures.\n\nThe development score is the share of full months with a public release, over the last 12 months or since the first release if that’s more recent. LibreOffice Calc and Univer Sheets are counted through the projects they belong to. The charts show changes to the code and don’t affect the score.\n\nWe count Hacker News comments for Excel, GridCraft and LibreOffice Calc. We also count Linux app store reviews for GridCraft and LibreOffice Calc. The grade is the share that are positive, with mixed reports counting as half. We don’t count reviews of Excel’s iPhone and iPad app. People use GitHub to report problems, so what they say there can appear among the quotes but never counts toward a grade.",
 };

@@ -24,6 +24,9 @@ import {
   gradeColumns,
   gradeCoverage,
   notCountedText,
+  notGraded,
+  overallValue,
+  pendingText,
   type RankingRows,
 } from "./store-scoring";
 
@@ -46,11 +49,11 @@ const copy = {
   share:
     "The score is the share that are positive, with mixed reports counting as half.",
   noFeatures: "We haven’t checked enough of {{app}}’s features to grade them.",
-  noFiles: "There’s no grade until the file tests for {{app}} are finished.",
+  noFiles: "{{app}} has no file grade.",
   reference:
-    "We compare the others with {{app}}. Its own grade has to wait until we’ve tested the copies it saves.",
+    "We compare the others with {{app}}. We haven’t tested the copies it saves, so it has no grade of its own.",
   tested: "We tested it with {{format}} files.",
-  noTimes: "There’s no grade until the speed tests for {{app}} are finished.",
+  noTimes: "{{app}} has no speed grade.",
   times: "How long each task took",
   faster: "Lower is faster.",
   fewReports: "We’re still collecting reports. We grade once we have 40.",
@@ -60,7 +63,9 @@ const copy = {
   reports: "What people say about {{app}}",
   overall: "How {{app}}’s overall grade adds up",
   weight: "{{n}}% of the grade",
-  noOverall: "{{app}} gets an overall grade once it also has {{list}}.",
+  soFar: "How {{app}}’s score adds up so far",
+  weightSoFar: "{{n}}% of the score",
+  gone: "{{app}} is no longer available, so it has no overall score.",
   method: "How we grade",
 };
 const go: Partial<Record<string, string>> = {
@@ -442,8 +447,10 @@ function FeedbackPanel({
   gap?: FeedbackGap | undefined;
   reports: Reports | undefined;
 }) {
-  if (!reports) return <p className={line}>{copy.fewReports}</p>;
-  const { counts, text, plus, phoneNote } = feedbackSummary(reports);
+  const summary = reports && feedbackSummary(reports);
+  if (!reports || !summary?.counts)
+    return <p className={line}>{copy.fewReports}</p>;
+  const { counts, text, plus, phoneNote } = summary;
   const sources = reports.sources
     .map(({ label, counts }) => ({
       label,
@@ -454,29 +461,23 @@ function FeedbackPanel({
   return (
     <>
       <p className={title}>{about(copy.reports, product)}</p>
-      {counts && (
-        <div aria-hidden className="mt-3 mb-2 flex h-2 gap-0.5">
-          {counts.map(
-            (n, i) =>
-              n > 0 && (
-                <span
-                  key={i}
-                  className={"rounded-sm " + feedbackColors[i]}
-                  style={{ flex: n }}
-                />
-              ),
-          )}
-        </div>
-      )}
-      <div className="grid gap-1.5">
-        {sources.length > 0 && (
-          <p className={line}>
-            {text}
-            {counts &&
-              ": " + list(counts.map((n, i) => n + " " + feedbackLabels[i]))}
-            .
-          </p>
+      <div aria-hidden className="mt-3 mb-2 flex h-2 gap-0.5">
+        {counts.map(
+          (n, i) =>
+            n > 0 && (
+              <span
+                key={i}
+                className={"rounded-sm " + feedbackColors[i]}
+                style={{ flex: n }}
+              />
+            ),
         )}
+      </div>
+      <div className="grid gap-1.5">
+        <p className={line}>
+          {text}
+          {": " + list(counts.map((n, i) => n + " " + feedbackLabels[i]))}.
+        </p>
         {sources[0] && (
           <p className={line}>
             {sources.length === 1
@@ -506,30 +507,27 @@ type Graded = {
 
 function OverallPanel({
   product,
-  graded,
   grades,
 }: {
   product: GradedProduct;
-  graded: boolean;
   grades: Graded[];
 }) {
+  const { pending, overall } = product;
+  const reason = pending && (
+    <p className={line}>{pendingText(pending, product.name)}</p>
+  );
+  if (overall === null)
+    return reason ?? <p className={line}>{about(copy.gone, product)}</p>;
   const counted = grades.filter(({ label }) => weightOf[label] !== undefined);
-  const missing = counted.filter(({ value }) => value === null);
-  if (!graded)
-    return (
-      <p className={line}>
-        {about(copy.noOverall, product).replace(
-          "{{list}}",
-          list(missing.map(({ label }) => label.toLowerCase())) +
-            (missing.length === 1 ? " graded" : " grades"),
-        )}
-      </p>
-    );
-  const weights = counted.map(({ label }) => weightOf[label] ?? 0);
+  const weights = counted.map(({ label, value }) =>
+    value === null ? 0 : (weightOf[label] ?? 0),
+  );
   const sum = weights.reduce((a, b) => a + b, 0);
   return (
     <>
-      <p className={title}>{about(copy.overall, product)}</p>
+      <p className={title}>
+        {about(pending ? copy.soFar : copy.overall, product)}
+      </p>
       <table className={"my-0 w-full text-sm " + muted}>
         <tbody>
           {counted.map(({ label, value, standard }, i) => (
@@ -538,18 +536,24 @@ function OverallPanel({
                 {label}
               </th>
               <td className="py-1 text-end">
-                {copy.weight.replace(
-                  "{{n}}",
-                  String(Math.round((100 * (weights[i] ?? 0)) / sum)),
-                )}
+                {value !== null &&
+                  (pending ? copy.weightSoFar : copy.weight).replace(
+                    "{{n}}",
+                    String(Math.round((100 * (weights[i] ?? 0)) / sum)),
+                  )}
               </td>
               <td className="py-1 ps-3 text-end">
-                <Grade value={value} standard={Boolean(standard)} />
+                {value === null ? (
+                  notGraded
+                ) : (
+                  <Grade value={value} standard={Boolean(standard)} />
+                )}
               </td>
             </tr>
           ))}
         </tbody>
       </table>
+      {reason}
     </>
   );
 }
@@ -639,15 +643,10 @@ export function gradePanels({
       label: gradeColumns.at(0) ?? "",
       value: product.overall,
       standard: undefined,
+      soFar: overallValue(product).soFar,
       href: "#scoring",
       go: go.Overall ?? "",
-      panel: (
-        <OverallPanel
-          product={product}
-          graded={product.overall !== null}
-          grades={grades}
-        />
-      ),
+      panel: <OverallPanel product={product} grades={grades} />,
     },
     ...grades.map(({ label, value, standard, href }) => {
       // Nothing to jump to until the tests are on the page.
@@ -660,6 +659,7 @@ export function gradePanels({
         label,
         value,
         standard,
+        soFar: undefined,
         href: "#" + target,
         go: (target === "scoring" ? copy.method : go[label]) ?? "",
         panel: (
@@ -691,14 +691,18 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
   const since = item && newSince(item);
   // The table at the top of the page says what isn't graded yet.
   const { shown } = gradeCoverage(props.products);
-  const graded = gradePanels(props).filter(
-    ({ label, value }) => value !== null && shown[gradeColumns.indexOf(label)],
+  // Enough reports for a bar are worth reading before there’s a grade.
+  const bar = props.reports && feedbackSummary(props.reports).counts;
+  const graded = gradePanels(props).filter(({ label, value }) =>
+    value === null
+      ? label === "User feedback" && bar
+      : shown[gradeColumns.indexOf(label)],
   );
   if (!graded.length && !since) return null;
   return (
     <div>
       <div className="flex flex-wrap gap-x-9 gap-y-4">
-        {graded.map(({ label, value, standard, ...rest }) => (
+        {graded.map(({ label, value, standard, soFar, ...rest }) => (
           <GradeLink
             key={label}
             name={props.product.name}
@@ -710,7 +714,15 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
               {label}
             </span>
             <span className="mt-0.5 flex min-h-7 items-center">
-              <Grade value={value} standard={Boolean(standard)} />
+              {value === null ? (
+                <span className="text-sm">{notGraded}</span>
+              ) : (
+                <Grade
+                  value={value}
+                  standard={Boolean(standard)}
+                  soFar={soFar}
+                />
+              )}
             </span>
           </GradeLink>
         ))}

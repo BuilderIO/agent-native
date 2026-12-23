@@ -38,8 +38,8 @@ export const appflowy: AppGuide = {
       "AppFlowy gives you Notion’s mix of pages, tables and boards without an account, and your work stays on your own computer. It suits one person at a desk much better than a team.",
     good: [
       "**You can start without signing up.** AppFlowy opens to a page where you can mix text, pictures, checklists and tables. Used this way it’s free, and it keeps working when you’re offline.",
-      "**One list can be a table, a board and a calendar.** Add a board or a calendar to a table and it shows the same rows, so there’s only one list to keep up to date. Tables can also link to each other and use formulas, though we haven’t tried either.",
-      "**Most of a Notion table comes across.** Export from Notion as Markdown and CSV, and AppFlowy opens those files without an account. In files we made in Notion’s layout, it recognized amounts, checkboxes and web links, and turned repeated words into colored tags. Formulas arrive as plain results.",
+      "**One list can be a table, a board and a calendar.** Add a board or a calendar to a table and it shows the same rows, so there’s only one list to keep up to date. AppFlowy says tables can also link to each other and use formulas.",
+      "**Most of a Notion table comes across.** Export from Notion as Markdown and CSV, and AppFlowy opens those files without an account. In our sample files, it recognized amounts, checkboxes and web links, and turned repeated words into colored tags. Formulas arrive as plain results.",
       "**You can get your work back out.** Save a page as a PDF, a web page or Markdown, and a table as a CSV file. That’s one page at a time. A small add-on in our Store, called a mod, can save the whole workspace. It leaves out attachments and databases, so your tables and boards aren’t in it.",
     ],
     bad: [
@@ -170,16 +170,6 @@ export const appflowy: AppGuide = {
       love: "**Notion keeps everything in one linked place.** People love how far its databases bend, and that a whole team can work in it.",
       miss: "**Typing can lag in Notion.** Some iPhone and iPad users also say the AI features get in the way. AppFlowy has AI too, so switching won’t end that.",
       quotes: [
-        {
-          text: "Notion is so good to me, and it gets better every year. It's also easy & intuitive. And free.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/breadsticc.art/post/3macqh2gscc2s",
-        },
-        {
-          text: "The lag when typing has become incredibly slow. From what I can tell, I'm not alone in finding Notion painfully slow.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/cruftbox.com/post/3mkljptoedc22",
-        },
         {
           text: "It was great before they put all their AI features front and center.",
           source: "App Store (iPhone and iPad), 2026",

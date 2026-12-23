@@ -217,7 +217,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       "code-server": {
         fit: "The familiar VS Code interface with Open VSX extensions.",
         detail:
-          "This edition runs code-server, a browser-based editor built from **VS Code’s open-source core**. It keeps the file explorer, terminal and Git tools together. Agent-Native gives it a separate profile and lets you describe changes to the editor in a prompt.",
+          "This edition uses code-server, built from **VS Code’s open-source core**. It keeps the file explorer, terminal and Git tools together. Agent-Native gives it a separate profile and lets you describe changes to the editor in a prompt.",
       },
       zed: {
         fit: "Real-time collaboration and multi-file editing.",

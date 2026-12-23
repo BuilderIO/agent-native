@@ -1,9 +1,16 @@
+import videos from "../../../../mods/desktop/store/store-mod-videos.json";
+import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import {
   type AppGroupId,
   apps,
   canPromote,
   groupForApp,
 } from "./store-content";
+
+export function modVideo(mod: Mod): StoreClip | undefined {
+  const clips: Record<string, StoreClip> = videos;
+  return clips[mod.id];
+}
 
 export const mods = [
   { id: "simple-sidebar", app: "t3", width: 960, height: 600 },
@@ -780,6 +787,8 @@ export function modImage(mod: Mod) {
     mod.id === "storybook-viewport-bar"
   )
     return "/store-preview/mods/" + mod.id + ".webp?v=7e0c4a20a2";
+  if (mod.id === "mail-compose-dock" || mod.id === "calendar-conflict-preview")
+    return "/store-preview/mods/" + mod.id + "-2.webp";
   return "width" in mod ? "/store-preview/mods/" + mod.id + ".webp" : undefined;
 }
 export const illustratedMods = [

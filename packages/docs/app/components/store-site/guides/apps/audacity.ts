@@ -128,52 +128,13 @@ export const audacity: AppGuide = {
   reports: [
     {
       name: "Adobe Audition",
-      love: "**People rate Audition as a serious editor that cleans up sound well.** A few single out seeing a noise on the screen and removing it.",
-      miss: "**They miss owning it.** The monthly payment is what makes people who like Audition look for something else. A few also describe crashes and bugs.",
-      quotes: [
-        {
-          text: "Had to used the Spectrogram in Audition and then hit the noise with the magic removal tool. Astonishing piece of kit",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/rdjarchive.bsky.social/post/3mjf533gth223",
-        },
-        {
-          text: "Audition in particular is fantastic",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/gil.hova.net/post/3lu2oasyzd62f",
-        },
-        {
-          text: "switched to Logic because I was tired of giving Adobe money for Audition",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/swizzlevixen.bsky.social/post/3n24yfi3m522u",
-        },
-        {
-          text: "My Adobe Audition decided to reset itself to factory deleting every setting, shortcut, and preset",
-          source: "Bluesky, 2024",
-          href: "https://bsky.app/profile/kinglowtier.bsky.social/post/3l6psg2bt2b2u",
-        },
-      ],
+      love: "**People rate Audition as a serious editor that cleans up sound well.**",
+      miss: "**They miss owning it.** The monthly payment is what makes people who like Audition look for something else.",
     },
     {
       name: "Audacity",
       love: "**People love how quickly they can get in, make a cut and get out.** Some keep Audacity for exactly that beside a bigger program.",
       miss: "**They miss being able to count on it.** Lost recordings hurt most, and version 4 has put off some people who were happy with version 3. Others have long found Audacity awkward to use.",
-      quotes: [
-        {
-          text: "I already ditched Audition for Audacity, which is *much* simpler to use honestly, and I find I haven't lost anything",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/chrislaumanson.bsky.social/post/3n54wcqp64k2p",
-        },
-        {
-          text: "Just discovered an incredible new Audacity technique to remove gross mouth noises",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/wadjeteyegames.com/post/3n5bfnqejpc22",
-        },
-        {
-          text: "Edits on E70 a bit delayed by an Audacity crash where a big chunk of my audio for the episode was straight-up lost",
-          source: "Bluesky, 2025, before Audacity 4",
-          href: "https://bsky.app/profile/tieadullknot.bsky.social/post/3lqj3vslc4k2z",
-        },
-      ],
     },
   ],
 };

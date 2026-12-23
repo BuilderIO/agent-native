@@ -368,23 +368,6 @@ export const lucidchart: GuideData = {
       name: "Mermaid Live Editor",
       love: "**A finished diagram in minutes.** People open the page, type or ask AI for the text, and save the picture.",
       miss: "**Moving a box by hand.** When a flowchart comes out awkwardly, there’s nothing to drag.",
-      quotes: [
-        {
-          text: "honestly I can go on mermaid.live and have a fairly complex flow sketched out in minutes",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/jaime-taco.bsky.social/post/3mezd2hfvbc2u",
-        },
-        {
-          text: "I use Mermaid (live editor) to build my sequence diagrams.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/peccigabriel.bsky.social/post/3lyi7zce7vk2w",
-        },
-        {
-          text: "If only I could drag and drop to reposition nodes in the preview window of the live editor.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/2gd4.me/post/3m6glkb7on22v",
-        },
-      ],
     },
     {
       name: "drawDB",
@@ -396,19 +379,14 @@ export const lucidchart: GuideData = {
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43628402",
         },
-        {
-          text: "this Project does it astoundingly well",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/tomellm.bsky.social/post/3lnvj3wjbxk2l",
-        },
       ],
     },
   ],
   questions: [
     [
       "Is Lucidchart free?",
-      "**Yes, for three diagrams you can edit, with up to 75 shapes in each.** Paid plans start at $9 a month, billed yearly, and remove both limits.",
-      "Lucidchart’s prices",
+      "Yes, you can edit three diagrams on the free plan.",
+      "Lucidchart’s free plan",
       "https://lucid.co/pricing/lucidchart",
     ],
     [
@@ -443,13 +421,13 @@ export const lucidchart: GuideData = {
     ],
     [
       "Who should switch, and who should stay with Lucidchart?",
-      "**Switch to Excalidraw if your diagrams start as conversations**, to Mermaid Live Editor if they belong in documents or code, and to drawDB if you mostly design databases. **Stay with Lucidchart if your team shares formal diagrams**, needs its business icons or trades Visio files. At $9 a month, it may cost less than your time redrawing everything.",
+      "**Switch to Excalidraw if your diagrams start as conversations**, to Mermaid Live Editor if they belong in documents or code, and to drawDB if you mostly design databases. **Stay with Lucidchart if your team shares formal diagrams**, needs its business icons or trades Visio files.",
       "Everything in Lucidchart’s plans",
       "https://help.lucid.co/hc/en-us/articles/360056903132-Lucid-Plans",
     ],
   ],
   takeaway:
-    "**Switch to Excalidraw** if your diagrams start as conversations and speed matters more than polish.\n\n**Switch to Mermaid Live Editor** if your diagrams belong in documents or code and change often.\n\n**Switch to drawDB** if you mostly design databases and want the SQL.\n\n**Stay with Lucidchart** if your team shares a library of formal diagrams, needs its cloud and business icons, or trades Visio files. The cheapest plan is $9 a month, paid yearly, which may beat an afternoon of redrawing.",
+    "**Switch to Excalidraw** if your diagrams start as conversations and speed matters more than polish.\n\n**Switch to Mermaid Live Editor** if your diagrams belong in documents or code and change often.\n\n**Switch to drawDB** if you mostly design databases and want the SQL.\n\n**Stay with Lucidchart** if your team shares a library of formal diagrams, needs its cloud and business icons, or trades Visio files.",
   method:
     "We drew the same flight plan in Excalidraw and Mermaid Live Editor, and the same airline database in drawDB and Mermaid. Everything about Lucidchart comes from its own pages and from people who use it, because we haven’t used it ourselves yet. The flight plan is our own. The database is the Airlines demo by Postgres Professional, simplified. Quotes link to the original posts.",
 };

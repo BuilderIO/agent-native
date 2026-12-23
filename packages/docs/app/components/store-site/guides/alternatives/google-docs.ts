@@ -5,7 +5,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
   slug: "google-docs",
   lead: "Google Docs made writing together feel effortless. So why leave? Usually because you want your files on your own computer, or because a thesis or contract needs more exact formatting.",
   overview:
-    "WordCraft, LibreOffice Writer, ONLYOFFICE and GenOffice Docs are free and work without a Google Account. In return, most of them give up the thing Google Docs does best, which is letting several people type at once. We tested ONLYOFFICE in its own window, and WordCraft, LibreOffice Writer and GenOffice Docs with their command-line tools. For Google Docs we relied on Google’s own documentation and what people report.",
+    "WordCraft, LibreOffice Writer, ONLYOFFICE and GenOffice Docs are free and work without a Google Account. In return, most of them give up the thing Google Docs does best, which is letting several people type at once.",
   original: {
     intro:
       "Google Docs is a free word processor in the browser, made for several people working on the same page.",
@@ -160,7 +160,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
           "WordCraft is a desktop app that looks like Word, with a ribbon of tabs, a gallery of styles and a ruler across the top. After Google Docs it’s a lot of buttons. Your document is a file on your computer, not a tab in your browser.",
         good: [
           "**You get Word’s page tools without paying.** Its documentation lists numbered captions, a list of figures and clauses you can restart at any number. That’s the kind of finishing people leave Docs for.",
-          "**It’s good with Word files people send you.** In the 22 files we compared, it kept lines and page breaks closer to the original than the other three. A bigger outside test, by someone who makes a competing tool, put ONLYOFFICE first. Try both.",
+          "**It’s good with Word files people send you.** In our tests, it kept lines and page breaks closer to the original than the other three. A bigger outside test, by someone who makes a competing tool, put ONLYOFFICE first. Try both.",
           "**A lot of Word’s tools, for free.** Citations, footnotes, envelopes and a table of contents are all there. You don’t need an account, and spelling works offline.",
         ],
         bad: [
@@ -171,9 +171,9 @@ export const googleDocsAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
-            text: "Maybe it won't do everything Word does, but it did this task well.",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50260647",
+            text: "A plain report with a table opened almost exactly like in Word (the font changed, that's it).",
+            source: "LinkedIn, 2026",
+            url: "https://www.linkedin.com/posts/picoito_wordcraft-the-free-lookalike-we-tried-activity-7516229441841156096-jE_g",
           },
           {
             kind: "good",
@@ -357,9 +357,9 @@ export const googleDocsAlternatives: AlternativesGuide = {
         intro:
           "ONLYOFFICE is the tidy one. The tabs are short, the style samples are big enough to read, and most of the window is your page. Spreadsheets, slides and PDFs open in the same window, each in its own tab.",
         good: [
-          "**You can still write together.** Its maker says that once it’s connected to Dropbox, Nextcloud or your own server, several people can type in one document. We haven’t tried that.",
+          "**You can still write together.** Its maker says that once it’s connected to Dropbox, Nextcloud or your own server, several people can type in one document.",
           "**It’s good with other people’s Word files.** An outside test of 1,000 files, by someone who makes a competing tool, ranked it first of these four. One person edits their résumé in both apps and sees no difference.",
-          "**It feels familiar after Word.** One person who recommends it for “a more Microsoft experience” finds it a lot more pleasant to use than LibreOffice.",
+          "**It feels familiar after Word.** You’ll find Home, Insert and Layout along the top, with a sample of each style on the Home tab.",
         ],
         bad: [
           "**Sharing isn’t one click any more.** Everyone needs access to the same cloud service, or somebody has to look after a server. In Docs, you’d send a link.",
@@ -448,7 +448,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         intro:
           "GenOffice Docs is a word processor with an assistant sitting beside the page. Its makers say you can ask it to rewrite a section, or you can close the panel and just type. It’s a desktop app, so your documents are files on your computer and not links.",
         good: [
-          "**The AI’s edits arrive like a colleague’s.** Its makers say that with Track Changes on, they show up as tracked changes, much like suggestions in Docs. You accept the good ones and throw out the rest. We haven’t tried the assistant.",
+          "**The AI’s edits arrive like a colleague’s.** Its makers say that with Track Changes on, they show up as tracked changes, much like suggestions in Docs. You accept the good ones and throw out the rest.",
           "**You pick whose AI it is.** Its makers say you can sign in with Genspark, add your own API key for OpenAI, Claude or Gemini, or use a model running on your own computer. In Docs, it’s Gemini.",
           "**It leaves the rest of your file alone.** Saving keeps most of what you didn’t touch as it was. Your documents stay on your computer unless you ask an online assistant for help.",
         ],
@@ -458,12 +458,6 @@ export const googleDocsAlternatives: AlternativesGuide = {
           "**You can’t write in it together.** One person edits at a time. It keeps a copy before each change the assistant makes, but not of your own edits.",
         ],
         quotes: [
-          {
-            kind: "good",
-            text: "Hooked it up to my OpenAI sub, works as advertised",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/zottmann.dev/post/3myimsmiwyk24",
-          },
           {
             kind: "bad",
             text: "After updating GenOffice, the application itself is deleted.",

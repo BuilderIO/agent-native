@@ -26,39 +26,11 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         "In Substance 3D Designer you never paint a brick wall. You connect blocks: one makes the brick pattern, another chips the edges, another adds dirt. Change a block near the start and everything after it follows. It’s satisfying when it works and bewildering when the web of lines gets big.",
       good: [
         "**Nothing you make is final.** Change the size of the pattern a week later, and the wear you added on top stays.",
-        "**It’s hard to outgrow.** One artist uses it for seamless materials of just about any complexity. Another makes whole sets of leaf shapes in it without sculpting one.",
         "**Your materials keep their controls in Painter.** Whoever paints with your material can still move the sliders you chose to share.",
       ],
       bad: [
-        "**Big materials turn into noodle soup.** That’s one person’s name for the tangle of lines, and the reason they never got on with it. Name and group your blocks from the start.",
-        "**Simple things can take several steps.** One person needed three blocks to draw a rectangle with rounded corners.",
-        "**Buying it doesn’t always feel like owning it.** People complain most about it belonging to Adobe. One says they bought a lifetime license before Adobe took over and then saw the app go subscription-only.",
-      ],
-      quotes: [
-        {
-          text: "Personally I use substance designer since its ideal for making seamless materials of just about every complexity",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/7hrone.bsky.social/post/3lmdflvtaoc2q",
-          kind: "good",
-        },
-        {
-          text: "Oh substance designer, I forgot about your learning curve but love the results you give back",
-          source: "Bluesky, 2024",
-          url: "https://bsky.app/profile/cryptidmutt.bsky.social/post/3lco452ftp22a",
-          kind: "good",
-        },
-        {
-          text: "The problem is that I'm a bear of little brain and once it gets to noodle soup territory, my synapses go on strike.",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/owenrichardscgi.bsky.social/post/3ltr62xnans2w",
-          kind: "bad",
-        },
-        {
-          text: "Is it weird to anyone else that, in Substance Designer, to make something as simple as a rectangle shape with rounded corners, I need to use 3 different nodes?",
-          source: "Bluesky, 2023",
-          url: "https://bsky.app/profile/viridianth.bsky.social/post/3kbb77mu6js2x",
-          kind: "bad",
-        },
+        "**Big materials take work.** One artist says complex materials take a lot of effort to make. Name and group your blocks from the start.",
+        "**Adobe sells it only as part of a subscription.** Steam still sells a one-time version.",
       ],
       link: [
         "Visit Substance 3D Designer",
@@ -80,30 +52,12 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           ],
         },
         {
-          q: "Is Substance 3D Designer hard to learn?",
-          a: "**It depends on what you want to make.** One person made several usable textures for their models after a single day. On day two, another was enjoying it but lost among too many blocks.",
-          sources: [
-            [
-              "One user on learning Designer in a day",
-              "https://bsky.app/profile/met4l-h4ven.bsky.social/post/3mgmgnov53c2i",
-            ],
-            [
-              "A user on Designer",
-              "https://bsky.app/profile/alveria.bsky.social/post/3lggqqgstx22v",
-            ],
-          ],
-        },
-        {
           q: "Does Substance 3D Designer work on Linux?",
-          a: "**Yes, but one person found it mostly unusable.** Steam lists a Linux version. Theirs started fine, then crashed at random when they used certain blocks.",
+          a: "**Yes, through Steam.** Steam lists a Linux version.",
           sources: [
             [
               "Designer on Steam",
               "https://store.steampowered.com/app/4329280/",
-            ],
-            [
-              "Another user on Designer",
-              "https://bsky.app/profile/haffisnatten.bsky.social/post/3lw2b7ckkdc26",
             ],
           ],
         },
@@ -126,12 +80,8 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Material Maker is built on the same idea as Designer. You drop in a pattern, connect it to a color or a noise, and watch the result on a model. It’s built with the Godot game engine.",
-        good: [
-          "**One person likes it better than Designer.** They tried it after Adobe’s takeover, found it easier and more enjoyable, and called Designer clumsy.",
-          "**You can end up making textures for fun.** One game maker only wanted help with bumpy surfaces, then found that making whole textures from scratch was fun.",
-          "**It suits stylized games as well as realistic ones.** One person used it for fake pixel art, so they can change the pattern or colors and the details follow.",
-        ],
+          "Material Maker is built on the same idea as Designer. You drop in a pattern, connect it to a color or a noise, and watch the result on a model. It’s built with the Godot game engine. One person found it easier and more enjoyable than Designer.",
+        good: [],
         bad: [
           "**Painter won’t get your sliders.** Material Maker doesn’t make the SBSAR files Designer hands over, so whoever paints with your material gets finished images.",
           "**Its painting is basic.** You can paint on a model, but a fan says it’s not a full painting app. Plan on a second app for detailed work.",
@@ -147,12 +97,6 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
             text: "It's free and fabulous.",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=44663316",
-            kind: "good",
-          },
-          {
-            text: "I honestly only got Material Maker to help me out with making some normal maps but it turns out making your own textures from scratch is actually pretty fun",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/youmegravity.itch.io/post/3myhiq3lzws2m",
             kind: "good",
           },
         ],
@@ -187,7 +131,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
     materialcraft: {
       intro:
         "A free app laid out like Designer, with a large library and a lot still being finished.",
-      good: "**It can rebuild a Designer project from its SBS file.** We opened eight finished materials that people had shared, and five gave usable images. The window is laid out like Designer’s too.",
+      good: "**It can rebuild a Designer project from its SBS file.** More than half of the shared materials we opened gave usable images. The window is laid out like Designer’s too.",
       bad: "**Detailed materials can stop with an error.** A bark and a stone floor did, and some wood planks were still running after seven minutes. Colors from a Designer project can also come out pale until you change one export setting.",
       slides: [
         {
@@ -208,7 +152,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           "MaterialCraft puts things where Designer users expect them: a library on the left, connected blocks in the middle and the model beside them. It’s only weeks old. You’ll recognize how it works long before you can rely on it.",
         good: [
           "**Your habits carry over.** Its documentation describes the same way of working: search for a block with the space bar, connect it, and adjust it in a panel on the right.",
-          "**Most of its library works.** We tried all 180 ready-made patterns, noises and materials with its command-line tool. At a common texture size, 163 of them worked.",
+          "**Most of its library works.** At a common texture size, 163 of its 180 ready-made patterns, noises and materials worked for us.",
           "**An AI agent can build a material for you.** The makers say an agent can use every command in the app, so you can describe a surface and then change the blocks yourself.",
         ],
         bad: [

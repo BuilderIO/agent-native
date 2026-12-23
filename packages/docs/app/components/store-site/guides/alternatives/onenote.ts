@@ -13,8 +13,7 @@ export const onenoteAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/onenote/official-onenote.webp",
         alt: "OneNote for Mac with handwritten notes around a hummingbird diagram",
-        caption:
-          "OneNote, handwriting over a diagram. Used with permission from Microsoft.",
+        caption: "OneNote, handwriting over a diagram. Picture by Microsoft.",
         source:
           "https://support.microsoft.com/en-us/onenote/media/on16-onenote2016-mac-screenshot.png",
       },
@@ -29,16 +28,9 @@ export const onenoteAlternatives: AlternativesGuide = {
       ],
       bad: [
         "**Getting a whole notebook out takes some work.** The website exports personal notebooks only. One from work or school has to go through OneNote for Windows. On a Mac, you’d copy its sections into a personal notebook first.",
-        "**Syncing can let you down.** People describe notes stuck on one device, pages that turn read-only and, for a few, lost work. After glitches and crashes, it’s the complaint that comes up most.",
         "**All that freedom can turn into a mess.** With text boxes anywhere and pages inside sections inside notebooks, some people never find a system that sticks.",
       ],
       quotes: [
-        {
-          kind: "good",
-          text: "OneNote has been my prep tool for over 10 years. I love the flexibility of where I can put text",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/dnaphil.bsky.social/post/3lgeoqksvy22f",
-        },
         {
           kind: "bad",
           text: "I've never gotten OneNote to work for me. I can't get organized within it. It seems to always turn into a mess, and I've tried many times",
@@ -229,29 +221,9 @@ export const onenoteAlternatives: AlternativesGuide = {
           "**It does more than notes.** A list can become a table or a task board on the same page, which OneNote was never built for.",
         ],
         bad: [
-          "**Moving old notebooks in is a gamble.** AFFiNE itself labels its OneNote importer experimental, and it’s only in the desktop app. We haven’t tried it. Test one notebook before you count on it.",
+          "**Moving old notebooks in is a gamble.** AFFiNE itself labels its OneNote importer experimental, and it’s only in the desktop app. Test one notebook before you count on it.",
           "**Your notebook tabs don’t have a match.** There are no notebooks split into colored sections. You’d rebuild that order with folders, tags and links.",
           "**Notes made in a browser can disappear.** They stay in that browser until you turn on sync, and AFFiNE warns they may be cleared when space runs low.",
-        ],
-        quotes: [
-          {
-            kind: "good",
-            text: "…while it still has a few rough edges here and there, I have to say it’s pretty amazing.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/bomberstudios.com/post/3lpetqo5qt22o",
-          },
-          {
-            kind: "good",
-            text: "…so far Affine seems to broadly do most of the Miro-y things I’m interested in.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/beewubs.bsky.social/post/3mx4f4als6k2n",
-          },
-          {
-            kind: "bad",
-            text: "I'm back to Notion after my brief test of AFFiNE. Not a huge fan of what seems like arbitrary limits on storage use? It's self host... It's storage I own. What?",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/nickdjm.ca/post/3lkyqyjixms26",
-          },
         ],
         questions: [
           {

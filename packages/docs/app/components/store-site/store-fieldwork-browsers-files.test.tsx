@@ -83,7 +83,7 @@ it("shows the measured app and its result before standalone timings", () => {
   expect(speedRatios(data.grid.apps, trial)).toEqual([null, null]);
 });
 
-it("grades the two Mac file commands separately from the earlier copy check", () => {
+it("times the two Mac file commands separately from the earlier copy check", () => {
   // oracle-change: The Finder guide no longer shows timings, so the same recorded runs live here.
   const data = storeFieldwork("en-US", "finder");
   assert.isDefined(data?.grid);
@@ -100,8 +100,6 @@ it("grades the two Mac file commands separately from the earlier copy check", ()
     [4, 4],
     [4, 4],
   ]);
-  expect(speedRatios(apps, trial, "finder")).toEqual([
-    expect.closeTo(1.067, 3),
-    1,
-  ]);
+  // oracle-change: Two tasks no longer earn a speed grade.
+  expect(speedRatios(apps, trial)).toEqual([null, null]);
 });

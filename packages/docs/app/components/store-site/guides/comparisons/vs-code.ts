@@ -54,7 +54,7 @@ export const vsCode: GuideData = {
         id: "browser",
         name: "Works in a browser",
         values: ["verified", "verified", "missing"],
-        note: "VS Code (OSS) runs in a browser by design. VS Code can too, once you set up a tunnel to a computer that stays on. Zed is a desktop app only.",
+        note: "You can host code-server yourself to use VS Code (OSS) in a browser. VS Code can too, once you set up a tunnel to a computer that stays on. Zed is a desktop app only.",
         sources: [
           "https://code.visualstudio.com/docs/remote/tunnels",
           "https://github.com/coder/code-server",
@@ -120,7 +120,7 @@ export const vsCode: GuideData = {
         id: "shortcuts",
         name: "Custom keyboard shortcuts",
         values: ["verified", "partial", "verified"],
-        note: "You can change the shortcuts in VS Code, VS Code (OSS) and Zed. In a normal browser tab, the browser keeps many of them for itself. Installing VS Code (OSS) as an app from Chrome gets them back.",
+        note: "You can change the shortcuts in VS Code, VS Code (OSS) and Zed. If you host code-server yourself, your browser may intercept some shortcuts. Installing it as a web app in Chrome gives them back.",
         sources: [
           "https://code.visualstudio.com/docs/configure/keybindings",
           "https://coder.com/docs/code-server/FAQ",
@@ -400,7 +400,7 @@ export const vsCode: GuideData = {
   questions: [
     [
       "Isn’t VS Code already open source?",
-      "Mostly. The core is, but the app you download from Microsoft adds proprietary parts on top. VS Code (OSS) is built from the open core. The version here is a project called code-server, which runs in a browser. If you’d rather have a desktop app, look at VSCodium, a separate build of the same open core.",
+      "Mostly. The core is, but the app you download from Microsoft adds proprietary parts on top. VS Code (OSS) is built from the open core. The Store edition uses code-server and opens inside Agent-Native. If you’d rather have a desktop app, look at VSCodium, a separate build of the same open core.",
       "VSCodium",
       "https://vscodium.com/",
     ],
@@ -432,5 +432,5 @@ export const vsCode: GuideData = {
   takeaway:
     "If VS Code has started to feel slow or crowded, **look at Zed first**. Its users praise its speed and its Vim mode, and it still has the big features. If you like VS Code and want one you can open up and change, **go with VS Code (OSS)**.\n\nLeave VS Code installed for the first few weeks. Even people who are happy in Zed sometimes **go back for one extension they can’t replace**.\n\nStay put if you rely on Live Share, Pylance or Microsoft’s remote tools. If you work in notebooks, VS Code (OSS) can handle them too, but Zed isn’t the place for it.",
   method:
-    "Features come from each project’s documentation, source code and extension pages. All three are checked against the same 28 features, including ones people ask for in their comments. An editor gets a full point for each one it has and half a point for partial support.\n\nWe ran all three editors for the pictures, which show editing, finding files, side-by-side files, debugging, Git changes, the terminal and merge conflicts. We read about the other features.\n\nCompatibility is about whether your files survive a move. It doesn’t apply here, because all three editors work on the same plain files.\n\nDevelopment is the share of the last 12 full months in which a project released a new version. The charts show changes to the code, which aren’t graded.\n\nUser feedback comes from people describing their own use in public posts and comments. Positive ones count in full and mixed ones as half. An editor needs at least 40 reports in total to get a grade.\n\nSpeed isn’t graded.",
+    "Features come from each project’s documentation, source code and extension pages. All three are checked against the same 28 features, including ones people ask for in their comments. An editor gets a full point for each one it has and half a point for partial support.\n\nWe ran all three editors for the pictures, which show editing, finding files, side-by-side files, debugging, Git changes, the terminal and merge conflicts. We read about the other features.\n\nCompatibility is about whether your files survive a move. It doesn’t apply here, because all three editors work on the same plain files.\n\nDevelopment is the share of the last 12 full months in which a project released a new version. The charts show changes to the code, which aren’t graded.\n\nUser feedback comes from people describing their own use in public posts and comments. Positive ones count in full and mixed ones as half. An editor needs at least 40 reports in total to get a grade.\n\nSpeed isn’t graded. We don’t have a fair timing of Zed, so what we say about how fast it feels comes from the people who use it.\n\nA Claude model wrote this page, and Gemini and Muse models helped sort the user reviews. Their makers, Anthropic, Google and Meta, all make coding agents that compete with GitHub Copilot, one of the coding agents in VS Code.",
 };

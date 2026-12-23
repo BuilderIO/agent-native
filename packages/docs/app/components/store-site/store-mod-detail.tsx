@@ -11,11 +11,12 @@ import {
 } from "./store-mod-details";
 import { modExample, type ModExample } from "./store-mod-examples";
 import { useModCopy } from "./store-mods-copy";
-import { modIcon, type Mod } from "./store-mods-data";
+import { modIcon, modImage, modVideo, type Mod } from "./store-mods-data";
 import { StoreActions } from "./store-open";
 import { storeModPath } from "./store-pages";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon, StoreScreenshot } from "./store-tiles";
+import { StoreVideo } from "./store-video";
 
 export function ModCloseUp({
   detail,
@@ -81,6 +82,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   if (!detail || !app) return null;
 
   const name = copy.name(mod.id);
+  const video = modVideo(mod);
 
   const secondary = "id" in detail ? detail.secondary : undefined;
   const frames =
@@ -139,6 +141,15 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
       </header>
       {"id" in detail && example && (
         <p className="m-0 max-w-3xl text-lg leading-relaxed">{example.intro}</p>
+      )}
+      {video && (
+        <div className="mx-auto w-full max-w-4xl rounded-xl">
+          <StoreVideo
+            clip={video}
+            poster={modImage(mod) ?? detail.screenshot}
+            alt={name}
+          />
+        </div>
       )}
       {"id" in detail ? (
         <>

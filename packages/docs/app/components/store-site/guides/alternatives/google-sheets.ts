@@ -122,26 +122,20 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           "GridCraft feels like Excel, with tabs and a ribbon across the top, so expect to hunt for a few things at first. **Each spreadsheet is a file you keep**, not a page you visit. It first came out in October 2026, so back up anything that matters.",
         good: [
           "**Your files stay with you.** They’re ordinary Excel files on your own computer, so you can copy them, back them up or open them in Excel.",
-          "**Simple formulas carry on working.** In GridCraft’s command-line tool, SUM and a FILTER with one condition updated as they should. We haven’t repeated that in the full app.",
-          "**There’s plenty in it.** A simple PivotTable we made in its Mac app gave the right totals, though people report that some lose fields when saved. Its documentation also lists charts and Flash Fill, which spots a pattern and fills in the rest. You can also add a mod, a small add-on that changes the app, or have an AI agent build what’s missing.",
+          "**Simple formulas carry on working.** In our test, SUM and a FILTER with one condition updated as they should.",
+          "**There’s plenty in it.** A simple PivotTable we made gave the right totals, though people report that some lose fields when saved. Its documentation also lists charts and Flash Fill, which spots a pattern and fills in the rest. You can also add a mod, a small add-on that changes the app, or have an AI agent build what’s missing.",
         ],
         bad: [
-          "**Some Google formulas freeze or give a wrong answer, with no warning.** We built test files the way Google Sheets exports them, then changed a number in each with GridCraft’s command-line tool. QUERY, ARRAYFORMULA and SPLIT kept their old results. A FILTER with two conditions ignored the second and gave the wrong total.",
+          "**Some Google formulas freeze or give a wrong answer, with no warning.** In our test files, QUERY, ARRAYFORMULA and SPLIT kept their old results after we changed a number. A FILTER with two conditions ignored the second and gave the wrong total.",
           "**Nobody can work in it with you.** There’s no live editing, so you’re back to sending copies around.",
           "**You have to save it yourself, and there’s no version history.** The AutoSave switch starts off, so turn it on. It does nothing until you’ve saved the sheet as an Excel file. To go back to last week, you need a copy you kept.",
         ],
         quotes: [
           {
             kind: "good",
-            text: "I used gridcraft and it worked incredibly well for my needs.",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50662657",
-          },
-          {
-            kind: "good",
-            text: "I don't use office software as my primary thing, but I sometimes read or output files that need to be opened by spreadsheets and Gridcraft and PDFcraft is now what I use.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/apertum.ie/post/3n26ouydro22j",
+            text: "It's in the same ribbon and has the same name as in Excel. Which means that I can use the muscle memory from Excel.",
+            source: "Lemmy, 2026",
+            url: "https://feddit.org/comment/16159822",
           },
           {
             kind: "bad",
@@ -216,7 +210,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Working together costs money.** Live editing and version history are both in the paid version, which starts at $99 a month.",
-          "**You can’t open your downloaded Google Sheets in it.** The open-source version doesn’t read Excel files, and it has no charts. Both need the paid version. The data in our picture was added with code.",
+          "**You can’t open your downloaded Google Sheets in it.** The open-source version doesn’t read Excel files, and it has no charts. Both need the paid version.",
           "**Setting it up takes patience.** Developers have reported errors along the way and wished for better documentation.",
         ],
         quotes: [

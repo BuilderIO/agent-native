@@ -6,21 +6,9 @@ import type { ReviewQuote } from "../types";
 export const filmcraftHighlights: ReviewQuote[] = [
   {
     kind: "good",
-    text: "I actually canceled my Adobe subscription and now edit in FilmCraft. Everything works fine—no complaints.",
-    source: "Bluesky, 2026",
-    url: "https://bsky.app/profile/telegramman.bsky.social/post/3myrwpbfvti22",
-  },
-  {
-    kind: "good",
     text: "I've been using filmcraft for video editing and I've had no issues.",
     source: "Hacker News, 2026",
     url: "https://news.ycombinator.com/item?id=50421733",
-  },
-  {
-    kind: "good",
-    text: "FilmCraft is now the smoothest video editor I have ever used.",
-    source: "Bluesky, 2026",
-    url: "https://bsky.app/profile/darkswordsman.com/post/3n2cftxqfw22u",
   },
   {
     kind: "bad",

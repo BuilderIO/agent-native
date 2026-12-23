@@ -17,13 +17,14 @@ import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
 import { type App, type Catalog, payload } from "./catalog.ts";
+import { figCraftLaunch } from "./figcraft.ts";
 import { nativeLaunch } from "./native.ts";
 import { fetchRepo, origin, remoteRef } from "./packages.ts";
 import {
   type Installed,
   installed,
   opened,
-  photoCraftCommands,
+  cargoCommands,
   nativeApps,
   nativeCommands,
   registry,
@@ -152,7 +153,8 @@ function openCommand(app: Installed) {
 export function launchCommands(root: string, repo: string) {
   const native = nativeApps.find((a) => a.repo === repo.toLowerCase());
   if (native) return nativeCommands(native.id);
-  if (repo.toLowerCase() === "storytold/photocraft") return photoCraftCommands;
+  const cargo = cargoCommands(repo);
+  if (cargo) return cargo;
   // Launch uses a separate worktree. Ignore local changes to scripts and lockfiles.
   const files = git(root, ["ls-tree", "--name-only", "HEAD"]).split("\n");
   const pkg = files.includes("package.json")
@@ -243,11 +245,11 @@ export async function install(
     ...launchCommands(root, remote.repo),
   };
   save(registry(root), app);
-  const prepare =
-    setup &&
+  const canPrepare =
     known?.id === "excalidraw" &&
     known.repo === "excalidraw/excalidraw" &&
     app.setup.length > 0;
+  const prepare = setup && canPrepare;
   if (prepare && app.setup[0])
     command(root, app.setup[0], app.setup.slice(1), {
       env: appEnvironment(app, root) ?? process.env,
@@ -257,7 +259,7 @@ export async function install(
     prepared: prepare,
     shortcut: dock ? shortcut(app, "add") : undefined,
     next:
-      prepare || native
+      canPrepare || native || app.launch[0] === "cargo"
         ? openCommand(app)
         : app.launch.length
           ? "cd " + shellQuote(root) + " && " + app.launch.join(" ")
@@ -266,16 +268,16 @@ export async function install(
 }
 // Cargo checks its cache on repeat launches. Wait for the actual binary rather
 // than counting a still-running compiler as a successful background launch.
-function buildPhotoCraft(cwd: string, env: NodeJS.ProcessEnv): string {
-  console.error(
-    "Building PhotoCraft. The first build can take several minutes.",
-  );
+function buildCargo(
+  app: Installed,
+  cwd: string,
+  env: NodeJS.ProcessEnv,
+): string {
+  const name = app.id === "figcraft" ? "FigCraft" : "PhotoCraft";
+  console.error("Building " + name + ". The first build can take 20 minutes.");
   const build = spawnSync(
     "cargo",
-    [
-      ...photoCraftCommands.setup.slice(1),
-      "--message-format=json-render-diagnostics",
-    ],
+    [...app.setup.slice(1), "--message-format=json-render-diagnostics"],
     {
       cwd,
       env,
@@ -287,12 +289,13 @@ function buildPhotoCraft(cwd: string, env: NodeJS.ProcessEnv): string {
   if (build.error && "code" in build.error && build.error.code === "ENOENT")
     throw new Failure(
       1,
-      "PhotoCraft needs Rust and Cargo. Install them from https://rustup.rs and retry.",
+      name +
+        " needs Rust and Cargo. Install them from https://rustup.rs and retry.",
     );
   if (build.error) throw build.error;
   check(
     build.status === 0,
-    "PhotoCraft failed to build. Check the Cargo diagnostics above.",
+    name + " failed to build. Check the Cargo diagnostics above.",
     1,
   );
   for (const line of build.stdout.trimEnd().split("\n")) {
@@ -300,14 +303,14 @@ function buildPhotoCraft(cwd: string, env: NodeJS.ProcessEnv): string {
     const msg = JSON.parse(line);
     if (
       msg.reason === "compiler-artifact" &&
-      msg.target?.name === "photocraft" &&
+      msg.target?.name === app.id &&
       msg.target.kind.includes("bin") &&
       msg.executable &&
       isAbsolute(msg.executable)
     )
       return msg.executable;
   }
-  throw new Failure(1, "Cargo did not report a PhotoCraft executable.");
+  throw new Failure(1, "Cargo did not report a " + name + " executable.");
 }
 
 export async function openApp(
@@ -325,7 +328,8 @@ export async function openApp(
   );
   let cwd = app.root;
   const native = app.launch[0] === "an-mod";
-  if (native || state.published || !managed) {
+  const figcraft = app.id === "figcraft" && app.launch[0] === "cargo";
+  if (native || figcraft || state.published || !managed) {
     const { common } = rootOf(cwd);
     cwd = join(common, "agent-native", "launch", state.commit);
     if (!existsSync(cwd)) {
@@ -351,13 +355,18 @@ export async function openApp(
     !existsSync(join(cwd, "node_modules"))
   )
     command(cwd, app.setup[0], app.setup.slice(1), { env });
+  // Keep rustup proxies from provisioning missing toolchains during probes or builds.
+  if (app.launch[0] === "cargo") env.RUSTUP_AUTO_INSTALL = "0";
+  const cargo = () => buildCargo(app, cwd, env);
   const launch = native
     ? nativeLaunch(app.id, cwd, rootOf(app.root).common, env)
-    : app.launch[0] === "cargo"
-      ? [buildPhotoCraft(cwd, env)]
-      : app.id === "t3" && app.launch[2] === "dev"
-        ? [...app.launch, "--browser"]
-        : app.launch;
+    : figcraft
+      ? [figCraftLaunch(cwd, rootOf(app.root).common, env, cargo)]
+      : app.launch[0] === "cargo"
+        ? [cargo()]
+        : app.id === "t3" && app.launch[2] === "dev"
+          ? [...app.launch, "--browser"]
+          : app.launch;
   const [executable, ...args] = launch;
   check(executable, "No known launch command");
   const child = spawn(executable, args, {

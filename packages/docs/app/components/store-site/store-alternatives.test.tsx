@@ -22,7 +22,7 @@ import { hasGuideTimings } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { listingCopy } from "./store-listing-copy";
 import { modsForApp } from "./store-mods-data";
-import { appValues } from "./store-scoring";
+import { appValues, originalValues } from "./store-scoring";
 import { decodeHtml } from "./store-test-pages";
 
 const siteUrl = "https://www.agent-native.com";
@@ -196,14 +196,19 @@ it("keeps app links and visible switching advice in the generated guides", async
     pages.filter(({ path }) => path.endsWith("/alternatives/photoshop/")),
   ).toHaveLength(DOCS_LOCALES.length);
   expect(new Set(pages.map(({ path }) => path)).size).toBe(pages.length);
-  // oracle-change: No guide has a product with a single report any more, so this checks the wording directly.
+  // oracle-change: Markdown hides report totals below 20, just like the feedback panel.
   const reports = (count: number) =>
     feedbackMarkdown({
       name: "Example",
       sources: [{ label: "Reddit", counts: [count, 0, 0], href: "" }],
     });
-  expect(reports(1)).toContain(" · 1 report · ");
-  expect(reports(2)).toContain(" · 2 reports · ");
+  for (const n of [1, 2, 19]) {
+    expect(reports(n)).not.toMatch(/\d+ reports?/);
+    expect(reports(n)).toContain("Not yet graded");
+  }
+  expect(reports(20)).toContain(" · 20 reports · ");
+  for (const { markdown } of pages)
+    expect(markdown).not.toMatch(/Scored reports · 1?\d\b/);
   expect(buildAlternativesPages("false")).toEqual([]);
 });
 
@@ -710,15 +715,28 @@ it("gives every English comparison a table and sourced questions that start clos
     // oracle-change: A column is left out until one of the alternatives has a grade in it. Features and Development always stay.
     const grades = (page.scores ?? []).map((row) => appValues(guideScore(row)));
     const graded = [
-      ["Overall", grades.some(({ overall }) => overall !== null)],
+      // oracle-change: One app with a score is enough for Overall, the original included.
+      [
+        "Overall",
+        [originalValues(page.originalScores), ...grades].some(
+          ({ overall }) => overall !== null,
+        ),
+      ],
       ["Features", true],
-      ...(["Compatibility", "Performance", "User feedback"] as const).map(
+      ...(["Compatibility", "Performance"] as const).map(
         (label, i) =>
           [
             label,
             grades.some(({ cells }) => cells[i + 1]?.value != null),
           ] as const,
       ),
+      // oracle-change: User feedback shows with any app’s grade, the original included.
+      [
+        "User feedback",
+        [originalValues(page.originalScores), ...grades].some(
+          ({ cells }) => cells[3]?.value != null,
+        ),
+      ],
       ["Development", true],
     ] as const;
     expect(
@@ -807,7 +825,7 @@ it("gives every English comparison a table and sourced questions that start clos
   }
 });
 
-it.each(["tinypng", "lucidchart", "outlook"])(
+it.each(["tinypng", "lucidchart", "miro", "outlook"])(
   "offers a full-size screenshot with a descriptive label on %s",
   async (slug) => {
     const path = "/apps/alternatives/" + slug + "/";
@@ -827,8 +845,8 @@ it.each(["tinypng", "lucidchart", "outlook"])(
       html.matchAll(/<[i]mg\s[^>]*loading="eager"[^>]*>/g),
       (match) => match[0],
     );
-    // oracle-change: The checked Lucidchart guide compares four products, and the checked TinyPNG and Outlook guides open with both app windows.
-    const count = { tinypng: 2, lucidchart: 4, outlook: 2 }[slug];
+    // oracle-change: Miro and Lucidchart now open with screenshots of their alternatives only.
+    const count = { tinypng: 2, lucidchart: 3, miro: 2, outlook: 2 }[slug];
     expect(screenshots).toHaveLength(count ?? 0);
     for (const screenshot of screenshots) {
       const alt = screenshot.match(/alt="([^"]+)"/)?.[1];

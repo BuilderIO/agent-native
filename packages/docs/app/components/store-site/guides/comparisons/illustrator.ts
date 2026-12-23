@@ -72,7 +72,6 @@ export const illustrator: GuideData = {
           "https://github.com/storytold/vectorcraft/blob/main/docs/target-app-parity.md",
           "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/locale/lang.en.js",
         ],
-        tested: [1],
       },
       {
         id: "text-styles-you-can-reuse",
@@ -186,19 +185,9 @@ export const illustrator: GuideData = {
       miss: "**Crashes and the cost** are common complaints. Beginners also find it hard to learn.",
       quotes: [
         {
-          text: "I tried other vector software but this one is hard to beat.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/smallisbeautiful.bsky.social/post/3lyj2c3le5c2i",
-        },
-        {
           text: "the shortcuts, the workflows are all burned into my brain. I truly enjoy it.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50011300",
-        },
-        {
-          text: "Just lost 52 minutes of work in Adobe Illustrator.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/razlo.bsky.social/post/3lyyrgf5az224",
         },
       ],
     },
@@ -211,16 +200,6 @@ export const illustrator: GuideData = {
           text: "I spent over a decade looking for an Illustrator alternative. Muscle memory and specific workflows won out. VectorCraft is extremely close.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50570957",
-        },
-        {
-          text: "managed to make my game's multiplayer badges. No crashes, no jankiness.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/warpcoregames.bsky.social/post/3n2uxhmuewk2a",
-        },
-        {
-          text: "Even tried that VectorCraft thing (not great).",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/brainclouds.net/post/3n2cb3lguss2e",
         },
       ],
     },
@@ -286,4 +265,6 @@ export const illustrator: GuideData = {
   ],
   takeaway:
     "**Switch to VectorCraft if you make your own logos, icons, posters or maps and hand over a PDF or an SVG.** It's also a good way to open old .ai files after you stop paying Adobe. Stay with Illustrator if clients expect an editable .ai file back, or if you draw all day with a tablet.\n\n**Use SVG-Edit for the odd repair: a color, a curve, a word in an icon.** Its maintainer is stepping down and looking for someone to take over, so don't build a business on it.",
+  method:
+    "We gave VectorCraft’s command-line tool nine National Park Service maps saved as .ai, and all nine opened.",
 };

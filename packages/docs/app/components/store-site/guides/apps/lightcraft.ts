@@ -24,7 +24,7 @@ export const lightcraft: AppGuide = {
       "LightCraft sets out to be a free Lightroom, and it looks the part. It suits someone with a folder of photos on one computer who doesn't want to pay $11.99 a month to edit a few of them. It suits you less if you shoot RAW and love how Lightroom makes those files look.",
     good: [
       "**You'll know where things are.** Stars, flags, side-by-side comparison and the light and color sliders are where a Lightroom user would look for them. One person who tried it for color correction found it very similar.",
-      "**Your presets can come with you.** LightCraft's makers say their desktop app reads current and older Lightroom preset files, though not Adobe's own color profiles. One user says every preset they had in Lightroom Classic came across.",
+      "**Your presets can come with you.** LightCraft's makers say their desktop app reads current and older Lightroom preset files, though not Adobe's own color profiles.",
       "**Your originals stay put.** LightCraft saves your edits separately from the photo, on your own computer. If you stop using it, the files you shot are exactly as you left them.",
     ],
     bad: [
@@ -86,7 +86,7 @@ export const lightcraft: AppGuide = {
   takeaway:
     "**Choose LightCraft if you edit on one computer, now and then, and like what it does with your own photos.** Keep Lightroom for paid work, for editing on your phone, or if you have years of finished edits that must look the same. If you want layers and text as well, Pixelmator Pro costs $49.99 once on a Mac.",
   feedback:
-    "LightCraft has grades for features and development. Compatibility isn't graded, because we haven't checked LightCraft's saved edits in Lightroom, so there's no overall grade. Speed and user feedback aren't graded either. Most of the feature list comes from what each maker publishes. We tried three of the features ourselves in both apps: ratings and flags, comparing two photos, and adjusting one area by hand.",
+    "LightCraft has grades for features and development. Compatibility isn't graded, because we haven't checked LightCraft's saved edits in Lightroom, so its overall score says “so far”. Speed and user feedback aren't graded either. Most of the feature list comes from what each maker publishes. We tried three of the features ourselves in both apps: ratings and flags, comparing two photos, and adjusting one area by hand.",
   original: "lightroom",
   studies: {},
   stories: [
@@ -147,7 +147,7 @@ export const lightcraft: AppGuide = {
           height: 1350,
         },
         {
-          label: "Lightroom",
+          label: "Adobe Lightroom",
           src: "/store-preview/guides/lightroom/mask-lightroom.webp",
           alt: "The heath photo in Lightroom with a red overlay across the sky and a list of masks",
           width: 2160,
@@ -285,11 +285,6 @@ export const lightcraft: AppGuide = {
           text: "I tried Lightcraft (Lightroom alternative) for some color correction. It worked fine and the UI is very similar to Lightroom.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50004576",
-        },
-        {
-          text: "seems to be good enough for me! no problem getting sony ARW files off the card, or working with them, and all the adjustments I usually use seem to behave as expected",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/benadamx.bsky.social/post/3mxu764hss22z",
         },
         {
           text: "I couldn't get any of my photos to look nice, using the workflows I was used to from Lightroom. It felt cheap, unfinished, and barely usable",

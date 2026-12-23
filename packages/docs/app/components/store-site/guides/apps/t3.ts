@@ -54,7 +54,7 @@ export const t3: AppGuide = {
   snag: "The end of a job is less obvious than in Conductor. T3 Code hides its commit and pull request buttons until you turn them on in the settings.",
   comparison: "Features: can T3 Code replace Conductor?",
   tradeoff:
-    "On your own computer, yes, for most people. T3 Code runs many agents side by side, as Conductor does, and adds Windows, Linux and Android. **What you give up is Conductor Cloud**, where agents keep going on a hosted computer. With T3 Code, you need another machine of your own that stays on.",
+    "On your own computer, T3 Code can replace Conductor for most people. It runs many agents side by side, as Conductor does, and adds Windows, Linux and Android. **What you give up is Conductor Cloud**, where agents keep going on a hosted computer. With T3 Code, you need another machine of your own that stays on.",
   stories: [
     {
       kind: "story",
@@ -130,22 +130,12 @@ export const t3: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** One person moved from Claude Code’s own remote control to T3 Code partway through a conference, and says it “never dropped once”.",
-          ],
-        },
-        {
-          text: [
-            "**The catch:** Another reports dropped connections when their computer is on Airtel broadband in India, so try it on your own network before you rely on it.",
+            "**The catch:** One person reports dropped connections when their computer is on Airtel broadband in India, so try it on your own network before you rely on it.",
           ],
         },
       ],
       credit: [
         "Sources: ",
-        {
-          text: "T3 Code at a conference",
-          href: "https://bsky.app/profile/davideimola.dev/post/3n2lhejmf2l2a",
-        },
-        ", ",
         {
           text: "How T3 Code connects your devices",
           href: "https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md",
@@ -259,13 +249,16 @@ export const t3: AppGuide = {
       "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. What we say about both apps comes from their makers’ documentation and from people who use them. We opened T3 Code for the picture of its message box, but we didn’t run any jobs in it, and we didn’t use a Conductor account.",
     ],
     [
-      "Speed isn’t graded yet. Compatibility doesn’t apply, because both apps work on the same Git projects. How good the code is depends on the agent and model you connect, so it isn’t part of any grade.",
+      "Speed isn’t graded. Compatibility doesn’t apply, because both apps work on the same Git projects. How good the code is depends on the agent and model you connect, so it isn’t part of any grade.",
     ],
     [
       "Development is the share of full months with a public release since the first one, counting at most the last 12. Conductor had one in all 12. T3 Code first came out in March 2026 and has had one in each of the 8 full months since.",
     ],
     [
       "The picture of T3 Code’s message box is ours. The others are the makers’ own, and some show made-up projects.",
+    ],
+    [
+      "A Claude model wrote this review, and Gemini and Muse models helped sort the user reviews. Conductor is now part of Meta, which also makes Muse, and Anthropic and Google have their own apps for running coding agents.",
     ],
   ],
   original: "conductor",

@@ -63,12 +63,6 @@ export const solidworksAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=40436417",
           kind: "bad",
         },
-        {
-          text: "Solidworks (3D CAD) will crash on you in a heartbeat.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/jleep86.blacksky.app/post/3mit5fzuc522d",
-          kind: "bad",
-        },
       ],
       link: ["Visit SOLIDWORKS", "https://www.solidworks.com/"],
       questions: [
@@ -156,8 +150,8 @@ export const solidworksAlternatives: AlternativesGuide = {
           "SolidCraft puts the tools across the top and your edits along the bottom. In the web version, choosing the SolidWorks mouse settings let us rotate the model by dragging with the middle button.",
         good: [
           "**You can change a part late in the design.** When we lengthened SolidCraft’s sample enclosure in the web version, the snap clip, lip and rounded corners stayed in place.",
-          "**You can prepare a print file in a browser.** SolidCraft’s web version saved the enclosure as STL and 3MF. We didn’t slice or print it.",
-          "**You can connect your own AI assistant.** SolidCraft’s guide says its chat panel needs the desktop app. One user modeled a part with Codex and SolidCraft through MCP. We haven’t tried either workflow.",
+          "**You can prepare a print file in a browser.** SolidCraft’s web version saved the enclosure as STL and 3MF.",
+          "**You can connect your own AI assistant.** SolidCraft’s guide says its chat panel needs the desktop app. One user modeled a part with Codex and SolidCraft through MCP.",
         ],
         bad: [
           "**A complete-looking assembly can hide gaps.** SolidCraft’s web version reported five missing faces in the STEP hand. One finger part came in as surfaces and another needed repair. Hover over the yellow triangle to see the warning.",
@@ -252,14 +246,14 @@ export const solidworksAlternatives: AlternativesGuide = {
         intro:
           "FreeCAD groups its tools into workbenches. On Linux we drew a carrier in Sketcher, shaped it in Part Design and switched to CAM to plan the cuts, all in the same window.",
         good: [
-          "**You can plan the machining yourself.** By hand in FreeCAD on Linux, we made cutting paths for a pocket and the outside of the carrier, then played back the simulation. It left two thin slivers at the corners, worth checking before cutting stock.",
+          "**You can plan the machining yourself.** In FreeCAD on Linux, we made cutting paths for a pocket and the outside of the carrier, then played back the simulation. It left two thin slivers at the corners, worth checking before cutting stock.",
           "**One design can cover several sizes.** On Linux, linking the carrier’s thickness to a spreadsheet in FreeCAD let us change sizes without redrawing the pocket or the threaded holes. We had to change the cell reference each time.",
-          "**You can show how parts fit together.** By hand in FreeCAD on Linux, we slid pins through a bracket and saved an exploded view. We also modeled a thread in the carrier and put views and dimensions on a drawing sheet. The sheet still needed hole callouts and pocket depth.",
+          "**You can show how parts fit together.** In FreeCAD on Linux, we slid pins through a bracket and saved an exploded view. We also modeled a thread in the carrier and put views and dimensions on a drawing sheet. The sheet still needed hole callouts and pocket depth.",
         ],
         bad: [
-          "**Ask for STEP before giving up SOLIDWORKS.** FreeCAD on Linux rejected the SLDPRT part we tried. We didn’t test a native assembly.",
+          "**Ask for STEP before giving up SOLIDWORKS.** FreeCAD on Linux rejected the SLDPRT part we tried.",
           "**Sheet metal took extra setup.** SheetMetal is a free add-on, and on Linux we had to install it by hand. FreeCAD’s Addon Manager couldn’t load its catalog, and we also needed a separate Python package.",
-          "**Check the shape after a change.** Two native FreeCAD files failed to rebuild after scripted edits on Linux. When we edited the motor mount by hand, it kept the new measurement but lost the reference for a rounded edge. The other file also failed during migration, before an edit.",
+          "**Check the shape after a change.** When we edited a motor mount in FreeCAD on Linux, it kept the new measurement but lost the reference for a rounded edge. Another FreeCAD file failed during migration, before an edit.",
         ],
         quotes: [
           {

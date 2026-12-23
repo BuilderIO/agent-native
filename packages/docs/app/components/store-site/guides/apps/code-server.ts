@@ -7,24 +7,23 @@ export const codeServer: AppGuide = {
   path: "/apps/reviews/code-server/",
   title: "VS Code (OSS) review 2027: Can it replace Visual Studio Code?",
   description:
-    "VS Code (OSS) suits people who want one workspace they can reach from any browser. Keep VS Code if you need Microsoft’s Python, C# or C++ extensions.",
+    "VS Code (OSS) lets you customize the open-source editor with mods and Open VSX extensions. Keep VS Code if you need Microsoft’s Python, C# or C++ extensions.",
   edition:
     "December 2026 · VS Code (OSS), code-server 4.151.0 · Hosted on Windows, macOS or Linux, used in a browser",
-  choice:
-    "The free, open-source way to run VS Code on your own server and use it in a browser",
+  choice: "An open-source VS Code you can customize down to the layout",
   reason:
-    "VS Code (OSS) looks and works like the editor you know, because it’s built from the same open code. Your files, terminal and extensions stay on one computer. You can open them from another laptop or a tablet.",
+    "VS Code (OSS) looks and works like the editor you know, because it’s built from the same open code. If you host code-server yourself, you can reach the same files, terminal and extensions from another laptop or a tablet.",
   verdict: {
     intro:
-      "VS Code (OSS) is the VS Code editor in a browser window instead of an app. It runs on a computer you choose, and any laptop or tablet that can reach that computer opens the same files, terminal and settings.",
+      "VS Code (OSS) opens inside Agent-Native. You can move your tabs to the side, change the layout or edit the source yourself. For this review we tested code-server 4.151.0 in a browser.",
     good: [
-      "**You already know how to use it.** The file list, debugger, Git panel and merge editor are where VS Code has them, and Copilot is built in, though we didn’t sign in to try it. You can copy your VS Code settings and shortcuts over too.",
+      "**You already know how to use it.** The file list, debugger, Git panel and merge editor are where VS Code has them, and Copilot is built in. You can copy your VS Code settings and shortcuts over too.",
       "**You set up your tools once.** Every other screen is then a way in, including an iPad with a keyboard. Several people keep it on a home server or a rented one.",
       "**All of it is open.** You can read the source, change the editor itself and host a copy for each person on a team. Microsoft’s terms don’t allow offering its own VS Code server as a service.",
     ],
     bad: [
       "**Some of Microsoft’s own extensions are missing.** Pylance, the C# and C++ tools, Live Share and Remote SSH aren’t in the catalog it uses. We found 36 of VS Code’s 50 most installed extensions there, so check yours first.",
-      "**You look after the server.** Anyone who gets in can run commands on that computer. Keep the password on, and use SSH or an encrypted web address to reach it from outside your home.",
+      "**If you host it yourself, you look after the server.** Anyone who gets in can run commands on that computer. Keep the password on, and use SSH or an encrypted web address to reach it from outside your home.",
       "**The browser gets in the way at times.** It keeps some shortcuts for itself unless you install VS Code (OSS) as an app from Chrome. On an iPad, Safari can pause the editor when you switch away.",
     ],
   },
@@ -46,13 +45,13 @@ export const codeServer: AppGuide = {
   ],
   originalLead: "/store-preview/guides/code-server-review/c-vs-main.webp",
   headline: "What is VS Code (OSS) like next to VS Code?",
-  body: "At first you may not notice a difference. The file list, search, Git panel, debugger, terminal and settings are where you’d expect. **What changes is where it runs.** VS Code is an app on the computer in front of you. VS Code (OSS) is a small server, called code-server, that you open in a browser. It can run on your own computer, a spare one at home, or one you rent. From our Store, it opens a project on the computer you’re using.",
+  body: "At first you may not notice a difference. The file list, search, Git panel, debugger, terminal and settings are where you’d expect. **What changes is where it runs.** The Store edition runs code-server locally and opens your project inside Agent-Native. You can also host code-server yourself and reach it from a browser on another computer.",
   result:
     "That’s what people like about it. You set up your tools once, on one computer, and every other screen becomes a way in. In 2021, one person said they’d run it at home for a couple of years and edited from wherever they were.",
-  snag: "Two things take getting used to. The first is Microsoft’s own extensions: some of the best known, including Pylance and Live Share, aren’t in the catalog it uses. The second is that you’re in charge of the server. Anyone who gets in can run commands on that computer, so keep the password on and don’t put it on the open internet without encryption.",
+  snag: "Two things take getting used to. The first is Microsoft’s own extensions: some of the best known, including Pylance and Live Share, aren’t in the catalog it uses. The second comes up if you host your own server. Anyone who gets in can run commands on that computer, so keep the password on and don’t put it on the open internet without encryption.",
   comparison: "Features: can VS Code (OSS) replace VS Code?",
   tradeoff:
-    "For writing, running and debugging code, yes. The two share the same core, so most rows below match. **The gaps are mostly Microsoft’s own extensions, not the editor.** That’s why live collaboration and dev containers take more setup. VS Code can run in a browser too, so that alone isn’t a reason to switch. The better reasons are that VS Code (OSS) is fully open source, has its own password sign-in, and lets you host copies for other people. Microsoft’s terms don’t allow that for its own server.",
+    "VS Code (OSS) can replace VS Code for writing, running and debugging code. The two share the same core, so most rows below match. **The gaps are mostly Microsoft’s own extensions, not the editor.** That’s why live collaboration and dev containers take more setup. VS Code can run in a browser too, so that alone isn’t a reason to switch. The better reasons are that VS Code (OSS) is fully open source, has its own password sign-in, and lets you host copies for other people. Microsoft’s terms don’t allow that for its own server.",
   stories: [
     {
       kind: "story",
@@ -278,7 +277,7 @@ export const codeServer: AppGuide = {
         },
         {
           text: [
-            "**Works well:** One person who keeps it in a browser tab says even the shortcuts work perfectly.",
+            "**Works well:** One person who uses the editor in a browser says even the shortcuts work perfectly.",
           ],
         },
         {
@@ -319,6 +318,11 @@ export const codeServer: AppGuide = {
     "**Switch to VS Code (OSS) if you want your whole workspace on one computer and a browser to reach it from**, or if you want VS Code’s editor with its source fully open. **Stay with VS Code if you always sit at the same computer**, or depend on Microsoft’s extensions for Python, C# or C++. If you only want to code from a tablet now and then, try VS Code’s free web version first. To decide, list the five extensions you use most and look for each one on Open VSX.",
   feedback:
     "The grades cover features, development and, where it’s graded, user feedback. Speed isn’t graded. Development is the share of the last 12 full months that brought a finished release. Compatibility doesn’t apply, because both apps edit the same ordinary files. Features come from each maker’s documentation and code, and our own test of VS Code (OSS) on a Mac in December 2026. We didn’t sign in to any AI tool in that test.",
+  method: [
+    [
+      "A Claude model wrote this review, and Gemini and Muse models helped sort the user reviews. Their makers, Anthropic, Google and Meta, all make coding agents that compete with GitHub Copilot, one of the coding agents in VS Code.",
+    ],
+  ],
   original: "vs-code",
   studies: {},
   questions: [
@@ -396,11 +400,6 @@ export const codeServer: AppGuide = {
           text: "I could instantly get set up with most languages by installing an extension",
           source: "Hacker News, April 2024",
           href: "https://news.ycombinator.com/item?id=40034438",
-        },
-        {
-          text: "But the sole focus of every update is more and more slop. It's so much buggier and unstable.",
-          source: "Bluesky, April 2026",
-          href: "https://bsky.app/profile/squidz84.bsky.social/post/3mkiwfjfqgc2d",
         },
       ],
     },

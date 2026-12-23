@@ -32,14 +32,11 @@ export function fileTableMarkdown({ columns, rows, caption }: FileResults) {
 
 /** The good and bad points, on a review and on an alternatives page. */
 export function pointsMarkdown({ good, bad }: Verdict, level: string) {
-  const list = (points: string[]) =>
-    points.map((point) => "- " + point).join("\n");
-  return [
-    level + " " + reviewCopy.good,
-    list(good),
-    level + " " + reviewCopy.bad,
-    list(bad),
-  ];
+  const list = (label: string, points: string[]) =>
+    points.length
+      ? [level + " " + label, points.map((point) => "- " + point).join("\n")]
+      : [];
+  return [...list(reviewCopy.good, good), ...list(reviewCopy.bad, bad)];
 }
 
 export function studyMarkdown(study: Study | StoryStudy) {

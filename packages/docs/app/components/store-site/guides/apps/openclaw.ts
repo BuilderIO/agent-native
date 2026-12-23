@@ -70,9 +70,14 @@ export const openclaw: AppGuide = {
   takeaway:
     "**OpenClaw makes sense if you enjoy running your own things** and have small jobs that repeat. Give it a separate computer or account, and make “Ask me” the default. **Stay with Manus if you want a finished report** with no maintenance, or work that carries on after you close your laptop.",
   feedback:
-    "OpenClaw’s grades cover features, development and what people say about it. Speed isn’t graded yet. Feature grades come from each maker’s documentation. They count what the app can do, not how well it does it, which depends on the model you connect. Development is the share of the last 12 full months with a public release.",
+    "OpenClaw’s grades cover features and development. Speed and user feedback aren’t graded. Feature grades come from each maker’s documentation. They count what the app can do, not how well it does it, which depends on the model you connect. Development is the share of the last 12 full months with a public release.",
   activity:
     "**OpenClaw changes constantly.** From June to November 2026, its public code got more than 7,000 changes a month, and it had a release in each of the last 12 full months. The count includes automated changes. The chart covers the original project, not the simpler edition in the Agent-Native Store.",
+  method: [
+    [
+      "A Claude model wrote this review, and Gemini and Muse models helped sort the user reviews. Their makers, Anthropic, Google and Meta, all offer AI assistants that compete with OpenClaw and Manus.",
+    ],
+  ],
   original: "manus",
   stories: [
     {

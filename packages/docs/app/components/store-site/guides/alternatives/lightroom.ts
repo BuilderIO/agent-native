@@ -79,18 +79,10 @@ export const lightroomAlternatives: AlternativesGuide = {
           source: "Mac App Store, 2024",
           url: "https://apps.apple.com/gb/app/id1451544217?see-all=reviews",
         },
-        {
-          kind: "bad",
-          text: "I always used Lightroom with photoshop but moving it to a subscription stinks and I don’t use it enough to justify paying for that forever.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/chrishouston.bsky.social/post/3mvq5z5eftk2t",
-        },
-        {
-          kind: "good",
-          text: "I wish more AI tools were like the RAW denoise in Lightroom - a wild technological improvement that breathed new life into my old cameras…",
-          source: "Bluesky, 2024",
-          url: "https://bsky.app/profile/reckless.bsky.social/post/3ld2wyfutds2u",
-        },
+      ],
+      link: [
+        "Visit Adobe Lightroom",
+        "https://www.adobe.com/products/photoshop-lightroom.html",
       ],
       questions: [
         {
@@ -184,12 +176,6 @@ export const lightroomAlternatives: AlternativesGuide = {
           "**It's unfinished.** Its makers call it alpha, and people report bugs and crashes. There's no online copy of your library either, so back it up yourself.",
         ],
         quotes: [
-          {
-            kind: "good",
-            text: "Lightcraft seems to work really well, finally having a Lightroom alternative after years.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/ssp.sh/post/3mxe4ip2zpc2a",
-          },
           {
             kind: "bad",
             text: "I thought LightCraft was cool until I tried masking. It was really bad.",

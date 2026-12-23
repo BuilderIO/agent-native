@@ -20,9 +20,9 @@ export const univer: AppGuide = {
     intro:
       "Univer Sheets is **a good find if you’re building an app that needs a spreadsheet in it**. If you just want to open and edit workbooks, choose something else.",
     good: [
-      "**It works inside your own page.** We put it in a sample quote form. When a script changed a quantity in the sheet, the total and deposit beside it changed too.",
-      "**It got our sums right.** A script typed nine formulas, including newer ones such as XLOOKUP and FILTER, and every answer was correct.",
-      "**Deleting filtered rows left the hidden ones alone.** A script ran this on a short sales list, and every hidden row was still there afterward.",
+      "**It works inside your own page.** In our sample quote form, changing a quantity in the sheet updated the total and deposit beside it.",
+      "**It got our sums right.** Every formula we tried gave the correct answer, including newer ones such as XLOOKUP and FILTER.",
+      "**Deleting filtered rows left the hidden ones alone.** In our short sales list, every hidden row was still there afterward.",
       "**The core is free, even in a product you sell.** That covers formulas, sorting, filtering, comments and color rules.",
     ],
     bad: [

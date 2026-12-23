@@ -56,12 +56,6 @@ export const acrobatAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=26753802",
         },
         {
-          kind: "good",
-          text: "Acrobat is much better at OCR of scanned documents than it used to be…",
-          source: "Bluesky, 2024",
-          url: "https://bsky.app/profile/ianhecht.com/post/3lcnlczk2hc2w",
-        },
-        {
           kind: "bad",
           text: "It's way more fiddly and easy to screw up than one would expect.",
           source: "Hacker News, 2025, on redaction",
@@ -160,12 +154,6 @@ export const acrobatAlternatives: AlternativesGuide = {
             url: "https://news.ycombinator.com/item?id=50065902",
           },
           {
-            kind: "good",
-            text: "Finally an open-source PDF reader with all the functionalities we need!",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/gonzalezgarcia.bsky.social/post/3mxmuyaalh22e",
-          },
-          {
             kind: "bad",
             text: "Since 0.23.0 page content renders soft. 0.22.0 with the same file and zoom is sharp, so I went back to 0.22.0 for now.",
             source: "GitHub, 2026",
@@ -219,6 +207,26 @@ export const acrobatAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can you send a PDF from PdfCraft to someone who uses Acrobat?",
+    table: {
+      columns: [
+        "Opens cleanly in Acrobat",
+        "Both changes kept",
+        "Looks right in both apps",
+        "How we saved it",
+      ],
+      graded: 2,
+      rows: [{ app: "PdfCraft", cells: [35, 35, 35, "Command-line tool"] }],
+      caption:
+        "Out of the same 35 PDFs. Opening cleanly means no new error, repair message or question about saving. The grade counts only the copies that passed all three checks.",
+    },
+    body: "**All 35 of ours opened, with both changes in place.** We turned the first page and deleted the second in 35 public PDFs, then opened each copy in Acrobat beside the original. Acrobat didn’t ask to repair any of them. We made the copies with PdfCraft’s command-line tool, where you type instructions instead of clicking in a window, and looked at 139 of their 1,760 pages.\n\n**Keep the original of any signed PDF.** Changing pages can invalidate a digital signature, which is there to show that nobody has changed the file. Acrobat said the US Constitution’s certification was valid on the original and invalid on our copy because the file had changed, even though the copy opened and looked right. If you need to change pages, do it before anyone signs.\n\n**PdfCraft’s A covers only those two changes.** It tells you nothing about text you’ve edited, forms you’ve filled in or pages you’ve redacted. Open those in Acrobat before you send them.\n\nAcrobat’s A is for setting the PDF standard, because Adobe created PDF. We didn’t measure it.",
+    evidence: {
+      label: "How the Government Publishing Office signs its PDFs",
+      href: "https://www.govinfo.gov/about/authentication",
     },
   },
 };

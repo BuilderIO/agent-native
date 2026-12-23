@@ -25,19 +25,12 @@ export const openslide: AppGuide = {
       caption: "Open Slide with a NASA slide and its Format panel.",
       source: "https://svs.gsfc.nasa.gov/14175",
     },
-    {
-      src: "/store-preview/guides/openslide-review/galaxy-powerpoint.webp",
-      alt: "The same NASA slide in PowerPoint for Mac, with a ribbon of tools across the top and speaker notes below",
-      caption:
-        "PowerPoint for Mac with the same slide. Used with permission from Microsoft.",
-      source: "https://svs.gsfc.nasa.gov/14175",
-    },
   ],
   verdict: {
     intro:
       "Making a deck in Open Slide is mostly giving directions: you say what the talk needs, your AI agent builds the pages and you tidy them up in your browser. It suits a new talk you’ll give yourself, and it’s a poor fit for decks other people have to edit.",
     good: [
-      "**It uses the AI you already have.** Open Slide’s documentation says it works through your Claude Code or Codex login, so there’s no second AI bill. You can leave notes all over a deck and have your agent deal with them together. We haven’t tried that part, so we can’t say how good its slides are.",
+      "**It uses the AI you already have.** Open Slide’s documentation says it works through your Claude Code or Codex login, so there’s no second AI bill. You can leave notes all over a deck and have your agent deal with them together. How good the slides are will depend on your agent.",
       "**Small fixes don’t need the agent.** Retype a heading, change its size or color, or drag a picture to a better spot yourself. You can also change the typeface for the whole deck at once, if its slides were built to share fonts.",
       "**The presenter window is made for speaking.** It shows your notes, a timer and what’s coming next. You can enlarge the notes, turn the screen black or type a number to jump to a slide. Rehearse before a video call, though. One person reports that the talk ends if the shared window leaves full screen.",
       "**You can hand a deck over in several ways.** Save it as a web page, a PDF or a PowerPoint file, and none of them costs extra. Use a browser other than Safari when you want a PDF.",
@@ -56,7 +49,7 @@ export const openslide: AppGuide = {
   snag: "Getting there isn’t PowerPoint-simple. You install Node.js, type three commands and leave a terminal window open while you work. A desktop app is listed as coming soon.",
   comparison: "Features: can Open Slide replace PowerPoint?",
   tradeoff:
-    "For your own talks, it can. **For decks that pass between people, it can’t.** There’s no working together live and no way to open a PowerPoint file. Transitions and presenter view are there. Comments are notes to your agent, not a conversation with colleagues.",
+    "Open Slide can stand in for PowerPoint when the talk is yours alone. **For decks that several people need to edit, stick with PowerPoint.** There’s no working together live and no way to open a PowerPoint file. Transitions and presenter view are there. Comments are notes to your agent, not a conversation with colleagues.",
   compatibility: {
     heading: "Can you bring your old decks into Open Slide?",
     body: "No. It can’t open PowerPoint, Keynote or Pitch files, so old slides have to be rebuilt. Slides are always widescreen, too. **If you live in an archive of old decks, that settles it.**",
@@ -145,10 +138,7 @@ export const openslide: AppGuide = {
           href: "https://svs.gsfc.nasa.gov/14175",
         },
         " · ",
-        {
-          text: "PowerPoint pictures used with permission from Microsoft",
-          href: "https://www.microsoft.com/en-us/legal/copyright/permissions",
-        },
+        "PowerPoint pictures are our own screenshots.",
       ],
     },
     {
@@ -223,10 +213,7 @@ export const openslide: AppGuide = {
           href: "https://svs.gsfc.nasa.gov/14175",
         },
         " · ",
-        {
-          text: "PowerPoint pictures used with permission from Microsoft",
-          href: "https://www.microsoft.com/en-us/legal/copyright/permissions",
-        },
+        "PowerPoint pictures are our own screenshots.",
       ],
     },
   ],

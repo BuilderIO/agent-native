@@ -12,8 +12,6 @@ const wallet = {
   text: "IT-Wallet by Designers Italia",
   href: "https://github.com/italia/design-it-wallet-ux-resources",
 };
-const patterns =
-  "https://bsky.app/profile/procodesoftware.bsky.social/post/3n2zle5e6ec23";
 
 export const figcraft: AppGuide = {
   id: "figcraft",
@@ -28,14 +26,14 @@ export const figcraft: AppGuide = {
     intro:
       "FigCraft is a free design app for Mac, Windows and Linux. It feels a lot like Figma, but it runs on your own computer and works offline. **It’s a great fit for a new project that you’ll design by yourself.** Think harder if your team shares a library, or if someone expects a Figma file at the end.",
     good: [
-      "**You can show how an app will work, not just how it looks.** In the web version, we linked two screens of a food app, pressed play and clicked from a recipe to its comments. Select a layer and a developer gets its size, font and color, with code to copy.",
-      "**Most Figma files should open.** With FigCraft’s command-line tool, 20 of the 21 public designs we tried did, and 15 looked right. The others had small faults, such as a button label on two lines or a headline that came out too heavy. Install a design’s fonts first, or FigCraft swaps in others.",
+      "**You can show how an app will work, not just how it looks.** In the web version, you can link two screens of a food app, press play and click from a recipe to its comments. Select a layer and a developer gets its size, font and color, with code to copy.",
+      "**Most Figma files should open.** Nearly all the public designs we tried did, and most looked right. The others had small faults, such as a button label on two lines or a headline that came out too heavy. Install a design’s fonts first, or FigCraft swaps in others.",
       "**There’s very little to relearn.** The auto layout settings for direction, size, gap and padding sit where Figma puts them. You don’t have to make an account to start.",
     ],
     bad: [
-      "**The trip back to Figma is rough.** We saved those 20 designs as Figma files with the command-line tool, and 14 of them lost layers. The one we opened in Figma had no header, no text and only one button on its first screen. FigCraft’s own format, .figcraft, holds on to far more, so work in that.",
+      "**The trip back to Figma is rough.** Most of the designs we saved as Figma files lost layers. The one we opened in Figma had no header, no text and only one button on its first screen. FigCraft’s own format, .figcraft, holds on to far more, so work in that.",
       "**Sharing takes more care than in Figma.** There are no team accounts, and sharing online puts your file on the project’s public server unless you set up your own. A prototype you export for a client leaves out scrolling and overlays. The edition in our Store has no live sessions at all.",
-      "**It’s an alpha, with the gaps you’d expect.** The makers say it’s about halfway to replacing paid tools for real work. The one design that wouldn’t open in the command-line tool was an 86 MB kit, and Figma’s plugins don’t run. Some people have reported lag or jumpy zooming, and the makers have released a speed-up since the lag report.",
+      "**It’s an alpha, with the gaps you’d expect.** The makers say it’s about halfway to replacing paid tools for real work. An 86 MB kit wouldn’t open for us, and Figma’s plugins don’t run. Some people have reported lag or jumpy zooming, and the makers have released a speed-up since the lag report.",
     ],
   },
   edition:
@@ -123,8 +121,7 @@ export const figcraft: AppGuide = {
   },
   takeaway:
     "**Switch to FigCraft if you design on your own and you’re starting something new.** A portfolio, a side project or an app idea is a great place to begin.\n\n**Stay with Figma if you rely on plugins, your team shares a library, or a client expects a Figma file at the end.** You’d have to check every file before it goes out.",
-  feedback:
-    "People like that FigCraft feels familiar and costs nothing. The complaints are about missing pieces after an import, such as pattern fills, and lag.",
+  feedback: "People like that FigCraft feels familiar and costs nothing.",
   method: [
     [
       "We tried FigCraft 0.21.0 in two ways. The windows, the prototype and the comment come from its web version. We tried opening 21 public Figma files with its command-line tool, saved copies of the 20 that opened and exported the pictures we compared. We haven’t repeated those checks in the desktop app.",
@@ -189,7 +186,7 @@ export const figcraft: AppGuide = {
       kind: "images",
       id: "older-files",
       heading: "Can you bring in your Figma files?",
-      body: "Usually, including old ones. **This food app from 2022 opened with every photo and color in place**, both in FigCraft’s web version and in the command-line tool that exported this picture. If you use pattern fills, check those. One designer’s file came in with a message that patterns weren’t supported. You can now make patterns in FigCraft, but its notes say they’re left out when you save a Figma file.",
+      body: "Usually, including old ones. **This food app from 2022 opened with every photo and color in place**, both in FigCraft’s web version and in the command-line tool that exported this picture. If you use pattern fills, check those. You can make patterns in FigCraft, but its notes say they’re left out when you save a Figma file.",
       images: [
         {
           label: "FigCraft",
@@ -316,9 +313,9 @@ export const figcraft: AppGuide = {
     ],
     [
       "Does FigCraft support pattern fills?",
-      "**Partly.** You can make them, but they’re left out when you save a Figma file. One designer’s imported file also came in with a message that patterns weren’t supported.",
-      "The designer’s post",
-      patterns,
+      "**Partly.** You can make them, but they’re left out when you save a Figma file.",
+      "What FigCraft keeps in a Figma file",
+      fc + "docs/file-format-parity.md",
     ],
     [
       "Does the FigCraft in your Store do everything the full app does?",

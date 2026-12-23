@@ -146,21 +146,6 @@ export const powerpoint: GuideData = {
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=31672767",
         },
-        {
-          text: "As a hard of hearing person I love them, but know it's a turn off for some others.",
-          source: "Bluesky, 2026, on PowerPoint’s automatic subtitles",
-          href: "https://bsky.app/profile/saskchemprof.bsky.social/post/3mzob4f4rx22n",
-        },
-        {
-          text: 'I hate how when you sometimes import a graphic into PowerPoint, it like "suggests" some improvement. There\'s an option to turn it off ONLY until you restart the app.',
-          source: "Bluesky, 2024",
-          href: "https://bsky.app/profile/ajsteinmetz.com/post/3lbcvdtqf722c",
-        },
-        {
-          text: "asked Copilot to take some text and turn it into some Powerpoint slides and I was shocked by how bad it was",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/aessaji.bsky.social/post/3mbsmrdz5dk2q",
-        },
       ],
     },
     {
@@ -255,5 +240,5 @@ export const powerpoint: GuideData = {
   takeaway:
     "**Stay with PowerPoint** if several people edit the same deck, or if you depend on macros or video. If you only present now and then, try the free web version before paying.\n\n**Choose DeckCraft** if you want to stop paying and keep your existing decks. It suits people who write their own slides and present from their own computer. Keep the originals while you get used to it.\n\n**Choose Open Slide** if you start most decks from scratch, already use an AI coding agent and care more about design than about PowerPoint files.",
   method:
-    "We used one NASA presentation in every app, then compared 26 openly shared PowerPoint decks, 836 slides in all, as drawn by Microsoft’s web version and by the command-line tool in DeckCraft 0.20.0, not its window. Every deck opened with the right number of slides, and the text matched on 94% of them. Decks came from NASA and public GitHub projects, including lectures, conference talks and Chinese-language slides. The Mac we used lacked some of their fonts. The same tool saved 30 decks, and we compared their contents before and after. Words matched in 29, notes in all 30, and all 1,474 animations were still there, though in six decks some had changed inside. Three decks saved again from DeckCraft’s window matched the tool’s files exactly. We then opened all 30, and Open Slide’s export, in PowerPoint for Mac, and looked closely at a few slides in two of them and in Open Slide’s export. In 27 we also changed a word, saved and opened the deck again. That worked in 26. In a Chinese-language deck, PowerPoint removed content it couldn’t read. Open Slide can’t open the NASA deck, so we rebuilt 14 of its slides there with a script. We haven’t judged slides an AI agent writes.\n\nUser comments come from the Mac App Store, Hacker News, Bluesky, Reddit and GitHub. Counts leave out bug trackers, where people go when something is wrong. Prices were checked on each maker’s site. Performance is ungraded because the demanding jobs haven’t been timed.",
+    "We used one NASA presentation in every app, then compared 26 openly shared PowerPoint decks, 836 slides in all, as drawn by Microsoft’s web version and by the command-line tool in DeckCraft 0.20.0, not its window. Every deck opened with the right number of slides, and the text matched on 94% of them. Decks came from NASA and public GitHub projects, including lectures, conference talks and Chinese-language slides. The Mac we used lacked some of their fonts. The same tool saved 30 decks, and we compared their contents before and after. Words matched in 29, notes in all 30, and all 1,474 animations were still there, though in six decks some had changed inside. Three decks saved again from DeckCraft’s window matched the tool’s files exactly. We then opened all 30, and Open Slide’s export, in PowerPoint for Mac, and looked closely at a few slides in two of them and in Open Slide’s export. In 27 we also changed a word, saved and opened the deck again. That worked in 26. In a Chinese-language deck, PowerPoint removed content it couldn’t read. Open Slide can’t open the NASA deck, so we rebuilt 14 of its slides there with a script. We haven’t judged slides an AI agent writes.\n\nWe count reports from Hacker News. We also quote GitHub issues to illustrate problems, but they don’t count toward a grade. Prices were checked on each maker’s site. Performance is ungraded because the demanding jobs haven’t been timed.",
 };

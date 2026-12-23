@@ -59,6 +59,11 @@ export const effectcraft: AppGuide = {
     "**Choose EffectCraft if you make graphics for your own channel or company and the subscription is what bothers you.** Stay with After Effects if clients send you projects, if a paid plug-in is part of your style, or if a late delivery would cost you the client. EffectCraft’s own makers call it an alpha and don’t recommend it for client work yet.",
   feedback:
     "Missing or broken tools came up often in the EffectCraft reports we sampled. Users also reported interface glitches and crashes, so save often.",
+  method: [
+    [
+      "Our film used seven clips. We measured memory while exporting with the command line tool, not in the app itself. The seven GitHub reports we checked about memory were all still open on December 22, 2026, and we don’t know how common the problem is. We tried switching the glow off only on the opening title.",
+    ],
+  ],
   original: "after-effects",
   studies: {},
   stories: [
@@ -166,14 +171,14 @@ export const effectcraft: AppGuide = {
     intro:
       "EffectCraft is for people whose hands already know After Effects. The layers, the keyframes and the shortcuts you use most are where you’d reach for them, and it’s free. It first came out in October 2026, so think of it as a place to make your own work, not somewhere to send a client’s.",
     good: [
-      "**You can take a film from start to finish in it.** We made a one-minute piece with seven clips, animated titles and a chart, and exported it as a normal H.264 video. A second export came out exactly the same.",
+      "**You can take a film from start to finish in it.** Our one-minute film with animated titles and a chart exported as H.264. A second export came out exactly the same.",
       "**You can use it where After Effects isn’t an option.** It opens in a browser and runs on Linux, though one person on Linux with an older graphics card had to wait for every drag. Another turned to it because their version of macOS is too old for the latest After Effects.",
       "**It’s upfront about what won’t survive.** When you save a copy for After Effects, it lists what will be left out first. Ours named the color grade, the vignette and a light font style. When we opened the copy in After Effects 27, the color grade and the light font style were gone.",
     ],
     bad: [
-      "**Exporting can take a lot of memory.** With the command line tool, the first 15 seconds of our film took more than 5 GB and the full minute about 8. We didn’t measure the app itself. Reports on GitHub from at least seven people say memory keeps climbing or runs out while rendering. The seven we checked were all still open on December 22, 2026, and we don’t know how common it is.",
+      "**Exporting can take a lot of memory.** The first 15 seconds of our film took more than 5 GB and the full minute about 8. At least seven people on GitHub say memory keeps climbing or runs out while rendering.",
       "**The looks you’ve paid for stay behind.** It can’t run After Effects plug-ins or load .ffx presets. One fan says the built-in glow isn’t good enough for professional work and wants the Deep Glow plug-in, or something like it.",
-      "**A copy for After Effects needs checking, and maybe fixing.** Our clips, titles, chart and keyframes came through once we’d linked the footage again. But both titles with a glow turned the whole picture black. Switching the glow off fixed the opening title, the only one we’ve tried so far. Send a finished movie along with the copy.",
+      "**A copy for After Effects needs checking, and maybe fixing.** Our clips, titles, chart and keyframes came through once we’d linked the footage again. But both titles with a glow turned the whole picture black. Switching the glow off fixed the opening title. Send a finished movie along with the copy.",
     ],
   },
   notes: {},

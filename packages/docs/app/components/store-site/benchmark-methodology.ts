@@ -1,5 +1,4 @@
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
-import { lettersNeedRecheck } from "./store-community-data";
 import { benchmarkFields, defaults, weightsText } from "./store-scoring";
 
 const docs =
@@ -35,7 +34,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: topic(0),
         explanation:
-          "We give the most weight to tasks we can verify in the original app. Full support earns one point, partial support or a required mod earns half, and missing support earns zero. The score is the points as a share of the list. Every “yes” needs a source or a test of our own. Without one, the row counts as unknown. When more than one row in five is unknown, we give no grade. Otherwise we work out the score without the unknown rows and again as if the app lacked those features. If both earn the same letter we show the lower number, and if not we give no grade. Some guides also have a longer list of features we checked for one app, which can lower that app’s grade but never raise it.",
+          "We give the most weight to tasks we can verify in the original app. Full support earns one point, partial support or a required mod earns half, and missing support earns zero. Every row counts the same, and the score is the points as a share of the list. The list can include things readers need that the original doesn’t do. Being able to read the source code isn’t counted here. Every “yes” needs a source or a test of our own. Without one, the row counts as unknown. When more than one row in five is unknown, we give no grade. Otherwise we work out the score without the unknown rows and again as if the app lacked those features. If both earn the same letter we show the lower number, and if not we give no grade. Some guides also have a longer list of features we checked for one app, which can lower that app’s grade but never raise it.",
         sources: [
           ["Feature checks", evidence + "README.md#feature-checks"],
           ["Comparison data", docs + "app/lib/store-report.server.ts"],
@@ -56,7 +55,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: topic(2),
         explanation:
-          "We don’t show speed grades yet, and speed doesn’t count toward the overall grade. Pages with timings show the times themselves. We time desktop-first products in their desktop apps, web-first products in a browser and command-line tools in a terminal. We exclude timings when we can’t confirm which edition ran. When we grade speed, an app will need at least three tasks that match the other apps’, with at least three valid rounds of each. We’ll take its middle time for each task and divide it by the fastest app’s middle time. We’ll combine those ratios with a geometric mean, and the score will be 100 divided by that mean. Taking twice as long will earn 50. Desktop editor timings use the first captured readable text and first visible edit on the M2 Pro. We gave Claude Code and OpenCode the same tasks and checked for the same results. Local scripts used each client’s own protocol. No AI model ran.",
+          "No app has a speed grade, and speed doesn’t count toward the overall grade. Pages with timings show the times themselves. We time desktop-first products in their desktop apps, web-first products in a browser and command-line tools in a terminal. We exclude timings when we can’t confirm which edition ran. A speed grade takes at least three different tasks that match the other apps’, with at least three valid rounds of each. The rule divides an app’s middle time for each task by the fastest app’s, combines those ratios with a geometric mean, and scores 100 divided by that mean. Taking twice as long earns 50. Desktop editor timings use the first captured readable text and first visible edit on the M2 Pro. We gave Claude Code 2.1.353 and OpenCode 1.19.6 the same two scripted tasks and checked for the same results. Local scripts used each client’s own protocol. No AI model ran, so those times say nothing about the code either one writes.",
         sources: [
           ["Timing rules", components + "store-fieldwork.tsx"],
           ["Client trials", evidence + "fieldwork/dev/README.md"],
@@ -76,9 +75,9 @@ export const methodSections: MethodSection[] = [
       },
       {
         topic: topic(4),
-        explanation: `We need 40 firsthand reports in total across the sources we count. Bug trackers and support forums don’t count. Positive reports earn one point, mixed reports half and negative reports zero, and the score is the average out of 100. We work out the letter again without each source in turn, and give no grade if any result is more than one letter away. With 40 reports, the score is good to about 15 points either way. We changed this rule on December 22, 2026, because a few posts could switch a whole source on or off. ${lettersNeedRecheck ? "An app has no grade until we’ve rechecked it under the new rule." : "We’re rechecking every app under the new rule. Until we get to one, it keeps its earlier grade, which needed 40 reports from a single source."} People with strong opinions may be overrepresented.`,
+        explanation:
+          "A grade needs 40 firsthand reports in total. Positive reports earn one point, mixed reports half a point and negative reports zero. We average the points and multiply by 100. We leave out each source in turn. If at least 20 reports remain and the letter moves by more than one grade, we show no letter. If the letter moves that far but fewer than 20 reports remain, we keep the grade and name the main source beside it. We also name the source when it accounts for every report. With 40 reports, the score is good to about 15 points either way. We changed the rule on December 22, 2026, because a few posts could switch a whole source on or off. On December 23, we added the 20-report minimum for this check, because a handful of reports can’t show that a source changes the grade. People with strong opinions may be overrepresented.",
         sources: [
-          ["How we found reports", evidence + "fieldwork/README.md"],
           [
             "Source counts",
             evidence + "community/december/feedback-counts.json",
@@ -88,7 +87,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "How we collect reports",
         explanation:
-          "For the apps we’ve rechecked, we searched Hacker News and Bluesky for each app’s name, sometimes with a word such as “browser” or “app” added, and read posts from dates we set before scoring, or every post the search returned for less-discussed apps. Those searches missed some posts, partly because Bluesky cut long results short. The set dates are March 10 and September 10 from 2023 to 2026. For less-discussed apps, we went back to January 2023, or to the app’s launch if that’s later. We read app store reviews in date order and keep the short ones. We couldn’t read some Reddit and review site posts again, so we labeled those from our own earlier summaries. Older posts can still appear as quotes without counting toward the grade.",
+          "We search Hacker News by app name, starting on March 10 and September 10 each year from 2023 to 2026. For common names like Arc, we also check for a word like “browser”. We take Linux app store reviews in date order, including short ones. On review sites, we follow the site’s own order. We count each person’s latest opinion on each site. Using an app alone doesn’t mean someone likes it. Two readers judge each report independently. A third settles disagreements. We exclude bug trackers, support forums, automated accounts and people who say they make or sell the app or a competing product.",
         sources: [
           [
             "Source counts",
@@ -98,13 +97,13 @@ export const methodSections: MethodSection[] = [
       },
       {
         topic: "Overall grades",
-        explanation: `${weightsText()} Our guides and reviews use the same rule and weights. Compatibility doesn’t apply when there are no work files to move, as with a browser, so we leave it out and share its weight among the rest. A browser with 100 for features and 90 for development scores (100 × 40 + 90 × 10) ÷ 50 = 98. The other grades still have their own columns once an app has one.`,
+        explanation: `${weightsText()} Our guides and reviews use the same rule and weights, so scores there can say “so far” too. Compatibility doesn’t apply when there are no work files to move, as with a browser, so we leave it out and share its weight among the rest. A browser with 100 for features and 90 for development scores (100 × 40 + 90 × 10) ÷ 50 = 98. The other grades still have their own columns once an app has one.`,
         sources: [["Grading code", components + "store-scoring.ts"]],
       },
       {
         topic: "Places in the ranking",
         explanation:
-          "We rank eligible open source alternatives that have a features grade. The ranking page explains why some apps don’t have a place yet. When a grade that counts is missing, the score is a weighted average of the others and says “so far”. A letter waits for every grade that applies and counts. We hold our own apps until they have a letter. We also hold a score when our file tests suggest it could change by more than 10 points. Each page checks the features people need when switching from that original, so an app we compare with several has several features grades. The ranking uses one: the original whose main job is closest to what the app’s own maker says it is. That choice doesn’t depend on the scores. Apps that show the same score share a place, and a complete grade is listed before one “so far”.",
+          "We rank eligible open source alternatives that have a features grade. The ranking page explains why some apps don’t have a place yet. When a grade that counts is missing, the score is a weighted average of the others and says “so far”. A letter waits for every grade that applies and counts. We hold our own apps until they have a letter. We also hold a score when our file tests suggest it could change by more than 10 points. Guides and reviews hold back the same scores and say why. Each page checks the features people need when switching from that original, so an app we compare with several has several features grades. The ranking uses one: the original whose main job is closest to what the app’s own maker says it is. That choice doesn’t depend on the scores. Apps that show the same score share a place, and a complete grade is listed before one “so far”.",
         sources: [
           ["Ranked apps", docs + "app/lib/store-report.server.ts"],
           ["Ranking rule", components + "store-scoring.ts"],

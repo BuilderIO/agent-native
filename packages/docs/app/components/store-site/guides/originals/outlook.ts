@@ -9,7 +9,7 @@ export const outlook: OriginalGuide = {
       src: "/store-preview/guides/outlook-alternatives/outlook-focused-inbox-setting.webp",
       alt: "Outlook’s settings window with the Focused Inbox option switched on",
       caption:
-        "Turning on Focused Inbox in Outlook’s settings. Used with permission from Microsoft.",
+        "Turning on Focused Inbox in Outlook’s settings. Picture by Microsoft.",
       source:
         "https://support.microsoft.com/en-us/office/focused-inbox-for-outlook-f445ad7f-02f4-4294-a82e-71d8964e3978",
       width: 1800,
@@ -17,7 +17,7 @@ export const outlook: OriginalGuide = {
     },
   ],
   plans:
-    "Outlook is free with ads for personal mail. Microsoft 365 plans remove the ads and start at $1.99 a month. Microsoft 365 Personal, which adds Word and Excel, costs $9.99 a month or $99.99 a year. For work, Microsoft 365 Business Basic is $7 per person a month, billed yearly. US prices, checked December 2026.",
+    "Outlook for Mac is free for personal use. Microsoft offers ad-free email for a fee. Microsoft 365 Personal includes Word and Excel and costs $9.99 a month or $99.99 a year in the US. Prices checked December 2026.",
   choices: [
     [
       "Thunderbird",

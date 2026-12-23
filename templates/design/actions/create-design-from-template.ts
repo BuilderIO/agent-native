@@ -26,6 +26,7 @@ import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js
 import { countLockedLayersAcrossFiles } from "../shared/locked-layers.js";
 import { annotateScreenHtmlForPersist } from "../shared/screen-annotation.js";
 import { sourceContentHash } from "../shared/source-workspace.js";
+import { MAX_TEMPLATE_PROMPT_CHARS } from "../shared/template-prompt.js";
 import { trackDesignCreated } from "./_design-tracking.js";
 
 type DesignTransaction = Parameters<
@@ -139,7 +140,7 @@ export default defineAction({
     prompt: z
       .string()
       .trim()
-      .max(4_000)
+      .max(MAX_TEMPLATE_PROMPT_CHARS)
       .optional()
       .describe("Optional refinement request to apply after copying"),
     targetDesignId: z

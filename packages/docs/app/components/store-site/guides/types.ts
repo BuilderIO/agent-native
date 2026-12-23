@@ -26,6 +26,8 @@ export type ImageStudy = {
   body: string;
   /** Say which model each product used when they differ. */
   models?: string;
+  /** Pictures come in twos to compare, so show two to a row. */
+  pairs?: boolean;
   images: GuideImage[];
   credit: Inline[];
 };

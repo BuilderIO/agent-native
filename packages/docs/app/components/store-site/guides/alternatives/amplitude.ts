@@ -5,7 +5,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
   slug: "amplitude",
   lead: "Price is a common reason to look beyond Amplitude, so here’s a surprise: its free plan now covers more events than PostHog’s. That makes choosing between them more interesting. Is this about price, or about how you like to work?",
   overview:
-    "Amplitude’s example shows one chart of what people bought. PostHog’s dashboard puts several charts together, so you can see how many people started a task and how many finished. **PostHog’s guides also show how to watch a recorded visit to see where someone got stuck.**",
+    "Amplitude suits people who start with a question and keep changing the chart until it’s answered. PostHog puts charts, recorded visits and error reports side by side, which suits engineers. **In either app, you can watch a recorded visit to see where someone got stuck.**",
   original: {
     intro:
       "Amplitude is a product analytics service for teams that want to know what people do before they sign up, stay or leave.",
@@ -41,15 +41,9 @@ export const amplitudeAlternatives: AlternativesGuide = {
         },
         {
           kind: "good",
-          text: "And I prefer analytics uis that support exploration and not just dashboards. That’s why I prefer to work with Amplitude.",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/timodechau.bsky.social/post/3lfb4qfnmn223",
-        },
-        {
-          kind: "good",
-          text: "Amplitude strikes me as easier to use than Google Analytics.",
-          source: "Bluesky, 2024",
-          url: "https://bsky.app/profile/keithburgoyne.bsky.social/post/3kmrnjxljjd2f",
+          text: "We’ve gotten great mileage out of Amplitude’s support for feature flags and experiments.",
+          source: "Hacker News, 2024",
+          url: "https://news.ycombinator.com/item?id=41100777",
         },
         {
           kind: "bad",
@@ -114,7 +108,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
         bad: [
           "**It’s a lot of tool for a small site.** One person who uses it almost everywhere still calls it overkill for a personal project. Another, who moved a whole team to it for its simplicity, says that’s gone.",
           "**Forget the spending limit and a mistake can be expensive.** One newcomer reported a bill of more than $10,000 in half a day in 2024. PostHog says it nearly always refunds an unexpected bill. A limit is safer, though data that arrives after you pass it can be gone for good.",
-          "**Running your own copy is a job.** One person says it works fine. Another couldn’t get it running and moved to the hosted version. PostHog doesn’t offer support for it.",
+          "**Running your own copy is a job.** PostHog doesn’t offer support for it.",
         ],
         quotes: [
           {
@@ -122,18 +116,6 @@ export const amplitudeAlternatives: AlternativesGuide = {
             text: "I'm normally not a fan of AI being shoved into products but I love it in PostHog.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=48848707",
-          },
-          {
-            kind: "good",
-            text: "You see the exact moment someone gets confused and bounces.",
-            source: "Bluesky, 2026, on recorded visits",
-            url: "https://bsky.app/profile/alvivanco.com/post/3mgiluplmv72m",
-          },
-          {
-            kind: "bad",
-            text: "But the product is too complex for me, at this stage..",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/martintale.com/post/3mg4a7a7ois2a",
           },
           {
             kind: "bad",

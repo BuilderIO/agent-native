@@ -28,11 +28,48 @@ it("gives an app with only bug reports no bar and no grade", () => {
   // oracle-change: Bug reports no longer count as user feedback, so the block says so.
   // oracle-change: Our search missed real posts, so we no longer say an app has too few reports.
   expect(v.getByText("Still collecting reports")).toBeTruthy();
-  expect(v.getByText(/^plus \d+ bug reports on GitHub/)).toBeTruthy();
+  // oracle-change: Support totals stay hidden until the feedback bar appears.
+  expect(v.queryByText(/bug reports on GitHub/)).toBeNull();
   expect(v.queryByRole("img")).toBeNull();
   expect(v.getByRole("heading", { level: 3 }).textContent).toBe(
     "What people say about " + item.name,
   );
+});
+
+it("shows feedback sources, accessible counts and support totals starting at 20", async () => {
+  const { feedbackMarkdown } = await import("./store-community-data");
+  function show(total: number) {
+    const reports = {
+      name: "Example",
+      sources: [
+        {
+          label: "Hacker News",
+          counts: [total - 3, 1, 2] as [number, number, number],
+        },
+      ],
+      bugReports: { GitHub: 7 },
+    };
+    const view = render(
+      <UserFeedback id="reports" name={reports.name} reports={reports} />,
+    );
+    return { view, markdown: feedbackMarkdown(reports) };
+  }
+  const small = show(19);
+  expect(small.view.queryByRole("img")).toBeNull();
+  for (const text of [small.view.container.textContent, small.markdown])
+    expect(text).not.toMatch(
+      /Hacker News|GitHub|19 reports|positive|mixed|negative/,
+    );
+  cleanup();
+  const visible = show(20);
+  expect(visible.view.getByRole("img").getAttribute("aria-label")).toBe(
+    "17 positive, 1 mixed, 2 negative",
+  );
+  for (const text of [visible.view.container.textContent, visible.markdown]) {
+    expect(text).toContain("20 reports");
+    expect(text).toContain("Hacker News");
+    expect(text).toContain("7 bug reports on GitHub");
+  }
 });
 
 it("requires the same repeated task for every product in a speed comparison", () => {
@@ -89,7 +126,52 @@ it("requires unique tasks and participants before awarding a speed score", () =>
     matchedTasks(["A", "B"], { ...trial, runs: [{ ...b, app: "A" }, b, b] }),
   ).toEqual([]);
   const distinct = { ...trial, runs: [{ ...a, tasks: [jump, select] }, b] };
-  expect(speedRatios(["A", "B"], distinct)).toEqual([1, 1]);
+  // oracle-change: Two shared tasks no longer earn a grade.
+  expect(speedRatios(["A", "B"], distinct)).toEqual([null, null]);
+});
+
+it("grades speed on three shared tasks, combined with a geometric mean", () => {
+  const run = (app: string, ...times: number[]) => ({
+    app,
+    tasks: times.map((ms, i) => ({ task: "Task " + i, ms: [ms, ms, ms] })),
+  });
+  const trial = {
+    summary: "",
+    method: "",
+    source: "",
+    images: [],
+    runs: [run("A", 1, 1, 8), run("B", 1, 1, 1)],
+  };
+  // The median of 1, 1 and 8 would hide the slow task. The cube root of 8 doesn’t.
+  expect(speedRatios(["A", "B"], trial)).toEqual([expect.closeTo(2, 10), 1]);
+  const rename = (item: ReturnType<typeof run>) => ({
+    ...item,
+    tasks: item.tasks.map((task) => ({ ...task, task: "Another task" })),
+  });
+  const again = { ...trial, runs: [run("A", 1), run("B", 1)] };
+  const extra = { ...again, runs: again.runs.map(rename) };
+  const two = { ...trial, runs: [run("A", 1, 8), run("B", 1, 1)] };
+  expect(speedRatios(["A", "B"], two)).toEqual([null, null]);
+  // Another trial’s tasks count only when it’s marked as graded.
+  expect(speedRatios(["A", "B"], two, [extra])).toEqual([null, null]);
+  expect(speedRatios(["A", "B"], two, [{ ...extra, graded: true }])).toEqual([
+    expect.closeTo(2, 10),
+    1,
+  ]);
+  // Timing the same task again doesn’t make it a third task.
+  expect(speedRatios(["A", "B"], two, [{ ...again, graded: true }])).toEqual([
+    null,
+    null,
+  ]);
+  // Two valid runs of one task aren’t enough, so only two tasks are left.
+  const short = {
+    ...trial,
+    runs: trial.runs.map((item) => ({
+      ...item,
+      tasks: item.tasks.map((task, i) => (i ? task : { ...task, ms: [1, 1] })),
+    })),
+  };
+  expect(speedRatios(["A", "B"], short)).toEqual([null, null]);
 });
 it("keeps sources and feature cells aligned with the products in each English guide", () => {
   for (const guide of alternatives) {
@@ -167,16 +249,20 @@ it("leaves speed ungraded on the Typora guide", () => {
   expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null, null]);
 });
 
-// oracle-change: The paired query study now supplies the grade. CSV export remains a separate diagnostic.
+// oracle-change: The paired query study has only two tasks, so it earns no grade. CSV export remains a separate diagnostic.
 it("separates the CSV save from database query speed", () => {
   // oracle-change: The checked guide leaves these timings out, so this reads the recorded runs.
   const data = recordedFieldwork("datagrip");
   assert.isDefined(data?.trial);
   assert.isDefined(data.grid);
-  expect(speedRatios(data.grid.apps, data.trial)).toEqual([
-    expect.closeTo((404.549 / 144.947 + 390.546 / 112.688) / 2, 4),
-    1,
+  // oracle-change: Two query tasks no longer earn a grade.
+  expect(
+    matchedTasks(data.grid.apps, data.trial).map(({ values }) => values),
+  ).toEqual([
+    [expect.closeTo(404.549, 3), expect.closeTo(144.947, 3)],
+    [expect.closeTo(390.546, 3), expect.closeTo(112.688, 3)],
   ]);
+  expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null]);
   const csv = data.additionalTrials?.[0];
   assert.isDefined(csv);
   const view = render(<WorkflowTrial trial={csv} names={data.grid.apps} />);
@@ -279,7 +365,7 @@ it.each([
   assert.isDefined(data?.grid);
   expect(data.trial).toBeUndefined();
   expect(data.additionalTrials).toBeUndefined();
-  expect(speedRatios(data.grid.apps, data.trial, slug)).toEqual(
+  expect(speedRatios(data.grid.apps, data.trial)).toEqual(
     data.grid.apps.map(() => null),
   );
 });
@@ -471,8 +557,28 @@ it("shows the recorded database timings without grades in the dbdiagram.io guide
   expect(data.trial.unranked).toBe(true);
   expect(data.trial.images).toEqual([]);
   expect(data.additionalTrials).toBeUndefined();
-  expect(speedRatios(data.grid.apps, data.trial, "dbdiagram-io")).toEqual(
+  expect(speedRatios(data.grid.apps, data.trial)).toEqual(
     data.grid.apps.map(() => null),
+  );
+});
+
+it("shows the Final Cut Pro guide's times without a grade and leaves it out of opening", () => {
+  const data = storeFieldwork("en-US", "final-cut-pro");
+  assert.isDefined(data?.trial);
+  assert.isDefined(data.grid);
+  const opening = data.additionalTrials?.[0];
+  assert.isDefined(opening);
+  const { apps } = data.grid;
+  expect(matchedTasks(apps, data.trial).map(({ values }) => values)).toEqual([
+    [42800, 98700, 99800, 186100],
+  ]);
+  const free = ["Kdenlive", "FilmCraft", "Shotcut"];
+  expect(opening.runs.map(({ app }) => app)).toEqual(free);
+  expect(matchedTasks(free, opening).map(({ values }) => values)).toEqual([
+    [1167, 791, 1084],
+  ]);
+  expect(speedRatios(apps, data.trial, data.additionalTrials)).toEqual(
+    apps.map(() => null),
   );
 });
 
@@ -495,15 +601,11 @@ it("uses the same PSD import and PNG write observations for all three native edi
   const extras = storeFieldwork("en-US", "photoshop")?.additionalTrials;
   // oracle-change: The editors ran in a fixed order with too much spread, so the
   // times stay on the page without a grade.
-  expect(speedRatios(apps, trial, "photoshop", extras)).toEqual([
-    null,
-    null,
-    null,
-  ]);
+  expect(speedRatios(apps, trial, extras)).toEqual([null, null, null]);
   // Graded, saving and blur count for the two editors that ran them, and a
   // geometric mean combines the tasks. Compositor skipped two, so it has none.
   const valid = { ...trial, unranked: false };
-  expect(speedRatios(apps, valid, "photoshop", extras)).toEqual([
+  expect(speedRatios(apps, valid, extras)).toEqual([
     expect.closeTo((820.844 / 755.542) ** (1 / 4), 4),
     expect.closeTo(
       ((418.804 / 378.908) * (400.59 / 215.449) * (132.261 / 129.212)) **

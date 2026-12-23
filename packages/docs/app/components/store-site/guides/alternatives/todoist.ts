@@ -127,7 +127,7 @@ export const todoistAlternatives: AlternativesGuide = {
         good: [
           "**It warns you when a day is too full.** The planner adds up your estimates for each day and turns red once they go past your working hours, so you can move something before the day starts.",
           "**You get all of it for free, with no account.** Repeating tasks, reminders, the timer and focus sessions aren’t held back for a paid plan. There isn’t one.",
-          "**Your Todoist projects can come with you.** Its importer brings in open tasks, subtasks, labels and due dates. You choose which projects to take, and it never changes what’s already in Super Productivity.",
+          "**Your Todoist projects can come with you.** Its importer brings in open tasks, subtasks, labels and due dates. You choose which projects to take, and it never changes what’s already in Super Productivity. The importer needs a key from Todoist’s settings and can’t read CSV files.",
         ],
         bad: [
           "**Syncing is your job.** You connect each device yourself, through Dropbox, Nextcloud or its own service, which is still a test version. Sync trouble is among the most common complaints, mostly in its bug reports.",
@@ -140,18 +140,6 @@ export const todoistAlternatives: AlternativesGuide = {
             text: "I’ve paid for Todoist for 10+ years and this app replaces it for me and adds so much more like detailed project notes and time tracking.",
             source: "App Store, 2026",
             url: "https://apps.apple.com/us/app/id1482572463?see-all=reviews",
-          },
-          {
-            kind: "bad",
-            text: "I really like it, but in that time syncing (to my desktop) has stopped working and importing (from Trello) doesn't work either, so I worry it's a bit fragile.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/dramatispaws.toot.wales.ap.brid.gy/post/3mdf5wuchvzm2",
-          },
-          {
-            kind: "good",
-            text: "I've started using @superproductivity to track my work time, and I absolutely love the confetti celebration at the end of each day.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/avtpiavva.mastodon.social.ap.brid.gy/post/3mz45q2uunhy2",
           },
           {
             kind: "bad",
@@ -248,12 +236,6 @@ export const todoistAlternatives: AlternativesGuide = {
             text: "I've also been using Vikunja locally for myself, but the UX really isn't the best and it isn't keyboard-driven which is a bit of a shame.",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=44158301",
-          },
-          {
-            kind: "bad",
-            text: "Vikunja is still pretty rough around the edges, and it gets confusing with complex setup.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/mozg-studio.org/post/3n3evacxpvs2t",
           },
         ],
         questions: [

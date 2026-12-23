@@ -11,46 +11,20 @@ export const tinypngAlternatives: AlternativesGuide = {
       "A website that shrinks a batch of pictures for you, with nothing to set.",
     slides: [
       {
-        src: "/store-preview/guides/tinypng/batch-tinypng.webp",
-        alt: "TinyPNG after shrinking 20 pictures by 69 percent, with a list of the results",
+        src: "/store-preview/interfaces/web-tinypng.png",
+        alt: "TinyPNG's upload box with AVIF and WebP selected among five formats",
         caption:
-          "TinyPNG lists each picture with its new size, **and one button downloads them all**.",
-        width: 2200,
-        height: 1375,
-        credit: {
-          text: "Birds: NASA/Glenn Benson. Pattern: Connected Interaction Kit, TU Delft",
-          href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
-          license:
-            "https://github.com/id-studiolab/Connected-Interaction-Kit/blob/main/LICENSE",
-        },
-      },
-      {
-        src: "/store-preview/guides/tinypng/butterfly-tinypng.webp",
-        alt: "A butterfly photo in TinyPNG's results, 84 percent smaller at 220 KB",
-        caption:
-          "Drop a photo on TinyPNG and you see **its new size and how much it shrank**.",
-        width: 2200,
-        height: 1375,
-        credit: {
-          text: "Photo: Wilfredo Rodríguez, public domain",
-          href: "https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg",
-        },
-      },
-      {
-        src: "/store-preview/guides/tinypng/formats-tinypng.webp",
-        alt: "TinyPNG's format choices: AVIF, JXL, WebP, JPEG and PNG",
-        caption:
-          "Turn on conversion in TinyPNG and **pick one or more of five formats**. JXL is short for JPEG XL.",
-        width: 2200,
-        height: 1375,
+          "TinyPNG lets you **choose more than one format**. Here, AVIF and WebP are both selected.",
+        width: 1280,
+        height: 522,
       },
     ],
     review: {
       intro:
         "TinyPNG is a panda, a box and not much else. You drop your pictures on the box, watch the percentages appear and download smaller copies. **There’s no quality setting to puzzle over.**",
       good: [
-        "**A whole batch takes one drag.** Drop in up to 20 pictures and download them together. Ours came back 69% smaller. For a page of product photos, that’s most of the job.",
-        "**PNGs shrink a lot.** The nine see-through graphics we tried came out 50% to 61% smaller.",
+        "**A whole batch takes one drag.** Drop in up to 20 pictures and download them together. For a page of product photos, that’s most of the job.",
+        "**PNGs shrink a lot.** A see-through drawing we tried came out 72% smaller.",
         "**It can work while you don’t.** With the WordPress plug-in, each picture you add to your site is made smaller on its own.",
       ],
       bad: [
@@ -64,18 +38,6 @@ export const tinypngAlternatives: AlternativesGuide = {
           text: "Tinypng consistently creates better looking jpg and ping files than the Photoshop’s exporting algorithm- at the same filesize.",
           source: "Hacker News, 2023",
           url: "https://news.ycombinator.com/item?id=36964597",
-        },
-        {
-          kind: "good",
-          text: "I usually use a shortcut on my mobile to scale pictures down to 1200x and run it through TinyPNG. This process brings down file sizes from 3-4 MB to 200 kb.",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/fischr.org/post/3lsgrpozfm22q",
-        },
-        {
-          kind: "bad",
-          text: "ohhhhh, i just realize putting my Quest Dialogue images through TinyPNG hac actually been making the text transparent",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/memor-x.bsky.social/post/3muchk27sbk2r",
         },
       ],
       link: ["Visit TinyPNG", "https://tinypng.com/"],

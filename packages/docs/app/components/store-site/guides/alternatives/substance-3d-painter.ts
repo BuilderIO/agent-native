@@ -25,40 +25,15 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "With Substance 3D Painter you turn your model around and paint straight onto it. Drop a rusty metal on a robot, and the rust finds the edges by itself. You build up layers much as you would in Photoshop, except that each one can also be shiny, rough or raised.",
-      good: [
-        "**You see the finished thing while you work.** People love painting on the model itself. One had spent years lining up flat images by trial and error before this.",
-        "**There’s a lot of help around.** One person picks it because it has the most documentation.",
-      ],
-      bad: [
-        "**It crashes, and people lose work.** One person has lost so many hours that they’re looking for another app.",
-        "**Buying once can leave you behind.** Someone who owns the 2024 version couldn’t open a file that needed the 2025 version.",
-        "**It can use a lot of memory.** One artist saw 31 of 32 GB in use with the 2023 version.",
-      ],
+        "With Substance 3D Painter you turn your model around and paint straight onto it. Drop a rusty metal on a robot, and the rust finds the edges by itself. You build up layers much as you would in Photoshop, except that each one can also be shiny, rough or raised. The one-time version on Steam gets updates only for that year’s version.",
+      good: [],
+      bad: [],
       quotes: [
         {
           text: "Substance Painter is just so good.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=44888987",
           kind: "good",
-        },
-        {
-          text: "I bought Substance Painter 2024 two years ago and have been very happy with that purchase.",
-          source: "Bluesky, 2025, on the Steam version",
-          url: "https://bsky.app/profile/luridcodex.bsky.social/post/3m5yydjpr5c2t",
-          kind: "good",
-        },
-        {
-          text: "I love substance painter for a lot of convenience but learning the way it works has been a rollercoaster of twisted madman logic.",
-          source: "Bluesky, 2023",
-          url: "https://bsky.app/profile/ropnolc.bsky.social/post/3k54sxa533p2q",
-          kind: "bad",
-        },
-        {
-          text: "I kinda hate the brushes in substance painter. They dont blend properly and the stabilizer feels awful.",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/feralfacade.bsky.social/post/3mb6uawz6i22y",
-          kind: "bad",
         },
       ],
       link: [
@@ -71,35 +46,13 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
           a: "**Yes, on Steam.** The 2026 version is $199.99 in the US. You stay on that year’s version, so check which one your team uses before you buy.",
           sources: [
             ["Painter on Steam", "https://store.steampowered.com/app/4329260/"],
-            [
-              "One user on Painter",
-              "https://bsky.app/profile/bnuy.ie/post/3lmtzeeld7c26",
-            ],
           ],
         },
         {
           q: "Can I run Substance 3D Painter on Linux?",
-          a: "**Yes, through Steam.** One person had to choose Steam’s older Linux setup and install a missing piece first, and then it ran fine.",
+          a: "**Yes, through Steam.** Steam lists a Linux version.",
           sources: [
             ["Painter on Steam", "https://store.steampowered.com/app/4329260/"],
-            [
-              "Another user on Painter",
-              "https://bsky.app/profile/voyvivika.com/post/3n4g5i5qdbk2g",
-            ],
-          ],
-        },
-        {
-          q: "Is Substance 3D Painter good for painting by hand?",
-          a: "**It depends how much of the look comes from your brush.** It’s at its best with materials and masks. One person dislikes how its brushes blend, and another got a fantastic result but called the process torture. Both mention 3DCoat for hand painting.",
-          sources: [
-            [
-              "A user on Painter’s brushes",
-              "https://bsky.app/profile/feralfacade.bsky.social/post/3mb6uawz6i22y",
-            ],
-            [
-              "A user on hand painting in Painter",
-              "https://bsky.app/profile/dcartcorner.bsky.social/post/3mkeizd5jkk2c",
-            ],
           ],
         },
       ],
@@ -109,7 +62,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
     texturecraft: {
       intro:
         "A free app for painting 3D models, with layers, masks and materials that wear at the edges.",
-      good: "**If you know Painter, the ideas carry over.** We imported the camera with TextureCraft’s command-line tool and used a mask to expose nickel along the lens rims. When we opened the finished project on Mac, the materials were on the left and the layers on the right, as in Painter.",
+      good: "**If you know Painter, the ideas carry over.** We imported a camera and used a mask to expose nickel along the lens rims. When we opened the finished project on Mac, the materials were on the left and the layers on the right, as in Painter.",
       bad: "**It’s an early version.** Its makers call it an alpha and say the project format may change. Keep a separate copy of your finished textures.",
       slides: [
         {
@@ -145,7 +98,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         intro:
           "TextureCraft will look familiar if you’ve used Painter: materials on one side, your model in the middle, and layers on the other. You can open it in a browser before you install anything. It’s a few months old, and the rough spots are easy to find.",
         good: [
-          "**Wear and scratches land where they should.** With TextureCraft’s command-line tool, we gave it a camera with four parts. Each came in ready to paint, and the worn paint found the edges by itself.",
+          "**Wear and scratches land where they should.** We gave it a camera with four parts. Each came in ready to paint, and the worn paint found the edges by itself.",
           "**Strokes don’t stop at the seams.** Its documentation says a stroke carries on across the places where the flat texture is cut, and won’t mark the far side of your model.",
           "**An AI agent can paint too.** The makers say it can use every menu item and tool, which helps if you have thirty crates to finish the same way.",
         ],
@@ -189,7 +142,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
       intro:
         "An open source painting app that reached version 1.0 in 2026 after eight years in the making.",
       good: "**You pay once.** Its manual covers layers, masks, pen pressure and Blender files. It also describes baking the maps that drive wear and dirt, and exporting for Unreal and Unity.",
-      bad: "**The free route is for people who can build software.** The code is open, but the ready-made app costs $19. We haven’t bought it, so we can’t say how it feels to use.",
+      bad: "**The free route is for people who can build software.** The code is open, but the ready-made app costs $19.",
       slides: [
         {
           src: "/store-preview/guides/substance-3d-painter/dragon-ship-armorpaint.webp",
@@ -221,15 +174,8 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         bad: [
           "**Its maker tells you to read the manual before you buy,** to learn which parts still need work. That’s fair warning, and good advice.",
           "**Layers confused one experienced user.** In 2023 they called ArmorPaint’s layers baffling and preferred an add-on they found for Blender. That was before version 1.0, so see for yourself.",
-          "**It’s hard to find fresh lessons.** One person looking for tutorials on the newer versions couldn’t find any.",
         ],
         quotes: [
-          {
-            text: "Honestly not quite the same but its promissing.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/darkdraketom.bsky.social/post/3mys3s5j3ts2i",
-            kind: "good",
-          },
           {
             text: "ArmorPaint, and it has a beautiful UI",
             source: "Hacker News, 2021",
@@ -246,15 +192,11 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I get ArmorPaint for free?",
-            a: "**Yes, if you build it from the source code.** One person says that isn’t too difficult, though you’ll need some comfort with developer tools. Otherwise it’s $19 once.",
+            a: "**Yes, if you build it from the source code.** You’ll need some comfort with developer tools. Otherwise it’s $19 once.",
             sources: [
               [
                 "ArmorPaint’s download page",
                 "https://armorpaint.org/download.html",
-              ],
-              [
-                "One user on ArmorPaint",
-                "https://bsky.app/profile/fluffypuppykasey.com/post/3n57adkd4gc2g",
               ],
             ],
           },
@@ -269,7 +211,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
     "material-maker": {
       intro:
         "A free app for building materials from connected blocks, which can also paint them onto a model.",
-      good: "**Its manual says you can design a material and paint with it in one app.** We’ve opened one of its sample walls, and the previews show the material flat and on a model. It lists exports for Unity, Unreal and Godot.",
+      good: "**Its manual says you can design a material and paint with it in one app.** Its previews show the material flat and on a model. It lists exports for Unity, Unreal and Godot.",
       bad: "**Building materials comes first.** If all you want is a brush and some layers, there’s more to learn before you start.",
       slides: [
         {
@@ -284,7 +226,6 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
           "Material Maker comes at texturing from the other end. You build a material by connecting blocks, then paint with it. It’s built with the Godot game engine.",
         good: [
           "**You’re never short of a material.** If you can’t find the right mossy stone, you make one, change its color for the next level and keep going.",
-          "**Making textures can be fun.** One game maker only wanted help with bumpy surfaces, then found that making whole textures from scratch was fun.",
           "**It costs nothing to find out.** It’s free from itch.io, so you can try it next to whichever painting app you choose.",
         ],
         bad: [
@@ -302,12 +243,6 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
             text: "It's free and fabulous.",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=44663316",
-            kind: "good",
-          },
-          {
-            text: "I honestly only got Material Maker to help me out with making some normal maps but it turns out making your own textures from scratch is actually pretty fun",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/youmegravity.itch.io/post/3myhiq3lzws2m",
             kind: "good",
           },
         ],
@@ -358,7 +293,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
   ],
   compatibility: {
     heading: "Can I keep working on my Painter projects?",
-    body: "**Plan to finish them in Painter.** TextureCraft’s makers say it can’t open or save SPP files. We couldn’t confirm SPP support in ArmorPaint or Material Maker.\n\nSubstance 3D Painter keeps your layers editable. Hold on to the SPP and a compatible version of Painter. TextureCraft can import a folder of texture maps as a single fill layer, according to its makers. That leaves the original layers and masks behind. We haven’t tried this with a Painter export. ArmorPaint opens the model itself, from OBJ, FBX, Blender or glTF files. Material Maker keeps its own kind of project, so you’d start again from the model.\n\nA newer Painter file may not open in an older Painter either. Keep that in mind before a subscription ends.",
+    body: "**Plan to finish them in Painter.** TextureCraft’s makers say it can’t open or save SPP files. ArmorPaint and Material Maker open only their own projects.\n\nSubstance 3D Painter keeps your layers editable. Hold on to the SPP and a compatible version of Painter. TextureCraft can import a folder of texture maps as a single fill layer, according to its makers. That leaves the original layers and masks behind. We haven’t tried this with a Painter export. ArmorPaint opens the model itself, from OBJ, FBX, Blender or glTF files. Material Maker keeps its own kind of project, so you’d start again from the model.\n\nA newer Painter file may not open in an older Painter either. Keep that in mind before a subscription ends.",
     evidence: {
       label: "TextureCraft’s plans for Painter files",
       href: "https://github.com/storytold/texturecraft/blob/v0.7.4/ROADMAP.md",

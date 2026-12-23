@@ -75,6 +75,7 @@ function Points({
   points: string[];
   level: "h2" | "h4";
 }) {
+  if (!points.length) return null;
   return (
     <div className={"mt-5 pt-4 " + rule}>
       <Heading

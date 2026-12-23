@@ -200,7 +200,10 @@ it.each(reviews)(
         ["Users love", "love"],
         ["Users miss", "miss"],
       ] as const)
-        expect(output?.match(new RegExp(label + "\\b", "g"))).toHaveLength(
+        // oracle-change: A page with no summary of that kind has no matches, which counts as zero.
+        expect(
+          output?.match(new RegExp(label + "\\b", "g")) ?? [],
+        ).toHaveLength(
           [review.name, original.name].filter(
             (name) => feedbackFor(report, name)?.[field],
           ).length,
@@ -264,7 +267,8 @@ it.each(reviews)(
     const photo = review.id === "photocraft";
     // oracle-change: Both have every grade that counts, so the line about what’s missing is gone.
     for (const output of [html, md])
-      expect(output).not.toContain("No overall grade");
+      // oracle-change: An unfinished score now says “so far” instead of “No overall grade”.
+      expect(output).not.toContain("Scores marked “so far”");
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
       photo ? "curves-photoshop-window.webp" : "riviera-photoshop.webp",
@@ -339,6 +343,8 @@ it.each(reviews.filter(({ id }) => storeApps.some((app) => app.id === id)))(
         {
           dbeaver: "tableplus",
           filmcraft: "final-cut-pro",
+          // oracle-change: Mail’s listing names Superhuman, and its new review compares it with Gmail.
+          mail: "superhuman",
           openslide: "pitch",
           univer: "google-sheets",
           zed: "cursor",
@@ -349,7 +355,11 @@ it.each(reviews.filter(({ id }) => storeApps.some((app) => app.id === id)))(
 );
 
 it("shows quotes only for an app with both a good one and a bad one", () => {
-  expect(highlightsFor("photocraft")).toHaveLength(6);
+  // oracle-change: Two of the four quotes were taken off the page, so one is left on each side.
+  expect(highlightsFor("photocraft").map(({ kind }) => kind)).toEqual([
+    "good",
+    "bad",
+  ]);
   expect(highlightsFor("notecraft")).toEqual([]);
   expect(highlightsFor("rustyfiles")).toEqual([]);
   expect(highlightsFor("unknown")).toEqual([]);

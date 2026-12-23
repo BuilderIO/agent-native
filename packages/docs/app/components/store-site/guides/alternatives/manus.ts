@@ -56,24 +56,6 @@ export const manusAlternatives: AlternativesGuide = {
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=45302092",
         },
-        {
-          kind: "good",
-          text: "I did an entire comprehensive analysis, website analysis, growth strategy, and enhancement plan for a non-profit in minutes.",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/yaro360.bsky.social/post/3lltzrwv7fs24",
-        },
-        {
-          kind: "bad",
-          text: "12,000 credits later, and 1.5 hours later, I had to stop it from spiraling into development madness.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/humanconsequences.com/post/3mnhzuf3bts2z",
-        },
-        {
-          kind: "bad",
-          text: "I didn't get any notification that I was about to run out of monthly credits--which I did in exactly 48 minutes.",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/dirtydevotee.bsky.social/post/3lmb7mdo66s2w",
-        },
       ],
       link: ["Visit Manus", "https://manus.im/"],
       questions: [
@@ -172,12 +154,6 @@ export const manusAlternatives: AlternativesGuide = {
             text: "well, I still want to use it but the first day i tried openclaw + opus, it costs me ~$500...",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=47606364",
-          },
-          {
-            kind: "bad",
-            text: "Every update is a pain in the ass, and I was spending more time troubleshooting it than actually using or enjoying it.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/labb.run/post/3mua5bi5jss2z",
           },
         ],
         questions: [

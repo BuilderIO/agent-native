@@ -52,11 +52,6 @@ const choices: Partial<Record<string, EditorChoice>> = {
     ],
     voices: [
       {
-        label: "A designer making a video title card", // i18n-ignore: English editorial edition only.
-        body: "A designer on deadline built a textured background in PhotoCraft. The familiar tools helped, but selecting the artwork took several clicks with the Magic Wand. The designer also missed separate color controls for the bevel.",
-        url: "https://www.reddit.com/r/graphic_design/comments/1xaeofd/real_world_experience_an_deep_dive_on_artcrafts/",
-      },
-      {
         label: "A business card mockup in both editors", // i18n-ignore: English editorial edition only.
         body: "In Polygonus’s test, Photoshop CC 2015 could still edit the type and Smart Objects after PhotoCraft saved the file. Editing the text inside PhotoCraft 0.23.1 reset its styling.",
         url: "https://polygonus.tech/reviews/photocraft/",
@@ -117,13 +112,7 @@ const choices: Partial<Record<string, EditorChoice>> = {
         "The SDK lets you define custom shapes and synchronize a shared document. **Production use requires a license key**. This applies to developers embedding the editor.",
       ],
     ],
-    voices: [
-      {
-        label: "How one Obsidian user shares complex diagrams", // i18n-ignore: English editorial edition only.
-        body: "One contributor switched to tldraw to share snapshots of multipage diagrams. A screenshot worked well for a small sketch, but teammates needed to navigate larger drawings themselves. Try opening your shared board as a viewer before sending it.",
-        url: "https://www.reddit.com/r/ObsidianMD/comments/1b4k5l7/tldraw_vs_excalidraw_are_they_both_similar/",
-      },
-    ],
+    voices: [],
     sources: [
       {
         label: "Excalidraw app and component features", // i18n-ignore: English editorial edition only.

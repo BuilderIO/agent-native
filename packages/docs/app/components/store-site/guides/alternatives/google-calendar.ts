@@ -37,12 +37,11 @@ export const googleCalendarAlternatives: AlternativesGuide = {
         "Google Calendar is a grid of colored blocks, one color for each calendar you keep. Click an empty hour, type a name and it’s booked. You can lay your family’s calendar over your own and see the clash before you agree to anything.",
       good: [
         "**A household can run on it.** Make a calendar, share it, and everyone sees the dentist and the school play. One person says it “works way better” than anything their family tried before.",
-        "**It gets your attention.** Reminders pop up on your phone and computer. One person prefers it to the Microsoft calendar at work for that reason.",
+        "**It gets your attention.** Reminders pop up on your phone and computer.",
         "**Other apps can build on it.** It has add-ons, and developers can connect their own apps. Agent-Native Calendar works that way, so you can try it and keep your calendar.",
       ],
       bad: [
         "**Strangers can put things on it.** Spam invitations turn up as events. Choose “Only if the sender is known” in settings to keep strangers’ invitations off your calendar.",
-        "**Some simple repeats aren’t there.** One person can’t set a payday reminder for the last working day of each month.",
         "**Some tools aren’t in a free account.** Taking payment for bookings needs a paid Google plan that includes it. Focus time needs a work or school account that includes it.",
       ],
       quotes: [
@@ -51,18 +50,6 @@ export const googleCalendarAlternatives: AlternativesGuide = {
           text: "Now we use a shared Google calendar, which works way better than prior solutions.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=43647404",
-        },
-        {
-          kind: "bad",
-          text: '…I can\'t set my payday reminder on it to "last working day of each month"',
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/behemous.bsky.social/post/3lo465orjuc2v",
-        },
-        {
-          kind: "good",
-          text: "Google Calendar is better because it reminds you - the Microsoft one at work either forgets or does it so quietly that I don't notice.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/advanced-ict.info/post/3mnwduhns3k2w",
         },
         {
           kind: "bad",
@@ -109,15 +96,16 @@ export const googleCalendarAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Agent-Native’s privacy policy says its Calendar app connects to Google Calendar. It can list your calendars, read your events, check when you’re free, and create, move or delete events on calendars you can edit. There’s an older Calendar app too, and the policy doesn’t say which one it means. We’ve only read about it and haven’t used it, so we can’t say how well it does any of that.",
+          "Agent-Native Calendar is made to work with the Google Calendar you already have. You can add events, drag them to a new time and share a booking link. There’s an older, open-source Calendar app too. This is the newer one. We used the web version for one evening with a test account, so we don’t know how it copes with a packed work calendar.",
         good: [
           "**Nothing has to move.** It works with the calendars in your Google account, so there’s nothing to export first.",
           "**Your family doesn’t have to change anything.** Sharing is set in Google Calendar, so a shared calendar stays shared.",
-          "**You can disconnect it.** Remove its access in your Google Account and it can’t read your calendar any more.",
+          "**The booking page hides times already taken on your main calendar.** You can also ask for a day’s notice, set an end date or make a link that works only once.",
         ],
         bad: [
           "**It can change your real events.** Try it on a spare calendar before you let it near your work week.",
-          "**We haven’t used it ourselves.** Keep Google Calendar open beside it for the first week.",
+          "**Tell guests to keep their booking page open or save its link.** That’s where they cancel, and we got no email with it. They can’t change the time there. Deleting the event yourself doesn’t cancel the booking either.",
+          "**Its booking page is basic.** It asks guests only for a name and email, and we found no way to take payment. Google’s free booking page lets you add your own questions.",
         ],
         questions: [
           {

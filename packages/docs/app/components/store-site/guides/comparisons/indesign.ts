@@ -180,41 +180,21 @@ export const indesign: GuideData = {
   feedback: [
     {
       name: "Adobe InDesign",
-      love: "**Control over long documents and good-looking text.** Some people who dropped the rest of Adobe kept this one.",
-      miss: "**A fair price for occasional use, and fewer crashes.** Old files stay locked away once the payments stop.",
+      love: "**Control over long documents and good-looking text.**",
+      miss: "**A fair price for occasional use, and fewer crashes.** One person still has their InDesign files but can no longer open them.",
       quotes: [
-        {
-          text: "i’ve weaned myself off everything adobe except indesign, there just doesn’t seem to be an alternative w all the functionality i need",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/mollybrooks.bsky.social/post/3lryc5jiiqs2w",
-        },
-        {
-          text: "InDesign is better for typography and layout for text imo.",
-          source: "Bluesky, 2024",
-          href: "https://bsky.app/profile/dominiqueramseyart.bsky.social/post/3l47j2jysi52l",
-        },
         {
           text: "All the documents I created in InDesign are as good as gone. I still have the files, but they're locked behind proprietary software that I couldn't use even if I wanted to.",
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=30521882",
         },
-        {
-          text: "InDesign constantly crashes on me and does this thing now where the text just vanishes until I grab the text box and move it.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/wandawalker.bsky.social/post/3mcnjqckg6s2q",
-        },
       ],
     },
     {
       name: "DesignCraft",
-      love: "**Simple layouts and fillable PDF forms** that get finished in an evening.",
+      love: "**Simple layouts and fillable PDF forms.**",
       miss: "**Reliable pasting, saving and fonts.** These problems come from its public bug list, where people go when something breaks.",
       quotes: [
-        {
-          text: "I'm impressed. Not perfect, but damn close and achieved exactly what I wanted it to do tonight.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/bluedonkey.mastodon.social.ap.brid.gy/post/3n3oe7ne66ms2",
-        },
         {
           text: "I've used it for a few things, mostly making form fillable pdfs with designcraft. Seems pretty cool.",
           source: "Hacker News, 2026",
@@ -258,5 +238,5 @@ export const indesign: GuideData = {
   takeaway:
     "**Stay with InDesign if layout is your job.** Magazines, textbooks, catalogs and shared agency files need the parts DesignCraft hasn't finished.\n\n**Choose DesignCraft for your own simple layouts.** A flyer, a zine, a menu or a small booklet is a fair first project, as long as nobody needs the .indd file back.\n\n**Use DesignCraft to rescue old work.** If you've stopped paying Adobe and need the text and pictures from an old layout, **it may open the file you thought was locked away.**\n\nBefore you cancel, export every layout you care about as both PDF and IDML. You'll have something that prints and something other apps can open.",
   method:
-    "We opened four InDesign documents, from one page to 28, with DesignCraft 0.23.0’s command-line tool. All four opened. For the 28-page booklet we had the original fonts and pictures, and compared all of them with the PDF that InDesign made. The page that changed most was the one shown above, at 6.8%. On a typical page it was between 2% and 3%. The other three files were opened without their original fonts, and all four lost some text. The converter DesignCraft uses was developed with files from the same public collection, so your own files may do worse. There's no compatibility grade until we've tried more.\n\nThere's no overall grade until compatibility is graded. Speed isn't graded yet either.\n\nThe development grade is the share of full months, over the last year, with a dated public release. DesignCraft first came out in October 2026 and has had a release in its only full month since. InDesign had them in 10 of the last 12 months.\n\nFor features, a full yes counts as one, partly as half and no as nothing. InDesign scores 16 of 16 and DesignCraft 10.\n\nFor user feedback, we read firsthand reports from public forums and social posts. A product only gets a grade when we have at least 40 of them in total. We don't turn public bug lists into scores, because people go there to report problems.\n\nThe booklet in our pictures is the Connected Interaction Kit by TU Delft, with layout and graphic design by Adriaan Bernstein, Frederik Ueberschär and Yeun Kim, shared under the CERN Open Hardware Licence.",
+    "We opened four InDesign documents, from one page to 28, with DesignCraft 0.23.0’s command-line tool. All four opened. For the 28-page booklet we had the original fonts and pictures, and compared all of them with the PDF that InDesign made. The page that changed most was the one shown above, at 6.8%. On a typical page it was between 2% and 3%. The other three files were opened without their original fonts, and all four lost some text. The converter DesignCraft uses was developed with files from the same public collection, so your own files may do worse. There's no compatibility grade until we've tried more. We haven’t tried saving PowerPoint slides or ebooks from DesignCraft.\n\nUntil compatibility is graded, DesignCraft's overall score says “so far”. Speed isn't graded either.\n\nThe development grade is the share of full months, over the last year, with a dated public release. DesignCraft first came out in October 2026 and has had a release in its only full month since. InDesign had them in 10 of the last 12 months.\n\nFor features, a full yes counts as one, partly as half and no as nothing. InDesign scores 16 of 16 and DesignCraft 10.\n\nFor user feedback, we read firsthand reports from public forums and social posts. A product only gets a grade when we have at least 40 of them in total. We don't turn public bug lists into scores, because people go there to report problems.\n\nThe booklet in our pictures is the Connected Interaction Kit by TU Delft, with layout and graphic design by Adriaan Bernstein, Frederik Ueberschär and Yeun Kim, shared under the CERN Open Hardware Licence.",
 };

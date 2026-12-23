@@ -7,6 +7,7 @@ import {
   runQaHistoryNavigation,
 } from "./qa-history-navigation.ts";
 import { assertMailConnected } from "./qa-mail-precondition.ts";
+import { readOnlyQaVisibleSelector } from "./qa-read-only.ts";
 import { qaAppUrl } from "./qa-shared-target.ts";
 import { QA_SIGN_IN_PATH } from "./qa-sign-in-selectors.ts";
 
@@ -161,7 +162,16 @@ export async function runStep(
     );
   else if ("expectVisible" in s)
     await page
-      .locator(s.expectVisible)
+      .locator(
+        target.write === "none"
+          ? readOnlyQaVisibleSelector(
+              target.app,
+              page.url(),
+              appBase,
+              s.expectVisible,
+            )
+          : s.expectVisible,
+      )
       .first()
       .waitFor({ state: "visible", timeout: 20_000 });
   else if ("expectHidden" in s)

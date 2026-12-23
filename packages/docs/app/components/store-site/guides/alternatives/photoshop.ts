@@ -8,53 +8,19 @@ export const photoshopAlternatives: AlternativesGuide = {
       "Photoshop is the one to keep if your work arrives as layered PSDs or runs on plug-ins and actions.",
     review: {
       intro:
-        "You probably know Photoshop already. It has a tool for almost any job, and **your files, brushes and habits already fit it**. What wears on people is the monthly bill, the prompts to try AI and an interface that keeps changing.",
+        "You probably know Photoshop already. It has a tool for almost any job, and **your files, brushes and habits already fit it**. It was quick when we timed it on a new Mac. The catch is that you never finish paying for it: it’s $22.99 a month in the US with a year’s commitment, or $19.99 in a plan with Lightroom.",
       good: [
         "**Cutouts and removing large objects are where it pulls ahead of PhotoCraft.** One click separated an owl from its background, wispy feathers and all. Content-Aware Fill replaced a whole bus with mostly believable desert.",
         "**Your PSDs keep everything you can edit.** Text, adjustment layers and Smart Objects (artwork you can swap in one place) all stay that way, so a new logo across a set of mockups can be one change.",
-        "**Some people who left still miss it.** They name photo editing and the 2D animation tools.",
+        "**Simple edits can be harder elsewhere.** One person says some simple Photoshop edits are still a struggle in GIMP.",
       ],
-      bad: [
-        "**You never finish paying for it.** Photoshop alone is $22.99 a month in the US with a year’s commitment, or $19.99 in a plan with Lightroom. People also complain about price rises and the fee for leaving early.",
-        "**Crashes and slowdowns come up again and again.** Some people lost work, and one went back to the 2024 version because the 2026 one lagged. It was quick when we timed it on a new Mac.",
-        "**It changes when you don’t ask it to.** People describe updates that moved things around, and AI features they never wanted.",
-      ],
+      bad: [],
       quotes: [
-        {
-          kind: "good",
-          text: "I switched off Adobe three years ago and I still miss PS every single time I have to do anything related to photo editing. Nothing else comes close to it.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/cwbuecheler.com/post/3mqj5lfc3jc2u",
-        },
-        {
-          kind: "good",
-          text: "the single thing I miss after cancelling my photoshop sub a few years ago is the 2d animation tools and workflow.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/aliceduke.bsky.social/post/3n2gqd6l7ok2z",
-        },
         {
           kind: "good",
           text: "Years pass and some simple things that are a no-brainer in Photoshop are still a nightmare to do in GIMP.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=45566668",
-        },
-        {
-          kind: "bad",
-          text: "Unfortunately my Photoshop subscription price jumped so high in a year (possibly because of all these AI features I don't use) that I cancelled it and moved to Krita.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/castle88.bsky.social/post/3n4tdrdcguk23",
-        },
-        {
-          kind: "bad",
-          text: "I've had the program crash 8 times this week, and there seems to be no option to download the previous version anymore.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/spacepupsilver.com/post/3mywft4og6s2e",
-        },
-        {
-          kind: "bad",
-          text: "Wasn't expecting to have to learn a new UI when I opened it.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/rebervision.bsky.social/post/3n4lgdju6cs2w",
         },
       ],
       questions: [
@@ -123,7 +89,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         good: [
           "**A teammate can carry on in Photoshop.** We changed the city name on a poster and saved a PSD. Photoshop could still edit the text, with its font, size and spacing intact.",
           "**There’s no bill and no account.** It runs on Mac, Windows and Linux, and its documentation says it works offline.",
-          "**It’s enough for a lot of everyday editing.** People use it for thumbnails, captions, simple layering and masks, and some have cancelled Adobe.",
+          "**It’s enough for a lot of everyday editing.** People use it for thumbnails, captions, layers and masks.",
         ],
         bad: [
           "**Bugs can cost you time or work.** People report crashes. One found version 0.24.6 painfully slow until they set it to use their graphics card and more memory. Save often and keep the original.",
@@ -136,18 +102,6 @@ export const photoshopAlternatives: AlternativesGuide = {
             text: "…I downloaded PhotoCraft… and haven’t looked back.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50709710",
-          },
-          {
-            kind: "good",
-            text: "I have canceled my Adobe subscription as of last month and have fully moved over to Photocraft.",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50570789",
-          },
-          {
-            kind: "good",
-            text: "I've swapped Affinity for the open-source PhotoCraft to add logos and captions to my astrophotos. No subscription, no account, runs across platforms.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/astrocamp.bsky.social/post/3n4ntshqcnn2p",
           },
           {
             kind: "bad",
@@ -237,7 +191,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**A PSD can come in looking wrong.** In version 2.1.1, a Hubble photo turned yellow and a poster’s city name lost its last letter. Check every import against the original.",
-          "**PSDs don’t travel well.** Nine of the 22 sample files we could score looked right in Compositor and again in Photoshop after saving. Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels. Text becomes a picture too, so keep the Compositor project for changes.",
+          "**PSDs don’t travel well.** Fewer than half of the sample files we could score looked right in Compositor and again in Photoshop after saving. More than half of those came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels. Text becomes a picture too, so keep the Compositor project for changes.",
           "**It won’t open on every Mac.** You need Apple silicon and macOS 26 or later, and people on macOS 15 have been caught out by that.",
         ],
         quotes: [

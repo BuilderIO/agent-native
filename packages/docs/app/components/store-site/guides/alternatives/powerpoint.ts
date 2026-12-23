@@ -14,31 +14,31 @@ export const powerpointAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",
         alt: "A galaxy slide from a NASA talk in PowerPoint for Mac, with the ribbon on top, thumbnails on the left and notes below.",
         caption:
-          "PowerPoint keeps the ribbon on top, slide thumbnails on the left and your notes under the slide. Used with permission from Microsoft.",
+          "PowerPoint keeps the ribbon on top, slide thumbnails on the left and your notes under the slide. Our own screenshot.",
       },
       {
         src: "/store-preview/guides/powerpoint/cover-powerpoint.webp",
         alt: "The cover of the NASA talk in PowerPoint for Mac.",
         caption:
-          "PowerPoint shows the deck’s cover with its picture and speaker notes in place. Used with permission from Microsoft.",
+          "PowerPoint shows the deck’s cover with its picture and speaker notes in place. Our own screenshot.",
       },
       {
         src: "/store-preview/guides/powerpoint/edit-powerpoint.webp",
         alt: "The title of the galaxy slide selected in PowerPoint for Mac, with its font shown in the ribbon.",
         caption:
-          "Click any text and PowerPoint shows its font and size in the ribbon above. Used with permission from Microsoft.",
+          "Click any text and PowerPoint shows its font and size in the ribbon above. Our own screenshot.",
       },
       {
         src: "/store-preview/guides/powerpoint/sorter-powerpoint.webp",
         alt: "All 31 slides of the NASA deck as a grid in PowerPoint for Mac.",
         caption:
-          "PowerPoint’s slide sorter puts the whole deck in one grid. Used with permission from Microsoft.",
+          "PowerPoint’s slide sorter puts the whole deck in one grid. Our own screenshot.",
       },
       {
         src: "/store-preview/guides/powerpoint/transitions-powerpoint.webp",
         alt: "The Transitions tab in PowerPoint for Mac with Fade chosen for the galaxy slide.",
         caption:
-          "PowerPoint’s Transitions tab shows each effect as a small picture. Used with permission from Microsoft.",
+          "PowerPoint’s Transitions tab shows each effect as a small picture. Our own screenshot.",
       },
     ],
     review: {
@@ -50,8 +50,8 @@ export const powerpointAlternatives: AlternativesGuide = {
         "**It can do more than show slides.** With macros, one person built a working simulation of a device, buttons and all, that dealers could run without installing anything extra.",
       ],
       bad: [
-        "**It interrupts you.** Design suggestions pop up while you work, in the free web version and in the desktop app if you subscribe to Microsoft 365. You can switch them off, though one person found they came back after a restart.",
-        "**Copilot’s slides are hit and miss.** One person prefers them to slides made with Claude. Another got bullets out of line and content running off the slide, and a third gave up and made the deck by hand.",
+        "**It interrupts you.** Design suggestions pop up while you work, in the free web version and in the desktop app if you subscribe to Microsoft 365. You can switch them off.",
+        "**Copilot’s slides are hit and miss.** One person prefers them to slides made with Claude. Another got bullets out of line and content running off the slide.",
         "**The free web version runs out at awkward moments.** One person couldn’t crop a video or change a title on the master slide, and had to ask a colleague with the desktop app.",
       ],
       quotes: [
@@ -60,12 +60,6 @@ export const powerpointAlternatives: AlternativesGuide = {
           text: "MS PowerPoint is the best for making slides for talks/classes. Used Keynote and Impress seriously, too.",
           source: "Hacker News, 2023",
           url: "https://news.ycombinator.com/item?id=36966870",
-        },
-        {
-          kind: "good",
-          text: "It's great for pausing with each step of a project to discuss/build or loading on YouTube",
-          source: "Bluesky, 2024, on recording in PowerPoint",
-          url: "https://bsky.app/profile/marciklein.bsky.social/post/3lcektcn36c2w",
         },
         {
           kind: "bad",
@@ -86,40 +80,12 @@ export const powerpointAlternatives: AlternativesGuide = {
       ],
       questions: [
         {
-          q: "Can I use PowerPoint without paying?",
-          a: "**Yes, in a browser with a free Microsoft account.** It’s fine for writing and giving a simple talk. Check it before you rely on it for video or master slides.",
-          sources: [
-            [
-              "Microsoft’s plans and prices",
-              "https://www.microsoft.com/en-US/microsoft-365/buy/compare-all-microsoft-365-products",
-            ],
-            [
-              "A user on PowerPoint",
-              "https://news.ycombinator.com/item?id=42713908",
-            ],
-          ],
-        },
-        {
-          q: "Can I buy PowerPoint once instead of subscribing?",
-          a: "**Yes.** Office Home 2024 includes PowerPoint for one computer and costs $179.99 in the US. That’s less than two years of Microsoft 365 Personal at the yearly price.",
-          sources: [
-            [
-              "Microsoft’s plans and prices",
-              "https://www.microsoft.com/en-US/microsoft-365/buy/compare-all-microsoft-365-products",
-            ],
-          ],
-        },
-        {
           q: "Can I turn off the design suggestions in PowerPoint?",
           a: "**Yes, in PowerPoint’s settings.** Look for the option to show design ideas automatically and clear it. If you bought Office once instead of subscribing, the desktop app doesn’t show them at all.",
           sources: [
             [
               "Microsoft on Designer",
               "https://support.microsoft.com/en-us/powerpoint/create-professional-slide-layouts-with-designer",
-            ],
-            [
-              "A user on PowerPoint, on Bluesky",
-              "https://bsky.app/profile/ajsteinmetz.com/post/3lbcvdtqf722c",
             ],
           ],
         },

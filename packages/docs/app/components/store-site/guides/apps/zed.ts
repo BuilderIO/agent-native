@@ -19,7 +19,7 @@ export const zed: AppGuide = {
     good: [
       "**A lot comes in the box.** Debuggers for eight languages, a Git panel, Vim controls and live collaboration with voice are all part of Zed. None of them needs an extension.",
       "**You choose the AI, or none at all.** Run Claude, Codex, Copilot or OpenCode in a panel beside your code, on the plan you already have. Zed doesn’t charge for that. One setting turns all AI off.",
-      "**People say it feels light.** They praise how fast it feels, often after leaving VS Code. We don’t have a fair timing of Zed against Cursor, so that’s their opinion and not our result.",
+      "**People say it feels light.** They praise how fast it feels, often after leaving VS Code.",
     ],
     bad: [
       "**VS Code’s extensions don’t run in it.** Zed has its own, smaller catalog. Its extensions can’t add a panel of their own, so there’s no database browser or live preview to install.",
@@ -51,7 +51,7 @@ export const zed: AppGuide = {
   snag: "Extensions are where Zed gives something up. It has its own catalog, and VS Code’s extensions don’t run in it. If one VS Code extension holds your work together, look for it in Zed before anything else. One person who moved from Cursor to Zed still opens VS Code now and then for exactly that reason.",
   comparison: "Features: can Zed replace VS Code or Cursor?",
   tradeoff:
-    "For everyday coding, yes. Editing, Git, debugging and AI are all there, and the source is open. **Most of what you give up comes from VS Code’s extensions:** panels such as a database browser, full notebooks and a list of all your tests. You also lose a proper merge editor. Leaving Cursor costs one more thing, its cloud agents, which run on Cursor’s computers instead of yours. VS Code has cloud agents too, still marked experimental.",
+    "Zed can replace VS Code or Cursor for everyday coding. Editing, Git, debugging and AI are all there, and the source is open. **Most of what you give up comes from VS Code’s extensions:** panels such as a database browser, full notebooks and a list of all your tests. You also lose a proper merge editor. Leaving Cursor costs one more thing, its cloud agents, which run on Cursor’s computers instead of yours. VS Code has cloud agents too, still marked experimental.",
   stories: [
     {
       kind: "story",
@@ -269,7 +269,12 @@ export const zed: AppGuide = {
   takeaway:
     "**Switch from VS Code to Zed if you want fewer moving parts:** agents, debugging and live collaboration in one open-source app. **Switch from Cursor to Zed if you want an open-source editor that puts code first**, with the agent as your choice. Stay with VS Code if you depend on particular extensions, notebooks or its merge editor. Stay with Cursor for its cloud agents, or if you love its Tab suggestions. To find out, open one real project in Zed for a week and note each time you go back.",
   feedback:
-    "The grades cover features, development and user feedback. User feedback comes from people who describe using each editor, and posts from an editor’s own community are left out. Speed isn’t graded. Development is the share of the last 12 full months that brought a finished release. Compatibility doesn’t apply, because all three edit the same ordinary files. In Zed and VS Code, we ran debugging, the terminal, Git changes and a merge conflict on one sample project. We read the other rows in each maker’s documentation or code. We didn’t run Cursor. What we say about it comes from its documentation and the people who use it. A free extension counts in full for both. It counts as partly if you may also have to set up something the other editor doesn’t need, such as a separate tool or your own server. Cursor is now called Grok Build. We use the name most people still know.",
+    "The grades cover features, development and user feedback. User feedback comes from people who describe using each editor, and posts from an editor’s own community are left out. Speed isn’t graded. We don’t have a fair timing of Zed against VS Code or Cursor, so what we say about how fast it feels comes from the people who use it. Development is the share of the last 12 full months that brought a finished release. Compatibility doesn’t apply, because all three edit the same ordinary files. In Zed and VS Code, we ran debugging, the terminal, Git changes and a merge conflict on one sample project. We read the other rows in each maker’s documentation or code. We didn’t run Cursor. What we say about it comes from its documentation and the people who use it. A free extension counts in full for both. It counts as partly if you may also have to set up something the other editor doesn’t need, such as a separate tool or your own server. Cursor is now called Grok Build. We use the name most people still know.",
+  method: [
+    [
+      "A Claude model wrote this review, and Gemini and Muse models helped sort the user reviews. Their makers, Anthropic, Google and Meta, all make coding agents that compete with Cursor, which we also cover here.",
+    ],
+  ],
   original: "vs-code",
   studies: {},
   questions: [
@@ -321,16 +326,6 @@ export const zed: AppGuide = {
           source: "Hacker News, April 2026",
           href: "https://news.ycombinator.com/item?id=47952818",
         },
-        {
-          text: "I've been really happy with Zed. Super easy to migrate to from VSCode and it feels a lot better to use. It also doesn't shove anything down your throat, AI is completely optional for example",
-          source: "Bluesky, June 2026",
-          href: "https://bsky.app/profile/volfmatyas.npmx.social/post/3mohqrxi6j222",
-        },
-        {
-          text: "I gave Zed a try a few weeks ago, the Svelte extension is the only I miss to switch.",
-          source: "Bluesky, November 2025",
-          href: "https://bsky.app/profile/axelrock.com/post/3m6nxpxtpx22c",
-        },
       ],
     },
     {
@@ -347,11 +342,6 @@ export const zed: AppGuide = {
           text: "I could instantly get set up with most languages by installing an extension",
           source: "Hacker News, April 2024",
           href: "https://news.ycombinator.com/item?id=40034438",
-        },
-        {
-          text: "But the sole focus of every update is more and more slop. It's so much buggier and unstable.",
-          source: "Bluesky, April 2026",
-          href: "https://bsky.app/profile/squidz84.bsky.social/post/3mkiwfjfqgc2d",
         },
       ],
     },

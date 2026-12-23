@@ -64,8 +64,15 @@ export const squoosh: AppGuide = {
   },
   takeaway:
     "**Use Squoosh for the big photo at the top of a page, for pictures you'd rather not upload and for photos over the 5 MB limit on TinyPNG's free website.** Use TinyPNG for the pile of everyday ones, or when a website should shrink its own uploads. Squoosh works well today, but don't count on fixes: its main code last changed in August 2024.",
-  feedback:
-    "Squoosh’s user feedback comes from Bluesky, Hacker News, DEV Community, FC2 Blog, Daifuku Diary and note.com.",
+  feedback: "Squoosh’s user feedback comes from Hacker News.",
+  method: [
+    [
+      "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Squoosh.",
+    ],
+    [
+      "Google is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way.",
+    ],
+  ],
   original: "tinypng",
   studies: {},
   stories: [
@@ -145,35 +152,8 @@ export const squoosh: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, but change the format first. Squoosh starts on JPEG, which can't keep a transparent background. Choose OxiPNG and every color stays, but that saved only 6% on this drawing. **Turn on Reduce palette as well and it drops to less than half its size.** The background stays see-through with both, so try each one and keep the smaller file that still looks right. TinyPNG reduces the colors for you, so it's easier when you have a lot of them.",
+            "Yes, but change the format first. Squoosh starts on JPEG, which can't keep a transparent background. **Choose OxiPNG to keep every color, and turn on Reduce palette if the file is still too big.** Fewer colors can change how the picture looks, so compare the two sides before you save. TinyPNG reduces the colors for you, so it's easier when you have a lot of them.",
           ],
-        },
-        {
-          images: [
-            {
-              label: "Squoosh",
-              detail: "every color kept",
-              src: "/store-preview/guides/squoosh/transparent-full-squoosh.webp",
-              alt: "A circuit board drawing saved as a PNG in Squoosh, 6% smaller",
-              width: 2200,
-              height: 1375,
-            },
-            {
-              label: "Squoosh",
-              detail: "256 colors",
-              src: "/store-preview/guides/squoosh/transparent-256-squoosh.webp",
-              alt: "The same drawing in Squoosh with Reduce palette on, 54% smaller",
-              width: 2200,
-              height: 1375,
-            },
-          ],
-        },
-      ],
-      credit: [
-        "Drawing: ",
-        {
-          text: "Connected Interaction Kit, TU Delft",
-          href: "https://github.com/id-studiolab/Connected-Interaction-Kit/blob/main/docs/components/bitsy-expander/assets/Bitsy-Expander-RP2040.png",
         },
       ],
     },
@@ -199,10 +179,10 @@ export const squoosh: AppGuide = {
             },
             {
               label: "TinyPNG",
-              src: "/store-preview/guides/squoosh/start-tinypng.webp",
-              alt: "TinyPNG's start page, which accepts up to 20 images of 5 MB each",
-              width: 2200,
-              height: 843,
+              src: "/store-preview/interfaces/web-tinypng.png",
+              alt: "TinyPNG's upload box with AVIF and WebP selected among five formats",
+              width: 1280,
+              height: 522,
             },
           ],
         },
@@ -263,7 +243,6 @@ export const squoosh: AppGuide = {
     {
       name: "TinyPNG",
       love: "People love **big savings with no effort**, and results that still look good.",
-      miss: "Complaints are about **cookies**, text that turned see-through and the artwork on TinyPNG's homepage.",
       quotes: [
         {
           text: "Tinypng consistently creates better looking jpg and ping files than the Photoshop’s exporting algorithm- at the same filesize.",
@@ -274,16 +253,6 @@ export const squoosh: AppGuide = {
           text: "You also have things like https://tinypng.com which do (basically) lossy PNG for you. Works pretty well.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=39563382",
-        },
-        {
-          text: "I'm doing my own Web image optimization since TinyPNG has become laden w/ cookies.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/sogerald.bsky.social/post/3mbgnuiftlc27",
-        },
-        {
-          text: "Tinypng lost its soul with this AI abomination :(",
-          source: "Bluesky, 2026, about TinyPNG's homepage",
-          href: "https://bsky.app/profile/sahildave.com/post/3mqreaifxts2u",
         },
       ],
     },

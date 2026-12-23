@@ -27,18 +27,31 @@ export function display(value: number | null) {
 
 // i18n-ignore: English comparison guides.
 export const setsTheStandard = "Sets the standard";
+export const soFarLabel = "so far"; // i18n-ignore: English comparison guides.
 
 export function Grade({
   value,
   standard = false,
+  soFar = false,
   large = false,
 }: {
   value: number | null;
   /** An A by definition, so there’s no measured number to show. */
   standard?: boolean;
+  /** A score that’s still missing a grade, so it has no letter. */
+  soFar?: boolean | undefined;
   large?: boolean;
 }) {
   if (value === null) return null;
+  if (soFar)
+    return (
+      <span className="inline-flex items-baseline gap-1.5 whitespace-nowrap tabular-nums">
+        <strong className="text-base font-medium">{display(value)}</strong>{" "}
+        <span className="text-xs text-[var(--b-text-secondary)] underline decoration-dotted underline-offset-4">
+          {soFarLabel}
+        </span>
+      </span>
+    );
   const letter = letterGrade(value);
   const tone = gradeColors[letter] ?? gradeColors.D;
   return (

@@ -135,10 +135,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     expect(html).toContain('href="' + benchmarkIndex.path + '"');
     expect(html).toContain('href="/oss-benchmarks/methodology/');
     expect(html).not.toMatch(/href="\/oss-benchmarks\/(?!methodology\/)[a-z]/);
-    for (const { own, testing: _, whyMissing: __, ...row } of rows.filter(
-      (r) => r.slug === slug,
-    )) {
-      expect(own).toBe(["clips", "design"].includes(row.id));
+    for (const row of rows.filter((r) => r.slug === slug)) {
+      expect(row.own).toBe(["clips", "design"].includes(row.id));
       // oracle-change: An app with its own review has the grades and link from there.
       // oracle-change: A review against another original isn’t where the ranked grades are.
       const reviewed = reviewFor(row.id);
@@ -196,14 +194,23 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     expect(html).toContain('id="option-original"');
     // oracle-change: No guide has a speed grade yet, so none has a Performance column.
     expect(html).not.toContain(original + " · Performance");
-    // oracle-change: Photoshop’s reports have been rechecked, so it has a letter again.
-    expect(html).toContain(original + " · User feedback · ");
+    // oracle-change: Photoshop has a report link in its own section and no feedback letter.
+    expect(html).toContain(original + " User feedback ");
+    expect(html?.includes(original + " · User feedback · ")).toBe(
+      original === "Visual Studio Code",
+    );
     const panels = [...(html ?? "").matchAll(/href="#(reports-[^"]+)"/g)];
-    // oracle-change: Only a product with a User feedback grade links to its reports from the table.
+    // oracle-change: At 20 reports the product links to feedback even without a grade.
     const graded = html?.match(/ · User feedback · [A-D] · /g) ?? [];
-    // oracle-change: PhotoCraft’s reports were rechecked, so the Photoshop page has a User feedback grade too.
-    expect(graded.length).toBeGreaterThan(0);
-    expect(new Set(panels.map((panel) => panel[1])).size).toBe(graded.length);
+    const editor = original === "Visual Studio Code";
+    expect(graded).toHaveLength(editor ? 2 : 1);
+    expect(new Set(panels.map((panel) => panel[1]))).toEqual(
+      new Set(
+        editor
+          ? ["reports-original", "reports-code-server", "reports-zed"]
+          : ["reports-original", "reports-photocraft"],
+      ),
+    );
     for (const panel of panels) expect(html).toContain('id="' + panel[1] + '"');
   }
   const fig = pages.get("figma");

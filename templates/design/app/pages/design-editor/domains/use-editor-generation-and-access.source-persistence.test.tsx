@@ -17,6 +17,10 @@ import {
 import * as Y from "yjs";
 
 import type { DesignSaveOutboxEntry } from "@/lib/design-save-outbox";
+import {
+  readPendingGeneration,
+  writePendingGeneration,
+} from "@/lib/pending-generation";
 import type { FileContentSaveRequest } from "@/pages/design-editor/editor-state";
 
 import { runPublishCanonicalContent } from "../commands/publish-canonical-content";
@@ -44,12 +48,28 @@ const mocks = vi.hoisted(() => ({
   access: { current: { data: undefined as unknown, updatedAt: 1 } },
   reads: [] as string[],
   failIds: new Set<string>(),
+  agentGenerating: {
+    current: undefined as
+      | undefined
+      | { onComplete?: () => void; onFailed?: (tabId: string | null) => void },
+  },
+  outputStatus: { current: "no_output" as string },
   toast: {
     error: vi.fn(),
     warning: vi.fn(),
     success: vi.fn(),
     info: vi.fn(),
     message: vi.fn(),
+  },
+  outputRead: null as null | (() => Promise<{ status: string }>),
+  questionFlow: {
+    isContinuing: false,
+    refetchPendingQuestionStatus:
+      vi.fn<() => Promise<{ status: "pending" | "none" | "error" }>>(),
+    questions: null as null | Array<{ id: string; question: string }>,
+    handleSubmit: () => {},
+    handleSkip: () => {},
+    retryProviderStatus: () => {},
   },
 }));
 
@@ -94,6 +114,9 @@ vi.mock("@agent-native/core/client/hooks", () => {
     },
     actionErrorMessage: () => undefined,
     callAction: async (name: string, params: { fileId?: string }) => {
+      if (name === "get-design-generation-output") {
+        return mocks.outputRead?.() ?? { status: mocks.outputStatus.current };
+      }
       if (name === "get-design" && params.fileId) {
         mocks.reads.push(params.fileId);
         if (mocks.failIds.has(params.fileId))
@@ -134,18 +157,20 @@ vi.mock("@/hooks/use-agent-generating", () => {
     reset: () => {},
     track: () => {},
   };
-  return { useAgentGenerating: () => generation };
+  return {
+    useAgentGenerating: (options?: {
+      onComplete?: () => void;
+      onFailed?: (tabId: string | null) => void;
+    }) => {
+      if (options?.onComplete) mocks.agentGenerating.current = options;
+      return generation;
+    },
+  };
 });
 
-vi.mock("@/hooks/use-question-flow", () => {
-  const questionFlow = {
-    questions: null,
-    handleSubmit: () => {},
-    handleSkip: () => {},
-    retryProviderStatus: () => {},
-  };
-  return { useQuestionFlow: () => questionFlow };
-});
+vi.mock("@/hooks/use-question-flow", () => ({
+  useQuestionFlow: () => mocks.questionFlow,
+}));
 
 vi.mock("@/lib/design-funnel-tracking", () => ({
   useDesignReadyViewTracking: () => {},
@@ -442,10 +467,147 @@ describe("automatic canonical source persistence", () => {
     for (const fn of Object.values(mocks.toast)) fn.mockClear();
     mocks.reads.length = 0;
     mocks.failIds.clear();
+    mocks.outputRead = null;
+    mocks.questionFlow.questions = null;
+    mocks.questionFlow.isContinuing = false;
+    mocks.questionFlow.refetchPendingQuestionStatus
+      .mockReset()
+      .mockResolvedValue({ status: "none" });
   });
 
   afterEach(async () => {
     while (unmounts.length) await required(unmounts.pop())();
+  });
+
+  it("waits for late intake data before discarding a stale prompt", async () => {
+    const key = "design.pending-generation.design-1";
+    window.sessionStorage.setItem(
+      key,
+      JSON.stringify({
+        prompt: "Draw the form",
+        runTabId: "run-tab",
+        createdAt: Date.now(),
+      }),
+    );
+    let showQuestions = () => {};
+    const lookup = new Promise<{ status: "pending" }>((resolve) => {
+      showQuestions = () => resolve({ status: "pending" });
+    });
+    mocks.questionFlow.refetchPendingQuestionStatus.mockReturnValue(lookup);
+    const { access } = await mountAccess(VISUAL_EDIT_SIGNED_IN, designData({}));
+    access().generationOutputReadyRef.current = false;
+    await act(async () => {
+      access().markGenerationStale();
+    });
+    expect(window.sessionStorage.getItem(key)).toContain("Draw the form");
+    await act(async () => {
+      showQuestions();
+      await lookup;
+    });
+    expect(access().generationIssue).toBeNull();
+    expect(access().retryablePrompt).toBeNull();
+    expect(window.sessionStorage.getItem(key)).toContain("Draw the form");
+  });
+
+  it("retires a retry callout but retains the brief for a late question", async () => {
+    const key = "design.pending-generation.design-1";
+    window.sessionStorage.setItem(
+      key,
+      JSON.stringify({
+        prompt: "Draw the form",
+        runTabId: "run-tab",
+        createdAt: Date.now(),
+      }),
+    );
+    const { access, rerender } = await mountAccess(
+      VISUAL_EDIT_SIGNED_IN,
+      designData({}),
+    );
+    access().generationOutputReadyRef.current = false;
+    await act(async () => {
+      access().markGenerationStale();
+    });
+    expect(access().retryablePrompt?.prompt).toBe("Draw the form");
+    mocks.questionFlow.questions = [
+      { id: "device", question: "Which screen?" },
+    ];
+    await rerender(VISUAL_EDIT_SIGNED_IN, designData({}));
+    expect(access().generationIssue).toBeNull();
+    expect(access().retryablePrompt).toBeNull();
+    expect(window.sessionStorage.getItem(key)).toContain("Draw the form");
+  });
+
+  it("does not report or retry a stale generation while intake questions are visible", async () => {
+    mocks.questionFlow.questions = [
+      { id: "form_factor", question: "What should this be designed for?" },
+    ];
+    window.sessionStorage.setItem(
+      "design.pending-generation.design-1",
+      JSON.stringify({
+        prompt: "Create two event templates",
+        runTabId: "run-tab",
+        currentRunId: "run-1",
+        currentTurnId: "turn-1",
+        createdAt: Date.now(),
+      }),
+    );
+    const { access } = await mountAccess(VISUAL_EDIT_SIGNED_IN, designData({}));
+    access().generationOutputReadyRef.current = false;
+
+    await act(async () => {
+      access().markGenerationStale();
+      await Promise.resolve();
+    });
+
+    expect(access().generationIssue).toBeNull();
+    expect(access().retryablePrompt).toBeNull();
+    expect(
+      window.sessionStorage.getItem("design.pending-generation.design-1"),
+    ).not.toBeNull();
+    expect(mocks.toast.error).not.toHaveBeenCalled();
+  });
+
+  it("keeps the pending prompt when questions appear during the stale-output check", async () => {
+    let resolveOutput!: (value: { status: string }) => void;
+    const outputCheck = new Promise<{ status: string }>((resolve) => {
+      resolveOutput = resolve;
+    });
+    mocks.outputRead = () => outputCheck;
+    window.sessionStorage.setItem(
+      "design.pending-generation.design-1",
+      JSON.stringify({
+        prompt: "Create two responsive event templates",
+        runTabId: "run-tab",
+        currentRunId: "run-1",
+        currentTurnId: "turn-1",
+        createdAt: Date.now(),
+      }),
+    );
+    const { access, rerender } = await mountAccess(
+      VISUAL_EDIT_SIGNED_IN,
+      designData({}),
+    );
+    access().generationOutputReadyRef.current = false;
+
+    await act(async () => {
+      access().markGenerationStale();
+      await Promise.resolve();
+    });
+    mocks.questionFlow.questions = [
+      { id: "form_factor", question: "Which form factor should this use?" },
+    ];
+    await rerender(VISUAL_EDIT_SIGNED_IN, designData({}));
+    await act(async () => {
+      resolveOutput({ status: "no_output" });
+      await outputCheck;
+    });
+
+    expect(access().generationIssue).toBeNull();
+    expect(access().retryablePrompt).toBeNull();
+    expect(
+      window.sessionStorage.getItem("design.pending-generation.design-1"),
+    ).not.toBeNull();
+    expect(mocks.toast.error).not.toHaveBeenCalled();
   });
 
   it("keeps a failed source out of editable files instead of publishing an empty body", async () => {
@@ -971,5 +1133,151 @@ describe("an open design whose read is lost", () => {
 
     expect(access().design).toBeNull();
     expect(access().designReadState).toBe("lost");
+  });
+});
+
+describe("a generation run that completes with nothing saved", () => {
+  const SPEC_FILE = {
+    path: "prompt.txt",
+    originalName: "prompt.txt",
+    filename: "prompt.txt",
+    type: "text/plain",
+    size: 12,
+    textContent: "Some notes",
+  };
+  const RUN = {
+    runTabId: "tab-run",
+    currentRunId: "run-1",
+    currentTurnId: "turn-1",
+  };
+
+  beforeEach(() => {
+    (
+      globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }
+    ).IS_REACT_ACT_ENVIRONMENT = true;
+    for (const fn of Object.values(mocks.toast)) fn.mockClear();
+    window.sessionStorage.clear();
+    mocks.outputStatus.current = "no_output";
+    mocks.outputRead = null;
+    mocks.questionFlow.questions = null;
+    mocks.questionFlow.isContinuing = false;
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  });
+
+  afterEach(async () => {
+    vi.useRealTimers();
+    window.sessionStorage.clear();
+    while (unmounts.length) await required(unmounts.pop())();
+  });
+
+  async function complete(
+    pending: Parameters<typeof writePendingGeneration>[1],
+  ) {
+    const { access } = await mountAccess(
+      { isSignedIn: true, isVisualEditSurface: false },
+      designData({}),
+    );
+    access().generationOutputReadyRef.current = false;
+    writePendingGeneration(DESIGN_ID, {
+      ...pending,
+      ...RUN,
+      startedAt: Date.now(),
+    });
+    await act(async () => {
+      required(mocks.agentGenerating.current?.onComplete)();
+      await vi.advanceTimersByTimeAsync(4000);
+    });
+    return access;
+  }
+
+  // oracle-change: the retry stays on the canvas instead of in a toast that can be dismissed for good; it still raises no error toast
+  it("keeps a retry on the canvas for an attachment-only turn, since the agent may have only replied", async () => {
+    const access = await complete({ prompt: "", files: [SPEC_FILE] });
+
+    expect(access().generationIssue).toBe(
+      "designEditor.generationStoppedCheckAgent",
+    );
+    expect(access().generationIssueIsNotice).toBe(true);
+    expect(access().retryablePrompt).toMatchObject({
+      prompt: "",
+      files: [SPEC_FILE],
+      autoRetry: false,
+    });
+    const toasts = Object.values(mocks.toast).flatMap((fn) => fn.mock.calls);
+    expect(toasts).toEqual([]);
+    expect(
+      readPendingGeneration(DESIGN_ID, { allowUntimestamped: true }),
+    ).toBeNull();
+  });
+
+  it("still reports a typed request that saved nothing, with a retry", async () => {
+    const access = await complete({
+      prompt: "Make a pricing page",
+      files: [SPEC_FILE],
+    });
+
+    expect(access().generationIssue).toBe(
+      "designEditor.generationStoppedRetry",
+    );
+    expect(access().retryablePrompt).toMatchObject({
+      prompt: "Make a pricing page",
+    });
+    expect(mocks.toast.error).toHaveBeenCalledTimes(1);
+  });
+
+  it("reports a failure without a retry as an error, not a notice", async () => {
+    const access = await complete({
+      prompt: "",
+      files: [
+        {
+          ...SPEC_FILE,
+          originalName: "photo.png",
+          filename: "photo.png",
+          type: "image/png",
+        },
+      ],
+    });
+
+    expect(access().generationIssue).toBe(
+      "designEditor.generationStoppedCheckAgent",
+    );
+    expect(access().retryablePrompt).toBeNull();
+    expect(access().generationIssueIsNotice).toBe(false);
+  });
+
+  it("still reports an attachment-only turn whose output could not be checked", async () => {
+    mocks.outputStatus.current = "unreadable";
+    const access = await complete({ prompt: "", files: [SPEC_FILE] });
+
+    expect(access().generationIssue).toBe(
+      "designEditor.generationMayHaveStopped",
+    );
+    expect(mocks.toast.error).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps an attachment-only turn retryable when the run fails", async () => {
+    const { access } = await mountAccess(
+      { isSignedIn: true, isVisualEditSurface: false },
+      designData({}),
+    );
+    access().generationOutputReadyRef.current = false;
+    writePendingGeneration(DESIGN_ID, {
+      prompt: "",
+      files: [SPEC_FILE],
+      ...RUN,
+      startedAt: Date.now(),
+    });
+    await act(async () => {
+      required(mocks.agentGenerating.current?.onFailed)("tab-run");
+      await vi.advanceTimersByTimeAsync(0);
+    });
+
+    expect(access().generationIssue).toBe(
+      "designEditor.generationStoppedRetry",
+    );
+    expect(access().retryablePrompt).toMatchObject({
+      prompt: "",
+      files: [SPEC_FILE],
+    });
   });
 });

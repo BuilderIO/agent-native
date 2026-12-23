@@ -51,7 +51,10 @@ export const warp: GuideData = {
         name: "Get a command from plain English",
         values: ["verified", "mod"],
         note: "Ghostty gets this from the Suggest commands mod, on Mac only.",
-        sources: ["https://docs.warp.dev/", ""],
+        sources: [
+          "https://docs.warp.dev/",
+          "https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal",
+        ],
         mod: "Suggest commands",
       },
       {
@@ -214,5 +217,5 @@ export const warp: GuideData = {
   takeaway:
     "**Switch to Ghostty** if you turned Warp’s AI off, want a quiet terminal with no account, or already run a coding agent such as Claude Code inside it.\n\n**Stay with Warp** if you use blocks every day, share output with a team, write long commands or work on Windows.",
   method:
-    "Versions. Ghostty 1.4.0 on an M2 Pro Mac and Warp Stable 0.2026.12.16, December 2026. Features and prices come from each product’s own pages, read December 22, 2026. We used Ghostty ourselves. What we say about Warp comes from its maker and its users.\n\nFeature score. One point for supported, half for partial or a working mod, none for missing, across 12 rows. Warp scores 11.5. Ghostty scores 8.5.\n\nCompatibility. Doesn’t apply. A terminal has no files of its own to exchange.\n\nUser feedback. The grades come from Hacker News, Bluesky, Lobsters and blogs. A positive report is worth one point and a mixed one half.\n\nDevelopment. The number of months with a dated public release, out of the last 12 full months, or every full month since the first release if that’s shorter. Warp had releases in 12 of 12 months. Ghostty had them in 2, March and October 2026. That measures how often Ghostty ships, not how well it’s kept up: its code changed in each of the 12 weeks to December 19, 2026.\n\nPictures. The pictures of Warp are its maker’s own, and some show earlier versions. The pictures of Ghostty are ours, and the repository in them is Git, GPL version 2.",
+    "Versions. Ghostty 1.4.0 on an M2 Pro Mac and Warp Stable 0.2026.12.16, December 2026. Features and prices come from each product’s own pages, read December 22, 2026. We used Ghostty ourselves. What we say about Warp comes from its maker and its users.\n\nFeature score. One point for supported, half for partial or a working mod, none for missing, across 12 rows. Warp scores 11.5. Ghostty scores 8.5.\n\nCompatibility. Doesn’t apply. A terminal has no files of its own to exchange.\n\nUser feedback. We read Hacker News comments for both terminals and Linux app store reviews for Warp. A positive report is worth one point and a mixed one half.\n\nDevelopment. The number of months with a dated public release, out of the last 12 full months, or every full month since the first release if that’s shorter. Warp had releases in 12 of 12 months. Ghostty had them in 2, March and October 2026. That measures how often Ghostty ships, not how well it’s kept up: its code changed in each of the 12 weeks to December 19, 2026.\n\nPictures. The pictures of Warp are its maker’s own, and some show earlier versions. The pictures of Ghostty are ours, and the repository in them is Git, GPL version 2.\n\nA Claude model wrote this page, and Gemini and Muse models helped sort the user reviews. Their makers, Anthropic, Google and Meta, all make coding agents that compete with the one in Warp.",
 };

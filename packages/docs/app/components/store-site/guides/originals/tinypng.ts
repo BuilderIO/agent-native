@@ -6,45 +6,19 @@ export const tinypng: OriginalGuide = {
   name: "TinyPNG",
   icon: "/store-preview/brands/tinypng.png",
   window: {
-    src: "/store-preview/guides/tinypng/batch-tinypng.webp",
-    width: 2200,
-    height: 1375,
-    alt: "TinyPNG after shrinking 20 pictures by 69 percent, with a list of the results",
+    src: "/store-preview/interfaces/web-tinypng.png",
+    width: 1280,
+    height: 522,
+    alt: "TinyPNG's upload box with AVIF and WebP selected among five formats",
   },
   slides: [
     {
-      src: "/store-preview/guides/tinypng/batch-tinypng.webp",
-      alt: "TinyPNG after shrinking 20 pictures by 69 percent, with a list of the results",
+      src: "/store-preview/interfaces/web-tinypng.png",
+      alt: "TinyPNG's upload box with AVIF and WebP selected among five formats",
       caption:
-        "TinyPNG lists each picture with its new size, **and one button downloads them all**.",
-      width: 2200,
-      height: 1375,
-      credit: {
-        text: "Birds: NASA/Glenn Benson. Pattern: Connected Interaction Kit, TU Delft",
-        href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
-        license:
-          "https://github.com/id-studiolab/Connected-Interaction-Kit/blob/main/LICENSE",
-      },
-    },
-    {
-      src: "/store-preview/guides/tinypng/butterfly-tinypng.webp",
-      alt: "A butterfly photo in TinyPNG's results, 84 percent smaller at 220 KB",
-      caption:
-        "Drop a photo on TinyPNG and you see **its new size and how much it shrank**.",
-      width: 2200,
-      height: 1375,
-      credit: {
-        text: "Photo: Wilfredo Rodríguez, public domain",
-        href: "https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg",
-      },
-    },
-    {
-      src: "/store-preview/guides/tinypng/formats-tinypng.webp",
-      alt: "TinyPNG's format choices: AVIF, JXL, WebP, JPEG and PNG",
-      caption:
-        "Turn on conversion in TinyPNG and **pick one or more of five formats**. JXL is short for JPEG XL.",
-      width: 2200,
-      height: 1375,
+        "TinyPNG lets you **choose more than one format**. Here, AVIF and WebP are both selected.",
+      width: 1280,
+      height: 522,
     },
   ],
   plans:

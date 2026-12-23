@@ -22,10 +22,4 @@ export const deckcraftHighlights: ReviewQuote[] = [
     source: "Lemmy, 2026",
     url: "https://lemmy.world/comment/26293315",
   },
-  {
-    kind: "bad",
-    text: "DeckCraft couldn't do recording, but Slides on the web is fine.",
-    source: "Bluesky, 2026",
-    url: "https://bsky.app/profile/jpwhiteside.com/post/3mylexm6qo52n",
-  },
 ];

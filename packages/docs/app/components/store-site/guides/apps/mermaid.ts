@@ -73,7 +73,7 @@ export const mermaid: AppGuide = {
   takeaway:
     "**Switch to Mermaid Live Editor for step-by-step diagrams, database pictures and small flowcharts that change often.** In two years you’ll still be able to update them, because each one is a few lines of text. **Stay with Lucidchart for large, formal diagrams you arrange by hand**, Visio files, and anything two people need to draw at once.",
   feedback:
-    "Mermaid Live Editor’s user feedback isn’t graded yet. We leave out posts about Mermaid, the language it uses. We haven’t used Lucidchart ourselves, so what we say about it comes from its own pages and the people who use it. Some other grades are missing too, so there’s no overall grade.",
+    "Mermaid Live Editor’s user feedback isn’t graded yet. We leave out posts about Mermaid, the language it uses. We haven’t used Lucidchart ourselves, so what we say about it comes from its own pages and the people who use it. Some other grades are missing too, so both overall scores say “so far”.",
   original: "lucidchart",
   stories: [
     {
@@ -129,13 +129,6 @@ export const mermaid: AppGuide = {
               height: 1800,
             },
             {
-              label: "Lucidchart’s own illustration",
-              src: "/store-preview/guides/mermaid-review/swimlane-lucidchart.webp",
-              alt: "An order-picking flowchart in Lucidchart, with each team’s steps in its own lane",
-              width: 1440,
-              height: 1080,
-            },
-            {
               label: "The same Mermaid text, opened in Excalidraw",
               src: "/store-preview/guides/mermaid-review/lanes-excalidraw.webp",
               alt: "The same plan in Excalidraw after its Mermaid text was pasted in, with its three lanes and hand-drawn lines",
@@ -152,14 +145,6 @@ export const mermaid: AppGuide = {
             "**Falls short:** You can’t drag the one box that’s in the way, though you can type a row and column for it in an ordinary flowchart. To finish by hand, paste the text into Excalidraw. If it has lanes, change the first word to “swimlane-beta” first.",
           ],
         },
-      ],
-      credit: [
-        "Sources: ",
-        {
-          text: "Lucidchart picture from its maker",
-          href: "https://lucid.co/diagram/flowchart",
-        },
-        ".",
       ],
     },
     {
@@ -181,13 +166,6 @@ export const mermaid: AppGuide = {
               width: 2880,
               height: 1800,
             },
-            {
-              label: "Lucidchart’s own illustration",
-              src: "/store-preview/guides/mermaid-review/database-lucidchart.webp",
-              alt: "Linked database tables in Lucidchart beside its library of shapes",
-              width: 1440,
-              height: 1080,
-            },
           ],
         },
         {
@@ -204,8 +182,8 @@ export const mermaid: AppGuide = {
       credit: [
         "Sources: ",
         {
-          text: "Lucidchart picture from its maker",
-          href: "https://lucid.co/diagram/erd",
+          text: "Lucidchart’s guide to database diagrams",
+          href: "https://help.lucid.co/hc/en-us/articles/16471565238292-Create-an-Entity-Relationship-Diagram-in-Lucidchart",
         },
         ", ",
         {
@@ -328,23 +306,6 @@ export const mermaid: AppGuide = {
       name: "Mermaid Live Editor",
       love: "**A finished diagram in minutes.** People open the page, type or ask AI for the text, and save the picture.",
       miss: "**Moving a box by hand.** When a flowchart comes out awkwardly, there’s nothing to drag.",
-      quotes: [
-        {
-          text: "honestly I can go on mermaid.live and have a fairly complex flow sketched out in minutes",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/jaime-taco.bsky.social/post/3mezd2hfvbc2u",
-        },
-        {
-          text: "I use Mermaid (live editor) to build my sequence diagrams.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/peccigabriel.bsky.social/post/3lyi7zce7vk2w",
-        },
-        {
-          text: "If only I could drag and drop to reposition nodes in the preview window of the live editor.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/2gd4.me/post/3m6glkb7on22v",
-        },
-      ],
     },
   ],
 };

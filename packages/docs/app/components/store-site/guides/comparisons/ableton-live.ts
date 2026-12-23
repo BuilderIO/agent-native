@@ -171,11 +171,6 @@ export const abletonLive: GuideData = {
       miss: "**They miss stability and a Linux version.** Crashes come up often, though others find it very stable, along with a dated note editor and big sets that strain the computer.",
       quotes: [
         {
-          text: "Switched to Ableton a few days ago. Was concerned about doing it during the mix of our debut EP. Well, my fear allayed, Live is just better than Pro Tools. This is sounding like the best music ive made in 25 years",
-          source: "Bluesky, 2023",
-          href: "https://bsky.app/profile/j2ske.bsky.social/post/3kesoc7hxz42f",
-        },
-        {
           text: "what makes Ableton Live so valuable to me, is that there is no tinker. It's the fact that it is so bare-bones in a lot of ways, that makes it work for me",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=38894859",
@@ -185,11 +180,6 @@ export const abletonLive: GuideData = {
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=35538063",
         },
-        {
-          text: "i'll need to use the trial more but i think ableton live might be the best daw fit for me, things feel rather simple once you get everything, i just wish the piano roll didn't feel like shit to use lmao",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/melodytown.bsky.social/post/3ljmdrf3o322c",
-        },
       ],
     },
     {
@@ -197,11 +187,6 @@ export const abletonLive: GuideData = {
       love: "**People like that it runs in a browser at all.**",
       miss: "**They miss their own plug-ins and a way to work offline.**",
       quotes: [
-        {
-          text: "Only played around for 10 minutes, but OMG!! It's so good! How is this possible in a browser?!",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/mikebrondbjerg.bsky.social/post/3mgrj75ikbk2f",
-        },
         {
           text: "I tried turning off my internet, and neither figma nor openDAW showed anything more than a blank page",
           source: "Hacker News, 2025",
@@ -262,5 +247,5 @@ export const abletonLive: GuideData = {
   takeaway:
     "**Choose openDAW** if you make beats and arrangements with built-in sounds, teach music, or want something you can open in a browser on any computer.\n\n**Choose Helio** if you write melodies first and worry about production later.\n\n**Stay with Ableton Live** if you perform, record singers or instruments, or have years of sounds tied up in plug-ins. You pay for it once, and neither free app replaces those things today.",
   method:
-    "Ableton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using openDAW and Helio, from their source code and from the makers’ own help pages. A feedback score needs 40 firsthand reports, and we’re still collecting them for openDAW and Helio. Bug trackers attract people with problems, so they’re quoted and never scored.\n\nPerformance has no grade because the three haven’t been timed on one Mac yet: importing an orchestral score, changing its busiest part and exporting the result.",
+    "Ableton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using openDAW and Helio, from their source code and from the makers’ own help pages. A feedback score needs 40 firsthand reports, and we’re still collecting them for openDAW and Helio. Bug trackers attract people with problems, so they’re quoted and never scored.\n\nPerformance has no grade because we haven’t timed the three apps on one Mac.",
 };

@@ -151,15 +151,9 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
-            text: "…could not find a tool to do it that didn't have a ridiculous limit of 10 Tables on the Free Tier. But this Project does it astoundingly well",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/tomellm.bsky.social/post/3lnvj3wjbxk2l",
-          },
-          {
-            kind: "good",
-            text: "I just moved my project from DBDiagram.io to drawDB (since it is easier for newcomers, and it is awesome!)",
-            source: "GitHub, 2024",
-            url: "https://github.com/drawdb-io/drawdb/issues/56",
+            text: "I'm really enjoying its simplicity. It is lightweight, looks great, and lets you export SQL scripts directly.",
+            source: "LinkedIn, 2026",
+            url: "https://www.linkedin.com/posts/jaci-turazzi-dba_drawdb-database-opensource-activity-7414330411679420416-9Agz",
           },
           {
             kind: "bad",

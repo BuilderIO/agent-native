@@ -20,7 +20,7 @@ export const gridcraft: AppGuide = {
       "GridCraft is **a comfortable place to keep your own budgets, lists and trackers**. We’d be slower to trust it with a polished report, or with a file other people depend on.",
     good: [
       "**You can start working right away.** The tabs, the Name Box and the formula bar are in their Excel places, so most of what you know still applies.",
-      "**It aims well past adding up a column.** A GridCraft PivotTable gave the same totals as Excel’s. The documentation also lists Flash Fill to finish a column for you, and Goal Seek to work backward from an answer, though we haven’t used those two.",
+      "**It aims well past adding up a column.** A GridCraft PivotTable gave the same totals as Excel’s. The documentation also lists Flash Fill to finish a column for you, and Goal Seek to work backward from an answer.",
       "**There’s no file to convert.** GridCraft opens and saves XLSX, and formulas we saved from its web version kept working in Excel.",
       "**It costs nothing and runs on Windows, Mac and Linux.** There’s a browser version too, and you can add mods, such as one that highlights what changed between two sheets.",
     ],
@@ -417,10 +417,10 @@ export const gridcraft: AppGuide = {
   takeaway:
     "**Switch to GridCraft if the spreadsheets are yours.** A household budget, a stock list or a project tracker will feel familiar on day one, and you can stop paying for Excel. Turn on AutoSave and keep a backup.\n\n**Stay with Excel if other people depend on the file.** That means macros, Power Query, several editors, very large workbooks, and anything you send back and forth with people on Excel. If you’re in between, try GridCraft on copies of your five most important workbooks and check them in Excel before you cancel.\n\n**Look at LibreOffice Calc too.** It covers more of what Excel does, and 9 of our 20 test workbooks looked right both in it and back in Excel, against 6 for GridCraft. GridCraft’s advantage is that it looks and works more like Excel.",
   feedback:
-    "Reports about GridCraft from Reddit, Hacker News, Bluesky, app reviews and blogs count as user feedback. Bug reports and its makers’ own Reddit community don’t, because each leans one way.",
+    "Reports about GridCraft from Hacker News and Linux app store reviews count as user feedback. Bug reports and its makers’ own Reddit community don’t, because each leans one way.",
   method: [
     [
-      "GridCraft is one of the apps in our Store. We looked for the problems people report as well as what works. We opened 20 public workbooks in GridCraft’s web version, compared the first screen with Excel’s, changed one cell, saved, and opened the results in Excel for Mac. We built the same PivotTable and XLOOKUP in Excel and in GridCraft’s Mac app. Everyday formulas, ordinary charts, opening and saving Excel files, and what happens to macros were checked in use too. Lost PivotTable fields, problems with sorting from the filter menu and deleting filtered rows, live editing, Power Query and desktop app problems come from GridCraft’s documentation and public reports, linked beside each section.",
+      "GridCraft is one of the apps in our Store. We looked for the problems people report as well as what works. We opened 20 public workbooks in GridCraft’s web version, compared the first screen with Excel’s, changed one cell, saved, and opened the results in Excel for Mac. We built the same PivotTable and XLOOKUP in Excel and in GridCraft’s Mac app. Everyday formulas, ordinary charts, opening and saving Excel files, and what happens to macros were checked in use too. We haven’t used Flash Fill or Goal Seek. Lost PivotTable fields, problems with sorting from the filter menu and deleting filtered rows, live editing, Power Query and desktop app problems come from GridCraft’s documentation and public reports, linked beside each section.",
     ],
   ],
   activity:
@@ -497,18 +497,6 @@ export const gridcraft: AppGuide = {
       name: "Microsoft Excel",
       love: "**How much it can do.** People trust it with large, complicated workbooks and like having it on every device.",
       miss: "**Fewer crashes and less lost work.** The subscription bothers many people too.",
-      quotes: [
-        {
-          text: "When I type a formula in Excel, I can trust that it will execute it correctly and reproducibly, unless I made an error with the input.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/oddish.net/post/3mtkxue6jss2s",
-        },
-        {
-          text: "Thank you Excel, very cool. I love when you crash for absolutely no reason (logs didn't display any errors) and lose me 2 hours of progress.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/lilithrose.bsky.social/post/3mzq7bvbnqk2e",
-        },
-      ],
     },
   ],
 };

@@ -6,15 +6,9 @@ import type { ReviewQuote } from "../types";
 export const designcraftHighlights: ReviewQuote[] = [
   {
     kind: "good",
-    text: "Needed a page layout tool, and thought I'd try DesignCraft. I'm impressed. Not perfect, but damn close and achieved exactly what I wanted it to do tonight.",
-    source: "Bluesky, 2026",
-    url: "https://bsky.app/profile/bluedonkey.mastodon.social.ap.brid.gy/post/3n3oe7ne66ms2",
-  },
-  {
-    kind: "good",
-    text: "It's a nice alternative to InDesign. It works fine for a simple workflow.",
-    source: "Linux app store reviews, 2026",
-    url: "https://odrs.gnome.org/1.0/reviews/api/app/ai.storyteller.designcraft#685070",
+    text: "But it works. Blend modes are fine. I can kern to my heart’s content.",
+    source: "LinkedIn, 2026",
+    url: "https://www.linkedin.com/posts/smithern_design-software-llms-activity-7513985829233381376-CKOf",
   },
   {
     kind: "good",

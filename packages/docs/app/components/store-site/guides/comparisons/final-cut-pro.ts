@@ -1,4 +1,8 @@
+import speed from "../../../../../scripts/store-evidence/fieldwork/media/video-speed.json";
 import type { GuideData } from "./types";
+
+const speedNotes =
+  "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/video-speed.md";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const finalCutPro: GuideData = {
@@ -210,7 +214,7 @@ export const finalCutPro: GuideData = {
     {
       name: "FilmCraft",
       love: "An editor coming from Premiere liked **the familiar controls**. Another used FilmCraft’s command line to make product videos from phone recordings.",
-      miss: "Editors report **slow exports and frozen previews**. A ProVideo Coalition reviewer couldn’t reconnect missing media.",
+      miss: "A ProVideo Coalition reviewer couldn’t reconnect missing media.",
       quotes: [
         {
           text: "I've been using filmcraft for video editing and I've had no issues",
@@ -252,8 +256,32 @@ export const finalCutPro: GuideData = {
       ],
     },
   ],
+  trial: {
+    unranked: true,
+    metric: "Exporting a finished film",
+    summary:
+      "**Final Cut Pro exported a five-minute film in less than half the time of the other three.**",
+    method:
+      "December 22, 2026 · Three rounds each in Final Cut Pro 13.0.1, Kdenlive 26.12.0, FilmCraft 0.21.1 and Shotcut 26.11.15 on an M5 Pro MacBook Pro.",
+    source: speedNotes,
+    runs: speed.shared,
+    images: [],
+  },
+  additionalTrials: [
+    {
+      unranked: true,
+      metric: "Opening a project",
+      summary:
+        "FilmCraft had a ten-minute project on screen in about 0.8 seconds, Shotcut in 1.1 and Kdenlive in 1.2. Final Cut Pro isn’t compared, because it switched to a project in a library that was already open.",
+      method:
+        "December 22, 2026 · Three rounds each on an M5 Pro MacBook Pro. FilmCraft draws the whole timeline. Kdenlive and Shotcut draw about the first minute.",
+      source: speedNotes,
+      runs: speed.opening,
+      images: [],
+    },
+  ],
   method:
-    "We opened the same script-built projects in Kdenlive, FilmCraft and Shotcut on a Mac. The subtitles came from the film. We saw Kdenlive’s color wheels and scopes together. In FilmCraft and Shotcut we saw the scopes and checked the wheels in the documentation. We also looked through the three editors’ menus and tools for missing features. The other feature checks come from the makers’ documentation and public source code. We used FilmCraft’s command line to reopen its own XML. We haven’t used Final Cut Pro for this guide. We tried one public sample FCPXML file in Shotcut 26.11.15 on Linux, and it didn’t open. The Final Cut Pro details and pictures come from Apple and the user comments come from linked reports. Kdenlive has no chart of code changes, because the public copy we read on GitHub is a mirror. December 2026.",
+    "We opened the same script-built projects in Kdenlive, FilmCraft and Shotcut on a Mac. The subtitles came from the film. We saw Kdenlive’s color wheels and scopes together. In FilmCraft and Shotcut we saw the scopes and checked the wheels in the documentation. We also looked through the three editors’ menus and tools for missing features. The other feature checks come from the makers’ documentation and public source code. We used FilmCraft’s command-line tool to export one FilmCraft edit as XML and reopen it in FilmCraft. We used Final Cut Pro 13.0.1 only for the speed test and for pictures of the same edits, and we haven’t opened a project from it in FilmCraft. We also haven’t tried transcription in Shotcut or Kdenlive, or cutting out a person in Kdenlive. We tried one public sample FCPXML file in Shotcut 26.11.15 on Linux, and it didn’t open. Final Cut Pro’s feature details and the picture of its search come from Apple, and the user comments come from linked reports. Kdenlive has no chart of code changes, because the public copy we read on GitHub is a mirror. December 2026.",
   takeaway:
     "**Stay with Final Cut Pro** if you need to revise existing libraries or rely on the way connected clips move with a scene. Keep access to a Mac until you’ve checked an entire project in the new editor.\n\n**Choose Kdenlive** for a new multicamera project on Windows or Linux. Its manual shows how to cut between angles during playback and turn a scene into a reusable sequence.\n\n**Try FilmCraft** on a copy of a short edit if you want to experiment with XML. Its makers call it an alpha, and we haven’t verified a handoff to Final Cut Pro.\n\n**Choose Shotcut** for a single-camera edit with captions. Its release notes describe a built-in speech model downloader, and its feature list includes SRT import if you already have the words.",
   questions: [
@@ -265,9 +293,9 @@ export const finalCutPro: GuideData = {
     ],
     [
       "Can Shotcut open a Final Cut Pro project?",
-      "**No.** Its maker answered “No” to that question on Shotcut’s forum in March 2021. The FCPXML file we tried in version 26.11.15 didn’t open either. Finish open projects in Final Cut Pro first.",
-      "Shotcut’s maker answering in March 2021",
-      "https://forum.shotcut.org/t/import-final-cut-pro-x-project/26250",
+      "**No.** The FCPXML file we tried in version 26.11.15 didn’t open, and Shotcut’s code has no importer for Final Cut Pro projects. Finish open projects in Final Cut Pro first.",
+      "The file types Shotcut’s video engine recognizes",
+      "https://github.com/mltframework/mlt/blob/2a51ed9cca0b7edca5f1c34749bad67b76b0051a/src/modules/core/loader.dict",
     ],
     [
       "Can I open a Final Cut Pro library on Windows?",

@@ -42,22 +42,10 @@ export const appleNotesAlternatives: AlternativesGuide = {
       ],
       bad: [
         "**One Windows or Android device spoils it.** From there you’re using a website, with no app to install. That’s a recurring reason people start looking.",
-        "**Getting your notes out takes some work.** The app saves one note at a time, as PDF or Markdown. For everything at once, you can ask Apple for a copy of your iCloud data in many countries. We haven’t tried that route.",
+        "**Getting your notes out takes some work.** The app saves one note at a time, as PDF or Markdown. For everything at once, you can ask Apple for a copy of your iCloud data in many countries.",
         "**When it goes wrong, it can go badly.** Some people describe crashes in the middle of typing, and a few have lost notes. Save a copy of anything you couldn’t replace.",
       ],
       quotes: [
-        {
-          kind: "good",
-          text: "Switched to Notes and never looked back. Improvements have made it only better",
-          source: "Bluesky, 2024",
-          url: "https://bsky.app/profile/scottyn.bsky.social/post/3layo64w2p22c",
-        },
-        {
-          kind: "bad",
-          text: "I love Apple Notes but it has become almost unusably unstable.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/beyerstein.bsky.social/post/3n56smy52ns2g",
-        },
         {
           kind: "good",
           text: "I love Apple Notes for being easy and “just works” within the Apple Ecosystem. Easy to share with family, notes updated across devices, etc.",
@@ -227,32 +215,12 @@ export const appleNotesAlternatives: AlternativesGuide = {
         good: [
           "**It goes where Apple Notes won’t.** There are apps for Windows, Linux and Android as well as Mac and iPhone. You can try it in a browser before making an account.",
           "**A quick note can grow into a plan.** Start with a line about a kitchen remodel, add a table of quotes, then spread it all out on the board and draw the room.",
-          "**It takes a whole pile of notes at once.** AFFiNE opens a zip of Markdown files and keeps the pictures in it. That worked with our own files, but we haven’t tried notes saved from Apple Notes.",
+          "**It takes a whole pile of notes at once.** AFFiNE opens a zip of Markdown files and keeps the pictures in it. Try it with a few notes saved from Apple Notes before you move them all.",
         ],
         bad: [
           "**It’s a lot of app for a shopping list.** Boards, databases and collections all sit around your note. If you mostly jot, they’re in the way.",
           "**Your phone and computer don’t match until you set it up.** Notes stay on the device where you wrote them until you sign in and turn on sync. Apple Notes does that part for you.",
           "**Photos and PDFs fill the free cloud plan.** Notes kept only on your computer have no limit. Free syncing holds 10 GB, takes no file over 10 MB and covers three devices, which one person can use up.",
-        ],
-        quotes: [
-          {
-            kind: "good",
-            text: "If you’ve ever wondered what it would be like to have Calendar, Notion and Miro on the same app, this might be exactly what you're looking for.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/bomberstudios.com/post/3lpetqo5qt22o",
-          },
-          {
-            kind: "good",
-            text: "…so far Affine seems to broadly do most of the Miro-y things I’m interested in.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/beewubs.bsky.social/post/3mx4f4als6k2n",
-          },
-          {
-            kind: "bad",
-            text: "I'm back to Notion after my brief test of AFFiNE. Not a huge fan of what seems like arbitrary limits on storage use? It's self host... It's storage I own. What?",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/nickdjm.ca/post/3lkyqyjixms26",
-          },
         ],
         questions: [
           {

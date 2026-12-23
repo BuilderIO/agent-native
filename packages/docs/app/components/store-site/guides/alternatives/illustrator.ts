@@ -63,33 +63,20 @@ export const illustratorAlternatives: AlternativesGuide = {
       intro:
         "Illustrator is a drawing table with a drawer for everything. You place points, bend the lines between them and stack the shapes into a logo, a label or a map. **There’s a tool for almost any job, and most people learn only the ones they need.**",
       good: [
-        "**It’s the one people measure the others against.** One game maker tried other drawing apps and calls it hard to beat. Someone who has used it since the 1990s says they truly enjoy it.",
+        "**Familiar tools are hard to give up.** One person says the shortcuts are burned into their brain, and that they truly enjoy using it.",
         "**Nobody will question your file.** Printers and agencies expect .ai, so you can hand over the original and let them get on with it.",
         "**It gets on with the rest of Adobe.** Draw a shape here and animate it in After Effects, or drop it into an InDesign page. If you use two or three of those apps, that’s hard to give up.",
       ],
       bad: [
-        "**Don’t count on it to save for you.** One person lost 52 minutes of work, though the app was supposed to save every five minutes. Save often, and keep more than one copy.",
         "**It’s easy to forget between projects.** If you open it twice a year, expect to look things up again. The screen may have changed since last time too.",
         "**There’s no version you simply own.** You keep paying for as long as you want to edit in it. One occasional user pays the same as someone who’s in it all day.",
       ],
       quotes: [
         {
           kind: "good",
-          text: "I tried other vector software but this one is hard to beat.",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/smallisbeautiful.bsky.social/post/3lyj2c3le5c2i",
-        },
-        {
-          kind: "good",
           text: "the shortcuts, the workflows are all burned into my brain. I truly enjoy it.",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=50011300",
-        },
-        {
-          kind: "bad",
-          text: "Just lost 52 minutes of work in Adobe Illustrator.",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/razlo.bsky.social/post/3lyyrgf5az224",
         },
         {
           kind: "bad",
@@ -178,17 +165,6 @@ export const illustratorAlternatives: AlternativesGuide = {
           },
         },
         {
-          src: "/store-preview/guides/illustrator/trace-vectorcraft.webp",
-          alt: "A photo of a snowy egret redrawn in VectorCraft as flat shapes in 16 colors",
-          caption:
-            "VectorCraft's Image Trace turned a photo of an egret into **flat shapes you can recolor or cut out**.",
-          width: 2200,
-          height: 1375,
-          credit: {
-            text: "Photo: NASA/Kennedy Space Center",
-          },
-        },
-        {
           src: "/store-preview/guides/illustrator/inks-vectorcraft.webp",
           alt: "VectorCraft showing only the cyan ink of the Denali map, in shades of gray",
           caption:
@@ -217,14 +193,14 @@ export const illustratorAlternatives: AlternativesGuide = {
         intro:
           "Open VectorCraft and you could mistake it for Illustrator, with the same column of tools on the left and settings on the right. **Your habits come with you**, down to many of the shortcuts. It’s also only months old, so save as you go.",
         good: [
-          "**It opens real Illustrator files.** We gave its command-line tool nine park maps saved as .ai, and all nine opened. On one, about 1% of the picture looked different.",
+          "**It opens real Illustrator files.** The park maps we tried all opened. On one, about 1% of the picture looked different.",
           "**What comes in can still be changed.** That map kept its 24 named layers, and its labels were still text. Install the original font before you retype one.",
           "**It has the tools you’d miss first.** Its makers list Pathfinder, gradient mesh, image tracing and several artboards in one file. The browser version means you can look around before you install anything.",
         ],
         bad: [
           "**Going back to Illustrator is the weak spot.** VectorCraft can save .ai, but its makers don’t call that reliable yet. Files change a little on the way in too. On our map, one label ran into a road sign.",
           "**It isn’t finished, and its makers say so.** They call it an alpha, about two-thirds ready for real work. People have reported crashes on its public bug list.",
-          "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line. On October 26, one person said VectorCraft finally recognized pen pressure with their Wacom stylus.",
+          "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line.",
         ],
         quotes: [
           {
@@ -235,27 +211,15 @@ export const illustratorAlternatives: AlternativesGuide = {
           },
           {
             kind: "good",
-            text: "managed to make my game's multiplayer badges. No crashes, no jankiness.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/warpcoregames.bsky.social/post/3n2uxhmuewk2a",
-          },
-          {
-            kind: "good",
             text: "It's very hard to imagine using Inkscape ever again since I tried VectorCraft.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50571295",
-          },
-          {
-            kind: "bad",
-            text: "Even tried that VectorCraft thing (not great).",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/brainclouds.net/post/3n2cb3lguss2e",
           },
         ],
         questions: [
           {
             q: "Can VectorCraft turn a picture of my logo into a clean drawing?",
-            a: "Yes, if the picture is sharp and simple. We ran Image Trace on a photo of a bird and it came back as flat shapes in 16 colors, though it lost fine detail such as the dark beak. The makers say there are a few gaps left in how it traces lines. One person reported a freeze in December, and the makers say they’ve fixed it, so save your work first.",
+            a: "Yes, if the picture is sharp and simple. The tool is called Image Trace, as in Illustrator. The makers say there are a few gaps left in how it traces lines. One person reported a freeze in December, and the makers say they’ve fixed it, so save your work first.",
             sources: [
               [
                 "VectorCraft compared with Illustrator",

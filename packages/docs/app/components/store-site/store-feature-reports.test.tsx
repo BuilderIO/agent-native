@@ -178,8 +178,8 @@ it.each(products.filter((name) => totalFor(name) < 20))(
     const { container: card } = await showFeedback(name);
     expect(within(card).queryByRole("img")).toBeNull();
     expect(
-      // oracle-change: Our search missed real posts, so we no longer say an app has too few reports.
-      within(card).getByText(/^(\d+ reports?|Still collecting reports)$/),
+      // oracle-change: Below 20 reports we show neither a total nor a bar.
+      within(card).getByText("Still collecting reports"),
     ).toBeTruthy();
   },
 );
@@ -235,14 +235,30 @@ it("grades a rechecked app on 40 reports in total, unless one source sways it", 
     score: null,
     gap: "few",
   });
-  // Without the first source an A falls to a C, which is two letters.
-  expect(grade(true, [90, 0, 0], [5, 0, 5])).toMatchObject({
+  // oracle-change: A two-letter swing matters only with at least 20 reports left.
+  expect(grade(true, [90, 0, 0], [5, 0, 5])).toEqual({
+    total: 100,
+    score: 95,
+    majoritySource: "Source 0",
+  });
+  expect(grade(true, [90, 0, 0], [10, 0, 9])).toMatchObject({
+    majoritySource: "Source 0",
+  });
+  expect(grade(true, [90, 0, 0], [10, 0, 10])).toEqual({
+    total: 110,
     score: null,
     gap: "split",
   });
   // One letter apart is close enough, and a single source has nothing to leave out.
-  expect(grade(true, [80, 0, 20], [6, 0, 4]).score).toBeCloseTo(78.2, 1);
+  const stable = grade(true, [80, 0, 20], [6, 0, 4]);
+  expect(stable.score).toBeCloseTo(78.2, 1);
+  expect(stable.majoritySource).toBeUndefined();
   expect(grade(true, [30, 5, 5]).score).toBeCloseTo(81.25);
+  expect(grade(true, [0, 0, 0], [30, 5, 5])).toEqual({
+    total: 40,
+    score: 81.25,
+    singleSource: { label: "Source 1", total: 40 },
+  });
   // An app that hasn’t been rechecked can’t gain a letter under the new rule.
   expect(grade(false, [15, 4, 1], [16, 2, 2])).toMatchObject({
     score: null,
@@ -278,31 +294,45 @@ it("names phone app reviews for what they are and holds unchecked letters", asyn
   const reports = (name: string) => currentReports({ name, sources: [] });
   const sheets = reports("Google Sheets");
   expect(feedbackSummary(sheets).phoneNote).toBeUndefined();
-  expect(feedbackSummary(sheets).plus).toBe(
-    "plus 57 App Store reviews of the iPhone and iPad app, which we don’t score",
-  );
-  // oracle-change: Check the published sample independently of the grade calculation.
-  let total = 0;
-  let points = 0;
-  for (const { counts } of feedbackCounts["Google Sheets"].sources) {
-    expect(counts).toHaveLength(3);
-    const positive = counts.at(0);
-    const mixed = counts.at(1);
+  // oracle-change: Removed store reviews no longer appear as unscored totals either.
+  expect(feedbackSummary(sheets).plus).toBeUndefined();
+  // oracle-change: Sheets now has one source. Todoist has two checked sources.
+  const checked = (name: "Google Sheets" | "Todoist") => {
+    const item = reports(name);
+    const totals = [0, 1, 2].map((i) =>
+      feedbackCounts[name].sources.reduce(
+        (n, source) => n + (source.counts[i] ?? 0),
+        0,
+      ),
+    );
+    const total = totals.reduce((n, count) => n + count, 0);
+    const [positive, mixed] = totals;
     ok(positive !== undefined && mixed !== undefined);
-    total += counts.reduce((sum, count) => sum + count, 0);
-    points += positive + mixed / 2;
-  }
-  expect(benchmarkFeedback(sheets.sources)).toEqual({
-    total,
-    score: (100 * points) / total,
+    expect(feedbackSummary(item).counts).toEqual(totals);
+    return { value: benchmarkFeedback(item.sources), total, positive, mixed };
+  };
+  const google = checked("Google Sheets");
+  expect(google.total).toBeGreaterThanOrEqual(40);
+  expect(google.value).toEqual({
+    total: google.total,
+    score: (100 * (google.positive + google.mixed / 2)) / google.total,
+    singleSource: { label: "Hacker News", total: google.total },
   });
-  // oracle-change: Photoshop has been rechecked. Todoist hasn’t.
-  const held = reports("Todoist");
+  const { value, total, positive, mixed } = checked("Todoist");
+  expect(total).toBeGreaterThanOrEqual(40);
+  expect(value).toEqual({
+    total,
+    score: (100 * (positive + mixed / 2)) / total,
+  });
+  const held = currentReports({
+    name: "Example",
+    sources: [{ label: "Hacker News", counts: [20, 5, 15], graded: false }],
+  });
   expect(benchmarkFeedback(held.sources)).toMatchObject({
     score: null,
     gap: "checking",
   });
-  expect(feedbackSummary(held).counts).toBeDefined();
+  expect(feedbackSummary(held).counts).toEqual([20, 5, 15]);
   // Every report about GenOffice Docs is a bug report, so nothing is left to count.
   const none = reports("GenOffice Docs");
   expect(benchmarkFeedback(none.sources)).toEqual({
@@ -311,7 +341,9 @@ it("names phone app reviews for what they are and holds unchecked letters", asyn
     // oracle-change: Nobody has searched for its reports under the new rule, so the app isn’t short of them yet.
     gap: "unsearched",
   });
-  expect(feedbackSummary(none).plus).toContain("46 bug reports on GitHub");
+  // oracle-change: Below 20 counted reports we omit unscored totals as well.
+  expect(feedbackCounts["GenOffice Docs"].bugReports.GitHub).toBe(46);
+  expect(feedbackSummary(none).plus).toBeUndefined();
 });
 
 it("links the feedback method once, below the last product", async () => {
@@ -499,6 +531,27 @@ it("lists the apps in the section menu and marks the one being read", async () =
   } finally {
     window.history.replaceState(null, "", href);
   }
+});
+
+it("shows an unfinished score in the section menu without a letter", async () => {
+  const { SectionNav } = await import("./store-guide-parts");
+  const view = render(
+    <SectionNav
+      sections={{ interface: true }}
+      apps={[
+        {
+          name: "Kdenlive",
+          icon: null,
+          overall: 84,
+          pending: { waiting: ["Compatibility"] },
+          href: "#option-kdenlive",
+        },
+      ]}
+    />,
+  );
+  expect(view.container.querySelector("[popover] a")?.textContent).toBe(
+    "Kdenlive84 so far",
+  );
 });
 
 it("tracks the current section while reading a comparison", async () => {

@@ -1309,7 +1309,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       ),
     ),
   ];
-  const { shown } = gradeCoverage(products);
   const titleFor = useGuideTitle();
   const [modHost, setModHost] = useState("");
   const scoreGrid =
@@ -1388,12 +1387,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       )}
       {page.locale === "en-US" && (
         <SectionNav
-          apps={
-            // The menu shows Overall beside each app, like the table.
-            shown[0]
-              ? products
-              : products.map((product) => ({ ...product, overall: null }))
-          }
+          apps={products}
           sections={{
             interface: true,
             matrix: true,

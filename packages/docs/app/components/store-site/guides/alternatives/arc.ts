@@ -122,7 +122,7 @@ export const arcAlternatives: AlternativesGuide = {
         intro:
           "Open Zen and much of it is where Arc left it: tabs in a sidebar, a space for each project, a link you can peek at without leaving the page. Underneath it’s Firefox, so your Chrome extensions and a few websites won’t carry over as neatly as your habits.",
         good: [
-          "**It can bring your spaces across.** Pinned tabs, folders and the names you gave your tabs are part of the import, as long as Arc is still on your computer. We couldn’t try it ourselves, because Arc had already closed.",
+          "**It can bring your spaces across.** Zen says pinned tabs, folders and the names you gave your tabs are part of the import, as long as Arc is still on your computer.",
           "**Links still go where they belong.** Pick a site and the space it should open in, as you did with Arc’s Air Traffic Control.",
           "**Quick looks stay quick.** From a pinned tab, a link to another site opens over the page, as Peek did. Links from other apps can open in a small window called Little Zen, much like Little Arc.",
         ],

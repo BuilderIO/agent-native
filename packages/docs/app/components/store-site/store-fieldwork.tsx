@@ -1,9 +1,7 @@
-import { guideData } from "./guides/comparisons";
 import { TimingChart, TimingSection } from "./store-editor-timing";
 import { Highlights } from "./store-highlights";
 import {
   geometricMean,
-  studyRatio,
   validSeries,
   medianMs,
   missingTimings,
@@ -12,8 +10,6 @@ import type { FeatureGrid } from "./store-photo-report-data";
 
 export type Trial = {
   unranked?: boolean;
-  /** Combine the task ratios with a geometric mean instead of the median. */
-  geometric?: boolean;
   /** On an additional trial: its tasks count, and an app that skipped them isn’t graded. */
   graded?: boolean;
   scope?: string;
@@ -86,13 +82,13 @@ export function matchedTasks(names: readonly string[], trial: Trial) {
   });
 }
 
-/** Every task that counts toward a grade, with the apps that ran it. */
+/** Every task that counts toward a grade, once each, with the apps that ran it. */
 export function gradedTasks(
   names: readonly string[],
   trial: Trial,
   extras: readonly Trial[] = [],
 ) {
-  return [
+  const rows = [
     ...matchedTasks(names, trial).map((row) => ({ ...row, names })),
     ...extras
       .filter((extra) => extra.graded)
@@ -106,16 +102,19 @@ export function gradedTasks(
         }));
       }),
   ];
+  const tasks = rows.map(({ task }) => task.trim());
+  return rows.filter((row, i) => tasks.indexOf(row.task.trim()) === i);
 }
 
+/** The fewest different shared tasks that earn a grade. Each needs three valid runs. */
+const fewestTasks = 3;
+
+/** How each app’s times compare with the fastest, over all the graded tasks. */
 export function speedRatios(
   names: readonly string[],
   trial?: Trial,
-  slug?: string,
   extras: readonly Trial[] = [],
 ) {
-  if (!trial && slug === "vs-code" && !guideData(slug))
-    return names.map(studyRatio);
   if (trial?.unranked) return names.map(() => null);
   const rows = trial ? gradedTasks(names, trial, extras) : [];
   return names.map((name) => {
@@ -126,8 +125,8 @@ export function speedRatios(
       return [time / Math.min(...values)];
     });
     // Apps are compared on the same tasks, so one that skipped any stays ungraded.
-    if (ratios.length < Math.max(2, rows.length)) return null;
-    return trial?.geometric ? geometricMean(ratios) : medianMs(ratios);
+    if (ratios.length < Math.max(fewestTasks, rows.length)) return null;
+    return geometricMean(ratios);
   });
 }
 

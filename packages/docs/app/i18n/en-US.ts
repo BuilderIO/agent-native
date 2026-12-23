@@ -748,8 +748,6 @@ const enUS = {
     demo: "Install two FigCraft mods, then ask Claude for a tool that edits text without moving the artwork.",
     browseAll: "Browse all apps",
     mods: "Free mods",
-    framework:
-      "Build with the Agent-Native framework so people and agents can use the same tools, work on the same data, and customize the app together.",
     download: "Download for macOS",
     apps: "Apps",
     intro: "Explore free, open-source apps you can customize any part of.",
@@ -847,7 +845,7 @@ const enUS = {
       brave: "Block ads and trackers for faster, more private browsing.",
       univer: "Edit spreadsheets built on an open-source engine.",
       mailspring: "Read mail from several accounts in one fast inbox.",
-      "code-server": "Run VS Code in a browser tab.",
+      "code-server": "Open-source VS Code you can customize without limits.",
       zed: "A high-performance, open-source code editor.",
       ghostty: "A fast, GPU-accelerated terminal with a native interface.",
       openclaw: "An open-source AI assistant that runs on your own computer.",
@@ -1039,6 +1037,141 @@ const enUS = {
     feedbackPlaceholder:
       "Describe what happened before this Docs error appeared.",
     openGitHubIssue: "Open GitHub issue",
+  },
+  frameworkPage: {
+    metaTitle:
+      "Agent-Native: the React framework for apps your agent can use too",
+    title: "The React framework for apps your agent can use too",
+    intro:
+      "Write each thing your app does once, in TypeScript. Your buttons, a built-in agent chat, Claude, ChatGPT and your terminal all run that same code. Sign-in and a database are already set up.",
+    start: "Get started",
+    copyPrompt: "Copy the prompt for your coding agent",
+    existingShort: "Already have a Next.js app?",
+    license: "Free and open source",
+    actionTitle: "One action, six ways to run it",
+    actionBody:
+      "An action is one thing your app can do. It says who’s allowed to run it and when to ask a person first, and that holds everywhere it runs. Pick another one to see.",
+    surfaces: {
+      ui: "UI",
+      chat: "Agent chat",
+      http: "HTTP API",
+      mcp: "MCP",
+      a2a: "A2A",
+      cli: "CLI",
+    },
+    surfaceTitle: {
+      ui: "A button runs it",
+      chat: "The agent in your app runs it",
+      http: "Any script or service can call it",
+      mcp: "Claude, ChatGPT, Codex and Cursor can use it",
+      a2a: "Another app’s agent can ask for it",
+      cli: "Run it from your terminal",
+    },
+    surfaceBody: {
+      ui: "One hook calls the action from any React component. Its types come from the schema, and the table updates when it’s done.",
+      chat: "Every new app comes with an agent chat, and your actions are its tools. This refund is over $100, so it stops and asks you first.",
+      http: "Each action gets its own address. The same schema and sign-in checks apply.",
+      mcp: "Connect them to your app once it’s online, and choose which actions they see. This refund is over $100, so they get a link where you approve it.",
+      a2a: "One agent asks in plain words, and your app’s agent works out which action to run.",
+      cli: "Handy for testing, and for coding agents like Claude Code. For a refund over $100, it stops until a person confirms.",
+    },
+    reply: "Reply",
+    toolCall: "Claude’s request",
+    chatAlt:
+      "An orders app with a table of orders. In the chat beside it, someone asks to refund Marcus $240, and the agent waits with Approve and Deny buttons.",
+    tableAlt:
+      "A table of orders. Priya Shah’s camp stove is marked Refunded, and the orders below have Refund buttons.",
+    includedTitle: "Already set up in a new app",
+    includedBody: "You’d usually add these yourself, one library at a time.",
+    included: {
+      chat: "Agent chat",
+      chatBody:
+        "Replies stream in, results show as tables and charts, and risky steps wait for your OK.",
+      screen: "An agent that sees the page",
+      screenBody:
+        "It knows which page and record you’re on, and its changes show up right away.",
+      signIn: "Sign-in, teams and sharing",
+      signInBody: "Accounts, organizations, roles and links you can share.",
+      database: "A PostgreSQL database",
+      databaseBody:
+        "It runs on your computer with nothing to install. Use a hosted one when you go live.",
+      schedules: "Work that runs by itself",
+      schedulesBody:
+        "Agents can start on a schedule, or when something happens in your app.",
+      coding: "Notes for coding agents",
+      codingBody:
+        "Claude Code, Codex and Cursor can read how your app is built before they change it.",
+    },
+    compareTitle: "Agent-Native or Next.js?",
+    compareBody:
+      "Both are full-stack React frameworks. You can build agents with either, but Agent-Native comes with that part done.",
+    compare: {
+      call: "Code your buttons run",
+      callOurs: "Actions, with typed React hooks",
+      callNext: "Server Actions",
+      agents: "The same code for agents, MCP and the terminal",
+      agentsOurs: "Included",
+      agentsNext: "You add it, for example with the AI SDK and an MCP adapter",
+      chat: "Agent chat in your app",
+      chatOurs: "Included, with approvals and live updates",
+      chatNext: "You build it",
+      signIn: "Sign-in",
+      signInOurs: "Included, with teams and sharing",
+      signInNext: "You add a library",
+      database: "Database",
+      databaseOurs: "PostgreSQL, set up for you",
+      databaseNext: "You choose and connect one",
+      server: "Server Components, image and caching tools",
+      serverOurs: "Not included",
+      serverNext: "Included",
+      age: "Track record",
+      ageOurs: "New, still below version 1.0",
+      ageNext: "Many years, and a very large community",
+    },
+    otherTitle: "When to pick something else",
+    otherBody:
+      "Pick Astro or Next.js for a blog, docs or a marketing site. Pick Next.js if you need Server Components or its image and caching tools, or if an agent wouldn’t have a real job in your app.",
+    existingTitle: "Already have a Next.js app?",
+    existingBody:
+      "Keep it, and add just the actions. You get the hooks, HTTP API, MCP and CLI, without the chat, sign-in or live updates. It works with Vite, SvelteKit, Vue and SolidStart too.",
+    existingLink: "Add actions to your app",
+    stackTitle: "Built on tools you know",
+    stackBody:
+      "It’s ordinary React and TypeScript. Your components and npm packages work, and all the code is yours.",
+    stack: {
+      ui: "Pages and UI",
+      server: "Build and server",
+      data: "Data",
+      signIn: "Sign-in",
+      model: "Your choice of model",
+      modelBody: "Anthropic, OpenAI, Google and more",
+      database: "Your choice of database",
+      databaseBody: "Neon, Supabase, Amazon RDS or any PostgreSQL",
+      host: "Your choice of host",
+      hostBody: "Vercel, Netlify, Cloudflare, AWS, Docker or Node.js",
+    },
+    builtTitle: "Apps built with Agent-Native",
+    builtBody: "We made these with the framework. Open one and look around.",
+    designBody: "Interactive prototypes with your AI agent.",
+    live: "Live",
+    early: "Early build",
+    startTitle: "Start your app",
+    startBody:
+      "You’ll have a working app on your computer in a few minutes, with sign-in, a database and an agent chat.",
+    withTerminal: "In your terminal",
+    withTerminalNote: "You need Node.js 22.22 or later, and pnpm.",
+    withAgent: "Or ask your coding agent",
+    prompt:
+      "Follow https://www.agent-native.com/docs/create-with-an-agent/ to create and start an Agent-Native app. Then ask me what it should do, and build it with me.",
+    withAgentNote:
+      "Paste this into Claude Code, Codex, Cursor or another agent that can run commands.",
+    linkStart: "Getting started",
+    linkDeploy: "Put it online",
+    copy: "Copy",
+    otherWays:
+      "Don’t want to build one? Get a free open-source app, or change how one works with a mod.",
+    browseApps: "Browse apps",
+    browseMods: "Browse mods",
   },
   home: {
     hero: {
@@ -1364,80 +1497,12 @@ const enUS = {
     },
   },
   homepage: {
-    hero: {
-      title: "The agentic application framework",
-      bodyLine1: "Build autonomous agents with intuitive UIs.",
-      bodyLine2: "Bring your own LLM. Deploy anywhere.",
-      tryAnApp: "Try an app",
-    },
     install: {
       copyCommand: "Copy install command",
     },
-    actions: {
-      title: "One Action powers every surface",
-      bodyLine1: "Define a capability once with defineAction().",
-      bodyLine2:
-        "Your agent, React UI, HTTP clients, and integrations all call the same code.",
-      diagramAlt:
-        "One Action powers UI, MCP, Agent Chat, A2A, HTTP API, and CLI",
-    },
-    builtIn: {
-      title: "Everything your agent needs",
-      body: "UI, context, data, permissions, and infrastructure, already wired together.",
-      pillars: {
-        reactUi: {
-          title: "React UI",
-          body: "Give users familiar screens for browsing, editing, and reviewing work.",
-        },
-        agentChat: {
-          title: "Embedded agent chat",
-          body: "Let users delegate work, ask questions, and review results in the same UI.",
-        },
-        sharedState: {
-          title: "Shared application state",
-          body: "The agent knows what users are viewing, selecting, and editing.",
-        },
-        sharedSql: {
-          title: "Shared PostgreSQL data",
-          body: "Users and agents read and update the same source of truth.",
-        },
-        skillsMemory: {
-          title: "Skills and memory",
-          body: "Give agents reusable expertise and persistent context.",
-        },
-        automations: {
-          title: "Automations",
-          body: "Run agent work automatically on schedules or events.",
-        },
-        agentTeams: {
-          title: "Agent teams",
-          body: "Delegate work to specialist agents in the same workspace or across connected agents.",
-        },
-        auth: {
-          title: "Authentication and organizations",
-          body: "Sign-in, user accounts, and organization membership are built in.",
-        },
-        sharing: {
-          title: "Sharing and permissions",
-          body: "Control who can view, comment, edit, or manage every resource.",
-        },
-      },
-    },
-    stack: {
-      title: "Bring your own stack",
-      body: "Agent-Native is open-source TypeScript. Choose your model, database, and host, then keep the application code in your repository.",
-      exploreApps: "Explore apps built with Agent-Native",
-    },
     showcase: {
-      title: "Real apps built with Agent-Native",
-      body: "Open-source Agent-Native apps you can use for free or infinitely customize",
-      browseApps: "Browse apps",
       scrollLeft: "Scroll apps left",
       scrollRight: "Scroll apps right",
-    },
-    bottomCta: {
-      title: "Build your first agent with a UI",
-      body: "The agent and UI share the same capabilities. Bring your own LLM and deploy anywhere.",
     },
     footer: {
       tagline: "Your apps should adapt to you.",
@@ -1937,7 +2002,7 @@ const enUS = {
       faq: {
         question1: "What is Agent-Native Calendar?",
         answer1:
-          "Agent-Native Calendar is a free and open-source AI scheduling assistant that connects to Google Calendar. Use an AI agent to manage events and find meeting times, or share booking links so people can schedule with you.",
+          "The Agent-Native Calendar template is free and open source. It is an AI scheduling assistant that connects to Google Calendar. Use an AI agent to manage events and find meeting times, or share booking links so people can schedule with you.",
         question2: "Which calendars can I connect?",
         answer2:
           "Connect multiple Google accounts to view their events together. New and updated events are written to the selected account's primary calendar. You can also display read-only ICS or webcal feeds; these are not two-way Outlook or Apple Calendar integrations. Shared Google calendars are view-only.",
@@ -2683,7 +2748,7 @@ const enUS = {
       faq: {
         question1: "What is Agent-Native Mail?",
         answer1:
-          "Agent-Native Mail is a free and open-source email client for Gmail with an AI email assistant. Read and search messages, summarize conversations, draft replies, and organize email through the inbox or your AI agent.",
+          "The Agent-Native Mail template is free and open source. It is an email client for Gmail with an AI email assistant. Read and search messages, summarize conversations, draft replies, and organize email through the inbox or your AI agent.",
         question2: "Does Mail work with my existing Gmail account?",
         answer2:
           "Yes. Connect your existing Gmail account to read and send email through Mail. You can connect multiple Gmail accounts and search across them. Mail does not provide a new email address, and it currently supports Gmail rather than Outlook or other email providers.",

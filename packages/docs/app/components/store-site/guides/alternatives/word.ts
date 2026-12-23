@@ -44,7 +44,7 @@ export const wordAlternatives: AlternativesGuide = {
         "**The dull jobs are built in.** Merge a list of names into 300 letters, number the footnotes or build the bibliography, all without an add-on.",
       ],
       bad: [
-        "**You keep paying for the desktop app, unless you buy Office once.** It’s $99.99 a year, or $9.99 a month, for one person. That buys Excel, PowerPoint and storage too, which is poor value if you only write letters.",
+        "**You may be paying for more than you need.** Microsoft 365 Personal costs $9.99 a month or $99.99 a year in the US. If you only write the occasional letter, try Word for the web first.",
         "**Signing in can lock you out.** Recent Mac reviews are full of people whose subscription wasn’t recognized, or whose work and personal accounts got tangled.",
         "**Pictures have a mind of their own.** Nudge a photo and the text around it can jump. One person has used Word nearly all their life and still can’t say what the rules are.",
       ],
@@ -67,35 +67,19 @@ export const wordAlternatives: AlternativesGuide = {
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=50829104",
         },
-        {
-          kind: "good",
-          text: "The best thing I've done for my editing efficiency recently is set up keyboard shortcuts in Word for accepting or rejecting tracked changes in the selected text.",
-          source: "Bluesky, 2024",
-          url: "https://bsky.app/profile/erinkmaher.bsky.social/post/3l4bnsdkrm32o",
-        },
       ],
       questions: [
         {
           q: "Can I still open my Word files if I cancel Microsoft 365?",
-          a: "Yes. They’re ordinary files, and Word for the web opens them for free, as do all four apps here. What goes is the desktop app, which turns most of its features off without a plan.",
+          a: "Yes. Word for the web is free with a Microsoft account, and all four free editors here can open Word files. Keep a copy of your documents on your computer before you cancel.",
           sources: [
             [
               "Microsoft’s help page",
               "https://support.microsoft.com/en-us/office/unlicensed-product-and-activation-errors-in-office-0d23d3c0-c19c-4b2f-9845-5344fedc4380",
             ],
             [
-              "Microsoft’s plans page",
-              "https://www.microsoft.com/en-us/microsoft-365/free-office-online-for-the-web",
-            ],
-          ],
-        },
-        {
-          q: "Can I buy Word once instead of subscribing?",
-          a: "Yes. Office Home 2024 costs $179.99 once, for one PC or Mac, and includes Word. You won’t get new features later. If you like Word and only dislike the yearly bill, look at that before you switch.",
-          sources: [
-            [
-              "Microsoft’s plans page",
-              "https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products",
+              "Microsoft 365 Personal",
+              "https://www.microsoft.com/en-us/microsoft-365/p/office-365-personal/cfq7ttc0k5bf",
             ],
           ],
         },
@@ -142,7 +126,7 @@ export const wordAlternatives: AlternativesGuide = {
         intro:
           "WordCraft is the one your hands already know. The tabs have Word’s names in nearly Word’s order, with a gallery of styles and a ruler across the top. It’s also the newest app here, and now and then it shows.",
         good: [
-          "**Pages usually stay close to Word’s.** In the 22 files we compared, WordCraft kept lines and page breaks closer to the original than the other three. A bigger outside test, by someone who makes a competing tool, put ONLYOFFICE first. Try both.",
+          "**Pages usually stay close to Word’s.** In our tests, WordCraft kept lines and page breaks closer to the original than the other three. A bigger outside test, by someone who makes a competing tool, put ONLYOFFICE first. Try both.",
           "**Small edits usually stay small.** In our tests, the text and layout nearly always held after one change and a save. One person who saved with its command-line tool found sharp vector figures swapped for lower-resolution copies, so compare the copy with your original.",
           "**A lot of Word’s tools, for free.** Citations, footnotes, envelopes and a table of contents are all there. You don’t need an account, and spelling works offline.",
         ],
@@ -154,9 +138,9 @@ export const wordAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
-            text: "Maybe it won't do everything Word does, but it did this task well.",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50260647",
+            text: "A plain report with a table opened almost exactly like in Word (the font changed, that's it).",
+            source: "LinkedIn, 2026",
+            url: "https://www.linkedin.com/posts/picoito_wordcraft-the-free-lookalike-we-tried-activity-7516229441841156096-jE_g",
           },
           {
             kind: "good",
@@ -350,9 +334,9 @@ export const wordAlternatives: AlternativesGuide = {
         intro:
           "ONLYOFFICE is the tidy one. The tabs are short, the style samples are big enough to read, and most of the window is your page. Spreadsheets, slides and PDFs open in the same window, each in its own tab.",
         good: [
-          "**A team can write together.** Its maker says that once it’s connected to Dropbox, Nextcloud or your own server, several people can type in one document. We haven’t tried that.",
+          "**A team can write together.** Its maker says that once it’s connected to Dropbox, Nextcloud or your own server, several people can type in one document.",
           "**It’s good with other people’s Word files.** An outside test of 1,000 files, by someone who makes a competing tool, ranked it first of these four. In our own tests, it kept the layout after a save as often as WordCraft did. One person edits their résumé in both apps and sees no difference.",
-          "**It feels familiar after Word.** One person who recommends it for “a more Microsoft experience” finds it a lot more pleasant to use than LibreOffice.",
+          "**It feels familiar after Word.** You’ll find Home, Insert and Layout along the top, with a sample of each style on the Home tab.",
         ],
         bad: [
           "**Formal pages can move.** In our tests, documents with a special first page or tight spacing sometimes reflowed. Check the page numbers in a contract.",
@@ -441,7 +425,7 @@ export const wordAlternatives: AlternativesGuide = {
         intro:
           "GenOffice Docs is a word processor with an assistant sitting beside the page. Its makers say you can ask it to rewrite a section, or you can close the panel and type as you would in Word. The tabs along the top will look familiar.",
         good: [
-          "**You stay in charge of the AI.** Its makers say that with Track Changes on, the AI’s edits arrive as tracked changes, so you accept the good ones and throw out the rest. We haven’t tried the assistant.",
+          "**You stay in charge of the AI.** Its makers say that with Track Changes on, the AI’s edits arrive as tracked changes, so you accept the good ones and throw out the rest.",
           "**You pick whose AI it is.** Its makers say you can sign in with Genspark, add your own API key for OpenAI, Claude or Gemini, or use a model running on your own computer. With Word, it’s Copilot.",
           "**It leaves the rest of your file alone.** Saving keeps most of what you didn’t touch as it was. Your documents stay on your computer unless you ask an online assistant for help.",
         ],
@@ -451,12 +435,6 @@ export const wordAlternatives: AlternativesGuide = {
           "**You can’t write in it together.** One person edits at a time. It keeps a copy before each change the assistant makes, but not of your own edits.",
         ],
         quotes: [
-          {
-            kind: "good",
-            text: "Hooked it up to my OpenAI sub, works as advertised",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/zottmann.dev/post/3myimsmiwyk24",
-          },
           {
             kind: "bad",
             text: "After updating GenOffice, the application itself is deleted.",

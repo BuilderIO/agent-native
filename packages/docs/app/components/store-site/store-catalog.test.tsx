@@ -126,7 +126,8 @@ it("finds the four public Agent-Native apps in Store search", () => {
 
 it.each([
   ["mail", "mail-priority-inbox"],
-  ["calendar", "calendar-conflict-preview"],
+  // oracle-change: Conflict Preview has a new picture under a new file name.
+  ["calendar", "calendar-conflict-preview-2"],
 ])(
   "opens %s in Desktop without sending visitors to a different template",
   (slug, mod) => {

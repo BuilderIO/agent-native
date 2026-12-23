@@ -14,15 +14,15 @@ export const premierePro: GuideData = {
           "https://blog.frame.io/2024/09/30/ultimate-guide-to-premiere-pro-productions/",
           "https://docs.kdenlive.org/en/user_interface/menu/file_menu.html",
           "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/gaps.md?plain=1#L55",
-          "https://forum.shotcut.org/t/prproj-files/31796",
+          "https://github.com/mltframework/mlt/blob/2a51ed9cca0b7edca5f1c34749bad67b76b0051a/src/modules/core/loader.dict",
         ],
-        note: "We found no documented way to open a Premiere project file in the current releases of these three. The three Premiere Pro projects we tried didn’t open in Shotcut. FilmCraft’s makers describe partial import in later test builds. We haven’t tried it.",
+        note: "We found no documented way to open a Premiere project file in the current releases of these three. The three Premiere Pro projects we tried didn’t open in Shotcut, and its code has no importer for them. FilmCraft’s makers describe partial import in later test builds. We haven’t tried it.",
       },
       {
         id: "exchange",
         name: "Timelines to and from other editors",
         values: ["verified", "verified", "verified", "partial"],
-        note: "Premiere opened a script-made XML file and its own AAF and OpenTimelineIO exports. Both exports lost color, and AAF also lost titles and changed the picture shape. FilmCraft’s command-line tool imported a Kdenlive OpenTimelineIO export. We haven’t tried the reverse direction or exchanged a timeline with Premiere. Shotcut documents EDL export for a basic list of cuts.",
+        note: "Premiere opened an XML file made outside Premiere, and its own AAF and OpenTimelineIO exports. Both exports lost color, and AAF also lost titles and changed the picture shape. FilmCraft opened one Kdenlive OpenTimelineIO export, but the titles and color were missing. We haven’t tried the reverse direction or exchanged a timeline with Premiere. Shotcut documents EDL export for a basic list of cuts.",
         sources: [
           "https://developer.adobe.com/premiere/uxp/ppro-reference/classes/projectconverter",
           "https://docs.kdenlive.org/en/user_interface/menu/file_menu.html",
@@ -246,7 +246,6 @@ export const premierePro: GuideData = {
     {
       name: "FilmCraft",
       love: "One editor finished a group video with **controls that felt familiar from Premiere**.",
-      miss: "Editors report **slow exports and frozen previews**. One reported a crash while loading 4K HDR footage from XML.",
       quotes: [
         {
           text: "I've been using filmcraft for video editing and I've had no issues",
@@ -289,7 +288,7 @@ export const premierePro: GuideData = {
     },
   ],
   method:
-    "We opened the same script-built edits on a Mac in Premiere Pro 27.0.1, Kdenlive 26.12, FilmCraft 0.21.1 and Shotcut 26.11.15. The pictures use the film’s own subtitles. We tried speech transcription, SRT files, color controls, keyframes and a single-frame mask in Premiere, color controls in Kdenlive and SRT editing and export in the standalone FilmCraft Mac app. We checked the other features in menus and documentation. In FilmCraft and Shotcut we saw the scopes and read about the color wheels.\n\nPremiere imported a script-made XML file and reopened its own AAF and OpenTimelineIO exports. We used FilmCraft’s command-line tool to open a Kdenlive export and to save and reopen FilmCraft’s own timelines. No Premiere sequence has made the trip to another editor and back. Premiere sets the standard for its own project format, so its A is unmeasured. We have no comparable timings yet.\n\nDevelopment counts the share of full months with a public release since launch, up to the last 12. FilmCraft’s first full month was November 2026. We couldn’t verify enough months for Premiere. Kdenlive has no chart of code changes, because the public copy we read on GitHub is a mirror.",
+    "We opened the same script-built edits on a Mac in Premiere Pro 27.0.1, Kdenlive 26.12, FilmCraft 0.21.1 and Shotcut 26.11.15. The pictures use the film’s own subtitles. We tried speech transcription, SRT files, color controls, keyframes and a single-frame mask in Premiere, color controls in Kdenlive and SRT editing and export in the standalone FilmCraft Mac app. We checked the other features in menus and documentation. In FilmCraft and Shotcut we saw the scopes and read about the color wheels.\n\nPremiere imported a script-made XML file and reopened its own AAF and OpenTimelineIO exports. We used FilmCraft’s command-line tool to open one short film exported from Kdenlive as OpenTimelineIO. It reported missing titles and treated three unrecognized transitions as crossfades. Kdenlive had left the color adjustments out of the file. Separately, we used the same tool to export one FilmCraft edit as XML and AAF and reopen both files. No Premiere sequence has made the trip to another editor and back, and we haven’t tried opening one in Kdenlive. Premiere sets the standard for its own project format, so its A is unmeasured. We have no comparable timings.\n\nDevelopment counts the share of full months with a public release since launch, up to the last 12. FilmCraft’s first full month was November 2026. We couldn’t verify enough months for Premiere. Kdenlive has no chart of code changes, because the public copy we read on GitHub is a mirror.",
   takeaway:
     "**Keep Premiere Pro** if a client expects an editable Premiere project back or you still revise graphics in After Effects.\n\n**Choose Kdenlive** for a new interview or documentary you’ll finish yourself. Its manual covers switching camera angles and editing with lighter copies of your footage. Allow time to set up speech recognition.\n\n**Try FilmCraft** if you know Premiere’s layout and make short videos. Check a complete export with your own footage before trusting it with a deadline.\n\n**Choose Shotcut** for a straightforward cut from mixed footage. Its documentation covers combining different frame rates and sizes on one timeline. Plan to deliver a finished video.",
   questions: [

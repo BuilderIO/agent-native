@@ -173,7 +173,6 @@ export const loom: GuideData = {
     {
       name: "Loom",
       love: "**Explaining something without a meeting.** People like that Loom’s link is ready as soon as they stop recording.",
-      miss: "**Fewer limits and fewer prompts to pay.** People also want to download their own videos without upgrading, and to watch one without making an account.",
       quotes: [
         {
           text: "I cannot count the number of meetings I’ve been able to skip because I could just send a video out for comments.",
@@ -184,11 +183,6 @@ export const loom: GuideData = {
           text: "The beauty of Loom is that once you have it installed, either Desktop or Chrome, its one button - record a video, auto-generates the link, and you can immediately send off.",
           source: "Hacker News, December 2025",
           href: "https://news.ycombinator.com/item?id=46332712",
-        },
-        {
-          text: "I had to create an account to watch a Loom video, and not only did they try to force me into a paid subscription, they’ve hounded me for weeks.",
-          source: "Bluesky, August 2026",
-          href: "https://bsky.app/profile/superpixels.bsky.social/post/3ms6muisx3k2y",
         },
       ],
     },

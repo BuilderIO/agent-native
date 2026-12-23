@@ -25,26 +25,20 @@ export const pdfcraft: AppGuide = {
       caption: "PdfCraft with tools on the left and bookmarks on the right.",
       source: "https://www.nasa.gov/ebooks/earth-at-night/",
     },
-    {
-      src: "/store-preview/guides/pdfcraft-review/document-acrobat.webp",
-      alt: "The same NASA pages in Acrobat Pro, with a narrow tool strip on the left and bookmarks on the right",
-      caption: "Acrobat Pro with the same book and its bookmarks open.",
-      source: "https://www.nasa.gov/ebooks/earth-at-night/",
-    },
   ],
   verdict: {
     intro:
       "PdfCraft handles the PDF jobs that fill an ordinary week, such as sorting pages, filling in a form or leaving a comment, and Acrobat users won’t have to learn a new layout. It’s free, but it only came out in October 2026, so you’ll want another app for jobs where a mistake would hurt.",
     good: [
       "**It’s at its best with long documents.** See every page at once, move the ones that are out of place and split a big book into parts. When you combine PDFs, each file gets its own bookmark and keeps the ones it already had, so you can still find your way around.",
-      "**It covers ordinary forms.** Type your answers, sign, add the date and send it. You can also sign with a digital certificate or add a blank field for the next person. Your answers show up in another PDF reader, though we haven’t checked them in Acrobat.",
-      "**It works without the internet.** There’s no account to make, and its makers say it doesn’t collect data about how you use it. It runs on Windows and Linux too, but we’ve only used it on a Mac.",
+      "**It covers ordinary forms.** Type your answers, sign, add the date and send it. You can also sign with a digital certificate or add a blank field for the next person. Your answers show up in another PDF reader, but check them in Acrobat if the other person uses it.",
+      "**It works without the internet.** There’s no account to make, and its makers say it doesn’t collect data about how you use it. There are versions for Windows and Linux too.",
       "**It leaves you alone.** The loudest complaints about Acrobat are its pop-ups, its offers and its AI assistant. PdfCraft has no built-in AI and doesn’t put upgrade offers around your document.",
     ],
     bad: [
       "**Don’t trust it to black out private details.** The words you mark do come off the page, but blacking out a small label on a photo can delete the whole photo. A copy of the word can also stay in a hidden picture description, which a screen reader will read aloud.",
       "**It’s for small text fixes, not rewriting.** Correcting a date or a typo usually works. Even then, bullets and indents can move, and the new text may not match if the document uses a commercial font. PDFs you turn into Word files lose their layout as well.",
-      "**Printing isn’t dependable yet.** People report color pages when they asked for grayscale, and A4 pages that came out on A3. We haven’t tried printing, so run off a few of your own pages before you give up Acrobat. Separately, some people say text looks soft on screen since version 0.23.",
+      "**Printing isn’t dependable yet.** People report color pages when they asked for grayscale, and A4 pages that came out on A3. Run off a few of your own pages before you give up Acrobat. Separately, some people say text looks soft on screen since version 0.23.",
       "**It doesn’t keep your original for you.** When you save, your changes go into the file you opened. Duplicate the PDF first if you might want the old version back.",
     ],
   },
@@ -55,19 +49,19 @@ export const pdfcraft: AppGuide = {
   snag: "A few details give away its age. Tools wear a green “Ready” label, and some are still grayed out.",
   comparison: "Features: can PdfCraft replace Acrobat?",
   tradeoff:
-    "For everyday PDF work, mostly. **Acrobat is ahead where a mistake costs you**: rewriting text, Word files, redaction and proof of when you signed. PdfCraft also can’t scan straight from a scanner.",
+    "PdfCraft covers most everyday PDF work. **Acrobat is ahead where a mistake costs you**: rewriting text, Word files, redaction and proof of when you signed. PdfCraft also can’t scan straight from a scanner.",
   compatibility: {
-    heading: "Will other people be able to open your PDFs?",
-    body: "They should. We turned and deleted pages in 35 public PDFs with PdfCraft’s command-line tool, and every saved copy opened in another PDF reader with its text intact. **We haven’t opened those copies in Acrobat itself**, so check important files there, or in the free Acrobat Reader, before you send them.",
+    heading: "Will your PDFs open in Acrobat?",
+    body: "**All 35 of ours did, with both changes in place.** We turned the first page and deleted the second in 35 public PDFs, from a NASA picture book to a US tax form and 26 presentations. Acrobat didn’t ask to repair any of them, and the pages we checked looked right in both Acrobat and PdfCraft.\n\n**Keep the original of any signed PDF.** Changing pages can invalidate a digital signature, which is there to show that nobody has changed the file. Acrobat said the US Constitution’s certification was valid on the original and invalid on our copy because the file had changed, even though the copy opened and looked right. If you need to change pages, do it before anyone signs.\n\n**PdfCraft’s A covers only those two changes.** It tells you nothing about text you’ve edited, forms you’ve filled in or pages you’ve redacted. Open those in Acrobat, or the free Acrobat Reader, before you send them. We made the copies with PdfCraft’s command-line tool, where you type instructions instead of clicking in a window, and looked at 139 of their 1,760 pages. Acrobat’s A is for setting the PDF standard, because Adobe created PDF. We didn’t measure it.",
     evidence: {
-      label: "PdfCraft on what’s ready and what isn’t",
-      href: "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",
+      label: "How the Government Publishing Office signs its PDFs",
+      href: "https://www.govinfo.gov/about/authentication",
     },
   },
   takeaway:
     "**Switch if your PDF work is reading, commenting, combining, rearranging and filling in ordinary forms.** Print something before you cancel, because printing draws a lot of the complaints. Check your renewal date too, because leaving a yearly plan early can cost you. **Stay with Acrobat if you redact, rewrite PDFs, turn them into Word files or need trusted timestamps.**",
   feedback:
-    "PdfCraft’s grades cover features and development. Compatibility isn’t graded because we haven’t opened PdfCraft’s saved files in Acrobat, and Acrobat’s development isn’t because Adobe’s release notes couldn’t be read. The features grade counts how many of 14 common PDF jobs each app can do, with half a point for a job that works with a limit. We tried editing, forms, signing, comments, combining, splitting and rearranging pages, redaction and reading scans in PdfCraft 0.23.2 on a Mac. We did the redaction in its window and again with its command-line tool, and everything else with the command-line tool. We ran the redaction in Acrobat Pro twice, with its cleanup of hidden information off and then on. With it on, the word was gone everywhere we looked. Everything else, including dragging pages into order in the window, comes from each maker’s documentation. For the scan test, we turned ten English pages into scan-like pictures. Development is the share of full months since the first release that brought a new version. PdfCraft has had only one full month so far. Complaints quoted here come from PdfCraft’s public issue list, where people go when something breaks, and don’t affect a grade.",
+    "PdfCraft’s grades cover features, compatibility and development. Compatibility is the share of 35 public PDFs whose copies passed every check. We turned the first page and deleted the second with PdfCraft’s command-line tool. Each copy had to open in Acrobat 26.003.22210 with no new error, repair message or question about saving, keep both changes, and look right in both Acrobat and PdfCraft. In Acrobat, we compared 139 of the 1,760 pages with the originals. A program compared the same pages as drawn by PdfCraft’s command-line tool, and we looked at the 24 biggest differences ourselves. Before the test, we decided that a message saying only that a signed file had changed wouldn’t count as a failure. Acrobat said the certification on the original PDF of the US Constitution was valid. On our copy it said the certification was invalid, because the document “has been altered or corrupted since the Certification was applied”. Our two edits did change it, so the copy passed under that rule. All 35 passed, so PdfCraft gets an A. The test says nothing about edited text, forms or redaction. Acrobat’s A is for setting the PDF standard, because Adobe created PDF. We didn’t measure it. Acrobat’s development isn’t graded because Adobe’s release notes couldn’t be read. The features grade counts how many of 14 common PDF jobs each app can do, with half a point for a job that works with a limit. We tried editing, forms, signing, comments, combining, splitting and rearranging pages, redaction and reading scans in PdfCraft 0.23.2 on a Mac. We did the redaction in its window and again with its command-line tool, and everything else with the command-line tool. We ran the redaction in Acrobat Pro twice, with its cleanup of hidden information off and then on. With it on, the word was gone everywhere we looked. Everything else, including dragging pages into order in the window, comes from each maker’s documentation. For the scan test, we turned ten English pages into scan-like pictures. Development is the share of full months since the first release that brought a new version. PdfCraft has had only one full month so far. Complaints quoted here come from PdfCraft’s public issue list, where people go when something breaks, and don’t affect a grade.",
   activity:
     "**PdfCraft is changing quickly.** Its first version came out in October 2026, and nearly all of this work landed in October and November. The count includes automated changes. A busy chart doesn’t mean a finished app: its makers rate it about 55% ready for everyday work.",
   original: "acrobat",
@@ -248,7 +242,7 @@ export const pdfcraft: AppGuide = {
     ],
     [
       "Does PdfCraft work on Windows and Linux?",
-      "**Yes, as well as Mac.** We tested it on a Mac. Several of the printing complaints come from Windows.",
+      "**Yes, as well as Mac.** We tested it on a Mac and didn’t try printing. Several of the printing complaints come from Windows.",
       "PdfCraft downloads",
       "https://github.com/storytold/pdfcraft/releases/latest",
     ],

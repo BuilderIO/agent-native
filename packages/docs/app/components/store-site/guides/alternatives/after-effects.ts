@@ -29,24 +29,13 @@ export const afterEffectsAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "In After Effects you stack footage, text and shapes in layers, then make each one move. There’s very little you can’t build with it. Finding out which button does it is the long part.",
+        "In After Effects you stack footage, text and shapes in layers, then make each one move. There’s very little you can’t build with it. Finding out which button does it is the long part: one student fought with an animation for hours, then watched their professor do it in 15 minutes.",
       good: [
         "**Someone has probably made what you need.** A designer with 15 years in the job says the plug-ins, tutorials and templates are too useful to give up.",
-        "**It can do the boring versions for you.** One person used a script to switch the words in their game trailers between eight languages.",
         "**It gets on well with Premiere.** That helped bring one person back for another year after they’d spent hours fighting with DaVinci Resolve.",
       ],
-      bad: [
-        "**A crash can cost you a day.** After Effects crashed on one person after a full day’s work, and they lost the project. Save new copies as you go.",
-        "**You’ll be slow at first.** A student fought with one animation for hours, then watched their professor do it in 15 minutes.",
-        "**Leaving early can cost money.** Someone who canceled after two months was asked for more than €100. They argued, and the fee was dropped.",
-      ],
+      bad: [],
       quotes: [
-        {
-          text: "There's just nothing that comes close in terms of capability for the price point.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/vitrum-eidolan.bsky.social/post/3mrwbxri4wc2j",
-          kind: "good",
-        },
         {
           text: "Replacing After Effects, no one has ever accomplished, even remotely close.",
           source: "Hacker News, 2026",
@@ -58,18 +47,6 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           source: "Hacker News, 2024",
           url: "https://news.ycombinator.com/item?id=39825939",
           kind: "good",
-        },
-        {
-          text: "AE 2026 has been a crash-o-rama of late, when, like, just scrubbing the timeline…",
-          source: "Bluesky, 2026, from a user since 1998",
-          url: "https://bsky.app/profile/wshawnm.bsky.social/post/3n33sb3stzs2t",
-          kind: "bad",
-        },
-        {
-          text: "I have to use this program for a class, and everytime I try to work on my projects at home it crashes my computer from using up all of my RAM.",
-          source: "Bluesky, 2026, from a student",
-          url: "https://bsky.app/profile/johnora.bsky.social/post/3mxcomg457k2b",
-          kind: "bad",
         },
       ],
       link: [
@@ -88,23 +65,9 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           ],
         },
         {
-          q: "Is 16 GB of memory enough for After Effects?",
-          a: "**It depends on the project, but more is safer.** One person got a warning when they opened it on a 16 GB laptop, and planned to go to 32.",
-          sources: [
-            [
-              "A user on opening it with 16 GB",
-              "https://bsky.app/profile/llewellynrose.bsky.social/post/3m74mkvev722o",
-            ],
-          ],
-        },
-        {
           q: "Is After Effects hard to learn?",
-          a: "**Yes, going by the beginners we read.** One student was close to tears after a couple of weeks. Another suggests a free video series that shows every effect and tool one at a time.",
+          a: "**It takes some time.** One former student recommends a free series that covers the tools and effects one at a time.",
           sources: [
-            [
-              "A student on learning After Effects",
-              "https://bsky.app/profile/lunajoker.bsky.social/post/3mxwc47iecc2n",
-            ],
             [
               "A former student, with the video series",
               "https://news.ycombinator.com/item?id=34940102",
@@ -120,7 +83,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         "EffectCraft is a new open-source compositor for Mac, Windows, Linux and the browser. **It’s the one that will feel like home**, because layers, keyframes and the Graph Editor work the way your hands expect.",
       unique:
         "**EffectCraft’s import guide lists support for .aep and .aepx projects.** It describes a warning before import so you can check which effects you’ll need to rebuild. We haven’t tried importing a client’s project.",
-      good: "EffectCraft has titles, track mattes, nested compositions, motion blur, tracking, keying and 3D cameras, with hundreds of built-in effects. We exported H.264 from the command line and used FFmpeg to check **a transparent ProRes 4444 title** over a different clip. EffectCraft also runs on Linux.",
+      good: "EffectCraft has titles, track mattes, nested compositions, motion blur, tracking, keying and 3D cameras, with hundreds of built-in effects. We exported H.264, and checked **a transparent ProRes 4444 title** over a different clip. EffectCraft also runs on Linux.",
       bad: "**EffectCraft’s makers call it an alpha and don’t recommend it for paid client work yet.** It can’t run After Effects plug-ins or load .ffx presets, so a look built on a paid plug-in or a preset pack needs rebuilding. Memory use while rendering is a known sore spot too.",
       slides: [
         {
@@ -150,17 +113,11 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           "**It gives an older Mac something to run.** One person uses it because their macOS is too old for newer versions of After Effects.",
         ],
         bad: [
-          "**One minute of video needed about 8 GB of memory.** That was at 1080p, exporting from the command line. Try a short piece before you plan a long one.",
+          "**One minute of video needed about 8 GB of memory.** That was at 1080p. Try a short piece before you plan a long one.",
           "**Repeated shapes mean repeated work.** Our chart had twelve bars, and each one was its own layer to fix.",
           "**A glow can turn an After Effects copy black.** We opened ours in After Effects 27 and linked the footage again. The clips, titles, chart and keyframes were there, but both titles with a glow turned the whole picture black. Switching the glow off fixed the one we tried.",
         ],
         quotes: [
-          {
-            text: "Workflow was almost entirely the same.",
-            source: "Bluesky, 2026, on a 15-second clip",
-            url: "https://bsky.app/profile/peteslattery.bsky.social/post/3mxrh5r5wac2h",
-            kind: "good",
-          },
           {
             text: "I am really liking EffectCraft! It works great for me.",
             source: "GitHub, 2026",
@@ -236,7 +193,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           "HyperFrames turns a web page into a video. You describe the video to an AI agent, the agent writes the page, and HyperFrames films it frame by frame. There’s an app with a timeline as well, for when you’d rather move something by hand.",
         good: [
           "**One design can make a whole set.** We made a daylight chart for three cities by changing the name and twelve numbers. Nothing had to be drawn again.",
-          "**Exporting again can give you the very same file.** We exported one video twice from the command line, and the two files were identical.",
+          "**Exporting again can give you the very same file.** We exported one video twice, and the two files were identical.",
         ],
         bad: [
           "**Your letters may change on the way out.** One title came out thinner than it looked in the preview. Adding a font file for each weight, and having the page load them, made the two match.",
@@ -245,22 +202,10 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         ],
         quotes: [
           {
-            text: "The combination of Claude Opus 5.5 and Hyperframes has completely replaced Descript for me and then some.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/jeffmnall.bsky.social/post/3n2yjb34cuc2v",
-            kind: "good",
-          },
-          {
             text: "It needed a lot of polishing after that, but the start was the 80% I needed to make this feel possible.",
             source: "Hacker News, 2026, on a video for their own app",
             url: "https://news.ycombinator.com/item?id=50121790",
             kind: "good",
-          },
-          {
-            text: "The catch: 2-4x slower than a motion graphics app.",
-            source: "Bluesky, 2026, on exporting in a locked-down test setup",
-            url: "https://bsky.app/profile/sidequestlab.bsky.social/post/3mzqkp46u6k2x",
-            kind: "bad",
           },
           {
             text: "…editing in timeline is painfully slow - and it is still useful for small edits as you know.",
@@ -272,15 +217,11 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I edit a whole video in HyperFrames?",
-            a: "**It depends on how much footage you have.** One person finished a complete video in it. Another makes their graphics there and uses a separate editor for footage, sound and the final cut.",
+            a: "**Yes, though it depends on how much footage you have.** One person finished a complete video in it.",
             sources: [
               [
                 "A user on editing a whole video",
                 "https://github.com/heygen-com/hyperframes/issues/6927",
-              ],
-              [
-                "A user on pairing it with an editor",
-                "https://bsky.app/profile/telegramman.bsky.social/post/3mxkwsjdtec25",
               ],
             ],
           },

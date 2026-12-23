@@ -85,7 +85,7 @@ const apps: Record<Id, [string, string, string, string]> = {
     "Some reported **slowdowns with AI features**.",
   ],
   "code-server": [
-    "code-server (browser editor)",
+    "VS Code (OSS)",
     "icons/code-server.svg",
     "People valued **using one server** from different devices.",
     "Some ran into **extension issues** in the browser.",
@@ -140,8 +140,6 @@ function triple(counts: number[], name: string) {
   return counts;
 }
 
-const lettersAwaitingLabelCheck = new Set<string>(["Todoist"]);
-
 export const feedbackMeaning =
   "This shows how positive people’s posts about the app are. People post more often when something annoys them, so scores tend to run low.";
 
@@ -162,10 +160,8 @@ export function currentReports<T extends Reports>(
         (source): Source => ({
           ...source,
           counts: triple(source.counts, name),
-          ...(lettersAwaitingLabelCheck.has(name) && {
-            graded: false as const,
-          }),
-          ...("rechecked" in rest && { rechecked: true }),
+          ...("rechecked" in rest && { rechecked: rest.rechecked }),
+          ...("finalCheck" in rest && { finalCheck: rest.finalCheck === true }),
         }),
       ),
       href: undefined,
@@ -201,12 +197,19 @@ export function communitySample(id: Id) {
   };
 }
 
-const enoughReports = 20;
+export const minimumVisibleReports = 20;
 export function feedbackSummary({ sources, bugReports }: Reports) {
   const counts = [0, 1, 2].map((i) =>
     sources.reduce((sum, source) => sum + (source.counts[i] ?? 0), 0),
   );
   const total = counts.reduce((a, b) => a + b, 0);
+  if (total < minimumVisibleReports)
+    return {
+      counts: undefined,
+      text: "Still collecting reports", // i18n-ignore: English editorial edition only.
+      plus: undefined,
+      phoneNote: undefined,
+    };
   const mobile = sources
     .find(({ label }) => label === "Apple App Store (iPhone and iPad)")
     ?.counts.reduce((sum, n) => sum + n, 0);
@@ -235,10 +238,8 @@ export function feedbackSummary({ sources, bugReports }: Reports) {
         ", which we don’t score"
       : undefined;
   return {
-    counts: total >= enoughReports ? counts : undefined,
-    text: total
-      ? total + (total === 1 ? " report" : " reports")
-      : "Still collecting reports",
+    counts,
+    text: total + " reports",
     plus,
     phoneNote,
   };
@@ -257,7 +258,7 @@ export function feedbackMarkdown({
     [feedbackLabels.love, love],
     [feedbackLabels.miss, miss],
   ].flatMap(([label, body]) => (body ? [`**${label}**\n\n${body}`] : []));
-  const { text, plus, phoneNote } = feedbackSummary(reports);
+  const { counts, text, plus, phoneNote } = feedbackSummary(reports);
   const { score } = benchmarkFeedback(reports.sources);
   const names = reports.sources.map(({ label }) => label).join(", ");
   return [
@@ -266,7 +267,7 @@ export function feedbackMarkdown({
         ? notGraded
         : letterGrade(score) + " (" + display(score) + ")",
       text + (plus ? ", " + plus : ""),
-      ...(names ? ["Sources: " + names] : []),
+      ...(counts && names ? ["Sources: " + names] : []),
     ].join(" · "),
     ...(phoneNote ? [phoneNote] : []),
     ...(topics.length ? topics : takeaway ? [takeaway] : []),
@@ -318,33 +319,39 @@ function pool(sources: readonly Counted[]) {
 }
 const letterRank = (score: number) => "ABCD".indexOf(letterGrade(score));
 
-function swayedByOneSource(sources: readonly Counted[], score: number) {
-  return (
-    sources.length > 1 &&
-    sources.some((left) => {
-      const rest = pool(sources.filter((source) => source !== left));
-      return Math.abs(letterRank(rest.score) - letterRank(score)) > 1;
-    })
-  );
-}
-
 /**
  * The User feedback grade. A rechecked app needs 40 reports across its sources,
- * and no single source may move its letter by more than one. Until an app is
- * rechecked it keeps the letter it had, which needed 40 from one source.
+ * and we test its letter without each source if 20 reports remain. Before
+ * rechecking, an app needed 40 reports from one source.
  */
 export function benchmarkFeedback(sources: readonly Counted[]): {
   total: number;
   score: number | null;
   gap?: FeedbackGap;
+  singleSource?: { label: string; total: number };
+  majoritySource?: string;
 } {
   const all = pool(sources);
   if (sources.some(({ rechecked }) => rechecked)) {
     if (all.total < reportsNeeded)
       return { total: all.total, score: null, gap: "few" };
-    return swayedByOneSource(sources, all.score)
-      ? { total: all.total, score: null, gap: "split" }
-      : all;
+    const contributing = sources.filter(({ counts }) =>
+      counts.some((n) => n > 0),
+    );
+    const only = contributing.at(0);
+    if (only && contributing.length === 1)
+      return { ...all, singleSource: { label: only.label, total: all.total } };
+    let majoritySource: string | undefined;
+    for (const left of contributing) {
+      const rest = pool(contributing.filter((source) => source !== left));
+      if (Math.abs(letterRank(rest.score) - letterRank(all.score)) <= 1)
+        continue;
+      if (rest.total >= minimumVisibleReports)
+        return { total: all.total, score: null, gap: "split" };
+      // Only disclose a majority when the smaller sample would have changed the decision.
+      majoritySource = left.label;
+    }
+    return majoritySource ? { ...all, majoritySource } : all;
   }
   const counted = lettersNeedRecheck
     ? []

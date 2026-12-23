@@ -295,31 +295,14 @@ export const miro: GuideData = {
       name: "Mermaid Live Editor",
       love: "**A finished diagram in minutes.** People open the page, type or ask AI for the text, and save the picture.",
       miss: "**Moving a box by hand.** When a flowchart comes out awkwardly, there’s nothing to drag.",
-      quotes: [
-        {
-          text: "honestly I can go on mermaid.live and have a fairly complex flow sketched out in minutes",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/jaime-taco.bsky.social/post/3mezd2hfvbc2u",
-        },
-        {
-          text: "I use Mermaid (live editor) to build my sequence diagrams.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/peccigabriel.bsky.social/post/3lyi7zce7vk2w",
-        },
-        {
-          text: "If only I could drag and drop to reposition nodes in the preview window of the live editor.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/2gd4.me/post/3m6glkb7on22v",
-        },
-      ],
     },
   ],
   questions: [
     [
       "Is Miro free?",
-      "**Yes, with limits.** You can make as many Miro boards as you like, but only the three newest stay editable. Paid plans start at $8 a month per person, billed yearly.",
+      "Yes, the free plan lets you edit three boards.",
       "Miro’s prices",
-      "https://miro.com/pricing/",
+      "https://miro.com/pricing/?country=US",
     ],
     [
       "Can I run a workshop without Miro?",
@@ -329,7 +312,7 @@ export const miro: GuideData = {
     ],
     [
       "Can I move my Miro boards to Excalidraw?",
-      "**Not directly.** Neither app lists a way to open a Miro board. Save old Miro boards as PDFs for your records, and redraw the ones you still use. Export before you cancel a paid plan, because free Miro exports are low resolution and carry a watermark.",
+      "**Not directly.** Neither app lists a way to open a Miro board. Save old Miro boards as PDFs for your records, and redraw the ones you still use.",
       "Excalidraw’s plans for migration tools",
       "https://plus.excalidraw.com/roadmap",
     ],
@@ -346,10 +329,10 @@ export const miro: GuideData = {
       "https://plus.excalidraw.com/docs/self-hosting/excalidraw-open-source-selfhosting",
     ],
     [
-      "What does Miro’s new owner change?",
-      "**Miro cut many jobs in December 2026, and says nothing changes for customers.** Bending Spoons, the company behind Evernote and WeTransfer, completed its purchase in October. We found no announced price change.",
-      "Miro’s note about the job cuts",
-      "https://miro.com/blog/important-update-miro-team/",
+      "What did Miro announce about Bending Spoons?",
+      "Miro announced in September 2026 that it had agreed to be acquired by Bending Spoons.",
+      "Miro’s announcement",
+      "https://miro.com/blog/miro-bending-spoons/",
     ],
     [
       "Who should switch, and who should stay with Miro?",

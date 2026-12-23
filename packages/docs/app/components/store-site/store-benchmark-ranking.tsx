@@ -4,19 +4,20 @@ import { benchmarkHref, connections } from "./benchmark-pages";
 import { outsideApp } from "./guides";
 import { storeApps } from "./store-content";
 import { releaseMonths } from "./store-development";
-import { Grade, display } from "./store-grade";
+import { Grade, display, soFarLabel } from "./store-grade";
 import { GradeLink } from "./store-grade-preview";
 import {
   benchmarkFields,
   defaults,
   doesNotApply,
+  inTest,
   notCounted,
   notGraded,
+  pendingText,
   rankApps,
   rankingFields,
   rankingNote,
   unrankedNote,
-  waitingFor,
   type RankedApp,
   type Weights,
 } from "./store-scoring";
@@ -31,6 +32,9 @@ export {
 // i18n-ignore: English research edition.
 const text = {
   heading: "Rankings",
+  untested: "Not tested",
+  blocked: "Can't test yet",
+  started: "In progress",
   adjust: "Score weights",
   reset: "Reset",
   gap: "Adjust the weights above to match what matters to you.",
@@ -40,12 +44,9 @@ const text = {
   rank: "Rank",
   app: "App",
   score: "Score",
-  soFar: "so far",
   noScore: "No score",
-  testing: "File test in progress",
   apart: "Not counted yet",
   compared: "Compared with ",
-  average: "This score is a weighted average of its other grades that count.",
   months: "Months with a release",
   open: "See its grades",
 };
@@ -112,7 +113,15 @@ export function Ranking({
   const [weights, setWeights] = useState(defaults);
   const path = useStorePath();
   const result = rankApps(rows, weights);
-  const note = rankingNote(result);
+  const compared = result.ranked.filter((row) => row.compares);
+  const missing = compared.filter((row) => row.values[1] == null).length;
+  const subject =
+    compared.length === 1
+      ? "The only ranked app that needs a file test"
+      : `${missing} of the ${compared.length} ranked apps that need a file test`;
+  const note = missing
+    ? `${subject} ${missing === 1 ? "doesn't" : "don't"} have a grade for it yet. ${missing === 1 ? "Its score says" : "Their scores say"} “so far” and could change.`
+    : rankingNote(result);
   const unranked = [unrankedNote(result), ...notes].filter(Boolean).join(" ");
   const listed = <T extends RankedApp>(row: T) => {
     const icon =
@@ -176,7 +185,7 @@ export function Ranking({
                   <span className="flex w-28 shrink-0 items-center gap-2 md:order-last md:mt-3 md:w-full md:flex-col md:gap-1">
                     <AppIcon app={r.icon} size={22} />
                     <span
-                      className="max-w-full truncate leading-tight group-hover:underline md:text-[11px]"
+                      className="line-clamp-2 max-w-full min-w-0 leading-tight group-hover:underline md:text-center md:text-[11px]"
                       title={r.app}
                     >
                       {r.app}
@@ -195,13 +204,13 @@ export function Ranking({
                     ))}
                     <span className="absolute end-0 shrink-0 self-center text-end md:static md:mb-1 md:text-center">
                       <strong className="block leading-tight font-medium">
-                        {display(r.average)}
+                        {display(r.score)}
                       </strong>
                       {!r.complete && (
                         <span
                           className={"block text-[10px] leading-tight " + muted}
                         >
-                          {text.soFar}
+                          {soFarLabel}
                         </span>
                       )}
                     </span>
@@ -329,8 +338,8 @@ type Listed = Ranked & {
 const head = "pb-3 align-bottom font-medium";
 const box = rule + " py-3";
 
-const scoreText = ({ average, complete }: Ranked) =>
-  display(average) + (complete ? "" : " " + text.soFar);
+const scoreText = ({ score, complete }: Ranked) =>
+  display(score) + (complete ? "" : " " + soFarLabel);
 
 /** The whole row opens the app’s page. An unfinished score says why first. */
 function Row({
@@ -396,12 +405,12 @@ function Row({
               "inline-block max-w-24 leading-tight whitespace-normal " + fine
             }
           >
-            {text.testing}
+            {inTest}
           </span>
-        ) : r.average === null ? (
+        ) : r.score === null ? (
           <span className={fine}>{text.noScore}</span>
         ) : r.complete ? (
-          <Grade value={r.average} />
+          <Grade value={r.score} />
         ) : (
           <GradeLink
             name={r.app}
@@ -412,20 +421,11 @@ function Row({
             className="relative z-10 inline-flex items-baseline gap-1.5 rounded py-1"
             panel={
               <p className={"m-0 text-sm " + muted}>
-                {waitingFor(r.waiting, r.whyMissing)} {text.average}
+                {pendingText({ waiting: r.waiting, why: r.whyMissing }, r.app)}
               </p>
             }
           >
-            <strong className="text-base font-medium">
-              {display(r.average)}
-            </strong>{" "}
-            <span
-              className={
-                fine + " underline decoration-dotted underline-offset-4"
-              }
-            >
-              {text.soFar}
-            </span>
+            <Grade value={r.score} soFar />
           </GradeLink>
         )}
       </td>
@@ -445,6 +445,14 @@ function Row({
                   </span>
                 )}
               </>
+            ) : i === 1 && r.compares ? (
+              <span className={fine}>
+                {testing
+                  ? text.started
+                  : r.whyMissing.Compatibility
+                    ? text.blocked
+                    : text.untested}
+              </span>
             ) : i === 1 && !r.compares ? (
               <span className={fine}>{doesNotApply}</span>
             ) : (

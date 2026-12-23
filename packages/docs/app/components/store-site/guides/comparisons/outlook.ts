@@ -178,16 +178,6 @@ export const outlook: GuideData = {
           source: "Hacker News, October 2025",
           href: "https://news.ycombinator.com/item?id=45678056",
         },
-        {
-          text: "Open Firefox Outlook signs me out. Try to log in. Logs me out after logging in.",
-          source: "Bluesky, February 2026",
-          href: "https://bsky.app/profile/asimilon.net/post/3me6nsdftwk2g",
-        },
-        {
-          text: "Love the Outlook app going out of its way to turn the Copilot button in the sidebar back on after I explicitly went into the settings to disable it.",
-          source: "Bluesky, August 2025",
-          href: "https://bsky.app/profile/xoraurea.me/post/3lvqrbasqss2t",
-        },
       ],
     },
     {
@@ -243,5 +233,5 @@ export const outlook: GuideData = {
   takeaway:
     "**Try MailCraft if you miss classic Outlook or need to open an old .pst file, and keep Outlook while you do.** Stay with Outlook if you book meeting rooms, need to change a Google calendar, do your mail on an iPhone or can’t get MailCraft approved at work.",
   method:
-    "We compared Microsoft’s help pages for Outlook with MailCraft’s own documentation, release notes and list of known gaps, up to version 0.18.0. We also used MailCraft’s browser version with its sample mailbox. We haven’t connected either app to a live account, so sign-in, sending and meetings come from those pages and from people’s reports.",
+    "We compared Microsoft’s help pages for Outlook with MailCraft’s own documentation, release notes and list of known gaps, up to version 0.18.0. We also used MailCraft’s browser version with its sample mailbox. We haven’t imported a real .pst file or connected either app to a live account, so sign-in, sending and meetings come from those pages and from people’s reports.",
 };

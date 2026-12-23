@@ -240,19 +240,9 @@ export const appleNotes: GuideData = {
       miss: "**Apple Notes can crash while you type.** Some people want to lock a whole folder. Others want an app for Windows or Android. Some people have lost notes.",
       quotes: [
         {
-          text: "Switched to Notes and never looked back. Improvements have made it only better",
-          source: "Bluesky, 2024",
-          href: "https://bsky.app/profile/scottyn.bsky.social/post/3layo64w2p22c",
-        },
-        {
           text: "Apple Notes and Reminders did the job just fine and worked perfectly across devices",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=49153266",
-        },
-        {
-          text: "I love apple notes but I have a windows pc at work and I also use android phone sometimes",
-          source: "Bluesky, 2024",
-          href: "https://bsky.app/profile/danielpourasg.com/post/3lbbzov6bbs23",
         },
         {
           text: "today I went onto my notes app and found out that half of my notes have disappeared",
@@ -320,5 +310,5 @@ export const appleNotes: GuideData = {
   takeaway:
     "**Switch to Memos** if you want a private stream of notes on your own server and enjoy running one.\n\n**Switch to AFFiNE** if you use Windows or Android too, or your notes keep turning into projects.\n\n**Who should stay with Apple Notes?** Most people with an iPhone and a Mac. It’s free, it’s already there, and it scans, records and takes handwriting. We found nothing here that does all of that. If your only worry is being locked in, export your most important notes as Markdown a few times a year.",
   method:
-    "We used Memos 26.11.3 on our own Mac and AFFiNE in a browser. We haven’t used Apple Notes for this page, so what we say about it comes from Apple’s guides and the people who use it. Its pictures are Apple’s own.\n\nEach report is one person describing their own use. They were picked from Hacker News, Bluesky, Lemmy, app stores and a blog, so they show patterns, not what everyone thinks. Lists of bug reports are never scored, because people go there when something breaks. The App Store reviews are about the iPhone and iPad apps.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
+    "We used Memos 26.11.3 on our own Mac and AFFiNE in a browser. We brought a zip of our own Markdown files into AFFiNE, but not notes saved from Apple Notes. We haven’t used Apple Notes for this page, so what we say about it comes from Apple’s guides and the people who use it. Its pictures are Apple’s own.\n\nEach report is one person describing their own use. We count Hacker News comments for Apple Notes and AFFiNE. We also count Linux app store reviews for AFFiNE. Lists of bug reports are never scored, because people go there when something breaks.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
 };

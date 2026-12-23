@@ -16,35 +16,35 @@ export const powerpoint: OriginalGuide = {
       src: "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",
       alt: "A galaxy slide from a NASA talk in PowerPoint for Mac, with the ribbon on top, thumbnails on the left and notes below.",
       caption:
-        "PowerPoint keeps the ribbon on top, slide thumbnails on the left and your notes under the slide. Used with permission from Microsoft.",
+        "PowerPoint keeps the ribbon on top, slide thumbnails on the left and your notes under the slide. Our own screenshot.",
     },
     {
       src: "/store-preview/guides/powerpoint/cover-powerpoint.webp",
       alt: "The cover of the NASA talk in PowerPoint for Mac.",
       caption:
-        "PowerPoint shows the deck’s cover with its picture and speaker notes in place. Used with permission from Microsoft.",
+        "PowerPoint shows the deck’s cover with its picture and speaker notes in place. Our own screenshot.",
     },
     {
       src: "/store-preview/guides/powerpoint/edit-powerpoint.webp",
       alt: "The title of the galaxy slide selected in PowerPoint for Mac, with its font shown in the ribbon.",
       caption:
-        "Click any text and PowerPoint shows its font and size in the ribbon above. Used with permission from Microsoft.",
+        "Click any text and PowerPoint shows its font and size in the ribbon above. Our own screenshot.",
     },
     {
       src: "/store-preview/guides/powerpoint/sorter-powerpoint.webp",
       alt: "All 31 slides of the NASA deck as a grid in PowerPoint for Mac.",
       caption:
-        "PowerPoint’s slide sorter puts the whole deck in one grid. Used with permission from Microsoft.",
+        "PowerPoint’s slide sorter puts the whole deck in one grid. Our own screenshot.",
     },
     {
       src: "/store-preview/guides/powerpoint/transitions-powerpoint.webp",
       alt: "The Transitions tab in PowerPoint for Mac with Fade chosen for the galaxy slide.",
       caption:
-        "PowerPoint’s Transitions tab shows each effect as a small picture. Used with permission from Microsoft.",
+        "PowerPoint’s Transitions tab shows each effect as a small picture. Our own screenshot.",
     },
   ],
   plans:
-    "PowerPoint is **free in a browser** with a Microsoft account. The desktop app comes with Microsoft 365 Personal at $9.99 a month or $99.99 a year, with a one-month free trial. You can also buy Office Home once, for one computer, at $179.99. Prices checked in December 2026.",
+    "Microsoft 365 Personal includes desktop PowerPoint for $9.99 a month or $99.99 a year. PowerPoint on the web is free. Checked December 2026.",
   choices: [
     [
       "LibreOffice Impress",
@@ -67,6 +67,7 @@ export const powerpoint: OriginalGuide = {
     {
       kind: "images",
       id: "opening-powerpoint-decks",
+      pairs: true,
       heading: "What happens to a PowerPoint deck in DeckCraft?",
       body: "In our test with DeckCraft’s command-line tool, all 26 decks opened with the right number of slides. That tool drew the DeckCraft pictures here, and Microsoft’s free web version drew the PowerPoint ones. **The two things to check are charts and fonts.** Charts keep their numbers, but DeckCraft can show them without custom fills and label styling. If a deck uses a font you don’t have, DeckCraft picks a stand-in and text can spill out of its box, so install the font first.",
       images: [
@@ -106,7 +107,7 @@ export const powerpoint: OriginalGuide = {
           text: "“Expanding Our View”, NASA and STScI",
           href: "https://svs.gsfc.nasa.gov/14175",
         },
-        " · Chart: ICS course, nesfit, GPL-3.0 · Text: Caliptra workshop, CHIPS Alliance, Apache-2.0 · Used with permission from Microsoft.",
+        " · Chart: ICS course, nesfit, GPL-3.0 · Text: Caliptra workshop, CHIPS Alliance, Apache-2.0",
       ],
     },
   ],

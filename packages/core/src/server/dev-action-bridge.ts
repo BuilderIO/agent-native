@@ -37,6 +37,7 @@ import {
   resolveDevUserEmail,
 } from "../scripts/dev-session.js";
 import { notifyActionChange } from "./action-change.js";
+import { captureCliOutput } from "./cli-capture.js";
 import { resolveDeployEnvironment } from "./deploy-environment.js";
 import {
   type DevActionDiscovery,
@@ -61,6 +62,76 @@ export const DEV_ACTION_USER_HEADER = "x-agent-native-dev-user";
 export const DEV_ACTION_ORG_HEADER = "x-agent-native-dev-org";
 /** "personal" when the CLI caller acts in no org; see AGENT_ORG_SCOPE_ENV. */
 export const DEV_ACTION_ORG_SCOPE_HEADER = "x-agent-native-dev-org-scope";
+
+// CLI database scripts can run inside the dev server's request context while
+// it holds the PGlite lock. One-off env/key migrations stay local and report
+// the lock guidance instead of mutating server state.
+const DEV_FORWARDED_DB_SCRIPTS: Record<
+  string,
+  (() => Promise<{ default: (args: string[]) => Promise<void> }>) | undefined
+> = {
+  "db-check-scoping": () => import("../scripts/db/check-scoping.js"),
+  "db-exec": () => import("../scripts/db/exec.js"),
+  "db-patch": () => import("../scripts/db/patch.js"),
+  "db-reset-dev-owner": () => import("../scripts/db/reset-dev-owner.js"),
+  "db-schema": () => import("../scripts/db/schema.js"),
+  "db-wipe-leaked-builder-keys": () =>
+    import("../scripts/db/wipe-leaked-builder-keys.js"),
+};
+
+function forwardedDbScriptArgs(value: unknown): string[] | null {
+  if (
+    !Array.isArray(value) ||
+    !value.every((arg): arg is string => typeof arg === "string") ||
+    value.some((arg) => arg === "--db" || arg.startsWith("--db="))
+  ) {
+    return null;
+  }
+  return value;
+}
+
+interface ForwardedDbScript {
+  load: () => Promise<{ default: (args: string[]) => Promise<void> }>;
+  args: string[];
+}
+
+function resolveForwardedDbScript(
+  name: string,
+  rawArgs: unknown,
+): ForwardedDbScript | null {
+  const load = DEV_FORWARDED_DB_SCRIPTS[name];
+  const args = forwardedDbScriptArgs(rawArgs);
+  if (
+    !load ||
+    !args ||
+    !isPgliteUrl(getRuntimeDatabaseUrl("pglite:./data/pglite"))
+  ) {
+    return null;
+  }
+  return { load, args };
+}
+
+// check-scoping reports failure through process.exitCode, so forwarded scripts
+// run one at a time and restore the server's exit code afterwards.
+let forwardedDbScriptQueue: Promise<void> = Promise.resolve();
+function queueForwardedDbScript<T>(run: () => Promise<T>): Promise<T> {
+  const result = forwardedDbScriptQueue.then(run, run);
+  forwardedDbScriptQueue = result.then(
+    () => undefined,
+    () => undefined,
+  );
+  return result;
+}
+
+export function isForwardedDevDbScript(
+  name: string,
+  args: readonly string[],
+): boolean {
+  return (
+    Object.hasOwn(DEV_FORWARDED_DB_SCRIPTS, name) &&
+    !args.some((arg) => arg === "--db" || arg.startsWith("--db="))
+  );
+}
 
 export {
   devActionDiscoveryFilePath,
@@ -293,7 +364,7 @@ const REVIEWED_CALL_TTL_MS = 10 * 60_000;
 
 export function mountDevActionForwardRoute(
   nitroApp: any,
-  actions: Partial<Record<string, ActionEntry>>,
+  actions: Record<string, ActionEntry>,
   options?: MountDevActionForwardRouteOptions,
 ): void {
   // The calls each refusal showed, so a prompted retry runs what the person
@@ -373,7 +444,8 @@ export function mountDevActionForwardRoute(
       // otherwise act on.
       const body = (await readBody(event).catch(() => null)) as {
         name?: unknown;
-        input?: Record<string, unknown>;
+        input?: unknown;
+        cliArgs?: unknown;
         approved?: unknown;
         approvalSource?: unknown;
         approvalArgumentsHash?: unknown;
@@ -386,23 +458,27 @@ export function mountDevActionForwardRoute(
           error: "Request body must include an action name.",
         };
       }
-      const params = body?.input ?? {};
-      const entry = actions[name];
-      const canInspectSchema =
-        name === "db-schema" &&
-        !Object.hasOwn(params, "db") &&
-        isPgliteUrl(getRuntimeDatabaseUrl("pglite:./data/pglite"));
-      if ((!entry && !canInspectSchema) || entry?.cliWrapper) {
+      const entry = actions[name] as ActionEntry | undefined;
+      const dbScript =
+        !entry && Object.hasOwn(DEV_FORWARDED_DB_SCRIPTS, name)
+          ? resolveForwardedDbScript(name, body?.cliArgs)
+          : null;
+      const target:
+        | { entry: ActionEntry }
+        | { dbScript: ForwardedDbScript }
+        | null = entry ? { entry } : dbScript ? { dbScript } : null;
+      if (!target || ("entry" in target && target.entry.cliWrapper)) {
         setResponseStatus(event, 404);
         return { ok: false, error: `Action "${name}" not found.` };
       }
-      if (entry?.uiOnly === true) {
+      if ("entry" in target && target.entry.uiOnly === true) {
         setResponseStatus(event, 403);
         return {
           ok: false,
           error: "This action can only be called from the signed-in app UI.",
         };
       }
+      const params = (body?.input ?? {}) as Record<string, unknown>;
       const userEmail =
         getHeader(event, DEV_ACTION_USER_HEADER) ||
         (await resolveDevUserEmail());
@@ -416,16 +492,29 @@ export function mountDevActionForwardRoute(
       };
       return runWithRequestContext(context, async () => {
         try {
-          if (!entry) {
-            const { default: dbSchema } =
-              await import("../scripts/db/schema.js");
-            const { captureCliOutput } = await import("./cli-capture.js");
-            const args = params.format === "json" ? ["--format", "json"] : [];
-            const result = await captureCliOutput(() => dbSchema(args), {
-              swallowErrors: false,
+          if ("dbScript" in target) {
+            const { load, args } = target.dbScript;
+            const outcome = await queueForwardedDbScript(async () => {
+              const previousExitCode = process.exitCode;
+              process.exitCode = undefined;
+              try {
+                const result = await captureCliOutput(
+                  async () => {
+                    const mod = await load();
+                    await mod.default(args);
+                  },
+                  { swallowErrors: false },
+                );
+                const exitCode =
+                  typeof process.exitCode === "number" ? process.exitCode : 0;
+                return { result, exitCode };
+              } finally {
+                process.exitCode = previousExitCode;
+              }
             });
-            return { ok: true, result };
+            return { ok: true, ...outcome };
           }
+          const { entry } = target;
           const ctx: ActionRunContext = {
             userEmail: getRequestUserEmail(),
             orgId: getRequestOrgId() ?? null,
