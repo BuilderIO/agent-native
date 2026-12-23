@@ -114,7 +114,10 @@ async function renderGuide(slug: string) {
 it("ranks each app against the original picked for it", () => {
   const rows = benchmarkRows();
   for (const [id, slug] of Object.entries(choices.comparedWith))
-    expect(rows.find((row) => row.id === id)?.slug, id).toBe(slug);
+    expect({ id, slug: rows.find((row) => row.id === id)?.slug }).toEqual({
+      id,
+      slug,
+    });
   const ids = rows.map(({ id }) => id);
   expect(ids).toEqual(expect.arrayContaining(choices.fileTestInProgress));
   expect(ids).toEqual(
@@ -142,7 +145,7 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
       expect(benchmarkHref(row)).toBe(
         review?.path ?? page.path + "#score-" + row.id,
       );
-      if (review) expect(reviewReport(review).score).toEqual(row);
+      expect(review ? reviewReport(review).score : row).toEqual(row);
       const listed = page.scores?.some(({ id }) => id === row.id);
       // Only a review can bring an app its guide doesn’t list.
       expect(listed || review).toBeTruthy();

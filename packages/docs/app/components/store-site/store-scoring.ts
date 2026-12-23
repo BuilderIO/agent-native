@@ -413,10 +413,10 @@ const alwaysShown = ["Features", "Development"];
  */
 export function gradeCoverage(products: ProductGrades[], left = notCounted) {
   const columns = gradeColumns.map((label, i) => {
-    const items = products.flatMap((product) => {
-      const grade = everyGrade(product)[i];
-      return grade ? [{ ...grade, original: product.original }] : [];
-    });
+    const items = products.map((product) => ({
+      ...everyGrade(product)[i],
+      original: product.original,
+    }));
     const graded = items.some(
       ({ value, original }) => value != null && !original,
     );
@@ -479,9 +479,7 @@ export function missingGrades(
     .map((cell) => cell.gap)
     .find((entry) => entry && entry !== "few");
   const needed = listed(
-    missing
-      .filter((cell) => !gap || cell.gap !== gap)
-      .flatMap(({ need }) => need ?? []),
+    missing.filter((cell) => !gap || cell.gap !== gap).map(({ need }) => need),
   );
   return [
     "No overall grade yet.",

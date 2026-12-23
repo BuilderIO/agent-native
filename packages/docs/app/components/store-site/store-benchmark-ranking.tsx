@@ -69,9 +69,8 @@ function redistribute(weights: Weights, index: number, next: number): Weights {
   }));
   // Rounding can leave a point over. The largest weight takes it.
   const largest = [...shares].sort((a, b) => b.weight - a.weight)[0];
-  if (largest)
-    largest.weight +=
-      100 - next - shares.reduce((sum, { weight }) => sum + weight, 0);
+  largest.weight +=
+    100 - next - shares.reduce((sum, { weight }) => sum + weight, 0);
   return weights.map((weight, i) =>
     i === index
       ? next

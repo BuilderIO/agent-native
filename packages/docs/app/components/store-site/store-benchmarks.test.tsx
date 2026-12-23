@@ -121,13 +121,11 @@ function ranking(view: ReturnType<typeof show>) {
     .map((row) => {
       const [rank, score] = within(row).getAllByRole("cell");
       return {
-        rank: rank?.textContent,
+        rank: rank.textContent,
         app: row.querySelector("th a img + span > span")?.textContent ?? "",
         score:
-          score?.querySelector("a")?.lastElementChild?.parentElement
-            ?.textContent ??
-          score?.textContent ??
-          "",
+          score.querySelector("a")?.lastElementChild?.parentElement
+            ?.textContent ?? score.textContent,
       };
     });
 }
@@ -172,7 +170,7 @@ it("ranks every open source app once, with unfinished scores marked", () => {
   const rows = benchmarkRows();
   const view = show(<StoreBenchmarks rows={rows} />);
   const listed = ranking(view);
-  const text = view.container.textContent ?? "";
+  const text = view.container.textContent;
   expect(new Set(rows.map(({ id }) => id)).size).toBe(rows.length);
   expect(rows.map(({ category }) => category)).not.toContain("other");
   // Our mail and calendar apps aren’t open source.
@@ -195,24 +193,24 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     expect(chart(view)).not.toContain(app);
   }
   for (const name of result.ungraded) expect(text).toContain(name);
-  for (const [
-    i,
-    { app, average, complete, missing },
-  ] of result.ranked.entries())
-    // A letter means every grade that counts is in.
-    if (complete) expect(listed[i]?.score).toMatch(/^[A-D][\d.]+$/);
-    else {
-      expect(listed[i]?.score).toContain(display(average) + " so far");
-      expect(listed[i]?.score).not.toMatch(/[A-D]\d/);
-      const link = view.getByRole("link", {
-        name: (name) => name.startsWith(app + " Score"),
-      });
-      const panel = document.getElementById(
-        link.getAttribute("aria-controls") ?? "",
-      );
-      for (const name of missing)
-        expect(panel?.textContent?.toLowerCase()).toContain(name.toLowerCase());
-    }
+  const placed = result.ranked.map((row, i) => ({ ...row, row: listed[i] }));
+  // A letter means every grade that counts is in.
+  for (const { row } of placed.filter(({ complete }) => complete))
+    expect(row.score).toMatch(/^[A-D][\d.]+$/);
+  for (const { app, average, missing, row } of placed.filter(
+    ({ complete }) => !complete,
+  )) {
+    expect(row.score).toContain(display(average) + " so far");
+    expect(row.score).not.toMatch(/[A-D]\d/);
+    const link = view.getByRole("link", {
+      name: (name) => name.startsWith(app + " Score"),
+    });
+    const panel = document.getElementById(
+      link.getAttribute("aria-controls") ?? "",
+    );
+    for (const name of missing)
+      expect(panel?.textContent.toLowerCase()).toContain(name.toLowerCase());
+  }
   expect(text).toContain("Scores marked “so far” use only the grades we have.");
   // Our own apps wait until every grade is in.
   expect(result.ranked.filter((row) => row.own && !row.complete)).toEqual([]);

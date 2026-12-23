@@ -99,7 +99,9 @@ describe("docs agent web generation", () => {
       const { ranked, testing } = rankApps([guideScore(row)]);
       const placed = ranked.length + testing.length > 0;
       expect(index?.includes("(" + destination + ")")).toBe(placed);
-      if (!placed) expect(index).toContain(app.replace(/^Agent-Native /, ""));
+      expect(placed || index?.includes(app.replace(/^Agent-Native /, ""))).toBe(
+        true,
+      );
       const page = byPath.get(path)?.markdown?.split("### [" + app + "](")[1];
       const own = byPath.get(review)?.markdown?.split("### " + app)[1];
       const scores = (page ?? own)?.split("### ")[0];
