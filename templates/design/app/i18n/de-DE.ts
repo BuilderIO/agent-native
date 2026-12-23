@@ -1095,11 +1095,24 @@ export default {
     },
   },
   anStudioLimit: {
-    daily:
-      "Du hast die heutigen Credits aufgebraucht. Sie werden um {{time}} zurückgesetzt.",
-    monthly:
-      "Dein Workspace hat die Credits dieses Monats aufgebraucht. Sie werden um {{time}} zurückgesetzt.",
-    apps: "Du hast das Limit von {{count}} Apps erreicht. Lösche eine, um eine neue zu erstellen.",
+    daily: "Du hast bis {{time}} keine Credits mehr",
+    monthly: "Dein Workspace hat bis {{time}} keine Credits mehr",
+    apps: "Du hast das Limit von {{count}} Apps erreicht",
+    creditsBody:
+      "Der Agent braucht Credits, um Apps zu bauen oder zu aktualisieren. Deine Designs kannst du weiter von Hand bearbeiten. Dein Prompt steht noch im Feld.",
+    creditsBodyJoined:
+      "Der Agent braucht Credits, um Apps zu bauen oder zu aktualisieren. Deine Designs kannst du weiter von Hand bearbeiten. Dein Prompt steht noch im Feld. Deine frühere Anfrage für die Warteliste haben wir notiert.",
+    appsBody:
+      "Lösche eine App, die du nicht mehr brauchst, um Platz zu schaffen, oder trag dich in die Warteliste für mehr Apps ein. Dein Prompt steht noch im Feld.",
+    appsBodyJoined:
+      "Lösche eine App, die du nicht mehr brauchst, um Platz zu schaffen. Dein Prompt steht noch im Feld. Deine frühere Anfrage für die Warteliste haben wir notiert.",
+    joinWaitlist: "Auf die Warteliste",
+    ok: "OK",
+    done: "Fertig",
+    close: "Schließen",
+    joinedTitle: "Du stehst auf der Warteliste",
+    joinFailed:
+      "Eintragen in die Warteliste fehlgeschlagen. Versuch es noch einmal.",
     deleteApp: "Alte App löschen",
   },
   appRuns: {
@@ -1765,6 +1778,7 @@ export default {
       copyOf: "Kopie von {{route}}",
       made: "Erstellt",
       differs: "Abweichungen von Live",
+      leftOut: "Nicht enthalten: kein Quellort",
       frames_one: "{{count}} Frame",
       frames_other: "{{count}} Frames",
     },
@@ -2520,10 +2534,13 @@ export default {
     copyAgentPrompt: "Agent-Prompt kopieren",
   },
   layersPanel: {
+    stressText: "Text verlängern",
+    checkTapZones: "Tippflächen prüfen",
     title: "Ebenen",
     screens: "Frames",
     pages: "Seiten",
     components: "Komponenten",
+    noComponents: "Keine Komponenten",
     resizeScreens: "Größe des Seitenbereichs ändern",
     thumbnail: "Miniaturansicht",
     addScreen: "Seite hinzufügen",

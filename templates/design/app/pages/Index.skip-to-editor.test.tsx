@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import { AgentChatAiSetupRequiredError } from "@agent-native/core/client/agent-chat";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
@@ -9,6 +10,8 @@ import Index from "./Index";
 
 const mocks = vi.hoisted(() => ({
   createDesign: vi.fn(),
+  callAction: vi.fn(async (..._args: unknown[]): Promise<unknown> => ({})),
+  anStudio: false,
   createFromTemplate: vi.fn(),
   generateTitle: vi.fn(),
   navigate: vi.fn(),
@@ -52,14 +55,24 @@ const mocks = vi.hoisted(() => ({
   submitWithText: vi.fn(),
   submitDraft: vi.fn(async () => true),
   getDraftSnapshot: vi.fn(),
-  agentEngine: { state: "configured", missing: false, canChat: true },
+  agentEngine: {
+    state: "configured",
+    missing: false,
+    setupHint: false,
+    canChat: true,
+  } as {
+    state: string;
+    missing: boolean;
+    setupHint?: boolean;
+    canChat: boolean;
+  },
   requireAgentEngineConfiguredForDispatch: vi.fn(async () => {}),
   starterPrompt: "Un panel de análisis con cuatro indicadores clave.",
   trackDesignRelay: vi.fn(),
 }));
 
 vi.mock("../lib/an-studio", () => ({
-  useAnStudioFlag: () => ({ value: false, status: "ready" }),
+  useAnStudioFlag: () => ({ value: mocks.anStudio, status: "ready" }),
 }));
 vi.mock("@/lib/design-relay-tracking", () => ({
   trackDesignRelay: (...args: unknown[]) => mocks.trackDesignRelay(...args),
@@ -92,19 +105,28 @@ vi.mock(
     BuilderSetupCard: ({
       bouncePulse = 0,
       onConnected,
+      onRetry,
+      statusUnavailable = false,
     }: {
       bouncePulse?: number;
       onConnected?: () => void;
+      onRetry?: () => void;
+      statusUnavailable?: boolean;
     }) => (
       <div
         data-setup-card
         data-testid="ai-setup-card"
         data-bounce-pulse={bouncePulse}
       >
-        Connect AI
+        {statusUnavailable ? "Status unavailable" : "Connect AI"}
         <button type="button" onClick={onConnected}>
           Use Builder.io
         </button>
+        {onRetry ? (
+          <button type="button" onClick={onRetry}>
+            Retry
+          </button>
+        ) : null}
         <a href="/settings/keys">Custom keys</a>
       </div>
     ),
@@ -141,7 +163,7 @@ vi.mock("@agent-native/core/client/org", async (importOriginal) => ({
 
 vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/client/hooks")>()),
-  callAction: async () => ({}),
+  callAction: (...args: unknown[]) => mocks.callAction(...args),
   actionErrorMessage: (error: unknown) =>
     error instanceof Error ? error.message : undefined,
   useActionQuery: (
@@ -252,7 +274,10 @@ vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
 
 vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/client/i18n")>()),
-  useFormatters: () => ({ formatDate: (value: string) => value }),
+  useFormatters: () => ({
+    formatDate: (value: string) => value,
+    formatResetTime: (value: string) => value,
+  }),
   useT: () => (key: string) => {
     if (key === "home.untitledDesign") return "Untitled Design";
     if (key === "home.starterDashboardPrompt") return mocks.starterPrompt;
@@ -413,6 +438,8 @@ beforeEach(async () => {
   mocks.promptProps = null;
   mocks.setComposerText.mockReset();
   mocks.fullAppBuilding = false;
+  mocks.anStudio = false;
+  mocks.callAction.mockImplementation(async () => ({}));
   mocks.suggestionSession = {
     authUserId: "viewer-a",
     userId: "viewer-a",
@@ -484,6 +511,31 @@ describe("Index skip to editor", () => {
     });
   });
 
+  it("lists every accessible design on a fresh profile", async () => {
+    await act(async () => root.unmount());
+    mocks.listParams = null;
+    mocks.ownCount = 1;
+    mocks.ownedCount = 1;
+    root = createRoot(container);
+
+    await act(async () => root.render(<Index />));
+
+    expect(mocks.listParams).toMatchObject({ createdBy: "all" });
+  });
+
+  it("keeps an explicitly saved Mine filter", async () => {
+    await act(async () => root.unmount());
+    window.localStorage.setItem("design:design-filter", "mine");
+    mocks.listParams = null;
+    mocks.ownCount = 1;
+    mocks.ownedCount = 1;
+    root = createRoot(container);
+
+    await act(async () => root.render(<Index />));
+
+    expect(mocks.listParams).toMatchObject({ createdBy: "me" });
+  });
+
   // oracle-change(templates/design/app/pages/Index.skip-to-editor.test.tsx): the library row's search moved to the sidebar, so the home page no longer renders or writes a search input.
   it("leaves file search to the sidebar", async () => {
     await act(async () => root.unmount());
@@ -498,7 +550,12 @@ describe("Index skip to editor", () => {
   });
 
   it("persists one empty shell before navigating without starting generation", async () => {
-    mocks.agentEngine = { state: "missing", missing: true, canChat: false };
+    mocks.agentEngine = {
+      state: "missing",
+      missing: true,
+      setupHint: true,
+      canChat: false,
+    };
     await act(async () => root.render(<Index />));
     expect(container.textContent).toContain("Connect AI");
     expect(mocks.promptProps).toMatchObject({ requireAgentEngine: true });
@@ -544,9 +601,14 @@ describe("Index skip to editor", () => {
   });
 
   it("keeps template adaptation in the home composer until AI is connected", async () => {
-    mocks.agentEngine = { state: "missing", missing: true, canChat: false };
+    mocks.agentEngine = {
+      state: "missing",
+      missing: true,
+      setupHint: true,
+      canChat: false,
+    };
     mocks.requireAgentEngineConfiguredForDispatch.mockRejectedValue(
-      new Error("AI setup required"),
+      new AgentChatAiSetupRequiredError("missing"),
     );
     await act(async () => root.render(<Index />));
     await act(async () => {
@@ -566,6 +628,118 @@ describe("Index skip to editor", () => {
     ).toHaveBeenCalledOnce();
     expect(mocks.createFromTemplate).not.toHaveBeenCalled();
     expect(mocks.writePendingGeneration).not.toHaveBeenCalled();
+    expect(mocks.navigate).not.toHaveBeenCalled();
+  });
+
+  it("bounces the setup card from the thrown missing state when the hook had not resolved", async () => {
+    mocks.agentEngine = {
+      state: "unknown",
+      missing: false,
+      setupHint: false,
+      canChat: false,
+    };
+    mocks.requireAgentEngineConfiguredForDispatch.mockRejectedValue(
+      new AgentChatAiSetupRequiredError("missing"),
+    );
+    await act(async () => root.render(<Index />));
+    await act(async () => {
+      mocks.promptProps?.onTemplateChange("saved-template");
+    });
+    await act(async () => {
+      await mocks.promptProps?.onSkip();
+    });
+
+    mocks.agentEngine = {
+      state: "missing",
+      missing: true,
+      setupHint: true,
+      canChat: false,
+    };
+    await act(async () => root.render(<Index />));
+
+    expect(mocks.toastError).not.toHaveBeenCalled();
+    expect(
+      container
+        .querySelector("[data-testid='ai-setup-card']")
+        ?.getAttribute("data-bounce-pulse"),
+    ).toBe("1");
+    expect(mocks.createFromTemplate).not.toHaveBeenCalled();
+  });
+
+  it("bounces the visible card instead of toasting when unavailable follows a missing answer", async () => {
+    mocks.agentEngine = {
+      state: "unavailable",
+      missing: false,
+      setupHint: true,
+      canChat: false,
+    };
+    mocks.requireAgentEngineConfiguredForDispatch.mockRejectedValue(
+      new AgentChatAiSetupRequiredError("unavailable"),
+    );
+    await act(async () => root.render(<Index />));
+    await act(async () => {
+      mocks.promptProps?.onTemplateChange("saved-template");
+    });
+    await act(async () => {
+      await mocks.promptProps?.onSkip();
+    });
+
+    expect(mocks.toastError).not.toHaveBeenCalled();
+    expect(
+      container
+        .querySelector("[data-testid='ai-setup-card']")
+        ?.getAttribute("data-bounce-pulse"),
+    ).toBe("1");
+  });
+
+  it("reports unexpected dispatch errors when skipping with a template", async () => {
+    const error = new Error("boom");
+    mocks.requireAgentEngineConfiguredForDispatch.mockRejectedValue(error);
+    await act(async () => root.render(<Index />));
+    await act(async () => {
+      mocks.promptProps?.onTemplateChange("saved-template");
+    });
+    let shouldClose: boolean | void = undefined;
+    await act(async () => {
+      shouldClose = await mocks.promptProps?.onSkip();
+    });
+
+    expect(shouldClose).toBe(false);
+    expect(mocks.reportWriteFailure).toHaveBeenCalledExactlyOnceWith(error, {
+      label: "Failed to create design",
+    });
+    expect(mocks.createFromTemplate).not.toHaveBeenCalled();
+    expect(mocks.navigate).not.toHaveBeenCalled();
+  });
+
+  it("reports unavailable readiness when skipping with a template and no setup card", async () => {
+    mocks.agentEngine = {
+      state: "unavailable",
+      missing: false,
+      setupHint: false,
+      canChat: false,
+    };
+    mocks.requireAgentEngineConfiguredForDispatch.mockRejectedValue(
+      new AgentChatAiSetupRequiredError("unavailable"),
+    );
+    await act(async () => root.render(<Index />));
+    await act(async () => {
+      mocks.promptProps?.onTemplateChange("saved-template");
+    });
+
+    let shouldClose: boolean | void = undefined;
+    await act(async () => {
+      shouldClose = await mocks.promptProps?.onSkip();
+    });
+
+    expect(shouldClose).toBe(false);
+    expect(mocks.toastError).not.toHaveBeenCalled();
+    expect(container.querySelector("[data-testid='ai-setup-card']")).toBeNull();
+    expect(mocks.promptProps).toMatchObject({
+      requireAgentEngine: true,
+      hideProviderStatusNotice: false,
+    });
+    expect(mocks.createFromTemplate).not.toHaveBeenCalled();
     expect(mocks.navigate).not.toHaveBeenCalled();
   });
 
@@ -589,7 +763,12 @@ describe("Index skip to editor", () => {
   });
 
   it("gates chat while offering provider setup and keeps the card attached to the home composer", async () => {
-    mocks.agentEngine = { state: "missing", missing: true, canChat: false };
+    mocks.agentEngine = {
+      state: "missing",
+      missing: true,
+      setupHint: true,
+      canChat: false,
+    };
     await act(async () => root.render(<Index />));
     expect(container.textContent).toContain("Connect AI");
     expect(container.textContent).toContain("Custom keys");
@@ -605,13 +784,15 @@ describe("Index skip to editor", () => {
       ),
     ).toBe(true);
     expect(mocks.promptProps?.disabled).not.toBe(true);
+    expect(mocks.promptProps?.hideProviderStatusNotice).toBe(false);
     expect(mocks.promptProps).toMatchObject({
       requireAgentEngine: true,
       showMissingApiKeySetup: false,
       showModelSelector: true,
       modelStatusChecksEnabled: true,
     });
-    expect(mocks.promptProps?.onBeforeSubmit).toBeUndefined();
+    // oracle-change: the home page's own hook only checks Studio limits; provider admission stays with the shared composer.
+    await expect(mocks.promptProps?.onBeforeSubmit()).resolves.toBe(true);
     expect(mocks.promptProps?.composerComponent).toBeDefined();
     expect(
       mocks.requireAgentEngineConfiguredForDispatch,
@@ -651,7 +832,7 @@ describe("Index skip to editor", () => {
       showModelSelector: true,
       modelStatusChecksEnabled: true,
     });
-    expect(mocks.promptProps?.onBeforeSubmit).toBeUndefined();
+    await expect(mocks.promptProps?.onBeforeSubmit()).resolves.toBe(true);
     expect(container.textContent).not.toContain("Connect AI");
     expect(container.querySelector("[data-testid='ai-setup-card']")).toBeNull();
   });
@@ -672,7 +853,8 @@ describe("Index skip to editor", () => {
       showModelSelector: true,
       modelStatusChecksEnabled: true,
     });
-    expect(mocks.promptProps?.onBeforeSubmit).toBeUndefined();
+    // oracle-change: the home page's own hook only checks Studio limits; provider admission stays with the shared composer.
+    await expect(mocks.promptProps?.onBeforeSubmit()).resolves.toBe(true);
     expect(
       mocks.requireAgentEngineConfiguredForDispatch,
     ).not.toHaveBeenCalled();
@@ -693,6 +875,43 @@ describe("Index skip to editor", () => {
         (button) => button.textContent?.trim() === "agentChat.common.retry",
       ),
     ).toBe(false);
+  });
+
+  it("keeps the connect card labelled unavailable, with Connect and Retry, when status is unreadable after a missing answer", async () => {
+    mocks.agentEngine = {
+      state: "unavailable",
+      missing: false,
+      setupHint: true,
+      canChat: false,
+    };
+    await act(async () => root.render(<Index />));
+    const card = container.querySelector("[data-testid='ai-setup-card']");
+    expect(card?.textContent).toContain("Status unavailable");
+    expect(card?.textContent).not.toContain("Connect AI");
+    expect(mocks.promptProps?.hideProviderStatusNotice).toBe(true);
+
+    const checked = vi.fn();
+    window.addEventListener("agent-engine:configured-changed", checked);
+    const clickButton = async (label: string) =>
+      act(async () =>
+        [...container.querySelectorAll("button")]
+          .find((button) => button.textContent === label)
+          ?.click(),
+      );
+    await clickButton("Use Builder.io");
+    await clickButton("Retry");
+    window.removeEventListener("agent-engine:configured-changed", checked);
+    expect(checked).toHaveBeenCalledTimes(2);
+
+    mocks.agentEngine = {
+      state: "unavailable",
+      missing: false,
+      setupHint: false,
+      canChat: false,
+    };
+    await act(async () => root.render(<Index />));
+    expect(container.querySelector("[data-testid='ai-setup-card']")).toBeNull();
+    expect(mocks.promptProps?.hideProviderStatusNotice).toBe(false);
   });
 
   it("does not navigate on failure and allows a successful retry", async () => {
@@ -1397,5 +1616,31 @@ describe("home funnel tracking", () => {
     });
     expect(mocks.navigate).toHaveBeenCalledWith("/design/design-1");
     mocks.trackDesignRelay.mockReset();
+  });
+});
+
+describe("home app limits", () => {
+  it("explains a reached limit before creating anything, keeping the prompt", async () => {
+    mocks.anStudio = true;
+    mocks.callAction.mockImplementation(async (name: unknown) =>
+      name === "check-app-limits"
+        ? {
+            limit: { kind: "daily", resetsAt: "2026-12-17T00:00:00.000Z" },
+            onWaitlist: false,
+          }
+        : {},
+    );
+    await act(async () => root.render(<Index />));
+
+    let proceed: unknown;
+    await act(async () => {
+      proceed = await mocks.promptProps?.onBeforeSubmit();
+    });
+
+    expect(proceed).toBe(false);
+    expect(mocks.createDesign).not.toHaveBeenCalled();
+    expect(mocks.toastError).not.toHaveBeenCalled();
+    expect(document.body.textContent).toContain("anStudioLimit.daily");
+    expect(document.body.textContent).toContain("anStudioLimit.joinWaitlist");
   });
 });

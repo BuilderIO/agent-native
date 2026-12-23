@@ -40,6 +40,7 @@ import {
   currentInvocationEvidence,
   runOutsideActionInvocation,
   takeVouchedEvidence,
+  throwIfCurrentActionAborted,
   withoutWriteObservation,
   type ActionExecutionFrame,
   type ActionExecutionRun,
@@ -107,6 +108,19 @@ import type { AgentNativeActionKind } from "./shared/analytics-events.js";
 import { wrapRunWithActionTracking } from "./tracking/action-lifecycle.js";
 
 export { isOutsideAgentCall } from "./action-caller.js";
+
+export function throwIfActionAborted(
+  context?: Pick<ActionRunContext, "signal">,
+): void {
+  context?.signal?.throwIfAborted();
+  throwIfCurrentActionAborted();
+}
+
+export function runActionCleanup<T>(cleanup: () => T): Promise<Awaited<T>> {
+  return runOutsideActionInvocation(async (): Promise<Awaited<T>> => {
+    return await cleanup();
+  });
+}
 export {
   ACTION_RECEIPT_SCHEMA_VERSION,
   DOMAIN_EVENT_CONTENT_TYPE,
@@ -276,6 +290,12 @@ export interface ActionRunContext {
   blockedA2ATargets?: Map<string, string>;
   attachments?: AgentChatAttachment[];
   signal?: AbortSignal;
+  /**
+   * Where `signal` comes from. `http-request` marks a client disconnect, which
+   * does not cancel the action's own database work; only an agent run's
+   * cancellation does.
+   */
+  signalSource?: "http-request";
   actionName?: string;
   /** Present only on frontend GETs authorized by a scoped directory-widget read capability. */
   mcpDirectoryWidgetReadOnly?: true;
@@ -1007,6 +1027,8 @@ export type ActionPlanModeEffect = "read" | "write" | "unknown";
 export interface ActionChangeResource {
   resourceType: string;
   resourceId: string;
+  /** The changed row's organization, required for custom delivery policies. */
+  resourceOrgId?: string;
 }
 
 export interface ActionPlanModeConfig<TInput = unknown> {
@@ -1533,6 +1555,8 @@ interface DefineActionWithSchema<
    *  list: there, `[]` beside a padded `null` might be a real clear or
    *  padding, so the call is refused rather than guessed at. */
   emptyListsEraseNothing?: boolean;
+  /** Top-level fields whose empty values are unambiguous alongside optional null padding. */
+  nullPaddingSafeEmptyFields?: readonly string[];
   readOnly?: boolean;
   /** Lets a verified user turn from an outside MCP client use the app page's
    *  short-lived turn grant for this action: `"read"` for reads, `"approval"`
@@ -1763,6 +1787,8 @@ interface DefineActionWithParams<
   searchHints?: readonly string[];
   eagerInputStreaming?: boolean;
   emptyListsEraseNothing?: boolean;
+  /** Top-level fields whose empty values are unambiguous alongside optional null padding. */
+  nullPaddingSafeEmptyFields?: readonly string[];
   readOnly?: boolean;
   /** Lets a verified user turn from an outside MCP client use the app page's
    *  short-lived turn grant for this action: `"read"` for reads, `"approval"`
@@ -1866,6 +1892,7 @@ export interface ActionDefinition<TInput, TReturn> {
   readonly searchHints?: readonly string[];
   readonly eagerInputStreaming?: boolean;
   readonly emptyListsEraseNothing?: boolean;
+  readonly nullPaddingSafeEmptyFields?: readonly string[];
   readonly readOnly?: boolean;
   /** See `userTurn` on the action options. */
   readonly userTurn?: ActionUserTurn;
@@ -2679,6 +2706,9 @@ export function defineAction(options: any) {
     ...(typeof options.emptyListsEraseNothing === "boolean"
       ? { emptyListsEraseNothing: options.emptyListsEraseNothing }
       : {}),
+    ...(options.nullPaddingSafeEmptyFields
+      ? { nullPaddingSafeEmptyFields: [...options.nullPaddingSafeEmptyFields] }
+      : {}),
     ...(typeof readOnly === "boolean" ? { readOnly } : {}),
     ...(options.userTurn === "read" ||
     options.userTurn === "approval" ||
@@ -2957,7 +2987,7 @@ function wrapRunWithAudit(
             ...(!omitFromPersistedHistory ? { result } : {}),
           };
       if (ctx?.deferAudit) ctx.deferAudit(audit);
-      else await recordActionAudit(audit);
+      else await runOutsideActionInvocation(() => recordActionAudit(audit));
     } catch {
       // Recorder failed to load/run — never affect the action.
     }

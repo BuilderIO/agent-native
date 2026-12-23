@@ -671,6 +671,14 @@ export function runWithRequestContext<T>(
   });
 }
 
+export function runWithIsolatedRequestContext<T>(
+  ctx: RequestContext,
+  fn: () => T | Promise<T>,
+): T | Promise<T> {
+  assertRequestActionSurfaceIsolation();
+  return als.run({}, () => runWithRequestContext(ctx, fn));
+}
+
 export function getRequestContext(): RequestContext | undefined {
   const store = als.getStore();
   markAuthContextAccess(store);

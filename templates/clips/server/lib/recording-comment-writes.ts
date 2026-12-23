@@ -1,8 +1,11 @@
+import { isDeepStrictEqual } from "node:util";
+
 import { fail, type ActionRunContext } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import {
   extractReviewMentions,
   getReviewCommentById,
+  normalizeReviewImageAttachment,
   ReviewCommentSubmissionConflictError,
   reviewCommentIdForClientOperation,
   type ReviewComment,
@@ -20,6 +23,7 @@ import {
 } from "../../shared/content-clip-contract.js";
 import { assertCommentAccess } from "./comment-access.js";
 import { resolveCommentMentions } from "./comment-mentions.js";
+import type { commentAttachmentsSchema } from "./recording-comment-attachments.js";
 import {
   commentClientOperationId,
   commentVideoTimestampMs,
@@ -42,6 +46,7 @@ export const commentIdempotencyKeySchema = z
 export interface RecordingCommentInput {
   recordingId: string;
   content: string;
+  attachments?: z.infer<typeof commentAttachmentsSchema> | undefined;
   videoTimestampMs: number;
   /** With `parentId`, for a reply; both absent for a new thread. */
   threadId?: string | undefined;
@@ -71,6 +76,7 @@ interface KeyedComment {
   parentId: string | null;
   videoTimestampMs: number;
   content: string;
+  attachments: RecordingCommentInput["attachments"];
   mentions: readonly CommentMention[];
 }
 
@@ -103,6 +109,14 @@ function replayed(
         ...target.mentions,
         ...extractReviewMentions(target.content),
       ])
+  ) {
+    refuseKey(KEY_USED);
+  }
+  if (
+    !isDeepStrictEqual(
+      saved.metadata?.attachments ?? [],
+      (target.attachments ?? []).map(normalizeReviewImageAttachment),
+    )
   ) {
     refuseKey(KEY_USED);
   }
@@ -186,6 +200,7 @@ export async function saveRecordingComment(
       parentId,
       videoTimestampMs: args.videoTimestampMs,
       content: args.content,
+      attachments: args.attachments,
       mentions,
     };
     const saved = await savedWithKey(clientOperationId, target);
@@ -197,6 +212,9 @@ export async function saveRecordingComment(
     resourceType: RECORDING_REVIEW_RESOURCE,
     resourceId: args.recordingId,
     body: args.content,
+    ...(args.attachments?.length
+      ? { metadata: { attachments: args.attachments } }
+      : {}),
     authorName,
     mentions: kitMentions(mentions),
     ...(keyedComment
@@ -270,6 +288,7 @@ export async function saveRecordingReply(
   args: {
     commentId: string;
     content: string;
+    attachments?: RecordingCommentInput["attachments"];
     authorName?: string | undefined;
     mentions?: RecordingCommentInput["mentions"];
     idempotencyKey?: string | undefined;
@@ -288,6 +307,7 @@ export async function saveRecordingReply(
       parentId: parent.id,
       videoTimestampMs: commentVideoTimestampMs(parent.anchor),
       content: args.content,
+      attachments: args.attachments,
       authorName: args.authorName,
       mentions: args.mentions,
       idempotencyKey: args.idempotencyKey,

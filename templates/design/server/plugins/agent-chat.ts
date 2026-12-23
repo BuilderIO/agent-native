@@ -6,7 +6,13 @@ import {
 import { eq } from "drizzle-orm";
 
 import actionsRegistry from "../../.generated/actions-registry.js";
+import { VARIANT_PICK_RETRY } from "../../shared/mutation-turn.js";
 import { CHATGPT_DIRECTORY_PROFILE } from "../lib/chatgpt-directory-tools.js";
+import {
+  CONTAINER_TOOL_NAMES,
+  CONTAINER_TOOLS_INSTRUCTIONS,
+  isContainerToolsEnabled,
+} from "../lib/container-tools.js";
 import { designFinalResponseGuard } from "../lib/design-response-guard.js";
 import {
   applyDesignFirstPromptIntakePolicy,
@@ -148,6 +154,8 @@ const INITIAL_TOOL_NAMES = [
   "export-png",
   "navigate",
 ];
+
+const containerToolNames = new Set<string>(CONTAINER_TOOL_NAMES);
 
 const DESIGN_EDIT_TOOLS = new Set([
   "add-localhost-screens",
@@ -306,12 +314,28 @@ export default createAgentChatPlugin({
   appId: "design",
   onAgentTurnStart: autosaveDesignBeforeAgentTurn,
   onAgentTurnComplete: autosaveDesignAfterAgentTurn,
-  resolveActionSurface: resolveReviewAgentActionSurface,
+  resolveActionSurface: async (details) => {
+    const surface = await resolveReviewAgentActionSurface(details);
+    if ("allowedActionNames" in surface || (await isContainerToolsEnabled())) {
+      return surface;
+    }
+    return {
+      allowedActionNames: details.availableActionNames.filter(
+        (name) => !containerToolNames.has(name),
+      ),
+    };
+  },
   onAgentRunComplete: finalizeReviewAgentRun,
   prepareRequest: () => {
     applyDesignFirstPromptIntakePolicy();
   },
-  extraContext: () => designFirstPromptIntakeInstructions(),
+  extraContext: async () =>
+    [
+      designFirstPromptIntakeInstructions(),
+      (await isContainerToolsEnabled()) ? CONTAINER_TOOLS_INSTRUCTIONS : null,
+    ]
+      .filter(Boolean)
+      .join("\n\n") || null,
   actions: guardRepromptActionRegistry(
     guardDesignFirstPromptActions(
       loadActionsFromStaticRegistry(actionsRegistry),
@@ -372,7 +396,7 @@ When the message carries a selected element (a targetNodeId, targetSelector, and
 
 When the user says "this comment" or "this thread", they mean the open thread view-screen reports as design.review.openThread. If that is {threadId, unavailable: true}, say it could not be read rather than guessing. When open review feedback exists, call get-review-feedback and work one anchored thread at a time. Prefer the stable node anchor, verify each persisted edit before resolving its thread, pass resolutionNote with a one-line description of the persisted change, and call consume-review-feedback after applying agent-targeted feedback. If a reviewer selectively sends one thread to the agent, use that thread id as the scope and do not apply other open feedback. If a thread needs a human decision, reply with resolutionTarget "human" instead of resolving it; follow the design-review-feedback skill for the complete loop.
 
-When the user picks one direction from a set of presented variants, delete each unchosen variant screen at most once, then call get-design-snapshot exactly once for the kept screen's fileId and call edit-design on that same fileId. Use edit-design replace-file when expanding the placeholder into a complete but compact product UI in the chosen direction. Prioritize the primary workflow and render secondary details as visible controls, states, or affordances if the feature list is too large for one reliable edit. Do not call generate-design after a variant pick unless the user explicitly asks to create a separate new screen.
+When the user picks one direction from a set of presented variants, delete each unchosen variant screen at most once, then call get-design-snapshot exactly once for the kept screen's fileId and call edit-design on that same fileId. Use edit-design replace-file when expanding the placeholder into a complete but compact product UI in the chosen direction. Prioritize the primary workflow and render secondary details as visible controls, states, or affordances if the feature list is too large for one reliable edit. Do not call generate-design after a variant pick unless the user explicitly asks to create a separate new screen. ${VARIANT_PICK_RETRY}
 
 When the user asks to visually inspect or edit a running local app, use open-visual-edit. It registers the localhost bridge, creates or resumes the saved Design project for that connection, places URL-backed iframe screens, stores the active visual-edit context, and navigates to overview mode in one authenticated step. For follow-ups like adding a mobile viewport or another route state, reuse the current designId and connectionId when available and call open-visual-edit or add-localhost-screens with explicit routes/paths and viewport sizes. The action resumes the saved project for the same connection when designId is absent; set newDesign: true only when the user explicitly wants a separate project.
 
@@ -382,5 +406,7 @@ Design's GitHub provider API uses the saved GITHUB_TOKEN secret when present. Ne
 
 Design's Figma integration uses the saved, user-scoped FIGMA_ACCESS_TOKEN secret; never ask for the token in chat or pass it as an action argument. Use import-figma-frame for a frame/layer link and import-figma-clipboard for Figma Cmd+C metadata. A Figma design attached in the composer (a pasted frame or a .fig) arrives as reference context with each frame's decoded HTML; nothing is on the canvas. To make, recreate, or import it, call place-figma-frames with the attachment ref from that context; it saves the frames exactly. Never retype a frame's HTML, which truncates it. When building something new from it, copy its SVG markup for logos, icons, and vectors verbatim and never redraw a vector with CSS shapes or new paths. Copied frames and .fig files need no token; only links need the Figma connection. Current clipboard metadata includes exact selected node ids and supports multi-selection; if Figma changes that private field, fall back conservatively and recommend "Copy link to selection." Use provider-api-catalog/docs/request for open-ended reads of files, nodes, components, styles, images, comments, versions, and Enterprise variables. Figma REST cannot create arbitrary canvas frames/layers. For Design-to-Figma handoff use export-design-as-figma-svg / Copy as SVG, or Figma's official OAuth MCP write tools when they are actually connected. Never claim SVG preserves live text, auto-layout, components, variables, or prototype behavior; report the export/import conversion caveats.
 
-For raster image generation, use available first-party Assets MCP tools such as generate-asset instead of placeholders or generic stock-image descriptions. When the Assets picker returns selectedAsset/chooseAsset/chooseImage context while a design is open, call insert-asset with the chosen asset URL/id, then refine placement with normal Design edit tools if needed. Preserve Assets assetId, runId, and URLs verbatim. If no Assets MCP tool is in your tool list, Assets is not connected for this organization: say so (an org owner or admin can run connect-assets-mcp) and continue any non-image work. Design cannot call other apps' agents, so never try to delegate to another app.`,
+Imagery vs vector: when content represents something a real product would photograph or commission as raster art (hero, product, person, or editorial imagery), or the user asks for or clearly calls for imagery, use a generated image instead of an SVG, placeholder, or stock-image description. Keep icons, charts, interface chrome, logos, and simple vector illustrations as SVG/CSS. Never silently replace requested or clearly called-for imagery with SVGs. For raster imagery, select a Nano Banana or OpenAI Image raster model in Design's generate-image action. Arrow models return editable SVG and are for requests that explicitly call for editable vector art, not raster imagery. Do not force imagery onto every screen. If neither Design's generate-image action nor first-party Assets generate-asset is directly callable, discover one with tool-search, then place successful image results with insert-asset. Only say image generation is unavailable if neither can be discovered.
+
+For raster image generation, use either first-party Assets MCP generate-asset or Design's generate-image action instead of placeholders or generic stock-image descriptions. When the Assets picker returns selectedAsset/chooseAsset/chooseImage context while a design is open, call insert-asset with the chosen asset URL/id, then refine placement with normal Design edit tools if needed. Preserve Assets assetId, runId, and URLs verbatim. If no Assets MCP tool is available, use Design's generate-image if it is discoverable; only say image generation is unavailable if neither can be discovered (an org owner or admin can run connect-assets-mcp to connect Assets), and continue any non-image work. Design cannot call other apps' agents, so never try to delegate to another app.`,
 });

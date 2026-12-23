@@ -1,8 +1,9 @@
 import { markAgentChatHomeHandoff } from "@agent-native/core/client/agent-chat";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { AgentChatSurface } from "@agent-native/toolkit/app/chat";
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router";
+import { Navigate, useLocation, useNavigate, useParams } from "react-router";
 
 import { SlidesComposerContextProvider } from "@/components/editor/SlidesComposerContextProvider";
 import {
@@ -32,6 +33,21 @@ export function meta() {
 }
 
 export default function ChatRoute() {
+  const location = useLocation();
+  const desktopChat = useHostChat() === "desktop";
+  if (desktopChat) {
+    const deckId = new URLSearchParams(location.search).get("deckId");
+    return (
+      <Navigate
+        to={deckId ? `/deck/${encodeURIComponent(deckId)}` : "/"}
+        replace
+      />
+    );
+  }
+  return <SlidesChat />;
+}
+
+function SlidesChat() {
   const { threadId } = useParams();
   const location = useLocation();
   const navigate = useNavigate();

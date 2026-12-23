@@ -1359,6 +1359,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.sessionExpired":
     "Deine Sitzung ist abgelaufen. Melde dich erneut an und sende deine Nachricht dann noch einmal.",
   "composer.unsupportedFileType": "Dieser Dateityp wird nicht unterstützt.",
+  "composer.uploadBuilderReconnect":
+    "Deine Builder.io-Verbindung muss erneut hergestellt werden. Verbinde Builder in den Einstellungen erneut und versuche es dann noch einmal.",
   "composer.uploadUnavailable":
     "Datei-Uploads sind gerade nicht verfügbar. Versuche es gleich noch einmal.",
   "composer.uploadOffline":
@@ -1512,6 +1514,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Ich habe die Schreibaktion angehalten, weil ein früherer Versuch möglicherweise bereits Änderungen gespeichert hat und ich das Ergebnis nicht bestätigen konnte. Prüfe vor einem erneuten Versuch, was gespeichert wurde.",
   "errorMessages.runUnverified":
     "Dieser Chat hat den Agenten aus den Augen verloren; er läuft möglicherweise noch. Laden Sie neu, um den Fortschritt zu sehen.",
+  "errorMessages.credentialStoreLookupFailed":
+    "Gespeicherte Verbindungen konnten nicht gelesen werden. Stelle die Verbindung neu her, wenn das Problem weiterhin besteht.",
   "errorMessages.runSignedOut":
     "Sie sind abgemeldet, daher kann dieser Chat dem Agenten nicht folgen. Melden Sie sich erneut an und laden Sie dann neu.",
   "errorMessages.malformedRequestAttachment":
@@ -1537,6 +1541,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "Der KI-Anbieter hat diese Anfrage vorübergehend abgelehnt. Das behebt sich meist innerhalb einer Minute – versuche es erneut.",
   "errorMessages.startNewChat": "Neuen Chat starten",
+  "errorMessages.outOfCreditsUntil":
+    "Du hast bis {{time}} keine Credits mehr. Nachrichten an den Agenten brauchen Credits.",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "Dein Workspace hat bis {{time}} keine Credits mehr. Der Agent braucht Credits, um zu antworten.",
   "errorMessages.addCreditsInBuilder": "Credits bei Builder hinzufügen",
   "feedback.inaccurate": "Ungenau",
   "feedback.keyboardHint": "{{shortcut}} Enter zum Senden",

@@ -52,21 +52,28 @@ export const CustomGrid: StoryObj = {
       ];
     };
     const fieldWidth = (region.width - 24 - 12 - 40 - 2 * 16) / 2;
-    await expect(measurePart('.input:has(input[aria-label="X"])')).toEqual([
-      24,
-      fieldWidth,
-    ]);
-    const pairWidth = (region.width - 2 * 24 - 16) / 2;
-    for (const part of [
-      '.input:has(input[aria-label="Rotation"])',
-      '[aria-label="Horizontal alignment"]',
-    ]) {
-      await expect(measurePart(part)).toEqual([24, pairWidth]);
+    // oracle-change: Studio puts transforms and rotation in the third equal column.
+    const third = (region.width - 24 - 12 - 2 * 16) / 3;
+    for (const [index, selectors] of [
+      [
+        '.input:has(input[aria-label="X"])',
+        '[aria-label="Horizontal alignment"]',
+      ],
+      [
+        '.input:has(input[aria-label="Y"])',
+        '[aria-label="Vertical alignment"]',
+      ],
+      [
+        '.input:has(input[aria-label="Rotation"])',
+        ".design-property-inspector-transform",
+      ],
+    ].entries()) {
+      for (const selector of selectors) {
+        const [start, width] = measurePart(selector);
+        await expect(start).toBeCloseTo(24 + index * (third + 16), 1);
+        await expect(width).toBeCloseTo(third, 1);
+      }
     }
-    await expect(measurePart('[aria-label="Vertical alignment"]')).toEqual([
-      24 + pairWidth + 16,
-      pairWidth,
-    ]);
     await expect(
       measurePart(".design-property-inspector-instance .segmented-control"),
     ).toEqual([24, region.width - 48]);
@@ -78,6 +85,7 @@ export const CustomGrid: StoryObj = {
       region.width - 24 - 12 - 2 * 40 - 4 - 16,
     ]);
     const first = measurePart('.input:has(input[aria-label="Width"])');
+    await expect(first).toEqual([24, fieldWidth]);
     const second = measurePart('.input:has(input[aria-label="Height"])');
     const action = measurePart('[aria-label="Auto layout"]');
     await userEvent.click(canvas.getByRole("button", { name: "Auto layout" }));
@@ -201,7 +209,7 @@ export const EditNav: StoryObj = {
 export const Constraints: StoryObj = {
   decorators: [
     interactionHint(
-      "Open the pin control beside X and Y to set horizontal and vertical constraints.",
+      "Open the pin control in the Position heading to set horizontal and vertical constraints.",
     ),
   ],
   play: async ({ canvas, canvasElement, userEvent }) => {

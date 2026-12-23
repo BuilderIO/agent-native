@@ -1,0 +1,11 @@
+# Blink compare
+
+Flip between two shots at the exact same pan and zoom so small focus and exposure shifts stand out.
+
+- In Compare, choose **View > Before/After > Blink Compare**. The Select and the Candidate alternate in one pane about every half second with a small label naming the shot on screen.
+- Both shots share the same pan and zoom, so a zoomed 100% crop lines up exactly. Clicks are inert while it runs, so nothing is rated, flagged or edited by accident.
+- Press **Esc** to stop and restore the side-by-side Compare view.
+
+## Source and verification
+
+Apply `changes.patch` to the pinned LightCraft `v0.22.0` revision (`84fad67b66816941bd8b35adf86f60ec5155413c`). Build the web app with `cargo xtask web --dev`, open Compare with two photos, turn on **View > Before/After > Blink Compare**, confirm the two shots alternate at the same crop at 100% zoom, then press **Esc** and confirm the side-by-side view returns. The patch applies on its own and together with Focus peaking.

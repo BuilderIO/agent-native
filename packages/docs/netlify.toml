@@ -4,6 +4,24 @@ publish = "packages/docs/dist"
 edge_functions = "packages/docs/netlify/edge-functions"
 
 [[redirects]]
+from = "/apps/alternatives/report"
+to = "/oss-benchmarks/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/apps/alternatives/report/"
+to = "/oss-benchmarks/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/apps/alternatives/report.md"
+to = "/oss-benchmarks.md"
+status = 301
+force = true
+
+[[redirects]]
 from = "/examples/self-hosted-chat/Dockerfile"
 to = "/examples/self-hosted-chat/Dockerfile.txt"
 status = 200
@@ -104,18 +122,6 @@ force = true
 [[redirects]]
 from = "/:locale/templates/*"
 to = "/:locale/apps/:splat"
-status = 301
-force = true
-
-[[redirects]]
-from = "/docs/getting-started"
-to = "/docs/"
-status = 301
-force = true
-
-[[redirects]]
-from = "/:locale/docs/getting-started"
-to = "/:locale/docs/"
 status = 301
 force = true
 

@@ -18,6 +18,7 @@ import {
   hasBurnedRedactions,
   isHeldForRedaction,
 } from "./pending-redactions.js";
+import { viewerCuts } from "./viewer-cuts.js";
 
 export const RECORDING_DOWNLOAD_ACCESS_PARAM = "download_access";
 export const RECORDING_DOWNLOAD_DEFAULT_TTL_SECONDS = 10 * 60;
@@ -265,6 +266,13 @@ export function recordingTracksRefusal(recording: {
       statusCode: 409,
       message:
         "This recording has redactions that aren't burned in yet. Apply or clear them first.",
+    };
+  }
+  if (viewerCuts(recording.editsJson) !== "original") {
+    return {
+      errorCode: "not_ready",
+      statusCode: 409,
+      message: "This file is unavailable for a trimmed recording.",
     };
   }
   return null;

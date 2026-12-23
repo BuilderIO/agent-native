@@ -78,7 +78,7 @@ jobs:
       core_mutation: ${{ steps.scope.outputs.core_mutation }}
       script_tests: ${{ steps.scope.outputs.script_tests }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 1
@@ -103,14 +103,23 @@ jobs:
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/feedback-proof-gate"
-          if git cat-file -e "$BASE_SHA:scripts/feedback-fix-proof.ts" 2>/dev/null; then
-            git show "$BASE_SHA:scripts/feedback-fix-proof.ts" > "$RUNNER_TEMP/feedback-proof-gate/feedback-fix-proof.ts"
-          else
-            cp scripts/feedback-fix-proof.ts "$RUNNER_TEMP/feedback-proof-gate/feedback-fix-proof.ts"
+          # Gate code comes from the base branch tip the merge commit was built
+          # on (its first parent), never from the PR head. The event's base sha
+          # can be older than that when a PR was opened before main moved.
+          TRUSTED_BASE="$BASE_SHA"
+          if [ "$(git rev-parse HEAD)" != "$PR_HEAD_SHA" ]; then
+            if [ "$(git rev-parse HEAD^2 2>/dev/null)" != "$PR_HEAD_SHA" ]; then
+              echo "::error::HEAD is neither the PR head nor a merge of it; cannot choose trusted gate scripts"
+              exit 1
+            fi
+            TRUSTED_BASE="$(git rev-parse HEAD^1)"
           fi
+          export BASE_SHA="$TRUSTED_BASE"
+          mkdir -p "$RUNNER_TEMP/feedback-proof-gate"
+          git show "$TRUSTED_BASE:scripts/feedback-fix-proof.ts" > "$RUNNER_TEMP/feedback-proof-gate/feedback-fix-proof.ts"
           node --experimental-strip-types --no-warnings "$RUNNER_TEMP/feedback-proof-gate/feedback-fix-proof.ts" --has-reports >> "$GITHUB_OUTPUT"
 
   change-scope-tests:
@@ -118,7 +127,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 1
@@ -149,7 +158,7 @@ jobs:
       has_tests: ${{ steps.lanes.outputs.has_tests }}
       catalog_contract_apps: ${{ steps.lanes.outputs.catalog_contract_apps }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 1
@@ -224,7 +233,7 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 1
@@ -316,20 +325,52 @@ jobs:
           docker logs feedback-proof-postgres
           exit 1
 
+      - name: Restore Playwright browser cache for feedback proofs
+        if: needs.change-scope.outputs.has_reports == 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-unit-v3-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: playwright-unit-v3-${{ runner.os }}-
+
+      - name: Install Playwright Chromium for feedback proofs
+        # A filtered lane can populate the shared cache with only one browser revision.
+        if: needs.change-scope.outputs.has_reports == 'true'
+        run: pnpm exec playwright install --only-shell chromium
+
+      - name: Allow the downloaded Chromium sandbox for feedback proofs
+        if: needs.change-scope.outputs.has_reports == 'true'
+        uses: ./.github/actions/allow-playwright-sandbox
+
+      - name: Set up Clips desktop proof dependencies
+        if: >-
+          needs.change-scope.outputs.has_reports == 'true' &&
+          contains(github.event.pull_request.body, 'native-screen-camera-alignment.test.ts')
+        uses: ./.github/actions/setup-clips-desktop
+
       - name: Re-run feedback fix proofs
         if: needs.change-scope.outputs.has_reports == 'true'
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
+          # Gate code comes from the base branch tip the merge commit was built
+          # on (its first parent), never from the PR head. The event's base sha
+          # can be older than that when a PR was opened before main moved.
+          TRUSTED_BASE="$BASE_SHA"
+          if [ "$(git rev-parse HEAD)" != "$PR_HEAD_SHA" ]; then
+            if [ "$(git rev-parse HEAD^2 2>/dev/null)" != "$PR_HEAD_SHA" ]; then
+              echo "::error::HEAD is neither the PR head nor a merge of it; cannot choose trusted gate scripts"
+              exit 1
+            fi
+            TRUSTED_BASE="$(git rev-parse HEAD^1)"
+          fi
+          export BASE_SHA="$TRUSTED_BASE"
           mkdir -p "$RUNNER_TEMP/feedback-proof-gate"
           for f in feedback-fix-proof.ts fix-proof.ts; do
-            if git cat-file -e "$BASE_SHA:scripts/$f" 2>/dev/null; then
-              git show "$BASE_SHA:scripts/$f" > "$RUNNER_TEMP/feedback-proof-gate/$f"
-            else
-              cp "scripts/$f" "$RUNNER_TEMP/feedback-proof-gate/$f"
-            fi
+            git show "$TRUSTED_BASE:scripts/$f" > "$RUNNER_TEMP/feedback-proof-gate/$f"
           done
           node --experimental-strip-types --no-warnings "$RUNNER_TEMP/feedback-proof-gate/feedback-fix-proof.ts"
 
@@ -345,7 +386,7 @@ jobs:
       - name: Verify Typecheck is outside the changelog-only scope
         if: needs.change-scope.outputs.typecheck == 'false' && needs.change-scope.outputs.changelog_only == 'true'
         run: echo 'Complete Git diff contains only changelog Markdown entries.' >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: needs.change-scope.outputs.typecheck == 'true'
         with:
           persist-credentials: false
@@ -395,7 +436,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.test-plan.outputs.lanes_matrix) }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -405,15 +446,15 @@ jobs:
 
       - name: Restore Playwright browser cache
         if: matrix.browser
-        id: pw_cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-unit-v2-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: playwright-unit-v2-${{ runner.os }}-
+          key: playwright-unit-v3-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: playwright-unit-v3-${{ runner.os }}-
 
       - name: Install Playwright Chromium for browser-backed unit tests
-        if: matrix.browser && steps.pw_cache.outputs.cache-hit != 'true'
+        # A filtered lane can populate the shared cache with only one browser revision.
+        if: matrix.browser
         run: |
           pnpm exec playwright install --only-shell chromium
           pnpm --filter @agent-native/creative-context exec playwright install --only-shell chromium
@@ -533,26 +574,25 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.test-plan.outputs.lanes_matrix) }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - uses: ./.github/actions/setup-pnpm
         with:
           restore-dist-cache: "true"
-          filter: ${{ matrix.installFilter }}
 
       - name: Restore Playwright browser cache
         if: matrix.browser
-        id: pw_cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-unit-v2-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: playwright-unit-v2-${{ runner.os }}-
+          key: playwright-unit-v3-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: playwright-unit-v3-${{ runner.os }}-
 
       - name: Install Playwright Chromium for browser-backed unit tests
-        if: matrix.browser && steps.pw_cache.outputs.cache-hit != 'true'
+        # A filtered lane can populate the shared cache with only one browser revision.
+        if: matrix.browser
         run: |
           pnpm exec playwright install --only-shell chromium
           pnpm --filter @agent-native/creative-context exec playwright install --only-shell chromium
@@ -708,7 +748,7 @@ jobs:
             screen-history-3,
           ]
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -828,7 +868,7 @@ jobs:
       matrix:
         shard: ${{ fromJSON(needs.change-scope.outputs.design_canvas_broad_workflow_shards) }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -1012,7 +1052,7 @@ jobs:
       matrix:
         shard: ${{ fromJSON(needs.change-scope.outputs.design_canvas_e2e_diagnostic_shards) }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -1103,7 +1143,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -1311,7 +1351,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -1332,7 +1372,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -1395,7 +1435,7 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -1621,7 +1661,7 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -1710,7 +1750,7 @@ jobs:
       contents: read
       actions: read
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           sparse-checkout: templates/content/e2e
@@ -1906,7 +1946,7 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -1936,7 +1976,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -1954,7 +1994,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -1984,7 +2024,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -2014,7 +2054,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -2048,7 +2088,7 @@ jobs:
       matrix:
         browser: [chromium, webkit]
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -2122,7 +2162,7 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -2158,6 +2198,7 @@ jobs:
       contents: read
       packages: read
     env:
+      AGENT_NATIVE_DOCS_PRERENDER_DEFAULT_LOCALE_ONLY: ${{ github.event_name == 'pull_request' }}
       DATABASE_URL: postgresql://postgres@127.0.0.1:5432/agent_native_build
     services:
       postgres:
@@ -2176,7 +2217,7 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -2204,8 +2245,10 @@ jobs:
     if: needs.change-scope.result == 'success' && needs.change-scope.outputs.docs_only == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      AGENT_NATIVE_DOCS_PRERENDER_DEFAULT_LOCALE_ONLY: ${{ github.event_name == 'pull_request' }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -2331,7 +2374,7 @@ jobs:
       NODE_ENV: production
       RUN_BACKGROUND_JOBS: "0"
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -2402,7 +2445,7 @@ jobs:
       NETLIFY_FUNCTION_NAME: neon-query-budget
       NODE_ENV: production
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -2420,7 +2463,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -2455,7 +2498,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -2574,7 +2617,7 @@ jobs:
     env:
       SSR_BOOT_APPS: ${{ needs.change-scope.outputs.ssr_boot_apps }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -2637,7 +2680,7 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -2675,7 +2718,7 @@ jobs:
       matrix: ${{ steps.plan.outputs.matrix }}
       has_ranges: ${{ steps.plan.outputs.has_ranges }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 1
@@ -2703,7 +2746,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.mutation-plan.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 1
@@ -2750,7 +2793,7 @@ jobs:
             true:success|false:skipped) ;;
             *) echo "::error::Mutation workers were incomplete ($HAS_RANGES:$SHARD_RESULT)"; exit 1 ;;
           esac
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 1
@@ -2796,7 +2839,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 1
@@ -2823,7 +2866,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 1
@@ -2933,7 +2976,7 @@ jobs:
 
       - name: Restore fast-guards Rust binary cache
         id: fast-guards-cache
-        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: tools/fast-guards/target/release/fast-guards
           key: fast-guards-${{ runner.os }}-${{ hashFiles('tools/fast-guards/Cargo.toml', 'tools/fast-guards/Cargo.lock', 'tools/fast-guards/src/**') }}
@@ -2995,7 +3038,7 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 

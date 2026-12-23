@@ -24,6 +24,7 @@ import {
 const DESIGN_MUTATION_ACTIONS = new Set([
   // Full-app designs: the change lands in the Builder branch's code.
   "send-builder-message",
+  "container-commit",
   "apply-builder-edits",
   "apply-component-prop-edit",
   "apply-source-edit",
@@ -279,6 +280,7 @@ function hasSuccessfulMutation(
     if (name === "send-builder-message") {
       return parsed.completed === true && !parsed.error;
     }
+    if (name === "container-commit") return parsed.status === "committed";
     if (name === "apply-builder-edits") {
       return typeof parsed.sentCount === "number" && parsed.sentCount > 0;
     }

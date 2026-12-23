@@ -1,8 +1,10 @@
 import {
+  isAgentChatAiSetupRequiredError,
   requireAgentEngineConfiguredForDispatch,
   useAgentEngineConfigured,
 } from "@agent-native/core/client/agent-chat";
 import {
+  callAction,
   useActionQuery,
   useActionMutation,
   useSession,
@@ -92,10 +94,9 @@ import { useDetectedFigmaComposerLink } from "@/components/editor/FigmaLinkCompo
 import { HomeFigmaLinkBubble } from "@/components/editor/HomeFigmaLinkBubble";
 import { useHomeImport } from "@/components/editor/HomeImportButton";
 import { useHomePromptContext } from "@/components/editor/HomePromptContext";
-import PromptPopover from "@/components/editor/PromptDialog";
-import type {
-  PromptTemplateOption,
-  UploadedFile,
+import PromptPopover, {
+  type PromptTemplateOption,
+  type UploadedFile,
 } from "@/components/editor/PromptDialog";
 import {
   DesignHomeLibrary,
@@ -109,6 +110,7 @@ import {
 import { type DesignActivePerson } from "@/components/home/DesignPresenceAvatars";
 import { homeGreetingName } from "@/components/home/home-greeting";
 import { HomeHero } from "@/components/home/HomeHero";
+import { LimitDialog, type AppStartLimit } from "@/components/home/LimitDialog";
 import { QueryErrorState } from "@/components/QueryErrorState";
 import { DesignTemplateLibrary } from "@/components/templates/DesignTemplateLibrary";
 import { useDesignArchive } from "@/hooks/use-design-archive";
@@ -195,13 +197,28 @@ function designMutationId(variables: unknown) {
 
 function readDesignSearchFilter(search: string, urlFilter?: DesignFilter) {
   if (urlFilter) return urlFilter;
-  const stored = readStoredDesignFilter() ?? "mine";
+  const stored = readStoredDesignFilter() ?? "all";
   return search.trim() && stored === "mine" ? "all" : stored;
+}
+
+async function readAppStartLimit(): Promise<AppStartLimit | null> {
+  try {
+    const { limit, onWaitlist } = await callAction(
+      "check-app-limits",
+      {},
+      { method: "GET", timeoutMs: 5_000 },
+    );
+    return limit ? { ...limit, onWaitlist } : null;
+  } catch {
+    // coercion-ok: this check only spares an empty design; starting the app still enforces every limit.
+    return null;
+  }
 }
 
 export default function Index() {
   const t = useT();
-  const { formatDate: formatLocaleDate } = useFormatters();
+  const { formatResetTime } = useFormatters();
+  const [startLimit, setStartLimit] = useState<AppStartLimit | null>(null);
   const location = useLocation();
   const navigationType = useNavigationType();
   const navigate = useNavigate();
@@ -464,13 +481,13 @@ export default function Index() {
   const userRenamedDesignIdsRef = useRef<Set<string>>(new Set());
   const agentEngine = useAgentEngineConfigured();
   const agentEngineConfigured = agentEngine.canChat;
-  const agentEngineMissing = agentEngine.missing;
+  const agentEngineSetupHint = agentEngine.setupHint;
   const [setupCardBouncePulse, setSetupCardBouncePulse] = useState(0);
   // Portaled menus (the model picker) bubble their events through React to
   // this wrapper; only a click or focus inside its own DOM should bounce.
   const bounceSetupCard = (event: React.SyntheticEvent) => {
     if (!event.currentTarget.contains(event.target as Node)) return;
-    if (agentEngineMissing) setSetupCardBouncePulse((pulse) => pulse + 1);
+    if (agentEngineSetupHint) setSetupCardBouncePulse((pulse) => pulse + 1);
   };
   const retryAgentEngineStatus = useCallback(() => {
     window.dispatchEvent(new Event("agent-engine:configured-changed"));
@@ -1130,7 +1147,7 @@ export default function Index() {
               error instanceof Error && error.message
                 ? error.message
                 : String(error);
-            const limitNotice = anStudioLimitNotice(error, t, formatLocaleDate);
+            const limitNotice = anStudioLimitNotice(error, t, formatResetTime);
             if (limitNotice) {
               sendToDesignAgentChat({
                 message: prompt,
@@ -1208,6 +1225,7 @@ export default function Index() {
       createFromTemplateMutation,
       anStudioFlag.status,
       createFusionAppMutation,
+      formatResetTime,
       fullAppBuildingEnabled,
       handleGenerateDesignTitle,
       homeBriefsFor,
@@ -1236,6 +1254,13 @@ export default function Index() {
     }
   }, [createDesign, navigate, t]);
 
+  const checkAppStartLimit = useCallback(async () => {
+    if (!fullAppBuildingEnabled || newDesignMode !== "app") return true;
+    const limit = await readAppStartLimit();
+    if (limit) setStartLimit(limit);
+    return !limit;
+  }, [fullAppBuildingEnabled, newDesignMode]);
+
   const handleSkipToEditor = useCallback(async () => {
     if (selectedTemplate && newDesignMode === "design") {
       if (anStudioFlag.status !== "ready") {
@@ -1251,8 +1276,12 @@ export default function Index() {
       }
       try {
         await requireAgentEngineConfiguredForDispatch();
-      } catch {
-        if (agentEngine.missing) {
+      } catch (error) {
+        if (!isAgentChatAiSetupRequiredError(error)) {
+          reportWriteFailure(error, { label: t("home.failedToCreateDesign") });
+          return false;
+        }
+        if (error.state === "missing" || agentEngine.setupHint) {
           setSetupCardBouncePulse((pulse) => pulse + 1);
         }
         return false;
@@ -1274,7 +1303,7 @@ export default function Index() {
   }, [
     handleSubmitPrompt,
     anStudioFlag,
-    agentEngine.missing,
+    agentEngine.setupHint,
     homeContext.contextItems,
     newDesignMode,
     selectedTemplate,
@@ -1372,13 +1401,19 @@ export default function Index() {
           focusComposer={focusComposer}
           connectionAttached={agentEngine.state !== "configured"}
           connection={
-            agentEngineConfigured ? null : agentEngineMissing ? (
+            agentEngineConfigured ? null : agentEngineSetupHint ? (
               <BuilderSetupCard
                 attached
                 fullWidth
                 layout="sidebar"
                 bouncePulse={setupCardBouncePulse}
                 onConnected={retryAgentEngineStatus}
+                statusUnavailable={agentEngine.state === "unavailable"}
+                onRetry={
+                  agentEngine.state === "unavailable"
+                    ? retryAgentEngineStatus
+                    : undefined
+                }
               />
             ) : null
           }
@@ -1387,7 +1422,7 @@ export default function Index() {
               id="design-home-composer"
               data-design-home-composer
               className={
-                agentEngineMissing
+                agentEngineSetupHint
                   ? "agent-composer-area--attached-above"
                   : undefined
               }
@@ -1410,6 +1445,9 @@ export default function Index() {
                   modelStatusChecksEnabled
                   requireAgentEngine
                   showMissingApiKeySetup={false}
+                  hideProviderStatusNotice={
+                    agentEngine.state === "unavailable" && agentEngine.setupHint
+                  }
                   title={t("home.newDesignLower")}
                   draftScope={`design:new:0:${homeSuggestionDraftScope}`}
                   initialText={homePromptInitialText}
@@ -1438,6 +1476,7 @@ export default function Index() {
                       : t("promptDialog.goToCanvas")
                   }
                   submissionDisabled={anStudioFlag.status === "loading"}
+                  onBeforeSubmit={checkAppStartLimit}
                   onSubmit={handleSubmitPrompt}
                   onSubmitError={() => {
                     submissionErrorRef.current = true;
@@ -1698,6 +1737,8 @@ export default function Index() {
           </ClientOnly>
         </PromptHome>
       </HomeHero>
+
+      <LimitDialog limit={startLimit} onClose={() => setStartLimit(null)} />
 
       <AlertDialog
         open={!!deleteId || bulkDeleteOpen}

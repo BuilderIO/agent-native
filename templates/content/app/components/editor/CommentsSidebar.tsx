@@ -5794,6 +5794,7 @@ function ThreadView({
 }) {
   const replyInputRef = useRef<TiptapComposerHandle>(null);
   const cardRef = useRef<HTMLDivElement>(null);
+  const rangeAtPointerDown = useRef<Range | null>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const replyBoxRef = useRef<HTMLDivElement>(null);
   const leftAlone = useLeftAloneCountdown({
@@ -6038,11 +6039,29 @@ function ThreadView({
             : "hover:-translate-x-2 hover:shadow-comment-emphasis focus-within:-translate-x-2 focus-within:shadow-comment-emphasis"),
       )}
       style={{ marginTop }}
+      onPointerDown={() => {
+        const selection = globalThis.getSelection();
+        rangeAtPointerDown.current =
+          selection?.rangeCount && !selection.isCollapsed
+            ? selection.getRangeAt(0)
+            : null;
+      }}
       onClick={(event) => {
+        const previousRange = rangeAtPointerDown.current;
+        rangeAtPointerDown.current = null;
         if (
           (event.target as HTMLElement).closest(
             "button, input, textarea, a, [contenteditable=true]",
           )
+        )
+          return;
+        const card = event.currentTarget;
+        const selection = globalThis.getSelection();
+        if (
+          selection?.toString() &&
+          selection.getRangeAt(0) !== previousRange &&
+          (card.contains(selection.anchorNode) ||
+            card.contains(selection.focusNode))
         )
           return;
         if (!isSubmitting && canExpand) {

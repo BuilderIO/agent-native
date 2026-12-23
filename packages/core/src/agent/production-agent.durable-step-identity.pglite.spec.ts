@@ -435,6 +435,57 @@ async function stepRows(threadId: string) {
 }
 
 describe("durable execution step identity", () => {
+  it("distinguishes tool results combined with continuation instructions", async () => {
+    const makeMessages = (result: string): EngineMessage[] => [
+      structuredClone(request),
+      {
+        role: "assistant",
+        content: [
+          { type: "tool-call", id: "read-1", name: "read-data", input: {} },
+        ],
+      },
+      {
+        role: "user",
+        content: [
+          {
+            type: "tool-result",
+            toolCallId: "read-1",
+            toolName: "read-data",
+            toolInput: "{}",
+            content: result,
+          },
+          ...structuredClone(continuePrompt.content),
+        ],
+      },
+    ];
+    const run = vi.fn(async () => "saved");
+    const a = await runCreateDecks({
+      threadId: "hash-a",
+      turnId: "turn-a",
+      runId: "run-hash-a",
+      titles: ["Deck"],
+      messages: makeMessages("result A"),
+      internalContinuation: true,
+      run,
+    });
+    const b = await runCreateDecks({
+      threadId: "hash-b",
+      turnId: "turn-b",
+      runId: "run-hash-b",
+      titles: ["Deck"],
+      messages: makeMessages("result B"),
+      internalContinuation: true,
+      run,
+    });
+    const ids = [a, b].map((events) =>
+      events.find(
+        (event) => event.type === "tool_start" && event.tool === "create-deck",
+      ),
+    );
+    expect(ids[0]).toMatchObject({ executionStepId: expect.any(String) });
+    expect(ids[1]).toMatchObject({ executionStepId: expect.any(String) });
+    expect(ids[0]?.executionStepId).not.toBe(ids[1]?.executionStepId);
+  });
   it("runs a different call when a continuation resumes from the same checkpoint", async () => {
     const threadId = "thread-resume-different-call";
     const turnId = "turn-resume-different-call";
@@ -474,39 +525,70 @@ describe("durable execution step identity", () => {
     expect(rows.every((row) => row.status === "completed")).toBe(true);
   });
 
-  it("replays the same call when a continuation resumes from the same checkpoint", async () => {
-    const threadId = "thread-resume-same-call";
-    const turnId = "turn-resume-same-call";
-    const run = vi.fn(async ({ title }: { title: string }) => `Saved ${title}`);
+  it.each([false, true])(
+    "replays the same call when a continuation resumes from the same checkpoint (trim prior turn: %s)",
+    async (trim) => {
+      const threadId = "thread-resume-same-call-" + trim;
+      const turnId = "turn-resume-same-call-" + trim;
+      const run = vi.fn(
+        async ({ title }: { title: string }) => `Saved ${title}`,
+      );
 
-    await runCreateDecks({
-      threadId,
-      turnId,
-      runId: "run-before-replay",
-      titles: ["Q3 plan"],
-      messages: [request],
-      run,
-    });
-    const events = await runCreateDecks({
-      threadId,
-      turnId,
-      runId: "run-after-replay",
-      titles: ["Q3 plan"],
-      messages: [request, continuePrompt],
-      internalContinuation: true,
-      run,
-    });
+      const previous: EngineMessage[] = trim
+        ? [
+            {
+              role: "user",
+              content: [{ type: "text", text: "Earlier question" }],
+            },
+            {
+              role: "assistant",
+              content: [{ type: "text", text: "Earlier answer" }],
+            },
+          ]
+        : [];
+      const original = await runCreateDecks({
+        threadId,
+        turnId,
+        runId: "run-before-replay-" + trim,
+        titles: ["Q3 plan"],
+        messages: [...previous, request],
+        run,
+      });
+      const events = await runCreateDecks({
+        threadId,
+        turnId,
+        runId: "run-after-replay-" + trim,
+        titles: ["Q3 plan"],
+        messages: [request, continuePrompt],
+        internalContinuation: true,
+        run,
+      });
 
-    expect(run).toHaveBeenCalledTimes(1);
-    expect(events).toContainEqual(
-      expect.objectContaining({
-        type: "tool_done",
-        id: "run-after-replay-call-0",
-        result: expect.stringContaining("Saved Q3 plan"),
-      }),
-    );
-    expect(await stepRows(threadId)).toHaveLength(1);
-  });
+      const originalStep = original.find(
+        (e) => e.type === "tool_start" && e.tool === "create-deck",
+      )?.executionStepId;
+      expect(originalStep).toEqual(expect.any(String));
+      expect(
+        events
+          .filter((e) => e.type === "tool_start" && e.tool === "create-deck")
+          .map((e) => e.executionStepId),
+      ).toEqual([originalStep]);
+      expect(
+        events.filter(
+          (e) => e.type === "tool_done" && e.tool === "create-deck",
+        ),
+      ).toHaveLength(1);
+      expect(run).toHaveBeenCalledTimes(1);
+      expect(events).toContainEqual(
+        expect.objectContaining({
+          type: "tool_done",
+          id: "run-after-replay-" + trim + "-call-0",
+          result: expect.stringContaining("Saved Q3 plan"),
+        }),
+      );
+      expect(await stepRows(threadId)).toHaveLength(1);
+    },
+  );
 
   it("replays the same call when a continuation moves it to another slot", async () => {
     const threadId = "thread-resume-moved-call";

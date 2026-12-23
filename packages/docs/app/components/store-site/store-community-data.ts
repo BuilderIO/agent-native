@@ -1,0 +1,362 @@
+import counts from "../../../scripts/store-evidence/community/december/counts.json";
+import recounts from "../../../scripts/store-evidence/community/december/feedback-counts.json";
+import type { Feedback, Fieldwork } from "./store-fieldwork";
+import { display, letterGrade } from "./store-grade";
+import { evidenceUrl } from "./store-photo-report-data";
+import { notGraded } from "./store-scoring";
+
+type Id = keyof typeof counts;
+export const pilotIds: Partial<Record<string, Id>> = {
+  FigCraft: "figcraft",
+  Figma: "figma",
+  OpenPencil: "openpencil",
+  PhotoCraft: "photocraft",
+  Photoshop: "photoshop",
+  Compositor: "compositor",
+  Miro: "miro",
+  Excalidraw: "excalidraw",
+  "Mermaid Live Editor": "mermaid",
+  "VS Code": "vscode",
+  "VS Code (OSS)": "code-server",
+  Lapce: "lapce",
+  CodeEdit: "codeedit",
+  Zed: "zed",
+};
+
+const apps: Record<Id, [string, string, string, string]> = {
+  compositor: [
+    "Compositor",
+    "icons/compositor.svg",
+    "",
+    "Users missed **precise text selection**. Resizing a few letters could change the whole layer. Some shortcuts failed on non-English keyboards.",
+  ],
+  openpencil: [
+    "OpenPencil",
+    "icons/openpencil.svg",
+    "One person found it **a good fit for everyday Figma work**.",
+    "Another noticed **lag while sketching**.",
+  ],
+  photocraft: [
+    "PhotoCraft",
+    "icons/photocraft.png",
+    "Photoshop users felt at home with **layers and masks**. Several praised its speed.",
+    "Artists wanted **smoother brush strokes**. They reported lag and jagged edges. Others struggled to get a clean cutout with Select Subject.",
+  ],
+  photoshop: [
+    "Photoshop",
+    "brands/photoshop.png",
+    "People valued **precise brushes and selections** for retouching fine details.",
+    "Some longtime users missed **buying Photoshop outright**. Subscription costs and cancellation fees were recurring complaints.",
+  ],
+  figcraft: [
+    "FigCraft",
+    "icons/figcraft.png",
+    "Designers used **AI to build reusable layouts** from brand guidelines.",
+    "Two people hit errors **sharing work online**.",
+  ],
+  figma: [
+    "Figma",
+    "brands/figma.png",
+    "Teams liked **editing together** and refining designs on one canvas.",
+    "Designers struggled with branching and prototyping. Others complained about **billing and support**.",
+  ],
+  miro: [
+    "Miro",
+    "brands/miro.png",
+    "**Live collaboration** helped more people join workshops.",
+    "Some described **getting lost on large boards**.",
+  ],
+  mermaid: [
+    "Mermaid",
+    "icons/mermaid.svg",
+    "**Diagrams in Markdown** were easy to keep with the code.",
+    "People struggled to **position and style** complex diagrams.",
+  ],
+  excalidraw: [
+    "Excalidraw",
+    "icons/excalidraw.svg",
+    "People liked **sketching quickly** and the hand-drawn look.",
+    "**Organizing many drawings** got awkward as projects grew.",
+  ],
+  vscode: [
+    "VS Code",
+    "brands/vs-code.png",
+    "**Extensions and remote work** were reasons to stay.",
+    "Some reported **slowdowns with AI features**.",
+  ],
+  "code-server": [
+    "code-server (browser editor)",
+    "icons/code-server.svg",
+    "People valued **using one server** from different devices.",
+    "Some ran into **extension issues** in the browser.",
+  ],
+  lapce: [
+    "Lapce",
+    "icons/lapce.svg",
+    "Some users liked its **quick startup** and Rust workflow.",
+    "Earlier releases drew reports of **crashes and missing language tools**.",
+  ],
+  codeedit: ["CodeEdit", "icons/codeedit.svg", "", ""],
+  zed: [
+    "Zed",
+    "icons/zed.png",
+    "Users praised **responsiveness** and working alongside coding agents.",
+    "Some missed **VS Code extensions** they relied on.",
+  ],
+};
+export const directory = evidenceUrl.replace(
+  "/README.md",
+  "/community/december/",
+);
+
+const sourceNames: Record<string, string> = {
+  hn: "Hacker News",
+  reddit: "Reddit",
+  youtube: "YouTube",
+  bluesky: "Bluesky",
+  github: "GitHub",
+  trustpilot: "Trustpilot",
+  osd: "Open Source Design",
+};
+
+export function productIcon(id: Id) {
+  return apps[id][1];
+}
+
+type Source = Feedback["sources"][number] & { href?: string };
+export type Reports = Omit<Feedback, "period" | "sources" | "href"> & {
+  sources: Source[];
+  href?: string | undefined;
+};
+
+function isRecounted(name: string): name is keyof typeof recounts {
+  return name in recounts;
+}
+const isTriple = (counts: number[]): counts is [number, number, number] =>
+  counts.length === 3;
+function triple(counts: number[], name: string) {
+  if (!isTriple(counts))
+    throw new Error("Incomplete community counts for " + name);
+  return counts;
+}
+
+const lettersAwaitingLabelCheck = new Set<string>(["Todoist"]);
+
+export const feedbackMeaning =
+  "This shows how positive people’s posts about the app are. People post more often when something annoys them, so scores tend to run low.";
+
+// Tables shorten "Brave Browser" to "Brave". The counts keep the full name.
+const countedName = (name: string) =>
+  isRecounted(name + " Browser") ? name + " Browser" : name;
+
+export function currentReports<T extends Reports>(
+  item: T,
+  name = countedName(item.name),
+) {
+  if (isRecounted(name)) {
+    const { sources, ...rest } = recounts[name];
+    return {
+      ...item,
+      ...rest,
+      sources: sources.map(
+        (source): Source => ({
+          ...source,
+          counts: triple(source.counts, name),
+          ...(lettersAwaitingLabelCheck.has(name) && {
+            graded: false as const,
+          }),
+          ...("rechecked" in rest && { rechecked: true }),
+        }),
+      ),
+      href: undefined,
+    };
+  }
+  const bugReports: Record<string, number> = { ...item.bugReports };
+  for (const { label, counts } of item.sources)
+    if (isSupportSource(label))
+      bugReports[label] =
+        (bugReports[label] ?? 0) + counts.reduce((a, b) => a + b, 0);
+  return {
+    ...item,
+    bugReports,
+    sources: item.sources.filter(({ label }) => !isSupportSource(label)),
+  };
+}
+
+export function communitySample(id: Id) {
+  const href = directory + id + ".md";
+  const sources = Object.entries(counts[id]).map(([key, values]): Source => {
+    const label = sourceNames[key] ?? key;
+    return {
+      label,
+      counts: triple(values, id),
+      href: href + "#" + label.toLowerCase().replaceAll(" ", "-"),
+    };
+  });
+  const [name, icon, love, miss] = apps[id];
+  const product = Object.keys(pilotIds).find((key) => pilotIds[key] === id);
+  return {
+    icon,
+    ...currentReports<Reports>({ name, love, miss, sources, href }, product),
+  };
+}
+
+const enoughReports = 20;
+export function feedbackSummary({ sources, bugReports }: Reports) {
+  const counts = [0, 1, 2].map((i) =>
+    sources.reduce((sum, source) => sum + (source.counts[i] ?? 0), 0),
+  );
+  const total = counts.reduce((a, b) => a + b, 0);
+  const mobile = sources
+    .find(({ label }) => label === "Apple App Store (iPhone and iPad)")
+    ?.counts.reduce((sum, n) => sum + n, 0);
+  const phoneNote =
+    mobile && mobile * 5 >= total
+      ? `${mobile} of these ${total} reports are about its iPhone and iPad app.`
+      : undefined;
+  const left = Object.entries(bugReports ?? {})
+    .filter(([, n]) => n > 0)
+    .map(([label, n]) => {
+      const s = n === 1 ? "" : "s";
+      if (label === "Reddit")
+        return `${n} report${s} from app makers’ own communities on Reddit`;
+      if (label.startsWith("Apple App Store"))
+        return `${n} App Store review${s} of the iPhone and iPad app`;
+      return label.startsWith("GitHub")
+        ? `${n} bug report${s} on GitHub`
+        : `${n} support post${s} on ${label}`;
+    });
+  const plus =
+    left.length > 0
+      ? "plus " +
+        [left.slice(0, -1).join(", "), left.at(-1)]
+          .filter(Boolean)
+          .join(" and ") +
+        ", which we don’t score"
+      : undefined;
+  return {
+    counts: total >= enoughReports ? counts : undefined,
+    text: total
+      ? total + (total === 1 ? " report" : " reports")
+      : "Still collecting reports",
+    plus,
+    phoneNote,
+  };
+}
+
+export const feedbackLabels = { love: "Users love", miss: "Users miss" };
+
+export function feedbackMarkdown({
+  love,
+  miss,
+  takeaway,
+  quotes = [],
+  ...reports
+}: Reports) {
+  const topics = [
+    [feedbackLabels.love, love],
+    [feedbackLabels.miss, miss],
+  ].flatMap(([label, body]) => (body ? [`**${label}**\n\n${body}`] : []));
+  const { text, plus, phoneNote } = feedbackSummary(reports);
+  const { score } = benchmarkFeedback(reports.sources);
+  const names = reports.sources.map(({ label }) => label).join(", ");
+  return [
+    [
+      score === null
+        ? notGraded
+        : letterGrade(score) + " (" + display(score) + ")",
+      text + (plus ? ", " + plus : ""),
+      ...(names ? ["Sources: " + names] : []),
+    ].join(" · "),
+    ...(phoneNote ? [phoneNote] : []),
+    ...(topics.length ? topics : takeaway ? [takeaway] : []),
+    ...quotes.map(
+      ({ text, source, href }) => `> “${text}” [${source}](${href})`,
+    ),
+  ].join("\n\n");
+}
+
+export function feedbackFor(
+  fieldwork: Pick<Fieldwork, "feedback"> | undefined,
+  ...names: string[]
+): Reports | undefined {
+  const own = fieldwork?.feedback?.find(({ name }) => names.includes(name));
+  if (own) return currentReports<Reports>(own);
+  const name = names.find((entry) => pilotIds[entry]);
+  const id = name && pilotIds[name];
+  if (!id) return;
+  return { ...communitySample(id), name };
+}
+
+export function isSupportSource(label: string) {
+  return (
+    label.toLowerCase().startsWith("github") ||
+    label === "Super User" ||
+    label === "Adobe Community" ||
+    label === "Creative COW" ||
+    label.endsWith(" Stack Exchange")
+  );
+}
+
+type Counted = Pick<Source, "label" | "counts" | "graded" | "rechecked">;
+/**
+ * Why there’s no letter: too few reports in a full search, no full search yet,
+ * a recheck underway, or sources that disagree.
+ */
+export type FeedbackGap = "few" | "unsearched" | "checking" | "split";
+
+const reportsNeeded = 40;
+// Turn this on to take the letter away from every app that hasn’t been rechecked.
+export const lettersNeedRecheck: boolean = false;
+
+function pool(sources: readonly Counted[]) {
+  const [positive, mixed, negative] = [0, 1, 2].map((i) =>
+    sources.reduce((sum, { counts }) => sum + (counts[i] ?? 0), 0),
+  ) as [number, number, number];
+  const total = positive + mixed + negative;
+  return { total, score: (100 * (positive + mixed / 2)) / total };
+}
+const letterRank = (score: number) => "ABCD".indexOf(letterGrade(score));
+
+function swayedByOneSource(sources: readonly Counted[], score: number) {
+  return (
+    sources.length > 1 &&
+    sources.some((left) => {
+      const rest = pool(sources.filter((source) => source !== left));
+      return Math.abs(letterRank(rest.score) - letterRank(score)) > 1;
+    })
+  );
+}
+
+/**
+ * The User feedback grade. A rechecked app needs 40 reports across its sources,
+ * and no single source may move its letter by more than one. Until an app is
+ * rechecked it keeps the letter it had, which needed 40 from one source.
+ */
+export function benchmarkFeedback(sources: readonly Counted[]): {
+  total: number;
+  score: number | null;
+  gap?: FeedbackGap;
+} {
+  const all = pool(sources);
+  if (sources.some(({ rechecked }) => rechecked)) {
+    if (all.total < reportsNeeded)
+      return { total: all.total, score: null, gap: "few" };
+    return swayedByOneSource(sources, all.score)
+      ? { total: all.total, score: null, gap: "split" }
+      : all;
+  }
+  const counted = lettersNeedRecheck
+    ? []
+    : sources.filter(
+        (source) =>
+          source.graded !== false && pool([source]).total >= reportsNeeded,
+      );
+  const { total, score } = pool(counted);
+  if (total) return { total, score: Math.round(score) };
+  return {
+    total,
+    score: null,
+    gap: all.total >= reportsNeeded ? "checking" : "unsearched",
+  };
+}

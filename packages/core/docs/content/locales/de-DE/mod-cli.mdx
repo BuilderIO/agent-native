@@ -1,0 +1,68 @@
+---
+title: "Mod CLI"
+description: "Der Befehl an-mod wendet Mods auf eine lokale App-Kopie an. Hier erfahren Sie, wie Sie Paste table zu Excalidraw hinzufügen und die Änderung rückgängig machen."
+---
+
+# Mod CLI {#mod-cli}
+
+Wenn Sie Claude Code, Codex oder einen anderen Coding-Agenten nutzen, beginnen Sie mit den [Skills](/docs/skills/) und überspringen Sie diese Seite. Die Skills bedienen dieses Kommandozeilenwerkzeug für Sie.
+
+Verwenden Sie `an-mod` direkt in Skripten oder um jeden Schritt selbst auszuführen. Sie brauchen weder Agent-Native Desktop noch ein Konto.
+
+## CLI einrichten {#setup}
+
+Sie benötigen Node.js ab Version 22.18, npm und Git. Prüfen Sie Ihre Werkzeuge und Ihre Git-Identität in einem leeren Ordner.
+
+```bash
+node --version
+git --version
+git var GIT_AUTHOR_IDENT
+npx an-mod@latest --help
+```
+
+Falls Git Sie nicht erkennt, [legen Sie Ihren Namen und Ihre E-Mail-Adresse fest](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup). Prüfen Sie die [Anforderungen von Excalidraw](/docs/mod-cli-install/#launch) für Ihre Plattform.
+
+## Einen Mod Schritt für Schritt anwenden {#paste-table}
+
+[Paste table](/apps/mods/excalidraw-paste-table/) macht aus kopierten Zellen eine bearbeitbare Tabelle. Prüfen Sie zuerst den [Quellcode von Excalidraw](https://github.com/excalidraw/excalidraw). Bei der Installation werden Abhängigkeiten heruntergeladen. Beim Öffnen der App laufen ihre Skripte.
+
+```bash
+npx an-mod@latest install excalidraw
+npx an-mod@latest find "paste table"
+npx an-mod@latest add excalidraw-paste-table --plan
+```
+
+Suchen Sie nach `excalidraw-paste-table` mit der Kennzeichnung `(source)`. Prüfen Sie vor dem Anwenden im Plan `target` (Standardwert `~/.agent-native/apps/excalidraw`) und die Dateien unter `steps`.
+
+```bash
+npx an-mod@latest add excalidraw-paste-table
+npx an-mod@latest status --repo excalidraw
+npx an-mod@latest open excalidraw --foreground
+```
+
+Suchen Sie unter `mods` nach `excalidraw-paste-table`. Lassen Sie das Terminal geöffnet. Falls sich der Browser nicht öffnet, folgen Sie der URL neben **Local** im Terminal.
+
+Kopieren Sie beide Zeilen, fügen Sie sie auf der Zeichenfläche ein und wählen Sie **Table**. Doppelklicken Sie auf die Zelle mit **Lee**, drücken Sie **Enter** und geben Sie einen anderen Namen ein.
+
+```text
+Name,Team
+Lee,Blue
+```
+
+Beenden Sie die App mit **Ctrl+C** und machen Sie dann die letzte Änderung rückgängig.
+
+```bash
+npx an-mod@latest rollback --repo excalidraw
+npx an-mod@latest status --repo excalidraw
+```
+
+Bei einer neuen Kopie ist `mods` jetzt leer. Um spätere Änderungen zu behalten, [entfernen Sie nur Paste table](/docs/mod-cli-stack/#undo).
+
+## Bei Problemen {#if-something-goes-wrong}
+
+- `Already installed. Use open excalidraw or specify a different --dir.` Prüfen Sie den Pfad mit `npx an-mod@latest list --apps`. Überspringen Sie die Installation, um die Kopie weiterzuverwenden.
+- `Cannot read properties of undefined (reading 'endsWith')` Ihre Node.js-Version ist zu alt. Installieren Sie Version 22.18 oder neuer.
+- `Already installed: excalidraw-paste-table` Überspringen Sie beide `add`-Befehle und fahren Sie direkt mit `status` und `open` fort.
+- `Nothing to roll back` Prüfen Sie mit `status --repo excalidraw`, ob Sie die richtige Kopie verwenden und welche Mods installiert sind.
+
+Die [CLI-Referenz](/docs/mod-cli-reference/) erklärt den Kurzbefehl, die Optionen und die Exitcodes.

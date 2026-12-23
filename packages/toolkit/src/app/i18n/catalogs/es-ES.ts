@@ -1353,6 +1353,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.sessionExpired":
     "Tu sesión ha caducado. Vuelve a iniciar sesión y envía tu mensaje de nuevo.",
   "composer.unsupportedFileType": "Este tipo de archivo no es compatible.",
+  "composer.uploadBuilderReconnect":
+    "Es necesario restablecer tu conexión con Builder.io. Vuelve a conectar Builder en Configuración y luego inténtalo de nuevo.",
   "composer.uploadUnavailable":
     "La subida de archivos no está disponible ahora mismo. Inténtalo de nuevo en un momento.",
   "composer.uploadOffline":
@@ -1515,6 +1517,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Me detuve antes de repetir una acción de escritura porque un intento anterior podría haber guardado cambios y no pude confirmar el resultado. Comprueba qué se guardó antes de volver a intentarlo.",
   "errorMessages.runUnverified":
     "Este chat perdió el rastro del agente, que puede seguir ejecutándose. Recarga para ver su progreso.",
+  "errorMessages.credentialStoreLookupFailed":
+    "No se pudieron leer tus conexiones guardadas. Vuelve a conectar la conexión si el problema continúa.",
   "errorMessages.runSignedOut":
     "Cerraste sesión, así que este chat no puede seguir al agente. Vuelve a iniciar sesión y recarga.",
   "errorMessages.malformedRequestAttachment":
@@ -1540,6 +1544,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "El proveedor de IA rechazó temporalmente esta solicitud. Esto suele resolverse en menos de un minuto: vuelve a intentarlo.",
   "errorMessages.startNewChat": "Iniciar un chat nuevo",
+  "errorMessages.outOfCreditsUntil":
+    "Te has quedado sin créditos hasta {{time}}. Los mensajes al agente necesitan créditos.",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "Tu espacio de trabajo se ha quedado sin créditos hasta {{time}}. El agente necesita créditos para responder.",
   "errorMessages.addCreditsInBuilder": "Añadir créditos en Builder",
   "feedback.inaccurate": "Impreciso",
   "feedback.keyboardHint": "{{shortcut}} Enter para enviar",

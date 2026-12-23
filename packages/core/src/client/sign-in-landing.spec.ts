@@ -1,6 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
+  defineAppConfig,
+  resetAppConfigForTests,
+} from "../app-config/index.js";
+import {
   decodeContinuation,
   signInJourney,
 } from "../shared/sign-in-journey.js";
@@ -10,6 +14,31 @@ describe("signInLandingLoader", () => {
   afterEach(() => {
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
+    resetAppConfigForTests();
+  });
+
+  it("opens the app's configured home when the loader runs on the server", () => {
+    vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE", "1");
+    vi.stubEnv("VITE_APP_BASE_PATH", "/triage-app");
+    defineAppConfig({ app: { homePath: "/triage" } });
+
+    const response = signInLandingLoader({
+      request: new Request("https://workspace.example/triage-app"),
+    });
+
+    expect(response?.headers.get("location")).toBe("/triage-app/triage");
+  });
+
+  it("renders a server-side root home configured by the app in place", () => {
+    vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE", "1");
+    vi.stubEnv("VITE_APP_BASE_PATH", "/starter");
+    defineAppConfig({ app: { homePath: "/" } });
+
+    expect(
+      signInLandingLoader({
+        request: new Request("https://workspace.example/starter"),
+      }),
+    ).toBeNull();
   });
 
   it.each([

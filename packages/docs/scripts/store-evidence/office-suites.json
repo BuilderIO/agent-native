@@ -1,0 +1,62 @@
+{
+  "excel": [
+    {
+      "name": "GenOffice Sheets",
+      "url": "https://github.com/genspark-ai/genoffice/releases/tag/v0.14.1121",
+      "note": "We changed a quantity from 3 to 7. After saving and reopening, the formula returned 28 instead of 12.",
+      "source": "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/genoffice.md"
+    },
+    {
+      "name": "LibreOffice Calc",
+      "url": "https://www.libreoffice.org/download/",
+      "note": "All 20 XLSX workbooks kept their 160 formulas and stored results. We saved them without editing, so this doesn’t test recalculation.",
+      "source": "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/libreoffice/README.md"
+    },
+    {
+      "name": "ONLYOFFICE Desktop Editors",
+      "url": "https://www.onlyoffice.com/download-desktop",
+      "note": "For a sales dashboard, try its pivot tables and conditional formatting. Add a sale and check that refreshing the pivot updates the highlights.",
+      "source": "https://www.onlyoffice.com/sheets"
+    }
+  ],
+  "word": [
+    {
+      "name": "GenOffice Docs",
+      "url": "https://github.com/genspark-ai/genoffice/releases/tag/v0.14.1121",
+      "note": "We replaced one word in a DOCX. GenOffice kept the bold label and the table but added an empty paragraph after it.",
+      "source": "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/genoffice.md"
+    },
+    {
+      "name": "LibreOffice Writer",
+      "url": "https://www.libreoffice.org/download/",
+      "note": "All 20 DOCX files kept the text and formatting we checked. Writer stored equivalent settings differently in three files.",
+      "source": "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/libreoffice/README.md"
+    },
+    {
+      "name": "ONLYOFFICE Desktop Editors",
+      "url": "https://www.onlyoffice.com/download-desktop",
+      "note": "Compare and merge two contract drafts. Reopen the file in Word and check whether you can accept each change separately.",
+      "source": "https://www.onlyoffice.com/word-processor"
+    }
+  ],
+  "powerpoint": [
+    {
+      "name": "GenOffice Slides",
+      "url": "https://github.com/genspark-ai/genoffice/releases/tag/v0.14.1121",
+      "note": "We changed one slide title. Both slides retained their speaker notes, and the new title stayed bold at 28 points.",
+      "source": "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/genoffice.md"
+    },
+    {
+      "name": "LibreOffice Impress",
+      "url": "https://www.libreoffice.org/download/",
+      "note": "All 20 PPTX files kept the slide order, notes and chart data we checked. We didn’t test playback or animation timing.",
+      "source": "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/libreoffice/README.md"
+    },
+    {
+      "name": "ONLYOFFICE Desktop Editors",
+      "url": "https://www.onlyoffice.com/download-desktop",
+      "note": "For a process diagram with speaker notes, rehearse the saved deck in PowerPoint and check the order of the animations.",
+      "source": "https://www.onlyoffice.com/slides"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { defineAction } from "@agent-native/core/action";
 import { z } from "zod";
 
+import { DOCS_HOME_SLUG } from "../app/components/docs-locale";
 import { docSourceSlugFromFilename } from "../lib/docs-source";
 import { listDocFiles, readDocFile } from "./docs-files";
 
@@ -89,7 +90,7 @@ export default defineAction({
     return matches
       .slice(0, 10)
       .map((m) => {
-        const path = m.slug === "getting-started" ? "/docs" : `/docs/${m.slug}`;
+        const path = m.slug === DOCS_HOME_SLUG ? "/docs" : `/docs/${m.slug}`;
         return `### ${m.title} > ${m.heading}\n**Path:** ${path}\n\n${m.text.slice(0, 300)}...`;
       })
       .join("\n\n---\n\n");

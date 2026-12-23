@@ -1,0 +1,18 @@
+from check import *
+from zipfile import ZIP_DEFLATED
+os.makedirs('controls',exist_ok=True)
+for file,key,a,b,expected in [
+ ('X01.xlsx','xl/worksheets/sheet1.xml',b'SUM(B2:E2)',b'MIN(B2:E2)','F2.formula'),
+ ('X02.xlsx','xl/worksheets/sheet1.xml',b'<v>69.0</v>',b'<v>8</v>','F2.cache'),
+ ('W02.docx','word/document.xml',b'Heading2',b'Heading1','2.pStyle'),
+ ('W04.docx','word/document.xml',b'Washers',b'Rivets','1.rows'),
+ ('P01.pptx','ppt/slides/slide1.xml',b'Attendance',b'Inventory','0.text'),
+ ('P02.pptx','ppt/slides/slide1.xml',b'prst="rect"',b'prst="ellipse"','0.shapes')]:
+ with ZipFile('inputs/'+file) as src,ZipFile('controls/'+file,'w',ZIP_DEFLATED) as out:
+  for part in src.namelist():
+   data=src.read(part)
+   if part==key:data=data.replace(a,b,1)
+   out.writestr(part,data)
+ errors=check(file,'controls')
+ assert expected in errors,(file,errors)
+ print('Detected',file,expected)

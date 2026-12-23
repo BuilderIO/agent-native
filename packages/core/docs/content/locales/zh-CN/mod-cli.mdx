@@ -1,0 +1,68 @@
+---
+title: "Mod CLI"
+description: "an-mod 命令可以将模组应用到本地应用副本。本例会为 Excalidraw 添加 Paste table，并演示如何撤销这项改动。"
+---
+
+# Mod CLI {#mod-cli}
+
+如果你使用 Claude Code、Codex 等编码智能体，可以跳过本页，从[技能](/docs/skills/)开始。技能会替你运行这个命令行工具。
+
+在脚本中使用或想亲自执行每一步时，可以直接运行 `an-mod`。无需安装 Agent-Native Desktop，也无需账号。
+
+## 设置 CLI {#setup}
+
+你需要 Node.js 22.18 或更高版本、npm 和 Git。请在空文件夹中检查这些工具和你的 Git 身份信息。
+
+```bash
+node --version
+git --version
+git var GIT_AUTHOR_IDENT
+npx an-mod@latest --help
+```
+
+如果 Git 无法识别你的身份，请[设置姓名和邮箱](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup)。再查看你所在平台的 [Excalidraw 运行要求](/docs/mod-cli-install/#launch)。
+
+## 逐步应用模组 {#paste-table}
+
+[Paste table](/apps/mods/excalidraw-paste-table/) 会把复制的单元格变成可编辑的表格。请先查看 [Excalidraw 源码](https://github.com/excalidraw/excalidraw)。安装时会下载依赖，打开应用时会运行它的脚本。
+
+```bash
+npx an-mod@latest install excalidraw
+npx an-mod@latest find "paste table"
+npx an-mod@latest add excalidraw-paste-table --plan
+```
+
+找到标有 `(source)` 的 `excalidraw-paste-table`。应用前，检查计划中的 `target`（默认为 `~/.agent-native/apps/excalidraw`）和 `steps` 中的文件。
+
+```bash
+npx an-mod@latest add excalidraw-paste-table
+npx an-mod@latest status --repo excalidraw
+npx an-mod@latest open excalidraw --foreground
+```
+
+确认 `mods` 下列出了 `excalidraw-paste-table`。保持终端打开。如果浏览器没有自动打开，请访问终端中 **Local** 旁的网址。
+
+复制下面两行，粘贴到画布上，然后选择 **Table**。双击包含 **Lee** 的单元格，按 **Enter**，再输入另一个名字。
+
+```text
+Name,Team
+Lee,Blue
+```
+
+按 **Ctrl+C** 停止应用，然后撤销上次改动。
+
+```bash
+npx an-mod@latest rollback --repo excalidraw
+npx an-mod@latest status --repo excalidraw
+```
+
+如果用的是全新副本，`mods` 现在应该为空。如果想保留后续改动，请改为[仅移除 Paste table](/docs/mod-cli-stack/#undo)。
+
+## 遇到问题时 {#if-something-goes-wrong}
+
+- `Already installed. Use open excalidraw or specify a different --dir.` 用 `npx an-mod@latest list --apps` 查看路径。要复用该副本，跳过安装即可。
+- `Cannot read properties of undefined (reading 'endsWith')` 你的 Node.js 版本过旧。请安装 22.18 或更高版本。
+- `Already installed: excalidraw-paste-table` 跳过两条 `add` 命令，直接运行 `status` 和 `open`。
+- `Nothing to roll back` 用 `status --repo excalidraw` 确认副本是否正确，并查看已安装的模组。
+
+[CLI 参考](/docs/mod-cli-reference/)介绍了如何用一条命令完成操作，还列出了标志和退出代码。

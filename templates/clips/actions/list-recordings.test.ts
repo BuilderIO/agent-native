@@ -615,6 +615,66 @@ describe("list-recordings made by", () => {
   });
 });
 
+describe("list-recordings cuts", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  const row = {
+    recording: {
+      id: "rec-1",
+      title: "Clip",
+      titleSource: "default",
+      description: "",
+      durationMs: 10_000,
+      editsJson: JSON.stringify({
+        version: 1,
+        trims: [
+          { startMs: 4000, endMs: 6000, excluded: true },
+          { startMs: 5000, endMs: 7000, excluded: true },
+          { startMs: 9000, endMs: 9000, excluded: false },
+        ],
+        blurs: [],
+        overlays: [{ id: "private-box", startMs: 0, endMs: 1 }],
+      }),
+      status: "ready",
+      visibility: "private",
+      hasPassword: 0,
+      ownerEmail: "viewer@example.com",
+      createdAt: "2026-11-20T00:00:00.000Z",
+      updatedAt: "2026-11-20T00:00:00.000Z",
+      width: 1280,
+      height: 720,
+      videoUrl: "/api/video/rec-1",
+      videoFormat: "webm",
+      mediaUpdatedAt: "2026-11-20T00:00:01.000Z",
+    },
+    transcriptStatus: null,
+    transcriptHasText: 0,
+  };
+
+  it("returns only the merged cut ranges for editor media reads", async () => {
+    mockRows.mockResolvedValueOnce([row]);
+    const result = await action.run(
+      action.schema.parse({ view: "library", includeMedia: true }),
+    );
+
+    expect(result.recordings[0]).toMatchObject({
+      cuts: [{ startMs: 4000, endMs: 7000 }],
+      mediaUpdatedAt: "2026-11-20T00:00:01.000Z",
+    });
+    expect(JSON.stringify(result)).not.toContain("private-box");
+  });
+
+  it("leaves cuts out of plain list reads", async () => {
+    mockRows.mockResolvedValueOnce([row]);
+    const result = await action.run(action.schema.parse({ view: "library" }));
+
+    expect(result.recordings[0]).not.toHaveProperty("cuts");
+    expect(result.recordings[0]).not.toHaveProperty("mediaUpdatedAt");
+  });
+});
+
 describe("list-recordings Library source", () => {
   beforeEach(() => {
     vi.clearAllMocks();

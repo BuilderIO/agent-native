@@ -1093,11 +1093,23 @@ export default {
     },
   },
   anStudioLimit: {
-    daily:
-      "Vous avez utilisé les crédits du jour. Ils sont réinitialisés à {{time}}.",
-    monthly:
-      "Votre espace de travail a utilisé les crédits du mois. Ils sont réinitialisés à {{time}}.",
-    apps: "Vous avez atteint la limite de {{count}} applications. Supprimez-en une pour en créer une autre.",
+    daily: "Vous n'avez plus de crédits jusqu'à {{time}}",
+    monthly: "Votre espace de travail n'a plus de crédits jusqu'à {{time}}",
+    apps: "Vous avez atteint la limite de {{count}} apps",
+    creditsBody:
+      "L'agent a besoin de crédits pour créer ou mettre à jour des apps. Vous pouvez continuer à modifier vos designs à la main. Votre prompt est toujours dans le champ.",
+    creditsBodyJoined:
+      "L'agent a besoin de crédits pour créer ou mettre à jour des apps. Vous pouvez continuer à modifier vos designs à la main. Votre prompt est toujours dans le champ. Nous avons bien noté votre demande précédente pour la liste d'attente.",
+    appsBody:
+      "Supprimez une app dont vous n'avez plus besoin pour faire de la place, ou rejoignez la liste d'attente pour plus d'apps. Votre prompt est toujours dans le champ.",
+    appsBodyJoined:
+      "Supprimez une app dont vous n'avez plus besoin pour faire de la place. Votre prompt est toujours dans le champ. Nous avons bien noté votre demande précédente pour la liste d'attente.",
+    joinWaitlist: "Rejoindre la liste d'attente",
+    ok: "OK",
+    done: "Terminé",
+    close: "Fermer",
+    joinedTitle: "Vous êtes sur la liste d'attente",
+    joinFailed: "Impossible de rejoindre la liste d'attente. Réessayez.",
     deleteApp: "Supprimer une ancienne app",
   },
   appRuns: {
@@ -1766,6 +1778,7 @@ export default {
       copyOf: "Copie de {{route}}",
       made: "Créée",
       differs: "Différences avec la version en direct",
+      leftOut: "Exclu : aucun emplacement source",
       frames_one: "{{count}} cadre",
       frames_many: "{{count}} cadres",
       frames_other: "{{count}} cadres",
@@ -2523,10 +2536,13 @@ export default {
     copyAgentPrompt: "Copier le prompt de l'agent",
   },
   layersPanel: {
+    stressText: "Allonger le texte",
+    checkTapZones: "Vérifier les zones tactiles",
     title: "Calques",
     screens: "Cadres",
     pages: "Pages",
     components: "Composants",
+    noComponents: "Aucun composant",
     resizeScreens: "Redimensionner la section des pages",
     thumbnail: "Miniature",
     addScreen: "Ajouter une page",

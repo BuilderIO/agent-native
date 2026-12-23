@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "designcraft-weigh-copies",
+  "app": "designcraft",
+  "title": "Weigh copies",
+  "description": "Estimate the paper weight of one copy or a whole print run.",
+  "summary": "Estimate the paper weight of one copy or a whole print run.",
+  "base": "d1cedf0989c950dabd1204e6e343b40510f42feb",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Steve Sewell",
+  "kind": "source",
+  "metadata": {
+    "intent": "Choose Layout > Weigh copies. Set the paper weight in grams per square meter, quantity and sides. The estimate uses actual page dimensions. Two-sided printing pairs consecutive pages of equal size and counts a final unpaired page as a sheet. Ink, binding and packaging are excluded. Keep the document and selection unchanged."
+  }
+}

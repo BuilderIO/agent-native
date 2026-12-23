@@ -127,6 +127,7 @@ import {
   resolveOrgScopeForEmail,
 } from "../org/context.js";
 import { isMissingOrganizationTableError } from "../org/membership.js";
+import { builderStorageRecovery } from "../private-blob/attachment-ref.js";
 import { ensureS3PrivateBlobProviders } from "../private-blob/s3-private.js";
 import { createProgressHandler } from "../progress/routes.js";
 import { REALTIME_POLL_LIVE_QUERY_PARAM } from "../realtime-protocol.js";
@@ -404,6 +405,7 @@ import {
   type ScopedKeySaveRequestScope,
 } from "./scoped-key-storage.js";
 import { createSpeakHandler } from "./speak.js";
+import { withoutSharedCacheWhenCookiesStaged } from "./staged-cookie-cache-guard.js";
 import { shouldDisableInProcessSweeps } from "./sweep-runtime.js";
 import { createTranscribeVoiceHandler } from "./transcribe-voice.js";
 import { mountUiActionCapabilityRoute } from "./ui-action-capability.js";
@@ -1392,6 +1394,8 @@ const BUILDER_WAITLIST_USE_CASES = new Set([
 ]);
 const BUILDER_WAITLIST_USE_CASE_GROUPS = new Map([
   ["design_make_real_waitlist", "design_publish_app"],
+  ["design_more_apps_waitlist", "design_publish_app"],
+  ["design_more_credits_waitlist", "design_publish_app"],
   ["design_system_workflows_waitlist", "design_publish_app"],
   ["design_system_waitlist", "design_publish_app"],
 ]);
@@ -3594,6 +3598,7 @@ export function createCoreRoutesPlugin(
           )) {
             setResponseHeader(event, name, value);
           }
+          withoutSharedCacheWhenCookiesStaged(event, event.res.headers);
           return EMPTY_SPECULATION_RULES;
         }),
       );
@@ -6842,6 +6847,7 @@ export function createCoreRoutesPlugin(
               { userEmail, orgId: session.orgId },
               () =>
                 uploadFile({
+                  reportBuilderReauthorization: true,
                   data: filePart.data,
                   filename: filePart.filename,
                   mimeType: filePart.type,
@@ -6858,8 +6864,25 @@ export function createCoreRoutesPlugin(
             // status the active provider happened to respond with. Use 503
             // (not 502/504) since gateway statuses get rewritten by the CDN
             // layer anyway — see cdnSafeOriginStatus.
-            console.error("[file-upload] provider upload failed", error);
+            const recovery = builderStorageRecovery(error);
+            console.error(
+              "[file-upload] provider upload failed",
+              recovery ?? error,
+            );
             setResponseStatus(event, 503);
+            if (recovery === "operator")
+              return {
+                error:
+                  "File storage is configured incorrectly on this deployment.",
+                errorCode: "storage_misconfigured",
+              };
+            if (recovery === "reconnect") {
+              return {
+                error:
+                  "Your Builder.io connection needs to be reconnected. Reconnect Builder in Settings → Integrations → Builder, then try again.",
+                errorCode: "builder_oauth_reauthorization_required",
+              };
+            }
             return {
               error:
                 "The configured storage provider could not upload this file. Try again or check Settings → File uploads.",

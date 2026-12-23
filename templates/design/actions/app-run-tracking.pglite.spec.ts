@@ -273,7 +273,7 @@ describe("app run tracking through send-builder-message", () => {
     await seedStudioApp("run-limited");
     await exec.execute({
       sql: "INSERT INTO design_credit_usage (owner_email, org_id, day, credits) VALUES (?, ?, ?, ?)",
-      args: [DESIGN_OWNER, "", new Date().toISOString().slice(0, 10), 15],
+      args: [DESIGN_OWNER, "", new Date().toISOString().slice(0, 10), 5000],
     });
 
     try {

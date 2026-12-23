@@ -67,6 +67,7 @@ import {
 import { useEffect, useId, useMemo, useState } from "react";
 
 import { useSettingsPageHeader } from "../../settings/shell/context.js";
+import { personInitials } from "../../shared/person-initials.js";
 import { BulkInviteForm } from "../BulkInviteForm.js";
 import { GroupsSection } from "../GroupsSection.js";
 import { InvitationPolicyControl } from "../InvitationPolicyControl.js";
@@ -88,17 +89,6 @@ interface MemberItem {
 }
 
 const REMOVE_VALUE = "remove";
-
-function initials(value: string): string {
-  const base = value.includes("@") ? (value.split("@", 1)[0] ?? value) : value;
-  const letters = base
-    .split(/[\s._-]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join("");
-  return letters || "?";
-}
 
 function RemoveMemberDialog({
   member,
@@ -324,7 +314,7 @@ function MemberRowItem({
         <Avatar className="size-8 shrink-0">
           {avatarUrl ? <AvatarImage src={avatarUrl} alt={displayName} /> : null}
           <AvatarFallback className="border border-border bg-background text-xs font-medium text-muted-foreground">
-            {initials(displayName)}
+            {personInitials(displayName)}
           </AvatarFallback>
         </Avatar>
         <div className="min-w-0">
@@ -348,6 +338,7 @@ function MemberRowItem({
             appRoles={appRoles}
             assignedRoles={appRoleAssignments}
             canManage={canManageAppRoles}
+            orgRole={member.role}
           />
         ) : null}
         <MemberRoleControl
@@ -550,7 +541,7 @@ function OrgMembersContent({
                 >
                   <Avatar className="size-8 shrink-0 opacity-70">
                     <AvatarFallback className="border border-border bg-background text-xs font-medium text-muted-foreground">
-                      {initials(invite.email)}
+                      {personInitials(invite.email)}
                     </AvatarFallback>
                   </Avatar>
                   <span className="min-w-0 flex-1 truncate text-sm text-muted-foreground">

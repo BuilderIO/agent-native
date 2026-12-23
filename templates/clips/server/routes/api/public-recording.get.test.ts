@@ -1,4 +1,24 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+const viewerCopy = vi.hoisted(() => vi.fn());
+vi.mock("../../lib/viewer-copy.js", () => ({ resolveViewerCopy: viewerCopy }));
+const cutEdits = JSON.stringify({
+  viewerCopyId: "new",
+  trims: [{ startMs: 1000, endMs: 2000, excluded: true }],
+});
+const prepared = {
+  state: "ready",
+  revision: "current",
+  video: "https://cdn.example.com/kept.mp4",
+  poster: "https://cdn.example.com/kept.jpg",
+  animation: "https://cdn.example.com/kept.gif",
+};
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+beforeEach(() => {
+  vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 const mockGetHeader = vi.hoisted(() => vi.fn());
 const mockGetQuery = vi.hoisted(() => vi.fn());
@@ -133,14 +153,6 @@ vi.mock("../../../shared/agent-context.js", () => ({
   buildAgentApiUrls: (...args: unknown[]) => mockBuildAgentApiUrls(...args),
   CLIP_AGENT_ACCESS_TOKEN_PREFIX: "clip-agent-context",
   CLIPS_AGENT_ACCESS_PARAM: "agent_access",
-}));
-
-vi.mock("../../../shared/transcript-segments.js", async (importOriginal) => ({
-  ...(await importOriginal<
-    typeof import("../../../shared/transcript-segments.js")
-  >()),
-  normalizeTranscriptSegments: vi.fn(() => []),
-  parseTranscriptSegments: vi.fn(() => []),
 }));
 
 import handler from "./public-recording.get";
@@ -310,10 +322,14 @@ describe("/api/public-recording route", () => {
       mockGetDb.mockReturnValue(
         createDbWithSelectResults([[recording], [], [], []]),
       );
+      const attachments = [
+        { url: "https://cdn.builder.io/api/v1/image/clip", name: "Frame" },
+      ];
       mockListComments.mockResolvedValueOnce([
         {
           id: "comment-test",
           content: "Fake saved comment",
+          attachments,
           authorEmail: "author@example.com",
           authorName: "Fake author",
           mentions: [],
@@ -323,7 +339,10 @@ describe("/api/public-recording route", () => {
         typeof handler
       >[0]);
       expect(result).toMatchObject({
-        comments: role === "owner" ? [{ content: "Fake saved comment" }] : [],
+        comments:
+          role === "owner"
+            ? [{ content: "Fake saved comment", attachments }]
+            : [],
       });
       expect(mockListComments).toHaveBeenCalledTimes(role === "owner" ? 1 : 0);
     },
@@ -536,6 +555,94 @@ describe("/api/public-recording route", () => {
       resourceId: "rec-1:password-scoped",
     });
   });
+
+  it("serves the share page and embed one compact timeline with matching captions", async () => {
+    viewerCopy.mockResolvedValue(prepared);
+    const recording = makeRecording({
+      password: null,
+      editsJson: cutEdits,
+      durationMs: 3000,
+      chaptersJson: JSON.stringify([{ startMs: 2200, title: "After" }]),
+    });
+    const transcript = {
+      status: "ready",
+      fullText: "marker kept",
+      segmentsJson: JSON.stringify([
+        { startMs: 1100, endMs: 1900, text: "marker" },
+        { startMs: 2200, endMs: 2600, text: "kept" },
+      ]),
+    };
+    mockGetDb.mockReturnValue(
+      createDbWithSelectResults([[recording], [transcript], [], []]),
+    );
+    const result = await handler({ setCookies: [] } as unknown as Parameters<
+      typeof handler
+    >[0]);
+    expect(result).toMatchObject({
+      recording: {
+        editsJson: "{}",
+        durationMs: 2000,
+        videoFormat: "mp4",
+        videoUrl: "/api/video/rec-1",
+      },
+      transcript: {
+        fullText: "kept",
+        segments: [{ startMs: 1200, endMs: 1600, text: "kept" }],
+      },
+      chapters: [{ startMs: 1200, title: "After" }],
+    });
+    expect(JSON.stringify(result)).not.toContain(prepared.video);
+  });
+  it.each(["failed", "preparing"])(
+    "holds the share page and embed when %s",
+    async (state) => {
+      viewerCopy.mockResolvedValue({ state });
+      mockGetDb.mockReturnValue(
+        createDbWithSelectResults([
+          [makeRecording({ editsJson: cutEdits })],
+          [],
+          [],
+          [],
+        ]),
+      );
+      const result = await handler({ setCookies: [] } as unknown as Parameters<
+        typeof handler
+      >[0]);
+      expect(result).toMatchObject({ viewerCopy: state });
+      expect(result).not.toHaveProperty("recording");
+    },
+  );
+
+  it.each([true, false])(
+    "omits cut captions and download controls for viewers (downloads=%s)",
+    async (enableDownloads) => {
+      const recording = makeRecording({
+        enableDownloads,
+        editsJson: JSON.stringify({
+          trims: [{ startMs: 1000, endMs: 2000, excluded: true }],
+        }),
+      });
+      const kept = { startMs: 0, endMs: 1000, text: "before" };
+      const transcript = {
+        status: "ready",
+        fullText: "before marker",
+        segmentsJson: JSON.stringify([
+          kept,
+          { startMs: 900, endMs: 2100, text: "marker" },
+        ]),
+      };
+      mockGetDb.mockReturnValue(
+        createDbWithSelectResults([[recording], [transcript], [], []]),
+      );
+      const result = await handler({ setCookies: [] } as unknown as Parameters<
+        typeof handler
+      >[0]);
+      expect(result).toMatchObject({
+        recording: { enableDownloads: false },
+        transcript: { fullText: "before", segments: [kept] },
+      });
+    },
+  );
 
   it("keeps static and animated thumbnails behind the same-origin proxy", async () => {
     const event = { setCookies: [] as unknown[] };

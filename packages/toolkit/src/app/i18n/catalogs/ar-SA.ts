@@ -613,6 +613,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.sessionExpired":
     "انتهت صلاحية جلستك. سجّل الدخول مرة أخرى، ثم أرسل رسالتك.",
   "composer.unsupportedFileType": "نوع الملف هذا غير مدعوم.",
+  "composer.uploadBuilderReconnect":
+    "يجب إعادة ربط اتصال Builder.io. أعد ربط Builder في الإعدادات، ثم حاول مرة أخرى.",
   "composer.uploadUnavailable":
     "رفع الملفات غير متاح الآن. حاول مرة أخرى بعد قليل.",
   "composer.uploadOffline":
@@ -767,6 +769,8 @@ const messages: ToolkitAgentChatTranslation = {
     "توقفت قبل تكرار إجراء الكتابة لأن محاولة سابقة ربما حفظت تغييرات بالفعل ولم أتمكن من تأكيد النتيجة. تحقق مما تم حفظه قبل إعادة المحاولة.",
   "errorMessages.runUnverified":
     "فقدت هذه المحادثة تتبّع الوكيل، وقد يكون لا يزال قيد التشغيل. أعد التحميل لرؤية تقدّمه.",
+  "errorMessages.credentialStoreLookupFailed":
+    "تعذّرت قراءة الاتصالات المحفوظة لديك. أعد ربط الاتصال إذا استمرت المشكلة.",
   "errorMessages.runSignedOut":
     "لقد سجّلت الخروج، لذا لا يمكن لهذه المحادثة متابعة الوكيل. سجّل الدخول مجددًا، ثم أعد التحميل.",
   "errorMessages.malformedRequestAttachment":
@@ -790,6 +794,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "رفض مزوّد الذكاء الاصطناعي هذا الطلب مؤقتًا. عادةً ما يُحل هذا خلال دقيقة — أعد المحاولة.",
   "errorMessages.startNewChat": "بدء محادثة جديدة",
+  "errorMessages.outOfCreditsUntil":
+    "نفدت أرصدتك حتى {{time}}. تحتاج الرسائل إلى الوكيل إلى أرصدة.",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "نفدت أرصدة مساحة عملك حتى {{time}}. يحتاج الوكيل إلى أرصدة للرد.",
   "errorMessages.addCreditsInBuilder": "إضافة أرصدة في Builder",
   "feedback.inaccurate": "غير دقيق",
   "feedback.keyboardHint": "{{shortcut}} Enter للإرسال",

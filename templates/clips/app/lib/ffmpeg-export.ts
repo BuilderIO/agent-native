@@ -1,12 +1,15 @@
 import {
+  DEFAULT_EDITS,
   effectiveDuration,
   getKeptRanges,
   parseEdits,
+  type CutRange,
   type EditsJson,
+  type KeptRange,
 } from "./timestamp-mapping";
 
 export interface ExportProgress {
-  progress: number;
+  progress: number | null;
   stage: "loading-ffmpeg" | "preparing" | "encoding" | "finalizing";
   message?: string;
 }
@@ -25,16 +28,33 @@ export interface ExportResult {
   filename: string;
 }
 
+export interface ConcatSource {
+  url: string;
+  format?: "webm" | "mp4";
+  hasAudio?: boolean;
+  width?: number;
+  height?: number;
+  /** The stored media's length; what the cuts are measured against. */
+  durationMs: number;
+  /** The recording's persisted cuts, in original media time. */
+  cuts?: CutRange[];
+}
+
 export interface ConcatExportResult {
   blob: Blob;
   width: number;
   height: number;
+  /** Length of the combined video, after every source's cuts. */
+  durationMs: number;
 }
 
 export const LONG_EXPORT_THRESHOLD_MS = 10 * 60 * 1000;
 const FFMPEG_LOAD_TIMEOUT_MS = 60_000;
 const FFMPEG_INPUT_TIMEOUT_MS = 120_000;
 const FFMPEG_EXEC_TIMEOUT_MS = 15 * 60 * 1000;
+// Single-threaded wasm re-encodes well under real time; budget a multiple of
+// the output length so a long stitch is not cut off at the fixed floor.
+const FFMPEG_EXEC_BUDGET_PER_MEDIA_MS = 3;
 
 export function withTimeout<T>(
   promise: Promise<T>,
@@ -129,6 +149,23 @@ export function resetFfmpegInstance(): void {
   ffmpegLogListeners = [];
 }
 
+// Both tracks share the interval boundary, even if the first frame or
+// sample arrives later. Fill audio gaps so concat preserves that silence.
+function intervalFilters(range: KeptRange | null) {
+  const sync = "aresample=async=1:first_pts=0:min_hard_comp=0.05";
+  const start = (range?.startMs ?? 0) / 1000;
+  // Show this piece's own opening picture immediately. Preserve the source
+  // timing of every later frame, including when a whole track starts late.
+  const clock = `settb=AVTB,setpts='if(eq(N,0),0,PTS-${start}/TB)'`;
+  if (!range) return { video: clock, audio: sync };
+  const end = range.endMs / 1000;
+  const bounds = `start=${start}:end=${end}`;
+  return {
+    video: `trim=${bounds},${clock}`,
+    audio: `${sync},apad=whole_dur=${end},atrim=${bounds},asetpts=PTS-${start}/TB`,
+  };
+}
+
 export async function exportMp4(
   recording: ExportRecording,
   editsJsonRaw: EditsJson | string | null | undefined,
@@ -200,14 +237,8 @@ export async function exportMp4(
       const filterParts: string[] = [];
       const concatInputs: string[] = [];
       kept.forEach((range, i) => {
-        const startSec = range.startMs / 1000;
-        const endSec = range.endMs / 1000;
-        filterParts.push(
-          `[0:v]trim=start=${startSec}:end=${endSec},setpts=PTS-STARTPTS[v${i}]`,
-        );
-        filterParts.push(
-          `[0:a]atrim=start=${startSec}:end=${endSec},asetpts=PTS-STARTPTS[a${i}]`,
-        );
+        const { video, audio } = intervalFilters(range);
+        filterParts.push(`[0:v]${video}[v${i}]`, `[0:a]${audio}[a${i}]`);
         concatInputs.push(`[v${i}][a${i}]`);
       });
       filterParts.push(
@@ -224,6 +255,8 @@ export async function exportMp4(
         "[outv]",
         "-map",
         "[outa]",
+        "-fps_mode",
+        "vfr",
         "-c:v",
         "libx264",
         "-preset",
@@ -336,19 +369,50 @@ export async function exportGif(
   }
 }
 
+/** The ranges a source keeps after its cuts, or null when it stays whole. */
+function keptRangesOf(
+  source: ConcatSource,
+  position: number,
+): KeptRange[] | null {
+  if (!(Number.isFinite(source.durationMs) && source.durationMs > 0)) {
+    throw new Error(`Recording ${position} has no recorded length to combine.`);
+  }
+  const kept = getKeptRanges(source.durationMs, {
+    ...DEFAULT_EDITS,
+    trims: (source.cuts ?? []).map((cut) => ({
+      startMs: Math.min(cut.startMs, source.durationMs),
+      endMs: Math.min(cut.endMs, source.durationMs),
+      excluded: true,
+    })),
+  });
+  if (kept.length === 0) {
+    throw new Error(`Recording ${position} has nothing left after its cuts.`);
+  }
+  const whole =
+    kept.length === 1 &&
+    kept.every(
+      (range) => range.startMs === 0 && range.endMs === source.durationMs,
+    );
+  return whole ? null : kept;
+}
+
 export async function exportConcat(
-  sources: Array<{
-    url: string;
-    format?: "webm" | "mp4";
-    hasAudio?: boolean;
-    width?: number;
-    height?: number;
-  }>,
+  sources: ConcatSource[],
   onProgress?: (p: ExportProgress) => void,
 ): Promise<ConcatExportResult> {
   if (sources.length < 2) {
     throw new Error("exportConcat needs at least 2 sources");
   }
+  const keptBySource = sources.map((source, i) => keptRangesOf(source, i + 1));
+  const totalDurationMs = sources.reduce(
+    (sum, source, i) =>
+      sum +
+      (keptBySource[i] ?? [{ startMs: 0, endMs: source.durationMs }]).reduce(
+        (inner, range) => inner + (range.endMs - range.startMs),
+        0,
+      ),
+    0,
+  );
 
   onProgress?.({ progress: 0, stage: "loading-ffmpeg" });
   const dimensions = await Promise.all(
@@ -423,8 +487,25 @@ export async function exportConcat(
     );
   }
 
-  const handleProgress = ({ progress }: { progress: number }) => {
-    onProgress?.({ progress, stage: "encoding" });
+  // FFmpeg measures its ratio against the first input. Prefer the output clock.
+  const handleProgress = ({
+    time,
+    progress,
+  }: {
+    time?: number;
+    progress?: number;
+  }) => {
+    const fraction =
+      typeof time === "number" && Number.isFinite(time)
+        ? Math.max(0, Math.min(1, time / 1000 / totalDurationMs))
+        : progress;
+    onProgress?.({
+      progress:
+        typeof fraction === "number" && fraction >= 0 && fraction <= 1
+          ? fraction
+          : null,
+      stage: "encoding",
+    });
   };
   ffmpeg.on("progress", handleProgress);
 
@@ -436,19 +517,23 @@ export async function exportConcat(
     const includesAudio = sources.every((source) => source.hasAudio !== false);
     const filterParts: string[] = [];
     const concatInputs: string[] = [];
-    for (let i = 0; i < sources.length; i++) {
-      filterParts.push(
-        `[${i}:v]scale=${targetWidth}:${targetHeight}:force_original_aspect_ratio=decrease,pad=${targetWidth}:${targetHeight}:(ow-iw)/2:(oh-ih)/2,setsar=1,setpts=PTS-STARTPTS[v${i}]`,
-      );
-      if (includesAudio) {
-        filterParts.push(`[${i}:a]asetpts=PTS-STARTPTS[a${i}]`);
-        concatInputs.push(`[v${i}][a${i}]`);
-      } else {
-        concatInputs.push(`[v${i}]`);
+    sources.forEach((_, i) => {
+      for (const range of keptBySource[i] ?? [null]) {
+        const piece = concatInputs.length;
+        const { video, audio } = intervalFilters(range);
+        filterParts.push(
+          `[${i}:v]${video},scale=${targetWidth}:${targetHeight}:force_original_aspect_ratio=decrease,pad=${targetWidth}:${targetHeight}:(ow-iw)/2:(oh-ih)/2,setsar=1[v${piece}]`,
+        );
+        if (includesAudio) {
+          filterParts.push(`[${i}:a]${audio}[a${piece}]`);
+          concatInputs.push(`[v${piece}][a${piece}]`);
+        } else {
+          concatInputs.push(`[v${piece}]`);
+        }
       }
-    }
+    });
     filterParts.push(
-      `${concatInputs.join("")}concat=n=${sources.length}:v=1:a=${includesAudio ? 1 : 0}[outv]${includesAudio ? "[outa]" : ""}`,
+      `${concatInputs.join("")}concat=n=${concatInputs.length}:v=1:a=${includesAudio ? 1 : 0}[outv]${includesAudio ? "[outa]" : ""}`,
     );
     const outputArgs = [
       ...inputArgs,
@@ -462,6 +547,8 @@ export async function exportConcat(
       "veryfast",
       "-crf",
       "22",
+      "-fps_mode",
+      "vfr",
       ...(includesAudio
         ? ["-map", "[outa]", "-c:a", "aac", "-b:a", "128k"]
         : []),
@@ -471,7 +558,10 @@ export async function exportConcat(
     ];
     const exitCode = await withTimeout(
       ffmpeg.exec(outputArgs),
-      FFMPEG_EXEC_TIMEOUT_MS,
+      Math.max(
+        FFMPEG_EXEC_TIMEOUT_MS,
+        totalDurationMs * FFMPEG_EXEC_BUDGET_PER_MEDIA_MS,
+      ),
       "Combining recordings timed out. Try shorter recordings or try again.",
       () => {
         ffmpeg.terminate();
@@ -482,6 +572,7 @@ export async function exportConcat(
       throw new Error(`Could not combine recordings (ffmpeg exit ${exitCode})`);
     }
 
+    onProgress?.({ progress: 1, stage: "finalizing" });
     const data = (await ffmpeg.readFile("stitched.mp4")) as Uint8Array;
     const blob = new Blob([data as BlobPart], { type: "video/mp4" });
     try {
@@ -492,7 +583,12 @@ export async function exportConcat(
     } catch {
       // noop
     }
-    return { blob, width: targetWidth, height: targetHeight };
+    return {
+      blob,
+      width: targetWidth,
+      height: targetHeight,
+      durationMs: totalDurationMs,
+    };
   } finally {
     ffmpeg.off("progress", handleProgress);
   }

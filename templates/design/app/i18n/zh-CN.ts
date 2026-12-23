@@ -1068,9 +1068,23 @@ export default {
     },
   },
   anStudioLimit: {
-    daily: "你今天的额度已用完，将于 {{time}} 重置。",
-    monthly: "你的工作区本月的额度已用完，将于 {{time}} 重置。",
-    apps: "你已达到 {{count}} 个应用的上限。请删除一个后再创建。",
+    daily: "你的积分已用完，将于 {{time}} 恢复",
+    monthly: "你的工作区积分已用完，将于 {{time}} 恢复",
+    apps: "你已达到 {{count}} 个应用的上限",
+    creditsBody:
+      "智能体需要积分才能构建或更新应用。你仍可以手动编辑设计。你的提示词还在输入框中。",
+    creditsBodyJoined:
+      "智能体需要积分才能构建或更新应用。你仍可以手动编辑设计。你的提示词还在输入框中。我们已记下你之前的候补名单申请。",
+    appsBody:
+      "删除一个不再需要的应用来腾出空间，或加入更多应用的候补名单。你的提示词还在输入框中。",
+    appsBodyJoined:
+      "删除一个不再需要的应用来腾出空间。你的提示词还在输入框中。我们已记下你之前的候补名单申请。",
+    joinWaitlist: "加入候补名单",
+    ok: "确定",
+    done: "完成",
+    close: "关闭",
+    joinedTitle: "你已加入候补名单",
+    joinFailed: "无法加入候补名单，请重试。",
     deleteApp: "删除旧应用",
   },
   appRuns: {
@@ -1685,6 +1699,7 @@ export default {
       copyOf: "{{route}} 的副本",
       made: "创建于",
       differs: "与实时版本的差异",
+      leftOut: "已排除：没有源码位置",
       frames_other: "{{count}} 个画框",
     },
     buildChip: {
@@ -2369,10 +2384,13 @@ export default {
     copyAgentPrompt: "复制智能体提示词",
   },
   layersPanel: {
+    stressText: "扩展文本",
+    checkTapZones: "检查点按区域",
     title: "图层",
     screens: "画框",
     pages: "页面",
     components: "组件",
+    noComponents: "没有组件",
     resizeScreens: "调整页面区域大小",
     thumbnail: "缩略图",
     addScreen: "添加页面",
