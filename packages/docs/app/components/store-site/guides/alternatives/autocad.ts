@@ -7,8 +7,7 @@ export const autocadAlternatives: AlternativesGuide = {
   overview:
     "**Start with DXF for LibreCAD and QCAD Community.** Neither opened the DWGs we tried on Linux, and both lost sheet content when saving DXF. CADCraft’s desktop app opened a DWG, but its makers warn that saving can drop objects.",
   original: {
-    intro:
-      "AutoCAD lets you type commands below the drawing. If you already know the shortcuts, you can start a line or trim a wall without reaching for a menu.",
+    intro: "AutoCAD lets you type commands below the drawing.",
     good: "**Keep the drawing in DWG.** When a client wants an editable AutoCAD file back, you can work in the original format. Autodesk’s eTransmit tool bundles the drawing with its linked files.",
     bad: "**The subscription adds up.** Autodesk lists one US seat at $2,095 a year or $260 paid monthly. Autodesk also offers a 15-day trial.",
     slides: [
@@ -16,7 +15,7 @@ export const autocadAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/autocad/office-plan-autocad.webp",
         alt: "An office floor plan in AutoCAD for Mac with rows of desks, green chairs selected, and a palette of repeated shapes",
         caption:
-          "Autodesk’s picture of AutoCAD for Mac 2027 shows repeated chairs selected beside the Detect palette. It uses an office plan, a different drawing from the church below.",
+          "Autodesk’s picture of AutoCAD for Mac 2027 shows an office plan with repeated chairs selected, beside the Detect palette.",
         source:
           "https://help.autodesk.com/cloudhelp/2027/ENU/AutoCAD-MAC-WhatsNew/files/GUID-81FF4C76-6077-4D2B-9081-250BDBEA645D.htm",
         width: 1186,
@@ -25,7 +24,7 @@ export const autocadAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "AutoCAD lets you type commands below the drawing. If you already know the shortcuts, you can start a line or trim a wall without reaching for a menu.",
+        "If you already know the shortcuts, you can start a line or trim a wall without reaching for a menu.",
       good: [
         "**Keep the drawing in DWG.** When a client wants an editable AutoCAD file back, you can work in the original format. Autodesk’s eTransmit tool bundles the drawing with its linked files.",
         "**Automate repeated work.** An AutoCAD drafter describes using AutoLISP to turn routine drafting tasks into scripts.",
@@ -103,7 +102,7 @@ export const autocadAlternatives: AlternativesGuide = {
   apps: {
     cadcraft: {
       intro:
-        "CADCraft puts the command line below the drawing and the layer list on the right. The Store edition runs in a browser, so the first thing to ask for is a DXF.",
+        "CADCraft puts the command line below the drawing and the layer list on the right.",
       good: "**Familiar commands carry over.** In CADCraft’s browser edition, DLI added a dimension and H opened the hatch dialog. The dimension and hatch survived a save and reopen in CADCraft.",
       bad: "**A saved DWG can lose objects.** CADCraft’s makers still call it pre-alpha and warn that some large or 3D files may fail to open. Keep the original and check the return copy in AutoCAD.",
       slides: [
@@ -111,20 +110,28 @@ export const autocadAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/autocad/church-plan-cadcraft.webp",
           alt: "The floor plan of a Roman church in CADCraft, with drawing tools on the left and layers and properties on the right",
           caption:
-            "The DWG of Sant’Andrea della Valle in Rome, rotated to fit the window in CADCraft’s desktop app. Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0.",
-          source: "https://doi.org/10.5281/zenodo.17508809",
+            "The floor plan of Sant’Andrea della Valle in Rome, open in CADCraft’s desktop app.",
+          credit: {
+            text: "Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0, rotated",
+            href: "https://doi.org/10.5281/zenodo.17508809",
+            license: "https://creativecommons.org/licenses/by/4.0/",
+          },
         },
         {
           src: "/store-preview/guides/autocad/church-sheet-cadcraft.webp",
           alt: "The same church plan on a printable sheet in CADCraft, with a title and scale",
           caption:
-            "The rotated plan on a sheet in CADCraft. We made the layout with CADCraft’s command-line tool. Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0.",
-          source: "https://doi.org/10.5281/zenodo.17508809",
+            "The same plan on a sheet in CADCraft, with a title and scale.",
+          credit: {
+            text: "Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0, rotated",
+            href: "https://doi.org/10.5281/zenodo.17508809",
+            license: "https://creativecommons.org/licenses/by/4.0/",
+          },
         },
       ],
       review: {
         intro:
-          "CADCraft puts the command line below the drawing and the layer list on the right. The Store edition runs in a browser, so the first thing to ask for is a DXF.",
+          "The Store edition runs in a browser, so the first thing to ask for is a DXF.",
         good: [
           "**Familiar commands carry over.** In CADCraft’s browser edition, DLI added a dimension and H opened the hatch dialog. The dimension and hatch survived a save and reopen in CADCraft.",
           "**You can hand over a PDF.** The browser edition plotted a sheet of colored layers in black. Check a known length on paper with page scaling off.",
@@ -201,7 +208,7 @@ export const autocadAlternatives: AlternativesGuide = {
     },
     librecad: {
       intro:
-        "LibreCAD is a free 2D drafting app for plans you can exchange as DXF. The drawing sits between the tools on the left and the layer list on the right.",
+        "LibreCAD is a free 2D drafting app for plans you can exchange as DXF.",
       good: "**You can work from a DXF.** LibreCAD opened the church plan we converted with CADCraft’s command-line tool. If a survey looks like a dot, zoom in on the drawing before assuming it’s empty.",
       bad: "**Ask for DXF before you start.** LibreCAD describes its DWG support as basic. On Linux, even the older DWGs we tried failed to open.",
       slides: [
@@ -209,13 +216,17 @@ export const autocadAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/autocad/church-plan-librecad.webp",
           alt: "The church plan in LibreCAD, with drawing tools on the left and the drawing’s layers on the right",
           caption:
-            "LibreCAD 2.2.1.6 displaying the rotated church plan. We converted the DWG to DXF with CADCraft’s command-line tool. Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0.",
-          source: "https://doi.org/10.5281/zenodo.17508809",
+            "The church plan in LibreCAD, with drawing tools on the left and layers on the right.",
+          credit: {
+            text: "Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0, rotated",
+            href: "https://doi.org/10.5281/zenodo.17508809",
+            license: "https://creativecommons.org/licenses/by/4.0/",
+          },
         },
       ],
       review: {
         intro:
-          "LibreCAD is a free 2D drafting app for plans you can exchange as DXF. The drawing sits between the tools on the left and the layer list on the right.",
+          "The drawing sits between the tools on the left and the layer list on the right.",
         good: [
           "**You can work from a DXF.** LibreCAD opened the church plan we converted with CADCraft’s command-line tool. If a survey looks like a dot, zoom in on the drawing before assuming it’s empty.",
           "**Edit one block to change every copy.** In LibreCAD on Linux, adding a ring to a plant symbol updated all three places we’d used it. The changes survived reopening.",
@@ -286,8 +297,7 @@ export const autocadAlternatives: AlternativesGuide = {
       },
     },
     qcad: {
-      intro:
-        "QCAD Community is the free 2D edition of QCAD. It opened newer DXF drawings on Linux, but Save As offered only DXF 2000 (R15).",
+      intro: "QCAD Community is the free 2D edition of QCAD.",
       good: "**Protect a layer while you draw.** In QCAD Community on Linux, locking the glass layer kept us from selecting it by mistake. We could also hide it and bring it back.",
       bad: "**Ask for DXF.** QCAD Community on Linux couldn’t open either DWG we tried. Even if a DWG opens in the Professional trial, check that you have a DXF before the trial ends.",
       slides: [
@@ -295,13 +305,17 @@ export const autocadAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/autocad/church-plan-qcad.webp",
           alt: "The church plan in QCAD Professional’s trial, with layers on the right and a trial panel",
           caption:
-            "QCAD 3.33.1 with the Professional trial active. The rotated plan is a DXF 2018 made with CADCraft’s command-line tool. We tested the free Community edition separately on Linux. Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0.",
-          source: "https://doi.org/10.5281/zenodo.17508809",
+            "The church plan in QCAD Professional’s trial, with layers on the right.",
+          credit: {
+            text: "Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0, rotated",
+            href: "https://doi.org/10.5281/zenodo.17508809",
+            license: "https://creativecommons.org/licenses/by/4.0/",
+          },
         },
       ],
       review: {
         intro:
-          "QCAD Community is the free 2D edition of QCAD. It opened newer DXF drawings on Linux, but Save As offered only DXF 2000 (R15).",
+          "QCAD Community opened newer DXF drawings on Linux, but Save As offered only DXF 2000 (R15).",
         good: [
           "**Protect a layer while you draw.** In QCAD Community on Linux, locking the glass layer kept us from selecting it by mistake. We could also hide it and bring it back.",
           "**Start tools with two letters.** QCAD lists two-letter shortcuts for Community. On Linux, TR selected a rectangle, so use the Trim tool to shorten a line.",
@@ -381,7 +395,7 @@ export const autocadAlternatives: AlternativesGuide = {
     {
       text: "Plan of Sant’Andrea della Valle by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani",
       href: "https://doi.org/10.5281/zenodo.17508809",
-      license: "CC BY 4.0",
+      license: "https://creativecommons.org/licenses/by/4.0/",
     },
   ],
 };

@@ -50,8 +50,11 @@ export const openpencil: AppGuide = {
       height: 1800,
       alt: "A digital wallet web page open in OpenPencil, with its header selected and the header’s options on the right",
       caption:
-        "The wallet design in OpenPencil’s Mac app, with its header selected. The pink bands are the design’s own column guides. The yellow bar is there because our Mac didn’t have some of the design’s fonts, so OpenPencil replaced them.",
-      credit: { ...wallet, license: "CC BY 4.0" },
+        "The wallet design in OpenPencil’s Mac app, with its header selected. The pink bands are the design’s own column guides.",
+      credit: {
+        ...wallet,
+        license: "https://creativecommons.org/licenses/by/4.0/",
+      },
     },
     {
       src: img + "text-openpencil.webp",
@@ -59,8 +62,11 @@ export const openpencil: AppGuide = {
       height: 1800,
       alt: "A line of text selected on a digital wallet page in OpenPencil, with its font, size and spacing on the right",
       caption:
-        "Select some text in OpenPencil’s Mac app and its font, size and spacing appear on the right. Some of the design’s fonts were replaced on our Mac, which is what the yellow bar says.",
-      credit: { ...wallet, license: "CC BY 4.0" },
+        "Select some text in OpenPencil’s Mac app and its font, size and spacing appear on the right.",
+      credit: {
+        ...wallet,
+        license: "https://creativecommons.org/licenses/by/4.0/",
+      },
     },
   ],
   headline: "How does OpenPencil feel next to Figma?",
@@ -113,7 +119,7 @@ export const openpencil: AppGuide = {
     "People who like OpenPencil talk about bringing Figma work over intact. They miss clickable prototypes, and one found it laggy.",
   method: [
     [
-      "We tried OpenPencil 0.18.0 in three ways. We tried opening 21 public Figma files with its command-line tool, saved copies of the 19 that opened and exported the pictures we compared. The code panel close-up and the food app check come from its web version. The large window pictures and the auto layout close-up are its Mac app. We haven’t repeated the file checks there.",
+      "We tried OpenPencil 0.18.0 in three ways. We tried opening 21 public Figma files with its command-line tool, saved copies of the 19 that opened and exported the pictures we compared. The code panel close-up and the food app check come from its web version. The large window pictures and the auto layout close-up are its Mac app, which warned that some fonts in the wallet design were missing or had been replaced. We haven’t repeated the file checks there.",
     ],
     [
       "In each of those 19 we tried to change one line of text, then saved a new Figma file and opened that copy in OpenPencil again. All 19 had the same number of layers, text layers and component copies as before. In 8, the part we compared also looked right. The most common problems were stripes over the design, and blank photo areas and missing colors in older files. OpenPencil’s makers say the 0.19.0 beta fixes the stripes, which we haven’t checked. Version 0.18.0 refused one text change because the font was missing. An 86 MB kit ran out of memory until we raised the limit. We opened one saved copy in Figma itself and compared two screens.",

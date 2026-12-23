@@ -44,6 +44,11 @@
     "note": "Modify the recorder’s source to change how recordings are titled, summarized and indexed for search.",
     "url": "https://github.com/BuilderIO/agent-native/tree/main/templates/clips"
   },
+  "Agent-Native Design": {
+    "level": "source",
+    "note": "Edit the design editor’s source to change how it exports a design as a web page, picture or PDF.",
+    "url": "https://github.com/BuilderIO/agent-native/tree/main/templates/design"
+  },
   "Agent-Native Mail": {
     "level": "extensions",
     "note": "Add a mod, such as Priority Inbox or Split Reading Pane, or have your agent make one.",

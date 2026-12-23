@@ -104,35 +104,51 @@ export const solidworksAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/solidworks/hand-solidcraft.webp",
           alt: "A robotic hand with named components in SolidCraft’s web version",
           caption:
-            "SolidCraft’s web version kept the names and colors but warned that five faces were missing. Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0.",
-          source: "https://www.schutawill.com/en/library/",
+            "A robotic hand in SolidCraft’s web version, with its named parts listed on the left.",
+          credit: {
+            text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
+            href: "https://www.schutawill.com/en/library/",
+            license: "https://creativecommons.org/licenses/by/4.0/",
+          },
         },
         {
           src: "/store-preview/guides/solidworks/section-solidcraft.webp",
           alt: "A section through the robotic hand in SolidCraft’s web version showing the hollow forearm and the parts inside the fingers",
           caption:
-            "SolidCraft’s web version opened a robotic hand from a STEP file with its parts named and let us cut it open to see inside. Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0.",
-          source: "https://www.schutawill.com/en/library/",
+            "The hand cut open in SolidCraft’s web version, showing the hollow forearm and the parts inside the fingers.",
+          credit: {
+            text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
+            href: "https://www.schutawill.com/en/library/",
+            license: "https://creativecommons.org/licenses/by/4.0/",
+          },
         },
         {
           src: "/store-preview/guides/solidworks/import-warning-solidcraft.webp",
           alt: "The yellow import warning in SolidCraft’s web version lists five missing faces",
           caption:
-            "In SolidCraft’s web version, the yellow triangle tells you which parts need attention. Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0.",
-          source: "https://www.schutawill.com/en/library/",
+            "In SolidCraft’s web version, the yellow triangle tells you which parts need attention.",
+          credit: {
+            text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
+            href: "https://www.schutawill.com/en/library/",
+            license: "https://creativecommons.org/licenses/by/4.0/",
+          },
         },
         {
           src: "/store-preview/guides/solidworks/clearance-solidcraft.webp",
           alt: "SolidCraft’s web version lists pairs of hand components it could not check",
           caption:
-            "SolidCraft’s web version skipped 33 pairs in the overlap check. Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0.",
-          source: "https://www.schutawill.com/en/library/",
+            "The robotic hand in SolidCraft’s web version, with the gaps between parts listed on the right.",
+          credit: {
+            text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
+            href: "https://www.schutawill.com/en/library/",
+            license: "https://creativecommons.org/licenses/by/4.0/",
+          },
         },
         {
           src: "/store-preview/guides/solidworks/resized-solidcraft.webp",
           alt: "The longer sample enclosure with rounded corners in SolidCraft’s web version",
           caption:
-            "We lengthened SolidCraft’s sample enclosure in the web version. The lip and rounded corners followed.",
+            "An enclosure with rounded corners in SolidCraft’s web version, based on one of its sample designs.",
         },
       ],
       review: {
@@ -200,7 +216,7 @@ export const solidworksAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/solidworks/carrier-freecad.webp",
           alt: "A FreeCAD carrier with rounded corners, a recessed pocket and two threaded holes",
           caption:
-            "We changed the thickness in FreeCAD on Linux. The pocket and both threaded holes stayed in place.",
+            "A carrier plate in FreeCAD on Linux, with a recessed pocket and two threaded holes.",
         },
         {
           src: "/store-preview/guides/solidworks/toolpath-freecad.webp",
@@ -212,20 +228,24 @@ export const solidworksAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/solidworks/exploded-freecad.webp",
           alt: "Four guide pins pulled out of a bracket in FreeCAD’s exploded view",
           caption:
-            "In FreeCAD on Linux, we reopened the assembly with its source parts open and separated the pins again.",
+            "An exploded view in FreeCAD on Linux pulls the pins out of a bracket to show how it fits together.",
         },
         {
           src: "/store-preview/guides/solidworks/sheet-freecad.webp",
           alt: "A bent bracket beside its flat pattern and bend line in FreeCAD",
           caption:
-            "FreeCAD on Linux unfolded this bracket after we installed the SheetMetal add-on manually.",
+            "A bent bracket beside its flat pattern in FreeCAD on Linux. This uses the free SheetMetal add-on.",
         },
         {
           src: "/store-preview/guides/solidworks/hand-freecad.webp",
           alt: "The robotic hand in FreeCAD with its components listed on the left",
           caption:
-            "FreeCAD on a Mac opened the same STEP file with named parts. Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0.",
-          source: "https://www.schutawill.com/en/library/",
+            "The robotic hand in FreeCAD on a Mac, with its named parts listed on the left.",
+          credit: {
+            text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
+            href: "https://www.schutawill.com/en/library/",
+            license: "https://creativecommons.org/licenses/by/4.0/",
+          },
         },
       ],
       review: {
@@ -303,7 +323,7 @@ export const solidworksAlternatives: AlternativesGuide = {
   ],
   compatibility: {
     heading: "Can a teammate still edit my SOLIDWORKS part?",
-    body: "**Keep the original if you’ll need to revise the sketch.** A STEP copy lets a supplier work with the shape, but leaves the original sketches, dimensions and assembly mates behind. SolidCraft’s file guide lists no native SOLIDWORKS reader. FreeCAD on Linux rejected our SLDPRT part.\n\nSolidCraft’s web version and FreeCAD on a Mac both opened the same robotic hand with named parts. Open CASCADE wrote that file. We didn’t test a SOLIDWORKS export. SolidCraft’s web version flagged the import with a yellow triangle. The warning said five faces were missing and one part needed repair, so check what came through. In FreeCAD on Linux, two other STEP parts lost colors after we rounded their edges by hand.\n\nNeither alternative has a Compatibility grade. We haven’t reopened edited copies in SOLIDWORKS to check the shape and the changes.",
+    body: "**Keep the original if you’ll need to revise the sketch.** A STEP copy lets a supplier work with the shape, but leaves the original sketches, dimensions and assembly mates behind. SolidCraft’s file guide lists no native SOLIDWORKS reader. FreeCAD on Linux rejected our SLDPRT part.\n\nSolidCraft’s web version and FreeCAD on a Mac both opened the same robotic hand with named parts, and SolidCraft kept its colors. Open CASCADE wrote that file. We didn’t test a SOLIDWORKS export. SolidCraft’s web version flagged the import with a yellow triangle. The warning said five faces were missing and one part needed repair, so check what came through. In FreeCAD on Linux, two other STEP parts lost colors after we rounded their edges by hand.\n\nCompatibility isn’t graded, because we had no way to run SOLIDWORKS. It needs a Windows computer that we don’t have.",
     evidence: {
       label: "What SolidCraft keeps from a STEP file",
       href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
@@ -313,7 +333,7 @@ export const solidworksAlternatives: AlternativesGuide = {
     {
       text: "Robotic hand SW-RH5 by Schutawill – schutawill.com",
       href: "https://www.schutawill.com/en/library/",
-      license: "CC BY 4.0",
+      license: "https://creativecommons.org/licenses/by/4.0/",
     },
   ],
 };

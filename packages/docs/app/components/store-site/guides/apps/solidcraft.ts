@@ -40,15 +40,23 @@ export const solidcraft: AppGuide = {
       src: "/store-preview/guides/solidworks/hand-solidcraft.webp",
       alt: "A robotic hand made of many parts, open in SolidCraft’s web version",
       caption:
-        "SolidCraft’s web version listed the parts by name but warned that five faces were missing. Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0.",
-      source: "https://www.schutawill.com/en/library/",
+        "A robotic hand in SolidCraft’s web version, with its named parts listed on the left.",
+      credit: {
+        text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
+        href: "https://www.schutawill.com/en/library/",
+        license: "https://creativecommons.org/licenses/by/4.0/",
+      },
     },
     {
       src: "/store-preview/guides/solidcraft-review/drawing-solidcraft.webp",
       alt: "A drawing sheet in SolidCraft with four views of a robotic hand, a parts list and a title block",
       caption:
-        "SolidCraft’s web version laid out four views with a parts list and title block. You still add the dimensions a shop needs. Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0.",
-      source: "https://www.schutawill.com/en/library/",
+        "SolidCraft’s web version laid out four views with a parts list and title block. You still add the dimensions a shop needs.",
+      credit: {
+        text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
+        href: "https://www.schutawill.com/en/library/",
+        license: "https://creativecommons.org/licenses/by/4.0/",
+      },
     },
     {
       src: "/store-preview/guides/solidcraft-review/mouse-settings-solidcraft.webp",
@@ -193,7 +201,7 @@ export const solidcraft: AppGuide = {
   takeaway:
     "**Switch if most of your work starts from an empty screen.** SolidCraft suits enclosures, brackets, printed parts and small assemblies, especially on a Mac or Linux. If you only want SOLIDWORKS for a hobby, compare it with the Makers edition first. It costs $48 a year. The desktop edition requires Windows, and a browser option is available. Commercial SOLIDWORKS can’t open native Makers files, but you can share a STEP export.\n\n**Stay with SOLIDWORKS if other people send you its files**, if you look after assemblies that already live there, or if you need machining today. You can still keep SolidCraft beside it for new parts. It costs nothing to find out which side of that line your work falls on.",
   feedback:
-    "The features grade checks SOLIDWORKS and SolidCraft against the same list. In SolidCraft’s web version, we opened and saved STEP files, moved a hinge, checked an assembly for overlaps, made drawings and saved a 3MF. We didn’t draw a part from scratch. The other SolidCraft rows, and every SOLIDWORKS row, come from the makers’ documentation. User feedback comes from posts on Hacker News and Bluesky, plus Capterra and TrustRadius for SOLIDWORKS. SolidCraft’s bug tracker doesn’t count. SOLIDWORKS sets the standard for its own formats. Its Compatibility A is an unmeasured reference grade. SolidCraft has no Compatibility grade because we haven’t checked edited copies in SOLIDWORKS. Speed hasn’t been measured for either. SolidCraft is new, so its development grade rests on very little history. We couldn’t confirm enough SOLIDWORKS release dates to grade its development.",
+    "The features grade checks SOLIDWORKS and SolidCraft against the same list. In SolidCraft’s web version, we opened and saved STEP files, moved a hinge, checked an assembly for overlaps, made drawings and saved a 3MF. We didn’t draw a part from scratch. The other SolidCraft rows, and every SOLIDWORKS row, come from the makers’ documentation. User feedback for both apps comes from posts on Hacker News and Bluesky. SolidCraft’s bug tracker doesn’t count. SOLIDWORKS sets the standard for its own formats. Its Compatibility A is an unmeasured reference grade. Compatibility isn’t graded, because we had no way to run SOLIDWORKS. It needs a Windows computer that we don’t have. Speed hasn’t been measured for either. SolidCraft is new, so its development grade rests on very little history. We couldn’t confirm enough SOLIDWORKS release dates to grade its development.",
   original: "solidworks",
   studies: {},
   notes: {
