@@ -237,6 +237,10 @@ vi.mock("@agent-native/core/client/feature-flags", () => ({
 
 vi.mock("../../hooks/use-mobile", () => ({ useIsMobile: () => false }));
 
+vi.mock("../admin-access", () => ({
+  useDispatchAdminAccess: () => ({ status: "admin" }),
+}));
+
 vi.mock("next-themes", () => ({
   useTheme: () => ({ resolvedTheme: "light" }),
 }));
