@@ -25,8 +25,8 @@ export type Trial = {
       ms: number[];
       attempts?: number;
       /**
-       * The round each time is from. A repeat takes the number of the round it
-       * replaced. A speed grade needs this for every task.
+       * The round each time is from. A repeat of one round takes that round’s
+       * number, and a new round keeps its own. A speed grade needs all of them.
        */
       rounds?: number[];
       /** How many repeated actions each time adds up. One unless it says eight. */
@@ -229,7 +229,7 @@ function checkRounds(rows: ReturnType<typeof gradedTasks>) {
     const [first, ...others] = series.map(({ ms, rounds = [] }) => {
       if (rounds.length !== ms.length || new Set(rounds).size !== ms.length)
         throw new Error("Missing round numbers: " + task);
-      return rounds.toSorted((a, b) => a - b).join();
+      return [...rounds].sort((a, b) => a - b).join();
     });
     if (others.some((rounds) => rounds !== first))
       throw new Error("Apps ran different rounds: " + task);
