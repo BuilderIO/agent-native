@@ -54,6 +54,7 @@ async function loadAcceptPendingWithPglite(
   pglite: Awaited<ReturnType<typeof createTestPglite>>,
 ) {
   vi.doMock("../db/client.js", () => ({
+    getEnclosingTransactionDbExec: () => undefined,
     getDbExec: () => createPgliteExec(pglite),
     isLocalDatabase: () => true,
   }));
@@ -77,7 +78,7 @@ describe("acceptPendingInvitationsForEmail (real pglite, concurrency)", () => {
   });
 
   it("processing the same invitation twice concurrently yields exactly one membership row", async () => {
-    const pglite = await createTestPglite();
+    const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     await seedOrgTables(pglite);
     await pglite
       .prepare(
@@ -128,7 +129,7 @@ describe("acceptPendingInvitationsForEmail (real pglite, concurrency)", () => {
   }, 15_000);
 
   it("a case-variant duplicate row does not block idempotent acceptance", async () => {
-    const pglite = await createTestPglite();
+    const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     await seedOrgTables(pglite);
     await pglite
       .prepare(

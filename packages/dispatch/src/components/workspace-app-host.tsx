@@ -1,6 +1,9 @@
 import { sendToAgentChatAndConfirm } from "@agent-native/core/client/agent-chat";
 import { agentNativePath } from "@agent-native/core/client/api-path";
-import { useFeatureFlag } from "@agent-native/core/client/feature-flags";
+import {
+  useFeatureFlag,
+  useFeatureFlagState,
+} from "@agent-native/core/client/feature-flags";
 import {
   useActionMutation,
   useActionQuery,
@@ -36,10 +39,11 @@ import {
   type WorkspaceAppFrameView,
 } from "../lib/workspace-app-frame-view";
 import {
-  isWorkspaceAppHostPageUrl,
+  isSameOriginWorkspaceApp,
   isWorkspaceSsoApp,
   isDispatchWorkspaceAppId,
   navigateToWorkspaceApp,
+  type NavigateToWorkspaceAppOptions,
   shouldOpenWorkspaceAppInTopWindow,
   workspaceAppRouteForChildPath,
   workspaceAppDirectHref,
@@ -140,7 +144,7 @@ export function usePrefetchChatFirstEmbedSession(): (
   return useCallback(
     (app, embedPath) => {
       if (typeof window === "undefined" || !embedPath.startsWith("/")) return;
-      if (isWorkspaceAppHostPageUrl(app, window.location.origin)) return;
+      if (isSameOriginWorkspaceApp(app, window.location.origin)) return;
       if (shouldOpenWorkspaceAppInTopWindow()) return;
       if (workspaceSsoEnabled && isWorkspaceSsoApp(app)) return;
       const input = buildChatFirstEmbedSessionInput(app.id, embedPath);
@@ -229,6 +233,52 @@ export interface WorkspaceAppChatRailProps {
   copy?: ChatFirstCopy;
   agentPageHref?: string;
   onFullscreenRequest?: () => void;
+  browserTabId?: string;
+}
+
+const CHILD_TAB_POLL_MS = 500;
+const CHILD_TAB_POLL_ATTEMPTS = 40;
+
+/**
+ * The tab id the app's chat requests must carry is the embedded frame's, not
+ * Dispatch's: apps share one database, so a `navigate:<tabId>` command written
+ * under Dispatch's own id is consumed by Dispatch's navigation state. Until the
+ * frame has adopted its claim the rail gets an id nobody consumes.
+ */
+export function useWorkspaceAppChildBrowserTab(): {
+  browserTabId: string;
+  onViewReaderChange: (read: WorkspaceAppViewReader) => () => void;
+} {
+  const [unclaimedId] = useState(() => crypto.randomUUID());
+  const [claimedId, setClaimedId] = useState<string | null>(null);
+  const onViewReaderChange = useCallback((read: WorkspaceAppViewReader) => {
+    let attempts = 0;
+    let stopped = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const retry = () => {
+      if (!stopped && attempts < CHILD_TAB_POLL_ATTEMPTS) {
+        timer = setTimeout(poll, CHILD_TAB_POLL_MS);
+      }
+    };
+    const poll = () => {
+      attempts += 1;
+      read(AbortSignal.timeout(CHILD_TAB_POLL_MS * 4))
+        .then((view) => {
+          if (stopped) return;
+          if (view?.childBrowserTabId) setClaimedId(view.childBrowserTabId);
+          else retry();
+        })
+        // coercion-ok: an unreadable frame stays unclaimed and the rail keeps its inert id.
+        .catch(retry);
+    };
+    poll();
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+      setClaimedId(null);
+    };
+  }, []);
+  return { browserTabId: claimedId ?? unclaimedId, onViewReaderChange };
 }
 
 export function WorkspaceAppChatRail({
@@ -238,6 +288,7 @@ export function WorkspaceAppChatRail({
   copy = defaultChatFirstCopy,
   agentPageHref,
   onFullscreenRequest,
+  browserTabId,
 }: WorkspaceAppChatRailProps) {
   const t = useT();
   const appChat = useWorkspaceAppChatApi(appId);
@@ -304,6 +355,7 @@ export function WorkspaceAppChatRail({
       isolateHistoryByScope
       apiUrl={appChat.apiUrl}
       agentChatSurface="app"
+      {...(browserTabId ? { browserTabId } : {})}
       showTabBar
       suppressInlineOpenApp
       dynamicSuggestions={false}
@@ -391,9 +443,16 @@ export type WorkspaceAppViewReader = (signal: AbortSignal) => Promise<
   | null
 >;
 
+type NavigateToTopWindow = (
+  href: string,
+  options?: NavigateToWorkspaceAppOptions,
+) => boolean | void;
+
 interface WorkspaceAppFrameProps {
   app: WorkspaceAppFrameApp;
-  navigateToTopWindow?: (href: string) => boolean | void;
+  navigateToTopWindow?: NavigateToTopWindow;
+  /** Leave Dispatch for the app's own address instead of embedding it. */
+  openDirectly?: boolean;
   embedPath?: string;
   initialPath?: string;
   onChildRouteChange?: (path: string) => void;
@@ -413,6 +472,7 @@ export function WorkspaceAppFrame({
   claimBrowserTab = false,
   chatSidebar = false,
   copy = defaultChatFirstCopy,
+  openDirectly = false,
 }: WorkspaceAppFrameProps) {
   const { resolvedTheme } = useTheme();
   const theme: WorkspaceAppTheme =
@@ -422,7 +482,12 @@ export function WorkspaceAppFrame({
           document.documentElement.classList.contains("dark")
         ? "dark"
         : "light";
-  const openInTopWindow = shouldOpenWorkspaceAppInTopWindow();
+  const isExplicitEmbeddedHostRoute =
+    typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).get("embedded") === "1";
+  const openInTopWindow =
+    !isExplicitEmbeddedHostRoute &&
+    (openDirectly || shouldOpenWorkspaceAppInTopWindow());
   const requestedPath = embedPath ?? initialPath;
   const [launchPath, setLaunchPath] = useState(requestedPath);
   const [completedNavigation, setCompletedNavigation] = useState({
@@ -470,8 +535,10 @@ export function WorkspaceAppFrame({
     setLoadedDocument(embedUrl ? { url: embedUrl } : null);
     if (isDirectFallback) setEmbedError(null);
   }, [embedUrl, isDirectFallback, postThemeToFrame]);
-  const workspaceSsoEnabled = useFeatureFlag(DISPATCH_WORKSPACE_SSO_FLAG.key);
-  const useWorkspaceSso = workspaceSsoEnabled && isWorkspaceSsoApp(app);
+  const workspaceSsoFlag = useFeatureFlagState(DISPATCH_WORKSPACE_SSO_FLAG.key);
+  const useWorkspaceSso = workspaceSsoFlag.enabled && isWorkspaceSsoApp(app);
+  const workspaceSsoPending =
+    workspaceSsoFlag.status === "loading" && isWorkspaceSsoApp(app);
   const createEmbedSession = useActionMutation<
     EmbedSessionResult,
     EmbedSessionInput
@@ -486,11 +553,11 @@ export function WorkspaceAppFrame({
     skipActionQueryInvalidation: true,
     timeoutMs: EMBED_SESSION_TIMEOUT_MS,
   });
-  const isHostPageUrl = isWorkspaceAppHostPageUrl(
+  const isSameOriginMount = isSameOriginWorkspaceApp(
     app,
     typeof window === "undefined" ? undefined : window.location.origin,
   );
-  const appUrl = isHostPageUrl ? null : (app.url ?? null);
+  const appUrl = app.url ?? null;
   const appHref = workspaceAppHref({
     id: app.id,
     name: app.name,
@@ -526,8 +593,8 @@ export function WorkspaceAppFrame({
   // the token the app answered none of 16 action calls with 200 and rendered its
   // failure copy; framed directly it answered all 16.
   // Keep the embedded presentation without the credential.
-  const hostPageDirectUrl = useMemo(() => {
-    if (!isHostPageUrl) return null;
+  const sameOriginDirectUrl = useMemo(() => {
+    if (!isSameOriginMount) return null;
     const targetPath = framePath;
     const href =
       targetPath !== undefined
@@ -540,14 +607,14 @@ export function WorkspaceAppFrame({
     // batching, and the plain app URL is what the existing direct fallback
     // already loads when a mint fails.
     return href || null;
-  }, [app.path, appHref, appUrl, framePath, isHostPageUrl]);
+  }, [app.path, appHref, appUrl, framePath, isSameOriginMount]);
 
   const embedInput = useMemo<EmbedSessionInput | null>(() => {
     if (framePath !== undefined) {
       return buildChatFirstEmbedSessionInput(app.id, framePath);
     }
     if (!appHref) return null;
-    if (isHostPageUrl) {
+    if (isSameOriginMount) {
       return buildChatFirstEmbedSessionInput(
         app.id,
         workspaceAppTargetPath({ homePath: app.homePath ?? null }),
@@ -558,10 +625,9 @@ export function WorkspaceAppFrame({
       ...(appUrl?.trim() ? { url: appHref } : { path: appHref }),
       chrome: "minimal",
     };
-  }, [app.homePath, app.id, appHref, appUrl, framePath, isHostPageUrl]);
+  }, [app.homePath, app.id, appHref, appUrl, framePath, isSameOriginMount]);
 
   useEffect(() => {
-    if (hostPageDirectUrl) return;
     if (openInTopWindow && useWorkspaceSso && embedInput) {
       setTopWindowNavigationFailed(false);
       return;
@@ -570,6 +636,7 @@ export function WorkspaceAppFrame({
       setTopWindowNavigationFailed(false);
       return;
     }
+    if (workspaceSsoPending) return;
     if (!topWindowHref) {
       setTopWindowNavigationFailed(true);
       return;
@@ -577,7 +644,8 @@ export function WorkspaceAppFrame({
 
     let didNavigate = false;
     try {
-      didNavigate = navigateToTopWindow(topWindowHref) !== false;
+      didNavigate =
+        navigateToTopWindow(topWindowHref, { replace: openDirectly }) !== false;
     } catch {
       didNavigate = false;
     }
@@ -585,29 +653,35 @@ export function WorkspaceAppFrame({
   }, [
     embedInput,
     navigateToTopWindow,
+    openDirectly,
     openInTopWindow,
     topWindowHref,
     useWorkspaceSso,
+    workspaceSsoPending,
   ]);
 
   useEffect(() => {
     setLoadedDocument(null);
     observedPath.current = null;
     childBrowserTabClaim.current = null;
-    if (hostPageDirectUrl) {
+    if (
+      sameOriginDirectUrl &&
+      (!openInTopWindow || topWindowNavigationFailed)
+    ) {
       if (claimBrowserTab) {
-        const url = new URL(hostPageDirectUrl, window.location.href);
+        const url = new URL(sameOriginDirectUrl, window.location.href);
         const id = crypto.randomUUID();
         url.searchParams.set(DISPATCH_CHILD_BROWSER_TAB_PARAM, id);
         childBrowserTabClaim.current = { startUrl: url.href, id };
         setEmbedUrl(url.href);
       } else {
-        setEmbedUrl(hostPageDirectUrl);
+        setEmbedUrl(sameOriginDirectUrl);
       }
       setEmbedError(null);
       setIsDirectFallback(false);
       return;
     }
+    if (sameOriginDirectUrl) return;
     const useTopWindowSso = openInTopWindow && useWorkspaceSso && !!embedInput;
     if (
       !embedInput ||
@@ -640,7 +714,10 @@ export function WorkspaceAppFrame({
         if (useTopWindowSso) {
           let didNavigate = false;
           try {
-            didNavigate = navigateToTopWindow(result.startUrl) !== false;
+            didNavigate =
+              navigateToTopWindow(result.startUrl, {
+                replace: openDirectly,
+              }) !== false;
           } catch {
             didNavigate = false;
           }
@@ -693,8 +770,9 @@ export function WorkspaceAppFrame({
     createWorkspaceSsoEmbedSession.mutateAsync,
     embedInput,
     framePath,
-    hostPageDirectUrl,
+    sameOriginDirectUrl,
     embedAttempt,
+    openDirectly,
     openInTopWindow,
     navigateToTopWindow,
     topWindowSsoAttemptKey,
@@ -767,7 +845,7 @@ export function WorkspaceAppFrame({
       return;
     }
     if (
-      hostPageDirectUrl &&
+      sameOriginDirectUrl &&
       navigateSameOriginWorkspaceApp(target, app.path, url)
     ) {
       finishNavigation(requestedPath, true);
@@ -798,7 +876,7 @@ export function WorkspaceAppFrame({
     appUrl,
     completedNavigation,
     embedUrl,
-    hostPageDirectUrl,
+    sameOriginDirectUrl,
     loadedDocument,
     requestedPathAccepted,
     openInTopWindow,
@@ -1084,11 +1162,15 @@ export function WorkspaceAppHost({
   navigateToTopWindow = navigateToWorkspaceApp,
   initialPath,
   onChildRouteChange,
+  onViewReaderChange,
+  claimBrowserTab,
 }: {
   appId?: string;
-  navigateToTopWindow?: (href: string) => boolean | void;
+  navigateToTopWindow?: NavigateToTopWindow;
   initialPath?: string;
   onChildRouteChange?: (path: string) => void;
+  onViewReaderChange?: (read: WorkspaceAppViewReader) => () => void;
+  claimBrowserTab?: boolean;
 }) {
   const t = useT();
   const workspaceAppsQuery = useActionQuery<WorkspaceAppSummary[]>(
@@ -1219,8 +1301,11 @@ export function WorkspaceAppHost({
           key={app.id}
           app={app}
           navigateToTopWindow={navigateToTopWindow}
+          openDirectly
           initialPath={initialPath}
           onChildRouteChange={onChildRouteChange}
+          onViewReaderChange={onViewReaderChange}
+          claimBrowserTab={claimBrowserTab}
         />
       </div>
     </div>
@@ -1263,6 +1348,8 @@ export function WorkspaceAppKeepAlive({
   activeAppId,
   initialPath,
   onChildRouteChange,
+  onViewReaderChange,
+  claimBrowserTab,
 }: {
   activeAppId: string | null;
   /**
@@ -1272,6 +1359,8 @@ export function WorkspaceAppKeepAlive({
    */
   initialPath?: string;
   onChildRouteChange?: (path: string) => void;
+  onViewReaderChange?: (read: WorkspaceAppViewReader) => () => void;
+  claimBrowserTab?: boolean;
 }) {
   const warmAppIds = useWarmWorkspaceAppIds("standalone", activeAppId);
   const renderedAppIds = useMemo(() => [...warmAppIds].sort(), [warmAppIds]);
@@ -1309,6 +1398,8 @@ export function WorkspaceAppKeepAlive({
               appId={appId}
               initialPath={active ? initialPath : pathByAppId[appId]}
               {...(active && onChildRouteChange ? { onChildRouteChange } : {})}
+              {...(active && onViewReaderChange ? { onViewReaderChange } : {})}
+              {...(active && claimBrowserTab ? { claimBrowserTab } : {})}
             />
           </div>
         );

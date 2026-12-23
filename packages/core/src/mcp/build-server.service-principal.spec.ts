@@ -2,6 +2,8 @@ import { Client } from "@modelcontextprotocol/client";
 import { InMemoryTransport } from "@modelcontextprotocol/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import "../agent/production-agent.js";
+import "../agent/jev-tool-prefetch.js";
 import { createToolSearchEntry } from "../agent/tool-search.js";
 import { defineAppConfig } from "../app-config/store.js";
 import {
@@ -393,8 +395,6 @@ describe("MCP tools/call for a service principal", () => {
   });
 
   it("ranks task search only for verified user identities with credentials", async () => {
-    await import("../agent/production-agent.js");
-    await import("../agent/jev-tool-prefetch.js");
     evaluateServicePrincipalMock.mockResolvedValue({ status: "not-service" });
     const cfg = config();
     const actions = cfg.actions!;

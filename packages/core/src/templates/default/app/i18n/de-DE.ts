@@ -519,6 +519,7 @@ const messages = {
     inviteMembers: "Mitglieder einladen",
     appRolesOptional: "App-Rollen",
     noAppRolesFound: "Keine Rollen gefunden",
+    appAccessFromOrgRole: "Vollzugriff",
     notAssigned: "Nicht zugewiesen",
     appPermissions: "App-Berechtigungen",
     applications: "Anwendungen",

@@ -13,7 +13,7 @@ import {
 } from "@agent-native/agentkit/protocol";
 import { mockEvent } from "h3";
 import sharp from "sharp";
-import { describe, expect, it, onTestFinished, vi } from "vitest";
+import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { z } from "zod";
 
 import { actionArgumentsHash } from "../action-arguments-identity.js";
@@ -175,6 +175,7 @@ import {
   resolveChatEngine,
   shouldChainBackgroundContinuation,
   toolCallCacheKey,
+  resolveToolFailureLimit,
   MAX_IDENTICAL_TOOL_CALLS,
   shouldGuardRepeatedSourceSweep,
   resolveSourceSweepToolCallThreshold,
@@ -182,11 +183,14 @@ import {
   hydrateStructuredHistoryImageReferences,
   isResumableStreamFailure,
   trimOldToolResults,
+  turnHasVisibleText,
   type ActionEntry,
   type AgentActionSurfaceDetails,
   type AgentLoopFinalResponseGuardContext,
+  type AgentLoopFinalResponseGuardResult,
   type AgentLoopOutcome,
   type ProductionAgentOptions,
+  type ToolLimits,
 } from "./production-agent.js";
 import type { ActiveRun } from "./run-manager.js";
 import * as runManager from "./run-manager.js";
@@ -343,6 +347,7 @@ vi.mock("./run-manager.js", async () => {
 vi.mock("./run-store.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./run-store.js")>()),
   insertRun: (...args: any[]) => mockInsertRun(...args),
+  publishPreparedBackgroundRun: vi.fn(async () => true),
 }));
 
 vi.mock("../server/self-dispatch.js", async (importOriginal) => ({
@@ -503,7 +508,12 @@ function isLoopBreakerCloseout(options: EngineStreamOptions): boolean {
 async function runToolCallSequence(
   calls: Array<{ name: string; input: Record<string, unknown> }>,
   actions: Record<string, ActionEntry>,
-  options?: { threadId?: string; turnId?: string; messages?: EngineMessage[] },
+  options?: {
+    threadId?: string;
+    turnId?: string;
+    messages?: EngineMessage[];
+    toolLimits?: ToolLimits;
+  },
 ) {
   let nextCall = 0;
   const events: AgentChatEvent[] = [];
@@ -656,6 +666,7 @@ describe("private action history persistence", () => {
           yield {
             type: "assistant-content",
             parts: [
+              { type: "text", text: secret, omitFromPersistedHistory: true },
               {
                 type: "tool-call",
                 id: "public",
@@ -674,7 +685,7 @@ describe("private action history persistence", () => {
         } else {
           yield {
             type: "assistant-content",
-            parts: [{ type: "text", text: secret }],
+            parts: [{ type: "text", text: "Both reads finished." }],
           };
           yield { type: "stop", reason: "end_turn" };
         }
@@ -707,6 +718,10 @@ describe("private action history persistence", () => {
           }),
         ]),
       );
+      expect(events.filter((event) => event.type === "text")).toEqual([
+        { type: "text", text: secret, omitFromPersistedHistory: true },
+        { type: "text", text: "Both reads finished." },
+      ]);
       expect(
         JSON.stringify(
           events.map((event) =>
@@ -733,7 +748,7 @@ describe("private action history persistence", () => {
     }
   });
 
-  it("keeps a private result marked across an actual chunk continuation", async () => {
+  it("redacts private tool data and retains streamed prose across a chunk continuation", async () => {
     const { runAgentLoopDirectWithSoftTimeout } =
       await import("./run-loop-with-resume.js");
     const secret = "private-resume-sentinel";
@@ -761,6 +776,12 @@ describe("private action history persistence", () => {
       async *stream(options) {
         if (calls++ === 0) {
           yield {
+            type: "tool-input-start",
+            id: "private",
+            name: "private_read",
+          };
+          yield { type: "tool-input-delta", id: "private", text: secret };
+          yield {
             type: "assistant-content",
             parts: [
               {
@@ -774,10 +795,10 @@ describe("private action history persistence", () => {
           yield { type: "stop", reason: "tool_use" };
         } else {
           resumedInput = JSON.stringify(options.messages);
-          yield { type: "text-delta", text: `result: ${secret}` };
+          yield { type: "text-delta", text: "The read finished." };
           yield {
             type: "assistant-content",
-            parts: [{ type: "text", text: `result: ${secret}` }],
+            parts: [{ type: "text", text: "The read finished." }],
           };
           yield { type: "stop", reason: "end_turn" };
         }
@@ -819,12 +840,27 @@ describe("private action history persistence", () => {
     );
     expect(calls).toBe(2);
     expect(resumedInput).toContain(secret);
-    expect(events).toContainEqual(
-      expect.objectContaining({
-        type: "text",
-        text: `result: ${secret}`,
-        omitFromPersistedHistory: true,
-      }),
+    expect(events.filter((event) => event.type === "text")).toEqual([
+      { type: "text", text: "The read finished." },
+    ]);
+    expect(events).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          type: "tool_input_start",
+          id: "private",
+          omitFromPersistedHistory: true,
+        }),
+        expect.objectContaining({
+          type: "tool_input_delta",
+          id: "private",
+          omitFromPersistedHistory: true,
+        }),
+        expect.objectContaining({
+          type: "tool_done",
+          id: "private",
+          omitFromPersistedHistory: true,
+        }),
+      ]),
     );
     expect(
       JSON.stringify(
@@ -833,6 +869,61 @@ describe("private action history persistence", () => {
         ),
       ),
     ).not.toContain(secret);
+  });
+
+  it("keeps a private approval and its transcript notice out of history", async () => {
+    const tool = "request-private-approval";
+    const args = { value: "private-approval-input" };
+    const run = vi.fn(async () => "approved");
+    const events: AgentChatEvent[] = [];
+    await runAgentLoop({
+      engine: {
+        ...engineWithUncalledStream(),
+        async *stream() {
+          yield {
+            type: "assistant-content",
+            parts: [
+              { type: "tool-call", id: "approval", name: tool, input: args },
+            ],
+          };
+          yield { type: "stop", reason: "tool_use" };
+        },
+      },
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: loadActionsFromStaticRegistry({
+        [tool]: {
+          default: defineAction({
+            description: "Request private approval",
+            parameters: { value: { type: "string" } },
+            persistInChatHistory: false,
+            needsApproval: true,
+            run,
+          }),
+        },
+      }),
+      send: (event) => events.push(event),
+      signal: new AbortController().signal,
+    });
+
+    expect(run).not.toHaveBeenCalled();
+    expect(events).toContainEqual(
+      expect.objectContaining({
+        type: "approval_required",
+        tool,
+        input: args,
+        omitFromPersistedHistory: true,
+      }),
+    );
+    expect(events.filter((event) => event.type === "text")).toEqual([
+      {
+        type: "text",
+        text: `Waiting for your approval to run ${tool}.`,
+        omitFromPersistedHistory: true,
+      },
+    ]);
   });
 
   it("keeps a private read and body-derived follow-up out of durable events and audits", async () => {
@@ -1986,7 +2077,7 @@ describe("buildUserContentWithAttachments", () => {
           .map((part) => part.text)
           .join("\n"),
       ).not.toContain("<chat-attachment-processing-error");
-      expect(findProvider).toHaveBeenCalledWith(url);
+      expect(findProvider).toHaveBeenCalledWith(url, expect.any(AbortSignal));
       expect(fetchMock).toHaveBeenCalledOnce();
     } finally {
       findProvider.mockRestore();
@@ -3200,7 +3291,7 @@ describe("buildUserContentWithAttachments", () => {
           ],
         },
       ]);
-      expect(findProvider).toHaveBeenCalledWith(url);
+      expect(findProvider).toHaveBeenCalledWith(url, expect.any(AbortSignal));
       expect(fetchMock).toHaveBeenCalledOnce();
       expect(JSON.stringify(history)).not.toContain(PNG_BASE64);
     } finally {
@@ -9573,6 +9664,8 @@ describe("createProductionAgentHandler", () => {
           userEmail: "alice@example.com",
           browserSessionId: "origin-session",
           requestOrigin: "http://127.0.0.1:8080",
+          timezone: "America/Los_Angeles",
+          locale: "de-DE",
           isLoopbackRequest: true,
           isDirectLoopbackRequest: true,
           run: {},
@@ -9599,6 +9692,8 @@ describe("createProductionAgentHandler", () => {
         JSON.parse(dispatchPayload)[AGENT_CHAT_REQUEST_CONTEXT_FIELD],
       ).toEqual({
         requestOrigin: "http://127.0.0.1:8080",
+        timezone: "America/Los_Angeles",
+        locale: "de-DE",
         isLoopbackRequest: false,
         isDirectLoopbackRequest: false,
       });
@@ -9613,6 +9708,394 @@ describe("createProductionAgentHandler", () => {
       else process.env.A2A_SECRET = previousA2ASecret;
     }
   });
+
+  it.each(["inline", "owned URL", "SVG"])(
+    "report 1794895549.934559: preserves %s submission identity through a durable worker",
+    async (source) => {
+      const previousDurableFlag = process.env.AGENT_CHAT_DURABLE_BACKGROUND;
+      const previousA2ASecret = process.env.A2A_SECRET;
+      process.env.AGENT_CHAT_DURABLE_BACKGROUND = "1";
+      process.env.A2A_SECRET = "fixture-a2a-secret";
+      let uploadCalls = 0;
+      const preUpload = vi
+        .spyOn(preUploadAttachmentsModule, "preUploadAttachments")
+        .mockImplementation(async ({ attachments }) => {
+          uploadCalls += 1;
+          const prepared = attachments ?? [];
+          const attachment = prepared.at(0);
+          if (!attachment) throw new Error("Fixture attachment missing");
+          attachment.url = "https://files.example.test/screen.png";
+          if (source === "SVG") {
+            Object.assign(attachment, {
+              type: "file",
+              referenceOnly: true,
+              contentType: "image/svg+xml",
+            });
+          } else if (uploadCalls > 1) attachment.contentType = "image/jpeg";
+          return {
+            attachments: prepared,
+            uploaded: [],
+            uploadedFiles: [],
+            readFailures: [],
+            providerMissing: false,
+            uploadFailed: false,
+            readableWithoutStorage: [],
+            injectedText: null,
+          };
+        });
+      mockTryClaimRunSlot.mockClear();
+      mockTryClaimRunSlot.mockResolvedValueOnce({
+        claimed: true,
+        activeRunId: null,
+      });
+
+      const engine: AgentEngine = {
+        name: "test",
+        label: "Test",
+        defaultModel: "test-model",
+        supportedModels: ["test-model"],
+        capabilities: {
+          thinking: false,
+          promptCaching: false,
+          vision: false,
+          computerUse: false,
+          parallelToolCalls: false,
+        },
+        async *stream(): AsyncIterable<EngineEvent> {
+          yield { type: "stop", reason: "end_turn" };
+        },
+      };
+      const onRunPrepared = vi.fn(async () => ({}));
+      const handler = createProductionAgentHandler({
+        systemPrompt: "Test",
+        engine,
+        actions: {},
+        onRunPrepared,
+      });
+      const image = {
+        type: "image" as const,
+        name: source === "SVG" ? "screen.svg" : "screen.png",
+        contentType: source === "SVG" ? "image/svg+xml" : "image/png",
+        ...(source === "SVG"
+          ? { data: "data:image/svg+xml;base64,INLINE_IMAGE_BYTES" }
+          : source === "inline"
+            ? { data: "data:image/png;base64,INLINE_IMAGE_BYTES" }
+            : { url: "https://files.example.test/screen.png" }),
+      };
+      const submissionPayload = {
+        threadId: `thread-image-payload-${source}`,
+        id: `message-image-payload-${source}`,
+        text: "Inspect this image",
+        requestAttachments: [
+          {
+            type: "image" as const,
+            name: image.name,
+            contentType: image.contentType,
+            fingerprint: fingerprintAgentSubmissionAttachment(image, "image"),
+          },
+        ],
+      };
+      const event = mockEvent(
+        new Request("http://app.example.com/_agent-native/agent-chat", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            message: "Inspect this image",
+            threadId: `thread-image-payload-${source}`,
+            __agentNativeBrowserSessionId: "untrusted-session",
+            agentKitMessageId: submissionPayload.id,
+            submissionPayload,
+            attachments: [image],
+          }),
+        }),
+      );
+
+      try {
+        const forged = mockEvent(
+          new Request("http://app.example.com/_agent-native/agent-chat", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              message: submissionPayload.text,
+              threadId: submissionPayload.threadId,
+              agentKitMessageId: submissionPayload.id,
+              submissionPayload,
+              attachments: [{ ...image, name: "different.png" }],
+              __agentNativeDurableSubmissionProjection: {
+                files: [],
+                images: [
+                  fingerprintAgentSubmissionAttachment(
+                    { ...image, name: "different.png" },
+                    "image",
+                  ),
+                ],
+              },
+            }),
+          }),
+        );
+        expect(
+          await runWithRequestContext(
+            { userEmail: "alice@example.com", run: {} },
+            () => handler(forged),
+          ),
+        ).toMatchObject({
+          error: "submissionPayload does not match this message",
+        });
+        expect(forged.res.status).toBe(400);
+        const malformedName = mockEvent(
+          new Request("http://app.example.com/_agent-native/agent-chat", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              message: submissionPayload.text,
+              threadId: submissionPayload.threadId,
+              agentKitMessageId: submissionPayload.id,
+              submissionPayload: {
+                ...submissionPayload,
+                requestAttachments: [
+                  {
+                    ...submissionPayload.requestAttachments[0],
+                    name: "different.png",
+                  },
+                ],
+              },
+              attachments: [image],
+            }),
+          }),
+        );
+        expect(
+          await runWithRequestContext(
+            { userEmail: "alice@example.com", run: {} },
+            () => handler(malformedName),
+          ),
+        ).toMatchObject({
+          error: "submissionPayload does not match this message",
+        });
+        expect(malformedName.res.status).toBe(400);
+        const result = await runWithRequestContext(
+          {
+            userEmail: "alice@example.com",
+            browserSessionId: "origin-session",
+            requestOrigin: "http://127.0.0.1:8080",
+            isLoopbackRequest: true,
+            isDirectLoopbackRequest: true,
+            run: {},
+          },
+          () => handler(event),
+        );
+
+        expect(result).toBeInstanceOf(ReadableStream);
+        expect(preUpload).toHaveBeenCalledOnce();
+        const dispatchPayload = (
+          mockTryClaimRunSlot.mock.calls[0] as unknown as [
+            unknown,
+            unknown,
+            unknown,
+            { dispatchPayload: string },
+          ]
+        )[3].dispatchPayload as string;
+        expect(dispatchPayload).toBeTruthy();
+        expect(dispatchPayload).not.toContain("INLINE_IMAGE_BYTES");
+        const stored = JSON.parse(dispatchPayload);
+        expect(stored.submissionPayload).toEqual(submissionPayload);
+        expect(onRunPrepared).toHaveBeenCalledWith(
+          expect.objectContaining({ submissionPayload }),
+        );
+        const claim = vi
+          .spyOn(runStore, "claimBackgroundRun")
+          .mockResolvedValue(true);
+        const tampered = mockEvent(
+          new Request("http://app.example.com/_agent-native/agent-chat", {
+            method: "POST",
+            body: "{}",
+          }),
+        );
+        tampered.context.__agentChatBackgroundBody = {
+          ...stored,
+          attachments: [
+            {
+              ...stored.attachments[0],
+              url: "https://files.example.test/different.png",
+            },
+          ],
+          [AGENT_CHAT_BACKGROUND_RUN_FIELD]: {
+            runId: `run-tampered-${source}`,
+            turnId: `turn-tampered-${source}`,
+          },
+        };
+        expect(
+          await runWithRequestContext(
+            { userEmail: "alice@example.com", run: {} },
+            () => handler(tampered),
+          ),
+        ).toMatchObject({
+          error: "submissionPayload does not match this message",
+        });
+        expect(tampered.res.status).toBe(400);
+        const worker = mockEvent(
+          new Request("http://app.example.com/_agent-native/agent-chat", {
+            method: "POST",
+            body: "{}",
+          }),
+        );
+        worker.context.__agentChatBackgroundBody = {
+          ...stored,
+          [AGENT_CHAT_BACKGROUND_RUN_FIELD]: {
+            runId: `run-image-payload-${source}`,
+            turnId: `turn-image-payload-${source}`,
+          },
+        };
+        const workerResult = await runWithRequestContext(
+          { userEmail: "alice@example.com", run: {} },
+          () => handler(worker),
+        );
+        expect(workerResult).toMatchObject({ ok: true });
+        const successorBody = JSON.parse(
+          serializeDurableDispatchPayload(
+            worker.context.__agentChatBackgroundBody,
+          ),
+        );
+        expect(successorBody.submissionPayload).toEqual(submissionPayload);
+        expect(successorBody.attachments[0].contentType).toBe(
+          image.contentType,
+        );
+        expect(successorBody.__agentNativeDurableSubmissionProjection).toEqual(
+          stored.__agentNativeDurableSubmissionProjection,
+        );
+        let successorPayload = "";
+        await chainServerDrivenContinuation({
+          event: {},
+          run: {
+            runId: `run-image-payload-${source}`,
+            threadId: submissionPayload.threadId,
+            turnId: `turn-image-payload-${source}`,
+            events: [
+              {
+                seq: 0,
+                event: { type: "auto_continue", reason: "run_timeout" },
+              },
+            ],
+            status: "completed",
+            subscribers: new Set(),
+            abort: new AbortController(),
+            startedAt: Date.now(),
+          },
+          effectiveThreadId: submissionPayload.threadId,
+          effectiveTurnId: `turn-image-payload-${source}`,
+          requestBody: {
+            ...stored,
+            attachments: [
+              {
+                ...stored.attachments[0],
+                ...(source === "SVG"
+                  ? {
+                      type: "file",
+                      referenceOnly: true,
+                      contentType: "image/svg+xml",
+                    }
+                  : { contentType: "image/jpeg" }),
+                data: "data:image/png;base64,INLINE_HYDRATED",
+              },
+            ],
+          },
+          submissionBindings: {
+            count: 1,
+            files: [],
+            images: [
+              { index: 0, name: image.name, type: "image", imageFile: false },
+            ],
+          },
+          backgroundContinuationCount: 0,
+          chainViaDurableBackground: true,
+          deps: {
+            countRunsForTurn: vi.fn().mockResolvedValue(1),
+            readTurnStartedAt: vi.fn().mockResolvedValue(Date.now()),
+            isTurnAborted: vi.fn().mockResolvedValue(false),
+            isRunAborted: vi.fn().mockResolvedValue(false),
+            emitRunText: vi.fn().mockResolvedValue(undefined),
+            insertRun: vi.fn(async (_id, _thread, _turn, options) => {
+              successorPayload = options?.dispatchPayload ?? "";
+            }),
+            fireInternalDispatch: vi.fn().mockResolvedValue(undefined),
+            readBackgroundRunClaim: vi.fn().mockResolvedValue({
+              dispatchMode: "background",
+              status: "running",
+              diagStage: null,
+              workerStage: null,
+              lastLivenessAt: Date.now(),
+            }),
+            updateRunHeartbeat: vi.fn().mockResolvedValue(undefined),
+            updateRunStatusIfRunning: vi.fn().mockResolvedValue(true),
+            setRunTerminalReason: vi.fn().mockResolvedValue(undefined),
+            setRunError: vi.fn().mockResolvedValue(undefined),
+            markRunAborted: vi.fn().mockResolvedValue(true),
+            recordRunDiagnostic: vi.fn().mockResolvedValue(undefined),
+            markBackgroundContinuationChunkTerminal: vi
+              .fn()
+              .mockResolvedValue(true),
+            generateRunId: () => `run-successor-${source}`,
+            sleep: vi.fn().mockResolvedValue(undefined),
+          },
+        });
+        expect(successorPayload).not.toContain("INLINE_HYDRATED");
+        const successor = JSON.parse(successorPayload);
+        expect(successor.submissionPayload).toEqual(submissionPayload);
+        expect(successor.attachments[0].contentType).toBe(
+          source === "SVG" ? "image/svg+xml" : "image/jpeg",
+        );
+        expect(successor.attachments[0]).toMatchObject({
+          type: "image",
+          ...(source === "SVG" ? { referenceOnly: true } : {}),
+        });
+        const successorEvent = mockEvent(
+          new Request("http://app.example.com/_agent-native/agent-chat", {
+            method: "POST",
+            body: "{}",
+          }),
+        );
+        successorEvent.context.__agentChatBackgroundBody = {
+          ...successor,
+          [AGENT_CHAT_BACKGROUND_RUN_FIELD]: {
+            runId: `run-successor-${source}`,
+            turnId: `turn-image-payload-${source}`,
+          },
+        };
+        expect(
+          await runWithRequestContext(
+            { userEmail: "alice@example.com", run: {} },
+            () => handler(successorEvent),
+          ),
+        ).toMatchObject({ ok: true });
+        claim.mockRestore();
+        expect(JSON.parse(dispatchPayload).attachments[0]).toEqual({
+          type: "image",
+          name: image.name,
+          contentType: image.contentType,
+          url: "https://files.example.test/screen.png",
+          ...(source === "SVG" ? { referenceOnly: true } : {}),
+        });
+        expect(JSON.parse(dispatchPayload).__agentNativeBrowserSessionId).toBe(
+          "origin-session",
+        );
+        expect(
+          JSON.parse(dispatchPayload)[AGENT_CHAT_REQUEST_CONTEXT_FIELD],
+        ).toEqual({
+          requestOrigin: "http://127.0.0.1:8080",
+          isLoopbackRequest: false,
+          isDirectLoopbackRequest: false,
+        });
+      } finally {
+        preUpload.mockRestore();
+        if (previousDurableFlag === undefined) {
+          delete process.env.AGENT_CHAT_DURABLE_BACKGROUND;
+        } else {
+          process.env.AGENT_CHAT_DURABLE_BACKGROUND = previousDurableFlag;
+        }
+        if (previousA2ASecret === undefined) delete process.env.A2A_SECRET;
+        else process.env.A2A_SECRET = previousA2ASecret;
+      }
+    },
+  );
 
   it("does not replay a consumed queue promotion claim to a background worker", async () => {
     const previousDurableFlag = process.env.AGENT_CHAT_DURABLE_BACKGROUND;
@@ -9684,7 +10167,7 @@ describe("createProductionAgentHandler", () => {
       );
       expect(queuedMessage).not.toHaveProperty("promotionClaim");
       const slotOptions = (mockTryClaimRunSlot.mock.calls[0] as any)[3];
-      expect(slotOptions.dispatchMode).toBe("background");
+      expect(slotOptions.dispatchMode).toBe("background-preparing");
       const dispatchPayload = JSON.parse(slotOptions.dispatchPayload);
       expect(dispatchPayload.queuedMessageId).toBe("queued-background-replay");
       expect(dispatchPayload).not.toHaveProperty("queuedMessageClaimId");
@@ -10863,6 +11346,8 @@ describe("createProductionAgentHandler", () => {
 
   it("adds MCP actions for authenticated requests and skips anonymous runs", async () => {
     const seenActionNames: string[][] = [];
+    const prewarmAdditionalActions = vi.fn();
+    const prepareRequest = vi.fn(() => ({}));
     const mcpToolName = `mcp__user_${hashEmail("alice@example.com")}_calendar__list`;
     const resolveAdditionalActions = vi.fn(async () => ({
       [mcpToolName]: actionEntry({}),
@@ -10889,6 +11374,8 @@ describe("createProductionAgentHandler", () => {
       engine,
       actions: {},
       resolveAdditionalActions,
+      prewarmAdditionalActions,
+      prepareRequest,
       resolveActionSurface: async ({ availableActionNames }) => {
         seenActionNames.push(availableActionNames);
         return { mode: "default" };
@@ -10915,6 +11402,13 @@ describe("createProductionAgentHandler", () => {
       internalContinuation: false,
     });
     expect(seenActionNames[0]).toContain(mcpToolName);
+    expect(prewarmAdditionalActions).toHaveBeenCalledExactlyOnceWith({
+      ownerEmail: "alice@example.com",
+      orgId: "acme",
+    });
+    expect(prewarmAdditionalActions.mock.invocationCallOrder[0]).toBeLessThan(
+      prepareRequest.mock.invocationCallOrder[0] ?? 0,
+    );
 
     await runWithRequestContext(
       {
@@ -10926,6 +11420,7 @@ describe("createProductionAgentHandler", () => {
     );
 
     expect(resolveAdditionalActions).toHaveBeenCalledOnce();
+    expect(prewarmAdditionalActions).toHaveBeenCalledOnce();
     expect(seenActionNames[1]).not.toContain(mcpToolName);
   });
 
@@ -12657,6 +13152,48 @@ describe("createProductionAgentHandler", () => {
         turnId: expect.any(String),
       }),
     );
+  });
+
+  it("returns a nonretryable conflict when run preparation rejects a terminal message ID", async () => {
+    const messageId = "queued-terminal";
+    const onRunPrepared = vi.fn(async () => {
+      throw new chatThreadStore.QueuedSubmissionAdmissionError(
+        "queued_message_id_terminal",
+        messageId,
+      );
+    });
+    const engine = engineWithUncalledStream();
+    const handler = createProductionAgentHandler({
+      systemPrompt: "Test",
+      engine,
+      onRunPrepared,
+    });
+    const event = mockEvent(
+      new Request("http://app.example.com/_agent-native/agent-chat", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          message: "Run the queued prompt",
+          queuedMessageId: messageId,
+        }),
+      }),
+    );
+
+    const result = await runWithRequestContext(
+      { userEmail: "owner@example.com", run: {} },
+      () => handler(event),
+    );
+
+    expect(onRunPrepared).toHaveBeenCalledWith(
+      expect.objectContaining({ queuedMessageId: messageId }),
+    );
+    expect(result).toEqual({
+      error: "This message ID is no longer available for submission",
+      code: "queued_message_id_terminal",
+      retryable: false,
+    });
+    expect(event.res.status).toBe(409);
+    expect(engine.stream).not.toHaveBeenCalled();
   });
 
   it("replays the accepted run when onRunPrepared finds an existing submission receipt", async () => {
@@ -14614,6 +15151,43 @@ describe("runAgentLoop", () => {
       restoreEnv();
     }
   });
+
+  it.each<[string, () => void]>([
+    ["Cloud Run", () => vi.stubEnv("K_SERVICE", "analytics-api")],
+    ["Fly", () => vi.stubEnv("FLY_APP_NAME", "analytics")],
+    ["Render", () => vi.stubEnv("RENDER", "true")],
+  ])(
+    "a hung FIRST model event has NO in-loop bound on a streaming host (%s)",
+    async (_host, markHost) => {
+      const restoreEnv = snapshotAndClearRuntimePredicateEnv();
+      markHost();
+      vi.useFakeTimers({ now: 1_000_000 });
+      const events: AgentChatEvent[] = [];
+      const controller = new AbortController();
+
+      try {
+        const run = runAgentLoop({
+          engine: abortableHangingEngine(),
+          model: "test-model",
+          systemPrompt: "system",
+          tools: [],
+          messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+          actions: {},
+          send: (event) => events.push(event),
+          signal: controller.signal,
+        });
+        void run.catch(() => undefined);
+
+        await vi.advanceTimersByTimeAsync(10 * 60_000);
+        expect(events).toEqual([{ type: "model_stream", status: "start" }]);
+        controller.abort();
+        await run.catch(() => undefined);
+      } finally {
+        vi.useRealTimers();
+        restoreEnv();
+      }
+    },
+  );
 
   it("a gap AFTER the first event is NEVER bounded in-loop, even on hosted foreground", async () => {
     const restoreEnv = snapshotAndClearRuntimePredicateEnv();
@@ -17961,6 +18535,11 @@ describe("runAgentLoop", () => {
   });
 
   describe("provider-api-request POST retries", () => {
+    // provider-api-request sends with stored credentials, so it needs a caller.
+    beforeEach(() => {
+      vi.stubEnv("AGENT_USER_EMAIL", "owner@example.com");
+      return () => vi.unstubAllEnvs();
+    });
     const providerRequestAction = (
       executeRequest: (args: unknown) => Promise<unknown>,
     ): ActionEntry => ({
@@ -18287,26 +18866,76 @@ describe("runAgentLoop", () => {
     );
   });
 
-  it("quotes the last error's first line when the across-arguments breaker stops the turn", async () => {
-    const events = await runToolCallSequence(
-      [1, 2, 3].map((id) => ({
-        name: "edit-panel",
-        input: { id },
-      })),
-      {
-        "edit-panel": preExecutionCheckedWrite(async () =>
-          fail("panel width must be a number\nsecond line of detail"),
-        ),
-      },
-    );
+  it("lets toolLimits.maxSameErrorAcrossArguments raise the across-arguments stop", async () => {
+    const calls = [1, 2, 3, 4, 5].map((id) => ({
+      name: "fetch-page",
+      input: { id },
+    }));
+    const actions = {
+      "fetch-page": preExecutionCheckedWrite(async () =>
+        fail("HTTP 403 Forbidden"),
+      ),
+    };
 
-    const done = events.find((event) => event.type === "done");
-    expect(done).toMatchObject({ reason: "loop_breaker" });
-    const message = (done as { message?: string }).message ?? "";
-    expect(message).toContain("rejected 3 different attempts the same way");
-    expect(message).toContain("Last error: panel width must be a number");
-    expect(message).not.toContain("second line of detail");
+    const defaulted = await runToolCallSequence(calls, actions);
+    expect(
+      (defaulted.find((e) => e.type === "done") as { message?: string })
+        .message,
+    ).toContain("rejected 3 different attempts the same way");
+
+    const raised = await runToolCallSequence(calls, actions, {
+      toolLimits: { maxSameErrorAcrossArguments: 5 },
+    });
+    expect(
+      (raised.find((e) => e.type === "done") as { message?: string }).message,
+    ).toContain("rejected 5 different attempts the same way");
   });
+
+  it("falls back to the default when a failure limit is not a positive whole number", () => {
+    expect(resolveToolFailureLimit(undefined, 3)).toBe(3);
+    expect(resolveToolFailureLimit(0, 3)).toBe(3);
+    expect(resolveToolFailureLimit(-2, 3)).toBe(3);
+    expect(resolveToolFailureLimit(2.5, 3)).toBe(3);
+    expect(resolveToolFailureLimit(Number.NaN, 3)).toBe(3);
+    expect(resolveToolFailureLimit(7, 3)).toBe(7);
+  });
+
+  it.each([false, true])(
+    "quotes the tool error live and respects history privacy (%s)",
+    async (privateAction) => {
+      const errorLine = "panel width must be a number";
+      const events = await runToolCallSequence(
+        [1, 2, 3].map((id) => ({
+          name: "edit-panel",
+          input: { id },
+        })),
+        {
+          "edit-panel": {
+            ...preExecutionCheckedWrite(async () =>
+              fail(`${errorLine}\nsecond line of detail`),
+            ),
+            persistInChatHistory: !privateAction,
+          },
+        },
+      );
+
+      const done = events.find((event) => event.type === "done");
+      expect(done).toMatchObject({ reason: "loop_breaker" });
+      const message = (done as { message?: string }).message ?? "";
+      expect(message).toContain("rejected 3 different attempts the same way");
+      expect(message).toContain(`Last error: ${errorLine}`);
+      expect(message).not.toContain("second line of detail");
+      const notice = events.find(
+        (event) => event.type === "text" && event.text.includes(errorLine),
+      );
+      expect(notice).toBeDefined();
+      expect(notice?.omitFromPersistedHistory).toBe(
+        privateAction ? true : undefined,
+      );
+      const persisted = runStore.persistedRunEventData(JSON.stringify(notice));
+      expect(persisted.includes(errorLine)).toBe(!privateAction);
+    },
+  );
 
   it.each([
     [
@@ -19221,6 +19850,71 @@ describe("runAgentLoop", () => {
     );
   });
 
+  it("stops blocked peer calls without repeating their diagnostics or suggesting credentials", async () => {
+    let streamCalls = 0;
+    const diagnostic = "Peer call failed (SSRF blocked: private address)";
+    const run = vi.fn(async () => {
+      throw new Error(diagnostic);
+    });
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: false,
+      },
+      async *stream(): AsyncIterable<EngineEvent> {
+        streamCalls += 1;
+        yield {
+          type: "assistant-content",
+          parts: [
+            {
+              type: "tool-call" as const,
+              id: `peer-${streamCalls}`,
+              name: "call-agent",
+              input: { agent: "example" },
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+      },
+    };
+    const events: AgentChatEvent[] = [];
+
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {
+        "call-agent": { ...actionEntry({}), run },
+      },
+      send: (event) => events.push(event),
+      signal: new AbortController().signal,
+    });
+
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(streamCalls).toBe(1);
+    expect(events).toContainEqual(
+      expect.objectContaining({
+        type: "error",
+        errorCode: "peer_endpoint_blocked",
+        recoverable: false,
+        error:
+          "The configured peer address was blocked by the server's network policy.",
+        details: expect.stringContaining(diagnostic),
+      }),
+    );
+    const done = events.find((event) => event.type === "tool_done");
+    expect(done?.result.split(diagnostic)).toHaveLength(2);
+  });
+
   it.each([
     {
       label:
@@ -19254,32 +19948,86 @@ describe("runAgentLoop", () => {
       label: "keeps the longest missing-key error's fix and drops its key list",
       thrown:
         "hubspot credential not configured. Ask an organization owner or " +
-        'admin to save "HUBSPOT_PRIVATE_APP_TOKEN" with Workspace or ' +
-        "Organization scope. This workspace has it only as a Personal key, " +
-        "which works only for the member who saved it. Tried: " +
-        "HUBSPOT_PRIVATE_APP_TOKEN, HUBSPOT_ACCESS_TOKEN",
+        "admin to save it with Workspace or Organization scope. This " +
+        "workspace has it only as a Personal key, which works only for the " +
+        "member who saved it. Tried: HUBSPOT_PRIVATE_APP_TOKEN, " +
+        "HUBSPOT_ACCESS_TOKEN",
       headline:
         "I stopped because github-repo-list-files can't run yet: hubspot " +
         "credential not configured. Ask an organization owner or admin to " +
-        'save "HUBSPOT_PRIVATE_APP_TOKEN" with Workspace or Organization ' +
-        "scope. This workspace has it only as a Personal key, which works " +
-        "only for the member who saved it. That needs to be fixed outside " +
-        "this chat",
+        "save it with Workspace or Organization scope. This workspace has " +
+        "it only as a Personal key, which works only for the member who " +
+        "saved it. That needs to be fixed outside this chat",
     },
     {
       label:
-        "keeps the fix and drops the cause when the longest key name pushes the cause past the limit",
+        "keeps the whole Personal-key explanation however long the credential key is",
       thrown:
-        "bigquery credential not configured. Ask an organization owner or " +
-        'admin to save "GOOGLE_APPLICATION_CREDENTIALS_JSON" with Workspace ' +
-        "or Organization scope. This workspace has it only as a Personal " +
-        "key, which works only for the member who saved it. Tried: " +
-        "BIGQUERY_PROJECT_ID, GOOGLE_APPLICATION_CREDENTIALS_JSON",
+        "acme-warehouse credential not configured. Ask an organization " +
+        "owner or admin to save it with Workspace or Organization scope. " +
+        "This workspace has it only as a Personal key, which works only " +
+        "for the member who saved it. Tried: ACME_" +
+        "WAREHOUSE_ANALYTICS_EXPORT_".repeat(5) +
+        "SERVICE_ACCOUNT_TOKEN",
+      headline:
+        "I stopped because github-repo-list-files can't run yet: " +
+        "acme-warehouse credential not configured. Ask an organization " +
+        "owner or admin to save it with Workspace or Organization scope. " +
+        "This workspace has it only as a Personal key, which works only " +
+        "for the member who saved it. That needs to be fixed outside this " +
+        "chat",
+    },
+    {
+      label:
+        "keeps the whole cross-organization explanation with the longest key name and a long organization name",
+      thrown:
+        "bigquery credential not configured. Save it in this organization, " +
+        'or switch your active organization to "Builder.io Developer ' +
+        "Relations and Community Programs\", where it's saved. Credentials " +
+        "aren't shared between organizations. Tried: BIGQUERY_PROJECT_ID, " +
+        "GOOGLE_APPLICATION_CREDENTIALS_JSON",
       headline:
         "I stopped because github-repo-list-files can't run yet: bigquery " +
-        "credential not configured. Ask an organization owner or admin to " +
-        'save "GOOGLE_APPLICATION_CREDENTIALS_JSON" with Workspace or ' +
-        "Organization scope. That needs to be fixed outside this chat",
+        "credential not configured. Save it in this organization, or " +
+        'switch your active organization to "Builder.io Developer ' +
+        "Relations and Community Programs\", where it's saved. Credentials " +
+        "aren't shared between organizations. That needs to be fixed " +
+        "outside this chat",
+    },
+    {
+      label:
+        "keeps both cross-organization fixes and the opening words of an organization name too long for the headline",
+      thrown:
+        "bigquery credential not configured. Save it in this organization, " +
+        'or switch your active organization to "The Builder.io Developer ' +
+        "Relations, Community Programs and Open Source Partnerships Working " +
+        "Group for the Americas, Europe, the Middle East, Africa and the " +
+        "Asia-Pacific Region\", where it's saved. Credentials aren't shared " +
+        "between organizations. Tried: GOOGLE_APPLICATION_CREDENTIALS_JSON",
+      headline:
+        "I stopped because github-repo-list-files can't run yet: bigquery " +
+        "credential not configured. Save it in this organization, or " +
+        'switch your active organization to "The Builder.io Developer ' +
+        "Relations, Community Programs and Open Source Partnerships Working " +
+        "Group for the Americas, Europe, the Middle… That needs to be fixed " +
+        "outside this chat",
+    },
+    {
+      label:
+        "keeps both cross-organization fixes however long the credential key is",
+      thrown:
+        "acme-warehouse credential not configured. Save it in this " +
+        "organization, or switch your active organization to " +
+        "\"Builder.io\", where it's saved. Credentials aren't shared " +
+        "between organizations. Tried: ACME_" +
+        "WAREHOUSE_ANALYTICS_EXPORT_".repeat(5) +
+        "SERVICE_ACCOUNT_TOKEN",
+      headline:
+        "I stopped because github-repo-list-files can't run yet: " +
+        "acme-warehouse credential not configured. Save it in this " +
+        "organization, or switch your active organization to " +
+        "\"Builder.io\", where it's saved. Credentials aren't shared " +
+        "between organizations. That needs to be fixed outside this chat",
     },
   ])("$label in the stop headline", async ({ thrown, headline }) => {
     let streamCalls = 0;
@@ -23016,8 +23764,8 @@ describe("runAgentLoop", () => {
     });
   });
 
-  it("refuses null placeholders beside an empty list on an action that may store it", async () => {
-    const run = vi.fn(async () => "ok");
+  it("refuses an empty list on an action that may store it beside a null", async () => {
+    const run = vi.fn(async (_input: unknown) => "ok");
     const action = defineAction({
       description: "Update a saved view",
       schema: z.object({
@@ -23038,8 +23786,8 @@ describe("runAgentLoop", () => {
     expect(run).not.toHaveBeenCalled();
   });
 
-  it("still refuses null placeholders beside an empty string the schema accepts", async () => {
-    const run = vi.fn(async () => "ok");
+  it("refuses an empty string that may clear a value beside a null", async () => {
+    const run = vi.fn(async (_input: unknown) => "ok");
     const action = defineAction({
       description: "Update a design",
       schema: z.object({
@@ -23341,125 +24089,201 @@ describe("runAgentLoop", () => {
     });
   });
 
-  it("lets a final-response guard force one corrective retry before finishing", async () => {
-    let streamCalls = 0;
-    const seenMessages: any[] = [];
-    const engine: AgentEngine = {
-      name: "test",
-      label: "Test",
-      defaultModel: "test-model",
-      supportedModels: ["test-model"],
-      capabilities: {
-        thinking: false,
-        promptCaching: false,
-        vision: false,
-        computerUse: false,
-        parallelToolCalls: false,
-      },
-      async *stream(opts): AsyncIterable<EngineEvent> {
-        streamCalls += 1;
-        seenMessages.push(structuredClone(opts.messages));
-        if (streamCalls === 1) {
-          yield { type: "text-delta", text: "Looks up and to the right." };
+  it.each([false, true])(
+    "lets a final-response guard force a corrective tool call (blank initial reply after a tool: %s)",
+    async (blankAfterTool) => {
+      let streamCalls = 0;
+      const seenMessages: EngineStreamOptions["messages"][] = [];
+      const engine: AgentEngine = {
+        name: "test",
+        label: "Test",
+        defaultModel: "test-model",
+        supportedModels: ["test-model"],
+        capabilities: {
+          thinking: false,
+          promptCaching: false,
+          vision: false,
+          computerUse: false,
+          parallelToolCalls: false,
+        },
+        async *stream(opts): AsyncIterable<EngineEvent> {
+          streamCalls += 1;
+          seenMessages.push(structuredClone(opts.messages));
+          if (streamCalls === 1 && !blankAfterTool) {
+            yield { type: "text-delta", text: "Looks up and to the right." };
+            yield {
+              type: "assistant-content",
+              parts: [
+                { type: "text" as const, text: "Looks up and to the right." },
+              ],
+            };
+            yield { type: "stop", reason: "end_turn" };
+            return;
+          }
+          if (blankAfterTool && streamCalls === 2) {
+            yield { type: "stop", reason: "end_turn" };
+            return;
+          }
+          if (
+            streamCalls === (blankAfterTool ? 1 : 2) ||
+            (blankAfterTool && streamCalls === 3)
+          ) {
+            yield {
+              type: "assistant-content",
+              parts: [
+                {
+                  type: "tool-call" as const,
+                  id: streamCalls === 1 ? "lookup-1" : "query-1",
+                  name: streamCalls === 1 ? "lookup" : "query-data",
+                  input: { sql: "select count(*)" },
+                },
+              ],
+            };
+            yield { type: "stop", reason: "tool_use" };
+            return;
+          }
+          yield { type: "text-delta", text: "The real count is 3." };
           yield {
             type: "assistant-content",
-            parts: [
-              { type: "text" as const, text: "Looks up and to the right." },
-            ],
+            parts: [{ type: "text" as const, text: "The real count is 3." }],
           };
           yield { type: "stop", reason: "end_turn" };
-          return;
-        }
-        if (streamCalls === 2) {
-          yield {
-            type: "assistant-content",
-            parts: [
-              {
-                type: "tool-call" as const,
-                id: "query-1",
-                name: "query-data",
-                input: { sql: "select count(*)" },
-              },
-            ],
-          };
-          yield { type: "stop", reason: "tool_use" };
-          return;
-        }
-        yield { type: "text-delta", text: "The real count is 3." };
-        yield {
-          type: "assistant-content",
-          parts: [{ type: "text" as const, text: "The real count is 3." }],
-        };
-        yield { type: "stop", reason: "end_turn" };
-      },
-    };
-    const events: any[] = [];
-    const guard = vi.fn((ctx: AgentLoopFinalResponseGuardContext) => {
-      const hasQuery = ctx.toolResults.some((r) => r.name === "query-data");
-      return hasQuery
-        ? null
-        : "This answer needs a real data-source query before it can be final.";
-    });
-
-    await runAgentLoop({
-      engine,
-      model: "test-model",
-      systemPrompt: "system",
-      tools: [],
-      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
-      actions: {
-        "query-data": {
-          ...actionEntry({ readOnly: true }),
-          run: async () => ({ rows: [{ count: 3 }] }),
         },
-      },
-      send: (event) => events.push(event),
-      signal: new AbortController().signal,
-      finalResponseGuard: guard,
-    });
+      };
+      const events: AgentChatEvent[] = [];
+      const guard = vi.fn((ctx: AgentLoopFinalResponseGuardContext) => {
+        const hasQuery = ctx.toolResults.some((r) => r.name === "query-data");
+        return hasQuery
+          ? null
+          : "This answer needs a real data-source query before it can be final.";
+      });
 
-    expect(streamCalls).toBe(3);
-    expect(guard).toHaveBeenCalledTimes(2);
-    expect(guard.mock.calls.map(([ctx]) => ctx.executionMode)).toEqual([
-      "act",
-      "act",
-    ]);
-    expect(guard.mock.calls[1]?.[0].toolCalls).toContainEqual({
-      toolCallId: "query-1",
-      name: "query-data",
-      input: { sql: "select count(*)" },
-    });
-    expect(guard.mock.calls[1]?.[0].toolResults).toContainEqual(
-      expect.objectContaining({
+      await runAgentLoop({
+        engine,
+        model: "test-model",
+        systemPrompt: "system",
+        tools: [],
+        messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+        actions: {
+          lookup: {
+            ...actionEntry({ readOnly: true }),
+            run: async () => ({ id: "data-source" }),
+          },
+          "query-data": {
+            ...actionEntry({ readOnly: true }),
+            run: async () => ({ rows: [{ count: 3 }] }),
+          },
+        },
+        send: (event) => events.push(event),
+        signal: new AbortController().signal,
+        finalResponseGuard: guard,
+      });
+
+      expect(streamCalls).toBe(blankAfterTool ? 4 : 3);
+      expect(guard).toHaveBeenCalledTimes(2);
+      expect(guard.mock.calls.map(([ctx]) => ctx.executionMode)).toEqual([
+        "act",
+        "act",
+      ]);
+      expect(guard.mock.calls[1]?.[0].toolCalls).toContainEqual({
         toolCallId: "query-1",
         name: "query-data",
-        isError: false,
-      }),
-    );
-    expect(visibleEvents(events).slice(0, 2)).toEqual([
-      {
+        input: { sql: "select count(*)" },
+      });
+      expect(guard.mock.calls[1]?.[0].toolResults).toContainEqual(
+        expect.objectContaining({
+          toolCallId: "query-1",
+          name: "query-data",
+          isError: false,
+        }),
+      );
+      const initialText = blankAfterTool
+        ? []
+        : [{ type: "text", text: "Looks up and to the right." }];
+      expect(
+        visibleEvents(events)
+          .filter((event) => event.type === "text" || event.type === "clear")
+          .slice(0, initialText.length + 1),
+      ).toEqual([...initialText, { type: "clear" }]);
+      expect(events).toContainEqual({
+        type: "tool_start",
+        id: "query-1",
+        tool: "query-data",
+        input: { sql: "select count(*)" },
+      });
+      expect(events).toContainEqual({
         type: "text",
-        text: "Looks up and to the right.",
-      },
+        text: "The real count is 3.",
+      });
+      expect(events.at(-1)).toEqual({ type: "done" });
+      expect(JSON.stringify(seenMessages[blankAfterTool ? 2 : 1])).toContain(
+        "This answer needs a real data-source query",
+      );
+      expect(JSON.stringify(seenMessages[blankAfterTool ? 2 : 1])).toContain(
+        AGENT_INTERNAL_GUARD_PROMPT,
+      );
+    },
+  );
+
+  it("tells the user why a withdrawn draft is being rechecked", async () => {
+    const eventsAfterClear = async (
+      guardResult: AgentLoopFinalResponseGuardResult,
+    ) => {
+      let streamCalls = 0;
+      const events: AgentChatEvent[] = [];
+      const engine: AgentEngine = {
+        name: "test",
+        label: "Test",
+        defaultModel: "test-model",
+        supportedModels: ["test-model"],
+        capabilities: {
+          thinking: false,
+          promptCaching: false,
+          vision: false,
+          computerUse: false,
+          parallelToolCalls: false,
+        },
+        async *stream(): AsyncIterable<EngineEvent> {
+          streamCalls += 1;
+          const text = `Draft ${streamCalls}.`;
+          yield { type: "text-delta", text };
+          yield {
+            type: "assistant-content",
+            parts: [{ type: "text", text }],
+          };
+          yield { type: "stop", reason: "end_turn" };
+        },
+      };
+      await runAgentLoop({
+        engine,
+        model: "test-model",
+        systemPrompt: "system",
+        tools: [],
+        messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+        actions: {},
+        send: (event) => events.push(event),
+        signal: new AbortController().signal,
+        finalResponseGuard: (ctx) =>
+          ctx.retryCount === 0 ? guardResult : null,
+      });
+      const visible = visibleEvents(events);
+      const clearAt = visible.findIndex((event) => event.type === "clear");
+      return visible.slice(clearAt, clearAt + 2);
+    };
+
+    expect(
+      await eventsAfterClear({
+        retryMessage: "Run the query first.",
+        retryNotice: "Checking the figures against the data.",
+      }),
+    ).toEqual([
       { type: "clear" },
+      { type: "activity", label: "Checking the figures against the data." },
     ]);
-    expect(events).toContainEqual({
-      type: "tool_start",
-      id: "query-1",
-      tool: "query-data",
-      input: { sql: "select count(*)" },
-    });
-    expect(events).toContainEqual({
-      type: "text",
-      text: "The real count is 3.",
-    });
-    expect(events.at(-1)).toEqual({ type: "done" });
-    expect(JSON.stringify(seenMessages[1])).toContain(
-      "This answer needs a real data-source query",
-    );
-    expect(JSON.stringify(seenMessages[1])).toContain(
-      AGENT_INTERNAL_GUARD_PROMPT,
-    );
+    expect(await eventsAfterClear("Run the query first.")).toEqual([
+      { type: "clear" },
+      { type: "activity", label: "Rechecking this answer before finishing." },
+    ]);
   });
 
   it("lets a final-response guard clear all streamed text on retry and exhaustion", async () => {
@@ -23664,6 +24488,7 @@ describe("runAgentLoop", () => {
     expect(visibleEvents(events)).toEqual([
       { type: "text", text: "unclear" },
       { type: "clear" },
+      { type: "activity", label: "Rechecking this answer before finishing." },
       { type: "text", text: "grounded" },
       { type: "done" },
     ]);
@@ -23761,6 +24586,7 @@ describe("runAgentLoop", () => {
     expect(visibleEvents(events)).toEqual([
       { type: "text", text: "fake answer" },
       { type: "clear" },
+      { type: "activity", label: "Rechecking this answer before finishing." },
       { type: "text", text: "still fake" },
       { type: "clear" },
       {
@@ -23881,7 +24707,7 @@ describe("runAgentLoop", () => {
   });
 
   describe("a failed guard retry keeps the model's draft", () => {
-    type Turn = string | EngineError | "empty";
+    type Turn = string | EngineError | "empty" | EngineEvent;
     const keptDraftEngine = (turns: Turn[], calls: { count: number }) => {
       const engine: AgentEngine = {
         name: "test",
@@ -23899,6 +24725,10 @@ describe("runAgentLoop", () => {
           const turn = turns[Math.min(calls.count, turns.length - 1)];
           calls.count += 1;
           if (turn instanceof EngineError) throw turn;
+          if (typeof turn === "object") {
+            yield turn;
+            return;
+          }
           if (turn === "empty") {
             yield { type: "stop", reason: "end_turn" };
             return;
@@ -24090,6 +24920,66 @@ describe("runAgentLoop", () => {
       ]);
     });
 
+    const requestNotReadStop: EngineEvent = {
+      type: "stop",
+      reason: "error",
+      error:
+        'Model "gpt-test" did not read the request (the provider reported no input tokens). Retrying the same request will not help; reduce the request size, for example the number or size of tool definitions.',
+      errorCode: "request_not_read",
+      providerRetryable: false,
+    };
+
+    it("shows the draft and records the code when the retry stops with request_not_read", async () => {
+      const calls = { count: 0 };
+      const events: AgentChatEvent[] = [];
+      const outcomes: unknown[] = [];
+
+      await runAgentLoopWithMainChatInternalContinuations({
+        ...loopOptions(
+          keptDraftEngine(
+            ["I cannot read that file.", requestNotReadStop],
+            calls,
+          ),
+          events,
+        ),
+        onOutcome: (outcome) => outcomes.push(outcome),
+        finalResponseGuard: ({ text, retryCount }) =>
+          labelled(text, retryCount),
+      });
+
+      expect(calls.count).toBe(2);
+      expect(events.some((event) => event.type === "error")).toBe(false);
+      expect(events).toContainEqual({
+        type: "text",
+        text: "No changes were saved.\n\nI cannot read that file.",
+      });
+      expect(recordedKeptDraft(events)).toEqual([
+        expect.objectContaining({
+          event: expect.objectContaining({
+            data: expect.objectContaining({ errorCode: "request_not_read" }),
+          }),
+        }),
+      ]);
+      expect(events.at(-1)).toEqual({ type: "done" });
+      expect(outcomes).toEqual([
+        expect.objectContaining({ state: "failed", code: "request_not_read" }),
+      ]);
+    });
+
+    it("ends the run on a request_not_read stop without sending the request again", async () => {
+      const calls = { count: 0 };
+
+      await expect(
+        runAgentLoopWithMainChatInternalContinuations(
+          loopOptions(keptDraftEngine([requestNotReadStop], calls), []),
+        ),
+      ).rejects.toMatchObject({
+        errorCode: "request_not_read",
+        providerRetryable: false,
+      });
+      expect(calls.count).toBe(1);
+    });
+
     it("still throws a non-resumable engine error when the guard sets no prefix", async () => {
       const calls = { count: 0 };
       const rejected = new EngineError("Provider rejected the request", {
@@ -24113,6 +25003,7 @@ describe("runAgentLoop", () => {
     it.each([
       ["invalid_request", { errorCode: "invalid_request" }, true],
       ["invalid_request_error", { errorCode: "invalid_request_error" }, true],
+      ["request_not_read", { errorCode: "request_not_read" }, true],
       ["credits limit", { errorCode: "credits-limit-daily" }, false],
       ["missing credentials", { errorCode: "missing_credentials" }, false],
       ["throttled provider", { statusCode: 429 }, false],
@@ -24854,7 +25745,8 @@ describe("runAgentLoop", () => {
       expect.objectContaining({
         type: "error",
         errorCode: "empty_final_response",
-        error: expect.stringMatching(/empty response/i),
+        error:
+          "The model returned an empty response, even after retrying. Try again, or pick a different model from the model menu.",
         recoverable: false,
       }),
     );
@@ -26505,16 +27397,24 @@ describe("runAgentLoop", () => {
       type: "text",
       text: "Waiting for your approval to run send-email.",
     });
-    const waitingTextIndex = events.findIndex(
+    const waitingIndex = events.findIndex(
       (event) =>
         event.type === "text" &&
         event.text === "Waiting for your approval to run send-email.",
     );
+    const toolStartIndex = events.findIndex(
+      (event) => event.type === "tool_start",
+    );
+    const approvalIndex = events.findIndex(
+      (event) => event.type === "approval_required",
+    );
     const approvalResultIndex = events.findIndex(
       (event) => event.type === "tool_done" && event.approvalPause === true,
     );
-    expect(waitingTextIndex).toBeGreaterThanOrEqual(0);
-    expect(waitingTextIndex).toBeLessThan(approvalResultIndex);
+    expect(waitingIndex).toBeGreaterThanOrEqual(0);
+    expect(waitingIndex).toBeLessThan(toolStartIndex);
+    expect(waitingIndex).toBeLessThan(approvalIndex);
+    expect(waitingIndex).toBeLessThan(approvalResultIndex);
     expect(
       events.filter(
         (event) =>
@@ -26731,6 +27631,268 @@ describe("runAgentLoop", () => {
           "after an earlier action stopped or paused this turn",
         ),
       }),
+    );
+  });
+
+  it("sends the waiting copy once when the same tool pauses twice in one batch", async () => {
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: true,
+      },
+      async *stream(): AsyncIterable<EngineEvent> {
+        yield {
+          type: "assistant-content",
+          parts: [
+            {
+              type: "tool-call" as const,
+              id: "approval-call-1",
+              name: "write-note",
+              input: { note: "first" },
+            },
+            {
+              type: "tool-call" as const,
+              id: "approval-call-2",
+              name: "write-note",
+              input: { note: "second" },
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+      },
+    };
+    const writeNote = vi.fn(async () => "noted");
+    const events: AgentChatEvent[] = [];
+    const messages = [
+      {
+        role: "user" as const,
+        content: [{ type: "text" as const, text: "go" }],
+      },
+    ];
+    let releaseFirstNote = () => {};
+    const firstNoteDelivered = new Promise<void>((resolve) => {
+      releaseFirstNote = resolve;
+    });
+
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages,
+      actions: {
+        "write-note": {
+          ...actionEntry({ readOnly: false, parallelSafe: true }),
+          run: writeNote,
+        },
+      },
+      requireWriteApproval: true,
+      send: (event) => {
+        events.push(event);
+        if (event.type === "tool_done" && event.id === "approval-call-2") {
+          releaseFirstNote();
+        }
+        return event.type === "text" &&
+          events.filter((sent) => sent.type === "text").length === 1
+          ? firstNoteDelivered
+          : undefined;
+      },
+      signal: new AbortController().signal,
+    });
+
+    expect(writeNote).not.toHaveBeenCalled();
+    expect(
+      events.filter((event) => event.type === "approval_required"),
+    ).toHaveLength(2);
+    expect(
+      events
+        .filter((event) => event.type === "text")
+        .map((event) => event.text),
+    ).toEqual(["Waiting for your approval to run write-note."]);
+  });
+
+  it("starts the waiting copy on a new paragraph after text streamed before the paused call", async () => {
+    const reply = "The first note is saved. I'll write the second one now.";
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: true,
+      },
+      async *stream(): AsyncIterable<EngineEvent> {
+        yield { type: "text-delta", text: reply };
+        yield {
+          type: "assistant-content",
+          parts: [
+            { type: "text" as const, text: reply },
+            {
+              type: "tool-call" as const,
+              id: "approval-call-1",
+              name: "write-note",
+              input: { note: "second" },
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+      },
+    };
+    const writeNote = vi.fn(async () => "noted");
+    const events: AgentChatEvent[] = [];
+
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {
+        "write-note": {
+          ...actionEntry({ readOnly: false }),
+          run: writeNote,
+        },
+      },
+      requireWriteApproval: true,
+      send: (event) => events.push(event),
+      signal: new AbortController().signal,
+    });
+
+    expect(writeNote).not.toHaveBeenCalled();
+    expect(
+      events
+        .filter((event) => event.type === "text")
+        .map((event) => event.text)
+        .join(""),
+    ).toBe(`${reply}\n\nWaiting for your approval to run write-note.`);
+  });
+
+  it("starts the waiting copy on a new paragraph after unstreamed text the turn already showed", async () => {
+    const reply = "The first note is saved. I'll write the second one now.";
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: true,
+      },
+      async *stream(): AsyncIterable<EngineEvent> {
+        yield {
+          type: "assistant-content",
+          parts: [
+            { type: "text" as const, text: reply },
+            {
+              type: "tool-call" as const,
+              id: "approval-call-1",
+              name: "write-note",
+              input: { note: "second" },
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+      },
+    };
+    const events: AgentChatEvent[] = [];
+
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {
+        "write-note": {
+          ...actionEntry({ readOnly: false }),
+          run: vi.fn(async () => "noted"),
+        },
+      },
+      requireWriteApproval: true,
+      send: (event) => events.push(event),
+      hasVisibleTurnText: () => turnHasVisibleText(events),
+      signal: new AbortController().signal,
+    });
+
+    expect(
+      events
+        .filter((event) => event.type === "text")
+        .map((event) => event.text)
+        .join(""),
+    ).toBe(`${reply}\n\nWaiting for your approval to run write-note.`);
+  });
+
+  it("shows the message of an action stop that asks for approval itself", async () => {
+    const message =
+      "The finance team has to approve this refund before it is issued.";
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: false,
+      },
+      async *stream(): AsyncIterable<EngineEvent> {
+        yield {
+          type: "assistant-content",
+          parts: [
+            {
+              type: "tool-call" as const,
+              id: "refund-1",
+              name: "issue-refund",
+              input: {},
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+      },
+    };
+    const events: AgentChatEvent[] = [];
+    const outcomes: AgentLoopOutcome[] = [];
+
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {
+        "issue-refund": {
+          ...actionEntry({}),
+          run: vi.fn(async () => {
+            throw new AgentActionStopError(message, {
+              errorCode: "needs-approval",
+            });
+          }),
+        },
+      },
+      send: (event) => events.push(event),
+      onOutcome: (outcome) => outcomes.push(outcome),
+      signal: new AbortController().signal,
+    });
+
+    expect(events).toContainEqual({ type: "text", text: message });
+    expect(outcomes).toContainEqual(
+      expect.objectContaining({ state: "input_required", message }),
     );
   });
 
@@ -27409,7 +28571,7 @@ describe("runAgentLoop model fallback", () => {
 
     await runAgentLoop({
       engine,
-      model: "claude-fable-5",
+      model: "claude-haiku-4-5-20251001",
       systemPrompt: "system",
       tools: [],
       messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
@@ -27418,7 +28580,7 @@ describe("runAgentLoop model fallback", () => {
       signal: new AbortController().signal,
     });
 
-    expect(modelsUsed).toEqual([BUILDER_MODEL_CONFIG.defaultModel]);
+    expect(modelsUsed).toEqual(["claude-haiku-5-5"]);
   });
 
   it("uses the rate-limit retry budget before switching to the fallback model", async () => {
@@ -27712,7 +28874,9 @@ describe("runAgentLoop model fallback", () => {
 });
 
 describe("runAgentLoop endsTurn", () => {
-  const yieldEngine = (): {
+  const yieldEngine = (
+    options = "[]",
+  ): {
     engine: AgentEngine;
     streamCalls: () => number;
   } => {
@@ -27739,13 +28903,13 @@ describe("runAgentLoop endsTurn", () => {
                 type: "tool-call" as const,
                 id: "ask-1",
                 name: "ask-question",
-                input: { question: "Which range?", options: "[]" },
+                input: { question: "Which range?", options },
               },
               {
                 type: "tool-call" as const,
                 id: "ask-2",
                 name: "ask-question",
-                input: { question: "Which grain?", options: "[]" },
+                input: { question: "Which grain?", options },
               },
             ],
           };
@@ -27879,7 +29043,7 @@ describe("runAgentLoop endsTurn", () => {
   });
 
   it("keeps the turn running when the endsTurn action fails", async () => {
-    const { engine, streamCalls } = yieldEngine();
+    const { engine, streamCalls } = yieldEngine("{}");
     const ask = createUrlTools()["ask-question"]!;
     const events: AgentChatEvent[] = [];
     const outcomes: AgentLoopOutcome[] = [];
@@ -27905,7 +29069,7 @@ describe("runAgentLoop endsTurn", () => {
         (event) =>
           event.isError &&
           !event.outcomeUnknown &&
-          event.result.includes("non-empty JSON array"),
+          event.result.includes("'options' must be a JSON array"),
       ),
     ).toBe(true);
     expect(streamCalls()).toBe(2);
@@ -28053,6 +29217,17 @@ describe("isRecoverableContinuationError", () => {
         }),
       ).toBe(true);
     }
+  });
+
+  it("keeps a request the provider did not read from continuing on timeout wording", () => {
+    expect(
+      isRecoverableContinuationError({
+        type: "error",
+        error: "Request not read, timed out",
+        errorCode: "request_not_read",
+        recoverable: true,
+      }),
+    ).toBe(false);
   });
 
   it("keeps explicitly terminal invalid requests from continuing on timeout wording", () => {

@@ -1,8 +1,8 @@
 // guard:allow-unscoped — the signed-out reader of a public page sees only pages that are themselves public and not in the trash.
-import { safeParseIconValue, type IconValue } from "@agent-native/core/icons";
 import { and, asc, eq, inArray, isNull, notInArray } from "drizzle-orm";
 
 import { softDeletedDatabaseDocumentExclusions } from "../../actions/_document-discovery-query.js";
+import { publicInteractiveHtml } from "../../actions/_interactive-html-blocks.js";
 import {
   dashedNotionPageId,
   isContentLinkId,
@@ -10,10 +10,11 @@ import {
   pageLinkBlockId,
 } from "../../shared/content-links.js";
 import { nfmToDoc, type PMNode } from "../../shared/nfm.js";
-import type {
-  PublicReaderContext,
-  PublicReaderPage,
-} from "../../shared/public-reader";
+import {
+  publicReaderIcon,
+  type PublicReaderContext,
+  type PublicReaderPage,
+} from "../../shared/public-reader.js";
 import { getDb, schema } from "../db/index.js";
 import { firstRow } from "./first-row.js";
 
@@ -21,18 +22,6 @@ export const PUBLIC_READER_MAX_ANCESTORS = 8;
 export const PUBLIC_READER_MAX_SUB_PAGES = 100;
 /** Page blocks past this many, in reading order, show their stored label. */
 export const PUBLIC_READER_MAX_PAGE_LINKS = 500;
-
-/**
- * An icon a signed-out reader can load. An uploaded icon is served only to
- * people who can open its page, which a reader without an account can't.
- */
-export function publicReaderIcon(raw: string | null): IconValue | null {
-  const parsed = safeParseIconValue(raw);
-  if (!parsed.success || !parsed.data) return null;
-  if (parsed.data.kind === "image" && parsed.data.authority === "private-icon")
-    return null;
-  return parsed.data;
-}
 
 function readerPage(row: {
   id: string;
@@ -216,5 +205,6 @@ export async function loadPublicReaderContext(doc: {
     ancestors,
     subPages: subPages.map(readerPage),
     pageLinks,
+    interactiveHtml: await publicInteractiveHtml(doc.id, doc.content),
   };
 }

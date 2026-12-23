@@ -115,7 +115,7 @@ export const CustomIndicator: Story = {
   render: (args) => (
     <Field>
       <FieldLabel>
-        <Checkbox {...args} defaultChecked={false}>
+        <Checkbox {...args} defaultChecked>
           <CheckboxIndicator>
             <IconStarFilled aria-hidden />
           </CheckboxIndicator>
@@ -128,6 +128,9 @@ export const CustomIndicator: Story = {
     const checkbox = canvas.getByRole("checkbox", { name: "Favorite" });
     await userEvent.tab();
     await expect(checkbox).toHaveFocus();
+    await expect(checkbox).toBeChecked();
+    await userEvent.keyboard(" ");
+    await expect(checkbox).not.toBeChecked();
     await userEvent.keyboard(" ");
     await expect(checkbox).toBeChecked();
     await expect(
@@ -135,5 +138,7 @@ export const CustomIndicator: Story = {
     ).toBeVisible();
     await userEvent.click(canvas.getByText("Favorite"));
     await expect(checkbox).not.toBeChecked();
+    await userEvent.click(canvas.getByText("Favorite"));
+    await expect(checkbox).toBeChecked();
   },
 };

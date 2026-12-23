@@ -9,6 +9,7 @@ export interface WriteReceiptGuard {
   fallbackMessage: string;
   exhaustedDraftPrefix: string;
   maxRetries: number;
+  retryNotice: string;
 }
 
 const MAX_SUMMARY_CHARS = 200;
@@ -200,6 +201,7 @@ export function writeReceiptGuard(
     fallbackMessage: `Write check:\n${block}`,
     exhaustedDraftPrefix: `Write check:\n${block}`,
     maxRetries: needsRetry && !alreadyRetried ? 1 : 0,
+    retryNotice: "Checking that the changes were saved.",
   };
 }
 
@@ -217,6 +219,8 @@ export function mergeFinalResponseGuards(
   return {
     retryMessage: `${receipt.retryMessage}\n\n${appGuard.retryMessage}`,
     maxRetries: Math.max(receipt.maxRetries, appGuard.maxRetries ?? 1),
+    retryNotice:
+      receipt.maxRetries > 0 ? receipt.retryNotice : appGuard.retryNotice,
     ...(appGuard.expandToolSurface ? { expandToolSurface: true } : {}),
     ...(appGuard.exhaustedDraftPrefix
       ? {

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { isActionContractError } from "../action.js";
+import { isActionContractError, isAuthoredActionError } from "../action.js";
 import { isSaveConflict, SAVE_CONFLICT_ERROR_CODE } from "./index.js";
 import {
   changedRowCount,
@@ -47,6 +47,7 @@ describe("saveConflict", () => {
   it("is a 409 contract error that carries the current value", () => {
     const error = saveConflict("form_fields", { a: 1 }, "r1");
     expect(isActionContractError(error)).toBe(true);
+    expect(isAuthoredActionError(error)).toBe(false);
     expect(isSaveConflict(error)).toBe(true);
     expect(error.statusCode).toBe(409);
     expect(error.errorCode).toBe(SAVE_CONFLICT_ERROR_CODE);

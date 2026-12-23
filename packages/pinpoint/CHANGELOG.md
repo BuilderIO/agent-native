@@ -1,5 +1,158 @@
 # @agent-native/pinpoint
 
+## 0.1.144
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.143
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.142
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.141
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.140
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.139
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.138
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.137
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.136
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.135
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.134
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.133
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.132
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.131
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.130
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.129
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.128
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 605687b: Requires zod ^4.6.7, which builds schemas about 2.5x faster at server startup. Provider tool schemas still send tuples open (zod 4.6 closes them with `items: false` and `maxItems`), and action input errors still name the field that failed inside a union, which zod 4.6 otherwise reports as "Invalid input". `flattenUnionIssues` is exported from `@agent-native/core/action` for apps that report zod issues themselves.
+
+## 0.1.127
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.126
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.125
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.124
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.123
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- d70dc40: Switch workspace and `agent-native typecheck` CLI typechecking to native `tsgo` when available, falling back to `tsc`.
+- 52757ad: Upgrade Vitest and `@vitest/*` packages to `5.1.2` and align workspace packages onto the pnpm catalog.
+
+## 0.1.122
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.121
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.120
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.1.119
 
 ### Patch Changes
@@ -448,157 +601,6 @@
 - Release all public npm packages with a patch version bump.
 
 ## 0.1.45
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.44
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.43
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.42
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.41
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.40
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.39
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.38
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.37
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.36
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.35
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.34
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.33
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.32
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.31
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 4776e61: Reduce CI lint warnings with safer type narrowing, callback binding, and explicit async intent.
-
-## 0.1.30
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.29
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.28
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.27
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.26
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.25
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.24
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.23
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.22
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.21
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.20
 
 ### Patch Changes
 

@@ -116,7 +116,7 @@ export function createToolSearchEntry(
   return frameworkMcpTool({
     tool: {
       description:
-        "Find actions and connected MCP tools by what they do or by exact name. The system prompt's Tool index lists every deferred tool name grouped by topic; loading several exact names in one call is the fastest path. A targeted search returns concise details and adds matches allowed in the current mode, with their full schemas, to the NEXT model step, not this one, so request every tool you need in one call (`queries` and/or `names`) and call them on the next step. If every match is already callable, call it directly instead of searching again. Results rank by words, not intent: before calling one marked `destructive`, confirm the user wants that change. Omit query for a bounded alphabetical menu; menu entries are informational until you search for a capability or name.",
+        "Find actions and connected MCP tools by what they do or by exact name. The system prompt's Tool index lists every deferred tool name grouped by topic; loading several exact names in one call is the fastest path. A query makes the matching tools callable, with their full schemas, on the NEXT model step, not this one, so request every tool you need in one call (`queries` and/or `names`) and call them on the next step. When you already know the names, pass them as one comma-separated query (`list-projects, get-project`) and only those tools load. If every match is already callable, call it directly instead of searching again. Results rank by words, not intent: before calling one marked `destructive`, confirm the user wants that change. Omit query for a bounded alphabetical menu; menu entries are informational until you search for a capability or name.",
       parameters: {
         type: "object",
         properties: {
@@ -124,7 +124,7 @@ export function createToolSearchEntry(
             type: "string",
             maxLength: 3600,
             description:
-              "One-line task summary for relevant recommendations. Results report ranking and provider status.",
+              "One-line task summary that guides relevant recommendations.",
           },
           query: {
             type: "string",
@@ -151,7 +151,7 @@ export function createToolSearchEntry(
           includeSchemas: {
             type: "boolean",
             description:
-              "Accepted for compatibility. Full schemas are supplied automatically for tools returned by a targeted search.",
+              "Only set this when you need the schema JSON in the result text. Matching tools already load with their full schemas for your next call.",
           },
           readOnlyOnly: {
             type: "boolean",
@@ -163,8 +163,22 @@ export function createToolSearchEntry(
     },
     http: false,
     readOnly: true,
-    run: async (args: Record<string, string>, context) =>
-      searchToolRegistryForRequest(getRegistry(), args, options, context),
+    run: async (args: Record<string, string>, context) => {
+      const response = await searchToolRegistryForRequest(
+        getRegistry(),
+        args,
+        options,
+        context,
+      );
+      if (context?.caller === "mcp") return response;
+      const {
+        ranking: _ranking,
+        status: _status,
+        recommendations: _recommendations,
+        ...agentResponse
+      } = response;
+      return agentResponse;
+    },
   });
 }
 
@@ -259,9 +273,18 @@ export function searchToolRegistry(
           message: [output.message, truncationNote].filter(Boolean).join(" "),
         }
       : output;
+  const exactNames = [...names];
+  const fuzzyQueries: string[] = [];
+  for (const query of queries) {
+    const queryNames = knownActionNames(registry, query);
+    if (queryNames) exactNames.push(...queryNames);
+    else fuzzyQueries.push(query);
+  }
   const targets: SearchTarget[] = [
-    ...queries.map((query) => ({ query })),
-    ...(names.length > 0 ? [{ names }] : []),
+    ...fuzzyQueries.map((query) => ({ query })),
+    ...(exactNames.length > 0
+      ? [{ names: [...new Set(exactNames)].slice(0, MAX_NAMES) }]
+      : []),
   ];
   if (targets.length <= 1) {
     return withTruncationNote(
@@ -298,6 +321,27 @@ export function searchToolRegistry(
     ...(message ? { message } : {}),
     results,
   });
+}
+
+function knownActionNames(
+  registry: Record<string, ActionEntry>,
+  query: string,
+): string[] | undefined {
+  const words = query.split(/[\s,]+/).filter(Boolean);
+  if (words.length === 0) return undefined;
+  const byLowerName = new Map<string, string>();
+  for (const name of Object.keys(registry)) {
+    if (name !== TOOL_SEARCH_ACTION_NAME) {
+      byLowerName.set(name.toLowerCase(), name);
+    }
+  }
+  const resolved: string[] = [];
+  for (const word of words) {
+    const name = byLowerName.get(word.toLowerCase());
+    if (!name) return undefined;
+    resolved.push(name);
+  }
+  return resolved;
 }
 
 type SearchTarget = { query: string } | { names: string[] };
@@ -609,6 +653,11 @@ export async function searchToolRegistryForRequest(
       ];
     },
   );
+  const limit = parseLimit(
+    args.limit,
+    options.defaultLimit ?? DEFAULT_LIMIT,
+    Math.min(options.maxLimit ?? MAX_LIMIT, MAX_LIMIT),
+  );
   const baselineFor = (input: readonly Candidate[]) =>
     rankByBm25(
       task,
@@ -642,20 +691,34 @@ export async function searchToolRegistryForRequest(
       })),
     )
       .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name))
-      .slice(
-        0,
-        parseLimit(
-          args.limit,
-          options.defaultLimit ?? DEFAULT_LIMIT,
-          Math.min(options.maxLimit ?? MAX_LIMIT, MAX_LIMIT),
-        ),
-      );
+      .slice(0, limit);
   const authorizedTools = [...candidates];
   const callableActionNames = new Set(
     candidates
       .filter((candidate) => candidate.callable)
       .map((candidate) => candidate.name),
   );
+  const preferNames = context?.caller === "tool" && Boolean(args.names);
+  const fallbackIds = (input: readonly Candidate[]) => {
+    const ids = baselineFor(input).map((item) => item.name);
+    if (!preferNames) return ids;
+
+    // Exact lookup folds case across the visible registry, including tools
+    // excluded from this task. Never promote a name that could load a sibling.
+    const byName = new Map<string, string | null>();
+    for (const name of Object.keys(visibleRegistry)) {
+      const key = name.toLowerCase();
+      byName.set(key, byName.has(key) ? null : name);
+    }
+    const exact = parseStringList([args.names], MAX_NAMES).kept.flatMap(
+      (name) => {
+        const match = byName.get(name.toLowerCase());
+        return match && callableActionNames.has(match) ? [match] : [];
+      },
+    );
+    if (exact.every((name) => ids.includes(name))) return ids;
+    return [...new Set([...exact, ...ids])].slice(0, limit);
+  };
   try {
     const { taskCandidateProvider } = options;
     const extra = taskCandidateProvider
@@ -722,7 +785,7 @@ export async function searchToolRegistryForRequest(
   } catch (error) {
     if (error instanceof TaskSearchTimeout) return empty("timed_out");
     if (context?.signal?.aborted) return empty("failed");
-    const names = baselineFor(authorizedTools).map((item) => item.name);
+    const names = fallbackIds(authorizedTools);
     const recommendations = names.flatMap((name) =>
       authorizedTools.filter((item) => item.id === name),
     );
@@ -755,16 +818,9 @@ export async function searchToolRegistryForRequest(
         candidates,
         context?.signal ? AbortSignal.any([signal, context.signal]) : signal,
       ) ?? Promise.resolve({ status: "unavailable", ids: [] }),
-    bm25: () => baselineFor(candidates).map((item) => item.name),
+    bm25: () => fallbackIds(candidates),
   });
-  ranked.recommendations = ranked.recommendations.slice(
-    0,
-    parseLimit(
-      args.limit,
-      options.defaultLimit ?? DEFAULT_LIMIT,
-      Math.min(options.maxLimit ?? MAX_LIMIT, MAX_LIMIT),
-    ),
-  );
+  ranked.recommendations = ranked.recommendations.slice(0, limit);
   const toolNames = ranked.recommendations
     .filter((item) => item.kind === "tool")
     .map((item) => item.name);
@@ -781,7 +837,9 @@ export async function searchToolRegistryForRequest(
       ? {
           message: [
             output.message,
-            "Task mode ignores query, queries and names; use a separate call for exact names or lexical searches.",
+            preferNames && ranked.ranking === "bm25"
+              ? "Task fallback prioritizes unambiguous callable names within the result limit. Use a separate call for lexical queries."
+              : "Task mode ignores query, queries and names; use a separate call for exact names or lexical searches.",
           ]
             .filter(Boolean)
             .join(" "),

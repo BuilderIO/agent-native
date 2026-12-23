@@ -21,7 +21,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Working set
@@ -63,8 +63,7 @@ only the explicitly selected authorized context is supplied and its origin remai
 
 ## Current evidence
 
-No complete persisted working-set, consent, access-invalidating, and recovery proof is
-recorded. This Capability remains `approved_shape`.
+No persisted working set exists. Content remembers one last location per space and a short Recent list, and keeps unsent edits through a refresh or closed tab, but it does not keep a set of open Pages and Views with consent, access invalidation, and recovery. This Capability remains `approved_shape`.
 
 ## Proof plan
 

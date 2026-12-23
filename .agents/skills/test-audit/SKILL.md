@@ -59,7 +59,8 @@ covers the bug; do not replay the same scenario at every layer it crosses.
 The shared checklist for both modes: the authoring gate rejects a new test that
 matches one, and audits hunt for existing tests that do.
 
-- assertion-free coverage probes;
+- assertion-free coverage probes and vacuously true assertions (for example,
+  loops or guards that pass because the input list or matched set was empty);
 - absence tests for a removed feature, route, or flag;
 - self-comparisons and identity copiers;
 - copied fixtures, inventories, manifests, or export lists;

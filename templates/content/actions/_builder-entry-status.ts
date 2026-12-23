@@ -102,6 +102,7 @@ export async function builderEntryStatusTargets(
         id: schema.contentDatabaseSources.id,
         capabilitiesJson: schema.contentDatabaseSources.capabilitiesJson,
         metadataJson: schema.contentDatabaseSources.metadataJson,
+        sourceTable: schema.contentDatabaseSources.sourceTable,
       },
     })
     .from(schema.contentDatabaseSourceRows)
@@ -205,6 +206,7 @@ export async function clearStagedBuilderPublicationChanges(args: {
       .select({
         capabilitiesJson: schema.contentDatabaseSources.capabilitiesJson,
         metadataJson: schema.contentDatabaseSources.metadataJson,
+        sourceTable: schema.contentDatabaseSources.sourceTable,
       })
       .from(schema.contentDatabaseSources)
       .where(eq(schema.contentDatabaseSources.id, args.sourceId))

@@ -117,6 +117,60 @@ function markdownLinesOutsideFences(markdown: string): string[] {
   return lines;
 }
 
+function blankLinesInMultilineTags(body: string): number[] {
+  const blankLines: number[] = [];
+  let inFence = false;
+  let inTag = false;
+  for (const [index, line] of body.split(/\r?\n/).entries()) {
+    if (inTag) {
+      if (/^\/?>\s*$/.test(line)) inTag = false;
+      else if (line.trim() === "") blankLines.push(index + 1);
+      continue;
+    }
+    if (/^\s*(?:```|~~~)/.test(line)) inFence = !inFence;
+    else if (!inFence && /^<[A-Z][\w.]*\s*$/.test(line)) inTag = true;
+  }
+  return blankLines;
+}
+
+function multilineTagSources(body: string): string[] {
+  const tags: string[] = [];
+  let inFence = false;
+  let tag: string[] | null = null;
+  for (const line of body.split(/\r?\n/)) {
+    if (tag) {
+      tag.push(line);
+      if (/^\/?>\s*$/.test(line)) {
+        tags.push(tag.join("\n"));
+        tag = null;
+      }
+      continue;
+    }
+    if (/^\s*(?:```|~~~)/.test(line)) inFence = !inFence;
+    else if (!inFence && /^<[A-Z][\w.]*\s*$/.test(line)) tag = [line];
+  }
+  return tags;
+}
+
+function indentedTemplateLines(tagSource: string): string[] {
+  return [...tagSource.matchAll(/`(?:[^`\\]|\\[\s\S])*`/g)].flatMap((match) =>
+    match[0]
+      .slice(1, -1)
+      .split("\n")
+      .slice(1)
+      .filter((line) => /^[ \t]+\S/.test(line) && !line.includes("\\")),
+  );
+}
+
+function stringValues(value: unknown): string[] {
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value)) return value.flatMap(stringValues);
+  if (value && typeof value === "object") {
+    return Object.values(value).flatMap(stringValues);
+  }
+  return [];
+}
+
 describe("docs visual blocks", () => {
   const docs = loadDocs();
   const localizedDocs = loadLocalizedDocs();
@@ -166,6 +220,42 @@ describe("docs visual blocks", () => {
       })
       .filter(Boolean);
 
+    expect(failures, `\n${failures.join("\n")}\n`).toEqual([]);
+  }, 30_000);
+
+  it("keeps blank lines out of multi-line MDX block tags", () => {
+    const failures = allDocs.flatMap((doc) => {
+      const blankLines = blankLinesInMultilineTags(doc.body);
+      return blankLines.length > 0
+        ? [
+            `${docLabel(doc)}: blank line inside a block tag at line ${blankLines.join(
+              ", ",
+            )}; end the line before it with \\n instead, or the formatter splits the tag there`,
+          ]
+        : [];
+    });
+    expect(failures, `\n${failures.join("\n")}\n`).toEqual([]);
+  }, 30_000);
+
+  it("keeps the indentation of code written in MDX block attributes", () => {
+    const failures = allDocs.flatMap((doc) => {
+      const parsedLines = new Set(
+        doc.segments
+          .flatMap((segment) =>
+            segment.kind === "block" && segment.source === "mdx"
+              ? stringValues(segment.data)
+              : [],
+          )
+          .flatMap((value) => value.split("\n")),
+      );
+      return multilineTagSources(doc.body)
+        .flatMap(indentedTemplateLines)
+        .filter((line) => !parsedLines.has(line))
+        .map(
+          (line) =>
+            `${docLabel(doc)}: block attribute line lost its indentation: ${JSON.stringify(line)}`,
+        );
+    });
     expect(failures, `\n${failures.join("\n")}\n`).toEqual([]);
   }, 30_000);
 

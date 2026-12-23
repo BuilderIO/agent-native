@@ -108,6 +108,22 @@ describe("first-party BigQuery execution metadata", () => {
     },
   );
 
+  it("marks a result that filled the row LIMIT as truncated", async () => {
+    runQuery.mockResolvedValue({
+      rows: Array.from({ length: 5000 }, (_, n) => ({ n })),
+      schema: [{ name: "n", type: "INTEGER" }],
+      truncated: false,
+    });
+    await expect(
+      queryFirstPartyAnalyticsInBigQuery("SELECT n", [], {
+        projectId: "example-project",
+        datasetId: "analytics",
+        tableId: "example_events",
+        fullyQualified: "example-project.analytics.example_events",
+      }),
+    ).resolves.toMatchObject({ truncated: true });
+  });
+
   it("passes a resumable query's deadline to runQuery", async () => {
     runQuery.mockResolvedValue({ rows: [], schema: [] });
     const deadline = new AbortController();
@@ -944,6 +960,10 @@ describe("first-party BigQuery backend", () => {
       "DATE_TRUNC(CAST(event_date AS DATE), DAY)",
     ],
     [
+      "SELECT date_trunc('day', timestamp::timestamptz) AS v FROM analytics_events",
+      "DATE_TRUNC(CAST(CAST(timestamp AS TIMESTAMP) AS DATE), DAY)",
+    ],
+    [
       "SELECT date_trunc('week', event_date) AS v FROM analytics_events",
       "DATE_TRUNC(CAST(event_date AS DATE), WEEK(MONDAY))",
     ],
@@ -961,7 +981,7 @@ describe("first-party BigQuery backend", () => {
 
   it.each([
     [
-      "SELECT date_trunc('hour', timestamp) AS d FROM analytics_events",
+      "SELECT date_trunc('hour', timestamp::timestamptz) AS d FROM analytics_events",
       "date_trunc('hour', ...)",
     ],
     [

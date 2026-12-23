@@ -25,7 +25,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Notifications
@@ -58,7 +58,7 @@ Given a person marks one notice read, when they reopen another View, then the sa
 
 ## Current evidence
 
-No complete notification identity, routing, state, and recovery proof is recorded. This Capability remains `approved_shape`.
+Content emails people about comments, replies, and mentions, and each person can turn those emails off in Settings through the same Actions the agent calls. The framework keeps an in-app notification store with channels. No canonical notification identity exists as a Content Source, and notifications can't be queried, routed, or shown as Views. This Capability remains `approved_shape`.
 
 ## Proof plan
 

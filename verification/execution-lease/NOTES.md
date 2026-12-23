@@ -158,6 +158,10 @@ inside the same transaction and after the same locks, and keeps the first
 Stop's `shownThroughSeq` in the event it writes. That read adds no lock and no
 write, so the order above and the model's `StopRun` are unchanged.
 
+A failed lease claim uses the same atomic abort with an additional check on
+the locked run row. The run must have no worker generation. This is a subset
+of `StopRun` and leaves any concurrent successful claimant untouched.
+
 ## Results after the F2/F3 retention regression update
 
 | Config                                                                    | Result                          | Distinct states | Time   |

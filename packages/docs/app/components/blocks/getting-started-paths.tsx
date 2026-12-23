@@ -33,7 +33,7 @@ function choosePath(option: "build_local" | "build_cloud") {
 }
 
 function pathForTab(tab: GettingStartedTab, locale: unknown) {
-  const docsPath = sitePathForLocale("/docs", locale);
+  const docsPath = sitePathForLocale("/docs/getting-started", locale);
   return tab === "cloud" ? `${docsPath}?tab=cloud` : docsPath;
 }
 

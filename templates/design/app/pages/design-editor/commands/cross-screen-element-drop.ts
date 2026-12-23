@@ -1,3 +1,4 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CodeLayerNode, CodeLayerTreeNode } from "@shared/code-layer";
 import {
   applyVisualEdit,
@@ -8,7 +9,6 @@ import {
 import { resolveSourceNodeProvenance } from "@shared/preview-source-provenance";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import { trace } from "@/components/design/design-trace";
 import { dndHostLog } from "@/components/design/dnd-debug";
@@ -447,7 +447,11 @@ export function runCrossScreenElementDrop(
       sourceScreenId,
       targetScreenId,
     });
-    toast.error(t("designEditor.toasts.layerMoveFailed"), { duration: 4000 });
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.layerMoveFailed"),
+      timeout: 4000,
+    });
     return;
   }
   trace("drop", "cross-screen-persist", {
@@ -579,7 +583,11 @@ export function runCrossScreenElementDrop(
 
   const beginRuntimeStructureTransaction = () => {
     if (runtimeStructurePendingTransactionRef?.current) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), { duration: 4000 });
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
+      });
       return null;
     }
     const transactionId = `cross-screen-${Date.now()}-${Math.random().toString(16).slice(2)}`;
@@ -600,8 +608,10 @@ export function runCrossScreenElementDrop(
         ? validateCrossScreenSourceHtmlSnapshot(sourceHtml, subjectNodeId)
         : undefined;
     if (!sourceOwner || !subjectNodeId || !validatedSourceHtmlSnapshot) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       return;
     }
@@ -644,14 +654,18 @@ export function runCrossScreenElementDrop(
     );
     const insertedHtml = prepared?.htmlFragments[0];
     if (!insertedHtml) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       return;
     }
     if (!setRuntimeStructureDeleteRequest) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       return;
     }
@@ -692,7 +706,11 @@ export function runCrossScreenElementDrop(
 
   if (duplicate) {
     if (!sourceCloneHtml) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), { duration: 4000 });
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
+      });
       return;
     }
     if (targetScreenIsLive || (targetScreenIsBoard && canEditLiveBoardDrop)) {
@@ -735,8 +753,10 @@ export function runCrossScreenElementDrop(
       );
       const insertedHtml = prepared?.htmlFragments[0];
       if (!insertedHtml) {
-        toast.error(t("designEditor.toasts.layerMoveFailed"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.layerMoveFailed"),
+          timeout: 4000,
         });
         return;
       }
@@ -771,7 +791,11 @@ export function runCrossScreenElementDrop(
       ? resolveSourceNodeProvenance(rawDestContent, targetAnchorProvenance)
       : undefined;
     if (anchorWasRequested && !anchorProvenance) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), { duration: 4000 });
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
+      });
       return;
     }
     const provenTargetAnchorNodeId =
@@ -794,7 +818,11 @@ export function runCrossScreenElementDrop(
     const targetAnchor =
       targetResolution?.status === "resolved" ? targetResolution.node : null;
     if (anchorWasRequested && !targetAnchor) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), { duration: 4000 });
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
+      });
       return;
     }
     const anchorSelectors = provenTargetAnchorSelector
@@ -857,8 +885,10 @@ export function runCrossScreenElementDrop(
       },
     );
     if (!nextContent) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       return;
     }
@@ -868,13 +898,18 @@ export function runCrossScreenElementDrop(
       targetGridPlacement,
     );
     if (!nextDestContent) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       return;
     }
     if (isShaderWriteInFlight(targetScreenId)) {
-      toast.error(t("designEditor.toasts.saveConflict"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.saveConflict"),
+      });
       return;
     }
     const publication = applyFileContentUpdate(
@@ -972,8 +1007,10 @@ export function runCrossScreenElementDrop(
         ? validateCrossScreenSourceHtmlSnapshot(sourceHtml, subjectNodeId)
         : undefined;
     if (sourceHtml && !validatedSourceHtmlSnapshot) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       return;
     }
@@ -1013,8 +1050,10 @@ export function runCrossScreenElementDrop(
         })()
       : undefined;
     if (!insertedHtml) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       return;
     }
@@ -1041,7 +1080,10 @@ export function runCrossScreenElementDrop(
   }
   if (crossScreenExecutionMode === "semantic-handoff") {
     if (!sourceOwnerEntry || !targetOwnerEntry) {
-      toast.error(t("designEditor.toasts.reactSourceAnchorsLoading"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.reactSourceAnchorsLoading"),
+      });
       return;
     }
     sendRuntimeLayerMoveSemanticHandoff(
@@ -1062,7 +1104,11 @@ export function runCrossScreenElementDrop(
     sourceProvenance,
   );
   if (!sourceProvenanceForContent) {
-    toast.error(t("designEditor.toasts.layerMoveFailed"), { duration: 4000 });
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.layerMoveFailed"),
+      timeout: 4000,
+    });
     return;
   }
   const targetAnchorWasRequested = Boolean(
@@ -1072,7 +1118,11 @@ export function runCrossScreenElementDrop(
     ? resolveSourceNodeProvenance(rawDestContent, targetAnchorProvenance)
     : undefined;
   if (targetAnchorWasRequested && !targetProvenanceForContent) {
-    toast.error(t("designEditor.toasts.layerMoveFailed"), { duration: 4000 });
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.layerMoveFailed"),
+      timeout: 4000,
+    });
     return;
   }
   const provenSourceNodeId =
@@ -1124,8 +1174,10 @@ export function runCrossScreenElementDrop(
       destContent = stamped.content;
       effectiveAnchorNodeId = targetAnchorPendingNodeId;
     } else {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       return;
     }
@@ -1139,7 +1191,11 @@ export function runCrossScreenElementDrop(
   const resolvedSourceNode =
     sourceResolution.status === "resolved" ? sourceResolution.node : null;
   if (!resolvedSourceNode) {
-    toast.error(t("designEditor.toasts.layerMoveFailed"), { duration: 4000 });
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.layerMoveFailed"),
+      timeout: 4000,
+    });
     return;
   }
   const nodeAttrId =
@@ -1193,19 +1249,21 @@ export function runCrossScreenElementDrop(
       : { placement: "inside" }),
   });
   if (result.status !== "applied") {
-    toast.error(
-      codeLayerPatchMessage(
+    toast.add({
+      type: "error",
+      title: codeLayerPatchMessage(
         result.message,
         t("designEditor.toasts.layerMoveFailed"),
         t,
       ),
-      { duration: 4000 },
-    );
+      timeout: 4000,
+    });
     return;
   }
   if (result.anchorRedirected) {
-    toast(t("designEditor.toasts.layerMoveRedirected"), {
-      duration: 4000,
+    toast.add({
+      title: t("designEditor.toasts.layerMoveRedirected"),
+      timeout: 4000,
     });
   }
 
@@ -1293,8 +1351,10 @@ export function runCrossScreenElementDrop(
     targetGridPlacement,
   );
   if (!nextDestContent) {
-    toast.error(t("designEditor.toasts.layerMoveFailed"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.layerMoveFailed"),
+      timeout: 4000,
     });
     return;
   }
@@ -1309,7 +1369,11 @@ export function runCrossScreenElementDrop(
       previousContent: rawDestContent,
     });
   } catch {
-    toast.error(t("designEditor.toasts.layerMoveFailed"), { duration: 4000 });
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.layerMoveFailed"),
+      timeout: 4000,
+    });
     return;
   }
 
@@ -1321,7 +1385,7 @@ export function runCrossScreenElementDrop(
     publicationFileIds.add(targetScreenId);
   }
   if ([...publicationFileIds].some(isShaderWriteInFlight)) {
-    toast.error(t("designEditor.toasts.saveConflict"));
+    toast.add({ type: "error", title: t("designEditor.toasts.saveConflict") });
     return;
   }
 
@@ -1388,7 +1452,10 @@ export function runCrossScreenElementDrop(
       awaitSave: true,
     });
     if (rollback.status !== "accepted") {
-      toast.error(t("designEditor.toasts.saveConflict"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.saveConflict"),
+      });
       clearPendingHistory?.();
       releasePendingHistory();
       return;
@@ -1401,13 +1468,19 @@ export function runCrossScreenElementDrop(
     void rollback.saveCompletion.then(
       (status) => {
         if (status !== "persisted") {
-          toast.error(t("designEditor.toasts.saveConflict"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.saveConflict"),
+          });
         }
         clearPendingHistory?.();
         releasePendingHistory();
       },
       () => {
-        toast.error(t("designEditor.toasts.saveConflict"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.saveConflict"),
+        });
         clearPendingHistory?.();
         releasePendingHistory();
       },
@@ -1608,7 +1681,10 @@ export function runCrossScreenElementDrop(
       (status) => status !== "persisted",
     );
     if (saveFailed || saveConflict || rollbackFailed) {
-      toast.error(t("designEditor.toasts.saveConflict"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.saveConflict"),
+      });
     }
     clearPendingHistory?.();
     releasePendingHistory();

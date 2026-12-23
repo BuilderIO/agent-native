@@ -14,9 +14,12 @@ import type { LiveLocalFolderSyncResult } from "./local-folder-live-sync";
 export function localFolderSyncTreeTargets(
   sync: LiveLocalFolderSyncResult,
 ): ContentQueryTarget[] {
-  const documentIds = [...sync.created, ...sync.updated, ...sync.removed].map(
-    (file) => file.id,
-  );
+  const documentIds = [
+    ...sync.created,
+    ...sync.updated,
+    ...sync.removed,
+    ...(sync.retired ?? []),
+  ].map((file) => file.id);
   if (documentIds.length === 0) return [];
   return [
     contentNavigationBranchFilter({

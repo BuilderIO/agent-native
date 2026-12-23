@@ -629,6 +629,52 @@ export function resolveOAuthRedirectUri(
   return getDefaultOAuthRedirectUrl(event, defaultPath, options);
 }
 
+/**
+ * Link schemes of the Agent-Native desktop app. A flow it starts runs consent
+ * in the system browser and returns through this link, so the app's own
+ * session (which holds the flow cookie) finishes it.
+ */
+export const DESKTOP_OAUTH_HANDOFF_SCHEMES = [
+  "agentnative-app",
+  "t3code",
+  "t3code-dev",
+  "agent-native-proof",
+] as const;
+export const DESKTOP_OAUTH_HANDOFF_HEADER = "x-agent-native-oauth-handoff";
+
+export function desktopOAuthHandoffScheme(value: unknown): string | undefined {
+  return typeof value === "string" &&
+    (DESKTOP_OAUTH_HANDOFF_SCHEMES as readonly string[]).includes(value)
+    ? value
+    : undefined;
+}
+
+export function workspaceOAuthFlowCookieName(
+  provider: string,
+  flowId: string,
+): string {
+  return `an_workspace_oauth_${provider}_${flowId}`;
+}
+
+/** Sends the system browser's callback query back to the desktop app. */
+export function desktopOAuthHandoffPage(
+  scheme: string,
+  query: string,
+): Response {
+  const href = escapeHtml(`${scheme}://app/oauth-callback?${query}`);
+  return new Response(
+    `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta http-equiv="refresh" content="0;url=${href}"><title>Return to Agent-Native</title></head><body style="background:Canvas;color:CanvasText;font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;flex-direction:column;text-align:center"><p style="font-size:16px;margin:0 0 12px 0"><a href="${href}" style="color:inherit">Return to Agent-Native</a></p><p style="font-size:13px;color:GrayText;margin:0">You can close this tab.</p></body></html>`,
+    {
+      status: 200,
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "no-store",
+        "Referrer-Policy": "no-referrer",
+      },
+    },
+  );
+}
+
 export interface OAuthStatePayload {
   redirectUri: string;
   owner?: string;
@@ -645,6 +691,7 @@ export interface OAuthStatePayload {
   desktopVerifierHash?: string;
   desktopBrowserBindingHash?: string;
   desktopWebview?: boolean;
+  handoffScheme?: string;
   builderSignupAttemptId?: string;
   signupAttribution?: Record<string, string | undefined>;
   signupAnonymousId?: string;
@@ -708,6 +755,7 @@ export interface EncodeOAuthStateOptions {
   desktopVerifierHash?: string;
   desktopBrowserBindingHash?: string;
   desktopWebview?: boolean;
+  handoffScheme?: string;
   builderSignupAttemptId?: string;
   signupAttribution?: Record<string, string | undefined>;
   signupAnonymousId?: string;
@@ -785,6 +833,8 @@ export function encodeOAuthState(
   if (opts.desktopBrowserBindingHash)
     payload.bh = opts.desktopBrowserBindingHash;
   if (opts.desktopWebview) payload.dw = true;
+  const handoffScheme = desktopOAuthHandoffScheme(opts.handoffScheme);
+  if (handoffScheme) payload.hs = handoffScheme;
   if (opts.builderSignupAttemptId) payload.bs = opts.builderSignupAttemptId;
   if (opts.signupAttribution) payload.ft = opts.signupAttribution;
   const signupAnonymousId = normalizeAnalyticsAnonymousId(
@@ -875,6 +925,7 @@ export function decodeOAuthState(
       desktopBrowserBindingHash:
         typeof parsed.bh === "string" ? parsed.bh : undefined,
       desktopWebview: parsed.dw === true,
+      handoffScheme: desktopOAuthHandoffScheme(parsed.hs),
       builderSignupAttemptId:
         typeof parsed.bs === "string" && parsed.bs.length <= 128
           ? parsed.bs
@@ -1134,7 +1185,7 @@ export function oauthCallbackResponse(
       headers.append("set-cookie", cookie);
     }
     return new Response(
-      `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"><title>Connected</title></head><body style="background:#111;color:#aaa;font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;margin:0"><p>Connected! Returning to app…</p><script>window.location.href=${JSON.stringify(deepLink)};setTimeout(function(){window.location.href=${JSON.stringify(webFallback)}},1500)</script></body></html>`,
+      `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Connected</title></head><body style="background:Canvas;color:CanvasText;font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;margin:0"><p>Connected! Returning to app…</p><script>window.location.href=${JSON.stringify(deepLink)};setTimeout(function(){window.location.href=${JSON.stringify(webFallback)}},1500)</script></body></html>`,
       { status: 200, headers },
     );
   }
@@ -1226,16 +1277,52 @@ export function oauthCallbackResponse(
   return response;
 }
 
+// Native clients consume the exchange error and close their own window.
+export function googleCallbackErrorPage(
+  message: string,
+  status: number,
+  context: {
+    flowId?: string | undefined;
+    desktop: boolean;
+    mobile: boolean;
+    signInHref: () => string;
+  },
+): Response {
+  if (context.flowId || context.desktop || context.mobile)
+    return oauthErrorPage(message, status);
+  return oauthErrorPage(message, status, {
+    backHref: context.signInHref(),
+    backLabel: "Back to sign in",
+    restartSignIn: true,
+  });
+}
+
 export function oauthErrorPage(
   message: string,
   status = 400,
-  options?: { backHref?: string; backLabel?: string },
+  options?: {
+    backHref?: string;
+    backLabel?: string;
+    restartSignIn?: boolean;
+  },
 ): Response {
   const safe = escapeHtml(message);
   const backHref = escapeHtml(options?.backHref ?? "/");
   const backLabel = escapeHtml(options?.backLabel ?? "Back to login");
+  const description = options?.restartSignIn
+    ? `<p style="font-size:14px;color:GrayText;margin:0 0 18px;max-width:420px;line-height:1.5">Sign-in needs to restart from this app. Go back to sign in and try again.</p>`
+    : "";
+  const backAction = options?.restartSignIn
+    ? `<p style="margin:0"><a href="${backHref}" style="display:inline-block;padding:10px 22px;background:CanvasText;color:Canvas;border-radius:8px;text-decoration:none;font-size:15px;font-weight:600">${backLabel}</a></p>`
+    : `<p style="font-size:13px;color:GrayText;margin:0"><a href="${backHref}" style="color:inherit;text-decoration:underline;text-underline-offset:3px">${backLabel}</a></p>`;
+  // A callback URL carries the one-time code and state. Drop the query from
+  // the address bar as soon as this page loads so a screenshot of it is safe
+  // to share. Only the pathname survives; the page itself needs nothing else.
+  const clearQuery = options?.restartSignIn
+    ? `<script>if(window.history&&window.history.replaceState){window.history.replaceState(null,"",window.location.pathname)}</script>`
+    : "";
   return htmlResponse(
-    `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><title>Connection failed</title></head><body style="background:Canvas;color:CanvasText;font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;flex-direction:column;text-align:center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:14px" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6"/><path d="M9 9l6 6"/></svg><p style="font-size:16px;margin:0 0 12px 0">${safe}</p><p style="font-size:13px;color:GrayText;margin:0"><a href="${backHref}" style="color:inherit;text-decoration:underline;text-underline-offset:3px">${backLabel}</a></p></body></html>`,
+    `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><title>Connection failed</title>${clearQuery}</head><body style="background:Canvas;color:CanvasText;font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;flex-direction:column;text-align:center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:14px" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6"/><path d="M9 9l6 6"/></svg><p style="font-size:16px;margin:0 0 12px 0">${safe}</p>${description}${backAction}</body></html>`,
     status,
   );
 }

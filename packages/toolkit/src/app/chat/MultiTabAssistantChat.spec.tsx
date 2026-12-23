@@ -14,6 +14,7 @@ import {
   getAgentChatSubmitTarget,
   isAgentChatSubmitCancelled,
   listAgentChatContext,
+  publishAgentChatContextItems,
   removeAgentChatContextItem,
   reportAgentChatSubmitResult,
   requestAgentChatThreadOpen,
@@ -40,6 +41,7 @@ import { MemoryRouter } from "react-router";
 import { toast } from "sonner";
 import {
   afterEach,
+  assert,
   beforeEach,
   describe,
   expect,
@@ -54,7 +56,7 @@ import {
   ComposerRuntimeAdaptersProvider,
 } from "../../composer/runtime-adapters.js";
 import { TiptapComposer } from "../../composer/TiptapComposer.js";
-import { TooltipProvider } from "../../ui/tooltip.js";
+import { TooltipProvider } from "../../ui/base-ui/tooltip.js";
 import { AgentKitChat } from "../agentkit/react/components.js";
 import { CoreAgentKitRoot } from "./agentkit-chat/root.js";
 import { AgentSidebar } from "./AgentSidebar.js";
@@ -236,37 +238,6 @@ vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => {
 });
 vi.mock("./RunStuckBanner.js", () => ({
   RunStuckBanner: () => null,
-}));
-
-vi.mock("@agent-native/toolkit/ui/tooltip", async (importOriginal) => ({
-  ...(await importOriginal<
-    typeof import("@agent-native/toolkit/ui/tooltip")
-  >()),
-  Tooltip: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-  TooltipContent: ({ children }: { children: React.ReactNode }) => (
-    <div>{children}</div>
-  ),
-  TooltipProvider: ({ children }: { children: React.ReactNode }) => (
-    <>{children}</>
-  ),
-  TooltipTrigger: ({ children }: { children: React.ReactNode }) => (
-    <>{children}</>
-  ),
-}));
-
-vi.mock("@agent-native/toolkit/ui/popover", () => ({
-  Popover: ({ children }: { children: React.ReactNode }) => (
-    <div>{children}</div>
-  ),
-  PopoverContent: ({ children }: { children: React.ReactNode }) => (
-    <div>{children}</div>
-  ),
-  PopoverTrigger: ({ children }: { children: React.ReactNode }) => (
-    <>{children}</>
-  ),
-  PopoverAnchor: ({ children }: { children: React.ReactNode }) => (
-    <>{children}</>
-  ),
 }));
 
 const ANTHROPIC_ENGINES = [
@@ -562,6 +533,7 @@ vi.mock("./AgentKitAssistantChat.js", async () => {
           data-model-options={props.availableModels
             ?.flatMap((group) => group.models ?? [])
             .join(",")}
+          data-model-list-error={props.modelListError ? "true" : "false"}
           data-composer-disabled={props.composerDisabled ? "true" : "false"}
           data-composer-submission-disabled={
             props.composerSubmissionDisabled ? "true" : "false"
@@ -1768,12 +1740,12 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
       const destination = [
         ...container.querySelectorAll('button,[role="button"]'),
       ].find((button) => button.textContent === "Destination");
-      const close =
-        destination?.parentElement?.querySelector<HTMLButtonElement>(
-          'button[aria-label="Close tab"]',
-        );
-      expect(close).toBeTruthy();
-      await act(async () => close!.click());
+      expect(destination).toBeTruthy();
+      await act(async () =>
+        destination?.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "Delete", bubbles: true }),
+        ),
+      );
       expect(results).toContainEqual({
         submitMessageId: "closed-lookup-draft",
         delivered: false,
@@ -5205,6 +5177,75 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
     el.remove();
   });
 
+  it("retries an unavailable model catalog before showing the error", async () => {
+    await act(async () => root.unmount());
+    stubCatalog([], []);
+    const unavailable = {
+      state: "unavailable" as const,
+      enginesUnavailable: false,
+    };
+    const load = vi
+      .fn()
+      .mockResolvedValueOnce(unavailable)
+      .mockResolvedValueOnce(unavailable)
+      .mockResolvedValue(chatgptCatalog("model-after-retry"));
+    modelCatalogMocks.load = load;
+    const view = () =>
+      container.querySelector("[data-testid='assistant-chat']");
+
+    vi.useFakeTimers();
+    try {
+      root = createRoot(container);
+      await act(async () => {
+        root.render(<MultiTabAssistantChat storageKey="catalog-retry-test" />);
+      });
+      expect(load).toHaveBeenCalledTimes(1);
+      expect(view()?.getAttribute("data-model-list-error")).toBe("false");
+
+      await act(async () => vi.advanceTimersByTimeAsync(250));
+      expect(load).toHaveBeenCalledTimes(2);
+      await act(async () => vi.advanceTimersByTimeAsync(1_000));
+      expect(load).toHaveBeenCalledTimes(3);
+    } finally {
+      vi.useRealTimers();
+    }
+
+    expect(view()?.getAttribute("data-model-list-error")).toBe("false");
+    expect(view()?.getAttribute("data-model-options")).toBe(
+      "model-after-retry",
+    );
+  });
+
+  it("shows the model catalog error once retries run out", async () => {
+    await act(async () => root.unmount());
+    stubCatalog([], []);
+    const load = vi.fn(async () => ({
+      state: "unavailable" as const,
+      enginesUnavailable: false,
+    }));
+    modelCatalogMocks.load = load;
+
+    vi.useFakeTimers();
+    try {
+      root = createRoot(container);
+      await act(async () => {
+        root.render(
+          <MultiTabAssistantChat storageKey="catalog-retry-exhausted" />,
+        );
+      });
+      await act(async () => vi.advanceTimersByTimeAsync(1_250));
+    } finally {
+      vi.useRealTimers();
+    }
+
+    expect(load).toHaveBeenCalledTimes(3);
+    expect(
+      container
+        .querySelector("[data-testid='assistant-chat']")
+        ?.getAttribute("data-model-list-error"),
+    ).toBe("true");
+  });
+
   it("routes host model catalog retries to the host", async () => {
     const onRetryModelList = vi.fn();
     const el = document.createElement("div");
@@ -5775,6 +5816,30 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
       dispatchEventSpy.mockRestore();
     },
   );
+
+  it("keeps the staging identity when a passive local selection reaches the composer", () => {
+    const item = {
+      key: "selected-element",
+      title: "Selection",
+      context: "Selected text",
+      stagingId: "local-selection",
+    };
+    act(() => {
+      publishAgentChatContextItems([item]);
+      window.dispatchEvent(
+        new MessageEvent("message", {
+          source: window,
+          origin: window.location.origin,
+          data: {
+            type: "agentNative.setChatContext",
+            data: { ...item, focus: false, openSidebar: false },
+          },
+        }),
+      );
+    });
+    expect(chatHandleMocks.setComposerContextItem).not.toHaveBeenCalled();
+    expect(listAgentChatContext()).toContainEqual(item);
+  });
 
   it("removes keyed context from the active composer", () => {
     act(() => {
@@ -6648,7 +6713,53 @@ describe("MultiTabAssistantChat postMessage bridge", () => {
     );
   });
 
-  it("opens a shared thread link even when URL syncing is not enabled", async () => {
+  it("leaves a thread param the app reserves alone when switching chats", async () => {
+    vi.stubGlobal("__AGENT_NATIVE_APP_CONFIG__", {
+      appQueryParams: ["thread"],
+    });
+    let headerProps: MultiTabAssistantChatHeaderProps | null = null;
+    threadMocks.threads = [
+      ...threadMocks.threads,
+      {
+        id: "thread-2",
+        title: "Second thread",
+        preview: "",
+        messageCount: 1,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        scope: null,
+      },
+    ];
+    window.history.replaceState(null, "", "/?channel=c1&thread=t1");
+
+    await act(async () => {
+      root.render(
+        <MultiTabAssistantChat
+          storageKey="bridge-test"
+          renderHeader={(props) => {
+            headerProps = props;
+            return null;
+          }}
+        />,
+      );
+    });
+    await act(async () => {
+      await Promise.resolve();
+    });
+
+    expect(chatThreadHookMocks.useChatThreads).toHaveBeenLastCalledWith(
+      expect.any(String),
+      "bridge-test",
+      null,
+      expect.objectContaining({ routeThreadId: undefined }),
+    );
+    act(() => {
+      headerProps?.setActiveTabId("thread-2");
+    });
+    expect(window.location.search).toBe("?channel=c1&thread=t1");
+  });
+
+  it("opens a legacy shared thread link when the app does not reserve thread", async () => {
     window.history.replaceState(null, "", "/overview?thread=thread-1");
 
     await act(async () => {
@@ -7352,6 +7463,157 @@ describe("MultiTabAssistantChat agent-team tabs", () => {
       }),
     );
   });
+
+  it("checks agent-team runs rarely while idle and quickly once a chat runs", async () => {
+    vi.useFakeTimers();
+    const teamListCalls = () =>
+      vi
+        .mocked(fetch)
+        .mock.calls.filter(([input]) =>
+          String(input).includes("/runs/list?goalId=agent-team"),
+        ).length;
+    vi.mocked(fetch).mockImplementation(async (input) =>
+      String(input).includes("/runs/list?goalId=agent-team")
+        ? Response.json({ runs: [] })
+        : Response.json({ value: null }),
+    );
+    try {
+      await act(async () => {
+        root.render(
+          <MultiTabAssistantChat
+            storageKey="agent-team-test"
+            renderHeader={() => null}
+          />,
+        );
+      });
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+      const idle = teamListCalls();
+      await act(async () => vi.advanceTimersByTimeAsync(30_000));
+      expect(teamListCalls()).toBe(idle);
+
+      await act(async () => {
+        window.dispatchEvent(
+          new CustomEvent("agentNative.chatRunning", {
+            detail: { isRunning: true, tabId: "thread-1", runId: "run-1" },
+          }),
+        );
+        await vi.advanceTimersByTimeAsync(100);
+      });
+      expect(teamListCalls()).toBe(idle + 1);
+      await act(async () => vi.advanceTimersByTimeAsync(6_000));
+      expect(teamListCalls()).toBeGreaterThanOrEqual(idle + 3);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("keeps checking quickly while a sub-agent waits for approval after its chat stops", async () => {
+    vi.useFakeTimers();
+    const teamListCalls = () =>
+      vi
+        .mocked(fetch)
+        .mock.calls.filter(([input]) =>
+          String(input).includes("/runs/list?goalId=agent-team"),
+        ).length;
+    vi.mocked(fetch).mockImplementation(async (input) =>
+      String(input).includes("/runs/list?goalId=agent-team")
+        ? Response.json({
+            runs: [
+              {
+                status: "needs-approval",
+                sourceRecord: {
+                  type: "agent-team-task",
+                  threadId: "sub-1",
+                  parentThreadId: "thread-1",
+                },
+              },
+            ],
+          })
+        : Response.json({ value: null }),
+    );
+    try {
+      await act(async () => {
+        root.render(
+          <MultiTabAssistantChat
+            storageKey="agent-team-test"
+            renderHeader={() => null}
+          />,
+        );
+      });
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+      for (const isRunning of [true, false]) {
+        await act(async () => {
+          window.dispatchEvent(
+            new CustomEvent("agentNative.chatRunning", {
+              detail: { isRunning, tabId: "thread-1", runId: "run-1" },
+            }),
+          );
+          await vi.advanceTimersByTimeAsync(100);
+        });
+      }
+      const stopped = teamListCalls();
+      await act(async () => vi.advanceTimersByTimeAsync(6_000));
+      expect(teamListCalls()).toBeGreaterThanOrEqual(stopped + 2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("does not mark a restored idle tab as running while its thread is missing, and follows real run events", async () => {
+    window.localStorage.setItem(
+      openTabsStorageKey("agent-team-test"),
+      JSON.stringify(["thread-1", "thread-gone"]),
+    );
+    let tabs: Array<{ id: string; status: string }> = [];
+    const snapshots: Array<Array<{ id: string; status: string }>> = [];
+    await act(async () => {
+      root.render(
+        <MultiTabAssistantChat
+          storageKey="agent-team-test"
+          renderHeader={(props) => {
+            tabs = props.tabs;
+            snapshots.push(props.tabs.map((tab) => ({ ...tab })));
+            return null;
+          }}
+        />,
+      );
+    });
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    const goneSnapshots = snapshots.filter((snapshot) =>
+      snapshot.some((tab) => tab.id === "thread-gone"),
+    );
+    expect(goneSnapshots.length).toBeGreaterThan(0);
+    for (const snapshot of goneSnapshots) {
+      expect(snapshot.find((tab) => tab.id === "thread-gone")?.status).not.toBe(
+        "running",
+      );
+    }
+    expect(tabs.find((tab) => tab.id === "thread-1")?.status).toBe("completed");
+
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent("agentNative.chatRunning", {
+          detail: { isRunning: true, tabId: "thread-1", runId: "run-1" },
+        }),
+      );
+    });
+    expect(tabs.find((tab) => tab.id === "thread-1")?.status).toBe("running");
+    expect(tabs.find((tab) => tab.id === "thread-gone")?.status).not.toBe(
+      "running",
+    );
+
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent("agentNative.chatRunning", {
+          detail: { isRunning: false, tabId: "thread-1", runId: "run-1" },
+        }),
+      );
+    });
+    expect(tabs.find((tab) => tab.id === "thread-1")?.status).toBe("completed");
+  });
 });
 
 describe("MultiTabAssistantChat tab close/open lifecycle", () => {
@@ -7390,6 +7652,158 @@ describe("MultiTabAssistantChat tab close/open lifecycle", () => {
     container.remove();
     vi.unstubAllGlobals();
     vi.clearAllMocks();
+  });
+
+  it.each([true, false])(
+    "preserves an old route-requested thread when its tab was saved: %s",
+    async (saved) => {
+      const storageKey = "stale-route-test";
+      const staleTime = Date.now() - 13 * 60 * 60 * 1000;
+      threadMocks.activeThreadId = "thread-1";
+      threadMocks.threads = [
+        { ...makeThread("thread-1"), updatedAt: staleTime },
+        { ...makeThread("thread-2"), updatedAt: staleTime },
+        makeThread("thread-3"),
+      ];
+      window.history.replaceState(null, "", "/chat/thread-1");
+      window.localStorage.setItem(
+        openTabsStorageKey(storageKey),
+        JSON.stringify(
+          saved
+            ? ["thread-1", "thread-2", "thread-3"]
+            : ["thread-2", "thread-3"],
+        ),
+      );
+      const navigate = vi.fn();
+      let headerProps: MultiTabAssistantChatHeaderProps | null = null;
+
+      await act(async () => {
+        root.render(
+          <MultiTabAssistantChat
+            storageKey={storageKey}
+            threadUrlSync={{
+              routeThreadId: "thread-1",
+              getPath: (id) => (id ? `/chat/${id}` : "/chat"),
+              navigate,
+            }}
+            renderHeader={(props) => {
+              headerProps = props;
+              return null;
+            }}
+          />,
+        );
+        await Promise.resolve();
+      });
+
+      expect(threadMocks.createThread).not.toHaveBeenCalled();
+      expect(navigate).not.toHaveBeenCalled();
+      expect(headerProps?.activeTabId).toBe("thread-1");
+      const expectedTabs = saved
+        ? ["thread-1", "thread-3"]
+        : ["thread-3", "thread-1"];
+      expect(headerProps?.tabs.map((tab) => tab.id)).toEqual(expectedTabs);
+      expect(
+        JSON.parse(
+          window.localStorage.getItem(openTabsStorageKey(storageKey)) ?? "null",
+        ),
+      ).toEqual(expectedTabs);
+      expect(
+        container.querySelector(
+          '[data-testid="assistant-chat"][data-composer-active="true"]',
+        ),
+      ).not.toBeNull();
+    },
+  );
+
+  it("opens an old route-requested thread after tab initialization", async () => {
+    const storageKey = "stale-route-navigation-test";
+    threadMocks.activeThreadId = "thread-3";
+    threadMocks.threads = [
+      {
+        ...makeThread("thread-1"),
+        updatedAt: Date.now() - 13 * 60 * 60 * 1000,
+      },
+      makeThread("thread-3"),
+    ];
+    window.history.replaceState(null, "", "/chat/thread-3");
+    window.localStorage.setItem(
+      openTabsStorageKey(storageKey),
+      JSON.stringify(["thread-3"]),
+    );
+    let headerProps: MultiTabAssistantChatHeaderProps | null = null;
+    const chat = (routeThreadId: string) => (
+      <MultiTabAssistantChat
+        storageKey={storageKey}
+        threadUrlSync={{ routeThreadId }}
+        renderHeader={(props) => {
+          headerProps = props;
+          return null;
+        }}
+      />
+    );
+
+    await act(async () => {
+      root.render(chat("thread-3"));
+    });
+    threadMocks.activeThreadId = "thread-1";
+    await act(async () => {
+      root.render(chat("thread-1"));
+    });
+
+    expect(threadMocks.createThread).not.toHaveBeenCalled();
+    expect(headerProps?.activeTabId).toBe("thread-1");
+    expect(headerProps?.tabs.map((tab) => tab.id)).toEqual([
+      "thread-3",
+      "thread-1",
+    ]);
+    expect(
+      JSON.parse(
+        window.localStorage.getItem(openTabsStorageKey(storageKey)) ?? "null",
+      ),
+    ).toEqual(["thread-3", "thread-1"]);
+  });
+
+  it("replaces an implicitly restored stale active thread", async () => {
+    const storageKey = "stale-restore-test";
+    threadMocks.activeThreadId = "thread-1";
+    threadMocks.threads = [
+      {
+        ...makeThread("thread-1"),
+        updatedAt: Date.now() - 13 * 60 * 60 * 1000,
+      },
+    ];
+    window.history.replaceState(null, "", "/chat");
+    window.localStorage.setItem(
+      openTabsStorageKey(storageKey),
+      JSON.stringify(["thread-1"]),
+    );
+    threadMocks.createThread.mockImplementationOnce(async () => {
+      threadMocks.activeThreadId = "thread-2";
+      threadMocks.threads = [...threadMocks.threads, makeThread("thread-2")];
+      return "thread-2";
+    });
+    let headerProps: MultiTabAssistantChatHeaderProps | null = null;
+    const chat = () => (
+      <MultiTabAssistantChat
+        storageKey={storageKey}
+        renderHeader={(props) => {
+          headerProps = props;
+          return null;
+        }}
+      />
+    );
+
+    await act(async () => {
+      root.render(chat());
+      await Promise.resolve();
+    });
+    await act(async () => {
+      root.render(chat());
+    });
+
+    expect(threadMocks.createThread).toHaveBeenCalledTimes(1);
+    expect(headerProps?.activeTabId).toBe("thread-2");
+    expect(headerProps?.tabs.map((tab) => tab.id)).toEqual(["thread-2"]);
   });
 
   it("de-duplicates an open-tabs list restored from localStorage", async () => {
@@ -8320,13 +8734,7 @@ describe("MultiTabAssistantChat history popover", () => {
 
   async function openRowMenu(trigger: HTMLButtonElement) {
     await act(async () => {
-      trigger.dispatchEvent(
-        new PointerEvent("pointerdown", {
-          bubbles: true,
-          button: 0,
-          pointerType: "mouse",
-        }),
-      );
+      trigger.click();
       await Promise.resolve();
     });
   }
@@ -8349,9 +8757,10 @@ describe("MultiTabAssistantChat history popover", () => {
       }));
       await openHistory();
 
-      const mine = container.querySelector(
+      const mine = document.body.querySelector(
         '.an-chat-history__section[data-section-id="mine"]',
-      )!;
+      );
+      assert.isNotNull(mine);
       expect(
         Array.from(mine.querySelectorAll(".an-chat-history-row__title")).map(
           (element) => element.textContent,
@@ -8380,11 +8789,11 @@ describe("MultiTabAssistantChat history popover", () => {
       await openHistory();
 
       expect(
-        container.querySelector(
+        document.body.querySelector(
           '.an-chat-history__section[data-section-id="mine"] .an-chat-history-row',
         ),
       ).toBeNull();
-      const sharedSection = container.querySelector(
+      const sharedSection = document.body.querySelector(
         '.an-chat-history__section[data-section-id="shared"]',
       );
       expect(
@@ -8424,9 +8833,10 @@ describe("MultiTabAssistantChat history popover", () => {
     ).toEqual(["mine", "shared"]);
     vi.useFakeTimers();
     try {
-      const input = container.querySelector<HTMLInputElement>(
+      const input = document.body.querySelector<HTMLInputElement>(
         ".an-chat-history__search-input",
-      )!;
+      );
+      assert.isNotNull(input);
       act(() => {
         Object.getOwnPropertyDescriptor(
           window.HTMLInputElement.prototype,
@@ -8469,21 +8879,23 @@ describe("MultiTabAssistantChat history popover", () => {
       visibility: "org",
     }));
     await openHistory();
-    const sharedSection = container.querySelector(
+    const sharedSection = document.body.querySelector(
       '.an-chat-history__section[data-section-id="shared"]',
-    )!;
+    );
+    assert.isNotNull(sharedSection);
     expect(sharedSection.querySelectorAll(".an-chat-history-row")).toHaveLength(
       5,
-    );
-    expect(sharedSection.textContent).toContain("pat@example.com");
-    expect(sharedSection.textContent).toContain(
-      "Shared with your organization",
     );
     await openRowMenu(
       sharedSection.querySelector<HTMLButtonElement>(
         ".an-chat-history-row__menu-trigger",
       )!,
     );
+    const owner = document.body.querySelector(
+      ".an-chat-history-row__menu-owner",
+    );
+    expect(owner?.textContent).toContain("pat@example.com");
+    expect(owner?.textContent).toContain("Shared with your organization");
     expect(
       Array.from(
         document.body.querySelectorAll(".an-chat-history-row__menu-item"),
@@ -8491,14 +8903,22 @@ describe("MultiTabAssistantChat history popover", () => {
       ),
     ).toEqual(["Pin to topOnly you", "Copy link", "Hide from my list"]);
     await act(async () => {
-      document.dispatchEvent(
-        new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+      const menu = owner?.closest('[role="menu"]');
+      assert.exists(menu);
+      menu.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Escape",
+          bubbles: true,
+          cancelable: true,
+        }),
       );
     });
     expect(
       sharedSection.querySelector(".an-chat-history-row--pinned"),
     ).toBeNull();
-    expect(container.querySelector(".an-chat-history-rail__footer")).toBeNull();
+    expect(
+      document.body.querySelector(".an-chat-history-rail__footer"),
+    ).toBeNull();
     await act(async () => {
       sharedSection
         .querySelector<HTMLButtonElement>(
@@ -8533,7 +8953,7 @@ describe("MultiTabAssistantChat history popover", () => {
         .click();
     });
     expect(threadMocks.switchThread).toHaveBeenCalledWith("shared-0");
-    expect(container.querySelector(".an-chat-history")).toBeNull();
+    expect(document.body.querySelector(".an-chat-history")).toBeNull();
     expect(
       chatThreadHookMocks.useChatThreads.mock.calls.at(-1)?.[3]?.ownership,
     ).toBeUndefined();
@@ -8543,12 +8963,12 @@ describe("MultiTabAssistantChat history popover", () => {
     await openHistory();
 
     const labels = Array.from(
-      container.querySelectorAll(".an-chat-history__section-label"),
+      document.body.querySelectorAll(".an-chat-history__section-label"),
     ).map((el) => el.textContent);
     expect(labels).toEqual(["Pinned", "My chats"]);
 
     const titles = Array.from(
-      container.querySelectorAll(".an-chat-history-row__title"),
+      document.body.querySelectorAll(".an-chat-history-row__title"),
     ).map((el) => el.textContent);
     expect(titles).toEqual(["Pinned chat", "Active chat", "Other chat"]);
   });
@@ -8580,7 +9000,7 @@ describe("MultiTabAssistantChat history popover", () => {
     });
 
     const anchor = Array.from(
-      container.querySelectorAll<HTMLElement>("span"),
+      document.body.querySelectorAll<HTMLElement>("span"),
     ).find((span) => span.classList.contains("w-px"));
     expect(anchor).toBeDefined();
     expect(anchor?.className).toContain("start-2");
@@ -8604,7 +9024,7 @@ describe("MultiTabAssistantChat history popover", () => {
 
     await openHistory();
 
-    expect(container.textContent).not.toContain(
+    expect(document.body.textContent).not.toContain(
       "Please summarize the latest release notes",
     );
   });
@@ -8612,7 +9032,7 @@ describe("MultiTabAssistantChat history popover", () => {
   it("pins an unpinned thread via the row action menu", async () => {
     await openHistory();
 
-    const rows = container.querySelectorAll(".an-chat-history-row");
+    const rows = document.body.querySelectorAll(".an-chat-history-row");
     const otherRow = rows[2];
     const trigger = otherRow.querySelector<HTMLButtonElement>(
       ".an-chat-history-row__menu-trigger",
@@ -8636,7 +9056,7 @@ describe("MultiTabAssistantChat history popover", () => {
     threadMocks.pinThread.mockResolvedValue(false);
     try {
       await openHistory();
-      const row = container.querySelectorAll(".an-chat-history-row")[2];
+      const row = document.body.querySelectorAll(".an-chat-history-row")[2];
       await openRowMenu(
         row.querySelector<HTMLButtonElement>(
           ".an-chat-history-row__menu-trigger",
@@ -8658,7 +9078,7 @@ describe("MultiTabAssistantChat history popover", () => {
   it("unpins an already-pinned thread via the row action menu", async () => {
     await openHistory();
 
-    const pinnedRow = container.querySelector(".an-chat-history-row");
+    const pinnedRow = document.body.querySelector(".an-chat-history-row");
     const trigger = pinnedRow!.querySelector<HTMLButtonElement>(
       ".an-chat-history-row__menu-trigger",
     );
@@ -8677,7 +9097,7 @@ describe("MultiTabAssistantChat history popover", () => {
   it("renames a thread via the row action menu", async () => {
     await openHistory();
 
-    const rows = container.querySelectorAll(".an-chat-history-row");
+    const rows = document.body.querySelectorAll(".an-chat-history-row");
     const activeRow = rows[1];
     const trigger = activeRow.querySelector<HTMLButtonElement>(
       ".an-chat-history-row__menu-trigger",
@@ -8718,7 +9138,7 @@ describe("MultiTabAssistantChat history popover", () => {
   it("does not render a delete row action (no confirm UX wired yet)", async () => {
     await openHistory();
 
-    const trigger = container.querySelector<HTMLButtonElement>(
+    const trigger = document.body.querySelector<HTMLButtonElement>(
       ".an-chat-history-row__menu-trigger",
     );
     await openRowMenu(trigger!);

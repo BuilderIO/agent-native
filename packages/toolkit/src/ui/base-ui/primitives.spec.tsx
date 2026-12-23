@@ -37,9 +37,9 @@ describe("Toggle part", () => {
   });
 
   it("refuses a variant it doesn't have instead of drawing the default", () => {
-    const props = { variant: "solid" } as unknown as ToggleProps;
+    const props = { variant: "loud" } as unknown as ToggleProps;
     expect(() => render(<Toggle aria-label="Bold" {...props} />)).toThrow(
-      /variant="solid" is not one of/,
+      /variant="loud" is not one of/,
     );
   });
 

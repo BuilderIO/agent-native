@@ -5697,6 +5697,66 @@ describe("AgentKitClient", () => {
     }
   });
 
+  it.each(["cancelled", "failed"] as const)(
+    "retires approvals from a %s run snapshot",
+    async (status) => {
+      const transport = createTransport([]);
+      transport.getThreadSnapshot = async () => ({
+        id: "thread-1",
+        createdAt: "2026-08-29T00:00:00.000Z",
+        updatedAt: "2026-08-29T00:00:02.000Z",
+        messages: [],
+        events: [
+          {
+            ...protocolEvent(1, { type: "run.started" }),
+            runId: "run-approval",
+          },
+          {
+            ...protocolEvent(2, {
+              type: "run.status",
+              status: "awaiting_approval",
+            }),
+            runId: "run-approval",
+          },
+          {
+            ...protocolEvent(3, {
+              type: "approval.requested",
+              request: { id: "approval-1", title: "Continue?" },
+            }),
+            runId: "run-approval",
+          },
+        ],
+        runs: [
+          {
+            id: "run-approval",
+            threadId: "thread-1",
+            status,
+            lastSequence: 3,
+            completedAt: "2026-08-29T00:00:01.000Z",
+          },
+        ],
+        approvals: [
+          {
+            request: { id: "approval-1", title: "Continue?" },
+            status: "pending",
+          },
+        ],
+        activeRunIds: [],
+      });
+      const client = new AgentKitClient({ transport });
+
+      try {
+        const thread = await client.loadThread("thread-1");
+
+        expect(thread.runs["run-approval"]?.status).toBe(status);
+        expect(thread.approvalRunIds).toEqual({});
+        expect(thread.approvals).toEqual({});
+      } finally {
+        await client.dispose();
+      }
+    },
+  );
+
   it("honors an empty active-run snapshot over an incomplete run event log", async () => {
     const subscribeToRun = vi.fn(async function* () {});
     const transport = createTransport([]);
@@ -8280,6 +8340,30 @@ describe("AgentKitClient", () => {
     expect(
       client.getThread("thread-1").events.map((item) => item.sequence),
     ).toEqual([1]);
+  });
+
+  it("ignores events from a run other than the subscribed one instead of failing the chat", async () => {
+    const transport = createTransport([]);
+    transport.subscribeToRun = async function* () {
+      yield protocolEvent(1, { type: "run.started" });
+      yield {
+        ...protocolEvent(739, { type: "run.started" }),
+        runId: "run-old",
+      };
+      yield protocolEvent(2, { type: "run.completed" });
+    };
+    const client = new AgentKitClient({
+      transport,
+      reconnect: { attempts: 0, delayMs: () => 0 },
+    });
+
+    const run = await client.sendMessage({ threadId: "thread-1", text: "Go" });
+    await run.completed;
+
+    const thread = client.getThread("thread-1");
+    expect(thread.runs["run-1"]?.lastSequence).toBe(2);
+    expect(thread.runs["run-old"]).toBeUndefined();
+    expect(client.getSnapshot().error).toBeUndefined();
   });
 
   it("rejects a stream that closes without an explicit terminal event", async () => {

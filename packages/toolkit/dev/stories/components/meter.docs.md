@@ -9,10 +9,14 @@ import {
   MeterValue,
 } from "@agent-native/toolkit/ui/base-ui/meter";
 
-<Meter value={72}>
-  <MeterLabel>Storage used</MeterLabel>
-  <MeterValue />
-</Meter>;
+export function Example() {
+  return (
+    <Meter value={72}>
+      <MeterLabel>Storage used</MeterLabel>
+      <MeterValue />
+    </Meter>
+  );
+}
 ```
 
 Use `format` and `locale` to show the measured value in its unit. The fill still represents its position between `min` and `max`. [Rotation example](?path=/story/components-meter--signed-range)

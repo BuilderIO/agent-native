@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-
 import type {
   ContentDatabaseItem,
   ContentDatabaseItemLayout,
@@ -13,6 +11,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   builderSourceContinuationFetchedCountDetail,
+  builderSourceContinuationIsActive,
   builderSourceContinuationKey,
   builderSourceContinuationProgressPercent,
   builderSourceRowFetchStatus,
@@ -355,15 +354,7 @@ describe("database preview property saves", () => {
     });
   });
 
-  it("passes membership context to the shared Page surface", () => {
-    const source = readFileSync(
-      new URL("./DatabaseView.tsx", import.meta.url),
-      "utf8",
-    );
-    expect(source).toMatch(
-      /<PageEditorSurface[\s\S]*?documentId=\{item.document.id\}[\s\S]*?databaseId=\{item.databaseId\}[\s\S]*?databaseDocumentId=\{databaseDocumentId\}/,
-    );
-  });
+  // oracle-change: the PageEditorSurface source grep became the opened row preview in DatabaseView.error-toasts.test.tsx
 });
 
 describe("Builder required publishing fields", () => {
@@ -416,11 +407,20 @@ describe("Builder required publishing fields", () => {
     ).toEqual(["data.author"]);
   });
 
-  it("does not offer field materialization for another Builder model", () => {
+  it("offers field materialization for the real blog model too", () => {
     expect(
       builderMissingRequiredFields({
         ...source,
         sourceTable: "blog-article",
+      }).map((field) => field.sourceFieldKey),
+    ).toEqual(["data.author"]);
+  });
+
+  it("does not offer field materialization for another Builder model", () => {
+    expect(
+      builderMissingRequiredFields({
+        ...source,
+        sourceTable: "docs-content",
       }),
     ).toEqual([]);
   });
@@ -515,6 +515,62 @@ describe("Builder source continuation state", () => {
     ).toBe("src-builder:250");
   });
 
+  it("gives a restarted read a new continuation key at the same offset", () => {
+    const readAt = (activeReadStartedAt: string) =>
+      builderSourceContinuationKey({
+        id: "src-builder",
+        metadata: {
+          primaryKey: "id",
+          titleField: "data.title",
+          lastReadNextOffset: 100,
+          activeReadStartedAt,
+        },
+      });
+    expect(readAt("2026-12-04T16:45:25.952Z")).toBe(
+      "src-builder:2026-12-04T16:45:25.952Z:100",
+    );
+    expect(readAt("2026-12-06T20:00:00.000Z")).not.toBe(
+      readAt("2026-12-04T16:45:25.952Z"),
+    );
+  });
+
+  it("treats only a read stopped partway as one Retry can continue", () => {
+    const metadata = {
+      primaryKey: "id",
+      titleField: "data.title",
+    };
+    expect(
+      builderSourceContinuationIsActive({
+        metadata: {
+          ...metadata,
+          sourceFetchState: "fetching",
+          lastReadHasMore: true,
+          lastReadNextOffset: 100,
+        },
+      }),
+    ).toBe(true);
+    expect(
+      builderSourceContinuationIsActive({
+        metadata: {
+          ...metadata,
+          sourceFetchState: "error",
+          lastReadHasMore: false,
+          lastReadNextOffset: 0,
+        },
+      }),
+    ).toBe(false);
+    expect(
+      builderSourceContinuationIsActive({
+        metadata: {
+          ...metadata,
+          sourceFetchState: "idle",
+          lastReadHasMore: false,
+          lastReadNextOffset: 587,
+        },
+      }),
+    ).toBe(false);
+  });
+
   it("uses determinate progress when fetched count and limit are known", () => {
     expect(
       builderSourceContinuationProgressPercent({
@@ -558,6 +614,25 @@ describe("Builder source continuation state", () => {
         100,
       ),
     ).toBe("100 of 300");
+  });
+
+  it("counts partial fetch progress against Builder's article count", () => {
+    const source = {
+      metadata: {
+        primaryKey: "id",
+        titleField: "data.title",
+        lastReadFetchedEntryCount: 200,
+        lastReadLimit: 10_000,
+        lastReadCollectionCount: 587,
+        lastReadHasMore: true,
+      },
+    };
+    expect(builderSourceContinuationFetchedCountDetail(source, 200)).toBe(
+      "200 of 587",
+    );
+    expect(builderSourceContinuationProgressPercent(source)).toBeCloseTo(
+      (200 / 587) * 100,
+    );
   });
 
   it("keeps completed fetch details to the fetched count", () => {

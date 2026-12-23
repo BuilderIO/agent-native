@@ -68,6 +68,7 @@ import { useState } from "react";
 
 import { usePageLinkTarget } from "../../../hooks/use-content-links";
 import { ContentIcon } from "../../icons/ContentIcon";
+import { useChatMedia } from "../chat-media";
 import { EmojiPicker } from "../EmojiPicker";
 import { MathRenderer } from "../MathRenderer";
 import { isSuggestingEdits } from "../suggestions/read-only-blocks";
@@ -1280,7 +1281,11 @@ function ToggleView({ node, editor, getPos }: NodeViewProps) {
             className="content-toggle__summary"
           />
         ) : (
-          <span className="content-toggle__summary" contentEditable={false}>
+          <span
+            className="content-toggle__summary"
+            contentEditable={false}
+            data-suggesting-read-only={suggesting || undefined}
+          >
             {summary || TOGGLE_SUMMARY_PLACEHOLDER}
           </span>
         )}
@@ -1301,6 +1306,7 @@ function BlockAtomView({ node, extension }: NodeViewProps) {
   const attrs = parseAttrsJson(node.attrs.attrsJson as string);
   const options = extension.options as NotionBlockAtomOptions;
   const t = useT();
+  const chatMedia = useChatMedia();
   const notionPageId = tagName === "page" ? pageLinkBlockId(attrs) : null;
   const pageLinkQuery = usePageLinkTarget(
     notionPageId && options.onOpenPageLink && !options.resolvePageLink
@@ -1337,6 +1343,58 @@ function BlockAtomView({ node, extension }: NodeViewProps) {
   }
 
   if (tagName === "page") {
+    const face = (
+      <>
+        <span className="content-page-reference__icon" aria-hidden="true">
+          <ContentIcon
+            value={pageLink?.icon}
+            size={20}
+            fallback={<IconFileText size={20} stroke={1.8} />}
+          />
+        </span>
+        <span className="content-page-reference__label">{primary}</span>
+        {!pageLink && externalUrl ? (
+          <IconExternalLink
+            className="content-page-reference__external"
+            size={16}
+            stroke={1.8}
+          />
+        ) : null}
+      </>
+    );
+
+    // A page shown in a chat opens nothing itself. A web reference is an
+    // ordinary link, which the chat app opens on a real click; any other
+    // reference is its name alone.
+    if (chatMedia) {
+      return (
+        <NodeViewWrapper
+          className={`content-page-reference ${
+            externalUrl ? "content-page-reference--clickable" : ""
+          }`}
+        >
+          {externalUrl ? (
+            <a
+              className="content-page-reference__button"
+              contentEditable={false}
+              href={externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {face}
+            </a>
+          ) : (
+            <span
+              className="content-page-reference__button"
+              contentEditable={false}
+            >
+              {face}
+            </span>
+          )}
+        </NodeViewWrapper>
+      );
+    }
+
     const openPage = () => {
       if (pageLink && options.onOpenPageLink) {
         options.onOpenPageLink(pageLink.documentId);
@@ -1379,21 +1437,7 @@ function BlockAtomView({ node, extension }: NodeViewProps) {
             openPage();
           }}
         >
-          <span className="content-page-reference__icon" aria-hidden="true">
-            <ContentIcon
-              value={pageLink?.icon}
-              size={20}
-              fallback={<IconFileText size={20} stroke={1.8} />}
-            />
-          </span>
-          <span className="content-page-reference__label">{primary}</span>
-          {!pageLink && externalUrl ? (
-            <IconExternalLink
-              className="content-page-reference__external"
-              size={16}
-              stroke={1.8}
-            />
-          ) : null}
+          {face}
         </button>
       </NodeViewWrapper>
     );
@@ -2262,6 +2306,9 @@ function CalloutView({ editor, getPos, node, extension }: NodeViewProps) {
     "register-private-callout-icon",
   );
   const icon = typeof node.attrs.icon === "string" ? node.attrs.icon : "💡";
+  // A page shown in a chat draws the icon alone, through the chat's media
+  // rules, with no picker to open.
+  const chatMedia = useChatMedia();
   const updateIcon = async (value: IconValue | null) => {
     if (!editor.isEditable) throw new Error("Callout is not editable");
     if (value?.kind === "image" && value.authority === "private-icon") {
@@ -2291,8 +2338,11 @@ function CalloutView({ editor, getPos, node, extension }: NodeViewProps) {
       data-color={node.attrs.color || undefined}
     >
       <div data-notion-callout-icon="true" contentEditable={false}>
-        {isSuggestingEdits(editor.state) ? (
-          <span className="flex size-9 shrink-0 items-center justify-center">
+        {chatMedia || isSuggestingEdits(editor.state) ? (
+          <span
+            className="flex size-9 shrink-0 items-center justify-center"
+            data-suggesting-read-only={chatMedia ? undefined : "true"}
+          >
             <ContentIcon value={icon} size={22} />
           </span>
         ) : (

@@ -56,12 +56,6 @@ export function resolveImport(repoRoot, fromFile, specifier) {
   return undefined;
 }
 
-/**
- * A deployment that overlays this repo's packages from a pinned checkout keeps
- * those files out of its own git, so imports into them look untracked. It lists
- * the overlaid source roots in this file. Absent upstream; build output is
- * never a root, since nothing guarantees it exists.
- */
 export const PROVIDED_ROOTS_FILE =
   "guard-allowlists/untracked-import-roots.json";
 
@@ -87,8 +81,30 @@ export function readProvidedRoots(repoRoot) {
   return roots;
 }
 
+export function isPackageBuildOutput(repoRoot, tracked, resolved, cache) {
+  const index = resolved.indexOf("/dist/");
+  if (index <= 0) return false;
+  const packageDir = resolved.slice(0, index);
+  if (cache.has(packageDir)) return cache.get(packageDir);
+  const manifest = `${packageDir}/package.json`;
+  let builds = false;
+  if (tracked.has(manifest)) {
+    try {
+      const pkg = JSON.parse(
+        readFileSync(path.join(repoRoot, manifest), "utf8"),
+      );
+      builds = typeof pkg?.scripts?.build === "string";
+    } catch {
+      builds = false;
+    }
+  }
+  cache.set(packageDir, builds);
+  return builds;
+}
+
 export function findUntrackedImports(repoRoot, tracked, providedRoots = []) {
   const violations = [];
+  const buildOutputCache = new Map();
   for (const file of tracked) {
     if (!SOURCE_RE.test(file) || SKIP_RE.test(file)) continue;
     let source;
@@ -111,6 +127,9 @@ export function findUntrackedImports(repoRoot, tracked, providedRoots = []) {
       if (!resolved || tracked.has(resolved)) continue;
       if (providedRoots.some((root) => resolved.startsWith(root))) continue;
       if (GENERATED_RE.test(resolved)) continue;
+      if (isPackageBuildOutput(repoRoot, tracked, resolved, buildOutputCache)) {
+        continue;
+      }
       violations.push({ file, specifier, resolved });
     }
   }

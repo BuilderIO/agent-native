@@ -1,6 +1,9 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { normalizeDocumentTitle } from "@agent-native/core/shared";
-import type { SqlPanel } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
+import {
+  PANEL_CHART_TYPES,
+  type SqlPanel,
+} from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router";
 
@@ -10,17 +13,12 @@ export function meta() {
   return [{ title: "Chart" }];
 }
 
-const VALID_CHART_TYPES = new Set([
-  "line",
-  "area",
-  "bar",
-  "metric",
-  "table",
-  "pie",
-  "funnel",
-  "heatmap",
-  "callout",
-]);
+// A section or extension needs its dashboard; every other type draws alone.
+const VALID_CHART_TYPES = new Set<string>(
+  PANEL_CHART_TYPES.filter(
+    (type) => type !== "section" && type !== "extension",
+  ),
+);
 const VALID_SOURCES = new Set([
   "bigquery",
   "ga4",
@@ -28,6 +26,7 @@ const VALID_SOURCES = new Set([
   "first-party",
   "demo",
   "prometheus",
+  "postgres",
 ]);
 
 function decodePanel(raw: string): SqlPanel | { error: string } {
@@ -46,7 +45,7 @@ function decodePanel(raw: string): SqlPanel | { error: string } {
     if (typeof p.source !== "string" || !VALID_SOURCES.has(p.source)) {
       return {
         error:
-          "Panel source must be bigquery, ga4, amplitude, first-party, demo, or prometheus.",
+          "Panel source must be bigquery, ga4, amplitude, first-party, demo, prometheus, or postgres.",
       };
     }
     if (

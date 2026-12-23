@@ -1,7 +1,11 @@
+import {
+  AGENT_CHAT_SUBMIT_TARGET_EVENT,
+  type AgentChatSubmitTarget,
+} from "@agent-native/core/client/agent-chat";
 import { callAction } from "@agent-native/core/client/hooks";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import { sendDesignSourceHandoffAndConfirm } from "@/lib/agent-chat";
 import { actionErrorDetail } from "@/pages/design-editor/action-error";
@@ -35,6 +39,8 @@ import {
 import type { DesignLeftPanel } from "@/pages/design-editor/types";
 
 export interface ApplyPendingVisualStylesWithAgentArgs {
+  applyHintDismissedRef: RefObject<boolean>;
+  setApplyHintDismissed: (dismissed: boolean) => void;
   cancelPendingStructureVerification: (
     nextStatus?: PendingStructureVerificationStatus,
   ) => void;
@@ -94,7 +100,73 @@ export interface ApplyPendingVisualStylesWithAgentArgs {
   t: (key: string, options?: Record<string, unknown>) => string;
 }
 
+function observeLocalChatTurns({
+  submitMessageId,
+  stagedSourceHandoffRef,
+  stagedHandoffStartTimerRef,
+  onComplete,
+}: {
+  submitMessageId: string;
+  stagedSourceHandoffRef: RefObject<"idle" | "awaiting-start" | "running">;
+  stagedHandoffStartTimerRef: RefObject<number | undefined>;
+  onComplete: () => void;
+}) {
+  type Detail =
+    | { isRunning?: boolean; tabId?: string; threadId?: string }
+    | undefined;
+  let routedTo: string | undefined;
+  let bound = false;
+  const buffered: Detail[] = [];
+  const dispose = () => {
+    window.removeEventListener("agentNative.chatRunning", handler);
+    window.removeEventListener(AGENT_CHAT_SUBMIT_TARGET_EVENT, targetHandler);
+  };
+  const advance = (detail: Detail) => {
+    const stage = stagedSourceHandoffRef.current;
+    if (stage === "idle") return dispose();
+    if (!detail || (detail.threadId !== routedTo && detail.tabId !== routedTo))
+      return;
+    if (detail.isRunning && stage === "awaiting-start") {
+      stagedSourceHandoffRef.current = "running";
+      if (stagedHandoffStartTimerRef.current !== undefined) {
+        window.clearTimeout(stagedHandoffStartTimerRef.current);
+        stagedHandoffStartTimerRef.current = undefined;
+      }
+    } else if (!detail.isRunning && stage === "running") {
+      stagedSourceHandoffRef.current = "idle";
+      dispose();
+      onComplete();
+    }
+  };
+  const targetHandler = (event: Event) => {
+    const detail = (event as CustomEvent<AgentChatSubmitTarget | undefined>)
+      .detail;
+    if (detail?.submitMessageId !== submitMessageId || !detail.tabId) return;
+    routedTo = detail.tabId;
+    buffered.length = 0;
+  };
+  const handler = (event: Event) => {
+    const detail = (event as CustomEvent<Detail>).detail;
+    if (routedTo === undefined) return;
+    if (bound) advance(detail);
+    else buffered.push(detail);
+  };
+  window.addEventListener(AGENT_CHAT_SUBMIT_TARGET_EVENT, targetHandler);
+  window.addEventListener("agentNative.chatRunning", handler);
+  return {
+    bind() {
+      if (routedTo === undefined) return false;
+      bound = true;
+      for (const detail of buffered.splice(0)) advance(detail);
+      return true;
+    },
+    dispose,
+  };
+}
+
 export async function runApplyPendingVisualStylesWithAgent({
+  applyHintDismissedRef,
+  setApplyHintDismissed,
   cancelPendingStructureVerification,
   id,
   overviewScreens,
@@ -136,6 +208,8 @@ export async function runApplyPendingVisualStylesWithAgent({
     return;
   }
   if (
+    applyHintDismissedRef.current ||
+    stagedSourceHandoffRef.current !== "idle" ||
     pendingAgentHandoffBusyRef.current ||
     pendingStructureVerificationStatus === "checking-source" ||
     pendingStructureVerificationStatus === "awaiting-source" ||
@@ -192,50 +266,105 @@ export async function runApplyPendingVisualStylesWithAgent({
     };
 
     if (structureEdits.length === 0) {
-      const delivery = await sendDesignSourceHandoffAndConfirm(
-        {
-          message: t("designEditor.pendingVisualStyles.agentMessage"),
-          context: pendingVisualStylePrompt,
-          submit: true,
-          openSidebar: true,
+      const finalizeIncluded = () => {
+        if (includedVisualEditIds.length > 0)
+          finalizeWithoutStructureVerification();
+      };
+      let accepted = false;
+      const startedBeforeAcceptance = { current: false };
+      const isAwaitingStart = (stage: "idle" | "awaiting-start" | "running") =>
+        stage === "awaiting-start";
+      stagedSourceHandoffRef.current = "awaiting-start";
+      stagedHandoffStartedRef.current = () => {
+        if (accepted) finalizeIncluded();
+        else startedBeforeAcceptance.current = true;
+      };
+      setApplyingViaHost(true);
+      const submitMessageId = `design-apply-${globalThis.crypto.randomUUID()}`;
+      const localTurn = observeLocalChatTurns({
+        submitMessageId,
+        stagedSourceHandoffRef,
+        stagedHandoffStartTimerRef,
+        onComplete: () => {
+          setApplyingViaHost(false);
+          setApplyHintDismissed(true);
         },
-        { timeoutMs: 10_000 },
-      );
+      });
+      const releaseStage = () => {
+        localTurn.dispose();
+        stagedSourceHandoffRef.current = "idle";
+        stagedHandoffStartedRef.current = undefined;
+        setApplyingViaHost(false);
+      };
+      let delivery:
+        | Awaited<ReturnType<typeof sendDesignSourceHandoffAndConfirm>>
+        | undefined;
+      try {
+        delivery = await sendDesignSourceHandoffAndConfirm(
+          {
+            message: t("designEditor.pendingVisualStyles.agentMessage"),
+            context: pendingVisualStylePrompt,
+            submit: true,
+            openSidebar: true,
+          },
+          { timeoutMs: 10_000, submitMessageId },
+        );
+      } finally {
+        if (!delivery?.delivered) {
+          releaseStage();
+          setApplyHintDismissed(false);
+        }
+      }
       if (!delivery.delivered) {
         if (await writeClipboardText(pendingVisualStylePrompt)) {
-          toast.success(t("designEditor.pendingVisualStyles.copiedToast"), {
+          toast.add({
+            type: "success",
+            title: t("designEditor.pendingVisualStyles.copiedToast"),
             description: t(
               "designEditor.pendingVisualStyles.copiedToastDescription",
             ),
           });
         } else {
-          toast.error(t("designEditor.toasts.clipboardBlocked"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.clipboardBlocked"),
+          });
         }
         return;
       }
-      if (delivery.awaitingHostTurn) {
-        stagedSourceHandoffRef.current = "awaiting-start";
-        stagedHandoffStartedRef.current = () => {
-          if (includedVisualEditIds.length > 0)
-            finalizeWithoutStructureVerification();
-        };
-        setApplyingViaHost(true);
-        stagedHandoffStartTimerRef.current = window.setTimeout(() => {
-          stagedHandoffStartTimerRef.current = undefined;
-          if (stagedSourceHandoffRef.current !== "awaiting-start") return;
-          stagedSourceHandoffRef.current = "idle";
+      accepted = true;
+      const localTurnObserved = delivery.target === "local" && localTurn.bind();
+      if (!delivery.awaitingHostTurn && !localTurnObserved) {
+        releaseStage();
+        setApplyHintDismissed(true);
+      } else {
+        if (localTurnObserved) {
           stagedHandoffStartedRef.current = undefined;
-          setApplyingViaHost(false);
-          toast.error(
-            t("designEditor.pendingVisualStyles.agentHandoffFailedToast"),
-          );
-        }, HOST_TURN_START_TIMEOUT_MS);
+        } else {
+          localTurn.dispose();
+          if (startedBeforeAcceptance.current) finalizeIncluded();
+        }
+        if (isAwaitingStart(stagedSourceHandoffRef.current)) {
+          stagedHandoffStartTimerRef.current = window.setTimeout(() => {
+            stagedHandoffStartTimerRef.current = undefined;
+            if (stagedSourceHandoffRef.current !== "awaiting-start") return;
+            localTurn.dispose();
+            releaseStage();
+            toast.add({
+              type: "error",
+              title: t(
+                "designEditor.pendingVisualStyles.agentHandoffFailedToast",
+              ),
+            });
+          }, HOST_TURN_START_TIMEOUT_MS);
+        }
       }
-      if (!delivery.awaitingHostTurn && includedVisualEditIds.length > 0) {
-        finalizeWithoutStructureVerification();
-      }
+      if (!delivery.awaitingHostTurn) finalizeIncluded();
       if (delivery.target === "local") setActiveLeftPanel("agent");
-      toast.success(t("designEditor.pendingVisualStyles.sentToast"));
+      toast.add({
+        type: "success",
+        title: t("designEditor.pendingVisualStyles.sentToast"),
+      });
       return;
     }
 
@@ -264,7 +393,10 @@ export async function runApplyPendingVisualStylesWithAgent({
       const paths = pendingStructureEditSourcePaths(edit);
       if (!connectionId || !paths) {
         cancelPendingStructureVerification("conflict");
-        toast.error(t("designEditor.toasts.reactSourceAnchorsLoading"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.reactSourceAnchorsLoading"),
+        });
         return;
       }
       for (const path of paths) {
@@ -281,7 +413,10 @@ export async function runApplyPendingVisualStylesWithAgent({
       console.error("[DesignEditor] pending structure verification conflict", {
         failure: lastRuntimeFailure,
       });
-      toast.error(t("designEditor.pendingVisualStyles.conflictToast"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.pendingVisualStyles.conflictToast"),
+      });
     };
     const sourceReadDeadline = Symbol("source-read-deadline");
     const readWithHardDeadline = async <T>(read: Promise<T>) => {
@@ -347,9 +482,10 @@ export async function runApplyPendingVisualStylesWithAgent({
       }
       if (!delivery.delivered) {
         cancelPendingStructureVerification();
-        toast.error(
-          t("designEditor.pendingVisualStyles.agentHandoffFailedToast"),
-        );
+        toast.add({
+          type: "error",
+          title: t("designEditor.pendingVisualStyles.agentHandoffFailedToast"),
+        });
         return;
       }
 
@@ -358,7 +494,10 @@ export async function runApplyPendingVisualStylesWithAgent({
       );
       setPendingStructureVerificationStatus("awaiting-source");
       if (delivery.target === "local") setActiveLeftPanel("agent");
-      toast.success(t("designEditor.pendingVisualStyles.sentToast"));
+      toast.add({
+        type: "success",
+        title: t("designEditor.pendingVisualStyles.sentToast"),
+      });
 
       let nextSourcePollAt = 0;
       let verificationRuntimeMounted = false;
@@ -422,7 +561,10 @@ export async function runApplyPendingVisualStylesWithAgent({
             if (includedVisualEditIds.length > 0) {
               finalizeWithoutStructureVerification();
             }
-            toast.success(t("designEditor.pendingVisualStyles.verifiedToast"));
+            toast.add({
+              type: "success",
+              title: t("designEditor.pendingVisualStyles.verifiedToast"),
+            });
             return;
           }
         }
@@ -498,10 +640,11 @@ export async function runApplyPendingVisualStylesWithAgent({
         error,
       );
       cancelPendingStructureVerification("conflict");
-      toast.error(
-        t("designEditor.pendingVisualStyles.sourceCheckFailedToast"),
-        { description: actionErrorDetail(error) },
-      );
+      toast.add({
+        type: "error",
+        title: t("designEditor.pendingVisualStyles.sourceCheckFailedToast"),
+        description: actionErrorDetail(error),
+      });
     }
   } finally {
     pendingAgentHandoffBusyRef.current = false;

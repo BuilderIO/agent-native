@@ -326,6 +326,7 @@ describe("Builder model panel", () => {
     await click(confirm);
     expect(onSetWriteMode).toHaveBeenCalledWith({
       sourceId: "source-1",
+      expectedSourceTable: "blog-article",
       writeMode: "publish_updates",
       allowPublicationTransitions: false,
     });
@@ -333,6 +334,7 @@ describe("Builder model panel", () => {
     await click(radio("Don’t send"));
     expect(onSetWriteMode).toHaveBeenLastCalledWith({
       sourceId: "source-1",
+      expectedSourceTable: "blog-article",
       writeMode: "read_only",
       allowPublicationTransitions: false,
     });

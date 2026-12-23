@@ -3,10 +3,10 @@
 import { readFileSync } from "node:fs";
 
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from "@agent-native/toolkit/ui/dropdown-menu";
+  Menu,
+  MenuPopup,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter, useHref, useLocation } from "react-router";
@@ -82,11 +82,11 @@ describe("AgentPanel fullscreen menu", () => {
     const render = (activeTabId: string, callback = onFullViewRequest) =>
       root.render(
         React.createElement(
-          DropdownMenu,
+          Menu,
           { open: true },
-          React.createElement(DropdownMenuTrigger, null, "Menu"),
+          React.createElement(MenuTrigger, null, "Menu"),
           React.createElement(
-            DropdownMenuContent,
+            MenuPopup,
             null,
             React.createElement(AgentPanelFullViewMenuItem, {
               activeTabId,
@@ -791,15 +791,12 @@ describe("AgentPanel Integrations link", () => {
       encoding: "utf8",
     });
     const overflowMenu = source.slice(
-      source.indexOf("<DropdownMenu open="),
+      source.indexOf("<Menu open="),
       source.indexOf("const renderPageChatOverlay"),
     );
     const fullView = overflowMenu.lastIndexOf('t("agentPanel.openFullView")');
     const integrations = overflowMenu.indexOf('t("agentPanel.integrations")');
-    const separator = overflowMenu.indexOf(
-      "<DropdownMenuSeparator />",
-      fullView,
-    );
+    const separator = overflowMenu.indexOf("<MenuSeparator />", fullView);
 
     expect(integrations).toBeGreaterThan(fullView);
     expect(integrations).toBeLessThan(separator);
@@ -991,7 +988,6 @@ describe("AgentPanel header overflow actions", () => {
   it("opens a sibling overlay only after the menu closes", () => {
     const pendingOverlayRef = { current: null as (() => void) | null };
     const event = { preventDefault: vi.fn() };
-    const focusRestoreEvent = { preventDefault: vi.fn() };
     const events: string[] = [];
 
     deferAgentPanelOverlayOpen(
@@ -1005,9 +1001,7 @@ describe("AgentPanel header overflow actions", () => {
     expect(events).toEqual(["menu closed"]);
     expect(pendingOverlayRef.current).toBeTypeOf("function");
 
-    consumeAgentPanelOverlayFocusRestore(pendingOverlayRef, focusRestoreEvent);
-
-    expect(focusRestoreEvent.preventDefault).toHaveBeenCalledOnce();
+    expect(consumeAgentPanelOverlayFocusRestore(pendingOverlayRef)).toBe(false);
     expect(events).toEqual(["menu closed", "overlay opened"]);
     expect(pendingOverlayRef.current).toBeNull();
   });
@@ -1015,17 +1009,11 @@ describe("AgentPanel header overflow actions", () => {
   it("consumes the pending menu focus restore for the sibling overlay", () => {
     const openOverlay = vi.fn();
     const pendingOverlayRef = { current: openOverlay };
-    const event = { preventDefault: vi.fn() };
-
-    consumeAgentPanelOverlayFocusRestore(pendingOverlayRef, event);
-
-    expect(event.preventDefault).toHaveBeenCalledOnce();
+    expect(consumeAgentPanelOverlayFocusRestore(pendingOverlayRef)).toBe(false);
     expect(openOverlay).toHaveBeenCalledOnce();
     expect(pendingOverlayRef.current).toBeNull();
 
-    const secondEvent = { preventDefault: vi.fn() };
-    consumeAgentPanelOverlayFocusRestore(pendingOverlayRef, secondEvent);
-    expect(secondEvent.preventDefault).not.toHaveBeenCalled();
+    expect(consumeAgentPanelOverlayFocusRestore(pendingOverlayRef)).toBe(true);
     expect(openOverlay).toHaveBeenCalledOnce();
   });
 
@@ -1034,13 +1022,11 @@ describe("AgentPanel header overflow actions", () => {
       encoding: "utf8",
     });
     const overflowMenu = source.slice(
-      source.indexOf("<DropdownMenu open="),
+      source.indexOf("<Menu open="),
       source.indexOf("const renderPageChatOverlay"),
     );
 
-    expect(overflowMenu).toContain(
-      "max-h-[var(--radix-dropdown-menu-content-available-height)]",
-    );
+    expect(overflowMenu).toContain("max-h-[var(--available-height)]");
     expect(overflowMenu).toContain("overflow-y-auto");
   });
 });

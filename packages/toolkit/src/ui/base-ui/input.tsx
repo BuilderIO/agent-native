@@ -9,13 +9,26 @@ import { splitProps } from "./props.js";
 import { surfaceTarget } from "./surface-target.js";
 
 export interface InputProps
-  extends
-    Omit<BaseInput.Props, "size" | "color" | "className" | "style">,
-    InputOwnProps {
-  className?: string;
-  style?: React.CSSProperties;
+  extends Omit<BaseInput.Props, "size" | "color">, InputOwnProps {
   /** `InputSlot`s: an icon, a shortcut, a unit or a button. */
   children?: React.ReactNode;
+}
+
+function InputControl({
+  render,
+  control,
+  state,
+}: {
+  render: BaseInput.Props["render"];
+  control: React.ComponentPropsWithRef<"input">;
+  state: BaseInput.State;
+}) {
+  return useRender({
+    defaultTagName: "input",
+    render,
+    props: { ...control },
+    state: { ...state },
+  });
 }
 
 const CARET_TYPES = new Set(["text", "search", "url", "tel", "password"]);
@@ -31,37 +44,46 @@ const TRAILING_SLOT =
  * @import import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
  */
 const Input = React.forwardRef<HTMLInputElement, InputProps>((props, ref) => {
-  const [attributes, { className, style, children, ...rest }] = splitProps(
-    inputProps,
-    props,
-  );
+  const [attributes, { className, style, children, render, ...rest }] =
+    splitProps(inputProps, props);
   return (
-    <div
-      {...attributes}
-      className={cn("input", className)}
-      style={style}
-      onPointerDown={(event) => {
-        if (event.defaultPrevented || event.button !== 0) return;
-        const target = surfaceTarget(event.currentTarget, event.target);
-        if (!target) return;
-        const view = target.ownerDocument.defaultView;
-        if (!view) return;
-        const input = event.currentTarget.querySelector("input");
-        if (input === null) return;
-        const caret =
-          target.closest(TRAILING_SLOT) === null ? 0 : input.value.length;
-        view.requestAnimationFrame(() => {
-          if (event.nativeEvent.defaultPrevented || !input.isConnected) return;
-          if (CARET_TYPES.has(input.type)) {
-            input.setSelectionRange(caret, caret);
-          }
-          input.focus();
-        });
-      }}
-    >
-      <BaseInput ref={ref} className="input-control" {...rest} />
-      {children}
-    </div>
+    <BaseInput
+      ref={ref}
+      className="input-control"
+      {...rest}
+      render={(control, state) => (
+        <div
+          {...attributes}
+          className={cn(
+            "input",
+            typeof className === "function" ? className(state) : className,
+          )}
+          style={typeof style === "function" ? style(state) : style}
+          onPointerDown={(event) => {
+            if (event.defaultPrevented || event.button !== 0) return;
+            const target = surfaceTarget(event.currentTarget, event.target);
+            if (!target) return;
+            const view = target.ownerDocument.defaultView;
+            if (!view) return;
+            const input = event.currentTarget.querySelector("input");
+            if (input === null) return;
+            const caret =
+              target.closest(TRAILING_SLOT) === null ? 0 : input.value.length;
+            view.requestAnimationFrame(() => {
+              if (event.nativeEvent.defaultPrevented || !input.isConnected)
+                return;
+              if (CARET_TYPES.has(input.type)) {
+                input.setSelectionRange(caret, caret);
+              }
+              input.focus();
+            });
+          }}
+        >
+          <InputControl render={render} control={control} state={state} />
+          {children}
+        </div>
+      )}
+    />
   );
 });
 Input.displayName = "Input";
@@ -72,6 +94,8 @@ export interface InputSlotProps extends useRender.ComponentProps<"div"> {
    * before the text and a second one after it, as in Radix Themes.
    */
   side?: "left" | "right";
+  /** A unit that belongs to the number before it, such as %: no gap between them. */
+  unit?: boolean;
 }
 
 /**
@@ -80,9 +104,11 @@ export interface InputSlotProps extends useRender.ComponentProps<"div"> {
  *
  * @import import { InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
  */
-function InputSlot({ render, side, ...props }: InputSlotProps) {
-  const attributes: Record<string, string> =
-    side === undefined ? {} : { "data-side": side };
+function InputSlot({ render, side, unit, ...props }: InputSlotProps) {
+  const attributes: Record<string, string> = {
+    ...(side === undefined ? {} : { "data-side": side }),
+    ...(unit ? { "data-unit": "" } : {}),
+  };
   return useRender({
     defaultTagName: "div",
     render,

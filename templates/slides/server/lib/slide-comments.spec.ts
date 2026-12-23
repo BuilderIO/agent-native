@@ -22,6 +22,7 @@ import type { SlideCommentRow } from "./slide-comments.js";
 // oracle-change(templates/slides/actions/update-slide-comment.test.ts): Slides' comments moved onto the review kit; the database-backed tests here replace the mocked ones
 // oracle-change(templates/slides/server/lib/comment-notifications.spec.ts): Slides' comment email is gone; the review kit sends it, and core tests it
 // oracle-change(templates/slides/server/lib/slide-comment-mirror.spec.ts): the mirror's checks went with the mirror; Slides keeps its comments in the kit alone, tested here
+// oracle-change(templates/slides/shared/slide-comment-reactions.test.ts): it tested parsing the old table's reaction JSON, which only the removed copy did; the kit keeps reactions, tested here
 
 const TEST_DB_PATH = join(
   tmpdir(),
@@ -46,7 +47,6 @@ interface CommentPage {
 }
 
 let dbModule: typeof import("../db/index.js");
-let copy: typeof import("./slide-comment-mirror.js");
 let addComment: Runnable<{ id: string; threadId: string }>;
 let updateComment: Runnable;
 let toggleReaction: Runnable<{
@@ -60,7 +60,6 @@ beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${TEST_DB_PATH}`;
   process.env.APP_URL = "https://slides.example.test";
   dbModule = await import("../db/index.js");
-  copy = await import("./slide-comment-mirror.js");
   addComment = (await import("../../actions/add-slide-comment.js"))
     .default as never;
   updateComment = (await import("../../actions/update-slide-comment.js"))
@@ -580,149 +579,38 @@ describe("Slides comments on the review kit", () => {
     ).toEqual([expect.objectContaining({ id: comment.id })]);
   });
 
-  it("adds only the comments the kit lacks from the table Slides used before", async () => {
-    await createDeck("deck-legacy");
-    const { getDb, schema } = dbModule;
-    await getDb()
-      .insert(schema.slideComments)
-      .values([
-        {
-          id: "legacy-root",
-          deckId: "deck-legacy",
-          slideId: "slide-2",
-          threadId: "legacy-root",
-          content: "Old note",
-          anchor: JSON.stringify({ x: 1, y: 2 }),
-          emojiReactionsJson: JSON.stringify({
-            "🎉": ["owner@example.test", "agent:owner@example.test"],
-          }),
-          authorEmail: OWNER.userEmail,
-          resolved: true,
-          createdAt: "2026-10-01T09:00:00.000Z",
-          updatedAt: "2026-10-02T09:00:00.000Z",
-        },
-        {
-          id: "legacy-agent",
-          deckId: "deck-legacy",
-          slideId: "slide-2",
-          threadId: "legacy-root",
-          parentId: "legacy-root",
-          content: "Fixed it",
-          authorEmail: OWNER.userEmail,
-          authorName: "AI Agent",
-          resolved: true,
-          createdAt: "2026-10-01T09:05:00.000Z",
-          updatedAt: "2026-10-01T09:05:00.000Z",
-        },
-      ]);
-    await getDb().insert(schema.slideComments).values({
-      id: "orphan",
-      deckId: "deck-gone",
-      slideId: "slide-1",
-      threadId: "orphan",
-      content: "Orphaned",
-      authorEmail: OWNER.userEmail,
-    });
-
-    const first = await copy.addMissingSlideCommentsToReviewKit();
-    expect(first).toMatchObject({ added: 2, failedDecks: [] });
-    expect(await stored("legacy-agent")).toMatchObject({
-      createdBy: "agent",
-      createdAt: "2026-10-01T09:05:00.000Z",
-      status: "resolved",
-    });
-    expect((await stored("legacy-root"))?.resolvedAt).toBe(
-      "2026-10-02T09:00:00.000Z",
-    );
-    expect((await listed("deck-legacy")).comments[0]).toMatchObject({
-      id: "legacy-root",
-      anchor: { x: 1, y: 2 },
-      reactions: [{ emoji: "🎉", count: 2, reacted: true }],
-    });
-    expect(await stored("orphan")).toBeNull();
-
-    await asOwner(() =>
-      updateComment.run({
-        deckId: "deck-legacy",
-        id: "legacy-root",
-        content: "Edited since",
-        resolved: false,
-      }),
-    );
-    await asOwner(() =>
-      deleteComment.run({ deckId: "deck-legacy", id: "legacy-agent" }),
-    );
-    const again = await copy.addMissingSlideCommentsToReviewKit();
-    expect(again).toMatchObject({ added: 0, failedDecks: [] });
-    expect(await stored("legacy-root")).toMatchObject({
-      body: "Edited since",
-      status: "open",
-    });
-    expect((await stored("legacy-agent"))?.status).toBe("deleted");
-  });
-
-  it("links a reply Slides saved with no parent, so deleting it leaves its thread", async () => {
+  it("refuses to delete a reply the kit has with no parent, so its thread stays", async () => {
+    // oracle-change: Slides no longer copies or links comments from the table it used before; the copy tests went with the copy, and the refusal it relied on is kept here
     await createDeck("deck-unlinked");
-    const { getDb, schema } = dbModule;
     const deckId = "deck-unlinked";
-    const thread = {
-      deckId,
-      slideId: "slide-1",
+    const copy = (id: string, body: string, createdAt: string) => ({
+      id,
       threadId: "old-root",
+      parentCommentId: null,
+      surfaceId: "slide-1",
+      body,
       authorEmail: OWNER.userEmail,
-    };
-    await getDb()
-      .insert(schema.slideComments)
-      .values([
-        {
-          ...thread,
-          id: "old-root",
-          content: "Old thread",
-          createdAt: "2026-10-01T09:00:00.000Z",
-          updatedAt: "2026-10-01T09:00:00.000Z",
-        },
-        {
-          ...thread,
-          id: "old-reply",
-          content: "A reply saved with no parent",
-          createdAt: "2026-10-01T09:01:00.000Z",
-          updatedAt: "2026-10-01T09:01:00.000Z",
-        },
-        {
-          ...thread,
-          id: "old-reply-2",
-          content: "One the kit never had",
-          createdAt: "2026-10-01T09:02:00.000Z",
-          updatedAt: "2026-10-01T09:02:00.000Z",
-        },
-      ]);
-    const rows = await getDb()
-      .select()
-      .from(schema.slideComments)
-      .where(eq(schema.slideComments.deckId, deckId));
+      authorName: null,
+      createdBy: "human" as const,
+      resolved: false,
+      createdAt,
+      updatedAt: createdAt,
+    });
     await mirrorReviewComments(
       { resourceType: "deck", resourceId: deckId, ...OWNER },
-      rows
-        .filter((row) => row.id !== "old-reply-2")
-        .map((row) => copy.slideCommentCopy(row)),
+      [
+        copy("old-root", "Old thread", "2026-10-01T09:00:00.000Z"),
+        copy(
+          "old-reply",
+          "A reply saved with no parent",
+          "2026-10-01T09:01:00.000Z",
+        ),
+      ],
     );
     await expect(
       asOwner(() => deleteComment.run({ deckId, id: "old-reply" })),
     ).rejects.toMatchObject({ statusCode: 409, errorCode: "reply_not_linked" });
     expect((await stored("old-root"))?.status).toBe("open");
-
-    const report = await copy.addMissingSlideCommentsToReviewKit();
-    expect(report).toMatchObject({ added: 1, linked: 1, failedDecks: [] });
-    expect((await stored("old-reply"))?.parentCommentId).toBe("old-root");
-    expect((await stored("old-reply-2"))?.parentCommentId).toBe("old-root");
-    expect((await copy.addMissingSlideCommentsToReviewKit()).linked).toBe(0);
-
-    const result = await asOwner(() =>
-      deleteComment.run({ deckId, id: "old-reply" }),
-    );
-    expect(result.removedIds).toEqual(["old-reply"]);
-    expect((await stored("old-reply"))?.status).toBe("deleted");
-    expect((await stored("old-root"))?.status).toBe("open");
-    expect((await stored("old-reply-2"))?.status).toBe("open");
+    expect((await stored("old-reply"))?.status).toBe("open");
   });
 });

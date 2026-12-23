@@ -1,12 +1,18 @@
+// oracle-change(templates/design/app/components/design/editor/InteractZoomControl.test.tsx): the Interact zoom menu is removed because the preview always fits
+// oracle-change(templates/design/app/pages/design-editor/interact-zoom.test.ts): the zoom choices went with the Interact zoom menu; the fit zoom is covered by computeInteractZoomToFit here
 import { describe, expect, it } from "vitest";
 
 import {
+  canRotateInteractDevice,
   computeInteractZoomToFit,
   DEFAULT_INTERACT_DEVICE_PRESET,
+  DEFAULT_INTERACT_FORMAT,
   findSelectableInteractDevicePreset,
-  formatInteractZoom,
   INTERACT_CUSTOM_DEVICE_NAME,
   resolveInteractDeviceForScreen,
+  resolveInteractFixedSize,
+  resolveInteractPreviewSize,
+  rotateInteractDevice,
   SELECTABLE_INTERACT_DEVICE_PRESETS,
 } from "./responsive-interact";
 
@@ -87,13 +93,13 @@ describe("responsive Interact defaults", () => {
       height: 720,
     });
   });
-
-  it("formats every displayed zoom with one decimal place", () => {
-    expect(formatInteractZoom(73.33150562529376)).toBe("73.3");
-    expect(formatInteractZoom(100)).toBe("100.0");
-  });
 });
 
+// oracle-change(templates/design/app/components/design/EditPanel.export-preview-reason.test.ts): an enum-to-key table asserted against itself
+// oracle-change(templates/design/app/components/design/EditPanel.header-divider.test.tsx): asserted only DOM sibling adjacency
+// oracle-change(templates/design/app/components/design/editor/InteractControls.copy.test.ts): catalog strings are owned by guard:i18n-catalogs
+// oracle-change(templates/design/app/components/design/inspector/DesignColorPicker.upload-meta.test.tsx): asserted pass-through against a stand-in; ImageFillControls.upload-metadata owns the contract
+// oracle-change: removed the zoom label test with its formatInteractZoom export, which no production code called
 describe("Interact device choices", () => {
   it("offers every preset except the Custom display state", () => {
     expect(
@@ -125,5 +131,87 @@ describe("Interact device choices", () => {
     expect(
       resolveInteractDeviceForScreen({ width: 403, height: 874 }),
     ).toMatchObject({ name: INTERACT_CUSTOM_DEVICE_NAME, width: 403 });
+  });
+});
+
+describe("Interact format", () => {
+  const available = { width: 1104, height: 848 };
+
+  it("defaults to Responsive, and uses the device's exact size in Fixed", () => {
+    expect(DEFAULT_INTERACT_FORMAT).toBe("responsive");
+    expect(
+      resolveInteractPreviewSize({
+        format: "fixed",
+        device: { width: 402, height: 874 },
+        available,
+      }),
+    ).toEqual({ width: 402, height: 874 });
+  });
+
+  it("fills the space in Responsive whatever the last device was", () => {
+    for (const device of [
+      { width: 1440, height: 900 },
+      { width: 402, height: 874 },
+    ]) {
+      expect(
+        resolveInteractPreviewSize({ format: "responsive", device, available }),
+      ).toEqual(available);
+    }
+  });
+
+  it("rotates a phone in place and turns the iPad into its other orientation", () => {
+    expect(
+      rotateInteractDevice({ name: "iPhone 17", width: 402, height: 874 }),
+    ).toEqual({ name: "iPhone 17", width: 874, height: 402 });
+    expect(
+      rotateInteractDevice({
+        name: 'iPad Pro 11" Portrait',
+        width: 834,
+        height: 1194,
+      }),
+    ).toEqual({ name: 'iPad Pro 11" Landscape', width: 1194, height: 834 });
+    expect(canRotateInteractDevice("phone")).toBe(true);
+    expect(canRotateInteractDevice("tablet")).toBe(true);
+    expect(canRotateInteractDevice("desktop")).toBe(false);
+    expect(canRotateInteractDevice("custom")).toBe(false);
+  });
+
+  it("uses the device size in Responsive until the space is measured", () => {
+    expect(
+      resolveInteractPreviewSize({
+        format: "responsive",
+        device: { width: 1440, height: 900 },
+        available: null,
+      }),
+    ).toEqual({ width: 1440, height: 900 });
+  });
+
+  it("applies a typed W or H, keeping the other side, and names the preset it lands on", () => {
+    expect(
+      resolveInteractFixedSize({ width: 402, height: 874 }, { width: 1000 }),
+    ).toEqual({
+      name: INTERACT_CUSTOM_DEVICE_NAME,
+      category: "custom",
+      width: 1000,
+      height: 874,
+    });
+    expect(
+      resolveInteractFixedSize({ width: 440, height: 874 }, { height: 956 }),
+    ).toMatchObject({ name: "iPhone 17 Pro Max", width: 440, height: 956 });
+  });
+
+  it("clamps typed sizes to 240-3840 wide and 240-4000 tall, rounding to whole pixels", () => {
+    expect(
+      resolveInteractFixedSize({ width: 402, height: 874 }, { width: 10 }),
+    ).toMatchObject({ width: 240, height: 874 });
+    expect(
+      resolveInteractFixedSize({ width: 402, height: 874 }, { width: 9000 }),
+    ).toMatchObject({ width: 3840 });
+    expect(
+      resolveInteractFixedSize({ width: 402, height: 874 }, { height: 9000 }),
+    ).toMatchObject({ height: 4000 });
+    expect(
+      resolveInteractFixedSize({ width: 402, height: 874 }, { height: 700.6 }),
+    ).toMatchObject({ height: 701 });
   });
 });

@@ -1,0 +1,15 @@
+round,position,client,version,startUTC,endUTC,ms,exit,signal,requests,readOK,done,exact,pass,tag,measured
+0,1,claude,2.1.353,2026-12-20T16:27:17.739Z,2026-12-20T16:27:17.835Z,96.051,0,,2,true,true,true,true,ORCHID-7110,false
+0,2,opencode,1.19.6,2026-12-20T16:27:17.919Z,2026-12-20T16:27:18.980Z,1061.313,0,,3,true,true,true,true,ORCHID-7110,false
+1,1,claude,2.1.353,2026-12-20T16:27:19.064Z,2026-12-20T16:27:19.153Z,89.036,0,,2,true,true,true,true,ORCHID-7111,true
+1,2,opencode,1.19.6,2026-12-20T16:27:19.234Z,2026-12-20T16:27:20.402Z,1167.507,0,,3,true,true,true,true,ORCHID-7111,true
+2,1,opencode,1.19.6,2026-12-20T16:27:20.484Z,2026-12-20T16:27:21.507Z,1023.047,0,,3,true,true,true,true,ORCHID-7112,true
+2,2,claude,2.1.353,2026-12-20T16:27:21.589Z,2026-12-20T16:27:21.676Z,86.977,0,,2,true,true,true,true,ORCHID-7112,true
+3,1,claude,2.1.353,2026-12-20T16:27:21.756Z,2026-12-20T16:27:21.842Z,85.683,0,,2,true,true,true,true,ORCHID-7113,true
+3,2,opencode,1.19.6,2026-12-20T16:27:21.922Z,2026-12-20T16:27:23.020Z,1098.671,0,,3,true,true,true,true,ORCHID-7113,true
+4,1,opencode,1.19.6,2026-12-20T16:27:23.104Z,2026-12-20T16:27:24.138Z,1034.083,0,,3,true,true,true,true,ORCHID-7114,true
+4,2,claude,2.1.353,2026-12-20T16:27:24.224Z,2026-12-20T16:27:24.313Z,89.384,0,,2,true,true,true,true,ORCHID-7114,true
+5,1,claude,2.1.353,2026-12-20T16:27:24.394Z,2026-12-20T16:27:24.481Z,86.766,0,,2,true,true,true,true,ORCHID-7115,true
+5,2,opencode,1.19.6,2026-12-20T16:27:24.562Z,2026-12-20T16:27:25.661Z,1098.987,0,,3,true,true,true,true,ORCHID-7115,true
+6,1,opencode,1.19.6,2026-12-20T16:27:25.743Z,2026-12-20T16:27:26.808Z,1064.013,0,,3,true,true,true,true,ORCHID-7116,true
+6,2,claude,2.1.353,2026-12-20T16:27:26.889Z,2026-12-20T16:27:26.985Z,96.058,0,,2,true,true,true,true,ORCHID-7116,true

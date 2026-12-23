@@ -34,6 +34,10 @@ vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestUserEmail: vi.fn(() => "example.user@example.com"),
 }));
 
+vi.mock("../server/lib/an-studio.js", () => ({
+  isAnStudioEnabled: vi.fn(async () => false),
+}));
+
 vi.mock("@agent-native/core/sharing", () => ({
   assertAccess: state.assertAccess,
   resolveAccess: state.resolveAccess,

@@ -33,8 +33,6 @@ it("composes a follow-up padding write from pending source when render content l
     },
   );
   const args: Parameters<typeof runCommitVisualStyles>[0] = {
-    activeBreakpointUpperBoundPx: null,
-    activeBreakpointWidthStateRef: ref<number | undefined>(undefined),
     activeCanvasSourceType: "inline" as const,
     activeCodeLayerProjection: buildCodeLayerProjection(activeContent, {
       source: { kind: "design-file" as const, fileId },
@@ -63,7 +61,6 @@ it("composes a follow-up padding write from pending source when render content l
     recordLocalContentHistoryEntry: vi.fn(),
     recordPendingVisualStyleEdit: vi.fn(),
     replacePreviewContent: vi.fn(() => "applied" as const),
-    responsiveEditScopeRef: ref("cascade-smaller"),
     selectedElement: null,
     selectedElementRef: { current: null },
     setCollabContent: vi.fn(),

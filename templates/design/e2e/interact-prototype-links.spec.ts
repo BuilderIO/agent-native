@@ -6,7 +6,7 @@ import { gotoEditor } from "./helpers";
 import { INTERACT_FRAME } from "./interact-helpers";
 
 const SCREEN_CONTROL =
-  "[data-design-interact-floating-bar] [data-design-interact-route]";
+  "[data-design-bottom-toolbar] [data-design-interact-route]";
 
 // A long page with a link to each kind of target, so one run shows which
 // clicks the preview takes over and which it leaves to the page.
@@ -158,7 +158,7 @@ test("a link to another screen switches the preview, and nothing else is taken o
 
   // Back to Home, then a relative file link to a different screen.
   await page
-    .locator("[data-design-interact-floating-bar] button[aria-label='Back']")
+    .locator("[data-design-bottom-toolbar] button[aria-label='Back']")
     .click();
   await expect(screen).toHaveText("Home");
   const home = page.locator(INTERACT_FRAME).contentFrame();
@@ -171,7 +171,7 @@ test("a link to another screen switches the preview, and nothing else is taken o
 
   // An in-page link stays on the screen and scrolls it, as in any page.
   await page
-    .locator("[data-design-interact-floating-bar] button[aria-label='Back']")
+    .locator("[data-design-bottom-toolbar] button[aria-label='Back']")
     .click();
   await expect(screen).toHaveText("Home");
   const again = page.locator(INTERACT_FRAME).contentFrame();

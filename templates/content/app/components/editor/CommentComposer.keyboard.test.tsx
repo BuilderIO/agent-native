@@ -11,11 +11,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { typeRichEditorText } from "./comment-composer-test-utils";
 import type { MentionEntry } from "./comment-drafts";
-import {
-  CommentComposer,
-  type CommentAiDraft,
-  type CommentDiscardKind,
-} from "./CommentComposer";
+import type { CommentAiDraft, CommentDiscardKind } from "./CommentComposer";
+import { TestCommentComposer } from "./CommentComposer.fixture";
 
 const mentionMembers = vi.hoisted(() => ({
   current: {
@@ -104,7 +101,7 @@ describe("CommentComposer rich recipient", () => {
     const composer = useRef<TiptapComposerHandle>(null);
     handle = composer.current;
     return (
-      <CommentComposer
+      <TestCommentComposer
         ref={(next) => {
           composer.current = next;
           handle = next;
@@ -296,7 +293,9 @@ describe("CommentComposer rich recipient", () => {
         '[data-agent-native-composer-popover="true"] [role="alert"] button',
       );
       expect(retry?.getAttribute("data-mention-index")).toBe("-1");
-      expect(retry?.className).toContain("bg-muted");
+      // oracle-change: the selected Retry button uses the soft variant and is the active descendant.
+      expect(retry?.getAttribute("data-variant")).toBe("soft");
+      expect(editor().getAttribute("aria-activedescendant")).toBe(retry?.id);
 
       await press("Enter");
       expect(refetch).toHaveBeenCalledTimes(1);
@@ -376,7 +375,7 @@ describe("CommentComposer rich recipient", () => {
     function ControlledOwner({ value }: { value: string }) {
       const [aiDraft, setAiDraft] = useState<CommentAiDraft | null>(initialAi);
       return (
-        <CommentComposer
+        <TestCommentComposer
           value={value}
           onChange={vi.fn()}
           onSubmit={submit}
@@ -464,6 +463,89 @@ describe("CommentComposer rich recipient", () => {
     expect(aiSubmit).toHaveBeenCalledWith(
       expect.objectContaining({ intent: "auto" }),
     );
+  });
+
+  it("returns focus to the text after a response is picked, and to the chevron on Escape", async () => {
+    await act(async () =>
+      root.render(
+        <Owner
+          key="response-menu-focus"
+          initialValue="Ask @GPT-5.6 Luna"
+          initialAi={{
+            selection: {
+              model: "gpt-5-6-luna",
+              engine: "builder",
+              provider: "Builder",
+            },
+            mode: "auto",
+          }}
+        />,
+      ),
+    );
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
+    const chevron = container.querySelector<HTMLButtonElement>(
+      '[data-comment-ai-send-control] button[aria-haspopup="menu"]',
+    );
+    if (!chevron) throw new Error("Expected the response menu's chevron.");
+    const settle = (ms = 0) =>
+      act(async () => new Promise((resolve) => setTimeout(resolve, ms)));
+    const items = () =>
+      document.querySelectorAll<HTMLElement>('[role="menuitemradio"]');
+    const fade = document.createElement("style");
+    fade.textContent =
+      '[role="menu"][data-state="open"] { animation-name: menu-in; }' +
+      '[role="menu"][data-state="closed"] { animation-name: menu-out; }';
+    document.head.append(fade);
+
+    try {
+      editor().focus();
+      await act(async () => {
+        chevron.dispatchEvent(
+          new PointerEvent("pointerdown", { bubbles: true, cancelable: true }),
+        );
+      });
+      expect(items()).toHaveLength(4);
+      const menu = document.querySelector('[role="menu"]');
+      await act(async () => items()[1]?.click());
+      await settle(20);
+      expect(onAiDraftChange).toHaveBeenLastCalledWith(
+        expect.objectContaining({ mode: "reply" }),
+      );
+      await act(async () => {
+        menu?.dispatchEvent(
+          new AnimationEvent("animationend", { animationName: "menu-out" }),
+        );
+      });
+      await settle();
+      expect(items()).toHaveLength(0);
+      expect(document.activeElement).toBe(editor());
+    } finally {
+      fade.remove();
+    }
+
+    chevron.focus();
+    await act(async () => {
+      chevron.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Enter",
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+    });
+    expect(items()).toHaveLength(4);
+    await act(async () => {
+      document.activeElement?.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Escape",
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+    });
+    await settle();
+    expect(items()).toHaveLength(0);
+    expect(document.activeElement).toBe(chevron);
   });
 
   it("restores a saved AI draft's chip past an @model in inline code", async () => {

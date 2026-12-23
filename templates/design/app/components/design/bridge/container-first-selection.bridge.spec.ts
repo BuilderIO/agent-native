@@ -1,5 +1,5 @@
 import { chromium } from "@playwright/test";
-import { describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { editorChromeBridgeScript } from "../../../../.generated/bridge/editor-chrome.generated";
 
@@ -140,45 +140,123 @@ const AUTO_LAYOUT_CHILD_FIXTURE = `<!doctype html><html><body style="margin:0">
 </body></html>`;
 
 describe("container-first click selection", () => {
-  it("advances from an auto-layout child to its child after host selection sync", async () => {
+  let sharedBrowser: Awaited<ReturnType<typeof chromium.launch>>;
+  beforeAll(async () => {
+    sharedBrowser = await chromium.launch({ headless: true });
+  });
+  afterAll(async () => {
+    await sharedBrowser.close();
+  });
+
+  it("hovers inside a board frame without inspecting offscreen siblings", async () => {
+    const page = await sharedBrowser.newPage();
+    try {
+      await page.setContent(LAYERED_SELECTION_FIXTURE);
+      await page.evaluate(() => {
+        const offscreen = document.createElement("template");
+        offscreen.innerHTML =
+          '<div data-offscreen data-an-primitive="frame" style="position:absolute;left:4000px"><div></div></div>'.repeat(
+            1_000,
+          );
+        document.body.append(offscreen.content);
+      });
+      await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
+      await page.evaluate(() => {
+        const probe = { siblingReads: 0, hoveredId: "" };
+        Object.assign(window, { boardHoverProbe: probe });
+        const getAttribute = Element.prototype.getAttribute;
+        Element.prototype.getAttribute = function (name: string) {
+          if (
+            name === "data-an-primitive" &&
+            this.hasAttribute("data-offscreen")
+          ) {
+            probe.siblingReads += 1;
+          }
+          return getAttribute.call(this, name);
+        };
+        window.addEventListener("message", ({ data }: MessageEvent) => {
+          if (data?.type === "element-hover") {
+            probe.hoveredId = data.payload?.sourceId;
+          }
+        });
+      });
+
+      await page.mouse.move(100, 100);
+      await page.waitForFunction(
+        () => Reflect.get(window, "boardHoverProbe").hoveredId !== "",
+      );
+      const probe = await page.evaluate(() =>
+        Reflect.get(window, "boardHoverProbe"),
+      );
+      expect(probe).toEqual({ siblingReads: 0, hoveredId: "outer-frame" });
+    } finally {
+      await page.close();
+    }
+  });
+
+  it("keeps the newer layer when two host selection echoes arrive late", async () => {
     const browser = await chromium.launch({ headless: true });
     try {
       const page = await browser.newPage();
       await page.setContent(AUTO_LAYOUT_CHILD_FIXTURE);
-      const selected: string[] = [];
-      await page.exposeFunction("__pushSelected", (id: string) =>
-        selected.push(id),
-      );
       await page.evaluate(() => {
-        window.addEventListener("message", (event: MessageEvent) => {
-          const data = event.data as {
-            type?: string;
-            payload?: { sourceId?: string };
-          };
-          if (data?.type !== "element-select" || !data.payload?.sourceId) {
+        const state = {
+          ids: [] as string[],
+          echoes: [] as unknown[],
+          released: false,
+        };
+        Object.assign(window, { selectionEchoTest: state });
+        window.addEventListener("message", ({ data }: MessageEvent) => {
+          if (data?.type !== "element-select" || !data.payload?.sourceId)
             return;
-          }
           const id = data.payload.sourceId;
-          (window as any).__pushSelected(id);
+          state.ids.push(id);
           const selector = `[data-agent-native-node-id="${id}"]`;
-          window.postMessage(
-            {
-              type: "select-element",
-              selector,
-              selectorCandidates: [selector],
-            },
-            "*",
-          );
+          const echo = {
+            type: "select-element",
+            selector,
+            selectorCandidates: [selector],
+            afterSelectionGeneration: data.selectionGeneration,
+          };
+          if (!state.released) state.echoes.push(echo);
+          else if (state.ids.length < 8) window.postMessage(echo, "*");
         });
       });
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
 
       await page.mouse.click(80, 60);
-      await vi.waitFor(() => expect(selected.length).toBe(1));
-      await page.waitForTimeout(25);
+      await page.waitForFunction(
+        () => Reflect.get(window, "selectionEchoTest").ids.length === 1,
+      );
+      expect(
+        await page.evaluate(() => Reflect.get(window, "selectionEchoTest").ids),
+      ).toEqual(["podcast-row"]);
       await page.mouse.click(80, 60);
-      await vi.waitFor(() => expect(selected.length).toBe(2));
+      await page.waitForFunction(
+        () => Reflect.get(window, "selectionEchoTest").ids.length === 2,
+      );
+      expect(
+        await page.evaluate(() => Reflect.get(window, "selectionEchoTest").ids),
+      ).toEqual(["podcast-row", "card-a"]);
 
+      const selected = await page.evaluate(async () => {
+        const state = Reflect.get(window, "selectionEchoTest");
+        state.released = true;
+        for (const echo of state.echoes) window.postMessage(echo, "*");
+        await new Promise<void>((resolve) => {
+          const drain = (event: MessageEvent) => {
+            if (event.data === "selection-echo-test-finish") {
+              window.removeEventListener("message", drain);
+              resolve();
+            } else if (event.data === "selection-echo-test-barrier") {
+              window.postMessage("selection-echo-test-finish", "*");
+            }
+          };
+          window.addEventListener("message", drain);
+          window.postMessage("selection-echo-test-barrier", "*");
+        });
+        return state.ids as string[];
+      });
       expect(selected).toEqual(["podcast-row", "card-a"]);
     } finally {
       await browser.close();

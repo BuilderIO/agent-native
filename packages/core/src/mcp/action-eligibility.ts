@@ -33,6 +33,8 @@ const AUTO_READ_EXCLUDED_ACTION_NAMES = new Set([
   "context-pin",
   "context-evict",
   "context-restore",
+  "context-leave-out-list",
+  "context-leave-out-set",
   "context-report",
   "context-compact",
   "context-compaction-get",

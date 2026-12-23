@@ -28,6 +28,8 @@ export type ContentLandingResolution =
 
 export type ContentLandingResult = {
   documentId: string;
+  databaseId?: string;
+  viewId?: string;
   resolution: ContentLandingResolution;
   fallbackReason?: "saved-document-unavailable";
   /** Set whenever this landing created the Welcome page, even on fallback. */

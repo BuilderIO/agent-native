@@ -51,7 +51,6 @@ This is a pnpm monorepo. Workspaces are defined in `pnpm-workspace.yaml`.
 | ------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `core`              | Core framework library (`@agent-native/core`) -- CLI, server plugins, agent tools, Vite plugin                      |
 | `code-agents-ui`    | Reusable React UI for Agent-Native Code surfaces                                                                    |
-| `desktop-app`       | Electron desktop app                                                                                                |
 | `dispatch`          | Workspace control plane -- vault, integrations, destinations, scheduled jobs, and cross-app delegation as a drop-in |
 | `docs`              | Documentation site                                                                                                  |
 | `embedding`         | Embed Agent-Native apps, pickers, and agents inside other apps                                                      |
@@ -110,13 +109,13 @@ Run these from the repo root:
 
 | Command              | Description                                                            |
 | -------------------- | ---------------------------------------------------------------------- |
-| `pnpm run prep`      | Format + typecheck + test + guards in parallel (run before push)       |
-| `pnpm run fmt`       | Format all files with Prettier                                         |
-| `pnpm run fmt:check` | Check formatting without writing                                       |
+| `pnpm run prep`      | Optional workspace-wide formatting, typechecking, tests and guards     |
+| `pnpm run fmt`       | Format all files with `oxfmt`                                          |
+| `pnpm run fmt:check` | Check formatting without writing (`oxfmt --check`)                     |
 | `pnpm run typecheck` | Type-check all packages and templates                                  |
 | `pnpm test`          | Run tests across every workspace package/template with a `test` script |
-| `pnpm run guards`    | Run all security/consistency guard scripts (see Guards below)          |
-| `pnpm run lint`      | Format check + typecheck                                               |
+| `pnpm run guards`    | Run all security/consistency guard scripts (`pnpm guards --list`)      |
+| `pnpm run lint`      | Format check + `oxlint` + typecheck                                    |
 
 ## Concurrency
 
@@ -165,8 +164,8 @@ Enforcement:
 - In CI, the `Security guards` job (`.github/workflows/ci.yml`) runs the full
   `pnpm guards` suite on every PR. For it to block merges it must be added to
   the required-status-checks ruleset for `main`.
-- There is intentionally **no pre-commit hook** (see project conventions); run
-  `pnpm run prep` before pushing.
+- Format the changed files, typecheck affected packages and run their relevant
+  tests and guards. Verify changed behavior locally.
 
 On Windows, the guards need a checkout with LF line endings and real symlinks
 (several read the symlinked skill folders in `.agents/skills/`):

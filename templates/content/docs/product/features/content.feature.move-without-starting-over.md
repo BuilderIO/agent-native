@@ -8,7 +8,7 @@ order: 30
 roadmap_status: "partially_implemented"
 summary: "Import or migrate a foreign corpus with resumable progress, provenance, repair, and a readable conversion report."
 example_workflow: "A team imports a large Notion workspace, closes the browser halfway through, resumes without duplicate Pages, and reviews a conversion report showing transformed Properties and unresolved assets."
-works_today: "Markdown import now has a reader that reports preserved, converted, and lost content (#6865), plus preview, file provenance, an Import History entry, retry-safe application, and guarded Undo (#6902). Notion workflows, Builder pulls, local-folder synchronization, and provider identities support other bounded migration paths."
+works_today: "Markdown import reports preserved, converted, and lost content, with a preview, file provenance, an Import History entry, retry-safe application, wiki links turned into page links, and guarded Undo. Notion export zips import as nested pages, and Notion workflows, Builder pulls, GitHub folders, local-folder synchronization, and provider identities support other bounded migration paths."
 remains: "Large migrations still need durable server-side orchestration, checkpoints, idempotent deduplication across a corpus, broader schema fidelity, asset repair, resumability, and explicit partial-failure recovery. The Markdown conversion report does not yet cover every adapter."
 required_capabilities:
   [
@@ -20,7 +20,7 @@ enhancing_capabilities: ["content.source.catalog", "content.event.committed"]
 increments: []
 feature_proof: null
 publicness: "public"
-last_reviewed: "2026-10-12"
+last_reviewed: "2026-12-01"
 ---
 
 # Feature 30: Move without starting over

@@ -67,7 +67,9 @@ beforeAll(async () => {
 
 beforeEach(async () => {
   await getDb().delete(schema.commentAiRequests);
-  await getDb().delete(schema.documentComments);
+  const { clearComments } =
+    await import("./document-comment-mirror.test-fixture.js");
+  await clearComments();
   await getDb().delete(schema.documents);
 
   const now = new Date().toISOString();
@@ -80,7 +82,9 @@ beforeEach(async () => {
     createdAt: now,
     updatedAt: now,
   });
-  await getDb().insert(schema.documentComments).values({
+  const { seedDocumentComments } =
+    await import("./document-comment-mirror.test-fixture.js");
+  await seedDocumentComments({
     id: ROOT_COMMENT_ID,
     ownerEmail: OWNER,
     documentId: DOCUMENT_ID,
@@ -206,7 +210,7 @@ describe("comment AI request persistence", () => {
     ).rejects.toThrow("no longer awaiting classification");
   });
 
-  it("continues only resolved replies on the prior exact agent thread", async () => {
+  it("gives an Auto follow-up that resolves to a reply its own agent thread", async () => {
     const prior = await asUser(OWNER, () =>
       commentAi.startCommentAiRequest(startArgs()),
     );
@@ -233,12 +237,12 @@ describe("comment AI request persistence", () => {
       () => commentAi.submitCommentAiClassification("reply"),
     );
 
-    expect(classified.request.agentThreadId).toBe(prior.agentThreadId);
-    expect(classified.request.agentThreadId).not.toBe(freshExecutionThread);
+    expect(classified.request.agentThreadId).toBe(freshExecutionThread);
+    expect(classified.request.agentThreadId).not.toBe(prior.agentThreadId);
     expect(classified.request.continuationOfRequestId).toBe(FIRST_REQUEST_ID);
   });
 
-  it("continues an explicit reply on the prior exact agent thread", async () => {
+  it("gives an explicit reply follow-up its own agent thread", async () => {
     const prior = await asUser(OWNER, () =>
       commentAi.startCommentAiRequest(startArgs()),
     );
@@ -257,9 +261,35 @@ describe("comment AI request persistence", () => {
     expect(continued).toMatchObject({
       intent: "reply",
       continuationOfRequestId: FIRST_REQUEST_ID,
-      agentThreadId: prior.agentThreadId,
-      pendingSession: { phase: "execution" },
+      pendingSession: {
+        phase: "execution",
+        backgroundSession: {
+          threadId: continued.agentThreadId,
+          scope: { type: "content-comment-ai", id: SECOND_REQUEST_ID },
+        },
+      },
     });
+    expect(continued.agentThreadId).not.toBe(prior.agentThreadId);
+  });
+
+  it("refuses a follow-up that names the prior request's agent thread", async () => {
+    const prior = await asUser(OWNER, () =>
+      commentAi.startCommentAiRequest(startArgs()),
+    );
+    await getDb()
+      .update(schema.commentAiRequests)
+      .set({ status: "replied" })
+      .where(eq(schema.commentAiRequests.id, FIRST_REQUEST_ID));
+
+    await expect(
+      asUser(OWNER, () =>
+        commentAi.startCommentAiRequest({
+          ...startArgs(SECOND_REQUEST_ID),
+          agentThreadId: prior.backgroundSession.threadId,
+          continuationOfRequestId: FIRST_REQUEST_ID,
+        }),
+      ),
+    ).rejects.toMatchObject({ errorCode: "comment_ai_thread_conflict" });
   });
 
   it("keeps a fresh execution thread when a continuation resolves to suggest", async () => {
@@ -410,7 +440,9 @@ describe("comment AI request persistence", () => {
       `comment-ai:${FIRST_REQUEST_ID}:reply`,
     );
     const now = new Date().toISOString();
-    await getDb().insert(schema.documentComments).values({
+    const { seedDocumentComments } =
+      await import("./document-comment-mirror.test-fixture.js");
+    await seedDocumentComments({
       id: receiptId,
       ownerEmail: OWNER,
       documentId: DOCUMENT_ID,
@@ -428,10 +460,11 @@ describe("comment AI request persistence", () => {
       asUser(OWNER, () => commentAi.assertCommentAiSourceUnchanged(request)),
     ).resolves.toMatchObject({ root: { id: ROOT_COMMENT_ID } });
 
-    await getDb()
-      .update(schema.documentComments)
-      .set({ content: "The original comment changed" })
-      .where(eq(schema.documentComments.id, ROOT_COMMENT_ID));
+    const { changeDocumentComment } =
+      await import("./document-comment-mirror.test-fixture.js");
+    await changeDocumentComment(ROOT_COMMENT_ID, {
+      content: "The original comment changed",
+    });
     await expect(
       asUser(OWNER, () => commentAi.assertCommentAiSourceUnchanged(request)),
     ).rejects.toThrow("comment changed during this request");

@@ -1,4 +1,17 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  beforeAll,
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
+
+beforeAll(async () => {
+  await import("./auth.js");
+  vi.resetModules();
+}, 120_000);
 
 // A self-contained spec for the additional session provider, kept apart from
 // auth.spec.ts (which reaches into the Design template, so cannot run in the
@@ -78,6 +91,7 @@ describe("additional session provider", () => {
       getBetterAuthSync: vi.fn(() => undefined),
     }));
     vi.doMock("../db/client.js", () => ({
+      getEnclosingTransactionDbExec: () => undefined,
       getDbExec: () => {
         const execute = vi.fn(async (query: any) => {
           const sql = typeof query === "string" ? query : query.sql;

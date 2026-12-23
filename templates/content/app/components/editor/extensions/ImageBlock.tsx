@@ -22,6 +22,8 @@ import { NodeViewWrapper, type NodeViewProps } from "@tiptap/react";
 import {
   type FormEvent,
   type PointerEvent as ReactPointerEvent,
+  useCallback,
+  useContext,
   useEffect,
   useRef,
   useState,
@@ -43,8 +45,14 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import {
+  isSelfContainedMediaSrc,
+  useWorkingCopyEditor,
+} from "@/lib/working-copies";
 
+import { useChatMedia } from "../chat-media";
 import { deleteNodeFromMenu } from "../editor-transaction-meta";
+import { useFormMediaSrc } from "../form-canvas/form-media-links";
 import { createImagePickerId, pickedAssetImageFile } from "../image-upload";
 import {
   releaseImageUploadPreview,
@@ -52,12 +60,14 @@ import {
   useFinishedImageUpload,
   useImageUploadPreview,
 } from "../image-upload-previews";
-import { downloadImage, ImageLightbox } from "../ImageLightbox";
+import { downloadImage, ImageLightbox, usePageImage } from "../ImageLightbox";
+import { MediaDownloadsContext } from "../media-downloads";
 import { imageDisplaySrc } from "../private-media-src";
 import { storedBodyImageFailed } from "../stored-body-images";
 import { useEditorEditable } from "../useEditorEditable";
 import type { ContentImageOptions } from "./ImageNode";
 import { useQuietAltText } from "./use-quiet-alt-text";
+import { WorkingCopyMediaPlaceholder } from "./WorkingCopyMediaPlaceholder";
 
 type ImageSourceTab = "upload" | "assets" | "link";
 type ResizeDirection = "left" | "right";
@@ -478,6 +488,7 @@ export function ImageBlock({
   getPos,
 }: NodeViewProps) {
   const t = useT();
+  const downloads = useContext(MediaDownloadsContext);
   const fileUploadStatus = useFileUploadStatus();
   const fileStorageConfigured =
     fileUploadStatus.isSuccess && fileUploadStatus.data?.configured === true;
@@ -492,6 +503,20 @@ export function ImageBlock({
   const [altDraft, setAltDraft] = useState("");
   const [dragWidth, setDragWidth] = useState<number | null>(null);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const focusImage = useCallback(
+    (image: HTMLImageElement) => {
+      const position = typeof getPos === "function" ? getPos() : undefined;
+      if (editor.isEditable && typeof position === "number") {
+        editor.commands.setNodeSelection(position);
+        editor.view.focus();
+      } else {
+        image.focus({ preventScroll: true });
+      }
+      image.scrollIntoView({ block: "nearest" });
+    },
+    [editor, getPos],
+  );
+  const [pageImage, setPageImage] = usePageImage(focusImage);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
   const [isGeneratingAlt, setIsGeneratingAlt] = useState(false);
   const altInputRef = useRef<HTMLInputElement>(null);
@@ -507,8 +532,16 @@ export function ImageBlock({
   const deleteNode = () => deleteNodeFromMenu({ editor, getPos, node });
   const editorEditable = useEditorEditable(editor);
   const isEditable = editorEditable && (options.canMutateMedia?.() ?? true);
-  const src = node.attrs.src as string;
-  const displaySrc = imageDisplaySrc(src);
+  const src = useFormMediaSrc(node.attrs.src as string);
+  const chatMedia = useChatMedia();
+  // A page shown in a chat loads only what its media rules allow; a source
+  // they refuse shows the same placeholder as a picture that failed to load.
+  const chatSrc = chatMedia && src ? chatMedia.src(src) : null;
+  const chatRefused = !!chatMedia && !!src && !chatSrc;
+  const displaySrc = chatMedia ? (chatSrc ?? "") : imageDisplaySrc(src);
+  const workingCopyEditor = useWorkingCopyEditor();
+  const localMediaHidden =
+    workingCopyEditor && Boolean(src) && !isSelfContainedMediaSrc(src);
   const alt = (node.attrs.alt as string) || "";
   const quietAlt = useQuietAltText({ currentAlt: alt });
   const altRunBusy = isGeneratingAlt || quietAlt.state.phase === "running";
@@ -551,11 +584,12 @@ export function ImageBlock({
     storedBodyImageFailed(src) ? { src, ownLoad: false } : null,
   );
   if (failure && failure.src !== src) setFailure(null);
-  const imageLoadFailed = failure?.src === src;
-  const awaitingOwnLoad = failure?.src === src && !failure.ownLoad;
+  const imageLoadFailed = chatRefused || failure?.src === src;
+  const awaitingOwnLoad =
+    !chatRefused && failure?.src === src && !failure.ownLoad;
 
   useEffect(() => {
-    if (!awaitingOwnLoad) return;
+    if (!awaitingOwnLoad || localMediaHidden) return;
     const probe = new Image();
     probe.onload = () => setFailure(null);
     probe.onerror = () => setFailure({ src, ownLoad: true });
@@ -564,7 +598,7 @@ export function ImageBlock({
       probe.onload = null;
       probe.onerror = null;
     };
-  }, [awaitingOwnLoad, displaySrc, src]);
+  }, [awaitingOwnLoad, displaySrc, localMediaHidden, src]);
 
   useEffect(() => {
     if (!sourcePanelOpen && !selected) return;
@@ -623,6 +657,7 @@ export function ImageBlock({
   }
 
   function openAssetsPicker() {
+    if (options.refuseUpload?.()) return;
     setAssetsPickerOpen(true);
     setSourcePanelOpen(false);
     setSourcePanelDismissed(true);
@@ -712,7 +747,7 @@ export function ImageBlock({
     );
     return (
       <>
-        <span className="sr-only" role="status" aria-live="polite">
+        <span className="sr-only" role="status">
           {message}
         </span>
         {message ? (
@@ -852,6 +887,7 @@ export function ImageBlock({
 
   function handleImageFileSelectionStart() {
     if (!canMutateMediaNow()) return;
+    if (options.refuseUpload?.()) return;
     if (isUploading) return;
     // Private uploads report missing private storage from their own route.
     if (!fileStorageConfigured && !options.usesPrivateImageUploads?.()) {
@@ -1208,6 +1244,10 @@ export function ImageBlock({
     );
   }
 
+  if (localMediaHidden) {
+    return <WorkingCopyMediaPlaceholder icon={<IconPhoto size={20} />} />;
+  }
+
   // The picked file, drawn while it uploads, or kept after a failed upload
   // with Retry and Remove.
   if (uploadPreview && (uploadFailure || (isUploading && previewUrl))) {
@@ -1373,9 +1413,11 @@ export function ImageBlock({
           </div>
         ) : (
           <img
+            ref={setPageImage}
             src={displaySrc}
             alt={alt || ""}
             className="media-block__content"
+            tabIndex={editorEditable ? undefined : -1}
             draggable={false}
             onLoad={() => setFailure(null)}
             onError={() => setFailure({ src, ownLoad: true })}
@@ -1670,7 +1712,7 @@ export function ImageBlock({
           </>
         )}
 
-        {!isEditable ? (
+        {!isEditable && !(chatMedia && imageLoadFailed) ? (
           <div
             className="media-block__toolbar"
             data-visible={isHovered ? "true" : undefined}
@@ -1705,24 +1747,26 @@ export function ImageBlock({
               <TooltipContent>{t("editor.media.expand")}</TooltipContent>
             </Tooltip>
 
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  onClick={() =>
-                    void downloadImage(displaySrc, alt, {
-                      started: t("editor.media.imageDownloadStarted"),
-                      opened: t("editor.media.openedImageInNewTab"),
-                    })
-                  }
-                  className="media-block__toolbar-btn"
-                  aria-label={t("editor.media.downloadImage")}
-                >
-                  <IconDownload size={16} />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent>{t("editor.media.download")}</TooltipContent>
-            </Tooltip>
+            {downloads ? (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      void downloadImage(displaySrc, alt, {
+                        started: t("editor.media.imageDownloadStarted"),
+                        opened: t("editor.media.openedImageInNewTab"),
+                      })
+                    }
+                    className="media-block__toolbar-btn"
+                    aria-label={t("editor.media.downloadImage")}
+                  >
+                    <IconDownload size={16} />
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent>{t("editor.media.download")}</TooltipContent>
+              </Tooltip>
+            ) : null}
           </div>
         ) : null}
 
@@ -1734,6 +1778,7 @@ export function ImageBlock({
           onOpenChange={setLightboxOpen}
           src={displaySrc}
           alt={alt || ""}
+          origin={pageImage}
         />
       </div>
     </NodeViewWrapper>

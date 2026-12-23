@@ -233,8 +233,9 @@ export function reconcileRejectedRestoreClaimOutboxEntryResult(
   if (reconciliation.operations.length === 0) return { kind: "empty" };
 
   const payload = { ...entry.payload };
+  const rejectedClaimSet = new Set(rejectedClaims);
   const remainingClaims = claims.filter(
-    (claim) => !rejectedClaims.includes(claim),
+    (claim) => !rejectedClaimSet.has(claim),
   );
   if (remainingClaims.length === 0) delete payload.restoreClaims;
   else payload.restoreClaims = remainingClaims;
@@ -813,6 +814,7 @@ export function stuckDesignSaveOutboxEntries(
 }
 
 export async function drainDesignSaveOutbox(options: {
+  expectedActorEmail?: string | null;
   designId: string;
   actorScope: string;
   invokeAction?: (
@@ -851,7 +853,13 @@ export async function drainDesignSaveOutbox(options: {
     drainEntries(
       options.designId,
       options.actorScope,
-      invokeAction,
+      (name, payload) =>
+        invokeAction(
+          name,
+          name === "update-file" && payload.expectedActorEmail === undefined
+            ? { ...payload, expectedActorEmail: options.expectedActorEmail }
+            : payload,
+        ),
       storage,
       options.merge,
       isReplayable,

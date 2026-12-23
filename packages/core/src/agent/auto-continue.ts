@@ -4,8 +4,10 @@ import { isRequestedStopAbortReason } from "./abort-reasons.js";
 /**
  * Automatic continuations of one user turn after the server stopped it at its
  * run time limit. Each one replays the turn's context to the model and runs up
- * to another full chunk (40 s foreground, 13 min background), so this bounds
+ * to another full chunk (40 s foreground on serverless hosts, 13 min
+ * background), so this bounds
  * what one message can spend unattended; past it the turn waits for Continue.
+ * This is the default of `agent.maxAutoContinuesPerTurn`.
  */
 export const MAX_AUTO_CONTINUES_PER_TURN = 3;
 
@@ -100,6 +102,7 @@ export function admitAutoContinue(input: {
   readonly turn: TurnRunState | null;
   readonly stoppedRunId: string;
   readonly nowMs: number;
+  readonly maxAutoContinuesPerTurn?: number;
 }): { admit: true } | { admit: false; code: AutoContinueRefusalCode } {
   const turn = input.turn;
   if (
@@ -114,7 +117,8 @@ export function admitAutoContinue(input: {
   // The server's own turn ceiling still ends the turn first; that is what
   // keeps a continued turn inside the browser's follow budget.
   if (
-    turn.autoContinues >= MAX_AUTO_CONTINUES_PER_TURN ||
+    turn.autoContinues >=
+      (input.maxAutoContinuesPerTurn ?? MAX_AUTO_CONTINUES_PER_TURN) ||
     input.nowMs - turn.startedAt > MAX_TURN_WALL_CLOCK_MS
   ) {
     return { admit: false, code: "auto_continue_cap_reached" };

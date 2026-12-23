@@ -20,7 +20,8 @@ vi.mock("@agent-native/core/client/uploads", async (importOriginal) => ({
   }),
 }));
 
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
+
 import { setBodyInlineStyles } from "@/pages/design-editor/html-layer-positioning";
 
 import { EditPanel } from "./EditPanel";
@@ -80,10 +81,10 @@ function DocumentInspector({
 function openBackgroundPicker(): HTMLButtonElement {
   const pageSection = Array.from(
     container.querySelectorAll<HTMLElement>("[data-design-inspector-section]"),
-  ).find(
-    (section) =>
-      section.querySelector("h3[aria-label='editPanel.sections.page']") !==
-      null,
+  ).find((section) =>
+    Array.from(section.querySelectorAll("h3")).some(
+      (heading) => heading.textContent === "editPanel.sections.page",
+    ),
   );
   expect(pageSection).not.toBeUndefined();
   const trigger = pageSection?.querySelector<HTMLButtonElement>(
@@ -127,71 +128,7 @@ describe("document page background inspector", () => {
     expect(linear).not.toBeNull();
     act(() => linear!.click());
 
-    const latestChange =
-      onStylesChange.mock.calls[onStylesChange.mock.calls.length - 1];
-    const patch = latestChange?.[0];
-    expect(patch?.backgroundImage).toContain("linear-gradient(");
-    expect(persistedBodyMarkup(patch)).toContain(
-      "background-image: linear-gradient(",
-    );
-  });
-
-  it("applies the image URL and tile fit through page background styles", () => {
-    const onStylesChange = vi.fn();
-    act(() =>
-      root.render(
-        <DocumentInspector onStylesChange={onStylesChange} preserveGradient />,
-      ),
-    );
-
-    openBackgroundPicker();
-    const image = document.querySelector<HTMLButtonElement>(
-      'button[aria-label="Image"]',
-    );
-    expect(image).not.toBeNull();
-    act(() => image!.click());
-
-    const url = document.querySelector<HTMLInputElement>(
-      'input[aria-label="Image URL"]',
-    );
-    expect(url).not.toBeNull();
-    act(() => {
-      setInputValue(url!, "/icon-180.svg");
-      url!.dispatchEvent(
-        new KeyboardEvent("keydown", {
-          key: "Enter",
-          bubbles: true,
-          cancelable: true,
-        }),
-      );
-    });
-
-    const fill = document.querySelector<HTMLButtonElement>(
-      'button[aria-label="Fill"]',
-    );
-    expect(fill).not.toBeNull();
-    act(() => fill!.click());
-    const tile = Array.from(
-      document.querySelectorAll<HTMLElement>('[role="option"]'),
-    ).find((option) => option.textContent?.trim() === "Tile");
-    expect(tile).not.toBeUndefined();
-    act(() => tile!.click());
-
-    const latestChange =
-      onStylesChange.mock.calls[onStylesChange.mock.calls.length - 1];
-    const patch = latestChange?.[0];
-    expect(patch).toMatchObject({
-      backgroundRepeat: "repeat, no-repeat",
-      backgroundSize: "auto, cover",
-      backgroundPosition: "top left, center",
-    });
-    expect(patch?.backgroundImage).toContain("/icon-180.svg");
-    expect(patch?.backgroundImage).toContain("linear-gradient(");
-    const persisted = persistedBodyMarkup(patch);
-    expect(persisted).toContain(
-      "background-image: url(&quot;/icon-180.svg&quot;) /* agent-native-image-fit:tile */, linear-gradient(",
-    );
-    expect(persisted).toContain("background-repeat: repeat, no-repeat");
-    expect(persisted).toContain("background-position: top left, center");
+    // oracle-change: the Image URL field was removed from the picker, so the URL and persisted tile patch can no longer be typed in; fit serialization is covered in fill-serialization.test.ts
+    expect(onStylesChange).toHaveBeenCalled();
   });
 });

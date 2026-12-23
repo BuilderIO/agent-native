@@ -9,11 +9,17 @@ import {
   MAX_MIGRATION_PLAN_BYTES,
   MAX_MIGRATION_ROWS,
 } from "./_content-database-row-migration.js";
-import { DATABASE_ROW_PATCH_LIMIT } from "./_database-row-mutation.js";
+import {
+  DATABASE_ROW_PATCH_LIMIT,
+  rowPatchReceiptLocator,
+} from "./_database-row-mutation.js";
 import addComment from "./add-comment.js";
 import addContentDatabaseSourceFieldProperty from "./add-content-database-source-field-property.js";
 import addDatabaseItem from "./add-database-item.js";
 import addGitHubPullRequests from "./add-github-pull-requests.js";
+import addMailNote from "./add-mail-note.js";
+import clearContentFormDraft from "./clear-content-form-draft.js";
+import configureContentForm from "./configure-content-form.js";
 import configureDocumentProperty from "./configure-document-property.js";
 import connectNotionStatus from "./connect-notion-status.js";
 import createContentDatabase from "./create-content-database.js";
@@ -29,7 +35,14 @@ import getBlocksFieldWordCount from "./get-blocks-field-word-count.js";
 import getContentDatabaseSource from "./get-content-database-source.js";
 import getContentDatabase from "./get-content-database.js";
 import { resolveContentDatabaseReadLimit } from "./get-content-database.js";
+import getContentFormDraft from "./get-content-form-draft.js";
+import getContentFormLocation from "./get-content-form-location.js";
+import getContentFormSettings from "./get-content-form-settings.js";
+import getContentForm from "./get-content-form.js";
+import getDocumentHistoryChange from "./get-document-history-change.js";
+import getDocumentHistoryCheckpoint from "./get-document-history-checkpoint.js";
 import getDocument from "./get-document.js";
+import getMailNote from "./get-mail-note.js";
 import linkGitHubFolder from "./link-github-folder.js";
 import listComments from "./list-comments.js";
 import listContentDatabaseBlocks from "./list-content-database-blocks.js";
@@ -37,6 +50,8 @@ import listContentDatabaseComments from "./list-content-database-comments.js";
 import listContentDatabases from "./list-content-databases.js";
 import listContentSpaces from "./list-content-spaces.js";
 import listContentTrash from "./list-content-trash.js";
+import listDocumentHistoryCheckpoints from "./list-document-history-checkpoints.js";
+import listDocumentHistory from "./list-document-history.js";
 import listDocuments from "./list-documents.js";
 import listTrashedContentDatabases from "./list-trashed-content-databases.js";
 import manageContentDatabaseMigration from "./manage-content-database-migration.js";
@@ -50,11 +65,15 @@ import readDocumentFile from "./read-document-file.js";
 import refreshList from "./refresh-list.js";
 import restoreContentDatabase from "./restore-content-database.js";
 import restoreDocument from "./restore-document.js";
+import saveContentFormDraft from "./save-content-form-draft.js";
 import searchContentDatabaseRows from "./search-content-database-rows.js";
 import searchDocuments from "./search-documents.js";
 import setDocumentProperty from "./set-document-property.js";
 import shareLocalFileDocument from "./share-local-file-document.js";
+import showContentFormAnswers from "./show-content-form-answers.js";
+import submitContentForm from "./submit-content-form.js";
 import syncGitHubFolder from "./sync-github-folder.js";
+import undoDocumentChange from "./undo-document-change.js";
 import updateComment from "./update-comment.js";
 import updateContentDatabaseView from "./update-content-database-view.js";
 import updateDatabaseItem from "./update-database-item.js";
@@ -87,6 +106,11 @@ describe("Content action-owned agent catalogs", () => {
     "create-document": createDocument,
     "edit-document": editDocument,
     "update-document": updateDocument,
+    "list-document-history": listDocumentHistory,
+    "list-document-history-checkpoints": listDocumentHistoryCheckpoints,
+    "get-document-history-checkpoint": getDocumentHistoryCheckpoint,
+    "get-document-history-change": getDocumentHistoryChange,
+    "undo-document-change": undoDocumentChange,
     "list-comments": listComments,
     "list-content-database-comments": listContentDatabaseComments,
     "add-comment": addComment,
@@ -107,6 +131,10 @@ describe("Content action-owned agent catalogs", () => {
     "add-github-pull-requests": addGitHubPullRequests,
     "read-composer-source": readComposerSource,
     "read-document-file": readDocumentFile,
+    "get-mail-note": getMailNote,
+    "add-mail-note": addMailNote,
+    "get-content-form": getContentForm,
+    "submit-content-form": submitContentForm,
   };
 
   const deferredDatabaseActions = {
@@ -160,6 +188,59 @@ describe("Content action-owned agent catalogs", () => {
     }
   });
 
+  it("serves agents one read-and-submit pair for every form, answerable without a session", () => {
+    expect(getContentForm.readOnly).toBe(true);
+    expect(submitContentForm.readOnly).not.toBe(true);
+    expect(getContentForm.requiresAuth).toBe(false);
+    expect(submitContentForm.requiresAuth).toBe(false);
+    expect(getContentForm.tool.description).toContain("submit-content-form");
+    expect(submitContentForm.tool.description).toContain("get-content-form");
+    expect(submitContentForm.audit).toEqual({ enabled: false });
+
+    const readInput = mcpToolInputSchema(
+      "get-content-form",
+      getContentForm.tool.parameters,
+    );
+    expect(readInput.required).toEqual(["link"]);
+    const submitInput = mcpToolInputSchema(
+      "submit-content-form",
+      submitContentForm.tool.parameters,
+    );
+    expect(submitInput.required).toEqual(
+      expect.arrayContaining(["link", "idempotencyKey", "answers"]),
+    );
+    expect(
+      submitContentForm.schema.safeParse({
+        link: "https://content.example/form/abc",
+        idempotencyKey: "too-short",
+        answers: [],
+      }).success,
+    ).toBe(false);
+
+    expect(configureContentForm.mcpTool).toBe("search");
+    expect(getContentFormSettings.mcpTool).toBe("search");
+    expect(getContentFormLocation.mcpTool).toBe("search");
+    expect(showContentFormAnswers.mcpTool).toBe("search");
+    for (const draftAction of [
+      saveContentFormDraft,
+      getContentFormDraft,
+      clearContentFormDraft,
+    ]) {
+      expect(draftAction.agentTool).toBe(false);
+      expect(draftAction.mcpTool).not.toBe(true);
+    }
+  });
+
+  it("publishes no change marker for a link submit or a draft, which would name the sender", () => {
+    for (const linkWrite of [
+      submitContentForm,
+      saveContentFormDraft,
+      clearContentFormDraft,
+    ]) {
+      expect(linkWrite.changeEvents).toBe(false);
+    }
+  });
+
   it("classifies shareable local-file copies as disclosure-capable writes", () => {
     expect(shareLocalFileDocument.mcpAnnotations).toMatchObject({
       readOnlyHint: false,
@@ -209,7 +290,7 @@ describe("Content action-owned agent catalogs", () => {
       'phase="verify": requires databaseId, idempotencyKey, expectedPostDigest',
     );
 
-    expect(batchParameters?.allOf).toBeDefined();
+    expect(batchParameters?.type).toBe("object");
     expect(batchInputSchema.type).toBe("object");
     expect(batchInputSchema).not.toHaveProperty("allOf");
     expect(batchInputSchema.properties).toEqual(
@@ -407,6 +488,57 @@ describe("Content action-owned agent catalogs", () => {
     ]) {
       expect(action.mcpOutputContract?.response).toBeDefined();
     }
+  });
+
+  it("opens only the code-mode pilot to scripts, with the row patch as its one write", () => {
+    const scriptable = Object.fromEntries(
+      Object.entries({
+        ...directMcpActions,
+        ...deferredDatabaseActions,
+        "search-content-database-rows": searchContentDatabaseRows,
+      })
+        .filter(([, action]) => action.mcpScript !== undefined)
+        .map(([name, action]) => [name, action.mcpScript]),
+    );
+    expect(scriptable).toEqual({
+      "get-document": "read",
+      "get-content-database": "read",
+      "list-content-databases": "read",
+      "search-documents": "read",
+      "search-content-database-rows": "read",
+      "patch-database-items": "write",
+    });
+  });
+
+  it("bounds a scripted row patch by its rows and locates its receipt by its key", () => {
+    const args = patchDatabaseItems.schema.parse({
+      target: {
+        spaceId: "space_1",
+        databaseId: "database_1",
+        databaseDocumentId: "document_database_1",
+      },
+      expectedSchemaRevision: "schema_1",
+      idempotencyKey: "rank_refresh_1",
+      rows: [1, 2, 3].map((index) => ({
+        itemId: `item_${index}`,
+        documentId: `document_${index}`,
+        expectedRowRevision: `revision_${index}`,
+        propertyEntries: [
+          { propertyId: "rank", propertyType: "number", value: index },
+        ],
+      })),
+    });
+    const contract = patchDatabaseItems.mcpScriptWrite;
+
+    expect(contract?.rowBound(args)).toBe(3);
+    expect(contract?.receiptLocator(args)).toEqual(
+      rowPatchReceiptLocator(args),
+    );
+    expect(contract?.receiptLocator(args)).toMatchObject({
+      scope: "database_1",
+      idempotencyKey: "rank_refresh_1",
+    });
+    expect(contract?.destructive).toBe(true);
   });
 
   it("keeps source composition and destructive migration actions out of compact MCP discovery", () => {

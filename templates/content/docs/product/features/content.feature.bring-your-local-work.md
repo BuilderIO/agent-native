@@ -8,7 +8,7 @@ order: 12
 roadmap_status: "partially_implemented"
 summary: "Open a folder or repository through the same Source model while keeping device authority and browser limitations honest."
 example_workflow: "A developer opens a local documentation folder in Content Desktop, edits the files through Content, sees external file changes synchronize back, and later reads the last synchronized representation from Safari without exposing the folder path."
-works_today: "Local File Mode, connected-folder Sources, source-backed Pages, Desktop folder grants, watched reconciliation, revision-guarded writes, and named local working-copy identity establish the first end-to-end local Markdown path behind its release flag."
+works_today: "Local File Mode, connected-folder Sources, source-backed Pages, Desktop folder grants, watched reconciliation, revision-guarded writes, and named local working-copy identity establish the first end-to-end local Markdown path. A connected folder becomes its own space whose subfolders show in Files, saves keep the file's own Markdown and change only the edited lines, a deleted file's page moves to Trash, and a browser without the folder shows the last synced version."
 remains: "The packaged Desktop story still needs independent H1-H10 acceptance before release; broader file families, queued remote writes, and provider-bound GitHub review remain later increments."
 required_capabilities:
   [
@@ -22,7 +22,7 @@ enhancing_capabilities:
 increments: []
 feature_proof: null
 publicness: "public"
-last_reviewed: "2026-08-17"
+last_reviewed: "2026-12-01"
 ---
 
 # Feature 12: Bring your local work

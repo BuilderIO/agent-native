@@ -10,13 +10,15 @@ import {
   BUILDER_GATEWAY_INTERNAL_ERROR_CODE,
   isTerminalRecoveryErrorCode,
 } from "../agent/engine/error-detail.js";
-import type {
-  A2APeerApproval,
-  AgentChatRichEventEnvelope,
+import {
+  UNKNOWN_TOOL_ERROR_CODE,
+  type A2APeerApproval,
+  type AgentChatRichEventEnvelope,
 } from "../agent/types.js";
 import type { ArtifactReceipt } from "../artifacts/detect.js";
 import type { AgentMcpAppPayload } from "../mcp-client/app-result.js";
 import { normalizeConnectRequiredResult } from "../shared/connect-required.js";
+import { shouldOmitChatEventFromHistory } from "../shared/private-snapshot.js";
 import { isNonProgressEventType } from "../shared/progress-events.js";
 import { toolInputsMatch } from "../shared/tool-inputs.js";
 import { getBrowserTabId } from "./browser-tab-id.js";
@@ -54,6 +56,12 @@ export type ContentPart =
       args: Record<string, string>;
       result?: string;
       isError?: boolean;
+      /**
+       * Machine-readable reason from `tool_done`. `unknown_tool` marks a call
+       * that never ran because the model invented the tool name; chat UIs hide
+       * those cells rather than show the raw identifier.
+       */
+      errorCode?: string;
       approvalPause?: true;
       approvalPauseCandidate?: true;
       approvalResumeCandidate?: true;
@@ -83,6 +91,7 @@ export type ContentPart =
        */
       approval?: {
         approvalKey: string;
+        label?: string;
         dismissed?: boolean;
         askId?: string;
         allowPersistentApproval?: false;
@@ -124,6 +133,7 @@ export interface SSEEvent {
   result?: string;
   isError?: boolean;
   completedSideEffect?: boolean;
+  notExecuted?: boolean;
   approvalPause?: boolean;
   artifacts?: ArtifactReceipt[];
   mcpApp?: AgentMcpAppPayload;
@@ -1446,6 +1456,7 @@ export function hasFailedOrUnknownToolResult(content: ContentPart[]): boolean {
 export function appendMissingFinalResponseWarning(
   content: ContentPart[],
   completedToolNames?: Iterable<string>,
+  omitFromPersistedHistory = false,
 ): {
   message: string;
   errorCode: string;
@@ -1493,7 +1504,11 @@ export function appendMissingFinalResponseWarning(
       ? `The agent stopped after ${formatToolNames([...materializedToolNames])} without sending a final message. Review the tool card above or ask the agent to continue.`
       : "The agent stopped without sending a final message. Ask the agent to continue or retry.");
   if (!content.some((part) => part.type === "text" && part.text === message)) {
-    content.push({ type: "text", text: message });
+    content.push({
+      type: "text",
+      text: message,
+      ...(omitFromPersistedHistory ? { omitFromPersistedHistory: true } : {}),
+    });
   }
   return {
     message,
@@ -1722,9 +1737,10 @@ export function processEvent(
   } else if (ev.omitFromPersistedHistory === true && state) {
     state.omitFromPersistedHistory = true;
   }
-  const omitFromPersistedHistory =
-    ev.omitFromPersistedHistory === true ||
-    state?.omitFromPersistedHistory === true;
+  const omitFromPersistedHistory = shouldOmitChatEventFromHistory(
+    ev,
+    state?.omitFromPersistedHistory === true,
+  );
 
   if (ev.type === "clear") {
     // Server is retrying — discard rejected draft text and unfinished tool
@@ -1755,12 +1771,11 @@ export function processEvent(
     if (
       lastPart &&
       lastPart.type === "text" &&
+      (lastPart.omitFromPersistedHistory === true) ===
+        omitFromPersistedHistory &&
       state?.assistantTurnBoundaryPending !== true
     ) {
       lastPart.text += ev.text ?? "";
-      if (omitFromPersistedHistory) {
-        lastPart.omitFromPersistedHistory = true;
-      }
     } else {
       content.push({
         type: "text",
@@ -2055,6 +2070,7 @@ export function processEvent(
         if (part.type === "tool-call") {
           part.approval = {
             approvalKey,
+            ...(ev.label ? { label: ev.label } : {}),
             ...(ev.askId ? { askId: ev.askId } : {}),
             ...(ev.allowPersistentApproval === false
               ? { allowPersistentApproval: false }
@@ -2154,6 +2170,12 @@ export function processEvent(
         delete part.approvalPauseCandidate;
         delete part.approvalResumeCandidate;
         if (ev.isError !== undefined) part.isError = ev.isError;
+        if (ev.notExecuted) {
+          part.structuredMeta = { ...part.structuredMeta, notExecuted: true };
+        }
+        if (ev.errorCode === UNKNOWN_TOOL_ERROR_CODE) {
+          part.errorCode = ev.errorCode;
+        }
         if (ev.completedSideEffect !== undefined) {
           part.completedSideEffect = ev.completedSideEffect;
         }
@@ -2165,7 +2187,11 @@ export function processEvent(
         if (ev.chatUIResult !== undefined) {
           part.chatUIResult = ev.chatUIResult;
         }
-        if (part.activity !== true && part.isError !== true) {
+        if (
+          part.activity !== true &&
+          part.isError !== true &&
+          !ev.notExecuted
+        ) {
           markCompletedToolAfterAssistantText(state, part.toolName);
         }
         // Journal/ledger replay merge first (may splice the card at doneIdx —
@@ -2478,6 +2504,7 @@ export function processEvent(
       content.push({
         type: "text",
         text: formatChatErrorText(errMsg, ev.upgradeUrl, ev.errorCode),
+        ...(omitFromPersistedHistory ? { omitFromPersistedHistory: true } : {}),
       });
     }
     return {
@@ -2538,6 +2565,7 @@ export function processEvent(
       content.push({
         type: "text",
         text: formatChatErrorText(message, undefined, runError.errorCode),
+        ...(omitFromPersistedHistory ? { omitFromPersistedHistory: true } : {}),
       });
       return {
         action: "error",
@@ -2562,6 +2590,7 @@ export function processEvent(
       const finalResponseWarning = appendMissingFinalResponseWarning(
         content,
         state ? state.completedToolsAfterLastAssistantText : undefined,
+        omitFromPersistedHistory,
       );
       return {
         action: "done",
@@ -2586,6 +2615,7 @@ export function processEvent(
         : appendMissingFinalResponseWarning(
             content,
             state ? state.completedToolsAfterLastAssistantText : undefined,
+            omitFromPersistedHistory,
           );
     if (runWarning) {
       return {

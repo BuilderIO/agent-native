@@ -25,7 +25,7 @@ import type { CSSProperties } from "react";
 
 import { cn } from "../lib/utils";
 
-type AppIconComponent = typeof IconStack2;
+export type AppIconComponent = typeof IconStack2;
 
 const ICONS_BY_KEY: Record<string, AppIconComponent> = {
   barchart2: IconChartBar,
@@ -59,7 +59,7 @@ const APP_VISUALS_BY_ID: Record<
   assets: { icon: IconPhoto, colorRgb: "15 118 110" },
   brain: { icon: IconBrain, colorRgb: "139 92 246" },
   calendar: { icon: IconCalendar, colorRgb: "0 181 255" },
-  chat: { icon: IconMessageCircle, colorRgb: "24 24 27" },
+  chat: { icon: IconMessageCircle, colorRgb: "59 130 246" },
   clips: { icon: IconVideoPlus, colorRgb: "14 165 233" },
   content: { icon: IconFileText, colorRgb: "16 185 129" },
   crm: { icon: IconUsers, colorRgb: "37 99 235" },
@@ -73,7 +73,23 @@ const APP_VISUALS_BY_ID: Record<
   tasks: { icon: IconListCheck, colorRgb: "99 102 241" },
 };
 
-function appIconComponent(
+const APP_VISUAL_IDS_BY_NAME: Record<string, string> = {
+  chat: "chat",
+  docs: "content",
+  documents: "content",
+};
+
+function standardVisualsFor(
+  id: string,
+  name: string,
+): (typeof APP_VISUALS_BY_ID)[string] | undefined {
+  return (
+    APP_VISUALS_BY_ID[id.trim().toLowerCase()] ??
+    APP_VISUALS_BY_ID[APP_VISUAL_IDS_BY_NAME[name.trim().toLowerCase()] ?? ""]
+  );
+}
+
+export function appIconComponent(
   id: string,
   name: string,
   iconKey?: string,
@@ -83,7 +99,7 @@ function appIconComponent(
     return ICONS_BY_KEY[normalizedIconKey];
   }
 
-  const standardVisuals = APP_VISUALS_BY_ID[id.trim().toLowerCase()];
+  const standardVisuals = standardVisualsFor(id, name);
   if (standardVisuals) return standardVisuals.icon;
 
   const haystack = `${id} ${name}`.toLowerCase();
@@ -110,6 +126,32 @@ function safeHexColor(color: string | undefined): string | null {
   return normalized && /^#[0-9a-f]{6}$/i.test(normalized) ? normalized : null;
 }
 
+/**
+ * Sets `--dispatch-app-mark-color` to the app's own color: its manifest hex,
+ * its standard color, or a stable hue.
+ */
+export function appMarkColorStyle(
+  id: string,
+  name: string,
+  color?: string,
+): CSSProperties {
+  const customColor = safeHexColor(color);
+  if (customColor) {
+    return { "--dispatch-app-mark-color": customColor } as CSSProperties;
+  }
+  const standardColorRgb = standardVisualsFor(id, name)?.colorRgb;
+  if (standardColorRgb) {
+    return {
+      "--dispatch-app-mark-rgb": standardColorRgb,
+      "--dispatch-app-mark-color": "rgb(var(--dispatch-app-mark-rgb))",
+    } as CSSProperties;
+  }
+  return {
+    "--dispatch-app-mark-hue": `${appHue(id, name)} 72% 44%`,
+    "--dispatch-app-mark-color": "hsl(var(--dispatch-app-mark-hue))",
+  } as CSSProperties;
+}
+
 export function AppIcon({
   id,
   name,
@@ -129,7 +171,7 @@ export function AppIcon({
 }) {
   const Icon = appIconComponent(id, name, icon);
   const customColor = safeHexColor(color);
-  const standardColorRgb = APP_VISUALS_BY_ID[id.trim().toLowerCase()]?.colorRgb;
+  const standardColorRgb = standardVisualsFor(id, name)?.colorRgb;
   const style = customColor
     ? ({
         "--dispatch-app-icon-color": customColor,

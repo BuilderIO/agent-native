@@ -13,7 +13,12 @@ export type NavItem = {
   draft?: boolean;
   children?: NavItem[];
 };
-export type NavSection = { id: string; title: string; items: NavItem[] };
+export type NavSection = {
+  id: "apps" | "skills" | "framework";
+  title: string;
+  to: string;
+  items: NavItem[];
+};
 
 type Translate = (key: string) => string;
 
@@ -26,35 +31,64 @@ type NavItemConfig = {
   children?: NavItemConfig[];
 };
 
-type NavSectionConfig = {
+type NavGroupConfig = {
   id: string;
   titleKey: keyof typeof enUS.nav;
   items: NavItemConfig[];
 };
 
-const NAV_SECTION_CONFIG: NavSectionConfig[] = [
+const APPS_ITEMS: NavItemConfig[] = [
+  { id: "desktop", labelKey: "gettingStarted", slug: "desktop" },
+  { id: "mods", labelKey: "mods", slug: "mods" },
+];
+
+const SKILLS_ITEMS: NavItemConfig[] = [
+  { id: "skills", labelKey: "gettingStarted", slug: "skills" },
   {
-    id: "overview",
-    titleKey: "overview",
-    items: [
+    id: "cli",
+    labelKey: "cli",
+    children: [
+      { id: "mod-cli", labelKey: "modStart", slug: "mod-cli" },
       {
-        id: "getting-started",
-        labelKey: "gettingStarted",
-        slug: "getting-started",
+        id: "mod-cli-install",
+        labelKey: "modInstall",
+        slug: "mod-cli-install",
+      },
+      { id: "mod-cli-stack", labelKey: "modStack", slug: "mod-cli-stack" },
+      {
+        id: "mod-cli-publish",
+        labelKey: "modPublish",
+        slug: "mod-cli-publish",
       },
       {
-        id: "create-with-an-agent",
-        labelKey: "createWithAgent",
-        slug: "create-with-an-agent",
+        id: "mod-cli-reference",
+        labelKey: "modReference",
+        slug: "mod-cli-reference",
       },
-      {
-        id: "what-is-agent-native",
-        labelKey: "whatIsAgentNative",
-        slug: "what-is-agent-native",
-      },
-      { id: "key-concepts", labelKey: "keyConcepts", slug: "key-concepts" },
     ],
   },
+];
+
+const FRAMEWORK_ITEMS: NavItemConfig[] = [
+  {
+    id: "getting-started",
+    labelKey: "gettingStarted",
+    slug: "getting-started",
+  },
+  {
+    id: "create-with-an-agent",
+    labelKey: "createWithAgent",
+    slug: "create-with-an-agent",
+  },
+  {
+    id: "what-is-agent-native",
+    labelKey: "whatIsAgentNative",
+    slug: "what-is-agent-native",
+  },
+  { id: "key-concepts", labelKey: "keyConcepts", slug: "key-concepts" },
+];
+
+const FRAMEWORK_GROUPS: NavGroupConfig[] = [
   {
     id: "deployment",
     titleKey: "deployment",
@@ -150,6 +184,11 @@ const NAV_SECTION_CONFIG: NavSectionConfig[] = [
             slug: "supabase",
           },
           {
+            id: "database-prisma-postgres",
+            labelKey: "databasePrismaPostgres",
+            slug: "prisma-postgres",
+          },
+          {
             id: "database-aws-rds",
             labelKey: "databaseAwsRds",
             slug: "aws-rds",
@@ -191,8 +230,297 @@ const NAV_SECTION_CONFIG: NavSectionConfig[] = [
     ],
   },
   {
-    id: "apps",
-    titleKey: "templatesSection",
+    id: "toolkits",
+    titleKey: "agentNativeToolkit",
+    items: [
+      {
+        id: "agent-native-toolkit",
+        labelKey: "toolkitOverview",
+        slug: "agent-native-toolkit",
+      },
+      {
+        id: "toolkit-feature-kits",
+        labelKey: "featureKits",
+        children: [
+          {
+            id: "toolkit-sharing",
+            labelKey: "toolkitSharing",
+            slug: "toolkit-sharing",
+          },
+          {
+            id: "toolkit-collaboration",
+            labelKey: "toolkitCollaboration",
+            slug: "toolkit-collaboration",
+          },
+          {
+            id: "toolkit-history",
+            labelKey: "toolkitHistory",
+            slug: "toolkit-history",
+          },
+          {
+            id: "toolkit-comments-review",
+            labelKey: "toolkitCommentsReview",
+            slug: "toolkit-comments-review",
+          },
+          {
+            id: "toolkit-observability",
+            labelKey: "toolkitObservability",
+            slug: "toolkit-observability",
+          },
+          {
+            id: "toolkit-dashboard",
+            labelKey: "toolkitDashboard",
+            slug: "agent-native-toolkit",
+            anchor: "dashboard-kit",
+          },
+        ],
+      },
+      {
+        id: "toolkit-app-chrome",
+        labelKey: "appChrome",
+        children: [
+          {
+            id: "toolkit-settings",
+            labelKey: "toolkitSettings",
+            slug: "toolkit-settings",
+          },
+          {
+            id: "toolkit-org-team",
+            labelKey: "toolkitOrgTeam",
+            slug: "toolkit-org-team",
+          },
+          {
+            id: "toolkit-setup-connections",
+            labelKey: "toolkitSetupConnections",
+            slug: "toolkit-setup-connections",
+          },
+          {
+            id: "toolkit-command-navigation",
+            labelKey: "toolkitCommandNavigation",
+            slug: "toolkit-command-navigation",
+          },
+          {
+            id: "toolkit-resources",
+            labelKey: "toolkitResources",
+            slug: "toolkit-resources",
+          },
+          {
+            id: "toolkit-agent-ux",
+            labelKey: "toolkitAgentUx",
+            slug: "toolkit-agent-ux",
+          },
+          {
+            id: "toolkit-chat-history",
+            labelKey: "toolkitChatHistory",
+            slug: "toolkit-agent-ux",
+            anchor: "chat-history",
+          },
+          {
+            id: "toolkit-agent-page",
+            labelKey: "toolkitAgentPage",
+            slug: "agent-surfaces",
+            anchor: "agent-page",
+          },
+          {
+            id: "toolkit-notifications",
+            labelKey: "toolkitNotifications",
+            slug: "notifications",
+          },
+        ],
+      },
+      {
+        id: "toolkit-capability-packages",
+        labelKey: "capabilityPackages",
+        children: [
+          {
+            id: "toolkit-capability-packages-overview",
+            labelKey: "capabilityPackagesOverview",
+            slug: "toolkit-capability-packages",
+          },
+          {
+            id: "package-lifecycle",
+            labelKey: "packageLifecycle",
+            slug: "package-lifecycle",
+          },
+          {
+            id: "versioning-and-stability",
+            labelKey: "versioningAndStability",
+            slug: "versioning-and-stability",
+          },
+        ],
+      },
+      {
+        id: "toolkit-foundations",
+        labelKey: "toolkitFoundations",
+        children: [
+          {
+            id: "toolkit-ui",
+            labelKey: "toolkitUiPrimitives",
+            slug: "toolkit-ui",
+          },
+          {
+            id: "toolkit-editors-canvases",
+            labelKey: "toolkitEditorsCanvases",
+            slug: "toolkit-editors-canvases",
+          },
+          {
+            id: "toolkit-context-knowledge",
+            labelKey: "toolkitContextKnowledge",
+            slug: "toolkit-context-knowledge",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "core-architecture",
+    titleKey: "coreArchitecture",
+    items: [
+      {
+        id: "server-section",
+        labelKey: "server",
+        children: [
+          {
+            id: "server-overview",
+            labelKey: "serverOverview",
+            slug: "server-overview",
+          },
+          {
+            id: "server-database",
+            labelKey: "database",
+            slug: "server-database",
+          },
+          {
+            id: "server-middleware",
+            labelKey: "serverMiddleware",
+            slug: "server-middleware",
+          },
+          {
+            id: "server-plugins",
+            labelKey: "serverPlugins",
+            slug: "server-plugins",
+          },
+          {
+            id: "server-routes",
+            labelKey: "serverRoutes",
+            slug: "server-routes",
+          },
+        ],
+      },
+      {
+        id: "client-section",
+        labelKey: "client",
+        children: [
+          {
+            id: "client-overview",
+            labelKey: "clientOverview",
+            slug: "client-overview",
+          },
+          {
+            id: "client-data",
+            labelKey: "clientDataSync",
+            slug: "client-data",
+          },
+          {
+            id: "client-agent-chat",
+            labelKey: "clientAgentChat",
+            slug: "client-agent-chat",
+          },
+          {
+            id: "client-routing",
+            labelKey: "routing",
+            slug: "client-routing",
+          },
+          {
+            id: "client-advanced",
+            labelKey: "clientAdvanced",
+            slug: "client-advanced",
+          },
+          {
+            id: "client-sync-internals",
+            labelKey: "clientSyncInternals",
+            slug: "client-sync-internals",
+          },
+          {
+            id: "client-entry-points",
+            labelKey: "clientEntryPoints",
+            slug: "client-entry-points",
+          },
+        ],
+      },
+      {
+        id: "actions-section",
+        labelKey: "actions",
+        children: [
+          {
+            id: "actions-overview",
+            labelKey: "actionsOverview",
+            slug: "actions-overview",
+          },
+          {
+            id: "actions-defining",
+            labelKey: "actionsDefining",
+            slug: "actions-defining",
+          },
+          {
+            id: "actions-access-control",
+            labelKey: "actionsAccessControl",
+            slug: "actions-access-control",
+          },
+          {
+            id: "actions-run-context",
+            labelKey: "actionsRunContext",
+            slug: "actions-run-context",
+          },
+          {
+            id: "actions-other-surfaces",
+            labelKey: "actionsOtherSurfaces",
+            slug: "actions-other-surfaces",
+          },
+          {
+            id: "actions-advanced",
+            labelKey: "actionsAdvanced",
+            slug: "actions-advanced",
+          },
+          {
+            id: "actions-agent-tools",
+            labelKey: "actionsAgentTools",
+            slug: "actions-agent-tools",
+          },
+        ],
+      },
+      {
+        id: "agent-surfaces",
+        labelKey: "agentSurfaces",
+        slug: "agent-surfaces",
+      },
+      {
+        id: "internationalization",
+        labelKey: "internationalization",
+        slug: "internationalization",
+      },
+      { id: "file-uploads", labelKey: "fileUploads", slug: "file-uploads" },
+      {
+        id: "staged-uploads",
+        labelKey: "stagedUploads",
+        slug: "staged-uploads",
+      },
+      { id: "telemetry", labelKey: "telemetry", slug: "telemetry" },
+      {
+        id: "environment-variables",
+        labelKey: "environmentVariables",
+        slug: "environment-variables",
+      },
+      {
+        id: "agent-native-config",
+        labelKey: "agentNativeConfig",
+        slug: "agent-native-config",
+      },
+    ],
+  },
+  {
+    id: "templates",
+    titleKey: "templatesOverview",
     items: [
       {
         id: "cloneable-saas",
@@ -211,9 +539,337 @@ const NAV_SECTION_CONFIG: NavSectionConfig[] = [
       },
       {
         id: "pure-agent-apps",
-        labelKey: "pureAgentApps",
+        labelKey: "headlessApps",
         slug: "pure-agent-apps",
       },
+    ],
+  },
+  {
+    id: "data-auth-governance",
+    titleKey: "dataAuthGovernance",
+    items: [
+      {
+        id: "authentication",
+        labelKey: "authentication",
+        slug: "authentication",
+      },
+      { id: "multi-tenancy", labelKey: "multiTenancy", slug: "multi-tenancy" },
+      {
+        id: "organizations-teams-permissions",
+        labelKey: "organizationsTeamsPermissions",
+        slug: "organizations-teams-permissions",
+      },
+      {
+        id: "administered-deployments",
+        labelKey: "administeredDeployments",
+        slug: "administered-deployments",
+      },
+      {
+        id: "security",
+        labelKey: "securityDataScoping",
+        slug: "security",
+      },
+      { id: "sharing", labelKey: "sharingPrivacy", slug: "sharing" },
+      {
+        id: "tracking",
+        labelKey: "trackingAnalytics",
+        slug: "tracking",
+      },
+      { id: "audit-log", labelKey: "auditLog", slug: "audit-log" },
+      {
+        id: "doctor",
+        labelKey: "doctorCodeChecks",
+        slug: "doctor",
+      },
+      { id: "observability", labelKey: "observability", slug: "observability" },
+      { id: "recorder", labelKey: "recorder", slug: "recorder" },
+      {
+        id: "observational-memory",
+        labelKey: "observationalMemory",
+        slug: "observational-memory",
+      },
+      { id: "evals", labelKey: "ciEvalGate", slug: "evals" },
+    ],
+  },
+  {
+    id: "using-your-agent",
+    titleKey: "usingYourAgent",
+    items: [
+      {
+        id: "using-your-agent-overview",
+        labelKey: "usingYourAgentOverview",
+        slug: "using-your-agent",
+      },
+      {
+        id: "context-awareness",
+        labelKey: "contextAwareness",
+        slug: "context-awareness",
+      },
+      {
+        id: "agent-mentions",
+        labelKey: "agentMentions",
+        slug: "agent-mentions",
+      },
+      { id: "voice-input", labelKey: "voiceInput", slug: "voice-input" },
+      { id: "drop-in-agent", labelKey: "dropInAgent", slug: "drop-in-agent" },
+      { id: "components", labelKey: "componentApi", slug: "components" },
+      {
+        id: "native-chat-ui",
+        labelKey: "nativeChatUi",
+        slug: "native-chat-ui",
+      },
+      {
+        id: "agentkit",
+        labelKey: "agentkit",
+        slug: "agentkit",
+      },
+      {
+        id: "generative-ui",
+        labelKey: "generativeUi",
+        slug: "generative-ui",
+      },
+      {
+        id: "embedding-sdk",
+        labelKey: "embeddingSdk",
+        slug: "embedding-sdk",
+      },
+      {
+        id: "real-time-collaboration",
+        labelKey: "realTimeCollaboration",
+        slug: "real-time-collaboration",
+      },
+    ],
+  },
+  {
+    id: "agent-resources",
+    titleKey: "agentResources",
+    items: [
+      {
+        id: "agent-resources-overview",
+        labelKey: "agentResourcesOverview",
+        slug: "agent-resources",
+      },
+      {
+        id: "writing-agent-instructions",
+        labelKey: "writingAgentInstructions",
+        slug: "writing-agent-instructions",
+      },
+      { id: "skills-guide", labelKey: "skills", slug: "skills-guide" },
+      {
+        id: "turn-into-app",
+        labelKey: "turnIntoApp",
+        slug: "turn-into-app",
+      },
+      {
+        id: "agent-teams",
+        labelKey: "customAgentsTeams",
+        slug: "agent-teams",
+      },
+      {
+        id: "workspace-management",
+        labelKey: "workspaceGovernance",
+        slug: "workspace-management",
+      },
+      {
+        id: "recurring-jobs",
+        labelKey: "recurringJobs",
+        slug: "recurring-jobs",
+      },
+      { id: "automations", labelKey: "automations", slug: "automations" },
+      { id: "extensions", labelKey: "extensions", slug: "extensions" },
+      {
+        id: "data-programs",
+        labelKey: "dataPrograms",
+        slug: "data-programs",
+      },
+      {
+        id: "multi-app-workspace",
+        labelKey: "multiAppWorkspaces",
+        slug: "multi-app-workspace",
+      },
+      {
+        id: "onboarding",
+        labelKey: "onboardingApiKeys",
+        slug: "onboarding",
+      },
+    ],
+  },
+  {
+    id: "integrations",
+    titleKey: "integrations",
+    items: [
+      {
+        id: "integration-directory",
+        labelKey: "integrations",
+        slug: "integrations",
+      },
+      { id: "messaging", labelKey: "messaging", slug: "messaging" },
+      {
+        id: "messaging-recipes",
+        labelKey: "messagingRecipes",
+        slug: "messaging-recipes",
+      },
+      {
+        id: "messaging-internals",
+        labelKey: "messagingInternals",
+        slug: "messaging-internals",
+      },
+      { id: "dispatch", labelKey: "dispatch", slug: "dispatch" },
+      { id: "portal", labelKey: "portal", slug: "portal" },
+      { id: "a2a-protocol", labelKey: "a2aProtocol", slug: "a2a-protocol" },
+      { id: "mcp-clients", labelKey: "mcpClients", slug: "mcp-clients" },
+      { id: "http-api", labelKey: "httpApi", slug: "http-api" },
+      {
+        id: "mcp-protocol",
+        labelKey: "mcpServer",
+        slug: "mcp-protocol",
+      },
+      {
+        id: "external-agents",
+        labelKey: "externalAgents",
+        slug: "external-agents",
+      },
+      {
+        id: "external-agents-catalog",
+        labelKey: "externalAgentsCatalog",
+        slug: "external-agents-catalog",
+      },
+      {
+        id: "agent-web-surfaces",
+        labelKey: "publicAgentWeb",
+        slug: "agent-web-surfaces",
+      },
+      { id: "mcp-apps", labelKey: "mcpApps", slug: "mcp-apps" },
+      { id: "webmcp", labelKey: "webMcp", slug: "webmcp" },
+      { id: "cross-app-sso", labelKey: "crossAppSso", slug: "cross-app-sso" },
+      { id: "notifications", labelKey: "notifications", slug: "notifications" },
+      { id: "progress", labelKey: "progress", slug: "progress" },
+      {
+        id: "automation-connectors",
+        labelKey: "automationConnectors",
+        slug: "automation-connectors",
+      },
+      {
+        id: "workspace-connections",
+        labelKey: "workspaceConnections",
+        slug: "workspace-connections",
+      },
+    ],
+  },
+  {
+    id: "advanced-runtime",
+    titleKey: "advancedRuntime",
+    items: [
+      {
+        id: "code-agents-ui",
+        labelKey: "agentNativeCodeUi",
+        slug: "code-agents-ui",
+      },
+      {
+        id: "harness-agents",
+        labelKey: "harnessAgents",
+        slug: "harness-agents",
+      },
+      {
+        id: "sandbox-adapters",
+        labelKey: "adapters",
+        slug: "sandbox-adapters",
+      },
+      { id: "cli-adapters", labelKey: "cliAdapters", slug: "cli-adapters" },
+      { id: "processors", labelKey: "processors", slug: "processors" },
+      {
+        id: "durable-resume",
+        labelKey: "durableResume",
+        slug: "durable-resume",
+      },
+      {
+        id: "durable-background-runs",
+        labelKey: "durableBackgroundRuns",
+        slug: "durable-background-runs",
+      },
+      {
+        id: "blueprint-installer",
+        labelKey: "blueprintInstaller",
+        slug: "blueprint-installer",
+      },
+    ],
+  },
+  {
+    id: "actions-package",
+    titleKey: "actionsPackageSection",
+    items: [
+      {
+        id: "actions-package-overview",
+        labelKey: "actionsPackageOverview",
+        slug: "actions-package",
+      },
+      {
+        id: "actions-package-quickstart",
+        labelKey: "actionsPackageQuickstart",
+        slug: "actions-package-quickstart",
+      },
+      {
+        id: "actions-package-why",
+        labelKey: "actionsPackageWhy",
+        slug: "actions-package-why",
+      },
+      {
+        id: "actions-package-integrations",
+        labelKey: "actionsPackageIntegrations",
+        children: [
+          {
+            id: "actions-package-next",
+            labelKey: "actionsPackageNext",
+            slug: "actions-package-next",
+          },
+          {
+            id: "actions-package-vite",
+            labelKey: "actionsPackageVite",
+            slug: "actions-package-vite",
+          },
+          {
+            id: "actions-package-solid",
+            labelKey: "actionsPackageSolid",
+            slug: "actions-package-solid",
+          },
+          {
+            id: "actions-package-vue",
+            labelKey: "actionsPackageVue",
+            slug: "actions-package-vue",
+          },
+          {
+            id: "actions-package-svelte",
+            labelKey: "actionsPackageSvelte",
+            slug: "actions-package-svelte",
+          },
+          {
+            id: "actions-package-servers",
+            labelKey: "actionsPackageServers",
+            slug: "actions-package-servers",
+          },
+        ],
+      },
+      {
+        id: "actions-package-surfaces",
+        labelKey: "actionsPackageSurfaces",
+        slug: "actions-package-surfaces",
+      },
+      {
+        id: "actions-package-auth-migration",
+        labelKey: "actionsPackageAuthMigration",
+        slug: "actions-package-auth-migration",
+      },
+      {
+        id: "actions-package-beyond",
+        labelKey: "actionsPackageBeyond",
+        slug: "actions-package-beyond",
+      },
+    ],
+  },
+  {
+    id: "legacy-apps",
+    titleKey: "legacyApps",
+    items: [
       {
         id: "chat-group",
         labelKey: "chat",
@@ -613,540 +1269,6 @@ const NAV_SECTION_CONFIG: NavSectionConfig[] = [
       },
     ],
   },
-  {
-    id: "core-architecture",
-    titleKey: "coreArchitecture",
-    items: [
-      {
-        id: "server-section",
-        labelKey: "server",
-        children: [
-          {
-            id: "server-overview",
-            labelKey: "serverOverview",
-            slug: "server-overview",
-          },
-          {
-            id: "server-database",
-            labelKey: "database",
-            slug: "server-database",
-          },
-          {
-            id: "server-middleware",
-            labelKey: "serverMiddleware",
-            slug: "server-middleware",
-          },
-          {
-            id: "server-plugins",
-            labelKey: "serverPlugins",
-            slug: "server-plugins",
-          },
-          {
-            id: "server-routes",
-            labelKey: "serverRoutes",
-            slug: "server-routes",
-          },
-        ],
-      },
-      {
-        id: "client-section",
-        labelKey: "client",
-        children: [
-          {
-            id: "client-overview",
-            labelKey: "clientOverview",
-            slug: "client-overview",
-          },
-          {
-            id: "client-data",
-            labelKey: "clientDataSync",
-            slug: "client-data",
-          },
-          {
-            id: "client-agent-chat",
-            labelKey: "clientAgentChat",
-            slug: "client-agent-chat",
-          },
-          {
-            id: "client-routing",
-            labelKey: "routing",
-            slug: "client-routing",
-          },
-          {
-            id: "client-advanced",
-            labelKey: "clientAdvanced",
-            slug: "client-advanced",
-          },
-          {
-            id: "client-sync-internals",
-            labelKey: "clientSyncInternals",
-            slug: "client-sync-internals",
-          },
-          {
-            id: "client-entry-points",
-            labelKey: "clientEntryPoints",
-            slug: "client-entry-points",
-          },
-        ],
-      },
-      {
-        id: "actions-section",
-        labelKey: "actions",
-        children: [
-          {
-            id: "actions-overview",
-            labelKey: "actionsOverview",
-            slug: "actions-overview",
-          },
-          {
-            id: "actions-defining",
-            labelKey: "actionsDefining",
-            slug: "actions-defining",
-          },
-          {
-            id: "actions-access-control",
-            labelKey: "actionsAccessControl",
-            slug: "actions-access-control",
-          },
-          {
-            id: "actions-run-context",
-            labelKey: "actionsRunContext",
-            slug: "actions-run-context",
-          },
-          {
-            id: "actions-other-surfaces",
-            labelKey: "actionsOtherSurfaces",
-            slug: "actions-other-surfaces",
-          },
-          {
-            id: "actions-advanced",
-            labelKey: "actionsAdvanced",
-            slug: "actions-advanced",
-          },
-          {
-            id: "actions-agent-tools",
-            labelKey: "actionsAgentTools",
-            slug: "actions-agent-tools",
-          },
-        ],
-      },
-      {
-        id: "agent-surfaces",
-        labelKey: "agentSurfaces",
-        slug: "agent-surfaces",
-      },
-      {
-        id: "internationalization",
-        labelKey: "internationalization",
-        slug: "internationalization",
-      },
-      { id: "file-uploads", labelKey: "fileUploads", slug: "file-uploads" },
-      { id: "telemetry", labelKey: "telemetry", slug: "telemetry" },
-      {
-        id: "environment-variables",
-        labelKey: "environmentVariables",
-        slug: "environment-variables",
-      },
-      {
-        id: "agent-native-config",
-        labelKey: "agentNativeConfig",
-        slug: "agent-native-config",
-      },
-    ],
-  },
-  {
-    id: "data-auth-governance",
-    titleKey: "dataAuthGovernance",
-    items: [
-      {
-        id: "authentication",
-        labelKey: "authentication",
-        slug: "authentication",
-      },
-      { id: "multi-tenancy", labelKey: "multiTenancy", slug: "multi-tenancy" },
-      {
-        id: "organizations-teams-permissions",
-        labelKey: "organizationsTeamsPermissions",
-        slug: "organizations-teams-permissions",
-      },
-      {
-        id: "administered-deployments",
-        labelKey: "administeredDeployments",
-        slug: "administered-deployments",
-      },
-      {
-        id: "security",
-        labelKey: "securityDataScoping",
-        slug: "security",
-      },
-      { id: "sharing", labelKey: "sharingPrivacy", slug: "sharing" },
-      {
-        id: "tracking",
-        labelKey: "trackingAnalytics",
-        slug: "tracking",
-      },
-      { id: "audit-log", labelKey: "auditLog", slug: "audit-log" },
-      {
-        id: "doctor",
-        labelKey: "doctorCodeChecks",
-        slug: "doctor",
-      },
-      { id: "observability", labelKey: "observability", slug: "observability" },
-      { id: "recorder", labelKey: "recorder", slug: "recorder" },
-      {
-        id: "observational-memory",
-        labelKey: "observationalMemory",
-        slug: "observational-memory",
-      },
-      { id: "evals", labelKey: "ciEvalGate", slug: "evals" },
-    ],
-  },
-  {
-    id: "using-your-agent",
-    titleKey: "usingYourAgent",
-    items: [
-      {
-        id: "using-your-agent-overview",
-        labelKey: "usingYourAgentOverview",
-        slug: "using-your-agent",
-      },
-      {
-        id: "context-awareness",
-        labelKey: "contextAwareness",
-        slug: "context-awareness",
-      },
-      {
-        id: "agent-mentions",
-        labelKey: "agentMentions",
-        slug: "agent-mentions",
-      },
-      { id: "voice-input", labelKey: "voiceInput", slug: "voice-input" },
-      { id: "drop-in-agent", labelKey: "dropInAgent", slug: "drop-in-agent" },
-      { id: "components", labelKey: "componentApi", slug: "components" },
-      {
-        id: "native-chat-ui",
-        labelKey: "nativeChatUi",
-        slug: "native-chat-ui",
-      },
-      {
-        id: "agentkit",
-        labelKey: "agentkit",
-        slug: "agentkit",
-      },
-      {
-        id: "generative-ui",
-        labelKey: "generativeUi",
-        slug: "generative-ui",
-      },
-      {
-        id: "embedding-sdk",
-        labelKey: "embeddingSdk",
-        slug: "embedding-sdk",
-      },
-      {
-        id: "real-time-collaboration",
-        labelKey: "realTimeCollaboration",
-        slug: "real-time-collaboration",
-      },
-    ],
-  },
-  {
-    id: "agent-resources",
-    titleKey: "agentResources",
-    items: [
-      {
-        id: "agent-resources-overview",
-        labelKey: "agentResourcesOverview",
-        slug: "agent-resources",
-      },
-      {
-        id: "writing-agent-instructions",
-        labelKey: "writingAgentInstructions",
-        slug: "writing-agent-instructions",
-      },
-      { id: "skills-guide", labelKey: "skills", slug: "skills-guide" },
-      {
-        id: "turn-into-app",
-        labelKey: "turnIntoApp",
-        slug: "turn-into-app",
-      },
-      {
-        id: "agent-teams",
-        labelKey: "customAgentsTeams",
-        slug: "agent-teams",
-      },
-      {
-        id: "workspace-management",
-        labelKey: "workspaceGovernance",
-        slug: "workspace-management",
-      },
-      {
-        id: "recurring-jobs",
-        labelKey: "recurringJobs",
-        slug: "recurring-jobs",
-      },
-      { id: "automations", labelKey: "automations", slug: "automations" },
-      { id: "extensions", labelKey: "extensions", slug: "extensions" },
-      {
-        id: "data-programs",
-        labelKey: "dataPrograms",
-        slug: "data-programs",
-      },
-      {
-        id: "multi-app-workspace",
-        labelKey: "multiAppWorkspaces",
-        slug: "multi-app-workspace",
-      },
-      {
-        id: "onboarding",
-        labelKey: "onboardingApiKeys",
-        slug: "onboarding",
-      },
-    ],
-  },
-  {
-    id: "integrations",
-    titleKey: "integrations",
-    items: [
-      {
-        id: "integration-directory",
-        labelKey: "integrations",
-        slug: "integrations",
-      },
-      { id: "messaging", labelKey: "messaging", slug: "messaging" },
-      {
-        id: "messaging-recipes",
-        labelKey: "messagingRecipes",
-        slug: "messaging-recipes",
-      },
-      {
-        id: "messaging-internals",
-        labelKey: "messagingInternals",
-        slug: "messaging-internals",
-      },
-      { id: "dispatch", labelKey: "dispatch", slug: "dispatch" },
-      { id: "portal", labelKey: "portal", slug: "portal" },
-      { id: "a2a-protocol", labelKey: "a2aProtocol", slug: "a2a-protocol" },
-      { id: "mcp-clients", labelKey: "mcpClients", slug: "mcp-clients" },
-      { id: "http-api", labelKey: "httpApi", slug: "http-api" },
-      {
-        id: "mcp-protocol",
-        labelKey: "mcpServer",
-        slug: "mcp-protocol",
-      },
-      {
-        id: "external-agents",
-        labelKey: "externalAgents",
-        slug: "external-agents",
-      },
-      {
-        id: "external-agents-catalog",
-        labelKey: "externalAgentsCatalog",
-        slug: "external-agents-catalog",
-      },
-      {
-        id: "agent-web-surfaces",
-        labelKey: "publicAgentWeb",
-        slug: "agent-web-surfaces",
-      },
-      { id: "mcp-apps", labelKey: "mcpApps", slug: "mcp-apps" },
-      { id: "webmcp", labelKey: "webMcp", slug: "webmcp" },
-      { id: "cross-app-sso", labelKey: "crossAppSso", slug: "cross-app-sso" },
-      { id: "notifications", labelKey: "notifications", slug: "notifications" },
-      { id: "progress", labelKey: "progress", slug: "progress" },
-      {
-        id: "automation-connectors",
-        labelKey: "automationConnectors",
-        slug: "automation-connectors",
-      },
-      {
-        id: "workspace-connections",
-        labelKey: "workspaceConnections",
-        slug: "workspace-connections",
-      },
-    ],
-  },
-  {
-    id: "toolkits",
-    titleKey: "agentNativeToolkit",
-    items: [
-      {
-        id: "agent-native-toolkit",
-        labelKey: "toolkitOverview",
-        slug: "agent-native-toolkit",
-      },
-      {
-        id: "toolkit-feature-kits",
-        labelKey: "featureKits",
-        children: [
-          {
-            id: "toolkit-sharing",
-            labelKey: "toolkitSharing",
-            slug: "toolkit-sharing",
-          },
-          {
-            id: "toolkit-collaboration",
-            labelKey: "toolkitCollaboration",
-            slug: "toolkit-collaboration",
-          },
-          {
-            id: "toolkit-history",
-            labelKey: "toolkitHistory",
-            slug: "toolkit-history",
-          },
-          {
-            id: "toolkit-comments-review",
-            labelKey: "toolkitCommentsReview",
-            slug: "toolkit-comments-review",
-          },
-          {
-            id: "toolkit-observability",
-            labelKey: "toolkitObservability",
-            slug: "toolkit-observability",
-          },
-          {
-            id: "toolkit-dashboard",
-            labelKey: "toolkitDashboard",
-            slug: "agent-native-toolkit",
-            anchor: "dashboard-kit",
-          },
-        ],
-      },
-      {
-        id: "toolkit-app-chrome",
-        labelKey: "appChrome",
-        children: [
-          {
-            id: "toolkit-settings",
-            labelKey: "toolkitSettings",
-            slug: "toolkit-settings",
-          },
-          {
-            id: "toolkit-org-team",
-            labelKey: "toolkitOrgTeam",
-            slug: "toolkit-org-team",
-          },
-          {
-            id: "toolkit-setup-connections",
-            labelKey: "toolkitSetupConnections",
-            slug: "toolkit-setup-connections",
-          },
-          {
-            id: "toolkit-command-navigation",
-            labelKey: "toolkitCommandNavigation",
-            slug: "toolkit-command-navigation",
-          },
-          {
-            id: "toolkit-resources",
-            labelKey: "toolkitResources",
-            slug: "toolkit-resources",
-          },
-          {
-            id: "toolkit-agent-ux",
-            labelKey: "toolkitAgentUx",
-            slug: "toolkit-agent-ux",
-          },
-          {
-            id: "toolkit-chat-history",
-            labelKey: "toolkitChatHistory",
-            slug: "toolkit-agent-ux",
-            anchor: "chat-history",
-          },
-          {
-            id: "toolkit-agent-page",
-            labelKey: "toolkitAgentPage",
-            slug: "agent-surfaces",
-            anchor: "agent-page",
-          },
-          {
-            id: "toolkit-notifications",
-            labelKey: "toolkitNotifications",
-            slug: "notifications",
-          },
-        ],
-      },
-      {
-        id: "toolkit-capability-packages",
-        labelKey: "capabilityPackages",
-        children: [
-          {
-            id: "toolkit-capability-packages-overview",
-            labelKey: "capabilityPackagesOverview",
-            slug: "toolkit-capability-packages",
-          },
-          {
-            id: "package-lifecycle",
-            labelKey: "packageLifecycle",
-            slug: "package-lifecycle",
-          },
-          {
-            id: "versioning-and-stability",
-            labelKey: "versioningAndStability",
-            slug: "versioning-and-stability",
-          },
-        ],
-      },
-      {
-        id: "toolkit-foundations",
-        labelKey: "toolkitFoundations",
-        children: [
-          {
-            id: "toolkit-ui",
-            labelKey: "toolkitUiPrimitives",
-            slug: "toolkit-ui",
-          },
-          {
-            id: "toolkit-editors-canvases",
-            labelKey: "toolkitEditorsCanvases",
-            slug: "toolkit-editors-canvases",
-          },
-          {
-            id: "toolkit-context-knowledge",
-            labelKey: "toolkitContextKnowledge",
-            slug: "toolkit-context-knowledge",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "advanced-runtime",
-    titleKey: "advancedRuntime",
-    items: [
-      {
-        id: "code-agents-ui",
-        labelKey: "agentNativeCodeUi",
-        slug: "code-agents-ui",
-      },
-      {
-        id: "harness-agents",
-        labelKey: "harnessAgents",
-        slug: "harness-agents",
-      },
-      {
-        id: "sandbox-adapters",
-        labelKey: "adapters",
-        slug: "sandbox-adapters",
-      },
-      { id: "cli-adapters", labelKey: "cliAdapters", slug: "cli-adapters" },
-      { id: "processors", labelKey: "processors", slug: "processors" },
-      {
-        id: "durable-resume",
-        labelKey: "durableResume",
-        slug: "durable-resume",
-      },
-      {
-        id: "durable-background-runs",
-        labelKey: "durableBackgroundRuns",
-        slug: "durable-background-runs",
-      },
-      {
-        id: "blueprint-installer",
-        labelKey: "blueprintInstaller",
-        slug: "blueprint-installer",
-      },
-    ],
-  },
 ];
 
 function enMessage(key: string): string {
@@ -1167,26 +1289,6 @@ function navLabel(t: Translate, key: keyof typeof enUS.nav): string {
 }
 
 const SHOW_DRAFTS = import.meta.env.VITE_SHOW_DRAFTS === "true";
-
-const NAV_SECTION_CONFIG_IN_DISPLAY_ORDER = (() => {
-  const appsSection = NAV_SECTION_CONFIG.find(
-    (section) => section.id === "apps",
-  );
-  const toolkitsSection = NAV_SECTION_CONFIG.find(
-    (section) => section.id === "toolkits",
-  );
-  if (!appsSection || !toolkitsSection) return NAV_SECTION_CONFIG;
-
-  return NAV_SECTION_CONFIG.flatMap((section) =>
-    section.id === "apps" || section.id === "toolkits"
-      ? []
-      : section.id === "deployment"
-        ? [section, toolkitsSection]
-        : section.id === "core-architecture"
-          ? [section, appsSection]
-          : [section],
-  );
-})();
 
 function toNavItem(
   config: NavItemConfig,
@@ -1210,36 +1312,64 @@ function toNavItem(
   };
 }
 
+function toNavItems(
+  configs: NavItemConfig[],
+  locale: DocsLocale,
+  t: Translate,
+): NavItem[] {
+  return configs
+    .map((item) => toNavItem(item, locale, t))
+    .filter((item): item is NavItem => item !== null);
+}
+
 export function getDocsNavSections(
   locale: unknown = DEFAULT_DOCS_LOCALE,
   t: Translate = enMessage,
 ): NavSection[] {
   const docsLocale = docsLocaleFromSegment(locale) ?? DEFAULT_DOCS_LOCALE;
-  return NAV_SECTION_CONFIG_IN_DISPLAY_ORDER.map((section) => ({
-    id: section.id,
-    title: navLabel(t, section.titleKey),
-    items: section.items
-      .map((item) => toNavItem(item, docsLocale, t))
-      .filter((item): item is NavItem => item !== null),
-  })).filter((section) => section.items.length > 0);
+  return [
+    {
+      id: "apps",
+      title: t("store.apps"),
+      to: docsPathForSlug("desktop", docsLocale),
+      items: toNavItems(APPS_ITEMS, docsLocale, t),
+    },
+    {
+      id: "skills",
+      title: navLabel(t, "skills"),
+      to: docsPathForSlug("skills", docsLocale),
+      items: toNavItems(SKILLS_ITEMS, docsLocale, t),
+    },
+    {
+      id: "framework",
+      title: t("homepage.footer.framework"),
+      to: docsPathForSlug("getting-started", docsLocale),
+      items: [
+        ...toNavItems(FRAMEWORK_ITEMS, docsLocale, t),
+        ...FRAMEWORK_GROUPS.map((group) => ({
+          id: group.id,
+          label: navLabel(t, group.titleKey),
+          children: toNavItems(group.items, docsLocale, t),
+        })),
+      ],
+    },
+  ];
 }
 
-function flattenItems(items: NavItem[]): NavItem[] {
-  return items.flatMap((item) =>
-    item.children
-      ? [...(item.to ? [item] : []), ...flattenItems(item.children)]
-      : [item],
-  );
+export function flattenDocsNavItems(
+  items: NavItem[],
+): (NavItem & { to: string })[] {
+  return items.flatMap(({ to, children = [], ...item }) => [
+    ...(to ? [{ ...item, to }] : []),
+    ...flattenDocsNavItems(children),
+  ]);
 }
 
 export function getDocsNavItems(
   locale: unknown = DEFAULT_DOCS_LOCALE,
   t: Translate = enMessage,
 ): (NavItem & { to: string })[] {
-  return getDocsNavSections(locale, t)
-    .flatMap((section) => flattenItems(section.items))
-    .filter((item): item is NavItem & { to: string } => item.to !== undefined);
+  return getDocsNavSections(locale, t).flatMap((section) =>
+    flattenDocsNavItems(section.items),
+  );
 }
-
-export const NAV_SECTIONS: NavSection[] = getDocsNavSections();
-export const NAV_ITEMS: (NavItem & { to: string })[] = getDocsNavItems();

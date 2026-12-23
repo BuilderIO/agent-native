@@ -1,32 +1,24 @@
 type HtmlInjectionTarget = "head" | "body";
-const RAW_TEXT_TAG_NAMES = new Set(["script", "style", "textarea", "title"]);
+
+const TAG_START = /<(?:(?<comment>!--)|(?<slash>\/?)(?<name>[A-Za-z][\w:-]*))/g;
+const TAG_END = /[^>"']*(?:(?:"[^"]*"|'[^']*')[^>"']*)*>/y;
+const RAW_TEXT_CLOSE = new Map(
+  ["script", "style", "textarea", "title"].map((tag) => [
+    tag,
+    new RegExp(`<\\/${tag}\\s*>`, "gi"),
+  ]),
+);
 
 function tagEndIndex(html: string, start: number): number {
-  let quote: '"' | "'" | null = null;
-
-  for (let index = start; index < html.length; index += 1) {
-    const character = html[index];
-    if (quote) {
-      if (character === quote) quote = null;
-      continue;
-    }
-    if (character === '"' || character === "'") {
-      quote = character;
-      continue;
-    }
-    if (character === ">") return index;
-  }
-
-  return -1;
+  TAG_END.lastIndex = start;
+  return TAG_END.test(html) ? TAG_END.lastIndex - 1 : -1;
 }
 
-function tagNameAt(html: string, start: number): string | null {
-  const match = /^[A-Za-z][\w:-]*/.exec(html.slice(start));
-  return match?.[0]?.toLowerCase() ?? null;
-}
-
-function rawTextCloseIndex(html: string, tag: string, start: number): number {
-  const pattern = new RegExp(`<\\/${tag}\\s*>`, "gi");
+function rawTextCloseIndex(
+  html: string,
+  pattern: RegExp,
+  start: number,
+): number {
   pattern.lastIndex = start;
   return pattern.exec(html)?.index ?? -1;
 }
@@ -40,37 +32,35 @@ function closingTagIndex(
   let cursor = 0;
 
   while (cursor < html.length) {
-    const tagStart = html.indexOf("<", cursor);
-    if (tagStart === -1) break;
+    TAG_START.lastIndex = cursor;
+    const match = TAG_START.exec(html);
+    if (!match) break;
+    const tagStart = match.index;
 
-    if (html.startsWith("<!--", tagStart)) {
+    if (match.groups?.comment) {
       const commentEnd = html.indexOf("-->", tagStart + 4);
       cursor = commentEnd === -1 ? html.length : commentEnd + 3;
       continue;
     }
 
-    const closing = html[tagStart + 1] === "/";
-    const nameStart = tagStart + (closing ? 2 : 1);
-    const tagName = tagNameAt(html, nameStart);
-    if (!tagName) {
-      cursor = tagStart + 1;
-      continue;
-    }
+    const closing = match.groups?.slash === "/";
+    const rawTagName = match.groups?.name;
+    if (rawTagName === undefined)
+      throw new Error("Tag pattern matched without a tag name");
+    const tagName = rawTagName.toLowerCase();
+    const nameEnd = tagStart + (closing ? 2 : 1) + tagName.length;
 
-    const tagEnd = tagEndIndex(html, nameStart + tagName.length);
+    const tagEnd = tagEndIndex(html, nameEnd);
     if (tagEnd === -1) break;
 
-    if (
-      closing &&
-      tagName === tag &&
-      !/\S/.test(html.slice(nameStart + tagName.length, tagEnd))
-    ) {
+    if (closing && tagName === tag && !/\S/.test(html.slice(nameEnd, tagEnd))) {
       index = tagStart;
       if (!last) return index;
     }
 
-    if (!closing && RAW_TEXT_TAG_NAMES.has(tagName)) {
-      const rawTextEnd = rawTextCloseIndex(html, tagName, tagEnd + 1);
+    const rawTextClose = closing ? undefined : RAW_TEXT_CLOSE.get(tagName);
+    if (rawTextClose) {
+      const rawTextEnd = rawTextCloseIndex(html, rawTextClose, tagEnd + 1);
       cursor =
         rawTextEnd === -1 ? html.length : rawTextEnd + tagName.length + 3;
       continue;
@@ -85,7 +75,7 @@ function closingTagIndex(
 export function injectDocumentMarkup(
   html: string,
   markup: string,
-  options: { target?: HtmlInjectionTarget } = {},
+  options: { target?: HtmlInjectionTarget; onlyIfTargetExists?: boolean } = {},
 ): string {
   if (!markup) return html;
 
@@ -94,6 +84,8 @@ export function injectDocumentMarkup(
   if (targetIndex !== -1) {
     return html.slice(0, targetIndex) + markup + html.slice(targetIndex);
   }
+
+  if (options.onlyIfTargetExists) return html;
 
   const bodyIndex = closingTagIndex(html, "body", true);
   if (bodyIndex !== -1) {

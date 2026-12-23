@@ -60,10 +60,9 @@ function readView(container: HTMLElement) {
     "[data-multi-screen-canvas-world]",
   );
   if (!world) throw new Error("world layer not rendered");
-  const match =
-    /translate\((-?[\d.]+)px, (-?[\d.]+)px\) scale\(([\d.]+)\)/.exec(
-      world.style.transform,
-    );
+  const match = /translate\(([^,]+)px, ([^)]+)px\) scale\(([^)]+)\)/.exec(
+    world.style.transform,
+  );
   if (!match) throw new Error(`unparsable transform: ${world.style.transform}`);
   return {
     x: Number(match[1]),
@@ -185,6 +184,49 @@ describe("MultiScreenCanvas wheel zoom and pan", () => {
     expect(view.scale).toBeCloseTo(notchFactor(66.7), 6);
   });
 
+  it("keeps newer wheel steps when the owner echoes a previously reported zoom", async () => {
+    const onZoomChange = vi.fn<(zoom: number) => void>();
+    const renderZoom = (zoom: number) =>
+      act(async () => {
+        root.render(
+          <MultiScreenCanvas
+            screens={[]}
+            zoom={zoom}
+            creation={{ activeTool: "move" }}
+            onPick={() => {}}
+            camera={{ onZoomChange }}
+          />,
+        );
+      });
+    await renderZoom(10 * notchFactor(60) ** 3);
+    const surface = container.querySelector<HTMLElement>('[tabindex="-1"]');
+    if (!surface) throw new Error("Canvas surface is missing");
+    const zoomIn = { deltaY: -60, ctrlKey: true };
+    const zoomOut = { deltaY: 60, ctrlKey: true };
+    const start = readView(container);
+    await applyTicks(surface, [zoomIn]);
+    await act(async () => {
+      await vi.waitFor(() => expect(onZoomChange).toHaveBeenCalledOnce());
+    });
+    const reported = onZoomChange.mock.lastCall?.[0];
+    if (reported === undefined)
+      throw new Error("Canvas did not report the first zoom");
+    const steady = await applyTicks(surface, [zoomIn, zoomIn, zoomIn, zoomIn]);
+    await renderZoom(reported);
+    expect.soft(readView(container)).toEqual(steady);
+    const end = await applyTicks(
+      surface,
+      Array.from({ length: 5 }, () => zoomOut),
+    );
+    expect(end.scale).toBeCloseTo(start.scale, 10);
+    expect(end.x).toBeCloseTo(start.x, 10);
+    expect(end.y).toBeCloseTo(start.y, 10);
+    await renderZoom(150);
+    expect(readView(container).scale).toBe(1.5);
+    await renderZoom(reported);
+    expect(readView(container).scale).toBeCloseTo(reported / 100, 10);
+  });
+
   it("keeps a large fractional delta well under the per-frame ceiling", async () => {
     const surface = await renderSurface();
     const view = await applyTicks(surface, [{ deltaY: -240.5, ctrlKey: true }]);
@@ -204,6 +246,33 @@ describe("MultiScreenCanvas wheel zoom and pan", () => {
       6,
     );
     expect(view.scale).toBeLessThan(MAX_ZOOM_FACTOR_PER_FRAME);
+  });
+
+  it("keeps the gesture zoom when the canvas re-renders before the zoom commits", async () => {
+    const surface = await renderSurface();
+    const zoomed = await applyTicks(surface, [
+      { deltaY: -240.5, ctrlKey: true },
+    ]);
+    expect(zoomed.scale).toBeGreaterThan(1);
+
+    await act(async () => {
+      root.render(
+        <MultiScreenCanvas
+          screens={[
+            {
+              id: "screen-a",
+              filename: "screen-a.html",
+              content: "<!doctype html><html><body></body></html>",
+            },
+          ]}
+          zoom={100}
+          creation={{ activeTool: "move" }}
+          onPick={() => {}}
+        />,
+      );
+    });
+
+    expect(readView(container).scale).toBeCloseTo(zoomed.scale, 6);
   });
 
   it("bounds responsive breakpoint labels with the live zoom scale", async () => {

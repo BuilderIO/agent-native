@@ -177,6 +177,7 @@ a module breaks those — re-point the spec in the same commit.
 | `send-runtime-layer-move-semantic-handoff.ts`  | Same, for a layer move                                           |
 | `send-runtime-layer-state-semantic-handoff.ts` | Same, for a lock/hide state change                               |
 | `send-overview-annotations.ts`                 | Submit the overview annotation batch to the agent                |
+| `ask-agent-submit.ts`                          | Send an Ask agent bar prompt to a new chat with the selection    |
 
 ## Generation
 

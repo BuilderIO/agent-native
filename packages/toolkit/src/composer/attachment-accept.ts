@@ -103,16 +103,16 @@ export function formatOversizedTextAttachmentError(
 export function formatAttachmentError(
   error: unknown,
   fallback: string,
+  unsupportedType = fallback,
 ): string {
   const message = error instanceof Error ? error.message.trim() : "";
   if (
-    !message ||
     message === "No matching adapter found for file" ||
     /^File type .* is not accepted\. Accepted types: /.test(message)
   ) {
-    return fallback;
+    return unsupportedType;
   }
-  return message;
+  return message || fallback;
 }
 
 export class TextAttachmentAdapter extends SimpleTextAttachmentAdapter {

@@ -7,6 +7,12 @@ export function loader({ url }: LoaderFunctionArgs) {
   });
 }
 
+export function clientLoader({ url }: LoaderFunctionArgs) {
+  return withSsrHtmlContentType(redirect(`/library${url.search}`), {
+    varyByQuery: true,
+  });
+}
+
 export default function PickerRedirect() {
   return null;
 }

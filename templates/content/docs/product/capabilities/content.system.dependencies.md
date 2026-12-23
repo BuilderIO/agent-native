@@ -25,7 +25,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Task dependencies
@@ -66,8 +66,7 @@ endpoint title, count, or inference leaks through dependency presentation.
 
 ## Current evidence
 
-Relationship and expression primitives are prerequisite substrate; no complete task
-dependency workflow is proven. This Capability remains `approved_shape`.
+Collections can now link rows to another Collection in the same space through a one-way relation Property, including a Collection to itself for sub-rows. Behind the Sub-items Lab, a Collection can mark one relation to itself as its Parent column. Each row then has at most one parent, and a link that would put a row under itself or under one of its own sub-items is refused wherever links are saved: the app, bulk edits, forms and agent Actions. Table and List Views can nest rows under their parents, and each row's page lists its sub-items. Behind the Dependencies Lab, a Collection can also have one Blocked by column and one Blocking column. Blocked by is stored on each row; Blocking is its inverse, worked out from every row's Blocked by when rows are read, and editing it writes Blocked by on the rows it adds or removes, which the editor must be able to edit. A row can't be blocked by itself or by a row it already blocks directly or through other rows; that is refused the same way from a cell, a row's page, bulk edits, the Blocking side and agent Actions. A trashed blocked row drops out of Blocking and keeps its link, so it comes back on restore. Blocking can't be filtered on yet, and there is still no expression, rollup or planning View that uses these edges. This Capability remains `approved_shape`.
 
 ## Proof plan
 

@@ -42,12 +42,12 @@ export default createToolkitAuthPlugin({
   publicPaths: [
     "/api/builder-identity/exchange",
     "/api/design-handoff",
+    "/api/canvas-image",
     // Agent-readable context link: fetched with no session cookie, so the
     // gate must not 401 before the handler verifies its scoped token.
     DESIGN_AGENT_CONTEXT_ENDPOINT,
     "/__manifest",
     "/_agent-native/actions/get-design",
-    "/_agent-native/actions/get-design-access-status",
     "/_agent-native/actions/list-design-native-assets",
     "/_agent-native/actions/list-review-comments",
   ],

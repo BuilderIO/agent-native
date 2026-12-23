@@ -1,25 +1,33 @@
+import {
+  PageHeader,
+  PageHeaderActions,
+  PageHeaderTitle,
+} from "@agent-native/toolkit/ui/base-ui/page-header";
 import type { ReactNode } from "react";
 
-// Height matches the workspace rail's logo row and the agent panel's top bar so
-// the three bottom borders form one line across the left chrome.
 export function LeftPanelHeader({
   title,
+  tone,
+  density,
   children,
 }: {
   title?: ReactNode;
+  tone?: "muted";
+  density?: "compact";
   children?: ReactNode;
 }) {
   return (
-    <div
+    <PageHeader
       data-design-chrome-region="left-header"
-      className="flex h-12 shrink-0 items-center gap-[var(--design-baseline-half)] border-b border-[var(--design-editor-panel-divider-color)] px-[var(--design-baseline-unit)]"
+      className="bg-surface-nav"
+      {...(density ? { density } : {})}
     >
       {title ? (
-        <h3 className="min-w-0 flex-1 truncate text-xs font-semibold text-foreground">
+        <PageHeaderTitle render={<h3 />} {...(tone ? { tone } : {})}>
           {title}
-        </h3>
+        </PageHeaderTitle>
       ) : null}
-      {children}
-    </div>
+      {children ? <PageHeaderActions>{children}</PageHeaderActions> : null}
+    </PageHeader>
   );
 }

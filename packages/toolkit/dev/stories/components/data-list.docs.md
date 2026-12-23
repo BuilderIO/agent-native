@@ -10,12 +10,16 @@ import {
   DataListValue,
 } from "@agent-native/toolkit/ui/base-ui/data-list";
 
-<DataList>
-  <DataListItem>
-    <DataListLabel>Owner</DataListLabel>
-    <DataListValue>Ada Lovelace</DataListValue>
-  </DataListItem>
-</DataList>;
+export function Example() {
+  return (
+    <DataList>
+      <DataListItem>
+        <DataListLabel>Owner</DataListLabel>
+        <DataListValue>Ada Lovelace</DataListValue>
+      </DataListItem>
+    </DataList>
+  );
+}
 ```
 
 [Radix Themes · Data List](https://www.radix-ui.com/themes/docs/components/data-list)

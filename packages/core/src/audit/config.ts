@@ -9,6 +9,8 @@ const DEFAULT_SKIP_ACTIONS = new Set<string>([
   "context-pin",
   "context-evict",
   "context-restore",
+  "context-leave-out-list",
+  "context-leave-out-set",
   "context-report",
   "context-manifest-get",
   "change-appearance",

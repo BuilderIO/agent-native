@@ -73,7 +73,7 @@ export function DataChartWidget({
 
   const fallback = (
     <div
-      className={`box-border flex w-full items-center justify-center rounded-md bg-muted/30 text-xs text-muted-foreground ${contentHeight ? "" : "aspect-[16/9]"}`}
+      className={`box-border flex w-full items-center justify-center rounded-md bg-fill-neutral/30 text-xs text-fg-muted ${contentHeight ? "" : "aspect-[16/9]"}`}
       style={
         contentHeight !== undefined || contentPadding > 0
           ? {
@@ -91,12 +91,12 @@ export function DataChartWidget({
 
   return (
     <div
-      className="my-4 overflow-hidden rounded-[3px] border border-border bg-background text-foreground shadow-sm"
+      className="my-4 overflow-hidden rounded-[3px] border border-line bg-surface-canvas text-fg shadow-sm"
       style={cardStyle}
     >
-      <div className="flex h-12 items-center gap-2 border-b border-border px-3">
+      <div className="flex h-12 items-center gap-2 border-b border-line px-3">
         <div
-          className={`min-w-0 flex-1 truncate text-sm font-medium ${layout?.titleTone === "muted" ? "text-muted-foreground" : ""}`}
+          className={`min-w-0 flex-1 truncate text-sm font-medium ${layout?.titleTone === "muted" ? "text-fg-muted" : ""}`}
           style={{
             fontFamily: layout?.titleFontFamily,
             fontSize:
@@ -109,9 +109,7 @@ export function DataChartWidget({
                 ? undefined
                 : `${layout.titleLineHeight}px`,
             color:
-              layout?.titleTone === "muted"
-                ? "hsl(var(--muted-foreground))"
-                : undefined,
+              layout?.titleTone === "muted" ? "var(--fg-muted)" : undefined,
           }}
         >
           {chart.title ?? t("agentChat.widget.dataChart")}
@@ -134,7 +132,7 @@ export function DataChartWidget({
         </Suspense>
       )}
       {hasOmittedRows ? (
-        <p className="px-3 pb-3 text-xs text-muted-foreground" role="status">
+        <p className="px-3 pb-3 text-xs text-fg-muted" role="status">
           {t("agentChat.widget.chartRowsOmitted")}
         </p>
       ) : null}

@@ -1,7 +1,12 @@
 import crypto from "crypto";
 import { AsyncLocalStorage } from "node:async_hooks";
 
-import { getDbExec, type DbExec, type DbExecStatement } from "../db/client.js";
+import {
+  getDbExec,
+  isUniqueViolation,
+  type DbExec,
+  type DbExecStatement,
+} from "../db/client.js";
 import {
   ensureColumnExists,
   ensureIndexExists,
@@ -44,7 +49,8 @@ import {
 import { isPersistableAttachmentUrl } from "../shared/attachments.js";
 import { assertNoInlineImageBytes } from "../shared/inline-bytes.js";
 import { emitResourceChange, emitResourceDelete } from "./emitter.js";
-import { SKILL_TRASH_PREFIX } from "./metadata.js";
+import { SKILL_TRASH_PREFIX, skillFolderFromPath } from "./metadata.js";
+import { canonicalResourcePath, resourcePathNamedSql } from "./path-form.js";
 import {
   deleteSharedPersonalMemory,
   removeTombstonedSharedFile,
@@ -469,6 +475,7 @@ let _lastScratchCleanupAt = 0;
 
 const AGENT_SCRATCH_TTL_MS = 24 * 60 * 60 * 1000;
 const SCRATCH_CLEANUP_INTERVAL_MS = 60 * 1000;
+const RESOURCE_GET_MANY_BATCH = 200;
 const RESOURCE_META_SELECT = sql`id, path, owner, mime_type, size, created_at, updated_at, created_by, visibility, thread_id, run_id, expires_at, metadata`;
 const EXCLUDE_AGENT_SCRATCH = sql`AND (visibility IS NULL OR visibility != 'agent_scratch')`;
 const DISPATCH_WORKSPACE_RESOURCE_ID_PREFIX = "dispatch-workspace-resource:";
@@ -1737,18 +1744,19 @@ async function lookupScopedResourceForMcp(
   const requestedScope: unknown = input.scope;
   if (requestedScope !== "personal" && requestedScope !== "shared")
     throw new Error("Invalid resource scope");
-  const path = input.path;
+  const path: unknown = input.path;
+  if (typeof path !== "string") throw new Error("Invalid resource path");
+  const name = canonicalResourcePath(path);
   if (
-    typeof path !== "string" ||
-    !path ||
-    path.startsWith("/") ||
-    path.includes("\\") ||
-    path.split("/").some((part) => !part || part === "." || part === "..") ||
-    /[\x00-\x1f\x7f]/.test(path)
+    !name ||
+    (allowSkill && path !== name) ||
+    name.includes("\\") ||
+    name.split("/").some((part) => !part || part === "." || part === "..") ||
+    /[\x00-\x1f\x7f]/.test(name)
   ) {
     throw new Error("Invalid resource path");
   }
-  if (!allowSkill && path.toLowerCase().split("/").includes("skills")) {
+  if (!allowSkill && name.toLowerCase().split("/").includes("skills")) {
     throw new McpResourceLookupError(
       "skill_unavailable",
       "Skill lookup requires a Lab access check",
@@ -1767,9 +1775,11 @@ async function lookupScopedResourceForMcp(
   const { rows } = await getDbExec().execute(sql`SELECT
       ${RESOURCE_META_SELECT}, substr(content, 1, 65537) AS content,
       CASE WHEN content = substr(content, 1, 65537) THEN 1 ELSE 0 END AS content_complete
-    FROM resources WHERE owner IN ${sql.in(owners)} AND path = ${sql.value(path)}
+    FROM resources WHERE owner IN ${sql.in(owners)} AND ${allowSkill ? sql`path = ${sql.value(path)}` : resourcePathNamedSql(sql`path`, [name])}
     ${EXCLUDE_AGENT_SCRATCH}
   `);
+  const spellingRank = (stored: string) =>
+    stored === path ? 0 : stored === name ? 1 : 2;
   input.signal?.throwIfAborted();
   const candidates = rows
     .map((row) => ({
@@ -1779,9 +1789,14 @@ async function lookupScopedResourceForMcp(
     .filter(
       ({ resource }) =>
         owners.includes(resource.owner) &&
-        resource.path === path &&
+        (allowSkill
+          ? resource.path === path
+          : canonicalResourcePath(resource.path) === name) &&
         resource.visibility !== "agent_scratch" &&
         isLegacySharedResourceVisibleToOrganization(resource, orgId),
+    )
+    .sort(
+      (a, b) => spellingRank(a.resource.path) - spellingRank(b.resource.path),
     );
   const selected = candidates.find(({ resource }) => resource.owner === owner);
   const resource = selected?.resource ?? null;
@@ -2010,39 +2025,100 @@ export async function resourceGet(
   id: string,
   options?: ResourceResolutionOptions,
 ): Promise<Resource | null> {
-  await ensureTable();
-  if (isLocalWorkspaceResourceId(id)) {
-    return localWorkspaceResourceById(id);
-  }
-  const mirrored = parseSharedMemoryId(id);
-  if (mirrored) {
-    if (!isRequestingOwner(mirrored.owner, options)) return null;
-    return resourceGetByPath(mirrored.owner, mirrored.path, options);
-  }
-  const client = getDbExec();
-  scheduleExpiredAgentScratchCleanup(client);
-  const { rows } = await client.execute({
-    sql: `SELECT * FROM resources WHERE id = ?`,
-    args: [id],
+  const [resource] = await resourceGetMany([id], options);
+  return resource ?? null;
+}
+
+/**
+ * Reads several resources by id with one statement for the rows, applying
+ * the same access and visibility rules as `resourceGet`. Results follow `ids`,
+ * with `null` wherever `resourceGet` would return `null`; the first failed
+ * read rejects the call.
+ */
+export async function resourceGetMany(
+  ids: readonly string[],
+  options?: ResourceResolutionOptions,
+): Promise<Array<Resource | null>> {
+  const settled = await resourceGetManySettled(ids, options);
+  return settled.map((result) => {
+    if (result.status === "rejected") throw result.reason;
+    return result.value;
   });
-  if (rows.length === 0) return grantedWorkspaceResourceById(id, options);
-  const resource = rowToResource(rows[0]);
+}
+
+/**
+ * `resourceGetMany` with each id's outcome kept apart, so one unreadable
+ * resource does not hide the others. A failed row read still rejects the call.
+ */
+export async function resourceGetManySettled(
+  ids: readonly string[],
+  options?: ResourceResolutionOptions,
+): Promise<Array<PromiseSettledResult<Resource | null>>> {
+  await ensureTable();
+  const rowIds = [
+    ...new Set(
+      ids.filter(
+        (id) => !isLocalWorkspaceResourceId(id) && !parseSharedMemoryId(id),
+      ),
+    ),
+  ];
   const orgId = resourceOrganizationId(options?.orgId);
-  if (
-    !isOrganizationWorkspaceResourceVisibleToOrganization(resource.owner, orgId)
-  ) {
-    return null;
+  const found = new Map<string, Resource>();
+  if (rowIds.length > 0) {
+    const client = getDbExec();
+    scheduleExpiredAgentScratchCleanup(client);
+    for (
+      let start = 0;
+      start < rowIds.length;
+      start += RESOURCE_GET_MANY_BATCH
+    ) {
+      const batch = rowIds.slice(start, start + RESOURCE_GET_MANY_BATCH);
+      // raw-sql-ok: the interpolation is only ? placeholders; every id is a bound arg.
+      const { rows } = await client.execute({
+        sql: `SELECT * FROM resources WHERE id IN (${batch.map(() => "?").join(", ")})`,
+        args: batch,
+      });
+      for (const row of rows) {
+        const resource = rowToResource(row);
+        found.set(resource.id, resource);
+      }
+    }
   }
-  if (!isLegacySharedResourceVisibleToOrganization(resource, orgId)) {
-    return null;
-  }
-  const visible = (
-    await filterLegacyDispatchWorkspaceRows([resource], orgId)
-  ).at(0);
-  if (visible && isPersonalMemoryResourcePath(visible.owner, visible.path)) {
-    return resourceGetByPath(visible.owner, visible.path, options);
-  }
-  return visible ?? null;
+  const visible = new Map(
+    (
+      await filterLegacyDispatchWorkspaceRows(
+        [...found.values()].filter(
+          (resource) =>
+            isOrganizationWorkspaceResourceVisibleToOrganization(
+              resource.owner,
+              orgId,
+            ) && isLegacySharedResourceVisibleToOrganization(resource, orgId),
+        ),
+        orgId,
+      )
+    ).map((resource) => [resource.id, resource]),
+  );
+  return Promise.allSettled(
+    ids.map(async (id): Promise<Resource | null> => {
+      if (isLocalWorkspaceResourceId(id)) {
+        return localWorkspaceResourceById(id);
+      }
+      const mirrored = parseSharedMemoryId(id);
+      if (mirrored) {
+        if (!isRequestingOwner(mirrored.owner, options)) return null;
+        return resourceGetByPath(mirrored.owner, mirrored.path, options);
+      }
+      if (!found.has(id)) return grantedWorkspaceResourceById(id, options);
+      const resource = visible.get(id);
+      if (
+        resource &&
+        isPersonalMemoryResourcePath(resource.owner, resource.path)
+      ) {
+        return resourceGetByPath(resource.owner, resource.path, options);
+      }
+      return resource ?? null;
+    }),
+  );
 }
 
 async function selectResourceByPath(
@@ -2516,10 +2592,15 @@ export async function resourceGetByPath(
   }
   const client = getDbExec();
   scheduleExpiredAgentScratchCleanup(client);
-  const { rows } = await client.execute({
-    sql: `SELECT * FROM resources WHERE owner IN (${owners.map(() => "?").join(", ")}) AND path = ?`,
-    args: [...owners, path],
-  });
+  let rows = snapshotPathRows(owners, path);
+  if (!rows) {
+    // raw-sql-ok: the interpolation is only ? placeholders; every owner is a bound arg.
+    const result = await client.execute({
+      sql: `SELECT * FROM resources WHERE owner IN (${owners.map(() => "?").join(", ")}) AND path = ?`,
+      args: [...owners, path],
+    });
+    rows = result.rows;
+  }
   const ownerRank = new Map(
     owners.map((candidate, index) => [candidate, index]),
   );
@@ -3006,25 +3087,25 @@ async function resourcePutIfAbsentInternal(
     expiresAt = null;
   }
   const metadata = serializeMetadata(options?.metadata) ?? null;
-  const result = await client.execute({
-    sql: `INSERT INTO resources (id, path, owner, content, mime_type, size, created_at, updated_at, created_by, visibility, thread_id, run_id, expires_at, metadata) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (path, owner) DO NOTHING`,
-    args: [
-      id,
-      path,
-      owner,
-      content,
-      mime,
-      size,
-      now,
-      now,
-      createdBy,
-      visibility,
-      threadId,
-      runId,
-      expiresAt,
-      metadata,
-    ],
-  });
+  const values = [
+    id,
+    path,
+    owner,
+    content,
+    mime,
+    size,
+    now,
+    now,
+    createdBy,
+    visibility,
+    threadId,
+    runId,
+    expiresAt,
+    metadata,
+  ].map((value) => sql`${sql.value(value)}`);
+  const result = await client.execute(
+    sql`INSERT INTO resources (id, path, owner, content, mime_type, size, created_at, updated_at, created_by, visibility, thread_id, run_id, expires_at, metadata) SELECT ${sql.join(values, sql`, `)} WHERE NOT EXISTS (SELECT 1 FROM resources WHERE owner = ${sql.value(owner)} AND ${resourcePathNamedSql(sql`path`, [path])}) ON CONFLICT (path, owner) DO NOTHING`,
+  );
   if (result.rowsAffected !== 1) return null;
 
   const inserted: Resource = {
@@ -3683,25 +3764,25 @@ async function restoreSnapshotIfCurrent(
     await postTombstoneFloor(snapshot.owner, snapshot.path),
   );
   if (!current) {
-    const { rows } = await client.execute({
-      sql: `INSERT INTO resources (id, path, owner, content, mime_type, size, created_at, updated_at, created_by, visibility, thread_id, run_id, expires_at, metadata) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (path, owner) DO NOTHING RETURNING *`,
-      args: [
-        snapshot.id,
-        snapshot.path,
-        snapshot.owner,
-        snapshot.content,
-        snapshot.mimeType,
-        snapshot.size,
-        snapshot.createdAt,
-        restoredAt,
-        snapshot.createdBy,
-        snapshot.visibility,
-        snapshot.threadId,
-        snapshot.runId,
-        snapshot.expiresAt,
-        snapshot.metadata,
-      ],
-    });
+    const values = [
+      snapshot.id,
+      snapshot.path,
+      snapshot.owner,
+      snapshot.content,
+      snapshot.mimeType,
+      snapshot.size,
+      snapshot.createdAt,
+      restoredAt,
+      snapshot.createdBy,
+      snapshot.visibility,
+      snapshot.threadId,
+      snapshot.runId,
+      snapshot.expiresAt,
+      snapshot.metadata,
+    ].map((value) => sql`${sql.value(value)}`);
+    const { rows } = await client.execute(
+      sql`INSERT INTO resources (id, path, owner, content, mime_type, size, created_at, updated_at, created_by, visibility, thread_id, run_id, expires_at, metadata) SELECT ${sql.join(values, sql`, `)} WHERE NOT EXISTS (SELECT 1 FROM resources WHERE owner = ${sql.value(snapshot.owner)} AND ${resourcePathNamedSql(sql`path`, [snapshot.path])}) ON CONFLICT (path, owner) DO NOTHING RETURNING *`,
+    );
     if (rows.length !== 1) return false;
     if (isPersonalMemoryResourcePath(snapshot.owner, snapshot.path)) {
       await mirrorPutOrThrow(
@@ -3797,6 +3878,93 @@ export async function resourceDeleteIfCurrent(
   return true;
 }
 
+/** Rolls back a skill folder change when the skill or a new path moved on. */
+class SkillFolderConflictError extends Error {}
+
+/**
+ * The other files stored in the folder of the skill at `skill.path`, which may
+ * sit in Trash, locked until `tx` ends so none can be renamed or edited
+ * before it's removed. A skill nested in that folder keeps its own files.
+ * Shared rows from before organizations count only when they belong to the
+ * same organization as the skill's own row.
+ */
+async function lockSkillFolderFiles(
+  tx: DbExec,
+  skill: Resource,
+  orgId?: string | null,
+): Promise<Array<{ id: string; path: string }>> {
+  const folder = skill.path.slice(0, -"SKILL.md".length);
+  const { rows } = await tx.execute(
+    sql`SELECT id, path, owner, metadata FROM resources WHERE owner = ${sql.value(skill.owner)} AND id <> ${sql.value(skill.id)} AND path LIKE ${sql.value(prefixLike(folder))} ESCAPE '!' ORDER BY path FOR UPDATE`,
+  );
+  const skillIsLegacy = isLegacyOrganizationWorkspaceFile(skill, orgId);
+  const files = rows
+    .map((row) => ({
+      id: String(row.id),
+      path: String(row.path),
+      owner: String(row.owner),
+      metadata: nullableString(row.metadata),
+    }))
+    .filter(
+      (file) =>
+        isLegacySharedResourceVisibleToOrganization(file, orgId) &&
+        isLegacyOrganizationWorkspaceFile(file, orgId) === skillIsLegacy,
+    );
+  const nested = files
+    .filter((file) => file.path.endsWith("/SKILL.md"))
+    .map((file) => file.path.slice(0, -"SKILL.md".length));
+  return files
+    .filter((file) => !nested.some((prefix) => file.path.startsWith(prefix)))
+    .map(({ id, path }) => ({ id, path }));
+}
+
+/**
+ * Delete a skill with every file in its folder, while its `SKILL.md` still
+ * matches `skill`. Either all of it goes or none of it does.
+ */
+export async function resourceDeleteSkillIfCurrent(
+  skill: Resource,
+  options: { orgId?: string | null } = {},
+): Promise<boolean> {
+  if (
+    !skillFolderFromPath(skill.path) ||
+    isWorkspaceResourceOwner(skill.owner)
+  ) {
+    return resourceDeleteIfCurrent(skill);
+  }
+  await ensureTable();
+  const client = getDbExec();
+  if (!client.transaction) {
+    throw new Error("Deleting a skill folder requires database transactions.");
+  }
+  const match = resourceSnapshotMatch(skill);
+  let files: Array<{ id: string; path: string }>;
+  try {
+    files = await client.transaction(async (tx) => {
+      // raw-sql-ok: resourceSnapshotMatch is fixed clause text; every value is a bound ? arg.
+      const deleted = await tx.execute({
+        sql: `DELETE FROM resources WHERE ${match.sql} RETURNING id`,
+        args: match.args,
+      });
+      if (deleted.rows.length !== 1) throw new SkillFolderConflictError();
+      const others = await lockSkillFolderFiles(tx, skill, options.orgId);
+      if (others.length > 0) {
+        await tx.execute(
+          sql`DELETE FROM resources WHERE owner = ${sql.value(skill.owner)} AND id IN ${sql.in(others.map((file) => file.id))}`,
+        );
+      }
+      return others;
+    });
+  } catch (error) {
+    if (error instanceof SkillFolderConflictError) return false;
+    throw error;
+  }
+  for (const file of [skill, ...files]) {
+    emitResourceDelete(file.id, file.path, skill.owner);
+  }
+  return true;
+}
+
 export async function resourceDelete(id: string): Promise<boolean> {
   await ensureTable();
   if (isLocalWorkspaceResourceId(id)) {
@@ -3881,6 +4049,96 @@ export async function resourceDeleteByPath(
   return true;
 }
 
+interface ResourceReadSnapshot {
+  rowsByOwner: ReadonlyMap<string, ReadonlyArray<Record<string, unknown>>>;
+  contentPaths: ReadonlySet<string>;
+}
+
+const resourceReadSnapshot = new AsyncLocalStorage<ResourceReadSnapshot>();
+
+/**
+ * Runs `read` with every resource row of `owners` loaded in one statement:
+ * metadata for all rows, and content for rows at `contentPaths`. Inside
+ * `read`, unlimited lists and by-path reads (at `contentPaths`) of those
+ * owners use the loaded rows instead of querying; every other read and every
+ * write still goes to the database. Use it only around a read-only phase,
+ * such as building a prompt, because rows written inside `read` are not seen.
+ */
+export async function withResourceReadSnapshot<T>(
+  owners: readonly string[],
+  contentPaths: readonly string[],
+  read: () => Promise<T>,
+  options?: { orgId?: string | null },
+): Promise<T> {
+  await ensureTable();
+  const candidates = [
+    ...new Set(
+      owners.flatMap((owner) =>
+        isWorkspaceResourceOwner(owner)
+          ? workspaceReadOwners(owner, options?.orgId)
+          : [owner],
+      ),
+    ),
+  ];
+  if (candidates.length === 0 || resourceReadSnapshot.getStore()) {
+    return read();
+  }
+  const paths = [...new Set(contentPaths)];
+  const client = getDbExec();
+  scheduleExpiredAgentScratchCleanup(client);
+  const contentSql =
+    paths.length > 0
+      ? sql`CASE WHEN path IN ${sql.in(paths)} THEN content END`
+      : sql`NULL`;
+  const { rows } = await client.execute(sql`
+    SELECT ${RESOURCE_META_SELECT}, ${contentSql} AS content
+      FROM resources
+     WHERE owner IN ${sql.in(candidates)}
+  `);
+  const rowsByOwner = new Map<string, Array<Record<string, unknown>>>(
+    candidates.map((owner) => [owner, []]),
+  );
+  for (const row of rows) rowsByOwner.get(String(row.owner))?.push(row);
+  return resourceReadSnapshot.run(
+    { rowsByOwner, contentPaths: new Set(paths) },
+    read,
+  );
+}
+
+function snapshotListRows(
+  owner: string,
+  pathPrefix: string | undefined,
+  includeAgentScratch: boolean,
+): Array<Record<string, unknown>> | undefined {
+  const rows = resourceReadSnapshot.getStore()?.rowsByOwner.get(owner);
+  if (!rows) return undefined;
+  return rows.filter((row) => {
+    const path = String(row.path);
+    if (pathPrefix && !path.startsWith(pathPrefix)) return false;
+    if (!includeAgentScratch && row.visibility === "agent_scratch") {
+      return false;
+    }
+    return (
+      pathPrefix === SKILL_TRASH_PREFIX || !path.startsWith(SKILL_TRASH_PREFIX)
+    );
+  });
+}
+
+function snapshotPathRows(
+  owners: readonly string[],
+  path: string,
+): Array<Record<string, unknown>> | undefined {
+  const snapshot = resourceReadSnapshot.getStore();
+  if (!snapshot?.contentPaths.has(path)) return undefined;
+  const rows: Array<Record<string, unknown>> = [];
+  for (const owner of owners) {
+    const ownerRows = snapshot.rowsByOwner.get(owner);
+    if (!ownerRows) return undefined;
+    rows.push(...ownerRows.filter((row) => row.path === path));
+  }
+  return rows;
+}
+
 export async function resourceList(
   owner: string,
   pathPrefix?: string,
@@ -3931,7 +4189,12 @@ export async function resourceList(
         ),
       );
     if (options?.limit === undefined) {
-      const { rows } = await listRows();
+      const rows =
+        snapshotListRows(
+          candidate,
+          pathPrefix,
+          options?.includeAgentScratch === true,
+        ) ?? (await listRows()).rows;
       return visibleMetas(rows);
     }
 
@@ -4384,6 +4647,14 @@ export async function resourceListAllOwnersWithFingerprint(
   };
 }
 
+/** Thrown by `resourceMove` when another resource of that owner has the new path's name in any spelling. */
+export class ResourcePathTakenError extends Error {
+  constructor(readonly path: string) {
+    super(`A resource named "${path}" already exists`);
+    this.name = "ResourcePathTakenError";
+  }
+}
+
 export async function resourceMove(
   id: string,
   newPath: string,
@@ -4398,15 +4669,31 @@ export async function resourceMove(
   });
   if (rows.length === 0) return false;
 
-  const result = await client.execute({
-    sql: `UPDATE resources SET path = ?, updated_at = ? WHERE id = ?`,
-    args: [newPath, now, id],
-  });
-  const moved = result.rowsAffected > 0;
-  if (moved) {
-    emitResourceChange(id, newPath, rows[0].owner as string);
+  const result = await client.execute(
+    sql`UPDATE resources SET path = ${sql.value(newPath)}, updated_at = ${sql.value(now)} WHERE id = ${sql.value(id)} AND NOT EXISTS (SELECT 1 FROM resources AS other WHERE other.owner = resources.owner AND other.id <> resources.id AND ${resourcePathNamedSql(sql`other.path`, [newPath])})`,
+  );
+  if (result.rowsAffected === 0) {
+    const { rows: remaining } = await client.execute({
+      sql: `SELECT 1 FROM resources WHERE id = ?`,
+      args: [id],
+    });
+    if (remaining.length > 0) throw new ResourcePathTakenError(newPath);
+    return false;
   }
-  return moved;
+  emitResourceChange(id, newPath, rows[0].owner as string);
+  return true;
+}
+
+function assertResourceMovePath(newPath: string): void {
+  if (
+    !newPath ||
+    newPath.startsWith("/") ||
+    newPath.includes("\\") ||
+    newPath.split("/").some((part) => !part || part === "." || part === "..") ||
+    /[\x00-\x1f\x7f]/.test(newPath)
+  ) {
+    throw new Error("Invalid resource path");
+  }
 }
 
 /**
@@ -4422,55 +4709,129 @@ export async function resourceMoveIfCurrent(
       "Workspace resources cannot be moved with resourceMoveIfCurrent",
     );
   }
-  if (
-    !newPath ||
-    newPath.startsWith("/") ||
-    newPath.includes("\\") ||
-    newPath.split("/").some((part) => !part || part === "." || part === "..") ||
-    /[\x00-\x1f\x7f]/.test(newPath)
-  ) {
-    throw new Error("Invalid resource path");
-  }
+  assertResourceMovePath(newPath);
   if (newPath === current.path) return null;
 
   await ensureTable();
 
-  const updatedAt = Math.max(Date.now(), current.updatedAt + 1);
-  let result: Awaited<ReturnType<DbExec["execute"]>>;
+  let moved: Resource | null;
   try {
-    result = await getDbExec().execute({
-      sql: `UPDATE resources SET path = ?, updated_at = ? WHERE id = ? AND owner = ? AND path = ? AND updated_at = ? AND content = ? AND metadata IS NOT DISTINCT FROM ? AND NOT EXISTS (SELECT 1 FROM resources AS destination WHERE destination.owner = resources.owner AND destination.path = ?) RETURNING *`,
-      args: [
-        newPath,
-        updatedAt,
-        current.id,
-        current.owner,
-        current.path,
-        current.updatedAt,
-        current.content,
-        current.metadata,
-        newPath,
-      ],
-    });
+    moved = await moveRowIfCurrent(getDbExec(), current, newPath);
   } catch (error) {
     // A concurrent insert can win the destination's unique (owner, path) key
     // after the statement snapshot; PostgreSQL then rejects this whole update.
-    if (
-      typeof error === "object" &&
-      error !== null &&
-      "code" in error &&
-      error.code === "23505"
-    ) {
+    if (isUniqueViolation(error)) return null;
+    throw error;
+  }
+  if (!moved) return null;
+  emitResourceChange(moved.id, moved.path, moved.owner);
+  return moved;
+}
+
+async function moveRowIfCurrent(
+  client: DbExec,
+  current: Resource,
+  newPath: string,
+): Promise<Resource | null> {
+  const updatedAt = Math.max(Date.now(), current.updatedAt + 1);
+  const { rows } = await client.execute(
+    sql`UPDATE resources SET path = ${sql.value(newPath)}, updated_at = ${sql.value(updatedAt)} WHERE id = ${sql.value(current.id)} AND owner = ${sql.value(current.owner)} AND path = ${sql.value(current.path)} AND updated_at = ${sql.value(current.updatedAt)} AND content = ${sql.value(current.content)} AND metadata IS NOT DISTINCT FROM ${sql.value(current.metadata)} AND NOT EXISTS (SELECT 1 FROM resources AS destination WHERE destination.owner = resources.owner AND destination.id <> resources.id AND ${resourcePathNamedSql(sql`destination.path`, [newPath])}) RETURNING *`,
+  );
+  const row = rows[0];
+  return row ? rowToResource(row) : null;
+}
+
+/**
+ * Move a skill with every file in its folder, into Trash or back, while its
+ * `SKILL.md` still matches `skill`. `newPath` is where the `SKILL.md` goes.
+ * Either all of it moves or none of it does: a file already at any of the new
+ * paths stops the move.
+ */
+export async function resourceMoveSkillIfCurrent(
+  skill: Resource,
+  newPath: string,
+  options: { orgId?: string | null } = {},
+): Promise<Resource | null> {
+  if (
+    !(skillFolderFromPath(skill.path) ?? skillFolderFromPath(newPath)) ||
+    !skill.path.endsWith("/SKILL.md") ||
+    !newPath.endsWith("/SKILL.md") ||
+    isWorkspaceResourceOwner(skill.owner)
+  ) {
+    return resourceMoveIfCurrent(skill, newPath);
+  }
+  assertResourceMovePath(newPath);
+  await ensureTable();
+  const client = getDbExec();
+  if (!client.transaction) {
+    throw new Error("Moving a skill folder requires database transactions.");
+  }
+  const from = skill.path.slice(0, -"SKILL.md".length);
+  const to = newPath.slice(0, -"SKILL.md".length);
+  let moved: { skill: Resource; files: Array<{ id: string; path: string }> };
+  try {
+    moved = await client.transaction(async (tx) => {
+      const movedSkill = await moveRowIfCurrent(tx, skill, newPath);
+      if (!movedSkill) throw new SkillFolderConflictError();
+      const files = await lockSkillFolderFiles(tx, skill, options.orgId);
+      if (files.length === 0) return { skill: movedSkill, files };
+      const targets = files.map((file) => to + file.path.slice(from.length));
+      const { rows: taken } = await tx.execute(
+        sql`SELECT 1 FROM resources WHERE owner = ${sql.value(skill.owner)} AND ${resourcePathNamedSql(sql`path`, targets)} LIMIT 1`,
+      );
+      if (taken.length > 0) throw new SkillFolderConflictError();
+      const { rows } = await tx.execute(
+        sql`UPDATE resources SET path = CAST(${sql.value(to)} AS text) || substr(path, char_length(CAST(${sql.value(from)} AS text)) + 1), updated_at = GREATEST(updated_at + 1, ${sql.value(movedSkill.updatedAt)}) WHERE owner = ${sql.value(skill.owner)} AND id IN ${sql.in(files.map((file) => file.id))} RETURNING id, path`,
+      );
+      return {
+        skill: movedSkill,
+        files: rows.map((row) => ({
+          id: String(row.id),
+          path: String(row.path),
+        })),
+      };
+    });
+  } catch (error) {
+    if (error instanceof SkillFolderConflictError || isUniqueViolation(error)) {
       return null;
     }
     throw error;
   }
+  for (const file of [moved.skill, ...moved.files]) {
+    emitResourceChange(file.id, file.path, skill.owner);
+  }
+  return moved.skill;
+}
 
-  const row = result.rows[0];
-  if (!row) return null;
-  const moved = rowToResource(row);
-  emitResourceChange(moved.id, moved.path, moved.owner);
-  return moved;
+/**
+ * The paths stored for `owner` under any spelling of `path`'s name
+ * ("notes.md", "/notes.md", "//notes.md"): the exact spelling first, then the
+ * one without leading "/". With `orgId`, a shared row from before
+ * organizations counts only when that organization can see it.
+ */
+export async function resourceStoredSpellings(
+  owner: string,
+  path: string,
+  options?: { orgId?: string | null },
+): Promise<string[]> {
+  await ensureTable();
+  const { rows } = await getDbExec().execute(
+    sql`SELECT path, owner, metadata FROM resources WHERE owner = ${sql.value(owner)} AND ${resourcePathNamedSql(sql`path`, [path])}`,
+  );
+  const name = canonicalResourcePath(path);
+  const rank = (stored: string) =>
+    stored === path ? 0 : stored === name ? 1 : 2;
+  return rows
+    .filter(
+      (row) =>
+        options?.orgId === undefined ||
+        isLegacySharedResourceVisibleToOrganization(
+          { owner: String(row.owner), metadata: nullableString(row.metadata) },
+          options.orgId,
+        ),
+    )
+    .map((row) => String(row.path))
+    .sort((a, b) => rank(a) - rank(b) || a.length - b.length);
 }
 
 /**
@@ -4479,8 +4840,8 @@ export async function resourceMoveIfCurrent(
  * (`localFiles`), that's a file on disk, found the way a write finds it, so
  * a case-insensitive disk counts "Notes.md" as "notes.md", and a skill counts
  * in either skill root, whichever one the path spells. Otherwise it's a
- * row stored for exactly that owner and path, whatever its visibility, since
- * the (path, owner) index covers every row. Unlike `resourceGetByPath`, it
+ * row stored for that owner under any spelling of the path's name ("notes.md",
+ * "/notes.md"), whatever its visibility. Unlike `resourceGetByPath`, it
  * leaves out organization rows and grants, which a move never lands on.
  * With `orgId`, a shared row from before organizations counts only when that
  * organization can see it, as `resourceGetByPath` reads it. With `holding`,
@@ -4508,10 +4869,11 @@ export async function resourceStoredPathsTaken(
   }
   await ensureTable();
   const { holding } = options;
+  const named = resourcePathNamedSql(sql`path`, candidates);
   const { rows } = await getDbExec().execute(
     holding
-      ? sql`SELECT path, owner, metadata FROM resources WHERE owner = ${sql.value(owner)} AND path IN ${sql.in(candidates)} AND mime_type = ${sql.value(holding.mimeType)} AND content = ${sql.value(holding.content)}`
-      : sql`SELECT path, owner, metadata FROM resources WHERE owner = ${sql.value(owner)} AND path IN ${sql.in(candidates)}`,
+      ? sql`SELECT path, owner, metadata FROM resources WHERE owner = ${sql.value(owner)} AND ${named} AND mime_type = ${sql.value(holding.mimeType)} AND content = ${sql.value(holding.content)}`
+      : sql`SELECT path, owner, metadata FROM resources WHERE owner = ${sql.value(owner)} AND ${named}`,
   );
   for (const row of rows) {
     if (
@@ -4523,7 +4885,10 @@ export async function resourceStoredPathsTaken(
     ) {
       continue;
     }
-    taken.add(String(row.path));
+    const name = canonicalResourcePath(String(row.path));
+    for (const candidate of candidates) {
+      if (canonicalResourcePath(candidate) === name) taken.add(candidate);
+    }
   }
   return taken;
 }

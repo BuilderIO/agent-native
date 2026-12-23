@@ -35,6 +35,7 @@ export default defineAction({
     description:
       "Export Content documents as a local-file source bundle for MDX workflows.",
   },
+  mcpTool: "search",
   run: async ({ sourceId }) => {
     const db = getDb();
     const sourceRows = sourceId

@@ -115,6 +115,7 @@ export function agentKitQuestionLabels(
     questionOwnResponse: t("agentChat.guided.ownResponse"),
     questionAnswer: t("agentChat.guided.typeAnswer"),
     questionSkip: t("agentChat.guided.skip"),
+    questionBack: t("agentChat.onboarding.back"),
     questionNext: t("agentChat.guided.next"),
     questionSend: t("agentChat.guided.send"),
     questionRecommended: t("agentChat.guided.recommended"),

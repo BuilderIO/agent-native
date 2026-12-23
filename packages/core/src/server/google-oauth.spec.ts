@@ -1,10 +1,14 @@
 import crypto from "node:crypto";
 
+import { mockEvent } from "h3";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   decodeOAuthState,
   decodeNetlifyPreviewGoogleOAuthRelayState,
+  DESKTOP_OAUTH_HANDOFF_SCHEMES,
+  desktopOAuthHandoffPage,
+  desktopOAuthHandoffScheme,
   encodeOAuthState,
   encodeNetlifyPreviewGoogleOAuthRelayState,
   AGENT_NATIVE_GOOGLE_OAUTH_RELAY_SECRET_ENV,
@@ -14,7 +18,11 @@ import {
   logOAuthStateDecodeFailure,
   OAUTH_STATE_MAX_AGE_SECONDS,
   oauthCallbackOwner,
+  oauthCallbackResponse,
+  oauthErrorPage,
+  googleCallbackErrorPage,
   resolveOAuthOwner,
+  workspaceOAuthFlowCookieName,
 } from "./google-oauth.js";
 
 const sessionMock = vi.hoisted(() => ({
@@ -24,6 +32,79 @@ const sessionMock = vi.hoisted(() => ({
 vi.mock("./auth.js", () => sessionMock);
 
 const FALLBACK_URI = "https://app.example.com/_agent-native/google/callback";
+
+describe("oauthErrorPage", () => {
+  it("keeps the plain small back link by default", async () => {
+    const html = await oauthErrorPage("Nope.").text();
+    expect(html).toContain("Nope.");
+    expect(html).toContain("Back to login");
+    expect(html).not.toContain("history.replaceState");
+    expect(html).not.toContain("display:inline-block");
+  });
+
+  it.each([
+    { flowId: "desktop-flow", desktop: false, mobile: false },
+    { flowId: undefined, desktop: true, mobile: false },
+    { flowId: undefined, desktop: false, mobile: true },
+  ])(
+    "keeps native callbacks on the plain status page for %o",
+    async (flags) => {
+      const signInHref = vi.fn(() => "/slides/sign-in");
+      const response = googleCallbackErrorPage("Connection failed", 403, {
+        ...flags,
+        signInHref,
+      });
+      expect(response.status).toBe(403);
+      expect(signInHref).not.toHaveBeenCalled();
+      expect(await response.text()).toBe(
+        await oauthErrorPage("Connection failed", 403).text(),
+      );
+    },
+  );
+
+  it("lets a browser restart from the app and clears callback parameters", async () => {
+    const response = googleCallbackErrorPage(
+      "We couldn't start Google sign-in.",
+      403,
+      {
+        desktop: false,
+        mobile: false,
+        signInHref: () => "/slides/sign-in",
+      },
+    );
+    expect(response.status).toBe(403);
+    const html = await response.text();
+    expect(html).toContain("Sign-in needs to restart from this app.");
+    expect(html).toContain('href="/slides/sign-in"');
+    expect(html).toContain("Back to sign in");
+    expect(html).toContain("display:inline-block;padding:10px 22px");
+    expect(html).toContain(
+      'history.replaceState(null,"",window.location.pathname)',
+    );
+    expect(html).not.toContain("Back to login");
+  });
+
+  it("escapes the error and label", async () => {
+    const html = await oauthErrorPage("<script>alert(1)</script>", 400, {
+      backLabel: "<b>Back</b>",
+    }).text();
+    expect(html).not.toContain("<script>alert(1)</script>");
+    expect(html).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
+    expect(html).not.toContain("<b>Back</b>");
+  });
+});
+
+it("allows zoom on the mobile OAuth completion page", async () => {
+  const response = oauthCallbackResponse(
+    mockEvent(new Request(FALLBACK_URI)),
+    "owner@example.com",
+    { mobile: true },
+  );
+  expect(response).toBeInstanceOf(Response);
+  const html = await (response as Response).text();
+  const viewport = html.match(/<meta name="viewport" content="([^"]+)"/)?.[1];
+  expect(viewport).toBe("width=device-width, initial-scale=1");
+});
 
 function signRawState(data: string): string {
   const sig = crypto
@@ -490,5 +571,75 @@ describe("resolveOAuthOwner", () => {
       owner: "signed-in@example.com",
       hasProductionSession: true,
     });
+  });
+});
+
+describe("desktop OAuth handoff state", () => {
+  it("accepts only the desktop app's own link schemes", () => {
+    for (const scheme of DESKTOP_OAUTH_HANDOFF_SCHEMES) {
+      expect(desktopOAuthHandoffScheme(scheme)).toBe(scheme);
+    }
+    for (const value of ["javascript", "https", "", undefined, 1, ["t3code"]]) {
+      expect(desktopOAuthHandoffScheme(value)).toBeUndefined();
+    }
+  });
+
+  it("signs an allowed scheme into the state and drops any other", () => {
+    const marked = encodeOAuthState({
+      redirectUri: FALLBACK_URI,
+      handoffScheme: "t3code-dev",
+    });
+    const unknown = encodeOAuthState({
+      redirectUri: FALLBACK_URI,
+      handoffScheme: "javascript",
+    });
+    const forged = signRawState(
+      Buffer.from(
+        JSON.stringify({
+          n: "n",
+          r: FALLBACK_URI,
+          t: Math.floor(Date.now() / 1000),
+          hs: "javascript",
+        }),
+      ).toString("base64url"),
+    );
+
+    expect(decodeOAuthState(marked, FALLBACK_URI)).toMatchObject({
+      ok: true,
+      handoffScheme: "t3code-dev",
+    });
+    expect(decodeOAuthState(unknown, FALLBACK_URI)).toMatchObject({
+      ok: true,
+      handoffScheme: undefined,
+    });
+    expect(decodeOAuthState(forged, FALLBACK_URI)).toMatchObject({
+      ok: true,
+      handoffScheme: undefined,
+    });
+  });
+
+  it("names the flow cookie the callback checks", () => {
+    expect(workspaceOAuthFlowCookieName("gmail", "flow-1")).toBe(
+      "an_workspace_oauth_gmail_flow-1",
+    );
+  });
+
+  it("renders an uncached, escaped link back to the app", async () => {
+    const response = desktopOAuthHandoffPage("t3code", 'code=a&state=b"<x');
+    const html = await response.text();
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Content-Type")).toBe(
+      "text/html; charset=utf-8",
+    );
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
+    expect(response.headers.get("Referrer-Policy")).toBe("no-referrer");
+    const href = "t3code://app/oauth-callback?code=a&amp;state=b&quot;&lt;x";
+    expect(html).toContain(
+      `<meta http-equiv="refresh" content="0;url=${href}">`,
+    );
+    expect(html).toContain(`<a href="${href}"`);
+    expect(html).toContain("Return to Agent-Native");
+    expect(html).not.toContain('b"<x');
   });
 });

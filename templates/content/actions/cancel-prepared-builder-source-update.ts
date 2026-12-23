@@ -167,6 +167,7 @@ export default defineAction({
     .refine((value) => value.databaseId || value.documentId, {
       message: "Provide databaseId or documentId.",
     }),
+  mcpTool: "search",
   run: async (
     args: CancelPreparedBuilderSourceUpdateRequest,
     context,

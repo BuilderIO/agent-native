@@ -32,3 +32,17 @@ it("derives provenance and runtime spans from one location-aware parse exactly a
     expect(runtimeSrcSpansFromTree(root)).toEqual(runtimeSrcSpans(content));
   }
 });
+
+it("finds runtime source spans inside deeply nested markup", () => {
+  let root: unknown = {
+    tagName: "script",
+    attrs: [{ name: "src", value: "https://example.test/alpinejs@3" }],
+    sourceCodeLocation: { attrs: { src: { startOffset: 8, endOffset: 46 } } },
+  };
+  for (let depth = 0; depth < 20_000; depth += 1) {
+    root = { tagName: "div", childNodes: [root] };
+  }
+  expect(runtimeSrcSpansFromTree(root)).toEqual([
+    { start: 8, end: 46, runtime: "alpine" },
+  ]);
+});

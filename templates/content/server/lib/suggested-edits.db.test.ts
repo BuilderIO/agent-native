@@ -3,18 +3,26 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import {
+  loadAwarenessRowsStrict,
+  loadYDocState,
+} from "@agent-native/core/collab";
+import {
   privateMedia,
   privateMediaStore,
 } from "@agent-native/core/private-media";
 import type { SuggestionOperation } from "@agent-native/core/review";
 import { runWithRequestContext } from "@agent-native/core/server";
-import { yDocToProsemirrorJSON } from "@tiptap/y-tiptap";
+import {
+  prosemirrorJSONToYXmlFragment,
+  yDocToProsemirrorJSON,
+} from "@tiptap/y-tiptap";
 import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import * as Y from "yjs";
 
+import { createContentEditorStructuralSchema } from "../../shared/content-editor-structural-schema.js";
 import { mergeDocumentBodyIntents } from "../../shared/document-intent-merge.js";
-import { canonicalizeNfm } from "../../shared/nfm.js";
+import { canonicalizeNfm, docToNfm, nfmToDoc } from "../../shared/nfm.js";
 import {
   markdownSuggestionOperations,
   markdownSuggestionOperationsForEditorRevision,
@@ -259,6 +267,77 @@ function coordination() {
     },
     heldMembershipIds: undefined as ReadonlySet<string> | undefined,
   };
+}
+
+function coordinationReading(markdown: string) {
+  const prepared = coordination();
+  prosemirrorJSONToYXmlFragment(
+    createContentEditorStructuralSchema(),
+    nfmToDoc(markdown),
+    prepared.ydoc.doc.getXmlFragment("default"),
+  );
+  return prepared;
+}
+
+function liveCopyText(doc: Y.Doc) {
+  return docToNfm(
+    yDocToProsemirrorJSON(doc, "default") as Parameters<typeof docToNfm>[0],
+  );
+}
+
+async function seedStandalonePage(documentId: string, updatedAt = "rev-1") {
+  await getDb().insert(schema.documents).values({
+    id: documentId,
+    title: "Standalone Page",
+    content: "Before",
+    ownerEmail,
+    createdAt: new Date().toISOString(),
+    updatedAt,
+  });
+}
+
+function minutesAgo(minutes: number) {
+  return new Date(Date.now() - minutes * 60_000).toISOString();
+}
+
+async function recordSavedVersion(
+  documentId: string,
+  content: string,
+  createdAt: string,
+) {
+  await getDb()
+    .insert(schema.documentVersions)
+    .values({
+      id: `version-${documentId}-${createdAt}`,
+      ownerEmail,
+      documentId,
+      title: "Standalone Page",
+      content,
+      checkpointKind: "after",
+      createdAt,
+    });
+}
+
+async function recordLiveCopyChange(documentId: string, at: string) {
+  await loadYDocState(documentId);
+  await getDbExec().execute({
+    sql: "INSERT INTO _collab_docs (doc_id, yjs_state, text_snapshot, version, updated_at) VALUES (?, '', '', 0, ?)",
+    args: [documentId, at],
+  });
+}
+
+async function storedContents(documentId: string) {
+  const rows = await getDb()
+    .select({ content: schema.documents.content })
+    .from(schema.documents)
+    .where(eq(schema.documents.id, documentId));
+  return rows.map((row) => row.content);
+}
+
+function inTransaction(run: (tx: DbExec) => Promise<void>) {
+  const exec = getDbExec();
+  if (!exec.transaction) throw new Error("This database has no transactions");
+  return exec.transaction(run);
 }
 
 async function accept(
@@ -559,6 +638,127 @@ describe("Content suggested edits Blocks transaction", () => {
       expect(await onThePage()).toBe(
         canonicalizeNfm(
           "Teh team will recieve the files.\n\nBring the draft on Friday.",
+        ),
+      );
+    });
+  });
+
+  it("accepts a unit's pieces only together, and none beside a rejected piece", async () => {
+    sequence += 1;
+    const documentId = `suggestion-partial-unit-page-${sequence}`;
+    const before = canonicalizeNfm(
+      "Teh team will recieve the files.\n\nBrign the draft on Thursday.",
+    );
+    const after = canonicalizeNfm(
+      "The team will receive the files.\n\nBring the draft on Friday.",
+    );
+    const now = new Date().toISOString();
+    await getDb().insert(schema.documents).values({
+      id: documentId,
+      title: "Partial unit page",
+      content: before,
+      ownerEmail,
+      createdAt: now,
+      updatedAt: now,
+    });
+    const ctx = { caller: "cli" as const, userEmail: ownerEmail };
+    const create =
+      await import("@agent-native/core/review/suggestions/actions/create-resource-suggestion-proposal");
+    const decideGroup =
+      await import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion-proposal");
+    const decideOne =
+      await import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion");
+    await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+      const document = await getDocumentAction.run({ id: documentId }, ctx);
+      const operations = markdownSuggestionOperations(before, after);
+      expect(operations).toHaveLength(4);
+      const created = await create.default.run(
+        {
+          resourceType: "document",
+          resourceId: documentId,
+          adapterKind: adapter.kind,
+          baseRevision: document.revision,
+          summary: "Four pieces, two units",
+          idempotencyKey: `content-partial-unit-${documentId}`,
+          suggestions: operations.map((part, index) => ({
+            summary: `Piece ${index + 1}`,
+            operations: [part],
+            metadata: { reviewUnit: index < 2 ? "key:0" : "key:1" },
+          })),
+        },
+        ctx,
+      );
+      const [teh = null, recieve = null, brign = null, thursday = null] =
+        created.suggestions;
+      if (!teh || !recieve || !brign || !thursday)
+        throw new Error("Four pieces");
+      const onThePage = async () =>
+        (await getDocumentAction.run({ id: documentId }, ctx)).content;
+      const decidePiece = (
+        suggestion: (typeof created.suggestions)[number],
+        decision: "accepted" | "rejected",
+        key: string,
+      ) =>
+        decideOne.default.run(
+          {
+            id: suggestion.id,
+            decision,
+            idempotencyKey: `${key}-${documentId}`,
+            observedBase: suggestion.baseRevision,
+            observedRevision: suggestion.revision,
+          },
+          ctx,
+        );
+      const decideMembers = (
+        members: (typeof created.suggestions)[number][],
+        key: string,
+      ) =>
+        decideGroup.default.run(
+          {
+            proposalId: created.proposal.id,
+            decision: "accepted",
+            idempotencyKey: `${key}-${documentId}`,
+            members: members.map((suggestion) => ({
+              id: suggestion.id,
+              observedRevision: suggestion.revision,
+              observedBase: suggestion.baseRevision,
+            })),
+          },
+          ctx,
+        );
+
+      await expect(
+        decidePiece(teh, "accepted", "accept-piece"),
+      ).rejects.toMatchObject({
+        statusCode: 409,
+        errorCode: "suggestion_partial_unit",
+        message: expect.stringContaining(`${teh.id}, ${recieve.id}.`),
+      });
+      await expect(
+        decideMembers([teh, brign], "accept-across-units"),
+      ).rejects.toMatchObject({
+        statusCode: 409,
+        errorCode: "suggestion_partial_unit",
+      });
+      expect(await onThePage()).toBe(before);
+
+      const whole = await decideMembers([teh, recieve], "accept-unit");
+      expect(whole.suggestions.map(({ status }) => status)).toEqual([
+        "accepted",
+        "accepted",
+      ]);
+      const rejected = await decidePiece(brign, "rejected", "reject-piece");
+      expect(rejected.suggestion.status).toBe("rejected");
+      await expect(
+        decidePiece(thursday, "accepted", "accept-rest"),
+      ).rejects.toMatchObject({
+        statusCode: 409,
+        errorCode: "suggestion_partial_unit",
+        message: expect.stringContaining("rejected or withdrawn"),
+      });
+      expect(await onThePage()).toBe(
+        canonicalizeNfm(
+          "The team will receive the files.\n\nBrign the draft on Thursday.",
         ),
       );
     });
@@ -1033,6 +1233,123 @@ describe("Content suggested edits Blocks transaction", () => {
     expect(document?.content).toBe("After");
   });
 
+  it("keeps typing that never saved when an accept comes after the typist's presence lapsed", async () => {
+    const documentId = "suggestion-lapsed-typist-page";
+    await seedStandalonePage(documentId);
+    await recordSavedVersion(documentId, "Before", minutesAgo(5));
+    await recordLiveCopyChange(documentId, minutesAgo(2));
+    await loadAwarenessRowsStrict(documentId);
+    await getDbExec().execute({
+      sql: "INSERT INTO _collab_awareness (doc_id, client_id, state, last_seen) VALUES (?, ?, ?, ?)",
+      args: [documentId, 7, "{}", Date.now() - 120_000],
+    });
+    const typed = "Before, then words typed that never saved";
+    const prepared = coordinationReading(typed);
+
+    await expect(
+      inTransaction(async (tx) => {
+        await accept(documentId, tx, "rev-1", operation, prepared);
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 409,
+      errorCode: "suggestion_conflict",
+    });
+
+    expect(liveCopyText(prepared.ydoc.doc)).toBe(typed);
+    expect(prepared.ydoc.persist).not.toHaveBeenCalled();
+    expect(await storedContents(documentId)).toEqual(["Before"]);
+  });
+
+  it("brings a live copy that is behind a save up to the accepted Page", async () => {
+    const documentId = "suggestion-saved-live-copy-page";
+    const savedAt = minutesAgo(2);
+    await seedStandalonePage(documentId, savedAt);
+    await recordLiveCopyChange(documentId, minutesAgo(4));
+    await recordSavedVersion(documentId, "Earlier", minutesAgo(3));
+    await recordSavedVersion(documentId, "Before", savedAt);
+    const prepared = coordinationReading("Earlier");
+
+    await inTransaction(async (tx) => {
+      await accept(documentId, tx, savedAt, operation, prepared);
+    });
+
+    expect(liveCopyText(prepared.ydoc.doc)).toBe("After");
+    expect(await storedContents(documentId)).toEqual(["After"]);
+  });
+
+  it("keeps an unsaved edit back to an older version's text", async () => {
+    const documentId = "suggestion-edited-back-page";
+    await seedStandalonePage(documentId);
+    await recordSavedVersion(documentId, "Earlier", minutesAgo(5));
+    await recordSavedVersion(documentId, "Before", minutesAgo(4));
+    await recordLiveCopyChange(documentId, minutesAgo(1));
+    const prepared = coordinationReading("Earlier");
+
+    await expect(
+      inTransaction(async (tx) => {
+        await accept(documentId, tx, "rev-1", operation, prepared);
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 409,
+      errorCode: "suggestion_conflict",
+    });
+
+    expect(liveCopyText(prepared.ydoc.doc)).toBe("Earlier");
+    expect(await storedContents(documentId)).toEqual(["Before"]);
+  });
+
+  it("keeps an unsaved edit back to text a later write didn't record", async () => {
+    const documentId = "suggestion-unrecorded-write-page";
+    const writtenAt = minutesAgo(3);
+    await seedStandalonePage(documentId, writtenAt);
+    await recordSavedVersion(documentId, "Earlier", minutesAgo(5));
+    await recordLiveCopyChange(documentId, minutesAgo(1));
+    const prepared = coordinationReading("Earlier");
+
+    await expect(
+      inTransaction(async (tx) => {
+        await accept(documentId, tx, writtenAt, operation, prepared);
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 409,
+      errorCode: "suggestion_conflict",
+    });
+
+    expect(liveCopyText(prepared.ydoc.doc)).toBe("Earlier");
+    expect(await storedContents(documentId)).toEqual(["Before"]);
+  });
+
+  it("doesn't count text a save refused as saved", async () => {
+    const documentId = "suggestion-recovery-row-page";
+    await seedStandalonePage(documentId);
+    await recordSavedVersion(documentId, "Before", minutesAgo(5));
+    await recordLiveCopyChange(documentId, minutesAgo(2));
+    await getDb()
+      .insert(schema.documentVersions)
+      .values({
+        id: `recovery-${documentId}`,
+        ownerEmail,
+        documentId,
+        title: "Standalone Page",
+        content: "Typed, then refused",
+        checkpointKind: "recovery",
+        createdAt: minutesAgo(1),
+      });
+    const prepared = coordinationReading("Typed, then refused");
+
+    await expect(
+      inTransaction(async (tx) => {
+        await accept(documentId, tx, "rev-1", operation, prepared);
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 409,
+      errorCode: "suggestion_conflict",
+    });
+
+    expect(liveCopyText(prepared.ydoc.doc)).toBe("Typed, then refused");
+    expect(await storedContents(documentId)).toEqual(["Before"]);
+  });
+
   it("binds a private image that an accepted suggestion adds", async () => {
     await privateMediaStore.ready();
     sequence += 1;
@@ -1425,7 +1742,9 @@ describe("Content suggested edits Blocks transaction", () => {
       createdAt: now,
       updatedAt: now,
     };
-    await getDb().insert(schema.documentComments).values(comment);
+    const { seedDocumentComments } =
+      await import("./document-comment-mirror.test-fixture.js");
+    await seedDocumentComments(comment);
     const requestId = crypto.randomUUID();
     await getDb()
       .insert(schema.commentAiRequests)
@@ -1460,10 +1779,11 @@ describe("Content suggested edits Blocks transaction", () => {
     await expect(propose("another-thread")).rejects.toMatchObject({
       errorCode: "comment_ai_thread_conflict",
     });
-    await getDb()
-      .update(schema.documentComments)
-      .set({ content: "Changed while AI was working" })
-      .where(eq(schema.documentComments.id, comment.id));
+    const { changeDocumentComment } =
+      await import("./document-comment-mirror.test-fixture.js");
+    await changeDocumentComment(comment.id, {
+      content: "Changed while AI was working",
+    });
 
     await expect(propose(comment.threadId)).rejects.toThrow("comment changed");
   });
@@ -1788,6 +2108,92 @@ describe("Content single suggestion decisions", () => {
         "pending",
       ]);
       expect(after[1]!.revision).toBe(second!.revision);
+    });
+  });
+
+  describe("a numbered list that gains items", () => {
+    const list = (...items: string[]) =>
+      canonicalizeNfm(
+        [
+          "Packing list:",
+          "",
+          ...items.map((item, index) => `${index + 1}. ${item}`),
+        ].join("\n"),
+      );
+    const base = list("Tent", "Stove", "Water filter", "Map", "Headlamp");
+    const added = list(
+      "Tent",
+      "Bug spray",
+      "Stove",
+      "Water filter",
+      "Sunscreen",
+      "Map",
+      "Headlamp",
+    );
+
+    it("stores the numbers in order when each added item is accepted", async () => {
+      const documentId = await seedPage(base);
+      await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+        await proposeSession(documentId, base, added);
+        const pending = await listSuggestions(documentId);
+        expect(pending).toHaveLength(2);
+        for (const suggestion of pending) {
+          const result = await decide(suggestion, `accept-${suggestion.id}`);
+          expect(result.suggestion.status).toBe("accepted");
+        }
+        const page = await getDocumentAction.run({ id: documentId }, ctx);
+        expect(page.content).toBe(added);
+      });
+    });
+
+    it("stores the numbers in order when the whole proposal is accepted", async () => {
+      const documentId = await seedPage(base);
+      await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+        await proposeSession(documentId, base, added);
+        const pending = await listSuggestions(documentId);
+        const decisions =
+          await import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion-proposal");
+        const proposalIds = new Set(
+          pending.map((suggestion) => suggestion.proposalId),
+        );
+        expect(proposalIds.size).toBe(1);
+        const [proposalId] = [...proposalIds];
+        const accepted = await decisions.default.run(
+          {
+            proposalId: String(proposalId),
+            decision: "accepted",
+            idempotencyKey: `accept-all-${documentId}`,
+            members: pending.map((suggestion) => ({
+              id: suggestion.id,
+              observedRevision: suggestion.revision,
+              observedBase: suggestion.baseRevision,
+            })),
+          },
+          ctx,
+        );
+        expect(
+          accepted.suggestions.map((suggestion) => suggestion.status),
+        ).toEqual(["accepted", "accepted"]);
+        const page = await getDocumentAction.run({ id: documentId }, ctx);
+        expect(page.content).toBe(added);
+        expect(page.bodyRevision).toBe(1);
+      });
+    });
+
+    it("accepts an edit further down the list after items above it were accepted", async () => {
+      const documentId = await seedPage(base);
+      await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+        await proposeSession(documentId, base, added);
+        await proposeSession(documentId, base, base.replace("Map", "Maps"));
+        const pending = await listSuggestions(documentId);
+        expect(pending).toHaveLength(3);
+        for (const suggestion of pending) {
+          const result = await decide(suggestion, `accept-${suggestion.id}`);
+          expect(result.suggestion.status).toBe("accepted");
+        }
+        const page = await getDocumentAction.run({ id: documentId }, ctx);
+        expect(page.content).toBe(added.replace("Map", "Maps"));
+      });
     });
   });
 

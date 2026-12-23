@@ -14,7 +14,7 @@ vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
   useT: () => (key: string) => key,
 }));
 
-import { ReadOnlyMarkdownContent } from "../routes/p.$id";
+import { ReadOnlyMarkdownContent } from "@/components/public-reader/ReadOnlyMarkdownContent";
 
 describe("public page blocks", () => {
   let container: HTMLDivElement;
@@ -66,6 +66,7 @@ describe("public page blocks", () => {
               content: 'Intro\n<page id="plots">Untitled</page>',
               clipsAppUrl: null,
               pageLinks,
+              interactiveHtml: null,
               basePath: "",
             }),
           ),

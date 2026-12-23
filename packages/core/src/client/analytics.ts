@@ -47,6 +47,7 @@ import { EXTERNAL_EMBED_WINDOW_KEY } from "../shared/route-chunk-recovery-bootst
 import { redactSecretsInValue } from "../shared/secret-redaction.js";
 import { isSyntheticTrafficValue } from "../shared/test-traffic.js";
 import { toPostHogExceptionProperties } from "../tracking/posthog-exception.js";
+import { postAnalyticsBeacon } from "./analytics-beacon.js";
 import { getAnalyticsClientPlatform } from "./analytics-platform.js";
 import {
   getAnalyticsPageLoadId,
@@ -61,6 +62,7 @@ import { installAgentChatPageLeaveTracking } from "./chat/page-leave-telemetry.j
 import {
   consentAllowsNow,
   consentDecision,
+  flushHeldConsentDecisions,
   getConsentChoice,
   whenConsentAllows,
   whenConsentDecided,
@@ -72,6 +74,7 @@ export {
   clearAnalyticsSessionId,
   setAnalyticsSessionId,
 } from "./analytics-session.js";
+export { getAnalyticsPageLoadId };
 import {
   fetchAgentEngineStatus,
   fetchAuthSessionStatus,
@@ -165,6 +168,8 @@ type GetDefaultProps = (
 type PageviewTrackingState = {
   installed: boolean;
   lastPageviewKey: string | null;
+  /** Pageviews scheduled but not yet emitted; flushed when the page hides. */
+  pendingPageviews?: PageviewSnapshot[];
   webVitalsInstalled?: boolean;
   webVitals?: WebVitalsController | null;
 };
@@ -2074,18 +2079,7 @@ function sendPostHogExceptionEvent(event: CapturedExceptionEvent): void {
       },
       timestamp: event.occurredAt,
     });
-    const endpoint = `${config.host}/i/v0/e/`;
-
-    if (navigator.sendBeacon) {
-      const blob = new Blob([body], { type: "text/plain;charset=UTF-8" });
-      if (navigator.sendBeacon(endpoint, blob)) return;
-    }
-    fetch(endpoint, {
-      method: "POST",
-      body,
-      keepalive: true,
-      headers: { "Content-Type": "text/plain;charset=UTF-8" },
-    }).catch(() => {});
+    postAnalyticsBeacon(`${config.host}/i/v0/e/`, body);
     // coercion-ok: throwing would replace the page's real error
   } catch {
     // Error reporting must never mask the original failure.
@@ -2674,7 +2668,16 @@ function schedulePageview(reason: string): void {
     void stopSessionReplay("local-plan-privacy");
   }
   const snapshot = snapshotPageview(reason);
-  const run = () => emitPageview(snapshot);
+  const pageviewState = getPageviewTrackingState();
+  (pageviewState.pendingPageviews ??= []).push(snapshot);
+  const run = () => {
+    const pending = pageviewState.pendingPageviews;
+    if (pending) {
+      const index = pending.indexOf(snapshot);
+      if (index !== -1) pending.splice(index, 1);
+    }
+    emitPageview(snapshot);
+  };
   const deferredBootRefresh =
     _llmConnectionBootRefresh && !_llmConnectionStatus
       ? _llmConnectionBootRefresh
@@ -2752,6 +2755,19 @@ function installPageviewTracking(): void {
     state.webVitals?.navigate("push");
     schedulePageview("popstate");
   });
+
+  // A pageview still waiting on startup context (the boot refresh, the auth
+  // session, replay start) dies with the page unless it goes now: a fast
+  // redirect to sign-in is exactly the navigation that follows it. Flushing
+  // held consent decisions after emitting covers events queued during this
+  // same pagehide, too late for the consent module's own listener.
+  window.addEventListener("pagehide", () => {
+    const pending = getPageviewTrackingState().pendingPageviews;
+    if (pending?.length) {
+      for (const snapshot of pending.splice(0)) emitPageview(snapshot);
+    }
+    flushHeldConsentDecisions();
+  });
 }
 
 function webVitalsLocation(): WebVitalsLocation {
@@ -2813,7 +2829,7 @@ function sendAgentNativeAnalytics(
   const timestamp = new Date().toISOString();
   whenConsentDecided((decided) => {
     const anonymousId = decided ? getOrCreateAnonymousId() : undefined;
-    postAgentNativeAnalytics(
+    postAnalyticsBeacon(
       endpoint,
       JSON.stringify({
         publicKey,
@@ -2834,23 +2850,6 @@ function sendAgentNativeAnalytics(
       }),
     );
   });
-}
-
-function postAgentNativeAnalytics(endpoint: string, body: string): void {
-  try {
-    if (navigator.sendBeacon) {
-      const sent = navigator.sendBeacon(endpoint, body);
-      if (sent) return;
-    }
-    fetch(endpoint, {
-      method: "POST",
-      body,
-      keepalive: true,
-      headers: { "Content-Type": "text/plain;charset=UTF-8" },
-    }).catch(() => {});
-  } catch {
-    // best-effort
-  }
 }
 
 function createTrackingAliasId(): string | undefined {

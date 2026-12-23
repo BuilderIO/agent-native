@@ -45,6 +45,7 @@ export default defineAction({
     "Explain how to find configured BigQuery table and column metadata without relying on a bundled workspace-specific dictionary.",
   schema: z.object({}),
   http: false,
+  mcpTool: "search",
   run: async () => {
     return TABLE_INFO;
   },

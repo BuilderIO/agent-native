@@ -1,12 +1,8 @@
-import {
-  applyVisualEdit,
-  buildCodeLayerProjection,
-  removeCodeLayerNodeFromHtml,
-} from "@shared/code-layer";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { applyVisualEdit, buildCodeLayerProjection } from "@shared/code-layer";
 import { linkedComponentRootForNode } from "@shared/component-links";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import type { Dispatch, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import type { ElementInfo } from "@/components/design/types";
 import type { ClipboardContentMutationPublication } from "@/lib/clipboard-content-lineage";
@@ -44,7 +40,10 @@ import {
   mapAcceptedSelectionNode,
   projectAcceptedSource,
 } from "./selection-publication";
-import { textCommitSelectionMovedOn } from "./text-content-change";
+import {
+  removeEmptiedTextLayer,
+  textCommitSelectionMovedOn,
+} from "./text-content-change";
 
 export interface ScreenTextContentChangeArgs {
   activeFile: DesignFile;
@@ -197,8 +196,10 @@ export function runScreenTextContentChange(
     const durableNodeId =
       targetNode.dataAttributes["data-agent-native-node-id"];
     if (!durableNodeId || !applyLinkedComponentEdit) {
-      toast.error(t("designEditor.patchProof.selectorMissing"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.patchProof.selectorMissing"),
+        timeout: 4000,
       });
       return "refused";
     }
@@ -211,11 +212,7 @@ export function runScreenTextContentChange(
     setMode("edit");
     return "accepted";
   }
-  const isEmpty = value.trim().length === 0;
-  const removedContent =
-    isEmpty && targetNode
-      ? removeCodeLayerNodeFromHtml(baseContent, targetNode)
-      : null;
+  const removedContent = removeEmptiedTextLayer(baseContent, targetNode, value);
   const patch = !removedContent
     ? applyVisualEdit(
         baseContent,
@@ -233,13 +230,14 @@ export function runScreenTextContentChange(
     (patch?.result.status === "applied" ? patch.content : null) ??
     updateElementContentInHtml(baseContent, selector, value, details?.html);
   if (!nextContent) {
-    toast.error(
-      codeLayerPatchMessage(
+    toast.add({
+      type: "error",
+      title: codeLayerPatchMessage(
         patch?.result.message,
         t("designEditor.patchProof.selectorMissing"),
       ),
-      { duration: 4000 },
-    );
+      timeout: 4000,
+    });
     return "refused";
   }
   const nextProjection = buildCodeLayerProjection(nextContent, { source });

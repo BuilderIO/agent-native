@@ -1,14 +1,12 @@
 import { navigateWithAgentChatViewTransition } from "@agent-native/core/client/agent-chat";
 import { configureTracking } from "@agent-native/core/client/analytics";
 import { appPath } from "@agent-native/core/client/api-path";
-import {
-  useDbSync,
-  createAgentNativeQueryClient,
-  setClientAppState,
-} from "@agent-native/core/client/hooks";
+import { setClientAppState } from "@agent-native/core/client/application-state";
+import { createAgentNativeQueryClient } from "@agent-native/core/client/create-query-client";
 import { getLocaleInitScript, useT } from "@agent-native/core/client/i18n";
-import { getThemeInitScript } from "@agent-native/core/client/ui";
+import { getThemeInitScript } from "@agent-native/core/client/theme";
 import { scrubLocationState } from "@agent-native/core/client/url-scrub";
+import { useDbSync } from "@agent-native/core/client/use-db-sync";
 import { AppProviders } from "@agent-native/toolkit/app/providers";
 import { useCommandMenuShortcut } from "@agent-native/toolkit/app/shared";
 import { CommandMenu } from "@agent-native/toolkit/app/shared";

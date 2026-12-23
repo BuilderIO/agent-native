@@ -1,4 +1,5 @@
 import {
+  IconCheck,
   IconHelpCircle,
   IconPaperclip,
   IconPencil,
@@ -14,13 +15,26 @@ import {
   type ReactNode,
 } from "react";
 
-import { ActionButton, IconButton } from "../../../agentkit.js";
+import { Badge } from "../../../ui/base-ui/badge.js";
+import { Button, IconButton } from "../../../ui/base-ui/button.js";
+import { ColorSwatch } from "../../../ui/base-ui/color-swatch.js";
+import {
+  ConversationQuestion,
+  ConversationQuestionFooter,
+} from "../../../ui/base-ui/conversation.js";
+import { Input, InputSlot } from "../../../ui/base-ui/input.js";
+import { Item } from "../../../ui/base-ui/item.js";
+import { Kbd } from "../../../ui/base-ui/kbd.js";
+import {
+  Slider,
+  SliderControl,
+  SliderIndicator,
+  SliderThumb,
+  SliderTrack,
+} from "../../../ui/base-ui/slider.js";
 import { useAgentKitLabels } from "./context.js";
 
 const SESSION_REPLAY_MASK_PROPS = { "data-an-mask": "" } as const;
-/** Matches the composer toolbar's controls. */
-const QUESTION_CONTROL_CLASS =
-  "h-6 rounded-[var(--agent-kit-radius-xs,0.25rem)] px-2 text-xs";
 
 export interface AgentKitQuestionOption {
   value: string;
@@ -103,6 +117,39 @@ function recommendedFirst(
   ];
 }
 
+export function QuestionSlider({
+  labelledBy,
+  inputRef,
+  value,
+  onChange,
+  ...range
+}: {
+  labelledBy: string;
+  inputRef?: React.Ref<HTMLInputElement>;
+  value: number;
+  min: number;
+  max: number;
+  step: number;
+  disabled?: boolean;
+  onChange: (value: number) => void;
+}) {
+  return (
+    <Slider
+      {...range}
+      value={value}
+      onValueChange={onChange}
+      className="min-w-0 flex-1"
+    >
+      <SliderControl>
+        <SliderTrack>
+          <SliderIndicator />
+          <SliderThumb inputRef={inputRef} aria-labelledby={labelledBy} />
+        </SliderTrack>
+      </SliderControl>
+    </Slider>
+  );
+}
+
 /** Asks one question at a time and sends every answer in one message. */
 export function QuestionCard({
   questions,
@@ -141,14 +188,16 @@ export function QuestionCard({
     const selected = optionRefs.current.find(
       (button) => button?.getAttribute("aria-checked") === "true",
     );
+    const written = question && answers[question.id]?.other;
     (
       selected ??
+      (written ? otherRef.current : null) ??
       optionRefs.current[0] ??
       rangeRef.current ??
       chooseFilesRef.current ??
       otherRef.current
     )?.focus();
-  }, [step]);
+  }, [answers, question, step]);
 
   if (!question) return null;
   const options = recommendedFirst(question.options);
@@ -196,14 +245,14 @@ export function QuestionCard({
     write(current ? `${current} ${added}` : added);
     otherRef.current?.focus();
   };
+  const moveToStep = (nextStep: number) => {
+    focusStepRef.current = Boolean(
+      rootRef.current?.contains(document.activeElement),
+    );
+    setStep(nextStep);
+  };
   const advance = (next: AgentKitQuestionAnswers) => {
-    if (!last) {
-      focusStepRef.current = Boolean(
-        rootRef.current?.contains(document.activeElement),
-      );
-      setStep(step + 1);
-      return;
-    }
+    if (!last) return moveToStep(step + 1);
     const given = Object.fromEntries(
       Object.entries(next).filter(([, value]) => hasAnswer(value)),
     );
@@ -276,7 +325,7 @@ export function QuestionCard({
       );
 
   return (
-    <section
+    <ConversationQuestion
       ref={rootRef}
       className={["agentkit-question", className].filter(Boolean).join(" ")}
       aria-labelledby={titleId}
@@ -315,15 +364,17 @@ export function QuestionCard({
           </span>
         ) : null}
         <IconButton
-          size="compact"
-          intent="neutral"
-          emphasis="ghost"
-          label={labels.questionDismiss}
+          type="button"
+          size="md"
+          color="gray"
+          variant="ghost"
+          aria-label={labels.questionDismiss}
           disabled={busy || submitBlocked}
-          className="agentkit-question-dismiss size-6 rounded-[var(--agent-kit-radius-xs,0.25rem)] text-muted-foreground"
-          icon={<IconX aria-hidden="true" className="size-3.5" />}
-          onPress={onDismiss}
-        />
+          className="agentkit-question-dismiss"
+          onClick={onDismiss}
+        >
+          <IconX aria-hidden="true" />
+        </IconButton>
       </header>
       {description ? (
         <p
@@ -358,41 +409,56 @@ export function QuestionCard({
           {options.map((option, index) => {
             const selected = answer.values.includes(option.value);
             return (
-              <button
+              <Item
                 key={`${question.id}:${option.value}`}
-                ref={(element) => {
-                  optionRefs.current[index] = element;
-                }}
-                type="button"
-                role={multiSelect ? "checkbox" : "radio"}
-                aria-checked={selected}
-                aria-disabled={locked || undefined}
-                tabIndex={multiSelect || index === tabStop ? 0 : -1}
-                className="agentkit-question-option"
-                data-selected={selected ? "true" : "false"}
-                onClick={() => choose(option.value)}
-                onKeyDown={(event) => onOptionKeyDown(event, index)}
+                size="xs"
+                variant={selected ? "soft" : "ghost"}
+                render={
+                  <button
+                    ref={(element) => {
+                      optionRefs.current[index] = element;
+                    }}
+                    type="button"
+                    role={multiSelect ? "checkbox" : "radio"}
+                    aria-checked={selected}
+                    aria-disabled={locked || undefined}
+                    aria-keyshortcuts={
+                      !locked && index < 9 ? String(index + 1) : undefined
+                    }
+                    tabIndex={multiSelect || index === tabStop ? 0 : -1}
+                    className="agentkit-question-option"
+                    data-selected={selected ? "true" : "false"}
+                    onClick={() => choose(option.value)}
+                    onKeyDown={(event) => onOptionKeyDown(event, index)}
+                  />
+                }
               >
-                <span className="agentkit-question-key" aria-hidden="true">
-                  {index + 1}
+                <span className="agentkit-question-shortcut" aria-hidden="true">
+                  {index < 9 ? <Kbd>{index + 1}</Kbd> : null}
                 </span>
                 {option.color ? (
-                  <span
+                  <ColorSwatch
+                    size="sm"
                     className="agentkit-question-swatch"
                     aria-hidden="true"
-                    // The agent's color is the content, so it is not a token.
-                    style={{ background: option.color }}
+                    value={option.color}
                   />
                 ) : null}
                 <span className="agentkit-question-option-label">
                   {option.label}
                 </span>
                 {option.recommended ? (
-                  <span className="agentkit-question-recommended">
+                  <Badge color="gray" variant="surface">
                     {labels.questionRecommended}
-                  </span>
+                  </Badge>
                 ) : null}
-              </button>
+                <span
+                  className="agentkit-question-selection"
+                  aria-hidden="true"
+                >
+                  {selected ? <IconCheck /> : null}
+                </span>
+              </Item>
             );
           })}
         </div>
@@ -400,16 +466,15 @@ export function QuestionCard({
       {range ? (
         <div className="agentkit-question-range">
           <span aria-hidden="true">{range.min}</span>
-          <input
-            ref={rangeRef}
-            type="range"
+          <QuestionSlider
+            inputRef={rangeRef}
             min={range.min}
             max={range.max}
             step={range.step}
-            value={answer.values[0] ?? String(range.initial)}
+            value={Number(answer.values[0] ?? range.initial)}
             disabled={locked}
-            aria-labelledby={questionId}
-            onChange={(event) => setAnswer({ values: [event.target.value] })}
+            labelledBy={questionId}
+            onChange={(value) => setAnswer({ values: [String(value)] })}
           />
           <span aria-hidden="true">{range.max}</span>
           <output className="agentkit-question-range-value">
@@ -419,20 +484,18 @@ export function QuestionCard({
       ) : null}
       {question.files ? (
         <div className="agentkit-question-files">
-          <ActionButton
-            size="compact"
-            intent="neutral"
-            emphasis="outline"
-            className={QUESTION_CONTROL_CLASS}
-            elementRef={chooseFilesRef}
+          <Button
+            type="button"
+            size="lg"
+            color="gray"
+            variant="outline"
+            ref={chooseFilesRef}
             disabled={locked}
-            leadingIcon={
-              <IconPaperclip aria-hidden="true" className="size-3.5" />
-            }
-            onPress={() => fileInputRef.current?.click()}
+            onClick={() => fileInputRef.current?.click()}
           >
+            <IconPaperclip aria-hidden="true" />
             {labels.questionChooseFiles}
-          </ActionButton>
+          </Button>
           <input
             ref={fileInputRef}
             type="file"
@@ -451,8 +514,11 @@ export function QuestionCard({
               className="agentkit-question-file"
             >
               <span className="agentkit-question-file-name">{file.name}</span>
-              <button
+              <IconButton
                 type="button"
+                size="sm"
+                color="gray"
+                variant="ghost"
                 className="agentkit-question-file-remove"
                 disabled={locked}
                 aria-label={labels.questionRemoveFile.replace(
@@ -461,73 +527,88 @@ export function QuestionCard({
                 )}
                 onClick={() => removeFile(index)}
               >
-                <IconX aria-hidden="true" className="agentkit-icon" />
-              </button>
+                <IconX aria-hidden="true" />
+              </IconButton>
             </span>
           ))}
         </div>
       ) : null}
-      <div className="agentkit-question-footer">
-        {showOther ? (
-          <label className="agentkit-question-other">
-            <IconPencil aria-hidden="true" className="agentkit-icon" />
-            <input
-              {...SESSION_REPLAY_MASK_PROPS}
-              ref={otherRef}
-              type="text"
-              value={answer.other ?? ""}
-              disabled={locked}
-              placeholder={
-                options.length
-                  ? labels.questionOwnResponse
-                  : (question.placeholder ?? labels.questionAnswer)
-              }
-              aria-label={
-                options.length ? labels.questionOwnResponse : question.question
-              }
-              onChange={(event) => write(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key !== "Enter" || event.nativeEvent.isComposing) {
-                  return;
+      <ConversationQuestionFooter
+        response={
+          showOther ? (
+            <>
+              <Input
+                className="agentkit-question-other"
+                variant="surface"
+                size="lg"
+                {...SESSION_REPLAY_MASK_PROPS}
+                ref={otherRef}
+                type="text"
+                value={answer.other ?? ""}
+                disabled={locked}
+                placeholder={
+                  options.length
+                    ? labels.questionOwnResponse
+                    : (question.placeholder ?? labels.questionAnswer)
                 }
-                event.preventDefault();
-                next();
-              }}
-            />
-          </label>
-        ) : (
-          <span className="agentkit-question-spacer" />
-        )}
-        <div className="agentkit-question-actions">
-          {showOther && renderResponseControl
-            ? renderResponseControl({ append, disabled: locked })
-            : null}
-          <ActionButton
-            size="compact"
-            intent="neutral"
-            emphasis="outline"
-            className={QUESTION_CONTROL_CLASS}
-            disabled={
-              locked || question.required === true || (last && sendLocked)
-            }
-            onPress={skip}
+                aria-label={
+                  options.length
+                    ? labels.questionOwnResponse
+                    : question.question
+                }
+                onValueChange={write}
+                onKeyDown={(event) => {
+                  if (event.key !== "Enter" || event.nativeEvent.isComposing) {
+                    return;
+                  }
+                  event.preventDefault();
+                  next();
+                }}
+              >
+                <InputSlot side="left">
+                  <IconPencil aria-hidden="true" />
+                </InputSlot>
+              </Input>
+              {renderResponseControl?.({ append, disabled: locked })}
+            </>
+          ) : null
+        }
+      >
+        {step > 0 ? (
+          <Button
+            type="button"
+            size="lg"
+            color="gray"
+            variant="ghost"
+            disabled={locked}
+            onClick={() => moveToStep(step - 1)}
           >
-            {skipLabel ?? labels.questionSkip}
-          </ActionButton>
-          <ActionButton
-            size="compact"
-            intent="primary"
-            emphasis="solid"
-            className={QUESTION_CONTROL_CLASS}
-            disabled={locked || !answered || (last && sendLocked)}
-            pending={busy && last}
-            onPress={next}
-          >
-            {last ? (submitLabel ?? labels.questionSend) : labels.questionNext}
-          </ActionButton>
-        </div>
-      </div>
+            {labels.questionBack}
+          </Button>
+        ) : null}
+        <Button
+          type="button"
+          size="lg"
+          color="gray"
+          variant="ghost"
+          disabled={
+            locked || question.required === true || (last && sendLocked)
+          }
+          onClick={skip}
+        >
+          {skipLabel ?? labels.questionSkip}
+        </Button>
+        <Button
+          type="button"
+          size="lg"
+          disabled={locked || !answered || (last && sendLocked)}
+          loading={busy && last}
+          onClick={next}
+        >
+          {last ? (submitLabel ?? labels.questionSend) : labels.questionNext}
+        </Button>
+      </ConversationQuestionFooter>
       {footer}
-    </section>
+    </ConversationQuestion>
   );
 }

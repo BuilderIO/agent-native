@@ -46,6 +46,7 @@ import {
   getRealtimeClientConfigScript,
   getSentryClientConfigScript,
 } from "./sentry-config.js";
+import { withoutSharedCacheWhenCookiesStaged } from "./staged-cookie-cache-guard.js";
 
 export {
   DEFAULT_SSR_CACHE_HEADERS,
@@ -411,6 +412,14 @@ function applyDefaultSsrCacheHeader(
       headers.set(name, value);
     }
   }
+  if (
+    status >= 200 &&
+    status < 400 &&
+    !headers.has("access-control-allow-origin") &&
+    (headers.get("content-type")?.toLowerCase() ?? "").includes("text/html")
+  ) {
+    headers.set("access-control-allow-origin", "*");
+  }
 }
 
 function applyDefaultSpeculationRulesHeader(
@@ -552,7 +561,10 @@ export function createH3SSRHandler(getBuild: () => unknown) {
     const isLegacyRecovery = isLegacyChunkRecoveryRequest(event.url);
     const p = stripChunkRecoveryPathSuffix(appPath);
     if (isFrameworkOrAssetPath(p)) {
-      return new Response(null, { status: 404 });
+      return new Response(null, {
+        status: 404,
+        headers: ssrCacheHeadersWithin(resolveSsrCachePolicy(), 0),
+      });
     }
     try {
       const request = requestForAnonymousSsr(
@@ -568,7 +580,7 @@ export function createH3SSRHandler(getBuild: () => unknown) {
         const response = await runWithRequestContext(ctx, () =>
           handler(getRequest),
         );
-        return await rewriteMountedResponse(
+        const mounted = await rewriteMountedResponse(
           new Response(null, {
             status: response.status,
             statusText: response.statusText,
@@ -580,8 +592,10 @@ export function createH3SSRHandler(getBuild: () => unknown) {
           isRecoveryAlias,
           isLegacyRecovery,
         );
+        withoutSharedCacheWhenCookiesStaged(event, mounted.headers);
+        return mounted;
       }
-      return await rewriteMountedResponse(
+      const mounted = await rewriteMountedResponse(
         await runWithRequestContext(ctx, () => handler(request)),
         basePath,
         p,
@@ -589,6 +603,8 @@ export function createH3SSRHandler(getBuild: () => unknown) {
         isRecoveryAlias,
         isLegacyRecovery,
       );
+      withoutSharedCacheWhenCookiesStaged(event, mounted.headers);
+      return mounted;
     } catch (err) {
       console.error("[ssr-handler] SSR error:", err);
       captureError(err, {
