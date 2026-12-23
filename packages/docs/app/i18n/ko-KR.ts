@@ -138,6 +138,10 @@ const koKR = {
       "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
   },
   store: {
+    clipsChaptersAlt:
+      "Clips의 Copy chapters 모드에 표시된 챕터 5개의 제목과 시작 시간.",
+    clipsLoopAlt:
+      "Clips의 Loop selection 모드가 대본에서 강조 표시된 구간을 반복 재생하는 모습.",
     cliTitle: "에이전트로 앱 맞춤 설정하기",
     cliBody:
       "스킬을 한 번 설치한 후 에이전트에게 앱을 다운로드하고 모드를 적용해 내 사본을 실행해 달라고 요청하세요.",

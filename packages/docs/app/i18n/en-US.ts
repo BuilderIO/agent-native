@@ -149,6 +149,10 @@ const enUS = {
       "Press ⌘S, choose a folder and confirm Save. If you cancel, press ⌘S again. Close the file and use File → Open to check your drawing.",
   },
   store: {
+    clipsChaptersAlt:
+      "The Copy chapters mod in Clips shows five chapter titles and their start times.",
+    clipsLoopAlt:
+      "The Loop selection mod in Clips repeats the highlighted part of a transcript.",
     cliTitle: "Mod an app with your agent",
     cliBody:
       "Install the skill once. Then ask your coding agent to download the app, apply a mod and launch your copy.",

@@ -147,6 +147,10 @@ const deDE = {
       "Drücke ⌘S, wähle einen Ordner und bestätige mit Speichern. Nach einem Abbruch drücke erneut ⌘S. Schließe die Datei und prüfe deine Zeichnung über File → Open.",
   },
   store: {
+    clipsChaptersAlt:
+      "Die Mod „Copy chapters“ in Clips zeigt fünf Kapitel mit Titel und Startzeit.",
+    clipsLoopAlt:
+      "Die Mod „Loop selection“ in Clips wiederholt den markierten Teil des Transkripts.",
     cliTitle: "Apps mit Ihrem Agenten anpassen",
     cliBody:
       "Installieren Sie den Skill einmal. Bitten Sie dann Ihren Agenten, die App herunterzuladen, den Mod anzuwenden und Ihre Kopie zu starten.",

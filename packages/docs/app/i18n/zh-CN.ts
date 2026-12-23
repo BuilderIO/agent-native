@@ -109,6 +109,10 @@ const zhCN = {
       "按 ⌘S，选择文件夹并确认保存。若取消，请再按 ⌘S。关闭文件，通过 File → Open 查看刚才的图形。",
   },
   store: {
+    clipsChaptersAlt:
+      "Clips 的“Copy chapters”模组显示五个章节的标题和起始时间。",
+    clipsLoopAlt:
+      "Clips 的“Loop selection”模组循环播放转写文本中高亮显示的片段。",
     cliTitle: "让智能体帮你改造应用",
     cliBody: "安装一次技能，然后让编程智能体下载应用、应用模组并启动你的副本。",
     cliSetup: "阅读技能和 CLI 指南",

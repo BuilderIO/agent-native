@@ -149,6 +149,10 @@ const frFR = {
       "Appuyez sur ⌘S, choisissez un dossier puis confirmez avec Enregistrer. Si vous annulez, répétez ⌘S. Fermez le fichier et vérifiez votre dessin avec File → Open.",
   },
   store: {
+    clipsChaptersAlt:
+      "Le mod « Copy chapters » de Clips affiche les titres de cinq chapitres et leur heure de début.",
+    clipsLoopAlt:
+      "Le mod « Loop selection » de Clips répète le passage surligné dans la transcription.",
     cliTitle: "Personnalisez une application avec votre agent",
     cliBody:
       "Installez la compétence une fois. Demandez ensuite à votre agent de télécharger l’application, d’appliquer le mod et de lancer votre copie.",
