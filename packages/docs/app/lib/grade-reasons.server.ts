@@ -1847,6 +1847,11 @@ export const gradeReasons: Partial<
   },
   "alternatives/substance-3d-painter": {
     ArmorPaint: {
+      Compatibility: {
+        sentence:
+          "We didn't try opening Substance 3D Painter projects in ArmorPaint.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We didn't have a working copy of Substance 3D Painter to time how quickly each app creates the same textures.",
@@ -1883,6 +1888,11 @@ export const gradeReasons: Partial<
       },
     },
     TextureCraft: {
+      Compatibility: {
+        sentence:
+          "Its makers’ own file list leaves out Painter projects, but we haven’t finished checking that in the app.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "TextureCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -3875,6 +3885,11 @@ export const gradeReasons: Partial<
       },
     },
     TextureCraft: {
+      Compatibility: {
+        sentence:
+          "Its makers’ own file list leaves out Painter projects, but we haven’t finished checking that in the app.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "TextureCraft first came out in October 2026, so we have fewer than six full months of releases to check.",

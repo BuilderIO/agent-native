@@ -25,5 +25,15 @@
     "passed": {
       "PdfCraft": 35
     }
+  },
+  "substance-3d-painter": {
+    "label": "Substance 3D Painter projects (.spp)",
+    "total": 1,
+    "passed": {
+      "Material Maker": 0
+    },
+    "instead": {
+      "Material Maker": "Material Maker’s Load window doesn’t list Painter projects, and its code only loads its own two file types."
+    }
   }
 }
