@@ -10,6 +10,24 @@ import {
   type StoreClip,
 } from "../../../../mods/desktop/store/videoPlayback";
 
+// Several shelves can show the same clip at once. Share the in-flight request
+// and release its object URL when the last placement leaves the page.
+const clips = new Map<string, { users: number; url: Promise<string> }>();
+
+function sharedClip(src: string) {
+  let entry = clips.get(src);
+  if (!entry) {
+    const url = fetch(src).then(async (response) => {
+      if (!response.ok) throw new Error("Store clip " + response.status);
+      return URL.createObjectURL(await response.blob());
+    });
+    entry = { users: 0, url };
+    clips.set(src, entry);
+  }
+  entry.users++;
+  return entry;
+}
+
 export function StoreVideo({
   clip: { src, width, height },
   poster,
@@ -26,8 +44,23 @@ export function StoreVideo({
   const button = useRef<HTMLButtonElement>(null);
   const [paused, setPaused] = useState(true);
   useEffect(() => {
-    if (video.current && button.current)
-      return attachVideo(video.current, src, button.current, setPaused);
+    if (!video.current || !button.current) return;
+    let clip: ReturnType<typeof sharedClip> | undefined;
+    const detach = attachVideo(
+      video.current,
+      () => (clip ??= sharedClip(src)).url,
+      button.current,
+      setPaused,
+    );
+    return () => {
+      detach?.();
+      if (clip && --clip.users === 0) {
+        clips.delete(src);
+        void clip.url.then(URL.revokeObjectURL, () => {
+          // A failed download has no object URL to release.
+        });
+      }
+    };
   }, [src]);
   const Icon = paused ? IconPlayerPlayFilled : IconPlayerPauseFilled;
   return (

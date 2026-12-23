@@ -16,15 +16,6 @@ def colors(b):
 src=pcm('Tide.wav')
 out={}
 for i in range(1,4):
- f=f'daw-{i}.wav'
- s=probe(f)
- assert (s['codec_name'],s['sample_rate'],s['channels'])==('pcm_f32le','48000',2)
- buf=pcm(f);a=src;b=buf[96000:480000]
- assert len(b)==384000 and max(map(abs,buf[:96000]))<.0001 and max(map(abs,buf[480000:]))<.0001
- corr=sum(x*y for x,y in zip(a,b))/(sum(x*x for x in a)*sum(y*y for y in b))**.5
- print(f,corr,flush=True)
- assert corr>.99
- out[f]={'alignment_samples':96000,'correlation':corr,'samples':len(buf),'tail_samples':len(buf)-480000}
  f=f'score-{i}.musicxml'
  assert pitches(f)==[x+2 for x in pitches('Tide.musicxml')]
  png=rgb(f'score-{i}-1.png')

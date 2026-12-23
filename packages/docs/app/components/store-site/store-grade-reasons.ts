@@ -4,6 +4,7 @@ import type { GradeValue, ProductGrades } from "./store-scoring";
 export type GradeReason = {
   status:
     | "Not tested"
+    | "Not graded"
     | "Can't test yet"
     | "Doesn't apply"
     | "Too few reports"
