@@ -1,0 +1,84 @@
+name: Temporary signed-out local-model chat check on macOS
+
+on:
+  push:
+    branches:
+      - steve8708/tmp-agent-workbench-chat
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tmp-chat-local-model-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  local-model-chat:
+    if: >-
+      github.repository == 'BuilderIO/agent-native' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/steve8708/tmp-agent-workbench-chat'
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - name: Check runner architecture and disk capacity
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = "arm64"
+          mkdir -p "$RUNNER_TEMP/evidence"
+          if (( $(df -k "$RUNNER_TEMP" | tail -1 | awk '{print $4}') < 14 * 1024 * 1024 )); then
+            echo "::error::Need at least 14 GiB free for My Code build + Ollama + model."
+            exit 1
+          fi
+
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/tmp-chat-local-model
+            mods/vscode/vscode-agent-workbench
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.22.3"
+          package-manager-cache: false
+
+      - name: Build My Code with Agent Workbench patch
+        shell: bash
+        env:
+          # Built-in read-only job token (no repo secrets); passed only to pnpm run electron inside build-mycode.ts.
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node .github/tmp-chat-local-model/build-mycode.ts \
+            --out-dir "$RUNNER_TEMP/my-code-build" \
+            --build-home "$RUNNER_TEMP/my-code-build-home" \
+            --evidence-dir "$RUNNER_TEMP/evidence" \
+            --patch "mods/vscode/vscode-agent-workbench/changes.patch"
+
+      - name: Run signed-out Ollama chat test inside Agent Workbench
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GITHUB_TOKEN GH_TOKEN
+          node .github/tmp-chat-local-model/run-test.ts \
+            --vscode-dir "$RUNNER_TEMP/my-code-build" \
+            --evidence-dir "$RUNNER_TEMP/evidence"
+
+      - name: Final cleanup
+        if: always()
+        shell: bash
+        run: |
+          rm -rf "$RUNNER_TEMP/my-code-build" "$RUNNER_TEMP/my-code-build-home"
+
+      - name: Save allowlisted evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: chat-local-model-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/evidence/chat-answer.png
+            ${{ runner.temp }}/evidence/versions-and-hashes.json
+            ${{ runner.temp }}/evidence/diagnostics.json
+          retention-days: 3
+          if-no-files-found: ignore
