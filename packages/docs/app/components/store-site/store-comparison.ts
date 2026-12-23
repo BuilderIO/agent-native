@@ -33,7 +33,7 @@ export const modGuide = {
 };
 
 // Their source isn't public, so translated titles can't call them open source.
-const withoutPublicSource = new Set(["mail", "calendar"]);
+export const withoutPublicSource = new Set(["mail", "calendar"]);
 
 export function guideTitle(
   guide: Comparison,

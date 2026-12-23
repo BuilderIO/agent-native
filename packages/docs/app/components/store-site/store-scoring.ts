@@ -95,6 +95,7 @@ const noFiles = new Set([
   "google-chrome",
   "manus",
   "midjourney",
+  "superhuman",
   "tableplus",
   "warp",
 ]);

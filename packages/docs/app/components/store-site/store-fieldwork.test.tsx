@@ -238,8 +238,7 @@ it.each([
   // oracle-change: The Excel guide has no timing section until its new timings are measured.
   // oracle-change: The checked AutoCAD, SOLIDWORKS and Substance 3D Painter guides have no timing section, because nothing in them is timed.
   // oracle-change: Gmail, Superhuman and Google Calendar tests covered older app versions and were removed.
-  "loom",
-  "outlook",
+  // oracle-change: The checked Loom and Outlook guides have no timing section.
   // oracle-change: The checked Manus guide has no timing section at all, which is tested below.
   // oracle-change: The checked TinyPNG guide has no timing section, which is tested with the other photo guides.
 ])("keeps %s checks without publishing an ineligible timing", (slug) => {

@@ -52,7 +52,6 @@ export const comparedFiles: Partial<Record<string, Files>> = {
   solidworks: { format: "SLDPRT", own: true, tested: "STEP" },
   "substance-3d-designer": { format: "SBS", own: true },
   "substance-3d-painter": { format: "SPP", own: true },
-  superhuman: { format: "email", own: false },
   tinypng: { format: "images", own: false },
   tldraw: { format: ".tldr", own: true },
   todoist: { format: "CSV", own: false },

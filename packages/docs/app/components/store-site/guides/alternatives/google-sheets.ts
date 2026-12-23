@@ -11,8 +11,6 @@ export const googleSheetsAlternatives: AlternativesGuide = {
   lead: "Google Sheets is already free, so the reason to leave is rarely the price. More often you want your files on your own computer, or a spreadsheet you can change. We compared it with **GridCraft** and **Univer Sheets** to see what you’d gain, and what your team would lose.",
   overview:
     "**Neither replaces Google Sheets for a team that edits together.** GridCraft suits the spreadsheets only you use. Univer Sheets is for developers who want a spreadsheet inside their own app.",
-  heroNote:
-    "Univer Sheets can’t open the file, so we put the data in with code.",
   original: {
     intro:
       "The spreadsheet from Google that **a whole team can open from one link**.",
@@ -203,11 +201,10 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         "A free, open-source spreadsheet that **developers can put inside their own web apps**.",
       slides: [
         {
-          src: "/store-preview/guides/google-sheets/class-data-univer.webp",
-          alt: "The same class list rebuilt in Univer Sheets",
+          src: "/store-preview/guides/univer/univer-sales.webp",
+          alt: "A sales list in Univer Sheets with orange data bars, and three formulas beside it",
           caption:
-            "The same class list in Univer Sheets. **The open-source version can’t open Excel files, so we put the data in with code.**",
-          credit: sample,
+            "A sales list in **Univer Sheets**, with orange data bars and three formulas beside it.",
         },
       ],
       review: {
@@ -219,7 +216,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Working together costs money.** Live editing and version history are both in the paid version, which starts at $99 a month.",
-          "**You can’t open your downloaded Google Sheets in it.** The open-source version doesn’t read Excel files, and it has no charts. Both need the paid version.",
+          "**You can’t open your downloaded Google Sheets in it.** The open-source version doesn’t read Excel files, and it has no charts. Both need the paid version. The data in our picture was added with code.",
           "**Setting it up takes patience.** Developers have reported errors along the way and wished for better documentation.",
         ],
         quotes: [
