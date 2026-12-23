@@ -647,10 +647,11 @@ async function directoryFailure(
       audience,
     });
   }
+  const detail = registryErrorDetail(body);
   return workspaceAppAccessUnavailable(reason, {
     upstreamStatus: response.status,
     audience,
-    detail: registryErrorDetail(body),
+    ...(detail === undefined ? {} : { detail }),
   });
 }
 
