@@ -137,29 +137,23 @@ export const midjourneyAlternatives: AlternativesGuide = {
       bad: "The first hour is hard. You'll meet a canvas of connected boxes, download a model of several gigabytes and learn new words. **A slow computer or too little memory will spoil the fun.**",
       slides: [
         {
-          src: "/store-preview/guides/midjourney/photo-recipe-comfyui.webp",
-          alt: "A ComfyUI canvas with six connected steps that resize, sharpen and outline a photo of a snowy egret",
+          src: "/store-preview/apps/comfyui.webp",
+          alt: "A ComfyUI canvas with connected steps on the right and the finished picture, a purple bottle, on the left",
           caption:
-            "Each box in ComfyUI is one step. This recipe sharpens a photo and also draws its outline, which a picture model can follow. Photo: NASA/Kennedy Space Center.",
-        },
-        {
-          src: "/store-preview/guides/midjourney/same-recipe-more-photos-comfyui.webp",
-          alt: "The same ComfyUI recipe run on several bird photos, with results listed on the left",
-          caption:
-            "Change the photo and keep the recipe. ComfyUI lists each result on the left. Photos: NASA/Kennedy Space Center.",
-        },
-        {
-          src: "/store-preview/guides/midjourney/mask-editor-comfyui.webp",
-          alt: "ComfyUI's mask editor with the dark water beside a snowy egret painted over in pale gray",
-          caption:
-            "In ComfyUI's mask editor, you paint over the part you want to change and leave the rest alone. Photo: NASA/Kennedy Space Center.",
+            "Each box in ComfyUI is one step. The lines carry the work from the model and the words to the finished picture.",
+          width: 1200,
+          height: 952,
+          credit: {
+            text: "Picture: ComfyUI’s tutorials",
+            href: "https://docs.comfy.org/",
+          },
         },
       ],
       review: {
         intro:
           "ComfyUI looks more like a wiring diagram than an art app. Each box does one job, such as loading a photo or writing the description, and you join them with lines. **Press Run and the picture moves from box to box until it’s done.**",
         good: [
-          "**A saved picture brings its recipe back.** Drop it onto an empty canvas and every step and setting returns. When we reopened a photo edit this way, the result was exactly the same.",
+          "**A saved picture brings its recipe back.** Drop it onto an empty canvas and every step and setting returns.",
           "**You only work it out once.** Swap in the next photo, press Run, and every step repeats.",
           "**Nobody’s watching or counting.** Once a model is on your computer, you can work with the internet off and make as many pictures as you like.",
         ],

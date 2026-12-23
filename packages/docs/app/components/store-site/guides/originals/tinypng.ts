@@ -6,26 +6,12 @@ export const tinypng: OriginalGuide = {
   name: "TinyPNG",
   icon: "/store-preview/brands/tinypng.png",
   window: {
-    src: "/store-preview/guides/tinypng/batch-tinypng.webp",
+    src: "/store-preview/guides/tinypng/butterfly-tinypng.webp",
     width: 2200,
     height: 1375,
-    alt: "TinyPNG after shrinking 20 pictures by 69 percent, with a list of the results",
+    alt: "A butterfly photo in TinyPNG's results, 84 percent smaller at 220 KB",
   },
   slides: [
-    {
-      src: "/store-preview/guides/tinypng/batch-tinypng.webp",
-      alt: "TinyPNG after shrinking 20 pictures by 69 percent, with a list of the results",
-      caption:
-        "TinyPNG lists each picture with its new size, **and one button downloads them all**.",
-      width: 2200,
-      height: 1375,
-      credit: {
-        text: "Birds: NASA/Glenn Benson. Pattern: Connected Interaction Kit, TU Delft",
-        href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
-        license:
-          "https://github.com/id-studiolab/Connected-Interaction-Kit/blob/main/LICENSE",
-      },
-    },
     {
       src: "/store-preview/guides/tinypng/butterfly-tinypng.webp",
       alt: "A butterfly photo in TinyPNG's results, 84 percent smaller at 220 KB",

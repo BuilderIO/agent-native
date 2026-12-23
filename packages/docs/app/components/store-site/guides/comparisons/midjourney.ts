@@ -57,7 +57,6 @@ export const midjourney: GuideData = {
           "https://docs.midjourney.com/hc/en-us/articles/32604356340877-Seeds",
           "https://github.com/Comfy-Org/ComfyUI/blob/master/nodes.py",
         ],
-        tested: [1],
       },
       {
         id: "choose-your-model",
@@ -78,7 +77,6 @@ export const midjourney: GuideData = {
           "https://docs.midjourney.com/hc/en-us/articles/33390732264589-Creating-on-Web",
           "https://github.com/Comfy-Org/ComfyUI#readme",
         ],
-        tested: [1],
       },
       {
         id: "keep-pictures-private",
@@ -99,7 +97,6 @@ export const midjourney: GuideData = {
           "https://docs.midjourney.com/hc/en-us/articles/32083055291277-Terms-of-Service",
           "https://github.com/Comfy-Org/ComfyUI#readme",
         ],
-        tested: [1],
       },
       {
         id: "pictures-from-a-description",
@@ -234,5 +231,5 @@ export const midjourney: GuideData = {
   takeaway:
     "Keep Midjourney if you want ideas. Mood boards, book covers, slides and gifts are what it does best, and nobody has to learn anything first.\n\nChoose ComfyUI if you make pictures as part of a job. A shop with two hundred products, a private project or a style that must stay the same is worth the harder start. You also need a computer with a strong graphics card, or a recent Mac with plenty of memory and some patience. If you don't have one, compare Comfy Cloud's $20 plan with Midjourney's $30 one. Adding models of your own to Comfy Cloud takes the $35 plan.\n\nUse both if you can. Find the look in Midjourney, then bring the picture into ComfyUI to edit and repeat it. **Before you cancel, rebuild one picture you really use.** If you get there in a weekend, you won't miss the bill.",
   method:
-    "We compared what each product offers from its own documentation, ran ComfyUI 0.49.0 on a Mac to edit photos and read firsthand reports from people who use them. We didn't buy a Midjourney plan, so we haven't tested how closely it follows reference pictures. It has no free trial and its terms rule out automated use, so there's no speed grade for either product.\n\nIn ComfyUI, we built a six-step recipe for photos and saved a picture. Dropping that picture on an empty canvas brought back all six steps and their settings. The same recipe also worked on five more photos. It didn't use a picture model. We haven't yet made a picture from words.\n\nThe bird photos are by NASA's Kennedy Space Center. The Midjourney pictures were made and shared by Dennis Sylvester Hurd and Chikorita on Flickr and Wikimedia Commons, with older versions. We didn't make them, and they don't show what the newest version can do.\n\nLast updated December 2026.",
+    "We compared what each product offers from its own documentation and read firsthand reports from people who use them. For ComfyUI, that’s version 0.49.0. We didn't buy a Midjourney plan, so we haven't tested how closely it follows reference pictures. It has no free trial and its terms rule out automated use, so there's no speed grade for either product.\n\nWe haven't yet made a picture from words in ComfyUI. Its picture on this page comes from its makers’ own tutorials. The Midjourney pictures were made and shared by Dennis Sylvester Hurd and Chikorita on Flickr and Wikimedia Commons, with older versions. We didn't make them, and they don't show what the newest version can do.\n\nLast updated December 2026.",
 };

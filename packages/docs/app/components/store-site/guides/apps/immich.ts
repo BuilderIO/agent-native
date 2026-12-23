@@ -13,10 +13,10 @@ export const immich: AppGuide = {
   reason:
     "Immich is built to work like Google Photos, while your originals stay on your own drive. It suits people with a big library and the patience to look after a small server.",
   window: {
-    src: "/store-preview/guides/immich/timeline-immich.webp",
+    src: "/store-preview/guides/google-photos/photo-immich.webp",
     width: 2200,
     height: 1375,
-    alt: "Immich's photo timeline in a browser, with albums, favorites and the map down the left and years down the right",
+    alt: "A bridge photo open in Immich, with its date, camera and a small map on the right",
   },
   verdict: {
     intro:
@@ -34,10 +34,23 @@ export const immich: AppGuide = {
   },
   slides: [
     {
-      src: "/store-preview/guides/immich/timeline-immich.webp",
-      alt: "A satellite photo of mountains above rows of wildlife photos in Immich's timeline, with years down the right side",
+      src: "/store-preview/guides/google-photos/photo-immich.webp",
+      alt: "A bridge photo open in Immich, with its date, camera and a small map on the right",
       caption:
-        "Immich puts your newest photos first, with the years down the side. Photos: NASA.",
+        "Open a photo in Immich to see when and where it was taken, and with which camera.",
+      credit: {
+        text: "Photo: Wilfredo Rodríguez, CC0. Map: OpenStreetMap",
+        href: "https://commons.wikimedia.org/wiki/File:General_Rafael_Urdaneta_Bridge_view_from_the_lake_to_Cabimas_side.jpg",
+      },
+    },
+    {
+      src: "/store-preview/guides/google-photos/edit-immich.webp",
+      alt: "Immich's photo editor with buttons to rotate and flip, and a list of crop shapes",
+      caption: "Immich's editor can crop, rotate and flip, and that's all.",
+      credit: {
+        text: "Photo: Wilfredo Rodríguez, CC0",
+        href: "https://commons.wikimedia.org/wiki/File:General_Rafael_Urdaneta_Bridge_view_from_the_lake_to_Cabimas_side.jpg",
+      },
     },
   ],
   headline: "How does Immich compare with Google Photos on screen?",
@@ -142,30 +155,20 @@ export const immich: AppGuide = {
           images: [
             {
               label: "Immich",
-              detail: "a shared album",
               src: "/store-preview/guides/immich/shared-album-immich.webp",
               alt: "A shared Immich album with an arrow pointing to the Share button at the top",
               width: 1636,
               height: 1908,
             },
-            {
-              label: "Immich",
-              detail: "making a link",
-              src: "/store-preview/guides/immich/share-link-immich.webp",
-              alt: "Immich's window for sharing an album by link, with a password, an end date and a switch for guest uploads",
-              width: 2200,
-              height: 1375,
-            },
           ],
         },
       ],
       credit: [
-        "First picture: ",
+        "Picture: ",
         {
           text: "Immich's sharing guide",
           href: "https://docs.immich.app/features/sharing",
         },
-        ". Photos in the second: NASA.",
       ],
     },
   ],
