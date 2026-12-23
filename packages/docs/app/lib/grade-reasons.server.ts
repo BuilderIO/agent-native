@@ -602,8 +602,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We couldn’t verify three comparable tasks in both editors while signed out, so we left speed ungraded.",
-        status: "Not tested",
+          "We stopped setting up a speed test after a request from dbdiagram.io’s page got a “too many requests” response, so neither has a speed grade.",
+        status: "Can't test yet",
       },
       "User feedback": {
         sentence:
@@ -619,8 +619,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We couldn’t verify three comparable tasks in both editors while signed out, so we left speed ungraded.",
-        status: "Not tested",
+          "We stopped setting up a speed test after a request from dbdiagram.io’s page got a “too many requests” response, so neither has a speed grade.",
+        status: "Can't test yet",
       },
       "User feedback": {
         sentence:
@@ -2865,8 +2865,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We couldn’t verify three comparable tasks in both editors while signed out, so we left speed ungraded.",
-        status: "Not tested",
+          "We stopped setting up a speed test after a request from dbdiagram.io’s page got a “too many requests” response, so neither has a speed grade.",
+        status: "Can't test yet",
       },
       "User feedback": {
         sentence:
@@ -2882,8 +2882,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We couldn’t verify three comparable tasks in both editors while signed out, so we left speed ungraded.",
-        status: "Not tested",
+          "We stopped setting up a speed test after a request from dbdiagram.io’s page got a “too many requests” response, so neither has a speed grade.",
+        status: "Can't test yet",
       },
       "User feedback": {
         sentence:
