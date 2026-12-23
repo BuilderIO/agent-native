@@ -18,6 +18,8 @@ export type Trial = {
   summary: string;
   method: string;
   source: string;
+  /** What readers need to know beside an app’s speed grade, by app. */
+  gradeNotes?: Partial<Record<string, string>>;
   runs: {
     app: string;
     tasks: {
@@ -41,6 +43,7 @@ export type Feedback = {
   sources: {
     label: string;
     counts: [number, number, number];
+    reviewYears?: string;
     graded?: boolean;
     /** Collected and labeled again under the final grade rule. */
     rechecked?: boolean;

@@ -5,15 +5,15 @@ import type { ReviewQuote } from "../types";
 /** What people say about HyperFrames, most useful first. */
 export const hyperframesHighlights: ReviewQuote[] = [
   {
-    kind: "bad",
-    text: "It produced a narrated video that follows the post scene by scene, uses the post’s own numbers, and credits the dataset from a one-sentence prompt, although it took six more prompts and almost four hours of agent time to get to a version I was happy with.",
-    source: "blog.terenceluk.com, 2026",
-    url: "https://blog.terenceluk.com/2026/12/hyperframes-blog-post-to-video.html",
+    kind: "good",
+    text: "It needed a lot of polishing after that, but the start was the 80% I needed to make this feel possible.",
+    source: "Hacker News, 2026, on a video for their own app",
+    url: "https://news.ycombinator.com/item?id=50121790",
   },
   {
     kind: "bad",
-    text: "The first full episode was 4 minutes 53 seconds, 8,787 frames. The render stopped moving at frame 5,660.",
-    source: "Indie Core Dev, 2026",
-    url: "https://www.indiecore.net/blog/hyperframes-html-video-render-speed-and-stalled-workers/",
+    text: "…editing in timeline is painfully slow - and it is still useful for small edits as you know.",
+    source: "GitHub, 2026, on Linux",
+    url: "https://github.com/heygen-com/hyperframes/issues/6927",
   },
 ];

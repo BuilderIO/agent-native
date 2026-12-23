@@ -188,6 +188,12 @@ Set a stable `BETTER_AUTH_SECRET` to sign sessions. Generate it once with
 also need `A2A_SECRET` to sign requests between apps and hand work to
 background processes. See the [environment reference](/docs/deployment-environment-variables).
 
+New apps set `diagnostics.failOnBuild` to `"hosted"` in `agent-native.json`.
+On Netlify, Vercel, Render and Koyeb, the production build stops if a required
+setting is missing, the database is local or `AUTH_DISABLED` is on. Local builds
+and other hosts only warn.
+Set the option to `false` to always warn or `true` to fail on any issue.
+
 ### Run migrations
 
 Run `pnpm migrate:production` from the standalone app folder against the

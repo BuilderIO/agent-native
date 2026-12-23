@@ -15,7 +15,7 @@ import { development } from "./store-development";
 import { Development } from "./store-development-chart";
 import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
-import { EditorWindows } from "./store-editor-windows";
+import { EditorWindows, heroGrid, heroText } from "./store-editor-windows";
 import { appIcon, EvenIcon } from "./store-even-icon";
 import { PsdFidelity } from "./store-file-fidelity";
 import { guideScore } from "./store-file-results";
@@ -120,6 +120,10 @@ export function StoreReview({
           ),
     },
   ];
+  // One picture has no name under it, so the other app's never stands alone.
+  const hero = editors.flatMap(({ name, icon, shot }) =>
+    windows[0] && shot ? [{ name, icon, shot, alt: shot.alt }] : [],
+  );
   const galleries = editors.filter(({ slides }) => slides.length > 0);
   const { verdict } = review;
   const products = [
@@ -145,8 +149,8 @@ export function StoreReview({
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
         <GridInner className="flex flex-col gap-10 px-[var(--b-hero-px)] py-[var(--spacing-12)] md:gap-14">
-          <header className="grid items-center gap-8 md:grid-cols-2">
-            <div className="flex min-w-0 flex-col gap-5">
+          <header className={heroGrid(hero.length)}>
+            <div className={heroText(hero.length)}>
               <EvenIcon src={appIcon(app)} size={72} />
               <h1 className="m-0 text-balance text-[clamp(2.25rem,4.5vw,4.5rem)] font-medium leading-[1.06] tracking-[-0.04em]">
                 {app.name}
@@ -176,11 +180,7 @@ export function StoreReview({
                 )}
               </div>
             </div>
-            <EditorWindows
-              windows={editors.flatMap(({ name, icon, shot }) =>
-                shot ? [{ name, icon, shot, alt: shot.alt }] : [],
-              )}
-            />
+            {hero.length > 0 && <EditorWindows windows={hero} />}
           </header>
           <GradeTable
             products={products}

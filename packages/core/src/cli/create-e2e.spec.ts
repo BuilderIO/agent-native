@@ -1381,7 +1381,10 @@ describe("workspace scaffold — required packages", { timeout: 60000 }, () => {
       JSON.parse(
         fs.readFileSync(path.join(wsDir, "agent-native.json"), "utf-8"),
       ),
-    ).toMatchObject({ doctor: { failOnBuild: true } });
+    ).toMatchObject({
+      doctor: { failOnBuild: true },
+      diagnostics: { failOnBuild: "hosted" },
+    });
     expect(fs.readFileSync(path.join(wsDir, "AGENTS.md"), "utf-8")).toContain(
       "Guarded verification",
     );
@@ -1391,7 +1394,10 @@ describe("workspace scaffold — required packages", { timeout: 60000 }, () => {
       JSON.parse(
         fs.readFileSync(path.join(appDir, "agent-native.json"), "utf-8"),
       ),
-    ).toMatchObject({ doctor: { failOnBuild: false } });
+    ).toMatchObject({
+      doctor: { failOnBuild: false },
+      diagnostics: { failOnBuild: "hosted" },
+    });
     expect(fs.readFileSync(path.join(appDir, "AGENTS.md"), "utf-8")).toContain(
       "Guarded verification",
     );
@@ -1519,6 +1525,16 @@ describe("workspace add-app scaffold", { timeout: 60000 }, () => {
     expect(readPkg(wsDir).dependencies?.["drizzle-orm"]).toBeDefined();
     const dispatchPkg = readPkg(path.join(wsDir, "apps", "dispatch"));
     expect(dispatchPkg.name).toBe("dispatch");
+    expect(
+      JSON.parse(
+        fs.readFileSync(
+          path.join(wsDir, "apps", "dispatch", "agent-native.json"),
+          "utf8",
+        ),
+      ),
+    ).toMatchObject({
+      diagnostics: { failOnBuild: "hosted" },
+    });
     expect(
       fs.existsSync(path.join(wsDir, "apps", "dispatch", "package.json")),
     ).toBe(true);
