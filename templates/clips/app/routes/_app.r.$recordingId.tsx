@@ -830,8 +830,11 @@ export default function RecordingPage() {
   const agentPanelContentRef = useRef<HTMLDivElement | null>(null);
   const focusAgentComposerRef = useRef(false);
   const selectionHandoffRevisionRef = useRef(0);
+  const cancelComposerFocusRef = useRef<(() => void) | null>(null);
   const focusAgentComposer = useCallback(() => {
+    cancelComposerFocusRef.current?.();
     const focus = (attempt = 0) => {
+      cancelComposerFocusRef.current = null;
       const composer = agentPanelContentRef.current?.querySelector<HTMLElement>(
         ".ProseMirror, textarea",
       );
@@ -843,9 +846,13 @@ export default function RecordingPage() {
         composer.focus();
         return;
       }
-      if (attempt < 40) window.setTimeout(() => focus(attempt + 1), 50);
+      if (attempt < 40) {
+        const timer = window.setTimeout(() => focus(attempt + 1), 50);
+        cancelComposerFocusRef.current = () => window.clearTimeout(timer);
+      }
     };
-    requestAnimationFrame(() => focus());
+    const frame = requestAnimationFrame(() => focus());
+    cancelComposerFocusRef.current = () => cancelAnimationFrame(frame);
   }, []);
 
   const [panel, setPanel] = useState<SidePanel | null>("comments");
@@ -855,6 +862,7 @@ export default function RecordingPage() {
   useEffect(
     () => () => {
       selectionHandoffRevisionRef.current += 1;
+      cancelComposerFocusRef.current?.();
     },
     [],
   );
