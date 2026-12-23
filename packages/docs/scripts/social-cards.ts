@@ -45,6 +45,7 @@ export const textOnlyKeys = new Set([
   "apps/effectcraft",
   "apps/excalidraw",
   "apps/ghostty",
+  "apps/graphviz",
   "apps/hyperframes",
   "apps/immich",
   "apps/jsoncrack",
@@ -53,6 +54,7 @@ export const textOnlyKeys = new Set([
   "apps/mail",
   "apps/materialcraft",
   "apps/memos",
+  "apps/mermaid",
   "apps/notecraft",
   "apps/open-webui",
   "apps/opendesign",
@@ -60,7 +62,6 @@ export const textOnlyKeys = new Set([
   "apps/plannotator",
   "apps/posthog",
   "apps/presenton",
-  "apps/rustyfiles",
   "apps/solidcraft",
   "apps/soundcraft",
   "apps/squoosh",
@@ -73,36 +74,45 @@ export const textOnlyKeys = new Set([
   "apps/zen",
   "mods/appflowy-export-markdown",
   "mods/code-server-vertical-tabs",
-  "mods/dbeaver-copy-mermaid",
   "mods/excalidraw-export-grid",
   "mods/excalidraw-highlight-words",
   "mods/excalidraw-paste-table",
   "mods/excalidraw-tidy-diagram",
   "mods/figcraft-classic-tools",
-  "mods/figcraft-compare-gaps",
-  "mods/figcraft-simulate-colorblindness",
   "mods/figcraft-stress-test-text",
-  "mods/ghostty-toggle-tabs",
   "mods/hyperframes-linked-narration",
   "mods/openpencil-merge-shades",
   "mods/openpencil-remap-fonts",
   "mods/openpencil-simulate-colorblindness",
+  "mods/openpencil-spacing-guides",
   "mods/openpencil-stress-test-text",
   "mods/openslide-print-handouts",
-  "mods/pdfcraft-compare-ocr",
   "mods/squoosh-limit-size",
   "mods/svgedit-merge-shades",
   "mods/zen-snooze-tabs",
-  "reviews/concat",
-  "reviews/freecad",
-  "reviews/kdenlive",
-  "reviews/librecad",
-  "reviews/marktext",
   "reviews/onlyoffice",
-  "reviews/qcad",
-  "reviews/shotcut",
   "reviews/vikunja",
-  "reviews/zettlr",
+]);
+// Guides that share a title-only card until a picture is cleared. Every other guide needs a picture card.
+export const titleOnlyGuides = new Set([
+  "after-effects",
+  "amplitude",
+  "chatgpt",
+  "gmail",
+  "google-calendar",
+  "google-photos",
+  "loom",
+  "lucidchart",
+  "miro",
+  "notion",
+  "omnigraffle",
+  "solidworks",
+  "superhuman",
+  "tinypng",
+  "tldraw",
+  "todoist",
+  "typora",
+  "vs-code",
 ]);
 const benchmarkApps = ["photocraft", "texturecraft", "filmcraft", "gridcraft"];
 const frameworkPicture = "/store-preview/framework/calendar/family.webp";
@@ -115,6 +125,8 @@ export interface SocialCard {
   subtitle?: string | undefined;
   icon?: string | undefined;
   pictures: string[] | null;
+  /** An earlier finished card, relative to the public folder. */
+  kept?: string | undefined;
   glow?: string | undefined;
 }
 
@@ -201,6 +213,16 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
     const featured = cover ? allowed : apps;
     const names = featured.slice(0, 2).map((app) => app.name);
     const icon = guide && brandIcon(guide.slug);
+    const earlier = guide && `../scripts/guide-cards/${guide.slug}.jpg`;
+    const kept =
+      !cover && earlier && existsSync(join(publicDir, earlier))
+        ? earlier
+        : undefined;
+    if (!cover && !kept && !(guide && titleOnlyGuides.has(guide.slug))) {
+      throw new Error(
+        "Missing picture card for " + (guide?.path ?? alternativesPath),
+      );
+    }
     yield {
       path: guide?.path ?? alternativesPath,
       key: guide?.slug ?? "index",
@@ -214,6 +236,7 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
           : names.join(" and ") || undefined,
       icon: icon && existsSync(join(publicDir, icon)) ? icon : undefined,
       pictures: cover ? [picture(cover.id)] : null,
+      kept,
       glow: cover ? byApp[cover.id]?.style["--night-c"] : undefined,
     };
   }

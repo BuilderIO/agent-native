@@ -1,7 +1,7 @@
 import { expect, it, vi } from "vitest";
 
 import { cardVersion, fitText } from "../../../scripts/render-social-card";
-import { socialCards } from "../../../scripts/social-cards";
+import { socialCards, titleOnlyGuides } from "../../../scripts/social-cards";
 import { loader, meta } from "../../routes/apps.alternatives.$slug";
 import { agentNativeSocialImageUrl } from "../../seo";
 import { canonicalPathForPath } from "../docs-seo";
@@ -21,7 +21,7 @@ vi.mock("../../lib/social-card.server", async () => {
   const cards = new Map(
     Array.from(socialCards("public"), (card) => [
       card.path,
-      card.pictures
+      card.pictures || card.kept
         ? "https://www.agent-native.com/store-preview/social/" +
           card.key +
           ".jpg?v=test"
@@ -40,6 +40,19 @@ it("invalidates the URL when picture bytes change and rejects unbreakable titles
     cardVersion(card, [Buffer.from("second")]),
   );
   expect(() => fitText("W".repeat(40), 600)).toThrow("Cannot fit");
+});
+
+it("gives every guide a picture card except the listed title-only ones", () => {
+  const cards = new Map(
+    Array.from(socialCards("public"), (card) => [card.key, card]),
+  );
+  const withoutPicture = alternatives
+    .map(({ slug }) => slug)
+    .filter((slug) => {
+      const card = cards.get(slug);
+      return !card?.pictures && !card?.kept;
+    });
+  expect(withoutPicture.sort()).toEqual([...titleOnlyGuides].sort());
 });
 
 it("capitalizes card subtitles while preserving product names", () => {
@@ -114,9 +127,10 @@ it("shares the right large card without duplicating the root canonical or Open G
     expect(page.title).not.toContain("and user feedback");
     const card = cards.get(slug ?? "index");
     if (!card) throw new Error("Missing card for " + pathname);
-    const image = card.pictures
-      ? site + "/store-preview/social/" + card.key + ".jpg?v=test"
-      : agentNativeSocialImageUrl(card.title, card.subtitle);
+    const image =
+      card.pictures || card.kept
+        ? site + "/store-preview/social/" + card.key + ".jpg?v=test"
+        : agentNativeSocialImageUrl(card.title, card.subtitle);
     const canonical = site + canonicalPathForPath(pathname);
     expect(canonical).toBe(site + pathname);
     expect(head).toContainEqual({

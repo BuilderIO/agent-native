@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import {
   rmSync,
   copyFileSync,
@@ -38,6 +39,16 @@ for (const key of textOnlyKeys) {
 }
 for (const card of cards) {
   try {
+    if (card.kept) {
+      const jpg = read(card.kept);
+      const path = folder + card.key + ".jpg";
+      mkdirSync(dirname(join(publicDir, path)), { recursive: true });
+      writeFileSync(join(publicDir, path), jpg);
+      const hash = createHash("sha256").update(jpg).digest("hex").slice(0, 16);
+      manifest[card.path] = path + "?v=" + hash;
+      console.log("Kept card", card.path);
+      continue;
+    }
     if (card.pictures === null) {
       if (!card.subtitle?.trim() || card.subtitle.length > maxTextSubtitle) {
         throw new Error(

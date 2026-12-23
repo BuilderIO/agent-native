@@ -71,7 +71,7 @@ function servesCard(
   image: string | undefined,
 ) {
   if (!image) return false;
-  if (!card.pictures)
+  if (!card.pictures && !card.kept)
     return new URL(image).searchParams.get("title") === card.title;
   if (!/\.jpg\?v=[a-f0-9]{16}$/.test(image)) return false;
   const file = path.join(publicDir, image.replace(/\?.*$/, ""));
