@@ -28,7 +28,7 @@ export const openpencil: AppGuide = {
     bad: [
       "**Clients can’t click through your design.** There’s no way to link one screen to the next yet. Its makers say menus and switches can work in a preview, and that you can present slides, but neither walks someone through an app. FigCraft and Figma can both play a prototype.",
       "**Check how a design looks before you rely on it.** Fewer than half of the designs we tried looked right. Most of the trouble was in files from 2022 or earlier, and in newer ones that came out with stripes. That was version 0.18.0, and its makers say the 0.19.0 beta fixes the stripes. A food app showed blank spaces where its photos should be. The photos were still in the file. FigCraft showed them, so try your older files there.",
-      "**It’s missing tools you’d want for a design system.** You can’t search and replace text across a design or create new text and color styles. Two big kits didn’t open for us. One was a government design system, and the other wouldn’t open until we gave it more memory. If you work with shared Figma libraries, those don’t connect either.",
+      "**It’s missing tools you’d want for a design system.** You can’t search and replace text across a design or create new text and color styles. A government design system wouldn’t open. Another big kit opened only after we gave it more memory. If you work with shared Figma libraries, those don’t connect either.",
     ],
   },
   edition:

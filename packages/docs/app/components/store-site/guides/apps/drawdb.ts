@@ -17,7 +17,7 @@ export const drawdb: AppGuide = {
       "drawDB is a drawing board that understands databases. Each table is a card you can change by clicking or typing, lines show which tables belong together, and it can write the SQL that creates them. You can do all of that without signing in, so **it suits one person with a design to work out**.",
     good: [
       "**You don’t have to start over.** Open your dbdiagram.io text and the tables, links, colors and column notes come with it. You can also begin from a SQL file, or from a query you run on a database you already have.",
-      "**It checks your work.** drawDB warns you about slips such as a table with no primary key. The PostgreSQL code it wrote created every table, key and link in an empty database.",
+      "**It checks your work.** drawDB warns you about slips such as a table with no primary key. Its PostgreSQL code created every table, key and link in an empty database.",
       "**It can tidy up after you.** Choose one of five layouts and drawDB arranges the tables. Then gather the ones that belong together into areas and color their headers, which dbdiagram.io charges for.",
       "**You can find your way around a big design.** We opened one with more than 150 tables. That’s far too many to read at once, but there’s a search box and a list of every table.",
     ],
