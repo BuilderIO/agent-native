@@ -271,8 +271,8 @@ it.each(reviews)(
       photo ? "curves-photoshop-window.webp" : "riviera-photoshop.webp",
     );
     expect(csv).not.toContain(photo ? "Compositor" : "PhotoCraft");
-    expect(html.includes("Duplicate a layer")).toBe(!photo);
-    expect(html.includes("Save a layered PSD")).toBe(photo);
+    // oracle-change: Jobs that take every app under a second are off the page.
+    expect(html).not.toMatch(/Duplicate a layer|Save a layered PSD/);
     // The review and the alternatives page read the same grade.
     const { score: overall, values } = guideScore(report.score);
     // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.

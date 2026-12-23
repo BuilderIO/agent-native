@@ -43,19 +43,15 @@ export const photoshop: OriginalGuide = {
   guideLink: "Compare free Photoshop alternatives",
   performance: {
     summary:
-      "Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the large PSD, while Compositor 1.9.5 needed just over a second.",
-    scope:
-      "Opening, saving and exporting a 340 MB PSD on one M4 Max. The times don’t cover saving a PSD in Compositor.",
+      "Photoshop and PhotoCraft opened the large PSD in about four tenths of a second, while Compositor 1.9.5 needed just over a second.",
+    scope: "Opening a 340 MB PSD on one M4 Max.",
     method:
-      "We haven’t graded speed. The apps ran in a fixed order, and some times varied by more than 15% from run to run. A fair grade needs at least three of the same tasks timed in Photoshop, PhotoCraft and Compositor, taking turns. The times here are medians of at least three runs, and each small chart compares speed within one task.",
+      "We haven’t graded speed. The apps ran in a fixed order, and some times varied by more than 15% from run to run. A fair grade needs at least three of the same tasks timed in Photoshop, PhotoCraft and Compositor, taking turns. The times here are medians of at least three runs, and each small chart compares speed within one task. We leave out jobs that took every app we timed less than a second, such as writing a PNG.",
     limits:
-      "We tested on one M4 Max with warm caches. Compositor’s times are from version 1.9.5. The fixed order, different zoom levels and low scratch space may have affected the results. PNG timing starts at the final Save confirmation, so it excludes earlier preparation. Photoshop showed a scratch space warning at every launch, and the launch times include that delay.",
+      "We tested on one M4 Max with warm caches. Compositor’s times are from version 1.9.5. The fixed order, different zoom levels and low scratch space may have affected the results. Photoshop showed a scratch space warning at every launch, and the launch times include that delay.",
     evidence: "Test files and measurements",
-    extraEvidence: "Layer shortcut tests",
     shortLabels: {
       "Open a 340 MB PSD": "Open PSD",
-      "Write PNG after Save": "Write PNG",
-      "Save a layered PSD": "Save PSD",
     },
   },
   studies: [

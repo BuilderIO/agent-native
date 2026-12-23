@@ -165,38 +165,7 @@ it("keeps sources and feature cells aligned with the products in each English gu
 });
 
 // oracle-change: The sync, file command and terminal tests moved whole to store-fieldwork-browsers-files and store-fieldwork-code-ai-data.
-it.each([
-  // oracle-change: The checked Figma guide has no timings. The next test keeps them off the page.
-  {
-    slug: "photoshop",
-    apps: ["Photoshop", "Compositor"],
-    times: [
-      [47.569, 133.772],
-      [51.291, 125.666],
-    ],
-  },
-])("shows only the timed pair in the $slug chart", ({ slug, apps, times }) => {
-  const data = storeFieldwork("en-US", slug);
-  assert.isDefined(data?.trial);
-  // oracle-change: Small-image shortcuts are a secondary diagnostic below the native large PSD trial.
-  const trial =
-    slug === "photoshop"
-      ? data.additionalTrials?.find((t) =>
-          t.runs.some((r) =>
-            r.tasks.some((task) => task.task === "Duplicate a layer"),
-          ),
-        )
-      : data.trial;
-  assert.isDefined(trial);
-  expect(trialNames({ trial })).toEqual(apps);
-  expect(matchedTasks(apps, trial).map((row) => row.values)).toEqual(
-    times.map((row) => row.map((v) => expect.closeTo(v, 3))),
-  );
-  expect(speedRatios(apps, trial)).toEqual([null, null]);
-  for (const run of trial.runs)
-    expect(run.tasks.map(({ ms }) => ms.length)).toEqual([6, 6]);
-});
-
+// oracle-change: The checked Figma guide has no timings.
 it("shows no speed chart in the Figma guide", () => {
   const data = storeFieldwork("en-US", "figma");
   assert.isDefined(data?.grid);
@@ -525,37 +494,28 @@ it("shows the recorded database timings without grades in the dbdiagram.io guide
   );
 });
 
-it("uses the same PSD import and PNG write observations for all three native editors", () => {
+it("uses the same PSD import observations for all three native editors", () => {
   const trial = storeFieldwork("en-US", "photoshop")?.trial;
   assert.isDefined(trial);
   const apps = trialNames({ trial });
   expect(apps).toEqual(["Photoshop", "PhotoCraft", "Compositor"]);
   const rows = matchedTasks(apps, trial);
   expect(rows.map((row) => row.task)).toEqual([
+    // oracle-change: Jobs that take every app under a second are off the page.
     "Open a 340 MB PSD",
-    "Write PNG after Save",
   ]);
   expect(rows.map((row) => row.values)).toEqual(
-    [
-      [378.908, 418.804, 1209.352],
-      [215.449, 400.59, 407.583],
-    ].map((r) => r.map((v) => expect.closeTo(v, 3))),
+    [[378.908, 418.804, 1209.352]].map((r) =>
+      r.map((v) => expect.closeTo(v, 3)),
+    ),
   );
   const extras = storeFieldwork("en-US", "photoshop")?.additionalTrials;
   // oracle-change: The editors ran in a fixed order with too much spread, so the
   // times stay on the page without a grade.
   expect(speedRatios(apps, trial, extras)).toEqual([null, null, null]);
-  // Graded, saving a PSD counts for the two editors that ran it, and a geometric
-  // mean combines the three tasks. Compositor skipped one, so it has none.
-  const valid = { ...trial, unranked: false };
-  expect(speedRatios(apps, valid, extras)).toEqual([
-    expect.closeTo((820.844 / 755.542) ** (1 / 3), 4),
-    expect.closeTo(((418.804 / 378.908) * (400.59 / 215.449)) ** (1 / 3), 4),
-    null,
-  ]);
 });
 
-it("keeps launch and the excluded saves separate from the three-editor study", () => {
+it("keeps launch separate from the three-editor study", () => {
   const extra = storeFieldwork("en-US", "photoshop")?.additionalTrials ?? [];
   const launch = extra.find(
     (t) => t.runs[0]?.tasks[0]?.task === "Launch to Open dialog",
@@ -565,12 +525,4 @@ it("keeps launch and the excluded saves separate from the three-editor study", (
   expect(matchedTasks(["Photoshop", "PhotoCraft"], launch)[0]?.values).toEqual([
     3898.734, 1000.68,
   ]);
-  const save = extra.find(
-    (t) => t.runs[0]?.tasks[0]?.task === "Save a layered PSD",
-  );
-  assert.isDefined(save);
-  expect(save.runs[0]?.tasks[0]?.attempts).toBe(5);
-  expect(
-    matchedTasks(["Photoshop", "PhotoCraft"], save).map((r) => r.values),
-  ).toEqual([[820.844, 755.542]]);
 });

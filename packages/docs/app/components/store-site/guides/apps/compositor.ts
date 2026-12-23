@@ -79,7 +79,7 @@ export const compositor: AppGuide = {
   takeaway:
     "**Compositor makes sense for Mac users who design their own graphics.** For a podcast cover or tour poster, you can keep one editable project and export a fresh image for each release. We’d steer clear of Compositor for client PSDs. Even when every layer was present, the color or lettering could change enough to spoil the design.",
   feedback:
-    "Compositor’s performance isn’t graded. The times here cover opening a PSD and writing a PNG, but not saving a PSD.",
+    "Compositor’s performance isn’t graded. The times here cover opening a PSD and starting the app.",
   method: [
     [
       "We used Compositor 2.1.1 for the sample PSDs, cutouts, object removal, the space photo, the city name and the Smart Object template. Our copy ran offline, with update checks and access to ChatGPT’s and Claude’s settings turned off. The timings, moving the sun on the poster, the copy we sent back to Photoshop, the project we saved and reopened, and the other pictures of the window come from version 1.9.5, without those limits. So do the pictures of the space photo and the city name, because 2.1.1 had the same problems.",
@@ -97,11 +97,10 @@ export const compositor: AppGuide = {
   ],
   original: "photoshop",
   performanceText: {
-    scope:
-      "Opening a 340 MB PSD and writing a full-size PNG in Compositor 1.9.5 on one M4 Max. The times don’t cover saving a PSD in Compositor.",
+    scope: "Opening a 340 MB PSD in Compositor 1.9.5 on one M4 Max.",
   },
   performance:
-    "Compositor 1.9.5 took 1.2 seconds to import the layered file, about three times as long as Photoshop. Both wrote identical PNG pixels in under half a second.",
+    "Compositor 1.9.5 took 1.2 seconds to import the layered file, about three times as long as Photoshop. Both wrote identical PNG pixels.",
   stories: [
     {
       kind: "story",

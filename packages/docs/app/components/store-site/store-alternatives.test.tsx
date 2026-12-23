@@ -92,7 +92,7 @@ it("keeps app links and visible switching advice in the generated guides", async
   // oracle-change: The 2027 edition compares free editors across photo and design work.
   expect(html).toContain("Best free Photoshop alternatives in 2027");
   // oracle-change: The timings show without a grade, so the line starts with the tasks.
-  expect(html).toContain("Opening, saving and exporting a 340 MB PSD");
+  expect(html).toContain("Opening a 340 MB PSD");
   // oracle-change: Installed visitors can open the app inside the Get dialog.
   expect(html).not.toContain('href="agentnative-app:');
   expect(html).toContain("layered PSD");
@@ -187,9 +187,10 @@ it("keeps app links and visible switching advice in the generated guides", async
     expect(output).toContain("https://www.photopea.com/");
     // oracle-change: Individual times and sources stay in the expanded chart.
     expect(output).toContain("Open a 340 MB PSD");
-    expect(output).toContain("visual/layers.md");
-    expect(output).toContain("Duplicate a layer");
-    expect(output).toContain("Undo the duplication");
+    // oracle-change: Jobs that take every app under a second are off the page.
+    expect(output).not.toMatch(
+      /visual\/layers\.md|Duplicate a layer|Write PNG after Save/,
+    );
     expect(output).not.toContain("These tasks were timed separately.");
   }
   expect(

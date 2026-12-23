@@ -161,7 +161,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   // oracle-change: Show full editor timings instead of the decoder microbenchmark.
   expect(photo).not.toContain('id="psd-reader"');
   expect(photo).toContain("Open a 340 MB PSD");
-  expect(photo).toContain("Write PNG after Save");
+  // oracle-change: Jobs that take every app under a second are off the page.
+  expect(photo).not.toContain("Write PNG after Save");
   // oracle-change: The checked Claude Code guide leaves out timings of a trivial fix.
   expect(pages.get("claude-code")).not.toContain("Scripted CLI speed");
   expect(pages.get("claude-code")).toContain("https://claude.com/");

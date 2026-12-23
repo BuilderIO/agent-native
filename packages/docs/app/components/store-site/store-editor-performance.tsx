@@ -126,7 +126,7 @@ export function EditorPerformance({
               .filter((t) => t.source.split("#")[0] !== trial.source)
               .map((extra) => (
                 <a key={extra.source} href={extra.source}>
-                  {text.extraEvidence ?? text.evidence}
+                  {text.evidence}
                 </a>
               ))}
             <MeasurementsDownload

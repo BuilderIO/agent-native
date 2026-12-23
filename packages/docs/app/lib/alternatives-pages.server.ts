@@ -765,7 +765,7 @@ export function buildAlternativesPages(
                   ? [
                       "## Performance",
                       "",
-                      "We timed opening, PNG export and saving, but we haven’t graded speed. The apps ran in a fixed order, and some times varied by more than 15% from run to run. The times don’t cover saving a PSD in Compositor. Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the PSD.",
+                      "We timed opening a 340 MB PSD, but we haven’t graded speed. The apps ran in a fixed order, and some times varied by more than 15% from run to run. Photoshop and PhotoCraft took about four tenths of a second, and Compositor 1.9.5 just over a second. We leave out jobs that took every app we timed less than a second, such as writing a PNG.",
                       "",
                     ]
                   : []),

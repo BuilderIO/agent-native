@@ -6,6 +6,8 @@ The test measures how long an open editor takes to display a selected file. We r
 
 We don’t grade speed from these runs. The editors ran in a fixed order, and some tasks varied by more than 15% between the fastest and slowest run without the five runs that calls for. A fair grade needs rounds in which the editors take turns. Launch includes the Photoshop alert, and saving and blur cover only two editors, so those tasks appear separately.
 
+The guide pages leave out jobs that take every app we timed less than a second at the median. PNG export, the layered save in Photoshop and PhotoCraft, the blur and the [layer shortcuts](layers.md) are recorded here only.
+
 | App        | Warm opens in milliseconds         | Median in milliseconds |
 | ---------- | ---------------------------------- | ---------------------: |
 | Photoshop  | 447.897, 349.963, 368.251, 389.565 |                378.908 |
@@ -93,12 +95,20 @@ The script stopped after nine tries, a limit built into it. We raised that limit
 
 ## Rules for the next timing, written down before it ran
 
-We chose these rules late on December 22, after we had worked out the grades that the rounds above would give: B for Photoshop, B for PhotoCraft and C for Compositor.
+We chose these rules late on December 22, after we had worked out the grades that the rounds above would give: B for Photoshop, B for PhotoCraft and C for Compositor. The rule for small differences came from someone who had seen no results, and we took it unchanged.
 
-1. Opening counts for someone already working in the app. Each timed opening comes straight after an untimed opening of a different file in the same app. We also time the first opening after another photo editor has been in front for a minute. That never counts in the grade.
-2. Every group of apps with an opening task follows the same rule.
-3. Saving a PSD counts all of the app’s own waiting: the save panel, Photoshop’s compatibility box, Compositor’s work before the panel, and writing the file.
-4. The new rounds replace all of the rounds above, whatever they show. The end rule and the noise limits stay the same. Up to five valid rounds count. With fewer than three, there’s no speed grade.
+1. **One condition per group.** Every app’s openings in a group are timed in the same condition, and the notes say which. The photo editors are timed while someone is already working in the app: each timed opening comes straight after an untimed opening of a different file in the same app. We also time the first opening after another photo editor has been in front for a minute. That never counts in the grade. In the Excel and PowerPoint groups, the job is starting the app and opening the file, which is a different job and is named that way.
+2. **All of the app’s own waiting counts, in every job.** That includes file panels, save panels, Photoshop’s compatibility box and Compositor’s export window. Typing and clicking don’t count.
+3. **Small differences.** An app within 0.10 seconds of the fastest median gets full credit. Beyond that, its median is divided by the fastest median plus 0.10 seconds. A job that takes every app less than a second at the median comes off the page and out of the grade. At least three jobs must remain. Within 2 points of a cutoff, we work the grade out again leaving out each round in turn, and mark it “borderline” if the letter changes.
+4. **A heavier file.** The same picture on a larger canvas, with fewer layers. In practice we use the lightest of three files where every job takes at least one app 1.5 seconds in two valid rounds. The script answers only yes or no for the whole file, and the file is then fixed.
+5. **A reserve job.** Resizing the whole picture to half its width and height replaces a job that stays too quick on every file, for every app.
+6. **New rounds replace all of the rounds above,** whatever they show. How the end of a job is found and the noise limits stay the same. Up to five valid rounds count. With fewer than three, there’s no speed grade.
+
+| File        | Canvas       | Layers |       Bytes | SHA-256                                                          |
+| ----------- | ------------ | -----: | ----------: | ---------------------------------------------------------------- |
+| Tiles28.psd | 6144 × 4608  |      5 | 509,608,356 | 526e857ae1799634dcb9f9e546b484b82d9ab07f35ddc3c4ee37a7e4072daae6 |
+| Tiles50.psd | 8192 × 6144  |      3 | 603,980,048 | 556986e6e58a3ffe1010538ff7353a0f0455fb6a4307f49a6261719dd8007759 |
+| Tiles79.psd | 10240 × 7680 |      2 | 707,788,998 | c7c75a08b5160990bb2b04a9f80e35d0bf5760ea8c0ecaddcc9ac466afd5c5a5 |
 
 ## Launching the editor
 
