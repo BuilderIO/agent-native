@@ -317,7 +317,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Plan to rebuild part of the edit.** FilmCraft’s import code skips titles, separate audio clips, multicam clips and synced clips in FCPXML.",
-          "**Check gradual slowdowns.** In FilmCraft 0.21.1’s web edition, a script set a clip to slow gradually from 100% to 25% over eight seconds. The preview and the exported MOV both played at normal speed.",
+          "**Check gradual slowdowns.** In Chrome 159, a script set a clip in FilmCraft 0.21.1’s web edition to slow gradually from 100% to 25% over eight seconds. The preview and the exported MOV both played at normal speed.",
           "**Bring your captions.** FilmCraft’s documentation for 0.21.1 says speech recognition is off. A script imported two captions into FilmCraft 0.21.1’s web edition and saved both in a new SRT file.",
         ],
         quotes: [
