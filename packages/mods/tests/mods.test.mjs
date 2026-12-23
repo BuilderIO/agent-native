@@ -3,17 +3,18 @@ import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import {
   cpSync,
+  existsSync,
+  mkdirSync,
   mkdtempSync,
+  readFileSync,
   readdirSync,
+  realpathSync,
   renameSync,
   rmSync,
-  mkdirSync,
-  writeFileSync,
-  readFileSync,
-  existsSync,
-  realpathSync,
   statSync,
+  symlinkSync,
   utimesSync,
+  writeFileSync,
 } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
@@ -2095,20 +2096,32 @@ test("Live Component prints a pasteable command even for shell metacharacters", 
   );
 });
 
-test("a downloaded pnpm starts without a shell", (t) => {
+test("a downloaded pnpm is linked before use", (t) => {
   if (process.platform === "win32") return t.skip("POSIX executables");
   const { home, env } = setup(t);
   const modules = join(home, "npx/node_modules");
   const bin = join(modules, ".bin");
-  const native = join(modules, `@pnpm/exe.${process.platform}-${process.arch}`);
+  const pnpm = join(modules, "pnpm");
   const tools = join(home, "tools");
-  for (const folder of [bin, native, tools])
+  for (const folder of [bin, pnpm, tools])
     mkdirSync(folder, { recursive: true });
   const script = (path, text) => writeFileSync(path, text, { mode: 0o755 });
-  // pnpm 12's launcher has no shebang when npm skips its install script.
-  script(join(bin, "pnpm"), "exit 7\n");
-  script(join(native, "pnpm"), "#!/bin/sh\necho 12.26.0\n");
-  script(join(bin, "node"), "#!/bin/sh\necho v24.22.3\n");
+  // pnpm 12's launcher has no shebang until its install script replaces it.
+  script(join(pnpm, "pnpm"), "exit 7\n");
+  symlinkSync("../pnpm/pnpm", join(bin, "pnpm"));
+  writeFileSync(
+    join(pnpm, "install.js"),
+    `require("node:fs").writeFileSync(
+      require("node:path").join(__dirname, "pnpm"),
+      "#!/bin/sh\\necho 12.26.0\\n",
+    );\n`,
+  );
+  script(
+    join(bin, "node"),
+    `#!/bin/sh
+if [ "$1" = --version ]; then echo v24.22.3; else exec "${process.execPath}" "$@"; fi
+`,
+  );
   script(join(tools, "pnpm"), "#!/bin/sh\necho 1.0.0\n");
   script(join(tools, "npm"), `#!/bin/sh\necho "${bin}:$PATH"\n`);
   const source = new URL("../src/toolchain.ts", import.meta.url).href;
@@ -2122,7 +2135,7 @@ test("a downloaded pnpm starts without a shell", (t) => {
     ],
     { env: { ...env, PATH: tools + ":/usr/bin:/bin" }, encoding: "utf8" },
   );
-  assert.deepEqual(path.split(":").slice(0, 2), [native, bin]);
+  assert.equal(path.split(":")[0], bin);
 });
 
 test("VS Code checks the bundle even on repeat opens and isolates all profile paths", (t) => {

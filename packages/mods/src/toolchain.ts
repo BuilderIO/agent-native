@@ -66,13 +66,16 @@ export function toolEnvironment(
     });
   }
   check(bin && isAbsolute(bin), retry, 1);
-  const path = [bin, process.env.PATH];
-  // Without its install script, pnpm's launcher has no shebang, so macOS cannot
-  // spawn it directly. Prefer the native binary that npm installed beside it.
-  const native = join(bin, "..", "@pnpm", `exe.${platform}-${arch}`);
-  if (manager === "pnpm" && existsSync(join(native, "pnpm")))
-    path.unshift(native);
-  const env = { ...process.env, PATH: path.join(delimiter) };
+  const env = { ...process.env, PATH: bin + delimiter + process.env.PATH };
+  // npm skipped every install script. pnpm needs its own: until it links the
+  // native binary, macOS cannot spawn pnpm and pnpm cannot find its node-gyp.
+  const setup = join(bin, "..", "pnpm", "install.js");
+  if (manager === "pnpm" && existsSync(setup))
+    check(
+      spawnSync(join(bin, "node"), [setup], { cwd: home, env }).status === 0,
+      retry,
+      1,
+    );
   check(
     version("node", env) === "v" + pinned && version(manager, env) === release,
     retry,
