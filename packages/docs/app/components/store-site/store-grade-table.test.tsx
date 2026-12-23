@@ -11,7 +11,7 @@ import { alternatives } from "./store-alternatives-data";
 import { EvenIcon } from "./store-even-icon";
 import { fileGrade, guideScore } from "./store-file-results";
 import { display, letterGrade } from "./store-grade";
-import { gradePanels } from "./store-grade-preview";
+import { gradePanels, PreviewGrades } from "./store-grade-preview";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
 import { featureReportMarkdown } from "./store-photo-report-data";
 import {
@@ -263,7 +263,7 @@ it("counts a category that doesn’t apply as complete, not as missing", () => {
   expect(guideScore({ ...chat, slug: "miro" }).complete).toBe(false);
 });
 
-// oracle-change: An empty column is left out until the first alternative has a grade in it. The original’s own grade isn’t enough.
+// oracle-change: An empty column is left out until the first alternative has a grade in it. The original’s own grade is enough only for Overall and User feedback.
 it("shows a column once one of the alternatives has a grade in it", () => {
   const headers = (view: ReturnType<typeof render>) =>
     view
@@ -303,14 +303,21 @@ it("shows a column once one of the alternatives has a grade in it", () => {
   // On the Miro page nobody has tested PhotoCraft’s files.
   const empty = table({ slug: "miro", performance: null, feedback: null });
   // oracle-change: Overall is there as soon as one app has a score, “so far” or not.
-  expect(headers(empty)).toEqual(["Overall", "Features", "Development"]);
-  expect(empty.container.textContent).not.toContain("Not yet graded");
+  // oracle-change: Photoshop’s user feedback grade is enough to show that column.
+  expect(headers(empty)).toEqual([
+    "Overall",
+    "Features",
+    "User feedback",
+    "Development",
+  ]);
+  // oracle-change: The User feedback column is on show, so PhotoCraft says it has no grade there.
+  expect(cells(empty, "PhotoCraft").at(2)).toBe("Not yet graded");
   expect(
     empty.getByText(
       // oracle-change: Some of these tests aren’t planned, so the line no longer says “yet”.
       // oracle-change: PhotoCraft has a score “so far”, so Overall isn’t in this list.
-      // oracle-change: Photoshop has all three, so the page can’t say they aren’t graded.
-      "Only Adobe Photoshop has compatibility, performance and user feedback grades. Scores marked “so far” use only the grades we have.",
+      // oracle-change: User feedback has its own column now, so only the two hidden grades are named.
+      "Only Adobe Photoshop has compatibility and performance grades. User feedback doesn’t count toward the overall grade yet. Scores marked “so far” use only the grades we have.",
     ),
   ).toBeTruthy();
   cleanup();
@@ -319,6 +326,8 @@ it("shows a column once one of the alternatives has a grade in it", () => {
     "Overall",
     "Features",
     "Compatibility",
+    // oracle-change: Photoshop’s user feedback grade is enough to show that column.
+    "User feedback",
     "Development",
   ]);
   cleanup();
@@ -642,7 +651,7 @@ it("gives an exact 90 its A, however the computer adds it up", () => {
   expect(letterGrade(even.score ?? 0)).toBe("A");
 });
 
-it("says why User feedback is left out when only the original has that grade", () => {
+it("shows User feedback when only the original has that grade, and says why the other has none", () => {
   const product = (
     name: string,
     feedback: number | null,
@@ -667,13 +676,19 @@ it("says why User feedback is left out when only the original has that grade", (
   expect(note(product("Compositor", null, "unsearched"))).toBe(
     others + " We’re still collecting user reports for Compositor.",
   );
-  // oracle-change: Photoshop has a user feedback grade, so the page can’t say it isn’t graded.
-  const general = others + " Only Photoshop has a user feedback grade.";
-  expect(note(product("Compositor", null, "checking"))).toBe(general);
+  // oracle-change: The column is on show with Photoshop’s grade in it, so the note doesn’t repeat it.
+  expect(note(product("Compositor", null, "checking"))).toBe(others);
   // With several alternatives, the sentence would single one out.
   expect(
     note(product("Compositor", null, "few"), product("GIMP", null, "few")),
-  ).toBe(general);
+  ).toBe(others);
+  // Either app’s grade shows the column. Without one, it stays out.
+  const column = (...apps: ReturnType<typeof product>[]) =>
+    gradeCoverage(apps).shown[4];
+  expect(column(original, product("Compositor", null, "few"))).toBe(true);
+  const ungraded = product("Photoshop", null, "few", true);
+  expect(column(ungraded, product("PhotoCraft", 70))).toBe(true);
+  expect(column(ungraded, product("Compositor", null, "few"))).toBe(false);
   expect(feedbackNote([original, product("PhotoCraft", 70)])).toBeUndefined();
   expect(
     feedbackNote([
@@ -681,6 +696,38 @@ it("says why User feedback is left out when only the original has that grade", (
       product("Compositor", null, "few"),
     ]),
   ).toBeUndefined();
+});
+
+it("shows ungraded user feedback once there are enough reports for a bar", () => {
+  const product = appGrades(
+    app,
+    "PhotoCraft",
+    { ...full, feedback: null },
+    undefined,
+    "reports",
+  );
+  const feedback = (positive: number) => {
+    cleanup();
+    const view = render(
+      <PreviewGrades
+        product={product}
+        products={[product]}
+        reports={{
+          name: "PhotoCraft",
+          love: "",
+          miss: "",
+          href: "",
+          sources: [
+            { label: "Reddit", href: "", date: "", counts: [positive, 5, 5] },
+          ],
+        }}
+      />,
+    );
+    return view.container.textContent;
+  };
+  expect(feedback(9)).not.toContain("User feedback");
+  expect(feedback(10)).toContain("User feedbackNot yet graded");
+  expect(feedback(10)).toContain("20 reports");
 });
 
 it("only says a grade is missing when nothing in its column has one", () => {

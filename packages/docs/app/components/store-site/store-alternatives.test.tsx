@@ -718,13 +718,20 @@ it("gives every English comparison a table and sourced questions that start clos
         ),
       ],
       ["Features", true],
-      ...(["Compatibility", "Performance", "User feedback"] as const).map(
+      ...(["Compatibility", "Performance"] as const).map(
         (label, i) =>
           [
             label,
             grades.some(({ cells }) => cells[i + 1]?.value != null),
           ] as const,
       ),
+      // oracle-change: User feedback shows with any app’s grade, the original included.
+      [
+        "User feedback",
+        [originalValues(page.originalScores), ...grades].some(
+          ({ cells }) => cells[3]?.value != null,
+        ),
+      ],
       ["Development", true],
     ] as const;
     expect(

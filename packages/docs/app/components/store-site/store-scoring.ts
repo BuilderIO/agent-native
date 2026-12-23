@@ -521,6 +521,8 @@ export function feedbackNote(products: ProductGrades[]) {
 
 /** These columns stay while they’re empty. Every app is due both grades. */
 const alwaysShown = ["Features", "Development"];
+/** The original’s own grade is enough to show these. */
+const withOriginal = ["Overall", "User feedback"];
 
 /** Says why the apps without a score have none, one sentence per reason. */
 function heldBack(products: ProductGrades[]) {
@@ -534,10 +536,10 @@ function heldBack(products: ProductGrades[]) {
 
 /**
  * Which grades a page shows. Overall comes with the first app that has a score,
- * the original included. Any other column comes with the first alternative that
- * has a grade in it. There the original’s own grade isn’t enough, because
- * there’s nothing to compare it with. The note names it instead, since it can
- * still count toward the original’s Overall.
+ * the original included, and so does User feedback. Any other column comes with
+ * the first alternative that has a grade in it. There the original’s own grade
+ * isn’t enough, because there’s nothing to compare it with. The note names it
+ * instead, since it can still count toward the original’s Overall.
  */
 export function gradeCoverage(products: ProductGrades[], left = notCounted) {
   const lead = products.find(({ original }) => original)?.name;
@@ -547,7 +549,8 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
       original: product.original,
     }));
     const graded = items.some(
-      ({ value, original }) => value != null && (!original || i === 0),
+      ({ value, original }) =>
+        value != null && (!original || withOriginal.includes(label)),
     );
     const applies = items.some((item) => item.applies !== false);
     const shown = applies && (graded || alwaysShown.includes(label));
