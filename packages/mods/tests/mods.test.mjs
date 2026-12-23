@@ -2543,7 +2543,7 @@ test("one-command source plans require each listing's own pinned app revision", 
   }
 });
 
-test("bundled VS Code and FigCraft mods plan offline against their pinned sources", (t) => {
+test("bundled Excalidraw, VS Code and FigCraft mods plan offline against their pinned sources", (t) => {
   const { home, call } = setup(t);
   const data = catalogData(
     JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
@@ -2551,6 +2551,7 @@ test("bundled VS Code and FigCraft mods plan offline against their pinned source
   const objects = join(home, ".agent-native/mods/objects");
   mkdirSync(objects, { recursive: true });
   for (const [app, id, repo] of [
+    ["excalidraw", "excalidraw-run-diagram", "excalidraw/excalidraw"],
     ["vscode", "vscode-canvas", "microsoft/vscode"],
     ["vscode", "vscode-live-component", "microsoft/vscode"],
     ["figcraft", "figcraft-compare-gaps", "storytold/figcraft"],

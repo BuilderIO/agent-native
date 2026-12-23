@@ -1,0 +1,1935 @@
+diff --git a/packages/excalidraw/actions/actionRunDiagram.ts b/packages/excalidraw/actions/actionRunDiagram.ts
+new file mode 100644
+index 000000000..8ae2c315d
+--- /dev/null
++++ b/packages/excalidraw/actions/actionRunDiagram.ts
+@@ -0,0 +1,41 @@
++import { isBindableElement } from "../element/typeChecks";
++import { CODES } from "../keys";
++import type { AppClassProperties, AppState } from "../types";
++import { register } from "./register";
++
++/** the selected shapes a run can start from */
++export const getRunOrigins = (
++  app: AppClassProperties,
++  state: Readonly<AppState>,
++) => {
++  if (
++    state.editingTextElement ||
++    state.newElement ||
++    state.editingLinearElement
++  ) {
++    return [];
++  }
++  const selected = app.scene
++    .getSelectedElements(state)
++    .filter((el) => isBindableElement(el));
++  return app.diagramRunner.originsFrom(selected.map((el) => el.id));
++};
++
++export const actionRunDiagram = register({
++  name: "runDiagram",
++  label: "labels.runDiagram",
++  trackEvent: false,
++  viewMode: true,
++  predicate: (_, state, props, app) => getRunOrigins(app, state).length > 0,
++  perform: (_, state, __, app) => {
++    app.diagramRunner.start(getRunOrigins(app, state));
++    return false;
++  },
++  keyTest: (event, state, _, app) =>
++    event.altKey &&
++    event.shiftKey &&
++    !event.metaKey &&
++    !event.ctrlKey &&
++    event.code === CODES.P &&
++    getRunOrigins(app, state).length > 0,
++});
+diff --git a/packages/excalidraw/actions/index.ts b/packages/excalidraw/actions/index.ts
+index a556bfbea..9b9213c67 100644
+--- a/packages/excalidraw/actions/index.ts
++++ b/packages/excalidraw/actions/index.ts
+@@ -6,6 +6,7 @@ export {
+   actionSendToBack,
+ } from "./actionZindex";
+ export { actionSelectAll } from "./actionSelectAll";
++export { actionRunDiagram } from "./actionRunDiagram";
+ export { actionDuplicateSelection } from "./actionDuplicateSelection";
+ export {
+   actionChangeStrokeColor,
+diff --git a/packages/excalidraw/actions/shortcuts.ts b/packages/excalidraw/actions/shortcuts.ts
+index 451609dff..08c981792 100644
+--- a/packages/excalidraw/actions/shortcuts.ts
++++ b/packages/excalidraw/actions/shortcuts.ts
+@@ -16,6 +16,7 @@ export type ShortcutName =
+       | "copyStyles"
+       | "pasteStyles"
+       | "selectAll"
++      | "runDiagram"
+       | "deleteSelectedElements"
+       | "duplicateSelection"
+       | "sendBackward"
+@@ -70,6 +71,7 @@ const shortcutMap: Record<ShortcutName, string[]> = {
+   copyStyles: [getShortcutKey("CtrlOrCmd+Alt+C")],
+   pasteStyles: [getShortcutKey("CtrlOrCmd+Alt+V")],
+   selectAll: [getShortcutKey("CtrlOrCmd+A")],
++  runDiagram: [getShortcutKey("Shift+Alt+P")],
+   deleteSelectedElements: [getShortcutKey("Delete")],
+   duplicateSelection: [
+     getShortcutKey("CtrlOrCmd+D"),
+diff --git a/packages/excalidraw/actions/types.ts b/packages/excalidraw/actions/types.ts
+index 71ac9f4ab..85e435260 100644
+--- a/packages/excalidraw/actions/types.ts
++++ b/packages/excalidraw/actions/types.ts
+@@ -53,6 +53,7 @@ export type ActionName =
+   | "bringToFront"
+   | "copyStyles"
+   | "selectAll"
++  | "runDiagram"
+   | "pasteStyles"
+   | "gridMode"
+   | "zenMode"
+diff --git a/packages/excalidraw/components/App.tsx b/packages/excalidraw/components/App.tsx
+index cf2ef3ca6..ed20c3f7c 100644
+--- a/packages/excalidraw/components/App.tsx
++++ b/packages/excalidraw/components/App.tsx
+@@ -27,6 +27,7 @@ import {
+   actionSendToBack,
+   actionToggleGridMode,
+   actionToggleStats,
++  actionRunDiagram,
+   actionToggleZenMode,
+   actionUnbindText,
+   actionBindText,
+@@ -408,9 +409,13 @@ import {
+ } from "../cursor";
+ import { Emitter } from "../emitter";
+ import { ElementCanvasButtons } from "../element/ElementCanvasButtons";
++import { DiagramRunner } from "../runDiagram/runner";
++import { parseColor } from "../runDiagram/color";
++import { RunDiagramLayer } from "../runDiagram/RunDiagramLayer";
++import { getRunOrigins } from "../actions/actionRunDiagram";
+ import { COLOR_PALETTE } from "../colors";
+ import { ElementCanvasButton } from "./MagicButton";
+-import { MagicIcon, copyIcon, fullscreenIcon } from "./icons";
++import { MagicIcon, copyIcon, fullscreenIcon, runDiagramIcon } from "./icons";
+ import FollowMode from "./FollowMode/FollowMode";
+ import { Store, CaptureUpdateAction } from "../store";
+ import { AnimationFrameHandler } from "../animation-frame-handler";
+@@ -573,6 +578,7 @@ class App extends React.Component<AppProps, AppState> {
+   public scene: Scene;
+   public fonts: Fonts;
+   public renderer: Renderer;
++  public diagramRunner: DiagramRunner;
+   public visibleElements: readonly NonDeletedExcalidrawElement[];
+   private resizeObserver: ResizeObserver | undefined;
+   private nearestScrollableContainer: HTMLElement | Document | undefined;
+@@ -705,6 +711,17 @@ class App extends React.Component<AppProps, AppState> {
+       this,
+     );
+     this.scene = new Scene();
++    this.diagramRunner = new DiagramRunner(
++      this,
++      () =>
++        parseColor(
++          this.excalidrawContainerRef.current
++            ? getComputedStyle(
++                this.excalidrawContainerRef.current,
++              ).getPropertyValue("--color-primary")
++            : null,
++        ) ?? [105, 101, 219],
++    );
+ 
+     this.canvas = document.createElement("canvas");
+     this.rc = rough.canvas(this.canvas);
+@@ -1537,6 +1554,7 @@ class App extends React.Component<AppProps, AppState> {
+             this.state.cursorButton === "down");
+ 
+     const firstSelectedElement = selectedElements[0];
++    const runOrigin = allElementsMap.get(getRunOrigins(this, this.state)[0]);
+ 
+     return (
+       <div
+@@ -1703,6 +1721,26 @@ class App extends React.Component<AppProps, AppState> {
+                               />
+                             </ElementCanvasButtons>
+                           )}
++                        {runOrigin &&
++                          !this.state.selectedElementsAreBeingDragged && (
++                            <ElementCanvasButtons
++                              element={runOrigin}
++                              above
++                              elementsMap={elementsMap}
++                            >
++                              <ElementCanvasButton
++                                title={t("labels.runDiagram")}
++                                icon={runDiagramIcon}
++                                checked={false}
++                                onChange={() =>
++                                  this.actionManager.executeAction(
++                                    actionRunDiagram,
++                                    "ui",
++                                  )
++                                }
++                              />
++                            </ElementCanvasButtons>
++                          )}
+                         {this.state.toast !== null && (
+                           <Toast
+                             message={this.state.toast.message}
+@@ -1749,6 +1787,7 @@ class App extends React.Component<AppProps, AppState> {
+                               this.flowChartCreator.pendingNodes,
+                           }}
+                         />
++                        <RunDiagramLayer app={this} />
+                         {this.state.newElement && (
+                           <NewElementCanvas
+                             appState={this.state}
+@@ -10908,6 +10947,9 @@ class App extends React.Component<AppProps, AppState> {
+       actionFlipHorizontal,
+       actionFlipVertical,
+       CONTEXT_MENU_SEPARATOR,
++      ...(this.actionManager.isActionEnabled(actionRunDiagram)
++        ? [actionRunDiagram]
++        : []),
+       actionToggleLinearEditor,
+       CONTEXT_MENU_SEPARATOR,
+       actionLink,
+diff --git a/packages/excalidraw/components/icons.tsx b/packages/excalidraw/components/icons.tsx
+index 073d7a9f7..e2a68444c 100644
+--- a/packages/excalidraw/components/icons.tsx
++++ b/packages/excalidraw/components/icons.tsx
+@@ -1856,6 +1856,14 @@ export const OpenAIIcon = createIcon(
+   tablerIconProps,
+ );
+ 
++export const runDiagramIcon = createIcon(
++  <g stroke="currentColor" fill="none">
++    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
++    <path d="M7 4v16l13 -8z" />
++  </g>,
++  tablerIconProps,
++);
++
+ export const fullscreenIcon = createIcon(
+   <g stroke="currentColor" fill="none">
+     <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+diff --git a/packages/excalidraw/element/ElementCanvasButtons.tsx b/packages/excalidraw/element/ElementCanvasButtons.tsx
+index 1bcad97b4..f27eb497d 100644
+--- a/packages/excalidraw/element/ElementCanvasButtons.tsx
++++ b/packages/excalidraw/element/ElementCanvasButtons.tsx
+@@ -1,6 +1,7 @@
+ import type { AppState } from "../types";
+ import { sceneCoordsToViewportCoords } from "../utils";
+ import type { ElementsMap, NonDeletedExcalidrawElement } from "./types";
++import { getElementBounds } from "./bounds";
+ import { getElementAbsoluteCoords } from ".";
+ import { useExcalidrawAppState } from "../components/App";
+ 
+@@ -27,7 +28,9 @@ export const ElementCanvasButtons = ({
+   children,
+   element,
+   elementsMap,
++  above = false,
+ }: {
++  above?: boolean;
+   children: React.ReactNode;
+   element: NonDeletedExcalidrawElement;
+   elementsMap: ElementsMap;
+@@ -45,7 +48,24 @@ export const ElementCanvasButtons = ({
+     return null;
+   }
+ 
+-  const { x, y } = getContainerCoords(element, appState, elementsMap);
++  let { x, y } = getContainerCoords(element, appState, elementsMap);
++  if (above) {
++    // Leave the arrow and the rotation and resize handles reachable.
++    const [left, top, right, bottom] = getElementBounds(element, elementsMap);
++    const zoom = appState.zoom.value;
++    x = Math.min(
++      appState.width - 48,
++      Math.max(
++        4,
++        (right + appState.scrollX) * zoom -
++          Math.min(42, ((right - left) * zoom) / 2 - 18),
++      ),
++    );
++    y = (top + appState.scrollY) * zoom - 58;
++    if (y < 66) {
++      y = (bottom + appState.scrollY) * zoom + 16;
++    }
++  }
+ 
+   return (
+     <div
+diff --git a/packages/excalidraw/keys.ts b/packages/excalidraw/keys.ts
+index 2088f89d6..b645cc2db 100644
+--- a/packages/excalidraw/keys.ts
++++ b/packages/excalidraw/keys.ts
+@@ -24,6 +24,7 @@ export const CODES = {
+   Y: "KeyY",
+   R: "KeyR",
+   S: "KeyS",
++  P: "KeyP",
+ } as const;
+ 
+ export const KEYS = {
+diff --git a/packages/excalidraw/locales/en.json b/packages/excalidraw/locales/en.json
+index f14b79705..df5d076f7 100644
+--- a/packages/excalidraw/locales/en.json
++++ b/packages/excalidraw/locales/en.json
+@@ -149,6 +149,7 @@
+     },
+     "statusPublished": "Published",
+     "sidebarLock": "Keep sidebar open",
++    "runDiagram": "Run diagram",
+     "selectAllElementsInFrame": "Select all elements in frame",
+     "removeAllElementsFromFrame": "Remove all elements from frame",
+     "eyeDropper": "Pick color from canvas",
+diff --git a/packages/excalidraw/runDiagram/RunDiagramLayer.tsx b/packages/excalidraw/runDiagram/RunDiagramLayer.tsx
+new file mode 100644
+index 000000000..fdbcdf1bd
+--- /dev/null
++++ b/packages/excalidraw/runDiagram/RunDiagramLayer.tsx
+@@ -0,0 +1,100 @@
++import { useEffect, useRef } from "react";
++import type { AppClassProperties } from "../types";
++import { drawRun } from "./render";
++
++/**
++ * Draws a run above the scene and below the editing handles. It lives beside
++ * the canvases, not in the scene, so it never reaches the file, the undo
++ * history, collaborators or an export.
++ */
++export const RunDiagramLayer = ({ app }: { app: AppClassProperties }) => {
++  const ref = useRef<HTMLCanvasElement>(null);
++
++  useEffect(() => {
++    const canvas = ref.current;
++    const runner = app.diagramRunner;
++    if (!canvas) {
++      return;
++    }
++    let raf = 0;
++
++    const clear = () => {
++      const ctx = canvas.getContext("2d");
++      ctx?.setTransform(1, 0, 0, 1, 0, 0);
++      ctx?.clearRect(0, 0, canvas.width, canvas.height);
++    };
++
++    const frame = (now: number) => {
++      const run = runner.current();
++      raf = 0;
++      if (!run) {
++        clear();
++        return;
++      }
++      if (runner.isFinished(now)) {
++        runner.stop();
++        return;
++      }
++      const state = app.state;
++      const dpr = window.devicePixelRatio || 1;
++      const w = Math.round(state.width * dpr);
++      const h = Math.round(state.height * dpr);
++      if (canvas.width !== w || canvas.height !== h) {
++        canvas.width = w;
++        canvas.height = h;
++      }
++      const ctx = canvas.getContext("2d");
++      if (ctx) {
++        ctx.setTransform(1, 0, 0, 1, 0, 0);
++        ctx.clearRect(0, 0, w, h);
++        drawRun(
++          ctx,
++          run,
++          now,
++          state,
++          app.scene.getNonDeletedElementsMap(),
++          dpr,
++        );
++      }
++      raf = requestAnimationFrame(frame);
++    };
++
++    const kick = () => {
++      if (!raf) {
++        raf = requestAnimationFrame(frame);
++      }
++    };
++    const unsubscribe = runner.subscribe(kick);
++    const onKey = (event: KeyboardEvent) => {
++      if (event.key === "Escape" && runner.run) {
++        runner.stop();
++      }
++    };
++    window.addEventListener("keydown", onKey, true);
++    kick();
++    return () => {
++      unsubscribe();
++      window.removeEventListener("keydown", onKey, true);
++      cancelAnimationFrame(raf);
++    };
++  }, [app]);
++
++  return (
++    <canvas
++      ref={ref}
++      className="excalidraw__canvas run-diagram"
++      aria-hidden="true"
++      style={{
++        position: "absolute",
++        top: 0,
++        left: 0,
++        width: app.state.width,
++        height: app.state.height,
++        pointerEvents: "none",
++        // The overlay already uses display colors, including a white core.
++        filter: "none",
++        zIndex: "var(--zIndex-canvas)",
++      }}
++    />
++  );
++};
+diff --git a/packages/excalidraw/runDiagram/color.ts b/packages/excalidraw/runDiagram/color.ts
+new file mode 100644
+index 000000000..feda6967a
+--- /dev/null
++++ b/packages/excalidraw/runDiagram/color.ts
+@@ -0,0 +1,83 @@
++export type RGB = [number, number, number];
++
++export const parseColor = (value: string | undefined | null): RGB | null => {
++  if (!value || value === "transparent") {
++    return null;
++  }
++  const hex = /^#([0-9a-f]{3,8})$/i.exec(value.trim());
++  if (hex) {
++    let h = hex[1];
++    if (h.length === 3 || h.length === 4) {
++      h = [...h].map((c) => c + c).join("");
++    }
++    if (h.length === 8 && parseInt(h.slice(6), 16) < 40) {
++      return null;
++    }
++    if (h.length >= 6) {
++      return [
++        parseInt(h.slice(0, 2), 16),
++        parseInt(h.slice(2, 4), 16),
++        parseInt(h.slice(4, 6), 16),
++      ];
++    }
++  }
++  const rgb = /^rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)/i.exec(value);
++  if (rgb) {
++    return [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])];
++  }
++  return null;
++};
++
++/** 0 for grays, 1 for a pure hue */
++export const chroma = ([r, g, b]: RGB) =>
++  (Math.max(r, g, b) - Math.min(r, g, b)) / 255;
++
++/** what the dark theme's canvas filter turns a stored color into */
++export const toDarkTheme = ([r, g, b]: RGB): RGB => {
++  const inv = (c: number) => 255 * (0.07 * (c / 255) + 0.93 * (1 - c / 255));
++  const R = inv(r);
++  const G = inv(g);
++  const B = inv(b);
++  const clamp = (v: number) => Math.round(Math.min(255, Math.max(0, v)));
++  return [
++    clamp(-0.574 * R + 1.43 * G + 0.144 * B),
++    clamp(0.426 * R + 0.43 * G + 0.144 * B),
++    clamp(0.426 * R + 1.43 * G - 0.856 * B),
++  ];
++};
++
++/**
++ * The most colorful color the drawing itself uses for this route, so the
++ * pulse looks like it belongs to the arrow and boxes it travels through.
++ */
++export const pickAccent = (
++  candidates: (string | undefined | null)[],
++  fallback: RGB,
++): RGB => {
++  let best: RGB | null = null;
++  let bestChroma = 0.22;
++  for (const c of candidates) {
++    const rgb = parseColor(c);
++    if (rgb && chroma(rgb) > bestChroma) {
++      best = rgb;
++      bestChroma = chroma(rgb);
++      // the first clearly colorful one wins over a slightly stronger later one
++      if (bestChroma > 0.5) {
++        break;
++      }
++    }
++  }
++  return best ?? fallback;
++};
++
++export const mix = (a: RGB, b: RGB, t: number): RGB => [
++  a[0] + (b[0] - a[0]) * t,
++  a[1] + (b[1] - a[1]) * t,
++  a[2] + (b[2] - a[2]) * t,
++];
++
++export const rgba = ([r, g, b]: RGB, a: number) =>
++  `rgba(${Math.round(r)},${Math.round(g)},${Math.round(b)},${Math.max(
++    0,
++    Math.min(1, a),
++  ).toFixed(3)})`;
+diff --git a/packages/excalidraw/runDiagram/geometry.test.ts b/packages/excalidraw/runDiagram/geometry.test.ts
+new file mode 100644
+index 000000000..444ded65c
+--- /dev/null
++++ b/packages/excalidraw/runDiagram/geometry.test.ts
+@@ -0,0 +1,87 @@
++import { flattenOps, pathFromPoints, pointAt, stretch } from "./geometry";
++
++describe("run diagram geometry", () => {
++  const path = pathFromPoints([
++    [0, 0],
++    [100, 0],
++    [100, 100],
++  ]);
++
++  it("measures a path", () => {
++    expect(path.length).toBe(200);
++    expect(path.cum).toEqual([0, 100, 200]);
++  });
++
++  it("finds a point at a distance, clamped to the ends", () => {
++    expect(pointAt(path, 50)).toEqual([50, 0]);
++    expect(pointAt(path, 150)).toEqual([100, 50]);
++    expect(pointAt(path, -10)).toEqual([0, 0]);
++    expect(pointAt(path, 999)).toEqual([100, 100]);
++  });
++
++  it("returns the stretch between two distances with a corner in it", () => {
++    expect(stretch(path, 50, 150)).toEqual([
++      [50, 0],
++      [100, 0],
++      [100, 50],
++    ]);
++    expect(stretch(path, 150, 50)).toEqual(stretch(path, 50, 150));
++  });
++
++  it("keeps every segment of a doubled hand drawn polyline once", () => {
++    const pts = flattenOps([
++      { op: "move", data: [0, 0] },
++      { op: "lineTo", data: [100, 0] },
++      { op: "move", data: [0, 1] },
++      { op: "lineTo", data: [100, 1] },
++      { op: "move", data: [100, 0.5] },
++      { op: "lineTo", data: [100, 100] },
++      { op: "move", data: [100, 1.5] },
++      { op: "lineTo", data: [100, 99] },
++    ]);
++    expect(pts).toEqual([
++      [0, 0],
++      [100, 0],
++      [100, 100],
++    ]);
++  });
++
++  it("keeps single-stroke elbow corners after an SVG move", () => {
++    expect(
++      flattenOps(
++        [
++          { op: "move", data: [1, 1] },
++          { op: "move", data: [0, 0] },
++          { op: "lineTo", data: [80, 0] },
++          { op: "move", data: [80, 0] },
++          { op: "lineTo", data: [80, 40] },
++        ],
++        0,
++        0,
++        false,
++      ),
++    ).toEqual([
++      [0, 0],
++      [80, 0],
++      [80, 40],
++    ]);
++  });
++
++  it("flattens only the first stroke of a hand drawn shape", () => {
++    const pts = flattenOps(
++      [
++        { op: "move", data: [0, 0] },
++        { op: "bcurveTo", data: [10, 0, 20, 0, 30, 0] },
++        { op: "lineTo", data: [40, 0] },
++        { op: "move", data: [1, 1] },
++        { op: "lineTo", data: [99, 99] },
++      ],
++      5,
++      5,
++    );
++    expect(pts[0]).toEqual([5, 5]);
++    expect(pts[pts.length - 1]).toEqual([45, 5]);
++    expect(pts.length).toBe(1 + 14 + 1);
++    expect(pts.some(([x]) => x > 46)).toBe(false);
++  });
++});
+diff --git a/packages/excalidraw/runDiagram/geometry.ts b/packages/excalidraw/runDiagram/geometry.ts
+new file mode 100644
+index 000000000..31d5a53b9
+--- /dev/null
++++ b/packages/excalidraw/runDiagram/geometry.ts
+@@ -0,0 +1,172 @@
++import { getCurvePathOps } from "@excalidraw/utils/geometry/shape";
++import { getElementAbsoluteCoords } from "../element/bounds";
++import { ShapeCache } from "../scene/ShapeCache";
++import type { ElementsMap, ExcalidrawLinearElement } from "../element/types";
++
++export type Path = {
++  xs: number[];
++  ys: number[];
++  /** distance along the path at every point */
++  cum: number[];
++  length: number;
++};
++
++const BEZIER_STEPS = 14;
++
++export const pathFromPoints = (pts: readonly (readonly number[])[]): Path => {
++  const xs: number[] = [];
++  const ys: number[] = [];
++  const cum: number[] = [];
++  let length = 0;
++  for (let i = 0; i < pts.length; i++) {
++    const [x, y] = pts[i];
++    if (i > 0) {
++      length += Math.hypot(x - xs[i - 1], y - ys[i - 1]);
++    }
++    xs.push(x);
++    ys.push(y);
++    cum.push(length);
++  }
++  return { xs, ys, cum, length };
++};
++
++type Op = { op: string; data: number[] };
++
++/**
++ * RoughJS repeats each segment of a polyline, or the whole curve, in pairs.
++ * Count only moves followed by a drawing command (SVG paths can start with
++ * two moves). Dashed and dotted strokes are drawn just once.
++ */
++export const flattenOps = (
++  ops: readonly Op[],
++  offsetX = 0,
++  offsetY = 0,
++  doubled = true,
++): [number, number][] => {
++  const pts: [number, number][] = [];
++  let cx = 0;
++  let cy = 0;
++  let stroke = 0;
++  for (let i = 0; i < ops.length; i++) {
++    const { op, data } = ops[i];
++    if (op === "move") {
++      if (ops[i + 1]?.op === "move") {
++        continue;
++      }
++      stroke++;
++      cx = data[0];
++      cy = data[1];
++      if (!pts.length) {
++        pts.push([cx + offsetX, cy + offsetY]);
++      }
++    } else if (doubled && stroke % 2 === 0) {
++      continue;
++    } else if (op === "lineTo") {
++      cx = data[0];
++      cy = data[1];
++      pts.push([cx + offsetX, cy + offsetY]);
++    } else if (op === "bcurveTo") {
++      const [x1, y1, x2, y2, x3, y3] = data;
++      for (let sample = 1; sample <= BEZIER_STEPS; sample++) {
++        const t = sample / BEZIER_STEPS;
++        const u = 1 - t;
++        pts.push([
++          offsetX +
++            u * u * u * cx +
++            3 * u * u * t * x1 +
++            3 * u * t * t * x2 +
++            t * t * t * x3,
++          offsetY +
++            u * u * u * cy +
++            3 * u * u * t * y1 +
++            3 * u * t * t * y2 +
++            t * t * t * y3,
++        ]);
++      }
++      cx = x3;
++      cy = y3;
++    }
++  }
++  return pts;
++};
++
++const cache = new WeakMap<object, { version: number; path: Path }>();
++
++/**
++ * The path a pulse follows along an arrow: the arrow as it is drawn on the
++ * canvas, elbow corners and curves and hand-drawn wobble included.
++ */
++export const getArrowPath = (
++  arrow: ExcalidrawLinearElement,
++  elements: ElementsMap,
++): Path => {
++  const hit = cache.get(arrow);
++  if (hit && hit.version === arrow.version) {
++    return hit.path;
++  }
++  const shape = ShapeCache.generateElementShape(arrow, null);
++  const pts = flattenOps(
++    getCurvePathOps(shape[0]),
++    arrow.x,
++    arrow.y,
++    !shape[0]?.options.disableMultiStroke,
++  );
++  if (arrow.angle && pts.length) {
++    const [, , , , cx, cy] = getElementAbsoluteCoords(arrow, elements);
++    const cos = Math.cos(arrow.angle);
++    const sin = Math.sin(arrow.angle);
++    for (const pt of pts) {
++      const x = pt[0] - cx;
++      const y = pt[1] - cy;
++      pt[0] = cx + x * cos - y * sin;
++      pt[1] = cy + x * sin + y * cos;
++    }
++  }
++  const path = pathFromPoints(pts);
++  cache.set(arrow, { version: arrow.version, path });
++  return path;
++};
++
++/** index of the segment holding distance d */
++const segmentAt = (path: Path, d: number) => {
++  let lo = 0;
++  let hi = path.cum.length - 1;
++  while (hi - lo > 1) {
++    const mid = (lo + hi) >> 1;
++    if (path.cum[mid] <= d) {
++      lo = mid;
++    } else {
++      hi = mid;
++    }
++  }
++  return lo;
++};
++
++export const pointAt = (path: Path, d: number): [number, number] => {
++  if (path.xs.length === 1 || path.length === 0) {
++    return [path.xs[0], path.ys[0]];
++  }
++  const dd = Math.min(Math.max(d, 0), path.length);
++  const i = segmentAt(path, dd);
++  const seg = path.cum[i + 1] - path.cum[i];
++  const t = seg > 0 ? (dd - path.cum[i]) / seg : 0;
++  return [
++    path.xs[i] + (path.xs[i + 1] - path.xs[i]) * t,
++    path.ys[i] + (path.ys[i + 1] - path.ys[i]) * t,
++  ];
++};
++
++/** points of the stretch between two distances, both ends exact */
++export const stretch = (path: Path, from: number, to: number) => {
++  const a = Math.min(Math.max(Math.min(from, to), 0), path.length);
++  const b = Math.min(Math.max(Math.max(from, to), 0), path.length);
++  const out: [number, number][] = [pointAt(path, a)];
++  if (path.xs.length > 1 && b > a) {
++    const first = segmentAt(path, a) + 1;
++    for (let i = first; i < path.xs.length && path.cum[i] < b; i++) {
++      out.push([path.xs[i], path.ys[i]]);
++    }
++    out.push(pointAt(path, b));
++  }
++  return out;
++};
+diff --git a/packages/excalidraw/runDiagram/render.ts b/packages/excalidraw/runDiagram/render.ts
+new file mode 100644
+index 000000000..d10825a5c
+--- /dev/null
++++ b/packages/excalidraw/runDiagram/render.ts
+@@ -0,0 +1,381 @@
++import { BOUND_TEXT_PADDING } from "../constants";
++import { getElementAbsoluteCoords } from "../element/bounds";
++import { getBoundTextElement } from "../element/textElement";
++import { ShapeCache } from "../scene/ShapeCache";
++import { getCornerRadius } from "../shapes";
++import type { ElementsMap, ExcalidrawElement } from "../element/types";
++import type { AppState } from "../types";
++import { mix, pickAccent, rgba, toDarkTheme, type RGB } from "./color";
++import { getArrowPath, pointAt, stretch } from "./geometry";
++import { TAIL_MS, type ActiveRun } from "./runner";
++
++const WHITE: RGB = [255, 255, 255];
++const BLACK: RGB = [20, 20, 30];
++
++const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
++const easeInOut = (t: number) =>
++  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
++/** a little ease at both ends, mostly steady so the speed reads */
++const travel = (t: number) => 0.62 * t + 0.38 * easeInOut(t);
++
++const outline = (
++  ctx: CanvasRenderingContext2D,
++  el: ExcalidrawElement,
++  grow: number,
++) => {
++  const w = el.width / 2 + grow;
++  const h = el.height / 2 + grow;
++  ctx.translate(el.x + el.width / 2, el.y + el.height / 2);
++  ctx.rotate(el.angle);
++  ctx.beginPath();
++  if (el.type === "diamond") {
++    const gx = grow * 0.4;
++    ctx.moveTo(0, -h - gx);
++    ctx.lineTo(w + gx, 0);
++    ctx.lineTo(0, h + gx);
++    ctx.lineTo(-w - gx, 0);
++    ctx.closePath();
++  } else if (el.type === "ellipse") {
++    ctx.ellipse(0, 0, w, h, 0, 0, Math.PI * 2);
++  } else {
++    const r = Math.max(
++      0,
++      getCornerRadius(Math.min(el.width, el.height), el) +
++        (grow > 0 ? grow : 0),
++    );
++    if (r > 0 && typeof ctx.roundRect === "function") {
++      ctx.roundRect(-w, -h, w * 2, h * 2, r);
++    } else {
++      ctx.rect(-w, -h, w * 2, h * 2);
++    }
++  }
++};
++
++const boxAccent = (
++  el: ExcalidrawElement,
++  fallback: RGB,
++  dark: boolean,
++): RGB => {
++  const stored = pickAccent([el.strokeColor, el.backgroundColor], [-1, -1, -1]);
++  if (stored[0] < 0) {
++    return fallback;
++  }
++  return dark ? toDarkTheme(stored) : stored;
++};
++
++type Frame = {
++  ctx: CanvasRenderingContext2D;
++  run: ActiveRun;
++  rel: number;
++  state: AppState;
++  elements: ElementsMap;
++  /** one screen pixel in scene units */
++  px: number;
++  dark: boolean;
++};
++
++const strokeStretch = (
++  ctx: CanvasRenderingContext2D,
++  pts: [number, number][],
++) => {
++  ctx.beginPath();
++  ctx.moveTo(pts[0][0], pts[0][1]);
++  for (let i = 1; i < pts.length; i++) {
++    ctx.lineTo(pts[i][0], pts[i][1]);
++  }
++  ctx.stroke();
++};
++
++const drawEdges = ({ ctx, run, rel, state, elements, px, dark }: Frame) => {
++  ctx.lineCap = "round";
++  ctx.lineJoin = "round";
++  const labels = new Set<ExcalidrawElement>();
++  for (const step of run.plan.steps) {
++    const raw = (rel - step.start) / (step.end - step.start);
++    if (raw < 0 || rel - step.end >= TAIL_MS - 300) {
++      continue;
++    }
++    const arrow = elements.get(step.edge.id);
++    if (!arrow || arrow.type !== "arrow") {
++      continue;
++    }
++    const path = getArrowPath(arrow, elements);
++    const L = path.length;
++    if (L < 1) {
++      continue;
++    }
++    const color = run.colors.get(step.edge.id)!;
++    const since = rel - step.end;
++    const fade = raw >= 1 ? Math.max(0, 1 - since / (TAIL_MS - 300)) : 1;
++
++    const label = getBoundTextElement(arrow, elements);
++    if (label) {
++      labels.add(label);
++    }
++    const reversed = step.edge.reversed;
++    const from = reversed ? L : 0;
++    const strokeW =
++      Math.min(7, Math.max(3, arrow.strokeWidth * state.zoom.value * 1.3)) * px;
++
++    if (run.reduced) {
++      const a = Math.min(1, raw) * 0.55 * fade;
++      ctx.strokeStyle = rgba(color, a * 0.4);
++      ctx.lineWidth = strokeW * 3;
++      strokeStretch(ctx, stretch(path, 0, L));
++      ctx.strokeStyle = rgba(dark ? mix(color, WHITE, 0.3) : color, a);
++      ctx.lineWidth = strokeW;
++      strokeStretch(ctx, stretch(path, 0, L));
++      continue;
++    }
++
++    const p = Math.min(1, raw);
++    const head = reversed ? L - travel(p) * L : travel(p) * L;
++    const dir = reversed ? -1 : 1;
++
++    // the part already travelled holds a soft light that settles back
++    const lit = stretch(path, from, head);
++    if (lit.length > 1) {
++      ctx.strokeStyle = rgba(color, 0.27 * fade);
++      ctx.lineWidth = strokeW * 3.6;
++      strokeStretch(ctx, lit);
++      ctx.strokeStyle = rgba(
++        dark ? mix(color, WHITE, 0.48) : color,
++        0.86 * fade,
++      );
++      ctx.lineWidth = strokeW * 1.45;
++      strokeStretch(ctx, lit);
++    }
++
++    // the comet: bright head and a trail that thins out behind it
++    const live = raw >= 1 ? Math.max(0, 1 - since / 280) : 1;
++    if (live <= 0) {
++      continue;
++    }
++    const trail = Math.min(L, 225 * px) * live;
++    const N = 24;
++    for (let i = 0; i < N; i++) {
++      const s0 = i / N;
++      const s1 = (i + 1) / N;
++      const seg = stretch(
++        path,
++        head - dir * trail * s0,
++        head - dir * trail * s1,
++      );
++      if (seg.length < 2) {
++        continue;
++      }
++      const a = Math.pow(1 - s0, 0.85) * live;
++      const w = Math.max(6 * px, strokeW) * (1 - 0.72 * s0);
++      ctx.strokeStyle = rgba(color, a * 0.26);
++      ctx.lineWidth = w * 2.6;
++      strokeStretch(ctx, seg);
++      ctx.strokeStyle = rgba(
++        dark
++          ? mix(color, WHITE, 0.82 * (1 - s0))
++          : mix(color, WHITE, 0.36 * (1 - s0)),
++        a,
++      );
++      ctx.lineWidth = w;
++      strokeStretch(ctx, seg);
++    }
++    const [hx, hy] = pointAt(path, head);
++    const r = 34 * px * (0.7 + 0.3 * live);
++    const g = ctx.createRadialGradient(hx, hy, 0, hx, hy, r);
++    g.addColorStop(0, rgba(dark ? mix(color, WHITE, 0.7) : color, 0.95 * live));
++    g.addColorStop(0.35, rgba(color, 0.78 * live));
++    g.addColorStop(1, rgba(color, 0));
++    ctx.fillStyle = g;
++    ctx.beginPath();
++    ctx.arc(hx, hy, r, 0, Math.PI * 2);
++    ctx.fill();
++    ctx.beginPath();
++    ctx.arc(hx, hy, 10 * px * Math.sqrt(live), 0, Math.PI * 2);
++    if (dark) {
++      ctx.fillStyle = rgba(WHITE, live);
++      ctx.fill();
++    } else {
++      ctx.fillStyle = rgba(mix(color, BLACK, 0.2), live);
++      ctx.fill();
++      ctx.strokeStyle = rgba(WHITE, 0.95 * live);
++      ctx.lineWidth = 2.5 * px;
++      ctx.stroke();
++    }
++  }
++  // Match the gap left by the static renderer beneath arrow labels.
++  for (const label of labels) {
++    const [x, y] = getElementAbsoluteCoords(label, elements);
++    const pad = BOUND_TEXT_PADDING;
++    ctx.clearRect(
++      x - pad,
++      y - pad,
++      label.width + 2 * pad,
++      label.height + 2 * pad,
++    );
++  }
++};
++
++// Expand the actual ink from the shape's cache, preserving its seed and
++// rounded corners. Build the path under the transform, then stroke at a
++// constant screen width so a shallow box doesn't distort the line weight.
++const arrivalRing = (
++  ctx: CanvasRenderingContext2D,
++  el: ExcalidrawElement,
++  grow: number,
++) => {
++  const shape = ShapeCache.get(el);
++  const ink =
++    shape && !Array.isArray(shape)
++      ? shape.sets.find((set) => set.type === "path")
++      : null;
++  if (!ink || el.width <= 0 || el.height <= 0) {
++    outline(ctx, el, grow);
++    return;
++  }
++  ctx.save();
++  ctx.translate(el.x + el.width / 2, el.y + el.height / 2);
++  ctx.rotate(el.angle);
++  ctx.scale(1 + (2 * grow) / el.width, 1 + (2 * grow) / el.height);
++  ctx.translate(-el.width / 2, -el.height / 2);
++  ctx.beginPath();
++  for (const { op, data } of ink.ops) {
++    if (op === "move") {
++      ctx.moveTo(data[0], data[1]);
++    } else if (op === "lineTo") {
++      ctx.lineTo(data[0], data[1]);
++    } else if (op === "bcurveTo") {
++      ctx.bezierCurveTo(data[0], data[1], data[2], data[3], data[4], data[5]);
++    }
++  }
++  ctx.restore();
++};
++
++const react = (
++  f: Frame,
++  el: ExcalidrawElement,
++  accent: RGB,
++  age: number,
++  strength: number,
++) => {
++  const { ctx, px, dark, run } = f;
++  const bright = dark ? mix(accent, WHITE, 0.25) : accent;
++  ctx.save();
++  if (run.reduced) {
++    const a = Math.max(0, 1 - age / (TAIL_MS - 200)) * strength;
++    outline(ctx, el, 0);
++    ctx.fillStyle = rgba(accent, 0.12 * a);
++    ctx.fill();
++    ctx.strokeStyle = rgba(bright, 0.8 * a);
++    ctx.lineWidth = 2.4 * px;
++    ctx.stroke();
++    ctx.restore();
++    return;
++  }
++  // One quick rise, then a softer return. The lettering stays stationary.
++  const beat = Math.sin(Math.PI * Math.min(1, age / 420) ** 0.72);
++  const swell = Math.min(6 * px, Math.min(el.width, el.height) * 0.075);
++  const settle = Math.exp(-age / 400) * strength;
++  ctx.save();
++  outline(ctx, el, swell * beat * strength);
++  ctx.fillStyle = rgba(
++    dark ? mix(accent, WHITE, 0.32) : WHITE,
++    beat * strength * (dark ? 0.24 : 0.38),
++  );
++  ctx.fill();
++  ctx.strokeStyle = rgba(accent, 0.32 * settle);
++  ctx.lineWidth = 11 * px;
++  ctx.stroke();
++  ctx.strokeStyle = rgba(bright, settle);
++  ctx.lineWidth = 3.4 * px;
++  ctx.stroke();
++  ctx.restore();
++  if (age < 570) {
++    const p = age / 570;
++    const grow = Math.min(27 * px, Math.min(el.width, el.height) * 0.32);
++    arrivalRing(ctx, el, 3 * px + grow * strength * easeOut(p));
++    ctx.strokeStyle = rgba(bright, Math.min(1, strength) * (1 - p * p));
++    ctx.lineWidth = (3.5 - 1.7 * p) * strength * px;
++    ctx.stroke();
++  }
++  ctx.restore();
++};
++
++const drawReactions = (f: Frame) => {
++  const { ctx, run, rel, elements, px, dark } = f;
++  const fallback: RGB = run.colors.values().next().value ?? [105, 101, 219];
++  for (const arrival of run.plan.arrivals) {
++    const age = rel - arrival.at;
++    if (age < 0 || age > TAIL_MS) {
++      continue;
++    }
++    const edgeColor =
++      (arrival.edgeId && run.colors.get(arrival.edgeId)) || fallback;
++    if (arrival.kind === "open") {
++      const arrow = elements.get(arrival.node);
++      if (arrow?.type !== "arrow") {
++        continue;
++      }
++      const path = getArrowPath(arrow, elements);
++      const reversed = run.plan.steps.find((s) => s.edge.id === arrow.id)?.edge
++        .reversed;
++      const [x, y] = pointAt(path, reversed ? 0 : path.length);
++      if (path.length && age < 700 && !run.reduced) {
++        const p = age / 700;
++        ctx.strokeStyle = rgba(edgeColor, (1 - p) * 0.7);
++        ctx.lineWidth = 1.8 * px;
++        ctx.beginPath();
++        ctx.arc(x, y, (4 + 20 * easeOut(p)) * px, 0, Math.PI * 2);
++        ctx.stroke();
++      }
++      continue;
++    }
++    const el = elements.get(arrival.node);
++    if (!el) {
++      continue;
++    }
++    react(
++      f,
++      el,
++      boxAccent(el, edgeColor, dark),
++      age,
++      arrival.kind === "repeat"
++        ? 0.55
++        : run.reduced
++        ? 1
++        : arrival.kind === "origin"
++        ? 0.7
++        : run.rerouted.has(el.id)
++        ? 1.32
++        : 1,
++    );
++  }
++};
++
++export const drawRun = (
++  ctx: CanvasRenderingContext2D,
++  run: ActiveRun,
++  now: number,
++  state: AppState,
++  elements: ElementsMap,
++  dpr: number,
++) => {
++  const z = state.zoom.value;
++  ctx.setTransform(
++    dpr * z,
++    0,
++    0,
++    dpr * z,
++    dpr * state.scrollX * z,
++    dpr * state.scrollY * z,
++  );
++  const frame: Frame = {
++    ctx,
++    run,
++    rel: now - run.startedAt,
++    state,
++    elements,
++    px: 1 / z,
++    dark: state.theme === "dark",
++  };
++  drawEdges(frame);
++  drawReactions(frame);
++};
+diff --git a/packages/excalidraw/runDiagram/route.test.ts b/packages/excalidraw/runDiagram/route.test.ts
+new file mode 100644
+index 000000000..821372d89
+--- /dev/null
++++ b/packages/excalidraw/runDiagram/route.test.ts
+@@ -0,0 +1,238 @@
++import { buildRunGraph, hasRoute, planRun } from "./route";
++import type { ExcalidrawElement } from "../element/types";
++
++const box = (id: string, extra: Record<string, unknown> = {}) =>
++  ({ id, type: "rectangle", isDeleted: false, ...extra } as any);
++
++const arrow = (
++  id: string,
++  from: string | null,
++  to: string | null,
++  extra: Record<string, unknown> = {},
++) =>
++  ({
++    id,
++    type: "arrow",
++    isDeleted: false,
++    startArrowhead: null,
++    endArrowhead: "arrow",
++    startBinding: from ? { elementId: from } : null,
++    endBinding: to ? { elementId: to } : null,
++    ...extra,
++  } as any);
++
++const map = (...els: any[]) =>
++  new Map<string, ExcalidrawElement>(els.map((e) => [e.id, e]));
++
++const plan = (els: Map<string, ExcalidrawElement>, origin: string) =>
++  planRun(buildRunGraph(els), origin, () => 100, 0);
++
++describe("run diagram route finding", () => {
++  it("follows a chain in order", () => {
++    const els = map(
++      box("c"),
++      box("a"),
++      box("b"),
++      box("d"),
++      arrow("1", "c", "a"),
++      arrow("2", "a", "b"),
++      arrow("3", "b", "d"),
++    );
++    const p = plan(els, "c");
++    expect(p.steps.map((s) => s.edge.id)).toEqual(["1", "2", "3"]);
++    expect(p.steps.map((s) => [s.start, s.end])).toEqual([
++      [0, 100],
++      [100, 200],
++      [200, 300],
++    ]);
++    expect(p.arrivals.map((a) => [a.node, a.kind])).toEqual([
++      ["c", "origin"],
++      ["a", "first"],
++      ["b", "first"],
++      ["d", "first"],
++    ]);
++    expect(p.duration).toBe(300);
++  });
++
++  it("splits where arrows split, in parallel", () => {
++    const els = map(
++      box("a"),
++      box("b"),
++      box("c"),
++      arrow("1", "a", "b"),
++      arrow("2", "a", "c"),
++    );
++    const p = plan(els, "a");
++    expect(p.steps.map((s) => s.start)).toEqual([0, 0]);
++  });
++
++  it("stops on a loop and shows the way back", () => {
++    const els = map(
++      box("a"),
++      box("b"),
++      arrow("1", "a", "b"),
++      arrow("2", "b", "a"),
++    );
++    const p = plan(els, "a");
++    expect(p.steps).toHaveLength(2);
++    expect(p.arrivals.map((a) => [a.node, a.kind])).toEqual([
++      ["a", "origin"],
++      ["b", "first"],
++      ["a", "repeat"],
++    ]);
++  });
++
++  it("does not send a pulse onward from a join reached twice", () => {
++    const els = map(
++      box("a"),
++      box("b"),
++      box("c"),
++      box("d"),
++      box("e"),
++      arrow("1", "a", "b"),
++      arrow("2", "a", "c"),
++      arrow("3", "b", "d"),
++      arrow("4", "c", "d"),
++      arrow("5", "d", "e"),
++    );
++    const p = plan(els, "a");
++    expect(p.steps.filter((s) => s.edge.id === "5")).toHaveLength(1);
++    expect(p.arrivals.filter((a) => a.node === "d").map((a) => a.kind)).toEqual(
++      ["first", "repeat"],
++    );
++  });
++
++  it("handles a shape that points at itself", () => {
++    const els = map(box("a"), arrow("1", "a", "a"));
++    const p = plan(els, "a");
++    expect(p.steps).toHaveLength(1);
++    expect(p.arrivals.map((a) => a.kind)).toEqual(["origin", "repeat"]);
++  });
++
++  it("runs several arrows between the same two boxes", () => {
++    const els = map(
++      box("a"),
++      box("b"),
++      arrow("1", "a", "b"),
++      arrow("2", "a", "b"),
++    );
++    const p = plan(els, "a");
++    expect(p.steps.map((s) => s.edge.id)).toEqual(["1", "2"]);
++  });
++
++  it("ends in the open when an arrow is only bound at its start", () => {
++    const els = map(box("a"), arrow("1", "a", null));
++    const p = plan(els, "a");
++    expect(p.steps).toHaveLength(1);
++    expect(p.arrivals.map((a) => a.kind)).toEqual(["origin", "open"]);
++  });
++
++  it("ignores arrows that touch no shape and deleted things", () => {
++    const els = map(
++      box("a"),
++      box("b", { isDeleted: true }),
++      arrow("1", null, null),
++      arrow("2", "a", "b"),
++      arrow("3", "a", null, { isDeleted: true }),
++    );
++    const g = buildRunGraph(els);
++    // "2" ends at a deleted shape, so it is open ended; "3" is gone
++    expect(g.get("a")!.map((e) => [e.id, e.to])).toEqual([["2", null]]);
++  });
++
++  it("uses the arrowheads for direction", () => {
++    const els = map(
++      box("a"),
++      box("b"),
++      arrow("1", "a", "b", { startArrowhead: "arrow", endArrowhead: null }),
++      arrow("2", "a", "b", { startArrowhead: null, endArrowhead: null }),
++      arrow("3", "a", "b", { startArrowhead: "arrow", endArrowhead: "arrow" }),
++    );
++    const g = buildRunGraph(els);
++    expect(g.get("a")!.map((e) => e.id)).toEqual(["2", "3"]);
++    expect(g.get("b")!.map((e) => [e.id, e.reversed])).toEqual([
++      ["1", true],
++      ["3", true],
++    ]);
++  });
++
++  it("reports whether a shape has a route", () => {
++    const els = map(box("a"), box("b"), arrow("1", "a", "b"));
++    const g = buildRunGraph(els);
++    expect(hasRoute(g, "a")).toBe(true);
++    expect(hasRoute(g, "b")).toBe(false);
++  });
++
++  it("uses the shortest time to decide which arrival is first", () => {
++    const els = map(
++      box("a"),
++      box("b"),
++      box("c"),
++      arrow("slow", "a", "c"),
++      arrow("fast", "a", "b"),
++      arrow("bc", "b", "c"),
++    );
++    const p = planRun(
++      buildRunGraph(els),
++      "a",
++      (e) => (e.id === "slow" ? 1000 : 100),
++      0,
++    );
++    const c = p.arrivals.filter((x) => x.node === "c");
++    expect(c.map((x) => [x.edgeId, x.kind])).toEqual([
++      ["bc", "first"],
++      ["slow", "repeat"],
++    ]);
++  });
++
++  it("starts from several selected shapes at once", () => {
++    const els = map(
++      box("a"),
++      box("b"),
++      box("c"),
++      arrow("1", "a", "c"),
++      arrow("2", "b", "c"),
++    );
++    const p = planRun(buildRunGraph(els), ["a", "b"], () => 100, 0);
++    expect(p.steps.map((s) => [s.edge.id, s.start])).toEqual([
++      ["1", 0],
++      ["2", 0],
++    ]);
++    expect(p.arrivals.map((a) => [a.node, a.kind])).toEqual([
++      ["a", "origin"],
++      ["b", "origin"],
++      ["c", "first"],
++      ["c", "repeat"],
++    ]);
++  });
++
++  it("uses real endpoints across groups, frames and locked shapes, ignoring bound labels", () => {
++    const els = map(
++      box("grouped", { groupIds: ["g"], frameId: "frame" }),
++      box("locked", { locked: true }),
++      box("frame", { type: "frame" }),
++      box("label", { type: "text", containerId: "1" }),
++      arrow("1", "grouped", "locked"),
++      arrow("2", "locked", "frame"),
++      arrow("3", "label", "frame"),
++    );
++    expect(plan(els, "grouped").arrivals.map((a) => a.node)).toEqual([
++      "grouped",
++      "locked",
++      "frame",
++    ]);
++    expect(buildRunGraph(els).has("label")).toBe(false);
++  });
++
++  it("copes with hundreds of shapes", () => {
++    const els: any[] = [];
++    for (let i = 0; i < 600; i++) {
++      els.push(box(`n${i}`));
++      if (i) {
++        els.push(arrow(`e${i}`, `n${Math.floor(i / 2)}`, `n${i}`));
++      }
++    }
++    const p = plan(map(...els), "n0");
++    expect(p.steps).toHaveLength(599);
++  });
++});
+diff --git a/packages/excalidraw/runDiagram/route.ts b/packages/excalidraw/runDiagram/route.ts
+new file mode 100644
+index 000000000..04eb54fcb
+--- /dev/null
++++ b/packages/excalidraw/runDiagram/route.ts
+@@ -0,0 +1,164 @@
++import { isBindableElement } from "../element/typeChecks";
++import type { ExcalidrawElement } from "../element/types";
++
++export type RunEdge = {
++  /** the arrow element */
++  id: string;
++  from: string;
++  /** null when the arrow ends in empty space */
++  to: string | null;
++  /** the pulse travels from the arrow's last point to its first */
++  reversed: boolean;
++};
++
++export type RunGraph = Map<string, RunEdge[]>;
++
++export type RunStep = {
++  edge: RunEdge;
++  start: number;
++  end: number;
++};
++
++export type RunArrival = {
++  node: string;
++  at: number;
++  /** "origin" is the tapped box, "repeat" a box that was already reached */
++  kind: "origin" | "first" | "repeat" | "open";
++  edgeId: string | null;
++};
++
++export type RunPlan = {
++  steps: RunStep[];
++  arrivals: RunArrival[];
++  duration: number;
++};
++
++type ElementsMap = ReadonlyMap<string, ExcalidrawElement>;
++
++/**
++ * Reads the arrows that are really bound to shapes. Direction follows the
++ * arrowheads: an end head goes forward, a start head alone goes backward, both
++ * heads go both ways, and a headless arrow goes from start to end.
++ */
++export const buildRunGraph = (elements: ElementsMap): RunGraph => {
++  const graph: RunGraph = new Map();
++  const isNode = (id: string | undefined) => {
++    const el = id ? elements.get(id) : undefined;
++    return !!el && !el.isDeleted && isBindableElement(el);
++  };
++  const add = (edge: RunEdge) => {
++    const list = graph.get(edge.from);
++    if (list) {
++      list.push(edge);
++    } else {
++      graph.set(edge.from, [edge]);
++    }
++  };
++  for (const el of elements.values()) {
++    if (el.isDeleted || el.type !== "arrow") {
++      continue;
++    }
++    const start = isNode(el.startBinding?.elementId)
++      ? el.startBinding!.elementId
++      : null;
++    const end = isNode(el.endBinding?.elementId)
++      ? el.endBinding!.elementId
++      : null;
++    if (!start && !end) {
++      continue;
++    }
++    const forward = el.endArrowhead != null || el.startArrowhead == null;
++    const backward = el.startArrowhead != null;
++    if (forward && start) {
++      add({ id: el.id, from: start, to: end, reversed: false });
++    }
++    if (backward && end) {
++      add({ id: el.id, from: end, to: start, reversed: true });
++    }
++  }
++  return graph;
++};
++
++/** a box can start a run when at least one arrow leaves it */
++export const hasRoute = (graph: RunGraph, id: string) =>
++  (graph.get(id)?.length ?? 0) > 0;
++
++export const SETTLE_MS = 70;
++
++/**
++ * Plays the graph out in time. Every box that is reached for the first time
++ * sends a pulse down each of its arrows at once, which is the split. A box
++ * that is reached again reacts but sends nothing, which is how loops and joins
++ * stop. Each arrow carries at most one pulse in each direction.
++ */
++export const planRun = (
++  graph: RunGraph,
++  origins: string | string[],
++  durationOf: (edge: RunEdge) => number,
++  settle = SETTLE_MS,
++): RunPlan => {
++  const starts = [...new Set(Array.isArray(origins) ? origins : [origins])];
++  const steps: RunStep[] = [];
++  const arrivals: RunArrival[] = starts.map((node) => ({
++    node,
++    at: 0,
++    kind: "origin",
++    edgeId: null,
++  }));
++  const fired = new Set<string>();
++  const pending: { node: string; at: number }[] = starts.map((node) => ({
++    node,
++    at: 0,
++  }));
++  let duration = 0;
++  while (pending.length) {
++    let best = 0;
++    for (let i = 1; i < pending.length; i++) {
++      if (pending[i].at < pending[best].at) {
++        best = i;
++      }
++    }
++    const { node, at } = pending.splice(best, 1)[0];
++    if (fired.has(node)) {
++      continue;
++    }
++    fired.add(node);
++    for (const edge of graph.get(node) ?? []) {
++      const start = at + settle;
++      const end = start + durationOf(edge);
++      steps.push({ edge, start, end });
++      duration = Math.max(duration, end);
++      if (edge.to === null) {
++        arrivals.push({
++          node: edge.id,
++          at: end,
++          kind: "open",
++          edgeId: edge.id,
++        });
++        continue;
++      }
++      pending.push({ node: edge.to, at: end });
++    }
++  }
++  // decide first versus repeat arrivals by time
++  const arrived = new Set<string>(starts);
++  const tail: RunArrival[] = [];
++  for (const step of [...steps].sort((a, b) => a.end - b.end)) {
++    const to = step.edge.to;
++    if (to === null) {
++      continue;
++    }
++    tail.push({
++      node: to,
++      at: step.end,
++      kind: arrived.has(to) ? "repeat" : "first",
++      edgeId: step.edge.id,
++    });
++    arrived.add(to);
++  }
++  return {
++    steps,
++    arrivals: [...arrivals, ...tail].sort((a, b) => a.at - b.at),
++    duration,
++  };
++};
+diff --git a/packages/excalidraw/runDiagram/runner.ts b/packages/excalidraw/runDiagram/runner.ts
+new file mode 100644
+index 000000000..bccc221b5
+--- /dev/null
++++ b/packages/excalidraw/runDiagram/runner.ts
+@@ -0,0 +1,204 @@
++import type Scene from "../scene/Scene";
++import type { AppState } from "../types";
++import { toDarkTheme, pickAccent, type RGB } from "./color";
++import { getArrowPath } from "./geometry";
++import {
++  buildRunGraph,
++  hasRoute,
++  planRun,
++  type RunEdge,
++  type RunGraph,
++  type RunPlan,
++} from "./route";
++
++/** scene units per second; every arrow is held between a floor and a ceiling */
++const SPEED = 780;
++const MIN_MS = 540;
++const MAX_MS = 1000;
++const REDUCED_MS = 320;
++/** how long the last arrival keeps reacting */
++export const TAIL_MS = 1500;
++
++export type ActiveRun = {
++  origins: string[];
++  plan: RunPlan;
++  graph: RunGraph;
++  startedAt: number;
++  reduced: boolean;
++  rerouted: Set<string>;
++  /** pulse color for each arrow, taken from the drawing */
++  colors: Map<string, RGB>;
++};
++
++type Host = { scene: Scene; state: AppState };
++
++export const prefersReducedMotion = () =>
++  typeof window !== "undefined" &&
++  typeof window.matchMedia === "function" &&
++  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
++
++export class DiagramRunner {
++  run: ActiveRun | null = null;
++  private previousTargets = new Map<string, string | null>();
++  private cachedGraph?: RunGraph;
++  private nonce?: number;
++  private listeners = new Set<() => void>();
++
++  constructor(private host: Host, private getFallbackAccent: () => RGB) {}
++
++  subscribe = (fn: () => void) => {
++    this.listeners.add(fn);
++    return () => {
++      this.listeners.delete(fn);
++    };
++  };
++
++  private emit() {
++    this.listeners.forEach((fn) => fn());
++  }
++
++  /** read only: the graph for whatever is on the canvas right now */
++  graph(): RunGraph {
++    const nonce = this.host.scene.getSceneNonce();
++    if (!this.cachedGraph || this.nonce !== nonce) {
++      this.cachedGraph = buildRunGraph(
++        this.host.scene.getNonDeletedElementsMap(),
++      );
++      this.nonce = nonce;
++    }
++    return this.cachedGraph;
++  }
++
++  /** the selected shapes that have an arrow leaving them */
++  originsFrom(ids: readonly string[]) {
++    if (!ids.length) {
++      return [];
++    }
++    const graph = this.graph();
++    return ids.filter((id) => hasRoute(graph, id));
++  }
++
++  // Keep the clock running through edits. Geometry follows element versions
++  // independently. Only a change to reachable connections needs a new plan.
++  current() {
++    const run = this.run;
++    if (run && run.graph !== this.graph()) {
++      const graph = this.graph();
++      for (const node of new Set(
++        run.plan.arrivals.filter((a) => a.kind !== "open").map((a) => a.node),
++      )) {
++        const before = run.graph.get(node) ?? [];
++        const after = graph.get(node) ?? [];
++        if (
++          before.length !== after.length ||
++          before.some(
++            (edge, i) =>
++              edge.id !== after[i].id ||
++              edge.to !== after[i].to ||
++              edge.reversed !== after[i].reversed,
++          )
++        ) {
++          if (!this.prepare(run.origins, run.startedAt, run.rerouted)) {
++            this.stop();
++          }
++          return this.run;
++        }
++      }
++      run.graph = graph;
++    }
++    return this.run;
++  }
++
++  start(ids: string | readonly string[], now = performance.now()) {
++    return this.prepare(ids, now);
++  }
++
++  private prepare(
++    ids: string | readonly string[],
++    now: number,
++    activeReroutes?: Set<string>,
++  ) {
++    const elements = this.host.scene.getNonDeletedElementsMap();
++    const graph = this.graph();
++    const origins = (typeof ids === "string" ? [ids] : [...ids]).filter((id) =>
++      hasRoute(graph, id),
++    );
++    if (!origins.length) {
++      return false;
++    }
++    const reduced = prefersReducedMotion();
++    const appState = this.host.state;
++    const durationOf = (edge: RunEdge) => {
++      if (reduced) {
++        return REDUCED_MS;
++      }
++      const arrow = elements.get(edge.id);
++      const length =
++        arrow?.type === "arrow" ? getArrowPath(arrow, elements).length : 0;
++      return Math.min(MAX_MS, Math.max(MIN_MS, (length / SPEED) * 1000));
++    };
++    const plan = planRun(graph, origins, durationOf);
++    const dark = appState.theme === "dark";
++    const fallback = this.getFallbackAccent();
++    const colors = new Map<string, RGB>();
++    for (const step of plan.steps) {
++      const arrow = elements.get(step.edge.id);
++      const from = elements.get(step.edge.from);
++      const to = step.edge.to ? elements.get(step.edge.to) : undefined;
++      const stored = pickAccent(
++        [
++          arrow?.strokeColor,
++          from?.strokeColor,
++          from?.backgroundColor,
++          to?.strokeColor,
++          to?.backgroundColor,
++        ],
++        // mark "nothing found" so the theme color is used as is
++        [-1, -1, -1],
++      );
++      colors.set(
++        step.edge.id,
++        stored[0] < 0 ? fallback : dark ? toDarkTheme(stored) : stored,
++      );
++    }
++    // Compare explicit plays only. Replanning during a drag must not erase
++    // the last played destination or turn a transient binding into a hit.
++    const rerouted = activeReroutes ?? new Set<string>();
++    if (!activeReroutes) {
++      const targets = new Map<string, string | null>();
++      for (const { edge } of plan.steps) {
++        const key = edge.reversed ? "r:" + edge.id : "f:" + edge.id;
++        const previous = this.previousTargets.get(key);
++        if (previous && edge.to && previous !== edge.to) {
++          rerouted.add(edge.to);
++        }
++        targets.set(key, edge.to);
++      }
++      this.previousTargets = targets;
++    }
++    this.run = {
++      origins,
++      graph,
++      plan,
++      startedAt: now,
++      reduced,
++      colors,
++      rerouted,
++    };
++    this.emit();
++    return true;
++  }
++
++  stop() {
++    if (this.run) {
++      this.run = null;
++      this.emit();
++    }
++  }
++
++  isFinished(now: number) {
++    return (
++      !!this.run && now - this.run.startedAt > this.run.plan.duration + TAIL_MS
++    );
++  }
++}
+diff --git a/packages/excalidraw/tests/RunDiagram.test.tsx b/packages/excalidraw/tests/RunDiagram.test.tsx
+new file mode 100644
+index 000000000..e6a6cb2e3
+--- /dev/null
++++ b/packages/excalidraw/tests/RunDiagram.test.tsx
+@@ -0,0 +1,152 @@
++import React from "react";
++import { GlobalTestState, fireEvent, render, screen } from "./test-utils";
++import { Excalidraw } from "../index";
++import { API } from "./helpers/api";
++import { convertToExcalidrawElements } from "../data/transform";
++import { actionRunDiagram } from "../actions";
++import { KEYS } from "../keys";
++
++const diagram = () =>
++  convertToExcalidrawElements(
++    [
++      { type: "rectangle", id: "client", x: 50, y: 80, width: 120, height: 60 },
++      { type: "rectangle", id: "api", x: 280, y: 80, width: 120, height: 60 },
++      { type: "rectangle", id: "db", x: 510, y: 80, width: 120, height: 60 },
++      {
++        type: "arrow",
++        x: 170,
++        y: 110,
++        start: { id: "client" },
++        end: { id: "api" },
++      },
++      {
++        type: "arrow",
++        x: 400,
++        y: 110,
++        start: { id: "api" },
++        end: { id: "db" },
++      },
++    ],
++    { regenerateIds: false },
++  );
++
++describe("run diagram", () => {
++  it("runs from the selected shape without touching the drawing or its history", async () => {
++    await render(<Excalidraw />);
++    const { h } = window;
++    API.setElements(diagram());
++    const before = JSON.stringify(h.elements);
++    const undoBefore = h.history.isUndoStackEmpty;
++
++    // nothing selected: no control
++    expect(screen.queryByTitle("Run diagram")).toBeNull();
++
++    API.setSelectedElements([h.elements.find((e) => e.id === "client")!]);
++    const play = await screen.findByTitle("Run diagram");
++    const app = h.app;
++    expect(app.diagramRunner.run).toBeNull();
++    fireEvent.click(play.querySelector("input")!);
++
++    const run = app.diagramRunner.run!;
++    expect(run.origins).toEqual(["client"]);
++    expect(run.plan.steps.map((s) => s.edge.to)).toEqual(["api", "db"]);
++    expect(JSON.stringify(h.elements)).toBe(before);
++    expect(h.history.isUndoStackEmpty).toBe(undoBefore);
++
++    // a shape with no way out offers no run
++    API.setSelectedElements([h.elements.find((e) => e.id === "db")!]);
++    expect(screen.queryByTitle("Run diagram")).toBeNull();
++    expect(app.actionManager.isActionEnabled(actionRunDiagram)).toBe(false);
++    expect(GlobalTestState.interactiveCanvas).toBeTruthy();
++  });
++
++  it("follows a reconnected endpoint without restarting the clock", async () => {
++    await render(<Excalidraw />);
++    const { h } = window;
++    API.setElements(diagram());
++    const runner = h.app.diagramRunner;
++    runner.start("client", 123);
++    const arrow = h.elements.find(
++      (e) => e.type === "arrow" && e.endBinding?.elementId === "db",
++    );
++    if (arrow?.type !== "arrow" || !arrow.endBinding) {
++      throw new Error("Missing bound arrow");
++    }
++    API.updateElement(arrow, {
++      endBinding: { ...arrow.endBinding, elementId: "client" },
++    });
++    const run = runner.current();
++    expect(run?.startedAt).toBe(123);
++    expect(run?.plan.arrivals.map((a) => a.node)).toEqual([
++      "client",
++      "api",
++      "client",
++    ]);
++    API.setElements([]);
++    expect(runner.current()).toBeNull();
++  });
++
++  it("emphasizes the changed destination for just the next play", async () => {
++    await render(<Excalidraw />);
++    const { h } = window;
++    API.setElements(diagram());
++    const runner = h.app.diagramRunner;
++    runner.start("client");
++    expect(runner.run?.rerouted.size).toBe(0);
++    runner.stop();
++    const arrow = h.elements.find(
++      (e) => e.type === "arrow" && e.endBinding?.elementId === "api",
++    );
++    if (arrow?.type !== "arrow" || !arrow.endBinding) {
++      throw new Error("Missing bound arrow");
++    }
++    API.updateElement(arrow, {
++      endBinding: { ...arrow.endBinding, elementId: "db" },
++    });
++    runner.start("client");
++    expect(runner.run?.rerouted).toEqual(new Set(["db"]));
++    expect(runner.run?.plan.arrivals.map((a) => a.node)).toEqual([
++      "client",
++      "db",
++    ]);
++    runner.start("client");
++    expect(runner.run?.rerouted.size).toBe(0);
++  });
++
++  it("leaves the shortcut alone without an outgoing route", async () => {
++    await render(<Excalidraw />);
++    const { h } = window;
++    API.setElements(diagram());
++    API.setSelectedElements([h.elements.find((e) => e.id === "db")!]);
++    expect(
++      h.app.actionManager.handleKeyDown(
++        new KeyboardEvent("keydown", {
++          code: "KeyP",
++          altKey: true,
++          shiftKey: true,
++        }),
++      ),
++    ).toBe(false);
++  });
++
++  it("starts from the keyboard and stops on Escape", async () => {
++    await render(<Excalidraw />);
++    const { h } = window;
++    API.setElements(diagram());
++    API.setSelectedElements([h.elements.find((e) => e.id === "client")!]);
++    const app = h.app;
++    expect(
++      app.actionManager.handleKeyDown(
++        new KeyboardEvent("keydown", {
++          key: "P",
++          code: "KeyP",
++          altKey: true,
++          shiftKey: true,
++        }),
++      ),
++    ).toBe(true);
++    expect(app.diagramRunner.run?.origins).toEqual(["client"]);
++    fireEvent.keyDown(window, { key: KEYS.ESCAPE });
++    expect(app.diagramRunner.run).toBeNull();
++  });
++});
+diff --git a/packages/excalidraw/types.ts b/packages/excalidraw/types.ts
+index 0562736cd..e8be1df65 100644
+--- a/packages/excalidraw/types.ts
++++ b/packages/excalidraw/types.ts
+@@ -668,6 +668,7 @@ export type AppClassProperties = {
+   files: BinaryFiles;
+   device: App["device"];
+   scene: App["scene"];
++  diagramRunner: App["diagramRunner"];
+   syncActionResult: App["syncActionResult"];
+   fonts: App["fonts"];
+   pasteFromClipboard: App["pasteFromClipboard"];

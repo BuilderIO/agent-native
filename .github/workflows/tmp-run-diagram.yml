@@ -1,0 +1,93 @@
+name: Temporary Run diagram verification
+on:
+  push:
+    branches: [steve8708/mods-excalidraw-run-diagram]
+permissions:
+  contents: read
+concurrency:
+  group: run-diagram-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  production:
+    if: >-
+      github.repository == 'BuilderIO/agent-native' &&
+      github.ref == 'refs/heads/steve8708/mods-excalidraw-run-diagram'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      VITE_APP_ENABLE_ESLINT: "false"
+      HUSKY: "0"
+      NODE_OPTIONS: --max-old-space-size=5120
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/tmp-run-diagram
+            mods/excalidraw/excalidraw-run-diagram
+            packages/mods
+            packages/docs/public/mods
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: "22.22.0"
+          package-manager-cache: false
+      - name: Apply the branch package with the branch CLI
+        id: apply
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global user.name "Local Fixture"
+          git config --global user.email "fixture@example.invalid"
+          mkdir -p "$RUNNER_TEMP/evidence" "$HOME/.agent-native/mods/objects"
+          export AGENT_NATIVE_MODS_CATALOG="$PWD/packages/docs/public/mods/index.json"
+          id=excalidraw-run-diagram
+          for f in mods/excalidraw/$id/{mod.json,changes.patch}; do
+            cp "$f" "$HOME/.agent-native/mods/objects/$(sha256sum "$f" | cut -d' ' -f1)"
+          done
+          cli() { node packages/mods/src/cli.ts "$@" --json; }
+          cli install excalidraw --dir "$RUNNER_TEMP/apps" --no-setup > "$RUNNER_TEMP/install.json"
+          repo="$RUNNER_TEMP/apps/excalidraw"
+          cli add "$id" --repo "$repo" > "$RUNNER_TEMP/add.json"
+          git -C "$repo" worktree add -q --detach "$RUNNER_TEMP/editor" "$(jq -er .commit "$RUNNER_TEMP/add.json")"
+          test -f "$RUNNER_TEMP/editor/packages/excalidraw/runDiagram/render.ts"
+      - name: Build and exercise the installed editor
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg; then
+            sudo apt-get update -qq
+            sudo apt-get install -qq -y ffmpeg
+          fi
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund yarn@1.22.22 playwright-core@1.63.0
+          export PATH="$RUNNER_TEMP/tools/node_modules/.bin:$PATH"
+          cd "$RUNNER_TEMP/editor"
+          yarn install --frozen-lockfile --ignore-scripts --non-interactive
+          node_modules/.bin/vitest run packages/excalidraw/runDiagram packages/excalidraw/tests/RunDiagram.test.tsx --minWorkers=1 --maxWorkers=2
+          time yarn build:app:docker
+          cd excalidraw-app
+          ../node_modules/.bin/vite preview --host 127.0.0.1 --port 4927 --strictPort &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 15 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4927/ >/dev/null
+          node "$GITHUB_WORKSPACE/.github/tmp-run-diagram/record.ts"
+      - name: Remove with the branch CLI and compare all source files
+        if: always() && steps.apply.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="$RUNNER_TEMP/apps/excalidraw"
+          test -s "$RUNNER_TEMP/add.json"
+          node packages/mods/src/cli.ts remove excalidraw-run-diagram --repo "$repo" --json > "$RUNNER_TEMP/remove.json"
+          removed=$(jq -er .commit "$RUNNER_TEMP/remove.json")
+          git -C "$repo" diff --exit-code --quiet HEAD "$removed" -- . ':!.agent-native/mods.lock.json'
+          git -C "$repo" rev-parse HEAD:packages "$removed:packages" > "$RUNNER_TEMP/evidence/source-trees.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: run-diagram-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/
+          retention-days: 7
+      - name: Report verified checks
+        if: success()
+        run: |
+          echo "::notice::Run diagram $GITHUB_SHA passed CLI install and removal, source comparison, unit tests, production build, browser split and reroute checks."
