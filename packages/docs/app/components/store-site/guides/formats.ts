@@ -27,7 +27,6 @@ export const comparedFiles: Partial<Record<string, Files>> = {
   figma: { format: ".fig", own: true },
   "final-cut-pro": { format: "FCPXML", own: true },
   finder: { format: "any file", own: false },
-  gmail: { format: "email", own: false },
   "google-calendar": { format: "ICS", own: false },
   "google-docs": { format: "DOCX", own: false },
   "google-photos": { format: "photos", own: false },
