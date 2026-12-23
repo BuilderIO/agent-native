@@ -132,14 +132,14 @@ export const finalCutPro: GuideData = {
       {
         id: "ramps",
         name: "Gradual speed changes",
-        values: ["verified", "verified", "unknown", "verified"],
+        values: ["verified", "verified", "missing", "verified"],
         sources: [
           "https://support.apple.com/guide/final-cut-pro/create-variable-speed-effects-ver95783cbbc/mac",
           "https://docs.kdenlive.org/en/effects_and_filters.html#effects-time-remapping",
-          "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/target-app-parity.md?plain=1#L114",
+          "https://github.com/storytold/filmcraft/issues/510",
           "https://www.shotcut.org/features/",
         ],
-        note: "FilmCraft lists an open issue with time remapping. We couldn’t confirm whether you can change playback speed gradually within one clip.",
+        note: "FilmCraft 0.21.1 has a Time Remapping control, but an open bug report says it doesn’t change how a clip plays. We found no other way to do it in the code.",
       },
       {
         id: "autoframe",
