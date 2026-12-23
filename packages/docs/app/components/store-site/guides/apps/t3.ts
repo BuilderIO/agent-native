@@ -173,11 +173,15 @@ export const t3: AppGuide = {
           images: [
             {
               label: "T3 Code",
-              src: "/store-preview/guides/t3-review/t3-finish.webp",
+              src: "/store-preview/guides/t3-review/t3-commit.webp",
               alt: "A finished request in T3 Code, and a panel with the commit buttons turned on and 71 lines added",
               width: 1330,
-              height: 384,
+              height: 372,
             },
+          ],
+        },
+        {
+          images: [
             {
               label: "Conductor",
               src: "/store-preview/guides/conductor/conductor-workspace.webp",

@@ -534,7 +534,7 @@ const heroDescriptions: Partial<Record<string, string>> = {
   openclaw: "A conversation about choosing a cover photo for a trail guide",
   comfyui: "Connected image processing nodes and a preview of a purple bottle",
   excalidraw: "A flowchart linking sketches, prototypes, feedback and release",
-  appflowy: "A workspace with a welcome page and a checklist",
+  appflowy: "A Yosemite trip plan with a daily itinerary and a checklist",
   stackedit: "Markdown travel notes beside their formatted preview",
   notecraft: "A notebook page with headings, lists and an equation",
   openslide: "An operating plan slide with the deck outline and slide settings",

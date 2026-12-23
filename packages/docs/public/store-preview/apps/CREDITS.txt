@@ -3,9 +3,7 @@ App Store screenshot credits
 These WebP files show product interfaces. Names and third-party marks belong to
 their respective owners and identify the pictured software. No endorsement is implied.
 
-AppFlowy: the project's welcome document, from its desktop listing on Flathub.
-https://flathub.org/apps/io.appflowy.AppFlowy
-https://github.com/AppFlowy-IO/AppFlowy/blob/main/doc/imgs/welcome.png
+AppFlowy 0.15.3 with our own sample page (our own picture, Dec 23, 2026).
 
 OpenPencil (MIT), copyright (c) 2026 Danila Poyarkov and OpenPencil contributors.
 OpenPencil is a trademark of its authors. No endorsement or trademark license is implied.
@@ -2289,7 +2287,7 @@ MIT License
 https://raw.githubusercontent.com/pingdotgg/t3code/main/LICENSE
   /store-preview/guides/conductor/t3-phone.webp
   Source file: https://raw.githubusercontent.com/pingdotgg/t3code/main/.github/readme/hero.webp
-  /store-preview/guides/t3-review/t3-finish.webp
+  /store-preview/guides/t3-review/t3-commit.webp
   Source file: https://raw.githubusercontent.com/pingdotgg/t3code/main/.github/readme/hero.webp
   Cropped to show the completed task.
 
