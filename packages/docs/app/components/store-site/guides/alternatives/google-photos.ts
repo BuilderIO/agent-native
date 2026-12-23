@@ -175,12 +175,12 @@ export const googlePhotosAlternatives: AlternativesGuide = {
         good: [
           "**It covers most of what you’d miss.** Phone backup, faces, a map and search all work on your own computer. One recent convert says they only open Google’s app to edit.",
           "**Your storage is a drive you bought once.** Need more room? Add a bigger drive. There’s no monthly bill and no email to clog up.",
-          "**Friends can add their photos without joining.** Send an album link after a party and people can upload and download from it. They don’t need an account, but your server has to be reachable from outside your home.",
+          "**Friends can add their photos without joining.** Send an album link after a party and people can upload and download from it. They don’t need an account, but they need a way to reach your server. Turn on guest uploads if you want them to add photos.",
         ],
         bad: [
           "**Setting it up is a project.** You’ll install server software, usually on Linux, and learn a little about networks. If those words worry you, find a patient friend first.",
           "**Nobody rescues you if a drive fails.** Back up the photos and Immich’s database, and keep one copy away from home.",
-          "**Sharing outside your home takes work.** You either open your server to the internet or set up a private connection for each person. Get advice on doing that safely.",
+          "**Sharing can take extra setup.** Friends need a secure way to reach your server, either through a web address or a private connection. Get advice on doing that safely.",
         ],
         quotes: [
           {
@@ -222,7 +222,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           },
           {
             q: "Do I need an expensive computer for Immich?",
-            a: "No. The makers ask for at least 6 GB of memory and suggest 8. One person with about 200,000 photos and videos says a used mini PC will do just fine.",
+            a: "No. The makers recommend 8 GB of memory. They ask for at least 6 GB, though 4 GB can work with some features turned off. One person with about 200,000 photos and videos says a used mini PC will do just fine.",
             sources: [
               [
                 "Immich’s requirements",
@@ -236,7 +236,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           },
           {
             q: "Does the Immich in your Store back up my phone?",
-            a: "No. The Store edition keeps a photo library on one computer, without phone backup, search or face groups. To replace Google Photos, run the full version on your own server and turn on backup in Immich’s phone app.",
+            a: "No. The Store edition is for browsing a photo library on one computer. For phone backup, run the full version on your own server. In Immich’s phone app, choose the albums you want to back up and turn on backup.",
             sources: [
               [
                 "Immich in our Store",
