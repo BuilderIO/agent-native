@@ -4,7 +4,7 @@ export const superhumanAlternatives: AlternativesGuide = {
   slug: "superhuman",
   lead: "Superhuman turned email into something you can race through, then put a premium price on it. Agent-Native Mail splits your inbox into tabs too, and costs nothing. **Which parts of Superhuman are really worth $30 a month to you?**",
   overview:
-    "Try Agent-Native Mail if you use Gmail and want split tabs, snoozing and keyboard shortcuts without a monthly fee. Stay with Superhuman if you have Microsoft 365 mail, need phone apps, share conversations with your team, or want replies drafted before you open a message, which takes the $40 Business plan.",
+    "Try Agent-Native Mail if you use Gmail and want split tabs, snoozing and keyboard shortcuts without a monthly fee. Stay with Superhuman if you have Microsoft 365 mail, need phone apps, or want replies drafted before you open a message, which takes the $40 Business plan.",
   original: {
     intro:
       "Superhuman is a premium mail app for Gmail and Microsoft 365 that’s designed to be driven from the keyboard.",
@@ -121,14 +121,14 @@ export const superhumanAlternatives: AlternativesGuide = {
           "**Several Superhuman habits carry over.** J and K move through the list, E archives and H sends a message away until later. You can schedule a message, or ask for a reminder if nobody replies.",
         ],
         bad: [
-          "**You may miss some Superhuman features.** We found no way to share a whole conversation. You can share a draft by link. We could put saved text into a new message, but not into one that was already open. We don’t know whether it has read receipts or a phone app. Look for the features you use every day before you cancel anything.",
+          "**You may miss some Superhuman features.** Sharing a conversation by link is off at first. Search Settings for “Labs” to turn it on. We haven’t confirmed read receipts or a phone app. Look for the features you use every day before you cancel anything.",
           "**Don’t count on it for Outlook mail.** The privacy policy describes Gmail. Superhuman says it works with Gmail and Outlook, so keep it if your work mail is on Outlook.",
           "**Disconnecting doesn’t delete what it stored.** Its privacy policy says you have to get in touch to have that removed.",
         ],
         questions: [
           {
             q: "Will my Superhuman reminders and snippets come across?",
-            a: "We haven’t found out whether they can. Agent-Native Mail has reminders and snippets of its own, so you can set them up again there. We could put a snippet into a new message, but not into one that was already open. Save the snippets you use most in a document, and let your reminders finish in Superhuman before you cancel.",
+            a: "We haven’t found out whether they can. Agent-Native Mail has reminders and snippets of its own, so you can set them up again there. To add a snippet to a message that’s already open, search Settings for “Labs” and turn on Snippets first. Save the snippets you use most in a document, and let your reminders finish in Superhuman before you cancel.",
             sources: [["Superhuman’s website", "https://superhuman.com/mail"]],
           },
           {

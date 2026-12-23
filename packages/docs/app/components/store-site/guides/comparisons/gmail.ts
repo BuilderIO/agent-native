@@ -34,8 +34,8 @@ export const gmail: GuideData = {
       {
         id: "share",
         name: "Share a conversation by link",
-        values: ["partial", "missing"],
-        note: "With a work or school account, Gmail’s Share in chat sends people a link to the email in Google Chat. Personal accounts don’t have it. In Agent-Native Mail, we found no way to share a whole conversation. You can share a draft by link.",
+        values: ["partial", "verified"],
+        note: "With a work or school account, Gmail’s Share in chat sends people a link to the email in Google Chat. Personal accounts don’t have it. In Agent-Native Mail, sharing is off at first. Search Settings for “Labs” and turn on Sharing. You can share a draft without it, but if it’s a reply, the link shows the whole conversation. Both kinds of link show email addresses.",
         sources: ["https://support.google.com/mail/answer/16385817?hl=en", ""],
         tested: [1],
       },
