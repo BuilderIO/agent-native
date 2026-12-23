@@ -36,21 +36,23 @@ export async function stopGroup(pid, { kill = process.kill, ms = 5000 } = {}) {
     }
   };
   const deadline = Date.now() + ms;
+  // False once the time is up. Then nothing is looked at or signaled anymore.
+  const wait = async () => {
+    await delay(Math.max(0, Math.min(50, deadline - Date.now())));
+    return Date.now() < deadline;
+  };
   let certain = true;
   let state = send(0);
   while (state !== "gone") {
     if (state === "there") state = send("SIGKILL");
     if (state === "unknown") certain = false;
     if (state === "gone") break;
-    if (Date.now() >= deadline) return "uncertain";
-    await delay(50);
+    if (!(await wait())) return "uncertain";
     state = send(0);
   }
   // From here on only look, never signal.
   for (let i = 0; i < 5; i++) {
-    if (Date.now() >= deadline) return "uncertain";
-    await delay(50);
-    if (send(0) !== "gone") return "uncertain";
+    if (!(await wait()) || send(0) !== "gone") return "uncertain";
   }
   return certain ? "gone" : "uncertain";
 }
