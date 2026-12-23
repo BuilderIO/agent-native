@@ -263,7 +263,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
     },
     filmcraft: {
       intro:
-        "FilmCraft is a track-based editor whose makers describe it as an alpha.",
+        "FilmCraft is a track-based editor whose makers describe it as an alpha. Gradual speed changes don’t work yet in version 0.21.1.",
       slides: [
         {
           src: "/store-preview/guides/final-cut-pro/main-filmcraft.webp",
@@ -316,6 +316,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Plan to rebuild part of the edit.** FilmCraft’s import code skips titles, separate audio clips, multicam clips and synced clips in FCPXML.",
+          "**Don’t count on gradual speed changes.** FilmCraft 0.21.1 has a Time Remapping control, but an open bug report says it doesn’t change how a clip plays. Its code agrees.",
           "**Bring your captions.** FilmCraft’s documentation for version 0.21.1 says speech recognition is switched off in release builds. Its manual lists SRT import and export.",
         ],
         quotes: [
