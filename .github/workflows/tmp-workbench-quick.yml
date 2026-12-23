@@ -1,0 +1,44 @@
+name: Temporary Agent Workbench short test run
+
+on:
+  push:
+    branches: [steve8708/tmp-workbench-quick]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    if: >-
+      github.repository == 'BuilderIO/agent-native' &&
+      github.ref == 'refs/heads/steve8708/tmp-workbench-quick'
+    runs-on: macos-15
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [stock, patched]
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/tmp-workbench-quick
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          repository: microsoft/vscode
+          ref: 5333c1dd678257d8b3d71cbd683e0923ad2d3d0d
+          persist-credentials: false
+          path: vscode
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: "24.22.3"
+          package-manager-cache: false
+      - name: Build, run the listed tests and check types
+        run: bash .github/tmp-workbench-quick/run.sh "${{ matrix.variant }}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: quick-${{ matrix.variant }}
+          path: ${{ runner.temp }}/results/report.json
+          retention-days: 3
+          if-no-files-found: error
