@@ -1,0 +1,226 @@
+diff --git a/Compositor/Document/HostedFill.swift b/Compositor/Document/HostedFill.swift
+new file mode 100644
+--- /dev/null
++++ b/Compositor/Document/HostedFill.swift
+@@ -0,0 +1,171 @@
++// Source-build test adapter. An inherited socket connects only to the
++// simulated host. A normal launch keeps the app's original local fill.
++import AppKit
++import Darwin
++import ImageIO
++
++nonisolated enum FillChannel {
++    static let enabled = ProcessInfo.processInfo.environment["AI_FILL_SIMULATED"] == "1"
++        && fcntl(3, F_GETFD) != -1
++    private static let pipe = FileHandle(fileDescriptor: 3, closeOnDealloc: false)
++    private static let writer = DispatchQueue(label: "fill.write")
++    private static let reader = DispatchQueue(label: "fill.read")
++
++    struct Request: Encodable, Sendable {
++        let id: UUID
++        let action: String
++        var image: Data? = nil
++        var mask: Data? = nil
++        var prompt: String? = nil
++    }
++    struct Reply: Decodable, Sendable {
++        let id: UUID
++        let image: Data?
++        let error: String?
++    }
++    private static func send(_ request: Request) {
++        writer.async {
++            do {
++                var bytes = try JSONEncoder().encode(request)
++                bytes.append(10)
++                try pipe.write(contentsOf: bytes)
++            } catch {
++                shutdown(3, SHUT_RDWR)
++            }
++        }
++    }
++    private static func receive(_ id: UUID) throws -> Data {
++        let deadline = DispatchTime.now().uptimeNanoseconds + 240_000_000_000
++        var buffer = Data()
++        while DispatchTime.now().uptimeNanoseconds < deadline {
++            var event = pollfd(fd: 3, events: Int16(POLLIN), revents: 0)
++            let ready = poll(&event, 1, 1000)
++            if ready == 0 { continue }
++            guard ready > 0, let piece = try pipe.read(upToCount: 65536), !piece.isEmpty,
++                  buffer.count + piece.count <= 23_000_000 else { throw ExportError.render }
++            buffer.append(piece)
++            while let end = buffer.firstIndex(of: 10) {
++                let reply = try JSONDecoder().decode(Reply.self, from: buffer[..<end])
++                buffer.removeSubrange(...end)
++                if reply.id != id { continue }
++                guard let image = reply.image, image.count <= 16_777_216 else { throw ExportError.render }
++                return image
++            }
++        }
++        throw ExportError.render
++    }
++    static func edit(_ request: Request) async throws -> Data {
++        try Task.checkCancellation()
++        return try await withTaskCancellationHandler {
++            try await withCheckedThrowingContinuation { continuation in
++                send(request)
++                reader.async { continuation.resume(with: Result { try receive(request.id) }) }
++            }
++        } onCancel: {
++            send(Request(id: request.id, action: "cancel"))
++        }
++    }
++}
++
++nonisolated struct FillCrop: @unchecked Sendable {
++    let request: FillChannel.Request
++    let bounds: CGRect
++    let support: CGImage
++
++    static func png(_ image: CGImage) throws -> Data {
++        let bytes = NSMutableData()
++        guard let encoder = CGImageDestinationCreateWithData(bytes, "public.png" as CFString, 1, nil)
++            else { throw ExportError.render }
++        CGImageDestinationAddImage(encoder, image, nil)
++        guard CGImageDestinationFinalize(encoder), bytes.length <= 16_777_216 else { throw ExportError.render }
++        return bytes as Data
++    }
++
++    init(_ job: FilterJob, prompt: String) throws {
++        guard let selection = job.selection, prompt.utf16.count <= 1000 else { throw ExportError.render }
++        let source = CGRect(x: 0, y: 0, width: job.image.width, height: job.image.height)
++        let box = selection.rect.applying(job.mapping.inverted()).intersection(source)
++        let area = box.insetBy(dx: -max(32, box.width / 2), dy: -max(32, box.height / 2)).integral.intersection(source)
++        guard !area.isEmpty, area.width <= 2048, area.height <= 2048,
++              let crop = job.image.cropping(to: area) else { throw ExportError.render }
++        let color = try BrushRaster.copy(crop)
++        let mask = try BrushRaster.context(width: crop.width, height: crop.height, mask: true)
++        mask.translateBy(x: -area.minX, y: -area.minY)
++        mask.concatenate(job.mapping.inverted())
++        selection.apply(to: mask)
++        mask.setFillColor(gray: 1, alpha: 1)
++        mask.fill(selection.rect)
++        guard let stencil = mask.makeImage(), let pixels = color.makeImage(),
++              let bytes = mask.data?.assumingMemoryBound(to: UInt8.self) else { throw ExportError.render }
++        request = FillChannel.Request(id: UUID(), action: "edit", image: try Self.png(pixels),
++                                     mask: try Self.png(stencil), prompt: prompt)
++        // Gray coverage was already blended by the shared host.
++        for y in 0..<crop.height {
++            for x in 0..<crop.width where bytes[y * mask.bytesPerRow + x] != 0 {
++                bytes[y * mask.bytesPerRow + x] = 255
++            }
++        }
++        guard let binary = mask.makeImage() else { throw ExportError.render }
++        support = binary
++        bounds = area
++    }
++
++    func result(_ data: Data) throws -> CGImage {
++        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
++              CGImageSourceGetType(source) as String? == "public.png",
++              let info = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
++              info[kCGImagePropertyPixelWidth] as? Int == support.width,
++              info[kCGImagePropertyPixelHeight] as? Int == support.height,
++              let image = CGImageSourceCreateImageAtIndex(source, 0, nil) else { throw ExportError.render }
++        return image
++    }
++}
++
++extension EditorSession {
++    func applyHostedFill(_ edit: FilterEdit) {
++        guard let before = document, edit.previewTask == nil,
++              let index = before.layers.firstIndex(where: { $0.id == edit.layerID }),
++              activeLayerID == edit.layerID else { return }
++        let input = edit.grownImage ?? edit.original.image
++        let job = FilterJob(kind: edit.kind, image: input, settings: edit.settings, scale: 1,
++                            selection: edit.selection, mapping: edit.mapping)
++        let prompt = edit.fillPrompt.trimmingCharacters(in: .whitespacesAndNewlines)
++        edit.preparing = true
++        edit.previewError = nil
++        edit.previewTask = Task { @MainActor [weak self, weak edit] in
++            do {
++                let crop = try await Task.detached { try FillCrop(job, prompt: prompt) }.value
++                try Task.checkCancellation()
++                guard self?.filterEdit === edit, self?.document == before else { throw CancellationError() }
++                let data = try await FillChannel.edit(crop.request)
++                try Task.checkCancellation()
++                guard let self, let edit, self.filterEdit === edit, self.document == before,
++                      self.activeLayerID == edit.layerID else { throw CancellationError() }
++                let image = try crop.result(data)
++                let asset = ImportedImage(image: image, thumbnail: try PixelAdjust.thumbnail(of: image),
++                                          name: prompt.isEmpty ? "Remove object" : "Replace selection")
++                var result = ImageLayer(asset: asset, origin: .zero)
++                var transform = edit.grownTransform ?? edit.transform
++                let center = CGPoint(x: crop.bounds.midX, y: crop.bounds.midY).applying(job.mapping)
++                transform.size = CGSize(width: transform.size.width * crop.bounds.width / CGFloat(input.width),
++                                        height: transform.size.height * crop.bounds.height / CGFloat(input.height))
++                transform.origin = CGPoint(x: center.x - transform.size.width / 2, y: center.y - transform.size.height / 2)
++                result.transform = transform
++                result.parentID = before.layers[index].parentID
++                result.mask = LayerMask(asset: try LayerMask.asset(from: crop.support))
++                self.filterEdit = nil
++                self.beginEdit("Fill selection")
++                self.document?.layers.insert(result, at: index + 1)
++                self.activeLayerID = result.id
++                self.endEdit()
++                self.brushRevision += 1
++            } catch {
++                guard let self, let edit, self.filterEdit === edit else { return }
++                edit.preparing = false
++                edit.previewTask = nil
++                if error is CancellationError { self.cancelFilter(); return }
++                edit.previewError = "Couldn’t fill this selection. Try a smaller area or use local fill."
++            }
++        }
++    }
++}
+diff --git a/Compositor/Document/Filters.swift b/Compositor/Document/Filters.swift
+--- a/Compositor/Document/Filters.swift
++++ b/Compositor/Document/Filters.swift
+@@ -674,3 +674,5 @@
+     var settings: FilterSettings
++    var fillPrompt = ""
++    var hostedFill: Bool { kind == .contentAwareFill && FillChannel.enabled }
+     var preview = true
+     var committing = false
+@@ -1062,3 +1064,4 @@
+     func updateFilter(_ settings: FilterSettings, preview: Bool) {
+         guard let edit = filterEdit, !edit.committing else { return }
++        if edit.hostedFill { return }
+         // The panel's sliders write their values back as it opens; while the first preview waits for the depth model,
+@@ -1197,3 +1200,4 @@
+         if finishAdjustmentEditing(commit: true) { return }
+         guard let edit = filterEdit, !edit.committing else { return }
++        if edit.hostedFill { applyHostedFill(edit); return }
+         if edit.kind.isAutomatic {
+diff --git a/Compositor/UI/FilterSheet.swift b/Compositor/UI/FilterSheet.swift
+--- a/Compositor/UI/FilterSheet.swift
++++ b/Compositor/UI/FilterSheet.swift
+@@ -86,3 +86,9 @@
+             case .contentAwareFill:
++                if let edit, edit.hostedFill {
++                    TextField("Leave blank to remove", text: Binding(
++                        get: { edit.fillPrompt }, set: { edit.fillPrompt = $0 }))
++                        .disabled(edit.preparing)
++                    Text("Simulated provider").font(.callout).foregroundStyle(.secondary)
++                } else {
+                 Text("Fill the selection using surrounding pixels from this layer.")
+                     .fixedSize(horizontal: false, vertical: true)
+@@ -100,3 +106,4 @@
+                     }
+                 }
++                }
+             case .gaussianBlur:
+@@ -218,3 +225,3 @@
+             // Not for an adjustment layer: its eye in the layers panel shows the picture without it.
+-            if session.adjustmentOriginal == nil {
++            if session.adjustmentOriginal == nil && edit?.hostedFill != true {
+                 Toggle("Preview", isOn: Binding(get: { edit?.preview ?? true },
+@@ -264,5 +271,5 @@
+                 }
+-                Button("OK") { Task { await session.commitFilter() } }
++                Button(edit?.hostedFill == true ? "Fill" : "OK") { Task { await session.commitFilter() } }
+                     .configuredNativeShortcut(.return).buttonStyle(.borderedProminent)
+-                    .disabled(edit?.kind.isAutomatic == true && (edit?.preparing == true || edit?.previewError != nil) || volumetricWaiting)
++                    .disabled(edit?.kind.isAutomatic == true && (edit?.preparing == true || (edit?.previewError != nil && edit?.hostedFill != true)) || volumetricWaiting)
+             }
