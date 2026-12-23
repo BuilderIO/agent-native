@@ -66,6 +66,7 @@ import {
   appValues,
   gradeColumns,
   benchmarkFields,
+  fileNotes,
   gradesMarkdown,
   gradeText,
   inTest,
@@ -877,6 +878,9 @@ function benchmarkPages() {
         ),
         ...ranking,
         "",
+        ...fileNotes(
+          [...result.ranked, ...result.testing].map((row) => appValues(row)),
+        ).flatMap((note) => [note, ""]),
         ...(unranked ? [unranked, ""] : []),
         `- [${benchmarkMethodology.title}](${benchmarkMethodology.path})`,
         "",

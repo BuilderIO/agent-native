@@ -19,9 +19,9 @@ const choices: Partial<Record<string, EditorChoice>> = {
   ...documentChoices,
   photoshop: {
     artwork: {
-      src: "/store-preview/samples/lake-photocraft.webp",
-      width: 1560,
-      height: 1020,
+      src: "/store-preview/guides/photocraft/photocraft-color-off.webp",
+      width: 2000,
+      height: 1250,
     },
     title: photoshopTitle, // i18n-ignore: English editorial edition only.
     lead: "What would you miss if you gave up Photoshop? We compared two free, open-source editors, **PhotoCraft** and **Compositor**, with **Adobe Photoshop** to see how they handle the work behind a finished image, from the first color correction to a last-minute client revision.",
@@ -32,7 +32,7 @@ const choices: Partial<Record<string, EditorChoice>> = {
       [
         "PSD compatibility",
         "**All 26 PSDs reopened in Photoshop** after we added an empty layer in PhotoCraft’s Mac app. That doesn’t test changing a mask, text or a filter. Some patterns and color adjustments looked different while we worked in PhotoCraft.",
-        "After replacing a missing font, we could **edit the text we added in PhotoCraft**. If a client needs to adjust layer effects, keep the master in Photoshop.",
+        "We could **edit the city name in Photoshop** after changing it in PhotoCraft’s Mac app. If a client needs to adjust layer effects, keep the master in Photoshop.",
       ],
       [
         "Reusable designs",

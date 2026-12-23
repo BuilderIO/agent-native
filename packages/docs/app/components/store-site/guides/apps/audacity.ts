@@ -61,7 +61,7 @@ export const audacity: AppGuide = {
     "**Choose Audacity if you record people talking and want to stop paying for Audition.** Clean and cut one real episode in it before you cancel. **Stay with Audition if you process files by the folder**, build long shows from many tracks in a full mixer, or trade sessions with other people who use it. Already happy in Audacity 3? There’s no rush. Version 4.1 is on its way and brings macros back, though you’ll have to rebuild your own.",
   method: [
     [
-      "Audacity earned an A for Compatibility because all 20 recordings we edited in it opened in Audition with the edits intact.",
+      "All 20 recordings we edited opened in Audition with the edits intact. On Linux, we used Audacity 4.0.2 to make one second of each of 20 five-second mono recordings 3 dB quieter, then opened the WAV copies in Audition.",
     ],
   ],
   original: "audition",

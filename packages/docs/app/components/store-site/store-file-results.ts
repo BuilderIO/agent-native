@@ -2,8 +2,9 @@ import catalog from "../../../scripts/store-evidence/editors/catalog/results.jso
 import fileGrades from "../../../scripts/store-evidence/file-grades.json";
 import {
   compositorPsdGrade,
-  compositorPsdNote,
+  compositorPsdDetail,
   psdGrade,
+  psdNote,
 } from "./store-file-fidelity";
 import {
   defaults,
@@ -32,6 +33,7 @@ const results = new Map<string, FileResult>([
     {
       ...psdGrade,
       label: psdLabel,
+      note: psdNote,
     },
   ],
   [
@@ -39,7 +41,8 @@ const results = new Map<string, FileResult>([
     {
       ...compositorPsdGrade,
       label: psdLabel,
-      note: compositorPsdNote,
+      detail: compositorPsdDetail,
+      note: psdNote,
     },
   ],
 ]);
@@ -51,6 +54,9 @@ type FileResults = Partial<
       label: string;
       total: number;
       passed: Partial<Record<string, number>>;
+      /** What the files are, in a sentence that starts “Graded on”. */
+      note?: string;
+      /** What an app’s count leaves out. Shown in the panel behind its grade. */
       notes?: Partial<Record<string, string>>;
       /** What to say in place of an app’s count. */
       instead?: Partial<Record<string, string>>;
@@ -74,7 +80,8 @@ export function fileGrade(
         passed,
         total: test.total,
         label: test.label,
-        note: test.notes?.[app],
+        note: test.note,
+        detail: test.notes?.[app],
         instead: test.instead?.[app],
       }
     : undefined;

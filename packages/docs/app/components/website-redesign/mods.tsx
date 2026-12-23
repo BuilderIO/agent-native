@@ -152,7 +152,7 @@ export function Mods() {
   const { locale } = useLocale();
   return (
     <PageSection gridLines="edges">
-      <GridInner className="grid items-center border-t border-solid border-[var(--b-border-subtle)] lg:grid-cols-3">
+      <GridInner className="grid grid-cols-1 items-center border-t border-solid border-[var(--b-border-subtle)] lg:grid-cols-3">
         <div className="flex flex-col items-start gap-[var(--spacing-6)] p-[var(--spacing-10)] mobile:px-[var(--spacing-6)] mobile:pb-0 mobile:pt-[var(--spacing-12)] lg:py-[var(--spacing-16)] lg:pe-0">
           <SectionCopy title={t("homepage.mods.title")}>
             {t("homepage.mods.body")}

@@ -218,18 +218,16 @@ const messages = {
         task: "去掉演唱短語之間的靜默",
         workflow:
           "右鍵音訊區域，選擇 Strip silence。套用編輯前先看陰影間隙。調低 Threshold 保留輕聲，調高 Min gap 保留短呼吸，調整 Fade 柔化切口。保留的短語仍與其他軌道對齊。",
-        detailAlt:
-          "openDAW 中，六段獨立的主唱音訊下方是連續的和聲、電鋼琴、貝斯和鼓聲音軌。",
-        alt: "六個短語的演唱波形旁有閾值和間隙和淡化控制。",
+        detailAlt: "六個短語的演唱波形旁有閾值和間隙和淡化控制。",
+        alt: "openDAW 中，六段獨立的主唱音訊下方是連續的和聲、電鋼琴、貝斯和鼓聲音軌。",
         link: "談論從錄音片段剪掉停頓的 Ableton 使用者",
       },
       "openpencil-merge-shades": {
         task: "在整套圖示中統一顏色",
         workflow:
           "選擇圖示框架，選擇 Edit → Merge shades。OpenPencil 會比較可見的純色填充和描邊，用每組最常見的顏色。檢查描邊與背景的對比。若細微差別是有意保留的，一步就能復原合併。",
-        detailAlt:
-          "OpenPencil 中選取的六個圖示背景都已填滿相同的灰色（#404040）。",
-        alt: "六個選中的導覽圖示，炭灰色背景配白色描邊一致。",
+        detailAlt: "六個選中的導覽圖示，炭灰色背景配白色描邊一致。",
+        alt: "OpenPencil 中選取的六個圖示背景都已填滿相同的灰色（#404040）。",
         link: "關於整理相似顏色的 Figma 討論",
       },
       "openpencil-remap-fonts": {
@@ -273,9 +271,8 @@ const messages = {
         task: "在雙面 PDF 掃描中找出空白背面",
         workflow:
           "選擇 Edit → Pages → Find blank pages。PDFCraft 會在本地檢查掃描並選中疑似空白頁。查看選中的縮圖裡有無淡簽名或鉛筆痕或一小段結尾文字。取消選中要保留的頁，再一起刪除其餘頁面。",
-        detailAlt:
-          "PDFCraft 並排顯示採購單範例和空白掃描頁，縮圖面板中選取了第 2、4、6 頁。",
-        alt: "PDF 頁面縮圖選單中的 Find blank pages 指令。",
+        detailAlt: "PDF 頁面縮圖選單中的 Find blank pages 指令。",
+        alt: "PDFCraft 並排顯示採購單範例和空白掃描頁，縮圖面板中選取了第 2、4、6 頁。",
         link: "談論如何處理掃描空白頁的 Acrobat 使用者",
       },
       "photocraft-separate-texture": {
@@ -479,6 +476,14 @@ const messages = {
       "audacity-tame-sibilance": "抑制齒音",
     },
     modSummaries: {
+      "mailspring-check-recipients":
+        "適用於已安裝 Mailspring 的使用者。寄出前確認是否會回覆所有人，並可改為只回覆寄件者。",
+      "mailspring-palette":
+        "適用於已安裝 Mailspring 的使用者。輸入操作並套用到選取的郵件。",
+      "mailspring-smart-followups":
+        "適用於已安裝 Mailspring 的使用者。標示寄出後尚未收到回覆的對話，一鍵延後提醒或撰寫追蹤郵件草稿。",
+      "mailspring-split-inbox":
+        "適用於已安裝 Mailspring 的使用者。專心查看與他人的往來郵件，將電子報留在獨立的檢視畫面中稍後閱讀。",
       "drawdb-copy-join": "複製兩個表之間最短的 SQL JOIN。",
       "drawdb-find-unindexed-keys": "查找沒有匹配索引的外鍵。",
       "stackedit-paste-table":

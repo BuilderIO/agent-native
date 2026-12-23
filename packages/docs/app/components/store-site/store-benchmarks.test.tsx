@@ -136,14 +136,14 @@ it("counts only the apps with a score at the chosen weights", () => {
     fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
       target: { value: "100" },
     });
-  // oracle-change: Four Excel apps and three Markdown apps have no file count, so they’re on hold.
-  expect(text()).toContain("Showing 12 of 60 ranked apps");
+  // oracle-change: VS Code (OSS) has no Features grade, leaving 59 ranked apps apart from the eight on hold for file grades.
+  expect(text()).toContain("Showing 12 of 59 ranked apps");
   compatibility();
   const scored = chart(view).length;
   expect(scored).toBeLessThan(12);
-  // oracle-change: The same seven apps.
+  // oracle-change: Changing weights still uses the 59 ranked apps after VS Code (OSS) dropped out.
   expect(text()).toContain(
-    `${scored} of 60 apps have a score with these weights.`,
+    `${scored} of 59 apps have a score with these weights.`,
   );
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
@@ -249,10 +249,14 @@ it("filters the ranking and the chart, and links to the methodology", () => {
     view.getByRole("link", { name: "How we score apps" }).getAttribute("href"),
   ).toBe("/oss-benchmarks/methodology/");
   const all = ranking(view).map(({ app }) => app);
+  // oracle-change: With 16 of 28 features unconfirmed, VS Code (OSS) cannot enter the ranking.
+  expect(all).not.toContain("VS Code (OSS)");
   const seen: string[] = [];
   for (const [tab, includes, excludes] of [
-    ["Coding tools", "VS Code (OSS)", "GridCraft"],
-    ["Office", "GridCraft", "VS Code (OSS)"],
+    // oracle-change: Zed still has a Features grade and appears under Coding tools.
+    ["Coding tools", "Zed", "GridCraft"],
+    // oracle-change: Use the same ranked editor to check that Office excludes coding tools.
+    ["Office", "GridCraft", "Zed"],
     ["Creative", "PhotoCraft", "GridCraft"],
     ["Data, diagrams & web", "DBeaver", "PhotoCraft"],
   ] as const) {
@@ -378,16 +382,22 @@ it("shows the age of the SiteJabber reviews beside Gmail’s feedback grade", as
   expect(note.closest("td")?.textContent).toContain("C");
 });
 
-it("opens the study on the landscape and keeps the complete source data accessible", async () => {
+it("shows the Omega Nebula study and keeps the complete source data accessible", async () => {
   const view = await showGuide("photoshop");
-  // oracle-change: Use the mountain image first and keep synthetic fixtures out of the gallery.
-  expect(
-    view.container.querySelector("#psd-summit")?.getAttribute("aria-pressed"),
-  ).toBe("true");
+  // oracle-change: The nebula is the only gallery sample, checked in PhotoCraft's Mac app. Keep synthetic fixtures out.
+  const nebula = view.container.querySelector("#psd-m17");
+  expect(nebula?.getAttribute("aria-pressed")).toBe("true");
+  expect(nebula?.closest("[role=group]")?.hasAttribute("hidden")).toBe(true);
+  expect(view.container.querySelector("#psd-summit")).toBeNull();
+  expect(view.container.textContent).not.toContain("Mountain landscape");
   expect(view.container.querySelector("#psd-blend-and-clipping")).toBeNull();
+  // oracle-change: The guide links only to the Mac app results. The CSV also holds an older web test.
+  expect(
+    view.container.querySelector('a[href$="/psd-import/mac-apps/README.md"]'),
+  ).toBeTruthy();
   expect(
     view.container.querySelector('a[href$="/psd/results.csv"]'),
-  ).toBeTruthy();
+  ).toBeNull();
   // oracle-change: The files were saved again from PhotoCraft's Mac app.
   expect(view.container.textContent).toContain(
     "All 26 files we saved in PhotoCraft reopened in Photoshop",

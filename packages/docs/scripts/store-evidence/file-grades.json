@@ -2,6 +2,7 @@
   "audition": {
     "label": "Edited recordings that opened correctly in Audition",
     "total": 20,
+    "note": "Graded on 20 five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
     "passed": {
       "Audacity": 20,
       "SoundCraft": 20
@@ -36,6 +37,26 @@
     "total": 35,
     "passed": {
       "PdfCraft": 35
+    }
+  },
+  "powerpoint": {
+    "label": "PowerPoint files",
+    "total": 1,
+    "passed": {
+      "Open Slide": 0
+    },
+    "instead": {
+      "Open Slide": "No way to open PowerPoint files"
+    }
+  },
+  "pitch": {
+    "label": "PowerPoint files",
+    "total": 1,
+    "passed": {
+      "Open Slide": 0
+    },
+    "instead": {
+      "Open Slide": "No way to open PowerPoint files"
     }
   }
 }

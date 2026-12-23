@@ -123,8 +123,8 @@ describe("docs agent web generation", () => {
     const rows = index
       ?.split("\n")
       .filter((line) => / compared with /.test(line));
-    // oracle-change: LibreCAD, QCAD Community, ArmorPaint and Material Maker now have a place in the ranking.
-    expect(rows).toHaveLength(68);
+    // oracle-change: VS Code (OSS) lost its Features grade, leaving 59 ranked apps and eight waiting for file grades.
+    expect(rows).toHaveLength(67);
     // oracle-change: Two Excel apps have a speed grade, too few to show the field.
     expect(benchmarkRows().some((row) => row.performance !== null)).toBe(true);
     expect(
@@ -143,8 +143,18 @@ describe("docs agent web generation", () => {
     expect(index).toContain(
       "Development · A · 100/100 (a release in 12 of 12 months)",
     );
+    // Every page with a photo editor’s file grade says what the files are.
+    const filesNote = "22 small sample files from an open-source test set.";
+    for (const page of [
+      index,
+      byPath.get("/apps/alternatives/photoshop/")?.markdown,
+    ])
+      expect(page).toContain(
+        "PhotoCraft and Compositor: graded on " + filesNote,
+      );
     for (const editor of ["photocraft", "compositor"]) {
       const review = byPath.get("/apps/reviews/" + editor + "/")?.markdown;
+      expect(review).toContain("\n\nGraded on " + filesNote);
       // oracle-change: No photo editor has a speed grade, so neither review shows a time.
       expect(review).not.toContain("Open a 340 MB PSD");
       // oracle-change: Both editors have fewer than six full months, so Development drops out of Overall.
@@ -192,7 +202,12 @@ describe("docs agent web generation", () => {
     expect(byPath.get(methods)?.markdown).toContain(
       "/apps/alternatives/photoshop/",
     );
-    expect(study).toContain("/store-preview/samples/psd/results.csv");
+    // oracle-change: The Mac study is the source for both editors' PSD results.
+    expect(study).toContain(
+      "scripts/store-evidence/psd-import/mac-apps/README.md",
+    );
+    expect(study).not.toContain("/store-preview/samples/psd/results.csv");
+    expect(study).not.toContain("/psd-import/handoff/README.md");
   });
   it(
     "includes docs markdown mirrors for the start page and every section",
