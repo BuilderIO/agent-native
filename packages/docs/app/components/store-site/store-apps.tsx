@@ -8,6 +8,7 @@ import { Fragment, useLayoutEffect } from "react";
 import { Link, useSearchParams } from "react-router";
 
 import { buttonClassName } from "../website-redesign/ds/button";
+import { LogoMark } from "../website-redesign/ds/logo-mark";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { GuideLinks } from "./store-alternatives";
 import { alternativeNames } from "./store-alternatives-data";
@@ -24,6 +25,7 @@ import { notPlainlyOpenSource } from "./store-comparison";
 import {
   type App,
   appGroups,
+  firstPartyNames,
   mixApps,
   groupForApp,
   relatedApps,
@@ -443,6 +445,16 @@ export function AppDetail({ app }: { app: App }) {
                         })
                       : tagline}
                   </p>
+                  {Object.hasOwn(firstPartyNames, app.id) && (
+                    <Link
+                      data-an-prefetch="viewport"
+                      to={storePath("/framework")}
+                      className="mt-2 inline-flex items-center gap-2 text-sm font-medium hover:underline"
+                    >
+                      <LogoMark className="h-3 w-auto shrink-0" />
+                      {t("store.builtWith")}
+                    </Link>
+                  )}
                 </div>
               </div>
               {canOpenInDesktop && (

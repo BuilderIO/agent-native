@@ -742,7 +742,6 @@ it("shows User feedback when only the original has that grade, and says why the 
         sentence: "There are too few reports.",
       },
     },
-    feedbackCount: undefined,
   });
   expect(gradeNotesMarkdown(gradeCoverage([original, few]))).toContain(
     "**User feedback (PhotoCraft):**",

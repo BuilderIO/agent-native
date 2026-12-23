@@ -754,6 +754,7 @@ const koKR = {
     all: "모든 앱",
     get: "Agent-Native 다운로드",
     source: "소스 보기",
+    builtWith: "Agent-Native로 만든 앱",
     explore: "더 둘러보기",
     open: "{{app}} 열기",
     desktop: "데스크톱 미리보기",
