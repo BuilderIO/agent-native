@@ -59,6 +59,8 @@ jobs:
             sudo apt-get install -qq -y ffmpeg
           fi
           npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund yarn@1.22.22 playwright-core@1.63.0
+          # Prove the browser sandbox before the long build, and again before the recording.
+          node .github/tmp-run-diagram/browser.ts
           export PATH="$RUNNER_TEMP/tools/node_modules/.bin:$PATH"
           cd "$RUNNER_TEMP/editor"
           yarn install --frozen-lockfile --ignore-scripts --non-interactive
@@ -90,4 +92,4 @@ jobs:
       - name: Report verified checks
         if: success()
         run: |
-          echo "::notice::Run diagram $GITHUB_SHA passed CLI install and removal, source comparison, unit tests, production build, browser split and reroute checks."
+          echo "::notice::Run diagram $GITHUB_SHA passed CLI install and removal, source comparison, unit tests, production build, browser split and reroute checks. Chrome sandbox and one blank page proven before navigation."

@@ -2,18 +2,16 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { readFileSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
 import { join } from "node:path";
 
+import { launch } from "./browser.ts";
+
 const tmp = process.env.RUNNER_TEMP!;
-const require = createRequire(join(tmp, "tools/package.json"));
-const { chromium } = require("playwright-core");
 const evidence = join(tmp, "evidence");
 const drawing = JSON.parse(
   readFileSync(new URL("request.excalidraw", import.meta.url), "utf8"),
 );
-const browser = await chromium.launch({ channel: "chrome", headless: true });
-const page = await browser.newPage({
+const { browser, page } = await launch({
   viewport: { width: 1280, height: 760 },
   deviceScaleFactor: 2,
 });
