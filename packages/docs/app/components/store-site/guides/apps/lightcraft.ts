@@ -253,7 +253,7 @@ export const lightcraft: AppGuide = {
   reports: [
     {
       name: "Adobe Lightroom",
-      love: "**Good results without much learning**, and noise reduction that rescues dark photos.",
+      love: "One person got **good results without much learning**. Two people praised Lightroom’s noise reduction on high-ISO shots.",
       miss: "**Paying once.** People who edit a few times a year resent the monthly bill.",
       quotes: [
         {
