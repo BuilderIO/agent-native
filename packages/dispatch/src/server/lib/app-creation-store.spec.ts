@@ -118,6 +118,8 @@ const mocks = vi.hoisted(() => {
             rowsAffected: 0,
           };
         }
+        if (sql.includes("INSERT INTO workspace_apps"))
+          return { rows: [], rowsAffected: 1 };
         if (sql.includes("SELECT id FROM workspace_apps")) {
           return { rows: [], rowsAffected: 0 };
         }
@@ -358,6 +360,8 @@ afterEach(() => {
           rowsAffected: 0,
         };
       }
+      if (sql.includes("INSERT INTO workspace_apps"))
+        return { rows: [], rowsAffected: 1 };
       if (sql.includes("SELECT id FROM workspace_apps")) {
         return { rows: [], rowsAffected: 0 };
       }
@@ -533,6 +537,8 @@ describe("listWorkspaceApps", () => {
           if (typeof query.sql !== "string")
             return { rows: [], rowsAffected: 0 };
           mocks.executedSql.push(query.sql);
+          if (query.sql.includes("INSERT INTO workspace_apps"))
+            return { rows: [], rowsAffected: 1 };
           if (query.sql.includes("SELECT allowed_domain"))
             return {
               rows: [{ allowed_domain: "example.test" }],
@@ -2834,6 +2840,143 @@ describe("listWorkspaceApps", () => {
         mocks.checkWorkspaceAppAccessFromRowsOutcome.mockResolvedValue(true);
       });
 
+      it.each([
+        "unrelated constraint",
+        "outage",
+        "missing winner",
+        "wrong winner",
+      ])(
+        "keeps a retryable refusal after %s during registration",
+        async (failure) => {
+          const execute = stubDb();
+          let attempted = false;
+          execute.mockImplementation(async (statement) => {
+            const sql = String((statement as { sql?: string }).sql);
+            if (sql.includes("INSERT INTO workspace_apps")) {
+              attempted = true;
+              if (failure === "unrelated constraint" || failure === "outage")
+                throw Object.assign(new Error("fixture-private-detail"), {
+                  code: failure === "outage" ? "08006" : "23505",
+                });
+            }
+            return {
+              rows:
+                attempted &&
+                sql.includes("FROM workspace_apps") &&
+                failure === "wrong winner"
+                  ? [firstOrgRecord({ id: "unrelated" })]
+                  : [],
+              rowsAffected: 0,
+            };
+          });
+          const diagnostic = vi
+            .spyOn(console, "error")
+            .mockImplementation(() => {});
+          try {
+            await expect(
+              listAs({
+                userEmail: "outside@example.test",
+                orgId: "org-second",
+              }),
+            ).rejects.toMatchObject({
+              statusCode: 503,
+              errorCode: "workspace_app_access_unavailable",
+              message: "Workspace app access is temporarily unavailable.",
+            });
+            expect(JSON.stringify(diagnostic.mock.calls)).not.toContain(
+              "fixture-private-detail",
+            );
+            expect(writesTo(execute, "INSERT INTO")).toHaveLength(1);
+            expect(writesTo(execute, "UPDATE")).toHaveLength(0);
+            expect(rowsAskedAbout("clips")).toBe(false);
+          } finally {
+            diagnostic.mockRestore();
+          }
+        },
+      );
+
+      it("converges when two listings both see the same missing access row", async () => {
+        const execute = stubDb();
+        const bothRead = Promise.withResolvers<void>();
+        let reads = 0;
+        let inserts = 0;
+        execute.mockImplementation(async (statement) => {
+          const { sql, args } = statement as { sql: string; args: unknown[] };
+          if (sql.includes("WHERE id IN")) {
+            if (++reads === 2) bothRead.resolve();
+            await bothRead.promise;
+            return { rows: [], rowsAffected: 0 };
+          }
+          if (sql.includes("INSERT INTO workspace_apps")) {
+            if (++inserts === 2 && !sql.includes("ON CONFLICT (id) DO NOTHING"))
+              throw new Error("duplicate");
+            return { rows: [], rowsAffected: inserts === 1 ? 1 : 0 };
+          }
+          if (sql.includes("WHERE id = ?") && args[0] === "clips")
+            return { rows: [firstOrgRecord()], rowsAffected: 0 };
+          throw new Error("unexpected statement");
+        });
+        mocks.resolveAccess.mockResolvedValue({ role: "viewer", resource: {} });
+        const context = {
+          userEmail: "reader@example.test",
+          orgId: "org-first",
+        };
+        const listings = await Promise.all([
+          listIdsAs(context),
+          listIdsAs(context),
+        ]);
+        expect(listings).toEqual([
+          ["dispatch", "clips"],
+          ["dispatch", "clips"],
+        ]);
+        expect(inserts).toBe(2);
+        expect(rowsAskedAbout("clips")).toBe(false);
+        expect(writesTo(execute, "UPDATE")).toHaveLength(0);
+      });
+
+      it.each([true, false])(
+        "uses the winning row after concurrent first registration (allowed %s)",
+        async (allowed) => {
+          const execute = stubDb();
+          let registered = false;
+          execute.mockImplementation(async (statement) => {
+            const sql = String((statement as { sql?: string }).sql);
+            if (sql.includes("INSERT INTO workspace_apps")) {
+              registered = true;
+              if (!sql.includes("ON CONFLICT (id) DO NOTHING"))
+                throw Object.assign(new Error("duplicate"), { code: "23505" });
+            }
+            return {
+              rows:
+                registered && sql.includes("FROM workspace_apps")
+                  ? [
+                      firstOrgRecord({
+                        owner_email: "winner@example.test",
+                        visibility: "private",
+                      }),
+                    ]
+                  : [],
+              rowsAffected: 0,
+            };
+          });
+          mocks.checkWorkspaceAppAccessFromRowsOutcome.mockResolvedValue(
+            allowed,
+          );
+          const listed = await listAs({
+            userEmail: "outside@example.test",
+            orgId: "org-second",
+          });
+          expect(rowsAskedAbout("clips")).toBe(true);
+          expect(listed.filter((app) => app.id === "clips")).toMatchObject(
+            allowed
+              ? [{ owner: null, createdBy: null, visibility: "private" }]
+              : [],
+          );
+          expect(writesTo(execute, "INSERT INTO")).toHaveLength(1);
+          expect(writesTo(execute, "UPDATE")).toHaveLength(0);
+        },
+      );
+
       it("lists it when the access rows admit the caller", async () => {
         const execute = stubDb([firstOrgRecord()]);
 
@@ -4530,6 +4673,8 @@ describe("startWorkspaceAppCreation", () => {
     mocks.getDbExec.mockReturnValue({
       execute: vi.fn(async (statement: unknown) => {
         const sql = String((statement as { sql?: unknown })?.sql ?? "");
+        if (sql.includes("INSERT INTO workspace_apps"))
+          return { rows: [], rowsAffected: 1 };
         if (sql.includes("SELECT id FROM workspace_apps")) {
           return { rows: [{ id: "mail" }], rowsAffected: 0 };
         }

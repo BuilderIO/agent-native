@@ -1753,14 +1753,16 @@ async function ensureWorkspaceAppRecords(
       }
     }
 
+    const overrides: Partial<WorkspaceAppMetadataSettings["apps"]> =
+      metadata.apps;
     for (const app of readyApps) {
-      const existing = existingRecords.get(app.id);
+      const override = overrides[app.id];
+      let existing = existingRecords.get(app.id);
       if (!existing) {
         if (!shouldPersist) {
           unresolvedIds.push(app.id);
           continue;
         }
-        const override = metadata.apps[app.id];
         // Never infer ownership from the person who happened to list apps.
         // Legacy manifests without trusted creation metadata remain
         // ownerless until an admin-controlled migration/claim flow exists.
@@ -1774,10 +1776,11 @@ async function ensureWorkspaceAppRecords(
                 ? "private"
                 : "org";
         const createdAt = appRecordTimestamp(app.createdAt);
-        await db.execute({
+        const inserted = await db.execute({
           sql: `INSERT INTO workspace_apps
                 (id, owner_email, org_id, visibility, name, description, path, created_at, updated_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT (id) DO NOTHING`,
           args: [
             app.id,
             ownerEmail,
@@ -1790,72 +1793,36 @@ async function ensureWorkspaceAppRecords(
             Date.now(),
           ],
         });
-        records.set(app.id, {
-          ownerEmail,
-          orgId,
-          visibility,
-          orgEnabled: true,
-        });
-      } else {
-        const existingOwnerEmail =
-          cleanOptionalText(existing.owner_email) ?? "";
-        const existingOrgId = cleanOptionalText(existing.org_id) ?? null;
-        if (!shouldPersist || (existingOrgId && existingOrgId !== orgId)) {
+        if (inserted.rowsAffected > 0) {
           records.set(app.id, {
-            ownerEmail: existingOwnerEmail,
-            orgId: existingOrgId,
-            visibility: existing.visibility === "private" ? "private" : "org",
-            orgEnabled:
-              existing.org_enabled !== false &&
-              existing.org_enabled !== 0 &&
-              existing.org_enabled !== "false" &&
-              existing.org_enabled !== "0",
+            ownerEmail,
+            orgId,
+            visibility,
+            orgEnabled: true,
           });
           continue;
         }
-
-        const override = metadata.apps[app.id];
-        const ownerEmail =
-          cleanOptionalText(override?.createdBy) ?? existingOwnerEmail;
-        const nextOrgId = existingOrgId;
-        const nextDescription = app.description || null;
-        const existingName =
-          typeof existing.name === "string" ? existing.name : "";
-        const existingDescription =
-          typeof existing.description === "string"
-            ? existing.description
-            : null;
-        const existingPath =
-          typeof existing.path === "string" ? existing.path : "";
-        const presentationChanged =
-          existingName !== app.name ||
-          existingDescription !== nextDescription ||
-          existingPath !== app.path;
-        const ownershipChanged =
-          ownerEmail !== existingOwnerEmail || nextOrgId !== existingOrgId;
-
-        if (presentationChanged || ownershipChanged) {
-          const orgPredicate = existingOrgId ? "org_id = ?" : "org_id IS NULL";
-          await db.execute({
-            sql: `UPDATE workspace_apps
-                  SET owner_email = ?, org_id = ?, name = ?, description = ?, path = ?, updated_at = ?
-                  WHERE id = ? AND ${orgPredicate}`,
-            args: [
-              ownerEmail,
-              nextOrgId,
-              app.name,
-              nextDescription,
-              app.path,
-              Date.now(),
-              app.id,
-              ...(existingOrgId ? [existingOrgId] : []),
-            ],
-          });
-        }
-
+        // Another listing won registration. Authorize against that row only,
+        // without updating its owner, visibility, or organization.
+        const winner = await db.execute({
+          sql: "SELECT id, owner_email, org_id, visibility, org_enabled FROM workspace_apps WHERE id = ?",
+          args: [app.id],
+        });
+        const [registered] = winner.rows;
+        if (winner.rows.length !== 1 || registered?.id !== app.id)
+          throw workspaceAppAccessUnavailableError();
+        existing = registered;
+      }
+      const existingOwnerEmail = cleanOptionalText(existing.owner_email) ?? "";
+      const existingOrgId = cleanOptionalText(existing.org_id) ?? null;
+      if (
+        !existingRecords.has(app.id) ||
+        !shouldPersist ||
+        (existingOrgId && existingOrgId !== orgId)
+      ) {
         records.set(app.id, {
-          ownerEmail,
-          orgId: nextOrgId,
+          ownerEmail: existingOwnerEmail,
+          orgId: existingOrgId,
           visibility: existing.visibility === "private" ? "private" : "org",
           orgEnabled:
             existing.org_enabled !== false &&
@@ -1863,7 +1830,55 @@ async function ensureWorkspaceAppRecords(
             existing.org_enabled !== "false" &&
             existing.org_enabled !== "0",
         });
+        continue;
       }
+
+      const ownerEmail =
+        cleanOptionalText(override?.createdBy) ?? existingOwnerEmail;
+      const nextOrgId = existingOrgId;
+      const nextDescription = app.description || null;
+      const existingName =
+        typeof existing.name === "string" ? existing.name : "";
+      const existingDescription =
+        typeof existing.description === "string" ? existing.description : null;
+      const existingPath =
+        typeof existing.path === "string" ? existing.path : "";
+      const presentationChanged =
+        existingName !== app.name ||
+        existingDescription !== nextDescription ||
+        existingPath !== app.path;
+      const ownershipChanged =
+        ownerEmail !== existingOwnerEmail || nextOrgId !== existingOrgId;
+
+      if (presentationChanged || ownershipChanged) {
+        const orgPredicate = existingOrgId ? "org_id = ?" : "org_id IS NULL";
+        await db.execute({
+          sql: `UPDATE workspace_apps
+                  SET owner_email = ?, org_id = ?, name = ?, description = ?, path = ?, updated_at = ?
+                  WHERE id = ? AND ${orgPredicate}`,
+          args: [
+            ownerEmail,
+            nextOrgId,
+            app.name,
+            nextDescription,
+            app.path,
+            Date.now(),
+            app.id,
+            ...(existingOrgId ? [existingOrgId] : []),
+          ],
+        });
+      }
+
+      records.set(app.id, {
+        ownerEmail,
+        orgId: nextOrgId,
+        visibility: existing.visibility === "private" ? "private" : "org",
+        orgEnabled:
+          existing.org_enabled !== false &&
+          existing.org_enabled !== 0 &&
+          existing.org_enabled !== "false" &&
+          existing.org_enabled !== "0",
+      });
     }
 
     if (unresolvedIds.length > 0) {
