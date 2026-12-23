@@ -523,7 +523,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       Performance: {
         sentence:
           "We couldn’t verify three comparable tasks in both editors while signed out, so we left speed ungraded.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -535,7 +535,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       Performance: {
         sentence:
           "We couldn’t verify three comparable tasks in both editors while signed out, so we left speed ungraded.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2429,7 +2429,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       Performance: {
         sentence:
           "We couldn’t verify three comparable tasks in both editors while signed out, so we left speed ungraded.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2441,7 +2441,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       Performance: {
         sentence:
           "We couldn’t verify three comparable tasks in both editors while signed out, so we left speed ungraded.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
