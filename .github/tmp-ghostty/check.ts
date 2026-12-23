@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, realpathSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, mkdirSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 assert.equal(process.env.GITHUB_ACTIONS, "true");
@@ -14,6 +14,9 @@ const base = "83fb95624b0439ee660c2679b43b38c8b63769cd";
 const work = realpathSync(tmp);
 const zsh = join(work, "zsh");
 mkdirSync(zsh);
+// Fixed names only. The public summary shows how far the run got.
+const passed = (name: "install" | "build" | "picker" | "reopen" | "remove") =>
+  appendFileSync(join(tmp, "passed"), name + "\n");
 writeFileSync(join(zsh, ".zshrc"), [
   "unset HISTFILE",
   "PROMPT='ghostty ❯ '",
@@ -39,6 +42,7 @@ function invoke(...args: string[]) {
 }
 const install = invoke("install", "ghostty", "--no-setup");
 assert.equal(install.base, base);
+passed("install");
 const root = install.root;
 const profile = join(root, ".git/agent-native/ghostty");
 mkdirSync(profile, { recursive: true });
@@ -66,11 +70,14 @@ assert.equal(first.mod, mod);
 writeFileSync(join(tmp, "ghostty-source"), first.cwd);
 run("git", "-C", first.cwd, "apply", "--reverse", "--check", patch);
 const stamp = statSync(binary).mtimeMs;
+passed("build");
 try {
   inspect(first, "capture");
+  passed("picker");
   const again = invoke("open", "ghostty");
   inspect(again, "inspect");
   assert.equal(statSync(binary).mtimeMs, stamp);
+  passed("reopen");
 } finally {
   const removed = invoke("remove", mod, "--repo", root);
   assert.deepEqual(removed.mods, []);
@@ -78,5 +85,6 @@ try {
   run("git", "diff", "--exit-code", base, removed.commit, "--", ".", ":!.agent-native/mods.lock.json");
   assert.equal(run("git", "status", "--porcelain"), "");
   writeFileSync(join(out, "remove.txt"), "Clean source after removal\n");
+  passed("remove");
 }
 writeFileSync(join(out, "install.txt"), "Installed, built, opened, captured and reopened without rebuilding.\n");

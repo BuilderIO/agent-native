@@ -90,5 +90,6 @@ jobs:
           for shot in prompt picker; do
             if [[ -s "$RUNNER_TEMP/evidence/$shot.png" ]]; then count=$((count+1)); fi
           done
-          echo "::notice::Ghostty Tag $GITHUB_SHA CLI=$CLI install-build-open-reopen-remove=$PROOF Swift-Zig=$TESTS screenshots=$count evidence=$EVIDENCE seconds=$elapsed"
+          passed=$(tr '\n' ',' < "$RUNNER_TEMP/passed" 2>/dev/null || true)
+          echo "::notice::Ghostty Tag $GITHUB_SHA passed=${passed:-none} CLI=$CLI install-build-open-reopen-remove=$PROOF Swift-Zig=$TESTS screenshots=$count evidence=$EVIDENCE seconds=$elapsed"
           test "$CLI:$PROOF:$TESTS:$EVIDENCE:$count" = success:success:success:success:2

@@ -17,7 +17,9 @@ let package = Package(name: "TagTests", platforms: [.macOS(.v13)], targets: [
 ])
 SWIFT
 swift test --package-path "$suite" -j 2
+echo swift >> "$RUNNER_TEMP/passed"
 export HOME="$(git rev-parse --path-format=absolute --git-common-dir)/agent-native/ghostty/home"
 zig build test -Demit-macos-app=false -Dtest-filter=cursorIsAtEmptyPrompt \
   -Dtest-filter=promptInputBounds -Dtest-filter='empty prompt shortcut' --summary all
+echo zig >> "$RUNNER_TEMP/passed"
 echo "Swift and Zig tests passed" > "$RUNNER_TEMP/evidence/tests.txt"
