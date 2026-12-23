@@ -6395,14 +6395,15 @@ async function admitIssuedMcpCredential(
       orgId = await resolveOrgIdFromDomain(credential.orgDomain);
     } catch (error) {
       if (error instanceof McpIdentityVerificationUnavailableError) {
+        if (!error.retryable) throw error;
         return { authed: false, unavailable: true };
       }
       if (error instanceof McpIdentityVerificationRefusedError) {
-        return { authed: false, refusal: "identity-mismatch" };
+        return { authed: false, refusal: "invalid" };
       }
       throw error;
     }
-    if (!orgId?.trim()) return { authed: false, refusal: "identity-mismatch" };
+    if (!orgId?.trim()) return { authed: false, refusal: "invalid" };
   }
   // Access tokens signed before grant times existed carry no claim, and the
   // directory widget refuses to mint a session without an issue time. Their

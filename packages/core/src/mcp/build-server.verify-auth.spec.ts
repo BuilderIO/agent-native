@@ -1044,8 +1044,8 @@ describe("verifyAuth — connect-token revoke check", () => {
   it.each([
     ["member", "found", "member", "accepted"],
     ["removed member", "found", "not-member", "not-member"],
-    ["missing mapping", "not-found", "member", "identity-mismatch"],
-    ["ambiguous mapping", "ambiguous", "member", "identity-mismatch"],
+    ["missing mapping", "not-found", "member", "invalid"],
+    ["ambiguous mapping", "ambiguous", "member", "invalid"],
     ["directory outage", "outage", "member", "unavailable"],
     ["membership outage", "found", "unavailable", "unavailable"],
   ])(
@@ -1076,7 +1076,7 @@ describe("verifyAuth — connect-token revoke check", () => {
       resolveOrgIdForEmailMock.mockResolvedValue("fallback-org");
       if (mapping === "outage")
         lookupOrgByDomainMock.mockRejectedValue(
-          new Error("directory unavailable"),
+          Object.assign(new Error("directory unavailable"), { code: "57014" }),
         );
       else
         lookupOrgByDomainMock.mockResolvedValue(
@@ -1097,17 +1097,18 @@ describe("verifyAuth — connect-token revoke check", () => {
       });
       const session = await getMcpOAuthBearerSession(event);
       const accepted = outcome === "accepted";
+      const memberAuth = expect.objectContaining({
+        authed: true,
+        identity: expect.objectContaining({ orgId: "org-domain" }),
+        callerContext: expect.objectContaining({
+          organization: {
+            scope: { kind: "identity", orgId: "org-domain" },
+            domain: { kind: "signed-claim", value: "example.test" },
+          },
+        }),
+      });
       const expectedAuth = accepted
-        ? expect.objectContaining({
-            authed: true,
-            identity: expect.objectContaining({ orgId: "org-domain" }),
-            callerContext: expect.objectContaining({
-              organization: {
-                scope: { kind: "identity", orgId: "org-domain" },
-                domain: { kind: "signed-claim", value: "example.test" },
-              },
-            }),
-          })
+        ? memberAuth
         : outcome === "unavailable"
           ? { authed: false, unavailable: true }
           : { authed: false, refusal: outcome };
@@ -1115,11 +1116,11 @@ describe("verifyAuth — connect-token revoke check", () => {
       expect(
         res.identity ? await resolveMcpIdentityOrgId(res.identity) : undefined,
       ).toBe(accepted ? "org-domain" : undefined);
-      expect(session).toEqual(
-        accepted
-          ? expect.objectContaining({ email, orgId: "org-domain" })
-          : null,
-      );
+      const memberSession = expect.objectContaining({
+        email,
+        orgId: "org-domain",
+      });
+      expect(session).toEqual(accepted ? memberSession : null);
       expect(recordOAuthClientActivityMock).toHaveBeenCalledTimes(
         accepted ? 2 : 0,
       );
