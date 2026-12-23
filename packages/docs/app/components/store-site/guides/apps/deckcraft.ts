@@ -97,7 +97,7 @@ export const deckcraft: AppGuide = {
         " · ",
         "Chart: ICS course, nesfit, GPL-3.0",
         " · ",
-        "PowerPoint: Used with permission from Microsoft.",
+        "PowerPoint pictures are our own screenshots.",
         " · ",
         "DeckCraft shows a copy of each deck shortened to eight slides.",
         " · ",
@@ -132,7 +132,7 @@ export const deckcraft: AppGuide = {
           href: "https://svs.gsfc.nasa.gov/14175",
         },
         " · ",
-        "PowerPoint: Used with permission from Microsoft.",
+        "PowerPoint pictures are our own screenshots.",
         " · ",
         {
           text: "Crash with a Touch Bar",
@@ -189,7 +189,7 @@ export const deckcraft: AppGuide = {
           href: "https://svs.gsfc.nasa.gov/14175",
         },
         " · ",
-        "PowerPoint: Used with permission from Microsoft.",
+        "PowerPoint pictures are our own screenshots.",
         " · ",
         {
           text: "A font that isn’t recognized",
@@ -225,7 +225,7 @@ export const deckcraft: AppGuide = {
           href: "https://svs.gsfc.nasa.gov/14175",
         },
         " · ",
-        "PowerPoint: Used with permission from Microsoft.",
+        "PowerPoint pictures are our own screenshots.",
         " · ",
         {
           text: "The Paste button",
