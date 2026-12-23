@@ -2080,10 +2080,6 @@ const koKR = {
         "데스크톱 앱에서 Fn 키를 눌러 다른 앱에 구술 입력을 하세요. 전사 내용과 정리된 텍스트는 기록에서 다시 확인할 수 있습니다.",
       teammatesLine: "팀원들도 플레이어에서 같은 녹화 영상을 볼 수 있습니다.",
       teammatesLinkLabel: "에이전트 공유 가이드 읽기",
-      seeInActionHeading: "Clips 활용 모습 보기",
-      seeInActionBody:
-        "브라우저 작업 흐름을 녹화하는 모습부터 AI 에이전트에게 작업 수행 방법을 보여주는 모습까지, Clips 사용 예시를 확인해 보세요.",
-      watchClipLabel: "클립 보기",
       finalCtaHeading: "다음 클립을 업무에 활용해 보세요",
       finalCtaBody:
         "설명을 녹화하거나 공유된 클립을 AI 에이전트에게 전달해 보세요.",

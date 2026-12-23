@@ -49,6 +49,7 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
           title: schema.recordings.title,
           description: schema.recordings.description,
           editsJson: schema.recordings.editsJson,
+          ownerEmail: schema.recordings.ownerEmail,
           thumbnailUrl: schema.recordings.thumbnailUrl,
           animatedThumbnailUrl: schema.recordings.animatedThumbnailUrl,
           visibility: schema.recordings.visibility,

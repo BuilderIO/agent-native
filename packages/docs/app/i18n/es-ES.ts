@@ -2201,10 +2201,6 @@ const esES = {
       teammatesLine:
         "Tus compañeros pueden ver la misma grabación en el reproductor.",
       teammatesLinkLabel: "Leer la guía para compartir con agentes",
-      seeInActionHeading: "Ve Clips en acción",
-      seeInActionBody:
-        "Mira Clips en uso, desde grabar un flujo de trabajo en el navegador hasta mostrarle a un agente de IA cómo realizar una tarea.",
-      watchClipLabel: "Ver el clip",
       finalCtaHeading: "Pon tu próximo clip a trabajar",
       finalCtaBody:
         "Graba una explicación o lleva un clip compartido a tu agente de IA.",

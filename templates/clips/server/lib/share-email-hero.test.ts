@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { recordingShareHeroHtml } from "./share-email-hero";
 
+const owner = { ownerEmail: "owner@example.com", editsJson: null };
 const CTX = { href: "https://clips.example.com/r/rec-1" };
 
 describe("recordingShareHeroHtml", () => {
@@ -9,11 +10,35 @@ describe("recordingShareHeroHtml", () => {
     vi.unstubAllEnvs();
   });
 
+  it("applies the owner scope to email previews during rollout and rollback", () => {
+    vi.stubEnv("APP_URL", "https://clips.example.com");
+    vi.stubEnv("CLIPS_VIEWER_COPIES", owner.ownerEmail);
+    vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+    const row = {
+      ...owner,
+      thumbnailUrl: "/poster.jpg",
+      editsJson: JSON.stringify({
+        viewerCopyId: "existing",
+        trims: [{ startMs: 0, endMs: 500, excluded: true }],
+      }),
+    };
+    expect(recordingShareHeroHtml(row, CTX)).toBeUndefined();
+    expect(
+      recordingShareHeroHtml({ ...row, ownerEmail: "other@example.com" }, CTX),
+    ).toContain("/poster.jpg");
+    vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", owner.ownerEmail);
+    vi.stubEnv("CLIPS_VIEWER_COPIES", undefined);
+    expect(recordingShareHeroHtml(row, CTX)).toBeUndefined();
+  });
   it("falls back to the animated thumbnail for GIF-only recordings", () => {
     vi.stubEnv("APP_URL", "https://clips.example.com");
 
     const html = recordingShareHeroHtml(
-      { thumbnailUrl: null, animatedThumbnailUrl: "/api/media/preview.gif" },
+      {
+        ...owner,
+        thumbnailUrl: null,
+        animatedThumbnailUrl: "/api/media/preview.gif",
+      },
       CTX,
     );
 
@@ -25,6 +50,7 @@ describe("recordingShareHeroHtml", () => {
 
     const html = recordingShareHeroHtml(
       {
+        ...owner,
         thumbnailUrl: "/api/media/still.jpg",
         animatedThumbnailUrl: "/api/media/preview.gif",
       },
@@ -40,7 +66,7 @@ describe("recordingShareHeroHtml", () => {
     vi.stubEnv("APP_BASE_PATH", "/clips");
 
     const html = recordingShareHeroHtml(
-      { thumbnailUrl: "/api/media/still.jpg" },
+      { ...owner, thumbnailUrl: "/api/media/still.jpg" },
       CTX,
     );
 
@@ -55,7 +81,7 @@ describe("recordingShareHeroHtml", () => {
 
     expect(
       recordingShareHeroHtml(
-        { thumbnailUrl: null, animatedThumbnailUrl: null },
+        { ...owner, thumbnailUrl: null, animatedThumbnailUrl: null },
         CTX,
       ),
     ).toBeUndefined();
@@ -64,7 +90,11 @@ describe("recordingShareHeroHtml", () => {
   it("gives a screenshot no preview, since an email cannot pass its gate", () => {
     expect(
       recordingShareHeroHtml(
-        { kind: "image", thumbnailUrl: "https://cdn.example.com/shot.png" },
+        {
+          ...owner,
+          kind: "image",
+          thumbnailUrl: "https://cdn.example.com/shot.png",
+        },
         { href: "https://clips.example.com/share/shot-1" },
       ),
     ).toBeUndefined();

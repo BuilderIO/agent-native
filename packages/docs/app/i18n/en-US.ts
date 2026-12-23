@@ -2161,10 +2161,6 @@ const enUS = {
       teammatesLine:
         "Your teammates can watch the same recording in the player.",
       teammatesLinkLabel: "Read the agent-sharing guide",
-      seeInActionHeading: "See Clips in action",
-      seeInActionBody:
-        "Watch Clips in use, from recording a browser workflow to showing an AI agent how to perform a task.",
-      watchClipLabel: "Watch the clip",
       finalCtaHeading: "Put your next clip to work",
       finalCtaBody:
         "Record an explanation or bring a shared clip to your AI agent.",
