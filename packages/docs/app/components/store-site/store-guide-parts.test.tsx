@@ -13,16 +13,21 @@ it("links each credited work and its license", () => {
     <Credits
       items={[
         { text: "Heath: Kees, CC BY 4.0", href: "/photo", license: "/by-4" },
+        { text: "Icons: Ada", href: "/icons", license: "MIT" },
         { text: "Clips were trimmed." },
       ]}
     />,
   );
   expect(view.getAllByRole("listitem").map((item) => item.textContent)).toEqual(
-    ["Heath: Kees, CC BY 4.0 · License", "Clips were trimmed."],
+    [
+      "Heath: Kees, CC BY 4.0 · License",
+      "Icons: Ada · MIT",
+      "Clips were trimmed.",
+    ],
   );
   expect(
     view.getAllByRole("link").map((item) => item.getAttribute("href")),
-  ).toEqual(["/photo", "/by-4"]);
+  ).toEqual(["/photo", "/by-4", "/icons"]);
 });
 
 it("credits a picture’s author instead of calling it a publisher screenshot", () => {
