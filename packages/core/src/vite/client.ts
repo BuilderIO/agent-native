@@ -61,6 +61,7 @@ import { isPublicDevContainer } from "../server/loopback.js";
 import { getForwardedRequestOriginFromHeaders } from "../server/request-origin.js";
 import { isAuthDisabled } from "../shared/auth-disabled.js";
 import { resolveAgentNativeBuildIdentity } from "../shared/build-id.js";
+import { isUsableDatabaseUrl } from "../shared/database-address.js";
 import {
   EMBED_SESSION_COOKIE,
   EMBED_TOKEN_QUERY_PARAM,
@@ -89,6 +90,7 @@ import {
   type AgentNativeRouteWarmupConfigInput,
 } from "../shared/route-warmup-config.js";
 import {
+  databaseEnvKeys,
   getRuntimeConfigReport,
   isTruthyRuntimeValue,
 } from "../shared/runtime-config.js";
@@ -5062,26 +5064,29 @@ function reportRuntimeConfigDiagnostics(
     mode === "production" || process.env.NODE_ENV === "production";
   if (!production) return;
 
+  const appName = [
+    env.AGENT_NATIVE_WORKSPACE_APP_ID,
+    env.VITE_AGENT_NATIVE_WORKSPACE_APP_ID,
+    env.APP_NAME,
+  ].find((value) => value?.trim());
+  const databaseRequired = appConfig.runtime?.database?.required ?? true;
   const report = getRuntimeConfigReport(
     env,
     {
       authEnabled: appConfig.runtime?.auth?.enabled,
-      databaseRequired: appConfig.runtime?.database?.required,
+      databaseRequired,
       requiredEnv: appConfig.runtime?.environment?.required,
     },
     {
       environment: "production",
       phase: context.isBuild ? "build" : "runtime",
-      appName:
-        env.AGENT_NATIVE_WORKSPACE_APP_ID ||
-        env.VITE_AGENT_NATIVE_WORKSPACE_APP_ID ||
-        env.APP_NAME,
+      appName,
     },
   );
-  if (report.issues.length === 0) return;
 
   const required = new Set<string>();
   const warnings = new Map<string, string>();
+  let databaseMissing = false;
   let localDatabase: string | undefined;
   let signInDisabled = false;
   const missingWorkspaceSecret = report.issues.some(
@@ -5095,7 +5100,7 @@ function reportRuntimeConfigDiagnostics(
         );
         break;
       case "missing-database-url":
-        required.add("DATABASE_URL");
+        databaseMissing = true;
         break;
       case "local-database-in-production":
         localDatabase = issue.envKeys[0];
@@ -5121,13 +5126,38 @@ function reportRuntimeConfigDiagnostics(
         }
     }
   }
+  // Server code can rename the app with defineAppConfig(), which decides whether
+  // the server reads `<NAME>_DATABASE_URL`. The build can't run that code, so it
+  // only warns when such a variable would change the answer.
+  const databaseProblem = databaseMissing || localDatabase !== undefined;
+  const knownDatabaseKeys = databaseEnvKeys(env, appName);
+  const uncertainDatabases = Object.keys(env).filter((key) => {
+    if (!databaseRequired || knownDatabaseKeys.includes(key)) return false;
+    const url = env[key]?.trim();
+    return (
+      key.endsWith("_DATABASE_URL") &&
+      url !== undefined &&
+      isUsableDatabaseUrl(url) &&
+      isPgliteUrl(url) !== databaseProblem
+    );
+  });
+  const missingSettings =
+    required.size > 0 || (databaseProblem && uncertainDatabases.length === 0);
+  if (databaseMissing) required.add("DATABASE_URL");
   for (const name of required) warnings.delete(name);
+  for (const key of uncertainDatabases) {
+    const name = key.slice(0, -"_DATABASE_URL".length);
+    warnings.set(
+      key,
+      `The server uses ${key} if the app is named ${name} in defineAppConfig().`,
+    );
+  }
+  if (report.issues.length === 0 && uncertainDatabases.length === 0) return;
 
   const policy = appConfig.diagnostics?.failOnBuild;
-  const missingSettings = required.size > 0 || localDatabase !== undefined;
   const fail =
     context.isBuild &&
-    (policy === true ||
+    ((policy === true && report.issues.length > 0) ||
       (policy === "hosted" &&
         (missingSettings || signInDisabled) &&
         hostProvidesBuildSettings()));

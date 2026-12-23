@@ -5,6 +5,10 @@ import path from "node:path";
 import { build, resolveConfig } from "vite";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import {
+  defineAppConfig,
+  resetAppConfigForTests,
+} from "../app-config/index.js";
 import { _ensureGuardedScaffold } from "../cli/create.js";
 import { getRuntimeDatabaseSource } from "../db/client.js";
 import { agentNative } from "./client.js";
@@ -68,6 +72,8 @@ describe("production build settings", () => {
       "AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD",
       "APP_TEST_REGION",
       "MY_APP_DATABASE_URL",
+      "3D_APP_DATABASE_URL",
+      "NOTES_DATABASE_URL",
     ])
       vi.stubEnv(key, undefined);
     vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -78,6 +84,7 @@ describe("production build settings", () => {
     fs.rmSync(directory, { recursive: true, force: true });
     vi.unstubAllEnvs();
     vi.restoreAllMocks();
+    resetAppConfigForTests();
   });
 
   it.each([
@@ -331,11 +338,13 @@ describe("production build settings", () => {
     it("uses the same database as the server when the app's own address is invalid", async () => {
       vi.stubEnv("APP_NAME", "my-app");
       vi.stubEnv("BETTER_AUTH_SECRET", signingSecret);
-      vi.stubEnv("MY_APP_DATABASE_URL", "https://example.invalid");
       vi.stubEnv("DATABASE_URL", database);
-      expect(getRuntimeDatabaseSource()).toBe("DATABASE_URL");
-      await buildApp();
-      expect(console.warn).not.toHaveBeenCalled();
+      for (const invalid of ["https://example.invalid", "file:example-path"]) {
+        vi.stubEnv("MY_APP_DATABASE_URL", invalid);
+        expect(getRuntimeDatabaseSource()).toBe("DATABASE_URL");
+        await buildApp();
+        expect(console.warn).not.toHaveBeenCalled();
+      }
       vi.stubEnv("DATABASE_URL", "pglite:example-path");
       vi.stubEnv("NETLIFY_DATABASE_URL", database);
       await expect(buildApp()).rejects.toThrow(
@@ -358,6 +367,87 @@ describe("production build settings", () => {
       expect(console.warn).toHaveBeenCalledExactlyOnceWith(
         `[agent-native] Warning. Point MY_APP_DATABASE_URL to a hosted PostgreSQL database. ${docs}`,
       );
+    });
+
+    it.each([
+      ["spaces around the name", { APP_NAME: " my-app " }, "MY_APP"],
+      ["a name that starts with a digit", { APP_NAME: "3d-app" }, "3D_APP"],
+      [
+        "a blank workspace ID before the real one",
+        {
+          AGENT_NATIVE_WORKSPACE_APP_ID: "  ",
+          VITE_AGENT_NATIVE_WORKSPACE_APP_ID: "my-app",
+          APP_NAME: "notes",
+        },
+        "MY_APP",
+      ],
+    ])("finds the server's database with %s", async (_case, env, prefix) => {
+      for (const [key, value] of Object.entries(env)) vi.stubEnv(key, value);
+      const key = prefix + "_DATABASE_URL";
+      vi.stubEnv("BETTER_AUTH_SECRET", signingSecret);
+      vi.stubEnv("DATABASE_URL", database);
+      vi.stubEnv(key, "pglite:example-path");
+      expect(getRuntimeDatabaseSource()).toBe(key);
+      await expect(buildApp()).rejects.toThrow(
+        `Point ${key} to a hosted PostgreSQL database.`,
+      );
+      vi.stubEnv(key, database);
+      vi.stubEnv("DATABASE_URL", undefined);
+      expect(getRuntimeDatabaseSource()).toBe(key);
+      await buildApp();
+      expect(console.warn).not.toHaveBeenCalled();
+    });
+
+    it("warns when only the server knows the app's name", async () => {
+      const uncertain =
+        "The server uses NOTES_DATABASE_URL if the app is named NOTES in defineAppConfig().";
+      vi.stubEnv("BETTER_AUTH_SECRET", signingSecret);
+      vi.stubEnv("NOTES_DATABASE_URL", database);
+      await buildApp();
+      expect(console.warn).toHaveBeenLastCalledWith(
+        `[agent-native] Warning. Set DATABASE_URL before deployment. ${uncertain} ${docs}`,
+      );
+      vi.stubEnv("NOTES_DATABASE_URL", "pglite:example-path");
+      await expect(buildApp()).rejects.toThrow("Set DATABASE_URL");
+      vi.stubEnv("DATABASE_URL", database);
+      await buildApp();
+      expect(console.warn).toHaveBeenLastCalledWith(
+        `[agent-native] Warning. ${uncertain} ${docs}`,
+      );
+      expect(getRuntimeDatabaseSource()).toBe("DATABASE_URL");
+      defineAppConfig({ app: { name: "Notes" } });
+      expect(getRuntimeDatabaseSource()).toBe("NOTES_DATABASE_URL");
+      vi.stubEnv("NOTES_DATABASE_URL", database);
+      vi.mocked(console.warn).mockClear();
+      await buildApp();
+      expect(console.warn).not.toHaveBeenCalled();
+    });
+
+    it("still fails for other missing settings when the database is uncertain", async () => {
+      vi.stubEnv("NOTES_DATABASE_URL", database);
+      await expect(buildApp()).rejects.toThrow(
+        "Set BETTER_AUTH_SECRET, DATABASE_URL before deployment.",
+      );
+    });
+
+    it("ignores other databases when the app needs none", async () => {
+      fs.writeFileSync(
+        "agent-native.json",
+        JSON.stringify({ runtime: { database: { required: false } } }),
+      );
+      vi.stubEnv("BETTER_AUTH_SECRET", signingSecret);
+      vi.stubEnv("NOTES_DATABASE_URL", "pglite:example-path");
+      await buildApp();
+      expect(console.warn).not.toHaveBeenCalled();
+    });
+
+    it("doesn't fail a strict build for an uncertain database alone", async () => {
+      vi.stubEnv("AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD", "true");
+      vi.stubEnv("BETTER_AUTH_SECRET", signingSecret);
+      vi.stubEnv("DATABASE_URL", database);
+      vi.stubEnv("NOTES_DATABASE_URL", "pglite:example-path");
+      await buildApp();
+      expect(console.warn).toHaveBeenCalledOnce();
     });
 
     it("reports only names for local databases, weak secrets and invalid auth URLs", async () => {

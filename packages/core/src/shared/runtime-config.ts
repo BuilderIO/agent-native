@@ -163,12 +163,12 @@ function appEnvPrefix(
   env: Record<string, string | undefined>,
   appName?: string,
 ): string | undefined {
-  const raw = appName ?? valueOf(env, "APP_NAME");
-  const prefix = raw?.toUpperCase().replace(/-/g, "_");
-  return prefix && ENV_KEY_PATTERN.test(prefix) ? prefix : undefined;
+  const raw = appName?.trim() || valueOf(env, "APP_NAME");
+  return raw?.toUpperCase().replace(/-/g, "_");
 }
 
-function databaseEnvKeys(
+/** The variables that can hold the app's database, in the server's order. */
+export function databaseEnvKeys(
   env: Record<string, string | undefined>,
   appName?: string,
 ): string[] {
@@ -182,11 +182,13 @@ function databaseEnvKeys(
 function missingDatabaseUrlIssue(
   dbKeys: string[],
 ): Omit<RuntimeConfigIssue, "severity"> {
+  // A display name like "My App" makes a key that hosts can't store.
+  const names = dbKeys.filter((key) => ENV_KEY_PATTERN.test(key));
   return {
     code: "missing-database-url",
     title: "Production has no persistent database URL",
-    message: `Set ${dbKeys.join(", ")} to a persistent Postgres database. Local PGlite is development-only and is not safe for a serverless production deploy.`,
-    envKeys: dbKeys,
+    message: `Set ${names.join(", ")} to a persistent Postgres database. Local PGlite is development-only and is not safe for a serverless production deploy.`,
+    envKeys: names,
   };
 }
 

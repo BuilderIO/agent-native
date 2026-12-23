@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   buildRuntimeConfigPrompt,
+  databaseEnvKeys,
   formatRuntimeConfigReport,
   getRuntimeConfigReport,
   isTruthyRuntimeValue,
@@ -184,6 +185,32 @@ describe("runtime configuration diagnostics", () => {
         ["MY_APP_DATABASE_URL", "DATABASE_URL", "NETLIFY_DATABASE_URL"],
       ],
     ]);
+  });
+
+  it.each([" my-app ", "3d-app", "My App"])(
+    "reads the database for the app name %j the way the server does",
+    (appName) => {
+      const [key] = databaseEnvKeys({}, appName);
+      const report = getRuntimeConfigReport(
+        { NODE_ENV: "production", [key]: "pglite:db", DATABASE_URL: "x" },
+        { authEnabled: false },
+        { appName },
+      );
+      expect(report.issues.map((issue) => issue.envKeys)).toEqual([[key]]);
+    },
+  );
+
+  it("names only variables a host can store", () => {
+    const report = getRuntimeConfigReport(
+      { NODE_ENV: "production" },
+      { authEnabled: false },
+      { appName: "My App" },
+    );
+    expect(report.issues[0]?.envKeys).toEqual([
+      "DATABASE_URL",
+      "NETLIFY_DATABASE_URL",
+    ]);
+    expect(report.issues[0]?.message).not.toContain("MY APP");
   });
 
   it("checks the database independently when an app opts out of auth", () => {
