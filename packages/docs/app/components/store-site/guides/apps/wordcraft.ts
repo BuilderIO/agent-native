@@ -64,7 +64,7 @@ export const wordcraft: AppGuide = {
   original: "word",
   method: [
     [
-      "WordCraft’s Features grade went from a B to a C because PDF export now counts as partly there. It worked on a short document in the Mac app, but the web edition gave us no file.",
+      "WordCraft’s Features grade went from a B to a C because PDF export and comparing two drafts now count as partly there. PDF export worked on a short document in the Mac app, but the web edition gave us no file. Comparing two drafts needs WordCraft’s desktop app.",
     ],
     [
       "Word sets the standard for its own files, so we didn't measure its A for compatibility.",
