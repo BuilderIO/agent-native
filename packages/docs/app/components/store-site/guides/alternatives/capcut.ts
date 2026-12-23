@@ -326,7 +326,7 @@ export const capcutAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I hand a rough cut to someone using FilmCraft?",
-            a: "Kdenlive exports a timeline file called OpenTimelineIO. The titles and color adjustments may be lost. In the one film we moved, the titles were empty and Kdenlive left out the color, but the cuts, media links and crossfades came through. Send a reference video too.",
+            a: "Kdenlive exports a timeline file called OpenTimelineIO. When we moved one short film from Kdenlive to FilmCraft, the cuts, media links and crossfades came through. The titles were empty, and Kdenlive had left out the color adjustments. Send a reference video too.",
             sources: [
               [
                 "Kdenlive’s timeline formats",
@@ -535,7 +535,7 @@ export const capcutAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I open a Premiere Pro project directly?",
-            a: "FilmCraft 0.21.1 lists direct Premiere project import as a gap. Ask for an XML export and a video to check it against. We haven’t tried one from Premiere, only XML that FilmCraft had saved itself.",
+            a: "FilmCraft 0.21.1 lists direct Premiere project import as a gap. Ask for an XML export and a video to check it against. We haven’t tried opening an XML file from Premiere in FilmCraft. We reopened one that FilmCraft had exported itself.",
             sources: [
               [
                 "FilmCraft 0.21.1 project support",
@@ -553,7 +553,7 @@ export const capcutAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can you bring your CapCut projects with you?",
-    body: "**Concat can import some editable work.** Choose Open project and select the project folder itself. On Linux, that worked for the one unencrypted project we tried. It was in CapCut’s format but wasn’t made in CapCut or ever opened there. We changed the title size in Concat, saved and reopened the project, and could still edit the resized title.\n\n**Keep your original project.** We found no way to send an editable timeline back to CapCut. Concat’s import notes say effects, filters, transitions, stickers, keyframes and masks are left out. We didn’t try encrypted projects.\n\nWe found no documented way to open CapCut projects directly in Kdenlive, Shotcut or FilmCraft. Keep your original clips and export a reference video before rebuilding the edit. Check the license before reusing music from CapCut.\n\n**Save your subtitles separately.** CapCut’s desktop guide says to choose SRT at export if it’s offered for your automatic captions. Keep any files you imported, too. Text overlays and some imported captions can be left out. All four alternatives support SRT.\n\n**Moving an edit between alternatives?** Move a project from Kdenlive to FilmCraft and you may lose the title words and the color adjustments. That happened to the one film we moved, though its cuts, media links and crossfades came through.",
+    body: "**Concat can import some editable work.** Choose Open project and select the project folder itself. On Linux, that worked for the one unencrypted project we tried. We created it outside CapCut in CapCut’s format and never opened it in CapCut. We changed the title size in Concat, saved and reopened the project, and could still edit the resized title.\n\n**Keep your original project.** We found no way to send an editable timeline back to CapCut. Concat’s import notes say effects, filters, transitions, stickers, keyframes and masks are left out. We didn’t try encrypted projects.\n\nWe found no documented way to open CapCut projects directly in Kdenlive, Shotcut or FilmCraft. Keep your original clips and export a reference video before rebuilding the edit. Check the license before reusing music from CapCut.\n\n**Save your subtitles separately.** CapCut’s desktop guide says to choose SRT at export if it’s offered for your automatic captions. Keep any files you imported, too. Text overlays and some imported captions can be left out. All four alternatives support SRT.\n\n**Moving an edit between alternatives?** Move a project from Kdenlive to FilmCraft and you may lose the title words and the color adjustments. That happened to the one film we moved, though its cuts, media links and crossfades came through.",
     evidence: {
       label: "How to save captions from CapCut",
       href: "https://www.capcut.com/resource/how-to-edit-subtitles-in-capcut",
