@@ -122,7 +122,12 @@ it.each([
 ])("checks the worker budget before downloading %o", async (limits) => {
   media.load.mockClear();
   await expect(
-    renderViewerCopy(limits as Parameters<typeof renderViewerCopy>[0], []),
+    renderViewerCopy(
+      { durationMs: 0, videoSizeBytes: 0, ...limits } as Parameters<
+        typeof renderViewerCopy
+      >[0],
+      [],
+    ),
   ).rejects.toThrow("exceeds viewer render limits");
   expect(media.load).not.toHaveBeenCalled();
 });

@@ -273,7 +273,7 @@ describe("/api/video/:recordingId route", () => {
       const result = await handler(
         makeEvent() as unknown as Parameters<typeof handler>[0],
       );
-      expect(await (result as Response).text()).toBe("source");
+      expect(result).toEqual(Buffer.from("source"));
       expect(viewerCopy).not.toHaveBeenCalled();
     },
   );

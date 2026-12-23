@@ -16,13 +16,6 @@ import {
   vi,
 } from "vitest";
 
-beforeEach(() => {
-  vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
-});
-afterEach(() => {
-  vi.unstubAllEnvs();
-});
-
 const CLIPS_URL = "https://clips.example.test";
 const CONTENT_APP = "https://content.example.test";
 const SECRET = "content-clips-test-secret-0123456789abcdef";
@@ -30,6 +23,7 @@ const PEER_SECRET = "content-clips-peer-secret-0123456789abcdef";
 const GRANT_SECRET = "content-clips-grant-secret-0123456789abcdef";
 
 const state = vi.hoisted(() => {
+  vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
   vi.stubEnv("APP_URL", "https://clips.example.test");
   vi.stubEnv("A2A_SECRET", "content-clips-test-secret-0123456789abcdef");
   vi.stubEnv(
