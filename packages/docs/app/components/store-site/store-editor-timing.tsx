@@ -360,10 +360,8 @@ export const sampleFindings = {
   launch: "Includes a Photoshop disk warning",
   boards:
     "Miro, Excalidraw and Mermaid each restored the diagram’s original position in all six trials. Zooming in and back out restored the original size in all three editors.",
-  photo:
-    "Inverting a layer in the mountain photograph produced an almost identical image in Photoshop and PhotoCraft. The PNG exports differed by at most two levels per color channel.",
   poster:
-    "All three editors kept the Riviera poster’s five layers separate. You can move the sun independently of the hills. The original lettering is part of an image, so even in Photoshop you need to replace it to change the title.",
+    "Compositor kept the Riviera poster’s five layers separate. We moved the sun without moving the coastline or the title. The original lettering is part of an image, so changing the title means replacing it.",
   decoder:
     "We ran Compositor 2.1.1’s own PSD reader outside the app, and it handled 23 of 26 files. It rejected all three 32-bit files. That check stopped before displaying the files.",
   figcraft:
@@ -390,8 +388,8 @@ export function PhotoSamples({
       </summary>
       <div className="grid gap-4 md:grid-cols-2">
         {[
-          ["PhotoCraft", "editor"],
           ["Photoshop", "photoshop"],
+          ["Compositor", "compositor"],
         ].map(([app, file]) => (
           <figure key={file} className="m-0">
             <a href={"/store-preview/samples/riviera-" + file + ".webp"}>
@@ -415,21 +413,12 @@ export function PhotoSamples({
         {" · "}
         <a
           className="underline"
-          href={evidenceUrl.replace("/README.md", "/photocraft/README.md")}
-        >
-          {article.posterSource}
-        </a>
-      </p>
-      <p className="lg:max-w-[75%]">
-        {sampleFindings.photo}{" "}
-        <a
-          className="underline"
           href={evidenceUrl.replace(
             "/README.md",
-            "/psd-import/workflow/README.md",
+            "/fieldwork/visual/template-edits.md#riviera-travel-poster",
           )}
         >
-          {article.photoSource}
+          {article.posterSource}
         </a>
       </p>
       {showDecoder && (
@@ -513,6 +502,5 @@ const article = {
   posterSource: "Poster results",
   decoderSource: "Decoder results",
   boardSource: "Diagram navigation tests",
-  photoSource: "Compare the PNG exports",
   importSource: "Import tests and files",
 };

@@ -14,9 +14,9 @@ export const photoshop: OriginalGuide = {
   slides: [
     {
       src: "/store-preview/samples/curves-photoshop-window.webp",
-      alt: "The same sunset in Photoshop with the Curves properties open",
+      alt: "A sunset in Photoshop with the Curves properties open",
       caption:
-        "Photoshop puts Curves in the same spot with a shorter graph, so more of the layer list stays in view.",
+        "Photoshop shows the Curves graph above the Layers panel. The adjustment sits on its own layer above the photo.",
     },
     {
       src: "/store-preview/samples/riviera-photoshop.webp",
