@@ -166,7 +166,7 @@ export const stackedit: AppGuide = {
       kind: "images",
       id: "keeping-notes-safe-in-stackedit",
       heading: "Will my notes be safe in StackEdit?",
-      body: "Not without a copy somewhere else. This is where StackEdit struggles. We gave it a whole novel, and **it kept about the first fifth and dropped the rest without a warning**. The limit is 250,000 characters, or roughly 44,000 words. Someone lost work to that limit in 2019. In 2025, another person found almost all their notes gone and couldn’t get them back. Short notes did survive closing the connection and reloading in our test. Still, save a Markdown file of anything that matters.",
+      body: "Not without a copy somewhere else. This is where StackEdit struggles. We gave it a whole novel, and **it kept about the first fifth and dropped the rest without a warning**. The limit is 250,000 characters, or roughly 44,000 words. In a file that’s already at the limit, adding text at the top also removes the same amount from the end. Someone lost work to that limit in 2019. In 2025, another person found almost all their notes gone and couldn’t get them back. Short notes did survive closing the connection and reloading in our test. Still, save a Markdown file of anything that matters.",
       images: [
         {
           label: "StackEdit, where the novel stops",
