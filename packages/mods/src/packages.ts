@@ -177,6 +177,23 @@ export function validate(input: unknown, patch: string, legacy = false) {
   return files;
 }
 const filenames = ["mod.json", "README.md", "changes.patch"];
+const segment = String.raw`(?:\w+(?:[.-]\w+)*|\(\w[\w-]*\)|\[\w[\w-]*\])`;
+const appPath = new RegExp(
+  String.raw`(?:["'\x60](?:@/|\./)?|^(?:---|\+\+\+) [ab]/|^diff --git a/|(?<=^diff --git \S+) b/)(?:app|components|features|packages|pages|routes|src|templates)(?:/${segment})+`,
+  "gm",
+);
+const separator = String.raw`(?:\\u00(?:2f|5c)|%(?:2f|5c)|[\\/])`;
+const privateText = new RegExp(
+  String.raw`-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_|sk-)[\w-]{20,}|${separator}(?:Users|home)${separator}+[^\\/]|[A-Za-z]:\\Users\\`,
+  "i",
+);
+export function hasPrivateText(text: string) {
+  return privateText.test(
+    text.replace(appPath, (path) =>
+      path.replace(/\/(?:home|users)(?=\/)/g, "/_"),
+    ),
+  );
+}
 export function localMod(folder: string) {
   const dir = resolve(folder);
   check(
@@ -639,9 +656,7 @@ export async function publish(
   const contents = filenames.map((file) => read(join(dir, file)));
   check(hash(JSON.stringify(contents)) === mod.digest, "Source changed", 3);
   check(
-    !/(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_|sk-)[\w-]{20,}|\/(Users|home)\/[^/]+\/|[A-Za-z]:\\Users\\)/i.test(
-      contents.join("\n"),
-    ),
+    !hasPrivateText(contents.join("\n")),
     "Remove private paths or credentials before publishing",
   );
   const root = mkdtempSync(join(tmpdir(), "an-mod-"));
