@@ -1,0 +1,139 @@
+// Functions that run inside the window. They only read what is on screen.
+
+/** Every visible element with its place, colors, font and own text, so two versions can be compared exactly. */
+export function describe() {
+  const rows = [];
+  const visit = (el) => {
+    const css = getComputedStyle(el);
+    if (css.display === "none") return;
+    const r = el.getBoundingClientRect();
+    if (
+      r.width > 0 &&
+      r.height > 0 &&
+      r.right > 0 &&
+      r.bottom > 0 &&
+      r.x < innerWidth &&
+      r.y < innerHeight &&
+      css.visibility === "visible" &&
+      !el.closest(".cursors-layer")
+    ) {
+      const text = [...el.childNodes]
+        .filter((n) => n.nodeType === Node.TEXT_NODE)
+        .map((n) => n.data.trim())
+        .join(" ")
+        .trim();
+      const name = [...el.classList]
+        .filter((c) => !/\d{2,}|^list_id_|^monaco-hover/.test(c))
+        .sort()
+        .join(".");
+      rows.push(
+        [
+          el.tagName.toLowerCase() + (name && "." + name),
+          [r.x, r.y, r.width, r.height].map(Math.round).join(","),
+          css.color,
+          css.backgroundColor,
+          css.borderTopWidth + css.borderTopColor + css.borderRadius,
+          css.fontFamily + css.fontSize + css.fontWeight + css.lineHeight,
+          css.opacity,
+          text,
+        ].join(" | "),
+      );
+    }
+    for (const child of el.shadowRoot?.children ?? []) visit(child);
+    for (const child of el.children) visit(child);
+  };
+  visit(document.body);
+  return rows;
+}
+
+/** What the look adds and changes, as plain facts. */
+export function facts() {
+  const root = document.querySelector(".monaco-workbench");
+  const seen = (selector) =>
+    [...document.querySelectorAll(selector)].some((el) => {
+      const r = el.getBoundingClientRect();
+      return (
+        r.width > 0 &&
+        r.height > 0 &&
+        el.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+      );
+    });
+  const css = (selector, name) => {
+    const el = document.querySelector(selector);
+    return el ? getComputedStyle(el)[name] : null;
+  };
+  const width = (selector) => {
+    const el = document.querySelector(selector);
+    return el ? Math.round(el.getBoundingClientRect().width) : null;
+  };
+  const text = (selector) =>
+    [...document.querySelectorAll(selector)].map((el) => el.innerText).join(" ");
+  const composer = text(".new-chat-widget-container");
+  return {
+    look: root.classList.contains("skin"),
+    leftovers: document.querySelectorAll(
+      ".skin,.frame-left,.frame-right,.frame-views,.editor-chat-tabs,.editor-chat-history,.markdown-switch,.skin-glyph,.floats-over-columns,[style*='--skin-']",
+    ).length,
+    signIn: /\bSign In\b/.test(text(".part.titlebar")),
+    commandCenter: seen(".part.titlebar .command-center"),
+    markdownSwitch: seen(".markdown-switch button"),
+    pathRow: css(".breadcrumbs-below-tabs, .breadcrumbs-control", "height"),
+    code: css(".part.editor .view-lines", "fontFamily"),
+    codeBackground: css(
+      ".part.editor .monaco-editor .monaco-editor-background, .part.editor .monaco-editor",
+      "backgroundColor",
+    ),
+    composerFont: css(
+      ".part.auxiliarybar .interactive-input-part .view-lines",
+      "fontFamily",
+    ),
+    sidebar: width(".part.sidebar"),
+    chat: width(".part.auxiliarybar"),
+    accountBelow: seen(".part.sidebar .sessions-account-titlebar-widget"),
+    accountAbove: seen(".part.titlebar .sessions-account-titlebar-widget"),
+    accountBusy: seen(
+      ".sessions-account-titlebar-widget .codicon-modifier-spin",
+    ),
+    searchChats: seen(
+      ".part.titlebar [aria-label^='Search Chats'], .part.sidebar [aria-label^='Search Chats']",
+    ),
+    planOrBuild: composer.includes("Plan or build anything"),
+    pitchYourIdea: composer.includes("Pitch your idea"),
+    thisComputer: /\bThis Computer\b/.test(composer),
+    dialogs: document.querySelectorAll(".monaco-dialog-box").length,
+    notifications: document.querySelectorAll(
+      ".notifications-toasts .notification-list-item",
+    ).length,
+  };
+}
+
+/** Whether macOS moves the window when it is dragged at this point. */
+export function drags({ x, y }) {
+  const inside = [...document.querySelectorAll("*")].filter((el) => {
+    const r = el.getBoundingClientRect();
+    return x >= r.x && x < r.right && y >= r.y && y < r.bottom;
+  });
+  const region = (el) => getComputedStyle(el).getPropertyValue("app-region");
+  return (
+    inside.some((el) => region(el) === "drag") &&
+    !inside.some((el) => region(el) === "no-drag")
+  );
+}
+
+/** Remembers whether any part of the look ever appeared, from the first moment of a page. */
+export function watchForLook() {
+  const look = () => {
+    if (
+      document.querySelector(
+        ".monaco-workbench.skin,.frame-left,.frame-views,.editor-chat-tabs",
+      )
+    )
+      globalThis.__lookSeen = true;
+  };
+  new MutationObserver(look).observe(document, {
+    subtree: true,
+    childList: true,
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+}

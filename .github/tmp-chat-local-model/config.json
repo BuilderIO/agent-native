@@ -1,0 +1,64 @@
+{
+  "mod": {
+    "repository": "BuilderIO/agent-native",
+    "commit": "0fca16ab2b569ffe4e50776b9ab5452a995a58e0",
+    "patchPath": "mods/vscode/vscode-agent-workbench/changes.patch",
+    "patchSha256": "9498cb35a3b6f183feeac87daddf9daf42694da6a115128afbdbcc6efd2d92d0"
+  },
+  "vscode": {
+    "repository": "https://github.com/microsoft/vscode.git",
+    "commit": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+    "nodeVersion": "24.22.3",
+    "pnpmVersion": "12.26.0",
+    "productIdentity": {
+      "nameShort": "My Code",
+      "nameLong": "My Code",
+      "applicationName": "my-code",
+      "dataFolderName": ".my-code",
+      "sharedDataFolderName": ".my-code-shared",
+      "darwinBundleIdentifier": "com.agentnative.mycode",
+      "urlProtocol": "my-code"
+    }
+  },
+  "ripgrep": {
+    "packageVersion": "1.17.1",
+    "releaseVersion": "v15.0.1",
+    "target": "aarch64-apple-darwin",
+    "assetName": "ripgrep-v15.0.1-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/microsoft/ripgrep-prebuilt/releases/download/v15.0.1/ripgrep-v15.0.1-aarch64-apple-darwin.tar.gz",
+    "sizeBytes": 1851046,
+    "sha256": "2fa16464fd8638588a67c7fc172d3c4b57fbdc65dff366e10b0b0e90734628a6"
+  },
+  "ollama": {
+    "version": "v0.40.25",
+    "minSupportedVersion": "0.6.4",
+    "license": "MIT",
+    "assetName": "ollama-darwin.tgz",
+    "url": "https://github.com/ollama/ollama/releases/download/v0.40.25/ollama-darwin.tgz",
+    "sha256": "156f23311c9c6fe4c103f9f8dcbb9333856993d670991ab77205cfe23eadd988",
+    "sizeBytes": 195338844,
+    "expectedAuthority": "Developer ID Application: Infra Technologies, Inc (3MU9H2V9Y9)",
+    "expectedTeamId": "3MU9H2V9Y9",
+    "expectedIdentifier": "ai.ollama.ollama",
+    "host": "127.0.0.1",
+    "port": 11434,
+    "contextLength": 16384,
+    "keepAlive": "30m"
+  },
+  "model": {
+    "name": "qwen2.5:1.5b",
+    "registry": "https://registry.ollama.ai/v2/library/qwen2.5/manifests/1.5b",
+    "license": "Apache-2.0",
+    "licenseBlobDigest": "sha256:832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+    "manifestSha256": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "weightsBlobSha256": "183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4",
+    "sizeBytes": 986061892,
+    "quantization": "Q4_K_M",
+    "toolSupport": true
+  },
+  "test": {
+    "warmupPrompt": "Say hello in three words.",
+    "chatPrompt": "Reply with one short sentence about pears.",
+    "chatTimeoutMs": 480000
+  }
+}
