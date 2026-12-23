@@ -154,7 +154,7 @@ export const claudeCode: GuideData = {
       miss: "Polish and a light footprint. One person who moved to another tool says OpenCode “pushes CPU usage to very high”. Others report stalled jobs and failed steps with local models.",
       quotes: [
         {
-          text: "only OpenCode free models",
+          text: "I use only OpenCode free models and occasional 20$ sub from OpenAi or Anthropic.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50016853",
         },

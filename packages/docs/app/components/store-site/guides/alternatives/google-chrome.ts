@@ -106,7 +106,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
           "**Your phone and computer can match without an account.** Brave says you can link them with a private code to share bookmarks, passwords and open tabs.",
         ],
         bad: [
-          "**You may still see ads in the browser itself.** One reader left Brave over ads on the start page.",
+          "**You may still see ads in the browser itself.** One person left Brave over ads on the start page.",
           "**Some sites ask for extra checks.** One person says sites they used to visit without trouble started asking them to prove they were human.",
           "**Check your saved passwords before you switch.** Keep Chrome available until you can sign in to the sites you need from Brave.",
         ],

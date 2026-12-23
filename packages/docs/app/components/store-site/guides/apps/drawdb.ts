@@ -16,7 +16,7 @@ export const drawdb: AppGuide = {
     intro:
       "drawDB is a drawing board that understands databases. Each table is a card you can change by clicking or typing, lines show which tables belong together, and it can write the SQL that creates them. You can do all of that without signing in, so **it suits one person with a design to work out**.",
     good: [
-      "**You don’t have to start over.** Open your dbdiagram.io text and the tables, links, colors and column notes come with it. You can also begin from a SQL file, or from a query you run on a database you already have.",
+      "**You don’t have to start over.** Open your dbdiagram.io text and the tables, most links, colors and column notes come with it. You can also begin from a SQL file, or from a query you run on a database you already have.",
       "**It checks your work.** drawDB warns you about slips such as a table with no primary key. Its PostgreSQL code created every table, key and link in an empty database.",
       "**It can tidy up after you.** Choose one of five layouts and drawDB arranges the tables. Then gather the ones that belong together into areas and color their headers, which dbdiagram.io charges for.",
       "**You can find your way around a big design.** We opened one with more than 150 tables. That’s far too many to read at once, but there’s a search box and a list of every table.",
@@ -67,7 +67,7 @@ export const drawdb: AppGuide = {
     "For one person designing a database, drawDB does nearly everything dbdiagram.io does and asks for less in return. **The gaps appear when a second person arrives.** drawDB lists live collaboration and version history in its paid plans, the button that takes down a free shared copy may not work, and only dbdiagram.io works inside the code editor VS Code. One $14 dbdiagram.io account can edit with up to four people who don’t pay. Two drawDB editors cost $34 a month.",
   compatibility: {
     heading: "Can drawDB open your dbdiagram.io diagrams?",
-    body: "Yes, and you can go back again. **Your dbdiagram.io text opens in drawDB with its tables, links, colors, two-column keys and any notes on tables or columns.** You’ll need to add table groups and sticky notes again. drawDB saves the same kind of text, and tables and links open in dbdiagram.io from there, without any areas or sticky notes you added. drawDB can also start from a SQL file, though it leaves out views.",
+    body: "Yes, and you can go back again. **Your dbdiagram.io text opens in drawDB with its tables, most links, colors, two-column keys and any notes on tables or columns.** You’ll need to add table groups and sticky notes again. drawDB saves the same kind of text, and tables and links open in dbdiagram.io from there, without any areas or sticky notes you added. drawDB can also start from a SQL file, though it leaves out views.",
     evidence: {
       label: "What drawDB writes to a DBML file",
       href: "https://github.com/drawdb-io/drawdb/blob/main/src/utils/exportAs/dbml.js",
