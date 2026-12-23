@@ -67,7 +67,7 @@ export const wordcraft: AppGuide = {
       "We changed and saved 28 published Word files with WordCraft’s command-line tool and inspected their contents. We didn’t open the copies in Word. The report of a corrupt file came in October and concerned the person’s first edited file.",
     ],
     [
-      "We compared page layouts using the command-line tool. Of 22 published Word files, 18 kept their page count. Two more, in Arabic and Chinese, each gained a page. A budget grew from 44 pages to 53 in WordCraft and stayed at 44 in ONLYOFFICE. In a separate comparison of 88 public tender files, 64 matched Word’s page count. A larger outside test ranked ONLYOFFICE above an older WordCraft.",
+      "We compared page layouts using the command-line tool. Of 22 published Word files, 18 kept their page count. Two more, in Arabic and Chinese, each gained a page. A budget grew from 44 pages to 53 in WordCraft and stayed at 44 in ONLYOFFICE. Someone else compared 88 public tender files, and 64 matched Word’s page count. A larger outside test ranked ONLYOFFICE above an older WordCraft.",
     ],
   ],
   studies: {},
