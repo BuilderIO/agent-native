@@ -158,7 +158,7 @@ export function Mods() {
             {t("homepage.mods.body")}
           </SectionCopy>
           <Link
-            to={sitePathForLocale("/docs/mod-cli-publish", locale)}
+            to={sitePathForLocale("/docs/mod-your-app", locale)}
             className="font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-paragraph-1)] text-[var(--b-text-primary)] underline decoration-[var(--b-text-muted)] underline-offset-4 hover:decoration-[var(--b-text-primary)]"
           >
             {t("homepage.mods.link")}
