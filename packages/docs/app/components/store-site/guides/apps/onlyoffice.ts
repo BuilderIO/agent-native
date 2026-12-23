@@ -15,7 +15,7 @@ export const onlyoffice: AppGuide = {
     "ONLYOFFICE works in Word’s own format, and 18 of the 22 published Word files we converted with its command-line tool kept their page count. You can also edit live with other people, once you all use ONLYOFFICE’s cloud, another service or a server of your own.",
   verdict: {
     intro:
-      "ONLYOFFICE is the free word processor to try first if most of your documents arrive as Word files. The window is tidy and the tabs are easy to follow. It leaves out a few office jobs that Word does, and live editing needs an online account or a server. Here we review its document editor, not its spreadsheets or slides.",
+      "ONLYOFFICE is a good free word processor to try if most of your documents arrive as Word files. The window is tidy and the tabs are easy to follow. It leaves out a few office jobs that Word does, and live editing needs an online account or a server. Here we review its document editor, not its spreadsheets or slides.",
     good: [
       "**Word files usually keep their length.** We used ONLYOFFICE’s command-line tool to turn 22 published Word files into PDFs, and 18 had the same number of pages as the PDFs their publishers made in Word. Lines can still move within a page. ONLYOFFICE’s server version also beat WordCraft, LibreOffice and GenOffice Docs in a larger outside test.",
       "**It’s calm to work in.** Each style shows as a sample of itself, and comments and headings open from a narrow strip on the left. Several people say they moved from LibreOffice because they prefer how it looks.",
