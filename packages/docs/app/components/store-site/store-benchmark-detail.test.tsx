@@ -7,13 +7,13 @@ import markdownNegotiation from "../../../netlify/edge-functions/markdown-negoti
 import nitro from "../../../nitro.config";
 import choices from "../../../scripts/store-evidence/ranking.json";
 import { docsI18nCatalog } from "../../i18n";
-import { benchmarkRows } from "../../lib/store-report.server";
+import { benchmarkRows, guideScores } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { loader as guide } from "../../routes/apps.alternatives.$slug";
 import { loader as legacyReport } from "../../routes/apps.alternatives.report";
 import { loader } from "../../routes/oss-benchmarks.$app";
 import { benchmarkHref, benchmarkIndex } from "./benchmark-pages";
-import { reviewFor } from "./guides";
+import { alternativesGuide, reviewFor } from "./guides";
 import { StoreAlternatives } from "./store-alternatives";
 import { development } from "./store-development";
 import { decodeHtml } from "./store-test-pages";
@@ -192,9 +192,36 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(guideText).toContain(
     "Overall (VS Code (OSS)): VS Code (OSS) has no overall grade yet because its features grade is missing.",
   );
-  // oracle-change: Zed still has every grade that counts toward Overall without timings.
+  // oracle-change: VS Code (OSS) keeps its Not tested Performance reason because this test did not time it.
+  expect(guideText).toContain(
+    "Performance (VS Code (OSS)): We haven’t finished timing VS Code (OSS) yet.",
+  );
+  // oracle-change: Zed still has every grade that counts toward Overall. Speed does not count toward Overall, so its letter stays B.
   expect(code).toMatch(/aria-label="Zed · Overall · B · /);
-  expect(code).not.toMatch(/aria-label="[^"]+ · Performance · /);
+  // oracle-change: The VS Code guide now has a speed grade for VS Code and Zed. The page rounds the scores to one decimal.
+  expect(code).toContain(
+    'aria-label="Visual Studio Code · Performance · C · 51.3/100"',
+  );
+  // oracle-change: The underlying scores are 51.29 and 89.65 before the page rounds them to one decimal.
+  const vsGuide = alternativesGuide("vs-code");
+  if (!vsGuide) throw new Error("Missing comparison: vs-code");
+  expect(guideScores(vsGuide).originalScores.performance?.toFixed(2)).toBe(
+    "51.29",
+  );
+  expect(
+    guideScores(vsGuide)
+      .rows.find((r) => r.app === "Zed")
+      ?.performance?.toFixed(2),
+  ).toBe("89.65");
+  // oracle-change: Leaving out one round can lift Zed from B to A, so its grade is borderline.
+  expect(code).toContain(
+    'aria-label="Zed · Performance · B · 89.7/100, borderline (89 to 90)"',
+  );
+  // oracle-change: VS Code (OSS) was not timed, so it has no graded Performance label and keeps its Not tested reason.
+  expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · C ·');
+  expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · B ·');
+  expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · A ·');
+  expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · D ·');
   // oracle-change: No speed test is planned for these editors, so the note no longer promises one.
   // oracle-change: Approved reasons replace the blanket sentence.
   expect(code).not.toContain("Performance isn’t graded.");
@@ -208,8 +235,10 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     [photo, "Adobe Photoshop"],
   ]) {
     expect(html).toContain('id="option-original"');
-    // oracle-change: No guide has a speed grade yet, so none has a Performance column.
-    expect(html).not.toContain(original + " · Performance");
+    // oracle-change: The VS Code guide now has a Performance column for VS Code and Zed. Photoshop still has none.
+    expect(html.includes(original + " · Performance")).toBe(
+      original === "Visual Studio Code",
+    );
     // oracle-change: Photoshop has a report link in its own section and no feedback letter.
     expect(html).toContain(original + " User feedback ");
     expect(html?.includes(original + " · User feedback · ")).toBe(
