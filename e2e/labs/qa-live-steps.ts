@@ -21,6 +21,7 @@ export type QaStep =
   | { fill: string; value: string }
   | { expectText: string }
   | { expectVisible: string }
+  | { expectHidden: string }
   | { expectAttr: string; attr: string; value: string }
   | { expectValue: string; value: string }
   | {
@@ -155,6 +156,11 @@ export async function runStep(
       .locator(s.expectVisible)
       .first()
       .waitFor({ state: "visible", timeout: 20_000 });
+  else if ("expectHidden" in s)
+    await page
+      .locator(s.expectHidden)
+      .first()
+      .waitFor({ state: "hidden", timeout: 20_000 });
   else if ("expectValue" in s) {
     const actual = await page
       .locator(s.expectValue)

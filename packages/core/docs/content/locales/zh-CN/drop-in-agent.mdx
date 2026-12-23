@@ -178,7 +178,7 @@ export default function AgentRoute() {
 
 ## 编程消息：`sendToAgentChat()` {#send}
 
-将工作交给智能体的按钮，而不是通过内联 `llm()` 调用创建单独的 AI 路径。有关这一差别为何重要，请参阅[为什么要以这种方式构建应用](/docs/what-is-agent-native#why-build-apps-this-way)。对于用户发起且可见的 AI 工作，请显式打开侧边栏，以便用户可以查看、引导并在同一线程中继续：
+将工作交给智能体的按钮，而不是通过内联 `llm()` 调用创建单独的 AI 路径。有关这一差别为何重要，请参阅[为什么要以这种方式构建应用](/docs/what-is-agent-native#why-build-agents-with-uis)。对于用户发起且可见的 AI 工作，请显式打开侧边栏，以便用户可以查看、引导并在同一线程中继续：
 
 ```tsx
 import { sendToAgentChat } from "@agent-native/core/client/agent-chat";

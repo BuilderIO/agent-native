@@ -3349,6 +3349,7 @@ const messages = {
   nav: {
     mods: "模組",
     cli: "CLI",
+    customFrontend: "自訂介面",
     legacyApps: "舊版應用程式",
     headlessApps: "無介面應用程式",
     modStart: "快速入門",

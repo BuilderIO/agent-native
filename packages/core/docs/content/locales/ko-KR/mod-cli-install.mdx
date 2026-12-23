@@ -1,44 +1,66 @@
 ---
 title: "앱 복제하고 실행하기"
-description: "an-install 스킬은 앱의 자체 버전을 위한 Git 체크아웃을 설정합니다. macOS에서는 Dock에 별도 실행기를 추가할 수 있습니다."
+description: "CLI로 편집 가능한 앱 사본을 내려받고, 여러 사본을 서로 다른 폴더에 보관하고, macOS 실행기를 만들 수 있습니다."
 ---
 
-# 앱 복제하고 실행하기
+# 앱 복제하고 실행하기 {#clone-and-launch-apps}
 
-`an-install` 스킬은 코딩 에이전트에게 편집할 수 있는 앱을 설정하는 방법을 제공합니다. [CLI 설정](/docs/mod-cli/#setup) 후에는 각 단계를 직접 실행할 수도 있습니다.
+[`an-install` 스킬](/docs/skills/)과 [CLI](/docs/mod-cli/#setup)로 편집 가능한 앱 사본을 준비할 수 있습니다. 실행 전에 코드를 살펴볼 수 있습니다.
 
 ## 소스 선택하기 {#source}
 
-카탈로그 ID는 고정된 리비전을 선택합니다. GitHub 좌표는 선택적 브랜치, 태그, 커밋을 받습니다. 이 예시들은 대안이며 둘 다 폴더 이름 `excalidraw`를 사용합니다.
+카탈로그 ID는 특정 Git 커밋을 가리킵니다. 의존성 설치를 미루려면 `--no-setup`을 사용하세요. [빠른 시작](/docs/mod-cli/#paste-table)을 따라 했다면 첫 번째 명령은 건너뛰세요.
 
 ```bash
-npx an-mod install excalidraw --no-setup
+npx an-mod@latest install excalidraw --no-setup
 ```
+
+이 명령은 `~/.agent-native/apps/excalidraw`를 만듭니다. 두 번째 사본을 `~/Projects/apps/excalidraw`에 두려면 `--dir` 옵션을 추가하세요. 카탈로그 ID 대신 GitHub의 `owner/repo@ref`를 지정해도 됩니다. 선택 사항인 `@ref`로 브랜치, 태그 또는 커밋을 지정할 수 있습니다.
 
 ```bash
-npx an-mod install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84 --dir ~/Projects/apps
+npx an-mod@latest install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84 --dir ~/Projects/apps
+npx an-mod@latest list --apps
 ```
 
-기본 체크아웃은 `~/.agent-native/apps/excalidraw`입니다. CLI는 기존 디렉터리 덮어쓰기를 거부합니다. 사용자 지정 상위 폴더를 사용하면 이후 명령에도 `--dir ~/Projects/apps`를 반복하거나 `AGENT_NATIVE_APPS_DIR`를 설정하세요. 이미 체크아웃이 있다면 설치를 건너뛰고 [그 경로를](/docs/mod-cli-stack/#target) `--repo`에 전달하세요.
+`--dir` 옵션은 앱을 **포함하는 폴더**를 지정합니다. 이후 명령에서도 같은 옵션을 지정하거나 `AGENT_NATIVE_APPS_DIR`를 해당 폴더로 설정하세요. 이미 복제한 저장소가 있다면 [대신 `--repo`를 사용하세요](/docs/mod-cli-stack/#target).
 
 ## 실행 명령 확인하기 {#launch}
 
-결과에는 체크아웃 루트, 커밋, 설정 명령, 실행 명령이 포함됩니다. 먼저 프로젝트의 README와 스크립트를 확인하세요. 자동 종속성 설정은 카탈로그의 Excalidraw에만 적용됩니다. `--no-setup`을 사용했다면 열기 전에 체크아웃에서 보고된 설정을 실행하세요.
+설치 결과에는 폴더(`root`), 커밋(`base`), 의존성 설치 명령(`setup`), 시작 명령(`launch`)이 표시됩니다. 명령을 실행하기 전에 프로젝트의 README와 스크립트를 검토하세요.
+
+기본적으로 `install` 중에 의존성까지 설치되는 앱은 카탈로그의 Excalidraw뿐입니다. 위 두 예시 모두 `open`이 누락된 의존성을 설치합니다. 다른 앱에 `prepared: false`가 표시되면 프로젝트 요구 사항을 확인하고, 결과에 `setup` 명령이 있다면 `root`에서 실행하세요.
+
+Excalidraw는 Node.js 22.x와 Yarn Classic 1.22.22를 사용합니다. macOS와 Linux(arm64 또는 x64)에서는 CLI가 npm을 통해 두 도구를 모두 가져올 수 있습니다. 그 외 환경에서는 Node.js 22.x 계열의 22.18 이상 버전과 Yarn 1.22.22를 실행 경로에 추가하세요. 열 사본을 하나 선택하세요.
 
 ```bash
-npx an-mod open excalidraw
+npx an-mod@latest open excalidraw --dir ~/.agent-native/apps --foreground
 ```
 
-CLI는 `start`, `dev`, `serve`라는 이름의 패키지 스크립트를 이 순서대로 찾습니다. 그런 스크립트가 없는 프로젝트는 자체 실행 방법이 필요합니다. 프로세스 ID로 시작을 확인합니다. 그림을 열고 편집해 앱이 작동하는지 확인하세요.
+```bash
+npx an-mod@latest open excalidraw --dir ~/Projects/apps --foreground
+```
+
+`--foreground`를 사용하면 앱 출력이 표시되고 **Ctrl+C**로 앱을 중지할 수 있습니다. 생략하면 앱이 백그라운드에서 실행되고 `open`이 프로세스 ID를 반환합니다. CLI에는 `stop` 명령이 없으므로 앱을 쉽게 중지하려면 `--foreground`를 사용하세요. 앱이 제대로 로드되는지 확인하세요.
+
+모드를 추가한 뒤 `open`을 실행하면 커밋하지 않은 편집 내용은 제외하고 모드를 적용한 결과를 별도 폴더에서 실행합니다. [모드가 있는 사본에서는 커밋하지 마세요](/docs/mod-cli-stack/#commits).
 
 ## Dock에 실행기 유지하기 {#dock}
 
-macOS에서는 `npx an-mod install excalidraw --dock`가 체크아웃과 실행기를 함께 만듭니다. 앱이 이미 등록되어 있다면 실행기만 추가하세요.
+macOS에서는 `install`에 `--dock`을 추가하거나 기존 사본용 실행기를 만드세요.
 
 ```bash
-npx an-mod shortcut add excalidraw
+npx an-mod@latest shortcut add excalidraw --dir ~/.agent-native/apps
 ```
 
-Finder에서 `~/Applications`를 열고 **Excalidraw Custom.app**을 Dock으로 드래그하세요. 각 실행기는 `<App> Custom.app` 명명 패턴을 따릅니다. CLI는 Dock 설정을 변경하지 않습니다.
+Finder에서 `~/Applications`를 열고 **Excalidraw Custom.app**을 Dock으로 드래그하세요. 되돌리려면 아이콘을 Dock 밖으로 드래그한 다음 실행기를 제거하세요. 체크아웃은 그대로 남습니다.
 
-실행기는 분리된 워크트리에서 최신 로컬 mod 결과를 엽니다. mod 결과가 없으면 등록된 체크아웃을 엽니다. 실행기를 제거하려면 아이콘을 Dock에서 끌어내고 `npx an-mod shortcut remove excalidraw`를 실행하세요. 체크아웃은 그대로 남습니다.
+```bash
+npx an-mod@latest shortcut remove excalidraw --dir ~/.agent-native/apps
+```
+
+## 문제가 생기면 {#if-something-goes-wrong}
+
+- `command not found: yarn` `--no-setup` 사용 후 `next`에 나오는 제안은 Yarn이 이미 설치되어 있다고 가정할 수 있습니다. 위의 [Excalidraw `open` 명령](#launch)을 사용하면 CLI가 Yarn을 대신 선택합니다.
+- `Destination already exists` `--dir`에 다른 폴더를 지정하세요. CLI는 폴더를 덮어쓰지 않습니다.
+- `Excalidraw needs Node 22.x and Yarn Classic 1.22.22.` npm에 접근할 수 있는지 확인하거나 위의 설명대로 도구를 준비하세요. `list --apps`에 이미 사본이 표시된다면 `open`을 다시 실행하세요.
+- `No known launch command` 프로젝트 README를 따르세요. 대부분의 앱에서 CLI는 `start`, `dev`, `serve` 순으로 해당 이름의 패키지 스크립트를 찾습니다.

@@ -39,6 +39,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 
 import { getDesignHostMenuItems } from "@/host/host-menu-items";
+import { openDesignPath } from "@/lib/design-editor-route";
 import { getZipSavePicker } from "@/lib/design-zip-save";
 
 import type { EditorActiveScreenAndGeometry } from "../domains/use-editor-active-screen-and-geometry";
@@ -176,7 +177,7 @@ function ProjectMenu({
       .mutateAsync({ id })
       .then((result) => {
         if (!result.id) throw new Error("Missing copied design id");
-        void navigate(`/design/${result.id}`);
+        openDesignPath(navigate, `/design/${result.id}`);
       })
       .catch((error) =>
         reportWriteFailure(error, {

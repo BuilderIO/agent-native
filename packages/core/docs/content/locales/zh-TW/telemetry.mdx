@@ -155,7 +155,7 @@ AGENT_NATIVE_TELEMETRY_DEBUG=1 npx @agent-native/core --version
 這兩個欄位只包含以下值：
 
 - `exceptionTags`：`source`（失敗的 CLI 部分）、`buildStep`（我們的建置步驟名稱之一）、`template`（僅限我們自己的範本名稱）、`command` 和 `handled`（回報它的檢查的標籤）。
-- `exceptionExtra`：`exitCode` 和 `signal`（建置步驟的結束方式）、`stage` 和 `durationMs`。
+- `exceptionExtra`：`exitCode` 和 `signal`（建置步驟的結束方式）、`outputClass`（當失敗的建置步驟的輸出符合一份簡短固定的已知訊息清單中的某一項時，對應的標籤，例如 `typescript-error` 或 `out-of-memory`）、`tsCode`（`TS` 後接四位或五位數字，例如 `TS2307`，僅取自擷取輸出中的 `error TSnnnn` 模式）、`outputDrainTimedOut`（僅當失敗步驟結束後一秒內未觀察到其輸出串流關閉（`close`），CLI 因而停止等待時為 `true`；這並不表示仍有輸出在抵達；否則不存在）、`stage` 和 `durationMs`。CLI 僅保留 stdout 和 stderr 各自最後 8192 個字元用於分類，完整輸出則在本機以串流方式處理，且從不傳送這些文字。只有一個固定標籤和一個受限的 TypeScript 代碼（`TS` 後接四位或五位數字）可能由其衍生。標籤描述的是所擷取輸出所顯示的內容，而不是該步驟失敗的原因。當 `outputDrainTimedOut` 為 `true` 時，標籤和代碼可能基於僅部分擷取的末尾內容。
 
 提示是訊息的開頭，因此以你的普通詞（例如專案名稱）開頭的訊息可能帶上這些詞。數字、底線、斜線或其他符號會結束提示，過長的詞也一樣，因此路徑、URL、電子郵件和大多數權杖無法通過。
 

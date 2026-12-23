@@ -210,7 +210,11 @@ function queryFailure(error: unknown): QueryFailure {
             : "The first-party Analytics source rejected a SQL function it does not support. Rewrite with supported functions, or use the BigQuery action if the query needs GoogleSQL-specific syntax.",
         };
       case "invalid_query":
-        return QUERY_FAILURES.invalid_query;
+        return {
+          ...QUERY_FAILURES.invalid_query,
+          message:
+            "The first-party Analytics action could not read this SQL, so it was not sent to the warehouse. Either the syntax is invalid, such as an unclosed string or parenthesis, or it uses valid SQL this action does not support, such as a table function or a grouped join. Fix or rewrite that part, then make one corrected attempt.",
+        };
     }
   }
   if (!(error instanceof Error)) {
@@ -338,7 +342,7 @@ export default defineAction({
     "Query the built-in first-party Analytics source: events recorded through this app's analytics collector endpoint (/track), daily rollups updated transactionally with new ingest, identifiable user-day rollups, and session replay summaries. Use it for app/site traffic, product events, template/app usage, conversions, session recordings, and LLM/agent observability (event_name = '$ai_generation': model cost, tokens, latency); use the BigQuery, GA4, Mixpanel, PostHog, or Amplitude actions when the user asks for those or the data lives there. " +
     "SQL may read analytics_events, analytics_event_daily_rollups, analytics_user_days, and session_recordings; session_replay_chunks is unavailable. Reads are scoped to the current user/org. Prefer analytics_event_daily_rollups for event counts and analytics_user_days for active-user or retention questions. After the explicit BigQuery cutover, events and rollups read from BigQuery while session_recordings stays in Postgres; cross-backend joins are not supported. " +
     "Do not call DIV(); for ratios use CAST(numerator AS NUMERIC) / NULLIF(denominator, 0). Extract properties with properties::jsonb ->> 'key'; LATERAL/unnest/generate_series are unsupported. Use `||` explicitly between strings. On errors, follow typed recovery instructions and never repeat non-retryable SQL unchanged. If the user rules out BigQuery, skip get-first-party-analytics-health; otherwise call it before large or historical queries. Aggregate, project only needed columns, use bounded recent drill-downs, and add a LIMIT for raw or high-cardinality reads; an explicit all-time or lifetime request remains all-time. " +
-    "Columns. analytics_events: event_name, timestamp, event_date, user_id, anonymous_id, user_key, session_id, app, template, signed_in, url, path, hostname, referrer, properties, context. analytics_event_daily_rollups: tenant_key, owner_email, org_id, event_date, event_name, app, template, event_count. analytics_user_days: tenant_key, owner_email, org_id, event_date, user_key. session_recordings: id, session_id, user_id, anonymous_id, user_key, started_at, ended_at, duration_ms, chunk_count, event_count, page_count, error_count, rage_click_count, app, template, status, first_url, last_url, path, hostname, referrer, metadata. " +
+    "Columns. analytics_events: event_name, timestamp (text; cast to timestamptz before timestamp comparisons or date/time functions), event_date, user_id, anonymous_id, user_key, session_id, app, template, signed_in, url, path, hostname, referrer, properties, context. analytics_event_daily_rollups: tenant_key, owner_email, org_id, event_date, event_name, app, template, event_count. analytics_user_days: tenant_key, owner_email, org_id, event_date, user_key. session_recordings: id, session_id, user_id, anonymous_id, user_key, started_at, ended_at, duration_ms, chunk_count, event_count, page_count, error_count, rage_click_count, app, template, status, first_url, last_url, path, hostname, referrer, metadata. " +
     "The data-querying skill lists the `$ai_generation` properties and backend routing.",
   schema: z.object({
     sql: z

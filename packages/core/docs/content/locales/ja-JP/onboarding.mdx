@@ -1,288 +1,113 @@
 ---
 title: "オンボーディングと API キー"
-description: "初回実行構成のセットアップ チェックリスト — API キー、OAuth、プロバイダー接続"
+description: "Chat テンプレートでメッセージに返信するにはモデルが必要です。Builder.io に接続するか、お使いのプロバイダーのキーを設定し、短いプロンプトで接続を確認できます。"
 ---
 
-# オンボーディング
+# モデルに接続する {#onboarding}
 
-エージェント ネイティブ フレームワークに基づいて構築されたアプリを初めて開くと、
-**セットアップ** チェックリスト。初回実行時の設定を近い状態に保ちます
-エージェント チャットに: AI エンジンを接続し、オプションでアプリを共有に向けます
-インフラストラクチャを構築し、必要な場合にのみプロバイダを追加します。
+アプリはモデルなしでも動作しますが、エージェントがメッセージに返信するにはモデルが必要です。単体の Chat テンプレートでは、キーをコピーせずに Builder.io を利用できます。
 
-<Diagram id="doc-block-ohy1i8" title={"セットアップチェックリスト"} summary={"AI エンジンの接続のみが必要です。パネルは完了を追跡し、必要な作業がすべて完了すると自動的に非表示になります。"}>
+1. **ホーム** を開きます。先にローカル環境のようこそ画面が表示されたら、**ローカル開発として続行** を選びます。
+2. **AI に接続** で **Builder.io を使用** を選び、次に **Builder.io に接続** を選びます。
+3. Builder.io にサインインするかアカウントを作成し、アプリに戻ります。
 
-```html
-<div class="ob">
-  <div class="diagram-card">
-    <span class="diagram-pill warn">required</span
-    ><strong>AIエンジンを接続</strong
-    ><small class="diagram-muted"
-      >Builder.io を使う (one click) or paste an LLM key</small
-    >
-  </div>
-  <div class="diagram-card">
-    <span class="diagram-pill">optional</span><strong>Database</strong
-    ><small class="diagram-muted">set <code>DATABASE_URL</code></small>
-  </div>
-  <div class="diagram-card">
-    <span class="diagram-pill">optional</span><strong>Authentication</strong
-    ><small class="diagram-muted">OAuth / access token</small>
-  </div>
-  <div class="diagram-card">
-    <span class="diagram-pill">optional</span><strong>メール配信</strong
-    ><small class="diagram-muted">Resend / SendGrid</small>
-  </div>
-  <div class="diagram-arrow diagram-accent" aria-hidden="true">&rarr;</div>
-  <div class="diagram-box ok">all required done &rarr; panel auto-hides</div>
-</div>
-```
+接続を確認するには、「ready とだけ返信してください」と送信します。返信があれば、エージェントはモデルに接続できています。別のプロバイダーを使う場合は、以下の手順に従ってください。
 
-```css
-.ob {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.ob .diagram-card {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 12px 14px;
-}
-.ob .diagram-arrow {
-  font-size: 22px;
-}
-```
+## 自分の API キーを使う {#for-end-users}
 
-</Diagram>
+### モデルの設定を開く {#what-youll-see}
 
-## エンドユーザー向け
+1. **ホーム** の **AI に接続** で **カスタムキー** を選びます。
+2. 開発環境では **設定でキーを追加** を選びます。デプロイ済みの Chat アプリでは **モデル** が直接開きます。
+3. **プロバイダーを追加** を選ぶと、**プロバイダー** メニューが表示されます。
 
-### 何が表示されるか
+### プロバイダーを追加する {#how-to-complete-each-step}
 
-- エージェント チャットの上にある **[セットアップ**] パネルに、「AI を接続する」などのチェックリストが表示されます
-  エンジン」、「電子メール配信」など
-- 上部のカウンター (例: 「1/4」) は、準備ができているステップの数を示します。
-- 現在のステップが展開されます。完了したステップには緑色のチェックが表示され、そのままになります
-  開くと読めます。
-- 必要な手順には、小さな赤い**必須**の錠剤が表示されます。パネルは表示されたままになります
-  必要な手順がすべて完了するまで
-- 必要な作業がすべて完了すると、パネルは自動的に非表示になります。
-- 右上の山型マークを使用してパネル全体を折りたたむことができます。または
-  下部の **設定を非表示** で完全に非表示になります。
+1. プロバイダーを選びます。たとえば、**OpenAI** を選んで [**platform.openai.com**](https://platform.openai.com/api-keys) のリンクを開き、API キーを作成します。利用料はキーを所有するアカウントに請求されます。
+2. **API キー** にキーを貼り付けます。チャットやブラウザーで実行するコード、Git にキーを含めないでください。
+3. **モデル** でチャットに使うモデルを選びます。
+4. **使える人** が表示されたら、自分だけがキーを使う場合は **個人** を選びます。オーナーの場合、最初から **組織** が選ばれていることがあります。この設定では他のメンバーと接続を共有します。
+5. **プロバイダーを追加**、**アプリ に戻る** の順に選びます。チャットでモデルを選び、先ほどのテストメッセージを送ります。
 
-### 各ステップの完了方法
+### その他の設定 {#the-built-in-steps-youll-usually-see}
 
-ステップでは 1 つ以上の **メソッド** - 同じ条件を満たすためのさまざまな方法が提供されます
-要件。プライマリ パスが最初に表示されます。セカンダリ パスはコンパクトに保たれます
-ステップに複数の同等のプロバイダーがある場合、ピッカーまたは開示の背後。
+ローカルでテキストチャットを使うだけなら、データベース、ファイルストレージ、メールの設定は省略できます。デプロイ先でキーを共有する場合は、先に[モデルプロバイダーの環境変数](/docs/environment-variables#llm-provider-keys)を確認してください。他の人のリクエストの料金も共有キーの所有者に請求されることがあります。
 
-- **サービスを設定する（ワンクリック）** — 例: マネージド AI ゲートウェイに _Builder.io を使う_。アプリ内でアカウントを作成または有効化できます。既にアカウントがある場合は、サインインを選択します。キーをコピーする必要はありません。
-- **API キーを貼り付けるか、フォームに記入します** — 例: LLM プロバイダー、データベースを選択してください。
-  OAuth プロバイダー、または電子メール プロバイダー、値を貼り付け、**保存** をクリックします。
-  秘密フィールドではパスワード入力が使用されるため、値は画面に表示されません。保存しました
-  値はローカルの `.env` (またはワークスペース設定) に入力されます — を参照
-  住んでいる場所の [Security](/docs/security)。
-- **リンクを開く** — 一部の手順では、サインイン ページまたはドキュメントが示されています。クリック
-  **続行**し、新しいタブでフローを終了します。
-- **エージェントに問い合わせる** — いくつかの手順で「エージェントにセットアップしてもらう」オプションが提供されます。
-  これをクリックすると、エージェントがチャットに応答し、必要な手順を案内します
-  外部セットアップ (OAuth 認証情報の作成など)。
+### 設定に戻る・接続できないときの対処法 {#coming-back-to-the-checklist}
 
-### 通常表示される組み込みのステップ
+**AI に接続** が表示されなくなっても、アプリのアドレスに `/settings/model` を付けて開けます。アカウントメニューから **設定** を開き、**エージェント** の **モデル** を選ぶこともできます。
 
-- **AI エンジンを接続します** (必須) - 唯一の必須ステップです。接続
-  ワンクリック管理ゲートウェイの場合は Builder、またはセカンダリ プロバイダー キーを開きます
-  独自の LLM キーを選択して貼り付けます。
-- **データベース** (オプション) — 特定のデータベースを使用する場合は、`DATABASE_URL` を設定します。
-  PostgreSQL 接続文字列。
-- **認証** (オプション) — 組み込みの電子メール/パスワード アカウントは
-  デフォルト。これらのパスが必要な場合にのみ、OAuth またはアクセス トークン サインインを追加します。
-- **電子メール配信** (オプション) — 導入前のパスワード リセットに役立ちます。
-  チームへの招待、通知の共有。すでに使用しているプロバイダを使用します。
-  ローカル開発はこれなしでも実行できます。
+- **モデルが表示されない。** 選んだプロバイダーのキーで、そのモデルを利用できるか確認してください。OpenAI に直接接続する場合は **エンドポイント URL** を空欄にします。
+- **個人用キーが使えない。** オーナーが個人用キーの使用を制限している場合があります。別のキーを追加する前に、組織用のプロバイダーがあるか確認してください。
+- **保存したキーがプロバイダーに拒否される。** プロバイダー側で請求とキーの状態を確認します。**キーを置き換え** が表示されたら、そこからキーを変更してください。
+- **接続を解除したい。** 自分が管理するキーの横で **管理** → **プロバイダーを削除** を選びます。キーが漏えいした場合は、プロバイダー側でも無効にしてください。
 
-テンプレートは、これらに独自のステップを追加できます。 CRM テンプレートは
-「Connect Gmail」を追加すると、ドキュメント テンプレートに「デフォルトのワークスペースを選択」が追加される場合があります。参照
-サインイン設定の詳細については [Authentication](/docs/authentication)。
+## アプリにセットアップのチェックリストを追加する {#for-developers}
 
-### チェックリストに戻る
+Chat ではメッセージ入力欄の横にモデルの設定が表示されます。独立したチェックリストが必要な場合は、フレームワークが用意した手順をツールキットで表示できます。
 
-[**設定を非表示**] をクリックすると、そのブラウザ セッションのパネルが消えます。
-まだ完了していない必要な手順は、次回のロード時に再び表示されます。 1 回
-必要な作業はすべて完了し、パネルは永久に自動的に非表示になります。何もありません
-やるべきことが残っています。
+### React でチェックリストを表示する {#client-usage}
 
-## 開発者向け
+Chat に次のルートを追加し、モデルに接続する前に `/setup` を開いてください。
 
-テンプレートを作成している場合は、オンボーディング ステップを登録して、
-ユーザーのサイドバーのチェックリスト。フレームワークはレンダリングと完了を処理します
-追跡と解雇 — あなたはそのステップが何であるか、そしてそれがどのようなものであるかを宣言するだけです
-満足です。
+```tsx filename="app/routes/setup.tsx"
+import { OnboardingPanel } from "@agent-native/toolkit/app/onboarding/OnboardingPanel";
 
-システムは**自動マウント**されています。テンプレートを取得するために何も配線する必要はありません
-4 つの組み込みステップ (LLM、データベース、認証、電子メール)。アプリ固有の追加
-steps (Gmail, Slack, Notion, etc.), call `registerOnboardingStep()` from a
-サーバープラグイン。
-
-### 自動マウントされたルート
-
-すべてのルートは `/_agent-native/onboarding/` の下に存在します:
-
-| ルート                                              | 目的                                    |
-| --------------------------------------------------- | --------------------------------------- |
-| `GET /_agent-native/onboarding/steps`               | 完了ステータスを含むステップのリスト    |
-| `POST /_agent-native/onboarding/steps/:id/complete` | ステップを完了としてマークする (上書き) |
-| `POST /_agent-native/onboarding/dismiss`            | オンボーディング バナーを閉じる         |
-| `POST /_agent-native/onboarding/reopen`             | 明確な解雇 (パネルの再表示)             |
-| `GET /_agent-native/onboarding/dismissed`           | 読み取り却下 + allComplete フラグ       |
-
-<Endpoint id="doc-block-u62ecz" title={"オンボーディング手順をリストする"} method="GET" path="/_agent-native/onboarding/steps" summary={"登録されているすべてのステップとその完了ステータスをリストします。"} responses={[
-  {
-    "status": "200",
-    "description": "Array of steps with completion status for the current user/app."
-  }
-]}>
-
-Drives the sidebar checklist — returns each step's id, title, methods, required flag, and whether `isComplete` currently passes.
-
-</Endpoint>
-
-### テンプレートからステップを追加する
-
-<AnnotatedCode
-  id="doc-block-w7jn4j"
-  title={"カスタムオンボーディングステップの登録"}
-  filename="server/plugins/my-onboarding.ts"
-  language="ts"
-  code={
-    'import { defineNitroPlugin } from "@agent-native/core/server";\nimport { registerOnboardingStep } from "@agent-native/core/onboarding";\nimport { listOAuthAccounts } from "@agent-native/core/oauth-tokens";\n\nexport default defineNitroPlugin(() => {\n  registerOnboardingStep({\n    id: "gmail",\n    order: 100,\n    title: "Connect Gmail",\n    description: "Grant read/send access so the agent can work with email.",\n    methods: [\n      {\n        id: "oauth",\n        kind: "link",\n        primary: true,\n        label: "Sign in with Google",\n        payload: { url: "/_agent-native/google/auth-url?scope=mail", external: false },\n      },\n      {\n        id: "delegate",\n        kind: "agent-task",\n        label: "Let the agent set it up",\n        badge: "beta",\n        payload: { prompt: "Walk me through connecting Gmail. Set env vars as needed." },\n      },\n    ],\n    isComplete: async () => {\n      const accounts = await listOAuthAccounts("google");\n      return accounts.length > 0;\n    },\n  });\n});'
-  }
-  annotations={[
-    {
-      lines: "5",
-      label: "自動実装",
-      note: "Nitro プラグインから登録します。フレームワークはレンダリング、完了追跡、および終了を処理します。",
-    },
-    {
-      lines: "7",
-      label: "安定したID",
-      note: "デフォルトのロード後に同じ `id` で再登録すると、組み込みのステップがオーバーライドされます。",
-    },
-    {
-      lines: "12-19",
-      label: "主な方法",
-      note: '`primary: true` marks the big CTA. `kind: "link"` sends the user into the OAuth flow.',
-    },
-    {
-      lines: "20-26",
-      label: "代理パス",
-      note: '`kind: "agent-task"` は、プロンプト付きでセットアップをエージェントチャットに渡します。',
-    },
-    {
-      lines: "28-31",
-      label: "完了チェック",
-      note: "`isComplete` はサーバー側で実行されます。 OAuth トークンは `oauth_tokens` ストアに存在します。`process.env.GMAIL_REFRESH_TOKEN` ではなく、ストアを確認してください。",
-    },
-  ]}
-/>
-
-### オンボーディングでのワークスペース接続の確認
-
-外部サービス (Slack、Google Workspace、GitHub、HubSpot など) と対話するテンプレートを構築する場合は、ワークスペースがすでに接続されており、そのプロバイダー接続がアプリケーションに許可されているかどうかを確認する必要があります。これにより、中央の管理された接続が存在する場合、ユーザーはローカル環境変数で資格情報 (API キーやリフレッシュ トークンなど) を複製する必要がなくなります。
-
-接続カタログ APIs を使用して、`isComplete` コールバックで接続の準備状況を確認できます。
-
-```ts
-import { listWorkspaceConnectionProviderCatalogForApp } from "@agent-native/core/workspace-connections";
-import {
-  getRequestOrgId,
-  getRequestUserEmail,
-} from "@agent-native/core/server";
-
-// Inside registerOnboardingStep:
-isComplete: async () => {
-  // Check if a managed workspace connection exists and is ready
-  const catalog = await listWorkspaceConnectionProviderCatalogForApp({
-    appId: "mail",
-    templateUse: "mail",
-    provider: "gmail",
-  });
-  const connection = catalog.providers[0];
-
-  if (
-    connection?.readiness.status === "ready" &&
-    connection.workspaceConnection.grantState === "granted"
-  ) {
-    return true;
-  }
-
-  // If there is no reusable connection, check the caller-scoped credential
-  // store - never a deployment environment variable.
-  const { resolveCredential } = await import("@agent-native/core/credentials");
-  return Boolean(
-    await resolveCredential("GMAIL_REFRESH_TOKEN", {
-      userEmail: getRequestUserEmail(),
-      orgId: getRequestOrgId(),
-    }),
-  );
-};
-```
-
-接続プロバイダーのカタログ メソッドの完全なリストについては、[Workspace Connections](/docs/workspace-connections) ドキュメントを参照してください。
-
-### メソッドの種類
-
-| 種類               | ペイロード                                            | 用途                                                                |
-| ------------------ | ----------------------------------------------------- | ------------------------------------------------------------------- |
-| `link`             | `{ url, external? }`                                  | ユーザーを OAuth フロー ページまたはドキュメント ページに送信します |
-| `form`             | `{ fields, writeScope? }`                             | 環境変数 (キー、シークレット、URL) を収集する                       |
-| `builder-cli-auth` | `{ scope: "llm" \| "browser" \| "image-generation" }` | Builder.io を使う (unlocks shared infra)                            |
-| `agent-task`       | `{ prompt }`                                          | 対応するエージェント チャットにプロンプトを送信します               |
-| `file-storage`     | -                                                     | 共有の S3 互換ストレージフォームを表示します                        |
-
-`primary: true` フラグは、メソッドをそのステップの大きな CTA としてマークします。
-セットアップ パスを表示する必要がある場合は、`badge: "soon"` と `disabled: true` を使用します
-利用可能になる前に
-
-### 組み込みステップ
-
-| ID         | 必須   | 説明                                                           |
-| ---------- | ------ | -------------------------------------------------------------- |
-| `llm`      | はい   | Builder 接続またはプロバイダー LLM キー                        |
-| `database` | いいえ | ホスト型 PostgreSQL URL、またはローカル PGlite 用に空欄        |
-| `auth`     | いいえ | 組み込みアカウント、オプションの OAuth またはアクセス トークン |
-| `email`    | いいえ | トランザクション電子メールの再送信または SendGrid              |
-
-これらはいずれも、その後に同じ `id` で再登録することで上書きできます。
-デフォルトでロードされます。
-
-### クライアントの使用状況
-
-パネルはすでに `<AgentPanel>` 内にあります。カスタム レイアウトを構築するには:
-
-```tsx
-import {
-  OnboardingPanel,
-  OnboardingBanner,
-  useOnboarding,
-} from "@agent-native/core/client/onboarding";
-
-function MySidebar() {
-  const { allComplete, dismissed, currentStepId } = useOnboarding();
-  if (allComplete || dismissed) return <Chat />;
-  return (
-    <>
-      <OnboardingPanel />
-      <Chat />
-    </>
-  );
+export default function SetupPage() {
+  return <OnboardingPanel />;
 }
 ```
 
-ステップ値が保存される場所とシークレットの処理方法の背景については、
-[Security](/docs/security)を参照。エンドユーザー メッセージングのタッチポイント (招待、
-パスワードのリセット）は、**電子メール配信** ステップに依存します。
-[Messaging](/docs/messaging).
+**Setup** と **Connect an AI engine** が表示されることを確認します。必須の手順を終えるとパネルは非表示になります。**Hide setup** を選んだ場合も再読み込み後まで非表示の状態が続くので、常設のレイアウトでは他のコンテンツと並べて配置してください。独自のレイアウトでは、`@agent-native/core/client/onboarding` の `useOnboarding()` から手順と `reopen()` を取得できます。再表示しても完了済みの手順はリセットされません。
+
+### 組み込みの手順 {#built-in-steps}
+
+標準のチェックリストで必須なのは `llm` だけです。利用できる手順はアプリとその設定によって異なります。
+
+| 手順 ID             | 設定内容                                                |
+| ------------------- | ------------------------------------------------------- |
+| `llm`               | モデルへの接続                                          |
+| `file-storage`      | [ファイルのアップロードと保存](/docs/file-uploads)      |
+| `database`          | [PostgreSQL への接続](/docs/server-database#production) |
+| `auth`              | [サインイン方法](/docs/authentication)                  |
+| `email`             | [メール配信](/docs/deployment#email-provider)           |
+| `github-repository` | GitHub リポジトリへのアクセス                           |
+
+### テンプレートから手順を追加する {#adding-a-step-from-a-template}
+
+`server/plugins/` 内のサーバープラグインで、`@agent-native/core/onboarding` の `registerOnboardingStep()` にオブジェクトを 1 つ渡します。一意の `id`、`title`、`description`、数値の `order`、`methods` のリストを指定します。現在のユーザーがサービスを使える状態かどうかは `isComplete()` で確認します。利用開始に欠かせない場合にのみ `required: true` を設定してください。[セットアップと接続キット](/docs/toolkit-setup-connections#api)を参照してください。
+
+### オンボーディングでワークスペースの接続を確認する {#checking-workspace-connections-in-onboarding}
+
+ワークスペースがすでにアプリと接続を共有している場合があります。[プロバイダーカタログ](/docs/workspace-connections#provider-catalog)で対象のアプリとプロバイダーを確認してください。`readiness.status === "ready"` と `workspaceConnection.grantState === "granted"` の両方を満たす場合にのみ、利用可能と判断します。それ以外の場合は、別のキーを求める前に現在のユーザーのアクセス権を確認します。
+
+### メソッドの種類 {#method-kinds}
+
+各メソッドには `id`、`label`、`kind` があります。推奨するメソッドには `primary: true` を指定します。ほとんどの種類で `payload` も指定できます。
+
+| 種類               | ユーザーができること                     | ペイロード                                            |
+| ------------------ | ---------------------------------------- | ----------------------------------------------------- |
+| `link`             | 設定ページまたはサインイン URL を開く    | `{ url, external? }`                                  |
+| `form`             | フォームに入力する                       | `{ fields, writeScope? }`                             |
+| `builder-cli-auth` | Builder.io に接続する                    | `{ scope: "llm" \| "browser" \| "image-generation" }` |
+| `agent-task`       | 接続済みのエージェントにプロンプトを送る | `{ prompt }`                                          |
+| `file-storage`     | Amazon S3 互換のストレージを設定する     | なし                                                  |
+
+利用開始前のメソッドを表示するには、`badge: "soon"` と `disabled: true` を追加します。
+
+### 自動登録されるルート {#auto-mounted-routes}
+
+フレームワークは次のルートを `/_agent-native/onboarding` 配下に登録します。アプリから[同一オリジンの POST リクエスト](/docs/http-api#csrf-cors)を送る際は、`Content-Type: application/json` または `X-Agent-Native-CSRF: 1` を含めてください。
+
+| ルート                     | 用途                                     |
+| -------------------------- | ---------------------------------------- |
+| `GET /steps`               | 手順と完了状況を取得する                 |
+| `GET /dismissed`           | `dismissed` と `allComplete` を取得する  |
+| `POST /dismiss`            | チェックリストを非表示にする             |
+| `POST /reopen`             | 非表示の設定を解除する                   |
+| `POST /steps/:id/complete` | サービスに接続せずに手順を完了扱いにする |
+
+## 次のステップ {#whats-next}
+
+- [初めてのアクション](/docs/actions-overview#hello-action)でエージェントに新しいツールを追加します。
+- [セキュリティ](/docs/security)では認証情報とアクセス権の確認について説明します。

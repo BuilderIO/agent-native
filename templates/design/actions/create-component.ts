@@ -12,6 +12,7 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import "../server/db/index.js";
+import { designChangeResource } from "../server/lib/design-change-resource.js";
 import { snapshotDesignBeforeAgentEdit } from "../server/lib/design-versions.js";
 import {
   readLiveSourceFile,
@@ -47,6 +48,15 @@ import {
 import { designSourceTypeFromData } from "../shared/source-mode.js";
 import readLocalFileAction from "./read-local-file.js";
 import writeLocalFileAction from "./write-local-file.js";
+
+export function createComponentChangeResource(
+  designId: string,
+  result: { persisted?: boolean } | undefined,
+) {
+  return result?.persisted === true
+    ? designChangeResource(designId, result)
+    : null;
+}
 
 export interface ComponentAttributeStamp {
   name: string;
@@ -646,4 +656,6 @@ export default defineAction({
         : "No change applied — the element could not be annotated (missing source span).",
     };
   },
+  changeResource: (params, result) =>
+    createComponentChangeResource(params.designId, result),
 });
