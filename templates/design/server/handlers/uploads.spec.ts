@@ -1,7 +1,24 @@
 import os from "os";
 import path from "path";
 
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const pdfMocks = vi.hoisted(() => ({
+  getText: vi.fn(),
+  destroy: vi.fn(),
+}));
+
+vi.mock("pdf-parse", () => ({
+  PDFParse: class {
+    getText() {
+      return pdfMocks.getText();
+    }
+
+    destroy() {
+      return pdfMocks.destroy();
+    }
+  },
+}));
 
 import { extractUploadText, uploadsRootForRuntime } from "./uploads.js";
 
@@ -21,6 +38,11 @@ describe("uploadsRootForRuntime", () => {
 
 describe("extractUploadText", () => {
   const bytes = (text: string) => new TextEncoder().encode(text);
+
+  beforeEach(() => {
+    pdfMocks.getText.mockReset();
+    pdfMocks.destroy.mockReset();
+  });
 
   it("extracts valid UTF-8 text", async () => {
     expect(
@@ -55,6 +77,26 @@ describe("extractUploadText", () => {
     ).toEqual({
       textUnsupported: true,
     });
+  });
+
+  it("destroys the PDF parser after extracting text", async () => {
+    pdfMocks.getText.mockResolvedValue({ text: "PDF content" });
+    pdfMocks.destroy.mockResolvedValue(undefined);
+
+    await expect(
+      extractUploadText(".pdf", Uint8Array.from([0x25, 0x50])),
+    ).resolves.toEqual({ textContent: "PDF content" });
+    expect(pdfMocks.destroy).toHaveBeenCalledOnce();
+  });
+
+  it("destroys the PDF parser when text extraction fails", async () => {
+    pdfMocks.getText.mockRejectedValue(new Error("parse failed"));
+    pdfMocks.destroy.mockResolvedValue(undefined);
+
+    await expect(
+      extractUploadText(".pdf", Uint8Array.from([0x25, 0x50])),
+    ).resolves.toEqual({ textUnreadable: true });
+    expect(pdfMocks.destroy).toHaveBeenCalledOnce();
   });
 
   it("leaves images without extraction", async () => {

@@ -32,6 +32,7 @@ import { ATTACHMENT_ONLY_MESSAGE } from "@/lib/attachment-only-generation";
 import {
   designGenerationDirectives,
   designIntakeQuestionDirectives,
+  designTemplateRefinementDirectives,
 } from "@/pages/design-editor/generation-prompt-directives";
 
 import { runResumePendingGeneration } from "./resume-pending-generation.js";
@@ -89,6 +90,33 @@ describe("attachment-only start", () => {
     expect(context).toContain("attached a file with no typed request");
     expect(context).not.toContain("Use the `generate-design");
     expect(designGenerationDirectives).not.toHaveBeenCalled();
+  });
+
+  it("keeps copied-template preservation directives for attachment-only retries", async () => {
+    vi.mocked(designTemplateRefinementDirectives).mockReturnValueOnce([
+      "Keep the copied template structure unchanged.",
+    ]);
+    mocks.readPendingGeneration.mockReturnValue({
+      prompt: ATTACHMENT_ONLY_MESSAGE,
+      files: [specFile],
+      templateId: "saved-template",
+    });
+    const args = createArgs();
+
+    runResumePendingGeneration(args);
+
+    await vi.waitFor(() => expect(args.agentSubmit).toHaveBeenCalledOnce());
+    expect(designTemplateRefinementDirectives).toHaveBeenCalledWith(
+      "design-1",
+      "saved-template",
+      0,
+    );
+    const [, context] = vi.mocked(args.agentSubmit).mock.calls[0] ?? [];
+    expect(context).toContain("attached a file with no typed request");
+    expect(context).toContain("Keep the copied template structure unchanged.");
+    expect(context).toContain(
+      "do not call generation, edit, or question actions yet",
+    );
   });
 
   it("skips intake questions so a task file is not answered with a questionnaire", async () => {

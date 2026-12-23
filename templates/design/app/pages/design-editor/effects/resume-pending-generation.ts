@@ -142,14 +142,14 @@ export function runResumePendingGeneration({
       explicitSkip || design.skipIntakeQuestions !== false;
     let generationDirectives: string[];
     try {
-      generationDirectives = attachmentOnly
-        ? []
-        : pending.templateId
-          ? designTemplateRefinementDirectives(
-              id,
-              pending.templateId,
-              images.length,
-            )
+      generationDirectives = pending.templateId
+        ? designTemplateRefinementDirectives(
+            id,
+            pending.templateId,
+            images.length,
+          )
+        : attachmentOnly
+          ? []
           : shouldExploreVariants
             ? designVariantGenerationDirectives(
                 id,
