@@ -2235,12 +2235,17 @@ const AgentKitAssistantChatBody = forwardRef<
     serverConfirmedSetupMissingForScope?.scope === setupRefusalScope &&
     !serverRefusalSupersededByConfiguredAnswer;
   const rememberServerSetupRefusal = useCallback(
-    (error: unknown) => {
+    (error: unknown, sentAtRevision: number) => {
       if (
         currentSetupRefusalScopeRef.current === setupRefusalScope &&
         readinessSession === getAgentEngineReadinessSession() &&
         isAgentChatAiSetupRequiredError(error) &&
-        asRecord(error)?.state === "missing"
+        asRecord(error)?.state === "missing" &&
+        rememberAgentEngineSetupRefusal(
+          readinessSession,
+          readinessSource,
+          sentAtRevision,
+        )
       ) {
         const refusal = {
           scope: setupRefusalScope,
@@ -2249,7 +2254,6 @@ const AgentKitAssistantChatBody = forwardRef<
         };
         serverConfirmedSetupMissingForScopeRef.current = refusal;
         setServerConfirmedSetupMissingForScope(refusal);
-        rememberAgentEngineSetupRefusal(readinessSession, readinessSource);
       }
     },
     [readinessSession, readinessSource, setupRefusalScope],
@@ -4111,6 +4115,8 @@ const AgentKitAssistantChatBody = forwardRef<
         submission.accepted = true;
         reportAgentChatSubmitResult(options.submitMessageId, true);
       };
+      const sentAtRevision =
+        getAgentEngineReadinessAnswerRevision(readinessSource);
       try {
         if (isSubmissionExpired(options.submissionExpiresAt)) {
           reportAgentChatSubmitResult(
@@ -4136,7 +4142,7 @@ const AgentKitAssistantChatBody = forwardRef<
         onSubmissionAccepted();
         return { status: "submitted" };
       } catch (error) {
-        rememberServerSetupRefusal(error);
+        rememberServerSetupRefusal(error, sentAtRevision);
         if (submission.accepted && options.submitMessageId) {
           dispatchSetupRequiredEvent(error, props.tabId, threadId);
           return { status: "submitted" };
@@ -4176,6 +4182,7 @@ const AgentKitAssistantChatBody = forwardRef<
       isRestoring,
       isThreadRunning,
       props.tabId,
+      readinessSource,
       rememberServerSetupRefusal,
       setupMissing,
       t,
@@ -4218,6 +4225,8 @@ const AgentKitAssistantChatBody = forwardRef<
         !runWasActiveAtSubmit && !composerOptions.submissionId
           ? beginSubmittedMessage(text, files)
           : undefined;
+      const sentAtRevision =
+        getAgentEngineReadinessAnswerRevision(readinessSource);
       let release: (() => void) | null = null;
       try {
         release = await acquireSubmission();
@@ -4242,7 +4251,7 @@ const AgentKitAssistantChatBody = forwardRef<
         );
       } catch (error) {
         withdrawAgentChatComposerSubmit(announced);
-        rememberServerSetupRefusal(error);
+        rememberServerSetupRefusal(error, sentAtRevision);
         dispatchSetupRequiredEvent(error, props.tabId, threadId);
         throw error;
       } finally {
@@ -4257,6 +4266,7 @@ const AgentKitAssistantChatBody = forwardRef<
       beginSubmittedMessage,
       dispatch,
       isThreadRunning,
+      readinessSource,
       rememberServerSetupRefusal,
       props.composerDisabled,
       props.composerSubmissionDisabled,
@@ -4373,6 +4383,8 @@ const AgentKitAssistantChatBody = forwardRef<
       let queueMessagePreflightToken:
         | Awaited<ReturnType<typeof controller.assertQueueMessageReady>>
         | undefined;
+      const sentAtRevision =
+        getAgentEngineReadinessAnswerRevision(readinessSource);
       setQueueSubmissionError(null);
       try {
         queuedMessageReservationId = control.reserveQueuedMessage?.(message).id;
@@ -4506,7 +4518,7 @@ const AgentKitAssistantChatBody = forwardRef<
         if (queuedMessageReservationId) {
           control.cancelQueuedMessageReservation?.(queuedMessageReservationId);
         }
-        rememberServerSetupRefusal(error);
+        rememberServerSetupRefusal(error, sentAtRevision);
         const reason = submitFailureReason(error);
         const rejected = setupSubmissionResult(error);
         if (isCurrentAttempt()) {
@@ -4531,6 +4543,7 @@ const AgentKitAssistantChatBody = forwardRef<
       readContextItems,
       control,
       isRestoring,
+      readinessSource,
       rememberServerSetupRefusal,
       props.composerDisabled,
       props.composerSubmissionDisabled,
@@ -4572,6 +4585,8 @@ const AgentKitAssistantChatBody = forwardRef<
     void (async () => {
       let release: (() => void) | null = null;
       let claimToken: string | undefined;
+      const sentAtRevision =
+        getAgentEngineReadinessAnswerRevision(readinessSource);
       let claimRenewalTimer: number | undefined;
       try {
         if (isSubmissionExpired(submission.submissionExpiresAt)) {
@@ -4715,7 +4730,7 @@ const AgentKitAssistantChatBody = forwardRef<
         setDeferredProviderSubmissionFailureId(null);
         setPendingProviderSubmissionVersion((version) => version + 1);
       } catch (error) {
-        rememberServerSetupRefusal(error);
+        rememberServerSetupRefusal(error, sentAtRevision);
         dispatchSetupRequiredEvent(error, props.tabId, threadId);
         if (isSubmissionExpiredError(error)) {
           const submissions = await updateDeferredProviderSubmissions(
@@ -4828,6 +4843,7 @@ const AgentKitAssistantChatBody = forwardRef<
     dispatch,
     isRestoring,
     pendingProviderSubmissionVersion,
+    readinessSource,
     rememberServerSetupRefusal,
     scheduleProviderSubmissionRetry,
     setupMissing,
@@ -6613,6 +6629,7 @@ function AgentKitComposerSurface({
           initialTextKey={`${props.tabId ?? threadId}:${prefillRevision}`}
           showMissingApiKeySetup={false}
           setupCardVisible={setupCardVisible}
+          hideProviderStatusNotice={setupCardVisible && setupStatusUnavailable}
           onModelConnectionRequiredChange={onComposerSetupRequiredChange}
           onTextChange={onTextChange}
           announcePendingSubmission={!isThinkingVisibleInTranscript}

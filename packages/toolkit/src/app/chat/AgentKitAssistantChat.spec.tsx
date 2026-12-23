@@ -1243,7 +1243,16 @@ beforeEach(() => {
   chatMocks.failureRunIds = ["run-1"];
   chatMocks.connectionError = null;
   chatMocks.readinessOptions = null;
-  chatMocks.rememberSetupRefusal.mockReset();
+  chatMocks.rememberSetupRefusal
+    .mockReset()
+    .mockImplementation(
+      (session: number, _source: unknown, sentAtRevision: number) =>
+        session === chatMocks.readinessSession &&
+        !(
+          chatMocks.readiness.state === "configured" &&
+          (chatMocks.readiness.answerRevision ?? 0) > sentAtRevision
+        ),
+    );
   chatMocks.readinessSession = 7;
   chatMocks.setupCardProps = null;
   chatMocks.setupCardPropsHistory = [];
@@ -8126,6 +8135,7 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(chatMocks.rememberSetupRefusal).toHaveBeenCalledWith(
       7,
       expect.objectContaining({ credentials: "include" }),
+      expect.any(Number),
     );
   });
 
@@ -9575,6 +9585,28 @@ describe("AgentKitAssistantChat host behavior", () => {
       },
     );
 
+    it.each([
+      ["its own card", OWN_CARD],
+      ["a host card", HOST_CARD],
+    ])(
+      "ignores a refusal of a message sent before AI was confirmed connected: %s",
+      async (_name, overrides) => {
+        const send = await sendAwaitingAnswer(overrides);
+        chatMocks.readiness = { ...NEWLY_CONFIGURED };
+        await send.rerender();
+        await send.refuse();
+        chatMocks.readiness = { ...UNREADABLE, answerRevision: 2 };
+        await send.rerender();
+
+        expect(composerSetupCards()).toEqual([]);
+        expect(chatMocks.rememberSetupRefusal).toHaveBeenCalledWith(
+          7,
+          expect.anything(),
+          1,
+        );
+      },
+    );
+
     it("ignores a refusal that arrives before the chat renders the new session", async () => {
       const send = await sendAwaitingAnswer(HOST_CARD);
       chatMocks.readinessSession += 1;
@@ -9638,14 +9670,6 @@ describe("AgentKitAssistantChat host behavior", () => {
     await act(async () => {
       ref.current?.implementPlan();
       await vi.waitFor(() => expect(startRun).toHaveBeenCalledOnce());
-      chatMocks.readiness = {
-        canChat: true,
-        missing: false,
-        setupHint: false,
-        answerRevision: 2,
-        state: "configured",
-      };
-      root.render(<AgentKitAssistantChat {...props} ref={ref} />);
     });
     await act(async () => {
       start.reject(
@@ -9833,6 +9857,44 @@ describe("AgentKitAssistantChat host behavior", () => {
       expect(chatMocks.composerProps.setupCardVisible).toBe(false);
     },
   );
+
+  it("does not repeat the unavailable notice beside its card after a blocked send", async () => {
+    const unavailableNotice = () =>
+      container.querySelector('[data-notice="provider-status-unavailable"]');
+    chatMocks.fetchProviderState.mockResolvedValue("unavailable");
+    chatMocks.useRealChat = true;
+    chatMocks.useRealRoot = true;
+    const startRun = vi.fn<AgentTransport["startRun"]>();
+    await useRealComposer(startRun);
+    const props = baseProps();
+    await mount(props);
+
+    await act(async () => {
+      expect(
+        await chatMocks.composerProps.composerRef.current.submitWithText(
+          "Send a message",
+        ),
+      ).toBe(false);
+      await flush();
+    });
+    expect(startRun).not.toHaveBeenCalled();
+    expect(unavailableNotice()).not.toBeNull();
+
+    chatMocks.readiness = {
+      canChat: false,
+      missing: false,
+      setupHint: true,
+      answerRevision: 1,
+      state: "unavailable",
+    };
+    await act(async () => root.render(<AgentKitAssistantChat {...props} />));
+
+    expect(chatMocks.setupCardProps).toMatchObject({
+      attached: true,
+      statusUnavailable: true,
+    });
+    expect(unavailableNotice()).toBeNull();
+  });
 
   it("keeps the unavailable setup card without a duplicate plan failure notice", async () => {
     chatMocks.thread.messages = [

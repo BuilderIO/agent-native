@@ -118,6 +118,29 @@ describe("server setup refusal", () => {
     expect(getAgentEngineSetupHint()).toBe(false);
   });
 
+  it("ignores a refusal of a message sent before the status confirmed AI is connected", async () => {
+    answer = () => new Response("Unavailable", { status: 503 });
+    await ensureAgentEngineReadiness();
+    const session = getAgentEngineReadinessSession();
+    const sentBefore = getAgentEngineReadinessAnswerRevision(chatSource);
+
+    answer = () => Response.json({ configured: true, chatEligible: true });
+    await ensureAgentEngineReadiness({ fresh: true });
+    const sentAfter = getAgentEngineReadinessAnswerRevision(chatSource);
+    answer = () => new Response("Unavailable", { status: 503 });
+    await ensureAgentEngineReadiness({ fresh: true });
+
+    expect(
+      rememberAgentEngineSetupRefusal(session, chatSource, sentBefore),
+    ).toBe(false);
+    expect(getAgentEngineSetupHint()).toBe(false);
+
+    expect(
+      rememberAgentEngineSetupRefusal(session, chatSource, sentAfter),
+    ).toBe(true);
+    expect(getAgentEngineSetupHint()).toBe(true);
+  });
+
   it("gives subscribers the new session even while the status is still unknown", async () => {
     answer = () => new Promise<Response>(() => {});
     await act(async () => root.render(<HostPage />));

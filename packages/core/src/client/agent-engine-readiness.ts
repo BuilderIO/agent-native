@@ -169,13 +169,11 @@ function normalizedHeaderEntries(headers: HeadersInit): [string, string[]][] {
     .map(([name, values]) => [name, values]);
 }
 
-function isSameOriginUrl(url: string): boolean {
-  if (typeof window === "undefined") return false;
-  try {
-    return new URL(url).origin === window.location.origin;
-  } catch {
-    return false;
-  }
+function isSameOriginUrl(canonicalUrl: string): boolean {
+  return (
+    typeof window !== "undefined" &&
+    canonicalUrl.startsWith(`${window.location.origin}/`)
+  );
 }
 
 function readinessSourceKey(
@@ -578,17 +576,29 @@ export function getAgentEngineReadinessSession(): number {
  * setup callout for this status source stays up if the recheck goes unanswered.
  * It is not a status answer: `state` and `answerRevision` do not change.
  * `session` is `getAgentEngineReadinessSession()` from when the message was
- * sent; a refusal from an earlier session is ignored.
+ * sent; a refusal from an earlier session is ignored. `sentAtRevision` is
+ * `getAgentEngineReadinessAnswerRevision()` from the same moment: a refusal is
+ * also ignored when a status answer since then says AI is configured.
+ * Returns whether the refusal was recorded.
  */
 export function rememberAgentEngineSetupRefusal(
   session: number,
   source?: AgentEngineReadinessSource,
-): void {
+  sentAtRevision?: number,
+): boolean {
   installInvalidationEvents();
-  if (session !== readinessSession) return;
+  if (session !== readinessSession) return false;
   const store = storeFor(source);
+  if (
+    sentAtRevision !== undefined &&
+    store.answerRevision > sentAtRevision &&
+    lastAnswersByKey.get(store.key) === "configured"
+  ) {
+    return false;
+  }
   setLastAnswer(store.key, "missing");
   publish(store, store.state, true);
+  return true;
 }
 
 export function subscribeAgentEngineReadiness(
