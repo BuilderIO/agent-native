@@ -135,7 +135,7 @@ export const materialcraft: AppGuide = {
     ],
     [
       "Can I add features to MaterialCraft?",
-      "**Yes, with mods, small add-ons from the Store.** “Find dead ends” points out blocks that don’t lead anywhere, and “Trace impact” shows what a change will affect. Neither one edits your material.",
+      "**Yes, with mods, small add-ons from Apps & Mods.** “Find dead ends” points out blocks that don’t lead anywhere, and “Trace impact” shows what a change will affect. Neither one edits your material.",
       "Browse the mods",
       "/apps/mods",
     ],

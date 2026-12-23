@@ -5,7 +5,7 @@ export const acrobatAlternatives: AlternativesGuide = {
   slug: "acrobat",
   lead: "Acrobat Pro charges a subscription for tools like combining PDFs and blacking out names. **PdfCraft** offers both for free, but what happens to the rest of the page when you remove a name?",
   overview:
-    "In Acrobat Pro and PdfCraft for Mac, the tools sit on the left and bookmarks open on the right. **Organize pages gives you a thumbnail of each page** so you can spot an upside-down scan or a duplicate. The Store installs PdfCraft’s web edition, which runs on your computer.",
+    "In Acrobat Pro and PdfCraft for Mac, the tools sit on the left and bookmarks open on the right. **Organize pages gives you a thumbnail of each page** so you can spot an upside-down scan or a duplicate. Agent-Native installs PdfCraft’s web edition, which runs on your computer.",
   original: {
     intro:
       "Adobe’s paid PDF editor lets you browse a book by chapter and black out names across many pages.",
@@ -131,7 +131,7 @@ export const acrobatAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "If you mainly combine reports or rearrange pages, you’ll recognize the controls in PdfCraft for Mac. Try the Store’s web edition on a copy of your own document before you cancel Acrobat.",
+          "If you mainly combine reports or rearrange pages, you’ll recognize the controls in PdfCraft for Mac. Try the Agent-Native version on a copy of your own document before you cancel Acrobat.",
         good: [
           "**Long documents are easy to navigate.** When we combined two PDFs with PdfCraft’s command-line tool on a Mac, each got its own bookmark.",
           "**You can work offline.** PdfCraft’s desktop app doesn’t require an upload or an account.",

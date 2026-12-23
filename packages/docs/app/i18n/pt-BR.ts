@@ -140,7 +140,7 @@ const ptBR = {
       "Abra o DMG, arraste o Agent-Native para Aplicativos e abra-o nessa pasta. Para pular a configuração, selecione Set up later e depois Start without an agent.",
     open: "Abra o FigCraft",
     openBody:
-      "Na App Store, procure FigCraft e escolha Get. Abra o aplicativo em My Apps, crie um arquivo e desenhe um retângulo.",
+      "Abra Apps e mods (chamado Store em versões anteriores), procure FigCraft e escolha Get. Abra o aplicativo em My Apps, crie um arquivo e desenhe um retângulo.",
     save: "Salve e abra de novo",
     saveBody:
       "Pressione ⌘S, escolha uma pasta e confirme em Salvar. Se cancelar, pressione ⌘S de novo. Feche o arquivo e confira o desenho em File → Open.",
@@ -167,7 +167,7 @@ const ptBR = {
         "Os mods adicionam recursos a um app ou mudam a aparência dele. Escolha um abaixo ou diga ao seu agente de IA o que você quer.",
       all: "Todos",
       title: "Os mods mudam a aparência e o funcionamento de um app",
-      body: "Adicione um mod feito por outra pessoa ou descreva a mudança que você quer e peça ao seu agente para fazê-la. Você pode remover um mod quando quiser ou compartilhar o seu para que outros usem. Os mods funcionam com muitos dos apps gratuitos e de código aberto da Loja.",
+      body: "Adicione um mod feito por outra pessoa ou descreva a mudança que você quer e peça ao seu agente para fazê-la. Você pode remover um mod quando quiser ou compartilhar o seu para que outros usem. Os mods funcionam com muitos dos apps gratuitos e de código aberto de Apps e mods.",
       developers:
         "Para desenvolvedores, é como um gerenciador de pacotes para edições no código-fonte de um app.",
       guide: "Como os mods funcionam",
@@ -725,7 +725,7 @@ const ptBR = {
         "Por que usuários do Figma pediram uma barra de ferramentas no topo",
       host: "Um mod para {{app}}",
     },
-    storeName: "Loja",
+    storeName: "Apps e mods",
     discover: "Descobrir",
     openInApp: "Abrir no aplicativo",
     openInAgentNative: "Abrir no Agent-Native",
@@ -3176,13 +3176,12 @@ const ptBR = {
     getVia: "Obter via Agent-Native",
     standard: "Prefere a versão padrão?",
     downloadFrom: "Baixar de {{host}}",
-    openListing: "Ver {{app}} na loja",
+    openListing: "Ver a página do {{app}}",
     backHere: "Depois, volte aqui.",
     chooseInstaller: "Escolha um instalador",
     openInstaller: "Instalar o Agent-Native",
     continueApp: "Continuar com {{app}}",
-    returnHere:
-      "Na página do {{app}} na loja, selecione “Obter” para instalar o app.",
+    returnHere: "Na página do {{app}}, selecione “Obter” para instalar o app.",
     openApp: "Abrir {{app}} no Agent-Native",
     otherDownloads: "Outros downloads",
     chooseMac:
@@ -3200,7 +3199,7 @@ const ptBR = {
     emailLimit: "Muitas solicitações. Tente novamente mais tarde.",
     emailAddress: "Endereço de e-mail",
     afterInstall: "Após a instalação",
-    findApp: "Buscar {{app}} na loja",
+    findApp: "Buscar {{app}} em Apps e mods",
     notAvailable: "Indisponível",
     cached: "Versão salva {{version}}.",
     getNotified: "Receber aviso",
@@ -3838,7 +3837,7 @@ const ptBR = {
       "Instale apps gratuitos e de código aberto e mude-os com seu próprio agente de IA ou com mods da comunidade.",
     explore: "Explorar apps",
     heroVideo:
-      "Agent-Native Desktop com a loja aberta ao lado de um chat com o agente",
+      "Agent-Native Desktop com Apps e mods aberto ao lado de um chat com o agente",
     frictionTitle: "Deixe o app do seu jeito. Mantenha-o atualizado.",
     frictionBody:
       "Agentes de IA conseguem editar o código, mas a configuração, os builds e as atualizações continuam com você.",
@@ -3856,8 +3855,7 @@ const ptBR = {
     pick: "Escolher",
     prompt: "Pedir",
     use: "Usar",
-    appsTitle:
-      "Uma loja cheia de apps gratuitos que você pode personalizar sem limites.",
+    appsTitle: "Apps gratuitos que você pode personalizar sem limites.",
     appsBody:
       "Esboce um design, edite fotos, escreva código ou navegue na web.",
     subscriptionTitle: "Use sua assinatura atual",

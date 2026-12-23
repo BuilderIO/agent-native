@@ -26,7 +26,7 @@ export const memos: AppGuide = {
     ],
     bad: [
       "**Keep the family list in Apple Notes.** One Memos user reported that people they shared a checklist with couldn’t tick off items.",
-      "**You do the upkeep.** Back up the database and attachments before each update, because the export leaves out accounts and settings. Our Store edition needs no setup, but it keeps your notes on one Mac.",
+      "**You do the upkeep.** Back up the database and attachments before each update, because the export leaves out accounts and settings. The Agent-Native version needs no setup, but it keeps your notes on one Mac.",
       "**Keep your Apple Notes for now.** We couldn’t verify a way to import them into Memos. Try it with new notes before moving your archive.",
     ],
   },
@@ -67,8 +67,8 @@ export const memos: AppGuide = {
     ],
     [
       "Do I need a server for Memos?",
-      "You need a computer to run it on, and your own will do. You install it with Docker or as a program you start yourself. The edition in our Store keeps notes on one Mac with nothing to set up. Its export button may not work there, so check that the file really arrived.",
-      "Memos in our Store",
+      "You need a computer to run it on, and your own will do. You install it with Docker or as a program you start yourself. The Agent-Native version keeps notes on one Mac with nothing to set up. Its export button may not work there, so check that the file really arrived.",
+      "Memos in Apps & Mods",
       "https://www.agent-native.com/apps/store/memos/",
     ],
     [

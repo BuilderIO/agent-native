@@ -263,7 +263,7 @@ export const substance3dPainter: GuideData = {
     ],
     [
       "Can I change how it works?",
-      "**Yes, in all three alternatives.** They’re open source, so anyone can change the apps themselves. In the Store, TextureCraft also has mods, small additions that estimate how much memory your textures will use or check that a tiling texture’s edges match.",
+      "**Yes, in all three alternatives.** They’re open source, so anyone can change the apps themselves. In Apps & Mods, TextureCraft also has mods, small additions that estimate how much memory your textures will use or check that a tiling texture’s edges match.",
       "Browse the mods",
       "/apps/mods",
     ],

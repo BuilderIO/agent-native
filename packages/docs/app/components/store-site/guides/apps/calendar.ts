@@ -16,8 +16,8 @@ export const calendar: AppGuide = {
     intro:
       "We make Agent-Native Calendar. This page covers the newer web app. It’s separate from the open-source version.",
     good: [
-      "**Keep your Google Calendar.** Our Store listing says Agent-Native Calendar syncs changes with it.",
-      "**Guests can pick a time.** Our Store listing says they can choose from your bookable hours.",
+      "**Keep your Google Calendar.** Our listing says Agent-Native Calendar syncs changes with it.",
+      "**Guests can pick a time.** Our listing says they can choose from your bookable hours.",
       "**Google’s app still works beside it.** Keep it on your phone, with notifications on, for your alerts.",
     ],
     bad: [
@@ -61,7 +61,7 @@ export const calendar: AppGuide = {
       kind: "images",
       id: "bookings",
       heading: "Do I need another app to let people book me?",
-      body: "Maybe not. A free personal Google account can make one booking page: you set your hours, share the link and people choose a time. **Some paid plans add the extras.** With those plans, you can check several calendars at once, so a dentist appointment on your personal one blocks a work call. They can also remind guests by email, and some take payment through Stripe. Our Store listing says Agent-Native Calendar lets guests choose from your bookable hours.",
+      body: "Maybe not. A free personal Google account can make one booking page: you set your hours, share the link and people choose a time. **Some paid plans add the extras.** With those plans, you can check several calendars at once, so a dentist appointment on your personal one blocks a work call. They can also remind guests by email, and some take payment through Stripe. Our listing says Agent-Native Calendar lets guests choose from your bookable hours.",
       images: [
         {
           label: "Google Calendar, on a paid plan",
@@ -151,7 +151,7 @@ export const calendar: AppGuide = {
   ],
   method: [
     [
-      "Our descriptions of Agent-Native Calendar come from the Store listing and published pictures. We haven’t tried the mods.",
+      "Our descriptions of Agent-Native Calendar come from its listing and published pictures. We haven’t tried the mods.",
     ],
     [
       "Google Calendar is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way.",

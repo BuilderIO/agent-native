@@ -83,7 +83,7 @@ export const outlook: GuideData = {
         id: "m365",
         name: "Microsoft 365 work mail",
         values: ["unknown", "partial"],
-        note: "MailCraft’s desktop app can connect to it, though your company may need to approve that first. The edition in our Store can’t.",
+        note: "MailCraft’s desktop app can connect to it, though your company may need to approve that first. The Agent-Native version can’t.",
         sources: [
           "",
           "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/README.md?plain=1#L43-L98",
@@ -113,7 +113,7 @@ export const outlook: GuideData = {
         id: "pst",
         name: "Open old Outlook data files (.pst)",
         values: ["unknown", "partial"],
-        note: "MailCraft’s desktop app imports the file but can’t save one. The edition in our Store can’t import it.",
+        note: "MailCraft’s desktop app imports the file but can’t save one. The Agent-Native version can’t import it.",
         sources: [
           "",
           "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/docs/file-format-parity.md?plain=1#L17",
@@ -222,7 +222,7 @@ export const outlook: GuideData = {
       "https://support.microsoft.com/en-us/outlook/mail/edit-or-fix-a-broken-rule-in-outlook",
     ],
     [
-      "Does the Store version of MailCraft work with my email?",
+      "Does the Agent-Native version of MailCraft work with my email?",
       "**No.** It opens a sample mailbox with invented mail so you can look around. It can’t send or receive. The full MailCraft app is a separate free download.",
       "Download MailCraft",
       "https://github.com/UCSLabs/mailcraft/releases",
@@ -237,5 +237,5 @@ export const outlook: GuideData = {
   takeaway:
     "**Try MailCraft’s desktop app if you miss classic Outlook or need to open an old .pst file, and keep Outlook while you do.** Stay with Outlook if your employer won’t approve MailCraft.",
   method:
-    "We compared Microsoft’s help pages with MailCraft’s documentation, release notes and list of known gaps. We removed Outlook’s Features grade because we couldn’t confirm enough of its features to give a fair grade. In the Store’s web version, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account. We relied on documentation and user reports for sign-in, sending mail and arranging meetings.",
+    "We compared Microsoft’s help pages with MailCraft’s documentation, release notes and list of known gaps. We removed Outlook’s Features grade because we couldn’t confirm enough of its features to give a fair grade. In the Agent-Native version, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account. We relied on documentation and user reports for sign-in, sending mail and arranging meetings.",
 };

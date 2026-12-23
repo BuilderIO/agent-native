@@ -35,7 +35,7 @@ export const soundcraft: AppGuide = {
   snag: "On the Mac, SoundCraft cut about 22 minutes from our 115-minute recording when converting from 44.1 to 48 kHz. At 44.1 kHz it kept the full recording. Check the length before editing.",
   comparison: "Features",
   tradeoff:
-    "SoundCraft mixes better than it repairs. **It has a de-esser and a noise gate, but nothing that learns a fan or a hum and takes it out.** The Store version can’t record from a microphone either, so do your recording and cleanup somewhere else.",
+    "SoundCraft mixes better than it repairs. **It has a de-esser and a noise gate, but nothing that learns a fan or a hum and takes it out.** The Agent-Native version can’t record from a microphone either, so do your recording and cleanup somewhere else.",
   compatibility: {
     heading: "Can I bring in my Audition sessions?",
     body: "**Keep your Audition session for future edits.** To move the audio, export each track as a WAV from the same starting point and check the timing in SoundCraft. We haven’t tested that transfer. SoundCraft opens MP3 and saves WAV, AIFF or FLAC, so you’ll need another app for the final MP3.\n\nIn the other direction, **all 20 short mono WAV recordings we edited in SoundCraft opened in Audition with the edits intact.** SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger.",
@@ -180,13 +180,13 @@ export const soundcraft: AppGuide = {
     ],
     [
       "Can SoundCraft record my podcast?",
-      "**The Store version can’t use a microphone.** The desktop version from its own site can. Or record in Audacity, which is also free, and bring the file over.",
+      "**The Agent-Native version can’t use a microphone.** The desktop version from its own site can. Or record in Audacity, which is also free, and bring the file over.",
       "SoundCraft on GitHub",
       "https://github.com/storytold/soundcraft",
     ],
     [
       "Can SoundCraft run my plug-ins?",
-      "**We couldn’t verify plug-ins in the Store’s web edition.** Our test Mac had no VST3 or CLAP plug-ins installed, so we don’t know whether they load. SoundCraft documents support for VST3, CLAP and Audio Units in its desktop app. Check both playback and a short export before you count on a plug-in.",
+      "**We couldn’t verify plug-ins in the Agent-Native version.** Our test Mac had no VST3 or CLAP plug-ins installed, so we don’t know whether they load. SoundCraft documents support for VST3, CLAP and Audio Units in its desktop app. Check both playback and a short export before you count on a plug-in.",
       "What SoundCraft doesn’t do yet",
       "https://github.com/storytold/soundcraft/blob/main/docs/gaps.md",
     ],

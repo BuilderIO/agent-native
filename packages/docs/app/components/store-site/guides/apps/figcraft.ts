@@ -23,7 +23,7 @@ export const figcraft: AppGuide = {
     ],
     bad: [
       "**Check what your developer needs.** FigCraft’s documentation says its Figma export leaves out measurements, developer notes and pattern fills.",
-      "**The Share button has limits.** FigCraft suggests a public server, but the Store blocks connections to it. We didn’t start a live session.",
+      "**The Share button has limits.** FigCraft suggests a public server, but the Agent-Native version blocks connections to it. We didn’t start a live session.",
       "**Figma’s plugins won’t run.** Before switching, check how you’d handle the jobs you use them for.",
     ],
   },
@@ -46,27 +46,27 @@ export const figcraft: AppGuide = {
     },
   ],
   headline: "How does FigCraft feel next to Figma?",
-  body: "One reviewer kept finding familiar tools where Figma puts them. **The bigger change comes when you share work.** You can keep a design on your own computer, but the Store edition can’t connect to a team server.",
+  body: "One reviewer kept finding familiar tools where Figma puts them. **The bigger change comes when you share work.** You can keep a design on your own computer, but the Agent-Native version can’t connect to a team server.",
   result:
     "In the web edition, we saw a local component in Libraries with a Publish button. We didn’t publish it.",
   snag: "FigCraft’s documentation says exported prototypes leave out scrolling and overlays.",
   comparison: "Features",
   tradeoff:
-    "**Get installs FigCraft’s web edition.** You’ll see sharing and library controls, but the Store blocks connections to outside servers. You’ll need the desktop app for the Agent tab.",
+    "**Get installs FigCraft’s web edition.** You’ll see sharing and library controls, but the Agent-Native version blocks connections to outside servers. You’ll need the desktop app for the Agent tab.",
   notes: {
     prototypes:
       "FigCraft’s guide describes linking screens and playing a prototype. The exported version leaves out scrolling and overlays.",
     plugins:
       "Figma’s plugins don’t run in FigCraft, which has a small plugin system of its own.",
     libraries:
-      "The web edition shows a team library link and a Publish button. The Store blocks connections to outside servers.",
+      "The web edition shows a team library link and a Publish button. The Agent-Native version blocks connections to outside servers.",
     "live-editing":
-      "Share offers to start a session or join one with a code. FigCraft says the web edition can’t host a session, and the Store blocks outside servers.",
+      "Share offers to start a session or join one with a code. FigCraft says the web edition can’t host a session, and the Agent-Native version blocks outside servers.",
     "version-history":
       "FigCraft says it keeps named versions inside its own files.",
     handoff:
       "FigCraft has measurements, notes and code, but not every Dev Mode tool. Figma’s full Dev Mode needs a Dev or Full seat.",
-    ai: "Figma’s AI has a credit limit. FigCraft’s desktop app has an Agent tab, where you connect your own AI account. The browser version and Store edition don’t have it, and we haven’t tried it.",
+    ai: "Figma’s AI has a credit limit. FigCraft’s desktop app has an Agent tab, where you connect your own AI account. The browser version and Agent-Native version don’t have it, and we haven’t tried it.",
     "own-ai":
       "FigCraft’s desktop app lets you connect your own AI account. In the web edition, selecting Agent settings didn’t open an assistant. We didn’t try connecting an account.",
     "own-files":
@@ -126,7 +126,7 @@ export const figcraft: AppGuide = {
     ],
     [
       "Does FigCraft have AI built in?",
-      "**Yes, in the desktop app.** Its Agent tab edits the open design, and you connect your own AI account or a model on your computer. The browser version and our Store edition don’t have it. We haven’t tried it.",
+      "**Yes, in the desktop app.** Its Agent tab edits the open design, and you connect your own AI account or a model on your computer. The browser version and the Agent-Native version don’t have it. We haven’t tried it.",
       "FigCraft’s notes on the Agent tab",
       fc + "docs/harness.md",
     ],

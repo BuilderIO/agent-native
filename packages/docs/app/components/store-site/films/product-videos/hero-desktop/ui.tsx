@@ -318,7 +318,7 @@ export function Sidebar({
       <NavRow icon={IconLayoutGrid} label="My Apps" y={69} />
       <NavRow
         icon={IconBuildingStore}
-        label="Store"
+        label="Apps & Mods"
         y={94}
         selected={nav === "store"}
       />
@@ -837,7 +837,7 @@ export function Store({
           letterSpacing: "-0.02em",
         }}
       >
-        Store
+        Apps & Mods
       </div>
       <div
         style={{

@@ -163,7 +163,7 @@ export const googleDocs: GuideData = {
         id: "compare-drafts",
         name: "Compare two drafts",
         values: ["verified", "partial", "verified", "verified", "verified"],
-        note: "Useful when someone edits a copy without suggesting changes. WordCraft’s desktop app does this. The edition in our Store can’t open a second file to compare.",
+        note: "Useful when someone edits a copy without suggesting changes. WordCraft’s desktop app does this. The Agent-Native version can’t open a second file to compare.",
         sources: [
           "https://support.google.com/docs/answer/18512262",
           "https://github.com/storytold/wordcraft/blob/v0.21.0/crates/ui-egui/src/dialogs/dialogs_review.rs#L172-L182",

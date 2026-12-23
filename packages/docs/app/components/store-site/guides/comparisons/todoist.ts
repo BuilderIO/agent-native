@@ -288,7 +288,7 @@ export const todoist: GuideData = {
     ],
     [
       "Does Super Productivity work on iPhone?",
-      "Yes, and on Android. To see the same tasks everywhere, set up syncing on each device. The edition in our Store keeps tasks on the computer you install it on and doesn’t sync.",
+      "Yes, and on Android. To see the same tasks everywhere, set up syncing on each device. The Agent-Native version keeps tasks on the computer you install it on and doesn’t sync.",
       "Super Productivity downloads",
       "https://super-productivity.com/download/",
     ],

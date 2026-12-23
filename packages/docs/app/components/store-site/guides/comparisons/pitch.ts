@@ -61,7 +61,7 @@ export const pitch: GuideData = {
         id: "skip-slides",
         name: "Skip a slide without deleting it",
         values: ["verified", "mod"],
-        note: "Pitch has this built in. Open Slide can’t do this itself. The Skip slides mod adds it, but only in the version from the Agent-Native Store. That’s why it counts as half in the features grade.",
+        note: "Pitch has this built in. Open Slide can’t do this itself. The Skip slides mod adds it, but only in the Agent-Native version. That’s why it counts as half in the features grade.",
         sources: [
           "https://help.pitch.com/en/articles/4914907-skip-a-slide",
           "https://github.com/open-slide/open-slide/issues/716",
@@ -192,7 +192,7 @@ export const pitch: GuideData = {
     ],
     [
       "Do I need to know how to code to use Open Slide?",
-      "**No, the agent writes the deck.** You do need Node.js, a free developer tool, and three short terminal commands to install and start it. The version in the Agent-Native Store needs no terminal, but you start from a ready-made deck and edit it by hand.",
+      "**No, the agent writes the deck.** You do need Node.js, a free developer tool, and three short terminal commands to install and start it. The Agent-Native version needs no terminal, but you start from a ready-made deck and edit it by hand.",
       "How to start with Open Slide",
       "https://open-slide.dev/docs",
     ],

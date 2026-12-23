@@ -229,7 +229,7 @@ export const indesign: GuideData = {
     ],
     [
       "What about Affinity or Scribus?",
-      "Both are free. Affinity is a polished design app whose code isn't public. Scribus is open source, with a long history and its own way of doing things. This guide covers apps you can get and change through our Store.",
+      "Both are free. Affinity is a polished design app whose code isn't public. Scribus is open source, with a long history and its own way of doing things. This guide covers apps you can get and change in Apps & Mods.",
       "Affinity",
       "https://www.affinity.studio/",
     ],

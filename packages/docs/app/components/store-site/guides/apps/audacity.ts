@@ -9,7 +9,7 @@ export const audacity: AppGuide = {
   description:
     "Audacity suits people who record and clean up speech and want to stop paying. Keep Audition if you process files by the folder or trade sessions.",
   edition:
-    "December 2026 · Audacity 4.0.2 for Mac, Windows and Linux · The Store edition requires a Mac with Apple silicon",
+    "December 2026 · Audacity 4.0.2 for Mac, Windows and Linux · The Agent-Native version requires a Mac with Apple silicon",
   choice: "A free audio editor for recording, cleaning up and cutting speech",
   reason:
     "Audacity’s manual covers the whole job, from recording a voice to exporting an MP3. Keep a copy of your project before moving to version 4.",
@@ -70,7 +70,7 @@ export const audacity: AppGuide = {
       kind: "images",
       id: "sibilance",
       heading: "Can Audacity soften harsh S sounds?",
-      body: "**Yes, with the Tame sibilance mod from our Store.** Some voices and microphones make every S hiss. Select the voice, open Tame sibilance and choose Apply. It turns down only the high part of the sound, and only when it gets too loud, so the rest of the voice is left alone. Listen, and use Undo if it went too far. **It opens at full strength, as shown here, so turn Reduction down first.** The mod runs in the Store version of Audacity, which is for Macs with Apple silicon and only opens files from its own folder. Audition has a de-esser built in.",
+      body: "**Yes, with the Tame sibilance mod from Apps & Mods.** Some voices and microphones make every S hiss. Select the voice, open Tame sibilance and choose Apply. It turns down only the high part of the sound, and only when it gets too loud, so the rest of the voice is left alone. Listen, and use Undo if it went too far. **It opens at full strength, as shown here, so turn Reduction down first.** The mod runs in the Agent-Native version of Audacity, which is for Macs with Apple silicon and only opens files from its own folder. Audition has a de-esser built in.",
       images: [
         {
           label: "Audacity with the Tame sibilance mod",
@@ -89,7 +89,7 @@ export const audacity: AppGuide = {
     multitrack:
       "Audacity 4 has no mixer window. Each track has its own volume and effects.",
     recording:
-      "Audacity’s manual explains how to choose a microphone. We haven’t checked recording in the Store edition.",
+      "Audacity’s manual explains how to choose a microphone. We haven’t checked recording in the Agent-Native version.",
     "volume-automation": "",
     "wav-mix":
       "Choose mono in Audacity’s export settings for a single voice recorded in mono.",
@@ -110,7 +110,7 @@ export const audacity: AppGuide = {
     ],
     [
       "Can Audacity record from a microphone or an old tape?",
-      "Yes. Audacity’s manual says to select your microphone in Audio setup and press R. For a tape, plug the player into your computer’s sound input or a small USB adapter and record that the same way. Get Audacity from its own site for this. We haven’t checked recording in the Store version.",
+      "Yes. Audacity’s manual says to select your microphone in Audio setup and press R. For a tape, plug the player into your computer’s sound input or a small USB adapter and record that the same way. Get Audacity from its own site for this. We haven’t checked recording in the Agent-Native version.",
       "Recording in Audacity",
       "https://www.audacityteam.org/manual/menu-bar/record/",
     ],
@@ -127,9 +127,9 @@ export const audacity: AppGuide = {
       "https://www.audacityteam.org/manual/clips/trim-and-stretch/",
     ],
     [
-      "Should I get Audacity from our Store or its own site?",
-      "Its own site, if you want to record, if your recordings are already on your computer, if you use Windows or Linux, or if you want to add your own plug-ins. The Store version is for Macs with Apple silicon and adds our mods. It’s sealed off from the rest of your Mac, so it can’t open files outside its own folder, load outside plug-ins or save to the cloud. We haven’t checked recording in it.",
-      "How the Store version of Audacity differs",
+      "Should I get Audacity from Apps & Mods or its own site?",
+      "Its own site, if you want to record, if your recordings are already on your computer, if you use Windows or Linux, or if you want to add your own plug-ins. The Agent-Native version is for Macs with Apple silicon and adds our mods. It’s sealed off from the rest of your Mac, so it can’t open files outside its own folder, load outside plug-ins or save to the cloud. We haven’t checked recording in it.",
+      "How the Agent-Native version of Audacity differs",
       "https://github.com/BuilderIO/agent-native/blob/main/mods/audacity/README.md",
     ],
   ],

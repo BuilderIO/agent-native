@@ -5,7 +5,7 @@ export const autocadAlternatives: AlternativesGuide = {
   slug: "autocad",
   lead: "Some AutoCAD users need more than a drawing they can print. Can CADCraft, LibreCAD or QCAD Community edit a plan and send it back in a format the next drafter can use?",
   overview:
-    "**Ask for DXF before you switch.** The Store’s web edition of CADCraft can’t open DWG files or attach linked drawings. CADCraft’s documentation says the desktop app can do both. On Linux, neither LibreCAD nor QCAD Community opened the DWG files we tried. Both lost sheet content when we saved a DXF.",
+    "**Ask for DXF before you switch.** The Agent-Native version of CADCraft can’t open DWG files or attach linked drawings. CADCraft’s documentation says the desktop app can do both. On Linux, neither LibreCAD nor QCAD Community opened the DWG files we tried. Both lost sheet content when we saved a DXF.",
   original: {
     intro: "AutoCAD lets you type commands below the drawing.",
     good: "**Keep the drawing in DWG.** When a client wants an editable AutoCAD file back, you can work in the original format. Autodesk’s eTransmit tool bundles the drawing with its linked files.",
@@ -92,7 +92,7 @@ export const autocadAlternatives: AlternativesGuide = {
       intro:
         "CADCraft puts the command line below the drawing and the Properties panel on the right.",
       good: "**Show a plan at scale.** CADCraft’s guide shows how to put a scaled view of a drawing on a sheet.",
-      bad: "**The Store edition can’t open DWG.** Ask for a DXF and save a copy before closing the browser tab. CADCraft’s notes say the web app has no autosave.",
+      bad: "**The Agent-Native version can’t open DWG.** Ask for a DXF and save a copy before closing the browser tab. CADCraft’s notes say the web app has no autosave.",
       slides: [
         {
           src: "/store-preview/guides/cadcraft/twin-vent.png",
@@ -105,13 +105,13 @@ export const autocadAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "The Store installs CADCraft’s web edition, version 0.21.0. The comparison also uses CADCraft’s 0.22.1 documentation.",
+          "Agent-Native installs CADCraft’s web edition, version 0.21.0. The comparison also uses CADCraft’s 0.22.1 documentation.",
         good: [
           "**Show a plan at scale.** CADCraft’s guide describes how to set the scale of a view on a sheet. You can keep the drawing itself at full size.",
           "**Keep holes clear when you fill a panel.** In CADCraft web 0.21.0, the hatch left the holes clear. We could still edit the pattern after reopening the DXF. A monochrome plot turned the cyan hatch black on a single A4 page.",
         ],
         bad: [
-          "**The Store edition can’t open DWG.** Ask for a DXF and save often. CADCraft’s notes say the web app has no autosave.",
+          "**The Agent-Native version can’t open DWG.** Ask for a DXF and save often. CADCraft’s notes say the web app has no autosave.",
           "**Ask for a self-contained drawing.** CADCraft’s web app rejected a DWG we tried to attach and suggested DXF. When we tried to link a DXF, it opened in a separate tab instead. CADCraft documents linked drawings and CSV tables on desktop (0.22.1).",
           "**Keep a copy of your plot settings.** CADCraft says it can’t read AutoCAD’s binary CTB or STB files, which control how lines look on paper.",
         ],
@@ -359,7 +359,7 @@ export const autocadAlternatives: AlternativesGuide = {
   ],
   compatibility: {
     heading: "Can I send the drawing back to someone using AutoCAD?",
-    body: "**Keep the original DWG and agree on a return format first.** If DXF is acceptable, send a copy with one edit. Ask the recipient to open it in AutoCAD, try changing your edit, switch layouts and check linked drawings. CADCraft’s web edition opened 18 of our 20 test drawings, and none came back without other changes. AutoCAD couldn’t open one of the copies CADCraft saved. In 14, the drawing itself looked right in both apps, but CADCraft had added an empty layer to 17 copies. In another, two lines under the drill notes were cut short.\n\nThe Store edition of CADCraft needs DXF. Its makers warn that the separate desktop app can lose objects when saving DWG. One user reported that a DWG saved by CADCraft opened in AutoCAD but let them switch layouts only once.\n\n**Ask for a PDF of each sheet as well as the DXF.** A drawing can look right even when the file has changed. None of the 20 drawings passed in QCAD Community. AutoCAD couldn’t open one of the copies QCAD saved. In 12, the drawing itself looked right in QCAD and AutoCAD, but each copy had gained an empty page tab and unused line types, which are spare line styles stored in the file. None passed in LibreCAD either. AutoCAD couldn’t open one of the copies LibreCAD saved. In 12, the drawing itself looked right there too, but every copy LibreCAD saved had gained unused line types. It also changed the units in three of those 12 and lost page tabs in four copies, so check both.",
+    body: "**Keep the original DWG and agree on a return format first.** If DXF is acceptable, send a copy with one edit. Ask the recipient to open it in AutoCAD, try changing your edit, switch layouts and check linked drawings. CADCraft’s web edition opened 18 of our 20 test drawings, and none came back without other changes. AutoCAD couldn’t open one of the copies CADCraft saved. In 14, the drawing itself looked right in both apps, but CADCraft had added an empty layer to 17 copies. In another, two lines under the drill notes were cut short.\n\nThe Agent-Native version of CADCraft needs DXF. Its makers warn that the separate desktop app can lose objects when saving DWG. One user reported that a DWG saved by CADCraft opened in AutoCAD but let them switch layouts only once.\n\n**Ask for a PDF of each sheet as well as the DXF.** A drawing can look right even when the file has changed. None of the 20 drawings passed in QCAD Community. AutoCAD couldn’t open one of the copies QCAD saved. In 12, the drawing itself looked right in QCAD and AutoCAD, but each copy had gained an empty page tab and unused line types, which are spare line styles stored in the file. None passed in LibreCAD either. AutoCAD couldn’t open one of the copies LibreCAD saved. In 12, the drawing itself looked right there too, but every copy LibreCAD saved had gained unused line types. It also changed the units in three of those 12 and lost page tabs in four copies, so check both.",
     evidence: {
       label: "Read the CADCraft layout report",
       href: "https://github.com/storytold/cadcraft/issues/3451",

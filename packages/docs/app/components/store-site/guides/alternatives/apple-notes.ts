@@ -122,11 +122,11 @@ export const appleNotesAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I read my Memos notes on my phone?",
-            a: "Yes, in its browser, as long as the phone can reach the computer Memos runs on. If that computer is at home and switched off, so are your notes. The edition in our Store stays on one Mac, so it won’t reach your phone.",
+            a: "Yes, in its browser, as long as the phone can reach the computer Memos runs on. If that computer is at home and switched off, so are your notes. The Agent-Native version stays on one Mac, so it won’t reach your phone.",
             sources: [
               ["Memos documentation", "https://usememos.com/docs/usage/memos"],
               [
-                "The app’s Store page",
+                "The app’s page",
                 "https://www.agent-native.com/apps/store/memos/",
               ],
             ],

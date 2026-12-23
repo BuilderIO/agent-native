@@ -28,7 +28,7 @@ export const immich: AppGuide = {
   },
   slides: [],
   headline: "What do you need to run Immich?",
-  body: "**The full version of Immich runs on a server you manage.** The Store edition is for browsing copies of your pictures on one Linux computer.",
+  body: "**The full version of Immich runs on a server you manage.** The Agent-Native version is for browsing copies of your pictures on one Linux computer.",
   result:
     "Immich lets you store originals on your own drives. Google gives you 15 GB free, shared with Gmail and Drive.",
   snag: "With Immich, you look after the server, the updates and a second copy of everything.",
@@ -167,9 +167,9 @@ export const immich: AppGuide = {
       "https://docs.immich.app/guides/remote-access",
     ],
     [
-      "Is the Immich in the Agent-Native Store the full version?",
-      "No. The Store edition needs Docker on an Intel or AMD Linux computer. Photo search by description, face groups and the map are turned off. It isn’t set up for other devices to connect. **We haven’t tried phone backup or shared albums in this edition.**",
-      "How the Store version differs",
+      "Is the Agent-Native version of Immich the full version?",
+      "No. The Agent-Native version needs Docker on an Intel or AMD Linux computer. Photo search by description, face groups and the map are turned off. It isn’t set up for other devices to connect. **We haven’t tried phone backup or shared albums in this edition.**",
+      "How the Agent-Native version differs",
       "https://www.agent-native.com/apps/alternatives/google-photos/",
     ],
   ],

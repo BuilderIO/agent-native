@@ -20,7 +20,7 @@ export const googlePhotos: GuideData = {
         id: "share-an-album-with-someone-who-has-no-account",
         name: "Share an album with someone who has no account",
         values: ["verified", "partial"],
-        note: "Immich can protect a link with a password and an end date, but anyone opening the link must be able to reach your server. We haven’t tried this in the Immich from our Store.",
+        note: "Immich can protect a link with a password and an end date, but anyone opening the link must be able to reach your server. We haven’t tried this in the Agent-Native version of Immich.",
         sources: [
           "https://support.google.com/photos/answer/6131416?hl=en",
           "https://docs.immich.app/features/sharing",
@@ -30,7 +30,7 @@ export const googlePhotos: GuideData = {
         id: "share-automatically-with-a-partner",
         name: "Share automatically with a partner",
         values: ["verified", "partial"],
-        note: "Google lets you limit sharing to certain people, or to photos from a certain date on. Immich shares the whole library. We haven’t tried this in the Immich from our Store.",
+        note: "Google lets you limit sharing to certain people, or to photos from a certain date on. Immich shares the whole library. We haven’t tried this in the Agent-Native version of Immich.",
         sources: [
           "https://support.google.com/photos/answer/7378858?hl=en",
           "https://docs.immich.app/features/partner-sharing",
@@ -90,7 +90,7 @@ export const googlePhotos: GuideData = {
         id: "automatic-phone-backup",
         name: "Automatic phone backup",
         values: ["verified", "unknown"],
-        note: "Google Photos and the full version of Immich can back up photos automatically on iPhone and Android once you turn on backup. In Immich, you choose which albums to include. We haven’t tried this in the Immich from our Store.",
+        note: "Google Photos and the full version of Immich can back up photos automatically on iPhone and Android once you turn on backup. In Immich, you choose which albums to include. We haven’t tried this in the Agent-Native version of Immich.",
         sources: [
           "https://support.google.com/photos/answer/6193313?hl=en",
           "https://docs.immich.app/features/mobile-backup",
@@ -100,7 +100,7 @@ export const googlePhotos: GuideData = {
         id: "search-by-what-s-in-the-photo",
         name: "Search by what’s in the photo",
         values: ["verified", "partial"],
-        note: 'Type "beach" or "red car" in either one. The Immich from our Store has this turned off, so you need the full version.',
+        note: 'Type "beach" or "red car" in either one. The Agent-Native version of Immich has this turned off, so you need the full version.',
         sources: [
           "https://support.google.com/photos/answer/15235862?hl=en",
           "https://github.com/BuilderIO/agent-native-desktop/blob/ad343464c579460e274c62ea9778f323d40d0807/apps/desktop/src/electron/ImmichRuntime.ts#L33-L34",
@@ -110,7 +110,7 @@ export const googlePhotos: GuideData = {
         id: "group-photos-by-face",
         name: "Group photos by face",
         values: ["verified", "partial"],
-        note: "Google doesn’t offer this in every region. The Immich from our Store has this turned off, so you need the full version.",
+        note: "Google doesn’t offer this in every region. The Agent-Native version of Immich has this turned off, so you need the full version.",
         sources: [
           "https://support.google.com/photos/answer/6128838?hl=en",
           "https://github.com/BuilderIO/agent-native-desktop/blob/ad343464c579460e274c62ea9778f323d40d0807/apps/desktop/src/electron/ImmichRuntime.ts#L33-L34",
@@ -120,7 +120,7 @@ export const googlePhotos: GuideData = {
         id: "albums-that-several-people-add-to",
         name: "Albums that several people add to",
         values: ["verified", "unknown"],
-        note: "In the full version of Immich, people with an account on your server can add photos. You can also let guests upload through a link. We haven’t tried this in the Immich from our Store.",
+        note: "In the full version of Immich, people with an account on your server can add photos. You can also let guests upload through a link. We haven’t tried this in the Agent-Native version of Immich.",
         sources: [
           "https://support.google.com/photos/answer/6131416?hl=en",
           "https://docs.immich.app/features/sharing",
@@ -140,7 +140,7 @@ export const googlePhotos: GuideData = {
         id: "map-of-where-photos-were-taken",
         name: "Map of where photos were taken",
         values: ["verified", "partial"],
-        note: "Google’s map is in the phone app, not on the website. The Immich from our Store has its map turned off, so you need the full version.",
+        note: "Google’s map is in the phone app, not on the website. The Agent-Native version of Immich has its map turned off, so you need the full version.",
         sources: [
           "https://support.google.com/photos/answer/6153599?hl=en&co=GENIE.Platform%3DAndroid",
           "https://github.com/BuilderIO/agent-native-desktop/blob/ad343464c579460e274c62ea9778f323d40d0807/apps/desktop/src/electron/ImmichRuntime.ts#L33-L34",
@@ -241,5 +241,5 @@ export const googlePhotos: GuideData = {
   takeaway:
     "**Stay with Google Photos if you want to forget about it.** If the family relies on you and you don't want to be the one who fixes things at night, a couple of dollars a month is a fair trade.\n\n**Choose Immich if you have a lot of photos and you're comfortable with computers.** Large libraries, many videos or a wish to own your memories all point here. Plan for a second copy in another place from day one.\n\n**Use both for a while.** Let the app you open most make the decision.",
   method:
-    "We compared the full version of Immich with Google Photos using the makers’ guides, public code and plan details. Get installs a smaller Store edition, which we make. A feature that only the full version has counts as partly. We haven’t tried phone backup or shared albums in the Store edition, so those two are unknown and count as nothing.\n\nThe Google Photos pictures are Google’s own, from its Google Photos page. We cropped the main one.\n\nFor Development, we counted months with a dated release from December 2025 through November 2026. Immich had releases in 9 of those 12 months.\n\nFor features, a full yes counts as one, partly as half and no as nothing. Google Photos scores 12.5 of 15. Immich scores 7.5 of 15.\n\nFor user feedback, we read firsthand accounts on Hacker News. A product only gets a grade when we have at least 40 of them in total. We don't turn public bug lists into scores, because people go there to report problems.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Photos.\n\nGoogle Photos is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
+    "We compared the full version of Immich with Google Photos using the makers’ guides, public code and plan details. Get installs a smaller Agent-Native version, which we make. A feature that only the full version has counts as partly. We haven’t tried phone backup or shared albums in the Agent-Native version, so those two are unknown and count as nothing.\n\nThe Google Photos pictures are Google’s own, from its Google Photos page. We cropped the main one.\n\nFor Development, we counted months with a dated release from December 2025 through November 2026. Immich had releases in 9 of those 12 months.\n\nFor features, a full yes counts as one, partly as half and no as nothing. Google Photos scores 12.5 of 15. Immich scores 7.5 of 15.\n\nFor user feedback, we read firsthand accounts on Hacker News. A product only gets a grade when we have at least 40 of them in total. We don't turn public bug lists into scores, because people go there to report problems.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Photos.\n\nGoogle Photos is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

@@ -89,7 +89,7 @@ export const todoistAlternatives: AlternativesGuide = {
           "**Your Todoist projects can come with you.** Its guide says the importer brings in open tasks, subtasks, labels and due dates. You choose which projects to take, and it never changes what’s already in Super Productivity. The importer needs a key from Todoist’s settings and can’t read CSV files.",
         ],
         bad: [
-          "**The Store edition doesn’t sync.** To use the same list on your phone and computer, get the apps from Super Productivity’s site and connect each device to a sync service.",
+          "**The Agent-Native version doesn’t sync.** To use the same list on your phone and computer, get the apps from Super Productivity’s site and connect each device to a sync service.",
           "**Moving in flattens some of your order.** Projects that sat inside other projects end up side by side, and subtasks lose their labels.",
           "**The iPhone app needs you to open it.** A reminder you set on your computer only reaches the iPhone once you’ve opened the app there.",
         ],
@@ -120,14 +120,14 @@ export const todoistAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I use Super Productivity on my phone and computer together?",
-            a: "Yes, once you’ve set up syncing on both. Its makers describe the Dropbox route as stable. Their own service encrypts everything with a password only you hold, but it’s still in testing. The edition in our Store keeps your tasks on one computer, so for this you’d get the apps from Super Productivity’s own site.",
+            a: "Yes, once you’ve set up syncing on both. Its makers describe the Dropbox route as stable. Their own service encrypts everything with a password only you hold, but it’s still in testing. The Agent-Native version keeps your tasks on one computer, so for this you’d get the apps from Super Productivity’s own site.",
             sources: [
               [
                 "Super Productivity’s guide",
                 "https://super-productivity.com/docs/how-to/choose-sync-backend/",
               ],
               [
-                "The app’s Store page",
+                "The app’s page",
                 "https://www.agent-native.com/apps/store/super-productivity/",
               ],
             ],

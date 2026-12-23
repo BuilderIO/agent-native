@@ -50,7 +50,7 @@ T3 Code opens in your browser with its own data, so your existing chats aren't t
 | `shortcut add <app>`             | Create a macOS launcher in `~/Applications`. Accepts `--dir`.                                                                                                          |
 | `shortcut remove <app>`          | Remove the launcher and keep the checkout. Accepts `--dir`.                                                                                                            |
 | `search [query]`, `find [query]` | Search IDs, titles, summaries and app names. Omit the query to browse. Filter with `--repo`.                                                                           |
-| `info <ref>`                     | Inspect a Store ID, source ID, local package or GitHub mod.                                                                                                            |
+| `info <ref>`                     | Inspect an ID from Apps & Mods, source ID, local package or GitHub mod.                                                                                                |
 | `skills install`                 | Install the [five skills](/docs/skills/#skills). Use `--agent <name>` to choose an agent. `--yes` skips prompts and installs in the project unless you add `--global`. |
 
 ## Stack commands {#stack}
@@ -65,7 +65,7 @@ For a [stack](/docs/mod-cli-stack/) in `~/Projects/apps/excalidraw`, use `--repo
 | `remove <id>...`      | Remove 1 to 100 installed mods by ID.                                                                                             |
 | `rollback`            | Undo the last stack change in a new commit.                                                                                       |
 
-`add` accepts Store IDs, local package folders, `owner/repo/path@ref` and [GitHub links](/docs/mod-cli-stack/#github). Without `--repo`, it looks for a matching install before trying the current checkout.
+`add` accepts IDs from Apps & Mods, local package folders, `owner/repo/path@ref` and [GitHub links](/docs/mod-cli-stack/#github). Without `--repo`, it looks for a matching install before trying the current checkout.
 
 ## Authoring {#authoring}
 
@@ -83,7 +83,7 @@ npx an-mod@latest update --check
 npx an-mod@latest updates status
 ```
 
-`update --check` compares CLI installs and their Store mods with the catalog. It includes idle apps and reports skipped copies, such as those with uncommitted changes. It doesn't apply updates.
+`update --check` compares CLI installs and their listed mods with the catalog. It includes idle apps and reports skipped copies, such as those with uncommitted changes. It doesn't apply updates.
 
 `updates enable` schedules a check at 10 AM local time every day (`--daily`) or on Mondays (`--weekly`). It uses the installed Node runtime and a copy of the CLI. The scheduler passes `--scheduled` to skip checks that aren't due and limit checks to apps opened through the CLI or its launcher in the last 30 days.
 
@@ -95,7 +95,7 @@ The lockfile, `.agent-native/mods.lock.json`, records the starting commit and pa
 
 By default, `install` starts with the original project. `--desktop-base` applies the catalog's Desktop patches to a new CLI copy when available. It leaves Desktop's copy alone.
 
-Use `desktop:excalidraw` to select a Desktop install. On macOS, `open` can request a launch in the default Desktop profile. For one matching Store mod, `add` returns `requires_desktop` and a link. Finish the change in Desktop.
+Use `desktop:excalidraw` to select a Desktop install. On macOS, `open` can request a launch in the default Desktop profile. For one matching listed mod, `add` returns `requires_desktop` and a link. Finish the change in Desktop.
 
 ## Exit codes {#exit-codes}
 

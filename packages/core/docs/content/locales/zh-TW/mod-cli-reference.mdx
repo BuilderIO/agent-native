@@ -50,7 +50,7 @@ T3 Code 會在瀏覽器中開啟，使用獨立的資料，因此你看不到已
 | `shortcut add <app>`             | 在 `~/Applications` 中建立 macOS 啟動器。支援 `--dir`。                                                                                           |
 | `shortcut remove <app>`          | 移除啟動器，保留工作目錄。支援 `--dir`。                                                                                                          |
 | `search [query]`, `find [query]` | 搜尋 ID、標題、摘要和應用程式名稱。省略搜尋詞即可瀏覽。用 `--repo` 篩選。                                                                         |
-| `info <ref>`                     | 檢視商店 ID、原始碼 ID、本機套件或 GitHub 模組的詳情。                                                                                            |
+| `info <ref>`                     | 檢視「應用程式與模組」中的 ID、原始碼 ID、本機套件或 GitHub 模組的詳情。                                                                          |
 | `skills install`                 | 安裝[五項技能](/docs/skills/#skills)。使用 `--agent <name>` 選擇代理。`--yes` 會跳過提示，預設安裝到專案中，除非你加上 `--global`。               |
 
 ## 堆疊指令 {#stack}
@@ -65,7 +65,7 @@ T3 Code 會在瀏覽器中開啟，使用獨立的資料，因此你看不到已
 | `remove <id>...`      | 按 ID 移除 1 到 100 個已安裝的模組。                                                                               |
 | `rollback`            | 透過一次新提交復原上次對堆疊的變更。                                                                               |
 
-`add` 接受商店 ID、本機套件資料夾、`owner/repo/path@ref` 和 [GitHub 連結](/docs/mod-cli-stack/#github)。省略 `--repo` 時，會先尋找相符的已安裝副本，再嘗試目前的工作目錄。
+`add` 接受「應用程式與模組」中的 ID、本機套件資料夾、`owner/repo/path@ref` 和 [GitHub 連結](/docs/mod-cli-stack/#github)。省略 `--repo` 時，會先尋找相符的已安裝副本，再嘗試目前的工作目錄。
 
 ## 製作模組 {#authoring}
 
@@ -83,7 +83,7 @@ npx an-mod@latest update --check
 npx an-mod@latest updates status
 ```
 
-`update --check` 將 CLI 安裝的副本及其商店模組與目錄進行比較。檢查範圍包括閒置應用程式，並會列出跳過的副本，例如有未提交變更的副本。不會套用更新。
+`update --check` 將 CLI 安裝的副本及其已收錄的模組與目錄進行比較。檢查範圍包括閒置應用程式，並會列出跳過的副本，例如有未提交變更的副本。不會套用更新。
 
 `updates enable` 會安排在當地時間每天（`--daily`）或每週一（`--weekly`）上午 10 點檢查更新。它使用已安裝的 Node 執行環境和一份 CLI 副本。排程器會傳入 `--scheduled`，跳過尚未到期的檢查，並且只檢查過去 30 天內透過 CLI 或其啟動器開啟過的應用程式。
 
@@ -95,7 +95,7 @@ npx an-mod@latest updates status
 
 預設情況下，`install` 從原始專案開始。如果目錄提供了 Desktop 修補檔，`--desktop-base` 會將其套用到新的 CLI 副本，不會變更 Desktop 的副本。
 
-使用 `desktop:excalidraw` 選擇 Desktop 安裝的副本。在 macOS 上，`open` 可以請求使用預設的 Desktop 設定檔啟動應用程式。對於單個相符的商店模組，`add` 會傳回 `requires_desktop` 和一個連結。請在 Desktop 中完成變更。
+使用 `desktop:excalidraw` 選擇 Desktop 安裝的副本。在 macOS 上，`open` 可以請求使用預設的 Desktop 設定檔啟動應用程式。對於單個相符的已收錄模組，`add` 會傳回 `requires_desktop` 和一個連結。請在 Desktop 中完成變更。
 
 ## 結束代碼 {#exit-codes}
 

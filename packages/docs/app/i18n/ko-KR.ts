@@ -132,7 +132,7 @@ const koKR = {
       "다운로드한 DMG를 열고 Agent-Native를 응용 프로그램 폴더로 드래그한 다음 실행하세요. 설정을 건너뛰려면 Set up later와 Start without an agent를 차례로 선택하세요.",
     open: "FigCraft 열기",
     openBody:
-      "App Store에서 FigCraft를 찾아 Get을 선택하세요. My Apps에서 열고 새 파일에 사각형을 그리세요.",
+      "앱 및 모드(이전 버전에서는 Store)를 열고 FigCraft를 찾아 Get을 선택하세요. My Apps에서 열고 새 파일에 사각형을 그리세요.",
     save: "저장 후 다시 열기",
     saveBody:
       "⌘S를 누르고 폴더를 선택한 다음 저장하세요. 취소했다면 ⌘S를 다시 누르세요. 파일을 닫고 File → Open으로 그림을 확인하세요.",
@@ -159,7 +159,7 @@ const koKR = {
         "모드는 앱에 기능을 더하거나 앱의 모습을 바꿉니다. 아래에서 모드를 받거나, 원하는 것을 AI 에이전트에게 말해 보세요.",
       all: "전체",
       title: "모드는 앱의 디자인과 작동 방식을 바꿉니다",
-      body: "다른 사람이 만든 모드를 추가하거나, 원하는 변경 사항을 설명해 에이전트에게 맡기세요. 모드는 언제든지 제거할 수 있고, 내가 만든 모드를 공유해 다른 사람이 쓰게 할 수도 있습니다. 모드는 스토어에 있는 여러 무료 오픈소스 앱에서 사용할 수 있습니다.",
+      body: "다른 사람이 만든 모드를 추가하거나, 원하는 변경 사항을 설명해 에이전트에게 맡기세요. 모드는 언제든지 제거할 수 있고, 내가 만든 모드를 공유해 다른 사람이 쓰게 할 수도 있습니다. 모드는 앱 및 모드에 있는 여러 무료 오픈소스 앱에서 사용할 수 있습니다.",
       developers:
         "개발자에게는 앱 소스 코드 수정 사항을 위한 패키지 관리자와 비슷합니다.",
       guide: "모드 작동 방식",
@@ -712,7 +712,7 @@ const koKR = {
       toolbarDiscussion: "Figma 사용자가 상단 도구 모음을 요청한 이유",
       host: "{{app}}용 모드",
     },
-    storeName: "스토어",
+    storeName: "앱 및 모드",
     discover: "둘러보기",
     openInApp: "앱에서 열기",
     openInAgentNative: "Agent-Native에서 열기",
@@ -3110,12 +3110,12 @@ const koKR = {
     getVia: "Agent-Native로 받기",
     standard: "기본 버전을 원하시나요?",
     downloadFrom: "{{host}}에서 다운로드",
-    openListing: "{{app}} 스토어 페이지 열기",
+    openListing: "{{app}} 페이지 열기",
     backHere: "그런 다음 여기로 돌아오세요.",
     chooseInstaller: "설치 프로그램 선택",
     openInstaller: "Agent-Native 설치",
     continueApp: "{{app}} 앱으로 계속하기",
-    returnHere: "스토어의 {{app}} 페이지에서 받기를 선택해 설치하세요.",
+    returnHere: "{{app}} 페이지에서 받기를 선택해 설치하세요.",
     openApp: "Agent-Native에서 {{app}} 열기",
     otherDownloads: "기타 다운로드",
     chooseMac:
@@ -3132,7 +3132,7 @@ const koKR = {
     emailLimit: "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
     emailAddress: "이메일 주소",
     afterInstall: "설치 후",
-    findApp: "스토어에서 {{app}} 찾기",
+    findApp: "앱 및 모드에서 {{app}} 찾기",
     notAvailable: "사용 불가",
     cached: "저장된 버전 {{version}}을 표시합니다.",
     getNotified: "알림 받기",
@@ -3765,7 +3765,7 @@ const koKR = {
     intro:
       "무료 오픈 소스 앱을 설치하고, 나만의 AI 에이전트나 커뮤니티 모드로 바꿔 보세요.",
     explore: "앱 둘러보기",
-    heroVideo: "스토어와 에이전트 채팅을 나란히 연 Agent-Native Desktop",
+    heroVideo: "앱 및 모드와 에이전트 채팅을 나란히 연 Agent-Native Desktop",
     frictionTitle: "내 스타일로 바꾸고 최신 상태로 유지하세요.",
     frictionBody:
       "AI 에이전트가 코드를 수정할 수는 있어도, 설정과 빌드와 업데이트는 여전히 내 몫입니다.",
@@ -3783,7 +3783,7 @@ const koKR = {
     pick: "고르기",
     prompt: "요청하기",
     use: "사용하기",
-    appsTitle: "마음껏 맞춤 설정할 수 있는 무료 앱으로 가득한 스토어.",
+    appsTitle: "마음껏 맞춤 설정할 수 있는 무료 앱.",
     appsBody:
       "디자인을 스케치하고, 사진을 편집하고, 코드를 작성하거나 웹을 탐색하세요.",
     subscriptionTitle: "기존 구독을 그대로 사용하세요",

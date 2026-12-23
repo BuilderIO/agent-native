@@ -42,7 +42,7 @@ export const appflowy: AppGuide = {
       "**You can start without signing up.** AppFlowy opens to a page where you can mix text, pictures, checklists and tables. Used this way it’s free, and it keeps working when you’re offline.",
       "**One list can be a table, a board and a calendar.** Add a board or a calendar to a table and it shows the same rows, so there’s only one list to keep up to date. AppFlowy says tables can also link to each other and use formulas.",
       "**AppFlowy recognizes more than text.** In our sample CSV files it picked out amounts, checkboxes and web links and turned repeated words into colored tags. You’ll need to rebuild formulas from their results.",
-      "**You can get your work back out.** Save a page as a PDF, a web page or Markdown, and a table as a CSV file. The Export Markdown mod in our Store saves a folder of pages at once. Keep separate copies of attachments, chats and databases.",
+      "**You can get your work back out.** Save a page as a PDF, a web page or Markdown, and a table as a CSV file. The Export Markdown mod in Apps & Mods saves a folder of pages at once. Keep separate copies of attachments, chats and databases.",
     ],
     bad: [
       "**Check dates and pictures before you switch.** On a Mac set to US Pacific time, every date in our sample tables appeared a day early. Pictures stored beside our Markdown pages didn’t appear. Try a small project first and compare it with the original.",

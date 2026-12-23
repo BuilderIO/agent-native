@@ -96,9 +96,9 @@ export const googleCalendarAlternatives: AlternativesGuide = {
         intro:
           "We make Agent-Native Calendar. This page covers the newer web app. It’s separate from the open-source version.",
         good: [
-          "**Keep your Google Calendar.** Our Store listing says Agent-Native Calendar syncs changes with it.",
+          "**Keep your Google Calendar.** Our listing says Agent-Native Calendar syncs changes with it.",
           "**Your family doesn’t have to change anything.** Sharing is set in Google Calendar, so a shared calendar stays shared.",
-          "**Guests can pick a time.** Our Store listing says they can choose from your bookable hours.",
+          "**Guests can pick a time.** Our listing says they can choose from your bookable hours.",
         ],
         bad: [
           "**Check before taking paid bookings.** We couldn’t confirm whether Agent-Native Calendar lets you collect payments or ask guests your own questions.",

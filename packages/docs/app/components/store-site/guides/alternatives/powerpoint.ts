@@ -212,7 +212,7 @@ export const powerpointAlternatives: AlternativesGuide = {
       slides: [],
       review: {
         intro:
-          "The Store edition opens with a sample deck. For the AI agent, install Open Slide from a terminal.",
+          "The Agent-Native version opens with a sample deck. For the AI agent, install Open Slide from a terminal.",
         good: [
           "**You can ask for several edits at once.** Open Slide’s documentation says that in the terminal version you can pin notes to slides and have your agent work through them together.",
           "**Keep your notes in view.** Open Slide’s 2.6.0 source code shows how the presenter window displays speaker notes.",

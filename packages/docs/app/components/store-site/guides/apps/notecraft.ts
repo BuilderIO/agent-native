@@ -31,7 +31,7 @@ export const notecraft: AppGuide = {
   originalLead: "/store-preview/guides/onenote/official-onenote.webp",
   verdict: {
     intro:
-      "NoteCraft’s Mac app feels familiar if you mostly type in OneNote. Your notes stay in folders you control. **Use the desktop app for notes you want to keep.** In the Store edition, your edits last only while the tab is open.",
+      "NoteCraft’s Mac app feels familiar if you mostly type in OneNote. Your notes stay in folders you control. **Use the desktop app for notes you want to keep.** In the Agent-Native version, your edits last only while the tab is open.",
     good: [
       "**You can type anywhere on the page.** Click an empty spot and start. Each piece of text gets its own box that you can move, and pictures go wherever you like. Notebooks, sections and the ribbon are where a OneNote user would look for them.",
       "**You can bring in old notebooks.** On a Mac, NoteCraft’s import tool converted all five OneNote notebooks we tried. The tool reported missing pictures or files in two notebooks. Keep the originals and check the pages that matter to you.",
@@ -48,7 +48,7 @@ export const notecraft: AppGuide = {
   headline: "How does NoteCraft feel next to OneNote?",
   body: "**NoteCraft puts notebooks, sections and pages down the side, with pens, tags and checklists in the ribbon.** On a Mac, click beside a picture to add a label, then drag the label wherever it fits. You can start without a NoteCraft account.",
   result: "The Mac app keeps each page in a folder with its pictures.",
-  snag: "The Store edition runs in a tab. Closing it discards your edits.",
+  snag: "The Agent-Native version runs in a tab. Closing it discards your edits.",
   comparison: "Features",
   tradeoff:
     "The Mac app gives you OneNote’s layout in files you control. NoteCraft can’t merge simultaneous edits and has no iPhone or iPad app.",
@@ -146,9 +146,9 @@ export const notecraft: AppGuide = {
       "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/how-to/draw-with-a-pen.md",
     ],
     [
-      "What’s different about NoteCraft in the Agent-Native Store?",
-      "The Store edition runs in a tab, and your edits last only while that tab is open. Use it to look around. For notes you want to keep, get the full app from NoteCraft’s GitHub page.",
-      "NoteCraft in our Store",
+      "What’s different about the Agent-Native version of NoteCraft?",
+      "The Agent-Native version runs in a tab, and your edits last only while that tab is open. Use it to look around. For notes you want to keep, get the full app from NoteCraft’s GitHub page.",
+      "NoteCraft in Apps & Mods",
       "https://www.agent-native.com/apps/store/notecraft/",
     ],
   ],

@@ -5,7 +5,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
   slug: "google-photos",
   lead: "Google Photos can find an old picture of a friend even if you never sorted your albums. Immich offers face search and phone backup too, but **you decide where the originals live and you look after the server.**",
   heroNote:
-    "This guide covers the full version from immich.app. The Store edition runs on one Intel or AMD Linux computer with Docker. Photo search by description, face groups and the map are turned off. It isn’t set up for other devices to connect. We haven’t tried phone backup or shared albums in the Store edition.",
+    "This guide covers the full version from immich.app. The Agent-Native version runs on one Intel or AMD Linux computer with Docker. Photo search by description, face groups and the map are turned off. It isn’t set up for other devices to connect. We haven’t tried phone backup or shared albums in the Agent-Native version.",
   overview:
     "Google Photos puts memories above your recent pictures on your phone. Immich’s guides explain how to find photos by face or subject on your own server.",
   original: {
@@ -183,11 +183,11 @@ export const googlePhotosAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Does the Immich in your Store back up my phone?",
-            a: "We haven’t tried phone backup in the Store edition. It runs on one computer and isn’t set up to accept connections from your phone.",
+            q: "Does the Agent-Native version of Immich back up my phone?",
+            a: "We haven’t tried phone backup in the Agent-Native version. It runs on one computer and isn’t set up to accept connections from your phone.",
             sources: [
               [
-                "Immich in our Store",
+                "Immich in Apps & Mods",
                 "https://www.agent-native.com/apps/store/immich/",
               ],
               [

@@ -306,8 +306,8 @@ export const autocad: GuideData = {
   },
   questions: [
     [
-      "Can the CADCraft in the Store open a DWG?",
-      "No. The Store uses CADCraft’s browser edition. Ask for a DXF copy or open a copy of the DWG in CADCraft’s desktop app.",
+      "Can the Agent-Native version of CADCraft open a DWG?",
+      "No. Agent-Native uses CADCraft’s browser edition. Ask for a DXF copy or open a copy of the DWG in CADCraft’s desktop app.",
       "CADCraft’s file formats",
       "https://github.com/storytold/cadcraft/blob/v0.21.0/docs/file-format-parity.md#L30-L54",
     ],
@@ -337,7 +337,7 @@ export const autocad: GuideData = {
     ],
   ],
   gridIntro:
-    "**Check the file formats first, then the tools you use to finish a sheet.** The Store’s CADCraft web app can’t open DWG or load linked drawings. The scores for DWG, linked tables and linked drawings include the desktop app (0.22.1). QCAD lists linked drawings and sheet viewports as paid features. These rows measure every app against AutoCAD’s professional tools. For simple 2D plans, look first at layers, blocks, snaps and DXF.",
+    "**Check the file formats first, then the tools you use to finish a sheet.** The Agent-Native version of CADCraft can’t open DWG or load linked drawings. The scores for DWG, linked tables and linked drawings include the desktop app (0.22.1). QCAD lists linked drawings and sheet viewports as paid features. These rows measure every app against AutoCAD’s professional tools. For simple 2D plans, look first at layers, blocks, snaps and DXF.",
   takeaway:
     "**Keep AutoCAD** if clients expect editable DWGs, you model in 3D or you manage sheets across drawings.\n\n**Try CADCraft** for personal 2D plans that don’t need to go back to AutoCAD. Ask for DXF files if you use it in a browser. Save often and keep a backup.\n\n**Try LibreCAD** for single-sheet DXF work, especially if you reuse symbols or need a scaled PDF. Keep a copy of the original layouts.\n\n**Try QCAD Community** for keyboard drafting if your team accepts DXF 2000. Keep the original if you receive newer drawings, and check the sheets after saving.",
   method:

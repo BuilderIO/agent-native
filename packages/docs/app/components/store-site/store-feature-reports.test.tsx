@@ -661,10 +661,10 @@ it("distinguishes the tested button handoff from full design system support", as
     expect(row.values).toEqual(values);
     expect(row.sources.every((url) => url.startsWith("https://"))).toBe(true);
   }
-  // Neither Store edition includes the team features, so the rows have to say so.
+  // Neither Agent-Native version includes the team features, so the rows have to say so.
   for (const id of ["libraries", "live-editing"])
     expect(rows.find((item) => item.id === id)?.note).toContain(
-      "The Store editions",
+      "The Agent-Native versions",
     );
   // oracle-change: The checked VS Code guide compares VS Code (OSS) and Zed, and no longer Lapce or CodeEdit.
   const editors = guideData("vs-code")?.grid;
