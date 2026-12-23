@@ -177,7 +177,7 @@ export const wordcraft: AppGuide = {
   questions: [
     [
       "Is WordCraft really free?",
-      "**Yes, for work too.** WordCraft is open source, with no paid version. Microsoft Word costs $9.99 a month or $99.99 a year with Microsoft 365 Personal, though a simpler version is free in the browser. Google Docs is free with a Google Account.",
+      "**Yes, for work too.** WordCraft is open source, with no paid version. Microsoft Word costs $9.99 a month or $99.99 a year with Microsoft 365 Personal. Word for the web is free with a Microsoft account. Google Docs is free with a Google Account.",
       "WordCraft’s license and downloads",
       "https://github.com/storytold/wordcraft",
     ],
