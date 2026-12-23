@@ -51,6 +51,9 @@
     "total": 20,
     "passed": {
       "Excalidraw": 0
+    },
+    "instead": {
+      "Excalidraw": "Can’t open tldraw files"
     }
   }
 }
