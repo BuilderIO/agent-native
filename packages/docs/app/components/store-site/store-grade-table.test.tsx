@@ -974,8 +974,10 @@ it("grades files from the results file alone", () => {
   });
   expect(fileGrade("typora", "MarkText", { typora })).toBeUndefined();
   // A result only counts on the guide it was tested for.
-  expect(fileGrade("excel", "GridCraft")?.passed).toBe(6);
-  expect(fileGrade("google-sheets", "GridCraft")).toBeUndefined();
+  // oracle-change: GridCraft’s Excel file grade is gone, so MarkText’s Typora result shows this.
+  expect(fileGrade("typora", "MarkText")?.passed).toBe(7);
+  expect(fileGrade("excel", "MarkText")).toBeUndefined();
+  expect(fileGrade("excel", "GridCraft")).toBeUndefined();
 });
 
 // oracle-change: Performance no longer counts, so Features is the measured grade that has to be there.

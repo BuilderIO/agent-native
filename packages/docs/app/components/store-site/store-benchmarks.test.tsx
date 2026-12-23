@@ -136,14 +136,14 @@ it("counts only the apps with a score at the chosen weights", () => {
     fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
       target: { value: "100" },
     });
-  // oracle-change: OpenPencil and HyperFrames came off hold, so they have scores too.
-  expect(text()).toContain("Showing 12 of 67 ranked apps");
+  // oracle-change: The four Excel apps lost their file counts, so they’re on hold.
+  expect(text()).toContain("Showing 12 of 63 ranked apps");
   compatibility();
   const scored = chart(view).length;
   expect(scored).toBeLessThan(12);
-  // oracle-change: The same two apps.
+  // oracle-change: The same four apps.
   expect(text()).toContain(
-    `${scored} of 67 apps have a score with these weights.`,
+    `${scored} of 63 apps have a score with these weights.`,
   );
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
@@ -176,12 +176,18 @@ it("shows only the grades that count for an app on hold", () => {
     row.testing ? { ...row, feedback: 75 } : row,
   );
   expect(rows.filter((row) => row.testing && row.feedback === 75)).toHaveLength(
-    // oracle-change: Only MuseScore Studio still has a file test in progress.
-    1,
+    // oracle-change: MuseScore Studio and the four Excel apps are waiting for a file count.
+    5,
   );
   const { testing } = rankApps(rows.map(guideScore));
-  // oracle-change: OpenPencil’s file test stopped and HyperFrames has none booked.
-  expect(testing.length).toBe(1);
+  // oracle-change: The same five apps.
+  expect(testing.map(({ app }) => app).sort()).toEqual([
+    "GenOffice Sheets",
+    "GridCraft",
+    "LibreOffice Calc",
+    "MuseScore Studio",
+    "Univer Sheets",
+  ]);
   for (const { values } of testing)
     expect([values[1], values[2], values[4]]).toEqual([null, null, null]);
 });
@@ -452,11 +458,18 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     "ranked apps that need a file test",
   );
   expect(view.container.textContent).not.toContain("Scores marked “so far”");
-  expect(value("GridCraft")).toBeCloseTo(30, 0);
+  // oracle-change: GridCraft’s Excel file grade is gone, so MarkText’s 7 of 20 checks the value.
+  expect(value("MarkText")).toBeCloseTo(35, 0);
   // oracle-change: With all the weight on a grade it doesn’t have, an app goes last without a rank or a score.
   // oracle-change: Compositor has a file grade now, so FilmCraft stands in for it.
   for (const app of ["FigCraft", "FilmCraft", "Brave"])
     expect(find(app)).toEqual({ rank: "—", app, score: "No score" });
+  // oracle-change: GridCraft is on hold until it has a new file count.
+  expect(find("GridCraft")).toEqual({
+    rank: "—",
+    app: "GridCraft",
+    score: "File test in progress",
+  });
   const ranks = ranking(view).map(({ rank }) => rank);
   expect(ranks.slice(ranks.indexOf("—")).every((rank) => rank === "—")).toBe(
     true,

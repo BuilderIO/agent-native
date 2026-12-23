@@ -578,10 +578,20 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "alternatives/excel": {
     "GenOffice Sheets": {
+      Compatibility: {
+        sentence:
+          "We left out two Excel workbooks, leaving 18 of the 20 needed for a grade.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "GenOffice Sheets first came out in August 2026, so we have fewer than six full months of releases to check.",
         status: "New",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -595,15 +605,37 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     GridCraft: {
+      Compatibility: {
+        sentence:
+          "We left out two Excel workbooks, leaving 18 of the 20 needed for a grade.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
-          "GridCraft first came out in October 2026. GridCraft’s overall grade went from a C to a D because we now wait until an app has been out for six full months before we grade its development. The app itself didn’t get worse.",
+          "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about working with spreadsheets in GridCraft, so we haven’t graded user feedback.",
         status: "Too few reports",
+      },
+    },
+    "LibreOffice Calc": {
+      Compatibility: {
+        sentence:
+          "We left out two Excel workbooks, leaving 18 of the 20 needed for a grade.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
       },
     },
     "Microsoft Excel": {
@@ -613,6 +645,16 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     "Univer Sheets": {
+      Compatibility: {
+        sentence:
+          "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc.",
@@ -952,10 +994,20 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     GridCraft: {
+      Compatibility: {
+        sentence:
+          "We haven’t finished testing files from Google Sheets in GridCraft’s web version, which is the one Get installs.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -966,8 +1018,13 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     "Univer Sheets": {
       Compatibility: {
         sentence:
-          "The free version of Univer Sheets can’t open Excel files, and we haven’t verified another Google Sheets export format.",
+          "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
         status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2695,10 +2752,20 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/gridcraft": {
     GridCraft: {
+      Compatibility: {
+        sentence:
+          "We left out two Excel workbooks, leaving 18 of the 20 needed for a grade.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -3726,6 +3793,16 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     "Univer Sheets": {
+      Compatibility: {
+        sentence:
+          "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about the Univer spreadsheet editor, so we haven’t graded user feedback.",
