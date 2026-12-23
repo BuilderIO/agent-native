@@ -12,24 +12,25 @@ import {
   writeFileSync,
 } from "node:fs";
 import { homedir } from "node:os";
-import { delimiter, dirname, isAbsolute, join } from "node:path";
+import { dirname, isAbsolute, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
-import { type Catalog, payload } from "./catalog.ts";
+import { type App, type Catalog, payload } from "./catalog.ts";
 import { fetchRepo, origin, remoteRef } from "./packages.ts";
 import {
   type Installed,
   installed,
   opened,
   photoCraftCommands,
+  nativeApps,
+  nativeCommands,
   registry,
   repoId,
   setupArgs,
 } from "./registry.ts";
 import {
   appHome,
-  stateHome,
   Failure,
   assertCliPath,
   check,
@@ -40,11 +41,17 @@ import {
   command,
   rootOf,
 } from "./runtime.ts";
+import { nativeLaunch } from "./native.ts";
+import { toolEnvironment } from "./toolchain.ts";
 import { project } from "./transaction.ts";
 
 export function shellQuote(s: string) {
   return "'" + s.replaceAll("'", "'\\''") + "'";
 }
+export function liveComponentCommand(cwd: string) {
+  return "node " + shellQuote(join(cwd, "scripts/live-component.mjs"));
+}
+
 export const xml = (s: string) =>
   s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 export function shortcut(
@@ -112,8 +119,7 @@ export function shortcut(
   }
   return bundle;
 }
-// Only the pinned Excalidraw toolchain is eligible. Never pass a package
-// name, version or command from a downloaded checkout to npm exec.
+
 function appEnvironment(app: Installed, cwd: string) {
   if (
     app.id !== "excalidraw" ||
@@ -128,71 +134,13 @@ function appEnvironment(app: Installed, cwd: string) {
   )
     return;
 
-  const home = stateHome();
-  function version(program: string, env: NodeJS.ProcessEnv) {
-    const result = spawnSync(program, ["--version"], {
-      cwd: home,
-      env,
-      encoding: "utf8",
-      timeout: 10000,
-    });
-    return result.status === 0 ? result.stdout.trim() : undefined;
-  }
-  const yarn = "1.22.22";
-  if (
-    version("node", process.env)?.startsWith("v22.") &&
-    version("yarn", process.env) === yarn
-  )
-    return process.env;
-
-  const retry =
-    "Excalidraw needs Node 22.x and Yarn Classic " +
-    yarn +
-    ". Check npm access or put them on PATH for this command only, then retry with " +
-    openCommand(app);
-  const { platform, arch } = process;
-  check(
-    (platform === "darwin" || platform === "linux") &&
-      (arch === "arm64" || arch === "x64"),
-    retry,
-    1,
+  return toolEnvironment(
+    "22.24.0",
+    "yarn",
+    "1.22.22",
+    "Excalidraw needs Node 22.x and Yarn Classic 1.22.22. Check npm access or put them on PATH for this command only, then retry with " +
+      openCommand(app),
   );
-  const node =
-    platform === "darwin" && arch === "arm64"
-      ? "node-bin-darwin-arm64"
-      : `node-${platform}-${arch}`;
-  const pinned = "22.24.0";
-  // Resolve outside the checkout so neither .npmrc nor its local executables
-  // participate. Reuse just npm's bin directory in the app's child processes.
-  let bin;
-  try {
-    bin = command(home, "npm", [
-      "exec",
-      "--yes",
-      "--prefer-offline",
-      "--ignore-scripts",
-      "--package=" + node + "@" + pinned,
-      "--package=yarn@" + yarn,
-      "--",
-      "node",
-      "-p",
-      "process.env.PATH",
-    ])
-      .trim()
-      .split(delimiter)[0];
-  } catch (error) {
-    throw new Failure(1, retry, {
-      npmCode: (error as NodeJS.ErrnoException).code,
-    });
-  }
-  check(bin && isAbsolute(bin), retry, 1);
-  const env = { ...process.env, PATH: bin + delimiter + process.env.PATH };
-  check(
-    version("node", env) === "v" + pinned && version("yarn", env) === yarn,
-    retry,
-    1,
-  );
-  return env;
 }
 
 function openCommand(app: Installed) {
@@ -202,6 +150,8 @@ function openCommand(app: Installed) {
 }
 
 export function launchCommands(root: string, repo: string) {
+  const native = nativeApps.find((a) => a.repo === repo.toLowerCase());
+  if (native) return nativeCommands(native.id);
   if (repo.toLowerCase() === "storytold/photocraft") return photoCraftCommands;
   // Launch uses a separate worktree. Ignore local changes to scripts and lockfiles.
   const files = git(root, ["ls-tree", "--name-only", "HEAD"]).split("\n");
@@ -238,10 +188,13 @@ export async function install(
   desktop = false,
   setup = true,
 ) {
-  const known = data?.apps.find((a) => a.id === input);
+  const known: App | undefined =
+    nativeApps.find((a) => a.id === input) ??
+    data?.apps.find((a) => a.id === input);
   check(known || input.includes("/"), "Unknown app slug");
   const remote = remoteRef(known?.repo ?? input);
   const id = known?.id ?? repoId(remote.repo);
+  const native = nativeApps.find((a) => a.repo === remote.repo.toLowerCase());
   check(slug(id) && !remote.path, "Expected app slug or owner/repo[@ref]");
   check(!dock || process.platform === "darwin", "Dock launchers require macOS");
   check(
@@ -283,7 +236,7 @@ export async function install(
   }
   const app: Installed = {
     id,
-    name: known?.name ?? id,
+    name: known?.name ?? native?.name ?? id,
     root,
     base,
     recipe,
@@ -303,11 +256,12 @@ export async function install(
     ...app,
     prepared: prepare,
     shortcut: dock ? shortcut(app, "add") : undefined,
-    next: prepare
-      ? openCommand(app)
-      : app.launch.length
-        ? "cd " + shellQuote(root) + " && " + app.launch.join(" ")
-        : "Inspect the project's README for launch instructions.",
+    next:
+      prepare || native
+        ? openCommand(app)
+        : app.launch.length
+          ? "cd " + shellQuote(root) + " && " + app.launch.join(" ")
+          : "Inspect the project's README for launch instructions.",
   };
 }
 // Cargo checks its cache on repeat launches. Wait for the actual binary rather
@@ -370,7 +324,8 @@ export async function openApp(
     3,
   );
   let cwd = app.root;
-  if (state.published || !managed) {
+  const native = app.launch[0] === "an-mod";
+  if (native || state.published || !managed) {
     const { common } = rootOf(cwd);
     cwd = join(common, "agent-native", "launch", state.commit);
     if (!existsSync(cwd)) {
@@ -396,8 +351,9 @@ export async function openApp(
     !existsSync(join(cwd, "node_modules"))
   )
     command(cwd, app.setup[0], app.setup.slice(1), { env });
-  const launch =
-    app.launch[0] === "cargo"
+  const launch = native
+    ? nativeLaunch(app.id, cwd, rootOf(app.root).common, env)
+    : app.launch[0] === "cargo"
       ? [buildPhotoCraft(cwd, env)]
       : app.id === "t3" && app.launch[2] === "dev"
         ? [...app.launch, "--browser"]
@@ -410,6 +366,11 @@ export async function openApp(
     detached: !foreground,
     stdio: foreground ? ["ignore", 2, 2] : "ignore",
   });
+  if (app.id === "vscode" && state.mods.some((m) => m.id === "vscode-live-component"))
+    console.error(
+      "In your trusted Vite project, start Live Component with:\n" +
+        liveComponentCommand(cwd),
+    );
   const exited = once(child, "exit").then(([code, signal]) => {
     if (code !== 0) throw new Error("App exited with " + (signal ?? code));
   });

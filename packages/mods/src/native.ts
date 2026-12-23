@@ -1,0 +1,213 @@
+import { spawnSync } from "node:child_process";
+import {
+  closeSync,
+  realpathSync,
+  existsSync,
+  mkdirSync,
+  openSync,
+  rmSync,
+} from "node:fs";
+import { basename, join } from "node:path";
+
+import { check, command, json, save, withLease } from "./runtime.ts";
+import { toolEnvironment } from "./toolchain.ts";
+
+const codeIdentity = {
+  nameShort: "My Code",
+  nameLong: "My Code",
+  applicationName: "my-code",
+  dataFolderName: ".my-code",
+  sharedDataFolderName: ".my-code-shared",
+  darwinBundleIdentifier: "com.agentnative.mycode",
+};
+
+const stockCodeIdentity = {
+  nameShort: "Code - OSS",
+  nameLong: "Code - OSS",
+  applicationName: "code-oss",
+  dataFolderName: ".vscode-oss",
+  sharedDataFolderName: ".vscode-oss-shared",
+  darwinBundleIdentifier: "com.visualstudio.code.oss",
+};
+
+export function checkCodeProduct(cwd: string, prepare = false) {
+  const path = join(cwd, "product.json");
+  const product = json(path);
+  check(
+    !existsSync(join(cwd, "product.overrides.json")),
+    "Refusing to open VS Code with product.overrides.json. Remove the override from the launch checkout.",
+  );
+  const matches = (identity: typeof codeIdentity) =>
+    Object.entries(identity).every(([key, value]) => product[key] === value);
+  // Only brand a pristine upstream identity in the detached launch checkout.
+  // Once built, any identity change invalidates launch, including a return to stock.
+  if (prepare && matches(stockCodeIdentity)) {
+    save(path, { ...product, ...codeIdentity });
+    return;
+  }
+  check(
+    matches(codeIdentity),
+    "Refusing to open VS Code. The name, bundle ID or data folders in product.json do not match My Code. Rebuild from a clean copy.",
+  );
+}
+
+function buildStep(
+  cwd: string,
+  env: NodeJS.ProcessEnv,
+  title: string,
+  args: string[],
+  optional = false,
+) {
+  console.error(title + "...");
+  const log = join(env.HOME!, "an-mod-build.log");
+  const fd = openSync(log, "a", 0o600);
+  try {
+    const [program, ...rest] = args;
+    check(program, "Missing build command");
+    const result = spawnSync(program, rest, {
+      cwd,
+      env,
+      stdio: ["ignore", fd, fd],
+    });
+    if (result.error) throw result.error;
+    if (optional && result.status !== null && result.status !== 0) {
+      console.error(
+        "Could not download built-in debug extensions. Continuing without them. See " +
+          log,
+      );
+      return;
+    }
+    check(result.status === 0, title + " failed. See " + log, 1);
+  } finally {
+    closeSync(fd);
+  }
+}
+
+function buildCode(cwd: string, env: NodeJS.ProcessEnv) {
+  const manager = json(join(cwd, "package.json")).packageManager;
+  check(
+    typeof manager === "string" && /^pnpm@\d+\.\d+\.\d+$/.test(manager),
+    "Expected an exact pnpm version in VS Code's package.json.",
+  );
+  const version = manager.slice(5);
+  const tools = toolEnvironment(
+    "24.22.3",
+    "pnpm",
+    version,
+    "VS Code needs Node 24 and pnpm " +
+      version +
+      ". Check npm access and try again.",
+  );
+  const buildEnv = { ...env, PATH: tools.PATH };
+  buildStep(cwd, buildEnv, "Installing dependencies", [
+    "pnpm",
+    "install",
+    "--frozen-lockfile",
+  ]);
+  buildStep(cwd, buildEnv, "Downloading Electron", ["pnpm", "run", "electron"]);
+  buildStep(
+    cwd,
+    buildEnv,
+    "Downloading built-in extensions",
+    ["pnpm", "run", "download-builtin-extensions"],
+    true,
+  );
+  buildStep(cwd, buildEnv, "Compiling VS Code", ["pnpm", "run", "build-fast"]);
+}
+
+function privateHome(home: string) {
+  return {
+    HOME: home,
+    CFFIXED_USER_HOME: home,
+    XDG_CONFIG_HOME: join(home, ".config"),
+    GIT_CONFIG_GLOBAL: "/dev/null",
+  };
+}
+
+export function codeLaunch(
+  cwd: string,
+  profile: string,
+  executable: string,
+  env: NodeJS.ProcessEnv,
+) {
+  const test = env.AN_MOD_TEST_PROFILE === "1";
+  if (test) {
+    console.error("My Code test profile is on. Using a private home and mock keychain.");
+    Object.assign(env, privateHome(join(profile, "home")));
+  }
+  Object.assign(env, {
+    VSCODE_DEV: "1",
+    NODE_ENV: "development",
+    VSCODE_CLI: "1",
+    VSCODE_SKIP_PRELAUNCH: "1",
+  });
+  return [
+    executable,
+    cwd,
+    "--user-data-dir",
+    join(profile, "data"),
+    "--extensions-dir",
+    join(profile, "extensions"),
+    "--shared-data-dir",
+    join(profile, "shared"),
+    "--disable-extension=vscode.vscode-api-tests",
+    ...(test ? ["--use-mock-keychain", "--password-store=basic"] : []),
+    "--disable-updates",
+    "--skip-welcome",
+    "--skip-release-notes",
+  ];
+}
+
+export function nativeLaunch(
+  id: string,
+  cwd: string,
+  common: string,
+  env: NodeJS.ProcessEnv,
+) {
+  check(id === "vscode" && process.platform === "darwin", "VS Code builds require macOS.");
+  // Portable and app-data variables override even explicit CLI paths.
+  for (const key of Object.keys(env))
+    if (/^(VSCODE_|CURSOR_)/.test(key)) delete env[key];
+  const profile = join(common, "agent-native", id);
+  for (const folder of ["home", "data", "extensions", "shared"]) {
+    const path = join(profile, folder);
+    mkdirSync(path, { recursive: true });
+    check(realpathSync(path) === path, "Refusing to use a redirected app profile.");
+  }
+  const name = codeIdentity.nameLong;
+  const bundle = join(cwd, ".build/electron", name + ".app", "Contents");
+  const executable = join(bundle, "MacOS", codeIdentity.nameShort);
+  const marker = join(profile, "built", basename(cwd));
+  const ready = () =>
+    existsSync(executable) &&
+    existsSync(join(cwd, "out/main.js")) &&
+    existsSync(join(cwd, "node_modules"));
+  return withLease(common, () => {
+    if (!existsSync(marker) || !ready()) {
+      checkCodeProduct(cwd, true);
+      rmSync(marker, { force: true });
+      console.error("Building My Code. The first build takes several minutes.");
+      buildCode(cwd, { ...env, ...privateHome(join(profile, "home")) });
+      check(ready(), "Build finished without the expected app at " + executable, 1);
+    }
+    checkCodeProduct(cwd);
+    check(realpathSync(executable) === executable, "Refusing to launch a redirected My Code binary.");
+    const info = JSON.parse(
+      command(cwd, "/usr/bin/plutil", [
+        "-convert",
+        "json",
+        "-o",
+        "-",
+        join(bundle, "Info.plist"),
+      ]),
+    );
+    check(
+      info.CFBundleName === name &&
+        info.CFBundleIdentifier === codeIdentity.darwinBundleIdentifier &&
+        (!info.CFBundleDisplayName || info.CFBundleDisplayName === name),
+      "Refusing to open My Code. The built app has a different name or bundle ID.",
+    );
+    if (!existsSync(marker)) save(marker, true);
+    return codeLaunch(cwd, profile, executable, env);
+  });
+}

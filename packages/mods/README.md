@@ -38,6 +38,24 @@ PhotoCraft needs Rust and Cargo to build from source. The CLI waits for the buil
 
 To undo the last change, use `npx an-mod rollback --repo <clone>` for a custom path or `npx an-mod rollback --repo t3` for a managed T3 Code install.
 
+### Install Live Component for VS Code on macOS
+
+The first build takes several minutes. This command fetches the pinned Code - OSS source, applies Live Component and runs the build scripts. Add `--plan` to inspect the package first.
+
+```sh
+npx an-mod vscode vscode-live-component
+```
+
+[Live Component](../../mods/vscode/vscode-live-component/README.md) renders React components inside the editor. Paste the server command printed by the installer into a terminal at the root of a trusted Vite project. Open a JSX or TSX file, run **Toggle Live Component**, then Command-drag a number to update the preview. Canvas is planned separately.
+
+You can also supply a trusted local package path or a GitHub package path such as `owner/repo/path@commit`. Repeat the command to reuse a completed build. For a managed install, `npx an-mod open vscode` reopens the current mod stack without fetching the package again.
+
+For a bundled mod ID, `npx an-mod vscode <mod>` follows the listing. A desktop VS Code source mod targets `microsoft/vscode`. A code-server listing stays with `coder/code-server`. Listings that require Desktop print their Store link. Search with `--repo vscode` to see both, or narrow the results with `--repo microsoft/vscode` or `--repo code-server`.
+
+**VS Code 1.151.1** compiles from source. Budget about 12 GiB per build and several minutes for the first launch. It uses Node 24 and the exact pnpm release in its package.json. The CLI checks PATH first and uses npm to cache missing tools. Install the Xcode Command Line Tools for native dependencies. If GitHub limits extension downloads, the editor can still build, but some debuggers may be unavailable.
+
+The CLI builds in a detached worktree and uses a private home for the build. My Code inherits your home, Git configuration and normal macOS keychain behavior. Each install has separate settings, extensions and shared data. For isolated testing only, set `AN_MOD_TEST_PROFILE=1` to use a private home, no global Git configuration and a mock keychain. The launcher checks the built app’s name and bundle ID on every open. The launcher gives an unmodified Code - OSS identity the My Code name, bundle ID and data folders in the build copy. It leaves the original repository and mod branch untouched. It refuses mixed identities, product.overrides.json and any cached build that reverts to stock.
+
 ## Apply a mod step by step
 
 ```sh
