@@ -8,9 +8,9 @@ export const midjourney: OriginalGuide = {
   slides: [
     {
       src: "/store-preview/guides/midjourney/garden-town-midjourney.webp",
-      alt: "A riverside town of glass domes, balconies and hanging gardens",
+      alt: "Finished Midjourney image of a riverside town with glass domes and hanging gardens",
       caption:
-        "A Midjourney picture shared by Dennis Sylvester Hurd. Look at how much detail fills the scene. We didn't make this one, and the words behind it weren't shared.",
+        "Dennis Sylvester Hurd shared this finished Midjourney image. Look at the gardens spilling over the balconies along the river.",
       credit: {
         text: "Dennis Sylvester Hurd, CC0",
         href: "https://commons.wikimedia.org/wiki/File:%27The_Neighbourhood%27_scifi_burough_by_AI.jpg",
@@ -21,9 +21,9 @@ export const midjourney: OriginalGuide = {
     },
     {
       src: "/store-preview/guides/midjourney/castle-midjourney.webp",
-      alt: "A castle on a wooded hill at sunset",
+      alt: "Finished Midjourney image of a castle on a wooded hill at sunset",
       caption:
-        "Made by Chikorita in Midjourney 4, an older version, from these words: castle on a hill, forest, england, evening, sunset, ultrarealistic 8k --ar 2:1.",
+        "Chikorita made this panorama with an older version, Midjourney 4. The prompt was “castle on a hill, forest, england, evening, sunset, ultrarealistic 8k --ar 2:1”.",
       credit: {
         text: "Chikorita, CC BY-SA 4.0, resized",
         href: "https://commons.wikimedia.org/wiki/File:Midjourney_-_Old_Castle_Panorama.png",
@@ -34,9 +34,9 @@ export const midjourney: OriginalGuide = {
     },
     {
       src: "/store-preview/guides/midjourney/bear-midjourney.webp",
-      alt: "A fluffy white bear cub sitting in snow",
+      alt: "Finished Midjourney image of a fluffy white bear cub in snow",
       caption:
-        'Midjourney brings a mood of its own. The words behind this bear were German for "Gismo the fluffy potato." By Chikorita, older version.',
+        "Chikorita made this cub with an older version, Midjourney 4. The German prompt translates to “Gismo the fluffy potato.”",
       credit: {
         text: "Chikorita, CC BY-SA 4.0, resized",
         href: "https://commons.wikimedia.org/wiki/File:Midjourney_-_Little_Icebear.png",
@@ -47,7 +47,7 @@ export const midjourney: OriginalGuide = {
     },
   ],
   plans:
-    "Midjourney costs $10, $30, $60 or $120 a month, and 20% less if you pay for a year. It has no free trial. Checked December 2026.",
+    "Midjourney’s Basic plan costs $10 a month, or $96 if you pay for a year.",
   choices: [],
   guideLink: "Compare the free Midjourney alternative",
   studies: [],
@@ -55,6 +55,6 @@ export const midjourney: OriginalGuide = {
     src: "/store-preview/guides/midjourney/garden-town-midjourney.webp",
     width: 2048,
     height: 1024,
-    alt: "A riverside town of glass domes, balconies and hanging gardens",
+    alt: "Finished Midjourney image of a riverside town with glass domes and hanging gardens",
   },
 };
