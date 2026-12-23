@@ -5141,7 +5141,7 @@ function reportRuntimeConfigDiagnostics(
     .join(" ");
   if (fail) throw new Error(message);
 
-  const key = [process.cwd(), context.command, mode, message].join("|");
+  const key = [process.cwd(), message].join("|");
   if (emittedRuntimeConfigDiagnostics.has(key)) return;
   emittedRuntimeConfigDiagnostics.add(key);
   console.warn(message);

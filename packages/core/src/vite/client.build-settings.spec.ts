@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import { build } from "vite";
+import { build, resolveConfig } from "vite";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { _ensureGuardedScaffold } from "../cli/create.js";
@@ -148,6 +148,22 @@ describe("production build settings", () => {
       expect(console.warn).not.toHaveBeenCalled();
     },
   );
+
+  it("warns once when the build also resolves a server config", async () => {
+    await buildApp();
+    await resolveConfig(
+      {
+        configFile: false,
+        logLevel: "silent",
+        plugins: agentNative().filter(
+          (plugin) => plugin.name === "agent-native-config",
+        ),
+      },
+      "serve",
+      "production",
+    );
+    expect(console.warn).toHaveBeenCalledOnce();
+  });
 
   it("lets the environment switch an existing app between all three policies", async () => {
     fs.writeFileSync(
