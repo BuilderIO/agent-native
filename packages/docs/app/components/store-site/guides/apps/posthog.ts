@@ -9,7 +9,7 @@ export const posthog: AppGuide = {
   description:
     "PostHog suits teams where engineers own the analytics. Keep Amplitude if product managers and marketers do most of the exploring.",
   edition:
-    "Reviewed December 2026 · PostHog Cloud · From its documentation, demo pictures and user reports",
+    "Reviewed December 2026 · PostHog Cloud · From its documentation and user reports, with pictures from our own copy",
   choice: "A mostly open source Amplitude alternative for engineering teams",
   reason:
     "PostHog suits teams where engineers own the analytics. Charts, recordings, error tracking and feature flags share one place, and most of the code is open.",
