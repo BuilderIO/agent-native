@@ -39,6 +39,16 @@
       "PdfCraft": 35
     }
   },
+  "tldraw": {
+    "label": "Boards that stayed editable",
+    "total": 20,
+    "passed": {
+      "Excalidraw": 0
+    },
+    "instead": {
+      "Excalidraw": "Can’t open tldraw files"
+    }
+  },
   "powerpoint": {
     "label": "PowerPoint files",
     "total": 1,
@@ -77,16 +87,6 @@
     },
     "instead": {
       "Material Maker": "Can’t open Substance 3D Designer projects"
-    }
-  },
-  "tldraw": {
-    "label": "Boards that stayed editable",
-    "total": 20,
-    "passed": {
-      "Excalidraw": 0
-    },
-    "instead": {
-      "Excalidraw": "Can’t open tldraw files"
     }
   }
 }
