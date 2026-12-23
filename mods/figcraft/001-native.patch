@@ -3,7 +3,7 @@ new file mode 100644
 index 0000000..a94df5a
 --- /dev/null
 +++ b/apps/figcraft-web/agent-native.js
-@@ -0,0 +1,453 @@
+@@ -0,0 +1,455 @@
 +// Part of the editor build. Only its embedding desktop may establish the channel.
 +(() => {
 +  const session = crypto.randomUUID();
@@ -212,15 +212,14 @@ index 0000000..a94df5a
 +      }
 +      deliveries.set(deliveryId, { key, doc, page, thread, name, posted, frame, generation: colorVariantsGeneration });
 +      replies.set(key, name + " · Sending…");
-+      // The post changes the snapshot. Publish this frame's canvas and selection first.
-+      queueMicrotask(() => api.mention({
++      void api.mention({
 +        handle: target.handle, source, deliveryId, prompt,
-+        pin: { documentId: doc, page, x, y },
++        ...(Number.isFinite(x) && Number.isFinite(y) && { pin: { documentId: doc, page, x, y } }),
 +      }).then((ok) => {
 +        if (!deliveries.has(deliveryId)) return;
 +        replies.set(key, ok ? name + " · Thinking…" : "Couldn't reach " + name);
 +        if (!ok) deliveries.delete(deliveryId);
-+      }));
++      });
 +    },
 +    colorVariantsEnabled: () => !!connection && mods.colorVariants,
 +    photoCopyEnabled: () => !!connection && mods.photoCopy,
@@ -342,7 +341,10 @@ index 0000000..a94df5a
 +              walk(n.children, page, depth + 1);
 +            }
 +          };
-+          for (const page of doc.pages) {
++          // Other pages still appear at depth zero with a child count.
++          const pages = data.pinned ? doc.pages.filter(p => String(p.id) === canvas.split(":")[3]) : doc.pages;
++          if (data.pinned && pages.length !== 1) return reply(false);
++          for (const page of pages) {
 +            if (page.childCount > (page.children?.length ?? 0)) truncated = true;
 +            walk(page.children, String(page.name ?? "").slice(0, 96), 0);
 +          }
