@@ -25,6 +25,7 @@ import {
 import { getOrgContext } from "../org/context.js";
 import { getSession } from "./auth.js";
 import { resolveBuilderBranchProjectId } from "./builder-browser.js";
+import { hasChangeDeliveryAccess } from "./poll.js";
 import { resolveRegisteredRealtimeChannel } from "./realtime-registration.js";
 import { runWithRequestContext } from "./request-context.js";
 import { isSameOriginRequest } from "./request-origin.js";
@@ -102,6 +103,10 @@ export function createRealtimeTokenHandler() {
     if (!session?.email) {
       setResponseStatus(event, 401);
       return { error: "Authentication required" };
+    }
+    if (hasChangeDeliveryAccess()) {
+      setResponseStatus(event, 404);
+      return { error: "Realtime gateway not configured" };
     }
 
     const orgCtx = await getOrgContext(event);
