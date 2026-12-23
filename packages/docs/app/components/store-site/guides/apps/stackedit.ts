@@ -70,7 +70,7 @@ export const stackedit: AppGuide = {
       "We used StackEdit 5.15.4 in a browser on a Mac in December 2026. We opened an exhibition plan, a page of math and a whole novel, saved a Markdown file and a web page, and wrote with the connection cut. We didn’t link a cloud account or pay for a sponsorship. Typora 1.14.18 was open on the same plan.",
     ],
     [
-      "We also ran our own copy of version 5.15.4 on Linux. We opened 20 Markdown files there, changed a heading in each and saved them all.",
+      "We also ran our own copy of version 5.15.4 on Linux. In Firefox, we opened 20 Markdown files, changed a heading in each and saved all 20. In Chromium, none of the downloads worked, and we don’t know why.",
     ],
     [
       "The exhibition is a sample plan. The prints are real works by Katsushika Hokusai, from ",
@@ -166,7 +166,7 @@ export const stackedit: AppGuide = {
       kind: "images",
       id: "keeping-notes-safe-in-stackedit",
       heading: "Will my notes be safe in StackEdit?",
-      body: "Not without a copy somewhere else. This is where StackEdit struggles. We gave it a whole novel, and **it kept about the first fifth and dropped the rest without a warning**. The limit is 250,000 characters, or roughly 44,000 words. In a file that’s already at the limit, adding text at the top also removes the same amount from the end. Someone lost work to that limit in 2019. In 2025, another person found almost all their notes gone and couldn’t get them back. Short notes did survive closing the connection and reloading in our test. Still, save a Markdown file of anything that matters.",
+      body: "Not without a copy somewhere else. This is where StackEdit struggles. We gave it a whole novel, and **it kept about the first fifth and dropped the rest without a warning**. The limit is 250,000 characters, or roughly 44,000 words. In a file that’s already at the limit, adding text at the top also removes the same amount from the end. Someone lost work to that limit in 2019. In 2025, another person found almost all their notes gone and couldn’t get them back. Short notes did survive closing the connection and reloading in our test. Save a separate copy of important notes. For long files, keep the original, because StackEdit’s downloaded copy loses the ending too.",
       images: [
         {
           label: "StackEdit, where the novel stops",

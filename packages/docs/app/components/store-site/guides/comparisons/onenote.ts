@@ -160,9 +160,9 @@ export const onenote: GuideData = {
         sources: [
           "https://support.microsoft.com/en-us/office/protect-notes-with-a-password-in-microsoft-onenote-280af2bf-0959-4889-9191-e326b2bbedee",
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
-          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/index.tsx#L39-L62",
+          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/frontend/i18n/src/resources/en.json#L1466-L1469",
         ],
-        note: "NoteCraft can’t read password-protected sections from OneNote. AFFiNE’s settings and page controls offer no password lock for a note or notebook. Its whiteboard lock applies to objects.",
+        note: "NoteCraft can’t read password-protected sections from OneNote. AFFiNE uses passwords only for signing in to your account or a calendar, not for locking a note.",
       },
       {
         id: "handwriting",
