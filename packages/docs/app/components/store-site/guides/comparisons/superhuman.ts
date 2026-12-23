@@ -132,7 +132,7 @@ export const superhuman: GuideData = {
         id: "share",
         name: "Share a conversation and comment on it",
         values: ["verified", "missing"],
-        note: "In Agent-Native Mail, we found no way to share a whole conversation. You can share a draft by link, but we found no place to comment on the page people see.",
+        note: "In Agent-Native Mail, we found no way to share a whole conversation by link. You can share a draft by link, but we found no place to comment on the page people see.",
         sources: ["https://superhuman.com/plans/mail", ""],
         tested: [1],
       },

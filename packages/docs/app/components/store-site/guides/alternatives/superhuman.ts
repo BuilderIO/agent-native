@@ -121,7 +121,7 @@ export const superhumanAlternatives: AlternativesGuide = {
           "**Several Superhuman habits carry over.** J and K move through the list, E archives and H sends a message away until later. You can schedule a message, or ask for a reminder if nobody replies.",
         ],
         bad: [
-          "**You may miss some Superhuman features.** We found no way to share a whole conversation. You can share a draft by link. We could put saved text into a new message, but not into one that was already open. We don’t know whether it has read receipts or a phone app. Look for the features you use every day before you cancel anything.",
+          "**You may miss some Superhuman features.** We found no way to share a whole conversation by link. You can share a draft by link. We could put saved text into a new message, but not into one that was already open. We don’t know whether it has read receipts or a phone app. Look for the features you use every day before you cancel anything.",
           "**Don’t count on it for Outlook mail.** The privacy policy describes Gmail. Superhuman says it works with Gmail and Outlook, so keep it if your work mail is on Outlook.",
           "**Disconnecting doesn’t delete what it stored.** Its privacy policy says you have to get in touch to have that removed.",
         ],
