@@ -26,12 +26,15 @@ const current = JSON.stringify({
 });
 const source = {
   id: "demo",
+  ownerEmail: owner,
   durationMs: 3000,
   editsJson: current,
   videoUrl: "source.webm",
 } as PublicAgentRecording;
 beforeEach(() => {
   vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+  vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+  vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", "release-verified");
 });
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -45,10 +48,10 @@ it("requires an owner in a scoped rollout", () => {
   );
   expect(viewerCuts(current, undefined)).toBe("invalid");
   expect(viewerCuts("{", owner)).toBe("invalid");
-  expect(viewerCuts("{", "other@example.com")).toBe("original");
+  expect(viewerCuts("{", "other@example.com")).toBe("invalid");
   expect(viewerCuts(legacy, null)).toBe("invalid");
-  expect(viewerCuts(legacy, "other@example.com")).toBe("original");
-  expect(viewerCuts(current, "other@example.com")).toBe("original");
+  expect(viewerCuts(legacy, "other@example.com")).toBe("invalid");
+  expect(viewerCuts(current, "other@example.com")).toBe("invalid");
 });
 it.each([owner, undefined])(
   "keeps the independent hold active with scope %s",
@@ -64,53 +67,61 @@ it.each([owner, undefined])(
       );
     }
     expect(viewerCuts("{}", owner)).toBe("original");
-    expect(viewerCuts(current, "other@example.com")).toBe("original");
+    expect(viewerCuts(current, "other@example.com")).toBe("invalid");
     expect(mocks.render).not.toHaveBeenCalled();
   },
 );
 it("applies the configured rendering policy", async () => {
   vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "0");
-  expect(viewerCuts(legacy, owner)).toBe("original");
+  expect(viewerCuts(legacy, owner)).toBe("invalid");
   expect(
     viewerCuts(saveViewerCuts(legacy, parseEdits(legacy), owner), owner),
-  ).toBe("original");
-  expect(viewerCuts(current, owner)).toBe("copy");
+  ).toBe("invalid");
+  expect(viewerCuts(current, owner)).toBe("invalid");
   expect(await viewerCopyFor("demo", "{}", "owner@example.com")).toBeNull();
   expect(mocks.render).not.toHaveBeenCalled();
   vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
   expect(viewerCuts(legacy, owner)).toBe("copy");
   expect(viewerCuts("{}", owner)).toBe("original");
 });
-it.each(["", "{", "[]", '{"version":2}', '{"trims":"bad"}', '{"trims":[{}]}'])(
-  "preserves playback without a revision for %s",
-  async (raw) => {
-    expect((await playerCopy("demo", raw, false, owner)).blocked).toBe(false);
-    expect(mocks.render).not.toHaveBeenCalled();
-  },
-);
+it.each([
+  null,
+  undefined,
+  "",
+  "{",
+  "[]",
+  '{"version":2}',
+  '{"trims":"bad"}',
+  '{"trims":[{}]}',
+])("holds playback with unreadable edits for %s", async (raw) => {
+  expect((await playerCopy("demo", raw, false, owner)).blocked).toBe(true);
+  expect((await playerCopy("demo", raw, true, owner)).blocked).toBe(false);
+  expect(mocks.render).not.toHaveBeenCalled();
+});
 it("rejects malformed revisions", async () => {
   expect(
     (await playerCopy("demo", '{"viewerCopyId":"cut"}', false, owner)).blocked,
   ).toBe(true);
   expect(mocks.render).not.toHaveBeenCalled();
 });
-it("defaults off and scopes saves and playback to the selected owner", async () => {
-  vi.stubEnv("CLIPS_VIEWER_COPIES", undefined);
-  expect(viewerCuts(current, owner)).toBe("original");
-  expect(
-    parseEdits(saveViewerCuts("{}", parseEdits(legacy), owner)).viewerCopyId,
-  ).toBeUndefined();
-  vi.stubEnv("CLIPS_VIEWER_COPIES", owner.toUpperCase());
-  expect(viewerCuts(current, "other@example.com")).toBe("original");
-  expect(
-    parseEdits(saveViewerCuts("{}", parseEdits(legacy), "other@example.com"))
-      .viewerCopyId,
-  ).toBeUndefined();
-  const saved = saveViewerCuts("{}", parseEdits(legacy), owner);
-  expect(viewerCuts(saved, owner)).toBe("copy");
-  await syncViewerCopy("demo", "{}", saved, owner);
-  expect(mocks.render).toHaveBeenCalledWith("demo", saved, false, owner);
-});
+it.each([undefined, "", "0", "1", "release", "release-verified "])(
+  "holds playback with setting %s",
+  async (setting) => {
+    vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", setting);
+    const saved = saveViewerCuts("{}", parseEdits(legacy), owner);
+    await syncViewerCopy("demo", "{}", saved, owner);
+    for (const edits of [legacy, current, saved]) {
+      expect((await playerCopy("demo", edits, false, owner)).blocked).toBe(
+        true,
+      );
+      expect((await playerCopy("demo", edits, true, owner)).blocked).toBe(
+        false,
+      );
+    }
+    expect(viewerCuts("{}", owner)).toBe("original");
+    expect(mocks.render).not.toHaveBeenCalled();
+  },
+);
 it.each(["preparing", "failed"])(
   "holds frames and playback when %s",
   async (state) => {

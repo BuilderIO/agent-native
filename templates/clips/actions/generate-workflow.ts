@@ -11,7 +11,9 @@ import { eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { canViewWhileRedacting } from "../server/lib/pending-redactions.js";
 import { assertRecordingNotExpired } from "../server/lib/recording-read-access.js";
+import { viewerCuts } from "../server/lib/viewer-cuts.js";
 import { withFullVideoAiInstructions } from "../shared/clips-ai-prefs.js";
 import {
   isRecentWorkflowGeneration,
@@ -61,7 +63,7 @@ export default defineAction({
   }),
   mcpTool: "search",
   run: async (args, ctx) => {
-    assertRecordingNotExpired(
+    const access = assertRecordingNotExpired(
       await assertAccess("recording", args.recordingId, "viewer"),
     );
 
@@ -86,6 +88,11 @@ export default defineAction({
         .limit(1);
       if (!rec) throw new Error(`Recording not found: ${args.recordingId}`);
 
+      if (
+        !canViewWhileRedacting(access.role) &&
+        viewerCuts(rec.editsJson, rec.ownerEmail) !== "original"
+      )
+        throw new Error("This clip isn't available right now.");
       const [transcript] = await db
         .select()
         .from(schema.recordingTranscripts)

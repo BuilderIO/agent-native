@@ -81,7 +81,7 @@ const hostedRow = {
   id: "rec-1",
   storageMode: "hosted",
   failureCode: null,
-  editsJson: null,
+  editsJson: "{}",
   thumbnailUrl: "https://bucket.example/clips/rec-1/old.png",
   animatedThumbnailUrl: "https://bucket.example/clips/rec-1/old.gif",
 };
@@ -134,6 +134,18 @@ describe("set-thumbnail", () => {
     },
   );
 
+  it("discards the upload when the existing timeline is unreadable", async () => {
+    mocks.row = { ...hostedRow, editsJson: '{"trims":[null]}' };
+    await expect(
+      action.run({
+        recordingId: "rec-1",
+        kind: "upload",
+        dataUrl: "data:image/png;base64,AAAA",
+      }),
+    ).rejects.toThrow("Saved trims");
+    expect(mocks.update).not.toHaveBeenCalled();
+    expect(mocks.deleteSuperseded).toHaveBeenCalledTimes(1);
+  });
   it("refuses a screenshot, whose thumbnail is the picture viewers see", async () => {
     await expect(
       (action as any).run({

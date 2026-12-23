@@ -15,6 +15,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 beforeEach(() => {
   vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+  vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+  vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", "release-verified");
 });
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -87,6 +89,8 @@ function makeAccess(recording: Record<string, unknown> = {}) {
   return {
     recording: {
       id: "rec-1",
+      editsJson: "{}",
+      ownerEmail: "owner@example.com",
       visibility: "public",
       password: null,
       status: "ready",

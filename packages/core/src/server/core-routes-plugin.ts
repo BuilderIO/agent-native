@@ -77,6 +77,8 @@ import {
   putStateMany,
   APP_STATE_ANONYMOUS_OWNER_CONTEXT_KEY,
   type AppStateAnonymousOwnerResolver,
+  APP_STATE_READ_FILTER_CONTEXT_KEY,
+  type AppStateReadFilter,
 } from "../application-state/handlers.js";
 import {
   routeAuditAttribution,
@@ -2222,6 +2224,8 @@ export interface CoreRoutesPluginOptions {
    * too. Off by default, since every anonymous visitor then gets state rows.
    */
   anonymousApplicationState?: boolean;
+  /** Check normalized application-state keys before returning single or batch reads. */
+  applicationStateReadFilter?: AppStateReadFilter;
   /** Disable the /_agent-native/open deep-link route. */
   disableOpenRoute?: boolean;
   /** Disable the /_agent-native/embed/start iframe session launcher. */
@@ -3363,7 +3367,10 @@ export function mountApplicationStateRoutes(
   nitroApp: any,
   routePrefix: string = FRAMEWORK_ROUTE_PREFIX,
   app: H3AppShim = getH3App(nitroApp),
-  options: { anonymousOwner?: AppStateAnonymousOwnerResolver } = {},
+  options: {
+    anonymousOwner?: AppStateAnonymousOwnerResolver;
+    readFilter?: AppStateReadFilter;
+  } = {},
 ): void {
   // Hand the handlers the app's anonymous owner resolver; they consult it only
   // when the request has no session.
@@ -3403,6 +3410,9 @@ export function mountApplicationStateRoutes(
       const key =
         (event.url?.pathname || "").replace(/^\/+/, "").split("/")[0] || "";
       if (key === "compose") return;
+      if (options.readFilter && getMethod(event) === "GET") {
+        event.context[APP_STATE_READ_FILTER_CONTEXT_KEY] = options.readFilter;
+      }
       withAnonymousOwner(event);
       if (key === "") {
         if (getMethod(event) === "GET") return getStateMany(event);
@@ -3572,6 +3582,7 @@ export function createCoreRoutesPlugin(
         // it before optional plugin/bootstrap work so the first localization
         // write cannot fall through to the template router on a cold start.
         mountApplicationStateRoutes(nitroApp, P, undefined, {
+          readFilter: options.applicationStateReadFilter,
           anonymousOwner: options.anonymousApplicationState
             ? options.anonymousOwner
             : undefined,

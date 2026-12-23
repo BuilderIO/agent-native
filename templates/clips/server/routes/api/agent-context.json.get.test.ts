@@ -82,6 +82,8 @@ describe("/api/agent-context route", () => {
         recording: {
           id: "rec-1",
           durationMs: 1234,
+          ownerEmail: "owner@example.com",
+          editsJson: "{}",
           status: "ready",
           enableComments: true,
           enableReactions: true,
@@ -124,6 +126,8 @@ describe("/api/agent-context route", () => {
           recording: {
             id: "rec-1",
             durationMs: 1234,
+            ownerEmail: "owner@example.com",
+            editsJson: "{}",
             status: "ready",
             enableComments: false,
             enableReactions: false,

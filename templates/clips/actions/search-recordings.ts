@@ -23,7 +23,6 @@ import {
   agentRecordingAccessFilter,
   isAgentRecordingCaller,
 } from "../server/lib/agent-recording-access.js";
-import { readEditsRecord } from "../server/lib/pending-redactions.js";
 import { listingThumbnailUrl } from "../server/lib/player-thumbnail-url.js";
 import {
   liveRecordingComments,
@@ -47,6 +46,8 @@ import {
   withoutExcludedWords,
   type SemanticSearchStatus,
 } from "../server/lib/search-lanes.js";
+import { uncutRecordingQuery } from "../server/lib/uncut-recording-query.js";
+import { viewerCuts } from "../server/lib/viewer-cuts.js";
 import { buildCaseInsensitiveSearchPattern } from "./search-recordings-utils.js";
 
 const SNIPPET_RADIUS = 80;
@@ -204,9 +205,14 @@ export default defineAction({
       );
     const transcriptAllowed = or(
       ownerFilter,
-      ne(schema.recordings.visibility, "public"),
-      isNull(schema.recordings.password),
-      eq(schema.recordings.password, ""),
+      and(
+        uncutRecordingQuery(schema.recordings.editsJson),
+        or(
+          ne(schema.recordings.visibility, "public"),
+          isNull(schema.recordings.password),
+          eq(schema.recordings.password, ""),
+        ),
+      ),
     );
     const recordingColumns = {
       id: schema.recordings.id,
@@ -307,15 +313,7 @@ export default defineAction({
     }) => {
       if (viewerEmail && row.ownerEmail?.trim().toLowerCase() === viewerEmail)
         return true;
-      // The editor tolerates unreadable edits by returning an empty timeline.
-      // Only search the original when the stored data confirms there are no cuts.
-      const edits = readEditsRecord(row.editsJson);
-      if (!edits) return false;
-      return (
-        edits.trims === undefined ||
-        (Array.isArray(edits.trims) &&
-          edits.trims.every((trim) => trim?.excluded === false))
-      );
+      return viewerCuts(row.editsJson, row.ownerEmail) === "original";
     };
     const transcriptColumns = {
       recordingId: schema.recordingTranscripts.recordingId,
