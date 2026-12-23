@@ -2182,16 +2182,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/typora": {
     MarkText: {
-      Compatibility: {
-        sentence:
-          "We’re checking these files again, so there’s no file grade yet.",
-        status: "Not tested",
-      },
-      Overall: {
-        sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven't timed MarkText because our Markdown speed test only covers Typora and Zettlr.",
@@ -2204,11 +2194,6 @@ export const gradeReasons: Partial<
       },
     },
     Typora: {
-      Compatibility: {
-        sentence:
-          "We’re checking these files again, so there’s no file grade yet.",
-        status: "Not tested",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
@@ -2220,15 +2205,10 @@ export const gradeReasons: Partial<
       },
     },
     Zettlr: {
-      Compatibility: {
-        sentence:
-          "We’re checking these files again, so there’s no file grade yet.",
-        status: "Not tested",
-      },
       Overall: {
         sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
-        status: "Not tested",
+          "Only 3 of 18 Markdown files passed. Counting that would lower this score by more than 10 points, so we’re holding it back.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
@@ -3251,16 +3231,6 @@ export const gradeReasons: Partial<
   },
   "reviews/marktext": {
     MarkText: {
-      Compatibility: {
-        sentence:
-          "We’re checking these files again, so there’s no file grade yet.",
-        status: "Not tested",
-      },
-      Overall: {
-        sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven't timed MarkText because our Markdown speed test only covers Typora and Zettlr.",
@@ -3273,11 +3243,6 @@ export const gradeReasons: Partial<
       },
     },
     Typora: {
-      Compatibility: {
-        sentence:
-          "We’re checking these files again, so there’s no file grade yet.",
-        status: "Not tested",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
@@ -3953,11 +3918,6 @@ export const gradeReasons: Partial<
       },
     },
     Typora: {
-      Compatibility: {
-        sentence:
-          "We’re checking these files again, so there’s no file grade yet.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "Typora lists some versions without dates, so we couldn’t verify which months had updates.",
@@ -4241,11 +4201,6 @@ export const gradeReasons: Partial<
   },
   "reviews/zettlr": {
     Typora: {
-      Compatibility: {
-        sentence:
-          "We’re checking these files again, so there’s no file grade yet.",
-        status: "Not tested",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
@@ -4257,15 +4212,10 @@ export const gradeReasons: Partial<
       },
     },
     Zettlr: {
-      Compatibility: {
-        sentence:
-          "We’re checking these files again, so there’s no file grade yet.",
-        status: "Not tested",
-      },
       Overall: {
         sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
-        status: "Not tested",
+          "Only 3 of 18 Markdown files passed. Counting that would lower this score by more than 10 points, so we’re holding it back.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
