@@ -242,7 +242,8 @@ it("excludes incomplete Office release histories on guides and their reviews", (
 
 it("keeps a checked zero and its release note beside the grade", () => {
   for (const [app, expected] of [
-    ["SVG-Edit", "D · 0/100. SVG-Edit's release list"],
+    // oracle-change: The release note uses a typographic apostrophe.
+    ["SVG-Edit", "D · 0/100. SVG-Edit’s release list"],
     ["drawDB", "D · 8.3/100. November 2026"],
   ] as const) {
     const product = graded({ app });
