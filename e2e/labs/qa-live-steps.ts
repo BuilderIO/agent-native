@@ -6,6 +6,7 @@ import {
   waitForQaUrl,
   runQaHistoryNavigation,
 } from "./qa-history-navigation.ts";
+import { assertMailConnected } from "./qa-mail-precondition.ts";
 import { qaAppUrl } from "./qa-shared-target.ts";
 import { QA_SIGN_IN_PATH } from "./qa-sign-in-selectors.ts";
 
@@ -112,6 +113,15 @@ export async function runStep(
     return;
   }
   const s = interpolate(step);
+  if (
+    "click" in s ||
+    "expectText" in s ||
+    "expectVisible" in s ||
+    "expectValue" in s ||
+    "expectAttr" in s
+  ) {
+    await assertMailConnected(page, target.app, s, 20_000);
+  }
   if ("goto" in s) {
     await page.goto(qaAppUrl(appBase, target, s.goto), {
       waitUntil: "domcontentloaded",
