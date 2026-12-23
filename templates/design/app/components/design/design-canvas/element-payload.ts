@@ -100,22 +100,14 @@ function isPortableSnapshot(value: unknown): boolean {
       typeof snapshot.rootSourceId !== "string")
   )
     return false;
-  return snapshot.nodes.every((node: unknown) => {
-    if (!node || typeof node !== "object" || Array.isArray(node)) return false;
-    const entry = node as Record<string, unknown>;
-    if (
-      (entry.sourceId !== undefined && typeof entry.sourceId !== "string") ||
-      !Array.isArray(entry.path) ||
-      !entry.path.every(Number.isFinite) ||
-      !entry.styles ||
-      typeof entry.styles !== "object" ||
-      Array.isArray(entry.styles)
-    )
-      return false;
-    return Object.values(entry.styles).every(
-      (style) => typeof style === "string",
-    );
-  });
+  return snapshot.nodes.every(
+    (node: unknown) =>
+      isPlainRecord(node) &&
+      (node.sourceId === undefined || typeof node.sourceId === "string") &&
+      Array.isArray(node.path) &&
+      node.path.every(Number.isFinite) &&
+      isStringMap(node.styles),
+  );
 }
 
 const selectionMetadata = z
