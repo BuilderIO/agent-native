@@ -738,6 +738,8 @@ const koKR = {
     demo: "FigCraft에 모드 두 개를 설치하고 Claude에게 텍스트만 편집하는 도구를 요청합니다.",
     browseAll: "모든 앱 보기",
     mods: "무료 모드",
+    framework:
+      "Agent-Native 프레임워크로 사람과 에이전트가 같은 도구와 데이터를 사용해 함께 앱을 맞춤 설정합니다.",
     download: "macOS용 다운로드",
     apps: "앱",
     intro: "무료 오픈 소스 앱을 둘러보세요.",
@@ -1002,140 +1004,6 @@ const koKR = {
     feedbackPlaceholder:
       "이 Docs 오류가 나타나기 전에 무슨 일이 있었는지 적어 주세요.",
     openGitHubIssue: "GitHub issue 열기",
-  },
-  frameworkPage: {
-    metaTitle: "Agent-Native: 에이전트도 쓸 수 있는 앱을 위한 React 프레임워크",
-    title: "에이전트도 쓸 수 있는 앱을 위한 React 프레임워크",
-    intro:
-      "앱이 하는 일을 TypeScript로 한 번만 작성하세요. 버튼, 내장 에이전트 채팅, Claude, ChatGPT, 터미널이 모두 같은 코드를 실행합니다. 로그인과 데이터베이스는 이미 준비되어 있습니다.",
-    start: "시작하기",
-    copyPrompt: "코딩 에이전트용 프롬프트 복사",
-    existingShort: "이미 Next.js 앱이 있나요?",
-    license: "무료 오픈 소스",
-    actionTitle: "액션 하나, 실행 방법 여섯 가지",
-    actionBody:
-      "액션은 앱이 할 수 있는 일 하나입니다. 누가 실행할 수 있고 언제 사람에게 먼저 물어볼지 액션에 적어 두면, 어디에서 실행하든 그대로 적용됩니다. 다른 방법도 골라서 살펴보세요.",
-    surfaces: {
-      ui: "UI",
-      chat: "에이전트 채팅",
-      http: "HTTP API",
-      mcp: "MCP",
-      a2a: "A2A",
-      cli: "CLI",
-    },
-    surfaceTitle: {
-      ui: "버튼으로 실행",
-      chat: "앱 안의 에이전트가 실행",
-      http: "어떤 스크립트나 서비스에서도 호출",
-      mcp: "Claude, ChatGPT, Codex, Cursor에서 사용",
-      a2a: "다른 앱의 에이전트가 요청",
-      cli: "터미널에서 실행",
-    },
-    surfaceBody: {
-      ui: "훅 하나로 어떤 React 컴포넌트에서든 액션을 호출합니다. 타입은 스키마에서 나오고, 끝나면 표가 업데이트됩니다.",
-      chat: "새 앱에는 에이전트 채팅이 들어 있고, 액션이 그 도구가 됩니다. 이 환불은 100달러가 넘어서 멈추고 먼저 물어봅니다.",
-      http: "액션마다 주소가 생깁니다. 같은 스키마와 같은 로그인 확인이 적용됩니다.",
-      mcp: "앱을 온라인에 올린 뒤 연결하고, 보여 줄 액션을 고르세요. 이 환불은 100달러가 넘어서 승인할 수 있는 링크를 받습니다.",
-      a2a: "한 에이전트가 평범한 말로 요청하면, 내 앱의 에이전트가 어떤 액션을 실행할지 알아냅니다.",
-      cli: "테스트할 때, 그리고 Claude Code 같은 코딩 에이전트에 유용합니다. 100달러가 넘는 환불은 사람이 확인할 때까지 멈춥니다.",
-    },
-    reply: "응답",
-    toolCall: "Claude의 요청",
-    chatAlt:
-      "주문 표가 있는 앱입니다. 옆의 채팅에서 누군가 Marcus에게 240달러를 환불해 달라고 하고, 에이전트가 ‘Approve’와 ‘Deny’ 버튼을 띄우고 기다립니다.",
-    tableAlt:
-      "주문 표입니다. Priya Shah의 캠핑 스토브는 환불됨으로 표시되어 있고, 아래 주문에는 환불 버튼이 있습니다.",
-    includedTitle: "새 앱에 이미 준비된 것",
-    includedBody: "보통은 라이브러리를 하나씩 직접 추가해야 합니다.",
-    included: {
-      chat: "에이전트 채팅",
-      chatBody:
-        "답변이 실시간으로 나오고, 결과는 표와 차트로 보입니다. 위험한 단계는 승인을 기다립니다.",
-      screen: "페이지를 보는 에이전트",
-      screenBody:
-        "지금 어떤 페이지의 어떤 항목을 보고 있는지 알고, 바꾼 내용은 바로 화면에 나타납니다.",
-      signIn: "로그인, 팀, 공유",
-      signInBody: "계정, 조직, 역할, 공유 링크.",
-      database: "PostgreSQL 데이터베이스",
-      databaseBody:
-        "아무것도 설치하지 않아도 내 컴퓨터에서 실행됩니다. 공개할 때는 호스팅된 것을 쓰세요.",
-      schedules: "알아서 진행되는 작업",
-      schedulesBody:
-        "에이전트는 정해진 시간에, 또는 앱에서 무언가 일어날 때 시작할 수 있습니다.",
-      coding: "코딩 에이전트를 위한 안내",
-      codingBody:
-        "Claude Code, Codex, Cursor가 앱을 바꾸기 전에 앱이 어떻게 만들어졌는지 읽을 수 있습니다.",
-    },
-    compareTitle: "Agent-Native와 Next.js, 무엇을 고를까요?",
-    compareBody:
-      "둘 다 풀스택 React 프레임워크입니다. 어느 쪽으로도 에이전트를 만들 수 있지만, Agent-Native에는 그 부분이 이미 들어 있습니다.",
-    compare: {
-      call: "버튼이 실행하는 코드",
-      callOurs: "액션과 타입이 지정된 React 훅",
-      callNext: "Server Actions",
-      agents: "에이전트, MCP, 터미널에서 같은 코드 사용",
-      agentsOurs: "포함",
-      agentsNext: "직접 추가 (예: AI SDK와 MCP 어댑터)",
-      chat: "앱 안의 에이전트 채팅",
-      chatOurs: "포함, 승인과 실시간 업데이트 지원",
-      chatNext: "직접 만들기",
-      signIn: "로그인",
-      signInOurs: "포함, 팀과 공유 지원",
-      signInNext: "라이브러리 추가",
-      database: "데이터베이스",
-      databaseOurs: "PostgreSQL 설정 완료",
-      databaseNext: "직접 골라 연결",
-      server: "Server Components, 이미지 및 캐싱 도구",
-      serverOurs: "포함되지 않음",
-      serverNext: "포함",
-      age: "사용 이력",
-      ageOurs: "새롭고 아직 버전 1.0 미만",
-      ageNext: "오랜 역사와 매우 큰 커뮤니티",
-    },
-    otherTitle: "다른 것을 고르면 좋을 때",
-    otherBody:
-      "블로그, 문서, 마케팅 사이트라면 Astro나 Next.js를 고르세요. Server Components나 이미지 및 캐싱 도구가 필요하거나, 앱에서 에이전트가 할 일이 딱히 없다면 Next.js를 고르세요.",
-    existingTitle: "이미 Next.js 앱이 있나요?",
-    existingBody:
-      "그대로 두고 액션만 추가하세요. 훅, HTTP API, MCP, CLI를 쓸 수 있고, 채팅과 로그인, 실시간 업데이트는 포함되지 않습니다. Vite, SvelteKit, Vue, SolidStart에서도 됩니다.",
-    existingLink: "앱에 액션 추가하기",
-    stackTitle: "익숙한 도구로 만들었습니다",
-    stackBody:
-      "평범한 React와 TypeScript입니다. 쓰던 컴포넌트와 npm 패키지가 그대로 동작하고, 모든 코드는 내 것입니다.",
-    stack: {
-      ui: "페이지와 UI",
-      server: "빌드와 서버",
-      data: "데이터",
-      signIn: "로그인",
-      model: "원하는 모델",
-      modelBody: "Anthropic, OpenAI, Google 등",
-      database: "원하는 데이터베이스",
-      databaseBody: "Neon, Supabase, Amazon RDS 또는 다른 PostgreSQL",
-      host: "원하는 호스트",
-      hostBody: "Vercel, Netlify, Cloudflare, AWS, Docker 또는 Node.js",
-    },
-    builtTitle: "Agent-Native로 만든 앱",
-    builtBody: "저희가 이 프레임워크로 만든 앱입니다. 하나 열어서 둘러보세요.",
-    designBody: "AI 에이전트와 만드는 대화형 프로토타입.",
-    live: "사용 가능",
-    early: "초기 빌드",
-    startTitle: "내 앱 시작하기",
-    startBody:
-      "몇 분이면 로그인, 데이터베이스, 에이전트 채팅을 갖춘 앱이 내 컴퓨터에서 실행됩니다.",
-    withTerminal: "터미널에서",
-    withTerminalNote: "Node.js 22.22 이상과 pnpm이 필요합니다.",
-    withAgent: "또는 코딩 에이전트에게 부탁하기",
-    prompt:
-      "https://www.agent-native.com/docs/create-with-an-agent/ 를 따라 Agent-Native 앱을 만들고 실행해 줘. 그런 다음 어떤 앱이어야 하는지 나에게 묻고 함께 만들어 줘.",
-    withAgentNote:
-      "Claude Code, Codex, Cursor 또는 명령을 실행할 수 있는 다른 에이전트에 붙여 넣으세요.",
-    linkStart: "시작하기",
-    linkDeploy: "온라인에 올리기",
-    copy: "복사",
-    otherWays:
-      "직접 만들고 싶지 않나요? 무료 오픈 소스 앱을 받거나, 모드로 앱의 동작을 바꿔 보세요.",
-    browseApps: "앱 보기",
-    browseMods: "모드 보기",
   },
   home: {
     hero: {
@@ -1481,12 +1349,89 @@ const koKR = {
     viewAllApps: "모든 앱 보기",
   },
   homepage: {
+    hero: {
+      title: "모든 사용자에게 맞춰지는 앱을 위한 프레임워크",
+      bodyLine1:
+        "모드로 누구나 앱의 어떤 부분이든 자신에게 맞게 바꿀 수 있습니다.",
+      bodyLine2: "원하는 LLM을 사용하고 어디에나 배포하세요.",
+      tryAnApp: "앱 사용해 보기",
+    },
     install: {
       copyCommand: "설치 명령 복사",
+    },
+    mods: {
+      title: "모드로 무엇이든 나에게 맞게",
+      body: "앱 코드를 공유하면 누구나 앱의 모습과 배치를 바꾸고, 미처 생각하지 못한 기능을 추가할 수 있습니다. 원하는 것을 AI 에이전트에게 설명하거나 다른 사람이 만든 모드를 추가하면 됩니다. 모드는 앱의 코드 자체를 바꾸므로 어떤 부분이든 바꿀 수 있습니다.",
+      link: "모드 만드는 방법",
+      original: "원래 캘린더 앱",
+      versions: {
+        family: "가족을 위한 캘린더",
+        freelancer: "프리랜서를 위한 캘린더",
+        day: "하루씩 보는 캘린더",
+      },
+    },
+    actions: {
+      title: "하나의 Action이 모든 표면을 구동합니다",
+      bodyLine1: "defineAction()으로 기능을 한 번만 정의하세요.",
+      bodyLine2:
+        "에이전트, UI, HTTP 클라이언트와 통합 기능이 모두 같은 코드를 호출합니다.",
+      diagramAlt:
+        "하나의 Action이 UI, MCP, 에이전트 채팅, A2A, HTTP API, CLI를 구동합니다",
+    },
+    builtIn: {
+      title: "에이전트에 필요한 모든 것",
+      body: "UI, 컨텍스트, 데이터, 권한, 인프라가 이미 연결되어 있습니다.",
+      pillars: {
+        screens: {
+          title: "완전한 앱 UI",
+          body: "사용자에게 탐색, 편집, 검토에 익숙한 화면을 제공합니다.",
+        },
+        agentChat: {
+          title: "내장된 에이전트 채팅",
+          body: "같은 UI에서 작업을 위임하고, 질문하고, 결과를 검토할 수 있습니다.",
+        },
+        sharedState: {
+          title: "공유 애플리케이션 상태",
+          body: "에이전트가 사용자가 무엇을 보고, 선택하고, 편집하는지 알고 있습니다.",
+        },
+        sharedSql: {
+          title: "공유 PostgreSQL 데이터",
+          body: "사용자와 에이전트가 동일한 신뢰 출처를 읽고 업데이트합니다.",
+        },
+        skillsMemory: {
+          title: "스킬과 메모리",
+          body: "에이전트에게 재사용 가능한 전문성과 지속적인 컨텍스트를 제공합니다.",
+        },
+        automations: {
+          title: "자동화",
+          body: "일정이나 이벤트에 따라 에이전트 작업을 자동으로 실행합니다.",
+        },
+        agentTeams: {
+          title: "에이전트 팀",
+          body: "같은 워크스페이스 또는 연결된 에이전트 간에 전문 에이전트에게 작업을 위임합니다.",
+        },
+        auth: {
+          title: "인증과 조직",
+          body: "로그인, 사용자 계정, 조직 멤버십이 기본으로 포함되어 있습니다.",
+        },
+        sharing: {
+          title: "공유와 권한",
+          body: "공유한 항목을 누가 보고, 댓글을 달고, 편집하고, 관리할 수 있는지 제어합니다.",
+        },
+      },
+    },
+    stack: {
+      title: "나만의 스택을 가져오세요",
+      body: "Agent-Native는 오픈 소스 TypeScript입니다. 모델, PostgreSQL 데이터베이스, 호스팅을 선택하고 애플리케이션 코드를 자신의 저장소에 보관하세요.",
+      integrations: "모든 통합 보기",
     },
     showcase: {
       scrollLeft: "앱 왼쪽으로 스크롤",
       scrollRight: "앱 오른쪽으로 스크롤",
+    },
+    bottomCta: {
+      title: "첫 앱을 만들어 보세요",
+      body: "에이전트와 UI가 동일한 기능을 공유합니다. 원하는 LLM을 사용해 어디에나 배포하세요.",
     },
     footer: {
       tagline: "앱이 나에게 맞춰져야 합니다.",
