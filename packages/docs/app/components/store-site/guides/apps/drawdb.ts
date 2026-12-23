@@ -101,6 +101,29 @@ export const drawdb: AppGuide = {
     },
     {
       kind: "story",
+      id: "empty-default",
+      heading: "Can drawDB open your dbdiagram.io diagrams?",
+      blocks: [
+        {
+          text: [
+            "**Some of them.** Four of the 12 files we tried didn’t open in the drawDB edition Get installs. One setting can go missing even in files that open. In a small made-up example of our own, not one of the 12 files, the file set an empty default on a text column. The drawDB edition Get installs imported the column, but its Default field was empty, and exporting dropped the empty default. In a separate copy of the same file with a non-empty default instead, drawDB kept that value. The picture shows the column’s settings after the empty-default import.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "drawDB, empty default",
+              src: "/store-preview/guides/drawdb-review/empty-default-drawdb.webp",
+              alt: "Our small made-up books table in the drawDB edition Get installs, with the settings for the note column open and the Default field empty",
+              width: 1440,
+              height: 900,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
       id: "arrange",
       heading: "How do I make a busy diagram easier to read?",
       blocks: [
