@@ -137,8 +137,8 @@ it("counts only the apps with a score at the chosen weights", () => {
     fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
       target: { value: "100" },
     });
-  // oracle-change: GridCraft and LibreOffice Calc have a new Excel file result and are back in the ranking.
-  expect(text()).toContain("Showing 12 of 49 ranked apps");
+  // oracle-change: DesignCraft has a file count that doesn’t change its score much, so it’s back in the ranking.
+  expect(text()).toContain("Showing 12 of 50 ranked apps");
   compatibility();
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
@@ -177,9 +177,9 @@ it("says how many ranked apps have a score when fewer than 12 do", () => {
   const scored = chart(view).length;
   expect(scored).toBe(3);
   expect(scored).toBeLessThan(12);
-  // oracle-change: Changing weights still uses the same 49 ranked apps.
+  // oracle-change: Changing weights still uses the same 50 ranked apps.
   expect(view.container.textContent).toContain(
-    `${scored} of 49 apps have a score with these weights.`,
+    `${scored} of 50 apps have a score with these weights.`,
   );
 });
 
@@ -205,8 +205,8 @@ it("shows only the grades that count for an app on hold", () => {
     row.testing ? { ...row, feedback: 75 } : row,
   );
   expect(rows.filter((row) => row.testing && row.feedback === 75)).toHaveLength(
-    // oracle-change: GridCraft and LibreOffice Calc have a new Excel file result and are back in the ranking.
-    18,
+    // oracle-change: DesignCraft has a file count that doesn’t change its score much, so it’s back in the ranking.
+    17,
   );
   const { testing } = rankApps(rows.map(guideScore));
   // oracle-change: The same apps.
@@ -214,7 +214,6 @@ it("shows only the grades that count for an app on hold", () => {
     "AFFiNE",
     "AppFlowy",
     "DeckCraft",
-    "DesignCraft",
     "EffectCraft",
     "FilmCraft",
     "GenOffice Docs",

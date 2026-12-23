@@ -197,5 +197,13 @@
       "ONLYOFFICE Document Editor": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in ONLYOFFICE’s own window. In one that didn’t, words were newly hyphenated throughout the text. We haven’t checked how the originals look in ONLYOFFICE itself.",
       "GenOffice Docs": "11 of 12 GOV.UK documents came back right in Word after a script made one small edit with GenOffice’s command-line tool. In the twelfth, our edit inside a text box was never made. We haven’t checked how the originals look in GenOffice itself."
     }
+  },
+  "indesign": {
+    "label": "Layouts that reopened in InDesign with the change and looked right",
+    "total": 16,
+    "passed": {},
+    "counts": {
+      "DesignCraft": "5 of 16 layouts passed. We give a letter only when at least 20 layouts have a clear result. Here 16 did. Of the eleven that failed, three shifted colors, two lost front pages, two broke lines differently, one moved a frame or picture, one brought italic words back upright, one lost the space between paragraphs, and one crashed InDesign both times we opened the file DesignCraft saved. Four of the five layouts that passed come from the same project. None of the five layouts that passed had linked pictures, and all nine judged layouts with linked pictures failed, not always because of the pictures."
+    }
   }
 }

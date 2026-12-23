@@ -1315,18 +1315,13 @@ export const gradeReasons: Partial<
     DesignCraft: {
       Compatibility: {
         sentence:
-          "We haven’t finished testing whether layouts saved in DesignCraft’s web app reopen in InDesign with text and images intact.",
-        status: "Not tested",
+          "We give a letter only when at least 20 layouts have a clear result. Here 16 did.",
+        status: "Not graded",
       },
       Development: {
         sentence:
           "DesignCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
-      },
-      Overall: {
-        sentence:
-          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
-        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -3136,18 +3131,13 @@ export const gradeReasons: Partial<
     DesignCraft: {
       Compatibility: {
         sentence:
-          "We haven’t finished testing whether layouts saved in DesignCraft’s web app reopen in InDesign with text and images intact.",
-        status: "Not tested",
+          "We give a letter only when at least 20 layouts have a clear result. Here 16 did.",
+        status: "Not graded",
       },
       Development: {
         sentence:
           "DesignCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
-      },
-      Overall: {
-        sentence:
-          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
-        status: "Not tested",
       },
       Performance: {
         sentence:
