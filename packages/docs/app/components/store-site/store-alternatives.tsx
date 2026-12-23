@@ -652,15 +652,6 @@ function heroImage(
       },
       alt: "DBeaver showing a SQL query and the order count and total sales for each region",
     };
-  if (app.id === "drawdb" && slug === "dbdiagram-io")
-    return {
-      shot: {
-        src: "/store-preview/workflows/db-drawdb.webp",
-        width: 1440,
-        height: 900,
-      },
-      alt: "drawDB linking each book to its author through the author ID column",
-    };
   if (app.id === "mailcraft")
     return {
       shot: {
