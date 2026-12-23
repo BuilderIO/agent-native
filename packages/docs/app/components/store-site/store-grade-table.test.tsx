@@ -103,7 +103,7 @@ it("gives a letter only to a product graded in every category that counts", () =
       "Not tested",
       "Not tested",
       // oracle-change: The public label describes what we could verify.
-      "Couldn't check",
+      "Couldn’t check",
     ],
   );
 });
@@ -195,7 +195,8 @@ it("shows an unfinished score without a letter, and says what it’s missing", (
   const text = render(<>{panel}</>).container.textContent;
   expect(text).toContain("How PhotoCraft’s score adds up so far");
   expect(text).toContain("Features80% of the scoreA90");
-  expect(text).toContain("CompatibilityCan't test yet");
+  // oracle-change: Use typographic apostrophes in grade labels and reasons.
+  expect(text).toContain("CompatibilityCan’t test yet");
   expect(text).toContain("Development20% of the scoreA100");
 });
 
@@ -793,6 +794,57 @@ it("explains every missing guide and review grade and clears the reason when a g
   expect(gradeNotesMarkdown(gradeCoverage([timed, second]))).toContain(
     "**Performance (Compositor):**",
   );
+});
+
+// oracle-change: Count distinct explanations, including those for hidden columns.
+it("keeps four explanations visible and folds five without hiding the score note", () => {
+  const products = Array.from({ length: 5 }, (_, index) => {
+    const name = "App " + index;
+    const product = photoshop(51);
+    const sentence = "We haven't checked " + name + ".";
+    return {
+      ...product,
+      name,
+      listed: name,
+      cells: product.cells.map((cell, column) =>
+        column === 1 || column === 2
+          ? {
+              ...cell,
+              reason: {
+                status: "Not tested" as const,
+                sentence: column === 1 ? sentence : sentence.replace("'", "’"),
+              },
+            }
+          : cell,
+      ),
+    };
+  });
+  const scored = appGrades(
+    app,
+    "PhotoCraft",
+    { ...full, slug: "miro" },
+    undefined,
+    "reports",
+  );
+  const title = "Why some grades are missing";
+  const view = render(
+    <GradeTable products={[scored, ...products.slice(0, 4)]} />,
+  );
+  expect(view.queryByText(title)).toBeNull();
+  expect(view.container.textContent).toContain(
+    "Compatibility (App 0) and Performance (App 0): We haven’t checked App 0.",
+  );
+  view.rerender(<GradeTable products={[scored, ...products]} />);
+  const fold = view.getByText(title).closest("details");
+  expect(fold?.open).toBe(false);
+  expect(fold?.querySelectorAll("p")).toHaveLength(5);
+  expect(fold?.textContent).toContain("We haven’t checked App 4.");
+  expect(fold?.nextElementSibling?.textContent).toContain("so far");
+  expect(
+    gradeNotesMarkdown(gradeCoverage([scored, ...products])).match(
+      /We haven’t checked App 0/g,
+    ),
+  ).toHaveLength(1);
 });
 
 it("says which grades only the original has, since they count toward its score", () => {

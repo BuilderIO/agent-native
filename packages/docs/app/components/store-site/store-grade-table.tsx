@@ -10,6 +10,7 @@ import { guideScore } from "./store-file-results";
 import { Grade } from "./store-grade";
 import { GradeLink, type gradePanels } from "./store-grade-preview";
 import { validSeries } from "./store-performance-reading";
+import { GuideQuestion } from "./store-question-columns";
 import {
   appValues,
   gradeColumns,
@@ -27,6 +28,7 @@ import {
 const copy = {
   app: "App",
   table: "Grades for each app",
+  reasons: "Why some grades are missing",
   method: "How we grade",
   columns: [...gradeColumns, "Price", "Customization"],
   levels: {
@@ -135,6 +137,14 @@ export function GradeTable({
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
 }) {
   const { shown, note, reasons } = gradeCoverage(products);
+  const explanations = reasons.map(({ label, sentence }) => (
+    <p
+      key={sentence}
+      className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
+    >
+      <strong className="font-medium">{label}:</strong> {sentence}
+    </p>
+  ));
   const labels = copy.columns.filter((_, i) => shown[i] ?? true);
   return (
     <div>
@@ -178,14 +188,13 @@ export function GradeTable({
           </tbody>
         </table>
       </div>
-      {reasons.map(({ label, sentence }) => (
-        <p
-          key={label}
-          className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
-        >
-          <strong className="font-medium">{label}:</strong> {sentence}
-        </p>
-      ))}
+      {reasons.length > 4 ? (
+        <GuideQuestion question={copy.reasons}>
+          <div className="pb-6">{explanations}</div>
+        </GuideQuestion>
+      ) : (
+        explanations
+      )}
       {note && (
         <p className="mt-3 mb-6 text-sm text-[var(--b-text-secondary)]">
           {note}

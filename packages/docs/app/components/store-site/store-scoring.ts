@@ -583,28 +583,36 @@ const hasResult = (cell?: {
   count?: GradeValue["count"];
 }) => cell?.value != null || cell?.count !== undefined;
 
-/** Group identical explanations within a grade, including hidden columns. */
+/** Name the affected apps within each grade, then share the sentence across grades. */
 function gradeReasons(products: ProductGrades[]) {
-  return gradeColumns.flatMap((grade, i) => {
+  const labels = new Map<string, string[]>();
+  gradeColumns.forEach((grade, i) => {
     const groups = new Map<string, string[]>();
     for (const product of products) {
       const item = everyGrade(product)[i];
       if (!item || item.value != null || !product.name) continue;
-      const sentence =
-        item.gap === "split" ? item.count?.reason : item.reason?.sentence;
+      const sentence = (
+        item.gap === "split" ? item.count?.reason : item.reason?.sentence
+      )?.replaceAll("'", "’");
       if (!sentence) continue;
       const names = groups.get(sentence) ?? [];
       names.push(product.name);
       groups.set(sentence, names);
     }
-    return [...groups].map(([sentence, names]) => ({
-      label:
+    for (const [sentence, names] of groups) {
+      const grades = labels.get(sentence) ?? [];
+      grades.push(
         names.length === products.length
           ? grade
           : grade + " (" + listed(names) + ")",
-      sentence,
-    }));
+      );
+      labels.set(sentence, grades);
+    }
   });
+  return [...labels].map(([sentence, grades]) => ({
+    label: listed(grades),
+    sentence,
+  }));
 }
 
 export function gradeNotesMarkdown({

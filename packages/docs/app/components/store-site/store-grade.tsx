@@ -1,6 +1,8 @@
 /** Keep evidence statuses stable while using plain language on the page. */
 export const gradeStatusLabel = (status: string) =>
-  status === "No public record" ? "Couldn't check" : status;
+  status === "No public record"
+    ? "Couldn’t check"
+    : status.replaceAll("'", "’");
 
 export const gradeColors: Record<string, string> = {
   A: "text-emerald-300 light:text-emerald-800",

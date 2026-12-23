@@ -410,7 +410,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       "User feedback": {
         sentence:
-          "Hacker News returned only the newest 1,000 matches for two ChatGPT search periods, so we couldn’t verify the first comments after those dates.",
+          "Hacker News capped searches starting September 10, 2023 and March 10, 2024, leaving 37 verified ChatGPT opinions, short of the 40 needed.",
         status: "Too few reports",
       },
     },
@@ -767,6 +767,16 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
           "We couldn’t verify a complete release history for the Calendar app in Agent-Native Desktop.",
         status: "No public record",
       },
+      Features: {
+        sentence:
+          "We couldn’t verify enough features to grade Agent-Native Calendar, including booking reminders and checks for conflicts across calendars.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We need grades for features and file compatibility before we can give Agent-Native Calendar an overall grade.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "Google Calendar searches on Google's servers while Agent-Native Calendar searches on your computer, so the times wouldn't compare the same work.",
@@ -982,7 +992,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     DesignCraft: {
       Compatibility: {
         sentence:
-          "We haven't yet tested whether layouts saved in DesignCraft's web app reopen in InDesign with text and images intact.",
+          "We haven’t finished testing whether layouts saved in DesignCraft’s web app reopen in InDesign with text and images intact.",
         status: "Not tested",
       },
       Development: {
@@ -1488,7 +1498,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     "Adobe Photoshop": {
       "User feedback": {
         sentence:
-          "Hacker News returned only the newest 1,000 matches for one Photoshop search period, so we couldn’t verify the first comments after that date.",
+          "Hacker News capped the search starting March 10, 2023, leaving 29 verified Photoshop opinions, short of the 40 needed.",
         status: "Too few reports",
       },
     },
@@ -2152,6 +2162,16 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
           "We couldn’t verify a complete release history for the Calendar app in Agent-Native Desktop.",
         status: "No public record",
       },
+      Features: {
+        sentence:
+          "We couldn’t verify enough features to grade Agent-Native Calendar, including booking reminders and checks for conflicts across calendars.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We need grades for features and file compatibility before we can give Agent-Native Calendar an overall grade.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "Google Calendar searches on Google's servers while Agent-Native Calendar searches on your computer, so the times wouldn't compare the same work.",
@@ -2268,7 +2288,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     "Adobe Photoshop": {
       "User feedback": {
         sentence:
-          "Hacker News returned only the newest 1,000 matches for one Photoshop search period, so we couldn’t verify the first comments after that date.",
+          "Hacker News capped the search starting March 10, 2023, leaving 29 verified Photoshop opinions, short of the 40 needed.",
         status: "Too few reports",
       },
     },
@@ -2384,7 +2404,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     DesignCraft: {
       Compatibility: {
         sentence:
-          "We haven't yet tested whether layouts saved in DesignCraft's web app reopen in InDesign with text and images intact.",
+          "We haven’t finished testing whether layouts saved in DesignCraft’s web app reopen in InDesign with text and images intact.",
         status: "Not tested",
       },
       Development: {
@@ -3140,7 +3160,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       "User feedback": {
         sentence:
-          "Hacker News returned only the newest 1,000 matches for two ChatGPT search periods, so we couldn’t verify the first comments after those dates.",
+          "Hacker News capped searches starting September 10, 2023 and March 10, 2024, leaving 37 verified ChatGPT opinions, short of the 40 needed.",
         status: "Too few reports",
       },
     },
@@ -3312,7 +3332,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     "Adobe Photoshop": {
       "User feedback": {
         sentence:
-          "Hacker News returned only the newest 1,000 matches for one Photoshop search period, so we couldn’t verify the first comments after that date.",
+          "Hacker News capped the search starting March 10, 2023, leaving 29 verified Photoshop opinions, short of the 40 needed.",
         status: "Too few reports",
       },
     },

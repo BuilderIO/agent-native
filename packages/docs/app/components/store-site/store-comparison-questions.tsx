@@ -1,10 +1,8 @@
-import { IconChevronDown } from "@tabler/icons-react";
-
 import { reviewFor } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { Highlights } from "./store-highlights";
 import { evidenceUrl } from "./store-photo-report-data";
-import { QuestionColumns } from "./store-question-columns";
+import { GuideQuestion, QuestionColumns } from "./store-question-columns";
 import { appsQuestions } from "./store-questions-apps";
 import { artsQuestions } from "./store-questions-arts";
 import { docsQuestions } from "./store-questions-docs";
@@ -467,18 +465,7 @@ export function ComparisonQuestions({ slug }: { slug: string }) {
       <QuestionColumns
         className="lg:grid-cols-2"
         items={items.map(([question, answer, label, href]) => (
-          <details
-            key={question}
-            className="group border-b border-[var(--b-border-subtle)]"
-          >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-lg leading-snug lg:py-4 lg:text-base [&::-webkit-details-marker]:hidden">
-              {question}
-              <IconChevronDown
-                size={18}
-                aria-hidden
-                className="shrink-0 group-open:rotate-180"
-              />
-            </summary>
+          <GuideQuestion key={question} question={question}>
             <div className="pb-6 leading-relaxed text-[var(--b-text-secondary)]">
               {answer.split("\n\n").map((paragraph) => (
                 <p key={paragraph} className="m-0 mb-3">
@@ -492,7 +479,7 @@ export function ComparisonQuestions({ slug }: { slug: string }) {
                 {label}
               </a>
             </div>
-          </details>
+          </GuideQuestion>
         ))}
       />
     </section>

@@ -465,7 +465,9 @@ function FeedbackPanel({
   count?: FeedbackCount | undefined;
   reports: Reports | undefined;
 }) {
-  const explanation = product.cells.at(3)?.reason?.sentence;
+  const explanation = product.cells
+    .at(3)
+    ?.reason?.sentence?.replaceAll("'", "’");
   const summary = reports && feedbackSummary(reports);
   if (!reports || !summary?.counts)
     return <p className={line}>{explanation ?? copy.fewReports}</p>;
