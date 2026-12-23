@@ -46,6 +46,11 @@ export const opendaw: AppGuide = {
   },
   takeaway:
     "**Choose openDAW for beats and arrangements built around its own instruments.** Use the website to record a voice or play a MIDI keyboard. **Keep Ableton Live if you rely on VST plug-ins or assemble a vocal from several takes.**",
+  method: [
+    [
+      "Ableton Live sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+  ],
   original: "ableton-live",
   stories: [
     {

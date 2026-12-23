@@ -1805,8 +1805,8 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             ))}
           </nav>
           {english &&
-            guideData(guide.slug)
-              ?.method?.split("\n\n")
+            (guideData(guide.slug)?.method ?? page.originalScores?.standard)
+              ?.split("\n\n")
               .map((paragraph) => (
                 <p key={paragraph} className="m-0 max-w-[80ch] leading-relaxed">
                   <Highlights text={paragraph} />

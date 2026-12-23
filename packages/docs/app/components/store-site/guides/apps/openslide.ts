@@ -50,6 +50,9 @@ export const openslide: AppGuide = {
     "Open Slide’s grades cover features, compatibility and development. The features grade gives partial credit for tasks that have limits or need a mod. The mods for skipping slides and printing handouts work in the Agent-Native Store edition. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. We tried importing one PowerPoint file in the Store edition. Our other information about that edition comes from its source code. We checked the other features against the makers’ documentation and Open Slide’s code. We didn’t ask an agent to write slides, so what we say about that comes from Open Slide’s documentation and its users. We grade development after six full months. We count how many of the last 12 full months had a dated release, starting with the first full month after launch for newer apps. Quotes come from Open Slide’s public issue list, where people go when something breaks, and don’t affect a grade.",
   method: [
     [
+      "PowerPoint sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
       "We removed PowerPoint’s Features grade because we couldn’t confirm four features, including opening decks with macros and printing handouts.",
     ],
     [

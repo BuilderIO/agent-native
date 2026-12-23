@@ -87,6 +87,9 @@ export const shotcut: AppGuide = {
     "Shotcut’s user feedback comes from Linux app store reviews and Hacker News.",
   method: [
     [
+      "Premiere Pro sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
       "We opened three finished projects in Shotcut’s window on a Mac and looked through its menus, tools and filters. It crashed on us once, while panels were being moved. We haven’t edited a whole film in it by hand. We tried the seven files in Shotcut 26.11.15 on Linux, and the Final Cut Pro 7 XML again on Windows. Open File turns that one away, because ",
       {
         text: "Shotcut’s code accepts only its own kind of XML",

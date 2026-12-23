@@ -63,7 +63,7 @@ export const notecraft: AppGuide = {
   takeaway:
     "**Try NoteCraft’s desktop app if you mostly type and want your notes in local files.** Keep OneNote if you annotate slides or share notebooks with other people.",
   feedback:
-    "NoteCraft’s Features grade is a C because the edition in our Store loses your notes when you close the tab. Recording sound and locking sections with a password also need the desktop app.\n\nNoteCraft’s public list of bug reports is never scored, because people go there when something breaks.",
+    "NoteCraft gets a C for Features because the edition we offer loses notes when you close the tab. That edition also lacks audio recording and section locks.\n\nNoteCraft’s public list of bug reports is never scored, because people go there when something breaks.",
   original: "onenote",
   studies: {},
   stories: [
@@ -171,6 +171,12 @@ export const notecraft: AppGuide = {
     history: "",
   },
   method: [
+    [
+      "We removed OneNote’s Features grade because we couldn’t confirm 13 features, including audio recording and password protection.",
+    ],
+    [
+      "We couldn’t verify a full year of dated releases for OneNote, so we removed its Development grade.",
+    ],
     [
       "For other file formats, see ",
       {
