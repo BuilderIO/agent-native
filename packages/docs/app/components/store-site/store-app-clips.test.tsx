@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, render } from "@testing-library/react";
+import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
@@ -9,6 +9,7 @@ import { AppDetail } from "./store-apps";
 import { appScreenshots, featuredApps } from "./store-content";
 import { featuredTiles } from "./store-palettes";
 import { PromoTile } from "./store-tiles";
+import { StoreVideo } from "./store-video";
 
 const { appClip } = vi.hoisted(() => ({
   appClip: vi.fn<() => AppClip | undefined>(),
@@ -23,6 +24,8 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
 afterEach(() => {
   cleanup();
   appClip.mockReset();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 const clip = {
@@ -100,4 +103,49 @@ it("plays the clip in ordinary tiles and leaves the large Featured card still", 
   expect(card.querySelector("img")?.getAttribute("src")).toBe(
     photocraft().shots[0]?.src,
   );
+});
+
+it("hides the still only while a playing clip covers it", () => {
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      observe() {}
+      disconnect() {}
+    },
+  );
+  vi.stubGlobal("matchMedia", () =>
+    Object.assign(new EventTarget(), { matches: false }),
+  );
+  const media = HTMLMediaElement.prototype;
+  vi.spyOn(media, "pause").mockReturnValue();
+  vi.spyOn(media, "load").mockReturnValue();
+  vi.spyOn(media, "paused", "get").mockReturnValue(false);
+  const { container } = render(
+    <StoreVideo clip={clip} poster={clip.poster} alt={clip.alt} />,
+  );
+  const video = container.querySelector("video");
+  const still = container.querySelector("img");
+  if (!video || !still) throw new Error("Missing clip");
+  let presentFrame = () => {};
+  Object.assign(video, {
+    requestVideoFrameCallback: (callback: () => void) => {
+      presentFrame = callback;
+      return 1;
+    },
+  });
+  video.setAttribute("src", "blob:clip");
+  const hidden = () => still.classList.contains("opacity-0");
+  const play = () => {
+    fireEvent.playing(video);
+    expect(hidden()).toBe(false);
+    act(() => presentFrame());
+    expect(hidden()).toBe(true);
+  };
+  play();
+  fireEvent.pause(video);
+  expect(hidden()).toBe(false);
+  play();
+  // The player empties the video when the clip fails to load.
+  fireEvent.emptied(video);
+  expect(hidden()).toBe(false);
 });

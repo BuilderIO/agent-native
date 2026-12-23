@@ -115,7 +115,7 @@ it("plays Darkroom in the main image slot and keeps its poster link separate fro
   expect(
     container.querySelectorAll(`img[src="${detail.screenshot}"]`),
   ).toHaveLength(1);
-  const player = videos[0]?.parentElement;
+  const player = videos[0]?.parentElement?.parentElement;
   expect(player?.querySelector("a")?.getAttribute("href")).toBe(
     detail.screenshot,
   );
@@ -451,9 +451,11 @@ it.each([720, 800])(
       />,
     );
     const video = container.querySelector("video");
-    expect(
-      Number.parseFloat(video?.parentElement?.style.aspectRatio ?? ""),
-    ).toBeCloseTo(1280 / height);
+    // oracle-change: the video sits in a layer that clips it to the frame.
+    const frame = video?.parentElement?.parentElement;
+    expect(Number.parseFloat(frame?.style.aspectRatio ?? "")).toBeCloseTo(
+      1280 / height,
+    );
     expect(video?.getAttribute("src")).toBeNull();
     expect(video?.preload).toBe("none");
     expect(video?.loop).toBe(true);
