@@ -918,6 +918,11 @@ export function reduceAgentEvent(
     currentRun &&
     isTerminalRunStatus(currentRun.status) &&
     !isExpectedTerminalFollowup(currentRun.status, event) &&
+    !(
+      !hasTerminalEvent &&
+      event.type === "run.status" &&
+      event.status === currentRun.status
+    ) &&
     (currentRun.status !== "failed" || hasTerminalEvent)
   ) {
     return thread;
