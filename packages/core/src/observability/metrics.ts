@@ -314,8 +314,8 @@ export interface GenAiChatMetric {
   outputTokens?: number;
 }
 
-// Error codes are thrower-supplied strings, so only HTTP statuses and the
-// closed trouble-cause set reach the label; everything else stays `_OTHER`.
+// Error codes are thrower-supplied strings, so only HTTP statuses, the closed
+// trouble-cause set, and explicitly recognized codes reach the label.
 function boundedGenAiErrorType(errorCode: string | undefined): string {
   const normalized = errorCode?.trim().toLowerCase();
   if (isBuilderCreditLimitErrorCode(normalized)) return "quota_exhausted";
