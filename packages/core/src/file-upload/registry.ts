@@ -20,7 +20,7 @@ export class FileUploadProviderUnavailableError extends Error {
   readonly errorCode = "file_upload_provider_unavailable";
   readonly statusCode = 503;
 
-  constructor(cause: Error) {
+  constructor(cause: unknown) {
     super("File upload provider status is temporarily unavailable.", {
       cause,
     });
@@ -118,6 +118,12 @@ export async function listFileUploadProviderStatusesForRequest(): Promise<
 
 export async function getActiveFileUploadProviderForRequest(): Promise<FileUploadProvider | null> {
   for (const provider of providers.values()) {
+    // The built-in provider's sync check only sees deployment configuration.
+    // Always require request authorization, even when explicitly registered.
+    if (provider === builderFileUploadProvider) {
+      if (provider.isConfigured()) break;
+      continue;
+    }
     if (provider.isConfigured()) return provider;
     if (provider.isConfiguredForRequest) {
       if (await provider.isConfiguredForRequest()) return provider;
@@ -146,25 +152,15 @@ export async function deleteUploadedFile(
   return provider.delete(input);
 }
 
-export async function uploadFile(
-  input: FileUploadInput,
-): Promise<FileUploadResult | null> {
+export async function uploadFile({
+  reportBuilderReauthorization,
+  ...input
+}: FileUploadInput & {
+  reportBuilderReauthorization?: boolean;
+}): Promise<FileUploadResult | null> {
   let provider: FileUploadProvider | null;
   try {
     provider = await getActiveFileUploadProviderForRequest();
-    if (!provider) {
-      const { getBuilderUploadCredentialStatus } = await import("./status.js");
-      const status = await getBuilderUploadCredentialStatus();
-      if (status.builderUploadConfigured) {
-        provider = builderFileUploadProvider;
-      } else if (status.builderReauthorizationRequired) {
-        const { ActionContractError } = await import("../action.js");
-        throw new ActionContractError("Builder.io needs to be reconnected.", {
-          errorCode: "builder_oauth_reauthorization_required",
-          statusCode: 400,
-        });
-      }
-    }
   } catch (error) {
     const { McpOAuthRefreshUnavailableError } =
       await import("../mcp-client/oauth-client.js");
@@ -175,6 +171,32 @@ export async function uploadFile(
   }
 
   if (provider) return provider.upload(input);
+
+  // A refresh may have completed since selection. Preserve the null contract
+  // for queue and legacy callers that cannot surface reconnect guidance.
+  const { canAuthorizeBuilderApiRequest, hasStoredBuilderApiOAuthGrant } =
+    await import("../server/builder-api-auth.js");
+  const { BUILDER_ASSETS_WRITE_SCOPE } =
+    await import("../server/builder-oauth.js");
+  let authorized: boolean;
+  let reconnect = false;
+  try {
+    authorized = await canAuthorizeBuilderApiRequest(
+      BUILDER_ASSETS_WRITE_SCOPE,
+    );
+    if (!authorized && reportBuilderReauthorization)
+      reconnect = await hasStoredBuilderApiOAuthGrant();
+  } catch (error) {
+    throw new FileUploadProviderUnavailableError(error);
+  }
+  if (authorized) return builderFileUploadProvider.upload(input);
+  if (reconnect) {
+    const { ActionContractError } = await import("../action.js");
+    throw new ActionContractError("Builder.io needs to be reconnected.", {
+      errorCode: "builder_oauth_reauthorization_required",
+      statusCode: 400,
+    });
+  }
 
   if (!warnedFallbackRef.value) {
     warnedFallbackRef.value = true;

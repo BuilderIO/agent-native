@@ -8,6 +8,7 @@ import { encryptSecretValue } from "../secrets/crypto.js";
 import { runWithRequestContext } from "../server/request-context.js";
 import {
   ATTACHMENT_ERROR_CODES,
+  attachmentFailureDetails,
   attachmentFailureToError,
   describeAttachmentFailure,
   isAttachmentArgumentFailure,
@@ -437,6 +438,24 @@ describe("typed failures", () => {
       },
     },
     {
+      name: "a nested deployment credential was rejected",
+      run: async () => {
+        const ref = await mint();
+        provider.readError = new Error("wrapped", {
+          cause: {
+            errorCode: "builder_credentials_rejected",
+            credentialSource: "legacy",
+          },
+        });
+        return resolveAttachment(ref, scope);
+      },
+      expected: {
+        status: "storageUnavailable",
+        reason: "misconfigured",
+        whoCanFix: "operator",
+      },
+    },
+    {
       name: "the provider times out reading",
       run: async () => {
         const ref = await mint();
@@ -532,6 +551,19 @@ describe("what ends the turn", () => {
       whoCanFix: "self_resolving",
     },
   ];
+
+  it("requires a reconnect before replaying the request", () => {
+    const failure = {
+      status: "storageUnavailable",
+      reason: "builder_reconnect_required",
+      whoCanFix: "user",
+    } as const;
+    expect(isRetryableAttachmentFailure(failure)).toBe(false);
+    expect(attachmentFailureDetails(failure)).toMatchObject({
+      retryable: false,
+      whoCanFix: "user",
+    });
+  });
 
   it("treats only storageUnavailable as retryable", () => {
     for (const failure of FAILURES) {

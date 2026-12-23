@@ -166,11 +166,16 @@ export function isAttachmentRef(value: unknown): value is AttachmentRef {
   );
 }
 
-/** Retryable means the same ref can succeed later; nothing else qualifies. */
+/** Reconnecting is a prerequisite, not a retry of the same request. */
 export function isRetryableAttachmentFailure(
   failure: AttachmentFailure,
-): failure is StorageUnavailable {
-  return failure.status === "storageUnavailable";
+): failure is StorageUnavailable & {
+  reason: Exclude<StorageUnavailableReason, "builder_reconnect_required">;
+} {
+  return (
+    failure.status === "storageUnavailable" &&
+    failure.reason !== "builder_reconnect_required"
+  );
 }
 
 function storageUnavailable(
@@ -193,24 +198,28 @@ function storageUnavailable(
   };
 }
 
-/**
- * The Builder connection behind storage is dead (revoked or expired grant,
- * rejected key). Retrying cannot help; only the user
- * reconnecting Builder can.
- */
-export function isBuilderReconnectRequiredError(error: unknown): boolean {
-  let current: unknown = error;
+/** A rejected deployment credential cannot be repaired by reconnecting OAuth. */
+export function builderStorageRecovery(
+  error: unknown,
+): "reconnect" | "operator" | undefined {
+  let current = error;
   for (let depth = 0; depth < 4 && current; depth++) {
-    const code = (current as { errorCode?: unknown }).errorCode;
+    const { errorCode, credentialSource, cause } = current as {
+      errorCode?: unknown;
+      credentialSource?: unknown;
+      cause?: unknown;
+    };
+    if (errorCode === "builder_oauth_reauthorization_required")
+      return "reconnect";
+    if (errorCode === "builder_credentials_rejected")
+      return credentialSource === "oauth" ? "reconnect" : "operator";
     if (
-      code === "builder_oauth_reauthorization_required" ||
-      code === "builder_credentials_rejected"
-    ) {
-      return true;
-    }
-    current = (current as { cause?: unknown }).cause;
+      errorCode === "builder_storage_configuration" ||
+      errorCode === "app_secret_unreadable"
+    )
+      return "operator";
+    current = cause;
   }
-  return false;
 }
 
 function classifyStorageError(
@@ -228,10 +237,13 @@ function classifyStorageError(
       case "not_configured":
         return storageUnavailable("misconfigured", filename);
       case "unavailable":
-        return storageUnavailable("provider_unavailable", filename);
+        break;
     }
   }
-  if (isBuilderReconnectRequiredError(error)) {
+  const recovery = builderStorageRecovery(error);
+  if (recovery === "operator")
+    return storageUnavailable("misconfigured", filename);
+  if (recovery === "reconnect") {
     return storageUnavailable("builder_reconnect_required", filename);
   }
   // An error nobody typed says nothing about the file; do not call it gone.

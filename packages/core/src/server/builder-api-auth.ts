@@ -402,6 +402,16 @@ export async function resolveBuilderApiAuthorization(
   requiredScope?: BuilderOAuthPermissionScope,
   options: { forceRefresh?: boolean } = {},
 ): Promise<string> {
+  return (
+    await resolveBuilderApiAuthorizationWithSource(requiredScope, options)
+  ).authorization;
+}
+
+/** Keep provenance for recovery guidance without doing a second credential read. */
+export async function resolveBuilderApiAuthorizationWithSource(
+  requiredScope?: BuilderOAuthPermissionScope,
+  options: { forceRefresh?: boolean } = {},
+): Promise<Pick<BuilderRequestAuthorization, "authorization" | "source">> {
   const resolved = await resolveBuilderRequestAuthorization({
     requiredScope,
     forceRefresh: options.forceRefresh,
@@ -412,7 +422,7 @@ export async function resolveBuilderApiAuthorization(
       statusCode: 400,
     });
   }
-  return resolved.authorization;
+  return { authorization: resolved.authorization, source: resolved.source };
 }
 
 export async function hasBuilderApiCredentialCustody(): Promise<boolean> {

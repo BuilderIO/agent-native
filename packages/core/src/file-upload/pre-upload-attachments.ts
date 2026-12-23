@@ -3,7 +3,7 @@ import {
   isSpreadsheetDocument,
   parseSpreadsheetDocument,
 } from "../ingestion/spreadsheet.js";
-import { isBuilderReconnectRequiredError } from "../private-blob/attachment-ref.js";
+import { builderStorageRecovery } from "../private-blob/attachment-ref.js";
 import { parseBase64DataUrl } from "../shared/data-url.js";
 import { normalizeImageMediaType } from "./attachment-bytes.js";
 import {
@@ -220,6 +220,7 @@ function buildStorageStatusLines(args: {
   providerMissing: boolean;
   uploadFailed: boolean;
   builderReconnectRequired: boolean;
+  storageMisconfigured: boolean;
   genericUploadFailed: boolean;
   genericUploadError: string | undefined;
   readableWithoutStorage: string[];
@@ -267,6 +268,10 @@ function buildStorageStatusLines(args: {
     );
   }
 
+  if (args.storageMisconfigured)
+    body.push(
+      "File storage is configured incorrectly. Ask the deployment operator to check the storage connection before trying again.",
+    );
   if (args.genericUploadFailed) {
     body.push(
       `A configured object-storage provider failed to upload an attachment${args.genericUploadError ? `: ${escapeXmlAttr(args.genericUploadError)}` : "."}`,
@@ -307,6 +312,7 @@ export async function preUploadAttachments(opts: {
   let providerMissing = false;
   let uploadFailed = false;
   let builderReconnectRequired = false;
+  let storageMisconfigured = false;
   let genericUploadFailed = false;
   let genericUploadError: string | undefined;
   let uploadError: string | undefined;
@@ -592,6 +598,7 @@ export async function preUploadAttachments(opts: {
 
     try {
       const result = await uploadFile({
+        reportBuilderReauthorization: true,
         data: bytes,
         filename: att.name,
         mimeType,
@@ -634,7 +641,10 @@ export async function preUploadAttachments(opts: {
       att.storageRequired = true;
       att.storageUploadFailed = true;
       uploadFailed = true;
-      if (isBuilderReconnectRequiredError(err)) {
+      const recovery = builderStorageRecovery(err);
+      if (recovery === "operator") {
+        storageMisconfigured = true;
+      } else if (recovery === "reconnect") {
         att.storageReconnectRequired = true;
         builderReconnectRequired = true;
       } else {
@@ -644,13 +654,13 @@ export async function preUploadAttachments(opts: {
         ).slice(0, 500);
       }
       recordStorageGap(att);
-      uploadError ??= (err instanceof Error ? err.message : String(err)).slice(
-        0,
-        500,
-      );
+      if (!recovery)
+        uploadError ??= (
+          err instanceof Error ? err.message : String(err)
+        ).slice(0, 500);
       console.warn(
         "[agent-native] pre-upload of chat attachment failed:",
-        err instanceof Error ? err.message : String(err),
+        recovery ?? (err instanceof Error ? err.message : String(err)),
       );
     }
   }
@@ -720,6 +730,7 @@ export async function preUploadAttachments(opts: {
           providerMissing,
           uploadFailed,
           builderReconnectRequired,
+          storageMisconfigured,
           genericUploadFailed,
           genericUploadError,
           readableWithoutStorage,
@@ -735,6 +746,7 @@ export async function preUploadAttachments(opts: {
         providerMissing,
         uploadFailed,
         builderReconnectRequired,
+        storageMisconfigured,
         genericUploadFailed,
         genericUploadError,
         readableWithoutStorage,

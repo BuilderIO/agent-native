@@ -7,7 +7,7 @@ const resolveBuilderApiAuthorizationMock = vi.hoisted(() => vi.fn());
 const resolveBuilderRequestAuthorizationMock = vi.hoisted(() => vi.fn());
 
 vi.mock("../server/builder-api-auth.js", () => ({
-  resolveBuilderApiAuthorization: resolveBuilderApiAuthorizationMock,
+  resolveBuilderApiAuthorizationWithSource: resolveBuilderApiAuthorizationMock,
   resolveBuilderRequestAuthorization: resolveBuilderRequestAuthorizationMock,
 }));
 
@@ -58,7 +58,10 @@ describe("builderFileUploadProvider", () => {
       privateKey: "bpk-secret",
       publicKey: "public-key",
     });
-    resolveBuilderApiAuthorizationMock.mockResolvedValue("Bearer bpk-secret");
+    resolveBuilderApiAuthorizationMock.mockResolvedValue({
+      authorization: "Bearer bpk-secret",
+      source: "legacy",
+    });
     resolveBuilderRequestAuthorizationMock.mockResolvedValue({
       token: "bpk-secret",
       authorization: "Bearer bpk-secret",
@@ -278,8 +281,14 @@ describe("builderFileUploadProvider", () => {
 
   it("refreshes the access token and retries once when the signed-URL request gets 401", async () => {
     resolveBuilderApiAuthorizationMock
-      .mockResolvedValueOnce("Bearer revoked-token")
-      .mockResolvedValueOnce("Bearer fresh-token");
+      .mockResolvedValueOnce({
+        authorization: "Bearer revoked-token",
+        source: "oauth",
+      })
+      .mockResolvedValueOnce({
+        authorization: "Bearer fresh-token",
+        source: "oauth",
+      });
     fetchMock
       .mockResolvedValueOnce(errorResponse(401, "Unauthorized"))
       .mockResolvedValueOnce(
@@ -318,8 +327,14 @@ describe("builderFileUploadProvider", () => {
 
   it("marks a 401 after a real refresh as rejected Builder credentials", async () => {
     resolveBuilderApiAuthorizationMock
-      .mockResolvedValueOnce("Bearer revoked-token")
-      .mockResolvedValueOnce("Bearer also-refused");
+      .mockResolvedValueOnce({
+        authorization: "Bearer revoked-token",
+        source: "oauth",
+      })
+      .mockResolvedValueOnce({
+        authorization: "Bearer also-refused",
+        source: "oauth",
+      });
     fetchMock.mockResolvedValue(errorResponse(401, "Unauthorized"));
 
     await expect(
@@ -331,6 +346,7 @@ describe("builderFileUploadProvider", () => {
     ).rejects.toMatchObject({
       status: 401,
       errorCode: "builder_credentials_rejected",
+      credentialSource: "oauth",
     });
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
@@ -347,6 +363,7 @@ describe("builderFileUploadProvider", () => {
     ).rejects.toMatchObject({
       status: 401,
       errorCode: "builder_credentials_rejected",
+      credentialSource: "legacy",
     });
     expect(resolveBuilderApiAuthorizationMock).toHaveBeenCalledTimes(2);
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -357,9 +374,10 @@ describe("builderFileUploadProvider", () => {
       privateKey: "btk-rejected-key",
       publicKey: "public-key",
     });
-    resolveBuilderApiAuthorizationMock.mockResolvedValue(
-      "Bearer btk-rejected-key",
-    );
+    resolveBuilderApiAuthorizationMock.mockResolvedValue({
+      authorization: "Bearer btk-rejected-key",
+      source: "legacy",
+    });
     fetchMock.mockResolvedValue(errorResponse(401, "Unauthorized"));
 
     await expect(
@@ -371,6 +389,7 @@ describe("builderFileUploadProvider", () => {
     ).rejects.toMatchObject({
       status: 401,
       errorCode: "builder_credentials_rejected",
+      credentialSource: "legacy",
     });
     expect(resolveBuilderApiAuthorizationMock).toHaveBeenCalledTimes(2);
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -378,8 +397,14 @@ describe("builderFileUploadProvider", () => {
 
   it("refreshes and retries the small-file upload path on 401", async () => {
     resolveBuilderApiAuthorizationMock
-      .mockResolvedValueOnce("Bearer revoked-token")
-      .mockResolvedValueOnce("Bearer fresh-token");
+      .mockResolvedValueOnce({
+        authorization: "Bearer revoked-token",
+        source: "oauth",
+      })
+      .mockResolvedValueOnce({
+        authorization: "Bearer fresh-token",
+        source: "oauth",
+      });
     fetchMock
       .mockResolvedValueOnce(errorResponse(401, "Unauthorized"))
       .mockResolvedValueOnce(
@@ -402,9 +427,10 @@ describe("builderFileUploadProvider", () => {
   });
 
   it("includes the target space when uploading with a personal access token", async () => {
-    resolveBuilderApiAuthorizationMock.mockResolvedValue(
-      "Bearer btk-agent-native",
-    );
+    resolveBuilderApiAuthorizationMock.mockResolvedValue({
+      authorization: "Bearer btk-agent-native",
+      source: "legacy",
+    });
     resolveBuilderCredentialsDetailedMock.mockResolvedValue({
       privateKey: "btk-agent-native",
       publicKey: "space-agent-native",
@@ -437,7 +463,10 @@ describe("builderFileUploadProvider", () => {
   });
 
   it("rejects a credential scope mismatch instead of substituting another PAT", async () => {
-    resolveBuilderApiAuthorizationMock.mockResolvedValue("Bearer btk-user");
+    resolveBuilderApiAuthorizationMock.mockResolvedValue({
+      authorization: "Bearer btk-user",
+      source: "legacy",
+    });
     resolveBuilderCredentialsDetailedMock.mockResolvedValue({
       privateKey: "btk-org",
       publicKey: "space-org",
@@ -457,9 +486,10 @@ describe("builderFileUploadProvider", () => {
 
   it("propagates credential lookup failures instead of reporting a missing space", async () => {
     const lookupError = new Error("secrets store unavailable");
-    resolveBuilderApiAuthorizationMock.mockResolvedValue(
-      "Bearer btk-agent-native",
-    );
+    resolveBuilderApiAuthorizationMock.mockResolvedValue({
+      authorization: "Bearer btk-agent-native",
+      source: "legacy",
+    });
     resolveBuilderCredentialsDetailedMock.mockResolvedValue({
       privateKey: "btk-agent-native",
       publicKey: "space-agent-native",

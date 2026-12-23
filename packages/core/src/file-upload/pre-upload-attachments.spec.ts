@@ -1004,13 +1004,41 @@ describe("preUploadAttachments", () => {
   });
 
   it.each([
-    "builder_oauth_reauthorization_required",
-    "builder_credentials_rejected",
+    { errorCode: "builder_credentials_rejected", credentialSource: "legacy" },
+    { errorCode: "builder_credentials_rejected" },
+    { errorCode: "app_secret_unreadable" },
   ])(
-    "instructs the agent to reconnect Builder rather than retry (%s)",
-    async (errorCode) => {
+    "directs storage configuration failures to the operator (%j)",
+    async (details) => {
       uploadFileMock.mockRejectedValue(
-        Object.assign(new Error("untrusted detail"), { errorCode }),
+        Object.assign(new Error("untrusted detail"), details),
+      );
+      const att = makeImageAtt();
+      const result = await preUploadAttachments({
+        attachments: [att],
+        ownerEmail: "user@example.com",
+      });
+      expect(att.storageReconnectRequired).toBeUndefined();
+      expect(result.injectedText).toContain("deployment operator");
+      expect(result.injectedText).not.toMatch(
+        /Retry the upload|reconnected|untrusted detail/,
+      );
+    },
+  );
+
+  it.each([
+    { errorCode: "builder_oauth_reauthorization_required" },
+    {
+      cause: {
+        errorCode: "builder_credentials_rejected",
+        credentialSource: "oauth",
+      },
+    },
+  ])(
+    "instructs the agent to reconnect Builder rather than retry (%j)",
+    async (details) => {
+      uploadFileMock.mockRejectedValue(
+        Object.assign(new Error("untrusted detail"), details),
       );
       const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
       try {
