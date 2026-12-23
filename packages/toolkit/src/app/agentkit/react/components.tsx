@@ -7801,6 +7801,7 @@ export interface AgentKitComposerProps extends Omit<
     | "modelTriggerLabel"
     | "showMissingApiKeySetup"
     | "setupCardVisible"
+    | "hideProviderStatusNotice"
     | "onModelConnectionRequiredChange"
     | "contextUsageSlot"
     | "attachmentsEnabled"
@@ -8040,6 +8041,7 @@ export function AgentKitComposer({
   agentEngineSource,
   showMissingApiKeySetup,
   setupCardVisible,
+  hideProviderStatusNotice,
   onModelConnectionRequiredChange,
   contextUsageSlot,
   attachmentsEnabled,
@@ -8994,6 +8996,7 @@ export function AgentKitComposer({
             agentEngineSource,
             showMissingApiKeySetup,
             setupCardVisible,
+            hideProviderStatusNotice,
             onModelConnectionRequiredChange,
             contextUsageSlot,
             layoutVariant,

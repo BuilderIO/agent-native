@@ -828,7 +828,7 @@ describe("agent chat queued-message route", () => {
     const h3App = await mountResourceRoutes();
     const setupRequired = Object.assign(new Error("Connect AI first"), {
       statusCode: 403,
-      data: { code: "AGENT_CHAT_AI_SETUP_REQUIRED" },
+      data: { code: "AGENT_CHAT_AI_SETUP_REQUIRED", state: "missing" },
     });
     setupGateMocks.requireAgentChatAiSetup.mockRejectedValueOnce(setupRequired);
     threadStoreMocks.resolveThreadAccess.mockResolvedValue({
@@ -863,7 +863,7 @@ describe("agent chat queued-message route", () => {
     const h3App = await mountResourceRoutes();
     const setupRequired = Object.assign(new Error("Connect AI first"), {
       statusCode: 403,
-      data: { code: "AGENT_CHAT_AI_SETUP_REQUIRED" },
+      data: { code: "AGENT_CHAT_AI_SETUP_REQUIRED", state: "missing" },
     });
     let setupScope: string | undefined;
     setupGateMocks.requireAgentChatAiSetup.mockImplementationOnce(async () => {
