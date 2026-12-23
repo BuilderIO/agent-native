@@ -88,6 +88,7 @@ const noFiles = new Set([
   "claude-code",
   "conductor",
   "datagrip",
+  "gmail",
   "google-chrome",
   "manus",
   "tableplus",

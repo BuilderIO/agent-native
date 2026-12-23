@@ -39,12 +39,6 @@
     "counted": 12,
     "released": 7
   },
-  "Agent-Native Calendar": {
-    "source": "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar/changelog",
-    "first": "2026-03-14",
-    "counted": 8,
-    "released": 6
-  },
   "Agent-Native Clips": {
     "source": "https://github.com/BuilderIO/agent-native/tree/main/templates/clips/changelog",
     "first": "2026-04-17",
@@ -55,12 +49,6 @@
     "source": "https://github.com/BuilderIO/agent-native/tree/main/templates/design/changelog",
     "first": "2026-04-27",
     "counted": 7,
-    "released": 6
-  },
-  "Agent-Native Mail": {
-    "source": "https://github.com/BuilderIO/agent-native/tree/main/templates/mail/changelog",
-    "first": "2026-03-15",
-    "counted": 8,
     "released": 6
   },
   "Amplitude": {

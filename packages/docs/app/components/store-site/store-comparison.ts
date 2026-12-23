@@ -32,6 +32,9 @@ export const modGuide = {
   example: "For example, try",
 };
 
+// Their source isn't public, so translated titles can't call them open source.
+const withoutPublicSource = new Set(["mail", "calendar"]);
+
 export function guideTitle(
   guide: Comparison,
   locale: string,
@@ -74,7 +77,11 @@ export function comparisonPage(
         primary && listed.length === 1
           ? locale === "en-US"
             ? primary.name + ", a free, open-source alternative to {{product}}"
-            : primary.name + " · " + store.freeAlternative
+            : primary.name +
+              " · " +
+              (withoutPublicSource.has(primary.id)
+                ? "{{product}}"
+                : store.freeAlternative)
           : copy.title,
       )
     : copy.hub;
