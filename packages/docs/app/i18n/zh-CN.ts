@@ -470,6 +470,12 @@ const zhCN = {
       "audacity-tame-sibilance": "抑制齿音",
     },
     modSummaries: {
+      "mailspring-check-recipients":
+        "适用于已安装 Mailspring 的用户。发送前检查是否会回复所有人，并可改为仅回复发件人。",
+      "mailspring-palette":
+        "适用于已安装 Mailspring 的用户。输入操作并将其应用到所选邮件。",
+      "mailspring-smart-followups":
+        "适用于已安装 Mailspring 的用户。标记发出后仍未收到回复的会话，一键推迟提醒或起草跟进邮件。",
       "drawdb-copy-join": "复制两个表之间最短的 SQL JOIN。",
       "drawdb-find-unindexed-keys": "查找没有匹配索引的外键。",
       "stackedit-paste-table":

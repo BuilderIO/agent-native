@@ -505,6 +505,12 @@ const arSA = {
       "audacity-tame-sibilance": "تخفيف الصفير",
     },
     modSummaries: {
+      "mailspring-check-recipients":
+        "لمن سبق لهم تثبيت Mailspring. تحقّق قبل الإرسال مما إذا كان ردّك موجّهًا إلى المجموعة كلها، وغيّر المستلم إلى المرسل وحده.",
+      "mailspring-palette":
+        "لمن سبق لهم تثبيت Mailspring. اكتب إجراءً وطبّقه على الرسالة المحددة.",
+      "mailspring-smart-followups":
+        "لمن سبق لهم تثبيت Mailspring. حدّد المحادثات التي لم يصلك ردّ عليها بعد، وأجّل التذكير أو أنشئ مسودة متابعة بنقرة واحدة.",
       "drawdb-copy-join": "انسخ أقصر عبارة ربط SQL بين جدولين.",
       "drawdb-find-unindexed-keys":
         "اعثر على المفاتيح الخارجية التي ليس لها فهرس مطابق.",

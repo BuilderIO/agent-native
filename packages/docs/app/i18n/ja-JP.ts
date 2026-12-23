@@ -517,6 +517,12 @@ const jaJP = {
       "audacity-tame-sibilance": "歯擦音を抑える",
     },
     modSummaries: {
+      "mailspring-check-recipients":
+        "Mailspring をインストール済みの方へ。全員への返信になっていることに気づいたら、送信前に宛先を差出人だけに変更できます。",
+      "mailspring-palette":
+        "Mailspring をインストール済みの方へ。操作を入力して、選択したメッセージに適用できます。",
+      "mailspring-smart-followups":
+        "Mailspring をインストール済みの方へ。送信後に返信がないスレッドを確認し、ワンクリックで通知を延期したり、フォローアップの下書きを作成したりできます。",
       "drawdb-copy-join": "2 つのテーブル間の最短の SQL JOIN をコピーします。",
       "drawdb-find-unindexed-keys":
         "一致するインデックスがない外部キーを見つけます。",

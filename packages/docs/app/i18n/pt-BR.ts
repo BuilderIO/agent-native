@@ -527,6 +527,12 @@ const ptBR = {
       "audacity-tame-sibilance": "Domar a sibilância",
     },
     modSummaries: {
+      "mailspring-check-recipients":
+        "Para quem já tem o Mailspring instalado. Veja se você está respondendo ao grupo inteiro e mude para apenas o remetente antes de enviar.",
+      "mailspring-palette":
+        "Para quem já tem o Mailspring instalado. Digite uma ação e aplique-a à mensagem selecionada.",
+      "mailspring-smart-followups":
+        "Para quem já tem o Mailspring instalado. Identifique conversas sem resposta. Com um clique, adie o lembrete ou escreva uma mensagem de acompanhamento.",
       "drawdb-copy-join": "Copie o JOIN SQL mais curto entre duas tabelas.",
       "drawdb-find-unindexed-keys":
         "Encontre chaves estrangeiras sem um índice correspondente.",

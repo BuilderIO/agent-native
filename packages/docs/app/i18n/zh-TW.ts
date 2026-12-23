@@ -474,6 +474,12 @@ const messages = {
       "audacity-tame-sibilance": "抑制齒音",
     },
     modSummaries: {
+      "mailspring-check-recipients":
+        "適用於已安裝 Mailspring 的使用者。寄出前確認是否會回覆所有人，並可改為只回覆寄件者。",
+      "mailspring-palette":
+        "適用於已安裝 Mailspring 的使用者。輸入操作並套用到選取的郵件。",
+      "mailspring-smart-followups":
+        "適用於已安裝 Mailspring 的使用者。標示寄出後尚未收到回覆的對話，一鍵延後提醒或撰寫追蹤郵件草稿。",
       "drawdb-copy-join": "複製兩個表之間最短的 SQL JOIN。",
       "drawdb-find-unindexed-keys": "查找沒有匹配索引的外鍵。",
       "stackedit-paste-table":

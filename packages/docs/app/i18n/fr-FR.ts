@@ -531,6 +531,12 @@ const frFR = {
       "audacity-tame-sibilance": "Atténuer les sifflantes",
     },
     modSummaries: {
+      "mailspring-check-recipients":
+        "Pour les personnes qui ont déjà installé Mailspring. Repérez les réponses destinées à tout le groupe et choisissez de répondre uniquement à l’expéditeur avant l’envoi.",
+      "mailspring-palette":
+        "Pour les personnes qui ont déjà installé Mailspring. Saisissez une action et appliquez-la au message sélectionné.",
+      "mailspring-smart-followups":
+        "Pour les personnes qui ont déjà installé Mailspring. Repérez les conversations restées sans réponse. En un clic, reportez le rappel ou préparez une relance.",
       "drawdb-copy-join":
         "Copiez la jointure SQL la plus courte entre deux tables.",
       "drawdb-find-unindexed-keys":

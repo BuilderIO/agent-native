@@ -516,6 +516,12 @@ const koKR = {
       "audacity-tame-sibilance": "치찰음 줄이기",
     },
     modSummaries: {
+      "mailspring-check-recipients":
+        "Mailspring이 이미 설치된 경우에 사용할 수 있습니다. 전체 답장인지 확인하고 보내기 전에 받는 사람을 원래 보낸 사람으로만 변경하세요.",
+      "mailspring-palette":
+        "Mailspring이 이미 설치된 경우에 사용할 수 있습니다. 작업을 입력해 선택한 메시지에 적용하세요.",
+      "mailspring-smart-followups":
+        "Mailspring이 이미 설치된 경우에 사용할 수 있습니다. 보낸 뒤 답장이 없는 대화를 확인하고 클릭 한 번으로 알림을 미루거나 후속 메일 초안을 작성하세요.",
       "drawdb-copy-join": "두 테이블 사이의 가장 짧은 SQL JOIN을 복사하세요.",
       "drawdb-find-unindexed-keys":
         "일치하는 인덱스가 없는 외래 키를 찾으세요.",

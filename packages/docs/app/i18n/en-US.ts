@@ -529,6 +529,12 @@ const enUS = {
       "audacity-tame-sibilance": "Tame sibilance",
     },
     modSummaries: {
+      "mailspring-check-recipients":
+        "For existing Mailspring installs. Catch a reply headed to the whole group and switch to the sender before sending.",
+      "mailspring-palette":
+        "For existing Mailspring installs. Type an action and apply it to the selected message.",
+      "mailspring-smart-followups":
+        "For existing Mailspring installs. Flag sent threads still awaiting a reply with one-click snooze or follow-up draft.",
       "drawdb-copy-join": "Copy the shortest SQL join between two tables.",
       "drawdb-find-unindexed-keys":
         "Find foreign keys without a matching index.",

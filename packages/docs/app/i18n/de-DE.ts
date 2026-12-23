@@ -528,6 +528,12 @@ const deDE = {
       "audacity-tame-sibilance": "Zischlaute bändigen",
     },
     modSummaries: {
+      "mailspring-check-recipients":
+        "Für bestehende Mailspring-Installationen. Erkenne vor dem Senden, ob deine Antwort an alle geht, und antworte bei Bedarf nur dem Absender.",
+      "mailspring-palette":
+        "Für bestehende Mailspring-Installationen. Gib eine Aktion ein und wende sie auf die ausgewählte Nachricht an.",
+      "mailspring-smart-followups":
+        "Für bestehende Mailspring-Installationen. Finde gesendete Nachrichten ohne Antwort. Verschiebe die Erinnerung oder entwirf mit einem Klick eine Nachfrage.",
       "drawdb-copy-join":
         "Kopiere den kürzesten SQL-JOIN zwischen zwei Tabellen.",
       "drawdb-find-unindexed-keys":
