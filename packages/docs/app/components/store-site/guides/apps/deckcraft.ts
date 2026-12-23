@@ -97,8 +97,6 @@ export const deckcraft: AppGuide = {
         " · ",
         "Chart: ICS course, nesfit, GPL-3.0",
         " · ",
-        "PowerPoint pictures are our own screenshots.",
-        " · ",
         "DeckCraft shows a copy of each deck shortened to eight slides.",
         " · ",
         {

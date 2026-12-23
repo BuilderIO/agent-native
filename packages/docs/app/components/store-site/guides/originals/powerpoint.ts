@@ -107,7 +107,7 @@ export const powerpoint: OriginalGuide = {
           text: "“Expanding Our View”, NASA and STScI",
           href: "https://svs.gsfc.nasa.gov/14175",
         },
-        " · Chart: ICS course, nesfit, GPL-3.0 · Text: Caliptra workshop, CHIPS Alliance, Apache-2.0 · PowerPoint pictures are our own screenshots.",
+        " · Chart: ICS course, nesfit, GPL-3.0 · Text: Caliptra workshop, CHIPS Alliance, Apache-2.0",
       ],
     },
   ],
