@@ -230,17 +230,12 @@ export const figma: GuideData = {
     {
       name: "OpenPencil",
       love: "**A stand-in for Figma.** One person uses it in place of Figma and says it works fine for their needs.",
-      miss: "**Clickable prototypes and speed.** One reviewer says to look elsewhere if you need clickable flows today. Another person found it “very laggy”.",
+      miss: "**Speed.** One person found OpenPencil “very laggy” for their work.",
       quotes: [
         {
           text: "I've been using OpenPencil as a drop-in replacement for Figma and it works fine for my needs.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=49926018",
-        },
-        {
-          text: "…clickable flows and frame transitions aren't shipped yet, they're on the roadmap, but if that's part of your workflow today, this isn't the tool for it.",
-          source: "XDA Developers, 2026",
-          href: "https://www.xda-developers.com/after-years-on-figma-finally-found-free-alternative-id-actually-switch-to/",
         },
         {
           text: "I tried openpencil, it feels very laggy and overall distracting for the purpose I have in mind.",
