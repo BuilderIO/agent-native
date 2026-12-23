@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { comparedFiles } from "./guides/formats";
 import {
   feedbackSummary,
+  type FeedbackCount,
   type FeedbackGap,
   type Reports,
 } from "./store-community-data";
@@ -24,6 +25,7 @@ import {
   gradeColumns,
   gradeCoverage,
   notCountedText,
+  countText,
   notGraded,
   overallValue,
   pendingText,
@@ -440,11 +442,13 @@ function FeedbackPanel({
   product,
   graded,
   gap = "few",
+  count,
   reports,
 }: {
   product: GradedProduct;
   graded: boolean;
   gap?: FeedbackGap | undefined;
+  count?: FeedbackCount | undefined;
   reports: Reports | undefined;
 }) {
   if (!reports) return <p className={line}>{copy.fewReports}</p>;
@@ -496,7 +500,7 @@ function FeedbackPanel({
         {graded ? (
           <p className={line}>{copy.share}</p>
         ) : (
-          <p className={line}>{gapText[gap]}</p>
+          <p className={line}>{count?.reason ?? gapText[gap]}</p>
         )}
       </div>
     </>
@@ -598,6 +602,7 @@ export function gradePanels({
             value: cell.value ?? null,
             standard: cell.standard,
             range: cell.range,
+            count: cell.count,
             href: cell.href,
           },
         ]
@@ -649,12 +654,13 @@ export function gradePanels({
       value: product.overall,
       standard: undefined,
       range: undefined,
+      count: undefined,
       soFar: overallValue(product).soFar,
       href: "#scoring",
       go: go.Overall ?? "",
       panel: <OverallPanel product={product} grades={grades} />,
     },
-    ...grades.map(({ label, value, standard, range, href }) => {
+    ...grades.map(({ label, value, standard, range, count, href }) => {
       // Nothing to jump to until the tests are on the page.
       const untested =
         value === null &&
@@ -666,6 +672,7 @@ export function gradePanels({
         value,
         standard,
         range,
+        count,
         soFar: undefined,
         href: "#" + target,
         go: (target === "scoring" ? copy.method : go[label]) ?? "",
@@ -676,12 +683,13 @@ export function gradePanels({
                 product={product}
                 graded={value !== null}
                 gap={feedback?.gap}
+                count={count}
                 reports={reports}
               />
             ) : (
               panels[label]
             )}
-            {value !== null && apart && (
+            {(value !== null || count) && apart && (
               <p className={line + " mt-1.5"}>{apart}</p>
             )}
           </>
@@ -709,31 +717,35 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
   return (
     <div>
       <div className="flex flex-wrap gap-x-9 gap-y-4">
-        {graded.map(({ label, value, standard, range, soFar, ...rest }) => (
-          <GradeLink
-            key={label}
-            name={props.product.name}
-            label={label}
-            className="block rounded"
-            {...rest}
-          >
-            <span aria-hidden className={"block text-xs leading-5 " + muted}>
-              {label}
-            </span>
-            <span className="mt-0.5 flex min-h-7 items-center">
-              {value === null ? (
-                <span className="text-sm">{notGraded}</span>
-              ) : (
-                <Grade
-                  value={value}
-                  standard={Boolean(standard)}
-                  range={range}
-                  soFar={soFar}
-                />
-              )}
-            </span>
-          </GradeLink>
-        ))}
+        {graded.map(
+          ({ label, value, standard, range, count, soFar, ...rest }) => (
+            <GradeLink
+              key={label}
+              name={props.product.name}
+              label={label}
+              className="block rounded"
+              {...rest}
+            >
+              <span aria-hidden className={"block text-xs leading-5 " + muted}>
+                {label}
+              </span>
+              <span className="mt-0.5 flex min-h-7 items-center">
+                {value === null ? (
+                  <span className="text-sm">
+                    {count ? countText(count) : notGraded}
+                  </span>
+                ) : (
+                  <Grade
+                    value={value}
+                    standard={Boolean(standard)}
+                    range={range}
+                    soFar={soFar}
+                  />
+                )}
+              </span>
+            </GradeLink>
+          ),
+        )}
       </div>
       {since && <p className={line + " mt-2"}>{since}</p>}
     </div>

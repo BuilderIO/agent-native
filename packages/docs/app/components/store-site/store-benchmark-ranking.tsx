@@ -12,6 +12,7 @@ import {
   doesNotApply,
   inTest,
   notCounted,
+  countText,
   notGraded,
   pendingText,
   rankApps,
@@ -440,6 +441,8 @@ function Row({
               </>
             ) : i === 1 && !r.compares ? (
               <span className={fine}>{doesNotApply}</span>
+            ) : field === "User feedback" && r.feedbackCount ? (
+              <span className={fine}>{countText(r.feedbackCount)}</span>
             ) : (
               <span className={fine}>
                 <span aria-hidden>—</span>

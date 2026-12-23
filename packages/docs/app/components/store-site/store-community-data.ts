@@ -3,7 +3,7 @@ import recounts from "../../../scripts/store-evidence/community/december/feedbac
 import type { Feedback, Fieldwork } from "./store-fieldwork";
 import { display, letterGrade } from "./store-grade";
 import { evidenceUrl } from "./store-photo-report-data";
-import { notGraded } from "./store-scoring";
+import { countText, notGraded } from "./store-scoring";
 
 type Id = keyof typeof counts;
 export const pilotIds: Partial<Record<string, Id>> = {
@@ -161,6 +161,7 @@ export function currentReports<T extends Reports>(
           ...source,
           counts: triple(source.counts, name),
           ...("rechecked" in rest && { rechecked: true }),
+          ...("finalCheck" in rest && { finalCheck: true }),
         }),
       ),
       href: undefined,
@@ -253,16 +254,19 @@ export function feedbackMarkdown({
     [feedbackLabels.miss, miss],
   ].flatMap(([label, body]) => (body ? [`**${label}**\n\n${body}`] : []));
   const { text, plus, phoneNote } = feedbackSummary(reports);
-  const { score } = benchmarkFeedback(reports.sources);
+  const { score, count } = benchmarkFeedback(reports.sources);
   const names = reports.sources.map(({ label }) => label).join(", ");
   return [
     [
-      score === null
-        ? notGraded
-        : letterGrade(score) + " (" + display(score) + ")",
+      score !== null
+        ? letterGrade(score) + " (" + display(score) + ")"
+        : count
+          ? countText(count)
+          : notGraded,
       text + (plus ? ", " + plus : ""),
       ...(names ? ["Sources: " + names] : []),
     ].join(" · "),
+    ...(count ? [count.reason] : []),
     ...(phoneNote ? [phoneNote] : []),
     ...(topics.length ? topics : takeaway ? [takeaway] : []),
     ...quotes.map(
@@ -293,7 +297,10 @@ export function isSupportSource(label: string) {
   );
 }
 
-type Counted = Pick<Source, "label" | "counts" | "graded" | "rechecked">;
+type Counted = Pick<
+  Source,
+  "label" | "counts" | "graded" | "rechecked" | "finalCheck"
+>;
 /**
  * Why there’s no letter: too few reports in a full search, no full search yet,
  * a recheck underway, or sources that disagree.
@@ -301,6 +308,12 @@ type Counted = Pick<Source, "label" | "counts" | "graded" | "rechecked">;
 export type FeedbackGap = "few" | "unsearched" | "checking" | "split";
 
 const reportsNeeded = 40;
+/** What a page shows for enough checked reports that didn’t earn a letter. */
+export type FeedbackCount = { positive: number; total: number; reason: string };
+const countReasons = {
+  few: `A grade needs ${reportsNeeded} reports.`,
+  split: "The sources disagree too much for a grade.",
+};
 // Turn this on to take the letter away from every app that hasn’t been rechecked.
 export const lettersNeedRecheck: boolean = false;
 
@@ -309,7 +322,7 @@ function pool(sources: readonly Counted[]) {
     sources.reduce((sum, { counts }) => sum + (counts[i] ?? 0), 0),
   ) as [number, number, number];
   const total = positive + mixed + negative;
-  return { total, score: (100 * (positive + mixed / 2)) / total };
+  return { positive, total, score: (100 * (positive + mixed / 2)) / total };
 }
 const letterRank = (score: number) => "ABCD".indexOf(letterGrade(score));
 
@@ -332,14 +345,27 @@ export function benchmarkFeedback(sources: readonly Counted[]): {
   total: number;
   score: number | null;
   gap?: FeedbackGap;
+  /** Only for reports that passed every check, when there’s no letter. */
+  count?: FeedbackCount;
 } {
   const all = pool(sources);
   if (sources.some(({ rechecked }) => rechecked)) {
-    if (all.total < reportsNeeded)
-      return { total: all.total, score: null, gap: "few" };
-    return swayedByOneSource(sources, all.score)
-      ? { total: all.total, score: null, gap: "split" }
-      : all;
+    const { positive, total, score } = all;
+    const gap =
+      total < reportsNeeded
+        ? "few"
+        : swayedByOneSource(sources, score)
+          ? "split"
+          : undefined;
+    if (!gap) return { total, score };
+    const counts =
+      total >= enoughReports && sources.every(({ finalCheck }) => finalCheck);
+    return {
+      total,
+      score: null,
+      gap,
+      ...(counts && { count: { positive, total, reason: countReasons[gap] } }),
+    };
   }
   const counted = lettersNeedRecheck
     ? []

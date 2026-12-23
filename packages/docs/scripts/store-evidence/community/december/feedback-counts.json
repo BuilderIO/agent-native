@@ -224,6 +224,7 @@
   },
   "Arc": {
     "rechecked": true,
+    "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
@@ -1201,6 +1202,7 @@
   },
   "LightCraft": {
     "rechecked": true,
+    "finalCheck": true,
     "sources": [
       {
         "label": "Bluesky",
@@ -1553,6 +1555,7 @@
   },
   "ONLYOFFICE Document Editor": {
     "rechecked": true,
+    "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",

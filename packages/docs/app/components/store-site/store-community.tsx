@@ -12,6 +12,7 @@ import {
 import { DataDate } from "./store-data-date";
 import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
+import { countText } from "./store-scoring";
 
 const colors = ["bg-emerald-300", "bg-amber-200", "bg-rose-300"];
 const labels = ["positive", "mixed", "negative"];
@@ -64,6 +65,7 @@ export function UserFeedback({
   level?: "h3" | "h4";
 }) {
   const { sources, love, miss, takeaway, quotes = [], href } = reports;
+  const { score, count } = benchmarkFeedback(sources);
   const [open, setOpen] = useState(false);
   const panel = id + "-more";
   const Label = Heading === "h3" ? "h4" : "h5";
@@ -87,9 +89,14 @@ export function UserFeedback({
         <Heading className="mt-0 mb-3 flex items-center gap-2.5 text-base font-medium">
           {icon}
           {article.people + name}
-          <Grade value={benchmarkFeedback(sources).score} />
+          <Grade value={score} />
         </Heading>
         <FeedbackBar reports={reports} />
+        {count && (
+          <p className="mt-2 mb-0 text-sm text-[var(--b-text-secondary)]">
+            {countText(count) + ". " + count.reason}
+          </p>
+        )}
         {sources.length > 0 && (
           <p className="mt-2 mb-0 text-sm text-[var(--b-text-secondary)]">
             {article.from}

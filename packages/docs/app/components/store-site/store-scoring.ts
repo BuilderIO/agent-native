@@ -1,6 +1,6 @@
 import type { guideScores } from "../../lib/store-report.server";
 import { guideData } from "./guides/comparisons";
-import type { FeedbackGap } from "./store-community-data";
+import type { FeedbackCount, FeedbackGap } from "./store-community-data";
 import { development } from "./store-development";
 import {
   borderline,
@@ -54,6 +54,9 @@ export function overallWeights(left = notCounted): Weights {
 }
 export const defaults = overallWeights();
 export const notGraded = "Not yet graded";
+/** Stands in for a User feedback grade when enough reports earn no letter. */
+export const countText = ({ positive, total }: FeedbackCount) =>
+  `${positive} of ${total} positive`; // i18n-ignore: English comparison guides.
 export const discontinued = "No longer available";
 type FeatureRow = {
   id?: string;
@@ -265,12 +268,16 @@ export const rankingFields = ({
   benchmarkFields.filter(
     (field, i) =>
       !notCounted.includes(field) ||
+      ranked.some(
+        ({ feedbackCount }) => field === "User feedback" && feedbackCount,
+      ) ||
       [...ranked, ...testing].some(({ values }) => values[i] != null),
   );
 
 export type OriginalScores = {
   name?: string | undefined;
   feedbackGap?: FeedbackGap | undefined;
+  feedbackCount?: FeedbackCount | undefined;
   features: number | null;
   performance: number | null;
   /** Set when the speed grade is borderline. */
@@ -286,6 +293,8 @@ export type GradeValue = {
   value: number | null | undefined;
   applies?: boolean;
   gap?: FeedbackGap | undefined;
+  /** How many reports are positive, when they earn no letter. */
+  count?: FeedbackCount | undefined;
   gone?: boolean | undefined;
   /** A borderline speed grade’s lowest and highest score. */
   range?: ScoreRange | undefined;
@@ -352,7 +361,11 @@ export function originalValues(
       { value: values[0], gone },
       { value: files, applies: scores?.compares ?? true, standard },
       { value: scores?.performance, range: scores?.performanceRange, gone },
-      { value: scores?.feedback, gap: scores?.feedbackGap },
+      {
+        value: scores?.feedback,
+        gap: scores?.feedbackGap,
+        count: scores?.feedbackCount,
+      },
       { value: values[3], gone },
     ],
   };
@@ -375,7 +388,11 @@ export function appValues(
       { value: features },
       { value: files, applies: result?.compares ?? true },
       { value: speed, range: result?.performanceRange },
-      { value: feedback, gap: result?.feedbackGap },
+      {
+        value: feedback,
+        gap: result?.feedbackGap,
+        count: result?.feedbackCount,
+      },
       { value: project },
     ],
   };
@@ -511,6 +528,12 @@ const everyGrade = (product: ProductGrades): GradeValue[] => [
   ...product.cells,
 ];
 
+/** A letter, or a count of reports in its place. */
+const hasResult = (cell?: {
+  value?: GradeValue["value"];
+  count?: GradeValue["count"];
+}) => cell?.value != null || cell?.count !== undefined;
+
 /**
  * Says why a page with one alternative leaves User feedback out when only the
  * original has that grade.
@@ -523,10 +546,10 @@ export function feedbackNote(products: ProductGrades[]) {
   const original = products.find((product) => product.original);
   if (!app?.name || others.length > 1 || !original) return;
   const own = feedback(app);
-  if (own?.value != null || feedback(original)?.value == null) return;
-  if (own?.gap === "few")
+  if (!own || hasResult(own) || !hasResult(feedback(original))) return;
+  if (own.gap === "few")
     return `${app.name} doesn’t have enough user reports for a grade.`;
-  if (own?.gap === "unsearched")
+  if (own.gap === "unsearched")
     return `We’re still collecting user reports for ${app.name}.`;
 }
 
@@ -560,12 +583,12 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
       original: product.original,
     }));
     const graded = items.some(
-      ({ value, original }) =>
-        value != null && (!original || withOriginal.includes(label)),
+      (item) =>
+        hasResult(item) && (!item.original || withOriginal.includes(label)),
     );
     const applies = items.some((item) => item.applies !== false);
     const shown = applies && (graded || alwaysShown.includes(label));
-    const some = items.some(({ value }) => value != null);
+    const some = items.some(hasResult);
     return {
       label,
       shown,
@@ -614,6 +637,7 @@ export function gradeText({
   soFar,
   testing,
   range,
+  count,
 }: GradeValue) {
   if (value != null && soFar) return display(value) + "/100 so far";
   return value == null
@@ -623,7 +647,9 @@ export function gradeText({
         ? doesNotApply
         : testing
           ? inTest
-          : notGraded
+          : count
+            ? countText(count)
+            : notGraded
     : letterGrade(value) +
         " · " +
         (standard ? setsTheStandard : display(value) + "/100") +

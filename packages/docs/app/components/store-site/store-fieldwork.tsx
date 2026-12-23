@@ -39,6 +39,8 @@ export type Feedback = {
     graded?: boolean;
     /** Collected and labeled again under the final grade rule. */
     rechecked?: boolean;
+    /** Passed the last check too, so a page can show its count without a grade. */
+    finalCheck?: boolean;
   }[];
   bugReports?: Record<string, number>;
   love?: string;
