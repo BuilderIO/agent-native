@@ -300,9 +300,9 @@ export const todoist: GuideData = {
     ],
     [
       "Can I move my tasks out of Todoist?",
-      "Yes. Super Productivity and Vikunja both import them directly. You can also save each project as a spreadsheet file.",
-      "Todoist’s guide to exporting a project",
-      "https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN",
+      "Yes. Super Productivity and Vikunja both import them directly. Super Productivity connects to your Todoist account with a key you copy from Todoist, so a CSV file won’t work there. You can still save each project as a CSV file to keep as a copy.",
+      "How to switch from Todoist to Super Productivity",
+      "https://super-productivity.com/compare/todoist-vs-super-productivity/",
     ],
     [
       "Does Super Productivity work on iPhone?",
