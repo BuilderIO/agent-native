@@ -127,10 +127,9 @@ export const dropboxAlternatives: AlternativesGuide = {
         "Syncthing is a free, open-source app that keeps folders in sync on devices you choose.",
       good: "**Your drives set the storage limit.** You choose which devices get each folder, and you can set one to receive changes without sending any back.",
       bad: "**Two devices have to be online together to sync.** If you close your laptop too soon, the changes wait. Syncthing has no download link to send a client.",
-      slides: [],
       review: {
         intro:
-          "Syncthing’s setup guide starts with two devices. Give each one the other’s ID, then choose a folder to share. You can keep editing the files in their usual apps.",
+          "We used a script to pair two copies of Syncthing 2.2.0 on one Mac and share three folders. We called the two copies Studio and Laptop. Studio appears as “Studio Mac” in the pictures. A blank test JPEG and its caption matched on both copies. We added a draft to a receive-only folder on Laptop. Eleven seconds after the draft was added, it was absent from Studio.",
         good: [
           "**Your files stay on your devices.** Syncthing says it encrypts transfers, even when a relay has to pass the data along.",
           "**There’s no storage subscription.** Your drives set the limit. Share a photo library with your desktop and leave it off your laptop if space is tight.",

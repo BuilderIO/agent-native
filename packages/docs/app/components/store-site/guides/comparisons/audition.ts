@@ -45,11 +45,11 @@ export const audition: GuideData = {
         id: "recording",
         name: "Recording a new take",
         values: ["verified", "verified", "partial"],
-        note: "The desktop version of SoundCraft from its own site can record. The Store version can’t use a microphone.",
+        note: "The Store installs SoundCraft’s web edition, which can’t use a microphone. The desktop version from its own site can record.",
         sources: [
           "https://helpx.adobe.com/audition/desktop/importing-recording-and-playing/recording-audio.html",
           "https://www.audacityteam.org/manual/getting-started/make-your-first-recording",
-          "https://github.com/RustAudio/cpal/blob/e1612d5d98152f8dc2a62e1b51ef7cbf4f7f26b7/src/host/webaudio/mod.rs#L195-L200",
+          "https://github.com/BuilderIO/agent-native-desktop/blob/755c2be09fa2a83c428c486b9c72cb7bdf71db41/apps/desktop/src/electron/LauncherPackages.ts#L1145-L1146",
         ],
       },
       {
@@ -73,7 +73,7 @@ export const audition: GuideData = {
           "https://www.audacityteam.org/manual/getting-started/export-your-audio",
           "https://github.com/storytold/soundcraft",
         ],
-        note: "In our Linux test, SoundCraft’s mix export turned mono recordings into stereo files, with each side 3 dB lower. With mono export selected, Audacity kept the original level outside our edit.",
+        note: "In our Linux test, SoundCraft’s mix export turned mono recordings into stereo files, with each side 3 dB lower.",
         tested: [1, 2],
       },
       {
@@ -153,8 +153,8 @@ export const audition: GuideData = {
     },
     {
       name: "Audacity",
-      love: "**People love that Audacity is quick, free and always there.** It’s what many reach for to trim, clean up or record something, and plenty have used it for ten years or more.",
-      miss: "**They miss stability and a clearer layout.** People describe crashes and lost recordings, and some who tried Audacity 4 went back to version 3.",
+      love: "**People love that Audacity is quick, free and always there.** Some use it to trim, clean up or record audio, and several have used it for ten years or more.",
+      miss: "**People want more stability and a clearer layout.** They describe crashes and lost work. One person wanted to go back to version 3 after trying Audacity 4.",
       quotes: [
         {
           text: "It's probably the oldest piece of software I still use at least weekly. It's simple and just works, plus I can use on my Mac, Linux and Windows machines",
@@ -196,7 +196,7 @@ export const audition: GuideData = {
     ],
     [
       "Can I use my VST plug-ins?",
-      "**In Audacity from its own site, yes, if they’re VST3.** SoundCraft from its own site can load them too. SoundCraft users have reported very quiet playback on Mac and silent exports on Windows. Try a short export before mixing a whole show. The Store versions of both don’t load outside plug-ins.",
+      "**Audacity from its own site supports VST3.** The Store edition of Audacity leaves out outside plug-ins. SoundCraft documents VST3 support in its desktop app. Our test Mac had none installed when we checked its web edition, so we don’t know whether they work there.",
       "What Audacity 4 supports",
       "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.0",
     ],
@@ -216,5 +216,5 @@ export const audition: GuideData = {
   takeaway:
     "**Choose Audacity** if you record and clean up voices: podcasts, narration, lectures, interviews. For most of that work you won’t miss Audition.\n\n**Choose SoundCraft** if your recordings are already clean and you want to mix them properly with music.\n\n**Stay with Audition** if you rescue difficult recordings for a living, rely on particular plug-ins, or trade projects with a team that uses Adobe’s apps.",
   method:
-    "Audition, Audacity and SoundCraft were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from the makers’ own help pages. We combine firsthand opinions across sources. Bug trackers and support forums help us identify problems but don’t count toward a feedback grade.\n\nPerformance has no grade because the demanding jobs haven’t been timed on one Mac: opening an hour-long recording, limiting it and mixing twelve tracks. Audition sets the standard for its own .sesx files. Neither alternative has a compatibility grade yet because we haven’t tested moving separate WAV tracks from Audition. In SoundCraft, we mixed six voice clips and three pieces of music. We exported SoundCraft’s separate voice and music files from the command line.",
+    "The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited in Audacity opened in Audition with the edits intact. On Linux, we used Audacity 4.0.2 to make one second of each of 20 five-second mono recordings 3 dB quieter, then opened the WAV copies in Audition.\n\nAll 20 recordings we edited in SoundCraft’s web edition opened in Audition with the edits intact.\n\nAudition, Audacity and SoundCraft were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from the makers’ own help pages. We combine firsthand opinions across sources. Bug trackers and support forums help us identify problems but don’t count toward a feedback grade.\n\nThe Store installs SoundCraft’s web edition. On a Mac, we mixed six voice clips and three pieces of music. We exported the separate tracks with SoundCraft’s command-line tool.\n\nIn SoundCraft’s web edition (0.21.0), we made one second of each of 20 short mono recordings 3 dB quieter. We used Export Clips as Files and opened the WAV copies in Audition. We didn’t judge the sound by ear.",
 };
