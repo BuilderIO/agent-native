@@ -70,7 +70,6 @@ interface ReadinessSubscriber {
 
 interface AgentEngineReadinessStore {
   key: string;
-  setupHintKey: string;
   statusUrl: string;
   source?: AgentEngineReadinessSource;
   state: AgentEngineConfiguredState;
@@ -170,38 +169,29 @@ function normalizedHeaderEntries(headers: HeadersInit): [string, string[]][] {
     .map(([name, values]) => [name, values]);
 }
 
-function setupHintKeyFor(
-  statusUrl: string,
-  source: AgentEngineReadinessSource | undefined,
-  storeKey: string,
-): string {
-  if (
-    typeof window === "undefined" ||
-    (source?.fetch && source.fetch !== globalThis.fetch) ||
-    source?.headers ||
-    source?.credentials === "omit"
-  ) {
-    return storeKey;
-  }
-  const canonicalUrl = canonicalStatusUrl(statusUrl);
+function isSameOriginUrl(url: string): boolean {
+  if (typeof window === "undefined") return false;
   try {
-    if (new URL(canonicalUrl).origin === window.location.origin) {
-      return `same-origin:${canonicalUrl}`;
-    }
+    return new URL(url).origin === window.location.origin;
   } catch {
-    return storeKey;
+    return false;
   }
-  return storeKey;
 }
 
 function readinessSourceKey(
   statusUrl: string,
   source?: AgentEngineReadinessSource,
 ): string {
+  const canonicalUrl = canonicalStatusUrl(statusUrl);
   const fetcher = source?.fetch;
   const fetcherKey =
-    typeof fetcher === "function" ? sourceIdentityToken(fetcher) : null;
-  const credentials = source?.credentials ?? "same-origin";
+    typeof fetcher === "function" && fetcher !== globalThis.fetch
+      ? sourceIdentityToken(fetcher)
+      : null;
+  let credentials = source?.credentials ?? "same-origin";
+  if (credentials === "include" && isSameOriginUrl(canonicalUrl)) {
+    credentials = "same-origin";
+  }
   let headersKey = "";
   if (typeof source?.headers === "function") {
     // A header factory may return caller-specific auth. Keep its stores
@@ -214,12 +204,7 @@ function readinessSourceKey(
       headersKey = `headers:${sourceIdentityToken(source.headers as object)}`;
     }
   }
-  return JSON.stringify([
-    canonicalStatusUrl(statusUrl),
-    fetcherKey,
-    credentials,
-    headersKey,
-  ]);
+  return JSON.stringify([canonicalUrl, fetcherKey, credentials, headersKey]);
 }
 
 export function agentEngineStatusUrlForChatApi(apiUrl?: string): string {
@@ -258,12 +243,10 @@ function storeFor(
   const statusUrl =
     source?.statusUrl ?? agentNativePath(AGENT_ENGINE_STATUS_PATH);
   const key = readinessSourceKey(statusUrl, source);
-  const setupHintKey = setupHintKeyFor(statusUrl, source, key);
   let store = stores.get(key);
   if (!store) {
     store = {
       key,
-      setupHintKey,
       statusUrl,
       ...(source ? { source } : {}),
       state: "unknown",
@@ -287,16 +270,16 @@ function rememberLastAnswer(
   store: AgentEngineReadinessStore,
   answer: "configured" | "missing",
 ): void {
-  setLastAnswer(store.setupHintKey, answer);
+  setLastAnswer(store.key, answer);
   store.answerRevision += 1;
 }
 
 function setLastAnswer(
-  setupHintKey: string,
+  storeKey: string,
   answer: "configured" | "missing",
 ): void {
-  lastAnswersByKey.delete(setupHintKey);
-  lastAnswersByKey.set(setupHintKey, answer);
+  lastAnswersByKey.delete(storeKey);
+  lastAnswersByKey.set(storeKey, answer);
   while (lastAnswersByKey.size > MAX_READINESS_STORES) {
     const oldestKey = lastAnswersByKey.keys().next().value;
     if (oldestKey === undefined) break;
@@ -580,7 +563,7 @@ export function getAgentEngineSetupHint(
   return (
     store.state === "missing" ||
     (store.state === "unavailable" &&
-      lastAnswersByKey.get(store.setupHintKey) === "missing")
+      lastAnswersByKey.get(store.key) === "missing")
   );
 }
 
@@ -603,11 +586,9 @@ export function rememberAgentEngineSetupRefusal(
 ): void {
   installInvalidationEvents();
   if (session !== readinessSession) return;
-  const { setupHintKey } = storeFor(source);
-  setLastAnswer(setupHintKey, "missing");
-  for (const store of stores.values()) {
-    if (store.setupHintKey === setupHintKey) publish(store, store.state, true);
-  }
+  const store = storeFor(source);
+  setLastAnswer(store.key, "missing");
+  publish(store, store.state, true);
 }
 
 export function subscribeAgentEngineReadiness(

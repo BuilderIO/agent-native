@@ -154,7 +154,7 @@ describe("setup hint memory", () => {
 
     const sameOriginSource = { statusUrl };
     await expect(
-      ensureAgentEngineReadiness({ source: sameOriginSource }),
+      ensureAgentEngineReadiness({ source: sameOriginSource, fresh: true }),
     ).resolves.toBe("unavailable");
     expect(getAgentEngineSetupHint(sameOriginSource)).toBe(true);
 
@@ -163,6 +163,31 @@ describe("setup hint memory", () => {
       ensureAgentEngineReadiness({ source: anonymousSource }),
     ).resolves.toBe("unavailable");
     expect(getAgentEngineSetupHint(anonymousSource)).toBe(false);
+  });
+
+  it("gives every same-origin reader the newest answer, whichever credential mode asked", async () => {
+    const statusUrl = `${window.location.origin}/_agent-native/agent-engine/status`;
+    let chatEligible = false;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => response({ chatEligible })),
+    );
+    const home = { statusUrl };
+    const chat = { statusUrl, credentials: "include" as const };
+    await ensureAgentEngineReadiness({ source: home });
+    expect(getAgentEngineSetupHint(home)).toBe(true);
+    const homeListener = vi.fn();
+    const unsubscribe = subscribeAgentEngineReadiness(homeListener, {
+      source: home,
+    });
+
+    chatEligible = true;
+    await ensureAgentEngineReadiness({ source: chat, fresh: true });
+    unsubscribe();
+
+    expect(homeListener).toHaveBeenCalled();
+    expect(getAgentEngineReadiness(home)).toBe("configured");
+    expect(getAgentEngineSetupHint(home)).toBe(false);
   });
 
   it("keeps custom transports and headers out of same-origin hint sharing", async () => {

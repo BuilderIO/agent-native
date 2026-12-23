@@ -258,7 +258,7 @@ describe("useAgentEngineConfigured", () => {
 
       answer = unreadable;
       await expect(
-        ensureAgentEngineReadiness({ source: defaultSource }),
+        ensureAgentEngineReadiness({ source: defaultSource, fresh: true }),
       ).resolves.toBe("unavailable");
       expect(getAgentEngineSetupHint(defaultSource)).toBe(true);
     });
