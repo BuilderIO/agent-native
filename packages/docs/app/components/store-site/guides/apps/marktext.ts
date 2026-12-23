@@ -12,9 +12,9 @@ export const marktext: AppGuide = {
     "MarkText is a free Markdown editor for Mac, Windows and Linux that works much like Typora. After four quiet years, it’s being updated again.",
   verdict: {
     intro:
-      "MarkText gives you Typora’s idea for free: one clean page, with the Markdown symbols hidden until you need them. **It’s a pleasant place to write, but it can change parts of a file you never touched.** We used it on Linux, not on a Mac, because Apple hasn’t checked its Mac download.",
+      "MarkText gives you Typora’s idea for free. You write on one page, and many of the Markdown symbols disappear as you type. **It’s a pleasant place to write, but it can change parts of a file you never touched.** We used it on Linux, not on a Mac, because Apple hasn’t checked its Mac download.",
     good: [
-      "**The page stays clean while you write.** Headings, bold text, links and lists turned into finished text as we typed them. Put your cursor back on a word and its symbols return.",
+      "**Simple notes look finished as you write.** Headings, bold text, links and lists turned into finished text as we typed them. Put your cursor back on a word and its symbols return.",
       "**Code, formulas and diagrams appear in the page.** Colored code, equations and a flowchart all showed up right in the document.",
       "**It costs nothing, and it’s being updated again.** New versions have been coming out since May 2026, after more than four years without one. Typora costs $14.99 once, before tax.",
     ],
@@ -62,7 +62,7 @@ export const marktext: AppGuide = {
     "MarkText costs nothing and gives you Typora’s way of writing, and it can open several folders in one window. You give up a Mac app that Apple has checked. MarkText also sometimes changes text or spacing outside the part you edited. We haven’t run that test on Typora.",
   compatibility: {
     heading: "Can MarkText open my Typora files?",
-    body: "Yes. Both apps save ordinary Markdown files in your own folders, so there’s nothing to convert. **Try it on a copy first, because MarkText can change more of a file than you did.** Some extras are off until you turn them on in MarkText’s Markdown preferences, including footnotes, highlights, superscript and GitHub-style callouts. Keep pictures in the same place beside your files, so the links still work. New ones you paste go to MarkText’s own folder unless you choose one beside your notes in the settings. Your Typora theme stays behind.",
+    body: "Yes. Both apps save ordinary Markdown files in your own folders, so there’s nothing to convert. **Try it on a copy first, because MarkText can change more of a file than you did.** 7 of 20 test files looked right while you write, and 14 of 20 saved copies looked right in Typora. Two long files lost text in their tables, so keep a copy of the original. Some extras are off until you turn them on in MarkText’s Markdown preferences, including footnotes, highlights, superscript and GitHub-style callouts. Keep pictures in the same place beside your files, so the links still work. New ones you paste go to MarkText’s own folder unless you choose one beside your notes in the settings. Your Typora theme stays behind.",
     evidence: {
       label: "MarkText’s guide to Markdown",
       href: "https://marktext.me/docs/markdown-syntax",
@@ -179,10 +179,10 @@ export const marktext: AppGuide = {
       "We used MarkText 0.24.0 on Linux (Debian 13) in December 2026. We didn’t open it on a Mac, because Apple hasn’t checked its Mac download and we don’t switch off that protection to test an app. It may look or behave a little differently there.",
     ],
     [
-      "On Linux we wrote and changed sample notes, tried colored code, equations and a flowchart, made a table, pasted a picture, searched a folder and saved a web page. We also opened 20 public files from open-source projects, added two words to each title, saved them and used a command-line tool to compare every line. That test shows whether the text survives, not whether every page looks right, so MarkText has no grade for Compatibility. We have no results of our own for PDFs or Word documents, and we didn’t drag table rows. What we say about PDFs comes from MarkText’s guide. The spelling check marked neither of our two misspellings, and we couldn’t find out why, so try it on your own computer before you rely on it.",
+      "On Linux we wrote and changed sample notes, tried colored code, equations and a flowchart, made a table, pasted a picture, searched a folder and saved a web page. We also opened 20 public files from open-source projects, added two words to each title, saved them and used a command-line tool to compare every line. Then we compared pictures of the 20 files in MarkText and Typora, and opened the saved copies in Typora. A file passed only if it looked right in MarkText, its saved copy opened in Typora with our edit, and that copy looked right there. Where Typora itself drew a file wrong, we didn’t count it against MarkText. We have no results of our own for PDFs or Word documents, and we didn’t drag table rows. What we say about PDFs comes from MarkText’s guide. The spelling check marked neither of our two misspellings, and we couldn’t find out why, so try it on your own computer before you rely on it.",
     ],
     [
-      "We saw the missing table text ourselves, twice. What we say about unsaved edits lost in earlier versions comes from its users and its developers. The rest comes from MarkText’s guides, its code, its public bug reports and what people wrote on Hacker News and Bluesky. The focus mode picture is its maker’s and shows an older version. We used Typora 1.14.18 on a Mac in December 2026. We didn’t run the 20-file check on Typora.",
+      "We saw the missing table text ourselves, twice. What we say about unsaved edits lost in earlier versions comes from its users and its developers. The rest comes from MarkText’s guides, its code, its public bug reports and what people wrote on Hacker News and Bluesky. The focus mode picture is its maker’s and shows an older version. We used Typora 1.14.18 on a Mac in December 2026. We didn’t edit and save the 20 files in Typora, so we can’t say what it changes.",
     ],
     [
       "The report about the coast is made up, and so is its picture. The exhibition is a sample plan. The prints are real works by Katsushika Hokusai, from ",
@@ -265,7 +265,7 @@ export const marktext: AppGuide = {
     "daily-count":
       "Both count the words in a document. We found no daily total in MarkText 0.24.0’s code. Typora’s guide doesn’t mention one, and its code isn’t public, so we can’t rule it out.",
     "format-in-place":
-      "Both turn Markdown into finished text as you type, and show the symbols again when you edit some parts.",
+      "Both format your writing as you type. Some symbols stay visible, and others come back when you edit that part of the page.",
     tables:
       "MarkText can lose text from table rows wider than their headings. When we pasted two rows of tab-separated text into it, everything landed in one cell.",
     "export-word":
