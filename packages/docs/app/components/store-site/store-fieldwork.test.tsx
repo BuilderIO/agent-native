@@ -106,6 +106,12 @@ it("keeps sources and feature cells aligned with the products in each English gu
         if (/^Agent-Native (Mail|Calendar)$/.test(grid.apps[i] ?? ""))
           assert.match(url, /^$|^https:\/\/([a-z]+\.)?agent-native\.com(\/|$)/);
         // oracle-change: A guide with its own file leaves a source empty where it has none, but every row needs one.
+        // oracle-change: CapCut cites our own checks: the page's scoring section, or a picture we took.
+        else if (guide.slug === "capcut" && /^[#/]/.test(url))
+          assert.match(
+            url,
+            /^(#scoring|\/store-preview\/guides\/capcut\/[\w-]+\.webp)$/,
+          );
         else if (url || !guideData(guide.slug))
           assert.equal(new URL(url).protocol, "https:");
       }
@@ -243,14 +249,11 @@ it.each([
 
 it.each([
   // oracle-change: The Excel guide has no timing section until its new timings are measured.
-  "autocad",
-  "solidworks",
-  "substance-3d-painter",
+  // oracle-change: The checked AutoCAD, SOLIDWORKS and Substance 3D Painter guides have no timing section, because nothing in them is timed.
   // oracle-change: Gmail, Superhuman and Google Calendar tests covered older app versions and were removed.
   "loom",
   "outlook",
   // oracle-change: The checked Manus guide has no timing section at all, which is tested below.
-  "capcut",
   // oracle-change: The checked TinyPNG guide has no timing section, which is tested with the other photo guides.
 ])("keeps %s checks without publishing an ineligible timing", (slug) => {
   const data = storeFieldwork("en-US", slug);
@@ -276,10 +279,14 @@ it.each([
   "acrobat",
   "amplitude",
   "apple-notes",
+  "autocad",
+  "capcut",
   "notion",
   "onenote",
   "pitch",
   "powerpoint",
+  "solidworks",
+  "substance-3d-painter",
   "todoist",
 ])("publishes no timing or speed grade for %s", (slug) => {
   const data = storeFieldwork("en-US", slug);

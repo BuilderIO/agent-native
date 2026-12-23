@@ -29,6 +29,7 @@ function outsideReview(id: string, name: string, extra?: Partial<AppGuide>) {
     name,
     path: "/apps/reviews/" + id + "/",
     slides: [],
+    reports: shared.reports?.map((report) => ({ ...report, name })),
     ...extra,
   };
   reviews.push(review);

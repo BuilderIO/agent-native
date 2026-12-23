@@ -345,6 +345,7 @@ it.each(reviews.filter(({ id }) => storeApps.some((app) => app.id === id)))(
       const guide =
         {
           dbeaver: "tableplus",
+          filmcraft: "final-cut-pro",
           openslide: "pitch",
           univer: "google-sheets",
           zed: "cursor",

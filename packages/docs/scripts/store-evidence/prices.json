@@ -74,6 +74,11 @@
     "note": "Arc for Mac and Windows stopped working on December 22, 2026.",
     "url": "https://arc.net/"
   },
+  "ArmorPaint": {
+    "label": "$19 once",
+    "note": "One payment for the ready-made app. The source code is free to build yourself.",
+    "url": "https://armorpaint.org/download.html"
+  },
   "Audacity": {
     "label": "Free",
     "note": "The open-source desktop editor and recorder are free.",
@@ -189,6 +194,11 @@
     "note": "The file manager comes with macOS.",
     "url": "https://support.apple.com/guide/mac-help/mchlp2605/mac"
   },
+  "FreeCAD": {
+    "label": "Free",
+    "note": "The open-source 3D modeling app is free.",
+    "url": "https://www.freecad.org/downloads.php"
+  },
   "Ghostty": {
     "label": "Free",
     "note": "The desktop terminal is free under the MIT license.",
@@ -258,6 +268,11 @@
     "label": "Free",
     "note": "The desktop code editor is free under Apache 2.0.",
     "url": "https://github.com/lapce/lapce"
+  },
+  "LibreCAD": {
+    "label": "Free",
+    "note": "The open-source 2D drafting app is free.",
+    "url": "https://librecad.org/"
   },
   "LightCraft": {
     "label": "Free",
@@ -424,6 +439,11 @@
     "note": "Adobe Premiere single-app plan, annual commitment billed monthly.",
     "url": "https://www.adobe.com/products/premiere/plans.html"
   },
+  "QCAD Community": {
+    "label": "Free",
+    "note": "The Community edition is free. QCAD Professional, which opens DWG, costs $48 once.",
+    "url": "https://www.qcad.org/en/download"
+  },
   "RustyFiles": {
     "label": "Free",
     "note": "The MIT-licensed desktop file manager is free.",
@@ -449,7 +469,7 @@
     "note": "Open-source CAD application. No license fee for local use.",
     "url": "https://github.com/tangency-labs/solidcraft"
   },
-  "SolidWorks": {
+  "SOLIDWORKS": {
     "label": "$2,820/yr",
     "note": "SOLIDWORKS Design Standard, annual US commercial license for one user, excluding local taxes.",
     "url": "https://www.solidworks.com/how-to-buy/solidworks-design-plans-pricing"
@@ -628,5 +648,10 @@
     "label": "Free",
     "note": "Free and open source. The AI assistant uses your own key or a model on your computer.",
     "url": "https://github.com/genspark-ai/genoffice"
+  },
+  "Concat": {
+    "label": "Free",
+    "note": "The open-source desktop editor is free. It’s an early release.",
+    "url": "https://github.com/jub0t/Concat"
   }
 }

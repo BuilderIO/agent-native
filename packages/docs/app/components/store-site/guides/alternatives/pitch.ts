@@ -4,6 +4,8 @@ import type { AlternativesGuide } from "../types";
 export const pitchAlternatives: AlternativesGuide = {
   slug: "pitch",
   lead: "Pitch made good-looking team decks feel easy, and it tells you who read them. Open Slide has a stranger offer: your own AI agent builds the deck, and the result is a folder of files you own. Is that freedom, or just more work?",
+  overview:
+    "Pitch gives you designed templates, lets a team edit together and shows you who read the deck. Open Slide has no template gallery. Your AI agent writes the slides, and you keep the files. **It suits people who make decks on their own and already use Claude Code or Codex.**",
   original: {
     intro:
       "Pitch is an online presentation app for teams that send decks to investors, clients and partners.",

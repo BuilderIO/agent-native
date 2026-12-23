@@ -615,45 +615,36 @@ it.each(["capcut", "google-photos"])(
     expect(html.indexOf('id="recommendation"')).toBeGreaterThan(
       html.indexOf('id="reports"'),
     );
-    const perspective = page.reading?.perspective;
     const markdown = buildAlternativesPages(undefined).find(
       (entry) => entry.path === path,
     )?.markdown;
     assert.isDefined(markdown);
-    // oracle-change: The Google Photos guide brings its own recommendation and sources.
-    const [advice, source] =
+    // oracle-change: Both guides bring their own recommendation and sources.
+    const guide = guideData(slug);
+    assert.isDefined(guide?.takeaway);
+    expect(markdown).toContain(guide.takeaway);
+    const url =
       slug === "google-photos"
-        ? [
-            guideData(slug)?.takeaway,
-            "https://docs.immich.app/features/command-line-interface",
-          ]
-        : [perspective?.text, perspective?.source?.url];
-    assert.isDefined(advice);
-    assert.isDefined(source);
-    expect(markdown).toContain(advice);
-    expect(decodeHtml(html)).toContain(source);
-    expect(markdown).toContain(source);
+        ? "https://docs.immich.app/features/command-line-interface"
+        : "https://www.capcut.com/help/export-videos-in-capcut";
+    expect(html).toContain(url);
+    expect(markdown).toContain(url);
 
     expect(page.description).not.toContain("x64");
     expect(html).not.toContain("**");
     const opening = html.split("<h1")[0];
     // oracle-change: Each comparison opens with the product readers want to replace.
     expect(opening).toContain("/store-preview/brands/" + slug + ".png");
-    // oracle-change: CapCut readers see the optional Zoom clicks tool in the opening screenshot.
-    const heroSrc =
-      slug === "capcut"
-        ? "/store-preview/mods/filmcraft-zoom-clicks.webp"
-        : // oracle-change: The opening picture now shows the same screen as Immich's own section.
-          new Map(Object.entries(alternativesGuide(slug)?.apps ?? {}))
-            .get("immich")
-            ?.slides?.at(0)?.src;
+    // oracle-change: The opening picture is the first picture of the guide's first app.
+    const guidePage = alternativesGuide(slug);
+    const heroSrc = new Map(Object.entries(guidePage?.apps ?? {}))
+      .get(slug === "capcut" ? "concat" : "immich")
+      ?.slides?.at(0)?.src;
     assert.isDefined(heroSrc);
     const hero = html.indexOf('src="' + heroSrc);
     expect(firstAction).toBeLessThan(hero);
     expect(hero).toBeLessThan(table);
-    expect(html.slice(hero, table).includes("optional Zoom clicks mod")).toBe(
-      slug === "capcut",
-    );
+    expect(html.slice(hero, table)).not.toContain("optional Zoom clicks mod");
     // oracle-change: A single app has Get in its own section too, like every other app.
     expect(
       html.split("/download/#store=app/" + app.toLowerCase()),
