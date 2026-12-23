@@ -34,7 +34,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         "**It’s free on almost any device.** All you need is a Google account. Your sheets share its 15 GB of free storage with Gmail and Google Photos.",
       ],
       bad: [
-        "**Big sheets can get slow.** It’s one of the most common complaints. Some people blame formulas that pull in data from other files.",
+        "**Big sheets can get slow.** Some people notice delays when formulas pull in data from other files.",
         "**Working offline takes some setup.** You need Chrome or Microsoft Edge and an extension from Google, and it won’t work in a private window.",
         "**The AI costs extra, and people are split on it.** Gemini, Google’s AI, usually needs a paid plan. Some say it writes good formulas, and others say it gets things wrong.",
       ],
@@ -71,7 +71,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Why is my Google Sheet so slow?",
-          a: "Often it’s the size, or formulas such as IMPORTRANGE that pull in data from other files. Those are what people blame most. Try moving old rows to another file, and pasting finished results as plain values so they stop recalculating. Google’s limit is 20 million cells or 100 MB, and people describe slow sheets well below that.",
+          a: "Large sheets can slow down, especially when formulas such as IMPORTRANGE pull in data from other files. Try moving old rows to another file, and pasting finished results as plain values so they stop recalculating. Google’s limit is 20 million cells or 100 MB, and people describe slow sheets well below that.",
           sources: [
             [
               "Google’s file size limits",

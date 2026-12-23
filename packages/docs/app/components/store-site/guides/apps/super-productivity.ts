@@ -133,7 +133,7 @@ export const superProductivity: AppGuide = {
       kind: "images",
       id: "syncing-super-productivity",
       heading: "Will your Super Productivity tasks be on your phone?",
-      body: "This is where Super Productivity struggles. It has phone apps, but **you choose a sync service and set it up on each device**. Super Productivity suggests its own free one, which is still a test version. Dropbox and Nextcloud are the steadier choices. Todoist does all this when you sign in. Six people in our reports praise the syncing, but failures come up often in the bug reports we read. On an iPhone, a reminder set on your computer arrives only after you open the app. Two people using it on iOS report worse: one lost notes after updates, and one, on an older iOS, never got past the opening screen. It now needs iOS 16 or later. Keep a backup.",
+      body: "This is where Super Productivity struggles. It has phone apps, but **you choose a sync service and set it up on each device**. Super Productivity suggests its own free one, which is still a test version. Dropbox and Nextcloud are the steadier choices. Todoist does all this when you sign in. Some people praise the syncing. Others report problems on the project’s bug tracker. On an iPhone, a reminder set on your computer arrives only after you open the app. Two people using it on iOS report worse: one lost notes after updates, and one, on an older iOS, never got past the opening screen. It now needs iOS 16 or later. Keep a backup.",
       images: [
         {
           label: "Super Productivity sync choices",

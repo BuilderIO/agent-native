@@ -68,7 +68,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         "**Dark photos can be saved.** People praise its Denoise for making grainy, low-light shots usable again.",
       ],
       bad: [
-        "**The bill never ends.** It's $11.99 a month on Adobe's one-year plan, and going month to month with Adobe costs more. Price is what people complain about most.",
+        "**The bill never ends.** It's $11.99 a month on Adobe's one-year plan, and going month to month with Adobe costs more.",
         "**It can feel slow.** People report long waits even on capable computers.",
         "**Some people report crashes,** and a few, including phone users, say they lost edits.",
       ],
