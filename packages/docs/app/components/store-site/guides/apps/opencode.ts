@@ -263,7 +263,7 @@ export const opencode: AppGuide = {
     },
   },
   takeaway:
-    "**Switch to OpenCode if you want models beyond Claude**, want to keep code on your own computer, or want to stop paying for a plan you barely use. If you’re unsure, try one of its free models on a public project for a week.\n\n**Stay with Claude Code if you’re happy with Claude**, or want scheduled jobs that run while your computer is off without looking after a server. A Claude model wrote this review. Anthropic makes both Claude and Claude Code.",
+    "**Switch to OpenCode if you want models beyond Claude**, want to keep code on your own computer, or want to stop paying for a plan you barely use. If you’re unsure, try one of its free models on a public project for a week.\n\n**Stay with Claude Code if you’re happy with Claude**, or want scheduled jobs that run while your computer is off without looking after a server.",
   activity:
     "**OpenCode is changing very quickly.** Its public code went from about 1,100 changes in June 2026 to about 4,700 in November. The count includes automated changes. New features arrive fast, and version 2 shows the other side of that: some regular users didn’t like what changed.",
   method: [
@@ -295,6 +295,9 @@ export const opencode: AppGuide = {
       " are a research preview.",
     ],
     ["All the pictures are the makers’ own. Some show earlier models."],
+    [
+      "A Claude model wrote this review, and Gemini and Muse models helped sort the user reviews. Claude’s maker, Anthropic, also makes Claude Code, and Google and Meta make coding agents too.",
+    ],
   ],
   original: "claude-code",
   studies: {},

@@ -159,5 +159,8 @@ export const mail: AppGuide = {
     [
       "Compatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.",
     ],
+    [
+      "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.",
+    ],
   ],
 };
