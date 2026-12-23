@@ -6,6 +6,7 @@ import {
   getRequestOrgId,
   buildDeepLink,
 } from "@agent-native/core/server";
+import { getRequestContext } from "@agent-native/core/server/request-context";
 import { track } from "@agent-native/core/tracking";
 import { normalizeDashboardConfig } from "@agent-native/toolkit/dashboard/dashboard-config-normalization";
 import {
@@ -1103,7 +1104,7 @@ export default defineAction({
       .min(1)
       .optional()
       .describe(
-        `${expectedUpdatedAtDescription("dashboard")} Applies to every mode; with \`ops\` or \`panelOrder\` it turns off the re-read-and-reapply merge, and agent or CLI \`ops\` calls must send it. Omit only for a brand-new dashboard or a one-shot in-app write that isn't derived from a prior read; an agent save without it is still rejected if the dashboard changed while the save was being verified.`,
+        `${expectedUpdatedAtDescription("dashboard")} Applies to every mode; with \`ops\` or \`panelOrder\` it turns off the re-read-and-reapply merge, and \`ops\` calls outside the verified app UI must send it. Omit only for a brand-new dashboard or a one-shot in-app write that isn't derived from a prior read; an agent save without it is still rejected if the dashboard changed while the save was being verified.`,
       ),
     idempotencyKey: idempotencyKeyArg,
     allowEmptyResult: z
@@ -1177,9 +1178,16 @@ export default defineAction({
       },
     });
     guard.requireKey();
-    if (args.ops !== undefined && agentCaller && !guard.expectedUpdatedAt) {
+    if (
+      args.ops !== undefined &&
+      !guard.expectedUpdatedAt &&
+      !(
+        actionContext?.caller === "frontend" &&
+        getRequestContext()?.provenUiRequest === true
+      )
+    ) {
       fail(
-        "`ops` edit panels by array index, which shifts when the dashboard changes, so an agent or CLI call without expectedUpdatedAt is refused and nothing was saved. " +
+        "`ops` edit panels by array index, which shifts when the dashboard changes, so a call outside the verified app UI without expectedUpdatedAt is refused and nothing was saved. " +
           "Use `mutate-dashboard` for existing dashboard edits: its typed operations and `code` address panels by stable id. " +
           "Only when the user explicitly asked for raw JSON-pointer ops, read the dashboard with `get-sql-dashboard` and resend with expectedUpdatedAt set to its updatedAt.",
         { errorCode: "expected_updated_at_required", statusCode: 400 },

@@ -1,3 +1,4 @@
+import { runWithRequestContext } from "@agent-native/core/server/request-context";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -289,7 +290,7 @@ describe("update-dashboard saves that outlive their read", () => {
       },
     ];
 
-    it.each(["tool", "cli", "automation"] as const)(
+    it.each(["tool", "cli", "automation", "http", "frontend"] as const)(
       "rejects unfenced %s pointer ops and points it at mutate-dashboard",
       async (caller) => {
         save(dashboard(panel("a")));
@@ -310,7 +311,7 @@ describe("update-dashboard saves that outlive their read", () => {
       },
     );
 
-    it.each(["tool", "cli", "automation"] as const)(
+    it.each(["tool", "cli", "automation", "http", "frontend"] as const)(
       "does not reapply fenced %s pointer ops over a dashboard that changed",
       async (caller) => {
         save(dashboard(panel("a")));
@@ -333,7 +334,7 @@ describe("update-dashboard saves that outlive their read", () => {
       },
     );
 
-    it.each(["tool", "cli", "automation"] as const)(
+    it.each(["tool", "cli", "automation", "http", "frontend"] as const)(
       "applies fenced %s pointer ops to the version they were read from",
       async (caller) => {
         save(dashboard(panel("a")));
@@ -347,12 +348,37 @@ describe("update-dashboard saves that outlive their read", () => {
           { caller },
         );
 
-        expect(saved).toMatchObject({ verified: true });
+        expect(saved).toMatchObject({
+          saved: true,
+          ...(["http", "frontend"].includes(caller) ? {} : { verified: true }),
+        });
         expect((stored().config.panels as Array<{ sql: string }>)[0].sql).toBe(
           "SELECT week, app, n FROM t2",
         );
       },
     );
+
+    it("refuses a frontend claim without a verified UI capability", async () => {
+      save(dashboard(panel("a")));
+      const before = structuredClone(row);
+      await expect(
+        runWithRequestContext(
+          { appPageRequest: true, provenUiRequest: false },
+          () =>
+            updateDashboard.run(
+              { dashboardId: "growth", ops: retitleFirst },
+              {
+                caller: "frontend",
+                requestHeaders: new Headers({ "x-agent-native-frontend": "1" }),
+              },
+            ),
+        ),
+      ).rejects.toMatchObject({
+        errorCode: "expected_updated_at_required",
+        statusCode: 400,
+      });
+      expect(row).toEqual(before);
+    });
 
     it("re-reads and reapplies an in-app edit when another writer lands during verification", async () => {
       save(dashboard(panel("a")));
@@ -361,12 +387,14 @@ describe("update-dashboard saves that outlive their read", () => {
         return null;
       });
 
-      const saved = await updateDashboard.run(
-        {
-          dashboardId: "growth",
-          ops: retitleFirst,
-        },
-        frontend,
+      const saved = await runWithRequestContext({ provenUiRequest: true }, () =>
+        updateDashboard.run(
+          {
+            dashboardId: "growth",
+            ops: retitleFirst,
+          },
+          frontend,
+        ),
       );
 
       expect(saved).toMatchObject({ saved: true });

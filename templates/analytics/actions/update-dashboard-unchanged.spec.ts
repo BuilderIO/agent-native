@@ -1,3 +1,4 @@
+import { runWithRequestContext } from "@agent-native/core/server/request-context";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -308,9 +309,11 @@ describe("update-dashboard saves that change nothing", () => {
       save(dashboard(panel("a", EDITED_SQL), panel("b")));
     });
 
-    const result: any = await updateDashboard.run(
-      { dashboardId: "growth", ops: setSql(EDITED_SQL).ops },
-      frontend,
+    const result = await runWithRequestContext({ provenUiRequest: true }, () =>
+      updateDashboard.run(
+        { dashboardId: "growth", ops: setSql(EDITED_SQL).ops },
+        frontend,
+      ),
     );
 
     expect(result).toMatchObject({ saved: false, changed: false });

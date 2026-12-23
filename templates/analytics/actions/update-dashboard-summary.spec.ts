@@ -1,3 +1,4 @@
+import { runWithRequestContext } from "@agent-native/core/server/request-context";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -317,13 +318,18 @@ describe("update-dashboard proof-of-done summary", () => {
       config: { name: "Weekly", panels: [panel("a")] },
     });
 
-    const result: any = await updateDashboard.run({
-      dashboardId: "weekly",
-      ops: [
-        { op: "insert", path: "/panels/-", value: panel("b") },
-        { op: "insert", path: "/panels/-", value: panel("c") },
-      ],
-    });
+    const result = await runWithRequestContext({ provenUiRequest: true }, () =>
+      updateDashboard.run(
+        {
+          dashboardId: "weekly",
+          ops: [
+            { op: "insert", path: "/panels/-", value: panel("b") },
+            { op: "insert", path: "/panels/-", value: panel("c") },
+          ],
+        },
+        { caller: "frontend" },
+      ),
+    );
 
     expect(result.appliedOps).toBe(2);
     expect(result.panelCount).toBe(3);
@@ -379,10 +385,15 @@ describe("update-dashboard proof-of-done summary", () => {
     });
 
     await expect(
-      updateDashboard.run({
-        dashboardId: "weekly",
-        ops: [{ op: "remove", path: "/panels/0/title" }],
-      }),
+      runWithRequestContext({ provenUiRequest: true }, () =>
+        updateDashboard.run(
+          {
+            dashboardId: "weekly",
+            ops: [{ op: "remove", path: "/panels/0/title" }],
+          },
+          { caller: "frontend" },
+        ),
+      ),
     ).rejects.toThrow(/panel "a" title is missing/);
 
     expect(mocks.upsertDashboard).not.toHaveBeenCalled();
@@ -418,10 +429,15 @@ describe("update-dashboard proof-of-done summary", () => {
       },
     );
 
-    const result: any = await updateDashboard.run({
-      dashboardId: "weekly",
-      ops: [{ op: "insert", path: "/panels/-", value: panel("writer-b") }],
-    });
+    const result = await runWithRequestContext({ provenUiRequest: true }, () =>
+      updateDashboard.run(
+        {
+          dashboardId: "weekly",
+          ops: [{ op: "insert", path: "/panels/-", value: panel("writer-b") }],
+        },
+        { caller: "frontend" },
+      ),
+    );
 
     expect(mutateCallCount).toBe(2);
     expect(result.panelOrder).toEqual(["a", "writer-a", "writer-b"]);
