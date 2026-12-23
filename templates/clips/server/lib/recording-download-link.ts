@@ -222,6 +222,7 @@ export interface RecordingTracksRefusal {
 
 /** Why a recording's tracks can't be read right now, or null when they can. */
 export function recordingTracksRefusal(recording: {
+  ownerEmail: string;
   status?: string | null;
   trashedAt?: string | null;
   failureCode?: string | null;
@@ -268,7 +269,7 @@ export function recordingTracksRefusal(recording: {
         "This recording has redactions that aren't burned in yet. Apply or clear them first.",
     };
   }
-  if (viewerCuts(recording.editsJson) !== "original") {
+  if (viewerCuts(recording.editsJson, recording.ownerEmail) !== "original") {
     return {
       errorCode: "not_ready",
       statusCode: 409,
