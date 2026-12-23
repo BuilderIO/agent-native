@@ -201,6 +201,11 @@ export interface PromptComposerProps {
    */
   setupCardVisible?: boolean;
   /**
+   * The host already labels an unreadable provider status elsewhere, so this
+   * composer skips its own unavailable notice. Affects nothing else.
+   */
+  hideProviderStatusNotice?: boolean;
+  /**
    * Reports whether the loaded model list offers only connect paths, so a
    * host that owns the setup card can show it before readiness answers.
    */
@@ -878,6 +883,7 @@ function PromptComposerInner({
   submissionScopeKey,
   showMissingApiKeySetup = true,
   setupCardVisible: hostSetupCardVisible,
+  hideProviderStatusNotice = false,
   onModelConnectionRequiredChange,
   sendButtonDisabled,
   submitting,
@@ -1077,6 +1083,10 @@ function PromptComposerInner({
   const engineState = engineStatusChecksEnabled
     ? agentEngineConfigured.state
     : "configured";
+  const setupHint =
+    engineStatusChecksEnabled && agentEngineConfigured.setupHint === true;
+  const statusUnavailable =
+    engineStatusChecksEnabled && engineState === "unavailable";
   const [modelListNeedsConnection, setModelListNeedsConnection] =
     useState(false);
   const handleModelConnectionRequiredChange = useCallback(
@@ -1091,6 +1101,7 @@ function PromptComposerInner({
   const missingApiKey =
     engineStatusChecksEnabled &&
     (engineState === "missing" ||
+      setupHint ||
       (engineState !== "configured" && modelListNeedsConnection));
   const [setupBouncePulse, setSetupBouncePulse] = useState(0);
   const [providerCheckPending, setProviderCheckPending] = useState(false);
@@ -1236,7 +1247,22 @@ function PromptComposerInner({
       setEngineNoticeDismissed(false);
     }
   }, [composerModelListUnavailable, engineState]);
-  const modelListNotice = composerModelListUnavailable && !sendCheckFailed;
+  const modelListNotice =
+    composerModelListUnavailable &&
+    !sendCheckFailed &&
+    (!setupCardVisible ||
+      (hideProviderStatusNotice && engineState === "unavailable"));
+  const showEngineNotice =
+    modelListNotice ||
+    (!setupCardVisible &&
+      engineState === "unavailable" &&
+      !hideProviderStatusNotice) ||
+    (sendCheckFailed &&
+      !(
+        hideProviderStatusNotice &&
+        engineState === "unavailable" &&
+        !modelListNotice
+      ));
   const retryEngineStatus = useCallback(() => {
     setSendCheckFailed(false);
     if (typeof window !== "undefined") {
@@ -1300,6 +1326,8 @@ function PromptComposerInner({
       {ownSetupCardVisible && BuilderSetupCard ? (
         <BuilderSetupCard
           onConnected={handleBuilderConnected}
+          onRetry={statusUnavailable ? handleBuilderConnected : undefined}
+          statusUnavailable={statusUnavailable}
           bouncePulse={setupBouncePulse}
           attached
           fullWidth
@@ -1356,10 +1384,7 @@ function PromptComposerInner({
             {t("agentChat.setup.connectToChat")}
           </ComposerNotice>
         ) : null}
-        {(sendCheckFailed ||
-          ((composerModelListUnavailable || engineState === "unavailable") &&
-            !setupCardVisible)) &&
-        !engineNoticeDismissed ? (
+        {showEngineNotice && !engineNoticeDismissed ? (
           <ComposerNotice
             role={sendCheckFailed ? "alert" : undefined}
             noticeId={

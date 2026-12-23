@@ -186,6 +186,7 @@ interface PromptPopoverProps {
   modelStatusChecksEnabled?: boolean;
   requireAgentEngine?: boolean;
   showMissingApiKeySetup?: boolean;
+  hideProviderStatusNotice?: boolean;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: string;
@@ -273,6 +274,7 @@ export default function PromptPopover({
   modelStatusChecksEnabled,
   requireAgentEngine,
   showMissingApiKeySetup,
+  hideProviderStatusNotice,
   open,
   onOpenChange: onPopoverOpenChange,
   title,
@@ -706,6 +708,7 @@ export default function PromptPopover({
       modelStatusChecksEnabled={modelStatusChecksEnabled}
       requireAgentEngine={requireAgentEngine}
       showMissingApiKeySetup={showMissingApiKeySetup}
+      hideProviderStatusNotice={hideProviderStatusNotice}
       placeholder={placeholder ?? t("home.describeBuild")}
       onSubmit={handleSubmit}
       onBeforeSubmit={onBeforeSubmit}

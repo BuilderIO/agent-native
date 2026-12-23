@@ -1,4 +1,5 @@
 import {
+  isAgentChatAiSetupRequiredError,
   requireAgentEngineConfiguredForDispatch,
   useAgentEngineConfigured,
 } from "@agent-native/core/client/agent-chat";
@@ -490,13 +491,13 @@ export default function Index() {
   const userRenamedDesignIdsRef = useRef<Set<string>>(new Set());
   const agentEngine = useAgentEngineConfigured();
   const agentEngineConfigured = agentEngine.canChat;
-  const agentEngineMissing = agentEngine.missing;
+  const agentEngineSetupHint = agentEngine.setupHint;
   const [setupCardBouncePulse, setSetupCardBouncePulse] = useState(0);
   // Portaled menus (the model picker) bubble their events through React to
   // this wrapper; only a click or focus inside its own DOM should bounce.
   const bounceSetupCard = (event: React.SyntheticEvent) => {
     if (!event.currentTarget.contains(event.target as Node)) return;
-    if (agentEngineMissing) setSetupCardBouncePulse((pulse) => pulse + 1);
+    if (agentEngineSetupHint) setSetupCardBouncePulse((pulse) => pulse + 1);
   };
   const retryAgentEngineStatus = useCallback(() => {
     window.dispatchEvent(new Event("agent-engine:configured-changed"));
@@ -1339,8 +1340,12 @@ export default function Index() {
       }
       try {
         await requireAgentEngineConfiguredForDispatch();
-      } catch {
-        if (agentEngine.missing) {
+      } catch (error) {
+        if (!isAgentChatAiSetupRequiredError(error)) {
+          reportWriteFailure(error, { label: t("home.failedToCreateDesign") });
+          return false;
+        }
+        if (error.state === "missing" || agentEngine.setupHint) {
           setSetupCardBouncePulse((pulse) => pulse + 1);
         }
         return false;
@@ -1362,7 +1367,7 @@ export default function Index() {
   }, [
     handleSubmitPrompt,
     anStudioFlag,
-    agentEngine.missing,
+    agentEngine.setupHint,
     homeContext.contextItems,
     newDesignMode,
     selectedTemplate,
@@ -1460,13 +1465,19 @@ export default function Index() {
           focusComposer={focusComposer}
           connectionAttached={agentEngine.state !== "configured"}
           connection={
-            agentEngineConfigured ? null : agentEngineMissing ? (
+            agentEngineConfigured ? null : agentEngineSetupHint ? (
               <BuilderSetupCard
                 attached
                 fullWidth
                 layout="sidebar"
                 bouncePulse={setupCardBouncePulse}
                 onConnected={retryAgentEngineStatus}
+                statusUnavailable={agentEngine.state === "unavailable"}
+                onRetry={
+                  agentEngine.state === "unavailable"
+                    ? retryAgentEngineStatus
+                    : undefined
+                }
               />
             ) : null
           }
@@ -1475,7 +1486,7 @@ export default function Index() {
               id="design-home-composer"
               data-design-home-composer
               className={
-                agentEngineMissing
+                agentEngineSetupHint
                   ? "agent-composer-area--attached-above"
                   : undefined
               }
@@ -1498,6 +1509,9 @@ export default function Index() {
                   modelStatusChecksEnabled
                   requireAgentEngine
                   showMissingApiKeySetup={false}
+                  hideProviderStatusNotice={
+                    agentEngine.state === "unavailable" && agentEngine.setupHint
+                  }
                   title={t("home.newDesignLower")}
                   draftScope={`design:new:0:${homeSuggestionDraftScope}`}
                   initialText={homePromptInitialText}
