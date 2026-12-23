@@ -163,7 +163,7 @@ export const googlePhotos: GuideData = {
   feedback: [
     {
       name: "Google Photos",
-      love: "**Finding an old photo in seconds**, and sharing with family without any setup.",
+      love: "**Finding old photos and sharing with family.** One parent’s album adds pictures of their daughter automatically.",
       miss: "**A clean way out.** Large libraries leave as piles of zip files, sometimes with photos missing.",
       quotes: [
         {
@@ -185,7 +185,7 @@ export const googlePhotos: GuideData = {
     },
     {
       name: "Immich",
-      love: "**Owning their files without losing the comforts of Google Photos.** The phone apps get a lot of praise.",
+      love: "**Owning their files without losing the comforts of Google Photos.** One user says the phone apps have improved.",
       miss: "**An easier way to share with friends and updates they can trust.** Both ask for some know-how.",
       quotes: [
         {
@@ -221,7 +221,7 @@ export const googlePhotos: GuideData = {
     ],
     [
       "What happens if my computer dies?",
-      "You lose anything that exists only there. Keep one copy on another drive and one away from home, and back up Immich's database along with the photos. Immich 4 can also send a copy to FUTO Backups, an online service that is free for now and will cost from $3 a month in 2027.",
+      "You lose anything that exists only there. Keep one copy on another drive and one away from home, and back up Immich's database along with the photos.",
       "Backing up Immich",
       "https://docs.immich.app/administration/backup-and-restore",
     ],
@@ -239,7 +239,7 @@ export const googlePhotos: GuideData = {
     ],
   ],
   takeaway:
-    "**Stay with Google Photos if you want to forget about it.** If the family relies on you and you don't want to be the one who fixes things at night, a couple of dollars a month is a fair trade.\n\n**Choose Immich if you have a lot of photos and you're comfortable with computers.** Large libraries, many videos or a wish to own your memories all point here. Plan for a second copy in another place from day one.\n\n**Use both for a while.** Plenty of people keep Google for convenience and Immich as the copy nobody can lock them out of. **Start there, and let the app you open most make the decision.**",
+    "**Stay with Google Photos if you want to forget about it.** If the family relies on you and you don't want to be the one who fixes things at night, a couple of dollars a month is a fair trade.\n\n**Choose Immich if you have a lot of photos and you're comfortable with computers.** Large libraries, many videos or a wish to own your memories all point here. Plan for a second copy in another place from day one.\n\n**Use both for a while.** Let the app you open most make the decision.",
   method:
-    "We compared what each product offers from its own documentation and plans, and read firsthand reports from people who use them. We opened Immich 4.0.1 only to take its pictures. We didn't test its phone backup, search or face groups. We describe the full version of Immich, not the smaller Store edition.\n\nThe Google Photos pictures are Google's own. They aren't from our own test. The Immich pictures are ours. The photo in them is by Wilfredo Rodríguez on Wikimedia Commons (CC0), and the map is from OpenStreetMap.\n\nSpeed isn't graded for either app.\n\nThe development grade is the share of full months, over the last year, with a dated public release. Immich had releases in 9 of the last 12 months. Google Photos isn't graded yet.\n\nFor features, a full yes counts as one, partly as half and no as nothing. Google Photos scores 12.5 of 15. Immich scores 11 of 15.\n\nFor user feedback, we read firsthand accounts on Hacker News. A product only gets a grade when we have at least 40 of them in total. We don't turn public bug lists into scores, because people go there to report problems.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Photos.",
+    "We compared the full version of Immich with Google Photos using the makers’ guides, public code and plan details. We opened Immich 4.0.1 in a browser for the bridge pictures. We didn’t test phone backup, search or face groups.\n\nGoogle supplied the Google Photos pictures. We took the Immich screenshots with a photo by Wilfredo Rodríguez on Wikimedia Commons (CC0). The map is from OpenStreetMap.\n\nFor Development, we counted months with a dated release from December 2025 through November 2026. Immich had releases in 9 of those 12 months.\n\nFor features, a full yes counts as one, partly as half and no as nothing. Google Photos scores 12.5 of 15. Immich scores 11 of 15.\n\nFor user feedback, we read firsthand accounts on Hacker News. A product only gets a grade when we have at least 40 of them in total. We don't turn public bug lists into scores, because people go there to report problems.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Photos.\n\nGoogle Photos is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

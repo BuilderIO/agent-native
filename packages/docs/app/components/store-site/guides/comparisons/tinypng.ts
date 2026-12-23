@@ -169,11 +169,11 @@ export const tinypng: GuideData = {
     ],
   },
   gridIntro:
-    "Squoosh covers JPEG, PNG, WebP, AVIF and JPEG XL, plus resizing. **It has no folder mode, no background removal and no plug-in for your website.** TinyPNG has all three, though whole folders need its top plan, at $12.42 a month paid yearly.",
+    "Squoosh covers JPEG, PNG, WebP, AVIF and JPEG XL, plus resizing. **TinyPNG also offers background removal and a WordPress plug-in.**",
   feedback: [
     {
       name: "TinyPNG",
-      love: "People love **big savings with no effort**, and pictures that still look good.",
+      love: "One user likes **how well TinyPNG compresses PNGs**.",
       quotes: [
         {
           text: "You also have things like https://tinypng.com which do (basically) lossy PNG for you. Works pretty well.",
@@ -185,7 +185,7 @@ export const tinypng: GuideData = {
     {
       name: "Squoosh",
       love: "People love **comparing one format with another**, and a layout made for shrinking large pictures.",
-      miss: "They miss **doing many pictures at once**, and all the settings can be too much.",
+      miss: "One user found **the number of settings overwhelming**.",
       quotes: [
         {
           text: "https://squoosh.app/ has long been my go-to. UI is fantastic for letting me do the thing I most often am looking for, shrinking down large image files.",
@@ -243,7 +243,7 @@ export const tinypng: GuideData = {
     ],
   ],
   takeaway:
-    "**Use Squoosh for the big photo at the top of a page, for pictures you'd rather not upload and for photos over the 5 MB limit on TinyPNG's free website.** Use TinyPNG for the pile of everyday ones, or when a website should shrink its own uploads. Squoosh works well today, but don't count on fixes: its main code last changed in August 2024.",
+    "**Use Squoosh for the big photo at the top of a page, for pictures you'd rather not upload and for photos over the 5 MB limit on TinyPNG's free website.** Use TinyPNG for the pile of everyday ones, or when a website should shrink its own uploads. Squoosh's main code last changed in August 2024.",
   method:
-    "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Squoosh.\n\nGoogle is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
+    "We used TinyPNG’s free website and the standard Squoosh web app in Safari to compress a JPEG landscape and a PNG with transparent edges. We downloaded the results and checked that both kept the original dimensions and the PNG’s transparency.\n\nIn Chromium, we also tried Squoosh’s quality and resize controls, compared WebP and AVIF, opened an 8.45 MB photo and used the app offline. The batch option requires the Compress multiple images mod in Agent-Native. We checked the remaining features against the makers’ documentation and public code.\n\nFor Development, we count months with a dated release of the app. Changes to the code don’t count as releases.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Squoosh.\n\nGoogle is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };
