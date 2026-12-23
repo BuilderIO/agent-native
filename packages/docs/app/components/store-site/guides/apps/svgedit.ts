@@ -116,8 +116,14 @@ export const svgedit: AppGuide = {
   ],
   questions: [
     [
+      "How do I edit one label when SVG-Edit selects the whole drawing?",
+      "Right-click the group and choose Ungroup Elements. Then double-click the label to edit it. In an unsaved copy of a diagram, we changed “allocatable” to “available” this way.",
+      "SVG-Edit’s tool and menu names",
+      "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/locale/lang.en.js",
+    ],
+    [
       "Will my text look the same in SVG-Edit?",
-      "It depends on the font. If it isn’t there, you’ll see another one. For a logo, turn the letters into outlines in Illustrator before you save the SVG. You won’t be able to retype them, so keep a copy with live text. In an unsaved copy of a diagram, we chose Ungroup Elements and changed the label “allocatable” to “available”.",
+      "It depends on the font. If it isn’t there, you’ll see another one. For a logo, turn the letters into outlines in Illustrator before you save the SVG. You won’t be able to retype them, so keep a copy with live text.",
       "Adobe on outlining text",
       "https://helpx.adobe.com/illustrator/desktop/design-with-text/edit-format-text/convert-type-to-outlines-and-set-anti-aliasing.html",
     ],
