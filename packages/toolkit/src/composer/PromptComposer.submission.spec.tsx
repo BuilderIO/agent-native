@@ -580,7 +580,7 @@ describe("pasted text and an upload named like it", () => {
       expect(await composerRef.current?.submit?.()).toBe(true);
     });
     expect(onSubmit).toHaveBeenCalledOnce();
-    const call = onSubmit.mock.calls[0];
+    const call = onSubmit.mock.lastCall;
     if (!call) throw new Error("The composer did not submit.");
     const [message, files, , options] = call;
     return {
