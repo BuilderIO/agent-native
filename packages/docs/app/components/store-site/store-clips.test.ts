@@ -18,7 +18,10 @@ function missingFiles(files: string[]) {
 
 it("finds the file behind every Store clip", () => {
   const files = [
-    ...mods.flatMap((mod) => modVideo(mod)?.src ?? []),
+    ...mods.flatMap((mod) => {
+      const clip = modVideo(mod);
+      return clip ? [clip.src, ...(clip.alone ? [clip.alone.poster] : [])] : [];
+    }),
     ...apps.flatMap((app) => {
       const clip = appClip(app);
       return clip ? [clip.src, clip.poster] : [];

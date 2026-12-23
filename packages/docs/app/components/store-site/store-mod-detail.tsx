@@ -125,7 +125,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
       {"id" in detail && example && (
         <p className="m-0 max-w-3xl text-lg leading-relaxed">{example.intro}</p>
       )}
-      {video && !singleFrame && (
+      {video && !singleFrame && !video.alone && (
         <div className="mx-auto w-full max-w-4xl rounded-xl">
           <StoreVideo
             clip={video}
@@ -136,7 +136,17 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
       )}
       {"id" in detail ? (
         <>
-          {detail.id !== "svgedit-merge-shades" && (
+          {video?.alone && (
+            <div className="mx-auto w-full max-w-4xl rounded-xl">
+              <StoreVideo
+                hero
+                clip={video}
+                poster={video.alone.poster}
+                alt={locale === "en-US" ? video.alone.alt : name}
+              />
+            </div>
+          )}
+          {detail.id !== "svgedit-merge-shades" && !video?.alone && (
             <ModGallery
               key={mod.id}
               name={name}

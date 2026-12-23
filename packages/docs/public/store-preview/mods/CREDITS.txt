@@ -124,6 +124,10 @@ excalidraw-tidy-diagram.mp4
 excalidraw-code-window.mp4
   Excalidraw with each mod on our own sample release and Launch plan diagrams. The code in the window is made up.
 
+figcraft-simulate-colorblindness.mp4
+figcraft-simulate-colorblindness-result.webp
+  FigCraft with Color vision on our own made-up sales chart. The poster is the finished result from the clip.
+
 Additional workflow images from Apps & Mods in Agent-Native Desktop
 
 appflowy-export-markdown-detail.webp

@@ -7,7 +7,13 @@ import {
   groupForApp,
 } from "./store-content";
 
-const siteClips: Record<string, StoreClip> = {
+/**
+ * A clip with `alone` plays by itself on its mod page in place of the before
+ * and after pictures, over a still of its finished result. Cards keep their picture.
+ */
+export type ModClip = StoreClip & { alone?: { poster: string; alt: string } };
+
+const siteClips: Record<string, ModClip> = {
   "excalidraw-code-window": {
     src: "/store-preview/mods/excalidraw-code-window.mp4?v=4f567c591e",
     width: 1280,
@@ -18,6 +24,16 @@ const siteClips: Record<string, StoreClip> = {
     width: 1280,
     height: 800,
   },
+  "figcraft-simulate-colorblindness": {
+    src: "/store-preview/mods/figcraft-simulate-colorblindness.mp4?v=20cb5a65cb",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-simulate-colorblindness-result.webp?v=4f7d946655",
+      alt: "Weekly sales chart with four panels: Online, Pickup, Delivery and Wholesale. With deuteranopia simulated, the red, green and orange panels all turn similar olive tones.",
+    },
+  },
   "photocraft-darkroom": {
     src: "/store-preview/mods/photocraft-darkroom.mp4?v=39edee143c",
     width: 1280,
@@ -25,7 +41,7 @@ const siteClips: Record<string, StoreClip> = {
   },
 };
 
-export function modVideo(mod: Mod): StoreClip | undefined {
+export function modVideo(mod: Mod): ModClip | undefined {
   const clips: Record<string, StoreClip> = videos;
   return siteClips[mod.id] ?? clips[mod.id];
 }
