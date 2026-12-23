@@ -42,10 +42,10 @@ beforeEach(() => {
   root = createRoot(container);
 });
 
-afterEach(() => {
+afterEach(async () => {
   act(() => root.unmount());
   container.remove();
-  notifySessionInvalidated();
+  await notifySessionInvalidated();
   vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
