@@ -56,6 +56,7 @@ const popoverTestState = vi.hoisted(() => ({
 }));
 const sharesError = vi.hoisted(() => ({ current: false }));
 const sharesData = vi.hoisted(() => ({
+  available: true,
   current: {
     ownerEmail: "owner@example.com",
     orgId: null,
@@ -87,7 +88,7 @@ vi.mock("@agent-native/core/client/use-action", () => ({
           refetch: refetchRequests,
         }
       : {
-          data: sharesData.current,
+          data: sharesData.available ? sharesData.current : undefined,
           isError: sharesError.current,
           refetch: refetchShares,
         };
@@ -311,6 +312,7 @@ describe("ShareButton", () => {
     openAutoFocusHandlers.length = 0;
     popoverTestState.simulateMounting = false;
     sharesError.current = false;
+    sharesData.available = true;
     sharesData.current = {
       ownerEmail: "owner@example.com",
       orgId: null,
@@ -1063,7 +1065,7 @@ describe("ShareButton", () => {
   });
 
   it("keeps the standardized trigger usable while sharing data loads", async () => {
-    sharesData.current = undefined as any;
+    sharesData.available = false;
 
     await act(async () => {
       root.render(
@@ -1087,8 +1089,51 @@ describe("ShareButton", () => {
     expect(trigger?.querySelector(".animate-pulse")).toBeFalsy();
   });
 
+  it("keeps Copy link usable while access loads and scopes feedback to the recording", async () => {
+    sharesData.available = false;
+    const writeText = vi.fn(async () => undefined);
+    vi.stubGlobal("navigator", { clipboard: { writeText } });
+    const show = (id: string) =>
+      act(async () => {
+        root.render(
+          <QueryClientProvider client={queryClient}>
+            <ShareButton
+              resourceType="recording"
+              resourceId={id}
+              shareUrl={`https://example.test/share/${id}`}
+              sendTo={{ openInAgent: vi.fn() }}
+            />
+          </QueryClientProvider>,
+        );
+      });
+
+    await show("blue");
+    expect(buttonWithText(container, "Send to")).toBeUndefined();
+    const copy = buttonWithText(container, "Copy link");
+    if (!copy) throw new Error("Missing Copy link during access lookup");
+    await act(async () => copy.click());
+    expect(writeText).toHaveBeenCalledWith("https://example.test/share/blue");
+    expect(copy.textContent).toBe("Copied");
+
+    sharesData.available = true;
+    await show("blue");
+    expect(buttonWithText(container, "Copied")).toBe(copy);
+    expect(buttonWithText(container, "Send to")).toBeDefined();
+    await show("amber");
+    const next = buttonWithText(container, "Copy link");
+    if (!next) throw new Error("Missing Copy link on the next recording");
+    await act(async () => next.click());
+    expect(writeText).toHaveBeenCalledTimes(2);
+    expect(writeText).toHaveBeenLastCalledWith(
+      "https://example.test/share/amber",
+    );
+    expect(shareMutate).not.toHaveBeenCalled();
+    expect(agentLinkMutate).not.toHaveBeenCalled();
+    expect(otherMutate).not.toHaveBeenCalled();
+  });
+
   it("reports a failed shares read instead of skeletoning forever", async () => {
-    sharesData.current = undefined as any;
+    sharesData.available = false;
     sharesError.current = true;
 
     await act(async () => {
