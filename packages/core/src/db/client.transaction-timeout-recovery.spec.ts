@@ -30,6 +30,7 @@ describe("transaction statement timeout recovery", () => {
         unsafe(query: string, args: unknown[] = []) {
           const result = pending.then(async () => {
             if (query.includes("current_setting")) {
+              // fixed-sleep-ok: Real setup time must consume the margin on the 178ms cap.
               await wait(5);
               return [{ previous, previous_ms: "178" }];
             }
@@ -42,6 +43,7 @@ describe("transaction statement timeout recovery", () => {
               } else {
                 cap = next;
                 events.push("tightened");
+                // fixed-sleep-ok: The real driver reply must lose the 200ms client timeout race.
                 await wait(235);
                 events.push("acknowledged");
               }
@@ -85,14 +87,21 @@ describe("transaction statement timeout recovery", () => {
           await expect(
             tx.execute({ sql: "SELECT 1", timeoutMs: 200, maxAttempts: 1 }),
           ).rejects.toMatchObject({ code: "CONNECT_TIMEOUT" });
-          const next = tx.execute("SELECT 2");
-          if (restoreFails) await expect(next).rejects.toThrow("restore lost");
-          else await next;
+          const nextError = await tx.execute("SELECT 2").then(
+            () => undefined,
+            (error: unknown) => error,
+          );
+          expect(nextError).toEqual(
+            restoreFails ? new Error("restore lost") : undefined,
+          );
         });
       });
-      if (restoreFails)
-        await expect(transaction).rejects.toThrow("restore lost");
-      else await transaction;
+      const transactionError = await transaction.catch(
+        (error: unknown) => error,
+      );
+      expect(transactionError).toEqual(
+        restoreFails ? new Error("restore lost") : undefined,
+      );
       expect(events).toEqual([
         "tightened",
         "acknowledged",
