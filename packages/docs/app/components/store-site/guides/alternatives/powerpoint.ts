@@ -50,7 +50,7 @@ export const powerpointAlternatives: AlternativesGuide = {
       ],
       bad: [
         "**Some settings take hunting.** One user describes looking in three or four places for options like the space around text in a table.",
-        "**Check slides made by Copilot.** One user found misaligned bullets and text running off the slide.",
+        "**Check slides made by Copilot.** One user found misaligned bullets and parts of the slide running off the screen.",
       ],
       quotes: [
         {
@@ -250,7 +250,7 @@ export const powerpointAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Open Slide make portrait or 4:3 slides?",
-            a: "**No.** Every slide is widescreen, 1920 by 1080. People have asked for other shapes, and the request is still open.",
+            a: "**No.** Every slide is widescreen, 1920 by 1080. There have been requests for other slide shapes.",
             sources: [
               [
                 "Open Slide issue 404",

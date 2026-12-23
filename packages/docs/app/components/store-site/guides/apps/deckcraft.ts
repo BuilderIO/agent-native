@@ -62,6 +62,14 @@ export const deckcraft: AppGuide = {
     "**Choose DeckCraft if you write and give your own talks** and can rehearse on the computer you’ll use. Keep PowerPoint for talks that depend on video or complex animations. If your slides use a company font, use DeckCraft’s desktop app with that font installed.",
   feedback:
     "Most of DeckCraft’s user reports come from its issue tracker, where people go when something breaks.",
+  method: [
+    [
+      "We removed PowerPoint’s Features grade because we couldn’t confirm four features, including opening decks with macros and printing handouts.",
+    ],
+    [
+      "We couldn’t verify a full year of dated releases for PowerPoint, so we removed its Development grade.",
+    ],
+  ],
   original: "powerpoint",
   studies: {},
   stories: [

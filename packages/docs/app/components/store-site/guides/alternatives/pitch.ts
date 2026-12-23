@@ -103,7 +103,7 @@ export const pitchAlternatives: AlternativesGuide = {
         bad: [
           "**Plan to rebuild old talks.** We found no PowerPoint importer in Open Slide’s 2.6.0 source code. That matters even if your Pitch plan lets you export PowerPoint files.",
           "**There’s no visit history.** If you follow up with investors based on who opened what, you’ll miss Pitch on the first day.",
-          "**Reviewing as a team is harder.** One user of the self-hosted version couldn’t tell who left each comment.",
+          "**Reviewing as a team is harder.** One user of the self-hosted version found it hard to tell who left each comment.",
           "**Check every page yourself.** In the terminal version, your agent needs a browser tool to check its slides. Without one, text can run past the edge unnoticed. Pitch’s templates make that harder to do.",
         ],
         quotes: [

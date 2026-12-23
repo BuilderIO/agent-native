@@ -24,7 +24,7 @@ export const openslide: AppGuide = {
     bad: [
       "**Keep PowerPoint for updates to old talks.** We found no PowerPoint importer in Open Slide’s 2.6.0 source code. Open Slide makes widescreen slides only.",
       "**In the terminal version of Open Slide 2.6.0, you can’t put something new on a slide by hand.** Your agent has to add any new text box, shape or blank page. You can duplicate a page and change what’s on it.",
-      "**Check the copy you send.** Open Slide’s release notes describe editable PowerPoint exports, but users report losing animations, transitions and playable videos.",
+      "**Check the copy you send.** Open Slide’s release notes describe editable PowerPoint exports, but one user reports losing animations and transitions.",
       "**The version with the agent needs a terminal.** That’s where you install and start Open Slide, and the terminal window has to stay open whenever you work on a deck. The Store edition’s build notes describe a local editor without the agent panel.",
     ],
   },
@@ -48,6 +48,17 @@ export const openslide: AppGuide = {
     "**Choose the Store edition** to start from a sample deck and make changes yourself. **Choose the terminal version** to have Claude Code or Codex write a first draft. Keep PowerPoint if most of your work starts with a PPTX file.",
   feedback:
     "Open Slide’s grades cover features, compatibility and development. The features grade gives partial credit for tasks that have limits or need a mod. The mods for skipping slides and printing handouts work in the Agent-Native Store edition. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. We tried importing one PowerPoint file in the Store edition. Our other information about that edition comes from its source code. We checked the other features against the makers’ documentation and Open Slide’s code. We didn’t ask an agent to write slides, so what we say about that comes from Open Slide’s documentation and its users. We grade development after six full months. We count how many of the last 12 full months had a dated release, starting with the first full month after launch for newer apps. Quotes come from Open Slide’s public issue list, where people go when something breaks, and don’t affect a grade.",
+  method: [
+    [
+      "We removed PowerPoint’s Features grade because we couldn’t confirm four features, including opening decks with macros and printing handouts.",
+    ],
+    [
+      "We found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility and a D overall.",
+    ],
+    [
+      "We couldn’t verify a full year of dated releases for PowerPoint, so we removed its Development grade.",
+    ],
+  ],
   original: "powerpoint",
   stories: [
     {
@@ -95,7 +106,7 @@ export const openslide: AppGuide = {
     ],
     [
       "Can I export editable PowerPoint slides?",
-      "**Yes, according to Open Slide’s release notes.** Check tables and animations before you send the deck. Users report that tables are hard to edit and animations disappear.",
+      "**Yes, according to Open Slide’s release notes.** Check tables and animations before you send the deck. One person reports losing animations and transitions, and another says tables are hard to edit.",
       "Open Slide’s PowerPoint export",
       "https://github.com/open-slide/open-slide/releases/tag/%40open-slide/core%402.0.0",
     ],
