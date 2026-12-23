@@ -23,6 +23,9 @@
     "zen": "arc",
     "drawdb": "dbdiagram-io"
   },
+  "fileHoldLifted": {
+    "lucidchart": ["drawdb"]
+  },
   "fileTestInProgress": [
     "musescore",
     "gridcraft",
@@ -34,7 +37,8 @@
     "stackedit",
     "effectcraft",
     "filmcraft",
-    "kdenlive"
+    "kdenlive",
+    "drawdb"
   ],
   "noFileTest": {
     "solidcraft": "We can’t open the edited STEP files in SOLIDWORKS to check them.",

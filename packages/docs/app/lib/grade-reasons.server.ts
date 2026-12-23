@@ -612,6 +612,11 @@ export const gradeReasons: Partial<
       },
     },
     drawDB: {
+      Overall: {
+        sentence:
+          "We haven’t finished our file test, and the result could change the Overall score a lot.",
+        status: "Not tested",
+      },
       Compatibility: {
         sentence:
           "We haven’t tested enough diagrams to grade how well they move between dbdiagram.io and drawDB.",
@@ -2875,6 +2880,11 @@ export const gradeReasons: Partial<
       },
     },
     drawDB: {
+      Overall: {
+        sentence:
+          "We haven’t finished our file test, and the result could change the Overall score a lot.",
+        status: "Not tested",
+      },
       Compatibility: {
         sentence:
           "We haven’t tested enough diagrams to grade how well they move between dbdiagram.io and drawDB.",
