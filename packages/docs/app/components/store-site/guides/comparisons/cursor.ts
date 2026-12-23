@@ -131,7 +131,7 @@ export const cursor: GuideData = {
         id: "browser",
         name: "Works in a browser",
         values: ["partial", "verified", "missing"],
-        note: "VS Code (OSS) runs in a browser by design. Cursor’s website lets you start agents and check their work from any device, but the editor itself is a desktop app. So is Zed.",
+        note: "You can host code-server yourself to use VS Code (OSS) in a browser. Cursor’s website lets you start agents and check their work from any device, but the editor itself is a desktop app. So is Zed.",
         sources: [
           "https://docs.grok.com/build/agents-window/cloud-agent",
           "https://github.com/coder/code-server",
@@ -175,7 +175,7 @@ export const cursor: GuideData = {
         id: "shortcuts",
         name: "Custom keyboard shortcuts",
         values: ["verified", "partial", "verified"],
-        note: "You can change the shortcuts in all three. When VS Code (OSS) runs in a normal browser tab, the browser keeps many of them for itself. Installing it as an app from Chrome gets them back.",
+        note: "You can change the shortcuts in all three. If you host code-server yourself, your browser may intercept some shortcuts. Installing it as a web app in Chrome gives them back.",
         sources: [
           "https://docs.grok.com/build/agents-window/help/customization/keyboard-shortcuts",
           "https://coder.com/docs/code-server/FAQ",

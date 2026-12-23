@@ -134,10 +134,7 @@ The logo identifies the listed software. No endorsement or trademark license is 
 Agent-Native runs the OpenCode 2.5.1 release, source pinned at
 https://github.com/anomalyco/opencode/tree/d98c6c183c72d0f9aa66108721b2a27c04936df2
 
-Code OSS powered by coder/code-server (MIT), unmodified pwa-icon-maskable-192.png from v4.150.0
-Copyright (c) 2019 Coder Technologies, Inc. and contributors
-https://github.com/coder/code-server/blob/v4.150.0/src/browser/media/pwa-icon-maskable-192.png
-The icon identifies the listed open-source software. No endorsement or trademark license is implied.
+Code OSS powered by coder/code-server (MIT). The code brackets icon is original Agent-Native artwork.
 Unofficial local edition; not affiliated with Microsoft Corporation or Coder Technologies, Inc.
 Agent-Native runs the pinned coder/code-server v4.150.0 release with Open VSX extensions.
 
@@ -2121,9 +2118,9 @@ Ghostty (command palette and background image)
 https://ghostty.org/images/1-2-0/palette-macos.png
 https://ghostty.org/images/1-2-0/background-image.png
 
-Code OSS (code-server documentation)
-https://coder.com/docs/code-server/assets/screenshot-2.png
-https://coder.com/docs/code-server/assets/screenshot-1.png
+Code OSS (code-server 4.151.0, captured for the Agent-Native review)
+https://www.agent-native.com/apps/reviews/code-server/
+Project explorer and TypeScript editor, then JavaScript editor and terminal.
 
 ComfyUI (workflow tutorials)
 https://mintcdn.com/dripart/Y1vvksJIVhyGxEpl/images/tutorial/gettingstarted/result.png

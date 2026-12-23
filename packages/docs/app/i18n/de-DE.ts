@@ -857,7 +857,7 @@ const deDE = {
       univer: "Bearbeite Tabellen, die auf einer Open-Source-Engine laufen.",
       mailspring:
         "Lies die Post mehrerer Konten in einem schnellen Posteingang.",
-      "code-server": "Führe VS Code in einem Browser-Tab aus.",
+      "code-server": "VS Code als Open Source, grenzenlos anpassbar.",
       zed: "Ein leistungsstarker Open-Source-Code-Editor.",
       ghostty:
         "Ein schnelles, GPU-beschleunigtes Terminal mit nativer Oberfläche.",

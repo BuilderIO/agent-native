@@ -855,7 +855,7 @@ const ptBR = {
       univer: "Edite planilhas criadas sobre um mecanismo de código aberto.",
       mailspring:
         "Leia o e-mail de várias contas em uma única caixa de entrada rápida.",
-      "code-server": "Execute o VS Code em uma aba do navegador.",
+      "code-server": "VS Code de código aberto para personalizar sem limites.",
       zed: "Um editor de código de código aberto e alto desempenho.",
       ghostty: "Um terminal rápido, acelerado por GPU, com interface nativa.",
       openclaw:
