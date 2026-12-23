@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dbdiagramIoAlternatives: AlternativesGuide = {
   slug: "dbdiagram-io",
-  lead: "You type a few lines, and a map of your database appears. That’s why people love dbdiagram.io. Can a free, open source app do the same trick?",
+  lead: "In **dbdiagram.io**, you type a few lines and a map of your database appears. Can you take that text to **drawDB**, edit the tables with a mouse and still send the design back?",
   overview:
-    "drawDB reads the same text as dbdiagram.io, draws as you type and also lets you build tables with the mouse. **What you give up is easy sharing.** dbdiagram.io is still the better home for a diagram that several people need to open.",
+    "**Choose drawDB if you design databases on your own.** Its web editor reads dbdiagram.io’s text and lets you export SQL without an account. Keep dbdiagram.io if several people edit the same diagram. dbdiagram.io says a Personal Pro subscriber can invite up to four free editors to a diagram.",
   original: {
     intro:
       "dbdiagram.io is a web editor where you describe a database in short, readable text and it draws the diagram.",
@@ -35,16 +35,16 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "dbdiagram.io is a page split in two. You type a table’s name and its columns on the left, and a neat blue card appears on the right with lines to the tables it links to. The text reads almost like a shopping list, so **you can follow it even if you’ve never written SQL**.",
+        "Type a table’s name and columns on the left and dbdiagram.io draws a blue card on the right. **You can see which tables depend on each other** as you write the links between them.",
       good: [
-        "**You can sketch a database during the meeting.** One person drafts something, brings it to a quick call and changes it while everyone watches. By the end, they’re close enough to build it.",
-        "**Anyone can look for free.** Send a link to as many people as you like. New diagrams stay private until you decide to publish one.",
+        "**You can change the design during a meeting.** Add a table in the text and everyone watching your screen can see where it fits.",
+        "**Viewers don’t need a paid seat.** dbdiagram.io lists unlimited viewers on its free plan and says new diagrams start out private.",
         "**The diagram can live with your code.** Keep the text in your project and review a change to your database like any other change. dbdiagram.io’s documentation says you can open it as a picture inside VS Code.",
       ],
       bad: [
         "**You have to sign in to export.** That includes a simple picture. You can type a whole design first and only find out when you try to save it.",
         "**Your careful arrangement can disappear.** People have reopened a diagram and found the tables moved, as recently as July 2026.",
-        "**Tidying up costs money.** Groups, sticky notes and colored headers all need Personal Pro, at $14 a month, or $8 a month if you pay yearly.",
+        "**Grouping tables costs extra.** dbdiagram.io puts groups, sticky notes and colored headers in Personal Pro, at $14 a month or $8 a month paid yearly.",
       ],
       quotes: [
         {
@@ -92,7 +92,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         },
         {
           q: "Can dbdiagram.io draw a database I already have?",
-          a: "Yes. Paste in the SQL that creates your tables, or connect to the database itself through its VS Code extension. Very large files can be a problem. One person couldn’t upload 25,000 lines, but got them in with dbdiagram.io’s command-line tool.",
+          a: "Yes. Import the SQL that creates your tables. dbdiagram.io also documents a VS Code extension that can connect to a database. If a large file won’t upload, try the command-line tool. That worked for one reader with 25,000 lines.",
           sources: [
             ["dbdiagram.io’s prices", "https://dbdiagram.io/pricing"],
             [
@@ -137,16 +137,17 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "drawDB **looks like dbdiagram.io with a mouse**. Your tables are cards you can drag around, a list of them sits on the left, and a menu lets you change any column. If you’d rather type, open the text view and your old habits still work.",
+          "In drawDB, **the diagram doubles as an editor**. Click a table to see its column settings or switch to Code to type in DBML, the language dbdiagram.io uses.",
         good: [
           "**Type one minute, click the next.** Both change the same diagram, and it’s the same text format dbdiagram.io uses. Type a new table and the ones you’ve arranged stay put.",
           "**Colors, groups and notes are free.** Color a table, gather several into an area or leave yourself a note, all without paying or signing in.",
-          "**You can leave with working SQL.** Its PostgreSQL can rebuild your tables, keys and links. Check default values and indexes yourself. It also warns you about slips, such as a table with no primary key.",
+          "**Check your design before you build it.** drawDB warns you about missing primary keys. Its web editor produced SQL that recreated our tables, keys and links in PostgreSQL. Check defaults and indexes before using it on a live database.",
         ],
         bad: [
-          "**Your work lives in one browser.** Clear it and your diagrams can go too. Keep each diagram in one tab as well, because an older tab can save over newer changes.",
+          "**Editing together costs extra.** drawDB lists live editing at $17 per person a month on Team Pro. Online storage and version history start at $14 a month on Solo Pro.",
+          "**Keep a project file.** Clearing your browser’s data can erase free diagrams. A bug report describes an older tab saving over newer changes, so work in one tab at a time.",
           "**Sharing is riskier than it looks.** A copy can go online the moment you open the Share window, and taking it down may not work. For a private design, send a file.",
-          "**Check your SQL if you use MySQL.** There’s an open report of errors when a diagram starts as dbdiagram.io text and leaves as MySQL. It’s about columns with a set length, such as VARCHAR(50).",
+          "**Check your MySQL export.** One person reported errors with columns such as VARCHAR(50) after importing DBML and exporting MySQL.",
         ],
         quotes: [
           {
@@ -165,7 +166,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I go back to dbdiagram.io later?",
-            a: "Yes. Save your diagram as DBML and dbdiagram.io will open it. We did this and every table and link arrived. Areas and sticky notes you add in drawDB don’t go with it.",
+            a: "Export DBML from drawDB. In the web editors, dbdiagram.io drew our airline tables and links but showed warnings. Check the copy before relying on it. Keep the drawDB project too, because its DBML leaves out areas and sticky notes.",
             sources: [
               [
                 "drawDB’s export code",
@@ -175,7 +176,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
           },
           {
             q: "Can drawDB draw a database I already have?",
-            a: "Yes. Open a SQL file, or follow drawDB’s instructions to run one read-only query and paste back the answer. Its makers say it never sees your password. Saved views get left out of a SQL file, so add those yourself.",
+            a: "Yes. Open a SQL file and check for missing views, which drawDB skipped in our PostgreSQL import. For a running database, drawDB’s instructions say to run a query yourself and paste back the result.",
             sources: [
               [
                 "drawDB’s prices and questions",

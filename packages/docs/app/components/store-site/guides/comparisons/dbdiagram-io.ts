@@ -298,19 +298,19 @@ export const dbdiagramIo: GuideData = {
   questions: [
     [
       "Can drawDB open my dbdiagram.io diagram?",
-      "**Yes. Save the text from dbdiagram.io as a file, then import the DBML into drawDB.** Use Auto arrange if the tables land in an awkward spot. You’ll need to add table groups and sticky notes again, and replace each many-to-many link with a table in between.",
+      "**Yes. Save the text from dbdiagram.io as a file, then import the DBML into drawDB.** Use Auto arrange if the tables land in an awkward spot. You’ll need to add table groups and sticky notes again.",
       "How dbdiagram.io’s text works",
       "https://dbml.dbdiagram.io/docs/",
     ],
     [
       "Is it safe to share a private design from free drawDB?",
-      "**Send a file instead.** Free drawDB puts a copy online as soon as you open its Share window, and you may not be able to take it down. dbdiagram.io keeps new diagrams private until you publish a link.",
+      "**Send a file instead.** Opening Share in the free web editor can put a copy online, and you may not be able to take it down. dbdiagram.io keeps new diagrams private until you publish a link.",
       "Private diagrams in dbdiagram.io",
       "https://docs.dbdiagram.io/password-private",
     ],
     [
       "Where does free drawDB keep my work?",
-      "**In the browser you used.** Clearing that browser’s data can erase it. Export a DBML file before you switch computers or clean up, and keep each diagram in one tab.",
+      "**In the browser you used.** Clearing that browser’s data can erase it. Save a drawDB project file before you switch computers or clear the browser. Use DBML to exchange tables and links. Keep each diagram in one tab.",
       "The two-tab bug",
       "https://github.com/drawdb-io/drawdb/issues/1250",
     ],
@@ -322,7 +322,7 @@ export const dbdiagramIo: GuideData = {
     ],
     [
       "Who should stay with dbdiagram.io?",
-      "**Stay if colleagues open your diagrams, or if DBML files live in your project.** Its sharing, VS Code extension and documentation site all work from the same text. drawDB can sync with GitHub too, on Solo Pro. Switch to drawDB if you design alone, want SQL without signing up, or like to mix typing with clicking.",
+      "**Stay if colleagues open your diagrams, or if DBML files live in your project.** Its sharing, VS Code extension and documentation site all work from the same text. Switch to drawDB if you design alone, want SQL without signing up, or like to mix typing with clicking.",
       "Try drawDB without an account",
       "https://www.drawdb.app/editor",
     ],
