@@ -95,7 +95,14 @@ cp -R "$dist/." "$out/"
 if [[ "$app" == photocraft ]]; then
   font=fonts/biz-ud-pgothic/BIZUDPGothic-Regular.ttf
   mkdir -p "$out/${font%/*}"
+  license=${font%/*}/OFL.txt
   cp "$CRAFT_FONTS_DIR/$font" "$out/$font"
+  cp "$CRAFT_FONTS_DIR/$license" "$out/$license"
+  (cd "$out" && sha256sum -c - <<EOF
+258d7156c165f2ff774b6efee637c22c3b950de0d8a10e501137061bc8085d01  $font
+e753d7155d53c747d037a445e584c8ecfca6dd79846db610417e282a736b28bc  $license
+EOF
+  )
   # Web PhotoCraft defaults to Hans for shared Han characters such as 東京.
   grep -F " | $font | " "$CRAFT_FONTS_DIR/fonts/manifest.txt" |
     sed 's/ | Jpan,Latn | / | Jpan,Hans,Latn | /' > "$out/fonts/manifest.txt"
