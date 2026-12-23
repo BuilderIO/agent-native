@@ -109,7 +109,7 @@ type RecordedTrial = Trial &
 
 function publicTrial(record: RecordedTrial, base: string): Trial {
   const { timing, summary, method, source, images, scope, metric } = record;
-  const { geometric, graded } = record;
+  const { graded } = record;
   const checks = { summary, method, source: base + source, images };
   // An absent trial lets older consumers fall back to unrelated studies.
   if (!timing) return { ...checks, unranked: true, runs: [] };
@@ -117,7 +117,6 @@ function publicTrial(record: RecordedTrial, base: string): Trial {
     ...checks,
     ...(scope && { scope }),
     ...(metric && { metric }),
-    ...(geometric && { geometric }),
     ...(graded && { graded }),
     ...(timing.kind === "diagnostic" && { unranked: true }),
     runs: record.runs.filter(({ app }) => timing.apps.includes(app)),
@@ -5962,7 +5961,6 @@ const reports: Partial<Record<string, Report>> = {
         kind: "diagnostic",
         apps: ["Photoshop", "PhotoCraft", "Compositor"],
       },
-      geometric: true,
       metric: "Opening a 340 MB PSD and writing a full-size PNG",
       scope:
         "Photoshop and PhotoCraft displayed the image in about four tenths of a second. Compositor 1.9.5 took about 1.2 seconds and needed File → Import. All three wrote identical pixels, though Photoshop produced the smallest PNG and finished sooner after we clicked Save.",
