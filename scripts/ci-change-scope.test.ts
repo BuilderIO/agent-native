@@ -4576,6 +4576,7 @@ test("still runs changed root script tests when the change set is full", () => {
     ".github/workflows/ci.yml",
     "scripts/ci-run-script-tests.ts",
     "scripts/package-release-workflow.test.ts",
+    "scripts/package-release-nightly-timeout.test.ts",
     "scripts/guard-no-unbounded-table-reads.mjs",
   ]);
   assert.equal(scope.full, true);
@@ -4584,6 +4585,7 @@ test("still runs changed root script tests when the change set is full", () => {
     "scripts/ci-run-script-tests.test.ts",
     "scripts/feedback-fix-proof.test.ts",
     "scripts/guard-no-unbounded-table-reads.test.ts",
+    "scripts/package-release-nightly-timeout.test.ts",
     "scripts/package-release-workflow.test.ts",
   ]);
 });
@@ -4603,6 +4605,7 @@ test("selects the release workflow test when the publish workflow changes", () =
     "scripts/auto-publish-build-options.test.ts",
     "scripts/auto-publish-build-step.test.ts",
     "scripts/nightly-publish-build.test.ts",
+    "scripts/package-release-nightly-timeout.test.ts",
     "scripts/package-release-workflow.test.ts",
   ]);
 });
@@ -5026,6 +5029,7 @@ test(
         "scripts/auto-publish-build-step.test.ts",
         "scripts/nightly-publish-build.test.ts",
         "scripts/package-release-workflow.test.ts",
+        "scripts/package-release-nightly-timeout.test.ts",
         "scripts/feedback-fix-proof.test.ts",
         "scripts/qa-deploy-paths-lib.ts",
         "scripts/design-e2e-regression-pins.ts",
