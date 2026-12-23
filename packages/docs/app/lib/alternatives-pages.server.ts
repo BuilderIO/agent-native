@@ -90,6 +90,7 @@ import {
   appValues,
   featuresText,
   gradeCoverage,
+  gradeNotesMarkdown,
   gradesMarkdown,
   originalValues,
 } from "../components/store-site/store-scoring";
@@ -422,7 +423,8 @@ export function buildAlternativesPages(
                     "",
                   ];
                 }),
-                ...(coverage.note ? [coverage.note, ""] : []),
+                gradeNotesMarkdown(coverage),
+                "",
                 link(
                   benchmarkMethodology.title,
                   url(benchmarkMethodology.path),

@@ -27,7 +27,6 @@
   "noFileTest": {
     "solidcraft": "We can’t open the edited STEP files in SOLIDWORKS to check them.",
     "notecraft": "We haven’t found a way to reopen an edited section in OneNote.",
-    "lightcraft": "We can’t use Lightroom to check the edited photos.",
     "mailcraft": "We don’t have an Outlook test mailbox to check edited drafts.",
     "freecad": "We can’t open the edited STEP files in SOLIDWORKS to check them."
   },

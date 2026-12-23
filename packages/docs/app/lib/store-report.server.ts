@@ -28,6 +28,7 @@ import {
   comparesFiles,
   featureScore,
 } from "../components/store-site/store-scoring";
+import { gradeReasons } from "./grade-reasons.server";
 import { ownReports, storeFieldwork } from "./store-fieldwork.server";
 
 // Products in the original four guides have a dedicated collection. The same
@@ -202,6 +203,10 @@ const noReleaseDates = new Map<string, string>(
 // Both editions use the same fieldwork snapshot for scores and observations.
 // A review can add an app the guide leaves out.
 export function guideScores(guide: Comparison, review?: AppGuide) {
+  const reasons =
+    gradeReasons[
+      review ? "reviews/" + review.id : "alternatives/" + guide.slug
+    ];
   const category =
     Object.entries(groups).find(([, slugs]) =>
       slugs.includes(guide.slug),
@@ -235,6 +240,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     return [
       {
         ...row,
+        reasons: reasons?.[app?.name ?? row.app] ?? reasons?.[row.app],
         category,
         id,
         outside: Boolean(outside),
@@ -261,6 +267,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const feedback = benchmarkFeedback(products.at(original)?.sources ?? []);
   const originalScores = {
     name: guide.name,
+    reasons: reasons?.[guide.name],
     features: originalFeatures,
     ...speed(original),
     feedback: feedback.score,

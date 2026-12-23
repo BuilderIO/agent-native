@@ -30,8 +30,8 @@ import {
   gradeColumns,
   gradeCoverage,
   notCountedText,
-  countText,
-  notGraded,
+  gradeText,
+  type GradeValue,
   overallValue,
   pendingText,
   type RankingRows,
@@ -521,7 +521,7 @@ function FeedbackPanel({
   );
 }
 
-type Graded = {
+type Graded = GradeValue & {
   label: string;
   value: number | null;
   standard?: string | undefined;
@@ -552,7 +552,7 @@ function OverallPanel({
       </p>
       <table className={"my-0 w-full text-sm " + muted}>
         <tbody>
-          {counted.map(({ label, value, standard }, i) => (
+          {counted.map(({ label, value, standard, reason }, i) => (
             <tr key={label}>
               <th scope="row" className="py-1 text-start font-normal">
                 {label}
@@ -566,7 +566,7 @@ function OverallPanel({
               </td>
               <td className="py-1 ps-3 text-end">
                 {value === null ? (
-                  notGraded
+                  gradeText({ value, reason })
                 ) : (
                   <Grade value={value} standard={Boolean(standard)} />
                 )}
@@ -614,6 +614,7 @@ export function gradePanels({
           {
             label: gradeColumns.at(i + 1) ?? "",
             value: cell.value ?? null,
+            reason: cell.reason,
             standard: cell.standard,
             range: cell.range,
             count: cell.count,
@@ -666,6 +667,7 @@ export function gradePanels({
     {
       label: gradeColumns.at(0) ?? "",
       value: product.overall,
+      reason: product.overallReason,
       standard: undefined,
       range: undefined,
       count: undefined,
@@ -674,7 +676,7 @@ export function gradePanels({
       go: go.Overall ?? "",
       panel: <OverallPanel product={product} grades={grades} />,
     },
-    ...grades.map(({ label, value, standard, range, count, href }) => {
+    ...grades.map(({ label, value, standard, range, count, href, reason }) => {
       // Nothing to jump to until the tests are on the page.
       const untested =
         value === null &&
@@ -687,6 +689,7 @@ export function gradePanels({
         standard,
         range,
         count,
+        reason,
         soFar: undefined,
         href: "#" + target,
         go: (target === "scoring" ? copy.method : go[label]) ?? "",
@@ -725,14 +728,23 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
   const graded = gradePanels(props).filter(({ label, value }) =>
     value === null
       ? label === "User feedback" && bar
-      : shown[gradeColumns.indexOf(label)],
+      : shown[gradeColumns.findIndex((grade) => grade === label)],
   );
   if (!graded.length && !since) return null;
   return (
     <div>
       <div className="flex flex-wrap gap-x-9 gap-y-4">
         {graded.map(
-          ({ label, value, standard, range, count, soFar, ...rest }) => (
+          ({
+            label,
+            value,
+            standard,
+            range,
+            count,
+            soFar,
+            reason,
+            ...rest
+          }) => (
             <GradeLink
               key={label}
               name={props.product.name}
@@ -745,8 +757,8 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
               </span>
               <span className="mt-0.5 flex min-h-7 items-center">
                 {value === null ? (
-                  <span className="text-sm">
-                    {count ? countText(count) : notGraded}
+                  <span className={"text-xs " + muted}>
+                    {gradeText({ value, count, reason })}
                   </span>
                 ) : (
                   <Grade
