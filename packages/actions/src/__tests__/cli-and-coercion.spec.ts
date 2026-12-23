@@ -279,6 +279,7 @@ describe("CLI execution: JSON args, approvals, --help, inspect, and --remote", (
         "    items: z.array(z.object({ name: z.string() })),",
         "    settings: z.object({ origin: z.string() }),",
         "    nullableItems: z.array(z.string()).nullable().optional(),",
+        "    nullableText: z.string().nullable().optional(),",
         "    jsonText: z.string(),",
         "  }),",
         "  run: async (input) => input,",
@@ -310,6 +311,8 @@ describe("CLI execution: JSON args, approvals, --help, inspect, and --remote", (
       '{"origin":"cli"}',
       "--nullableItems",
       '["a","b"]',
+      "--nullableText",
+      "null",
       "--jsonText",
       '{"keep":"as text"}',
     ]);
@@ -322,6 +325,7 @@ describe("CLI execution: JSON args, approvals, --help, inspect, and --remote", (
       items: [{ name: "rice" }],
       settings: { origin: "cli" },
       nullableItems: ["a", "b"],
+      nullableText: "null",
       jsonText: '{"keep":"as text"}',
     });
 
@@ -341,6 +345,8 @@ describe("CLI execution: JSON args, approvals, --help, inspect, and --remote", (
       '{"origin":"cli"}',
       "--nullableItems",
       "null",
+      "--nullableText",
+      "null",
       "--jsonText",
       '{"keep":"as text"}',
     ]);
@@ -353,6 +359,7 @@ describe("CLI execution: JSON args, approvals, --help, inspect, and --remote", (
       items: [{ name: "rice" }],
       settings: { origin: "cli" },
       nullableItems: null,
+      nullableText: "null",
       jsonText: '{"keep":"as text"}',
     });
   });
