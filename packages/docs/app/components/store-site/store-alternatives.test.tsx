@@ -531,7 +531,9 @@ it("lets readers compare Miro alternatives before offering either app", async ()
     // oracle-change: The verdict is now a question, also named in the page navigation.
     const verdict = content.lastIndexOf("Would we switch?");
     expect(content.indexOf("Feature comparison")).toBeLessThan(verdict);
-    expect(content).toContain("https://help.miro.com/");
+    // oracle-change: The guide cites Miro’s pricing page for plan limits.
+    expect(content).toContain("https://miro.com/pricing/");
+    expect(content).not.toContain("https://help.miro.com/");
     for (const app of ["excalidraw", "mermaid"]) {
       // oracle-change: The Markdown edition of a guide with its own file links each app's Store page.
       const get =
@@ -562,15 +564,12 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   expect(decodeHtml(intro)).not.toContain(words);
   expect(decodeHtml(html)).toContain(words);
   expect(intro).not.toContain("agentnative-app:");
-  // oracle-change: Both editors now appear before any install action.
-  // oracle-change: The checked guide introduces each app with its own first picture.
-  for (const { slides } of Object.values(
-    alternativesGuide("miro")?.apps ?? {},
-  )) {
-    const first = slides?.at(0)?.src;
-    assert.isDefined(first);
-    expect(html).toContain(first);
-  }
+  // oracle-change: Only Mermaid has pictures in this guide.
+  const apps = alternativesGuide("miro")?.apps;
+  expect(apps?.excalidraw?.slides).toEqual([]);
+  const first = apps?.mermaid?.slides?.at(0)?.src;
+  assert.isDefined(first);
+  expect(html).toContain(first);
 });
 
 it("shows Google Docs above its alternatives heading", async () => {
@@ -859,9 +858,12 @@ it.each(["tinypng", "lucidchart", "miro", "outlook"])(
       html.matchAll(/<[i]mg\s[^>]*loading="eager"[^>]*>/g),
       (match) => match[0],
     );
-    // oracle-change: Miro and Lucidchart now open with screenshots of their alternatives only.
-    const count = { tinypng: 2, lucidchart: 3, miro: 2, outlook: 2 }[slug];
+    // oracle-change: Only Mermaid has an opening picture on the Miro and Lucidchart guides.
+    const count = { tinypng: 2, lucidchart: 1, miro: 1, outlook: 2 }[slug];
     expect(screenshots).toHaveLength(count ?? 0);
+    if (slug === "miro" || slug === "lucidchart") {
+      expect(screenshots[0]).toContain("/mermaid-review/");
+    }
     for (const screenshot of screenshots) {
       const alt = screenshot.match(/alt="([^"]+)"/)?.[1];
       expect(alt).toBeTruthy();

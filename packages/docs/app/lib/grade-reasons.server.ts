@@ -521,10 +521,20 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "alternatives/dbdiagram-io": {
     "dbdiagram.io": {
+      Features: {
+        sentence:
+          "We couldn’t verify whether dbdiagram.io can arrange tables automatically or run on your own server.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "dbdiagram.io has no overall grade yet because its features grade is missing.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "We couldn’t verify three comparable tasks in both editors while signed out, so we left speed ungraded.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -536,7 +546,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       Performance: {
         sentence:
           "We couldn’t verify three comparable tasks in both editors while signed out, so we left speed ungraded.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2472,10 +2482,20 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/drawdb": {
     "dbdiagram.io": {
+      Features: {
+        sentence:
+          "We couldn’t verify whether dbdiagram.io can arrange tables automatically or run on your own server.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "dbdiagram.io has no overall grade yet because its features grade is missing.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "We couldn’t verify three comparable tasks in both editors while signed out, so we left speed ungraded.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2487,7 +2507,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       Performance: {
         sentence:
           "We couldn’t verify three comparable tasks in both editors while signed out, so we left speed ungraded.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
