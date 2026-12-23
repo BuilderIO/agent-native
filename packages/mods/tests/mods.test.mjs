@@ -2612,6 +2612,20 @@ test("detached commits keep saved mods visible and block unmodified launches and
   assert.equal(readFileSync(join(home, "ran"), "utf8"), "first\n");
 });
 
+test("a detached commit can continue without its saved mods on the suggested branch", (t) => {
+  const { home, call, mod, env } = setup(t, true);
+  const { root } = call(["install", "example/fixture"]);
+  const saved = call(["add", mod("first"), "--repo", root]);
+  const personal = personalCommit(root);
+  const { brief, backupBranch } = call(["status", "--repo", root]);
+  const [hint, command] = brief.split("\n").slice(-2);
+  assert.match(hint, /without these mods/);
+  execFileSync("/bin/sh", ["-ec", command], { env, cwd: home, stdio: "pipe" });
+  assert.equal(git(root, "branch", "--show-current"), backupBranch);
+  assert.equal(call(["open", "fixture", "--foreground"]).commit, personal);
+  assert.equal(git(root, "rev-parse", saved.branch), saved.commit);
+});
+
 test("a new named branch opens without the mods saved on another branch", (t) => {
   const { call, mod, home } = setup(t, true);
   const { root } = call(["install", "example/fixture"]);

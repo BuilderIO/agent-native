@@ -180,6 +180,12 @@ export function project(dir: string) {
       ...savedMods.map(
         (s) => s.mods.join(", ") + " (" + s.branch + ")\n" + s.recover,
       ),
+      ...(name === "HEAD"
+        ? [
+            "Or keep working without these mods on a new branch:",
+            `${command} switch -c ${backupBranch}`,
+          ]
+        : []),
     ].join("\n");
     return { savedMods, brief, backupBranch };
   }
