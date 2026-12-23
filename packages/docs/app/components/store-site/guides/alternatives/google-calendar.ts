@@ -122,7 +122,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
         bad: [
           "**It can change your real events.** Try it on a spare calendar before you let it near your work week.",
           "**Tell guests if you cancel.** Guests can cancel on their booking page, but they can’t change the time there. If you delete the event, the time opens up again. The guest’s booking page just says the link no longer works. It doesn’t say you canceled.",
-          "**Its booking page is basic.** It asks guests only for a name and email, and we found no way to take payment. Google’s free booking page lets you add your own questions.",
+          "**We found no way to take payment.** Google also lets you add your own questions to a booking page. We couldn’t confirm whether Agent-Native Calendar does.",
         ],
         questions: [
           {

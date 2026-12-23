@@ -24,7 +24,7 @@ export const calendar: AppGuide = {
     bad: [
       "**It can change your real events.** It can create, move and delete them. Start with a spare calendar, not the one your team relies on.",
       "**Tell guests if you cancel.** Guests can cancel on their booking page, but they can’t change the time there. If you delete the event, the time opens up again. The guest’s booking page just says the link no longer works. It doesn’t say you canceled.",
-      "**It’s too basic for most work bookings.** The booking page asks guests only for a name and email. We found no way to add your own questions or take payment. If you take bookings for work, keep the tool you have.",
+      "**If clients pay when they book, keep your current tool.** We found no way to take payment in Agent-Native Calendar. We couldn’t confirm whether you can add your own questions.",
     ],
   },
   window: {
@@ -50,7 +50,7 @@ export const calendar: AppGuide = {
   snag: "Agent-Native Calendar is still an alpha, and we haven’t confirmed that it has a phone app. **Keep Google Calendar on your phone for alerts.**",
   comparison: "Features",
   tradeoff:
-    "**Both apps have a booking page, but Google’s can do more.** Google lets you ask guests your own questions. We found no way to do that, take payment or keep tasks in Agent-Native Calendar. A question mark for Agent-Native Calendar means we haven’t confirmed it. Google’s answers come from its help pages. **Google Calendar’s limits are mostly about price.** A free personal account gets one booking page. Checking several calendars before someone books and reminding guests by email need an eligible paid plan, and only some plans take payment. Working location and focus time need an eligible Google Workspace account, such as one from work or school.",
+    "**Both apps have a booking page, but Google’s can do more.** Google lets you ask guests your own questions. We couldn’t confirm whether Agent-Native Calendar lets you do that. We found no way to take payment or keep tasks in it. A question mark for Agent-Native Calendar means we haven’t confirmed it. Google’s answers come from its help pages. **Google Calendar’s limits are mostly about price.** A free personal account gets one booking page. Checking several calendars before someone books and reminding guests by email need an eligible paid plan, and only some plans take payment. Working location and focus time need an eligible Google Workspace account, such as one from work or school.",
   compatibility: {
     heading: "Can I bring in Outlook or iCloud calendars?",
     body: "In Google Calendar, it depends on the device. **Its phone apps can show your Outlook and iCloud calendars, and you can add events to them there.** On a computer, it can add one only from a public link, so don’t make a private calendar public just to see it there. We haven’t confirmed what Agent-Native Calendar does with outside calendars. If your work runs on Outlook or your family is on iCloud, don’t switch to it in the hope of bringing everything together.",
@@ -71,7 +71,7 @@ export const calendar: AppGuide = {
       kind: "images",
       id: "bookings",
       heading: "Do I need another app to let people book me?",
-      body: "Maybe not. A free personal Google account can make one booking page: you set your hours, share the link and people choose a time. **Some paid plans add the extras.** With those plans, you can check several calendars at once, so a dentist appointment on your personal one blocks a work call. They can also remind guests by email, and some take payment through Stripe. Agent-Native Calendar has a booking page too. It leaves out times already taken on your main calendar, and the booking appears there. It asks guests only for a name and email, and we found no way to take payment. Ask guests to save the link to their booking page so they can cancel. If you delete the event, the time opens up again. Tell them directly, because their page only says the link no longer works.",
+      body: "Maybe not. A free personal Google account can make one booking page: you set your hours, share the link and people choose a time. **Some paid plans add the extras.** With those plans, you can check several calendars at once, so a dentist appointment on your personal one blocks a work call. They can also remind guests by email, and some take payment through Stripe. Agent-Native Calendar has a booking page too. It leaves out times already taken on your main calendar, and the booking appears there. We found no way to take payment. Ask guests to save the link to their booking page so they can cancel. If you delete the event, the time opens up again. Tell them directly, because their page only says the link no longer works.",
       images: [
         {
           label: "Google Calendar, on a paid plan",

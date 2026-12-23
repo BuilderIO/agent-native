@@ -90,13 +90,12 @@ export const googleCalendar: GuideData = {
       {
         id: "questions",
         name: "Ask guests your own questions",
-        values: ["verified", "missing"],
-        note: "In Google Calendar, you add questions to your booking page. Workspace Frontline and Essentials don’t include one. Agent-Native Calendar’s booking page asks only for a name and email.",
+        values: ["verified", "unknown"],
+        note: "In Google Calendar, you add questions to your booking page. Workspace Frontline and Essentials don’t include one. Our Agent-Native Calendar booking page asked for a name and email. We haven’t confirmed whether you can add questions.",
         sources: [
           "https://support.google.com/calendar/answer/10729749?hl=en",
           "",
         ],
-        tested: [1],
       },
       {
         id: "find-time",
@@ -183,7 +182,7 @@ export const googleCalendar: GuideData = {
     ],
     [
       "Is Agent-Native Calendar a free Calendly alternative?",
-      "**Only for simple bookings.** People can open your link and pick a time that isn’t taken on your main calendar. Ask guests to save the link to their booking page so they can cancel. If you delete the event, tell them directly. Their page just says the link no longer works. The booking page asks only for a name and email, and we found no way to add your own questions or take payment. A free personal Google account already includes one booking page, so start there.",
+      "**Only for simple bookings.** People can open your link and pick a time that isn’t taken on your main calendar. Ask guests to save the link to their booking page so they can cancel. If you delete the event, tell them directly. Their page just says the link no longer works. We found no way to take payment, and we haven’t confirmed whether you can add your own questions. A free personal Google account already includes one booking page, so start there.",
       "What Google’s free and paid booking pages include",
       "https://support.google.com/calendar/answer/16287038?hl=en",
     ],
