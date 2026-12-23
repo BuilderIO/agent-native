@@ -25,6 +25,7 @@ import { development } from "../components/store-site/store-development";
 import {
   type Feedback,
   speedScores,
+  trialNames,
 } from "../components/store-site/store-fieldwork";
 import { fileGrade } from "../components/store-site/store-file-results";
 import { featureReport } from "../components/store-site/store-photo-report-data";
@@ -222,6 +223,16 @@ function feedbackSource(
     : undefined;
 }
 
+// DBeaver has one speed grade, from PostgreSQL. The MySQL times only grade TablePlus.
+function dbeaverSpeed() {
+  if (!speedGraded.has("datagrip")) return null;
+  const source = storeFieldwork("en-US", "datagrip");
+  const names = source?.grid?.apps ?? [];
+  return speedScores(names, source?.trial, source?.additionalTrials)[
+    names.indexOf("DBeaver")
+  ];
+}
+
 // Both editions use the same fieldwork snapshot for scores and observations.
 // A review can add an app the guide leaves out.
 export function guideScores(guide: Comparison, review?: AppGuide) {
@@ -236,12 +247,20 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const { byApp, products, fieldwork, grid, original, originalFeatures } =
     readGuide(guide, review);
   const trial = fieldwork?.trial;
+  // Use the complete timed group even on a page comparing only some of it.
+  const participants = trial?.fullGroup ? trialNames(fieldwork) : grid.apps;
   const speeds = speedGraded.has(guide.slug)
-    ? speedScores(grid.apps, trial, fieldwork?.additionalTrials)
+    ? speedScores(participants, trial, fieldwork?.additionalTrials)
     : [];
   const speed = (index: number) => {
-    const result = speeds.at(index);
-    const note = result && trial?.gradeNotes?.[grid.apps[index] ?? ""];
+    const name = grid.apps[index] ?? "";
+    const result =
+      speedGraded.has(guide.slug) &&
+      guide.slug === "tableplus" &&
+      name === "DBeaver"
+        ? dbeaverSpeed()
+        : speeds[participants.indexOf(name)];
+    const note = result && trial?.gradeNotes?.[name];
     return {
       performance: result?.score ?? null,
       ...(result?.range && { performanceRange: result.range }),

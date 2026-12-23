@@ -43,6 +43,7 @@ export const setsTheStandard = "Sets the standard";
 export const soFarLabel = "so far"; // i18n-ignore: English comparison guides.
 
 export const borderline = "borderline"; // i18n-ignore: English comparison guides.
+export const roundOmitted = "with one round left out"; // i18n-ignore: English comparison guides.
 export const rangeText = (range: ScoreRange) => range.map(display).join(" to "); // i18n-ignore: English comparison guides.
 
 export function Grade({
@@ -108,6 +109,7 @@ export function Grade({
       <span className="text-[11px] leading-tight text-[var(--b-text-secondary)] tabular-nums">
         <span className="block">{borderline}</span>
         <span className="block whitespace-nowrap">{rangeText(range)}</span>
+        <span className="block">{roundOmitted}</span>
       </span>
     </span>
   );

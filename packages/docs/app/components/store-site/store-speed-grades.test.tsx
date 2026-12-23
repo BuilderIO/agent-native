@@ -349,11 +349,11 @@ it("gives an app that skipped a graded job no grade, and keeps the job", () => {
 it("shows a borderline grade with its range", () => {
   const range = [88.71, 90.53] as const;
   expect(gradeText({ value: 89.43, range })).toBe(
-    "B · 89.4/100, borderline (88.7 to 90.5)",
+    "B · 89.4/100, borderline (88.7 to 90.5 with one round left out)",
   );
   const html = renderToStaticMarkup(<Grade value={89.43} range={range} />);
   expect(html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")).toContain(
-    "B 89.4 borderline 88.7 to 90.5",
+    "B 89.4 borderline 88.7 to 90.5 with one round left out",
   );
   expect(renderToStaticMarkup(<Grade value={89.43} />)).not.toContain(
     "borderline",

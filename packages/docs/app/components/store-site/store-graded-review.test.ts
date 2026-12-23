@@ -1,13 +1,17 @@
 import { assert, expect, it, vi } from "vitest";
 
+import { guideScores } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { reviewFor, reviewOriginal } from "./guides";
 import { guideData } from "./guides/comparisons";
+import { alternatives } from "./store-alternatives-data";
 import type { Trial } from "./store-fieldwork";
 
 vi.mock("../../../scripts/store-evidence/ranking.json", async (original) => {
   const { default: ranking } = await original<{ default: object }>();
-  return { default: { ...ranking, speedGrades: ["excel"] } };
+  return {
+    default: { ...ranking, speedGrades: ["excel", "tableplus", "datagrip"] },
+  };
 });
 
 /** Every number in this trial is made up. */
@@ -48,4 +52,53 @@ it("shows every graded job on a review, or fails without text for them", () => {
   expect(() => reviewReport({ ...review, performance: " " })).toThrow(
     "Missing performance text",
   );
+});
+
+it("keeps DBeaver’s DataGrip grade and range beside separate TablePlus times", () => {
+  const data = guideData("datagrip");
+  const table = guideData("tableplus");
+  const guide = alternatives.find(({ slug }) => slug === "tableplus");
+  const source = alternatives.find(({ slug }) => slug === "datagrip");
+  assert(data && table && guide && source);
+  // Synthetic rounds put DBeaver near a cutoff only in the DataGrip test.
+  const run = (app: string, ms: number[]) => ({
+    app,
+    tasks: ["Open", "Sort", "Save"].map((task) => ({
+      task,
+      ms,
+      rounds: [1, 2, 3],
+    })),
+  });
+  const fast = [1000, 1000, 1000];
+  const mysql = {
+    ...trial,
+    runs: [run("TablePlus", [2200, 2200, 2200]), run("DBeaver", fast)],
+  };
+  const postgres = {
+    ...trial,
+    runs: [run("DataGrip", fast), run("DBeaver", [1200, 1230, 1250])],
+  };
+  const before = [data.trial, table.trial];
+  const compare = () => {
+    try {
+      Object.assign(table, { trial: mysql });
+      Object.assign(data, { trial: undefined });
+      const missing = guideScores(guide).rows[0]?.performance;
+      Object.assign(data, { trial: postgres });
+      const page = guideScores(guide);
+      const db = guideScores(source).rows[0];
+      return { missing, page, db };
+    } finally {
+      Object.assign(data, { trial: before[0] });
+      Object.assign(table, { trial: before[1] });
+    }
+  };
+  const { missing, page, db } = compare();
+  expect(missing).toBeNull();
+  expect(page.originalScores.performance).toBeCloseTo(50);
+  expect(page.fieldwork?.trial?.runs).toEqual(mysql.runs);
+  expect(db?.performance).toBeCloseTo(89.43, 2);
+  expect(db?.performanceRange).toBeDefined();
+  expect(page.rows[0]?.performance).toBe(db?.performance);
+  expect(page.rows[0]?.performanceRange).toEqual(db?.performanceRange);
 });

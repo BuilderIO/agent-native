@@ -82,7 +82,9 @@ export function reviewReport(review: AppGuide) {
               {
                 ...shared,
                 ...(review.speed && { scope: review.speed }),
-                runs: shared.runs.filter((run) => pair.apps.includes(run.app)),
+                runs: shared.fullGroup
+                  ? shared.runs
+                  : shared.runs.filter((run) => pair.apps.includes(run.app)),
               },
             ]
           : []),
@@ -273,7 +275,7 @@ export function buildReviewPages(
       ...trials.flatMap((t) => [
         t.scope,
         t.summary,
-        ...t.runs.flatMap(({ app }) => t.gradeNotes?.[app] ?? []),
+        ...new Set(t.runs.flatMap(({ app }) => t.gradeNotes?.[app] ?? [])),
         ...t.runs.flatMap((r) =>
           r.tasks.map(
             (task) =>
