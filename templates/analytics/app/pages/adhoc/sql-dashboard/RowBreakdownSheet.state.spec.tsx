@@ -19,7 +19,7 @@ vi.mock("../../../../../../packages/core/src/application-state/store", () => ({
 vi.mock("../../../../../../packages/core/src/server/request-context", () => ({
   getRequestUserEmail: () => "viewer@example.test",
   getRequestRunContext: () => ({ browserTabId: "tab-a" }),
-  getAmbientUserEmail: () => null,
+  requireRequestStorageScope: () => "org-a",
   getRequestAuthCapability: () => null,
 }));
 vi.mock("@agent-native/core/client/hooks", () => ({

@@ -68,15 +68,20 @@ describe("action change markers", () => {
       resourceType: "document",
       resourceId: "doc-1",
     };
-    const session = actionChangeMarkerSession(target);
+    const session = actionChangeMarkerSession(target, "org-a");
 
+    expect(session).not.toBe(actionChangeMarkerSession(target, "org-b"));
+    expect(session).not.toBe(actionChangeMarkerSession(target, null));
     expect(session).not.toBe(
-      actionChangeMarkerSession({ ...target, resourceId: "doc-2" }),
+      actionChangeMarkerSession({ ...target, resourceId: "doc-2" }, "org-a"),
     );
     expect(session).not.toBe(
-      actionChangeMarkerSession({ ...target, requestSource: "browser-tab-2" }),
+      actionChangeMarkerSession(
+        { ...target, requestSource: "browser-tab-2" },
+        "org-a",
+      ),
     );
-    expect(actionChangeMarkerSession(target)).toBe(session);
+    expect(actionChangeMarkerSession(target, "org-a")).toBe(session);
     expect(
       parseActionChangeMarker(session, { actionName: "update-document" }),
     ).toEqual(

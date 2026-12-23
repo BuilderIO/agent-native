@@ -341,7 +341,7 @@ beforeEach(async () => {
     "TRUNCATE recordings, recording_tracks, clips_backfill_leases CASCADE",
   );
   await client.query(
-    "INSERT INTO recordings (id, owner_email, status, storage_mode, upload_generation_id, edits_json, media_format, rich_bytes) VALUES ('rec-1', 'Owner@example.com', 'ready', 'own', 'gen-1', '{}', 'flat', 0)",
+    "INSERT INTO recordings (id, owner_email, org_id, status, storage_mode, upload_generation_id, edits_json, media_format, rich_bytes) VALUES ('rec-1', 'Owner@example.com', 'org-1', 'ready', 'own', 'gen-1', '{}', 'flat', 0)",
   );
   resumable.relayChunk.mockResolvedValue({ ok: true, status: 200 });
   resumable.completeSession.mockImplementation(
@@ -1315,6 +1315,7 @@ describe("POST /api/uploads/:recordingId/tracks/finalize", () => {
         status: "recovered",
       }),
       ownerEmail: "Owner@example.com",
+      orgId: "org-1",
       setStatus,
     });
     expect(result).toMatchObject({
@@ -1341,6 +1342,7 @@ describe("POST /api/uploads/:recordingId/tracks/finalize", () => {
       recordingId: "rec-1",
       input: finalizeRichRecordingSchema.parse(body([listed("screen")])),
       ownerEmail: "Owner@example.com",
+      orgId: "org-1",
       setStatus,
     });
     expect(result).toMatchObject({ ok: false, tracksStopped: true });

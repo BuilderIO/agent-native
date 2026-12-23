@@ -8,6 +8,8 @@ export const EXTENSION_CHANGE_MARKER_ORG_PREFIX = "__org__:";
 
 export interface ExtensionChangeTarget {
   owner?: string;
+  /** Storage scope only. It never adds an organization to the audience. */
+  ownerOrgId?: string | null;
   orgId?: string;
 }
 
@@ -17,7 +19,7 @@ export function extensionChangeMarkerSession(
   if (target.owner)
     return scopeAppStateSessionId(
       target.owner.trim().toLowerCase(),
-      target.orgId,
+      target.ownerOrgId,
     );
   if (target.orgId)
     return `${EXTENSION_CHANGE_MARKER_ORG_PREFIX}${target.orgId}`;

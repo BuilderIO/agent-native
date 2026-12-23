@@ -28,7 +28,11 @@ const execute = vi.hoisted(() =>
   }),
 );
 const recordingRows = vi.hoisted(() => ({
-  rows: [] as Array<{ status: string; organizationId?: string }>,
+  rows: [] as Array<{
+    status: string;
+    orgId?: string;
+    organizationId?: string;
+  }>,
   statusById: {} as Record<string, string>,
 }));
 const selectRecording = vi.hoisted(() => vi.fn());
@@ -74,6 +78,7 @@ vi.mock("../db/index.js", () => ({
     recordings: {
       id: "recordings.id",
       organizationId: "recordings.organizationId",
+      orgId: "recordings.orgId",
       ownerEmail: "recordings.ownerEmail",
       status: "recordings.status",
     },
@@ -95,7 +100,9 @@ describe("recording upload tickets", () => {
     settings.clear();
     execute.mockClear();
     selectRecording.mockClear();
-    recordingRows.rows = [{ status: "uploading", organizationId: "org-1" }];
+    recordingRows.rows = [
+      { status: "uploading", organizationId: "workspace-1", orgId: "org-1" },
+    ];
     recordingRows.statusById = {};
     vi.useRealTimers();
   });

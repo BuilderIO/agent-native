@@ -1,3 +1,4 @@
+import { runWithRequestContext } from "@agent-native/core/server/request-context";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const resolveCredential = vi.fn();
@@ -293,29 +294,33 @@ describe("provider API escape hatch", () => {
       truncated: false,
     });
 
-    const result = (await providerApiRequest.run({
-      provider: "gong",
-      method: "POST",
-      path: "/calls/extensive",
-      body: {
-        filter: { fromDateTime: "2026-01-01T00:00:00.000Z" },
-        contentSelector: { exposedFields: { parties: true } },
-      },
-      stageAs: "gong_calls",
-      itemsPath: "calls",
-      pagination: {
-        nextCursorPath: "records.cursor",
-        cursorBodyPath: "cursor",
-        maxPages: 10,
-      },
-      fetchAllPages: {
-        cursorPath: "records.cursor",
-        cursorBodyPath: "cursor",
-        itemsPath: "calls",
-      },
-    })) as Record<string, any>;
+    const result = await runWithRequestContext(
+      { userEmail: "ada@example.com", orgId: "org-1" },
+      () =>
+        providerApiRequest.run({
+          provider: "gong",
+          method: "POST",
+          path: "/calls/extensive",
+          body: {
+            filter: { fromDateTime: "2026-01-01T00:00:00.000Z" },
+            contentSelector: { exposedFields: { parties: true } },
+          },
+          stageAs: "gong_calls",
+          itemsPath: "calls",
+          pagination: {
+            nextCursorPath: "records.cursor",
+            cursorBodyPath: "cursor",
+            maxPages: 10,
+          },
+          fetchAllPages: {
+            cursorPath: "records.cursor",
+            cursorBodyPath: "cursor",
+            itemsPath: "calls",
+          },
+        }),
+    );
 
-    expect(result.dataset.name).toBe("gong_calls");
+    expect(result).toMatchObject({ dataset: { name: "gong_calls" } });
     expect(stagingExecuteRequest).toHaveBeenCalledWith(
       expect.objectContaining({
         provider: "gong",
@@ -330,7 +335,7 @@ describe("provider API escape hatch", () => {
         },
       }),
       expect.any(Function),
-      { appId: "analytics", ownerEmail: "ada@example.com" },
+      { appId: "analytics", ownerEmail: "ada@example.com", orgId: "org-1" },
     );
   });
 });

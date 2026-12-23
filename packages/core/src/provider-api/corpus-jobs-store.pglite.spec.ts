@@ -67,7 +67,11 @@ async function hitCount(jobId: string): Promise<number> {
 beforeEach(async () => {
   pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   _resetProviderCorpusJobsStoreForTests();
-  await listProviderCorpusJobs({ appId: "analytics", ownerEmail: ADA });
+  await listProviderCorpusJobs({
+    appId: "analytics",
+    ownerEmail: ADA,
+    orgId: null,
+  });
 });
 
 afterEach(async () => {
@@ -75,6 +79,43 @@ afterEach(async () => {
 });
 
 describe("provider corpus job organization isolation on Postgres", () => {
+  it("retains the scoped child rows if deletion of their parent fails", async () => {
+    await createProviderCorpusJob({ ...scope(ORG_A), ...baseJob });
+    await appendProviderCorpusJobHits({
+      ...scope(ORG_A),
+      jobId: "job-1",
+      startIndex: 0,
+      hits: [{ id: "original" }],
+    });
+    await pglite.exec(
+      "CREATE TABLE pending_exports (job_id TEXT REFERENCES provider_corpus_jobs(id)); INSERT INTO pending_exports VALUES ('job-1')",
+    );
+    await expect(deleteProviderCorpusJob(scope(ORG_A))).rejects.toMatchObject({
+      code: "23503",
+    });
+    expect(
+      await getProviderCorpusJobHits({ ...scope(ORG_A), jobId: "job-1" }),
+    ).toEqual([{ id: "original" }]);
+    expect(
+      await getProviderCorpusJobHits({ ...scope(ORG_B), jobId: "job-1" }),
+    ).toEqual([]);
+  });
+
+  it("rolls back previous chunks if a later chunk of scoped hits fails", async () => {
+    await createProviderCorpusJob({ ...scope(ORG_A), ...baseJob });
+    await pglite.exec(
+      "ALTER TABLE provider_corpus_job_hits ADD CONSTRAINT hit_limit CHECK (hit_index < 100)",
+    );
+    await expect(
+      appendProviderCorpusJobHits({
+        ...scope(ORG_A),
+        jobId: "job-1",
+        startIndex: 0,
+        hits: Array.from({ length: 101 }, (_, id) => ({ id })),
+      }),
+    ).rejects.toMatchObject({ code: "23514" });
+    expect(await hitCount("job-1")).toBe(0);
+  });
   it("keeps one owner's jobs and hits apart per organization", async () => {
     await createProviderCorpusJob({ ...scope(ORG_A), ...baseJob });
     await appendProviderCorpusJobHits({

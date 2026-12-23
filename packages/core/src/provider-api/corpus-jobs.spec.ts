@@ -173,7 +173,15 @@ vi.mock("../db/client.js", () => ({
       }
 
       if (/SELECT hit_data FROM provider_corpus_job_hits/i.test(rawSql)) {
-        const [jobId, limit, offset] = args;
+        const [jobId, appId, ownerEmail, orgId, limit, offset] = args;
+        const parent = jobs.get(String(jobId));
+        if (
+          !parent ||
+          parent.app_id !== appId ||
+          parent.owner_email !== ownerEmail ||
+          parent.org_id !== orgId
+        )
+          return { rows: [], rowsAffected: 0 };
         const rows = (hits.get(String(jobId)) ?? [])
           .filter(Boolean)
           .slice(Number(offset), Number(offset) + Number(limit))
@@ -205,6 +213,7 @@ const requestScope = vi.hoisted(() => ({
   orgId: "org_123" as string | null,
 }));
 vi.mock("../server/request-context.js", () => ({
+  requireRequestStorageScope: () => requestScope.orgId,
   getCredentialContext: () => ({
     userEmail: "ada@example.com",
     orgId: requestScope.orgId,
@@ -1076,6 +1085,7 @@ describe("provider corpus job store guards", () => {
     await createProviderCorpusJob({
       id: "shared-id",
       appId: "analytics",
+      orgId: "org_123",
       ownerEmail: "ada@example.com",
       ...baseJob,
     });
@@ -1084,6 +1094,7 @@ describe("provider corpus job store guards", () => {
       createProviderCorpusJob({
         id: "shared-id",
         appId: "analytics",
+        orgId: "org_123",
         ownerEmail: "grace@example.com",
         ...baseJob,
       }),
@@ -1092,6 +1103,7 @@ describe("provider corpus job store guards", () => {
     const adaJob = await getProviderCorpusJob({
       id: "shared-id",
       appId: "analytics",
+      orgId: "org_123",
       ownerEmail: "ada@example.com",
     });
     expect(adaJob?.ownerEmail).toBe("ada@example.com");
@@ -1099,6 +1111,7 @@ describe("provider corpus job store guards", () => {
     const graceJob = await getProviderCorpusJob({
       id: "shared-id",
       appId: "analytics",
+      orgId: "org_123",
       ownerEmail: "grace@example.com",
     });
     expect(graceJob).toBeNull();
@@ -1108,6 +1121,7 @@ describe("provider corpus job store guards", () => {
     await createProviderCorpusJob({
       id: "job-1",
       appId: "analytics",
+      orgId: "org_123",
       ownerEmail: "ada@example.com",
       ...baseJob,
     });
@@ -1116,6 +1130,7 @@ describe("provider corpus job store guards", () => {
     await appendProviderCorpusJobHits({
       jobId: "job-1",
       appId: "analytics",
+      orgId: "org_123",
       ownerEmail: "ada@example.com",
       startIndex: 0,
       hits: batch,
@@ -1123,6 +1138,7 @@ describe("provider corpus job store guards", () => {
     await appendProviderCorpusJobHits({
       jobId: "job-1",
       appId: "analytics",
+      orgId: "org_123",
       ownerEmail: "ada@example.com",
       startIndex: 0,
       hits: batch,
@@ -1131,6 +1147,7 @@ describe("provider corpus job store guards", () => {
     const stored = await getProviderCorpusJobHits({
       jobId: "job-1",
       appId: "analytics",
+      orgId: "org_123",
       ownerEmail: "ada@example.com",
     });
     expect(stored.map((hit) => hit.id)).toEqual(["h0", "h1"]);
@@ -1193,9 +1210,7 @@ describe("provider corpus job organization isolation", () => {
 
     requestScope.orgId = ORG_B;
     expect(
-      (
-        (await action.run({ operation: "list" })) as { jobs: unknown[] }
-      ).jobs,
+      ((await action.run({ operation: "list" })) as { jobs: unknown[] }).jobs,
     ).toEqual([]);
     for (const operation of [
       "status",

@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { defineAction } from "../action.js";
 import {
+  appStateSessionIdForUser,
   getCurrentRequestBrowserTabId,
   readAppStateForCurrentTab,
   writeAppStateForCurrentTab,
@@ -54,9 +55,10 @@ vi.mock("../org/service-principal-policy.js", async (importActual) => ({
 }));
 
 const USER = "alice@example.com";
+const SESSION = appStateSessionIdForUser(USER, "org_1");
 
 function put(key: string, value: Record<string, unknown>, updatedAt: number) {
-  rows.set(`${USER}|${key}`, { value, updatedAt });
+  rows.set(`${SESSION}|${key}`, { value, updatedAt });
 }
 
 function config(): MCPConfig {
@@ -171,10 +173,10 @@ describe("MCP tool calls and the user's last-used tab", () => {
 
     const result = await client.callTool({ name: "navigate" });
 
-    expect(rows.get(`${USER}|navigate:tab-b`)?.value).toEqual({
+    expect(rows.get(`${SESSION}|navigate:tab-b`)?.value).toEqual({
       designId: "c",
     });
-    expect(rows.has(`${USER}|navigate`)).toBe(false);
+    expect(rows.has(`${SESSION}|navigate`)).toBe(false);
     expect(texts(result).at(-1)).toMatch(/doesn't confirm that it moved/);
   });
 
@@ -252,10 +254,10 @@ describe("MCP tool calls and the user's last-used tab", () => {
     expect(screenNote).toMatch(/targeted the requested browser tab/);
 
     const nav = await client.callTool({ name: "navigate" });
-    expect(rows.get(`${USER}|navigate:tab-requested`)?.value).toEqual({
+    expect(rows.get(`${SESSION}|navigate:tab-requested`)?.value).toEqual({
       designId: "c",
     });
-    expect(rows.has(`${USER}|navigate:tab-b`)).toBe(false);
+    expect(rows.has(`${SESSION}|navigate:tab-b`)).toBe(false);
     expect(texts(nav).at(-1)).toMatch(/targeted the requested browser tab/);
     expect(listUpdatedAt.calls).toBe(0);
   });

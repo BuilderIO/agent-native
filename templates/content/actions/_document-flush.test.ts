@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
   cas: vi.fn(),
   hasCollab: vi.fn(),
   isLiveBodyWriterPage: vi.fn(),
+  access: vi.fn(),
   awareness: vi.fn(),
   capture: vi.fn(),
   pageIds: vi.fn(),
@@ -26,6 +27,10 @@ vi.mock("@agent-native/core/db", () => ({
   createGetDb: () => () => {
     throw new Error("Database access is forbidden in mailbox tests");
   },
+}));
+vi.mock("@agent-native/core/sharing", () => ({
+  resolveAccess: mocks.access,
+  registerShareableResource: vi.fn(),
 }));
 vi.mock("@agent-native/core/collab", () => ({
   AGENT_CLIENT_ID: 0xffffffff,
@@ -93,6 +98,7 @@ function editorRow(
 ) {
   return {
     clientId,
+    actorEmail: email,
     state: JSON.stringify({
       canFlushDocument: true,
       visible: true,
@@ -175,6 +181,7 @@ describe("flushOpenDocumentEditorToSql", () => {
     legacyReplies = true;
     respond = (request, target) => ack(request, target);
     mocks.hasCollab.mockResolvedValue(false);
+    mocks.access.mockResolvedValue({ resource: { orgId: null } });
     mocks.awareness.mockResolvedValue([editorRow(123)]);
     mocks.capture.mockResolvedValue(SQL_ROW);
     mocks.isLiveBodyWriterPage.mockResolvedValue(false);
@@ -1131,6 +1138,9 @@ describe("flushOpenDocumentEditorToSql", () => {
 
   describe("organization scope", () => {
     const OWNER = "owner@example.com";
+    beforeEach(() => {
+      mocks.access.mockResolvedValue({ resource: { orgId: "org-a" } });
+    });
     const sessionsTouched = () =>
       new Set(
         [
@@ -1140,38 +1150,58 @@ describe("flushOpenDocumentEditorToSql", () => {
         ].map(([session]) => session as string),
       );
 
-    it("asks the same email's tab in each org through that org's mailbox only", async () => {
-      mocks.awareness.mockResolvedValue([
-        editorRow(123, OWNER, { activeOrgId: "org-a" }),
-        editorRow(456, OWNER, { activeOrgId: "org-b" }),
-      ]);
-      const asked = new Map<string, number[]>();
-      requestHook = (request, session) => {
-        if (request.phase === "prepare")
-          asked.set(
-            session,
-            request.targets.map((target) => target.clientId),
+    it.each([
+      { orgId: "org-a", claimed: "org-b", title: false },
+      { orgId: "org-a", claimed: null, title: false },
+      { orgId: null, claimed: "org-b", title: false },
+      { orgId: "org-a", claimed: "org-b", title: true },
+      { orgId: "org-a", claimed: null, title: true },
+      { orgId: null, claimed: "org-b", title: true },
+    ])(
+      "uses the authorized document scope $orgId despite a $claimed presence claim (title=$title)",
+      async ({ orgId, claimed, title }) => {
+        mocks.access.mockResolvedValue({ resource: { orgId } });
+        mocks.isLiveBodyWriterPage.mockResolvedValue(title);
+        mocks.awareness.mockResolvedValue([
+          editorRow(123, OWNER, { activeOrgId: claimed, canFlushTitle: title }),
+        ]);
+        const mailbox = sessionOf(OWNER, orgId);
+        respond = (request, target, session) =>
+          session === mailbox ? ack(request, target) : null;
+        expect(await settle()).toHaveProperty(
+          "value.status",
+          title ? "live_copy" : "flushed",
+        );
+        expect(sessionsTouched()).toEqual(new Set([mailbox]));
+        expect(mocks.cas).toHaveBeenCalled();
+        expect(store.size).toBe(0);
+      },
+    );
+
+    it.each([false, true])(
+      "rejects untrusted actor and scope before mailbox access (title=%s)",
+      async (title) => {
+        mocks.isLiveBodyWriterPage.mockResolvedValue(title);
+        const editor = editorRow(123, OWNER, {
+          activeOrgId: "org-b",
+          canFlushTitle: title,
+        });
+        for (const { actorEmail, orgId } of [
+          { actorEmail: null, orgId: "org-a" },
+          { actorEmail: "another@example.test", orgId: "org-a" },
+          { actorEmail: OWNER, orgId: undefined },
+          { actorEmail: OWNER, orgId: "" },
+        ]) {
+          mocks.awareness.mockResolvedValue([{ ...editor, actorEmail }]);
+          mocks.access.mockResolvedValue({ resource: { orgId } });
+          expect(await settle()).toHaveProperty(
+            "error.errorCode",
+            title ? "OPEN_EDITOR_TITLE_NOT_SAVED" : "open_editor_unidentified",
           );
-      };
-      respond = (request, target, session) =>
-        session ===
-        sessionOf(OWNER, target.clientId === 123 ? "org-a" : "org-b")
-          ? ack(request, target)
-          : null;
-
-      expect(await settle()).toHaveProperty("value.status", "flushed");
-
-      expect(asked).toEqual(
-        new Map([
-          [sessionOf(OWNER, "org-a"), [123]],
-          [sessionOf(OWNER, "org-b"), [456]],
-        ]),
-      );
-      expect(sessionsTouched()).toEqual(
-        new Set([sessionOf(OWNER, "org-a"), sessionOf(OWNER, "org-b")]),
-      );
-      expect(store.size).toBe(0);
-    });
+          expect(sessionsTouched().size).toBe(0);
+        }
+      },
+    );
 
     it("never reads, replaces or clears the same email's mailbox in another org", async () => {
       mocks.awareness.mockResolvedValue([
@@ -1201,7 +1231,7 @@ describe("flushOpenDocumentEditorToSql", () => {
       expect(store.get(otherAck)).toEqual({ requestId: "org-b-request" });
     });
 
-    it("writes a best-effort legacy request only to the mailbox of the org the tab named", async () => {
+    it("writes a best-effort legacy request only to the mailbox of the authorized document", async () => {
       mocks.awareness.mockResolvedValue([
         editorRow(123, OWNER, {
           canFlushDocument: undefined,
@@ -1217,7 +1247,8 @@ describe("flushOpenDocumentEditorToSql", () => {
       expect(store.size).toBe(0);
     });
 
-    it("writes no mailbox for a tab that didn't name its org, whatever the caller's org", async () => {
+    it("writes no legacy mailbox without an authorized resource scope", async () => {
+      mocks.access.mockResolvedValue(null);
       mocks.awareness.mockResolvedValue([
         editorRow(123, OWNER, {
           canFlushDocument: undefined,
@@ -1235,7 +1266,8 @@ describe("flushOpenDocumentEditorToSql", () => {
       expect(sessionsTouched().size).toBe(0);
     });
 
-    it("refuses a flush-capable tab that didn't name its org instead of guessing one", async () => {
+    it("refuses a flush-capable tab without a trusted scope", async () => {
+      mocks.access.mockResolvedValue(null);
       mocks.awareness.mockResolvedValue([
         editorRow(123, OWNER, { activeOrgId: undefined }),
       ]);

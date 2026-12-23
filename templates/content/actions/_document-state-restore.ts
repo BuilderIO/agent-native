@@ -481,7 +481,6 @@ export async function restoreDocumentState(args: {
   }
   const flushed = await flushOpenDocumentEditorToSql({
     documentId,
-    ownerEmail,
   });
   if (flushed.status === "live_copy" && flushed.titleFlush) {
     titleFlush = flushed.titleFlush;

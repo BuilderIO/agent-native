@@ -50,7 +50,6 @@ export default defineAction({
 
     const editorFlush = await flushOpenDocumentEditorToSql({
       documentId,
-      ownerEmail: (access.resource.ownerEmail as string | undefined) || null,
       ...(selected && !selected.primary
         ? { propertyId: selected.property.definition.id }
         : {}),

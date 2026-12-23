@@ -135,12 +135,9 @@ async function lockCurrentDatabaseMemberships(tx: any, databaseId: string) {
 export const MAX_MIGRATION_FLUSH_CONCURRENCY = 20;
 
 async function flushMigrationDocuments(rows: Array<{ documentId: string }>) {
-  const accesses: Awaited<ReturnType<typeof assertAccess>>[] = [];
   for (const batch of chunks(rows, MAX_MIGRATION_FLUSH_CONCURRENCY)) {
-    accesses.push(
-      ...(await Promise.all(
-        batch.map((row) => assertAccess("document", row.documentId, "editor")),
-      )),
+    await Promise.all(
+      batch.map((row) => assertAccess("document", row.documentId, "editor")),
     );
   }
   for (
@@ -150,10 +147,9 @@ async function flushMigrationDocuments(rows: Array<{ documentId: string }>) {
   ) {
     const batch = rows.slice(offset, offset + MAX_MIGRATION_FLUSH_CONCURRENCY);
     const flushes = await Promise.allSettled(
-      batch.map((row, index) =>
+      batch.map((row) =>
         flushOpenDocumentEditorToSql({
           documentId: row.documentId,
-          ownerEmail: accesses[offset + index]?.resource.ownerEmail,
         }),
       ),
     );

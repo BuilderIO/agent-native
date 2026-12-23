@@ -132,7 +132,6 @@ export default defineAction({
       try {
         await flushOpenDocumentEditorToSql({
           documentId: page.id,
-          ownerEmail: page.ownerEmail,
         });
       } catch (error) {
         console.warn("[duplicate-page] live editor flush failed", error);

@@ -770,7 +770,6 @@ async function requireQuestionOnPage(
   if (blocks.length === 0) {
     const flushed = await flushOpenDocumentEditorToSql({
       documentId: page.id,
-      ownerEmail: page.ownerEmail,
     });
     if (flushed.status !== "no_open_editor") {
       page = await requireFormPage(database, form);

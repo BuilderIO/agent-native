@@ -498,12 +498,13 @@ export default defineEventHandler(async (event: H3Event) => {
 
       // Without an upload provider the file sits in the owner's application
       // state, which a download link (no session) has to read as the owner.
-      const blob = rec.ownerEmail
-        ? await appStateGet(
-            appStateSessionIdForUser(rec.ownerEmail, rec.orgId ?? null),
-            `recording-blob-${recordingId}`,
-          )
-        : null;
+      const blob =
+        rec.ownerEmail && rec.orgId !== undefined
+          ? await appStateGet(
+              appStateSessionIdForUser(rec.ownerEmail, rec.orgId),
+              `recording-blob-${recordingId}`,
+            )
+          : null;
       const b64 = typeof blob?.data === "string" ? blob.data : null;
       const rangeHeader = getRequestHeader(event, "range");
 

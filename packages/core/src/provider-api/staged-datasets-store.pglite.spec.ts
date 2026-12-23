@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
+import { runWithRequestContext } from "../server/request-context.js";
 
 // Real PGlite behind getDbExec, so quota totals, eviction, stale removal and
 // the removed markers run their genuine SQL inside the write's transaction.
@@ -158,6 +159,7 @@ async function storedBytes(id: string) {
 
 function stage(id: string, ownerEmail: string) {
   return upsertStagedDataset({
+    orgId: null,
     id,
     appId: APP,
     ownerEmail,
@@ -198,7 +200,11 @@ beforeEach(async () => {
   pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   _resetInitPromiseForTests();
   // Creates the tables through the store's own migrations.
-  await listStagedDatasets({ appId: APP, ownerEmail: "setup@example.com" });
+  await listStagedDatasets({
+    orgId: null,
+    appId: APP,
+    ownerEmail: "setup@example.com",
+  });
   log.length = 0;
   txCounter = 0;
   hideOwnerLookupOnce = null;
@@ -295,7 +301,11 @@ describe("staged dataset quotas on Postgres", () => {
     expect(marker).toEqual([]);
     expect(
       (
-        await listStagedDatasets({ appId: APP, ownerEmail: "cy@example.com" })
+        await listStagedDatasets({
+          orgId: null,
+          appId: APP,
+          ownerEmail: "cy@example.com",
+        })
       ).map((d) => d.id),
     ).toEqual(["cy_fresh"]);
   });
@@ -348,6 +358,7 @@ describe("staged dataset quotas on Postgres", () => {
     const pad = "x".repeat(1024 * 1024);
     await expect(
       upsertStagedDataset({
+        orgId: null,
         id: "ada_huge",
         appId: APP,
         ownerEmail: "ada@example.com",
@@ -373,6 +384,7 @@ describe("removed staged datasets on Postgres", () => {
 
     await expect(
       getStagedDatasetMeta({
+        orgId: null,
         id: "ada_victim",
         appId: APP,
         ownerEmail: "ada@example.com",
@@ -380,6 +392,7 @@ describe("removed staged datasets on Postgres", () => {
     ).rejects.toBeInstanceOf(StagedDatasetRemovedError);
     await expect(
       getStagedDatasetRows({
+        orgId: null,
         id: "ada_victim",
         appId: APP,
         ownerEmail: "ada@example.com",
@@ -390,14 +403,22 @@ describe("removed staged datasets on Postgres", () => {
       appId: APP,
       getOwnerEmail: () => "ada@example.com",
     });
-    await expect(query.run({ datasetId: "ada_victim" })).rejects.toMatchObject({
+    await expect(
+      runWithRequestContext(
+        { userEmail: "ada@example.com", orgScope: "personal" },
+        () => query.run({ datasetId: "ada_victim" }),
+      ),
+    ).rejects.toMatchObject({
       errorCode: "staged_dataset_removed",
       statusCode: 410,
       message: expect.stringMatching(/removed to make room.*Stage it again/),
     });
-    await expect(query.run({ datasetId: "never_staged" })).rejects.toThrow(
-      /not found/,
-    );
+    await expect(
+      runWithRequestContext(
+        { userEmail: "ada@example.com", orgScope: "personal" },
+        () => query.run({ datasetId: "never_staged" }),
+      ),
+    ).rejects.toThrow(/not found/);
   });
 
   it("reports a dataset removed between the metadata and row reads as removed", async () => {
@@ -416,7 +437,12 @@ describe("removed staged datasets on Postgres", () => {
       },
     });
 
-    await expect(query.run({ datasetId: "ada_racing" })).rejects.toMatchObject({
+    await expect(
+      runWithRequestContext(
+        { userEmail: "ada@example.com", orgScope: "personal" },
+        () => query.run({ datasetId: "ada_racing" }),
+      ),
+    ).rejects.toMatchObject({
       errorCode: "staged_dataset_removed",
       statusCode: 410,
     });
@@ -434,6 +460,7 @@ describe("removed staged datasets on Postgres", () => {
 
     await expect(
       getStagedDatasetMeta({
+        orgId: null,
         id: "ada_stale",
         appId: APP,
         ownerEmail: "ada@example.com",
@@ -443,6 +470,7 @@ describe("removed staged datasets on Postgres", () => {
 
   it("keeps the staged copy's source completeness across reads", async () => {
     await upsertStagedDataset({
+      orgId: null,
       id: "ada_whole",
       appId: APP,
       ownerEmail: "ada@example.com",
@@ -452,6 +480,7 @@ describe("removed staged datasets on Postgres", () => {
       sourceComplete: true,
     });
     await upsertStagedDataset({
+      orgId: null,
       id: "ada_page",
       appId: APP,
       ownerEmail: "ada@example.com",
@@ -466,6 +495,7 @@ describe("removed staged datasets on Postgres", () => {
 
     const meta = (id: string) =>
       getStagedDatasetMeta({
+        orgId: null,
         id,
         appId: APP,
         ownerEmail: "ada@example.com",
@@ -474,6 +504,7 @@ describe("removed staged datasets on Postgres", () => {
     expect((await meta("ada_page"))?.sourceComplete).toBe(false);
     expect((await meta("ada_silent"))?.sourceComplete).toBeNull();
     const listed = await listStagedDatasets({
+      orgId: null,
       appId: APP,
       ownerEmail: "ada@example.com",
     });
@@ -497,6 +528,7 @@ describe("removed staged datasets on Postgres", () => {
     await stage("ada_victim", "ada@example.com");
 
     const meta = await getStagedDatasetMeta({
+      orgId: null,
       id: "ada_victim",
       appId: APP,
       ownerEmail: "ada@example.com",
@@ -517,6 +549,7 @@ describe("removed staged datasets on Postgres", () => {
 
     await expect(
       upsertStagedDataset({
+        orgId: null,
         id: "ada_victim",
         appId: APP,
         ownerEmail: "ada@example.com",
@@ -602,6 +635,7 @@ describe("staged dataset writes on Postgres", () => {
     );
 
     await upsertStagedDataset({
+      orgId: null,
       id: "ada_self",
       appId: APP,
       ownerEmail: "ada@example.com",
@@ -614,6 +648,7 @@ describe("staged dataset writes on Postgres", () => {
     expect(await removedReason("ada_peer")).toBe("capacity");
     expect(
       await getStagedDatasetRows({
+        orgId: null,
         id: "ada_self",
         appId: APP,
         ownerEmail: "ada@example.com",
@@ -666,6 +701,7 @@ describe("staged dataset writes on Postgres", () => {
 
     await expect(
       upsertStagedDataset({
+        orgId: null,
         id: "ada_huge",
         appId: APP,
         ownerEmail: "ada@example.com",
@@ -684,6 +720,7 @@ describe("staged dataset writes on Postgres", () => {
     log.length = 0;
 
     const meta = await upsertStagedDataset({
+      orgId: null,
       id: "ada_log",
       appId: APP,
       ownerEmail: "ada@example.com",
@@ -701,6 +738,7 @@ describe("staged dataset writes on Postgres", () => {
     expect(log[read]?.tx).toBe(log[lock]?.tx);
     expect(
       await getStagedDatasetRows({
+        orgId: null,
         id: "ada_log",
         appId: APP,
         ownerEmail: "ada@example.com",
@@ -714,6 +752,7 @@ describe("staged dataset writes on Postgres", () => {
 
     await expect(
       deleteStagedDataset({
+        orgId: null,
         id: "ada_mine",
         appId: APP,
         ownerEmail: "ada@example.com",
@@ -742,6 +781,7 @@ describe("staged dataset replacement and byte accounting on Postgres", () => {
     const replacement = { blob: "é".repeat(MB) };
 
     const result = await upsertStagedDataset({
+      orgId: null,
       id: "ada_self",
       appId: APP,
       ownerEmail: "ada@example.com",
@@ -800,6 +840,7 @@ describe("staged dataset replacement and byte accounting on Postgres", () => {
 
     await expect(
       upsertStagedDataset({
+        orgId: null,
         id: "bea_rejected",
         appId: APP,
         ownerEmail: "bea@example.com",
@@ -824,6 +865,7 @@ describe("staged dataset replacement and byte accounting on Postgres", () => {
 
     await expect(
       upsertStagedDataset({
+        orgId: null,
         id: "ada_unicode",
         appId: APP,
         ownerEmail: "ada@example.com",
@@ -840,6 +882,7 @@ describe("staged dataset replacement and byte accounting on Postgres", () => {
 
     await expect(
       upsertStagedDataset({
+        orgId: null,
         id: "ada_many",
         appId: APP,
         ownerEmail: "ada@example.com",
@@ -859,6 +902,7 @@ describe("staged dataset replacement and byte accounting on Postgres", () => {
 describe("staged dataset row inserts on Postgres", () => {
   const stageRows = (rows: Record<string, unknown>[]) =>
     upsertStagedDataset({
+      orgId: null,
       id: "ada_batch",
       appId: APP,
       ownerEmail: "ada@example.com",
@@ -905,6 +949,7 @@ describe("staged dataset row inserts on Postgres", () => {
 
   it("appends to nothing when the dataset does not exist yet", async () => {
     const meta = await upsertStagedDataset({
+      orgId: null,
       id: "ada_new",
       appId: APP,
       ownerEmail: "ada@example.com",
@@ -926,6 +971,7 @@ describe("staged dataset superseded ids on Postgres", () => {
     ownerEmail = "ada@example.com",
   ) =>
     upsertStagedDataset({
+      orgId: null,
       id: "ada_hashed",
       supersedes: "ada_legacy",
       appId: APP,
@@ -990,6 +1036,7 @@ describe("deleteStagedDataset on Postgres", () => {
 
     await expect(
       deleteStagedDataset({
+        orgId: null,
         id: "lin_mine",
         appId: APP,
         ownerEmail: "ada@example.com",
@@ -1012,6 +1059,7 @@ describe("deleteStagedDataset on Postgres", () => {
 
     await expect(
       deleteStagedDataset({
+        orgId: null,
         id: "ada_evicted",
         appId: APP,
         ownerEmail: "ada@example.com",
@@ -1027,6 +1075,7 @@ describe("deleteStagedDataset on Postgres", () => {
   it("reports false for a dataset that is already gone", async () => {
     await expect(
       deleteStagedDataset({
+        orgId: null,
         id: "never_staged",
         appId: APP,
         ownerEmail: "ada@example.com",
@@ -1193,7 +1242,7 @@ describe("staged dataset organization isolation on Postgres", () => {
     expect(await storedRows("legacy_calls")).toEqual([SEED_ROW]);
   });
 
-  it("removes expired legacy rows during a scoped write", async () => {
+  it("leaves quarantined legacy rows and children untouched during scoped cleanup", async () => {
     await seed(
       "expired_legacy",
       ADA,
@@ -1202,13 +1251,16 @@ describe("staged dataset organization isolation on Postgres", () => {
       { orgScope: STAGED_DATASET_LEGACY_SCOPE },
     );
 
-    await stageIn(ORG_A, "fresh", [{ value: 1 }]);
+    for (const orgId of [ORG_A, ORG_B, null])
+      await stageIn(orgId, "fresh", [{ value: 1 }]);
 
-    expect(await storedRows("expired_legacy")).toEqual([]);
+    expect(await storedRows("expired_legacy")).toEqual([SEED_ROW]);
     const { rows } = await pglite.query(
-      "SELECT COUNT(*)::int AS count FROM staged_datasets WHERE id = 'expired_legacy'",
+      "SELECT org_id, removed_at FROM staged_datasets WHERE id = 'expired_legacy'",
     );
-    expect(rows).toEqual([{ count: 0 }]);
+    expect(rows).toEqual([
+      { org_id: STAGED_DATASET_LEGACY_SCOPE, removed_at: null },
+    ]);
   });
 
   it("refuses organization ids that collide with the reserved scope sentinels", async () => {

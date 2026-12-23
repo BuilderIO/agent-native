@@ -10,7 +10,10 @@ import {
   credentialUseLedgerReadsOnly,
   recordCredentialUse,
 } from "../../credentials/use-ledger.js";
-import { getCredentialContext } from "../../server/request-context.js";
+import {
+  getCredentialContext,
+  requireRequestStorageScope,
+} from "../../server/request-context.js";
 import { assertAgentProviderRequestAllowed } from "../agent-request-policy.js";
 import { registerProviderApiActionRuntime } from "../index.js";
 import type {
@@ -460,7 +463,7 @@ export function createProviderApiRequestAction<
           return await stagingExecuteRequest(args, runtime.executeRequest, {
             appId: options.appId,
             ownerEmail,
-            orgId: credentialContext?.orgId ?? null,
+            orgId: requireRequestStorageScope(),
           });
         } catch (error) {
           rethrowStagingError(error);

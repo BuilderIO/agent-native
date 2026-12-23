@@ -25,7 +25,7 @@ export async function openEditorTab(
 ): Promise<void> {
   await loadAwarenessRowsStrict(id);
   await getDbExec().execute({
-    sql: "INSERT INTO _collab_awareness (doc_id, client_id, state, last_seen) VALUES (?, ?, ?, ?)",
+    sql: "INSERT INTO _collab_awareness (doc_id, client_id, state, last_seen, actor_email) VALUES (?, ?, ?, ?, ?)",
     args: [
       id,
       TAB_CLIENT_ID,
@@ -35,10 +35,10 @@ export async function openEditorTab(
         canFlushDocument: true,
         documentFlushProtocol: 2,
         editorSessionId: TAB.editorSessionId,
-        activeOrgId: null,
         ...state,
       }),
       Date.now(),
+      email,
     ],
   });
 }

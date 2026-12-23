@@ -47,13 +47,21 @@ vi.mock("@agent-native/core/db", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/db")>()),
   createGetDb: () => () => state.db,
 }));
-vi.mock("@agent-native/core/application-state", async (importOriginal) => ({
-  ...(await importOriginal<
-    typeof import("@agent-native/core/application-state")
-  >()),
-  readAppState: async (key: string) => state.blobs.get(key) ?? null,
-  writeAppState: async () => {},
-}));
+vi.mock("@agent-native/core/application-state", async (importOriginal) => {
+  const actual =
+    await importOriginal<
+      typeof import("@agent-native/core/application-state")
+    >();
+  return {
+    ...actual,
+    appStateGet: async (sessionId: string, key: string) =>
+      sessionId === actual.appStateSessionIdForUser(OWNER, "clips-org")
+        ? (state.blobs.get(key) ?? null)
+        : null,
+    readAppState: async (key: string) => state.blobs.get(key) ?? null,
+    writeAppState: async () => {},
+  };
+});
 vi.mock("./s3-upload-provider.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./s3-upload-provider.js")>()),
   // No Clip here lives in S3. The real lookup reads vault tables this
@@ -224,6 +232,7 @@ async function insertRecording(
   await state.db.insert(schema.recordings).values({
     id,
     organizationId: "clips-org",
+    orgId: "clips-org",
     ownerEmail: OWNER,
     visibility: "private",
     title: `Clip ${id}`,

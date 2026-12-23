@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const requestScope = vi.hoisted(() => ({ orgId: null as string | null }));
 vi.mock("../../server/request-context.js", () => ({
+  requireRequestStorageScope: () => requestScope.orgId,
   getCredentialContext: () => ({
     userEmail: "ada@example.com",
     orgId: requestScope.orgId,

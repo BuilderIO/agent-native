@@ -313,8 +313,8 @@ export async function offboardMember(
         const result = await tx.execute({
           sql: orgId
             ? "DELETE FROM application_state WHERE session_id = ?"
-            : "DELETE FROM application_state WHERE LOWER(session_id) = ? OR session_id = ANY(?::text[])",
-          args: orgId ? [sessionId] : [oldEmail, scopedSessionIds],
+            : "DELETE FROM application_state WHERE session_id = ANY(?::text[])",
+          args: orgId ? [sessionId] : [scopedSessionIds],
         });
         if (result.rowsAffected > 0)
           cleanupCounts[`${entry.table}.${entry.column}`] = result.rowsAffected;

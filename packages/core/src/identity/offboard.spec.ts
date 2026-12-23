@@ -592,10 +592,8 @@ describe("offboardMember", () => {
 
     expect(result.transferredRows).toBe(1);
     expect(
-      await pglite
-        .prepare("SELECT COUNT(*)::int AS count FROM application_state")
-        .get(),
-    ).toEqual({ count: 0 });
+      await pglite.prepare("SELECT session_id FROM application_state").all(),
+    ).toEqual([{ session_id: "old@example.test" }]);
     expect(
       await pglite
         .prepare("SELECT owner_email FROM workspace_connections")

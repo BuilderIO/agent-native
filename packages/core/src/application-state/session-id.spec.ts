@@ -14,14 +14,23 @@ describe("scopeAppStateSessionId", () => {
 
   it("keeps the personal scope apart from any org and from the legacy email row", () => {
     const personal = scopeAppStateSessionId("alice@test.com", null);
-    expect(scopeAppStateSessionId("alice@test.com", undefined)).toBe(personal);
-    expect(scopeAppStateSessionId("alice@test.com", "")).toBe(personal);
     expect(personal).not.toBe("alice@test.com");
     expect(personal).not.toBe(
       scopeAppStateSessionId("alice@test.com", "org-a"),
     );
     expect(personal).not.toBe(scopeAppStateSessionId("alice@test.com", "null"));
   });
+
+  it.each([undefined, "", " ", "__legacy__", "__personal__"])(
+    "rejects an unknown or reserved org %s",
+    (orgId) => {
+      expect(() => scopeAppStateSessionId("alice@test.com", orgId)).toThrow();
+      const tuple =
+        "scope:v1:" +
+        encodeURIComponent(JSON.stringify([orgId ?? "", "alice@test.com"]));
+      expect(parseScopedAppStateSessionId(tuple)).toBeNull();
+    },
+  );
 
   it("encodes the pair unambiguously when ids contain separators", () => {
     expect(scopeAppStateSessionId("b@test.com", "a:user:x")).not.toBe(

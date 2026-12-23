@@ -755,6 +755,9 @@ describe("rekeyIdentity", () => {
     try {
       await seed(pg);
       await seedEveryRegisteredIdentityColumn(pg);
+      await pg
+        .prepare("INSERT INTO application_state VALUES (?, 'navigation', '{}')")
+        .run(scopeAppStateSessionId("old@example.test", "org-1"));
 
       const result = await pg.db.transaction((tx) =>
         rekeyIdentity(dbAdapter(tx), "old@example.test", "new@example.test"),
@@ -846,7 +849,7 @@ describe("rekeyIdentity", () => {
       expect(
         await pg.prepare('SELECT count(*)::int AS count FROM "session"').get(),
       ).toEqual({ count: 0 });
-      expect(result.counts["application_state.session_id"]).toBe(4);
+      expect(result.counts["application_state.session_id"]).toBe(3);
       expect(
         await pg
           .prepare(
@@ -858,7 +861,7 @@ describe("rekeyIdentity", () => {
           scopeAppStateSessionId("new@example.test", "org-1"),
           scopeAppStateSessionId("new@example.test", "org-2"),
           scopeAppStateSessionId("new@example.test", null),
-          "new@example.test",
+          "old@example.test",
         ]
           .sort()
           .map((session_id) => ({ session_id })),

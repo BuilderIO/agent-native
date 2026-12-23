@@ -11,6 +11,7 @@ import {
   AGENT_CLIENT_ID,
   loadAwarenessRowsStrict,
 } from "@agent-native/core/collab";
+import { resolveAccess } from "@agent-native/core/sharing";
 
 import { parseDocumentRevisionToken } from "../server/lib/document-revision.js";
 import {
@@ -99,6 +100,7 @@ function mailboxSession(editor: Candidate): string | null {
 }
 
 function candidate(entry: {
+  actorEmail?: string | null;
   clientId: number;
   state: string;
 }): Candidate | null {
@@ -119,7 +121,13 @@ function candidate(entry: {
     state.user && typeof state.user === "object"
       ? (state.user as { email?: unknown })
       : null;
-  const email = user?.email;
+  const actor = entry.actorEmail?.trim().toLowerCase();
+  const email =
+    actor &&
+    typeof user?.email === "string" &&
+    actor === user.email.trim().toLowerCase()
+      ? actor
+      : null;
   if (state.canFlushDocument === false) return null;
   const required = state.canFlushDocument === true;
   // A known writer stays in the cohort even when hidden; legacy presence is best effort.
@@ -128,13 +136,8 @@ function candidate(entry: {
     clientId: entry.clientId,
     required,
     canFlushTitle: state.canFlushTitle === true,
-    email: typeof email === "string" && email.trim() ? email.trim() : null,
-    orgId:
-      state.activeOrgId === null
-        ? null
-        : typeof state.activeOrgId === "string" && state.activeOrgId
-          ? state.activeOrgId
-          : undefined,
+    email,
+    orgId: undefined,
     editorSessionId:
       typeof state.editorSessionId === "string" && state.editorSessionId
         ? state.editorSessionId
@@ -146,10 +149,23 @@ async function openEditors(
   documentId: string,
   bounded: <T>(promise: Promise<T>) => Promise<T>,
 ): Promise<Candidate[]> {
-  return (await bounded(loadAwarenessRowsStrict(documentId)))
+  const editors = (await bounded(loadAwarenessRowsStrict(documentId)))
     .filter((row) => !row.cleared)
     .map(candidate)
     .filter((value): value is Candidate => value !== null);
+  if (!editors.length) return editors;
+  // Presence describes the tab. Only the authenticated actor and the
+  // authorized document can select a mailbox, including for personal pages.
+  const access = await bounded(
+    resolveAccess("document", documentId, undefined, {
+      skipResourceBody: true,
+    }),
+  );
+  const orgId = access?.resource.orgId;
+  if (orgId === null || (typeof orgId === "string" && orgId.trim() !== "")) {
+    for (const editor of editors) editor.orgId = orgId;
+  }
+  return editors;
 }
 function failure(
   errorCode: string,

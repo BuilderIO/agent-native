@@ -32,9 +32,10 @@ export function actionChangeDedupeKey(
 
 export function actionChangeMarkerSession(
   target: ActionChangeTarget,
+  ownerOrgId?: string | null,
 ): string | null {
   const actorSession = target.owner
-    ? scopeAppStateSessionId(target.owner.trim().toLowerCase(), target.orgId)
+    ? scopeAppStateSessionId(target.owner.trim().toLowerCase(), ownerOrgId)
     : target.orgId
       ? `${ACTION_CHANGE_MARKER_ORG_PREFIX}${target.orgId}`
       : null;

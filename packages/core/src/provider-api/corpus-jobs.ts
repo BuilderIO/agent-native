@@ -3,7 +3,10 @@ import { randomUUID } from "node:crypto";
 import { z } from "zod";
 
 import { defineAction } from "../action.js";
-import { getCredentialContext } from "../server/request-context.js";
+import {
+  getCredentialContext,
+  requireRequestStorageScope,
+} from "../server/request-context.js";
 import { assertAgentProviderRequestAllowed } from "./agent-request-policy.js";
 import {
   appendProviderCorpusJobHits,
@@ -327,10 +330,14 @@ async function runProviderCorpusJobAction(
   args: ProviderCorpusJobArgs,
   options: CreateProviderCorpusJobActionOptions,
 ) {
-  const ctx = getCredentialContext();
-  if (!ctx)
+  const identity = getCredentialContext();
+  if (!identity)
     throw new Error("No authenticated context for provider-corpus-job.");
 
+  const ctx = {
+    userEmail: identity.userEmail,
+    orgId: requireRequestStorageScope(),
+  };
   if (args.operation === "list") {
     const jobs = await listProviderCorpusJobs({
       appId: options.appId,
@@ -404,10 +411,14 @@ async function runProviderCorpusJobReadAction(
   args: ProviderCorpusJobReadArgs,
   options: Pick<CreateProviderCorpusJobActionOptions, "appId">,
 ) {
-  const ctx = getCredentialContext();
-  if (!ctx)
+  const identity = getCredentialContext();
+  if (!identity)
     throw new Error("No authenticated context for provider corpus jobs.");
 
+  const ctx = {
+    userEmail: identity.userEmail,
+    orgId: requireRequestStorageScope(),
+  };
   if (args.operation === "list") {
     const jobs = await listProviderCorpusJobs({
       appId: options.appId,

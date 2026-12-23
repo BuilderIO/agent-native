@@ -27,7 +27,9 @@ export const STAGED_DATASET_PERSONAL_SCOPE = "__personal__";
  * mapped onto legacy or personal rows.
  */
 export function stagedDatasetScope(orgId: string | null | undefined): string {
-  if (!orgId) return STAGED_DATASET_PERSONAL_SCOPE;
+  if (orgId === null) return STAGED_DATASET_PERSONAL_SCOPE;
+  if (!orgId || orgId.trim() !== orgId)
+    throw new Error("Staged data requires explicit scope.");
   if (
     orgId === STAGED_DATASET_LEGACY_SCOPE ||
     orgId === STAGED_DATASET_PERSONAL_SCOPE
@@ -320,16 +322,6 @@ async function removeStaleStagedDatasets(
   await tx.execute({
     sql: `DELETE FROM staged_datasets WHERE app_id = ? AND org_id = ? AND removed_at < ? AND id <> ?`,
     args: [appId, orgScope, staleBefore, writingId],
-  });
-  await tx.execute({
-    sql: `DELETE FROM staged_dataset_rows WHERE dataset_id IN (
-      SELECT id FROM staged_datasets WHERE app_id = ? AND org_id = ? AND updated_at < ?
-    )`,
-    args: [appId, STAGED_DATASET_LEGACY_SCOPE, staleBefore],
-  });
-  await tx.execute({
-    sql: `DELETE FROM staged_datasets WHERE app_id = ? AND org_id = ? AND updated_at < ?`,
-    args: [appId, STAGED_DATASET_LEGACY_SCOPE, staleBefore],
   });
 }
 
@@ -728,8 +720,13 @@ export async function getStagedDatasetRows(options: {
   if (meta[0].removed_at != null) throw removedError(meta[0]);
 
   const { rows } = await db.execute({
-    sql: `SELECT row_data FROM staged_dataset_rows WHERE dataset_id = ? ORDER BY row_index ASC`,
-    args: [options.id],
+    sql: `SELECT row_data FROM staged_dataset_rows WHERE dataset_id = ? AND EXISTS (SELECT 1 FROM staged_datasets WHERE id = dataset_id AND app_id = ? AND owner_email = ? AND org_id = ? AND removed_at IS NULL) ORDER BY row_index ASC`,
+    args: [
+      options.id,
+      options.appId,
+      options.ownerEmail,
+      stagedDatasetScope(options.orgId),
+    ],
   });
   return rows.map(
     (r) => JSON.parse(r.row_data as string) as Record<string, unknown>,
@@ -823,7 +820,7 @@ function rowToMeta(row: Record<string, unknown>): StagedDatasetMeta {
   };
 }
 
-async function withDbTransaction<T>(
+export async function withDbTransaction<T>(
   db: DbExec,
   fn: (tx: DbExec) => Promise<T>,
 ): Promise<T> {

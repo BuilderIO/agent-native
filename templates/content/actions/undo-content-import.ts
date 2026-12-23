@@ -60,7 +60,6 @@ export default defineAction({
     for (const page of imported) {
       await flushOpenDocumentEditorToSql({
         documentId: page.documentId,
-        ownerEmail: page.ownerEmail,
       });
     }
     const checkedIds = new Set(imported.map((page) => page.documentId));

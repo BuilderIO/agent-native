@@ -57,7 +57,6 @@ export default defineAction({
 
     const editorFlush = await flushOpenDocumentEditorToSql({
       documentId: id,
-      ownerEmail: (access.resource.ownerEmail as string | undefined) || null,
     });
 
     const fresh = await resolveAccess("document", id);

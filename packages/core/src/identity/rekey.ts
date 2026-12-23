@@ -2,6 +2,10 @@ import { randomUUID } from "node:crypto";
 
 import { jwtVerify } from "jose";
 
+import {
+  parseScopedAppStateSessionId,
+  scopeAppStateSessionId,
+} from "../application-state/session-id.js";
 import { AGENT_AUDIT_LOG_CREATE_SQL } from "../audit/store.js";
 import { defineCache } from "../cache/index.js";
 import { sql } from "../db/sql.js";
@@ -14,10 +18,6 @@ import {
   IDENTITY_RETIRED_EMAILS_CREATE_SQL,
   identityCredentialLockKey,
 } from "./retired-emails.js";
-import {
-  parseScopedAppStateSessionId,
-  scopeAppStateSessionId,
-} from "../application-state/session-id.js";
 
 export interface IdentityRekeyDb {
   unsafe(
@@ -1460,25 +1460,24 @@ export async function rekeyIdentity(
       const stateRows = await db.unsafe(
         `SELECT session_id, COUNT(*)::int AS count
            FROM application_state
-          WHERE LOWER(session_id) = LOWER($1) OR session_id LIKE 'scope:v1:%'
+          WHERE session_id LIKE 'scope:v1:%'
           GROUP BY session_id`,
-        [oldEmail],
       );
       const mappings = stateRows.flatMap((row) => {
         const sessionId = String(row.session_id);
         const scoped = parseScopedAppStateSessionId(sessionId);
         if (scoped) {
           return scoped.identity.toLowerCase() === oldEmail
-            ? [{
-                source: sessionId,
-                target: scopeAppStateSessionId(newEmail, scoped.orgId),
-                count: Number(row.count ?? 0),
-              }]
+            ? [
+                {
+                  source: sessionId,
+                  target: scopeAppStateSessionId(newEmail, scoped.orgId),
+                  count: Number(row.count ?? 0),
+                },
+              ]
             : [];
         }
-        return sessionId.toLowerCase() === oldEmail
-          ? [{ source: sessionId, target: newEmail, count: Number(row.count ?? 0) }]
-          : [];
+        return [];
       });
       counts[`${entry.table}.${entry.column}`] = mappings.reduce(
         (total, mapping) => total + mapping.count,

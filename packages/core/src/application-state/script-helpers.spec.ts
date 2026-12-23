@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 import { scopeAppStateSessionId } from "./session-id.js";
 
-const ALICE_SESSION = scopeAppStateSessionId("alice@test.com", null);
+const ALICE_SESSION = scopeAppStateSessionId("alice@test.com", "org-a");
 
 const mockAppStateGet = vi.fn();
 const mockAppStatePut = vi.fn();
@@ -36,6 +36,7 @@ describe("application-state script-helpers", () => {
 
   beforeEach(() => {
     originalEnv = { ...process.env };
+    process.env.AGENT_ORG_ID = "org-a";
     vi.clearAllMocks();
     vi.resetModules();
   });
@@ -45,6 +46,27 @@ describe("application-state script-helpers", () => {
   });
 
   describe("session ID resolution", () => {
+    it.each([
+      { userEmail: "alice@test.com" },
+      {
+        userEmail: "alice@test.com",
+        orgId: "org-a",
+        orgScope: "personal" as const,
+      },
+      {},
+    ])(
+      "refuses an unresolved request without falling through to ambient identity (%o)",
+      async (request) => {
+        process.env.AGENT_USER_EMAIL = "ambient@example.test";
+        const { readAppState } = await import("./script-helpers.js");
+        const { runWithRequestContext } =
+          await import("../server/request-context.js");
+        await expect(
+          runWithRequestContext(request, () => readAppState("key")),
+        ).rejects.toThrow();
+        expect(mockAppStateGet).not.toHaveBeenCalled();
+      },
+    );
     it("uses email as session ID when AGENT_USER_EMAIL is set", async () => {
       process.env.AGENT_USER_EMAIL = "alice@test.com";
 
@@ -75,8 +97,9 @@ describe("application-state script-helpers", () => {
         await import("../server/request-context.js");
       mockAppStateGet.mockResolvedValue(null);
 
-      await runWithRequestContext({ userEmail: "fresh@test.com" }, () =>
-        readAppState("key"),
+      await runWithRequestContext(
+        { userEmail: "fresh@test.com", orgScope: "personal" },
+        () => readAppState("key"),
       );
       expect(mockAppStateGet).toHaveBeenCalledWith(
         scopeAppStateSessionId("fresh@test.com", null),
@@ -93,7 +116,10 @@ describe("application-state script-helpers", () => {
       mockAppStateGet.mockResolvedValue(null);
 
       await runWithRequestContext(
-        { authCapability: "capability:visual-edit:design:design_1" },
+        {
+          authCapability: "capability:visual-edit:design:design_1",
+          orgScope: "personal",
+        },
         () => readAppState("key"),
       );
 
@@ -151,7 +177,11 @@ describe("application-state script-helpers", () => {
       mockAppStateGet.mockResolvedValue({ view: "inbox" });
 
       await runWithRequestContext(
-        { userEmail: "alice@test.com", run: { browserTabId: "tab-a" } },
+        {
+          userEmail: "alice@test.com",
+          orgId: "org-a",
+          run: { browserTabId: "tab-a" },
+        },
         () => readAppState("navigation"),
       );
 
@@ -169,7 +199,11 @@ describe("application-state script-helpers", () => {
       mockAppStateGet.mockResolvedValue({ text: "selected text" });
 
       await runWithRequestContext(
-        { userEmail: "alice@test.com", run: { browserTabId: "tab-a" } },
+        {
+          userEmail: "alice@test.com",
+          orgId: "org-a",
+          run: { browserTabId: "tab-a" },
+        },
         () => readAppState("pending-selection-context"),
       );
 
@@ -205,7 +239,11 @@ describe("application-state script-helpers", () => {
       mockAppStatePut.mockResolvedValue(undefined);
 
       await runWithRequestContext(
-        { userEmail: "alice@test.com", run: { browserTabId: "tab-a" } },
+        {
+          userEmail: "alice@test.com",
+          orgId: "org-a",
+          run: { browserTabId: "tab-a" },
+        },
         () => writeAppState("navigate", { view: "editor" }),
       );
 
@@ -327,7 +365,11 @@ describe("application-state script-helpers", () => {
       mockAppStatePut.mockResolvedValue(undefined);
 
       await runWithRequestContext(
-        { userEmail: "alice@test.com", run: { browserTabId: "tab-a" } },
+        {
+          userEmail: "alice@test.com",
+          orgId: "org-a",
+          run: { browserTabId: "tab-a" },
+        },
         () => writeAppStateForCurrentTab("navigate", { view: "editor" }),
       );
 
@@ -367,7 +409,11 @@ describe("application-state script-helpers", () => {
 
       await expect(
         runWithRequestContext(
-          { userEmail: "alice@test.com", run: { browserTabId: "tab-a" } },
+          {
+            userEmail: "alice@test.com",
+            orgId: "org-a",
+            run: { browserTabId: "tab-a" },
+          },
           () => readAppStateForCurrentTab("navigation"),
         ),
       ).rejects.toThrow(failure);
@@ -393,6 +439,7 @@ describe("application-state script-helpers", () => {
       const result = await runWithRequestContext(
         {
           userEmail: "alice@test.com",
+          orgId: "org-a",
           run: {
             ...run,
             browserTabTarget: {
@@ -559,7 +606,7 @@ describe("application-state script-helpers", () => {
       mockAppStateGet.mockResolvedValue({ designId: "selected" });
 
       const result = await runWithRequestContext(
-        { userEmail: "alice@test.com" },
+        { userEmail: "alice@test.com", orgId: "org-a" },
         () => helpers.readAppStateForCurrentTab("design-selection"),
       );
 

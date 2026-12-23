@@ -6,6 +6,7 @@ import {
   legacyStagedDatasetId,
   selectStagedDatasetsToEvict,
   stagedDatasetId,
+  stagedDatasetScope,
 } from "./staged-datasets-store.js";
 
 // Pure helpers only. Anything that reads or writes the tables is covered
@@ -135,8 +136,25 @@ describe("legacyStagedDatasetId", () => {
 });
 
 describe("stagedDatasetId", () => {
+  it.each([undefined, "", " ", "__legacy__", "__personal__"])(
+    "rejects an unresolved or reserved scope %s",
+    (orgId) => {
+      expect(() => stagedDatasetScope(orgId)).toThrow();
+    },
+  );
+  it("keeps explicit personal data separate from both organizations", () => {
+    const ids = ["org-a", "org-b", null].map((orgId) =>
+      stagedDatasetId({
+        appId: "app",
+        ownerEmail: "reader@example.test",
+        name: "sales",
+        orgId,
+      }),
+    );
+    expect(new Set(ids).size).toBe(3);
+  });
   const id = (appId: string, ownerEmail: string, name: string) =>
-    stagedDatasetId({ appId, ownerEmail, name });
+    stagedDatasetId({ appId, ownerEmail, name, orgId: null });
 
   it("is stable for the same app, owner, and name", () => {
     expect(id("analytics", "ada@example.com", "gong_calls")).toBe(

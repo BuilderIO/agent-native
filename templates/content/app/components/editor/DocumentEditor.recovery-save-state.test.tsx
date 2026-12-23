@@ -150,7 +150,10 @@ vi.mock("../../../server/db/index.js", () => ({
   },
   schema: {},
 }));
-vi.mock("@agent-native/core/application-state", () => ({
+vi.mock("@agent-native/core/application-state", async (original) => ({
+  appStateSessionIdForUser: (
+    await original<typeof import("@agent-native/core/application-state")>()
+  ).appStateSessionIdForUser,
   appStateGet: barrierStore.get,
   appStateGetManyEntries: barrierStore.many,
   appStateCompareAndSet: barrierStore.compare,
@@ -549,6 +552,7 @@ beforeEach(() => {
   );
   fixture.page = {
     id: "recovery-page",
+    orgId: "org",
     title: "Saved title",
     content: "Saved body",
     revision: "r1",
@@ -718,6 +722,7 @@ function connectBarrierStore(propertyId?: string) {
   barrierStore.awareness.mockImplementation(async () => [
     {
       clientId: fixture.awareness!.clientID,
+      actorEmail: "writer@example.test",
       state: JSON.stringify(fixture.awareness!.getLocalState()),
       lastSeen: Date.now(),
     },

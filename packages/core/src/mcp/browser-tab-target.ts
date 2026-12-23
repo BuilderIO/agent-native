@@ -7,7 +7,7 @@ import {
   normalizeBrowserTabId,
 } from "../application-state/script-helpers.js";
 import {
-  getRequestOrgId,
+  requireRequestStorageScope,
   getRequestUserEmail,
   type BrowserTabTarget,
   type BrowserTabTargetSlot,
@@ -35,7 +35,10 @@ export function createBrowserTabTargetSlot(
           : normalizedRequestedTabId
             ? { kind: "requested", tabId: normalizedRequestedTabId }
             : await findLastUsedBrowserTab(
-                appStateSessionIdForUser(userEmail, getRequestOrgId() ?? null),
+                appStateSessionIdForUser(
+                  userEmail,
+                  requireRequestStorageScope(),
+                ),
               );
         slot.resolved = target;
         return target;

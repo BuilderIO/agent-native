@@ -1,12 +1,14 @@
-import { getDbExec } from "../db/client.js";
+import { getDbExec, type DbExec } from "../db/client.js";
 import {
   ensureColumnExists,
   ensureTableExists,
   ensureIndexExists,
 } from "../db/ddl-guard.js";
+import { sql } from "../db/sql.js";
 import { defineStore } from "../db/store-registry.js";
 import { widenIntColumnsToBigInt } from "../db/widen-columns.js";
 import {
+  withDbTransaction,
   STAGED_DATASET_LEGACY_SCOPE,
   STAGED_DATASET_PERSONAL_SCOPE,
   stagedDatasetScope as providerCorpusJobScope,
@@ -197,11 +199,11 @@ export async function createProviderCorpusJob(
   options: CreateProviderCorpusJobOptions,
 ): Promise<ProviderCorpusJobRecord> {
   await ensureTables();
-  const db = getDbExec();
-  const now = Date.now();
-  const orgScope = providerCorpusJobScope(options.orgId);
-  await db.execute({
-    sql: `
+  return withDbTransaction(getDbExec(), async (db) => {
+    const now = Date.now();
+    const orgScope = providerCorpusJobScope(options.orgId);
+    await db.execute({
+      sql: `
         INSERT INTO provider_corpus_jobs
           (id, app_id, owner_email, org_id, name, mode, status, provider, request_json, pagination_json, batch_json, search_json, limits_json, checkpoint_json, created_at, updated_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -232,54 +234,68 @@ export async function createProviderCorpusJob(
           AND provider_corpus_jobs.owner_email = EXCLUDED.owner_email
           AND provider_corpus_jobs.org_id = EXCLUDED.org_id
       `,
-    args: [
-      options.id,
-      options.appId,
-      options.ownerEmail,
-      orgScope,
-      options.name,
-      options.mode,
-      options.status,
-      options.provider,
-      JSON.stringify(options.request),
-      jsonOrNull(options.pagination),
-      jsonOrNull(options.batch),
-      JSON.stringify(options.search),
-      JSON.stringify(options.limits),
-      JSON.stringify(options.checkpoint),
-      now,
-      now,
-    ],
+      args: [
+        options.id,
+        options.appId,
+        options.ownerEmail,
+        orgScope,
+        options.name,
+        options.mode,
+        options.status,
+        options.provider,
+        JSON.stringify(options.request),
+        jsonOrNull(options.pagination),
+        jsonOrNull(options.batch),
+        JSON.stringify(options.search),
+        JSON.stringify(options.limits),
+        JSON.stringify(options.checkpoint),
+        now,
+        now,
+      ],
+    });
+    const job = await lockJob(db, {
+      id: options.id,
+      appId: options.appId,
+      ownerEmail: options.ownerEmail,
+      orgId: options.orgId,
+    });
+    if (!job) {
+      throw new Error(
+        `Failed to create provider corpus job ${options.id}: a job with this id ` +
+          `already exists for a different owner or organization scope. Use a different jobId.`,
+      );
+    }
+    await db.execute({
+      sql: `DELETE FROM provider_corpus_job_hits WHERE job_id = ?`,
+      args: [options.id],
+    });
+    return job;
   });
-  const job = await getProviderCorpusJob({
-    id: options.id,
-    appId: options.appId,
-    ownerEmail: options.ownerEmail,
-    orgId: options.orgId,
-  });
-  if (!job) {
-    throw new Error(
-      `Failed to create provider corpus job ${options.id}: a job with this id ` +
-        `already exists for a different owner or organization scope. Use a different jobId.`,
-    );
-  }
-  await db.execute({
-    sql: `DELETE FROM provider_corpus_job_hits WHERE job_id = ?`,
-    args: [options.id],
-  });
-  return job;
 }
 
-export async function getProviderCorpusJob(options: {
+type JobScope = {
   id: string;
   appId: string;
   ownerEmail: string;
   orgId?: string | null;
-}): Promise<ProviderCorpusJobRecord | null> {
+};
+
+export async function getProviderCorpusJob(
+  options: JobScope,
+): Promise<ProviderCorpusJobRecord | null> {
   await ensureTables();
-  const db = getDbExec();
+  return readJob(getDbExec(), options, false);
+}
+
+async function lockJob(db: DbExec, options: JobScope) {
+  return readJob(db, options, true);
+}
+
+async function readJob(db: DbExec, options: JobScope, lock: boolean) {
   const { rows } = await db.execute({
-    sql: `SELECT * FROM provider_corpus_jobs WHERE id = ? AND app_id = ? AND owner_email = ? AND org_id = ?`,
+    sql: lock
+      ? "SELECT * FROM provider_corpus_jobs WHERE id = ? AND app_id = ? AND owner_email = ? AND org_id = ? FOR UPDATE"
+      : "SELECT * FROM provider_corpus_jobs WHERE id = ? AND app_id = ? AND owner_email = ? AND org_id = ?",
     args: [
       options.id,
       options.appId,
@@ -390,35 +406,30 @@ export async function appendProviderCorpusJobHits(options: {
 }): Promise<void> {
   if (options.hits.length === 0) return;
   await ensureTables();
-  const db = getDbExec();
-  const job = await getProviderCorpusJob({
-    id: options.jobId,
-    appId: options.appId,
-    ownerEmail: options.ownerEmail,
-    ...(options.orgId === undefined ? {} : { orgId: options.orgId }),
-  });
-  if (!job) {
-    throw new Error(
-      `Provider corpus job ${options.jobId} not found or belongs to another owner/app scope.`,
-    );
-  }
-  const CHUNK = 100;
-  for (let start = 0; start < options.hits.length; start += CHUNK) {
-    const chunk = options.hits.slice(start, start + CHUNK);
-    const placeholders = chunk.map(() => "(?, ?, ?)").join(", ");
-    const args: unknown[] = [];
-    for (let j = 0; j < chunk.length; j++) {
-      args.push(
-        options.jobId,
-        options.startIndex + start + j,
-        JSON.stringify(chunk[j]),
+  return withDbTransaction(getDbExec(), async (db) => {
+    const job = await lockJob(db, {
+      id: options.jobId,
+      appId: options.appId,
+      ownerEmail: options.ownerEmail,
+      ...(options.orgId === undefined ? {} : { orgId: options.orgId }),
+    });
+    if (!job) {
+      throw new Error(
+        `Provider corpus job ${options.jobId} not found or belongs to another owner/app scope.`,
       );
     }
-    await db.execute({
-      sql: `INSERT INTO provider_corpus_job_hits (job_id, hit_index, hit_data) VALUES ${placeholders} ON CONFLICT (job_id, hit_index) DO NOTHING`,
-      args,
-    });
-  }
+    const CHUNK = 100;
+    for (let start = 0; start < options.hits.length; start += CHUNK) {
+      const chunk = options.hits.slice(start, start + CHUNK);
+      const values = chunk.map(
+        (hit, index) =>
+          sql`(${sql.value(options.jobId)}, ${sql.value(options.startIndex + start + index)}, ${sql.value(JSON.stringify(hit))})`,
+      );
+      await db.execute(
+        sql`INSERT INTO provider_corpus_job_hits (job_id, hit_index, hit_data) VALUES ${sql.join(values, sql`, `)} ON CONFLICT (job_id, hit_index) DO NOTHING`,
+      );
+    }
+  });
 }
 
 export async function getProviderCorpusJobHits(options: {
@@ -430,19 +441,19 @@ export async function getProviderCorpusJobHits(options: {
   limit?: number;
 }): Promise<Record<string, unknown>[]> {
   await ensureTables();
-  const job = await getProviderCorpusJob({
-    id: options.jobId,
-    appId: options.appId,
-    ownerEmail: options.ownerEmail,
-    ...(options.orgId === undefined ? {} : { orgId: options.orgId }),
-  });
-  if (!job) return [];
   const offset = Math.max(0, options.offset ?? 0);
   const limit = Math.max(1, Math.min(options.limit ?? 100, 1000));
   const db = getDbExec();
   const { rows } = await db.execute({
-    sql: `SELECT hit_data FROM provider_corpus_job_hits WHERE job_id = ? ORDER BY hit_index ASC LIMIT ? OFFSET ?`,
-    args: [options.jobId, limit, offset],
+    sql: `SELECT hit_data FROM provider_corpus_job_hits WHERE job_id = ? AND EXISTS (SELECT 1 FROM provider_corpus_jobs WHERE id = job_id AND app_id = ? AND owner_email = ? AND org_id = ?) ORDER BY hit_index ASC LIMIT ? OFFSET ?`,
+    args: [
+      options.jobId,
+      options.appId,
+      options.ownerEmail,
+      providerCorpusJobScope(options.orgId),
+      limit,
+      offset,
+    ],
   });
   return rows.map((row) => parseJsonRecord(row.hit_data));
 }
@@ -454,23 +465,25 @@ export async function deleteProviderCorpusJob(options: {
   orgId?: string | null;
 }): Promise<boolean> {
   await ensureTables();
-  const existing = await getProviderCorpusJob(options);
-  if (!existing) return false;
-  const db = getDbExec();
-  await db.execute({
-    sql: `DELETE FROM provider_corpus_job_hits WHERE job_id = ?`,
-    args: [options.id],
+  return withDbTransaction(getDbExec(), async (db) => {
+    const existing = await lockJob(db, options);
+    if (!existing) return false;
+
+    await db.execute({
+      sql: `DELETE FROM provider_corpus_job_hits WHERE job_id = ?`,
+      args: [options.id],
+    });
+    const result = await db.execute({
+      sql: `DELETE FROM provider_corpus_jobs WHERE id = ? AND app_id = ? AND owner_email = ? AND org_id = ?`,
+      args: [
+        options.id,
+        options.appId,
+        options.ownerEmail,
+        providerCorpusJobScope(options.orgId),
+      ],
+    });
+    return result.rowsAffected > 0;
   });
-  const result = await db.execute({
-    sql: `DELETE FROM provider_corpus_jobs WHERE id = ? AND app_id = ? AND owner_email = ? AND org_id = ?`,
-    args: [
-      options.id,
-      options.appId,
-      options.ownerEmail,
-      providerCorpusJobScope(options.orgId),
-    ],
-  });
-  return result.rowsAffected > 0;
 }
 
 function jsonOrNull(

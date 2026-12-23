@@ -10,7 +10,7 @@ import {
 
 const findLastUsedBrowserTab = vi.fn<() => Promise<BrowserTabTarget>>();
 let userEmail: string | undefined;
-let orgId: string | undefined;
+let orgId: string | null;
 
 vi.mock("../application-state/last-used-tab.js", () => ({
   LAST_USED_BROWSER_TAB_MAX_AGE_MS: 12 * 60 * 60 * 1000,
@@ -19,7 +19,7 @@ vi.mock("../application-state/last-used-tab.js", () => ({
 }));
 vi.mock("../server/request-context.js", () => ({
   getRequestUserEmail: () => userEmail,
-  getRequestOrgId: () => orgId,
+  requireRequestStorageScope: () => orgId,
 }));
 
 const NOW = 1_800_000_000_000;
@@ -31,7 +31,7 @@ const LAST_USED: BrowserTabTarget = {
 
 beforeEach(() => {
   userEmail = "alice@example.com";
-  orgId = undefined;
+  orgId = null;
   findLastUsedBrowserTab.mockReset();
   findLastUsedBrowserTab.mockResolvedValue(LAST_USED);
 });
