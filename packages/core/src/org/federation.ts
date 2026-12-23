@@ -20,6 +20,7 @@ import {
   CROSS_APP_ORG_FEDERATION_FLAG,
   CROSS_APP_ORG_FEDERATION_SCOPE,
 } from "./feature-flags.js";
+import { recordMembershipAuthorityOutage } from "./membership.js";
 import { invalidateMemberOrgCaches } from "./request-org-cache.js";
 import type { OrgRole } from "./types.js";
 import { parseOrganizationIconJson } from "./visual-identity.js";
@@ -264,6 +265,10 @@ async function sendFederationAssertion(
       ...(serializedBody ? { body: serializedBody } : {}),
       redirect: "error",
       signal: AbortSignal.timeout(5_000),
+    }).catch((error: unknown) => {
+      if (extraClaims.federation_operation === "check-member")
+        recordMembershipAuthorityOutage(error);
+      throw error;
     }),
   };
 }
@@ -606,12 +611,25 @@ export async function validateFederatedOrganizationMembership(
   );
   if (!sent) throw new Error("Identity authority is not configured.");
   if (!sent.response.ok) {
-    throw new Error(
+    const error = new Error(
       `Identity authority membership check failed (${sent.response.status}).`,
     );
+    if (
+      sent.response.status >= 500 ||
+      sent.response.status === 408 ||
+      sent.response.status === 429
+    )
+      recordMembershipAuthorityOutage(error);
+    throw error;
   }
-  const body = (await sent.response.json().catch((error) => {
-    void error;
+  const body = (await sent.response.json().catch((error: unknown) => {
+    if (
+      error instanceof Error &&
+      (error.name === "TimeoutError" || error.name === "AbortError")
+    ) {
+      recordMembershipAuthorityOutage(error);
+      throw error;
+    }
     return null;
   })) as Record<string, unknown> | null;
   if (

@@ -2205,91 +2205,108 @@ describe("handleMcpRequest — web-standard runtime fallback (no Node req/res)",
     logError.mockRestore();
   });
 
-  it("keeps a committed directory write successful when only widget access is unavailable", async () => {
-    const write = vi.fn(async () => ({ ok: true, saved: "fixture-row" }));
-    const lookup = vi.fn(async () => {
-      throw new ActionContractError("private fixture context", {
-        statusCode: 503,
-        errorCode: "workspace_app_access_unavailable",
+  it.each([
+    [
+      503,
+      "workspace_app_access_unavailable",
+      true,
+      "Workspace app access is temporarily unavailable.",
+    ],
+    [
+      500,
+      "workspace_app_access_record_failed",
+      false,
+      "Workspace app access records require administrator attention.",
+    ],
+  ] as const)(
+    "keeps a committed directory write successful when only widget access is unavailable (%i)",
+    async (statusCode, errorCode, retryable, message) => {
+      const write = vi.fn(async () => ({ ok: true, saved: "fixture-row" }));
+      const lookup = vi.fn(async () => {
+        throw new ActionContractError("private fixture context", {
+          statusCode,
+          errorCode,
+        });
       });
-    });
-    const action = defineAction({
-      description: "Save one fixture row.",
-      parameters: {},
-      mcpAnnotations: {
-        readOnlyHint: false,
-        destructiveHint: false,
-        openWorldHint: false,
-      },
-      mcpApp: {
-        resource: {
-          uri: "ui://mail/save-row/shell-v65",
-          title: "Saved row",
-          html: "<p>Saved</p>",
-          csp: lookup,
+      const action = defineAction({
+        description: "Save one fixture row.",
+        parameters: {},
+        mcpAnnotations: {
+          readOnlyHint: false,
+          destructiveHint: false,
+          openWorldHint: false,
         },
-      },
-      run: write,
-    });
-    const directoryConfig = {
-      ...config,
-      catalogMode: "directory" as const,
-      directoryProfile: {
-        connectorCatalog: ["save-row"],
-        widgetTargets: {
-          "save-row": () => ({
-            targetPath: "/",
-            resourceIds: { id: "fixture-row" },
-          }),
+        mcpApp: {
+          resource: {
+            uri: "ui://mail/save-row/shell-v65",
+            title: "Saved row",
+            html: "<p>Saved</p>",
+            csp: lookup,
+          },
         },
-      },
-      actions: { "save-row": action },
-      productionActions: { "save-row": action },
-    };
-    const headers = await mcpAppsAuthHeaders({
-      resource: `https://mail.agent-native.com${MCP_DIRECTORY_ROUTE_PREFIX}`,
-    });
-    const options = {
-      headers,
-      config: directoryConfig,
-      routePath: MCP_DIRECTORY_ROUTE_PREFIX,
-    };
-    const saved = await callWeb(
-      {
-        jsonrpc: "2.0",
-        id: 145,
-        method: "tools/call",
-        params: { name: "save-row", arguments: {} },
-      },
-      options,
-    );
-    expect(write).toHaveBeenCalledTimes(1);
-    expect(lookup).toHaveBeenCalled();
-    expect(saved.error).toBeUndefined();
-    expect(saved.result.isError).not.toBe(true);
-    expect(JSON.stringify(saved.result)).toContain("fixture-row");
-    expect(JSON.stringify(saved.result)).not.toMatch(
-      /private fixture context|retryable|embedStartUrl|sourceTicket/,
-    );
-    const read = await callWeb(
-      {
-        jsonrpc: "2.0",
-        id: 146,
-        method: "resources/read",
-        params: { uri: "ui://mail/save-row/shell-v65" },
-      },
-      options,
-    );
-    expect(read.error).toMatchObject({
-      data: {
-        statusCode: 503,
-        errorCode: "workspace_app_access_unavailable",
-        retryable: true,
-      },
-    });
-    expect(JSON.stringify(read)).not.toContain("private fixture context");
-    expect(write).toHaveBeenCalledTimes(1);
-  });
+        run: write,
+      });
+      const directoryConfig = {
+        ...config,
+        catalogMode: "directory" as const,
+        directoryProfile: {
+          connectorCatalog: ["save-row"],
+          widgetTargets: {
+            "save-row": () => ({
+              targetPath: "/",
+              resourceIds: { id: "fixture-row" },
+            }),
+          },
+        },
+        actions: { "save-row": action },
+        productionActions: { "save-row": action },
+      };
+      const headers = await mcpAppsAuthHeaders({
+        resource: `https://mail.agent-native.com${MCP_DIRECTORY_ROUTE_PREFIX}`,
+      });
+      const options = {
+        headers,
+        config: directoryConfig,
+        routePath: MCP_DIRECTORY_ROUTE_PREFIX,
+      };
+      const saved = await callWeb(
+        {
+          jsonrpc: "2.0",
+          id: 145,
+          method: "tools/call",
+          params: { name: "save-row", arguments: {} },
+        },
+        options,
+      );
+      expect(write).toHaveBeenCalledTimes(1);
+      expect(lookup).toHaveBeenCalled();
+      expect(saved.error).toBeUndefined();
+      expect(saved.result.isError).not.toBe(true);
+      expect(JSON.stringify(saved.result)).toContain("fixture-row");
+      expect(JSON.stringify(saved.result)).not.toMatch(
+        /private fixture context|retryable|embedStartUrl|sourceTicket/,
+      );
+      const read = await callWeb(
+        {
+          jsonrpc: "2.0",
+          id: 146,
+          method: "resources/read",
+          params: { uri: "ui://mail/save-row/shell-v65" },
+        },
+        options,
+      );
+      expect(read.error).toMatchObject({
+        message: expect.stringContaining(message),
+        data: {
+          statusCode,
+          errorCode,
+          retryable,
+        },
+      });
+      expect(JSON.stringify(read)).not.toContain("private fixture context");
+      expect(write).toHaveBeenCalledTimes(1);
+    },
+  );
 
   it("passes catalog mode to MCP App CSP and HTML builders", async () => {
     const cspContexts: any[] = [];
@@ -2788,70 +2805,81 @@ describe("handleMcpRequest — web-standard runtime fallback (no Node req/res)",
       vi.unstubAllEnvs();
     });
 
-    it("reports retryable CSP lookup failures instead of omitting widgets", async () => {
-      const widgetConfig = scopedWidgetConfig({
-        ...config,
-        actions: {
-          "echo-thing": {
-            ...config.actions["echo-thing"],
-            mcpApp: {
-              resource: {
-                ...config.actions["echo-thing"].mcpApp.resource,
-                csp: async () => {
-                  throw new ActionContractError(
-                    "Workspace app access is temporarily unavailable.",
-                    {
-                      statusCode: 503,
-                      errorCode: "workspace_app_access_unavailable",
-                    },
-                  );
+    it.each([
+      [
+        503,
+        "workspace_app_access_unavailable",
+        true,
+        "Workspace app access is temporarily unavailable.",
+      ],
+      [
+        500,
+        "workspace_app_access_record_failed",
+        false,
+        "Workspace app access records require administrator attention.",
+      ],
+    ] as const)(
+      "reports typed CSP lookup failures instead of omitting widgets (%i)",
+      async (statusCode, errorCode, retryable, message) => {
+        const widgetConfig = scopedWidgetConfig({
+          ...config,
+          actions: {
+            "echo-thing": {
+              ...config.actions["echo-thing"],
+              mcpApp: {
+                resource: {
+                  ...config.actions["echo-thing"].mcpApp.resource,
+                  csp: async () => {
+                    throw new ActionContractError("private authority message", {
+                      statusCode,
+                      errorCode,
+                    });
+                  },
                 },
               },
             },
           },
-        },
-      });
-      const headers = await mcpAppsFullCatalogHeaders();
-      const catalog = await callWeb(
-        { jsonrpc: "2.0", id: 139, method: "tools/list", params: {} },
-        { headers, config: widgetConfig },
-      );
-      expect(catalog.error).toBeUndefined();
-      expect(catalog.result.tools).toEqual(
-        expect.arrayContaining([
-          expect.objectContaining({ name: "echo-thing" }),
-          expect.objectContaining({ name: "fixture-widget-read" }),
-        ]),
-      );
-      expect(JSON.stringify(catalog.result.tools)).not.toContain(
-        "openai/widgetCSP",
-      );
-      for (const method of ["resources/list", "resources/read"]) {
-        const out = await callWeb(
-          {
-            jsonrpc: "2.0",
-            id: 140,
-            method,
-            params:
-              method === "resources/read"
-                ? { uri: "ui://mail/echo-thing/shell-v65" }
-                : {},
-          },
+        });
+        const headers = await mcpAppsFullCatalogHeaders();
+        const catalog = await callWeb(
+          { jsonrpc: "2.0", id: 139, method: "tools/list", params: {} },
           { headers, config: widgetConfig },
         );
-        expect(out.result).toBeUndefined();
-        expect(out.error).toMatchObject({
-          message: expect.stringContaining(
-            "Workspace app access is temporarily unavailable.",
-          ),
-          data: {
-            statusCode: 503,
-            errorCode: "workspace_app_access_unavailable",
-            retryable: true,
-          },
-        });
-      }
-    });
+        expect(catalog.error).toBeUndefined();
+        expect(catalog.result.tools).toEqual(
+          expect.arrayContaining([
+            expect.objectContaining({ name: "echo-thing" }),
+            expect.objectContaining({ name: "fixture-widget-read" }),
+          ]),
+        );
+        expect(JSON.stringify(catalog.result.tools)).not.toContain(
+          "openai/widgetCSP",
+        );
+        for (const method of ["resources/list", "resources/read"]) {
+          const out = await callWeb(
+            {
+              jsonrpc: "2.0",
+              id: 140,
+              method,
+              params:
+                method === "resources/read"
+                  ? { uri: "ui://mail/echo-thing/shell-v65" }
+                  : {},
+            },
+            { headers, config: widgetConfig },
+          );
+          expect(out.result).toBeUndefined();
+          expect(out.error).toMatchObject({
+            message: expect.stringContaining(message),
+            data: {
+              statusCode,
+              errorCode,
+              retryable,
+            },
+          });
+        }
+      },
+    );
 
     it("validates legacy metadata before resolving widget resource CSP", async () => {
       vi.stubEnv("APP_URL", "https://public.example.test");

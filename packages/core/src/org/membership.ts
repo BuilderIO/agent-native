@@ -4,6 +4,16 @@ import { getDbExec } from "../db/client.js";
 import { evaluateFeatureFlagStrict } from "../feature-flags/store.js";
 import { CROSS_APP_ORG_FEDERATION_FLAG } from "./feature-flags.js";
 
+const authorityOutages = new WeakSet<object>();
+
+export function recordMembershipAuthorityOutage(error: unknown): void {
+  if (error && typeof error === "object") authorityOutages.add(error);
+}
+
+export function isMembershipAuthorityOutage(error: unknown): boolean {
+  return !!error && typeof error === "object" && authorityOutages.has(error);
+}
+
 export function isMissingOrganizationTableError(error: unknown): boolean {
   const seen = new Set<unknown>();
   let current: unknown = error;

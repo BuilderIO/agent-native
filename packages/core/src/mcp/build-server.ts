@@ -60,7 +60,7 @@ import {
 } from "../org/service-principal-guard.js";
 import { isActionGranted } from "../org/service-principal-policy.js";
 import { isDeploymentEmailDomainAllowed } from "../org/signup-admission.js";
-import { WORKSPACE_APP_ACCESS_UNAVAILABLE_MESSAGE } from "../org/workspace-app-access-outcome.js";
+import { workspaceAppAccessFailure } from "../org/workspace-app-access-outcome.js";
 import { canonicalResourcePath } from "../resources/path-form.js";
 import { getConfiguredAppBasePath } from "../server/app-base-path.js";
 import type { BearerCredentialRefusal } from "../server/bearer-credential-refusal.js";
@@ -3043,17 +3043,27 @@ export async function resolveMcpAppResourceSafely(
       ...(resourceMeta ? { _meta: resourceMeta } : {}),
     };
   } catch (error) {
-    if (
-      isActionContractError(error) &&
-      error.statusCode === 503 &&
-      error.errorCode === "workspace_app_access_unavailable"
-    ) {
-      if (purpose === "tool-metadata") return null;
-      throw new ProtocolError(
-        ProtocolErrorCode.InternalError,
-        WORKSPACE_APP_ACCESS_UNAVAILABLE_MESSAGE,
-        { statusCode: 503, errorCode: error.errorCode, retryable: true },
+    if (isActionContractError(error)) {
+      const failure = workspaceAppAccessFailure(
+        error.statusCode === 500
+          ? "access-record-failed"
+          : "local-access-lookup-failed",
       );
+      if (
+        error.statusCode === failure.statusCode &&
+        error.errorCode === failure.errorCode
+      ) {
+        if (purpose === "tool-metadata") return null;
+        throw new ProtocolError(
+          ProtocolErrorCode.InternalError,
+          failure.message,
+          {
+            statusCode: failure.statusCode,
+            errorCode: failure.errorCode,
+            retryable: failure.statusCode === 503,
+          },
+        );
+      }
     }
     console.warn(
       `[mcp] Skipping MCP App resource for action "${actionName}" because its metadata could not be resolved: ${describeThrownForLog(error)}`,

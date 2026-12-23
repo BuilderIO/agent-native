@@ -18,7 +18,10 @@ import { isLoopbackHostname } from "../server/loopback.js";
 import { effectiveOrgMemberRole } from "../server/personal-provider-key-policy.js";
 import { getRequestContext } from "../server/request-context.js";
 import { workspaceUserGroupsIncludeUser } from "../workspace-connections/groups.js";
-import { isMissingOrganizationTableError } from "./membership.js";
+import {
+  isMembershipAuthorityOutage,
+  isMissingOrganizationTableError,
+} from "./membership.js";
 import {
   invalidateMemberOrgCaches,
   workspaceAccessCache,
@@ -27,6 +30,7 @@ import {
   describeFetchFailure,
   isWorkspaceAppAccessUnavailable,
   registryErrorDetail,
+  isWorkspaceAccessRecordFailure,
   workspaceAppAccessUnavailable,
   workspaceAccessFailureDiagnostic,
   WORKSPACE_APP_ACCESS_UNAVAILABLE,
@@ -635,13 +639,7 @@ async function directoryFailure(
 ): Promise<WorkspaceAppAccessUnavailable> {
   // coercion-ok: an unreadable reply only drops optional detail; preserve its status.
   const body: unknown = await response.json().catch(() => null);
-  if (
-    response.status === 500 &&
-    body &&
-    typeof body === "object" &&
-    "errorCode" in body &&
-    body.errorCode === "workspace_app_access_record_failed"
-  ) {
+  if (isWorkspaceAccessRecordFailure(response.status, body)) {
     return workspaceAppAccessUnavailable("access-record-failed", {
       upstreamStatus: 500,
       audience,
@@ -797,7 +795,8 @@ async function claimHostedWorkspaceApp(
 
 function localAccessFailure(error: unknown): WorkspaceAppAccessUnavailable {
   return workspaceAppAccessUnavailable(
-    isTransientDatabaseError(error, { source: "database" })
+    isMembershipAuthorityOutage(error) ||
+      isTransientDatabaseError(error, { source: "database" })
       ? "local-access-lookup-failed"
       : "access-record-failed",
   );
@@ -1034,6 +1033,7 @@ async function isDispatchWorkspaceAppAccessAllowed(
     );
   } catch (error) {
     if (
+      !isMembershipAuthorityOutage(error) &&
       isMissingOrganizationTableError(error) &&
       isStandaloneDispatchRuntime()
     ) {

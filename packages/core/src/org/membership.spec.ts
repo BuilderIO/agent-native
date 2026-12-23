@@ -17,8 +17,27 @@ vi.mock("./federation.js", () => ({
     validateFederatedMembershipMock,
 }));
 
-const { isMissingOrganizationTableError, isOrgMember, isOrgMemberForA2A } =
-  await import("./membership.js");
+const {
+  isMembershipAuthorityOutage,
+  recordMembershipAuthorityOutage,
+  isMissingOrganizationTableError,
+  isOrgMember,
+  isOrgMemberForA2A,
+} = await import("./membership.js");
+
+it("tracks authority transport errors by identity without accepting lookalike failures", () => {
+  const timeout = Object.freeze(new DOMException("timeout", "TimeoutError"));
+  expect(isMembershipAuthorityOutage(timeout)).toBe(false);
+  recordMembershipAuthorityOutage(timeout);
+  expect(isMembershipAuthorityOutage(timeout)).toBe(true);
+  expect(
+    isMembershipAuthorityOutage(new DOMException("timeout", "TimeoutError")),
+  ).toBe(false);
+  recordMembershipAuthorityOutage(null);
+  expect(isMembershipAuthorityOutage(null)).toBe(false);
+  recordMembershipAuthorityOutage("timeout");
+  expect(isMembershipAuthorityOutage("timeout")).toBe(false);
+});
 
 describe("isOrgMember", () => {
   beforeEach(() => {

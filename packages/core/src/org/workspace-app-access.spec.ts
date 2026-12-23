@@ -7,6 +7,7 @@ import { verifyA2AToken } from "../a2a/server.js";
 import { createTestPglite } from "../a2a/test-pglite.js";
 import { resetAppConfigForTests } from "../app-config/index.js";
 import { runWithRequestContext } from "../server/request-context.js";
+import { recordMembershipAuthorityOutage } from "./membership.js";
 import {
   __resetProcessMemberOrgCacheForTests,
   invalidateMemberOrgCaches,
@@ -208,6 +209,48 @@ describe("isWorkspaceAppAccessAllowed", () => {
         orgId: "org-1",
       }),
     ).resolves.toBe("unavailable");
+  });
+
+  it("maintains a retryable outcome when the identity authority is unavailable", async () => {
+    const failure = new DOMException(
+      "private authority timeout",
+      "TimeoutError",
+    );
+    recordMembershipAuthorityOutage(failure);
+    mocks.execute
+      .mockResolvedValueOnce({
+        rows: [
+          {
+            owner_email: "owner@example.com",
+            org_id: "org-1",
+            visibility: "org",
+          },
+        ],
+      })
+      .mockResolvedValueOnce({
+        rows: [
+          {
+            role: "member",
+            identityAuthority: "https://identity.example.test",
+            identityId: "org-1",
+          },
+        ],
+      });
+    mocks.validateFederatedOrganizationMembershipForCurrentRequest.mockRejectedValueOnce(
+      failure,
+    );
+    const outcome = await checkWorkspaceAppAccessFromRowsOutcome("analytics", {
+      email: "member@example.com",
+      orgId: "org-1",
+    });
+    expect(outcome).toEqual({
+      status: "unavailable",
+      reason: "local-access-lookup-failed",
+    });
+    expect(
+      mocks.validateFederatedOrganizationMembershipForCurrentRequest,
+    ).toHaveBeenCalledOnce();
+    expect(mocks.execute).toHaveBeenCalledTimes(2);
   });
 
   it("denies a removed federated member in database app-access mode", async () => {
@@ -2458,6 +2501,27 @@ describe("isWorkspaceAppAccessAllowed", () => {
         detail: "TypeError:ECONNREFUSED",
       });
       expect(JSON.stringify(outcome)).not.toContain("db.internal");
+    });
+
+    it("recognizes the registry guard operator code without relaying its message", async () => {
+      stubDirectory("https://registry.example.test/dispatch");
+      const fetchMock = vi
+        .fn()
+        .mockResolvedValueOnce(
+          Response.json(
+            { code: "access-record-failed", error: "private guard detail" },
+            { status: 500 },
+          ),
+        );
+      vi.stubGlobal("fetch", fetchMock);
+      const outcome = await checkWorkspaceAppAccess("analytics", CALLER);
+      expect(outcome).toMatchObject({
+        status: "unavailable",
+        reason: "access-record-failed",
+        upstreamStatus: 500,
+      });
+      expect(outcome).not.toHaveProperty("detail");
+      expect(fetchMock).toHaveBeenCalledOnce();
     });
 
     it("preserves a typed permanent claim fault without forwarding private detail", async () => {

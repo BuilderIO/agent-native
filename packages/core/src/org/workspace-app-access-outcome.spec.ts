@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  isWorkspaceAccessRecordFailure,
   workspaceAppAccessFailure,
   workspaceAccessFailureDiagnostic,
 } from "./index.js";
@@ -14,6 +15,25 @@ import {
 } from "./workspace-app-access-outcome.js";
 
 describe("workspace app access outcome", () => {
+  it("requires a matching 500 and either the guard or action operator code", () => {
+    const reason = "access-record-failed";
+    const guard = workspaceAppAccessUnavailableBody(
+      workspaceAppAccessUnavailable(reason),
+    );
+    const action = workspaceAppAccessFailure(reason);
+    expect(isWorkspaceAccessRecordFailure(500, guard)).toBe(true);
+    expect(isWorkspaceAccessRecordFailure(500, action)).toBe(true);
+    expect(isWorkspaceAccessRecordFailure(503, guard)).toBe(false);
+    expect(isWorkspaceAccessRecordFailure(403, action)).toBe(false);
+    expect(isWorkspaceAccessRecordFailure(500, { errorCode: reason })).toBe(
+      false,
+    );
+    expect(
+      isWorkspaceAccessRecordFailure(500, { code: action.errorCode }),
+    ).toBe(false);
+    expect(isWorkspaceAccessRecordFailure(500, reason)).toBe(false);
+    expect(isWorkspaceAccessRecordFailure(500, null)).toBe(false);
+  });
   it("retains only allowlisted error diagnostics", () => {
     const error = Object.assign(new Error("private payload"), {
       code: "42P01",

@@ -2,6 +2,7 @@ import type { H3Event } from "h3";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { isTransientDatabaseError } from "../db/errors.js";
+import { isMembershipAuthorityOutage } from "./membership.js";
 
 const evaluateFeatureFlagStrictMock = vi.hoisted(() => vi.fn());
 const executeMock = vi.hoisted(() => vi.fn());
@@ -625,7 +626,41 @@ describe("cross-app organization federation", () => {
     ).rejects.toBe(cause);
     expect(fetch).toHaveBeenCalled();
     expect(isTransientDatabaseError(cause)).toBe(false);
+    expect(isMembershipAuthorityOutage(cause)).toBe(true);
   });
+
+  it.each([
+    [503, true],
+    [500, true],
+    [408, true],
+    [429, true],
+    [403, false],
+  ] as const)(
+    "identifies authority HTTP %i outages separately from database failures",
+    async (status, transient) => {
+      executeMock.mockResolvedValueOnce({
+        rows: [
+          {
+            name: "Example org",
+            identity_authority: identity.authority,
+            identity_id: identity.id,
+          },
+        ],
+      });
+      executeMock.mockResolvedValueOnce({ rows: [{ role: "member" }] });
+      vi.mocked(fetch).mockResolvedValueOnce(
+        new Response("private authority response", { status }),
+      );
+      const failure: unknown = await validateFederatedOrganizationMembership(
+        {} as H3Event,
+        { orgId: identity.id, email: identity.email },
+      ).catch((error: unknown) => error);
+      expect(failure).toBeInstanceOf(Error);
+      expect(isMembershipAuthorityOutage(failure)).toBe(transient);
+      expect(isTransientDatabaseError(failure)).toBe(false);
+      expect(String(failure)).not.toContain("private authority response");
+    },
+  );
 
   it("removes a satellite membership when the authority no longer has it", async () => {
     executeMock.mockImplementation(async (input) => {

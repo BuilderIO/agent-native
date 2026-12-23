@@ -1770,6 +1770,43 @@ describe("listWorkspaceApps", () => {
       expect(gatewayFailureLog()?.cause).toContain("ENOTFOUND");
     });
 
+    it.each([
+      {
+        gateway: "https://agent-workspace.builder.io",
+        body: { errorCode: "workspace_app_access_record_failed" },
+      },
+      {
+        gateway: "http://127.0.0.1:8080",
+        body: { code: "access-record-failed" },
+      },
+    ])(
+      "preserves a permanent gateway failure %j without relaying its text",
+      async ({ gateway, body }) => {
+        vi.stubEnv("WORKSPACE_GATEWAY_URL", gateway);
+        const request = vi.fn(async () =>
+          Response.json(
+            { ...body, error: "private workspace detail" },
+            { status: 500 },
+          ),
+        );
+        vi.stubGlobal("fetch", request);
+        const result = runWithRequestContext(
+          { userEmail: "dev@example.test" },
+          () => listWorkspaceApps({ includeAgentCards: false }),
+        );
+        await expect(result).rejects.toMatchObject({
+          statusCode: 500,
+          errorCode: "workspace_app_access_record_failed",
+          message:
+            "Workspace app access records require administrator attention.",
+        });
+        expect(JSON.stringify(gatewayFailureLog())).not.toContain(
+          "private workspace detail",
+        );
+        expect(request).toHaveBeenCalledOnce();
+      },
+    );
+
     it("logs the workspace's own request id when it answered with an error", async () => {
       vi.stubGlobal(
         "fetch",

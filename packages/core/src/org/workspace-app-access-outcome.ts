@@ -62,6 +62,20 @@ export type WorkspaceAppAccessUnavailableReason =
   | "local-access-lookup-failed"
   | "access-record-failed";
 
+export function isWorkspaceAccessRecordFailure(
+  status: number,
+  body: unknown,
+): boolean {
+  return (
+    status === 500 &&
+    !!body &&
+    typeof body === "object" &&
+    (("errorCode" in body &&
+      body.errorCode === "workspace_app_access_record_failed") ||
+      ("code" in body && body.code === "access-record-failed"))
+  );
+}
+
 /** Only a recognized operator fault changes the retry contract. */
 export function workspaceAppAccessFailure(
   reason: WorkspaceAppAccessUnavailableReason,

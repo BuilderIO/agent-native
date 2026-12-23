@@ -24,6 +24,7 @@ import {
   getOrgDomain,
   checkWorkspaceAppAccess,
   workspaceAppAccessFailure,
+  isWorkspaceAccessRecordFailure,
   type WorkspaceAppAccessUnavailable,
   workspaceAccessFailureDiagnostic,
   workspaceApps,
@@ -2210,6 +2211,20 @@ async function readWorkspaceAppsFromGateway(
   }
 }
 
+async function workspaceGatewayResponseError(
+  response: Response,
+): Promise<ActionContractError> {
+  if (response.status === 500) {
+    const body: unknown = await response.json().catch(() => null);
+    if (isWorkspaceAccessRecordFailure(response.status, body))
+      return workspaceAppAccessError("access-record-failed");
+  }
+  return new ActionContractError(
+    `Workspace apps gateway returned HTTP ${response.status}.`,
+    { statusCode: 503, errorCode: `workspace_gateway_http_${response.status}` },
+  );
+}
+
 async function readWorkspaceAppsFromGatewayOnce(
   appId?: string | null,
 ): Promise<WorkspaceAppDiscovery | null> {
@@ -2380,13 +2395,7 @@ async function readWorkspaceAppsFromGatewayOnce(
         );
       }
       if (localResponse.status !== 404 && localResponse.status !== 200) {
-        throw new ActionContractError(
-          `Workspace apps gateway returned HTTP ${localResponse.status}.`,
-          {
-            statusCode: 503,
-            errorCode: `workspace_gateway_http_${localResponse.status}`,
-          },
-        );
+        throw await workspaceGatewayResponseError(localResponse);
       }
       if (localResponse.status === 200) {
         return await readAppsResponse(localResponse);
@@ -2412,13 +2421,7 @@ async function readWorkspaceAppsFromGatewayOnce(
     }
     if (actionResponse.status === 404) return null;
     if (actionResponse.status !== 200) {
-      throw new ActionContractError(
-        `Workspace apps gateway returned HTTP ${actionResponse.status}.`,
-        {
-          statusCode: 503,
-          errorCode: `workspace_gateway_http_${actionResponse.status}`,
-        },
-      );
+      throw await workspaceGatewayResponseError(actionResponse);
     }
     return await readAppsResponse(actionResponse);
   } catch (error) {
