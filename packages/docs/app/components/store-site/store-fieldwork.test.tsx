@@ -533,7 +533,6 @@ it("shows the Final Cut Pro guide's times without a grade and leaves it out of o
   assert.isDefined(opening);
   const { apps } = data.grid;
   expect(matchedTasks(apps, data.trial).map(({ values }) => values)).toEqual([
-    [117, 172, 137, 142],
     [42800, 98700, 99800, 186100],
   ]);
   const free = ["Kdenlive", "FilmCraft", "Shotcut"];

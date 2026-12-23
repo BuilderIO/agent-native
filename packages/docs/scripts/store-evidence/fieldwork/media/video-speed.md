@@ -2,11 +2,11 @@
 
 December 22, 2026 · MacBook Pro, M5 Pro, 18 cores, 48 GB · macOS 27.2 · Mains power
 
-We made the same edit in all four apps, then timed three jobs. Every time below is in seconds. The [raw measurements](video-speed.json) are in milliseconds. We don’t grade speed from this test, because all four apps share only two of the jobs.
+We made the same edit in all four apps, then timed three jobs. Every time below is in seconds. The [raw measurements](video-speed.json) are in milliseconds. We don’t grade speed from this test, because the guide shows only one job that all four apps share, and a grade takes three.
 
 ## Results
 
-**Jump to another point in the ten-minute film.** Each round is the median of six jumps.
+**Jump to another point in the ten-minute film.** Each round is the median of six jumps. These times aren’t in the guide, because every app finished in well under a second and you’re unlikely to notice the difference.
 
 | App           | Round 1 | Round 2 | Round 3 | Median    |
 | ------------- | ------- | ------- | ------- | --------- |
