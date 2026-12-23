@@ -166,7 +166,7 @@ export function project(dir: string) {
   }
   function recovery(
     { sets, unreadable }: ReturnType<typeof savedStacks>,
-    damaged = false,
+    damaged?: string,
   ) {
     const backupBranch = availableBranch("my-work-" + head.slice(0, 8));
     const command = "git -C " + shellQuote(root);
@@ -185,14 +185,17 @@ export function project(dir: string) {
     });
     const brief = [
       damaged
-        ? "The mods in this copy can't be read."
+        ? `The mods on ${damaged} can't be read.`
         : name === "HEAD"
           ? "This copy is on a different commit. Your saved mods are not active here."
           : `Branch ${name} changed after you added mods. Your saved mods are not active here.`,
       ...(git(root, ["status", "--porcelain"])
         ? ["Commit or stash your uncommitted changes first."]
         : []),
-      ...unreadableNote(unreadable),
+      ...unreadableNote(unreadable.filter((branch) => branch !== damaged)),
+      ...(damaged && !target()
+        ? [`Restore ${lock} from an earlier commit.`]
+        : []),
       ...(sets.length > 1 ? ["Choose one set of mods."] : []),
       ...(sets.length
         ? [
@@ -222,10 +225,15 @@ export function project(dir: string) {
     let stack: Stack | undefined;
     try {
       stack = readStack(base);
-    } catch (error) {
-      const saved = managed ? savedStacks() : { sets: [], unreadable: [] };
-      if (!saved.sets.length && !saved.unreadable.length) throw error;
-      stop(recovery(saved, true));
+    } catch {
+      const place =
+        name === "HEAD" ? "commit " + head.slice(0, 8) : "branch " + name;
+      stop(
+        recovery(
+          managed ? savedStacks() : { sets: [], unreadable: [] },
+          expected ? ref.slice(11) : place,
+        ),
+      );
     }
     if (!stack) {
       const saved =
@@ -268,7 +276,7 @@ export function project(dir: string) {
     if (
       expected &&
       stack.upstream !== head &&
-      git(root, ["merge-base", head, expected]) !== head
+      git(root, ["rev-list", "--max-count=1", head, "^" + expected])
     ) {
       const saved = savedStacks();
       check(

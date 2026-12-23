@@ -2723,8 +2723,10 @@ test("unreadable saved mods don't hide the sets that still work", (t) => {
   git(repo, "switch", "-q", "main");
   for (const args of [["status"], ["add", mod("third")]]) {
     const current = call(args, 3, repo);
-    assert.match(current.error, /^The mods in this copy can't be read\./);
-    assert.ok(current.error.includes("can't be read: " + broken.branch));
+    assert.ok(
+      current.error.startsWith(`The mods on ${broken.branch} can't be read.\n`),
+    );
+    assert.ok(!current.error.includes("Restore"));
     assert.deepEqual(
       current.savedMods.map((s) => s.branch),
       [healthy.branch],
@@ -2745,6 +2747,62 @@ test("unreadable saved mods don't hide the sets that still work", (t) => {
   assert.ok(report.brief.includes("can't be read: " + broken.branch));
   recover(report, report.savedMods[0], env, home);
   assert.equal(git(repo, "rev-parse", "HEAD"), healthy.commit);
+});
+
+test("a branch recreated with unrelated history still offers its saved mods", (t) => {
+  const { call, mod, env, home, repo } = setup(t);
+  const saved = call(["add", mod("first")], 0, repo);
+  git(repo, "switch", "-q", "--orphan", "fresh");
+  const unrelated = personalCommit(repo);
+  git(repo, "branch", "-f", "main", unrelated);
+  git(repo, "switch", "-q", "main");
+  const report = call(["status"], 3, repo);
+  assert.match(report.error, /^Branch main changed after you added mods\./);
+  assert.deepEqual(
+    report.savedMods.map((s) => s.commit),
+    [saved.commit],
+  );
+  recover(report, report.savedMods[0], env, home);
+  assert.equal(git(repo, "rev-parse", "HEAD"), saved.commit);
+  assert.equal(git(repo, "rev-parse", report.backupBranch), unrelated);
+});
+
+test("a committed mods file that can't be read names where it is and how to fix it", (t) => {
+  const { call, mod, repo } = setup(t);
+  const saved = call(["add", mod("first")], 0, repo);
+  const lock = ".agent-native/mods.lock.json";
+  git(repo, "switch", "-qc", "recovered", saved.commit);
+  writeFileSync(join(repo, lock), "{");
+  git(repo, "add", lock);
+  const damaged = personalCommit(repo);
+  const fix = `Restore ${lock} from an earlier commit.`;
+  const named = call(["status"], 3, repo);
+  assert.ok(
+    named.error.startsWith(
+      `The mods on branch recovered can't be read.\n${fix}\n`,
+    ),
+  );
+  assert.deepEqual(
+    named.savedMods.map((s) => s.branch),
+    [saved.branch],
+  );
+  git(repo, "switch", "-q", "--detach");
+  assert.ok(
+    call(["status"], 3, repo).error.startsWith(
+      `The mods on commit ${damaged.slice(0, 8)} can't be read.\n`,
+    ),
+  );
+  git(repo, "switch", "-q", "recovered");
+  git(repo, "update-ref", "-d", "refs/heads/" + saved.branch);
+  const alone = call(["status"], 3, repo);
+  assert.equal(
+    alone.error,
+    `The mods on branch recovered can't be read.\n${fix}`,
+  );
+  assert.deepEqual(alone.savedMods, []);
+  git(repo, "checkout", "-q", saved.commit, "--", lock);
+  personalCommit(repo);
+  assert.equal(call(["status"], 0, repo).mods[0].id, "first");
 });
 
 test("FigCraft upgrades old installs, isolates the build and opens only its own Cargo artifact", (t) => {
