@@ -350,6 +350,8 @@ it.each(reviews.filter(({ id }) => storeApps.some((app) => app.id === id)))(
       const guide =
         {
           dbeaver: "tableplus",
+          // oracle-change: Mail’s listing names Superhuman, and its new review compares it with Gmail.
+          mail: "superhuman",
           openslide: "pitch",
           univer: "google-sheets",
           zed: "cursor",
