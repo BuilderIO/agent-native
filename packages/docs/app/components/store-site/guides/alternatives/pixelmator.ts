@@ -3,8 +3,6 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pixelmatorAlternatives: AlternativesGuide = {
   slug: "pixelmator",
-  heroNote:
-    "Get installs PhotoCraft’s web edition, while we tested edits in the Mac app and opened RAW files with its command-line tool.",
   lead: "You can buy Pixelmator Pro for Mac outright or get it with Apple Creator Studio. Can **Compositor** or **PhotoCraft** take over for free and keep your work editable?",
   overview:
     "**Keep your original Pixelmator Pro files.** Neither free editor lists PXD support. If you already have a Photoshop copy, open it in the free app and check the type and colors before you switch. Try Compositor for posters on a recent Mac or PhotoCraft if you also work on Windows or Linux.",
@@ -248,7 +246,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "PhotoCraft looks and works a lot like Photoshop, with tools on the left and panels on the right. The Mac app we tested and the web edition Agent Native packages for Get are both version 0.24.6.",
+          "PhotoCraft looks and works a lot like Photoshop, with tools on the left and panels on the right. We tested the Mac app. Get installs the web edition, also version 0.24.6.",
         good: [
           "**You can send editable type back to Photoshop.** We changed a city name in PhotoCraft’s Mac app. Photoshop could still edit the text in the saved PSD.",
           "**It does more for print and repeat work.** Its documentation covers editing in CMYK, and recording a set of steps to run over a folder. Some Photoshop actions won't load fully.",
