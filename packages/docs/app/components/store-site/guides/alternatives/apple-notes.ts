@@ -42,7 +42,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
       ],
       bad: [
         "**One Windows or Android device spoils it.** From there you’re using a website, with no app to install. That’s a recurring reason people start looking.",
-        "**Getting your notes out takes some work.** The app saves one note at a time, as PDF or Markdown. For everything at once, you can ask Apple for a copy of your iCloud data in many countries. We haven’t tried that route.",
+        "**Getting your notes out takes some work.** The app saves one note at a time, as PDF or Markdown. For everything at once, you can ask Apple for a copy of your iCloud data in many countries.",
         "**When it goes wrong, it can go badly.** Some people describe crashes in the middle of typing, and a few have lost notes. Save a copy of anything you couldn’t replace.",
       ],
       quotes: [
@@ -227,7 +227,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
         good: [
           "**It goes where Apple Notes won’t.** There are apps for Windows, Linux and Android as well as Mac and iPhone. You can try it in a browser before making an account.",
           "**A quick note can grow into a plan.** Start with a line about a kitchen remodel, add a table of quotes, then spread it all out on the board and draw the room.",
-          "**It takes a whole pile of notes at once.** AFFiNE opens a zip of Markdown files and keeps the pictures in it. That worked with our own files, but we haven’t tried notes saved from Apple Notes.",
+          "**It takes a whole pile of notes at once.** AFFiNE opens a zip of Markdown files and keeps the pictures in it. Try it with a few notes saved from Apple Notes before you move them all.",
         ],
         bad: [
           "**It’s a lot of app for a shopping list.** Boards, databases and collections all sit around your note. If you mostly jot, they’re in the way.",

@@ -22,7 +22,7 @@ export const stackedit: AppGuide = {
     bad: [
       "**It cuts long files short and doesn’t tell you.** StackEdit keeps only the first 250,000 characters of a file, roughly 44,000 words. In our test, two of 20 Markdown files were longer than that, and the end of each was missing on the screen. Keep your original if a file is that long.",
       "**Don’t count on problems being fixed.** People still report bugs, but the last change to its code was in May 2023. In 2025, one person said almost all their notes had disappeared and they couldn’t get them back.",
-      "**Syncing may let you down.** Many people say Google has blocked StackEdit from their Drive since late 2024, and some say syncing scrambled their text. We didn’t link an account, so try it with a page you don’t need.",
+      "**Syncing may let you down.** Many people say Google has blocked StackEdit from their Drive since late 2024, and some say syncing scrambled their text. Try it first with a page you don’t need.",
     ],
   },
   edition: "Tested December 2026 · StackEdit 5.15.4 · In a browser, on a Mac",

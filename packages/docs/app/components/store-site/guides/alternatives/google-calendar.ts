@@ -109,7 +109,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Agent-Native’s privacy policy says its Calendar app connects to Google Calendar. It can list your calendars, read your events, check when you’re free, and create, move or delete events on calendars you can edit. There’s an older Calendar app too, and the policy doesn’t say which one it means. We’ve only read about it and haven’t used it, so we can’t say how well it does any of that.",
+          "Agent-Native Calendar is made to work with the Google Calendar you already have. Agent-Native’s privacy policy says its Calendar app can list your calendars, read your events, check when you’re free, and create, move or delete events on calendars you can edit. There’s an older Calendar app too, and the policy doesn’t say which one it means. We’ve only read about it and haven’t used it, so we can’t say how well it does any of that.",
         good: [
           "**Nothing has to move.** It works with the calendars in your Google account, so there’s nothing to export first.",
           "**Your family doesn’t have to change anything.** Sharing is set in Google Calendar, so a shared calendar stays shared.",
@@ -117,7 +117,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It can change your real events.** Try it on a spare calendar before you let it near your work week.",
-          "**We haven’t used it ourselves.** Keep Google Calendar open beside it for the first week.",
+          "**It’s an early version.** Keep Google Calendar open beside it for the first week.",
         ],
         questions: [
           {

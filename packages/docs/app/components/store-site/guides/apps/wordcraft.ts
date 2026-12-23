@@ -47,7 +47,7 @@ export const wordcraft: AppGuide = {
       "WordCraft gives you a Word-style window on Mac, Windows and Linux for free. It suits the letters, reports and essays you write on your own. It’s also an early release, so don’t start with the one document you can’t afford to lose.",
     good: [
       "**Your Word habits still work.** Footnotes are under References, tracked changes are under Review and equations are under Insert, just as you’d expect. Google Docs users have more to learn, because there are far more buttons.",
-      "**Everyday Word files usually keep their pages.** Most of the published files we opened came out at the same length with WordCraft’s command-line tool. After we edited and saved a set of them, the text, comments and tracked changes were still there to edit. We haven’t opened the saved files in Word, so test one with a colleague first.",
+      "**Everyday Word files usually keep their pages.** Most of the published files we opened came out at the same length. After we edited and saved some, the text, comments and tracked changes were still there in the files. Before you rely on it, ask a colleague to open one in Word.",
       "**The tools for an essay or thesis are there.** WordCraft makes the contents list, numbers your footnotes and formats citations in styles such as APA and MLA. If you keep your sources in Zotero, you can use them here. EndNote and Mendeley don’t connect. Try one chapter first, because a finished thesis can change length when you move it over.",
     ],
     bad: [

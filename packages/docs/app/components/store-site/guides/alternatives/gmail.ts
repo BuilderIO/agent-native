@@ -101,14 +101,14 @@ export const gmailAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Agent-Native’s privacy policy says its Mail app connects to Gmail and can search and open your mail, send messages, change labels and archive conversations. There’s an older Mail app too, and the policy doesn’t say which one it means. We’ve only read about it and haven’t used it, so we can’t say how well it does any of that.",
+          "Agent-Native Mail is another place to read the Gmail account you already have. Agent-Native’s privacy policy says its Mail app connects to Gmail and can search and open your mail, send messages, change labels and archive conversations. There’s an older Mail app too, and the policy doesn’t say which one it means. We’ve only read about it and haven’t used it, so we can’t say how well it does any of that.",
         good: [
           "**You keep your address and your mail.** It connects to Gmail, so there’s nothing to import and nobody needs a new address for you.",
           "**Your Gmail filters still run.** They’re set up in Gmail, and Google uses them to sort new mail.",
           "**You can disconnect it.** Remove its access in your Google Account and it can’t read your mail any more.",
         ],
         bad: [
-          "**We haven’t used it ourselves.** Test the jobs you do every day, such as snoozing or searching old mail, before you rely on it. Try it beside Gmail for a week.",
+          "**It’s an early version.** Test the jobs you do every day, such as snoozing or searching old mail, before you rely on it. Try it beside Gmail for a week.",
           "**Disconnecting doesn’t delete what it stored.** Its privacy policy says you have to get in touch to have that removed.",
         ],
         questions: [

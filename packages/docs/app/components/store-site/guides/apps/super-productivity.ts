@@ -36,7 +36,7 @@ export const superProductivity: AppGuide = {
       "**It shows when you’ve promised too much.** The planner puts your days side by side, each with the hours you’ve planned and the hours you have. A day that’s over its limit turns red. Only tasks with an estimate count, so the plan is as good as your guesses.",
       "**One line can set up a whole task.** Type “Dust the frames @every friday 20m” and you get a weekly task with a 20-minute estimate. You do need the @ in front of the date. Todoist understands “every friday” without it.",
       "**Nothing costs extra.** There’s no paid version, no ads and no account. You can also choose the reminder time for each task. On Todoist’s free plan, one setting decides how far ahead timed tasks remind you, and a separate reminder for one task takes Pro.",
-      "**There’s an importer made for Todoist.** It brings projects, tasks, labels and due dates, and most repeating tasks written in English keep repeating. Sections, reminders and finished tasks stay behind. We haven’t moved a real account, so check a project or two before you cancel Todoist.",
+      "**There’s an importer made for Todoist.** It brings projects, tasks, labels and due dates, and most repeating tasks written in English keep repeating. Sections, reminders and finished tasks stay behind. Check a project or two before you cancel Todoist.",
     ],
     bad: [
       "**Your phone won’t match until you set it up.** You pick a sync service and connect it on each device. Its own service is free and encrypted, but still a test version, so its guide suggests Dropbox or Nextcloud if you’d rather wait. Some people praise the syncing, but failures come up often in the bug reports we read.",

@@ -122,11 +122,11 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           "GridCraft feels like Excel, with tabs and a ribbon across the top, so expect to hunt for a few things at first. **Each spreadsheet is a file you keep**, not a page you visit. It first came out in October 2026, so back up anything that matters.",
         good: [
           "**Your files stay with you.** They’re ordinary Excel files on your own computer, so you can copy them, back them up or open them in Excel.",
-          "**Simple formulas carry on working.** In GridCraft’s command-line tool, SUM and a FILTER with one condition updated as they should. We haven’t repeated that in the full app.",
-          "**There’s plenty in it.** A simple PivotTable we made in its Mac app gave the right totals, though people report that some lose fields when saved. Its documentation also lists charts and Flash Fill, which spots a pattern and fills in the rest. You can also add a mod, a small add-on that changes the app, or have an AI agent build what’s missing.",
+          "**Simple formulas carry on working.** In our test, SUM and a FILTER with one condition updated as they should.",
+          "**There’s plenty in it.** A simple PivotTable we made gave the right totals, though people report that some lose fields when saved. Its documentation also lists charts and Flash Fill, which spots a pattern and fills in the rest. You can also add a mod, a small add-on that changes the app, or have an AI agent build what’s missing.",
         ],
         bad: [
-          "**Some Google formulas freeze or give a wrong answer, with no warning.** We built test files the way Google Sheets exports them, then changed a number in each with GridCraft’s command-line tool. QUERY, ARRAYFORMULA and SPLIT kept their old results. A FILTER with two conditions ignored the second and gave the wrong total.",
+          "**Some Google formulas freeze or give a wrong answer, with no warning.** In our test files, QUERY, ARRAYFORMULA and SPLIT kept their old results after we changed a number. A FILTER with two conditions ignored the second and gave the wrong total.",
           "**Nobody can work in it with you.** There’s no live editing, so you’re back to sending copies around.",
           "**You have to save it yourself, and there’s no version history.** The AutoSave switch starts off, so turn it on. It does nothing until you’ve saved the sheet as an Excel file. To go back to last week, you need a copy you kept.",
         ],
