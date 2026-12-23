@@ -492,7 +492,7 @@ describe("present-design-variants", () => {
     );
     expect(result.nextRequiredAction).toContain("bounded pass");
     for (const instruction of [
-      firstOption?.value,
+      firstOption.value,
       result.nextRequiredAction,
       result.fallbackInstructions,
     ]) {
