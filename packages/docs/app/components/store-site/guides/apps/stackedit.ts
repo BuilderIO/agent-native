@@ -181,7 +181,7 @@ export const stackedit: AppGuide = {
           href: "https://github.com/benweet/stackedit/blob/6dce2a5e36b755a0c244522b48a06c91a2df0f59/src/data/constants.js#L25",
         },
         {
-          text: "The report about lost notes",
+          text: "The 2025 report about lost notes",
           href: "https://github.com/benweet/stackedit/issues/1879",
         },
       ],
