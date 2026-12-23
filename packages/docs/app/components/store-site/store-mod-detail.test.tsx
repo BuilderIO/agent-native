@@ -92,11 +92,11 @@ it.each(mods.filter(hasModDetail))(
       modPicture(`hyperframes-linked-narration${step}`),
     );
     const shown = [...heroes].map((hero) => hero.getAttribute("src") ?? "");
-    if (mod.id === "hyperframes-linked-narration") {
-      expect(shown).toEqual(narration);
-    } else {
-      expect(shown.filter((src) => narration.includes(src))).toEqual([]);
-    }
+    const expected =
+      mod.id === "hyperframes-linked-narration"
+        ? narration
+        : shown.filter((src) => !narration.includes(src));
+    expect(shown).toEqual(expected);
   },
 );
 
