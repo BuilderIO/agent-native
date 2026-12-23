@@ -766,7 +766,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       Compatibility: {
         sentence:
           "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
-        status: "Not tested",
+        status: "Can't test yet",
       },
       Development: {
         sentence:
@@ -798,7 +798,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       Compatibility: {
         sentence:
           "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
-        status: "Not tested",
+        status: "Can't test yet",
       },
       Development: {
         sentence:
@@ -2171,7 +2171,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       Compatibility: {
         sentence:
           "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
-        status: "Not tested",
+        status: "Can't test yet",
       },
       Development: {
         sentence:
@@ -2203,7 +2203,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       Compatibility: {
         sentence:
           "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
-        status: "Not tested",
+        status: "Can't test yet",
       },
       Development: {
         sentence:
