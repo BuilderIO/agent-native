@@ -478,7 +478,7 @@ export function missingGrades(
   const missing = cells
     .map((cell, i) => ({
       ...cell,
-      need: needs[i],
+      need: needs[i] ?? "",
       label: gradeColumns[i + 1] ?? "",
     }))
     .filter(
