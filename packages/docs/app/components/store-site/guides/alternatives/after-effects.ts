@@ -180,7 +180,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           },
           {
             text: "…editing in timeline is painfully slow - and it is still useful for small edits as you know.",
-            source: "GitHub, 2026, with 4K camera footage on Linux",
+            source: "GitHub, 2026, on Linux",
             url: "https://github.com/heygen-com/hyperframes/issues/6927",
             kind: "bad",
           },
@@ -188,7 +188,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I edit a whole video in HyperFrames?",
-            a: "**Yes, but try your own footage first.** One person finished a whole video in HyperFrames but found the timeline painfully slow with 4K camera footage on Linux.",
+            a: "**Yes, but try your own footage first.** One person finished a whole video in HyperFrames but found the timeline painfully slow on Linux.",
             sources: [
               [
                 "A user on editing a whole video",

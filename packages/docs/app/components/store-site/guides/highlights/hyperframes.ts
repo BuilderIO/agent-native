@@ -13,7 +13,7 @@ export const hyperframesHighlights: ReviewQuote[] = [
   {
     kind: "bad",
     text: "…editing in timeline is painfully slow - and it is still useful for small edits as you know.",
-    source: "GitHub, 2026, with 4K camera footage on Linux",
+    source: "GitHub, 2026, on Linux",
     url: "https://github.com/heygen-com/hyperframes/issues/6927",
   },
 ];
