@@ -438,6 +438,7 @@ export async function runWorkspaceDeploy(
         appsDir,
         app,
         preset,
+        buildOnly,
         runBuild,
         workspaceApps,
         workspaceAuthMode,
@@ -561,6 +562,7 @@ async function buildOneApp(
   appsDir: string,
   app: string,
   preset: WorkspaceDeployPreset,
+  buildOnly: boolean,
   runBuild: BuildRunner,
   workspaceApps: WorkspaceAppManifestEntry[],
   workspaceAuthMode: "shared" | "isolated",
@@ -632,6 +634,10 @@ async function buildOneApp(
       frameworkRoutePrefix;
   } else {
     delete env.AGENT_NATIVE_CONFIG_RUNTIME_FRAMEWORK_ROUTE_PREFIX;
+  }
+
+  if (!isProductionWorkspaceDeploy({ buildOnly, preset })) {
+    env.AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD ??= "false";
   }
 
   if (preset === "netlify" && appUsesNetlifyUnpooledDatabaseUrl(appDir)) {

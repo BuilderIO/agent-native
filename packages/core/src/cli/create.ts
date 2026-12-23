@@ -2396,6 +2396,16 @@ function ensureGuardedScaffold(appDir: string): void {
       : {};
   if (typeof doctor.failOnBuild !== "boolean") doctor.failOnBuild = true;
   manifest.doctor = doctor;
+  const diagnostics = manifest.diagnostics;
+  if (diagnostics === undefined) {
+    manifest.diagnostics = { failOnBuild: true };
+  } else if (
+    diagnostics &&
+    typeof diagnostics === "object" &&
+    !Array.isArray(diagnostics)
+  ) {
+    manifest.diagnostics = { failOnBuild: true, ...diagnostics };
+  }
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
 
   const agentsPath = path.join(appDir, "AGENTS.md");

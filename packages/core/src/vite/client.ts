@@ -88,7 +88,6 @@ import {
   type AgentNativeRouteWarmupConfigInput,
 } from "../shared/route-warmup-config.js";
 import {
-  formatRuntimeConfigReport,
   getRuntimeConfigReport,
   isTruthyRuntimeValue,
 } from "../shared/runtime-config.js";
@@ -5072,24 +5071,64 @@ function reportRuntimeConfigDiagnostics(
     {
       environment: "production",
       phase: context.isBuild ? "build" : "runtime",
-      appName: process.env.APP_NAME,
+      appName:
+        env.AGENT_NATIVE_WORKSPACE_APP_ID ||
+        env.VITE_AGENT_NATIVE_WORKSPACE_APP_ID ||
+        env.APP_NAME,
     },
   );
   if (report.issues.length === 0) return;
 
-  const key = [
-    process.cwd(),
-    context.command,
-    mode,
-    report.issues.map((issue) => `${issue.code}:${issue.severity}`).join(","),
-  ].join("|");
+  const required = new Set<string>();
+  const warnings = new Set<string>();
+  const missingWorkspaceSecret = report.issues.some(
+    (issue) => issue.code === "missing-a2a-secret",
+  );
+  for (const issue of report.issues) {
+    switch (issue.code) {
+      case "missing-auth-secret":
+        required.add(
+          missingWorkspaceSecret ? "A2A_SECRET" : "BETTER_AUTH_SECRET",
+        );
+        break;
+      case "missing-database-url":
+        required.add("DATABASE_URL");
+        break;
+      case "local-database-in-production":
+      case "missing-required-env":
+        for (const name of issue.envKeys) required.add(name);
+        break;
+      case "auth-disabled-in-production":
+      case "invalid-auth-url":
+      case "missing-a2a-secret":
+      case "weak-auth-secret":
+      case "weak-a2a-secret":
+        for (const name of issue.envKeys) warnings.add(name);
+    }
+  }
+  for (const name of required) warnings.delete(name);
+
+  const fail =
+    context.isBuild &&
+    appConfig.diagnostics?.failOnBuild === true &&
+    required.size > 0;
+  const message = [
+    fail
+      ? "[agent-native] Production build failed."
+      : "[agent-native] Warning.",
+    required.size && `Set ${[...required].join(", ")} before deployment.`,
+    warnings.size && `Check ${[...warnings].join(", ")}.`,
+    fail &&
+      "If your host supplies settings at startup, set diagnostics.failOnBuild to false in agent-native.json.",
+    "https://www.agent-native.com/docs/deployment",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  if (fail) throw new Error(message);
+
+  const key = [process.cwd(), context.command, mode, message].join("|");
   if (emittedRuntimeConfigDiagnostics.has(key)) return;
   emittedRuntimeConfigDiagnostics.add(key);
-
-  const message = formatRuntimeConfigReport(report);
-  if (context.isBuild && appConfig.diagnostics?.failOnBuild === true) {
-    throw new Error(message);
-  }
   console.warn(message);
 }
 
