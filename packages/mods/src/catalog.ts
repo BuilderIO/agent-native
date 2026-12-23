@@ -131,21 +131,51 @@ export function catalogData(input: unknown) {
   }
   return data;
 }
+// Limit the silence, not the total time. A slow connection can finish a large
+// patch, and a dead one still fails quickly. Race each read, because Node's
+// fetch can ignore an abort once the body is streaming.
 async function download(url: string) {
-  const res = await fetch(url, {
-    signal: AbortSignal.timeout(12000),
-    redirect: "error",
-  });
-  check(res.ok, "Fetch failed: HTTP " + res.status, 1);
-  const chunks = [];
-  let size = 0;
-  check(res.body, "Empty response", 1);
-  for await (const chunk of res.body) {
-    size += chunk.length;
-    check(size <= 2 * 1024 * 1024, "Response too large");
-    chunks.push(chunk);
+  const stop = new AbortController();
+  async function arrive<T>(work: Promise<T>) {
+    let timer;
+    const silence = new Promise<never>((_, reject) => {
+      timer = setTimeout(
+        () => reject(new Failure(1, "No data arrived for 12 seconds")),
+        12000,
+      );
+    });
+    try {
+      return await Promise.race([work, silence]);
+    } finally {
+      clearTimeout(timer);
+    }
   }
-  return new TextDecoder("utf8", { fatal: true }).decode(Buffer.concat(chunks));
+  let reader;
+  try {
+    const res = await arrive(
+      fetch(url, { signal: stop.signal, redirect: "error" }),
+    );
+    check(res.ok, "Fetch failed: HTTP " + res.status, 1);
+    check(res.body, "Empty response", 1);
+    reader = res.body.getReader();
+    const chunks = [];
+    let size = 0;
+    for (;;) {
+      const { done, value } = await arrive(reader.read());
+      if (done) break;
+      size += value.length;
+      check(size <= 2 * 1024 * 1024, "Response too large");
+      chunks.push(value);
+    }
+    return new TextDecoder("utf8", { fatal: true }).decode(
+      Buffer.concat(chunks),
+    );
+  } catch (error) {
+    // Close the connection, or it keeps the command from exiting.
+    stop.abort();
+    void reader?.cancel().catch(() => undefined);
+    throw error;
+  }
 }
 export function bundledCatalog() {
   const path = import.meta.filename.endsWith(".ts")
@@ -235,6 +265,8 @@ async function published(data: Catalog, path: string, digest: string) {
   try {
     git(dir, ["init", "-q", "--bare"]);
     git(dir, ["remote", "add", "origin", url]);
+    git(dir, ["config", "http.lowSpeedLimit", "1"]);
+    git(dir, ["config", "http.lowSpeedTime", "30"]);
     const flags = ["-q", "--no-tags", "--depth=1000", "--filter=tree:0"];
     git(dir, ["fetch", ...flags, "origin", "main"]);
     if (revision)
