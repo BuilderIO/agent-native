@@ -449,7 +449,6 @@ it.each([
   "miro",
   "lucidchart",
   "omnigraffle",
-  "dbdiagram-io",
   "tldraw",
   "sibelius",
 ])("leaves old timings out of the %s guide", (slug) => {
@@ -458,6 +457,22 @@ it.each([
   expect(data.trial).toEqual(guideData(slug)?.trial);
   expect(data.additionalTrials ?? []).toEqual(
     guideData(slug)?.additionalTrials ?? [],
+  );
+});
+
+// oracle-change: This guide shows its recorded timings again. Lucidchart, Cursor and the rest still leave theirs out.
+it("shows the recorded database timings without grades in the dbdiagram.io guide", () => {
+  const data = storeFieldwork("en-US", "dbdiagram-io");
+  const recorded = recordedFieldwork("dbdiagram-io")?.trial;
+  assert.isDefined(data?.trial);
+  assert.isDefined(data.grid);
+  assert.isDefined(recorded);
+  expect(data.trial.runs).toEqual(recorded.runs);
+  expect(data.trial.unranked).toBe(true);
+  expect(data.trial.images).toEqual([]);
+  expect(data.additionalTrials).toBeUndefined();
+  expect(speedRatios(data.grid.apps, data.trial, "dbdiagram-io")).toEqual(
+    data.grid.apps.map(() => null),
   );
 });
 

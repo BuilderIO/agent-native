@@ -19,7 +19,7 @@ export const zed: AppGuide = {
     good: [
       "**A lot comes in the box.** Debuggers for eight languages, a Git panel, Vim controls and live collaboration with voice are all part of Zed. None of them needs an extension.",
       "**You choose the AI, or none at all.** Run Claude, Codex, Copilot or OpenCode in a panel beside your code, on the plan you already have. Zed doesn’t charge for that. One setting turns all AI off.",
-      "**People say it feels light.** They praise how fast it feels, often after leaving VS Code. We haven’t timed it for this guide, so that’s their opinion and not our result.",
+      "**People say it feels light.** They praise how fast it feels, often after leaving VS Code. We don’t have a fair timing of Zed against Cursor, so that’s their opinion and not our result.",
     ],
     bad: [
       "**VS Code’s extensions don’t run in it.** Zed has its own, smaller catalog. Its extensions can’t add a panel of their own, so there’s no database browser or live preview to install.",

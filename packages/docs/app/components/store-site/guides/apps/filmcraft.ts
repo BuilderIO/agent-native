@@ -47,7 +47,44 @@ export const filmcraft: AppGuide = {
     alt: "FilmCraft’s editing workspace with the Arctic Norway travel film on the timeline",
   },
   originalLead: `${shared}/main-premiere-pro.webp`,
-  slides: [],
+  slides: [
+    {
+      src: "/store-preview/guides/premiere-pro/color-filmcraft.webp",
+      alt: "FilmCraft with its color tools beside a frozen waterfall",
+      caption: "FilmCraft. Scopes beside the waterfall shot.",
+      credit: {
+        text: "Footage by anotherview, CC BY 3.0",
+        href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+        license: "https://creativecommons.org/licenses/by/3.0/",
+      },
+      width: 3200,
+      height: 2000,
+    },
+    {
+      src: "/store-preview/guides/premiere-pro/captions-filmcraft.webp",
+      alt: "FilmCraft with captions on a scene from Tears of Steel",
+      caption: "FilmCraft. The film’s own subtitles on the timeline.",
+      credit: {
+        text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
+        href: "https://mango.blender.org/",
+        license: "https://creativecommons.org/licenses/by/3.0/",
+      },
+      width: 3200,
+      height: 2000,
+    },
+    {
+      src: "/store-preview/guides/premiere-pro/audio-filmcraft.webp",
+      alt: "FilmCraft with its audio mixer open",
+      caption: "FilmCraft. The mixer and the sound on the timeline.",
+      credit: {
+        text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
+        href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+        license: "https://creativecommons.org/licenses/by/3.0/",
+      },
+      width: 3200,
+      height: 2000,
+    },
+  ],
   verdict: {
     intro:
       "FilmCraft is a good fit for a short video you start and finish yourself. If a client needs to keep editing in Premiere, even a simple title can mean extra work.",
