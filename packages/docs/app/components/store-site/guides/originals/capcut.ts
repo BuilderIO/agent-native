@@ -7,6 +7,14 @@ export const capcut: OriginalGuide = {
   icon: "/store-preview/brands/capcut.png",
   slides: [
     {
+      src: "/store-preview/guides/capcut/editor-capcut.webp",
+      alt: "CapCut for Mac with a vertical video in the player, the clip on the left, its size settings on the right and the timeline below",
+      caption:
+        "CapCut for Mac, with a vertical video in the player and its clip on the timeline.",
+      width: 1424,
+      height: 871,
+    },
+    {
       src: "/store-preview/guides/capcut/editor-capcut-by-capcut.webp",
       alt: "CapCut’s desktop editor with a skateboarder in the preview, clips on the left, settings on the right and the timeline below",
       caption:

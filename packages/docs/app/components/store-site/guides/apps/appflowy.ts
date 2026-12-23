@@ -32,7 +32,7 @@ export const appflowy: AppGuide = {
         "Without an account, AppFlowy imports text, Markdown and CSV files.",
     },
   ],
-  originalLead: "/store-preview/guides/notion/official-notion.webp",
+  originalLead: "/store-preview/guides/notion/campaign-notion.webp",
   verdict: {
     intro:
       "AppFlowy gives you Notion’s mix of pages, tables and boards without an account, and your work stays on your own computer. It suits one person at a desk much better than a team.",
