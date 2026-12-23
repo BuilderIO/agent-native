@@ -5,7 +5,21 @@ export const capcut: OriginalGuide = {
   slug: "capcut",
   name: "CapCut",
   icon: "/store-preview/brands/capcut.png",
+  window: {
+    src: "/store-preview/interfaces/web-capcut.png",
+    width: 1280,
+    height: 804,
+    alt: "CapCut’s web editor with a green title selected in the player, title designs on the left, text settings on the right and the timeline below",
+  },
   slides: [
+    {
+      src: "/store-preview/interfaces/web-capcut.png",
+      alt: "CapCut’s web editor with a green title selected in the player, title designs on the left, text settings on the right and the timeline below",
+      caption:
+        "CapCut’s web editor, with a title selected and its clip on the timeline.",
+      width: 1280,
+      height: 804,
+    },
     {
       src: "/store-preview/guides/capcut/editor-capcut-by-capcut.webp",
       alt: "CapCut’s desktop editor with a skateboarder in the preview, clips on the left, settings on the right and the timeline below",

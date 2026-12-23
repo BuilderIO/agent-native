@@ -11,6 +11,14 @@ export const capcutAlternatives: AlternativesGuide = {
       "CapCut combines a phone template gallery with automatic captions and editors for desktop and web.",
     slides: [
       {
+        src: "/store-preview/interfaces/web-capcut.png",
+        alt: "CapCut’s web editor with a green title selected in the player, title designs on the left, text settings on the right and the timeline below",
+        caption:
+          "CapCut’s web editor, with a title selected and its clip on the timeline.",
+        width: 1280,
+        height: 804,
+      },
+      {
         src: "/store-preview/guides/capcut/editor-capcut-by-capcut.webp",
         alt: "CapCut’s desktop editor with a skateboarder in the preview, clips on the left, settings on the right and the timeline below",
         caption:
