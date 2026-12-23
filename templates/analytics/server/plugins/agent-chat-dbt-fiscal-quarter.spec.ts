@@ -59,7 +59,9 @@ function quarterContext(input: {
   range: QuarterRange;
   runStartedAt: string;
   period?: Period;
+  grains?: string[];
 }): AgentLoopFinalResponseGuardContext {
+  const grains = input.grains ?? ["DAY", "QUARTER", "fiscal_quarter"];
   const querySpec = {
     groupBy: [],
     timeRange: input.range,
@@ -101,10 +103,10 @@ function quarterContext(input: {
             dimensions: [
               {
                 name: "metric_time",
-                queryableGranularities: ["DAY", "QUARTER", "fiscal_quarter"],
+                queryableGranularities: grains,
               },
             ],
-            queryableGranularities: ["DAY", "QUARTER", "fiscal_quarter"],
+            queryableGranularities: grains,
           },
           querySpec,
           rows: [{ s1s_created: 26 }],
@@ -120,6 +122,7 @@ function comparisonContext(input: {
   ranges: [QuarterRange, QuarterRange];
   runStartedAt: string;
   periods?: [Period, Period];
+  grains?: string[];
 }): AgentLoopFinalResponseGuardContext {
   const queries = input.ranges.map((range, index) => ({
     toolCallId: `call-${index + 1}`,
@@ -196,13 +199,54 @@ describe("dbt fiscal quarter date scope", () => {
     ).toBeNull();
   });
 
-  it("still accepts the calendar quarter", () => {
+  it("accepts the calendar quarter for a metric without a fiscal grain", () => {
     expect(
       realDataFinalGuard(
         quarterContext({
           question: "How many S1s were created this quarter?",
           range: { startDate: "2026-10-01", endDate: "2026-12-17" },
           runStartedAt: "2026-12-17T20:00:00Z",
+          grains: ["DAY", "QUARTER"],
+        }),
+      ),
+    ).toBeNull();
+  });
+
+  it("rejects the calendar quarter when dbt defines a fiscal quarter for the metric", () => {
+    expect(
+      realDataFinalGuard(
+        quarterContext({
+          question: "How many S1s were created this quarter?",
+          range: { startDate: "2026-10-01", endDate: "2026-12-17" },
+          runStartedAt: "2026-12-17T20:00:00Z",
+        }),
+      ),
+    ).toMatchObject(dateScopeRejection);
+  });
+
+  it("rejects a calendar quarter-over-quarter comparison when dbt defines a fiscal quarter", () => {
+    expect(
+      realDataFinalGuard(
+        comparisonContext({
+          question: "Compare S1s this quarter vs last quarter.",
+          ranges: [
+            { startDate: "2026-10-01", endDate: "2026-12-17" },
+            { startDate: "2026-07-01", endDate: "2026-09-30" },
+          ],
+          runStartedAt: "2026-12-17T20:00:00Z",
+        }),
+      ),
+    ).toMatchObject(dateScopeRejection);
+    expect(
+      realDataFinalGuard(
+        comparisonContext({
+          question: "Compare S1s this quarter vs last quarter.",
+          ranges: [
+            { startDate: "2026-10-01", endDate: "2026-12-17" },
+            { startDate: "2026-07-01", endDate: "2026-09-30" },
+          ],
+          runStartedAt: "2026-12-17T20:00:00Z",
+          grains: ["DAY", "QUARTER"],
         }),
       ),
     ).toBeNull();

@@ -37,6 +37,7 @@ import {
   type DbtConnectionReadiness,
 } from "../lib/dbt-connection";
 import {
+  dbtMetricLookupComplete,
   loadDbtMetricCatalog,
   type DbtMetricLookup,
 } from "../lib/dbt-metric-catalog";
@@ -561,6 +562,7 @@ const DBT_FALLBACK_WITHHELD =
   "The dbt Semantic Layer metric query did not complete, so no owner-approved figure is available for this answer. A warehouse value is not shown because the returned result does not prove that its calculation matches the owner-defined metric.";
 
 const WAREHOUSE_SOURCE = /\b(?:big\s*query|warehouse|sql)\b/gi;
+const POSTGRES_SOURCE = /\bpostgres(?:ql)?\b/gi;
 const WAREHOUSE_INTENT_BEFORE =
   /\b(?:show|give|calculate|query|use|pull|read|report|provide|find|run|check|return|answer|get|need|want)\b(?:\s+[\w-]+){0,10}\s*$/i;
 const WAREHOUSE_INTENT_AFTER =
@@ -584,11 +586,12 @@ function guardUserText(context: AgentLoopFinalResponseGuardContext): string {
 }
 function askedForWarehouseNumbers(
   context: AgentLoopFinalResponseGuardContext,
+  source = WAREHOUSE_SOURCE,
 ): boolean {
   const text = guardUserText(context);
   let hasAffirmativeRequest = false;
   let hasNegativeRequest = false;
-  for (const match of text.matchAll(WAREHOUSE_SOURCE)) {
+  for (const match of text.matchAll(source)) {
     const start = match.index ?? 0;
     const end = start + match[0].length;
     const before =
@@ -2888,6 +2891,8 @@ export async function dbtFinalResponseGuard(
 export const UNAPPROVED_METRIC_LABEL =
   "**Heads up: unofficial number.** I couldn't find an approved way from the data team to calculate this metric, so I used my best judgment. Double-check it before you rely on it.";
 // A check that did not run says so; it must never read as a verdict on the metric.
+const RESULT_FIGURE =
+  /\d|\b(?:no|zero|none|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozens?|hundreds?|thousands?|millions?|billions?|half|twice|doubled?|tripled?|halved|percent)\b/i;
 export const UNCHECKED_METRIC_LABEL =
   "**Heads up: unchecked number.** I couldn't check this answer against the data team's approved metric definitions. Double-check it before you rely on it.";
 // The agent tools that run SQL the agent writes itself.
@@ -2987,14 +2992,14 @@ export async function unapprovedMetricGuard(
       result.isError !== true &&
       AGENT_SQL_TOOLS.some((tool) => isNamedTool(result.name, tool)),
   );
-  // A calculated metric is written with digits; a draft without any is a record
-  // list or a status reply.
+  // A draft with no figure in digits or words is a record list or a status reply.
   if (
     context.text.trim() === "" ||
     context.executionMode === "plan" ||
     !ranAgentSql ||
-    !/\d/.test(context.text) ||
+    !RESULT_FIGURE.test(context.text) ||
     askedForWarehouseNumbers(context) ||
+    askedForWarehouseNumbers(context, POSTGRES_SOURCE) ||
     succeededDbtMetricNames(context).length > 0 ||
     readApprovedDictionaryEntry(context)
   ) {
@@ -3076,7 +3081,7 @@ export async function unapprovedMetricGuard(
   }
   // A search that missed part of the dictionary or the dbt catalog cannot say
   // no approved definition exists.
-  if (!matches.complete || lookup.status !== "loaded") {
+  if (!matches.complete || !dbtMetricLookupComplete(lookup)) {
     return outcome("unchecked", "search_incomplete");
   }
   return outcome("labeled", "no_approved_definition");
@@ -4534,6 +4539,30 @@ function dbtPeriod(value: unknown): DbtPeriod | null {
     : null;
 }
 
+// A metric that lists a custom grain for the unit (fiscal_quarter) follows the
+// owner's calendar, so only that grain's period answers unless the user says
+// "calendar".
+function ownerPeriodRequired(
+  userText: string,
+  requested: RelativePeriod[],
+  metricDefinition: Record<string, unknown> | null,
+): boolean {
+  const grains = Array.isArray(metricDefinition?.queryableGranularities)
+    ? metricDefinition.queryableGranularities
+    : [];
+  return (
+    !/\bcalendar\b/i.test(userText) &&
+    requested.some(({ unit }) =>
+      grains.some(
+        (grain) =>
+          typeof grain === "string" &&
+          grain.toLowerCase() !== unit &&
+          grain.toLowerCase().includes(unit),
+      ),
+    )
+  );
+}
+
 // The dbt action reads a period's dates from dbt's time spine, so a fiscal
 // quarter answers "this quarter" when its grain names that unit.
 function dbtPeriodAnswers(period: DbtPeriod, requested: RelativePeriod) {
@@ -4965,6 +4994,16 @@ function dbtMetricTimeScopeMismatch(
       new Set(matches.map(({ grain }) => grain)).size === 1
     ) {
       expectedComparisonRanges = matches.map(({ range }) => range);
+    } else if (
+      evidence.some((entry) =>
+        ownerPeriodRequired(
+          userText,
+          requestedPeriods,
+          entry?.metricDefinition ?? null,
+        ),
+      )
+    ) {
+      return true;
     }
   }
 
@@ -4977,7 +5016,16 @@ function dbtMetricTimeScopeMismatch(
   ) => {
     if (!expectedRange) return true;
     const cumulative = isCumulativeDbtMetric(evidence.metricDefinition);
-    if (dbtRangeAnswersRequest(range, expectedRange, cumulative)) return true;
+    if (
+      !ownerPeriodRequired(
+        userText,
+        requestedPeriods,
+        evidence.metricDefinition,
+      ) &&
+      dbtRangeAnswersRequest(range, expectedRange, cumulative)
+    ) {
+      return true;
+    }
     const { period } = evidence;
     return (
       period !== null &&
@@ -5507,7 +5555,7 @@ export function realDataFinalGuard(
     return {
       retryNotice: DATA_CHECK_NOTICE,
       retryMessage:
-        "The dbt Semantic Layer evidence does not show the same bounded date range and requested grouping in every query input and result used for the answer. Retry `query-dbt-semantic-metric` with exact inclusive dates anchored to this run, do not use `allTime:true`, verify every requested breakdown against the metric dimensions and result grouping, and match explicit dates exactly. If the user's wording is vague or asks for a sub-day window the metric cannot represent, ask for a concrete date range or use a timestamp-capable source; do not guess. Do not report figures from an unbounded or mismatched query.",
+        "The dbt Semantic Layer evidence does not show the same bounded date range and requested grouping in every query input and result used for the answer. Retry `query-dbt-semantic-metric` with exact inclusive dates anchored to this run, do not use `allTime:true`, verify every requested breakdown against the metric dimensions and result grouping, and match explicit dates exactly. For this or last quarter or year on a metric that lists a custom grain such as fiscal_quarter, pass `period` with that grain instead of dates. If the user's wording is vague or asks for a sub-day window the metric cannot represent, ask for a concrete date range or use a timestamp-capable source; do not guess. Do not report figures from an unbounded or mismatched query.",
       fallbackMessage:
         "I can't report this period's dbt metric because the query evidence does not match the requested date range. Please retry the query for that exact period.",
       maxRetries: 2,

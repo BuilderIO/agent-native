@@ -55,7 +55,10 @@ vi.mock("../lib/analytics-agent-context", () => ({
 const catalogLoader = vi.hoisted(() => ({
   load: vi.fn(async (): Promise<unknown> => ({ status: "no-connection" })),
 }));
-vi.mock("../lib/dbt-metric-catalog", () => ({
+vi.mock("../lib/dbt-metric-catalog", async (importOriginal) => ({
+  dbtMetricLookupComplete: (
+    await importOriginal<typeof import("../lib/dbt-metric-catalog")>()
+  ).dbtMetricLookupComplete,
   loadDbtMetricCatalog: catalogLoader.load,
 }));
 vi.mock("../lib/analytics-mcp", () => ({ ANALYTICS_MCP: {} }));
@@ -275,6 +278,19 @@ describe("unapproved metric label", () => {
         findMatches: searched([]),
         catalog: { status: "unavailable", message: "502" },
       },
+      {
+        findMatches: searched([]),
+        catalog: {
+          status: "loaded",
+          catalogs: [
+            {
+              status: "failed",
+              message: "502",
+              connection: { id: "dbt_1", label: "dbt" },
+            },
+          ],
+        },
+      },
     ];
     for (const { findMatches, catalog } of cases) {
       await expect(
@@ -287,13 +303,36 @@ describe("unapproved metric label", () => {
     warn.mockRestore();
   });
 
-  it("checks answers calculated with Postgres SQL", async () => {
+  it("checks answers calculated with Postgres SQL unless the user asked for Postgres", async () => {
     await expect(
       unapprovedMetricGuard(warehouseContext({ sqlTool: "query-postgres" }), {
         loadCatalog,
         findMatches: searched([]),
       }),
     ).resolves.toMatchObject(labeled);
+    await expect(
+      unapprovedMetricGuard(
+        warehouseContext({
+          sqlTool: "query-postgres",
+          question: "Calculate our win rate last quarter from PostgreSQL.",
+        }),
+        { loadCatalog, findMatches: searched([]) },
+      ),
+    ).resolves.toBeNull();
+  });
+
+  it("checks results written in words", async () => {
+    for (const draft of [
+      "Revenue nearly doubled last quarter.",
+      "There were no cancellations last quarter.",
+    ]) {
+      await expect(
+        unapprovedMetricGuard(warehouseContext({ draft }), {
+          loadCatalog,
+          findMatches: searched([]),
+        }),
+      ).resolves.toMatchObject(labeled);
+    }
   });
 
   it("skips drafts with no figures, orgs without dbt, and asked-for warehouse numbers", async () => {
