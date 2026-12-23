@@ -7,6 +7,7 @@ import { noteExternalWrite } from "@agent-native/core/action";
 import { getKeptRanges, parseEdits } from "../../app/lib/timestamp-mapping.js";
 import {
   loadRecordingMediaFile,
+  reserveViewerOutput,
   type PublicAgentRecording,
 } from "./public-agent-context.js";
 import { uploadRecordingMedia } from "./upload-recording-media.js";
@@ -47,108 +48,126 @@ export async function renderViewerCopy(
   rec: PublicAgentRecording,
   uploaded: string[],
 ) {
-  if (rec.videoSizeBytes > 250 * 1024 * 1024 || rec.durationMs > 30 * 60_000) throw new Error("Recording exceeds viewer render limits");
+  if (rec.videoSizeBytes > 250 * 1024 * 1024 || rec.durationMs > 30 * 60_000)
+    throw new Error("Recording exceeds viewer render limits");
   noteExternalWrite("local-disk");
-  const dir = await mkdtemp(join(tmpdir(), "clips-viewer-"));
-  const path = join(dir, "viewer.mp4"),
-    poster = join(dir, "poster.jpg"),
-    animation = join(dir, "animation.gif");
+  const release = await reserveViewerOutput();
   try {
-    await withRemuxSlot(async () => {
-      const source = await loadRecordingMediaFile(rec, { render: true });
-      try {
-        const { graph, duration } = viewerGraph(
-          rec.editsJson,
-          rec.durationMs,
-          rec.hasAudio,
-        );
-        const script = join(dir, "cuts.txt");
-        noteExternalWrite("local-disk");
-        await writeFile(script, graph);
-        await runFfmpeg(
-          [
-            "-nostdin",
-            "-protocol_whitelist",
-            "file,pipe",
-            "-i",
-            source.path,
-            "-filter_complex_script",
-            script,
-            "-map",
-            "[v]",
-            ...(rec.hasAudio ? ["-map", "[a]", "-c:a", "aac"] : []),
-            "-map_metadata",
-            "-1",
-            "-map_chapters",
-            "-1",
-            "-c:v",
-            "libx264",
-            "-preset",
-            "veryfast",
-            "-threads",
-            "2",
-            "-pix_fmt",
-            "yuv420p",
-            "-movflags",
-            "+faststart",
-            "-fs",
-            "167772160",
-            path,
-          ],
-          { timeoutMs: 10 * 60 * 1000, label: "viewer copy" },
-        );
-        const actual = await probeMediaDurationMsFromFile(path);
-        if (
-          actual === null ||
-          Math.abs(actual - duration) > 500 ||
-          (await stat(path)).size >= 160 * 1024 * 1024
-        )
-          throw new Error("Incomplete viewer copy");
-        await runFfmpeg([
-          "-nostdin",
-          "-i",
-          path,
-          "-frames:v",
-          "1",
-          "-vf",
-          "scale='min(960,iw)':-2",
-          poster,
-          "-t",
-          "3",
-          "-vf",
-          "fps=6,scale='min(360,iw)':-2",
-          animation,
-        ]);
-      } finally {
-        await source.cleanup();
-      }
-    });
-    async function upload(file: string, mimeType: string) {
-      const result = await uploadRecordingMedia({
-        recordingId: rec.id,
-        ownerEmail: rec.ownerEmail,
-        data: await readFile(file),
-        filename: file,
-        mimeType,
-        stableUrl: true,
-        recordAsset: false,
+    const dir = await mkdtemp(join(tmpdir(), "clips-viewer-"));
+    const path = join(dir, "viewer.mp4"),
+      poster = join(dir, "poster.jpg"),
+      animation = join(dir, "animation.gif");
+    try {
+      await withRemuxSlot(async () => {
+        const source = await loadRecordingMediaFile(rec, { render: true });
+        try {
+          const { graph, duration } = viewerGraph(
+            rec.editsJson,
+            rec.durationMs,
+            rec.hasAudio,
+          );
+          const script = join(dir, "cuts.txt");
+          noteExternalWrite("local-disk");
+          await writeFile(script, graph);
+          await runFfmpeg(
+            [
+              "-nostdin",
+              "-protocol_whitelist",
+              "file,pipe",
+              "-i",
+              source.path,
+              "-filter_complex_script",
+              script,
+              "-map",
+              "[v]",
+              ...(rec.hasAudio ? ["-map", "[a]", "-c:a", "aac"] : []),
+              "-map_metadata",
+              "-1",
+              "-map_chapters",
+              "-1",
+              "-c:v",
+              "libx264",
+              "-preset",
+              "veryfast",
+              "-threads",
+              "2",
+              "-pix_fmt",
+              "yuv420p",
+              "-movflags",
+              "+faststart",
+              "-fs",
+              "167772160",
+              path,
+            ],
+            { timeoutMs: 10 * 60 * 1000, label: "viewer copy" },
+          );
+          const actual = await probeMediaDurationMsFromFile(path);
+          if (
+            actual === null ||
+            Math.abs(actual - duration) > 500 ||
+            (await stat(path)).size >= 160 * 1024 * 1024
+          )
+            throw new Error("Incomplete viewer copy");
+          await runFfmpeg(
+            [
+              "-nostdin",
+              "-i",
+              path,
+              "-frames:v",
+              "1",
+              "-vf",
+              "scale='min(960,iw)':-2",
+              "-fs",
+              "4194304",
+              poster,
+              "-t",
+              "3",
+              "-vf",
+              "fps=6,scale='min(360,iw)':-2",
+              "-fs",
+              "8388608",
+              animation,
+            ],
+            { timeoutMs: 60_000, label: "viewer thumbnails" },
+          );
+          if (
+            (await stat(poster)).size >= 4 * 1024 * 1024 ||
+            (await stat(animation)).size >= 8 * 1024 * 1024
+          )
+            throw new Error("Incomplete viewer thumbnails");
+        } finally {
+          await source.cleanup();
+        }
       });
-      if (
-        !result?.url ||
-        [rec.videoUrl, rec.thumbnailUrl, rec.animatedThumbnailUrl].includes(
-          result.url,
+      async function upload(file: string, mimeType: string) {
+        const result = await uploadRecordingMedia({
+          recordingId: rec.id,
+          ownerEmail: rec.ownerEmail,
+          data: await readFile(file),
+          filename: file,
+          mimeType,
+          stableUrl: true,
+          recordAsset: false,
+        });
+        if (
+          !result?.url ||
+          [rec.videoUrl, rec.thumbnailUrl, rec.animatedThumbnailUrl].includes(
+            result.url,
+          )
         )
-      )
-        throw new Error("Viewer copy needs separate storage");
-      uploaded.push(result.url);
-      return result.url;
+          throw new Error("Viewer copy needs separate storage");
+        uploaded.push(result.url);
+        return result.url;
+      }
+      return {
+        video: await upload(path, "video/mp4"),
+        poster: await upload(poster, "image/jpeg"),
+        animation: await upload(animation, "image/gif"),
+      };
+    } finally {
+      await rm(dir, { recursive: true, force: true });
     }
-    return {
-      video: await upload(path, "video/mp4"),
-      poster: await upload(poster, "image/jpeg"),
-      animation: await upload(animation, "image/gif"),
-    };
   } finally {
-    await rm(dir, { recursive: true, force: true });
+    release();
   }
 }

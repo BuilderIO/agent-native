@@ -149,7 +149,9 @@ export async function dispatchPostFinalizeJob(args: {
         ? await requestDurableAcceptance()
         : await post(workerUrl);
     const response =
-      usesDurableBackground && args.kind !== "viewer-copy" && !initialResponse.ok
+      usesDurableBackground &&
+      args.kind !== "viewer-copy" &&
+      !initialResponse.ok
         ? await post(resolveWorkerUrl(processorRoute))
         : initialResponse;
     if (response.ok) {

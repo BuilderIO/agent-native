@@ -48,12 +48,22 @@ describe("post-finalize dispatch", () => {
     vi.clearAllMocks();
   });
 
-  it("dispatches a viewer render only to the hosted background function",async()=>{
- vi.stubEnv("NETLIFY","true"); vi.mocked(fetch).mockResolvedValueOnce(new Response(null,{status:503}));
- await expect(dispatchPostFinalizeJob({recordingId:"one",kind:"viewer-copy",requireAccepted:true})).rejects.toThrow("503");
- expect(fetch).toHaveBeenCalledTimes(1);
- expect(fetch).toHaveBeenCalledWith("https://clips.example/.netlify/functions/server-agent-background", expect.objectContaining({method:"POST"}));
- });
+  it("dispatches a viewer render only to the hosted background function", async () => {
+    vi.stubEnv("NETLIFY", "true");
+    vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { status: 503 }));
+    await expect(
+      dispatchPostFinalizeJob({
+        recordingId: "one",
+        kind: "viewer-copy",
+        requireAccepted: true,
+      }),
+    ).rejects.toThrow("503");
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(fetch).toHaveBeenCalledWith(
+      "https://clips.example/.netlify/functions/server-agent-background",
+      expect.objectContaining({ method: "POST" }),
+    );
+  });
   it.each(["transcript", "meeting-finalize"] as const)(
     "binds a %s job token to its initiating caller",
     async (kind) => {

@@ -8,10 +8,7 @@ import { mergeExcluded, parseEdits } from "../app/lib/timestamp-mapping.js";
 import { getDb, schema } from "../server/db/index.js";
 import { readEditsRecord } from "../server/lib/pending-redactions.js";
 import { assertRecordingNotExpired } from "../server/lib/recording-read-access.js";
-import {
-  syncViewerCopy,
-  saveViewerCuts,
-} from "../server/lib/viewer-cuts.js";
+import { syncViewerCopy, saveViewerCuts } from "../server/lib/viewer-cuts.js";
 import {
   isTranscriptReady,
   resolveTranscriptPresentation,
@@ -129,7 +126,7 @@ export default defineAction({
     const access = assertRecordingNotExpired(
       await assertAccess("recording", args.recordingId, "editor"),
     );
-    const ownerEmail = (access.resource as {ownerEmail?:string}).ownerEmail;
+    const ownerEmail = (access.resource as { ownerEmail?: string }).ownerEmail;
 
     const db = getDb();
     const transcripts = await db
@@ -190,7 +187,7 @@ export default defineAction({
         (edits, range) => mergeExcluded(edits, range.startMs, range.endMs),
         currentEdits,
       );
-      const nextEditsJson = saveViewerCuts(previousEditsJson, next,ownerEmail);
+      const nextEditsJson = saveViewerCuts(previousEditsJson, next, ownerEmail);
       if (nextEditsJson === previousEditsJson) {
         return {
           id: args.recordingId,
@@ -217,7 +214,9 @@ export default defineAction({
         await syncViewerCopy(
           args.recordingId,
           previousEditsJson,
-          nextEditsJson,ownerEmail);
+          nextEditsJson,
+          ownerEmail,
+        );
         try {
           await writeAppState("refresh-signal", { ts: Date.now() });
         } catch (error) {

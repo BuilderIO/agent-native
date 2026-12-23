@@ -11,15 +11,21 @@ import { readEditsRecord } from "./pending-redactions.js";
 
 export function viewerCopiesEnabled(ownerEmail?: string | null) {
   const enabled = process.env.CLIPS_VIEWER_COPIES?.trim().toLowerCase();
-  return enabled === "1" || Boolean(enabled?.includes("@") && enabled === ownerEmail?.trim().toLowerCase());
+  return (
+    enabled === "1" ||
+    Boolean(
+      enabled?.includes("@") && enabled === ownerEmail?.trim().toLowerCase(),
+    )
+  );
 }
 
 export function saveViewerCuts(
   previous: string | null | undefined,
-  next: EditsJson, ownerEmail: string | null | undefined,
+  next: EditsJson,
+  ownerEmail: string | null | undefined,
 ) {
   if (!viewerCopiesEnabled(ownerEmail)) return serializeEdits(next);
-  if (viewerCuts(previous,ownerEmail) === "invalid")
+  if (viewerCuts(previous, ownerEmail) === "invalid")
     throw new Error("Saved trims could not be read.");
   const before = JSON.stringify(cutRangesOf(parseEdits(previous)));
   const cuts = cutRangesOf(next);
@@ -30,12 +36,28 @@ export function saveViewerCuts(
   return serializeEdits(next);
 }
 
-export function viewerCuts(raw: string | null | undefined,ownerEmail?:string|null) {
-  const rollout=process.env.CLIPS_VIEWER_COPIES?.trim();
-  if (rollout!=="1" && !(rollout?.includes("@") && (ownerEmail === undefined || viewerCopiesEnabled(ownerEmail)))) return "original";
-  const record=readEditsRecord(raw);
+export function viewerCuts(
+  raw: string | null | undefined,
+  ownerEmail?: string | null,
+) {
+  const rollout = process.env.CLIPS_VIEWER_COPIES?.trim();
+  if (
+    rollout !== "1" &&
+    !(
+      rollout?.includes("@") &&
+      (ownerEmail === undefined || viewerCopiesEnabled(ownerEmail))
+    )
+  )
+    return "original";
+  const record = readEditsRecord(raw);
   if (!record) return "original";
-  if (record.viewerCopyId === undefined && (process.env.CLIPS_RENDER_EXISTING_TRIMS!=="1" || !viewerCopiesEnabled(ownerEmail) || !cutRangesOf(parseEdits(raw)).length)) return "original";
+  if (
+    record.viewerCopyId === undefined &&
+    (process.env.CLIPS_RENDER_EXISTING_TRIMS !== "1" ||
+      !viewerCopiesEnabled(ownerEmail) ||
+      !cutRangesOf(parseEdits(raw)).length)
+  )
+    return "original";
   if (
     (record.version !== undefined && record.version !== 1) ||
     (record.trims !== undefined &&
@@ -52,18 +74,30 @@ export function viewerCuts(raw: string | null | undefined,ownerEmail?:string|nul
   )
     return "invalid";
   if (record.viewerCopyId === undefined) return "copy";
-  return typeof record.viewerCopyId === "string" && record.viewerCopyId.length > 0 && cutRangesOf(parseEdits(raw)).length ? "copy" : "invalid";
+  return typeof record.viewerCopyId === "string" &&
+    record.viewerCopyId.length > 0 &&
+    cutRangesOf(parseEdits(raw)).length
+    ? "copy"
+    : "invalid";
 }
 
 export async function syncViewerCopy(
-  id: string, previous: string | null | undefined, next: string, ownerEmail:string|null|undefined
+  id: string,
+  previous: string | null | undefined,
+  next: string,
+  ownerEmail: string | null | undefined,
 ) {
   if (!viewerCopiesEnabled(ownerEmail)) return;
-  if (readEditsRecord(previous)?.viewerCopyId === readEditsRecord(next)?.viewerCopyId) return;
-  if (viewerCuts(next,ownerEmail) === "copy") await viewerCopyFor(id,next,ownerEmail);
-  if (viewerCuts(previous,ownerEmail) === "copy") {
+  if (
+    readEditsRecord(previous)?.viewerCopyId ===
+    readEditsRecord(next)?.viewerCopyId
+  )
+    return;
+  if (viewerCuts(next, ownerEmail) === "copy")
+    await viewerCopyFor(id, next, ownerEmail);
+  if (viewerCuts(previous, ownerEmail) === "copy") {
     const { discardCopies } = await import("./viewer-copy.js");
-    await discardCopies(id,previous);
+    await discardCopies(id, previous);
   }
 }
 
@@ -83,7 +117,7 @@ export async function viewerCopyFor(
   ownerEmail: string | null | undefined,
   retry = false,
 ): Promise<ViewerCopy | null> {
-  const policy = viewerCuts(raw,ownerEmail);
+  const policy = viewerCuts(raw, ownerEmail);
   if (policy === "original") return null;
   if (policy === "invalid") return { state: "failed" };
   try {

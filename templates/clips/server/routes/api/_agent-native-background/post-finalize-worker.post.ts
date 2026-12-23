@@ -231,7 +231,7 @@ export default defineEventHandler(async (event: H3Event) => {
       if (kind === "viewer-copy") {
         const { runViewerCopy } = await import("../../../lib/viewer-copy.js");
         await runViewerCopy(recordingId, recording.ownerEmail);
-        return {ok:true,recordingId,kind};
+        return { ok: true, recordingId, kind };
       }
       if (delayMs) {
         await new Promise<void>((resolve) => setTimeout(resolve, delayMs));

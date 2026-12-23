@@ -15,8 +15,12 @@ const prepared = {
 };
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-beforeEach(()=>{ vi.stubEnv("CLIPS_VIEWER_COPIES","1"); });
-afterEach(()=>{vi.unstubAllEnvs();});
+beforeEach(() => {
+  vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 import type { ZodType } from "zod";
 
 const mockRecordings = vi.hoisted(() => ({
