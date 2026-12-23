@@ -162,7 +162,7 @@ export const calendar: AppGuide = {
       "We used the web version of Agent-Native Calendar on December 22, 2026, in one browser with one test account. We made the test booking ourselves. We haven’t tried the mods.",
     ],
     [
-      "Compatibility isn’t graded, because we haven’t tried opening calendar files in Agent-Native Calendar.",
+      "Compatibility isn’t graded, because we haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
     ],
     [
       "Our picture of a month in Google Calendar is a public holiday calendar, opened without an account, so some buttons are missing.",

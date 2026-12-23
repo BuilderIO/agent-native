@@ -765,7 +765,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     "Agent-Native Calendar": {
       Compatibility: {
         sentence:
-          "We haven’t tried opening calendar files in Agent-Native Calendar.",
+          "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
         status: "Not tested",
       },
       Development: {
@@ -780,7 +780,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Overall: {
         sentence:
-          "We need more grades, including features and file compatibility, before we can give Agent-Native Calendar an overall grade.",
+          "We need grades for features and file compatibility before we can give Agent-Native Calendar an overall grade.",
         status: "Can't test yet",
       },
       Performance: {
@@ -795,6 +795,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     "Google Calendar": {
+      Compatibility: {
+        sentence:
+          "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "Google’s announcements don’t tell us which updates reached Calendar on the web in every month we checked.",
@@ -2165,7 +2170,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     "Agent-Native Calendar": {
       Compatibility: {
         sentence:
-          "We haven’t tried opening calendar files in Agent-Native Calendar.",
+          "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
         status: "Not tested",
       },
       Development: {
@@ -2180,7 +2185,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Overall: {
         sentence:
-          "We need more grades, including features and file compatibility, before we can give Agent-Native Calendar an overall grade.",
+          "We need grades for features and file compatibility before we can give Agent-Native Calendar an overall grade.",
         status: "Can't test yet",
       },
       Performance: {
@@ -2195,6 +2200,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     "Google Calendar": {
+      Compatibility: {
+        sentence:
+          "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "Google’s announcements don’t tell us which updates reached Calendar on the web in every month we checked.",
