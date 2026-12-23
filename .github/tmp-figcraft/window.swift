@@ -41,17 +41,14 @@ func describeWindow(_ w: [String: Any]) -> String {
     return "id=\(num) owner=\"\(owner)\" pid=\(ownerPid) layer=\(layer) alpha=\(alpha) title=\"\(title)\" bounds=\(boundsText)"
 }
 
+/// The window that macOS itself would give a press at this point to, unless it is ours. Windows that let the mouse
+/// through, such as the Dock's invisible one over the whole display, don't count.
 func coveringWindow(in list: [[String: Any]], at point: CGPoint, above windowId: Int) -> [String: Any]? {
-    for w in list {
-        if (w[kCGWindowNumber as String] as? Int) == windowId {
-            return nil
-        }
-        guard (w[kCGWindowAlpha as String] as? Double ?? 1) > 0,
-              let r = windowRect(w),
-              r.contains(point) else { continue }
-        return w
-    }
-    return nil
+    _ = NSApplication.shared // Connects to the window server. It is never activated.
+    let height = CGDisplayBounds(CGMainDisplayID()).height
+    let hit = NSWindow.windowNumber(at: NSPoint(x: point.x, y: height - point.y), belowWindowWithWindowNumber: 0)
+    guard hit != windowId else { return nil }
+    return list.first { ($0[kCGWindowNumber as String] as? Int) == hit } ?? [kCGWindowNumber as String: hit]
 }
 
 if args[1] == "watch" {
