@@ -380,28 +380,23 @@ describe("update-dashboard saves that outlive their read", () => {
       expect(row).toEqual(before);
     });
 
-    it("re-reads and reapplies an in-app edit when another writer lands during verification", async () => {
+    it("refuses verified UI ops without a revision", async () => {
       save(dashboard(panel("a")));
-      mocks.dryRunQuery.mockImplementationOnce(async () => {
-        save(concurrent());
-        return null;
+      const before = structuredClone(row);
+
+      await expect(
+        runWithRequestContext({ provenUiRequest: true }, () =>
+          updateDashboard.run(
+            { dashboardId: "growth", ops: retitleFirst },
+            frontend,
+          ),
+        ),
+      ).rejects.toMatchObject({
+        errorCode: "expected_updated_at_required",
+        statusCode: 400,
       });
 
-      const saved = await runWithRequestContext({ provenUiRequest: true }, () =>
-        updateDashboard.run(
-          {
-            dashboardId: "growth",
-            ops: retitleFirst,
-          },
-          frontend,
-        ),
-      );
-
-      expect(saved).toMatchObject({ saved: true });
-      expect(panelIds()).toEqual(["a", "added-elsewhere"]);
-      expect((stored().config.panels as Array<{ sql: string }>)[0].sql).toBe(
-        "SELECT week, app, n FROM t2",
-      );
+      expect(row).toEqual(before);
     });
   });
 

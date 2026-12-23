@@ -316,12 +316,14 @@ describe("update-dashboard proof-of-done summary", () => {
     mocks.getDashboard.mockResolvedValue({
       kind: "sql",
       config: { name: "Weekly", panels: [panel("a")] },
+      updatedAt: "2026-10-06T00:00:00.000Z",
     });
 
     const result = await runWithRequestContext({ provenUiRequest: true }, () =>
       updateDashboard.run(
         {
           dashboardId: "weekly",
+          expectedUpdatedAt: "2026-10-06T00:00:00.000Z",
           ops: [
             { op: "insert", path: "/panels/-", value: panel("b") },
             { op: "insert", path: "/panels/-", value: panel("c") },
@@ -382,6 +384,7 @@ describe("update-dashboard proof-of-done summary", () => {
     mocks.getDashboard.mockResolvedValue({
       kind: "sql",
       config: { name: "Weekly", panels: [panel("a")] },
+      updatedAt: "2026-10-06T00:00:00.000Z",
     });
 
     await expect(
@@ -389,6 +392,7 @@ describe("update-dashboard proof-of-done summary", () => {
         updateDashboard.run(
           {
             dashboardId: "weekly",
+            expectedUpdatedAt: "2026-10-06T00:00:00.000Z",
             ops: [{ op: "remove", path: "/panels/0/title" }],
           },
           { caller: "frontend" },
@@ -403,6 +407,7 @@ describe("update-dashboard proof-of-done summary", () => {
     const beforeConcurrentWrite = {
       kind: "sql",
       config: { name: "Weekly", panels: [panel("a")] },
+      updatedAt: "2026-10-06T00:00:00.000Z",
     };
     const afterConcurrentWrite = {
       kind: "sql",
@@ -433,6 +438,7 @@ describe("update-dashboard proof-of-done summary", () => {
       updateDashboard.run(
         {
           dashboardId: "weekly",
+          expectedUpdatedAt: beforeConcurrentWrite.updatedAt,
           ops: [{ op: "insert", path: "/panels/-", value: panel("writer-b") }],
         },
         { caller: "frontend" },

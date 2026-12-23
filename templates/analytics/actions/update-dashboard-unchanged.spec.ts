@@ -100,7 +100,17 @@ vi.mock("../server/lib/dashboards-store", () => ({
       id: string,
       _ctx: unknown,
       mutate: (existing: any) => Promise<{ body: Record<string, unknown> }>,
+      _maxAttempts?: number,
+      guard: { expectedUpdatedAt?: string } = {},
     ) => {
+      if (guard.expectedUpdatedAt !== undefined) {
+        const existing = await read();
+        if (!existing || existing.updatedAt !== guard.expectedUpdatedAt) {
+          throw new mocks.DashboardConflictError(id);
+        }
+        const { body } = await mutate(existing);
+        return write(id, body, guard.expectedUpdatedAt);
+      }
       for (let attempt = 0; attempt < 3; attempt++) {
         const existing = (await read())!;
         const { body } = await mutate(existing);
@@ -303,22 +313,26 @@ describe("update-dashboard saves that change nothing", () => {
     });
   });
 
-  it("reports a UI ops edit a peer already landed during the retry as unchanged", async () => {
-    // The first read is overtaken by a peer who saves the same edit.
+  it("rejects a UI ops edit when a peer writes after the fenced revision was read", async () => {
+    const concurrent = dashboard(panel("a", EDITED_SQL), panel("b"));
     mocks.assertDashboardEditable.mockImplementationOnce(async () => {
-      save(dashboard(panel("a", EDITED_SQL), panel("b")));
+      save(concurrent);
     });
 
-    const result = await runWithRequestContext({ provenUiRequest: true }, () =>
-      updateDashboard.run(
-        { dashboardId: "growth", ops: setSql(EDITED_SQL).ops },
-        frontend,
+    await expect(
+      runWithRequestContext({ provenUiRequest: true }, () =>
+        updateDashboard.run(
+          { dashboardId: "growth", ...setSql(EDITED_SQL) },
+          frontend,
+        ),
       ),
-    );
+    ).rejects.toBeInstanceOf(mocks.DashboardConflictError);
 
-    expect(result).toMatchObject({ saved: false, changed: false });
+    expect(row!.config).toEqual(concurrent);
+    expect(row!.updatedAt).toBe("v2");
     expect(writes).toBe(1);
     expect(mocks.queueDashboardCollabSync).not.toHaveBeenCalled();
+    expect(mocks.track).not.toHaveBeenCalled();
   });
 
   it("still reports a UI save as changed when it reverts a peer's write that landed after it loaded the config", async () => {
