@@ -36,17 +36,16 @@ export const dbdiagramIo: OriginalGuide = {
   guideLink: "Compare dbdiagram.io alternatives",
   performance: {
     summary:
-      "**drawDB imported a small PostgreSQL file sooner in all six rounds**, in about 0.14 seconds against 1.34. Growing the diagram from two tables to five took both about 0.56 seconds.",
+      "**drawDB imported a small PostgreSQL file sooner in all six rounds**, in about 0.14 seconds against 1.34.",
     scope:
-      "Two jobs in the web versions, six rounds each, on one M4 Max. We grade speed on at least three jobs, so it isn’t graded.",
+      "An import in the web versions, six rounds each, on one M4 Max. We grade speed on at least three jobs and timed fewer, so it isn’t graded.",
     method:
-      "On December 20, 2026, we ran both websites in Chromium 159 and switched which one went first each round. The import time includes choosing the file and confirming the import. For the second job we pasted the same longer DBML text into both. Once the expected diagram appeared, our script waited two more animation frames before stopping the clock.",
+      "On December 20, 2026, we ran both websites in Chromium 159 and switched which one went first each round. The import time includes choosing the file and confirming the import. Once the expected diagram appeared, our script waited two more animation frames before stopping the clock.",
     limits:
-      "We checked the drawing every 10 milliseconds, and the two apps were closer than that on the second job. The times include the clicks our script made and the pauses in each app, so they don’t show how fast either app reads a file. We didn’t time the drawDB app from the Store.",
+      "We checked the drawing every 10 milliseconds. The times include the clicks our script made and the pauses in each app, so they don’t show how fast either app reads a file. We didn’t time the drawDB app from the Store.",
     evidence: "Test files and measurements",
     shortLabels: {
       "Import a two-table PostgreSQL file": "Import a file",
-      "Expand the diagram to five tables": "Add three tables",
     },
   },
   studies: [
