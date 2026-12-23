@@ -65,6 +65,9 @@ export const onlyoffice: AppGuide = {
   original: "word",
   method: [
     [
+      "We couldn’t verify a full year of dated releases for Word, so we removed its Development grade.",
+    ],
+    [
       "We removed Word’s Features grade because we couldn’t confirm enough of the features on our list. Without it, Word has no overall grade either.",
     ],
   ],
