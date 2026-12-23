@@ -82,7 +82,7 @@ export const materialcraft: AppGuide = {
   takeaway:
     "**Switch if you make your own materials and only need the finished images.** MaterialCraft suits game projects, 3D scenes and anyone learning how materials are built. If you already have Designer projects, open copies of the ones you care about most before you cancel anything.\n\n**Stay with Designer if other people adjust your materials.** The same goes if you sell them, or if a deadline depends on a detailed one. When MaterialCraft stops on a block, you’ll have to simplify it or make the material smaller, and even that doesn’t always help.",
   feedback:
-    "The features grade checks Designer and MaterialCraft against the same 18 tools. We used MaterialCraft on Mac and its command-line tool. We also used its makers’ documentation and source code. Every Designer row comes from Adobe’s documentation. We didn’t run Designer. Designer sets the compatibility standard because SBS is its own format. We didn’t measure that grade. Bug reports illustrate specific problems and don’t count toward user feedback grades.",
+    "The features grade checks Designer and MaterialCraft against the same 18 tools. We used MaterialCraft on Mac and its command-line tool. We also used its makers’ documentation and source code. Every Designer row comes from Adobe’s documentation. We haven’t finished checking how Designer projects hold up after an edit in MaterialCraft. Designer sets the compatibility standard because SBS is its own format. We didn’t measure that grade. Bug reports illustrate specific problems and don’t count toward user feedback grades.",
   original: "substance-3d-designer",
   studies: {},
   notes: {
