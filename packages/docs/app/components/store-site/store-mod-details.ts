@@ -212,7 +212,7 @@ const comparisons: Partial<
     verifiedInApp: true,
   },
   "openpencil-simulate-colorblindness": {
-    step: "after",
+    step: "before",
     width: 1280,
     height: 800,
     verifiedInApp: true,
@@ -241,23 +241,14 @@ const detailSizes: Partial<Record<GuideId, [number, number]>> = {
   "appflowy-export-markdown": [1920, 1200],
   "dbeaver-copy-mermaid": [1440, 900],
   "excalidraw-paste-table": [2048, 1280],
-  "opendaw-strip-silence": [2880, 1800],
+  "opendaw-strip-silence": [1440, 900],
   "openpencil-merge-shades": [1280, 800],
   "openslide-print-handouts": [2240, 1400],
-  "pdfcraft-find-blanks": [2560, 1600],
+  "pdfcraft-find-blanks": [896, 560],
   "photocraft-separate-texture": [2560, 1600],
   "univer-formula-auditor": [2400, 1500],
   "zed-compare-syntax": [1280, 800],
   "code-server-vertical-tabs": [2880, 1800],
-};
-
-// Keep full guest captures separate from the cropped catalog artwork.
-const guideFrames: Partial<Record<GuideId, ModFrame>> = {
-  "excalidraw-tidy-diagram": {
-    screenshot: "/store-preview/mods/excalidraw-tidy-diagram-result.webp",
-    width: 2880,
-    height: 1800,
-  },
 };
 
 function workflowGuide(mod: Mod, copy: typeof enUS.store) {
@@ -268,11 +259,7 @@ function workflowGuide(mod: Mod, copy: typeof enUS.store) {
   const guide = copy.modGuides[id];
   const size = detailSizes[id];
   const comparison = comparisons[id];
-  const original = guideFrames[id] ?? {
-    screenshot,
-    width: mod.width,
-    height: mod.height,
-  };
+  const original = { screenshot, width: mod.width, height: mod.height };
   const extra = comparison && {
     screenshot: `/store-preview/mods/${id}-${comparison.step}.webp`,
     width: comparison.width,
