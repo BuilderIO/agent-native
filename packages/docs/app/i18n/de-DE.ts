@@ -754,6 +754,8 @@ const deDE = {
     demo: "Installiere zwei FigCraft-Mods und bitte Claude um ein Werkzeug nur für Text.",
     browseAll: "Alle Apps ansehen",
     mods: "Kostenlose Mods",
+    framework:
+      "Mit dem Agent-Native Framework können Menschen und Agenten dieselben Werkzeuge und Daten nutzen und die App gemeinsam anpassen.",
     download: "Für macOS herunterladen",
     apps: "Anwendungen",
     intro: "Entdecke kostenlose Open-Source-Apps.",
@@ -1038,144 +1040,6 @@ const deDE = {
     feedbackPlaceholder:
       "Beschreiben Sie, was vor diesem Docs-Fehler passiert ist.",
     openGitHubIssue: "GitHub-Issue öffnen",
-  },
-  frameworkPage: {
-    metaTitle:
-      "Agent-Native: das React-Framework für Apps, die auch dein Agent nutzen kann",
-    title: "Das React-Framework für Apps, die auch dein Agent nutzen kann",
-    intro:
-      "Schreib alles, was deine App kann, einmal in TypeScript. Deine Buttons, ein eingebauter Agenten-Chat, Claude, ChatGPT und dein Terminal führen denselben Code aus. Anmeldung und Datenbank sind schon eingerichtet.",
-    start: "Loslegen",
-    copyPrompt: "Prompt für deinen Coding-Agenten kopieren",
-    existingShort: "Du hast schon eine Next.js-App?",
-    license: "Kostenlos und Open Source",
-    actionTitle: "Eine Aktion, sechs Wege, sie auszuführen",
-    actionBody:
-      "Eine Aktion ist etwas, das deine App kann. Sie legt fest, wer sie ausführen darf und wann erst ein Mensch gefragt wird, und das gilt überall, wo sie läuft. Wähl oben einen anderen Weg aus.",
-    surfaces: {
-      ui: "UI",
-      chat: "Agenten-Chat",
-      http: "HTTP API",
-      mcp: "MCP",
-      a2a: "A2A",
-      cli: "CLI",
-    },
-    surfaceTitle: {
-      ui: "Ein Button führt sie aus",
-      chat: "Der Agent in deiner App führt sie aus",
-      http: "Jedes Skript und jeder Dienst kann sie aufrufen",
-      mcp: "Claude, ChatGPT, Codex und Cursor können sie nutzen",
-      a2a: "Der Agent einer anderen App kann darum bitten",
-      cli: "Führ sie im Terminal aus",
-    },
-    surfaceBody: {
-      ui: "Ein Hook ruft die Aktion aus jeder React-Komponente auf. Die Typen kommen aus dem Schema, und danach aktualisiert sich die Tabelle.",
-      chat: "Jede neue App hat einen Agenten-Chat, und deine Aktionen sind seine Werkzeuge. Diese Erstattung liegt über 100 $, also hält er an und fragt dich zuerst.",
-      http: "Jede Aktion bekommt eine eigene Adresse. Es gelten dasselbe Schema und dieselben Anmeldeprüfungen.",
-      mcp: "Verbinde sie mit deiner App, sobald sie online ist, und wähl aus, welche Aktionen sie sehen. Diese Erstattung liegt über 100 $, also bekommen sie einen Link, über den du sie freigibst.",
-      a2a: "Ein Agent fragt in normalen Worten, und der Agent deiner App findet heraus, welche Aktion passt.",
-      cli: "Praktisch zum Testen und für Coding-Agenten wie Claude Code. Bei einer Erstattung über 100 $ wartet der Befehl, bis ein Mensch zustimmt.",
-    },
-    reply: "Antwort",
-    toolCall: "Anfrage von Claude",
-    chatAlt:
-      "Eine Bestell-App mit einer Tabelle. Im Chat daneben bittet jemand darum, Marcus 240 $ zu erstatten, und der Agent wartet mit den Buttons „Approve“ und „Deny“.",
-    tableAlt:
-      "Eine Tabelle mit Bestellungen. Priya Shahs Campingkocher ist als erstattet markiert, die Bestellungen darunter haben Buttons zum Erstatten.",
-    includedTitle: "In einer neuen App schon eingerichtet",
-    includedBody:
-      "Normalerweise fügst du das selbst hinzu, eine Bibliothek nach der anderen.",
-    included: {
-      chat: "Agenten-Chat",
-      chatBody:
-        "Antworten erscheinen live, Ergebnisse als Tabellen und Diagramme, und riskante Schritte warten auf dein Okay.",
-      screen: "Ein Agent, der die Seite sieht",
-      screenBody:
-        "Er weiß, auf welcher Seite und bei welchem Eintrag du bist, und seine Änderungen erscheinen sofort.",
-      signIn: "Anmeldung, Teams und Teilen",
-      signInBody: "Konten, Organisationen, Rollen und Links zum Teilen.",
-      database: "Eine PostgreSQL-Datenbank",
-      databaseBody:
-        "Sie läuft auf deinem Computer, ohne dass du etwas installierst. Wenn du live gehst, nimmst du eine gehostete.",
-      schedules: "Arbeit, die von selbst läuft",
-      schedulesBody:
-        "Agenten können nach Zeitplan starten oder wenn in deiner App etwas passiert.",
-      coding: "Hinweise für Coding-Agenten",
-      codingBody:
-        "Claude Code, Codex und Cursor können nachlesen, wie deine App gebaut ist, bevor sie etwas ändern.",
-    },
-    compareTitle: "Agent-Native oder Next.js?",
-    compareBody:
-      "Beide sind Full-Stack-React-Frameworks. Agenten kannst du mit beiden bauen, aber bei Agent-Native ist dieser Teil schon dabei.",
-    compare: {
-      call: "Code, den deine Buttons ausführen",
-      callOurs: "Aktionen mit typisierten React-Hooks",
-      callNext: "Server Actions",
-      agents: "Derselbe Code für Agenten, MCP und das Terminal",
-      agentsOurs: "Enthalten",
-      agentsNext:
-        "Fügst du selbst hinzu, zum Beispiel mit dem AI SDK und einem MCP-Adapter",
-      chat: "Agenten-Chat in deiner App",
-      chatOurs: "Enthalten, mit Freigaben und Live-Updates",
-      chatNext: "Baust du selbst",
-      signIn: "Anmeldung",
-      signInOurs: "Enthalten, mit Teams und Teilen",
-      signInNext: "Du fügst eine Bibliothek hinzu",
-      database: "Datenbank",
-      databaseOurs: "PostgreSQL, fertig eingerichtet",
-      databaseNext: "Du wählst und verbindest eine",
-      server: "Server Components, Bild- und Caching-Werkzeuge",
-      serverOurs: "Nicht enthalten",
-      serverNext: "Enthalten",
-      age: "Erfahrung",
-      ageOurs: "Neu, noch vor Version 1.0",
-      ageNext: "Viele Jahre und eine sehr große Community",
-    },
-    otherTitle: "Wann etwas anderes besser passt",
-    otherBody:
-      "Nimm Astro oder Next.js für einen Blog, Doku oder eine Marketingseite. Nimm Next.js, wenn du Server Components oder seine Bild- und Caching-Werkzeuge brauchst oder wenn ein Agent in deiner App nichts Echtes zu tun hätte.",
-    existingTitle: "Du hast schon eine Next.js-App?",
-    existingBody:
-      "Behalte sie und füge nur die Aktionen hinzu. Du bekommst Hooks, HTTP-API, MCP und CLI, aber keinen Chat, keine Anmeldung und keine Live-Updates. Das geht auch mit Vite, SvelteKit, Vue und SolidStart.",
-    existingLink: "Aktionen zu deiner App hinzufügen",
-    stackTitle: "Gebaut mit Werkzeugen, die du kennst",
-    stackBody:
-      "Es ist ganz normales React und TypeScript. Deine Komponenten und npm-Pakete funktionieren, und der ganze Code gehört dir.",
-    stack: {
-      ui: "Seiten und Oberfläche",
-      server: "Build und Server",
-      data: "Daten",
-      signIn: "Anmeldung",
-      model: "Modell deiner Wahl",
-      modelBody: "Anthropic, OpenAI, Google und mehr",
-      database: "Datenbank deiner Wahl",
-      databaseBody: "Neon, Supabase, Amazon RDS oder jedes andere PostgreSQL",
-      host: "Hosting deiner Wahl",
-      hostBody: "Vercel, Netlify, Cloudflare, AWS, Docker oder Node.js",
-    },
-    builtTitle: "Apps, die mit Agent-Native gebaut sind",
-    builtBody:
-      "Wir haben sie mit dem Framework gebaut. Öffne eine und schau dich um.",
-    designBody: "Interaktive Prototypen mit deinem KI-Agenten.",
-    live: "Live",
-    early: "Frühe Version",
-    startTitle: "Starte deine App",
-    startBody:
-      "In ein paar Minuten läuft eine App auf deinem Computer, mit Anmeldung, Datenbank und Agenten-Chat.",
-    withTerminal: "In deinem Terminal",
-    withTerminalNote: "Du brauchst Node.js 22.22 oder neuer und pnpm.",
-    withAgent: "Oder frag deinen Coding-Agenten",
-    prompt:
-      "Folge https://www.agent-native.com/docs/create-with-an-agent/, um eine Agent-Native-App zu erstellen und zu starten. Frag mich dann, was sie können soll, und baue sie mit mir.",
-    withAgentNote:
-      "Füge das in Claude Code, Codex, Cursor oder einen anderen Agenten ein, der Befehle ausführen kann.",
-    linkStart: "Erste Schritte",
-    linkDeploy: "Online stellen",
-    copy: "Kopieren",
-    otherWays:
-      "Du willst keine App bauen? Hol dir eine kostenlose Open-Source-App, oder ändere mit einem Mod, wie eine App funktioniert.",
-    browseApps: "Apps ansehen",
-    browseMods: "Mods ansehen",
   },
   home: {
     hero: {
@@ -1522,12 +1386,99 @@ const deDE = {
     viewAllApps: "Alle Apps anzeigen",
   },
   homepage: {
+    hero: {
+      title: "Das Framework für Apps, die sich jedem Nutzer anpassen",
+      bodyLine1:
+        "Jede App hat einen eingebauten Agenten, den alle nach dem fragen können, was sie brauchen.",
+      bodyLine2: "Bring dein eigenes LLM mit. Deploye überall.",
+      tryAnApp: "App ausprobieren",
+    },
     install: {
       copyCommand: "Installationsbefehl kopieren",
+    },
+    adapts: {
+      title: "Alle können sie zu ihrer App machen",
+      body: "Alle beginnen mit derselben App. Schalte Erweiterungen ein, dann kann jeder den Agenten um die Ansicht bitten, die er braucht.",
+      link: "So funktionieren Erweiterungen",
+      ask: {
+        title: "Eine Ansicht anfordern",
+        body: "Du brauchst ein Diagramm, eine Liste oder ein Formular? Der Agent baut es direkt in der App.",
+      },
+      own: {
+        title: "Privat oder geteilt",
+        body: "Nur wer gefragt hat, sieht die Ansicht, bis er sie teilt.",
+      },
+      code: {
+        title: "Jeden Teil ändern",
+        body: "Der Code gehört dir. Dein Coding-Agent kann also ändern, wie die ganze App funktioniert.",
+      },
+    },
+    actions: {
+      title: "Eine Action treibt jede Oberfläche an",
+      bodyLine1: "Definiere eine Fähigkeit einmal mit defineAction().",
+      bodyLine2:
+        "Dein Agent, die UI, HTTP-Clients und Integrationen verwenden denselben Code.",
+      diagramAlt:
+        "Eine Action treibt UI, MCP, Agent-Chat, A2A, HTTP API und CLI an",
+    },
+    builtIn: {
+      title: "Alles, was dein Agent braucht",
+      body: "UI, Kontext, Daten, Berechtigungen und Infrastruktur, bereits miteinander verbunden.",
+      pillars: {
+        screens: {
+          title: "Vollständige App-UI",
+          body: "Gib Nutzern vertraute Bildschirme zum Durchsuchen, Bearbeiten und Prüfen von Arbeit.",
+        },
+        agentChat: {
+          title: "Eingebetteter Agent-Chat",
+          body: "Lass Nutzer Arbeit delegieren, Fragen stellen und Ergebnisse in derselben UI prüfen.",
+        },
+        sharedState: {
+          title: "Geteilter Anwendungsstatus",
+          body: "Der Agent weiß, was Nutzer ansehen, auswählen und bearbeiten.",
+        },
+        sharedSql: {
+          title: "Geteilte PostgreSQL-Daten",
+          body: "Nutzer und Agenten lesen und aktualisieren dieselbe Quelle der Wahrheit.",
+        },
+        skillsMemory: {
+          title: "Skills und Gedächtnis",
+          body: "Gib Agenten wiederverwendbares Fachwissen und dauerhaften Kontext.",
+        },
+        automations: {
+          title: "Automatisierungen",
+          body: "Führe Agentenarbeit automatisch nach Zeitplänen oder Ereignissen aus.",
+        },
+        agentTeams: {
+          title: "Agententeams",
+          body: "Delegiere Arbeit an spezialisierte Agenten im selben Workspace oder über verbundene Agenten hinweg.",
+        },
+        auth: {
+          title: "Authentifizierung und Organisationen",
+          body: "Anmeldung, Benutzerkonten und Organisationsmitgliedschaft sind eingebaut.",
+        },
+        sharing: {
+          title: "Teilen und Berechtigungen",
+          body: "Kontrolliere, wer Geteiltes ansehen, kommentieren, bearbeiten oder verwalten darf.",
+        },
+      },
+    },
+    stack: {
+      title: "Bring deinen eigenen Stack mit",
+      body: "Agent-Native ist Open-Source-TypeScript. Wähle dein Modell, deine PostgreSQL-Datenbank und dein Hosting und behalte den Anwendungscode in deinem Repository.",
+      integrations: "Alle Integrationen ansehen",
+    },
+    builtWith: {
+      title: "Apps, die mit Agent-Native gebaut sind",
+      body: "Wir haben sie mit dem Framework gebaut. Öffne eine und schau dich um.",
     },
     showcase: {
       scrollLeft: "Apps nach links scrollen",
       scrollRight: "Apps nach rechts scrollen",
+    },
+    bottomCta: {
+      title: "Baue deine erste App",
+      body: "Agent und UI nutzen dieselben Funktionen. Bring dein eigenes LLM mit und deploye überall.",
     },
     footer: {
       tagline: "Deine Apps sollten sich dir anpassen.",
