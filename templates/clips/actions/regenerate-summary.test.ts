@@ -10,7 +10,10 @@ const mockSelectRows = vi.hoisted(() => ({
   queue: [] as Array<Rows | (() => Rows)>,
 }));
 const mockRemoval = vi.hoisted(() => ({ at: null as string | null }));
-const mockUpdateSet = vi.hoisted(() => vi.fn(() => ({ where: vi.fn() })));
+const mockSummaryRows = vi.hoisted(() => vi.fn(async () => [{ id: "rec_1" }]));
+const mockUpdateSet = vi.hoisted(() =>
+  vi.fn(() => ({ where: () => ({ returning: mockSummaryRows }) })),
+);
 const mockWriteAppState = vi.hoisted(() => vi.fn(async () => undefined));
 const mockCleanupTranscriptRun = vi.hoisted(() => vi.fn());
 
@@ -124,6 +127,30 @@ describe("regenerate-summary", () => {
       }
     },
   );
+
+  it("skips an automatic summary when the description has already been edited", async () => {
+    mockSelectRows.queue = [
+      [{ id: "rec_1", title: "A Clip", description: "Manual" }],
+    ];
+    await expect(
+      regenerateSummary.run({ recordingId: "rec_1", onlyIfEmpty: true }),
+    ).resolves.toMatchObject({ skipped: true, reason: "description_changed" });
+    expect(mockCleanupTranscriptRun).not.toHaveBeenCalled();
+    expect(mockUpdateSet).not.toHaveBeenCalled();
+  });
+
+  it("publishes no refresh when an edit wins while a summary is being written", async () => {
+    mockSelectRows.queue = [
+      [{ id: "rec_1", title: "A Clip", description: "" }],
+      [{ status: "ready", fullText: "The transcript." }],
+    ];
+    mockSummaryRows.mockResolvedValueOnce([]);
+    await expect(
+      regenerateSummary.run({ recordingId: "rec_1", onlyIfEmpty: true }),
+    ).resolves.toMatchObject({ updated: false, skipped: true });
+    expect(mockSummaryRows).toHaveBeenCalledOnce();
+    expect(mockWriteAppState).not.toHaveBeenCalled();
+  });
 
   it("uses the server cleanup path instead of starting an agent turn", async () => {
     mockSelectRows.queue = [

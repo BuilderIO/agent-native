@@ -586,6 +586,57 @@ describe("requestTranscript regeneration", () => {
     });
   });
 
+  it.each([
+    {
+      refusal: { skipped: true, reason: "title_request_unsuccessful" },
+      queued: true,
+    },
+    {
+      refusal: {
+        updated: true,
+        queueSkippedReason: "title_request_unsuccessful",
+      },
+      queued: false,
+    },
+  ])(
+    "requests an independent summary on title suppression and reports queued=$queued",
+    async ({ refusal, queued }) => {
+      mockRegenerateTitleRun.mockResolvedValueOnce(refusal);
+      mockRegenerateSummaryRun.mockResolvedValueOnce(
+        queued ? { queued: true } : { updated: true },
+      );
+      mockSelectRows.queue = [
+        [
+          {
+            status: "ready",
+            fullText: "Saved transcript.",
+            segmentsJson: existingSegments,
+            updatedAt: "2026-07-09T00:00:00.000Z",
+            language: "en",
+            retryCount: 0,
+          },
+        ],
+        [
+          {
+            title: "Untitled recording",
+            titleSource: "default",
+            description: "",
+            durationMs: 1200,
+          },
+        ],
+      ];
+      const result = await requestTranscript.run({ recordingId: "rec_native" });
+      expect(mockRegenerateSummaryRun).toHaveBeenCalledWith({
+        recordingId: "rec_native",
+        onlyIfEmpty: true,
+      });
+      expect(result).toMatchObject({
+        titleQueued: false,
+        summaryQueued: queued,
+      });
+    },
+  );
+
   it("does not report suppressed metadata as queued", async () => {
     mockRegenerateTitleRun.mockResolvedValue({
       skipped: true,
@@ -865,6 +916,7 @@ describe("requestTranscript regeneration", () => {
     ).toBe(false);
     expect(mockRegenerateSummaryRun).toHaveBeenCalledWith({
       recordingId: "rec_ready",
+      onlyIfEmpty: true,
     });
     expect(mockSaveTranscriptVersion).toHaveBeenCalledTimes(1);
     expect(mockSaveTranscriptVersion).toHaveBeenCalledWith(

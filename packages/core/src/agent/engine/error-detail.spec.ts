@@ -18,7 +18,9 @@ import {
 
 describe("isTerminalRecoveryErrorCode", () => {
   it("treats email verification as terminal but not transient network errors", () => {
-    expect(isTerminalRecoveryErrorCode("email_verification_required")).toBe(true);
+    expect(isTerminalRecoveryErrorCode("email_verification_required")).toBe(
+      true,
+    );
     expect(isTerminalRecoveryErrorCode("provider_network_error")).toBe(false);
   });
 });

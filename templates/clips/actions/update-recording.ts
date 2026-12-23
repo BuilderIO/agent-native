@@ -7,7 +7,7 @@ import {
 } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { assertAccess, resolveAccess } from "@agent-native/core/sharing";
-import { eq } from "drizzle-orm";
+import { and, eq, ne, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
@@ -26,6 +26,7 @@ import {
   parseList,
   saveChapters,
 } from "./lib/save-chapters.js";
+import { transcriptUnchanged } from "./lib/transcript-text.js";
 
 const cliBoolean = z
   .union([z.boolean(), z.enum(["true", "false"])])
@@ -37,6 +38,10 @@ export default defineAction({
   schema: z.object({
     id: z.string().describe("Recording ID"),
     title: z.string().optional(),
+    expectedTranscriptRevision: z
+      .union([z.literal("absent"), z.string().regex(/^[a-f0-9]{32}$/)])
+      .optional(),
+    automaticMetadata: cliBoolean.optional(),
     description: z.string().optional(),
     folderId: z.string().nullish(),
     spaceIds: z.array(z.string()).optional(),
@@ -113,6 +118,23 @@ export default defineAction({
       .from(schema.recordings)
       .where(eq(schema.recordings.id, args.id));
     if (!existing) throw new Error(`Recording not found: ${args.id}`);
+    const expected = args.expectedTranscriptRevision;
+    if (args.automaticMetadata && !expected) {
+      fail("Automatic metadata requires the original transcript revision.", {
+        errorCode: "missing_transcript_revision",
+        statusCode: 400,
+      });
+    }
+    if (
+      expected &&
+      (args.chaptersJson !== undefined ||
+        (args.title === undefined && args.description === undefined))
+    ) {
+      fail(
+        "Apply generated titles and descriptions separately from chapters.",
+        { errorCode: "invalid_metadata_update", statusCode: 400 },
+      );
+    }
     let revision = existing.updatedAt;
 
     // Chapters first: a refused chapter save writes nothing else either. If
@@ -157,7 +179,7 @@ export default defineAction({
 
     if (typeof args.title === "string") {
       patch.title = args.title.trim();
-      patch.titleSource = "manual";
+      patch.titleSource = args.automaticMetadata ? "ai" : "manual";
     }
     if (typeof args.description === "string")
       patch.description = args.description;
@@ -179,10 +201,34 @@ export default defineAction({
     }
     if (args.expiresAt !== undefined) patch.expiresAt = args.expiresAt ?? null;
 
-    await db
-      .update(schema.recordings)
-      .set(patch)
-      .where(eq(schema.recordings.id, args.id));
+    const update = db.update(schema.recordings).set(patch);
+    if (expected) {
+      const rows = await update
+        .where(
+          and(
+            eq(schema.recordings.id, args.id),
+            transcriptUnchanged(
+              args.id,
+              expected === "absent" ? null : expected,
+            ),
+            args.automaticMetadata && args.title !== undefined
+              ? ne(schema.recordings.titleSource, "manual")
+              : undefined,
+            args.automaticMetadata && args.description !== undefined
+              ? sql`trim(${schema.recordings.description}) = ''`
+              : undefined,
+          ),
+        )
+        .returning({ id: schema.recordings.id });
+      if (!rows.length) {
+        fail(
+          "The recording changed during generation. Read it again before retrying.",
+          { errorCode: "recording_changed", statusCode: 409 },
+        );
+      }
+    } else {
+      await update.where(eq(schema.recordings.id, args.id));
+    }
 
     if (args.tags) {
       await db

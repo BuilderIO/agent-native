@@ -1,5 +1,3 @@
-import { createHash } from "node:crypto";
-
 import { defineAction } from "@agent-native/core/action";
 import {
   compareAndSetManyAppState,
@@ -37,6 +35,10 @@ import {
   cleanGeneratedTitle,
   fallbackTitleFromTranscript,
 } from "./lib/title-fallback.js";
+import {
+  transcriptContentRevision,
+  transcriptUnchanged,
+} from "./lib/transcript-text.js";
 import regenerateSummary from "./regenerate-summary.js";
 
 function transcriptTextFromSegments(raw: string | null | undefined): string {
@@ -103,13 +105,14 @@ export async function queueTitleRegenerationRequest({
   });
   const useVideo =
     includeFullVideoInAi ?? (await readIncludeFullVideoInAi(ownerEmail));
+  const guard = `--expectedTranscriptRevision=${transcriptRevision ?? "absent"}${automatic ? " --automaticMetadata=true" : ""}`;
   const summaryInstruction = includeSummary
     ? ` Also include \`--description="..."\` with a useful 2-4 sentence summary of what the Clip covers.`
     : "";
   const baseMessage =
     `Generate a concise, specific 4-9 word title for recording ${recordingId}. ` +
     `Read the native transcript and AGENTS.md context in this request's context, summarize the actual subject instead of quoting the opening words, and call ` +
-    `\`update-recording --id=${recordingId} --title="..."\`${summaryInstruction} ` +
+    `\`update-recording --id=${recordingId} --title="..." ${guard}\`${summaryInstruction} ` +
     `Current title: "${currentTitle ?? ""}". Current description: "${currentDescription ?? ""}". ` +
     "Write the title and description in the language of the transcript unless the user has requested another language. Do not prompt the user.";
   const kind = includeSummary
@@ -268,13 +271,7 @@ export default defineAction({
       .where(eq(schema.recordingTranscripts.recordingId, args.recordingId))
       .limit(1);
 
-    const transcriptRevision = transcript
-      ? createHash("md5")
-          .update(
-            `${transcript.fullText ?? ""}\x1f${transcript.segmentsJson ?? "[]"}`,
-          )
-          .digest("hex")
-      : null;
+    const transcriptRevision = transcriptContentRevision(transcript);
     if (
       args.automatic &&
       (await hasUnsuccessfulTitleRequest(args.recordingId, transcriptRevision))
@@ -282,10 +279,13 @@ export default defineAction({
       return queueRefusedResult(args.recordingId, "title_request_unsuccessful");
     }
 
-    const transcriptText =
-      args.transcriptText?.trim() ||
+    const storedText =
       transcript?.fullText?.trim() ||
       transcriptTextFromSegments(transcript?.segmentsJson);
+    const transcriptText =
+      args.automatic && transcript?.status === "ready"
+        ? storedText
+        : args.transcriptText?.trim() || storedText;
 
     // The full-video request is agent work and the queue refuses it unless a
     // chat model is confirmed; an automatic request then takes the local title.
@@ -364,6 +364,7 @@ export default defineAction({
             eq(schema.recordings.title, fresh.title),
             eq(schema.recordings.titleSource, fresh.titleSource),
             eq(schema.recordings.updatedAt, fresh.updatedAt),
+            transcriptUnchanged(args.recordingId, transcriptRevision),
           ),
         )
         .returning({ id: schema.recordings.id });
@@ -467,6 +468,7 @@ export default defineAction({
             try {
               summaryResult = await regenerateSummary.run({
                 recordingId: args.recordingId,
+                onlyIfEmpty: true,
               });
             } catch (error) {
               summarySkippedReason = modelRefusalCode(error);

@@ -28,7 +28,12 @@ vi.mock("../../server/db/index.js", async () => {
   return { getDb: () => db, schema };
 });
 
+import { schema } from "../../server/db/index.js";
 import { listAutoTitleCandidates as queryAutoTitleCandidates } from "./auto-title-candidates";
+import {
+  transcriptContentRevision,
+  transcriptUnchanged,
+} from "./transcript-text.js";
 
 async function listAutoTitleCandidates(ownerEmail: string) {
   for (const entry of state.entries) {
@@ -106,6 +111,31 @@ afterEach(async () => {
 });
 
 describe("listAutoTitleCandidates", () => {
+  it("compares transcript content inside the title write even if the recording row has not changed", async () => {
+    await insert({ id: "rec_01" });
+    const revision = transcriptContentRevision({
+      fullText: "hello world",
+      segmentsJson: "[]",
+    });
+    const save = (snapshot: string | null) =>
+      db
+        .update(schema.recordings)
+        .set({ title: "Generated" })
+        .where(transcriptUnchanged("rec_01", snapshot))
+        .returning({ id: schema.recordings.id });
+    await expect(save(null)).resolves.toEqual([]);
+    await expect(save(revision)).resolves.toEqual([{ id: "rec_01" }]);
+    await client.query(
+      "UPDATE recording_transcripts SET segments_json = '[{}]' WHERE recording_id = 'rec_01'",
+    );
+    await expect(save(revision)).resolves.toEqual([]);
+    await client.query(
+      "DELETE FROM recording_transcripts WHERE recording_id = 'rec_01'",
+    );
+    await expect(save(revision)).resolves.toEqual([]);
+    await expect(save(null)).resolves.toEqual([{ id: "rec_01" }]);
+  });
+
   it("filters durable and legacy terminal outcomes before the limit", async () => {
     for (let index = 0; index < 60; index++) {
       const id = `rec_${String(index).padStart(2, "0")}`;

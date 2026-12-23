@@ -802,6 +802,16 @@ async function generateRecordingMetadata({
   description: string | null | undefined;
   transcriptText: string;
 }): Promise<{ titleQueued: boolean; summaryQueued: boolean }> {
+  const requestSummary = async () => {
+    const summary = await regenerateSummary.run({
+      recordingId,
+      onlyIfEmpty: true,
+    });
+    return {
+      titleQueued: false,
+      summaryQueued: "queued" in summary && summary.queued === true,
+    };
+  };
   if (isAutoTitleReplaceable(title, titleSource)) {
     const result = await regenerateTitle.run({
       recordingId,
@@ -809,6 +819,13 @@ async function generateRecordingMetadata({
       includeSummary: !description?.trim(),
       automatic: true,
     });
+    if (
+      !description?.trim() &&
+      (("reason" in result && result.reason === "title_request_unsuccessful") ||
+        ("queueSkippedReason" in result &&
+          result.queueSkippedReason === "title_request_unsuccessful"))
+    )
+      return requestSummary();
     return {
       titleQueued: "queued" in result && result.queued === true,
       summaryQueued:
@@ -821,8 +838,7 @@ async function generateRecordingMetadata({
   }
 
   if (!description?.trim()) {
-    await regenerateSummary.run({ recordingId });
-    return { titleQueued: false, summaryQueued: true };
+    return requestSummary();
   }
 
   return { titleQueued: false, summaryQueued: false };

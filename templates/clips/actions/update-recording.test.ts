@@ -44,11 +44,14 @@ vi.mock("../server/db/index.js", () => ({
     update: () => ({
       set: (patch: Record<string, unknown>) => {
         state.patches.push(patch);
-        return { where: async () => undefined };
+        return { where: () => ({ returning: async () => [] }) };
       },
     }),
   }),
-  schema: { recordings: { id: "recordings.id" } },
+  schema: {
+    recordings: { id: "recordings.id" },
+    recordingTranscripts: { recordingId: "recordingTranscripts.recordingId" },
+  },
 }));
 
 vi.mock("../server/lib/recordings.js", () => ({
@@ -88,6 +91,31 @@ beforeEach(() => {
   mockWriteAppState.mockResolvedValue(undefined);
   mockSaveChapters.mockResolvedValue({
     updatedAt: "2026-10-16T00:00:00.000Z",
+  });
+});
+
+describe("queued generated metadata", () => {
+  it("reports a conflict and sends no refresh when a transcript changes before the guarded write", async () => {
+    await expect(
+      run({
+        id: "recording-1",
+        title: "Generated",
+        expectedTranscriptRevision: "absent",
+        automaticMetadata: true,
+      }),
+    ).rejects.toMatchObject({ errorCode: "recording_changed" });
+    expect(mockWriteAppState).not.toHaveBeenCalled();
+  });
+
+  it("refuses automatic metadata without its revision", async () => {
+    await expect(
+      run({
+        id: "recording-1",
+        description: "Generated",
+        automaticMetadata: true,
+      }),
+    ).rejects.toMatchObject({ errorCode: "missing_transcript_revision" });
+    expect(state.patches).toEqual([]);
   });
 });
 

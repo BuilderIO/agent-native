@@ -1,7 +1,7 @@
 import { defineAction } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { assertAccess } from "@agent-native/core/sharing";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
@@ -14,12 +14,17 @@ import {
   withAiRequestStatusInstructions,
 } from "./lib/ai-request-status.js";
 import { readIncludeFullVideoInAi } from "./lib/clips-ai-prefs.js";
+import {
+  transcriptContentRevision,
+  transcriptUnchanged,
+} from "./lib/transcript-text.js";
 
 export default defineAction({
   description:
     "Ask the agent to regenerate this recording's description/summary based on its transcript (and the full video when Include full video is enabled).",
   schema: z.object({
     recordingId: z.string().describe("Recording ID"),
+    onlyIfEmpty: z.boolean().optional(),
     openInChat: z
       .boolean()
       .optional()
@@ -51,12 +56,21 @@ export default defineAction({
       .limit(1);
     if (!rec) throw new Error(`Recording not found: ${args.recordingId}`);
 
+    if (args.onlyIfEmpty && rec.description?.trim()) {
+      return {
+        updated: false,
+        skipped: true,
+        reason: "description_changed",
+        recordingId: args.recordingId,
+      };
+    }
     const [transcript] = await db
       .select()
       .from(schema.recordingTranscripts)
       .where(eq(schema.recordingTranscripts.recordingId, args.recordingId))
       .limit(1);
 
+    const revision = transcriptContentRevision(transcript);
     const includeFullVideoInAi = await readIncludeFullVideoInAi();
 
     if (
@@ -107,11 +121,18 @@ export default defineAction({
         ) {
           return false;
         }
-        await tx
+        const rows = await tx
           .update(schema.recordings)
           .set({ description, updatedAt: new Date().toISOString() })
-          .where(eq(schema.recordings.id, args.recordingId));
-        return true;
+          .where(
+            and(
+              eq(schema.recordings.id, args.recordingId),
+              eq(schema.recordings.description, rec.description),
+              transcriptUnchanged(args.recordingId, revision),
+            ),
+          )
+          .returning({ id: schema.recordings.id });
+        return rows.length > 0;
       });
       if (!written) {
         return {
@@ -135,7 +156,7 @@ export default defineAction({
     const baseMessage =
       `Regenerate the description for recording ${args.recordingId}. ` +
       `Read the transcript in this request's context and call ` +
-      `\`update-recording --id=${args.recordingId} --description="..."\` with a 2–4 ` +
+      `\`update-recording --id=${args.recordingId} --description="..." --expectedTranscriptRevision=${revision ?? "absent"}${args.onlyIfEmpty ? " --automaticMetadata=true" : ""}\` with a 2–4 ` +
       `sentence summary of what the recording covers. Write in the transcript language unless the user requested another language. Title: "${rec.title}". ` +
       `Write the description the way the person who made this recording would ` +
       `describe it themselves: lead with the subject matter, and never use ` +

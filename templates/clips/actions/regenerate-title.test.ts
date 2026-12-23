@@ -741,6 +741,9 @@ describe("regenerate-title fallback refinement", () => {
           kind: "generate-metadata",
           includeSummary: true,
           currentTitle: "Agent Credits Cost $63",
+          message: expect.stringMatching(
+            /--expectedTranscriptRevision=[a-f0-9]{32}/,
+          ),
         }),
       },
     ]);
