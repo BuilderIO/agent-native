@@ -117,7 +117,7 @@ To change the app, ask the agent that built it, in the same folder. On localhost
 
 To use your own model provider locally, put a key such as `ANTHROPIC_API_KEY` in the same `.env`. Otherwise the app still opens on its sample data, and the agent sidebar offers the shared Use Builder.io or Custom keys setup when you use the agent.
 
-The skill deploys only when you ask or the provider is already configured. A healthy local build still prints a "production configuration errors" block with exit code 0. That is the deploy checklist: a stable `BETTER_AUTH_SECRET` and a persistent `DATABASE_URL`, plus `A2A_SECRET` for an app inside a workspace. The skill reports these as the pending step and does not create placeholder values. See [Deploy an app](/docs/deploy-an-app) and [Deploy a workspace](/docs/workspace-deployment).
+The skill deploys only when you ask or the provider is already configured. A new app’s local build lists missing settings in one warning. The skill reports them without inventing values. See [Deploy an app](/docs/deploy-an-app) and [Deploy a workspace](/docs/workspace-deployment).
 
 The final report starts with your app: "Your app is open at …" when the skill opened a local build (otherwise where it is and how to open it). For a hosted app it is the Builder link when Dispatch started a build, or Dispatch's own message when it did not. Next it says how to change the app, what each control does, and what the app comes with, such as integrations, automations, and an MCP server. Details follow under their own heading, with evidence labelled separately: locally running, locally verified, build-ready, deployed, and live-verified are different states, and the report never lets one stand in for another.
 
