@@ -74,6 +74,7 @@ const DEV_FORWARDED_DB_SCRIPTS: Record<
   "db-exec": () => import("../scripts/db/exec.js"),
   "db-patch": () => import("../scripts/db/patch.js"),
   "db-reset-dev-owner": () => import("../scripts/db/reset-dev-owner.js"),
+  "db-schema": () => import("../scripts/db/schema.js"),
   "db-wipe-leaked-builder-keys": () =>
     import("../scripts/db/wipe-leaked-builder-keys.js"),
 };
