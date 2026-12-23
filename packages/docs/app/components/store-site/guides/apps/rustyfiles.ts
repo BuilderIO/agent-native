@@ -343,7 +343,7 @@ export const rustyfiles: AppGuide = {
       "**There’s nothing to move, and nothing to pay.** It shows the same folders and color tags as Finder, so you can go back at any time. It’s free, with no account and no ads.",
     ],
     bad: [
-      "**Its ZIPs leave out linked files, and we saw no message.** These are small files that only point to another file, and an app or a code project can stop working without them. An open report lists other actions that miss a file or stop partway. After a big copy, compare the number of files before you delete the originals.",
+      "**Its ZIPs leave out linked files, and we saw no message.** These links point to other files or folders. Without them, an app or a code project can stop working. An open report lists other actions that miss a file or stop partway. After a big copy, compare the number of files before you delete the originals.",
       "**It’s new, and it shows.** It first came out in November 2026 and needs macOS 26 or later. Dragging worked for us, but two people report trouble with it on their Macs. Another can’t tell which file is selected in the light theme.",
       "**Finder still has jobs to do.** It runs your desktop, and you need it to make a Smart Folder. RustyFiles has AirDrop too, but it’s inside the right-click menu under Send with Ferry. Return opens a file here, where Finder would rename it.",
       "**Be careful where you download it.** Its maker warns that a lookalike site, rustyfiles.org, hands out a copy with a hidden cryptocurrency miner. Use our Store, rustyfiles.com or its GitHub page. The Store’s copy doesn’t update itself.",

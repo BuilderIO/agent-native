@@ -135,7 +135,7 @@ export const finderAlternatives: AlternativesGuide = {
       intro:
         "A free, open source file manager with two panes, tabs and a look inside ZIP files. Its Mac version is a first beta.",
       good: "**Jobs that take two Finder windows take one here.** Both folders sit side by side, and you can pull a single file out of a ZIP. Renaming a batch shows every new name before anything changes. It picks up the color tags you already use in Finder.",
-      bad: "**Its ZIPs leave out linked files, and we saw no message.** These are small files that only point to another file, and an app or a code project can stop working without them. An open bug report says unpacking does the same, and lists other actions that skip a file in silence.",
+      bad: "**Its ZIPs leave out linked files, and we saw no message.** An open bug report says unpacking does the same, and lists other actions that skip a file in silence.",
       slides: [
         {
           src: "/store-preview/guides/finder/rustyfiles-dual.webp",
@@ -173,7 +173,7 @@ export const finderAlternatives: AlternativesGuide = {
           "**It shows where your space went.** The biggest folders come first, and you can keep opening them until you find the culprit.",
         ],
         bad: [
-          "**Its ZIPs leave out linked files, and we saw no message.** These are small files that only point to another file, and an app or a code project can stop working without them.",
+          "**Its ZIPs leave out linked files, and we saw no message.** These links point to other files or folders. Without them, an app or a code project can stop working.",
           "**The Mac version is a first beta.** One person couldn’t drag files at all on their Mac, and another couldn’t in the tile view, though dragging worked on ours.",
           "**Your fingers have to relearn a key.** Return opens a file here. In Finder it renames one.",
         ],
