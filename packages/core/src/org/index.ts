@@ -144,6 +144,7 @@ export async function assertIdentityColumnsRegistered(
 export {
   checkWorkspaceAppAccess,
   checkWorkspaceAppAccessFromRows,
+  checkWorkspaceAppAccessFromRowsOutcome,
   claimWorkspaceAppForOrganization,
   isStandaloneDispatchRuntime,
   isWorkspaceAppAccessAllowed,

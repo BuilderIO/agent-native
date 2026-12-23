@@ -1083,17 +1083,20 @@ export async function checkWorkspaceAppAccessFromRows(
   appId: string,
   context: WorkspaceAppAccessContext,
 ): Promise<boolean> {
+  return (
+    (await checkWorkspaceAppAccessFromRowsOutcome(appId, context)) === true
+  );
+}
+
+/** The same read-only check, preserving a local lookup outage for retryable callers. */
+export async function checkWorkspaceAppAccessFromRowsOutcome(
+  appId: string,
+  context: WorkspaceAppAccessContext,
+): Promise<WorkspaceAppAccessCheck> {
   const normalizedAppId = appId.trim();
   const email = normalizedEmail(context.email);
   if (!normalizedAppId || !email) return false;
-  return (
-    (await checkWorkspaceAppRowAccess(
-      normalizedAppId,
-      context,
-      email,
-      false,
-    )) === true
-  );
+  return checkWorkspaceAppRowAccess(normalizedAppId, context, email, false);
 }
 
 async function checkWorkspaceAppRowAccess(

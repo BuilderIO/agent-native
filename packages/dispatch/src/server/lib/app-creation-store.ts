@@ -18,7 +18,8 @@ import { getAppConfig } from "@agent-native/core/app-config";
 import { getDbExec } from "@agent-native/core/db";
 import { and, eq, inArray } from "@agent-native/core/db/schema";
 import {
-  checkWorkspaceAppAccessFromRows,
+  checkWorkspaceAppAccessFromRowsOutcome,
+  type WorkspaceAppAccessCheck,
   getOrgA2ASecret,
   getOrgDomain,
   isWorkspaceAppAccessAllowed,
@@ -1986,19 +1987,22 @@ async function filterWorkspaceAppsByAccess(
 
   const admittedFromRows = await Promise.all(
     otherOrgApps.map(async (app) => {
+      let allowed: WorkspaceAppAccessCheck;
       try {
-        const allowed = await checkWorkspaceAppAccessFromRows(app.id, {
+        allowed = await checkWorkspaceAppAccessFromRowsOutcome(app.id, {
           email: userEmail,
           ...(orgId ? { orgId } : {}),
         });
-        return allowed === true ? app.id : null;
       } catch (error) {
         console.warn(
           "[dispatch] workspace app row access check failed",
           workspaceAccessFailureDiagnostic(error),
         );
-        return null;
+        throw workspaceAppAccessUnavailableError();
       }
+      if (allowed === true) return app.id;
+      if (allowed === false) return null;
+      throw workspaceAppAccessUnavailableError();
     }),
   );
   for (const id of admittedFromRows) {
@@ -2602,8 +2606,14 @@ export async function getWorkspaceInfo(): Promise<WorkspaceInfo> {
   };
 }
 
+type AppMetadataDefaults = Map<
+  string,
+  Pick<WorkspaceAppSummary, "name" | "description">
+>;
+
 async function applyArchivedAndPending(
   apps: WorkspaceAppSummary[],
+  defaults?: AppMetadataDefaults,
 ): Promise<WorkspaceAppSummary[]> {
   const [withPending, archivedIds, metadataSettings] = await Promise.all([
     appendPendingWorkspaceApps(apps),
@@ -2618,6 +2628,7 @@ async function applyArchivedAndPending(
   ]);
   const archivedSet = new Set(archivedIds);
   const annotated = withPending.map((app) => {
+    defaults?.set(app.id, { name: app.name, description: app.description });
     const withMetadata = applyWorkspaceAppMetadataOverride(
       app,
       metadataSettings,
@@ -2661,10 +2672,15 @@ export async function updateWorkspaceAppMetadata(input: {
     throw new WorkspaceAppMetadataAuthorizationError();
   }
 
-  const apps = await listWorkspaceApps({
-    includeAgentCards: false,
-    includeArchived: true,
-  });
+  const defaults: AppMetadataDefaults = new Map();
+  const apps = await listWorkspaceAppsWithPrincipal(
+    {
+      includeAgentCards: false,
+      includeArchived: true,
+    },
+    "user",
+    defaults,
+  );
   const app = apps.find((candidate) => candidate.id === appId);
   if (!app) throw new Error(`Workspace app "${appId}" was not found.`);
 
@@ -2673,11 +2689,6 @@ export async function updateWorkspaceAppMetadata(input: {
     Object.hasOwn(input, "description") && input.description !== undefined;
   const whenToUseProvided =
     Object.hasOwn(input, "whenToUse") && input.whenToUse !== undefined;
-  const name = nameProvided ? (input.name?.trim() ?? null) : app.name;
-  const description = descriptionProvided
-    ? (input.description?.trim() ?? null)
-    : (app.description ?? undefined);
-  const whenToUse = whenToUseProvided ? (input.whenToUse ?? []) : app.whenToUse;
   const metadataOverride: Parameters<
     typeof writeWorkspaceAppMetadataOverride
   >[0] = {
@@ -2690,42 +2701,37 @@ export async function updateWorkspaceAppMetadata(input: {
   }
   if (whenToUseProvided) metadataOverride.whenToUse = input.whenToUse ?? [];
   if (nameProvided || descriptionProvided) metadataOverride.generated = false;
-  await writeWorkspaceAppMetadataOverride({
-    ...metadataOverride,
-  });
+  const settings = await writeWorkspaceAppMetadataOverride(metadataOverride);
+  const updated = applyWorkspaceAppMetadataOverride(
+    { ...app, ...defaults.get(appId) },
+    settings,
+  );
   invalidateOrgAppsDirectoryCache();
 
   await recordAudit({
     action: "workspace-app.metadata-updated",
     targetType: "workspace-app",
     targetId: appId,
-    summary: `Updated workspace app details for ${name ?? app.name}`,
+    summary: `Updated workspace app details for ${updated.name}`,
     metadata: {
-      name: name ?? app.name,
-      descriptionConfigured: !!description,
-      whenToUseCount: whenToUse?.length ?? 0,
+      name: updated.name,
+      descriptionConfigured: !!updated.description,
+      whenToUseCount: updated.whenToUse?.length ?? 0,
     },
   });
 
-  const updated = (
-    await listWorkspaceApps({
-      includeAgentCards: false,
-      includeArchived: true,
-    })
-  ).find((candidate) => candidate.id === appId);
-  return (
-    updated ?? {
-      ...app,
-      name: name ?? app.name,
-      description: description ?? app.description,
-      whenToUse,
-    }
-  );
+  return {
+    ...app,
+    name: updated.name,
+    description: updated.description,
+    whenToUse: updated.whenToUse,
+  };
 }
 
 async function listWorkspaceAppsWithPrincipal(
   options: ListWorkspaceAppsOptions = {},
   principal: "user" | "organization" = "user",
+  defaults?: AppMetadataDefaults,
 ): Promise<WorkspaceAppSummary[]> {
   const finalize = async (
     apps: WorkspaceAppSummary[],
@@ -2734,7 +2740,7 @@ async function listWorkspaceAppsWithPrincipal(
     const targetedApps = options.appId
       ? apps.filter((app) => app.id === options.appId)
       : apps;
-    const annotated = await applyArchivedAndPending(targetedApps);
+    const annotated = await applyArchivedAndPending(targetedApps, defaults);
     const requestedApps = options.appId
       ? annotated.filter((app) => app.id === options.appId)
       : annotated;

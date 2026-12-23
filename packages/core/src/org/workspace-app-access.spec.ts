@@ -37,6 +37,7 @@ vi.mock("./federation.js", () => ({
 import {
   checkWorkspaceAppAccess,
   checkWorkspaceAppAccessFromRows,
+  checkWorkspaceAppAccessFromRowsOutcome,
   isWorkspaceAppAccessAllowed,
   WORKSPACE_APP_ACCESS_UNAVAILABLE,
 } from "./workspace-app-access.js";
@@ -1001,6 +1002,20 @@ describe("isWorkspaceAppAccessAllowed", () => {
         }),
       ).resolves.toBe(true);
       expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it("preserves lookup outages for callers that distinguish denial from retry", async () => {
+      mocks.execute.mockRejectedValueOnce(new Error("Database unavailable"));
+      await expect(
+        checkWorkspaceAppAccessFromRowsOutcome("clips", {
+          email: "member@example.com",
+          orgId: "org-second",
+        }),
+      ).resolves.toEqual({
+        status: "unavailable",
+        reason: "local-access-lookup-failed",
+      });
+      expect(await appRows()).toEqual([]);
     });
 
     it("does not grant row-only access when the local lookup is unavailable", async () => {

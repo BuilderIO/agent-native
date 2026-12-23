@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 
 import { ActionContractError } from "@agent-native/core/action";
+import type { WorkspaceAppAccessCheck } from "@agent-native/core/org";
 import {
   CredentialStoreUnavailableError,
   runWithRequestContext,
@@ -88,8 +89,8 @@ const mocks = vi.hoisted(() => {
     isWorkspaceAppAccessAllowed: vi.fn(
       async (): Promise<boolean | "unavailable"> => true,
     ),
-    checkWorkspaceAppAccessFromRows: vi.fn(
-      async (..._args: unknown[]): Promise<boolean> => false,
+    checkWorkspaceAppAccessFromRowsOutcome: vi.fn(
+      async (..._args: unknown[]): Promise<WorkspaceAppAccessCheck> => false,
     ),
     resolveAccess: vi.fn(async () => ({
       role: "viewer",
@@ -243,8 +244,8 @@ vi.mock("@agent-native/core/org", async (importOriginal) => {
     ).claimWorkspaceAppForOrganization,
     isWorkspaceAppAccessAllowed: (...args: any[]) =>
       mocks.isWorkspaceAppAccessAllowed(...args),
-    checkWorkspaceAppAccessFromRows: (...args: unknown[]) =>
-      mocks.checkWorkspaceAppAccessFromRows(...args),
+    checkWorkspaceAppAccessFromRowsOutcome: (...args: unknown[]) =>
+      mocks.checkWorkspaceAppAccessFromRowsOutcome(...args),
   };
 });
 
@@ -315,8 +316,8 @@ afterEach(() => {
   mocks.getOrgA2ASecret.mockResolvedValue(null);
   mocks.isWorkspaceAppAccessAllowed.mockReset();
   mocks.isWorkspaceAppAccessAllowed.mockResolvedValue(true);
-  mocks.checkWorkspaceAppAccessFromRows.mockReset();
-  mocks.checkWorkspaceAppAccessFromRows.mockResolvedValue(false);
+  mocks.checkWorkspaceAppAccessFromRowsOutcome.mockReset();
+  mocks.checkWorkspaceAppAccessFromRowsOutcome.mockResolvedValue(false);
   mocks.mutateSetting.mockReset();
   mocks.mutateSetting.mockImplementation(
     async (key: string, updater: (current: any) => any) => {
@@ -2819,7 +2820,7 @@ describe("listWorkspaceApps", () => {
         orgId?: string;
       }) => (await listAs(context)).map((app) => app.id);
       const rowsAskedAbout = (appId: string) =>
-        mocks.checkWorkspaceAppAccessFromRows.mock.calls.some(
+        mocks.checkWorkspaceAppAccessFromRowsOutcome.mock.calls.some(
           ([id]) => (id as unknown) === appId,
         );
 
@@ -2830,7 +2831,7 @@ describe("listWorkspaceApps", () => {
           { id: "clips", name: "Clips", path: "/clips" },
         ]);
         mocks.resolveAccess.mockResolvedValue(null);
-        mocks.checkWorkspaceAppAccessFromRows.mockResolvedValue(true);
+        mocks.checkWorkspaceAppAccessFromRowsOutcome.mockResolvedValue(true);
       });
 
       it("lists it when the access rows admit the caller", async () => {
@@ -2842,10 +2843,12 @@ describe("listWorkspaceApps", () => {
         });
 
         expect(ids).toEqual(["dispatch", "clips"]);
-        expect(mocks.checkWorkspaceAppAccessFromRows).toHaveBeenCalledWith(
-          "clips",
-          { email: "outside@example.test", orgId: "org-second" },
-        );
+        expect(
+          mocks.checkWorkspaceAppAccessFromRowsOutcome,
+        ).toHaveBeenCalledWith("clips", {
+          email: "outside@example.test",
+          orgId: "org-second",
+        });
         expect(writesTo(execute, "INSERT INTO")).toHaveLength(0);
         expect(writesTo(execute, "UPDATE")).toHaveLength(0);
       });
@@ -2902,17 +2905,16 @@ describe("listWorkspaceApps", () => {
         const ids = await listIdsAs({ userEmail: "new@example.test" });
 
         expect(ids).toEqual(["dispatch", "clips"]);
-        expect(mocks.checkWorkspaceAppAccessFromRows).toHaveBeenCalledWith(
-          "clips",
-          { email: "new@example.test" },
-        );
+        expect(
+          mocks.checkWorkspaceAppAccessFromRowsOutcome,
+        ).toHaveBeenCalledWith("clips", { email: "new@example.test" });
         expect(writesTo(execute, "INSERT INTO")).toHaveLength(0);
         expect(writesTo(execute, "UPDATE")).toHaveLength(0);
       });
 
       it("hides it when the access rows deny the caller", async () => {
         stubDb([firstOrgRecord()]);
-        mocks.checkWorkspaceAppAccessFromRows.mockResolvedValue(false);
+        mocks.checkWorkspaceAppAccessFromRowsOutcome.mockResolvedValue(false);
 
         const ids = await listIdsAs({
           userEmail: "outside@example.test",
@@ -2925,7 +2927,7 @@ describe("listWorkspaceApps", () => {
       it("decides it from the access rows even when sharing grants it", async () => {
         stubDb([firstOrgRecord({ org_enabled: 0 })]);
         mocks.resolveAccess.mockResolvedValue({ role: "viewer", resource: {} });
-        mocks.checkWorkspaceAppAccessFromRows.mockResolvedValue(false);
+        mocks.checkWorkspaceAppAccessFromRowsOutcome.mockResolvedValue(false);
 
         const ids = await listIdsAs({
           userEmail: "outside@example.test",
@@ -2941,19 +2943,36 @@ describe("listWorkspaceApps", () => {
         );
       });
 
-      it("hides only that app when its access rows can't be read", async () => {
+      it("reports unavailable row access instead of returning an incomplete list", async () => {
         stubDb([firstOrgRecord()]);
-        mocks.checkWorkspaceAppAccessFromRows.mockRejectedValue(
+        mocks.checkWorkspaceAppAccessFromRowsOutcome.mockResolvedValue({
+          status: "unavailable",
+          reason: "local-access-lookup-failed",
+        });
+        await expect(
+          listIdsAs({ userEmail: "outside@example.test", orgId: "org-second" }),
+        ).rejects.toMatchObject({
+          statusCode: 503,
+          errorCode: "workspace_app_access_unavailable",
+        });
+      });
+
+      it("reports a thrown row lookup as unavailable with sanitized diagnostics", async () => {
+        stubDb([firstOrgRecord()]);
+        mocks.checkWorkspaceAppAccessFromRowsOutcome.mockRejectedValue(
           new Error("group store unavailable"),
         );
         const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
 
-        const ids = await listIdsAs({
-          userEmail: "outside@example.test",
-          orgId: "org-second",
+        await expect(
+          listIdsAs({
+            userEmail: "outside@example.test",
+            orgId: "org-second",
+          }),
+        ).rejects.toMatchObject({
+          statusCode: 503,
+          errorCode: "workspace_app_access_unavailable",
         });
-
-        expect(ids).toEqual(["dispatch"]);
         expect(warn).toHaveBeenCalledWith(
           "[dispatch] workspace app row access check failed",
           { kind: "Error" },
@@ -3684,6 +3703,39 @@ describe("listWorkspaceApps", () => {
     });
   });
 
+  it("returns the committed edit once even if a subsequent access read fails", async () => {
+    stubNoPendingContext();
+    stubManifest([{ id: "todo", name: "Todo", path: "/todo" }]);
+    const { recordAudit } = await import("./dispatch-store.js");
+    vi.mocked(recordAudit).mockImplementationOnce(async () => {
+      mocks.resolveAccess.mockRejectedValueOnce(new Error("store unavailable"));
+    });
+    await runWithRequestContext(
+      { userEmail: "dev@example.test", orgId: "org-123" },
+      async () => {
+        await expect(
+          updateWorkspaceAppMetadata({ appId: "todo", name: " Board " }),
+        ).resolves.toMatchObject({ id: "todo", name: "Board" });
+        await expect(
+          listWorkspaceApps({
+            includeAgentCards: false,
+            includeArchived: true,
+          }),
+        ).rejects.toMatchObject({ statusCode: 503 });
+      },
+    );
+    expect(mocks.putSetting).toHaveBeenCalledTimes(1);
+    expect(mocks.putSetting.mock.calls[0]?.[0]).toBe(
+      "workspace-app-metadata:org:org-123",
+    );
+    expect(recordAudit).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        action: "workspace-app.metadata-updated",
+        targetId: "todo",
+      }),
+    );
+  });
+
   it("does not overwrite app profile metadata when its settings are unreadable", async () => {
     stubNoPendingContext();
     stubManifest([
@@ -3860,7 +3912,7 @@ describe("listWorkspaceApps", () => {
       },
     });
 
-    await runWithRequestContext(
+    const updated = await runWithRequestContext(
       { userEmail: "dev@example.test", orgId: "org-123" },
       () =>
         updateWorkspaceAppMetadata({
@@ -3871,6 +3923,11 @@ describe("listWorkspaceApps", () => {
         }),
     );
 
+    expect(updated).toMatchObject({
+      name: "Manifest name",
+      description: "Manifest description",
+      whenToUse: [],
+    });
     expect(mocks.settings.get("workspace-app-metadata:org:org-123")).toEqual({
       apps: {
         todo: expect.objectContaining({ whenToUse: [] }),
