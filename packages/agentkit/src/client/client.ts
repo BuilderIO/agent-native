@@ -295,12 +295,15 @@ function metadataRecord(value: unknown): Record<string, unknown> | undefined {
     : undefined;
 }
 
-/** An empty list means a known text-only turn. Undefined means a successor
- * cannot faithfully replay the original turn through the FilePart transport. */
-export function leaseLossContinuationFiles(
+/** Undefined means the run or its source is ambiguous. Only report a missing
+ * attachment once the original prompt has been uniquely identified. */
+export function resolveLeaseLossContinuation(
   thread: AgentThreadState,
   runId: RunId,
-): FilePart[] | undefined {
+):
+  | { status: "ready"; files: FilePart[] }
+  | { status: "attachment-unavailable" }
+  | undefined {
   const runs = Object.values(thread.runs);
   const failed = runs.find((run) => run.id === runId);
   if (failed?.status !== "failed") return undefined;
@@ -363,7 +366,8 @@ export function leaseLossContinuationFiles(
     )
       return undefined;
   }
-  if (custom?.agentNativeRetryAttachmentsUnavailable === true) return undefined;
+  if (custom?.agentNativeRetryAttachmentsUnavailable === true)
+    return { status: "attachment-unavailable" };
 
   const files: FilePart[] = [];
   for (const part of prompt.parts) {
@@ -376,12 +380,12 @@ export function leaseLossContinuationFiles(
       (!stored.fileId && !isPersistableAttachmentUrl(stored.url)) ||
       (part.url !== undefined && !isPersistableAttachmentUrl(part.url))
     )
-      return undefined;
+      return { status: "attachment-unavailable" };
     files.push(stored);
   }
   const images = custom?.agentNativeRetryRequestAttachments;
   if (images !== undefined) {
-    if (!Array.isArray(images)) return undefined;
+    if (!Array.isArray(images)) return { status: "attachment-unavailable" };
     const originals = [...files];
     const used = new Set<string>();
     for (const image of images) {
@@ -393,7 +397,7 @@ export function leaseLossContinuationFiles(
         (item.referenceUrl !== undefined &&
           !isPersistableAttachmentUrl(item.referenceUrl))
       )
-        return undefined;
+        return { status: "attachment-unavailable" };
       // The uploader retains the original URL in referenceUrl when it stores
       // a resized request image separately. Match it to exactly one original.
       const reference = item.referenceUrl ?? item.url;
@@ -406,7 +410,7 @@ export function leaseLossContinuationFiles(
         originals.some((other, i) => i !== index && other.url === reference) ||
         used.has(reference)
       )
-        return undefined;
+        return { status: "attachment-unavailable" };
       used.add(reference);
       if (item.url !== reference) {
         const mediaType = item.contentType ?? file.mediaType;
@@ -414,7 +418,7 @@ export function leaseLossContinuationFiles(
           typeof mediaType !== "string" ||
           !/^image\/[a-z0-9.+-]+$/i.test(mediaType)
         )
-          return undefined;
+          return { status: "attachment-unavailable" };
         // A provider fileId identifies the original upload. Only the image
         // URL identifies the optimized bytes sent to the model.
         files[index] = {
@@ -426,7 +430,7 @@ export function leaseLossContinuationFiles(
       }
     }
   }
-  return files;
+  return { status: "ready", files };
 }
 
 function selectedEngineForDispatch(input: {
@@ -4727,12 +4731,12 @@ export class AgentKitClient implements AgentKitController {
   ): FilePart[] {
     const thread = this.getThread(threadId);
     if (thread.runs[runId]?.error?.code === "aborted_execution_lease_lost") {
-      const files = leaseLossContinuationFiles(thread, runId);
-      if (!files)
+      const continuation = resolveLeaseLossContinuation(thread, runId);
+      if (continuation?.status !== "ready")
         throw new AgentKitOperationError(
           "continuation without the original prompt and files",
         );
-      return files;
+      return continuation.files;
     }
     const submittedId = this.submittedUserMessages.get(
       this.runKey(threadId, runId),

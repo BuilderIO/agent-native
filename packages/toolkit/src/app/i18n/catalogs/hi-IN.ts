@@ -1298,6 +1298,8 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.copyFailed": "कॉपी नहीं हो सका",
   "recovery.leaseLost":
     "सर्वर एजेंट की प्रगति को ट्रैक नहीं कर सका, इसलिए एजेंट रुक गया। सेव न किए गए कुछ नतीजे गायब हो सकते हैं।",
+  "recovery.leaseAttachmentUnavailable":
+    "मूल संदेश की एक फ़ाइल उपलब्ध नहीं है। जारी रखने के लिए उसे किसी नए संदेश में अटैच करें।",
   "recovery.continueUnavailable":
     "यह रन अब जारी नहीं रखा जा सकता। आगे बढ़ने के लिए एक संदेश भेजें।",
   "errorMessages.invalidAttachmentNamed":

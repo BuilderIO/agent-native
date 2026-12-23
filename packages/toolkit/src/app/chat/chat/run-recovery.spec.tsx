@@ -146,6 +146,8 @@ vi.mock("@agent-native/core/client/i18n", () => ({
         "agentChat.usage.inviteLinkCopied": "Invite link copied",
         "agentChat.recovery.copyDebug": "Copy debug info",
         "agentChat.recovery.copyFailed": "Copy failed",
+        "agentChat.recovery.leaseAttachmentUnavailable":
+          englishMessages["recovery.leaseAttachmentUnavailable"],
         "agentChat.recovery.retryAttachmentUnavailable":
           "This request included a file that can’t be retried. Attach it again in the message box, then try again.",
         "agentChat.recovery.retryWithoutAttachment": "Retry without attachment",
@@ -288,6 +290,33 @@ describe("run recovery surfaces", () => {
     window.history.replaceState(null, "", "/");
   });
 
+  it("explains how to reattach the original file when lease continuation is blocked", async () => {
+    const retry = vi.fn();
+    await act(async () =>
+      root.render(
+        <RunErrorRecoveryCard
+          info={{
+            message: "Unsaved output may be missing.",
+            errorCode: "aborted_execution_lease_lost",
+            recoverable: false,
+          }}
+          leaseAttachmentUnavailable
+          onRetry={retry}
+          onDismiss={vi.fn()}
+        />,
+      ),
+    );
+    expect(container.textContent).toContain(
+      "A file from the original message is unavailable.",
+    );
+    expect(container.textContent).toContain(
+      "Attach it to a new message to continue.",
+    );
+    expect(container.textContent).not.toContain("Continue");
+    expect(container.textContent).not.toContain("Retry");
+    expect(retry).not.toHaveBeenCalled();
+  });
+
   it("omits a later prompt's retry hint when no successor is available", async () => {
     const retry = vi.fn();
     await act(async () =>
@@ -306,6 +335,9 @@ describe("run recovery surfaces", () => {
     );
     expect(container.textContent).toContain("Unsaved output may be missing.");
     expect(container.textContent).not.toContain("This request included a file");
+    expect(container.textContent).not.toContain(
+      "A file from the original message",
+    );
     expect(container.textContent).not.toContain("Continue");
     expect(retry).not.toHaveBeenCalled();
   });

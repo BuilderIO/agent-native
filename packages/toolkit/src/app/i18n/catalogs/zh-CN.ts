@@ -1236,6 +1236,8 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.copyFailed": "复制失败",
   "recovery.leaseLost":
     "服务器无法继续跟踪智能体的运行，因此运行已停止。未保存的输出可能会丢失。",
+  "recovery.leaseAttachmentUnavailable":
+    "原消息中的文件不可用。请将该文件附加到新消息中以继续。",
   "recovery.continueUnavailable": "此运行已无法继续。发送消息以继续。",
   "errorMessages.invalidAttachmentNamed":
     "模型提供商无法读取 {{name}}。图片请使用更小的 PNG、JPEG、GIF 或 WebP；文档请使用支持的格式，或粘贴相关文本。如果这是一个 URL，请确认它可公开访问且尚未过期，然后重新附加。",

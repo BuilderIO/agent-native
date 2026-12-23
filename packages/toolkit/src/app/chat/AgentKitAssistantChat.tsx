@@ -3,6 +3,7 @@ import {
   hasActiveAgentRuns,
   selectAgentSuggestions,
   isCurrentAgentSuggestion,
+  resolveLeaseLossContinuation,
   AGENT_NATIVE_SUBMISSION_EXPIRES_AT_METADATA_KEY,
   type AgentKitGuidedAnswer,
   type AgentKitUploadDriver,
@@ -169,7 +170,6 @@ import {
   userMessageForRun,
   submittedRunIdOf,
   retryAttachments,
-  canStartLeaseLossSuccessor,
 } from "../agentkit/lease-loss-recovery.js";
 import {
   approvalQuestion,
@@ -7236,6 +7236,9 @@ function AgentKitRunFailureCard({
   }, [authErrorReason, surface.props.tabId, threadId]);
   const setupFailure = isAiSetupRunFailure(error);
   const leaseLost = error.code === "aborted_execution_lease_lost";
+  const leaseContinuation = leaseLost
+    ? resolveLeaseLossContinuation(thread, runId)
+    : undefined;
   const runStartedAt = thread.runs[runId]?.startedAt;
   const timedOut = error.code === "run_timeout";
   const superseded = Object.values(thread.runs).some(
@@ -7408,7 +7411,7 @@ function AgentKitRunFailureCard({
         onContinue={leaseLost ? undefined : continueStoppedRun}
         {...(leaseLost &&
         control.canContinueRun &&
-        canStartLeaseLossSuccessor(thread, runId) &&
+        leaseContinuation?.status === "ready" &&
         continueStoppedRun
           ? { onStartSuccessor: continueStoppedRun }
           : {})}
@@ -7421,6 +7424,9 @@ function AgentKitRunFailureCard({
         }
         onRetry={() => void retryFailedTurn()}
         onRetryWithoutAttachments={retryWithoutAttachments}
+        leaseAttachmentUnavailable={
+          leaseContinuation?.status === "attachment-unavailable"
+        }
         retryHasUnavailableAttachment={retryRequest.hasUnavailableAttachment}
         onRetryWithoutAttachment={
           canRetryWithoutAttachment

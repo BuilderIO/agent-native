@@ -12322,11 +12322,59 @@ describe("AgentKitAssistantChat host behavior", () => {
         },
       ];
     await mount(baseProps());
+    expect(chatMocks.failureProps.leaseAttachmentUnavailable).toBe(
+      reason === "missing attachment" || reason === "metadata-only image",
+    );
     expect(chatMocks.failureProps.onStartSuccessor).toBeUndefined();
     expect(chatMocks.failureProps.onContinue).toBeUndefined();
     expect(chatMocks.control.continueRun).not.toHaveBeenCalled();
     expect(chatMocks.control.sendMessage).not.toHaveBeenCalled();
   });
+
+  it.each([true, false])(
+    "uses only the lease-linked message for file guidance when its file is unavailable (%s)",
+    async (missingOriginal) => {
+      chatMocks.control.canContinueRun = true;
+      chatMocks.failureError = {
+        code: "aborted_execution_lease_lost",
+        message: "Run interrupted.",
+        retryable: false,
+      };
+      chatMocks.thread.runs = { "run-1": failedThenLaterRun["run-1"] };
+      chatMocks.thread.messages = [
+        {
+          ...leaseSource,
+          metadata: {
+            custom: {
+              submittedRunId: "run-1",
+              agentNativeRetryAttachmentsUnavailable: missingOriginal,
+            },
+          },
+        },
+        {
+          id: "later-refused",
+          role: "user",
+          metadata: {
+            custom: {
+              agentNativeRunNotStarted: true,
+              agentNativeRetryAttachmentsUnavailable: !missingOriginal,
+            },
+          },
+          parts: [{ type: "text", text: "Unrelated prompt" }],
+        },
+      ];
+
+      await mount(baseProps());
+      expect(chatMocks.failureProps.leaseAttachmentUnavailable).toBe(
+        missingOriginal,
+      );
+      expect(typeof chatMocks.failureProps.onStartSuccessor).toBe(
+        missingOriginal ? "undefined" : "function",
+      );
+      expect(chatMocks.control.continueRun).not.toHaveBeenCalled();
+      expect(chatMocks.control.sendMessage).not.toHaveBeenCalled();
+    },
+  );
 
   it("keeps an ordinary failure with Retry when a different run is retried", async () => {
     chatMocks.failureError = { code: "test-error", message: "Run failed" };

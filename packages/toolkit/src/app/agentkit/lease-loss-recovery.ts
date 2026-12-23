@@ -1,5 +1,5 @@
 import {
-  leaseLossContinuationFiles,
+  resolveLeaseLossContinuation,
   type AgentThreadState,
 } from "@agent-native/agentkit";
 import {
@@ -109,5 +109,5 @@ export function canStartLeaseLossSuccessor(
   thread: AgentThreadState,
   runId: string,
 ): boolean {
-  return leaseLossContinuationFiles(thread, runId) !== undefined;
+  return resolveLeaseLossContinuation(thread, runId)?.status === "ready";
 }

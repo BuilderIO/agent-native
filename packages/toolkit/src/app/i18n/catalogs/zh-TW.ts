@@ -1240,6 +1240,8 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.copyFailed": "複製失敗",
   "recovery.leaseLost":
     "伺服器無法繼續追蹤代理程式的執行狀態，因此已停止執行。未儲存的輸出可能已遺失。",
+  "recovery.leaseAttachmentUnavailable":
+    "原始訊息中的檔案無法使用。請將該檔案附加到新訊息以繼續。",
   "recovery.continueUnavailable": "此執行已無法繼續。傳送訊息以繼續。",
   "errorMessages.invalidAttachmentNamed":
     "模型供應商無法讀取 {{name}}。圖片請使用較小的 PNG、JPEG、GIF 或 WebP；文件請使用支援的格式，或貼上相關文字。如果這是 URL，請確認它可公開存取且尚未過期，然後重新附加。",

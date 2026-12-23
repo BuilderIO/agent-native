@@ -980,6 +980,8 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.copyFailed": "Error al copiar",
   "recovery.leaseLost":
     "La ejecución del agente se detuvo porque el servidor perdió el seguimiento. Es posible que falten resultados sin guardar.",
+  "recovery.leaseAttachmentUnavailable":
+    "Un archivo del mensaje original no está disponible. Adjunta el archivo a un mensaje nuevo para continuar.",
   "recovery.continueUnavailable":
     "Esta ejecución ya no se puede continuar. Envía un mensaje para seguir.",
   "errorMessages.invalidAttachmentNamed":

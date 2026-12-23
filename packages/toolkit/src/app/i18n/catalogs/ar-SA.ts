@@ -1327,6 +1327,8 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.copyFailed": "فشل النسخ",
   "recovery.leaseLost":
     "توقف تشغيل الوكيل لأن الخادم لم يعد قادرًا على تتبعه. قد تكون بعض النتائج غير المحفوظة مفقودة.",
+  "recovery.leaseAttachmentUnavailable":
+    "أحد ملفات الرسالة الأصلية غير متاح. أرفقه برسالة جديدة للمتابعة.",
   "recovery.continueUnavailable":
     "لم يعد بالإمكان متابعة هذا التشغيل. أرسل رسالة للمتابعة.",
   "errorMessages.invalidAttachmentNamed":

@@ -1315,6 +1315,8 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.copyFailed": "복사 실패",
   "recovery.leaseLost":
     "서버가 에이전트 실행을 추적할 수 없어 실행이 중지되었습니다. 저장하지 않은 결과가 누락되었을 수 있습니다.",
+  "recovery.leaseAttachmentUnavailable":
+    "원래 메시지의 파일을 사용할 수 없습니다. 계속하려면 새 메시지에 해당 파일을 첨부하세요.",
   "recovery.continueUnavailable":
     "이 실행은 더 이상 계속할 수 없습니다. 계속하려면 메시지를 보내세요.",
   "errorMessages.invalidAttachmentNamed":

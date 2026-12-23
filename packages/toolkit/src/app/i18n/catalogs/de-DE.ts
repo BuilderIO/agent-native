@@ -982,6 +982,8 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.copyFailed": "Kopieren fehlgeschlagen",
   "recovery.leaseLost":
     "Der Server konnte den Agentenlauf nicht mehr verfolgen. Der Lauf wurde gestoppt. Nicht gespeicherte Ausgaben fehlen möglicherweise.",
+  "recovery.leaseAttachmentUnavailable":
+    "Eine Datei aus der ursprünglichen Nachricht ist nicht verfügbar. Hänge sie an eine neue Nachricht an, um fortzufahren.",
   "recovery.continueUnavailable":
     "Dieser Lauf kann nicht mehr fortgesetzt werden. Sende eine Nachricht, um weiterzumachen.",
   "errorMessages.invalidAttachmentNamed":

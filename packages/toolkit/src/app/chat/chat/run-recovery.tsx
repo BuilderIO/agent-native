@@ -856,6 +856,7 @@ export function RunErrorRecoveryCard({
   onRetry,
   onRetryWithoutAttachments,
   onRetryWithoutAttachment,
+  leaseAttachmentUnavailable = false,
   retryHasUnavailableAttachment = false,
   onFork,
   onDismiss,
@@ -876,6 +877,7 @@ export function RunErrorRecoveryCard({
   /** Resends the rejected request without its attachments. */
   onRetryWithoutAttachments?: () => void;
   onRetryWithoutAttachment?: () => void;
+  leaseAttachmentUnavailable?: boolean;
   retryHasUnavailableAttachment?: boolean;
   onFork?: () => void | boolean | Promise<void | boolean>;
   onDismiss: () => void;
@@ -1239,6 +1241,11 @@ export function RunErrorRecoveryCard({
       {isConnectionRecoveryError && (
         <CalloutText className="text-fg-muted">
           {t("agentChat.recovery.newChatHint")}
+        </CalloutText>
+      )}
+      {leaseLost && leaseAttachmentUnavailable && (
+        <CalloutText className="text-fg-muted">
+          {t("agentChat.recovery.leaseAttachmentUnavailable")}
         </CalloutText>
       )}
       {/* Retry may refer to a later prompt than the run that lost its lease. */}
