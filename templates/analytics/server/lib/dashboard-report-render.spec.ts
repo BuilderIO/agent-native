@@ -497,6 +497,77 @@ describe("fetchReportPanelData", () => {
 });
 
 describe("renderReportEmail", () => {
+  it.each([
+    { columns: [] },
+    { columns: [null, { key: "private", hidden: true, width: "wide" }] },
+    { columns: [{ key: "missing" }, { key: "private", hidden: true }] },
+    { columns: [{ key: "private" }, { key: "private", hidden: true }] },
+    { columns: { private: { hidden: true } } },
+    { columns: [null, {}] },
+  ])(
+    "does not repopulate an empty table projection in either email body: $columns",
+    async ({ columns }) => {
+      const rendered = await renderReportEmail({
+        snapshot: snapshotOf([
+          panel({ id: "restricted", config: { columns: columns as never } }),
+        ]),
+        panelData: new Map([
+          [
+            "restricted",
+            {
+              status: "rows" as const,
+              rows: [{ private: "hidden-value", extra: "unlisted-value" }],
+              schema: [],
+            },
+          ],
+        ]),
+      });
+      for (const body of [rendered.html, rendered.text]) {
+        expect(body).toContain("No visible columns.");
+        expect(body).not.toContain("hidden-value");
+        expect(body).not.toContain("unlisted-value");
+      }
+    },
+  );
+
+  it("renders only the visible cell and suppresses its hidden link target", async () => {
+    const rendered = await renderReportEmail({
+      snapshot: snapshotOf([
+        panel({
+          id: "restricted",
+          config: {
+            columns: [
+              { key: "name", format: "link", linkKey: "destination" },
+              { key: "destination" },
+              null,
+              { key: "destination", hidden: true },
+            ] as never,
+          },
+        }),
+      ]),
+      panelData: new Map([
+        [
+          "restricted",
+          {
+            status: "rows" as const,
+            rows: [
+              {
+                name: "Visible label",
+                destination: "https://files.example.test/hidden-value",
+              },
+            ],
+            schema: [],
+          },
+        ],
+      ]),
+    });
+    for (const body of [rendered.html, rendered.text]) {
+      expect(body).toContain("Visible label");
+      expect(body).not.toContain("hidden-value");
+      expect(body).not.toContain("destination");
+    }
+  });
+
   it("renders table data when legacy columns are object-shaped", async () => {
     const rendered = await renderReportEmail({
       snapshot: snapshotOf([

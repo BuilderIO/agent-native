@@ -286,6 +286,46 @@ describe("SqlChart table column widths", () => {
     expect(nameWidth()).toBe(pinned("260px"));
   });
 
+  it.each([
+    { columns: [] },
+    { columns: [null, { key: "missing" }, { key: "name", hidden: true }] },
+    { columns: [{ key: "name" }, { key: "name", hidden: true }] },
+    { columns: { name: { hidden: true } } },
+  ])(
+    "keeps empty configured tables out of the data rows: $columns",
+    async ({ columns }) => {
+      await renderCard(false, vi.fn(), {
+        ...TABLE,
+        config: { columns: columns as never },
+      });
+      expect(container.querySelectorAll("tbody td")).toHaveLength(0);
+      expect(container.textContent).not.toContain("Ada");
+      expect(container.textContent).not.toContain("Grace");
+    },
+  );
+
+  it("retains the unhide control without rendering a hidden value or link", async () => {
+    const onSaveColumns = vi.fn();
+    await renderCard(true, onSaveColumns, {
+      ...TABLE,
+      config: {
+        columns: [
+          { key: "name", width: 90 },
+          null,
+          { key: "name", hidden: true, width: "bad" },
+          { key: "count", format: "link", linkKey: "name" },
+        ] as never,
+      },
+    });
+    expect(
+      container.querySelector('[aria-label="sqlDashboard.columnShowHidden"]'),
+    ).not.toBeNull();
+    expect(container.querySelector("tbody")?.textContent).toContain("3");
+    expect(container.innerHTML).not.toContain("Ada");
+    expect(container.innerHTML).not.toContain("Grace");
+    expect(onSaveColumns).not.toHaveBeenCalled();
+  });
+
   it("renders a legacy object-shaped column configuration with personal widths", async () => {
     localStorage.setItem(
       personalColumnWidthsKey("d", "p"),

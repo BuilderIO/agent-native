@@ -1,4 +1,4 @@
-import type { ColumnFormat } from "./sql-dashboard-types.js";
+import type { ColumnFormat, TableColumnConfig } from "./sql-dashboard-types.js";
 
 const COLUMN_FORMATS = {
   number: true,
@@ -87,4 +87,48 @@ export function readPanelColumns<T extends { key: string }>(
     columns.push(normalized as T);
   }
   return columns;
+}
+
+export function projectTableColumns(
+  configured: unknown,
+  rowKeys: ReadonlySet<string>,
+  subtotalKey?: string,
+): { editable: TableColumnConfig[]; visible: TableColumnConfig[] } {
+  const entries: unknown[] = Array.isArray(configured)
+    ? configured
+    : isRecord(configured)
+      ? Object.entries(configured).flatMap(([key, value]) =>
+          isRecord(value) && (value.key === undefined || value.key === key)
+            ? [{ ...value, key }]
+            : [],
+        )
+      : [];
+  const hidden = new Set(
+    entries.flatMap((entry) =>
+      isKeyedColumn(entry) && entry.hidden ? [entry.key] : [],
+    ),
+  );
+  const editable: TableColumnConfig[] =
+    configured === undefined
+      ? Array.from(rowKeys, (key) => ({ key }))
+      : (readPanelColumns(entries.filter(isKeyedColumn)) ?? []).map((column) =>
+          hidden.has(column.key) ? { ...column, hidden: true } : column,
+        );
+  const visible = editable
+    .filter(
+      (column) =>
+        !column.hidden && column.key !== subtotalKey && rowKeys.has(column.key),
+    )
+    .map((column) => {
+      if (
+        column.format === "link" &&
+        column.linkKey &&
+        (hidden.has(column.linkKey) || column.linkKey === subtotalKey)
+      ) {
+        const { linkKey: _linkKey, ...rest } = column;
+        return { ...rest, format: "text" as const };
+      }
+      return column;
+    });
+  return { editable, visible };
 }

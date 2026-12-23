@@ -103,7 +103,7 @@ import {
   metricComparison,
   type MetricComparison,
 } from "../../dashboard/metric-comparison.js";
-import { readPanelColumns } from "../../dashboard/panel-columns.js";
+import { projectTableColumns } from "../../dashboard/panel-columns.js";
 import {
   isNumericLikeValue,
   percentStackApplies,
@@ -2241,21 +2241,10 @@ export function TableRenderer({
   const resizable = editable || personalResize;
   const rowKeys = useMemo(() => new Set(Object.keys(rows[0] ?? {})), [rows]);
 
-  const configColumns = useMemo(
-    () => readPanelColumns(config?.columns),
-    [config?.columns],
+  const { editable: editableColumns, visible: savedColumns } = useMemo(
+    () => projectTableColumns(config?.columns, rowKeys, subtotalKey),
+    [config?.columns, rowKeys, subtotalKey],
   );
-  const savedColumns = useMemo<TableColumnConfig[]>(() => {
-    if (configColumns?.length) {
-      const configured = configColumns.filter(
-        (c) => !c.hidden && c.key !== subtotalKey && rowKeys.has(c.key),
-      );
-      if (configured.length > 0) return configured;
-    }
-    return Object.keys(rows[0] ?? {})
-      .filter((key) => key !== subtotalKey)
-      .map((key) => ({ key }));
-  }, [configColumns, rows, rowKeys, subtotalKey]);
 
   // A viewer's own widths are drawn over the saved ones but never saved:
   // edits start from `editableColumns`, which reads the panel config.
@@ -2268,20 +2257,6 @@ export function TableRenderer({
         : savedColumns,
     [savedColumns, columnWidths],
   );
-
-  // Edits start from the persisted list, hidden entries included, so a change
-  // never drops a key the agent configured. Visible keys missing from it (the
-  // all-keys fallback above) are appended so every visible column is editable.
-  const editableColumns = useMemo<TableColumnConfig[]>(() => {
-    const base: TableColumnConfig[] = configColumns?.length
-      ? configColumns
-      : Object.keys(rows[0] ?? {}).map((key) => ({ key }));
-    const listed = new Set(base.map((c) => c.key));
-    return [
-      ...base,
-      ...columns.filter((c) => !listed.has(c.key)).map((c) => ({ key: c.key })),
-    ];
-  }, [configColumns, rows, columns]);
 
   const hiddenColumns = editable
     ? editableColumns.filter((c) => c.hidden && rowKeys.has(c.key))
@@ -2726,6 +2701,7 @@ export function TableRenderer({
   }, [savedColumns, detailRows, numberColumns]);
 
   const sortedRows = useMemo(() => {
+    if (savedColumns.length === 0) return [];
     return sortable
       ? sortTableRows(labeledRows, sortColumns, savedColumns, numberColumns)
       : labeledRows;
@@ -2867,13 +2843,19 @@ export function TableRenderer({
   }, [columns, sortedRows]);
 
   useEffect(() => {
-    onExportCsvChange?.(handleExportCsv);
-    onCopyTableChange?.(handleCopyTable);
+    onExportCsvChange?.(columns.length ? handleExportCsv : null);
+    onCopyTableChange?.(columns.length ? handleCopyTable : null);
     return () => {
       onExportCsvChange?.(null);
       onCopyTableChange?.(null);
     };
-  }, [handleCopyTable, handleExportCsv, onCopyTableChange, onExportCsvChange]);
+  }, [
+    columns.length,
+    handleCopyTable,
+    handleExportCsv,
+    onCopyTableChange,
+    onExportCsvChange,
+  ]);
 
   return (
     <div className="space-y-1">
