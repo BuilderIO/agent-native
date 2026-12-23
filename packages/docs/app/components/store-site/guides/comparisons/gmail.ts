@@ -174,5 +174,5 @@ export const gmail: GuideData = {
   takeaway:
     "**Try Agent-Native Mail if you’d like a project to have its own tab and don’t mind testing an early version.** Stay in Gmail if you rely on its phone app or read your mail offline.",
   method:
-    "We compared Gmail’s help pages with Agent-Native Mail’s public pages and pictures. We haven’t connected an account to Agent-Native Mail, so anything we couldn’t confirm is marked unknown. Too much is unknown to grade its features yet. We make Agent-Native Mail.\n\nCompatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.",
+    "We compared Gmail’s help pages with Agent-Native Mail’s public pages and pictures. We haven’t connected an account to Agent-Native Mail, so anything we couldn’t confirm is marked unknown. Too much is unknown to grade its features yet. We make Agent-Native Mail.\n\nCompatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.",
 };

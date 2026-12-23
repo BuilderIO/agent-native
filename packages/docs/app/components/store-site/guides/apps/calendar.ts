@@ -161,5 +161,8 @@ export const calendar: AppGuide = {
     [
       "Our picture of a month in Google Calendar is a public holiday calendar, opened without an account, so some buttons are missing.",
     ],
+    [
+      "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Calendar.",
+    ],
   ],
 };

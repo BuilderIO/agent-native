@@ -319,6 +319,11 @@ export const codeServer: AppGuide = {
     "**Switch to VS Code (OSS) if you want your whole workspace on one computer and a browser to reach it from**, or if you want VS Code’s editor with its source fully open. **Stay with VS Code if you always sit at the same computer**, or depend on Microsoft’s extensions for Python, C# or C++. If you only want to code from a tablet now and then, try VS Code’s free web version first. To decide, list the five extensions you use most and look for each one on Open VSX.",
   feedback:
     "The grades cover features, development and, where it’s graded, user feedback. Speed isn’t graded. Development is the share of the last 12 full months that brought a finished release. Compatibility doesn’t apply, because both apps edit the same ordinary files. Features come from each maker’s documentation and code, and our own test of VS Code (OSS) on a Mac in December 2026. We didn’t sign in to any AI tool in that test.",
+  method: [
+    [
+      "A Claude model wrote this review, and Gemini and Muse models helped sort the user reviews. Their makers, Anthropic, Google and Meta, all make coding agents that compete with GitHub Copilot, the coding agent in VS Code.",
+    ],
+  ],
   original: "vs-code",
   studies: {},
   questions: [
