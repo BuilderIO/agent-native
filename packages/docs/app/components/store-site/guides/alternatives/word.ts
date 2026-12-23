@@ -134,7 +134,7 @@ export const wordAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "WordCraft puts the style gallery, ruler and familiar Word tabs where you’d expect them. We checked files with WordCraft’s command-line tool on a Mac, while Get installs the web edition.",
+          "WordCraft puts the style gallery, ruler and familiar Word tabs where you’d expect them. We made PDFs with WordCraft’s command-line tool on a Mac. The edited copies we opened in Word came from the web edition, which Get installs.",
         good: [
           "**The layout often stays close.** In PDFs made by the four command-line tools, WordCraft most often kept the words near their original positions. Look at line breaks as well as page numbers.",
           "**Review marks stay visible.** WordCraft shows each reviewer’s edits in a different color, with comments alongside the text. We also found tracked changes inside the files its command-line tool saved.",
@@ -246,7 +246,7 @@ export const wordAlternatives: AlternativesGuide = {
           "**You can write without signing in.** Open a file on your computer and start editing. You don’t need a cloud account.",
         ],
         bad: [
-          "**Word files can shift.** Page breaks moved in some PDFs made with Writer’s command-line tool. We also saw layout changes after a script edited and saved documents in Writer without opening a window. Check page references before printing.",
+          "**Word files can shift.** Page breaks moved in some PDFs made with Writer’s command-line tool. After a script edited and saved documents in Writer without opening a window, most looked different in Word. In one, the footnotes started at 8 instead of 1. Check page references before printing.",
           "**The buttons are small and there are many.** If you only know Word’s tabs, expect to hunt at first.",
           "**You’ll need to check the proofreading settings.** In our Linux test, Writer caught spelling errors but missed two grammar mistakes. Its help explains how to turn on LanguageTool for grammar checks.",
         ],

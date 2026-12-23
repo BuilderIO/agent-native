@@ -29,7 +29,7 @@ export const wordcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "If you know where to find Track Changes in Word, you’ll find it in WordCraft too. **It suits a letter or report you write on your own.** We checked files with WordCraft’s command-line tool on a Mac, while Get installs the web edition.",
+      "If you know where to find Track Changes in Word, you’ll find it in WordCraft too. **It suits a letter or report you write on your own.** We made PDFs with WordCraft’s command-line tool on a Mac. The edited copies we opened in Word came from the web edition, which Get installs.",
     good: [
       "**Your Word habits still work.** Footnotes are under References, tracked changes are under Review and equations are under Insert, just as you’d expect. Google Docs users have more to learn, because there are far more buttons.",
       "**Most documents kept their page count.** We compared PDFs made by WordCraft’s command-line tool with the authors’ PDFs from Word. Check line breaks too, because a paragraph can move without adding a page.",
@@ -51,7 +51,7 @@ export const wordcraft: AppGuide = {
     "WordCraft shows tracked edits and comments beside your draft. Its documentation says the desktop app works offline and can compare two drafts. **Keep Word if you edit together or run Word macros.** In WordCraft you pass copies around. Its makers say WordCraft can record its own macros and preserve Word’s, but it can’t run Word’s macros. Save a copy before a big edit because there’s no version history.",
   compatibility: {
     heading: "What does WordCraft keep when you save a Word file?",
-    body: "**We found the text, comments, footnotes, tables and tracked changes inside the files saved by WordCraft’s command-line tool.** That doesn’t tell us whether someone using Word can work with those copies. WordCraft replaced theme fonts with fixed ones, so changing the theme later may leave the old font in place.\n\nComing from Google Docs? Download a Word copy first. Sharing links and version history stay with the original in Google Docs.",
+    body: "**We found the text, comments, footnotes, tables and tracked changes inside the files saved by WordCraft’s command-line tool.** The layout can still change. In one document we saved with the web edition, a table lost its black shading, so white headings came back to Word black on white. WordCraft replaced theme fonts with fixed ones, so changing the theme later may leave the old font in place.\n\nComing from Google Docs? Download a Word copy first. Sharing links and version history stay with the original in Google Docs.",
     evidence: {
       label: "WordCraft’s own list of what it can’t do yet",
       href: "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
@@ -76,7 +76,16 @@ export const wordcraft: AppGuide = {
       "We removed Word’s Features grade because we couldn’t confirm enough of the features on our list. Without it, Word has no overall grade either.",
     ],
     [
-      "We changed and saved published Word files with WordCraft 0.21.0’s command-line tool on a Mac. We inspected the contents of the saved files. This check did not include opening them in Word. Agent-Native installs the web edition, which we haven’t put through these file checks. We tested its Export menu separately. We also exported a short document to PDF in the Mac app, version 0.21.0.",
+      "We took 20 Word documents published on GOV.UK, the UK government’s website. A script made one small edit in each document and saved it. We used WordCraft 0.21.0’s web edition, which Agent-Native installs. We opened the saved copies in Microsoft Word and compared their pages with the originals. Only 12 of the documents count, because the other eight use fonts that weren’t on both of our test Macs.",
+    ],
+    [
+      "The count shows whether a document came back right in Word, not whether it looked right in the app. AI models compared the pages without knowing which app had saved them. After our first count, we added a check. In the eight documents where the edit itself could have moved something, we made the same edit in Word and compared again. A change that Word makes too doesn’t count against an app. We set that rule before we saw the new results. One AI model, Claude Opus 5.6, did this second comparison. In WordCraft, one more document passed and another failed, so the count stayed at nine.",
+    ],
+    [
+      "In WordCraft itself, 5 of the 12 originals looked the way they do in Word. Of those five, four also came back right. For this check we used a WordCraft command that loads the Mac’s own fonts. You have to add it to the toolbar yourself.",
+    ],
+    [
+      "In an earlier check, we changed and saved published Word files with WordCraft 0.21.0’s command-line tool on a Mac. We inspected the contents of the saved files but didn’t open them in Word. We tested the web edition’s Export menu separately. We also exported a short document to PDF in the Mac app, version 0.21.0.",
     ],
     [
       "To check page breaks separately, we compared the command-line tool’s PDFs with PDFs the authors made in Word. Of 22 documents, 18 kept their page count. We couldn’t match the fonts for two additional files, one Arabic and one Chinese. Each gained a page. A separate benchmark by the maker of a competing tool ranked ONLYOFFICE’s server edition ahead of an older WordCraft, version 0.19.1.",
