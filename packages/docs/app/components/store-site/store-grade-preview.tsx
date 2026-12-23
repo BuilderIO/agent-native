@@ -443,7 +443,7 @@ function FeedbackPanel({
   reports: Reports | undefined;
 }) {
   if (!reports) return <p className={line}>{copy.fewReports}</p>;
-  const { counts, text, plus } = feedbackSummary(reports);
+  const { counts, text, plus, phoneNote } = feedbackSummary(reports);
   const sources = reports.sources
     .map(({ label, counts }) => ({
       label,
@@ -484,6 +484,7 @@ function FeedbackPanel({
               : list(sources.map((s) => `${s.total} from ${s.label}`)) + "."}
           </p>
         )}
+        {phoneNote && <p className={line}>{phoneNote}</p>}
         {plus && (
           <p className={line}>{plus[0]?.toUpperCase() + plus.slice(1)}.</p>
         )}

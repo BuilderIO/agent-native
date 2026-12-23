@@ -168,7 +168,7 @@ export const appflowy: AppGuide = {
     {
       name: "Notion",
       love: "**Notion keeps everything in one linked place.** People love how far its databases bend, and that a whole team can work in it.",
-      miss: "**Notion’s phone app draws the most complaints**, then slow pages, then AI features people didn’t ask for. AppFlowy has AI too, so switching won’t end that.",
+      miss: "**Typing can lag in Notion.** Some iPhone and iPad users also say the AI features get in the way. AppFlowy has AI too, so switching won’t end that.",
       quotes: [
         {
           text: "Notion is so good to me, and it gets better every year. It's also easy & intuitive. And free.",

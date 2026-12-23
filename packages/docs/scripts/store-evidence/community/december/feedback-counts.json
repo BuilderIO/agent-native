@@ -1,7 +1,6 @@
 {
   "Ableton Live": {
     "rechecked": true,
-    "labeledFromSummary": 10,
     "sources": [
       {
         "label": "Hacker News",
@@ -9,11 +8,11 @@
       },
       {
         "label": "Bluesky",
-        "counts": [14, 1, 5]
+        "counts": [13, 1, 4]
       },
       {
         "label": "KVR Audio Forum",
-        "counts": [2, 4, 4]
+        "counts": [3, 3, 2]
       }
     ]
   },
@@ -229,7 +228,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [38, 4, 30]
+        "counts": [37, 4, 28]
       },
       {
         "label": "Apple App Store (iPhone and iPad)",
@@ -237,7 +236,7 @@
       },
       {
         "label": "Bluesky",
-        "counts": [16, 1, 7]
+        "counts": [21, 1, 14]
       }
     ]
   },
@@ -272,23 +271,14 @@
   },
   "AutoCAD": {
     "rechecked": true,
-    "labeledFromSummary": 14,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [9, 1, 24]
+        "counts": [10, 1, 23]
       },
       {
         "label": "Bluesky",
-        "counts": [5, 0, 11]
-      },
-      {
-        "label": "Capterra",
-        "counts": [2, 5, 6]
-      },
-      {
-        "label": "Reddit",
-        "counts": [0, 0, 1]
+        "counts": [5, 0, 10]
       }
     ],
     "bugReports": {
@@ -909,17 +899,16 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [13, 1, 14]
+        "counts": [13, 1, 15]
       },
       {
         "label": "Bluesky",
-        "counts": [4, 0, 21]
+        "counts": [4, 1, 17]
       }
     ]
   },
   "Google Photos": {
     "rechecked": true,
-    "labeledFromSummary": 7,
     "sources": [
       {
         "label": "Hacker News",
@@ -927,11 +916,11 @@
       },
       {
         "label": "Bluesky",
-        "counts": [3, 0, 14]
+        "counts": [4, 0, 15]
       },
       {
         "label": "Lemmy",
-        "counts": [0, 0, 5]
+        "counts": [0, 1, 2]
       },
       {
         "label": "DEV Community",
@@ -1450,19 +1439,14 @@
   },
   "Miro": {
     "rechecked": true,
-    "labeledFromSummary": 8,
     "sources": [
       {
-        "label": "Bluesky",
-        "counts": [15, 2, 8]
-      },
-      {
         "label": "Hacker News",
-        "counts": [7, 1, 7]
+        "counts": [17, 4, 22]
       },
       {
-        "label": "Reddit",
-        "counts": [4, 3, 1]
+        "label": "Bluesky",
+        "counts": [12, 1, 8]
       }
     ]
   },
@@ -1495,27 +1479,22 @@
   },
   "Notion": {
     "rechecked": true,
-    "labeledFromSummary": 23,
     "sources": [
-      {
-        "label": "Hacker News",
-        "counts": [10, 5, 29]
-      },
       {
         "label": "Apple App Store (iPhone and iPad)",
         "counts": [11, 6, 22]
       },
       {
-        "label": "Bluesky",
-        "counts": [14, 4, 15]
+        "label": "Hacker News",
+        "counts": [13, 4, 18]
       },
       {
-        "label": "Product Hunt",
-        "counts": [2, 9, 1]
+        "label": "Bluesky",
+        "counts": [11, 1, 10]
       },
       {
         "label": "SoftwareSuggest",
-        "counts": [8, 2, 1]
+        "counts": [11, 0, 0]
       }
     ]
   },
@@ -2455,11 +2434,11 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [33, 2, 18]
+        "counts": [35, 3, 21]
       },
       {
         "label": "Bluesky",
-        "counts": [22, 2, 7]
+        "counts": [29, 1, 6]
       }
     ]
   }

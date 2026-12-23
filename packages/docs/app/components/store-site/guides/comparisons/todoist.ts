@@ -260,7 +260,7 @@ export const todoist: GuideData = {
     {
       name: "Super Productivity",
       love: "**Super Productivity helps people keep to their day**, and they like that it’s free and private. One uses the timer for their work hours.",
-      miss: "**A home screen widget is the most common request.** Three people asked, and the iPhone app got one in December 2026. Several people praise the syncing in Super Productivity, but for one it stopped working, and one person on iOS lost notes after updates.",
+      miss: "**Syncing stopped working for one person** who used Super Productivity on a computer. Another lost notes on iOS after updates. Users also asked for a home screen widget, which the iPhone app added in December 2026.",
       quotes: [
         {
           text: "I’ve paid for Todoist for 10+ years and this app replaces it for me and adds so much more like detailed project notes and time tracking.",

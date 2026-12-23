@@ -251,7 +251,7 @@ export const omnigraffle: GuideData = {
     {
       name: "Excalidraw",
       love: "**Speed and calm.** People open it, sketch the idea and share it without asking anyone to sign up.",
-      miss: "**More polish for detailed or formal diagrams** comes up most. Others want an easier way to keep many drawings organized, bold text and better-behaved arrows.",
+      miss: "**Some people want a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
       quotes: [
         {
           text: "No login required, so I've used it a lot for remote job interviews.",
