@@ -225,13 +225,12 @@ export const onlyoffice: AppGuide = {
     citations:
       "Word’s citation tools are built in. ONLYOFFICE relies on plugins for Zotero or Mendeley.",
     "ai-writing-help":
-      "Word includes Copilot with eligible plans. In ONLYOFFICE, you connect an AI service yourself or set up a model on your own computer.",
+      "In ONLYOFFICE, you connect an AI service yourself or set up a model on your own computer.",
     dictation:
       "Word has dictation built in. ONLYOFFICE has a plugin for it that works in the web version in Chrome, not in the desktop app.",
     "document-translation":
       "Word can translate a whole document. ONLYOFFICE’s free plugin translates text you select. Its help says it can also translate a whole document once you connect an AI.",
-    "runs-on-linux":
-      "ONLYOFFICE has a full Linux version. On Linux, Word means Word for the web in a browser.",
+    "runs-on-linux": "ONLYOFFICE has a full Linux version.",
     "live-coauthoring":
       "Word offers this for files in OneDrive or SharePoint. ONLYOFFICE offers it through its own cloud, a service such as Nextcloud or your own server.",
     "spelling-and-grammar":
