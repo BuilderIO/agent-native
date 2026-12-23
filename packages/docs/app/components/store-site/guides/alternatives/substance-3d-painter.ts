@@ -127,7 +127,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/substance-3d-painter/camera-baking-texturecraft.webp",
           alt: "The camera in gray in TextureCraft’s baking mode, with a list of maps to bake on the left",
           caption:
-            "The camera in TextureCraft’s baking view, with the maps you can bake listed on the left.",
+            "A gray camera in TextureCraft, with options for adding surface details on the left.",
           credit: {
             text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
             href: "https://polyhaven.com/a/Camera_01",
@@ -138,7 +138,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/substance-3d-painter/camera-render-texturecraft.webp",
           alt: "A vintage camera with black leather, satin metal and a tan strap, rendered in TextureCraft",
           caption:
-            "A finished render from TextureCraft, with a leather strap, black enamel and worn metal.",
+            "The finished camera in TextureCraft, with a brown leather strap, black enamel and worn metal.",
         },
       ],
       review: {

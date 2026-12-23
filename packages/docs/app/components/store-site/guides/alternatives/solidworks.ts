@@ -137,7 +137,7 @@ export const solidworksAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/solidworks/clearance-solidcraft.webp",
           alt: "SolidCraft’s web version lists pairs of hand components it could not check",
           caption:
-            "The overlap check in SolidCraft’s web version lists the gaps between parts, and the pairs it couldn’t check.",
+            "The robotic hand in SolidCraft’s web version, with the gaps between parts listed on the right.",
           credit: {
             text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
             href: "https://www.schutawill.com/en/library/",
@@ -323,7 +323,7 @@ export const solidworksAlternatives: AlternativesGuide = {
   ],
   compatibility: {
     heading: "Can a teammate still edit my SOLIDWORKS part?",
-    body: "**Keep the original if you’ll need to revise the sketch.** A STEP copy lets a supplier work with the shape, but leaves the original sketches, dimensions and assembly mates behind. SolidCraft’s file guide lists no native SOLIDWORKS reader. FreeCAD on Linux rejected our SLDPRT part.\n\nSolidCraft’s web version and FreeCAD on a Mac both opened the same robotic hand with named parts. Open CASCADE wrote that file. We didn’t test a SOLIDWORKS export. SolidCraft’s web version flagged the import with a yellow triangle. The warning said five faces were missing and one part needed repair, so check what came through. In FreeCAD on Linux, two other STEP parts lost colors after we rounded their edges by hand.\n\nCompatibility with SOLIDWORKS isn’t graded. We don’t have a Windows computer to run SOLIDWORKS, so we haven’t tested whether it can open files exported from SolidCraft or FreeCAD.",
+    body: "**Keep the original if you’ll need to revise the sketch.** A STEP copy lets a supplier work with the shape, but leaves the original sketches, dimensions and assembly mates behind. SolidCraft’s file guide lists no native SOLIDWORKS reader. FreeCAD on Linux rejected our SLDPRT part.\n\nSolidCraft’s web version and FreeCAD on a Mac both opened the same robotic hand with named parts, and SolidCraft kept its colors. Open CASCADE wrote that file. We didn’t test a SOLIDWORKS export. SolidCraft’s web version flagged the import with a yellow triangle. The warning said five faces were missing and one part needed repair, so check what came through. In FreeCAD on Linux, two other STEP parts lost colors after we rounded their edges by hand.\n\nCompatibility isn’t graded, because we had no way to run SOLIDWORKS. It needs a Windows computer that we don’t have.",
     evidence: {
       label: "What SolidCraft keeps from a STEP file",
       href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
