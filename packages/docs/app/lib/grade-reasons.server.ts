@@ -1299,7 +1299,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Midjourney’s terms don’t allow the automated input we use for timing, so we couldn’t compare their speed.",
+          "We don't have a paid Midjourney plan, so we couldn't compare their speed.",
         status: "Can't test yet",
       },
     },
@@ -1326,7 +1326,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Midjourney’s terms don’t allow the automated input we use for timing, so we couldn’t compare their speed.",
+          "We don't have a paid Midjourney plan, so we couldn't compare their speed.",
         status: "Can't test yet",
       },
     },
@@ -2410,7 +2410,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Midjourney’s terms don’t allow the automated input we use for timing, so we couldn’t compare their speed.",
+          "We don't have a paid Midjourney plan, so we couldn't compare their speed.",
         status: "Can't test yet",
       },
     },
@@ -2437,7 +2437,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Midjourney’s terms don’t allow the automated input we use for timing, so we couldn’t compare their speed.",
+          "We don't have a paid Midjourney plan, so we couldn't compare their speed.",
         status: "Can't test yet",
       },
     },
