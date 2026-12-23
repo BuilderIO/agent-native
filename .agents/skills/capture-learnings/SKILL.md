@@ -11,13 +11,13 @@ metadata:
 
 # Capture Learnings
 
-This is background knowledge, not a slash command. **Organization learnings and your personal memory index are loaded at the start of every conversation, including Slack/integration turns.** Capture durable context proactively when you learn something worth remembering.
+This is background knowledge, not a slash command. **Organization learnings and your personal memory index are loaded at the start of every conversation, including Slack/integration turns.** Capture durable personal context proactively when you learn something worth remembering. Sharing with the organization is never proactive: it needs the user's approval for that exact write.
 
 ## How to Read & Write Memories
 
 Memories are stored as **resources** in the SQL database, not as files on disk.
 
-- **Team/organization knowledge:** shared `LEARNINGS.md`. Read it first, merge the new fact, then write the full updated file with the `resources` tool using `scope: "shared"`. Shared scope resolves to the active organization; it must never leak to another organization in the same deployment.
+- **Team/organization knowledge:** shared `LEARNINGS.md`. Read it first, merge the new fact, then write the full updated file with the `resources` tool using `scope: "shared"`. Shared scope resolves to the active organization; it must never leak to another organization in the same deployment. Every shared write goes through the approval prompt described under Key Rules.
 - **Personal knowledge:** `memory/MEMORY.md` plus `memory/<name>.md`, written with `save-memory`.
 
 - **Save a memory:** `save-memory --name <name> --type <type> --description "..." --content "..."`
@@ -83,15 +83,16 @@ Store the fact and a concise provenance link when available. Do not paste full p
 
 ## Key Rules
 
-1. **Save proactively — don't ask permission.** When you learn something durable, save it immediately at the correct scope.
-2. **Choose scope by audience.** Organization workflow or reference → shared `LEARNINGS.md`; one person's preference/context → personal memory.
-3. **One memory per topic** — e.g. `coding-style`, `project-alpha`, not one giant dump
-4. **Read before updating** — if a memory exists, read it first and merge, don't overwrite
-5. **Make memories retrievable** — concise descriptions include names,
+1. **Personal memory is the default.** When you learn something durable about one person's preferences or context, save it to personal memory without asking. A private "remember this" request is not consent to share it with the organization.
+2. **Choose scope by audience.** One person's preference/context → personal memory. Organization workflow or reference → shared `LEARNINGS.md`, only under rule 3.
+3. **Shared learnings need approval for each write.** Before any shared write (`LEARNINGS.md`, `scope: "shared"`, or `save-memory` with `scope: "current-org"`), read the current file and build the complete resulting content. The existing approval prompt shows that exact content and states that every member of the active organization will see it, so make the call with exactly what should be stored and write only after the user approves. If the user declines, save nothing shared. Approval for one write does not cover the next.
+4. **One memory per topic** — e.g. `coding-style`, `project-alpha`, not one giant dump
+5. **Read before updating** — if a memory exists, read it first and merge, don't overwrite
+6. **Make memories retrievable** — concise descriptions include names,
    relationships, and common wording the user may use to ask for that memory;
    the index powers automatic recall.
-6. **Keep descriptions concise** — the index is loaded every conversation
-7. **Memories are SQL-backed** — they persist across sessions and are not in git; still minimize sensitive content
+7. **Keep descriptions concise** — the index is loaded every conversation
+8. **Memories are SQL-backed** — they persist across sessions and are not in git; still minimize sensitive content
 
 ## Graduation
 

@@ -105,6 +105,7 @@ describe("DocsSidebar", () => {
     expect(sections[0]?.items.map(({ label, to }) => [label, to])).toEqual([
       ["Getting Started", "/docs/desktop/"],
       ["Mods", "/docs/mods/"],
+      ["Custom frontend", "/docs/custom-frontends/"],
     ]);
     expect(sections[1]?.items.map(({ label, to }) => [label, to])).toEqual([
       ["Getting Started", "/docs/skills/"],

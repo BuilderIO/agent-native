@@ -1,6 +1,7 @@
 import { strict as assert } from "node:assert";
 import test from "node:test";
 
+import { shouldPrepareCalendarQaFixture } from "./qa-calendar-fixture.ts";
 import { expectQaText } from "./qa-fixture-title.ts";
 import {
   matchesQaUrlExpectation,
@@ -716,4 +717,10 @@ await test("read-only Mail QA opens the root in explicit sample mode and leaves 
     resolveReadOnlyQaPath({ app: "mail-2", write: "create" }, undefined),
     "/",
   );
+});
+
+await test("Calendar-2 fixtures prepare every writable QA target", () => {
+  assert.equal(shouldPrepareCalendarQaFixture("calendar-2", false), true);
+  assert.equal(shouldPrepareCalendarQaFixture("calendar-2", true), false);
+  assert.equal(shouldPrepareCalendarQaFixture("forms-2", false), false);
 });
