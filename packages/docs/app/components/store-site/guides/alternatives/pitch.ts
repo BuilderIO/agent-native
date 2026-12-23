@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pitchAlternatives: AlternativesGuide = {
   slug: "pitch",
-  lead: "Pitch made good-looking team decks feel easy, and it tells you who read them. Open Slide has a stranger offer: your own AI agent builds the deck, and the result is a folder of files you own. Is that freedom, or just more work?",
+  lead: "**Pitch** can tell you which slide a client lingered on. What would you give up for **Open Slide**, whose terminal version saves the talk as files on your computer?",
   overview:
-    "Pitch for Mac puts a small toolbar above the text you click. Open Slide keeps a formatting panel beside the slide in your browser. **You can change a word by hand in either app.**",
+    "Pitch hosts your deck and tracks visits. **Open Slide lets you publish it on your own site.** Its documentation explains how to export the talk as a web page.",
   original: {
     intro:
       "Pitch is an online presentation app for teams that send decks to investors, clients and partners.",
@@ -76,7 +76,7 @@ export const pitchAlternatives: AlternativesGuide = {
         },
         {
           q: "Will my PowerPoint decks import cleanly into Pitch?",
-          a: "**Yes, mostly, if they’re widescreen.** Text, tables, charts and notes come in. Animations, headers, your own fonts and videos stored in the file don’t. Pitch puts a yellow box wherever something couldn’t come across.",
+          a: "**Check the pictures even in a widescreen deck.** Pitch dropped the telescope photo from our NASA cover and changed the background from black to cream. Pitch also warns that animations and embedded videos won’t come across.",
           sources: [
             [
               "Pitch on importing",
@@ -90,55 +90,21 @@ export const pitchAlternatives: AlternativesGuide = {
   apps: {
     openslide: {
       intro:
-        "Open Slide is a free slide maker where an AI agent writes each slide as code and the finished deck belongs to you.",
-      slides: [
-        {
-          src: "/store-preview/guides/pitch/cover-openslide.webp",
-          alt: "The NASA cover slide open in Open Slide, with page thumbnails on the left and the Format panel on the right.",
-          caption:
-            "Open Slide keeps the pages, the slide and one formatting panel in view.",
-        },
-        {
-          src: "/store-preview/guides/pitch/galaxy-openslide.webp",
-          alt: "A galaxy slide with a white title in the Open Slide editor.",
-          caption:
-            "Open Slide shows each slide at full size while you retype or move things on it.",
-        },
-        {
-          src: "/store-preview/guides/pitch/edit-openslide.webp",
-          alt: "The galaxy slide in Open Slide with one word of the title selected and its font settings open.",
-          caption:
-            "Open Slide lets you click a word and retype or resize it. Installed from a terminal, it also takes comments for your agent.",
-        },
-        {
-          src: "/store-preview/guides/pitch/overview-openslide.webp",
-          alt: "All the slides of the NASA deck in a grid in Open Slide.",
-          caption: "Open Slide’s overview shows the whole deck at once.",
-        },
-        {
-          src: "/store-preview/guides/pitch/presenter-openslide.webp",
-          alt: "Open Slide presenter view with the current slide, the next slide, notes and a timer.",
-          caption:
-            "Open Slide’s presenter view puts the next slide, your notes and a timer in front of you.",
-        },
-        {
-          src: "/store-preview/guides/pitch/export-openslide.webp",
-          alt: "The download menu in Open Slide with web page, PDF and PowerPoint choices.",
-          caption: "Open Slide exports a web page, a PDF or a PowerPoint file.",
-        },
-      ],
+        "Open Slide is a free browser editor. Its terminal version works with an AI agent that writes slides as code.",
+      slides: [],
       review: {
         intro:
-          "With Open Slide, you tell your AI agent what the deck is for, watch it build the pages in your browser and point at what you’d change. It works on your own computer, one person at a time.",
+          "The Store edition opens with a sample deck. For the AI agent, install Open Slide from a terminal.",
         good: [
-          "**You own the whole deck.** It’s a folder of files on your computer, not a page in someone’s service. You can copy it, keep old versions and put it online wherever you like.",
-          "**Feedback goes straight to the one doing the work.** Click a heading, leave a note, and your agent handles all the notes in one go.",
-          "**There’s no paid plan.** Google Fonts, video, PDFs without a watermark and PowerPoint export are all included. PowerPoint export has gaps, though: animations drop out, line breaks get fixed in place, and tables are hard to edit afterwards.",
+          "**Keep your own copies.** The terminal version saves the deck as a folder of files. You can keep earlier drafts and publish the one you like on your own site.",
+          "**You can ask for several edits at once.** Open Slide’s documentation says that in the terminal version you can pin notes to slides and have your agent work through them together.",
+          "**There’s no paid plan.** Google Fonts, video, PDFs without a watermark and PowerPoint export are all included. Users report that PowerPoint exports lose animations and leave tables hard to edit.",
         ],
         bad: [
-          "**You won’t know if anyone read it.** Once you send the deck, that’s it. If you follow up with investors based on who opened what, you’ll miss Pitch on the first day.",
-          "**It isn’t built for a team.** Nobody can join you in a slide. If several people review one deck, it doesn’t even show who left which comment.",
-          "**Check every page yourself.** Your agent can only look at its own slides if it has a browser tool. Without one, text can run past the edge unnoticed. Pitch’s templates make that harder to do.",
+          "**Plan to rebuild old talks.** We found no PowerPoint importer in Open Slide’s 2.6.0 source code. That matters even if your Pitch plan lets you export PowerPoint files.",
+          "**There’s no visit history.** If you follow up with investors based on who opened what, you’ll miss Pitch on the first day.",
+          "**Reviewing as a team is harder.** One user of the self-hosted version found it hard to tell who left each comment.",
+          "**Check every page yourself.** In the terminal version, your agent needs a browser tool to check its slides. Without one, text can run past the edge unnoticed. Pitch’s templates make that harder to do.",
         ],
         quotes: [
           {
@@ -171,7 +137,7 @@ export const pitchAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I keep my brand’s look in Open Slide?",
-            a: "**Yes.** You can add your logo, pick fonts and colors for the whole deck, and save a theme for your agent to follow next time.",
+            a: "**Yes.** Open Slide’s documentation says that in the terminal version you can add your logo, pick fonts and colors for the whole deck, and save a theme for your agent to follow next time.",
             sources: [
               [
                 "Open Slide’s documentation",
@@ -185,7 +151,7 @@ export const pitchAlternatives: AlternativesGuide = {
           },
           {
             q: "Do I have to pay for AI to use Open Slide?",
-            a: "**It depends on your agent.** Open Slide itself is free, and you can edit a deck by hand without AI. To have slides made for you, it uses the Claude Code or Codex login you already have.",
+            a: "**It depends on your agent.** Open Slide itself is free, and you can edit a deck by hand without AI. To have slides made for you, the terminal version uses the Claude Code or Codex login you already have.",
             sources: [
               [
                 "Open Slide’s documentation",

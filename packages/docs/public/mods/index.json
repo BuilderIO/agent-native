@@ -695,7 +695,7 @@
         "id": "photocraft-history",
         "version": 1,
         "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
-        "manifest": "7bb4498840abff8c27da970a80647c7bf24f858bc5cab145ae1f0f3121b66a44",
+        "manifest": "68ad6ff24f71763449c2f241db13cc158850d4f20c37d725fd0786547f30c0b2",
         "patch": "22b3ad8861012460954cb47f156b2aa493764cec0ca7acd845b0844ed2ab8a41",
         "identity": "22b3ad8861012460954cb47f156b2aa493764cec0ca7acd845b0844ed2ab8a41"
       }
@@ -1039,7 +1039,7 @@
         "id": "excalidraw-insert-equation",
         "version": 2,
         "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
-        "manifest": "8afe2f86cf13d725398910409bc074c36b79be3c8d3a1eb979ae526957f4f6d5",
+        "manifest": "dfb7f144038ca024196c3e33ab2e6714fe8fa1e352e3169872fe1626b3d4fad8",
         "patch": "3155e3b96aead1bc350787ba771f52a4e8cc6ade0c997d1c3a163223d7c3a9ad",
         "identity": "3155e3b96aead1bc350787ba771f52a4e8cc6ade0c997d1c3a163223d7c3a9ad"
       }
@@ -1284,7 +1284,7 @@
         "id": "opendaw-select-alternates",
         "version": 1,
         "base": "8984bf5adf302d12e2da3a00200fc24e086d946e",
-        "manifest": "65511cbe08c359d721581f9ae97ba4bbc5841c347c1877b627cb1b276773aec4",
+        "manifest": "937cda04ecc74a6f42643b39f794abb03453a0706132a06822cbe9d06a92b09a",
         "patch": "478a21e74d1753210b2958d0beb2fea2e46895969c736dc2961037bc4d4830a5",
         "identity": "478a21e74d1753210b2958d0beb2fea2e46895969c736dc2961037bc4d4830a5"
       }
@@ -1300,7 +1300,7 @@
         "id": "opendaw-strip-silence",
         "version": 1,
         "base": "8984bf5adf302d12e2da3a00200fc24e086d946e",
-        "manifest": "9c595705dd23a3ac10f461413697c4eb33e8f8a5c0f8f4a8c279715a57f33c53",
+        "manifest": "e0d3d31488d6ccee519acfe977e51a766929fa5b99c8fd807cf729769848fec5",
         "patch": "bc98be18e8e93d83930f5b2790a70903d135f2f9340b2e2fbaaf0991a2ceb5a3",
         "identity": "bc98be18e8e93d83930f5b2790a70903d135f2f9340b2e2fbaaf0991a2ceb5a3"
       }
@@ -1332,7 +1332,7 @@
         "id": "openpencil-merge-shades",
         "version": 1,
         "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
-        "manifest": "d18b1ee140cc030b6a67f1ed53c3af793b1a5b5c7b0f5cad8f732277af0a23c6",
+        "manifest": "e1de602fa96eb9bb8c0552766441059185c08f605b38116a66a256151e0397c6",
         "patch": "e887a7ec447170201511411b2eaa72264e1341f562459f5938b7287dcb651149",
         "identity": "e887a7ec447170201511411b2eaa72264e1341f562459f5938b7287dcb651149"
       }
@@ -1364,7 +1364,7 @@
         "id": "openpencil-simulate-colorblindness",
         "version": 1,
         "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
-        "manifest": "56e3058fd740442b2d9572145c51f33e802e90dde15f8597b5af19ef5508170a",
+        "manifest": "d30bbe42f603ac18ea7bc7cc6606b4176bb78849787ddf2bcee950047b007eaa",
         "patch": "f5cbac918d0c1879b1f53566e0756f6173ac7efc8cf63f1590c07c5e1851b214",
         "identity": "f5cbac918d0c1879b1f53566e0756f6173ac7efc8cf63f1590c07c5e1851b214"
       }
@@ -1380,7 +1380,7 @@
         "id": "openpencil-spacing-guides",
         "version": 2,
         "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
-        "manifest": "ea1223f9a29daf3661beadff3c15c9a1cea9a0a73419b4d9f3f2cf7a8664f1cf",
+        "manifest": "c1bb5b413efa91041ad4b87fa7a83c8537a634802beb0b2236c0ae4b03ee6ddd",
         "patch": "595fbcbfec41fd4625816c6830b2b6bc84c3fd801fae151f76c6e8e42f5892c4",
         "identity": "595fbcbfec41fd4625816c6830b2b6bc84c3fd801fae151f76c6e8e42f5892c4"
       }
@@ -1476,7 +1476,7 @@
         "id": "openslide-speaker-notes",
         "version": 2,
         "base": "94bd950352398dff9066ef6962dc7b26428fdf9b",
-        "manifest": "81cf1640cfdb1072ba057b009e2a241a600e856fe1ed28dfcd7e23675991282f",
+        "manifest": "5c831fa574a6e852a07040a786bd0523f59babea86c25385d30c551d0f24f927",
         "patch": "c1f12283f4366d98a92f272648c6376a2d2ca1cd88a613310494a8893d012f97",
         "identity": "c1f12283f4366d98a92f272648c6376a2d2ca1cd88a613310494a8893d012f97"
       }
@@ -1508,7 +1508,7 @@
         "id": "pdfcraft-find-blanks",
         "version": 1,
         "base": "1955e5635f37405e001a086eb00f06762d3296a7",
-        "manifest": "281f60beb55488d6fed93ca02842c11951d678f1a50184f69d4991ed53da8db2",
+        "manifest": "3ef68a612333add592b523d61e5fb6af0d1f615e43c484f46c42561e3dd97c43",
         "patch": "eb832618d879fbe08bbfefb0589389af28b59149058cefd9608d6775ef74acd3",
         "identity": "eb832618d879fbe08bbfefb0589389af28b59149058cefd9608d6775ef74acd3"
       }
@@ -1908,7 +1908,7 @@
         "id": "excalidraw-tidy-diagram",
         "version": 1,
         "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
-        "manifest": "bfd91762863f7fb77368bbcb733cb49b3a2abd7035207fb72d4c0c327eb5c253",
+        "manifest": "67e927b295cf17fa2f78d55b3bb8538b7589fe616e1467557aa5586f7bcee603",
         "patch": "fddbcdc9796cc38466feda709d3946ed3204c4cc01885bafc15560b698573d72",
         "identity": "fddbcdc9796cc38466feda709d3946ed3204c4cc01885bafc15560b698573d72"
       }
@@ -2460,7 +2460,7 @@
         "id": "wordcraft-find-repeats",
         "version": 1,
         "base": "261c6192c03d90fe6de6ca2ccd4beae37f865159",
-        "manifest": "c1b706c1925864398f3c1175a48288675c05163bee6d6fc08d159f0970344c5f",
+        "manifest": "3ece0e11ea1f854b5242088bed1333cf4d5e68e0123781bb4ed37bf57e50fbc9",
         "patch": "f4b8af0132e5f9cff40b490022b87bf004a478940ca49adaea0b5d8fa0bf368f",
         "identity": "f4b8af0132e5f9cff40b490022b87bf004a478940ca49adaea0b5d8fa0bf368f"
       }
@@ -2476,7 +2476,7 @@
         "id": "wordcraft-check-acronyms",
         "version": 2,
         "base": "261c6192c03d90fe6de6ca2ccd4beae37f865159",
-        "manifest": "eaa12403ef4ee40b91fd8138af5117d6720f4f905c428d755a2d7a0aa214c6e4",
+        "manifest": "06dc5413f61242eaa259914d33a4e309a1b150e86d974d454715d53bc76dcf42",
         "patch": "af0797a1e9d238c9b8a0be964374947b03662250640b31747ac933cc4fec5e8b",
         "identity": "af0797a1e9d238c9b8a0be964374947b03662250640b31747ac933cc4fec5e8b"
       }
@@ -2588,7 +2588,7 @@
         "id": "soundcraft-select-alternates",
         "version": 1,
         "base": "8e700934fd37f74377b21d8625329ac517012e54",
-        "manifest": "68bda4b2fc4894d1bc88dffb167cd885b694d3aebbf183cd41bbf337cc797f4e",
+        "manifest": "a7bdd20f955311056ac56d7af64f11d3f420366938942f6cd4da422857fa7f74",
         "patch": "4f4f89a4cbe80a474e3fcd7d2519360cd879b10b193cb1c1113c12e70f2abf55",
         "identity": "4f4f89a4cbe80a474e3fcd7d2519360cd879b10b193cb1c1113c12e70f2abf55"
       }
@@ -2956,7 +2956,7 @@
         "id": "presenton-flag-overflow",
         "version": 1,
         "base": "604acf2e385e436367ee8179f1a7d47de44394ad",
-        "manifest": "e64ee59dfd8177f41dd1871cdfaae6de71898fd7f158a5e82dabf918207ae034",
+        "manifest": "b6b34b84eac2a34eb1a9ce32760bec3821d30bdcbee7d24af938af2ca4f788a6",
         "patch": "d25021c5621aaff22dc0de286b1698bb341f28e8896ebe39facbdf298eb93ab8",
         "identity": "d25021c5621aaff22dc0de286b1698bb341f28e8896ebe39facbdf298eb93ab8"
       }
@@ -2972,7 +2972,7 @@
         "id": "pireel-import-captions",
         "version": 1,
         "base": "f5a06e00da77573c52b324864a3742f5ca706aa5",
-        "manifest": "9a3ced7fa236cef5d7bca260d439638a6a1a54be6a88a393e3ca561056eb895e",
+        "manifest": "52cebd54f77796775e39f07e46e0d4a5f0e8f28351387850ca3b19797ca17ce3",
         "patch": "d237e1231f639e3680516460d8402644ce26d44dc35a292b390a81bcc8cb03b3",
         "identity": "d237e1231f639e3680516460d8402644ce26d44dc35a292b390a81bcc8cb03b3"
       }

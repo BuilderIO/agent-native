@@ -261,7 +261,7 @@ it.each(reviews)(
       expect(output).not.toContain("Scores marked “so far”");
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
-      photo ? "curves-photoshop-window.webp" : "riviera-photoshop.webp",
+      photo ? "photoshop-brush.webp" : "riviera-photoshop.webp",
     );
     // The review and the alternatives page read the same grade.
     const { score: overall, values } = guideScore(report.score);

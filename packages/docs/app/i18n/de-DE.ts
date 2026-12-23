@@ -263,18 +263,18 @@ const deDE = {
         task: "Stille zwischen Gesangsphrasen entfernen",
         workflow:
           "Klicke mit der rechten Maustaste auf einen Audiobereich und wähle Strip silence. Prüfe die schraffierten Lücken vor dem Anwenden der Bearbeitung. Senke Threshold, um eine leise Silbe zu behalten, erhöhe Min gap für einen kurzen Atemzug und passe Fade an, um die Schnitte weicher zu gestalten. Die übrigen Phrasen bleiben mit den anderen Spuren im Takt.",
-        alt: "Eine Gesangswellenform, geteilt in sechs Phrasen, mit Reglern für Threshold, Min gap und Fade.",
+        alt: "In openDAW liegen sechs einzelne Gesangsclips über durchgehenden Spuren für Begleitgesang, E-Piano, Bass und Schlagzeug.",
         detailAlt:
-          "In openDAW liegen sechs einzelne Gesangsclips über durchgehenden Spuren für Begleitgesang, E-Piano, Bass und Schlagzeug.",
+          "Eine Gesangswellenform, geteilt in sechs Phrasen, mit Reglern für Threshold, Min gap und Fade.",
         link: "Wie Ableton-Nutzer Pausen aus aufgenommenen Clips schneiden",
       },
       "openpencil-merge-shades": {
         task: "Farben in einer Reihe von Icons vereinheitlichen",
         workflow:
           "Wähle die Icon-Rahmen und wähle Edit → Merge shades. OpenPencil vergleicht sichtbare Vollflächen und Konturen und nutzt dann den häufigsten Farbton jeder Gruppe. Prüfe die Konturen vor den Hintergründen. War ein feiner Unterschied gewollt, mache das Zusammenführen in einem Schritt rückgängig.",
-        alt: "Sechs ausgewählte Navigationsicons mit passenden kohlegrauen Hintergründen und weißen Konturen.",
+        alt: "Die sechs ausgewählten Symbolhintergründe in OpenPencil haben jetzt denselben Grauton (#404040).",
         detailAlt:
-          "Die sechs ausgewählten Symbolhintergründe in OpenPencil haben jetzt denselben Grauton (#404040).",
+          "Sechs ausgewählte Navigationsicons mit passenden kohlegrauen Hintergründen und weißen Konturen.",
         link: "Eine Figma-Diskussion zum Bereinigen ähnlicher Farben",
       },
       "openpencil-remap-fonts": {
@@ -319,9 +319,9 @@ const deDE = {
         task: "Leere Rückseiten in einem doppelseitig gescannten PDF finden",
         workflow:
           "Wähle Edit → Pages → Find blank pages. PDFCraft prüft den Scan lokal und markiert vermutete Leerseiten. Sieh dir die markierten Miniaturen nach blassen Unterschriften, Bleistiftspuren oder einem kurzen letzten Absatz an. Wähle Seiten ab, die du behalten musst, bevor du den Rest gemeinsam löschst.",
-        alt: "Der Befehl Find blank pages im Menü mit den PDF-Seitenminiaturen.",
+        alt: "PDFCraft zeigt eine Musterbestellung neben einer leeren gescannten Seite. In der Miniaturansicht sind die Seiten 2, 4 und 6 ausgewählt.",
         detailAlt:
-          "PDFCraft zeigt eine Musterbestellung neben einer leeren gescannten Seite. In der Miniaturansicht sind die Seiten 2, 4 und 6 ausgewählt.",
+          "Der Befehl Find blank pages im Menü mit den PDF-Seitenminiaturen.",
         link: "Wie Acrobat-Nutzer leere Seiten in Scans behandeln",
       },
       "photocraft-separate-texture": {
@@ -529,6 +529,14 @@ const deDE = {
       "audacity-tame-sibilance": "Zischlaute bändigen",
     },
     modSummaries: {
+      "mailspring-check-recipients":
+        "Für bestehende Mailspring-Installationen. Erkenne vor dem Senden, ob deine Antwort an alle geht, und antworte bei Bedarf nur dem Absender.",
+      "mailspring-palette":
+        "Für bestehende Mailspring-Installationen. Gib eine Aktion ein und wende sie auf die ausgewählte Nachricht an.",
+      "mailspring-smart-followups":
+        "Für bestehende Mailspring-Installationen. Finde gesendete Nachrichten ohne Antwort. Verschiebe die Erinnerung oder entwirf mit einem Klick eine Nachfrage.",
+      "mailspring-split-inbox":
+        "Für bestehende Mailspring-Installationen. Konzentriere dich auf persönliche Nachrichten und lies Newsletter später in einer eigenen Ansicht.",
       "drawdb-copy-join":
         "Kopiere den kürzesten SQL-JOIN zwischen zwei Tabellen.",
       "drawdb-find-unindexed-keys":

@@ -77,15 +77,17 @@ it("keeps app links and visible switching advice in the generated guides", async
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
-  // oracle-change: Both editors now show the same alpine lake photo.
+  // oracle-change: Both Mac apps show the same Bug Nebula edit.
   const hero = html
     .split(">")
     .find((image) =>
-      image.includes('src="/store-preview/samples/lake-photocraft.webp"'),
+      image.includes(
+        'src="/store-preview/guides/photocraft/photocraft-color-off.webp"',
+      ),
     );
   expect(hero).toContain('loading="eager"');
   expect(html).toContain("lake-compositor.webp");
-  expect(html).toContain("lake-photoshop-window.webp");
+  expect(html).toContain("photoshop-color-off.webp");
   // oracle-change: A three-way comparison offers both reviews without a single-app hero.
   expect(html).toContain('href="/apps/reviews/photocraft/"');
   expect(html).toContain('href="/apps/reviews/compositor/"');
@@ -130,7 +132,9 @@ it("keeps app links and visible switching advice in the generated guides", async
   // oracle-change: The files now run in both Mac apps, so the grade names each app's count.
   expect(html).toContain("PhotoCraft passed 17 of the 22 files");
   expect(html).toContain("Compositor passed nine");
-  expect(html).toContain("photocraft/editing/README.md");
+  // oracle-change: Feature notes link to the Mac app checks, not the browser study.
+  expect(html).toContain("fieldwork/visual/README.md");
+  expect(html).not.toContain("photocraft/editing/README.md");
   // oracle-change: One support mark accepts primary sources or direct results.
   expect(html).toContain(
     "support confirmed in testing or from project and extension sources",

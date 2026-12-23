@@ -349,8 +349,10 @@ it("gives the same page data the same Overall in the ranking and on the page", (
       review && reviewReport(review).score,
     ].filter((entry) => entry !== undefined);
     expect(pages.length).toBeGreaterThan(0);
+    // oracle-change: MuseScore Studio’s file test can’t run until the Sibelius trial activates.
+    const held = row.id === "musescore" ? "Can’t test yet" : "Not tested";
     const shown = testing.some(({ id }) => id === row.id)
-      ? "Not tested"
+      ? held
       : row.complete
         ? letterGrade(row.score ?? 0) + " · " + display(row.score) + "/100"
         : display(row.score) + "/100 so far";

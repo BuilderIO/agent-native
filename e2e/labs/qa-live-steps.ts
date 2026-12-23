@@ -101,14 +101,17 @@ export async function runStep(
     shot,
   } = runtime;
   if ("ifVisible" in step) {
-    const shown = await page
-      .locator(interpolate(step.ifVisible))
-      .first()
-      .waitFor({ state: "visible", timeout: 5_000 })
-      .then(
-        () => true,
-        () => false,
-      );
+    const ifVisible = interpolate(step.ifVisible);
+    const shown =
+      (await assertMailConnected(page, target.app, { ifVisible }, 5_000)) ??
+      (await page
+        .locator(ifVisible)
+        .first()
+        .waitFor({ state: "visible", timeout: 5_000 })
+        .then(
+          () => true,
+          () => false,
+        ));
     if (shown)
       for (const inner of step.then) await runStep(page, inner, runtime);
     return;

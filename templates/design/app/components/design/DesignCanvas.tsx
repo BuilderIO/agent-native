@@ -236,6 +236,7 @@ import {
 import {
   BRIDGE_READINESS_PROBE_ATTEMPTS,
   BRIDGE_READINESS_PROBE_INTERVAL_MS,
+  isBeginTextEditFor,
   PENDING_TEXT_EDIT_TIMEOUT_MS,
   routePendingTextEditKey,
   schedulePendingTextEditActivation,
@@ -2053,12 +2054,9 @@ export function DesignCanvas({
   );
   const dropQueuedBeginTextEdit = useCallback((nodeId: string) => {
     pendingOneShotMessagesRef.current =
-      pendingOneShotMessagesRef.current.filter((message) => {
-        const queued = message as { type?: unknown; nodeId?: unknown } | null;
-        return !(
-          queued?.type === "begin-text-edit" && queued.nodeId === nodeId
-        );
-      });
+      pendingOneShotMessagesRef.current.filter(
+        (message) => !isBeginTextEditFor(message, nodeId),
+      );
   }, []);
   const postOneShotBridgeMessage = useCallback(
     (message: unknown) => {
@@ -6509,7 +6507,7 @@ export function DesignCanvas({
           insertText,
           ...(commitImmediately ? { commitImmediately: true } : {}),
         });
-        if (owner) {
+        if (owner && isTextCreation) {
           onPendingTextCaptureCancel(owner, nodeId, () => {
             dropQueuedBeginTextEdit(nodeId);
             iframeRef.current?.contentWindow?.postMessage(
@@ -6526,6 +6524,13 @@ export function DesignCanvas({
       }
       const cancelTimer = schedulePendingTextEditActivation(
         () => {
+          const alreadyQueued = pendingOneShotMessagesRef.current.some(
+            (message) => isBeginTextEditFor(message, nodeId),
+          );
+          if (alreadyQueued) {
+            probeBridgeReadinessUntilDrained();
+            return;
+          }
           postOneShotBridgeMessage({
             type: "begin-text-edit",
             nodeId,
@@ -6558,7 +6563,11 @@ export function DesignCanvas({
       if (owner) onPendingTextCaptureCancel(owner, nodeId, cancelRequest);
       return true;
     },
-    [dropQueuedBeginTextEdit, postOneShotBridgeMessage],
+    [
+      dropQueuedBeginTextEdit,
+      postOneShotBridgeMessage,
+      probeBridgeReadinessUntilDrained,
+    ],
   );
   const beginTextEditRef = useRef(beginTextEdit);
   beginTextEditRef.current = beginTextEdit;
