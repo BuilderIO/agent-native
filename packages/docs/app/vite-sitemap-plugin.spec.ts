@@ -123,11 +123,12 @@ describe("docs agent web generation", () => {
     const rows = index
       ?.split("\n")
       .filter((line) => / compared with /.test(line));
-    expect(rows).toHaveLength(64);
+    // oracle-change: LibreCAD, QCAD Community, ArmorPaint and Material Maker now have a place in the ranking.
+    expect(rows).toHaveLength(68);
     const speeds = benchmarkRows().some((row) => row.performance !== null);
     expect(
       rows?.filter((line) => line.includes("; Performance · ")),
-    ).toHaveLength(speeds ? 64 : 0);
+    ).toHaveLength(speeds ? 68 : 0);
     const held = rows?.filter((line) => line.includes("File test in progress"));
     expect(held).toHaveLength(4);
     expect(held?.join()).not.toMatch(/; (User feedback|Compatibility) · /);

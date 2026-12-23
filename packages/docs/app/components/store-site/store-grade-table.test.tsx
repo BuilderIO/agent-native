@@ -717,9 +717,7 @@ it("shows ungraded user feedback once there are enough reports for a bar", () =>
           love: "",
           miss: "",
           href: "",
-          sources: [
-            { label: "Reddit", href: "", date: "", counts: [positive, 5, 5] },
-          ],
+          sources: [{ label: "Reddit", href: "", counts: [positive, 5, 5] }],
         }}
       />,
     );
