@@ -3,13 +3,15 @@ import {
   closeSync,
   realpathSync,
   existsSync,
+  fstatSync,
   mkdirSync,
   openSync,
+  readFileSync,
   rmSync,
 } from "node:fs";
 import { basename, join } from "node:path";
 
-import { check, command, json, save, withLease } from "./runtime.ts";
+import { check, command, Failure, json, save, withLease } from "./runtime.ts";
 import { toolEnvironment } from "./toolchain.ts";
 
 const codeIdentity = {
@@ -62,6 +64,7 @@ function buildStep(
   check(env.HOME, "Missing build home");
   const log = join(env.HOME, "an-mod-build.log");
   const fd = openSync(log, "a", 0o600);
+  const start = fstatSync(fd).size;
   try {
     const [program, ...rest] = args;
     check(program, "Missing build command");
@@ -78,7 +81,22 @@ function buildStep(
       );
       return;
     }
-    check(result.status === 0, title + " failed. See " + log, 1);
+    if (result.status === 0) return;
+    // Build scripts look up releases anonymously, which GitHub limits by address.
+    const output = readFileSync(log).subarray(start).toString();
+    const limited =
+      /api\.github\.com/.test(output) &&
+      /Request failed: (403|429)|rate limit/i.test(output);
+    throw new Failure(
+      1,
+      title +
+        " failed. " +
+        (limited
+          ? "GitHub's hourly download limit was reached. Wait an hour or set GITHUB_TOKEN, then try again. "
+          : "") +
+        "See " +
+        log,
+    );
   } finally {
     closeSync(fd);
   }

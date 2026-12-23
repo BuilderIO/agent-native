@@ -2186,7 +2186,13 @@ if [ "$1" = --version ]; then echo 12.26.0; exit; fi
 [ "$GIT_CONFIG_GLOBAL" = /dev/null ] || exit 4
 echo "$*" >> "$TEST_ROOT/steps"
 case "$*" in
-  'install --frozen-lockfile') mkdir -p node_modules ;;
+  'install --frozen-lockfile')
+    if [ -e "$TEST_ROOT/limited" ]; then
+      echo 'GET https://api.github.com/repos/x/releases'
+      echo 'Error: Request failed: 403'
+      exit 1
+    fi
+    mkdir -p node_modules ;;
   'run electron')
     bundle=".build/electron/My Code.app/Contents"
     mkdir -p "$bundle/MacOS"
@@ -2205,6 +2211,10 @@ esac
     { mode: 0o755 },
   );
   const args = ["open", "vscode", "--foreground"];
+  writeFileSync(join(home, "limited"), "");
+  assert.match(call(args, 1).error, /GitHub's hourly download limit/);
+  rmSync(join(home, "limited"));
+  rmSync(join(home, "steps"));
   const result = call(args);
   assert.equal(result.state, "closed");
   assert.deepEqual(

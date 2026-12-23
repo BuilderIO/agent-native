@@ -61,6 +61,9 @@ jobs:
           package-manager-cache: false
       - name: Build CLI and verify normal macOS launches
         shell: bash
+        env:
+          # Read-only. Shared runner addresses exhaust GitHub's anonymous API limit.
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -eo pipefail
           unset AN_MOD_TEST_PROFILE

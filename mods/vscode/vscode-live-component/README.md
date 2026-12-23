@@ -7,7 +7,7 @@ Hold **Command** and drag a number in a React component. Watch the rendered resu
 
 ## Install on macOS
 
-Allow **12 GiB of free disk space** as a planning estimate and **several minutes** for the first build. The CLI compiles [Code - OSS 1.151.1](https://github.com/microsoft/vscode/tree/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d) from source under its MIT license. You need internet access, Git with an author identity, Node.js 22.18 or newer, npm and Xcode Command Line Tools. The build uses Node 24 and pnpm 12.26.0, which the CLI caches through npm if needed.
+Allow **12 GiB of free disk space** as a planning estimate and **several minutes** for the first build. The CLI compiles [Code - OSS 1.151.1](https://github.com/microsoft/vscode/tree/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d) from source under its MIT license. You need internet access, Git with an author identity, Node.js 22.18 or newer, npm and Xcode Command Line Tools. The build uses Node 24 and pnpm 12.26.0, which the CLI caches through npm if needed. The build also downloads files from GitHub. If it reports GitHub's hourly download limit, wait an hour or set `GITHUB_TOKEN`, then run the command again.
 
 ```sh
 npx an-mod@latest vscode vscode-live-component
