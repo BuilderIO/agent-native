@@ -209,7 +209,7 @@ session.orgId → AGENT_ORG_ID → SQL row scoping
 
 ### ユーザーごとのスコープ (`owner_email`)
 
-ユーザー固有のデータを含むすべてのテーブルには、`owner_email` テキスト列が必要です\*\*。キャメルケースの Drizzle プロパティ名を使用します — `accessFilter` は `resourceTable.ownerEmail` と読み取られます:
+ユーザー固有のデータを含むすべてのテーブルには、`owner_email` テキスト列が**必要です**。キャメルケースの Drizzle プロパティ名を使用します — `accessFilter` は `resourceTable.ownerEmail` と読み取られます:
 
 ```ts
 import {
