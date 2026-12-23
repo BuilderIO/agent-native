@@ -275,6 +275,7 @@ it.each(reviews)(
     expect(html + md).not.toMatch(
       /(id|value)="performance"|href="#performance"|340 MB|four tenths|three times as long|Launch to Open dialog|Duplicate a layer|Save a layered PSD|Write PNG after Save/,
     );
+    expect(html + md).not.toContain("large-psd.md");
   },
 );
 it("does not route unknown apps to a default review", () => {

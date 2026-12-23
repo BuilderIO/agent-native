@@ -506,7 +506,9 @@ export const featuresText = (original?: string) =>
 const soFarNote = "Scores marked “so far” use only the grades we have.";
 /** What to know before reading the ranking, while some scores are unfinished. */
 export const rankingNote = ({ ranked }: ReturnType<typeof rankApps>) =>
-  ranked.some((row) => !row.complete) ? soFarNote : undefined;
+  ranked.some((row) => row.rank !== null && !row.complete)
+    ? soFarNote
+    : undefined;
 
 const ours = "Agent-Native ";
 // "Agent-Native Clips and Design" reads better than the full name twice.

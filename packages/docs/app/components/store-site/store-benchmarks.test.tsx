@@ -438,6 +438,11 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(value("Brave")).toBe(development("Brave")?.score);
   slide("Compatibility");
   expect(weights()).toEqual([0, 100, 0]);
+  // oracle-change: Apps without a file grade have no rank at this weight.
+  expect(view.container.textContent).not.toContain(
+    "ranked apps that need a file test",
+  );
+  expect(view.container.textContent).not.toContain("Scores marked “so far”");
   expect(value("GridCraft")).toBeCloseTo(30, 0);
   // oracle-change: With all the weight on a grade it doesn’t have, an app goes last without a rank or a score.
   // oracle-change: Compositor has a file grade now, so FilmCraft stands in for it.
