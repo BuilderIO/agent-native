@@ -2,7 +2,7 @@
 
 Updated December 2026 · [Diagram benchmark](#diagram-benchmark) · [Prompt](#one-prompt-two-diagrams) · [Feature checks](#feature-checks) · [Workflow tests and community feedback](fieldwork/README.md) · [Scorecards](#reading-the-alternatives-scorecards)
 
-A check indicates support confirmed by an official reference or a hands-on result. Expand a feature on the site for the evidence. A mod gets its own link. A partial result names the limitation. Unknown means we could not confirm support. The [method page](https://www.agent-native.com/oss-benchmarks/methodology/) explains how those results become grades.
+A check indicates support confirmed by an official reference or a hands-on result. Expand a feature on the site for the evidence. A mod gets its own link. A partial result names the limitation. Unknown means we could not confirm support. The [method page](https://www.agent-native.com/oss-benchmarks/methodology/?utm_source=github&utm_medium=referral&utm_content=store-evidence-readme) explains how those results become grades.
 
 ## How we grade PhotoCraft
 
@@ -120,7 +120,7 @@ See the [LibreOffice replay and 60 results](libreoffice/README.md) and [GenOffic
 
 ## Reading the alternatives scorecards
 
-The [method page](https://www.agent-native.com/oss-benchmarks/methodology/) has the current rules for every grade, for Overall and for places in the ranking. These notes cover only what it leaves out.
+The [method page](https://www.agent-native.com/oss-benchmarks/methodology/?utm_source=github&utm_medium=referral&utm_content=store-evidence-readme) has the current rules for every grade, for Overall and for places in the ranking. These notes cover only what it leaves out.
 
 - **Customization.** “Full source” means you can edit the app’s source code. “Extensions” covers documented extensions, scripting or APIs. “Settings” covers settings or templates. Check the [specific examples and sources](customization.json). For a Store mod, follow the link under the product. Source access alone does not guarantee redistribution rights.
 - **Median time.** Compare medians on a shared scale only for matched tasks. Show unmatched observations separately. Check the input method, versions and timing boundaries before interpreting differences.
