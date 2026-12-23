@@ -52,11 +52,13 @@ import {
 
 import { getComposerDraftKey } from "../../../composer/draft-key.js";
 import { ComposerRuntimeAdaptersProvider } from "../../../composer/runtime-adapters.js";
+import englishMessages from "../../i18n/catalogs/en-US.js";
 import {
   AgentActivityItem,
   AgentInteractionItem,
   AgentKitChat as AgentKitChatImplementation,
   AgentMessageActions,
+  AgentRunFailure,
 } from "./components.js";
 import { AgentKitProvider } from "./context.js";
 
@@ -1113,10 +1115,116 @@ describe("AgentKitChat interactions", () => {
     }
   });
 
+  it.each(["missing attachment", "tied earlier id", "tied later id"] as const)(
+    "withholds a lease-loss successor for %s",
+    async (reason) => {
+      const threadId = "lease-loss-reload";
+      const startedAt = "2026-10-05T00:00:00.000Z";
+      const error = {
+        code: "aborted_execution_lease_lost",
+        message: "Run interrupted.",
+        retryable: false,
+      };
+      const failed = {
+        id: "run-m",
+        threadId,
+        status: "failed" as const,
+        startedAt,
+        lastSequence: 2,
+        error,
+      };
+      const continueRun = vi.fn(async () => ({ runId: "unexpected" }));
+      const client = new AgentKitClient({
+        transport: {
+          async startRun() {
+            return { runId: "unexpected" };
+          },
+          async *subscribeToRun() {},
+          async cancelRun() {},
+          continueRun,
+          async getThreadSnapshot() {
+            return {
+              id: threadId,
+              createdAt: startedAt,
+              updatedAt: startedAt,
+              runs:
+                reason === "missing attachment"
+                  ? [failed]
+                  : [
+                      failed,
+                      {
+                        id: reason === "tied earlier id" ? "run-a" : "run-z",
+                        threadId,
+                        status: "completed",
+                        startedAt,
+                        lastSequence: 2,
+                      },
+                    ],
+              messages: [
+                {
+                  id: "source",
+                  role: "user",
+                  metadata: { custom: { submittedRunId: "run-m" } },
+                  status: "complete",
+                  parts:
+                    reason === "missing attachment"
+                      ? [
+                          {
+                            type: "file",
+                            name: "lost.png",
+                            mediaType: "image/png",
+                          },
+                        ]
+                      : [{ type: "text", text: "Keep working" }],
+                },
+              ],
+            };
+          },
+        },
+      });
+      await client.loadThread(threadId);
+      const container = document.createElement("div");
+      const root = createRoot(container);
+      try {
+        await act(async () => {
+          root.render(
+            <AgentKitProvider controller={client} threadId={threadId}>
+              <AgentRunFailure
+                error={error}
+                threadId={threadId}
+                runId={failed.id}
+              />
+            </AgentKitProvider>,
+          );
+        });
+        expect(container.querySelector(".agentkit-run-failure")).not.toBeNull();
+        expect(container.textContent).toContain(
+          "Unsaved output may be missing.",
+        );
+        expect(container.textContent).not.toContain(error.message);
+        expect(container.textContent).not.toContain("Continue");
+        const attachmentGuidance =
+          englishMessages["recovery.leaseAttachmentUnavailable"];
+        expect(container.textContent.includes(attachmentGuidance)).toBe(
+          reason === "missing attachment",
+        );
+        expect(continueRun).not.toHaveBeenCalled();
+      } finally {
+        await act(async () => root.unmount());
+        await client.dispose();
+      }
+    },
+  );
+
   it.each([
-    ["resumes the stopped run's turn", true],
-    ["says so when the run can no longer be continued", false],
-  ])("Continue on a stopped run %s", async (_, accepted) => {
+    ["resumes the stopped run's turn", true, "stale_run"],
+    [
+      "starts a successor only on click after lease loss",
+      true,
+      "aborted_execution_lease_lost",
+    ],
+    ["says so when the run can no longer be continued", false, "stale_run"],
+  ] as const)("Continue on a stopped run %s", async (_, accepted, code) => {
     const continueRun = vi.fn(
       async (
         _input: Parameters<NonNullable<AgentTransport["continueRun"]>>[0],
@@ -1143,9 +1251,9 @@ describe("AgentKitChat interactions", () => {
           sequence: 2,
           type: "run.failed",
           error: {
-            code: "stale_run",
+            code,
             message: "The agent stopped before it could finish.",
-            retryable: true,
+            retryable: code === "stale_run",
           },
         };
       },
@@ -1176,12 +1284,20 @@ describe("AgentKitChat interactions", () => {
     try {
       await act(async () => {
         root.render(
-          <AgentKitProvider controller={client} threadId="thread-continue">
+          <AgentKitProvider
+            controller={client}
+            threadId="thread-continue"
+            labels={{ runLeaseLost: "Unsaved output may be missing." }}
+          >
             <AgentKitChat composer={false} />
           </AgentKitProvider>,
         );
         await Promise.resolve();
       });
+      expect(
+        container.textContent.includes("Unsaved output may be missing."),
+      ).toBe(code === "aborted_execution_lease_lost");
+      expect(continueRun).not.toHaveBeenCalled();
       expect(continueButton()).toBeDefined();
 
       await act(async () => {

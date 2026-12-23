@@ -164,6 +164,8 @@ const chatMocks = vi.hoisted(() => ({
   writeClipboardText: vi.fn(),
   callAction: vi.fn(),
   control: {
+    canContinueRun: false,
+    continueRun: vi.fn(async (_runId: string) => undefined),
     sendMessage: vi.fn(async () => undefined),
     queueMessage: vi.fn(async () => undefined),
     resolveConnectionRequest: vi.fn(async () => undefined),
@@ -1252,6 +1254,8 @@ beforeEach(() => {
   chatMocks.planCalloutProps = null;
   chatMocks.useRealPlanCallout = false;
   chatMocks.failureError = { code: "test-error", message: "Run failed" };
+  chatMocks.control.canContinueRun = false;
+  chatMocks.control.continueRun.mockClear();
   chatMocks.failureCopies = 1;
   chatMocks.failureRunIds = ["run-1"];
   chatMocks.connectionError = null;
@@ -12290,6 +12294,71 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(chatMocks.control.uploadFiles).not.toHaveBeenCalled();
   });
 
+  it.each(["linked", "missing"] as const)(
+    "uses only the %s original prompt when retrying a failed successor",
+    async (source) => {
+      const original = {
+        type: "file",
+        name: "original.csv",
+        mediaType: "text/csv",
+        fileId: "original-file",
+      };
+      const sourceMessage = {
+        id: "restored-prompt",
+        role: "user",
+        parts: [{ type: "text", text: "Retry the original export" }, original],
+        metadata: {
+          custom: { submittedRunId: "run-1", agentKitMessageId: "source" },
+        },
+      };
+      chatMocks.failureRunIds = ["run-2"];
+      chatMocks.failureError = {
+        code: "runtime_error",
+        message: "Run failed",
+        retryable: true,
+      };
+      chatMocks.thread.runs = {
+        "run-2": {
+          id: "run-2",
+          status: "failed",
+          continuationPromptId: "source",
+        },
+      };
+      chatMocks.thread.messages = [
+        ...(source === "linked" ? [sourceMessage] : []),
+        {
+          id: "refused-prompt",
+          role: "user",
+          parts: [
+            { type: "text", text: "A separate request" },
+            { ...original, name: "other.csv", fileId: "other-file" },
+          ],
+          metadata: { custom: { agentNativeRunNotStarted: true } },
+        },
+      ];
+      await mount(baseProps());
+
+      await act(async () => {
+        chatMocks.failureProps.onRetry?.();
+        await Promise.resolve();
+      });
+
+      expect(
+        chatMocks.control.sendMessage.mock.calls.map(([input]) => ({
+          text: input.text,
+          attachments: input.attachments,
+        })),
+      ).toEqual(
+        source === "linked"
+          ? [{ text: "Retry the original export", attachments: [original] }]
+          : [],
+      );
+      expect(typeof chatMocks.failureProps.onRetry).toBe(
+        source === "linked" ? "function" : "undefined",
+      );
+    },
+  );
+
   it("resends the resized vision image from its durable URL when retrying", async () => {
     const originalUrl = "https://files.example.test/reference.png";
     const resizedAttachment = {
@@ -13283,6 +13352,163 @@ describe("AgentKitAssistantChat host behavior", () => {
       startedAt: "2026-10-01T00:01:00.000Z",
     },
   };
+
+  const leaseSource = {
+    id: "lease-source",
+    role: "user",
+    parts: [{ type: "text", text: "Continue this turn" }],
+    metadata: { custom: { submittedRunId: "run-1" } },
+  };
+
+  it.each(["live", "reloaded"])(
+    "offers only a user-started successor for a %s lease loss",
+    async (source) => {
+      chatMocks.control.canContinueRun = true;
+      chatMocks.failureError = {
+        code: "aborted_execution_lease_lost",
+        message:
+          source === "live"
+            ? "The server lost track of the run."
+            : "Run interrupted.",
+        retryable: false,
+      };
+      chatMocks.thread.runs = { "run-1": failedThenLaterRun["run-1"] };
+      chatMocks.thread.messages = [leaseSource];
+      await mount(baseProps());
+      expect(chatMocks.failureProps.info).toMatchObject({
+        message: "agentChat.recovery.leaseLost",
+        recoverable: false,
+      });
+      expect(chatMocks.failureProps.onContinue).toBeUndefined();
+      expect(chatMocks.control.continueRun).not.toHaveBeenCalled();
+      await act(async () => {
+        chatMocks.failureProps.onStartSuccessor();
+      });
+      expect(chatMocks.control.continueRun).toHaveBeenCalledTimes(1);
+      expect(chatMocks.control.continueRun).toHaveBeenCalledWith("run-1");
+      expect(chatMocks.control.sendMessage).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([
+    "unsupported",
+    "superseded",
+    "running",
+    "missing attachment",
+    "metadata-only image",
+    "unknown source",
+    "tied earlier id",
+    "tied later id",
+  ])("does not offer a lease loss successor when %s", async (reason) => {
+    chatMocks.control.canContinueRun = reason !== "unsupported";
+    chatMocks.failureError = {
+      code: "aborted_execution_lease_lost",
+      message: "Run interrupted.",
+      retryable: false,
+    };
+    chatMocks.thread.runs =
+      reason === "superseded"
+        ? failedThenLaterRun
+        : {
+            "run-1": {
+              ...failedThenLaterRun["run-1"],
+              status: reason === "running" ? "running" : "failed",
+            },
+          };
+    if (reason.startsWith("tied")) {
+      const id = reason === "tied earlier id" ? "run-0" : "run-2";
+      chatMocks.thread.runs = {
+        ...chatMocks.thread.runs,
+        [id]: {
+          ...failedThenLaterRun["run-2"],
+          id,
+          startedAt: failedThenLaterRun["run-1"].startedAt,
+        },
+      };
+    }
+    chatMocks.thread.messages =
+      reason === "unknown source" ? [] : [leaseSource];
+    if (reason === "metadata-only image")
+      chatMocks.thread.messages = [
+        {
+          ...leaseSource,
+          metadata: {
+            custom: {
+              submittedRunId: "run-1",
+              agentNativeRetryRequestAttachments: [
+                {
+                  type: "image",
+                  name: "reference.png",
+                  url: "https://files.example.test/reference.png",
+                },
+              ],
+            },
+          },
+        },
+      ];
+    if (reason === "missing attachment")
+      chatMocks.thread.messages = [
+        {
+          id: "attachment",
+          metadata: { custom: { submittedRunId: "run-1" } },
+          role: "user",
+          parts: [{ type: "file", name: "lost.png", mediaType: "image/png" }],
+        },
+      ];
+    await mount(baseProps());
+    expect(chatMocks.failureProps.leaseAttachmentUnavailable).toBe(
+      reason === "missing attachment" || reason === "metadata-only image",
+    );
+    expect(chatMocks.failureProps.onStartSuccessor).toBeUndefined();
+    expect(chatMocks.failureProps.onContinue).toBeUndefined();
+    expect(chatMocks.control.continueRun).not.toHaveBeenCalled();
+    expect(chatMocks.control.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it.each([true, false])(
+    "uses only the lease-linked message for file guidance when its file is unavailable (%s)",
+    async (missingOriginal) => {
+      chatMocks.control.canContinueRun = true;
+      chatMocks.failureError = {
+        code: "aborted_execution_lease_lost",
+        message: "Run interrupted.",
+        retryable: false,
+      };
+      chatMocks.thread.runs = { "run-1": failedThenLaterRun["run-1"] };
+      chatMocks.thread.messages = [
+        {
+          ...leaseSource,
+          metadata: {
+            custom: {
+              submittedRunId: "run-1",
+              agentNativeRetryAttachmentsUnavailable: missingOriginal,
+            },
+          },
+        },
+        {
+          id: "later-refused",
+          role: "user",
+          metadata: {
+            custom: {
+              agentNativeRunNotStarted: true,
+              agentNativeRetryAttachmentsUnavailable: !missingOriginal,
+            },
+          },
+          parts: [{ type: "text", text: "Unrelated prompt" }],
+        },
+      ];
+
+      await mount(baseProps());
+      expect(chatMocks.failureProps.leaseAttachmentUnavailable).toBe(
+        missingOriginal,
+      );
+      expect(typeof chatMocks.failureProps.onStartSuccessor).toBe(
+        missingOriginal ? "undefined" : "function",
+      );
+      expect(chatMocks.control.continueRun).not.toHaveBeenCalled();
+      expect(chatMocks.control.sendMessage).not.toHaveBeenCalled();
+    },
+  );
 
   it("keeps an ordinary failure with Retry when a different run is retried", async () => {
     chatMocks.failureError = { code: "test-error", message: "Run failed" };

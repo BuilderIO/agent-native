@@ -40,6 +40,7 @@ import {
   createCapabilityUnsupportedError,
   agentEventSequenceEnd,
   isAgentKitProtocolVersion,
+  isPersistableAttachmentUrl,
   negotiateAgentKitProtocolVersion,
   AgentProtocolValidationError,
   parseAgentEvent,
@@ -52,6 +53,10 @@ import {
   persistableFilePart,
 } from "@agent-native/agentkit/protocol";
 
+import {
+  EXECUTION_LEASE_LOST_ABORT_REASON,
+  EXECUTION_LEASE_LOST_ERROR,
+} from "../../agent/abort-reasons.js";
 import {
   failedRunIdsWithError,
   isRenderedRunNotStartedNotice,
@@ -559,6 +564,12 @@ function runLifecycleError(
     ...(terminalReason ? { terminalReason } : {}),
     ...(abortReason ? { abortReason } : {}),
   };
+  if (
+    sqlStatus === "aborted" &&
+    normalizedAbortReason === EXECUTION_LEASE_LOST_ABORT_REASON
+  ) {
+    return { ...EXECUTION_LEASE_LOST_ERROR, metadata };
+  }
   return {
     code,
     message:
@@ -578,6 +589,13 @@ function mergeRunErrors(
 ): AgentError | undefined {
   if (!row || !live) return row;
   const metadata = { ...row.metadata, ...live.metadata };
+  // A persisted generic assistant failure must not restore retryability.
+  if (
+    row.code === EXECUTION_LEASE_LOST_ERROR.code ||
+    live.code === EXECUTION_LEASE_LOST_ERROR.code
+  ) {
+    return { ...EXECUTION_LEASE_LOST_ERROR, metadata };
+  }
   return {
     ...row,
     ...live,
@@ -2222,26 +2240,14 @@ function assistantMessageIdsByRun(
 }
 
 function persistedFileUrl(url?: string): string | undefined {
+  // Keep the exact spelling used by persistableFilePart for unique matching.
   if (
-    !url ||
-    /[\u0000-\u0020\u007f]/.test(url) ||
-    /[?#]/.test(url) ||
-    !URL.canParse(url)
-  ) {
+    !isPersistableAttachmentUrl(url) ||
+    /[\u0000-\u0020\u007f#]/.test(url) ||
+    url.endsWith("?")
+  )
     return undefined;
-  }
-  const parsed = new URL(url);
-  if (
-    parsed.protocol !== "https:" ||
-    !parsed.hostname ||
-    parsed.username ||
-    parsed.password ||
-    parsed.search ||
-    parsed.hash
-  ) {
-    return undefined;
-  }
-  return parsed.href;
+  return url;
 }
 
 function persistedRetryRequestAttachments(value: unknown): Array<{
@@ -2337,6 +2343,19 @@ function restoredHistoryEvent(value: unknown, path: string): unknown {
 const MAX_PERSISTED_EVENT_OMISSION_RANGE = 256;
 const MAX_PERSISTED_EVENT_PREFIX_RANGES = 4_096;
 
+function selectionValue(candidate: unknown): string | undefined {
+  if (
+    typeof candidate !== "string" ||
+    candidate.length === 0 ||
+    candidate.length > 256 ||
+    /[\u0000-\u001f]/.test(candidate) ||
+    /^data:/i.test(candidate.trim())
+  ) {
+    return undefined;
+  }
+  return candidate;
+}
+
 function persistedHistoryEvents(events: AgentEvent[] = []): AgentEvent[] {
   const persisted: AgentEvent[] = [];
   const seenRuns = new Set<string>();
@@ -2409,7 +2428,16 @@ function persistedHistoryEvents(events: AgentEvent[] = []): AgentEvent[] {
       continue;
     }
     if (event.type === "run.failed") {
+      // A successor still answers the initiating message. Retain only the
+      // adapter's bounded message ID, never arbitrary terminal metadata.
+      const source =
+        event.error.code === EXECUTION_LEASE_LOST_ERROR.code
+          ? selectionValue(event.metadata?.["x-agent-native.startMessageId"])
+          : undefined;
       persisted.push({
+        ...(source
+          ? { metadata: { "x-agent-native.startMessageId": source } }
+          : {}),
         ...base(),
         type: event.type,
         error: persistedError(event.error),
@@ -2755,8 +2783,36 @@ function persistedMessageMetadata(
   const retryRequestAttachments = persistedRetryRequestAttachments(
     custom?.agentNativeRetryRequestAttachments,
   );
+  const submittedRunId = selectionValue(custom?.submittedRunId);
+  const submittedTurnId = selectionValue(custom?.submittedTurnId);
+  const requestImages = custom?.agentNativeRetryRequestAttachments;
+  const unavailable =
+    custom?.agentNativeRetryAttachmentsUnavailable === true ||
+    (requestImages !== undefined &&
+      (!Array.isArray(requestImages) ||
+        requestImages.length !== retryRequestAttachments.length ||
+        requestImages.some((image) => {
+          const item = asRecord(image);
+          return (
+            typeof item?.url !== "string" ||
+            !persistedFileUrl(item.url) ||
+            (item.referenceUrl !== undefined &&
+              (typeof item.referenceUrl !== "string" ||
+                !persistedFileUrl(item.referenceUrl)))
+          );
+        }))) ||
+    message.parts.some((part) => {
+      if (part.type !== "file") return false;
+      const stored = persistableFilePart(part);
+      return !stored.url && !stored.fileId && !stored.omitted;
+    });
   const keptCustom = {
     ...refusedCustom,
+    ...(message.role === "user" && submittedRunId ? { submittedRunId } : {}),
+    ...(message.role === "user" && submittedTurnId ? { submittedTurnId } : {}),
+    ...(message.role === "user" && unavailable
+      ? { agentNativeRetryAttachmentsUnavailable: true }
+      : {}),
     ...(typeof answeredRunId === "string" && answeredRunId
       ? { agentNativeRecoveryOfRunId: answeredRunId }
       : {}),
@@ -2765,18 +2821,6 @@ function persistedMessageMetadata(
           agentNativeRetryRequestAttachments: retryRequestAttachments,
         }
       : {}),
-  };
-  const selectionValue = (candidate: unknown): string | undefined => {
-    if (
-      typeof candidate !== "string" ||
-      candidate.length === 0 ||
-      candidate.length > 256 ||
-      /[\u0000-\u001f]/.test(candidate) ||
-      /^data:/i.test(candidate.trim())
-    ) {
-      return undefined;
-    }
-    return candidate;
   };
   const model = selectionValue(metadata?.model);
   const engine = selectionValue(metadata?.engine);
