@@ -112,6 +112,67 @@ it("shows a Performance column only once an app in the ranking has a speed grade
   expect(headers(83).join()).toContain("Performance");
 });
 
+it("draws the same empty track on every weight", () => {
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  const tracks = view.getAllByRole("slider").map((slider) => {
+    expect(slider.style.accentColor).toBe("");
+    return /color-mix\([^)]*\)[^)]*\)/
+      .exec(slider.getAttribute("style") ?? "")?.[0]
+      .split(" calc")[0];
+  });
+  expect(tracks[0]).toContain("--b-text-primary");
+  expect(new Set(tracks).size).toBe(1);
+});
+
+it("counts only the apps with a score at the chosen weights", () => {
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  const text = () => view.container.textContent;
+  const compatibility = () =>
+    fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
+      target: { value: "100" },
+    });
+  expect(text()).toContain("Showing 12 of 60 ranked apps");
+  compatibility();
+  const scored = chart(view).length;
+  expect(scored).toBeLessThan(12);
+  expect(text()).toContain(
+    `${scored} of 60 apps have a score with these weights.`,
+  );
+  fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
+  expect(chart(view)).toEqual([]);
+  expect(text()).toContain(
+    "None of these apps has a grade in the categories you gave weight to.",
+  );
+  fireEvent.click(view.getByRole("button", { name: "Reset" }));
+  expect(text()).not.toContain("None of these apps");
+});
+
+it("shows how many months are behind a Development grade", () => {
+  const rows = benchmarkRows();
+  const view = show(<StoreBenchmarks rows={rows} />);
+  const line = (app: string) =>
+    view
+      .getByRole("link", { name: new RegExp("^" + app + " Compared") })
+      .closest("tr")?.textContent;
+  expect(line("Brave")).toContain("12 of 12 months");
+  expect(line("PhotoCraft")).toContain("1 of 1 month");
+  for (const id of ["rustyfiles", "materialcraft"])
+    expect(rows.find((row) => row.id === id)?.whyMissing.Development).toBe(
+      "It hasn’t been out for a full month yet.",
+    );
+});
+
+it("shows only the grades that count for an app on hold", () => {
+  const rows = benchmarkRows();
+  expect(
+    rows.some(({ testing, feedback }) => testing && feedback !== null),
+  ).toBe(true);
+  const { testing } = rankApps(rows.map(guideScore));
+  expect(testing.length).toBe(4);
+  for (const { values } of testing)
+    expect([values[1], values[2], values[4]]).toEqual([null, null, null]);
+});
+
 it("links to every guide, including comparisons outside the ranked sample", () => {
   const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
   const guides = view.getByRole("navigation", {
@@ -157,7 +218,7 @@ function ranking(view: ReturnType<typeof show>) {
 }
 const chart = (view: ReturnType<typeof show>) =>
   view
-    .getAllByRole("link", { name: / · [\d.]+( so far)?$/ })
+    .queryAllByRole("link", { name: / · [\d.]+( so far)?$/ })
     .map((link) => link.getAttribute("aria-label")?.split(" · ")[0]);
 
 it("filters the ranking and the chart, and links to the methodology", () => {

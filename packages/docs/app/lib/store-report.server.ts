@@ -299,7 +299,11 @@ export function benchmarkRows() {
         testing: ranking.fileTestInProgress.includes(row.id),
         whyMissing: {
           Compatibility: noFileTest.get(row.id),
-          Development: noReleaseDates.get(row.id),
+          Development:
+            noReleaseDates.get(row.id) ??
+            (development(row.app)?.releases?.counted === 0
+              ? "It hasn’t been out for a full month yet."
+              : undefined),
         },
       },
     ];

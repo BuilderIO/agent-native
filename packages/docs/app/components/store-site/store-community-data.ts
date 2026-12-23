@@ -299,8 +299,11 @@ export function isSupportSource(label: string) {
 }
 
 type Counted = Pick<Source, "label" | "counts" | "graded" | "rechecked">;
-/** Why there’s no letter: too few reports, a recheck underway, or sources that disagree. */
-export type FeedbackGap = "few" | "checking" | "split";
+/**
+ * Why there’s no letter: too few reports in a full search, no full search yet,
+ * a recheck underway, or sources that disagree.
+ */
+export type FeedbackGap = "few" | "unsearched" | "checking" | "split";
 
 const reportsNeeded = 40;
 // Turn this on to take the letter away from every app that hasn’t been rechecked.
@@ -354,6 +357,6 @@ export function benchmarkFeedback(sources: readonly Counted[]): {
   return {
     total,
     score: null,
-    gap: all.total >= reportsNeeded ? "checking" : "few",
+    gap: all.total >= reportsNeeded ? "checking" : "unsearched",
   };
 }

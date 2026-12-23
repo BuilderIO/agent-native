@@ -426,6 +426,7 @@ function shortTime(ms: number, smallest: number) {
 
 const gapText = {
   few: copy.fewReports,
+  unsearched: copy.fewReports,
   checking: copy.held,
   split: copy.split,
 } satisfies Record<FeedbackGap, string>;

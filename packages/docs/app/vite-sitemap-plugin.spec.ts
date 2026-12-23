@@ -114,6 +114,21 @@ describe("docs agent web generation", () => {
         performance !== null,
       );
     }
+    // A grade nobody has yet has no field. An app on hold lists only the grades it has.
+    const rows = index
+      ?.split("\n")
+      .filter((line) => / compared with /.test(line));
+    expect(rows).toHaveLength(64);
+    const speeds = benchmarkRows().some((row) => row.performance !== null);
+    expect(
+      rows?.filter((line) => line.includes("; Performance · ")),
+    ).toHaveLength(speeds ? 64 : 0);
+    const held = rows?.filter((line) => line.includes("File test in progress"));
+    expect(held).toHaveLength(4);
+    expect(held?.join()).not.toMatch(/; (User feedback|Compatibility) · /);
+    expect(index).toContain(
+      "Development · A · 100/100 (a release in 1 of 1 month)",
+    );
     for (const editor of ["photocraft", "compositor"]) {
       const review = byPath.get("/apps/reviews/" + editor + "/")?.markdown;
       expect(review).toContain("Open a 340 MB PSD");

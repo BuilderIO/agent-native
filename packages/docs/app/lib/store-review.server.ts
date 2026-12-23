@@ -33,6 +33,7 @@ import { reviewCopy } from "../components/store-site/store-review-data";
 import {
   appValues,
   featuresText,
+  feedbackNote,
   gradeCoverage,
   gradesMarkdown,
   missingGrades,
@@ -175,8 +176,12 @@ export function buildReviewPages(
     } = reviewReport(review);
     const result = guideScore(row);
     const { project } = result;
-    const grades = [appValues(result), originalValues(originalScores)] as const;
+    const grades = [
+      { ...appValues(result), name: review.name },
+      originalValues(originalScores),
+    ] as const;
     const coverage = gradeCoverage([...grades]);
+    const missing = missingGrades(review.name, grades[0]);
     const quotes = highlights.map(({ url: href, ...quote }) => ({
       ...quote,
       href,
@@ -197,7 +202,7 @@ export function buildReviewPages(
       gradesMarkdown(grades[0], coverage.shown).join("\n"),
       "### " + original.name,
       gradesMarkdown(grades[1], coverage.shown).join("\n"),
-      missingGrades(review.name, grades[0]),
+      ...(missing ? [missing, feedbackNote([...grades])] : [coverage.note]),
       featuresText(original.name),
       ...(verdict ? pointsMarkdown(verdict, "##") : []),
       "## " + review.headline,

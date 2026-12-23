@@ -56,6 +56,7 @@ import {
   alternatives,
   alternativesPath,
 } from "./components/store-site/store-alternatives-data";
+import { releaseMonths } from "./components/store-site/store-development";
 import { display } from "./components/store-site/store-grade";
 import {
   appsMarkdown,
@@ -69,6 +70,7 @@ import {
   gradesMarkdown,
   notCountedText,
   rankApps,
+  rankingFields,
   rankingNote,
   unrankedNote,
 } from "./components/store-site/store-scoring";
@@ -830,13 +832,25 @@ function benchmarkPages() {
   ]
     .filter(Boolean)
     .join(" ");
+  const fields = rankingFields(result);
   const waiting = result.testing.map((row) => ({ ...row, rank: null }));
   const ranking = [...result.ranked, ...waiting].map((row) => {
     const grades = appValues(row);
+    // A row on hold lists only the grades it has.
     const [overall, ...others] = gradesMarkdown(
       grades,
-      gradeColumns.map(() => true),
-    ).map((line) => line.slice(2));
+      gradeColumns.map(
+        (label, i) =>
+          i === 0 ||
+          (row.rank === null && result.testing.some(({ id }) => id === row.id)
+            ? grades.cells[i - 1]?.value != null
+            : fields.includes(label)),
+      ),
+    ).map((line) => {
+      const months =
+        line.startsWith("- Development") && releaseMonths(row.project);
+      return line.slice(2) + (months ? ` (a release in ${months})` : "");
+    });
     return [
       `- ${row.rank === null ? "" : `#${row.rank} · `}[${row.app}](${benchmarkHref(row)}), compared with ${row.original}`,
       // A letter waits until every grade that counts is in.

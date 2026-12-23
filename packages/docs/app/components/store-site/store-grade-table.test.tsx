@@ -19,6 +19,7 @@ import {
   featureScore,
   fitScore,
   gradeColumns,
+  feedbackNote,
   gradeCoverage,
   featuresText,
   gradesMarkdown,
@@ -412,7 +413,8 @@ it("can leave categories out of the overall grade with one setting", () => {
     "No overall grade yet. PhotoCraft needs speed tests.",
   );
   expect(weightsText([])).toMatch(
-    /^Features count for 40%, file or extension compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app gets an overall grade once it has a grade in every category that applies\./,
+    // oracle-change: Extension support counts under Features, so only files are named here.
+    /^Features count for 40%, file compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app gets an overall grade once it has a grade in every category that applies\./,
   );
 });
 
@@ -433,7 +435,8 @@ it("shows performance and user feedback beside the overall grade, not as a share
   expect(text("Development")).not.toContain("overall grade");
   // oracle-change: Performance no longer counts toward Overall either.
   expect(weightsText()).toMatch(
-    /^Features count for 57%, file or extension compatibility for 29% and development for 14%\. Performance and user feedback don’t count toward the overall grade yet\. We’re still testing speed/,
+    // oracle-change: Extension support counts under Features, so only files are named here.
+    /^Features count for 57%, file compatibility for 29% and development for 14%\. Performance and user feedback don’t count toward the overall grade yet\. We’re still testing speed/,
   );
   expect(methodologyMarkdown()).not.toMatch(
     /(User feedback|Performance) · \d+%/,
@@ -550,6 +553,46 @@ it("gives an exact 90 its A, however the computer adds it up", () => {
   );
   expect(display(even.score)).toBe("90");
   expect(letterGrade(even.score ?? 0)).toBe("A");
+});
+
+it("says why User feedback is left out when only the original has that grade", () => {
+  const product = (
+    name: string,
+    feedback: number | null,
+    gap?: "few" | "unsearched" | "checking",
+    original?: boolean,
+  ) => ({
+    name,
+    original,
+    overall: null,
+    cells: [90, null, null, feedback, 100].map((value, i) =>
+      i === 3 ? { value, gap } : { value },
+    ),
+  });
+  const original = product("Photoshop", 60, undefined, true);
+  const note = (...apps: ReturnType<typeof product>[]) =>
+    gradeCoverage([original, ...apps]).note;
+  const others = "Compatibility, performance and overall aren’t graded.";
+  expect(note(product("Compositor", null, "few"))).toBe(
+    others + " Compositor doesn’t have enough user reports for a grade.",
+  );
+  expect(note(product("Compositor", null, "unsearched"))).toBe(
+    others + " We’re still collecting user reports for Compositor.",
+  );
+  const general =
+    "Compatibility, performance, user feedback and overall aren’t graded.";
+  expect(note(product("Compositor", null, "checking"))).toBe(general);
+  // With several alternatives, the sentence would single one out.
+  expect(
+    note(product("Compositor", null, "few"), product("GIMP", null, "few")),
+  ).toBe(general);
+  expect(feedbackNote([original, product("PhotoCraft", 70)])).toBeUndefined();
+  expect(
+    feedbackNote([
+      product("Photoshop", null, "few", true),
+      product("Compositor", null, "few"),
+    ]),
+  ).toBeUndefined();
 });
 
 it("only says a grade is missing when nothing in its column has one", () => {

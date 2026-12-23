@@ -13,6 +13,7 @@ import { validSeries } from "./store-performance-reading";
 import {
   appValues,
   gradeColumns,
+  feedbackNote,
   gradeCoverage,
   gradeText,
   originalValues,
@@ -134,7 +135,9 @@ export function GradeTable({
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
 }) {
   const { shown, note: coverage } = gradeCoverage(products);
-  const note = ownNote ?? coverage;
+  const note = ownNote
+    ? [ownNote, feedbackNote(products)].filter(Boolean).join(" ")
+    : coverage;
   const labels = copy.columns.filter((_, i) => shown[i] ?? true);
   return (
     <div>
