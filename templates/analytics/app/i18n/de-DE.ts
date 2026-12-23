@@ -469,6 +469,8 @@ export default {
       "Dieses Dashboard ist leer. Sag dem KI-Assistenten, welche Diagramme und Daten du hier sehen möchtest, zum Beispiel „Zeige mir Registrierungen nach Attributionsquelle in den letzten 90 Tagen“, und er füllt dieses Dashboard für dich.",
     editSqlQuery: "SQL-Abfrage bearbeiten",
     chartUnavailable: "Diagramm nicht verfügbar",
+    invalidPanelSql:
+      "Das SQL dieses Panels ist für die ausgewählte Datenquelle ungültig. Prüfen Sie die Spaltentypen und unterstützten Funktionen.",
     failedToDecodePanel: "Panel konnte nicht dekodiert werden",
     untitledAnalysis: "Unbenannte Analyse",
     untitledDashboard: "Unbenanntes Dashboard",

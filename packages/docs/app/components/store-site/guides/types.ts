@@ -136,7 +136,7 @@ export type Compatibility = {
   samples?: "psd";
 };
 
-/** A file, song or photo whose license asks for credit. */
+/** A file, song or photo whose license asks for credit. `license` is its address, or just its name. */
 export type Credit = { text: string; href?: string; license?: string };
 
 /** One answer in a guide's feature table, with its own note. */

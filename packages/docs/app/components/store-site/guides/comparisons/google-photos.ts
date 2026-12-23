@@ -20,7 +20,7 @@ export const googlePhotos: GuideData = {
         id: "share-an-album-with-someone-who-has-no-account",
         name: "Share an album with someone who has no account",
         values: ["verified", "partial"],
-        note: "Immich can protect a link with a password and an end date, but your server must be reachable from outside your home. Not in the Immich from our Store.",
+        note: "Immich can protect a link with a password and an end date, but anyone opening the link must be able to reach your server. Not in the Immich from our Store.",
         sources: [
           "https://support.google.com/photos/answer/6131416?hl=en",
           "https://docs.immich.app/features/sharing",
@@ -90,7 +90,7 @@ export const googlePhotos: GuideData = {
         id: "automatic-phone-backup",
         name: "Automatic phone backup",
         values: ["verified", "verified"],
-        note: "Both have iPhone and Android apps that back up in the background. Not in the Immich from our Store.",
+        note: "Both can back up photos automatically on iPhone and Android once you turn on backup. In Immich, you choose which albums to include. The Store edition of Immich leaves this out.",
         sources: [
           "https://support.google.com/photos/answer/6193313?hl=en",
           "https://docs.immich.app/features/mobile-backup",
@@ -186,7 +186,7 @@ export const googlePhotos: GuideData = {
     {
       name: "Immich",
       love: "**Owning their files without losing the comforts of Google Photos.** The phone apps get a lot of praise.",
-      miss: "**Simple sharing outside the home, and updates they can trust.** Both ask for some know-how.",
+      miss: "**An easier way to share with friends and updates they can trust.** Both ask for some know-how.",
       quotes: [
         {
           text: "I still keep the Google Photos app around for it's editing features but other than that, the Immich app does everything I need.",
@@ -227,13 +227,13 @@ export const googlePhotos: GuideData = {
     ],
     [
       "Does it work when I'm out of the house?",
-      "Yes, once you've set up a safe way in, such as a private network app like Tailscale. Without that, you can't browse the library while you're out, but new photos can wait and back up when you get home.",
+      "Yes, once you've set up a safe way in. If your server is only available on your home network, new photos can wait until you reconnect. A private connection such as Tailscale lets you reach it while you’re away.",
       "Reaching Immich away from home",
       "https://docs.immich.app/guides/remote-access",
     ],
     [
       "Can I run it on my Mac?",
-      "You can try it there. For a family library that must always be on, use a Linux computer.",
+      "You can try it there. Immich’s makers recommend Linux and offer limited help with Macs. Your server needs to be running when someone wants to reach it.",
       "Immich's requirements",
       "https://docs.immich.app/install/requirements",
     ],
