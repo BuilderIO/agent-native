@@ -11,10 +11,7 @@
   "version": 1,
   "icon": "assets/icon.svg",
   "promoTile": "assets/preview-2.png",
-  "screenshots": [
-    "assets/preview-1.png",
-    "assets/preview-2.png"
-  ],
+  "screenshots": ["assets/preview-1.png", "assets/preview-2.png"],
   "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
   "target": {
     "repo": "microsoft/vscode",
