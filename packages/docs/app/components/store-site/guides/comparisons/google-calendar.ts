@@ -10,7 +10,7 @@ export const googleCalendar: GuideData = {
         id: "conflicts",
         name: "Check several calendars before a booking",
         values: ["partial", "unknown"],
-        note: "Google Calendar includes this on some plans, such as Google One Premium and Workspace Business Standard. We haven’t confirmed this in Agent-Native Calendar.",
+        note: "Google Calendar includes this on some plans, such as Google One Premium and Workspace Business Standard. Agent-Native Calendar offers to check other calendars you can see, but we haven’t tried it.",
         sources: [
           "https://support.google.com/calendar/answer/16287038?hl=en",
           "",
@@ -19,12 +19,13 @@ export const googleCalendar: GuideData = {
       {
         id: "payments",
         name: "Take payment for a booking",
-        values: ["partial", "unknown"],
-        note: "Google Calendar can take payments on some Workspace plans, such as Business Standard, but not on Google One. We haven’t confirmed this in Agent-Native Calendar.",
+        values: ["partial", "missing"],
+        note: "Google Calendar can take payments on some Workspace plans, such as Business Standard, but not on Google One. We found no way to do it in Agent-Native Calendar.",
         sources: [
           "https://support.google.com/calendar/answer/16287038?hl=en",
           "",
         ],
+        tested: [1],
       },
       {
         id: "guest-reminders",
@@ -49,12 +50,13 @@ export const googleCalendar: GuideData = {
       {
         id: "google-events",
         name: "Your Google events",
-        values: ["verified", "unknown"],
-        note: "Our Store page says Agent-Native Calendar syncs with Google Calendar, but we haven’t connected an account yet.",
+        values: ["verified", "verified"],
+        note: "Agent-Native Calendar works with the Google Calendar you already have.",
         sources: [
           "https://support.google.com/calendar/answer/2465776?hl=en",
           "https://www.agent-native.com/apps/store/calendar/",
         ],
+        tested: [1],
       },
       {
         id: "other-calendars",
@@ -66,38 +68,41 @@ export const googleCalendar: GuideData = {
       {
         id: "views",
         name: "Day, week and month views",
-        values: ["verified", "unknown"],
-        note: "We haven’t confirmed this in Agent-Native Calendar.",
+        values: ["verified", "verified"],
+        note: "Both have all three.",
         sources: [
           "https://support.google.com/calendar/answer/6110849?hl=en",
           "",
         ],
+        tested: [1],
       },
       {
         id: "booking",
         name: "Booking page",
-        values: ["verified", "unknown"],
-        note: "A free personal Google account gets one booking page, but Workspace Frontline and Essentials don’t include any. Our Store page says guests can pick from your bookable hours in Agent-Native Calendar. We haven’t tried it.",
+        values: ["verified", "verified"],
+        note: "A free personal Google account gets one booking page, but Workspace Frontline and Essentials don’t include any. In Agent-Native Calendar, people can open your link without signing in. Times already taken on your main calendar aren’t offered. Guests cancel on their booking page, so tell them to keep it open or save its link. We got no email with it, and they can’t change the time there. Deleting the event yourself doesn’t cancel the booking.",
         sources: [
           "https://support.google.com/calendar/answer/16287038?hl=en",
           "https://www.agent-native.com/apps/store/calendar/",
         ],
+        tested: [1],
       },
       {
         id: "questions",
         name: "Ask guests your own questions",
-        values: ["verified", "unknown"],
-        note: "In Google Calendar, you add questions to your booking page. Workspace Frontline and Essentials don’t include one. We haven’t confirmed this in Agent-Native Calendar.",
+        values: ["verified", "missing"],
+        note: "In Google Calendar, you add questions to your booking page. Workspace Frontline and Essentials don’t include one. Agent-Native Calendar’s booking page asks only for a name and email.",
         sources: [
           "https://support.google.com/calendar/answer/10729749?hl=en",
           "",
         ],
+        tested: [1],
       },
       {
         id: "find-time",
         name: "Find a time for several people",
         values: ["verified", "unknown"],
-        note: "Our Store page says Agent-Native Calendar helps you find a time with colleagues. We haven’t tried it.",
+        note: "Agent-Native Calendar has a “Find time with someone” choice. We haven’t tried it.",
         sources: [
           "https://support.google.com/calendar/answer/37161?hl=en",
           "https://www.agent-native.com/apps/store/calendar/",
@@ -117,7 +122,7 @@ export const googleCalendar: GuideData = {
         id: "focus",
         name: "Focus time",
         values: ["partial", "mod"],
-        note: "Google offers focus time on some work and school plans, such as Workspace Business Standard, where it can turn down meetings for you. In Agent-Native Calendar, the Focus Blocks mod suggests free slots. A published picture shows it, but we haven’t tried it.",
+        note: "Google offers focus time on some work and school plans, such as Workspace Business Standard, where it can turn down meetings for you. Agent-Native Calendar has a focus time event, and its Focus Blocks mod suggests free slots. We’ve seen the mod in a published picture but haven’t tried either one.",
         sources: [
           "https://support.google.com/calendar/answer/11190973?hl=en",
           "https://www.agent-native.com/apps/?tab=mods&mod=calendar-focus-blocks",
@@ -127,19 +132,21 @@ export const googleCalendar: GuideData = {
       {
         id: "time-zones",
         name: "Time zones",
-        values: ["verified", "unknown"],
-        note: "We haven’t confirmed this in Agent-Native Calendar.",
+        values: ["verified", "verified"],
+        note: "In either app, an event set in another time zone shows at your local time.",
         sources: ["https://support.google.com/calendar/answer/37064?hl=en", ""],
+        tested: [1],
       },
       {
         id: "tasks",
         name: "Tasks",
-        values: ["verified", "unknown"],
-        note: "We haven’t confirmed this in Agent-Native Calendar.",
+        values: ["verified", "missing"],
+        note: "We didn’t find tasks in Agent-Native Calendar.",
         sources: [
           "https://support.google.com/calendar/answer/9901136?hl=en",
           "",
         ],
+        tested: [1],
       },
     ],
   },
@@ -176,7 +183,7 @@ export const googleCalendar: GuideData = {
     ],
     [
       "Is Agent-Native Calendar a free Calendly alternative?",
-      "**We can’t say yet.** Our Store page says guests can pick from your bookable hours, but we haven’t tried it. A free personal Google account already includes one booking page, so start there.",
+      "**Only for simple bookings.** People can open your link and pick a time that isn’t taken on your main calendar. They can cancel on their booking page. Tell them to keep it open or save its link, because we got no email with it. The booking page asks only for a name and email, and we found no way to add your own questions or take payment. A free personal Google account already includes one booking page, so start there.",
       "What Google’s free and paid booking pages include",
       "https://support.google.com/calendar/answer/16287038?hl=en",
     ],
@@ -202,5 +209,5 @@ export const googleCalendar: GuideData = {
   takeaway:
     "**Stay with Google Calendar if clients book you, you charge for appointments or you plan from your phone.** Try Agent-Native Calendar if its mods interest you and you have a Google account with nothing important in it.",
   method:
-    "We compared Google Calendar’s help pages with Agent-Native Calendar’s public pages and pictures. We haven’t connected an account to Agent-Native Calendar, so anything we couldn’t confirm is marked unknown. Too much is unknown to grade its features yet. Our month view of Google Calendar is a public holiday calendar, opened without an account, so some buttons are missing. We make Agent-Native Calendar.",
+    "Google Calendar’s answers come from Google’s help pages. We used the web version of Agent-Native Calendar on December 22, 2026, in one browser with one test account, and made the test booking ourselves. The Focus Blocks mod comes from our published picture. Where the table says a feature is missing, we looked for it and didn’t find it. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features yet. Our month view of Google Calendar is a public holiday calendar, opened without an account, so some buttons are missing. We make Agent-Native Calendar.",
 };

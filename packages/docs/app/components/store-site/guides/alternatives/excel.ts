@@ -174,9 +174,9 @@ export const excelAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
-            text: "I used gridcraft and it worked incredibly well for my needs.",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50662657",
+            text: "It's in the same ribbon and has the same name as in Excel. Which means that I can use the muscle memory from Excel.",
+            source: "Lemmy, 2026",
+            url: "https://feddit.org/comment/16159822",
           },
           {
             kind: "good",
@@ -286,7 +286,7 @@ export const excelAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Sending files back to Excel is the risk.** Excel asked to repair nearly a third of the workbooks we saved from it, so open your copy there before you send it.",
-          "**People call the interface clunky and dated.** Those used to Excel also say the change slows them down.",
+          "**Large sheets can slow it down.** One person reports crashes when working with many rows.",
           "**Some newer charts don’t work.** A Pareto chart stayed blank in our test, and a funnel chart came out slanted.",
         ],
         quotes: [
@@ -307,12 +307,6 @@ export const excelAlternatives: AlternativesGuide = {
             text: "LibreOffice Calc is really useful. It handles weird character encodings and CSV dialects much better than Excel.",
             source: "Bluesky, 2025",
             url: "https://bsky.app/profile/davstott.bsky.social/post/3lwdzqd6qfc2q",
-          },
-          {
-            kind: "bad",
-            text: "Switched to Libreoffice Calc for an experiment and I feel so unproductive. The tool can do what I need to do, but the years of conditioning on Excel makes slower by a big factor.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/sokz.app/post/3lllm4nwwyc2u",
           },
           {
             kind: "bad",
@@ -397,6 +391,20 @@ export const excelAlternatives: AlternativesGuide = {
         bad: [
           "**A designed workbook can be hard to read on screen.** Every designed template we opened had black areas, often hiding the text, though the colors stayed in the files we saved.",
           "**It can’t run macros, refresh Power Query or let several people edit at once.** In December 2026 its team said live editing together wasn’t on the roadmap.",
+        ],
+        quotes: [
+          {
+            kind: "good",
+            text: "…GenOffice detects the format automatically and opens [tab-delimited or UTF-8 CSV files] cleanly on the first try. That’s a big plus for me.",
+            source: "note.com, 2026, translated from Japanese",
+            url: "https://note.com/lumidina/n/n18faec84fa4b",
+          },
+          {
+            kind: "bad",
+            text: "The bar chart, though, honestly came out wrong. The frame carried over, but in my file the chart was squashed down to a tiny size.",
+            source: "note.com, 2026, translated from Japanese",
+            url: "https://note.com/sugurukun_ai/n/n1b2f87036e92",
+          },
         ],
         questions: [
           {

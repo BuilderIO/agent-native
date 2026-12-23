@@ -140,8 +140,6 @@ function triple(counts: number[], name: string) {
   return counts;
 }
 
-const lettersAwaitingLabelCheck = new Set<string>(["Todoist"]);
-
 export const feedbackMeaning =
   "This shows how positive people’s posts about the app are. People post more often when something annoys them, so scores tend to run low.";
 
@@ -162,9 +160,6 @@ export function currentReports<T extends Reports>(
         (source): Source => ({
           ...source,
           counts: triple(source.counts, name),
-          ...(lettersAwaitingLabelCheck.has(name) && {
-            graded: false as const,
-          }),
           ...("rechecked" in rest && { rechecked: true }),
         }),
       ),

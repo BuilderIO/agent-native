@@ -18,7 +18,7 @@ export const onlyoffice: AppGuide = {
       "ONLYOFFICE is a good free word processor to try if most of your documents arrive as Word files. The window is tidy and the tabs are easy to follow. It leaves out a few office jobs that Word does, and live editing needs an online account or a server. Here we review its document editor, not its spreadsheets or slides.",
     good: [
       "**Word files usually keep their length.** We used ONLYOFFICE’s command-line tool to turn 22 published Word files into PDFs, and 18 had the same number of pages as the PDFs their publishers made in Word. Lines can still move within a page. ONLYOFFICE’s server version also beat WordCraft, LibreOffice and GenOffice Docs in a larger outside test.",
-      "**It’s calm to work in.** Each style shows as a sample of itself, and comments and headings open from a narrow strip on the left. Several people say they moved from LibreOffice because they prefer how it looks.",
+      "**It’s calm to work in.** Each style shows as a sample of itself, and comments and headings open from a narrow strip on the left.",
       "**You can write together without Microsoft or Google.** Of the four free desktop apps we compared (ONLYOFFICE, WordCraft, LibreOffice Writer and GenOffice Docs), it’s the only one that lets several people type in one document. That can run through ONLYOFFICE’s own cloud, a service such as Nextcloud, or your own server.",
     ],
     bad: [
@@ -61,7 +61,7 @@ export const onlyoffice: AppGuide = {
   takeaway:
     "**Choose ONLYOFFICE if Word files come to you all the time** and you want to read, edit and return them without paying. It’s also the one to try if a small team wants to write together without Microsoft or Google. **Stay with Microsoft Word if you need mail merge or macros on your computer**, or if your team already shares files in OneDrive or SharePoint. **For a novel or a thesis, try LibreOffice Writer first.** Before you switch, open three files you’ve already finished in Word and compare the page counts. That tells you more than any review.",
   feedback:
-    "ONLYOFFICE’s user feedback comes from Hacker News and Bluesky. Reviews of its phone and tablet app aren’t counted. Word’s questions on Super User are left out, because people go there when something is wrong. Speed and compatibility aren’t graded.",
+    "ONLYOFFICE Document Editor’s user feedback isn’t graded yet. Its reports come from Hacker News, Bluesky and Linux app store reviews. Reviews of its phone and tablet app aren’t counted. Word’s questions on Super User are left out, because people go there when something is wrong. Speed and compatibility aren’t graded.",
   original: "word",
   studies: {},
   stories: [
@@ -273,8 +273,8 @@ export const onlyoffice: AppGuide = {
     },
     {
       name: "ONLYOFFICE Document Editor",
-      love: "**People like how ONLYOFFICE looks and how it handles Word files.** Many compare it with LibreOffice and prefer it.",
-      miss: "**Complaints are scattered.** One person says bugs cost them several days of work a couple of years ago, a few find it slow to respond or say it froze, and another wants its AI tab gone.",
+      love: "**People like how it handles Word files.** One person edits a résumé in both apps without seeing a difference in formatting.",
+      miss: "**People want more reliable change tracking.** One person says their team lost several days of work to bugs a few years ago.",
       quotes: [
         {
           text: 'I edit things like "my resume" in both word and onlyoffice and see no formatting differences.',
@@ -282,19 +282,9 @@ export const onlyoffice: AppGuide = {
           href: "https://news.ycombinator.com/item?id=50531462",
         },
         {
-          text: "It is very interoperable and familiar, and I find it a lot more pleasant to use over LibreOffice at the moment.",
-          source: "Hacker News, 2025",
-          href: "https://news.ycombinator.com/item?id=45582368",
-        },
-        {
           text: "We migrated off it a couple of years ago after losing several days of work",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47632492",
-        },
-        {
-          text: "OnlyOffice is a nice suit of products UX-wise but has a nasty habit of freaking out when resized, freezing",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/abysscreature.bsky.social/post/3lkcw2ojpc22m",
         },
       ],
     },

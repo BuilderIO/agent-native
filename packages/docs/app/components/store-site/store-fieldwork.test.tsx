@@ -494,6 +494,26 @@ it("shows the recorded database timings without grades in the dbdiagram.io guide
   );
 });
 
+it("shows the Final Cut Pro guide's times without a grade and leaves it out of opening", () => {
+  const data = storeFieldwork("en-US", "final-cut-pro");
+  assert.isDefined(data?.trial);
+  assert.isDefined(data.grid);
+  const opening = data.additionalTrials?.[0];
+  assert.isDefined(opening);
+  const { apps } = data.grid;
+  expect(matchedTasks(apps, data.trial).map(({ values }) => values)).toEqual([
+    [42800, 98700, 99800, 186100],
+  ]);
+  const free = ["Kdenlive", "FilmCraft", "Shotcut"];
+  expect(opening.runs.map(({ app }) => app)).toEqual(free);
+  expect(matchedTasks(free, opening).map(({ values }) => values)).toEqual([
+    [1167, 791, 1084],
+  ]);
+  expect(speedRatios(apps, data.trial, data.additionalTrials)).toEqual(
+    apps.map(() => null),
+  );
+});
+
 it("uses the same PSD import observations for all three native editors", () => {
   const trial = storeFieldwork("en-US", "photoshop")?.trial;
   assert.isDefined(trial);

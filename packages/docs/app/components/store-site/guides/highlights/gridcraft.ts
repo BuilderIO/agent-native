@@ -12,9 +12,9 @@ export const gridcraftHighlights: ReviewQuote[] = [
   },
   {
     kind: "good",
-    text: "I used gridcraft and it worked incredibly well for my needs.",
-    source: "Hacker News, 2026",
-    url: "https://news.ycombinator.com/item?id=50662657",
+    text: "It's in the same ribbon and has the same name as in Excel. Which means that I can use the muscle memory from Excel.",
+    source: "Lemmy, 2026",
+    url: "https://feddit.org/comment/16159822",
   },
   {
     kind: "good",

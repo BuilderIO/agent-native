@@ -171,9 +171,9 @@ export const googleDocsAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
-            text: "Maybe it won't do everything Word does, but it did this task well.",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50260647",
+            text: "A plain report with a table opened almost exactly like in Word (the font changed, that's it).",
+            source: "LinkedIn, 2026",
+            url: "https://www.linkedin.com/posts/picoito_wordcraft-the-free-lookalike-we-tried-activity-7516229441841156096-jE_g",
           },
           {
             kind: "good",
@@ -359,7 +359,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         good: [
           "**You can still write together.** Its maker says that once it’s connected to Dropbox, Nextcloud or your own server, several people can type in one document.",
           "**It’s good with other people’s Word files.** An outside test of 1,000 files, by someone who makes a competing tool, ranked it first of these four. One person edits their résumé in both apps and sees no difference.",
-          "**It feels familiar after Word.** One person who recommends it for “a more Microsoft experience” finds it a lot more pleasant to use than LibreOffice.",
+          "**It feels familiar after Word.** You’ll find Home, Insert and Layout along the top, with a sample of each style on the Home tab.",
         ],
         bad: [
           "**Sharing isn’t one click any more.** Everyone needs access to the same cloud service, or somebody has to look after a server. In Docs, you’d send a link.",

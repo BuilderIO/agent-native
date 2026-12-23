@@ -397,7 +397,7 @@ export const word: GuideData = {
     },
     {
       name: "ONLYOFFICE Document Editor",
-      love: "People often move to ONLYOFFICE from LibreOffice for **its look and its handling of Word files**.",
+      love: "People like **how it handles Word files** and how they can write together.",
       miss: "One person left after **losing several days of work** a few years ago. Another found that character styles don’t work properly, and another couldn’t use Bengali text.",
       quotes: [
         {

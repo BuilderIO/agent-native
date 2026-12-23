@@ -352,7 +352,13 @@ it.each(reviews.filter(({ id }) => storeApps.some((app) => app.id === id)))(
 );
 
 it("shows quotes only for an app with both a good one and a bad one", () => {
-  expect(highlightsFor("photocraft")).toHaveLength(6);
+  // oracle-change: Exclude a rival maker and a secondhand issue report.
+  expect(highlightsFor("photocraft").map(({ kind }) => kind)).toEqual([
+    "good",
+    "good",
+    "bad",
+    "bad",
+  ]);
   expect(highlightsFor("notecraft")).toEqual([]);
   expect(highlightsFor("rustyfiles")).toEqual([]);
   expect(highlightsFor("unknown")).toEqual([]);
