@@ -66,12 +66,12 @@ Each app used its own dissolve, title and color controls, so the pictures aren�
 
 ## Versions and export settings
 
-| App           | Version  | Copy we used                                                   | Export setting                                                                                     | File size         | Measured video |
-| ------------- | -------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ----------------- | -------------- |
-| Final Cut Pro | 13.0.1   | App Store, Creator Studio edition                              | Computer, H.264 Single-pass, 1080p                                                                 | 751,405,426 bytes | 19.90 Mb/s     |
-| Kdenlive      | 26.12.0  | Its makers’ download for Apple silicon                         | VideoToolbox H.264, average 20,000 kb/s                                                            | 752,546,038 bytes | 19.94 Mb/s     |
-| FilmCraft     | 0.21.1   | Signed by its makers. We didn’t record where it was downloaded | Match Source Adaptive High Bitrate, target 20 Mb/s, maximum 30 Mb/s, one pass, hardware encoder on | 718,122,281 bytes | 19.02 Mb/s     |
-| Shotcut       | 26.11.15 | Its makers’ download                                           | h264_videotoolbox, average 20 Mb/s, dual pass off                                                  | 751,778,732 bytes | 19.92 Mb/s     |
+| App           | Version  | Copy we used                           | Export setting                                                                                     | File size         | Measured video |
+| ------------- | -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------- | ----------------- | -------------- |
+| Final Cut Pro | 13.0.1   | App Store, Creator Studio edition      | Computer, H.264 Single-pass, 1080p                                                                 | 751,405,426 bytes | 19.90 Mb/s     |
+| Kdenlive      | 26.12.0  | Its makers’ download for Apple silicon | VideoToolbox H.264, average 20,000 kb/s                                                            | 752,546,038 bytes | 19.94 Mb/s     |
+| FilmCraft     | 0.21.1   | Same program as its makers’ download   | Match Source Adaptive High Bitrate, target 20 Mb/s, maximum 30 Mb/s, one pass, hardware encoder on | 718,122,281 bytes | 19.02 Mb/s     |
+| Shotcut       | 26.11.15 | Its makers’ download                   | h264_videotoolbox, average 20 Mb/s, dual pass off                                                  | 751,778,732 bytes | 19.92 Mb/s     |
 
 All four exported H.264 in one pass at 1920 × 1080 and 25 frames a second, with stereo AAC sound at 48 kHz and about 128 kb/s. Kdenlive, FilmCraft and Shotcut used the Mac’s hardware encoder. Final Cut Pro has no bit rate setting and doesn’t name its encoder. Before we saw any times, we decided that the measured video had to fall between 19 and 21 Mb/s.
 
