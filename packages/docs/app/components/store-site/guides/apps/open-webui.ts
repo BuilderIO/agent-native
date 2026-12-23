@@ -221,6 +221,9 @@ export const openWebui: AppGuide = {
     [
       "The pictures of Open WebUI are ours. The picture of ChatGPT is OpenAI’s own, and shows a different question.",
     ],
+    [
+      "A Claude model wrote this review, and Gemini and Muse models helped sort the user reviews. Their makers, Anthropic, Google and Meta, all offer AI assistants that compete with ChatGPT and Open WebUI.",
+    ],
   ],
   original: "chatgpt",
   studies: {},
