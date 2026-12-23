@@ -3302,7 +3302,7 @@ export const gradeReasons: Partial<
         status: "No dated releases",
       },
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence: "We can’t finish timing these apps without a private Miro workspace for testing.",
         status: "Not tested",
       },
     },
@@ -3328,7 +3328,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence: "We can’t finish timing these apps without a private Miro workspace for testing.",
         status: "Not tested",
       },
     },
