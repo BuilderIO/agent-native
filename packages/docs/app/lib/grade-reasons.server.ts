@@ -779,7 +779,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "We couldn’t verify that both calendars searched and displayed the same set of events.",
+          "Google Calendar searches on Google’s servers, but Agent-Native Calendar’s search box only filters events it has already loaded, so the times wouldn’t compare.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -796,7 +796,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "We couldn’t verify that both calendars searched and displayed the same set of events.",
+          "Google Calendar searches on Google’s servers, but Agent-Native Calendar’s search box only filters events it has already loaded, so the times wouldn’t compare.",
         status: "Can't test yet",
       },
     },
@@ -810,7 +810,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "Of these browsers, only Chrome was on the Mac we used for timing, so we couldn’t compare their speeds.",
+          "We couldn’t get all of these browsers ready on the Mac we set up for timing, so we couldn’t compare their speeds.",
         status: "Can't test yet",
       },
     },
@@ -822,7 +822,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "Of these browsers, only Chrome was on the Mac we used for timing, so we couldn’t compare their speeds.",
+          "We couldn’t get all of these browsers ready on the Mac we set up for timing, so we couldn’t compare their speeds.",
         status: "Can't test yet",
       },
     },
@@ -834,7 +834,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "Of these browsers, only Chrome was on the Mac we used for timing, so we couldn’t compare their speeds.",
+          "We couldn’t get all of these browsers ready on the Mac we set up for timing, so we couldn’t compare their speeds.",
         status: "Can't test yet",
       },
     },
@@ -2124,7 +2124,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "Of these browsers, only Chrome was on the Mac we used for timing, so we couldn’t compare their speeds.",
+          "We couldn’t get all of these browsers ready on the Mac we set up for timing, so we couldn’t compare their speeds.",
         status: "Can't test yet",
       },
     },
@@ -2136,7 +2136,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "Of these browsers, only Chrome was on the Mac we used for timing, so we couldn’t compare their speeds.",
+          "We couldn’t get all of these browsers ready on the Mac we set up for timing, so we couldn’t compare their speeds.",
         status: "Can't test yet",
       },
     },
@@ -2174,7 +2174,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "We couldn’t verify that both calendars searched and displayed the same set of events.",
+          "Google Calendar searches on Google’s servers, but Agent-Native Calendar’s search box only filters events it has already loaded, so the times wouldn’t compare.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -2191,7 +2191,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "We couldn’t verify that both calendars searched and displayed the same set of events.",
+          "Google Calendar searches on Google’s servers, but Agent-Native Calendar’s search box only filters events it has already loaded, so the times wouldn’t compare.",
         status: "Can't test yet",
       },
     },
