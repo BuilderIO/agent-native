@@ -840,6 +840,8 @@ describe("mountActionRoutes", () => {
 
     it.each([
       ["proven UI", true],
+      ["extension bridge", true],
+      ["tool bridge", true],
       ["browser cookie without capability", true],
       ["bearer with frontend header", false],
       ["plain HTTP", false],
@@ -855,7 +857,11 @@ describe("mountActionRoutes", () => {
           return { ok: true };
         });
         const owner = "owner@example.com";
-        if (caller === "proven UI") {
+        if (
+          caller === "proven UI" ||
+          caller === "extension bridge" ||
+          caller === "tool bridge"
+        ) {
           mockHasUiActionCapability.mockReturnValue(true);
         }
         mockGetBrowserCookieSession.mockResolvedValue({
@@ -879,6 +885,12 @@ describe("mountActionRoutes", () => {
           _method: "POST",
           _headers: {
             host: "app.example.com",
+            ...(caller === "extension bridge"
+              ? { "x-agent-native-extension-bridge": "1" }
+              : {}),
+            ...(caller === "tool bridge"
+              ? { "x-agent-native-tool-bridge": "1" }
+              : {}),
             "sec-fetch-site":
               caller === "cross-site frontend header"
                 ? "cross-site"
@@ -966,6 +978,19 @@ describe("mountActionRoutes", () => {
 
       expect(event._status).toBeUndefined();
       expect(result).toEqual({ ok: true });
+      for (const bridge of [
+        "x-agent-native-extension-bridge",
+        "x-agent-native-tool-bridge",
+      ]) {
+        const bridged = {
+          ...event,
+          context: {},
+          _headers: { ...event._headers, [bridge]: "1" },
+        };
+        const refusal = await mounted[0]!.handler(bridged);
+        expect(bridged._status).toBe(409);
+        expect(refusal).toMatchObject({ errorCode: "approval_required" });
+      }
       expect(run).toHaveBeenCalledOnce();
     });
 
