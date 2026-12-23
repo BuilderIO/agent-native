@@ -61,22 +61,6 @@ export const publisherScreens: Partial<
     source:
       "https://github.com/openai/openai-cookbook/blob/main/images/azure-rag-quickstart-gpt.png",
   },
-  miro: {
-    app: "Miro",
-    src: "/store-preview/interfaces/devui-miro.webp",
-    caption: // i18n-ignore: Credited English-edition interface caption.
-      "Miro’s sample CSV import app turns a file into a branching mind map on the board.",
-    source:
-      "https://github.com/miroapp/app-examples/tree/main/examples/csv-to-mindmap",
-  },
-  lucidchart: {
-    app: "Lucidchart",
-    src: "/store-preview/interfaces/devui-lucidchart.webp",
-    caption: // i18n-ignore: Credited English-edition interface caption.
-      "Lucidchart’s sample rental car extension places vehicle records on the canvas as editable shapes.",
-    source:
-      "https://github.com/lucidsoftware/sample-lucid-extensions#rental-car-manager--starter",
-  },
   notion: {
     app: "Notion",
     src: "/store-preview/interfaces/notesui-notion.webp",

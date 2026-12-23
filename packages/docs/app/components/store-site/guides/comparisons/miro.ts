@@ -317,9 +317,9 @@ export const miro: GuideData = {
   questions: [
     [
       "Is Miro free?",
-      "**Yes, with limits.** You can make as many Miro boards as you like, but only the three newest stay editable. Paid plans start at $8 a month per person, billed yearly.",
+      "Yes, the free plan lets you edit three boards.",
       "Miro’s prices",
-      "https://miro.com/pricing/",
+      "https://miro.com/pricing/?country=US",
     ],
     [
       "Can I run a workshop without Miro?",
@@ -329,7 +329,7 @@ export const miro: GuideData = {
     ],
     [
       "Can I move my Miro boards to Excalidraw?",
-      "**Not directly.** Neither app lists a way to open a Miro board. Save old Miro boards as PDFs for your records, and redraw the ones you still use. Export before you cancel a paid plan, because free Miro exports are low resolution and carry a watermark.",
+      "**Not directly.** Neither app lists a way to open a Miro board. Save old Miro boards as PDFs for your records, and redraw the ones you still use.",
       "Excalidraw’s plans for migration tools",
       "https://plus.excalidraw.com/roadmap",
     ],
@@ -346,10 +346,10 @@ export const miro: GuideData = {
       "https://plus.excalidraw.com/docs/self-hosting/excalidraw-open-source-selfhosting",
     ],
     [
-      "What does Miro’s new owner change?",
-      "**Miro cut many jobs in December 2026, and says nothing changes for customers.** Bending Spoons, the company behind Evernote and WeTransfer, completed its purchase in October. We found no announced price change.",
-      "Miro’s note about the job cuts",
-      "https://miro.com/blog/important-update-miro-team/",
+      "What did Miro announce about Bending Spoons?",
+      "Miro announced in September 2026 that it had agreed to be acquired by Bending Spoons.",
+      "Miro’s announcement",
+      "https://miro.com/blog/miro-bending-spoons/",
     ],
     [
       "Who should switch, and who should stay with Miro?",

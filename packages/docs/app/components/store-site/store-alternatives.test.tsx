@@ -820,7 +820,7 @@ it("gives every English comparison a table and sourced questions that start clos
   }
 });
 
-it.each(["tinypng", "lucidchart", "outlook"])(
+it.each(["tinypng", "lucidchart", "miro", "outlook"])(
   "offers a full-size screenshot with a descriptive label on %s",
   async (slug) => {
     const path = "/apps/alternatives/" + slug + "/";
@@ -840,8 +840,8 @@ it.each(["tinypng", "lucidchart", "outlook"])(
       html.matchAll(/<[i]mg\s[^>]*loading="eager"[^>]*>/g),
       (match) => match[0],
     );
-    // oracle-change: The checked Lucidchart guide compares four products, and the checked TinyPNG and Outlook guides open with both app windows.
-    const count = { tinypng: 2, lucidchart: 4, outlook: 2 }[slug];
+    // oracle-change: Miro and Lucidchart now open with screenshots of their alternatives only.
+    const count = { tinypng: 2, lucidchart: 3, miro: 2, outlook: 2 }[slug];
     expect(screenshots).toHaveLength(count ?? 0);
     for (const screenshot of screenshots) {
       const alt = screenshot.match(/alt="([^"]+)"/)?.[1];

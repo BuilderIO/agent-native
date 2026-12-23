@@ -3,59 +3,13 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lucidchartAlternatives: AlternativesGuide = {
   slug: "lucidchart",
-  lead: "Lucidchart makes almost any diagram look ready for the boardroom. Then you start your fourth one and the free plan stops you. Before you pay, ask what you draw most, because a free app may already do that one job better.",
+  lead: "Lucidchart makes almost any diagram look ready for the boardroom. Before you pay, ask what you draw most, because a free app may already do that one job better.",
   overview:
     "Excalidraw is for sketching with other people. Mermaid Live Editor turns typing into flowcharts. drawDB designs databases. **None of them does all three**, so pick by the kind of diagram you draw most.",
   original: {
     intro:
       "Lucidchart is a web app for polished diagrams of almost every kind, built for teams.",
-    slides: [
-      {
-        src: "/store-preview/guides/lucidchart-alternatives/swimlane-lucidchart.webp",
-        alt: "An order-picking flowchart in Lucidchart, with a lane each for the supervisor, picker and shipper",
-        caption:
-          "Lucidchart keeps each team’s steps in its own lane. Lucidchart’s own illustration.",
-        source: "https://lucid.co/diagram/flowchart",
-        width: 1440,
-        height: 1080,
-      },
-      {
-        src: "/store-preview/guides/lucidchart-alternatives/shapes-lucidchart.webp",
-        alt: "Lucidchart’s shape library open beside a flowchart with lanes",
-        caption:
-          "Lucidchart’s shapes wait in a library beside the page. Lucidchart’s own illustration.",
-        source: "https://lucid.co/diagram/flowchart",
-        width: 1440,
-        height: 1080,
-      },
-      {
-        src: "/store-preview/guides/lucidchart-alternatives/database-lucidchart.webp",
-        alt: "Linked database tables in Lucidchart beside its library of shapes, with two people’s cursors",
-        caption:
-          "Lucidchart draws database tables from the same shape library. Lucidchart’s own illustration.",
-        source: "https://lucid.co/diagram/erd",
-        width: 1440,
-        height: 1080,
-      },
-      {
-        src: "/store-preview/guides/lucidchart-alternatives/ai-lucidchart.webp",
-        alt: "A customer support flowchart in Lucidchart beside the request that made it",
-        caption:
-          "Lucidchart’s AI turns a request into a flowchart. Lucidchart’s own illustration.",
-        source: "https://lucid.co/platform/intelligent-diagramming",
-        width: 1360,
-        height: 1020,
-      },
-      {
-        src: "/store-preview/guides/lucidchart-alternatives/import-lucidchart.webp",
-        alt: "Lucidchart’s window for importing a spreadsheet",
-        caption:
-          "Lucidchart can build a diagram from a spreadsheet. Lucidchart’s own illustration.",
-        source: "https://lucid.co/platform/intelligent-diagramming",
-        width: 1360,
-        height: 1020,
-      },
-    ],
+    slides: [],
     review: {
       intro:
         "Lucidchart feels like office software for diagrams. You drag neat shapes from a library beside the page, and the lines between them stay connected as you move things around. **It’s made for work you’d show a customer or a manager.**",
@@ -65,9 +19,9 @@ export const lucidchartAlternatives: AlternativesGuide = {
         "**Two people can work on one diagram.** You see each other’s changes live and leave comments beside a shape, so the diagram doesn’t go around by email.",
       ],
       bad: [
-        "**The free plan ends sooner than you’d think.** You get three diagrams with 75 shapes in each. A single detailed process can use up its 75 before you’ve started a second one.",
-        "**The $9 plan leaves out things you’d expect.** Going back to an earlier version, working inside Confluence and using the iPhone or iPad app all start with Team, at $10 a month per person. On cheaper plans, iPhone and iPad users have to use the browser. Both prices are for paying yearly. Check the smallest team size it’ll sell you before you buy.",
-        "**A forgotten trial turns into a bill.** The paid plan starts when the seven days run out, and Lucid’s policy is not to give refunds. Put the end date in your calendar.",
+        "**Lucidchart’s free plan lets you edit three diagrams.**",
+        "**Version history costs extra.** Lucid’s plan table lists it from Team up.",
+        "**Offline work takes planning.** Lucid says to open the diagram before you disconnect and keep its tab open. You can’t open another diagram while offline.",
       ],
       quotes: [
         {
@@ -104,16 +58,12 @@ export const lucidchartAlternatives: AlternativesGuide = {
       link: ["Visit Lucidchart", "https://www.lucidchart.com/"],
       questions: [
         {
-          q: "Do I need a credit card to try Lucidchart?",
-          a: "It depends what you want to try. The free plan doesn’t need one. The seven-day trial of the paid features asks for a card, so cancel before the week is over if you don’t want to pay.",
+          q: "Can I send a Visio file back to a colleague?",
+          a: "Lucid lists Visio import on every plan. To export a Visio file, you need a paid plan.",
           sources: [
             [
-              "Lucidchart’s sign-up page",
-              "https://www.lucidchart.com/users/registerLevel",
-            ],
-            [
-              "Lucid on charges",
-              "https://help.lucid.co/hc/en-us/articles/360049387092-Lucid-charges",
+              "Lucid’s plan comparison",
+              "https://help.lucid.co/hc/en-us/articles/360056903132-Lucid-Plans",
             ],
           ],
         },
