@@ -109,8 +109,8 @@ export const typoraAlternatives: AlternativesGuide = {
           "**It’s free, with nothing to unlock.** There’s no trial or license to move between computers, and anyone can read or change its code.",
         ],
         bad: [
-          "**It can drop text when you save.** In two of our files, saving cut the ends off some table rows, about 8,000 words in one of them. Both had the | sign inside a cell, which normally separates columns.",
-          "**Try your longest file first.** In early 2025, someone writing 50,000-word tutorials said it lost their place and took “worryingly long” to undo. Version 0.24.0 is meant to fix problems with large documents.",
+          "**It dropped text from two of our 20 files.** We changed only the titles on Linux, but saving cut the ends off 212 table rows in one file, about 8,000 words, and two rows in the other. Both had the | sign inside a cell, which normally separates columns.",
+          "**Try your longest file first.** In early 2025, someone writing 50,000-word tutorials said it lost their place and took “worryingly long” to undo. Version 0.24.0 includes fixes for large documents, but we haven’t tested them.",
           "**You can’t hand someone a Word file.** It saves to PDF and web pages, and that’s all. If an editor or teacher wants Word, you’ll need another app.",
           "**A Mac may stop you at the door.** Apple hasn’t checked the app, so your Mac may refuse to open it the first time. MarkText’s release notes give a Terminal command that allows it.",
         ],
