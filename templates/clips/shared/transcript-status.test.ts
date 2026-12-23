@@ -37,6 +37,17 @@ describe("canAttemptTranscriptCleanup", () => {
 describe("resolveTranscriptPresentation", () => {
   const now = Date.parse("2026-07-10T16:30:00.000Z");
 
+  it("explains older audio preparation errors without exposing server details", () => {
+    const result = resolveTranscriptPresentation({
+      status: "failed",
+      failureReason:
+        "Audio-only transcription requires ffmpeg to extract the recording's audio track.",
+    });
+    expect(result.status).toBe("failed");
+    expect(result.failureReason).toContain("still play the video");
+    expect(result.failureReason).not.toMatch(/ffmpeg/i);
+  });
+
   it("keeps a recent pending transcript pending", () => {
     expect(
       resolveTranscriptPresentation(

@@ -108,6 +108,24 @@ describe("audio-only transcription media", () => {
     vi.unstubAllEnvs();
   });
 
+  it("keeps the source intact when audio processing is unavailable", async () => {
+    const input = join(dir, "unavailable.wav");
+    const bytes = wav({ frequency: 440 });
+    await writeFile(input, bytes);
+    vi.stubEnv("FFMPEG_PATH", join(dir, "missing-encoder"));
+    await expect(
+      extractAudioOnlyWithFfmpeg({
+        source: { kind: "file", path: input },
+        timeoutMs: 30_000,
+      }),
+    ).rejects.toMatchObject({
+      code: "FFMPEG_UNAVAILABLE",
+      message:
+        "Clips can’t process the audio right now. You can still play the video.",
+    });
+    expect(await readFile(input)).toEqual(Buffer.from(bytes));
+  });
+
   it("always re-encodes to mono 16 kHz AAC, even from stereo 44.1 kHz input", async () => {
     const input = join(dir, "stereo.wav");
     await writeFile(

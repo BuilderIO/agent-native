@@ -40,9 +40,9 @@ export function transcriptFailureMessage(code: TranscriptFailureCode): string {
     case "NO_SPEECH_DETECTED":
       return "Audio was captured but no speech was found in it.";
     case "FFMPEG_UNAVAILABLE":
-      return "Audio could not be prepared for transcription because ffmpeg is unavailable on the server.";
+      return "Clips can’t process the audio right now. You can still play the video.";
     case "EXTRACTION_FAILED":
-      return "Audio could not be prepared for transcription. Retrying usually works.";
+      return "Clips couldn’t process the audio. You can still play the video or try transcription again.";
     case "TIMEOUT":
       return "Transcription timed out before it finished. Retrying usually works.";
     case "MEDIA_TOO_LARGE":

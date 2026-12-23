@@ -5,6 +5,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+import { transcriptFailureMessage } from "../../shared/transcript-failure.js";
 import {
   parseAudioChunkList,
   type AudioChunkListEntry,
@@ -219,7 +220,7 @@ function mapFfmpegError(err: unknown): AudioOnlyExtractionError {
   if (/enoent|not found|eacces|enoexec/i.test(message)) {
     return new AudioOnlyExtractionError(
       "FFMPEG_UNAVAILABLE",
-      "Audio-only transcription requires ffmpeg to extract the recording's audio track.",
+      transcriptFailureMessage("FFMPEG_UNAVAILABLE"),
     );
   }
   if (isDiskFull(message, stderr)) {
@@ -237,12 +238,12 @@ function mapFfmpegError(err: unknown): AudioOnlyExtractionError {
   if (/ffmpeg timed out/i.test(message)) {
     return new AudioOnlyExtractionError(
       "TIMEOUT",
-      "ffmpeg timed out extracting audio for transcription.",
+      transcriptFailureMessage("TIMEOUT"),
     );
   }
   return new AudioOnlyExtractionError(
     "EXTRACTION_FAILED",
-    `Failed to extract audio-only media for transcription: ${message}`,
+    transcriptFailureMessage("EXTRACTION_FAILED"),
   );
 }
 
