@@ -91,7 +91,10 @@ export const superhuman: GuideData = {
         name: "Clear mail from the keyboard",
         values: ["verified", "verified"],
         note: "The Store listing says you can work through your inbox from the keyboard.",
-        sources: ["https://superhuman.com/mail", "https://www.agent-native.com/apps/store/mail/"],
+        sources: [
+          "https://superhuman.com/mail",
+          "https://www.agent-native.com/apps/store/mail/",
+        ],
       },
       {
         id: "reminders",

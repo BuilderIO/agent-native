@@ -84,10 +84,7 @@ export const gmail: GuideData = {
         name: "Labels",
         values: ["verified", "unknown"],
         note: "We haven’t confirmed this in Agent-Native Mail.",
-        sources: [
-          "https://support.google.com/mail/answer/118708?hl=en",
-          "",
-        ],
+        sources: ["https://support.google.com/mail/answer/118708?hl=en", ""],
       },
       {
         id: "snooze",
