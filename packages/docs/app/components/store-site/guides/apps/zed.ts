@@ -51,7 +51,7 @@ export const zed: AppGuide = {
   snag: "Extensions are where Zed gives something up. It has its own catalog, and VS Code’s extensions don’t run in it. If one VS Code extension holds your work together, look for it in Zed before anything else. One person who moved from Cursor to Zed still opens VS Code now and then for exactly that reason.",
   comparison: "Features: can Zed replace VS Code or Cursor?",
   tradeoff:
-    "Zed can take over your everyday coding. Editing, Git, debugging and AI are all there, and the source is open. **Most of what you give up comes from VS Code’s extensions:** panels such as a database browser, full notebooks and a list of all your tests. You also lose a proper merge editor. Leaving Cursor costs one more thing, its cloud agents, which run on Cursor’s computers instead of yours. VS Code has cloud agents too, still marked experimental.",
+    "Zed can replace VS Code or Cursor for everyday coding. Editing, Git, debugging and AI are all there, and the source is open. **Most of what you give up comes from VS Code’s extensions:** panels such as a database browser, full notebooks and a list of all your tests. You also lose a proper merge editor. Leaving Cursor costs one more thing, its cloud agents, which run on Cursor’s computers instead of yours. VS Code has cloud agents too, still marked experimental.",
   stories: [
     {
       kind: "story",

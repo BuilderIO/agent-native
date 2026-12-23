@@ -76,7 +76,7 @@ export const zen: AppGuide = {
   studies: {},
   method: [
     [
-      "Last updated December 2026. Zen 1.27 on a Mac with new, empty profiles. We made spaces and folders, split two and four pages, opened a page in Glance, installed uBlock Origin and checked that a sign-in in one space stayed out of the other. We couldn’t import from Arc, because it had already closed. That answer comes from Zen’s release notes and source. Zen’s video answer is for Mac and Windows. The pages in the pictures are from NASA and the National Park Service.",
+      "Last updated December 2026. Zen 1.27 on a Mac with new, empty profiles. We made spaces and folders, split two and four pages, opened a page in Glance, installed uBlock Origin and checked that a sign-in in one space stayed out of the other. We couldn’t try the import from Arc, because we didn’t have Arc installed when it closed. That answer comes from Zen’s release notes and source. Zen’s video answer is for Mac and Windows. The pages in the pictures are from NASA and the National Park Service.",
     ],
   ],
   stories: [

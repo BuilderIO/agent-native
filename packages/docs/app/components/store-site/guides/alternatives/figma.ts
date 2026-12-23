@@ -294,7 +294,7 @@ export const figmaAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**You can’t show a client how it works.** Screens can’t be linked into a prototype yet. If you present flows, that decides it.",
-          "**Figma files from 2022 or earlier can show blank photos.** Some of ours also had missing icons and the wrong button colors. The photos were still in the file. Two big kits didn’t open for us. Try a few of your oldest files before you commit.",
+          "**Figma files from 2022 or earlier can show blank photos.** Some older files also had missing icons or the wrong button colors. In the web version, a food app showed blank spaces, though its photos were still in the file. Two big kits didn’t open, though one did once we gave it more memory. Try a few of your oldest files before you commit.",
           "**You can’t make a new text or color style.** You can use the ones already in a file, and you can still make variables for colors and sizes. There’s no find and replace either. Building a design system here would be slow going.",
         ],
         quotes: [

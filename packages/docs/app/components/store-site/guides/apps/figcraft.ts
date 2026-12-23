@@ -28,7 +28,7 @@ export const figcraft: AppGuide = {
     intro:
       "FigCraft is a free design app for Mac, Windows and Linux. It feels a lot like Figma, but it runs on your own computer and works offline. **It’s a great fit for a new project that you’ll design by yourself.** Think harder if your team shares a library, or if someone expects a Figma file at the end.",
     good: [
-      "**You can show how an app will work, not just how it looks.** Link two screens of a food app, press play and you can click from a recipe to its comments. Select a layer and a developer gets its size, font and color, with code to copy.",
+      "**You can show how an app will work, not just how it looks.** In the web version, you can link two screens of a food app, press play and click from a recipe to its comments. Select a layer and a developer gets its size, font and color, with code to copy.",
       "**Most Figma files should open.** Nearly all the public designs we tried did, and most looked right. The others had small faults, such as a button label on two lines or a headline that came out too heavy. Install a design’s fonts first, or FigCraft swaps in others.",
       "**There’s very little to relearn.** The auto layout settings for direction, size, gap and padding sit where Figma puts them. You don’t have to make an account to start.",
     ],
