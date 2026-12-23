@@ -24,6 +24,25 @@ describe("get-panel-drilldown", () => {
     expect(mocks.getFirstPartyDrilldown).not.toHaveBeenCalled();
   });
 
+  it("gives a metric tile no catalog template, since those filter on a clicked point", async () => {
+    mocks.getFirstPartyDrilldown.mockReturnValue({
+      sql: "SELECT visitor FROM events WHERE day = '{{drillX}}'",
+    });
+    const catalogPanel = {
+      panelId: "signups-over-time",
+      panelSource: "first-party",
+      panelSql: "SELECT day, COUNT(*) FROM analytics_events GROUP BY day",
+    };
+    await expect(
+      getPanelDrilldown.run({ ...catalogPanel, panelChartType: "metric" }),
+    ).resolves.toEqual({ drilldown: null });
+    await expect(
+      getPanelDrilldown.run({ ...catalogPanel, panelChartType: "line" }),
+    ).resolves.toEqual({
+      drilldown: { sql: "SELECT visitor FROM events WHERE day = '{{drillX}}'" },
+    });
+  });
+
   it.each([
     "SELECT r'{{drillX}}'",
     'SELECT R"{{drillSeries}}"',

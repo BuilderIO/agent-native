@@ -52,6 +52,18 @@ function receipt() {
   };
 }
 
+vi.mock("../server/lib/document-comment-store.js", () => ({
+  prepareDocumentComments: vi.fn(),
+  readDocumentCommentRows: async () => state.source.comments,
+  saveDocumentComments: async (
+    _tx: unknown,
+    _documentId: string,
+    comments: { resolved: number }[],
+  ) => {
+    state.resolvedRows =
+      comments.length > 0 && comments.every(({ resolved }) => resolved === 1);
+  },
+}));
 vi.mock("../server/lib/comment-ai.js", () => ({
   CommentAiOperationError: class CommentAiOperationError extends Error {
     constructor(
@@ -199,11 +211,6 @@ vi.mock("./_document-edit-mutation.js", () => ({
 vi.mock("../server/db/index.js", () => {
   const schema = {
     documents: { id: "documents.id", ownerEmail: "documents.ownerEmail" },
-    documentComments: {
-      documentId: "comments.documentId",
-      threadId: "comments.threadId",
-      ownerEmail: "comments.ownerEmail",
-    },
     commentAiRequests: { id: "requests.id" },
     commentAiAttempts: { id: "attempts.id" },
   };
@@ -225,16 +232,16 @@ vi.mock("../server/db/index.js", () => {
     }),
     update: (table: unknown) => ({
       set: (patch: Record<string, unknown>) => ({
-        where: async () => {
-          if (table === schema.documentComments && patch.resolved === 1) {
-            state.resolvedRows = true;
-          }
+        where: () => {
           if (table === schema.commentAiRequests) {
             Object.assign(state.request, patch);
             if (typeof patch.resultJson === "string") {
               state.request.result = JSON.parse(patch.resultJson);
             }
           }
+          return Object.assign(Promise.resolve(), {
+            returning: async () => state.source.comments,
+          });
         },
       }),
     }),

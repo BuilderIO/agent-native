@@ -5328,7 +5328,7 @@ isFavorite: true
       async function commentLocked(id: string) {
         try {
           await getDb().execute(
-            sql`SELECT id FROM document_comments WHERE id = ${id} FOR UPDATE NOWAIT`,
+            sql`SELECT id FROM agent_review_comments WHERE id = ${id} FOR UPDATE NOWAIT`,
           );
           return false;
         } catch (error) {
@@ -5360,9 +5360,12 @@ isFavorite: true
           content: "A comment",
           authorEmail: OWNER,
         });
-        await getDb()
-          .insert(schema.documentComments)
-          .values([comment(ids.root, null), comment(ids.reply, ids.root)]);
+        const { seedDocumentComments } =
+          await import("../server/lib/document-comment-mirror.test-fixture.js");
+        await seedDocumentComments(
+          comment(ids.root, null),
+          comment(ids.reply, ids.root),
+        );
         await getDb()
           .insert(schema.commentAiRequests)
           .values({
@@ -5430,7 +5433,7 @@ isFavorite: true
         // Some writers lock a thread's comments in one statement that can
         // reach a reply before the root, so a delete that waited on the reply
         // while holding the root could deadlock with them.
-        const holder = await holdRowIn("document_comments", ids.reply);
+        const holder = await holdRowIn("agent_review_comments", ids.reply);
         try {
           const outcome = await Promise.race([
             deleteThread(ids).then(
@@ -5448,11 +5451,10 @@ isFavorite: true
         }
 
         await deleteThread(ids);
+        const { storedComments } =
+          await import("../server/lib/document-comment-mirror.test-fixture.js");
         expect(
-          await getDb()
-            .select({ id: schema.documentComments.id })
-            .from(schema.documentComments)
-            .where(eq(schema.documentComments.threadId, ids.root)),
+          await storedComments((comment) => comment.threadId === ids.root),
         ).toEqual([]);
       });
     });

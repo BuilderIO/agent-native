@@ -1,0 +1,10 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+#asset-grid:has([data-asset][data-selected])
+  [data-asset]:not(
+    [data-selected],
+    :hover,
+    :focus-within,
+    :has([data-testid="selection-candidate"])
+  ) {
+  opacity: 0.35;
+}

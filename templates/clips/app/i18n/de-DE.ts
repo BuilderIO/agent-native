@@ -1320,6 +1320,9 @@ const messages = {
     clear: "Filter zurücksetzen",
   },
   libraryGrid: {
+    addToSpace: "Zu einem Bereich hinzufügen",
+    addedToSpace: "Zum Bereich hinzugefügt ({{count}})",
+    addToSpaceFailed: "Hinzufügen zum Bereich fehlgeschlagen ({{count}})",
     spaceRoot: "Space-Stamm",
     libraryRoot: "Bibliotheksstamm",
     engagement: "Interaktion",
@@ -1384,6 +1387,8 @@ const messages = {
     titleLabel: "Titel",
     combining:
       "Kombinieren mit ffmpeg.wasm — {{progress}} %. Große Zusammenfügungen können eine Minute dauern.",
+    combiningWithoutProgress:
+      "Kombinieren mit ffmpeg.wasm. Große Zusammenfügungen können eine Minute dauern.",
     combine: "Kombinieren",
   },
   inviteDialog: {
@@ -1547,6 +1552,7 @@ const messages = {
     transcript: "Transkript",
     comment: "Kommentar",
     titleOrDescription: "Titel oder Beschreibung",
+    meaning: "Ähnliche Bedeutung",
     matchAt: "Treffer bei {{time}} im Video",
   },
   organizationSwitcher: {
@@ -1666,6 +1672,8 @@ const messages = {
   spaceDialog: {
     deleteSpace: "Bereich löschen",
     renameSpace: "Bereich umbenennen",
+    nameTaken:
+      "In dieser Organisation gibt es bereits einen Bereich mit diesem Namen.",
     deleteTitle: "„{{name}}“ löschen?",
     deleteDescription:
       "Dadurch wird der Bereich gelöscht und aus allen Aufnahmen entfernt. Diese Aktion kann nicht rückgängig gemacht werden.",
@@ -1815,6 +1823,10 @@ const messages = {
     editLabel: "Edit clip title (Lokalisiert)",
   },
   chapterList: {
+    intro: "Einleitung",
+    copyChapters: "Kapitel kopieren",
+    loopSelection: "Auswahl wiederholen",
+    stopLoop: "Wiederholung stoppen",
     add: "Kapitel hinzufügen",
     editLabel: "Kapitel bearbeiten",
     placeholder: "0:00 Einführung\n1:30 Nächster Abschnitt",
@@ -2297,6 +2309,7 @@ const messages = {
     flowSavingHistory: "Wird im Verlauf gespeichert…",
     flowPasted: "Eingefügt",
     flowCopied: "In die Zwischenablage kopiert",
+    flowAlsoOnClipboard: "Auch in die Zwischenablage kopiert",
     flowPastedHistoryFailed: "Eingefügt, aber nicht im Verlauf gespeichert",
     flowCopiedHistoryFailed: "Kopiert, aber nicht im Verlauf gespeichert",
     flowHistoryNotSaved: "Diktat wurde nicht im Verlauf gespeichert",

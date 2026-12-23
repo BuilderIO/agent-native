@@ -9,9 +9,15 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-import { VisualEditor } from "./VisualEditor";
+import {
+  VisualEditor,
+  type VisualEditorHistoryController,
+} from "./VisualEditor";
 
-const fixture = vi.hoisted(() => ({ editor: null as Editor | null }));
+const fixture = vi.hoisted(() => ({
+  editor: null as Editor | null,
+  history: null as VisualEditorHistoryController | null,
+}));
 vi.mock("@tiptap/react", async (original) => {
   const actual = await original<typeof import("@tiptap/react")>();
   return {
@@ -32,6 +38,7 @@ let root: Root;
 let container: HTMLDivElement;
 let queryClient: QueryClient;
 const onUndoBeforeHistory = vi.fn(() => false);
+const onRedoBeforeHistory = vi.fn(() => false);
 
 function editor(): Editor {
   if (!fixture.editor) throw new Error("The editor didn't mount");
@@ -48,8 +55,11 @@ beforeEach(async () => {
     ),
   );
   fixture.editor = null;
+  fixture.history = null;
   onUndoBeforeHistory.mockReset();
   onUndoBeforeHistory.mockReturnValue(false);
+  onRedoBeforeHistory.mockReset();
+  onRedoBeforeHistory.mockReturnValue(false);
   queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false } },
   });
@@ -73,6 +83,10 @@ beforeEach(async () => {
               editable: true,
               onChange: vi.fn(),
               onUndoBeforeHistory,
+              onRedoBeforeHistory,
+              onHistoryControllerChange: (controller) => {
+                fixture.history = controller;
+              },
             }),
           ),
         ),
@@ -110,6 +124,20 @@ function browserHistory(inputType: "historyUndo" | "historyRedo") {
   return event;
 }
 
+function press(key: string, shiftKey = false) {
+  const event = new KeyboardEvent("keydown", {
+    key,
+    ctrlKey: true,
+    shiftKey,
+    bubbles: true,
+    cancelable: true,
+  });
+  act(() => {
+    editor().view.dom.dispatchEvent(event);
+  });
+  return event;
+}
+
 it("asks before the editor's history when the browser undoes, as Ctrl+Z outside the text does", () => {
   type(" typed");
   onUndoBeforeHistory.mockReturnValue(true);
@@ -133,4 +161,56 @@ it("undoes and redoes through the editor's history instead of the browser's", ()
   expect(redo.defaultPrevented).toBe(true);
   expect(onUndoBeforeHistory).toHaveBeenCalledOnce();
   expect(editor().getText()).toBe("Saved body typed");
+});
+
+it("asks before the editor's history when redoing from the browser, Ctrl+Shift+Z, Ctrl+Y or the menu", () => {
+  type(" typed");
+  press("z");
+  expect(editor().getText()).toBe("Saved body");
+  onRedoBeforeHistory.mockReturnValue(true);
+
+  expect(browserHistory("historyRedo").defaultPrevented).toBe(true);
+  expect(press("z", true).defaultPrevented).toBe(true);
+  expect(press("y").defaultPrevented).toBe(true);
+  let redone = false;
+  act(() => {
+    redone = fixture.history?.redo() ?? false;
+  });
+
+  expect(redone).toBe(true);
+  expect(onRedoBeforeHistory).toHaveBeenCalledTimes(4);
+  expect(onUndoBeforeHistory).toHaveBeenCalledOnce();
+  expect(editor().getText()).toBe("Saved body");
+});
+
+it("redoes through the editor's history on Ctrl+Y when nothing comes before it", () => {
+  type(" typed");
+  press("z");
+
+  const redo = press("y");
+
+  expect(redo.defaultPrevented).toBe(true);
+  expect(onRedoBeforeHistory).toHaveBeenCalledOnce();
+  expect(editor().getText()).toBe("Saved body typed");
+});
+
+it("leaves Ctrl+Y to the browser on Apple devices, where Cmd+Y redoes", () => {
+  vi.stubGlobal("navigator", { platform: "MacIntel" });
+  onRedoBeforeHistory.mockReturnValue(true);
+
+  press("y");
+  expect(onRedoBeforeHistory).not.toHaveBeenCalled();
+
+  const redo = new KeyboardEvent("keydown", {
+    key: "y",
+    metaKey: true,
+    bubbles: true,
+    cancelable: true,
+  });
+  act(() => {
+    editor().view.dom.dispatchEvent(redo);
+  });
+
+  expect(redo.defaultPrevented).toBe(true);
+  expect(onRedoBeforeHistory).toHaveBeenCalledOnce();
 });

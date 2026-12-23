@@ -925,4 +925,51 @@ describe("disarm", () => {
     expect(server.take?.state).toBe("cancelled");
     expect(server.released).toBe(true);
   });
+
+  it("waits for an in-flight poll before releasing the host on disarm", async () => {
+    vi.useFakeTimers();
+    let resolvePoll!: () => void;
+    const pollResponse = new Promise<void>((resolve) => {
+      resolvePoll = resolve;
+    });
+    let pollStarted!: () => void;
+    const firstPollStarted = new Promise<void>((resolve) => {
+      pollStarted = resolve;
+    });
+    let pollCount = 0;
+    const onError = vi.fn();
+    const { server, call } = fakeServer({
+      intercept: (args) => {
+        if (args.operation !== "poll") return undefined;
+        pollCount += 1;
+        if (pollCount === 1) {
+          pollStarted();
+          return pollResponse.then(() => {
+            if (server.released)
+              throw new Error("Recorder was released and must be armed again.");
+            return server.handle(args);
+          });
+        }
+        if (server.released)
+          throw new Error("Recorder was released and must be armed again.");
+        return undefined;
+      },
+    });
+    const runner = runnerFor(
+      call,
+      vi.fn(async () => capture()),
+      { onError },
+    );
+
+    await runner.arm();
+    await firstPollStarted;
+    const disarming = runner.disarm();
+    await vi.advanceTimersByTimeAsync(1);
+    expect(server.released).toBe(false);
+
+    resolvePoll();
+    await disarming;
+    expect(server.released).toBe(true);
+    expect(onError).not.toHaveBeenCalled();
+  });
 });

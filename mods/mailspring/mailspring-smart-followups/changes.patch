@@ -1,0 +1,631 @@
+diff --git a/lib/followup-engine.js b/lib/followup-engine.js
+new file mode 100644
+index 0000000..bf389f2
+--- /dev/null
++++ b/lib/followup-engine.js
+@@ -0,0 +1,228 @@
++const DAY_MS = 24 * 60 * 60 * 1000;
++const STORAGE_KEY = "mailspring-smart-followups.state.v1";
++const THRESHOLD_PRESETS = [2, 3, 5, 7];
++const DEFAULT_THRESHOLD_DAYS = 3;
++const DEFAULT_SNOOZE_DAYS = 2;
++
++function toTimestampMs(value) {
++  if (!value) return 0;
++  if (value instanceof Date) return value.getTime();
++  if (typeof value === "number" && Number.isFinite(value)) return value;
++  const parsed = Date.parse(String(value));
++  return Number.isFinite(parsed) ? parsed : 0;
++}
++
++function normalizeEmail(email) {
++  return typeof email === "string" ? email.trim().toLowerCase() : "";
++}
++
++function participantLabel(contact) {
++  if (!contact) return "";
++  if (typeof contact.displayName === "function") {
++    const label = contact.displayName({ includeAccountLabel: false, compact: true });
++    if (label) return label;
++  }
++  return contact.name || contact.email || "";
++}
++
++function isExcludedThread(thread) {
++  if (!thread) return true;
++  if (thread.inAllMail === false) return true;
++  const categories = Array.isArray(thread.categories) ? thread.categories : [];
++  return categories.some((cat) => {
++    const role = (cat && (cat.name || cat.role)) || "";
++    return role === "trash" || role === "spam" || role === "drafts";
++  });
++}
++
++function findLastSentMessage(thread, ownEmails) {
++  const messages = Array.isArray(thread && thread.__messages) ? thread.__messages : [];
++  let latest = null;
++  for (let i = messages.length - 1; i >= 0; i -= 1) {
++    const msg = messages[i];
++    if (!msg || msg.draft) continue;
++    if (!latest) latest = msg;
++    const fromList = Array.isArray(msg.from) ? msg.from : [];
++    const fromSelf = fromList.some((sender) => ownEmails.has(normalizeEmail(sender && sender.email)));
++    if (fromSelf && msg === latest) return msg;
++    if (!fromSelf && msg === latest) return null;
++  }
++  return null;
++}
++
++function externalRecipientName(thread, ownEmails) {
++  const participants = Array.isArray(thread && thread.participants) ? thread.participants : [];
++  for (let i = participants.length - 1; i >= 0; i -= 1) {
++    const contact = participants[i];
++    const email = normalizeEmail(contact && contact.email);
++    if (email && !ownEmails.has(email)) {
++      return participantLabel(contact);
++    }
++  }
++  return "";
++}
++
++/**
++ * Evaluates whether a sent thread has been awaiting a reply for at least
++ * `thresholdDays`. Pure and local-only: never touches remote mail state.
++ */
++function evaluateThreadFollowup(thread, options = {}) {
++  const now = typeof options.now === "number" ? options.now : Date.now();
++  const thresholdDays =
++    typeof options.thresholdDays === "number" && options.thresholdDays >= 1
++      ? Math.min(30, Math.floor(options.thresholdDays))
++      : DEFAULT_THRESHOLD_DAYS;
++  const snoozedUntil = typeof options.snoozedUntil === "number" ? options.snoozedUntil : 0;
++  const ownEmails = new Set((options.ownEmails || []).map(normalizeEmail).filter(Boolean));
++
++  if (!thread || isExcludedThread(thread)) {
++    return { status: "none", days: 0, pillText: "", recipientName: "", lastSentMessage: null, snoozedUntil: 0 };
++  }
++
++  const lastSentMs = toTimestampMs(thread.lastMessageSentTimestamp);
++  const lastReceivedMs = toTimestampMs(thread.lastMessageReceivedTimestamp);
++  const lastSentMessage = findLastSentMessage(thread, ownEmails);
++
++  const hasLoadedMessages = Array.isArray(thread.__messages) && thread.__messages.length > 0;
++  const sentIsLatest = hasLoadedMessages
++    ? lastSentMessage !== null
++    : lastSentMs > 0 && lastSentMs >= lastReceivedMs;
++
++  if (!sentIsLatest) {
++    return { status: "none", days: 0, pillText: "", recipientName: "", lastSentMessage: null, snoozedUntil: 0 };
++  }
++
++  const effectiveSentMs =
++    (lastSentMessage && toTimestampMs(lastSentMessage.date)) || lastSentMs;
++  if (!effectiveSentMs || effectiveSentMs > now) {
++    return { status: "none", days: 0, pillText: "", recipientName: "", lastSentMessage, snoozedUntil: 0 };
++  }
++
++  const recipientName = externalRecipientName(thread, ownEmails);
++  if (ownEmails.size > 0 && !recipientName) {
++    return { status: "none", days: 0, pillText: "", recipientName: "", lastSentMessage, snoozedUntil: 0 };
++  }
++
++  const elapsedDays = Math.floor((now - effectiveSentMs) / DAY_MS);
++  if (elapsedDays < thresholdDays) {
++    return { status: "none", days: elapsedDays, pillText: "", recipientName, lastSentMessage, snoozedUntil: 0 };
++  }
++
++  const pillText = `Follow up · ${elapsedDays}d`;
++  if (snoozedUntil > now) {
++    return {
++      status: "snoozed",
++      days: elapsedDays,
++      pillText,
++      recipientName,
++      lastSentMessage,
++      snoozedUntil,
++    };
++  }
++
++  return {
++    status: "awaiting",
++    days: elapsedDays,
++    pillText,
++    recipientName,
++    lastSentMessage,
++    snoozedUntil: 0,
++  };
++}
++
++function nextThresholdDays(current) {
++  const index = THRESHOLD_PRESETS.indexOf(current);
++  if (index === -1) return DEFAULT_THRESHOLD_DAYS;
++  return THRESHOLD_PRESETS[(index + 1) % THRESHOLD_PRESETS.length];
++}
++
++function createFollowupStore(storage) {
++  const listeners = new Set();
++
++  function readState() {
++    if (!storage) return { thresholdDays: DEFAULT_THRESHOLD_DAYS, snoozed: {} };
++    try {
++      const raw = storage.getItem(STORAGE_KEY);
++      if (!raw) return { thresholdDays: DEFAULT_THRESHOLD_DAYS, snoozed: {} };
++      const parsed = JSON.parse(raw);
++      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
++        return { thresholdDays: DEFAULT_THRESHOLD_DAYS, snoozed: {} };
++      }
++      const thresholdDays =
++        typeof parsed.thresholdDays === "number" && parsed.thresholdDays >= 1
++          ? Math.min(30, Math.floor(parsed.thresholdDays))
++          : DEFAULT_THRESHOLD_DAYS;
++      const snoozed = {};
++      if (parsed.snoozed && typeof parsed.snoozed === "object" && !Array.isArray(parsed.snoozed)) {
++        for (const [id, until] of Object.entries(parsed.snoozed)) {
++          if (typeof until === "number" && Number.isFinite(until)) {
++            snoozed[id] = until;
++          }
++        }
++      }
++      return { thresholdDays, snoozed };
++    } catch {
++      return { thresholdDays: DEFAULT_THRESHOLD_DAYS, snoozed: {} };
++    }
++  }
++
++  function writeState(next) {
++    if (storage) {
++      try {
++        storage.setItem(STORAGE_KEY, JSON.stringify(next));
++      } catch {
++        // Ignore local storage quota errors cleanly.
++      }
++    }
++    listeners.forEach((fn) => fn());
++  }
++
++  return {
++    getThresholdDays() {
++      return readState().thresholdDays;
++    },
++    setThresholdDays(days) {
++      const current = readState();
++      const clamped = Math.max(1, Math.min(30, Math.floor(days)));
++      writeState({ ...current, thresholdDays: clamped });
++    },
++    cycleThresholdDays() {
++      const next = nextThresholdDays(readState().thresholdDays);
++      this.setThresholdDays(next);
++      return next;
++    },
++    getSnoozedUntil(threadId) {
++      return readState().snoozed[threadId] || 0;
++    },
++    snooze(threadId, days = DEFAULT_SNOOZE_DAYS, now = Date.now()) {
++      const current = readState();
++      const until = now + Math.max(1, days) * DAY_MS;
++      writeState({
++        ...current,
++        snoozed: { ...current.snoozed, [threadId]: until },
++      });
++      return until;
++    },
++    unsnooze(threadId) {
++      const current = readState();
++      if (!(threadId in current.snoozed)) return;
++      const snoozed = { ...current.snoozed };
++      delete snoozed[threadId];
++      writeState({ ...current, snoozed });
++    },
++    subscribe(listener) {
++      listeners.add(listener);
++      return () => listeners.delete(listener);
++    },
++  };
++}
++
++module.exports = {
++  DAY_MS,
++  DEFAULT_SNOOZE_DAYS,
++  DEFAULT_THRESHOLD_DAYS,
++  THRESHOLD_PRESETS,
++  createFollowupStore,
++  evaluateThreadFollowup,
++  nextThresholdDays,
++};
+diff --git a/lib/followup-header.js b/lib/followup-header.js
+new file mode 100644
+index 0000000..88b42d4
+--- /dev/null
++++ b/lib/followup-header.js
+@@ -0,0 +1,139 @@
++const { React, Actions, AccountStore } = require("mailspring-exports");
++const { DEFAULT_SNOOZE_DAYS, evaluateThreadFollowup } = require("./followup-engine");
++
++function accountEmails() {
++  try {
++    return (AccountStore.accounts() || []).map((acc) => acc && acc.emailAddress).filter(Boolean);
++  } catch {
++    return [];
++  }
++}
++
++function formatSnoozeUntil(timestamp) {
++  try {
++    return new Date(timestamp).toLocaleDateString(undefined, {
++      weekday: "short",
++      month: "short",
++      day: "numeric",
++    });
++  } catch {
++    return "later";
++  }
++}
++
++function createFollowupHeader(store) {
++  class FollowupThreadHeader extends React.Component {
++    static displayName = "SmartFollowupsMessageHeader";
++    static containerRequired = false;
++
++    componentDidMount() {
++      this._unsubscribe = store.subscribe(() => this.forceUpdate());
++    }
++
++    componentWillUnmount() {
++      if (this._unsubscribe) this._unsubscribe();
++    }
++
++    _onDraftFollowup = (thread, message) => {
++      if (!thread) return;
++      Actions.composeReply({
++        thread,
++        message: message || undefined,
++        type: "reply",
++        behavior: "prefer-existing-if-pristine",
++      });
++    };
++
++    render() {
++      const thread = this.props.thread;
++      const messages = Array.isArray(this.props.messages) ? this.props.messages : thread && thread.__messages;
++      const hydrated = thread ? { ...thread, __messages: messages } : null;
++      const thresholdDays = store.getThresholdDays();
++      const evaluation = evaluateThreadFollowup(hydrated, {
++        thresholdDays,
++        snoozedUntil: thread ? store.getSnoozedUntil(thread.id) : 0,
++        ownEmails: accountEmails(),
++      });
++
++      if (evaluation.status === "none") {
++        return React.createElement("span", null);
++      }
++
++      if (evaluation.status === "snoozed") {
++        return React.createElement(
++          "div",
++          {
++            className: "smart-followup-strip is-snoozed",
++            role: "status",
++          },
++          React.createElement(
++            "span",
++            { className: "smart-followup-copy" },
++            `Follow-up snoozed until ${formatSnoozeUntil(evaluation.snoozedUntil)}`,
++          ),
++          React.createElement(
++            "button",
++            {
++              type: "button",
++              className: "smart-followup-action",
++              onClick: () => store.unsnooze(thread.id),
++            },
++            "Unsnooze",
++          ),
++        );
++      }
++
++      const recipientPrefix = evaluation.recipientName ? `No reply from ${evaluation.recipientName}` : "No reply";
++
++      return React.createElement(
++        "div",
++        {
++          className: "smart-followup-strip",
++          role: "region",
++          "aria-label": "Follow-up nudge",
++        },
++        React.createElement(
++          "div",
++          { className: "smart-followup-lead" },
++          React.createElement("span", { className: "smart-followup-copy" }, `${recipientPrefix} · sent ${evaluation.days}d ago`),
++          React.createElement(
++            "button",
++            {
++              type: "button",
++              className: "smart-followup-threshold",
++              title: "Cycle nudge threshold (2d, 3d, 5d, 7d)",
++              onClick: () => store.cycleThresholdDays(),
++            },
++            `(${thresholdDays}d rule)`,
++          ),
++        ),
++        React.createElement(
++          "div",
++          { className: "smart-followup-actions" },
++          React.createElement(
++            "button",
++            {
++              type: "button",
++              className: "smart-followup-action",
++              onClick: () => store.snooze(thread.id, DEFAULT_SNOOZE_DAYS),
++            },
++            `Snooze ${DEFAULT_SNOOZE_DAYS}d`,
++          ),
++          React.createElement(
++            "button",
++            {
++              type: "button",
++              className: "smart-followup-action is-primary",
++              onClick: () => this._onDraftFollowup(thread, evaluation.lastSentMessage),
++            },
++            "Draft follow-up",
++          ),
++        ),
++      );
++    }
++  }
++
++  return FollowupThreadHeader;
++}
++
++module.exports = { createFollowupHeader };
+diff --git a/lib/main.js b/lib/main.js
+new file mode 100644
+index 0000000..af62aeb
+--- /dev/null
++++ b/lib/main.js
+@@ -0,0 +1,45 @@
++const { ComponentRegistry, FocusedContentStore, Actions } = require("mailspring-exports");
++const { createFollowupStore, DEFAULT_SNOOZE_DAYS } = require("./followup-engine");
++const { createThreadFollowupPill } = require("./thread-followup-pill");
++const { createFollowupHeader } = require("./followup-header");
++
++let store = null;
++let ThreadFollowupPill = null;
++let FollowupBannerHeader = null;
++let disposables = [];
++
++exports.activate = function activate() {
++  const storage = typeof window !== "undefined" ? window.localStorage : null;
++  store = createFollowupStore(storage);
++  ThreadFollowupPill = createThreadFollowupPill(store);
++  FollowupBannerHeader = createFollowupHeader(store);
++
++  ComponentRegistry.register(ThreadFollowupPill, { role: "ThreadListTimestamp" });
++  ComponentRegistry.register(FollowupBannerHeader, { role: "MessageListHeaders" });
++
++  disposables.push(
++    AppEnv.commands.add(document.body, "mailspring-smart-followups:snooze", () => {
++      const thread = FocusedContentStore.focused("thread");
++      if (thread && store) store.snooze(thread.id, DEFAULT_SNOOZE_DAYS);
++    }),
++    AppEnv.commands.add(document.body, "mailspring-smart-followups:draft-followup", () => {
++      const thread = FocusedContentStore.focused("thread");
++      if (!thread) return;
++      Actions.composeReply({
++        thread,
++        type: "reply",
++        behavior: "prefer-existing-if-pristine",
++      });
++    }),
++  );
++};
++
++exports.deactivate = function deactivate() {
++  if (ThreadFollowupPill) ComponentRegistry.unregister(ThreadFollowupPill);
++  if (FollowupBannerHeader) ComponentRegistry.unregister(FollowupBannerHeader);
++  disposables.forEach((d) => d.dispose());
++  disposables = [];
++  ThreadFollowupPill = null;
++  FollowupBannerHeader = null;
++  store = null;
++};
+diff --git a/lib/thread-followup-pill.js b/lib/thread-followup-pill.js
+new file mode 100644
+index 0000000..f66f3bb
+--- /dev/null
++++ b/lib/thread-followup-pill.js
+@@ -0,0 +1,60 @@
++const { React, AccountStore } = require("mailspring-exports");
++const { evaluateThreadFollowup } = require("./followup-engine");
++
++function accountEmails() {
++  try {
++    return (AccountStore.accounts() || []).map((acc) => acc && acc.emailAddress).filter(Boolean);
++  } catch {
++    return [];
++  }
++}
++
++function createThreadFollowupPill(store) {
++  class ThreadFollowupInlineTag extends React.Component {
++    static displayName = "SmartFollowupsThreadTag";
++    static containerRequired = false;
++
++    componentDidMount() {
++      this._unsubscribe = store.subscribe(() => this.forceUpdate());
++    }
++
++    componentWillUnmount() {
++      if (this._unsubscribe) this._unsubscribe();
++    }
++
++    render() {
++      const Fallback = this.props.fallback;
++      const thread = this.props.thread;
++      const evaluation = evaluateThreadFollowup(thread, {
++        thresholdDays: store.getThresholdDays(),
++        snoozedUntil: thread ? store.getSnoozedUntil(thread.id) : 0,
++        ownEmails: accountEmails(),
++      });
++
++      const fallbackNode = Fallback ? React.createElement(Fallback, this.props) : null;
++      if (evaluation.status !== "awaiting") {
++        return fallbackNode;
++      }
++
++      return React.createElement(
++        "span",
++        { className: "smart-followup-timestamp-wrap" },
++        React.createElement(
++          "span",
++          {
++            className: "smart-followup-inline",
++            title: evaluation.recipientName
++              ? `No reply from ${evaluation.recipientName} after ${evaluation.days} days`
++              : `Sent ${evaluation.days} days ago with no reply yet`,
++          },
++          evaluation.pillText,
++        ),
++        fallbackNode,
++      );
++    }
++  }
++
++  return ThreadFollowupInlineTag;
++}
++
++module.exports = { createThreadFollowupPill };
+diff --git a/package.json b/package.json
+new file mode 100644
+index 0000000..5ac4a04
+--- /dev/null
++++ b/package.json
+@@ -0,0 +1,12 @@
++{
++  "name": "mailspring-smart-followups",
++  "displayName": "Follow-up nudges",
++  "version": "1.0.0",
++  "private": true,
++  "description": "Flag sent threads still awaiting a reply with one-click snooze or follow-up draft.",
++  "license": "GPL-3.0",
++  "main": "./lib/main",
++  "engines": {
++    "mailspring": "*"
++  }
++}
+diff --git a/styles/smart-followups.less b/styles/smart-followups.less
+new file mode 100644
+index 0000000..0dfd893
+--- /dev/null
++++ b/styles/smart-followups.less
+@@ -0,0 +1,111 @@
++@import "ui-variables";
++
++.smart-followup-timestamp-wrap {
++  display: inline-flex;
++  align-items: center;
++  gap: 8px;
++  min-width: 0;
++}
++
++.smart-followup-inline {
++  color: darken(@color-warning, 22%);
++  font-family: @font-family;
++  font-size: 11px;
++  font-weight: 500;
++  line-height: 1;
++  white-space: nowrap;
++  font-variant-numeric: tabular-nums;
++}
++
++.thread-list .list-item.focused,
++.thread-list .list-item.selected {
++  .smart-followup-inline {
++    color: fade(@text-color-inverse, 88%);
++  }
++}
++
++.smart-followup-strip {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: 12px;
++  padding: 7px 2px 9px;
++  margin: 0 0 10px 0;
++  border-bottom: 1px solid @border-color-divider;
++  background: transparent;
++  color: @text-color;
++  font-family: @font-family;
++  font-size: @font-size-smaller;
++  font-variant-numeric: tabular-nums;
++
++  &.is-snoozed {
++    color: @text-color-subtle;
++  }
++}
++
++.smart-followup-lead {
++  display: inline-flex;
++  align-items: baseline;
++  gap: 6px;
++  min-width: 0;
++}
++
++.smart-followup-copy {
++  color: darken(@color-warning, 22%);
++  font-weight: 500;
++  white-space: nowrap;
++  overflow: hidden;
++  text-overflow: ellipsis;
++}
++
++.smart-followup-strip.is-snoozed .smart-followup-copy {
++  color: @text-color-subtle;
++  font-weight: 400;
++}
++
++.smart-followup-threshold {
++  padding: 0;
++  border: 0;
++  background: transparent;
++  color: @text-color-subtle;
++  font-family: inherit;
++  font-size: 11px;
++  cursor: pointer;
++  white-space: nowrap;
++
++  &:hover {
++    color: @text-color;
++    text-decoration: underline;
++  }
++}
++
++.smart-followup-actions {
++  display: inline-flex;
++  align-items: center;
++  gap: 14px;
++  flex-shrink: 0;
++}
++
++.smart-followup-action {
++  padding: 0;
++  border: 0;
++  background: transparent;
++  color: @text-color-subtle;
++  font-family: inherit;
++  font-size: 12px;
++  font-weight: 500;
++  cursor: pointer;
++  white-space: nowrap;
++
++  &:hover {
++    color: @text-color;
++  }
++
++  &.is-primary {
++    color: @accent-primary;
++
++    &:hover {
++      color: @accent-primary-dark;
++    }
++  }
++}

@@ -1271,6 +1271,9 @@ const messages = {
     clear: "필터 지우기",
   },
   libraryGrid: {
+    addToSpace: "스페이스에 추가",
+    addedToSpace: "스페이스에 {{count}}개 추가됨",
+    addToSpaceFailed: "스페이스에 {{count}}개를 추가하지 못했습니다",
     spaceRoot: "스페이스 루트",
     libraryRoot: "라이브러리 루트",
     engagement: "참여",
@@ -1332,6 +1335,8 @@ const messages = {
     titleLabel: "제목",
     combining:
       "ffmpeg.wasm으로 결합 중 — {{progress}}%. 큰 이어붙이기는 1분 정도 걸릴 수 있습니다.",
+    combiningWithoutProgress:
+      "ffmpeg.wasm으로 결합 중입니다. 큰 이어붙이기는 1분 정도 걸릴 수 있습니다.",
     combine: "결합",
   },
   inviteDialog: {
@@ -1494,6 +1499,7 @@ const messages = {
     transcript: "전사",
     comment: "댓글",
     titleOrDescription: "제목 또는 설명",
+    meaning: "의미가 비슷함",
     matchAt: "동영상 내 {{time}}에서 일치",
   },
   organizationSwitcher: {
@@ -1611,6 +1617,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "스페이스 삭제",
     renameSpace: "스페이스 이름 변경",
+    nameTaken: "이 조직에 같은 이름의 스페이스가 이미 있습니다.",
     deleteTitle: "“{{name}}”을(를) 삭제할까요?",
     deleteDescription:
       "스페이스가 삭제되고 모든 녹화에서 제거됩니다. 이 작업은 취소할 수 없습니다.",
@@ -1760,6 +1767,10 @@ const messages = {
     editLabel: "Edit clip title (현지화됨)",
   },
   chapterList: {
+    intro: "소개",
+    copyChapters: "챕터 복사",
+    loopSelection: "선택 구간 반복",
+    stopLoop: "반복 중지",
     add: "챕터 추가",
     editLabel: "챕터 편집",
     placeholder: "0:00 소개\n1:30 다음 섹션",
@@ -2228,6 +2239,7 @@ const messages = {
     flowSavingHistory: "기록에 저장하는 중…",
     flowPasted: "붙여넣음",
     flowCopied: "클립보드에 복사됨",
+    flowAlsoOnClipboard: "클립보드에도 복사했습니다",
     flowPastedHistoryFailed: "붙여넣었지만 기록에 저장되지 않았습니다",
     flowCopiedHistoryFailed: "복사했지만 기록에 저장되지 않았습니다",
     flowHistoryNotSaved: "받아쓰기가 기록에 저장되지 않았습니다",

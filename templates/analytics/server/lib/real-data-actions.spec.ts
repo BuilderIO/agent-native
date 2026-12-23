@@ -52,6 +52,7 @@ registerGroundingActions([
   "provider-api-request",
   "provider-corpus-job",
   "query-agent-native-analytics",
+  "query-dbt-semantic-metric",
   "query-staged-dataset",
   "run-gong-native-insight",
   "slack-messages",
@@ -1564,6 +1565,11 @@ describe("draftClaimsAnalyticsMetrics qualitative verdicts", () => {
   });
 
   it.each([
+    "WITH params AS (SELECT 1 AS threshold) SELECT COUNT(*) AS signups FROM events",
+    "SELECT COUNT(*) AS total FROM events WHERE value = $1",
+    "SELECT revenue + 42 AS adjusted FROM events",
+    "SELECT 100 * revenue / total AS ratio FROM events",
+    "SELECT CAST(revenue AS NUMERIC) FROM events",
     "SELECT category FROM events WHERE category IN (1, 2, 3)",
     "SELECT COALESCE(value, 2, 3) AS value FROM events",
     "SELECT IF(category IN (1, 2), COALESCE(value, 3), 4) FROM events",
@@ -1598,6 +1604,14 @@ describe("draftClaimsAnalyticsMetrics qualitative verdicts", () => {
   );
 
   it.each([
+    "SELECT 42::int AS signups",
+    "SELECT CAST(42 AS INT64) AS signups",
+    "SELECT DISTINCT ON (category) 42 AS signups FROM events",
+    "SELECT 42 & 15 AS signups",
+    "SELECT 0x2 AS signups",
+    "SELECT CASE WHEN TRUE THEN 42 ELSE 0 END AS signups",
+    "SELECT payload #- '{key}', 42 AS signups FROM events",
+    "WITH a AS (SELECT 42 AS n), b AS (SELECT n AS x FROM a) SELECT x FROM b",
     "SELECT DISTINCT 42 AS value",
     "SELECT ALL -1.5e+3 AS value",
     "SELECT 1e3 AS value",
@@ -1633,11 +1647,31 @@ describe("draftClaimsAnalyticsMetrics qualitative verdicts", () => {
     ).toBe(false);
   });
 
+  it.each(["postgres", "postgresql", "psql", "bigquery"])(
+    "distinguishes %s examples from claimed results",
+    (dialect) => {
+      const fence = (sql: string) => "~~~" + dialect + "\n" + sql + "\n~~~";
+      expect(
+        draftClaimsAnalyticsMetrics(
+          fence("SELECT COUNT(*) AS total FROM events"),
+        ),
+      ).toBe(false);
+      expect(draftClaimsAnalyticsMetrics(fence("SELECT 42 AS total"))).toBe(
+        true,
+      );
+      expect(
+        draftClaimsAnalyticsMetrics(
+          fence("SELECT 1 FROM events WHERE FALSE -- 42 users"),
+        ),
+      ).toBe(true);
+    },
+  );
+
   it("preserves factual claims in SQL comments and surrounding prose", () => {
     for (const draft of [
       "```sql\nSELECT value FROM events WHERE value IN (1, 2) -- 42 users\n```",
       "```sql\nSELECT value FROM events /* Signups were 42. */\n```",
-      "```sql\nSELECT 100 * revenue / total AS ratio FROM events\n```",
+      "```sql\nSELECT 100 * revenue / total AS ratio FROM events -- signups rose\n```",
       "Signups were 42.\n```sql\nSELECT value FROM events WHERE value IN (1, 2)\n```",
     ]) {
       expect(draftClaimsAnalyticsMetrics(draft)).toBe(true);
@@ -2222,6 +2256,62 @@ describe("incomplete evidence detection", () => {
               },
             },
           }),
+        },
+      ]),
+    ).toBe(false);
+  });
+
+  it("reads a complete result's truncated: false as complete", () => {
+    expect(
+      hasIncompleteDataEvidence([
+        {
+          name: "query-dbt-semantic-metric",
+          content: JSON.stringify({
+            status: "success",
+            metricName: "builder_signups",
+            rows: [{ BUILDER_SIGNUPS: 1234 }],
+            rowCount: 1,
+            truncated: false,
+            queryId: "query-1",
+            source: "dbt-semantic-layer",
+          }),
+        },
+      ]),
+    ).toBe(false);
+    expect(
+      hasIncompleteDataEvidence([
+        {
+          name: "run-code",
+          content: JSON.stringify({
+            ok: false,
+            error: "Error running gong-calls: Run aborted",
+          }),
+        },
+      ]),
+    ).toBe(true);
+    expect(
+      hasIncompleteDataEvidence([
+        {
+          name: "provider-api-request",
+          content: JSON.stringify({ status: 429, message: "quota exhausted" }),
+        },
+      ]),
+    ).toBe(true);
+    expect(
+      hasIncompleteDataEvidence([
+        {
+          name: "provider-api-request",
+          content: JSON.stringify({
+            error: { code: 429, message: "Quota exceeded" },
+          }),
+        },
+      ]),
+    ).toBe(true);
+    expect(
+      hasIncompleteDataEvidence([
+        {
+          name: "bigquery",
+          content: JSON.stringify({ rows: [{ status: 429, requests: 12 }] }),
         },
       ]),
     ).toBe(false);

@@ -1,0 +1,145 @@
+diff --git a/packages/vue/src/document/export/export-set.test.ts b/packages/vue/src/document/export/export-set.test.ts
+new file mode 100644
+index 0000000..3262eca
+--- /dev/null
++++ b/packages/vue/src/document/export/export-set.test.ts
+@@ -0,0 +1,42 @@
++import { expect, test } from 'bun:test'
++
++import { computed, reactive } from 'vue'
++
++import { createDefaultEditorState, createEditor } from '@open-pencil/core'
++import { SceneGraph } from '@open-pencil/scene-graph'
++
++import { createExportSettingActions } from './helpers'
++
++test('toggles a complete set across mixed layers and undoes the batch together', () => {
++  const graph = new SceneGraph()
++  const editor = createEditor({
++    graph,
++    state: reactive(createDefaultEditorState(graph.getPages()[0].id))
++  })
++  const page = editor.state.currentPageId
++  const png = { format: 'png', scale: 1 } as const
++  const custom = { ...png, suffix: '-small' }
++  const a = editor.graph.createNode('RECTANGLE', page, { exportSettings: [png, png] })
++  const b = editor.graph.createNode('RECTANGLE', page, { exportSettings: [custom] })
++  const { toggleExportSet, hasExportSet } = createExportSettingActions(
++    editor,
++    computed(() => [a.id, b.id])
++  )
++  const rows = (id: string) => editor.graph.getNode(id)?.exportSettings
++
++  toggleExportSet()
++  const set = [png, { ...png, scale: 2 }, { ...png, scale: 3 }, { format: 'svg', scale: 1 }]
++  expect(rows(a.id)).toEqual(set)
++  expect(rows(b.id)).toEqual([...set, custom])
++  expect(hasExportSet.value).toBe(true)
++  toggleExportSet()
++  expect(rows(a.id)).toEqual([])
++  expect(rows(b.id)).toEqual([custom])
++  expect(hasExportSet.value).toBe(false)
++  editor.undo.undo()
++  expect(rows(a.id)).toEqual(set)
++  expect(rows(b.id)).toEqual([...set, custom])
++  editor.undo.undo()
++  expect(rows(a.id)).toEqual([png, png])
++  expect(rows(b.id)).toEqual([custom])
++})
+diff --git a/packages/vue/src/document/export/helpers.ts b/packages/vue/src/document/export/helpers.ts
+index 3c5ea87..545e6a9 100644
+--- a/packages/vue/src/document/export/helpers.ts
++++ b/packages/vue/src/document/export/helpers.ts
+@@ -175,7 +175,42 @@ function updateEveryTarget(
+   })
+ }
+ 
++const exportSet: ExportSetting[] = [
++  { format: 'png', scale: 1 },
++  { format: 'png', scale: 2 },
++  { format: 'png', scale: 3 },
++  { format: 'svg', scale: 1 }
++]
++
++function isPreset(setting: ExportSetting) {
++  const compact = compactExportSetting(setting)
++  return exportSet.some((preset) => isEqual(compact, preset))
++}
++
+ export function createExportSettingActions(editor: Editor, targetIds: ComputedRef<string[]>) {
++  const hasExportSet = computed(() => {
++    void editor.state.sceneVersion
++    return targetIds.value.every((id) => {
++      const settings = editor.graph.getNode(id)?.exportSettings ?? []
++      return exportSet.every((preset) =>
++        settings.some((setting) => isEqual(compactExportSetting(setting), preset))
++      )
++    })
++  })
++
++  function toggleExportSet() {
++    const remove = hasExportSet.value
++    updateEveryTarget(
++      editor,
++      targetIds,
++      remove ? 'Remove export set' : 'Add export set',
++      (settings) => {
++        const custom = settings.filter((setting) => !isPreset(setting))
++        return remove ? custom : [...exportSet.map((preset) => ({ ...preset })), ...custom]
++      }
++    )
++  }
++
+   function addSetting() {
+     updateEveryTarget(editor, targetIds, 'Add export setting', (settings) => [
+       ...settings,
+@@ -205,6 +240,8 @@ export function createExportSettingActions(editor: Editor, targetIds: ComputedRe
+   }
+ 
+   return {
++    hasExportSet,
++    toggleExportSet,
+     addSetting,
+     removeSetting,
+     updateScale,
+diff --git a/src/components/properties/ExportSection.vue b/src/components/properties/ExportSection.vue
+index f1bd20f..f14daf6 100644
+--- a/src/components/properties/ExportSection.vue
++++ b/src/components/properties/ExportSection.vue
+@@ -24,6 +24,8 @@ const {
+   activeSettings,
+   targetIds,
+   mixed,
++  hasExportSet,
++  toggleExportSet,
+   addSetting,
+   removeSetting,
+   updateScale,
+@@ -121,12 +123,26 @@ watch(previewKey, updatePreview, { flush: 'post' })
+ </script>
+ 
+ <template>
+-  <PanelSection :label="panels.export" :empty="activeSettings.length === 0">
++  <PanelSection :label="panels.export">
+     <template #actions>
+       <IconButton :label="panels.addExport" @click="addSetting">
+         <icon-lucide-plus class="size-3.5" />
+       </IconButton>
+     </template>
++    <AppButton
++      class="w-full"
++      :color="hasExportSet ? 'primary' : 'neutral'"
++      :variant="hasExportSet ? 'soft' : 'outline'"
++      :aria-pressed="hasExportSet"
++      :disabled="exporting"
++      @click="toggleExportSet"
++    >
++      <template #leading>
++        <icon-lucide-check v-if="hasExportSet" />
++        <icon-lucide-plus v-else />
++      </template>
++      PNG 1x · 2x · 3x + SVG
++    </AppButton>
+     <p v-if="mixed" class="text-2xs text-muted">
+       {{ panels.mixed }}
+     </p>

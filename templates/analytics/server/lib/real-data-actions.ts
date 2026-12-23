@@ -1,4 +1,10 @@
 import {
+  AgentSqlSyntaxError,
+  lexAgentSql,
+  type AgentSqlToken,
+  type AgentSqlDialect,
+} from "@agent-native/core/agent-sql";
+import {
   appendAgentChatContextToMessage,
   splitAgentChatContextFromMessage,
 } from "@agent-native/core/shared";
@@ -92,7 +98,7 @@ export function deriveGroundingActionNames(
   actions: Record<string, { readonly grounding?: boolean }>,
 ): string[] {
   return Object.entries(actions)
-    .filter(([, entry]) => entry.grounding === true)
+    .filter(([, action]) => action.grounding === true)
     .map(([name]) => name);
 }
 
@@ -100,14 +106,9 @@ export function registerGroundingActions(names: Iterable<string>): void {
   groundingActionNames = new Set(
     [...names].map((name) => normalizeActionToolName(name)),
   );
-  // An empty set is never a real deployment: it means the installed core build
-  // predates `grounding` and dropped it from every definition. Registration
-  // runs at plugin module scope, so throwing here would take the whole server
-  // down for a response-guard heuristic; the failure is raised at first use
-  // instead, where it costs one turn.
   if (groundingActionNames.size === 0) {
     console.error(
-      "[analytics] no loaded action entry declares grounding: true, so the response guard is unusable",
+      "[analytics] no action grounding metadata was found; the response guard will fail closed on data turns",
     );
   }
 }
@@ -119,7 +120,9 @@ function isGroundingActionName(name: string): boolean {
     );
   }
   if (groundingActionNames.size === 0) {
-    throw new Error("no loaded action entry declares grounding: true");
+    throw new Error(
+      "no action grounding metadata was found; the Analytics response guard cannot verify a data query",
+    );
   }
   return groundingActionNames.has(normalizeActionToolName(name));
 }
@@ -1103,188 +1106,140 @@ function hasUnsupportedResultClaim(text: string): boolean {
   );
 }
 
-function hasNumericSqlProjection(sql: string): boolean {
-  const standard = scanNumericSqlProjection(sql, false);
-  if (!sql.includes("\\")) return standard.claim;
-  const escaped = scanNumericSqlProjection(sql, true);
-  if (standard.complete !== escaped.complete) {
-    return standard.complete ? standard.claim : escaped.claim;
+// The database lexer distinguishes parameters, identifiers and quoted SQL
+// from literal results. Its source offsets also preserve comments for grounding.
+function sqlClaimsMetrics(
+  sql: string,
+  dialect: AgentSqlDialect,
+): boolean | undefined {
+  let tokens: AgentSqlToken[];
+  try {
+    tokens = lexAgentSql(sql, { dialect });
+  } catch (error) {
+    if (!(error instanceof AgentSqlSyntaxError)) throw error;
+    return undefined;
   }
-  return standard.complete
-    ? standard.claim && escaped.claim
-    : standard.claim || escaped.claim;
+  const close = new Map<number, number>();
+  const opens: number[] = [];
+  const nestedQueries = new Set<number>();
+  const occurrences = new Map<string, number>();
+  let offset = 0;
+  for (const [i, token] of tokens.entries()) {
+    if (hasUnsupportedResultClaim(sql.slice(offset, token.start))) return true;
+    offset = token.end;
+    if (token.kind === "string" && hasUnsupportedResultClaim(token.text))
+      return true;
+    if (token.kind === "word" || token.kind === "quoted-identifier") {
+      const name = token.value.toLowerCase();
+      occurrences.set(name, (occurrences.get(name) ?? 0) + 1);
+    }
+    if (token.text === "(") opens.push(i);
+    if (token.text === ")") {
+      const start = opens.pop();
+      if (start !== undefined) close.set(start, i);
+    }
+    if (token.kind === "word" && token.value === "select") {
+      const parent = opens.at(-1);
+      if (parent !== undefined) nestedQueries.add(parent);
+    }
+  }
+  if (hasUnsupportedResultClaim(sql.slice(offset))) return true;
+  const code = tokens.map((t) => (t.kind === "word" ? t.value : t.text));
+  const endProjection =
+    /^(?:from|where|group|order|having|qualify|limit|offset|fetch|union|intersect|except|window|;)$/;
+  const numericType =
+    /^(?:(?:big|small|tiny)?int(?:2|4|8|64)?|integer|float(?:4|8|64)?|double|real|decimal|(?:big)?numeric)$/;
+  function constant(start: number, end: number): boolean {
+    if (code[start] === "distinct" || code[start] === "all") {
+      start++;
+      if (code[start] === "on" && code[start + 1] === "(")
+        start = (close.get(start + 1) ?? start) + 1;
+    }
+    const alias = tokens.at(end - 1);
+    if (end - start >= 2 && code[end - 2] === "as") end -= 2;
+    else if (
+      end - start >= 2 &&
+      (alias?.kind === "quoted-identifier" || alias?.kind === "word") &&
+      code[end - 1] !== "end" &&
+      code[end - 2] !== "::" &&
+      (tokens.at(end - 2)?.kind === "number" ||
+        code[end - 2] === ")" ||
+        code[end - 2] === "end" ||
+        numericType.test(code[end - 2] ?? ""))
+    )
+      end--;
+    let number = false;
+    for (let i = start; i < end; i++) {
+      const t = code[i] ?? "";
+      if (tokens[i]?.kind === "number") {
+        number = true;
+        continue;
+      }
+      if ((t === "as" || t === "::") && numericType.test(code[i + 1] ?? "")) {
+        i++;
+        continue;
+      }
+      if (
+        /^(?:cast|safe_cast|case|when|then|else|end|true|false|null|and|or|not)$/.test(
+          t,
+        )
+      )
+        continue;
+      if (/^(?:[()+*/%&|~^#-]+|<<|>>|=|!=|<>|<=?|>=?)$/.test(t)) continue;
+      return false;
+    }
+    return number;
+  }
+  // Each SELECT scans its own list. Jump over a nested SELECT here and visit
+  // it in the outer pass, unless it belongs only to a predicate or unused CTE.
+  for (let i = 0; i < code.length; i++) {
+    if (code[i] === "(") {
+      const before = code[i - 1];
+      const unusedCte =
+        before === "as" &&
+        (code[i - 3] === "with" || code[i - 3] === ",") &&
+        occurrences.get(tokens[i - 2]?.value.toLowerCase() ?? "") === 1;
+      if (before === "in" || before === "exists" || unusedCte)
+        i = close.get(i) ?? i;
+      continue;
+    }
+    if (code[i] !== "select") continue;
+    let start = i + 1;
+    let nested = false;
+    for (let j = start; j <= code.length; j++) {
+      const token = code[j] ?? ";";
+      if (token === "(") {
+        nested ||= nestedQueries.has(j);
+        j = close.get(j) ?? j;
+        continue;
+      }
+      if (token === "," || token === ")" || endProjection.test(token)) {
+        if (!nested && constant(start, j)) return true;
+        if (token !== ",") break;
+        start = j + 1;
+        nested = false;
+      }
+    }
+  }
+  return false;
 }
 
-function scanNumericSqlProjection(
-  sql: string,
-  backslashEscapes: boolean,
-): { claim: boolean; complete: boolean } {
-  const tokenPattern =
-    /\s+|--[^\n]*|#>>|#>|#[^\n]*|\$[a-z_][a-z_0-9]*\$|\$\$|e'|'|"(?:""|\\[\s\S]|[^"\\])*(?:"|$)|`(?:``|\\[\s\S]|[^`\\])*(?:`|$)|(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|[a-z_][a-z_0-9$]*|[^\s]/giy;
-  const code: string[] = [];
-  let position = 0;
-  let complete = true;
-  while (position < sql.length) {
-    if (sql.startsWith("/*", position)) {
-      let depth = 1;
-      position += 2;
-      while (position < sql.length && depth > 0) {
-        if (sql.startsWith("/*", position)) {
-          depth++;
-          position += 2;
-        } else if (sql.startsWith("*/", position)) {
-          depth--;
-          position += 2;
-        } else {
-          position++;
-        }
-      }
-      if (depth > 0) complete = false;
-      continue;
-    }
-    tokenPattern.lastIndex = position;
-    const match = tokenPattern.exec(sql);
-    if (!match) break;
-    const token = match[0];
-    position = tokenPattern.lastIndex;
-    if (token === "'" || /^e'$/i.test(token)) {
-      const escapes = backslashEscapes || token.length === 2;
-      let closed = false;
-      while (position < sql.length) {
-        if (escapes && sql[position] === "\\") {
-          position += 2;
-        } else if (sql[position] === "'" && sql[position + 1] === "'") {
-          position += 2;
-        } else if (sql[position++] === "'") {
-          closed = true;
-          break;
-        }
-      }
-      code.push("'quoted'");
-      if (!closed) {
-        complete = false;
-        break;
-      }
-    } else if (/^\$(?:[a-z_][a-z_0-9]*)?\$$/i.test(token)) {
-      const end = sql.indexOf(token, position);
-      code.push("'quoted'");
-      if (end === -1) {
-        complete = false;
-        break;
-      }
-      position = end + token.length;
-    } else if (
-      token === "#>" ||
-      token === "#>>" ||
-      !/^(?:\s|--|#)/.test(token)
-    ) {
-      code.push(token);
-    }
-  }
-  const numeric = /^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
-  const endProjection =
-    /^(?:from|where|group|order|having|qualify|limit|offset|fetch|union|intersect|except|window|;)$/i;
-
-  function isNumericProjection(tokens: string[]): boolean {
-    let expression = tokens;
-    if (/^(?:distinct|all)$/i.test(expression[0] ?? "")) {
-      expression = expression.slice(1);
-    }
-    if (
-      expression.length >= 2 &&
-      /^as$/i.test(expression.slice(-2, -1).join(""))
-    ) {
-      expression = expression.slice(0, -2);
-    } else if (
-      expression.length >= 2 &&
-      /^(?:[a-z_][a-z_0-9$]*|"[\s\S]*"|`[\s\S]*`)$/i.test(
-        expression.slice(-1).join(""),
-      )
-    ) {
-      expression = expression.slice(0, -1);
-    }
-    let expectOperand = true;
-    let depth = 0;
-    for (const token of expression) {
-      if (expectOperand) {
-        if (token === "+" || token === "-") continue;
-        if (token === "(") {
-          depth++;
-        } else if (numeric.test(token)) {
-          expectOperand = false;
-        } else {
-          return false;
-        }
-      } else if (token === ")" && depth > 0) {
-        depth--;
-      } else if (/^[+*/%-]$/.test(token)) {
-        expectOperand = true;
-      } else {
-        return false;
-      }
-    }
-    return !expectOperand && depth === 0;
-  }
-
-  const closingParens = new Map<number, number>();
-  const openParens: number[] = [];
-  const selects = [0];
-  let selectCount = 0;
-  for (const [i, token] of code.entries()) {
-    selectCount += /^select$/i.test(token) ? 1 : 0;
-    selects.push(selectCount);
-    if (token === "(") openParens.push(i);
-    else if (token === ")") {
-      const open = openParens.pop();
-      if (open !== undefined) closingParens.set(open, i);
-    }
-  }
-
-  const predicateRanges: Array<[number, number]> = [];
-  for (const [index, token] of code.entries()) {
-    const [previous = ""] = code.slice(index - 1, index);
-    if (token === "(" && /^(?:exists|in)$/i.test(previous)) {
-      const end = closingParens.get(index);
-      if (end !== undefined) predicateRanges.push([index, end]);
-    }
-  }
-
-  for (const [i, current] of code.entries()) {
-    if (
-      !/^select$/i.test(current) ||
-      predicateRanges.some(([start, end]) => start < i && i < end)
-    )
-      continue;
-    let depth = 0;
-    let projection: string[] = [];
-    let skipThrough = i;
-    for (const [j, token] of code.entries()) {
-      if (j <= skipThrough) continue;
-      if (depth === 0 && (token === ")" || endProjection.test(token))) {
-        break;
-      }
-      if (depth === 0 && token === ",") {
-        if (isNumericProjection(projection)) return { claim: true, complete };
-        projection = [];
-      } else if (token === "(") {
-        const close = closingParens.get(j) ?? code.length;
-        const [closeCount = 0] = selects.slice(close, close + 1);
-        const [openCount = 0] = selects.slice(j + 1, j + 2);
-        if (closeCount > openCount) {
-          projection.push("subquery");
-          skipThrough = close;
-        } else {
-          projection.push(token);
-          depth++;
-        }
-      } else {
-        projection.push(token);
-        if (token === ")") depth--;
-      }
-    }
-    if (isNumericProjection(projection)) return { claim: true, complete };
-  }
-  return { claim: false, complete };
+function hasSqlClaim(sql: string, language: string): boolean {
+  const dialect = language === "bigquery" ? "bigquery" : "postgres";
+  const result = sqlClaimsMetrics(sql, dialect);
+  if (language !== "sql" && result !== undefined) return result;
+  if (result !== undefined && !sql.includes("\\")) return result;
+  const alternative = sqlClaimsMetrics(
+    sql,
+    dialect === "postgres" ? "bigquery" : "postgres",
+  );
+  if (result !== undefined && alternative !== undefined)
+    return result && alternative;
+  return (
+    result ??
+    alternative ??
+    hasUnsupportedResultClaim(sql.replace(/\bcount\s*(?=\()/gi, ""))
+  );
 }
 
 export function draftClaimsAnalyticsMetrics(text: string): boolean {
@@ -1306,11 +1261,15 @@ export function draftClaimsAnalyticsMetrics(text: string): boolean {
       .slice(i + 1)
       .findIndex((next) => closing.test(next));
     const end = closingOffset < 0 ? lines.length : i + 1 + closingOffset;
-    if (/^\s*sql(?:\s.*)?$/i.test(info)) {
+    const language = info.trim().split(/\s+/)[0]?.toLowerCase() ?? "";
+    if (
+      ["sql", "postgres", "postgresql", "psql", "bigquery"].includes(language)
+    ) {
       const sql = lines.slice(i + 1, end).join("\n");
       if (
-        hasNumericSqlProjection(sql) ||
-        hasUnsupportedResultClaim(sql.replace(/\bcount\s*(?=\()/gi, ""))
+        hasSqlClaim(sql, language) ||
+        (closingOffset < 0 &&
+          hasUnsupportedResultClaim(sql.replace(/\bcount\s*(?=\()/gi, "")))
       )
         return true;
     } else {
@@ -1654,6 +1613,18 @@ function valueHasIncompleteDataFlag(value: unknown, parentKey = ""): boolean {
       ) {
         return true;
       }
+      // The prose scan reads only string values, so it cannot see a numeric
+      // 429. Only a response envelope's status counts: a 429 in a data row is
+      // a value, not a rate limit.
+      if (
+        ["status", "statuscode", "httpstatus", "code"].includes(
+          normalizedKey,
+        ) &&
+        candidate === 429 &&
+        ["", "response", "result", "error"].includes(parentKey)
+      ) {
+        return true;
+      }
       if (
         [
           "nextoffset",
@@ -1686,6 +1657,26 @@ function valueHasIncompleteDataFlag(value: unknown, parentKey = ""): boolean {
 const INCOMPLETE_DATA_TEXT =
   /\b(?:error running|run aborted|tool call timed out|timed out|inactivity timeout|stale_run|connection_error|fetch failed|network error|rate limit|rate-limited|too many requests|http\s*429|\b429\b|unhandled error|exitcode:\s*[1-9]\d*|interrupted before this tool returned|truncated|coverage gap|provider page cap|hit the .* page cap|has more content|call again with offset|full result was|default limit|duplicate skipped|only first)\b/i;
 
+// The text patterns are prose, so a JSON payload is read by its values: a key
+// such as `truncated: false` would otherwise mark every complete result
+// incomplete.
+function contentLooksIncomplete(content: string): boolean {
+  const parsed = tryParseJsonContent(content);
+  if (parsed === null || typeof parsed !== "object") {
+    return INCOMPLETE_DATA_TEXT.test(content);
+  }
+  return (
+    valueHasIncompleteDataFlag(parsed) ||
+    jsonStringValues(parsed).some((value) => INCOMPLETE_DATA_TEXT.test(value))
+  );
+}
+
+function jsonStringValues(value: unknown): string[] {
+  if (typeof value === "string") return [value];
+  if (!value || typeof value !== "object") return [];
+  return Object.values(value).flatMap(jsonStringValues);
+}
+
 export function hasIncompleteDataEvidence(
   toolResults:
     | Array<{ name?: string; isError?: boolean; content?: string }>
@@ -1709,10 +1700,7 @@ export function hasIncompleteDataEvidence(
       return false;
     }
     if (result.isError) return true;
-    const content = String(result.content ?? "");
-    if (INCOMPLETE_DATA_TEXT.test(content)) return true;
-    const parsed = tryParseJsonContent(content);
-    return valueHasIncompleteDataFlag(parsed);
+    return contentLooksIncomplete(String(result.content ?? ""));
   });
 }
 
@@ -2335,10 +2323,7 @@ export function hasFailedCorpusWorkflowEvidence(
       return false;
     }
     if (result.isError) return true;
-    const content = String(result.content ?? "");
-    if (INCOMPLETE_DATA_TEXT.test(content)) return true;
-    const parsed = tryParseJsonContent(content);
-    return valueHasIncompleteDataFlag(parsed);
+    return contentLooksIncomplete(String(result.content ?? ""));
   });
 }
 

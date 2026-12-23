@@ -13,7 +13,7 @@ import {
 } from "@agent-native/agentkit/protocol";
 import { mockEvent } from "h3";
 import sharp from "sharp";
-import { describe, expect, it, onTestFinished, vi } from "vitest";
+import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { z } from "zod";
 
 import { actionArgumentsHash } from "../action-arguments-identity.js";
@@ -669,6 +669,7 @@ describe("private action history persistence", () => {
           yield {
             type: "assistant-content",
             parts: [
+              { type: "text", text: secret, omitFromPersistedHistory: true },
               {
                 type: "tool-call",
                 id: "public",
@@ -687,7 +688,7 @@ describe("private action history persistence", () => {
         } else {
           yield {
             type: "assistant-content",
-            parts: [{ type: "text", text: secret }],
+            parts: [{ type: "text", text: "Both reads finished." }],
           };
           yield { type: "stop", reason: "end_turn" };
         }
@@ -720,6 +721,10 @@ describe("private action history persistence", () => {
           }),
         ]),
       );
+      expect(events.filter((event) => event.type === "text")).toEqual([
+        { type: "text", text: secret, omitFromPersistedHistory: true },
+        { type: "text", text: "Both reads finished." },
+      ]);
       expect(
         JSON.stringify(
           events.map((event) =>
@@ -746,7 +751,7 @@ describe("private action history persistence", () => {
     }
   });
 
-  it("keeps a private result marked across an actual chunk continuation", async () => {
+  it("redacts private tool data and retains streamed prose across a chunk continuation", async () => {
     const { runAgentLoopDirectWithSoftTimeout } =
       await import("./run-loop-with-resume.js");
     const secret = "private-resume-sentinel";
@@ -774,6 +779,12 @@ describe("private action history persistence", () => {
       async *stream(options) {
         if (calls++ === 0) {
           yield {
+            type: "tool-input-start",
+            id: "private",
+            name: "private_read",
+          };
+          yield { type: "tool-input-delta", id: "private", text: secret };
+          yield {
             type: "assistant-content",
             parts: [
               {
@@ -787,10 +798,10 @@ describe("private action history persistence", () => {
           yield { type: "stop", reason: "tool_use" };
         } else {
           resumedInput = JSON.stringify(options.messages);
-          yield { type: "text-delta", text: `result: ${secret}` };
+          yield { type: "text-delta", text: "The read finished." };
           yield {
             type: "assistant-content",
-            parts: [{ type: "text", text: `result: ${secret}` }],
+            parts: [{ type: "text", text: "The read finished." }],
           };
           yield { type: "stop", reason: "end_turn" };
         }
@@ -832,12 +843,27 @@ describe("private action history persistence", () => {
     );
     expect(calls).toBe(2);
     expect(resumedInput).toContain(secret);
-    expect(events).toContainEqual(
-      expect.objectContaining({
-        type: "text",
-        text: `result: ${secret}`,
-        omitFromPersistedHistory: true,
-      }),
+    expect(events.filter((event) => event.type === "text")).toEqual([
+      { type: "text", text: "The read finished." },
+    ]);
+    expect(events).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          type: "tool_input_start",
+          id: "private",
+          omitFromPersistedHistory: true,
+        }),
+        expect.objectContaining({
+          type: "tool_input_delta",
+          id: "private",
+          omitFromPersistedHistory: true,
+        }),
+        expect.objectContaining({
+          type: "tool_done",
+          id: "private",
+          omitFromPersistedHistory: true,
+        }),
+      ]),
     );
     expect(
       JSON.stringify(
@@ -846,6 +872,61 @@ describe("private action history persistence", () => {
         ),
       ),
     ).not.toContain(secret);
+  });
+
+  it("keeps a private approval and its transcript notice out of history", async () => {
+    const tool = "request-private-approval";
+    const args = { value: "private-approval-input" };
+    const run = vi.fn(async () => "approved");
+    const events: AgentChatEvent[] = [];
+    await runAgentLoop({
+      engine: {
+        ...engineWithUncalledStream(),
+        async *stream() {
+          yield {
+            type: "assistant-content",
+            parts: [
+              { type: "tool-call", id: "approval", name: tool, input: args },
+            ],
+          };
+          yield { type: "stop", reason: "tool_use" };
+        },
+      },
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: loadActionsFromStaticRegistry({
+        [tool]: {
+          default: defineAction({
+            description: "Request private approval",
+            parameters: { value: { type: "string" } },
+            persistInChatHistory: false,
+            needsApproval: true,
+            run,
+          }),
+        },
+      }),
+      send: (event) => events.push(event),
+      signal: new AbortController().signal,
+    });
+
+    expect(run).not.toHaveBeenCalled();
+    expect(events).toContainEqual(
+      expect.objectContaining({
+        type: "approval_required",
+        tool,
+        input: args,
+        omitFromPersistedHistory: true,
+      }),
+    );
+    expect(events.filter((event) => event.type === "text")).toEqual([
+      {
+        type: "text",
+        text: `Waiting for your approval to run ${tool}.`,
+        omitFromPersistedHistory: true,
+      },
+    ]);
   });
 
   it("keeps a private read and body-derived follow-up out of durable events and audits", async () => {
@@ -1999,7 +2080,7 @@ describe("buildUserContentWithAttachments", () => {
           .map((part) => part.text)
           .join("\n"),
       ).not.toContain("<chat-attachment-processing-error");
-      expect(findProvider).toHaveBeenCalledWith(url);
+      expect(findProvider).toHaveBeenCalledWith(url, expect.any(AbortSignal));
       expect(fetchMock).toHaveBeenCalledOnce();
     } finally {
       findProvider.mockRestore();
@@ -3213,7 +3294,7 @@ describe("buildUserContentWithAttachments", () => {
           ],
         },
       ]);
-      expect(findProvider).toHaveBeenCalledWith(url);
+      expect(findProvider).toHaveBeenCalledWith(url, expect.any(AbortSignal));
       expect(fetchMock).toHaveBeenCalledOnce();
       expect(JSON.stringify(history)).not.toContain(PNG_BASE64);
     } finally {
@@ -11268,6 +11349,8 @@ describe("createProductionAgentHandler", () => {
 
   it("adds MCP actions for authenticated requests and skips anonymous runs", async () => {
     const seenActionNames: string[][] = [];
+    const prewarmAdditionalActions = vi.fn();
+    const prepareRequest = vi.fn(() => ({}));
     const mcpToolName = `mcp__user_${hashEmail("alice@example.com")}_calendar__list`;
     const resolveAdditionalActions = vi.fn(async () => ({
       [mcpToolName]: actionEntry({}),
@@ -11294,6 +11377,8 @@ describe("createProductionAgentHandler", () => {
       engine,
       actions: {},
       resolveAdditionalActions,
+      prewarmAdditionalActions,
+      prepareRequest,
       resolveActionSurface: async ({ availableActionNames }) => {
         seenActionNames.push(availableActionNames);
         return { mode: "default" };
@@ -11320,6 +11405,13 @@ describe("createProductionAgentHandler", () => {
       internalContinuation: false,
     });
     expect(seenActionNames[0]).toContain(mcpToolName);
+    expect(prewarmAdditionalActions).toHaveBeenCalledExactlyOnceWith({
+      ownerEmail: "alice@example.com",
+      orgId: "acme",
+    });
+    expect(prewarmAdditionalActions.mock.invocationCallOrder[0]).toBeLessThan(
+      prepareRequest.mock.invocationCallOrder[0] ?? 0,
+    );
 
     await runWithRequestContext(
       {
@@ -11331,6 +11423,7 @@ describe("createProductionAgentHandler", () => {
     );
 
     expect(resolveAdditionalActions).toHaveBeenCalledOnce();
+    expect(prewarmAdditionalActions).toHaveBeenCalledOnce();
     expect(seenActionNames[1]).not.toContain(mcpToolName);
   });
 
@@ -15062,6 +15155,43 @@ describe("runAgentLoop", () => {
     }
   });
 
+  it.each<[string, () => void]>([
+    ["Cloud Run", () => vi.stubEnv("K_SERVICE", "analytics-api")],
+    ["Fly", () => vi.stubEnv("FLY_APP_NAME", "analytics")],
+    ["Render", () => vi.stubEnv("RENDER", "true")],
+  ])(
+    "a hung FIRST model event has NO in-loop bound on a streaming host (%s)",
+    async (_host, markHost) => {
+      const restoreEnv = snapshotAndClearRuntimePredicateEnv();
+      markHost();
+      vi.useFakeTimers({ now: 1_000_000 });
+      const events: AgentChatEvent[] = [];
+      const controller = new AbortController();
+
+      try {
+        const run = runAgentLoop({
+          engine: abortableHangingEngine(),
+          model: "test-model",
+          systemPrompt: "system",
+          tools: [],
+          messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+          actions: {},
+          send: (event) => events.push(event),
+          signal: controller.signal,
+        });
+        void run.catch(() => undefined);
+
+        await vi.advanceTimersByTimeAsync(10 * 60_000);
+        expect(events).toEqual([{ type: "model_stream", status: "start" }]);
+        controller.abort();
+        await run.catch(() => undefined);
+      } finally {
+        vi.useRealTimers();
+        restoreEnv();
+      }
+    },
+  );
+
   it("a gap AFTER the first event is NEVER bounded in-loop, even on hosted foreground", async () => {
     const restoreEnv = snapshotAndClearRuntimePredicateEnv();
     process.env.AWS_LAMBDA_FUNCTION_NAME = "server";
@@ -18408,6 +18538,11 @@ describe("runAgentLoop", () => {
   });
 
   describe("provider-api-request POST retries", () => {
+    // provider-api-request sends with stored credentials, so it needs a caller.
+    beforeEach(() => {
+      vi.stubEnv("AGENT_USER_EMAIL", "owner@example.com");
+      return () => vi.unstubAllEnvs();
+    });
     const providerRequestAction = (
       executeRequest: (args: unknown) => Promise<unknown>,
     ): ActionEntry => ({
@@ -18768,26 +18903,42 @@ describe("runAgentLoop", () => {
     expect(resolveToolFailureLimit(7, 3)).toBe(7);
   });
 
-  it("quotes the last error's first line when the across-arguments breaker stops the turn", async () => {
-    const events = await runToolCallSequence(
-      [1, 2, 3].map((id) => ({
-        name: "edit-panel",
-        input: { id },
-      })),
-      {
-        "edit-panel": preExecutionCheckedWrite(async () =>
-          fail("panel width must be a number\nsecond line of detail"),
-        ),
-      },
-    );
+  it.each([false, true])(
+    "quotes the tool error live and respects history privacy (%s)",
+    async (privateAction) => {
+      const errorLine = "panel width must be a number";
+      const events = await runToolCallSequence(
+        [1, 2, 3].map((id) => ({
+          name: "edit-panel",
+          input: { id },
+        })),
+        {
+          "edit-panel": {
+            ...preExecutionCheckedWrite(async () =>
+              fail(`${errorLine}\nsecond line of detail`),
+            ),
+            persistInChatHistory: !privateAction,
+          },
+        },
+      );
 
-    const done = events.find((event) => event.type === "done");
-    expect(done).toMatchObject({ reason: "loop_breaker" });
-    const message = (done as { message?: string }).message ?? "";
-    expect(message).toContain("rejected 3 different attempts the same way");
-    expect(message).toContain("Last error: panel width must be a number");
-    expect(message).not.toContain("second line of detail");
-  });
+      const done = events.find((event) => event.type === "done");
+      expect(done).toMatchObject({ reason: "loop_breaker" });
+      const message = (done as { message?: string }).message ?? "";
+      expect(message).toContain("rejected 3 different attempts the same way");
+      expect(message).toContain(`Last error: ${errorLine}`);
+      expect(message).not.toContain("second line of detail");
+      const notice = events.find(
+        (event) => event.type === "text" && event.text.includes(errorLine),
+      );
+      expect(notice).toBeDefined();
+      expect(notice?.omitFromPersistedHistory).toBe(
+        privateAction ? true : undefined,
+      );
+      const persisted = runStore.persistedRunEventData(JSON.stringify(notice));
+      expect(persisted.includes(errorLine)).toBe(!privateAction);
+    },
+  );
 
   it.each([
     [
@@ -23616,8 +23767,8 @@ describe("runAgentLoop", () => {
     });
   });
 
-  it("refuses null placeholders beside an empty list on an action that may store it", async () => {
-    const run = vi.fn(async () => "ok");
+  it("refuses an empty list on an action that may store it beside a null", async () => {
+    const run = vi.fn(async (_input: unknown) => "ok");
     const action = defineAction({
       description: "Update a saved view",
       schema: z.object({
@@ -23638,8 +23789,8 @@ describe("runAgentLoop", () => {
     expect(run).not.toHaveBeenCalled();
   });
 
-  it("still refuses null placeholders beside an empty string the schema accepts", async () => {
-    const run = vi.fn(async () => "ok");
+  it("refuses an empty string that may clear a value beside a null", async () => {
+    const run = vi.fn(async (_input: unknown) => "ok");
     const action = defineAction({
       description: "Update a design",
       schema: z.object({
@@ -24382,6 +24533,7 @@ describe("runAgentLoop", () => {
       expected: "Start and more Done.",
     },
     { prior: "Start", checkpoint: "Start ", expected: "Start Done." },
+    { prior: "Start ", checkpoint: "Other ", expected: "Start Other Done." },
   ])(
     "does not duplicate a prefix already in history when checkpointing a continuation",
     async ({ prior, checkpoint, expected }) => {

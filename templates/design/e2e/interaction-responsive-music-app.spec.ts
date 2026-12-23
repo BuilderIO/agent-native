@@ -712,6 +712,7 @@ async function setSizingMode(page: Page, axis: "W" | "H", mode: string) {
   await field.click();
   // oracle-change: sizing modes are rows of the W/H token field list, not a separate menu
   await page.getByRole("option", { name: mode, exact: true }).click();
+  await expect(page.getByRole("option")).toHaveCount(0);
 }
 
 async function waitForSelectionRouteToCommit(page: Page) {
@@ -796,27 +797,11 @@ test("a drawn empty Frame refreshes its inspector after auto layout", async ({
   );
   await page.setViewportSize({ width: 2800, height: 1600 });
   await gotoEditor(page, designId);
-  const existingFiles = new Set(
-    (await readDesign(page, designId)).files?.map((file) => file.id),
-  );
-
-  await pickFrameMode(page, "Page");
-  const start = await emptyBoardPoint(page);
-  await page.mouse.move(start.x, start.y);
-  await page.mouse.down();
-  await page.mouse.move(start.x + 190, start.y + 150, { steps: 12 });
-  await page.mouse.up();
-  let screenId = "";
-  await expect
-    .poll(async () => {
-      const added = (await readDesign(page, designId)).files?.find(
-        (file) =>
-          !existingFiles.has(file.id) && file.filename !== "__board__.html",
-      );
-      screenId = added?.id ?? "";
-      return screenId || null;
-    })
-    .not.toBeNull();
+  // oracle-change: the toolbar no longer draws Pages, so the Screen is the design's own
+  const screenId = (await readDesign(page, designId)).files?.find(
+    (file) => file.filename === "index.html",
+  )?.id;
+  if (!screenId) throw new Error("Fixture design has no Screen");
   await selectScreenLayer(page, screenId);
   await page.keyboard.press("Shift+A");
   const rootLayout = page

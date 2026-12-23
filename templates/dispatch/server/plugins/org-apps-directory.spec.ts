@@ -1,4 +1,4 @@
-import { createApp } from "h3";
+import { createApp, getRequestHeader, type H3Event } from "h3";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const activeContext = vi.hoisted(() => ({
@@ -88,6 +88,8 @@ vi.mock("@agent-native/core/org", () => ({
 }));
 
 vi.mock("@agent-native/core/server", () => ({
+  getForwardedRequestOrigin: (event: H3Event) =>
+    `${getRequestHeader(event, "x-forwarded-proto")}://${getRequestHeader(event, "host")}`,
   getH3App: vi.fn(),
   runWithRequestContext: runWithRequestContextMock,
 }));
@@ -199,7 +201,11 @@ describe("org apps directory handler", () => {
     expect(second.status).toBe(200);
     expect(discoverOrgDirectoryAgentsMock).toHaveBeenCalledTimes(1);
     expect(runWithRequestContextMock).toHaveBeenCalledWith(
-      { orgId: "org-123", userEmail: "operator@example.test" },
+      {
+        orgId: "org-123",
+        userEmail: "operator@example.test",
+        requestOrigin: "https://dispatch.example.test",
+      },
       expect.any(Function),
     );
     expect(listWorkspaceAppsMock).toHaveBeenCalledWith({
@@ -295,7 +301,7 @@ describe("org apps directory handler", () => {
       { routePrefix: "/_agent-native/org/apps", requireAudience: true },
     );
     expect(runWithRequestContextMock).toHaveBeenCalledWith(
-      { orgId: "org-123" },
+      { orgId: "org-123", requestOrigin: "https://dispatch.example.test" },
       expect.any(Function),
     );
     expect(discoverOrgDirectoryAgentsMock).toHaveBeenCalledWith(

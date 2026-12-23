@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title>Aural One wireless headphones, $349</title>
+<defs>
+  <linearGradient id="field" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d3fd6"/><stop offset="1" stop-color="#17217f"/></linearGradient>
+  <linearGradient id="shell" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9ad99"/><stop offset=".22" stop-color="#fffaf0"/><stop offset=".62" stop-color="#e6dcc9"/><stop offset="1" stop-color="#8f8575"/></linearGradient>
+  <linearGradient id="cush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b92d0c"/><stop offset=".55" stop-color="#ff6432"/><stop offset="1" stop-color="#d13a12"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#77736c"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#8b867d"/></linearGradient>
+  <linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#b7ab96"/></linearGradient>
+  <radialGradient id="shadow"><stop offset="0" stop-color="#050a38" stop-opacity=".65"/><stop offset="1" stop-color="#050a38" stop-opacity="0"/></radialGradient>
+  <clipPath id="right"><rect x="640" y="0" width="800" height="900"/></clipPath>
+</defs>
+<rect width="1440" height="900" fill="#f2ecdf"/>
+<rect x="640" width="800" height="900" fill="url(#field)"/>
+
+<g clip-path="url(#right)" fill="none" stroke="#f2ecdf">
+  <circle cx="1040" cy="465" r="240" stroke-opacity=".30"/>
+  <circle cx="1040" cy="465" r="310" stroke-opacity=".20"/>
+  <circle cx="1040" cy="465" r="390" stroke-opacity=".13"/>
+  <circle cx="1040" cy="465" r="480" stroke-opacity=".08"/>
+  <circle cx="1040" cy="465" r="580" stroke-opacity=".05"/>
+</g>
+
+<ellipse cx="1040" cy="752" rx="300" ry="34" fill="url(#shadow)"/>
+
+<!-- headphones -->
+<g>
+  <path d="M842 470 C820 90 1260 90 1238 470" fill="none" stroke="url(#band)" stroke-width="38" stroke-linecap="round"/>
+  <path d="M905 238 C975 162 1105 162 1175 238" fill="none" stroke="#e8471c" stroke-width="30" stroke-linecap="round"/>
+  <path d="M915 238 C983 172 1097 172 1165 238" fill="none" stroke="#ffb093" stroke-width="2" stroke-dasharray="3 7"/>
+  <g id="cup">
+    <rect x="830" y="420" width="24" height="112" rx="12" fill="url(#metal)"/>
+    <rect x="862" y="478" width="94" height="248" rx="46" fill="url(#cush)"/>
+    <path d="M931 500 C946 552 946 652 931 704" fill="none" stroke="#8f1f05" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>
+    <rect x="782" y="462" width="118" height="280" rx="58" fill="url(#shell)"/>
+    <rect x="800" y="488" width="76" height="228" rx="38" fill="none" stroke="#857a68" stroke-opacity=".5"/>
+    <circle cx="838" cy="548" r="21" fill="url(#metal)"/>
+    <circle cx="838" cy="548" r="7" fill="#17217f"/>
+  </g>
+  <g transform="translate(2080 0) scale(-1 1)">
+    <rect x="830" y="420" width="24" height="112" rx="12" fill="url(#metal)"/>
+    <rect x="862" y="478" width="94" height="248" rx="46" fill="url(#cush)"/>
+    <path d="M931 500 C946 552 946 652 931 704" fill="none" stroke="#8f1f05" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>
+    <rect x="782" y="462" width="118" height="280" rx="58" fill="url(#shell)"/>
+    <rect x="800" y="488" width="76" height="228" rx="38" fill="none" stroke="#857a68" stroke-opacity=".5"/>
+    <circle cx="838" cy="548" r="21" fill="url(#metal)"/>
+    <circle cx="838" cy="548" r="7" fill="#17217f"/>
+  </g>
+</g>
+
+<!-- navigation -->
+<text x="64" y="66" font-family="Didot, 'Bodoni 72', Georgia, serif" font-size="38" fill="#16130f">Aural</text>
+<g font-size="15" fill="#16130f">
+  <text x="232" y="61">Headphones</text><text x="348" y="61">Speakers</text><text x="444" y="61">Listening rooms</text>
+</g>
+<g font-size="15" fill="#f2ecdf">
+  <text x="1160" y="61">Search</text><text x="1240" y="61">Account</text><text x="1376" y="61" text-anchor="end">Bag (0)</text>
+</g>
+
+<!-- offer -->
+<g font-family="Didot, 'Bodoni 72', Georgia, serif" font-size="112" fill="#16130f" letter-spacing="-2">
+  <text x="60" y="232">Hush first.</text>
+  <text x="60" y="344">Then, all</text>
+  <text x="60" y="456" font-style="italic" fill="#d63d13">of it.</text>
+</g>
+<g font-size="19" fill="#48423a">
+  <text x="64" y="522">Aural One wireless headphones lower the street,</text>
+  <text x="64" y="551">the train and the office, so quiet details come through.</text>
+</g>
+
+<line x1="64" y1="592" x2="576" y2="592" stroke="#16130f" stroke-opacity=".2"/>
+<text x="64" y="640" font-family="Didot, 'Bodoni 72', Georgia, serif" font-size="40" fill="#16130f">$349</text>
+<g>
+  <text x="394" y="633" text-anchor="end" font-size="15" fill="#48423a">Bone and Tomato</text>
+  <circle cx="430" cy="628" r="18" fill="none" stroke="#16130f" stroke-width="1.5"/>
+  <path d="M430 615 a13 13 0 0 0 0 26z" fill="#d9cfbc"/><path d="M430 615 a13 13 0 0 1 0 26z" fill="#e8471c"/>
+  <circle cx="478" cy="628" r="13" fill="#24221f"/>
+  <circle cx="522" cy="628" r="13" fill="#2d3fd6"/>
+</g>
+
+<a href="#bag" aria-label="Add Aural One to bag">
+  <rect x="64" y="672" width="512" height="68" rx="34" fill="#16130f"/>
+  <text x="320" y="713" text-anchor="middle" font-size="19" font-weight="500" fill="#f2ecdf">Add to bag</text>
+</a>
+<text x="320" y="772" text-anchor="middle" font-size="14" fill="#48423a">Free delivery and returns. 30 nights to try them at home.</text>
+
+<line x1="64" y1="808" x2="576" y2="808" stroke="#16130f" stroke-opacity=".2"/>
+<g fill="#16130f" font-size="14">
+  <text x="64" y="842" font-size="22" font-family="Didot, Georgia, serif">40 hours</text><text x="64" y="866" fill="#6b6459">per charge</text>
+  <text x="254" y="842" font-size="22" font-family="Didot, Georgia, serif">262 grams</text><text x="254" y="866" fill="#6b6459">light on long days</text>
+  <text x="444" y="842" font-size="22" font-family="Didot, Georgia, serif">Replaceable</text><text x="444" y="866" fill="#6b6459">cushions and battery</text>
+</g>
+
+<g fill="#f2ecdf">
+  <text x="704" y="842" font-family="Didot, 'Bodoni 72', Georgia, serif" font-size="34" font-style="italic">Aural One</text>
+  <text x="704" y="868" font-size="14" fill-opacity=".8">Over-ear, adaptive noise cancelling</text>
+</g>
+</svg>

@@ -4,6 +4,7 @@ import {
   type AgentChatMessage,
 } from "@agent-native/core/client/agent-chat";
 import { agentNativePath } from "@agent-native/core/client/api-path";
+import { getHostChat } from "@agent-native/core/client/host-chat";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
@@ -927,7 +928,7 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
         submit: options?.submit ?? true,
         newTab: options?.newTab ?? true,
       });
-      track(tabId);
+      if (getHostChat() !== "desktop") track(tabId);
       return tabId;
     },
     [track],

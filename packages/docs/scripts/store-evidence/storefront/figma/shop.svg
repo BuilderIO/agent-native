@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#F6F3EE"/>
+<rect x="0" y="0" width="1440" height="72" rx="0" fill="#FFFFFF"/>
+<rect x="0" y="71" width="1440" height="1" rx="0" fill="#E6DFD3"/>
+<rect x="44" y="36" width="5" height="14" rx="2.5" fill="#161B21"/>
+<rect x="53" y="30" width="5" height="26" rx="2.5" fill="#C97C3D"/>
+<rect x="62" y="33" width="5" height="18" rx="2.5" fill="#161B21"/>
+<rect x="71" y="38" width="5" height="10" rx="2.5" fill="#161B21"/>
+<text x="88" y="45" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#161B21" text-anchor="start" font-weight="700" letter-spacing="4">AURAL</text>
+<text x="89" y="61" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#66707C" text-anchor="start" font-weight="700" letter-spacing="2.6">PREMIUM AUDIO</text>
+<text x="360" y="44" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#161B21" text-anchor="start" font-weight="700">Headphones</text>
+<rect x="360" y="56" width="96" height="3" rx="1.5" fill="#C97C3D"/>
+<text x="495" y="44" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#3A434E" text-anchor="start">Earbuds</text>
+<text x="600" y="44" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#3A434E" text-anchor="start">Speakers</text>
+<text x="710" y="44" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#3A434E" text-anchor="start">Accessories</text>
+<text x="845" y="44" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#3A434E" text-anchor="start">Support</text>
+<rect x="1010" y="19" width="200" height="34" rx="17" fill="#F1EEE8" stroke="#E6DFD3" stroke-width="1"/>
+<circle cx="1033" cy="36" r="7" fill="none" stroke="#8A94A0" stroke-width="2"/>
+<line x1="1038" y1="41" x2="1044" y2="47" stroke="#8A94A0" stroke-width="2"/>
+<text x="1052" y="41" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#66707C" text-anchor="start">Search audio</text>
+<text x="1242" y="41" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#161B21" text-anchor="start" font-weight="700">Sign in</text>
+<rect x="1320" y="19" width="92" height="34" rx="17" fill="#161B21"/>
+<path d="M1337 33 L1341 26 L1353 26 L1357 33 L1355 46 L1339 46 Z" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="1364" y="41" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#FFFFFF" text-anchor="start" font-weight="700">Bag</text>
+<circle cx="1400" cy="26" r="8" fill="#C97C3D"/>
+<text x="1400" y="30" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="700">2</text>
+<rect x="40" y="88" width="1360" height="368" rx="28" fill="#141A20"/>
+<circle cx="1062" cy="272" r="165" fill="#1B232C"/>
+<circle cx="1062" cy="272" r="165" fill="none" stroke="#C97C3D" stroke-width="1.5"/>
+<circle cx="1062" cy="272" r="140" fill="none" stroke="#2A343F" stroke-width="1.5"/>
+<circle cx="1142.3" cy="157.3" r="2.2" fill="#D98E4A"/>
+<circle cx="1170.8" cy="183.9" r="2.2" fill="#D98E4A"/>
+<circle cx="1190.9" cy="217.3" r="2.2" fill="#D98E4A"/>
+<circle cx="1201.0" cy="254.9" r="2.2" fill="#D98E4A"/>
+<circle cx="1200.3" cy="293.9" r="2.2" fill="#D98E4A"/>
+<circle cx="1188.9" cy="331.2" r="2.2" fill="#D98E4A"/>
+<circle cx="1167.7" cy="363.8" r="2.2" fill="#D98E4A"/>
+<circle cx="1138.2" cy="389.4" r="2.2" fill="#D98E4A"/>
+<circle cx="1102.9" cy="405.9" r="2.2" fill="#D98E4A"/>
+<path d="M 955.8 280.5 A 106.2 93.8 0 0 1 1168.2 280.5" fill="none" stroke="#F2EDE4" stroke-width="20.0" stroke-linecap="round"/><path d="M 973.2 280.5 A 88.8 81.2 0 0 1 1150.8 280.5" fill="none" stroke="#D98E4A" stroke-width="3.8" stroke-linecap="round"/><rect x="928.2" y="260.5" width="55.0" height="85.0" rx="22.5" fill="#F2EDE4"/><rect x="937.0" y="278.0" width="37.5" height="50.0" rx="15.0" fill="#2A323C"/><rect x="950.8" y="333.0" width="10.0" height="10.0" rx="3.8" fill="#D98E4A"/><rect x="1140.8" y="260.5" width="55.0" height="85.0" rx="22.5" fill="#F2EDE4"/><rect x="1149.5" y="278.0" width="37.5" height="50.0" rx="15.0" fill="#2A323C"/><rect x="1163.2" y="333.0" width="10.0" height="10.0" rx="3.8" fill="#D98E4A"/>
+<rect x="856" y="158" width="128" height="32" rx="16" fill="#FFFFFF"/>
+<circle cx="874" cy="174" r="4" fill="#C97C3D"/>
+<text x="885" y="179" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#161B21" text-anchor="start" font-weight="700">40h battery</text>
+<rect x="1178" y="344" width="142" height="32" rx="16" fill="#FFFFFF"/>
+<circle cx="1196" cy="360" r="4" fill="#C97C3D"/>
+<text x="1207" y="365" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#161B21" text-anchor="start" font-weight="700">Hi-Res Audio</text>
+<text x="88" y="148" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#D98E4A" text-anchor="start" font-weight="700" letter-spacing="2.5">PREMIUM AUDIO  ·  NEW COLLECTION</text>
+<text x="88" y="208" font-family="Arial, Helvetica, sans-serif" font-size="62" fill="#FFFFFF" text-anchor="start" font-weight="700">Sound you can</text>
+<text x="88" y="276" font-family="Arial, Helvetica, sans-serif" font-size="62" fill="#D98E4A" text-anchor="start" font-weight="700">feel.</text>
+<text x="88" y="306" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#C9D1DB" text-anchor="start">Studio-grade headphones, earbuds and speakers</text>
+<text x="88" y="330" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#C9D1DB" text-anchor="start">tuned by ear, finished by hand.</text>
+<rect x="88" y="350" width="196" height="48" rx="24" fill="#C97C3D"/>
+<text x="186" y="380" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">Shop bestsellers</text>
+<rect x="298" y="350" width="210" height="48" rx="24" fill="none" stroke="#46525F" stroke-width="1.5"/>
+<text x="403" y="380" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">Explore collections</text>
+<text x="88" y="430" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#FFFFFF" text-anchor="start" font-weight="700">40k+</text>
+<text x="88" y="447" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#8E9AA8" text-anchor="start">happy listeners</text>
+<line x1="214" y1="406" x2="214" y2="436" stroke="#2C3641" stroke-width="1.5"/>
+<text x="238" y="430" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#FFFFFF" text-anchor="start" font-weight="700">4.9 / 5</text>
+<text x="238" y="447" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#8E9AA8" text-anchor="start">average rating</text>
+<line x1="364" y1="406" x2="364" y2="436" stroke="#2C3641" stroke-width="1.5"/>
+<text x="388" y="430" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#FFFFFF" text-anchor="start" font-weight="700">2-year</text>
+<text x="388" y="447" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#8E9AA8" text-anchor="start">warranty included</text>
+<text x="40" y="506" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#161B21" text-anchor="start" font-weight="700">Shop the collection</text>
+<text x="40" y="528" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#66707C" text-anchor="start">128 products  ·  Free shipping over $75</text>
+<rect x="330" y="482" width="130" height="36" rx="18" fill="#161B21"/>
+<text x="395.0" y="505" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="700">All products</text>
+<rect x="470" y="482" width="114" height="36" rx="18" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1"/>
+<text x="527.0" y="505" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#3A434E" text-anchor="middle">Headphones</text>
+<rect x="594" y="482" width="90" height="36" rx="18" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1"/>
+<text x="639.0" y="505" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#3A434E" text-anchor="middle">Earbuds</text>
+<rect x="694" y="482" width="98" height="36" rx="18" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1"/>
+<text x="743.0" y="505" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#3A434E" text-anchor="middle">Speakers</text>
+<rect x="802" y="482" width="122" height="36" rx="18" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1"/>
+<text x="863.0" y="505" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#3A434E" text-anchor="middle">Accessories</text>
+<rect x="1122" y="482" width="116" height="36" rx="18" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1"/>
+<line x1="1142" y1="491" x2="1142" y2="509" stroke="#C97C3D" stroke-width="2"/>
+<circle cx="1142" cy="499" r="3.5" fill="#FFFFFF" stroke="#C97C3D" stroke-width="1.8"/>
+<line x1="1154" y1="491" x2="1154" y2="509" stroke="#C97C3D" stroke-width="2"/>
+<circle cx="1154" cy="503" r="3.5" fill="#FFFFFF" stroke="#C97C3D" stroke-width="1.8"/>
+<line x1="1166" y1="491" x2="1166" y2="509" stroke="#C97C3D" stroke-width="2"/>
+<circle cx="1166" cy="498" r="3.5" fill="#FFFFFF" stroke="#C97C3D" stroke-width="1.8"/>
+<text x="1176" y="505" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#161B21" text-anchor="start" font-weight="700">Filters</text>
+<rect x="1248" y="482" width="152" height="36" rx="18" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1"/>
+<text x="1266" y="505" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#161B21" text-anchor="start" font-weight="700">Sort: Featured</text>
+<polygon points="1370,496 1382,496 1376,505" fill="#161B21"/>
+<rect x="940" y="482" width="122" height="36" rx="18" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1"/>
+<rect x="954" y="491" width="32" height="18" rx="9" fill="#C97C3D"/>
+<circle cx="978" cy="500" r="7" fill="#FFFFFF"/>
+<text x="996" y="505" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#161B21" text-anchor="start" font-weight="700">In stock</text>
+<rect x="40" y="548" width="438" height="312" rx="24" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1"/>
+<rect x="56" y="564" width="406" height="136" rx="16" fill="#ECE5D8"/>
+<rect x="72" y="580" width="106" height="24" rx="12" fill="#161B21"/>
+<text x="125.0" y="596" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="700" letter-spacing="1">BESTSELLER</text>
+<circle cx="430" cy="592" r="16" fill="#FFFFFF"/>
+<path d="M 430 598 C 419 589 422 580 430 587 C 438 580 441 589 430 598 Z" fill="#C97C3D"/>
+<path d="M 192.7 651.8 A 66.3 58.5 0 0 1 325.3 651.8" fill="none" stroke="#161B21" stroke-width="12.5" stroke-linecap="round"/><path d="M 203.6 651.8 A 55.4 50.7 0 0 1 314.4 651.8" fill="none" stroke="#C97C3D" stroke-width="2.3" stroke-linecap="round"/><rect x="175.5" y="639.3" width="34.3" height="53.0" rx="14.0" fill="#161B21"/><rect x="181.0" y="650.2" width="23.4" height="31.2" rx="9.4" fill="#3A454F"/><rect x="189.6" y="684.6" width="6.2" height="6.2" rx="2.3" fill="#C97C3D"/><rect x="308.1" y="639.3" width="34.3" height="53.0" rx="14.0" fill="#161B21"/><rect x="313.6" y="650.2" width="23.4" height="31.2" rx="9.4" fill="#3A454F"/><rect x="322.2" y="684.6" width="6.2" height="6.2" rx="2.3" fill="#C97C3D"/>
+<text x="64" y="726" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#C97C3D" text-anchor="start" font-weight="700" letter-spacing="2">OVER-EAR  ·  WIRELESS</text>
+<text x="64" y="752" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#161B21" text-anchor="start" font-weight="700">Nova One</text>
+<text x="64" y="774" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#66707C" text-anchor="start">Adaptive noise cancelling and memory-foam cushions.</text>
+<polygon points="71.0,782.5 73.0,787.3 78.1,787.7 74.2,791.0 75.4,796.1 71.0,793.4 66.6,796.1 67.8,791.0 63.9,787.7 69.0,787.3" fill="#C97C3D"/>
+<polygon points="88.0,782.5 90.0,787.3 95.1,787.7 91.2,791.0 92.4,796.1 88.0,793.4 83.6,796.1 84.8,791.0 80.9,787.7 86.0,787.3" fill="#C97C3D"/>
+<polygon points="105.0,782.5 107.0,787.3 112.1,787.7 108.2,791.0 109.4,796.1 105.0,793.4 100.6,796.1 101.8,791.0 97.9,787.7 103.0,787.3" fill="#C97C3D"/>
+<polygon points="122.0,782.5 124.0,787.3 129.1,787.7 125.2,791.0 126.4,796.1 122.0,793.4 117.6,796.1 118.8,791.0 114.9,787.7 120.0,787.3" fill="#C97C3D"/>
+<polygon points="139.0,782.5 141.0,787.3 146.1,787.7 142.2,791.0 143.4,796.1 139.0,793.4 134.6,796.1 135.8,791.0 131.9,787.7 137.0,787.3" fill="#C97C3D"/>
+<text x="162" y="795" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#3A434E" text-anchor="start" font-weight="700">4.9  (312 reviews)</text>
+<circle cx="454" cy="789" r="11" fill="none" stroke="#C97C3D" stroke-width="1.8"/>
+<circle cx="454" cy="789" r="8.5" fill="#161B21" stroke="#D8D2C6" stroke-width="1"/>
+<circle cx="429" cy="789" r="8.5" fill="#C97C3D" stroke="#D8D2C6" stroke-width="1"/>
+<circle cx="404" cy="789" r="8.5" fill="#D8CFC0" stroke="#D8D2C6" stroke-width="1"/>
+<circle cx="379" cy="789" r="8.5" fill="#5B6B7A" stroke="#D8D2C6" stroke-width="1"/>
+<line x1="64" y1="810" x2="454" y2="810" stroke="#E6DFD3" stroke-width="1.2"/>
+<text x="64" y="840" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#161B21" text-anchor="start" font-weight="700">$349</text>
+<text x="124" y="840" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#9AA3AD" text-anchor="start">$429</text>
+<line x1="124" y1="835" x2="156" y2="835" stroke="#9AA3AD" stroke-width="1.2"/>
+<rect x="316" y="810" width="138" height="38" rx="19" fill="#C97C3D"/>
+<text x="385" y="834" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">Add to bag</text>
+<rect x="501" y="548" width="438" height="312" rx="24" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1"/>
+<rect x="517" y="564" width="406" height="136" rx="16" fill="#E3EAF0"/>
+<rect x="533" y="580" width="50" height="24" rx="12" fill="#161B21"/>
+<text x="558.0" y="596" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="700" letter-spacing="1">NEW</text>
+<circle cx="891" cy="592" r="16" fill="#FFFFFF"/>
+<path d="M 891 598 C 880 589 883 580 891 587 C 899 580 902 589 891 598 Z" fill="#C97C3D"/>
+<ellipse cx="720" cy="686" rx="84" ry="10" fill="#D5DCE2"/><g transform="rotate(-18 686 604)"><circle cx="686" cy="604" r="17" fill="#FFFFFF" stroke="#C7D0D9" stroke-width="1.5"/><circle cx="681" cy="602" r="6" fill="#C97C3D"/><rect x="680" y="614" width="12" height="22" rx="6" fill="#FFFFFF" stroke="#C7D0D9" stroke-width="1.2"/></g><g transform="rotate(18 754 604)"><circle cx="754" cy="604" r="17" fill="#FFFFFF" stroke="#C7D0D9" stroke-width="1.5"/><circle cx="759" cy="602" r="6" fill="#C97C3D"/><rect x="748" y="614" width="12" height="22" rx="6" fill="#FFFFFF" stroke="#C7D0D9" stroke-width="1.2"/></g><rect x="656" y="626" width="128" height="64" rx="24" fill="#FFFFFF" stroke="#D8DDE3" stroke-width="1.5"/><rect x="656" y="626" width="128" height="22" rx="11" fill="#E9EEF2"/><circle cx="720" cy="662" r="4" fill="#C97C3D"/><rect x="690" y="654" width="60" height="5" rx="2.5" fill="#E3E8EC"/>
+<text x="525" y="726" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#C97C3D" text-anchor="start" font-weight="700" letter-spacing="2">WIRELESS EARBUDS</text>
+<text x="525" y="752" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#161B21" text-anchor="start" font-weight="700">Pulse Buds</text>
+<text x="525" y="774" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#66707C" text-anchor="start">Feather-light buds with spatial audio and fast charge.</text>
+<polygon points="532.0,782.5 534.0,787.3 539.1,787.7 535.2,791.0 536.4,796.1 532.0,793.4 527.6,796.1 528.8,791.0 524.9,787.7 530.0,787.3" fill="#C97C3D"/>
+<polygon points="549.0,782.5 551.0,787.3 556.1,787.7 552.2,791.0 553.4,796.1 549.0,793.4 544.6,796.1 545.8,791.0 541.9,787.7 547.0,787.3" fill="#C97C3D"/>
+<polygon points="566.0,782.5 568.0,787.3 573.1,787.7 569.2,791.0 570.4,796.1 566.0,793.4 561.6,796.1 562.8,791.0 558.9,787.7 564.0,787.3" fill="#C97C3D"/>
+<polygon points="583.0,782.5 585.0,787.3 590.1,787.7 586.2,791.0 587.4,796.1 583.0,793.4 578.6,796.1 579.8,791.0 575.9,787.7 581.0,787.3" fill="#C97C3D"/>
+<polygon points="600.0,782.5 602.0,787.3 607.1,787.7 603.2,791.0 604.4,796.1 600.0,793.4 595.6,796.1 596.8,791.0 592.9,787.7 598.0,787.3" fill="#C97C3D"/>
+<text x="623" y="795" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#3A434E" text-anchor="start" font-weight="700">4.8  (204 reviews)</text>
+<circle cx="915" cy="789" r="11" fill="none" stroke="#C97C3D" stroke-width="1.8"/>
+<circle cx="915" cy="789" r="8.5" fill="#FFFFFF" stroke="#D8D2C6" stroke-width="1"/>
+<circle cx="890" cy="789" r="8.5" fill="#161B21" stroke="#D8D2C6" stroke-width="1"/>
+<circle cx="865" cy="789" r="8.5" fill="#C97C3D" stroke="#D8D2C6" stroke-width="1"/>
+<circle cx="840" cy="789" r="8.5" fill="#9DB29A" stroke="#D8D2C6" stroke-width="1"/>
+<line x1="525" y1="810" x2="915" y2="810" stroke="#E6DFD3" stroke-width="1.2"/>
+<text x="525" y="840" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#161B21" text-anchor="start" font-weight="700">$179</text>
+<text x="585" y="840" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#9AA3AD" text-anchor="start">$219</text>
+<line x1="585" y1="835" x2="617" y2="835" stroke="#9AA3AD" stroke-width="1.2"/>
+<rect x="777" y="810" width="138" height="38" rx="19" fill="#C97C3D"/>
+<text x="846" y="834" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">Add to bag</text>
+<rect x="962" y="548" width="438" height="312" rx="24" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="1"/>
+<rect x="978" y="564" width="406" height="136" rx="16" fill="#F0E4D3"/>
+<rect x="994" y="580" width="82" height="24" rx="12" fill="#161B21"/>
+<text x="1035.0" y="596" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#FFFFFF" text-anchor="middle" font-weight="700" letter-spacing="1">LIMITED</text>
+<circle cx="1352" cy="592" r="16" fill="#FFFFFF"/>
+<path d="M 1352 598 C 1341 589 1344 580 1352 587 C 1360 580 1363 589 1352 598 Z" fill="#C97C3D"/>
+<ellipse cx="1181" cy="698" rx="70" ry="8" fill="#DACDBC"/><path d="M 1129 598 A 52 34 0 0 1 1233 598" fill="none" stroke="#C97C3D" stroke-width="6" stroke-linecap="round"/><rect x="1123" y="598" width="116" height="96" rx="20" fill="#222A31"/><ellipse cx="1181" cy="598" rx="58" ry="13" fill="#35414C"/><ellipse cx="1181" cy="598" rx="30" ry="7" fill="#0F1419"/><circle cx="1181" cy="598" r="4" fill="#D98E4A"/><circle cx="1130" cy="624" r="3.2" fill="#7E8B96"/><circle cx="1147" cy="624" r="3.2" fill="#7E8B96"/><circle cx="1164" cy="624" r="3.2" fill="#7E8B96"/><circle cx="1181" cy="624" r="3.2" fill="#7E8B96"/><circle cx="1198" cy="624" r="3.2" fill="#7E8B96"/><circle cx="1215" cy="624" r="3.2" fill="#7E8B96"/><circle cx="1232" cy="624" r="3.2" fill="#7E8B96"/><circle cx="1130" cy="642" r="3.2" fill="#7E8B96"/><circle cx="1147" cy="642" r="3.2" fill="#7E8B96"/><circle cx="1164" cy="642" r="3.2" fill="#7E8B96"/><circle cx="1181" cy="642" r="3.2" fill="#D98E4A"/><circle cx="1198" cy="642" r="3.2" fill="#7E8B96"/><circle cx="1215" cy="642" r="3.2" fill="#7E8B96"/><circle cx="1232" cy="642" r="3.2" fill="#7E8B96"/><circle cx="1130" cy="660" r="3.2" fill="#7E8B96"/><circle cx="1147" cy="660" r="3.2" fill="#7E8B96"/><circle cx="1164" cy="660" r="3.2" fill="#7E8B96"/><circle cx="1181" cy="660" r="3.2" fill="#7E8B96"/><circle cx="1198" cy="660" r="3.2" fill="#7E8B96"/><circle cx="1215" cy="660" r="3.2" fill="#7E8B96"/><circle cx="1232" cy="660" r="3.2" fill="#7E8B96"/><circle cx="1130" cy="678" r="3.2" fill="#7E8B96"/><circle cx="1147" cy="678" r="3.2" fill="#7E8B96"/><circle cx="1164" cy="678" r="3.2" fill="#7E8B96"/><circle cx="1181" cy="678" r="3.2" fill="#7E8B96"/><circle cx="1198" cy="678" r="3.2" fill="#7E8B96"/><circle cx="1215" cy="678" r="3.2" fill="#7E8B96"/><circle cx="1232" cy="678" r="3.2" fill="#7E8B96"/>
+<text x="986" y="726" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#C97C3D" text-anchor="start" font-weight="700" letter-spacing="2">PORTABLE SPEAKER</text>
+<text x="986" y="752" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#161B21" text-anchor="start" font-weight="700">Echo Field</text>
+<text x="986" y="774" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#66707C" text-anchor="start">Room-filling 360 sound in a recycled aluminium shell.</text>
+<polygon points="993.0,782.5 995.0,787.3 1000.1,787.7 996.2,791.0 997.4,796.1 993.0,793.4 988.6,796.1 989.8,791.0 985.9,787.7 991.0,787.3" fill="#C97C3D"/>
+<polygon points="1010.0,782.5 1012.0,787.3 1017.1,787.7 1013.2,791.0 1014.4,796.1 1010.0,793.4 1005.6,796.1 1006.8,791.0 1002.9,787.7 1008.0,787.3" fill="#C97C3D"/>
+<polygon points="1027.0,782.5 1029.0,787.3 1034.1,787.7 1030.2,791.0 1031.4,796.1 1027.0,793.4 1022.6,796.1 1023.8,791.0 1019.9,787.7 1025.0,787.3" fill="#C97C3D"/>
+<polygon points="1044.0,782.5 1046.0,787.3 1051.1,787.7 1047.2,791.0 1048.4,796.1 1044.0,793.4 1039.6,796.1 1040.8,791.0 1036.9,787.7 1042.0,787.3" fill="#C97C3D"/>
+<polygon points="1061.0,782.5 1063.0,787.3 1068.1,787.7 1064.2,791.0 1065.4,796.1 1061.0,793.4 1056.6,796.1 1057.8,791.0 1053.9,787.7 1059.0,787.3" fill="#C97C3D"/>
+<text x="1084" y="795" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#3A434E" text-anchor="start" font-weight="700">4.9  (167 reviews)</text>
+<circle cx="1376" cy="789" r="11" fill="none" stroke="#C97C3D" stroke-width="1.8"/>
+<circle cx="1376" cy="789" r="8.5" fill="#222A31" stroke="#D8D2C6" stroke-width="1"/>
+<circle cx="1351" cy="789" r="8.5" fill="#C97C3D" stroke="#D8D2C6" stroke-width="1"/>
+<circle cx="1326" cy="789" r="8.5" fill="#E8DFCE" stroke="#D8D2C6" stroke-width="1"/>
+<circle cx="1301" cy="789" r="8.5" fill="#5B7A8C" stroke="#D8D2C6" stroke-width="1"/>
+<line x1="986" y1="810" x2="1376" y2="810" stroke="#E6DFD3" stroke-width="1.2"/>
+<text x="986" y="840" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#161B21" text-anchor="start" font-weight="700">$229</text>
+<text x="1046" y="840" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#9AA3AD" text-anchor="start">$279</text>
+<line x1="1046" y1="835" x2="1078" y2="835" stroke="#9AA3AD" stroke-width="1.2"/>
+<rect x="1238" y="810" width="138" height="38" rx="19" fill="#C97C3D"/>
+<text x="1307" y="834" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">Add to bag</text>
+<line x1="40" y1="874" x2="1400" y2="874" stroke="#E6DFD3" stroke-width="1.2"/>
+<text x="40" y="891" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#66707C" text-anchor="start">Copyright 2026 Aural Audio. All rights reserved.</text>
+<text x="1400" y="891" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#66707C" text-anchor="end">Free shipping  ·  45-day returns  ·  Carbon-neutral delivery</text>
+</svg>

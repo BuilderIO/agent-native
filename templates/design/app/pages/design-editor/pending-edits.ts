@@ -1880,14 +1880,14 @@ export function resolveOverviewScreenSourceType(
     normalizeDesignSourceType(screen.sourceType) ??
     (screen.bridgeUrl ? "localhost" : undefined);
   if (screenSourceType) return screenSourceType;
-  if (fallbackSourceType !== "localhost") return fallbackSourceType;
-  if (screen.url || screen.previewUrl) return "localhost";
+  if (!isRunningAppSourceType(fallbackSourceType)) return fallbackSourceType;
+  if (screen.url || screen.previewUrl) return fallbackSourceType;
   if (typeof screen.content !== "string") return "inline";
   const content = screen.content.trim();
-  if (!content) return "localhost";
-  // Every localhost screen records its own sourceType; adding one flips the
-  // whole design to localhost, so unmarked markup screens are still inline.
-  return /^https?:\/\//i.test(content) ? "localhost" : "inline";
+  if (!content) return fallbackSourceType;
+  // Every running-app screen records its own sourceType, so unmarked markup
+  // screens (captured or hand-made frames) are inline and save normally.
+  return /^https?:\/\//i.test(content) ? fallbackSourceType : "inline";
 }
 
 export function shouldUseRuntimeLayerProjection(args: {
