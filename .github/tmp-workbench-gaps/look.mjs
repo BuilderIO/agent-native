@@ -274,7 +274,7 @@ async function byHand(name, fields, part) {
     await part();
   } catch (error) {
     const known = error instanceof Stopped || error instanceof Unsafe;
-    check(name, false, { ...fields, result: known ? fixed(error.code) : "FAILED", button: error.button });
+    check(name, false, { ...fields, result: known ? fixed(error.code) : "FAILED", button: error.button, seen: error.seen });
     await session.halt();
     throw error;
   }

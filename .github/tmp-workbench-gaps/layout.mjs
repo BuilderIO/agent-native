@@ -96,7 +96,8 @@ export function armButton([point, everyButton]) {
   const note = (e) => {
     events.push({ type: e.type, inside: e.composedPath().includes(button) });
     e.stopImmediatePropagation();
-    e.preventDefault();
+    // Without its pointerdown, the browser would leave out mousedown and mouseup too.
+    if (!e.type.startsWith("pointer")) e.preventDefault();
   };
   for (const type of types) addEventListener(type, note, true);
   globalThis.__press = {

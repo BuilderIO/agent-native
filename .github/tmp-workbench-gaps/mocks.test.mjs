@@ -211,14 +211,20 @@ test("a press on any button of the bar is noted and goes no further", (t) => {
   assert.equal(armButton([[1311, 16], barButtons]), false); // Something else lies there.
   assert.equal(listeners.size, 0);
   assert.equal(armButton([[620, 16], barButtons]), true);
+  const whole = ["pointerdown", "mousedown", "pointerup", "mouseup", "click"];
   let stopped = 0;
-  listeners.get("click")({
-    type: "click",
-    composedPath: () => [run],
-    stopImmediatePropagation: () => stopped++,
-    preventDefault() {},
-  });
-  assert.deepEqual([pressEvents(), stopped], [[{ type: "click", inside: true }], 1]);
+  let mouse = true;
+  for (const type of whole) {
+    // The Pointer Events standard: after a pointerdown that was prevented, only the click still follows.
+    if (!mouse && type.startsWith("mouse")) continue;
+    listeners.get(type)({
+      type,
+      composedPath: () => [run],
+      stopImmediatePropagation: () => stopped++,
+      preventDefault: () => type === "pointerdown" && (mouse = false),
+    });
+  }
+  assert.deepEqual([pressEvents(), stopped], [whole.map((type) => ({ type, inside: true })), 5]);
   disarmPress();
   assert.equal(listeners.size, 0);
 });
@@ -263,6 +269,7 @@ async function twoCases({ helper, ms = 5000, events, closeApp = async () => true
     return result ? JSON.parse(result.out) : { code: "TIMEOUT" };
   };
   const tools = {
+    wait: async () => {},
     bounds: async () => place,
     arm: async () => true,
     disarm: async () => {},

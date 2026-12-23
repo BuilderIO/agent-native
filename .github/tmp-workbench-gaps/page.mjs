@@ -470,7 +470,8 @@ export function armPress({ point, act }) {
     events.push({ type: e.type, inside });
     if (act && inside) return;
     e.stopImmediatePropagation();
-    e.preventDefault();
+    // Without its pointerdown, the browser would leave out mousedown and mouseup too.
+    if (!e.type.startsWith("pointer")) e.preventDefault();
   };
   for (const type of types) addEventListener(type, note, true);
   globalThis.__press = {
