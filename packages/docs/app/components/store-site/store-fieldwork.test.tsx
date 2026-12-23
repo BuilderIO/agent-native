@@ -107,7 +107,12 @@ it("grades speed on three shared tasks, combined with a geometric mean", () => {
   };
   // The median of 1, 1 and 8 would hide the slow task. The cube root of 8 doesn’t.
   expect(speedRatios(["A", "B"], trial)).toEqual([expect.closeTo(2, 10), 1]);
-  const extra = { ...trial, runs: [run("A", 1), run("B", 1)] };
+  const rename = (item: ReturnType<typeof run>) => ({
+    ...item,
+    tasks: item.tasks.map((task) => ({ ...task, task: "Another task" })),
+  });
+  const again = { ...trial, runs: [run("A", 1), run("B", 1)] };
+  const extra = { ...again, runs: again.runs.map(rename) };
   const two = { ...trial, runs: [run("A", 1, 8), run("B", 1, 1)] };
   expect(speedRatios(["A", "B"], two)).toEqual([null, null]);
   // Another trial’s tasks count only when it’s marked as graded.
@@ -115,6 +120,11 @@ it("grades speed on three shared tasks, combined with a geometric mean", () => {
   expect(speedRatios(["A", "B"], two, [{ ...extra, graded: true }])).toEqual([
     expect.closeTo(2, 10),
     1,
+  ]);
+  // Timing the same task again doesn’t make it a third task.
+  expect(speedRatios(["A", "B"], two, [{ ...again, graded: true }])).toEqual([
+    null,
+    null,
   ]);
   // Two valid runs of one task aren’t enough, so only two tasks are left.
   const short = {
@@ -202,14 +212,19 @@ it("leaves speed ungraded on the Typora guide", () => {
   expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null, null]);
 });
 
-// oracle-change: The paired query study now supplies the grade. CSV export remains a separate diagnostic.
+// oracle-change: The paired query study has only two tasks, so it earns no grade. CSV export remains a separate diagnostic.
 it("separates the CSV save from database query speed", () => {
   // oracle-change: The checked guide leaves these timings out, so this reads the recorded runs.
   const data = recordedFieldwork("datagrip");
   assert.isDefined(data?.trial);
   assert.isDefined(data.grid);
   // oracle-change: Two query tasks no longer earn a grade.
-  expect(matchedTasks(data.grid.apps, data.trial)).toHaveLength(2);
+  expect(
+    matchedTasks(data.grid.apps, data.trial).map(({ values }) => values),
+  ).toEqual([
+    [expect.closeTo(404.549, 3), expect.closeTo(144.947, 3)],
+    [expect.closeTo(390.546, 3), expect.closeTo(112.688, 3)],
+  ]);
   expect(speedRatios(data.grid.apps, data.trial)).toEqual([null, null]);
   const csv = data.additionalTrials?.[0];
   assert.isDefined(csv);
