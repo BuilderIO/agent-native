@@ -9,7 +9,7 @@ export const hyperframes: AppGuide = {
   description:
     "HyperFrames turns a web page into finished video. See when that beats After Effects, and what to check before you export.",
   edition:
-    "Tested December 2026 · HyperFrames 0.10.62 · browser editor and command line on a Mac with Apple silicon",
+    "Tested December 2026 · HyperFrames Studio 0.10.42 from the Store · 0.10.62 browser editor · both versions on the Mac command line",
   choice:
     "A free, open-source video tool for people who’d rather change a number than move a keyframe",
   reason:
@@ -37,14 +37,14 @@ export const hyperframes: AppGuide = {
   headline: "Can HyperFrames replace After Effects?",
   body: "**For videos you make again and again, yes. For compositing, no.** HyperFrames has a timeline, and you can click a title and change its size or font in a panel. But the web page behind it is the real project. If you know HTML, that’s freeing. If you don’t, you’ll be asking an AI agent to make the changes, and HyperFrames is built for that too.",
   result:
-    "The browser editor exported our one-minute film as a 1080p MP4. Two command-line exports of that film on the same Mac produced identical files.",
+    "In HyperFrames Studio 0.10.42 from the Store, both attempts to export an MP4 failed on our Mac while Studio tried to download Chrome. The 0.10.42 command-line tool made an MP4 with a browser we supplied. With a browser we’d set up beforehand, the 0.10.62 browser editor exported our one-minute film as a 1080p MP4.",
   snag: "Check the type in a short export. Our title looked heavier in the browser preview than in the finished video. Bundling the font files made this title match.",
   comparison: "Features",
   tradeoff:
     "HyperFrames animates web graphics, including 3D scenes. **It has no green-screen keyer, no After Effects expressions and no way to open an .aep**, and we found tools for hands and faces but no general motion tracker. For compositing, it’s the wrong tool.",
   compatibility: {
     heading: "Can HyperFrames open After Effects projects?",
-    body: "**No. You’d bring in finished pieces, not projects.** Render what you want to keep from After Effects and place it in HyperFrames as footage, or rebuild the animation as a page. To let a client change the animation, send the web project along with the movie.",
+    body: "**HyperFrames can’t open an .aep.** An animation exported with Bodymovin is a separate file. We haven’t tested that route. Render what you want to keep from After Effects and place it in HyperFrames as footage, or rebuild the animation as a page. To let a client change the animation, send the web project along with the movie.",
     evidence: {
       label: "See how a HyperFrames project is put together",
       href: "https://hyperframes.heygen.com/concepts/compositions",
@@ -53,7 +53,7 @@ export const hyperframes: AppGuide = {
   takeaway:
     "**Choose HyperFrames if you keep making the same video with new words or numbers, or you already work with a coding agent.** Weekly charts, product updates and personalized intros suit it perfectly. Stay with After Effects for one-off pieces you shape by hand and eye, and for anything with green screen or real compositing.",
   feedback:
-    "Praise for HyperFrames often comes from people who let an AI agent do the editing. Complaints are mostly in its bug tracker, about exports that don’t match the preview and trouble getting set up.",
+    "One developer got a first cut of a demo from an AI agent. Another user found it painfully slow to edit 4K footage on Linux.",
   original: "after-effects",
   studies: {},
   stories: [
@@ -87,7 +87,7 @@ export const hyperframes: AppGuide = {
       kind: "images",
       id: "one-template",
       heading: "Can HyperFrames make many versions of one video?",
-      body: "**Yes, and this is where HyperFrames earns its place.** One chart template made all three of these videos in a single run from the command line. Each city needed only its name and twelve numbers, and the bars, labels and animation followed. What doesn’t work so well: long names and big numbers can break a layout, so try your worst case early.",
+      body: "**Yes, and this is where HyperFrames earns its place.** One chart template made all three of these videos in a single run with the HyperFrames 0.10.62 command-line tool. Each city needed only its name and twelve numbers, and the bars, labels and animation followed. What doesn’t work so well: long names and big numbers can break a layout, so try your worst case early.",
       images: [
         {
           label: "Tromsø",
@@ -145,7 +145,7 @@ export const hyperframes: AppGuide = {
       kind: "images",
       id: "code-beside-picture",
       heading: "Can AI edit a video in HyperFrames?",
-      body: "**Yes. In the browser editor, select an element and choose Ask agent to copy a prompt about it** for you to paste into your own AI agent. You can also change it in a panel or edit its code. The Studio app has an agent built in. The command-line checker flagged the crowded timeline and nested blocks but didn’t mention the font substitution.",
+      body: "**Yes.** HyperFrames’ guide says you can select an element in the browser editor and choose Ask agent. Paste the prompt into your AI agent to tell it which part of the video to change.",
       images: [
         {
           label: "HyperFrames",
@@ -167,21 +167,35 @@ export const hyperframes: AppGuide = {
     intro:
       "HyperFrames treats a video as a web page that moves. You write the page, or describe what you want and let an AI agent write it, and HyperFrames turns it into a finished movie. If you’ve ever built a website, that will feel natural. If you’ve spent years dragging layers around, it’ll feel like starting over.",
     good: [
-      "**The next version takes almost no extra work.** We put three cities and their numbers in a list, and one command made all three videos. The same setup would suit a weekly sales chart or a greeting with each customer’s name.",
+      "**The next version takes almost no extra work.** We put three cities and their numbers in a list, and one HyperFrames 0.10.62 command made all three videos. The same setup would suit a weekly sales chart or a greeting with each customer’s name.",
       "**An agent can get you a long way in one go.** One person let theirs look around their app and asked for a demo video. It still needed a lot of polishing, but the first try did enough to make the video feel possible.",
       "**You can stay on your own computer.** HeyGen says its open-source command line tool and the browser editor it opens are free to use without signing in. You’ll need an account for HyperFrames Studio, whether you use it on HeyGen’s website or download the app. You’ll also need one for HeyGen’s voices and avatars.",
     ],
     bad: [
       "**You may still want a full editor.** One person did edit a whole video in HyperFrames, but there’s no green-screen tool.",
-      "**Watch the finished movie before you send it.** The preview can draw your lettering heavier than the export does, and the built-in checker didn’t warn us. Add a font file for each weight you use, have the page load them, and the two match.",
+      "**Watch the finished movie before you send it.** The preview can draw your lettering heavier than the export does, and the built-in checker didn’t warn us. Add a font file for each weight you use, have the page load them, and check the export again.",
       "**Trimming by hand can be a chore.** The person who edited a whole video found the timeline painfully slow on a powerful Linux computer. HeyGen traced it to their camera’s 4K video format, which the app has to convert first on Linux. If your camera can record in H.264, use that.",
     ],
   },
-  notes: {},
+  notes: {
+    "open-aep":
+      "HyperFrames can’t open an .aep. Render the shots you need in After Effects first, or rebuild the animation as a web page.",
+    tracking:
+      "HyperFrames can follow a hand and find a face. We found no general motion tracker.",
+    titles: "HyperFrames animates text on a web page with a script.",
+    easing:
+      "Use easing presets or the speed curve in the editor, or set the timing in code.",
+    cameras: "HyperFrames uses Three.js for camera moves.",
+    mp4: "In HyperFrames Studio 0.10.42 from the Store, both attempts to export an MP4 failed on our Mac while Studio tried to download Chrome. The 0.10.42 command-line tool made an MP4 with a browser we supplied. With a browser we’d set up beforehand, the 0.10.62 browser editor exported our one-minute film as a 1080p MP4.",
+    presets:
+      "HyperFrames has ready-made titles, transitions and effects. It can’t load After Effects .ffx presets.",
+    "plug-ins":
+      "HyperFrames can’t run After Effects plug-ins. Render the shot in After Effects and bring it in as footage.",
+  },
   questions: [
     [
       "Is HyperFrames free?",
-      "**The part that makes videos on your own computer is.** It’s open source under the Apache license. HyperFrames Studio, the editor with an AI agent built in, has a free plan too. Pro is $25 a month and adds credits.",
+      "**The part that makes videos on your own computer is.** It’s open source under the Apache license.",
       "HyperFrames plans",
       "https://hyperframes.studio/pricing",
     ],
@@ -199,13 +213,13 @@ export const hyperframes: AppGuide = {
     ],
     [
       "Can HyperFrames export a transparent title?",
-      "**Yes, as a MOV or a WebM.** Leave the background empty, and choose MOV if it’s going into Premiere Pro, Final Cut Pro or DaVinci Resolve. An MP4 fills the background in.",
+      "**HyperFrames’ rendering guide lists MOV and WebM for transparent video.** Leave the background empty, and choose MOV if it’s going into Premiere Pro, Final Cut Pro or DaVinci Resolve. An MP4 fills the background in.",
       "HyperFrames export formats",
       "https://hyperframes.heygen.com/guides/rendering",
     ],
     [
       "What do I need before the first export?",
-      "**A few minutes and an internet connection.** HyperFrames needs FFmpeg and a separate copy of a browser, which it fetches the first time. That download can fail, so do a short export well before a deadline.",
+      "**You’ll need FFmpeg and a browser.** Studio 0.10.42 from the Store couldn’t download Chrome on our Mac, so try a short clip before your deadline.",
       "HyperFrames requirements",
       "https://github.com/heygen-com/hyperframes",
     ],

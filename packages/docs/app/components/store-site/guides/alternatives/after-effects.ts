@@ -11,8 +11,8 @@ export const afterEffectsAlternatives: AlternativesGuide = {
       "After Effects is Adobe’s compositing and motion graphics app for Mac and Windows. **Its real advantage is everything other people have built for it**: plug-ins, templates, tutorials and clients who expect the project file.",
     unique:
       "After Effects is the only one of the three that can **run the original After Effects plug-ins** in a client’s .aep. You’ll need those plug-ins installed, along with the fonts and footage.",
-    good: "After Effects puts tracking, keying, expressions and 3D cameras in one place, and **users praise the choice of plug-ins and tutorials**. Editors also like the way it works with Premiere Pro.",
-    bad: "**You can only rent After Effects, and the cost never ends.** Waiting is the other tax. People who depend on it still call it slow, and crashes that eat all the memory are a common complaint.",
+    good: "After Effects puts tracking, keying, expressions and 3D cameras in one place, and **users praise the choice of plug-ins and tutorials**. You can shape the speed of a move in the Graph Editor.",
+    bad: "**You can only rent After Effects, and the cost never ends.** An .aep alone may also leave you chasing the right footage, fonts and plug-ins.",
     slides: [
       {
         src: "/store-preview/guides/after-effects/after-effects-main.webp",
@@ -29,12 +29,15 @@ export const afterEffectsAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "In After Effects you stack footage, text and shapes in layers, then make each one move. There’s very little you can’t build with it. Finding out which button does it is the long part: one student fought with an animation for hours, then watched their professor do it in 15 minutes.",
+        "In After Effects you stack footage, text and shapes in layers, then make each one move. If a client needs to change the timing later, you can hand over the layers and keyframes along with the finished movie.",
       good: [
-        "**Someone has probably made what you need.** A designer with 15 years in the job says the plug-ins, tutorials and templates are too useful to give up.",
-        "**It gets on well with Premiere.** That helped bring one person back for another year after they’d spent hours fighting with DaVinci Resolve.",
+        "**Someone has probably made what you need.** One user says the plug-ins, tutorials and templates are too useful to give up.",
+        "**You can fine-tune a movement.** In the Graph Editor, we could see exactly where our chart bar sped up and slowed down.",
       ],
-      bad: [],
+      bad: [
+        "**The subscription keeps running between jobs.** If you make an occasional title for your own channel, try rebuilding one in EffectCraft before you renew.",
+        "**A project file alone may leave you with missing pieces.** Ask for the footage, fonts and plug-ins before you promise a delivery date.",
+      ],
       quotes: [
         {
           text: "Replacing After Effects, no one has ever accomplished, even remotely close.",
@@ -80,10 +83,10 @@ export const afterEffectsAlternatives: AlternativesGuide = {
   apps: {
     effectcraft: {
       intro:
-        "EffectCraft is a new open-source compositor for Mac, Windows, Linux and the browser. **It’s the one that will feel like home**, because layers, keyframes and the Graph Editor work the way your hands expect.",
+        "EffectCraft is an open-source compositor for Mac, Windows, Linux and the browser. **The layers, keyframes and Graph Editor will feel familiar.** Get installs the 0.26.0 web edition.",
       unique:
         "**EffectCraft’s import guide lists support for .aep and .aepx projects.** It describes a warning before import so you can check which effects you’ll need to rebuild. We haven’t tried importing a client’s project.",
-      good: "EffectCraft has titles, track mattes, nested compositions, motion blur, tracking, keying and 3D cameras, with hundreds of built-in effects. We exported H.264, and checked **a transparent ProRes 4444 title** over a different clip. EffectCraft also runs on Linux.",
+      good: "EffectCraft’s documentation lists track mattes, motion blur, tracking, keying and 3D cameras. We used EffectCraft’s 0.27.0 command-line tool on a Mac to export **a transparent ProRes 4444 title**.",
       bad: "**EffectCraft’s makers call it an alpha and don’t recommend it for paid client work yet.** It can’t run After Effects plug-ins or load .ffx presets, so a look built on a paid plug-in or a preset pack needs rebuilding. Memory use while rendering is a known sore spot too.",
       slides: [
         {
@@ -109,13 +112,13 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         intro:
           "EffectCraft puts everything where After Effects taught you to look, from the layers at the bottom to the shortcuts. You can open it in a browser and try a title before you install anything. It’s a few months old, so keep your deadlines somewhere else for now.",
         good: [
-          "**It can finish a short film.** Ours was a minute long, with animated titles and a chart. It came out clean, and a second export matched the first.",
+          "**You can build a title sequence in the browser.** We animated titles and a chart in the 0.27.0 browser editor. Each bar had its own keyframes, so we could adjust its timing separately.",
           "**It gives an older Mac something to run.** One person uses it because their macOS is too old for newer versions of After Effects.",
         ],
         bad: [
-          "**One minute of video needed about 8 GB of memory.** That was at 1080p. Try a short piece before you plan a long one.",
+          "**Try a short export before you start a big project.** Saving an H.264 MP4 failed in the 0.26.0 web edition Get installs. We made our one-minute MP4 with EffectCraft’s 0.27.0 command-line tool on a Mac. That export used about 8 GB of memory.",
           "**Repeated shapes mean repeated work.** Our chart had twelve bars, and each one was its own layer to fix.",
-          "**A glow can turn an After Effects copy black.** We opened ours in After Effects 27 and linked the footage again. The clips, titles, chart and keyframes were there, but both titles with a glow turned the whole picture black. Switching the glow off fixed the one we tried.",
+          "**A glow can turn an After Effects copy black.** We saved an .aep in EffectCraft’s browser editor, opened it in After Effects 27 and linked the footage again. The clips, titles, chart and keyframes were there, but both titles with a glow turned the whole picture black. Switching the glow off fixed the one we tried.",
         ],
         quotes: [
           {
@@ -192,13 +195,13 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         intro:
           "HyperFrames turns a web page into a video. You describe the video to an AI agent, the agent writes the page, and HyperFrames films it frame by frame. There’s an app with a timeline as well, for when you’d rather move something by hand.",
         good: [
-          "**One design can make a whole set.** We made a daylight chart for three cities by changing the name and twelve numbers. Nothing had to be drawn again.",
-          "**Exporting again can give you the very same file.** We exported one video twice from the command line, and the two files were identical.",
+          "**One design can make a whole set.** We used the HyperFrames 0.10.62 command-line tool to make a daylight chart for three cities by changing the name and twelve numbers. Nothing had to be drawn again.",
+          "**Exporting again can give you the very same file.** We gave the HyperFrames 0.10.62 command-line tool the same film twice. The two files were identical.",
         ],
         bad: [
           "**Your letters may change on the way out.** One title came out thinner than it looked in the preview. Adding a font file for each weight, and having the page load them, made the two match.",
-          "**The first export may not work.** In version 0.10.42, the app failed twice while downloading the browser it exports with. A later version exported fine using a browser already on the Mac.",
-          "**HyperFrames Studio asks you to sign in.** That goes for both the website and the desktop app. In November, one person said they couldn’t use the app after an update because they couldn’t reach the sign-in page. HeyGen says its free command line tool and the browser editor it opens work without an account.",
+          "**Try a short export before you commit.** In HyperFrames Studio 0.10.42 from the Store, both attempts to export an MP4 failed on our Mac while Studio tried to download Chrome. With a browser we’d set up beforehand, the 0.10.62 browser editor exported our one-minute film as a 1080p MP4.",
+          "**HyperFrames Studio asks you to sign in.** That goes for both the website and the desktop app. HeyGen says its free command line tool and the browser editor it opens work without an account.",
         ],
         quotes: [
           {
@@ -217,7 +220,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I edit a whole video in HyperFrames?",
-            a: "**Yes, though it depends on how much footage you have.** One person finished a complete video in it.",
+            a: "**Yes, but try your own footage first.** One person finished a whole video in HyperFrames but found the timeline painfully slow with 4K camera footage on Linux.",
             sources: [
               [
                 "A user on editing a whole video",
@@ -227,7 +230,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           },
           {
             q: "Do I have to pay HeyGen to use HyperFrames?",
-            a: "**No.** The open-source version is free on your own computer. If you’d rather use HeyGen’s hosted one, it has a free plan, and Pro is $25 a month with more AI credits.",
+            a: "**No.** The open-source version is free on your own computer.",
             sources: [
               ["HyperFrames plans", "https://hyperframes.studio/pricing"],
               [
@@ -242,7 +245,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can I open my old After Effects projects?",
-    body: "**In EffectCraft, partly. In HyperFrames, no.** EffectCraft’s import guide says it reads .aep and .aepx files and flags unsupported features before opening them. We haven’t tried a client’s .aep. Layers, text, masks, expressions and most easing are meant to come across. **Third-party plug-ins don’t.** For HyperFrames, render the pieces you need from After Effects first, or rebuild the animation.\n\n**Check the titles before you hand off a project.** We saved one .aep in EffectCraft’s browser editor. It warned that the color grade, vignette and Light font style would be lost. In After Effects we saw black frames under both glowing titles. We switched off Glow only on the opening title, and the frame we checked came back.\n\nWhichever you choose, ask for a reference movie along with the project. Compare it with your copy to spot a layer that moved.",
+    body: "**EffectCraft can read some parts of an .aep. HyperFrames can’t open the project file.** EffectCraft’s import guide says it reads .aep and .aepx files and flags unsupported features before opening them. We haven’t tried a client’s .aep. Layers, text, masks, expressions and most easing are meant to come across. **Third-party plug-ins don’t.** An animation exported with Bodymovin is a separate file. We haven’t tested that route into HyperFrames. For a finished shot, render the pieces you need from After Effects first, or rebuild the animation.\n\n**Check the titles before you hand off a project.** We saved one .aep in EffectCraft’s 0.27.0 browser editor. It warned that the color grade, vignette and Light font style would be lost. In After Effects we saw black frames under both glowing titles. We switched off Glow only on the opening title, and the frame we checked came back.\n\nWhichever you choose, ask for a reference movie along with the project. Compare it with your copy to spot a layer that moved.",
     evidence: {
       label: "What EffectCraft reads from an After Effects project",
       href: "https://github.com/storytold/effectcraft/blob/main/docs/aep-import.md",
