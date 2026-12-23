@@ -135,13 +135,15 @@ jobs:
             --sha256 "$PATCH_SHA" \
             --results "$RUNNER_TEMP/evidence/$VARIANT.json"
 
-      - name: Run signed-out Ollama chat test inside Agent Workbench
+      - name: Run signed-out Ollama chat test (${{ matrix.variant }})
         # Runs even if the offline test failed, but never while its firewall rule might still be there.
         if: >-
-          ${{ !cancelled() && steps.build.outcome == 'success' && matrix.variant == 'patched' &&
+          ${{ !cancelled() && steps.build.outcome == 'success' &&
           steps.offline.outputs.network_restored == 'true' }}
         timeout-minutes: 25
         shell: bash
+        env:
+          VARIANT: ${{ matrix.variant }}
         run: |
           set -euo pipefail
           unset GITHUB_TOKEN GH_TOKEN
@@ -179,6 +181,7 @@ jobs:
             }
           ' "$RUNNER_TEMP/my-code-build" 2>/dev/null || { echo '{"code":"E_PRE_OLLAMA_CLEANUP_FAILED"}' >&2; exit 1; }
           node .github/tmp-chat-local-model/run-test.ts \
+            --variant "$VARIANT" \
             --vscode-dir "$RUNNER_TEMP/my-code-build" \
             --evidence-dir "$RUNNER_TEMP/evidence"
 
@@ -189,10 +192,10 @@ jobs:
           rm -rf "$RUNNER_TEMP/my-code-build" "$RUNNER_TEMP/my-code-build-home"
 
       - name: Save allowlisted evidence
-        if: ${{ always() && matrix.variant == 'patched' }}
+        if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: chat-local-model-${{ github.run_attempt }}
+          name: chat-local-model-${{ matrix.variant }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/evidence/chat-answer.png
             ${{ runner.temp }}/evidence/versions-and-hashes.json

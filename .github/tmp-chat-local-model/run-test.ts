@@ -85,6 +85,7 @@ class CheckError extends Error {
 
 interface Diagnostics {
   passed: boolean;
+  cleanupVerified: boolean;
   stepReached: string;
   errorCode: string;
   ollamaCodesign: {
@@ -103,6 +104,7 @@ interface Diagnostics {
     directWarmupPromptEvalCount: number | null;
     directWarmupEvalCount: number | null;
     ollamaLogTokenLineCount: number;
+    ollamaLargestTokenCount: number;
     statusBarInTokens: number | null;
     statusBarOutTokens: number | null;
   };
@@ -113,6 +115,11 @@ interface Diagnostics {
     skinActiveAfter: boolean | null;
     dialogDetected: boolean;
     dialogCount: number;
+    manageModelsCommandFound: boolean;
+    modelsPageOpened: boolean;
+    modelsPageListsLocalModel: boolean;
+    modelsPageModelCount: number | null;
+    modelsPageProviderCount: number | null;
     chatPanelVisible: boolean;
     moreButtonFound: boolean;
     menuVisible: boolean;
@@ -131,6 +138,8 @@ interface Diagnostics {
     chosenModelMatchedAfterSend: boolean | null;
     inputEditorFound: boolean;
     chatMessageSent: boolean;
+    askModeShown: boolean | null;
+    pendingConfirmationCount: number;
     responseRowVisible: boolean;
     responseFinished: boolean;
     responseErrorWidgetFound: boolean;
@@ -159,7 +168,7 @@ function loadConfig(): Config {
   ) as Config;
 }
 
-const ALLOWED_FLAGS = new Set(["--vscode-dir", "--evidence-dir"]);
+const ALLOWED_FLAGS = new Set(["--variant", "--vscode-dir", "--evidence-dir"]);
 
 const REJECTED_RESPONSE_PATTERNS = [
   /failed to get a response/i,
@@ -173,6 +182,7 @@ const REJECTED_RESPONSE_PATTERNS = [
 ];
 
 function parseStrictArgs(argv: string[]): {
+  variant: "stock" | "patched";
   vscodeDir: string;
   evidenceDir: string;
 } {
@@ -192,6 +202,10 @@ function parseStrictArgs(argv: string[]): {
     parsed.set(flag, next);
     i++;
   }
+  const variant = parsed.get("--variant");
+  if (variant !== "stock" && variant !== "patched") {
+    throw new CheckError("E_ARGS_INVALID");
+  }
   const vscodeRaw = parsed.get("--vscode-dir");
   const evidenceRaw = parsed.get("--evidence-dir");
   if (!vscodeRaw || !evidenceRaw) {
@@ -202,7 +216,7 @@ function parseStrictArgs(argv: string[]): {
   if (vscodeDir === "/" || evidenceDir === "/" || vscodeDir === evidenceDir) {
     throw new CheckError("E_ARGS_INVALID");
   }
-  return { vscodeDir, evidenceDir };
+  return { variant, vscodeDir, evidenceDir };
 }
 
 function sha256File(filePath: string): string {
@@ -558,6 +572,7 @@ async function main(): Promise<void> {
   const totalStarted = Date.now();
   const diag: Diagnostics = {
     passed: false,
+    cleanupVerified: false,
     stepReached: "parse_args",
     errorCode: "NONE",
     ollamaCodesign: {
@@ -576,6 +591,7 @@ async function main(): Promise<void> {
       directWarmupPromptEvalCount: null,
       directWarmupEvalCount: null,
       ollamaLogTokenLineCount: 0,
+      ollamaLargestTokenCount: 0,
       statusBarInTokens: null,
       statusBarOutTokens: null,
     },
@@ -586,6 +602,11 @@ async function main(): Promise<void> {
       skinActiveAfter: null,
       dialogDetected: false,
       dialogCount: 0,
+      manageModelsCommandFound: false,
+      modelsPageOpened: false,
+      modelsPageListsLocalModel: false,
+      modelsPageModelCount: null,
+      modelsPageProviderCount: null,
       chatPanelVisible: false,
       moreButtonFound: false,
       menuVisible: false,
@@ -604,6 +625,8 @@ async function main(): Promise<void> {
       chosenModelMatchedAfterSend: null,
       inputEditorFound: false,
       chatMessageSent: false,
+      askModeShown: null,
+      pendingConfirmationCount: 0,
       responseRowVisible: false,
       responseFinished: false,
       responseErrorWidgetFound: false,
@@ -633,12 +656,15 @@ async function main(): Promise<void> {
   let ollamaProc: ChildProcess | undefined;
   let ollamaLogFd: number | undefined;
   let electronApp: any;
+  let countChatRequests: (() => void) | undefined;
 
   try {
     // 1. Validate CLI arguments BEFORE creating any directories or reading anything.
     const parsedArgs = parseStrictArgs(process.argv.slice(2));
     const vscodeDir = parsedArgs.vscodeDir;
     evidenceDir = parsedArgs.evidenceDir;
+    // The look is on by default in the patched build, and plain VS Code has none.
+    const expectSkin = parsedArgs.variant === "patched";
     const config = loadConfig();
 
     if (process.platform !== "darwin") {
@@ -844,6 +870,8 @@ async function main(): Promise<void> {
           "window.restoreWindows": "none",
           "window.title": "Orchard",
           "window.menuStyle": "custom",
+          // Ask sends far fewer tools than Agent, which this small model can answer without a graphics chip.
+          "chat.newSession.defaultMode": "ask",
           "chat.notifyWindowOnConfirmation": "off",
           "chat.notifyWindowOnResponseReceived": "off",
         },
@@ -913,7 +941,7 @@ async function main(): Promise<void> {
 
     const page = await waitForWindowWithSelector(
       electronApp,
-      ".monaco-workbench:not(.agent-sessions-workbench).skin",
+      `.monaco-workbench:not(.agent-sessions-workbench)${expectSkin ? ".skin" : ":not(.skin)"}`,
       (windowCount, workbenchFound) => {
         diag.ui.windowCount = windowCount;
         diag.ui.workbenchFound = workbenchFound;
@@ -929,7 +957,7 @@ async function main(): Promise<void> {
         ),
       ),
     );
-    if (!diag.ui.skinActiveBefore) {
+    if (diag.ui.skinActiveBefore !== expectSkin) {
       throw new CheckError("E_EDITOR_WINDOW_SKIN_TIMEOUT");
     }
     if (!(await sandboxed(electronApp))) {
@@ -941,9 +969,83 @@ async function main(): Promise<void> {
       `[test] step=app_launch status=ok duration_ms=${diag.timingsMs.appLaunch}`,
     );
 
-    // 9. Open chat panel, switch session type to Local, select Ollama model.
-    diag.stepReached = "ui_setup";
+    // 9. Turn on the local model provider the way a person does. On the first start of a new profile, VS Code
+    // keeps its built-in chat extension off until chat is set up, and that extension provides Ollama.
+    // "Chat: Manage Language Models" turns it on without an account.
+    diag.stepReached = "enable_local_models";
     const uiStarted = Date.now();
+    const quickInput = page.locator(".quick-input-widget:visible").first();
+    const manageCommand = quickInput
+      .locator(".monaco-list-row:visible")
+      .filter({ hasText: /Chat: Manage Language Models/ })
+      .first();
+    // The palette lists what is ready when it is searched, so search again while the window is still starting.
+    const manageDeadline = Date.now() + 60_000;
+    while (!diag.ui.manageModelsCommandFound) {
+      await page.keyboard.press("F1");
+      try {
+        await quickInput.waitFor({ state: "visible", timeout: 20_000 });
+      } catch {
+        throw new CheckError("E_COMMAND_PALETTE_MISSING");
+      }
+      await page.keyboard.type("Chat: Manage Language Models", { delay: 25 });
+      try {
+        await manageCommand.waitFor({ state: "visible", timeout: 5_000 });
+        diag.ui.manageModelsCommandFound = true;
+      } catch {
+        await checkForBlockingDialog(page, diag);
+        if (Date.now() > manageDeadline) {
+          throw new CheckError("E_MANAGE_MODELS_COMMAND_MISSING");
+        }
+        await page.keyboard.press("Escape");
+        await delay(2_000);
+      }
+    }
+    await manageCommand.click();
+    const modelsPage = page.locator(".ai-models-management-editor:visible");
+    try {
+      await modelsPage.first().waitFor({ state: "visible", timeout: 60_000 });
+      diag.ui.modelsPageOpened = true;
+    } catch {
+      await checkForBlockingDialog(page, diag);
+      throw new CheckError("E_MODELS_PAGE_NOT_OPENED");
+    }
+    const listedModel = modelsPage
+      .locator(".models-model-row:visible")
+      .filter({ hasText: /qwen2\.5/i })
+      .first();
+    try {
+      await listedModel.waitFor({ state: "visible", timeout: 90_000 });
+      diag.ui.modelsPageListsLocalModel = true;
+    } catch {
+      diag.ui.modelsPageModelCount = await modelsPage
+        .locator(".models-model-row:visible")
+        .count()
+        .catch(() => null);
+      diag.ui.modelsPageProviderCount = await modelsPage
+        .locator(".models-vendor-row:visible")
+        .count()
+        .catch(() => null);
+      await checkForBlockingDialog(page, diag);
+      throw new CheckError("E_LOCAL_MODEL_NOT_ON_MODELS_PAGE");
+    }
+    // The page can open as a tab or as an overlay. Stop as soon as it has closed.
+    for (const key of ["Meta+w", "Escape"]) {
+      if (!(await modelsPage.first().isVisible())) break;
+      await page.keyboard.press(key);
+      await modelsPage
+        .first()
+        .waitFor({ state: "hidden", timeout: 5_000 })
+        .catch(() => {});
+    }
+    if (await modelsPage.first().isVisible()) {
+      throw new CheckError("E_MODELS_PAGE_NOT_CLOSED");
+    }
+    await checkForBlockingDialog(page, diag);
+    console.log("[test] step=enable_local_models status=ok");
+
+    // Open chat panel, switch session type to Local, select Ollama model.
+    diag.stepReached = "ui_setup";
 
     const chatSession = page
       .locator(".part.auxiliarybar .interactive-session")
@@ -959,14 +1061,17 @@ async function main(): Promise<void> {
     diag.ui.chatPanelVisible = true;
     await checkForBlockingDialog(page, diag);
 
-    // Give Copilot extension host time to activate and discover Ollama models.
-    await delay(5_000);
-
     // Reveal session controls row if hidden.
     diag.stepReached = "toggle_session_controls";
     const targetPicker = page
       .locator(".chat-session-target-picker-item:visible")
       .first();
+    // Plain VS Code always shows this row. Agent Workbench keeps it behind a menu entry.
+    if (!expectSkin) {
+      await targetPicker
+        .waitFor({ state: "visible", timeout: 20_000 })
+        .catch(() => {});
+    }
     if (!(await targetPicker.isVisible().catch(() => false))) {
       const moreButton = page
         .locator(".part.auxiliarybar > .composite.title .codicon-toolbar-more")
@@ -1073,13 +1178,19 @@ async function main(): Promise<void> {
       throw new CheckError("E_MODEL_PICKER_BUTTON_MISSING");
     }
 
+    // In a narrow panel VS Code shows only an icon here and keeps the model in the button's accessible name.
+    const pickerLabel = (): Promise<string> =>
+      modelPickerButton
+        .evaluate(
+          (el: Element) =>
+            `${(el as HTMLElement).innerText} ${el.ariaLabel ?? ""}`,
+        )
+        .catch(() => "");
     let selectedModelLabel = "";
     const modelWaitDeadline = Date.now() + 60_000;
     while (Date.now() < modelWaitDeadline) {
       await checkForBlockingDialog(page, diag);
-      selectedModelLabel = (
-        (await modelPickerButton.innerText().catch(() => "")) || ""
-      ).trim();
+      selectedModelLabel = (await pickerLabel()).trim();
       if (modelNameMatches(selectedModelLabel)) {
         diag.ui.expectedLocalModelFound = true;
         diag.ui.chosenModelMatchedBeforeSend = true;
@@ -1108,9 +1219,7 @@ async function main(): Promise<void> {
           diag.ui.expectedLocalModelFound = true;
           await candidate.click();
           await delay(1_000);
-          selectedModelLabel = (
-            (await modelPickerButton.innerText().catch(() => "")) || ""
-          ).trim();
+          selectedModelLabel = (await pickerLabel()).trim();
           if (modelNameMatches(selectedModelLabel)) {
             diag.ui.chosenModelMatchedBeforeSend = true;
             break;
@@ -1151,6 +1260,43 @@ async function main(): Promise<void> {
     const logOffsetBeforeSend = existsSync(ollamaLogPath)
       ? statSync(ollamaLogPath).size
       : 0;
+    // Counts only. Also runs after a failure, so a missing answer can be explained.
+    countChatRequests = () => {
+      const postSendLog = readFileSync(ollamaLogPath)
+        .subarray(logOffsetBeforeSend)
+        .toString("utf8");
+      const postLines = postSendLog.split(/\r?\n/);
+
+      const postChatRequests = postLines.filter(
+        (line) =>
+          line.includes("127.0.0.1") &&
+          /POST\s+"\/(v1\/chat\/completions|api\/chat)"/.test(line),
+      );
+      diag.http.postSendChatRequestCount = postChatRequests.length;
+      diag.http.postSendChatHttp200Count = 0;
+      diag.http.postSendChatNon200Statuses = [];
+      for (const line of postChatRequests) {
+        const m = line.match(/\|\s*(\d{3})\s*\|/);
+        if (m) {
+          const code = Number.parseInt(m[1], 10);
+          if (code === 200) {
+            diag.http.postSendChatHttp200Count++;
+          } else {
+            diag.http.postSendChatNon200Statuses.push(code);
+          }
+        }
+      }
+      diag.tokens.ollamaLogTokenLineCount = postLines.filter((line) =>
+        /(eval[_ ]count|completion_tokens|output_tokens|n_decoded|eval\s+time|prompt\s+eval|done_reason)/i.test(
+          line,
+        ),
+      ).length;
+      diag.tokens.ollamaLargestTokenCount = postLines.reduce(
+        (max, line) =>
+          Math.max(max, Number(line.match(/\bn_tokens\s*=\s*(\d+)/)?.[1] ?? 0)),
+        0,
+      );
+    };
 
     if (diag.ui.chatMessageSent) {
       throw new CheckError("E_DUPLICATE_SEND_GUARD");
@@ -1168,6 +1314,17 @@ async function main(): Promise<void> {
     }
     // The entry can appear a little after the window opens, so check again here.
     await checkForRestrictedMode(page);
+    diag.ui.askModeShown = await page
+      .locator(".part.auxiliarybar .chat-mode-picker-item:visible")
+      .first()
+      .evaluate((el: Element) =>
+        /\bAsk\b/.test(
+          [el, ...Array.from(el.querySelectorAll("[aria-label]"))]
+            .map((n) => `${(n as HTMLElement).innerText} ${n.ariaLabel ?? ""}`)
+            .join(" "),
+        ),
+      )
+      .catch(() => null);
     await inputEditor.click();
     await page.keyboard.type(config.test.chatPrompt, { delay: 15 });
     diag.ui.chatMessageSent = true;
@@ -1189,7 +1346,9 @@ async function main(): Promise<void> {
       throw new CheckError("E_RESPONSE_ROW_TIMEOUT");
     }
 
-    const chatDeadline = Date.now() + config.test.chatTimeoutMs;
+    // Leaves about five of the step's 25 minutes for closing and cleaning up.
+    const chatDeadline =
+      Date.now() + Math.max(config.test.chatTimeoutMs, 15 * 60_000);
     while (Date.now() < chatDeadline) {
       await checkForBlockingDialog(page, diag);
       const state = await responseRow
@@ -1253,6 +1412,10 @@ async function main(): Promise<void> {
     diag.tokens.statusBarOutTokens = parsedUsage.outTokens;
 
     if (finalResponse.loading) {
+      diag.ui.pendingConfirmationCount = await responseRow
+        .locator(".chat-confirmation-widget:visible")
+        .count()
+        .catch(() => 0);
       throw new CheckError("E_RESPONSE_TIMEOUT_STILL_LOADING");
     }
     if (finalResponse.hasError) {
@@ -1268,7 +1431,7 @@ async function main(): Promise<void> {
       }
     }
 
-    // 12. Verify skin still ON and local model still selected after send.
+    // 12. Verify the look has not changed and local model still selected after send.
     diag.stepReached = "verify_post_send_state";
     diag.ui.skinActiveAfter = await page.evaluate(() =>
       Boolean(
@@ -1277,12 +1440,10 @@ async function main(): Promise<void> {
         ),
       ),
     );
-    if (!diag.ui.skinActiveAfter) {
-      throw new CheckError("E_SKIN_OFF_AFTER_SEND");
+    if (diag.ui.skinActiveAfter !== expectSkin) {
+      throw new CheckError("E_SKIN_CHANGED_AFTER_SEND");
     }
-    const postSendModelLabel = (
-      (await modelPickerButton.innerText().catch(() => "")) || ""
-    ).trim();
+    const postSendModelLabel = (await pickerLabel()).trim();
     diag.ui.chosenModelMatchedAfterSend = modelNameMatches(postSendModelLabel);
     if (!diag.ui.chosenModelMatchedAfterSend) {
       throw new CheckError("E_MODEL_CHANGED_AFTER_SEND");
@@ -1291,33 +1452,7 @@ async function main(): Promise<void> {
     // 13. Verify Ollama log shows a new HTTP 200 chat request from 127.0.0.1 after send.
     diag.stepReached = "verify_ollama_http_log";
     await delay(1_000);
-    const postSendLog = readFileSync(ollamaLogPath)
-      .subarray(logOffsetBeforeSend)
-      .toString("utf8");
-    const postLines = postSendLog.split(/\r?\n/);
-
-    const postChatRequests = postLines.filter(
-      (line) =>
-        line.includes("127.0.0.1") &&
-        /POST\s+"\/(v1\/chat\/completions|api\/chat)"/.test(line),
-    );
-    diag.http.postSendChatRequestCount = postChatRequests.length;
-    for (const line of postChatRequests) {
-      const m = line.match(/\|\s*(\d{3})\s*\|/);
-      if (m) {
-        const code = Number.parseInt(m[1], 10);
-        if (code === 200) {
-          diag.http.postSendChatHttp200Count++;
-        } else {
-          diag.http.postSendChatNon200Statuses.push(code);
-        }
-      }
-    }
-    diag.tokens.ollamaLogTokenLineCount = postLines.filter((line) =>
-      /(eval[_ ]count|completion_tokens|output_tokens|n_decoded|eval\s+time|prompt\s+eval|done_reason)/i.test(
-        line,
-      ),
-    ).length;
+    countChatRequests();
 
     if (diag.http.postSendChatHttp200Count < 1) {
       throw new CheckError("E_OLLAMA_NO_POST_SEND_HTTP_200");
@@ -1336,11 +1471,16 @@ async function main(): Promise<void> {
     diag.passed = true;
     const versionsSummary = {
       passed: true,
+      variant: parsedArgs.variant,
       timestampUtc: new Date().toISOString(),
       doesNotProve: [
         "The Ollama provider entry was written directly into the profile's chatLanguageModels.json, so the manual 'Add Models' UI clicks are untested.",
+        "A new signed-out profile has no local models until 'Chat: Manage Language Models' is opened once. The test does that first.",
         "No ChatGPT login (or any other account/API key login) is tested.",
         "The Agents window chat is not covered; this checks Local chat in the editor window only.",
+        diag.ui.askModeShown === true
+          ? "The local model chat was sent in Ask mode. Agent mode with a local model is not tested."
+          : "The chat mode was not confirmed, so this does not show which mode answered.",
       ],
       mod: {
         repository: config.mod.repository,
@@ -1395,9 +1535,6 @@ async function main(): Promise<void> {
       join(evidenceDir, "versions-and-hashes.json"),
       JSON.stringify(versionsSummary, null, 2) + "\n",
     );
-    console.log(
-      `[test] result=pass step=${diag.stepReached} http200=${diag.http.postSendChatHttp200Count} response_chars=${diag.ui.responseCharCount}`,
-    );
   } catch (err) {
     diag.passed = false;
     diag.errorCode =
@@ -1408,14 +1545,38 @@ async function main(): Promise<void> {
     process.exitCode = 1;
   } finally {
     // Clean up Electron, Ollama, and ONLY our mkdtempSync scratch folder. Never delete vscodeDir or evidenceDir.
+    // Nothing is deleted or called clean before both processes have really ended.
+    let ended = true;
+    const exited = async (
+      child: ChildProcess,
+      milliseconds: number,
+    ): Promise<boolean> => {
+      const end = Date.now() + milliseconds;
+      while (child.exitCode === null && child.signalCode === null) {
+        if (Date.now() > end) return false;
+        await delay(100);
+      }
+      return true;
+    };
     if (electronApp) {
-      await electronApp.close().catch(() => {});
+      // VS Code asks before it quits during an unfinished chat, and nobody is here to answer.
+      const child: ChildProcess = electronApp.process();
+      void electronApp.close().catch(() => {});
+      if (!(await exited(child, 15_000))) {
+        child.kill("SIGKILL");
+        ended = await exited(child, 10_000);
+      }
+    }
+    try {
+      countChatRequests?.();
+    } catch {
+      // do not hide original error
     }
     if (ollamaProc && ollamaProc.exitCode === null) {
       ollamaProc.kill("SIGTERM");
-      await delay(1_500);
-      if (ollamaProc.exitCode === null) {
+      if (!(await exited(ollamaProc, 5_000))) {
         ollamaProc.kill("SIGKILL");
+        ended = (await exited(ollamaProc, 5_000)) && ended;
       }
     }
     if (ollamaLogFd !== undefined) {
@@ -1425,9 +1586,28 @@ async function main(): Promise<void> {
         // ignore
       }
     }
+    let removed = true;
     if (scratchDir && scratchDir.startsWith(scratchPrefix)) {
-      rmSync(scratchDir, { recursive: true, force: true });
+      try {
+        if (ended) rmSync(scratchDir, { recursive: true, force: true });
+        removed = !existsSync(scratchDir);
+      } catch {
+        removed = false;
+      }
     }
+    const clean = ended && removed;
+    if (!clean) {
+      // An unproven cleanup is never a pass, so the passing summary is withdrawn too.
+      process.exitCode = 1;
+      diag.passed = false;
+      if (diag.errorCode === "NONE") diag.errorCode = "E_CLEANUP_UNCERTAIN";
+      if (evidenceDir) {
+        for (const name of ["versions-and-hashes.json", "chat-answer.png"]) {
+          rmSync(join(evidenceDir, name), { force: true });
+        }
+      }
+    }
+    diag.cleanupVerified = clean;
     diag.timingsMs.total = Date.now() - totalStarted;
     if (evidenceDir && existsSync(evidenceDir)) {
       diag.diskFreeGiB.end = freeGiB(evidenceDir);
@@ -1441,8 +1621,13 @@ async function main(): Promise<void> {
       }
     }
     console.log(
-      `[test] step=cleanup status=ok duration_ms=${diag.timingsMs.total}`,
+      `[test] step=cleanup status=${clean ? "ok" : "uncertain"} duration_ms=${diag.timingsMs.total}`,
     );
+    if (diag.passed) {
+      console.log(
+        `[test] result=pass step=${diag.stepReached} http200=${diag.http.postSendChatHttp200Count} response_chars=${diag.ui.responseCharCount}`,
+      );
+    }
   }
 }
 
