@@ -570,7 +570,6 @@ const heroMods: Partial<Record<string, { mod: string; alt: string }>> = {
 // Captions accompany the English-only editorial screenshots.
 const englishCaptions = {
   mailcraft: "This sample inbox can’t send or receive mail.",
-  squoosh: "With the Limit size mod, 2.79 MB became 199 kB.",
 };
 function heroImage(
   page: Page,
@@ -669,16 +668,6 @@ function heroImage(
       },
       alt: "MailCraft with a sample meeting update open in the reading pane",
       caption: englishCaptions.mailcraft,
-    };
-  if (app.id === "squoosh")
-    return {
-      shot: {
-        src: "/store-preview/workflows/visual-sq-after.webp",
-        width: 1440,
-        height: 960,
-      },
-      alt: "Squoosh comparing the fur on a red panda before and after JPEG compression",
-      caption: englishCaptions.squoosh,
     };
   if (app.id === "stackedit" && slug === "notion")
     return {

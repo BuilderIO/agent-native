@@ -59,7 +59,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can DaVinci Resolve replace After Effects?",
-          a: "**It depends on how much you lean on effects.** One person who has looked at a lot of rivals thinks Resolve can replace Premiere, but found nothing with a library of effects as rich as After Effects. Try rebuilding one of your usual shots before you cancel.",
+          a: "**It depends on how much you lean on effects.** One person who’s looked at lots of rivals thinks Resolve could replace Premiere but still hasn’t found a replacement for After Effects. Try rebuilding one of your usual shots before you cancel.",
           sources: [
             [
               "A user on After Effects and Resolve",
@@ -69,7 +69,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         },
         {
           q: "Is After Effects hard to learn?",
-          a: "**It takes some time.** One former student recommends a free series that covers the tools and effects one at a time.",
+          a: "**It takes some time.** One former student recommends a YouTube series that covers the tools and effects one at a time.",
           sources: [
             [
               "A former student, with the video series",
@@ -115,9 +115,9 @@ export const afterEffectsAlternatives: AlternativesGuide = {
             kind: "good",
           },
           {
-            text: "Ram keep filling up with every frame rendered and it reaches 100%",
+            text: "When rendering with the GPU, VRAM use climbs with every frame rendered and is not released.",
             source: "GitHub, 2026",
-            url: "https://github.com/storytold/effectcraft/issues/4403",
+            url: "https://github.com/storytold/effectcraft/issues/879",
             kind: "bad",
           },
           {
@@ -180,7 +180,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           },
           {
             text: "…editing in timeline is painfully slow - and it is still useful for small edits as you know.",
-            source: "GitHub, 2026, with 4K camera footage on Linux",
+            source: "GitHub, 2026, on Linux",
             url: "https://github.com/heygen-com/hyperframes/issues/6927",
             kind: "bad",
           },
@@ -188,7 +188,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I edit a whole video in HyperFrames?",
-            a: "**Yes, but try your own footage first.** One person finished a whole video in HyperFrames but found the timeline painfully slow with 4K camera footage on Linux.",
+            a: "**Yes, but try your own footage first.** One person finished a whole video in HyperFrames but found the timeline painfully slow on Linux.",
             sources: [
               [
                 "A user on editing a whole video",
