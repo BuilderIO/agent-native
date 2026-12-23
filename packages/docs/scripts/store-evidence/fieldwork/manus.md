@@ -2,7 +2,7 @@
 
 Each person counts once. App Store reviews cover the phone and tablet app. App Store links open the list of reviews, because single reviews have no address of their own.
 
-The live site also listed 17 Trustpilot reviews, all negative. Trustpilot blocked us from opening them to check, so they are not counted.
+This earlier sample is archived. See the [current counts by source](../community/december/feedback-counts.json) for the grade.
 
 | Date       | Source                                                                                          | Assessment | About                                            |
 | ---------- | ----------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------ |

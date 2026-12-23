@@ -134,7 +134,7 @@ export const sibelius: GuideData = {
     {
       name: "Sibelius",
       love: "**People love how well Sibelius fits their hands** once they’ve learned it, and how quickly they can put notes in from the keyboard.",
-      miss: "**They miss easy access to what they paid for.** License and sign-in trouble comes up on the desktop. Most other complaints are about the iPhone and iPad app, which people say crashes and loses work.",
+      miss: "**They miss easy access to what they paid for.** License and sign-in trouble comes up on the desktop. Some people report crashes and lost work on iPhone and iPad. We leave those reviews out of the desktop grade.",
       quotes: [
         {
           text: "I work in Sibelius. I’ve tried many other IDEs (MuseScore, Finale, etc) and Sibelius is the most flexible with the most intuitive interface IMO",

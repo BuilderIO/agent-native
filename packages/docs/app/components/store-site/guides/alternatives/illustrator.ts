@@ -241,15 +241,15 @@ export const illustratorAlternatives: AlternativesGuide = {
           },
           {
             kind: "good",
-            text: "It's very hard to imagine using Inkscape ever again since I tried VectorCraft.",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50571295",
+            text: "Not tried everything yet, but the shape-builder tool is cleaner than the one from Inkscape.",
+            source: "Bluesky, 2026",
+            url: "https://bsky.app/profile/sachapfister.bsky.social/post/3n3ajtj5ebk2j",
           },
           {
             kind: "bad",
-            text: "Even tried that VectorCraft thing (not great).",
+            text: "I tried out VectorCraft, and it is as inscrutable as Illustrator.",
             source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/brainclouds.net/post/3n2cb3lguss2e",
+            url: "https://bsky.app/profile/padcrafting.com/post/3mycsoxq2nu2x",
           },
         ],
         questions: [

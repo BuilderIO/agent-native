@@ -47,9 +47,9 @@ export const amplitudeAlternatives: AlternativesGuide = {
         },
         {
           kind: "good",
-          text: "Amplitude strikes me as easier to use than Google Analytics.",
-          source: "Bluesky, 2024",
-          url: "https://bsky.app/profile/keithburgoyne.bsky.social/post/3kmrnjxljjd2f",
+          text: "We’ve gotten great mileage out of Amplitude’s support for feature flags and experiments.",
+          source: "Hacker News, 2024",
+          url: "https://news.ycombinator.com/item?id=41100777",
         },
         {
           kind: "bad",

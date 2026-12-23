@@ -67,7 +67,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Is Sibelius on the iPad good enough by itself?",
-          a: "**It depends on the job.** Two reviewers found it useful for first drafts or for putting in notes on the go. Crashes and lost work are the most common complaint in the reviews we read, so keep the computer version for anything that matters.",
+          a: "**It depends on the job.** Two reviewers found it useful for first drafts or for putting in notes on the go. Others report crashes and lost work, so keep the computer version for anything that matters.",
           sources: [
             [
               "US reviews of the iPhone and iPad app",

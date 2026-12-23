@@ -51,9 +51,9 @@ export const conductorAlternatives: AlternativesGuide = {
         },
         {
           kind: "good",
-          text: "They basically took 90% of the friction out of working with and using worktrees.",
-          source: "Hacker News, 2026",
-          url: "https://news.ycombinator.com/item?id=50370861",
+          text: "Seems pretty great so far and has a really nice UI/UX for creating PRs.",
+          source: "Bluesky, 2025",
+          url: "https://bsky.app/profile/marclittlemore.com/post/3m7slwmlsg42f",
         },
         {
           kind: "bad",
@@ -63,9 +63,9 @@ export const conductorAlternatives: AlternativesGuide = {
         },
         {
           kind: "bad",
-          text: "Conductor began to feel stale, pricey, and understandably but annoying for me moving toward enterprise.",
+          text: "I find myself switching panes between conductor or codex and zed because of code navigation.",
           source: "Hacker News, 2026",
-          url: "https://news.ycombinator.com/item?id=50376205",
+          url: "https://news.ycombinator.com/item?id=47627210",
         },
       ],
       link: ["Visit Conductor", "https://www.conductor.build/"],

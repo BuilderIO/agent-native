@@ -196,9 +196,9 @@ export const indesignAlternatives: AlternativesGuide = {
           },
           {
             kind: "good",
-            text: "It works fine, behaves really good.",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50004632",
+            text: "But it works. Blend modes are fine. I can kern to my heart’s content.",
+            source: "LinkedIn, 2026",
+            url: "https://www.linkedin.com/posts/smithern_design-software-llms-activity-7513985829233381376-CKOf",
           },
           {
             kind: "bad",

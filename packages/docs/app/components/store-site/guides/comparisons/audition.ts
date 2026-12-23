@@ -150,7 +150,7 @@ export const audition: GuideData = {
     {
       name: "Adobe Audition",
       love: "**People love how well Audition repairs sound**, with the waveform and the spectral view side by side. Some have relied on it for years and find it quick to work in.",
-      miss: "**They miss owning it.** The subscription is the most common complaint by far, with crashes and a steep learning curve some way behind.",
+      miss: "**They miss owning it.** Some dislike paying a subscription. Others mention crashes or how long it took to learn the controls.",
       quotes: [
         {
           text: "the Spectral Analysis + Waveform combo of editing in Audition had yet to be matched by a FOSS alternative",
