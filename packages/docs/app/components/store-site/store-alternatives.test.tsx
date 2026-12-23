@@ -569,9 +569,11 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   expect(decodeHtml(html)).toContain(words);
   expect(intro).not.toContain("agentnative-app:");
   // oracle-change: Only Mermaid has pictures in this guide.
-  const apps = alternativesGuide("miro")?.apps;
-  expect(apps?.excalidraw.slides).toEqual([]);
-  const first = apps?.mermaid.slides?.at(0)?.src;
+  const apps:
+    | Partial<NonNullable<ReturnType<typeof alternativesGuide>>["apps"]>
+    | undefined = alternativesGuide("miro")?.apps;
+  expect(apps?.excalidraw?.slides).toEqual([]);
+  const first = apps?.mermaid?.slides?.at(0)?.src;
   assert.isDefined(first);
   expect(html).toContain(first);
 });
