@@ -68,6 +68,7 @@ import {
   isRecordingExpiredForViewer,
   recordingUsesSharePassword,
 } from "./recording-page-access.js";
+import { viewerCuts } from "./viewer-cuts.js";
 export { RecordingMediaFetchError } from "./recording-media-fetch-error.js";
 import { fetchS3ObjectByUrl, openS3Recording } from "./s3-upload-provider.js";
 import {
@@ -1179,12 +1180,16 @@ export function buildPublicAgentContext({
       // route, which takes this caller's own access and checks the
       // redaction hold, never the storage URL.
       thumbnailUrl:
-        frameMode === "still"
+        frameMode === "still" ||
+        viewerCuts(recording.editsJson, recording.ownerEmail) !== "original"
           ? api.frameUrl(0)
           : isImageRecording(recording)
             ? null
             : recording.thumbnailUrl,
-      animatedThumbnailUrl: recording.animatedThumbnailUrl,
+      animatedThumbnailUrl:
+        viewerCuts(recording.editsJson, recording.ownerEmail) !== "original"
+          ? null
+          : recording.animatedThumbnailUrl,
       durationMs: timeline.durationMs,
       duration: timeline.durationMs
         ? `${Math.round(timeline.durationMs / 1000)}s`
@@ -1536,8 +1541,24 @@ function isRangeVideoFormat(format: string | null): format is "mp4" | "webm" {
   return format === "mp4" || format === "webm";
 }
 
+export async function reserveViewerOutput() {
+  const bytes = 176 * 1024 * 1024;
+  const admission = await acquireAgentFrameMediaFileAdmission(
+    bytes,
+    tmpdir(),
+    bytes,
+  );
+  if (!admission)
+    throw new RecordingMediaFetchError(
+      "Recording temporary storage capacity exceeded.",
+      503,
+    );
+  return admission.release;
+}
+
 export async function loadRecordingMediaFile(
   recording: PublicAgentRecording,
+  options: { render?: boolean } = {},
 ): Promise<{
   path: string;
   mimeType: string;
@@ -1553,8 +1574,11 @@ export async function loadRecordingMediaFile(
     throw new Error(embedFramesUnavailableReason(embedProvider));
   }
   const fallbackMimeType = recordingFallbackMimeType(recording);
-  const maxFileBytes = maxAgentFrameMediaFileBytes();
+  const maxFileBytes = options.render
+    ? Math.min(250 * 1024 * 1024, maxAgentFrameMediaFileBytes())
+    : maxAgentFrameMediaFileBytes();
   const rangeEligible =
+    !options.render &&
     typeof recording.videoSizeBytes === "number" &&
     Number.isSafeInteger(recording.videoSizeBytes) &&
     recording.videoSizeBytes > 0 &&

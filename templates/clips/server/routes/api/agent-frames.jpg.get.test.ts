@@ -1,4 +1,24 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+const viewerCopy = vi.hoisted(() => vi.fn());
+vi.mock("../../lib/viewer-copy.js", () => ({ resolveViewerCopy: viewerCopy }));
+const cutEdits = JSON.stringify({
+  viewerCopyId: "new",
+  trims: [{ startMs: 1000, endMs: 2000, excluded: true }],
+});
+const prepared = {
+  state: "ready",
+  revision: "current",
+  video: "https://cdn.example.com/kept.mp4",
+  poster: "https://cdn.example.com/kept.jpg",
+  animation: "https://cdn.example.com/kept.gif",
+};
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+beforeEach(() => {
+  vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 const mockGetQuery = vi.hoisted(() => vi.fn());
 const mockSetResponseHeader = vi.hoisted(() => vi.fn());
@@ -126,6 +146,18 @@ describe("agent-frames.jpg route", () => {
     );
     mockProbeFrameSheetFpsFromFile.mockResolvedValue(30);
     mockProbeMediaDurationMsFromFile.mockResolvedValue(null);
+  });
+
+  it("takes every sheet frame from the prepared copy", async () => {
+    viewerCopy.mockResolvedValue(prepared);
+    mockLoadPublicAgentAccess.mockResolvedValue({
+      ok: true,
+      access: makeAccess({ editsJson: cutEdits }),
+    });
+    await run({ startMs: "1000", endMs: "1200", fps: "30" });
+    expect(mockLoadRecordingMediaFile).toHaveBeenCalledWith(
+      expect.objectContaining({ videoUrl: prepared.video, editsJson: "{}" }),
+    );
   });
 
   it("returns one JPEG sheet with each cell's time in the headers", async () => {

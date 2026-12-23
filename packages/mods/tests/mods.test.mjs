@@ -3,24 +3,25 @@ import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import {
   cpSync,
+  existsSync,
+  mkdirSync,
   mkdtempSync,
+  readFileSync,
   readdirSync,
+  realpathSync,
   renameSync,
   rmSync,
-  mkdirSync,
-  writeFileSync,
-  readFileSync,
-  existsSync,
-  realpathSync,
   statSync,
+  symlinkSync,
   utimesSync,
+  writeFileSync,
 } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 
-import { shortcut } from "../src/apps.ts";
+import { liveComponentCommand, shortcut } from "../src/apps.ts";
 import { catalogData, listing } from "../src/catalog.ts";
 import { paths, remoteLocation } from "../src/packages.ts";
 import { hash, withLease, rootOf } from "../src/runtime.ts";
@@ -65,6 +66,7 @@ function setup(t, runnable = false) {
     USERPROFILE: home,
     T3CODE_HOME: join(home, ".agent-native-desktop"),
     AGENT_NATIVE_APPS_DIR: "",
+    GIT_ALLOW_PROTOCOL: "file",
     GIT_CONFIG_GLOBAL: "/dev/null",
     GIT_CONFIG_COUNT: "1",
     GIT_CONFIG_KEY_0: "url.file://" + home + "/.insteadOf",
@@ -749,19 +751,140 @@ test("unsafe patch formats fail closed", () => {
       ),
     );
 });
+test("publish refuses piped approval and JSON without --yes", (t) => {
+  const { home, env, mod, call } = setup(t);
+  const args = [
+    "publish",
+    mod("feature"),
+    "--to",
+    "example/fixture/mods/feature",
+  ];
+  const remote = join(home, "fixture.git");
+  const result = spawnSync(process.execPath, [cli, ...args], {
+    cwd: home,
+    env,
+    input: "yes\n",
+    encoding: "utf8",
+  });
+  assert.equal(git(remote, "branch", "--list", "mods/*"), "");
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /Nothing was pushed.*--yes/);
+  assert.match(call(args, 2).error, /Nothing was pushed.*--yes/);
+  assert.equal(git(remote, "branch", "--list", "mods/*"), "");
+});
+
+if (process.platform === "darwin" || process.platform === "linux")
+  test("publish asks before pushing the exact commit shown in a terminal", async (t) => {
+    const { home, env, mod } = setup(t);
+    const folder = mod("feature");
+    const remote = join(home, "fixture.git");
+    const config = join(home, ".gitconfig");
+    env.GIT_CONFIG_GLOBAL = config;
+    delete env.CI;
+    delete env.GIT_COMMITTER_EMAIL;
+    delete env.GIT_COMMITTER_NAME;
+    const args = [
+      "-c",
+      `import os, pty, sys
+def read(fd):
+    data = os.read(fd, 4096)
+    if not data:
+        raise OSError
+    return data
+sys.exit(os.waitstatus_to_exitcode(pty.spawn(sys.argv[1:], read)))`,
+      process.execPath,
+      cli,
+      "publish",
+      folder,
+      "--to",
+      "example/fixture/mods/feature",
+    ];
+    const branches = () => git(remote, "branch", "--list", "mods/*");
+    for (const answer of ["no\n", "\n", "maybe\n", "\x03", "\x04", "yes\n"]) {
+      writeFileSync(
+        config,
+        "[user]\nname = Publisher\nemail = publish@example.invalid\n",
+      );
+      const child = spawn("python3", args, {
+        cwd: home,
+        env,
+        timeout: 30000,
+      });
+      let output = "";
+      let prompt = "";
+      child.stderr.on("data", (chunk) => (output += chunk));
+      child.stdout.on("data", (chunk) => {
+        output += chunk;
+        if (!prompt && output.includes("[y/N]")) {
+          prompt = output;
+          if (answer === "yes\n") {
+            writeFileSync(join(folder, "README.md"), "late edit");
+            writeFileSync(
+              config,
+              "[user]\nname = Changed\nemail = changed@example.invalid\n",
+            );
+          }
+          child.stdin.write(answer);
+        }
+      });
+      const [code] = await once(child, "close");
+      assert.match(prompt, /GitHub repository: example\/fixture/, output);
+      assert.match(prompt, /Commit message: Publish feature v1/);
+      assert.match(prompt, /public, anyone can see/);
+      for (const name of ["mod.json", "README.md", "changes.patch"])
+        assert.ok(prompt.includes("mods/feature/" + name));
+      assert.match(prompt, /Author: Fixture <test@example.invalid>/);
+      assert.match(prompt, /Committer: Publisher <publish@example.invalid>/);
+      if (answer !== "yes\n") {
+        assert.equal(code, 2, output);
+        assert.match(output, /Nothing was pushed/);
+        assert.equal(branches(), "");
+      } else {
+        assert.equal(code, 0, output);
+        const branch = branches();
+        assert.match(branch, /^mods\/feature-[a-f0-9]{12}$/);
+        assert.ok(prompt.includes(branch));
+        assert.equal(
+          git(remote, "show", branch + ":mods/feature/README.md"),
+          "feature",
+        );
+        assert.equal(
+          git(remote, "show", "-s", "--format=%cn <%ce>", branch),
+          "Publisher <publish@example.invalid>",
+        );
+      }
+    }
+  });
+
 test("publication dry run and immutable Git reference round trip", (t) => {
-  const { call, mod } = setup(t);
+  const { home, call, mod, env } = setup(t);
+  const remote = join(home, "fixture.git");
+  env.GIT_COMMITTER_NAME = "Publisher";
+  env.GIT_COMMITTER_EMAIL = "publish@example.invalid";
   const folder = mod("feature"),
     args = ["publish", folder, "--to", "example/fixture/mods/feature"];
   const dry = call([...args, "--dry-run"]);
   assert.equal(dry.files.length, 3);
-  const published = call(args);
+  assert.equal(git(remote, "branch", "--list", "mods/*"), "");
+  assert.equal(dry.author, "Fixture <test@example.invalid>");
+  assert.equal(dry.committer, "Publisher <publish@example.invalid>");
+  assert.equal(dry.message, "Publish feature v1");
+  assert.match(dry.warning, /public, anyone can see/);
+  const published = call([...args, "--yes"]);
   assert.equal(dry.digest, published.digest);
+  assert.equal(dry.branch, published.branch);
+  assert.equal(
+    git(remote, "show", "-s", "--format=%an <%ae>%n%cn <%ce>%n%B", dry.branch),
+    [dry.author, dry.committer, dry.message].join("\n"),
+  );
+  assert.equal(published.author, dry.author);
+  assert.equal(published.committer, dry.committer);
+  assert.equal(published.message, dry.message);
   const { root } = call(["install", "example/fixture"]);
   const result = call(["add", published.ref], 0, root);
   assert.equal(result.mods[0].source, published.ref);
   writeFileSync(join(folder, "secret.txt"), "private");
-  call(args, 2);
+  call([...args, "--yes"], 2);
 });
 
 test("a multi-add publishes nothing on conflict and refuses stale or checked-out results", (t) => {
@@ -967,6 +1090,7 @@ test("any GitHub URL form installs a published mod and rolls it back", (t) => {
   const { call, mod, base, env } = setup(t);
   const published = call([
     "publish",
+    "--yes",
     mod("feature"),
     "--to",
     "example/fixture/mods/feature",
@@ -1026,6 +1150,7 @@ test("GitHub URLs report missing mods, private or absent repositories and bad re
   const { home, call, mod } = setup(t);
   const published = call([
     "publish",
+    "--yes",
     mod("feature"),
     "--to",
     "example/fixture/mods/feature",
@@ -1595,6 +1720,7 @@ test("update checks close stalled Git transports and recheck edits before report
         cwd: home,
         env: {
           ...env,
+          GIT_ALLOW_PROTOCOL: "http",
           GIT_CONFIG_KEY_0:
             "url.http://127.0.0.1:" + server.address().port + "/.insteadOf",
           no_proxy: "127.0.0.1",
@@ -1994,4 +2120,393 @@ exit "$BUILD_STATUS"
   env.BUILD_STATUS = "0";
   assert.equal(call(["open", "photocraft", "--foreground"]).state, "closed");
   assert.equal(readFileSync(join(home, "ran"), "utf8").trim(), app.root);
+});
+
+test("native package launches pin the repository and revision before installing", (t) => {
+  const { home, call, mod } = setup(t);
+  const folder = mod("canvas");
+  const path = join(folder, "mod.json");
+  const manifest = JSON.parse(readFileSync(path, "utf8"));
+  manifest.app = "vscode";
+  manifest.target.repo = "microsoft/vscode";
+  writeFileSync(path, JSON.stringify(manifest));
+  const args = ["vscode", folder, "--plan"];
+  assert.match(call(args, 2).error, /Expected a package for microsoft\/vscode/);
+  manifest.base = "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d";
+  writeFileSync(path, JSON.stringify(manifest));
+  assert.equal(call(args).state, "planned");
+  manifest.target.repo = "other/vscode";
+  writeFileSync(path, JSON.stringify(manifest));
+  assert.match(call(args, 2).error, /Expected a package/);
+  assert.equal(existsSync(join(home, ".agent-native/apps/vscode")), false);
+});
+
+test("VS Code refuses each stock identity field, including mixed Cursor profiles", async (t) => {
+  const { checkCodeProduct } = await import("../src/native.ts");
+  const { home } = setup(t);
+  const path = join(home, "product.json");
+  const product = {
+    nameShort: "My Code",
+    nameLong: "My Code",
+    applicationName: "my-code",
+    dataFolderName: ".my-code",
+    sharedDataFolderName: ".my-code-shared",
+    darwinBundleIdentifier: "com.agentnative.mycode",
+  };
+  writeFileSync(path, JSON.stringify(product));
+  checkCodeProduct(home);
+  const override = join(home, "product.overrides.json");
+  writeFileSync(override, JSON.stringify({ nameShort: "Code" }));
+  assert.throws(() => checkCodeProduct(home), /product.overrides/);
+  rmSync(override);
+  for (const [key, value] of Object.entries({
+    nameShort: "Cursor",
+    nameLong: "Visual Studio Code",
+    applicationName: "code-oss",
+    dataFolderName: ".vscode",
+    sharedDataFolderName: ".cursor-shared",
+    darwinBundleIdentifier: "com.microsoft.VSCode",
+  })) {
+    writeFileSync(path, JSON.stringify({ ...product, [key]: value }));
+    assert.throws(() => checkCodeProduct(home), /Refusing to open VS Code/);
+  }
+});
+
+test("VS Code preserves caller settings unless the test profile is explicit", async () => {
+  const { codeLaunch } = await import("../src/native.ts");
+  const user = {
+    HOME: "/fixture",
+    GIT_CONFIG_GLOBAL: "/fixture/gitconfig",
+    CFFIXED_USER_HOME: "/fixture",
+    XDG_CONFIG_HOME: "/fixture/config",
+  };
+  for (const mode of [undefined, "0", "1"]) {
+    const env = { ...user, AN_MOD_TEST_PROFILE: mode };
+    const args = codeLaunch("/build", "/profile", "/app", env);
+    const testProfile = mode === "1";
+    assert.equal(args.includes("--use-mock-keychain"), testProfile);
+    assert.equal(args.includes("--password-store=basic"), testProfile);
+    assert.equal(env.HOME, testProfile ? "/profile/home" : user.HOME);
+    assert.equal(env.CFFIXED_USER_HOME, env.HOME);
+    assert.equal(
+      env.XDG_CONFIG_HOME,
+      testProfile ? "/profile/home/.config" : user.XDG_CONFIG_HOME,
+    );
+    assert.equal(
+      env.GIT_CONFIG_GLOBAL,
+      testProfile ? "/dev/null" : user.GIT_CONFIG_GLOBAL,
+    );
+    assert.deepEqual(args.slice(2, 8), [
+      "--user-data-dir",
+      "/profile/data",
+      "--extensions-dir",
+      "/profile/extensions",
+      "--shared-data-dir",
+      "/profile/shared",
+    ]);
+  }
+  const inherited = {};
+  codeLaunch("/build", "/profile", "/app", inherited);
+  assert.equal("GIT_CONFIG_GLOBAL" in inherited, false);
+});
+
+test("Live Component prints a pasteable command even for shell metacharacters", () => {
+  const cwd = "/build path/it's $(false)";
+  const command = liveComponentCommand(cwd);
+  assert.equal(
+    execFileSync("sh", ["-c", 'node() { printf "%s" "$1"; }; ' + command], {
+      encoding: "utf8",
+    }),
+    join(cwd, "scripts/live-component.mjs"),
+  );
+});
+
+test("a downloaded pnpm is linked before use", (t) => {
+  if (process.platform === "win32") return t.skip("POSIX executables");
+  const { home, env } = setup(t);
+  const modules = join(home, "npx/node_modules");
+  const bin = join(modules, ".bin");
+  const pnpm = join(modules, "pnpm");
+  const tools = join(home, "tools");
+  for (const folder of [bin, pnpm, tools])
+    mkdirSync(folder, { recursive: true });
+  const script = (path, text) => writeFileSync(path, text, { mode: 0o755 });
+  // pnpm 12's launcher has no shebang until its install script replaces it.
+  script(join(pnpm, "pnpm"), "exit 7\n");
+  symlinkSync("../pnpm/pnpm", join(bin, "pnpm"));
+  writeFileSync(
+    join(pnpm, "install.js"),
+    `require("node:fs").writeFileSync(
+      require("node:path").join(__dirname, "pnpm"),
+      "#!/bin/sh\\necho 12.26.0\\n",
+    );\n`,
+  );
+  script(
+    join(bin, "node"),
+    `#!/bin/sh
+if [ "$1" = --version ]; then echo v24.22.3; else exec "${process.execPath}" "$@"; fi
+`,
+  );
+  script(join(tools, "pnpm"), "#!/bin/sh\necho 1.0.0\n");
+  script(join(tools, "npm"), `#!/bin/sh\necho "${bin}:$PATH"\n`);
+  const source = new URL("../src/toolchain.ts", import.meta.url).href;
+  const path = execFileSync(
+    process.execPath,
+    [
+      "--input-type=module",
+      "-e",
+      `import { toolEnvironment } from ${JSON.stringify(source)};
+       console.log(toolEnvironment("24.22.3", "pnpm", "12.26.0", "retry").PATH);`,
+    ],
+    { env: { ...env, PATH: tools + ":/usr/bin:/bin" }, encoding: "utf8" },
+  );
+  assert.equal(path.split(":")[0], bin);
+});
+
+test("VS Code checks the bundle even on repeat opens and isolates all profile paths", (t) => {
+  if (process.platform !== "darwin") return t.skip("macOS bundle fixture");
+  const { home, env, call, repo } = setup(t);
+  const product = {
+    nameShort: "Code - OSS",
+    nameLong: "Code - OSS",
+    applicationName: "code-oss",
+    dataFolderName: ".vscode-oss",
+    sharedDataFolderName: ".vscode-oss-shared",
+    darwinBundleIdentifier: "com.visualstudio.code.oss",
+  };
+  writeFileSync(join(repo, "product.json"), JSON.stringify(product));
+  writeFileSync(
+    join(repo, "package.json"),
+    JSON.stringify({ packageManager: "pnpm@12.26.0" }),
+  );
+  git(repo, "add", ".");
+  execFileSync("git", ["commit", "-qm", "Stock identity"], { cwd: repo, env });
+  git(home, "clone", "-q", "--bare", repo, "vscode.git");
+  env.GIT_CONFIG_VALUE_0 = "https://github.com/microsoft/";
+  const app = call([
+    "install",
+    "microsoft/vscode@" + git(repo, "rev-parse", "HEAD"),
+  ]);
+  // Older versions registered these checkouts without a launch command.
+  const registrations = join(home, ".agent-native/mods/apps");
+  const file = join(registrations, readdirSync(registrations)[0]);
+  const record = JSON.parse(readFileSync(file, "utf8"));
+  writeFileSync(file, JSON.stringify({ ...record, launch: [] }));
+  const profile = join(app.root, ".git/agent-native/vscode");
+  env.PATH = home + ":" + env.PATH;
+  env.AN_MOD_TEST_PROFILE = "1";
+  env.VSCODE_PORTABLE = home;
+  env.VSCODE_APPDATA = home;
+  env.VSCODE_EXTENSIONS = home;
+  env.TEST_ROOT = home;
+  writeFileSync(join(home, "node"), "#!/bin/sh\necho v24.22.3\n", {
+    mode: 0o755,
+  });
+  writeFileSync(
+    join(home, "pnpm"),
+    `#!/bin/sh
+set -eu
+if [ "$1" = --version ]; then echo 12.26.0; exit; fi
+[ "$HOME" = "$TEST_ROOT/.agent-native/apps/vscode/.git/agent-native/vscode/home" ] || exit 3
+[ "$GIT_CONFIG_GLOBAL" = /dev/null ] || exit 4
+echo "$*" >> "$TEST_ROOT/steps"
+case "$*" in
+  'install --frozen-lockfile')
+    if [ -e "$TEST_ROOT/limited" ]; then
+      echo 'GET https://api.github.com/repos/x/releases'
+      echo 'Error: Request failed: 403'
+      exit 1
+    fi
+    mkdir -p node_modules ;;
+  'run electron')
+    bundle=".build/electron/My Code.app/Contents"
+    mkdir -p "$bundle/MacOS"
+    echo '{"CFBundleName":"My Code","CFBundleIdentifier":"com.agentnative.mycode"}' > "$bundle/Info.plist"
+    cat > "$bundle/MacOS/My Code" <<'SCRIPT'
+#!/bin/sh
+[ -z "$VSCODE_PORTABLE$VSCODE_APPDATA$VSCODE_EXTENSIONS" ] || exit 1
+printf '%s\\n' "$HOME" "$@" > "$TEST_ROOT/args"
+SCRIPT
+    chmod +x "$bundle/MacOS/My Code";;
+  'run download-builtin-extensions') exit 1;;
+  'run build-fast') mkdir -p out; touch out/main.js;;
+  *) exit 2;;
+esac
+`,
+    { mode: 0o755 },
+  );
+  const args = ["open", "vscode", "--foreground"];
+  writeFileSync(join(home, "limited"), "");
+  assert.match(call(args, 1).error, /GitHub's hourly download limit/);
+  rmSync(join(home, "limited"));
+  rmSync(join(home, "steps"));
+  const result = call(args);
+  assert.equal(result.state, "closed");
+  assert.deepEqual(
+    JSON.parse(readFileSync(join(app.root, "product.json"), "utf8")),
+    product,
+  );
+  const launchProduct = join(result.cwd, "product.json");
+  const branded = readFileSync(launchProduct, "utf8");
+  assert.equal(JSON.parse(branded).nameShort, "My Code");
+  writeFileSync(launchProduct, JSON.stringify(product));
+  assert.match(call(args, 2).error, /Refusing to open VS Code/);
+  writeFileSync(launchProduct, branded);
+  const lines = readFileSync(join(home, "args"), "utf8").split("\n");
+  assert.equal(lines[0], join(profile, "home"));
+  for (const [flag, folder] of [
+    ["--user-data-dir", "data"],
+    ["--extensions-dir", "extensions"],
+    ["--shared-data-dir", "shared"],
+  ]) {
+    assert.equal(lines[lines.indexOf(flag) + 1], join(profile, folder));
+  }
+  assert.equal(call(args).state, "closed");
+  assert.deepEqual(
+    readFileSync(join(home, "steps"), "utf8").trim().split("\n"),
+    [
+      "install --frozen-lockfile",
+      "run electron",
+      "run download-builtin-extensions",
+      "run build-fast",
+    ],
+  );
+  writeFileSync(
+    join(result.cwd, ".build/electron/My Code.app/Contents/Info.plist"),
+    JSON.stringify({
+      CFBundleName: "My Code",
+      CFBundleIdentifier: "com.microsoft.VSCode",
+    }),
+  );
+  assert.match(call(args, 2).error, /different name or bundle ID/);
+});
+
+test("desktop VS Code keeps native catalog targets separate from host-only mods", (t) => {
+  const { call, home } = setup(t);
+  const data = catalogData(
+    JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
+  );
+  for (const [id, repo, base] of [
+    ["vscode", "microsoft/vscode", "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d"],
+  ]) {
+    const app = data.apps.find((a) => a.id === id);
+    assert.equal(app.repo, repo);
+    assert.equal(app.base, base);
+  }
+  for (const [app, id] of [
+    ["code-server", "code-server-route-comments"],
+    ["vscode", "code-server-route-comments"],
+  ]) {
+    const row = listing(data, id);
+    assert.equal(
+      call([app, id, "--plan"], 2).error,
+      "This mod needs Desktop or a matching app release. See " + row.url,
+    );
+  }
+  const path = join(home, "catalog.json");
+  data.mods.push({
+    id: "vscode-test",
+    app: "vscode",
+    status: "desktop",
+    title: "Test",
+    summary: "",
+    url: "https://example.org",
+  });
+  for (const apps of [data.apps, [...data.apps].reverse()]) {
+    writeFileSync(path, JSON.stringify({ ...data, apps }));
+    const find = (repo) =>
+      call(["find", "--repo", repo, "--catalog", path]).mods.map((m) => m.app);
+    assert.deepEqual(
+      new Set(find("vscode")),
+      new Set(["vscode", "code-server"]),
+    );
+    assert.deepEqual(new Set(find("code-server")), new Set(["code-server"]));
+    assert.deepEqual(new Set(find("microsoft/vscode")), new Set(["vscode"]));
+  }
+});
+
+test("one-command source plans require each listing's own pinned app revision", (t) => {
+  const { home, env, mod } = setup(t);
+  const dir = mod("custom");
+  const patch = readFileSync(join(dir, "changes.patch"), "utf8");
+  const manifest = JSON.parse(readFileSync(join(dir, "mod.json"), "utf8"));
+  const src = join(home, "packages/mods/src");
+  cpSync("src", src, { recursive: true });
+  const catalog = join(home, "packages/docs/public/mods");
+  const objects = join(home, ".agent-native/mods/objects");
+  for (const folder of [catalog, objects])
+    mkdirSync(folder, { recursive: true });
+  const data = JSON.parse(
+    readFileSync("../docs/public/mods/index.json", "utf8"),
+  );
+  for (const id of ["vscode"]) {
+    const app = data.apps.find((a) => a.id === id);
+    assert.ok(app.base);
+    const text = JSON.stringify({
+      ...manifest,
+      app: id,
+      base: app.base,
+      target: { repo: app.repo, subdir: "." },
+    });
+    for (const content of [text, patch])
+      writeFileSync(join(objects, hash(content)), content);
+    const row = {
+      app: id,
+      id: "custom",
+      title: "Custom",
+      summary: "Change item",
+      status: "source",
+      url: "https://example.org",
+      source: {
+        id: "custom",
+        version: 1,
+        base: app.base,
+        manifest: hash(text),
+        patch: hash(patch),
+        identity: hash(patch),
+      },
+    };
+    const plan = () => {
+      writeFileSync(
+        join(catalog, "index.json"),
+        JSON.stringify({ ...data, mods: [row] }),
+      );
+      const result = spawnSync(
+        process.execPath,
+        [join(src, "cli.ts"), id, "custom", "--plan", "--json"],
+        { env, cwd: home, encoding: "utf8" },
+      );
+      return JSON.parse(result.stdout);
+    };
+    assert.equal(plan().repo, app.repo);
+    row.source.base = "0".repeat(40);
+    assert.match(plan().error, /matching app release/);
+  }
+});
+
+test("bundled VS Code mods plan offline against the pinned source", (t) => {
+  const { home, call } = setup(t);
+  const data = catalogData(
+    JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
+  );
+  const objects = join(home, ".agent-native/mods/objects");
+  mkdirSync(objects, { recursive: true });
+  for (const [app, id] of [["vscode", "vscode-live-component"]]) {
+    const { source } = listing(data, id);
+    assert.ok(source);
+    for (const [file, digest] of [
+      ["mod.json", source.manifest],
+      ["changes.patch", source.patch],
+    ]) {
+      const bytes = readFileSync(join("../../mods", app, id, file));
+      assert.equal(hash(bytes), digest);
+      writeFileSync(join(objects, digest), bytes);
+    }
+    const plan = call([app, id, "--plan"]);
+    assert.equal(plan.mod.id, id);
+    assert.equal(plan.mod.base, source.base);
+    assert.equal(plan.repo, "microsoft/vscode");
+    assert.equal(plan.recipe, undefined);
+  }
+  assert.equal(existsSync(join(home, ".agent-native/apps")), false);
 });

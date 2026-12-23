@@ -248,11 +248,22 @@ export function getH3App(nitroApp: any): H3AppShim {
 
     const readinessGate = (async (event: H3Event) => {
       const eventAny = event as any;
-      await awaitFrameworkRoutesReadyForRequest(
-        nitroApp,
-        eventAny.context?._mountedPathname ?? event.url?.pathname ?? "",
-      );
-      return undefined;
+      const reqPath = eventAny.context?._mountedPathname ?? event.url.pathname;
+      const startedAt = Date.now();
+      try {
+        const ready = await awaitFrameworkRoutesReadyForRequest(
+          nitroApp,
+          reqPath,
+        );
+        if (!ready) {
+          setResponseStatus(event, 503);
+          setResponseHeader(event, "retry-after", "5");
+          return { error: "agent-native routes are still initializing" };
+        }
+        return undefined;
+      } finally {
+        recordFrameworkReadyWait(event, Date.now() - startedAt);
+      }
     }) as EventHandler;
     registerMiddleware(nitroApp, FRAMEWORK_PREFIX, readinessGate, {
       prepend: true,
@@ -275,22 +286,6 @@ export function getH3App(nitroApp: any): H3AppShim {
       eventNitroApps.set(event, nitroApp);
       keepRequestOpenForPluginInit(nitroApp, event);
       translatePublicFrameworkRequest(event);
-      const reqPath = event.url?.pathname ?? "";
-      if (
-        resolveMountMatch(reqPath, FRAMEWORK_PREFIX) ||
-        resolveMountMatch(reqPath, WELL_KNOWN_PREFIX) ||
-        resolveMountMatch(reqPath, MCP_PUBLIC_ROUTE_PREFIX) ||
-        FRAMEWORK_AUTH_EARLY_PATHS.some((path) =>
-          resolveMountMatch(reqPath, path),
-        )
-      ) {
-        const startedAt = Date.now();
-        try {
-          await awaitFrameworkRoutesReadyForRequest(nitroApp, reqPath);
-        } finally {
-          recordFrameworkReadyWait(event, Date.now() - startedAt);
-        }
-      }
     });
   }
 
@@ -567,30 +562,35 @@ function installPluginReadyPlaceholders(
         ) {
           return undefined;
         }
-        const ready = await awaitFrameworkRoutesReadyForRequest(
-          nitroApp,
-          reqPath,
-        );
-        if (!ready) {
-          setResponseStatus(event, 503);
-          setResponseHeader(event, "retry-after", "5");
-          return { error: "agent-native routes are still initializing" };
-        }
-        const failures = nitroApp[PLUGIN_FAILED_KEY] as
-          | Map<string, string>
-          | undefined;
-        if (failures?.size) {
-          for (const [failedPath, msg] of failures) {
-            if (resolveMountMatch(reqPath, failedPath)) {
-              setResponseStatus(event, 503);
-              setResponseHeader(event, "retry-after", "5");
-              return {
-                error: `agent-native route is initializing or unavailable: ${msg}`,
-              };
+        const startedAt = Date.now();
+        try {
+          const ready = await awaitFrameworkRoutesReadyForRequest(
+            nitroApp,
+            reqPath,
+          );
+          if (!ready) {
+            setResponseStatus(event, 503);
+            setResponseHeader(event, "retry-after", "5");
+            return { error: "agent-native routes are still initializing" };
+          }
+          const failures = nitroApp[PLUGIN_FAILED_KEY] as
+            | Map<string, string>
+            | undefined;
+          if (failures?.size) {
+            for (const [failedPath, msg] of failures) {
+              if (resolveMountMatch(reqPath, failedPath)) {
+                setResponseStatus(event, 503);
+                setResponseHeader(event, "retry-after", "5");
+                return {
+                  error: `agent-native route is initializing or unavailable: ${msg}`,
+                };
+              }
             }
           }
+          return undefined;
+        } finally {
+          recordFrameworkReadyWait(event, Date.now() - startedAt);
         }
-        return undefined;
       }) as EventHandler,
       {
         prepend: true,

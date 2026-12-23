@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 import { format } from "oxfmt";
@@ -11,6 +11,7 @@ import {
   modName,
   modSummary,
 } from "../../docs/app/components/store-site/store-mods-text";
+import { nativeApps } from "../src/registry.ts";
 
 const root = join(import.meta.dirname, "../../../mods");
 const read = (path: string) => readFileSync(join(root, path), "utf8");
@@ -48,7 +49,7 @@ const extra: {
   url: string;
 }[] = [];
 const packages = new Map();
-const targets = new Map<string, string>();
+const targets = new Map(nativeApps.map(({ id, base }) => [id, base]));
 for (const path of Object.keys(JSON.parse(read("source-lock.json")))) {
   const manifest = read(path + "/mod.json"),
     patch = read(path + "/changes.patch");
@@ -91,6 +92,15 @@ const index = {
   repository: "BuilderIO/agent-native",
   apps: [
     ...apps,
+    ...nativeApps
+      .filter((native) => !apps.some((a) => a.id === native.id))
+      .map(({ id, name, repo }) => ({
+        id,
+        name,
+        source: "https://github.com/" + repo,
+        aliases:
+          id === "vscode" ? ["VS Code", "Visual Studio Code"] : undefined,
+      })),
     ...(!apps.some((a) => String(a.id) === "actual-budget")
       ? [
           {
@@ -104,13 +114,17 @@ const index = {
   ].flatMap(({ id, name, source, aliases }) => {
     const repo = /^https:\/\/github.com\/([\w.-]+\/[\w.-]+)/.exec(source)?.[1];
     if (!repo) return [];
+    const native = nativeApps.find((a) => a.id === id);
+    if (native && native.repo !== repo)
+      throw Error("Unexpected repository for " + id);
     const base = targets.get(id);
-    const recipe = base
-      ? readdirSync(join(root, id))
-          .filter((f) => /^\d+.*\.patch$/.test(f))
-          .sort()
-          .map((file) => ({ file, digest: hash(read(id + "/" + file)) }))
-      : undefined;
+    const recipe =
+      base && existsSync(join(root, id))
+        ? readdirSync(join(root, id))
+            .filter((f) => /^\d+.*\.patch$/.test(f))
+            .sort()
+            .map((file) => ({ file, digest: hash(read(id + "/" + file)) }))
+        : undefined;
     return [{ id, name, aliases, repo, base, recipe }];
   }),
   mods: [

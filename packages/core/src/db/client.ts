@@ -1179,9 +1179,8 @@ const SET_STATEMENT_TIMEOUT_SQL =
  * Runs one budgeted statement inside a transaction under a server-side
  * timeout. A client-side timeout only abandons the promise, so without it the
  * statement keeps its row locks and its connection. The transaction's previous
- * setting is put back once the statement succeeds, or the cap would apply to
- * every later statement and override a stricter one set earlier; a statement
- * that fails aborts the transaction, which leaves nothing to put back.
+ * setting must also be restored after a local timeout. The server may have
+ * applied SET even if the driver has yet to acknowledge it.
  */
 async function withTransactionStatementTimeout<T>(
   runSetting: (
@@ -1190,24 +1189,30 @@ async function withTransactionStatementTimeout<T>(
   ) => Promise<readonly unknown[]>,
   timeoutMs: number,
   statement: (remainingMs: number) => Promise<T>,
+  invalidate: (error: unknown) => void,
 ): Promise<T> {
   const startedAt = Date.now();
-  const remainingMs = () => Math.max(1, timeoutMs - (Date.now() - startedAt));
-  const serverTimeout = () => postgresStatementTimeoutMs(remainingMs());
-  const applied = serverTimeout();
+  const remainingMs = () => timeoutMs - (Date.now() - startedAt);
+  const applied = postgresStatementTimeoutMs(timeoutMs);
   const bound = await runSetting(
     { sql: BOUND_STATEMENT_TIMEOUT_SQL, args: [applied, `${applied}ms`] },
-    remainingMs(),
-  );
+    Math.max(1, remainingMs()),
+  ).catch((error: unknown) => {
+    // The first SET may have applied, but its previous value is unknown.
+    invalidate(error);
+    throw error;
+  });
   const row = bound[0] as
     | { previous?: unknown; previous_ms?: unknown }
     | undefined;
   const previous = row?.previous;
   const previousMs = Number(row?.previous_ms);
   if (typeof previous !== "string" || !Number.isFinite(previousMs)) {
-    throw new Error(
+    const error = new Error(
       "Could not read the transaction's statement_timeout before bounding a statement",
     );
+    invalidate(error);
+    throw error;
   }
   let installed =
     previousMs > 0 && previousMs <= applied ? previousMs : applied;
@@ -1218,19 +1223,35 @@ async function withTransactionStatementTimeout<T>(
         POSTGRES_STATEMENT_TIMEOUT_RESET_MS,
       ),
     );
-  // A slow round trip above leaves less of the budget than the server was
-  // given, so the statement could outlive its caller holding its locks.
-  // Tightening is itself a round trip, so a budget it also outruns is spent:
-  // the statement never starts.
-  if (installed >= remainingMs()) {
-    installed = serverTimeout();
-    await runSetting(
-      { sql: SET_STATEMENT_TIMEOUT_SQL, args: [`${installed}ms`] },
-      remainingMs(),
-    );
-    if (installed >= remainingMs()) {
-      // A caller may catch this and keep using the transaction.
-      await restoreTimeout();
+  let outcome: { result: T } | { error: unknown };
+  let statementStarted = false;
+  try {
+    const firstSetupElapsedMs = Date.now() - startedAt;
+    const afterFirstSetupMs = timeoutMs - firstSetupElapsedMs;
+    if (
+      afterFirstSetupMs > 1 &&
+      installed > postgresStatementTimeoutMs(afterFirstSetupMs)
+    ) {
+      const serverCap = postgresStatementTimeoutMs(afterFirstSetupMs);
+      installed = Math.min(
+        installed,
+        serverCap,
+        Math.max(
+          Math.floor(afterFirstSetupMs / 2),
+          serverCap - Math.max(50, Math.ceil(firstSetupElapsedMs * 1.25)),
+        ),
+      );
+      await runSetting(
+        { sql: SET_STATEMENT_TIMEOUT_SQL, args: [`${installed}ms`] },
+        afterFirstSetupMs,
+      );
+    }
+    const remaining = remainingMs();
+    if (
+      remaining <= 1 ||
+      installed <= 0 ||
+      installed > postgresStatementTimeoutMs(remaining)
+    ) {
       throw Object.assign(
         new Error(
           `The ${timeoutMs}ms statement budget ran out while setting its server timeout`,
@@ -1238,10 +1259,8 @@ async function withTransactionStatementTimeout<T>(
         { code: "STATEMENT_BUDGET_EXHAUSTED" },
       );
     }
-  }
-  let result: T;
-  try {
-    result = await statement(remainingMs());
+    statementStarted = true;
+    outcome = { result: await statement(remaining) };
   } catch (error) {
     let aborted = false;
     try {
@@ -1249,46 +1268,67 @@ async function withTransactionStatementTimeout<T>(
     } catch (abortError) {
       aborted = abortError === error;
     }
-    if (aborted) await restoreTimeout();
-    throw error;
+    // PostgreSQL errors abort the transaction. Local timeouts and action
+    // cancellation can leave it live, as can a failure during setup.
+    if (statementStarted && !aborted && !(error instanceof DbTimeoutError))
+      throw error;
+    outcome = { error };
   }
-  await restoreTimeout();
-  return result;
+  // Both drivers queue this on the same transaction connection. Wait for
+  // its acknowledgement before letting a caller catch and reuse the handle.
+  try {
+    await restoreTimeout();
+  } catch (error) {
+    invalidate(error);
+    if ("result" in outcome) throw error;
+  }
+  if ("error" in outcome) throw outcome.error;
+  return outcome.result;
+}
+
+function transactionExec(
+  query: (sql: DbExecInput, timeoutMs: number) => ReturnType<DbExec["execute"]>,
+) {
+  let invalid: { error: unknown } | undefined;
+  const assertUsable = () => {
+    if (invalid) throw invalid.error;
+  };
+  return {
+    assertUsable,
+    async execute(sql: DbExecInput) {
+      assertUsable();
+      const { timeoutMs } = dbExecQueryBudget(sql);
+      if (!hasExplicitDbTimeout(sql)) return query(sql, timeoutMs);
+      return withTransactionStatementTimeout(
+        async (setting, ms) => (await query(setting, ms)).rows,
+        timeoutMs,
+        (remainingMs) => query(sql, remainingMs),
+        (error) => {
+          invalid = { error };
+        },
+      );
+    },
+  };
 }
 
 type PostgresJsRows = ArrayLike<unknown> & { count?: number };
 
 function postgresJsTransactionExec(txSql: {
   unsafe(query: string, args?: unknown[]): Promise<PostgresJsRows>;
-}): DbExec {
-  const query = (sql: DbExecInput, timeoutMs: number) => {
+}) {
+  return transactionExec(async (sql, timeoutMs) => {
     // raw-sql-ok: forwards a statement its caller already built and bound.
     const { rawSql, args } = sqlAndArgs(sql);
     const pgSql = postgresSqlForStatement(sql, rawSql);
-    return withDbTimeout<PostgresJsRows>(
+    const result = await withDbTimeout<PostgresJsRows>(
       "query",
       () => txSql.unsafe(pgSql, args),
       timeoutMs,
       undefined,
       { sql: rawSql },
     );
-  };
-  return {
-    async execute(sql) {
-      const { timeoutMs } = dbExecQueryBudget(sql);
-      const result = hasExplicitDbTimeout(sql)
-        ? await withTransactionStatementTimeout(
-            async (setting, ms) => Array.from(await query(setting, ms)),
-            timeoutMs,
-            (remainingMs) => query(sql, remainingMs),
-          )
-        : await query(sql, timeoutMs);
-      return {
-        rows: Array.from(result),
-        rowsAffected: result.count ?? 0,
-      };
-    },
-  };
+    return { rows: Array.from(result), rowsAffected: result.count ?? 0 };
+  });
 }
 
 export function dbExecQueryBudget(statement: DbExecInput): {
@@ -2323,19 +2363,9 @@ async function createDbExecInternal(
             released = true;
             client.release(err);
           };
-          const tx: DbExec = {
-            execute: async (sql) => {
-              if (!hasExplicitDbTimeout(sql)) {
-                return queryNeonClient(client, sql);
-              }
-              return withTransactionStatementTimeout(
-                async (setting, ms) =>
-                  (await queryNeonClient(client, setting, ms)).rows,
-                dbExecQueryBudget(sql).timeoutMs,
-                (remainingMs) => queryNeonClient(client, sql, remainingMs),
-              );
-            },
-          };
+          const tx = transactionExec((sql, ms) =>
+            queryNeonClient(client, sql, ms),
+          );
           try {
             await queryNeonClient(
               client,
@@ -2346,6 +2376,7 @@ async function createDbExecInternal(
               fn(tx),
             );
             throwIfCurrentActionAborted();
+            tx.assertUsable();
             await queryNeonClient(client, "COMMIT");
             releaseClient();
             return result;
@@ -2435,6 +2466,7 @@ async function createDbExecInternal(
             const tx = postgresJsTransactionExec(txSql);
             const result = await fn(tx);
             throwIfCurrentActionAborted();
+            tx.assertUsable();
             return result;
           });
           return result as T;
@@ -2505,6 +2537,7 @@ async function createDbExecInternal(
             fn(tx),
           );
           throwIfCurrentActionAborted();
+          tx.assertUsable();
           return result;
         });
         return result as T;

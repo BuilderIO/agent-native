@@ -7,6 +7,13 @@ description: "A CLI pode transformar um diff do Git em um mod, verificá-lo loca
 
 Um mod de código-fonte empacota uma alteração no código para que outras pessoas possam instalá-la. Use a [habilidade `an-mod-publish`](/docs/skills/) ou experimente este exemplo localmente.
 
+<Callout tone="warning">
+  `an-mod publish` envia uma nova branch ao GitHub imediatamente, sem pedir
+  confirmação. Em um repositório público, qualquer pessoa pode ver a branch e o
+  nome e e-mail do Git registrados no commit. Execute-o primeiro com
+  `--dry-run`.
+</Callout>
+
 ## Capture uma alteração {#capture}
 
 Na [cópia do Excalidraw instalada pelo catálogo](/docs/mod-cli-install/#source), comece com um checkout limpo. Abra `packages/excalidraw/locales/en.json`. Altere o valor de `exportImage` de `Export image...` para `Export drawing as image...` e salve. Não faça o commit ainda.
