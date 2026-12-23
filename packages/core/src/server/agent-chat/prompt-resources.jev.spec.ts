@@ -195,6 +195,28 @@ describe("resource skill reference selection and bounded refill", () => {
     );
   }
 
+  it("preserves required skills without collecting optional skills when prefetch is off", async () => {
+    const required = candidate(1, "", "__organization__:org-1");
+    const optional = candidate(2);
+    catalog([required, optional]);
+    mocks.readSkillChoices.mockResolvedValue({
+      switches: {},
+      marks: { ["organization:" + required.path]: "required" },
+    });
+    const prompt = await loadResourcesForPrompt(
+      "user@example.test",
+      true,
+      undefined,
+      "org-1",
+      { disableAutomaticContextPrefetch: true },
+    );
+    expect(prompt).toContain("Body candidate-001");
+    expect(prompt).not.toContain("candidate-002");
+    expect(mocks.resourceGet.mock.calls.map((call) => call[0])).not.toContain(
+      optional.id,
+    );
+  });
+
   it.each([true, false])(
     "inlines every Required skill in compact context with runtime tool hints set to %s",
     async (runtimeToolHints) => {

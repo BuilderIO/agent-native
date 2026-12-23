@@ -3041,6 +3041,14 @@ describe("loadResourcesForPrompt", () => {
 
     expect(prompt).not.toContain("save-memory` writes personal memory");
     expect(prompt).toContain("# Workspace Instructions");
+    expect(mocks.getRuntimeSkillsForUser).not.toHaveBeenCalled();
+    expect(mocks.discoverAgents).not.toHaveBeenCalled();
+    expect(
+      mocks.resourceGetByPath.mock.calls.map((call) => call[1]),
+    ).not.toContain("memory/MEMORY.md");
+    expect(mocks.resourceGetByPath.mock.calls.map((call) => call[1])).toContain(
+      "memory/INSTRUCTIONS.md",
+    );
   });
 
   it("fails the prompt build when Lab-gated skill state cannot be read", async () => {

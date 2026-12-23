@@ -2452,7 +2452,7 @@ export interface ProductionAgentOptions {
   finalResponseGuard?: AgentLoopFinalResponseGuard | undefined;
   skipFilesContext?: boolean;
   jevContextCompact?: boolean;
-  /** Skip automatic context and first-request tool prefetch. */
+  /** Skip automatic Jev collection and plan tool promotion. Explicit request preparation still reports its own status. */
   disableAutomaticContextPrefetch?: boolean;
   /**
    * Optional starter tool catalog. When set, the first model request includes
@@ -6438,16 +6438,13 @@ export async function executeAgentToolCall(
 export function filterInitialEngineTools(
   tools: EngineTool[],
   initialToolNames?: string[],
-  includeDefaultInitialTools = true,
 ): EngineTool[] {
   if (!initialToolNames) return tools;
   const names = new Set(initialToolNames);
   names.add(TOOL_SEARCH_ACTION_NAME);
-  if (includeDefaultInitialTools) {
-    for (const tool of tools) {
-      if (isDefaultInitialToolName(tool.name)) {
-        names.add(tool.name);
-      }
+  for (const tool of tools) {
+    if (isDefaultInitialToolName(tool.name)) {
+      names.add(tool.name);
     }
   }
   return tools.filter((tool) => names.has(tool.name));
@@ -17896,7 +17893,6 @@ export function createProductionAgentHandler(
       ? filterInitialEngineTools(
           availableRequestTools,
           options.initialToolNames,
-          !options.disableAutomaticContextPrefetch,
         )
       : availableRequestTools;
     const requestTools =
@@ -17948,7 +17944,7 @@ export function createProductionAgentHandler(
       runContext.appDiscoverySelection = jevPreload.appSelection;
     }
     const prefetchStatus = options.disableAutomaticContextPrefetch
-      ? undefined
+      ? preparedReferenceStatus
       : worstContextStatus(jevPreload.status, preparedReferenceStatus);
     if (runContext) {
       runContext.contextStatus = {

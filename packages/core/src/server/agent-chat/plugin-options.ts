@@ -88,7 +88,7 @@ export interface AgentChatPluginOptions {
         | Record<string, ActionEntry>
         | Promise<Record<string, ActionEntry>>);
   systemPrompt?: string;
-  /** Skip automatic memory, skill, and reference prefetch and extra first-turn tools. */
+  /** Skip automatic memory, optional skill and app discovery prefetch. Keep required instructions, explicitly prepared references and framework starter tools. */
   disableAutomaticContextPrefetch?: boolean;
   devSystemPrompt?: string;
   /**

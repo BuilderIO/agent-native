@@ -338,10 +338,28 @@ describe("Jev context preload", () => {
     ]);
   });
 
+  it.each([
+    ["failed", "failed"],
+    ["timed_out", "timed out"],
+  ] as const)(
+    "keeps an app-reported %s when automatic prefetch is off",
+    async (status, reason) => {
+      contextPreloadCalls.length = 0;
+      const { text, runContext } = await firstPrompt({
+        disableAutomaticContextPrefetch: true,
+        prepareRequest: () => ({ status }),
+      });
+      expect(contextPreloadCalls).toEqual([]);
+      expect(runContext?.contextStatus?.prefetch).toBe(status);
+      expect(text).toContain(
+        `Preloaded context was unavailable this turn (${reason})`,
+      );
+    },
+  );
+
   it("skips automatic context collection and failure notes when disabled", async () => {
     contextPreloadCalls.length = 0;
     const prepareRequest = vi.fn(() => ({
-      status: "failed" as const,
       jevPromptCandidates: [
         {
           id: "memory-1",

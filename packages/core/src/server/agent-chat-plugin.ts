@@ -3689,7 +3689,7 @@ export function createAgentChatPlugin(
           generateActionsPrompt(
             { ...discoveredActions, ...templateScripts },
             "cli",
-          ) + corpusToolsPrompt);
+          ) + (disableAutomaticContextPrefetch ? "" : corpusToolsPrompt));
 
       const filterPromptActionsForRequest = (
         actions: Record<string, ActionEntry>,
@@ -5635,8 +5635,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               {
                 disabledFrameworkGroups,
                 skillReadTool,
-                disableAutomaticContextPrefetch:
-                  disableAutomaticContextPrefetch,
+                disableAutomaticContextPrefetch,
               },
             );
             await emitContextXraySystemSections(event, {
@@ -5674,7 +5673,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             {
               disabledFrameworkGroups,
               skillReadTool,
-              disableAutomaticContextPrefetch: disableAutomaticContextPrefetch,
+              disableAutomaticContextPrefetch,
             },
           );
           // In lazy context mode, skip embedding the full schema. When database
@@ -5773,7 +5772,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           ),
         skipFilesContext,
         jevContextCompact: leanPrompt || lazyContext,
-        disableAutomaticContextPrefetch: disableAutomaticContextPrefetch,
+        disableAutomaticContextPrefetch,
         initialToolNames: chatInitialToolNames,
         ...(options?.toolLimits ? { toolLimits: options.toolLimits } : {}),
         onEngineResolved: (engine, model, reasoningEffort) => {
@@ -5853,7 +5852,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               apiKey: options?.apiKey,
               ...resolveInteractiveAgentRunOptions(options),
               jevContextCompact: true,
-              disableAutomaticContextPrefetch: disableAutomaticContextPrefetch,
+              disableAutomaticContextPrefetch,
               finalResponseGuard: options?.finalResponseGuard,
               prepareRequest: options?.prepareRequest,
               resolveActionSurface: (details) =>
@@ -6047,8 +6046,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                 {
                   disabledFrameworkGroups,
                   skillReadTool,
-                  disableAutomaticContextPrefetch:
-                    disableAutomaticContextPrefetch,
+                  disableAutomaticContextPrefetch,
                 },
               );
               await emitContextXraySystemSections(event, {
@@ -6083,8 +6081,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               {
                 disabledFrameworkGroups,
                 skillReadTool,
-                disableAutomaticContextPrefetch:
-                  disableAutomaticContextPrefetch,
+                disableAutomaticContextPrefetch,
               },
             );
             const schemaBlock =
@@ -6124,7 +6121,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
           apiKey: options?.apiKey,
           ...resolveInteractiveAgentRunOptions(options),
           jevContextCompact: leanPrompt || lazyContext,
-          disableAutomaticContextPrefetch: disableAutomaticContextPrefetch,
+          disableAutomaticContextPrefetch,
           finalResponseGuard: options?.finalResponseGuard,
           prepareRequest: async (details) => {
             const prepared = await options?.prepareRequest?.(details);
@@ -11113,8 +11110,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
               {
                 disabledFrameworkGroups,
                 skillReadTool,
-                disableAutomaticContextPrefetch:
-                  disableAutomaticContextPrefetch,
+                disableAutomaticContextPrefetch,
               },
             );
             const schemaBlock = lazyContext
