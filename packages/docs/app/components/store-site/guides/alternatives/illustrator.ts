@@ -365,7 +365,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It won’t open an .ai file.** Somebody has to save the drawing as SVG first, so it can’t rescue old Illustrator work alone.",
-          "**A detailed drawing can lose its order.** We saved our park map from VectorCraft as SVG, and its 24 layers arrived here as one. The lettering changed to another font too.",
+          "**A detailed drawing can lose its order.** We saved our park map from VectorCraft as SVG, and its 24 layers arrived here as one, because SVG-Edit only recognizes its own kind of layer. The lettering changed to another font too.",
           "**It may not be looked after for long.** The current maintainer plans to stop and is asking for someone to take over. It still works, but don’t expect much new.",
         ],
         quotes: [

@@ -60,7 +60,7 @@ export const designcraft: AppGuide = {
   body: "Familiar. The tools are on the left, pages and layers are on the right, and text runs through linked frames. **If you've made a booklet in InDesign, you'll know your way around DesignCraft.** It's also very new. Its makers call it pre-alpha, and say it has had little testing on Windows and Linux.",
   result:
     "Opened with its command-line tool, DesignCraft kept the pictures, named styles and nearly all the text of a 28-page InDesign booklet. Body text mostly landed where it should, and some pages looked almost the same.",
-  snag: "The line under the booklet's headings disappeared throughout, and text was cut off in three places.",
+  snag: "The line under the booklet’s headings disappeared throughout, and text was cut off in three places. Pink shadows appeared behind some drawings that weren’t in InDesign’s PDF.",
   comparison: "Features",
   tradeoff:
     "DesignCraft covers columns, linked text, styles, tables, data merge and print PDFs. **It can't save an .indd file, build one index for a whole book or collect comments through a link.** InDesign does all three.",

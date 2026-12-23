@@ -177,7 +177,7 @@ export const indesignAlternatives: AlternativesGuide = {
           "**You can take a layout into PowerPoint.** Its makers say it can save slides that people can edit, and ebooks too. We haven’t tried either.",
         ],
         bad: [
-          "**A page can lose its last line.** That happened on the worst page of our booklet, and a printed rule went too. Compare every page with an old PDF before you print.",
+          "**A page can lose its last line.** That happened on the worst page of our booklet, and the line under the heading disappeared too. On another spread, pink blocks appeared behind the drawings that weren’t in the original. Compare every page with an old PDF before you print.",
           "**It’s still an early test version.** Its makers call it pre-alpha. Their own to-do list includes copy and paste failing on some Windows and Linux computers, and fonts that don’t show up.",
           "**You can’t hand back an InDesign file.** It saves its own format, or IDML, which InDesign can open. If a colleague is staying on InDesign, send them a test file first.",
         ],
