@@ -230,7 +230,7 @@ export const cursorAlternatives: AlternativesGuide = {
         intro:
           "Zed starts with your code, and **the agent stays in a side panel until you open it**. There are few buttons and almost everything has a shortcut. After Cursor, it can feel like someone turned the volume down.",
         good: [
-          "**Speed is what people praise most.** Those who switched talk about less lag and more free memory. We haven’t finished timing it ourselves.",
+          "**Zed feels faster to some people who switched.** They describe less lag and more free memory. We haven’t finished timing it ourselves.",
           "**Your favorite agent can move in.** Zed’s documentation says Claude Code, Codex and even Cursor’s own agent run in its panel, and you sign in to each with your own account.",
           "**You can use it without any AI.** One setting hides all of it, and what’s left is a tidy code editor.",
         ],

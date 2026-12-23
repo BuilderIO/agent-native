@@ -237,7 +237,7 @@ export const appleNotes: GuideData = {
     {
       name: "Apple Notes",
       love: "**Apple Notes is quick to jot things down in**, and it keeps an iPhone, iPad and Mac in step. Many people have used it for years.",
-      miss: "**Bugs and crashes draw the most complaints about Apple Notes**, then missing features, such as locking a whole folder. Others want an app for Windows or Android. Some people have lost notes.",
+      miss: "**Apple Notes can crash while you type.** Some people want to lock a whole folder. Others want an app for Windows or Android. Some people have lost notes.",
       quotes: [
         {
           text: "Switched to Notes and never looked back. Improvements have made it only better",
