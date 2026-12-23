@@ -8,7 +8,7 @@ type Connection = EventTarget & { saveData?: boolean };
 
 export function attachVideo(
   video: HTMLVideoElement,
-  src: string,
+  src: string | (() => Promise<string>),
   control: HTMLButtonElement,
   update: (paused: boolean) => void,
 ) {
@@ -22,6 +22,7 @@ export function attachVideo(
   let stopped = false;
   let failed = false;
   let disposed = false;
+  let loadingSource = false;
 
   function clear() {
     control.hidden = true;
@@ -42,8 +43,26 @@ export function attachVideo(
     if (near && !document.hidden && !video.hasAttribute("src")) {
       video.muted = true;
       video.preload = "auto";
-      video.src = src;
-      control.hidden = false;
+      if (typeof src === "string") {
+        video.src = src;
+        control.hidden = false;
+      } else if (!loadingSource) {
+        loadingSource = true;
+        void src().then((url) => {
+          loadingSource = false;
+          if (
+            disposed ||
+            failed ||
+            motion.matches ||
+            data.matches ||
+            connection?.saveData
+          )
+            return;
+          video.src = url;
+          control.hidden = false;
+          sync();
+        }, error);
+      }
     }
     if (!visible || document.hidden || stopped || !video.hasAttribute("src")) {
       video.pause();
