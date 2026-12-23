@@ -3236,6 +3236,8 @@ const frFR = {
     bodyWithLinux:
       "Disponible sur {{mac}} et Linux. Inscrivez-vous ci-dessous pour recevoir un e-mail dès la sortie de la version Windows.",
     bodyAvailable: "Disponible pour {{platforms}}.",
+    windowsEdgeWarning:
+      "Si Edge vous avertit que ce téléchargement est peu fréquent, faites un clic droit sur le fichier dans Téléchargements et choisissez Conserver. Ouvrez ensuite le menu à côté de Supprimer et choisissez Conserver quand même.",
     installWindows:
       "Ouvrez le fichier .exe téléchargé et suivez les instructions du programme d’installation.",
     installLinux:

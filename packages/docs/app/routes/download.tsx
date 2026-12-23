@@ -481,6 +481,12 @@ function DesktopDownload({
         aria-live="polite"
         className="m-0 max-w-[22rem] px-[var(--spacing-3)] text-sm leading-normal text-[var(--b-text-secondary)]"
       >
+        {/* Remove once Windows installers are signed and Edge stops warning. */}
+        {visitorOS === "Windows" && option.platform === "windows" && (
+          <span className="mb-2 block">
+            {t("downloadPage.windowsEdgeWarning")}
+          </span>
+        )}
         {t(option.installHelpKey)}
         <a
           href={option.asset.url}

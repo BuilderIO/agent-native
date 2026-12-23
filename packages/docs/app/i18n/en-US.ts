@@ -3157,6 +3157,8 @@ const enUS = {
     bodyWithLinux:
       "Available for {{mac}} and Linux. Join the Windows waitlist below to get an email when your version is ready.",
     bodyAvailable: "Available for {{platforms}}.",
+    windowsEdgeWarning:
+      "If Edge warns that this download is uncommon, right-click the file in Downloads, choose Keep, then open the menu next to Delete and choose Keep anyway.",
     installWindows:
       "Open the downloaded .exe file and follow the installer steps.",
     installLinux:

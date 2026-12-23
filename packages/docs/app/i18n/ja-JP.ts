@@ -3162,6 +3162,8 @@ const jaJP = {
     bodyWithLinux:
       "{{mac}}とLinuxで利用できます。Windows版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
     bodyAvailable: "{{platforms}} でご利用いただけます。",
+    windowsEdgeWarning:
+      "Edge でこのファイルは一般的にダウンロードされていないという警告が表示された場合は、［ダウンロード］でファイルを右クリックして［保存］を選び、［削除］の横のメニューを開いて［保持する］を選びます。",
     installWindows:
       "ダウンロードした .exe ファイルを開き、インストーラーの指示に従ってください。",
     installLinux:
