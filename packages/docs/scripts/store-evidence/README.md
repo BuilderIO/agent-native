@@ -10,7 +10,7 @@ These observations describe the tasks we checked. See the [shared grading rules]
 
 - **Interface.** We could locate layers, blend modes and Curves in both editors. The screenshots show how the controls differ. We did not measure how quickly new users could learn them.
 - **Features.** Layer masks, Curves and a Gaussian Blur worked in our examples. Unsupported action steps and missing Photoshop panels can rule out a switch for an automated workflow.
-- **PSD fidelity.** Twelve of 22 comparable PNG pairs matched exactly. Five had only small channel shifts. Some patterns and adjustments changed visibly. [Inspect the individual files](psd-import/README.md).
+- **PSD fidelity.** In the Mac app, 17 of the 22 files we could compare looked right and still looked right in Photoshop after saving. Twelve of them matched exactly. Some patterns and adjustments changed visibly. [Inspect the individual files](psd-import/mac-apps/README.md).
 - **Large-file edit.** Both editors inverted the top layer of the [same 11-layer PSD](psd-import/workflow/README.md) and saved a full-resolution PNG. The two exports differed by at most two levels per color channel. We excluded the timings because we ran Photoshop on the Mac desktop and PhotoCraft in Chromium.
 
 [Community sentiment](community/december/README.md#reading-the-pooled-counts) is a separate sample index. Its denominator is the selected reports. It cannot measure the share of satisfied customers.
@@ -129,7 +129,7 @@ Each guide shows separate grades so you can focus on the tasks that matter to yo
 - **Customization.** A means you can edit the app source, B means documented extensions, scripting or APIs and C means settings or templates. Check the [specific examples and sources](customization.json). For a Store mod, follow the link under the product. Source access alone does not guarantee redistribution rights.
 - **Median time.** Compare medians on a shared scale only for matched tasks. Show unmatched observations separately. Check the input method, versions and timing boundaries before interpreting differences.
 - **Sampling.** Aim for 40 distinct firsthand accounts per product and source. Disclose shortfalls and keep issue reports separate from broader discussion.
-- **Sentiment.** Each positive report earns one point, mixed earns half and negative earns zero. We exclude GitHub issues and Super User troubleshooting from the scored sample. We divide by the scored sample size, multiply by 100 and round to the nearest whole number. We withhold the score when there are fewer than 20 reports outside those support sources or more than half come from support sources. A bug tracker draws people who need help, so the balance of comments there can be misleading. These scores describe the selected reports. They cannot establish what percentage of customers are happy.
+- **Sentiment.** Each positive report earns one point, mixed earns half and negative earns zero. We exclude GitHub issues and troubleshooting posts from Super User, Adobe Community, Creative COW and Stack Exchange from the scored sample. We divide by the scored sample size, multiply by 100 and round to the nearest whole number. We withhold the score when there are fewer than 20 reports outside those support sources or more than half come from support sources. A bug tracker draws people who need help, so the balance of comments there can be misleading. These scores describe the selected reports. They cannot establish what percentage of customers are happy.
 
 ### How the benchmark ranking differs
 

@@ -1,7 +1,10 @@
 import { IconChevronDown } from "@tabler/icons-react";
 
+import { reviewFor } from "./guides";
+import { guideData } from "./guides/comparisons";
 import { Highlights } from "./store-highlights";
 import { evidenceUrl } from "./store-photo-report-data";
+import { QuestionColumns } from "./store-question-columns";
 import { appsQuestions } from "./store-questions-apps";
 import { artsQuestions } from "./store-questions-arts";
 import { docsQuestions } from "./store-questions-docs";
@@ -12,7 +15,7 @@ export type Question = [
   label: string,
   href: string,
 ];
-export const questions: Partial<Record<string, Question[]>> = {
+const questions: Partial<Record<string, Question[]>> = {
   ...appsQuestions,
   ...artsQuestions,
   ...docsQuestions,
@@ -282,12 +285,76 @@ export const questions: Partial<Record<string, Question[]>> = {
       "#matrix-connected-arrows",
     ],
   ],
+  photocraft: [
+    [
+      "Can I send a PhotoCraft file to someone who uses Photoshop?",
+      "**Send a PSD and a reference image.** The PSD gives your colleague layers to edit. A PNG gives them a way to spot a shifted headline or a change in color before they start.",
+      "See the travel poster",
+      "#template-test",
+    ],
+    [
+      "Is PhotoCraft faster than Photoshop?",
+      "**Not overall.** The two feel much the same when you open or save a large PSD, or blur a 4K image. Exporting a PNG takes about 1.9 times as long in PhotoCraft.",
+      "Compare the timings",
+      "#performance",
+    ],
+    [
+      "Can I keep using my Photoshop plug-ins?",
+      "**Photoshop plug-ins won’t load in PhotoCraft.** If you depend on one for retouching or batch exports, check whether PhotoCraft has an equivalent tool before switching.",
+      "Compare the tools",
+      "#matrix",
+    ],
+    [
+      "Can I change a mask after reopening a project?",
+      "**Yes.** The mask stays separate from the photograph, so you can paint hidden parts back in. If the canvas looks out of date, reopen the project to refresh it.",
+      "See how the editors compare",
+      "#interface",
+    ],
+    [
+      "Can PhotoCraft remove a background?",
+      "**Yes, with some cleanup.** One click often leaves background behind. Drawing a box around the subject works better, though fine hair and feathers still need a hand-painted mask.",
+      "Compare the cutouts",
+      "#cutouts",
+    ],
+    [
+      "Can I swap the picture inside a Smart Object?",
+      "**Yes, for most layouts.** In a layered poster we tried, one swap updated both copies and kept the mask and blur. If the picture is bent into a shape, such as a waving flag, PhotoCraft can put the new one in flat with no warning. Keep Photoshop for those files.",
+      "See how the features compare",
+      "#matrix",
+    ],
+  ],
+  compositor: [
+    [
+      "Which format should I use for a design I’ll update?",
+      "**Keep the Compositor project.** A PSD export can turn a headline into a picture, so a designer in Photoshop may have to typeset it again.",
+      "Compare the lettering",
+      "#template-test",
+    ],
+    [
+      "Why did the colors change when I imported a PSD?",
+      "**An adjustment layer can behave differently in another editor.** Our Hubble image kept all its layers, yet the colors shifted as soon as we opened it. Check your design against a reference export from Photoshop.",
+      "Compare the colors",
+      "#color-adjustments",
+    ],
+    [
+      "Can Compositor open a Photoshop file on a Mac?",
+      "**Use Import for a PSD.** Compositor brought in all five layers of the original travel poster, but more complex designs lost adjustment layers and editable Smart Objects.",
+      "See the imported poster",
+      "#interface",
+    ],
+    [
+      "Do I need a new Mac for Compositor?",
+      "**You need Apple silicon and macOS 26 or later.** That rules out Intel Macs, even if an older version of Photoshop still runs on yours.",
+      "Check the app requirements",
+      "/apps/store/compositor/",
+    ],
+  ],
   photoshop: [
     [
       "Can I send a PhotoCraft PSD back to someone using Photoshop?",
-      "**Test a copy with the edits your client needs.** Photoshop reopened all 26 PSDs after we added a blank layer in PhotoCraft. We left the artwork untouched. PhotoCraft exported a purple square as red in one PNG, but Photoshop rendered the returned PSD exactly as before.",
-      "See the blend mode example",
-      "#psd-blend-and-clipping",
+      "**Yes, for the revisions we tried.** Photoshop could still change the glow in a photo and restore an effects group in a second design. If your client needs to replace a photo inside a Smart Object, try that separately before committing to the switch.",
+      "See the before and after",
+      "/apps/reviews/photocraft/#template-test",
     ],
     [
       "Is there a free editor that does everything Photoshop does?",
@@ -296,10 +363,10 @@ export const questions: Partial<Record<string, Question[]>> = {
       "#matrix",
     ],
     [
-      "Can I compare a 32-bit PSD with the original export?",
-      "**Three 32-bit files needed tone mapping** before we could compare them. We also set aside one artboard because its dimensions changed. That left 22 of the 26 files for our pixel comparison.",
-      "See which exports matched",
-      "#file-compatibility",
+      "Can I keep editing a Compositor headline in Photoshop?",
+      "**Save the .comp project for future revisions.** Compositor exports type as pixels in a PSD. If someone on your team needs to rewrite the headline in Photoshop, keep a Photoshop version with an editable text layer.",
+      "See the Compositor review",
+      "/apps/reviews/compositor/",
     ],
     [
       "Why does my PSD look different if all the layers are still there?",
@@ -312,44 +379,6 @@ export const questions: Partial<Record<string, Question[]>> = {
       "**Some actions need changes.** PhotoCraft stops at a step it can’t run and names that step. Try your action on a copy of one photo before applying it to a whole shoot.",
       "Check action support",
       "#matrix-actions",
-    ],
-  ],
-  figma: [
-    [
-      "Can I open my Figma files in FigCraft or OpenPencil?",
-      "**Both command-line importers read all 25 local .fig files we tried.** Check the details before moving a project. FigCraft straightened curved lettering and OpenPencil lost part of a shield. In a separate test, the FigCraft browser editor couldn’t open an 85.7 MB design kit.",
-      "Compare the imported designs",
-      "#file-compatibility",
-    ],
-    [
-      "Will my components still work if I go back to Figma?",
-      "In our FigCraft button set, **both buttons stayed linked to the main component**. Moving its label in Figma moved the text on both buttons, and the red Cancel button kept its own styling. We tested the links inside one file.",
-      "See the component test",
-      "#matrix-fig",
-    ],
-    [
-      "How do I export a Figma design as one PDF?",
-      "In Figma, put each page in its own top-level frame, then choose **File → Export frames to PDF**. Figma reads the frames from the top left, so check the order before sending it. If you only need some frames, copy those to a separate page first.",
-      "Figma’s export guide",
-      "https://www.figma.com/blog/our-path-to-creating-the-highest-quality-pdf-exporter/",
-    ],
-    [
-      "Can a developer change the text in my exported SVG?",
-      "**Only if the letters are still text.** Figma kept our labels editable with Outline text switched off. In FigCraft, turn off text outlines before exporting. OpenPencil kept the text, but some spacing changed.",
-      "See the SVG export settings",
-      evidenceUrl.replace("/README.md", "/storefront/README.md"),
-    ],
-    [
-      "Can a client try my FigCraft prototype offline?",
-      "Choose **File → Export prototype as HTML**. Each visible top-level frame becomes an image with clickable links. Overlays and transitions disappear. If a confirmation appears in an overlay, put it in its own frame and link the button to that frame. Open the HTML file and try the flow before sending it.",
-      "FigCraft’s HTML export limits",
-      "https://github.com/storytold/figcraft/blob/7caa0f2a188a0ce83e7d50562dfff50d81705d20/docs/prototyping-parity.md?plain=1#L108",
-    ],
-    [
-      "Does FigCraft keep auto layout when I reopen a design?",
-      "**Yes, in the native file we tried.** We widened one button after reopening the file. The frame grew and the adjacent button moved with it.",
-      "Check the layout test",
-      "#matrix-layout",
     ],
   ],
   miro: [
@@ -387,7 +416,7 @@ export const questions: Partial<Record<string, Question[]>> = {
   "vs-code": [
     [
       "Can I keep my VS Code extensions if I switch?",
-      "**Check the extensions you rely on individually.** The browser version here uses code-server, which gets extensions from Open VSX. You can install Vim there, but Microsoft’s Live Share isn’t listed. Zed and Lapce have their own catalogs.",
+      "**Check the extensions you rely on individually.** VS Code (OSS) gets extensions from Open VSX. You can install Vim there, but Microsoft’s Live Share isn’t listed. Zed and Lapce have their own catalogs.",
       "Compare extension support",
       "#matrix-extensions",
     ],
@@ -405,7 +434,7 @@ export const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Is the open-source version the same as the VS Code I download from Microsoft?",
-      "**They share an editor core.** Microsoft adds proprietary parts to its distribution. The browser edition here runs through code-server, so the extension catalog and remote workflow differ.",
+      "**They share an editor core.** Microsoft adds proprietary parts to its distribution. The Store edition uses code-server, so the extension catalog and remote workflow differ.",
       "See what you can customize",
       "#matrix-customize-the-source",
     ],
@@ -418,8 +447,14 @@ export const questions: Partial<Record<string, Question[]>> = {
   ],
 };
 
+export function questionsFor(slug: string) {
+  return (
+    guideData(slug)?.questions ?? reviewFor(slug)?.questions ?? questions[slug]
+  );
+}
+
 export function ComparisonQuestions({ slug }: { slug: string }) {
-  const items = questions[slug];
+  const items = questionsFor(slug);
   if (!items) return null;
   return (
     <section
@@ -429,32 +464,37 @@ export function ComparisonQuestions({ slug }: { slug: string }) {
       <h2 className="m-0 mb-4 text-2xl font-medium tracking-tight">
         {article.faqHeading}
       </h2>
-      {items.map(([question, answer, label, href]) => (
-        <details
-          key={question}
-          className="group border-b border-[var(--b-border-subtle)]"
-        >
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-lg leading-snug [&::-webkit-details-marker]:hidden">
-            {question}
-            <IconChevronDown
-              size={18}
-              aria-hidden
-              className="shrink-0 group-open:rotate-180"
-            />
-          </summary>
-          <div className="lg:max-w-[75%] pb-6 leading-relaxed text-[var(--b-text-secondary)]">
-            <p className="m-0 mb-3">
-              <Highlights text={answer} />
-            </p>
-            <a
-              className="text-sm underline underline-offset-4 hover:text-[var(--b-text-primary)]"
-              href={href}
-            >
-              {label}
-            </a>
-          </div>
-        </details>
-      ))}
+      <QuestionColumns
+        className="lg:grid-cols-2"
+        items={items.map(([question, answer, label, href]) => (
+          <details
+            key={question}
+            className="group border-b border-[var(--b-border-subtle)]"
+          >
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-lg leading-snug lg:py-4 lg:text-base [&::-webkit-details-marker]:hidden">
+              {question}
+              <IconChevronDown
+                size={18}
+                aria-hidden
+                className="shrink-0 group-open:rotate-180"
+              />
+            </summary>
+            <div className="pb-6 leading-relaxed text-[var(--b-text-secondary)]">
+              {answer.split("\n\n").map((paragraph) => (
+                <p key={paragraph} className="m-0 mb-3">
+                  <Highlights text={paragraph} />
+                </p>
+              ))}
+              <a
+                className="text-sm underline underline-offset-4 hover:text-[var(--b-text-primary)]"
+                href={href}
+              >
+                {label}
+              </a>
+            </div>
+          </details>
+        ))}
+      />
     </section>
   );
 }

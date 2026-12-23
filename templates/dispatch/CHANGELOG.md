@@ -3,6 +3,18 @@
 All notable user-facing changes to Agent-Native Dispatch are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-15
+
+### Fixed
+
+- Opening an app from the home Apps grid now shows the app instead of a blank new chat.
+
+## 2026-12-10
+
+### Fixed
+
+- Chat and Docs show distinct app icons in Dispatch's collapsed switcher
+
 ## 2026-12-03
 
 ### Added

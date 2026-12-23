@@ -1,11 +1,14 @@
 import excelUniver from "../../scripts/store-evidence/fieldwork/office/excel-univer.json";
-import localOffice from "../../scripts/store-evidence/fieldwork/office/local.json";
 import powerpointOpenSlide from "../../scripts/store-evidence/fieldwork/office/powerpoint-open-slide.json";
 import sharedOffice from "../../scripts/store-evidence/fieldwork/office/shared.json";
 import wordCraft from "../../scripts/store-evidence/fieldwork/office/wordcraft.json";
+import { guideData } from "../components/store-site/guides/comparisons";
+import type { GuideFeedback } from "../components/store-site/guides/comparisons/types";
 import {
   communitySample,
+  currentReports,
   pilotIds,
+  type Reports,
 } from "../components/store-site/store-community-data";
 import type {
   Fieldwork,
@@ -18,12 +21,13 @@ import { evidenceUrl } from "../components/store-site/store-photo-report-data";
 function dedicatedFeedback(name: string): Feedback {
   const id = pilotIds[name];
   if (!id) throw new Error("Missing community sample for " + name);
-  const { sources, praise, criticism, href } = communitySample(id);
+  const { sources, love, miss, href } = communitySample(id);
   return {
     name,
     sources,
     period: "December 2026",
-    takeaway: praise + " " + criticism,
+    love,
+    miss,
     href,
   };
 }
@@ -33,12 +37,46 @@ const openSlideExport = evidenceUrl.replace(
   "/fieldwork/office/README.md#open-slide-text-export",
 );
 
+const graphvizOnlineFeedback: Feedback = {
+  name: "Graphviz Online",
+  period: "2016–2025",
+  sources: [
+    { label: "GitHub", counts: [3, 5, 8] },
+    { label: "Hacker News", counts: [4, 0, 0] },
+    { label: "Blog", counts: [1, 0, 0] },
+  ],
+  takeaway:
+    "Users liked **trying DOT changes and sharing a graph by URL**. Most accounts came from the issue tracker, including older reports of large graphs failing to render or looking different from local output.",
+  href: "graphviz-online.md",
+};
+
+const stackEditFeedback: Feedback = {
+  name: "StackEdit",
+  period: "2013–2026",
+  sources: [
+    {
+      label: "GitHub",
+      counts: [1, 0, 8],
+    },
+    {
+      label: "Hacker News",
+      counts: [21, 6, 4],
+    },
+    { label: "DEV Community", counts: [1, 0, 0] },
+    { label: "Bear Blog", counts: [1, 0, 0] },
+  ],
+  takeaway:
+    "Readers liked **live Markdown previews**, math support and saving work to Drive or GitHub. In one early report, following a link to a heading scrolled both the editor and the preview to that section. **Mobile editing** and sync occasionally disrupted typing. GitHub issues overrepresent bugs in this mixed sample.",
+  href: "stackedit.md",
+};
+
 const drawDBFeedback: Feedback = {
   name: "drawDB",
   period: "2024–2026",
   sources: [
     { label: "GitHub", counts: [0, 0, 21] },
     { label: "Hacker News", counts: [0, 2, 6] },
+    { label: "Huluohu", counts: [0, 1, 0] },
   ],
   takeaway:
     "One developer imported all the **SQLite tables** but saw none of the views. Others hit errors with primary keys or PostgreSQL defaults. Most reports came from the issue tracker, so they tell us little about how often imports succeed.",
@@ -57,17 +95,21 @@ const filmCraftFeedback: Feedback = {
   href: "filmcraft.md",
 };
 
-// Each study names the editions and participants cleared for timing. Older
-// web and mixed Office series stay in the record, outside the public payload.
-type RecordedTrial = Trial & {
-  timing?: {
-    kind: "desktop" | "web-first" | "cli" | "diagnostic";
-    apps: string[];
-  };
-};
+// Only studies with a verified edition and named participants can publish times.
+type RecordedTrial = Trial &
+  (
+    | { timing?: never; runs: [] }
+    | {
+        timing: {
+          kind: "desktop" | "web-first" | "cli" | "diagnostic";
+          apps: string[];
+        };
+      }
+  );
 
 function publicTrial(record: RecordedTrial, base: string): Trial {
   const { timing, summary, method, source, images, scope, metric } = record;
+  const { graded } = record;
   const checks = { summary, method, source: base + source, images };
   // An absent trial lets older consumers fall back to unrelated studies.
   if (!timing) return { ...checks, unranked: true, runs: [] };
@@ -75,6 +117,7 @@ function publicTrial(record: RecordedTrial, base: string): Trial {
     ...checks,
     ...(scope && { scope }),
     ...(metric && { metric }),
+    ...(graded && { graded }),
     ...(timing.kind === "diagnostic" && { unranked: true }),
     runs: record.runs.filter(({ app }) => timing.apps.includes(app)),
   };
@@ -108,7 +151,7 @@ const docsNavigation: RecordedTrial = {
 };
 
 type Report = Omit<Fieldwork, "trial" | "additionalTrials"> & {
-  trial: RecordedTrial;
+  trial?: RecordedTrial;
   additionalTrials?: RecordedTrial[];
 };
 const reports: Partial<Record<string, Report>> = {
@@ -186,51 +229,44 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "openDAW kept all eight seconds of music and added **245 ms of silence** at the end. For a four-bar loop at 120 BPM in 4/4, trim to the music before repeating it.",
+        "openDAW and Helio **kept both MIDI edits** after we reopened each project. We raised one note a semitone and moved it half a beat later. The other 15 notes kept their pitch and position.",
       method:
-        "December 19–20, 2026 · In three openDAW 0.5.2 exports, the clip began two seconds in. Each WAV had 11,744 silent frames after the clip at 48 kHz. A separate four-second test added 151 ms, so check your own end point. We couldn’t verify Helio’s MIDI workflow and didn’t run Ableton Live.",
-      source: "media/README.md#what-changed-in-the-wav",
-      runs: [
-        {
-          app: "openDAW",
-          tasks: [
-            {
-              task: "Export a four-second 24-bit WAV from the start",
-              ms: [
-                297.381, 314.149, 304.699, 324.48, 341.254, 302.33, 295.253,
-                309.667,
-              ],
-              attempts: 8,
-            },
-            {
-              task: "Export a four-second 24-bit WAV with two seconds of leading silence",
-              ms: [346.436, 348.682, 355.339, 355.732, 340.802, 348.497],
-              attempts: 6,
-            },
-            {
-              task: "Mix until the Save button appears",
-              ms: [815.8053330000002, 821.6663749999998, 811.2011659999998],
-            },
-          ],
-        },
-      ],
+        "December 19–22, 2026 · openDAW Studio 0.5.2 kept all 16 velocities at 96 but left tempo and meter out of the region export. Helio 3.18 for Mac exported every velocity at 95. A separate openDAW WAV test added 245 ms of silence after eight seconds of music. We didn’t run Ableton Live.",
+      source: "media/README.md#editing-a-midi-note-in-opendaw-and-helio",
+      runs: [],
       images: [
         {
           app: "openDAW",
           src: "/store-preview/workflows/media-opendaw.webp",
           caption: "The waveform in openDAW starts one bar into the project.",
         },
+        {
+          app: "openDAW",
+          src: "/store-preview/workflows/opendaw-midi-reopen.webp",
+          caption:
+            "After reopening, the selected note in openDAW’s lower editor sits halfway between beats three and four of bar three.",
+        },
+        {
+          app: "Helio",
+          src: "/store-preview/workflows/helio-mac-pitch.webp",
+          caption: "The selected note in bar three moved from C5 to C-sharp 5.",
+        },
+        {
+          app: "Helio",
+          src: "/store-preview/workflows/helio-mac-position.webp",
+          caption:
+            "The same note starts half a beat later and keeps its original length.",
+        },
       ],
     },
     feedback: [
       {
         name: "Ableton Live",
-        period: "2013–2026",
+        period: "2005–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [13, 2, 4],
-          },
+          { label: "Hacker News", counts: [36, 19, 23] },
+          { label: "KVR Audio Forum", counts: [4, 7, 2] },
+          { label: "Personal blog", counts: [1, 1, 0] },
         ],
         takeaway:
           "Musicians like **Session View** for layering samples and trying arrangements before committing to a song structure. Real-time routing earns praise, though some find Live hard to learn or want smoother **MIDI editing** and conversion.",
@@ -240,26 +276,22 @@ const reports: Partial<Record<string, Report>> = {
         name: "openDAW",
         period: "2025–2026",
         sources: [
-          {
-            label: "GitHub",
-            counts: [0, 1, 21],
-          },
+          { label: "GitHub", counts: [0, 1, 21] },
+          { label: "KVR Audio Forum", counts: [0, 1, 0] },
         ],
         takeaway:
-          "One Linux user enjoyed **arranging sample loops**. GitHub issues overrepresent breakage, with recurring reports of **audio dropouts**, monitoring going silent and instrument settings or timing changing when projects are exported or reopened.",
+          "One Linux user enjoyed **arranging sample loops**. Bug reports describe **audio dropouts**, monitoring going silent and instrument settings or timing changing when projects are exported or reopened.",
         href: "opendaw.md",
       },
       {
         name: "Helio",
-        period: "2024–2026",
+        period: "2017–2026",
         sources: [
-          {
-            label: "GitHub",
-            counts: [0, 3, 21],
-          },
+          { label: "GitHub", counts: [0, 3, 21] },
+          { label: "Hacker News", counts: [0, 1, 1] },
         ],
         takeaway:
-          "Users appreciate **note-editing shortcuts** but want finer control over selection, rests and triplets. GitHub issues overrepresent failures, with recurring reports of **plugin scans** stalling, overlooking SoundFonts or needing to run again after restart.",
+          "Users appreciate **note-editing shortcuts** but want finer control over selection, rests and triplets. Bug reports describe **plugin scans** stalling, overlooking SoundFonts or needing to run again after restart.",
         href: "helio.md",
       },
     ],
@@ -301,8 +333,8 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "Permanent redaction",
           id: "permanent-redaction",
-          values: ["verified", "verified"],
-          note: "Both provide redaction tools for removing sensitive content before sharing a copy.",
+          values: ["verified", "partial"],
+          note: "Limited in PdfCraft: it removes the marked words but can delete a photo behind them. Compare each page with the original before you share a copy.",
           sources: [
             "https://helpx.adobe.com/acrobat/desktop/protect-documents/redact-pdfs/redacting-sanitizing.html",
             "https://github.com/storytold/pdfcraft#readme",
@@ -341,63 +373,12 @@ const reports: Partial<Record<string, Report>> = {
       ],
     },
     trial: {
-      scope:
-        "Both readers showed the same 15-page PDF. We kept six of 47 forward pairs and five of 28 return pairs. These warm, offline measurements include frame capture.",
-      metric: "PDF page navigation speed",
       summary:
         "PdfCraft **rotated just the first page** and kept all six lines of text in order. Acrobat required sign-in to edit the file.",
       method:
         "December 19–20, 2026 · In four checks with a three-page PDF, PdfCraft 0.23.2 turned the first page 90° clockwise and left the other two upright. We then tested three-page and 60-page PDFs six times each in the web editor. All 12 downloads kept the page count and text.",
       source: "office/README.md#pdf-page-rotation",
-      runs: [
-        {
-          app: "Adobe Acrobat",
-          tasks: [
-            {
-              task: "Next page",
-              ms: [32.236, 32.645, 31.989, 33.564, 32.882, 31.516],
-              attempts: 47,
-            },
-            {
-              task: "Previous page",
-              ms: [32.708, 34.275, 35.442, 33.333, 32.64],
-              attempts: 28,
-            },
-          ],
-        },
-        {
-          app: "PdfCraft",
-          tasks: [
-            {
-              task: "Next page",
-              ms: [61.817, 58.792, 72.965, 73.964, 59.148, 58.869],
-              attempts: 47,
-            },
-            {
-              task: "Previous page",
-              ms: [69.787, 76.563, 64.195, 65.114, 63.687],
-              attempts: 28,
-            },
-            {
-              task: "Open a three-page PDF",
-              ms: [439, 359, 370, 340, 448, 357],
-            },
-            { task: "Open a 60-page PDF", ms: [353, 355, 359, 350, 352, 304] },
-            {
-              task: "Rotate page one and save three pages",
-              ms: [609, 455, 400, 474, 421, 404],
-            },
-            {
-              task: "Rotate page one and save 60 pages",
-              ms: [760, 716, 583, 706, 582, 589],
-            },
-            {
-              task: "Rotate one page and save a PDF",
-              ms: [515, 514, 526, 522],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "PdfCraft",
@@ -459,7 +440,7 @@ const reports: Partial<Record<string, Report>> = {
         images: [
           {
             app: "Adobe Acrobat",
-            src: "/store-preview/workflows/acrobat-desktop.webp",
+            src: "/store-preview/workflows/acrobat-window.webp",
             caption:
               "Acrobat Pro shows station 01 on the first page of the 32-page field guide.",
           },
@@ -469,11 +450,11 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Adobe Acrobat",
-        period: "2015–2026",
+        period: "2009–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [7, 3, 9],
+            counts: [54, 78, 111],
           },
         ],
         takeaway:
@@ -494,7 +475,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "Users appreciate **smooth viewing** and a desktop option for occasional PDF work. GitHub issues skew toward breakage, with repeated reports of **soft text**, search arrows failing to advance and trouble saving filled or signed files.",
+          "Users appreciate **smooth viewing** and a desktop option for occasional PDF work. Bug reports describe **soft text**, search arrows failing to advance and trouble saving filled or signed files.",
         href: "pdfcraft.md",
       },
     ],
@@ -584,10 +565,13 @@ const reports: Partial<Record<string, Report>> = {
           name: "MP4 rendering",
           id: "mp4-rendering",
           values: ["verified", "unknown", "verified"],
-          note: "The HyperFrames command-line tool produced an MP4. We haven’t verified movie export from HyperFrames Studio in the Store. EffectCraft offers H.264 for MP4 and ProRes 4444 for transparent overlays.",
+          note: "We couldn’t verify MP4 export in the Store edition of HyperFrames Studio 0.10.42. Both attempts on our Mac stopped before rendering because Studio couldn’t download Chrome Headless Shell. The standalone command-line tool produced an MP4. EffectCraft offers H.264 for MP4 and ProRes 4444 for transparent overlays.",
           sources: [
             "https://helpx.adobe.com/after-effects/desktop/render-and-export/export-h-264-from-the-after-effects/exporting-h264-from-the-after-effects-render-queue.html",
-            "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/cli/src/server/studioServer.ts#L1228-L1242",
+            evidenceUrl.replace(
+              "/README.md",
+              "/fieldwork/media/README.md#hyperframes-studio-on-mac",
+            ),
             "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/crates/project/src/render_queue.rs#L518-L522",
           ],
         },
@@ -597,9 +581,9 @@ const reports: Partial<Record<string, Report>> = {
       timing: { kind: "diagnostic", apps: ["HyperFrames"] },
       metric: "Rendering a title with HyperFrames",
       summary:
-        "All three HyperFrames movies contained **96 frames**. We checked the title and color patches on every frame. In EffectCraft we checked a single still from each run.",
+        "All three movies from the HyperFrames command-line tool contained **96 frames**. We checked the title and color patches on every frame. In EffectCraft we checked a single still from each run.",
       method:
-        "December 19, 2026 · M2 Pro · HyperFrames CLI 0.10.42 used one worker at 24 fps. We decoded three four-second MP4s. In EffectCraft 0.26.0 we exported a PNG at one second and checked the same colors and title area. We didn’t test a full EffectCraft movie export. We didn’t run After Effects. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
+        "December 19, 2026 · M2 Pro · HyperFrames CLI 0.10.42 used one worker at 24 fps. We decoded three four-second MP4s. In EffectCraft 0.26.0’s web version we exported a PNG at one second and checked the same colors and title area. We didn’t test a full EffectCraft movie export. We didn’t run After Effects. Three runs per tested workflow on a shared Mac with uncontrolled background load. We didn’t compare speeds.",
       source: "media/README.md#titles-over-video",
       runs: [
         {
@@ -608,15 +592,6 @@ const reports: Partial<Record<string, Report>> = {
             {
               task: "Render a four-second MP4 with the CLI",
               ms: [3937.3948329593986, 3805.996458977461, 3788.5635829879902],
-            },
-          ],
-        },
-        {
-          app: "EffectCraft",
-          tasks: [
-            {
-              task: "Export one titled frame as PNG",
-              ms: [82.10462499999994, 81.26933400000007, 92.7667919999999],
             },
           ],
         },
@@ -685,7 +660,7 @@ const reports: Partial<Record<string, Report>> = {
         images: [
           {
             app: "Adobe After Effects",
-            src: "/store-preview/workflows/after-effects-desktop.webp",
+            src: "/store-preview/workflows/after-effects-window.webp",
             caption:
               "After Effects shows the opening frame and one video layer in the composition.",
           },
@@ -695,19 +670,17 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Adobe After Effects",
-        period: "2010–2026",
+        period: "2006–2026",
         sources: [
-          {
-            label: "Creative COW",
-            counts: [0, 2, 17],
-          },
-          {
-            label: "Hacker News",
-            counts: [1, 1, 1],
-          },
+          { label: "Adobe Community", counts: [1, 26, 54] },
+          { label: "Creative COW", counts: [2, 19, 43] },
+          { label: "Graphic Design Stack Exchange", counts: [0, 2, 4] },
+          { label: "Hacker News", counts: [7, 12, 10] },
+          { label: "Video Production Stack Exchange", counts: [0, 9, 6] },
+          { label: "Capterra", counts: [0, 5, 0] },
         ],
         takeaway:
-          "Artists value the **effects library** for rotation, particle animation and product shots. Troubleshooting posts describe **plugin errors** after upgrades, maps that ignore motion or transforms and difficulty getting precise control over complex movement.",
+          "Artists used the **effects library** for rotation, particle animation and product shots. Editors seeking help reported **preview glitches**, render failures and plugin errors after upgrades.",
         href: "adobe-after-effects.md",
       },
       {
@@ -724,7 +697,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "Users describe completing edits and short exports despite sluggish timelines or crashes. GitHub issues skew toward breakage, including **missing media** in apparently successful renders, **incorrect playback frames** and command windows repeatedly interrupting Windows users.",
+          "Users describe completing edits and short exports despite sluggish timelines or crashes. Bug reports describe **missing media** in apparently successful renders, **incorrect playback frames** and command windows repeatedly interrupting Windows users.",
         href: "hyperframes.md",
       },
       {
@@ -737,7 +710,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "GitHub issues overrepresent breakage and offer little evidence of recurring praise. Users report **missing layers** after vector imports, disappearing shapes or motion paths and **memory growth** during rendering that can exhaust available resources.",
+          "Bug reports describe **missing layers** after vector imports, disappearing shapes or motion paths and **memory growth** during rendering that can exhaust available resources.",
         href: "effectcraft.md",
       },
     ],
@@ -875,6 +848,7 @@ const reports: Partial<Record<string, Report>> = {
             label: "Hacker News",
             counts: [15, 5, 4],
           },
+          { label: "TrustRadius", counts: [11, 7, 1] },
         ],
         takeaway:
           "Teams used **funnels and cohorts** to explore how people used a product. Some struggled to build the right chart or found the jump in price steep when they outgrew the free plan.",
@@ -967,17 +941,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 19–20, 2026 · The heading and last item appeared in all five visits to the public checklist. We also checked the Store’s download rules separately. We haven’t restored a notebook in the app.",
       source: "notes/memos-transfer.md",
-      runs: [
-        {
-          app: "Memos",
-          tasks: [
-            {
-              task: "Open the signed-out timeline and display a memo",
-              ms: [200.33, 174.58, 201.42, 165.32, 206],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "Memos",
@@ -1073,6 +1037,9 @@ const reports: Partial<Record<string, Report>> = {
             label: "Hacker News",
             counts: [5, 2, 1],
           },
+          { label: "Lemmy", counts: [3, 1, 0] },
+          { label: "Zenn", counts: [1, 0, 0] },
+          { label: "avonture.be", counts: [1, 0, 0] },
         ],
         takeaway:
           "People liked capturing notes **without picking a folder**. Reports of connection problems came from the public demo and self-hosted installations. The Store edition saves notes on your Mac.",
@@ -1088,7 +1055,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Sidebar migration",
           id: "sidebar-migration",
           values: ["verified", "verified"],
-          note: "On Mac, Zen 1.26b reads the original Arc profile to rebuild Spaces, nonempty folders and pins. Deep folders can flatten. Favorites go to Essentials or overflow into pinned tabs. The Markdown export is for manual recovery.",
+          note: "On Mac, Zen 1.26b reads the original Arc profile to rebuild Spaces, nonempty folders and pins. Deep folders can flatten. Favorites go to Essentials or overflow into pinned tabs. Arc’s exported list of links is for manual recovery. We haven’t tested either since Arc shut down on December 22, 2026.",
           sources: [
             "https://resources.arc.net/hc/en-us/articles/25583851606039-How-Do-I-Export-My-Data-from-Arc",
             "https://github.com/zen-browser/desktop/blob/a9b6d24f890de22ec0ea6b547d278431a2c02ed1/src/zen/migration/ZenMigrationUtils.sys.mjs#L286-L497",
@@ -1098,7 +1065,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Separate sign-ins",
           id: "separate-sign-ins",
           values: ["verified", "verified"],
-          note: "Arc associates Spaces with profiles. Zen uses containers for additional Arc profiles. Check each sign-in after importing and assign different default containers to separate accounts.",
+          note: "Arc associated Spaces with profiles. Zen uses containers for additional Arc profiles. Check each sign-in after importing and assign different default containers to separate accounts.",
           sources: [
             "https://resources.arc.net/hc/en-us/articles/22513842649623-Arc-for-Windows-2023-2026-Release-Notes",
             "https://docs.zen-browser.app/user-manual/workspaces",
@@ -1128,7 +1095,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Link previews",
           id: "link-previews",
           values: ["verified", "verified"],
-          note: "Arc calls this Peek. Zen’s Glance opens external links over pinned tabs and lets you move them into a split.",
+          note: "Arc called this Peek. Zen’s Glance opens external links over pinned tabs and lets you move them into a split.",
           sources: [
             "https://resources.arc.net/hc/en-us/articles/22513842649623-Arc-for-Windows-2023-2026-Release-Notes",
             "https://docs.zen-browser.app/user-manual/glance",
@@ -1138,7 +1105,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Split tabs",
           id: "split-tabs",
           values: ["verified", "verified"],
-          note: "Both display pages side by side. Zen can show up to four tabs together.",
+          note: "Both were built to show pages side by side. Zen can show up to four tabs together.",
           sources: [
             "https://resources.arc.net/hc/en-us/articles/22513842649623-Arc-for-Windows-2023-2026-Release-Notes",
             "https://docs.zen-browser.app/user-manual/split-view",
@@ -1332,30 +1299,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 19–20, 2026 · We aligned all 384,000 samples in each of three SoundCraft 0.21.0 exports at 48 kHz. A separate four-second, 24-bit test showed the same level change at both start positions. Audacity stalled while checking plug-ins. We didn’t test WAV export in Audition.",
       source: "media/README.md#what-changed-in-the-wav",
-      runs: [
-        {
-          app: "SoundCraft",
-          tasks: [
-            {
-              task: "Export a four-second 24-bit WAV from the start",
-              ms: [
-                256.0, 246.544, 249.586, 260.557, 256.747, 252.251, 257.061,
-                246.349,
-              ],
-              attempts: 8,
-            },
-            {
-              task: "Export a four-second 24-bit WAV with two seconds of leading silence",
-              ms: [369.088, 368.902, 363.999, 363.393, 364.741, 368.664],
-              attempts: 6,
-            },
-            {
-              task: "Mix and download a stereo WAV",
-              ms: [626.8020830000005, 686.2432499999995, 680.417625],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "SoundCraft",
@@ -1425,16 +1369,17 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Adobe Audition",
-        period: "2008–2026",
+        period: "2006–2026",
         sources: [
-          {
-            label: "Creative COW",
-            counts: [0, 1, 13],
-          },
-          {
-            label: "Hacker News",
-            counts: [12, 5, 3],
-          },
+          { label: "Creative COW", counts: [0, 1, 13] },
+          { label: "Hacker News", counts: [12, 5, 3] },
+          { label: "Personal blog", counts: [1, 0, 0] },
+          { label: "DV Info Net", counts: [2, 0, 0] },
+          { label: "Sound on Sound", counts: [0, 2, 1] },
+          { label: "The Gear Page", counts: [1, 1, 0] },
+          { label: "Straight Dope", counts: [2, 1, 0] },
+          { label: "HomeRecording.com", counts: [0, 1, 0] },
+          { label: "Capterra", counts: [1, 6, 0] },
         ],
         takeaway:
           "Editors used **multitrack controls** to clean up speech and keep music on the beat. One musician built a vocal line by moving individual syllables, a painstaking job in an older version of Audition. Others had trouble separating voices or playing exported audio.",
@@ -1467,7 +1412,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "GitHub issues overrepresent breakage and provide little evidence of recurring praise. Musicians describe **plugin problems** ranging from failed loads to silent rendered tracks, plus difficulty disabling **live monitoring** while keeping a track armed.",
+          "In bug reports, musicians describe **plugin problems** ranging from failed loads to silent rendered tracks, plus difficulty disabling **live monitoring** while keeping a track armed.",
         href: "soundcraft.md",
       },
     ],
@@ -1550,27 +1495,17 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "CADCraft saved a **closed four-vertex polyline and a circle** in the DXF. Undo removed the circle. Redo restored the original file byte for byte.",
+        "On Mac, **Zoom Window** isolated the center mark on the practice plate. **Zoom Extents** brought back all four holes and the full border.",
       method:
-        "December 19, 2026 · Three exports from CADCraft 0.21.0 in Chromium were identical. We checked Undo and Redo separately. We didn’t test the desktop edition or AutoCAD.",
+        "December 22, 2026 · We opened the five-circle DXF in CADCraft 0.21.0 on an M2 Pro Mac. The opening and restored views matched pixel for pixel. We didn’t run AutoCAD.",
       source: "cad/README.md",
-      runs: [
-        {
-          app: "CADCraft",
-          tasks: [
-            {
-              task: "Draw a rectangle and circle, then save DXF",
-              ms: [5790.1, 5878.4, 5785.5],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "CADCraft",
           src: "/store-preview/workflows/cad-drawing.webp",
           caption:
-            "The rectangular outline and circle in CADCraft before saving.",
+            "A separate drawing in the web editor with a rectangular outline and one circle.",
         },
       ],
     },
@@ -1587,6 +1522,8 @@ const reports: Partial<Record<string, Report>> = {
             label: "Reddit",
             counts: [0, 0, 1],
           },
+          { label: "Capterra", counts: [2, 11, 1] },
+          { label: "TrustRadius", counts: [0, 1, 0] },
         ],
         takeaway:
           "Longtime users sped up **repetitive drawings with commands and scripts**. Others struggled to learn 3D modeling or keep older licenses working. These reports span several releases, including AutoCAD LT.",
@@ -1623,7 +1560,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "H.264 MP4 export",
           id: "h264-mp4-export",
           values: ["verified", "verified"],
-          note: "CapCut exports H.264 MP4. The Store build includes a fix for H.264 export. We verified three MP4 exports in a locally patched FilmCraft build. Try a short clip in your installed version.",
+          note: "CapCut exports H.264 MP4. FilmCraft 0.21.1 for Mac exported three playable MP4s. Its original web release failed this check. The Store build includes a fix that we tested locally.",
           sources: [
             "https://www.capcut.com/resource/how-to-compress-a-video-on-pc",
             evidenceUrl.replace(
@@ -1695,55 +1632,18 @@ const reports: Partial<Record<string, Report>> = {
       ],
     },
     trial: {
-      scope:
-        "We timed undo and redo on a three-second title. Six of seven offline rounds passed browser checks. Only one of those six passed the original whole-disk check. Timings include screenshot capture.",
       summary:
-        "FilmCraft’s MOV **kept the corrected caption and zooms**. Both builds produced the same MOV file.",
+        "FilmCraft for Mac **burned the corrected caption into the video**. The words stayed on screen for three seconds in both MP4 and MOV.",
       method:
-        "December 19, 2026 · We edited a caption in a four-second FilmCraft 0.21.1 project. All three MOV files played through all 96 frames. Our local build with the fix exported three MP4s. The original web release failed all three attempts. We didn’t test the packaged Store download or transfer the project to CapCut.",
-      source: "media/README.md#filmcraft-0211",
-      runs: [
-        {
-          app: "CapCut",
-          tasks: [
-            {
-              task: "Undo deleting a title",
-              ms: [101.581, 92.054, 90.036, 109.406, 108.072, 54.117],
-              attempts: 7,
-            },
-            {
-              task: "Redo deleting a title",
-              ms: [47.227, 39.325, 39.722, 47.558, 47.436, 38.771],
-              attempts: 7,
-            },
-          ],
-        },
-        {
-          app: "FilmCraft",
-          tasks: [
-            {
-              task: "Undo deleting a title",
-              ms: [48.418, 44.351, 44.482, 46.161, 47.604, 46.201],
-              attempts: 7,
-            },
-            {
-              task: "Redo deleting a title",
-              ms: [81.597, 59.314, 46.435, 43.182, 48.834, 46.064],
-              attempts: 7,
-            },
-            {
-              task: "Export a captioned MOV",
-              ms: [2725.491834, 2719.8655409999997, 4249.717916],
-            },
-          ],
-        },
-      ],
+        "December 22, 2026 · We reopened a four-second project in FilmCraft 0.21.1 for Mac. We checked all 96 frames of each export. With captions set to None, the words appeared in the preview but disappeared from the movie. We didn’t move the project into CapCut.",
+      source: "media/README.md#captions-in-filmcraft-for-mac",
+      runs: [],
       images: [
         {
           app: "FilmCraft",
-          src: "/store-preview/workflows/media-filmcraft.webp",
+          src: "/store-preview/workflows/filmcraft-mac-caption.webp",
           caption:
-            "FilmCraft shows the edited caption beneath the highlighted Mint button.",
+            "FilmCraft for Mac reopened the corrected caption on track C1. Its text and timing are still editable.",
         },
       ],
     },
@@ -1893,15 +1793,57 @@ const reports: Partial<Record<string, Report>> = {
       ],
     },
     trial: {
+      timing: { kind: "diagnostic", apps: ["ChatGPT", "Open WebUI"] },
+      metric: "Typing and undoing an unsent message",
       summary:
-        "Open WebUI **restored all three exchanges** in the same chat after a browser refresh.",
+        "The words appeared in a median of 54 ms in ChatGPT and 33 ms in Open WebUI. Undo took 34 ms and 19 ms respectively.",
+      scope:
+        "We measured only how soon the text changed on screen. We sent no messages and timed no model replies.",
       method:
-        "December 19, 2026 · We used scripted replies in standalone Open WebUI 0.14.3 and checked the saved chat after a refresh. The Store package uses 0.14.0. We didn’t test that build or ChatGPT.",
-      source: "dev/README.md",
+        "December 21, 2026 · M2 Pro · ChatGPT for Mac 26.1212.42035 in Temporary Chat and Store Open WebUI 0.14.0 running locally in Chrome Canary. We typed “harbor map” into an empty field and separately undid the whole edit. We checked the displayed text and the accessibility value. We kept six pairs per task and excluded three typing pairs for disk or paging activity.",
+      source: "dev/chat-editing.md",
       runs: [
         {
+          app: "ChatGPT",
+          tasks: [
+            {
+              task: "Type “harbor map”",
+              ms: [
+                53.748959, 59.375125, 39.759083, 43.358958, 55.217708,
+                56.291792,
+              ],
+              attempts: 9,
+            },
+            {
+              task: "Undo the draft",
+              ms: [
+                36.285166, 29.753334, 29.819083, 38.632125, 31.918541,
+                38.219042,
+              ],
+              attempts: 6,
+            },
+          ],
+        },
+        {
           app: "Open WebUI",
-          tasks: [{ task: "Show a scripted reply", ms: [223, 105, 85] }],
+          tasks: [
+            {
+              task: "Type “harbor map”",
+              ms: [
+                22.735625, 33.947542, 33.104834, 37.457125, 32.583917,
+                33.181166,
+              ],
+              attempts: 9,
+            },
+            {
+              task: "Undo the draft",
+              ms: [
+                19.803542, 39.852208, 17.727666, 19.162042, 35.047458,
+                14.082542,
+              ],
+              attempts: 6,
+            },
+          ],
         },
       ],
       images: [
@@ -1909,7 +1851,7 @@ const reports: Partial<Record<string, Report>> = {
           app: "Open WebUI",
           src: "/store-preview/workflows/dev-18785.webp",
           caption:
-            "The three order summaries after reloading Open WebUI. The replies came from a test script.",
+            "An earlier restore check in standalone Open WebUI 0.14.3. A script supplied these three replies. We used the Store edition for the typing test.",
         },
       ],
     },
@@ -2189,7 +2131,11 @@ const reports: Partial<Record<string, Report>> = {
       {
         name: "Conductor",
         period: "2025–2026",
-        sources: [{ label: "Hacker News", counts: [21, 6, 11] }],
+        sources: [
+          { label: "Hacker News", counts: [22, 7, 11] },
+          { label: "Personal blog", counts: [3, 1, 1] },
+          { label: "Substack", counts: [0, 1, 0] },
+        ],
         takeaway:
           "Developers used Conductor to give each agent its own worktree and copy local settings into each workspace. Some had trouble with Docker ports or with changes that spanned several repositories.",
         href: "conductor.md",
@@ -2197,7 +2143,11 @@ const reports: Partial<Record<string, Report>> = {
       {
         name: "T3 Code",
         period: "2026",
-        sources: [{ label: "Hacker News", counts: [20, 2, 3] }],
+        sources: [
+          { label: "Hacker News", counts: [26, 4, 5] },
+          { label: "Personal blog", counts: [5, 3, 0] },
+          { label: "note.com", counts: [0, 1, 0] },
+        ],
         takeaway:
           "Developers liked switching providers mid-conversation and snoozing threads to keep track of parallel work. Some missed desktop features or found the layout too rigid.",
         href: "t3-code.md",
@@ -2636,7 +2586,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 20, 2026 · Shared M4 Max · Chromium 159. We alternated which editor went first across six pairs. Import included file selection and each editor’s confirmation step. We then pasted the same expanded DBML. Timers ended after the expected diagram appeared plus two animation frames. The earlier December 19 tasks used different inputs and are shown separately.",
       scope:
-        "We ran six pairs in the hosted web editors on the same Mac. Import includes validation and confirmation. Both drew the expanded schema in about 0.56 seconds. The difference was smaller than our 10 ms polling interval. We didn’t time the installed Store package.",
+        "We ran six pairs in the hosted web editors on the same Mac. Import includes validation and confirmation. Both drew the expanded schema in about 0.56 seconds. We checked the diagram every 10 milliseconds, and the difference was smaller than that. We didn’t time the installed Store package. Speed isn’t graded, because a grade takes at least three jobs and we timed two.",
       source: "db/README.md#matched-schema-workflows",
       runs: [
         {
@@ -2822,10 +2772,9 @@ const reports: Partial<Record<string, Report>> = {
         name: "Dropbox",
         period: "2009–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [26, 9, 24],
-          },
+          { label: "Hacker News", counts: [77, 33, 52] },
+          { label: "MacRumors Forums", counts: [1, 0, 1] },
+          { label: "DEV Community", counts: [0, 1, 0] },
         ],
         takeaway:
           "People repeatedly praised **low-maintenance sync**, especially for password databases shared across computers and phones. Others encountered **conflicting copies** or left over storage and device limits. Some wanted more control over encryption.",
@@ -2937,119 +2886,12 @@ const reports: Partial<Record<string, Report>> = {
       },
     ],
     trial: {
-      local: localOffice.excel,
-      scope:
-        "The web test timed two keyboard selections in an open sheet. Four rounds per task passed. Capturing the selection took two screenshots in GridCraft and one in the other viewers.",
       summary:
         "Excel and GridCraft **kept all eight formulas** in the saved workbook. Changing one seasonal count by ten raised the annual total from 478 to 488.",
       method:
         "December 20, 2026 · We changed cell C6 from 148 to 158 in Excel for Mac 16.118 and GridCraft 0.20.0 in a browser. We checked five saved copies per editor. In a separate web test we could verify only four of seven Excel downloads. GridCraft missed digits when we typed too quickly and still showed unsaved changes after download. The Store edition of Univer Sheets can recalculate formulas but can’t save XLSX files.",
       source: "office/README.md#local-saves-and-exports",
-      runs: [
-        {
-          app: "Univer Sheets",
-          tasks: [
-            {
-              task: "Move from D10 to E10",
-              ms: [
-                41.45, 41.64337499999965, 30.653125000000728,
-                37.354458000001614,
-              ],
-              attempts: 19,
-            },
-            {
-              task: "Extend the selection to E11",
-              ms: [34.17, 26.78, 36.49674999999843, 33.38508400000137],
-              attempts: 10,
-            },
-          ],
-        },
-
-        {
-          app: "Microsoft Excel",
-          tasks: [
-            {
-              task: "Move from D10 to E10",
-              ms: [
-                17.96, 21.06379200000083, 5.7320829999989655, 5.622209000001021,
-              ],
-              attempts: 19,
-            },
-            {
-              task: "Extend the selection to E11",
-              ms: [16.95, 17.97, 11.650916999999026, 31.253834000002826],
-              attempts: 10,
-            },
-
-            {
-              task: "Change C6 and download a workbook copy",
-              attempts: 7,
-              ms: [1918, 1809, 2907, 1938],
-            },
-            {
-              task: "Paste, fill and verify all 54 cells",
-              attempts: 6,
-              ms: [4138, 4152, 4136, 4167],
-            },
-          ],
-        },
-        {
-          app: "GridCraft",
-          tasks: [
-            {
-              task: "Move from D10 to E10",
-              ms: [
-                198.05, 202.34304200000042, 198.96849999999904,
-                197.2196249999979,
-              ],
-              attempts: 19,
-            },
-            {
-              task: "Extend the selection to E11",
-              ms: [255.41, 262.08, 256.91958399999567, 256.78620900000533],
-              attempts: 10,
-            },
-
-            {
-              task: "Change one cell and save an XLSX",
-              attempts: 4,
-              ms: [795, 794, 795, 820],
-            },
-            ...sharedOffice.grid,
-          ],
-        },
-        {
-          app: "Univer Sheets Core",
-          tasks: [
-            {
-              task: "Paste the table and fill eight totals",
-              attempts: 4,
-              ms: [758, 755, 802, 827],
-            },
-            {
-              task: "Paste 24 rows",
-              ms: [66.1, 65.2, 69.4, 60.9, 62.9, 64.9],
-              attempts: 6,
-            },
-            {
-              task: "Edit and recalculate 24 rows",
-              ms: [71.5, 65.5, 74.9, 61.4, 63.0, 63.6],
-              attempts: 6,
-            },
-            {
-              task: "Paste 960 rows",
-              ms: [118.8, 118.5, 121.0, 121.9, 123.1, 119.7],
-              attempts: 6,
-            },
-            {
-              task: "Edit and recalculate 960 rows",
-              ms: [70.2, 70.9, 72.7, 65.5, 68.9, 67.8],
-              attempts: 6,
-            },
-            ...sharedOffice.univer,
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "Microsoft Excel",
@@ -3131,7 +2973,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "One developer built a **SQL spreadsheet** but needed substantial setup code. Almost all reports are upstream GitHub issues, which skew toward failures. Users describe **formulas pointing to the wrong rows** after sorting and results falling out of sync after inserting columns.",
+          "One developer built a **SQL spreadsheet** but needed substantial setup code. Bug reports describe **formulas pointing to the wrong rows** after sorting and results falling out of sync after inserting columns.",
         href: "univer-sheets.md",
       },
     ],
@@ -3275,27 +3117,17 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "FilmCraft’s **MOV preserved the zooms after a caption edit**. We haven’t checked whether the timeline reopens correctly in Final Cut Pro.",
+        "FilmCraft for Mac **kept our caption editable after we reopened the project**. Switching from H.264 to QuickTime reset captions to None and turned audio back on.",
       method:
-        "December 19, 2026 · We changed a caption in a four-second FilmCraft 0.21.1 project. All three MOV exports matched byte for byte and played at 24 frames per second. The Store build includes a fix for H.264 export. Our local build with the fix exported three MP4s. The original web release failed all three attempts. We didn’t test the packaged Store download.",
-      source: "media/README.md#filmcraft-0211",
-      runs: [
-        {
-          app: "FilmCraft",
-          tasks: [
-            {
-              task: "Export a captioned MOV",
-              ms: [2725.491834, 2719.8655409999997, 4249.717916],
-            },
-          ],
-        },
-      ],
+        "December 22, 2026 · We exported a silent four-second clip from FilmCraft 0.21.1 for Mac with each caption setting in MP4 and MOV. All six movies played through. We didn’t run Final Cut Pro or test an FCPXML round trip.",
+      source: "media/README.md#captions-in-filmcraft-for-mac",
+      runs: [],
       images: [
         {
           app: "FilmCraft",
-          src: "/store-preview/workflows/media-filmcraft.webp",
+          src: "/store-preview/workflows/filmcraft-mac-options.webp",
           caption:
-            "FilmCraft shows the edited caption beneath the highlighted Mint button.",
+            "In FilmCraft for Mac, expand Captions to choose whether to leave out the text, burn it into the movie or save it separately.",
         },
       ],
     },
@@ -3306,7 +3138,7 @@ const reports: Partial<Record<string, Report>> = {
         sources: [
           {
             label: "Mac App Store",
-            counts: [11, 6, 5],
+            counts: [194, 197, 685],
           },
           {
             label: "Hacker News",
@@ -3314,7 +3146,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "Reviewers say **straightforward controls** help them learn quickly and speed up everyday video and audio edits. Several report **multicam syncing** failures or crashes in version 13, alongside occasional freezes that require restarting.",
+          "Editors liked **trimming clips with the magnetic timeline** and cleaning up speech. Some had to relink missing media or retry exports. Reports span several versions, so older problems may no longer apply.",
         href: "final-cut-pro.md",
       },
       filmCraftFeedback,
@@ -3471,7 +3303,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "GitHub issues overrepresent bugs and offer little evidence of recurring praise. Reports describe **slow or misleading context menus**, awkward tab navigation and **dock display problems** during recording or remote sessions.",
+          "Bug reports describe **slow or misleading context menus**, awkward tab navigation and **dock display problems** during recording or remote sessions.",
         href: "rustyfiles.md",
       },
     ],
@@ -3485,50 +3317,35 @@ const reports: Partial<Record<string, Report>> = {
           id: "send-from-gmail",
           values: ["verified", "verified"],
           note: "Agent-Native Mail sends through your existing Gmail account. Your address stays the same.",
-          sources: [
-            "https://support.google.com/mail/answer/2819488?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
-          ],
+          sources: ["https://support.google.com/mail/answer/2819488?hl=en", ""],
         },
         {
           name: "Combined inbox",
           id: "combined-inbox",
-          values: ["verified", "verified"],
-          note: "Gmail’s mobile app offers All inboxes. Agent-Native Mail combines multiple Gmail accounts in its desktop inbox.",
-          sources: [
-            "https://support.google.com/mail/answer/6078445?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
-          ],
+          values: ["verified", "missing"],
+          note: "Gmail’s mobile app offers All inboxes. Agent-Native Mail shows one account at a time.",
+          sources: ["https://support.google.com/mail/answer/6078445?hl=en", ""],
         },
         {
           name: "Automatic filing",
           id: "automatic-filing",
           values: ["verified", "verified"],
           note: "Gmail filters use search criteria. Agent-Native Mail takes instructions in plain language to label or archive messages.",
-          sources: [
-            "https://support.google.com/mail/answer/6579?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
-          ],
+          sources: ["https://support.google.com/mail/answer/6579?hl=en", ""],
         },
         {
           name: "Keyboard shortcuts",
           id: "keyboard-shortcuts",
           values: ["verified", "verified"],
           note: "J, K, E and R carry over for navigation, archiving and replies. Enable keyboard shortcuts in Gmail first.",
-          sources: [
-            "https://support.google.com/mail/answer/6594?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
-          ],
+          sources: ["https://support.google.com/mail/answer/6594?hl=en", ""],
         },
         {
           name: "Search across accounts",
           id: "search-across-accounts",
-          values: ["unknown", "verified"],
-          note: "Gmail’s Multiple inboxes setting groups mail by search criteria. We couldn’t verify one web search across two accounts. Search each separately. In Agent-Native Mail, select both inboxes under Accounts and search once. If one account fails to respond, the results may be incomplete.",
-          sources: [
-            "https://support.google.com/mail/answer/9694882?hl=en",
-            "https://github.com/BuilderIO/agent-native/blob/ba8ae9568069da3ef9a730ed445c408920cb4a9b/templates/mail/server/lib/list-inbox-emails.ts#L116-L177",
-          ],
+          values: ["unknown", "missing"],
+          note: "Gmail’s Multiple inboxes setting groups mail by search criteria. We couldn’t verify one web search across two accounts. Agent-Native Mail searches the account you have open.",
+          sources: ["https://support.google.com/mail/answer/9694882?hl=en", ""],
         },
         {
           name: "Thread summaries",
@@ -3537,7 +3354,7 @@ const reports: Partial<Record<string, Report>> = {
           note: "Gmail offers summaries through Gemini on eligible accounts. Agent-Native Mail can summarize the thread you have open.",
           sources: [
             "https://support.google.com/mail/answer/14355636?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+            "",
           ],
         },
         {
@@ -3545,61 +3362,19 @@ const reports: Partial<Record<string, Report>> = {
           id: "message-labels",
           values: ["verified", "verified"],
           note: "Gmail lets you organize conversations with labels. Agent-Native Mail can apply them as part of a sorting rule.",
-          sources: [
-            "https://support.google.com/mail/answer/118708?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
-          ],
-        },
-      ],
-    },
-    trial: {
-      summary:
-        "We gave Agent-Native Mail three messages from the same sender across two simulated inboxes. It returned **two conversations** and kept the unread message with the right account. If an invitation shows only a first name, expand the header to check both addresses.",
-      method:
-        "December 19–20, 2026 · We tested the search action with simulated mailbox responses and checked a sample invitation in the reader separately. No live Gmail accounts were connected.",
-      source: "comms/mail-search.md",
-      runs: [
-        {
-          app: "Agent-Native Mail · reader component",
-          tasks: [
-            {
-              task: "Expand invitation details on Dec 20",
-              ms: [61.921, 62.438, 51.468, 66.116, 62.201, 61.281],
-            },
-            {
-              task: "Reveal sender and recipient on Dec 19",
-              ms: [
-                71.66491700000006, 77.42620799999986, 85.82458299999962,
-                51.48924999999963, 58.499665999999706,
-              ],
-            },
-          ],
-        },
-      ],
-      images: [
-        {
-          app: "Agent-Native Mail",
-          src: "/store-preview/workflows/comms-mail-before.webp",
-          caption:
-            "The invitation shows only the sender’s first name in the isolated Mail reader.",
-        },
-        {
-          app: "Agent-Native Mail",
-          src: "/store-preview/workflows/comms-mail-after.webp",
-          caption:
-            "Expanding the header reveals both addresses and the time of the invitation.",
+          sources: ["https://support.google.com/mail/answer/118708?hl=en", ""],
         },
       ],
     },
     feedback: [
       {
         name: "Gmail",
-        period: "2008–2026",
+        period: "2007–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [25, 10, 26],
-          },
+          { label: "Hacker News", counts: [72, 39, 73] },
+          { label: "SiteJabber", counts: [38, 33, 17] },
+          { label: "SoftwareSuggest", counts: [7, 11, 0] },
+          { label: "Product Hunt", counts: [2, 9, 0] },
         ],
         takeaway:
           "Users relied on **search, labels and filters** to manage large inboxes. Some rarely saw spam, while others found scams in their inbox or had to rescue legitimate messages from the spam folder.",
@@ -3618,7 +3393,7 @@ const reports: Partial<Record<string, Report>> = {
           note: "Agent-Native Calendar writes events to Google Calendar, so your team can keep its existing calendars.",
           sources: [
             "https://support.google.com/calendar/answer/72143?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar#features",
+            "",
           ],
         },
         {
@@ -3628,7 +3403,7 @@ const reports: Partial<Record<string, Report>> = {
           note: "Google lets you embed a booking page on a website. Agent-Native Calendar provides a public link for each booking page.",
           sources: [
             "https://support.google.com/calendar/answer/11608416?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar#features",
+            "",
           ],
         },
         {
@@ -3638,7 +3413,7 @@ const reports: Partial<Record<string, Report>> = {
           note: "Both let you set a weekly schedule. Check the time zone before sharing a link across offices.",
           sources: [
             "https://support.google.com/calendar/answer/10729749?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar#features",
+            "",
           ],
         },
         {
@@ -3648,17 +3423,17 @@ const reports: Partial<Record<string, Report>> = {
           note: "Both accept custom fields, so you can ask for a project brief when someone books.",
           sources: [
             "https://support.google.com/calendar/answer/10729749?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar#features",
+            "",
           ],
         },
         {
           name: "Co-hosts",
           id: "co-hosts",
-          values: ["verified", "verified"],
-          note: "Agent-Native Calendar checks a required co-host’s busy times. For both sets of working hours to apply, add each other to your calendar views and save your hours. In Google, include the co-host’s calendar in conflict checks.",
+          values: ["verified", "unknown"],
+          note: "In Google, include the co-host’s calendar in conflict checks. We couldn’t confirm co-hosts in Agent-Native Calendar.",
           sources: [
             "https://support.google.com/calendar/answer/16287054?hl=en",
-            "https://github.com/BuilderIO/agent-native/blob/6283471f7acc1e9df827384fc233993a8a7dc1fc/templates/calendar/server/lib/booking-host-availability.ts#L57-L105",
+            "",
           ],
         },
         {
@@ -3668,93 +3443,18 @@ const reports: Partial<Record<string, Report>> = {
           note: "Both support working locations. Google limits the feature to eligible Workspace accounts.",
           sources: [
             "https://support.google.com/calendar/answer/18616218?hl=en",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar#features",
+            "",
           ],
         },
         {
           name: "Calendar subscriptions",
           id: "calendar-subscriptions",
           values: ["verified", "verified"],
-          note: "Agent-Native Calendar shows subscribed ICS events as read-only. A subscription alone won’t block bookings. To reserve the time, mark it Busy on your connected primary Google calendar.",
+          note: "Both can show a calendar you subscribe to. Subscribed calendars are read-only.",
           sources: [
             "https://support.google.com/calendar/answer/37100?hl=en",
-            "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/templates/calendar/server/handlers/bookings.ts#L709-L906",
+            "",
           ],
-        },
-      ],
-    },
-    trial: {
-      scope:
-        "We compared Google’s public calendar embed with an Agent-Native Calendar month view seeded with the same nine U.S. holidays. Six pairs passed for each task.",
-      metric: "Calendar navigation speed",
-      summary:
-        "Agent-Native Calendar found **two, four, then two** shared half-hour starts on March 8, 15 and 29, 2027. Los Angeles and London change their clocks on different Sundays.",
-      method:
-        "December 20, 2026 · We checked the scheduling code offline with two hosts and simulated calendars. On March 15, one meeting and ten minutes of padding on each side left one opening. We didn’t publish a booking page or test Google’s live scheduler.",
-      source: "comms/meeting-times.md",
-      runs: [
-        {
-          app: "Google Calendar",
-          tasks: [
-            {
-              task: "Go to December and back",
-              ms: [588.974, 107.188, 118.823, 108.004, 108.477, 103.742],
-              attempts: 11,
-            },
-            {
-              task: "Open and close Thanksgiving Day",
-              ms: [1133.402, 1125.371, 1129.749, 1123.406, 1131.375, 1129.685],
-              attempts: 9,
-            },
-          ],
-        },
-        {
-          app: "Agent-Native Calendar",
-          tasks: [
-            {
-              task: "Go to December and back",
-              ms: [183.859, 171.4, 182.11, 179.091, 173.395, 186.094],
-              attempts: 11,
-            },
-            {
-              task: "Open and close Thanksgiving Day",
-              ms: [193.521, 190.199, 180.424, 192.17, 198.725, 184.265],
-              attempts: 9,
-            },
-          ],
-        },
-        {
-          app: "Agent-Native Calendar · search component",
-          tasks: [
-            {
-              task: "Search for design on Dec 20",
-              ms: [351.61, 341.89, 348.021, 350.191, 350.744, 344.293],
-            },
-            {
-              task: "Find the design review on Dec 19",
-              ms: [
-                367.0241670000005, 329.7138330000007, 334.5383329999995,
-                328.98145899999963, 336.68316699999923,
-              ],
-            },
-          ],
-        },
-        {
-          app: "Agent-Native Calendar · week view component",
-          tasks: [
-            {
-              task: "Open event details in the week view",
-              ms: [108.107, 88.642, 87.028, 87.86, 106.658, 73.122],
-            },
-          ],
-        },
-      ],
-      images: [
-        {
-          app: "Agent-Native Calendar",
-          src: "/store-preview/workflows/comms-calendar.webp",
-          caption:
-            "The isolated search view shows the matching review at 9:30 a.m. on November 4.",
         },
       ],
     },
@@ -4115,74 +3815,69 @@ const reports: Partial<Record<string, Report>> = {
       ],
     },
     trial: {
-      metric: "Photo panning speed",
-      scope:
-        "We moved an already loaded image 120 pixels left and back. The viewers used different pictures and zoom levels. These times cover panning only.",
       summary:
         "The Rank sharpness mod **put the sharper photo first** in a simulated row.",
       method:
         "December 19, 2026 · In all five checks the Immich mod put the sharp photo first, the blurred copy second and the unreadable file last. It kept our original selection and restored the original order when we turned it off. We used a simulated gallery without an Immich server.",
       source: "visual/README.md#what-worked",
-      runs: [
-        {
-          app: "Google Photos",
-          tasks: [
-            {
-              task: "Pan left 120 pixels",
-              ms: [51.2, 51.2, 51.4, 50, 50, 50.1],
-              attempts: 8,
-            },
-            {
-              task: "Pan back to center",
-              ms: [48.9, 50, 50, 48.9, 50, 50],
-              attempts: 8,
-            },
-            {
-              task: "Open a wallpaper in the shared album",
-              ms: [516.4, 515, 515.4, 516.4, 517.1, 514.6],
-            },
-            {
-              task: "Show the next wallpaper",
-              ms: [345.6, 347.5, 330.7, 340.6, 341.1, 342.2],
-            },
-          ],
-        },
-        {
-          app: "Immich",
-          tasks: [
-            {
-              task: "Pan left 120 pixels",
-              ms: [32.8, 27.1, 29.6, 21, 20.6, 30],
-              attempts: 8,
-            },
-            {
-              task: "Pan back to center",
-              ms: [26.4, 20.3, 38.7, 34.5, 23.3, 35.6],
-              attempts: 8,
-            },
-          ],
-        },
-        {
-          app: "Rank sharpness mod only",
-          tasks: [
-            {
-              task: "Rank three supplied entries",
-              ms: [82.5, 69.5, 50.1, 74.1, 64.4],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [],
     },
+    additionalTrials: [
+      {
+        timing: { kind: "diagnostic", apps: ["Google Photos", "Immich"] },
+        metric: "Confirmed navigation between photos",
+        scope:
+          "We timed the arrow key until both the image and the active photo in the viewer matched. The picture was already visible in the previous capture. These times include the extra check and don’t measure when the picture first appeared.",
+        summary:
+          "Moving forward and back took **65 ms and 63 ms** with local Immich, compared with **367 ms and 362 ms** in a shared Google Photos album. Both photos were already loaded. The local and hosted setups differ, so we left speed ungraded.",
+        method:
+          "December 21, 2026 · Apple M2 Pro · Chromium Headless Shell 156.0.8078.4. We used the same two originals in the signed-out Google Photos web viewer and a local server running upstream Immich 3.4.3 outside the Store. We kept three of six pairs in each direction and excluded the rest for paging or disk activity.",
+        source: "visual/photo-navigation.md",
+        runs: [
+          {
+            app: "Google Photos",
+            tasks: [
+              {
+                task: "Show the next photo",
+                ms: [367.029416, 362.120458, 377.681875],
+                attempts: 6,
+              },
+              {
+                task: "Return to the previous photo",
+                ms: [361.758666, 361.586542, 360.975541],
+                attempts: 6,
+              },
+            ],
+          },
+          {
+            app: "Immich",
+            tasks: [
+              {
+                task: "Show the next photo",
+                ms: [65.854917, 60.904459, 65.317208],
+                attempts: 6,
+              },
+              {
+                task: "Return to the previous photo",
+                ms: [63.090625, 62.931541, 61.663792],
+                attempts: 6,
+              },
+            ],
+          },
+        ],
+        images: [],
+      },
+    ],
     feedback: [
       {
         name: "Google Photos",
         period: "2015–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [16, 12, 19],
-          },
+          { label: "Hacker News", counts: [47, 27, 52] },
+          { label: "Lemmy", counts: [3, 1, 4] },
+          { label: "Blog", counts: [0, 1, 1] },
+          { label: "DEV Community", counts: [0, 0, 1] },
         ],
         takeaway:
           "People liked **finding old photos quickly** and sharing albums across devices. Moving a large library elsewhere was harder. Some had trouble getting original files back in the form they wanted.",
@@ -4192,13 +3887,12 @@ const reports: Partial<Record<string, Report>> = {
         name: "Immich",
         period: "2023–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [34, 13, 5],
-          },
+          { label: "Hacker News", counts: [99, 50, 13] },
+          { label: "Blog", counts: [7, 7, 0] },
+          { label: "Lemmy", counts: [13, 14, 1] },
         ],
         takeaway:
-          "People liked **keeping family photos on their own hardware** while still searching and browsing from a phone. Several reported problems with large iPhone uploads or syncing from outside their home network.",
+          "People liked **keeping a photo library on their own hardware** and sharing albums with family. Some struggled with large imports, syncing away from home or keeping the server running through upgrades.",
         href: "immich.md",
       },
     ],
@@ -4381,7 +4075,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "One developer built a **SQL spreadsheet** but needed substantial setup code. Almost all reports are upstream GitHub issues, which skew toward failures. Users describe **formulas pointing to the wrong rows** after sorting and results falling out of sync after inserting columns.",
+          "One developer built a **SQL spreadsheet** but needed substantial setup code. Bug reports describe **formulas pointing to the wrong rows** after sorting and results falling out of sync after inserting columns.",
         href: "univer-sheets.md",
       },
     ],
@@ -4464,55 +4158,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 19–20, 2026 · In Chromium, 160 of 307,200 pixels differed between the original and the VectorCraft 0.25.3 export. In SVG-Edit 7.5.0, the optional Merge shades mod reduced 11 colors to six and kept the corners editable. Undo restored all 11 colors. In a separate test, both editors preserved the bounds of all four shapes after a move.",
       source: "visual/README.md#what-worked",
-      runs: [
-        {
-          app: "VectorCraft",
-          tasks: [
-            {
-              task: "Import a four-shape SVG",
-              ms: [241.9, 274.4, 280.9, 283, 276.2, 388.9],
-            },
-            {
-              task: "Move one rectangle 10 pixels",
-              ms: [422.2, 466.6, 459.9, 449.3, 415.1, 615.7],
-            },
-            {
-              task: "Save the edited SVG",
-              ms: [34.3, 69.6, 44.9, 67.8, 101.8, 40.4],
-            },
-            {
-              task: "Save a 12-shape SVG",
-              ms: [42.8, 34.8, 60, 51.6, 31.1],
-            },
-          ],
-        },
-        {
-          app: "SVG-Edit",
-          tasks: [
-            {
-              task: "Import a four-shape SVG",
-              ms: [59.5, 55, 58, 54.8, 58.4, 57.3],
-            },
-            {
-              task: "Move one rectangle 10 pixels",
-              ms: [32.1, 33.3, 33.4, 33.3, 33.3, 33.3],
-            },
-            {
-              task: "Save the edited SVG",
-              ms: [41.6, 32.1, 29.3, 29.3, 33.9, 28.4],
-            },
-          ],
-        },
-        {
-          app: "SVG-Edit with Merge shades",
-          tasks: [
-            {
-              task: "Apply the previewed colors",
-              ms: [65.6, 64.4, 60.1, 68.5, 70.6],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "VectorCraft",
@@ -4581,7 +4227,7 @@ const reports: Partial<Record<string, Report>> = {
         images: [
           {
             app: "Adobe Illustrator",
-            src: "/store-preview/workflows/illustrator-selection.webp",
+            src: "/store-preview/workflows/illustrator-window.webp",
             caption:
               "Illustrator shows handles around the selected square. The Transform panel lists its width and height as 100 points each.",
           },
@@ -4616,7 +4262,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "One tester praised **familiar Illustrator controls**. Another preferred VectorCraft despite faster path effects in Inkscape. Most accounts were issue reports, including problems with pasted text, curve handles and PDF exports.",
+          "One tester praised **familiar Illustrator controls**. Another preferred VectorCraft despite faster path effects in Inkscape. Bug reports describe problems with pasted text, curve handles and PDF exports.",
         href: "vectorcraft.md",
       },
       {
@@ -4629,7 +4275,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "All the accounts came from GitHub issues. **Editing paths and ungrouping imported artwork** caused problems for several people. These reports highlight what to test on your own files, without showing how common failures are.",
+          "In bug reports, several people had trouble **editing paths and ungrouping imported artwork**.",
         href: "svg-edit.md",
       },
     ],
@@ -4706,17 +4352,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 19, 2026 · We exported the magazine from DesignCraft 0.22.0 in Chrome and checked the page count and extracted text page by page.",
       source: "visual/README.md",
-      runs: [
-        {
-          app: "DesignCraft",
-          tasks: [
-            {
-              task: "Export a four-page magazine",
-              ms: [205.9, 157.1, 158.8, 155.8, 148.8],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "DesignCraft",
@@ -4781,7 +4417,7 @@ const reports: Partial<Record<string, Report>> = {
         images: [
           {
             app: "Adobe InDesign",
-            src: "/store-preview/workflows/indesign-desktop.webp",
+            src: "/store-preview/workflows/indesign-window.webp",
             caption:
               "InDesign shows selection handles around the center square in the nine-frame IDML layout.",
           },
@@ -4881,56 +4517,18 @@ const reports: Partial<Record<string, Report>> = {
       ],
     },
     trial: {
-      scope:
-        "We adjusted the same open JPEG in Lightroom web and LightCraft. A single click raised exposure by 1.00 EV in Lightroom and 0.99 EV in LightCraft. A double-click reset both to zero.",
-      metric: "Exposure adjustment speed",
       summary:
-        "LightCraft **kept the five-star rating** in resized JPEGs. We couldn’t recover the Pick flag, so use stars to pass selections to another editor.",
+        "LightCraft for Mac **kept the five-star rating and Pick flag** after a restart. Only the stars traveled with our resized JPEG.",
       method:
-        "December 19, 2026 · We marked a 3,900 × 3,900 photo as a Pick and gave it five stars in LightCraft 0.22.0. All five 2,048 × 2,048 JPEG exports matched byte for byte. The exported XMP metadata contained the rating but no Pick field. We didn’t test how Lightroom imports those ratings.",
-      source: "visual/README.md#what-worked",
-      runs: [
-        {
-          app: "Adobe Lightroom",
-          tasks: [
-            {
-              task: "Raise exposure one stop",
-              ms: [34.01, 41.5, 36.73, 28.58, 34.46, 27.93],
-              attempts: 10,
-            },
-            {
-              task: "Reset exposure",
-              ms: [33.35, 37.53, 35.05, 35.8, 35.76, 34.23],
-              attempts: 10,
-            },
-          ],
-        },
-        {
-          app: "LightCraft",
-          tasks: [
-            {
-              task: "Raise exposure one stop",
-              ms: [271.63, 292.38, 299.41, 288.69, 279.33, 271.63],
-              attempts: 10,
-            },
-            {
-              task: "Reset exposure",
-              ms: [249.73, 284.66, 268.62, 266.96, 277.7, 252.44],
-              attempts: 10,
-            },
-            {
-              task: "Export a 2,048 px JPEG",
-              ms: [716.1, 645.5, 666.7, 653.1, 738.1],
-            },
-          ],
-        },
-      ],
+        "December 22, 2026 · We exported a 3,900 × 3,900 photo from LightCraft 0.22.0 for Mac with Metadata set to All. The 2,048 × 2,048 JPEG contained a rating of 5 in both EXIF and XMP. We found no Pick field or sidecar. We didn’t test how Lightroom imports the rating.",
+      source: "visual/README.md#keeping-a-rating-in-a-resized-jpeg",
+      runs: [],
       images: [
         {
           app: "LightCraft",
           src: "/store-preview/workflows/visual-light-dialog.webp",
           caption:
-            "The export dialog shows the resize setting and the option to remove metadata. Photo by NASA / Buzz Aldrin, Apollo 11.",
+            "LightCraft’s browser export dialog shows the resize and metadata options. Photo by NASA / Buzz Aldrin, Apollo 11.",
         },
       ],
     },
@@ -4992,17 +4590,13 @@ const reports: Partial<Record<string, Report>> = {
         name: "Adobe Lightroom",
         period: "2013–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [22, 9, 11],
-          },
-          {
-            label: "Reddit",
-            counts: [2, 0, 0],
-          },
+          { label: "Hacker News", counts: [25, 11, 11] },
+          { label: "Reddit", counts: [2, 0, 0] },
+          { label: "Mac App Store", counts: [33, 56, 111] },
+          { label: "Personal blog", counts: [0, 1, 0] },
         ],
         takeaway:
-          "Photographers liked **finding and editing RAW files** in one place. Large catalogs divided opinion, particularly over search and speed. The reports cover several versions, including Lightroom Classic.",
+          "Photographers liked **finding and editing RAW files** in one place. Some used noise reduction to rescue low-light shots. Others lost edits after a crash or struggled to move photos between local storage and the cloud. Older reports include Lightroom Classic.",
         href: "adobe-lightroom.md",
       },
       {
@@ -5056,7 +4650,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Trim recordings",
           id: "trim-recordings",
           values: ["verified", "verified"],
-          note: "Both trim unwanted footage. Loom also documents stitching multiple clips into one walkthrough.",
+          note: "Both let you trim a recording. Loom also documents stitching multiple clips into one walkthrough.",
           sources: [
             "https://www.loom.com/products/desktop-screen-recorder",
             "https://github.com/BuilderIO/agent-native/tree/main/templates/clips#features",
@@ -5095,58 +4689,12 @@ const reports: Partial<Record<string, Report>> = {
       ],
     },
     trial: {
-      metric: "Video playback speed",
-      scope:
-        "Both players streamed the same one-minute video. **Loom reached the 30-second mark sooner in all six pairs.** The playback start times overlapped.",
       summary:
-        "Clips kept **both captions and all four timestamps** when we supplied matching SRT and WebVTT files. When the captions overlapped, the first ended as soon as the second began.",
+        "The Clips template kept **both captions and all four timestamps** when we supplied matching SRT and WebVTT files. When the captions overlapped, the first ended as soon as the second began.",
       method:
         "December 19–20, 2026 · Eight offline checks covered the Clips import parser with a four-second video duration. In a separate export check, all ten SRT downloads matched our five-caption file byte for byte. We supplied the text and didn’t test speech recognition.",
       source: "comms/caption-import.md",
-      runs: [
-        {
-          app: "Loom",
-          tasks: [
-            {
-              task: "Start playback",
-              ms: [257.18, 218.3, 212.29, 229.34, 230.82, 257.75],
-              attempts: 8,
-            },
-            {
-              task: "Seek to 30 seconds",
-              ms: [236.24, 173.9, 192.21, 192.24, 159.31, 158.87],
-              attempts: 8,
-            },
-          ],
-        },
-        {
-          app: "Agent-Native Clips",
-          tasks: [
-            {
-              task: "Start playback",
-              ms: [213.51, 229.34, 229.62, 211.83, 230.68, 212.42],
-              attempts: 8,
-            },
-            {
-              task: "Seek to 30 seconds",
-              ms: [309.07, 223.13, 224.61, 198.4, 191.28, 190.16],
-              attempts: 8,
-            },
-          ],
-        },
-        {
-          app: "Agent-Native Clips · transcript component",
-          tasks: [
-            {
-              task: "Download and read captions",
-              ms: [
-                74.66012499999943, 25.142040999999153, 26.137040999999954,
-                27.952499999999418, 36.593666999999186,
-              ],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "Agent-Native Clips",
@@ -5159,15 +4707,14 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Loom",
-        period: "2017–2025",
+        period: "2017–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [19, 7, 7],
-          },
+          { label: "Hacker News", counts: [42, 13, 14] },
+          { label: "G2 via Capterra", counts: [4, 37, 0] },
+          { label: "Personal blog", counts: [1, 1, 0] },
         ],
         takeaway:
-          "One developer shared a **three-minute walkthrough** of a pull request and got approval a few hours later. Others found video updates **harder to skim and search** than written notes. One person usually skimmed a coworker’s transcript instead of watching the video.",
+          "People used **short walkthroughs** to show bugs and review code. One developer got a pull request approved hours after sharing a three-minute video. Some viewers found videos harder to skim than written notes and relied on **transcripts and chapters**. Others reported slow processing or trouble finding older clips.",
         href: "loom.md",
       },
     ],
@@ -5341,7 +4888,7 @@ const reports: Partial<Record<string, Report>> = {
         timing: { kind: "diagnostic", apps: ["Lucidchart", "Graphviz Online"] },
         metric: "Finding a field and restoring the full diagram",
         scope:
-          "Both apps revealed the same fields in about 0.6 seconds. Graphviz Online restored the full diagram in 187 ms versus 569 ms in Lucidchart. This separate two-app study does not determine the four-app speed grade.",
+          "Both apps revealed the same fields in about 0.6 seconds. Graphviz Online restored the full diagram in 187 ms versus 569 ms in Lucidchart. We timed only these two apps on these tasks.",
         summary:
           "We moved each diagram 835 pixels left and 240 up to reveal Schedules and its Target date. For the second task, we started with Schedule history clipped and checked that all three entities, nine attributes and two relationships came back into view.",
         method:
@@ -5398,23 +4945,7 @@ const reports: Partial<Record<string, Report>> = {
       },
       dedicatedFeedback("Mermaid Live Editor"),
       drawDBFeedback,
-      {
-        name: "Graphviz Online",
-        period: "2016–2025",
-        sources: [
-          {
-            label: "GitHub",
-            counts: [3, 5, 8],
-          },
-          {
-            label: "Hacker News",
-            counts: [4, 0, 0],
-          },
-        ],
-        takeaway:
-          "Users liked **trying DOT changes and sharing a graph by URL**. Most accounts came from the issue tracker, including older reports of large graphs failing to render or looking different from local output.",
-        href: "graphviz-online.md",
-      },
+      graphvizOnlineFeedback,
     ],
   },
   manus: {
@@ -5494,39 +5025,12 @@ const reports: Partial<Record<string, Report>> = {
       ],
     },
     trial: {
-      metric: "Prompt editing speed",
-      scope:
-        "Both editors responded in about 25–30 ms. **The medians differed by less than a millisecond** on both tasks. We didn’t send a prompt or time an AI response.",
       summary:
         "We tested the signed-out Manus prompt box and OpenClaw’s local editor with its gateway disconnected.",
       method:
         "December 20, 2026 · We pasted and deleted text in Manus web and OpenClaw Control UI 2026.12.13. Both editors displayed the expected text and restored the placeholder after deletion. We didn’t send either prompt.",
       source: "dev/README.md",
-      runs: [
-        {
-          app: "Manus",
-          tasks: [
-            {
-              task: "Paste a prompt",
-              ms: [29.5, 27.3, 29.8, 30.1, 29.4, 30.1],
-            },
-            {
-              task: "Clear the selected prompt",
-              ms: [23.1, 26.8, 25.5, 19, 21, 31.5],
-            },
-          ],
-        },
-        {
-          app: "OpenClaw",
-          tasks: [
-            { task: "Paste a prompt", ms: [30.2, 28.8, 30.4, 30.2, 30.4, 30] },
-            {
-              task: "Clear the selected prompt",
-              ms: [17.7, 25.2, 23.8, 22.5, 30.9, 27.4],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [],
     },
     additionalTrials: [
@@ -5593,7 +5097,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "Two mixed reports praised **research and PDF creation**. All 17 Trustpilot reports were negative, often about **credits running out** or refunds. OpenClaw’s sample came entirely from Hacker News, so the scores reflect different audiences.",
+          "Some people praised **research and PDF creation**. Others complained about **credits running out** or refunds.",
         href: "manus.md",
       },
       {
@@ -5681,7 +5185,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "ComfyUI saved **three 960 × 540 PNGs**. Red turned cyan, green turned magenta and blue turned yellow. Every pixel matched the expected color.",
       method:
-        "December 19, 2026 · M4 Max, macOS 27.2 · We used four built-in nodes in ComfyUI 0.49.0 on CPU to create, invert, resize and save solid colors. This separate workflow needed no model weights. We didn’t run Midjourney.",
+        "December 19, 2026 · M4 Max, macOS 27.2 · We used four built-in nodes in ComfyUI 0.49.0 on CPU to create, invert, resize and save solid colors. This checks pixel accuracy without an image model. We left speed ungraded because Midjourney’s terms prohibit the automated input we use for timing.",
       source: "dev/README.md",
       runs: [],
       images: [
@@ -5800,52 +5304,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 19–20, 2026 · We read the same event plan in AppFlowy’s public viewer and a Markdown recreation in StackEdit Reader. We could not open that event plan in Notion. With StackEdit 5.15.4 we also checked Markdown rendering, a 100-paragraph paste and five undos. The Typora guide shares these checks.",
       source: "notes/README.md#reading-an-event-plan",
-      runs: [
-        {
-          app: "AppFlowy",
-          tasks: [
-            {
-              task: "Scroll to the final instruction",
-              ms: [158.87, 180.75, 167.93, 161.42, 183.54, 182.4],
-              attempts: 9,
-            },
-            {
-              task: "Scroll back to the title",
-              ms: [214.84, 201.67, 198.73, 198.95, 200.67, 198.59],
-              attempts: 9,
-            },
-          ],
-        },
-
-        {
-          app: "StackEdit",
-          tasks: [
-            {
-              task: "Scroll to the final instruction",
-              ms: [145.74, 148.59, 150.12, 134.07, 148.75, 137.64],
-              attempts: 9,
-            },
-            {
-              task: "Scroll back to the title",
-              ms: [129.09, 133.28, 133.42, 130.61, 134.37, 134.82],
-              attempts: 9,
-            },
-
-            {
-              task: "Paste and verify 100 paragraphs",
-              ms: [125.05, 128.59, 128.24, 128.3, 128.46, 127.94],
-            },
-            {
-              task: "Undo five insertions and verify text",
-              ms: [187.62, 183.46, 171.9, 176.33, 180.84, 179.84],
-            },
-            {
-              task: "Replace welcome text and render Markdown",
-              ms: [169.37, 119.8, 151.33, 140.33, 117.8],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "StackEdit",
@@ -5914,10 +5373,9 @@ const reports: Partial<Record<string, Report>> = {
         name: "Notion",
         period: "2016–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [15, 21, 13],
-          },
+          { label: "Hacker News", counts: [68, 93, 71] },
+          { label: "SoftwareSuggest", counts: [0, 11, 0] },
+          { label: "Product Hunt", counts: [1, 11, 0] },
         ],
         takeaway:
           "Users valued **flexible blocks** for collecting notes, links and project documents in one place. **Slow loading**, especially on phones, pushed some toward other apps for quick notes. Search also frustrated regular users.",
@@ -5927,36 +5385,17 @@ const reports: Partial<Record<string, Report>> = {
         name: "AppFlowy",
         period: "2024–2026",
         sources: [
-          {
-            label: "GitHub",
-            counts: [1, 1, 17],
-          },
-          {
-            label: "Hacker News",
-            counts: [0, 1, 1],
-          },
+          { label: "GitHub", counts: [1, 1, 17] },
+          { label: "Hacker News", counts: [0, 1, 1] },
+          { label: "AlternativeTo", counts: [1, 0, 2] },
+          { label: "Personal blog", counts: [0, 1, 0] },
+          { label: "Medium", counts: [0, 1, 0] },
         ],
         takeaway:
-          "Reports include years of successful **self-hosting** and remote access from a phone. GitHub issues overrepresent bugs here, including repeated reports of **desktop launch failures**, inaccessible documents and edits that failed to save.",
+          "People who tried **self-hosting** valued control of their data and access across devices. Some struggled with disconnects or maintenance. Bug reports include desktop launch failures and lost edits.",
         href: "appflowy.md",
       },
-      {
-        name: "StackEdit",
-        period: "2013–2026",
-        sources: [
-          {
-            label: "GitHub",
-            counts: [1, 0, 8],
-          },
-          {
-            label: "Hacker News",
-            counts: [20, 6, 4],
-          },
-        ],
-        takeaway:
-          "Readers liked **live Markdown previews**, math support and saving work to Drive or GitHub. In one early report, following a link to a heading scrolled both the editor and the preview to that section. **Mobile editing** and sync occasionally disrupted typing. GitHub issues overrepresent bugs in this mixed sample.",
-        href: "stackedit.md",
-      },
+      stackEditFeedback,
     ],
   },
   omnigraffle: {
@@ -6039,19 +5478,9 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "Removing one arrow changed the shortest route from **two steps to three**. The diagram had no route back from Publish to Draft.",
       method:
-        "December 20, 2026 · We rendered five nodes and six arrows with Graphviz Online’s bundled Viz.js 3.17.0. We checked the optional Shortest route and Trace branch mods on the resulting SVG in a simulated page. We didn’t run OmniGraffle.",
+        "December 20, 2026 · We rendered five nodes and six arrows with Graphviz Online’s bundled Viz.js 3.17.0. We checked the optional Shortest route and Trace branch mods on the resulting SVG in a simulated page. This separate route check covered Graphviz Online only.",
       source: "db/publication.md",
-      runs: [
-        {
-          app: "Graphviz Online",
-          tasks: [
-            {
-              task: "Render a DOT flowchart",
-              ms: [1528, 1523, 1529],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "Graphviz Online",
@@ -6061,37 +5490,71 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: {
+          kind: "diagnostic",
+          apps: ["OmniGraffle", "Graphviz Online"],
+        },
+        metric: "Zooming in and fitting a diagram",
+        scope:
+          "In 15 of 16 observations, the new view was already visible in the first frame we captured. The differences between the medians were too small to call a winner.",
+        summary:
+          "We zoomed in until the outer boxes were partly offscreen, then checked how quickly each viewer brought all seven boxes back into view.",
+        method:
+          "December 21, 2026 · Apple M2 Pro · OmniGraffle 7.26.1 Free Viewer for Mac and Graphviz Online (Graphviz 13.1.2) in Chrome Canary. We used the same mouse input and screen capture method for both viewers. We kept four pairs per task after excluding one zoom pair for memory paging and one fit pair for disk activity.",
+        source: "db/diagram-zoom.md",
+        runs: [
+          {
+            app: "OmniGraffle",
+            tasks: [
+              {
+                task: "Zoom in",
+                ms: [17.285459, 15.09975, 23.635417, 16.440875],
+                attempts: 5,
+              },
+              {
+                task: "Fit the entire diagram",
+                ms: [28.757917, 14.786208, 17.851167, 18.247958],
+                attempts: 5,
+              },
+            ],
+          },
+          {
+            app: "Graphviz Online",
+            tasks: [
+              {
+                task: "Zoom in",
+                ms: [15.631625, 15.907791, 18.936042, 14.964417],
+                attempts: 5,
+              },
+              {
+                task: "Fit the entire diagram",
+                ms: [16.360791, 23.741084, 22.55525, 18.789541],
+                attempts: 5,
+              },
+            ],
+          },
+        ],
+        images: [],
+      },
+    ],
     feedback: [
       {
         name: "OmniGraffle",
-        period: "2009–2025",
+        period: "2006–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [13, 6, 2],
-          },
+          { label: "Mac App Store", counts: [23, 15, 28] },
+          { label: "Hacker News", counts: [23, 10, 12] },
+          { label: "Blog", counts: [1, 2, 0] },
+          { label: "Capterra", counts: [1, 2, 0] },
+          { label: "TrustRadius", counts: [0, 1, 0] },
         ],
         takeaway:
-          "People liked **placing objects precisely** and using stencils to make polished diagrams quickly. Occasional users questioned the price, and one found the precision tools slowed down early sketches.",
+          "People used **precise alignment and reusable stencils** to draw diagrams and wireframes. Some exchanged Visio files without losing the layout. Others saw text shift or shapes change during import. These Mac reports span 2006 to 2026, so older accounts may describe behavior that has since changed.",
         href: "omnigraffle.md",
       },
-      {
-        name: "Graphviz Online",
-        period: "2016–2025",
-        sources: [
-          {
-            label: "GitHub",
-            counts: [3, 5, 8],
-          },
-          {
-            label: "Hacker News",
-            counts: [4, 0, 0],
-          },
-        ],
-        takeaway:
-          "Users liked **trying DOT changes and sharing a graph by URL**. Most accounts came from the issue tracker, including older reports of large graphs failing to render or looking different from local output.",
-        href: "graphviz-online.md",
-      },
+      graphvizOnlineFeedback,
     ],
   },
   onenote: {
@@ -6102,10 +5565,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Keep edits after closing",
           id: "keep-edits-after-closing",
           values: ["verified", "missing"],
-          note: "OneNote saves as you work. In standalone NoteCraft, reloading clears your pages even if the browser remembers your settings.",
+          note: "OneNote saves as you work. In a NoteCraft browser session without file storage, closing the tab loses your pages. The separate Mac app kept both local pages we saved.",
           sources: [
             "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/basic-tasks-in-onenote-on-windows",
-            "https://www.agent-native.com/apps/store/notecraft/",
+            "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/notecraft/001-web-build.patch#L718-L730",
           ],
         },
         {
@@ -6132,7 +5595,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Pen sketches",
           id: "pen-sketches",
           values: ["verified", "verified"],
-          note: "NoteCraft works for trying out a drawing. Capture it before refreshing or closing the tab.",
+          note: "In the browser demo, capture your drawing before refreshing or closing the tab.",
           sources: [
             "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/basic-tasks-in-onenote-on-windows",
             "https://www.agent-native.com/apps/store/notecraft/",
@@ -6161,63 +5624,24 @@ const reports: Partial<Record<string, Report>> = {
       ],
     },
     trial: {
-      scope:
-        "We scrolled the same 22 lines in OneNote and NoteCraft. Six of 12 rounds passed browser checks. None passed the original whole-disk check. Timings include screenshot capture.",
       summary:
-        "Refreshing the NoteCraft 0.0.39 demo **erased a newly titled page**. The Store ships 0.0.34. We haven’t run that reload check in the Store version.",
+        "NoteCraft 0.0.41 for Mac **kept both local pages** after we quit and reopened it. Searching for a word in each page’s text found the right page. Reloading the 0.0.39 browser demo erased a new page.",
       method:
-        "December 19, 2026 · We created a page titled “Harbor survey” in the NoteCraft 0.0.39 demo. The title appeared in all five checks. Reloading cleared the demo.",
+        "December 19–22, 2026 · Both Mac files stayed byte-for-byte identical through two round trips between pages and two searches. The demo showed the title in all five checks before reload. We haven’t repeated the reload test in the Store edition, 0.0.34.",
       source: "notes/README.md#harbor-survey",
-      runs: [
-        {
-          app: "Microsoft OneNote",
-          tasks: [
-            {
-              task: "Scroll to the last bullet",
-              ms: [26.626, 23.188, 22.482, 24.598, 25.035, 26.38],
-              attempts: 12,
-            },
-            {
-              task: "Scroll back to the title",
-              ms: [51.643, 56.859, 53.135, 50.304, 49.319, 57.379],
-              attempts: 12,
-            },
-          ],
-        },
-        {
-          app: "NoteCraft",
-          tasks: [
-            {
-              task: "Scroll to the last bullet",
-              ms: [369.385, 354.311, 359.776, 356.762, 351.362, 364.689],
-              attempts: 12,
-            },
-            {
-              task: "Scroll back to the title",
-              ms: [100.849, 139.914, 103.982, 172.207, 98.401, 183.809],
-              attempts: 12,
-            },
-            {
-              task: "Paste and verify 100 paragraphs",
-              ms: [897.73, 530.85, 354.66, 596.39, 275.03, 383.99],
-            },
-            {
-              task: "Undo five insertions and verify text",
-              ms: [588.25, 642.66, 637.43, 423.58, 968.27, 917.64],
-            },
-            {
-              task: "Add a page and type its title",
-              ms: [1337.41, 4428.95, 4110.22, 2185.88, 3381.59],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "NoteCraft",
           src: "/store-preview/workflows/notes-note.webp",
           caption:
-            "The new page title appears in the page list and above the empty note body.",
+            "The 0.0.39 browser demo shows the new page title before reloading.",
+        },
+        {
+          app: "NoteCraft",
+          src: "/store-preview/workflows/notecraft-mac-search.webp",
+          caption:
+            "After relaunch, NoteCraft for Mac found buoy in the body of Harbor survey.",
         },
       ],
     },
@@ -6230,9 +5654,10 @@ const reports: Partial<Record<string, Report>> = {
             label: "Hacker News",
             counts: [29, 14, 9],
           },
+          { label: "Mac App Store", counts: [279, 231, 939] },
         ],
         takeaway:
-          "Long-running desktop users praise the **freeform page, handwriting and ink** and notebook search across growing notebooks. They fault **edition churn that drops local notebooks**, blocked or cloud-only sync, and one-way export.",
+          "People used **notebooks and sections** to keep projects separate and search their notes. Some picked up where they left off on another device. Others found recent edits missing after syncing or saw page breaks cut through text when printing.",
         href: "microsoft-onenote.md",
       },
     ],
@@ -6307,23 +5732,9 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "MailCraft **opened the message and found it by subject** in all six runs. We couldn’t run the same tasks in Outlook.",
       method:
-        "December 20, 2026 · In MailCraft 0.17.1 we checked the displayed message and the single matching subject among 13 offline examples. The screenshots show a separate check of the roadmap message.",
+        "December 20, 2026 · We checked the message body and the single matching subject among 13 offline examples in the MailCraft 0.17.1 web demo. The screenshots show a separate check of the roadmap message.",
       source: "comms/README.md",
-      runs: [
-        {
-          app: "MailCraft",
-          tasks: [
-            {
-              task: "Open a sample message",
-              ms: [14.8, 19.2, 17.6, 12.1, 12.5, 13],
-            },
-            {
-              task: "Search by subject",
-              ms: [155, 148, 143.7, 148.9, 150.9, 148.9],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "MailCraft",
@@ -6347,9 +5758,10 @@ const reports: Partial<Record<string, Report>> = {
             label: "Hacker News",
             counts: [8, 4, 29],
           },
+          { label: "Mac App Store", counts: [86, 68, 1555] },
         ],
         takeaway:
-          "Some users valued **mail rules and calendar integration**. Others ran into repeated sign-in prompts or had trouble with sync and search. Experiences varied by version and workplace setup.",
+          "People liked seeing **mail and calendars together**. When search missed mail from a known sender, one person spent ten minutes scrolling to the right day. Others had trouble opening or sending attachments.",
         href: "microsoft-outlook.md",
       },
       {
@@ -6362,7 +5774,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "GitHub issues overrepresent bugs and provide little evidence of recurring praise. Users reported **account setup failures** across several providers and difficulty **tracking unread mail** when folders were collapsed or messages moved.",
+          "In bug reports, users described **account setup failures** across several providers and difficulty **tracking unread mail** when folders were collapsed or messages moved.",
         href: "mailcraft.md",
       },
     ],
@@ -6438,25 +5850,8 @@ const reports: Partial<Record<string, Report>> = {
         "We built a three-slide deck in Open Slide and changed the label, heading and paragraph on every slide. All nine edits survived a reload. The PPTX contained **nine separate text boxes**. We changed one title in the file’s XML and checked that the other eight strings and all nine box positions and sizes stayed the same.",
       method:
         "December 20, 2026 · We checked the text and layout coordinates in the file exported by Open Slide 2.6.0. We haven’t opened this deck in PowerPoint.",
-      scope:
-        "We timed navigation between the first two slides in six pairs. The local Open Slide recreation matched the public Pitch deck’s text, with different fonts and illustrations. Times include viewer transitions until the new content appeared.",
       source: "office/README.md#open-slide-text-export",
-      runs: [
-        {
-          app: "Pitch",
-          tasks: sharedOffice.pitchViewer,
-        },
-        {
-          app: "Open Slide",
-          tasks: [
-            ...sharedOffice.openViewer,
-            {
-              task: "Create, save and reload a deck",
-              ms: [773, 1408, 809, 813],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "Open Slide",
@@ -6522,7 +5917,7 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Pitch",
-        period: "2021–2026",
+        period: "2020–2026",
         sources: [
           {
             label: "Hacker News",
@@ -6536,6 +5931,8 @@ const reports: Partial<Record<string, Report>> = {
             label: "Trustpilot",
             counts: [2, 1, 7],
           },
+          { label: "AI-Bridge Lab", counts: [0, 1, 0] },
+          { label: "Capterra", counts: [1, 4, 0] },
         ],
         takeaway:
           "Teams save time with **shared templates**, live editing and quick duplication of partner decks. Some want finer layout control, while several reviewers describe **cancellation difficulties** or charges they thought they had stopped.",
@@ -6551,62 +5948,198 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "Users report that **editable PowerPoint exports** can preserve text but lose animations or video playback. Others saw text overlap in Google Slides. All reports come from **GitHub issues**, which overrepresent failures.",
+          "In bug reports, users say **editable PowerPoint exports** can preserve text but lose animations or video playback. Others saw text overlap in Google Slides.",
         href: "open-slide.md",
       },
     ],
   },
   photoshop: {
     trial: {
-      timing: { kind: "diagnostic", apps: ["Photoshop", "Compositor"] },
-      metric: "Duplicating a layer and undoing the copy",
+      // Timed in a fixed order, with too much spread for three runs. Set this
+      // back to "desktop" to grade speed once rotating rounds replace these.
+      timing: {
+        kind: "diagnostic",
+        apps: ["Photoshop", "PhotoCraft", "Compositor"],
+      },
+      metric: "Opening a 340 MB PSD and writing a full-size PNG",
       scope:
-        "Photoshop updated the Layers panel sooner in all six rounds of both tasks. We measured only these two shortcuts on a small PNG. PhotoCraft was outside this comparison, so the results do not affect the grades.",
+        "Photoshop and PhotoCraft displayed the image in about four tenths of a second. Compositor 1.9.5 took about 1.2 seconds and needed File → Import. All three wrote identical pixels, though Photoshop produced the smallest PNG and finished sooner after we clicked Save.",
       summary:
-        "We opened the same 512 × 512 image at 100% in both Mac apps. Command-J added a selected copy above the original. In a separate test, Command-Z removed the copy and selected the original again.",
+        "We used an uncompressed 4096 × 3072 PSD with eight full-size raster layers. One opaque layer hides the others. Compositor listed all eight by name. We verified every exported PNG against the original composite. The file tests throughput on simple artwork, with no editable type or effects.",
       method:
-        "December 21, 2026 · M4 Max · Photoshop 28.1.0 and Compositor 1.9.5 (91). We alternated the starting app after warmup and timed each shortcut through the second consecutive screenshot showing the expected layers and selection. Times include display and screen capture delays.",
-      source: "visual/layers.md",
+        "December 22, 2026 · M4 Max, 48 GB, macOS 27.2. Open ran from Return to two matching canvas captures with each app already running. PhotoCraft 0.24.6 went first at 33.3% zoom, then Photoshop 28.1.0 at 50% and Compositor 1.9.5 at 56.9%. For PNG we timed the last confirmation through the last file change, using Quick Export in Photoshop, Save As in PhotoCraft and Export in Compositor, in that order. Preparation before Save and compression settings can differ. Warm caches, fixed order, different zoom levels and scratch space warnings in the first two editors limit the comparison. We also timed saving and blur, but not in Compositor. Some times also varied by more than 15% from run to run, so we haven’t graded speed.",
+      source: "visual/large-psd.md",
       runs: [
         {
           app: "Photoshop",
           tasks: [
             {
-              task: "Duplicate the layer",
-              ms: [
-                53.765709, 50.522, 52.078084, 41.145916, 38.164625, 44.615833,
-              ],
+              task: "Open a 340 MB PSD",
+              ms: [447.897, 349.963, 368.251, 389.565],
             },
+            { task: "Write PNG after Save", ms: [220.074, 205.562, 215.449] },
+          ],
+        },
+        {
+          app: "PhotoCraft",
+          tasks: [
             {
-              task: "Undo the duplication",
-              ms: [
-                49.881417, 47.545417, 52.701292, 53.168708, 44.938666, 57.79325,
-              ],
+              task: "Open a 340 MB PSD",
+              ms: [477.861, 449.149, 364.988, 388.458],
             },
+            { task: "Write PNG after Save", ms: [397.569, 400.59, 406.569] },
           ],
         },
         {
           app: "Compositor",
           tasks: [
+            { task: "Open a 340 MB PSD", ms: [1588.869, 1187.592, 1209.352] },
             {
-              task: "Duplicate the layer",
-              ms: [
-                133.89375, 146.941291, 133.373416, 136.673125, 133.65075,
-                129.669375,
-              ],
-            },
-            {
-              task: "Undo the duplication",
-              ms: [
-                117.8255, 141.305375, 131.762042, 127.832041, 117.022959,
-                123.500416,
-              ],
+              task: "Write PNG after Save",
+              ms: [388.884, 407.583, 412.153],
+              attempts: 4,
             },
           ],
         },
       ],
       images: [],
     },
+    additionalTrials: [
+      {
+        timing: { kind: "desktop", apps: ["Photoshop", "PhotoCraft"] },
+        graded: true,
+        metric: "Saving a layered PSD and repeating a blur",
+        scope:
+          "PhotoCraft finished writing the layered copy about 65 ms sooner at the median. All eight layers matched the originals in every saved file. The two editors were too close to call on Gaussian blur.",
+        summary:
+          "Save As used the original 340 MB PSD. Photoshop’s Maximize Compatibility option was on. PhotoCraft used PSD Document. For the filter we used a flat 4096 × 3072 PNG of the same artwork. Repeating the filter avoids timing a preview the editor already drew.",
+        method:
+          "December 22, 2026 · M4 Max · Photoshop 28.1.0 and PhotoCraft 0.24.6. We measured from the last confirmation to the last observed file change, then checked stability for 1.8 seconds. Photoshop went first. We excluded two Photoshop saves with paging. Before every blur we undid the previous pass and checked the clean canvas. The repeat shortcut started the clock. Two matching captures of each editor’s own blurred reference stopped it. The filters may produce different pixels.",
+        source: "visual/large-psd.md#saving-a-layered-copy",
+        runs: [
+          {
+            app: "Photoshop",
+            tasks: [
+              {
+                task: "Save a layered PSD",
+                ms: [797.591, 820.844, 830.749],
+                attempts: 5,
+              },
+              {
+                task: "Repeat a 20 px Gaussian blur on a separate 4K PNG",
+                ms: [129.212, 133.128, 116.136],
+              },
+            ],
+          },
+          {
+            app: "PhotoCraft",
+            tasks: [
+              { task: "Save a layered PSD", ms: [575.836, 787.62, 755.542] },
+              {
+                task: "Repeat a 20 px Gaussian blur on a separate 4K PNG",
+                ms: [151.382, 130.274, 132.261],
+              },
+            ],
+          },
+        ],
+        images: [],
+      },
+      {
+        timing: {
+          kind: "diagnostic",
+          apps: ["Photoshop", "PhotoCraft", "Compositor"],
+        },
+        metric: "How soon could we open a file after launch?",
+        scope:
+          "PhotoCraft and Compositor reached the Open dialog in just over a second. Photoshop took about four seconds, including a low scratch space warning on every launch. We’d clear space and retest before treating that gap as typical.",
+        summary:
+          "Each app started from a fresh process with the system cache warm. Photoshop and PhotoCraft alternated first position in three pairs. Compositor ran afterward. Photoshop’s first run took almost 12 seconds. Its other two took under four.",
+        method:
+          "December 22, 2026 · M4 Max, 48 GB, macOS 27.2. We launched without a file, waited for the editor window, pressed Command-O and stopped when its Open panel appeared. We verified the panel 280 ms later. PhotoCraft 0.24.6 and Compositor 1.9.5 used private profiles. Photoshop 28.1.0 used its installed profile. The clock kept running while we automatically dismissed the scratch warning. First-time setup was excluded.",
+        source: "visual/large-psd.md#launching-the-editor",
+        runs: [
+          {
+            app: "Photoshop",
+            tasks: [
+              {
+                task: "Launch to Open dialog",
+                ms: [11663.751, 3466.683, 3898.734],
+              },
+            ],
+          },
+          {
+            app: "PhotoCraft",
+            tasks: [
+              {
+                task: "Launch to Open dialog",
+                ms: [1000.68, 1113.656, 967.602],
+              },
+            ],
+          },
+          {
+            app: "Compositor",
+            tasks: [
+              {
+                task: "Launch to Open dialog",
+                ms: [1292.458, 1048.071, 1193.09],
+              },
+            ],
+          },
+        ],
+        images: [],
+      },
+      {
+        timing: { kind: "diagnostic", apps: ["Photoshop", "Compositor"] },
+        metric: "Duplicating a layer and undoing the copy",
+        scope:
+          "Photoshop updated the Layers panel sooner in all six rounds of both tasks. We measured only these two shortcuts on a small PNG. These shortcuts say little about editing a large project.",
+        summary:
+          "We opened the same 512 × 512 image at 100% in both Mac apps. Command-J added a selected copy above the original. In a separate test, Command-Z removed the copy and selected the original again.",
+        method:
+          "December 21, 2026 · M4 Max · Photoshop 28.1.0 and Compositor 1.9.5 (91). We alternated the starting app after warmup and timed each shortcut through the second consecutive screenshot showing the expected layers and selection. Times include display and screen capture delays.",
+        source: "visual/layers.md",
+        runs: [
+          {
+            app: "Photoshop",
+            tasks: [
+              {
+                task: "Duplicate a layer",
+                ms: [
+                  53.765709, 50.522, 52.078084, 41.145916, 38.164625, 44.615833,
+                ],
+              },
+              {
+                task: "Undo the duplication",
+                ms: [
+                  49.881417, 47.545417, 52.701292, 53.168708, 44.938666,
+                  57.79325,
+                ],
+              },
+            ],
+          },
+          {
+            app: "Compositor",
+            tasks: [
+              {
+                task: "Duplicate a layer",
+                ms: [
+                  133.89375, 146.941291, 133.373416, 136.673125, 133.65075,
+                  129.669375,
+                ],
+              },
+              {
+                task: "Undo the duplication",
+                ms: [
+                  117.8255, 141.305375, 131.762042, 127.832041, 117.022959,
+                  123.500416,
+                ],
+              },
+            ],
+          },
+        ],
+        images: [],
+      },
+    ],
   },
   pixelmator: {
     grid: {
@@ -6700,50 +6233,17 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "LightCraft **preserved the star rating in a smaller JPEG**. PhotoCraft exported two layered files after a horizontal flip. Undo restored **every original pixel** in both files.",
+        "We could still **edit the headline in Compositor** and **paint on the mask in PhotoCraft** after reopening both projects. When we disabled the mask, the canvas still showed transparent stripes. The PNG matched the original, and reopening the saved project refreshed the canvas.",
       method:
-        "December 19–20, 2026 · We resized a 3,900 × 3,900 photo at JPEG quality 90 in LightCraft 0.22.0 and checked two PSDs after flipping and undoing in PhotoCraft 0.24.6. A separate poster kept all five layers after we inverted the title and saved it in the demo editor.",
+        "December 19–22, 2026 · We reopened native projects in Compositor 1.9.5 and PhotoCraft 0.24.6 for Mac. We compared the PNGs after changing one word and painting a second stroke. LightCraft 0.22.0 for Mac kept the star rating in a smaller JPEG. We found no Pick flag in the file. We didn’t run Pixelmator Pro.",
       source: "visual/README.md",
-      runs: [
-        {
-          app: "PhotoCraft",
-          tasks: [
-            {
-              task: "Open a five-layer poster",
-              ms: [913, 894.7, 889, 897.2, 1034.7, 943.6],
-              attempts: 6,
-            },
-            {
-              task: "Invert its title and save the PSD",
-              ms: [391.267, 503.314, 519.709, 497.334, 517.46, 499.238],
-              attempts: 6,
-            },
-            {
-              task: "Export a flipped 512 × 512 PSD as PNG",
-              ms: [162.76, 150, 134.6, 139.39, 168.97, 199.85],
-            },
-            {
-              task: "Export a flipped 360 × 200 PSD as PNG",
-              ms: [72.17, 122.29, 201.95, 178.44, 163.82, 142.29],
-            },
-          ],
-        },
-        {
-          app: "LightCraft",
-          tasks: [
-            {
-              task: "Export a 2,048 px JPEG",
-              ms: [716.1, 645.5, 666.7, 653.1, 738.1],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "LightCraft",
           src: "/store-preview/workflows/visual-light-source.webp",
           caption:
-            "The five-star original in LightCraft before export. Photo by NASA / Buzz Aldrin, Apollo 11.",
+            "The original photo in LightCraft’s browser editor with five stars. Photo by NASA / Buzz Aldrin, Apollo 11.",
         },
       ],
     },
@@ -6752,13 +6252,11 @@ const reports: Partial<Record<string, Report>> = {
         name: "Pixelmator Pro",
         period: "2017–2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [28, 11, 4],
-          },
+          { label: "Hacker News", counts: [32, 12, 4] },
+          { label: "Mac App Store", counts: [4, 21, 12] },
         ],
         takeaway:
-          "Mac users praise **responsive editing at a one-time price** for thumbnails and touch-ups without a subscription. Drawbacks include **missing destructive crop and AVIF export**, a thin vector toolset, and unlabelled tool icons.",
+          "Mac users liked **quick touch-ups and background removal**. Several enlarged old photos with good results. Some struggled to open RAW files from particular cameras or lost details when moving SVG artwork between editors.",
         href: "pixelmator-pro.md",
       },
       dedicatedFeedback("Compositor"),
@@ -6794,7 +6292,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Editable PPTX files",
           id: "editable-pptx-files",
           values: ["verified", "verified", "partial"],
-          note: "We edited 40 titles and replaced four chart series in DeckCraft exports using another tool. In Open Slide, we chose “Export as PPTX” and found all nine text boxes in the file. We haven’t checked how PowerPoint renders them.",
+          note: "DeckCraft opens and saves PPTX files. In Open Slide, we chose “Export as PPTX” and found all nine text boxes in the file. We haven’t checked how PowerPoint renders them.",
           sources: [
             "https://support.microsoft.com/en-us/powerpoint/file-formats-that-are-supported-in-powerpoint",
             "https://github.com/storytold/deckcraft#readme",
@@ -6877,83 +6375,12 @@ const reports: Partial<Record<string, Report>> = {
       },
     ],
     trial: {
-      local: localOffice.powerpoint,
-      scope:
-        "Slide navigation used the web viewers on a shared M5 Pro. Open Slide used a recreation with the same titles and diagram. We timed six rounds through the first matching screenshot.",
       summary:
         "PowerPoint and DeckCraft **kept the text of all three slides in order** in the exported PDFs. DeckCraft warned about a substituted font.",
       method:
         "December 20, 2026 · We checked all six lines of text in five PDF exports each from PowerPoint for Mac and DeckCraft in Chrome. This check covers text order only.",
       source: "office/README.md#local-saves-and-exports",
-      runs: [
-        {
-          app: "Microsoft PowerPoint",
-          tasks: [
-            {
-              task: "Advance to the architecture diagram",
-              ms: [78.149, 43.597, 37.052, 36.453, 41.73, 40.998],
-              attempts: 13,
-            },
-            {
-              task: "Return to the introduction slide",
-              ms: [58.227, 82.413, 41.872, 62.115, 45.937, 41.961],
-              attempts: 13,
-            },
-            {
-              task: "Select slide two and download a PDF copy",
-              attempts: 5,
-              ms: [3482, 3534, 3494, 3464],
-            },
-            {
-              task: "Create a web presentation and verify the reloaded slide",
-              attempts: 9,
-              ms: [20013, 21174, 19847, 21064],
-            },
-          ],
-        },
-        {
-          app: "DeckCraft",
-          tasks: [
-            {
-              task: "Advance to the architecture diagram",
-              ms: [86.886, 54.993, 92.752, 66.787, 49.284, 94.847],
-              attempts: 13,
-            },
-            {
-              task: "Return to the introduction slide",
-              ms: [99.24, 49.181, 83.401, 100.231, 49.12, 92.713],
-              attempts: 13,
-            },
-            {
-              task: "Select a slide and export a PDF",
-              attempts: 4,
-              ms: [834, 916, 855, 839],
-            },
-            ...sharedOffice.deck,
-          ],
-        },
-        {
-          app: "Open Slide",
-          tasks: [
-            {
-              task: "Advance to the architecture diagram",
-              ms: [35.802, 38.42, 35.041, 43.298, 39.578, 38.875],
-              attempts: 13,
-            },
-            {
-              task: "Return to the introduction slide",
-              ms: [39.727, 43.597, 32.739, 42.022, 43.82, 38.525],
-              attempts: 13,
-            },
-            {
-              task: "Create, save and reload a deck",
-              attempts: 4,
-              ms: [773, 1408, 809, 813],
-            },
-            ...sharedOffice.open,
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "Microsoft PowerPoint",
@@ -7035,7 +6462,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "Users report that **editable PowerPoint exports** can preserve text but lose animations or video playback. Others saw text overlap in Google Slides. All reports come from **GitHub issues**, which overrepresent failures.",
+          "In bug reports, users say **editable PowerPoint exports** can preserve text but lose animations or video playback. Others saw text overlap in Google Slides.",
         href: "open-slide.md",
       },
     ],
@@ -7108,27 +6535,17 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "FilmCraft produced a **playable MOV for review** after a caption edit. We haven’t tested transferring an editable Premiere sequence.",
+        "FilmCraft for Mac **saved the corrected words in a separate SRT**. The MP4 and MOV each matched the movie we exported with captions off. Send the SRT with the video.",
       method:
-        "December 19, 2026 · We replaced a caption in FilmCraft 0.21.1 and checked all three MOV files. Each contained 96 frames, with the caption visible for 60. The Store build includes a fix for H.264 export. Our local build with the fix exported three MP4s. The original web release failed all three attempts. We didn’t test the packaged Store download.",
-      source: "media/README.md#filmcraft-0211",
-      runs: [
-        {
-          app: "FilmCraft",
-          tasks: [
-            {
-              task: "Export a captioned MOV",
-              ms: [2725.491834, 2719.8655409999997, 4249.717916],
-            },
-          ],
-        },
-      ],
+        "December 22, 2026 · We edited one caption in FilmCraft 0.21.1 for Mac, quit and reopened the project. Both subtitle files kept the original start and end times of 0.5 and 3.5 seconds. We didn’t transfer a Premiere project.",
+      source: "media/README.md#captions-in-filmcraft-for-mac",
+      runs: [],
       images: [
         {
           app: "FilmCraft",
-          src: "/store-preview/workflows/media-filmcraft.webp",
+          src: "/store-preview/workflows/filmcraft-mac-caption.webp",
           caption:
-            "FilmCraft shows the edited caption beneath the highlighted Mint button.",
+            "The selected caption in FilmCraft for Mac spans three seconds. The Properties panel shows the edited words and the start and end frames.",
         },
       ],
     },
@@ -7181,7 +6598,7 @@ const reports: Partial<Record<string, Report>> = {
         images: [
           {
             app: "Premiere Pro",
-            src: "/store-preview/workflows/premiere-pro-desktop.webp",
+            src: "/store-preview/workflows/premiere-pro-window.webp",
             caption:
               "Premiere Pro shows frame 000 of the six-second sequence above its timeline.",
           },
@@ -7363,12 +6780,13 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Sibelius",
-        period: "2013–2024",
+        period: "2002–2024",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [3, 7, 12],
-          },
+          { label: "Hacker News", counts: [3, 7, 12] },
+          { label: "Personal blog", counts: [0, 4, 0] },
+          { label: "Audiofanzine", counts: [3, 12, 3] },
+          { label: "ArtsJournal", counts: [0, 0, 1] },
+          { label: "Piano World", counts: [1, 0, 0] },
         ],
         takeaway:
           "Musicians liked **entering notes with a keypad or MIDI keyboard** and extracting individual parts from an orchestral score. Some had trouble editing across measures or moving scores between apps with MusicXML.",
@@ -7395,13 +6813,13 @@ const reports: Partial<Record<string, Report>> = {
   },
   solidworks: {
     grid: {
-      apps: ["SolidWorks", "SolidCraft"],
+      apps: ["SOLIDWORKS", "SolidCraft"],
       rows: [
         {
           name: "Native assembly files",
           id: "native-assembly-files",
           values: ["verified", "missing"],
-          note: "SolidCraft cannot open SolidWorks (.sldasm/.sldprt) files directly. Export the assembly as STEP from SolidWorks and open that here instead.",
+          note: "SolidCraft cannot open SOLIDWORKS (.sldasm/.sldprt) files directly. Export the assembly as STEP from SOLIDWORKS and open that here instead.",
           sources: [
             "https://help.solidworks.com/2026/english/solidworks/acadhelp/c_moving2d3d_types_files.htm",
             "https://github.com/tangency-labs/solidcraft/blob/v0.62.0/crates/io/src/native_cad/tests.rs",
@@ -7411,7 +6829,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Assembly motion",
           id: "assembly-motion",
           values: ["verified", "verified"],
-          note: "SolidWorks uses mates to restrict movement. SolidCraft uses joints and supports gears and cams.",
+          note: "SOLIDWORKS uses mates to restrict movement. SolidCraft uses joints and supports gears and cams.",
           sources: [
             "https://help.solidworks.com/2020/english/solidworks/sldworks/c_Mates_Overview_Assemblies.htm",
             "https://github.com/tangency-labs/solidcraft#readme",
@@ -7421,7 +6839,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "STEP exchange",
           id: "step-exchange",
           values: ["verified", "verified"],
-          note: "SolidCraft imports the shape as an Import feature. Check a known dimension and keep the SolidWorks files for the original sketches and mates.",
+          note: "SolidCraft imports the shape as an Import feature. Check a known dimension and keep the SOLIDWORKS files for the original sketches and mates.",
           sources: [
             "https://help.solidworks.com/2024/english/SolidWorks/Sldworks/c_Step_Files.htm",
             "https://github.com/tangency-labs/solidcraft/blob/dd93d97dabb9425838c3523bcd2a2a827ea37c09/docs/step-import.md#L34-L76",
@@ -7473,19 +6891,9 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "SolidCraft kept **all nine features** in the editable project. The STL contained 14,828 triangles. Keep the project if you’ll need to change a hole or fillet later.",
       method:
-        "December 19, 2026 · In SolidCraft 0.62.0 for the web, the first attempt saved only the Sample Plate project. The next three produced identical STL files spanning 80 × 50 × 22 coordinate units. We didn’t check print readiness, desktop SolidCraft or SolidWorks.",
+        "December 19, 2026 · In SolidCraft 0.62.0 for the web, the first attempt saved only the Sample Plate project. The next three produced identical STL files spanning 80 × 50 × 22 coordinate units. We didn’t check print readiness, desktop SolidCraft or SOLIDWORKS.",
       source: "cad/README.md",
-      runs: [
-        {
-          app: "SolidCraft",
-          tasks: [
-            {
-              task: "Open Sample Plate, save SC and export STL",
-              ms: [11627.2, 11554.5, 11705.1],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "SolidCraft",
@@ -7496,13 +6904,15 @@ const reports: Partial<Record<string, Report>> = {
     },
     feedback: [
       {
-        name: "SolidWorks",
+        name: "SOLIDWORKS",
         period: "2011–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [10, 11, 11],
+            counts: [21, 14, 15],
           },
+          { label: "Capterra", counts: [5, 16, 6] },
+          { label: "TrustRadius", counts: [0, 1, 0] },
         ],
         takeaway:
           "Users valued **modeling parts that move together** and preparing them for printing. Others struggled to round edges reliably or manage large assemblies with teammates.",
@@ -7525,7 +6935,7 @@ const reports: Partial<Record<string, Report>> = {
   },
   "substance-3d-designer": {
     grid: {
-      apps: ["Substance Designer", "MaterialCraft"],
+      apps: ["Substance 3D Designer", "MaterialCraft"],
       rows: [
         {
           name: "Publish SBSAR",
@@ -7551,7 +6961,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Adjust controls in the painting app",
           id: "exposed-controls",
           values: ["verified", "missing"],
-          note: "An artist can adjust the controls published from Designer in Substance Painter. Store TextureCraft can’t apply a MaterialCraft .mcmat file or change its sliders and colors.",
+          note: "An artist can adjust the controls published from Designer in Substance 3D Painter. Store TextureCraft can’t apply a MaterialCraft .mcmat file or change its sliders and colors.",
           sources: [
             "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/manage-parameters/exposing-a-parameter",
             "https://github.com/storytold/texturecraft/blob/ba453860ff28cca2a571b95cebbe19753a8713e5/crates/engine/src/link_cmds/link_job.rs#L352-L357",
@@ -7571,7 +6981,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Bitmap export",
           id: "bitmap-export",
           values: ["verified", "partial"],
-          note: "Designer exports finished maps. MaterialCraft documents bitmap export, but no download appeared during three browser attempts. Its command-line tool exported a 16-bit PNG height map from a different template.",
+          note: "Designer exports finished maps. MaterialCraft for Mac saved a 16-bit height PNG from the Atomic graph. We saw no download during three separate attempts in the web editor.",
           sources: [
             "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/exporting-bitmaps",
             "https://github.com/storytold/materialcraft#readme",
@@ -7593,9 +7003,9 @@ const reports: Partial<Record<string, Report>> = {
       timing: { kind: "diagnostic", apps: ["MaterialCraft CLI"] },
       metric: "Exporting a height map with the MaterialCraft CLI",
       summary:
-        "All three command-line exports from the Atomic template produced the same **16-bit height map**. The 1,024 × 1,024 PNG contained 19,092 distinct values. The time includes starting the program. We saw no download in three separate attempts in the browser editor.",
+        "MaterialCraft for Mac exported a **16-bit height map** from the Atomic graph. The 1,024 × 1,024 PNG contained 19,092 gray levels and matched all three command-line exports byte for byte.",
       method:
-        "19 December 2026 · Shared Apple silicon Mac, macOS 27.2, uncontrolled load. MaterialCraft 0.5.0 standalone web build and CLI 0.5.0 (c913d46). Headless Chromium 156 recorded two SBS attempts and one MCRAFT attempt. Only the CLI export is timed, from process launch through exit, excluding graph creation and rendering. Desktop and the commercial alternative were untested.",
+        "December 22, 2026 · We verified one untimed export in MaterialCraft 0.5.0 on an M4 Max Mac. The December 19 timings cover only the 0.5.0 command-line export, including startup, under uncontrolled load. We didn’t test Substance 3D Designer.",
       source: "cad/README.md#read-the-measurements",
       runs: [
         {
@@ -7611,21 +7021,21 @@ const reports: Partial<Record<string, Report>> = {
       images: [
         {
           app: "MaterialCraft",
-          src: "/store-preview/workflows/cad-graph.webp",
+          src: "/store-preview/workflows/materialcraft-mac-graph.webp",
           caption:
-            "The Atomic graph with its cube and height previews in the web build.",
+            "MaterialCraft for Mac shows the Atomic graph above the cube and height previews.",
         },
         {
           app: "MaterialCraft",
-          src: "/store-preview/workflows/cad-export.webp",
+          src: "/store-preview/workflows/materialcraft-mac-export.webp",
           caption:
-            "Both outputs were selected in the PNG export dialog. No download event followed during observation.",
+            "We selected both outputs at 16 bits. Height produced a PNG. Brightness Value produced no separate image.",
         },
       ],
     },
     feedback: [
       {
-        name: "Substance Designer",
+        name: "Substance 3D Designer",
         period: "2016–2026",
         sources: [
           {
@@ -7645,13 +7055,13 @@ const reports: Partial<Record<string, Report>> = {
   },
   "substance-3d-painter": {
     grid: {
-      apps: ["Substance Painter", "TextureCraft"],
+      apps: ["Substance 3D Painter", "TextureCraft"],
       rows: [
         {
           name: "Open SPP projects",
           id: "open-spp-projects",
           values: ["verified", "missing"],
-          note: "TextureCraft cannot open existing Substance Painter (.spp) projects with their layer stacks yet. Export the texture set from Painter, then paint on the mesh here.",
+          note: "TextureCraft cannot open existing Substance 3D Painter (.spp) projects with their layer stacks yet. Export the texture set from Painter, then paint on the mesh here.",
           sources: [
             "https://experienceleague.adobe.com/en/docs/substance-3d-dev/painter-python/api/substancepainter-package/project",
             "https://github.com/storytold/texturecraft/blob/v0.7.3/docs/ui-parity.md",
@@ -7711,40 +7121,30 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "TextureCraft exported **five 1,024 × 1,024 PNGs**. The stroke appeared in base color, but the metallic and height maps stayed uniform.",
+        "In TextureCraft for Mac, the red checkmark appeared in both the 3D and UV views. Of the **five 1,024 × 1,024 PNGs**, base color and roughness showed the stroke. Metallic and height matched the blank tile.",
       method:
-        "December 19, 2026 · We imported a UV tile into TextureCraft 0.7.3 for the web and painted one stroke. All three ZIP exports matched byte for byte. We didn’t test the desktop edition or Substance 3D Painter.",
+        "December 22, 2026 · On an M2 Pro Mac, TextureCraft 0.7.3 rejected the OBJ when opened directly. We imported it through New Project and compared exports before and after one stroke. We didn’t test Substance 3D Painter.",
       source: "cad/README.md",
-      runs: [
-        {
-          app: "TextureCraft",
-          tasks: [
-            {
-              task: "Import a UV tile, paint one stroke and export maps",
-              ms: [14193.1, 15082, 13852.7],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "TextureCraft",
           src: "/store-preview/workflows/cad-blank.webp",
           caption:
-            "The imported tile before painting, shown in 3D and UV views.",
+            "The sample tile in the web editor before painting, shown in 3D and UV views.",
         },
         {
           app: "TextureCraft",
           src: "/store-preview/workflows/cad-stroke.webp",
           caption:
-            "A single light stroke appears along the right edge in both views.",
+            "In the web editor, a single light stroke appears along the right edge in both views.",
         },
       ],
     },
     feedback: [
       {
-        name: "Substance Painter",
-        period: "2020–2026",
+        name: "Substance 3D Painter",
+        period: "2016–2026",
         sources: [
           {
             label: "Hacker News",
@@ -7752,11 +7152,11 @@ const reports: Partial<Record<string, Report>> = {
           },
           {
             label: "Steam",
-            counts: [6, 6, 4],
+            counts: [10, 11, 19],
           },
         ],
         takeaway:
-          "Artists liked **painting directly on detailed models** and moving work between Painter and Blender. Steam reviews raised concerns about licensing and opening files from newer versions. Some reported slowdowns with multiple large texture sets.",
+          "Artists liked **painting directly on 3D models**. One lowered the working resolution without reducing the export resolution. Some ran into crashes while baking textures or editing masks. Others had trouble opening files saved in newer versions.",
         href: "substance-painter.md",
       },
       {
@@ -7773,7 +7173,7 @@ const reports: Partial<Record<string, Report>> = {
           },
         ],
         takeaway:
-          "Four of five accounts came from **GitHub issues**, so problems dominate. One artist saw **harsher shadows after export**. Others flagged crashes and overlapping labels on Linux.",
+          "In bug reports, one artist saw **harsher shadows after export**. Others flagged crashes and overlapping labels on Linux.",
         href: "texturecraft.md",
       },
     ],
@@ -7786,10 +7186,10 @@ const reports: Partial<Record<string, Report>> = {
           name: "Gmail accounts",
           id: "gmail-accounts",
           values: ["verified", "verified"],
-          note: "Both connect to multiple Gmail accounts. Agent-Native Mail brings those inboxes into one view.",
+          note: "Both connect to Gmail. Each shows one account at a time.",
           sources: [
             "https://help.superhuman.com/hc/en-us/articles/46005777934733-Managing-Accounts",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+            "",
           ],
         },
         {
@@ -7799,17 +7199,17 @@ const reports: Partial<Record<string, Report>> = {
           note: "Superhuman supports Microsoft 365 accounts. Agent-Native Mail connects Gmail accounts only, so Microsoft 365 mail stays in another client.",
           sources: [
             "https://help.superhuman.com/hc/en-us/articles/46005777934733-Managing-Accounts",
-            "https://raw.githubusercontent.com/BuilderIO/agent-native/main/templates/mail/README.md",
+            "",
           ],
         },
         {
           name: "Custom inbox splits",
           id: "custom-inbox-splits",
           values: ["verified", "verified"],
-          note: "Superhuman turns a search into a separate inbox. In Mail, turn on Split inbox into tabs. One conversation can match more than one tab, so adding the counts can overstate the size of your inbox.",
+          note: "Superhuman turns a search into a separate inbox. In Agent-Native Mail, any search can become a split.",
           sources: [
             "https://help.superhuman.com/hc/en-us/articles/46005636204941-Custom-Split-Inbox",
-            "https://github.com/BuilderIO/agent-native/blob/6283471f7acc1e9df827384fc233993a8a7dc1fc/templates/mail/server/lib/inbox-tabs-server.ts#L133-L165",
+            "",
           ],
         },
         {
@@ -7819,7 +7219,7 @@ const reports: Partial<Record<string, Report>> = {
           note: "In Agent-Native Mail, J and K move between messages, E archives and R replies.",
           sources: [
             "https://help.superhuman.com/hc/en-us/articles/46005701270541-Keyboard-Shortcuts-in-Superhuman-Mail",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+            "",
           ],
         },
         {
@@ -7827,69 +7227,27 @@ const reports: Partial<Record<string, Report>> = {
           id: "draft-replies",
           values: ["verified", "verified"],
           note: "Superhuman can prepare replies automatically. In Agent-Native Mail, ask the agent to draft one from the open thread.",
-          sources: [
-            "https://superhuman.com/apps/mail",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
-          ],
+          sources: ["https://superhuman.com/apps/mail", ""],
         },
         {
           name: "Open tracking",
           id: "open-tracking",
-          values: ["verified", "verified"],
-          note: "Superhuman shows recent opens in a feed. Agent-Native Mail leaves tracking off by default. Before sending, go to Settings → Tracking and enable Track email opens or Track link clicks. Counts appear below the sent message once there’s activity.",
+          values: ["verified", "unknown"],
+          note: "Superhuman shows recent opens in a feed. We couldn’t confirm open tracking in Agent-Native Mail.",
           sources: [
             "https://help.superhuman.com/hc/en-us/articles/46005603745293-Read-Statuses-and-Recent-Opens-Feed",
-            "https://github.com/BuilderIO/agent-native/blob/8053be697a781990d965b99998e1e2a1ed086ac8/templates/mail/app/pages/SettingsPage.tsx#L1319-L1359",
+            "",
           ],
         },
         {
           name: "Inbox search",
           id: "inbox-search",
           values: ["verified", "verified"],
-          note: "Superhuman’s Ask AI searches mail on Business and Enterprise plans. Agent-Native Mail can run one search across connected inboxes.",
+          note: "Superhuman’s Ask AI searches mail on Business and Enterprise plans. Agent-Native Mail searches the account you have open.",
           sources: [
             "https://help.superhuman.com/hc/en-us/articles/46005676610829-Ask-AI",
-            "https://github.com/BuilderIO/agent-native/tree/main/templates/mail#features",
+            "",
           ],
-        },
-      ],
-    },
-    trial: {
-      summary:
-        "Mail showed **one invoice in two tabs**. The Clients label and the Billing filter both matched. All counted the conversation once.",
-      method:
-        "December 20, 2026 · Nine offline checks used seven invented messages and Mail’s local inbox rules. We kept a draft, an archived message and a trashed message out of the inbox. We didn’t connect Gmail or test Superhuman.",
-      source: "comms/inbox-tabs.md",
-      runs: [
-        {
-          app: "Agent-Native Mail · reader component",
-          tasks: [
-            {
-              task: "Expand invitation details on Dec 20",
-              ms: [61.921, 62.438, 51.468, 66.116, 62.201, 61.281],
-            },
-            {
-              task: "Reveal sender and recipient on Dec 19",
-              ms: [
-                71.66491700000006, 77.42620799999986, 85.82458299999962,
-                51.48924999999963, 58.499665999999706,
-              ],
-            },
-          ],
-        },
-      ],
-      images: [
-        {
-          app: "Agent-Native Mail",
-          src: "/store-preview/workflows/comms-mail-before.webp",
-          caption:
-            "The invitation shows only the sender’s first name in the isolated Mail reader.",
-        },
-        {
-          app: "Agent-Native Mail",
-          src: "/store-preview/workflows/comms-mail-after.webp",
-          caption:
-            "Expanding the header reveals both addresses and the time of the invitation.",
         },
       ],
     },
@@ -8085,75 +7443,163 @@ const reports: Partial<Record<string, Report>> = {
       apps: ["TinyPNG", "Squoosh"],
       rows: [
         {
-          name: "Local compression",
-          id: "local-compression",
+          id: "several-pictures-at-once",
+          name: "Several pictures at once",
+          values: ["verified", "mod"],
+          note: "TinyPNG takes 20 pictures a session on the free plan. Squoosh opens one. The free Compress multiple images mod adds it to the copy of Squoosh you run in Agent-Native, and saves JPEGs only.",
+          sources: [
+            "https://tinypng.com/pricing/web",
+            "https://www.agent-native.com/apps/?tab=mods&mod=squoosh-batch-compression",
+          ],
+          mod: "Compress multiple images",
+        },
+        {
+          id: "pictures-stay-on-your-computer",
+          name: "Pictures stay on your computer",
           values: ["missing", "verified"],
-          note: "TinyPNG temporarily stores uploaded images. Squoosh processes the image on your device.",
+          note: "TinyPNG keeps uploads for up to 48 hours. Squoosh works inside your browser. It does tell Google Analytics the file size before and after.",
           sources: [
             "https://tinypng.com/privacy",
             "https://github.com/GoogleChromeLabs/squoosh#privacy",
           ],
+          tested: [1],
         },
         {
-          name: "Batch compression",
-          id: "batch-uploads",
-          mod: "Compress multiple images",
-          values: ["verified", "mod"],
-          note: "TinyPNG accepts multiple uploads. Standard Squoosh opens one image at a time. In Agent-Native, the optional Compress multiple images mod accepts several photos and saves the JPEGs individually or together in a ZIP.",
+          id: "choose-the-quality-and-watch-it-change",
+          name: "Choose the quality and watch it change",
+          values: ["missing", "verified"],
+          note: "Squoosh updates the picture as you move the slider. TinyPNG decides for you and has no quality setting.",
           sources: [
             "https://tinypng.com/compress/png",
-            // Single-image editor: https://github.com/GoogleChromeLabs/squoosh/blob/e8d35e0/src/client/initial-app/App/index.tsx
-            "https://www.agent-native.com/apps/mods/squoosh-batch-compression/",
+            "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/mozJPEG/client/index.tsx",
           ],
+          tested: [1],
         },
         {
-          name: "PNG compression",
-          id: "png-compression",
+          id: "shrink-jpeg-photos",
+          name: "Shrink JPEG photos",
           values: ["verified", "verified"],
-          note: "TinyPNG can reduce the palette while keeping transparency. Squoosh offers the OxiPNG encoder.",
+          note: "Both do this with nothing to set.",
+          sources: [
+            "https://tinypng.com/developers/reference",
+            "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/mozJPEG/client/index.tsx",
+          ],
+          tested: [0, 1],
+        },
+        {
+          id: "shrink-pngs-and-keep-the-transparent-background",
+          name: "Shrink PNGs and keep the transparent background",
+          values: ["verified", "verified"],
+          note: "TinyPNG reduces the number of colors for you. In Squoosh, turn on Reduce palette to do the same, or leave it off to keep every color.",
           sources: [
             "https://tinypng.com/compress/png",
             "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/oxiPNG/shared/meta.ts",
           ],
+          tested: [0, 1],
         },
         {
-          name: "Resize during compression",
-          id: "resize-during-compression",
+          id: "convert-to-webp",
+          name: "Convert to WebP",
           values: ["verified", "verified"],
-          note: "TinyPNG documents resize settings in its developer API. Squoosh has a resize control in the editor.",
+          note: "The free TinyPNG plan includes three conversions a session.",
           sources: [
-            "https://tinypng.com/developers/reference",
-            "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/processors/resize/shared/meta.ts",
-          ],
-        },
-        {
-          name: "WebP conversion",
-          id: "webp-conversion",
-          values: ["verified", "verified"],
-          note: "TinyPNG can convert uploads automatically. In Squoosh, choose WebP as the output encoder.",
-          sources: [
-            "https://tinypng.com/",
+            "https://tinypng.com/pricing/web",
             "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/webP/shared/meta.ts",
           ],
+          tested: [1],
         },
         {
-          name: "AVIF conversion",
-          id: "avif-conversion",
+          id: "convert-to-avif",
+          name: "Convert to AVIF",
           values: ["verified", "verified"],
-          note: "Both can produce AVIF files. Check fine text at its final display size before replacing the original.",
+          note: "TinyPNG's free plan shares three conversions a session across all formats.",
           sources: [
             "https://tinypng.com/",
             "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/avif/shared/meta.ts",
           ],
+          tested: [1],
         },
         {
-          name: "JPEG compression",
-          id: "jpeg-compression",
+          id: "convert-to-jpeg-xl",
+          name: "Convert to JPEG XL",
           values: ["verified", "verified"],
-          note: "TinyPNG optimizes uploaded JPEGs automatically. Squoosh exposes MozJPEG quality settings.",
+          note: "Squoosh still labels JPEG XL as a beta. Keep a JPEG copy for older browsers.",
+          sources: [
+            "https://tinypng.com/",
+            "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/jxl/shared/meta.ts",
+          ],
+        },
+        {
+          id: "open-iphone-heic-photos",
+          name: "Open iPhone HEIC photos",
+          values: ["verified", "partial"],
+          note: "Squoosh can open HEIC in Safari but not in Chrome, because it relies on the browser. TinyPNG accepts it anywhere and gives you a JPEG.",
+          sources: [
+            "https://tinypng.com/",
+            "https://github.com/GoogleChromeLabs/squoosh/issues/1466",
+          ],
+        },
+        {
+          id: "shrink-svg-files",
+          name: "Shrink SVG files",
+          values: ["verified", "missing"],
+          note: "Squoosh turns an SVG into an ordinary picture instead of a smaller SVG.",
+          sources: [
+            "https://tinypng.com/",
+            "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/client/lazy-app/Compress/index.tsx",
+          ],
+        },
+        {
+          id: "make-the-picture-smaller-in-pixels",
+          name: "Make the picture smaller in pixels",
+          values: ["partial", "verified"],
+          note: "Squoosh has a Resize switch beside the picture. TinyPNG offers this through its developer tools.",
           sources: [
             "https://tinypng.com/developers/reference",
-            "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/mozJPEG/client/index.tsx",
+            "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/processors/resize/shared/meta.ts",
+          ],
+          tested: [1],
+        },
+        {
+          id: "remove-a-background",
+          name: "Remove a background",
+          values: ["verified", "missing"],
+          note: "TinyPNG's free plan removes five backgrounds a day.",
+          sources: [
+            "https://tinypng.com/pricing/web",
+            "https://github.com/GoogleChromeLabs/squoosh",
+          ],
+        },
+        {
+          id: "pictures-over-5-mb-for-free",
+          name: "Pictures over 5 MB for free",
+          values: ["partial", "verified"],
+          note: "TinyPNG's free website stops at 5 MB. Its developer tools take pictures up to 500 MB, with 500 free pictures a month. Squoosh sets no limit, but two people reported memory errors saving AVIF.",
+          sources: [
+            "https://tinypng.com/developers/reference",
+            "https://github.com/GoogleChromeLabs/squoosh/issues/996",
+          ],
+          tested: [1],
+        },
+        {
+          id: "works-without-internet",
+          name: "Works without internet",
+          values: ["missing", "verified"],
+          note: "Use Squoosh once while you're connected and it keeps working later.",
+          sources: [
+            "https://tinypng.com/",
+            "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/sw/index.ts",
+          ],
+          tested: [1],
+        },
+        {
+          id: "connect-it-to-your-website-or-design-app",
+          name: "Connect it to your website or design app",
+          values: ["verified", "missing"],
+          note: "TinyPNG has a WordPress plug-in, a Figma plug-in and developer tools. Squoosh's makers removed its developer version in 2023.",
+          sources: [
+            "https://tinypng.com/developers",
+            "https://github.com/GoogleChromeLabs/squoosh/commit/13a185def2",
           ],
         },
       ],
@@ -8162,44 +7608,9 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "Squoosh’s **lossless PNG was 31 KB smaller** than the 256-color version of our gradient. For the landscape JPEG, lowering quality from 75 to 55 cut another 33 KB.",
       method:
-        "December 19–20, 2026 · Squoosh’s optional Limit size mod kept the red panda photo at 3,872 × 2,592 and reduced it from 862,478 to 198,558 bytes at JPEG quality 17. All five finished downloads met the 200,000-byte target. We used standard Squoosh for the two 1,280 × 800 images. TinyPNG rejected both synthetic files.",
+        "December 19–20, 2026 · Squoosh’s optional Limit size mod kept the red panda photo at 3,872 × 2,592 and reduced it from 862,478 to 198,558 bytes at JPEG quality 17. All five finished downloads met the 200,000-byte target. We used standard Squoosh for the two 1,280 × 800 images. TinyPNG rejected those two files. We used different originals for the paired downloads below.",
       source: "visual/README.md",
-      runs: [
-        {
-          app: "Squoosh",
-          tasks: [
-            {
-              task: "Download a lossless PNG",
-              ms: [1866.52, 1841.36, 2346.41, 1824.55, 1830.47, 2330.99],
-              attempts: 6,
-            },
-            {
-              task: "Reduce to 256 colors and download",
-              ms: [2347.68, 2359.87, 2346.03, 2337.68, 2342.14, 2359],
-              attempts: 6,
-            },
-            {
-              task: "Download a JPEG at quality 75",
-              ms: [815.38, 341.09, 330.91, 328.8, 344.26, 331.5],
-              attempts: 6,
-            },
-            {
-              task: "Change to quality 55 and download",
-              ms: [511.16, 502.79, 503.81, 507, 500.33, 505.03],
-              attempts: 6,
-            },
-          ],
-        },
-        {
-          app: "Squoosh with Limit size",
-          tasks: [
-            {
-              task: "Fit a JPEG under 200 KB",
-              ms: [3834.3, 3538.6, 3568.9, 3747.8, 3773.4],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "Squoosh",
@@ -8215,18 +7626,80 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
+    additionalTrials: [
+      {
+        timing: { kind: "diagnostic", apps: ["TinyPNG", "Squoosh"] },
+        metric: "Compressing and saving an image",
+        scope:
+          "We paused half a second before each action. Saving from Squoosh took three extra actions in Safari. Those pauses alone account for 1.5 seconds of the 1.51-second JPEG gap. These times include saving and transfer, so they can’t tell us which encoder is faster.",
+        summary:
+          "Squoosh made the smaller JPEG, saving 92% versus 86%. TinyPNG made the smaller transparent PNG, saving 72% versus 67%. Both preserved the original dimensions and the PNG’s soft edges.",
+        method:
+          "December 21, 2026 · Apple M2 Pro · Safari 26.5.2 on macOS 26.5.2. We timed TinyPNG Web Free and standard Squoosh from confirming the input file until the download finished. We kept three pairs per image after verifying dimensions, format, image quality and at least 20% savings. We also checked PNG transparency.",
+        source: "visual/compression.md",
+        runs: [
+          {
+            app: "TinyPNG",
+            tasks: [
+              {
+                task: "Compress and save a JPEG",
+                ms: [2407.553875, 2244.251417, 2248.575333],
+                attempts: 5,
+              },
+              {
+                task: "Compress and save a transparent PNG",
+                ms: [1876.361375, 1997.386208, 1907.351583],
+                attempts: 5,
+              },
+            ],
+          },
+          {
+            app: "Squoosh",
+            tasks: [
+              {
+                task: "Compress and save a JPEG",
+                ms: [3759.272875, 3776.843584, 3735.805625],
+                attempts: 5,
+              },
+              {
+                task: "Compress and save a transparent PNG",
+                ms: [5844.019042, 5876.4345, 6127.6985],
+                attempts: 5,
+              },
+            ],
+          },
+        ],
+        images: [],
+      },
+    ],
     feedback: [
       {
         name: "TinyPNG",
-        period: "2012–2023",
+        period: "2012–2026",
         sources: [
           {
             label: "Hacker News",
-            counts: [10, 4, 3],
+            counts: [13, 5, 4],
+          },
+          {
+            label: "Kanakugi",
+            counts: [1, 0, 0],
+          },
+          {
+            label: "Karada Cafe",
+            counts: [1, 0, 0],
+          },
+          {
+            label: "Negi-note",
+            counts: [0, 1, 0],
+          },
+          {
+            label: "Netexl Blog",
+            counts: [1, 0, 0],
           },
         ],
         takeaway:
-          "Users liked **shrinking transparent graphics with little effort**. A few spotted compression artifacts or avoided uploading sensitive files. These accounts date from 2012 to 2023, so they describe earlier versions.",
+          "People liked **shrinking transparent graphics with little effort**. Some saw artifacts in gradients or avoided uploading sensitive images. The oldest reports date to 2012, when the service focused on PNG files.",
         href: "tinypng.md",
       },
       {
@@ -8234,13 +7707,31 @@ const reports: Partial<Record<string, Report>> = {
         period: "2018–2026",
         sources: [
           {
+            label: "Hacker News",
+            counts: [20, 3, 5],
+          },
+          {
             label: "GitHub",
             counts: [0, 1, 5],
           },
           {
-            label: "Hacker News",
-            counts: [14, 3, 4],
+            label: "Daifuku Diary",
+            counts: [1, 0, 0],
           },
+          {
+            label: "DEV Community",
+            counts: [0, 1, 0],
+          },
+          {
+            label: "FC2 Blog",
+            counts: [1, 0, 0],
+          },
+          {
+            label: "note.com",
+            counts: [0, 1, 0],
+          },
+          { label: "Living a Better Life", counts: [0, 1, 0] },
+          { label: "Simsim Coding", counts: [1, 0, 0] },
         ],
         takeaway:
           "People liked **tuning compression for a single image** in the browser. Repeating the same steps across a folder was a frustration. Some of the reports describe specific encoder bugs.",
@@ -8472,17 +7963,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 19, 2026 · In Super Productivity web 20.4.0 we added three tasks with Enter, pressed Escape and checked that the composer closed and all three labels appeared.",
       source: "notes/README.md",
-      runs: [
-        {
-          app: "Super Productivity",
-          tasks: [
-            {
-              task: "Add three tasks and close quick add",
-              ms: [135.49, 106.98, 147.25, 172.77, 223.86],
-            },
-          ],
-        },
-      ],
+      runs: [],
       images: [
         {
           app: "Super Productivity",
@@ -8561,7 +8042,7 @@ const reports: Partial<Record<string, Report>> = {
       },
       {
         name: "Super Productivity",
-        period: "2021–2026",
+        period: "2020–2026",
         sources: [
           {
             label: "GitHub",
@@ -8571,9 +8052,12 @@ const reports: Partial<Record<string, Report>> = {
             label: "Hacker News",
             counts: [2, 1, 0],
           },
+          { label: "Mac App Store", counts: [16, 6, 0] },
+          { label: "Lemmy", counts: [4, 2, 3] },
+          { label: "AlternativeTo", counts: [1, 0, 0] },
         ],
         takeaway:
-          "Users liked the **focus timer** for staying on task. Others reported missing sync emails and tasks disappearing from the Today view or landing on the wrong date.",
+          "People used the **task timer** to see where their workday went. Some synced tasks across devices with Dropbox or WebDAV. One person could no longer edit tasks after syncing a local file through Nextcloud. The Store version keeps tasks on one device.",
         href: "super-productivity.md",
       },
     ],
@@ -8689,25 +8173,7 @@ const reports: Partial<Record<string, Report>> = {
         method:
           "December 19–20, 2026 · In StackEdit 5.15.4 we checked the heading, bold text and final bullet after replacing the welcome text. We also verified a 100-paragraph paste and five undos. The Notion guide shares these checks.",
         source: "notes/README.md",
-        runs: [
-          {
-            app: "StackEdit",
-            tasks: [
-              {
-                task: "Paste and verify 100 paragraphs",
-                ms: [125.05, 128.59, 128.24, 128.3, 128.46, 127.94],
-              },
-              {
-                task: "Undo five insertions and verify text",
-                ms: [187.62, 183.46, 171.9, 176.33, 180.84, 179.84],
-              },
-              {
-                task: "Replace welcome text and render Markdown",
-                ms: [169.37, 119.8, 151.33, 140.33, 117.8],
-              },
-            ],
-          },
-        ],
+        runs: [],
         images: [
           {
             app: "StackEdit",
@@ -8732,23 +8198,7 @@ const reports: Partial<Record<string, Report>> = {
           "Users liked **in-place Markdown rendering** and editing ordinary files in synced folders. Criticism was scattered, with individual reports of **long-document glitches**, limited file organization and difficulty editing together.",
         href: "typora.md",
       },
-      {
-        name: "StackEdit",
-        period: "2013–2026",
-        sources: [
-          {
-            label: "GitHub",
-            counts: [1, 0, 8],
-          },
-          {
-            label: "Hacker News",
-            counts: [20, 6, 4],
-          },
-        ],
-        takeaway:
-          "Readers liked **live Markdown previews**, math support and saving work to Drive or GitHub. In one early report, following a link to a heading scrolled both the editor and the preview to that section. **Mobile editing** and sync occasionally disrupted typing. GitHub issues overrepresent bugs in this mixed sample.",
-        href: "stackedit.md",
-      },
+      stackEditFeedback,
     ],
   },
   warp: {
@@ -8887,28 +8337,31 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Warp",
-        period: "April 2022–October 2026",
+        period: "July 2021–December 2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [23, 12, 19],
-          },
+          { label: "Hacker News", counts: [58, 42, 50] },
+          { label: "Lobsters", counts: [0, 2, 3] },
+          { label: "Personal blog", counts: [2, 4, 0] },
+          { label: "DEV Community", counts: [1, 1, 0] },
+          { label: "Zenn", counts: [2, 1, 0] },
+          { label: "Atomic Object", counts: [2, 2, 0] },
+          { label: "Medium", counts: [1, 0, 0] },
+          { label: "Substack", counts: [0, 1, 0] },
         ],
         takeaway:
-          "Users liked **editing long commands** with familiar shortcuts, fast completions and output grouped by command. Some used AI to recall syntax. Others objected to new tabs opening in agent mode or switched terminals over sign-in prompts, high memory use or conflicts with their shell settings.",
+          "Users liked **editing long commands** with familiar shortcuts, fast completions and output grouped by command. Some used AI to recall syntax. Others switched terminals after encountering sign-in prompts, high memory use or conflicts with their shell settings. Several disliked new tabs opening in agent mode.",
         href: "warp.md",
       },
       {
         name: "Ghostty",
-        period: "August 2024–November 2026",
+        period: "May 2024–November 2026",
         sources: [
-          {
-            label: "Hacker News",
-            counts: [23, 19, 17],
-          },
+          { label: "Hacker News", counts: [84, 59, 72] },
+          { label: "Lobsters", counts: [7, 5, 6] },
+          { label: "Personal blog", counts: [6, 11, 0] },
         ],
         takeaway:
-          "Users praised **fast rendering** on macOS and Linux and liked opening a terminal with one shortcut. Some Linux users reported slow starts or crashes. Others saw rendering glitches or high memory use. Several missed output search in earlier versions, though some saw it improve.",
+          "Users praised **fast rendering** on macOS and Linux and liked opening a terminal with one shortcut. Some Linux users reported slow starts or crashes. Others saw rendering glitches, high memory use or problems over SSH. Some who missed output search in earlier versions reported improvements.",
         href: "ghostty.md",
       },
     ],
@@ -9065,13 +8518,34 @@ const reports: Partial<Record<string, Report>> = {
     ],
   },
 };
+export function ownReports(item: GuideFeedback) {
+  return { period: "", ...currentReports<Reports>({ ...item, sources: [] }) };
+}
 export function storeFieldwork(locale: string, slug?: string) {
-  const data = locale === "en-US" && slug ? reports[slug] : undefined;
+  const own = locale === "en-US" ? guideData(slug) : undefined;
+  if (own) {
+    const recorded = own.recordedTimings && recordedFieldwork(slug)?.trial;
+    // The guide has its own pictures, so the recorded ones stay out of its galleries.
+    const trial =
+      own.trial ?? (recorded && { ...recorded, images: [], unranked: true });
+    return {
+      grid: own.grid,
+      ...(trial && { trial }),
+      ...(own.additionalTrials && { additionalTrials: own.additionalTrials }),
+      feedback: own.feedback.map(ownReports),
+    };
+  }
+  return locale === "en-US" ? recordedFieldwork(slug) : undefined;
+}
+
+/** The recorded runs, including those a guide with its own file no longer shows. */
+export function recordedFieldwork(slug?: string) {
+  const data = slug ? reports[slug] : undefined;
   if (!data) return undefined;
   const base = evidenceUrl.replace("README.md", "fieldwork/");
   return {
     ...(data.grid && { grid: data.grid }),
-    trial: publicTrial(data.trial, base),
+    ...(data.trial && { trial: publicTrial(data.trial, base) }),
     ...(data.additionalTrials && {
       additionalTrials: data.additionalTrials.map((trial) =>
         publicTrial(trial, base),
@@ -9080,8 +8554,11 @@ export function storeFieldwork(locale: string, slug?: string) {
     ...(data.feedback
       ? {
           feedback: data.feedback.map((row) => ({
-            ...row,
-            href: new URL(row.href, base).href,
+            period: row.period,
+            ...currentReports<Reports>({
+              ...row,
+              href: row.href && new URL(row.href, base).href,
+            }),
           })),
         }
       : {}),

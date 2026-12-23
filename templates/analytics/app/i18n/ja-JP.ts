@@ -454,6 +454,8 @@ export default {
       "このダッシュボードは空です。ここで見たいグラフやデータを AI アシスタントに伝えてください。たとえば「過去90日間の流入元別サインアップを表示」と依頼すると、このダッシュボードに追加されます。",
     editSqlQuery: "SQL クエリを編集",
     chartUnavailable: "グラフを表示できません",
+    invalidPanelSql:
+      "このパネルの SQL は選択したデータソースに対して無効です。列の型とサポートされている関数を確認してください。",
     failedToDecodePanel: "パネルをデコードできませんでした",
     untitledAnalysis: "無題の分析",
     untitledDashboard: "無題のダッシュボード",
@@ -1487,6 +1489,10 @@ export default {
     exportingToGoogleSheets: "Google スプレッドシートにエクスポート中...",
     googleSheetsExported: "Google スプレッドシートにエクスポートしました",
     openGoogleSheet: "シートを開く",
+    googleSheetsConnectRequired:
+      "このパネルをエクスポートするには Google スプレッドシートを接続してください。",
+    googleSheetsReconnectRequired:
+      "このパネルをエクスポートするには Google スプレッドシートを再接続してください。",
     googleSheetsExportFailed:
       "Google スプレッドシートへのエクスポートに失敗しました: {{message}}",
     viewSql: "SQLを見る",

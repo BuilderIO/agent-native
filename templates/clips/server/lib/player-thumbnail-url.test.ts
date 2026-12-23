@@ -1,6 +1,14 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+beforeEach(() => {
+  vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 import {
+  embedThumbnails,
   listingThumbnailUrl,
   localRecordingThumbnailRoute,
   resolvePlayerThumbnailUrl,
@@ -84,6 +92,7 @@ describe("listingThumbnailUrl", () => {
     // expiry and redaction-hold checks.
     const url = listingThumbnailUrl({
       id: "shot-1",
+      ownerEmail: "owner@example.com",
       kind: "image",
       thumbnailUrl: "https://store.example/shot.png",
     });
@@ -95,8 +104,57 @@ describe("listingThumbnailUrl", () => {
       listingThumbnailUrl({
         id: "rec-1",
         kind: "video",
+        ownerEmail: "owner@example.com",
         thumbnailUrl: "https://store.example/poster.jpg",
       }),
     ).toBe("https://store.example/poster.jpg");
   });
+});
+
+it("scopes embed and listing previews to their owner", () => {
+  vi.stubEnv("CLIPS_VIEWER_COPIES", "selected@example.com");
+  vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+  const row = {
+    id: "one",
+    ownerEmail: "other@example.com",
+    thumbnailUrl: "poster.jpg",
+    animatedThumbnailUrl: "preview.gif",
+    editsJson: JSON.stringify({
+      viewerCopyId: "existing",
+      trims: [{ startMs: 0, endMs: 1000, excluded: true }],
+    }),
+  };
+  expect(embedThumbnails(row)).toEqual({
+    thumbnailUrl: "poster.jpg",
+    animatedThumbnailUrl: "preview.gif",
+  });
+  expect(listingThumbnailUrl(row)).toBe("poster.jpg");
+  expect(
+    embedThumbnails({ ...row, ownerEmail: "selected@example.com" })
+      .thumbnailUrl,
+  ).toBe("/api/thumbnail/one");
+});
+it("keeps source thumbnails out of embed metadata and library cards after a cut", () => {
+  const rec = {
+    id: "one",
+    ownerEmail: "owner@example.com",
+    thumbnailUrl: "source.jpg",
+    animatedThumbnailUrl: "source.gif",
+  };
+  expect(embedThumbnails(rec)).toMatchObject({
+    thumbnailUrl: "source.jpg",
+    animatedThumbnailUrl: "source.gif",
+  });
+  const edited = {
+    ...rec,
+    editsJson: JSON.stringify({
+      viewerCopyId: "test",
+      trims: [{ startMs: 0, endMs: 1000, excluded: true }],
+    }),
+  };
+  expect(embedThumbnails(edited)).toEqual({
+    thumbnailUrl: "/api/thumbnail/one",
+    animatedThumbnailUrl: "/api/thumbnail/one?animated=1",
+  });
+  expect(listingThumbnailUrl(edited)).toBe("/api/thumbnail/one");
 });

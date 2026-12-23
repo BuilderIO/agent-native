@@ -54,9 +54,9 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Check MP4 delivery first", // i18n-ignore: English editorial edition only.
         detail:
-          "The Store build includes a fix for H.264 export. Export ten seconds with sound and captions and try the actual upload destination before you cut the full interview.",
-        label: "How the Store builds FilmCraft", // i18n-ignore: English editorial edition only.
-        url: "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/build.sh#L52-L60",
+          "FilmCraft for Mac showed our caption in the preview even when the exported MP4 left it out. Play a short export with sound and captions at the actual upload destination before cutting the full interview.",
+        label: "FilmCraft caption and export checks", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/README.md#filmcraft-0211",
       },
     ],
   },
@@ -179,7 +179,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   superhuman: {
-    lead: "If you use Superhuman’s Split Inbox for Gmail, **try Mail’s built-in tabs first**. You can turn labels and saved filters into tabs and archive with the keyboard. Keep Superhuman if you also need Microsoft 365 mail in the same app.",
+    lead: "If you use Superhuman’s Split Inbox for Gmail, **try Agent-Native Mail**. It turns any search into a tab. Keep Superhuman if you also need Microsoft 365 mail in the same app.",
     options: {
       mail: {
         fit: "Organize Gmail with tabs and keyboard shortcuts.",
@@ -191,14 +191,14 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Which messages should come first?", // i18n-ignore: English editorial edition only.
         detail:
-          "Turn on “Split inbox into tabs” in Mail. Find the same request, newsletter and receipt in both apps. Which tabs or splits contain each one? Archive the newsletter by keyboard in each app and check which message comes next. Try the Priority Inbox mod afterward if you want a different order. In our local example, one invoice matched both a label and a saved filter.",
+          "Add a split in Mail for each kind of message you want apart. Find the same request, newsletter and receipt in both apps. Which tabs or splits contain each one? Archive the newsletter by keyboard in each app and check which message comes next. Try the Priority Inbox mod afterward if you want a different order.",
         label: "How Superhuman’s default splits work", // i18n-ignore: English editorial edition only.
         url: "https://help.superhuman.com/hc/en-us/articles/46005619081101-Default-Split-Inbox",
       },
     ],
   },
   gmail: {
-    lead: "Agent-Native Mail gives you another way to work through Gmail. You keep your Google account and address. If you’re looking to move your mailbox away from Google, changing the reading app alone won’t do that.",
+    lead: "Agent-Native Mail works on top of your Gmail account and keeps your address. It shows one account at a time.",
     options: {
       mail: {
         fit: "Keep the conversation beside your reply.",
@@ -217,7 +217,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Where does archived mail go?", // i18n-ignore: English editorial edition only.
         detail:
-          "Our sample invitation showed sender and recipient details. To check archiving with your account, archive a labeled thread in Mail. In Gmail, look for it in All Mail with the label intact and confirm it’s gone from Inbox.",
+          "To check archiving with your account, archive a labeled thread in Mail. In Gmail, look for it in All Mail with the label intact and confirm it’s gone from Inbox.",
         label: "How Gmail handles archived messages", // i18n-ignore: English editorial edition only.
         url: "https://support.google.com/mail/answer/6576?hl=en",
       },
@@ -243,7 +243,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "google-calendar": {
-    lead: "Agent-Native Calendar connects to Google Calendar. You can try a different scheduling view while your team keeps using Google. If you only need a booking page, check the appointment schedules already available to your account.",
+    lead: "Agent-Native Calendar works on top of Google Calendar and adds booking links. Check which calendars block a booking before you share one.",
     options: {
       calendar: {
         fit: "Plan around a busy week.",
@@ -262,7 +262,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Can guests book over a personal event?", // i18n-ignore: English editorial edition only.
         detail:
-          "Google checks the calendars you select for conflicts. Agent-Native’s booking links check primary Google calendars by default. Before sharing either link, mark a slot busy on a secondary calendar, then open both links as a guest. If the slot still appears, guests could book over it. We tested search with sample events only.",
+          "Both let you choose the calendars that block a booking. Mark a slot busy, then open your link as a guest to check. If the slot still appears, guests could book over it.",
         label: "Google’s conflict settings", // i18n-ignore: English editorial edition only.
         url: "https://support.google.com/calendar/answer/16287054?hl=en",
       },
@@ -301,12 +301,12 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       compositor: {
         fit: "Arrange finished images in layers.",
         detail:
-          "Place a portrait and a background on separate layers. Zoom in to line up the subject, then use the Navigator to check the full composition. Save a second layout and use the Compare edits mod to judge the crop.",
+          "Add a headline above a photo and save the .comp project. Reopen it, double-click the headline and change one word. Use Save As to keep both versions. Export a PNG from each and check that only the new word changed.",
       },
       photocraft: {
         fit: "Retouch a portrait and refine a mask.",
         detail:
-          "Put the cutout over white and then over black. Look around hair and glasses for a bright or dark outline. The Check fringes mod helps with this step. Save and reopen the project to make sure you can still paint on the mask.",
+          "Use Save As and choose PhotoCraft to keep a .pcraft project. Reopen it and paint on the mask again. If the canvas still shows transparent areas after you disable the mask, export a PNG to check the result. Reopening the saved project refreshed our view.",
       },
       lightcraft: {
         fit: "Develop a set of RAW photos.",

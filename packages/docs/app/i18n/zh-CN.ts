@@ -114,8 +114,23 @@ const zhCN = {
     cliSetup: "阅读技能和 CLI 指南",
     cliTerminal: "终端",
     cliSkills: "智能体技能",
+    fullComparison: "查看完整对比",
+    modsIntro: "你可以通过模组添加功能，或改变应用的外观和操作方式。",
     modsDescription:
       "按应用或任务查找模组，了解具体变化并在 Agent-Native 中打开。",
+    modsWhat: {
+      heading: "让应用按你的方式工作",
+      intro:
+        "模组可以为应用添加功能或改变外观。在下方获取一个，或告诉你的 AI 智能体你想要什么。",
+      all: "全部",
+      title: "模组可以改变应用的外观和操作方式",
+      body: "添加别人制作的模组，或描述你想要的改动，让智能体来完成。你可以随时移除模组，也可以分享自己的模组供他人使用。商店中的许多免费开源应用都支持模组。",
+      developers: "对开发者来说，它就像一个管理应用源代码改动的包管理器。",
+      guide: "模组的工作方式",
+      darkroomBefore: "一张高山湖泊照片，上方是菜单，右侧是固定的面板。",
+      darkroomAfter: "同一张照片铺满窗口，颜色面板和工具悬浮在上方。",
+      with: "{{app}} + {{mod}} 模组",
+    },
     univerLimit: "此版本的 Univer 无法导入或导出 Excel 文件。",
     modGuides: {
       "photocraft-darkroom": {
@@ -624,7 +639,6 @@ const zhCN = {
     },
     storeName: "商店",
     discover: "发现",
-    appsAndMods: "应用和模组",
     openInApp: "在应用中打开",
     openInAgentNative: "在 Agent-Native 中打开",
     seeAllMods: "查看所有模组",
@@ -751,7 +765,7 @@ const zhCN = {
       brave: "屏蔽广告和跟踪器，浏览更快、更私密。",
       univer: "编辑基于开源引擎构建的电子表格。",
       mailspring: "在一个快速的收件箱中阅读多个账号的邮件。",
-      "code-server": "在浏览器标签页中运行 VS Code。",
+      "code-server": "开源的 VS Code，随心定制，不受限制。",
       zed: "一款高性能的开源代码编辑器。",
       ghostty: "一款快速、支持 GPU 加速的原生界面终端。",
       openclaw: "一款在你自己电脑上运行的开源 AI 助手。",
@@ -871,6 +885,7 @@ const zhCN = {
   },
   docs: {
     navigateAria: "浏览文档",
+    pages: "页面",
     onThisPage: "本页内容",
     copyMarkdown: "将文档复制为 Markdown",
     copiedMarkdown: "已复制 Markdown",
@@ -1257,26 +1272,37 @@ const zhCN = {
   },
   homepage: {
     hero: {
-      title: "面向 agentic 应用的框架",
-      bodyLine1: "构建配备直观 UI 的自主型 agent。",
+      title: "让应用适应每一位用户的框架",
+      bodyLine1: "大家可以用模组，把你应用的任何部分改成自己喜欢的样子。",
       bodyLine2: "使用你自己的 LLM，随处部署。",
       tryAnApp: "试用应用",
     },
     install: {
       copyCommand: "复制安装命令",
     },
+    mods: {
+      title: "用模组自定义一切",
+      body: "分享应用代码后，大家可以改变它的外观、重新安排布局，还能添加你从没想到的功能。只要把想法告诉 AI 智能体，或者添加别人做好的模组。模组修改的是应用本身的代码，所以任何部分都可以改。",
+      link: "如何制作模组",
+      original: "原版日历应用",
+      versions: {
+        family: "适合家庭的日历",
+        freelancer: "适合自由职业者的日历",
+        day: "一次只看一天的日历",
+      },
+    },
     actions: {
       title: "一个 Action 驱动所有能力面",
       bodyLine1: "使用 defineAction() 一次定义一项能力。",
-      bodyLine2: "你的 agent、React UI、HTTP 客户端和集成都调用同一份代码。",
+      bodyLine2: "你的 agent、UI、HTTP 客户端和集成都调用同一份代码。",
       diagramAlt: "一个 Action 驱动 UI、MCP、Agent 对话、A2A、HTTP API 和 CLI",
     },
     builtIn: {
       title: "你的 agent 所需的一切",
       body: "UI、上下文、数据、权限和基础设施都已连接在一起。",
       pillars: {
-        reactUi: {
-          title: "React UI",
+        screens: {
+          title: "完整的应用界面",
           body: "为用户提供熟悉的界面，用于浏览、编辑和审核工作。",
         },
         agentChat: {
@@ -1309,24 +1335,21 @@ const zhCN = {
         },
         sharing: {
           title: "分享与权限",
-          body: "控制谁可以查看、评论、编辑或管理每一项资源。",
+          body: "控制谁可以查看、评论、编辑或管理分享的内容。",
         },
       },
     },
     stack: {
       title: "使用你自己的技术栈",
-      body: "Agent-Native 是开源 TypeScript。选择你的模型、数据库和托管方式，并将应用代码保留在你的代码仓库中。",
-      exploreApps: "探索用 Agent-Native 构建的应用",
+      body: "Agent-Native 是开源 TypeScript。选择你的模型、PostgreSQL 数据库和托管方式，并将应用代码保留在你的代码仓库中。",
+      integrations: "查看所有集成",
     },
     showcase: {
-      title: "用 Agent-Native 构建的真实应用",
-      body: "可免费使用或无限定制的开源 Agent-Native 应用。",
-      browseApps: "浏览应用",
       scrollLeft: "向左滚动应用",
       scrollRight: "向右滚动应用",
     },
     bottomCta: {
-      title: "构建你的第一个带 UI 的 agent",
+      title: "构建你的第一个应用",
       body: "Agent 和 UI 共享相同的能力。使用你自己的 LLM，并随处部署。",
     },
     footer: {
@@ -1403,6 +1426,7 @@ const zhCN = {
     customizeOnline: "在线",
     customizeOnlineBadge: "加入等候名单",
     customizeLocally: "本地",
+    newerAppNote: "桌面应用会打开更新版本的 {{name}}，与此模板相互独立。",
     communityNew: "新应用",
     communityComingSoon: "即将推出",
     communityGithubStars: "{{count}} 个 GitHub 星标",
@@ -1773,10 +1797,10 @@ const zhCN = {
       faq: {
         question1: "Agent-Native Calendar 是什么？",
         answer1:
-          "Agent-Native Calendar 是一款免费开源的 AI 日程助手，可连接到 Google Calendar。使用 AI 代理管理事件、查找会议时间，或分享预约链接让他人可以与你预约。",
+          "Agent-Native Calendar 模板免费且开源。它是一款 AI 日程助手，可连接到 Google Calendar。使用 AI 代理管理事件、查找会议时间，或分享预约链接让他人可以与你预约。",
         question2: "我可以连接哪些日历？",
         answer2:
-          "连接多个 Google 账户，即可一起查看它们的事件。新建和更新的事件会写入所选账户的主日历。你还可以显示只读的 ICS 或 webcal 订阅；这些不是与 Outlook 或 Apple 日历的双向集成。共享的 Google 日历仅供查看，不会阻挡预约的可用性。",
+          "连接多个 Google 账户，即可一起查看它们的事件。新建和更新的事件会写入所选账户的主日历。你还可以显示只读的 ICS 或 webcal 订阅；这些不是与 Outlook 或 Apple 日历的双向集成。共享的 Google 日历仅供查看。",
         question3: "AI 代理能对我的日历做什么？",
         answer3:
           "你的 AI 代理可以查看你的日程、查找可用的会议时间，并创建或改期事件。当你让它查找时间时，它会检查你的可用性规则和现有事件，在可访问的情况下还会检查指定参与者的忙闲信息。会议被预订前，由你来选择建议的时间。",
@@ -1890,10 +1914,6 @@ const zhCN = {
         "在桌面应用中按住 Fn 键,即可向其他应用口述输入。在历史记录中可以回看文字记录和整理后的文本。",
       teammatesLine: "你的团队成员可以在播放器中观看同一段录制内容。",
       teammatesLinkLabel: "阅读智能体分享指南",
-      seeInActionHeading: "看看 Clips 的实际效果",
-      seeInActionBody:
-        "看看 Clips 的实际使用场景,从录制浏览器操作流程到向 AI 智能体演示如何完成一项任务。",
-      watchClipLabel: "观看这段 Clip",
       finalCtaHeading: "让你的下一段 Clip 发挥作用",
       finalCtaBody: "录制一段说明,或把一段分享的 Clip 交给你的 AI 智能体。",
       finalCtaButton: "录制一段 Clip",
@@ -2470,7 +2490,7 @@ const zhCN = {
       faq: {
         question1: "什么是 Agent-Native Mail？",
         answer1:
-          "Agent-Native Mail 是一款面向 Gmail 的免费开源邮件客户端，内置 AI 邮件助手。你可以阅读和搜索邮件、总结对话、起草回复，并通过收件箱或你的 AI 智能体整理邮件。",
+          "Agent-Native Mail 模板免费且开源。它是一款面向 Gmail 的邮件客户端，内置 AI 邮件助手。你可以阅读和搜索邮件、总结对话、起草回复，并通过收件箱或你的 AI 智能体整理邮件。",
         question2: "Mail 能配合我现有的 Gmail 账号使用吗？",
         answer2:
           "可以。连接你现有的 Gmail 账号，即可通过 Mail 收发邮件。你可以连接多个 Gmail 账号并同时搜索所有账号。Mail 不会提供新的邮箱地址，目前也只支持 Gmail，暂不支持 Outlook 或其他邮件服务商。",
@@ -2990,6 +3010,8 @@ const zhCN = {
     bodyWithLinux:
       "目前支持 {{mac}} 和 Linux。加入下方的 Windows 候补名单，版本发布时我们会通过邮件通知你。",
     bodyAvailable: "适用于 {{platforms}}。",
+    windowsEdgeWarning:
+      "如果 Edge 提示此文件不常下载，请在“下载”中右键单击该文件，选择“保留”，然后打开“删除”旁的菜单，选择“仍然保留”。",
     installWindows: "打开下载的 .exe 文件，按安装程序的提示操作。",
     installLinux: "使用 chmod +x 让下载的 .AppImage 文件可执行，然后运行它。",
     joined: "已加入候补名单。版本发布时我们会发送邮件通知你。",
@@ -3324,7 +3346,11 @@ const zhCN = {
     },
   },
   nav: {
-    modCli: "模组 CLI 和技能",
+    mods: "模组",
+    cli: "CLI",
+    customFrontend: "自定义界面",
+    legacyApps: "旧版应用",
+    headlessApps: "无界面应用",
     modStart: "快速入门",
     modInstall: "克隆并启动应用",
     modStack: "查找并叠加模组",

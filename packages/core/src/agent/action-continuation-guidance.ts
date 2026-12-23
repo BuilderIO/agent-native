@@ -20,7 +20,7 @@ export function incrementalActionGuidance(tool: string): string | undefined {
     case "patch-visual-plan-source":
       return "apply small targeted `patch-visual-plan-source` MDX AST edits; do not use `replace-file`, and do not use this source action for a live plan edit";
     case "update-dashboard":
-      return "save a small dashboard first, then add panels one at a time with `update-dashboard` incremental `ops` edits instead of authoring the whole config in one call";
+      return "save a small dashboard first with `update-dashboard`, then add the remaining panels in one `mutate-dashboard` call (id-based `insertPanel` operations or `code`) instead of authoring the whole config in one call; do not use `update-dashboard` `ops`, whose array-index pointers go stale when the dashboard changes";
     default:
       return undefined;
   }

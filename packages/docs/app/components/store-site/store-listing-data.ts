@@ -149,7 +149,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   mail: {
     alternative: "Superhuman",
     overview:
-      "Agent-Native Mail is an open-source alternative to Superhuman for reading conversations, replying and following up. Messages that need attention come to the front, so a busy inbox gets easier to clear.",
+      "Agent-Native Mail is a free alternative to Superhuman for reading conversations, replying and following up. Messages that need attention come to the front, so a busy inbox gets easier to clear.",
     features: [
       "Read conversations with replies kept beside their history",
       "Bring messages that need attention to the front",
@@ -161,7 +161,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   calendar: {
     alternative: "Google Calendar",
     overview:
-      "Agent-Native Calendar is an open-source alternative to Google Calendar for planning your week and sharing your availability. See how meetings fit together, then let guests pick a slot from your bookable hours.",
+      "Agent-Native Calendar is a free alternative to Google Calendar for planning your week and sharing your availability. See how meetings fit together, then let guests pick a slot from your bookable hours.",
     features: [
       "See your schedule and invitations in one place",
       "Find time that works with colleagues",
@@ -197,7 +197,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   "open-webui": {
     alternative: "ChatGPT",
     overview:
-      "Open WebUI lets you chat with a model on your Mac or connect to a provider. If you use a remote model, your messages go to that provider.",
+      "Open WebUI lets you chat with a model on your Mac or connect to a provider. If you use a remote model, your messages go to that provider. Its code is public, but a group of more than 50 people in any 30-day period has to keep its name and logo unless it gets written permission or buys a license.",
     features: [
       "Chat with a model you run yourself",
       "Connect a provider you already use",
@@ -382,7 +382,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   "code-server": {
     alternative: "Visual Studio Code",
     overview:
-      "VS Code (OSS) uses code-server to open a local project in a private profile. Edit files, run terminal commands and review Git changes in the same window.",
+      "VS Code (OSS) opens inside Agent-Native with its own settings and extensions. Customize the open-source editor with mods, from vertical tabs to a new layout. Open a local folder, run commands and review Git changes in one window.",
     features: [
       "Browse project files in a familiar file tree",
       "Run commands in the built-in terminal",
@@ -509,7 +509,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   posthog: {
     alternative: "Amplitude",
     overview:
-      "PostHog is a free, open-source alternative to Amplitude for seeing how people use your product through dashboards and funnels. It connects to your own PostHog Cloud project, so you need a PostHog account.",
+      "PostHog is a free alternative to Amplitude for seeing how people use your product through dashboards and funnels. It connects to your own PostHog Cloud project, so you need a PostHog account. Most of PostHog is open source. The enterprise features in Cloud aren’t.",
     features: [
       "Review product usage on dashboards",
       "Analyze funnels step by step",
@@ -728,9 +728,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   texturecraft: {
-    alternative: "Substance Painter",
+    alternative: "Substance 3D Painter",
     overview:
-      "TextureCraft is a free, open-source alternative to Substance Painter for painting directly on 3D models. Make game props, characters and sets look real, from a polished edge to a scuffed panel.",
+      "TextureCraft is a free, open-source alternative to Substance 3D Painter for painting directly on 3D models. Make game props, characters and sets look real, from a polished edge to a scuffed panel.",
     features: [
       "Paint directly on the surface of a 3D model",
       "Texture game props, characters and digital sets",
@@ -739,9 +739,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   materialcraft: {
-    alternative: "Substance Designer",
+    alternative: "Substance 3D Designer",
     overview:
-      "MaterialCraft is a free, open-source alternative to Substance Designer for making digital materials such as wood, stone, fabric and metal. Change the recipe to get new variations without repainting the texture.",
+      "MaterialCraft is a free, open-source alternative to Substance 3D Designer for making digital materials such as wood, stone, fabric and metal. Change the recipe to get new variations without repainting the texture.",
     features: [
       "Build wood, stone, fabric and metal materials",
       "Connect patterns and effects into a surface",
@@ -751,9 +751,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   solidcraft: {
-    alternative: "SolidWorks",
+    alternative: "SOLIDWORKS",
     overview:
-      "SolidCraft is a free, open-source alternative to SolidWorks for designing mechanical parts and objects you plan to build. The model remembers its design steps, so changing a dimension updates every feature that depends on it.",
+      "SolidCraft is a free, open-source alternative to SOLIDWORKS for designing mechanical parts and objects you plan to build. The model remembers its design steps, so changing a dimension updates every feature that depends on it.",
     features: [
       "Start from a measured drawing and make it a solid",
       "Refine the shape of mechanical parts",

@@ -3,11 +3,33 @@
 All notable user-facing changes to Agent-Native Slides are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-22
+
+### Fixed
+
+- Slides now accepts numeric font weights when creating or updating a design system.
+- Slides now points out invalid design system fields when you save.
+
+## 2026-12-21
+
+### Fixed
+
+- Changing the words in a selected text box keeps the formatting applied to all its text.
+- Restoring a chat response brings back the slides saved at the end of that response.
+- When you preview animations in Slides, each object stays hidden until its turn.
+- Slides identifies files whose contents do not match their format and lets you choose a replacement without retrying the same file.
+
 ## 2026-12-17
 
 ### Improved
 
 - Inside Agent-Native Desktop, Slides leaves chat to the Desktop sidebar: the full-page chat, the Open chat pill and the open-agent-only toolbar button no longer appear.
+
+## 2026-12-09
+
+### Fixed
+
+- The Google sign-in button now shows a loading spinner while sign-in is starting.
 
 ## 2026-11-29
 
@@ -47,6 +69,7 @@ time from the command menu (Cmd+K → "What's new").
 
 ### Fixed
 
+- PowerPoint references retain supported vector shapes and their placement when creating a deck.
 - Slide edits no longer reject empty regex flags when unused fields are padded.
 
 ## 2026-11-13
@@ -1445,35 +1468,5 @@ time from the command menu (Cmd+K → "What's new").
 ### Added
 
 - New Agent page: see and manage your agent's context, files, connections, jobs, and external access in one place
-
-## 2026-07-11
-
-### Added
-
-- The assistant can now resolve, reopen, and delete slide comments
-
-### Improved
-
-- Comment pins now clear with a faster, smoother confirmation after they are sent.
-- Comments now update from live collaboration events without continuous background requests
-- Editor toggles and toolbar menus now animate smoothly
-- Viewing slides no longer loads every deck's full contents in the background
-
-### Fixed
-
-- Comment load failures now show a retry action instead of saying there are no comments.
-- Deck and design system load failures now show a retry action instead of an empty collection.
-
-## 2026-07-10
-
-### Improved
-
-- Deck lists load much faster and no longer re-download slide content in the background
-
-## 2026-07-09
-
-### Fixed
-
-- Fixed the slide rail going permanently stale during a long agent run if the live-update connection dropped, so new slides now show up without needing a page reload
 
 For the full list of updates, see the [changelog folder](./changelog/).

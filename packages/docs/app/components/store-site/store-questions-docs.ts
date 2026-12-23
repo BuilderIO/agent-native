@@ -60,9 +60,9 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I send an MP4 for review?",
-      "**Send a short sample first.** Include a caption and a moving shot, then ask the reviewer to play the file on the device they’ll use. Both builds we tried could also export MOV.",
-      "FilmCraft’s H.264 build settings",
-      "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/build.sh#L52-L60",
+      "**Yes. In FilmCraft for Mac, choose H.264 and expand Captions.** Choose Burn Captions Into Video if the reviewer needs to see the words without loading a separate file. Play the exported MP4 to check it.",
+      "FilmCraft caption and export checks",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/README.md#filmcraft-0211",
     ],
     [
       "Can the next editor reopen my FilmCraft cut in Final Cut?",
@@ -218,7 +218,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I reopen a NoteCraft sketch tomorrow to keep drawing?",
-      "**Draw in OneNote if you need editable strokes tomorrow.** In NoteCraft, try File → Print → Save as PDF. We haven’t verified the PDF download in the Store edition. Open the file and check the text and pen marks together. If anything is missing, take a screenshot before closing the tab.",
+      "**Draw in OneNote if you need editable strokes tomorrow.** In the NoteCraft browser editor, try File → Print → Save as PDF. We haven’t verified the PDF download in the Store edition. Open the file and check the text and pen marks together. If anything is missing, take a screenshot before closing the tab.",
       "How NoteCraft prepares the PDF download",
       "https://github.com/AlienTechSoftware/notecraft/blob/f3b267d4c2e13ea82058001ad140839b9d851b0e/crates/ui-egui/src/app.rs#L11911-L11958",
     ],
@@ -456,7 +456,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "What should I send a client who wants to revise a HyperFrames animation?",
-      "**Send the HTML project and its assets** so the next editor can change the labels. Include a review movie if you have one. HyperFrames Studio needs FFmpeg to export, so check that you can render a short clip before promising an MP4.",
+      "**Send the HTML project and its assets** so the next editor can change the labels. Include a review movie if you have one. Studio needs FFmpeg and a browser to render. On our Mac, the Store editor couldn’t download Chrome Headless Shell, so neither export produced a movie.",
       "How HyperFrames Studio checks for FFmpeg",
       "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/studio/src/components/renders/RenderQueue.tsx#L395-L405",
     ],

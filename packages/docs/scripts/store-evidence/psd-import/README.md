@@ -6,7 +6,7 @@ All 26 [psd-tools test documents](sources.json) opened in both editors. This is 
 
 We checked that Photoshop returned a document with layers and that PhotoCraft produced a readable PNG matching the original PSD canvas size. Opening a document does not tell you which controls are still editable.
 
-[Reopen the edited PSD in Photoshop](handoff/README.md) · [Time a complete edit](workflow/README.md) · [Compositor decoder](compositor/README.md)
+[The same files in both Mac apps](mac-apps/README.md) · [Reopen the edited PSD in Photoshop](handoff/README.md) · [Time a complete edit](workflow/README.md) · [Compositor decoder](compositor/README.md)
 
 ## How close were the exports?
 
@@ -30,7 +30,7 @@ node results.ts > results.csv
 cmp results.csv ../../../public/store-preview/samples/psd/results.csv
 ```
 
-The [Compositor outcomes](compositor/results.json) cover its standalone Swift reader. The [return trip](handoff/README.md) compares Photoshop renders before and after saving through PhotoCraft. The same file can fail a cross-editor visual comparison and still return intact.
+The Mac app columns come from the [later test](mac-apps/README.md) of PhotoCraft 0.24.6 and Compositor 2.1.1, which the grades use. The [Compositor decoder](compositor/results.json) column covers its standalone Swift reader. The [return trip](handoff/README.md) compares Photoshop renders before and after saving through PhotoCraft. The same file can fail a cross-editor visual comparison and still return intact.
 
 ## Repeat the import checks
 

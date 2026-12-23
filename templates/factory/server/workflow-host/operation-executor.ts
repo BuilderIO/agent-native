@@ -558,7 +558,6 @@ export function createOperationExecutor(
         return executeBuilderOperation({
           operation: def,
           fields: request.fields,
-          owner: options.owner,
           signal: AbortSignal.any([options.signal, request.signal]),
           tripwire: options.observer?.tripwire,
           deps: builderDeps,

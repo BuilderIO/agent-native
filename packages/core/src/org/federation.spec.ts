@@ -2,6 +2,7 @@ import type { H3Event } from "h3";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { isTransientDatabaseError } from "../db/errors.js";
+import { isMembershipLookupOutage } from "./membership.js";
 
 const evaluateFeatureFlagStrictMock = vi.hoisted(() => vi.fn());
 const executeMock = vi.hoisted(() => vi.fn());
@@ -602,6 +603,50 @@ describe("cross-app organization federation", () => {
     },
   );
 
+  it.each([
+    ["stream reset", true],
+    ["malformed JSON", false],
+    ["transient flag read", true],
+    ["permanent flag read", false],
+  ] as const)(
+    "classifies a %s without admitting the member",
+    async (stage, retryable) => {
+      executeMock.mockResolvedValueOnce({
+        rows: [
+          {
+            name: identity.name,
+            identity_authority: identity.authority,
+            identity_id: identity.id,
+          },
+        ],
+      });
+      executeMock.mockResolvedValueOnce({ rows: [{ role: "member" }] });
+      if (stage.endsWith("flag read")) {
+        evaluateFeatureFlagStrictMock.mockRejectedValueOnce(
+          Object.assign(new Error("private flag detail"), {
+            code: retryable ? "08006" : "42501",
+          }),
+        );
+      } else {
+        const response = new Response("malformed");
+        if (stage === "stream reset")
+          vi.spyOn(response, "json").mockRejectedValueOnce(
+            new TypeError("stream interrupted"),
+          );
+        vi.mocked(fetch).mockResolvedValueOnce(response);
+      }
+      const failure: unknown = await validateFederatedOrganizationMembership(
+        {} as H3Event,
+        { orgId: identity.id, email: identity.email },
+      ).catch((error: unknown) => error);
+      expect(failure).toBeInstanceOf(Error);
+      expect(isMembershipLookupOutage(failure)).toBe(retryable);
+      expect(fetch).toHaveBeenCalledTimes(stage.endsWith("flag read") ? 0 : 1);
+      expect(String(failure)).not.toContain("private flag detail");
+      expect(executeMock).toHaveBeenCalledTimes(2);
+    },
+  );
+
   it("does not mark authority transport failures as database-origin", async () => {
     const cause = Object.assign(new Error("Fake authority transport failure"), {
       code: "ECONNREFUSED",
@@ -625,7 +670,41 @@ describe("cross-app organization federation", () => {
     ).rejects.toBe(cause);
     expect(fetch).toHaveBeenCalled();
     expect(isTransientDatabaseError(cause)).toBe(false);
+    expect(isMembershipLookupOutage(cause)).toBe(true);
   });
+
+  it.each([
+    [503, true],
+    [500, true],
+    [408, true],
+    [429, true],
+    [403, false],
+  ] as const)(
+    "identifies authority HTTP %i outages separately from database failures",
+    async (status, transient) => {
+      executeMock.mockResolvedValueOnce({
+        rows: [
+          {
+            name: "Example org",
+            identity_authority: identity.authority,
+            identity_id: identity.id,
+          },
+        ],
+      });
+      executeMock.mockResolvedValueOnce({ rows: [{ role: "member" }] });
+      vi.mocked(fetch).mockResolvedValueOnce(
+        new Response("private authority response", { status }),
+      );
+      const failure: unknown = await validateFederatedOrganizationMembership(
+        {} as H3Event,
+        { orgId: identity.id, email: identity.email },
+      ).catch((error: unknown) => error);
+      expect(failure).toBeInstanceOf(Error);
+      expect(isMembershipLookupOutage(failure)).toBe(transient);
+      expect(isTransientDatabaseError(failure)).toBe(false);
+      expect(String(failure)).not.toContain("private authority response");
+    },
+  );
 
   it("removes a satellite membership when the authority no longer has it", async () => {
     executeMock.mockImplementation(async (input) => {

@@ -82,6 +82,7 @@ import { settingsPageHref } from "../settings/shell/routing.js";
 import { useBuilderStatus } from "../settings/useBuilderStatus.js";
 import { connectedServerIntegrationId } from "./connected-server-id.js";
 import {
+  shouldStartMcpOAuthReconnect,
   startMcpOAuthReconnect,
   useMcpIntegrationsController,
 } from "./IntegrationsPanel.js";
@@ -651,8 +652,10 @@ export function IntegrationsPage({
           mcp.reconnectError?.key === key ? mcp.reconnectError.message : null
         }
         onReconnect={() =>
-          // A connected server is already authorized; list its tools again.
-          server.authMode === "oauth" && server.status.state === "error"
+          shouldStartMcpOAuthReconnect(
+            server,
+            mcp.reconnectError?.key === key ? mcp.reconnectError.message : null,
+          )
             ? startMcpOAuthReconnect(server)
             : void mcp.reconnect(server)
         }

@@ -49,7 +49,10 @@ function footerColumns(
       title: t("homepage.footer.framework"),
       links: [
         { label: t("homepage.footer.overview"), href: path("/framework") },
-        { label: t("homepage.footer.docs"), href: path("/docs") },
+        {
+          label: t("homepage.footer.docs"),
+          href: path("/docs/getting-started"),
+        },
         {
           label: t("nav.whatIsAgentNative"),
           href: path("/docs/what-is-agent-native"),
@@ -189,7 +192,7 @@ export function Footer() {
         <div className="flex items-center gap-[var(--spacing-6)]">
           <span className="font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] font-medium tracking-[0.04em] text-[var(--b-text-primary)]">
             {/* i18n-ignore: a year and the wordmark, nothing translatable */}©
-            2026 AGENT-NATIVE
+            {new Date().getUTCFullYear()} AGENT-NATIVE
           </span>
         </div>
 

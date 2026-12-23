@@ -113,8 +113,24 @@ const messages = {
     cliSetup: "查看技能與 CLI 指南",
     cliTerminal: "終端機",
     cliSkills: "代理技能",
+    fullComparison: "查看完整比較",
+    modsIntro: "你可以透過模組新增功能，或改變應用程式的外觀和操作方式。",
     modsDescription:
       "依應用程式或工作尋找模組，瞭解變更內容並在 Agent-Native 中開啟。",
+    modsWhat: {
+      heading: "讓應用程式照你的方式運作",
+      intro:
+        "模組可以為應用程式新增功能或改變外觀。在下方取得一個，或告訴你的 AI 代理程式你想要什麼。",
+      all: "全部",
+      title: "模組可以改變應用程式的外觀和操作方式",
+      body: "加入別人製作的模組，或描述你想要的變更，讓代理程式來完成。你可以隨時移除模組，也可以分享自己的模組供他人使用。商店中的許多免費開源應用程式都支援模組。",
+      developers:
+        "對開發者來說，它就像一個管理應用程式原始碼變更的套件管理工具。",
+      guide: "模組的運作方式",
+      darkroomBefore: "一張高山湖泊照片，上方是選單，右側是固定的面板。",
+      darkroomAfter: "同一張照片填滿視窗，色彩面板和工具浮在上方。",
+      with: "{{app}} + {{mod}} 模組",
+    },
     univerLimit: "此版本的 Univer 無法匯入或匯出 Excel 檔案。",
     modGuides: {
       "photocraft-darkroom": {
@@ -627,7 +643,6 @@ const messages = {
     },
     storeName: "商店",
     discover: "探索",
-    appsAndMods: "應用程式和模組",
     openInApp: "在應用程式中開啟",
     openInAgentNative: "在 Agent-Native 中開啟",
     seeAllMods: "查看所有模組",
@@ -754,7 +769,7 @@ const messages = {
       brave: "封鎖廣告與追蹤器，瀏覽更快、更私密。",
       univer: "編輯建立在開源引擎上的試算表。",
       mailspring: "在一個快速的收件匣中閱讀多個帳號的郵件。",
-      "code-server": "在瀏覽器分頁中執行 VS Code。",
+      "code-server": "開放原始碼的 VS Code，隨心自訂，沒有限制。",
       zed: "一款高效能的開源程式碼編輯器。",
       ghostty: "一款快速、支援 GPU 加速且具原生介面的終端機。",
       openclaw: "一款在你自己電腦上執行的開源 AI 助理。",
@@ -874,6 +889,7 @@ const messages = {
   },
   docs: {
     navigateAria: "瀏覽檔案",
+    pages: "頁面",
     onThisPage: "本頁面內容",
     copyMarkdown: "將文件複製為 Markdown",
     copiedMarkdown: "已複製 Markdown",
@@ -1260,27 +1276,37 @@ const messages = {
   },
   homepage: {
     hero: {
-      title: "面向 agentic 應用的框架",
-      bodyLine1: "建置配備直覺式 UI 的自主型 agent。",
+      title: "讓應用程式適應每一位使用者的框架",
+      bodyLine1: "大家可以用模組，把你應用程式的任何部分改成自己喜歡的樣子。",
       bodyLine2: "使用你自己的 LLM，隨處部署。",
       tryAnApp: "試用應用程式",
     },
     install: {
       copyCommand: "複製安裝指令",
     },
+    mods: {
+      title: "用模組自訂一切",
+      body: "分享應用程式的程式碼後，大家可以改變它的外觀、重新安排版面，還能加入你從沒想到的功能。只要把想法告訴 AI 代理程式，或者加入別人做好的模組。模組修改的是應用程式本身的程式碼，所以任何部分都可以改。",
+      link: "如何製作模組",
+      original: "原版行事曆應用程式",
+      versions: {
+        family: "適合家庭的行事曆",
+        freelancer: "適合自由工作者的行事曆",
+        day: "一次只看一天的行事曆",
+      },
+    },
     actions: {
       title: "一個 Action 驅動所有能力面",
       bodyLine1: "使用 defineAction() 一次定義一項能力。",
-      bodyLine2:
-        "你的 agent、React UI、HTTP 用戶端和整合功能都會呼叫同一份程式碼。",
+      bodyLine2: "你的 agent、UI、HTTP 用戶端和整合功能都會呼叫同一份程式碼。",
       diagramAlt: "一個 Action 驅動 UI、MCP、Agent 對話、A2A、HTTP API 和 CLI",
     },
     builtIn: {
       title: "你的 agent 所需的一切",
       body: "UI、脈絡、資料、權限和基礎設施都已連接在一起。",
       pillars: {
-        reactUi: {
-          title: "React UI",
+        screens: {
+          title: "完整的應用程式介面",
           body: "為使用者提供熟悉的畫面，用於瀏覽、編輯和審閱工作。",
         },
         agentChat: {
@@ -1313,24 +1339,21 @@ const messages = {
         },
         sharing: {
           title: "分享與權限",
-          body: "控制誰可以查看、留言、編輯或管理每一項資源。",
+          body: "控制誰可以查看、留言、編輯或管理分享的內容。",
         },
       },
     },
     stack: {
       title: "使用你自己的技術堆疊",
-      body: "Agent-Native 是開放原始碼 TypeScript。選擇你的模型、資料庫和代管方式，並將應用程式碼保留在你的程式碼儲存庫中。",
-      exploreApps: "探索用 Agent-Native 打造的應用",
+      body: "Agent-Native 是開放原始碼 TypeScript。選擇你的模型、PostgreSQL 資料庫和代管方式，並將應用程式碼保留在你的程式碼儲存庫中。",
+      integrations: "查看所有整合",
     },
     showcase: {
-      title: "使用 Agent-Native 打造的實際應用程式",
-      body: "可免費使用或無限自訂的開放原始碼 Agent-Native 應用程式。",
-      browseApps: "瀏覽應用",
       scrollLeft: "向左捲動應用",
       scrollRight: "向右捲動應用",
     },
     bottomCta: {
-      title: "打造你的第一個配備 UI 的 agent",
+      title: "打造你的第一個應用程式",
       body: "Agent 和 UI 共享相同的能力。使用你自己的 LLM，並隨處部署。",
     },
     footer: {
@@ -1407,6 +1430,7 @@ const messages = {
     customizeOnline: "線上",
     customizeOnlineBadge: "加入等候名單",
     customizeLocally: "本機",
+    newerAppNote: "桌面應用程式會開啟較新版本的 {{name}}，與此範本各自獨立。",
     communityNew: "新應用程式",
     communityComingSoon: "即將推出",
     communityGithubStars: "{{count}} 個 GitHub 星星",
@@ -1778,10 +1802,10 @@ const messages = {
       faq: {
         question1: "Agent-Native Calendar 是什麼？",
         answer1:
-          "Agent-Native Calendar 是一款免費開放原始碼的 AI 排程助理，可連線至 Google Calendar。使用 AI 代理管理活動、尋找會議時間，或分享預約連結讓其他人可以與你預約。",
+          "Agent-Native Calendar 範本免費且開放原始碼。它是一款 AI 排程助理，可連線至 Google Calendar。使用 AI 代理管理活動、尋找會議時間，或分享預約連結讓其他人可以與你預約。",
         question2: "我可以連線哪些行事曆？",
         answer2:
-          "連線多個 Google 帳戶，即可一起檢視它們的活動。新建與更新的活動會寫入所選帳戶的主要行事曆。你也可以顯示唯讀的 ICS 或 webcal 訂閱；這些並非與 Outlook 或 Apple 行事曆的雙向整合。共用的 Google 行事曆僅供檢視，不會阻擋預約的可用性。",
+          "連線多個 Google 帳戶，即可一起檢視它們的活動。新建與更新的活動會寫入所選帳戶的主要行事曆。你也可以顯示唯讀的 ICS 或 webcal 訂閱；這些並非與 Outlook 或 Apple 行事曆的雙向整合。共用的 Google 行事曆僅供檢視。",
         question3: "AI 代理能對我的行事曆做什麼？",
         answer3:
           "你的 AI 代理可以查看你的行程、尋找可用的會議時間，並建立或改期活動。當你請它尋找時間時，會檢查你的可用性規則與現有活動，在可存取的情況下還會檢查指定與會者的忙碌/空閒資訊。會議被預約前，由你選擇建議的時間。",
@@ -1895,10 +1919,6 @@ const messages = {
         "在桌面應用程式中按住 Fn 鍵,即可向其他應用程式口述輸入。在歷史記錄中可以回顧逐字稿與整理後的文字。",
       teammatesLine: "你的團隊成員可以在播放器中觀看同一段錄製內容。",
       teammatesLinkLabel: "閱讀代理分享指南",
-      seeInActionHeading: "看看 Clips 的實際運用",
-      seeInActionBody:
-        "看看 Clips 的實際使用情境,從錄製瀏覽器操作流程,到向 AI 代理示範如何完成一項工作。",
-      watchClipLabel: "觀看這段 Clip",
       finalCtaHeading: "讓你的下一段 Clip 發揮作用",
       finalCtaBody: "錄製一段說明,或把一段分享的 Clip 交給你的 AI 代理。",
       finalCtaButton: "錄製一段 Clip",
@@ -2475,7 +2495,7 @@ const messages = {
       faq: {
         question1: "什麼是 Agent-Native Mail？",
         answer1:
-          "Agent-Native Mail 是一款針對 Gmail 的免費開放原始碼郵件用戶端，內建 AI 郵件助理。你可以閱讀和搜尋郵件、彙整對話、草擬回覆，並透過收件匣或你的 AI 代理整理郵件。",
+          "Agent-Native Mail 範本免費且開放原始碼。它是一款針對 Gmail 的郵件用戶端，內建 AI 郵件助理。你可以閱讀和搜尋郵件、彙整對話、草擬回覆，並透過收件匣或你的 AI 代理整理郵件。",
         question2: "Mail 能配合我現有的 Gmail 帳號使用嗎？",
         answer2:
           "可以。連接你現有的 Gmail 帳號，即可透過 Mail 收發郵件。你可以連接多個 Gmail 帳號並同時搜尋所有帳號。Mail 不會提供新的電子郵件地址，目前也只支援 Gmail，暫不支援 Outlook 或其他郵件服務商。",
@@ -2996,6 +3016,8 @@ const messages = {
     bodyWithLinux:
       "目前支援 {{mac}} 和 Linux。加入下方的 Windows 候補名單，版本推出時我們會以電子郵件通知你。",
     bodyAvailable: "適用於 {{platforms}}。",
+    windowsEdgeWarning:
+      "如果 Edge 提示此檔案不常下載，請在「下載」中以滑鼠右鍵按一下該檔案，選擇「保留」，再開啟「刪除」旁的選單，選擇「仍要保留」。",
     installWindows: "開啟下載的 .exe 檔案，依照安裝程式的指示操作。",
     installLinux: "使用 chmod +x 讓下載的 .AppImage 檔案可執行，然後執行它。",
     joined: "已加入候補名單。版本推出時我們會以電子郵件通知你。",
@@ -3330,7 +3352,11 @@ const messages = {
     },
   },
   nav: {
-    modCli: "模組 CLI 與技能",
+    mods: "模組",
+    cli: "CLI",
+    customFrontend: "自訂介面",
+    legacyApps: "舊版應用程式",
+    headlessApps: "無介面應用程式",
     modStart: "快速入門",
     modInstall: "複製並啟動應用程式",
     modStack: "尋找並疊加模組",

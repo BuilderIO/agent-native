@@ -1,8 +1,11 @@
 import { useState } from "react";
 
+import type { Credit } from "./guides/types";
+import { CreditLine } from "./store-guide-parts";
+import { Highlights } from "./store-highlights";
 import { StoreScreenshot } from "./store-tiles";
 
-export const publisherScreenshot = "Publisher screenshot"; // i18n-ignore: English comparison articles only.
+export const publisherScreenshot = "Publisher image"; // i18n-ignore: English comparison articles only.
 
 export function InterfaceGallery({
   slides,
@@ -14,6 +17,9 @@ export function InterfaceGallery({
     alt: string;
     caption: string;
     source?: string | undefined;
+    credit?: Credit | undefined;
+    width?: number | undefined;
+    height?: number | undefined;
   }[];
 }) {
   const [selected, setSelected] = useState(0);
@@ -32,7 +38,12 @@ export function InterfaceGallery({
           hero={Boolean(name)}
           referrerPolicy="no-referrer"
           alt={slide.alt}
-          className="aspect-[8/5] w-full rounded-xl object-contain"
+          width={slide.width}
+          height={slide.height}
+          className={
+            "w-full rounded-xl object-contain " +
+            (slide.width ? "h-auto" : "aspect-[8/5]")
+          }
         />
       </a>
       {slides.length > 1 && (
@@ -69,8 +80,13 @@ export function InterfaceGallery({
             {name}
           </span>
         )}
-        {slide.caption}
-        {slide.source && (
+        <Highlights text={slide.caption} />
+        {slide.credit && (
+          <span className="mt-1 block text-sm [&_a]:underline! [&_a]:underline-offset-4">
+            <CreditLine {...slide.credit} />
+          </span>
+        )}
+        {slide.source && !slide.credit && (
           <>
             {" "}
             <a className="underline! underline-offset-4" href={slide.source}>

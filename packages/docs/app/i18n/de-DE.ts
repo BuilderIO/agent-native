@@ -153,8 +153,27 @@ const deDE = {
     cliSetup: "Anleitung zu Skill und CLI lesen",
     cliTerminal: "Terminal",
     cliSkills: "Agenten-Skills",
+    fullComparison: "Vollständigen Vergleich lesen",
+    modsIntro:
+      "Mit Mods kannst du Funktionen hinzufügen oder das Aussehen und Verhalten der App ändern.",
     modsDescription:
       "Finde Mods nach App oder Aufgabe, sieh dir die Änderungen an und öffne die Mods in Agent-Native.",
+    modsWhat: {
+      heading: "Passe eine App an deine Arbeitsweise an",
+      intro:
+        "Mods geben einer App neue Funktionen oder ändern ihr Aussehen. Hol dir unten einen Mod oder sag deinem KI-Agenten, was du möchtest.",
+      all: "Alle",
+      title: "Mods ändern, wie eine App aussieht und funktioniert",
+      body: "Füge einen Mod hinzu, den jemand anderes erstellt hat, oder beschreibe die gewünschte Änderung und lass sie von deinem Agenten umsetzen. Du kannst einen Mod jederzeit entfernen oder deinen eigenen mit anderen teilen. Mods funktionieren mit vielen der kostenlosen Open-Source-Apps im Store.",
+      developers:
+        "Für Entwickler ist es wie ein Paketmanager für Änderungen am Quellcode einer App.",
+      guide: "So funktionieren Mods",
+      darkroomBefore:
+        "Ein Foto von einem Bergsee mit Menüs darüber und angedockten Bedienfeldern auf der rechten Seite.",
+      darkroomAfter:
+        "Dasselbe Foto füllt das Fenster aus. Ein Farbbedienfeld und die Werkzeuge schweben darüber.",
+      with: "{{app}} mit dem Mod {{mod}}",
+    },
     univerLimit:
       "Diese Version von Univer kann keine Excel-Dateien importieren oder exportieren.",
     modGuides: {
@@ -705,7 +724,6 @@ const deDE = {
     },
     storeName: "Store",
     discover: "Entdecken",
-    appsAndMods: "Apps und Mods",
     openInApp: "In der App öffnen",
     openInAgentNative: "In Agent-Native öffnen",
     seeAllMods: "Alle Mods ansehen",
@@ -841,7 +859,7 @@ const deDE = {
       univer: "Bearbeite Tabellen, die auf einer Open-Source-Engine laufen.",
       mailspring:
         "Lies die Post mehrerer Konten in einem schnellen Posteingang.",
-      "code-server": "Führe VS Code in einem Browser-Tab aus.",
+      "code-server": "VS Code als Open Source, grenzenlos anpassbar.",
       zed: "Ein leistungsstarker Open-Source-Code-Editor.",
       ghostty:
         "Ein schnelles, GPU-beschleunigtes Terminal mit nativer Oberfläche.",
@@ -974,6 +992,7 @@ const deDE = {
   },
   docs: {
     navigateAria: "Docs navigieren",
+    pages: "Seiten",
     onThisPage: "Auf dieser Seite",
     copyMarkdown: "Dokument als Markdown kopieren",
     copiedMarkdown: "Markdown kopiert",
@@ -1368,20 +1387,31 @@ const deDE = {
   },
   homepage: {
     hero: {
-      title: "Das Framework für agentische Anwendungen",
+      title: "Das Framework für Apps, die sich jedem Nutzer anpassen",
       bodyLine1:
-        "Entwickle autonome Agenten mit intuitiven Benutzeroberflächen.",
+        "Mit Mods können alle jeden Teil deiner App für sich anpassen.",
       bodyLine2: "Bring dein eigenes LLM mit. Deploye überall.",
       tryAnApp: "App ausprobieren",
     },
     install: {
       copyCommand: "Installationsbefehl kopieren",
     },
+    mods: {
+      title: "Mit Mods alles personalisieren",
+      body: "Teile den Code deiner App, dann können andere ihr Aussehen ändern, sie umbauen und Funktionen hinzufügen, an die du nie gedacht hast. Dafür beschreiben sie einem KI-Agenten, was sie möchten, oder fügen einen Mod von jemand anderem hinzu. Ein Mod ändert den Code der App selbst, deshalb lässt sich jeder Teil anpassen.",
+      link: "So erstellst du einen Mod",
+      original: "Die ursprüngliche Kalender-App",
+      versions: {
+        family: "Kalender für eine Familie",
+        freelancer: "Kalender für Freiberufler",
+        day: "Kalender für jeweils einen Tag",
+      },
+    },
     actions: {
       title: "Eine Action treibt jede Oberfläche an",
       bodyLine1: "Definiere eine Fähigkeit einmal mit defineAction().",
       bodyLine2:
-        "Dein Agent, deine React-UI, HTTP-Clients und Integrationen verwenden denselben Code.",
+        "Dein Agent, die UI, HTTP-Clients und Integrationen verwenden denselben Code.",
       diagramAlt:
         "Eine Action treibt UI, MCP, Agent-Chat, A2A, HTTP API und CLI an",
     },
@@ -1389,8 +1419,8 @@ const deDE = {
       title: "Alles, was dein Agent braucht",
       body: "UI, Kontext, Daten, Berechtigungen und Infrastruktur, bereits miteinander verbunden.",
       pillars: {
-        reactUi: {
-          title: "React UI",
+        screens: {
+          title: "Vollständige App-UI",
           body: "Gib Nutzern vertraute Bildschirme zum Durchsuchen, Bearbeiten und Prüfen von Arbeit.",
         },
         agentChat: {
@@ -1423,24 +1453,21 @@ const deDE = {
         },
         sharing: {
           title: "Teilen und Berechtigungen",
-          body: "Kontrolliere, wer jede Ressource ansehen, kommentieren, bearbeiten oder verwalten darf.",
+          body: "Kontrolliere, wer Geteiltes ansehen, kommentieren, bearbeiten oder verwalten darf.",
         },
       },
     },
     stack: {
       title: "Bring deinen eigenen Stack mit",
-      body: "Agent-Native ist Open-Source-TypeScript. Wähle dein Modell, deine Datenbank und dein Hosting und behalte den Anwendungscode in deinem Repository.",
-      exploreApps: "Mit Agent-Native gebaute Apps entdecken",
+      body: "Agent-Native ist Open-Source-TypeScript. Wähle dein Modell, deine PostgreSQL-Datenbank und dein Hosting und behalte den Anwendungscode in deinem Repository.",
+      integrations: "Alle Integrationen ansehen",
     },
     showcase: {
-      title: "Echte Apps mit Agent-Native",
-      body: "Open-Source-Agent-Native-Apps, die du kostenlos nutzen oder grenzenlos anpassen kannst.",
-      browseApps: "Apps durchsuchen",
       scrollLeft: "Apps nach links scrollen",
       scrollRight: "Apps nach rechts scrollen",
     },
     bottomCta: {
-      title: "Baue deinen ersten Agenten mit einer UI",
+      title: "Baue deine erste App",
       body: "Agent und UI nutzen dieselben Funktionen. Bring dein eigenes LLM mit und deploye überall.",
     },
     footer: {
@@ -1533,6 +1560,8 @@ const deDE = {
     customizeOnline: "Online",
     customizeOnlineBadge: "Warteliste beitreten",
     customizeLocally: "Lokal",
+    newerAppNote:
+      "Die Desktop-App öffnet eine neuere Version von {{name}}, die von dieser Vorlage getrennt ist.",
     communityNew: "Neu",
     communityComingSoon: "Demnächst",
     communityGithubStars: "{{count}} GitHub-Sterne",
@@ -1821,10 +1850,10 @@ const deDE = {
       faq: {
         question1: "Was ist Agent-Native Calendar?",
         answer1:
-          "Agent-Native Calendar ist ein kostenloser Open-Source-KI-Planungsassistent, der sich mit Google Calendar verbindet. Nutze einen KI-Agenten, um Termine zu verwalten und Besprechungstermine zu finden, oder teile Buchungslinks, damit andere Termine bei dir vereinbaren können.",
+          "Die Vorlage Agent-Native Calendar ist kostenlos und Open Source. Sie ist ein KI-Planungsassistent, der sich mit Google Calendar verbindet. Nutze einen KI-Agenten, um Termine zu verwalten und Besprechungstermine zu finden, oder teile Buchungslinks, damit andere Termine bei dir vereinbaren können.",
         question2: "Welche Kalender kann ich verbinden?",
         answer2:
-          "Verbinde mehrere Google-Konten, um ihre Termine gemeinsam anzuzeigen. Neue und aktualisierte Termine werden in den Hauptkalender des ausgewählten Kontos geschrieben. Du kannst außerdem schreibgeschützte ICS- oder Webcal-Feeds anzeigen; das sind keine zweiseitigen Outlook- oder Apple-Calendar-Integrationen. Freigegebene Google-Kalender sind schreibgeschützt und blockieren keine Buchungsverfügbarkeit.",
+          "Verbinde mehrere Google-Konten, um ihre Termine gemeinsam anzuzeigen. Neue und aktualisierte Termine werden in den Hauptkalender des ausgewählten Kontos geschrieben. Du kannst außerdem schreibgeschützte ICS- oder Webcal-Feeds anzeigen; das sind keine zweiseitigen Outlook- oder Apple-Calendar-Integrationen. Freigegebene Google-Kalender sind schreibgeschützt.",
         question3: "Was kann der KI-Agent mit meinem Kalender tun?",
         answer3:
           "Dein KI-Agent kann deinen Kalender prüfen, verfügbare Besprechungstermine finden und Termine erstellen oder verschieben. Wenn du ihn bittest, einen Termin zu finden, prüft er deine Verfügbarkeitsregeln und bestehenden Termine sowie – sofern zugänglich – die Verfügbarkeitsinformationen namentlich genannter Teilnehmer. Du wählst einen vorgeschlagenen Termin aus, bevor er das Meeting bucht.",
@@ -2114,10 +2143,6 @@ const deDE = {
       teammatesLine:
         "Deine Teammitglieder können sich dieselbe Aufnahme im Player ansehen.",
       teammatesLinkLabel: "Leitfaden zum Teilen mit Agenten lesen",
-      seeInActionHeading: "Clips in Aktion sehen",
-      seeInActionBody:
-        "Sieh dir Clips im Einsatz an – von der Aufnahme eines Browser-Workflows bis dazu, einem KI-Agenten eine Aufgabe zu zeigen.",
-      watchClipLabel: "Clip ansehen",
       finalCtaHeading: "Setze deinen nächsten Clip ein",
       finalCtaBody:
         "Nimm eine Erklärung auf oder bring einen geteilten Clip zu deinem KI-Agenten.",
@@ -2707,7 +2732,7 @@ const deDE = {
       faq: {
         question1: "Was ist Agent-Native Mail?",
         answer1:
-          "Agent-Native Mail ist ein kostenloser, quelloffener E-Mail-Client für Gmail mit einem KI-E-Mail-Assistenten. Lies und durchsuche Nachrichten, fasse Unterhaltungen zusammen, entwirf Antworten und organisiere deine E-Mails über den Posteingang oder deinen KI-Agenten.",
+          "Die Vorlage Agent-Native Mail ist kostenlos und Open Source. Sie ist ein E-Mail-Client für Gmail mit einem KI-E-Mail-Assistenten. Lies und durchsuche Nachrichten, fasse Unterhaltungen zusammen, entwirf Antworten und organisiere deine E-Mails über den Posteingang oder deinen KI-Agenten.",
         question2: "Funktioniert Mail mit meinem bestehenden Gmail-Konto?",
         answer2:
           "Ja. Verbinde dein bestehendes Gmail-Konto, um E-Mails über Mail zu lesen und zu senden. Du kannst mehrere Gmail-Konten verbinden und kontoübergreifend suchen. Mail stellt keine neue E-Mail-Adresse bereit und unterstützt derzeit Gmail statt Outlook oder anderer E-Mail-Anbieter.",
@@ -3196,6 +3221,8 @@ const deDE = {
     bodyWithLinux:
       "Verfügbar für {{mac}} und Linux. Trag dich unten für Windows ein, um zum Start eine E-Mail zu erhalten.",
     bodyAvailable: "Verfügbar für {{platforms}}.",
+    windowsEdgeWarning:
+      "Wenn Edge meldet, dass diese Datei selten heruntergeladen wird, klicke unter „Downloads“ mit der rechten Maustaste auf die Datei und wähle „Beibehalten“. Öffne dann das Menü neben „Löschen“ und wähle „Trotzdem beibehalten“.",
     installWindows:
       "Öffne die heruntergeladene .exe-Datei und folge den Anweisungen des Installationsprogramms.",
     installLinux:
@@ -3544,7 +3571,11 @@ const deDE = {
     },
   },
   nav: {
-    modCli: "Mod-CLI und Skills",
+    mods: "Mods",
+    cli: "CLI",
+    customFrontend: "Eigene Oberfläche",
+    legacyApps: "Alte Apps",
+    headlessApps: "Apps ohne Oberfläche",
     modStart: "Schnellstart",
     modInstall: "Apps klonen und starten",
     modStack: "Mods finden und kombinieren",

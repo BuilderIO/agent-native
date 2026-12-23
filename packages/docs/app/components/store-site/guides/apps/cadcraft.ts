@@ -1,0 +1,147 @@
+import type { AppGuide } from "../types";
+
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+export const cadcraft: AppGuide = {
+  id: "cadcraft",
+  name: "CADCraft",
+  path: "/apps/reviews/cadcraft/",
+  title: "CADCraft review: A free 2D drafting app compared with AutoCAD",
+  description:
+    "CADCraft’s free web app works with DXF. Keep AutoCAD if clients need editable DWGs, 3D models or a set of linked sheets.",
+  edition:
+    "Reviewed December 2026 · CADCraft 0.21.0 web and 0.22.1 documentation · Pre-alpha",
+  choice: "A free, open-source AutoCAD alternative for 2D drafting",
+  reason:
+    "CADCraft’s web app is an option for a 2D plan if you can get a DXF. **Keep AutoCAD if a client needs an editable DWG back.**",
+  verdict: {
+    intro:
+      "The Store installs CADCraft’s web edition. Its drawing tools sit on the left, with a command line below the plan and the Properties panel on the right.",
+    good: [
+      "**Line up walls precisely.** CADCraft lists tools that snap to the end or midpoint of a line and to the intersection of two lines.",
+      "**Show a drawing at scale.** CADCraft’s guide describes how to set the scale of a view on a sheet while keeping the drawing at full size.",
+    ],
+    bad: [
+      "**The Store’s web app can’t open DWG files or attach linked drawings.** CADCraft’s documentation says the desktop app can do both, but saving a DWG can drop objects.",
+      "**Save before closing the tab.** CADCraft’s notes say the browser edition has no autosave.",
+      "**Check your office tools first.** CADCraft’s notes list gaps in Visual LISP and say it can’t import AutoCAD’s binary plot styles.",
+    ],
+  },
+  window: {
+    src: "/store-preview/apps/cadcraft.webp",
+    width: 1600,
+    height: 1000,
+    alt: "An apartment floor plan in CADCraft, with a room schedule and the Properties panel on the right",
+  },
+  slides: [
+    {
+      src: "/store-preview/apps/cadcraft.webp",
+      alt: "An apartment floor plan in CADCraft, with a room schedule and the Properties panel on the right",
+      caption:
+        "The plan shows the rooms and their measurements. The table lists each room’s area.",
+      credit: {
+        text: "Image from CADCraft 0.21.0",
+        href: "https://raw.githubusercontent.com/storytold/cadcraft/v0.21.0/docs/images/ui-apartment.png",
+      },
+    },
+  ],
+  headline: "Which DXF version should I ask for?",
+  body: "Before you start drawing, **agree on a DXF version that both sides can save.** CADCraft’s documentation lists DXF 2000 through 2018 for saving. If a workshop needs the older R12 format, CADCraft can’t supply it.",
+  result:
+    "For a drawing you’ll send back, ask for a PDF of each sheet too. It gives you a reference for checking the scale and placement of notes.",
+  snag: "Check notes with several arrows. CADCraft’s documentation warns that the separate lines connecting them to a single note can merge.",
+  comparison: "Features",
+  tradeoff:
+    "**A sheet and a sheet set are different jobs.** CADCraft documents scaled views on a sheet. It lacks AutoCAD’s Sheet Set Manager for organizing sheets across drawings and eTransmit for collecting linked files. The scores for DWG, linked tables and linked drawings include CADCraft’s desktop app (0.22.1). The web app can’t attach linked drawings.",
+  compatibility: {
+    heading: "Can a colleague carry on in AutoCAD?",
+    body: "Keep the original DWG. **Ask your colleague to open a sample DXF in AutoCAD, change one of your edits and switch between layouts.** We haven’t verified a return file in AutoCAD.\n\nIf you use CADCraft’s desktop app for DWG, check the layouts there too. One user reported that a saved DWG opened in AutoCAD but wouldn’t let them switch layouts.",
+    evidence: {
+      label: "Read the report about switching layouts in AutoCAD",
+      href: "https://github.com/storytold/cadcraft/issues/3451",
+    },
+  },
+  takeaway:
+    "**Consider CADCraft for personal 2D plans you can exchange as DXF.** Save often and have the recipient check a sample before you commit to the switch.\n\n**Keep AutoCAD for client DWGs, 3D modeling or multi-drawing sheet sets.** Keep it too if a routine you depend on needs Visual LISP.",
+  feedback:
+    "We used CADCraft’s documentation and public code for its feature marks. For DWG, hatches, plot styles, 3D modeling, sheet layouts and DXF, we read the sources for the Store’s web version, 0.21.0. We also used 0.22.1 documentation and code, including the desktop app for DWG, CSV links and linked drawings. The apartment picture comes from CADCraft’s own guide. We used Autodesk’s documentation for AutoCAD. Each feature counts equally, with half credit for partial support. Last updated December 2026.",
+  original: "autocad",
+  studies: {},
+  questions: [
+    [
+      "Does CADCraft save my work automatically?",
+      "**Only on desktop, according to CADCraft’s notes.** Desktop autosave files use DXF. In the browser, save a DXF often so a closed tab doesn’t cost you the afternoon.",
+      "CADCraft's known gaps",
+      "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
+    ],
+    [
+      "Does CADCraft run on Linux?",
+      "**Yes.** CADCraft lists Linux as a desktop option. If you work in a browser instead, ask for a DXF copy of any DWG you receive.",
+      "CADCraft’s desktop downloads",
+      "https://github.com/storytold/cadcraft/releases/tag/v0.22.1",
+    ],
+    [
+      "Can I use my AutoCAD fonts in CADCraft?",
+      "**Check the font files.** CADCraft’s format notes say the desktop app can find SHX files beside the drawing. Ask for a PDF too, so you can check that the text fits.",
+      "CADCraft’s font support",
+      "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/file-format-parity.md",
+    ],
+    [
+      "What does pre-alpha mean for CADCraft?",
+      "**Its makers don't think it's ready for real work yet.** They keep a public list of what has to be fixed first. Opening and saving DWG safely is on it.",
+      "What CADCraft still has to fix",
+      "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/roadmap.md",
+    ],
+    [
+      "Can I add a missing tool to CADCraft?",
+      "**A mod adds a tool to the app.** Group circles sorts holes by size and layer. Total paths adds up line lengths for an estimate.",
+      "What mods are",
+      "/apps/mods",
+    ],
+  ],
+  reports: [
+    {
+      name: "AutoCAD",
+      love: "AutoCAD users describe drawing from the keyboard and automating repeated work with AutoLISP.",
+      miss: "Learning the commands can take time. Users disagree on how often AutoCAD crashes.",
+      quotes: [
+        {
+          text: "I personally love the keyboard/commandline integration of AutoCAD, makes for an efficient and 'tactile' workflow",
+          source: "Hacker News, 2024",
+          href: "https://news.ycombinator.com/item?id=38884667",
+        },
+        {
+          text: "I tried learning the basics of AutoCAD but after 2 days of tutorials I still felt overwhelmed.",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=46338806",
+        },
+      ],
+    },
+    {
+      name: "CADCraft",
+      love: "A CADCraft user chose it for personal projects. Another describes drawing through an AI agent.",
+      miss: "One user could open a DWG saved by CADCraft in AutoCAD but couldn’t switch layouts. Another reported trouble reading labels when zoomed out in CADCraft.",
+      quotes: [
+        {
+          text: "It's now my daily driver for my own projects",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50802425",
+        },
+        {
+          text: "I drive it through the MCP bridge, and the agent-first approach is exactly what our profession is missing.",
+          source: "GitHub, 2026, on using an AI agent",
+          href: "https://github.com/storytold/cadcraft/issues/748",
+        },
+        {
+          text: "Drawings with several layouts saved by CADCraft as DWG open in AutoCAD 2026, but switching between layouts stops working. In CADCraft the same file works.",
+          source: "GitHub, 2026",
+          href: "https://github.com/storytold/cadcraft/issues/3451",
+        },
+        {
+          text: "A lack of anti-aliasing makes the text labels quite illegible quite quickly.",
+          source: "GitHub, 2026, on zooming out",
+          href: "https://github.com/storytold/cadcraft/issues/3098",
+        },
+      ],
+    },
+  ],
+};

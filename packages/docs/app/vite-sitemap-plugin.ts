@@ -32,8 +32,10 @@ import {
   type SiteContent,
 } from "../lib/site-content";
 import { loadSiteContentFromDisk } from "../lib/site-content-node";
+import choices from "../scripts/store-evidence/ranking.json";
 import { communityApps } from "./components/community-apps";
 import {
+  DOCS_HOME_SLUG,
   DOCS_LOCALES,
   docsLocaleFromSegment,
   docsMarkdownPathForSlug,
@@ -45,24 +47,43 @@ import {
 import { isRedirectedDocsPath } from "./components/docs-slug-redirects";
 import { methodologyMarkdown } from "./components/store-site/benchmark-methodology";
 import {
+  benchmarkHref,
   benchmarkIndex,
   benchmarkMethodology,
-  codingStudy,
+  connections,
 } from "./components/store-site/benchmark-pages";
 import {
   alternatives,
   alternativesPath,
 } from "./components/store-site/store-alternatives-data";
+import { releaseMonths } from "./components/store-site/store-development";
 import {
   appsMarkdown,
   buildStorePages,
   buildModPages,
 } from "./components/store-site/store-pages";
+import {
+  appValues,
+  gradeColumns,
+  benchmarkFields,
+  gradesMarkdown,
+  gradeText,
+  notCountedText,
+  overallValue,
+  rankApps,
+  rankingFields,
+  rankingNote,
+  unrankedNote,
+} from "./components/store-site/store-scoring";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
-import { buildAlternativesPages } from "./lib/alternatives-pages.server";
+import {
+  buildAlternativesPages,
+  guideScore,
+} from "./lib/alternatives-pages.server";
 import { storeMessages } from "./lib/store-messages.server";
 import { benchmarkRows } from "./lib/store-report.server";
+import { buildReviewPages } from "./lib/store-review.server";
 
 export const SITE_URL = "https://www.agent-native.com";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -248,6 +269,7 @@ export function buildPrerenderPaths(): string[] {
     .filter(
       (page) =>
         !draftSlugs.has(page.docSlug) &&
+        page.docSlug !== DOCS_HOME_SLUG &&
         page.docSlug !== "getting-started" &&
         !isRedirectedDocsPath(page.path) &&
         !isRequestRenderedAppPath(page.path) &&
@@ -459,6 +481,7 @@ function buildDocsSitePages(rootDir: string): DocsSitePage[] {
     : [];
 
   const templateSource = fs.readFileSync(templateCardPath, "utf8");
+  const newerHosted = new Set(["mail", "calendar"]);
   const templatePages = parseTemplatePages(templateSource).map((template) => {
     const copy = enUS.templates[template.slug];
     return {
@@ -472,7 +495,11 @@ function buildDocsSitePages(rootDir: string): DocsSitePage[] {
         "",
         `- Replaces or augments: ${copy.replaces}`,
         `- CLI: \`${template.cliCommand}\``,
-        template.demoUrl ? `- Demo: ${template.demoUrl}` : undefined,
+        template.demoUrl
+          ? (newerHosted.has(template.slug)
+              ? "- Newer hosted version, separate from this template: "
+              : "- Demo: ") + template.demoUrl
+          : undefined,
         `- Source: https://github.com/BuilderIO/agent-native/tree/main/templates/${template.slug}`,
         "",
       ]
@@ -799,7 +826,41 @@ function titleFromSlug(slug: string): string {
 }
 
 function benchmarkPages() {
+  const result = rankApps(benchmarkRows().map(guideScore));
+  const unranked = [
+    unrankedNote(result),
+    ...choices.notRanked.map(({ why }) => why),
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const fields = rankingFields(result);
+  const waiting = result.testing.map((row) => ({ ...row, rank: null }));
+  const ranking = [...result.ranked, ...waiting].map((row) => {
+    const grades = appValues(row);
+    // A row on hold lists only the grades it has.
+    const others = gradesMarkdown(
+      grades,
+      gradeColumns.map(
+        (label, i) =>
+          i > 0 &&
+          (row.rank === null && result.testing.some(({ id }) => id === row.id)
+            ? grades.cells[i - 1]?.value != null
+            : fields.includes(label)),
+      ),
+    ).map((line) => {
+      const months =
+        line.startsWith("- Development") && releaseMonths(row.project);
+      return line.slice(2) + (months ? ` (a release in ${months})` : "");
+    });
+    return [
+      `- ${row.rank === null ? "" : `#${row.rank} · `}[${row.app}](${benchmarkHref(row)}), compared with ${row.original}`,
+      "Overall · " + gradeText(overallValue(grades)),
+      ...others,
+      ...(connections[row.id] ? [connections[row.id]] : []),
+    ].join("; ");
+  });
   return [
+    ...buildReviewPages(guideScore, SITE_URL),
     {
       ...benchmarkIndex,
       markdown: [
@@ -807,13 +868,15 @@ function benchmarkPages() {
         "",
         benchmarkIndex.description,
         "",
-        ...benchmarkRows().map(
-          ({ app, original, slug, id }) =>
-            `- [${app} vs. ${original}](${alternativesPath}${slug}/#score-${id})`,
-        ),
+        "## Rankings",
         "",
+        ...[rankingNote(result), notCountedText(benchmarkFields)].flatMap(
+          (note) => (note ? [note, ""] : []),
+        ),
+        ...ranking,
+        "",
+        ...(unranked ? [unranked, ""] : []),
         `- [${benchmarkMethodology.title}](${benchmarkMethodology.path})`,
-        `- [${codingStudy.title}](${codingStudy.path}${codingStudy.hash})`,
         "",
         `## [All comparison guides](${alternativesPath})`,
         "",

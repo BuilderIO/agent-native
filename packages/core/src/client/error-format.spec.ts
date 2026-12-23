@@ -15,6 +15,7 @@ import {
   BUILDER_SPACE_SETTINGS_URL,
   CHAT_CAPABILITY_UNAVAILABLE_MESSAGE,
   CHAT_CAPABILITY_UNSUPPORTED_MESSAGE,
+  CREDENTIAL_STORE_LOOKUP_FAILED_MESSAGE,
   NEW_CHAT_ACTION_HREF,
   PROVIDER_CREDENTIAL_REJECTED_MESSAGE,
   SERVER_AUTHORED_CREDENTIAL_CODES,
@@ -43,6 +44,8 @@ function interpolate(
     "agentChat.errorMessages.startNewChat": "Neuen Chat starten",
     "agentChat.errorMessages.addCreditsInBuilder":
       "Credits bei Builder hinzufügen",
+    "agentChat.errorMessages.credentialStoreLookupFailed":
+      "Gespeicherte Verbindungen konnten nicht gelesen werden. Stelle die Verbindung neu her, wenn das Problem weiterhin besteht.",
   };
   return (messages[key] ?? String(options.defaultValue ?? key)).replace(
     /{{\s*(\w+)\s*}}/g,
@@ -793,6 +796,17 @@ describe("localizeKnownChatErrorText", () => {
 describe("credential failures map on the typed code", () => {
   const translateKnown = (key: string) => `localized:${key}`;
 
+  it("localizes missing-provider guidance in new and saved chats", () => {
+    for (const message of [
+      LLM_MISSING_CREDENTIALS_MESSAGE,
+      "No LLM provider is connected. Open Settings > Agent > AI providers, then connect Builder.io or add a provider key.",
+    ]) {
+      expect(localizeKnownChatErrorText(message, translateKnown)).toBe(
+        "localized:agentChat.errorMessages.noProviderConnected",
+      );
+    }
+  });
+
   it("gives every credential code user-facing text the chat card can show", () => {
     const raw = "upstream said something provider-specific";
     for (const code of Object.keys(CREDENTIAL_ERROR_CODES)) {
@@ -878,6 +892,60 @@ describe("credential failures map on the typed code", () => {
     }
     expect(normalizeChatError("Forbidden", "http_403").message).toBe(
       PROVIDER_CREDENTIAL_REJECTED_MESSAGE,
+    );
+  });
+});
+
+describe("credential store lookup failures", () => {
+  const serverMessage =
+    "Could not read your saved connections. Reconnect the connection if the issue continues.";
+
+  it("normalizes the code to the non-retryable guidance", () => {
+    expect(
+      normalizeChatError(serverMessage, "credential_store_lookup_failed"),
+    ).toStrictEqual({ message: CREDENTIAL_STORE_LOOKUP_FAILED_MESSAGE });
+    expect(CREDENTIAL_STORE_LOOKUP_FAILED_MESSAGE).toBe(serverMessage);
+    expect(
+      formatChatErrorText(
+        serverMessage,
+        undefined,
+        "credential_store_lookup_failed",
+      ),
+    ).toBe(`Error: ${serverMessage}`);
+    expect(CREDENTIAL_STORE_LOOKUP_FAILED_MESSAGE).not.toMatch(
+      /try again|retry|temporar|moment/i,
+    );
+  });
+
+  it("keeps the raw server text as details when the code's copy differs", () => {
+    const raw = "credential store timed out on org lookup";
+    expect(
+      normalizeChatError(raw, "credential_store_lookup_failed"),
+    ).toStrictEqual({
+      message: CREDENTIAL_STORE_LOOKUP_FAILED_MESSAGE,
+      details: raw,
+    });
+  });
+
+  it("looks up the localized key rather than returning English", () => {
+    const keys: string[] = [];
+    const translated = localizeKnownChatErrorText(
+      formatChatErrorText(
+        serverMessage,
+        undefined,
+        "credential_store_lookup_failed",
+      ),
+      (key, options) => {
+        keys.push(key);
+        return interpolate(key, options);
+      },
+    );
+
+    expect(keys).toContain(
+      "agentChat.errorMessages.credentialStoreLookupFailed",
+    );
+    expect(translated).toBe(
+      "Fehler: Gespeicherte Verbindungen konnten nicht gelesen werden. Stelle die Verbindung neu her, wenn das Problem weiterhin besteht.",
     );
   });
 });

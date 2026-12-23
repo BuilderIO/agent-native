@@ -155,8 +155,27 @@ const enUS = {
     cliSetup: "Read the skill and CLI guide",
     cliTerminal: "Terminal",
     cliSkills: "Agent Skills",
+    fullComparison: "Read the full comparison",
+    modsIntro:
+      "Mods let you add features or change how the app looks and works.",
     modsDescription:
       "Find mods by app or task, see what changes and open them in Agent-Native.",
+    modsWhat: {
+      heading: "Make an app work your way",
+      intro:
+        "Mods add features to an app or change how it looks. Get one below, or tell your AI agent what you want.",
+      all: "All",
+      title: "Mods change how an app looks and works",
+      body: "Add a mod someone else made, or describe a change and have your agent make it. Remove a mod any time, or share your own with others. Mods work with many of the free, open-source apps in the Store.",
+      developers:
+        "For developers, it’s like a package manager for edits to an app’s source code.",
+      guide: "How mods work",
+      darkroomBefore:
+        "A mountain lake photo with menus above it and panels docked on the right.",
+      darkroomAfter:
+        "The photo fills the window, with the color panel and tools floating over it.",
+      with: "{{app}} with the {{mod}} mod",
+    },
     univerLimit: "This edition of Univer cannot import or export Excel files.",
     modGuides: {
       "photocraft-darkroom": {
@@ -699,7 +718,6 @@ const enUS = {
     },
     storeName: "Store",
     discover: "Discover",
-    appsAndMods: "Apps and mods",
     openInApp: "Open in app",
     openInAgentNative: "Open in Agent-Native",
     seeAllMods: "See all mods",
@@ -829,7 +847,7 @@ const enUS = {
       brave: "Block ads and trackers for faster, more private browsing.",
       univer: "Edit spreadsheets built on an open-source engine.",
       mailspring: "Read mail from several accounts in one fast inbox.",
-      "code-server": "Run VS Code in a browser tab.",
+      "code-server": "Open-source VS Code you can customize without limits.",
       zed: "A high-performance, open-source code editor.",
       ghostty: "A fast, GPU-accelerated terminal with a native interface.",
       openclaw: "An open-source AI assistant that runs on your own computer.",
@@ -952,6 +970,7 @@ const enUS = {
   },
   docs: {
     navigateAria: "Navigate docs",
+    pages: "Pages",
     onThisPage: "On this page",
     copyMarkdown: "Copy doc as Markdown",
     copiedMarkdown: "Copied Markdown",
@@ -1346,19 +1365,30 @@ const enUS = {
   },
   homepage: {
     hero: {
-      title: "The agentic application framework",
-      bodyLine1: "Build autonomous agents with intuitive UIs.",
+      title: "The framework for apps that adapt to every user",
+      bodyLine1: "People can make any part of your app their own with mods.",
       bodyLine2: "Bring your own LLM. Deploy anywhere.",
       tryAnApp: "Try an app",
     },
     install: {
       copyCommand: "Copy install command",
     },
+    mods: {
+      title: "Personalize anything with mods",
+      body: "Share your app’s code, and people can change how it looks, rearrange it, and add features you never thought of. They describe what they want to an AI agent, or add a mod someone else made. Mods can change any of the code, so no part is off limits.",
+      link: "How to make a mod",
+      original: "The original calendar app",
+      versions: {
+        family: "Calendar for a family",
+        freelancer: "Calendar for a freelancer",
+        day: "Calendar for one day at a time",
+      },
+    },
     actions: {
       title: "One Action powers every surface",
       bodyLine1: "Define a capability once with defineAction().",
       bodyLine2:
-        "Your agent, React UI, HTTP clients, and integrations all call the same code.",
+        "Your agent, UI, HTTP clients, and integrations all call the same code.",
       diagramAlt:
         "One Action powers UI, MCP, Agent Chat, A2A, HTTP API, and CLI",
     },
@@ -1366,8 +1396,8 @@ const enUS = {
       title: "Everything your agent needs",
       body: "UI, context, data, permissions, and infrastructure, already wired together.",
       pillars: {
-        reactUi: {
-          title: "React UI",
+        screens: {
+          title: "Full app UI",
           body: "Give users familiar screens for browsing, editing, and reviewing work.",
         },
         agentChat: {
@@ -1400,24 +1430,21 @@ const enUS = {
         },
         sharing: {
           title: "Sharing and permissions",
-          body: "Control who can view, comment, edit, or manage every resource.",
+          body: "Control who can view, comment, edit, or manage what people share.",
         },
       },
     },
     stack: {
       title: "Bring your own stack",
-      body: "Agent-Native is open-source TypeScript. Choose your model, database, and host, then keep the application code in your repository.",
-      exploreApps: "Explore apps built with Agent-Native",
+      body: "Agent-Native is open-source TypeScript. Choose your model, PostgreSQL database, and host, then keep the application code in your repository.",
+      integrations: "See all integrations",
     },
     showcase: {
-      title: "Real apps built with Agent-Native",
-      body: "Open-source Agent-Native apps you can use for free or infinitely customize",
-      browseApps: "Browse apps",
       scrollLeft: "Scroll apps left",
       scrollRight: "Scroll apps right",
     },
     bottomCta: {
-      title: "Build your first agent with a UI",
+      title: "Build your first app",
       body: "The agent and UI share the same capabilities. Bring your own LLM and deploy anywhere.",
     },
     footer: {
@@ -1510,6 +1537,8 @@ const enUS = {
     customizeOnline: "Online",
     customizeOnlineBadge: "Join waitlist",
     customizeLocally: "Local",
+    newerAppNote:
+      "The desktop app opens a newer version of {{name}} that is separate from this template.",
     communityNew: "New",
     communityComingSoon: "Coming soon",
     communityGithubStars: "{{count}} GitHub stars",
@@ -1916,10 +1945,10 @@ const enUS = {
       faq: {
         question1: "What is Agent-Native Calendar?",
         answer1:
-          "Agent-Native Calendar is a free and open-source AI scheduling assistant that connects to Google Calendar. Use an AI agent to manage events and find meeting times, or share booking links so people can schedule with you.",
+          "The Agent-Native Calendar template is free and open source. It is an AI scheduling assistant that connects to Google Calendar. Use an AI agent to manage events and find meeting times, or share booking links so people can schedule with you.",
         question2: "Which calendars can I connect?",
         answer2:
-          "Connect multiple Google accounts to view their events together. New and updated events are written to the selected account's primary calendar. You can also display read-only ICS or webcal feeds; these are not two-way Outlook or Apple Calendar integrations. Shared Google calendars are view-only and do not block booking availability.",
+          "Connect multiple Google accounts to view their events together. New and updated events are written to the selected account's primary calendar. You can also display read-only ICS or webcal feeds; these are not two-way Outlook or Apple Calendar integrations. Shared Google calendars are view-only.",
         question3: "What can the AI agent do with my calendar?",
         answer3:
           "Your AI agent can check your schedule, find available meeting times, and create or reschedule events. When you ask it to find a time, it checks your availability rules and existing events, plus named attendees' free/busy information when accessible. You choose a suggested time before it books the meeting.",
@@ -2074,10 +2103,6 @@ const enUS = {
       teammatesLine:
         "Your teammates can watch the same recording in the player.",
       teammatesLinkLabel: "Read the agent-sharing guide",
-      seeInActionHeading: "See Clips in action",
-      seeInActionBody:
-        "Watch Clips in use, from recording a browser workflow to showing an AI agent how to perform a task.",
-      watchClipLabel: "Watch the clip",
       finalCtaHeading: "Put your next clip to work",
       finalCtaBody:
         "Record an explanation or bring a shared clip to your AI agent.",
@@ -2662,7 +2687,7 @@ const enUS = {
       faq: {
         question1: "What is Agent-Native Mail?",
         answer1:
-          "Agent-Native Mail is a free and open-source email client for Gmail with an AI email assistant. Read and search messages, summarize conversations, draft replies, and organize email through the inbox or your AI agent.",
+          "The Agent-Native Mail template is free and open source. It is an email client for Gmail with an AI email assistant. Read and search messages, summarize conversations, draft replies, and organize email through the inbox or your AI agent.",
         question2: "Does Mail work with my existing Gmail account?",
         answer2:
           "Yes. Connect your existing Gmail account to read and send email through Mail. You can connect multiple Gmail accounts and search across them. Mail does not provide a new email address, and it currently supports Gmail rather than Outlook or other email providers.",
@@ -3136,6 +3161,8 @@ const enUS = {
     bodyWithLinux:
       "Available for {{mac}} and Linux. Join the Windows waitlist below to get an email when your version is ready.",
     bodyAvailable: "Available for {{platforms}}.",
+    windowsEdgeWarning:
+      "If Edge warns that this download is uncommon, right-click the file in Downloads, choose Keep, then open the menu next to Delete and choose Keep anyway.",
     installWindows:
       "Open the downloaded .exe file and follow the installer steps.",
     installLinux:
@@ -3480,7 +3507,11 @@ const enUS = {
     },
   },
   nav: {
-    modCli: "Mod CLI and skills",
+    mods: "Mods",
+    cli: "CLI",
+    customFrontend: "Custom frontend",
+    legacyApps: "Legacy apps",
+    headlessApps: "Headless apps",
     modStart: "Quickstart",
     modInstall: "Clone and launch apps",
     modStack: "Find and stack mods",

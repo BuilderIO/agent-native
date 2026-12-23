@@ -1,5 +1,39 @@
 # @agent-native/toolkit
 
+## 0.246.0
+
+### Patch Changes
+
+- 8919994: Retry the Dispatch workspace-app registry and the workspace apps gateway when a cold upstream answers 502/503/504 or drops the connection, so app previews stop failing with 503 while Dispatch boots. Server-rendered app entry routes now redirect to the app's configured `homePath` instead of `/home`, and a composer notice's dismiss button stays on the message's line.
+- e8ad119: Chat now explains when saved connections cannot be read instead of showing a generic internal server error.
+- 2f1c6d6: Polish Dispatch identity, members and Usage surfaces:
+  - A sign-in through the identity authority replaces an email-derived placeholder name with the display name the authority sends, so profiles and member lists show "Dave Buster" instead of a raw email.
+  - Avatar initials share one helper that reads names by word ("Dave Buster" → "DB") and an email's local part without its `+tag` or domain.
+  - App roles can declare `orgAdminsHaveAccess`; Dispatch does, so an unassigned org owner or admin reads "Full access" instead of "Not assigned" in the members list, and the server policy comes from the same flag.
+  - The Dispatch sidebar Usage button opens Settings › Usage, the same page as the account menu. Credit amounts on the Admin › Metrics chart axis stay on one line ("0 credits", not "0credits").
+  - The Builder credit panel on Settings › Usage shows its skeleton only while the balance is loading, and a failed read shows Retry at once instead of a skeleton through three retries.
+  - New app describes access in plain words ("All saved keys", "2 keys and 1 resource pack") instead of "all keys · no resources", and its access step scrolls as one panel within the viewport instead of clipping resource cards.
+  - A Builder-managed Dispatch workspace's account menu no longer offers Create organization.
+
+- 7940973: Reconnect on a connected OAuth integration with an HTTP 401 now starts the authorization flow.
+- Release all public npm packages with a patch version bump.
+- e55c7e2: Keep dictated text from duplicating when the composer is edited during recording.
+- 46ccf5e: Preserve stale chat threads explicitly requested by the route while cleaning up implicitly restored stale tabs.
+- Updated dependencies
+  - @agent-native/agentkit@0.246.0
+  - @agent-native/design-system@0.246.0
+
+## 0.245.5
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 2f3314a: Show which file the composer rejected for an unsupported type in both the context menu and the paperclip picker.
+- Updated dependencies [8ad294b]
+- Updated dependencies
+  - @agent-native/agentkit@0.245.5
+  - @agent-native/design-system@0.245.5
+
 ## 0.245.4
 
 ### Patch Changes
@@ -2064,35 +2098,5 @@
 - b35949b: Distinguish acknowledged editor saves from external revisions during concurrent document reconciliation.
 - 116c315: Keep embedded Design editor agent chat aligned with the shared sidebar and use concise OpenAI model labels.
 - Release all public npm packages with a patch version bump.
-
-## 0.20.2
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- c9cb7de: Remove retired Macros app references from dispatch and toolkit surfaces.
-
-## 0.20.1
-
-### Patch Changes
-
-- 9f08f5d: Fix "Connect Builder.io" doing nothing when it is clicked before the first Builder status read lands. `BuilderConnectPopover` rendered an ordinary enabled-looking trigger for the whole duration of that read, then discarded any click that arrived during it — on a cold serverless instance that window is seconds long, which is exactly when a brand-new signup reaches the Connect AI step. The trigger now holds the intent, marks itself `aria-busy`, and opens the provisioning consent choice as soon as the capability resolves. It never replays the intent into `flow.start()`, because that reaches `window.open` and browsers only permit it inside the click that asked for it; when the resolved capability has no consent choice to show, the intent is released and the now-resolved trigger answers the next click synchronously.
-
-  `useBuilderConnectFlow` also exposes `statusReadSettledCount`, which increments whenever a status read settles regardless of outcome. `statusResolved` alone cannot bound a caller waiting on a read: a second failure leaves it `false` with no observable change, so a queued click keyed on it would wait forever. `retry()` now returns whether a read actually started, so a caller cannot wait on a disabled flow that will never read. The composer runtime adapter contract (`ComposerBuilderConnectFlow`) declares `retry` alongside it, so a non-core runtime can supply it and get the same behavior in `TiptapComposer`.
-
-- cd40555: Give the sidebar chat rail's "more chats" control a disclosure chevron that
-  flips with its state instead of the `IconDots` glyph the chat rows above it
-  already use for their overflow menus. Hosts are free to pass the same label for
-  both disclosure states — Brain, Assets, Factory, Plan, and Dispatch all pass a
-  plain "Chats" — so the glyph was the only part of the control that could report
-  state, and it never moved. Pressing it did expand the rail, but the button
-  looked like a menu trigger that had silently failed.
-- 1f43d89: Let apps opt into persistent sidebar scroll controls and edge cues.
-- 25dc407: Unmount dismissed tooltips immediately so an exiting tooltip cannot consume Escape before the overlay beneath it handles the key.
-- e32e1d5: Show on filter and sort triggers when the list they control is narrowed, via the new `FilterTriggerIndicator` primitive.
-- Release all public npm packages with a patch version bump.
-- 657bba1: Reserve a minimum gap between a menu item's label and its shortcut hint in `ContextMenuShortcut`, `DropdownMenuShortcut`, and `MenubarShortcut`. Previously the shortcut relied solely on an auto margin to push itself to the right edge, which collapses to zero when the menu's width is sized to fit its own widest row (e.g. "Send backward ⌘↓" in the Slides layer-order context menu), crowding the label and shortcut together.
-- 25dc407: Improve visual numeric fields with parentheses, powers, opt-in per-target mixed-value math, and Option-drag scrubbing. Keep shared fields focused after Enter by default, with opt-in canvas focus return for Design inspector fields. Add optional text-value commits for unit-aware fields and an opt-in searchable font-family picker.
-- 6ba23d3: Show a tooltip on every icon in the collapsed app sidebar rail. Sidebar link components now forward refs and unknown props, so the tooltip triggers around nav links, nav groups, and the brand mark actually attach, and the compact org switcher uses the shared tooltip instead of a native `title`.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

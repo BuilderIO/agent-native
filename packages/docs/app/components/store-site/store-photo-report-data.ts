@@ -1,3 +1,4 @@
+import { guideData, sharedEntry } from "./guides/comparisons";
 import { dataDate } from "./store-data-date";
 import { groupReport } from "./store-group-report-data";
 import { relatedFeatures } from "./store-related-features";
@@ -54,9 +55,9 @@ export type Report = {
 
   rows: readonly Feature[];
 };
-export const featureIntros: Partial<Record<string, string>> = {
+const featureIntros: Partial<Record<string, string>> = {
   photoshop:
-    "All three editors cover **layers, masks and curves**. Photoshop pulls ahead for **reusable Smart Objects and batch edits**. If you hand off layered files, check which parts stay editable after saving.",
+    "All three editors let you **blend layers, paint masks and adjust contrast**. The bigger differences show up on the next revision. PhotoCraft can send editable text back to Photoshop, while Compositor turns it into pixels and leaves adjustment layers out of the PSD. If you process a shoot with **Photoshop actions and plug-ins**, check those first. PhotoCraft can run some actions, but it can’t load your Photoshop plug-ins.",
   figma:
     "All three editors let you **reuse components**. For a clickable prototype you can send offline, choose FigCraft. For **live editing and a hosted team library**, choose Figma. The FigCraft and OpenPencil columns cover the Store editions.",
   miro: "For **live workshops**, Miro has the widest range of tools. Excalidraw is a good fit for **sketching together**, while Mermaid keeps **diagrams editable as text**.",
@@ -79,7 +80,7 @@ const reports: Partial<Record<string, Report>> = {
         "Open a layered PSD",
         "verified",
         "verified",
-        "Photoshop and the standard web version of PhotoCraft opened all 26 PSDs. Of 22 comparable exports, 12 matched exactly and 17 stayed within 8 levels per channel. We excluded three 32-bit files and one artboard with different dimensions.",
+        "Layers can remain editable even when effects look different, especially patterns and color adjustments.",
         samples + "riviera.psd",
         psd,
       ],
@@ -88,7 +89,7 @@ const reports: Partial<Record<string, Report>> = {
         "Layer masks",
         "verified",
         "verified",
-        "Both editors let you hide part of a layer without erasing it. PhotoCraft kept a blank mask when we reopened the PSD. We haven’t checked painted edges.",
+        "Masks let you hide part of a layer without erasing it. In a saved PhotoCraft project you can keep refining the mask while the original image stays intact.",
         photo + "#L119-L125",
         adobe + "create-masks/layer-masks/edit-and-refine-layer-masks.html",
       ],
@@ -97,7 +98,7 @@ const reports: Partial<Record<string, Report>> = {
         "Curves adjustment layers",
         "verified",
         "verified",
-        "PhotoCraft reopened the Curves controls. Photoshop recognized the adjustment layer. We didn’t test custom points.",
+        "A Curves adjustment we added in PhotoCraft’s web version stayed separate from the image in both editors. We haven’t checked how precisely a custom curve carries over.",
         photo + "#L103-L105",
         adobe +
           "adjust-color/color-corrections/apply-color-adjustments-with-adjustments-panel.html",
@@ -107,7 +108,7 @@ const reports: Partial<Record<string, Report>> = {
         "Editable filters",
         "verified",
         "verified",
-        "We could still adjust Gaussian Blur on a Smart Object after reopening the PSD in PhotoCraft. Photoshop kept the blur enabled at the same radius. We didn’t adjust it there.",
+        "Gaussian Blur stayed adjustable in PhotoCraft. Photoshop recognized the Smart Filter with the same radius.",
         photo,
         adjustments,
       ],
@@ -137,7 +138,7 @@ const reports: Partial<Record<string, Report>> = {
         "Text and masks in saved PSDs",
         "partial",
         "verified",
-        "After replacing a missing font, we could edit the new text layer in Photoshop. Both blank masks stayed linked and enabled. We didn’t test painted edges.",
+        "Text we added in PhotoCraft’s web version stayed editable in Photoshop, even after replacing a missing font. Blank masks stayed linked and enabled. We haven’t checked whether fine painted edges survive a PSD handoff.",
         photoEditing,
         photoEditing + "#photoshop-handoff",
       ],
@@ -243,7 +244,7 @@ const reports: Partial<Record<string, Report>> = {
         "Edit and save .fig files",
         "partial",
         "verified",
-        "Figma opened a button set saved by FigCraft. Moving the label in the main component moved it in both instances, and the red Cancel button kept its override. We haven’t tried a whole design system.",
+        "Figma opened a button set saved by FigCraft in its web version. Moving the label in the main component moved it in both instances, and the red Cancel button kept its override. We haven’t tried a whole design system.",
         formats,
         figma + "360040028114-Export-static-designs-from-Figma",
       ],
@@ -256,13 +257,23 @@ export type FeatureGrid = {
     id: string;
     name: string;
     values: Status[];
-    note: string;
+    /** Left out when the marks say it all. */
+    note?: string | undefined;
     sources: string[];
     mod?: string;
     tested?: number[];
   }[];
 };
-export function featureReport(slug: string): FeatureGrid | undefined {
+export function featureIntro(slug: string) {
+  return guideData(slug)?.gridIntro ?? sharedEntry(featureIntros, slug);
+}
+
+export function featureReport(
+  slug: string,
+  editor?: string,
+): FeatureGrid | undefined {
+  const own = guideData(slug);
+  if (own) return own.grid;
   const editing =
     slug === "photoshop"
       ? ["masks", "curves", "smart-filters", "history"]
@@ -283,11 +294,17 @@ export function featureReport(slug: string): FeatureGrid | undefined {
         id,
         name,
         values: [left, right, support],
-        note: note + " " + extra,
+        note:
+          editor === "photocraft"
+            ? note
+            : editor === "compositor"
+              ? extra
+              : note + " " + extra,
         sources:
           id === "open-psd"
-            ? ["psd-import", "psd-import", "psd-import/compositor"].map((dir) =>
-                evidenceUrl.replace("/README.md", "/" + dir + "/README.md"),
+            ? ["psd-import/mac-apps", "psd-import", "psd-import/mac-apps"].map(
+                (dir) =>
+                  evidenceUrl.replace("/README.md", "/" + dir + "/README.md"),
               )
             : id === "fig"
               ? ["fig-files", "storefront/figma", "fig-files"].map((dir) =>
@@ -321,51 +338,57 @@ export function featureReport(slug: string): FeatureGrid | undefined {
     }),
   };
 }
-export const evidenceNote =
+// Source access is graded under Customization, so these rows aren’t counted.
+const sourceRows: Record<string, string> = {
+  "open-source": "open source",
+  "source-code": "source code",
+};
+export const countsTowardFeatures = ({ id = "" }: { id?: string }) =>
+  !(id in sourceRows);
+const evidenceNote =
   "Checks indicate support confirmed in testing or from project and extension sources. Expand a row for evidence and limitations.";
+export function featuresNote(rows: FeatureGrid["rows"]) {
+  const row = rows.find((item) => !countsTowardFeatures(item));
+  return row
+    ? `${evidenceNote} The ${sourceRows[row.id]} row isn’t counted here, because source access is part of Customization.`
+    : evidenceNote;
+}
 export function featureReportMarkdown(
   slug: string,
   report = featureReport(slug),
 ) {
   if (!report) return [];
+  const introduction = featureIntro(slug);
   return [
     "## " + reportCopy.heading,
     "",
-    ...(featureIntros[slug] ? [featureIntros[slug], ""] : []),
-    evidenceNote,
+    ...(introduction ? [introduction, ""] : []),
+    featuresNote(report.rows),
     "",
     "[How we verify features](" + evidenceUrl + "#feature-checks)",
     "",
-    ...report.rows.flatMap(
-      ({ id, name, values, note, sources, mod, tested }) => [
-        "### " + name,
-        "",
-        ...report.apps.map((app, i) => {
-          const status = values.at(i);
-          if (!status)
-            throw new Error(`Missing feature status: ${app}/${name}`);
-          const text =
-            app +
-            " · " +
-            (status === "mod"
-              ? app === "Compositor"
-                ? "Compare edits"
-                : mod
-              : labels[status]) +
-            (id === "open-psd" && app === "Compositor"
-              ? " (decoder test)"
-              : tested?.includes(i)
-                ? " (hands-on)"
-                : "");
-          return (
-            "- " + (sources[i] ? "[" + text + "](" + sources[i] + ")" : text)
-          );
-        }),
-        "",
-        note,
-        "",
-      ],
-    ),
+    ...report.rows.flatMap(({ name, values, note, sources, mod, tested }) => [
+      "### " + name,
+      "",
+      ...report.apps.map((app, i) => {
+        const status = values.at(i);
+        if (!status) throw new Error(`Missing feature status: ${app}/${name}`);
+        const text =
+          app +
+          " · " +
+          (status === "mod"
+            ? app === "Compositor"
+              ? "Compare edits"
+              : mod
+            : labels[status]) +
+          (tested?.includes(i) ? " (hands-on)" : "");
+        return (
+          "- " + (sources[i] ? "[" + text + "](" + sources[i] + ")" : text)
+        );
+      }),
+      "",
+      ...(note ? [note, ""] : []),
+    ]),
     reportCopy.date,
     "",
   ];

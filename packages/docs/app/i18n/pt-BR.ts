@@ -152,8 +152,27 @@ const ptBR = {
     cliSetup: "Ver o guia da habilidade e da CLI",
     cliTerminal: "Terminal",
     cliSkills: "Habilidades do agente",
+    fullComparison: "Ler a comparação completa",
+    modsIntro:
+      "Com os mods, você pode adicionar recursos ou mudar a aparência e o funcionamento do app.",
     modsDescription:
       "Encontre mods por app ou tarefa, veja o que muda e abra os mods no Agent-Native.",
+    modsWhat: {
+      heading: "Faça um app funcionar do seu jeito",
+      intro:
+        "Os mods adicionam recursos a um app ou mudam a aparência dele. Escolha um abaixo ou diga ao seu agente de IA o que você quer.",
+      all: "Todos",
+      title: "Os mods mudam a aparência e o funcionamento de um app",
+      body: "Adicione um mod feito por outra pessoa ou descreva a mudança que você quer e peça ao seu agente para fazê-la. Você pode remover um mod quando quiser ou compartilhar o seu para que outros usem. Os mods funcionam com muitos dos apps gratuitos e de código aberto da Loja.",
+      developers:
+        "Para desenvolvedores, é como um gerenciador de pacotes para edições no código-fonte de um app.",
+      guide: "Como os mods funcionam",
+      darkroomBefore:
+        "Foto de um lago nas montanhas com menus acima e painéis encaixados à direita.",
+      darkroomAfter:
+        "A mesma foto preenche a janela, com um painel de cores e ferramentas flutuando sobre ela.",
+      with: "{{app}} com o mod {{mod}}",
+    },
     univerLimit:
       "Esta versão do Univer não importa nem exporta arquivos do Excel.",
     modGuides: {
@@ -701,7 +720,6 @@ const ptBR = {
     },
     storeName: "Loja",
     discover: "Descobrir",
-    appsAndMods: "Apps e mods",
     openInApp: "Abrir no aplicativo",
     openInAgentNative: "Abrir no Agent-Native",
     seeAllMods: "Ver todos os mods",
@@ -839,7 +857,7 @@ const ptBR = {
       univer: "Edite planilhas criadas sobre um mecanismo de código aberto.",
       mailspring:
         "Leia o e-mail de várias contas em uma única caixa de entrada rápida.",
-      "code-server": "Execute o VS Code em uma aba do navegador.",
+      "code-server": "VS Code de código aberto para personalizar sem limites.",
       zed: "Um editor de código de código aberto e alto desempenho.",
       ghostty: "Um terminal rápido, acelerado por GPU, com interface nativa.",
       openclaw:
@@ -971,6 +989,7 @@ const ptBR = {
   },
   docs: {
     navigateAria: "Navegar pelos docs",
+    pages: "Páginas",
     onThisPage: "Nesta página",
     copyMarkdown: "Copiar doc como Markdown",
     copiedMarkdown: "Markdown copiado",
@@ -1363,19 +1382,31 @@ const ptBR = {
   },
   homepage: {
     hero: {
-      title: "O framework para aplicativos agentic",
-      bodyLine1: "Crie agentes autônomos com interfaces intuitivas.",
+      title: "O framework para apps que se adaptam a cada usuário",
+      bodyLine1:
+        "Com mods, cada pessoa pode deixar qualquer parte do seu app do jeito dela.",
       bodyLine2: "Traga seu próprio LLM. Implante em qualquer lugar.",
       tryAnApp: "Experimentar um app",
     },
     install: {
       copyCommand: "Copiar comando de instalação",
     },
+    mods: {
+      title: "Personalize qualquer coisa com mods",
+      body: "Compartilhe o código do seu app, e as pessoas podem mudar a aparência, reorganizar tudo e adicionar recursos em que você nunca pensou. Elas descrevem o que querem a um agente de IA ou adicionam um mod feito por outra pessoa. Um mod muda o código do próprio app, então qualquer parte pode ser alterada.",
+      link: "Como criar um mod",
+      original: "O app de calendário original",
+      versions: {
+        family: "Calendário para uma família",
+        freelancer: "Calendário para freelancers",
+        day: "Calendário para ver um dia de cada vez",
+      },
+    },
     actions: {
       title: "Uma Action alimenta cada superfície",
       bodyLine1: "Defina uma capacidade uma vez com defineAction().",
       bodyLine2:
-        "Seu agente, sua UI React, clientes HTTP e integrações usam o mesmo código.",
+        "Seu agente, a UI, os clientes HTTP e as integrações usam o mesmo código.",
       diagramAlt:
         "Uma Action alimenta UI, MCP, chat do agente, A2A, HTTP API e CLI",
     },
@@ -1383,8 +1414,8 @@ const ptBR = {
       title: "Tudo o que seu agente precisa",
       body: "UI, contexto, dados, permissões e infraestrutura, já conectados entre si.",
       pillars: {
-        reactUi: {
-          title: "UI em React",
+        screens: {
+          title: "UI completa",
           body: "Dê aos usuários telas familiares para navegar, editar e revisar trabalho.",
         },
         agentChat: {
@@ -1417,24 +1448,21 @@ const ptBR = {
         },
         sharing: {
           title: "Compartilhamento e permissões",
-          body: "Controle quem pode visualizar, comentar, editar ou gerenciar cada recurso.",
+          body: "Controle quem pode ver, comentar, editar ou gerenciar o que é compartilhado.",
         },
       },
     },
     stack: {
       title: "Traga sua própria stack",
-      body: "Agent-Native é TypeScript de código aberto. Escolha seu modelo, banco de dados e hospedagem, e mantenha o código da aplicação no seu repositório.",
-      exploreApps: "Explore apps criados com Agent-Native",
+      body: "Agent-Native é TypeScript de código aberto. Escolha seu modelo, banco de dados PostgreSQL e hospedagem, e mantenha o código da aplicação no seu repositório.",
+      integrations: "Ver todas as integrações",
     },
     showcase: {
-      title: "Apps reais criados com Agent-Native",
-      body: "Apps Agent-Native de código aberto que você pode usar gratuitamente ou personalizar infinitamente.",
-      browseApps: "Explorar apps",
       scrollLeft: "Rolar apps para a esquerda",
       scrollRight: "Rolar apps para a direita",
     },
     bottomCta: {
-      title: "Crie seu primeiro agente com uma UI",
+      title: "Crie seu primeiro app",
       body: "O agente e a UI compartilham as mesmas capacidades. Traga seu próprio LLM e implante em qualquer lugar.",
     },
     footer: {
@@ -1526,6 +1554,8 @@ const ptBR = {
     customizeOnline: "Online",
     customizeOnlineBadge: "Entrar na lista de espera",
     customizeLocally: "Local",
+    newerAppNote:
+      "O app para desktop abre uma versão mais recente do {{name}}, separada deste modelo.",
     communityNew: "Novo",
     communityComingSoon: "Em breve",
     communityGithubStars: "{{count}} estrelas no GitHub",
@@ -1813,10 +1843,10 @@ const ptBR = {
       faq: {
         question1: "O que é o Agent-Native Calendar?",
         answer1:
-          "O Agent-Native Calendar é um assistente de agendamento com IA gratuito e de código aberto que se conecta ao Google Calendar. Use um agente de IA para gerenciar eventos e encontrar horários, ou compartilhe links de reserva para que outras pessoas agendem com você.",
+          "O modelo Agent-Native Calendar é gratuito e de código aberto. Ele é um assistente de agendamento com IA que se conecta ao Google Calendar. Use um agente de IA para gerenciar eventos e encontrar horários, ou compartilhe links de reserva para que outras pessoas agendem com você.",
         question2: "Quais calendários posso conectar?",
         answer2:
-          "Conecte várias contas do Google para ver os eventos delas juntos. Eventos novos e atualizados são gravados no calendário principal da conta selecionada. Você também pode exibir feeds ICS ou webcal somente leitura; eles não são integrações bidirecionais com Outlook ou Apple Calendar. Calendários do Google compartilhados são somente visualização e não bloqueiam a disponibilidade de reserva.",
+          "Conecte várias contas do Google para ver os eventos delas juntos. Eventos novos e atualizados são gravados no calendário principal da conta selecionada. Você também pode exibir feeds ICS ou webcal somente leitura; eles não são integrações bidirecionais com Outlook ou Apple Calendar. Calendários do Google compartilhados são somente visualização.",
         question3: "O que o agente de IA pode fazer com meu calendário?",
         answer3:
           "Seu agente de IA pode verificar sua agenda, encontrar horários disponíveis e criar ou reagendar eventos. Quando você pede para ele encontrar um horário, ele verifica suas regras de disponibilidade e eventos existentes, além das informações de livre/ocupado dos convidados nomeados quando acessíveis. Você escolhe o horário sugerido antes que a reunião seja marcada.",
@@ -2100,10 +2130,6 @@ const ptBR = {
       teammatesLine:
         "Seus colegas de equipe podem assistir à mesma gravação no player.",
       teammatesLinkLabel: "Ler o guia de compartilhamento com agentes",
-      seeInActionHeading: "Veja o Clips em ação",
-      seeInActionBody:
-        "Veja o Clips em uso, desde a gravação de um fluxo de trabalho no navegador até mostrar a um agente de IA como realizar uma tarefa.",
-      watchClipLabel: "Ver o clipe",
       finalCtaHeading: "Ponha seu próximo clipe para trabalhar",
       finalCtaBody:
         "Grave uma explicação ou leve um clipe compartilhado para o seu agente de IA.",
@@ -2693,7 +2719,7 @@ const ptBR = {
       faq: {
         question1: "O que é o Agent-Native Mail?",
         answer1:
-          "O Agent-Native Mail é um cliente de e-mail gratuito e de código aberto para o Gmail com um assistente de e-mail com IA. Leia e pesquise mensagens, resuma conversas, redija respostas e organize seu e-mail pela caixa de entrada ou pelo seu agente de IA.",
+          "O modelo Agent-Native Mail é gratuito e de código aberto. Ele é um cliente de e-mail para o Gmail com um assistente de e-mail com IA. Leia e pesquise mensagens, resuma conversas, redija respostas e organize seu e-mail pela caixa de entrada ou pelo seu agente de IA.",
         question2: "O Mail funciona com minha conta do Gmail existente?",
         answer2:
           "Sim. Conecte sua conta do Gmail existente para ler e enviar e-mails pelo Mail. Você pode conectar várias contas do Gmail e pesquisar em todas elas. O Mail não oferece um novo endereço de e-mail, e atualmente é compatível com o Gmail, e não com o Outlook ou outros provedores de e-mail.",
@@ -3177,6 +3203,8 @@ const ptBR = {
     bodyWithLinux:
       "Disponível para {{mac}} e Linux. Entre na lista de espera do Windows abaixo para receber um e-mail quando sua versão estiver pronta.",
     bodyAvailable: "Disponível para {{platforms}}.",
+    windowsEdgeWarning:
+      "Se o Edge avisar que este download é incomum, clique com o botão direito no arquivo em Downloads e escolha Manter. Depois, abra o menu ao lado de Excluir e escolha Manter mesmo assim.",
     installWindows:
       "Abra o arquivo .exe baixado e siga as instruções do instalador.",
     installLinux:
@@ -3525,7 +3553,11 @@ const ptBR = {
     },
   },
   nav: {
-    modCli: "CLI de mods e habilidades",
+    mods: "Mods",
+    cli: "CLI",
+    customFrontend: "Interface própria",
+    legacyApps: "Apps antigas",
+    headlessApps: "Apps sem interface",
     modStart: "Início rápido",
     modInstall: "Clonar e abrir apps",
     modStack: "Encontrar e combinar mods",

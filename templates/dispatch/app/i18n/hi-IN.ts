@@ -8,6 +8,11 @@ export default {
     ...messages.dispatch,
     pages: {
       ...messages.dispatch.pages,
+      adminAccessRequired: "एडमिन एक्सेस ज़रूरी है",
+      adminAccessRequiredDescription:
+        "सिर्फ़ वर्कस्पेस एडमिन और Dispatch एडमिन यह पेज खोल सकते हैं।",
+      workspaceMetricsAdminOnly:
+        "सिर्फ़ वर्कस्पेस के मालिक और एडमिन वर्कस्पेस का उपयोग देख सकते हैं।",
       suggestionCreateAppOperation: "इस वर्कस्पेस में ऐप बनाएँ",
       suggestionCustomizeOperation: "कस्टमाइज़ करें",
       reviewActionSuggestionLabel: "{{label}} की समीक्षा करें",

@@ -754,8 +754,8 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1600, 1000],
   ],
   calendar: [
-    [1200, 750],
-    [1200, 750],
+    [1860, 1215, "briefs"],
+    [1860, 1215, "focus"],
   ],
   "chrome-devtools": [
     [1280, 800],
@@ -766,8 +766,8 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1200, 750],
   ],
   "code-server": [
-    [1519, 988],
-    [1519, 988],
+    [1760, 1100, "e2e0f1c5e2fe"],
+    [2400, 1500, "260c620f7563"],
   ],
   codeedit: [
     [1280, 800],
@@ -861,8 +861,8 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1920, 1080],
   ],
   mail: [
-    [1200, 750],
-    [1200, 750],
+    [1440, 900, "priority"],
+    [1440, 900, "questions"],
   ],
   mailcraft: [
     [2880, 1800],
@@ -1108,11 +1108,12 @@ export function appsInGroup(id: AppGroupId) {
   return appsById(appGroups.find((g) => g.id === id)?.ids ?? []);
 }
 export const storeApps = appGroups.flatMap((g) => appsInGroup(g.id));
-export function groupForApp(app: App) {
-  return (
-    appGroups.find((group) => group.ids.some((id) => id === app.id))?.id ??
-    "creative"
+export function groupForApp(app: App): AppGroupId {
+  const listed = appGroups.find((group) =>
+    group.ids.some((id) => id === app.id),
   );
+  if (listed) return listed.id;
+  return app.category === "Communication" ? "communication" : "creative";
 }
 const compactOnly = new Set([
   "musescore",

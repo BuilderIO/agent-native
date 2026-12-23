@@ -144,8 +144,27 @@ const jaJP = {
     cliSetup: "スキルと CLI のガイドを読む",
     cliTerminal: "ターミナル",
     cliSkills: "エージェントスキル",
+    fullComparison: "詳しい比較を見る",
+    modsIntro:
+      "Mod を使うと、機能を追加したり、アプリの見た目や動作を変えたりできます。",
     modsDescription:
       "アプリや作業から Mod を探し、変更内容を確認して Agent-Native で開けます。",
+    modsWhat: {
+      heading: "アプリを自分好みに変えよう",
+      intro:
+        "Mod はアプリに機能を加えたり、見た目を変えたりします。下から選んで入手するか、変えたいことを AI エージェントに伝えてください。",
+      all: "すべて",
+      title: "Mod でアプリの見た目や動作を変えられます",
+      body: "ほかの人が作った Mod を追加することも、変えたい点を説明してエージェントに作ってもらうこともできます。Mod はいつでも削除でき、自分の Mod を共有してほかの人に使ってもらうこともできます。Mod は、ストアにある無料のオープンソースアプリの多くで使えます。",
+      developers:
+        "開発者向けに言えば、アプリのソースコードの変更を扱うパッケージマネージャーのようなものです。",
+      guide: "Mod の仕組み",
+      darkroomBefore:
+        "山の湖の写真。上にメニュー、右側に固定されたパネルが並んでいます。",
+      darkroomAfter:
+        "同じ写真がウィンドウ全体に広がり、カラーパネルとツールが上に浮かんでいます。",
+      with: "{{app}} + Mod「{{mod}}」",
+    },
     univerLimit:
       "このバージョンの Univer は Excel ファイルの読み込みと書き出しに対応していません。",
     modGuides: {
@@ -687,7 +706,6 @@ const jaJP = {
     },
     storeName: "ストア",
     discover: "見つける",
-    appsAndMods: "アプリと Mod",
     openInApp: "アプリで開く",
     openInAgentNative: "Agent-Native で開く",
     seeAllMods: "すべての Mod を見る",
@@ -820,7 +838,7 @@ const jaJP = {
       univer:
         "オープンソースのエンジン上に作られたスプレッドシートを編集できます。",
       mailspring: "複数アカウントのメールを 1 つの高速な受信トレイで読めます。",
-      "code-server": "ブラウザのタブで VS Code を実行できます。",
+      "code-server": "自由自在にカスタマイズできるオープンソースの VS Code。",
       zed: "高性能なオープンソースのコードエディターです。",
       ghostty:
         "ネイティブなインターフェースの、高速な GPU アクセラレーション対応ターミナルです。",
@@ -947,6 +965,7 @@ const jaJP = {
   },
   docs: {
     navigateAria: "ドキュメントを移動",
+    pages: "ページ",
     onThisPage: "このページ",
     copyMarkdown: "ドキュメントをMarkdownとしてコピー",
     copiedMarkdown: "Markdownをコピーしました",
@@ -1340,19 +1359,31 @@ const jaJP = {
   },
   homepage: {
     hero: {
-      title: "agentic アプリケーションのための framework",
-      bodyLine1: "直感的な UI を備えた自律型エージェントを構築できます。",
+      title: "一人ひとりに合わせて変わるアプリのためのフレームワーク",
+      bodyLine1:
+        "Mod を使えば、誰もがアプリのどの部分でも自分好みに変えられます。",
       bodyLine2: "好きな LLM を持ち込んで、どこにでもデプロイできます。",
       tryAnApp: "アプリを試す",
     },
     install: {
       copyCommand: "インストールコマンドをコピー",
     },
+    mods: {
+      title: "Mod で何でも自分好みに",
+      body: "アプリのコードを共有すれば、誰でも見た目や配置を変えたり、あなたが思いつかなかった機能を追加したりできます。やりたいことを AI エージェントに伝えるか、ほかの人が作った Mod を追加するだけです。Mod はアプリのコードそのものを変えるので、どの部分でも変えられます。",
+      link: "Mod の作り方",
+      original: "元のカレンダーアプリ",
+      versions: {
+        family: "家族向けのカレンダー",
+        freelancer: "フリーランス向けのカレンダー",
+        day: "1 日ずつ見るカレンダー",
+      },
+    },
     actions: {
       title: "1 つの Action があらゆる面を動かす",
       bodyLine1: "defineAction() で機能を一度だけ定義します。",
       bodyLine2:
-        "エージェント、React UI、HTTP クライアント、連携先がすべて同じコードを呼び出します。",
+        "エージェント、UI、HTTP クライアント、連携先がすべて同じコードを呼び出します。",
       diagramAlt:
         "1 つの Action が UI、MCP、Agent チャット、A2A、HTTP API、CLI を動かす",
     },
@@ -1360,8 +1391,8 @@ const jaJP = {
       title: "エージェントに必要なものすべて",
       body: "UI、コンテキスト、データ、権限、インフラが、あらかじめ連携されています。",
       pillars: {
-        reactUi: {
-          title: "React UI",
+        screens: {
+          title: "本格的なアプリ UI",
           body: "ユーザーに、閲覧・編集・レビューのための使い慣れた画面を提供します。",
         },
         agentChat: {
@@ -1394,24 +1425,21 @@ const jaJP = {
         },
         sharing: {
           title: "共有と権限",
-          body: "誰が各リソースを閲覧、コメント、編集、管理できるかを制御します。",
+          body: "共有したものを誰が閲覧、コメント、編集、管理できるかを制御します。",
         },
       },
     },
     stack: {
       title: "独自のスタックを持ち込む",
-      body: "Agent-Native はオープンソース TypeScript です。モデル、データベース、ホスティングを選び、アプリケーションコードを自分のリポジトリに保持できます。",
-      exploreApps: "Agent-Native で作られたアプリを見る",
+      body: "Agent-Native はオープンソースの TypeScript です。モデル、PostgreSQL データベース、ホスティングを選び、アプリケーションコードを自分のリポジトリに保持できます。",
+      integrations: "すべての連携を見る",
     },
     showcase: {
-      title: "Agent-Native で作られた実際のアプリ",
-      body: "無料で使うことも、無限にカスタマイズすることもできる Agent-Native のオープンソースアプリ。",
-      browseApps: "アプリを見る",
       scrollLeft: "アプリを左へスクロール",
       scrollRight: "アプリを右へスクロール",
     },
     bottomCta: {
-      title: "最初の UI 付きエージェントを作る",
+      title: "最初のアプリを作る",
       body: "エージェントと UI は同じ機能を共有します。好きな LLM を持ち込み、どこにでもデプロイできます。",
     },
     footer: {
@@ -1503,6 +1531,8 @@ const jaJP = {
     customizeOnline: "オンライン",
     customizeOnlineBadge: "ウェイトリストに登録",
     customizeLocally: "ローカル",
+    newerAppNote:
+      "デスクトップアプリでは、このテンプレートとは別の新しいバージョンの {{name}} が開きます。",
     communityNew: "新着",
     communityComingSoon: "近日公開",
     communityGithubStars: "GitHub スター {{count}}",
@@ -1890,10 +1920,10 @@ const jaJP = {
       faq: {
         question1: "Agent-Native Calendar とは何ですか？",
         answer1:
-          "Agent-Native Calendar は、Google Calendar と連携する無料のオープンソース AI スケジューリングアシスタントです。AI エージェントで予定を管理したり空き時間を探したりできるほか、予約リンクを共有して他の人に予約してもらうこともできます。",
+          "Agent-Native Calendar テンプレートは無料のオープンソースです。Google Calendar と連携する AI スケジューリングアシスタントです。AI エージェントで予定を管理したり空き時間を探したりできるほか、予約リンクを共有して他の人に予約してもらうこともできます。",
         question2: "どのカレンダーを接続できますか？",
         answer2:
-          "複数の Google アカウントを接続して、それぞれの予定をまとめて表示できます。新規・更新された予定は、選択したアカウントのメインカレンダーに書き込まれます。読み取り専用の ICS や webcal フィードを表示することもできますが、これらは Outlook や Apple カレンダーとの双方向連携ではありません。共有された Google カレンダーは表示のみで、予約の空き状況をブロックすることはありません。",
+          "複数の Google アカウントを接続して、それぞれの予定をまとめて表示できます。新規・更新された予定は、選択したアカウントのメインカレンダーに書き込まれます。読み取り専用の ICS や webcal フィードを表示することもできますが、これらは Outlook や Apple カレンダーとの双方向連携ではありません。共有された Google カレンダーは表示のみです。",
         question3: "AI エージェントは私のカレンダーで何ができますか？",
         answer3:
           "AI エージェントは予定を確認し、空いている時間を見つけ、予定の作成や変更ができます。時間を探すよう依頼すると、あなたの空き状況ルールと既存の予定に加え、アクセス可能な場合は指定した参加者の空き/予定ありの情報も確認します。予約が確定する前に、提案された時間をあなたが選びます。",
@@ -2009,10 +2039,6 @@ const jaJP = {
       teammatesLine:
         "チームメンバーもプレーヤーで同じ録画を見ることができます。",
       teammatesLinkLabel: "エージェント共有ガイドを読む",
-      seeInActionHeading: "Clipsの活用例を見る",
-      seeInActionBody:
-        "ブラウザのワークフローを録画する様子から、AIエージェントにタスクの手順を示す様子まで、Clipsの使用例をご覧ください。",
-      watchClipLabel: "クリップを見る",
       finalCtaHeading: "次のクリップを役立てましょう",
       finalCtaBody:
         "説明を録画するか、共有されたクリップをAIエージェントに渡しましょう。",
@@ -2598,7 +2624,7 @@ const jaJP = {
       faq: {
         question1: "Agent-Native Mailとは何ですか？",
         answer1:
-          "Agent-Native Mailは、AIメールアシスタントを備えた、無料でオープンソースのGmail用メールクライアントです。メッセージを読んで検索したり、会話を要約したり、返信を下書きしたり、受信トレイやAIエージェントを通じてメールを整理したりできます。",
+          "Agent-Native Mailテンプレートは無料のオープンソースです。AIメールアシスタントを備えたGmail用メールクライアントです。メッセージを読んで検索したり、会話を要約したり、返信を下書きしたり、受信トレイやAIエージェントを通じてメールを整理したりできます。",
         question2: "既存のGmailアカウントでMailを使えますか？",
         answer2:
           "はい。既存のGmailアカウントを接続すれば、Mailでメールの読み書きができます。複数のGmailアカウントを接続して、まとめて検索することもできます。Mailは新しいメールアドレスを提供するものではなく、現時点ではOutlookなど他のメールプロバイダーではなくGmailに対応しています。",
@@ -3141,6 +3167,8 @@ const jaJP = {
     bodyWithLinux:
       "{{mac}}とLinuxで利用できます。Windows版のリリース通知を受け取るには、下のウェイティングリストに登録してください。",
     bodyAvailable: "{{platforms}} でご利用いただけます。",
+    windowsEdgeWarning:
+      "Edge でこのファイルは一般的にダウンロードされていないという警告が表示された場合は、［ダウンロード］でファイルを右クリックして［保存］を選び、［削除］の横のメニューを開いて［保持する］を選びます。",
     installWindows:
       "ダウンロードした .exe ファイルを開き、インストーラーの指示に従ってください。",
     installLinux:
@@ -3489,7 +3517,11 @@ const jaJP = {
     },
   },
   nav: {
-    modCli: "Mod CLI とスキル",
+    mods: "Mod",
+    cli: "CLI",
+    customFrontend: "カスタム画面",
+    legacyApps: "旧アプリ",
+    headlessApps: "画面のないアプリ",
     modStart: "クイックスタート",
     modInstall: "アプリの複製と起動",
     modStack: "Mod の検索と組み合わせ",

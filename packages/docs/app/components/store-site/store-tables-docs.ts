@@ -31,7 +31,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Send a review copy",
-        "Try MP4 first. MOV worked in both builds we tested.",
+        "Choose H.264 for MP4, then burn in the captions if they should always appear.",
         "Choose MPEG-4 if the reviewer needs an MP4.",
       ],
       [

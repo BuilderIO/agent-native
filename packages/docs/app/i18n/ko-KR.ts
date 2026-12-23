@@ -144,8 +144,27 @@ const koKR = {
     cliSetup: "스킬 및 CLI 가이드 보기",
     cliTerminal: "터미널",
     cliSkills: "에이전트 스킬",
+    fullComparison: "전체 비교 보기",
+    modsIntro:
+      "모드로 기능을 추가하거나 앱의 디자인과 작동 방식을 바꿀 수 있습니다.",
     modsDescription:
       "앱이나 작업별로 모드를 찾아 변경 사항을 확인하고 Agent-Native에서 여세요.",
+    modsWhat: {
+      heading: "앱을 내 방식대로 바꿔 보세요",
+      intro:
+        "모드는 앱에 기능을 더하거나 앱의 모습을 바꿉니다. 아래에서 모드를 받거나, 원하는 것을 AI 에이전트에게 말해 보세요.",
+      all: "전체",
+      title: "모드는 앱의 디자인과 작동 방식을 바꿉니다",
+      body: "다른 사람이 만든 모드를 추가하거나, 원하는 변경 사항을 설명해 에이전트에게 맡기세요. 모드는 언제든지 제거할 수 있고, 내가 만든 모드를 공유해 다른 사람이 쓰게 할 수도 있습니다. 모드는 스토어에 있는 여러 무료 오픈소스 앱에서 사용할 수 있습니다.",
+      developers:
+        "개발자에게는 앱 소스 코드 수정 사항을 위한 패키지 관리자와 비슷합니다.",
+      guide: "모드 작동 방식",
+      darkroomBefore:
+        "산속 호수 사진 위에 메뉴가 있고 오른쪽에 패널이 고정되어 있습니다.",
+      darkroomAfter:
+        "같은 사진이 창을 가득 채우고 색상 패널과 도구가 그 위에 떠 있습니다.",
+      with: "{{app}} + {{mod}} 모드",
+    },
     univerLimit:
       "이 버전의 Univer에서는 Excel 파일을 가져오거나 내보낼 수 없습니다.",
     modGuides: {
@@ -689,7 +708,6 @@ const koKR = {
     },
     storeName: "스토어",
     discover: "둘러보기",
-    appsAndMods: "앱과 모드",
     openInApp: "앱에서 열기",
     openInAgentNative: "Agent-Native에서 열기",
     seeAllMods: "모든 모드 보기",
@@ -817,7 +835,7 @@ const koKR = {
       brave: "광고와 트래커를 차단해 더 빠르고 프라이빗하게 탐색하세요.",
       univer: "오픈 소스 엔진으로 만든 스프레드시트를 편집하세요.",
       mailspring: "여러 계정의 메일을 빠른 받은편지함 하나에서 읽으세요.",
-      "code-server": "브라우저 탭에서 VS Code를 실행하세요.",
+      "code-server": "원하는 대로 바꿀 수 있는 오픈 소스 VS Code입니다.",
       zed: "고성능 오픈 소스 코드 에디터입니다.",
       ghostty: "네이티브 인터페이스를 갖춘 빠른 GPU 가속 터미널입니다.",
       openclaw: "내 컴퓨터에서 실행되는 오픈 소스 AI 어시스턴트입니다.",
@@ -938,6 +956,7 @@ const koKR = {
   },
   docs: {
     navigateAria: "문서 탐색",
+    pages: "페이지",
     onThisPage: "이 페이지",
     copyMarkdown: "문서를 Markdown으로 복사",
     copiedMarkdown: "Markdown 복사됨",
@@ -1331,19 +1350,31 @@ const koKR = {
   },
   homepage: {
     hero: {
-      title: "에이전틱 애플리케이션 프레임워크",
-      bodyLine1: "직관적인 UI를 갖춘 자율형 에이전트를 구축하세요.",
+      title: "모든 사용자에게 맞춰지는 앱을 위한 프레임워크",
+      bodyLine1:
+        "모드로 누구나 앱의 어떤 부분이든 자신에게 맞게 바꿀 수 있습니다.",
       bodyLine2: "원하는 LLM을 사용하고 어디에나 배포하세요.",
       tryAnApp: "앱 사용해 보기",
     },
     install: {
       copyCommand: "설치 명령 복사",
     },
+    mods: {
+      title: "모드로 무엇이든 나에게 맞게",
+      body: "앱 코드를 공유하면 누구나 앱의 모습과 배치를 바꾸고, 미처 생각하지 못한 기능을 추가할 수 있습니다. 원하는 것을 AI 에이전트에게 설명하거나 다른 사람이 만든 모드를 추가하면 됩니다. 모드는 앱의 코드 자체를 바꾸므로 어떤 부분이든 바꿀 수 있습니다.",
+      link: "모드 만드는 방법",
+      original: "원래 캘린더 앱",
+      versions: {
+        family: "가족을 위한 캘린더",
+        freelancer: "프리랜서를 위한 캘린더",
+        day: "하루씩 보는 캘린더",
+      },
+    },
     actions: {
       title: "하나의 Action이 모든 표면을 구동합니다",
       bodyLine1: "defineAction()으로 기능을 한 번만 정의하세요.",
       bodyLine2:
-        "에이전트, React UI, HTTP 클라이언트와 통합 기능이 모두 같은 코드를 호출합니다.",
+        "에이전트, UI, HTTP 클라이언트와 통합 기능이 모두 같은 코드를 호출합니다.",
       diagramAlt:
         "하나의 Action이 UI, MCP, 에이전트 채팅, A2A, HTTP API, CLI를 구동합니다",
     },
@@ -1351,8 +1382,8 @@ const koKR = {
       title: "에이전트에 필요한 모든 것",
       body: "UI, 컨텍스트, 데이터, 권한, 인프라가 이미 연결되어 있습니다.",
       pillars: {
-        reactUi: {
-          title: "React UI",
+        screens: {
+          title: "완전한 앱 UI",
           body: "사용자에게 탐색, 편집, 검토에 익숙한 화면을 제공합니다.",
         },
         agentChat: {
@@ -1385,24 +1416,21 @@ const koKR = {
         },
         sharing: {
           title: "공유와 권한",
-          body: "모든 리소스를 누가 보고, 댓글을 달고, 편집하고, 관리할 수 있는지 제어합니다.",
+          body: "공유한 항목을 누가 보고, 댓글을 달고, 편집하고, 관리할 수 있는지 제어합니다.",
         },
       },
     },
     stack: {
       title: "나만의 스택을 가져오세요",
-      body: "Agent-Native는 오픈 소스 TypeScript입니다. 모델, 데이터베이스, 호스팅을 선택하고 애플리케이션 코드를 자신의 저장소에 보관하세요.",
-      exploreApps: "Agent-Native로 만든 앱 살펴보기",
+      body: "Agent-Native는 오픈 소스 TypeScript입니다. 모델, PostgreSQL 데이터베이스, 호스팅을 선택하고 애플리케이션 코드를 자신의 저장소에 보관하세요.",
+      integrations: "모든 통합 보기",
     },
     showcase: {
-      title: "Agent-Native로 만든 실제 앱",
-      body: "무료로 사용하거나 무한히 커스터마이즈할 수 있는 Agent-Native 오픈 소스 앱입니다.",
-      browseApps: "앱 살펴보기",
       scrollLeft: "앱 왼쪽으로 스크롤",
       scrollRight: "앱 오른쪽으로 스크롤",
     },
     bottomCta: {
-      title: "UI가 있는 첫 에이전트를 만들어 보세요",
+      title: "첫 앱을 만들어 보세요",
       body: "에이전트와 UI가 동일한 기능을 공유합니다. 원하는 LLM을 사용해 어디에나 배포하세요.",
     },
     footer: {
@@ -1494,6 +1522,8 @@ const koKR = {
     customizeOnline: "온라인",
     customizeOnlineBadge: "대기자 명단 등록",
     customizeLocally: "로컬",
+    newerAppNote:
+      "데스크톱 앱에서는 이 템플릿과 별개인 최신 버전의 {{name}}이(가) 열립니다.",
     communityNew: "새 앱",
     communityComingSoon: "곧 공개",
     communityGithubStars: "GitHub 별 {{count}}개",
@@ -1876,10 +1906,10 @@ const koKR = {
       faq: {
         question1: "Agent-Native Calendar란 무엇인가요?",
         answer1:
-          "Agent-Native Calendar는 Google Calendar와 연결되는 무료 오픈 소스 AI 일정 관리 도구입니다. AI 에이전트로 일정을 관리하고 미팅 시간을 찾거나, 예약 링크를 공유해 다른 사람이 나와 일정을 잡게 할 수 있습니다.",
+          "Agent-Native Calendar 템플릿은 무료 오픈 소스입니다. Google Calendar와 연결되는 AI 일정 관리 도구입니다. AI 에이전트로 일정을 관리하고 미팅 시간을 찾거나, 예약 링크를 공유해 다른 사람이 나와 일정을 잡게 할 수 있습니다.",
         question2: "어떤 캘린더를 연결할 수 있나요?",
         answer2:
-          "여러 Google 계정을 연결해 일정을 함께 볼 수 있습니다. 새로 만들거나 수정한 일정은 선택한 계정의 기본 캘린더에 기록됩니다. 읽기 전용 ICS나 webcal 피드도 표시할 수 있지만, 이는 Outlook이나 Apple 캘린더와의 양방향 연동이 아닙니다. 공유된 Google 캘린더는 보기 전용이며 예약 가능 시간을 차단하지 않습니다.",
+          "여러 Google 계정을 연결해 일정을 함께 볼 수 있습니다. 새로 만들거나 수정한 일정은 선택한 계정의 기본 캘린더에 기록됩니다. 읽기 전용 ICS나 webcal 피드도 표시할 수 있지만, 이는 Outlook이나 Apple 캘린더와의 양방향 연동이 아닙니다. 공유된 Google 캘린더는 보기 전용입니다.",
         question3: "AI 에이전트가 내 캘린더로 무엇을 할 수 있나요?",
         answer3:
           "AI 에이전트는 일정을 확인하고, 가능한 미팅 시간을 찾고, 일정을 만들거나 변경할 수 있습니다. 시간을 찾아 달라고 요청하면 가용성 규칙과 기존 일정을 확인하고, 접근 가능한 경우 지정한 참석자의 여유/바쁨 정보도 함께 확인합니다. 미팅이 예약되기 전에 제안된 시간을 직접 선택합니다.",
@@ -1994,10 +2024,6 @@ const koKR = {
         "데스크톱 앱에서 Fn 키를 눌러 다른 앱에 구술 입력을 하세요. 전사 내용과 정리된 텍스트는 기록에서 다시 확인할 수 있습니다.",
       teammatesLine: "팀원들도 플레이어에서 같은 녹화 영상을 볼 수 있습니다.",
       teammatesLinkLabel: "에이전트 공유 가이드 읽기",
-      seeInActionHeading: "Clips 활용 모습 보기",
-      seeInActionBody:
-        "브라우저 작업 흐름을 녹화하는 모습부터 AI 에이전트에게 작업 수행 방법을 보여주는 모습까지, Clips 사용 예시를 확인해 보세요.",
-      watchClipLabel: "클립 보기",
       finalCtaHeading: "다음 클립을 업무에 활용해 보세요",
       finalCtaBody:
         "설명을 녹화하거나 공유된 클립을 AI 에이전트에게 전달해 보세요.",
@@ -2579,7 +2605,7 @@ const koKR = {
       faq: {
         question1: "Agent-Native Mail은 무엇인가요?",
         answer1:
-          "Agent-Native Mail은 AI 이메일 어시스턴트를 갖춘 무료 오픈소스 Gmail 이메일 클라이언트입니다. 메시지를 읽고 검색하고, 대화를 요약하고, 답장을 작성하고, 받은편지함이나 AI 에이전트를 통해 이메일을 정리할 수 있습니다.",
+          "Agent-Native Mail 템플릿은 무료 오픈소스입니다. AI 이메일 어시스턴트를 갖춘 Gmail 이메일 클라이언트입니다. 메시지를 읽고 검색하고, 대화를 요약하고, 답장을 작성하고, 받은편지함이나 AI 에이전트를 통해 이메일을 정리할 수 있습니다.",
         question2: "Mail이 기존 Gmail 계정과 연동되나요?",
         answer2:
           "네. 기존 Gmail 계정을 연결하면 Mail을 통해 이메일을 읽고 보낼 수 있습니다. 여러 Gmail 계정을 연결해 한 번에 검색할 수도 있습니다. Mail은 새 이메일 주소를 제공하지 않으며, 현재는 Outlook이나 다른 이메일 제공업체가 아닌 Gmail을 지원합니다.",
@@ -3110,6 +3136,8 @@ const koKR = {
     bodyWithLinux:
       "{{mac}}과 Linux에서 사용할 수 있습니다. 아래에서 Windows 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
     bodyAvailable: "{{platforms}}에서 사용할 수 있습니다.",
+    windowsEdgeWarning:
+      "Edge에서 이 파일이 일반적으로 다운로드되지 않는다는 경고가 표시되면 다운로드에서 파일을 마우스 오른쪽 버튼으로 클릭하고 유지를 선택하세요. 그런 다음 삭제 옆의 메뉴를 열고 그래도 유지를 선택하세요.",
     installWindows:
       "다운로드한 .exe 파일을 열고 설치 프로그램의 안내를 따르세요.",
     installLinux:
@@ -3454,7 +3482,11 @@ const koKR = {
     },
   },
   nav: {
-    modCli: "모드 CLI 및 스킬",
+    mods: "모드",
+    cli: "CLI",
+    customFrontend: "사용자 지정 화면",
+    legacyApps: "이전 앱",
+    headlessApps: "화면 없는 앱",
     modStart: "빠른 시작",
     modInstall: "앱 복제 및 실행",
     modStack: "모드 찾기 및 조합",

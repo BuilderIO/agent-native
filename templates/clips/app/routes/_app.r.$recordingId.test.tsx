@@ -9,10 +9,95 @@ import { describe, expect, it, vi } from "vitest";
 import {
   buildRecordingBreadcrumbItems,
   mergeRecordingReactions,
+  normalizeAgentPanelParams,
+  paramsWithoutEditor,
   recordingAccessView,
   RecordingShareRedirect,
   removePendingReaction,
 } from "./_app.r.$recordingId";
+
+describe("paramsWithoutEditor", () => {
+  it("turns edit mode off and keeps the other params", () => {
+    expect(
+      paramsWithoutEditor(
+        new URLSearchParams("edit=1&panel=settings&t=5"),
+      )?.toString(),
+    ).toBe("panel=settings&t=5");
+  });
+
+  it("needs no rewrite when edit mode is already off", () => {
+    expect(paramsWithoutEditor(new URLSearchParams("panel=transcript"))).toBe(
+      null,
+    );
+  });
+});
+
+describe("normalizeAgentPanelParams", () => {
+  const query = (params: URLSearchParams | null) => params?.toString() ?? null;
+
+  it("drops a panel=agent deep link in the Desktop host", () => {
+    expect(
+      query(
+        normalizeAgentPanelParams(new URLSearchParams("panel=agent&t=5"), true),
+      ),
+    ).toBe("t=5");
+  });
+
+  it("turns the legacy sidebar param into nothing in the Desktop host", () => {
+    expect(
+      query(
+        normalizeAgentPanelParams(
+          new URLSearchParams("agentSidebar=open"),
+          true,
+        ),
+      ),
+    ).toBe("");
+    expect(
+      query(
+        normalizeAgentPanelParams(
+          new URLSearchParams("agentSidebar=open&panel=agent"),
+          true,
+        ),
+      ),
+    ).toBe("");
+  });
+
+  it("keeps other panels in the Desktop host", () => {
+    expect(
+      query(
+        normalizeAgentPanelParams(
+          new URLSearchParams("agentSidebar=open&panel=transcript"),
+          true,
+        ),
+      ),
+    ).toBe("panel=transcript");
+    expect(
+      normalizeAgentPanelParams(new URLSearchParams("panel=comments"), true),
+    ).toBeNull();
+  });
+
+  it("keeps the normal behavior outside the Desktop host", () => {
+    expect(
+      normalizeAgentPanelParams(new URLSearchParams("panel=agent"), false),
+    ).toBeNull();
+    expect(
+      query(
+        normalizeAgentPanelParams(
+          new URLSearchParams("agentSidebar=open"),
+          false,
+        ),
+      ),
+    ).toBe("panel=agent");
+    expect(
+      query(
+        normalizeAgentPanelParams(
+          new URLSearchParams("agentSidebar=open&panel=transcript"),
+          false,
+        ),
+      ),
+    ).toBe("panel=transcript");
+  });
+});
 
 describe("buildRecordingBreadcrumbItems", () => {
   const labels = {

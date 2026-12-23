@@ -68,7 +68,6 @@ import {
   docsAlternateLinksForPath,
   docsMarkdownPathForPath,
 } from "./components/docs-seo";
-import { DocsSections } from "./components/store-site/desktop-guides";
 import { STORE_META } from "./components/store-site/store-meta";
 import {
   STORE_PREVIEW_INIT_SCRIPT,
@@ -84,6 +83,7 @@ import {
   AssistantReadyProvider,
   ShellSettledProvider,
 } from "./shell-ready";
+import { newStoreSeed, StoreSeedProvider } from "./store-seed";
 
 import tokensCss from "./components/website-redesign/tokens.css?url";
 import appCss from "./global.css?url";
@@ -152,7 +152,14 @@ export async function loader({ url }: LoaderFunctionArgs) {
     loadRootLocale(locale),
     STORE_SITE_ENABLED ? null : getGithubStarCount(),
   ]);
-  return { ...localeData, starCount };
+  const path = sitePathForLocale(
+    url.pathname,
+    DEFAULT_DOCS_LOCALE,
+  ).toLowerCase();
+  const storeSeed = ["/", "/apps/", "/apps/mods/"].includes(path)
+    ? newStoreSeed()
+    : null;
+  return { ...localeData, starCount, storeSeed };
 }
 
 export async function clientLoader({
@@ -165,6 +172,8 @@ export async function clientLoader({
       resolveLayoutLocale(new URL(request.url).pathname),
     )),
     starCount: null,
+    // Layout keeps the seed the document arrived with.
+    storeSeed: 0,
   };
 }
 
@@ -247,6 +256,7 @@ function fallbackRootLocaleData(pathname: string): RootLocaleData {
     preference: { locale },
     messages: null,
     starCount: null,
+    storeSeed: 0,
   };
 }
 
@@ -363,7 +373,6 @@ function DocsChrome({ children }: { children: React.ReactNode }) {
       )}
       <SnackbarProvider>
         <SiteHeader starCount={starCount} />
-        <DocsSections />
         {children}
         <Footer />
         <ConsentBanner privacyPolicyHref="/privacy" />
@@ -517,6 +526,7 @@ function ScrollManager() {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const localeData = useRootLocaleData();
+  const [storeSeed] = useState(() => localeData.storeSeed ?? newStoreSeed());
   const matches = useMatches() as unknown as Array<{ loaderData: unknown }>;
   const hasDocBlocks = matches.some((match) => {
     if (!match.loaderData || typeof match.loaderData !== "object") return false;
@@ -572,7 +582,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body className="font-sans antialiased" suppressHydrationWarning>
-        {children}
+        <StoreSeedProvider value={storeSeed}>{children}</StoreSeedProvider>
         <ScrollRestoration />
         <Scripts />
       </body>

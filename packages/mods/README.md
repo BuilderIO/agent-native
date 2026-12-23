@@ -18,7 +18,7 @@ In your agent, ask for a personal copy of T3 Code with pinned chats that stay in
 
 For OpenCode, try `/an-mod opencode opencode-diff-bookmarks` to pin files and hunks in the review panel. If your agent uses natural language, ask it to use the `an-mod` skill with the same two IDs.
 
-Your agent checks the source and tools, downloads a pinned checkout, applies the mod on a separate Git branch and launches the result. It can help resolve conflicts and check the feature. The first run installs dependencies and runs upstream code. Choose apps you trust.
+Your agent checks the source and tools, offers to install the app or use your existing clone, applies the mod on a separate Git branch and launches the result. It can help resolve conflicts and check the feature. The first run installs dependencies and runs upstream code. Choose apps you trust.
 
 ## Run the CLI directly
 
@@ -28,7 +28,38 @@ Use Node.js 22.18 or later and Git with your author name and email configured. E
 npx an-mod@latest t3-code simple-sidebar
 ```
 
-Add `--plan` to inspect the repository, base revision and files before installing. The default parent is `~/.agent-native/apps`. Use `--dir <parent>` for a separate copy. Repeating the command opens the same modded branch. Use `npx an-mod rollback --repo t3` to undo the last change.
+Add `--plan` to inspect the repository, base revision and files without installing or saving a choice. On the first interactive run, press Enter to install in `~/.agent-native/apps`, or choose 2 and enter the root of an existing Git clone. The CLI remembers the clone for that app and checks its GitHub origin or upstream each time. Only choose a clone you trust. The app runs from a separate worktree based on committed changes.
+
+```sh
+npx an-mod photocraft photocraft-history-wipe --repo ~/Projects/photocraft
+```
+
+For FigCraft, run `npx an-mod figcraft figcraft-compare-gaps`. Install [Rust and Cargo](https://rustup.rs) first (Rust 1.95 or newer). Have 8 GB of free disk space. The first build took 20 minutes and about 4 GB on a standard GitHub Mac with an M-series chip. Reopening took 6 seconds. The CLI builds **My FigCraft** in a separate worktree and stores settings, recovery files, plugins, downloaded fonts and icon libraries in `.git/agent-native/figcraft/config` under the managed checkout. It uses the bundled and system fonts by default. Set `CRAFT_FONTS_DIR` to a craft-fonts checkout before building if you need the optional release fonts. Reopen with `npx an-mod open figcraft`.
+
+PhotoCraft needs Rust and Cargo to build from source. The CLI waits for the build and shows Cargo diagnostics. Cargo reuses cached artifacts on later launches. Repeat the command without `--repo` to reopen the same modded branch. To change a saved location, pass `--repo <clone>` again. Use `--dir <parent>` to select a managed copy for one run. The saved choice is scoped to the app and its apps directory. With `--yes`, `--json`, CI or no terminal, the CLI skips the prompt and uses the saved clone or the default install. A missing or mismatched saved clone requires a new choice.
+
+To undo the last change, use `npx an-mod rollback --repo <clone>` for a custom path or `npx an-mod rollback --repo t3` for a managed T3 Code install.
+
+### Install Canvas or Live Component for VS Code on macOS
+
+The first build takes about 5 minutes. Each command fetches the pinned Code - OSS source, applies the selected mod and runs the build scripts. Add `--plan` to inspect the package first.
+
+```sh
+npx an-mod vscode vscode-canvas
+npx an-mod vscode vscode-live-component
+```
+
+[Live Component](../../mods/vscode/vscode-live-component/README.md) renders React components inside the editor. Paste the server command printed by the installer into a terminal at the root of a trusted Vite project. Open a JSX or TSX file, run **Toggle Live Component**, then Command-drag a number to update the preview.
+
+[Canvas](../../mods/vscode/vscode-canvas/README.md) turns tabs into editable cards. Press **Control-Command-M** on Mac or **Ctrl+Alt+Space** elsewhere to open or close the map.
+
+You can also supply a trusted local package path or a GitHub package path such as `owner/repo/path@commit`. Repeat the command to reuse a completed build. For a managed install, `npx an-mod open vscode` reopens the current mod stack without fetching the package again.
+
+For a bundled mod ID, `npx an-mod vscode <mod>` follows the listing. A desktop VS Code source mod targets `microsoft/vscode`. A code-server listing stays with `coder/code-server`. Listings that require Desktop print their Store link. Search with `--repo vscode` to see both, or narrow the results with `--repo microsoft/vscode` or `--repo code-server`.
+
+**VS Code 1.151.1** compiles from source. Have 12 GB free. The first install takes about 5 minutes and uses about 7 GB. It uses Node 24 and the exact pnpm release in its package.json. The CLI checks PATH first and uses npm to cache missing tools. Install the Xcode Command Line Tools for native dependencies. If GitHub limits extension downloads, the editor can still build, but some debuggers may be unavailable.
+
+The CLI builds in a detached worktree and uses a private home for the build. My Code inherits your home, Git configuration and normal macOS keychain behavior. Each install has separate settings, extensions and shared data. For isolated testing only, set `AN_MOD_TEST_PROFILE=1` to use a private home, no global Git configuration and a mock keychain. The launcher checks the built app’s name and bundle ID on every open. The launcher gives an unmodified Code - OSS identity the My Code name, bundle ID and data folders in the build copy. It leaves the original repository and mod branch untouched. It refuses mixed identities, product.overrides.json and any cached build that reverts to stock.
 
 ## Apply a mod step by step
 
@@ -115,7 +146,9 @@ Run `pnpm catalog` here to regenerate the index from [the public mod sources](..
 
 Run `init my-mod` after editing tracked files. Review `diff --base HEAD`, finish the manifest and README in `.agent-native/mods/my-mod`, and run `validate <folder>`. Version 2 packages contain exactly mod.json, README.md and changes.patch. Set an immutable base, target repository, subdirectory, intent and optional file checks in the generated fields. Checks are data such as `{"file":"src/menu.ts","includes":"Paste table"}`. Git diff omits untracked files. Use regular text additions and edits. Deletions, symlinks and changes to Git metadata are refused.
 
-`publish <folder> --to owner/repo/path --dry-run` shows the destination, digest and file list. Check visibility and review every byte for private data. To publish an authorized change, omit `--dry-run`. This pushes a review branch to the existing repository and returns a commit-pinned reference. Merge that branch before publishing the next version at the same path.
+`publish <folder> --to owner/repo/path --dry-run` shows the branch, files, digest, commit message and the Git names and emails. Check the repository's visibility and review each file for private data. In a public repository anyone can see all of it.
+
+Omit `--dry-run` to review and confirm in a terminal. Press Enter to cancel. In scripts, CI or `--json` mode, pass `--yes` only after approval. Publishing pushes a new branch and returns a link to the exact commit. Merge that branch before publishing the next version at the same path.
 
 ## Companion skills
 

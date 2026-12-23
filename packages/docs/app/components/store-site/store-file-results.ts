@@ -1,8 +1,17 @@
 import catalog from "../../../scripts/store-evidence/editors/catalog/results.json";
-import { designGrades, psdGrade } from "./store-file-fidelity";
-import { defaults, fitScore, type RankingRows } from "./store-scoring";
+import fileGrades from "../../../scripts/store-evidence/file-grades.json";
+import {
+  compositorPsdGrade,
+  compositorPsdNote,
+  psdGrade,
+} from "./store-file-fidelity";
+import {
+  defaults,
+  type FileResult,
+  fitScore,
+  type RankingRows,
+} from "./store-scoring";
 
-const formats = { GridCraft: "xlsx", WordCraft: "docx", DeckCraft: "pptx" };
 export const extensionMatches = catalog.results.map((row) => ({
   ...row,
   listed:
@@ -14,86 +23,71 @@ export const extensionResult = {
   total: extensionMatches.length,
   label: "Extension IDs on Open VSX", // i18n-ignore: English benchmark edition.
 };
-export function compatibilityResults(cases: string) {
-  const fileRows = cases
-    .trim()
-    .split(/\r?\n/)
-    .slice(1)
-    .map((line) => {
-      const fields = line.split(",");
-      const [file, name, exported, edited, reopened, differences, issue] =
-        fields;
-      if (
-        fields.length !== 7 ||
-        !file ||
-        !name ||
-        !exported ||
-        !edited ||
-        !reopened
-      )
-        throw new Error("Incomplete Office test case: " + line);
-      const checks = [exported, edited, reopened];
-      return {
-        file,
-        name,
-        checks,
-        differences,
-        issue,
-        passed: checks.every((result) => result === "pass"),
-      };
-    });
+const psdLabel =
+  "Sample PSDs that looked right in the app and again in Photoshop"; // i18n-ignore: English benchmark edition.
+const results = new Map<string, FileResult>([
+  ["VS Code (OSS)", extensionResult],
+  [
+    "PhotoCraft",
+    {
+      ...psdGrade,
+      label: psdLabel,
+    },
+  ],
+  [
+    "Compositor",
+    {
+      ...compositorPsdGrade,
+      label: psdLabel,
+      note: compositorPsdNote,
+    },
+  ],
+]);
 
-  function officeCases(format: string) {
-    const suffix = "." + format.toLowerCase();
-    return fileRows.filter(({ file }) => file.endsWith(suffix));
-  }
-
-  const results = new Map<
+type FileResults = Partial<
+  Record<
     string,
-    { passed: number; total: number; label: string }
-  >([
-    ["VS Code (OSS)", extensionResult],
-    [
-      "PhotoCraft",
-      {
-        ...psdGrade,
-        label: "PSDs within 8/255", // i18n-ignore: English benchmark edition.
-      },
-    ],
-    ...designGrades.map(
-      ({ app, passed, total }) =>
-        [
-          app,
-          { passed, total, label: ".fig previews within 5% diff" },
-        ] as const,
-    ),
-    ...Object.entries(formats).map(([app, format]) => {
-      const rows = officeCases(format);
-      const passed = rows.filter((row) => row.passed).length;
-      return [
-        app,
-        {
-          passed,
-          total: rows.length,
-          label: format.toUpperCase() + " content checks",
-        },
-      ] as const;
-    }),
-  ]);
+    {
+      label: string;
+      total: number;
+      passed: Partial<Record<string, number>>;
+      /** What to say in place of an app’s count. */
+      instead?: Partial<Record<string, string>>;
+    }
+  >
+>;
+/**
+ * How an app did with the files a guide compares. A new result is a new number
+ * in file-grades.json, under the guide it was tested for. The Compatibility
+ * grade, Overall and the ranking follow from it.
+ */
+export function fileGrade(
+  slug: string,
+  app: string,
+  tests: FileResults = fileGrades,
+) {
+  const test = tests[slug];
+  const passed = test?.passed[app];
+  return test && passed !== undefined
+    ? {
+        passed,
+        total: test.total,
+        label: test.label,
+        instead: test.instead?.[app],
+      }
+    : undefined;
+}
 
-  const fileResult = (app: string) => results.get(app);
-  function guideScore(row: RankingRows[number]) {
-    const compatibility = [
-      "word",
-      "excel",
-      "powerpoint",
-      "photoshop",
-      "figma",
-      "vs-code",
-    ].includes(row.slug)
-      ? fileResult(row.app)
-      : undefined;
-    return fitScore({ ...row, compatibility }, defaults);
-  }
-  return { fileResult, officeCases, guideScore };
+export const fileResult = (app: string) =>
+  results.get(app) ??
+  Object.keys(fileGrades)
+    .map((slug) => fileGrade(slug, app))
+    .find(Boolean);
+export function guideScore(row: RankingRows[number]) {
+  const compatibility =
+    fileGrade(row.slug, row.app) ??
+    (["photoshop", "vs-code"].includes(row.slug)
+      ? results.get(row.app)
+      : undefined);
+  return fitScore({ ...row, compatibility }, defaults);
 }

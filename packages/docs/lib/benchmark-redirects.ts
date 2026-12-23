@@ -1,21 +1,15 @@
-export const codingStudy = {
-  path: "/apps/alternatives/conductor/",
-  hash: "#opencode-vs-t3-code",
-  title: "OpenCode vs. T3 Code",
-};
-
 // These are the historical URLs, independent of which apps qualify for the rankings today.
 // Leave the Photoshop fragment free so shared #psd-… sample links still work.
 const studies: [string, string, string?][] = [
   ["figcraft", "figma", "figcraft"],
   ["openpencil", "figma", "openpencil"],
   ["photoshop", "photoshop"],
-  ["compositor", "photoshop", "compositor"],
+
   ["excalidraw", "miro", "excalidraw"],
   ["mermaid", "miro", "mermaid"],
   ["vs-code-oss", "vs-code", "code-server"],
-  ["lapce", "vs-code", "lapce"],
-  ["codeedit", "vs-code", "codeedit"],
+  ["lapce", "vs-code"],
+  ["codeedit", "vs-code"],
   ["zed", "vs-code", "zed"],
   ["opencode", "claude-code"],
   ["wordcraft", "word"],
@@ -23,6 +17,7 @@ const studies: [string, string, string?][] = [
   ["deckcraft", "powerpoint"],
   ["brave", "google-chrome"],
   ["dbeaver", "datagrip"],
+  ["opencode-vs-t3-code", "conductor"],
 ];
 
 export const benchmarkRedirects = new Map<string, string>();
@@ -40,4 +35,5 @@ for (const [segment, slug, app] of studies) {
     app ? "#score-" + app : "",
   );
 }
-moved("opencode-vs-t3-code", codingStudy.path, codingStudy.hash);
+moved("compositor", "/apps/reviews/compositor/");
+moved("photocraft", "/apps/reviews/photocraft/");

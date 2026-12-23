@@ -559,6 +559,14 @@
       "repo": "OpenCut-app/OpenCut"
     },
     {
+      "id": "vscode",
+      "name": "VS Code",
+      "aliases": ["VS Code", "Visual Studio Code"],
+      "repo": "microsoft/vscode",
+      "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+      "recipe": []
+    },
+    {
       "id": "actual-budget",
       "name": "Actual Budget",
       "repo": "actualbudget/actual",
@@ -855,7 +863,7 @@
         "id": "last-project",
         "version": 1,
         "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
-        "manifest": "920548bcdc71e463c3fa1fb9af95317419bc8ad41ecd84e048c30d0c20821d5e",
+        "manifest": "195b39053f5c618d8ea8419880c0a964c0c54908492be572704a5879a007990f",
         "patch": "a98e10a57a9e02316d528b4307e4278c3f41727490b1119fe948b0f1339d0681",
         "identity": "d1a6d1ff293189b9351318bc0066fa694a45443bd9c042274b7215481fc3cccb"
       }
@@ -2900,7 +2908,7 @@
         "id": "opendesign-comments",
         "version": 1,
         "base": "ed27ee546ea8a3a99e8842dbf118c4ecce8073e1",
-        "manifest": "a92482b795538e1cd940857fbbf7aa5704189de9cc4ded61bafe8e478d59ea1d",
+        "manifest": "da0b143f0e454d7d5d41933eecc2bbb33eddebb69957f323e195b759409586e2",
         "patch": "4858f0acf774145eba6f3fa052471195c1e3664993f9abdd1ec3ee669447b562",
         "identity": "4858f0acf774145eba6f3fa052471195c1e3664993f9abdd1ec3ee669447b562"
       }
@@ -2932,7 +2940,7 @@
         "id": "presenton-comments",
         "version": 1,
         "base": "604acf2e385e436367ee8179f1a7d47de44394ad",
-        "manifest": "e0a723d841b4392fa9043ed90c968b6d484f1d907ca6c9f235123dc6ac71637c",
+        "manifest": "f0bdfbeeaeba54841953111e2de7a26187281bffe1f236c8ed86585d4f7a7c85",
         "patch": "e71d3b1ef4c3815797f6c328e6673715b823f939881836191b150aa16078deb0",
         "identity": "e71d3b1ef4c3815797f6c328e6673715b823f939881836191b150aa16078deb0"
       }
@@ -3111,6 +3119,38 @@
         "manifest": "49d925708141fe3117739778e7f3b34b775ccc0e104e0ed49caf27cefe7d5dba",
         "patch": "a400059e129f494705f5e23dd4b7750c6ddd2ec0a3c3af276e37e747166d386e",
         "identity": "a400059e129f494705f5e23dd4b7750c6ddd2ec0a3c3af276e37e747166d386e"
+      }
+    },
+    {
+      "id": "vscode-canvas",
+      "app": "vscode",
+      "title": "Canvas",
+      "summary": "Turn open VS Code tabs into editable cards connected by their imports.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/vscode/vscode-canvas",
+      "status": "source",
+      "source": {
+        "id": "vscode-canvas",
+        "version": 1,
+        "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+        "manifest": "4b5336cdc95a0ce1d9b6e7a449968e3af4e91e41fc58d64c8f84d5f5d4427144",
+        "patch": "aebcdefdc82df5db44e7402f9f51a46afcf865e7949ea1877db6a2a525a08ad5",
+        "identity": "aebcdefdc82df5db44e7402f9f51a46afcf865e7949ea1877db6a2a525a08ad5"
+      }
+    },
+    {
+      "id": "vscode-live-component",
+      "app": "vscode",
+      "title": "Live Component",
+      "summary": "Drag numbers in React code and watch the component change between the lines.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/vscode/vscode-live-component",
+      "status": "source",
+      "source": {
+        "id": "vscode-live-component",
+        "version": 1,
+        "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+        "manifest": "da46c270f0fd169707f5d73ef379c7c86680dd803180f39e76e69cb34f17f3bb",
+        "patch": "2c0315ca70051c988d0764f5840121e233595f404f7af5540ed818666cde18aa",
+        "identity": "2c0315ca70051c988d0764f5840121e233595f404f7af5540ed818666cde18aa"
       }
     }
   ]

@@ -459,6 +459,8 @@ export default {
       "Este panel está vacío. Dile al asistente de IA qué gráficos y datos quieres ver aquí; por ejemplo, “muéstrame los registros por fuente de atribución de los últimos 90 días”, y lo completará por ti.",
     editSqlQuery: "Editar consulta SQL",
     chartUnavailable: "Gráfico no disponible",
+    invalidPanelSql:
+      "El SQL de este panel no es válido para la fuente de datos seleccionada. Comprueba los tipos de columna y las funciones compatibles.",
     failedToDecodePanel: "No se pudo decodificar el panel",
     untitledAnalysis: "Análisis sin título",
     untitledDashboard: "Panel sin título",
@@ -1507,6 +1509,10 @@ export default {
     exportingToGoogleSheets: "Exportando a Google Sheets...",
     googleSheetsExported: "Exportado a Google Sheets",
     openGoogleSheet: "Abrir hoja",
+    googleSheetsConnectRequired:
+      "Conecta Google Sheets para exportar este panel.",
+    googleSheetsReconnectRequired:
+      "Vuelve a conectar Google Sheets para exportar este panel.",
     googleSheetsExportFailed:
       "No se pudo exportar a Google Sheets: {{message}}",
     viewSql: "Ver SQL",

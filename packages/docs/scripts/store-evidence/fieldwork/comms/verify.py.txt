@@ -1,7 +1,6 @@
 import hashlib
 import json
 from pathlib import Path
-from statistics import median
 
 records = json.loads(Path("results.json").read_text())
 assert len(records) == 40
@@ -12,6 +11,7 @@ for batch in ["evidence", "repeat"]:
         assert [r["i"] for r in rows] == [1, 2, 3, 4, 5]
         assert len({r["build"] for r in rows}) == 1
         for row in rows:
+            assert "ms" not in row
             value = row["output"]
             if task == "mail":
                 assert value == "Both synthetic addresses matched"
@@ -21,7 +21,5 @@ for batch in ["evidence", "repeat"]:
             elif task == "clips":
                 assert value == digest
             else:
-                assert value["delta"] <= 200 and "ms" not in row
-        if task != "mailcraft":
-            assert all(r["ms"] > 0 for r in rows)
-            print(batch, task, round(median(r["ms"] for r in rows), 1), "ms")
+                assert value["delta"] <= 200
+        print(batch, task, len(rows), "verified outcomes")

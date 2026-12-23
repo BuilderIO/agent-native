@@ -92,7 +92,7 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     ],
   },
   solidworks: {
-    columns: ["SolidCraft", "SolidWorks"],
+    columns: ["SolidCraft", "SOLIDWORKS"],
     rows: [
       [
         "Resize a bracket",
@@ -112,7 +112,7 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     ],
   },
   "substance-3d-painter": {
-    columns: ["TextureCraft", "Substance Painter"],
+    columns: ["TextureCraft", "Substance 3D Painter"],
     rows: [
       [
         "Paint worn edges",
@@ -132,7 +132,7 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     ],
   },
   "substance-3d-designer": {
-    columns: ["MaterialCraft", "Substance Designer"],
+    columns: ["MaterialCraft", "Substance 3D Designer"],
     rows: [
       [
         "Build a tile pattern",
@@ -257,22 +257,22 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       [
         "Move a sidebar",
         "Import Spaces and pinned tabs from the local Arc profile. Reopen ordinary tabs yourself.",
-        "Save a Markdown list of links as a backup. Keep the original profile for direct import.",
+        "Stopped working on December 22, 2026. Its maker says it still exports a list of links. Keep the original profile for direct import.",
       ],
       [
         "Group project tabs",
         "Create a workspace and pin its daily tabs",
-        "Keep pinned tabs and folders in a Space",
+        "Kept pinned tabs and folders in a Space",
       ],
       [
         "Reach favorite sites everywhere",
         "Put frequently used sites in Essentials",
-        "Add Favorites to the sidebar across Spaces in a profile",
+        "Showed Favorites across the Spaces in a profile",
       ],
       [
         "Separate two accounts",
         "Assign each workspace a different default container",
-        "Assign the Spaces to different profiles",
+        "Let you assign Spaces to different profiles",
       ],
     ],
   },

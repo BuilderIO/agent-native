@@ -39,6 +39,18 @@ export type AgentConnectionStatus =
   | "offline"
   | "error";
 
+export const RUN_START_MESSAGE_ID_KEY = "x-agent-native.startMessageId";
+
+export function readRunStartMessageId(value: unknown): string | undefined {
+  return typeof value === "string" &&
+    value.trim() &&
+    value.length <= 256 &&
+    !/[\u0000-\u001f]/.test(value) &&
+    !/^data:/i.test(value.trim())
+    ? value
+    : undefined;
+}
+
 export interface AgentRunState {
   id: RunId;
   status: AgentRunStatus;
@@ -54,6 +66,8 @@ export interface AgentRunState {
   completedAt?: string;
   usage?: AgentUsage;
   error?: AgentError;
+  continuationPromptId?: string;
+  leaseLossSource?: { messageId?: string } | null;
 }
 
 export interface AgentThreadState {
@@ -377,6 +391,23 @@ function isExpectedTerminalFollowup(
   );
 }
 
+function retireApprovals(
+  thread: AgentThreadState,
+  retire: (runId: RunId) => boolean,
+): AgentThreadState {
+  const retired = Object.entries(thread.approvalRunIds).filter(([, runId]) =>
+    retire(runId),
+  );
+  if (retired.length === 0) return thread;
+  const approvals = { ...thread.approvals };
+  const approvalRunIds = { ...thread.approvalRunIds };
+  for (const [id] of retired) {
+    delete approvals[id];
+    delete approvalRunIds[id];
+  }
+  return { ...thread, approvals, approvalRunIds };
+}
+
 /** Drops requests still waiting on the user whose run `retire` selects. */
 function retireConnectionRequests(
   thread: AgentThreadState,
@@ -608,7 +639,10 @@ export function settleRunProjection(
   // a failed or cancelled one can no longer use the answer.
   return runStatus === "completed"
     ? settled
-    : retireConnectionRequests(settled, (id) => id === runId);
+    : retireConnectionRequests(
+        retireApprovals(settled, (id) => id === runId),
+        (id) => id === runId,
+      );
 }
 
 /**
@@ -889,7 +923,9 @@ export function reduceAgentEvent(
   thread: AgentThreadState,
   event: AgentEvent,
 ): AgentThreadState {
-  const currentRun = thread.runs[event.runId];
+  const currentRun = Object.hasOwn(thread.runs, event.runId)
+    ? thread.runs[event.runId]
+    : undefined;
   const hasTerminalEvent = thread.events.some(
     (candidate) =>
       candidate.runId === event.runId && isTerminalRunEvent(candidate),
@@ -898,6 +934,11 @@ export function reduceAgentEvent(
     currentRun &&
     isTerminalRunStatus(currentRun.status) &&
     !isExpectedTerminalFollowup(currentRun.status, event) &&
+    !(
+      !hasTerminalEvent &&
+      event.type === "run.status" &&
+      event.status === currentRun.status
+    ) &&
     (currentRun.status !== "failed" || hasTerminalEvent)
   ) {
     return thread;
@@ -996,13 +1037,25 @@ export function reduceAgentEvent(
         "completed",
         event.occurredAt,
       );
-    case "run.failed":
+    case "run.failed": {
+      const source = event.metadata?.[RUN_START_MESSAGE_ID_KEY];
+      const messageId = readRunStartMessageId(source);
+      const leaseLossSource =
+        currentRun?.leaseLossSource !== undefined ||
+        (source != null && messageId === undefined)
+          ? null
+          : messageId === undefined
+            ? {}
+            : { messageId };
       return settleRunProjection(
         {
           ...updateRun(next, event.runId, {
             status: "failed",
             completedAt: event.occurredAt,
             error: event.error,
+            ...(event.error.code === "aborted_execution_lease_lost"
+              ? { leaseLossSource }
+              : {}),
           }),
           ...updateActiveRuns(next, event.runId, false),
         },
@@ -1010,6 +1063,7 @@ export function reduceAgentEvent(
         "failed",
         event.occurredAt,
       );
+    }
     case "run.cancelled":
       return settleRunProjection(
         {

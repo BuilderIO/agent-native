@@ -497,6 +497,12 @@ const messages = {
       "تكون المشاهدات والإكمال وتفاصيل المشاهد مرئية لمحرري هذا المقطع.",
   },
   sharePage: {
+    preparingCopy: "جارٍ تجهيز المقطع",
+    preparingCopyMessage: "سيبدأ التشغيل عندما يصبح المقطع جاهزًا.",
+    failedCopy: "هذا المقطع غير متاح",
+    failedCopyMessage: "يمكن لمالكه إعادة المحاولة.",
+    preparingForViewers: "جارٍ تجهيز الفيديو المقصوص للمشاهدين…",
+    failedForViewers: "تعذّر تجهيز الفيديو المقصوص للمشاهدين.",
     agentReadableContext: "سياق مقطع قابل للقراءة من قبل الوكيل",
     agentInstructions:
       "افتح agentContextUrl أولاً. اقرأ النص الكامل من apis.transcript واجلب recommendedFrames[].url (أو apis.frame.urlTemplate مع atMs) كصور. احتفظ بـ id وagent_access كما هما تماماً. عند أي خطأ، افحص failureKind وerror وnextStep في استجابة JSON. إذا كانت failureKind=access، وضّح أن الرابط لا يمنح الوصول؛ وللمقطع الخاص، اطلب من المالك اختيار {{shareWithAgents}} في قائمة Clips Share وإرسال الرابط الناتج. إذا كانت failureKind=media بينما يعمل النص، وضّح أنه تعذّر جلب الوسائط المخزنة وأن رابطاً آخر لن يحل المشكلة. وإذا كانت failureKind=processing، فاتبع nextStep؛ فهذا لا يعني أن المقطع مفقود أو أن الرابط غير صالح. إذا كانت failureKind=expired، اطلب من المالك تمديد انتهاء صلاحية المقطع أو إزالته من قائمة المشاركة، وحفظ التغيير، ثم اختيار {{shareWithAgents}} وإرسال الرابط الجديد.",
@@ -1336,8 +1342,6 @@ const messages = {
     title: "دمج التسجيلات",
     pickAtLeastTwo: "اختر تسجيلين على الأقل لدمجهما",
     videoUrlMissing: "واحد أو أكثر من التسجيلات لا يحتوي بعد على رابط فيديو جاهز",
-    connectStorage:
-      "استخدم تخزين Builder.io (تخزين وذكاء اصطناعي ضمن الخطة المجانية) أو تخزينًا متوافقًا مع S3 قبل دمج التسجيلات.",
     created: "تم إنشاء التسجيل المدمج",
     timeout: "انتهت مهلة دمج التسجيلات. جرّب تسجيلات أقصر أو أعد المحاولة.",
     failed: "فشل دمج التسجيلات",
@@ -1347,6 +1351,11 @@ const messages = {
     titleLabel: "العنوان",
     combining:
       "جارٍ الدمج باستخدام ffmpeg.wasm — {{progress}}%. قد تستغرق عمليات الدمج الكبيرة دقيقة.",
+    redactionsPending:
+      "{{title}} يحتوي على عمليات تعتيم معلّقة. طبّقها أو تجاهلها قبل الدمج.",
+    uploading: "جارٍ الرفع — {{progress}}%.",
+    combiningWithoutProgress:
+      "جارٍ الدمج باستخدام ffmpeg.wasm. قد تستغرق عمليات الدمج الكبيرة دقيقة.",
     combine: "دمج",
   },
   inviteDialog: {
@@ -1624,6 +1633,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "حذف المساحة",
     renameSpace: "إعادة تسمية المساحة",
+    nameTaken: "توجد مساحة بهذا الاسم في هذه المؤسسة بالفعل.",
     deleteTitle: 'حذف "{{name}}"؟',
     deleteDescription:
       "سيؤدي ذلك إلى حذف المساحة وإزالتها من جميع التسجيلات. لا يمكن التراجع عن هذا الإجراء.",

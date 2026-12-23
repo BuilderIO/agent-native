@@ -1,5 +1,28 @@
 # an-mod
 
+## 0.2.2
+
+### Patch Changes
+
+- f47257e: Show real examples of comment controls in OpenDesign and Presenton, a new chat in T3 Code’s current project, the DBeaver SQL question dialog, AppFlowy mentions and export sets in OpenPencil.
+- Release all public npm packages with a patch version bump.
+- c5d253b: Choose a new install or remember a trusted existing clone when launching an app with a mod. PhotoCraft now builds and runs with Cargo.
+- Updated dependencies [f47257e]
+- Updated dependencies
+- Updated dependencies [c5d253b]
+  - @agent-native/mod@0.2.2
+
+## 0.2.1
+
+### Patch Changes
+
+- a1aa33a: Keep the Excalidraw Library button within reach when chat and the sidebar leave a narrow canvas.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [a1aa33a]
+- Updated dependencies
+- Updated dependencies [f0ee6fa]
+  - @agent-native/mod@0.2.1
+
 ## 0.2.0
 
 ### Minor Changes

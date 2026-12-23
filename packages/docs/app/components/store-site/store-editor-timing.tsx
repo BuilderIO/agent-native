@@ -17,24 +17,44 @@ import {
 } from "./store-performance-reading";
 import { evidenceUrl } from "./store-photo-report-data";
 
+const palette = [
+  "bg-sky-300",
+  "bg-emerald-300",
+  "bg-amber-200",
+  "bg-violet-300",
+  "bg-rose-300",
+];
+export function timingColor(names: string[], name: string) {
+  return name === "Compositor" ? "bg-amber-200" : palette[names.indexOf(name)];
+}
 type Row = { task: string; values: number[]; image?: string; names?: string[] };
-export function TimingChart({ names, rows }: { names: string[]; rows: Row[] }) {
+export function TimingChart({
+  names,
+  rows,
+  showAll = false,
+}: {
+  names: string[];
+  rows: Row[];
+  showAll?: boolean;
+}) {
   const [expanded, setExpanded] = useState(false);
   const id = useId();
   const max = Math.max(...rows.flatMap((row) => row.values));
   return (
     <figure className="m-0">
       <figcaption className="mb-3 text-sm text-[var(--b-text-secondary)]">
-        {article.median}
+        {showAll ? "Median time · Longer bars are faster" : article.median}
       </figcaption>
       <div id={id}>
         {rows.map(({ task, values, image, names: editors = names }, index) => (
           <div
             key={task}
-            hidden={!expanded && index >= 3}
+            hidden={!showAll && !expanded && index >= 3}
             className="grid items-center gap-2 border-t border-[var(--b-border-subtle)] py-3 md:grid-cols-[14rem_1fr]"
           >
-            <span className="flex items-center gap-3">
+            <span
+              className={showAll ? "grid gap-1" : "flex items-center gap-3"}
+            >
               {image && (
                 <a href={image} className="group relative shrink-0">
                   <img
@@ -55,47 +75,70 @@ export function TimingChart({ names, rows }: { names: string[]; rows: Row[] }) {
                 </a>
               )}
               {task}
+              {showAll && task === "Launch to Open dialog" && (
+                <span className="text-xs text-[var(--b-text-secondary)]">
+                  {sampleFindings.launch}
+                </span>
+              )}
             </span>
-            <div className="space-y-2">
-              {values.map((value, i) => (
-                <div
-                  key={editors[i]}
-                  className="grid grid-cols-[minmax(0,40%)_1fr_5rem] items-center gap-2 text-xs tabular-nums sm:grid-cols-[11rem_1fr_5.5rem] sm:text-sm"
-                >
-                  <EditorLabel
-                    compact="inline"
-                    name={measurement(editors[i], task)}
-                  />
-                  <div className="h-3 rounded-sm bg-white/5">
-                    <div
-                      className={
-                        "h-full rounded-sm " +
-                        [
-                          "bg-sky-300",
-                          "bg-emerald-300",
-                          "bg-amber-200",
-                          "bg-violet-300",
-                          "bg-rose-300",
-                        ][names.indexOf(measurement(editors[i], task))]
-                      }
-                      style={{ width: (100 * value) / max + "%" }}
+            {showAll && task === "Launch to Open dialog" ? (
+              <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm tabular-nums">
+                {values.map((value, i) => (
+                  <span
+                    key={editors[i]}
+                    className="inline-flex items-center gap-2"
+                  >
+                    <EditorLabel
+                      compact="inline"
+                      name={measurement(editors[i], task)}
                     />
+                    {formatDuration(value)}
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {values.map((value, i) => (
+                  <div
+                    key={editors[i]}
+                    className="grid grid-cols-[minmax(0,40%)_1fr_5rem] items-center gap-2 text-xs tabular-nums sm:grid-cols-[11rem_1fr_5.5rem] sm:text-sm"
+                  >
+                    <EditorLabel
+                      compact="inline"
+                      name={measurement(editors[i], task)}
+                    />
+                    <div className="h-3 rounded-sm bg-white/5">
+                      <div
+                        className={
+                          "h-full rounded-sm " +
+                          timingColor(names, measurement(editors[i], task))
+                        }
+                        style={{
+                          width:
+                            (showAll
+                              ? (100 * Math.min(...values)) / value
+                              : (100 * value) / max) + "%",
+                        }}
+                      />
+                    </div>
+                    <span className="text-end">{formatDuration(value)}</span>
                   </div>
-                  <span className="text-end">{formatDuration(value)}</span>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
         ))}
       </div>
-      <ExpandRows
-        expanded={expanded}
-        onToggle={() => setExpanded(!expanded)}
-        target={id}
-        count={rows.length}
-        limit={3}
-        noun="tasks"
-      />
+      {!showAll && (
+        <ExpandRows
+          expanded={expanded}
+          onToggle={() => setExpanded(!expanded)}
+          target={id}
+          count={rows.length}
+          limit={3}
+          noun="tasks"
+        />
+      )}
     </figure>
   );
 }
@@ -312,14 +355,15 @@ function SpeedRow({
 // These checks describe what survived an edit or import. The original studies
 // used browser builds, so their timings stay in the source records.
 export const sampleFindings = {
+  launch: "Includes a Photoshop disk warning",
   boards:
     "Miro, Excalidraw and Mermaid each restored the diagram’s original position in all six trials. Zooming in and back out restored the original size in all three editors.",
   photo:
-    "PhotoCraft and Photoshop both saved the inverted layer in the 145 MiB mountain photo. Their PNGs differed by at most two levels per color channel.",
+    "Inverting a layer in the mountain photograph produced an almost identical image in Photoshop and PhotoCraft. The PNG exports differed by at most two levels per color channel.",
   poster:
-    "Both editors opened the five layers of the Riviera poster. The title is an image, so changing the wording means replacing the lettering.",
+    "All three editors kept the Riviera poster’s five layers separate. You can move the sun independently of the hills. The original lettering is part of an image, so even in Photoshop you need to replace it to change the title.",
   decoder:
-    "Compositor’s standalone PSD reader decoded 23 of 26 files. It rejected all three 32-bit files. We didn’t test display or editing in the app.",
+    "We ran Compositor 2.1.1’s own PSD reader outside the app, and it handled 23 of 26 files. It rejected all three 32-bit files. That check stopped before displaying the files.",
   figcraft:
     "The FigCraft browser editor couldn’t open the 85.7 MB Nuxt UI design kit.",
   pencil:

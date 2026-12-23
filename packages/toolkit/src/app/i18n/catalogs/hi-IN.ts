@@ -610,6 +610,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.sessionExpired":
     "आपका सत्र समाप्त हो गया है। फिर से साइन इन करें, फिर अपना संदेश भेजें।",
   "composer.unsupportedFileType": "यह फ़ाइल प्रकार समर्थित नहीं है।",
+  "composer.uploadBuilderReconnect":
+    "आपके Builder.io कनेक्शन को फिर से जोड़ना ज़रूरी है। सेटिंग में Builder को फिर से जोड़ें, फिर दोबारा कोशिश करें।",
   "composer.uploadUnavailable":
     "फ़ाइल अपलोड अभी उपलब्ध नहीं है। कुछ देर बाद फिर कोशिश करें।",
   "composer.uploadOffline":
@@ -756,6 +758,8 @@ const messages: ToolkitAgentChatTranslation = {
     "मैंने लिखने की कार्रवाई दोहराने से पहले रोक दिया, क्योंकि पिछले प्रयास में बदलाव पहले ही सहेजे गए हो सकते हैं और मैं परिणाम की पुष्टि नहीं कर सका। फिर से कोशिश करने से पहले देखें कि क्या सहेजा गया था।",
   "errorMessages.runUnverified":
     "यह चैट एजेंट को ट्रैक नहीं कर पा रही है, जो शायद अभी भी चल रहा हो। उसकी प्रगति देखने के लिए पेज रीलोड करें।",
+  "errorMessages.credentialStoreLookupFailed":
+    "सहेजे गए आपके कनेक्शन पढ़े नहीं जा सके। समस्या बनी रहे तो कनेक्शन फिर से जोड़ें।",
   "errorMessages.runSignedOut":
     "आप साइन आउट हो चुके हैं, इसलिए यह चैट एजेंट को फ़ॉलो नहीं कर सकती। फिर से साइन इन करें, फिर रीलोड करें।",
   "errorMessages.malformedRequestAttachment":
@@ -763,7 +767,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.invalidAttachment":
     "मॉडल प्रदाता इस अटैचमेंट को पढ़ नहीं सका। छवियों के लिए छोटी PNG, JPEG, GIF या WebP फ़ाइल इस्तेमाल करें; दस्तावेज़ों के लिए समर्थित फ़ॉर्मैट इस्तेमाल करें या संबंधित टेक्स्ट चिपकाएँ। अगर यह URL है, तो जाँचें कि यह सार्वजनिक रूप से उपलब्ध है और इसकी समय-सीमा समाप्त नहीं हुई है, फिर इसे दोबारा अटैच करें।",
   "errorMessages.noProviderConnected":
-    "कोई LLM प्रदाता कनेक्ट नहीं है। सेटिंग > एजेंट > AI प्रदाता खोलें, फिर Builder.io कनेक्ट करें या प्रदाता कुंजी जोड़ें।",
+    "कोई LLM प्रदाता कनेक्ट नहीं है। सेटिंग > एजेंट > मॉडल खोलें, फिर Builder.io कनेक्ट करें या प्रदाता कुंजी जोड़ें।",
   "errorMessages.openBuilderSpaceSettings": "Builder स्पेस सेटिंग्स खोलें",
   "errorMessages.providerAuthentication":
     "मॉडल प्रदाता ने सहेजी गई API कुंजी अस्वीकार कर दी। सेटिंग्स → इंटीग्रेशन → API कुंजियाँ में कुंजी अपडेट करें, फिर से प्रयास करें।",
@@ -1294,6 +1298,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.connectingBuilder": "Builder.io सेट अप हो रहा है",
   "recovery.copyDebug": "डीबग जानकारी कॉपी करें",
   "recovery.copyFailed": "कॉपी नहीं हो सका",
+  "recovery.leaseLost":
+    "सर्वर एजेंट की प्रगति को ट्रैक नहीं कर सका, इसलिए एजेंट रुक गया। सेव न किए गए कुछ नतीजे गायब हो सकते हैं।",
+  "recovery.leaseAttachmentUnavailable":
+    "मूल संदेश की एक फ़ाइल उपलब्ध नहीं है। जारी रखने के लिए उसे किसी नए संदेश में अटैच करें।",
   "recovery.continueUnavailable":
     "यह रन अब जारी नहीं रखा जा सकता। आगे बढ़ने के लिए एक संदेश भेजें।",
   "errorMessages.invalidAttachmentNamed":

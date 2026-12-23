@@ -1,7 +1,7 @@
 import { useLoaderData, type MetaFunction } from "react-router";
 
-import { StoreApps } from "../components/store-site/store-apps";
 import { storeHubMeta } from "../components/store-site/store-meta";
+import { StoreModsPage } from "../components/store-site/store-mods-page";
 import {
   STORE_SITE_ENABLED,
   storePageLoader,
@@ -30,5 +30,5 @@ export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
 
 export default function ModsIndex() {
   if (!useLoaderData<typeof loader>()) return <h1>404</h1>;
-  return <StoreApps />;
+  return <StoreModsPage />;
 }

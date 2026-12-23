@@ -40,9 +40,9 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Sending a cut for review", // i18n-ignore: English editorial edition only.
         detail:
-          "The Store build includes a fix for H.264 export. Send a short MP4 to your reviewer first. If their player struggles with it, try the MOV export that worked in both versions we tested.",
-        label: "How the Store builds FilmCraft", // i18n-ignore: English editorial edition only.
-        url: "https://github.com/BuilderIO/agent-native/blob/b9c412b8fc27a7732cca5314ac5f607281feb174/mods/build.sh#L52-L60",
+          "In FilmCraft for Mac, select the format first. Switching to QuickTime reset our caption choice and turned audio back on. Check both controls before exporting.",
+        label: "FilmCraft caption and export checks", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/README.md#filmcraft-0211",
       },
     ],
   },
@@ -106,12 +106,12 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   onenote: {
-    lead: "Keep the meeting notes in OneNote. Use NoteCraft to sketch beside a paragraph during a call. Before closing the tab, copy any new text back to OneNote and attach a copy of the sketch.",
+    lead: "Use OneNote for a shared notebook. NoteCraft for Mac kept our local text pages after we quit. If you’re sketching in the browser demo, save a copy before closing the tab.",
     options: {
       notecraft: {
         fit: "Sketch beside a paragraph during a call.",
         detail:
-          "In NoteCraft, try File → Print → Save as PDF. Open the saved file and check that the text and pen marks appear together. If the download fails or anything is missing, take a screenshot before closing the tab. Draw directly in OneNote if you need to edit the strokes later.",
+          "In the NoteCraft browser editor, try File → Print → Save as PDF. Open the saved file and check that the text and pen marks appear together. If the download fails or anything is missing, take a screenshot before closing the tab. Draw directly in OneNote if you need to edit the strokes later.",
       },
     },
     notes: [
@@ -180,7 +180,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       helio: {
         fit: "Write melodies against a scale on an Apple silicon Mac.",
         detail:
-          "Import the bass part as a MIDI file. Set the scale, change a note in the piano roll and save a .helio project. Keep the vocal recording in your audio editor.",
+          "Import a MIDI file and select a note in the piano roll. Press Up to raise it one semitone. Press Right to move it later. At our starting zoom, one press moved it half a beat. Check the exported velocities before replacing your original.",
       },
     },
     notes: [

@@ -1,4 +1,16 @@
-import { canPromote } from "./store-content";
+import videos from "../../../../mods/desktop/store/store-mod-videos.json";
+import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
+import {
+  type AppGroupId,
+  apps,
+  canPromote,
+  groupForApp,
+} from "./store-content";
+
+export function modVideo(mod: Mod): StoreClip | undefined {
+  const clips: Record<string, StoreClip> = videos;
+  return clips[mod.id];
+}
 
 export const mods = [
   { id: "simple-sidebar", app: "t3", width: 960, height: 600 },
@@ -49,14 +61,14 @@ export const mods = [
     width: 2160,
     height: 1440,
   },
-  { id: "dbeaver-assistant", app: "dbeaver", width: 1600, height: 1034 },
+  { id: "dbeaver-assistant", app: "dbeaver", width: 1600, height: 1116 },
   { id: "excalidraw-slides", app: "excalidraw", width: 2560, height: 1600 },
   { id: "excalidraw-dark", app: "excalidraw", width: 2720, height: 1720 },
-  { id: "last-project", app: "t3", width: 1200, height: 750 },
+  { id: "last-project", app: "t3", width: 1280, height: 800 },
   { id: "opencode-review", app: "opencode", width: 960, height: 600 },
   { id: "photocraft-darkroom", app: "photocraft", width: 2408, height: 1708 },
   { id: "figcraft-original-tabs", app: "figcraft", width: 2920, height: 1800 },
-  { id: "appflowy-assistant", app: "appflowy" },
+  { id: "appflowy-assistant", app: "appflowy", width: 1680, height: 1268 },
   { id: "figcraft-agent-mentions", app: "figcraft", width: 1200, height: 800 },
   {
     id: "photocraft-agent-mentions",
@@ -147,6 +159,8 @@ export const mods = [
   { id: "figcraft-swatch-pinning", app: "figcraft", width: 1024, height: 640 },
   {
     id: "ghostty-assistant-handoff",
+    width: 1600,
+    height: 860,
     app: "ghostty",
     openApp: true,
   },
@@ -178,7 +192,13 @@ export const mods = [
     height: 520,
     openApp: true,
   },
-  { id: "helio-custom-scale", app: "helio", openApp: true },
+  {
+    id: "helio-custom-scale",
+    app: "helio",
+    width: 1600,
+    height: 1000,
+    openApp: true,
+  },
   {
     id: "lapce-review-changes",
     app: "lapce",
@@ -300,7 +320,13 @@ export const mods = [
   { id: "univer-match-names", app: "univer", width: 1280, height: 800 },
   { id: "univer-split-rows", app: "univer", width: 2240, height: 1400 },
   { id: "univer-unpivot-columns", app: "univer", width: 1280, height: 800 },
-  { id: "zed-agent-tasks", app: "zed", openApp: true },
+  {
+    id: "zed-agent-tasks",
+    app: "zed",
+    width: 1600,
+    height: 684,
+    openApp: true,
+  },
   { id: "zed-compare-syntax", app: "zed", width: 1280, height: 800 },
   { id: "zed-open-workspace", app: "zed", width: 1440, height: 900 },
   {
@@ -408,7 +434,7 @@ export const mods = [
     height: 480,
     openApp: true,
   },
-  { id: "appflowy-agent-mentions", app: "appflowy", width: 1600, height: 1000 },
+  { id: "appflowy-agent-mentions", app: "appflowy", width: 1680, height: 1200 },
   { id: "comfyui-compare-workflows", app: "comfyui", width: 1280, height: 800 },
   { id: "comfyui-trace-inputs", app: "comfyui", width: 1280, height: 800 },
   {
@@ -452,8 +478,8 @@ export const mods = [
   {
     id: "openpencil-export-sets",
     app: "openpencil",
-    width: 1600,
-    height: 1000,
+    width: 512,
+    height: 518,
   },
   {
     id: "super-productivity-quick-capture",
@@ -476,8 +502,8 @@ export const mods = [
     width: 1280,
     height: 800,
   },
-  { id: "immich-compare-details", app: "immich", width: 1280, height: 800 },
-  { id: "immich-rank-sharpness", app: "immich", width: 1280, height: 800 },
+  { id: "immich-compare-details", app: "immich", width: 1408, height: 880 },
+  { id: "immich-rank-sharpness", app: "immich", width: 1408, height: 880 },
   { id: "posthog-pin-baseline", app: "posthog", width: 1600, height: 1000 },
   { id: "univer-keep-latest", app: "univer", width: 1280, height: 800 },
   { id: "clips-copy-chapters", app: "clips", width: 1184, height: 740 },
@@ -709,14 +735,14 @@ export const mods = [
     width: 1920,
     height: 1200,
   },
-  { id: "opendesign-comments", app: "opendesign" },
+  { id: "opendesign-comments", app: "opendesign", width: 1440, height: 1440 },
   {
     id: "opendesign-check-tap-targets",
     app: "opendesign",
     width: 1312,
     height: 820,
   },
-  { id: "presenton-comments", app: "presenton" },
+  { id: "presenton-comments", app: "presenton", width: 1440, height: 1020 },
   { id: "presenton-flag-overflow", app: "presenton", width: 1344, height: 840 },
   { id: "pireel-import-captions", app: "pireel", width: 700, height: 438 },
   { id: "pireel-correct-all", app: "pireel", width: 706, height: 652 },
@@ -753,7 +779,7 @@ export type Mod = (typeof mods)[number];
 export type ModAppId = Mod["app"];
 
 export function modImage(mod: Mod) {
-  if (mod.id === "last-project") return "/store-preview/mods/last-project.svg";
+  if (mod.id === "helio-custom-scale") return "/store-preview/apps/helio.webp";
   if (mod.id === "squoosh-batch-compression")
     return "/store-preview/mods/squoosh-batch-compression-detail.webp";
   if (
@@ -761,6 +787,8 @@ export function modImage(mod: Mod) {
     mod.id === "storybook-viewport-bar"
   )
     return "/store-preview/mods/" + mod.id + ".webp?v=7e0c4a20a2";
+  if (mod.id === "mail-compose-dock" || mod.id === "calendar-conflict-preview")
+    return "/store-preview/mods/" + mod.id + "-2.webp";
   return "width" in mod ? "/store-preview/mods/" + mod.id + ".webp" : undefined;
 }
 export const illustratedMods = [
@@ -884,27 +912,51 @@ export const illustratedMods = [
   "helio-arpeggio-patterns",
   "compositor-compare-edits",
   "codeedit-review-changes",
+  "super-productivity-quick-capture",
+  "super-productivity-freshstart",
 ].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
 
 export const featuredMods = illustratedMods.filter(
   (mod) => canPromote(mod.app) && modImage(mod),
 );
 
-export const showcasePairs = [
-  ["figcraft-classic-tools", "excalidraw-code-window"],
-  ["squoosh-batch-compression", "zen-agent-split-view"],
-  ["zen-ask-my-tabs", "figcraft-compare-gaps"],
-  ["excalidraw-dark", "comfyui-trace-inputs"],
-  ["photocraft-darkroom", "pdfcraft-find-blanks"],
-  ["comfyui-compare-workflows", "chrome-devtools-responsive-bar"],
-  ["svgedit-select-matching-paint", "zen-tab-cleanup"],
-] as const satisfies readonly [Mod["id"], Mod["id"]][];
+// Lead each shelf with a mod that makes sense without knowing the app's field.
+export const everydayMods = [
+  "excalidraw-tidy-diagram",
+  "figcraft-classic-tools",
+  "excalidraw-dark",
+  "simple-sidebar",
+  "browser-element-picker",
+  "zed-open-workspace",
+  "pireel-correct-all",
+  "opendaw-strip-silence",
+  "pireel-import-captions",
+  "univer-highlight-duplicates",
+  "pdfcraft-find-blanks",
+  "wordcraft-find-repeats",
+  "univer-compare-sheets",
+  "posthog-rotate-dashboards",
+  "posthog-pin-baseline",
+  "graphviz-shortest-route",
+  "zen-snooze-tabs",
+  "brave-ask-my-tabs",
+  "zen-tab-cleanup",
+  "mailcraft-split-inbox",
+  "mailcraft-check-audience",
+  "mailspring-smart-followups",
+  "super-productivity-quick-capture",
+  "super-productivity-freshstart",
+].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
 
 // Apps that have at least one mod, in catalog order.
 export const modAppIds = [...new Set(mods.map((mod) => mod.app))];
 
 export const modsForApp = (app: string) =>
   mods.filter((mod) => mod.app === app);
+
+const groups = new Map(apps.map((app) => [app.id, groupForApp(app)]));
+export const modsInGroup = (id: AppGroupId) =>
+  mods.filter((mod) => groups.get(mod.app) === id);
 
 export function modIcon(mod: Mod) {
   const id =

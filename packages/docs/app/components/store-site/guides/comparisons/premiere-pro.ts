@@ -1,0 +1,326 @@
+import type { GuideData } from "./types";
+
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+export const premierePro: GuideData = {
+  slug: "premiere-pro",
+  grid: {
+    apps: ["Premiere Pro", "Kdenlive", "FilmCraft", "Shotcut"],
+    rows: [
+      {
+        id: "prproj",
+        name: "Opens Premiere Pro projects",
+        values: ["verified", "missing", "missing", "missing"],
+        sources: [
+          "https://blog.frame.io/2024/09/30/ultimate-guide-to-premiere-pro-productions/",
+          "https://docs.kdenlive.org/en/user_interface/menu/file_menu.html",
+          "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/gaps.md?plain=1#L55",
+          "https://github.com/mltframework/mlt/blob/2a51ed9cca0b7edca5f1c34749bad67b76b0051a/src/modules/core/loader.dict",
+        ],
+        note: "We found no documented way to open a Premiere project file in the current releases of these three. The three Premiere Pro projects we tried didn’t open in Shotcut, and its code has no importer for them. FilmCraft’s makers describe partial import in later test builds. We haven’t tried it.",
+      },
+      {
+        id: "exchange",
+        name: "Timelines to and from other editors",
+        values: ["verified", "verified", "verified", "partial"],
+        note: "Premiere opened an XML file made outside Premiere, and its own AAF and OpenTimelineIO exports. Both exports lost color, and AAF also lost titles and changed the picture shape. FilmCraft opened one Kdenlive OpenTimelineIO export, but the titles and color were missing. We haven’t tried the reverse direction or exchanged a timeline with Premiere. Shotcut documents EDL export for a basic list of cuts.",
+        sources: [
+          "https://developer.adobe.com/premiere/uxp/ppro-reference/classes/projectconverter",
+          "https://docs.kdenlive.org/en/user_interface/menu/file_menu.html",
+          "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216",
+          "https://forum.shotcut.org/t/file-export-edl/12948",
+        ],
+      },
+      {
+        id: "multicam",
+        name: "Multicam editing",
+        values: ["verified", "verified", "verified", "missing"],
+        note: "We found no multicam tool in Shotcut. Its makers list it as planned.",
+        sources: [
+          "https://blog.frame.io/2023/04/10/editors-guide-syncing-premiere-pro-projects/",
+          "https://docs.kdenlive.org/en/cutting_and_assembling/editing.html",
+          "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/target-app-parity.md?plain=1#L114",
+          "https://www.shotcut.org/features/",
+        ],
+      },
+      {
+        id: "nest",
+        name: "Grouping clips into one",
+        values: ["verified", "verified", "verified", "partial"],
+        note: "Shotcut lets you move a group together or load a saved project as a clip. We found no way to turn selected clips into a sequence in place.",
+        sources: [
+          "https://blog.frame.io/2022/10/03/7-simple-video-editing-tricks/",
+          "https://docs.kdenlive.org/en/cutting_and_assembling/sequence.html",
+          "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L93",
+          "https://www.shotcut.org/features/",
+        ],
+      },
+      {
+        id: "captions",
+        name: "Automatic captions",
+        values: ["verified", "partial", "missing", "verified"],
+        tested: [0],
+        note: "Premiere transcribed speech, but some words needed fixing. Kdenlive’s manual requires Python and a speech model and gives no Python instructions for Mac. Shotcut offers a model download inside the app. FilmCraft 0.21.1 requires you to supply the words. Its makers list automatic captions in later test builds.",
+        sources: [
+          "https://blog.frame.io/2021/09/20/adobe-premiere-pro-speech-to-text/",
+          "https://docs.kdenlive.org/en/getting_started/configure_kdenlive/configuration_plugins.html",
+          "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/gaps.md?plain=1#L349",
+          "https://www.shotcut.org/blog/new-release-250726/",
+        ],
+      },
+      {
+        id: "steady",
+        name: "Steadying shaky video",
+        values: ["verified", "verified", "partial", "verified"],
+        note: "FilmCraft’s makers describe its stabilizer as two-dimensional. Test it on your own handheld footage before you rely on it.",
+        sources: [
+          "https://blog.frame.io/2024/07/29/updated-guide-premiere-pro-proxies-and-proxy-workflows/",
+          "https://docs.kdenlive.org/en/user_interface/menu/media_menu.html#stabilize",
+          "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/target-app-parity.md?plain=1#L115",
+          "https://forum.shotcut.org/t/stabilize-video-filter/12884",
+        ],
+      },
+      {
+        id: "cutout",
+        name: "Automatically isolating a person without a green screen",
+        values: ["verified", "partial", "missing", "missing"],
+        tested: [0],
+        note: "Premiere’s Object Mask outlined a person on one frame. We didn’t test tracking through the shot. Kdenlive’s manual requires Python and a separate download. FilmCraft 0.21.1 lacks Object Mask. We found no automatic cutout filter in Shotcut.",
+        sources: [
+          "https://helpx.adobe.com/premiere/desktop/add-video-effects/work-with-masks/object-masking.html",
+          "https://docs.kdenlive.org/en/effects_and_filters/video_effects/alpha_mask_keying/object_mask.html",
+          "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/gaps.md?plain=1#L231",
+          "https://www.shotcut.org/features/",
+        ],
+      },
+      {
+        id: "mixer",
+        name: "Mixer that records fader moves",
+        values: ["verified", "partial", "verified", "partial"],
+        note: "Kdenlive has a track mixer. Shotcut has per-track volume controls and lets you set volume changes point by point. We found no way to record fader moves in either.",
+        sources: [
+          "https://blog.frame.io/2018/01/22/premiere-pro-audio-tools/",
+          "https://docs.kdenlive.org/en/effects_and_filters/audio.html",
+          "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L163",
+          "https://www.shotcut.org/blog/new-release-26.9.27/",
+        ],
+      },
+      {
+        id: "loudness",
+        name: "Loudness meters",
+        values: ["verified", "partial", "verified", "verified"],
+        note: "Kdenlive shows peak levels and can set loudness to the broadcast standard, but we found no loudness meter.",
+        sources: [
+          "https://blog.frame.io/2022/09/26/lesser-known-premiere-pro-tools/",
+          "https://docs.kdenlive.org/en/effects_and_filters/lists/audio_effects_list.html",
+          "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L160",
+          "https://forum.shotcut.org/t/audio-loudness-scope/12917",
+        ],
+      },
+      {
+        id: "linux",
+        name: "Runs on Linux",
+        values: ["missing", "verified", "verified", "verified"],
+        sources: [
+          "https://news.ycombinator.com/item?id=34721721",
+          "https://kdenlive.org/download/",
+          "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/target-app-parity.md?plain=1#L161-L163",
+          "https://www.shotcut.org/",
+        ],
+      },
+      {
+        id: "trims",
+        name: "Ripple trims",
+        values: ["verified", "verified", "verified", "verified"],
+        sources: [
+          "https://blog.frame.io/2022/09/26/lesser-known-premiere-pro-tools/",
+          "https://docs.kdenlive.org/en/cutting_and_assembling/editing.html",
+          "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L91",
+          "https://forum.shotcut.org/t/trimming-clips/49216",
+        ],
+      },
+      {
+        id: "proxies",
+        name: "Proxies for heavy footage",
+        values: ["verified", "verified", "verified", "verified"],
+        sources: [
+          "https://blog.frame.io/2024/07/29/updated-guide-premiere-pro-proxies-and-proxy-workflows/",
+          "https://docs.kdenlive.org/en/project_and_asset_management/project_settings/proxy_settings.html",
+          "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/target-app-parity.md?plain=1#L123",
+          "https://forum.shotcut.org/t/settings-proxy-editing/18517",
+        ],
+      },
+      {
+        id: "srt",
+        name: "Caption files (SRT)",
+        values: ["verified", "verified", "verified", "verified"],
+        tested: [0, 2],
+        sources: [
+          "https://blog.frame.io/2023/10/16/premiere-pro-text-based-editing/",
+          "https://docs.kdenlive.org/en/effects_and_filters/subtitles.html",
+          "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L172",
+          "https://forum.shotcut.org/t/view-subtitles/45312",
+        ],
+        note: "We imported and exported subtitles in Premiere and FilmCraft’s standalone Mac app. The pictures show the film’s own subtitles.",
+      },
+      {
+        id: "color",
+        name: "Color wheels and scopes",
+        values: ["verified", "verified", "verified", "verified"],
+        tested: [0, 1],
+        sources: [
+          "https://blog.frame.io/2024/08/25/complete-2024-premiere-pro-color-correction-guide/",
+          "https://docs.kdenlive.org/en/effects_and_filters/video_effects/color_image_correction/lift_gamma_gain.html",
+          "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L118",
+          "https://forum.shotcut.org/t/color-grading-video-filter/12836",
+        ],
+      },
+      {
+        id: "keyframes",
+        name: "Animated zooms and movement",
+        values: ["verified", "verified", "verified", "verified"],
+        tested: [0],
+        sources: [
+          "https://blog.frame.io/2023/09/20/insider-tips-use-keyframe-interpolation-for-smoother-animation-premiere-pro/",
+          "https://docs.kdenlive.org/en/effects_and_filters/video_effects/transform_distort_perspective/transform.html",
+          "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L147",
+          "https://forum.shotcut.org/t/size-position-rotate-video-filter/12881",
+        ],
+      },
+    ],
+  },
+  feedback: [
+    {
+      name: "Premiere Pro",
+      love: "Editors value **working across Adobe apps** and using lighter copies of high-resolution footage while cutting.",
+      miss: "One editor switched because Premiere was **unstable** and reported losing work less often in Kdenlive.",
+      quotes: [
+        {
+          text: "no competition if you need compatible project between different programs",
+          source: "Hacker News, 2023",
+          href: "https://news.ycombinator.com/item?id=34721721",
+        },
+        {
+          text: "I've had significantly fewer lost-work incidents with kdenlive than I did with Premiere Pro",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=47816252",
+        },
+        {
+          text: "I could not work without the proxy feature of Premiere.",
+          source: "Hacker News, 2019",
+          href: "https://news.ycombinator.com/item?id=18841376",
+        },
+        {
+          text: "Premiere Pro kept crashing frequently and was a bit tedious to use for simple tasks.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=49508384",
+        },
+      ],
+    },
+    {
+      name: "Kdenlive",
+      love: "One editor found Kdenlive **a step up from iMovie** without the steep learning curve of Resolve.",
+      miss: "Some editors report **stuttering when they scrub through effects** or trouble finding their way around the timeline.",
+      quotes: [
+        {
+          text: "It's much more capable than basic editors like iMovie, but doesn't have the overwhelming learning curve",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=47815642",
+        },
+        {
+          text: "Kdenlive on Linux is mostly ok but even adding the most basic effects will cause a slideshow when scrubbing and during normal playback in the preview window.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=49624068",
+        },
+        {
+          text: "I do want to use Kdenlive but coming from Shotcut I didn't find the UI as easy to use, especially when it comes to handling the timeline...",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=47816061",
+        },
+        {
+          text: "Have now been using Kdenlive for 7 years and could not be happier, worked on a handful of documentaries each year with it and it is only improving.",
+          source: "Linux app store, January 2026",
+          href: "https://odrs.gnome.org/1.0/reviews/api/app/org.kde.kdenlive.desktop",
+        },
+      ],
+    },
+    {
+      name: "FilmCraft",
+      love: "One editor finished a group video with **controls that felt familiar from Premiere**.",
+      quotes: [
+        {
+          text: "I've been using filmcraft for video editing and I've had no issues",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50421733",
+        },
+        {
+          text: "I'm still using Davinci Resolve Studio as Filmcraft isn't as far along as Photocraft",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50234179",
+        },
+      ],
+    },
+    {
+      name: "Shotcut",
+      love: "Editors describe **cutting on older laptops**, including a 2014 MacBook Pro.",
+      miss: "Some report **freezes and crashes**. One noticed stuttering after adding text or effects.",
+      quotes: [
+        {
+          text: "Shotcut worked well on my 2014 Macbook Pro",
+          source: "Hacker News, 2022",
+          href: "https://news.ycombinator.com/item?id=31684394",
+        },
+        {
+          text: "Not only was it perfectly stable, but it was an excellent editing experience at 1080p60fps.",
+          source: "Linux app store, April 2026",
+          href: "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut",
+        },
+        {
+          text: "Frequent freezing and crashing!",
+          source: "Linux app store, May 2026",
+          href: "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut",
+        },
+        {
+          text: "When you try to playback a clip with text or an effect on it, it gets blurry, audio distorts, and it stutters making playback a chore.",
+          source: "Linux app store, April 2026",
+          href: "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut",
+        },
+      ],
+    },
+  ],
+  method:
+    "We opened the same script-built edits on a Mac in Premiere Pro 27.0.1, Kdenlive 26.12, FilmCraft 0.21.1 and Shotcut 26.11.15. The pictures use the film’s own subtitles. We tried speech transcription, SRT files, color controls, keyframes and a single-frame mask in Premiere, color controls in Kdenlive and SRT editing and export in the standalone FilmCraft Mac app. We checked the other features in menus and documentation. In FilmCraft and Shotcut we saw the scopes and read about the color wheels.\n\nPremiere imported a script-made XML file and reopened its own AAF and OpenTimelineIO exports. We used FilmCraft’s command-line tool to open one short film exported from Kdenlive as OpenTimelineIO. It reported missing titles and treated three unrecognized transitions as crossfades. Kdenlive had left the color adjustments out of the file. Separately, we used the same tool to export one FilmCraft edit as XML and AAF and reopen both files. No Premiere sequence has made the trip to another editor and back, and we haven’t tried opening one in Kdenlive. Premiere sets the standard for its own project format, so its A is unmeasured. We have no comparable timings.\n\nDevelopment counts the share of full months with a public release since launch, up to the last 12. FilmCraft’s first full month was November 2026. We couldn’t verify enough months for Premiere. Kdenlive has no chart of code changes, because the public copy we read on GitHub is a mirror.",
+  takeaway:
+    "**Keep Premiere Pro** if a client expects an editable Premiere project back or you still revise graphics in After Effects.\n\n**Choose Kdenlive** for a new interview or documentary you’ll finish yourself. Its manual covers switching camera angles and editing with lighter copies of your footage. Allow time to set up speech recognition.\n\n**Try FilmCraft** if you know Premiere’s layout and make short videos. Check a complete export with your own footage before trusting it with a deadline.\n\n**Choose Shotcut** for a straightforward cut from mixed footage. Its documentation covers combining different frame rates and sizes on one timeline. Plan to deliver a finished video.",
+  questions: [
+    [
+      "Can Kdenlive, FilmCraft or Shotcut open a .prproj file?",
+      "We found no documented way to open a Premiere project file in the current releases of these three. FilmCraft’s makers describe partial import in test builds, including cuts and transitions but leaving out captions. We haven’t tried it.",
+      "FilmCraft’s notes on importing Premiere projects",
+      "https://github.com/storytold/filmcraft/blob/c4e987c11c3b06e9f2d337421b6697ce7bb081d0/docs/gaps.md?plain=1#L55",
+    ],
+    [
+      "What should I save before I cancel Premiere?",
+      "Keep the project, original media and caption files. Export each sequence you might revise, then render a finished video for reference. Open the exported sequence in your new editor while you can still go back to Premiere.",
+      "Adobe’s sequence export formats",
+      "https://developer.adobe.com/premiere/uxp/ppro-reference/classes/projectconverter",
+    ],
+    [
+      "How can I tell whether my edit survived the move?",
+      "Compare the new timeline with your reference video at each cut. Check titles, transitions, color, speed changes and music levels. If a client needs to edit it, have them reopen a copy before you switch.",
+      "FilmCraft’s timeline formats",
+      "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216",
+    ],
+    [
+      "Can I keep using After Effects with a free editor?",
+      "We found no equivalent to Premiere’s live After Effects link in these three editors. If the graphics are final, export them as video. If they still need revisions, keep the Adobe project and the files it uses.",
+      "An editor on Adobe’s Dynamic Link",
+      "https://news.ycombinator.com/item?id=34721721",
+    ],
+    [
+      "Which free editor can caption an interview?",
+      "Shotcut offers a speech model you can download in the app. Kdenlive’s manual calls for Python and a model download. In FilmCraft 0.21.1, type the words or bring an SRT file.",
+      "Shotcut’s speech recognition settings",
+      "https://www.shotcut.org/blog/new-release-250726/",
+    ],
+  ],
+};

@@ -117,22 +117,19 @@ Times below are milliseconds. Each row covers both commands in both editors.
 ## Chat persistence and image processing
 
 - **Open WebUI 0.14.3.** Use a local scripted chat provider with a fixed reply listing the two paid orders and the void order. In one chat send the ledger three times, numbering each turn. Reload the page and verify that the third copy of the reply and all earlier turns remain. We checked the restored conversation visually and located the third reply in the page. ChatGPT was not tested.
-- **ComfyUI 0.49.0.** Run [the four-node graph](graph.json) on CPU, changing the input color from red to green to blue. Leave caching enabled. The first color had a warm-up. Decode each saved PNG and check all pixels. [The results](pixels.json) list width, height, expected RGB as a decimal integer and whether all pixels matched. Every 960 × 540 result matched its expected cyan, magenta or yellow. We limited this check to primary colors after a preliminary non-primary sample changed by one channel level. We did not test image generation or Midjourney.
+- **ComfyUI 0.49.0.** Run [the four-node graph](graph.json) on CPU, changing the input color from red to green to blue. Leave caching enabled. The first color had a warm-up. Decode each saved PNG and check all pixels. [The results](pixels.json) list width, height, expected RGB as a decimal integer and whether all pixels matched. Every 960 × 540 result matched its expected cyan, magenta or yellow. We limited this check to primary colors after a preliminary non-primary sample changed by one channel level. These results cover pixel accuracy only.
+
+### Why there’s no Midjourney speed comparison
+
+[Midjourney’s terms](https://docs.midjourney.com/hc/en-us/articles/32083055291277-Terms-of-Service) prohibit automated interaction with the service. That rules out our scripted input timing method even for edits to an unsent prompt. We recorded no Midjourney timings. The ComfyUI graph above uses no image model and cannot establish how long either app takes to generate an image.
 
 ## Prompt editing on December 20
 
 We compared the signed-out Manus composer (web manifest `7069ece56019`) and OpenClaw Control UI Compose 2026.12.13 (`f3484c09`) with its gateway disconnected. No prompt went to a model. Both pages ran in Chromium 156.0.8078.4 on one shared M5 Pro with macOS 27.2. We excluded warmup, earlier separate sessions and interrupted runs. Six alternating pairs remained, with each editor going first three times.
 
-Paste the text “Compare 281 bike orders with 240 last week. Batch A1.” Increment the first number and batch number together through 286 and A6. Select the entire prompt, then press Backspace. Start at the keydown for Command-V or Backspace. Require two consecutive frames with the correct text or restored placeholder in a visible, focused, unobscured editor. Verify again 250 ms later. Clipboard setup, selection and the final verification fall outside the timers.
+Paste the text “Compare 281 bike orders with 240 last week. Batch A1.” Increment the first number and batch number together through 286 and A6. Select the entire prompt, then press Backspace. We checked two consecutive frames for the pasted text or the restored placeholder and verified the result again after 250 ms.
 
-| Task in milliseconds |    1 |    2 |    3 |    4 |    5 |    6 |
-| -------------------- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Manus paste          | 29.5 | 27.3 | 29.8 | 30.1 | 29.4 | 30.1 |
-| OpenClaw paste       | 30.2 | 28.8 | 30.4 | 30.2 | 30.4 |   30 |
-| Manus clear          | 23.1 | 26.8 | 25.5 |   19 |   21 | 31.5 |
-| OpenClaw clear       | 17.7 | 25.2 | 23.8 | 22.5 | 30.9 | 27.4 |
-
-All 24 results passed. Differences this small can come from frame timing alone. This test says nothing about sending, task execution or response quality.
+All 24 checks passed. We tested only the draft text. For the Mac comparison, see [editing an unsent prompt](manus-editing.md).
 
 ## Individual local timings on December 19
 

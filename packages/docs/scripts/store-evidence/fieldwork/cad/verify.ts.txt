@@ -11,9 +11,9 @@ if(id==='cli'){
 let j=JSON.parse(read('raw.json'));assert.deepEqual(j.map(a=>a.status),[0,0,0,0,0,1]);r.exportMs=j[3].ms;r.newMs=j[1].ms;r.renderMs=j[4].ms
 exec('xmllint',['--noout',dir+'Dial.sbs']);let b=read('maps/Dial_height.png');r.map=inspect(b);r.sha=sha(b);assert.deepEqual(r.map.slice(0,3),[1024,1024,16]);assert(r.map[3]>1);assert.deepEqual(inspect(read('dial.png')).slice(0,2),[512,512])
 }else{
-let e=read('events.jsonl').toString().trim().split('\n').map(x=>JSON.parse(x)),start=e.find(x=>x.event.includes(',')),out=e.filter(x=>x.event==='download')
-r.taskMs=out.length?+(out.at(-1).ms-start.ms).toFixed(1):null;r.downloads=out.map(x=>x.f)
-r.videoSeconds=+exec('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',dir+'task.webm']).toString();assert(r.videoSeconds>3)
+let e=read('events.jsonl').toString().trim().split('\n').map(x=>JSON.parse(x)),out=e.filter(x=>x.event==='download')
+r.downloads=out.map(x=>x.f)
+const videoSeconds=+exec('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',dir+'task.webm']).toString();assert(videoSeconds>3)
 if(id==='cad'){
 let b=read('0-Drawing1.dxf');r.sha=sha(b);let entities=b.toString().split('ENTITIES')[1].split('ENDSEC')[0].trim().split(/\s+/);assert.equal(entities.filter(x=>x==='CIRCLE').length,1);assert.equal(entities.filter(x=>x==='LWPOLYLINE').length,1);assert(entities.join(' ').includes('90 4 70 1'));r.radius=+entities[entities.indexOf('40')+1];assert(r.radius>0)
 }
@@ -33,7 +33,7 @@ assert(r.maps.baseColor[3]>1)
 rows.push(r)
 }
 fs.writeFileSync('verified.json',JSON.stringify(rows,null,2))
-console.table(rows.map(({dir,taskMs,exportMs,videoSeconds,sha,extents})=>({dir,ms:taskMs??exportMs,videoSeconds,sha:sha?.slice(0,10),extents:extents?.join('x')})))
+console.table(rows.map(({dir,exportMs,sha,extents})=>({dir,exportMs,sha:sha?.slice(0,10),extents:extents?.join('x')})))
 for(let id of ['cad','texture','solid','cli']){
 let hashes=rows.filter(r=>r.dir.endsWith('/'+id+'/')&&r.sha).map(r=>r.sha)
 assert.equal(hashes.length,3);assert.equal(new Set(hashes).size,1)
