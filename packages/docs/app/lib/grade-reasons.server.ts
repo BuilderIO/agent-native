@@ -289,6 +289,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     SoundCraft: {
+      Compatibility: {
+        sentence:
+          "We haven’t finished testing whether recordings edited in SoundCraft open correctly in Audition.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "SoundCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -3489,6 +3494,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     SoundCraft: {
+      Compatibility: {
+        sentence:
+          "We haven’t finished testing whether recordings edited in SoundCraft open correctly in Audition.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "SoundCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
