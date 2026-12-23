@@ -4,6 +4,8 @@ import type { AlternativesGuide } from "../types";
 export const acrobatAlternatives: AlternativesGuide = {
   slug: "acrobat",
   lead: "You probably need Acrobat for a few minutes at a time: sign this, combine those, black out an address. It’s a lot of subscription for a little work. PdfCraft offers to do the same jobs for nothing, so what do you give up when you cancel?",
+  overview:
+    "PdfCraft looks a lot like Acrobat and works on your own computer without an account. It suits reading, commenting, combining pages and filling in ordinary forms. **Stay with Acrobat for official forms, trusted signatures and anything sensitive you need to black out.** PdfCraft is only a few months old, so try it on everyday documents first.",
   original: {
     intro:
       "Acrobat comes from the company that invented the PDF, and it’s still the one to beat when a file is old, odd or official.",
