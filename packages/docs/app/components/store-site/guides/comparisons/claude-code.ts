@@ -34,10 +34,6 @@ export const claudeCode: GuideData = {
         sources: [
           "https://code.claude.com/docs/en/routines",
           "https://opencode.ai/docs/cli/web/",
-          "https://github.com/anomalyco/opencode/blob/v2.6.7/services/site/src/docs/content/cli/web.mdx#L127-L151",
-          "https://github.com/anomalyco/opencode/blob/v2.6.7/packages/server/src/process.ts#L201-L207",
-          "https://github.com/anomalyco/opencode/blob/v2.6.7/packages/core/src/automation.ts#L881-L923",
-          "https://github.com/anomalyco/opencode/blob/v2.6.7/packages/core/src/automation.ts#L1285-L1328",
         ],
       },
       {
