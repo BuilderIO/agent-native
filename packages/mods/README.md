@@ -40,15 +40,18 @@ PhotoCraft needs Rust and Cargo to build from source. The CLI waits for the buil
 
 To undo the last change, use `npx an-mod rollback --repo <clone>` for a custom path or `npx an-mod rollback --repo t3` for a managed T3 Code install.
 
-### Install Live Component for VS Code on macOS
+### Install Canvas or Live Component for VS Code on macOS
 
-The first build takes about 5 minutes. This command fetches the pinned Code - OSS source, applies Live Component and runs the build scripts. Add `--plan` to inspect the package first.
+The first build takes about 5 minutes. Each command fetches the pinned Code - OSS source, applies the selected mod and runs the build scripts. Add `--plan` to inspect the package first.
 
 ```sh
+npx an-mod vscode vscode-canvas
 npx an-mod vscode vscode-live-component
 ```
 
-[Live Component](../../mods/vscode/vscode-live-component/README.md) renders React components inside the editor. Paste the server command printed by the installer into a terminal at the root of a trusted Vite project. Open a JSX or TSX file, run **Toggle Live Component**, then Command-drag a number to update the preview. Canvas is planned separately.
+[Live Component](../../mods/vscode/vscode-live-component/README.md) renders React components inside the editor. Paste the server command printed by the installer into a terminal at the root of a trusted Vite project. Open a JSX or TSX file, run **Toggle Live Component**, then Command-drag a number to update the preview.
+
+[Canvas](../../mods/vscode/vscode-canvas/README.md) turns tabs into editable cards. Press **Control-Command-M** on Mac or **Ctrl+Alt+Space** elsewhere to open or close the map.
 
 You can also supply a trusted local package path or a GitHub package path such as `owner/repo/path@commit`. Repeat the command to reuse a completed build. For a managed install, `npx an-mod open vscode` reopens the current mod stack without fetching the package again.
 
