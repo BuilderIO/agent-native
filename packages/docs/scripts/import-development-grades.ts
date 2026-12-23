@@ -7,6 +7,7 @@ if (!input)
   );
 
 const siteNames: Record<string, string> = {
+  "ONLYOFFICE Document Editor": "ONLYOFFICE",
   "Adobe Photoshop": "Photoshop",
   "Visual Studio Code": "VS Code",
   "Brave Browser": "Brave",
@@ -34,6 +35,8 @@ function records(csv: string): Partial<Record<string, string>>[] {
 
 type Entry = {
   source?: string;
+  secondSource?: string;
+  discontinued?: true;
   first?: string;
   counted: number;
   released: number;
@@ -47,29 +50,48 @@ for (const row of records(readFileSync(input, "utf8"))) {
     if (value === undefined) throw new Error("Missing column " + column);
     return value;
   };
-  const product = read("product");
+  const product = read("app");
   const whole = (column: string) => {
     const value = read(column);
     if (!/^\d+$/.test(value))
       throw new Error(`Unreadable ${column} for ${product}: ${value}`);
     return Number(value);
   };
-  const unversioned = read("why_not_graded").startsWith("No numbered");
-  const first = /^\d{4}-\d{2}-\d{2}$/.exec(read("first_public_release"))?.[0];
-  const source = [read("source"), read("first_release_source")].find((text) =>
-    /^https:\S+$/.test(text),
-  );
+  const status = read("new Development");
+  const first = /^\d{4}-\d{2}-\d{2}$/.exec(
+    read("first public date or upper bound"),
+  )?.[0];
+  const sourceText = read("source");
+  const sources =
+    !sourceText && status === "No public record" ? [] : sourceText.split(" | ");
+  if (sources.length > 2 || sources.some((url) => !/^https:\/\/\S+$/.test(url)))
+    throw new Error("Invalid release source for " + product);
+  const [source, secondSource] = sources;
+  const unknown = read("unknown months") ? whole("unknown months") : 0;
   const entry: Entry = {
     ...(source && { source }),
+    ...(secondSource && { secondSource }),
     ...(first && { first }),
-    counted: unversioned ? 0 : whole("full_months_since_release"),
-    released: unversioned ? 0 : whole("months_with_release"),
-    ...(!unversioned &&
-      whole("unknown_months") > 0 && { unknown: whole("unknown_months") }),
-    ...(unversioned && { unversioned }),
+    counted: read("full months in window")
+      ? whole("full months in window")
+      : 12,
+    released: read("release months") ? whole("release months") : 0,
+    ...(unknown && { unknown }),
+    ...(status === "No dated releases" && { unversioned: true }),
+    ...(status === "No longer available" && { discontinued: true }),
   };
-  if (entry.released + (entry.unknown ?? 0) > entry.counted)
+  if (entry.counted > 12 || entry.released + unknown > entry.counted)
     throw new Error("Too many months for " + product);
+  const calculated = entry.discontinued
+    ? "No longer available"
+    : entry.unversioned
+      ? "No dated releases"
+      : entry.counted < 6
+        ? "New"
+        : unknown
+          ? "No public record"
+          : ((100 * entry.released) / entry.counted).toFixed(1);
+  if (status !== calculated) throw new Error("Unexpected grade for " + product);
   const name = siteNames[product] ?? product;
   const existing = products.get(name);
   if (existing && JSON.stringify(existing) !== JSON.stringify(entry))

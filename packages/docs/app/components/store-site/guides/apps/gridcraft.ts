@@ -424,6 +424,9 @@ export const gridcraft: AppGuide = {
     [
       "GridCraft is one of the apps in our Store. We looked for the problems people report as well as what works. We opened 20 public workbooks in GridCraft’s web version, compared the first screen with Excel’s, changed one cell, saved, and opened the results in Excel for Mac. We built the same PivotTable and XLOOKUP in Excel and in GridCraft’s Mac app. Everyday formulas, ordinary charts, opening and saving Excel files, and what happens to macros were checked in use too. We haven’t used Flash Fill or Goal Seek. Lost PivotTable fields, problems with sorting from the filter menu and deleting filtered rows, live editing, Power Query and desktop app problems come from GridCraft’s documentation and public reports, linked beside each section.",
     ],
+    [
+      "GridCraft’s overall grade went from a C to a D because we now wait until an app has been out for six full months before we grade its development. The app itself didn’t get worse.",
+    ],
   ],
   activity:
     "GridCraft’s first public release was in October 2026, so there’s only one full month to look at. It’s still changing often, so check what’s new before you update in the middle of important work.",

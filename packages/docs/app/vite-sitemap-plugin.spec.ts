@@ -136,18 +136,20 @@ describe("docs agent web generation", () => {
     expect(held?.join()).not.toMatch(
       /; (Performance|User feedback|Compatibility) · /,
     );
+    // oracle-change: A single full month no longer earns a Development grade.
+    expect(index).toContain("Development · New");
     expect(index).toContain(
-      "Development · A · 100/100 (a release in 1 of 1 month)",
+      "Development · A · 100/100 (a release in 12 of 12 months)",
     );
     for (const editor of ["photocraft", "compositor"]) {
       const review = byPath.get("/apps/reviews/" + editor + "/")?.markdown;
       // oracle-change: No photo editor has a speed grade, so neither review shows a time.
       expect(review).not.toContain("Open a 340 MB PSD");
-      // oracle-change: Performance no longer counts toward Overall. PhotoCraft moves from 78.8 to 77.6, and Compositor’s file grade completes its own.
+      // oracle-change: Both editors have fewer than six full months, so Development drops out of Overall.
       expect(review).toContain(
         editor === "photocraft"
-          ? "- Overall · B · 77.6/100"
-          : "- Overall · D · 48.2/100",
+          ? "- Overall · C · 73.9/100"
+          : "- Overall · D · 39.6/100",
       );
     }
     const pilot = "/apps/alternatives/conductor/";

@@ -597,7 +597,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     GridCraft: {
       Development: {
         sentence:
-          "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
+          "GridCraft first came out in October 2026. GridCraft’s overall grade went from a C to a D because we now wait until an app has been out for six full months before we grade its development. The app itself didn’t get worse.",
         status: "New",
       },
       "User feedback": {
@@ -1528,7 +1528,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     PhotoCraft: {
       Development: {
         sentence:
-          "PhotoCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
+          "PhotoCraft first came out in October 2026. PhotoCraft’s overall grade went from a B to a C because we now wait until an app has been out for six full months before we grade its development. The app itself didn’t get worse.",
         status: "New",
       },
     },

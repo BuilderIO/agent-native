@@ -199,9 +199,6 @@ const speedGraded = new Set<string>(ranking.speedGrades);
 
 /** Why a grade isn’t coming, for the apps where we know. */
 const noFileTest = new Map<string, string>(Object.entries(ranking.noFileTest));
-const noReleaseDates = new Map<string, string>(
-  Object.entries(ranking.noReleaseDates),
-);
 
 function feedbackSource(
   { score, singleSource, majoritySource }: ReturnType<typeof benchmarkFeedback>,
@@ -278,11 +275,6 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         testing: ranking.fileTestInProgress.includes(id),
         whyMissing: {
           Compatibility: noFileTest.get(id),
-          Development:
-            noReleaseDates.get(id) ??
-            (development(row.app)?.releases?.counted === 0
-              ? "It hasn’t been out for a full month yet."
-              : undefined),
         },
       },
     ];
@@ -332,7 +324,12 @@ export function benchmarkRows() {
     ...reviewed,
     ...alternatives.flatMap((guide) => guideScores(guide).rows),
   ])
-    if (!rows.has(row.id) || comparedWith.get(row.id) === row.slug)
+    // Keep the review’s own explanations when it already uses the chosen original.
+    if (
+      !rows.has(row.id) ||
+      (comparedWith.get(row.id) === row.slug &&
+        rows.get(row.id)?.slug !== row.slug)
+    )
       rows.set(row.id, row);
   return [...rows.values()].flatMap((row) => {
     const listed = storeApps.find((app) => app.id === row.id);
