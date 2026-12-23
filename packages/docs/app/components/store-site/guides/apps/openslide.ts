@@ -12,7 +12,16 @@ export const openslide: AppGuide = {
   choice: "A free slide maker built around your AI agent",
   reason:
     "**Start with a new talk.** The Agent-Native version opens with a sample deck. For the AI agent, install Open Slide from a terminal.",
-  slides: [],
+  slides: [
+    {
+      src: "/store-preview/guides/openslide-review/agent-openslide.webp",
+      alt: "Open Slide’s Agent panel, where a request to make the cover feel warmer is being carried out by Claude Code",
+      caption:
+        "The Agent panel in an earlier version of Open Slide’s terminal edition.",
+      width: 2000,
+      height: 1268,
+    },
+  ],
   verdict: {
     intro:
       "Open Slide’s documentation describes a simple way to start a talk. In the terminal version, tell an agent what you want, then tidy up the slides in your browser.",
@@ -71,11 +80,6 @@ export const openslide: AppGuide = {
       body: "Yes, in the terminal version. Open Slide’s documentation says you describe a deck and your agent writes it page by page while you watch. After that, you select something and ask for a change, or pin notes to the slides and have the agent work through them all. **In the Agent-Native version, we pinned “Add the meeting point” to the title of our sample slide.** The window says “Saved on this Mac”. This version has no agent panel. We haven’t judged the quality of slides made by an agent. **Works well:** Open Slide’s documentation says it uses the Claude Code or Codex login you already have, so it adds no AI bill of its own. If you don’t have one, you’ll need to set it up first. **Falls short:** Your agent can only check how a slide looks if it has a browser tool. Without one, text can run off the page, so look through every slide before you present.",
       images: [
         {
-          label: "Open Slide · Terminal edition",
-          src: "/store-preview/guides/openslide-review/agent-openslide.webp",
-          alt: "Open Slide’s Agent panel, where a request to make the cover feel warmer is being carried out by Claude Code",
-        },
-        {
           label: "Open Slide 2.6.0 · Agent-Native version",
           src: "/store-preview/guides/openslide-review/coast-walk-comment.png",
           alt: "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide",
@@ -92,11 +96,6 @@ export const openslide: AppGuide = {
         {
           text: "How agents check their slides",
           href: "https://github.com/open-slide/open-slide/pull/546",
-        },
-        " · ",
-        {
-          text: "Agent panel from an earlier version of Open Slide",
-          href: "https://github.com/open-slide/open-slide#readme",
         },
         ". We made the Coast walk slide and took the screenshot. Photo: ",
         {
