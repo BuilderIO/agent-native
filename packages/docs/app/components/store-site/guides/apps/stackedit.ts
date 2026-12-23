@@ -268,7 +268,7 @@ export const stackedit: AppGuide = {
     citations: {
       value: "missing",
       source: "https://github.com/benweet/stackedit/issues/1580",
-      note: "People have asked StackEdit for citations and Typora for reference manager support.",
+      note: "People have asked StackEdit for citations. Typora has no built-in Zotero link, but a free add-on offers one with extra setup.",
     },
     "one-document": {
       value: "missing",

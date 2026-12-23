@@ -196,7 +196,7 @@ export const typoraAlternatives: AlternativesGuide = {
           "**Word files need nothing extra.** Typora asks you to install a helper called Pandoc for that. Zettlr has it inside, and it can turn Word documents into Markdown too.",
         ],
         bad: [
-          "**The first PDF is a chore.** You have to install a separate typesetting program first, usually LaTeX. Until you do, you’ll get an error instead of a PDF.",
+          "**A PDF laid out like a printed paper takes extra setup.** Zettlr makes a simple PDF on its own. For more control over the layout, you usually need a free program called LaTeX.",
           "**It takes some learning.** Citations, projects and export profiles each have their own settings. If all you want is a page to write on, that’s a lot to walk past.",
           "**It can trip over files that change behind its back.** One fan says it crashes when another program edits a file that’s open. That matters if you sync the same folder or edit it elsewhere.",
         ],
@@ -235,7 +235,7 @@ export const typoraAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does Zettlr hide the Markdown the way Typora does?",
-            a: "Yes, mostly. Links, pictures and formulas appear in finished form, and you choose which ones in settings. Some marks stay, such as the # in front of a heading.",
+            a: "Yes, mostly. Links, pictures and formulas appear in finished form, and you choose which ones in settings. The # in front of a heading comes back when you put your cursor on that line.",
             sources: [
               [
                 "Zettlr’s guide",
@@ -245,7 +245,7 @@ export const typoraAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I use Zettlr without knowing LaTeX?",
-            a: "Yes. You write in ordinary Markdown and can save to Word or a web page without it. LaTeX only comes up for PDFs, and even then you install it and let Zettlr do the rest.",
+            a: "Yes. You write in ordinary Markdown and can save to Word or a web page without it. Zettlr makes simple PDFs on its own. For a PDF laid out like a printed paper, you usually need LaTeX.",
             sources: [
               [
                 "Zettlr’s guide",

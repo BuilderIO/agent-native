@@ -264,9 +264,10 @@ export const marktext: AppGuide = {
       "MarkText’s maker tells you to run a Terminal command before you open it on a Mac.",
     slides: "Typora needs a free helper called Pandoc for this.",
     citations:
-      "Typora has nothing built in. A free add-on, typora-plugin-zotero, links it to Zotero, but you have to set up a separate plugin system and Better BibTeX by hand first.",
+      "Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to link the two. It needs a separate plugin system and Better BibTeX, both set up by hand. We haven’t tried it. We found no link to a reference manager in MarkText 0.24.0, and a request for citations is still open.",
     "one-document": "The export guides for both cover one file at a time.",
-    "daily-count": "Typora counts the words in a document.",
+    "daily-count":
+      "Both count the words in a document. We found no daily total in MarkText 0.24.0’s code.",
     "format-in-place":
       "In both, the symbols come back while you edit that spot.",
     "export-word":
