@@ -50,15 +50,14 @@ export const mermaid: AppGuide = {
     {
       src: "/store-preview/guides/mermaid-review/export-mermaid.webp",
       alt: "Mermaid Live Editor’s buttons for saving a diagram as a picture or text",
-      caption:
-        "Mermaid Live Editor saves pictures and text without an account.",
+      caption: "The export menu lists PNG, SVG and Mermaid text.",
     },
   ],
   headline: "How does Mermaid Live Editor feel after Lucidchart?",
   body: "Lucidchart’s guides start with a canvas and a library of shapes. Mermaid Live Editor opens with text beside a drawing. **Try changing a name in a sample diagram.** The drawing updates as you type, so you can learn the syntax one line at a time.",
   result:
     "Add a step in the middle of a Mermaid diagram and everything else moves to make room.",
-  snag: "A mistyped line freezes the Mermaid drawing until you fix it. The editor points to the line, but its AI repair needs an account.",
+  snag: "A typo left the last drawing visible but dimmed. Fix the line the editor marks before sharing the diagram.",
   comparison: "Features",
   tradeoff:
     "**Choose Mermaid Live Editor when the order of the steps matters more than the position of each box.** Lucidchart lists live collaboration, manual layout and PDF export, all useful if several people need to prepare a diagram for print.",
@@ -73,7 +72,7 @@ export const mermaid: AppGuide = {
   takeaway:
     "**Switch to Mermaid Live Editor for sequences, database diagrams and small flowcharts that change often.** Keep the text with your project so the next person can update it. **Stay with Lucidchart if you need to arrange shapes by hand, exchange Visio files or edit together.**",
   feedback:
-    "We used Mermaid Live Editor in a browser. The Lucidchart comparison comes from Lucid’s documentation and user reports. For feedback on the editor, we leave out posts about the Mermaid language alone.",
+    "We used Mermaid Live Editor 13.0.0 in a browser. The Lucidchart comparison comes from Lucid’s documentation and user reports. For feedback on the editor, we leave out posts about the Mermaid language alone.",
   original: "lucidchart",
   notes: {
     flowcharts: "Both editors draw flowcharts.",
@@ -147,11 +146,6 @@ export const mermaid: AppGuide = {
         {
           text: [
             "**Works well:** Numbered steps, notes and “either this or that” boxes each take a short line of text.",
-          ],
-        },
-        {
-          text: [
-            "**Falls short:** A label can land on top of someone’s line when a message passes them or loops back to its sender. You can still read it, but you can’t move it.",
           ],
         },
       ],
@@ -247,7 +241,7 @@ export const mermaid: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, without an account. **The PNG is large and sharp, with only your diagram in it.** Choose a width if a slide or a document needs one, or copy the picture and paste it.",
+            "Yes. **We downloaded a PNG and an SVG without signing in.** Keep a copy of the Mermaid text too, so you can edit the diagram later.",
           ],
         },
         {

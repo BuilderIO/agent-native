@@ -859,8 +859,8 @@ it.each(["tinypng", "lucidchart", "miro", "outlook"])(
       html.matchAll(/<[i]mg\s[^>]*loading="eager"[^>]*>/g),
       (match) => match[0],
     );
-    // oracle-change: Miro and Lucidchart now open with screenshots of their alternatives only.
-    const count = { tinypng: 2, lucidchart: 3, miro: 2, outlook: 2 }[slug];
+    // oracle-change: Lucidchart opens with Excalidraw and Mermaid only. The drawDB review has no window.
+    const count = { tinypng: 2, lucidchart: 2, miro: 2, outlook: 2 }[slug];
     expect(screenshots).toHaveLength(count ?? 0);
     for (const screenshot of screenshots) {
       const alt = screenshot.match(/alt="([^"]+)"/)?.[1];

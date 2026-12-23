@@ -103,7 +103,7 @@ export const graphviz: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, and it’s a pleasure to watch. **Change one menu and the same list becomes a circle or a loose network.** Add one setting to the text and it can also spread everything out so nothing overlaps. The circle makes each city’s routes easier to follow, and the network pulls neighbors together.",
+            "Yes. **Choose circo to put the cities in a circle or fdp to group connected cities together.** Both use the same list of routes.",
           ],
         },
         {
@@ -136,7 +136,7 @@ export const graphviz: AppGuide = {
         },
         {
           text: [
-            "**Falls short:** It isn’t a real map. Cities land where the links pull them, not where they are in the world.",
+            "**Falls short:** Seven layouts showed all 51 routes in our example. The patchwork layout drew 18 boxes for the airports and left out every link. Pick another layout if you need to follow a route.",
           ],
         },
       ],
