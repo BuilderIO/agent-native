@@ -9,9 +9,9 @@ export const onenote: GuideData = {
       {
         id: "write-anywhere",
         name: "Type anywhere on the page",
-        values: ["verified", "verified", "partial"],
+        values: ["unknown", "verified", "partial"],
         sources: [
-          "https://support.microsoft.com/en-us/onenote/onenote-for-mac-help-and-learning/basic-tasks-in-onenote-for-mac",
+          "",
           "https://github.com/AlienTechSoftware/notecraft",
           "https://affine.pro/download",
         ],
@@ -23,7 +23,7 @@ export const onenote: GuideData = {
         name: "Open OneNote notebooks",
         values: ["verified", "partial", "partial"],
         sources: [
-          "https://support.microsoft.com/en-us/onenote/onenote-for-mac-help-and-learning/basic-tasks-in-onenote-for-mac",
+          "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/basic-tasks-in-onenote-on-windows",
           "https://github.com/AlienTechSoftware/notecraft",
           "https://affine.pro/download",
         ],
@@ -35,31 +35,30 @@ export const onenote: GuideData = {
         name: "Take a whole notebook out",
         values: ["partial", "verified", "partial"],
         sources: [
-          "https://support.microsoft.com/en-us/onenote/export-and-import-onenote-notebooks",
+          "https://support.microsoft.com/en-us/office/export-and-import-onenote-notebooks-a4b60da5-8f33-464e-b1ba-b95ce540f309",
           "https://github.com/AlienTechSoftware/notecraft",
           "https://github.com/toeverything/AFFiNE/blob/canary/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/export.tsx",
         ],
-        note: "OneNote saves notebooks in its own format. The web version does this for personal accounts only, and OneNote for Windows can do it for work and school ones. In NoteCraft’s desktop app, each page has its own folder of files. AFFiNE saves single pages as ordinary files, and its desktop app can back up a whole workspace.",
+        note: "OneNote’s web export works only for notebooks in a personal OneDrive. In NoteCraft’s desktop app, each page has its own folder of files. AFFiNE saves single pages as ordinary files, and its desktop app can back up a whole workspace.",
         tested: [1],
       },
       {
         id: "own-computer",
         name: "Keep your notes on your own computer",
-        values: ["partial", "verified", "verified"],
+        values: ["unknown", "verified", "verified"],
         sources: [
-          "https://support.microsoft.com/en-us/onenote/onenote-for-mac-help-and-learning/frequently-asked-questions-about-onenote-for-mac",
+          "",
           "https://github.com/AlienTechSoftware/notecraft",
           "https://affine.pro/download",
         ],
-        note: "OneNote for Mac keeps a copy for offline use, but your notebooks live in Microsoft’s cloud.",
         tested: [1],
       },
       {
         id: "no-account",
         name: "Start without an account",
-        values: ["missing", "verified", "verified"],
+        values: ["unknown", "verified", "verified"],
         sources: [
-          "https://support.microsoft.com/en-us/onenote/onenote-for-mac-help-and-learning/frequently-asked-questions-about-onenote-for-mac",
+          "",
           "https://github.com/AlienTechSoftware/notecraft",
           "https://affine.pro/download",
         ],
@@ -68,20 +67,20 @@ export const onenote: GuideData = {
       {
         id: "ink-to-text",
         name: "Turn handwriting into text",
-        values: ["partial", "partial", "unknown"],
+        values: ["unknown", "partial", "unknown"],
         sources: [
-          "https://support.microsoft.com/en-us/office/draw-and-annotate-with-ink-in-onenote-for-mac-07dcdd04-140c-4e1e-9e01-ed40938f21a9",
+          "",
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/gaps.md",
           "",
         ],
-        note: "OneNote can’t do this on a Mac. NoteCraft needs its text reader set up first, and that’s made for printed text, so expect mistakes. We haven’t tried it. We found no command for it in AFFiNE 0.27.4’s public code or English menu text, but AFFiNE’s docs don’t say either way. We haven’t checked whether its AI chat can read a photo of handwriting.",
+        note: "NoteCraft needs its text reader set up first, and that’s made for printed text, so expect mistakes. We haven’t tried it. We found no command for it in AFFiNE 0.27.4’s public code or English menu text, but AFFiNE’s docs don’t say either way. We haven’t checked whether its AI chat can read a photo of handwriting.",
       },
       {
         id: "edit-together",
         name: "Edit a page together",
         values: ["verified", "missing", "partial"],
         sources: [
-          "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/how-to-share-a-onenote-notebook",
+          "https://support.microsoft.com/en-us/onenote/share-a-local-onenote-notebook-on-onedrive",
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
           "https://affine.pro/pricing",
         ],
@@ -90,9 +89,9 @@ export const onenote: GuideData = {
       {
         id: "phone",
         name: "iPhone and Android apps",
-        values: ["verified", "partial", "verified"],
+        values: ["unknown", "partial", "verified"],
         sources: [
-          "https://support.microsoft.com/en-us/onenote/how-to-download-onenote",
+          "",
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
           "https://affine.pro/download",
         ],
@@ -103,7 +102,7 @@ export const onenote: GuideData = {
         name: "Use it in a browser",
         values: ["verified", "partial", "verified"],
         sources: [
-          "https://support.microsoft.com/en-us/onenote/how-to-download-onenote",
+          "https://www.onenote.com/download",
           "https://notecraft.cloud/",
           "https://app.affine.pro",
         ],
@@ -113,9 +112,9 @@ export const onenote: GuideData = {
       {
         id: "linux",
         name: "An app for Linux",
-        values: ["missing", "verified", "verified"],
+        values: ["unknown", "verified", "verified"],
         sources: [
-          "https://support.microsoft.com/en-us/onenote/how-to-download-onenote",
+          "",
           "https://github.com/AlienTechSoftware/notecraft",
           "https://affine.pro/download",
         ],
@@ -134,9 +133,9 @@ export const onenote: GuideData = {
       {
         id: "record-audio",
         name: "Record sound in your notes",
-        values: ["verified", "verified", "partial"],
+        values: ["unknown", "verified", "partial"],
         sources: [
-          "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/record-audio-or-video-notes",
+          "",
           "https://github.com/AlienTechSoftware/notecraft",
           "https://docs.affine.pro/features/meeting-macos",
         ],
@@ -145,9 +144,9 @@ export const onenote: GuideData = {
       {
         id: "search-pictures",
         name: "Find words inside pictures",
-        values: ["verified", "partial", "missing"],
+        values: ["unknown", "partial", "missing"],
         sources: [
-          "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/search-notes-in-onenote",
+          "",
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/common/reader/src/reader.ts#L719-L725",
         ],
@@ -156,20 +155,20 @@ export const onenote: GuideData = {
       {
         id: "password",
         name: "Lock notes with a password",
-        values: ["verified", "verified", "missing"],
+        values: ["unknown", "verified", "missing"],
         sources: [
-          "https://support.microsoft.com/en-us/office/protect-notes-with-a-password-in-microsoft-onenote-280af2bf-0959-4889-9191-e326b2bbedee",
+          "",
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
           "https://github.com/toeverything/AFFiNE/discussions/13683",
         ],
-        note: "NoteCraft can’t read password-protected sections from OneNote. We found no password lock for notes in AFFiNE 0.27.4’s public code, and a request for one is still open.",
+        note: "NoteCraft can’t import password-protected sections. We found no password lock for notes in AFFiNE 0.27.4’s public code, and a request for one is still open.",
       },
       {
         id: "handwriting",
         name: "Write by hand",
         values: ["verified", "verified", "partial"],
         sources: [
-          "https://support.microsoft.com/en-us/office/take-handwritten-notes-in-onenote-0ec88c54-05f3-4cac-b452-9ee62cebbd4c",
+          "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/basic-tasks-in-onenote-on-windows",
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/how-to/draw-with-a-pen.md",
           "https://affine.pro/download",
         ],
@@ -179,9 +178,9 @@ export const onenote: GuideData = {
       {
         id: "search-all",
         name: "Search every notebook at once",
-        values: ["verified", "verified", "verified"],
+        values: ["unknown", "verified", "verified"],
         sources: [
-          "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/search-notes-in-onenote",
+          "",
           "https://github.com/AlienTechSoftware/notecraft",
           "https://affine.pro/download",
         ],
@@ -190,9 +189,9 @@ export const onenote: GuideData = {
       {
         id: "offline",
         name: "Work without the internet",
-        values: ["verified", "verified", "verified"],
+        values: ["unknown", "verified", "verified"],
         sources: [
-          "https://support.microsoft.com/en-us/onenote/onenote-for-mac-help-and-learning/frequently-asked-questions-about-onenote-for-mac",
+          "",
           "https://github.com/AlienTechSoftware/notecraft",
           "https://affine.pro/download",
         ],
@@ -200,20 +199,20 @@ export const onenote: GuideData = {
       {
         id: "history",
         name: "Go back to an older version",
-        values: ["verified", "verified", "verified"],
+        values: ["unknown", "verified", "verified"],
         sources: [
-          "https://support.microsoft.com/en-us/excel/using-office-for-the-web-in-onedrive",
+          "",
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
           "https://affine.pro/pricing",
         ],
-        note: "OneNote shows older versions of a page in a browser. AFFiNE’s free cloud keeps seven days.",
+        note: "AFFiNE’s free cloud keeps seven days.",
       },
       {
         id: "checklists",
         name: "Checklists",
         values: ["verified", "verified", "verified"],
         sources: [
-          "https://support.microsoft.com/en-us/onenote/onenote-for-mac-help-and-learning/use-tags-to-categorize-and-prioritize-notes-in-onenote-for-mac",
+          "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/apply-a-tag-to-a-note-in-onenote",
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
           "https://docs.affine.pro/core-concepts/elements-of-affine/blocks",
         ],
@@ -222,9 +221,9 @@ export const onenote: GuideData = {
       {
         id: "tables",
         name: "Tables",
-        values: ["verified", "verified", "verified"],
+        values: ["unknown", "verified", "verified"],
         sources: [
-          "https://support.microsoft.com/en-us/office/insert-and-format-a-table-in-onenote-for-mac-db2b6f24-f978-4b1a-a13e-77d2257a6744",
+          "",
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
           "https://docs.affine.pro/core-concepts/elements-of-affine/blocks",
         ],
@@ -287,9 +286,9 @@ export const onenote: GuideData = {
   questions: [
     [
       "Is OneNote free?",
-      "Yes, with a Microsoft account, on every device it runs on.",
+      "Yes. OneNote for the web is free with a Microsoft account.",
       "OneNote",
-      "https://onenote.cloud.microsoft/en-us/",
+      "https://www.onenote.com/download",
     ],
     [
       "Can any free app open OneNote files?",
@@ -305,9 +304,9 @@ export const onenote: GuideData = {
     ],
     [
       "Can I export a OneNote notebook from work?",
-      "Yes. In OneNote for Windows, choose File, then Save a Copy. The web version exports whole notebooks from personal accounts only. Ask your employer before you move work notes to a personal account.",
-      "Microsoft’s guide to moving work and school notebooks",
-      "https://support.microsoft.com/en-us/onenote/how-to-transfer-onenote-notebooks-between-accounts",
+      "Not from the web version. Its export works only for notebooks in a personal OneDrive, not ones in a work or school account. Ask your employer before you move work notes to a personal account.",
+      "Microsoft’s notebook export limits",
+      "https://support.microsoft.com/en-us/office/export-and-import-onenote-notebooks-a4b60da5-8f33-464e-b1ba-b95ce540f309",
     ],
     [
       "Is NoteCraft safe for important notes?",
@@ -317,7 +316,7 @@ export const onenote: GuideData = {
     ],
   ],
   takeaway:
-    "**Switch to NoteCraft’s desktop app** if you want your notes as files on your own computer, or need to open old OneNote notebooks. The Store edition keeps edits only until you close the tab. Keep the originals until you trust the copy.\n\n**Switch to AFFiNE** if you’re starting fresh and like to sketch as well as write.\n\n**Who should stay with OneNote?** Stay if you write by hand on a tablet, share notebooks with others or need them on your phone. Stay, too, if your notebooks belong to your school or employer. Even then, export a copy of anything personal while you still can.",
+    "**Switch to NoteCraft’s desktop app** if you want your notes as files on your own computer, or need to open old OneNote notebooks. The Store edition keeps edits only until you close the tab. Keep the originals until you trust the copy.\n\n**Switch to AFFiNE** if you’re starting fresh and like to sketch as well as write.\n\n**Who should stay with OneNote?** Stay if you write by hand or share notebooks with others. If your notebooks belong to your school or employer, check whether you can take a copy before you switch.",
   method:
     "We used NoteCraft 0.0.42 on a Mac with notes of our own. We also ran its import tool on five real course notebooks that students had shared publicly, and opened one of the five in NoteCraft. Because those notebooks belong to other people, we don’t show them. We used AFFiNE in a browser. We haven’t signed in to OneNote, so what we say about it comes from Microsoft’s help pages and the people who use it. The OneNote picture is Microsoft’s own.\n\nEach report is one person describing their own use. They were picked from Hacker News, Bluesky, Apple’s App Store, Linux app store reviews and XDA Developers, so they show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 40 reports about it, and lists of bug reports never count, because people go there when something breaks. Apple’s App Store reviews cover OneNote on Mac, iPhone and iPad and AFFiNE on iPhone and iPad.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
 };
