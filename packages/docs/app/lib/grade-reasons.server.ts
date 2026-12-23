@@ -298,6 +298,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "alternatives/autocad": {
     CADCraft: {
+      Performance: {
+        sentence:
+          "We haven't timed the same drawing edits across these apps yet.",
+        status: "Not tested",
+      },
       Compatibility: {
         sentence:
           "We haven't reopened edited drawings in AutoCAD yet to check whether text, layers and dimensions survive.",
@@ -315,6 +320,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     LibreCAD: {
+      Performance: {
+        sentence:
+          "We haven't timed the same drawing edits across these apps yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for LibreCAD.",
@@ -322,10 +332,22 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     "QCAD Community": {
+      Performance: {
+        sentence:
+          "We haven't timed the same drawing edits across these apps yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about QCAD Community Edition, so we haven’t graded user feedback.",
         status: "Too few reports",
+      },
+    },
+    AutoCAD: {
+      Performance: {
+        sentence:
+          "We haven't timed the same drawing edits across these apps yet.",
+        status: "Not tested",
       },
     },
   },
@@ -2148,6 +2170,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/cadcraft": {
     CADCraft: {
+      Performance: {
+        sentence:
+          "We haven't timed the same drawing edits across these apps yet.",
+        status: "Not tested",
+      },
       Compatibility: {
         sentence:
           "We haven't reopened edited drawings in AutoCAD yet to check whether text, layers and dimensions survive.",
@@ -2162,6 +2189,13 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for CADCraft.",
         status: "Too few reports",
+      },
+    },
+    AutoCAD: {
+      Performance: {
+        sentence:
+          "We haven't timed the same drawing edits across these apps yet.",
+        status: "Not tested",
       },
     },
   },
@@ -2770,10 +2804,22 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/librecad": {
     LibreCAD: {
+      Performance: {
+        sentence:
+          "We haven't timed the same drawing edits across these apps yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for LibreCAD.",
         status: "Too few reports",
+      },
+    },
+    AutoCAD: {
+      Performance: {
+        sentence:
+          "We haven't timed the same drawing edits across these apps yet.",
+        status: "Not tested",
       },
     },
   },
@@ -3387,10 +3433,22 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/qcad": {
     "QCAD Community": {
+      Performance: {
+        sentence:
+          "We haven't timed the same drawing edits across these apps yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about QCAD Community Edition, so we haven’t graded user feedback.",
         status: "Too few reports",
+      },
+    },
+    AutoCAD: {
+      Performance: {
+        sentence:
+          "We haven't timed the same drawing edits across these apps yet.",
+        status: "Not tested",
       },
     },
   },
