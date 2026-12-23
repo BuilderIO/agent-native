@@ -353,8 +353,10 @@ export function useAutoTitleBridge(): void {
             })
             .catch((error: unknown) => {
               if (
-                (error as { errorCode?: unknown })?.errorCode ===
-                "title_request_unsuccessful"
+                typeof error === "object" &&
+                error !== null &&
+                "errorCode" in error &&
+                error.errorCode === "title_request_unsuccessful"
               ) {
                 bumpAiRequestRefresh();
               } else {

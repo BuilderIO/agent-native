@@ -265,12 +265,13 @@ export default defineAction({
       };
     }
 
-    const [transcript] = await db
+    const transcripts = await db
       .select()
       .from(schema.recordingTranscripts)
       .where(eq(schema.recordingTranscripts.recordingId, args.recordingId))
       .limit(1);
 
+    const transcript = transcripts.at(0);
     const transcriptRevision = transcriptContentRevision(transcript);
     if (
       args.automatic &&

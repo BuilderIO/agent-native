@@ -56,7 +56,7 @@ export default defineAction({
       .limit(1);
     if (!rec) throw new Error(`Recording not found: ${args.recordingId}`);
 
-    if (args.onlyIfEmpty && rec.description?.trim()) {
+    if (args.onlyIfEmpty && rec.description.trim()) {
       return {
         updated: false,
         skipped: true,
