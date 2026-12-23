@@ -392,6 +392,30 @@ const lookIs = (page, on) =>
     15_000,
   );
 
+/** Shows the row with the agent picker. VS Code's menus ignore a click in their first 100 ms. */
+async function showControls(page, pane) {
+  const open = () =>
+    pane.locator(".chat-viewpane-container.show-session-controls").count();
+  const entry = page
+    .locator(".monaco-menu .action-label:visible")
+    .filter({ hasText: "Toggle Session Controls" })
+    .first();
+  await until(async () => {
+    if (await open()) return true;
+    try {
+      await pane
+        .locator(".composite.title .codicon-toolbar-more")
+        .first()
+        .click({ timeout: 3000 });
+      await entry.waitFor({ timeout: 1500 });
+      await delay(300);
+      await entry.click({ timeout: 1500 });
+      return await until(open, 2000);
+    } catch {}
+    await page.keyboard.press("Escape");
+  }, 20_000);
+}
+
 async function menu(page) {
   stage = "MENU";
   const word = page
@@ -605,17 +629,7 @@ const cases = {
     const pane = page.locator(".part.auxiliarybar");
     stage = "AGENT";
     const picker = pane.locator(".chat-session-target-picker-item:visible").first();
-    if (!(await picker.isVisible())) {
-      await pane
-        .locator(".composite.title .codicon-toolbar-more")
-        .first()
-        .click();
-      await page
-        .locator(".monaco-menu .action-label:visible")
-        .filter({ hasText: "Toggle Session Controls" })
-        .first()
-        .click();
-    }
+    if (!(await picker.isVisible())) await showControls(page, pane);
     await picker.waitFor();
     const chosen = () =>
       picker.evaluate((el) =>
