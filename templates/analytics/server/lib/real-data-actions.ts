@@ -1177,6 +1177,23 @@ function sqlClaimsMetrics(
       }
       if ((t === "as" || t === "::") && numericType.test(code[i + 1] ?? "")) {
         i++;
+        const modifier = i + 1;
+        if (code[modifier] === "(") {
+          const stop = close.get(modifier);
+          if (
+            stop === undefined ||
+            stop >= end ||
+            tokens[modifier + 1]?.kind !== "number" ||
+            !(
+              stop === modifier + 2 ||
+              (stop === modifier + 4 &&
+                code[modifier + 2] === "," &&
+                tokens[modifier + 3]?.kind === "number")
+            )
+          )
+            return false;
+          i = stop;
+        }
         continue;
       }
       if (
@@ -1193,6 +1210,22 @@ function sqlClaimsMetrics(
   // Each SELECT scans its own list. Jump over a nested SELECT here and visit
   // it in the outer pass, unless it belongs only to a predicate or unused CTE.
   for (let i = 0; i < code.length; i++) {
+    const clause = code[i];
+    if (
+      clause === "where" ||
+      clause === "having" ||
+      clause === "qualify" ||
+      (clause === "on" && code[i - 1] !== "distinct")
+    ) {
+      let cursor = i + 1;
+      for (; cursor < code.length; cursor++) {
+        const next = code[cursor] ?? ";";
+        if (next === ")" || next === "join" || endProjection.test(next)) break;
+        if (next === "(") cursor = close.get(cursor) ?? cursor;
+      }
+      i = cursor - 1;
+      continue;
+    }
     if (code[i] === "(") {
       const before = code[i - 1];
       const unusedCte =

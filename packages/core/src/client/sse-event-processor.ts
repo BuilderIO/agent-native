@@ -2036,38 +2036,24 @@ export function processEvent(
       if (pendingIsActivityPlaceholder) {
         // Move narration ahead of the pending batch together. Moving one card
         // per start would reorder parallel calls by arrival instead of id.
+        const inBatch = (part: ContentPart | undefined) =>
+          part?.type === "text" ||
+          part?.type === "reasoning" ||
+          (part?.type === "tool-call" &&
+            part.activity === true &&
+            part.result === undefined);
         let first = pendingToolCallIndex;
-        while (first > 0) {
-          const previous = content.at(first - 1);
-          if (
-            previous?.type !== "tool-call" ||
-            !previous.activity ||
-            previous.result !== undefined
-          )
-            break;
-          first--;
-        }
+        while (first > 0 && inBatch(content.at(first - 1))) first--;
         let end = pendingToolCallIndex + 1;
-        while (end < content.length) {
-          const next = content.at(end);
-          if (
-            next?.type !== "text" &&
-            !(
-              next?.type === "tool-call" &&
-              next.activity &&
-              next.result === undefined
-            )
-          )
-            break;
-          end++;
-        }
+        while (end < content.length && inBatch(content.at(end))) end++;
         const batch = content.slice(first, end);
-        if (batch.some((part) => part.type === "text")) {
+        const narration = batch.filter((part) => part.type !== "tool-call");
+        if (narration.length > 0) {
           content.splice(
             first,
             batch.length,
-            ...batch.filter((part) => part.type === "text"),
-            ...batch.filter((part) => part.type !== "text"),
+            ...narration,
+            ...batch.filter((part) => part.type === "tool-call"),
           );
         }
       }
