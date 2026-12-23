@@ -359,6 +359,12 @@ export const gradeColumns: (keyof GradeReasons)[] = [
   "Development",
 ];
 
+/** Which edition the Features grade is for, when an app is sold in more than one. */
+const editionNotes: Partial<Record<string, string>> = {
+  "Pixelmator Pro":
+    "We graded version 5.0 of Pixelmator Pro, which comes with Apple’s subscription. We haven’t run the $49.99 one-time app, so it may lack some of these features.", // i18n-ignore: English comparison guides.
+};
+
 function explain(
   product: ProductGrades,
   reasons: GradeReasons = {},
@@ -380,6 +386,13 @@ function explain(
         releaseGradeNotes[product.name]
       )
         return { ...cell, sourceNote: releaseGradeNotes[product.name] };
+      if (
+        grade === "Features" &&
+        cell.value != null &&
+        product.name &&
+        editionNotes[product.name]
+      )
+        return { ...cell, note: editionNotes[product.name] };
       return grade && cell.value == null
         ? { ...cell, reason: missingReason(grade, cell, product, reasons) }
         : cell;
