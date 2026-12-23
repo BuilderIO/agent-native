@@ -765,7 +765,7 @@ export function buildAlternativesPages(
                   ? [
                       "## Performance",
                       "",
-                      "We timed opening, PNG export, saving and blur, but we haven’t graded speed yet. The apps ran in a fixed order, and some times varied by more than 15% from run to run. We haven’t timed saving or blur in Compositor. Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the PSD.",
+                      "We timed opening, PNG export, saving and blur, but we haven’t graded speed. The apps ran in a fixed order, and some times varied by more than 15% from run to run. We haven’t timed saving or blur in Compositor. Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the PSD.",
                       "",
                     ]
                   : []),
