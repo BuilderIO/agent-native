@@ -1,0 +1,4050 @@
+diff --git a/crates/engine/src/catalog.rs b/crates/engine/src/catalog.rs
+index 84a2100..fa22054 100644
+--- a/crates/engine/src/catalog.rs
++++ b/crates/engine/src/catalog.rs
+@@ -111,6 +111,8 @@ pub static MENU: &[MenuItem] = &[
+     m!("View", "Frame outlines", "view.frameOutlines"),
+     // FigCraft's own: the canvas shows sRGB, so Display P3 files can mark what it can't show.
+     m!("View", "Soft-proof sRGB", "view.proofSrgb"),
++    // FigCraft's own: inspect a frame's layers separated in 3D on the canvas.
++    m!("View", "Explode layers", "view.explodeLayers"),
+     m!("View", SEP, ""),
+     m!("View/Panels", "Show/Hide UI", "view.toggleUi"),
+     // Not counted by `parity` (in `OWN`).
+diff --git a/crates/engine/src/cmd/view.rs b/crates/engine/src/cmd/view.rs
+index 762494c..2681c47 100644
+--- a/crates/engine/src/cmd/view.rs
++++ b/crates/engine/src/cmd/view.rs
+@@ -41,6 +41,7 @@ const TOGGLES: &[(&str, Slot, bool)] = &[
+     ("view.maskOutlines", |v| &mut v.mask_outlines, true),
+     ("view.frameOutlines", |v| &mut v.frame_outlines, true),
+     ("view.proofSrgb", |v| &mut v.proof_srgb, false),
++    ("view.explodeLayers", |v| &mut v.explode_layers, false),
+     ("view.snapGeometry", |v| &mut v.snap_geometry, true),
+     ("view.snapObjects", |v| &mut v.snap_objects, true),
+     ("view.snapPixel", |v| &mut v.snap_pixel, true),
+@@ -445,6 +446,13 @@ pub fn specs() -> Vec<CommandSpec> {
+             false,
+             |s, p| { toggle(s, p, "view.proofSrgb") }
+         ),
++        spec!(
++            "view.explodeLayers",
++            "Explode layers",
++            "{on?}  pull the current frame's layers apart in 3D on the canvas without changing the document",
++            false,
++            |s, p| toggle(s, p, "view.explodeLayers")
++        ),
+         spec!("view.snapGeometry", "Snap to geometry", "{on?}", false, |s, p| toggle(s, p, "view.snapGeometry")),
+         spec!("view.snapObjects", "Snap to objects", "{on?}", false, |s, p| toggle(s, p, "view.snapObjects")),
+         spec!("view.snapPixel", "Snap to pixel grid", "{on?}", false, |s, p| toggle(s, p, "view.snapPixel")),
+diff --git a/crates/engine/src/keymap.rs b/crates/engine/src/keymap.rs
+index 4028cac..177c570 100644
+--- a/crates/engine/src/keymap.rs
++++ b/crates/engine/src/keymap.rs
+@@ -235,6 +235,7 @@ pub static KEYS: &[Binding] = &[
+     k(View, "view.prototype", &["Alt+9"]).label("Prototype panel"),
+     k(View, "view.designPrototype", &["Shift+E"]),
+     k(View, "view.devMode", &["Shift+D"]).label("Developer Mode on/off"),
++    k(View, "view.explodeLayers", &["Shift+3"]),
+     k(View, "view.minimize", &["Shift+Cmd+\\"]),
+     k(View, "pref.liveDrag", &["Shift+Cmd+D"]),
+     k(View, "view.nextRegion", &["F6"]).win(&["F6", "Ctrl+F6"]).label("Focus the next region (toolbar, layers, canvas, properties)").both(),
+@@ -445,6 +446,7 @@ pub fn normalize(name: &str) -> Option<(&str, bool)> {
+         "CloseCurlyBracket" | "}" => shifted("]"),
+         "Pipe" | "|" => shifted("\\"),
+         "Exclamationmark" | "!" => shifted("1"),
++        "#" => shifted("3"),
+         "Colon" | ":" => shifted(";"),
+         "\"" => shifted("'"),
+         "_" => shifted("-"),
+diff --git a/crates/engine/src/shortcut_parity_tests.rs b/crates/engine/src/shortcut_parity_tests.rs
+index 3cd0c5b..5dd802e 100644
+--- a/crates/engine/src/shortcut_parity_tests.rs
++++ b/crates/engine/src/shortcut_parity_tests.rs
+@@ -159,6 +159,7 @@ static ROWS: &[Row] = &[
+     doc(View, "Move the keyboard to the toolbar (then the next region)", &["F6"], &["Ctrl+F6"], Bound("view.nextRegion"),
+         "F6 works on Windows and Linux too; F6 and F8 need Fn on many Mac keyboards").reserved("browsers move to the address bar on F6 (web build)"),
+     doc(View, "Move along the toolbar and the layer rows", &["ArrowRight"], &[], Gesture("Move along the toolbar or the layer rows"), ""),
++    pin(View, "view.explodeLayers", &["Shift+3"], &[]),
+     pin(View, "view.rulers", &["Shift+R"], &[]),
+     pin(View, "pref.liveDrag", &["Shift+Cmd+D"], &[]),
+     pin(View, "view.comments", &["Shift+C"], &[]),
+@@ -422,7 +423,7 @@ fn counts_match_the_docs() {
+     let reserved = documented.iter().filter(|r| !r.reserved.is_empty()).count();
+     let pinned = ROWS.len() - documented.len();
+     // docs/ui-parity.md quotes these.
+-    assert_eq!((documented.len(), bound, moved, missing, reserved, pinned), (137, 136, 1, 0, 2, 62));
++    assert_eq!((documented.len(), bound, moved, missing, reserved, pinned), (137, 136, 1, 0, 2, 63));
+ }
+ 
+ #[test]
+diff --git a/crates/engine/src/view_state.rs b/crates/engine/src/view_state.rs
+index bff3195..c8c254b 100644
+--- a/crates/engine/src/view_state.rs
++++ b/crates/engine/src/view_state.rs
+@@ -45,6 +45,10 @@ pub struct ViewState {
+     /// Minimized interface (Shift+Cmd/Ctrl+\): the navigation bar and both sidebars are collapsed
+     /// and the toolbar stays; the right sidebar shows while something is selected.
+     pub ui_minimized: bool,
++    /// Explode the current frame's layers in 3D on the canvas without changing the document.
++    /// A transient inspection mode, never saved.
++    #[serde(skip)]
++    pub explode_layers: bool,
+ }
+ 
+ impl Default for ViewState {
+@@ -76,6 +80,7 @@ impl Default for ViewState {
+             snap_pixel: true,
+             ui_hidden: false,
+             ui_minimized: false,
++            explode_layers: false,
+         }
+     }
+ }
+diff --git a/crates/render/src/explode.rs b/crates/render/src/explode.rs
+new file mode 100644
+index 0000000..5790239
+--- /dev/null
++++ b/crates/render/src/explode.rs
+@@ -0,0 +1,1044 @@
++//! 3D Explode Layers decomposition and plane rasterisation.
++//!
++//! Walks a frame's layer tree in exact paint order (respecting Auto Layout `reverse_z`, masks,
++//! clipping frames, groups, boolean groups, and backdrop blur/glass), slices it into flat
++//! paint-ordered planes with overlap-aware depth tiers, rasterises each plane once into a sharp
++//! premultiplied RGBA pixmap, and builds both a compact alpha hit-mask and a shape-accurate soft
++//! cast-shadow bitmap.
++
++use figcraft_doc::{Document, Node, NodeId, NodeKind};
++use figcraft_geom::{Point, Rect};
++use tiny_skia::{Mask, Paint as TsPaint, Pixmap};
++
++use crate::backdrop::{self, Under};
++use crate::draw::{self, Bounds, Ctx, node_outline, ts_path, ts_transform};
++use crate::{Outline, View, fx, new_pixmap, parent_transform, raster_bounds};
++
++/// Default upper bound on distinct 3D planes so huge frames (hundreds of layers) stay responsive
++/// and visually readable by collapsing the deepest subtrees first.
++pub const DEFAULT_MAX_PLANES: usize = 48;
++
++/// Maximum pixel dimension (width or height) of any single plane texture.
++const MAX_PLANE_TEX_SIDE: u32 = 1536;
++
++/// Maximum pixel dimension for the fast flat-frame fallback proxy.
++const MAX_PROXY_TEX_SIDE: u32 = 1024;
++
++/// Maximum resolution along either axis of a plane's compact alpha hit-mask.
++const HIT_MASK_MAX_SIDE: u32 = 128;
++
++/// Padding in shadow-space pixels around a downsampled silhouette so the blur never clips.
++const SHADOW_PAD: u32 = 12;
++
++/// How a single 3D plane renders itself from the document.
++#[derive(Clone, Debug)]
++pub enum PlaneRender {
++    /// Only this container's own fills, strokes and effects (its children are skipped).
++    Shell(NodeId),
++    /// This node and its entire subtree drawn atomically (leaf, boolean op, or collapsed group).
++    Subtree(NodeId),
++    /// A mask node together with the siblings it masks inside `parent`, drawn atomically.
++    MaskRun { parent: NodeId, mask: NodeId, content: Vec<NodeId> },
++    /// Multiple overflow sibling nodes combined into one plane when a flat container exceeds the
++    /// plane budget.
++    Batch(Vec<NodeId>),
++    /// Mixed overflow planes (e.g. mask runs or distinct clip chains) composited in paint order.
++    Composite(Vec<PlaneSpec>),
++}
++
++/// Metadata for one plane in an exploded frame, before rasterisation.
++#[derive(Clone, Debug)]
++pub struct PlaneSpec {
++    /// Real layer id selected when this plane is clicked.
++    pub pick_id: NodeId,
++    /// Display name for hover badges.
++    pub name: String,
++    /// True when the layer belongs to a component, component set, or instance.
++    pub is_component: bool,
++    /// Hierarchy depth from the target frame (0 = root frame shell).
++    pub tree_depth: u32,
++    /// Final elevation tier after overlap-aware Z separation.
++    pub z_level: u32,
++    /// How this plane is rasterised.
++    pub render: PlaneRender,
++    /// Tight page-space paint bounds (including drop shadows/blurs, clipped by ancestors).
++    pub world_bounds: Rect,
++    /// Node box in page space (clipped by ancestors), used for overlap tests.
++    pub pick_bounds: Rect,
++    /// Oriented node corners in page space (for exact 3D hover outlines even on rotated layers).
++    pub pick_quad: [Point; 4],
++    /// Ancestor frames with `clip == true`, outer to inner.
++    pub clip_ancestors: Vec<NodeId>,
++    /// Accumulated opacity from transparent elided wrapper containers.
++    pub opacity_scale: f32,
++    /// True when the plane itself carries a visible `BackgroundBlur` or `Glass` effect.
++    pub has_backdrop: bool,
++}
++
++/// Complete decomposition of a frame into paint-ordered 3D planes.
++#[derive(Clone, Debug)]
++pub struct ExplodePlan {
++    pub root: NodeId,
++    pub frame_bounds: Rect,
++    pub planes: Vec<PlaneSpec>,
++    pub total_layers: usize,
++    pub collapsed_subtrees: usize,
++    pub max_z: u32,
++}
++
++/// Compact downsampled alpha mask for pixel-accurate hover/click pass-through on transparent areas.
++#[derive(Clone, Debug)]
++pub struct HitMask {
++    width: u32,
++    height: u32,
++    alpha: Vec<u8>,
++}
++
++impl HitMask {
++    /// Build a compact hit-mask from a premultiplied RGBA pixmap, taking max alpha per cell so thin
++    /// strokes and glyphs remain clickable.
++    pub fn from_pixmap(pix: &Pixmap) -> Self {
++        let (pw, ph) = (pix.width().max(1), pix.height().max(1));
++        let scale = (pw.max(ph) as f64 / f64::from(HIT_MASK_MAX_SIDE)).max(1.0);
++        let width = ((f64::from(pw) / scale).ceil() as u32).clamp(1, HIT_MASK_MAX_SIDE);
++        let height = ((f64::from(ph) / scale).ceil() as u32).clamp(1, HIT_MASK_MAX_SIDE);
++        let mut alpha = vec![0u8; (width as usize).saturating_mul(height as usize)];
++        let data = pix.data();
++        for y in 0..ph {
++            let gy = ((u64::from(y) * u64::from(height)) / u64::from(ph)) as usize;
++            let row = (y as usize) * (pw as usize) * 4;
++            for x in 0..pw {
++                let a = data.get(row + (x as usize) * 4 + 3).copied().unwrap_or(0);
++                if a == 0 {
++                    continue;
++                }
++                let gx = ((u64::from(x) * u64::from(width)) / u64::from(pw)) as usize;
++                if let Some(cell) = alpha.get_mut(gy * width as usize + gx) {
++                    *cell = (*cell).max(a);
++                }
++            }
++        }
++        Self { width, height, alpha }
++    }
++
++    /// True if `(u, v)` in `[0, 1]^2` (or its 1-cell neighbourhood) contains visible pixels.
++    pub fn hit(&self, u: f32, v: f32) -> bool {
++        if !(0.0..=1.0).contains(&u) || !(0.0..=1.0).contains(&v) {
++            return false;
++        }
++        let cx = ((u * self.width as f32).floor() as i32).clamp(0, self.width as i32 - 1);
++        let cy = ((v * self.height as f32).floor() as i32).clamp(0, self.height as i32 - 1);
++        for dy in -1..=1 {
++            let y = cy + dy;
++            if y < 0 || y >= self.height as i32 {
++                continue;
++            }
++            for dx in -1..=1 {
++                let x = cx + dx;
++                if x < 0 || x >= self.width as i32 {
++                    continue;
++                }
++                let idx = (y as usize) * (self.width as usize) + (x as usize);
++                if self.alpha.get(idx).copied().unwrap_or(0) >= 12 {
++                    return true;
++                }
++            }
++        }
++        false
++    }
++}
++
++/// Blurred shadow silhouette for a lifted plane, ready to project onto the base plane.
++pub struct ShadowBitmap {
++    pub pixmap: Pixmap,
++    pub world_bounds: Rect,
++}
++
++/// One rasterised 3D plane ready for texture upload.
++pub struct RasterizedPlane {
++    pub spec: PlaneSpec,
++    pub pixmap: Pixmap,
++    pub hit_mask: HitMask,
++    pub shadow: Option<ShadowBitmap>,
++}
++
++/// Choose the frame to explode on `page`: the top-level frame containing the current selection,
++/// else the top-level frame closest to `view_center`, else `page` itself when it holds loose layers.
++pub fn target_frame(doc: &Document, page: NodeId, selection: &[NodeId], view_center: Point) -> Option<NodeId> {
++    if let Some(&first) = selection.first()
++        && let Some(board) = top_frame_of(doc, page, first)
++    {
++        return Some(board);
++    }
++    let boards = top_frames(doc, page);
++    if let Some(hit) = boards.iter().copied().find(|id| doc.world_bounds(*id).is_some_and(|b| b.contains(view_center))) {
++        return Some(hit);
++    }
++    if let Some(nearest) = boards.into_iter().min_by(|a, b| {
++        let da = doc.world_bounds(*a).map_or(f64::INFINITY, |r| (r.center() - view_center).hypot2());
++        let db = doc.world_bounds(*b).map_or(f64::INFINITY, |r| (r.center() - view_center).hypot2());
++        da.total_cmp(&db)
++    }) {
++        return Some(nearest);
++    }
++    doc.node(page).filter(|p| !p.children.is_empty()).map(|_| page)
++}
++
++/// Top-level visible frame-like boards on `page` (including frames directly inside visible sections).
++fn top_frames(doc: &Document, page: NodeId) -> Vec<NodeId> {
++    let mut out = Vec::new();
++    let Some(p) = doc.node(page) else { return out };
++    for &c in &p.children {
++        let Some(n) = doc.node(c).filter(|n| n.visible) else { continue };
++        if n.kind.is_frame_like() {
++            out.push(c);
++        } else if matches!(n.kind, NodeKind::Section { .. }) && !n.hides_contents() {
++            for &sc in &n.children {
++                if doc.node(sc).is_some_and(|sn| sn.visible && sn.kind.is_frame_like()) {
++                    out.push(sc);
++                }
++            }
++        }
++    }
++    out
++}
++
++/// Climb from `id` to the highest frame-like ancestor on `page` (stopping below `page` and sections).
++fn top_frame_of(doc: &Document, page: NodeId, id: NodeId) -> Option<NodeId> {
++    let mut cur = id;
++    let mut best = None;
++    for _ in 0..256 {
++        let n = doc.node(cur)?;
++        if cur == page {
++            return best;
++        }
++        if n.kind.is_frame_like() {
++            best = Some(cur);
++        }
++        let Some(parent) = n.parent else { break };
++        if doc.node(parent).is_some_and(|p| p.is_page() || matches!(p.kind, NodeKind::Section { .. })) {
++            return best;
++        }
++        cur = parent;
++    }
++    best
++}
++
++/// Decompose `root` into paint-ordered 3D planes, staying within `max_planes` by collapsing the
++/// deepest subtrees first when a frame contains hundreds of layers.
++pub fn collect_planes(doc: &Document, root: NodeId, max_planes: usize) -> Option<ExplodePlan> {
++    let max_planes = max_planes.max(2);
++    let root_node = doc.node(root)?;
++    let total_layers = count_visible_layers(doc, root);
++    let initial = collect_with_depth(doc, root, usize::MAX);
++    let (mut planes, mut collapsed_subtrees) = if initial.0.len() <= max_planes {
++        initial
++    } else {
++        let max_seen = initial.0.iter().map(|p| p.tree_depth as usize).max().unwrap_or(1);
++        let mut chosen = initial;
++        for d in (1..=max_seen.min(12)).rev() {
++            let attempt = collect_with_depth(doc, root, d);
++            let fits = attempt.0.len() <= max_planes;
++            chosen = attempt;
++            if fits {
++                break;
++            }
++        }
++        chosen
++    };
++    if planes.len() > max_planes {
++        let merged = compact_overflow(&mut planes, max_planes);
++        collapsed_subtrees += merged;
++    }
++    assign_z_levels(&mut planes);
++    planes.sort_by_key(|plane| plane.z_level);
++    let max_z = planes.iter().map(|p| p.z_level).max().unwrap_or(0);
++    let frame_bounds = if root_node.is_page() {
++        planes.iter().map(|p| p.pick_bounds).reduce(|a, b| a.union(b))?
++    } else {
++        doc.world_bounds(root).or_else(|| planes.iter().map(|p| p.pick_bounds).reduce(|a, b| a.union(b)))?
++    };
++    Some(ExplodePlan { root, frame_bounds, planes, total_layers, collapsed_subtrees, max_z })
++}
++
++fn count_visible_layers(doc: &Document, root: NodeId) -> usize {
++    let mut count = 0usize;
++    let mut stack = vec![root];
++    while let Some(id) = stack.pop() {
++        let Some(n) = doc.node(id).filter(|n| n.visible && n.opacity > 0.0) else { continue };
++        if !n.is_page() {
++            count += 1;
++        }
++        if !n.hides_contents() {
++            stack.extend(n.children.iter().copied());
++        }
++    }
++    count
++}
++
++struct WalkCtx<'a> {
++    doc: &'a Document,
++    collapse_depth: usize,
++    planes: Vec<PlaneSpec>,
++    collapsed: usize,
++}
++
++fn collect_with_depth(doc: &Document, root: NodeId, collapse_depth: usize) -> (Vec<PlaneSpec>, usize) {
++    let mut w = WalkCtx { doc, collapse_depth, planes: Vec::new(), collapsed: 0 };
++    let Some(n) = doc.node(root) else { return (w.planes, 0) };
++    if n.is_page() {
++        let mut clips = Vec::new();
++        walk_children(&mut w, n, 0, &mut clips, 1.0);
++        return (w.planes, w.collapsed);
++    }
++    let mut clips = Vec::new();
++    let has_shell = has_own_surface(n) || n.children.is_empty();
++    let child_depth = if has_shell {
++        push_shell(&mut w, n, 0, &clips, 1.0);
++        1
++    } else {
++        0
++    };
++    if n.clip {
++        clips.push(n.id);
++    }
++    walk_children(&mut w, n, child_depth, &mut clips, n.opacity.clamp(0.0, 1.0));
++    (w.planes, w.collapsed)
++}
++
++fn has_own_surface(n: &Node) -> bool {
++    n.fills.iter().any(|f| f.visible && f.opacity > 0.0) || n.has_visible_stroke() || n.effects.iter().any(|e| e.visible)
++}
++
++fn is_component_like(doc: &Document, id: NodeId) -> bool {
++    let mut cur = Some(id);
++    for _ in 0..64 {
++        let Some(c) = cur else { return false };
++        let Some(n) = doc.node(c) else { return false };
++        if matches!(n.kind, NodeKind::Component { .. } | NodeKind::ComponentSet { .. } | NodeKind::Instance { .. }) {
++            return true;
++        }
++        cur = n.parent;
++    }
++    false
++}
++
++fn layer_name(n: &Node) -> String {
++    if n.name.trim().is_empty() { n.kind.label().to_string() } else { n.name.clone() }
++}
++
++fn clip_rect_by_ancestors(doc: &Document, mut r: Rect, clips: &[NodeId]) -> Option<Rect> {
++    for &cid in clips {
++        if let Some(cb) = doc.world_bounds(cid) {
++            r = r.intersect(cb);
++            if r.width() <= 0.1 || r.height() <= 0.1 {
++                return None;
++            }
++        }
++    }
++    Some(r)
++}
++
++fn own_shell_bounds(doc: &Document, n: &Node) -> Option<Rect> {
++    let base = doc.world_bounds(n.id)?;
++    let sc = doc.world_transform(n.id).determinant().abs().sqrt();
++    let sc = if sc.is_finite() && sc > 0.0 { sc } else { 1.0 };
++    let stroke_pad = if n.has_visible_stroke() { n.stroke.weight.max(0.0) * sc } else { 0.0 };
++    let m = (draw::effect_margin(n).abs() * sc + stroke_pad).min(256.0);
++    Some(base.inflate(m, m))
++}
++
++fn node_pick_quad(doc: &Document, id: NodeId, fallback: Rect) -> [Point; 4] {
++    let Some(n) = doc.node(id) else {
++        return [
++            Point::new(fallback.x0, fallback.y0),
++            Point::new(fallback.x1, fallback.y0),
++            Point::new(fallback.x1, fallback.y1),
++            Point::new(fallback.x0, fallback.y1),
++        ];
++    };
++    let w = doc.world_transform(id);
++    [w * Point::new(0.0, 0.0), w * Point::new(n.width, 0.0), w * Point::new(n.width, n.height), w * Point::new(0.0, n.height)]
++}
++
++fn push_shell(w: &mut WalkCtx<'_>, n: &Node, depth: u32, clips: &[NodeId], opacity_scale: f32) {
++    let Some(pick_raw) = w.doc.world_bounds(n.id) else { return };
++    let Some(pick_bounds) = clip_rect_by_ancestors(w.doc, pick_raw, clips) else { return };
++    let paint_raw = own_shell_bounds(w.doc, n).unwrap_or(pick_raw);
++    let Some(world_bounds) = clip_rect_by_ancestors(w.doc, paint_raw, clips) else { return };
++    let pick_quad = if clips.is_empty() {
++        node_pick_quad(w.doc, n.id, pick_bounds)
++    } else {
++        [
++            Point::new(pick_bounds.x0, pick_bounds.y0),
++            Point::new(pick_bounds.x1, pick_bounds.y0),
++            Point::new(pick_bounds.x1, pick_bounds.y1),
++            Point::new(pick_bounds.x0, pick_bounds.y1),
++        ]
++    };
++    w.planes.push(PlaneSpec {
++        pick_id: n.id,
++        name: layer_name(n),
++        is_component: is_component_like(w.doc, n.id),
++        tree_depth: depth,
++        z_level: depth,
++        render: PlaneRender::Shell(n.id),
++        world_bounds,
++        pick_bounds,
++        pick_quad,
++        clip_ancestors: clips.to_vec(),
++        opacity_scale,
++        has_backdrop: backdrop::has_effects(n),
++    });
++}
++
++fn push_subtree(w: &mut WalkCtx<'_>, n: &Node, depth: u32, clips: &[NodeId], opacity_scale: f32) {
++    let Some(pick_raw) = w.doc.world_bounds(n.id).or_else(|| w.doc.world_render_bounds(n.id)) else { return };
++    let Some(pick_bounds) = clip_rect_by_ancestors(w.doc, pick_raw, clips) else { return };
++    let paint_raw = raster_bounds(w.doc, n.id).unwrap_or(pick_raw);
++    let Some(world_bounds) = clip_rect_by_ancestors(w.doc, paint_raw, clips) else { return };
++    let unclipped_inside = pick_bounds == pick_raw;
++    let pick_quad = if unclipped_inside {
++        node_pick_quad(w.doc, n.id, pick_bounds)
++    } else {
++        [
++            Point::new(pick_bounds.x0, pick_bounds.y0),
++            Point::new(pick_bounds.x1, pick_bounds.y0),
++            Point::new(pick_bounds.x1, pick_bounds.y1),
++            Point::new(pick_bounds.x0, pick_bounds.y1),
++        ]
++    };
++    w.planes.push(PlaneSpec {
++        pick_id: n.id,
++        name: layer_name(n),
++        is_component: is_component_like(w.doc, n.id),
++        tree_depth: depth,
++        z_level: depth,
++        render: PlaneRender::Subtree(n.id),
++        world_bounds,
++        pick_bounds,
++        pick_quad,
++        clip_ancestors: clips.to_vec(),
++        opacity_scale,
++        has_backdrop: backdrop::has_effects(n),
++    });
++}
++
++fn walk_children(w: &mut WalkCtx<'_>, parent: &Node, depth: u32, clips: &mut Vec<NodeId>, opacity_scale: f32) {
++    let kids = &parent.children;
++    let nodes: Vec<Option<&Node>> = kids.iter().map(|c| w.doc.node(*c)).collect();
++    let reverse_z = parent.layout.as_ref().is_some_and(|l| l.reverse_z);
++    for run in Document::paint_runs_of(&nodes, reverse_z) {
++        let (Some(&first_id), Some(Some(first))) = (kids.get(run.start), nodes.get(run.start)) else { continue };
++        if !first.visible || first.opacity <= 0.0 {
++            continue;
++        }
++        if first.is_mask {
++            let content: Vec<NodeId> = kids
++                .get(run.start + 1..run.end)
++                .unwrap_or(&[])
++                .iter()
++                .copied()
++                .filter(|id| w.doc.node(*id).is_some_and(|cn| cn.visible && cn.opacity > 0.0))
++                .collect();
++            push_mask_run(w, parent.id, first_id, content, depth, clips, opacity_scale);
++        } else {
++            walk_node(w, first, depth, clips, opacity_scale);
++        }
++    }
++}
++
++fn push_mask_run(w: &mut WalkCtx<'_>, parent: NodeId, mask: NodeId, content: Vec<NodeId>, depth: u32, clips: &[NodeId], opacity_scale: f32) {
++    let pick_id = content.last().copied().unwrap_or(mask);
++    let Some(pick_node) = w.doc.node(pick_id) else { return };
++    let mask_bounds = w.doc.world_bounds(mask).or_else(|| raster_bounds(w.doc, mask));
++    let Some(mask_rect) = mask_bounds else { return };
++    let Some(pick_bounds) = clip_rect_by_ancestors(w.doc, mask_rect, clips) else { return };
++    let paint_raw = raster_bounds(w.doc, mask).unwrap_or(mask_rect);
++    let Some(world_bounds) = clip_rect_by_ancestors(w.doc, paint_raw, clips) else { return };
++    let pick_quad = [
++        Point::new(pick_bounds.x0, pick_bounds.y0),
++        Point::new(pick_bounds.x1, pick_bounds.y0),
++        Point::new(pick_bounds.x1, pick_bounds.y1),
++        Point::new(pick_bounds.x0, pick_bounds.y1),
++    ];
++    w.planes.push(PlaneSpec {
++        pick_id,
++        name: layer_name(pick_node),
++        is_component: is_component_like(w.doc, pick_id),
++        tree_depth: depth,
++        z_level: depth,
++        render: PlaneRender::MaskRun { parent, mask, content },
++        world_bounds,
++        pick_bounds,
++        pick_quad,
++        clip_ancestors: clips.to_vec(),
++        opacity_scale,
++        has_backdrop: false,
++    });
++}
++
++fn walk_node(w: &mut WalkCtx<'_>, n: &Node, depth: u32, clips: &mut Vec<NodeId>, opacity_scale: f32) {
++    if !n.visible || n.opacity <= 0.0 || n.hides_contents() {
++        return;
++    }
++    let atomic = matches!(n.kind, NodeKind::BooleanOp { .. }) || n.children.is_empty() || !n.kind.is_container();
++    if atomic {
++        if !n.draws_nothing() {
++            push_subtree(w, n, depth, clips, opacity_scale);
++        }
++        return;
++    }
++    // A Group with its own effects (e.g. group drop shadow or layer blur) stays atomic so the
++    // effect isn't lost or duplicated across children.
++    let group_with_fx = matches!(n.kind, NodeKind::Group) && n.effects.iter().any(|e| e.visible);
++    if group_with_fx || depth as usize >= w.collapse_depth {
++        if depth as usize >= w.collapse_depth {
++            w.collapsed += 1;
++        }
++        push_subtree(w, n, depth, clips, opacity_scale);
++        return;
++    }
++    let next_opacity = opacity_scale * n.opacity.clamp(0.0, 1.0);
++    let has_shell = !matches!(n.kind, NodeKind::Group) && has_own_surface(n);
++    let child_depth = if has_shell {
++        push_shell(w, n, depth, clips, opacity_scale);
++        depth + 1
++    } else {
++        depth
++    };
++    let pushed_clip = n.clip;
++    if pushed_clip {
++        clips.push(n.id);
++    }
++    walk_children(w, n, child_depth, clips, next_opacity);
++    if pushed_clip {
++        clips.pop();
++    }
++}
++
++/// If a very flat container still has more planes than `max_planes`, merge consecutive excess
++/// `Subtree` planes at the same depth into `Batch` planes so no visible layer disappears.
++fn compact_overflow(planes: &mut Vec<PlaneSpec>, max_planes: usize) -> usize {
++    // Accumulate from the right, but append in reverse order so a long run
++    // of flat siblings takes linear time instead of copying a growing batch.
++    let mut merged = 0usize;
++    while planes.len() > max_planes {
++        let Some(pos) = (1..planes.len()).rev().find(|&i| {
++            planes[i].tree_depth == planes[i - 1].tree_depth
++                && planes[i].opacity_scale == planes[i - 1].opacity_scale
++                && !planes[i].has_backdrop
++                && !planes[i - 1].has_backdrop
++                && planes[i].clip_ancestors == planes[i - 1].clip_ancestors
++                && matches!(planes[i].render, PlaneRender::Subtree(_) | PlaneRender::Batch(_))
++                && matches!(planes[i - 1].render, PlaneRender::Subtree(_) | PlaneRender::Batch(_))
++        }) else {
++            break;
++        };
++        let right = planes.remove(pos);
++        if let Some(left) = planes.get_mut(pos - 1) {
++            let mut ids = match right.render {
++                PlaneRender::Subtree(id) => vec![id],
++                PlaneRender::Batch(v) => v,
++                _ => continue,
++            };
++            match std::mem::replace(&mut left.render, PlaneRender::Batch(Vec::new())) {
++                PlaneRender::Subtree(id) => ids.push(id),
++                PlaneRender::Batch(v) => ids.extend(v),
++                _ => {}
++            }
++            left.render = PlaneRender::Batch(ids);
++            left.world_bounds = left.world_bounds.union(right.world_bounds);
++            left.pick_bounds = left.pick_bounds.union(right.pick_bounds);
++            let b = left.pick_bounds;
++            left.pick_quad = [Point::new(b.x0, b.y0), Point::new(b.x1, b.y0), Point::new(b.x1, b.y1), Point::new(b.x0, b.y1)];
++            merged += 1;
++        }
++    }
++    for plane in planes.iter_mut() {
++        if let PlaneRender::Batch(ids) = &mut plane.render {
++            ids.reverse();
++        }
++    }
++    // Mixed mask runs and clipping chains cannot share a plain node batch.
++    // Keep their individual paint semantics and combine only the final pixels.
++    if planes.len() > max_planes {
++        let tail = planes.split_off(max_planes - 1);
++        if let Some(mut group) = tail.first().cloned() {
++            merged += tail.len().saturating_sub(1);
++            for plane in tail.iter().skip(1) {
++                group.world_bounds = group.world_bounds.union(plane.world_bounds);
++                group.pick_bounds = group.pick_bounds.union(plane.pick_bounds);
++            }
++            let b = group.pick_bounds;
++            group.pick_quad = [Point::new(b.x0, b.y0), Point::new(b.x1, b.y0), Point::new(b.x1, b.y1), Point::new(b.x0, b.y1)];
++            group.clip_ancestors.clear();
++            group.opacity_scale = 1.0;
++            group.render = PlaneRender::Composite(tail);
++            planes.push(group);
++        }
++    }
++    merged
++}
++
++/// Assign elevation tiers: preserve hierarchy depth while ensuring any plane painted later whose
++/// 2D bounds overlap an earlier plane rises strictly above it.
++fn assign_z_levels(planes: &mut [PlaneSpec]) {
++    for i in 0..planes.len() {
++        let mut z = planes[i].tree_depth;
++        let cur = shrink_rect(planes[i].pick_bounds, 0.5);
++        for earlier in &planes[..i] {
++            let prev = shrink_rect(earlier.pick_bounds, 0.5);
++            if rects_overlap(cur, prev) {
++                z = z.max(earlier.z_level + 1);
++            }
++        }
++        planes[i].z_level = z;
++    }
++}
++
++fn shrink_rect(r: Rect, by: f64) -> Rect {
++    let dx = by.min(r.width() * 0.25);
++    let dy = by.min(r.height() * 0.25);
++    Rect::new(r.x0 + dx, r.y0 + dy, r.x1 - dx, r.y1 - dy)
++}
++
++fn rects_overlap(a: Rect, b: Rect) -> bool {
++    a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0
++}
++
++/// Render the whole flat target frame into one transparent-background pixmap (fast fallback proxy
++/// when the canvas does not already hold a clean texture covering `frame_bounds`).
++pub fn render_flat_frame(doc: &Document, root: NodeId, frame_bounds: Rect, scale: f64, dark_sections: bool) -> Option<(Pixmap, Rect)> {
++    let base_scale = if scale.is_finite() && scale > 0.0 { scale.clamp(0.5, 2.0) } else { 1.0 };
++    let bounds = raster_bounds(doc, root).map_or(frame_bounds, |rb| rb.union(frame_bounds));
++    let pad = 2.0 / base_scale;
++    let padded = bounds.inflate(pad, pad);
++    let bw = padded.width().max(1.0);
++    let bh = padded.height().max(1.0);
++    let cap_scale = (f64::from(MAX_PROXY_TEX_SIDE) / bw.max(bh)).min(base_scale);
++    let width = ((bw * cap_scale).ceil() as u32).clamp(1, MAX_PROXY_TEX_SIDE);
++    let height = ((bh * cap_scale).ceil() as u32).clamp(1, MAX_PROXY_TEX_SIDE);
++    let view = View { origin: (padded.x0, padded.y0), scale: cap_scale, width, height };
++    let ids: Vec<NodeId> = match doc.node(root) {
++        Some(n) if n.is_page() => n.children.clone(),
++        Some(_) => vec![root],
++        None => return None,
++    };
++    let pix = render_nodes_with_skip_and_under(doc, &ids, &[], &view, dark_sections, None)?;
++    Some((pix, view.page_rect()))
++}
++
++/// Rasterise every plane in `plan` at `scale` device pixels per page unit.
++/// On native targets, fans out across the renderer's 8 MiB `RENDER_STACK` pool so multi-core
++/// machines prepare all planes quickly while the flat proxy is already tilting.
++pub fn rasterize_plan(doc: &Document, plan: &ExplodePlan, scale: f64, dark_sections: bool) -> Vec<RasterizedPlane> {
++    let base_scale = if scale.is_finite() && scale > 0.0 { scale.clamp(1.0, 3.0) } else { 2.0 };
++    #[cfg(not(target_arch = "wasm32"))]
++    {
++        use rayon::prelude::{IntoParallelRefIterator, ParallelIterator};
++        if plan.planes.len() > 2
++            && let Some(pool) = crate::band_pool()
++        {
++            return pool.install(|| {
++                plan.planes.par_iter().filter_map(|spec| rasterize_single_plane(doc, plan.root, spec, base_scale, dark_sections)).collect()
++            });
++        }
++    }
++    let mut out = Vec::with_capacity(plan.planes.len());
++    for spec in &plan.planes {
++        if let Some(rp) = rasterize_single_plane(doc, plan.root, spec, base_scale, dark_sections) {
++            out.push(rp);
++        }
++    }
++    out
++}
++
++/// Rasterise one `PlaneSpec` belonging to `root` (also used for incremental wasm32 preparation).
++pub fn rasterize_single_plane(doc: &Document, root: NodeId, spec: &PlaneSpec, base_scale: f64, dark_sections: bool) -> Option<RasterizedPlane> {
++    let roots = [root];
++    rasterize_plane(doc, &roots, spec, base_scale, dark_sections)
++}
++
++fn rasterize_plane(doc: &Document, roots: &[NodeId], spec: &PlaneSpec, base_scale: f64, dark_sections: bool) -> Option<RasterizedPlane> {
++    let pad = 2.0 / base_scale;
++    let padded = spec.world_bounds.inflate(pad, pad);
++    let bw = padded.width().max(1.0);
++    let bh = padded.height().max(1.0);
++    let cap_scale = (f64::from(MAX_PLANE_TEX_SIDE) / bw.max(bh)).min(base_scale);
++    let scale = cap_scale;
++    let width = ((bw * scale).ceil() as u32).clamp(1, MAX_PLANE_TEX_SIDE);
++    let height = ((bh * scale).ceil() as u32).clamp(1, MAX_PLANE_TEX_SIDE);
++    let view = View { origin: (padded.x0, padded.y0), scale, width, height };
++
++    let mut pix = render_plane_pixels(doc, roots, spec, &view, dark_sections)?;
++    if spec.opacity_scale < 0.999 {
++        scale_pixmap_opacity(&mut pix, spec.opacity_scale.clamp(0.0, 1.0));
++    }
++    apply_clip_ancestors(doc, &spec.clip_ancestors, &view, &mut pix);
++
++    let hit_mask = HitMask::from_pixmap(&pix);
++    let shadow = if spec.z_level > 0 { build_soft_shadow(&pix, &view) } else { None };
++    let mut updated = spec.clone();
++    updated.world_bounds = view.page_rect();
++    Some(RasterizedPlane { spec: updated, pixmap: pix, hit_mask, shadow })
++}
++
++fn render_plane_pixels(doc: &Document, roots: &[NodeId], spec: &PlaneSpec, view: &View, dark_sections: bool) -> Option<Pixmap> {
++    match &spec.render {
++        PlaneRender::Shell(id) => {
++            if spec.has_backdrop {
++                let mut tmp = doc.clone();
++                if let Some(n) = tmp.node_mut(*id) {
++                    n.children.clear();
++                }
++                return render_plane_with_backdrop(&tmp, roots, *id, view, dark_sections);
++            }
++            let skip = doc.node(*id).map(|n| n.children.clone()).unwrap_or_default();
++            render_nodes_with_skip_and_under(doc, &[*id], &skip, view, dark_sections, None)
++        }
++        PlaneRender::Subtree(id) => {
++            if spec.has_backdrop {
++                return render_plane_with_backdrop(doc, roots, *id, view, dark_sections);
++            }
++            render_nodes_with_skip_and_under(doc, &[*id], &[], view, dark_sections, None)
++        }
++        PlaneRender::MaskRun { parent, mask, content } => {
++            let mut tmp = doc.clone();
++            if let Some(p) = tmp.node_mut(*parent) {
++                p.fills.clear();
++                p.strokes.clear();
++                p.effects.clear();
++                p.clip = false;
++                p.opacity = 1.0;
++                p.blend = figcraft_color::BlendMode::Normal;
++                let mut kids = Vec::with_capacity(1 + content.len());
++                kids.push(*mask);
++                kids.extend(content.iter().copied());
++                p.children = kids;
++            }
++            render_nodes_with_skip_and_under(&tmp, &[*parent], &[], view, dark_sections, None)
++        }
++        PlaneRender::Composite(parts) => {
++            let mut result = new_pixmap(view.width, view.height)?;
++            for part in parts {
++                let mut pixels = render_plane_pixels(doc, roots, part, view, dark_sections)?;
++                if part.opacity_scale < 0.999 {
++                    scale_pixmap_opacity(&mut pixels, part.opacity_scale);
++                }
++                apply_clip_ancestors(doc, &part.clip_ancestors, view, &mut pixels);
++                result.draw_pixmap(0, 0, pixels.as_ref(), &tiny_skia::PixmapPaint::default(), tiny_skia::Transform::identity(), None);
++            }
++            Some(result)
++        }
++        PlaneRender::Batch(ids) => render_nodes_with_skip_and_under(doc, ids, &[], view, dark_sections, None),
++    }
++}
++
++/// Render a layer with visible `BackgroundBlur` / `Glass` effects by first capturing what lies
++/// beneath it on `roots` and feeding that surface via `Under`.
++fn render_plane_with_backdrop(doc: &Document, roots: &[NodeId], id: NodeId, view: &View, dark_sections: bool) -> Option<Pixmap> {
++    let n = doc.node(id)?;
++    let pad = backdrop::pad(n, view.scale);
++    let p = f64::from(pad) / view.scale.max(1e-9);
++    let around = View {
++        origin: (view.origin.0 - p, view.origin.1 - p),
++        scale: view.scale,
++        width: view.width.saturating_add(pad.saturating_mul(2)),
++        height: view.height.saturating_add(pad.saturating_mul(2)),
++    };
++    let back = backdrop::render_beneath(doc, roots, id, &around)?;
++    let mut tmp = doc.clone();
++    tmp.node_mut(id)?.is_mask = false;
++    let at = i32::try_from(pad).ok()?;
++    let under = Under::new(&back, (at, at), None);
++    render_nodes_with_skip_and_under(&tmp, &[id], &[], view, dark_sections, Some(&under))
++}
++
++fn render_nodes_with_skip_and_under(
++    doc: &Document,
++    ids: &[NodeId],
++    skip: &[NodeId],
++    view: &View,
++    dark_sections: bool,
++    under: Option<&Under<'_>>,
++) -> Option<Pixmap> {
++    let mut pix = new_pixmap(view.width, view.height)?;
++    let bounds = Bounds::default();
++    let ctx = Ctx {
++        doc,
++        scale: view.scale,
++        outline_mode: false,
++        outline: Outline::default(),
++        outlined: &[],
++        skip,
++        lod: false,
++        preview: false,
++        magnified_image_pixels: false,
++        under,
++        time: 0.0,
++        casting: false,
++        dark_sections,
++        bounds: &bounds,
++    };
++    let vxf = view.transform();
++    for &id in ids {
++        draw::draw_node(&ctx, &mut pix, id, vxf * parent_transform(doc, id), 0);
++    }
++    Some(pix)
++}
++
++fn scale_pixmap_opacity(pix: &mut Pixmap, opacity: f32) {
++    let factor = (opacity.clamp(0.0, 1.0) * 255.0).round() as u32;
++    for px in pix.data_mut().chunks_exact_mut(4) {
++        for c in px.iter_mut() {
++            *c = ((u32::from(*c) * factor + 127) / 255) as u8;
++        }
++    }
++}
++
++fn apply_clip_ancestors(doc: &Document, clips: &[NodeId], view: &View, pix: &mut Pixmap) {
++    if clips.is_empty() {
++        return;
++    }
++    let (w, h) = (pix.width(), pix.height());
++    let vxf = view.transform();
++    for &cid in clips {
++        let Some(node) = doc.node(cid) else { continue };
++        let Some((outline, rule)) = node_outline(doc, node) else { continue };
++        let Some(path) = ts_path(&outline) else { continue };
++        let Some(mut mask_px) = Pixmap::new(w, h) else { continue };
++        let mut paint = TsPaint::default();
++        paint.set_color_rgba8(255, 255, 255, 255);
++        paint.anti_alias = true;
++        let xf = ts_transform(vxf * doc.world_transform(cid));
++        mask_px.fill_path(&path, &paint, rule, xf, None);
++        let mask = Mask::from_pixmap(mask_px.as_ref(), tiny_skia::MaskType::Alpha);
++        multiply_by_mask(pix, &mask);
++    }
++}
++
++fn multiply_by_mask(pix: &mut Pixmap, mask: &Mask) {
++    let md = mask.data();
++    for (px, &m) in pix.data_mut().chunks_exact_mut(4).zip(md.iter()) {
++        if m == 255 {
++            continue;
++        }
++        if m == 0 {
++            px.copy_from_slice(&[0, 0, 0, 0]);
++        } else {
++            let m = u32::from(m);
++            for c in px.iter_mut() {
++                *c = ((u32::from(*c) * m + 127) / 255) as u8;
++            }
++        }
++    }
++}
++
++/// Build a soft 1/4-resolution blurred alpha silhouette for casting a smooth 3D drop shadow.
++fn build_soft_shadow(src: &Pixmap, view: &View) -> Option<ShadowBitmap> {
++    let (pw, ph) = (src.width().max(1), src.height().max(1));
++    let ds = 4u32;
++    let sw = pw.div_ceil(ds).clamp(4, 320);
++    let sh = ph.div_ceil(ds).clamp(4, 320);
++    let out_w = sw + SHADOW_PAD * 2;
++    let out_h = sh + SHADOW_PAD * 2;
++    let mut pix = Pixmap::new(out_w, out_h)?;
++    let sdata = src.data();
++    let ddata = pix.data_mut();
++    let mut any_alpha = false;
++    for y in 0..sh {
++        let y0 = (u64::from(y) * u64::from(ph) / u64::from(sh)) as u32;
++        let y1 = ((u64::from(y + 1) * u64::from(ph)).div_ceil(u64::from(sh)) as u32).max(y0 + 1).min(ph);
++        for x in 0..sw {
++            let x0 = (u64::from(x) * u64::from(pw) / u64::from(sw)) as u32;
++            let x1 = ((u64::from(x + 1) * u64::from(pw)).div_ceil(u64::from(sw)) as u32).max(x0 + 1).min(pw);
++            let mut sum = 0u32;
++            let mut cnt = 0u32;
++            for sy in y0..y1 {
++                let row = (sy as usize) * (pw as usize) * 4;
++                for sx in x0..x1 {
++                    sum += u32::from(sdata.get(row + (sx as usize) * 4 + 3).copied().unwrap_or(0));
++                    cnt += 1;
++                }
++            }
++            let a = (sum / cnt.max(1)).min(255) as u8;
++            if a > 0 {
++                any_alpha = true;
++                let idx = ((y + SHADOW_PAD) as usize * out_w as usize + (x + SHADOW_PAD) as usize) * 4;
++                if let Some(dst) = ddata.get_mut(idx..idx + 4) {
++                    // White premultiplied alpha so the UI can tint the shadow for light or dark themes.
++                    dst.copy_from_slice(&[a, a, a, a]);
++                }
++            }
++        }
++    }
++    if !any_alpha {
++        return None;
++    }
++    fx::blur(&mut pix, 4.2);
++    let page = view.page_rect();
++    let pad_x = page.width() * (f64::from(SHADOW_PAD) / f64::from(sw));
++    let pad_y = page.height() * (f64::from(SHADOW_PAD) / f64::from(sh));
++    let world_bounds = Rect::new(page.x0 - pad_x, page.y0 - pad_y, page.x1 + pad_x, page.y1 + pad_y);
++    Some(ShadowBitmap { pixmap: pix, world_bounds })
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use figcraft_color::{Color, Paint};
++    use figcraft_doc::{AutoLayout, Blur, Effect, EffectKind};
++
++    fn solid(r: u8, g: u8, b: u8) -> Paint {
++        Paint::solid(Color::from_rgb8_const(r, g, b))
++    }
++
++    #[test]
++    fn nested_frame_keeps_its_shell_and_child_on_separate_planes() {
++        let mut doc = Document::new("Test");
++        let page = doc.first_page().unwrap();
++        let frame = doc.create(page, NodeKind::Frame, "Screen", 0., 0., 200., 200.).unwrap();
++        let card = doc.create(frame, NodeKind::Frame, "Card", 10., 10., 180., 180.).unwrap();
++        let tile = doc.create(card, NodeKind::Rectangle, "Tile", 10., 10., 80., 80.).unwrap();
++        for id in [frame, card, tile] {
++            doc.get_mut(id).unwrap().fills = vec![solid(30, 20, 80)];
++        }
++        let plan = collect_planes(&doc, frame, DEFAULT_MAX_PLANES).unwrap();
++        let ids: Vec<_> = plan.planes.iter().map(|p| p.pick_id).collect();
++        assert_eq!(ids, [frame, card, tile]);
++        assert_eq!(rasterize_plan(&doc, &plan, 1., false).len(), ids.len());
++    }
++
++    #[test]
++    fn overlapping_siblings_separate_in_z_while_non_overlapping_share_plane() {
++        let mut doc = Document::new("Test");
++        let page = doc.first_page().unwrap();
++        let frame_id = doc.create(page, NodeKind::Frame, "Screen", 0.0, 0.0, 390.0, 844.0).unwrap();
++        doc.get_mut(frame_id).unwrap().fills = vec![solid(245, 246, 250)];
++        doc.get_mut(frame_id).unwrap().clip = true;
++
++        let left_id = doc.create(frame_id, NodeKind::Rectangle, "Left Card", 20.0, 80.0, 160.0, 120.0).unwrap();
++        doc.get_mut(left_id).unwrap().fills = vec![solid(255, 255, 255)];
++
++        let right_id = doc.create(frame_id, NodeKind::Rectangle, "Right Card", 210.0, 80.0, 160.0, 120.0).unwrap();
++        doc.get_mut(right_id).unwrap().fills = vec![solid(255, 255, 255)];
++
++        let overlay_id = doc.create(frame_id, NodeKind::Rectangle, "Overlay Sheet", 20.0, 120.0, 350.0, 140.0).unwrap();
++        doc.get_mut(overlay_id).unwrap().fills = vec![solid(20, 30, 50)];
++
++        let plan = collect_planes(&doc, frame_id, DEFAULT_MAX_PLANES).unwrap();
++        let z_of = |id| plan.planes.iter().find(|p| p.pick_id == id).unwrap().z_level;
++        assert_eq!(z_of(frame_id), 0);
++        assert_eq!(z_of(left_id), 1);
++        assert_eq!(z_of(right_id), 1, "non-overlapping siblings share a plane");
++        assert!(z_of(overlay_id) > z_of(left_id), "overlapping overlay lifts above buried cards");
++    }
++
++    #[test]
++    fn mask_run_stays_atomic_and_auto_layout_reverse_z_is_respected() {
++        let mut doc = Document::new("MaskAndAL");
++        let page = doc.first_page().unwrap();
++        let frame_id = doc.create(page, NodeKind::Frame, "Card", 0.0, 0.0, 300.0, 200.0).unwrap();
++        doc.get_mut(frame_id).unwrap().fills = vec![solid(255, 255, 255)];
++        doc.get_mut(frame_id).unwrap().layout = Some(AutoLayout { reverse_z: true, ..AutoLayout::default() });
++
++        let mask_id = doc
++            .create(frame_id, NodeKind::Ellipse { start: 0.0, sweep: std::f64::consts::TAU, inner: 0.0 }, "Avatar Mask", 16.0, 16.0, 64.0, 64.0)
++            .unwrap();
++        doc.get_mut(mask_id).unwrap().is_mask = true;
++        doc.get_mut(mask_id).unwrap().fills = vec![solid(0, 0, 0)];
++
++        let photo_id = doc.create(frame_id, NodeKind::Rectangle, "Avatar Photo", 16.0, 16.0, 64.0, 64.0).unwrap();
++        doc.get_mut(photo_id).unwrap().fills = vec![solid(40, 140, 220)];
++
++        let plan = collect_planes(&doc, frame_id, DEFAULT_MAX_PLANES).unwrap();
++        let mask_planes: Vec<_> = plan.planes.iter().filter(|p| matches!(p.render, PlaneRender::MaskRun { .. })).collect();
++        assert_eq!(mask_planes.len(), 1, "mask + masked content stays one plane");
++        assert_eq!(mask_planes[0].pick_id, photo_id);
++
++        let raster = rasterize_plan(&doc, &plan, 1.0, false);
++        assert_eq!(raster.len(), plan.planes.len());
++        assert!(raster.iter().any(|r| r.spec.pick_id == photo_id && r.shadow.is_some()));
++    }
++
++    #[test]
++    fn hundreds_of_layers_collapse_within_budget_without_losing_layers() {
++        let mut doc = Document::new("Huge");
++        let page = doc.first_page().unwrap();
++        let frame_id = doc.create(page, NodeKind::Frame, "Dashboard", 0.0, 0.0, 800.0, 600.0).unwrap();
++        doc.get_mut(frame_id).unwrap().fills = vec![solid(240, 240, 244)];
++
++        for r in 0..20 {
++            let row_id = doc.create(frame_id, NodeKind::Frame, &format!("Row {r}"), 20.0, 20.0 + f64::from(r) * 28.0, 760.0, 24.0).unwrap();
++            doc.get_mut(row_id).unwrap().fills = vec![solid(255, 255, 255)];
++            for c in 0..10 {
++                let cell_id = doc.create(row_id, NodeKind::Rectangle, &format!("Cell {r}-{c}"), 8.0 + f64::from(c) * 72.0, 4.0, 60.0, 16.0).unwrap();
++                doc.get_mut(cell_id).unwrap().fills = vec![solid(200, 210, 225)];
++            }
++        }
++
++        let plan = collect_planes(&doc, frame_id, DEFAULT_MAX_PLANES).unwrap();
++        assert!(plan.total_layers > 200);
++        assert!(plan.planes.len() <= DEFAULT_MAX_PLANES);
++        assert!(plan.collapsed_subtrees > 0);
++    }
++
++    #[test]
++    fn rotated_tile_has_oriented_outline_and_transparent_corners() {
++        let mut doc = Document::new("Rotation");
++        let page = doc.first_page().unwrap();
++        let tile = doc.create(page, NodeKind::Rectangle, "Diamond", 0., 0., 80., 80.).unwrap();
++        let node = doc.get_mut(tile).unwrap();
++        node.transform = figcraft_geom::Affine::rotate(std::f64::consts::FRAC_PI_4);
++        node.fills = vec![solid(180, 90, 70)];
++        let plan = collect_planes(&doc, page, DEFAULT_MAX_PLANES).unwrap();
++        let raster = rasterize_plan(&doc, &plan, 1.0, false);
++        let diamond = &raster[0];
++        assert!(diamond.spec.pick_quad[0].y < diamond.spec.pick_quad[1].y);
++        assert!(diamond.hit_mask.hit(0.5, 0.5));
++        assert!(!diamond.hit_mask.hit(0.1, 0.1));
++    }
++
++    #[test]
++    fn overflow_keeps_the_last_mask_and_its_transparent_corners() {
++        let mut doc = Document::new("Masks");
++        let page = doc.first_page().unwrap();
++        let frame = doc.create(page, NodeKind::Frame, "Root", 0., 0., 300., 100.).unwrap();
++        for i in 0..4 {
++            let x = f64::from(i) * 70.;
++            let mask =
++                doc.create(frame, NodeKind::Ellipse { start: 0.0, sweep: std::f64::consts::TAU, inner: 0.0 }, "Mask", x, 0., 60., 60.).unwrap();
++            doc.get_mut(mask).unwrap().is_mask = true;
++            doc.get_mut(mask).unwrap().fills = vec![solid(0, 0, 0)];
++            let tile = doc.create(frame, NodeKind::Rectangle, "Tile", x, 0., 60., 60.).unwrap();
++            doc.get_mut(tile).unwrap().fills = vec![solid(40, 140, 220)];
++        }
++        let plan = collect_planes(&doc, frame, 2).unwrap();
++        let raster = rasterize_plan(&doc, &plan, 1.0, false);
++        let plane = raster.last().unwrap();
++        let b = plane.spec.world_bounds;
++        let hit = |x: f64, y: f64| plane.hit_mask.hit(((x - b.x0) / b.width()) as f32, ((y - b.y0) / b.height()) as f32);
++        assert!(hit(240., 30.));
++        assert!(!hit(211., 1.));
++    }
++
++    #[test]
++    fn backdrop_blur_layer_rasterises_cleanly_in_isolation() {
++        let mut doc = Document::new("Glass");
++        let page = doc.first_page().unwrap();
++        let frame_id = doc.create(page, NodeKind::Frame, "Screen", 0.0, 0.0, 200.0, 200.0).unwrap();
++        doc.get_mut(frame_id).unwrap().fills = vec![solid(30, 120, 240)];
++
++        let glass_id = doc.create(frame_id, NodeKind::Rectangle, "Frosted Sheet", 20.0, 60.0, 160.0, 80.0).unwrap();
++        doc.get_mut(glass_id).unwrap().fills = vec![Paint::solid(Color::new(1.0, 1.0, 1.0, 0.35))];
++        doc.get_mut(glass_id).unwrap().effects =
++            vec![Effect { visible: true, kind: EffectKind::BackgroundBlur(Blur { radius: 12.0, ..Blur::default() }) }];
++
++        let plan = collect_planes(&doc, frame_id, DEFAULT_MAX_PLANES).unwrap();
++        let raster = rasterize_plan(&doc, &plan, 1.0, false);
++        let glass_plane = raster.iter().find(|r| r.spec.pick_id == glass_id).unwrap();
++        assert!(glass_plane.spec.has_backdrop);
++        assert!(glass_plane.hit_mask.hit(0.5, 0.5));
++    }
++}
+diff --git a/crates/render/src/lib.rs b/crates/render/src/lib.rs
+index 8fd2a2b..7d789c2 100644
+--- a/crates/render/src/lib.rs
++++ b/crates/render/src/lib.rs
+@@ -10,6 +10,7 @@ pub mod blur;
+ pub mod boolean;
+ pub mod dots;
+ pub mod draw;
++pub mod explode;
+ mod export_depth;
+ pub mod fx;
+ pub mod glass;
+@@ -229,7 +230,7 @@ pub const RENDER_STACK: usize = 8 << 20;
+ /// The pool bands render on, with [`RENDER_STACK`] (rayon's own threads have 2 MiB); `None` when
+ /// it can't be made (bands then render on the calling thread, in one piece).
+ #[cfg(not(target_arch = "wasm32"))]
+-fn band_pool() -> Option<&'static rayon::ThreadPool> {
++pub(crate) fn band_pool() -> Option<&'static rayon::ThreadPool> {
+     static POOL: std::sync::OnceLock<Option<rayon::ThreadPool>> = std::sync::OnceLock::new();
+     POOL.get_or_init(|| rayon::ThreadPoolBuilder::new().thread_name(|i| format!("figcraft-band-{i}")).stack_size(RENDER_STACK).build().ok()).as_ref()
+ }
+@@ -391,7 +392,7 @@ fn nodes_into(doc: &Document, ids: &[NodeId], view: &View, pix: &mut Pixmap, tim
+ }
+ 
+ /// The page transform of layer `id`'s parent.
+-fn parent_transform(doc: &Document, id: NodeId) -> Affine {
++pub(crate) fn parent_transform(doc: &Document, id: NodeId) -> Affine {
+     doc.node(id).and_then(|n| n.parent).map(|p| doc.world_transform(p)).unwrap_or(Affine::IDENTITY)
+ }
+ 
+diff --git a/crates/ui-egui/src/canvas.rs b/crates/ui-egui/src/canvas.rs
+index d012aa6..4b3942e 100644
+--- a/crates/ui-egui/src/canvas.rs
++++ b/crates/ui-egui/src/canvas.rs
+@@ -39,6 +39,7 @@ pub mod board_connect;
+ pub mod board_facilitate;
+ pub mod comments;
+ pub mod cursors;
++pub mod explode;
+ pub mod frame_labels;
+ pub mod frame_stats;
+ pub mod guides;
+@@ -118,6 +119,8 @@ pub struct CanvasState {
+     pressure: Option<f32>,
+     /// The latest scroll came from a mouse wheel rather than a trackpad (Scroll wheel zoom).
+     wheel_is_mouse: bool,
++    /// 3D Explode Layers mode state while open, animating flat, or settling the picked layer.
++    pub(crate) explode: Option<explode::ExplodeState>,
+ }
+ 
+ #[cfg(test)]
+@@ -204,6 +207,7 @@ impl Default for CanvasState {
+             preedit: None,
+             pressure: None,
+             wheel_is_mouse: false,
++            explode: None,
+         }
+     }
+ }
+@@ -494,7 +498,15 @@ pub fn show(app: &mut FigApp, ui: &mut Ui, worker: &mut Worker) {
+             ds.view.cy += (dh / 2.0 + f64::from(rect.min.y - old_rect.min.y)) / z;
+         }
+     }
+-    let own_cursor = input(app, ui, &resp);
++    // 3D Explode Layers mode: starts tilting immediately via the existing canvas texture while
++    // preparing plane textures in the background, and takes over canvas input until flat.
++    explode::sync(app, &ctx, ppp);
++    let own_cursor = if explode::takes_input(app) {
++        explode::input(app, ui, &resp);
++        false
++    } else {
++        input(app, ui, &resp)
++    };
+     // A browser names no dragged file until the drop, so documents there still say "import", or
+     // in Dev Mode show the Dev Mode note, though they open when dropped.
+     let documents = ctx.input(|i| i.raw.hovered_files.iter().all(|f| f.path.as_deref().is_some_and(crate::is_document)));
+@@ -581,6 +593,16 @@ pub fn show(app: &mut FigApp, ui: &mut Ui, worker: &mut Worker) {
+         }
+         _ => None,
+     };
++    // Crossfade the last few degrees against the actual canvas, including its neighbouring frames
++    // and selection. While fully tilted, render 3D alone; once flat, let a picked layer finish its
++    // brief on-top landing over the real canvas without stealing input.
++    let transition = explode::transition_alpha(app);
++    if transition >= 1.0 {
++        explode::paint(app, &painter, &t, bg, true);
++        explode::hud(app, &ctx);
++        app.canvas.cursor = None;
++        return;
++    }
+     app.canvas.uncovered = background::paint(&painter, rect, bg, image.map(|(_, r)| r), surround);
+     let uv = Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0));
+     if let Some((texture, image_rect)) = image {
+@@ -604,6 +626,15 @@ pub fn show(app: &mut FigApp, ui: &mut Ui, worker: &mut Worker) {
+     }
+     crate::dev_mode::draw(app, &painter);
+     crate::handles::draw(app, &painter);
++    if transition > 0.0 {
++        let mut overlay = painter.clone();
++        overlay.set_opacity(transition * transition * (3.0 - 2.0 * transition));
++        explode::paint(app, &overlay, &t, bg, false);
++        explode::paint_picked_landing(app, &painter, &t);
++        app.canvas.cursor = None;
++        return;
++    }
++    explode::paint_picked_landing(app, &painter, &t);
+     crate::board_facilitate::badges(app, &painter);
+     crate::board_bar::stamp_author(app, &painter, ctx.input(|i| i.pointer.hover_pos()).filter(|p| rect.contains(*p)));
+     crate::board_bar::show(app, &ctx);
+diff --git a/crates/ui-egui/src/canvas/explode.rs b/crates/ui-egui/src/canvas/explode.rs
+new file mode 100644
+index 0000000..f226c4c
+--- /dev/null
++++ b/crates/ui-egui/src/canvas/explode.rs
+@@ -0,0 +1,1595 @@
++//! 3D Explode Layers view on the real canvas.
++//!
++//! Toggled via `view.explodeLayers` (`Shift+3`, `View ▸ Explode layers`, or Actions). Tilts the
++//! active frame back immediately using the canvas's existing flat render while preparing separated
++//! plane textures in the background, then lifts the real layers into depth-separated planes with
++//! soft cast shadows. Drag orbits, scroll or the floating slider adjusts layer spread, hovering
++//! highlights a plane with its name, clicking selects the real layer and lets it land last on top
++//! before settling back into the untouched document, and Escape returns immediately without
++//! touching the document or undo history.
++
++use std::sync::Arc;
++#[cfg(not(target_arch = "wasm32"))]
++use std::sync::mpsc::{Receiver, channel};
++
++use egui::epaint::Vertex;
++use egui::{Align2, Color32, CornerRadius, CursorIcon, Id, Mesh, Pos2, Rect, Sense, Shape, Stroke, StrokeKind, Ui, UiBuilder, Vec2, pos2, vec2};
++use figcraft_doc::{Document, NodeId, NodeKind};
++use figcraft_geom::{Point, Rect as DocRect};
++#[cfg(not(target_arch = "wasm32"))]
++use figcraft_render::explode::rasterize_plan;
++#[cfg(target_arch = "wasm32")]
++use figcraft_render::explode::rasterize_single_plane;
++use figcraft_render::explode::{
++    DEFAULT_MAX_PLANES, ExplodePlan, HitMask, PlaneRender, PlaneSpec, RasterizedPlane, collect_planes, render_flat_frame, target_frame,
++};
++use serde_json::json;
++
++use super::FigApp;
++use crate::a11y;
++use crate::board_bar::{bar, divider};
++use crate::i18n::{tr, trf, trn};
++use crate::icons::{self, Icon};
++use crate::theme::{COMPONENT, Tokens, canvas_accent, regular, semibold};
++use crate::widgets;
++
++/// Default hero orbit angles when opened (radians): gentle enough to keep titles, prices, and
++/// buttons clearly readable (~90% width, ~94% height) while revealing buried layers underneath.
++const DEFAULT_YAW: f32 = -0.46;
++const DEFAULT_PITCH: f32 = 0.36;
++/// Default page-unit separation per Z tier.
++const DEFAULT_SPREAD: f32 = 82.0;
++const MIN_SPREAD: f32 = 0.0;
++const MAX_SPREAD: f32 = 180.0;
++const MIN_CAM_ZOOM: f32 = 0.45;
++const MAX_CAM_ZOOM: f32 = 2.20;
++/// Perspective focal length in logical screen points (~36° vertical FOV).
++const FOCAL_LENGTH: f32 = 1650.0;
++/// Grid subdivisions per plane quad so 2D egui meshes stay perspective-correct with zero diagonal kink.
++const PLANE_GRID: usize = 8;
++const SHADOW_GRID: usize = 4;
++/// Maximum pointer travel (logical points) still treated as a layer click rather than an orbit drag.
++const CLICK_SLOP: f32 = 4.5;
++/// Duration (seconds) the clicked layer pauses clearly on top once the frame is flat.
++const LANDING_HOLD_SECS: f32 = 0.38;
++/// Duration (seconds) the clicked layer smoothly settles back into the untouched flat screen.
++const LANDING_FADE_SECS: f32 = 0.34;
++
++/// Instant flat-frame proxy drawn while separated planes finish rasterising in the background.
++struct FlatProxy {
++    tex: egui::TextureHandle,
++    bounds: DocRect,
++    uv: Rect,
++}
++
++/// CPU-ready plane produced off the UI thread (native) or incrementally (wasm32), uploaded all at
++/// once so partial or empty layer sets are never drawn.
++struct PreparedPlane {
++    spec: PlaneSpec,
++    image: egui::ColorImage,
++    shadow: Option<(egui::ColorImage, DocRect)>,
++    hit_mask: HitMask,
++    label: bool,
++    elevation: f64,
++}
++
++#[cfg(not(target_arch = "wasm32"))]
++enum PendingPlanes {
++    Queued(Arc<Document>, ExplodePlan, f64, bool),
++    Background(Receiver<Vec<PreparedPlane>>),
++}
++
++#[cfg(target_arch = "wasm32")]
++struct PendingPlanes {
++    doc: Arc<Document>,
++    plan: ExplodePlan,
++    scale: f64,
++    dark: bool,
++    next: usize,
++    built: Vec<PreparedPlane>,
++}
++
++/// Visual-only landing beat after clicking a layer: lets the picked layer (and its direct text or
++/// child layers) stay visible on top of covering sheets for a moment before settling flat.
++struct PickedLanding {
++    primary: usize,
++    pick_id: NodeId,
++    group: Vec<usize>,
++    settle_elapsed: f32,
++}
++
++/// One uploaded 3D layer plane on the canvas.
++pub(crate) struct ExplodePlane {
++    pub(crate) pick_id: NodeId,
++    pub(crate) name: String,
++    pub(crate) is_component: bool,
++    elevation: f64,
++    label: bool,
++    pub(crate) world_bounds: DocRect,
++    pub(crate) pick_bounds: DocRect,
++    pub(crate) pick_quad: [Point; 4],
++    pub(crate) tex: egui::TextureHandle,
++    pub(crate) shadow: Option<(egui::TextureHandle, DocRect)>,
++    pub(crate) hit_mask: HitMask,
++    pub(crate) hover_lift: f32,
++}
++
++/// Live 3D exploded view state owned by [`super::CanvasState`].
++pub(crate) struct ExplodeState {
++    /// Document uid, page id, and document pointer this cache belongs to.
++    of: (u64, NodeId, usize),
++    pub(crate) frame_bounds: DocRect,
++    /// Instant flat-frame texture shown while background plane rasterisation finishes.
++    proxy: Option<FlatProxy>,
++    /// All separated 3D planes (empty until background build finishes atomically).
++    pub(crate) planes: Vec<ExplodePlane>,
++    pending: Option<PendingPlanes>,
++    planned_planes: usize,
++    pub(crate) total_layers: usize,
++    pub(crate) collapsed_subtrees: usize,
++    pub(crate) max_z: u32,
++    /// Desired open/closed state driven by `ds.view.explode_layers`.
++    pub(crate) target_open: bool,
++    /// Camera tilt spring progress `0.0` (flat) .. `1.0` (tilted): starts immediately on entry.
++    pub(crate) tilt_t: f32,
++    tilt_vel: f32,
++    /// Layer Z-spread spring progress `0.0` (stacked) .. `1.0` (exploded): opens once all planes
++    /// are uploaded so half-drawn layers never appear.
++    pub(crate) spread_t: f32,
++    spread_vel: f32,
++    /// Current and target camera orbit/spread values.
++    pub(crate) yaw: f32,
++    pub(crate) target_yaw: f32,
++    pub(crate) pitch: f32,
++    pub(crate) target_pitch: f32,
++    pub(crate) spread: f32,
++    pub(crate) target_spread: f32,
++    default_spread: f32,
++    pub(crate) cam_zoom: f32,
++    pub(crate) target_cam_zoom: f32,
++    default_cam_zoom: f32,
++    pub(crate) pan: Vec2,
++    last_time: Option<f64>,
++    pub(crate) hovered: Option<usize>,
++    pub(crate) selected_preview: Option<usize>,
++    picked_landing: Option<PickedLanding>,
++    drag_start: Option<Pos2>,
++    drag_last: Option<Pos2>,
++    drag_distance: f32,
++    orbiting: bool,
++    panning: bool,
++    /// Screen rectangle of the floating HUD pill on the previous frame (excluded from canvas orbit/click).
++    hud_rect: Option<Rect>,
++}
++
++/// Pure 3D pinhole camera mapping page-space `(x, y, z)` to logical screen points and back.
++#[derive(Clone, Copy, Debug)]
++pub(crate) struct Camera3D {
++    pivot_page: (f64, f64),
++    pivot_screen: Pos2,
++    scale: f64,
++    z_mid: f64,
++    cos_y: f64,
++    sin_y: f64,
++    cos_p: f64,
++    sin_p: f64,
++    focal: f64,
++}
++
++impl Camera3D {
++    pub(crate) fn from_state(app: &FigApp, st: &ExplodeState) -> Self {
++        let zoom = app.session.ds().map_or(1.0, |d| d.view.zoom.max(1e-6));
++        let tilt = f64::from(st.tilt_t);
++        let pivot_page = (st.frame_bounds.center().x, st.frame_bounds.center().y);
++        let base_screen = app.to_screen(pivot_page.0, pivot_page.1);
++        // Gently ease the 3D pivot toward the optical canvas center above the HUD as `tilt_t` opens,
++        // while staying pixel-exact on `base_screen` at `tilt_t = 0`.
++        let bottom_inset = app.session.ds().map_or(0.0, |d| d.view.bottom_inset as f32);
++        let optical_center = pos2(app.canvas.rect.center().x, (app.canvas.rect.min.y + (app.canvas.rect.max.y - bottom_inset - 78.0)) * 0.5);
++        let auto_shift = (optical_center - base_screen) * st.tilt_t;
++        let pivot_screen = base_screen + auto_shift + st.pan * st.tilt_t;
++        let scale = zoom * (1.0 + (f64::from(st.cam_zoom) - 1.0) * tilt.min(1.0));
++        let yaw = f64::from(st.yaw) * tilt;
++        let pitch = f64::from(st.pitch) * tilt;
++        let spread = st.spacing();
++        let z_mid = f64::from(st.max_z) * spread * 0.42;
++        Self {
++            pivot_page,
++            pivot_screen,
++            scale,
++            z_mid,
++            cos_y: yaw.cos(),
++            sin_y: yaw.sin(),
++            cos_p: pitch.cos(),
++            sin_p: pitch.sin(),
++            focal: f64::from(FOCAL_LENGTH),
++        }
++    }
++
++    /// Project a page-space point at elevation `z` (page units) onto the canvas.
++    pub(crate) fn project(&self, x: f64, y: f64, z: f64) -> Pos2 {
++        let dx = (x - self.pivot_page.0) * self.scale;
++        let dy = (y - self.pivot_page.1) * self.scale;
++        let dz = (z - self.z_mid) * self.scale;
++        // Yaw around Y, then pitch around X.
++        let x1 = dx * self.cos_y + dz * self.sin_y;
++        let y1 = dy;
++        let z1 = -dx * self.sin_y + dz * self.cos_y;
++        let x2 = x1;
++        let y2 = y1 * self.cos_p - z1 * self.sin_p;
++        let z2 = y1 * self.sin_p + z1 * self.cos_p;
++        let denom = (self.focal - z2).max(120.0);
++        let p = self.focal / denom;
++        pos2(self.pivot_screen.x + (x2 * p) as f32, self.pivot_screen.y + (y2 * p) as f32)
++    }
++
++    /// Intersect the camera ray through `screen` with the horizontal plane at page elevation `z`.
++    pub(crate) fn unproject_to_plane(&self, screen: Pos2, z: f64) -> Option<Point> {
++        let sx = f64::from(screen.x - self.pivot_screen.x);
++        let sy = f64::from(screen.y - self.pivot_screen.y);
++        // Camera space ray: O = (0, 0, focal), D = (sx, sy, -focal).
++        let (ox, oy, oz) = (0.0, 0.0, self.focal);
++        let (dx, dy, dz) = (sx, sy, -self.focal);
++        // Inverse pitch (-pitch around X), then inverse yaw (-yaw around Y).
++        let inv = |vx: f64, vy: f64, vz: f64| -> (f64, f64, f64) {
++            let y1 = vy * self.cos_p + vz * self.sin_p;
++            let z1 = -vy * self.sin_p + vz * self.cos_p;
++            let x1 = vx;
++            let lx = x1 * self.cos_y - z1 * self.sin_y;
++            let ly = y1;
++            let lz = x1 * self.sin_y + z1 * self.cos_y;
++            (lx, ly, lz)
++        };
++        let (ox, oy, oz) = inv(ox, oy, oz);
++        let (dx, dy, dz) = inv(dx, dy, dz);
++        if dz.abs() < 1e-6 || self.scale <= 1e-9 {
++            return None;
++        }
++        let target_z = (z - self.z_mid) * self.scale;
++        let s = (target_z - oz) / dz;
++        if s <= 0.0 || !s.is_finite() {
++            return None;
++        }
++        Some(Point::new(self.pivot_page.0 + (ox + s * dx) / self.scale, self.pivot_page.1 + (oy + s * dy) / self.scale))
++    }
++
++    /// True when the viewer is looking at the front side of the planes (`normal.z >= 0`), so
++    /// ascending Z order is back-to-front.
++    pub(crate) fn front_facing(&self) -> bool {
++        self.cos_y * self.cos_p >= 0.0
++    }
++}
++
++/// True while Explode Layers owns canvas pointer input (open or still tilting/collapsing).
++/// Once the frame is flat and only the picked-layer reveal beat remains, normal canvas input is
++/// restored immediately so the user is never blocked.
++pub(crate) fn takes_input(app: &FigApp) -> bool {
++    if app.session.ds().is_ok_and(|ds| ds.view.explode_layers) {
++        return true;
++    }
++    app.canvas.explode.as_ref().is_some_and(|st| st.tilt_t > 0.01 || st.spread_t > 0.01)
++}
++
++/// Crossfade weight `0.0..=1.0` between the regular flat canvas and the 3D scene.
++pub(crate) fn transition_alpha(app: &FigApp) -> f32 {
++    app.canvas.explode.as_ref().map_or(0.0, |st| (st.tilt_t / 0.025).clamp(0.0, 1.0))
++}
++
++/// Handle `Escape` when Explode Layers is open: spring smoothly back flat without changing selection.
++pub(crate) fn escape(app: &mut FigApp) -> bool {
++    if app.session.ds().is_ok_and(|ds| ds.view.explode_layers) {
++        if let Some(st) = app.canvas.explode.as_mut() {
++            st.picked_landing = None;
++            st.selected_preview = None;
++        }
++        app.run("view.explodeLayers", json!({"on": false}));
++        return true;
++    }
++    false
++}
++
++/// Handle navigation keys while Explode Layers is active so arrows orbit instead of nudging layers.
++pub(crate) fn key_event(app: &mut FigApp, key: egui::Key, m: egui::Modifiers) -> bool {
++    if !app.session.ds().is_ok_and(|ds| ds.view.explode_layers) {
++        return false;
++    }
++    let Some(st) = app.canvas.explode.as_mut() else { return false };
++    if m.command || m.alt || m.ctrl {
++        return false;
++    }
++    let step_mult = if m.shift { 2.0 } else { 1.0 };
++    match key {
++        egui::Key::ArrowLeft => {
++            st.target_yaw -= 0.14 * step_mult;
++            true
++        }
++        egui::Key::ArrowRight => {
++            st.target_yaw += 0.14 * step_mult;
++            true
++        }
++        egui::Key::ArrowUp => {
++            st.target_pitch = (st.target_pitch + 0.10 * step_mult).clamp(-1.32, 1.32);
++            true
++        }
++        egui::Key::ArrowDown => {
++            st.target_pitch = (st.target_pitch - 0.10 * step_mult).clamp(-1.32, 1.32);
++            true
++        }
++        egui::Key::OpenBracket => {
++            st.target_spread = (st.target_spread - 8.0 * step_mult).clamp(MIN_SPREAD, MAX_SPREAD);
++            true
++        }
++        egui::Key::CloseBracket => {
++            st.target_spread = (st.target_spread + 8.0 * step_mult).clamp(MIN_SPREAD, MAX_SPREAD);
++            true
++        }
++        egui::Key::Num0 => {
++            st.reset_camera();
++            true
++        }
++        _ => false,
++    }
++}
++
++fn step_spring(val: &mut f32, vel: &mut f32, goal: f32, dt: f32, open: bool) -> bool {
++    let offset = *val - goal;
++    let decay = if open { 12.0 } else { 21.0 };
++    let envelope = (-decay * dt).exp();
++    let velocity = *vel + decay * offset;
++    let (wave, derivative) = if open {
++        let (sin, cos) = (10.0 * dt).sin_cos();
++        (offset * cos + velocity * sin / 10.0, velocity * cos - offset * sin * 10.0)
++    } else {
++        (offset + velocity * dt, velocity)
++    };
++    *val = (goal + envelope * wave).clamp(0.0, 1.08);
++    *vel = envelope * (derivative - decay * wave);
++    let moving = (goal - *val).abs() > 0.002 || vel.abs() > 0.015;
++    if !moving {
++        *val = goal;
++        *vel = 0.0;
++    }
++    moving
++}
++
++impl ExplodeState {
++    fn reset_camera(&mut self) {
++        self.target_yaw = DEFAULT_YAW;
++        self.target_pitch = DEFAULT_PITCH;
++        self.target_spread = self.default_spread;
++        self.target_cam_zoom = self.default_cam_zoom;
++        self.pan = Vec2::ZERO;
++    }
++
++    fn planes_ready(&self) -> bool {
++        !self.planes.is_empty()
++    }
++
++    fn is_flat_landing(&self) -> bool {
++        !self.target_open && self.tilt_t <= 0.002 && self.spread_t <= 0.002 && self.picked_landing.is_some()
++    }
++
++    fn is_picked_member(&self, idx: usize) -> bool {
++        self.picked_landing.as_ref().is_some_and(|l| l.group.contains(&idx))
++    }
++
++    // Express separation relative to the artwork, independent of page units.
++    fn spacing(&self) -> f64 {
++        let extent = self.frame_bounds.width().max(self.frame_bounds.height());
++        f64::from(self.spread * self.spread_t) * extent / 850.0
++    }
++
++    fn plane_z(&self, idx: usize) -> f64 {
++        let Some(p) = self.planes.get(idx) else { return 0.0 };
++        let base = p.elevation * self.spacing();
++        let lift = f64::from(p.hover_lift) * 0.055 * self.spacing();
++        base + lift
++    }
++
++    fn step_animation(&mut self, now: f64, reduce_motion: bool) -> bool {
++        let dt = match self.last_time.replace(now) {
++            Some(_) if self.tilt_t == 0.0 && self.target_open => 1.0 / 60.0,
++            Some(prev) => ((now - prev) as f32).clamp(0.0, 0.05),
++            None => 0.0,
++        };
++        let tilt_goal = if self.target_open { 1.0 } else { 0.0 };
++        let spread_goal = if self.target_open && self.planes_ready() { 1.0 } else { 0.0 };
++        if reduce_motion {
++            self.tilt_t = spread_goal;
++            self.tilt_vel = 0.0;
++            self.spread_t = spread_goal;
++            self.spread_vel = 0.0;
++            self.yaw = self.target_yaw;
++            self.pitch = self.target_pitch;
++            self.spread = self.target_spread;
++            self.cam_zoom = self.target_cam_zoom;
++            self.picked_landing = None;
++            for (i, p) in self.planes.iter_mut().enumerate() {
++                p.hover_lift = if self.hovered == Some(i) || self.selected_preview == Some(i) { 1.0 } else { 0.0 };
++            }
++            return self.pending.is_some();
++        }
++
++        let mut moving = step_spring(&mut self.tilt_t, &mut self.tilt_vel, tilt_goal, dt, self.target_open);
++        if self.planes_ready() || self.spread_t > 0.0 {
++            let spread_dt = if self.spread_t == 0.0 && spread_goal > 0.0 { dt.max(1.0 / 60.0) } else { dt };
++            if step_spring(&mut self.spread_t, &mut self.spread_vel, spread_goal, spread_dt, spread_goal > 0.5) {
++                moving = true;
++            }
++        }
++        if self.pending.is_some() {
++            moving = true;
++        }
++
++        let smooth = 1.0 - (-18.0 * dt).exp();
++        self.yaw += (self.target_yaw - self.yaw) * smooth;
++        self.pitch += (self.target_pitch - self.pitch) * smooth;
++        self.spread += (self.target_spread - self.spread) * smooth;
++        self.cam_zoom += (self.target_cam_zoom - self.cam_zoom) * smooth;
++
++        if (self.target_yaw - self.yaw).abs() > 0.001
++            || (self.target_pitch - self.pitch).abs() > 0.001
++            || (self.target_spread - self.spread).abs() > 0.05
++            || (self.target_cam_zoom - self.cam_zoom).abs() > 0.001
++        {
++            moving = true;
++        }
++
++        let hover_smooth = 1.0 - (-22.0 * dt).exp();
++        for (i, p) in self.planes.iter_mut().enumerate() {
++            let want = if self.hovered == Some(i) || self.selected_preview == Some(i) { 1.0 } else { 0.0 };
++            if (want - p.hover_lift).abs() > 0.005 {
++                p.hover_lift += (want - p.hover_lift) * hover_smooth;
++                moving = true;
++            } else {
++                p.hover_lift = want;
++            }
++        }
++
++        // Once the rest of the frame has flattened, advance the brief on-top landing reveal for
++        // the clicked layer before releasing the explode cache.
++        if !self.target_open && self.tilt_t <= 0.002 && self.spread_t <= 0.002 {
++            self.tilt_t = 0.0;
++            self.tilt_vel = 0.0;
++            self.spread_t = 0.0;
++            self.spread_vel = 0.0;
++            if let Some(landing) = self.picked_landing.as_mut() {
++                landing.settle_elapsed += dt;
++                if landing.settle_elapsed < LANDING_HOLD_SECS + LANDING_FADE_SECS {
++                    moving = true;
++                } else {
++                    self.picked_landing = None;
++                }
++            }
++        }
++
++        moving
++    }
++}
++
++/// True when a dialog, palette, menu, or popup is open and should receive `Escape` first.
++fn dialog_or_popup_open(app: &FigApp, ctx: &egui::Context) -> bool {
++    crate::a11y::blocked(app)
++        || crate::dialogs::open(&app.ui)
++        || app.ui.main_menu
++        || app.ui.tool_flyout.is_some()
++        || app.ui.context_menu.is_some()
++        || app.ui.notices.is_open()
++        || egui::Popup::is_any_open(ctx)
++        || ctx.memory(|m| m.top_modal_layer().is_some())
++}
++
++/// Synchronise `CanvasState::explode` with `ds.view.explode_layers`, starting the tilt immediately
++/// on a flat canvas proxy while plane textures prepare asynchronously, stepping spring physics,
++/// and releasing cache once collapsed and settled.
++pub(crate) fn sync(app: &mut FigApp, ctx: &egui::Context, ppp: f32) {
++    let want_open = app.session.ds().is_ok_and(|ds| ds.view.explode_layers);
++    let key = app.session.ds().ok().map(|ds| (ds.uid, ds.page, Arc::as_ptr(&ds.doc) as usize));
++
++    if want_open {
++        let needs_build = match (&app.canvas.explode, key) {
++            (Some(st), Some(k)) => st.of != k || (!st.planes_ready() && st.pending.is_none()),
++            (None, Some(_)) => true,
++            _ => false,
++        };
++        if needs_build {
++            match start_state(app, ctx, ppp) {
++                Some(mut st) => {
++                    // Preserve orbit/spread if rebuilding after an in-place change on the same page.
++                    if let Some(prev) = app.canvas.explode.as_ref().filter(|p| p.of.0 == st.of.0 && p.of.1 == st.of.1) {
++                        st.tilt_t = prev.tilt_t;
++                        st.yaw = prev.yaw;
++                        st.target_yaw = prev.target_yaw;
++                        st.pitch = prev.pitch;
++                        st.target_pitch = prev.target_pitch;
++                        st.spread = prev.spread;
++                        st.target_spread = prev.target_spread;
++                        st.cam_zoom = prev.cam_zoom;
++                        st.target_cam_zoom = prev.target_cam_zoom;
++                        st.pan = prev.pan;
++                    }
++                    app.canvas.explode = Some(st);
++                }
++                None => {
++                    if let Ok(ds) = app.session.ds_mut() {
++                        ds.view.explode_layers = false;
++                    }
++                    app.canvas.explode = None;
++                    app.toast(tr("Add a frame or layer to explode in 3D"));
++                    return;
++                }
++            }
++        } else if let Some(st) = app.canvas.explode.as_mut() {
++            st.target_open = true;
++            st.selected_preview = None;
++            st.picked_landing = None;
++        }
++    } else if let Some(st) = app.canvas.explode.as_mut() {
++        // Switching file/page while closing drops immediately.
++        if key.is_none_or(|k| k.0 != st.of.0 || k.1 != st.of.1) {
++            app.canvas.explode = None;
++            return;
++        }
++        st.target_open = false;
++        // Drop any background plane build that is no longer needed once closing.
++        if !st.planes_ready() {
++            st.pending = None;
++        }
++    }
++
++    // Escape during collapse or hold dismisses the reveal without forwarding a second Escape to
++    // the normal canvas (which would clear the picked selection). If a dialog, menu, or popup is
++    // open, leave Escape for it and end our hold quietly.
++    if app.canvas.explode.as_ref().is_some_and(|st| st.picked_landing.is_some()) {
++        let overlay = dialog_or_popup_open(app, ctx);
++        let dismiss = if overlay {
++            ctx.input(|i| i.key_pressed(egui::Key::Escape) && i.modifiers.is_none())
++        } else {
++            ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape))
++        };
++        if dismiss && let Some(st) = app.canvas.explode.as_mut() {
++            st.picked_landing = None;
++            st.selected_preview = None;
++            st.hovered = None;
++            if st.tilt_t == 0.0 && st.spread_t == 0.0 {
++                app.canvas.explode = None;
++                return;
++            }
++        }
++    }
++
++    // Cancel the flat-screen picked-layer landing beat immediately if the user starts interacting
++    // with the flat canvas or changes selection.
++    if let Some(st) = app.canvas.explode.as_ref()
++        && st.is_flat_landing()
++    {
++        let picked_id = st.picked_landing.as_ref().map(|l| l.pick_id);
++        let sel_matches = picked_id.is_some_and(|id| app.session.selection().contains(&id));
++        let user_acted = ctx.input(|i| i.pointer.any_pressed() || i.raw.events.iter().any(|e| matches!(e, egui::Event::Key { pressed: true, .. })));
++        if !sel_matches || user_acted {
++            app.canvas.explode = None;
++            return;
++        }
++    }
++
++    let reduce_motion = app.session.prefs.reduce_motion;
++    let now = ctx.input(|i| i.time);
++    let mut should_drop = false;
++    if let Some(st) = app.canvas.explode.as_mut() {
++        // Animate the proxy first. Publishing after the spring step guarantees
++        // one complete frame at zero separation, even after a long render.
++        if reduce_motion {
++            poll_pending_planes(st, ctx);
++        }
++        let moving = st.step_animation(now, reduce_motion);
++        if !reduce_motion && st.tilt_t > 0.04 {
++            poll_pending_planes(st, ctx);
++        }
++        if st.target_open && st.pending.is_none() && st.planes.len() != st.planned_planes {
++            // A failed worker or texture allocation must never expose a partial stack.
++            st.planes.clear();
++            st.target_open = false;
++            if let Ok(ds) = app.session.ds_mut() {
++                ds.view.explode_layers = false;
++            }
++            ctx.request_repaint();
++        } else if moving {
++            ctx.request_repaint();
++        } else if !st.target_open {
++            should_drop = true;
++        }
++    }
++    if should_drop {
++        app.canvas.explode = None;
++    }
++}
++
++/// Begin opening by planning the layout, capturing a
++/// flat-frame proxy from the already-drawn canvas texture, and launching plane rasterisation
++/// in the background so tilting begins on the very first frame without empty or partial layers.
++fn start_state(app: &FigApp, ctx: &egui::Context, ppp: f32) -> Option<ExplodeState> {
++    let ds = app.session.ds().ok()?;
++    let doc = ds.doc.clone();
++    let page = ds.page;
++    let uid = ds.uid;
++    let key = (uid, page, Arc::as_ptr(&doc) as usize);
++    let view_center = Point::new(ds.view.cx, ds.view.cy);
++    let root = target_frame(&doc, page, &ds.selection, view_center)?;
++    let plan = collect_planes(&doc, root, DEFAULT_MAX_PLANES)?;
++    if plan.planes.is_empty() {
++        return None;
++    }
++    let scale = (ds.view.zoom * f64::from(ppp.max(1.0))).clamp(1.0, 2.0);
++    let dark = Tokens::get(ctx).dark;
++    let proxy = Some(build_flat_proxy(app, ctx, &doc, uid, page, root, plan.frame_bounds, scale, dark)?);
++
++    let default_spread = DEFAULT_SPREAD.min(520.0 / plan.max_z.max(1) as f32);
++    let avail_w = (app.canvas.rect.width() * 0.72).max(160.0);
++    let avail_h = ((app.canvas.rect.height() - ds.view.bottom_inset as f32 - 56.0) * 0.92).max(160.0);
++    let cur_w = (plan.frame_bounds.width() * ds.view.zoom) as f32;
++    let cur_h = (plan.frame_bounds.height() * ds.view.zoom) as f32;
++    let fit_ratio = (avail_w / cur_w.max(1.0)).min(avail_h / cur_h.max(1.0));
++    let default_cam_zoom = fit_ratio.clamp(0.000001, 10000.0);
++
++    let planned_planes = plan.planes.len();
++    let frame_bounds = plan.frame_bounds;
++    let total_layers = plan.total_layers;
++    let collapsed_subtrees = plan.collapsed_subtrees;
++    let max_z = plan.max_z;
++    let (planes, pending) = start_plane_build(ctx, doc, plan, scale, dark);
++
++    Some(ExplodeState {
++        of: key,
++        frame_bounds,
++        proxy,
++        planes,
++        pending,
++        planned_planes,
++        total_layers,
++        collapsed_subtrees,
++        max_z,
++        target_open: true,
++        tilt_t: 0.0,
++        tilt_vel: 0.0,
++        spread_t: 0.0,
++        spread_vel: 0.0,
++        yaw: DEFAULT_YAW,
++        target_yaw: DEFAULT_YAW,
++        pitch: DEFAULT_PITCH,
++        target_pitch: DEFAULT_PITCH,
++        spread: default_spread,
++        target_spread: default_spread,
++        default_spread,
++        cam_zoom: default_cam_zoom,
++        target_cam_zoom: default_cam_zoom,
++        default_cam_zoom,
++        pan: Vec2::ZERO,
++        last_time: None,
++        hovered: None,
++        selected_preview: None,
++        picked_landing: None,
++        drag_start: None,
++        drag_last: None,
++        drag_distance: 0.0,
++        orbiting: false,
++        panning: false,
++        hud_rect: None,
++    })
++}
++
++/// Reuse the canvas's existing transparent-background texture whenever it cleanly covers the
++/// target frame with no overlapping sibling boards; otherwise render just the single flat frame.
++fn build_flat_proxy(
++    app: &FigApp,
++    ctx: &egui::Context,
++    doc: &Document,
++    uid: u64,
++    page: NodeId,
++    root: NodeId,
++    frame_bounds: DocRect,
++    scale: f64,
++    dark: bool,
++) -> Option<FlatProxy> {
++    if !app.canvas.shown_coarse()
++        && let Some((tex, view)) = app.canvas.shown_texture(Some((uid, page)))
++    {
++        let vr = view.page_rect();
++        let covers_frame =
++            vr.x0 <= frame_bounds.x0 + 1.0 && vr.y0 <= frame_bounds.y0 + 1.0 && vr.x1 >= frame_bounds.x1 - 1.0 && vr.y1 >= frame_bounds.y1 - 1.0;
++        let desired = figcraft_render::raster_bounds(doc, root).map_or(frame_bounds, |rb| rb.union(frame_bounds));
++        let clipped = desired.intersect(vr);
++        if covers_frame && clipped.width() > 1.0 && clipped.height() > 1.0 && !sibling_overlaps(doc, page, root, clipped) {
++            let u0 = ((clipped.x0 - vr.x0) / vr.width().max(1e-6)) as f32;
++            let v0 = ((clipped.y0 - vr.y0) / vr.height().max(1e-6)) as f32;
++            let u1 = ((clipped.x1 - vr.x0) / vr.width().max(1e-6)) as f32;
++            let v1 = ((clipped.y1 - vr.y0) / vr.height().max(1e-6)) as f32;
++            return Some(FlatProxy { tex: tex.clone(), bounds: clipped, uv: Rect::from_min_max(pos2(u0, v0), pos2(u1, v1)) });
++        }
++    }
++    let (pix, bounds) = render_flat_frame(doc, root, frame_bounds, scale.min(1.5), dark)?;
++    let img = crate::render_worker::screen_image(&pix, doc.color_profile);
++    let tex = ctx.load_texture("figcraft-explode-proxy", img, egui::TextureOptions::LINEAR);
++    Some(FlatProxy { tex, bounds, uv: Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)) })
++}
++
++fn sibling_overlaps(doc: &Document, page: NodeId, root: NodeId, area: DocRect) -> bool {
++    if root == page {
++        return false;
++    }
++    let Some(p) = doc.node(page) else { return false };
++    for &c in &p.children {
++        if c == root {
++            continue;
++        }
++        if doc.node(c).is_some_and(|n| n.visible && n.opacity > 0.0)
++            && let Some(b) = doc.world_bounds(c)
++            && b.x0 < area.x1
++            && b.x1 > area.x0
++            && b.y0 < area.y1
++            && b.y1 > area.y0
++        {
++            return true;
++        }
++    }
++    false
++}
++
++fn prepare_one(doc: &Document, rp: RasterizedPlane) -> PreparedPlane {
++    let image = crate::render_worker::screen_image(&rp.pixmap, doc.color_profile);
++    let shadow = rp.shadow.map(|sh| {
++        let simg = egui::ColorImage::from_rgba_premultiplied([sh.pixmap.width() as usize, sh.pixmap.height() as usize], sh.pixmap.data());
++        (simg, sh.world_bounds)
++    });
++    // Small text labels stay visually anchored to their backing card or button while remaining
++    // independently selectable planes in paint order.
++    let label = matches!(rp.spec.render, PlaneRender::Subtree(_)) && doc.node(rp.spec.pick_id).is_some_and(|n| matches!(n.kind, NodeKind::Text(_)));
++    let level = f64::from(rp.spec.z_level);
++    let elevation = if label && level > 0.0 { level - 0.96 } else { level };
++    PreparedPlane { spec: rp.spec, image, shadow, hit_mask: rp.hit_mask, label, elevation }
++}
++
++fn upload_prepared(ctx: &egui::Context, mut prepared: Vec<PreparedPlane>) -> Vec<ExplodePlane> {
++    prepared.sort_by(|a, b| a.elevation.total_cmp(&b.elevation));
++    let mut planes = Vec::with_capacity(prepared.len());
++    for (idx, p) in prepared.into_iter().enumerate() {
++        let tex = ctx.load_texture(format!("figcraft-explode-plane-{}-{idx}", p.spec.pick_id.0), p.image, egui::TextureOptions::LINEAR);
++        let shadow = p.shadow.map(|(simg, bounds)| {
++            let stex = ctx.load_texture(format!("figcraft-explode-shadow-{}-{idx}", p.spec.pick_id.0), simg, egui::TextureOptions::LINEAR);
++            (stex, bounds)
++        });
++        planes.push(ExplodePlane {
++            pick_id: p.spec.pick_id,
++            name: p.spec.name,
++            is_component: p.spec.is_component,
++            elevation: p.elevation,
++            label: p.label,
++            world_bounds: p.spec.world_bounds,
++            pick_bounds: p.spec.pick_bounds,
++            pick_quad: p.spec.pick_quad,
++            tex,
++            shadow,
++            hit_mask: p.hit_mask,
++            hover_lift: 0.0,
++        });
++    }
++    planes
++}
++
++#[cfg(not(target_arch = "wasm32"))]
++fn start_plane_build(
++    _ctx: &egui::Context,
++    doc: Arc<Document>,
++    plan: ExplodePlan,
++    scale: f64,
++    dark: bool,
++) -> (Vec<ExplodePlane>, Option<PendingPlanes>) {
++    // Leave the first visible frame free of CPU contention with the band pool.
++    (Vec::new(), Some(PendingPlanes::Queued(doc, plan, scale, dark)))
++}
++
++#[cfg(not(target_arch = "wasm32"))]
++fn spawn_plane_build(
++    ctx: &egui::Context,
++    doc: Arc<Document>,
++    plan: ExplodePlan,
++    scale: f64,
++    dark: bool,
++) -> (Vec<ExplodePlane>, Option<PendingPlanes>) {
++    let (tx, rx) = channel();
++    let wake = ctx.clone();
++    let job_doc = doc.clone();
++    let job_plan = plan.clone();
++    let spawned = std::thread::Builder::new().name("figcraft-explode-build".into()).stack_size(figcraft_render::RENDER_STACK).spawn(move || {
++        let raster = rasterize_plan(&job_doc, &job_plan, scale, dark);
++        let prepared: Vec<PreparedPlane> = raster.into_iter().map(|rp| prepare_one(&job_doc, rp)).collect();
++        if tx.send(prepared).is_ok() {
++            wake.request_repaint();
++        }
++    });
++    if spawned.is_ok() {
++        return (Vec::new(), Some(PendingPlanes::Background(rx)));
++    }
++    let raster = rasterize_plan(&doc, &plan, scale, dark);
++    let prepared: Vec<PreparedPlane> = raster.into_iter().map(|rp| prepare_one(&doc, rp)).collect();
++    (upload_prepared(ctx, prepared), None)
++}
++
++#[cfg(target_arch = "wasm32")]
++fn start_plane_build(
++    _ctx: &egui::Context,
++    doc: Arc<Document>,
++    plan: ExplodePlan,
++    scale: f64,
++    dark: bool,
++) -> (Vec<ExplodePlane>, Option<PendingPlanes>) {
++    let cap = plan.planes.len();
++    (Vec::new(), Some(PendingPlanes { doc, plan, scale, dark, next: 0, built: Vec::with_capacity(cap) }))
++}
++
++#[cfg(not(target_arch = "wasm32"))]
++fn poll_pending_planes(st: &mut ExplodeState, ctx: &egui::Context) {
++    if matches!(st.pending, Some(PendingPlanes::Queued(..)))
++        && let Some(PendingPlanes::Queued(doc, plan, scale, dark)) = st.pending.take()
++    {
++        (st.planes, st.pending) = spawn_plane_build(ctx, doc, plan, scale, dark);
++        return;
++    }
++    let Some(PendingPlanes::Background(rx)) = st.pending.as_ref() else { return };
++    match rx.try_recv() {
++        Ok(prepared) => {
++            st.planes = upload_prepared(ctx, prepared);
++            st.pending = None;
++            ctx.request_repaint();
++        }
++        Err(std::sync::mpsc::TryRecvError::Disconnected) => {
++            st.pending = None;
++        }
++        Err(std::sync::mpsc::TryRecvError::Empty) => {}
++    }
++}
++
++#[cfg(target_arch = "wasm32")]
++fn poll_pending_planes(st: &mut ExplodeState, ctx: &egui::Context) {
++    let Some(pending) = st.pending.as_mut() else { return };
++    let start = web_time::Instant::now();
++    while pending.next < pending.plan.planes.len() {
++        if let Some(spec) = pending.plan.planes.get(pending.next)
++            && let Some(rp) = rasterize_single_plane(&pending.doc, pending.plan.root, spec, pending.scale, pending.dark)
++        {
++            pending.built.push(prepare_one(&pending.doc, rp));
++        }
++        pending.next += 1;
++        if start.elapsed().as_secs_f64() * 1000.0 >= 12.0 {
++            break;
++        }
++    }
++    if pending.next >= pending.plan.planes.len() {
++        if let Some(done) = st.pending.take() {
++            st.planes = upload_prepared(ctx, done.built);
++        }
++    }
++    ctx.request_repaint();
++}
++
++/// Hit-test planes front-to-back using exact ray-plane intersection plus pixel-alpha hit masks.
++pub(crate) fn pick_plane(cam: &Camera3D, st: &ExplodeState, screen: Pos2) -> Option<usize> {
++    if st.planes.is_empty() {
++        return None;
++    }
++    let front_to_back: Vec<usize> = if cam.front_facing() { (0..st.planes.len()).rev().collect() } else { (0..st.planes.len()).collect() };
++    for idx in front_to_back {
++        let p = &st.planes[idx];
++        let z = st.plane_z(idx);
++        let Some(pt) = cam.unproject_to_plane(screen, z) else { continue };
++        // Reject hits on soft drop-shadow bleed outside the layer's actual box so shadows on a
++        // floating sheet never block clicking a buried layer underneath.
++        let pb = p.pick_bounds;
++        if pt.x < pb.x0 || pt.x > pb.x1 || pt.y < pb.y0 || pt.y > pb.y1 {
++            continue;
++        }
++        let b = p.world_bounds;
++        if pt.x < b.x0 || pt.x > b.x1 || pt.y < b.y0 || pt.y > b.y1 {
++            continue;
++        }
++        let u = ((pt.x - b.x0) / b.width().max(1e-6)) as f32;
++        let v = ((pt.y - b.y0) / b.height().max(1e-6)) as f32;
++        if p.hit_mask.hit(u, v) {
++            return Some(idx);
++        }
++    }
++    None
++}
++
++fn is_descendant_of(doc: &Document, id: NodeId, ancestor: NodeId) -> bool {
++    let mut cur = doc.node(id).and_then(|n| n.parent);
++    for _ in 0..64 {
++        let Some(p) = cur else { return false };
++        if p == ancestor {
++            return true;
++        }
++        cur = doc.node(p).and_then(|n| n.parent);
++    }
++    false
++}
++
++fn collect_picked_group(doc: &Document, planes: &[ExplodePlane], primary: usize) -> Vec<usize> {
++    let Some(root_id) = planes.get(primary).map(|p| p.pick_id) else { return Vec::new() };
++    let mut group = Vec::new();
++    for (i, p) in planes.iter().enumerate() {
++        if i == primary || is_descendant_of(doc, p.pick_id, root_id) {
++            group.push(i);
++        }
++    }
++    group
++}
++
++/// Handle pointer orbit, scroll-to-spread, hover highlighting, and click-to-select while exploded.
++pub(crate) fn input(app: &mut FigApp, ui: &Ui, resp: &egui::Response) {
++    let ctx = ui.ctx().clone();
++    let Some(cam) = app.canvas.explode.as_ref().map(|st| Camera3D::from_state(app, st)) else { return };
++    if !app.canvas.explode.as_ref().is_some_and(|st| st.target_open) {
++        return;
++    }
++    let ev = read_pointer_input(&ctx);
++    let over_hud = ev.hover_pos.is_some_and(|p| app.canvas.explode.as_ref().and_then(|s| s.hud_rect).is_some_and(|r| r.contains(p)));
++    let over_canvas = resp.hovered() && !over_hud && ev.hover_pos.is_some_and(|p| app.canvas.rect.contains(p));
++
++    let mut select_and_close: Option<(usize, NodeId)> = None;
++
++    if let Some(st) = app.canvas.explode.as_mut() {
++        handle_scroll(st, &ctx, over_canvas, ev.scroll, ev.zoom_delta);
++        if handle_pan(st, &ctx, over_canvas, &ev) {
++            return;
++        }
++        if resp.double_clicked() && over_canvas && ev.hover_pos.is_some_and(|p| pick_plane(&cam, st, p).is_none()) {
++            st.reset_camera();
++            ctx.request_repaint();
++            return;
++        }
++        select_and_close = handle_orbit_and_click(st, &cam, &ctx, over_canvas, &ev);
++        update_hover_and_cursor(st, &cam, &ctx, over_canvas, ev.hover_pos);
++    }
++
++    if let Some((idx, pick_id)) = select_and_close {
++        let group = app
++            .session
++            .ds()
++            .ok()
++            .zip(app.canvas.explode.as_ref())
++            .map(|(ds, st)| collect_picked_group(&ds.doc, &st.planes, idx))
++            .unwrap_or_else(|| vec![idx]);
++        if let Some(st) = app.canvas.explode.as_mut() {
++            st.selected_preview = Some(idx);
++            st.hovered = Some(idx);
++            st.picked_landing = Some(PickedLanding { primary: idx, pick_id, group, settle_elapsed: 0.0 });
++        }
++        // Selecting a layer is undoable: false, keeping undo history untouched.
++        app.run("select.set", json!({"ids": [pick_id]}));
++        app.run("view.explodeLayers", json!({"on": false}));
++    }
++}
++
++struct PointerSnapshot {
++    hover_pos: Option<Pos2>,
++    primary_pressed: bool,
++    primary_down: bool,
++    primary_released: bool,
++    middle_or_right: bool,
++    scroll: Vec2,
++    zoom_delta: f32,
++    mods: egui::Modifiers,
++    space: bool,
++}
++
++fn read_pointer_input(ctx: &egui::Context) -> PointerSnapshot {
++    ctx.input(|i| PointerSnapshot {
++        hover_pos: i.pointer.hover_pos(),
++        primary_pressed: i.pointer.button_pressed(egui::PointerButton::Primary),
++        primary_down: i.pointer.primary_down(),
++        primary_released: i.pointer.button_released(egui::PointerButton::Primary),
++        middle_or_right: i.pointer.button_down(egui::PointerButton::Middle) || i.pointer.button_down(egui::PointerButton::Secondary),
++        scroll: i.smooth_scroll_delta,
++        zoom_delta: i.zoom_delta(),
++        mods: i.modifiers,
++        space: i.key_down(egui::Key::Space),
++    })
++}
++
++fn handle_scroll(st: &mut ExplodeState, ctx: &egui::Context, over_canvas: bool, scroll: Vec2, zoom_delta: f32) {
++    if !over_canvas {
++        return;
++    }
++    if (zoom_delta - 1.0).abs() > 1e-4 {
++        st.target_cam_zoom = (st.target_cam_zoom * zoom_delta).clamp(MIN_CAM_ZOOM * st.default_cam_zoom, MAX_CAM_ZOOM * st.default_cam_zoom);
++        ctx.request_repaint();
++    } else if scroll.y.abs() > 0.01 {
++        st.target_spread = (st.target_spread + scroll.y * 0.18).clamp(MIN_SPREAD, MAX_SPREAD);
++        ctx.request_repaint();
++    }
++}
++
++fn handle_pan(st: &mut ExplodeState, ctx: &egui::Context, over_canvas: bool, ev: &PointerSnapshot) -> bool {
++    if (ev.middle_or_right || (ev.space && ev.primary_down)) && (over_canvas || st.panning) {
++        if let Some(pos) = ev.hover_pos {
++            if let Some(prev) = st.drag_last.filter(|_| st.panning) {
++                st.pan += pos - prev;
++                ctx.request_repaint();
++            }
++            st.drag_last = Some(pos);
++            st.panning = true;
++            st.orbiting = false;
++        }
++        ctx.set_cursor_icon(CursorIcon::Grabbing);
++        return true;
++    }
++    st.panning = false;
++    false
++}
++
++fn handle_orbit_and_click(
++    st: &mut ExplodeState,
++    cam: &Camera3D,
++    ctx: &egui::Context,
++    over_canvas: bool,
++    ev: &PointerSnapshot,
++) -> Option<(usize, NodeId)> {
++    if ev.primary_pressed && over_canvas && st.target_open {
++        st.drag_start = ev.hover_pos;
++        st.drag_last = ev.hover_pos;
++        st.drag_distance = 0.0;
++        st.orbiting = true;
++    }
++    if st.orbiting
++        && ev.primary_down
++        && let Some(pos) = ev.hover_pos
++    {
++        if let Some(prev) = st.drag_last {
++            let delta = pos - prev;
++            st.drag_distance += delta.length();
++            if st.drag_distance >= CLICK_SLOP {
++                st.target_yaw += delta.x * 0.0075;
++                st.target_pitch = (st.target_pitch - delta.y * 0.0065).clamp(-1.32, 1.32);
++                st.yaw = st.target_yaw;
++                st.pitch = st.target_pitch;
++                ctx.request_repaint();
++            }
++        }
++        st.drag_last = Some(pos);
++    }
++    if !st.orbiting || (!ev.primary_released && ev.primary_down) {
++        return None;
++    }
++    let was_click = st.drag_distance < CLICK_SLOP;
++    let click_pos = ev.hover_pos.or(st.drag_start);
++    st.orbiting = false;
++    st.drag_start = None;
++    st.drag_last = None;
++    if was_click && ev.primary_released && over_canvas && ev.mods.is_none() {
++        let idx = click_pos.and_then(|pos| pick_plane(cam, st, pos))?;
++        return Some((idx, st.planes.get(idx)?.pick_id));
++    }
++    None
++}
++
++fn update_hover_and_cursor(st: &mut ExplodeState, cam: &Camera3D, ctx: &egui::Context, over_canvas: bool, hover_pos: Option<Pos2>) {
++    if !st.orbiting && over_canvas && st.target_open {
++        st.hovered = hover_pos.and_then(|pos| pick_plane(cam, st, pos));
++    } else if !over_canvas {
++        st.hovered = None;
++    }
++    if over_canvas || st.orbiting {
++        let icon = if st.orbiting && st.drag_distance >= CLICK_SLOP {
++            CursorIcon::Grabbing
++        } else if st.hovered.is_some() {
++            CursorIcon::PointingHand
++        } else {
++            CursorIcon::Grab
++        };
++        ctx.set_cursor_icon(icon);
++    }
++}
++
++/// Paint the 3D exploded frame (or its instant flat proxy while planes prepare), soft cast shadows,
++/// hover outline, and layer name pill. When `include_picked` is false, the clicked landing group is
++/// omitted so the caller can paint it at full opacity over the flat canvas crossfade.
++pub(crate) fn paint(app: &FigApp, painter: &egui::Painter, t: &Tokens, bg: Color32, include_picked: bool) {
++    let Some(st) = app.canvas.explode.as_ref() else { return };
++    let rect = app.canvas.rect;
++    // The warm canvas texture includes page colour around the artwork.
++    // Keep that colour across the entire viewport through the zero-depth swap.
++    let reveal = st.spread_t.min(st.tilt_t).clamp(0.0, 1.0);
++    let surface = bg.lerp_to_gamma(t.canvas, reveal);
++    painter.rect_filled(rect, CornerRadius::ZERO, surface);
++    if reveal > 0.01 {
++        let edge_alpha = ((if t.dark { 34.0 } else { 14.0 }) * reveal) as u8;
++        let top_band = Rect::from_min_max(rect.min, pos2(rect.max.x, rect.min.y + rect.height() * 0.28));
++        paint_vertical_gradient(painter, top_band, Color32::from_black_alpha(edge_alpha), Color32::TRANSPARENT);
++        let bot_band = Rect::from_min_max(pos2(rect.min.x, rect.max.y - rect.height() * 0.28), rect.max);
++        paint_vertical_gradient(painter, bot_band, Color32::TRANSPARENT, Color32::from_black_alpha(edge_alpha));
++    }
++
++    let cam = Camera3D::from_state(app, st);
++    // While separated planes are rasterising in the background, tilt the complete flat proxy
++    // cleanly so motion begins immediately with zero empty or half-drawn layers.
++    if st.planes.is_empty() {
++        if let Some(proxy) = &st.proxy {
++            painter.add(Shape::mesh(projected_quad_mesh_uv(&cam, proxy.bounds, 0.0, proxy.tex.id(), proxy.uv, Color32::WHITE, PLANE_GRID)));
++        }
++        return;
++    }
++
++    let spread_cur = st.spacing();
++    let accent = canvas_accent(painter.ctx());
++    let order: Vec<usize> = if cam.front_facing() { (0..st.planes.len()).collect() } else { (0..st.planes.len()).rev().collect() };
++    let shadow_alpha_base = if t.dark { 0.36_f32 } else { 0.17_f32 };
++
++    for &idx in &order {
++        if st.is_picked_member(idx) {
++            continue;
++        }
++        let p = &st.planes[idx];
++        let z = st.plane_z(idx);
++
++        if st.spread_t > 0.02
++            && p.elevation > 0.0
++            && !p.label
++            && let Some((ref sh_tex, sh_bounds)) = p.shadow
++        {
++            let z_shadow = (z - spread_cur * 0.88).max(0.0);
++            paint_cast_shadow(painter, &cam, sh_tex.id(), sh_bounds, z, z_shadow, st.spread_t.clamp(0.0, 1.0) * shadow_alpha_base);
++        }
++
++        painter.add(Shape::mesh(projected_quad_mesh(&cam, p.world_bounds, z, p.tex.id(), Color32::WHITE, PLANE_GRID)));
++
++        let highlighted = st.hovered == Some(idx) || st.selected_preview == Some(idx);
++        if highlighted {
++            let col = if p.is_component { COMPONENT } else { accent };
++            let wash = Color32::from_rgba_unmultiplied(col.r(), col.g(), col.b(), 18);
++            paint_projected_quad(painter, &cam, p.pick_quad, z, Stroke::new(2.0, col), Some(wash));
++        }
++    }
++
++    if include_picked && st.picked_landing.is_some() {
++        paint_picked_landing(app, painter, t);
++    }
++
++    // Floating layer name badge drawn on top of all planes while open so it is never occluded.
++    if st.picked_landing.is_none()
++        && let Some(idx) = st.hovered.or(st.selected_preview)
++        && let Some(p) = st.planes.get(idx)
++        && st.tilt_t > 0.05
++    {
++        let z = st.plane_z(idx);
++        let col = if p.is_component { COMPONENT } else { accent };
++        paint_hover_badge(painter, &cam, p, z, col, rect);
++    }
++}
++
++// Retire child lettering while its backing is still opaque. Otherwise
++// two sets of words are superimposed as the covering sheet returns.
++fn landing_opacity(elapsed: f32) -> (f32, f32) {
++    let u = (elapsed - LANDING_HOLD_SECS) / LANDING_FADE_SECS;
++    let fade = |progress: f32| {
++        let t = progress.clamp(0., 1.);
++        1. - t * t * (3. - 2. * t)
++    };
++    (fade((u - 0.2) / 0.8), fade(u / 0.42))
++}
++
++/// Paint the clicked layer (plus its child text/descendants) LAST on top of covering sheets as the
++/// frame flattens, hold it briefly at its real coordinates so the viewer clearly sees what was
++/// picked, and then smoothly settle it down into the untouched flat screen.
++pub(crate) fn paint_picked_landing(app: &FigApp, painter: &egui::Painter, t: &Tokens) {
++    let Some(st) = app.canvas.explode.as_ref() else { return };
++    let Some(landing) = st.picked_landing.as_ref() else { return };
++    let Some(primary_plane) = st.planes.get(landing.primary) else { return };
++
++    let (alpha, label_alpha) = landing_opacity(landing.settle_elapsed);
++    if alpha <= 0.005 {
++        return;
++    }
++
++    let cam = Camera3D::from_state(app, st);
++    let accent = canvas_accent(painter.ctx());
++    let col = if primary_plane.is_component { COMPONENT } else { accent };
++    let spread_cur = st.spacing();
++
++    // Smoothly rise above any covering sheets as the frame flattens, hold slightly lifted on the
++    // flat canvas, then settle cleanly 1:1 into place.
++    let flat_progress = (1.0 - st.tilt_t.clamp(0.0, 1.0)).clamp(0.0, 1.0);
++    let lift_factor = flat_progress * alpha;
++    let pop_scale = 1.0 + 0.032 * lift_factor;
++    let center_page = primary_plane.pick_bounds.center();
++    let base_elev = primary_plane.elevation;
++    let top_z = (f64::from(st.max_z) + 0.65) * spread_cur;
++    let primary_z = base_elev * spread_cur + (top_z - base_elev * spread_cur).max(0.0) * f64::from(flat_progress);
++    let anchor_screen = cam.project(center_page.x, center_page.y, primary_z);
++
++    let mut layer_painter = painter.clone();
++    layer_painter.set_opacity(alpha);
++
++    let shadow_alpha_base = if t.dark { 0.42_f32 } else { 0.24_f32 };
++    for &idx in &landing.group {
++        let Some(p) = st.planes.get(idx) else { continue };
++        let rel_z = (p.elevation - base_elev).max(0.0) * spread_cur;
++        let z = primary_z + rel_z;
++        if !p.label
++            && let Some((ref sh_tex, sh_bounds)) = p.shadow
++        {
++            if st.spread_t > 0.02 {
++                let z_shadow = (z - spread_cur * 0.88).max(0.0);
++                paint_cast_shadow(&layer_painter, &cam, sh_tex.id(), sh_bounds, z, z_shadow, st.spread_t.clamp(0.0, 1.0) * shadow_alpha_base);
++            }
++            if lift_factor > 0.02 {
++                let drop_px = 7.0 * lift_factor;
++                let expand = 4.0 * lift_factor;
++                let tint = Color32::from_rgba_unmultiplied(10, 16, 28, (shadow_alpha_base * lift_factor * 255.0).round() as u8);
++                let sb = DocRect::new(
++                    sh_bounds.x0 - f64::from(expand),
++                    sh_bounds.y0 + f64::from(drop_px) - f64::from(expand),
++                    sh_bounds.x1 + f64::from(expand),
++                    sh_bounds.y1 + f64::from(drop_px) + f64::from(expand),
++                );
++                let mesh = projected_quad_mesh_scaled(&cam, sb, z, sh_tex.id(), tint, SHADOW_GRID, anchor_screen, pop_scale);
++                layer_painter.add(Shape::mesh(mesh));
++            }
++        }
++        let color = if p.label && idx != landing.primary { Color32::WHITE.gamma_multiply(label_alpha) } else { Color32::WHITE };
++        let mesh = projected_quad_mesh_scaled(&cam, p.world_bounds, z, p.tex.id(), color, PLANE_GRID, anchor_screen, pop_scale);
++        layer_painter.add(Shape::mesh(mesh));
++    }
++
++    let wash = Color32::from_rgba_unmultiplied(col.r(), col.g(), col.b(), 16);
++    paint_projected_quad_scaled(
++        &layer_painter,
++        &cam,
++        primary_plane.pick_quad,
++        primary_z,
++        Stroke::new(2.0, col),
++        Some(wash),
++        anchor_screen,
++        pop_scale,
++    );
++    paint_hover_badge_scaled(&layer_painter, &cam, primary_plane, primary_z, col, app.canvas.rect, anchor_screen, pop_scale);
++}
++
++fn paint_cast_shadow(painter: &egui::Painter, cam: &Camera3D, tex_id: egui::TextureId, sh_bounds: DocRect, z: f64, z_shadow: f64, strength: f32) {
++    let drop_h = (z - z_shadow).max(0.0);
++    let light_dx = drop_h * 0.14;
++    let light_dy = drop_h * 0.22;
++    let expand = drop_h * 0.035;
++    let sb = DocRect::new(
++        sh_bounds.x0 + light_dx - expand,
++        sh_bounds.y0 + light_dy - expand,
++        sh_bounds.x1 + light_dx + expand,
++        sh_bounds.y1 + light_dy + expand,
++    );
++    let fade = (strength / (1.0 + (z * cam.scale) as f32 * 0.0022)).clamp(0.0, 0.55);
++    let tint = Color32::from_rgba_unmultiplied(10, 16, 28, (fade * 255.0).round() as u8);
++    painter.add(Shape::mesh(projected_quad_mesh(cam, sb, z_shadow, tex_id, tint, SHADOW_GRID)));
++}
++
++fn paint_vertical_gradient(painter: &egui::Painter, r: Rect, top: Color32, bottom: Color32) {
++    let mut mesh = Mesh::default();
++    mesh.colored_vertex(r.left_top(), top);
++    mesh.colored_vertex(r.right_top(), top);
++    mesh.colored_vertex(r.right_bottom(), bottom);
++    mesh.colored_vertex(r.left_bottom(), bottom);
++    mesh.add_triangle(0, 1, 2);
++    mesh.add_triangle(0, 2, 3);
++    painter.add(Shape::mesh(mesh));
++}
++
++fn projected_quad_mesh(cam: &Camera3D, bounds: DocRect, z: f64, texture_id: egui::TextureId, color: Color32, grid: usize) -> Mesh {
++    let full_uv = Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0));
++    projected_quad_mesh_uv(cam, bounds, z, texture_id, full_uv, color, grid)
++}
++
++fn projected_quad_mesh_uv(cam: &Camera3D, bounds: DocRect, z: f64, texture_id: egui::TextureId, uv_rect: Rect, color: Color32, grid: usize) -> Mesh {
++    let mut mesh = Mesh::with_texture(texture_id);
++    let stride = grid + 1;
++    mesh.vertices.reserve(stride * stride);
++    mesh.indices.reserve(grid * grid * 6);
++    for iy in 0..=grid {
++        let fy = iy as f32 / grid as f32;
++        let py = bounds.y0 + bounds.height() * f64::from(fy);
++        let v = uv_rect.min.y + uv_rect.height() * fy;
++        for ix in 0..=grid {
++            let fx = ix as f32 / grid as f32;
++            let px = bounds.x0 + bounds.width() * f64::from(fx);
++            let u = uv_rect.min.x + uv_rect.width() * fx;
++            mesh.vertices.push(Vertex { pos: cam.project(px, py, z), uv: pos2(u, v), color });
++        }
++    }
++    for iy in 0..grid {
++        for ix in 0..grid {
++            let a = (iy * stride + ix) as u32;
++            let b = a + 1;
++            let c = ((iy + 1) * stride + ix) as u32;
++            let d = c + 1;
++            mesh.add_triangle(a, b, d);
++            mesh.add_triangle(a, d, c);
++        }
++    }
++    mesh
++}
++
++fn scale_about(p: Pos2, anchor: Pos2, scale: f32) -> Pos2 {
++    anchor + (p - anchor) * scale
++}
++
++fn projected_quad_mesh_scaled(
++    cam: &Camera3D,
++    bounds: DocRect,
++    z: f64,
++    texture_id: egui::TextureId,
++    color: Color32,
++    grid: usize,
++    anchor: Pos2,
++    scale: f32,
++) -> Mesh {
++    let mut mesh = projected_quad_mesh(cam, bounds, z, texture_id, color, grid);
++    if (scale - 1.0).abs() > 1e-4 {
++        for v in &mut mesh.vertices {
++            v.pos = scale_about(v.pos, anchor, scale);
++        }
++    }
++    mesh
++}
++
++fn paint_projected_quad(painter: &egui::Painter, cam: &Camera3D, q: [Point; 4], z: f64, stroke: Stroke, fill: Option<Color32>) {
++    paint_projected_quad_scaled(painter, cam, q, z, stroke, fill, Pos2::ZERO, 1.0);
++}
++
++fn paint_projected_quad_scaled(
++    painter: &egui::Painter,
++    cam: &Camera3D,
++    q: [Point; 4],
++    z: f64,
++    stroke: Stroke,
++    fill: Option<Color32>,
++    anchor: Pos2,
++    scale: f32,
++) {
++    let pts = q.map(|pt| scale_about(cam.project(pt.x, pt.y, z), anchor, scale));
++    if let Some(fill) = fill {
++        let mut mesh = Mesh::default();
++        for p in pts {
++            mesh.colored_vertex(p, fill);
++        }
++        mesh.add_triangle(0, 1, 2);
++        mesh.add_triangle(0, 2, 3);
++        painter.add(Shape::mesh(mesh));
++    }
++    painter.add(Shape::closed_line(pts.to_vec(), stroke));
++}
++
++fn paint_hover_badge(painter: &egui::Painter, cam: &Camera3D, plane: &ExplodePlane, z: f64, accent: Color32, canvas_rect: Rect) {
++    paint_hover_badge_scaled(painter, cam, plane, z, accent, canvas_rect, Pos2::ZERO, 1.0);
++}
++
++fn paint_hover_badge_scaled(
++    painter: &egui::Painter,
++    cam: &Camera3D,
++    plane: &ExplodePlane,
++    z: f64,
++    accent: Color32,
++    canvas_rect: Rect,
++    anchor_center: Pos2,
++    scale: f32,
++) {
++    let b = plane.pick_bounds;
++    let tr_pt = scale_about(cam.project(b.x1, b.y0, z), anchor_center, scale);
++    let tl_pt = scale_about(cam.project(b.x0, b.y0, z), anchor_center, scale);
++    let anchor = if tr_pt.x >= tl_pt.x { tr_pt } else { tl_pt };
++    let galley = painter.layout_no_wrap(plane.name.clone(), semibold(11.0), Color32::WHITE);
++    let pad = vec2(8.0, 4.0);
++    let size = galley.size() + pad * 2.0;
++    let raw_pos = pos2(anchor.x + 12.0, anchor.y - size.y * 0.5);
++    let clamped = pos2(
++        raw_pos.x.clamp(canvas_rect.min.x + 8.0, (canvas_rect.max.x - size.x - 8.0).max(canvas_rect.min.x + 8.0)),
++        raw_pos.y.clamp(canvas_rect.min.y + 8.0, (canvas_rect.max.y - size.y - 8.0).max(canvas_rect.min.y + 8.0)),
++    );
++    let pill = Rect::from_min_size(clamped, size);
++    // Crisp leader tick connecting the pill back to the hovered plane corner.
++    let target_edge = if pill.min.x > anchor.x { pos2(pill.min.x, pill.center().y) } else { pos2(pill.max.x, pill.center().y) };
++    painter.line_segment([anchor, target_edge], Stroke::new(1.0, accent));
++    painter.circle_filled(anchor, 2.5, accent);
++    painter.rect_filled(pill.expand(1.5).translate(vec2(0.0, 1.0)), CornerRadius::same(6), Color32::from_black_alpha(48));
++    painter.rect_filled(pill, CornerRadius::same(5), accent);
++    painter.galley(pill.min + pad, galley, Color32::WHITE);
++}
++
++/// Native floating HUD bar above the bottom toolbar for adjusting spread, resetting angle, or exiting.
++pub(crate) fn hud(app: &mut FigApp, ctx: &egui::Context) {
++    if !app.session.ds().is_ok_and(|ds| ds.view.explode_layers) || app.canvas.explode.as_ref().is_none_or(|st| st.tilt_t < 0.2) {
++        if let Some(st) = app.canvas.explode.as_mut() {
++            st.hud_rect = None;
++        }
++        return;
++    }
++    let Some((spread, default_spread, count_text, file_uid)) = app.canvas.explode.as_ref().map(|st| {
++        let shown = if st.planes.is_empty() { st.planned_planes } else { st.planes.len() };
++        let total = st.total_layers;
++        let count_text = if st.collapsed_subtrees > 0 {
++            trf("{shown} / {total}", &[("shown", &shown as &dyn std::fmt::Display), ("total", &total as &dyn std::fmt::Display)])
++        } else {
++            trn("{n} layers", shown, &[])
++        };
++        (f64::from(st.target_spread), f64::from(st.default_spread), count_text, st.of.0)
++    }) else {
++        return;
++    };
++
++    let t = Tokens::get(ctx);
++    let rect = app.canvas.rect;
++    let bottom_inset = app.session.ds().map_or(0.0, |d| d.view.bottom_inset as f32);
++    let height = 36.0;
++    let label_w = 44.0;
++    let slider_w = 112.0;
++    let count_w = 64.0;
++    let btn_w = 24.0;
++    let total_w = 10.0 + label_w + 6.0 + slider_w + 8.0 + count_w + 8.0 + btn_w + 4.0 + btn_w + 8.0;
++    let size = vec2(total_w, height);
++    let y = (rect.max.y - bottom_inset - height - 12.0).max(rect.min.y + 8.0);
++    let at = pos2((rect.center().x - total_w * 0.5).clamp(rect.min.x + 8.0, (rect.max.x - total_w - 8.0).max(rect.min.x + 8.0)), y);
++
++    let mut new_spread: Option<f32> = None;
++    let mut do_reset = false;
++    let mut do_close = false;
++    let mut drawn_rect = None;
++
++    egui::Area::new(Id::unique("explode_layers_hud")).fixed_pos(at).order(egui::Order::Middle).show(ctx, |ui| {
++        if let Some(st) = &app.canvas.explode {
++            ui.set_opacity(((st.tilt_t - 0.2) * 2.0).clamp(0.0, 1.0));
++        }
++        let r = bar(ui, size, &t);
++        drawn_rect = Some(r);
++        let cy = r.center().y;
++        let mut x = r.min.x + 10.0;
++
++        ui.painter().text(pos2(x, cy), Align2::LEFT_CENTER, tr("Spread"), regular(11.0), t.text_secondary);
++        x += label_w + 6.0;
++
++        let slider_rect = Rect::from_min_size(pos2(x, cy - 12.0), vec2(slider_w, 24.0));
++        let slider_id = Id::unique(("explode_spread", file_uid));
++        let slid = ui
++            .scope_builder(UiBuilder::new().max_rect(slider_rect), |ui| {
++                widgets::slider(
++                    ui,
++                    slider_id,
++                    f64::from(MIN_SPREAD)..=f64::from(MAX_SPREAD),
++                    Some(default_spread),
++                    Some(spread),
++                    slider_w,
++                    tr("Spread"),
++                )
++            })
++            .inner;
++        if let Some((v, _)) = slid {
++            new_spread = Some(v.unwrap_or(default_spread) as f32);
++        }
++        x = divider(ui, &t, x + slider_w, cy);
++
++        ui.painter().text(pos2(x + count_w * 0.5, cy), Align2::CENTER_CENTER, &count_text, regular(11.0), t.text_tertiary);
++        x = divider(ui, &t, x + count_w, cy);
++
++        let reset_r = Rect::from_center_size(pos2(x + btn_w * 0.5, cy), vec2(btn_w, btn_w));
++        if hud_icon_button(ui, reset_r, "explode_reset", Icon::Rotate, tr("Reset view"), &t) {
++            do_reset = true;
++        }
++        x += btn_w + 4.0;
++
++        let close_r = Rect::from_center_size(pos2(x + btn_w * 0.5, cy), vec2(btn_w, btn_w));
++        if hud_icon_button(ui, close_r, "explode_close", Icon::Close, tr("Exit (Esc)"), &t) {
++            do_close = true;
++        }
++    });
++
++    if let Some(st) = app.canvas.explode.as_mut() {
++        st.hud_rect = drawn_rect;
++        if let Some(v) = new_spread {
++            st.target_spread = v.clamp(MIN_SPREAD, MAX_SPREAD);
++            st.spread = st.target_spread;
++            ctx.request_repaint();
++        }
++        if do_reset {
++            st.reset_camera();
++            ctx.request_repaint();
++        }
++    }
++    if do_close {
++        if let Some(st) = app.canvas.explode.as_mut() {
++            st.picked_landing = None;
++            st.selected_preview = None;
++        }
++        app.run("view.explodeLayers", json!({"on": false}));
++    }
++}
++
++/// Read-only snapshot of the live 3D Explode Layers view (used by automation and tests).
++#[derive(Clone, Debug, PartialEq)]
++pub struct ExplodeInfo {
++    pub target_open: bool,
++    pub progress: f32,
++    pub spread_progress: f32,
++    pub planes_ready: bool,
++    pub landing_active: bool,
++    pub yaw: f32,
++    pub pitch: f32,
++    pub spread: f32,
++    pub plane_count: usize,
++    pub total_layers: usize,
++    pub collapsed_subtrees: usize,
++    pub max_z: u32,
++    pub hovered: Option<(NodeId, String)>,
++}
++
++impl FigApp {
++    /// Read-only snapshot of the 3D Explode Layers state while open, animating closed, or settling.
++    pub fn explode_info(&self) -> Option<ExplodeInfo> {
++        let st = self.canvas.explode.as_ref()?;
++        let hovered = st.hovered.and_then(|i| st.planes.get(i)).map(|p| (p.pick_id, p.name.clone()));
++        Some(ExplodeInfo {
++            target_open: st.target_open,
++            progress: st.tilt_t,
++            spread_progress: st.spread_t,
++            planes_ready: st.planes_ready(),
++            landing_active: st.picked_landing.is_some(),
++            yaw: st.yaw,
++            pitch: st.pitch,
++            spread: st.spread,
++            plane_count: st.planes.len(),
++            total_layers: st.total_layers,
++            collapsed_subtrees: st.collapsed_subtrees,
++            max_z: st.max_z,
++            hovered,
++        })
++    }
++
++    /// Projected screen center of the 3D plane representing `id` (or `None` when not exploded).
++    pub fn explode_plane_screen_point(&self, id: NodeId) -> Option<Pos2> {
++        let st = self.canvas.explode.as_ref()?;
++        let idx = st.planes.iter().position(|p| p.pick_id == id)?;
++        let p = &st.planes[idx];
++        let cam = Camera3D::from_state(self, st);
++        let c = p.pick_bounds.center();
++        Some(cam.project(c.x, c.y, st.plane_z(idx)))
++    }
++
++    /// Projected screen point at fractional `(fx, fy)` inside the 3D plane representing `id`.
++    pub fn explode_plane_screen_point_at(&self, id: NodeId, fx: f64, fy: f64) -> Option<Pos2> {
++        let st = self.canvas.explode.as_ref()?;
++        let idx = st.planes.iter().position(|p| p.pick_id == id)?;
++        let p = &st.planes[idx];
++        let cam = Camera3D::from_state(self, st);
++        let b = p.pick_bounds;
++        Some(cam.project(b.x0 + b.width() * fx, b.y0 + b.height() * fy, st.plane_z(idx)))
++    }
++}
++
++fn hud_icon_button(ui: &mut Ui, rect: Rect, id_salt: &str, icon: Icon, tip: &str, t: &Tokens) -> bool {
++    let resp = ui.interact(rect, ui.scope_id().with(id_salt), Sense::click()).on_hover_text(tip);
++    a11y::button(&resp, tip);
++    if resp.hovered() {
++        ui.painter().rect_filled(rect, CornerRadius::same(5), t.hover);
++    }
++    if resp.has_focus() {
++        ui.painter().rect_stroke(rect, CornerRadius::same(5), Stroke::new(2.0, t.focus), StrokeKind::Inside);
++    }
++    icons::paint(ui.painter(), Rect::from_center_size(rect.center(), vec2(14.0, 14.0)), icon, t.icon);
++    resp.clicked()
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn explode_landing_preserves_hold_then_clears_child_text_first() {
++        assert_eq!(landing_opacity(LANDING_HOLD_SECS), (1., 1.));
++        let (surface, label) = landing_opacity(LANDING_HOLD_SECS + 0.45 * LANDING_FADE_SECS);
++        assert!(surface > 0.7 && label == 0.);
++        assert_eq!(landing_opacity(LANDING_HOLD_SECS + LANDING_FADE_SECS), (0., 0.));
++    }
++}
+diff --git a/crates/ui-egui/src/shortcuts.rs b/crates/ui-egui/src/shortcuts.rs
+index e79020e..7a21675 100644
+--- a/crates/ui-egui/src/shortcuts.rs
++++ b/crates/ui-egui/src/shortcuts.rs
+@@ -452,6 +452,14 @@ pub fn run_binding(app: &mut FigApp, id: &str) {
+ }
+ 
+ fn key_event(app: &mut FigApp, key: Key, physical: Option<Key>, m: Modifiers, repeat: bool, now: f64, ctx: &Context) -> bool {
++    // 3D Explode Layers: Escape springs smoothly back flat without deselecting, and arrow/bracket
++    // keys orbit or adjust spread instead of nudging layers.
++    if key == Key::Escape && m.is_none() && crate::canvas::explode::escape(app) {
++        return true;
++    }
++    if crate::canvas::explode::key_event(app, key, m) {
++        return true;
++    }
+     if key == Key::Escape && crate::proto_panel::close_editor(ctx) {
+         return true;
+     }
+@@ -515,6 +523,12 @@ fn key_event(app: &mut FigApp, key: Key, physical: Option<Key>, m: Modifiers, re
+                 return true;
+             }
+             run_binding(app, b.id);
++            if b.id == "view.explodeLayers" && app.session.ds().is_ok_and(|ds| ds.view.explode_layers) {
++                // The canvas already painted flat this pass. Initialise at zero now
++                // and present the first tilt in the same input frame.
++                crate::canvas::explode::sync(app, ctx, ctx.pixels_per_point());
++                ctx.request_discard("begin layer tilt");
++            }
+         }
+         return true;
+     }
+diff --git a/crates/ui-egui/tests/it/explode_layers.rs b/crates/ui-egui/tests/it/explode_layers.rs
+new file mode 100644
+index 0000000..8b43259
+--- /dev/null
++++ b/crates/ui-egui/tests/it/explode_layers.rs
+@@ -0,0 +1,1123 @@
++//! Headless UI tests for 3D Explode Layers (`view.explodeLayers`, `Shift+3`):
++//! - instant tilt within 100 ms using the canvas's existing flat render (never empty/half-drawn),
++//! - gentle default opening angle where titles, prices, and buried buttons stay readable,
++//! - orbit drag, scroll-to-spread, pinch zoom, pan, reset, hover badge,
++//! - buried-layer click-to-select with on-top landing reveal before settling back flat,
++//! - Escape return and strict preservation of document state and undo history,
++//! - optional headless full-window PNG screenshots & demo `.figcraft` generation when
++//!   `FIGCRAFT_EXPLODE_SHOTS_DIR` is set.
++
++use std::collections::HashMap;
++use std::path::PathBuf;
++use std::sync::Arc;
++use std::time::{Duration, Instant};
++
++use egui::epaint::{ImageData, Primitive};
++use egui::{ColorImage, Event, Key, Modifiers, MouseWheelSource, MouseWheelUnit, PointerButton, Pos2, RawInput, Rect, TextureId, vec2};
++use figcraft_color::{Color, ImageScaleMode, Paint};
++use figcraft_doc::{
++    Blur, Corners, Document, Effect, EffectKind, ImageData as DocImageData, LineHeight, NodeId, NodeKind, Shadow, TextAlignH, TextData, TextStyle,
++};
++use figcraft_engine::{DocState, Session};
++use figcraft_ui_egui::{FigApp, NoServices};
++use serde_json::json;
++
++struct DemoScene {
++    doc: Document,
++    screen_id: NodeId,
++    confirm_button_id: NodeId,
++    confirm_label_id: NodeId,
++    sheet_id: NodeId,
++    avatar_photo_id: NodeId,
++}
++
++fn solid(r: u8, g: u8, b: u8) -> Paint {
++    Paint::solid(Color::from_rgb8_const(r, g, b))
++}
++
++fn solid_a(r: u8, g: u8, b: u8, a: f32) -> Paint {
++    Paint::solid(Color::new(f32::from(r) / 255.0, f32::from(g) / 255.0, f32::from(b) / 255.0, a))
++}
++
++fn corners(r: f64) -> Corners {
++    Corners { radii: [r; 4], ..Corners::default() }
++}
++
++fn drop_shadow(dy: f64, blur: f64, alpha: f32) -> Effect {
++    Effect {
++        visible: true,
++        kind: EffectKind::DropShadow(Shadow {
++            color: Color::new(0.06, 0.09, 0.16, alpha),
++            offset: (0.0, dy),
++            radius: blur,
++            spread: 0.0,
++            show_behind: false,
++            blend: figcraft_color::BlendMode::Normal,
++        }),
++    }
++}
++
++fn make_text(
++    doc: &mut Document,
++    parent: NodeId,
++    name: &str,
++    text: &str,
++    rect: [f64; 4],
++    size: f64,
++    font_style: &str,
++    color: Color,
++    align: TextAlignH,
++) -> NodeId {
++    let mut td = TextData::new(text);
++    td.style = TextStyle {
++        font_size: size,
++        font_style: font_style.into(),
++        line_height: LineHeight::Pixels(size * 1.3),
++        fills: Some(vec![Paint::solid(color)]),
++        ..TextStyle::default()
++    };
++    td.align_h = align;
++    td.auto_resize = figcraft_doc::TextAutoResize::None;
++    let id = doc.create(parent, NodeKind::Text(td.into()), name, rect[0], rect[1], rect[2], rect[3]).unwrap();
++    doc.get_mut(id).unwrap().fills = vec![Paint::solid(color)];
++    id
++}
++
++/// Procedural sunset mountain landscape PNG (pure original artwork, zero real brands).
++fn encode_hero_artwork_png(w: u32, h: u32) -> Vec<u8> {
++    let mut img = image::RgbaImage::new(w, h);
++    for y in 0..h {
++        let fy = y as f32 / (h - 1).max(1) as f32;
++        for x in 0..w {
++            let fx = x as f32 / (w - 1).max(1) as f32;
++            let grain = ((x * 1973 + y * 9277 + x * y * 271) % 101) as f32 / 101. - 0.5;
++            let mix = |a: [f32; 3], b: [f32; 3], t: f32| {
++                let t = t.clamp(0., 1.);
++                [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
++            };
++            let dx = (fx - 0.58) * w as f32 / h as f32;
++            let sun = dx.hypot(fy - 0.405);
++            let mut rgb = mix([64., 42., 124.], [251., 93., 102.], fy * 2.8);
++            rgb = mix(rgb, [255., 192., 114.], (fy - 0.32) * 3.8);
++            rgb = mix(rgb, [255., 214., 120.], (1. - sun * 2.).max(0.).powi(2));
++            if sun < 0.164 {
++                rgb = [255., 243., 183.];
++            }
++            let crags = |v: f32| (v * 19.).sin() * 0.034 + (v * 51.).cos() * 0.018 + (v * 132.).sin() * 0.007 + (v * 357.).sin() * 0.003;
++            let ridge = 0.49 + crags(fx) - (fx - 0.58).abs() * 0.4;
++            if fy > ridge {
++                rgb = mix([190., 69., 105.], [255., 154., 101.], (fy - ridge) * 3.);
++            }
++            if fy > 0.61 + crags(fx + 0.3) - (fx - 0.53).abs() * 0.58 {
++                rgb = [101., 47., 107.];
++            }
++            if fy > 0.653 {
++                rgb = mix([255., 143., 111.], [105., 62., 151.], (fy - 0.65) * 3.);
++                let ripple = (fy * 513.).sin() * 0.05 + (fy * 879.).cos() * 0.037;
++                if (dx + ripple * 0.44).abs() < 0.072 + ripple * 0.6 && (fy * 460.).sin() > -0.3 {
++                    rgb = [255., 213., 130.];
++                }
++            }
++            let edge = (fx - 0.55).abs();
++            if fy > 0.795 + crags(fx + 0.81) - edge * 0.68 && edge > 0.16 + (fy * 34.).cos() * 0.03 {
++                rgb = [52., 33., 91.];
++            }
++            if fy > 1.15 + crags(fx + 0.2) - edge * 1.12 {
++                rgb = [27., 22., 62.];
++            }
++            let [r, g, b] = rgb.map(|c| c + grain * 10.);
++            img.put_pixel(x, y, image::Rgba([r.clamp(0.0, 255.0) as u8, g.clamp(0.0, 255.0) as u8, b.clamp(0.0, 255.0) as u8, 255]));
++        }
++    }
++    let mut buf = std::io::Cursor::new(Vec::new());
++    img.write_to(&mut buf, image::ImageFormat::Png).unwrap();
++    buf.into_inner()
++}
++
++/// Procedural soft studio portrait-gradient PNG for the circular masked avatar.
++fn encode_avatar_png(w: u32, h: u32) -> Vec<u8> {
++    let mut img = image::RgbaImage::new(w, h);
++    for y in 0..h {
++        let fy = y as f32 / (h - 1).max(1) as f32;
++        for x in 0..w {
++            let fx = x as f32 / (w - 1).max(1) as f32;
++            let mut r = 20.0 + 18.0 * fx + 20.0 * fy;
++            let mut g = 148.0 + 68.0 * (1.0 - fy);
++            let mut b = 136.0 + 70.0 * fx;
++            let head = ((fx - 0.5).powi(2) + (fy - 0.38).powi(2)).sqrt();
++            let shoulders = ((fx - 0.5).powi(2) / 0.14 + (fy - 0.92).powi(2) / 0.12).sqrt();
++            if head < 0.18 || shoulders < 1.0 {
++                r = 248.0;
++                g = 250.0;
++                b = 252.0;
++            }
++            img.put_pixel(x, y, image::Rgba([r.clamp(0.0, 255.0) as u8, g.clamp(0.0, 255.0) as u8, b.clamp(0.0, 255.0) as u8, 255]));
++        }
++    }
++    let mut buf = std::io::Cursor::new(Vec::new());
++    img.write_to(&mut buf, image::ImageFormat::Png).unwrap();
++    buf.into_inner()
++}
++
++fn build_demo_scene() -> DemoScene {
++    let mut doc = Document::new("Solstice Checkout");
++    let page = doc.first_page().unwrap();
++    if let Some(NodeKind::Page { background, .. }) = doc.node_mut(page).map(|p| &mut p.kind) {
++        *background = Color::from_rgb8_const(236, 239, 244);
++    }
++
++    let hero_png = encode_hero_artwork_png(652, 312);
++    doc.images.insert("solstice-hero".into(), DocImageData::new(Arc::new(hero_png), 652, 312));
++    let avatar_png = encode_avatar_png(128, 128);
++    doc.images.insert("solstice-avatar".into(), DocImageData::new(Arc::new(avatar_png), 128, 128));
++
++    // Root mobile frame (390x844, rounded corners, clipping enabled).
++    let screen_id = doc.create(page, NodeKind::Frame, "Solstice Checkout", 0.0, 0.0, 390.0, 844.0).unwrap();
++    {
++        let n = doc.get_mut(screen_id).unwrap();
++        n.fills = vec![solid(244, 241, 249)];
++        n.corners = corners(36.0);
++        n.clip = true;
++        n.effects = vec![drop_shadow(18.0, 42.0, 0.16)];
++    }
++
++    // Header row.
++    let header_id = doc.create(screen_id, NodeKind::Frame, "Header", 20.0, 28.0, 350.0, 52.0).unwrap();
++    doc.get_mut(header_id).unwrap().fills.clear();
++    make_text(
++        &mut doc,
++        header_id,
++        "Checkout Title",
++        "Checkout",
++        [0.0, 4.0, 220.0, 28.0],
++        20.0,
++        "Bold",
++        Color::from_rgb8_const(15, 23, 42),
++        TextAlignH::Left,
++    );
++    make_text(
++        &mut doc,
++        header_id,
++        "Order Subtitle",
++        "Solstice Editions   /   02 of 02",
++        [0.0, 31.0, 220.0, 18.0],
++        12.0,
++        "Medium",
++        Color::from_rgb8_const(100, 116, 139),
++        TextAlignH::Left,
++    );
++
++    // Circular masked avatar group in header.
++    let avatar_group = doc.create(header_id, NodeKind::Group, "Profile Avatar", 308.0, 5.0, 42.0, 42.0).unwrap();
++    let avatar_mask = doc
++        .create(avatar_group, NodeKind::Ellipse { start: 0.0, sweep: std::f64::consts::TAU, inner: 0.0 }, "Avatar Mask", 0.0, 0.0, 42.0, 42.0)
++        .unwrap();
++    doc.get_mut(avatar_mask).unwrap().is_mask = true;
++    doc.get_mut(avatar_mask).unwrap().fills = vec![solid(0, 0, 0)];
++    let avatar_photo_id = doc.create(avatar_group, NodeKind::Rectangle, "Avatar Photo", 0.0, 0.0, 42.0, 42.0).unwrap();
++    doc.get_mut(avatar_photo_id).unwrap().fills = vec![Paint::image("solstice-avatar", ImageScaleMode::Fill)];
++
++    // Hero Product Card.
++    let product_card = doc.create(screen_id, NodeKind::Frame, "Hero Product Card", 20.0, 96.0, 350.0, 272.0).unwrap();
++    {
++        let n = doc.get_mut(product_card).unwrap();
++        n.fills = vec![solid(255, 255, 255)];
++        n.corners = corners(22.0);
++        n.effects = vec![drop_shadow(8.0, 24.0, 0.09)];
++        n.clip = true;
++    }
++
++    let hero_art = doc.create(product_card, NodeKind::Rectangle, "Hero Artwork", 12.0, 12.0, 326.0, 156.0).unwrap();
++    {
++        let n = doc.get_mut(hero_art).unwrap();
++        n.fills = vec![Paint::image("solstice-hero", ImageScaleMode::Fill)];
++        n.corners = corners(14.0);
++    }
++
++    let badge = doc.create(product_card, NodeKind::Frame, "Edition Badge", 242.0, 24.0, 84.0, 26.0).unwrap();
++    {
++        let n = doc.get_mut(badge).unwrap();
++        n.fills = vec![solid_a(15, 23, 42, 0.82)];
++        n.corners = corners(13.0);
++    }
++    make_text(
++        &mut doc,
++        badge,
++        "Edition Label",
++        "LIMITED",
++        [0.0, 6.0, 84.0, 16.0],
++        10.5,
++        "Bold",
++        Color::from_rgb8_const(255, 255, 255),
++        TextAlignH::Center,
++    );
++
++    make_text(
++        &mut doc,
++        product_card,
++        "Product Title",
++        "Ember Lake",
++        [16.0, 181.0, 187.0, 35.0],
++        27.0,
++        "Bold",
++        Color::from_rgb8_const(15, 23, 42),
++        TextAlignH::Left,
++    );
++    make_text(
++        &mut doc,
++        product_card,
++        "Product Price",
++        "$148.00",
++        [203.0, 181.0, 131.0, 35.0],
++        26.0,
++        "Bold",
++        Color::from_rgb8_const(76, 49, 185),
++        TextAlignH::Right,
++    );
++    make_text(
++        &mut doc,
++        product_card,
++        "Product Spec",
++        "Edition 07 of 50   /   Oak   /   40 × 60 cm",
++        [16.0, 227.0, 318.0, 24.0],
++        15.0,
++        "Regular",
++        Color::from_rgb8_const(100, 116, 139),
++        TextAlignH::Left,
++    );
++
++    // Payment & Checkout Card (contains the buried Confirm Order button).
++    let summary_card = doc.create(screen_id, NodeKind::Frame, "Payment Summary Card", 20.0, 384.0, 350.0, 268.0).unwrap();
++    {
++        let n = doc.get_mut(summary_card).unwrap();
++        n.fills = vec![solid(255, 255, 255)];
++        n.corners = corners(22.0);
++        n.effects = vec![drop_shadow(8.0, 24.0, 0.09)];
++    }
++    make_text(
++        &mut doc,
++        summary_card,
++        "Payment Heading",
++        "Payment Details",
++        [20.0, 12.0, 300.0, 34.0],
++        25.0,
++        "Bold",
++        Color::from_rgb8_const(15, 23, 42),
++        TextAlignH::Left,
++    );
++    make_text(
++        &mut doc,
++        summary_card,
++        "Subtotal Label",
++        "Subtotal",
++        [20.0, 52.0, 140.0, 18.0],
++        13.0,
++        "Regular",
++        Color::from_rgb8_const(100, 116, 139),
++        TextAlignH::Left,
++    );
++    make_text(
++        &mut doc,
++        summary_card,
++        "Subtotal Value",
++        "$148.00",
++        [230.0, 52.0, 100.0, 18.0],
++        13.0,
++        "Semi Bold",
++        Color::from_rgb8_const(15, 23, 42),
++        TextAlignH::Right,
++    );
++    make_text(
++        &mut doc,
++        summary_card,
++        "Shipping Label",
++        "Courier Delivery",
++        [20.0, 82.0, 150.0, 18.0],
++        13.0,
++        "Regular",
++        Color::from_rgb8_const(100, 116, 139),
++        TextAlignH::Left,
++    );
++    make_text(
++        &mut doc,
++        summary_card,
++        "Shipping Value",
++        "Free",
++        [230.0, 82.0, 100.0, 18.0],
++        13.0,
++        "Semi Bold",
++        Color::from_rgb8_const(76, 49, 185),
++        TextAlignH::Right,
++    );
++    let divider = doc.create(summary_card, NodeKind::Rectangle, "Summary Divider", 20.0, 114.0, 310.0, 1.0).unwrap();
++    doc.get_mut(divider).unwrap().fills = vec![solid(226, 232, 240)];
++    make_text(
++        &mut doc,
++        summary_card,
++        "Total Label",
++        "Total Due",
++        [20.0, 128.0, 140.0, 22.0],
++        15.0,
++        "Bold",
++        Color::from_rgb8_const(15, 23, 42),
++        TextAlignH::Left,
++    );
++    make_text(
++        &mut doc,
++        summary_card,
++        "Total Value",
++        "$148.00",
++        [220.0, 128.0, 110.0, 22.0],
++        16.0,
++        "Bold",
++        Color::from_rgb8_const(15, 23, 42),
++        TextAlignH::Right,
++    );
++
++    // The buried primary CTA button sitting inside the Payment Summary Card (page y: 576..630).
++    let confirm_button_id = doc.create(summary_card, NodeKind::Frame, "Confirm Order", 20.0, 192.0, 310.0, 54.0).unwrap();
++    {
++        let n = doc.get_mut(confirm_button_id).unwrap();
++        n.fills = vec![solid(76, 49, 185)];
++        n.corners = corners(15.0);
++        n.effects = vec![drop_shadow(6.0, 16.0, 0.25)];
++    }
++    let confirm_label_id = make_text(
++        &mut doc,
++        confirm_button_id,
++        "Confirm Order Label",
++        "Confirm Order",
++        [0.0, 12.0, 310.0, 32.0],
++        23.0,
++        "Bold",
++        Color::from_rgb8_const(255, 255, 255),
++        TextAlignH::Center,
++    );
++
++    // Saved Payment Method Footer Card below the Summary Card.
++    let footer_card = doc.create(screen_id, NodeKind::Frame, "Delivery Card", 20.0, 670.0, 350.0, 136.0).unwrap();
++    {
++        let n = doc.get_mut(footer_card).unwrap();
++        n.fills = vec![solid(255, 255, 255)];
++        n.corners = corners(22.0);
++        n.effects = vec![drop_shadow(6.0, 18.0, 0.07)];
++    }
++    make_text(
++        &mut doc,
++        footer_card,
++        "Delivery Heading",
++        "Delivery Window",
++        [20.0, 18.0, 180.0, 20.0],
++        13.5,
++        "Bold",
++        Color::from_rgb8_const(15, 23, 42),
++        TextAlignH::Left,
++    );
++    make_text(
++        &mut doc,
++        footer_card,
++        "Delivery Time",
++        "Tomorrow, 8–10 AM",
++        [20.0, 46.0, 290.0, 18.0],
++        12.5,
++        "Medium",
++        Color::from_rgb8_const(71, 85, 105),
++        TextAlignH::Left,
++    );
++    let card_pill = doc.create(footer_card, NodeKind::Frame, "Saved Card Pill", 20.0, 92.0, 184.0, 34.0).unwrap();
++    {
++        let n = doc.get_mut(card_pill).unwrap();
++        n.fills = vec![solid(243, 240, 252)];
++        n.corners = corners(10.0);
++    }
++    make_text(
++        &mut doc,
++        card_pill,
++        "Saved Card Text",
++        "••••   ••••   ••••   4821",
++        [14.0, 9.0, 156.0, 16.0],
++        12.0,
++        "Semi Bold",
++        Color::from_rgb8_const(30, 41, 59),
++        TextAlignH::Left,
++    );
++
++    // Frosted Glass Express Pass card hovering across the middle, burying Confirm Order behind glass.
++    let sheet_id = doc.create(screen_id, NodeKind::Frame, "Express Pass Sheet", 24.0, 562.0, 342.0, 69.0).unwrap();
++    {
++        let n = doc.get_mut(sheet_id).unwrap();
++        n.fills = vec![solid_a(250, 247, 255, 0.82)];
++        n.strokes = vec![solid_a(255, 255, 255, 0.94)];
++        n.stroke.weight = 1.5;
++        n.corners = corners(24.0);
++        n.effects =
++            vec![Effect { visible: true, kind: EffectKind::BackgroundBlur(Blur { radius: 18.0, ..Blur::default() }) }, drop_shadow(12.0, 30.0, 0.16)];
++    }
++
++    make_text(
++        &mut doc,
++        sheet_id,
++        "Pass Headline",
++        "Express Pass",
++        [28., 17., 182., 24.],
++        19.,
++        "Bold",
++        Color::from_rgb8_const(40, 25, 96),
++        TextAlignH::Left,
++    );
++    make_text(
++        &mut doc,
++        sheet_id,
++        "Pass Description",
++        "Delivery by sunrise",
++        [28., 40., 170., 20.],
++        14.,
++        "Medium",
++        Color::from_rgb8_const(71, 60, 111),
++        TextAlignH::Left,
++    );
++    let secondary_btn = doc.create(sheet_id, NodeKind::Frame, "Apply Pass Button", 216.0, 20.0, 96.0, 34.0).unwrap();
++    {
++        let n = doc.get_mut(secondary_btn).unwrap();
++        n.fills = vec![solid(15, 23, 42)];
++        n.corners = corners(10.0);
++    }
++    make_text(
++        &mut doc,
++        secondary_btn,
++        "Apply Pass Label",
++        "Apply Pass",
++        [0.0, 8.0, 96.0, 17.0],
++        12.0,
++        "Semi Bold",
++        Color::from_rgb8_const(255, 255, 255),
++        TextAlignH::Center,
++    );
++
++    DemoScene { doc, screen_id, confirm_button_id, confirm_label_id, sheet_id, avatar_photo_id }
++}
++
++/// Software rasteriser for `egui::FullOutput` so headless tests can capture pixel-accurate PNGs
++/// of the entire FigCraft window (panels, toolbar, 3D canvas meshes, shadows, badges, HUD)
++/// without ever opening a desktop window.
++struct SoftwareScreen {
++    textures: HashMap<TextureId, ColorImage>,
++}
++
++impl SoftwareScreen {
++    fn new() -> Self {
++        Self { textures: HashMap::new() }
++    }
++
++    fn apply_textures(&mut self, delta: &egui::TexturesDelta) {
++        for (id, updates) in &delta.set {
++            for img_delta in updates {
++                let ImageData::Color(src) = &img_delta.image;
++                if let Some([x, y]) = img_delta.pos {
++                    if let Some(dst) = self.textures.get_mut(id) {
++                        let dw = dst.size[0];
++                        let sw = src.size[0];
++                        for row in 0..src.size[1] {
++                            let dy = y + row;
++                            if dy >= dst.size[1] {
++                                break;
++                            }
++                            for col in 0..sw {
++                                let dx = x + col;
++                                if dx < dw {
++                                    dst.pixels[dy * dw + dx] = src.pixels[row * sw + col];
++                                }
++                            }
++                        }
++                    }
++                } else {
++                    self.textures.insert(*id, (**src).clone());
++                }
++            }
++        }
++        for id in &delta.free {
++            self.textures.remove(id);
++        }
++    }
++
++    fn render_png(&self, ctx: &egui::Context, shapes: Vec<egui::epaint::ClippedShape>, width: u32, height: u32, ppp: f32, path: &std::path::Path) {
++        let primitives = ctx.tessellate(shapes, ppp);
++        let pw = ((width as f32) * ppp).round() as usize;
++        let ph = ((height as f32) * ppp).round() as usize;
++        let mut fb = vec![[236u8, 239, 244, 255]; pw * ph];
++
++        for prim in primitives {
++            let Primitive::Mesh(mesh) = prim.primitive else { continue };
++            let tex = self.textures.get(&mesh.texture_id);
++            let clip_x0 = (prim.clip_rect.min.x * ppp).floor().max(0.0) as usize;
++            let clip_y0 = (prim.clip_rect.min.y * ppp).floor().max(0.0) as usize;
++            let clip_x1 = (prim.clip_rect.max.x * ppp).ceil().min(pw as f32).max(0.0) as usize;
++            let clip_y1 = (prim.clip_rect.max.y * ppp).ceil().min(ph as f32).max(0.0) as usize;
++            if clip_x0 >= clip_x1 || clip_y0 >= clip_y1 {
++                continue;
++            }
++            for tri in mesh.indices.chunks_exact(3) {
++                let v0 = mesh.vertices[tri[0] as usize];
++                let v1 = mesh.vertices[tri[1] as usize];
++                let v2 = mesh.vertices[tri[2] as usize];
++                raster_tri(&mut fb, pw, [clip_x0, clip_y0, clip_x1, clip_y1], [v0, v1, v2], ppp, tex);
++            }
++        }
++
++        let mut out = image::RgbaImage::new(pw as u32, ph as u32);
++        for y in 0..ph {
++            for x in 0..pw {
++                let p = fb[y * pw + x];
++                let a = p[3];
++                let unpre = if a == 0 {
++                    [0, 0, 0, 0]
++                } else if a == 255 {
++                    p
++                } else {
++                    let f = 255.0 / f32::from(a);
++                    [(f32::from(p[0]) * f).min(255.0) as u8, (f32::from(p[1]) * f).min(255.0) as u8, (f32::from(p[2]) * f).min(255.0) as u8, a]
++                };
++                out.put_pixel(x as u32, y as u32, image::Rgba(unpre));
++            }
++        }
++        if let Some(parent) = path.parent() {
++            let _ = std::fs::create_dir_all(parent);
++        }
++        out.save(path).unwrap();
++    }
++}
++
++fn edge_fn(ax: f32, ay: f32, bx: f32, by: f32, px: f32, py: f32) -> f32 {
++    (px - ax) * (by - ay) - (py - ay) * (bx - ax)
++}
++
++fn sample_tex(tex: &ColorImage, u: f32, v: f32) -> [f32; 4] {
++    let tw = tex.size[0];
++    let th = tex.size[1];
++    if tw == 0 || th == 0 {
++        return [255.0; 4];
++    }
++    let fx = (u * tw as f32 - 0.5).clamp(0.0, (tw - 1) as f32);
++    let fy = (v * th as f32 - 0.5).clamp(0.0, (th - 1) as f32);
++    let x0 = fx.floor() as usize;
++    let y0 = fy.floor() as usize;
++    let x1 = (x0 + 1).min(tw - 1);
++    let y1 = (y0 + 1).min(th - 1);
++    let tx = fx - x0 as f32;
++    let ty = fy - y0 as f32;
++    let p00 = tex.pixels[y0 * tw + x0].to_array();
++    let p10 = tex.pixels[y0 * tw + x1].to_array();
++    let p01 = tex.pixels[y1 * tw + x0].to_array();
++    let p11 = tex.pixels[y1 * tw + x1].to_array();
++    let mut out = [0.0f32; 4];
++    for c in 0..4 {
++        let top = f32::from(p00[c]) * (1.0 - tx) + f32::from(p10[c]) * tx;
++        let bot = f32::from(p01[c]) * (1.0 - tx) + f32::from(p11[c]) * tx;
++        out[c] = top * (1.0 - ty) + bot * ty;
++    }
++    out
++}
++
++fn raster_tri(fb: &mut [[u8; 4]], pw: usize, clip: [usize; 4], verts: [egui::epaint::Vertex; 3], ppp: f32, tex: Option<&ColorImage>) {
++    let x0 = verts[0].pos.x * ppp;
++    let y0 = verts[0].pos.y * ppp;
++    let x1 = verts[1].pos.x * ppp;
++    let y1 = verts[1].pos.y * ppp;
++    let x2 = verts[2].pos.x * ppp;
++    let y2 = verts[2].pos.y * ppp;
++
++    let area = edge_fn(x0, y0, x1, y1, x2, y2);
++    if area.abs() < 1e-4 {
++        return;
++    }
++    let inv_area = 1.0 / area;
++
++    let min_x = (x0.min(x1).min(x2).floor().max(clip[0] as f32) as usize).min(clip[2]);
++    let max_x = (x0.max(x1).max(x2).ceil().min(clip[2] as f32) as usize).max(min_x);
++    let min_y = (y0.min(y1).min(y2).floor().max(clip[1] as f32) as usize).min(clip[3]);
++    let max_y = (y0.max(y1).max(y2).ceil().min(clip[3] as f32) as usize).max(min_y);
++
++    let c0 = verts[0].color.to_array().map(f32::from);
++    let c1 = verts[1].color.to_array().map(f32::from);
++    let c2 = verts[2].color.to_array().map(f32::from);
++
++    for py in min_y..max_y {
++        let sy = py as f32 + 0.5;
++        for px in min_x..max_x {
++            let sx = px as f32 + 0.5;
++            let w0 = edge_fn(x1, y1, x2, y2, sx, sy) * inv_area;
++            let w1 = edge_fn(x2, y2, x0, y0, sx, sy) * inv_area;
++            let w2 = 1.0 - w0 - w1;
++            if w0 < -1e-4 || w1 < -1e-4 || w2 < -1e-4 {
++                continue;
++            }
++            let vc = [
++                w0 * c0[0] + w1 * c1[0] + w2 * c2[0],
++                w0 * c0[1] + w1 * c1[1] + w2 * c2[1],
++                w0 * c0[2] + w1 * c1[2] + w2 * c2[2],
++                w0 * c0[3] + w1 * c1[3] + w2 * c2[3],
++            ];
++            let tc = match tex {
++                Some(t) => {
++                    let u = w0 * verts[0].uv.x + w1 * verts[1].uv.x + w2 * verts[2].uv.x;
++                    let v = w0 * verts[0].uv.y + w1 * verts[1].uv.y + w2 * verts[2].uv.y;
++                    sample_tex(t, u, v)
++                }
++                None => [255.0; 4],
++            };
++            let sr = (tc[0] * vc[0]) / 255.0;
++            let sg = (tc[1] * vc[1]) / 255.0;
++            let sb = (tc[2] * vc[2]) / 255.0;
++            let sa = (tc[3] * vc[3]) / 255.0;
++            if sa <= 0.5 {
++                continue;
++            }
++            let dst = &mut fb[py * pw + px];
++            let inv_a = 1.0 - (sa / 255.0).clamp(0.0, 1.0);
++            dst[0] = (sr + f32::from(dst[0]) * inv_a).clamp(0.0, 255.0) as u8;
++            dst[1] = (sg + f32::from(dst[1]) * inv_a).clamp(0.0, 255.0) as u8;
++            dst[2] = (sb + f32::from(dst[2]) * inv_a).clamp(0.0, 255.0) as u8;
++            dst[3] = (sa + f32::from(dst[3]) * inv_a).clamp(0.0, 255.0) as u8;
++        }
++    }
++}
++
++struct Harness {
++    ctx: egui::Context,
++    app: FigApp,
++    screen: SoftwareScreen,
++    time: f64,
++    last_shapes: Vec<egui::epaint::ClippedShape>,
++}
++
++impl Harness {
++    fn new(doc: Document) -> Self {
++        let mut session = Session::new();
++        session.docs = vec![DocState::new(doc, None)];
++        session.active = 0;
++        let mut h = Self {
++            ctx: figcraft_ui_egui::framework::headless_context(),
++            app: FigApp::new(session, Box::new(NoServices)),
++            screen: SoftwareScreen::new(),
++            time: 0.0,
++            last_shapes: Vec::new(),
++        };
++        for _ in 0..4 {
++            h.frame(vec![]);
++        }
++        h.app.run("view.zoomFit", json!({}));
++        for _ in 0..4 {
++            h.frame(vec![]);
++        }
++        h
++    }
++
++    fn frame(&mut self, events: Vec<Event>) {
++        self.time += 1.0 / 60.0;
++        let input =
++            RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1440.0, 900.0))), time: Some(self.time), events, ..Default::default() };
++        self.app.before_input(&self.ctx);
++        let mut out = self.ctx.run_ui(input, |ui| self.app.ui(ui));
++        self.screen.apply_textures(&out.textures_delta);
++        out.textures_delta.clear();
++        self.last_shapes = out.shapes;
++    }
++
++    fn wait_for_canvas_render(&mut self) {
++        for _ in 0..500 {
++            self.frame(vec![]);
++            if self.app.canvas.render_work.is_some() && !self.app.canvas.tex_coarse {
++                return;
++            }
++            std::thread::sleep(Duration::from_millis(15));
++        }
++    }
++
++    fn wait_for_explode_ready(&mut self) {
++        for _ in 0..1000 {
++            if self.app.explode_info().is_some_and(|i| i.planes_ready) {
++                return;
++            }
++            std::thread::sleep(Duration::from_millis(10));
++            self.frame(vec![]);
++        }
++        panic!("timed out waiting for explode planes to finish rasterising");
++    }
++
++    fn step(&mut self, frames: usize) {
++        for _ in 0..frames {
++            self.frame(vec![]);
++        }
++    }
++
++    fn shot(&self, dir: &std::path::Path, name: &str) {
++        self.screen.render_png(&self.ctx, self.last_shapes.clone(), 1440, 900, 1.0, &dir.join(name));
++    }
++}
++
++fn shift_3(pressed: bool) -> Event {
++    Event::Key { key: Key::Num3, physical_key: Some(Key::Num3), pressed, repeat: false, modifiers: Modifiers::SHIFT }
++}
++
++fn escape_key() -> Event {
++    Event::Key { key: Key::Escape, physical_key: Some(Key::Escape), pressed: true, repeat: false, modifiers: Modifiers::NONE }
++}
++
++fn ptr_btn(pos: Pos2, pressed: bool) -> Event {
++    Event::PointerButton { pos, button: PointerButton::Primary, pressed, modifiers: Modifiers::NONE }
++}
++
++#[test]
++fn explode_layers_end_to_end_orbit_spread_hover_pick_escape_and_undo_invariant() {
++    figcraft_text::scan_system_fonts();
++    let demo = build_demo_scene();
++    let doc_before = demo.doc.clone();
++    let mut h = Harness::new(demo.doc.clone());
++    let shots_dir = std::env::var_os("FIGCRAFT_EXPLODE_SHOTS_DIR").map(PathBuf::from);
++
++    // Ensure the flat canvas texture is warm before timing the shortcut.
++    h.wait_for_canvas_render();
++    if let Some(dir) = &shots_dir {
++        let demo_path = dir.join("solstice-checkout.figcraft");
++        figcraft_format::save_file(&doc_before, &demo_path, None).unwrap();
++        h.shot(dir, "01-flat.png");
++    }
++
++    check_open(&mut h, &demo, shots_dir.as_deref());
++    let (btn_pos, clicked_id) = check_orbit(&mut h, &demo, shots_dir.as_deref());
++    check_landing(&mut h, btn_pos, clicked_id, shots_dir.as_deref());
++
++    // 6. Toggle on again, test Escape returns cleanly without landing hold or selection change.
++    h.frame(vec![shift_3(true), shift_3(false)]);
++    h.frame(vec![]);
++    h.wait_for_explode_ready();
++    h.step(35);
++    assert!(h.app.session.ds().unwrap().view.explode_layers);
++    if let Some(dir) = &shots_dir {
++        h.app.run("view.themeDark", json!({}));
++        h.step(4);
++        h.shot(dir, "06-exploded-dark.png");
++        h.app.run("view.themeLight", json!({}));
++        h.step(2);
++    }
++    check_camera(&mut h, demo.confirm_button_id);
++    h.frame(vec![escape_key()]);
++    assert!(!h.app.session.ds().unwrap().view.explode_layers, "Escape must exit explode mode");
++    assert_eq!(h.app.session.selection(), vec![clicked_id], "Escape must keep selection intact");
++    assert!(h.app.explode_info().is_none_or(|i| !i.landing_active), "Escape must not trigger picked-layer landing hold");
++    h.step(40);
++    assert!(h.app.explode_info().is_none());
++
++    check_interruptions(&mut h, demo.confirm_button_id);
++
++    // 7. Strict document & undo invariants: nothing in the document or undo stack was touched.
++    let ds = h.app.session.ds().unwrap();
++    assert_eq!(*ds.doc, doc_before, "Explode Layers must never modify the document");
++    assert!(ds.history.undo.is_empty(), "Explode Layers must never push undo entries");
++    let _ = (demo.screen_id, demo.sheet_id, demo.avatar_photo_id);
++}
++
++fn check_camera(h: &mut Harness, button: NodeId) {
++    let rect = h.app.canvas.rect;
++    let empty = rect.min + vec2(50., 80.);
++    let point = |h: &Harness| h.app.explode_plane_screen_point(button).unwrap();
++    h.frame(vec![Event::PointerMoved(empty)]);
++    h.step(30);
++    let original = point(h);
++    let knob = egui::pos2(704., 810.);
++    let right = knob + vec2(30., 0.);
++    let spread = h.app.explode_info().unwrap().spread;
++    h.frame(vec![Event::PointerMoved(knob)]);
++    h.frame(vec![ptr_btn(knob, true)]);
++    h.frame(vec![Event::PointerMoved(right)]);
++    h.frame(vec![ptr_btn(right, false)]);
++    h.step(24);
++    assert!(h.app.explode_info().unwrap().spread > spread + 10.);
++    h.frame(vec![Event::PointerMoved(empty)]);
++    h.frame(vec![Event::Zoom(1.25)]);
++    h.step(30);
++    let zoomed = point(h);
++    assert!(zoomed.distance(original) > 5.);
++    let middle = |pos, pressed| Event::PointerButton { pos, pressed, button: PointerButton::Middle, modifiers: Modifiers::NONE };
++    let end = empty + vec2(52., 27.);
++    h.frame(vec![middle(empty, true)]);
++    h.frame(vec![Event::PointerMoved(end)]);
++    h.frame(vec![middle(end, false)]);
++    assert!((point(h) - zoomed - (end - empty)).length() < 1.);
++    h.frame(vec![Event::Key { key: Key::Num0, physical_key: Some(Key::Num0), pressed: true, repeat: false, modifiers: Modifiers::NONE }]);
++    h.step(35);
++    assert!(point(h).distance(original) < 1.);
++}
++
++fn check_interruptions(h: &mut Harness, button: NodeId) {
++    h.frame(vec![shift_3(true), shift_3(false)]);
++    h.frame(vec![escape_key()]);
++    h.step(40);
++    assert!(h.app.explode_info().is_none());
++
++    h.frame(vec![shift_3(true), shift_3(false)]);
++    h.step(3);
++    h.frame(vec![escape_key()]);
++    h.frame(vec![shift_3(true), shift_3(false)]);
++    h.wait_for_explode_ready();
++    h.step(40);
++    assert!(h.app.explode_info().unwrap().spread_progress > 0.99);
++
++    let empty = egui::pos2(1050., 620.);
++    for event in [
++        ptr_btn(empty, true),
++        escape_key(),
++        Event::Key { key: Key::F8, physical_key: None, pressed: true, repeat: false, modifiers: Modifiers::NONE },
++    ] {
++        click_default_button(h, button);
++        h.step(30);
++        let info = h.app.explode_info().unwrap();
++        assert!(info.landing_active && info.progress == 0.);
++        h.frame(vec![Event::PointerMoved(empty), event.clone()]);
++        assert!(h.app.explode_info().is_none(), "{event:?} must cancel the hold immediately");
++        h.frame(vec![ptr_btn(empty, false)]);
++        h.frame(vec![shift_3(true), shift_3(false)]);
++        h.step(1);
++        h.wait_for_explode_ready();
++        h.step(40);
++    }
++
++    click_default_button(h, button);
++    h.step(3);
++    h.frame(vec![escape_key()]);
++    assert!(!h.app.explode_info().is_some_and(|info| info.landing_active));
++    assert_eq!(h.app.session.selection(), vec![button]);
++    h.step(45);
++    check_dialog_escape_during_hold(h, button);
++    h.app.session.prefs.reduce_motion = true;
++    h.frame(vec![shift_3(true), shift_3(false)]);
++    h.step(1);
++    h.wait_for_explode_ready();
++    let info = h.app.explode_info().unwrap();
++    assert_eq!((info.progress, info.spread_progress), (1., 1.));
++    click_default_button(h, button);
++    h.step(1);
++    assert!(h.app.explode_info().is_none(), "reduced motion skips the hold");
++}
++
++fn check_dialog_escape_during_hold(h: &mut Harness, button: NodeId) {
++    h.frame(vec![shift_3(true), shift_3(false)]);
++    h.step(1);
++    h.wait_for_explode_ready();
++    h.step(40);
++    click_default_button(h, button);
++    h.step(30);
++    let info = h.app.explode_info().unwrap();
++    assert!(info.landing_active && info.progress == 0.);
++    h.app.ui.about = true;
++    h.frame(vec![]);
++    assert!(h.app.ui.about && h.app.explode_info().is_some_and(|i| i.landing_active));
++    h.frame(vec![escape_key()]);
++    assert!(!h.app.ui.about, "open dialog must receive Escape during landing hold");
++    assert!(h.app.explode_info().is_none(), "landing hold must end quietly");
++    assert_eq!(h.app.session.selection(), vec![button]);
++}
++
++fn click_default_button(h: &mut Harness, button: NodeId) {
++    let p = h.app.explode_plane_screen_point_at(button, 0.5, 0.82).unwrap();
++    h.frame(vec![Event::PointerMoved(p)]);
++    h.step(5);
++    assert_eq!(h.app.explode_info().unwrap().hovered.unwrap().0, button);
++    h.frame(vec![ptr_btn(p, true)]);
++    h.frame(vec![ptr_btn(p, false)]);
++    assert_eq!(h.app.session.selection(), vec![button]);
++}
++
++fn check_open(h: &mut Harness, demo: &DemoScene, shots_dir: Option<&std::path::Path>) {
++    // 1. Press Shift+3 to enter 3D Explode Layers on the real canvas and verify <100 ms start.
++    assert!(!h.app.session.ds().unwrap().view.explode_layers);
++    h.step(4);
++    // Identify the page texture from the flat draw list, before any new
++    // textures can be uploaded. The tilted mesh must reuse that handle.
++    let flat_texture = h
++        .last_shapes
++        .iter()
++        .filter_map(|shape| match &shape.shape {
++            egui::Shape::Mesh(mesh) if mesh.calc_bounds().height() >= 700. => Some(mesh.texture_id),
++            _ => None,
++        })
++        .next()
++        .expect("warm canvas texture");
++    let t_shortcut = Instant::now();
++    h.frame(vec![shift_3(true), shift_3(false)]);
++    assert!(h.app.session.ds().unwrap().view.explode_layers, "Shift+3 toggles explode mode on");
++    // The initial flat pass is discarded. The first presented frame must
++    // already be tilted without separating or omitting any layers.
++    let first = h.app.explode_info().unwrap();
++    assert!(first.progress >= 0.025, "the first tilt must fully replace the flat picture");
++    assert_eq!(first.spread_progress, 0.);
++    assert!(first.progress > 0. && first.progress < 0.05);
++    assert!(!first.planes_ready);
++    let first_move_ms = t_shortcut.elapsed().as_secs_f64() * 1000.0;
++    eprintln!("Warm UI first motion {first_move_ms:.2} ms");
++    assert!(first_move_ms < 100.0, "first visible movement must happen within 100 ms (took {first_move_ms:.1} ms)");
++    assert_eq!(first.plane_count, 0);
++    assert!(
++        h.last_shapes.iter().any(|s| matches!(&s.shape, egui::Shape::Mesh(m)
++        if m.texture_id == flat_texture && m.vertices.len() > 4)),
++        "first tilt must reuse the live page texture"
++    );
++
++    // Wait for background planes to arrive atomically, capture mid-spread tilt, then settle.
++    let mut proxy = Vec::new();
++    for _ in 0..1000 {
++        let info = h.app.explode_info().unwrap();
++        if info.planes_ready {
++            break;
++        }
++        assert_eq!((info.plane_count, info.spread_progress), (0, 0.));
++        if shots_dir.is_some() {
++            proxy = std::mem::take(&mut h.last_shapes);
++        }
++        std::thread::sleep(Duration::from_millis(10));
++        h.frame(vec![]);
++    }
++    let handoff = h.app.explode_info().unwrap();
++    assert_eq!(handoff.spread_progress, 0.0, "the first complete stack must match the proxy depth");
++    let plan = figcraft_render::explode::collect_planes(&demo.doc, demo.screen_id, 48).unwrap();
++    assert_eq!(handoff.plane_count, plan.planes.len());
++    if let Some(dir) = shots_dir {
++        if !proxy.is_empty() {
++            h.screen.render_png(&h.ctx, proxy, 1440, 900, 1., &dir.join("02a-proxy.png"));
++        }
++        h.shot(dir, "02b-handoff.png");
++    }
++    h.step(6);
++    if let Some(dir) = shots_dir {
++        h.shot(dir, "02-tilting.png");
++    }
++    h.step(35);
++}
++
++fn check_orbit(h: &mut Harness, demo: &DemoScene, shots_dir: Option<&std::path::Path>) -> (Pos2, NodeId) {
++    let opened = h.app.explode_info().expect("explode state should be active");
++    assert!(opened.target_open);
++    for id in [demo.confirm_button_id, demo.sheet_id, demo.screen_id] {
++        for corner in [0., 1.] {
++            let p = h.app.explode_plane_screen_point_at(id, corner, corner).unwrap();
++            assert!(h.app.canvas.rect.contains(p) && p.y < 790., "opened layer overlaps controls at {p:?}");
++        }
++    }
++    assert!(opened.planes_ready);
++    assert!(opened.progress > 0.95, "tilt spring should settle near 1.0, got {}", opened.progress);
++    assert!(opened.spread_progress > 0.95, "spread spring should settle near 1.0, got {}", opened.spread_progress);
++    assert!(opened.plane_count >= 10, "expected rich separated planes, got {}", opened.plane_count);
++    assert!(opened.max_z >= 3, "buried button and frosted sheet should create >= 4 depth tiers, got {}", opened.max_z);
++    // Gentle default angle keeps cards wide (~90% width) and upright (~94% height).
++    assert!(opened.yaw.cos() >= 0.85, "default yaw must keep text wide and readable (cos={})", opened.yaw.cos());
++    assert!(opened.pitch.cos() >= 0.88, "default pitch must avoid thin slivers (cos={})", opened.pitch.cos());
++
++    if let Some(dir) = shots_dir {
++        h.shot(dir, "03-exploded.png");
++    }
++
++    // The sheet must cover the real button at rest and clear its label when open.
++    let sheet = demo.doc.world_bounds(demo.sheet_id).unwrap();
++    let button = demo.doc.world_bounds(demo.confirm_button_id).unwrap();
++    assert!(sheet.contains(figcraft_geom::Point::new(button.x0, button.y0)) && sheet.contains(button.center()));
++    let label = h.app.explode_plane_screen_point(demo.confirm_label_id).unwrap();
++    let edge = h.app.explode_plane_screen_point_at(demo.sheet_id, 0.65, 1.).unwrap();
++    assert!(label.y - edge.y > 8., "label must clear the hovering sheet");
++
++    // Verify Confirm Order is ALREADY visible and hoverable at the gentler default angle!
++    let default_btn_pos = h.app.explode_plane_screen_point_at(demo.confirm_button_id, 0.5, 0.78).expect("Confirm Order plane should exist");
++    h.frame(vec![Event::PointerMoved(default_btn_pos)]);
++    h.step(3);
++    let default_hovered = h.app.explode_info().unwrap().hovered;
++    assert!(
++        default_hovered.as_ref().is_some_and(|(id, name)| *id == demo.confirm_button_id && name == "Confirm Order"),
++        "Confirm Order should already be reachable at the default angle, got {default_hovered:?}"
++    );
++
++    // 2. Drag on the canvas to orbit further in 3D.
++    let rect = h.app.canvas.rect;
++    let start = rect.center();
++    let dragged = Pos2::new(start.x - 40.0, start.y - 32.0);
++    let yaw_before = opened.yaw;
++    let pitch_before = opened.pitch;
++    h.frame(vec![Event::PointerMoved(start)]);
++    h.frame(vec![ptr_btn(start, true)]);
++    h.frame(vec![Event::PointerMoved(dragged)]);
++    h.frame(vec![ptr_btn(dragged, false)]);
++    h.step(5);
++
++    let orbited = h.app.explode_info().unwrap();
++    assert!((orbited.yaw - yaw_before).abs() > 0.2, "drag must orbit yaw");
++    assert!((orbited.pitch - pitch_before).abs() > 0.1, "drag must orbit pitch");
++    assert!(orbited.target_open, "orbit drag must not exit explode mode");
++
++    // 3. Scroll adjusts layer spread.
++    let spread_before = orbited.spread;
++    h.frame(vec![
++        Event::PointerMoved(rect.center()),
++        Event::MouseWheel {
++            unit: MouseWheelUnit::Point,
++            delta: vec2(0.0, 180.0),
++            phase: egui::TouchPhase::Move,
++            modifiers: Modifiers::NONE,
++            source: MouseWheelSource::Trackpad,
++        },
++    ]);
++    h.step(15);
++    let spread_after = h.app.explode_info().unwrap().spread;
++    assert!(spread_after > spread_before + 5.0, "scroll should increase spread ({spread_before} -> {spread_after})");
++
++    // 4. Hover the buried Confirm Order button in 3D and verify highlight + name.
++    let btn_pos = h.app.explode_plane_screen_point_at(demo.confirm_button_id, 0.5, 0.78).expect("Confirm Order plane should exist");
++    h.frame(vec![Event::PointerMoved(btn_pos)]);
++    h.step(6);
++    let hovered = h.app.explode_info().unwrap().hovered;
++    assert!(
++        hovered.as_ref().is_some_and(|(id, name)| (*id == demo.confirm_button_id || *id == demo.confirm_label_id) && name.contains("Confirm Order")),
++        "hovering buried button in 3D should report Confirm Order, got {hovered:?}"
++    );
++
++    if let Some(dir) = shots_dir {
++        h.shot(dir, "04-orbited-hover.png");
++    }
++
++    (btn_pos, hovered.unwrap().0)
++}
++
++fn check_landing(h: &mut Harness, btn_pos: Pos2, clicked_id: NodeId, shots_dir: Option<&std::path::Path>) {
++    // 5. Click the buried button -> selects exact real layer, flattens the rest of the screen,
++    // holds Confirm Order cleanly on top for a moment, then settles cleanly into the flat screen.
++    h.frame(vec![ptr_btn(btn_pos, true)]);
++    h.frame(vec![ptr_btn(btn_pos, false)]);
++    assert!(!h.app.session.ds().unwrap().view.explode_layers, "click should begin snapping back flat");
++    assert_eq!(h.app.session.selection(), vec![clicked_id], "click must select the exact real layer");
++    assert!(h.app.explode_info().is_some_and(|i| i.landing_active), "clicked layer should start on-top landing beat");
++
++    h.frame(vec![Event::PointerMoved(egui::pos2(1062., 645.))]);
++    // Step until the rest of the frame has flattened while Confirm Order still holds on top.
++    let mut saw_flat_landing = false;
++    for _ in 0..45 {
++        h.frame(vec![]);
++        if let Some(info) = h.app.explode_info()
++            && info.progress == 0.0
++            && info.spread_progress == 0.0
++            && info.landing_active
++        {
++            saw_flat_landing = true;
++            if let Some(dir) = shots_dir {
++                h.shot(dir, "05a-landing-on-top.png");
++            }
++            break;
++        }
++    }
++    assert!(saw_flat_landing, "picked layer should briefly stay visible on top after the frame returns flat");
++
++    // Finish the brief hold and smooth settle without injecting input.
++    h.step(60);
++    assert!(h.app.explode_info().is_none(), "explode state should release once the picked layer finishes settling");
++
++    if let Some(dir) = shots_dir {
++        h.wait_for_canvas_render();
++        h.shot(dir, "05-selected-flat.png");
++    }
++}
+diff --git a/crates/ui-egui/tests/it/main.rs b/crates/ui-egui/tests/it/main.rs
+index 425343b..a473e53 100644
+--- a/crates/ui-egui/tests/it/main.rs
++++ b/crates/ui-egui/tests/it/main.rs
+@@ -7,6 +7,8 @@ mod agents;
+ mod canvas_pan_release;
+ mod comment_open_other_page;
+ #[allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
++mod explode_layers;
++#[allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
+ mod file_menu_pdf;
+ #[allow(clippy::unwrap_used)]
+ mod guide_label_narrow;
+diff --git a/docs/ui-parity.md b/docs/ui-parity.md
+index d9c16d5..eed109b 100644
+--- a/docs/ui-parity.md
++++ b/docs/ui-parity.md
+@@ -155,7 +155,7 @@ in the table. `crates/ui-egui/src/shortcut_keys_tests.rs` drives the keys a look
+ | Bound on other keys (documented conflict) | 1 | Run last plugin: the documentation also gives Ctrl+Alt+P to pixel preview on Windows; the plugin takes Ctrl+Alt+Shift+P there |
+ | Missing | 0 | moving the rotation origin (Alt+R, `transform.rotationOrigin`) and placing an object with Enter after choosing its tool (`tool.place`) were the last two |
+ | Documented keys a platform keeps | 2 | Ctrl+Space (Windows/Linux keyboard box selection) switches some CJK input methods; F6 goes to a browser's address bar in the web build |
+-| Undocumented bindings pinned | 62 | of which Cmd/Ctrl+W, Cmd/Ctrl+N and Ctrl+Tab are taken by browsers (web build) and Ctrl+Alt+T / Ctrl+Alt+L by some Linux desktops |
++| Undocumented bindings pinned | 63 | of which Cmd/Ctrl+W, Cmd/Ctrl+N and Ctrl+Tab are taken by browsers (web build) and Ctrl+Alt+T / Ctrl+Alt+L by some Linux desktops |
+ 
+ - **Newly bound:** A for the Frame tool, Shift+' for the pixel grid (Cmd+' kept: the articles
+   disagree), Alt+Cmd+\ / Ctrl+Alt+\ for others' cursors (`view.multiplayerCursors`, new), Ctrl+F6

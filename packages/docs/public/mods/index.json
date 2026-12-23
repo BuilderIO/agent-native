@@ -3050,6 +3050,22 @@
       }
     },
     {
+      "id": "figcraft-explode-layers",
+      "app": "figcraft",
+      "title": "Explode layers",
+      "summary": "Pull the current frame's layers apart in 3D on the canvas.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/figcraft/figcraft-explode-layers",
+      "status": "source",
+      "source": {
+        "id": "figcraft-explode-layers",
+        "version": 1,
+        "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+        "manifest": "c754d15adcfe15ad07652783d26f41256f6f5de40ddd814901a63f9d9aa29c62",
+        "patch": "18c05869053df318d84bfffa119ae3fd7c82c79d9ce21a012cd31de3766eb50b",
+        "identity": "18c05869053df318d84bfffa119ae3fd7c82c79d9ce21a012cd31de3766eb50b"
+      }
+    },
+    {
       "id": "figcraft-pdf-page-order",
       "app": "figcraft",
       "title": "PDF page order",

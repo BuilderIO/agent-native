@@ -21,6 +21,7 @@ import excalidrawTidyDiagram from "../../../mods/excalidraw/excalidraw-tidy-diag
 import figcraftCheckTapZones from "../../../mods/figcraft/figcraft-check-tap-zones/mod.json" with { type: "json" };
 import figcraftClassic from "../../../mods/figcraft/figcraft-classic/mod.json" with { type: "json" };
 import figcraftCompareGaps from "../../../mods/figcraft/figcraft-compare-gaps/mod.json" with { type: "json" };
+import figcraftExplodeLayers from "../../../mods/figcraft/figcraft-explode-layers/mod.json" with { type: "json" };
 import figcraftExportPresets from "../../../mods/figcraft/figcraft-export-presets/mod.json" with { type: "json" };
 import figcraftMergeShades from "../../../mods/figcraft/figcraft-merge-shades/mod.json" with { type: "json" };
 import figcraftPdfPageOrder from "../../../mods/figcraft/figcraft-pdf-page-order/mod.json" with { type: "json" };
@@ -340,6 +341,10 @@ export const sourcePackages = {
   "figcraft-check-tap-zones": {
     manifest: figcraftCheckTapZones,
     patchId: "68d53558ca0ed61c5bcddd1b5349acb311f0b7bb93e3f9d47835ae821c327ec7",
+  },
+  "figcraft-explode-layers": {
+    manifest: figcraftExplodeLayers,
+    patchId: "18c05869053df318d84bfffa119ae3fd7c82c79d9ce21a012cd31de3766eb50b",
   },
   "photocraft-history": {
     manifest: photocraftHistory,
