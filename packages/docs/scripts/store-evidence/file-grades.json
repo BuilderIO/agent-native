@@ -58,6 +58,16 @@
     },
     "note": "Graded on 35 documents published by other people. Eight were already PDFs, and we saved the other 27 as PDFs from their published presentations."
   },
+  "tldraw": {
+    "label": "Boards that stayed editable",
+    "total": 20,
+    "passed": {
+      "Excalidraw": 0
+    },
+    "instead": {
+      "Excalidraw": "Can’t open tldraw files"
+    }
+  },
   "powerpoint": {
     "label": "PowerPoint files",
     "total": 1,

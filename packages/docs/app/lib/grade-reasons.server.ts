@@ -595,9 +595,18 @@ export const gradeReasons: Partial<
   },
   "alternatives/dbdiagram-io": {
     "dbdiagram.io": {
-      Performance: {
+      Features: {
         sentence:
-          "We couldn’t verify three comparable tasks in both editors while signed out, so we left speed ungraded.",
+          "We couldn’t verify whether dbdiagram.io can arrange tables automatically or run on your own server.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "dbdiagram.io has no overall grade yet because its features grade is missing.",
+        status: "Can't test yet",
+      },
+      Performance: {
+        sentence: "We haven’t timed dbdiagram.io and drawDB yet.",
         status: "Not tested",
       },
       "User feedback": {
@@ -607,14 +616,18 @@ export const gradeReasons: Partial<
       },
     },
     drawDB: {
+      Overall: {
+        sentence:
+          "We haven’t finished our file test, and the result could change the Overall score a lot.",
+        status: "Not tested",
+      },
       Compatibility: {
         sentence:
           "We haven’t tested enough diagrams to grade how well they move between dbdiagram.io and drawDB.",
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We couldn’t verify three comparable tasks in both editors while signed out, so we left speed ungraded.",
+        sentence: "We haven’t timed dbdiagram.io and drawDB yet.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1513,7 +1526,7 @@ export const gradeReasons: Partial<
       },
       Features: {
         sentence:
-          "We couldn't verify whether Miro works offline or turns Mermaid text into a diagram, so we haven't graded its features.",
+          "We couldn’t verify whether Miro lets you draw without an account, works offline or turns Mermaid text into a diagram.",
         status: "Can't test yet",
       },
       Overall: {
@@ -2878,9 +2891,18 @@ export const gradeReasons: Partial<
   },
   "reviews/drawdb": {
     "dbdiagram.io": {
-      Performance: {
+      Features: {
         sentence:
-          "We couldn’t verify three comparable tasks in both editors while signed out, so we left speed ungraded.",
+          "We couldn’t verify whether dbdiagram.io can arrange tables automatically or run on your own server.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "dbdiagram.io has no overall grade yet because its features grade is missing.",
+        status: "Can't test yet",
+      },
+      Performance: {
+        sentence: "We haven’t timed dbdiagram.io and drawDB yet.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2890,14 +2912,18 @@ export const gradeReasons: Partial<
       },
     },
     drawDB: {
+      Overall: {
+        sentence:
+          "We haven’t finished our file test, and the result could change the Overall score a lot.",
+        status: "Not tested",
+      },
       Compatibility: {
         sentence:
           "We haven’t tested enough diagrams to grade how well they move between dbdiagram.io and drawDB.",
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We couldn’t verify three comparable tasks in both editors while signed out, so we left speed ungraded.",
+        sentence: "We haven’t timed dbdiagram.io and drawDB yet.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2974,7 +3000,7 @@ export const gradeReasons: Partial<
       },
       Features: {
         sentence:
-          "We couldn't verify whether Miro works offline or turns Mermaid text into a diagram, so we haven't graded its features.",
+          "We couldn’t verify whether Miro lets you draw without an account, works offline or turns Mermaid text into a diagram.",
         status: "Can't test yet",
       },
       Overall: {

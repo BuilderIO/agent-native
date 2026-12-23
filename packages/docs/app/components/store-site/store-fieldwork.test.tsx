@@ -456,26 +456,21 @@ it("links untimed checks to their evidence without implying a speed result", () 
   ).toBe(trial.source);
 });
 
-it("grades only the two shared database diagram tasks", () => {
-  // oracle-change: The checked guide leaves these timings out, so this reads the recorded runs.
-  const data = recordedFieldwork("dbdiagram-io");
-  assert.isDefined(data?.trial);
-  assert.isDefined(data.grid);
-  expect(matchedTasks(data.grid.apps, data.trial)).toEqual([
-    {
-      task: "Import a two-table PostgreSQL file",
-      values: [expect.closeTo(1336.875, 4), expect.closeTo(137.73, 4)],
-    },
-    {
-      task: "Expand the diagram to five tables",
-      values: [expect.closeTo(555.135, 4), expect.closeTo(555.59, 4)],
-    },
-  ]);
-  // The median of 554.80 and 555.47 should display as 555.14, including on the chart.
-  const view = render(
-    <WorkflowTrial trial={data.trial} names={data.grid.apps} />,
-  );
-  expect(within(view.getByRole("figure")).getByText("555.14 ms")).toBeTruthy();
+it("rounds a matched median to two decimal places in the chart", () => {
+  // oracle-change: Use synthetic samples in place of the withdrawn browser runs.
+  const names = ["A", "B"];
+  const trial: Trial = {
+    summary: "",
+    method: "",
+    source: "",
+    images: [],
+    runs: [
+      { app: "A", tasks: [{ task: "Open", ms: [100, 120, 120.01, 140] }] },
+      { app: "B", tasks: [{ task: "Open", ms: [200, 210, 220, 230] }] },
+    ],
+  };
+  const view = render(<WorkflowTrial trial={trial} names={names} />);
+  expect(within(view.getByRole("figure")).getByText("120.01 ms")).toBeTruthy();
 });
 
 it("keeps five verified fits per app without grading Lucidchart navigation", () => {
@@ -564,8 +559,12 @@ it.each([
   );
 });
 
-it("keeps the recorded database import times out of the dbdiagram.io guide", () => {
-  // oracle-change: Keep the original runs for the record and omit the timing chart.
+it("omits database timings from both the archive and the guide", () => {
+  // oracle-change: The browser timings were withdrawn from both datasets.
+  const recorded = recordedFieldwork("dbdiagram-io");
+  assert.isDefined(recorded?.grid);
+  expect(recorded.trial).toBeUndefined();
+  expect(recorded.additionalTrials).toBeUndefined();
   const data = storeFieldwork("en-US", "dbdiagram-io");
   assert.isDefined(data?.grid);
   expect(data.trial).toBeUndefined();

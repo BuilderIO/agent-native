@@ -137,14 +137,14 @@ it("counts only the apps with a score at the chosen weights", () => {
     fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
       target: { value: "100" },
     });
-  // oracle-change: VS Code (OSS) has no Features grade, and three video apps are on hold now, leaving 57 ranked apps apart from the ten on hold for file grades.
-  expect(text()).toContain("Showing 12 of 57 ranked apps");
+  // oracle-change: VS Code (OSS) has no Features grade, and three video apps and drawDB are on hold now, leaving 56 ranked apps apart from the eleven on hold for file grades.
+  expect(text()).toContain("Showing 12 of 56 ranked apps");
   compatibility();
   const scored = chart(view).length;
   expect(scored).toBeLessThan(12);
-  // oracle-change: Changing weights still uses the same 57 ranked apps.
+  // oracle-change: Changing weights still uses the same 56 ranked apps.
   expect(text()).toContain(
-    `${scored} of 57 apps have a score with these weights.`,
+    `${scored} of 56 apps have a score with these weights.`,
   );
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
@@ -177,11 +177,11 @@ it("shows only the grades that count for an app on hold", () => {
     row.testing ? { ...row, feedback: 75 } : row,
   );
   expect(rows.filter((row) => row.testing && row.feedback === 75)).toHaveLength(
-    // oracle-change: MuseScore Studio, four Excel apps, StackEdit, Zettlr and three video apps are on hold because of their files.
-    10,
+    // oracle-change: MuseScore Studio, four Excel apps, StackEdit, Zettlr, three video apps and drawDB are on hold because of their files.
+    11,
   );
   const { testing } = rankApps(rows.map(guideScore));
-  // oracle-change: The same ten apps.
+  // oracle-change: The same eleven apps.
   expect(testing.map(({ app }) => app).sort()).toEqual([
     "EffectCraft",
     "FilmCraft",
@@ -193,6 +193,7 @@ it("shows only the grades that count for an app on hold", () => {
     "StackEdit",
     "Univer Sheets",
     "Zettlr",
+    "drawDB",
   ]);
   for (const { values } of testing)
     expect([values[1], values[2], values[4]]).toEqual([null, null, null]);

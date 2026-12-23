@@ -123,7 +123,7 @@ describe("docs agent web generation", () => {
     const rows = index
       ?.split("\n")
       .filter((line) => / compared with /.test(line));
-    // oracle-change: VS Code (OSS) lost its Features grade, and three video apps are on hold now, leaving 57 ranked apps and ten waiting for file grades.
+    // oracle-change: VS Code (OSS) lost its Features grade, and three video apps and drawDB are on hold now, leaving 56 ranked apps and eleven waiting for file grades.
     expect(rows).toHaveLength(67);
     // oracle-change: Two Excel apps have a speed grade, too few to show the field.
     expect(benchmarkRows().some((row) => row.performance !== null)).toBe(true);
@@ -133,8 +133,8 @@ describe("docs agent web generation", () => {
     const held = rows?.filter((line) =>
       line.includes("Waiting for a file grade"),
     );
-    // oracle-change: MuseScore Studio, four Excel apps, StackEdit, Zettlr and three video apps are on hold because of their files.
-    expect(held).toHaveLength(10);
+    // oracle-change: MuseScore Studio, four Excel apps, StackEdit, Zettlr, three video apps and drawDB are on hold because of their files.
+    expect(held).toHaveLength(11);
     expect(held?.join()).not.toMatch(
       /; (Performance|User feedback|Compatibility) · /,
     );

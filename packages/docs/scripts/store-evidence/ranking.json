@@ -24,6 +24,7 @@
     "drawdb": "dbdiagram-io"
   },
   "fileHoldLifted": {
+    "lucidchart": ["drawdb"],
     "google-sheets": ["gridcraft"]
   },
   "fileTestInProgress": [
@@ -36,7 +37,8 @@
     "stackedit",
     "effectcraft",
     "filmcraft",
-    "kdenlive"
+    "kdenlive",
+    "drawdb"
   ],
   "noFileTest": {
     "solidcraft": "We can’t open the edited STEP files in SOLIDWORKS to check them.",
