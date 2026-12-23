@@ -1796,8 +1796,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
         ),
       );
 
-    const existingRow =
-      existingRows.length > 0 ? existingRows[0] : undefined;
+    const existingRow = existingRows.length > 0 ? existingRows[0] : undefined;
     if (!existingRow) {
       console.warn("[finalize] recording not found", { id, ownerEmail });
       failFinalizeNotFound(`Recording not found: ${id}`);
@@ -1857,10 +1856,11 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
           ),
         )
         .returning();
-      const claimedRecording =
-        claimed.length > 0 ? claimed[0] : undefined;
+      const claimedRecording = claimed.length > 0 ? claimed[0] : undefined;
       if (!claimedRecording) {
-        failFinalizeConflict("Upload changed before finalization could claim it");
+        failFinalizeConflict(
+          "Upload changed before finalization could claim it",
+        );
       }
       existing = claimedRecording;
     }
@@ -1929,7 +1929,9 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
         ? "mp4"
         : "webm";
     const finalDurationMs =
-      args.durationMs ?? stateNumber(uploadState, "durationMs") ?? existing.durationMs;
+      args.durationMs ??
+      stateNumber(uploadState, "durationMs") ??
+      existing.durationMs;
     const finalWidth =
       args.width ?? stateNumber(uploadState, "width") ?? existing.width;
     const finalHeight =
@@ -2100,7 +2102,9 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
           nextState: recoveredUploadState,
         });
         if (!recoveredStateWritten) {
-          failFinalizeConflict("Upload changed before finalize state was published");
+          failFinalizeConflict(
+            "Upload changed before finalize state was published",
+          );
         }
         verificationExpectedUploadState = recoveredUploadState;
       }
@@ -2128,10 +2132,13 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
         resumableSession.providerId,
       );
       if (!uploadProvider?.resumable) {
-        fail("Upload completion failed: No resumable upload provider configured", {
-          errorCode: "failed_precondition",
-          statusCode: 424,
-        });
+        fail(
+          "Upload completion failed: No resumable upload provider configured",
+          {
+            errorCode: "failed_precondition",
+            statusCode: 424,
+          },
+        );
       }
       if (resumableSession.bytesUploaded <= 0) {
         const cleaned = await abortResumableUploadSession(resumableSession, {
@@ -2307,7 +2314,9 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
             providerId: resumableSession.providerId,
             locallyTranscoded: args.locallyTranscoded === true,
             preserveSourceTimeline,
-            ...(captureMetadataJson === undefined ? {} : { captureMetadataJson }),
+            ...(captureMetadataJson === undefined
+              ? {}
+              : { captureMetadataJson }),
           },
         });
         await deleteResumableSession(id, generationId).catch((deleteErr) =>
@@ -2387,7 +2396,9 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
       .returning({ id: schema.recordings.id })
       .then((rows) => (rows.length > 0 ? rows[0] : undefined));
     if (!processingRecording) {
-      failFinalizeConflict("Upload changed before buffered chunks could be assembled");
+      failFinalizeConflict(
+        "Upload changed before buffered chunks could be assembled",
+      );
     }
 
     const uploadBrowserSessionId = recordingUploadBrowserSessionId(
@@ -2418,7 +2429,9 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
       nextState: processingUploadState,
     });
     if (!processingStateWritten) {
-      failFinalizeConflict("Upload changed before buffered state was published");
+      failFinalizeConflict(
+        "Upload changed before buffered state was published",
+      );
     }
     verificationExpectedUploadState = processingUploadState;
 
@@ -2834,8 +2847,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
                 ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
               ),
             );
-          const current =
-            currentRows.length > 0 ? currentRows[0] : undefined;
+          const current = currentRows.length > 0 ? currentRows[0] : undefined;
           if (current?.failureCode === "user_cancelled") {
             return {
               id,
@@ -2846,7 +2858,9 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
               durationMs: finalDurationMs,
             };
           }
-          failFinalizeConflict("Recording changed before storage failure was saved");
+          failFinalizeConflict(
+            "Recording changed before storage failure was saved",
+          );
         }
         trackUploadBlockingFailure({
           id,
@@ -2917,7 +2931,9 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
         .returning({ id: schema.recordings.id })
         .then((rows) => (rows.length > 0 ? rows[0] : undefined));
       if (!waitingStorageRecording) {
-        failFinalizeConflict("Recording changed before waiting storage was saved");
+        failFinalizeConflict(
+          "Recording changed before waiting storage was saved",
+        );
       }
 
       const waitingStorageState = {
@@ -3093,8 +3109,7 @@ async function finalizeRecordingInCurrentOrg(args: FinalizeRecordingArgs) {
         },
         extra: { recordingId: id },
       });
-    } catch {
-    }
+    } catch {}
     try {
       await db
         .update(schema.recordings)

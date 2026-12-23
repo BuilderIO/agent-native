@@ -2,11 +2,11 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { firstRow } from "../server/lib/first-row.js";
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import { COLUMN_RULE_FROZEN } from "../shared/column-rules.js";
 import { parsePropertyOptions } from "../shared/properties.js";
 
@@ -85,8 +85,7 @@ let listBlocks: typeof import("./list-content-database-blocks.js").default;
 let mutateBlock: typeof import("./mutate-content-database-block.js").default;
 let removeRows: typeof import("./remove-database-items.js").default;
 
-const asOwner = <T>(run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: OWNER, orgId: null }, run);
+const asOwner = <T>(run: () => Promise<T>) => runAsPersonalUser(OWNER, run);
 
 beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${TEST_DB_PATH}`;
@@ -491,19 +490,16 @@ describe("setting a tab's freeze", () => {
         })),
       );
     const colleague = { caller: "frontend" as const, userEmail: COLLEAGUE };
-    await runWithRequestContext(
-      { userEmail: COLLEAGUE, orgId: null },
-      async () => {
-        await expect(setRule.run(rule, colleague)).rejects.toMatchObject({
-          statusCode: 403,
-        });
-        const listed = await listProperties.run(
-          { documentId: row.documentId, databaseId: row.databaseId },
-          colleague,
-        );
-        expect(listed.canManageColumnRules).toBe(false);
-      },
-    );
+    await runAsPersonalUser(COLLEAGUE, async () => {
+      await expect(setRule.run(rule, colleague)).rejects.toMatchObject({
+        statusCode: 403,
+      });
+      const listed = await listProperties.run(
+        { documentId: row.documentId, databaseId: row.databaseId },
+        colleague,
+      );
+      expect(listed.canManageColumnRules).toBe(false);
+    });
     expect(
       (await definitionOptions(row.specId)).options.blocks,
     ).not.toHaveProperty("freezeWhen");
@@ -512,9 +508,7 @@ describe("setting a tab's freeze", () => {
       .update(schema.documentShares)
       .set({ role: "admin" })
       .where(eq(schema.documentShares.resourceId, row.databaseDocumentId));
-    await runWithRequestContext({ userEmail: COLLEAGUE, orgId: null }, () =>
-      setRule.run(rule, colleague),
-    );
+    await runAsPersonalUser(COLLEAGUE, () => setRule.run(rule, colleague));
     expect((await definitionOptions(row.specId)).options.blocks).toEqual({
       primary: false,
       freezeWhen: { propertyId: row.statusId, optionIds: ["approved"] },
@@ -527,7 +521,7 @@ describe("setting a tab's freeze", () => {
         .set({ role: "editor" })
         .where(eq(schema.documentShares.resourceId, row.databaseDocumentId));
     await expect(
-      runWithRequestContext({ userEmail: COLLEAGUE, orgId: null }, () =>
+      runAsPersonalUser(COLLEAGUE, () =>
         setRule.run({ ...rule, rule: null }, colleague),
       ),
     ).rejects.toMatchObject({ statusCode: 403 });

@@ -7,6 +7,7 @@ import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { firstRow } from "../server/lib/first-row.js";
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import {
   blocksFieldSuggestionRevision,
   CONTENT_BLOCKS_FIELD_SUGGESTION_ADAPTER,
@@ -88,7 +89,7 @@ afterAll(() => {
 });
 
 function as<T>(run: () => Promise<T>) {
-  return runWithRequestContext({ userEmail: OWNER, orgId: null }, run);
+  return runAsPersonalUser(OWNER, run);
 }
 
 /** Runs `run` as the Ask AI agent working on request `requestId`. */

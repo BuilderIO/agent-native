@@ -9,6 +9,8 @@ import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq, inArray } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
+
 // The real space check, wrapped so one test can make it fail once.
 const spaceAccess = vi.hoisted(() => ({ check: vi.fn() }));
 vi.mock("./_content-space-access.js", async (importOriginal) => {
@@ -84,9 +86,7 @@ beforeAll(async () => {
     sql: "INSERT INTO org_members (id, org_id, email, role, joined_at) VALUES ($1, $2, $3, $4, $5)",
     args: ["files-viewer-membership", ORG_ID, VIEWER, "member", Date.now()],
   });
-  await runWithRequestContext({ userEmail: OWNER }, () =>
-    provisionContentSpaces(getDb(), OWNER),
-  );
+  await runAsPersonalUser(OWNER, () => provisionContentSpaces(getDb(), OWNER));
 }, 60000);
 
 afterAll(() => {
@@ -135,7 +135,7 @@ async function getFilesDatabase(spaceId: string) {
 describe("Content Files membership reconciliation", () => {
   it("classifies a missing personal-view database as not found", async () => {
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         getContentDatabasePersonalViewAction.run(
           { databaseId: "missing-personal-view-database" },
           { userEmail: OWNER } as any,
@@ -158,7 +158,7 @@ describe("Content Files membership reconciliation", () => {
     };
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         queryContentDatabaseItemsAction.run(read, readerContext(OWNER)),
       ),
     ).resolves.toHaveProperty("items");
@@ -229,7 +229,7 @@ describe("Content Files membership reconciliation", () => {
       ],
     });
     try {
-      const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+      const result = await runAsPersonalUser(OWNER, () =>
         getContentDatabasePersonalViewAction.run(
           {
             databaseId: filesDatabase.id,
@@ -300,7 +300,7 @@ describe("Content Files membership reconciliation", () => {
           updatedAt: now,
         },
       ]);
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       reconcileContentFilesMemberships(getDb(), OWNER),
     );
     const [childItem] = await getDb()
@@ -344,7 +344,7 @@ describe("Content Files membership reconciliation", () => {
       updatedAt: now,
     });
 
-    const response = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const response = await runAsPersonalUser(OWNER, () =>
       getContentDatabaseAction.run({ databaseId: filesDatabase.id }),
     );
     const definitions = new Map(
@@ -457,7 +457,7 @@ describe("Content Files membership reconciliation", () => {
       import("./reorder-document-property.js").then((module) => module.default),
     ]);
     const inOwnerContext = <T>(run: () => Promise<T>) =>
-      runWithRequestContext({ userEmail: OWNER }, run);
+      runAsPersonalUser(OWNER, run);
 
     await expect(
       inOwnerContext(() =>
@@ -607,7 +607,7 @@ describe("Content Files membership reconciliation", () => {
         },
       ]);
 
-    const firstPage = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const firstPage = await runAsPersonalUser(OWNER, () =>
       getContentDatabaseAction.run({
         databaseId: filesDatabase.id,
         limit: 100,
@@ -628,7 +628,7 @@ describe("Content Files membership reconciliation", () => {
       returnedItems: 100,
       hasMore: true,
     });
-    const expanded = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const expanded = await runAsPersonalUser(OWNER, () =>
       getContentDatabaseAction.run({
         databaseId: filesDatabase.id,
         limit: 102,
@@ -1143,7 +1143,7 @@ describe("Content Files membership reconciliation", () => {
         },
       ]);
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       reconcileContentFilesMemberships(getDb(), OWNER),
     );
 
@@ -1176,7 +1176,7 @@ describe("Content Files membership reconciliation", () => {
       sql: "INSERT INTO org_members (id, org_id, email, role, joined_at) VALUES ($1, $2, $3, $4, $5)",
       args: ["viewer-org-viewer", viewerOrgId, VIEWER, "member", Date.now()],
     });
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       provisionContentSpaces(getDb(), OWNER),
     );
     await createLegacyDocument({
@@ -1228,7 +1228,7 @@ describe("Content Files membership reconciliation", () => {
       .from(schema.documents)
       .where(eq(schema.documents.id, "owner-private-org"));
 
-    await runWithRequestContext({ userEmail: VIEWER }, () =>
+    await runAsPersonalUser(VIEWER, () =>
       reconcileContentFilesMemberships(getDb(), VIEWER),
     );
 
@@ -1404,7 +1404,7 @@ describe("Content Files membership reconciliation", () => {
       ],
     });
     for (const email of [admin, member]) {
-      await runWithRequestContext({ userEmail: email }, () =>
+      await runAsPersonalUser(email, () =>
         provisionContentSpaces(getDb(), email),
       );
     }
@@ -1459,7 +1459,7 @@ describe("Content Files membership reconciliation", () => {
           )
       ).length;
 
-    await runWithRequestContext({ userEmail: admin }, () =>
+    await runAsPersonalUser(admin, () =>
       reconcileContentFilesMemberships(getDb(), admin),
     );
     expect(await readSpaceId(pageId)).toBeNull();
@@ -1467,13 +1467,13 @@ describe("Content Files membership reconciliation", () => {
     expect(await readSpaceId(sharedPageId)).toBe(spaceId);
     expect(await countFilesItems(sharedPageId)).toBe(1);
 
-    await runWithRequestContext({ userEmail: member }, () =>
+    await runAsPersonalUser(member, () =>
       reconcileContentFilesMemberships(getDb(), member),
     );
     expect(await readSpaceId(pageId)).toBe(spaceId);
     expect(await countFilesItems(pageId)).toBe(1);
 
-    await runWithRequestContext({ userEmail: admin }, () =>
+    await runAsPersonalUser(admin, () =>
       reconcileContentFilesMemberships(getDb(), admin),
     );
     expect(await countFilesItems(pageId)).toBe(1);
@@ -1516,7 +1516,7 @@ describe("Content Files membership reconciliation", () => {
       updatedAt: now,
     });
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       reconcileContentFilesMemberships(getDb(), OWNER),
     );
     expect(result.assignedSpaces).toBe(2);
@@ -1683,7 +1683,7 @@ describe("Content Files membership reconciliation", () => {
 
   it("is idempotent and never adds a Files database backing document to a Files database", async () => {
     const personalFiles = await getFilesDatabase(personalContentSpaceId(OWNER));
-    const second = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const second = await runAsPersonalUser(OWNER, () =>
       reconcileContentFilesMemberships(getDb(), OWNER),
     );
     expect(second).toMatchObject({
@@ -1753,7 +1753,7 @@ describe("Content Files membership reconciliation", () => {
         createdAt: now,
         updatedAt: now,
       });
-      const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+      const result = await runAsPersonalUser(OWNER, () =>
         reconcileContentFilesMemberships(getDb(), OWNER),
       );
       expect(result.removedMemberships).toBe(1);
@@ -1801,8 +1801,7 @@ describe("sidebar Duplicate", () => {
     const updateDocument = (await import("./update-document.js")).default;
     const duplicate = (await import("./duplicate-database-item.js")).default;
     const spaceId = personalContentSpaceId(OWNER);
-    const asOwner = <T>(run: () => Promise<T>) =>
-      runWithRequestContext({ userEmail: OWNER }, run);
+    const asOwner = <T>(run: () => Promise<T>) => runAsPersonalUser(OWNER, run);
 
     const parent = await asOwner(() =>
       createDocument.run({ title: "Duplicate parent", spaceId } as any),

@@ -2,9 +2,10 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runWithRequestContext } from "@agent-native/core/server";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, expect, it, vi } from "vitest";
+
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 vi.mock("../server/lib/comment-notifications.js", () => ({
   notifyDocumentComment: vi.fn(async () => ({ status: "no-recipients" })),
@@ -54,7 +55,7 @@ afterAll(() => {
 });
 
 const as = <T>(userEmail: string, fn: () => Promise<T>) =>
-  runWithRequestContext({ userEmail }, fn);
+  runAsPersonalUser(userEmail, fn);
 const ctxFor = (userEmail: string) => ({
   caller: "frontend" as const,
   userEmail,

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
 const mockAppStatePut = vi.fn();
@@ -33,10 +33,14 @@ function navigatedPaths(): unknown[] {
 }
 
 describe("createNavigateAction keeps the user's view by default", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
   beforeEach(() => {
     vi.clearAllMocks();
     mockAppStateGet.mockResolvedValue({ view: "tasks", path: "/tasks" });
-    process.env.AGENT_USER_EMAIL = "person@example.com";
+    vi.stubEnv("AGENT_USER_EMAIL", "person@example.com");
+    vi.stubEnv("AGENT_ORG_ID", "navigation-org");
   });
 
   const navigate = createNavigateAction();
@@ -76,7 +80,11 @@ describe("createNavigateAction keeps the user's view by default", () => {
 
   it("opens a detail view when the agent passes intent open", async () => {
     const result = await runWithRequestContext(
-      { run: { browserTabId: "tab-1" } },
+      {
+        userEmail: "person@example.com",
+        orgId: "navigation-org",
+        run: { browserTabId: "tab-1" },
+      },
       () =>
         navigate.run({ path: "/tasks/t1", intent: "open" }, { caller: "mcp" }),
     );
@@ -95,7 +103,11 @@ describe("createNavigateAction keeps the user's view by default", () => {
 
   it("lets an agent go to a list view and a person open a detail", async () => {
     await runWithRequestContext(
-      { run: { browserTabId: "tab-1" } },
+      {
+        userEmail: "person@example.com",
+        orgId: "navigation-org",
+        run: { browserTabId: "tab-1" },
+      },
       async () => {
         await navigate.run({ path: "/tasks" }, { caller: "mcp" });
         await navigate.run({ path: "/tasks/t1" }, { caller: "frontend" });
@@ -106,7 +118,11 @@ describe("createNavigateAction keeps the user's view by default", () => {
 
   it("reveals a detail, respects keep, and reports an absent target tab", async () => {
     await runWithRequestContext(
-      { run: { browserTabId: "tab-1" } },
+      {
+        userEmail: "person@example.com",
+        orgId: "navigation-org",
+        run: { browserTabId: "tab-1" },
+      },
       async () => {
         await expect(
           navigate.run(

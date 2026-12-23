@@ -129,7 +129,10 @@ afterAll(() => {
 });
 
 function asOwner<T>(run: () => Promise<T>) {
-  return runWithRequestContext({ userEmail: ownerEmail }, run);
+  return runWithRequestContext(
+    { userEmail: ownerEmail, orgScope: "personal" },
+    run,
+  );
 }
 
 // An agent wrote this page through the legacy writer: `$60` and the blank

@@ -2,10 +2,10 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runWithRequestContext } from "@agent-native/core/server";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import { blockContentHashesByPath } from "../shared/block-identity-ids.js";
 import { blocksFieldTreeShape } from "../shared/blocks-field-identity.js";
 import { nfmToDoc, type PMNode } from "../shared/nfm.js";
@@ -32,7 +32,7 @@ let getDb: typeof import("../server/db/index.js").getDb;
 let schema: typeof import("../server/db/schema.js");
 
 const as = <T>(email: string, run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: email }, run);
+  runAsPersonalUser(email, run);
 
 beforeEach(() => {
   ownerEmail = `link-owner-${++ownerSequence}@example.com`;

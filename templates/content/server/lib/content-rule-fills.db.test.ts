@@ -2,7 +2,6 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runWithRequestContext } from "@agent-native/core/server";
 import { and, asc, eq } from "drizzle-orm";
 import {
   afterAll,
@@ -14,6 +13,7 @@ import {
   vi,
 } from "vitest";
 
+import { runAsPersonalUser } from "../test-support/personal-user.js";
 import { firstRow } from "./first-row.js";
 
 // guard:allow-unscoped — isolated PGlite fixtures intentionally inspect rows directly.
@@ -99,7 +99,7 @@ let createRow: typeof import("../../actions/add-database-item.js").default;
 let setProperty: typeof import("../../actions/set-document-property.js").default;
 
 const asOwner = async <T>(run: () => T): Promise<Awaited<T>> =>
-  await runWithRequestContext({ userEmail: OWNER }, async () => await run());
+  await runAsPersonalUser(OWNER, async () => await run());
 
 beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${TEST_DB_PATH}`;

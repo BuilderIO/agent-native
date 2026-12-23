@@ -9,6 +9,8 @@ import { eq } from "drizzle-orm";
 import { H3 } from "h3";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { runAsPersonalUser } from "../test-support/personal-user.js";
+
 const checkOwner = vi.hoisted(() => vi.fn());
 const ownsIcon = vi.hoisted(() => vi.fn());
 const session = vi.hoisted(() => ({ email: "" }));
@@ -160,7 +162,7 @@ async function collectionWithIconRows(rowCount: number) {
       ownerEmail: OWNER,
       orgId: null,
     });
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       refs.syncPrivateCalloutReferences(db, {
         documentId,
         before: "",
@@ -243,7 +245,7 @@ describe("private icon references", () => {
     );
     try {
       await expect(
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           updateDocumentAction.run(
             { id, icon: icon() },
             { caller: "frontend", userEmail: OWNER },
@@ -385,7 +387,7 @@ describe("private icon references", () => {
   it("rejects forged private IDs in the document action before creating a reference", async () => {
     const id = await document();
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run({ id, icon: icon(FORGED) }),
       ),
     ).rejects.toThrow("unavailable");
@@ -394,7 +396,7 @@ describe("private icon references", () => {
       .from(schema.documents)
       .where(eq(schema.documents.id, id));
     expect(stored.icon).toBeNull();
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({ id, icon: icon(ASSET) }),
     );
     await expect(
@@ -414,7 +416,7 @@ describe("private icon references", () => {
       ownerEmail: OWNER,
       orgId: null,
     });
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       refs.syncPrivateCalloutReferences(db, {
         documentId: sourceId,
         before: "",
@@ -426,7 +428,7 @@ describe("private icon references", () => {
     );
     const copyId = await document({ icon: icon(), content: sourceContent });
     checkOwner.mockClear();
-    await runWithRequestContext({ userEmail: SHARED }, async () => {
+    await runAsPersonalUser(SHARED, async () => {
       await refs.verifyPrivateIconCopiedFromDocument(db, {
         sourceDocumentId: sourceId,
         icon: icon(),
@@ -454,7 +456,7 @@ describe("private icon references", () => {
       .delete(schema.privateIconReferences)
       .where(eq(schema.privateIconReferences.elementId, sourceId));
     await expect(
-      runWithRequestContext({ userEmail: SHARED }, () =>
+      runAsPersonalUser(SHARED, () =>
         refs.verifyPrivateIconCopiedFromDocument(db, {
           sourceDocumentId: sourceId,
           icon: icon(),
@@ -469,7 +471,7 @@ describe("private icon references", () => {
         eq(schema.privateIconReferences.elementId, `${sourceId}:${ASSET}`),
       );
     await expect(
-      runWithRequestContext({ userEmail: SHARED }, () =>
+      runAsPersonalUser(SHARED, () =>
         refs.syncPrivateCalloutReferences(db, {
           documentId: copyId,
           before: "",
@@ -482,7 +484,7 @@ describe("private icon references", () => {
       ),
     ).rejects.toThrow("unavailable");
     await expect(
-      runWithRequestContext({ userEmail: OTHER }, () =>
+      runAsPersonalUser(OTHER, () =>
         refs.syncPrivateCalloutReferences(db, {
           documentId: copyId,
           before: "",
@@ -516,7 +518,7 @@ describe("private icon references", () => {
       createdBy: OWNER,
     });
     checkOwner.mockClear();
-    await runWithRequestContext({ userEmail: SHARED }, () =>
+    await runAsPersonalUser(SHARED, () =>
       refs.syncPrivateCalloutReferences(db, {
         documentId: id,
         before: "Current",
@@ -535,7 +537,7 @@ describe("private icon references", () => {
         .where(eq(schema.privateIconReferences.documentId, id)),
     ).toEqual([]);
     await expect(
-      runWithRequestContext({ userEmail: SHARED }, () =>
+      runAsPersonalUser(SHARED, () =>
         refs.syncPrivateCalloutReferences(db, {
           documentId: id,
           before: "Current",
@@ -548,7 +550,7 @@ describe("private icon references", () => {
       ),
     ).rejects.toThrow("unavailable");
     await expect(
-      runWithRequestContext({ userEmail: SHARED }, () =>
+      runAsPersonalUser(SHARED, () =>
         refs.syncPrivateCalloutReferences(db, {
           documentId: id,
           before: "Current",
@@ -564,7 +566,7 @@ describe("private icon references", () => {
   it("duplicates a collaborator-visible row with its page and callout image references", async () => {
     const { rows, sourceContent } = await collectionWithIconRows(1);
     checkOwner.mockClear();
-    const result = await runWithRequestContext({ userEmail: SHARED }, () =>
+    const result = await runAsPersonalUser(SHARED, () =>
       duplicateDatabaseItemAction.run({ itemId: rows[0].itemId }),
     );
     const copyId = result.duplicatedDocumentId;
@@ -589,7 +591,7 @@ describe("private icon references", () => {
   it("duplicates a collaborator-visible batch with each row's private icons", async () => {
     const { databaseId, rows } = await collectionWithIconRows(2);
     checkOwner.mockClear();
-    const result = await runWithRequestContext({ userEmail: SHARED }, () =>
+    const result = await runAsPersonalUser(SHARED, () =>
       duplicateDatabaseItemsAction.run({
         databaseId,
         itemIds: rows.map((row) => row.itemId),
@@ -615,7 +617,7 @@ describe("private icon references", () => {
       .set({ icon: icon(FORGED) })
       .where(eq(schema.documents.id, rows[0].documentId));
     await expect(
-      runWithRequestContext({ userEmail: SHARED }, () =>
+      runAsPersonalUser(SHARED, () =>
         duplicateDatabaseItemAction.run({ itemId: rows[0].itemId }),
       ),
     ).rejects.toThrow("unavailable");
@@ -645,7 +647,7 @@ describe("private icon references", () => {
       .from(schema.documents)
       .where(eq(schema.documents.id, id));
     checkOwner.mockClear();
-    await runWithRequestContext({ userEmail: SHARED }, () =>
+    await runAsPersonalUser(SHARED, () =>
       restoreDocumentVersionAction.run({
         documentId: id,
         versionId,
@@ -693,7 +695,7 @@ describe("private icon references", () => {
         .where(eq(schema.documents.id, id));
       assert(before);
       ownsIcon.mockClear();
-      await runWithRequestContext({ userEmail: SHARED }, () =>
+      await runAsPersonalUser(SHARED, () =>
         restoreDocumentVersionAction.run({
           documentId: id,
           versionId: `unproved-${id}`,
@@ -733,7 +735,7 @@ describe("private icon references", () => {
 
       ownsIcon.mockClear();
       checkOwner.mockClear();
-      await runWithRequestContext({ userEmail: SHARED }, () =>
+      await runAsPersonalUser(SHARED, () =>
         updateDocumentAction.run({ id, content: `${saved}Later text.` }),
       );
       expect(ownsIcon).not.toHaveBeenCalled();
@@ -759,7 +761,7 @@ describe("private icon references", () => {
       const register = (
         await import("../../actions/register-private-callout-icon.js")
       ).default;
-      await runWithRequestContext({ userEmail: OTHER }, () =>
+      await runAsPersonalUser(OTHER, () =>
         register.run({ documentId: id, assetId: FORGED }),
       );
       session.email = SHARED;
@@ -806,7 +808,7 @@ describe("private icon references", () => {
         .from(schema.documents)
         .where(eq(schema.documents.id, id));
       assert(before);
-      await runWithRequestContext({ userEmail }, () =>
+      await runAsPersonalUser(userEmail, () =>
         restoreDocumentVersionAction.run({
           documentId: id,
           versionId: `authorized-${id}`,
@@ -844,7 +846,7 @@ describe("private icon references", () => {
       new Error("Private icon authority unavailable"),
     );
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         restoreDocumentVersionAction.run({
           documentId: id,
           versionId: `unavailable-${id}`,
@@ -875,7 +877,7 @@ describe("private icon references", () => {
     const id = await document({ content: saved });
     checkOwner.mockClear();
     ownsIcon.mockClear();
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({ id, content: `${saved}\n\nMore text.` }),
     );
     const [current] = await db

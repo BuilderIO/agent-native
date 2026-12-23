@@ -2,10 +2,10 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runWithRequestContext } from "@agent-native/core/server";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import { DEPENDENCY_LOOP_MESSAGE } from "../shared/properties.js";
 
 const labs = vi.hoisted(() => ({ on: true }));
@@ -43,11 +43,10 @@ let submitForm: typeof import("./submit-content-database-form.js").default;
 let getDb: typeof import("../server/db/index.js").getDb;
 let schema: typeof import("../server/db/index.js").schema;
 
-const asOwner = <T>(run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: owner }, run);
+const asOwner = <T>(run: () => Promise<T>) => runAsPersonalUser(owner, run);
 const collaborator = `dependencies-collaborator-${Date.now()}@example.com`;
 const asCollaborator = <T>(run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: collaborator }, run);
+  runAsPersonalUser(collaborator, run);
 
 async function share(documentId: string, role: "viewer" | "editor") {
   await getDb()

@@ -111,7 +111,10 @@ vi.mock("../server/lib/redaction-burn-progress.js", () => ({
   },
 }));
 vi.mock("@agent-native/core/server", () => ({
-  runWithRequestContext: (ctx: Record<string, unknown>, fn: () => Promise<unknown>) => {
+  runWithRequestContext: (
+    ctx: Record<string, unknown>,
+    fn: () => Promise<unknown>,
+  ) => {
     state.requestContexts.push(ctx);
     return fn();
   },

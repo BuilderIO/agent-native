@@ -135,7 +135,7 @@ vi.mock("@agent-native/core/db", () => ({
 }));
 vi.mock("@agent-native/core/sharing", async (original) => ({
   ...(await original<typeof import("@agent-native/core/sharing")>()),
-  resolveAccess: async () => ({ resource: fixture.page }),
+  resolveAccess: async () => ({ resource: { ...fixture.page, orgId: "org" } }),
 }));
 vi.mock("@agent-native/core/server", async (original) => ({
   ...(await original<typeof import("@agent-native/core/server")>()),
@@ -552,7 +552,6 @@ beforeEach(() => {
   );
   fixture.page = {
     id: "recovery-page",
-    orgId: "org",
     title: "Saved title",
     content: "Saved body",
     revision: "r1",

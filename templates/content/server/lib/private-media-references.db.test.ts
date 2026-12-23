@@ -17,6 +17,7 @@ import { H3 } from "h3";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { DOCUMENT_AGENT_RESOURCE_KIND } from "../../shared/agent-readable.js";
+import { runAsPersonalUser } from "../test-support/personal-user.js";
 
 const owners = vi.hoisted(() => new Map<string, string>());
 const redirects = vi.hoisted(() => new Set<string>());
@@ -215,7 +216,7 @@ function canRead(id: string, userEmail?: string) {
 }
 
 function save(documentId: string, content: string, userEmail = OWNER) {
-  return runWithRequestContext({ userEmail }, () =>
+  return runAsPersonalUser(userEmail, () =>
     refs.syncPrivateMediaReferences(db, {
       documentId,
       after: content,
@@ -542,7 +543,7 @@ describe("private media references", () => {
     await uploaded(id, OWNER);
     const page = await document();
     await share(page);
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({ id: page, content: body(id) }),
     );
     expect(await references(page, id)).toHaveLength(1);
@@ -554,7 +555,7 @@ describe("private media references", () => {
     await uploaded(id, OWNER);
     const page = await document({ content: "Before" });
     await share(page);
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       editDocumentAction.run({ id: page, find: "Before", replace: body(id) }),
     );
     expect(await references(page, id)).toHaveLength(1);
@@ -585,7 +586,7 @@ describe("private media references", () => {
           return tx.execute(input);
         },
       };
-      await runWithRequestContext({ userEmail: SHARED }, () =>
+      await runAsPersonalUser(SHARED, () =>
         withDbExec(recorded, () =>
           refs.syncPrivateMediaReferences(drizzleOverExec(recorded), {
             documentId: page,
@@ -608,7 +609,7 @@ describe("private media references", () => {
 
     // update-document saves in a Drizzle transaction instead.
     const viaAction = await document({ ownerEmail: SHARED });
-    await runWithRequestContext({ userEmail: SHARED }, () =>
+    await runAsPersonalUser(SHARED, () =>
       updateDocumentAction.run({ id: viaAction, content: body(copied) }),
     );
     expect(await references(viaAction, copied)).toHaveLength(1);
@@ -625,7 +626,11 @@ describe("private media references", () => {
     await save(page, content);
     const read = (caller: "mcp" | "mcp-widget" | "frontend") =>
       runWithRequestContext(
-        { userEmail: SHARED, requestOrigin: "https://content.test" },
+        {
+          userEmail: SHARED,
+          orgScope: "personal",
+          requestOrigin: "https://content.test",
+        },
         () => getDocumentAction.run({ id: page }, { caller }),
       );
 
@@ -687,7 +692,11 @@ describe("private media references", () => {
     }
 
     const agent = await runWithRequestContext(
-      { userEmail: SHARED, requestOrigin: "https://content.test" },
+      {
+        userEmail: SHARED,
+        orgScope: "personal",
+        requestOrigin: "https://content.test",
+      },
       () => getDocumentAction.run({ id: page }, { caller: "mcp" }),
     );
     expect(agent.privateMediaLinks?.links.map((link) => link.src)).toEqual([
@@ -704,7 +713,7 @@ describe("private media references", () => {
       .insert(schema.privateMediaReferences)
       .values(ids.map((id) => ({ documentId: page, mediaId: id })));
     const read = (offset?: number) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         getDocumentAction.run(
           { id: page, ...(offset === undefined ? {} : { offset }) },
           { caller: "mcp" },

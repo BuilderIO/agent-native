@@ -2,7 +2,6 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq } from "drizzle-orm";
 import {
   afterAll,
@@ -14,6 +13,7 @@ import {
   vi,
 } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import type { GitHubPullRequestRecord } from "../shared/github-pull-requests.js";
 
 // An in-memory GitHub: pull requests by key, and the keys a search finds.
@@ -130,7 +130,7 @@ let GitHubSourceDeadlineError: typeof import("../server/lib/github-source-client
 let spaceId: string;
 
 const as = async <T>(run: () => T | Promise<T>): Promise<Awaited<T>> =>
-  await runWithRequestContext({ userEmail: owner }, run);
+  await runAsPersonalUser(owner, run);
 
 beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${path}`;
@@ -695,7 +695,7 @@ describe("GitHub pull request collections", () => {
     const result = made(await newCollection());
     const editor = "editor@example.com";
     await expect(
-      runWithRequestContext({ userEmail: editor }, () =>
+      runAsPersonalUser(editor, () =>
         addAs({
           databaseId: result.database.id,
           refs: [{ owner: "acme", repo: "site", number: 100 }],

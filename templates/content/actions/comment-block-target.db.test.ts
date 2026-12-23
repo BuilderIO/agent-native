@@ -2,10 +2,10 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import {
   derivedCommentAnchorBlockId,
   derivedVideoBlockId,
@@ -68,7 +68,7 @@ afterAll(() => {
 });
 
 function as<T>(run: () => Promise<T>) {
-  return runWithRequestContext({ userEmail: OWNER }, run);
+  return runAsPersonalUser(OWNER, run);
 }
 
 // A person comments from the app's live editor; an agent comments as a tool.

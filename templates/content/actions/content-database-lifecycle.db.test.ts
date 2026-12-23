@@ -7,6 +7,7 @@ import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import { serializeRegistryBlockToMdx } from "../shared/nfm-registry.js";
 
 const TEST_DB_PATH = join(
@@ -235,7 +236,7 @@ describe("database-scoped document properties", () => {
         return result;
       });
     const save = (view: Record<string, unknown>) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         action.run(
           action.schema.parse({
             databaseId,
@@ -275,7 +276,7 @@ describe("database-scoped document properties", () => {
     const missingDocumentId = nextId("missing_document");
     const missingPropertyId = nextId("missing_property");
     const runAsOwner = <T>(run: () => Promise<T>) =>
-      runWithRequestContext({ userEmail: OWNER }, run);
+      runAsPersonalUser(OWNER, run);
 
     await expect(
       runAsOwner(() =>
@@ -342,7 +343,7 @@ describe("database-scoped document properties", () => {
       updatedAt: now,
     });
     const runAsOwner = <T>(run: () => Promise<T>) =>
-      runWithRequestContext({ userEmail: OWNER }, run);
+      runAsPersonalUser(OWNER, run);
 
     const created = await runAsOwner(() =>
       configureDocumentPropertyAction.run({
@@ -446,7 +447,7 @@ describe("database-scoped document properties", () => {
       })
       .where(eq(schema.contentDatabases.id, database.databaseId));
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       deleteDocumentPropertyAction.run({
         documentId: database.databaseDocumentId,
         databaseId: database.databaseId,
@@ -527,7 +528,7 @@ describe("database-scoped document properties", () => {
       },
     );
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       deleteDocumentPropertyAction.run({
         documentId: database.databaseDocumentId,
         databaseId: database.databaseId,
@@ -535,13 +536,11 @@ describe("database-scoped document properties", () => {
       }),
     );
 
-    const { overrides } = await runWithRequestContext(
-      { userEmail: OWNER },
-      () =>
-        getPersonalViewAction.run(
-          { databaseId: database.databaseId },
-          { userEmail: OWNER },
-        ),
+    const { overrides } = await runAsPersonalUser(OWNER, () =>
+      getPersonalViewAction.run(
+        { databaseId: database.databaseId },
+        { userEmail: OWNER },
+      ),
     );
     expect(overrides?.views[0].sorts.map((sort) => sort.key)).toEqual([
       "name",
@@ -611,19 +610,17 @@ describe("database-scoped document properties", () => {
       },
     ]);
 
-    const [filesResult, projectResult] = await runWithRequestContext(
-      { userEmail: OWNER },
-      () =>
-        Promise.all([
-          listDocumentPropertiesAction.run({
-            documentId: rowDocumentId,
-            databaseId: files.databaseId,
-          }),
-          listDocumentPropertiesAction.run({
-            documentId: rowDocumentId,
-            databaseId: project.databaseId,
-          }),
-        ]),
+    const [filesResult, projectResult] = await runAsPersonalUser(OWNER, () =>
+      Promise.all([
+        listDocumentPropertiesAction.run({
+          documentId: rowDocumentId,
+          databaseId: files.databaseId,
+        }),
+        listDocumentPropertiesAction.run({
+          documentId: rowDocumentId,
+          databaseId: project.databaseId,
+        }),
+      ]),
     );
 
     expect(
@@ -634,7 +631,7 @@ describe("database-scoped document properties", () => {
     ).toEqual(["Status"]);
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         configureDocumentPropertyAction.run({
           id: projectPropertyId,
           documentId: rowDocumentId,
@@ -650,7 +647,7 @@ describe("database-scoped document properties", () => {
       .where(eq(schema.documentPropertyDefinitions.id, projectPropertyId));
     expect(unchangedProjectProperty?.name).toBe("Status");
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       configureDocumentPropertyAction.run({
         documentId: rowDocumentId,
         databaseId: project.databaseId,
@@ -674,7 +671,7 @@ describe("database-scoped document properties", () => {
     ]);
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         listDocumentPropertiesAction.run({
           documentId: rowDocumentId,
           databaseId: nextId("forged_database"),
@@ -684,7 +681,7 @@ describe("database-scoped document properties", () => {
 
     const inaccessible = await createDatabase({ ownerEmail: COLLABORATOR });
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         listDocumentPropertiesAction.run({
           documentId: rowDocumentId,
           databaseId: inaccessible.databaseId,
@@ -763,7 +760,7 @@ describe("database-scoped document properties", () => {
     });
 
     const [localResult, builderResult, contextFreeResult] =
-      await runWithRequestContext({ userEmail: OWNER }, () =>
+      await runAsPersonalUser(OWNER, () =>
         Promise.all([
           getDocumentAction.run({
             id: rowDocumentId,
@@ -804,7 +801,7 @@ describe("database-scoped document properties", () => {
     });
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         getDocumentAction.run({
           id: rowDocumentId,
           databaseId: local.databaseId,
@@ -813,7 +810,7 @@ describe("database-scoped document properties", () => {
       ),
     ).rejects.toThrow("Database context not found");
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         getDocumentAction.run({
           id: rowDocumentId,
           databaseId: nextId("forged_database"),
@@ -838,7 +835,7 @@ describe("database-scoped document properties", () => {
       updatedAt: now,
     });
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       getDocumentAction.run({
         id: rowDocumentId,
         databaseId: local.databaseId,
@@ -906,7 +903,7 @@ describe("database-scoped document properties", () => {
       updatedAt: now,
     });
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       getDocumentAction.run({
         id: rowDocumentId,
         databaseId: local.databaseId,
@@ -924,7 +921,7 @@ describe("database-scoped document properties", () => {
       },
     });
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         getDocumentAction.run({
           id: rowDocumentId,
           databaseId: hiddenBuilder.databaseId,
@@ -942,7 +939,7 @@ describe("database-scoped document properties", () => {
       createdBy: COLLABORATOR,
       createdAt: now,
     });
-    const viewerResult = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const viewerResult = await runAsPersonalUser(OWNER, () =>
       getDocumentAction.run({
         id: rowDocumentId,
         databaseId: local.databaseId,
@@ -1000,7 +997,7 @@ describe("database-scoped document properties", () => {
       updatedAt: now,
     });
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       getDocumentAction.run({ id: rowDocumentId }),
     );
 
@@ -1059,7 +1056,7 @@ describe("database-scoped document properties", () => {
       updatedAt: now,
     });
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       getDocumentAction.run({ id: rowDocumentId }),
     );
 
@@ -1109,7 +1106,7 @@ describe("database-scoped document properties", () => {
       });
     }
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       getDocumentAction.run({ id: rowDocumentId }),
     );
 
@@ -1192,14 +1189,14 @@ describe("database-scoped document properties", () => {
       });
     }
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       disconnectSourceAction.run({
         databaseId: builder.databaseId,
         sourceId: disconnectedSourceId,
       }),
     );
 
-    const page = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const page = await runAsPersonalUser(OWNER, () =>
       queryContentDatabaseItemsAction.run({ databaseId: builder.databaseId }),
     );
     const hydrationByName = Object.fromEntries(
@@ -1218,7 +1215,7 @@ describe("database-scoped document properties", () => {
     expect(hydrationByName.alsoKept).toMatchObject({ status: "pending" });
     expect(hydrationByName.keptOnly).toMatchObject({ status: "hydrating" });
 
-    const midSyncPage = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const midSyncPage = await runAsPersonalUser(OWNER, () =>
       getDocumentAction.run({
         id: documentIds.midSync,
         databaseId: builder.databaseId,
@@ -1241,7 +1238,7 @@ describe("document trash lifecycle", () => {
       content: "Child body",
     });
 
-    const deleted = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const deleted = await runAsPersonalUser(OWNER, () =>
       deleteDocumentAction.run({ id: rootId }),
     );
     expect(deleted.deleted).toBe(2);
@@ -1257,19 +1254,17 @@ describe("document trash lifecycle", () => {
       trashRootId: rootId,
     });
 
-    const active = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const active = await runAsPersonalUser(OWNER, () =>
       listDocumentsAction.run({}),
     );
     expect(active.documents.map((document) => document.id)).not.toContain(
       rootId,
     );
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
-        getDocumentAction.run({ id: rootId }),
-      ),
+      runAsPersonalUser(OWNER, () => getDocumentAction.run({ id: rootId })),
     ).rejects.toMatchObject({ statusCode: 404 });
 
-    const trash = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const trash = await runAsPersonalUser(OWNER, () =>
       listTrashedDocumentsAction.run({}),
     );
     expect(trash.documents).toContainEqual(
@@ -1279,7 +1274,7 @@ describe("document trash lifecycle", () => {
       trash.documents.map((document) => document.documentId),
     ).not.toContain(childId);
 
-    const restored = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const restored = await runAsPersonalUser(OWNER, () =>
       restoreDocumentAction.run({ id: rootId }),
     );
     expect(restored.restored).toBe(2);
@@ -1303,13 +1298,13 @@ describe("document trash lifecycle", () => {
       title: "Earlier child",
     });
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       deleteDocumentAction.run({ id: childId }),
     );
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       deleteDocumentAction.run({ id: rootId }),
     );
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       restoreDocumentAction.run({ id: rootId }),
     );
 
@@ -1331,10 +1326,10 @@ describe("document trash lifecycle", () => {
     });
     const before = await databaseRow(databaseId);
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       deleteDocumentAction.run({ id: rootId }),
     );
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       restoreDocumentAction.run({ id: rootId }),
     );
 
@@ -1354,7 +1349,7 @@ describe("document trash lifecycle", () => {
       "must be in Trash",
     );
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       deleteDocumentAction.run({ id: documentId }),
     );
     await permanentlyDeleteFixtureDocument(documentId);
@@ -1402,7 +1397,7 @@ describe("document trash lifecycle", () => {
         },
       ]);
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       deleteDocumentAction.run({ id: databaseDocumentId }),
     );
     await permanentlyDeleteFixtureDocument(databaseDocumentId);
@@ -1431,7 +1426,7 @@ describe("document trash lifecycle", () => {
       parentId: rootId,
       title: "Trash child",
     });
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       deleteDocumentAction.run({ id: rootId }),
     );
 
@@ -1446,10 +1441,10 @@ describe("document trash lifecycle", () => {
       parentId: rootId,
       title: "Earlier root",
     });
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       deleteDocumentAction.run({ id: childId }),
     );
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       deleteDocumentAction.run({ id: rootId }),
     );
     await permanentlyDeleteFixtureDocument(rootId);
@@ -1467,11 +1462,11 @@ describe("document trash lifecycle", () => {
       title: "Sensitive foreign title",
       ownerEmail: COLLABORATOR,
     });
-    await runWithRequestContext({ userEmail: COLLABORATOR }, () =>
+    await runAsPersonalUser(COLLABORATOR, () =>
       deleteDocumentAction.run({ id: foreignId }),
     );
 
-    const trash = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const trash = await runAsPersonalUser(OWNER, () =>
       listTrashedDocumentsAction.run({}),
     );
     expect(
@@ -1497,7 +1492,7 @@ describe("inline database lifecycle reconcile", () => {
       })
       .where(eq(schema.documents.id, documentId));
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({
         id: documentId,
         content: "<empty-block/>",
@@ -1523,7 +1518,7 @@ describe("inline database lifecycle reconcile", () => {
       .set({ updatedAt })
       .where(eq(schema.documents.id, documentId));
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({
         id: documentId,
         content: "<empty-block/>",
@@ -1547,14 +1542,14 @@ describe("inline database lifecycle reconcile", () => {
       databaseId,
       databaseDocumentId,
     });
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({
         id: hostDocumentId,
         content: originalContent,
       }),
     );
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({
         id: hostDocumentId,
         content: "The database block was removed.",
@@ -1580,7 +1575,7 @@ describe("inline database lifecycle reconcile", () => {
       databaseDocumentId,
     });
     const save = (content: string) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run({ id: hostDocumentId, content }),
       );
     await save(block);
@@ -1593,7 +1588,7 @@ describe("inline database lifecycle reconcile", () => {
 
     expect(restored.softDeletedDatabaseIds).toEqual([]);
     expect((await databaseRow(databaseId))?.deletedAt).toBeNull();
-    const collection = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const collection = await runAsPersonalUser(OWNER, () =>
       getDocumentAction.run({ id: databaseDocumentId }),
     );
     expect(collection.database?.id).toBe(databaseId);
@@ -1611,16 +1606,16 @@ describe("inline database lifecycle reconcile", () => {
       databaseId,
       databaseDocumentId,
     });
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({ id: hostDocumentId, content: block }),
     );
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       deleteContentDatabaseAction.run({ databaseId }),
     );
     const deletedAt = (await databaseRow(databaseId))?.deletedAt;
     expect(deletedAt).toEqual(expect.any(String));
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({
         id: hostDocumentId,
         content: `${block}\n\nA later edit.`,
@@ -1641,7 +1636,7 @@ describe("inline database lifecycle reconcile", () => {
       ownerBlockId,
     });
     const save = (content: string) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run({ id: hostDocumentId, content }),
       );
     await save(
@@ -1683,12 +1678,12 @@ describe("inline database lifecycle reconcile", () => {
       databaseDocumentId,
     });
     const save = (content: string) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run({ id: hostDocumentId, content }),
       );
     await save(block);
     await save("The database block was removed.");
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       deleteContentDatabaseAction.run({ databaseId }),
     );
 
@@ -1715,7 +1710,7 @@ describe("inline database lifecycle reconcile", () => {
       ownerBlockId,
     });
     const save = (content: string) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run({ id: hostDocumentId, content }),
       );
     const block = inlineDatabaseBlock({
@@ -1771,20 +1766,20 @@ describe("inline database lifecycle reconcile", () => {
       databaseId,
       databaseDocumentId,
     });
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({
         id: hostDocumentId,
         content: originalContent,
       }),
     );
     const db = getDb();
-    const base = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const base = await runAsPersonalUser(OWNER, () =>
       getDocumentAction.run({ id: hostDocumentId }),
     );
     const attemptId = nextId("inline-remove-attempt");
     const editorSessionId = nextId("inline-remove-session");
     const save = () =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDocumentAction.run(
           {
             id: hostDocumentId,
@@ -1871,7 +1866,7 @@ describe("inline database lifecycle reconcile", () => {
       .set({ content: `${ownerBlock}\n${referenceBlock}` })
       .where(eq(schema.documents.id, hostDocumentId));
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({
         id: hostDocumentId,
         content: ownerBlock,
@@ -1892,7 +1887,7 @@ describe("inline database lifecycle reconcile", () => {
       backingParentId: otherParentId,
     });
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({
         id: hostDocumentId,
         content: "No inline database block here.",
@@ -1921,7 +1916,7 @@ describe("inline database lifecycle reconcile", () => {
       .set({ content: originalContent })
       .where(eq(schema.documents.id, hostDocumentId));
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       moveDocumentAction.run({
         id: databaseDocumentId,
         parentId: null,
@@ -1932,7 +1927,7 @@ describe("inline database lifecycle reconcile", () => {
     expect(movedDatabase?.ownerDocumentId).toBeNull();
     expect(movedDatabase?.ownerBlockId).toBeNull();
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({
         id: hostDocumentId,
         content: "The inline reference was removed after reparenting.",
@@ -1951,7 +1946,7 @@ describe("inline database lifecycle reconcile", () => {
       ownerBlockId,
     });
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({
         id: hostDocumentId,
         content: '<InlineDatabase id="broken"',
@@ -1967,7 +1962,7 @@ describe("content database soft-delete actions and reads", () => {
   it("delete-content-database and restore-content-database round-trip deleted_at", async () => {
     const { databaseId, databaseDocumentId } = await createDatabase({});
 
-    const deleted = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const deleted = await runAsPersonalUser(OWNER, () =>
       deleteContentDatabaseAction.run({ databaseId }),
     );
     expect(deleted.documentId).toBe(databaseDocumentId);
@@ -1976,7 +1971,7 @@ describe("content database soft-delete actions and reads", () => {
       deleted.deletedAt,
     );
 
-    const restored = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const restored = await runAsPersonalUser(OWNER, () =>
       restoreContentDatabaseAction.run({ databaseId }),
     );
     expect(restored.documentId).toBe(databaseDocumentId);
@@ -1996,7 +1991,7 @@ describe("content database soft-delete actions and reads", () => {
       deletedAt: new Date().toISOString(),
     });
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       restoreContentDatabaseAction.run({ databaseId }),
     );
 
@@ -2028,16 +2023,15 @@ describe("content database soft-delete actions and reads", () => {
       updatedAt: new Date().toISOString(),
     });
 
-    const databaseResponse = await runWithRequestContext(
-      { userEmail: OWNER },
-      () => getContentDatabaseAction.run({ databaseId }),
+    const databaseResponse = await runAsPersonalUser(OWNER, () =>
+      getContentDatabaseAction.run({ databaseId }),
     );
     expect(databaseResponse).toMatchObject({
       available: false,
       reason: "deleted",
       databaseId,
     });
-    const pageResponse = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const pageResponse = await runAsPersonalUser(OWNER, () =>
       queryContentDatabaseItemsAction.run({ databaseId }),
     );
     expect(pageResponse).toMatchObject({
@@ -2046,7 +2040,7 @@ describe("content database soft-delete actions and reads", () => {
       databaseId,
     });
 
-    const listResponse = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const listResponse = await runAsPersonalUser(OWNER, () =>
       listDocumentsAction.run({}),
     );
     const listedIds = new Set(listResponse.documents.map((doc) => doc.id));
@@ -2105,14 +2099,14 @@ describe("content database soft-delete actions and reads", () => {
       })),
     ]);
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       updateDocumentAction.run({
         id: hostDocumentId,
         content: "The database block was removed.",
       }),
     );
 
-    const hidden = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const hidden = await runAsPersonalUser(OWNER, () =>
       queryContentDatabaseItemsAction.run({ databaseId: files.databaseId }),
     );
     expect(hidden.items.map((item) => item.document.id)).toEqual([
@@ -2123,13 +2117,13 @@ describe("content database soft-delete actions and reads", () => {
       returnedItems: 1,
     });
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       restoreContentDatabaseAction.run({
         databaseId: deletedDatabase.databaseId,
       }),
     );
 
-    const restored = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const restored = await runAsPersonalUser(OWNER, () =>
       queryContentDatabaseItemsAction.run({ databaseId: files.databaseId }),
     );
     expect(restored.items.map((item) => item.document.id)).toEqual([
@@ -2171,7 +2165,7 @@ describe("content database soft-delete actions and reads", () => {
       }),
     );
 
-    const response = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const response = await runAsPersonalUser(OWNER, () =>
       queryContentDatabaseItemsAction.run({
         databaseId,
         limit: 1,
@@ -2203,7 +2197,7 @@ describe("content database soft-delete actions and reads", () => {
     expect(response.items[0].id).toBe(rows[2].id);
 
     await expect(
-      runWithRequestContext({ userEmail: COLLABORATOR }, () =>
+      runAsPersonalUser(COLLABORATOR, () =>
         queryContentDatabaseItemsAction.run({ databaseId }),
       ),
     ).rejects.toThrow(`Database "${databaseId}" not found`);
@@ -2288,7 +2282,7 @@ describe("content database soft-delete actions and reads", () => {
       filterMode: "and" as const,
     };
     const startedAt = performance.now();
-    const response = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const response = await runAsPersonalUser(OWNER, () =>
       queryContentDatabaseItemsAction.run({
         databaseId,
         limit: 1,
@@ -2312,7 +2306,7 @@ describe("content database soft-delete actions and reads", () => {
 
     const { getContentDatabasePageResponse } =
       await import("./_database-utils.js");
-    const page = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const page = await runAsPersonalUser(OWNER, () =>
       getContentDatabasePageResponse(databaseId, {
         limit: 1,
         offset: 100,
@@ -2344,22 +2338,22 @@ describe("content database soft-delete actions and reads", () => {
     });
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         getDocumentAction.run({ id: databaseDocumentId }),
       ),
     ).rejects.toThrow(`Document "${databaseDocumentId}" not found`);
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         getDocumentAction.run({ id: rowDocumentId }),
       ),
     ).rejects.toThrow(`Document "${rowDocumentId}" not found`);
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         pullDocumentAction.run({ id: rowDocumentId, format: "markdown" }),
       ),
     ).rejects.toThrow(`Document "${rowDocumentId}" not found`);
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         listDocumentPropertiesAction.run({
           documentId: rowDocumentId,
           databaseId,
@@ -2498,14 +2492,12 @@ describe("content database soft-delete actions and reads", () => {
       createdAt: now,
     });
 
-    const contextualDocument = await runWithRequestContext(
-      { userEmail: COLLABORATOR },
-      () =>
-        getDocumentAction.run({
-          id: sharedDocumentId,
-          databaseId,
-          databaseDocumentId,
-        }),
+    const contextualDocument = await runAsPersonalUser(COLLABORATOR, () =>
+      getDocumentAction.run({
+        id: sharedDocumentId,
+        databaseId,
+        databaseDocumentId,
+      }),
     );
     expect(contextualDocument).toMatchObject({
       id: sharedDocumentId,
@@ -2522,9 +2514,8 @@ describe("content database soft-delete actions and reads", () => {
       },
       contextPath: [],
     });
-    const contextFreeDocument = await runWithRequestContext(
-      { userEmail: COLLABORATOR },
-      () => getDocumentAction.run({ id: sharedDocumentId }),
+    const contextFreeDocument = await runAsPersonalUser(COLLABORATOR, () =>
+      getDocumentAction.run({ id: sharedDocumentId }),
     );
     expect(contextFreeDocument).toMatchObject({
       id: sharedDocumentId,
@@ -2541,9 +2532,8 @@ describe("content database soft-delete actions and reads", () => {
       contextPath: [],
     });
 
-    const listed = await runWithRequestContext(
-      { userEmail: COLLABORATOR },
-      () => listDocumentsAction.run({}),
+    const listed = await runAsPersonalUser(COLLABORATOR, () =>
+      listDocumentsAction.run({}),
     );
     expect(
       listed.documents.find((document) => document.id === sharedDocumentId),
@@ -2558,13 +2548,11 @@ describe("content database soft-delete actions and reads", () => {
       },
     });
 
-    const shared = await runWithRequestContext(
-      { userEmail: COLLABORATOR },
-      () =>
-        listDocumentPropertiesAction.run({
-          documentId: sharedDocumentId,
-          databaseId,
-        }),
+    const shared = await runAsPersonalUser(COLLABORATOR, () =>
+      listDocumentPropertiesAction.run({
+        documentId: sharedDocumentId,
+        databaseId,
+      }),
     );
     expect(shared).toMatchObject({
       documentId: sharedDocumentId,
@@ -2609,17 +2597,17 @@ describe("content database soft-delete actions and reads", () => {
     });
 
     await expect(
-      runWithRequestContext({ userEmail: COLLABORATOR }, () =>
+      runAsPersonalUser(COLLABORATOR, () =>
         getDocumentAction.run({ id: databaseDocumentId }),
       ),
     ).rejects.toThrow(`Document "${databaseDocumentId}" not found`);
     await expect(
-      runWithRequestContext({ userEmail: COLLABORATOR }, () =>
+      runAsPersonalUser(COLLABORATOR, () =>
         getDocumentAction.run({ id: siblingDocumentId }),
       ),
     ).rejects.toThrow(`Document "${siblingDocumentId}" not found`);
     await expect(
-      runWithRequestContext({ userEmail: COLLABORATOR }, () =>
+      runAsPersonalUser(COLLABORATOR, () =>
         listDocumentPropertiesAction.run({
           documentId: sharedDocumentId,
           databaseId: unrelated.databaseId,
@@ -2627,7 +2615,7 @@ describe("content database soft-delete actions and reads", () => {
       ),
     ).rejects.toThrow("Document is not part of this database.");
     await expect(
-      runWithRequestContext({ userEmail: COLLABORATOR }, () =>
+      runAsPersonalUser(COLLABORATOR, () =>
         getDocumentAction.run({
           id: sharedDocumentId,
           databaseId: unrelated.databaseId,
@@ -2636,7 +2624,7 @@ describe("content database soft-delete actions and reads", () => {
       ),
     ).rejects.toThrow("Database context not found");
     await expect(
-      runWithRequestContext({ userEmail: COLLABORATOR }, () =>
+      runAsPersonalUser(COLLABORATOR, () =>
         configureDocumentPropertyAction.run({
           documentId: sharedDocumentId,
           databaseId,
@@ -2703,9 +2691,8 @@ describe("content database soft-delete actions and reads", () => {
       { documentId: sharedDocumentId, systemRole: "files" },
     ]);
 
-    const shared = await runWithRequestContext(
-      { userEmail: COLLABORATOR },
-      () => getDocumentAction.run({ id: sharedDocumentId }),
+    const shared = await runAsPersonalUser(COLLABORATOR, () =>
+      getDocumentAction.run({ id: sharedDocumentId }),
     );
     expect(shared).toMatchObject({
       id: sharedDocumentId,
@@ -2722,9 +2709,8 @@ describe("content database soft-delete actions and reads", () => {
     });
     expect(shared.databaseMembership).not.toHaveProperty("systemRole");
 
-    const listed = await runWithRequestContext(
-      { userEmail: COLLABORATOR },
-      () => listDocumentsAction.run({}),
+    const listed = await runAsPersonalUser(COLLABORATOR, () =>
+      listDocumentsAction.run({}),
     );
     const listedShared = listed.documents.find(
       (document) => document.id === sharedDocumentId,
@@ -2854,9 +2840,7 @@ describe("content database soft-delete actions and reads", () => {
 
     const direct = await Promise.all(
       documentIds.map((id) =>
-        runWithRequestContext({ userEmail: COLLABORATOR }, () =>
-          getDocumentAction.run({ id }),
-        ),
+        runAsPersonalUser(COLLABORATOR, () => getDocumentAction.run({ id })),
       ),
     );
     expect(
@@ -2881,9 +2865,8 @@ describe("content database soft-delete actions and reads", () => {
       })),
     ]);
 
-    const listed = await runWithRequestContext(
-      { userEmail: COLLABORATOR },
-      () => listDocumentsAction.run({}),
+    const listed = await runAsPersonalUser(COLLABORATOR, () =>
+      listDocumentsAction.run({}),
     );
     const listedEligibility = new Map(
       listed.documents
@@ -2908,17 +2891,15 @@ describe("content database soft-delete actions and reads", () => {
       createdBy: OWNER,
       createdAt: now,
     });
-    const accessible = await runWithRequestContext(
-      { userEmail: COLLABORATOR },
-      () => getDocumentAction.run({ id: ordinaryDocumentId }),
+    const accessible = await runAsPersonalUser(COLLABORATOR, () =>
+      getDocumentAction.run({ id: ordinaryDocumentId }),
     );
     expect(accessible).toMatchObject({
       canSuggest: true,
       databaseMembership: { databaseId: itemDatabase.databaseId },
     });
-    const listedWithAccess = await runWithRequestContext(
-      { userEmail: COLLABORATOR },
-      () => listDocumentsAction.run({}),
+    const listedWithAccess = await runAsPersonalUser(COLLABORATOR, () =>
+      listDocumentsAction.run({}),
     );
     expect(
       listedWithAccess.documents.find(
@@ -2935,12 +2916,12 @@ describe("content database soft-delete actions and reads", () => {
     const { databaseId, databaseDocumentId } = await createDatabase({
       backingParentId: rootId,
     });
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       deleteDocumentAction.run({ id: rootId }),
     );
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         restoreContentDatabaseAction.run({ databaseId }),
       ),
     ).rejects.toThrow("Restore the parent Trash item instead");
@@ -2980,7 +2961,7 @@ describe("content database soft-delete actions and reads", () => {
     });
 
     await expect(
-      runWithRequestContext({ userEmail: COLLABORATOR }, () =>
+      runAsPersonalUser(COLLABORATOR, () =>
         deleteContentDatabaseAction.run({ databaseId }),
       ),
     ).rejects.toThrow(`Requires admin role on document ${databaseDocumentId}`);
@@ -2996,7 +2977,7 @@ describe("content database soft-delete actions and reads", () => {
     });
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         addDatabaseItemAction.run({
           target: {
             authorityScope: { kind: "personal", id: OWNER },
@@ -3049,7 +3030,7 @@ describe("content database soft-delete actions and reads", () => {
       createdAt: new Date().toISOString(),
     });
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       listTrashedContentDatabasesAction.run({}),
     );
 
@@ -3073,9 +3054,8 @@ describe("content database soft-delete actions and reads", () => {
     expect(listedIds.has(active.databaseId)).toBe(false);
     expect(listedIds.has(otherDeleted.databaseId)).toBe(false);
 
-    const collaboratorResult = await runWithRequestContext(
-      { userEmail: COLLABORATOR },
-      () => listTrashedContentDatabasesAction.run({}),
+    const collaboratorResult = await runAsPersonalUser(COLLABORATOR, () =>
+      listTrashedContentDatabasesAction.run({}),
     );
     expect(
       collaboratorResult.databases.some(
@@ -3092,9 +3072,8 @@ describe("content database soft-delete actions and reads", () => {
       createdBy: OWNER,
       createdAt: new Date().toISOString(),
     });
-    const hostEditorResult = await runWithRequestContext(
-      { userEmail: COLLABORATOR },
-      () => listTrashedContentDatabasesAction.run({}),
+    const hostEditorResult = await runAsPersonalUser(COLLABORATOR, () =>
+      listTrashedContentDatabasesAction.run({}),
     );
     expect(hostEditorResult.databases).toEqual([
       expect.objectContaining({
@@ -3122,7 +3101,7 @@ describe("content database soft-delete actions and reads", () => {
     });
 
     await expect(
-      runWithRequestContext({ userEmail: COLLABORATOR }, () =>
+      runAsPersonalUser(COLLABORATOR, () =>
         moveDocumentAction.run({ id: databaseDocumentId, parentId: null }),
       ),
     ).rejects.toThrow(
@@ -3158,7 +3137,7 @@ describe("content database soft-delete actions and reads", () => {
       ownerEmail,
     });
 
-    await runWithRequestContext({ userEmail: ownerEmail }, () =>
+    await runAsPersonalUser(ownerEmail, () =>
       moveDocumentAction.run({ id: privateB, parentId: null, position: 0 }),
     );
 
@@ -3214,7 +3193,7 @@ describe("content database soft-delete actions and reads", () => {
     });
 
     await expect(
-      runWithRequestContext({ userEmail: ownerEmail }, () =>
+      runAsPersonalUser(ownerEmail, () =>
         moveDocumentAction.run({ id: privateChild, parentId: orgParent }),
       ),
     ).rejects.toThrow("Parent document must be in the same section");

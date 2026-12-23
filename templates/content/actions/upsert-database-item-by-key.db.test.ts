@@ -3,13 +3,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { withMigrationRuntime } from "@agent-native/core/db";
-import {
-  runFrameworkReleaseMigrations,
-  runWithRequestContext,
-} from "@agent-native/core/server";
+import { runFrameworkReleaseMigrations } from "@agent-native/core/server";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import { documentsPositionScope, withPositionLock } from "./_position-utils.js";
 
 // guard:allow-unscoped — isolated PGlite fixtures intentionally inspect rows directly.
@@ -97,10 +95,9 @@ let createRow: typeof import("./add-database-item.js").default;
 let updateRow: typeof import("./update-database-item.js").default;
 let upsertRow: typeof import("./upsert-database-item-by-key.js").default;
 
-const asOwner = <T>(run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: OWNER }, run);
+const asOwner = <T>(run: () => Promise<T>) => runAsPersonalUser(OWNER, run);
 const asCollaborator = <T>(run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: COLLABORATOR }, run);
+  runAsPersonalUser(COLLABORATOR, run);
 
 beforeAll(async () => {
   if (TEST_DATABASE_URL.startsWith("postgres")) {
@@ -1093,7 +1090,7 @@ describe("reliable Content database row mutations", () => {
       ),
     ).rejects.toMatchObject({ errorCode: "TARGET_MISMATCH" });
     await expect(
-      runWithRequestContext({ userEmail: OUTSIDER }, () =>
+      runAsPersonalUser(OUTSIDER, () =>
         createRow.run({ ...envelope(current, "outsider"), title: "Denied" }),
       ),
     ).rejects.toThrow();

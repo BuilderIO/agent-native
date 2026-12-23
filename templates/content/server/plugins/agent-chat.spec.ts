@@ -214,7 +214,6 @@ describe("Content agent chat plugin", () => {
     expect(order).toEqual(["read", "flush", "read", "record"]);
     expect(mocks.flushOpenDocumentEditorToSql).toHaveBeenCalledWith({
       documentId: "document-1",
-      ownerEmail: "owner@example.com",
     });
     expect(mocks.recordDocumentHistoryTransition).toHaveBeenCalledWith(
       expect.objectContaining({

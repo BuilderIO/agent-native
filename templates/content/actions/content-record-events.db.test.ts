@@ -3,6 +3,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import type { ActionRunContext } from "@agent-native/core/action";
+import {
+  appStateSessionIdForUser,
+  appStateDelete,
+  appStateGet,
+} from "@agent-native/core/application-state";
 import { getDbExec } from "@agent-native/core/db";
 import { subscribe, unsubscribe } from "@agent-native/core/event-bus";
 import { runWithRequestContext } from "@agent-native/core/server";
@@ -54,6 +59,12 @@ const TEST_DB_PATH = join(
 const OWNER = "dana@sleep-lab.example";
 const TEAMMATE = "sam@sleep-lab.example";
 const LAB_ORG = "org_sleep_lab";
+const ownerPersonal = appStateSessionIdForUser(OWNER, null);
+const ownerOrg = appStateSessionIdForUser(OWNER, LAB_ORG);
+async function clearRefreshSignals() {
+  for (const session of [ownerPersonal, ownerOrg])
+    await appStateDelete(session, "refresh-signal");
+}
 
 type Schema = typeof import("../server/db/schema.js");
 let getDb: typeof import("../server/db/index.js").getDb;
@@ -89,7 +100,10 @@ const automationRun: ActionRunContext = {
 
 function as<T>(userEmail: string | null, run: () => Promise<T>): Promise<T> {
   return Promise.resolve(
-    runWithRequestContext(userEmail ? { userEmail } : {}, run),
+    runWithRequestContext(
+      userEmail ? { userEmail, orgScope: "personal" } : {},
+      run,
+    ),
   );
 }
 
@@ -98,6 +112,7 @@ function fromSlack<T>(run: () => Promise<T>): Promise<T> {
     runWithRequestContext(
       {
         userEmail: OWNER,
+        orgScope: "personal",
         integration: {
           taskId: "slack-task",
           incoming: {
@@ -560,7 +575,12 @@ describe("content.record.created", () => {
         { question: bedtimeId, value: "2026-11-30" },
       ],
     };
+    await clearRefreshSignals();
     const sent = await as(TEAMMATE, () => submitForm.run(answer, app));
+    expect(await appStateGet(ownerPersonal, "refresh-signal")).toMatchObject({
+      ts: expect.any(Number),
+    });
+    expect(await appStateGet(ownerOrg, "refresh-signal")).toBeNull();
     const resent = await as(TEAMMATE, () => submitForm.run(answer, app));
     if (sent.outcome !== "submitted" || resent.outcome !== "submitted") {
       throw new Error("The answer wasn't sent.");
@@ -760,11 +780,16 @@ describe("content.record.created", () => {
     await earlierAnswers(ids, form.viewId, CONTENT_FORM_ANSWERS_PER_HOUR, 10);
     heard.length = 0;
 
+    await clearRefreshSignals();
     const answer = await answerThroughLink(
       TEAMMATE,
       form.link,
       "organization-0101",
     );
+    expect(await appStateGet(ownerOrg, "refresh-signal")).toMatchObject({
+      ts: expect.any(Number),
+    });
+    expect(await appStateGet(ownerPersonal, "refresh-signal")).toBeNull();
 
     expect(answer).toMatchObject({
       orgId: LAB_ORG,

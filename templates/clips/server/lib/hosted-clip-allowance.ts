@@ -139,8 +139,7 @@ export async function writeHostedCleanupConfirmedMarker(input: {
         ),
       )
       .limit(1);
-    const recording =
-      recordingRows.length > 0 ? recordingRows[0] : undefined;
+    const recording = recordingRows.length > 0 ? recordingRows[0] : undefined;
     if (!recording) {
       throw new Error("Hosted cleanup marker requires an existing recording.");
     }

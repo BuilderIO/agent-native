@@ -151,7 +151,11 @@ async function runTurn(
     }),
   );
   const response = await runWithRequestContext(
-    { userEmail: "owner@example.com", ...(orgId ? { orgId } : {}), run: {} },
+    {
+      userEmail: "owner@example.com",
+      ...(orgId ? { orgId } : { orgScope: "personal" as const }),
+      run: {},
+    },
     () => handler(event),
   );
   const events: AgentChatEvent[] = [];

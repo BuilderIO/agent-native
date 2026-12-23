@@ -423,7 +423,7 @@ async function whereItRan(run: () => Promise<unknown>) {
 }
 
 async function asOwner<T>(run: () => Promise<T>): Promise<T> {
-  return runWithRequestContext({ userEmail: OWNER }, run);
+  return runWithRequestContext({ userEmail: OWNER, orgScope: "personal" }, run);
 }
 
 function inTransaction<T>(run: (tx: DbExec) => Promise<T>): Promise<T> {
@@ -793,11 +793,13 @@ describe("writes through a switched page's live copy", () => {
   it("derives the page from editor updates and writes History at most once per typing interval, never rewriting a row", async () => {
     await switchedPage("editor", "Hello there");
     const type = (email: string, text: string) =>
-      runWithRequestContext({ userEmail: email }, async () =>
-        collab.applyUpdate(
-          "editor",
-          await appendParagraphUpdate("editor", text),
-        ),
+      runWithRequestContext(
+        { userEmail: email, orgScope: "personal" },
+        async () =>
+          collab.applyUpdate(
+            "editor",
+            await appendParagraphUpdate("editor", text),
+          ),
       );
 
     await expect(type(OWNER, "A")).resolves.toEqual({ liveCopy: "derived" });
@@ -1639,16 +1641,21 @@ describe("edit-document on a switched page", () => {
     const action = (await import("../../actions/edit-document.js")).default;
     const { documentRevisionToken } =
       await import("../../actions/_document-edit-mutation.js");
-    return runWithRequestContext({ userEmail }, async () =>
-      action.run(
-        {
-          id,
-          baseRevision: documentRevisionToken(base.bodyRevision, base.content),
-          idempotencyKey,
-          edits,
-        } as never,
-        { caller: "mcp", userEmail } as never,
-      ),
+    return runWithRequestContext(
+      { userEmail, orgScope: "personal" },
+      async () =>
+        action.run(
+          {
+            id,
+            baseRevision: documentRevisionToken(
+              base.bodyRevision,
+              base.content,
+            ),
+            idempotencyKey,
+            edits,
+          } as never,
+          { caller: "mcp", userEmail } as never,
+        ),
     ) as Promise<{
       applied: number;
       preservationRequired?: unknown;
@@ -2484,15 +2491,17 @@ describe("edit-document on a switched page", () => {
     });
     try {
       await expect(
-        runWithRequestContext({ userEmail: OTHER }, async () =>
-          action.run(
-            {
-              id: "no-revision-revoked",
-              find: "there",
-              replace: "world",
-            } as never,
-            { caller: "frontend", userEmail: OTHER } as never,
-          ),
+        runWithRequestContext(
+          { userEmail: OTHER, orgScope: "personal" },
+          async () =>
+            action.run(
+              {
+                id: "no-revision-revoked",
+                find: "there",
+                replace: "world",
+              } as never,
+              { caller: "frontend", userEmail: OTHER } as never,
+            ),
         ),
       ).rejects.toThrow("No access to document no-revision-revoked");
     } finally {
@@ -2510,11 +2519,13 @@ describe("a server rewrite of a switched page's body", () => {
   async function setAltText(id: string, altText: string, userEmail = OWNER) {
     const action = (await import("../../actions/set-image-alt-text.js"))
       .default;
-    return runWithRequestContext({ userEmail }, async () =>
-      action.run(
-        { documentId: id, imageUrl: IMAGE, altText } as never,
-        { caller: "tool", userEmail } as never,
-      ),
+    return runWithRequestContext(
+      { userEmail, orgScope: "personal" },
+      async () =>
+        action.run(
+          { documentId: id, imageUrl: IMAGE, altText } as never,
+          { caller: "tool", userEmail } as never,
+        ),
     );
   }
 
@@ -2734,11 +2745,13 @@ describe("a version restore on a switched page", () => {
   ) {
     const action = (await import("../../actions/restore-document-version.js"))
       .default;
-    return runWithRequestContext({ userEmail }, async () =>
-      action.run(
-        { documentId: id, versionId, expectedUpdatedAt } as never,
-        { caller: "tool", userEmail } as never,
-      ),
+    return runWithRequestContext(
+      { userEmail, orgScope: "personal" },
+      async () =>
+        action.run(
+          { documentId: id, versionId, expectedUpdatedAt } as never,
+          { caller: "tool", userEmail } as never,
+        ),
     ) as Promise<{
       title: string;
       content: string;

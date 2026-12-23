@@ -538,7 +538,12 @@ async function asEditor<T>(
 ): Promise<T> {
   return await withDbExec(coreDb(), () =>
     runWithRequestContext(
-      { userEmail: editor, ...(orgId === undefined ? {} : { orgId }) },
+      {
+        userEmail: editor,
+        ...(orgId === undefined
+          ? { orgScope: "personal" as const }
+          : { orgId }),
+      },
       run,
     ),
   );

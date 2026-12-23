@@ -856,8 +856,7 @@ export async function queueBuilderMediaCompression(args: {
       ),
     )
     .limit(1);
-  const recording =
-    recordingRows.length > 0 ? recordingRows[0] : undefined;
+  const recording = recordingRows.length > 0 ? recordingRows[0] : undefined;
   if (!recording) {
     return { queued: false, reason: "recording-not-found" };
   }
@@ -1129,8 +1128,7 @@ export async function runBuilderMediaCompressionSweepOnce(): Promise<void> {
           ),
         )
         .limit(1);
-      const recording =
-        recordingRows.length > 0 ? recordingRows[0] : undefined;
+      const recording = recordingRows.length > 0 ? recordingRows[0] : undefined;
       if (
         !recording ||
         sessionId !==

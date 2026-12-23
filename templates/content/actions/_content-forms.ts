@@ -1124,7 +1124,9 @@ async function submitNewContentFormAnswers(
   };
   const asCollectionOwner = {
     userEmail: database.ownerEmail,
-    ...(database.orgId ? { orgId: database.orgId } : {}),
+    ...(database.orgId === null
+      ? { orgScope: "personal" as const }
+      : { orgId: database.orgId }),
   };
   const origin = contentRecordOrigin(ctx, "form");
   try {

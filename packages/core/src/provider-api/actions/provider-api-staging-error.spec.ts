@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { runWithRequestContext } from "../../server/request-context.js";
+
 const stagingExecuteRequest = vi.fn();
 
 vi.mock("../staging.js", () => ({
@@ -29,12 +31,16 @@ describe("provider API staging errors", () => {
       );
 
       await expect(
-        action.run({
-          provider: "gong",
-          method: "POST",
-          path: "/calls/extensive",
-          stageAs: "gong_calls",
-        }),
+        runWithRequestContext(
+          { userEmail: "ada@example.com", orgScope: "personal" },
+          () =>
+            action.run({
+              provider: "gong",
+              method: "POST",
+              path: "/calls/extensive",
+              stageAs: "gong_calls",
+            }),
+        ),
       ).rejects.toMatchObject({
         cause: originalError,
         message: `${message} ${recoveryGuidance}`,
@@ -53,12 +59,16 @@ describe("provider API staging errors", () => {
     );
 
     await expect(
-      action.run({
-        provider: "gong",
-        method: "POST",
-        path: "/calls/extensive",
-        stageAs: "gong_calls",
-      }),
+      runWithRequestContext(
+        { userEmail: "ada@example.com", orgScope: "personal" },
+        () =>
+          action.run({
+            provider: "gong",
+            method: "POST",
+            path: "/calls/extensive",
+            stageAs: "gong_calls",
+          }),
+      ),
     ).rejects.toBe(originalError);
   });
 });

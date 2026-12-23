@@ -3,7 +3,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import type { EngineEvent } from "@agent-native/core/agent/engine";
-import { runWithRequestContext } from "@agent-native/core/server";
 import {
   defineAutomation,
   initTriggerDispatcher,
@@ -20,6 +19,7 @@ import {
   CONTENT_RECORD_CREATED_EVENT,
   type ContentRecordCreatedPayload,
 } from "../server/lib/content-record-events.js";
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import type { GitHubPullRequestRecord } from "../shared/github-pull-requests.js";
 
 const github = vi.hoisted(() => ({
@@ -150,7 +150,7 @@ beforeAll(async () => {
   ).default;
   const plugin = (await import("../server/plugins/db.js")).default;
   await plugin(undefined as never);
-  await runWithRequestContext({ userEmail: OWNER }, async () => {
+  await runAsPersonalUser(OWNER, async () => {
     const { provisionContentSpaces } = await import("./_content-spaces.js");
     await provisionContentSpaces(getDb(), OWNER);
     const listSpaces = (await import("./list-content-spaces.js")).default;
@@ -186,10 +186,10 @@ afterAll(() => {
 });
 
 async function collection(title: string) {
-  const created = await runWithRequestContext({ userEmail: OWNER }, () =>
+  const created = await runAsPersonalUser(OWNER, () =>
     createDatabase.run({ title }),
   );
-  const response = await runWithRequestContext({ userEmail: OWNER }, () =>
+  const response = await runAsPersonalUser(OWNER, () =>
     getDatabase.run({ databaseId: created.database.id }),
   );
   if (!("database" in response) || !response.mutationContract) {
@@ -265,7 +265,7 @@ describe("an Automation triggered by content.record.created", () => {
       }),
       ENDS,
     ]);
-    const added = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const added = await runAsPersonalUser(OWNER, () =>
       addRow.run(
         { ...ids.envelope("automation-row-1"), title: "Ada" },
         { caller: "http" },
@@ -288,7 +288,7 @@ describe("an Automation triggered by content.record.created", () => {
       }),
       ENDS,
     ]);
-    const added = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const added = await runAsPersonalUser(OWNER, () =>
       addRow.run(
         { ...ids.envelope("automation-row-2"), title: "Ada" },
         { caller: "http" },
@@ -345,7 +345,7 @@ describe("an Automation triggered by content.record.created", () => {
       }),
       ENDS,
     ]);
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       addRow.run(
         { ...ids.envelope("automation-row-3"), title: "Ada" },
         { caller: "http" },

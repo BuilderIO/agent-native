@@ -7,6 +7,8 @@ import { runWithRequestContext } from "@agent-native/core/server";
 import { eq, inArray } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
+
 const onScreen = vi.hoisted(() => ({
   navigation: null as Record<string, unknown> | null,
   movesTo: null as Record<string, unknown> | null,
@@ -198,7 +200,7 @@ async function addProperty(args: {
 }
 
 function readAs<T>(email: string, fn: () => Promise<T>) {
-  return runWithRequestContext({ userEmail: email }, fn);
+  return runAsPersonalUser(email, fn);
 }
 
 function getDocument(id: string, databaseId?: string) {
@@ -383,6 +385,7 @@ describe("get-document context and properties", () => {
       runWithRequestContext(
         {
           userEmail: OWNER,
+          orgScope: "personal",
           run: { contextLeaveOut: new Set(contextLeaveOut) },
         },
         () => screenContextPath(leaf),
@@ -419,6 +422,7 @@ describe("get-document context and properties", () => {
       runWithRequestContext(
         {
           userEmail: OWNER,
+          orgScope: "personal",
           run: { contextLeaveOut: new Set(["pages-above"]) },
         },
         fn,
@@ -467,6 +471,7 @@ describe("get-document context and properties", () => {
       runWithRequestContext(
         {
           userEmail: OWNER,
+          orgScope: "personal",
           run: { contextLeaveOut: new Set(contextLeaveOut) },
         },
         async () => {
@@ -556,6 +561,7 @@ describe("get-document context and properties", () => {
       const screen = (await runWithRequestContext(
         {
           userEmail: OWNER,
+          orgScope: "personal",
           run: { contextLeaveOut: new Set(["pages-above"]) },
         },
         () => viewScreenAction.run({}),
@@ -596,6 +602,7 @@ describe("get-document context and properties", () => {
       const screen = (await runWithRequestContext(
         {
           userEmail: OWNER,
+          orgScope: "personal",
           run: { contextLeaveOut: new Set(contextLeaveOut) },
         },
         () => viewScreenAction.run({}),
@@ -655,6 +662,7 @@ describe("get-document context and properties", () => {
       const screen = (await runWithRequestContext(
         {
           userEmail: OWNER,
+          orgScope: "personal",
           run: { contextLeaveOut: new Set(["pages-above"]) },
         },
         () => viewScreenAction.run({}),
@@ -737,6 +745,7 @@ describe("get-document context and properties", () => {
       const screen = (await runWithRequestContext(
         {
           userEmail: OWNER,
+          orgScope: "personal",
           run: { contextLeaveOut: new Set(contextLeaveOut) },
         },
         () => viewScreenAction.run({}),

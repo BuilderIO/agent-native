@@ -3,7 +3,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { getDbExec } from "@agent-native/core/db";
-import { runWithRequestContext } from "@agent-native/core/server";
 import {
   afterAll,
   beforeAll,
@@ -13,6 +12,8 @@ import {
   it,
   vi,
 } from "vitest";
+
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 const provisionContentSpaces = vi.hoisted(() => vi.fn());
 
@@ -34,7 +35,7 @@ let createDocumentAction: typeof import("./create-document.js").default;
 let createContentDatabaseAction: typeof import("./create-content-database.js").default;
 
 const as = <T>(email: string, run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: email }, run);
+  runAsPersonalUser(email, run);
 
 type CreatePageInput = Parameters<
   typeof import("./create-document.js").default.run

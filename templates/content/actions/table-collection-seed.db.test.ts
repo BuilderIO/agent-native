@@ -7,10 +7,11 @@ import {
   privateMedia,
   privateMediaStore,
 } from "@agent-native/core/private-media";
-import { runWithRequestContext } from "@agent-native/core/server";
 import { CREATIVE_CONTEXT_LIBRARY_LAB } from "@agent-native/creative-context";
 import { and, asc, eq, inArray } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 vi.mock("@agent-native/creative-context/server", async (importOriginal) => ({
   ...(await importOriginal<
@@ -106,7 +107,7 @@ async function collectionContents(databaseId: string) {
 describe("create-inline-content-database with a table", () => {
   it("fills the new collection with the table's rows and columns", async () => {
     const hostDocumentId = await hostPage();
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       createInlineContentDatabaseAction.run({
         hostDocumentId,
         title: "Untitled collection",
@@ -165,7 +166,7 @@ describe("create-inline-content-database with a table", () => {
       createdAt: 0,
     });
     const hostDocumentId = await hostPage();
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       createInlineContentDatabaseAction.run({
         hostDocumentId,
         table: {
@@ -201,7 +202,7 @@ describe("create-inline-content-database with a table", () => {
 
   it("makes a collection with properties and no rows from a header-only table", async () => {
     const hostDocumentId = await hostPage();
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       createInlineContentDatabaseAction.run({
         hostDocumentId,
         table: { properties: ["Status"], rows: [] },
@@ -222,7 +223,7 @@ describe("create-inline-content-database with a table", () => {
     const hostDocumentId = await hostPage();
     const newDocumentId = `table_collection_bad_${counter}`;
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         createInlineContentDatabaseAction.run({
           hostDocumentId,
           newDocumentId,

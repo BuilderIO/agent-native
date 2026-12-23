@@ -3,9 +3,10 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runWithRequestContext } from "@agent-native/core/server";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 const governed = vi.hoisted(() => ({ content: "" }));
 
@@ -62,7 +63,7 @@ describe("clone-creative-context-document", () => {
       `<video src="https://example.com/a.mp4" id="video-original">${caption}</video>`;
     governed.content = `Intro\n${video("Demo")}\n${video("Copy")}`;
 
-    const cloned = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const cloned = await runAsPersonalUser(OWNER, () =>
       cloneDocument.run({
         contextId: "context-1",
         artifactKey: "content:document:governed-doc",

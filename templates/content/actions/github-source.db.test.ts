@@ -15,6 +15,7 @@ import {
   vi,
 } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import { GITHUB_SOURCE_MAX_MARKDOWN_BYTES } from "../shared/github-source.js";
 
 // An in-memory GitHub: commits are full snapshots of repository files, and
@@ -492,7 +493,7 @@ let createWebhook: typeof import("./create-content-webhook.js").default;
 let spaceId: string;
 
 const as = async <T>(run: () => T | Promise<T>): Promise<Awaited<T>> =>
-  await runWithRequestContext({ userEmail: owner }, run);
+  await runAsPersonalUser(owner, run);
 
 beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${path}`;
@@ -2876,7 +2877,7 @@ describe("GitHub folder source", () => {
     ).toBe(true);
     const stranger = `github-stranger-${Date.now()}@example.com`;
     expect(
-      await runWithRequestContext({ userEmail: stranger }, () =>
+      await runAsPersonalUser(stranger, () =>
         canReadPrivateMediaThroughDocument(github.mediaId(1)),
       ),
     ).toBe(false);
@@ -3343,7 +3344,7 @@ describe("A new collection from a GitHub folder", () => {
     github.commit(BASE_FILES);
     const stranger = `github-stranger-${Date.now()}@example.com`;
     await expect(
-      runWithRequestContext({ userEmail: stranger }, () =>
+      runAsPersonalUser(stranger, () =>
         createGitHubCollection.run({ url: FOLDER_URL, spaceId, dryRun: true }),
       ),
     ).rejects.toThrow();

@@ -2,8 +2,9 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { runWithRequestContext } from "@agent-native/core/server";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 const path = join(
   tmpdir(),
@@ -23,7 +24,7 @@ let searchRows: typeof import("./search-content-database-rows.js").default;
 let deleteDocument: typeof import("./delete-document.js").default;
 
 const as = <T>(userEmail: string, run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail }, run);
+  runAsPersonalUser(userEmail, run);
 const asOwner = <T>(run: () => Promise<T>) => as(owner, run);
 
 let spaceIds: string[] = [];

@@ -6,6 +6,8 @@ import { runWithRequestContext } from "@agent-native/core/server";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, expect, it, vi } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
+
 vi.mock("../server/lib/comment-notifications.js", () => ({
   notifyDocumentComment: vi.fn(async () => ({ status: "no-recipients" })),
 }));
@@ -42,7 +44,7 @@ afterAll(() => {
 
 it("persists distinct sources through reads, edits, and resolution without changing ownership", async () => {
   await runWithRequestContext(
-    { userEmail: owner, userName: "Comment Author" },
+    { userEmail: owner, orgScope: "personal", userName: "Comment Author" },
     async () => {
       const human = await addComment.run(
         { documentId: "attribution-doc", content: "Human comment" },
@@ -125,6 +127,7 @@ it("records the model, effort, and conversation behind an AI comment, and no run
   await runWithRequestContext(
     {
       userEmail: owner,
+      orgScope: "personal",
       run: {
         runId: "effort-run",
         threadId: "effort-thread",
@@ -156,7 +159,7 @@ it("records the model, effort, and conversation behind an AI comment, and no run
       });
     },
   );
-  await runWithRequestContext({ userEmail: owner }, async () => {
+  await runAsPersonalUser(owner, async () => {
     const human = await addComment.run(
       { documentId: "attribution-doc", content: "Written by hand" },
       { caller: "frontend", userEmail: owner },
@@ -178,7 +181,11 @@ it("records the model, effort, and conversation behind an AI comment, and no run
 it("replays a retried AI comment from a run on another model as the first one", async () => {
   const submit = (runId: string, model: string, reasoningEffort: string) =>
     runWithRequestContext(
-      { userEmail: owner, run: { runId, model, reasoningEffort } },
+      {
+        userEmail: owner,
+        orgScope: "personal",
+        run: { runId, model, reasoningEffort },
+      },
       () =>
         addComment.run(
           {
@@ -194,7 +201,7 @@ it("replays a retried AI comment from a run on another model as the first one", 
   const retry = await submit("retry-run", "claude-sonnet-5-5", "medium");
 
   expect(retry).toMatchObject({ id: first.id, replayed: true });
-  const result = await runWithRequestContext({ userEmail: owner }, () =>
+  const result = await runAsPersonalUser(owner, () =>
     listComments.run(
       { documentId: "attribution-doc" },
       { caller: "frontend", userEmail: owner },

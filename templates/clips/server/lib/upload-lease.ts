@@ -1068,7 +1068,11 @@ export async function reapExpiredUploads(
                   )
                 ORDER BY r.id
                 LIMIT $3`,
-          args: [stalePendingBefore, afterId, MEETING_FINALIZATION_CANDIDATE_BATCH],
+          args: [
+            stalePendingBefore,
+            afterId,
+            MEETING_FINALIZATION_CANDIDATE_BATCH,
+          ],
         })
       ).rows as Array<Record<string, unknown>>;
       if (batch.length === 0) break;

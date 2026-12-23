@@ -9,7 +9,6 @@ import {
   loadActionsFromStaticRegistry,
   runBetterAuthMigrations,
   runFrameworkReleaseMigrations,
-  runWithRequestContext,
 } from "@agent-native/core/server";
 import { putUserSetting } from "@agent-native/core/settings";
 import { and, eq, inArray, sql } from "drizzle-orm";
@@ -27,6 +26,7 @@ import {
   createMCPServerForRequest,
   type MCPConfig,
 } from "../../../packages/core/src/mcp/build-server.js";
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 const requireFromCore = createRequire(
   new URL("../../../packages/core/package.json", import.meta.url),
@@ -62,10 +62,9 @@ let setProperty: typeof import("./set-document-property.js").default;
 let addComment: typeof import("./add-comment.js").default;
 let rowMutation: typeof import("./_database-row-mutation.js");
 
-const asOwner = <T>(run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: OWNER }, run);
+const asOwner = <T>(run: () => Promise<T>) => runAsPersonalUser(OWNER, run);
 const asCollaborator = <T>(run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: COLLABORATOR }, run);
+  runAsPersonalUser(COLLABORATOR, run);
 
 beforeAll(async () => {
   if (TEST_DATABASE_URL.startsWith("postgres")) {

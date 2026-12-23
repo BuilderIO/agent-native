@@ -3,10 +3,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { getDbExec } from "@agent-native/core/db";
-import { runWithRequestContext } from "@agent-native/core/server";
 import { resolveAccessStatus } from "@agent-native/core/sharing";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 const TEST_DB_PATH = join(
   tmpdir(),
@@ -24,7 +25,7 @@ let db: typeof import("../server/db/index.js");
 // No active organization: the member reaches the space's Pages only through
 // the space.
 function as<T>(userEmail: string, fn: () => Promise<T>) {
-  return runWithRequestContext({ userEmail }, fn);
+  return runAsPersonalUser(userEmail, fn);
 }
 
 async function trashedAt(id: string) {

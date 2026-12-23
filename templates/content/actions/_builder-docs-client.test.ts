@@ -45,7 +45,12 @@ const collabStateMock = vi.hoisted(() => ({
   hasCollabState: vi.fn(async () => false),
   loadAwarenessRowsStrict: vi.fn(
     async () =>
-      [] as Array<{ clientId: number; state: string; lastSeen: number }>,
+      [] as Array<{
+        clientId: number;
+        actorEmail: string;
+        state: string;
+        lastSeen: number;
+      }>,
   ),
 }));
 
@@ -532,6 +537,7 @@ describe("Builder docs DB-backed source", () => {
     documentResource = {
       id: bundle.mdx.documentId,
       ownerEmail: "owner@example.com",
+      orgId: null,
       title: bundle.mdx.title,
       content: bundle.mdx.body,
       bodyRevision: 1,
@@ -550,6 +556,7 @@ describe("Builder docs DB-backed source", () => {
     collabStateMock.loadAwarenessRowsStrict.mockResolvedValue([
       {
         clientId: 123,
+        actorEmail: "owner@example.com",
         state: JSON.stringify({
           canFlushDocument: true,
           documentFlushProtocol: DOCUMENT_FLUSH_PROTOCOL,

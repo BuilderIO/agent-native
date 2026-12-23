@@ -9,6 +9,7 @@ import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
 import { knownLossTest } from "../acceptance/known-loss";
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 const CREATIVE_CONTEXT_LAB_LOSS = {
   lane: "unowned",
@@ -38,8 +39,7 @@ let addComment: typeof import("./add-comment.js").default;
 let commentIdForIdempotency: typeof import("./add-comment.js").commentIdForIdempotency;
 let replyRequest: typeof import("./reply-to-comment-ai-request.js").default;
 
-const asUser = <T>(run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: OWNER }, run);
+const asUser = <T>(run: () => Promise<T>) => runAsPersonalUser(OWNER, run);
 
 function startArgs(
   requestId: string,
@@ -65,6 +65,7 @@ function runOperation<T>(
   return runWithRequestContext(
     {
       userEmail: OWNER,
+      orgScope: "personal",
       run: {
         actionScope: { kind: "content-comment-ai", requestId: operationId },
         threadId: agentThreadId,
@@ -283,7 +284,7 @@ describe("comment AI operation isolation", () => {
     );
 
     await expect(
-      runWithRequestContext({ userEmail: OTHER_USER }, () =>
+      runAsPersonalUser(OTHER_USER, () =>
         commentAi.startCommentAiRequest(startArgs(OP_B, ROOT_A)),
       ),
     ).rejects.toMatchObject({ errorCode: "comment_ai_already_active" });

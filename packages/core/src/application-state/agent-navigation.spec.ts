@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mockAppStatePut = vi.fn();
 
@@ -37,6 +37,7 @@ function inTab<T>(fn: () => Promise<T>): Promise<T> {
   return runWithRequestContext(
     {
       userEmail: "person@example.com",
+      orgScope: "personal",
       run: { browserTabId: "tab-1" },
     },
     fn,
@@ -46,9 +47,13 @@ function inTab<T>(fn: () => Promise<T>): Promise<T> {
 describe("agent navigation keeps the user's view", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    process.env.AGENT_USER_EMAIL = "person@example.com";
+    vi.stubEnv("AGENT_USER_EMAIL", "person@example.com");
+    vi.stubEnv("AGENT_ORG_ID", "navigation-test");
   });
 
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
   it("skips a write's follow-up navigation for an agent, keeps it for a person", async () => {
     await expect(
       inTab(() =>
@@ -98,6 +103,7 @@ describe("agent navigation keeps the user's view", () => {
     const unavailableResult = await runWithRequestContext(
       {
         userEmail: "person@example.com",
+        orgScope: "personal",
         run: {
           browserTabTarget: {
             resolve: async () => ({ kind: "unavailable" as const }),
@@ -119,7 +125,7 @@ describe("agent navigation keeps the user's view", () => {
     });
 
     const noSlotResult = await runWithRequestContext(
-      { userEmail: "person@example.com" },
+      { userEmail: "person@example.com", orgScope: "personal" },
       () =>
         navigateAfterWrite(
           { path: "/tasks/t1" },

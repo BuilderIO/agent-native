@@ -7,10 +7,10 @@ import {
   privateMedia,
   privateMediaStore,
 } from "@agent-native/core/private-media";
-import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import { serializePropertyOptions } from "../shared/properties.js";
 
 const TEST_DB_PATH = join(
@@ -188,7 +188,7 @@ async function seedFormDatabase() {
 describe("submit-content-database-form", () => {
   it("atomically writes title, primary/additional Blocks, safe options, and an exact link", async () => {
     const seeded = await seedFormDatabase();
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       submitForm.run({
         databaseId: seeded.databaseId,
         viewId: "request-form",
@@ -286,7 +286,7 @@ describe("submit-content-database-form", () => {
       createdAt: 0,
     });
     const seeded = await seedFormDatabase();
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       submitForm.run({
         databaseId: seeded.databaseId,
         viewId: "request-form",
@@ -314,7 +314,7 @@ describe("submit-content-database-form", () => {
 
   it("accepts model-safe property entries without dynamic object keys", async () => {
     const seeded = await seedFormDatabase();
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       submitForm.run({
         databaseId: seeded.databaseId,
         viewId: "request-form",
@@ -377,7 +377,7 @@ describe("submit-content-database-form", () => {
       })),
     );
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       submitForm.run({
         databaseId: seeded.databaseId,
         viewId: "request-form",
@@ -416,7 +416,7 @@ describe("submit-content-database-form", () => {
       .where(eq(schema.contentDatabaseItems.databaseId, seeded.databaseId));
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         submitForm.run({
           databaseId: seeded.databaseId,
           viewId: "request-form",
@@ -438,7 +438,7 @@ describe("submit-content-database-form", () => {
     const broken =
       '```html interactive\n<script src="https://unpkg.com/x"></script>\n```';
     const submit = (description: string, notes: string) =>
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         submitForm.run(
           {
             databaseId: seeded.databaseId,
@@ -468,7 +468,7 @@ describe("submit-content-database-form", () => {
       `<video src="https://example.com/a.mp4" id="video-original">${caption}</video>`;
     const paired = `${video("Demo")}
 ${video("Copy")}`;
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       submitForm.run({
         databaseId: seeded.databaseId,
         viewId: "request-form",
@@ -508,7 +508,7 @@ ${video("Copy")}`;
     const seeded = await seedFormDatabase();
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         submitForm.run({
           databaseId: seeded.databaseId,
           viewId: "request-form",
@@ -546,7 +546,7 @@ ${video("Copy")}`;
       });
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         submitForm.run({
           databaseId: seeded.databaseId,
           viewId: "request-form",
@@ -563,7 +563,7 @@ ${video("Copy")}`;
     const seeded = await seedFormDatabase();
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         submitForm.run({
           databaseId: seeded.databaseId,
           viewId: "request-form",
@@ -598,7 +598,7 @@ ${video("Copy")}`;
     const seeded = await seedFormDatabase();
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         submitForm.run({
           databaseId: seeded.databaseId,
           viewId: "request-form",
@@ -623,7 +623,7 @@ ${video("Copy")}`;
     const seeded = await seedFormDatabase();
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         submitForm.run({
           databaseId: seeded.databaseId,
           viewId: "request-form",
@@ -658,7 +658,7 @@ ${video("Copy")}`;
     const seeded = await seedFormDatabase();
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         submitForm.run({
           databaseId: seeded.databaseId,
           viewId: "request-form",
@@ -689,7 +689,7 @@ ${video("Copy")}`;
     const seeded = await seedFormDatabase();
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         submitForm.run({
           databaseId: seeded.databaseId,
           viewId: "request-form",
@@ -724,7 +724,7 @@ ${video("Copy")}`;
     const seeded = await seedFormDatabase();
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         submitForm.run({
           databaseId: seeded.databaseId,
           viewId: "request-form",
@@ -743,7 +743,7 @@ ${video("Copy")}`;
     const seeded = await seedFormDatabase();
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         submitForm.run({
           databaseId: seeded.databaseId,
           viewId: "request-form",
@@ -768,7 +768,7 @@ ${video("Copy")}`;
     const seeded = await seedFormDatabase();
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         submitForm.run({
           databaseId: seeded.databaseId,
           viewId: "request-form",
@@ -788,7 +788,7 @@ ${video("Copy")}`;
 
   it("accepts a scalar timed date with inferred precision", async () => {
     const seeded = await seedFormDatabase();
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       submitForm.run({
         databaseId: seeded.databaseId,
         viewId: "request-form",
@@ -868,7 +868,7 @@ ${video("Copy")}`;
       }
 
       await expect(
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           submitForm.run({
             databaseId: seeded.databaseId,
             viewId: "request-form",
@@ -928,7 +928,7 @@ ${video("Copy")}`;
       .set({ viewConfigJson: JSON.stringify(viewConfig) })
       .where(eq(schema.contentDatabases.id, seeded.databaseId));
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       submitForm.run({
         databaseId: seeded.databaseId,
         viewId: "request-form",
@@ -960,7 +960,7 @@ ${video("Copy")}`;
   it("accepts an intentionally blank optional date", async () => {
     const seeded = await seedFormDatabase();
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       submitForm.run({
         databaseId: seeded.databaseId,
         viewId: "request-form",
@@ -995,7 +995,7 @@ ${video("Copy")}`;
       .set({ viewConfigJson: JSON.stringify(viewConfig) })
       .where(eq(schema.contentDatabases.id, seeded.databaseId));
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       submitForm.run({
         databaseId: seeded.databaseId,
         viewId: "request-form",
@@ -1028,7 +1028,7 @@ ${video("Copy")}`;
       .set({ viewConfigJson: JSON.stringify(viewConfig) })
       .where(eq(schema.contentDatabases.id, seeded.databaseId));
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       submitForm.run({
         databaseId: seeded.databaseId,
         viewId: "request-form",
@@ -1052,7 +1052,7 @@ ${video("Copy")}`;
   it("rejects unknown option labels before creating a row", async () => {
     const seeded = await seedFormDatabase();
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         submitForm.run({
           databaseId: seeded.databaseId,
           viewId: "request-form",
@@ -1100,7 +1100,7 @@ ${video("Copy")}`;
     });
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         submitForm.run({
           databaseId: seeded.databaseId,
           viewId: "request-form",
@@ -1117,7 +1117,7 @@ ${video("Copy")}`;
       .from(schema.contentDatabaseItems)
       .where(eq(schema.contentDatabaseItems.databaseId, seeded.databaseId));
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         submitForm.run({
           databaseId: seeded.databaseId,
           viewId: "request-form",
@@ -1161,7 +1161,7 @@ ${video("Copy")}`;
     );
     try {
       await expect(
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           submitForm.run({
             databaseId: seeded.databaseId,
             viewId: "request-form",

@@ -6,6 +6,7 @@ import { runWithRequestContext } from "@agent-native/core/server";
 import { and, asc, eq, inArray, isNull } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import type { ContentDatabaseItem } from "../shared/api.js";
 
 const TEST_DB_PATH = join(
@@ -204,12 +205,12 @@ async function createRowThroughMutationContract(
   title: string,
   idempotencyKey: string,
 ) {
-  const discovered = await runWithRequestContext({ userEmail: OWNER }, () =>
+  const discovered = await runAsPersonalUser(OWNER, () =>
     getContentDatabaseAction.run({ databaseId }),
   );
   if (!("database" in discovered) || !discovered.mutationContract)
     throw new Error("Fixture database has no mutation contract.");
-  return runWithRequestContext({ userEmail: OWNER }, () =>
+  return runAsPersonalUser(OWNER, () =>
     addDatabaseItemAction.run({
       target: discovered.mutationContract!.target,
       expectedSchemaRevision: discovered.mutationContract!.schemaRevision,
@@ -277,7 +278,7 @@ describe("database row batch actions", () => {
       { id: rows[5].documentId, role: "viewer", canView: true },
     ]);
 
-    const ownerResult = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const ownerResult = await runAsPersonalUser(OWNER, () =>
       getContentDatabaseAction.run({ databaseId }),
     );
     if (!("items" in ownerResult)) throw new Error("Expected owner rows");
@@ -338,7 +339,7 @@ describe("database row batch actions", () => {
       createdAt: now,
     });
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       duplicateDatabaseItemsAction.run({
         databaseId,
         itemIds: [rows[2].itemId, rows[1].itemId],
@@ -466,12 +467,12 @@ describe("database row batch actions", () => {
     });
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         duplicateDatabaseItemAction.run({ itemId: rows[0].itemId }),
       ),
     ).rejects.toThrow(/active stable-key claims/i);
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         duplicateDatabaseItemsAction.run({
           databaseId,
           itemIds: [rows[0].itemId],
@@ -486,7 +487,7 @@ describe("database row batch actions", () => {
     const second = await createDatabaseWithRows(1);
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         duplicateDatabaseItemsAction.run({
           databaseId: first.databaseId,
           itemIds: [first.rows[0].itemId, second.rows[0].itemId],
@@ -518,7 +519,7 @@ describe("database row batch actions", () => {
       ),
     );
 
-    const single = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const single = await runAsPersonalUser(OWNER, () =>
       duplicateDatabaseItemAction.run({ itemId: rows[0].itemId }),
     );
     expect(single.duplicatedItems).toHaveLength(1);
@@ -535,7 +536,7 @@ describe("database row batch actions", () => {
       .where(eq(schema.documents.id, single.duplicatedDocumentId!));
     expect(singleDocument).toEqual({ createdBy: OWNER, updatedBy: OWNER });
 
-    const batch = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const batch = await runAsPersonalUser(OWNER, () =>
       duplicateDatabaseItemsAction.run({
         databaseId,
         itemIds: [rows[1].itemId, rows[2].itemId],
@@ -652,7 +653,7 @@ describe("database row batch actions", () => {
       updatedAt: now,
     });
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       removeDatabaseItemsAction.run({
         documentId: databaseDocumentId,
         itemIds: [rows[1].itemId, rows[2].itemId],
@@ -725,7 +726,7 @@ describe("database row batch actions", () => {
     ).resolves.toEqual([]);
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         removeDatabaseItemsAction.run({
           databaseId,
           documentIds: [rows[1].documentId, rows[2].documentId],
@@ -761,7 +762,7 @@ describe("database row batch actions", () => {
     });
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         removeDatabaseItemsAction.run({
           databaseId: filesDatabase.id,
           itemIds: [itemId],
@@ -826,7 +827,7 @@ describe("database row batch actions", () => {
       },
     ]);
 
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       removeDatabaseItemsAction.run({
         databaseId: favoritesDatabaseId,
         itemIds: [favoriteItemId],
@@ -852,7 +853,7 @@ describe("database row batch actions", () => {
 
   it("keeps removed pages out of duplicate actions", async () => {
     const { databaseId, rows } = await createDatabaseWithRows(2);
-    await runWithRequestContext({ userEmail: OWNER }, () =>
+    await runAsPersonalUser(OWNER, () =>
       removeDatabaseItemsAction.run({
         databaseId,
         itemIds: [rows[0].itemId],
@@ -860,12 +861,12 @@ describe("database row batch actions", () => {
     );
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         duplicateDatabaseItemAction.run({ itemId: rows[0].itemId }),
       ),
     ).rejects.toThrow("Database row not found");
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         duplicateDatabaseItemsAction.run({
           databaseId,
           itemIds: [rows[0].itemId],
@@ -895,7 +896,7 @@ describe("database row batch actions", () => {
     });
 
     await expect(
-      runWithRequestContext({ userEmail: COLLABORATOR }, () =>
+      runAsPersonalUser(COLLABORATOR, () =>
         removeDatabaseItemsAction.run({
           databaseId,
           itemIds: [rows[0].itemId, rows[1].itemId],
@@ -913,7 +914,7 @@ describe("database row batch actions", () => {
     const foreign = await createDatabaseWithRows(1);
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         removeDatabaseItemsAction.run({
           databaseId: target.databaseId,
           itemIds: [target.rows[0].itemId, foreign.rows[0].itemId],
@@ -952,13 +953,11 @@ describe("database row batch actions", () => {
         })),
       ]);
 
-    const result = await runWithRequestContext(
-      { userEmail: COLLABORATOR },
-      () =>
-        removeDatabaseItemsAction.run({
-          databaseId,
-          documentIds: [rows[0].documentId],
-        }),
+    const result = await runAsPersonalUser(COLLABORATOR, () =>
+      removeDatabaseItemsAction.run({
+        databaseId,
+        documentIds: [rows[0].documentId],
+      }),
     );
 
     expect(result.removedDocumentIds).toEqual([rows[0].documentId]);
@@ -1000,7 +999,7 @@ describe("database row batch actions", () => {
       });
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         removeDatabaseItemsAction.run({
           databaseId,
           itemIds: [rows[0].itemId],
@@ -1028,7 +1027,7 @@ describe("database row batch actions", () => {
         updatedAt: now,
       });
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         removeDatabaseItemsAction.run({
           databaseId,
           itemIds: [rows[0].itemId],
@@ -1148,7 +1147,7 @@ describe("database row batch actions", () => {
         updatedAt: now,
       });
 
-    const response = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const response = await runAsPersonalUser(OWNER, () =>
       getContentDatabaseAction.run({ databaseId }),
     );
     if (!("items" in response)) throw new Error("Expected database rows");
@@ -1163,7 +1162,7 @@ describe("database row batch actions", () => {
     ).toMatchObject({ value: null, editable: false });
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         setDocumentPropertyAction.run({
           documentId: rows[0].documentId,
           databaseId,
@@ -1261,7 +1260,7 @@ describe("database row batch actions", () => {
         },
       ]);
 
-    const discovered = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const discovered = await runAsPersonalUser(OWNER, () =>
       getContentDatabaseAction.run({ databaseId }),
     );
     if (!("items" in discovered) || !discovered.mutationContract) {
@@ -1290,22 +1289,18 @@ describe("database row batch actions", () => {
       ).toMatchObject({ editable: false });
     }
 
-    const documentDetail = await runWithRequestContext(
-      { userEmail: OWNER },
-      () =>
-        getDocumentAction.run({
-          id: rows[0].documentId,
-          databaseId,
-          databaseDocumentId,
-        }),
+    const documentDetail = await runAsPersonalUser(OWNER, () =>
+      getDocumentAction.run({
+        id: rows[0].documentId,
+        databaseId,
+        databaseDocumentId,
+      }),
     );
-    const propertyPanel = await runWithRequestContext(
-      { userEmail: OWNER },
-      () =>
-        listDocumentPropertiesAction.run({
-          documentId: rows[0].documentId,
-          databaseId,
-        }),
+    const propertyPanel = await runAsPersonalUser(OWNER, () =>
+      listDocumentPropertiesAction.run({
+        documentId: rows[0].documentId,
+        databaseId,
+      }),
     );
     for (const response of [documentDetail, propertyPanel]) {
       expect(
@@ -1322,24 +1317,26 @@ describe("database row batch actions", () => {
       }
     }
 
-    const guardedResult = await runWithRequestContext(
-      { userEmail: OWNER },
-      () =>
-        updateDatabaseItemAction.run({
-          target: discovered.mutationContract!.target,
-          expectedSchemaRevision: discovered.mutationContract!.schemaRevision,
-          idempotencyKey: nextId("local_field_update"),
-          itemId: discovered.items[0].id,
-          documentId: discovered.items[0].document.id,
-          expectedRowRevision: discovered.items[0].rowRevision!,
-          propertyValues: { [propertyIds.local]: "Saved by guarded update" },
-        }),
+    const contract = discovered.mutationContract;
+    const revision = discovered.items[0].rowRevision;
+    if (revision == null)
+      throw new Error("Expected a guarded row update");
+    const guardedResult = await runAsPersonalUser(OWNER, () =>
+      updateDatabaseItemAction.run({
+        target: contract.target,
+        expectedSchemaRevision: contract.schemaRevision,
+        idempotencyKey: nextId("local_field_update"),
+        itemId: discovered.items[0].id,
+        documentId: discovered.items[0].document.id,
+        expectedRowRevision: revision,
+        propertyValues: { [propertyIds.local]: "Saved by guarded update" },
+      }),
     );
     expect(guardedResult.receipt.readback.propertyValues).toMatchObject({
       [propertyIds.local]: "Saved by guarded update",
     });
 
-    const localResult = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const localResult = await runAsPersonalUser(OWNER, () =>
       setDocumentPropertyAction.run({
         documentId: rows[0].documentId,
         databaseId,
@@ -1355,7 +1352,7 @@ describe("database row batch actions", () => {
 
     for (const key of ["source", "derived", "read_only"] as const) {
       await expect(
-        runWithRequestContext({ userEmail: OWNER }, () =>
+        runAsPersonalUser(OWNER, () =>
           setDocumentPropertyAction.run({
             documentId: rows[0].documentId,
             databaseId,
@@ -1426,7 +1423,7 @@ describe("database row batch actions", () => {
     });
     await writerHasLock;
 
-    const removal = runWithRequestContext({ userEmail: OWNER }, () =>
+    const removal = runAsPersonalUser(OWNER, () =>
       removeDatabaseItemsAction.run({
         databaseId,
         itemIds: [rows[0].itemId],
@@ -1522,7 +1519,7 @@ describe("database row batch actions", () => {
     });
 
     const [propertyResult, removalResult] = await Promise.allSettled([
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         setDocumentPropertyAction.run({
           documentId: rows[0].documentId,
           databaseId,
@@ -1530,7 +1527,7 @@ describe("database row batch actions", () => {
           value: "Ready",
         }),
       ),
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         removeDatabaseItemsAction.run({
           databaseId,
           itemIds: [rows[0].itemId],
@@ -1588,14 +1585,14 @@ describe("database row batch actions", () => {
       });
 
     const [duplicateResult, removalResult] = await Promise.allSettled([
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         duplicateDocumentPropertyAction.run({
           documentId: rows[0].documentId,
           databaseId,
           propertyId,
         }),
       ),
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         removeDatabaseItemsAction.run({
           databaseId,
           itemIds: [rows[0].itemId],
@@ -1666,7 +1663,7 @@ describe("database row batch actions", () => {
     const { databaseId, rows } = await createDatabaseWithRows(1);
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         duplicateDatabaseItemsAction.run({
           databaseId,
           itemIds: Array.from({ length: 101 }, (_, index) =>
@@ -1686,7 +1683,7 @@ describe("database row batch actions", () => {
     const results = await Promise.all(
       Array.from({ length: concurrentAdds }, (_, index) =>
         Promise.resolve(
-          runWithRequestContext({ userEmail: OWNER }, () =>
+          runAsPersonalUser(OWNER, () =>
             createRowThroughMutationContract(
               databaseId,
               `Concurrent ${index}`,
@@ -1800,7 +1797,7 @@ describe("database row batch actions", () => {
       updatedAt: now,
     });
 
-    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+    const result = await runAsPersonalUser(OWNER, () =>
       updateDatabaseItemsAction.run({
         databaseId,
         itemIds: rows.map((row) => row.itemId),
@@ -1830,7 +1827,7 @@ describe("database row batch actions", () => {
     const { databaseId, rows } = await createDatabaseWithRows(2);
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDatabaseItemsAction.run({
           databaseId,
           itemIds: rows.map((row) => row.itemId),
@@ -1871,7 +1868,7 @@ describe("database row batch actions", () => {
     });
 
     await expect(
-      runWithRequestContext({ userEmail: OWNER }, () =>
+      runAsPersonalUser(OWNER, () =>
         updateDatabaseItemsAction.run({
           databaseId,
           itemIds: rows.map((row) => row.itemId),

@@ -3,7 +3,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import type { ResourceSuggestion } from "@agent-native/core/review";
-import { runWithRequestContext } from "@agent-native/core/server";
 import { putSetting } from "@agent-native/core/settings";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -13,6 +12,7 @@ import { commentAnchorText } from "../../shared/comment-reanchor.js";
 import { materializeLiveBody } from "../../shared/live-body.js";
 import { canonicalizeNfm } from "../../shared/nfm.js";
 import { markdownSuggestionOperationsForFindReplace } from "../../shared/suggestion-diff.js";
+import { runAsPersonalUser } from "../test-support/personal-user.js";
 
 vi.mock("@agent-native/creative-context/server", async (importOriginal) => ({
   ...(await importOriginal<
@@ -329,7 +329,7 @@ async function editSince(documentId: string, find: string, replace: string) {
 }
 
 function ownerIt(name: string, run: () => Promise<void>) {
-  it(name, () => runWithRequestContext({ userEmail: ownerEmail }, run));
+  it(name, () => runAsPersonalUser(ownerEmail, run));
 }
 
 // Two agent edits to neighboring list items, saved from one version of the

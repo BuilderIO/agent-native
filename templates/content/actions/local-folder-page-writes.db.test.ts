@@ -3,9 +3,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { getDbExec } from "@agent-native/core/db";
-import { runWithRequestContext } from "@agent-native/core/server";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 vi.mock("@agent-native/creative-context/server", async (importOriginal) => ({
   ...(await importOriginal<
@@ -126,8 +127,7 @@ let parseContentSourceFile: typeof import("../shared/content-source.js").parseCo
 let documentRevisionToken: typeof import("./_document-edit-mutation.js").documentRevisionToken;
 let writeDocumentToLinkedLocalSource: typeof import("../app/lib/local-content-source-files.js").writeDocumentToLinkedLocalSource;
 
-const asOwner = <T>(run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: OWNER, orgId: null }, run);
+const asOwner = <T>(run: () => Promise<T>) => runAsPersonalUser(OWNER, run);
 
 beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${TEST_DB_PATH}`;

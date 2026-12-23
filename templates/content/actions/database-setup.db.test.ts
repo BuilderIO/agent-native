@@ -3,13 +3,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { withMigrationRuntime } from "@agent-native/core/db";
-import {
-  runFrameworkReleaseMigrations,
-  runWithRequestContext,
-} from "@agent-native/core/server";
+import { runFrameworkReleaseMigrations } from "@agent-native/core/server";
 import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import { FILES_PROPERTY_TYPES } from "../shared/properties.js";
 
 // guard:allow-unscoped — isolated test database verifies receipt atomicity and permission fixtures.
@@ -31,7 +29,7 @@ let restore: typeof import("./restore-content-database.js").default;
 let listSpaces: typeof import("./list-content-spaces.js").default;
 let spaceId: string;
 const as = <T>(email: string, run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: email }, run);
+  runAsPersonalUser(email, run);
 
 beforeAll(async () => {
   if (

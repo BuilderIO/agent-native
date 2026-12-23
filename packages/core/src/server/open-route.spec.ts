@@ -43,11 +43,15 @@ vi.mock("../application-state/store.js", () => ({
 }));
 
 const getOrgContext = vi.hoisted(() =>
-  vi.fn(async (_event?: unknown): Promise<{ orgId: string | null }> => ({
-    orgId: null,
-  })),
+  vi.fn(
+    async (_event?: unknown): Promise<{ orgId: string | null }> => ({
+      orgId: null,
+    }),
+  ),
 );
-const hasForbiddenOrgScope = vi.hoisted(() => vi.fn((_event?: unknown) => false));
+const hasForbiddenOrgScope = vi.hoisted(() =>
+  vi.fn((_event?: unknown) => false),
+);
 const hasOrgScopeResolutionUnavailable = vi.hoisted(() =>
   vi.fn((_event?: unknown) => false),
 );

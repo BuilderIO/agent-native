@@ -19,6 +19,7 @@ import {
   markdownSuggestionOperations,
   markdownSuggestionOperationsForEditorRevision,
 } from "../../shared/suggestion-diff.js";
+import { runAsPersonalUser } from "../test-support/personal-user.js";
 
 const TEST_DB_PATH = join(
   tmpdir(),
@@ -271,7 +272,7 @@ async function accept(
 ) {
   // The decision locks the Page this way before it applies the suggestion.
   prepared.heldMembershipIds ??= await lockSuggestionPage(tx, documentId);
-  const result = await runWithRequestContext({ userEmail: ownerEmail }, () =>
+  const result = await runAsPersonalUser(ownerEmail, () =>
     adapter.apply({
       resourceType: "document",
       resourceId: documentId,
@@ -327,7 +328,7 @@ describe("Content suggested edits Blocks transaction", () => {
     const decisions =
       await import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion-proposal");
     const run = () =>
-      runWithRequestContext({ userEmail: ownerEmail }, async () => {
+      runAsPersonalUser(ownerEmail, async () => {
         const document = await getDocumentAction.run({ id: documentId }, ctx);
         const operations = markdownSuggestionOperations(before, after);
         expect(operations).toHaveLength(2);
@@ -396,7 +397,7 @@ describe("Content suggested edits Blocks transaction", () => {
       await import("@agent-native/core/review/suggestions/actions/create-resource-suggestion-proposal");
     const decide =
       await import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion-proposal");
-    await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+    await runAsPersonalUser(ownerEmail, async () => {
       const document = await getDocumentAction.run({ id: documentId }, ctx);
       const operations = markdownSuggestionOperations(before, after);
       expect(operations).toHaveLength(3);
@@ -482,7 +483,7 @@ describe("Content suggested edits Blocks transaction", () => {
       await import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion-proposal");
     const decideOne =
       await import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion");
-    await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+    await runAsPersonalUser(ownerEmail, async () => {
       const document = await getDocumentAction.run({ id: documentId }, ctx);
       const created = await create.default.run(
         {
@@ -589,7 +590,7 @@ describe("Content suggested edits Blocks transaction", () => {
       await import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion-proposal");
     const decideOne =
       await import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion");
-    await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+    await runAsPersonalUser(ownerEmail, async () => {
       const document = await getDocumentAction.run({ id: documentId }, ctx);
       const operations = markdownSuggestionOperations(before, after);
       expect(operations).toHaveLength(4);
@@ -705,7 +706,7 @@ describe("Content suggested edits Blocks transaction", () => {
       updatedAt: now,
     });
     const ctx = { caller: "cli" as const, userEmail: ownerEmail };
-    await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+    await runAsPersonalUser(ownerEmail, async () => {
       const document = await getDocumentAction.run({ id: documentId }, ctx);
       // Each edit is saved against the same Page, as an agent's batch is.
       const suggestions = Array.from({ length: 50 }, (_, index) => {
@@ -834,7 +835,7 @@ describe("Content suggested edits Blocks transaction", () => {
     expect([apple?.markdown, banana?.markdown]).toEqual(["Apple", "Banana"]);
 
     const ctx = { caller: "cli" as const, userEmail: ownerEmail };
-    await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+    await runAsPersonalUser(ownerEmail, async () => {
       const document = await getDocumentAction.run({ id: documentId }, ctx);
       // Both edits are written against the original Page. The second turns
       // Apple into the text that the first one replaces.
@@ -897,55 +898,52 @@ describe("Content suggested edits Blocks transaction", () => {
       updatedAt: now,
     });
     const ctx = { caller: "cli" as const, userEmail: ownerEmail };
-    const updated = await runWithRequestContext(
-      { userEmail: ownerEmail },
-      async () => {
-        const document = await getDocumentAction.run({ id: documentId }, ctx);
-        // One edit adds a paragraph and another removes one, so the Page keeps
-        // its paragraph count while Bravo and Charlie move down.
-        const suggestions = [
-          "Alpha\n\nInserted\n\nBravo\n\nCharlie\n\nDelta",
-          "Alpha\n\nBravo\n\nCharlie",
-        ].map((after) => {
-          const operations = markdownSuggestionOperations(
-            original,
-            canonicalizeNfm(after),
-          );
-          expect(operations).toHaveLength(1);
-          return { summary: after, operations };
-        });
-        const created = await (
-          await import("@agent-native/core/review/suggestions/actions/create-resource-suggestion-proposal")
-        ).default.run(
-          {
-            resourceType: "document",
-            resourceId: documentId,
-            adapterKind: adapter.kind,
-            baseRevision: document.revision,
-            summary: "Move paragraphs",
-            idempotencyKey: `content-moving-proposal-${documentId}`,
-            suggestions,
-          },
-          ctx,
+    const updated = await runAsPersonalUser(ownerEmail, async () => {
+      const document = await getDocumentAction.run({ id: documentId }, ctx);
+      // One edit adds a paragraph and another removes one, so the Page keeps
+      // its paragraph count while Bravo and Charlie move down.
+      const suggestions = [
+        "Alpha\n\nInserted\n\nBravo\n\nCharlie\n\nDelta",
+        "Alpha\n\nBravo\n\nCharlie",
+      ].map((after) => {
+        const operations = markdownSuggestionOperations(
+          original,
+          canonicalizeNfm(after),
         );
-        await (
-          await import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion-proposal")
-        ).default.run(
-          {
-            proposalId: created.proposal.id,
-            decision: "accepted",
-            idempotencyKey: `content-moving-proposal-decision-${documentId}`,
-            members: created.suggestions.map((suggestion) => ({
-              id: suggestion.id,
-              observedRevision: suggestion.revision,
-              observedBase: suggestion.baseRevision,
-            })),
-          },
-          ctx,
-        );
-        return getDocumentAction.run({ id: documentId }, ctx);
-      },
-    );
+        expect(operations).toHaveLength(1);
+        return { summary: after, operations };
+      });
+      const created = await (
+        await import("@agent-native/core/review/suggestions/actions/create-resource-suggestion-proposal")
+      ).default.run(
+        {
+          resourceType: "document",
+          resourceId: documentId,
+          adapterKind: adapter.kind,
+          baseRevision: document.revision,
+          summary: "Move paragraphs",
+          idempotencyKey: `content-moving-proposal-${documentId}`,
+          suggestions,
+        },
+        ctx,
+      );
+      await (
+        await import("@agent-native/core/review/suggestions/actions/decide-resource-suggestion-proposal")
+      ).default.run(
+        {
+          proposalId: created.proposal.id,
+          decision: "accepted",
+          idempotencyKey: `content-moving-proposal-decision-${documentId}`,
+          members: created.suggestions.map((suggestion) => ({
+            id: suggestion.id,
+            observedRevision: suggestion.revision,
+            observedBase: suggestion.baseRevision,
+          })),
+        },
+        ctx,
+      );
+      return getDocumentAction.run({ id: documentId }, ctx);
+    });
     expect(updated.content).toBe(
       canonicalizeNfm("Alpha\n\nInserted\n\nBravo\n\nCharlie"),
     );
@@ -1010,7 +1008,7 @@ describe("Content suggested edits Blocks transaction", () => {
     const lists =
       await import("@agent-native/core/review/suggestions/actions/list-resource-suggestions");
 
-    await runWithRequestContext({ userEmail: commenterEmail }, async () => {
+    await runAsPersonalUser(commenterEmail, async () => {
       const document = await getDocumentAction.run({ id: documentId }, ctx);
       const operations = markdownSuggestionOperations(
         "The quick fox.",
@@ -1073,7 +1071,7 @@ describe("Content suggested edits Blocks transaction", () => {
       updatedAt: now,
     });
     const ctx = { caller: "cli" as const, userEmail: ownerEmail };
-    await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+    await runAsPersonalUser(ownerEmail, async () => {
       const document = await getDocumentAction.run({ id: documentId }, ctx);
       const first = markdownSuggestionOperations(
         before,
@@ -1273,7 +1271,7 @@ describe("Content suggested edits Blocks transaction", () => {
       .where(eq(schema.documents.id, collection!.documentId));
     const { accessibleDocumentIds } =
       await import("../../actions/_document-access.js");
-    await runWithRequestContext({ userEmail: collaborator }, async () => {
+    await runAsPersonalUser(collaborator, async () => {
       const accessible = await accessibleDocumentIds(
         [collection!.documentId],
         [],
@@ -1302,7 +1300,7 @@ describe("Content suggested edits Blocks transaction", () => {
 
     await expect(
       getDbExec().transaction!(async (tx) =>
-        runWithRequestContext({ userEmail: ownerEmail }, () =>
+        runAsPersonalUser(ownerEmail, () =>
           adapter.validateProposal({
             resourceType: "document",
             resourceId: databaseDocumentId,
@@ -1373,7 +1371,7 @@ describe("Content suggested edits Blocks transaction", () => {
       .where(eq(schema.contentDatabases.documentId, databaseDocumentId));
     await getDbExec().transaction!(async (tx) => {
       await expect(
-        runWithRequestContext({ userEmail: ownerEmail }, () =>
+        runAsPersonalUser(ownerEmail, () =>
           adapter.validateProposal({
             resourceType: "document",
             resourceId: documentId,
@@ -1526,7 +1524,7 @@ describe("Content suggested edits Blocks transaction", () => {
 
   it("rechecks the bound comment thread inside suggestion creation", async () => {
     const { documentId } = await seedSystemDatabasePage();
-    const before = await runWithRequestContext({ userEmail: ownerEmail }, () =>
+    const before = await runAsPersonalUser(ownerEmail, () =>
       getDocumentAction.run({ id: documentId }),
     );
     const now = new Date().toISOString();
@@ -1592,12 +1590,12 @@ describe("Content suggested edits Blocks transaction", () => {
   it("accepts a Page in multiple ordinary databases and reconciles every primary Blocks field", async () => {
     const { documentId, propertyId, ordinaryPropertyIds } =
       await seedSystemDatabasePage(2);
-    const before = await runWithRequestContext({ userEmail: ownerEmail }, () =>
+    const before = await runAsPersonalUser(ownerEmail, () =>
       getDocumentAction.run({ id: documentId }),
     );
     await getDbExec().transaction!(async (tx) => {
       await expect(
-        runWithRequestContext({ userEmail: ownerEmail }, () =>
+        runAsPersonalUser(ownerEmail, () =>
           adapter.validateProposal({
             resourceType: "document",
             resourceId: documentId,
@@ -1614,7 +1612,7 @@ describe("Content suggested edits Blocks transaction", () => {
       accepted = await accept(documentId, tx, before.baseRevision);
     });
 
-    const after = await runWithRequestContext({ userEmail: ownerEmail }, () =>
+    const after = await runAsPersonalUser(ownerEmail, () =>
       getDocumentAction.run({ id: documentId }),
     );
 
@@ -1678,12 +1676,11 @@ describe("Content suggested edits Blocks transaction", () => {
       content: [{ type: "paragraph", content: [{ text: "After" }] }],
     });
 
-    await runWithRequestContext({ userEmail: ownerEmail }, () =>
+    await runAsPersonalUser(ownerEmail, () =>
       updateDocumentAction.run({ id: documentId, content: "Ordinary save" }),
     );
-    const afterOrdinarySave = await runWithRequestContext(
-      { userEmail: ownerEmail },
-      () => getDocumentAction.run({ id: documentId }),
+    const afterOrdinarySave = await runAsPersonalUser(ownerEmail, () =>
+      getDocumentAction.run({ id: documentId }),
     );
     expect(afterOrdinarySave.bodyRevision).toBe(2);
     expect(afterOrdinarySave.collabContentRevision).toBeNull();
@@ -1730,7 +1727,7 @@ describe("Content suggested edits Blocks transaction", () => {
       accepted = await accept(documentId, tx, "rev-1", contextualOperation);
     });
 
-    const after = await runWithRequestContext({ userEmail: ownerEmail }, () =>
+    const after = await runAsPersonalUser(ownerEmail, () =>
       getDocumentAction.run({ id: documentId }),
     );
     expect(after.content).toBe("Intro\nAfter");
@@ -1825,7 +1822,7 @@ describe("Content single suggestion decisions", () => {
       "# Notes\n\nThe first paragraph sets the scene.\n\n## Hand-drawn lines\n\nThese lines look wobbly.\n\nA closing paragraph sits here.",
     );
     const documentId = await seedPage(base);
-    await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+    await runAsPersonalUser(ownerEmail, async () => {
       await proposeSession(
         documentId,
         base,
@@ -1858,7 +1855,7 @@ describe("Content single suggestion decisions", () => {
       "## Hand-drawn lines\n\nThese lines look wobbly.\n\nA closing paragraph sits here.",
     );
     const documentId = await seedPage(base);
-    await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+    await runAsPersonalUser(ownerEmail, async () => {
       await proposeSession(
         documentId,
         base,
@@ -1887,7 +1884,7 @@ describe("Content single suggestion decisions", () => {
   it("leaves an unplaceable accept pending and reports a typed failure", async () => {
     const base = "Alpha beta gamma.";
     const documentId = await seedPage(base);
-    await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+    await runAsPersonalUser(ownerEmail, async () => {
       await proposeSession(documentId, base, "Alpha BETA gamma.");
       await proposeSession(documentId, base, "Alpha Beta gamma.");
       const [first, second] = await listSuggestions(documentId);
@@ -1934,7 +1931,7 @@ describe("Content single suggestion decisions", () => {
 
     it("stores the numbers in order when each added item is accepted", async () => {
       const documentId = await seedPage(base);
-      await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+      await runAsPersonalUser(ownerEmail, async () => {
         await proposeSession(documentId, base, added);
         const pending = await listSuggestions(documentId);
         expect(pending).toHaveLength(2);
@@ -1949,7 +1946,7 @@ describe("Content single suggestion decisions", () => {
 
     it("stores the numbers in order when the whole proposal is accepted", async () => {
       const documentId = await seedPage(base);
-      await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+      await runAsPersonalUser(ownerEmail, async () => {
         await proposeSession(documentId, base, added);
         const pending = await listSuggestions(documentId);
         const decisions =
@@ -1983,7 +1980,7 @@ describe("Content single suggestion decisions", () => {
 
     it("accepts an edit further down the list after items above it were accepted", async () => {
       const documentId = await seedPage(base);
-      await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+      await runAsPersonalUser(ownerEmail, async () => {
         await proposeSession(documentId, base, added);
         await proposeSession(documentId, base, base.replace("Map", "Maps"));
         const pending = await listSuggestions(documentId);
@@ -2001,7 +1998,7 @@ describe("Content single suggestion decisions", () => {
   it("accepts a whole-text suggestion after another was accepted from the same text", async () => {
     const before = "Before the change.";
     const documentId = await seedPage(before);
-    await runWithRequestContext({ userEmail: ownerEmail }, async () => {
+    await runAsPersonalUser(ownerEmail, async () => {
       const create = (
         await import("@agent-native/core/review/suggestions/actions/create-resource-suggestion")
       ).default;

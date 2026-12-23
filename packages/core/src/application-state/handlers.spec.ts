@@ -29,7 +29,9 @@ vi.mock("../server/auth.js", () => ({
 }));
 
 const mockGetOrgContext = vi.fn(
-  async (_event?: unknown): Promise<{ orgId: string | null }> => ({ orgId: null }),
+  async (_event?: unknown): Promise<{ orgId: string | null }> => ({
+    orgId: null,
+  }),
 );
 const mockHasForbiddenOrgScope = vi.fn((_event?: unknown) => false);
 const mockHasOrgScopeResolutionUnavailable = vi.fn((_event?: unknown) => false);

@@ -41,7 +41,10 @@ afterAll(async () => {
 });
 
 const asOwner = <T>(work: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: DESIGN_OWNER }, work);
+  runWithRequestContext(
+    { userEmail: DESIGN_OWNER, orgScope: "personal" },
+    work,
+  );
 
 const sha256 = (value: string) =>
   createHash("sha256").update(value, "utf8").digest("hex");
@@ -270,8 +273,9 @@ describe("when a checkpoint is taken", () => {
   it("requires editor access", async () => {
     await seedDesign(exec, "access", screens(1));
     await expect(
-      runWithRequestContext({ userEmail: "stranger@example.com" }, () =>
-        createDesignVersionSnapshot("access", { label: "Checkpoint" }),
+      runWithRequestContext(
+        { userEmail: "stranger@example.com", orgScope: "personal" },
+        () => createDesignVersionSnapshot("access", { label: "Checkpoint" }),
       ),
     ).rejects.toThrow();
     expect(await versionCount("access")).toBe(0);

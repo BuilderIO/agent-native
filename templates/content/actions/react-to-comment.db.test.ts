@@ -6,6 +6,8 @@ import { runWithRequestContext } from "@agent-native/core/server";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, expect, it, vi } from "vitest";
 
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
+
 vi.mock("../server/lib/comment-notifications.js", () => ({
   notifyDocumentComment: vi.fn(async () => ({ status: "no-recipients" })),
 }));
@@ -45,7 +47,10 @@ afterAll(() => {
 });
 
 const asOwner = <T>(fn: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: owner, userName: "Reaction Owner" }, fn);
+  runWithRequestContext(
+    { userEmail: owner, orgScope: "personal", userName: "Reaction Owner" },
+    fn,
+  );
 const ctx = { caller: "frontend" as const, userEmail: owner };
 
 async function reactionsFor(commentId: string) {
@@ -100,7 +105,7 @@ it("denies people without comment access to the document", async () => {
     addComment.run({ documentId, content: "Private comment" }, ctx),
   );
   await expect(
-    runWithRequestContext({ userEmail: stranger }, () =>
+    runAsPersonalUser(stranger, () =>
       reactToComment.run(
         { documentId, commentId: comment.id, reaction: "👀", active: true },
         { caller: "frontend", userEmail: stranger },

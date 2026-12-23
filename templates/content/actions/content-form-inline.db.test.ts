@@ -71,7 +71,10 @@ const http: ActionRunContext = { caller: "http" };
 
 function as<T>(userEmail: string | null, run: () => Promise<T>): Promise<T> {
   return Promise.resolve(
-    runWithRequestContext(userEmail ? { userEmail } : {}, run),
+    runWithRequestContext(
+      userEmail ? { userEmail, orgScope: "personal" } : {},
+      run,
+    ),
   );
 }
 

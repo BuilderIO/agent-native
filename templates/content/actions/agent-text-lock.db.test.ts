@@ -3,7 +3,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { registerLabs } from "@agent-native/core/labs/registry";
-import { runWithRequestContext } from "@agent-native/core/server";
 import { CREATIVE_CONTEXT_LIBRARY_LAB } from "@agent-native/creative-context";
 import { and, eq } from "drizzle-orm";
 import {
@@ -17,6 +16,7 @@ import {
 } from "vitest";
 
 import { runAsRouteCaller } from "../server/lib/agent-lock-route.js";
+import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 import {
   BUILDER_DOCS_MDX_SOURCE_MODE,
   builderSourceKindForModel,
@@ -187,8 +187,7 @@ let pushNotion: typeof import("./push-notion-page.js").default;
 let rewriteLiveCopy: typeof import("../server/live-copy/write.js").rewriteContentLiveCopyBody;
 let liveCopyPage: typeof import("../server/test-support/live-copy-page.js");
 
-const asOwner = <T>(run: () => Promise<T>) =>
-  runWithRequestContext({ userEmail: OWNER, orgId: null }, run);
+const asOwner = <T>(run: () => Promise<T>) => runAsPersonalUser(OWNER, run);
 
 beforeAll(async () => {
   registerLabs([CREATIVE_CONTEXT_LIBRARY_LAB]);
@@ -524,7 +523,7 @@ describe("Agents set to Can comment on a page", () => {
         });
     };
     const asColleague = <T>(run: () => Promise<T>) =>
-      runWithRequestContext({ userEmail: colleague, orgId: null }, run);
+      runAsPersonalUser(colleague, run);
     const colleaguePerson = {
       caller: "frontend" as const,
       userEmail: colleague,
@@ -2156,7 +2155,7 @@ describe("an agent's Builder push to an entry a locked page follows", () => {
   const colleague = "colleague@example.com";
   const model = "docs-content";
   const asColleague = <T>(run: () => Promise<T>) =>
-    runWithRequestContext({ userEmail: colleague, orgId: null }, run);
+    runAsPersonalUser(colleague, run);
   const lockedFollowingPage = (entryId: string) =>
     asOwner(async () => {
       const page = await lockedPage("Some text");

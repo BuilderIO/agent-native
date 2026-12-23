@@ -253,12 +253,7 @@ export async function createProviderCorpusJob(
         now,
       ],
     });
-    const job = await lockJob(db, {
-      id: options.id,
-      appId: options.appId,
-      ownerEmail: options.ownerEmail,
-      orgId: options.orgId,
-    });
+    const job = await lockJob(db, options);
     if (!job) {
       throw new Error(
         `Failed to create provider corpus job ${options.id}: a job with this id ` +

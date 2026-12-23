@@ -20,9 +20,8 @@ vi.mock("../../server/lib/s3-upload-provider.js", () => ({
   fetchS3ObjectByUrl: (...args: unknown[]) => mockFetchS3ObjectByUrl(...args),
 }));
 
-import {
-  appStateSessionIdForUser,
-} from "@agent-native/core/application-state";
+import { appStateSessionIdForUser } from "@agent-native/core/application-state";
+
 import {
   AudioOnlyExtractionError,
   type AudioExtractionInput,
