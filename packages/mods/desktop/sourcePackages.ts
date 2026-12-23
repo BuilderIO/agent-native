@@ -21,6 +21,7 @@ import excalidrawTidyDiagram from "../../../mods/excalidraw/excalidraw-tidy-diag
 import figcraftCheckTapZones from "../../../mods/figcraft/figcraft-check-tap-zones/mod.json" with { type: "json" };
 import figcraftClassic from "../../../mods/figcraft/figcraft-classic/mod.json" with { type: "json" };
 import figcraftCompareGaps from "../../../mods/figcraft/figcraft-compare-gaps/mod.json" with { type: "json" };
+import figcraftExplodeLayers from "../../../mods/figcraft/figcraft-explode-layers/mod.json" with { type: "json" };
 import figcraftExportPresets from "../../../mods/figcraft/figcraft-export-presets/mod.json" with { type: "json" };
 import figcraftMergeShades from "../../../mods/figcraft/figcraft-merge-shades/mod.json" with { type: "json" };
 import figcraftPdfPageOrder from "../../../mods/figcraft/figcraft-pdf-page-order/mod.json" with { type: "json" };
@@ -110,12 +111,17 @@ import univerSplitRows from "../../../mods/univer/univer-split-rows/mod.json" wi
 import univerUnpivotColumns from "../../../mods/univer/univer-unpivot-columns/mod.json" with { type: "json" };
 import vectorcraftCompareGaps from "../../../mods/vectorcraft/vectorcraft-compare-gaps/mod.json" with { type: "json" };
 import vectorcraftFlagFractionalEdges from "../../../mods/vectorcraft/vectorcraft-flag-fractional-edges/mod.json" with { type: "json" };
+import vscodeCanvas from "../../../mods/vscode/vscode-canvas/mod.json" with { type: "json" };
 import vscodeLiveComponent from "../../../mods/vscode/vscode-live-component/mod.json" with { type: "json" };
 import wordcraftCheckAcronyms from "../../../mods/wordcraft/wordcraft-check-acronyms/mod.json" with { type: "json" };
 import wordcraftFindRepeats from "../../../mods/wordcraft/wordcraft-find-repeats/mod.json" with { type: "json" };
 
 // The installed identity remains SHA-256(base + patch) for T3 and SHA-256(patch) for editors.
 export const sourcePackages = {
+  "vscode-canvas": {
+    manifest: vscodeCanvas,
+    patchId: "aebcdefdc82df5db44e7402f9f51a46afcf865e7949ea1877db6a2a525a08ad5",
+  },
   "vscode-live-component": {
     manifest: vscodeLiveComponent,
     patchId: "2c0315ca70051c988d0764f5840121e233595f404f7af5540ed818666cde18aa",
@@ -336,7 +342,10 @@ export const sourcePackages = {
   },
   "figcraft-stress-test-text": {
     manifest: figcraftStressTestText,
-    patchId: "f7a944af80c71593183bb3c0cb5e3da8c72835785999649c1c64bcc5e0fee5f1",
+    patchId: "0365ba18cfa1b389e44bc5c5ec43990d5bff65444df005dc5da007ca99cff285",
+    previousPatchIds: [
+      "f7a944af80c71593183bb3c0cb5e3da8c72835785999649c1c64bcc5e0fee5f1",
+    ],
   },
   "figcraft-simulate-colorblindness": {
     manifest: figcraftSimulateColorblindness,
@@ -345,6 +354,10 @@ export const sourcePackages = {
   "figcraft-check-tap-zones": {
     manifest: figcraftCheckTapZones,
     patchId: "68d53558ca0ed61c5bcddd1b5349acb311f0b7bb93e3f9d47835ae821c327ec7",
+  },
+  "figcraft-explode-layers": {
+    manifest: figcraftExplodeLayers,
+    patchId: "28a9fc02977987de620f05797a257a0f22a578ea7870aee786e914304e35e27b",
   },
   "photocraft-history": {
     manifest: photocraftHistory,

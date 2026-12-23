@@ -1,10 +1,8 @@
-import { IconChevronDown } from "@tabler/icons-react";
-
 import { reviewFor } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { Highlights } from "./store-highlights";
 import { evidenceUrl } from "./store-photo-report-data";
-import { QuestionColumns } from "./store-question-columns";
+import { GuideQuestion, QuestionColumns } from "./store-question-columns";
 import { appsQuestions } from "./store-questions-apps";
 import { artsQuestions } from "./store-questions-arts";
 import { docsQuestions } from "./store-questions-docs";
@@ -22,7 +20,7 @@ const questions: Partial<Record<string, Question[]>> = {
   word: [
     [
       "Can I send a WordCraft document to someone who uses Word?",
-      "**Save a DOCX for editing and a PDF for reference.** Your recipient can compare the two if a missing font moves a heading or changes where a page ends.",
+      "**Send a test copy first.** WordCraft saves .docx files, but we haven’t finished testing them in Word. If your reader only needs a PDF, try the Mac app. In our test, it exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
       "WordCraft’s supported formats",
       "https://github.com/storytold/wordcraft/blob/261c6192c03d90fe6de6ca2ccd4beae37f865159/README.md",
     ],
@@ -104,7 +102,7 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Why is the Duplicates page empty after I upload a burst?",
-      "**Immich checks for identical files during upload.** Finding similar shots takes machine learning, which the Store edition disables. Rank sharpness sorts existing groups by edge contrast. To compare a burst, select two frames and use the optional Compare details mod.",
+      "**Immich checks for identical files during upload.** Finding similar shots takes machine learning, which the Agent-Native version disables. Rank sharpness sorts existing groups by edge contrast. To compare a burst, select two frames and use the optional Compare details mod.",
       "How Immich decides when to look for similar photos",
       "https://github.com/immich-app/immich/blob/3cda48cf1587ab1d7bece6a52418bc78b4f98789/server/src/utils/misc.ts#L94-L102",
     ],
@@ -116,7 +114,7 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Can I try Immich without moving my photo folders?",
-      "**Upload copies of a few pictures to the Store library.** To browse folders in place, you need a separate Immich server with the folders mounted as an external library.",
+      "**Upload copies of a few pictures to the Agent-Native version.** To browse folders in place, you need a separate Immich server with the folders mounted as an external library.",
       "Immich’s external library guide",
       "https://docs.immich.app/features/libraries/",
     ],
@@ -134,25 +132,25 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Can I back up just my camera roll?",
-      "**The Store library is local to your computer.** With a separate server that your phone can reach, you can select just the camera roll in the Immich mobile app.",
+      "**The Agent-Native version is local to your computer.** With a separate server that your phone can reach, you can select just the camera roll in the Immich mobile app.",
       "Set up mobile backup",
       "https://docs.immich.app/features/mobile-backup/",
     ],
     [
       "Can I share a trip album without leaving the link open forever?",
-      "**A link to the Store library won’t open on a friend’s device.** On a separate Immich server that guests can reach, set an expiration date and a password.",
+      "**A link from the Agent-Native version of Immich won’t open on a friend’s device.** On a separate Immich server that guests can reach, set an expiration date and a password.",
       "Sharing controls",
       "#matrix-share-by-link",
     ],
     [
       "Can I search for “dog on a beach”?",
-      "**The Store edition has machine learning turned off.** Waiting for indexing won’t enable descriptive search. For that feature, use an Immich server with machine learning enabled.",
+      "**The Agent-Native version has machine learning turned off.** Waiting for indexing won’t enable descriptive search. For that feature, use an Immich server with machine learning enabled.",
       "Descriptive search",
       "#matrix-search-by-description",
     ],
     [
       "Can I automatically share just the photos of my child?",
-      "Google Photos offers **partner sharing by person** where face grouping is available. The Store library can’t share with another device. On a separate Immich server, use a selected album to limit which photos someone can see.",
+      "Google Photos offers **partner sharing by person** where face grouping is available. The Agent-Native version can’t share with another device. On a separate Immich server, use a selected album to limit which photos someone can see.",
       "Partner sharing",
       "#matrix-partner-sharing",
     ],
@@ -178,7 +176,7 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Will FilmCraft generate captions automatically?",
-      "**The Store edition can’t generate captions from speech.** Import an SRT file or type the lines on the timeline. Some standalone FilmCraft builds can transcribe audio after you download a speech model.",
+      "**The Agent-Native version can’t generate captions from speech.** Import an SRT file or type the lines on the timeline. Some standalone FilmCraft builds can transcribe audio after you download a speech model.",
       "Automatic captions",
       "#matrix-automatic-captions",
     ],
@@ -191,8 +189,8 @@ const questions: Partial<Record<string, Question[]>> = {
   ],
   lightroom: [
     [
-      "Can I bring my Lightroom Classic catalog into the Store edition?",
-      "**The Store edition imports photos directly.** To import a .lrcat file, open standalone LightCraft on your desktop and choose File → Import Lightroom Catalog. Create a new library and check a collection you know well. The original photos stay in place.",
+      "Can I bring my Lightroom Classic catalog into the Agent-Native version?",
+      "**The Agent-Native version imports photos directly.** To import a .lrcat file, open standalone LightCraft on your desktop and choose File → Import Lightroom Catalog. Create a new library and check a collection you know well. The original photos stay in place.",
       "LightCraft’s catalog import guide",
       "https://github.com/storytold/lightcraft/blob/84fad67b66816941bd8b35adf86f60ec5155413c/docs/lightroom-catalog-import.md",
     ],
@@ -293,12 +291,6 @@ const questions: Partial<Record<string, Question[]>> = {
       "#template-test",
     ],
     [
-      "Is PhotoCraft faster than Photoshop?",
-      "**Not overall.** The two feel much the same when you open or save a large PSD, or blur a 4K image. Exporting a PNG takes about 1.9 times as long in PhotoCraft.",
-      "Compare the timings",
-      "#performance",
-    ],
-    [
       "Can I keep using my Photoshop plug-ins?",
       "**Photoshop plug-ins won’t load in PhotoCraft.** If you depend on one for retouching or batch exports, check whether PhotoCraft has an equivalent tool before switching.",
       "Compare the tools",
@@ -306,19 +298,19 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Can I change a mask after reopening a project?",
-      "**Yes.** The mask stays separate from the photograph, so you can paint hidden parts back in. If the canvas looks out of date, reopen the project to refresh it.",
+      "**Yes.** In PhotoCraft’s Mac app, we reopened a saved project and painted on the same mask again. If the canvas looks out of date, reopen the project to refresh it.",
       "See how the editors compare",
       "#interface",
     ],
     [
       "Can PhotoCraft remove a background?",
-      "**Yes, with some cleanup.** One click often leaves background behind. Drawing a box around the subject works better, though fine hair and feathers still need a hand-painted mask.",
+      "In PhotoCraft’s Mac app, one click left much of the background around our owl. Drawing a box helped, but we still had to clean up the edges.",
       "Compare the cutouts",
       "#cutouts",
     ],
     [
       "Can I swap the picture inside a Smart Object?",
-      "**Yes, for most layouts.** In a layered poster we tried, one swap updated both copies and kept the mask and blur. If the picture is bent into a shape, such as a waving flag, PhotoCraft can put the new one in flat with no warning. Keep Photoshop for those files.",
+      "**Yes, in the layered poster we tried.** In PhotoCraft’s Mac app, one swap updated both copies and kept the mask and blur. If the picture is bent into a shape, such as a waving flag, PhotoCraft can put the new one in flat with no warning. Keep Photoshop for those files.",
       "See how the features compare",
       "#matrix",
     ],
@@ -352,8 +344,8 @@ const questions: Partial<Record<string, Question[]>> = {
   photoshop: [
     [
       "Can I send a PhotoCraft PSD back to someone using Photoshop?",
-      "**Yes, for the revisions we tried.** Photoshop could still change the glow in a photo and restore an effects group in a second design. If your client needs to replace a photo inside a Smart Object, try that separately before committing to the switch.",
-      "See the before and after",
+      "**Yes, for the revision we tried.** In PhotoCraft’s Mac app, we changed the city name on a poster and saved a PSD. Photoshop could still edit the text. If your client needs to replace a photo inside a Smart Object, try that separately before committing to the switch.",
+      "See the travel poster",
       "/apps/reviews/photocraft/#template-test",
     ],
     [
@@ -416,7 +408,7 @@ const questions: Partial<Record<string, Question[]>> = {
   "vs-code": [
     [
       "Can I keep my VS Code extensions if I switch?",
-      "**Check the extensions you rely on individually.** The browser version here uses code-server, which gets extensions from Open VSX. You can install Vim there, but Microsoft’s Live Share isn’t listed. Zed and Lapce have their own catalogs.",
+      "**Check the extensions you rely on individually.** VS Code (OSS) gets extensions from Open VSX. You can install Vim there, but Microsoft’s Live Share isn’t listed. Zed and Lapce have their own catalogs.",
       "Compare extension support",
       "#matrix-extensions",
     ],
@@ -434,7 +426,7 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Is the open-source version the same as the VS Code I download from Microsoft?",
-      "**They share an editor core.** Microsoft adds proprietary parts to its distribution. The browser edition here runs through code-server, so the extension catalog and remote workflow differ.",
+      "**They share an editor core.** Microsoft adds proprietary parts to its distribution. The Agent-Native version uses code-server, so the extension catalog and remote workflow differ.",
       "See what you can customize",
       "#matrix-customize-the-source",
     ],
@@ -467,18 +459,7 @@ export function ComparisonQuestions({ slug }: { slug: string }) {
       <QuestionColumns
         className="lg:grid-cols-2"
         items={items.map(([question, answer, label, href]) => (
-          <details
-            key={question}
-            className="group border-b border-[var(--b-border-subtle)]"
-          >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-lg leading-snug lg:py-4 lg:text-base [&::-webkit-details-marker]:hidden">
-              {question}
-              <IconChevronDown
-                size={18}
-                aria-hidden
-                className="shrink-0 group-open:rotate-180"
-              />
-            </summary>
+          <GuideQuestion key={question} question={question}>
             <div className="pb-6 leading-relaxed text-[var(--b-text-secondary)]">
               {answer.split("\n\n").map((paragraph) => (
                 <p key={paragraph} className="m-0 mb-3">
@@ -492,7 +473,7 @@ export function ComparisonQuestions({ slug }: { slug: string }) {
                 {label}
               </a>
             </div>
-          </details>
+          </GuideQuestion>
         ))}
       />
     </section>

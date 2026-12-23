@@ -4,6 +4,7 @@ export const publisherScreens: Partial<
     string,
     {
       app: string;
+      maker: string;
       src: string;
       caption: string;
       source: string;
@@ -14,6 +15,7 @@ export const publisherScreens: Partial<
 > = {
   "ableton-live": {
     app: "Ableton Live",
+    maker: "Ableton",
     src: "/store-preview/interfaces/ableton-live-12.4-session-view.png",
     // Documentation only. Omit hero dimensions to keep the press image out of the decorative stack.
     caption: // i18n-ignore: Credited English-edition interface caption.
@@ -22,14 +24,16 @@ export const publisherScreens: Partial<
   },
   "vs-code": {
     app: "VS Code",
+    maker: "Microsoft",
     src: "/store-preview/interfaces/devui-vs-code.png",
     caption: // i18n-ignore: Credited English-edition interface caption.
-      "VS Code splits the workspace into editor groups. Here, two source files sit beside a Markdown preview.",
+      "Visual Studio Code splits the workspace into editor groups. Here, two source files sit beside a Markdown preview. Side-by-side editor. © Microsoft Corporation. Creative Commons Attribution 3.0 United States (creativecommons.org/licenses/by/3.0/us). Unchanged PNG.",
     source:
       "https://code.visualstudio.com/assets/docs/editing/userinterface/sidebyside.png",
   },
   "claude-code": {
     app: "Claude Code",
+    maker: "Anthropic",
     src: "/store-preview/interfaces/claude-code-review.png",
     width: 2400,
     height: 1600,
@@ -39,46 +43,26 @@ export const publisherScreens: Partial<
   },
   "google-chrome": {
     app: "Google Chrome",
+    maker: "Google",
     src: "/store-preview/interfaces/devui-google-chrome.webp",
     caption: // i18n-ignore: Credited English-edition interface caption.
-      "Google shows Gemini alongside a recipe in Chrome, with the phone view on the left.",
+      "Google shows Gemini alongside a recipe in Chrome, with the phone view on the left. Google Chrome is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
     width: 2020,
     height: 1137,
     source: "https://www.google.com/chrome/",
   },
-  warp: {
-    app: "Warp",
-    src: "/store-preview/interfaces/devui-warp.webp",
-    caption: // i18n-ignore: Credited English-edition interface caption.
-      "Warp shows the task list beside a code review with inline changes.",
-    source: "https://www.warp.dev/press",
-  },
   chatgpt: {
     app: "ChatGPT",
+    maker: "OpenAI",
     src: "/store-preview/interfaces/devui-chatgpt.webp",
     caption: // i18n-ignore: Credited English-edition interface caption.
       "A custom GPT answers a question about embedding models after consulting an external service.",
     source:
       "https://github.com/openai/openai-cookbook/blob/main/images/azure-rag-quickstart-gpt.png",
   },
-  miro: {
-    app: "Miro",
-    src: "/store-preview/interfaces/devui-miro.webp",
-    caption: // i18n-ignore: Credited English-edition interface caption.
-      "Miro’s sample CSV import app turns a file into a branching mind map on the board.",
-    source:
-      "https://github.com/miroapp/app-examples/tree/main/examples/csv-to-mindmap",
-  },
-  lucidchart: {
-    app: "Lucidchart",
-    src: "/store-preview/interfaces/devui-lucidchart.webp",
-    caption: // i18n-ignore: Credited English-edition interface caption.
-      "Lucidchart’s sample rental car extension places vehicle records on the canvas as editable shapes.",
-    source:
-      "https://github.com/lucidsoftware/sample-lucid-extensions#rental-car-manager--starter",
-  },
   notion: {
     app: "Notion",
+    maker: "Notion Labs",
     src: "/store-preview/interfaces/notesui-notion.webp",
     caption: // i18n-ignore: Credited English-edition interface caption.
       "Notion keeps the marketing calendar in view while the fall campaign opens in a side panel.",
@@ -87,14 +71,16 @@ export const publisherScreens: Partial<
   },
   onenote: {
     app: "Microsoft OneNote",
+    maker: "Microsoft",
     src: "/store-preview/interfaces/notesui-onenote.webp",
     caption: // i18n-ignore: Credited English-edition interface caption.
-      "Microsoft OneNote for Mac shows handwritten annotations beside a hummingbird diagram. Used with permission from Microsoft.",
+      "Microsoft OneNote for Mac shows handwritten annotations beside a hummingbird diagram.",
     source:
       "https://support.microsoft.com/en-us/onenote/media/on16-onenote2016-mac-screenshot.png",
   },
   typora: {
     app: "Typora",
+    maker: "Typora",
     src: "/store-preview/interfaces/notesui-typora.webp",
     caption: // i18n-ignore: Credited English-edition interface caption.
       "Typora lists matching files in the sidebar and highlights the search term in the open document.",
@@ -102,6 +88,7 @@ export const publisherScreens: Partial<
   },
   pitch: {
     app: "Pitch",
+    maker: "Pitch",
     src: "/store-preview/interfaces/notesui-pitch.webp",
     caption: // i18n-ignore: Credited English-edition interface caption.
       "Pitch shows slide thumbnails on the left and the steps Pitch Agent took to build the deck on the right.",
@@ -110,54 +97,12 @@ export const publisherScreens: Partial<
   },
   outlook: {
     app: "Microsoft Outlook",
+    maker: "Microsoft",
     src: "/store-preview/interfaces/notesui-outlook.webp",
     caption: // i18n-ignore: Credited English-edition interface caption.
-      "Microsoft Outlook’s Message List settings show where to split incoming mail into Focused and Other. Used with permission from Microsoft.",
+      "Microsoft Outlook’s Message List settings show where to split incoming mail into Focused and Other.",
     source:
       "https://support.microsoft.com/en-us/outlook/media/email-settings-focused-updated.png",
-  },
-  todoist: {
-    app: "Todoist",
-    src: "/store-preview/interfaces/notesui-todoist.webp",
-    caption: // i18n-ignore: Credited English-edition interface caption.
-      "Todoist’s Today view brings tasks from three projects into one list, with scheduled times under the first two.",
-    source: "https://www.todoist.com/brand-assets/todoist-screenshots.zip",
-  },
-};
-
-// Signed-out captures. See scripts/store-evidence/web-interfaces.md.
-export const webScreens: Partial<
-  Record<string, { src: string; alt: string; caption: string }>
-> = {
-  "google-calendar": {
-    src: "/store-preview/interfaces/web-google-calendar.png",
-    alt: "Thanksgiving Day details over the November 2026 grid in Google Calendar’s public holiday calendar", // i18n-ignore: English guide screenshot.
-    caption: // i18n-ignore: English guide screenshot.
-      "Google’s public calendar opens holiday details over the month. The popover includes a link to copy the event to your own calendar.",
-  },
-  amplitude: {
-    src: "/store-preview/interfaces/web-amplitude.png",
-    alt: "Amplitude dashboard with five product categories and a table of average cart values", // i18n-ignore: English guide screenshot.
-    caption: // i18n-ignore: English guide screenshot.
-      "Digital content leads by purchases, while fashion has the highest average cart value in this sample.",
-  },
-  capcut: {
-    src: "/store-preview/interfaces/web-capcut.png",
-    alt: "A mint-green title selected above a three-second text clip in CapCut", // i18n-ignore: English guide screenshot.
-    caption: // i18n-ignore: English guide screenshot.
-      "CapCut’s web editor keeps text templates on the left and formatting controls on the right. The orange clip shows how long the title stays on screen.",
-  },
-  tinypng: {
-    src: "/store-preview/interfaces/web-tinypng.png",
-    alt: "TinyPNG’s empty drop zone with automatic conversion to AVIF and WebP selected", // i18n-ignore: English guide screenshot.
-    caption: // i18n-ignore: English guide screenshot.
-      "TinyPNG lets you choose several output formats before uploading a batch. Here, AVIF and WebP are selected.",
-  },
-  manus: {
-    src: "/store-preview/interfaces/web-manus-slides.png",
-    alt: "An unsent weekly sales report prompt above four presentation templates in Manus", // i18n-ignore: English guide screenshot.
-    caption: // i18n-ignore: English guide screenshot.
-      "In Manus, you can choose a slide count and browse templates while you write the brief. This draft requests 8 to 12 slides.",
   },
 };
 

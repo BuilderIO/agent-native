@@ -5,6 +5,9 @@ import { sendAhrefsEvent } from "../../lib/ahrefs-analytics";
 import { sitePathForLocale } from "../docs-locale";
 import { Button } from "./ds/button";
 
+const siteButton =
+  "font-[family-name:var(--b-font-sans)]! font-medium! tracking-[-0.01em]!";
+
 export type StartCtaLocation = "hero" | "bottom_cta";
 
 const AHREFS_LOCATION_PREFIX: Record<StartCtaLocation, string> = {
@@ -18,16 +21,14 @@ export function StartCtas({ location }: { location: StartCtaLocation }) {
   const ahrefsPrefix = AHREFS_LOCATION_PREFIX[location];
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-[var(--spacing-6)]">
-      {/* Caps come from CSS, not the labels: all-caps accessible names are
-          spelled out letter by letter by some screen readers. */}
+    <div className="flex flex-wrap items-center justify-center gap-[var(--spacing-3)]">
       <Button
         variant="cta"
         icon={null}
         href={sitePathForLocale("/docs/getting-started", locale)}
-        className="uppercase"
+        className={siteButton}
         onClick={() => {
-          trackEvent("click get started", { location });
+          trackEvent("click_get_started", { location });
           sendAhrefsEvent(`${ahrefsPrefix}_get_started_click`);
         }}
       >
@@ -37,9 +38,9 @@ export function StartCtas({ location }: { location: StartCtaLocation }) {
         variant="secondary"
         icon={null}
         href={sitePathForLocale("/apps", locale)}
-        className="uppercase"
+        className={siteButton}
         onClick={() => {
-          trackEvent("choose get started path", {
+          trackEvent("choose_get_started_path", {
             option: "browse_apps",
             location,
           });

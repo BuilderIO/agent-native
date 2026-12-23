@@ -9,15 +9,15 @@ export const lucidchart: GuideData = {
       {
         id: "no-account",
         name: "Draw without an account",
-        values: ["missing", "verified", "verified", "verified"],
-        note: "Lucidchart asks you to sign up before you can draw.",
+        values: ["unknown", "verified", "verified", "verified"],
+        note: "We couldn’t confirm whether Lucidchart lets you draw without an account.",
         sources: [
-          "https://lucid.co/pricing/lucidchart",
+          "",
           "https://plus.excalidraw.com/pricing",
           "https://github.com/mermaid-js/mermaid-live-editor",
           "https://www.drawdb.app/pricing",
         ],
-        tested: [0, 1, 2, 3],
+        tested: [1, 2],
       },
       {
         id: "flowcharts",
@@ -30,20 +30,19 @@ export const lucidchart: GuideData = {
           "https://github.com/mermaid-js/mermaid-live-editor",
           "https://github.com/drawdb-io/drawdb",
         ],
-        tested: [1, 2, 3],
+        tested: [1],
       },
       {
         id: "swimlanes",
         name: "Flowcharts with a lane for each team",
         values: ["verified", "partial", "verified", "missing"],
-        note: "Excalidraw has no lane tool. Draw the lanes yourself, or paste Mermaid text that starts with “swimlane-beta”. Mermaid Live Editor builds the lanes from your text.",
+        note: "Excalidraw has no lane tool. Draw the lanes yourself. Mermaid Live Editor builds the lanes from your text.",
         sources: [
           "https://lucid.co/diagram/flowchart",
           "https://github.com/excalidraw/excalidraw",
           "https://mermaid.js.org/syntax/swimlanes.html",
           "https://github.com/drawdb-io/drawdb",
         ],
-        tested: [1, 2, 3],
       },
       {
         id: "sequence",
@@ -56,33 +55,31 @@ export const lucidchart: GuideData = {
           "https://mermaid.js.org/syntax/sequenceDiagram.html",
           "https://github.com/drawdb-io/drawdb",
         ],
-        tested: [2, 3],
       },
       {
         id: "timelines",
         name: "Gantt charts and timelines",
         values: ["partial", "partial", "verified", "missing"],
-        note: "Lucidchart’s timeline tool needs a paid plan. Excalidraw has no timeline tool, but it can turn a Gantt chart typed as Mermaid text into shapes.",
+        note: "Lucidchart’s timeline tool needs a paid plan. Excalidraw can import a Gantt chart written as Mermaid text.",
         sources: [
           "https://help.lucid.co/hc/en-us/articles/14595226846996",
-          "https://github.com/excalidraw/excalidraw",
+          "https://plus.excalidraw.com/docs/mermaid-to-excalidraw/supported-diagrams",
           "https://mermaid.js.org/syntax/gantt.html",
           "https://github.com/drawdb-io/drawdb",
         ],
-        tested: [1, 2, 3],
       },
       {
         id: "place-shapes",
         name: "Put a shape exactly where you want it",
-        values: ["verified", "verified", "partial", "verified"],
-        note: "In Mermaid Live Editor, you can type a row and column for a box, but you can’t drag it.",
+        values: ["verified", "verified", "partial", "unknown"],
+        note: "In Mermaid Live Editor, you can type a row and column for a box, but you can’t drag it. We couldn’t verify whether you can position a table by hand in drawDB.",
         sources: [
           "https://lucid.co/diagram/flowchart",
           "https://github.com/excalidraw/excalidraw",
           "https://mermaid.js.org/syntax/grid-layout.html",
-          "https://github.com/drawdb-io/drawdb",
+          "",
         ],
-        tested: [1, 2, 3],
+        tested: [1],
       },
       {
         id: "database",
@@ -95,20 +92,19 @@ export const lucidchart: GuideData = {
           "https://mermaid.js.org/syntax/entityRelationshipDiagram.html",
           "https://github.com/drawdb-io/drawdb",
         ],
-        tested: [2, 3],
+        tested: [3],
       },
       {
         id: "sql",
         name: "Write the SQL for a database",
         values: ["partial", "missing", "missing", "verified"],
-        note: "Lucidchart’s SQL leaves out the links between tables. drawDB includes them.",
+        note: "Lucidchart’s SQL leaves out the links between tables. drawDB’s PostgreSQL export code writes foreign keys for links between tables.",
         sources: [
           "https://help.lucid.co/hc/en-us/articles/16471565238292-Create-an-Entity-Relationship-Diagram-in-Lucidchart",
           "https://plus.excalidraw.com/pricing",
           "https://github.com/mermaid-js/mermaid-live-editor",
-          "https://github.com/drawdb-io/drawdb",
+          "https://github.com/drawdb-io/drawdb/blob/main/src/utils/exportSQL/postgres.js#L103-L139",
         ],
-        tested: [2, 3],
       },
       {
         id: "spreadsheet",
@@ -133,7 +129,6 @@ export const lucidchart: GuideData = {
           "https://mermaid.js.org/syntax/flowchart.html",
           "https://github.com/drawdb-io/drawdb",
         ],
-        tested: [2],
       },
       {
         id: "templates",
@@ -146,7 +141,6 @@ export const lucidchart: GuideData = {
           "https://github.com/mermaid-js/mermaid-live-editor",
           "https://www.drawdb.app/examples",
         ],
-        tested: [2],
       },
       {
         id: "keep-many",
@@ -159,7 +153,6 @@ export const lucidchart: GuideData = {
           "https://github.com/mermaid-js/mermaid-live-editor",
           "https://www.drawdb.app/pricing",
         ],
-        tested: [1],
       },
       {
         id: "together",
@@ -172,7 +165,6 @@ export const lucidchart: GuideData = {
           "https://github.com/mermaid-js/mermaid-live-editor",
           "https://www.drawdb.app/pricing",
         ],
-        tested: [1],
       },
       {
         id: "comments",
@@ -189,15 +181,15 @@ export const lucidchart: GuideData = {
       {
         id: "from-text",
         name: "Turn Mermaid text into a diagram",
-        values: ["partial", "verified", "verified", "missing"],
-        note: "Lucidchart needs a paid plan for this. drawDB can save Mermaid text but doesn’t open it.",
+        values: ["partial", "verified", "verified", "unknown"],
+        note: "Lucidchart needs a paid plan for this. We couldn’t verify whether drawDB opens Mermaid text.",
         sources: [
           "https://help.lucid.co/hc/en-us/articles/29549366940948-Diagram-as-code-with-Mermaid-in-Lucidchart",
           "https://github.com/excalidraw/excalidraw",
           "https://github.com/mermaid-js/mermaid-live-editor",
-          "https://github.com/drawdb-io/drawdb",
+          "",
         ],
-        tested: [1, 2, 3],
+        tested: [1, 2],
       },
       {
         id: "ai",
@@ -222,7 +214,6 @@ export const lucidchart: GuideData = {
           "https://github.com/mermaid-js/mermaid-live-editor",
           "https://github.com/drawdb-io/drawdb",
         ],
-        tested: [2, 3],
       },
       {
         id: "svg",
@@ -235,7 +226,7 @@ export const lucidchart: GuideData = {
           "https://github.com/mermaid-js/mermaid-live-editor",
           "https://github.com/drawdb-io/drawdb",
         ],
-        tested: [1, 2, 3],
+        tested: [2],
       },
       {
         id: "visio",
@@ -248,7 +239,6 @@ export const lucidchart: GuideData = {
           "https://github.com/mermaid-js/mermaid-live-editor",
           "https://www.drawdb.app/pricing",
         ],
-        tested: [1, 2, 3],
       },
       {
         id: "history",
@@ -266,27 +256,25 @@ export const lucidchart: GuideData = {
         id: "offline",
         name: "Work offline",
         values: ["partial", "verified", "partial", "partial"],
-        note: "In Lucidchart, open the diagram before you lose the connection and keep the tab open. Excalidraw opens with no connection once you’ve visited it. Mermaid Live Editor and drawDB need their own copy running on your computer.",
+        note: "In Lucidchart, open the diagram before you lose the connection and keep the tab open. Excalidraw’s makers say its web app works offline. Mermaid Live Editor and drawDB need their own copy running on your computer.",
         sources: [
           "https://help.lucid.co/hc/en-us/articles/14756313957268-Edit-offline-in-Lucid",
-          "https://github.com/excalidraw/excalidraw",
+          "https://github.com/excalidraw/excalidraw#readme",
           "https://github.com/mermaid-js/mermaid-live-editor",
           "https://github.com/drawdb-io/drawdb",
         ],
-        tested: [1, 2, 3],
       },
       {
         id: "phone",
         name: "Edit on a phone or tablet",
-        values: ["verified", "verified", "verified", "partial"],
-        note: "All four open in a phone’s browser, though drawDB is cramped there. Lucidchart also has apps, and the iPhone and iPad one needs the Team plan.",
+        values: ["verified", "verified", "unknown", "unknown"],
+        note: "Lucidchart’s iPhone and iPad app needs the Team plan. Excalidraw’s code lets you select and drag shapes on phones and tablets. We couldn’t verify mobile editing in Mermaid Live Editor or drawDB.",
         sources: [
           "https://help.lucid.co/hc/en-us/articles/16287878424852-Use-Lucidchart-on-the-iOS-mobile-app",
-          "https://github.com/excalidraw/excalidraw",
-          "https://github.com/mermaid-js/mermaid-live-editor",
-          "https://github.com/drawdb-io/drawdb",
+          "https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/components/App.tsx#L7986-L8000",
+          "",
+          "",
         ],
-        tested: [1, 2, 3],
       },
       {
         id: "confluence",
@@ -317,8 +305,8 @@ export const lucidchart: GuideData = {
   feedback: [
     {
       name: "Lucidchart",
-      love: "**Finished-looking diagrams.** People praise the ready-made icons, the lines that stay connected and how easy it is to work on a diagram with a colleague.",
-      miss: "**The same thing for less.** Some moved to a free app, and others ran into the free plan’s limits or fought to line shapes up.",
+      love: "**Finished-looking diagrams.** One user praises the built-in AWS icons. Another uses Lucidchart for formal presentations.",
+      miss: "**The same thing for less.** One user says a free app covers the same work.",
       quotes: [
         {
           text: "Lucidchart has worked well for me in the past, with built in AWS icon packs.",
@@ -340,7 +328,7 @@ export const lucidchart: GuideData = {
     {
       name: "Excalidraw",
       love: "**Speed and calm.** People open it, sketch the idea and share it without asking anyone to sign up.",
-      miss: "**Some people want a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
+      miss: "**One person wants a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
       quotes: [
         {
           text: "No login required, so I've used it a lot for remote job interviews.",
@@ -366,40 +354,18 @@ export const lucidchart: GuideData = {
     },
     {
       name: "Mermaid Live Editor",
-      love: "**A finished diagram in minutes.** People open the page, type or ask AI for the text, and save the picture.",
-      miss: "**Moving a box by hand.** When a flowchart comes out awkwardly, there’s nothing to drag.",
-      quotes: [
-        {
-          text: "honestly I can go on mermaid.live and have a fairly complex flow sketched out in minutes",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/jaime-taco.bsky.social/post/3mezd2hfvbc2u",
-        },
-        {
-          text: "I use Mermaid (live editor) to build my sequence diagrams.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/peccigabriel.bsky.social/post/3lyi7zce7vk2w",
-        },
-        {
-          text: "If only I could drag and drop to reposition nodes in the preview window of the live editor.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/2gd4.me/post/3m6glkb7on22v",
-        },
-      ],
+      takeaway:
+        "**Edit the text and the diagram updates.** Save the text as well as the picture.",
     },
     {
       name: "drawDB",
-      love: "**A free tool without a table limit.** People like pasting in their SQL and seeing the tables appear.",
-      miss: "**Smoother imports.** Views get left out, and an unusual line of SQL can stop a file from opening.",
+      love: "**Importing tables.** One user’s SQLite tables came through intact.",
+      miss: "**Smoother imports.** The same import left out the views.",
       quotes: [
         {
           text: "when I uploaded the schema for one of our SQLite databases, the tables came out perfectly, but the views were ignored.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43628402",
-        },
-        {
-          text: "this Project does it astoundingly well",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/tomellm.bsky.social/post/3lnvj3wjbxk2l",
         },
       ],
     },
@@ -407,8 +373,8 @@ export const lucidchart: GuideData = {
   questions: [
     [
       "Is Lucidchart free?",
-      "**Yes, for three diagrams you can edit, with up to 75 shapes in each.** Paid plans start at $9 a month, billed yearly, and remove both limits.",
-      "Lucidchart’s prices",
+      "Yes, you can edit three diagrams on the free plan.",
+      "Lucidchart’s free plan",
       "https://lucid.co/pricing/lucidchart",
     ],
     [
@@ -419,7 +385,7 @@ export const lucidchart: GuideData = {
     ],
     [
       "Can I open my Lucidchart files in a free app?",
-      "**Not in any of these three.** draw.io says you can copy a Lucidchart diagram and paste it straight in, though we haven’t tried it. Otherwise, save finished diagrams as PDF or SVG and redraw the ones you still change. For a database, you can take Lucidchart’s SQL to drawDB, but you’d add the links between tables again.",
+      "**Not directly in any of these three.** Lucid says an AI assistant connected to Lucidchart can turn a diagram into Mermaid text, which you could paste into Mermaid Live Editor or Excalidraw. draw.io, another free app, says you can copy a Lucidchart diagram and paste it straight in. We haven’t tried either. Otherwise, save finished diagrams as PDF or SVG and redraw the ones you still change. Lucidchart exports SQL without relationships and drawDB reads SQL, but we haven’t verified the transfer.",
       "How to move Lucidchart diagrams to draw.io",
       "https://www.drawio.com/docs/manual/import/lucidchart-import/",
     ],
@@ -431,7 +397,7 @@ export const lucidchart: GuideData = {
     ],
     [
       "Which app is best for designing a database?",
-      "**drawDB.** It writes SQL with the links between tables in place, and it’s free without an account. Mermaid Live Editor is good for showing tables in a document, but it doesn’t write SQL.",
+      "**Try drawDB first.** Its free plan includes SQL export, and you can draw tables without an account. Mermaid Live Editor is good for showing tables in a document, but it doesn’t write SQL.",
       "What drawDB’s free plan includes",
       "https://www.drawdb.app/pricing",
     ],
@@ -443,13 +409,13 @@ export const lucidchart: GuideData = {
     ],
     [
       "Who should switch, and who should stay with Lucidchart?",
-      "**Switch to Excalidraw if your diagrams start as conversations**, to Mermaid Live Editor if they belong in documents or code, and to drawDB if you mostly design databases. **Stay with Lucidchart if your team shares formal diagrams**, needs its business icons or trades Visio files. At $9 a month, it may cost less than your time redrawing everything.",
+      "**Switch to Excalidraw if your diagrams start as conversations**, to Mermaid Live Editor if they belong in documents or code, and to drawDB if you mostly design databases. **Stay with Lucidchart if your team shares formal diagrams**, needs its business icons or trades Visio files.",
       "Everything in Lucidchart’s plans",
       "https://help.lucid.co/hc/en-us/articles/360056903132-Lucid-Plans",
     ],
   ],
   takeaway:
-    "**Switch to Excalidraw** if your diagrams start as conversations and speed matters more than polish.\n\n**Switch to Mermaid Live Editor** if your diagrams belong in documents or code and change often.\n\n**Switch to drawDB** if you mostly design databases and want the SQL.\n\n**Stay with Lucidchart** if your team shares a library of formal diagrams, needs its cloud and business icons, or trades Visio files. The cheapest plan is $9 a month, paid yearly, which may beat an afternoon of redrawing.",
+    "**Switch to Excalidraw** if your diagrams start as conversations and speed matters more than polish.\n\n**Switch to Mermaid Live Editor** if your diagrams belong in documents or code and change often.\n\n**Switch to drawDB** if you mostly design databases.\n\n**Stay with Lucidchart** if your team shares a library of formal diagrams, needs its cloud and business icons, or trades Visio files.",
   method:
-    "We drew the same flight plan in Excalidraw and Mermaid Live Editor, and the same airline database in drawDB and Mermaid. Everything about Lucidchart comes from its own pages and from people who use it, because we haven’t used it ourselves yet. The flight plan is our own. The database is the Airlines demo by Postgres Professional, simplified. Quotes link to the original posts.",
+    "We removed Lucidchart’s Development grade because the release headings we saved covered several apps and didn’t show which months Lucidchart changed.\n\nWe used a made-up database in drawDB. We added a table with the mouse, typed a crew table and linked it to the flights table. Everything about Lucidchart comes from its own pages and from people who use it, because we haven’t used it ourselves yet. Quotes link to the original posts.\n\nWe couldn’t verify whether Lucidchart lets you draw without an account. That answer could change its Features grade, so we left Features and Overall ungraded.",
 };

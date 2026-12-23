@@ -2,7 +2,7 @@
 
 These checks show what happened with sample data. The Mail, Calendar and Clips checks used individual components. MailCraft used an offline web demo. A component, a public embed and a desktop app can behave differently, so we draw no speed comparisons from these results.
 
-The Mail and Calendar checks below covered older versions of those apps. The comparison guides no longer use them. For a check of the open-source Clips template with synthetic input, see [importing captions](caption-import.md).
+The Mail and Calendar checks from December 19 and 20 covered older versions of those apps. The comparison guides no longer use them. For a check of the open-source Clips template with synthetic input, see [importing captions](caption-import.md).
 
 ## Repeat the checks
 

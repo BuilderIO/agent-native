@@ -797,7 +797,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.invalidAttachment":
     "モデルプロバイダーが添付ファイルを読み取れませんでした。画像には小さい PNG、JPEG、GIF、WebP を使用し、文書には対応形式を使うか関連するテキストを貼り付けてください。URL の場合は、公開アクセス可能で期限切れでないことを確認してから、もう一度添付してください。",
   "errorMessages.noProviderConnected":
-    "LLM プロバイダーが接続されていません。設定 > エージェント > AI プロバイダーを開き、Builder.io を接続するか、プロバイダーキーを追加してください。",
+    "LLM プロバイダーが接続されていません。設定 > エージェント > モデルを開き、Builder.io を接続するか、プロバイダーキーを追加してください。",
   "errorMessages.openBuilderSpaceSettings": "Builder スペース設定を開く",
   "errorMessages.providerAuthentication":
     "モデルプロバイダーが保存済みの API キーを拒否しました。設定 → 連携 → API キーでキーを更新してから再試行してください。",
@@ -1340,6 +1340,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.connectingBuilder": "Builder.io を設定中",
   "recovery.copyDebug": "デバッグ情報をコピー",
   "recovery.copyFailed": "コピーに失敗しました",
+  "recovery.leaseLost":
+    "サーバーがエージェントの実行を追跡できなくなったため、実行を停止しました。未保存の出力が失われた可能性があります。",
+  "recovery.leaseAttachmentUnavailable":
+    "元のメッセージのファイルを利用できません。続けるには、新しいメッセージにそのファイルを添付してください。",
   "recovery.continueUnavailable":
     "この実行はもう続行できません。続けるにはメッセージを送信してください。",
   "errorMessages.invalidAttachmentNamed":

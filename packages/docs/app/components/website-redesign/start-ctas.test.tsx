@@ -50,7 +50,7 @@ describe("StartCtas", () => {
     expect(screen.getByTestId("pathname").textContent).toBe(
       "/docs/getting-started/",
     );
-    expect(trackEvent).toHaveBeenCalledWith("click get started", {
+    expect(trackEvent).toHaveBeenCalledWith("click_get_started", {
       location: "hero",
     });
   });
@@ -63,7 +63,7 @@ describe("StartCtas", () => {
 
     fireEvent.click(link);
     expect(screen.getByTestId("pathname").textContent).toBe("/apps/");
-    expect(trackEvent).toHaveBeenCalledWith("choose get started path", {
+    expect(trackEvent).toHaveBeenCalledWith("choose_get_started_path", {
       option: "browse_apps",
       location: "hero",
     });

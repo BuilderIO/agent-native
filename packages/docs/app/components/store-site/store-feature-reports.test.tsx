@@ -178,8 +178,8 @@ it.each(products.filter((name) => totalFor(name) < 20))(
     const { container: card } = await showFeedback(name);
     expect(within(card).queryByRole("img")).toBeNull();
     expect(
-      // oracle-change: Our search missed real posts, so we no longer say an app has too few reports.
-      within(card).getByText(/^(\d+ reports?|Still collecting reports)$/),
+      // oracle-change: Below 20 reports we show neither a total nor a bar.
+      within(card).getByText("Still collecting reports"),
     ).toBeTruthy();
   },
 );
@@ -235,14 +235,30 @@ it("grades a rechecked app on 40 reports in total, unless one source sways it", 
     score: null,
     gap: "few",
   });
-  // Without the first source an A falls to a C, which is two letters.
-  expect(grade(true, [90, 0, 0], [5, 0, 5])).toMatchObject({
+  // oracle-change: A two-letter swing matters only with at least 20 reports left.
+  expect(grade(true, [90, 0, 0], [5, 0, 5])).toEqual({
+    total: 100,
+    score: 95,
+    majoritySource: "Source 0",
+  });
+  expect(grade(true, [90, 0, 0], [10, 0, 9])).toMatchObject({
+    majoritySource: "Source 0",
+  });
+  expect(grade(true, [90, 0, 0], [10, 0, 10])).toEqual({
+    total: 110,
     score: null,
     gap: "split",
   });
   // One letter apart is close enough, and a single source has nothing to leave out.
-  expect(grade(true, [80, 0, 20], [6, 0, 4]).score).toBeCloseTo(78.2, 1);
+  const stable = grade(true, [80, 0, 20], [6, 0, 4]);
+  expect(stable.score).toBeCloseTo(78.2, 1);
+  expect(stable.majoritySource).toBeUndefined();
   expect(grade(true, [30, 5, 5]).score).toBeCloseTo(81.25);
+  expect(grade(true, [0, 0, 0], [30, 5, 5])).toEqual({
+    total: 40,
+    score: 81.25,
+    singleSource: { label: "Source 1", total: 40 },
+  });
   // An app that hasn’t been rechecked can’t gain a letter under the new rule.
   expect(grade(false, [15, 4, 1], [16, 2, 2])).toMatchObject({
     score: null,
@@ -278,31 +294,45 @@ it("names phone app reviews for what they are and holds unchecked letters", asyn
   const reports = (name: string) => currentReports({ name, sources: [] });
   const sheets = reports("Google Sheets");
   expect(feedbackSummary(sheets).phoneNote).toBeUndefined();
-  expect(feedbackSummary(sheets).plus).toBe(
-    "plus 57 App Store reviews of the iPhone and iPad app, which we don’t score",
-  );
-  // oracle-change: Check the published sample independently of the grade calculation.
-  let total = 0;
-  let points = 0;
-  for (const { counts } of feedbackCounts["Google Sheets"].sources) {
-    expect(counts).toHaveLength(3);
-    const positive = counts.at(0);
-    const mixed = counts.at(1);
+  // oracle-change: Removed store reviews no longer appear as unscored totals either.
+  expect(feedbackSummary(sheets).plus).toBeUndefined();
+  // oracle-change: Sheets now has one source. Todoist has two checked sources.
+  const checked = (name: "Google Sheets" | "Todoist") => {
+    const item = reports(name);
+    const totals = [0, 1, 2].map((i) =>
+      feedbackCounts[name].sources.reduce(
+        (n, source) => n + (source.counts[i] ?? 0),
+        0,
+      ),
+    );
+    const total = totals.reduce((n, count) => n + count, 0);
+    const [positive, mixed] = totals;
     ok(positive !== undefined && mixed !== undefined);
-    total += counts.reduce((sum, count) => sum + count, 0);
-    points += positive + mixed / 2;
-  }
-  expect(benchmarkFeedback(sheets.sources)).toEqual({
-    total,
-    score: (100 * points) / total,
+    expect(feedbackSummary(item).counts).toEqual(totals);
+    return { value: benchmarkFeedback(item.sources), total, positive, mixed };
+  };
+  const google = checked("Google Sheets");
+  expect(google.total).toBeGreaterThanOrEqual(40);
+  expect(google.value).toEqual({
+    total: google.total,
+    score: (100 * (google.positive + google.mixed / 2)) / google.total,
+    singleSource: { label: "Hacker News", total: google.total },
   });
-  // oracle-change: Photoshop has been rechecked. Todoist hasn’t.
-  const held = reports("Todoist");
+  const { value, total, positive, mixed } = checked("Todoist");
+  expect(total).toBeGreaterThanOrEqual(40);
+  expect(value).toEqual({
+    total,
+    score: (100 * (positive + mixed / 2)) / total,
+  });
+  const held = currentReports({
+    name: "Example",
+    sources: [{ label: "Hacker News", counts: [20, 5, 15], graded: false }],
+  });
   expect(benchmarkFeedback(held.sources)).toMatchObject({
     score: null,
     gap: "checking",
   });
-  expect(feedbackSummary(held).counts).toBeDefined();
+  expect(feedbackSummary(held).counts).toEqual([20, 5, 15]);
   // Every report about GenOffice Docs is a bug report, so nothing is left to count.
   const none = reports("GenOffice Docs");
   expect(benchmarkFeedback(none.sources)).toEqual({
@@ -311,7 +341,9 @@ it("names phone app reviews for what they are and holds unchecked letters", asyn
     // oracle-change: Nobody has searched for its reports under the new rule, so the app isn’t short of them yet.
     gap: "unsearched",
   });
-  expect(feedbackSummary(none).plus).toContain("46 bug reports on GitHub");
+  // oracle-change: Below 20 counted reports we omit unscored totals as well.
+  expect(feedbackCounts["GenOffice Docs"].bugReports.GitHub).toBe(46);
+  expect(feedbackSummary(none).plus).toBeUndefined();
 });
 
 it("links the feedback method once, below the last product", async () => {
@@ -501,6 +533,27 @@ it("lists the apps in the section menu and marks the one being read", async () =
   }
 });
 
+it("shows an unfinished score in the section menu without a letter", async () => {
+  const { SectionNav } = await import("./store-guide-parts");
+  const view = render(
+    <SectionNav
+      sections={{ interface: true }}
+      apps={[
+        {
+          name: "Kdenlive",
+          icon: null,
+          overall: 84,
+          pending: { waiting: ["Compatibility"] },
+          href: "#option-kdenlive",
+        },
+      ]}
+    />,
+  );
+  expect(view.container.querySelector("[popover] a")?.textContent).toBe(
+    "Kdenlive84 so far",
+  );
+});
+
 it("tracks the current section while reading a comparison", async () => {
   const { SectionNav } = await import("./store-guide-parts");
   const view = render(
@@ -547,7 +600,14 @@ it("keeps the layered poster and decoder results separate", async () => {
   expect(
     photo.getByText("Opening the Riviera poster").closest("details")?.open,
   ).toBe(false);
-  expect(photo.container.textContent).toContain("two levels per color channel");
+  // oracle-change: Only the layer check in the Compositor Mac app stays with the poster.
+  expect(photo.container.textContent).toContain(
+    "We moved the sun without moving the coastline or the title.",
+  );
+  expect(photo.container.textContent).not.toContain(
+    "two levels per color channel",
+  );
+  expect(photo.container.querySelector('a[href*="workflow"]')).toBeNull();
   expect(photo.container.textContent).toContain("23 of 26 files");
   expect(photo.container.textContent).not.toMatch(/\d+ ms|5\.59 seconds/);
 });
@@ -586,24 +646,25 @@ it("distinguishes the tested button handoff from full design system support", as
   const rows = featureReport("figma")?.rows;
   ok(rows);
   // oracle-change: The checked Figma guide words its own rows and adds Agent-Native Design. The same limits still have to hold.
+  // oracle-change: Agent-Native Design’s linked components and OpenPencil’s live editing each count as partly there.
   for (const [id, values] of [
     ["auto-layout", ["verified", "verified", "verified", "verified"]],
-    ["components", ["verified", "verified", "verified", "unknown"]],
+    ["components", ["verified", "verified", "verified", "partial"]],
     ["handoff", ["verified", "partial", "partial", "partial"]],
     ["open-figma", ["verified", "partial", "partial", "partial"]],
     ["save-figma", ["verified", "partial", "partial", "missing"]],
     ["libraries", ["verified", "partial", "partial", "missing"]],
-    ["live-editing", ["verified", "partial", "verified", "verified"]],
+    ["live-editing", ["verified", "partial", "partial", "verified"]],
   ] as const) {
     const row = rows.find((item) => item.id === id);
     ok(row);
     expect(row.values).toEqual(values);
     expect(row.sources.every((url) => url.startsWith("https://"))).toBe(true);
   }
-  // Neither Store edition includes the team features, so the rows have to say so.
+  // Neither Agent-Native version includes the team features, so the rows have to say so.
   for (const id of ["libraries", "live-editing"])
     expect(rows.find((item) => item.id === id)?.note).toContain(
-      "The Store editions",
+      "The Agent-Native versions",
     );
   // oracle-change: The checked VS Code guide compares VS Code (OSS) and Zed, and no longer Lapce or CodeEdit.
   const editors = guideData("vs-code")?.grid;
@@ -611,9 +672,12 @@ it("distinguishes the tested button handoff from full design system support", as
   expect(editors.apps).toEqual(["VS Code", "VS Code (OSS)", "Zed"]);
   for (const [id, values] of [
     ["vscode-extensions", ["verified", "partial", "missing"]],
-    ["panels", ["verified", "verified", "missing"]],
-    ["notebooks", ["verified", "verified", "partial"]],
-    ["merge", ["verified", "verified", "partial"]],
+    // oracle-change: The upstream VS Code source alone does not confirm extension panels in code-server 4.150.0.
+    ["panels", ["verified", "unknown", "missing"]],
+    // oracle-change: The Open VSX listing for Jupyter does not confirm notebook support in the installed build.
+    ["notebooks", ["verified", "unknown", "partial"]],
+    // oracle-change: We could not verify the merge editor in the VS Code revision bundled with code-server 4.150.0.
+    ["merge", ["verified", "unknown", "partial"]],
     ["browser", ["verified", "verified", "missing"]],
   ] as const)
     expect(editors.rows.find((row) => row.id === id)?.values).toEqual(values);
@@ -628,22 +692,48 @@ it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
   const { featureReport } = await import("./store-photo-report-data");
   const rows = featureReport("photoshop")?.rows;
   ok(rows);
-  for (const id of ["masks", "curves", "smart-filters", "history"]) {
+  // oracle-change: Masks and curves were checked in the Mac app. The other two rows cite PhotoCraft’s guide.
+  for (const [id, source] of [
+    [
+      "masks",
+      "/fieldwork/visual/README.md#painting-on-a-saved-photocraft-mask",
+    ],
+    ["curves", "/psd-import/mac-apps/README.md#results"],
+  ] as const) {
     const row = rows.find((item) => item.id === id);
     ok(row);
+    expect(row.values[0]).toBe("verified");
     expect(row.tested).toEqual([0]);
-    expect(row.sources[0]).toContain("/photocraft/editing/README.md");
+    expect(row.sources[0]?.endsWith(source)).toBe(true);
   }
-  // oracle-change: Photoshop reopened the exports. Only blank masks were exercised.
+  for (const [id, source] of [
+    [
+      "smart-filters",
+      /^https:\/\/github\.com\/storytold\/photocraft\/blob\/[0-9a-f]{40}\/README\.md#L151-L154$/,
+    ],
+    [
+      "history",
+      /^https:\/\/github\.com\/storytold\/photocraft\/blob\/[0-9a-f]{40}\/README\.md#L167$/,
+    ],
+  ] as const) {
+    const row = rows.find((item) => item.id === id);
+    ok(row);
+    expect(row.values[0]).toBe("verified");
+    expect(row.tested).toEqual([]);
+    expect(row.sources[0]).toMatch(source);
+  }
+  // oracle-change: The city name was changed in the Mac app and edited again in Photoshop.
   const handoff = rows.find((item) => item.id === "psd-handoff");
   ok(handoff);
   expect(handoff.tested).toEqual([0, 1]);
   expect(handoff.values).toEqual(["partial", "verified", "partial"]);
-  expect(handoff.sources[1]).toContain("editing/README.md#photoshop-handoff");
-  expect(handoff.note).toContain("missing font");
-  expect(handoff.note).toContain("linked and enabled");
-  expect(rows.find((row) => row.id === "smart-filters")?.note).toContain(
-    "same radius",
+  for (const source of handoff.sources.slice(0, 2))
+    expect(source).toContain(
+      "/fieldwork/visual/template-edits.md#type-on-the-riviera-poster",
+    );
+  expect(handoff.note).toContain("PhotoCraft’s Mac app");
+  expect(handoff.note).toContain(
+    "We haven’t checked whether a painted mask stays editable there.",
   );
 });
 
@@ -688,7 +778,8 @@ it.each(["FigCraft", "OpenPencil"])(
     for (const row of rows) {
       const cell = appValues(guideScore(row)).cells[1];
       ok(cell);
-      expect(gradeText(cell)).toBe("Not yet graded");
+      // oracle-change: File tests have a specific status until there is a result.
+      expect(gradeText(cell)).toMatch(/^(Not tested|Can’t test yet)$/);
     }
   },
 );
@@ -730,14 +821,15 @@ it("keeps launch uncertainty visible and excludes the four warm-ups", async () =
 // oracle-change: The Word, Excel and PowerPoint file checks used made-up files, so those pages no longer show them or a grade from them.
 it("gives the Office apps no Compatibility grade without tests on real files", async () => {
   const { fileResult } = await import("./store-file-results");
-  // oracle-change: GridCraft has now been tested with 20 real Excel files.
-  expect(["WordCraft", "GridCraft", "DeckCraft"].filter(fileResult)).toEqual([
-    "GridCraft",
-  ]);
+  // oracle-change: Fewer than 20 of the Excel files were eligible, so GridCraft has no file grade.
+  expect(["WordCraft", "GridCraft", "DeckCraft"].filter(fileResult)).toEqual(
+    [],
+  );
   // oracle-change: FigCraft has no file result now that the picture-only test is gone.
   expect(
     ["PhotoCraft", "FigCraft", "VS Code (OSS)"].filter(fileResult),
-  ).toEqual(["PhotoCraft", "VS Code (OSS)"]);
+    // oracle-change: PhotoCraft has a template count and no letter.
+  ).toEqual(["VS Code (OSS)"]);
 });
 
 it("keeps the readable-text claim within every paired observation interval", () => {
@@ -755,12 +847,21 @@ it("keeps the readable-text claim within every paired observation interval", () 
 
 // oracle-change: Keep a fixed, explained threshold and the complete raw data behind a gallery of real artwork.
 it("accounts for all comparable PSDs without showing the synthetic fixtures", async () => {
-  const { compositorPsdGrade, PsdFidelity, psdGrade } =
+  const { compositorPsdGrade, PsdFidelity, psdGrade, psdNote } =
     await import("./store-file-fidelity");
   const view = render(<PsdFidelity />);
   // oracle-change: Both grades now come from the Mac apps, with a saved copy opened in Photoshop.
   expect(psdGrade).toEqual({ passed: 17, total: 22 });
   expect(compositorPsdGrade).toEqual({ passed: 9, total: 22 });
+  // oracle-change: The samples no longer count. Both apps show a template count without a letter.
+  const { fileGrade } = await import("./store-file-results");
+  expect(psdNote).toContain("22 small sample files");
+  expect(view.container.textContent).toContain(psdNote);
+  for (const app of ["PhotoCraft", "Compositor"])
+    expect(fileGrade("photoshop", app)).toMatchObject({
+      total: 0,
+      note: expect.stringContaining("of 19 templates"),
+    });
   const figure = view.container.querySelector("#psd-benchmark");
   ok(figure);
   expect(
@@ -776,30 +877,41 @@ it("accounts for all comparable PSDs without showing the synthetic fixtures", as
   );
   expect(view.container.querySelector("#psd-blend-and-clipping")).toBeNull();
   expect(view.container.querySelectorAll("details tbody tr")).toHaveLength(26);
-  expect(view.getByText(/Download all 26 results/).getAttribute("href")).toBe(
-    "/store-preview/samples/psd/results.csv",
-  );
+  // oracle-change: The panel links only to the Mac app results. The CSV also holds an older web test.
+  expect(
+    view.getByText("Results in both Mac apps").getAttribute("href"),
+  ).toMatch(/\/psd-import\/mac-apps\/README\.md$/);
+  expect(
+    view.container.querySelector('a[href$="/psd/results.csv"]'),
+  ).toBeNull();
 });
 
 it("reopens a real PSD example from a shared link and tracks later selections", async () => {
-  const { PsdFidelity } = await import("./store-file-fidelity");
+  const { FileGallery, psdExamples } = await import("./store-file-fidelity");
+  // oracle-change: The page has one PSD sample, so a second entry stands in for the next one.
+  const [nebula] = psdExamples;
+  ok(nebula);
+  const files = [
+    { ...nebula, name: "Second sample", anchor: "psd-second" },
+    nebula,
+  ];
   const previous = location.href;
   try {
     history.replaceState(null, "", "/apps/alternatives/photoshop/");
-    const gallery = render(<PsdFidelity />);
+    const gallery = render(<FileGallery files={files} />);
     // oracle-change: Preserve deep links and history navigation on the new native artwork examples.
     fireEvent.click(gallery.getByRole("button", { name: "Omega Nebula" }));
     expect(location.hash).toBe("#psd-m17");
     gallery.unmount();
-    const reopened = render(<PsdFidelity />);
+    const reopened = render(<FileGallery files={files} />);
     expect(
       reopened.getByRole("button", { name: "Omega Nebula", pressed: true }),
     ).toBeTruthy();
-    history.replaceState(null, "", "#psd-summit");
+    history.replaceState(null, "", "#psd-second");
     fireEvent(window, new HashChangeEvent("hashchange"));
     expect(
       reopened.getByRole("button", {
-        name: "Mountain landscape",
+        name: "Second sample",
         pressed: true,
       }),
     ).toBeTruthy();

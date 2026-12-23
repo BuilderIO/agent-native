@@ -969,6 +969,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.connectingBuilder": "Configurando o Builder.io",
   "recovery.copyDebug": "Copiar informações de depuração",
   "recovery.copyFailed": "Falha ao copiar",
+  "recovery.leaseLost":
+    "A execução do agente foi interrompida porque o servidor perdeu o acompanhamento. Alguns resultados não salvos podem estar ausentes.",
+  "recovery.leaseAttachmentUnavailable":
+    "Um arquivo da mensagem original não está disponível. Anexe-o a uma nova mensagem para continuar.",
   "recovery.continueUnavailable":
     "Esta execução não pode mais ser continuada. Envie uma mensagem para seguir.",
   "errorMessages.invalidAttachmentNamed":
@@ -1512,7 +1516,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.invalidAttachment":
     "O provedor do modelo não conseguiu ler este anexo. Para imagens, use um PNG, JPEG, GIF ou WebP menor; para documentos, use um formato compatível ou cole o texto relevante. Se for uma URL, confira se ela está acessível publicamente e não expirou antes de anexá-la novamente.",
   "errorMessages.noProviderConnected":
-    "Nenhum provedor LLM está conectado. Abra Configurações > Agente > Provedores de IA e conecte o Builder.io ou adicione uma chave de provedor.",
+    "Nenhum provedor LLM está conectado. Abra Configurações > Agente > Modelo e conecte o Builder.io ou adicione uma chave de provedor.",
   "errorMessages.openBuilderSpaceSettings":
     "Abrir as configurações do espaço do Builder",
   "errorMessages.providerAuthentication":

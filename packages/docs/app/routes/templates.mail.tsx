@@ -27,7 +27,7 @@ export const meta = () =>
       {
         name: "description",
         content:
-          "Search Gmail, summarize threads, draft replies, and organize your inbox with your AI agent. Mail is a free and open-source email client for multiple Gmail accounts.",
+          "The Agent-Native Mail template is free and open source. Search several Gmail accounts, summarize threads, and draft replies with your AI agent.",
       },
       {
         property: "og:title",
@@ -36,7 +36,7 @@ export const meta = () =>
       {
         property: "og:description",
         content:
-          "Search Gmail, summarize threads, draft replies, and organize your inbox with your AI agent. Mail is a free and open-source email client for multiple Gmail accounts.",
+          "The Agent-Native Mail template is free and open source. Search several Gmail accounts, summarize threads, and draft replies with your AI agent.",
       },
       {
         name: "keywords",

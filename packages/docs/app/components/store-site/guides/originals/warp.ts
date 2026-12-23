@@ -22,23 +22,6 @@ export const warp: OriginalGuide = {
       width: 1282,
       height: 262,
     },
-    {
-      src: "/store-preview/guides/warp/warp-changes.webp",
-      alt: "Warp with an agent’s summary of its work on the left and the changed lines of two files on the right",
-      caption: "Warp shows its agent’s edits beside the conversation.",
-      source: "https://docs.warp.dev/code/code-review",
-      width: 2796,
-      height: 1696,
-    },
-    {
-      src: "/store-preview/guides/warp/warp-share.webp",
-      alt: "A web page from Warp with one git status command, its output, and buttons to copy the link or the block",
-      caption:
-        "Warp puts one command and its output on a page you can link to.",
-      source: "https://docs.warp.dev/terminal/blocks/block-sharing",
-      width: 1780,
-      height: 704,
-    },
   ],
   plans:
     "Warp’s terminal is free. The Build plan, with AI use included, costs $20 a month or $18 a month paid yearly. Checked December 2026.",

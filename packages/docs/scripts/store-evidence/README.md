@@ -2,7 +2,7 @@
 
 Updated December 2026 · [Diagram benchmark](#diagram-benchmark) · [Prompt](#one-prompt-two-diagrams) · [Feature checks](#feature-checks) · [Workflow tests and community feedback](fieldwork/README.md) · [Scorecards](#reading-the-alternatives-scorecards)
 
-A check indicates support confirmed by an official reference or a hands-on result. Expand a feature on the site for the evidence. A mod gets its own link. A partial result names the limitation. Unknown means we could not confirm support. Guide feature grades omit unverified features. The benchmark ranking uses a fixed set of core tasks, where only documented support earns credit.
+A check indicates support confirmed by an official reference or a hands-on result. Expand a feature on the site for the evidence. A mod gets its own link. A partial result names the limitation. Unknown means we could not confirm support. The [method page](https://www.agent-native.com/oss-benchmarks/methodology/?utm_source=github&utm_medium=referral&utm_content=store-evidence-readme) explains how those results become grades.
 
 ## How we grade PhotoCraft
 
@@ -120,22 +120,11 @@ See the [LibreOffice replay and 60 results](libreoffice/README.md) and [GenOffic
 
 ## Reading the alternatives scorecards
 
-Each guide shows separate grades so you can focus on the tasks that matter to you. Select a measure to see its sources and individual results.
+The [method page](https://www.agent-native.com/oss-benchmarks/methodology/?utm_source=github&utm_medium=referral&utm_content=store-evidence-readme) has the current rules for every grade, for Overall and for places in the ranking. These notes cover only what it leaves out.
 
-- **Feature grades.** Built-in support earns one point, partial support and mods earn half, and unavailable features earn zero. Exclude unverified rows. Withhold the grade when no core rows are known. When a guide compares two apps and documents additional features for both, core coverage counts for 75% and the additional checks for 25%. Otherwise we use core coverage alone. A starts at 90%, B at 75%, C at 50%, and D falls below 50%. The letter describes the selected features only. The overall report counts core tasks the original product fully supports.
-- **Performance grades.** We test desktop-first products in their desktop apps, web-first products in a browser and command-line tools in a terminal. We leave a comparison ungraded if the edition is uncertain or we cannot verify the same outcomes on at least two tasks with three valid trials per app per task.
-- **Calculating a speed score.** For each task, divide the app’s median time by the fastest median for that task. Divide 100 by the median of those ratios. For example, an app that ties on one task and takes 1.5 times as long on the other scores 100 ÷ 1.25 = 80 (B). We assign letters using the score rounded to one decimal place, with the same cutoffs as the feature grades.
-- **Desktop editors.** For VS Code, Lapce, CodeEdit and Zed we use the first captured frame with readable text after launch and the first visible edit on the M2 Pro. Saving and running extension commands are separate checks. The browser edition of VS Code (OSS) has no desktop speed grade.
-- **Customization.** A means you can edit the app source, B means documented extensions, scripting or APIs and C means settings or templates. Check the [specific examples and sources](customization.json). For a Store mod, follow the link under the product. Source access alone does not guarantee redistribution rights.
+- **Customization.** “Full source” means you can edit the app’s source code. “Extensions” covers documented extensions, scripting or APIs. “Settings” covers settings or templates. Check the [specific examples and sources](customization.json). For a Store mod, follow the link under the product. Source access alone does not guarantee redistribution rights.
 - **Median time.** Compare medians on a shared scale only for matched tasks. Show unmatched observations separately. Check the input method, versions and timing boundaries before interpreting differences.
-- **Sampling.** Aim for 40 distinct firsthand accounts per product and source. Disclose shortfalls and keep issue reports separate from broader discussion.
-- **Sentiment.** Each positive report earns one point, mixed earns half and negative earns zero. We exclude GitHub issues and troubleshooting posts from Super User, Adobe Community, Creative COW and Stack Exchange from the scored sample. We divide by the scored sample size, multiply by 100 and round to the nearest whole number. We withhold the score when there are fewer than 20 reports outside those support sources or more than half come from support sources. A bug tracker draws people who need help, so the balance of comments there can be misleading. These scores describe the selected reports. They cannot establish what percentage of customers are happy.
-
-### How the benchmark ranking differs
-
-The default ranking weights core features at 40%, file or extension compatibility at 20%, performance at 20%, project activity at 10% and user feedback at 10%. For core features, it counts unverified support as zero. For feedback, it uses only individual sources with at least 40 reports each after excluding support sources.
-
-We divide the weighted sum by the combined weight of the available scores. For example, a product with only 90 for features and 75 for activity scores (90 × 40 + 75 × 10) ÷ 50 = 87. If no available score has weight, the ranking shows a dash.
+- **User feedback.** An app with 20 or more reports that passed our final check but no letter shows a plain count, such as “45 of 74 positive”, and says why it has no grade. Reports describe the people who wrote them. They cannot establish what percentage of customers are happy.
 
 Read the [selection criteria and exclusions](fieldwork/README.md#community-feedback) and the [dedicated samples for design, whiteboard and code editors](community/december/README.md#reading-the-pooled-counts).
 

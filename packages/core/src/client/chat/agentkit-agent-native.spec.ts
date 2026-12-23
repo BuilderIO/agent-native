@@ -5167,6 +5167,282 @@ describe("createAgentNativeAgentKitTransport", () => {
       await transport.dispose();
     });
 
+    it("retains only the lease-loss start message across terminal history compaction", async () => {
+      const threadId = "thread-lease-successor";
+      const transport = threadServer({}, threadId);
+      const at = "2026-10-01T00:00:00.000Z";
+      const source = "x-agent-native.startMessageId";
+      const events: AgentEvent[] = [
+        "source",
+        "data:image/png;base64,unsafe",
+        "other",
+      ].map((id, index) => ({
+        id: "event-" + index,
+        threadId,
+        runId: "run-" + index,
+        sequence: 1,
+        occurredAt: at,
+        type: "run.failed",
+        error: {
+          code: index === 2 ? "run_failed" : "aborted_execution_lease_lost",
+          message: "Run interrupted.",
+          retryable: false,
+        },
+        metadata: { [source]: id, extra: "private-pixels" },
+      }));
+      try {
+        await transport.persistThreadSnapshot?.({
+          threadId,
+          snapshot: {
+            id: threadId,
+            createdAt: at,
+            updatedAt: at,
+            messages: [],
+            events,
+          },
+        });
+        const reloaded = await transport.getThreadSnapshot?.({ threadId });
+        expect(reloaded?.events?.map((event) => event.metadata)).toEqual([
+          { [source]: "source" },
+          undefined,
+          undefined,
+        ]);
+        expect(JSON.stringify(reloaded)).not.toContain("private-pixels");
+        expect(JSON.stringify(reloaded)).not.toContain("base64,unsafe");
+      } finally {
+        await transport.dispose();
+      }
+    });
+
+    it("retains the submitted run and missing-image marker across reload without inline data", async () => {
+      const threadId = "thread-lease-missing";
+      const transport = threadServer({}, threadId);
+      await transport.persistThreadSnapshot?.({
+        threadId,
+        snapshot: {
+          id: threadId,
+          createdAt: "2026-10-01T00:00:00.000Z",
+          updatedAt: "2026-10-01T00:00:01.000Z",
+          messages: [
+            {
+              id: "original",
+              role: "user",
+              parts: [{ type: "text", text: "Describe this image" }],
+              metadata: {
+                custom: {
+                  submittedRunId: "run-original",
+                  agentNativeRetryAttachmentsUnavailable: true,
+                  ignored: "data:image/png;base64,private-pixels",
+                },
+              },
+            },
+            {
+              id: "no-reference",
+              role: "user",
+              parts: [
+                { type: "text", text: "Read the file" },
+                { type: "file", name: "missing.txt" },
+              ],
+              metadata: { custom: { submittedRunId: "run-missing" } },
+            },
+          ],
+        },
+      });
+      const reloaded = await transport.getThreadSnapshot?.({ threadId });
+      expect(reloaded?.messages[0]?.metadata).toEqual({
+        custom: {
+          submittedRunId: "run-original",
+          agentNativeRetryAttachmentsUnavailable: true,
+        },
+      });
+      expect(reloaded?.messages[1]?.metadata).toEqual({
+        custom: {
+          submittedRunId: "run-missing",
+          agentNativeRetryAttachmentsUnavailable: true,
+        },
+      });
+      expect(JSON.stringify(reloaded)).not.toContain("private-pixels");
+      await transport.dispose();
+    });
+
+    it.each(["original", "optimized"])(
+      "preserves the durable %s image mapping through reload and explicit Continue",
+      async (kind) => {
+        const threadId = "thread-lease-durable";
+        const at = "2026-10-01T00:00:00.000Z";
+        const transport = threadServer({}, threadId);
+        const object = new URL(
+          "https://cdn.builder.io/o/synthetic-fixture.png",
+        );
+        object.searchParams.set("alt", "media");
+        object.searchParams.set("token", "synthetic-test-only");
+        const referenceUrl =
+          kind === "original"
+            ? object.href
+            : "https://files.example.test/original.png";
+        const url =
+          kind === "optimized"
+            ? object.href
+            : "https://files.example.test/optimized.png";
+        const image = {
+          type: "image",
+          name: "chart.png",
+          contentType: "image/png",
+          url,
+          referenceUrl,
+        };
+        const continueRun = vi.fn(async () => ({ runId: "successor" }));
+        const client = new AgentKitClient({
+          transport: {
+            ...transport,
+            getThreadSnapshot: async () => {
+              const snapshot = await transport.getThreadSnapshot?.({
+                threadId,
+              });
+              if (!snapshot) throw new Error("Expected the saved prompt");
+              return {
+                ...snapshot,
+                activeRunIds: [],
+                runs: [
+                  {
+                    id: "run-original",
+                    threadId,
+                    status: "failed",
+                    startedAt: at,
+                    lastSequence: 1,
+                    error: {
+                      code: "aborted_execution_lease_lost",
+                      message: "Interrupted",
+                      retryable: false,
+                    },
+                  },
+                ],
+              };
+            },
+            continueRun,
+            async *subscribeToRun({ runId }) {
+              yield {
+                id: "event",
+                threadId,
+                runId,
+                sequence: 1,
+                occurredAt: at,
+                type: "run.completed",
+              };
+            },
+          },
+        });
+        try {
+          await transport.persistThreadSnapshot?.({
+            threadId,
+            snapshot: {
+              id: threadId,
+              createdAt: at,
+              updatedAt: at,
+              messages: [
+                {
+                  id: "source",
+                  role: "user",
+                  parts: [
+                    {
+                      type: "file",
+                      name: image.name,
+                      mediaType: image.contentType,
+                      url: referenceUrl,
+                    },
+                  ],
+                  metadata: {
+                    custom: {
+                      submittedRunId: "run-original",
+                      agentNativeRetryRequestAttachments: [image],
+                    },
+                  },
+                },
+              ],
+            },
+          });
+          await client.loadThread(threadId);
+          expect(continueRun).not.toHaveBeenCalled();
+          await client.continueRun(threadId, "run-original");
+          expect(continueRun).toHaveBeenCalledOnce();
+          expect(continueRun).toHaveBeenCalledWith(
+            {
+              threadId,
+              runId: "run-original",
+              attachments: [
+                {
+                  type: "file",
+                  name: image.name,
+                  url,
+                  mediaType: image.contentType,
+                },
+              ],
+            },
+            expect.anything(),
+          );
+        } finally {
+          await client.shutdown();
+        }
+      },
+    );
+
+    it("marks a single inline optimized image unavailable after reloading its durable original", async () => {
+      const threadId = "thread-lease-optimized";
+      const transport = threadServer({}, threadId);
+      const referenceUrl = "https://files.example.test/original.png";
+      const original = {
+        type: "file" as const,
+        name: "chart.png",
+        url: referenceUrl,
+        mediaType: "image/png",
+      };
+      try {
+        await transport.persistThreadSnapshot?.({
+          threadId,
+          snapshot: {
+            id: threadId,
+            createdAt: "2026-10-01T00:00:00.000Z",
+            updatedAt: "2026-10-01T00:00:01.000Z",
+            messages: [
+              {
+                id: "source",
+                role: "user",
+                parts: [original],
+                metadata: {
+                  custom: {
+                    submittedRunId: "run-original",
+                    agentNativeRetryRequestAttachments: [
+                      {
+                        type: "image",
+                        name: original.name,
+                        url: "data:image/png;base64,private-pixels",
+                        referenceUrl,
+                      },
+                    ],
+                  },
+                },
+              },
+            ],
+          },
+        });
+        const reloaded = await transport.getThreadSnapshot?.({ threadId });
+        expect(reloaded?.messages[0]).toMatchObject({
+          metadata: {
+            custom: {
+              submittedRunId: "run-original",
+              agentNativeRetryAttachmentsUnavailable: true,
+              agentNativeRetryRequestAttachments: [
+                { type: "image", name: original.name, url: referenceUrl },
+              ],
+            },
+          },
+        });
+        expect(JSON.stringify(reloaded)).not.toContain("private-pixels");
+      } finally {
+        await transport.dispose();
+      }
+    });
+
     it("persists only durable retry image fields needed by Continue after reload", async () => {
       const threadId = "thread-continue-resized-image";
       const transport = threadServer({}, threadId);
@@ -5259,6 +5535,7 @@ describe("createAgentNativeAgentKitTransport", () => {
 
       expect(reloaded?.messages[0]?.metadata).toEqual({
         custom: {
+          agentNativeRetryAttachmentsUnavailable: true,
           agentNativeRetryRequestAttachments: [
             {
               type: "image",
@@ -12269,6 +12546,64 @@ describe("createAgentNativeAgentKitTransport", () => {
     await client.shutdown();
     await transport.dispose();
   });
+
+  it.each([
+    { abortReason: "execution_lease_lost", terminalReason: null },
+    { abortReason: null, terminalReason: "aborted:execution_lease_lost" },
+  ])(
+    "keeps lease loss non-retryable after reload ($abortReason, $terminalReason)",
+    async ({ abortReason, terminalReason }) => {
+      const threadId = "thread-lease-loss",
+        runId = "run-lease-loss";
+      const transport = createAgentNativeAgentKitTransport({
+        fetch: vi.fn(async (input: string | URL | Request) => {
+          if (String(input).includes("/runs/active"))
+            return json({ active: false, status: "idle" });
+          return json({
+            id: threadId,
+            runLifecycles: {
+              queriedRunIds: [runId],
+              runs: [
+                {
+                  id: runId,
+                  status: "aborted",
+                  startedAt: 1,
+                  completedAt: 2,
+                  errorCode: null,
+                  abortReason,
+                  terminalReason,
+                },
+              ],
+            },
+            threadData: JSON.stringify({
+              messages: [],
+              agentKit: {
+                messages: [],
+                runs: [
+                  { id: runId, threadId, status: "running", lastSequence: 2 },
+                ],
+              },
+            }),
+          });
+        }) as typeof fetch,
+      });
+      const snapshot = await transport.getThreadSnapshot?.({ threadId });
+      expect(snapshot?.runs).toMatchObject([
+        {
+          id: runId,
+          status: "failed",
+          error: {
+            code: "aborted_execution_lease_lost",
+            message:
+              "The agent run stopped because the server lost track of it. Unsaved output may be missing.",
+            retryable: false,
+          },
+        },
+      ]);
+      expect(snapshot?.activeRunIds).not.toContain(runId);
+      await transport.dispose();
+    },
+  );
 
   it("projects SQL lifecycle fields while preserving protocol state and confirmed missing rows", async () => {
     const threadId = "thread-sql-run-lifecycles";

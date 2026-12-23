@@ -142,7 +142,7 @@ import { ssrfSafeFetch } from "@agent-native/core/extensions/url-safety";
 const res = await ssrfSafeFetch(userProvidedUrl, {}, { maxRedirects: 3 });
 ```
 
-`ssrfSafeFetch` はプライベート/内部ターゲットをブロックし、接続時に解決された IP を再チェックし (DNS 再バインド)、すべてのリダイレクト ホップを再検証して、パブリック URL がプライベート ネットワークにリダイレクトできないようにします。拡張 iframe プロキシ、`upload-image`、およびデザイン トークン インポーターはすべて、それを経由してルーティングされます。飛行前のみのチェックの場合は、`isBlockedExtensionUrlWithDns(url)` を `redirect: "manual"` とともに使用します。
+`ssrfSafeFetch` はプライベート/内部ターゲットをブロックし、接続時に解決された IP を再チェックし (DNS 再バインド)、すべてのリダイレクト ホップを再検証して、パブリック URL がプライベート ネットワークにリダイレクトできないようにします。`upload-image`、およびデザイン トークン インポーターはすべて、それを経由してルーティングされます。飛行前のみのチェックの場合は、`isBlockedExtensionUrlWithDns(url)` を `redirect: "manual"` とともに使用します。
 
 ## データの範囲 {#data-scoping}
 

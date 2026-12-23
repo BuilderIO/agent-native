@@ -25,7 +25,7 @@ const dispatchEventSpy = vi.fn((event: Event) => {
   }
   return true;
 });
-const fetchSpy = vi.fn(() =>
+const fetchSpy = vi.fn((_url?: unknown, _init?: RequestInit) =>
   Promise.resolve({ ok: true, status: 200, text: () => Promise.resolve("") }),
 );
 const frameState = vi.hoisted(() => ({ inBuilderFrame: false }));
@@ -86,6 +86,7 @@ const {
   filterAgentChatContextItems,
   formatAgentChatContextItemsForPrompt,
   generateTabId,
+  getAgentChatContextState,
   getAgentChatSubmitTarget,
   insertAgentComposerReference,
   listAgentChatContext,
@@ -93,6 +94,7 @@ const {
   nextAgentChatStagingId,
   parseSubmitChatMessage,
   publishAgentChatContextItems,
+  refreshAgentChatContext,
   removeAgentChatContextItem,
   removeAgentChatContextItemAndPersist,
   reportAgentChatSubmitResult,
@@ -102,6 +104,7 @@ const {
   setAgentChatContextItem,
   setAgentChatContextItemAndPersist,
   setContextToAgentChat,
+  subscribeAgentChatContext,
 } = await import("./agent-chat.js");
 const { _resetEmbedAuthForTests } = await import("./embed-auth.js");
 
@@ -1867,6 +1870,239 @@ describe("sendToAgentChat", () => {
     ]);
   });
 
+  function contextRead(state: unknown) {
+    return saved(
+      JSON.stringify({
+        values: state === null ? {} : { "agent-chat-context": state },
+        missing: state === null ? ["agent-chat-context"] : [],
+      }),
+    );
+  }
+
+  it("notifies for newer timestamps without accepting a stale refresh", async () => {
+    const items = [{ key: "selection", title: "Selection", context: "A" }];
+    const first = publishAgentChatContextItems(items, {
+      updatedAt: 10,
+      persist: false,
+    });
+    await flushMicrotasks();
+    dispatchEventSpy.mockClear();
+    const listener = vi.fn();
+    const unsubscribe = subscribeAgentChatContext(listener);
+
+    fetchSpy
+      .mockResolvedValueOnce(contextRead(first))
+      .mockResolvedValueOnce(saved(JSON.stringify({ changed: true })));
+    const newer = publishAgentChatContextItems(
+      [{ key: " selection ", title: "Selection", context: "A " }],
+      { updatedAt: 30 },
+    );
+    await flushMicrotasks();
+    expect(newer.updatedAt).toBe(30);
+    expect(newer.items).toBe(first.items);
+    expect(getAgentChatContextState()).toEqual({ items, updatedAt: 30 });
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(2));
+    expect(fetchSpy.mock.calls[0]?.[1]?.method).toBe("GET");
+    expect(fetchSpy.mock.calls[1]?.[1]?.method).toBe("PATCH");
+    expect(JSON.parse(String(fetchSpy.mock.calls[1]?.[1]?.body))).toEqual({
+      expected: first,
+      next: { items, updatedAt: 30 },
+    });
+    expect(listener).toHaveBeenCalledOnce();
+    expect(dispatchEventSpy).toHaveBeenCalledOnce();
+
+    fetchSpy.mockImplementationOnce(() =>
+      Promise.resolve({
+        ok: true,
+        status: 200,
+        text: () =>
+          Promise.resolve(
+            JSON.stringify({
+              values: {
+                "agent-chat-context": {
+                  items: [{ ...items[0], context: "stale" }],
+                  updatedAt: 20,
+                },
+              },
+              missing: [],
+            }),
+          ),
+      }),
+    );
+    await expect(refreshAgentChatContext()).resolves.toEqual({
+      items,
+      updatedAt: 30,
+    });
+    expect(fetchSpy).toHaveBeenCalledTimes(3);
+    expect(fetchSpy.mock.calls[2]?.[0]).toContain(
+      "/_agent-native/application-state?keys=agent-chat-context",
+    );
+    expect(fetchSpy.mock.calls[2]?.[1]?.method).toBe("GET");
+    await flushMicrotasks();
+    expect(listener).toHaveBeenCalledOnce();
+    expect(dispatchEventSpy).toHaveBeenCalledOnce();
+
+    const refreshedItems = [{ ...items[0], context: "fresh" }];
+    fetchSpy.mockImplementationOnce(() =>
+      Promise.resolve({
+        ok: true,
+        status: 200,
+        text: () =>
+          Promise.resolve(
+            JSON.stringify({
+              values: {
+                "agent-chat-context": { items: refreshedItems, updatedAt: 35 },
+              },
+              missing: [],
+            }),
+          ),
+      }),
+    );
+    await expect(refreshAgentChatContext()).resolves.toEqual({
+      items: refreshedItems,
+      updatedAt: 35,
+    });
+    await flushMicrotasks();
+    expect(listener).toHaveBeenCalledTimes(2);
+    expect(dispatchEventSpy).toHaveBeenCalledTimes(2);
+
+    const changed = [{ ...items[0], context: "B" }];
+    const result = publishAgentChatContextItems(changed, {
+      updatedAt: 40,
+      persist: false,
+    });
+    await flushMicrotasks();
+    expect(result).toEqual({ items: changed, updatedAt: 40 });
+    expect(result.items).not.toBe(first.items);
+    expect(listener).toHaveBeenCalledTimes(3);
+    expect(dispatchEventSpy).toHaveBeenCalledTimes(3);
+    unsubscribe();
+  });
+
+  it("persists identical context by default without notifying subscribers", async () => {
+    const items = [{ key: "selection", title: "Selection", context: "A" }];
+    const initial = publishAgentChatContextItems(items, {
+      updatedAt: 10,
+      persist: false,
+    });
+    expect(fetchSpy).not.toHaveBeenCalled();
+    await flushMicrotasks();
+    dispatchEventSpy.mockClear();
+    const listener = vi.fn();
+    const unsubscribe = subscribeAgentChatContext(listener);
+
+    fetchSpy
+      .mockResolvedValueOnce(contextRead(null))
+      .mockResolvedValueOnce(saved(JSON.stringify({ changed: true })));
+    expect(publishAgentChatContextItems(items)).toBe(initial);
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(2));
+    expect(fetchSpy.mock.calls[0]?.[1]?.method).toBe("GET");
+    expect(fetchSpy.mock.calls[1]?.[1]?.method).toBe("PATCH");
+    expect(JSON.parse(String(fetchSpy.mock.calls[1]?.[1]?.body))).toEqual({
+      expected: null,
+      next: initial,
+    });
+
+    vi.useFakeTimers();
+    expect(publishAgentChatContextItems(items, { persist: false })).toBe(
+      initial,
+    );
+    expect(
+      publishAgentChatContextItems(items, { updatedAt: 10, persist: false }),
+    ).toBe(initial);
+    expect(
+      publishAgentChatContextItems(items, { updatedAt: 9, persist: true }),
+    ).toBe(initial);
+    await vi.runAllTimersAsync();
+    vi.useRealTimers();
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    fetchSpy.mockResolvedValueOnce(contextRead(initial));
+    expect(publishAgentChatContextItems(items, { updatedAt: 10 })).toBe(
+      initial,
+    );
+    expect(publishAgentChatContextItems(items, { persist: true })).toBe(
+      initial,
+    );
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(3));
+    expect(fetchSpy.mock.lastCall?.[1]?.method).toBe("GET");
+    expect(listener).not.toHaveBeenCalled();
+    expect(dispatchEventSpy).not.toHaveBeenCalled();
+    unsubscribe();
+  });
+
+  it.each([10, 20])(
+    "does not overwrite a peer snapshot at %i on a default republish",
+    async (updatedAt) => {
+      const items = [{ key: "selection", title: "Selection", context: "A" }];
+      const local = publishAgentChatContextItems(items, {
+        persist: false,
+        updatedAt: 10,
+      });
+      const peer = {
+        items: [{ key: "other", title: "Other", context: "B" }],
+        updatedAt,
+      };
+      fetchSpy.mockResolvedValueOnce(contextRead(peer));
+      expect(publishAgentChatContextItems(items)).toBe(local);
+      await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledOnce());
+      expect(fetchSpy.mock.calls[0]?.[1]?.method).toBe("GET");
+      expect(getAgentChatContextState()).toBe(local);
+    },
+  );
+
+  it("does not retry a failed compare after an intervening peer edit", async () => {
+    const items = [{ key: "selection", title: "Selection", context: "A" }];
+    const local = publishAgentChatContextItems(items, {
+      persist: false,
+      updatedAt: 10,
+    });
+    const older = { updatedAt: 4, items: [] };
+    const peer = {
+      items: [{ key: "other", title: "Other", context: "B" }],
+      updatedAt: 20,
+    };
+    fetchSpy
+      .mockResolvedValueOnce(contextRead(older))
+      .mockResolvedValueOnce(saved(JSON.stringify({ changed: false })))
+      .mockResolvedValueOnce(contextRead(peer));
+    expect(publishAgentChatContextItems(items)).toBe(local);
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(2));
+    expect(JSON.parse(String(fetchSpy.mock.calls[1]?.[1]?.body))).toEqual({
+      expected: older,
+      next: local,
+    });
+    await expect(refreshAgentChatContext()).resolves.toEqual(peer);
+    expect(fetchSpy.mock.calls.map(([, init]) => init?.method)).toEqual([
+      "GET",
+      "PATCH",
+      "GET",
+    ]);
+  });
+
+  it("drops a delayed no-op save if the local selection changed during the read", async () => {
+    const items = [{ key: "selection", title: "Selection", context: "A" }];
+    const initial = publishAgentChatContextItems(items, {
+      persist: false,
+      updatedAt: 10,
+    });
+    const read = Promise.withResolvers<ReturnType<typeof saved>>();
+    fetchSpy.mockReturnValueOnce(read.promise);
+    expect(publishAgentChatContextItems(items)).toBe(initial);
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledOnce());
+    const replacement = publishAgentChatContextItems([], {
+      persist: false,
+      updatedAt: 12,
+    });
+    vi.useFakeTimers();
+    read.resolve(contextRead(null));
+    await vi.runAllTimersAsync();
+    vi.useRealTimers();
+    expect(getAgentChatContextState()).toBe(replacement);
+    expect(fetchSpy.mock.calls.map(([, init]) => init?.method)).toEqual([
+      "GET",
+    ]);
+  });
+
   it("persists composer context before publishing it", async () => {
     const write = Promise.withResolvers<Awaited<ReturnType<typeof fetchSpy>>>();
     fetchSpy.mockImplementationOnce(() => write.promise);
@@ -2125,15 +2361,46 @@ describe("sendToAgentChat", () => {
       const requestState = fetchSpy.mock.calls[0]?.[1]?.body;
 
       remove();
+      fetchSpy.mockResolvedValueOnce(saved(JSON.stringify({ changed: true })));
       write.resolve(saved(requestState));
       await persistence;
 
       expect(listAgentChatContext()).toEqual([]);
-      // The removal's own save follows the write.
       await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(2));
-      expect(keysIn(fetchSpy.mock.lastCall?.[1]?.body)).toEqual([]);
+      expect(fetchSpy.mock.lastCall?.[1]?.method).toBe("PATCH");
+      const repair = JSON.parse(String(fetchSpy.mock.lastCall?.[1]?.body));
+      expect(repair.expected).toEqual(JSON.parse(String(requestState)));
+      expect(repair.next.items).toEqual([]);
+      expect(repair.next.updatedAt).toBeGreaterThan(repair.expected.updatedAt);
+      expect(getAgentChatContextState()).toEqual(repair.next);
     },
   );
+
+  it("leaves an intervening peer edit intact if a removal loses the compare", async () => {
+    const write = Promise.withResolvers<ReturnType<typeof saved>>();
+    fetchSpy
+      .mockReturnValueOnce(write.promise)
+      .mockResolvedValueOnce(saved(JSON.stringify({ changed: false })));
+    const initial = getAgentChatContextState();
+    const persistence = setAgentChatContextItemAndPersist({
+      key: "draft",
+      title: "Text",
+      context: "The block",
+    });
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledOnce());
+    const original = fetchSpy.mock.calls[0]?.[1]?.body;
+    removeAgentChatContextItem("draft");
+    write.resolve(saved(original));
+    await persistence;
+    expect(fetchSpy.mock.calls.map(([, init]) => init?.method)).toEqual([
+      "PUT",
+      "PATCH",
+    ]);
+    expect(
+      JSON.parse(String(fetchSpy.mock.lastCall?.[1]?.body)).expected,
+    ).toEqual(JSON.parse(String(original)));
+    expect(getAgentChatContextState()).toBe(initial);
+  });
 
   it("saves an item it adds back before a later queued write starts", async () => {
     const firstWrite =

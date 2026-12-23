@@ -39,6 +39,18 @@ export type AgentConnectionStatus =
   | "offline"
   | "error";
 
+export const RUN_START_MESSAGE_ID_KEY = "x-agent-native.startMessageId";
+
+export function readRunStartMessageId(value: unknown): string | undefined {
+  return typeof value === "string" &&
+    value.trim() &&
+    value.length <= 256 &&
+    !/[\u0000-\u001f]/.test(value) &&
+    !/^data:/i.test(value.trim())
+    ? value
+    : undefined;
+}
+
 export interface AgentRunState {
   id: RunId;
   status: AgentRunStatus;
@@ -54,6 +66,8 @@ export interface AgentRunState {
   completedAt?: string;
   usage?: AgentUsage;
   error?: AgentError;
+  continuationPromptId?: string;
+  leaseLossSource?: { messageId?: string } | null;
 }
 
 export interface AgentThreadState {
@@ -909,7 +923,9 @@ export function reduceAgentEvent(
   thread: AgentThreadState,
   event: AgentEvent,
 ): AgentThreadState {
-  const currentRun = thread.runs[event.runId];
+  const currentRun = Object.hasOwn(thread.runs, event.runId)
+    ? thread.runs[event.runId]
+    : undefined;
   const hasTerminalEvent = thread.events.some(
     (candidate) =>
       candidate.runId === event.runId && isTerminalRunEvent(candidate),
@@ -1021,13 +1037,25 @@ export function reduceAgentEvent(
         "completed",
         event.occurredAt,
       );
-    case "run.failed":
+    case "run.failed": {
+      const source = event.metadata?.[RUN_START_MESSAGE_ID_KEY];
+      const messageId = readRunStartMessageId(source);
+      const leaseLossSource =
+        currentRun?.leaseLossSource !== undefined ||
+        (source != null && messageId === undefined)
+          ? null
+          : messageId === undefined
+            ? {}
+            : { messageId };
       return settleRunProjection(
         {
           ...updateRun(next, event.runId, {
             status: "failed",
             completedAt: event.occurredAt,
             error: event.error,
+            ...(event.error.code === "aborted_execution_lease_lost"
+              ? { leaseLossSource }
+              : {}),
           }),
           ...updateActiveRuns(next, event.runId, false),
         },
@@ -1035,6 +1063,7 @@ export function reduceAgentEvent(
         "failed",
         event.occurredAt,
       );
+    }
     case "run.cancelled":
       return settleRunProjection(
         {

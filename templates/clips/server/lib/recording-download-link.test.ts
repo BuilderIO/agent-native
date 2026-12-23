@@ -358,12 +358,28 @@ describe("resolveRecordingTrackAccess", () => {
 
 describe("recordingTracksRefusal", () => {
   const rich = {
+    ownerEmail: "owner@example.com",
     status: "ready",
     mediaFormat: "rich",
     richManifestUrl: "https://storage.example.com/clips/rec-1/manifest.json",
     editsJson: null,
   };
 
+  it("scopes track access checks to their owner", () => {
+    vi.stubEnv("CLIPS_VIEWER_COPIES", "selected@example.com");
+    vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+    const row = {
+      ...rich,
+      editsJson: JSON.stringify({
+        viewerCopyId: "existing",
+        trims: [{ startMs: 0, endMs: 1000, excluded: true }],
+      }),
+    };
+    expect(recordingTracksRefusal(row)).toBeNull();
+    expect(
+      recordingTracksRefusal({ ...row, ownerEmail: "selected@example.com" }),
+    ).toMatchObject({ statusCode: 409 });
+  });
   it("allows a rich recording", () => {
     expect(recordingTracksRefusal(rich)).toBeNull();
   });

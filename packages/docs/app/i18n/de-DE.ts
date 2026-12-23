@@ -141,12 +141,16 @@ const deDE = {
       "Öffne die DMG-Datei, ziehe Agent-Native in den Programme-Ordner und starte es dort. Mit Set up later und Start without an agent überspringst du die Einrichtung.",
     open: "FigCraft öffnen",
     openBody:
-      "Suche im App Store nach FigCraft und wähle Get. Öffne es über My Apps, erstelle eine Datei und zeichne ein Rechteck.",
+      "Öffne Apps & Mods (in älteren Versionen „Store“), suche nach FigCraft und wähle Get. Öffne es über My Apps, erstelle eine Datei und zeichne ein Rechteck.",
     save: "Speichern und erneut öffnen",
     saveBody:
       "Drücke ⌘S, wähle einen Ordner und bestätige mit Speichern. Nach einem Abbruch drücke erneut ⌘S. Schließe die Datei und prüfe deine Zeichnung über File → Open.",
   },
   store: {
+    clipsChaptersAlt:
+      "Die Mod „Copy chapters“ in Clips zeigt fünf Kapitel mit Titel und Startzeit.",
+    clipsLoopAlt:
+      "Die Mod „Loop selection“ in Clips wiederholt den markierten Teil des Transkripts.",
     cliTitle: "Apps mit Ihrem Agenten anpassen",
     cliBody:
       "Installieren Sie den Skill einmal. Bitten Sie dann Ihren Agenten, die App herunterzuladen, den Mod anzuwenden und Ihre Kopie zu starten.",
@@ -164,7 +168,7 @@ const deDE = {
         "Mods geben einer App neue Funktionen oder ändern ihr Aussehen. Hol dir unten einen Mod oder sag deinem KI-Agenten, was du möchtest.",
       all: "Alle",
       title: "Mods ändern, wie eine App aussieht und funktioniert",
-      body: "Füge einen Mod hinzu, den jemand anderes erstellt hat, oder beschreibe die gewünschte Änderung und lass sie von deinem Agenten umsetzen. Du kannst einen Mod jederzeit entfernen oder deinen eigenen mit anderen teilen. Mods funktionieren mit vielen der kostenlosen Open-Source-Apps im Store.",
+      body: "Füge einen Mod hinzu, den jemand anderes erstellt hat, oder beschreibe die gewünschte Änderung und lass sie von deinem Agenten umsetzen. Du kannst einen Mod jederzeit entfernen oder deinen eigenen mit anderen teilen. Mods funktionieren mit vielen der kostenlosen Open-Source-Apps in Apps & Mods.",
       developers:
         "Für Entwickler ist es wie ein Paketmanager für Änderungen am Quellcode einer App.",
       guide: "So funktionieren Mods",
@@ -205,14 +209,14 @@ const deDE = {
         task: "Teil eines Absatzes hervorheben",
         workflow:
           "Doppelklicke ein Textfeld und markiere nur die gewünschten Wörter. Wähle eine Farbe unter Highlight. Wenn sich die Frist verschiebt, bearbeite den Satz direkt an Ort und Stelle. Klicke in die Hervorhebung, um ihre Farbe zu ändern, ohne den Rest des Absatzes zu verschieben.",
-        alt: "Freitagmittag, gelb hervorgehoben, innerhalb eines handschriftlichen Absatzes.",
+        alt: "Die Wörter before Friday 14 May, gelb hervorgehoben, in einer Notiz unter drei Leuchtturmfotos.",
         link: "Warum Excalidraw-Nutzer Hervorhebung auf Wortebene wollten",
       },
       "excalidraw-paste-table": {
         task: "Tabellenzellen als Tabelle einfügen",
         workflow:
           "Kopiere einen Bereich mit Spaltenüberschriften, füge ihn auf die Leinwand ein und wähle Table. Doppelklicke eine Zelle und drücke Enter, um ihren Text zu bearbeiten. Du kannst das ganze Raster verschieben, wenn sich der Plan ändert, und später trotzdem einen einzelnen Meilenstein aktualisieren.",
-        alt: "Ein Einfügedialog zeigt eine Projektübersicht mit getrennten Optionen für Text und Table.",
+        alt: "Ein Reisebudget für sechs Tage, als Tabelle eingefügt neben Fotos von drei Leuchttürmen.",
         detailAlt:
           "Auf der Excalidraw-Zeichenfläche zeigt die eingefügte Tabelle zum Mai-Release die Arbeitsbereiche, Verantwortlichen, Meilensteine und den jeweiligen Status.",
         link: "Die Bitte der Excalidraw-Community um bearbeitbare Tabellen",
@@ -220,8 +224,8 @@ const deDE = {
       "figcraft-compare-gaps": {
         task: "Abstände zwischen Karten messen",
         workflow:
-          "Wähle eine Reihe benachbarter Ebenen oder ihren Rahmen und wähle View → Compare gaps. Lies die Abstände zwischen den Nachbarkarten ab. Hier beträgt der mittlere Abstand 20 Pixel und die übrigen 16 Pixel, sodass du genau siehst, wo die Reihe ihren Rhythmus verliert.",
-        alt: "Vier Dashboard-Karten mit Abständen von 16, 20 und 16 Pixeln und dem mittleren Abstand in Rot markiert.",
+          "Wähle eine Reihe benachbarter Ebenen oder ihren Rahmen und wähle View → Compare gaps. Lies die Abstände zwischen den Nachbarkarten ab. Hier beträgt der letzte Abstand 36 Pixel und die übrigen 24 Pixel, sodass du genau siehst, wo die Reihe ihren Rhythmus verliert.",
+        alt: "Vier Produktkarten mit Abständen von 24, 24 und 36 Pixeln und dem letzten Abstand in Rot markiert.",
       },
       "figcraft-merge-shades": {
         task: "Fast identische Farben zusammenführen",
@@ -231,19 +235,19 @@ const deDE = {
         link: "Wie Figma-Designer mit fast identischen Farben umgehen",
       },
       "figcraft-simulate-colorblindness": {
-        task: "Prüfen, ob Linien unterscheidbar bleiben",
+        task: "Prüfen, ob Diagrammfarben unterscheidbar bleiben",
         workflow:
-          "Öffne View → Color vision und wähle Deuteranopia. Verfolge jede Linie von der Legende bis zum Kreuzungspunkt der beiden Linien. Wenn du die Orientierung verlierst, versuche eine gestrichelte Linie oder eine direkte Beschriftung. Schalte mit Normal zurück zur Originalpalette.",
-        alt: "Ein Verkehrsdiagramm in der Deuteranopia-Vorschau bei geöffnetem Menü Color vision.",
+          "Öffne View → Color vision und wähle Deuteranopia. Vergleiche die Balken links mit den Balken rechts. Wenn sie sich zu ähnlich sehen, ergänze ein Muster oder eine direkte Beschriftung. Schalte mit Normal zurück zur Originalpalette.",
+        alt: "Ein Diagramm mit Tagesumsätzen in der Deuteranopia-Vorschau, in der die grünen Balken grau wirken.",
         beforeAlt:
-          "Das ursprüngliche Besucherdiagramm mit roten und grünen Linien im Modus Normal.",
+          "Das ursprüngliche Diagramm mit Tagesumsätzen im Modus Normal, mit grauen Balken vorher und grünen Balken nachher.",
         link: "Werkzeuge zur Farbwahrnehmung, die Figma-Designer nutzen",
       },
       "figcraft-stress-test-text": {
         task: "Schaltflächentexte vor der Übersetzung testen",
         workflow:
-          "Wähle einen Rahmen und wähle Text → Stress test text. Eine vorübergehende Kopie erscheint etwa 35% länger neben dem Original. Vergleiche die beiden Checkout-Schaltflächen und achte auf abgeschnittene Buchstaben oder eine zweite Zeile, bevor du entscheidest, wie viel Platz du einplanst.",
-        alt: "Eine Tarifkarte neben einer längeren, akzentuierten Fassung, deren Schaltflächentext nicht mehr passt.",
+          "Wähle einen Rahmen und wähle Text → Stress test text. Eine vorübergehende Kopie erscheint etwa 35% länger neben dem Original. Vergleiche die beiden Bestellschaltflächen und achte auf abgeschnittene Buchstaben oder eine zweite Zeile, bevor du entscheidest, wie viel Platz du einplanst.",
+        alt: "Ein Bestellbildschirm für Kaffee neben einer längeren, akzentuierten Fassung, deren Titel und Schaltflächentext nicht mehr passen.",
         link: "Wie Designteams Layouts für mehrere Sprachen prüfen",
       },
       "ghostty-toggle-tabs": {
@@ -259,18 +263,18 @@ const deDE = {
         task: "Stille zwischen Gesangsphrasen entfernen",
         workflow:
           "Klicke mit der rechten Maustaste auf einen Audiobereich und wähle Strip silence. Prüfe die schraffierten Lücken vor dem Anwenden der Bearbeitung. Senke Threshold, um eine leise Silbe zu behalten, erhöhe Min gap für einen kurzen Atemzug und passe Fade an, um die Schnitte weicher zu gestalten. Die übrigen Phrasen bleiben mit den anderen Spuren im Takt.",
-        alt: "Eine Gesangswellenform, geteilt in sechs Phrasen, mit Reglern für Threshold, Min gap und Fade.",
+        alt: "In openDAW liegen sechs einzelne Gesangsclips über durchgehenden Spuren für Begleitgesang, E-Piano, Bass und Schlagzeug.",
         detailAlt:
-          "In openDAW liegen sechs einzelne Gesangsclips über durchgehenden Spuren für Begleitgesang, E-Piano, Bass und Schlagzeug.",
+          "Eine Gesangswellenform, geteilt in sechs Phrasen, mit Reglern für Threshold, Min gap und Fade.",
         link: "Wie Ableton-Nutzer Pausen aus aufgenommenen Clips schneiden",
       },
       "openpencil-merge-shades": {
         task: "Farben in einer Reihe von Icons vereinheitlichen",
         workflow:
           "Wähle die Icon-Rahmen und wähle Edit → Merge shades. OpenPencil vergleicht sichtbare Vollflächen und Konturen und nutzt dann den häufigsten Farbton jeder Gruppe. Prüfe die Konturen vor den Hintergründen. War ein feiner Unterschied gewollt, mache das Zusammenführen in einem Schritt rückgängig.",
-        alt: "Sechs ausgewählte Navigationsicons mit passenden kohlegrauen Hintergründen und weißen Konturen.",
+        alt: "Die sechs ausgewählten Symbolhintergründe in OpenPencil haben jetzt denselben Grauton (#404040).",
         detailAlt:
-          "Die sechs ausgewählten Symbolhintergründe in OpenPencil haben jetzt denselben Grauton (#404040).",
+          "Sechs ausgewählte Navigationsicons mit passenden kohlegrauen Hintergründen und weißen Konturen.",
         link: "Eine Figma-Diskussion zum Bereinigen ähnlicher Farben",
       },
       "openpencil-remap-fonts": {
@@ -308,16 +312,16 @@ const deDE = {
           "Öffne Download und wähle Print handouts. Jede A4-Seite verbindet drei Folienminiaturen mit acht linierten Zeilen pro Folie. Speichere zuerst ein PDF, um kleine Diagrammbeschriftungen zu prüfen, und drucke dann Exemplare für den Raum. Eine kurze letzte Seite behält denselben Platz zum Schreiben.",
         alt: "Zwei Handout-Seiten mit Folienminiaturen links und liniertem Platz für Notizen rechts.",
         detailAlt:
-          "Im Exportmenü von Open Slide ist über der Präsentation „Product Launch Brief“ der Befehl „Print handouts“ hervorgehoben.",
+          "Im Exportmenü von Open Slide ist über der Präsentation „Papercut Zine Fest 2027“ der Befehl „Print handouts“ hervorgehoben.",
         link: "PowerPoint-Nutzer zum Freihalten von Platz für handschriftliche Notizen",
       },
       "pdfcraft-find-blanks": {
         task: "Leere Rückseiten in einem doppelseitig gescannten PDF finden",
         workflow:
           "Wähle Edit → Pages → Find blank pages. PDFCraft prüft den Scan lokal und markiert vermutete Leerseiten. Sieh dir die markierten Miniaturen nach blassen Unterschriften, Bleistiftspuren oder einem kurzen letzten Absatz an. Wähle Seiten ab, die du behalten musst, bevor du den Rest gemeinsam löschst.",
-        alt: "Der Befehl Find blank pages im Menü mit den PDF-Seitenminiaturen.",
+        alt: "PDFCraft zeigt eine Musterbestellung neben einer leeren gescannten Seite. In der Miniaturansicht sind die Seiten 2, 4 und 6 ausgewählt.",
         detailAlt:
-          "PDFCraft zeigt eine Musterbestellung neben einer leeren gescannten Seite. In der Miniaturansicht sind die Seiten 2, 4 und 6 ausgewählt.",
+          "Der Befehl Find blank pages im Menü mit den PDF-Seitenminiaturen.",
         link: "Wie Acrobat-Nutzer leere Seiten in Scans behandeln",
       },
       "photocraft-separate-texture": {
@@ -334,23 +338,20 @@ const deDE = {
         workflow:
           "Wähle die Formen und Pfeile aus, klicke mit der rechten Maustaste auf eine Form und wähle Tidy diagram. Die Zweige stehen dann nebeneinander und die Pfeile bleiben verbunden. Gesperrte Formen bleiben an ihrem Platz. Mit Rückgängig stellst du die alte Anordnung wieder her.",
         beforeAlt:
-          "Die Zweige sind unterschiedlich hoch angeordnet, Worker steht weit links.",
-        alt: "Cache und Auth stehen nebeneinander unter Request. Beide führen zu Queue und weiter zu Worker. Das gesperrte Feld bleibt rechts.",
+          "Pfeile kreuzen sich zwischen den Feldern eines Diagramms zum Foto-Upload, einige verlaufen hinter anderen Feldern.",
+        alt: "Dasselbe Diagramm in vier Reihen. Die Pfeile verlaufen von oben nach unten, ohne sich zu kreuzen.",
       },
       "svgedit-merge-shades": {
         task: "Ähnliche Füllfarben in einer SVG-Datei zusammenführen",
         workflow:
           "Wähle im SVG-Edit-Menü die Option Merge shades. Prüfe die Vorschau und entferne die Häkchen bei einfarbigen Füllungen, die getrennt bleiben sollen. Mit Merge übernimmst du die Auswahl, mit Esc brichst du ab. Einmal Rückgängig stellt alle Farbtöne wieder her.",
-        beforeAlt:
-          "Die Vorschau gruppiert vier blaue, zwei grüne und drei rote Formen.",
-        alt: "SVG-Edit meldet neun zusammengeführte Formen. Das orangefarbene und das dunkelblaue Rechteck behalten ihre Farben.",
+        alt: "Der Dialog „Merge shades“ in SVG-Edit fasst ähnliche Farbtöne eines May-Milton-Plakats zusammen.",
       },
       "squoosh-limit-size": {
         task: "Ein JPEG auf 200 KB komprimieren",
         workflow:
-          "Wähle MozJPEG, gib unter Limit size 200 KB ein und klicke auf Fit. Bei diesem Foto sank die Qualität von 75 auf 17 und die Dateigröße von 862.478 auf 198.558 Byte. Ziehe die Trennlinie über das Fell, um die Details zu prüfen. Ist die Datei selbst bei niedrigster Qualität zu groß, verkleinere die Bildmaße und versuche es erneut.",
-        beforeAlt: "Bei Qualität 75 überschreitet das JPEG 200 KB.",
-        alt: "Bei Qualität 17 bleibt dasselbe Foto unter 200 KB.",
+          "Wähle MozJPEG, gib unter Limit size 200 KB ein und klicke auf Fit. Ziehe die Trennlinie über das Fell, um die Details zu prüfen. Ist die Datei selbst bei niedrigster Qualität zu groß, verkleinere die Bildmaße und versuche es erneut.",
+        alt: "Trennlinie über einem Roten Panda und das Feld „Limit size“ in Squoosh.",
       },
       "univer-compare-sheets": {
         task: "Zwei Fassungen einer Tabelle vergleichen",
@@ -528,6 +529,14 @@ const deDE = {
       "audacity-tame-sibilance": "Zischlaute bändigen",
     },
     modSummaries: {
+      "mailspring-check-recipients":
+        "Für bestehende Mailspring-Installationen. Erkenne vor dem Senden, ob deine Antwort an alle geht, und antworte bei Bedarf nur dem Absender.",
+      "mailspring-palette":
+        "Für bestehende Mailspring-Installationen. Gib eine Aktion ein und wende sie auf die ausgewählte Nachricht an.",
+      "mailspring-smart-followups":
+        "Für bestehende Mailspring-Installationen. Finde gesendete Nachrichten ohne Antwort. Verschiebe die Erinnerung oder entwirf mit einem Klick eine Nachfrage.",
+      "mailspring-split-inbox":
+        "Für bestehende Mailspring-Installationen. Konzentriere dich auf persönliche Nachrichten und lies Newsletter später in einer eigenen Ansicht.",
       "drawdb-copy-join":
         "Kopiere den kürzesten SQL-JOIN zwischen zwei Tabellen.",
       "drawdb-find-unindexed-keys":
@@ -708,8 +717,6 @@ const deDE = {
         "Lade {{app}} kostenlos herunter und passe die App mit Agent-Native an.",
       get: "In Agent-Native holen",
       selectMod: "Wähle im Eintrag für {{app}} unter Mods „{{name}}“.",
-      narrationExample:
-        "Die Nahaufnahme zeigt das separate Narration-Bedienfeld mit Beispieluntertiteln und simuliertem Ton.",
       before: "Vorher",
       after: "Nachher",
       figcraft:
@@ -722,7 +729,7 @@ const deDE = {
         "Warum sich Figma-Nutzer eine Werkzeugleiste am oberen Rand wünschen",
       host: "Eine Mod für {{app}}",
     },
-    storeName: "Store",
+    storeName: "Apps & Mods",
     discover: "Entdecken",
     openInApp: "In der App öffnen",
     openInAgentNative: "In Agent-Native öffnen",
@@ -769,6 +776,7 @@ const deDE = {
     all: "Alle Apps",
     get: "Agent-Native herunterladen",
     source: "Quellcode ansehen",
+    builtWith: "Mit Agent-Native gebaut",
     explore: "Mehr entdecken",
     open: "{{app}} öffnen",
     desktop: "Desktop-Vorschau",
@@ -859,7 +867,7 @@ const deDE = {
       univer: "Bearbeite Tabellen, die auf einer Open-Source-Engine laufen.",
       mailspring:
         "Lies die Post mehrerer Konten in einem schnellen Posteingang.",
-      "code-server": "Führe VS Code in einem Browser-Tab aus.",
+      "code-server": "VS Code als Open Source, grenzenlos anpassbar.",
       zed: "Ein leistungsstarker Open-Source-Code-Editor.",
       ghostty:
         "Ein schnelles, GPU-beschleunigtes Terminal mit nativer Oberfläche.",
@@ -1387,20 +1395,31 @@ const deDE = {
   },
   homepage: {
     hero: {
-      title: "Das Framework für agentische Anwendungen",
+      title: "Das Framework für Apps, die sich jedem Nutzer anpassen",
       bodyLine1:
-        "Entwickle autonome Agenten mit intuitiven Benutzeroberflächen.",
+        "Mit Mods können alle jeden Teil deiner App für sich anpassen.",
       bodyLine2: "Bring dein eigenes LLM mit. Deploye überall.",
       tryAnApp: "App ausprobieren",
     },
     install: {
       copyCommand: "Installationsbefehl kopieren",
     },
+    mods: {
+      title: "Mit Mods alles personalisieren",
+      body: "Teile den Code deiner App, dann können andere ihr Aussehen ändern, sie umbauen und Funktionen hinzufügen, an die du nie gedacht hast. Dafür beschreiben sie einem KI-Agenten, was sie möchten, oder fügen einen Mod von jemand anderem hinzu. Ein Mod ändert den Code der App selbst, deshalb lässt sich jeder Teil anpassen.",
+      link: "So erstellst du einen Mod",
+      original: "Die ursprüngliche Kalender-App",
+      versions: {
+        family: "Kalender für eine Familie",
+        freelancer: "Kalender für Freiberufler",
+        day: "Kalender für jeweils einen Tag",
+      },
+    },
     actions: {
       title: "Eine Action treibt jede Oberfläche an",
       bodyLine1: "Definiere eine Fähigkeit einmal mit defineAction().",
       bodyLine2:
-        "Dein Agent, deine React-UI, HTTP-Clients und Integrationen verwenden denselben Code.",
+        "Dein Agent, die UI, HTTP-Clients und Integrationen verwenden denselben Code.",
       diagramAlt:
         "Eine Action treibt UI, MCP, Agent-Chat, A2A, HTTP API und CLI an",
     },
@@ -1408,8 +1427,8 @@ const deDE = {
       title: "Alles, was dein Agent braucht",
       body: "UI, Kontext, Daten, Berechtigungen und Infrastruktur, bereits miteinander verbunden.",
       pillars: {
-        reactUi: {
-          title: "React UI",
+        screens: {
+          title: "Vollständige App-UI",
           body: "Gib Nutzern vertraute Bildschirme zum Durchsuchen, Bearbeiten und Prüfen von Arbeit.",
         },
         agentChat: {
@@ -1442,24 +1461,21 @@ const deDE = {
         },
         sharing: {
           title: "Teilen und Berechtigungen",
-          body: "Kontrolliere, wer jede Ressource ansehen, kommentieren, bearbeiten oder verwalten darf.",
+          body: "Kontrolliere, wer Geteiltes ansehen, kommentieren, bearbeiten oder verwalten darf.",
         },
       },
     },
     stack: {
       title: "Bring deinen eigenen Stack mit",
-      body: "Agent-Native ist Open-Source-TypeScript. Wähle dein Modell, deine Datenbank und dein Hosting und behalte den Anwendungscode in deinem Repository.",
-      exploreApps: "Mit Agent-Native gebaute Apps entdecken",
+      body: "Agent-Native ist Open-Source-TypeScript. Wähle dein Modell, deine PostgreSQL-Datenbank und dein Hosting und behalte den Anwendungscode in deinem Repository.",
+      integrations: "Alle Integrationen ansehen",
     },
     showcase: {
-      title: "Echte Apps mit Agent-Native",
-      body: "Open-Source-Agent-Native-Apps, die du kostenlos nutzen oder grenzenlos anpassen kannst.",
-      browseApps: "Apps durchsuchen",
       scrollLeft: "Apps nach links scrollen",
       scrollRight: "Apps nach rechts scrollen",
     },
     bottomCta: {
-      title: "Baue deinen ersten Agenten mit einer UI",
+      title: "Baue deine erste App",
       body: "Agent und UI nutzen dieselben Funktionen. Bring dein eigenes LLM mit und deploye überall.",
     },
     footer: {
@@ -1842,7 +1858,7 @@ const deDE = {
       faq: {
         question1: "Was ist Agent-Native Calendar?",
         answer1:
-          "Agent-Native Calendar ist ein kostenloser Open-Source-KI-Planungsassistent, der sich mit Google Calendar verbindet. Nutze einen KI-Agenten, um Termine zu verwalten und Besprechungstermine zu finden, oder teile Buchungslinks, damit andere Termine bei dir vereinbaren können.",
+          "Die Vorlage Agent-Native Calendar ist kostenlos und Open Source. Sie ist ein KI-Planungsassistent, der sich mit Google Calendar verbindet. Nutze einen KI-Agenten, um Termine zu verwalten und Besprechungstermine zu finden, oder teile Buchungslinks, damit andere Termine bei dir vereinbaren können.",
         question2: "Welche Kalender kann ich verbinden?",
         answer2:
           "Verbinde mehrere Google-Konten, um ihre Termine gemeinsam anzuzeigen. Neue und aktualisierte Termine werden in den Hauptkalender des ausgewählten Kontos geschrieben. Du kannst außerdem schreibgeschützte ICS- oder Webcal-Feeds anzeigen; das sind keine zweiseitigen Outlook- oder Apple-Calendar-Integrationen. Freigegebene Google-Kalender sind schreibgeschützt.",
@@ -2135,10 +2151,6 @@ const deDE = {
       teammatesLine:
         "Deine Teammitglieder können sich dieselbe Aufnahme im Player ansehen.",
       teammatesLinkLabel: "Leitfaden zum Teilen mit Agenten lesen",
-      seeInActionHeading: "Clips in Aktion sehen",
-      seeInActionBody:
-        "Sieh dir Clips im Einsatz an – von der Aufnahme eines Browser-Workflows bis dazu, einem KI-Agenten eine Aufgabe zu zeigen.",
-      watchClipLabel: "Clip ansehen",
       finalCtaHeading: "Setze deinen nächsten Clip ein",
       finalCtaBody:
         "Nimm eine Erklärung auf oder bring einen geteilten Clip zu deinem KI-Agenten.",
@@ -2728,7 +2740,7 @@ const deDE = {
       faq: {
         question1: "Was ist Agent-Native Mail?",
         answer1:
-          "Agent-Native Mail ist ein kostenloser, quelloffener E-Mail-Client für Gmail mit einem KI-E-Mail-Assistenten. Lies und durchsuche Nachrichten, fasse Unterhaltungen zusammen, entwirf Antworten und organisiere deine E-Mails über den Posteingang oder deinen KI-Agenten.",
+          "Die Vorlage Agent-Native Mail ist kostenlos und Open Source. Sie ist ein E-Mail-Client für Gmail mit einem KI-E-Mail-Assistenten. Lies und durchsuche Nachrichten, fasse Unterhaltungen zusammen, entwirf Antworten und organisiere deine E-Mails über den Posteingang oder deinen KI-Agenten.",
         question2: "Funktioniert Mail mit meinem bestehenden Gmail-Konto?",
         answer2:
           "Ja. Verbinde dein bestehendes Gmail-Konto, um E-Mails über Mail zu lesen und zu senden. Du kannst mehrere Gmail-Konten verbinden und kontoübergreifend suchen. Mail stellt keine neue E-Mail-Adresse bereit und unterstützt derzeit Gmail statt Outlook oder anderer E-Mail-Anbieter.",
@@ -3182,13 +3194,13 @@ const deDE = {
     getVia: "Über Agent-Native laden",
     standard: "Lieber die Standardversion?",
     downloadFrom: "Von {{host}} herunterladen",
-    openListing: "{{app}} im Store ansehen",
+    openListing: "Seite von {{app}} ansehen",
     backHere: "Komm dann hierher zurück.",
     chooseInstaller: "Installationsprogramm wählen",
     openInstaller: "Agent-Native installieren",
     continueApp: "Mit {{app}} fortfahren",
     returnHere:
-      "Wähle im Store auf der Seite von {{app}} „Laden“, um die App zu installieren.",
+      "Wähle auf der Seite von {{app}} „Laden“, um die App zu installieren.",
     openApp: "{{app}} in Agent-Native öffnen",
     otherDownloads: "Weitere Downloads",
     chooseMac:
@@ -3206,7 +3218,7 @@ const deDE = {
     emailLimit: "Zu viele Anfragen. Bitte versuche es später erneut.",
     emailAddress: "E-Mail-Adresse",
     afterInstall: "Nach der Installation",
-    findApp: "{{app}} im Store finden",
+    findApp: "{{app}} in Apps & Mods finden",
     notAvailable: "Nicht verfügbar",
     cached: "Gespeicherte Version {{version}}.",
     getNotified: "Benachrichtigen lassen",
@@ -3726,7 +3738,7 @@ const deDE = {
     workspaceGovernance: "Workspace-Governance",
     recurringJobs: "Wiederkehrende Jobs",
     automations: "Automatisierungen",
-    extensions: "Erweiterungen",
+    modYourApp: "Eigene App modden",
     dataPrograms: "Datenprogramme",
     multiAppWorkspaces: "Multi-App-Workspaces",
     onboardingApiKeys: "Onboarding und API-Schlüssel",
@@ -3843,7 +3855,7 @@ const deDE = {
     intro:
       "Installiere kostenlose Open-Source-Apps und ändere sie mit deinem eigenen KI-Agent oder mit Mods aus der Community.",
     explore: "Apps entdecken",
-    heroVideo: "Agent-Native Desktop mit dem Store neben einem Agent-Chat",
+    heroVideo: "Agent-Native Desktop mit Apps & Mods neben einem Agent-Chat",
     frictionTitle: "Mach die App zu deiner. Halte sie aktuell.",
     frictionBody:
       "KI-Agents können den Code bearbeiten, aber Einrichtung, Builds und Updates bleiben an dir hängen.",
@@ -3861,8 +3873,7 @@ const deDE = {
     pick: "Auswählen",
     prompt: "Beschreiben",
     use: "Nutzen",
-    appsTitle:
-      "Ein ganzer Store voller kostenloser, unbegrenzt anpassbarer Apps.",
+    appsTitle: "Kostenlose, unbegrenzt anpassbare Apps.",
     appsBody:
       "Skizziere einen Entwurf, bearbeite Fotos, schreibe Code oder surfe im Web.",
     subscriptionTitle: "Nutze dein bestehendes Abo",

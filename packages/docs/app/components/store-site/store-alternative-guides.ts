@@ -130,7 +130,7 @@ const guides: Partial<Record<string, Reading>> = {
       immich: {
         fit: "Browse photos and videos stored on your computer.",
         detail:
-          "The Store library runs on Linux x64 with Docker. Upload copies of photos and videos to browse them locally. Keep the originals and a separate backup.",
+          "The Agent-Native version runs on Linux x64 with Docker. Upload copies of photos and videos to browse them locally. Keep the originals and a separate backup.",
       },
     },
     notes: [
@@ -272,7 +272,7 @@ const guides: Partial<Record<string, Reading>> = {
       {
         title: "Can you export for free?", // i18n-ignore: English editorial edition only.
         detail:
-          "Yes. We exported MP4 and MOV files from FilmCraft 0.21.1 for Mac without signing in or paying. Our earlier test of the original web release produced MOV files but failed to export MP4. We haven’t tested the packaged Store download.",
+          "Yes. We exported MP4 and MOV files from FilmCraft 0.21.1 for Mac without signing in or paying. Our earlier test of the original web release produced MOV files but failed to export MP4. We haven’t tested the packaged Agent-Native version.",
         label: "FilmCraft caption and export checks", // i18n-ignore: English editorial edition only.
         url: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/README.md#filmcraft-0211",
       },

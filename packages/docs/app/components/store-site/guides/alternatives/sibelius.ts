@@ -8,36 +8,29 @@ export const sibeliusAlternatives: AlternativesGuide = {
     "Choose MuseScore Studio if you teach, arrange for a school or community group, or write for more than eight staves without wanting to pay for it. **Stay with Sibelius if a publisher, copyist or ensemble expects Sibelius files**, or your parts are already approved and in rehearsal.",
   original: {
     intro:
-      "Sibelius is Avid’s notation software, used to write, print and hand out sheet music. **Its strength is a working habit**: number pad, keyboard, next bar, without your hands ever leaving home.",
+      "Sibelius is Avid’s notation software. **You can change the full score and keep the players’ parts linked to it.** Which parts you can edit depends on your edition.",
     slides: [
       {
         src: "/store-preview/guides/sibelius-alternatives/sibelius-ultimate-main.webp",
         alt: "Sibelius Ultimate with a score for two guitars open, showing notes and tablature under the Notations tools",
         caption:
-          "Two guitar parts in Sibelius Ultimate, the paid edition with the most features. This is Avid’s own picture. Sibelius is a trademark of Avid, which has no connection to this guide.",
+          "Two guitar parts in Sibelius Ultimate, the paid edition with the most features. Sibelius is a trademark of Avid, which has no connection to this guide.",
         source:
           "https://resources.avid.com/SupportFiles/Sibelius/2025.10/Whats_New_in_Sibelius.pdf",
       },
     ],
     review: {
       intro:
-        "Sibelius works on the score as a finished page. You type or play the notes, and it keeps the page and the players’ parts up to date around you. It rewards people who stay with it, and the licensing can test their patience.",
+        "If the conductor wants a change on the morning of a concert, you can make it in the score and check the affected parts. Avid’s guide lists the most control over those parts in Sibelius Ultimate.",
       good: [
         "**It copes with last-minute changes.** A composer took four full-length musicals to the stage with it, through constant rewrites in rehearsal.",
-        "**It feels natural once you know it.** One person took a long time to get used to it and now doesn’t want to learn anything else.",
+        "**You can plan turns around rests.** Avid’s guide says Sibelius Ultimate can place a page break where the player has time to turn and print a warning for a difficult turn.",
       ],
       bad: [
-        "**Getting into your own copy can be the hard part.** One subscriber of several years couldn’t get Avid Link, the app that handles licenses, to accept their activation ID.",
-        "**Scores with more than eight staves cost money to edit.** Avid’s guide says the free edition opens bigger scores, but only to read. It can’t export MusicXML or PDF either, so save those copies before a paid plan ends.",
-        "**A new computer can force a decision.** One person couldn’t put their old version on theirs, and moved to MuseScore Studio instead of subscribing.",
+        "**Sibelius First stops at eight staves.** Editing a larger ensemble score takes a paid edition.",
+        "**Moving your work takes planning.** First can open MusicXML but can’t export it. Save a MusicXML copy in Artist or Ultimate while you still have access.",
       ],
       quotes: [
-        {
-          kind: "good",
-          text: "I've tried many other IDEs (MuseScore, Finale, etc) and Sibelius is the most flexible with the most intuitive interface IMO.",
-          source: "Bluesky, 2025, after trying MuseScore and Finale",
-          url: "https://bsky.app/profile/lillypip.bsky.social/post/3lxxe3qvjnc2i",
-        },
         {
           kind: "good",
           text: "Sibelius was wonderful to use during those rigorous rehearsal schedules.",
@@ -50,42 +43,26 @@ export const sibeliusAlternatives: AlternativesGuide = {
           source: "Hacker News, 2024, after years with Finale",
           url: "https://news.ycombinator.com/item?id=41364103",
         },
-        {
-          kind: "bad",
-          text: "It is shocking that your product is this dysfunctional.",
-          source: "Bluesky, 2026, on activating it",
-          url: "https://bsky.app/profile/andrewrbutler.bsky.social/post/3mcnf7w3ftk2k",
-        },
-        {
-          kind: "bad",
-          text: "Also the multiple accounts that you need to have is just annoying as hell…",
-          source: "Bluesky, 2026, on Avid",
-          url: "https://bsky.app/profile/trombonafide.bsky.social/post/3mgw2bimaqs2f",
-        },
       ],
       link: ["Visit Sibelius", "https://www.avid.com/sibelius"],
       questions: [
         {
-          q: "Is Sibelius on the iPad good enough by itself?",
-          a: "**It depends on the job.** Two reviewers found it useful for first drafts or for putting in notes on the go. Crashes and lost work are the most common complaint in the reviews we read, so keep the computer version for anything that matters.",
+          q: "Can I send a score to a player who uses MuseScore Studio?",
+          a: "**Send MusicXML if they need to edit it.** Avid lists MusicXML export in Artist and Ultimate. Include a printout or PDF as a reference for the spacing and page breaks.",
           sources: [
             [
-              "US reviews of the iPhone and iPad app",
-              "https://apps.apple.com/us/app/id1503221259?see-all=reviews",
-            ],
-            [
-              "UK reviews of the iPhone and iPad app",
-              "https://apps.apple.com/gb/app/id1503221259?see-all=reviews",
+              "Avid’s guide to Sibelius editions",
+              "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=16",
             ],
           ],
         },
         {
           q: "Is Sibelius easier to use than MuseScore Studio?",
-          a: "**It depends on what you learned first.** One person who tried both finds Sibelius more intuitive. Another copied out more than 1,600 pages in Sibelius and wished they’d used MuseScore Studio, which they found easier and cleaner.",
+          a: "**It depends on what you know.** One longtime Finale user found Sibelius easier than Finale. Someone who digitized family sheet music in Sibelius later wished they’d chosen MuseScore.",
           sources: [
             [
-              "A user who prefers Sibelius",
-              "https://bsky.app/profile/lillypip.bsky.social/post/3lxxe3qvjnc2i",
+              "A former Finale user on Sibelius",
+              "https://news.ycombinator.com/item?id=41364103",
             ],
             [
               "A user who regrets choosing Sibelius",
@@ -122,23 +99,17 @@ export const sibeliusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "With MuseScore Studio you get the whole app for nothing, so a class or a choir can all use the same one. You put in notes with the mouse, the keyboard or a piano, and hear them straight back. If you’re coming from Sibelius, give your fingers a few weeks.",
+          "In MuseScore Studio, the conductor and the players can all use the same free app. Open a part in its own tab and check where that player will have to turn the page.",
         good: [
-          "**It holds up over years of work.** One teacher had used it daily for a decade. Another musician’s symphony orchestra used it for its sheet music.",
-          "**The free sounds are worth having.** A game maker used them for their music and found them convincing.",
-          "**You can turn a score into a video.** One composer used the new video export for a finished piece, with no extra steps.",
+          "**A change in the score reaches the parts.** We made all four players’ parts from Beethoven’s Grosse Fuge and could switch from the score to the cello part in a tab.",
+          "**You can hand out the parts in one go.** The MuseScore handbook explains how to export each part as a separate PDF without a subscription.",
+          "**You hear the notes as you enter them.** One musician singled out the playback and how quickly the notes appeared on the page.",
         ],
         bad: [
-          "**It’s strict about full bars.** Every bar has to add up, and adding a note doesn’t push the rest of the music along. Two people we read sketch in Guitar Pro first and finish in MuseScore Studio.",
-          "**The better sounds need a second app.** On Windows and Mac, the ones called MuseSounds come through Muse Hub. In 2024, one person said something went wrong at every update, though they got it working again.",
+          "**Sketching can feel rigid.** One musician found it hard to experiment while keeping the right number of beats in every bar.",
+          "**The page turns need your attention.** The Check page turns mod points out short rests. You decide where to move the breaks in each part.",
         ],
         quotes: [
-          {
-            kind: "good",
-            text: "Just as easy to use as any of the big paid notation software while also being completely free.",
-            source: "Bluesky, 2025, from a former Finale user",
-            url: "https://bsky.app/profile/jamesareillymusic.bsky.social/post/3lfzshx5sds2h",
-          },
           {
             kind: "good",
             text: "I've considered using Lilypond, but I really like the autoplay feature in Musescore, as well as the lack of delay between placing notes and seeing the result.",
@@ -146,42 +117,26 @@ export const sibeliusAlternatives: AlternativesGuide = {
             url: "https://news.ycombinator.com/item?id=48905377",
           },
           {
-            kind: "good",
-            text: "Found I preferred it (not just because it was free!)",
-            source: "Bluesky, 2025, after Sibelius and Finale",
-            url: "https://bsky.app/profile/girlinbluemusic.bsky.social/post/3lf4n7gt6xc2h",
-          },
-          {
             kind: "bad",
-            text: "Visually it looks fine, industry standard, but note entry and editing is weirdly cumbersome.",
-            source: "Bluesky, 2026, after three other programs",
-            url: "https://bsky.app/profile/iamed2.bsky.social/post/3mo7xht2vj22x",
-          },
-          {
-            kind: "bad",
-            text: "every update something goes wrong…",
-            source: "Bluesky, 2024, on Muse Hub",
-            url: "https://bsky.app/profile/weikie.bsky.social/post/3lbrkx5gr622q",
+            text: "…muse score is incredibly stubborn about making sure that you have exactly the number of notes and durations in each bar.",
+            source: "Hacker News, 2022",
+            url: "https://news.ycombinator.com/item?id=33992469",
           },
         ],
         questions: [
           {
             q: "Is MuseScore Studio really free?",
-            a: "**Yes, all of it.** The subscription people complain about belongs to musescore.com, a website for sharing and downloading scores. You don’t need it to write, print or export your own.",
+            a: "**Yes, all of it.** musescore.com is a separate website for sharing and downloading scores. You don’t need it to write, print or export your own.",
             sources: [
               [
                 "MuseScore Studio on GitHub",
                 "https://github.com/musescore/MuseScore/blob/v4.7.8/README.md",
               ],
-              [
-                "A musescore.com customer",
-                "https://bsky.app/profile/icepr1ncess.bsky.social/post/3n3muz7trqk22",
-              ],
             ],
           },
           {
             q: "Can I work with someone who still uses Sibelius?",
-            a: "**Yes, but agree on who keeps the main copy.** You’d trade MusicXML files. The free Sibelius can open one, but they need a paid edition to send you one. One person says going back and forth between the two went badly. Send the notes across once and do the layout in one app.",
+            a: "**Agree on who keeps the main copy.** Avid says Sibelius First can read MusicXML, but sending it back requires Artist or Ultimate. One musician reported trouble moving a score both ways. Do the final layout in one app and share the printed parts.",
             sources: [
               [
                 "Avid’s guide to what each edition can export",

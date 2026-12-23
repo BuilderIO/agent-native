@@ -80,7 +80,7 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           token: ${{ steps.app-token.outputs.token }}
@@ -102,7 +102,7 @@ jobs:
             --arg repo "$REPO" \
             --arg head "$HEAD_SHA" \
             '.state == "open" and .draft == false and
-              .user.login == "builder-io-integration[bot]" and
+              (.user.login == "builder-io-integration[bot]" or .user.login == "builderio-ci[bot]") and
               .head.ref == "changeset-release/main" and
               .head.repo.full_name == $repo and
               .head.sha == $head and
@@ -275,7 +275,7 @@ jobs:
             --arg repo "$REPO" \
             --arg head "$HEAD_SHA" \
             '.state == "open" and .draft == false and
-              .user.login == "builder-io-integration[bot]" and
+              (.user.login == "builder-io-integration[bot]" or .user.login == "builderio-ci[bot]") and
               .head.ref == "changeset-release/main" and
               .head.repo.full_name == $repo and
               .head.sha == $head and
@@ -301,7 +301,7 @@ jobs:
             --arg repo "$REPO" \
             --arg head "$HEAD_SHA" \
             '.state == "open" and .draft == false and
-              .user.login == "builder-io-integration[bot]" and
+              (.user.login == "builder-io-integration[bot]" or .user.login == "builderio-ci[bot]") and
               .head.ref == "changeset-release/main" and
               .head.repo.full_name == $repo and .head.sha == $head and
               .base.ref == "main" and .base.repo.full_name == $repo' <<< "$pull_request" >/dev/null; then

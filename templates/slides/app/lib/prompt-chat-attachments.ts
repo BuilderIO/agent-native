@@ -1,6 +1,7 @@
 import {
   AGENT_PROMPT_MAX_TEXT_FILE_BYTES,
   isInlineableAgentPromptFile,
+  isPastedTextFile,
 } from "@agent-native/toolkit/composer";
 
 import type { UploadedImageAgentOptions } from "@/lib/create-deck-generation";
@@ -39,7 +40,7 @@ export async function createPromptChatAttachments(
         : attachment.file?.name;
     if (!name) continue;
 
-    if (name.startsWith("pasted-text-")) {
+    if (isPastedTextFile(attachment.file)) {
       let text: string | undefined;
       try {
         text = await attachment.file?.text();

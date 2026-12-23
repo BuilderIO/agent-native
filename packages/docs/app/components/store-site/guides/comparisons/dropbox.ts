@@ -16,34 +16,37 @@ export const dropbox: GuideData = {
           "https://www.dropbox.com/features/sync",
           "https://docs.syncthing.net/users/faq.html",
         ],
-        tested: [1],
         note: "",
       },
       {
         id: "a-download-link-for-anyone",
         name: "A download link for anyone",
         values: ["verified", "missing"],
-        sources: ["https://help.dropbox.com/share/share-outside-dropbox", ""],
-        tested: [1],
-        note: "",
+        sources: [
+          "https://help.dropbox.com/share/share-outside-dropbox",
+          "https://github.com/syncthing/syncthing/blob/v2.2.0/README.md",
+        ],
+        note: "Syncthing shares folders between paired devices. A client can’t download a file just by opening a link.",
       },
       {
         id: "earlier-versions-and-deleted-files",
         name: "Earlier versions and deleted files",
         values: ["verified", "partial"],
-        note: "Dropbox: for 30 days or more, depending on the plan. Syncthing: You turn it on, and it saves only changes that come from other devices.",
+        note: "Dropbox: 30 days on Basic. Syncthing: You turn it on, and it saves only changes that come from other devices.",
         sources: [
           "https://help.dropbox.com/delete-restore/version-history-overview",
           "https://docs.syncthing.net/users/versioning.html",
         ],
-        tested: [1],
       },
       {
         id: "files-that-stay-online-until-you-open-them",
         name: "Files that stay online until you open them",
         values: ["verified", "missing"],
-        sources: ["https://help.dropbox.com/sync/make-files-online-only", ""],
-        note: "",
+        sources: [
+          "https://help.dropbox.com/sync/make-files-online-only",
+          "https://docs.syncthing.net/users/contrib.html",
+        ],
+        note: "Syncthing: No online-only files. Synctrain, a separate Mac app, lets you download only the files you choose. We haven’t tried it.",
       },
       {
         id: "iphone-and-ipad-app",
@@ -69,7 +72,10 @@ export const dropbox: GuideData = {
         id: "files-stay-off-a-companys-servers",
         name: "Files stay off a company’s servers",
         values: ["missing", "verified"],
-        sources: ["", "https://syncthing.net/"],
+        sources: [
+          "https://help.dropbox.com/security/physical-location-data-storage",
+          "https://syncthing.net/",
+        ],
         note: "",
       },
       {
@@ -101,15 +107,16 @@ export const dropbox: GuideData = {
           "https://help.dropbox.com/sync/selective-sync-overview",
           "https://docs.syncthing.net/users/ignoring.html",
         ],
-        tested: [1],
       },
       {
         id: "work-offline",
         name: "Work offline",
         values: ["verified", "verified"],
-        sources: ["https://help.dropbox.com/sync/access-files-offline", ""],
-        tested: [1],
-        note: "",
+        sources: [
+          "https://help.dropbox.com/sync/access-files-offline",
+          "https://docs.syncthing.net/users/faq.html",
+        ],
+        note: "Syncthing keeps a local copy. You can work on it offline and sync changes when the devices reconnect.",
       },
       {
         id: "share-without-letting-others-make-changes",
@@ -120,7 +127,6 @@ export const dropbox: GuideData = {
           "https://help.dropbox.com/share/share-outside-dropbox",
           "https://docs.syncthing.net/users/foldertypes.html",
         ],
-        tested: [1],
       },
     ],
   },
@@ -155,7 +161,7 @@ export const dropbox: GuideData = {
     {
       name: "Syncthing",
       love: "**Years of quiet service.** Several people have kept it running for years without trouble.",
-      miss: "**Something to fill the gap when devices sleep.** Editing the same note in two places also leaves extra copies to sort out.",
+      miss: "**Something to fill the gap when devices sleep.** Editing the same note in two places can also leave an extra copy to sort out.",
       quotes: [
         {
           text: "about 10 years and it has worked great",
@@ -168,7 +174,7 @@ export const dropbox: GuideData = {
           href: "https://news.ycombinator.com/item?id=32706097",
         },
         {
-          text: "I have regular conflicts which i just deal with manually",
+          text: "i have regular conflicts which i just deal with manually",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=37253055",
         },
@@ -178,31 +184,31 @@ export const dropbox: GuideData = {
   questions: [
     [
       "Is it safe to rely on?",
-      "Dropbox protects you from most accidents without being asked. **Deleted files wait 30 days on Basic and Plus**, 180 days on Professional and Standard, and a year on the larger team plans.\n\nSyncthing starts with no safety net. **Delete a photo on one computer and it disappears from the others too.** Turn on file versioning for every folder that matters, on every device, before you add anything. Then remember where to look: the computer where you deleted a file keeps no copy, but the others do if versioning is on there.\n\nNeither one replaces a real backup. If you leave Dropbox, set one up on the same day.",
+      "Dropbox says **the free Basic plan keeps deleted files for 30 days.**\n\nSyncthing’s guide warns that **deleting a photo can remove it from the other computers too.** Turn on versioning for each folder you want to protect. Look for a recovery copy on a device that received the deletion. The device where you deleted the file won’t save one.\n\nNeither one replaces a real backup. If you leave Dropbox, set one up on the same day.",
       "Syncthing’s guide to file versioning",
       "https://docs.syncthing.net/users/versioning.html",
     ],
     [
       "What do they cost?",
-      "Dropbox Basic is free, with 2 GB for three devices. Plus has 2 TB for one person at $9.99 a month paid yearly, or $11.99 paid monthly. Standard starts at 3 TB for a team, at $15 a person each month, paid yearly.\n\nSyncthing is free for any use. **The real cost is a computer that stays on**, if you want your devices to catch up at any hour. An old laptop or a small home server will do.",
+      "Dropbox Basic is free, with 2 GB. Plus has 2 TB for one person, at US$9.99 a month paid yearly or US$11.99 paid monthly.\n\nSyncthing is free for any use. **The real cost is a computer that stays on**, if you want your devices to catch up at any hour. An old laptop or a small home server will do.",
       "Dropbox plans",
       "https://www.dropbox.com/plans",
     ],
     [
-      "Does Syncthing work when my other computer is off?",
-      "Not until it’s back on. Changes wait, then move once both devices are online.",
+      "Can I edit files while my other computer is off?",
+      "Yes. You can edit the local copy. With just two computers, Syncthing waits until both are connected to pass along your edits.",
       "Syncthing’s FAQ",
       "https://docs.syncthing.net/users/faq.html",
     ],
     [
       "Can I send someone a file with Syncthing?",
-      "Only if they install it and you pair your devices. For a one-off file, use a link from Dropbox or a similar service.",
-      "Syncthing’s FAQ",
-      "https://docs.syncthing.net/users/faq.html",
+      "Syncthing’s setup guide says you both need to add each other’s device IDs and share a folder. For a one-off file, a Dropbox link saves the recipient those steps.",
+      "Syncthing’s setup guide",
+      "https://docs.syncthing.net/intro/getting-started.html",
     ],
     [
       "Can other people see my files?",
-      "Not from Syncthing’s makers. Files are encrypted between your devices, and each device has to approve the other.",
+      "Syncthing says it encrypts transfers and only shares folders with devices you approve. Anyone who has access to a local copy can still read it.",
       "Syncthing",
       "https://syncthing.net/",
     ],
@@ -214,7 +220,7 @@ export const dropbox: GuideData = {
     ],
     [
       "What happens if I edit the same file on two devices?",
-      "Syncthing keeps both. The older one gets “sync-conflict” in its name, and you decide which to keep. Dropbox makes a conflicted copy in the same situation.",
+      "Syncthing’s documentation says it keeps both copies and puts “sync-conflict” in one filename. Compare the two and decide which changes to keep. Dropbox also describes how conflicting edits can leave you with two copies.",
       "How Syncthing handles conflicts",
       "https://docs.syncthing.net/users/syncing.html",
     ],
@@ -226,7 +232,7 @@ export const dropbox: GuideData = {
     ],
   ],
   takeaway:
-    "Stay with Dropbox if clients open your links, you work from borrowed computers, or you want deleted files rescued without thinking about it.\n\nSwitch to Syncthing if it’s mostly you and your own computers, privacy matters to you, and something at home can stay on.\n\nLook at Nextcloud if you want links and an online copy, and can run a server yourself. It isn’t in our Store and we haven’t graded it.\n\nUse both if that sounds like most of your files but not all of them. **A free Dropbox account for links, with Syncthing for the heavy folders, can end the subscription without ending the convenience.**",
+    "Stay with Dropbox if clients open your links, you work from borrowed computers, or you want deleted files rescued without thinking about it.\n\nSwitch to Syncthing if it’s mostly you and your own computers, privacy matters to you, and something at home can stay on.\n\nLook at Nextcloud if you want links and an online copy, and can run a server yourself. It isn’t in Apps & Mods and we haven’t graded it.\n\nUse both if that sounds like most of your files but not all of them. **A free Dropbox account for links, with Syncthing for the heavy folders, can end the subscription without ending the convenience.**",
   method:
-    "Last updated December 2026. We used Syncthing 2.2 as three separate devices on one Mac. We haven’t used Dropbox, so its answers come from its own help and pricing pages.\n\nCompatibility. Doesn’t apply. Both apps keep ordinary files in sync, so there’s nothing to convert.",
+    "We removed Dropbox’s Development grade because we couldn’t confirm whether its file sync app changed in July, August or September.\n\nLast updated December 2026. We based the feature table on Syncthing’s documentation and Dropbox’s help and pricing pages. We drew on user reports for what happens when devices are offline or two people edit the same file.",
 };

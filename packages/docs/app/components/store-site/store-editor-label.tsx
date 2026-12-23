@@ -9,7 +9,6 @@ const aliases: Partial<Record<string, string>> = {
   "Photoshop desktop": "Photoshop",
   Mermaid: "Mermaid Live Editor",
   ONLYOFFICE: "ONLYOFFICE Document Editor",
-  "code-server (browser editor)": "VS Code (OSS)",
 };
 
 export function EditorLabel({

@@ -2,14 +2,14 @@
 export const documentChoices = {
   word: {
     title: "WordCraft vs Microsoft Word", // i18n-ignore: English editorial edition only.
-    lead: "Use WordCraft to write reports, review comments and send a finished PDF. If three people need to edit one live document, or a client needs every tracked change back in Word, keep that file in Word.",
+    lead: "Use WordCraft to write reports and review comments. If three people need to edit one live document, or a client needs every tracked change back in Word, keep that file in Word.",
     prompt:
       "Before I send a draft, list unresolved comments and jump to each one when I click it.",
     columns: ["WordCraft", "Microsoft Word"],
     rows: [
       [
         "Drafting a report",
-        "Open a DOCX, use styles and references, then **export a PDF**. You can also open and save Markdown.",
+        "Open a DOCX, use styles and references, then **save a copy**. You can also open and save Markdown.",
         "**Use desktop Word for the final layout** if the recipient will open and print the DOCX in Word. Check page breaks with the same fonts installed.",
       ],
       [

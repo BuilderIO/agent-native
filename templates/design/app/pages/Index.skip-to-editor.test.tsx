@@ -6,6 +6,8 @@ import { createRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { sendToDesignAgentChat } from "@/lib/agent-chat";
+
 import Index from "./Index";
 
 const mocks = vi.hoisted(() => ({
@@ -754,6 +756,40 @@ describe("Index skip to editor", () => {
     expect(mocks.createDesign).not.toHaveBeenCalled();
   });
 
+  it("forwards image payloads with attachment-only full-app handoffs", async () => {
+    mocks.anStudio = true;
+    await act(async () => root.render(<Index />));
+    const imageData = "data:image/png;base64,AQID";
+    await act(async () => {
+      await mocks.promptProps?.onSubmit(
+        "",
+        [
+          {
+            path: "/u/spec.txt",
+            originalName: "spec.txt",
+            filename: "spec.txt",
+            type: "text/plain",
+            size: 10,
+            textContent: "Build a companion app",
+          },
+          {
+            path: "/u/reference.png",
+            originalName: "reference.png",
+            filename: "reference.png",
+            type: "image/png",
+            size: 10,
+            dataUrl: imageData,
+          },
+        ],
+        {},
+      );
+    });
+
+    expect(vi.mocked(sendToDesignAgentChat)).toHaveBeenCalledWith(
+      expect.objectContaining({ images: [imageData] }),
+    );
+  });
+
   it("does not offer a full-app mode when the lab is enabled", async () => {
     mocks.fullAppBuilding = true;
     await act(async () => root.render(<Index />));
@@ -966,6 +1002,37 @@ describe("Index skip to editor", () => {
     expect(mocks.writePendingGeneration).not.toHaveBeenCalled();
     expect(mocks.navigate).toHaveBeenCalledWith("/design/copied-design");
     expect(shouldClose).toBe(false);
+  });
+
+  it("keeps attachment-only files pending when copying a template", async () => {
+    const file = {
+      path: "brief.pdf",
+      originalName: "brief.pdf",
+      filename: "brief.pdf",
+      type: "application/pdf",
+      size: 100,
+      textContent: "Build a page from this brief.",
+    };
+    await act(async () => {
+      mocks.promptProps?.onTemplateChange("saved-template");
+    });
+    await act(async () => {
+      await mocks.promptProps?.onSubmit(
+        "Use the attached context.",
+        [file],
+        {},
+      );
+    });
+
+    expect(mocks.writePendingGeneration).toHaveBeenCalledWith(
+      "copied-design",
+      expect.objectContaining({
+        prompt: "Use the attached context.",
+        files: [file],
+        templateId: "saved-template",
+        templateBaselineFiles: [{ id: "file-1", contentHash: "baseline" }],
+      }),
+    );
   });
 
   it("keeps the template-copy retry identity stable across a lost response", async () => {
@@ -1616,6 +1683,58 @@ describe("home funnel tracking", () => {
     });
     expect(mocks.navigate).toHaveBeenCalledWith("/design/design-1");
     mocks.trackDesignRelay.mockReset();
+  });
+});
+
+describe("a full app started from attachments alone", () => {
+  it("hands the agent the images, chosen model and context beside the document", async () => {
+    mocks.anStudio = true;
+    await act(async () => root.render(<Index />));
+    const image = "data:image/png;base64,aGVsbG8=";
+    const upload = (name: string, type: string, extra: object) => ({
+      path: name,
+      originalName: name,
+      filename: name,
+      type,
+      size: 10,
+      ...extra,
+    });
+
+    await act(async () => {
+      await mocks.promptProps?.onSubmit(
+        "Use the attached context.",
+        [
+          upload("brief.pdf", "application/pdf", {
+            textContent: "Build an app like the screenshot.",
+          }),
+          upload("screen.png", "image/png", { dataUrl: image }),
+        ],
+        {
+          model: "chosen-model",
+          engine: "chosen-engine",
+          effort: "high",
+          contextItems: [
+            { key: "site", title: "Site", context: "Match example.test" },
+          ],
+        },
+      );
+    });
+
+    expect(sendToDesignAgentChat).toHaveBeenCalledWith(
+      expect.objectContaining({
+        images: [image],
+        model: "chosen-model",
+        engine: "chosen-engine",
+        effort: "high",
+        context: expect.stringContaining("1 visual reference image(s)"),
+      }),
+    );
+    expect(sendToDesignAgentChat).toHaveBeenCalledWith(
+      expect.objectContaining({
+        context: expect.stringContaining("Match example.test"),
+      }),
+    );
+    expect(mocks.createDesign).not.toHaveBeenCalled();
   });
 });
 

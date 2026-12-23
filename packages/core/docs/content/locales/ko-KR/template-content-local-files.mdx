@@ -128,15 +128,13 @@ npx @agent-native/core@latest content .
           }
         }
       ],
-      "components": "components",
-      "extensions": "extensions"
+      "components": "components"
     }
   }
 }
 ```
 
-frontmatter ID는 이름 변경과 이동 시 페이지 정체성을 유지합니다. 로컬
-컴포넌트와 확장은 계속 신뢰할 수 있는 로컬 브리지를 사용합니다.
+frontmatter ID는 이름 변경과 이동 시 페이지 정체성을 유지합니다. 로컬 컴포넌트는 설정한 `components/` 폴더에 그대로 두고 신뢰할 수 있는 로컬 브리지를 통해서만 로드합니다.
 
 ## 로컬 파일 모드에서 마이그레이션
 

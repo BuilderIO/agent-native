@@ -9,105 +9,123 @@ export const syncthing: AppGuide = {
   description:
     "Syncthing suits people who want their own devices kept in step, with no account and no storage bill. Keep Dropbox if you send clients links.",
   intro:
-    "What if your files could follow you everywhere without a subscription, an account or a stranger’s server? Syncthing does that well, as long as one of your devices stays awake. It asks more of you on the first day, and it won’t give you a link to send a client.",
-  edition: "Tested December 2026 · Syncthing 2.2 · Mac",
+    "If you only use Dropbox to keep two computers in sync, Syncthing can do that for free. What happens if you close your laptop before the other computer gets the file?",
+  edition: "Syncthing 2.2.0 on Mac · December 2026",
   choice: "A free, open-source way to keep your own devices in step",
   reason:
     "Syncthing keeps folders the same across your own computers, with no account and no storage bill.",
-  window: {
-    src: "/store-preview/guides/dropbox/syncthing-overview.webp",
-    width: 2400,
-    height: 1500,
-    alt: "Syncthing, three shared folders on a studio Mac, with a laptop and an office server up to date",
-  },
   slides: [
     {
-      src: "/store-preview/guides/dropbox/syncthing-overview.webp",
-      alt: "Syncthing, three shared folders on a studio Mac, with a laptop and an office server up to date",
+      src: "/store-preview/guides/dropbox/syncthing-dec23-folder-cropped.png",
+      width: 1110,
+      height: 864,
+      alt: "Earth from Above in Syncthing, shared with Laptop and marked Up to Date",
       caption:
-        "Syncthing, three shared folders on a studio Mac, with a laptop and an office server up to date",
+        "Syncthing shows which device shares this folder. Studio Mac sends and receives changes here.",
     },
     {
-      src: "/store-preview/guides/dropbox/syncthing-pairing.webp",
-      alt: "Syncthing, adding a device with its ID",
-      caption: "Syncthing, adding a device with its ID",
-    },
-    {
-      src: "/store-preview/guides/dropbox/syncthing-sharing.webp",
-      alt: "Syncthing, choosing which devices get a folder",
-      caption: "Syncthing, choosing which devices get a folder",
-    },
-    {
-      src: "/store-preview/guides/dropbox/syncthing-folder.webp",
-      alt: "Syncthing, the details of one folder",
-      caption: "Syncthing, the details of one folder",
-    },
-    {
-      src: "/store-preview/guides/dropbox/syncthing-ignore.webp",
-      alt: "Syncthing, keeping files out of a folder",
-      caption: "Syncthing, keeping files out of a folder",
-    },
-    {
-      src: "/store-preview/guides/dropbox/syncthing-recent.webp",
-      alt: "Syncthing, every recent change and the device it came from",
-      caption: "Syncthing, every recent change and the device it came from",
-    },
-    {
-      src: "/store-preview/guides/dropbox/syncthing-laptop-away.webp",
-      alt: "Syncthing, the laptop away while the office server stays up to date",
+      src: "/store-preview/guides/dropbox/syncthing-dec23-ignore.png",
+      width: 1800,
+      height: 1330,
+      alt: "Ignore Patterns for the Earth from Above folder, with /Archive and *.tmp on separate lines",
       caption:
-        "Syncthing, the laptop away while the office server stays up to date",
+        "We set ignore rules for one folder on Studio Mac. The Archive subfolder and a .tmp file stayed on that copy.",
     },
     {
-      src: "/store-preview/guides/dropbox/syncthing-restore-deleted.webp",
-      alt: "Syncthing, the deleted photograph waiting on the laptop",
-      caption: "Syncthing, the deleted photograph waiting on the laptop",
-    },
-    {
-      src: "/store-preview/guides/dropbox/syncthing-versions.webp",
-      alt: "Syncthing, an earlier caption file ready to restore",
-      caption: "Syncthing, an earlier caption file ready to restore",
-    },
-    {
-      src: "/store-preview/guides/dropbox/syncthing-versioning.webp",
-      alt: "Syncthing, choosing how long earlier versions are kept",
-      caption: "Syncthing, choosing how long earlier versions are kept",
-    },
-    {
-      src: "/store-preview/guides/dropbox/syncthing-receive-only.webp",
-      alt: "Syncthing, a receive-only copy on the office server, with a stray file and a button to undo it",
+      src: "/store-preview/guides/dropbox/syncthing-dec23-recent.png",
+      width: 1800,
+      height: 816,
+      alt: "Recent changes from Studio Mac, including three entries for Captions.txt and a deletion for Red Dunes.jpg",
       caption:
-        "Syncthing, a receive-only copy on the office server, with a stray file and a button to undo it",
+        "Syncthing shows recent changes from Studio Mac. The three entries for Captions.txt cover the first sync and two later edits.",
+    },
+    {
+      src: "/store-preview/guides/dropbox/syncthing-dec23-versioning.png",
+      width: 1800,
+      height: 1490,
+      alt: "Staggered File Versioning with a maximum age of 365 days and a cleanup interval of 3,600 seconds",
+      caption:
+        "In the staggered versioning settings, we chose a maximum age of 365 days.",
+    },
+    {
+      src: "/store-preview/guides/dropbox/syncthing-dec23-versions.png",
+      width: 1800,
+      height: 820,
+      alt: "Restore Versions lists Captions.txt and Red Dunes.jpg with neither selected",
+      caption:
+        "Restore Versions lists the caption and the deleted JPEG. We didn’t restore either file.",
+    },
+    {
+      src: "/store-preview/guides/dropbox/syncthing-dec23-receive-only.png",
+      width: 1110,
+      height: 946,
+      alt: "Earth from Above in Receive Only mode with one local addition and Studio Mac listed as the other device",
+      caption:
+        "We added a draft to the receive-only folder on Laptop. Eleven seconds after the draft was added, it was absent from Studio.",
     },
   ],
-  headline: "Is it easy to live with?",
-  body: "**Setting it up takes patience. Living with it takes almost none.** Syncthing opens as a page in your browser. Folders are on the left, devices are on the right, and green means everything matches. The first hour is the hard part. Each device has a long ID, and both sides have to accept each other before anything moves. Then you choose a folder, tick the devices that should have it, and stop thinking about it. From there you work in Finder or File Explorer as you always did. On a Mac it can sit in the menu bar and start when you log in. Windows has no official installer, so you’ll choose one made by the community.",
+  headline: "How do I share a folder?",
+  body: "**Start with the two computers you want to connect.** Syncthing’s setup guide says to add the laptop’s device ID on the desktop and the desktop’s ID on the laptop. Share a folder from one computer, then accept it on the other and choose where to save it.\n\nWe used a script to pair two copies of Syncthing on one Mac and share three folders. We called the two copies Studio and Laptop. Studio appears as “Studio Mac” in the pictures.\n\nDropbox’s pictures show a shortcut for sending one file to a client. On a Mac, you can copy a Dropbox link from Finder. The client can open it in a browser.",
   result:
-    "What feels familiar: a normal folder that’s the same everywhere, like the Dropbox folder.",
-  snag: "There’s no website with your files on it, and no share button.",
+    "A blank test JPEG and its caption matched on both copies. When we edited the caption twice and deleted the JPEG on Studio, all three changes reached Laptop.",
+  snag: "For someone who just wants to read a PDF, pairing devices is a lot to ask.",
   comparison: "Features",
   tradeoff:
-    "Syncthing keeps your devices in step without a company in the middle. It has no online copy, no links to send and no official phone app.",
+    "Dropbox says it keeps an online copy you can reach from another computer. Syncthing lets you decide which devices store each folder and which can send changes back.",
   compatibility: {
     heading: "Moving a folder from Dropbox",
-    body: "Your files stay ordinary files, so there’s nothing to convert. In Dropbox, choose “Make it available offline” first, so the files are really on your computer. Then copy one folder out, share it between two computers and use it for a week before you cancel anything.",
+    body: "Dropbox recommends making files available offline before you need them without an internet connection. On a Mac, choose “Make available offline” and wait for the download to finish. Copy one folder outside Dropbox and share that copy between two computers with Syncthing. Try it for a week before you cancel anything.",
     evidence: {
-      label: "Syncthing’s documentation",
-      href: "https://docs.syncthing.net/",
+      label: "Dropbox on offline access",
+      href: "https://help.dropbox.com/sync/access-files-offline",
     },
   },
   takeaway:
-    "Switch if you have two or more computers of your own, one can stay on, and you’d rather not pay to store files you already own. **For that job it’s excellent.**\n\nStay with Dropbox if you send links to clients, open files on borrowed computers, or want rescue from mistakes without setting anything up.\n\nBefore you rely on it, turn on file versioning for every folder and set up a separate backup. Syncthing’s own makers say it isn’t a backup.",
-  feedback:
-    "Syncthing’s grades cover features, user reports and development. We couldn’t compare its speed with Dropbox.",
+    "**Switch to Syncthing** if you mostly move files between your own computers and they’re often online together. If they rarely overlap, a home server can hold the latest copy for you. Factor in the cost if you’d need to buy one.\n\n**Keep Dropbox** if you send clients links, open files on borrowed computers or need online-only folders to save disk space.\n\nBefore you switch, try one folder you’ve made available offline. Keep a separate backup and turn on versioning on the devices that receive changes.",
   original: "dropbox",
   studies: {},
   method: [
     [
-      "Last updated December 2026. We used Syncthing 2.2 as three separate devices on one Mac, and stopped one of them to stand in for a sleeping laptop. We haven’t used Dropbox, and we didn’t try phones or relays. Those answers come from each maker’s documentation.",
+      "We removed Dropbox’s Development grade because we couldn’t confirm whether its file sync app changed in July, August or September.",
     ],
     [
-      "Compatibility. Doesn’t apply. Both apps keep ordinary files in sync, so there’s nothing to convert.",
+      "We used a script to set up two local copies of Syncthing 2.2.0 on one Mac. We checked ignore rules in one of the three shared folders. Syncthing listed one version each for the caption and the deleted JPEG. We didn’t restore either file. The feature table draws on Syncthing’s documentation and Dropbox’s help and pricing pages.",
+    ],
+    [
+      "Syncthing explains how to ",
+      {
+        text: "pair devices and share folders",
+        href: "https://docs.syncthing.net/intro/getting-started.html",
+      },
+      " and how to ",
+      {
+        text: "limit which devices can send changes",
+        href: "https://docs.syncthing.net/users/foldertypes.html",
+      },
+      ".",
+    ],
+    [
+      "See how Syncthing handles ",
+      {
+        text: "conflicting edits",
+        href: "https://docs.syncthing.net/users/syncing.html",
+      },
+      " and ",
+      {
+        text: "older versions",
+        href: "https://docs.syncthing.net/users/versioning.html",
+      },
+      ", and how Dropbox handles ",
+      {
+        text: "conflicted copies",
+        href: "https://help.dropbox.com/organize/conflicted-copy",
+      },
+      " and ",
+      {
+        text: "deleted files",
+        href: "https://help.dropbox.com/delete-restore/recover-deleted-files-folders",
+      },
+      ".",
     ],
   ],
   stories: [
@@ -117,31 +135,18 @@ export const syncthing: AppGuide = {
       heading: "Can it keep up when my laptop is asleep?",
       blocks: [
         {
-          images: [
-            {
-              label: "Syncthing",
-              detail:
-                "the laptop away while the office server stays up to date",
-              src: "/store-preview/guides/dropbox/syncthing-laptop-away.webp",
-              alt: "Syncthing, the laptop away while the office server stays up to date",
-              width: 2400,
-              height: 1500,
-            },
+          text: [
+            "With two computers, **both need to be online at the same time**. If you edit a photo on your desktop while your laptop is asleep, keep the desktop on until the laptop can get the photo.",
           ],
         },
         {
           text: [
-            "It catches up. Change a file while your laptop is closed and the change waits for it. Any device that’s awake gets the new version right away, and the laptop follows when you open it.",
+            "One Syncthing user on Hacker News describes keeping a home server online. If it keeps a copy and stays on, the desktop and laptop can each connect to it at different times.",
           ],
         },
         {
           text: [
-            "What works well: **One device that stays on fixes most of the waiting.** Your laptop and desktop never need to be awake together if both can reach a third.",
-          ],
-        },
-        {
-          text: [
-            "What doesn’t: Without that third device, a change stays put until both computers are on. Dropbox has no such gap, because its servers are always on.",
+            "Dropbox says an uploaded copy stays available online after you shut down. You don’t need to keep a server running at home.",
           ],
         },
       ],
@@ -153,15 +158,17 @@ export const syncthing: AppGuide = {
       blocks: [
         {
           text: [
-            "Not at the same moment. If the same file changes in two places before the devices can talk, Syncthing keeps both versions on every device. The older one gets “sync-conflict” in its name.",
+            "You can both edit a file, but you may have to put the changes together yourself.",
           ],
         },
         {
-          text: ["What works well: **You don’t lose either version.**"],
+          text: [
+            "Syncthing’s documentation says it keeps both copies if they change before they sync. **Look for “sync-conflict” in one of the filenames** and compare it with the other copy.",
+          ],
         },
         {
           text: [
-            "What doesn’t: No message appears. You find the extra file yourself and combine the two by hand. If you keep notes open on several devices all day, expect to do this now and then. Dropbox also leaves a conflicted copy for you to sort out.",
+            "One Obsidian user describes sorting out conflicting notes by hand. Dropbox’s help pages also describe how two people editing offline can end up with a conflicted copy.",
           ],
         },
       ],
@@ -172,46 +179,18 @@ export const syncthing: AppGuide = {
       heading: "Can I get back a file I deleted?",
       blocks: [
         {
-          images: [
-            {
-              label: "Syncthing",
-              detail: "the deleted photograph waiting on the laptop",
-              src: "/store-preview/guides/dropbox/syncthing-restore-deleted.webp",
-              alt: "Syncthing, the deleted photograph waiting on the laptop",
-              width: 2400,
-              height: 1500,
-            },
-            {
-              label: "Syncthing",
-              detail: "an earlier caption file ready to restore",
-              src: "/store-preview/guides/dropbox/syncthing-versions.webp",
-              alt: "Syncthing, an earlier caption file ready to restore",
-              width: 2400,
-              height: 1500,
-            },
-            {
-              label: "Syncthing",
-              detail: "choosing how long earlier versions are kept",
-              src: "/store-preview/guides/dropbox/syncthing-versioning.webp",
-              alt: "Syncthing, choosing how long earlier versions are kept",
-              width: 2400,
-              height: 1500,
-            },
+          text: [
+            "Syncthing’s versioning guide says a device can save an older copy when it receives a change from another device. **Turn on versioning before you need it.** It’s off by default, and you choose it separately for each folder on each device.",
           ],
         },
         {
           text: [
-            "Yes, if you’ve turned on file versioning. Delete a photograph on one computer and it soon vanishes from the others. The computer you deleted it on has nothing to restore. **The others do, and restoring it on one that can send changes brings the photograph back everywhere.**",
+            "If you delete a photo on your desktop, look for it on the laptop. The laptop can keep the photo if it had versioning on when the deletion arrived. The desktop won’t save a copy of its own deletion.",
           ],
         },
         {
           text: [
-            "What works well: You decide how long old versions are kept, up to forever, and there’s no plan to pay for.",
-          ],
-        },
-        {
-          text: [
-            "What doesn’t: Versioning is off until you turn it on, for each folder and on each device. Dropbox protects you from the first day.",
+            "Dropbox says its free Basic plan keeps deleted files for 30 days automatically.",
           ],
         },
       ],
@@ -222,31 +201,18 @@ export const syncthing: AppGuide = {
       heading: "Can I stop one copy from sending changes back?",
       blocks: [
         {
-          images: [
-            {
-              label: "Syncthing",
-              detail:
-                "a receive-only copy on the office server, with a stray file and a button to undo it",
-              src: "/store-preview/guides/dropbox/syncthing-receive-only.webp",
-              alt: "Syncthing, a receive-only copy on the office server, with a stray file and a button to undo it",
-              width: 2400,
-              height: 1500,
-            },
+          text: [
+            "Yes. Syncthing’s guide to folder types describes a **receive-only folder**. It gets changes from other devices without sending its own edits back.",
           ],
         },
         {
           text: [
-            "Yes. Set a folder to receive only on one device, and nothing changed there reaches the others. If someone drops a stray file into that copy, Syncthing points it out and offers a button to put things back.",
+            "Look at the last picture in the gallery. Syncthing counts the draft on Laptop as a local addition.",
           ],
         },
         {
           text: [
-            "What works well: A slip on the office computer can’t spread to everyone else’s.",
-          ],
-        },
-        {
-          text: [
-            "What doesn’t: **It still accepts edits and deletions from the others, so it isn’t an archive.** Turn on file versioning there too. It also works only between devices you’ve paired. For a client who needs one file, you still need a link from somewhere else.",
+            "**A receive-only folder still gets deletions.** When we deleted the test JPEG on Studio, it disappeared from Laptop too. Keep a separate backup.",
           ],
         },
       ],
@@ -255,13 +221,13 @@ export const syncthing: AppGuide = {
   questions: [
     [
       "Is Syncthing safe?",
-      "Files are encrypted between your devices, and each device has to approve the other. The makers don’t hold your files. Someone with access to one of your devices can still open what’s on it.",
+      "Syncthing says it encrypts transfers between paired devices. The files are still on each computer, so anyone who can open the folder there can read them.",
       "Syncthing",
       "https://syncthing.net/",
     ],
     [
       "Does it work on a phone?",
-      "On Android, through community apps such as Syncthing-Fork. On iPhone, through Synctrain, with limits on what it can do in the background.",
+      "Syncthing lists community apps for Android and iPhone. We haven’t tested them, so try syncing a folder on your phone before you switch.",
       "Syncthing’s list of community apps",
       "https://docs.syncthing.net/users/contrib.html",
     ],
@@ -273,8 +239,14 @@ export const syncthing: AppGuide = {
     ],
     [
       "Does it work away from home?",
-      "Yes. If your devices can’t connect directly, volunteer relays pass the encrypted data along, usually more slowly.",
+      "Syncthing says that when your devices can’t connect directly, a relay can pass along the encrypted files. Both devices still need to be online.",
       "Syncthing’s FAQ",
+      "https://docs.syncthing.net/users/faq.html",
+    ],
+    [
+      "Can Syncthing replace my backup?",
+      "No. Deleting a file can remove it from the other devices too. Keep a separate backup even if you turn on file versioning.",
+      "Syncthing’s advice on backups",
       "https://docs.syncthing.net/users/faq.html",
     ],
   ],
@@ -282,7 +254,7 @@ export const syncthing: AppGuide = {
     {
       name: "Syncthing",
       love: "**It keeps going for years** with hardly any attention.",
-      miss: "**Something that’s always on**, and less tidying up after two people change the same note.",
+      miss: "**A device that’s always on**, and less to sort out when edits to the same note conflict.",
       quotes: [
         {
           text: "I have never had any issues, and I have been running this setup for many years",
@@ -309,18 +281,18 @@ export const syncthing: AppGuide = {
   ],
   verdict: {
     intro:
-      "Syncthing keeps the same folder on all the computers you choose, with no subscription and no account. The first hour takes patience. After that you’ll rarely think about it, as long as one of your devices stays on.",
+      "**Syncthing suits people who want their files on their own computers.** Its setup guide explains how to pair devices and choose the folders they share. Dropbox is the simpler choice if your clients just need a link.",
     good: [
-      "**You carry on working as you do now.** It’s a normal folder in Finder or File Explorer, and your files stay ordinary files. If you’re leaving Dropbox, there’s nothing to convert. On a Mac, Syncthing can sit in the menu bar and start when you log in.",
-      "**No company stores your files.** They’re encrypted on the way from one device to another, and each device has to approve the other first. It’s free, with no storage limit beyond the size of your own drives.",
-      "**A closed laptop catches up.** The changes you missed arrive when you open it, as long as another device that has them is on. If the same file changed in two places in the meantime, Syncthing keeps both versions. It doesn’t tell you, though, so you have to spot the extra file and combine them yourself.",
-      "**You can protect the other copies from a slip.** Set a folder to receive only on your office computer, and nothing changed in that copy reaches anyone else. It still takes edits and deletions from the others, so don’t treat it as an archive.",
+      "**Your files stay local.** Syncthing’s FAQ explains how each device keeps its own copy. You can edit files offline and sync later.",
+      "**You supply the storage.** Syncthing is free and needs no account. Your drives set the limit, and Syncthing says the files are encrypted in transit.",
+      "**A home server can keep the latest copy.** One user described syncing through a central computer that also backs up the files.",
+      "**You decide which edits travel.** Syncthing says you can set a folder to receive changes without sending any back.",
     ],
     bad: [
-      "**A change waits if no other device is awake.** With two computers that both sleep, it moves only when they’re on at the same time. Leave one on, or add a third that never sleeps, and most of the waiting goes away. If you’d have to buy one, count that cost. Dropbox’s servers do this job for you.",
-      "**You can’t send anyone a link.** A folder only goes to devices you’ve paired. There’s no website with your files on it either, so you can’t reach them from a borrowed computer.",
-      "**It won’t save you from mistakes until you ask it to.** Delete a file on one computer and it soon goes from the others. Turn on file versioning for each folder, on every device, and the other devices keep a copy you can restore. You still need a separate backup, and Syncthing’s makers say so too.",
-      "**Setup leans on you, and phones lean on other people.** Every device has a long ID, and both sides must accept each other. Windows has no official installer. The Android and iPhone apps come from other developers, and iPhones limit what they do in the background. We didn’t try the phone apps.",
+      "**With two computers, timing matters.** If you close your laptop before the desktop gets your changes, they have to wait until both computers are online again.",
+      "**Clients need a paired device.** Syncthing shares folders with devices you approve. Dropbox says a client can open a view-only link without signing up.",
+      "**A deletion can spread.** Turn on file versioning in advance for each folder you want to protect. The device that receives the deletion can then keep a recovery copy.",
+      "**Conflicting edits take work.** Change the same note on two devices before they sync and you may have two copies to reconcile by hand.",
     ],
   },
 };

@@ -111,7 +111,11 @@ it("adds StackEdit to the Typora guide’s rows and scores Typora the same on bo
   );
   expect(score.app).toBe("StackEdit");
   expect(score.features).toBeCloseTo(47.5);
-  expect(originalScores).toEqual(shared.originalScores);
+  // oracle-change: The same grades can have page-specific explanations.
+  expect({ ...originalScores, reasons: undefined }).toEqual({
+    ...shared.originalScores,
+    reasons: undefined,
+  });
   expect(shared.rows.map(({ app }) => app)).toEqual(["MarkText", "Zettlr"]);
 });
 

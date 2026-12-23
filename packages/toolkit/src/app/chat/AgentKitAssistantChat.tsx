@@ -3,6 +3,8 @@ import {
   hasActiveAgentRuns,
   selectAgentSuggestions,
   isCurrentAgentSuggestion,
+  resolveLeaseLossContinuation,
+  continuationPromptsForRun,
   AGENT_NATIVE_SUBMISSION_EXPIRES_AT_METADATA_KEY,
   type AgentKitGuidedAnswer,
   type AgentKitUploadDriver,
@@ -10,7 +12,6 @@ import {
 } from "@agent-native/agentkit";
 import {
   MAX_AGENT_REQUEST_ATTACHMENT_DATA_CHARS,
-  isPersistableAttachmentUrl,
   persistableFilePart,
 } from "@agent-native/agentkit/protocol";
 import type {
@@ -166,6 +167,15 @@ import {
   ComposerNoticeScope,
 } from "../../composer/composer-notice.js";
 import { mergeHiddenComposerContextItems } from "../../composer/context-items.js";
+import {
+  asRecord,
+  hasDurableFilePart,
+  isInlineDataUrl,
+  isDurableAttachmentUrl,
+  userMessageForRun,
+  submittedRunIdOf,
+  retryAttachments,
+} from "../agentkit/lease-loss-recovery.js";
 import {
   approvalQuestion,
   approvalRequestKind,
@@ -7434,7 +7444,14 @@ function AgentKitRunFailureCard({
     );
   }, [authErrorReason, surface.props.tabId, threadId]);
   const setupFailure = isAiSetupRunFailure(error);
-  const runStartedAt = thread.runs[runId]?.startedAt;
+  const leaseLost = error.code === "aborted_execution_lease_lost";
+  const leaseContinuation = leaseLost
+    ? resolveLeaseLossContinuation(thread, runId)
+    : undefined;
+  const failedRun = Object.hasOwn(thread.runs, runId)
+    ? thread.runs[runId]
+    : undefined;
+  const runStartedAt = failedRun?.startedAt;
   const timedOut = error.code === "run_timeout";
   const superseded = Object.values(thread.runs).some(
     (run) =>
@@ -7454,8 +7471,16 @@ function AgentKitRunFailureCard({
   const lastUserMessage = [...thread.messages]
     .reverse()
     .find((message) => message.role === "user");
-  const failedPrompt = userMessageForRun(thread.messages, runId);
-  const retryRequest = retryRequestFrom(failedPrompt ?? lastUserMessage);
+  const continuationPromptId = failedRun?.continuationPromptId;
+  const failedPrompt =
+    continuationPromptId === undefined
+      ? userMessageForRun(thread.messages, runId)
+      : continuationPromptsForRun(thread, runId, continuationPromptId).prompt;
+  const canRetryPrompt =
+    continuationPromptId === undefined || failedPrompt !== undefined;
+  const retryPrompt =
+    failedPrompt ?? (canRetryPrompt ? lastUserMessage : undefined);
+  const retryRequest = retryRequestFrom(retryPrompt);
   const failedAttachmentNames = retryAttachmentNames(retryRequest);
   const canRetryWithoutAttachment =
     error.code === "invalid_attachment" && failedAttachmentNames.length > 0;
@@ -7463,7 +7488,7 @@ function AgentKitRunFailureCard({
     thread.messages,
     runId,
     failedPrompt?.id,
-    lastUserMessage?.id,
+    continuationPromptId === undefined ? lastUserMessage?.id : undefined,
   );
   const retryFailedTurn = () => sendRetryRequest(surface, retryRequest, runId);
   const retryWithoutAttachments =
@@ -7486,8 +7511,9 @@ function AgentKitRunFailureCard({
           )
       : undefined;
   const resumeAfterSetup = useResumeAfterAiSetup(
-    `${threadId}:${(failedPrompt ?? lastUserMessage)?.id ?? runId}`,
+    `${threadId}:${retryPrompt?.id ?? runId}`,
     setupFailure &&
+      canRetryPrompt &&
       !superseded &&
       !alreadyRetried &&
       !retryRequest.hasUnavailableAttachment,
@@ -7511,7 +7537,9 @@ function AgentKitRunFailureCard({
         }}
         retryRepeatable={surface.readinessUnavailable}
         onRetry={
-          retryRequest.hasUnavailableAttachment ? undefined : resumeAfterSetup
+          canRetryPrompt && !retryRequest.hasUnavailableAttachment
+            ? resumeAfterSetup
+            : undefined
         }
       />
     );
@@ -7567,19 +7595,21 @@ function AgentKitRunFailureCard({
     error.code === "provider_internal_error" ||
     /^http_5\d\d$/.test(error.code);
   const info: RunErrorInfo = {
-    message: canRetryWithoutAttachment
-      ? t("agentChat.errorMessages.invalidAttachmentNamed", {
-          name: failedAttachmentNames.join(", "),
-        })
-      : genericFailure
-        ? t("actionErrors.failed")
-        : formatAgentKitErrorText(error, t),
+    message: leaseLost
+      ? t("agentChat.recovery.leaseLost")
+      : canRetryWithoutAttachment
+        ? t("agentChat.errorMessages.invalidAttachmentNamed", {
+            name: failedAttachmentNames.join(", "),
+          })
+        : genericFailure
+          ? t("actionErrors.failed")
+          : formatAgentKitErrorText(error, t),
     errorCode: error.code,
     details:
       formatErrorDetails(error.details) ||
       (genericFailure ? error.message : undefined),
     runId,
-    recoverable: error.retryable,
+    recoverable: leaseLost ? false : error.retryable,
   };
   return (
     <>
@@ -7602,7 +7632,13 @@ function AgentKitRunFailureCard({
               })
             : undefined
         }
-        onContinue={continueStoppedRun}
+        onContinue={leaseLost ? undefined : continueStoppedRun}
+        {...(leaseLost &&
+        control.canContinueRun &&
+        leaseContinuation?.status === "ready" &&
+        continueStoppedRun
+          ? { onStartSuccessor: continueStoppedRun }
+          : {})}
         // A newer run carries the turn now, so a refused Continue is stale and
         // would contradict the Stop button that run shows.
         continueError={
@@ -7610,8 +7646,11 @@ function AgentKitRunFailureCard({
             ? t("agentChat.recovery.continueUnavailable")
             : null
         }
-        onRetry={() => void retryFailedTurn()}
+        onRetry={canRetryPrompt ? () => void retryFailedTurn() : undefined}
         onRetryWithoutAttachments={retryWithoutAttachments}
+        leaseAttachmentUnavailable={
+          leaseContinuation?.status === "attachment-unavailable"
+        }
         retryHasUnavailableAttachment={retryRequest.hasUnavailableAttachment}
         onRetryWithoutAttachment={
           canRetryWithoutAttachment
@@ -7701,22 +7740,13 @@ function retryRequestFrom(message: AgentMessage | undefined) {
     const value = metadata?.[key] ?? custom?.[key];
     return typeof value === "string" && value.trim() ? value : undefined;
   };
-  const fileParts = message?.parts.filter((part) => part.type === "file") ?? [];
-  const parsedRequestAttachments = parseRetryRequestAttachments(
-    custom?.agentNativeRetryRequestAttachments,
-  );
   const mode = metadataString("requestMode");
   const requestMode: "plan" | "act" | undefined =
     mode === "plan" || mode === "act" ? mode : undefined;
   return {
     text: message ? agentMessageText(message) : "",
     textWithContext: message ? rawAgentMessageText(message) : "",
-    fileParts,
-    requestAttachments: parsedRequestAttachments.attachments,
-    hasUnavailableAttachment:
-      custom?.agentNativeRetryAttachmentsUnavailable === true ||
-      fileParts.some((part) => !hasDurableFilePart(part)) ||
-      parsedRequestAttachments.unavailable,
+    ...retryAttachments(message),
     references: Array.isArray(metadata?.references)
       ? (metadata.references as Reference[])
       : [],
@@ -7838,64 +7868,11 @@ function retryAttachmentNames(
   ];
 }
 
-function parseRetryRequestAttachments(value: unknown): {
-  attachments: AgentRequestAttachment[];
-  unavailable: boolean;
-} {
-  if (value === undefined) return { attachments: [], unavailable: false };
-  if (!Array.isArray(value)) return { attachments: [], unavailable: true };
-  const attachments: AgentRequestAttachment[] = [];
-  let unavailable = false;
-  for (const candidate of value) {
-    const record = asRecord(candidate);
-    if (
-      record?.type !== "image" ||
-      typeof record.name !== "string" ||
-      !isDurableAttachmentUrl(record.url) ||
-      record.data !== undefined
-    ) {
-      unavailable = true;
-      continue;
-    }
-    attachments.push({
-      type: "image",
-      name: record.name,
-      ...(typeof record.contentType === "string"
-        ? { contentType: record.contentType }
-        : {}),
-      url: record.url,
-      ...(typeof record.referenceUrl === "string"
-        ? { referenceUrl: record.referenceUrl }
-        : {}),
-    });
-  }
-  return { attachments, unavailable };
-}
-
 /**
  * The custom-metadata flag the server sets on a prompt it refused before any
  * run started (`RUN_NOT_STARTED_METADATA_KEY` in core's shared module).
  */
 const RUN_NOT_STARTED_METADATA_KEY = "agentNativeRunNotStarted";
-
-function submittedRunIdOf(message: AgentMessage): string | undefined {
-  const custom = asRecord(asRecord(message.metadata)?.custom);
-  const id = custom?.submittedRunId ?? custom?.submittedTurnId;
-  return typeof id === "string" ? id : undefined;
-}
-
-/** The user message a run answers, when the server recorded which. */
-function userMessageForRun(
-  messages: readonly AgentMessage[],
-  runId: string,
-): AgentMessage | undefined {
-  return [...messages]
-    .reverse()
-    .find(
-      (message) =>
-        message.role === "user" && submittedRunIdOf(message) === runId,
-    );
-}
 
 /**
  * The prompt a turn refused before its run started left in the thread: marked
@@ -8260,12 +8237,6 @@ function dispatchAgentKitCompatibilityEvent(
   }
 }
 
-function asRecord(value: unknown): Record<string, unknown> | undefined {
-  return value && typeof value === "object" && !Array.isArray(value)
-    ? (value as Record<string, unknown>)
-    : undefined;
-}
-
 const SUBMISSION_REFERENCE_TYPES: ReadonlySet<unknown> = new Set<
   Reference["type"]
 >(["file", "skill", "mention", "agent", "custom-agent"]);
@@ -8305,27 +8276,6 @@ function submissionReferences(values: readonly unknown[]): Reference[] {
       },
     ];
   });
-}
-
-function isInlineDataUrl(value: unknown): value is string {
-  return typeof value === "string" && /^data:/i.test(value.trim());
-}
-
-function isDurableAttachmentUrl(value: unknown): value is string {
-  return isPersistableAttachmentUrl(value);
-}
-
-function hasDurableFilePart(value: unknown): value is FilePart {
-  const filePart = asRecord(value);
-  return (
-    filePart?.type === "file" &&
-    typeof filePart.name === "string" &&
-    filePart.data === undefined &&
-    (isDurableAttachmentUrl(filePart.url) ||
-      (typeof filePart.fileId === "string" &&
-        filePart.fileId.trim().length > 0 &&
-        !isInlineDataUrl(filePart.fileId)))
-  );
 }
 
 function formatErrorDetails(details: unknown): string | undefined {

@@ -877,9 +877,11 @@ export function RunErrorRecoveryCard({
   verificationEmail,
   verificationCallbackURL,
   onContinue,
+  onStartSuccessor,
   onRetry,
   onRetryWithoutAttachments,
   onRetryWithoutAttachment,
+  leaseAttachmentUnavailable = false,
   retryHasUnavailableAttachment = false,
   onFork,
   onDismiss,
@@ -893,11 +895,14 @@ export function RunErrorRecoveryCard({
   verificationCallbackURL?: string;
   /** Absent when the stopped run can no longer be continued. */
   onContinue?: () => void;
+  /** User action only. A fenced execution must never be resumed or retried. */
+  onStartSuccessor?: () => void;
   continueError?: string | null;
-  onRetry: () => void;
+  onRetry?: () => void;
   /** Resends the rejected request without its attachments. */
   onRetryWithoutAttachments?: () => void;
   onRetryWithoutAttachment?: () => void;
+  leaseAttachmentUnavailable?: boolean;
   retryHasUnavailableAttachment?: boolean;
   onFork?: () => void | boolean | Promise<void | boolean>;
   onDismiss: () => void;
@@ -935,8 +940,12 @@ export function RunErrorRecoveryCard({
   });
   // Retrying or continuing sends the rejected attachment again.
   const attachmentRejected = info.errorCode === "invalid_attachment";
+  const leaseLost = info.errorCode === "aborted_execution_lease_lost";
   const canRecover =
-    info.recoverable === true && !attachmentRejected && !peerBlocked;
+    !leaseLost &&
+    info.recoverable === true &&
+    !attachmentRejected &&
+    !peerBlocked;
   const manuallyRetryableProviderError = isManuallyRetryableProviderError(
     info.errorCode,
   );
@@ -989,6 +998,8 @@ export function RunErrorRecoveryCard({
   // deployment credential the reader cannot see, let alone edit — rendered a
   // "Connected ✓" panel with no action at all.
   const canRetry =
+    onRetry &&
+    !leaseLost &&
     !peerBlocked &&
     !retryHasUnavailableAttachment &&
     (canRecover ||
@@ -1035,7 +1046,7 @@ export function RunErrorRecoveryCard({
 
   const handleProviderConnected = useCallback(() => {
     onProviderConnected?.();
-    if (retryHasUnavailableAttachment) return;
+    if (!onRetry || retryHasUnavailableAttachment) return;
     onRetry();
     onDismiss();
   }, [onDismiss, onProviderConnected, onRetry, retryHasUnavailableAttachment]);
@@ -1044,7 +1055,8 @@ export function RunErrorRecoveryCard({
     onProviderConnected?.();
   }, [onProviderConnected]);
   const handleMissingProviderRetry = useCallback(() => {
-    if (retryRequestedRef.current || retryHasUnavailableAttachment) return;
+    if (!onRetry || retryRequestedRef.current || retryHasUnavailableAttachment)
+      return;
     retryRequestedRef.current = true;
     onRetry();
   }, [onRetry, retryHasUnavailableAttachment]);
@@ -1092,7 +1104,7 @@ export function RunErrorRecoveryCard({
               : handleMissingProviderConnected
           }
           onRetry={
-            retryHasUnavailableAttachment
+            !onRetry || retryHasUnavailableAttachment
               ? undefined
               : handleMissingProviderRetry
           }
@@ -1167,7 +1179,8 @@ export function RunErrorRecoveryCard({
         </CalloutText>
         <CalloutActions>{dismiss}</CalloutActions>
         {hideCommercial ? (
-          canRecover && (
+          canRecover &&
+          onRetry && (
             <div>
               <Button type="button" size="md" onClick={onRetry}>
                 {t("agentChat.common.retry")}
@@ -1205,7 +1218,14 @@ export function RunErrorRecoveryCard({
         });
   const reconnectBuilder =
     shouldShowBuilderReconnect && !builderReconnectResolved;
-  const canContinue = canRecover && onContinue;
+  const continueAction = leaseLost
+    ? !peerBlocked
+      ? onStartSuccessor
+      : undefined
+    : canRecover
+      ? onContinue
+      : undefined;
+  const canContinue = Boolean(continueAction);
   const retryLabel = isQueryError
     ? t("agentChat.recovery.diagnoseRetry")
     : t("agentChat.common.retry");
@@ -1251,7 +1271,13 @@ export function RunErrorRecoveryCard({
           {t("agentChat.recovery.newChatHint")}
         </CalloutText>
       )}
-      {retryHasUnavailableAttachment && (
+      {leaseLost && leaseAttachmentUnavailable && (
+        <CalloutText className="text-fg-muted">
+          {t("agentChat.recovery.leaseAttachmentUnavailable")}
+        </CalloutText>
+      )}
+      {/* Retry may refer to a later prompt than the run that lost its lease. */}
+      {!leaseLost && retryHasUnavailableAttachment && (
         <CalloutText className="text-fg-muted">
           {t("agentChat.recovery.retryAttachmentUnavailable")}
         </CalloutText>
@@ -1300,7 +1326,12 @@ export function RunErrorRecoveryCard({
           </DeferredBuilderConnectPopover>
         )}
         {canContinue && (
-          <Button type="button" size="md" color="accent" onClick={onContinue}>
+          <Button
+            type="button"
+            size="md"
+            color="accent"
+            onClick={continueAction}
+          >
             <IconPlayerPlay aria-hidden="true" />
             {t("agentChat.common.continue")}
           </Button>

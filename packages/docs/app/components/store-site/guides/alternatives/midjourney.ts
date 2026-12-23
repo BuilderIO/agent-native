@@ -3,33 +3,20 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const midjourneyAlternatives: AlternativesGuide = {
   slug: "midjourney",
-  lead: "Midjourney turns a sentence into a picture you'd happily frame, for as long as you keep paying. ComfyUI can do it for free on your own computer, and nobody else sees what you make there. The catch is that you put the machine together yourself. **One gives you a beautiful surprise. The other gives you the recipe.**",
+  lead: "Midjourney can turn a sentence into a picture you’d happily frame. ComfyUI can do it for free on your own computer, but you have to put the pieces together yourself. **One gives you a beautiful surprise. The other gives you the recipe.**",
   original: {
     intro:
-      "The picture maker known for its taste: you describe something in a sentence and it comes back looking designed.",
+      "Describe the scene in a sentence and let Midjourney fill in the details.",
     unique:
-      "Midjourney has a look of its own, and it can learn yours. Rate some pictures or collect a moodboard, and **new pictures start to lean toward your taste.**",
-    good: "You can get something striking from one short sentence, with nothing to install and no powerful computer to buy. When you're out of ideas, you can browse what other people have made and borrow a style. **You can start with a vague idea and still get a picture worth showing.**",
-    bad: "There's no free plan, and your pictures are open to other members unless you pay for one of the top two plans. **Getting one exact detail right can take many tries.** You can guide it with up to four reference pictures, but we haven't tested how closely it follows them.",
+      "Midjourney has a look of its own, and it can learn yours. **Rank pictures to build a style profile** you can use with new prompts.",
+    good: "**You can start with a vague idea.** Try “a blue enamel kettle in soft window light.” You don’t have to set up a model first.",
+    bad: "**Getting one exact detail right can take several tries.** A reference picture gives Midjourney inspiration. We haven’t tested how closely it follows one.",
     slides: [
       {
-        src: "/store-preview/guides/midjourney/garden-town-midjourney.webp",
-        alt: "A riverside town of glass domes, balconies and hanging gardens",
-        caption:
-          "A Midjourney picture shared by Dennis Sylvester Hurd. Look at how much detail fills the scene. We didn't make this one, and the words behind it weren't shared.",
-        credit: {
-          text: "Dennis Sylvester Hurd, CC0",
-          href: "https://commons.wikimedia.org/wiki/File:%27The_Neighbourhood%27_scifi_burough_by_AI.jpg",
-          license: "https://creativecommons.org/publicdomain/zero/1.0/",
-        },
-        width: 2048,
-        height: 1024,
-      },
-      {
         src: "/store-preview/guides/midjourney/castle-midjourney.webp",
-        alt: "A castle on a wooded hill at sunset",
+        alt: "Finished Midjourney image of a castle on a wooded hill at sunset",
         caption:
-          "Made by Chikorita in Midjourney 4, an older version, from these words: castle on a hill, forest, england, evening, sunset, ultrarealistic 8k --ar 2:1.",
+          "Chikorita made this panorama with an older version, Midjourney 4. The prompt was “castle on a hill, forest, england, evening, sunset, ultrarealistic 8k --ar 2:1”.",
         credit: {
           text: "Chikorita, CC BY-SA 4.0, resized",
           href: "https://commons.wikimedia.org/wiki/File:Midjourney_-_Old_Castle_Panorama.png",
@@ -39,10 +26,23 @@ export const midjourneyAlternatives: AlternativesGuide = {
         height: 864,
       },
       {
-        src: "/store-preview/guides/midjourney/bear-midjourney.webp",
-        alt: "A fluffy white bear cub sitting in snow",
+        src: "/store-preview/guides/midjourney/garden-town-midjourney.webp",
+        alt: "Finished Midjourney image of a riverside town with glass domes and hanging gardens",
         caption:
-          'Midjourney brings a mood of its own. The words behind this bear were German for "Gismo the fluffy potato." By Chikorita, older version.',
+          "Dennis Sylvester Hurd shared this finished Midjourney image. Look at the gardens spilling over the balconies along the river.",
+        credit: {
+          text: "Dennis Sylvester Hurd, CC0",
+          href: "https://commons.wikimedia.org/wiki/File:%27The_Neighbourhood%27_scifi_burough_by_AI.jpg",
+          license: "https://creativecommons.org/publicdomain/zero/1.0/",
+        },
+        width: 2048,
+        height: 1024,
+      },
+      {
+        src: "/store-preview/guides/midjourney/bear-midjourney.webp",
+        alt: "Finished Midjourney image of a fluffy white bear cub in snow",
+        caption:
+          "Chikorita made this cub with an older version, Midjourney 4. The German prompt translates to “Gismo the fluffy potato.”",
         credit: {
           text: "Chikorita, CC BY-SA 4.0, resized",
           href: "https://commons.wikimedia.org/wiki/File:Midjourney_-_Little_Icebear.png",
@@ -54,16 +54,16 @@ export const midjourneyAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Midjourney is a website with one box to type in. Describe a picture and four versions appear, usually moodier and better lit than what you had in mind. **It feels like handing a note to an artist who has strong opinions.**",
+        "Chikorita asked Midjourney for a castle on a hill in England, with a forest and a sunset. That left Midjourney to decide what the castle looked like and how to light it. **It’s like handing a note to an artist with strong opinions.**",
       good: [
-        "**It has taste when you’re out of ideas.** People who’ve tried the newer rivals still come back for artwork that doesn’t look like a photo.",
-        "**It gets you unstuck.** Scroll through what other people have made, borrow a style and try your own words with it. One contractor uses it for slide artwork and says it saves several hours each time, even though the pictures usually need work in Photoshop.",
-        "**Any computer will do.** Midjourney’s own machines do the work, so an old laptop is fine.",
+        "**You can show it what you mean.** If “old-fashioned” keeps giving you the wrong decade, try a reference picture from the right one.",
+        "**It can get a presentation moving.** One person saved hours on slide illustrations, even after touching them up in Photoshop.",
+        "**You can fix part of a picture.** If the castle looks right but the tower looks wrong, erase just the tower in the editor and try again.",
       ],
       bad: [
-        "**It doesn’t always listen.** If you need three red chairs by a window, expect to try again and again. One regular user tried newer models and found they follow details much better.",
-        "**You pay before you know if it suits you.** There’s no free trial on the website, and the cheapest month is $10.",
-        "**Strangers can see your work.** Your pictures are open to other people unless you pay for Pro or Mega, which start at $60 a month or $48 a month if you pay for a year, and switch on Stealth mode.",
+        "**It doesn’t always listen.** Ask for three red chairs by a window and you may love the light but still be a chair short. One user found other models followed the details of a prompt more closely.",
+        "**A seed won’t save the whole recipe.** Keep the prompt, model version and settings too if you plan to come back to a picture.",
+        "**The subscription adds up.** Midjourney Basic costs $10 a month, or $96 if you pay for a year.",
       ],
       link: ["Visit Midjourney", "https://www.midjourney.com/"],
       quotes: [
@@ -87,40 +87,39 @@ export const midjourneyAlternatives: AlternativesGuide = {
         },
         {
           kind: "bad",
-          text: 'I remember really enjoying Midjourney for months, until one day my normal generations were hit with the error "your prompt was safe, but we think the image that was generated goes against our guidelines".',
+          text: "I've only been using Midjourney but the other models you showcase really do adhere much better to the details of the prompt.",
           source: "Hacker News, 2026",
-          url: "https://news.ycombinator.com/item?id=51010253",
+          url: "https://news.ycombinator.com/item?id=46807122",
         },
       ],
       questions: [
         {
-          q: "Can Midjourney draw the same character twice?",
-          a: "Yes, more or less. You can give it up to four pictures to work from, and it tries to keep the face and clothes. Small details can still change, so check them side by side.",
+          q: "Can I use a picture as a starting point in Midjourney?",
+          a: "Yes. Give Midjourney a reference picture and describe what you want to make. It uses the picture as inspiration, so leave room for the details to change.",
           sources: [
             [
-              "Midjourney on its Edit Model",
-              "https://docs.midjourney.com/hc/en-us/articles/48495453462797-Edit-Model",
+              "Using reference pictures",
+              "https://docs.midjourney.com/hc/en-us/articles/32040250122381-Inspiration-Images",
             ],
           ],
         },
         {
-          q: "Do I need Discord to use Midjourney?",
-          a: "No. You can do it all on the Midjourney website now. That wasn’t always so, and older guides still send you to Discord.",
+          q: "Can I make a Midjourney picture larger?",
+          a: "Yes. Midjourney offers creative upscaling. Compare the two versions before you send one to print.",
           sources: [
             [
-              "Midjourney on its website",
-              "https://docs.midjourney.com/hc/en-us/articles/33390732264589-Creating-on-Web",
+              "Midjourney’s upscalers",
+              "https://docs.midjourney.com/hc/en-us/articles/32804058614669-Upscalers",
             ],
           ],
         },
         {
-          q: "Do I keep my Midjourney pictures if I cancel?",
-          a: "Yes. Midjourney says the pictures you made are still yours. If your company makes more than $1 million a year, read its terms first, because you’ll need a Pro or Mega plan when you make them.",
+          q: "How can I give a series of pictures a similar look?",
+          a: "Rank pictures to build a personal style profile. Apply that profile to each prompt in the series.",
           sources: [
-            ["Midjourney’s prices", "https://www.midjourney.com/pricing"],
             [
-              "Midjourney’s terms",
-              "https://docs.midjourney.com/hc/en-us/articles/32083055291277-Terms-of-Service",
+              "Midjourney personalization",
+              "https://docs.midjourney.com/hc/en-us/articles/32433330574221-Personalization",
             ],
           ],
         },
@@ -130,43 +129,37 @@ export const midjourneyAlternatives: AlternativesGuide = {
   apps: {
     comfyui: {
       intro:
-        "A free app for making pictures, video and sound with AI on your own computer, where you connect each step yourself.",
+        "A free, open-source app that lets you choose the model and connect the steps that turn your words into a picture.",
       unique:
-        "Every picture remembers how it was made. **Drag one back into ComfyUI and the whole recipe opens again**, ready to change.",
-      good: "You choose the model, and there are many free ones. Once a recipe works, you can run it on a hundred product photos and change only the part you want to change. It works without an internet connection, so **private work stays on your computer.**",
-      bad: "The first hour is hard. You'll meet a canvas of connected boxes, download a model of several gigabytes and learn new words. **A slow computer or too little memory will spoil the fun.**",
+        "A PNG from ComfyUI can remember how it was made. **Drag it back onto the canvas to reopen the recipe**, ready to change.",
+      good: "**You can reuse the work.** Once you’ve settled on a size for your shop’s product photos, use the same steps for the next delivery. With a local model you can work offline, too.",
+      bad: "**There’s more to set up.** To make pictures from words in the Agent-Native version, you supply the model files. A single download can take several gigabytes.",
       slides: [
         {
-          src: "/store-preview/guides/midjourney/photo-recipe-comfyui.webp",
-          alt: "A ComfyUI canvas with six connected steps that resize, sharpen and outline a photo of a snowy egret",
+          src: "/store-preview/apps/comfyui.webp",
+          alt: "A list of finished pictures in ComfyUI beside the connected steps that made one, a purple bottle",
           caption:
-            "Each box in ComfyUI is one step. This recipe sharpens a photo and also draws its outline, which a picture model can follow. Photo: NASA/Kennedy Space Center.",
-        },
-        {
-          src: "/store-preview/guides/midjourney/same-recipe-more-photos-comfyui.webp",
-          alt: "The same ComfyUI recipe run on several bird photos, with results listed on the left",
-          caption:
-            "Change the photo and keep the recipe. ComfyUI lists each result on the left. Photos: NASA/Kennedy Space Center.",
-        },
-        {
-          src: "/store-preview/guides/midjourney/mask-editor-comfyui.webp",
-          alt: "ComfyUI's mask editor with the dark water beside a snowy egret painted over in pale gray",
-          caption:
-            "In ComfyUI's mask editor, you paint over the part you want to change and leave the rest alone. Photo: NASA/Kennedy Space Center.",
+            "Each box in ComfyUI is one step. The lines carry the work from the model and the words to the finished picture.",
+          width: 1200,
+          height: 952,
+          credit: {
+            text: "Picture: ComfyUI’s tutorials",
+            href: "https://docs.comfy.org/",
+          },
         },
       ],
       review: {
         intro:
-          "ComfyUI looks more like a wiring diagram than an art app. Each box does one job, such as loading a photo or writing the description, and you join them with lines. **Press Run and the picture moves from box to box until it’s done.**",
+          "ComfyUI looks like a wiring diagram. You type your words in one box, choose the model in another and set the size in a third. **Follow the lines to see how the picture comes together.**",
         good: [
-          "**A saved picture brings its recipe back.** Drop it onto an empty canvas and every step and setting returns. We tried it with a photo edit, without an AI model, and got exactly the same result.",
-          "**You only work it out once.** Swap in the next photo, press Run, and every step repeats. We did six photos this way.",
-          "**Nobody’s watching or counting.** Once a model is on your computer, you can work with the internet off and make as many pictures as you like.",
+          "**You can fix one thing at a time.** If the picture needs to fit a tall book cover, change the dimensions and leave the words and model alone.",
+          "**You can bring your own style.** One user made a comic with a model trained on their own drawings.",
+          "**Client work can stay on your computer.** Once you have the model and files you need, you can work offline.",
         ],
         bad: [
-          "**The first hour is hard.** You’ll download several gigabytes and meet words like checkpoint and node. Starting from a template helps.",
-          "**Even a good laptop can struggle.** One person waited 399 seconds for a picture on a 24 GB MacBook Pro, and the computer froze while it worked.",
-          "**Updates can break things.** Add-ons made by other people sometimes clash with each other or stop working. If you’ve got a recipe you depend on, don’t update the day before a deadline.",
+          "**The first canvas can be baffling.** Start with a template. It lists the model files you’ll need to make the picture.",
+          "**Your computer sets the pace.** Before you promise a client a whole set of illustrations, try making one at the size you’ll deliver.",
+          "**An update can interrupt a job.** A Windows user reported problems with ComfyUI updates. If a deadline is close, finish the job first.",
         ],
         quotes: [
           {
@@ -203,34 +196,38 @@ export const midjourneyAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Do I need an NVIDIA graphics card for ComfyUI?",
-            a: "No. It also supports newer AMD cards, Intel’s Arc cards and Macs with Apple’s own chips. It can run without a graphics card, but its makers warn that’s slower. How long you wait depends on the model and your memory.",
+            a: "No. ComfyUI also supports some AMD and Intel cards. On a Mac, ComfyUI Desktop needs an Apple chip and at least 8 GB of memory. ComfyUI recommends 16 GB. Larger models may need more.",
             sources: [
               [
                 "ComfyUI’s requirements",
                 "https://docs.comfy.org/installation/system_requirements",
               ],
+              [
+                "ComfyUI Desktop on Mac",
+                "https://docs.comfy.org/installation/desktop/faq",
+              ],
             ],
           },
           {
             q: "Can I copy someone else’s ComfyUI recipe?",
-            a: "Yes. If they share the original picture, drop it onto your canvas and the steps appear. Some websites strip that hidden information out, so ask for the workflow file if nothing happens.",
+            a: "Yes, if the recipe is still in the PNG. Drop it onto the canvas to open the steps. If nothing appears, ask for the workflow file. You’ll also need the models and add-ons it uses.",
             sources: [
               [
-                "ComfyUI’s project page",
-                "https://github.com/Comfy-Org/ComfyUI#readme",
+                "ComfyUI’s workflow guide",
+                "https://docs.comfy.org/basic-concepts/workflow",
               ],
             ],
           },
           {
             q: "Can ComfyUI make videos?",
-            a: "Yes, with a video model and patience. One person made a short dance clip in a couple of minutes on a gaming computer. Another waited over an hour for nine seconds on a 64 GB MacBook Pro.",
+            a: "Yes, with a video model. Allow plenty of time and memory. One person used nearly all the computer’s memory turning a photo into a clip. Another spent over an hour making nine seconds of video on a MacBook Pro.",
             sources: [
               [
-                "A Hacker News post",
+                "Making a clip from a photo",
                 "https://news.ycombinator.com/item?id=44050109",
               ],
               [
-                "A Hacker News post",
+                "Making video on a MacBook Pro",
                 "https://news.ycombinator.com/item?id=49252931",
               ],
             ],
@@ -241,12 +238,12 @@ export const midjourneyAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can you bring your Midjourney pictures with you?",
-    body: "Yes, as pictures. Download them, and ComfyUI can use one as a starting point, a style guide or something to edit. **You'll build the recipe again**, because ComfyUI can't turn a Midjourney picture back into steps.\n\nYour prompts will need rewriting. Midjourney's short codes, such as the ones for shape or style, mean nothing to another model. Keep the plain description and set the size and strength in ComfyUI. Expect a different look, even with the same words.\n\nYour style won't transfer either. A Midjourney profile lives in your Midjourney account. The closest match in ComfyUI is a style reference, or a small add-on file, called a LoRA, trained on pictures you have the right to use.\n\nComfyUI's own files travel well. A finished picture can carry its recipe inside. A friend who opens it will still need the same model and add-ons. **If a recipe is private, remove that information before you post the picture.**",
+    body: "Yes, as finished pictures. **Keep the prompt as well as the picture.** You can edit a Midjourney download in ComfyUI, but you’ll have to build the recipe yourself. Even with the same words, a different model can give you a different look.\n\nA ComfyUI PNG can carry its recipe inside it. If you share one, the recipient may be able to see your settings too.",
     evidence: {
-      label: "How ComfyUI saves a recipe in a picture",
-      href: "https://github.com/Comfy-Org/ComfyUI#readme",
+      label: "How ComfyUI saves a workflow",
+      href: "https://docs.comfy.org/basic-concepts/workflow",
     },
   },
   overview:
-    "In Midjourney you write a sentence and pick from the results. In ComfyUI you can see each step, from the first picture or sentence to the finished file. **That's more to learn, and it's also why you can fix exactly one thing.**",
+    "In Midjourney you write a sentence and pick from the results. In ComfyUI you can see each step, from the first words to the finished file. **That’s more to learn, and it’s also why you can change just one thing.**",
 };

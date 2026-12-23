@@ -6,18 +6,6 @@ import type { ReviewQuote } from "../types";
 export const gridcraftHighlights: ReviewQuote[] = [
   {
     kind: "good",
-    text: "I've been using Gridcraft for some spreadsheet stuff. It's so fast, and the binary is only 23MB!",
-    source: "Bluesky, 2026",
-    url: "https://bsky.app/profile/iamstan.dev/post/3mxrfrjrygs2q",
-  },
-  {
-    kind: "good",
-    text: "I used gridcraft and it worked incredibly well for my needs.",
-    source: "Hacker News, 2026",
-    url: "https://news.ycombinator.com/item?id=50662657",
-  },
-  {
-    kind: "good",
     text: "Very fast app, much better than LibreOffice",
     source: "Linux app store reviews, 2026",
     url: "https://odrs.gnome.org/1.0/reviews/api/app/ai.storyteller.gridcraft#684907",

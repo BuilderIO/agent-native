@@ -1,6 +1,9 @@
 // @vitest-environment happy-dom
 
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { ATTACHMENT_ONLY_MESSAGE } from "@agent-native/core/shared";
+import { createPastedTextFile } from "@agent-native/toolkit/composer/pasted-text";
+import { buildPromptComposerSubmission } from "@agent-native/toolkit/composer/PromptComposer";
 import { docToNfm, nfmToDoc } from "@shared/nfm";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Editor } from "@tiptap/core";
@@ -16,7 +19,12 @@ import { MemoryRouter, useLocation } from "react-router";
 import { toast } from "sonner";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 
-const agentChat = vi.hoisted(() => ({ send: vi.fn() }));
+const agentChat = vi.hoisted(() => ({
+  send: vi.fn(),
+  composerPrompt: "  outline the launch  ",
+  composerFiles: [] as File[],
+  composerAttachments: [] as { file: File; name: string }[],
+}));
 vi.mock("@agent-native/toolkit/app/chat", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/toolkit/app/chat")>()),
   useSendToAgentChat: () => ({ send: agentChat.send, isGenerating: false }),
@@ -24,13 +32,28 @@ vi.mock("@agent-native/toolkit/app/chat", async (importOriginal) => ({
 vi.mock("@agent-native/toolkit/app/chat/composer/index", async () => {
   const { createElement } = await import("react");
   return {
-    PromptComposer: ({ onSubmit }: { onSubmit: (prompt: string) => void }) =>
+    PromptComposer: ({
+      onSubmit,
+      inlineTextAttachments,
+    }: {
+      inlineTextAttachments?: boolean;
+      onSubmit: (
+        prompt: string,
+        files: File[],
+        references: [],
+        options: object,
+      ) => void;
+    }) =>
       createElement(
         "button",
         {
           type: "button",
           "data-prompt-composer": "",
-          onClick: () => onSubmit("  outline the launch  "),
+          "data-inline-text-attachments": String(inlineTextAttachments),
+          onClick: () =>
+            onSubmit(agentChat.composerPrompt, agentChat.composerFiles, [], {
+              attachments: agentChat.composerAttachments,
+            }),
         },
         "Submit",
       ),
@@ -293,8 +316,40 @@ describe("generate command affordances", () => {
   });
 
   // oracle-change: the SlashCommandMenu.tsx grep became the rendered Generate prompt below, which reaches the command by its title; the removed Space shortcut guarded nothing a writer can use
-  it("sends a prompt written in the Generate popover to the agent", async () => {
+  it.each([
+    {
+      kind: "document",
+      prompt: ATTACHMENT_ONLY_MESSAGE,
+      file: new File(["%PDF-1.7"], "brief.pdf", { type: "application/pdf" }),
+      attachment: {
+        type: "file",
+        name: "brief.pdf",
+        contentType: "application/pdf",
+        data: "data:application/pdf;base64,JVBERi0xLjc=",
+      },
+      contextIncludes: [
+        "Only if the attached text is a task",
+        "leave the document unchanged",
+      ],
+      contextExcludes: "update-document --id doc-1",
+    },
+    {
+      kind: "image",
+      prompt: "",
+      file: new File(["pixels"], "chart.png", { type: "image/png" }),
+      attachment: {
+        type: "image",
+        name: "chart.png",
+        contentType: "image/png",
+        data: "data:image/png;base64,cGl4ZWxz",
+      },
+      contextIncludes: ["update-document --id doc-1"],
+      contextExcludes: "leave the document unchanged",
+    },
+  ])("sends a $kind-only prompt from the Generate popover", async (sent) => {
     agentChat.send.mockClear();
+    agentChat.composerPrompt = sent.prompt;
+    agentChat.composerFiles = [sent.file];
     const container = document.createElement("div");
     document.body.appendChild(container);
     const root = createRoot(container);
@@ -353,21 +408,97 @@ describe("generate command affordances", () => {
         return opened;
       });
       expect(composer.closest('[role="dialog"]')).not.toBeNull();
+      expect(composer.getAttribute("data-inline-text-attachments")).toBe(
+        "false",
+      );
 
-      act(() => composer.click());
-
-      expect(agentChat.send).toHaveBeenCalledOnce();
+      await act(async () => {
+        composer.click();
+        await vi.waitFor(() => expect(agentChat.send).toHaveBeenCalledOnce());
+      });
       expect(agentChat.send.mock.calls[0]?.[0]).toMatchObject({
-        message: "outline the launch",
+        message: ATTACHMENT_ONLY_MESSAGE,
+        attachments: [sent.attachment],
         submit: true,
       });
-      expect(agentChat.send.mock.calls[0]?.[0].context).toContain("doc-1");
+      const context = agentChat.send.mock.calls[0]?.[0].context;
+      expect(context).toContain("doc-1");
+      for (const text of sent.contextIncludes) expect(context).toContain(text);
+      expect(context).not.toContain(sent.contextExcludes);
+      agentChat.composerPrompt = "  outline the launch  ";
+      agentChat.composerFiles = [];
     } finally {
       await act(async () => root.unmount());
       editor.destroy();
       queryClient.clear();
       container.remove();
     }
+  });
+
+  async function generateFromOnlyFile(file: File) {
+    const attachments = [{ file, name: file.name }];
+    const built = await buildPromptComposerSubmission({
+      text: "",
+      attachments,
+      inlineTextAttachments: false,
+    });
+    onTestFinished(() => {
+      agentChat.composerPrompt = "  outline the launch  ";
+      agentChat.composerFiles = [];
+      agentChat.composerAttachments = [];
+    });
+    agentChat.send.mockClear();
+    agentChat.composerPrompt = built.text;
+    agentChat.composerFiles = built.files;
+    agentChat.composerAttachments = attachments;
+
+    const { editor } = await mountSlashMenu();
+    Object.assign(editor.storage, { markdown: { getMarkdown: () => "" } });
+    await typeSlash(editor, "/generate");
+    await pressEnter();
+    await waitFor(
+      () => document.body.querySelector("[data-prompt-composer]") !== null,
+    );
+    await act(async () => {
+      document.body
+        .querySelector<HTMLElement>("[data-prompt-composer]")
+        ?.click();
+      await vi.waitFor(() => expect(agentChat.send).toHaveBeenCalledOnce());
+    });
+    return agentChat.send.mock.calls[0]?.[0];
+  }
+
+  it("leaves the document alone for notes uploaded under a pasted-text name", async () => {
+    const sent = await generateFromOnlyFile(
+      new File(["Meeting notes"], "pasted-text-notes.txt", {
+        type: "text/plain",
+      }),
+    );
+
+    expect(sent).toMatchObject({
+      message: ATTACHMENT_ONLY_MESSAGE,
+      attachments: [
+        {
+          type: "file",
+          name: "pasted-text-notes.txt",
+          contentType: "text/plain",
+          data: `data:text/plain;base64,${btoa("Meeting notes")}`,
+        },
+      ],
+    });
+    expect(sent.context).toContain("leave the document unchanged");
+    expect(sent.context).not.toContain("update-document --id doc-1");
+  });
+
+  it("writes the document from a real paste", async () => {
+    const sent = await generateFromOnlyFile(
+      createPastedTextFile("Draft a launch plan"),
+    );
+
+    expect(sent.message).toBe("Draft a launch plan");
+    expect(sent).not.toHaveProperty("attachments");
+    expect(sent.context).toContain("update-document --id doc-1");
+    expect(sent.context).not.toContain("leave the document unchanged");
   });
 
   it("types a space at the start of an empty line instead of opening Generate", async () => {

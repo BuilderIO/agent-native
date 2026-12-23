@@ -441,7 +441,7 @@ Por padrão, cada agente conectado vê um catálogo pequeno e selecionado (cerca
 - **Ferramentas integradas para vários aplicativos** — `list_apps`, `open_app`, `ask_app`, `create_embed_session`.
 - **`tool-search`** está sempre presente para descoberta. Uma action descoberta ainda precisa estar no catálogo do conector, ser incluída pela política de leituras autenticadas ou ser habilitada pela opção explícita de catálogo completo antes que `tools/call` possa executá-la.
 
-Ferramentas fora da lista — por exemplo `db-exec`, `seed-*`, o conjunto de extensões, ferramentas de sessão de navegador e ferramentas de raio X de contexto — não são anunciadas e as chamadas para elas são rejeitadas com "Ferramenta desconhecida", a menos que o chamador tenha optado pelo catálogo completo. Isso mantém pequena a janela de contexto de cada agente conectado e remove armas de fogo que são seguras apenas para desenvolvimento local de locatário único.
+As ferramentas fora da lista, como `db-exec`, `seed-*`, as de sessão do navegador e as do Context X-Ray, não são anunciadas. As chamadas são rejeitadas com "Unknown tool". Nem o catálogo completo nem `connectorCatalog` as expõem. Isso mantém pequena a janela de contexto de cada agente conectado e evita ferramentas que só são seguras no desenvolvimento local com um único locatário.
 
 `tool-search` funciona de duas maneiras: chame-o **sem consulta** para obter o menu completo de nomes de ferramentas mais descrições de uma linha (barato, sem esquemas) ou com uma consulta para correspondências classificadas com resumos de parâmetros. Ele ajuda um cliente compacto a descobrir recursos; use `ask_app` para qualquer tarefa que exija o raciocínio mais amplo do agente do aplicativo ou uma gravação.
 
@@ -475,7 +475,7 @@ A política é autenticada, não anônima. A identidade MCP OAuth/connect é tra
 
 Os `db-schema` e `db-query` do Core não são expostos automaticamente como leituras externas. Eles continuam disponíveis ao agente interno do aplicativo pelo caminho SQL com escopo normal, mas o acesso amplo ao esquema/SQL é poderoso demais para ser inferido apenas de metadados de leitura. Se o aplicativo precisar de consultas externas diretas, exponha uma action GET própria com controles e limites de acesso, ou uma lista explícita de tabelas/colunas com limites de linhas, bytes, tempo e auditoria. `db-exec` e `db-patch` permanecem fora da superfície automática.
 
-Trata-se de uma exclusão rígida baseada em nome, não apenas uma omissão de metadados: ferramentas genéricas de banco de dados, seed, sessão de navegador, extensões e raio X de contexto nunca são expostas automaticamente, mesmo que uma mudança futura marque acidentalmente uma delas com o conjunto completo de flags de leitura autenticada — elas sempre exigem uma entrada explícita em `connectorCatalog`.
+A exclusão é aplicada pelo nome. As ferramentas genéricas de banco de dados, carga inicial, sessão do navegador e Context X-Ray nunca são expostas automaticamente, mesmo que recebam por engano todas as flags de leitura autenticada no futuro. Adicionar seus nomes a `connectorCatalog` também não as expõe.
 
 Um aplicativo que fornece `resolveExecutionContext` substitui explicitamente essa cadeia de identidade padrão. O resolver deve rejeitar de forma independente autores não verificados, convidados, membros externos e workspaces não vinculados antes de retornar um principal.
 
@@ -567,7 +567,7 @@ Os agentes externos recebem as ferramentas reais de criação/atualização do a
 
 `embedApp()` inicia a partir do destino `link` da ação, cria uma sessão de incorporação de curta duração e inicia a rota do aplicativo assinada. A web Claude usa um caminho de transplante de quadro único; ChatGPT obtém um iframe de rota controlada com host `window.openai` APIs. Todos os caminhos renderizam a rota React normal. Rotas diretamente hidratadas chamam `ui/update-model-context`, `ui/message`, `ui/open-link` e `ui/request-display-mode` através da ponte host; o caminho ChatGPT retransmite as mesmas solicitações por meio de `agentNative.mcpHost.*` postMessage. O padrão `embedApp({ height })` é `560px` e os grampos são `320-900px`.
 
-Consulte [MCP Apps](/docs/mcp-apps) para obter todos os detalhes da ponte: transplante vs quadro controlado, modos de incorporação, tabelas `ui/*` e postMessage, `embedStartUrl`, regras CSP, incorporação de extensão `srcDoc`, fixação de altura e o cliente de ponte de host completo API.
+Consulte [MCP Apps](/docs/mcp-apps) para saber como a ponte funciona, incluindo as diferenças entre transplant e controlled-frame, modos de incorporação, as tabelas de `ui/*` e postMessage, `embedStartUrl`, as regras de CSP, os limites de altura e a API completa do cliente da ponte do host.
 
 ### Verbos genéricos entre aplicativos {#cross-app}
 

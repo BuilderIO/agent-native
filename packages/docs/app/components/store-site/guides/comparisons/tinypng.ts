@@ -26,7 +26,6 @@ export const tinypng: GuideData = {
           "https://tinypng.com/privacy",
           "https://github.com/GoogleChromeLabs/squoosh#privacy",
         ],
-        tested: [1],
       },
       {
         id: "choose-the-quality-and-watch-it-change",
@@ -37,7 +36,6 @@ export const tinypng: GuideData = {
           "https://tinypng.com/compress/png",
           "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/mozJPEG/client/index.tsx",
         ],
-        tested: [1],
       },
       {
         id: "shrink-jpeg-photos",
@@ -48,7 +46,6 @@ export const tinypng: GuideData = {
           "https://tinypng.com/developers/reference",
           "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/mozJPEG/client/index.tsx",
         ],
-        tested: [0, 1],
       },
       {
         id: "shrink-pngs-and-keep-the-transparent-background",
@@ -59,7 +56,6 @@ export const tinypng: GuideData = {
           "https://tinypng.com/compress/png",
           "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/oxiPNG/shared/meta.ts",
         ],
-        tested: [0, 1],
       },
       {
         id: "convert-to-webp",
@@ -70,7 +66,6 @@ export const tinypng: GuideData = {
           "https://tinypng.com/pricing/web",
           "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/webP/shared/meta.ts",
         ],
-        tested: [1],
       },
       {
         id: "convert-to-avif",
@@ -81,7 +76,6 @@ export const tinypng: GuideData = {
           "https://tinypng.com/",
           "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/encoders/avif/shared/meta.ts",
         ],
-        tested: [1],
       },
       {
         id: "convert-to-jpeg-xl",
@@ -122,7 +116,6 @@ export const tinypng: GuideData = {
           "https://tinypng.com/developers/reference",
           "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/features/processors/resize/shared/meta.ts",
         ],
-        tested: [1],
       },
       {
         id: "remove-a-background",
@@ -138,12 +131,11 @@ export const tinypng: GuideData = {
         id: "pictures-over-5-mb-for-free",
         name: "Pictures over 5 MB for free",
         values: ["partial", "verified"],
-        note: "TinyPNG's free website stops at 5 MB. Its developer tools take pictures up to 500 MB, with 500 free pictures a month. Squoosh sets no limit, but two people reported memory errors saving AVIF.",
+        note: "TinyPNG's free website stops at 5 MB. Its developer tools take pictures up to 500 MB, with 500 free pictures a month. Squoosh sets no limit, but one person reported a memory error when switching to AVIF.",
         sources: [
           "https://tinypng.com/developers/reference",
           "https://github.com/GoogleChromeLabs/squoosh/issues/996",
         ],
-        tested: [1],
       },
       {
         id: "works-without-internet",
@@ -154,7 +146,6 @@ export const tinypng: GuideData = {
           "https://tinypng.com/",
           "https://github.com/GoogleChromeLabs/squoosh/blob/dev/src/sw/index.ts",
         ],
-        tested: [1],
       },
       {
         id: "connect-it-to-your-website-or-design-app",
@@ -169,39 +160,23 @@ export const tinypng: GuideData = {
     ],
   },
   gridIntro:
-    "Squoosh covers JPEG, PNG, WebP, AVIF and JPEG XL, plus resizing. **It has no folder mode, no background removal and no plug-in for your website.** TinyPNG has all three, though whole folders need its top plan, at $12.42 a month paid yearly.",
+    "Squoosh covers JPEG, PNG, WebP, AVIF and JPEG XL, plus resizing. **TinyPNG also offers background removal and a WordPress plug-in.**",
   feedback: [
     {
       name: "TinyPNG",
-      love: "People love **big savings with no effort**, and pictures that still look good.",
-      miss: "Complaints are about **cookies**, text that turned see-through and the artwork on TinyPNG's homepage.",
+      love: "One user likes **how well TinyPNG compresses PNGs**.",
       quotes: [
-        {
-          text: "Thank the great developer in the SaaS cloud for TinyPNG. Art assets for homepage are 1.25MB after compression, and there are a LOT of transparent PNGs of detailed objects.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/painpropaganda.com/post/3md7gd7foz22h",
-        },
         {
           text: "You also have things like https://tinypng.com which do (basically) lossy PNG for you. Works pretty well.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=39563382",
         },
-        {
-          text: "I'm doing my own Web image optimization since TinyPNG has become laden w/ cookies.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/sogerald.bsky.social/post/3mbgnuiftlc27",
-        },
-        {
-          text: "Tinypng lost its soul with this AI abomination :(",
-          source: "Bluesky, 2026, about TinyPNG's homepage",
-          href: "https://bsky.app/profile/sahildave.com/post/3mqreaifxts2u",
-        },
       ],
     },
     {
       name: "Squoosh",
-      love: "People love **comparing one format with another**, and a layout made for shrinking large pictures.",
-      miss: "They miss **doing many pictures at once**, and all the settings can be too much.",
+      love: "One user likes **comparing one format with another**. Another loves the layout for shrinking large pictures.",
+      miss: "One user says **the number of settings can feel overwhelming**.",
       quotes: [
         {
           text: "https://squoosh.app/ has long been my go-to. UI is fantastic for letting me do the thing I most often am looking for, shrinking down large image files.",
@@ -235,7 +210,7 @@ export const tinypng: GuideData = {
     ],
     [
       "Can Squoosh shrink many pictures at once?",
-      "Not by itself. The free Compress multiple images mod in our Store adds it, but only to the copy of Squoosh you run in Agent-Native. It saves JPEGs, so it isn't for logos with a see-through background.",
+      "Not by itself. The free Compress multiple images mod in Apps & Mods adds it, but only to the copy of Squoosh you run in Agent-Native. It saves JPEGs, so it isn't for logos with a see-through background.",
       "Compress multiple images",
       "https://www.agent-native.com/apps/?tab=mods&mod=squoosh-batch-compression",
     ],
@@ -259,5 +234,7 @@ export const tinypng: GuideData = {
     ],
   ],
   takeaway:
-    "**Use Squoosh for the big photo at the top of a page, for pictures you'd rather not upload and for photos over the 5 MB limit on TinyPNG's free website.** Use TinyPNG for the pile of everyday ones, or when a website should shrink its own uploads. Squoosh works well today, but don't count on fixes: its main code last changed in August 2024.",
+    "**Use Squoosh for the big photo at the top of a page, for pictures you'd rather not upload and for photos over the 5 MB limit on TinyPNG's free website.** Use TinyPNG for the pile of everyday ones, or when a website should shrink its own uploads. Squoosh's main code last changed in August 2024.",
+  method:
+    "We compared TinyPNG’s free website and the standard Squoosh web app using the makers’ documentation and public code. The batch option requires the Compress multiple images mod in Agent-Native.\n\nFor Development, we count months with a dated release of the app. Changes to the code don’t count as releases.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Squoosh.\n\nGoogle is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };
