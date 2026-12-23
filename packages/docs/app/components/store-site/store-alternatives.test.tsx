@@ -91,8 +91,6 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain('href="/apps/reviews/compositor/"');
   // oracle-change: The 2027 edition compares free editors across photo and design work.
   expect(html).toContain("Best free Photoshop alternatives in 2027");
-  // oracle-change: The timings show without a grade, so the line starts with the tasks.
-  expect(html).toContain("Opening a 340 MB PSD");
   // oracle-change: Installed visitors can open the app inside the Get dialog.
   expect(html).not.toContain('href="agentnative-app:');
   expect(html).toContain("layered PSD");
@@ -101,8 +99,9 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain('href="#matrix"');
   expect(html).toContain('id="matrix"');
   expect(html).toContain('id="matrix-psd-handoff"');
-  // oracle-change: Compatibility comes before performance on every guide and review.
-  const sections = ["matrix", "file-compatibility", "performance"];
+  // oracle-change: No photo editor has a speed grade, so the page and its menu have no performance section.
+  expect(html).not.toMatch(/id="performance"|href="#performance"/);
+  const sections = ["matrix", "file-compatibility"];
   const nav = html
     .match(/<nav[^>]*>.*?<\/nav>/gs)
     ?.find((n) => n.includes('href="#matrix"'));
@@ -148,7 +147,7 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).not.toContain("Work in layers to change one part");
   // oracle-change: Keep the recommendation below the comparison.
   expect(html.indexOf('id="recommendation"')).toBeGreaterThan(
-    html.indexOf('id="performance"'),
+    html.indexOf('id="file-compatibility"'),
   );
   expect(html).not.toContain("Open source Adobe Photoshop alternative");
   // oracle-change: The actual migration test is now the lead, without generic FAQs.
@@ -185,11 +184,9 @@ it("keeps app links and visible switching advice in the generated guides", async
     // oracle-change: Secondary suggestions name the original product in both formats.
     expect(output).toContain("Other alternatives to Adobe Photoshop");
     expect(output).toContain("https://www.photopea.com/");
-    // oracle-change: Individual times and sources stay in the expanded chart.
-    expect(output).toContain("Open a 340 MB PSD");
-    // oracle-change: Jobs that take every app under a second are off the page.
+    // oracle-change: No photo editor has a speed grade, so neither format shows a time.
     expect(output).not.toMatch(
-      /visual\/layers\.md|Duplicate a layer|Undo the duplication|Write PNG after Save/,
+      /340 MB|Launch to Open dialog|visual\/layers\.md|Duplicate a layer|Undo the duplication|Write PNG after Save/,
     );
     expect(output).not.toContain("These tasks were timed separately.");
   }

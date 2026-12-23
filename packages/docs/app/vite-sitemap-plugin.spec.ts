@@ -140,10 +140,8 @@ describe("docs agent web generation", () => {
     );
     for (const editor of ["photocraft", "compositor"]) {
       const review = byPath.get("/apps/reviews/" + editor + "/")?.markdown;
-      // oracle-change: PhotoCraft and Photoshop both open it in under a second, so PhotoCraft’s review leaves it out.
-      expect(review?.includes("Open a 340 MB PSD")).toBe(
-        editor === "compositor",
-      );
+      // oracle-change: No photo editor has a speed grade, so neither review shows a time.
+      expect(review).not.toContain("Open a 340 MB PSD");
       // oracle-change: Performance no longer counts toward Overall. PhotoCraft moves from 78.8 to 77.6, and Compositor’s file grade completes its own.
       expect(review).toContain(
         editor === "photocraft"

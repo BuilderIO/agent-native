@@ -2,11 +2,11 @@
 
 We tested Photoshop 2027 28.1.0, [Compositor 1.9.5 build 91](https://github.com/robbietilton/Compositor/releases/tag/v1.9.5) and [PhotoCraft 0.24.6](https://github.com/storytold/photocraft/releases/tag/v0.24.6) on December 22, 2026. All three ran natively on the same M4 Max with 48 GB of memory and macOS 27.2.
 
-The test measures how long an open editor takes to display a selected file. We ran PhotoCraft first, then Photoshop, then Compositor. The file cache was warm. PhotoCraft and Photoshop reported low scratch space. Each fit the picture to its own workspace, at 33.3% in PhotoCraft, 50% in Photoshop and 56.9% in Compositor. These conditions limit what the results tell us about other projects.
+The test measures how long an open editor takes to display a selected file. We ran PhotoCraft first, then Photoshop, then Compositor. The file cache was warm. PhotoCraft and Photoshop reported low scratch space. PhotoCraft 0.24.6 does that when less than [5% of the disk](https://github.com/storytold/photocraft/blob/v0.24.6/docs/scratch-disks.md) is free, which is 46.3 GiB on this Mac. Until there’s more room, it stops moving picture data from memory to its scratch file. Anything already in that file stays there. Each fit the picture to its own workspace, at 33.3% in PhotoCraft, 50% in Photoshop and 56.9% in Compositor. These conditions limit what the results tell us about other projects.
 
-We don’t grade speed from these runs. The editors ran in a fixed order, and some tasks varied by more than 15% between the fastest and slowest run without the five runs that calls for. A fair grade needs rounds in which the editors take turns. Launch includes the Photoshop alert, and saving and blur cover only two editors, so those tasks appear separately.
+We don’t grade speed from these runs. The editors ran in a fixed order for every job except launch, and some tasks varied by more than 15% between the fastest and slowest run without the five runs that calls for. A fair grade needs rounds in which the editors take turns. Launch includes the Photoshop alert, and saving and blur cover only two editors, so those tasks appear separately.
 
-The guide pages leave out jobs that take every app we timed less than a second at the median. PNG export, the layered save in Photoshop and PhotoCraft, the blur and the [layer shortcuts](layers.md) stay on record but aren’t shown. PhotoCraft’s review compares only PhotoCraft and Photoshop, which both open the PSD in under a second, so it leaves out the opening time too.
+We haven’t graded speed, so the guide pages show none of the times in these notes or in the [layer shortcut notes](layers.md).
 
 | App        | Warm opens in milliseconds         | Median in milliseconds |
 | ---------- | ---------------------------------- | ---------------------: |

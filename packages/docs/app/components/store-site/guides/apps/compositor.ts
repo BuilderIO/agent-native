@@ -23,11 +23,7 @@ export const compositor: AppGuide = {
     ],
   },
   edition:
-    "Tested December 2026 · Compositor 2.1.1, with timings and some earlier checks from 1.9.5 · Apple silicon, macOS 26 or later",
-  launch:
-    "Compositor 1.9.5 reached the Open dialog in 1.2 seconds. Photoshop took about four seconds, including a low scratch space warning on each launch. We’d retest with more free space before calling that gap typical.",
-  speed:
-    "Compositor 1.9.5 took about 1.2 seconds to show the PSD, roughly three times as long as Photoshop. It kept all eight layers and exported a pixel-perfect PNG of that file. More complex artwork gave us a different result.",
+    "Tested December 2026 · Compositor 2.1.1, with some earlier checks from 1.9.5 · Apple silicon, macOS 26 or later",
   choice: "A free, open-source Photoshop alternative for Mac",
   reason:
     "Compositor takes a more Mac-like approach. There’s less to learn around the canvas, and its own projects keep text and images easy to revise. You’ll need Apple silicon and macOS 26 or later.",
@@ -78,11 +74,16 @@ export const compositor: AppGuide = {
     "Compositor covers type, layers, masks and color adjustments. **The file format matters when you share the design.** A Photoshop copy turns text into pixels and leaves out adjustment layers, including Curves.",
   takeaway:
     "**Compositor makes sense for Mac users who design their own graphics.** For a podcast cover or tour poster, you can keep one editable project and export a fresh image for each release. We’d steer clear of Compositor for client PSDs. Even when every layer was present, the color or lettering could change enough to spoil the design.",
-  feedback:
-    "Compositor’s performance isn’t graded. The times here cover opening a PSD and starting the app.",
   method: [
     [
-      "We used Compositor 2.1.1 for the sample PSDs, cutouts, object removal, the space photo, the city name and the Smart Object template. Our copy ran offline, with update checks and access to ChatGPT’s and Claude’s settings turned off. The timings, moving the sun on the poster, the copy we sent back to Photoshop, the project we saved and reopened, and the other pictures of the window come from version 1.9.5, without those limits. So do the pictures of the space photo and the city name, because 2.1.1 had the same problems.",
+      "We haven’t graded performance. ",
+      {
+        text: "How we timed it",
+        href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/large-psd.md",
+      },
+    ],
+    [
+      "We used Compositor 2.1.1 for the sample PSDs, cutouts, object removal, the space photo, the city name and the Smart Object template. Our copy ran offline, with update checks and access to ChatGPT’s and Claude’s settings turned off. Moving the sun on the poster, the copy we sent back to Photoshop, the project we saved and reopened, and the other pictures of the window come from version 1.9.5, without those limits. So do the pictures of the space photo and the city name, because 2.1.1 had the same problems.",
     ],
     [
       "Compatibility counts 22 of our 26 small sample files. To pass, a file has to look right in Compositor, then open in Photoshop from a saved copy with our edit in place and still look right. We allow a difference of up to eight levels per color channel, on a scale of 0 to 255. The other four don’t count. Compositor turned down three 32-bit files, and one has an artboard.",
@@ -96,11 +97,6 @@ export const compositor: AppGuide = {
     ],
   ],
   original: "photoshop",
-  performanceText: {
-    scope: "Opening a 340 MB PSD in Compositor 1.9.5 on one M4 Max.",
-  },
-  performance:
-    "Compositor 1.9.5 took 1.2 seconds to import the layered file, about three times as long as Photoshop.",
   stories: [
     {
       kind: "story",

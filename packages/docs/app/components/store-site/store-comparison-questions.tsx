@@ -294,7 +294,7 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Is PhotoCraft faster than Photoshop?",
-      "**We can’t call either one faster overall.** We haven’t graded their speed, and we leave out jobs that take both apps less than a second.",
+      "**We can’t call either one faster overall.** We haven’t graded their speed.",
       "See how we compared them",
       "#scoring",
     ],
@@ -318,7 +318,7 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Can I swap the picture inside a Smart Object?",
-      "**Yes, for most layouts.** In a layered poster we tried, one swap updated both copies and kept the mask and blur. If the picture is bent into a shape, such as a waving flag, PhotoCraft can put the new one in flat with no warning. Keep Photoshop for those files.",
+      "**Yes, in the layered poster we tried.** One swap updated both copies and kept the mask and blur. If the picture is bent into a shape, such as a waving flag, PhotoCraft can put the new one in flat with no warning. Keep Photoshop for those files.",
       "See how the features compare",
       "#matrix",
     ],
