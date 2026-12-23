@@ -137,14 +137,14 @@ it("counts only the apps with a score at the chosen weights", () => {
     fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
       target: { value: "100" },
     });
-  // oracle-change: VS Code (OSS) has no Features grade, and three video apps and drawDB are on hold now, leaving 55 ranked apps apart from the twelve on hold for file grades.
-  expect(text()).toContain("Showing 12 of 55 ranked apps");
+  // oracle-change: VS Code (OSS) has no Features grade, and three video apps and drawDB are on hold now, leaving 56 ranked apps apart from the eleven on hold for file grades.
+  expect(text()).toContain("Showing 12 of 56 ranked apps");
   compatibility();
   const scored = chart(view).length;
   expect(scored).toBeLessThan(12);
-  // oracle-change: Changing weights still uses the same 55 ranked apps.
+  // oracle-change: Changing weights still uses the same 56 ranked apps.
   expect(text()).toContain(
-    `${scored} of 55 apps have a score with these weights.`,
+    `${scored} of 56 apps have a score with these weights.`,
   );
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
@@ -177,11 +177,11 @@ it("shows only the grades that count for an app on hold", () => {
     row.testing ? { ...row, feedback: 75 } : row,
   );
   expect(rows.filter((row) => row.testing && row.feedback === 75)).toHaveLength(
-    // oracle-change: MuseScore Studio, four Excel apps, three Markdown apps, three video apps and drawDB are waiting for a file count.
-    12,
+    // oracle-change: MuseScore Studio, four Excel apps, StackEdit, Zettlr, three video apps and drawDB are on hold because of their files.
+    11,
   );
   const { testing } = rankApps(rows.map(guideScore));
-  // oracle-change: The same twelve apps.
+  // oracle-change: The same eleven apps.
   expect(testing.map(({ app }) => app).sort()).toEqual([
     "EffectCraft",
     "FilmCraft",
@@ -189,7 +189,6 @@ it("shows only the grades that count for an app on hold", () => {
     "GridCraft",
     "Kdenlive",
     "LibreOffice Calc",
-    "MarkText",
     "MuseScore Studio",
     "StackEdit",
     "Univer Sheets",
@@ -388,7 +387,8 @@ it("ranks every open source app once, with unfinished scores marked", () => {
   }
   // oracle-change: The note counts missing file grades among ranked apps only.
   const compared = result.ranked.filter((row) => row.compares);
-  const missing = compared.filter((row) => !row.compatibility).length;
+  // oracle-change: A count without a letter isn’t a grade, so its app still counts as missing one.
+  const missing = compared.filter((row) => row.values[1] == null).length;
   expect(text).toContain(
     `${missing} of the ${compared.length} ranked apps that need a file test don't have a grade for it yet. Their scores say “so far” and could change.`,
   );
@@ -398,8 +398,12 @@ it("ranks every open source app once, with unfinished scores marked", () => {
   );
   expect(
     view.getAllByText("Not tested").length +
-      view.getAllByText("Can't test yet").length,
-  ).toBe(missing);
+      view.getAllByText("Can't test yet").length +
+      view.queryAllByText("Not graded").length,
+    // oracle-change: An app on hold can show a count without a letter too.
+  ).toBe(
+    missing + result.testing.filter((row) => row.compatibility?.note).length,
+  );
   const one = rows.filter(({ id }) =>
     ["photocraft", "solidcraft"].includes(id),
   );
@@ -478,12 +482,13 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(rows.filter((r) => r.feedback !== null).map((r) => r.app)).toEqual(
     expect.arrayContaining(["Immich", "Brave", "OpenCode"]),
   );
-  // oracle-change: The Excel timings are the first to meet the published standard, so only the apps in them have a speed grade.
+  // oracle-change: The Excel timings and the VS Code and Zed timings meet the published standard, so only the apps in them have a speed grade.
   expect(
     rows.flatMap(({ app, performance }) =>
       performance === null ? [] : [[app, performance.toFixed(1)]],
     ),
   ).toEqual([
+    ["Zed", "89.7"],
     ["GridCraft", "34.3"],
     ["LibreOffice Calc", "75.7"],
   ]);

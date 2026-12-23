@@ -33,11 +33,13 @@ export function StoreVideo({
   poster,
   alt,
   tile = false,
+  hero = false,
 }: {
   clip: StoreClip;
   poster: string;
   alt: string;
   tile?: boolean;
+  hero?: boolean;
 }) {
   const t = useT();
   const video = useRef<HTMLVideoElement>(null);
@@ -62,19 +64,31 @@ export function StoreVideo({
       }
     };
   }, [src]);
+  const image = (
+    <img
+      src={poster}
+      alt={alt}
+      loading={hero ? "eager" : "lazy"}
+      decoding="async"
+      className="absolute inset-0 size-full rounded-[inherit] object-cover"
+    />
+  );
   const Icon = paused ? IconPlayerPlayFilled : IconPlayerPauseFilled;
   return (
     <span
       style={{ aspectRatio: width / height }}
       className="relative block w-full rounded-[inherit]"
     >
-      <img
-        src={poster}
-        alt={alt}
-        loading="lazy"
-        decoding="async"
-        className="absolute inset-0 size-full rounded-[inherit] object-cover"
-      />
+      {hero ? (
+        <a
+          href={poster}
+          className="absolute inset-0 cursor-zoom-in rounded-[inherit]"
+        >
+          {image}
+        </a>
+      ) : (
+        image
+      )}
       <video
         ref={video}
         aria-hidden="true"

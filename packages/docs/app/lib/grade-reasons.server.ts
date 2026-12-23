@@ -1125,18 +1125,13 @@ export const gradeReasons: Partial<
     GridCraft: {
       Compatibility: {
         sentence:
-          "We haven’t finished testing files from Google Sheets in GridCraft’s web version, which is the one Get installs.",
-        status: "Not tested",
+          "We’ve only tried small spreadsheets we made ourselves. A grade needs 20 real ones.",
+        status: "Not graded",
       },
       Development: {
         sentence:
           "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
-      },
-      Overall: {
-        sentence:
-          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
-        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -1230,7 +1225,7 @@ export const gradeReasons: Partial<
     LightCraft: {
       Compatibility: {
         sentence:
-          "We haven't checked whether Lightroom can read edits saved in LightCraft.",
+          "LightCraft’s documentation says it reads some of Lightroom’s edits but saves its own in a different format. We haven’t tested its files in Lightroom.",
         status: "Not tested",
       },
       Development: {
@@ -1426,7 +1421,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Midjourney’s terms don’t allow the automated input we use for timing, so we couldn’t compare their speed.",
+          "We don't have a paid Midjourney plan, so we couldn't compare their speed.",
         status: "Can't test yet",
       },
     },
@@ -1453,7 +1448,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Midjourney’s terms don’t allow the automated input we use for timing, so we couldn’t compare their speed.",
+          "We don't have a paid Midjourney plan, so we couldn't compare their speed.",
         status: "Can't test yet",
       },
     },
@@ -2269,16 +2264,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/typora": {
     MarkText: {
-      Compatibility: {
-        sentence:
-          "We’re checking these files again, so there’s no file grade yet.",
-        status: "Not tested",
-      },
-      Overall: {
-        sentence:
-          "We're still checking the files. The result could change the Overall score a lot.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven't timed MarkText because our Markdown speed test only covers Typora and Zettlr.",
@@ -2291,11 +2276,6 @@ export const gradeReasons: Partial<
       },
     },
     Typora: {
-      Compatibility: {
-        sentence:
-          "We’re checking these files again, so there’s no file grade yet.",
-        status: "Not tested",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
@@ -2307,15 +2287,10 @@ export const gradeReasons: Partial<
       },
     },
     Zettlr: {
-      Compatibility: {
-        sentence:
-          "We’re checking these files again, so there’s no file grade yet.",
-        status: "Not tested",
-      },
       Overall: {
         sentence:
-          "We're still checking the files. The result could change the Overall score a lot.",
-        status: "Not tested",
+          "Only 3 of 18 Markdown files passed. Counting that would lower this score by more than 10 points, so we’re holding it back.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
@@ -2344,6 +2319,10 @@ export const gradeReasons: Partial<
         sentence:
           "These editors work directly on your source files, so there’s no editor project to convert.",
         status: "Doesn't apply",
+      },
+      Performance: {
+        sentence: "We haven’t finished timing VS Code (OSS) yet.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2644,6 +2623,10 @@ export const gradeReasons: Partial<
           "These editors work directly on your source files, so there’s no editor project to convert.",
         status: "Doesn't apply",
       },
+      Performance: {
+        sentence: "We haven’t finished timing VS Code (OSS) yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about the open source version of VS Code, so we haven’t graded user feedback.",
@@ -2667,7 +2650,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Midjourney’s terms don’t allow the automated input we use for timing, so we couldn’t compare their speed.",
+          "We don't have a paid Midjourney plan, so we couldn't compare their speed.",
         status: "Can't test yet",
       },
     },
@@ -2694,7 +2677,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Midjourney’s terms don’t allow the automated input we use for timing, so we couldn’t compare their speed.",
+          "We don't have a paid Midjourney plan, so we couldn't compare their speed.",
         status: "Can't test yet",
       },
     },
@@ -3264,7 +3247,7 @@ export const gradeReasons: Partial<
     LightCraft: {
       Compatibility: {
         sentence:
-          "We haven't checked whether Lightroom can read edits saved in LightCraft.",
+          "LightCraft’s documentation says it reads some of Lightroom’s edits but saves its own in a different format. We haven’t tested its files in Lightroom.",
         status: "Not tested",
       },
       Development: {
@@ -3378,16 +3361,6 @@ export const gradeReasons: Partial<
   },
   "reviews/marktext": {
     MarkText: {
-      Compatibility: {
-        sentence:
-          "We’re checking these files again, so there’s no file grade yet.",
-        status: "Not tested",
-      },
-      Overall: {
-        sentence:
-          "We're still checking the files. The result could change the Overall score a lot.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven't timed MarkText because our Markdown speed test only covers Typora and Zettlr.",
@@ -3400,11 +3373,6 @@ export const gradeReasons: Partial<
       },
     },
     Typora: {
-      Compatibility: {
-        sentence:
-          "We’re checking these files again, so there’s no file grade yet.",
-        status: "Not tested",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
@@ -4113,11 +4081,6 @@ export const gradeReasons: Partial<
       },
     },
     Typora: {
-      Compatibility: {
-        sentence:
-          "We’re checking these files again, so there’s no file grade yet.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "Typora lists some versions without dates, so we couldn’t verify which months had updates.",
@@ -4406,11 +4369,6 @@ export const gradeReasons: Partial<
   },
   "reviews/zettlr": {
     Typora: {
-      Compatibility: {
-        sentence:
-          "We’re checking these files again, so there’s no file grade yet.",
-        status: "Not tested",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
@@ -4422,15 +4380,10 @@ export const gradeReasons: Partial<
       },
     },
     Zettlr: {
-      Compatibility: {
-        sentence:
-          "We’re checking these files again, so there’s no file grade yet.",
-        status: "Not tested",
-      },
       Overall: {
         sentence:
-          "We're still checking the files. The result could change the Overall score a lot.",
-        status: "Not tested",
+          "Only 3 of 18 Markdown files passed. Counting that would lower this score by more than 10 points, so we’re holding it back.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",

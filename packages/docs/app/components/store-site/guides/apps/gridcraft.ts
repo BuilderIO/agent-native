@@ -298,6 +298,12 @@ export const gridcraft: AppGuide = {
   },
   questions: [
     [
+      "Does GridCraft turn codes into dates?",
+      "**Sometimes.** A script typed three codes into GridCraft’s web version, 0.20.0. It turned 1-2 into a date, kept MAR1 as text and dropped the zeros from 00123. Starting with an apostrophe kept 1-2 and 00123 as typed. When we opened a CSV file with the same codes, GridCraft changed 1-2 and 00123 again.",
+      "Compare how spreadsheet apps handle codes",
+      "/apps/alternatives/excel/",
+    ],
+    [
       "Is GridCraft really free?",
       "**Yes, for work as well as home.** GridCraft is open source, with no subscription for the spreadsheet itself. Its makers sell optional AI credits from $8 a month, billed yearly. Excel costs $9.99 a month with Microsoft 365 Personal, or nothing if the web version is enough for you.",
       "See the prices for AI credits",

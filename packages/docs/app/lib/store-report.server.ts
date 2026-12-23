@@ -26,6 +26,7 @@ import {
   type Feedback,
   speedScores,
 } from "../components/store-site/store-fieldwork";
+import { fileGrade } from "../components/store-site/store-file-results";
 import { featureReport } from "../components/store-site/store-photo-report-data";
 import {
   comparesFiles,
@@ -298,6 +299,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     feedbackCount: feedback.count,
     development: development(guide.name)?.score ?? null,
     compares: comparesFiles(guide.slug),
+    fileNote: fileGrade(guide.slug, guide.name)?.note,
     standard: standardFor(guide.slug, guide.name),
     discontinued: originalGuide(guide.slug)?.discontinued,
   };

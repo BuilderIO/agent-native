@@ -35,6 +35,10 @@ describe("docs image loading", () => {
         const storeScreenshot =
           file === path.join(appDir, "components/store-site/store-tiles.tsx") &&
           image.includes('loading={hero ? "eager" : "lazy"}');
+        // oracle-change: The Store video poster loads immediately only in the hero slot.
+        const storeVideoPoster =
+          file === path.join(appDir, "components/store-site/store-video.tsx") &&
+          image.includes('loading={hero ? "eager" : "lazy"}');
         // oracle-change: film posters are eager only for the hero film, which renders above the fold.
         const filmPoster =
           file === path.join(appDir, "components/store-site/home-media.tsx") &&
@@ -43,6 +47,7 @@ describe("docs image loading", () => {
           (eagerHeroArtwork && image.includes('loading="lazy"')) ||
           (!eagerHeroArtwork &&
             !storeScreenshot &&
+            !storeVideoPoster &&
             !filmPoster &&
             !image.includes('loading="lazy"')) ||
           !image.includes('decoding="async"')

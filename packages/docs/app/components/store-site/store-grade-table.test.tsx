@@ -351,7 +351,13 @@ it("gives the same page data the same Overall in the ranking and on the page", (
     ].filter((entry) => entry !== undefined);
     expect(pages.length).toBeGreaterThan(0);
     // oracle-change: MuseScore Studio’s file test can’t run until the Sibelius trial activates.
-    const held = row.id === "musescore" ? "Can’t test yet" : "Not tested";
+    // oracle-change: An app on hold with a file count was tested, so it says “Not graded”.
+    const held =
+      row.id === "musescore"
+        ? "Can’t test yet"
+        : row.compatibility?.note
+          ? "Not graded"
+          : "Not tested";
     const shown = testing.some(({ id }) => id === row.id)
       ? held
       : row.complete
@@ -1125,4 +1131,65 @@ it("says once, in the open, which files a letter comes from", () => {
     />,
   );
   expect(view.getByText(/^Graded on 22 small sample files/)).toBeTruthy();
+});
+
+it("shows a count as openly as a letter, without grading it", () => {
+  const count =
+    "0 of 20 projects opened correctly. We made the projects ourselves.";
+  const sample = {
+    label: "Projects",
+    total: 20,
+    passed: {},
+    counts: { One: count },
+  };
+  const compatibility = fileGrade("sample", "One", { sample });
+  expect(fileGrade("sample", "Two", { sample })).toBeUndefined();
+  const counted = {
+    ...appValues(fitScore({ ...full, app: "One", compatibility }, defaults)),
+    name: "One",
+  };
+  const [, cell] = counted.cells;
+  assert.isDefined(cell);
+  expect(cell).toMatchObject({ value: null, note: count });
+  expect(gradeText(cell)).toBe("Not graded");
+  expect(fileNotes([counted])).toEqual([count]);
+  const other = { ...appValues(fitScore(full, defaults)), name: "Two" };
+  expect(gradeNotesMarkdown(gradeCoverage([counted, other]))).toContain(
+    "One: " + count,
+  );
+});
+
+it("shows the original’s count in the open when no alternative has one", () => {
+  const fileNote = "7 of 18 files displayed correctly.";
+  const original = originalValues({
+    name: "Typora",
+    features: 90,
+    performance: null,
+    feedback: null,
+    development: null,
+    compares: true,
+    fileNote,
+  });
+  const app = { ...appValues(fitScore(full, defaults)), name: "One" };
+  const [, cell] = app.cells;
+  assert.isDefined(cell);
+  const other = (note?: string) => ({
+    ...app,
+    cells: app.cells.map((item, i) => (i === 1 ? { ...cell, note } : item)),
+  });
+  expect(original.cells.at(1)).toMatchObject({ value: null, note: fileNote });
+  expect(fileNotes([other(), original])).toEqual(["Typora: " + fileNote]);
+  // An alternative’s count already names the original’s.
+  expect(fileNotes([other("8 of 18."), original])).toEqual(["8 of 18."]);
+});
+
+it("gives the same reason for a missing Overall in its panel as under the table", () => {
+  const sentence = "Only 3 of 18 files passed, so we’re holding it back.";
+  const product = {
+    ...appGrades(app, "PhotoCraft", full, undefined, "reports"),
+    overall: null,
+    overallReason: { status: "Not graded" as const, sentence },
+  };
+  const panel = gradePanels({ product, products: [product] }).at(0)?.panel;
+  expect(render(<>{panel}</>).container.textContent).toBe(sentence);
 });

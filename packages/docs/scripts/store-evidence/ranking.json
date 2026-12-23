@@ -24,7 +24,8 @@
     "drawdb": "dbdiagram-io"
   },
   "fileHoldLifted": {
-    "lucidchart": ["drawdb"]
+    "lucidchart": ["drawdb"],
+    "google-sheets": ["gridcraft"]
   },
   "fileTestInProgress": [
     "musescore",
@@ -32,7 +33,6 @@
     "libreoffice",
     "genoffice",
     "univer",
-    "marktext",
     "zettlr",
     "stackedit",
     "effectcraft",
@@ -58,5 +58,5 @@
       "why": "Warp (client) is open source too, but we only graded it against its own feature list, so it isn’t ranked."
     }
   ],
-  "speedGrades": ["excel"]
+  "speedGrades": ["excel", "vs-code"]
 }
