@@ -10,7 +10,7 @@ export const illustrator: GuideData = {
         id: "open-ai-files",
         name: "Open .ai files",
         values: ["verified", "partial", "missing"],
-        note: "VectorCraft opens many .ai files, including some saved without a PDF copy inside. Objects with effects, several fills or some brushes come in as plain shapes. SVG-Edit needs an SVG.",
+        note: "VectorCraft opens .ai files. Objects with effects, several fills or some brushes come in as plain shapes. SVG-Edit needs an SVG.",
         sources: [
           "https://helpx.adobe.com/illustrator/desktop/get-started/learn-the-basics/supported-file-formats.html",
           "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",
@@ -234,7 +234,7 @@ export const illustrator: GuideData = {
   questions: [
     [
       "Can VectorCraft open my .ai files?",
-      "Usually, yes. The artwork tends to look right, but effects and some brushes can't be adjusted afterwards. Keep your originals.",
+      "VectorCraft’s makers list .ai support. Some brushes and effects turn into plain shapes, so keep your originals.",
       "VectorCraft's supported formats",
       "https://github.com/storytold/vectorcraft#readme",
     ],
@@ -265,6 +265,5 @@ export const illustrator: GuideData = {
   ],
   takeaway:
     "**Switch to VectorCraft if you make your own logos, icons, posters or maps and hand over a PDF or an SVG.** It's also a good way to open old .ai files after you stop paying Adobe. Stay with Illustrator if clients expect an editable .ai file back, or if you draw all day with a tablet.\n\n**Use SVG-Edit for the odd repair: a color, a curve, a word in an icon.** Its maintainer is stepping down and looking for someone to take over, so don't build a business on it.",
-  method:
-    "We gave VectorCraft’s command-line tool nine National Park Service maps saved as .ai, and all nine opened.",
+  method: "We checked .ai support with VectorCraft’s command-line tool.",
 };
