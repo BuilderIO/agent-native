@@ -437,7 +437,6 @@ import {
   canonicalSuggestionRevision,
   createSuggestionDraftSession,
   previewSuggestionDraft,
-  canReopenSuggestionAsDraft,
   editableSuggestionDraft,
   freshestSavedSuggestions,
   recordSuggestionReplacementIntent,
@@ -10546,7 +10545,12 @@ function PageEditorSessionBody({
       );
       if (
         suggestion &&
-        canReopenSuggestionAsDraft(suggestion, session?.email) &&
+        editableSuggestionDraft({
+          suggestion,
+          currentUserEmail: session?.email,
+          canonicalContent: document.content,
+          canonicalRevision: canonicalSuggestionRevision(document, suggestion),
+        }) &&
         !startingSuggestionRef.current &&
         !queuedSuggestionDecisions(documentId).some((entry) =>
           entry.members.some((member) => member.id === suggestionId),
