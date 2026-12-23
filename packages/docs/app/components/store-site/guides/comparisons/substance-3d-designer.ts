@@ -78,7 +78,7 @@ export const substance3dDesigner: GuideData = {
         id: "adjust-in-painter",
         name: "Adjusting a material in a painting app",
         values: ["verified", "partial", "partial"],
-        note: "Designer’s sliders work in Substance 3D Painter. MaterialCraft’s work in TextureCraft’s desktop app, but the browser edition of TextureCraft only shows them. On Linux, we turned yellow bricks blue inside Material Maker’s own painting project, after one crash and some rewiring. We haven’t moved an adjustable material from it to another app.",
+        note: "Designer’s sliders work in Substance 3D Painter. MaterialCraft’s work in TextureCraft’s desktop app, but the browser edition of TextureCraft only shows them. On Linux, we turned yellow bricks blue inside Material Maker’s own painting project, after rewiring the color. We haven’t moved an adjustable material from it to another app.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/manage-parameters/exposing-a-parameter",
           "https://github.com/storytold/texturecraft/blob/v0.7.4/crates/engine/tests/it/materialcraft_link.rs",
@@ -294,7 +294,7 @@ export const substance3dDesigner: GuideData = {
   gridIntro:
     "**MaterialCraft has most of the everyday tools and a big library. Designer still wins on what happens afterward**, because its SBSAR files carry your sliders into other apps. Material Maker has most of the building tools too, but it can’t open SBS projects.",
   takeaway:
-    "**Stay with Substance 3D Designer** if other people adjust your materials, or if you rely on its library.\n\n**Look at Material Maker** if you make materials for games or your own 3D work and don’t have Designer projects to bring along. Its manual says it exports for Unity, Unreal and Godot. On Linux, its Blender export worked for us, but it crashed once, so try it on something small first.\n\n**Try MaterialCraft** if you have SBS projects or want a layout like Designer’s, and only need the finished images. Open copies of the projects you care about most before you cancel anything.",
+    "**Stay with Substance 3D Designer** if other people adjust your materials, or if you rely on its library.\n\n**Look at Material Maker** if you make materials for games or your own 3D work and don’t have Designer projects to bring along. Its manual says it exports for Unity, Unreal and Godot. On Linux, its Blender export gave us usable images. Try it on something small first.\n\n**Try MaterialCraft** if you have SBS projects or want a layout like Designer’s, and only need the finished images. Open copies of the projects you care about most before you cancel anything.",
   method:
     "We checked Substance 3D Designer against Adobe’s documentation and didn’t run it. We tried 14 of the 18 tools in MaterialCraft 0.5.0, in a browser or with its command-line tool on a Mac, and opened eight shared Designer projects in it. The other four rows come from its makers’ documentation and source code. We also tried its 180 ready-made patterns, noises and materials with its command-line tool. 163 worked, and the rest showed an error or were still running after a minute.\n\nWe tried Material Maker 1.8 on Linux. Each row says what we tried, and the rest comes from its documentation and source code. An unknown counts as no. Performance isn’t graded because we haven’t compared these apps on the same material yet.",
 };
