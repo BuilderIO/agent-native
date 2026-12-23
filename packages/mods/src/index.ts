@@ -558,21 +558,20 @@ async function launchMod(
         checkoutSources(rootOf(current.root)).matches(target.repo),
       "Installed app differs from the pinned source. Use --dir <new parent>.",
     );
-  const next =
-    outdated && current
-      ? "The Store now lists a different version of " +
-        mod.manifest.title +
-        ". Your installed version stays in place. " +
-        (current.base === target.base
-          ? "To replace it, run npx an-mod remove " +
-            mod.manifest.id +
-            " --repo " +
-            shellQuote(current.root) +
-            " and repeat this command."
-          : "It needs a newer " +
-            target.name +
-            ". Repeat this command with --dir <new parent> for a separate copy.")
-      : undefined;
+  const next = outdated
+    ? "The Store now lists a different version of " +
+      mod.manifest.title +
+      ". Your installed version stays in place. " +
+      (current.base === target.base
+        ? "To replace it, run npx an-mod remove " +
+          mod.manifest.id +
+          " --repo " +
+          shellQuote(current.root) +
+          " and repeat this command."
+        : "It needs a newer " +
+          target.name +
+          ". Repeat this command with --dir <new parent> for a separate copy.")
+    : undefined;
   if (plan)
     return {
       state: "planned",
@@ -604,7 +603,7 @@ async function launchMod(
     status.mods.some(
       (m) =>
         m.id === mod.manifest.id &&
-        (outdated ? m.digest === receipt?.digest : matches(m)),
+        (outdated ? m.digest === receipt.digest : matches(m)),
     ),
     "Mod is no longer installed",
     3,
