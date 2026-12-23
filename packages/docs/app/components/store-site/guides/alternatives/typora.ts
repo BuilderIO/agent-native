@@ -111,7 +111,7 @@ export const typoraAlternatives: AlternativesGuide = {
         bad: [
           "**It lost table text in two of our 20 files without warning.** On Linux, MarkText 0.24.0 hid cells beyond the last column heading. Even changing the title and saving deleted their contents. To keep them, press Ctrl+E before editing and save in source view.",
           "**Try your longest file first.** In early 2025, someone writing 50,000-word tutorials said it lost their place and took “worryingly long” to undo. Version 0.24.0 includes fixes for large documents, but we haven’t tested them.",
-          "**You can’t hand someone a Word file.** It saves to PDF and web pages, and that’s all. If an editor or teacher wants Word, you’ll need another app.",
+          "**A Word file takes extra setup.** MarkText needs Pandoc, a free helper you install yourself, and you switch on its menu in the settings. We haven’t tried it.",
           "**A Mac may stop you at the door.** Apple hasn’t checked the app, so your Mac may refuse to open it the first time. MarkText’s release notes give a Terminal command that allows it.",
         ],
         quotes: [

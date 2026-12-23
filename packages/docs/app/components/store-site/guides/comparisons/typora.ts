@@ -19,13 +19,14 @@ export const typora: GuideData = {
       {
         id: "export-word",
         name: "Save as a Word document",
-        values: ["partial", "missing", "verified"],
+        values: ["partial", "partial", "verified"],
         sources: [
           "https://support.typora.io/Export/",
-          "https://marktext.me/docs/export",
+          "https://github.com/marktext/marktext/blob/v0.24.0/packages/desktop/src/main/utils/pandoc.ts",
           "https://docs.zettlr.com/en/first-time-users/exporting-files.html",
         ],
-        note: "Typora needs a free helper called Pandoc for this. Zettlr has it built in.",
+        note: "Typora and MarkText need a free helper called Pandoc for this. In MarkText, you also switch on its menu in the settings. Zettlr has it built in.",
+        tested: [2],
       },
       {
         id: "slides",
@@ -41,13 +42,13 @@ export const typora: GuideData = {
       {
         id: "citations",
         name: "Work with Zotero and other reference managers",
-        values: ["missing", "unknown", "verified"],
+        values: ["partial", "unknown", "verified"],
         sources: [
-          "https://bsky.app/profile/krantz.io/post/3mil3p4tzd22g",
+          "https://github.com/adam-coates/typora-plugin-zotero",
           "",
           "https://docs.zettlr.com/en/editor/citations.html",
         ],
-        note: "Typora users have asked for a link to Zotero. For Zettlr, you first save your Zotero library to a file.",
+        note: "Typora has nothing built in. A free add-on, typora-plugin-zotero, links it to Zotero, but you have to set up a separate plugin system and Better BibTeX by hand first. For Zettlr, you first save your Zotero library to a file.",
       },
       {
         id: "one-document",
@@ -59,6 +60,7 @@ export const typora: GuideData = {
           "https://docs.zettlr.com/en/file-manager/projects.html",
         ],
         note: "In Zettlr, a folder can become one project. The export guides for the other two cover one file at a time.",
+        tested: [2],
       },
       {
         id: "daily-count",
@@ -70,6 +72,7 @@ export const typora: GuideData = {
           "https://docs.zettlr.com/en/scientific-technical/writing-statistics.html",
         ],
         note: "Typora counts the words in a document.",
+        tested: [2],
       },
       {
         id: "mac-check",
@@ -93,7 +96,7 @@ export const typora: GuideData = {
           "https://docs.zettlr.com/en/editor/appearance.html",
         ],
         note: "In all three, the symbols come back while you edit that spot.",
-        tested: [0, 2],
+        tested: [0, 1, 2],
       },
       {
         id: "export-pdf",
@@ -105,6 +108,7 @@ export const typora: GuideData = {
           "https://docs.zettlr.com/en/first-time-users/exporting-files.html",
         ],
         note: "Zettlr makes a simple PDF on its own. One laid out like a printed paper needs another program, usually LaTeX.",
+        tested: [1, 2],
       },
       {
         id: "phone",
@@ -126,6 +130,7 @@ export const typora: GuideData = {
           "https://marktext.me/docs/editing",
           "https://docs.zettlr.com/en/editor/tables.html",
         ],
+        tested: [1, 2],
       },
       {
         id: "search-folder",
@@ -136,7 +141,7 @@ export const typora: GuideData = {
           "https://marktext.me/docs/basics",
           "https://docs.zettlr.com/en/file-manager/search.html",
         ],
-        tested: [2],
+        tested: [1, 2],
       },
       {
         id: "outline",
@@ -147,7 +152,7 @@ export const typora: GuideData = {
           "https://marktext.me/docs/basics",
           "https://docs.zettlr.com/en/sidebar/table-of-contents.html",
         ],
-        tested: [2],
+        tested: [1, 2],
       },
       {
         id: "footnotes",
@@ -159,7 +164,7 @@ export const typora: GuideData = {
           "https://docs.zettlr.com/en/syntax/footnotes.html",
         ],
         note: "In MarkText, you turn them on in its Markdown preferences.",
-        tested: [2],
+        tested: [1, 2],
       },
       {
         id: "paste-images",
@@ -167,9 +172,10 @@ export const typora: GuideData = {
         values: ["verified", "verified", "verified"],
         sources: [
           "https://support.typora.io/Images/",
-          "https://github.com/marktext/marktext",
+          "https://marktext.me/docs/images",
           "https://github.com/Zettlr/Zettlr/blob/v4.11.1/source/app/service-providers/commands/save-image-from-clipboard.ts",
         ],
+        tested: [1],
       },
       {
         id: "math",
@@ -180,6 +186,7 @@ export const typora: GuideData = {
           "https://marktext.me/docs/markdown-syntax",
           "https://docs.zettlr.com/en/scientific-technical/math.html",
         ],
+        tested: [1, 2],
       },
       {
         id: "diagrams",
@@ -190,6 +197,7 @@ export const typora: GuideData = {
           "https://marktext.me/docs/markdown-syntax",
           "https://docs.zettlr.com/en/scientific-technical/mermaid.html",
         ],
+        tested: [1, 2],
       },
       {
         id: "web-page",
@@ -200,6 +208,7 @@ export const typora: GuideData = {
           "https://marktext.me/docs/export",
           "https://docs.zettlr.com/en/first-time-users/exporting-files.html",
         ],
+        tested: [1, 2],
       },
       {
         id: "themes",
@@ -208,8 +217,9 @@ export const typora: GuideData = {
         sources: [
           "https://support.typora.io/About-Themes/",
           "https://marktext.me/docs/themes",
-          "https://docs.zettlr.com/en/guides/custom-css.html",
+          "https://docs.zettlr.com/en/editor/appearance.html",
         ],
+        tested: [1, 2],
       },
       {
         id: "plain-files",
@@ -220,7 +230,7 @@ export const typora: GuideData = {
           "https://marktext.me/docs/basics",
           "https://docs.zettlr.com/en/first-time-users/workspaces.html",
         ],
-        tested: [0, 2],
+        tested: [0, 1, 2],
       },
       {
         id: "linux",
@@ -298,5 +308,5 @@ export const typora: GuideData = {
   takeaway:
     "**Switch to MarkText** if you like how Typora works and want open source.\n\n**Switch to Zettlr** if you’re writing a thesis, a book or anything with sources.\n\n**Who should stay with Typora?** Stay if you’ve bought it and enjoy it. It’s polished, it’s still being updated, and your files are never locked in. You can change your mind any day.",
   method:
-    "We opened an exhibition plan in Typora 1.14.18 and a four-chapter guide in Zettlr 4.11.1, both on a Mac. We searched the guide and looked at the export menu, but we didn’t save finished documents from either app. We also changed the titles in 20 files in MarkText on Linux and saved them. We haven’t used it on a Mac. Most of what we say about it, and its pictures, come from its maker, and so does the Typora picture of a folder search. Prices come from each maker’s own pages.\n\nEach report is one person describing their own use. They were picked from Hacker News, Bluesky and blogs, so they show patterns, not what everyone thinks. Lists of bug reports are never scored, because people go there when something breaks. Most of the Typora reports come from Hacker News, which attracts programmers.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
+    "We opened an exhibition plan in Typora 1.14.18 and a four-chapter guide in Zettlr 4.11.1, both on a Mac. On Linux, we tried many of the features in the table in MarkText 0.24.0 and Zettlr 4.11.1, and saved a PDF and a web page from each. We also changed the titles in 20 files in MarkText there and saved them. We haven’t used MarkText on a Mac, and we didn’t save a finished document from Typora. The MarkText pictures here come from its maker, and so does the Typora picture of a folder search. Prices come from each maker’s own pages.\n\nEach report is one person describing their own use. They were picked from Hacker News, Bluesky and blogs, so they show patterns, not what everyone thinks. Lists of bug reports are never scored, because people go there when something breaks. Most of the Typora reports come from Hacker News, which attracts programmers.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
 };

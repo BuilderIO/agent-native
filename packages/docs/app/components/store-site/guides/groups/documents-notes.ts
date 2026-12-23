@@ -11,6 +11,7 @@ import { typoraAlternatives } from "../alternatives/typora";
 import { wordAlternatives } from "../alternatives/word";
 import { appflowy } from "../apps/appflowy";
 import { deckcraft } from "../apps/deckcraft";
+import { marktext } from "../apps/marktext";
 import { memos } from "../apps/memos";
 import { notecraft } from "../apps/notecraft";
 import { onlyoffice } from "../apps/onlyoffice";
@@ -20,6 +21,7 @@ import { posthog } from "../apps/posthog";
 import { stackedit } from "../apps/stackedit";
 import { superProductivity } from "../apps/super-productivity";
 import { wordcraft } from "../apps/wordcraft";
+import { zettlr } from "../apps/zettlr";
 import { acrobat as acrobatData } from "../comparisons/acrobat";
 import { amplitude as amplitudeData } from "../comparisons/amplitude";
 import { appleNotes as appleNotesData } from "../comparisons/apple-notes";
@@ -64,6 +66,8 @@ export const documentsNotes: GuideGroup = {
     notecraft,
     superProductivity,
     stackedit,
+    marktext,
+    zettlr,
     deckcraft,
     onlyoffice,
     openslide,
