@@ -42,6 +42,7 @@ import {
   planSnippetsLab,
 } from "./qa-mail-snippets-lab.ts";
 import {
+  assertContentQaReady,
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
 } from "./qa-read-only.ts";
@@ -630,6 +631,7 @@ async function main() {
   let failure: string | undefined;
   let setupStage: QaEmailLinkFailureStage = "prepare the QA user";
   let identityVerified = false;
+  let contentReady = !(readOnlyMode && target.app === "content-2");
   const cleanups: (() => Promise<void>)[] = [];
   try {
     const signIn = emailLinkMode ? signInWithQaEmailLink : await legacySignIn();
@@ -738,6 +740,24 @@ async function main() {
         .waitForLoadState("networkidle", { timeout: 20_000 })
         .catch(() => undefined);
     });
+    if (!contentReady) {
+      await timed("check Content-2 workspace readiness", async () => {
+        const status = await inPage<{ firstRun?: unknown }>(
+          page,
+          "GET",
+          appBase + "/_agent-native/onboarding/first-run/status",
+        );
+        const setupDialogVisible = await page
+          .getByRole("dialog", { name: "Set up your workspace" })
+          .isVisible();
+        assertContentQaReady(
+          status.status,
+          status.json?.firstRun,
+          setupDialogVisible,
+        );
+      });
+      contentReady = true;
+    }
     if (shouldPrepareCalendarQaFixture(target.app, readOnlyMode)) {
       await timed("prepare Calendar-2 QA calendar", async () => {
         const settings = await callAction<{
@@ -850,7 +870,7 @@ async function main() {
           ? formatQaSetupFailure(setupStage, err)
           : detail;
     const page = activePage;
-    if (page && (!emailLinkMode || identityVerified))
+    if (page && contentReady && (!emailLinkMode || identityVerified))
       await shot(page, "failure").catch((shotErr: unknown) => {
         console.log(`failure screenshot not taken: ${String(shotErr)}`);
       });

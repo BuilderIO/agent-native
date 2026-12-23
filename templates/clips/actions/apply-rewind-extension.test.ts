@@ -370,7 +370,7 @@ describe("apply-rewind-extension", () => {
     stored.changedBeforeWrite = [
       {
         editsJson: JSON.stringify({
-          trims: [{ id: "t1", startMs: 1_000, endMs: 2_000 }],
+          trims: [{ id: "t1", startMs: 1_000, endMs: 2_000, excluded: true }],
         }),
       },
     ];

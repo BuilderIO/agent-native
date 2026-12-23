@@ -47,6 +47,11 @@ against dbt metadata, and returns the executed `querySpec`; preserve it when
 interpreting rows or continuing with the returned `queryId` and `nextPage`.
 MetricFlow names grouped time columns `metric_time__<GRAIN>` in the returned
 rows; preserve that key when presenting the result.
+When the metric's granularities include a custom period such as
+`fiscal_quarter`, answer "this quarter" or "last quarter" by passing
+`period: { grain, which: "current" | "previous" }` instead of a `timeRange`.
+dbt supplies the period's dates and the returned `querySpec.timeRange` shows
+them; never work out fiscal dates yourself.
 When activity could mean Builder product events or Agent-Native app opens, keep
 the populations separate and ask which one the user intends if the source is
 ambiguous.

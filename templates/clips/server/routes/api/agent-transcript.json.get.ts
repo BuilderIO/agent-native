@@ -25,6 +25,7 @@ import {
   queryString,
   transcriptStatusInstructions,
 } from "../../lib/public-agent-context.js";
+import { viewerCuts } from "../../lib/viewer-cuts.js";
 
 type AgentTranscriptWindow = {
   startMs?: number;
@@ -151,6 +152,13 @@ export default defineEventHandler(async (event: H3Event) => {
   }
 
   const recording = accessResult.access.recording;
+  if (
+    !accessResult.access.viewerIsOwner &&
+    viewerCuts(recording.editsJson) === "invalid"
+  ) {
+    setResponseStatus(event, 409);
+    return { error: "This clip is unavailable." };
+  }
   const { transcript, agentSegments: sourceSegments } =
     await loadAgentTranscript(
       recording.id,

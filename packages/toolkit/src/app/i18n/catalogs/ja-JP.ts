@@ -1340,6 +1340,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.connectingBuilder": "Builder.io を設定中",
   "recovery.copyDebug": "デバッグ情報をコピー",
   "recovery.copyFailed": "コピーに失敗しました",
+  "recovery.leaseLost":
+    "サーバーがエージェントの実行を追跡できなくなったため、実行を停止しました。未保存の出力が失われた可能性があります。",
+  "recovery.leaseAttachmentUnavailable":
+    "元のメッセージのファイルを利用できません。続けるには、新しいメッセージにそのファイルを添付してください。",
   "recovery.continueUnavailable":
     "この実行はもう続行できません。続けるにはメッセージを送信してください。",
   "errorMessages.invalidAttachmentNamed":

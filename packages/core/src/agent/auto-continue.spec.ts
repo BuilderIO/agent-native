@@ -41,6 +41,7 @@ describe("isTimeLimitStop", () => {
       { status: "errored", terminalReason: "error:credits-limit-daily" },
       { status: "errored", terminalReason: "error:provider_rate_limited" },
       { status: "errored", terminalReason: "missing_api_key" },
+      { status: "aborted", terminalReason: "aborted:execution_lease_lost" },
       { status: "aborted", terminalReason: "aborted:user" },
       { status: "aborted", terminalReason: "aborted:protocol-cancel" },
       { status: "aborted", terminalReason: "aborted:run_timeout" },
@@ -127,6 +128,10 @@ describe("admitManualContinue", () => {
     });
 
   it.each([
+    [
+      "lease loss",
+      { status: "aborted", terminalReason: "aborted:execution_lease_lost" },
+    ],
     ["a crash", { status: "errored", terminalReason: "stale_run" }],
     ["a time limit", { status: "truncated", terminalReason: "run_timeout" }],
     [

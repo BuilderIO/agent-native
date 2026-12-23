@@ -1,6 +1,14 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+beforeEach(() => {
+  vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 import {
+  embedThumbnails,
   listingThumbnailUrl,
   localRecordingThumbnailRoute,
   resolvePlayerThumbnailUrl,
@@ -99,4 +107,28 @@ describe("listingThumbnailUrl", () => {
       }),
     ).toBe("https://store.example/poster.jpg");
   });
+});
+
+it("keeps source thumbnails out of embed metadata and library cards after a cut", () => {
+  const rec = {
+    id: "one",
+    thumbnailUrl: "source.jpg",
+    animatedThumbnailUrl: "source.gif",
+  };
+  expect(embedThumbnails(rec)).toMatchObject({
+    thumbnailUrl: "source.jpg",
+    animatedThumbnailUrl: "source.gif",
+  });
+  const edited = {
+    ...rec,
+    editsJson: JSON.stringify({
+      viewerCopyId: "test",
+      trims: [{ startMs: 0, endMs: 1000, excluded: true }],
+    }),
+  };
+  expect(embedThumbnails(edited)).toEqual({
+    thumbnailUrl: "/api/thumbnail/one",
+    animatedThumbnailUrl: "/api/thumbnail/one?animated=1",
+  });
+  expect(listingThumbnailUrl(edited)).toBe("/api/thumbnail/one");
 });
