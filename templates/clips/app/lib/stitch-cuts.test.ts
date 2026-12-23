@@ -35,7 +35,7 @@ it("joins two trimmed recordings using each source's own video and audio clock",
     },
   ]);
   expect(result.durationMs).toBe(177000);
-  const args = execute.mock.calls[0]?.[0];
+  const args = execute.mock.calls.at(0)?.[0];
   if (!args) throw new Error("Expected FFmpeg to run");
   const graph = args[args.indexOf("-filter_complex") + 1];
   expect(graph).toContain("[0:v]trim=start=1:end=90");
