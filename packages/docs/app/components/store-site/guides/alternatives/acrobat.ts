@@ -217,7 +217,7 @@ export const acrobatAlternatives: AlternativesGuide = {
       graded: 2,
       rows: [{ app: "PdfCraft", cells: [35, 35, 35, "Command-line tool"] }],
       caption:
-        "Each column covers the same 35 PDFs, changed with PdfCraft’s command-line tool on a Mac. We compared pictures of 139 of the 1,760 pages. A file had to pass all three checks to count.",
+        "Each column covers the same 35 PDFs, changed with PdfCraft’s command-line tool on a Mac. Eight were already PDFs, and we saved the other 27 as PDFs from their published presentations. We compared pictures of 139 of the 1,760 pages. A file had to pass all three checks to count.",
     },
     body: "**Yes, for the two page changes we tried.** PdfCraft’s command-line tool on a Mac rotated the first page and deleted the second. Acrobat opened all 35 copies made with PdfCraft’s command-line tool without a repair prompt and kept both edits intact.\n\n**Keep the signed original.** Acrobat marked one document’s certification invalid because we’d changed its pages. Make changes before anyone signs.\n\nCheck text changes, forms and redactions separately. We made these edits with PdfCraft’s command-line tool, not the web edition that Get installs.",
     evidence: {
