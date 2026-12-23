@@ -65,11 +65,11 @@ it("plays an app’s clip in place of its first picture only", () => {
   const stills = page.querySelectorAll(`img[src="${clip.poster}"]`);
   expect(stills).toHaveLength(1);
   const still = stills[0];
-  expect(still?.getAttribute("alt")).toBe(clip.alt);
-  expect(still?.getAttribute("loading")).toBe("eager");
+  expect(still.getAttribute("alt")).toBe(clip.alt);
+  expect(still.getAttribute("loading")).toBe("eager");
   // The other pictures don’t open on their own, so this one doesn’t either.
-  expect(still?.closest("a")).toBeNull();
-  const video = still?.parentElement?.querySelector("video");
+  expect(still.closest("a")).toBeNull();
+  const video = still.parentElement?.querySelector("video");
   expect(video?.getAttribute("src")).toBeNull();
   expect(video?.preload).toBe("none");
   expect(page.querySelector(`img[src="${shots[0]?.src}"]`)).toBeNull();
