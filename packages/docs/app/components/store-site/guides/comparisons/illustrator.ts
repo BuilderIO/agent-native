@@ -71,6 +71,7 @@ export const illustrator: GuideData = {
           "https://github.com/storytold/vectorcraft/blob/main/docs/target-app-parity.md",
           "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/locale/lang.en.js",
         ],
+        tested: [1],
       },
       {
         id: "text-styles-you-can-reuse",
