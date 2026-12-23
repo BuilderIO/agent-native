@@ -327,7 +327,7 @@ export const shotcut: AppGuide = {
     ],
     [
       "Is Shotcut a good replacement for Final Cut Pro?",
-      "For simple videos, yes, and it runs on Windows and Linux too. You’d lose the magnetic timeline, multicam, searching your footage by what’s in it, and cutting out a person without a green screen. Final Cut Pro can also reframe a wide shot for a phone by itself. Exports take longer in Shotcut: on our Mac, a five-minute film took 186 seconds, against 43 in Final Cut Pro. We found no way to open a Final Cut Pro project in Shotcut, so finish those first.",
+      "For simple videos, yes, and it runs on Windows and Linux too. You’d lose the magnetic timeline, multicam, searching your footage by what’s in it, and cutting out a person without a green screen. Final Cut Pro can also reframe a wide shot for a phone by itself. On our Mac, exporting a five-minute film took 186 seconds in Shotcut and 43 in Final Cut Pro. We found no way to open a Final Cut Pro project in Shotcut, so finish those first.",
       "What Shotcut includes",
       "https://www.shotcut.org/features/",
     ],
