@@ -13,7 +13,7 @@ export const abletonLive: OriginalGuide = {
       src: "/store-preview/guides/ableton-live/ableton-live-main.webp",
       alt: "Session View in Ableton Live 12, with a grid of colored clips above a chain of devices",
       caption:
-        "Session View in Ableton Live 12.4. This is Ableton’s own picture. Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
+        "Session View in Ableton Live 12.4. Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
       source: "https://www.ableton.com/en/press/",
     },
   ],

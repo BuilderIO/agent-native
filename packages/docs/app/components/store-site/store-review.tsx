@@ -240,6 +240,11 @@ export function StoreReview({
                 ))}
               </div>
             )}
+            {original.interfaceLink && (
+              <a className={link} href={original.interfaceLink.href}>
+                {original.interfaceLink.text}
+              </a>
+            )}
             <p className={text}>
               <Highlights text={review.result} />
             </p>

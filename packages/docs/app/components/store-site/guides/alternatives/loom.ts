@@ -8,26 +8,7 @@ export const loomAlternatives: AlternativesGuide = {
   original: {
     intro:
       "Loom records your screen and camera, stores the video and gives you a link to send.",
-    slides: [
-      {
-        src: "/store-preview/guides/loom-alternatives/loom-trim-by-loom.webp",
-        alt: "Loom’s illustration of trimming a recording, with a sound wave under a screen of code and the presenter in a circle",
-        caption:
-          "Trimming a video in Loom, which needs a paid plan. This is Loom’s own illustration.",
-        source: "https://www.loom.com/screen-recorder",
-        width: 2160,
-        height: 1158,
-      },
-      {
-        src: "/store-preview/guides/loom-alternatives/loom-phone-app-by-loom.webp",
-        alt: "Loom’s picture of its phone app showing a recorded video, its views and its comments",
-        caption:
-          "A video with comments in Loom’s phone app. This is Loom’s own picture.",
-        source: "https://www.loom.com/screen-recorder",
-        width: 1118,
-        height: 1869,
-      },
-    ],
+    slides: [],
     review: {
       intro:
         "Loom lets you talk someone through a change on your screen. They can watch when it suits them and leave a comment at the exact moment they mean.",
@@ -54,7 +35,6 @@ export const loomAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=37858250",
         },
       ],
-      link: ["Visit Loom", "https://www.loom.com/"],
       questions: [
         {
           q: "Can I use Loom’s desktop app on the free plan?",

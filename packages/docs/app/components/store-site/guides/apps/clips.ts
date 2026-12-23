@@ -37,8 +37,6 @@ export const clips: AppGuide = {
         "The Loop selection mod for Agent-Native Clips repeats the part of the transcript you pick.",
     },
   ],
-  originalLead:
-    "/store-preview/guides/loom-alternatives/loom-trim-by-loom.webp",
   headline: "Does Agent-Native Clips feel like Loom?",
   body: "As in Loom, you record your screen, stop and send a link. **Each recording has its own page** where people can react or leave a comment at a particular moment in the video.",
   result:

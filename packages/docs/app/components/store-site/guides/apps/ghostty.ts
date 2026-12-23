@@ -44,7 +44,6 @@ export const ghostty: AppGuide = {
       height: 1600,
     },
   ],
-  originalLead: "/store-preview/guides/warp/warp-changes.webp",
   headline: "How does Ghostty feel next to Warp?",
   body: "Ghostty is a window with your prompt in it. **If you’ve used the Terminal app on a Mac, you already know how to use it.** Warp moves your typing into a text box, keeps each command and its result together as a block, and has an AI agent close by.",
   result:
@@ -167,17 +166,6 @@ export const ghostty: AppGuide = {
           ],
         },
         {
-          images: [
-            {
-              label: "Warp",
-              src: "/store-preview/guides/warp/warp-share.webp",
-              alt: "A web page from Warp with one git status command, its output, and buttons to copy the link or the block",
-              width: 1780,
-              height: 704,
-            },
-          ],
-        },
-        {
           text: [
             "**On the plus side:** Ghostty’s release notes say copied text keeps its colors when you paste it into an email or a document.",
           ],
@@ -201,7 +189,7 @@ export const ghostty: AppGuide = {
         },
         ", ",
         {
-          text: "Sharing a block from Warp, with its maker’s picture",
+          text: "Sharing a block from Warp",
           href: "https://docs.warp.dev/terminal/blocks/block-sharing/",
         },
         ".",

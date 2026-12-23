@@ -2,7 +2,9 @@ import { IconChevronLeft, IconChevronRight, IconX } from "@tabler/icons-react";
 import { useRef, useState } from "react";
 
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "../ui/dialog";
+import { pictureCredit } from "./guides/picture-credits";
 import { EditorLabel } from "./store-editor-label";
+import { PictureCredit } from "./store-picture-credit";
 import { StoreScreenshot } from "./store-tiles";
 
 // i18n-ignore: English editorial guides only.
@@ -58,6 +60,7 @@ export function ImageRow({
           <figure key={src} className="m-0 grid min-w-0 content-end gap-2">
             <figcaption className="flex min-h-5 flex-wrap items-center gap-x-1.5 text-xs font-medium sm:text-sm">
               <EditorLabel name={label} /> {detail}
+              <PictureCredit src={src} />
             </figcaption>
             <a
               href={src}
@@ -104,10 +107,10 @@ export function ImageRow({
             }}
           >
             <div className="flex items-center justify-between gap-4 text-white">
-              <DialogTitle className="m-0 flex items-center gap-1.5 whitespace-nowrap text-sm font-medium sm:text-base">
+              <DialogTitle className="m-0 flex min-w-0 flex-wrap items-center gap-1.5 text-sm font-medium sm:text-base">
                 <EditorLabel name={shown.label} /> {shown.detail}
               </DialogTitle>
-              <div className="flex gap-2">
+              <div className="flex shrink-0 gap-2">
                 {images.length > 1 && (
                   <>
                     <button
@@ -133,12 +136,22 @@ export function ImageRow({
                 </DialogClose>
               </div>
             </div>
+            {pictureCredit(shown.src) && (
+              <div className="text-center text-white">
+                <PictureCredit src={shown.src} />
+              </div>
+            )}
             <img
               src={shown.src}
               alt={shown.alt}
               loading="lazy"
               decoding="async"
-              className="max-h-[calc(100dvh-96px)] max-w-full self-center rounded-lg"
+              className={
+                "min-h-0 max-w-full self-center rounded-lg object-contain " +
+                (pictureCredit(shown.src)
+                  ? "max-h-[calc(100dvh-136px)]"
+                  : "max-h-[calc(100dvh-96px)]")
+              }
             />
           </DialogContent>
         )}

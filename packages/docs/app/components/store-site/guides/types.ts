@@ -79,6 +79,8 @@ export type OriginalGuide = {
   icon: string;
   window?: GuideWindow;
   slides: GuideSlide[];
+  /** Where to see the original on its own site instead of a gallery. */
+  interfaceLink?: { text: string; href: string };
   /** Nobody can run it any more, so its grades read "No longer available". */
   discontinued?: boolean;
   /** What the original costs and what its plan includes. */

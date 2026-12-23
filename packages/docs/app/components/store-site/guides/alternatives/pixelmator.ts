@@ -47,12 +47,12 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         height: 1250,
       },
       {
-        src: "/store-preview/guides/pixelmator/templates-pixelmator.webp",
-        alt: "The template browser in Pixelmator Pro with posters and social media posts",
+        src: "/store-preview/guides/pixelmator/butterfly-pixelmator.png",
+        alt: "A butterfly photo in Pixelmator Pro 5.0 with Hue, Saturation and Vibrance controls open on the right",
         caption:
-          "Pixelmator Pro's template browser includes posters and social posts.",
-        source:
-          "https://apps.apple.com/us/app/pixelmator-pro/id1289583905?mt=12",
+          "In Pixelmator Pro 5.0 from Apple Creator Studio, you can adjust hue, saturation and vibrance beside the photo. All three sliders are at zero here.",
+        width: 2880,
+        height: 1800,
       },
     ],
     review: {
@@ -135,8 +135,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/samples/compositor-portrait.webp",
           alt: "A dark studio portrait in Compositor with Levels and Curves above the photo in the layer list",
-          caption:
-            "Levels and Curves sit above the portrait in Compositor. Image from Compositor.",
+          caption: "Levels and Curves sit above the portrait in Compositor.",
           source: "https://github.com/robbietilton/Compositor#readme",
           width: 2000,
           height: 1191,

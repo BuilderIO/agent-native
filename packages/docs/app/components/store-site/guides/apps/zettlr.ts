@@ -101,18 +101,19 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "chapters-in-zettlr",
       heading: "Can Zettlr turn chapters into one document?",
-      body: "Yes. **Turn a folder into a project, choose the files and their order, and Zettlr exports them as one document.** Zettlr’s guide explains how to do this. You can keep notes and drafts in the same folder and leave them out. If you add or rename a chapter later, you have to update the list yourself. People have asked for this in Typora, and the request is still open.",
+      body: "Yes. **Turn a folder into a project, choose the files and their order, and Zettlr exports them as one document.** Here, the folder on the left holds the four chapters of our sample guide. The outline on the right covers just the open chapter. You can keep notes and drafts in the same folder and leave them out. If you add or rename a chapter later, you have to update the list yourself. People have asked for this in Typora, and the request is still open.",
       images: [
         {
-          label:
-            "Zettlr, choosing the parts of a paper, from its documentation",
-          src: "/store-preview/guides/zettlr/project-zettlr.webp",
-          alt: "Zettlr’s project settings, with seven parts of a paper in order and other files left out",
+          label: "A chapter open in Preview in Zettlr 4.11.1 on Linux",
+          src: "/store-preview/guides/zettlr/chapter-zettlr.webp",
+          alt: "Zettlr in Preview with four chapters on the left and the open chapter’s table of contents on the right",
+          width: 2880,
+          height: 1800,
         },
       ],
       credit: [
         {
-          text: "Picture from Zettlr’s documentation, GPL-3.0",
+          text: "How to set up a project in Zettlr",
           href: "https://docs.zettlr.com/en/file-manager/projects.html",
         },
       ],
