@@ -10,7 +10,7 @@ export const zettlr: AppGuide = {
   description:
     "Zettlr is a free, open-source writing app for papers, theses and books. See how it handles citations, chapters and linked notes, what to check before you export, and why Typora is still the calmer place for single pages.",
   intro:
-    "Zettlr formats much of your Markdown as you type, a bit like Typora, then adds what a long piece of work needs: citations, chapters, linked notes and Word files.",
+    "Zettlr is a free Markdown editor for longer work, with tools for citations, chapters, linked notes and Word files.",
   verdict: {
     intro:
       "Zettlr suits theses, papers and books, and it’s free. **It keeps your sources, chapters and notes in one place, but turn on autosave before you start.** If you link notes to each other, check the finished document before you send it. By default, Zettlr removes both the links and the names.",
