@@ -33,10 +33,8 @@ import { reviewCopy } from "../components/store-site/store-review-data";
 import {
   appValues,
   featuresText,
-  feedbackNote,
   gradeCoverage,
   gradesMarkdown,
-  missingGrades,
   originalValues,
 } from "../components/store-site/store-scoring";
 import { ownReports } from "./store-fieldwork.server";
@@ -181,7 +179,6 @@ export function buildReviewPages(
       originalValues(originalScores),
     ] as const;
     const coverage = gradeCoverage([...grades]);
-    const missing = missingGrades(review.name, grades[0]);
     const quotes = highlights.map(({ url: href, ...quote }) => ({
       ...quote,
       href,
@@ -202,7 +199,7 @@ export function buildReviewPages(
       gradesMarkdown(grades[0], coverage.shown).join("\n"),
       "### " + original.name,
       gradesMarkdown(grades[1], coverage.shown).join("\n"),
-      ...(missing ? [missing, feedbackNote([...grades])] : [coverage.note]),
+      coverage.note,
       featuresText(original.name),
       ...(verdict ? pointsMarkdown(verdict, "##") : []),
       "## " + review.headline,
