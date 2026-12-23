@@ -20,7 +20,7 @@ export const stackedit: AppGuide = {
       "**Formulas are easy to check.** Type one in LaTeX, a way of writing math as text, and StackEdit draws it beside your words. Our square root and fraction came out right.",
     ],
     bad: [
-      "**It cuts long files short and doesn’t tell you.** StackEdit keeps only the first 250,000 characters of a file, roughly 44,000 words. In our test, two of 20 Markdown files were longer than that, and the end of each was missing on the screen. Keep your original if a file is that long.",
+      "**It cuts long files short and doesn’t tell you.** StackEdit keeps only the first 250,000 characters of a file, roughly 44,000 words. In our test, two of 20 Markdown files were longer than that. The end of each was missing on the screen and in the copy we saved. Keep your original if a file is that long.",
       "**Don’t count on problems being fixed.** People still report bugs, but the last change to its code was in May 2023. In 2025, one person said almost all their notes had disappeared and they couldn’t get them back.",
       "**Syncing may let you down.** Many people say Google has blocked StackEdit from their Drive since late 2024, and some say syncing scrambled their text. We didn’t link an account, so try it with a page you don’t need.",
     ],
@@ -59,7 +59,7 @@ export const stackedit: AppGuide = {
     "StackEdit costs nothing, runs in any browser and shows your text beside the result. You give up Typora’s tidy single page, easy tables, pasted pictures and files that live in your own folders.",
   compatibility: {
     heading: "Can StackEdit open my Typora files?",
-    body: "Yes, one at a time. Both apps use ordinary Markdown, and **our exhibition plan opened in StackEdit with its headings, checklist and table in place**. Pictures are the catch. StackEdit showed the ones that were on the web, but not one stored in a folder beside the file. Going back is as easy: StackEdit saves a Markdown file that Typora can open.",
+    body: "Yes, one at a time. Both apps use ordinary Markdown, and **our exhibition plan opened in StackEdit with its headings, checklist and table in place**. Pictures are the catch. StackEdit showed the ones that were on the web, but not one stored in a folder beside the file. Going back is as easy: StackEdit saves a Markdown file that Typora can open. We made a small edit in 20 public Markdown files, saved each one and opened it again in StackEdit. In 17, no other text had changed. The two longest lost their endings, and in one a special space became an ordinary one. We haven’t compared how the saved files look in Typora, so StackEdit has no grade for Compatibility.",
     evidence: {
       label: "StackEdit’s import and export menu",
       href: "https://github.com/benweet/stackedit/blob/master/src/components/menus/ImportExportMenu.vue",
@@ -68,6 +68,9 @@ export const stackedit: AppGuide = {
   method: [
     [
       "We used StackEdit 5.15.4 in a browser on a Mac in December 2026. We opened an exhibition plan, a page of math and a whole novel, saved a Markdown file and a web page, and wrote with the connection cut. We didn’t link a cloud account or pay for a sponsorship. Typora 1.14.18 was open on the same plan.",
+    ],
+    [
+      "On the Mac, we also opened 20 public Markdown files at stackedit.io, added a few words to a heading in each, saved them and opened the saved copies in StackEdit again. A script did the clicking and typing. We compared each saved copy with its original, leaving out our edit and an invisible mark StackEdit adds at the start of every file. We haven’t compared how the saved copies look in Typora, so StackEdit has no grade for Compatibility.",
     ],
     [
       "We also ran our own copy of version 5.15.4 on Linux. We opened 20 Markdown files there, added a few words to a heading in each and looked at the result on the screen. The two longest had lost their endings.",
@@ -166,7 +169,7 @@ export const stackedit: AppGuide = {
       kind: "images",
       id: "keeping-notes-safe-in-stackedit",
       heading: "Will my notes be safe in StackEdit?",
-      body: "Not without a copy somewhere else. We gave it a whole novel, and **it kept about the first fifth and dropped the rest without a warning**. The limit is 250,000 characters, or roughly 44,000 words. In a file that’s already at the limit, adding text at the top also removes the same amount from the end. Short notes did survive closing the connection and reloading in our test. Save a separate copy of important notes. For long files, keep the original.",
+      body: "Not without a copy somewhere else. We gave it a whole novel, and **it kept about the first fifth and dropped the rest without a warning**. The limit is 250,000 characters, or roughly 44,000 words. In a file that’s already at the limit, adding text at the top also removes the same amount from the end. Short notes did survive closing the connection and reloading in our test. Save a separate copy of important notes. For long files, keep the original, because the copy you save loses its ending too. We saved one file of about 308,000 characters and one of about 600,000, and StackEdit kept only about 250,000 of each. We looked at the screen after opening the shorter one and saw no warning.",
       images: [
         {
           label: "StackEdit, where the novel stops",
