@@ -3228,57 +3228,6 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
-    trial: {
-      timing: { kind: "desktop", apps: ["Finder", "RustyFiles"] },
-      metric: "Grouping and compressing photos on Mac",
-      scope:
-        "Both apps put **just the two selected photos** in a new folder or ZIP. RustyFiles finished about 30 ms sooner for the folder and 18 ms sooner for the ZIP. Both commands took less than half a second in each app.",
-      summary:
-        "Both ZIPs preserved the original image bytes. Finder also included two hidden Mac metadata files. Neither app changed the other two photos.",
-      method:
-        "December 21, 2026 · M4 Max · macOS 27.2 · Finder 27.2 and RustyFiles 1.3.0. We selected two of four small JPEGs in a fresh folder for each task. We timed from releasing the mouse on the open menu command until the files reached the new folder or the ZIP had an end record. We checked all files and archive contents separately. After warmup we alternated which app went first across four pairs per task. The times include menu dismissal and exclude finding the command, renaming the folder and waiting for the window to refresh. The screenshots show an earlier folder copy test in Finder 26.4 and RustyFiles 1.3.1.",
-      source: "finder/README.md",
-      runs: [
-        {
-          app: "Finder",
-          tasks: [
-            {
-              task: "Group two photos in a new folder",
-              ms: [381.976, 388.468, 379.913, 387.687],
-            },
-            {
-              task: "Compress two photos into a ZIP",
-              ms: [382.019, 359.812, 383.767, 365.635],
-            },
-          ],
-        },
-        {
-          app: "RustyFiles",
-          tasks: [
-            {
-              task: "Group two photos in a new folder",
-              ms: [354.914, 355.112, 353.817, 356.756],
-            },
-            {
-              task: "Compress two photos into a ZIP",
-              ms: [351.315, 357.403, 357.637, 354.602],
-            },
-          ],
-        },
-      ],
-      images: [
-        {
-          app: "RustyFiles",
-          src: "/store-preview/workflows/finder-rust.webp",
-          caption: "RustyFiles selects the new folder, “Sample1 - Copy”.",
-        },
-        {
-          app: "Finder",
-          src: "/store-preview/workflows/finder-finder.webp",
-          caption: "Finder lists “Sample1 copy” beside the original folder.",
-        },
-      ],
-    },
     feedback: [
       {
         name: "Finder",
