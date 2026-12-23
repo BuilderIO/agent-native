@@ -223,5 +223,5 @@ export const loom: GuideData = {
   takeaway:
     "**Try Agent-Native Clips if you’ve hit Loom’s 25-video limit or only pay Loom to trim.** Stay with Loom if you record on your phone or don’t want to set up storage.",
   method:
-    "We compared Loom’s pricing and help pages with the public documentation and code for Agent-Native Clips. We haven’t used a Loom account. We make Agent-Native Clips.",
+    "We gave Loom a D for Development after its release list showed web or Mac updates in only three of the past 12 months.\n\nWe compared Loom’s pricing and help pages with the public documentation and code for Agent-Native Clips. We haven’t used a Loom account. We make Agent-Native Clips.",
 };

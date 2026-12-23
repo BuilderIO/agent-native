@@ -98,7 +98,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         "PhotoCraft will feel familiar if you spend your day in Photoshop. Its tools, shortcuts and layer controls cover much of the same ground.",
       review: {
         intro:
-          "Open PhotoCraft and **you’ll find most things where Photoshop puts them**, from the brush shortcut to the Layers panel. In PhotoCraft 0.24.6 for Mac, 17 of the 22 PSDs we could compare passed. Get installs a copy of the web edition packaged by Agent-Native. Keep backups while PhotoCraft is in early alpha.",
+          "Open PhotoCraft and **you’ll find most things where Photoshop puts them**, from the brush shortcut to the Layers panel. In PhotoCraft 0.24.6 for Mac, 17 of the 22 small sample PSDs we could compare looked right, both in the app and back in Photoshop. We haven’t graded large projects, so try one of yours first. Get installs a copy of the web edition packaged by Agent-Native. Keep backups while PhotoCraft is in early alpha.",
         good: [
           "**A teammate can carry on in Photoshop.** We changed the city name on a poster in PhotoCraft’s Mac app and saved a PSD. Photoshop could still edit the text, with its font, size and spacing intact.",
           "**There’s no bill and no account.** It runs on Mac, Windows and Linux, and its documentation says it works offline.",

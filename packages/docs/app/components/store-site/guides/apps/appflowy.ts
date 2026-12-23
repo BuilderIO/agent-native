@@ -204,6 +204,9 @@ export const appflowy: AppGuide = {
   },
   method: [
     [
+      "Notion’s Development grade fell from A to B after we checked its full release list and found no entries for June or November.",
+    ],
+    [
       "For the feature check we used AppFlowy 0.15.3 on a Mac in December 2026 without an account. We imported two Markdown pages and three CSV files we made in Notion’s format. We made a board and a calendar and exported pages and tables. We didn’t sign in to Notion or AppFlowy’s cloud for this check. For Notion’s features and AppFlowy’s cloud imports, sharing, linked tables and formulas, we used the makers’ guides, pricing pages and release notes.",
     ],
     [

@@ -123,7 +123,7 @@ describe("docs agent web generation", () => {
     const rows = index
       ?.split("\n")
       .filter((line) => / compared with /.test(line));
-    // oracle-change: VS Code (OSS) lost its Features grade, leaving 59 ranked apps and eight waiting for file grades.
+    // oracle-change: VS Code (OSS) lost its Features grade, and three video apps are on hold now, leaving 56 ranked apps and eleven waiting for file grades.
     expect(rows).toHaveLength(67);
     // oracle-change: Two Excel apps have a speed grade, too few to show the field.
     expect(benchmarkRows().some((row) => row.performance !== null)).toBe(true);
@@ -133,8 +133,8 @@ describe("docs agent web generation", () => {
     const held = rows?.filter((line) =>
       line.includes("Waiting for a file grade"),
     );
-    // oracle-change: MuseScore Studio, four Excel apps and three Markdown apps are waiting for a file count.
-    expect(held).toHaveLength(8);
+    // oracle-change: MuseScore Studio, four Excel apps, three Markdown apps and three video apps are waiting for a file count.
+    expect(held).toHaveLength(11);
     expect(held?.join()).not.toMatch(
       /; (Performance|User feedback|Compatibility) · /,
     );
@@ -143,8 +143,18 @@ describe("docs agent web generation", () => {
     expect(index).toContain(
       "Development · A · 100/100 (a release in 12 of 12 months)",
     );
+    // Every page with a photo editor’s file grade says what the files are.
+    const filesNote = "22 small sample files from an open-source test set.";
+    for (const page of [
+      index,
+      byPath.get("/apps/alternatives/photoshop/")?.markdown,
+    ])
+      expect(page).toContain(
+        "PhotoCraft and Compositor: graded on " + filesNote,
+      );
     for (const editor of ["photocraft", "compositor"]) {
       const review = byPath.get("/apps/reviews/" + editor + "/")?.markdown;
+      expect(review).toContain("\n\nGraded on " + filesNote);
       // oracle-change: No photo editor has a speed grade, so neither review shows a time.
       expect(review).not.toContain("Open a 340 MB PSD");
       // oracle-change: Both editors have fewer than six full months, so Development drops out of Overall.

@@ -59,6 +59,16 @@ export const gradeReasons: Partial<
   },
   "alternatives/acrobat": {
     "Adobe Acrobat": {
+      Features: {
+        sentence:
+          "We couldn’t verify text editing, Word export, form filling or signing in Acrobat Pro.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We haven’t checked enough of Adobe Acrobat’s features for an overall score.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Acrobat on desktop.",
@@ -96,6 +106,11 @@ export const gradeReasons: Partial<
         sentence:
           "EffectCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
+      },
+      Overall: {
+        sentence:
+          "We're still checking the files. The result could change the Overall score a lot.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -161,8 +176,8 @@ export const gradeReasons: Partial<
     AFFiNE: {
       Compatibility: {
         sentence:
-          "Seven of the original notes were missing, so we can’t give AFFiNE a compatibility grade.",
-        status: "Can't test yet",
+          "None of the 13 notes we tried passed in AFFiNE. The other seven weren’t in Apple Notes’ export, so we can’t give a grade.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -178,8 +193,8 @@ export const gradeReasons: Partial<
     "Apple Notes": {
       Compatibility: {
         sentence:
-          "Apple Notes didn’t import every file, leaving fewer than the 20 exported notes needed for a grade.",
-        status: "Can't test yet",
+          "We could export only 13 of the 20 notes needed for a grade because Apple Notes didn’t import every file.",
+        status: "Not graded",
       },
       Development: {
         sentence:
@@ -285,6 +300,16 @@ export const gradeReasons: Partial<
   },
   "alternatives/audition": {
     "Adobe Audition": {
+      Performance: {
+        sentence:
+          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        status: "Not tested",
+      },
+      Compatibility: {
+        sentence:
+          "We haven’t tested yet whether Audition’s own WAV files keep their edits when it opens them again.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
@@ -297,6 +322,11 @@ export const gradeReasons: Partial<
       },
     },
     SoundCraft: {
+      Performance: {
+        sentence:
+          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "SoundCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -306,6 +336,13 @@ export const gradeReasons: Partial<
         sentence:
           "We verified fewer than 40 firsthand opinions about the SoundCraft audio editor, so we haven’t graded user feedback.",
         status: "Too few reports",
+      },
+    },
+    Audacity: {
+      Performance: {
+        sentence:
+          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        status: "Not tested",
       },
     },
   },
@@ -383,6 +420,11 @@ export const gradeReasons: Partial<
           "FilmCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Overall: {
+        sentence:
+          "We're still checking the files. The result could change the Overall score a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
@@ -395,6 +437,11 @@ export const gradeReasons: Partial<
       },
     },
     Kdenlive: {
+      Overall: {
+        sentence:
+          "We're still checking the files. The result could change the Overall score a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
@@ -627,7 +674,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We took down its file grade and haven’t replaced it yet. A new grade could change its Overall score a lot.",
+          "We took down the file grade and haven’t replaced it yet. A new grade could change the Overall score a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -654,7 +701,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
         status: "Not tested",
       },
       "User feedback": {
@@ -671,7 +718,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We took down its file grade and haven’t replaced it yet. A new grade could change its Overall score a lot.",
+          "We took down the file grade and haven’t replaced it yet. A new grade could change the Overall score a lot.",
         status: "Not tested",
       },
     },
@@ -689,7 +736,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -706,6 +753,11 @@ export const gradeReasons: Partial<
   },
   "alternatives/figma": {
     "Agent-Native Design": {
+      Compatibility: {
+        sentence:
+          "We haven't tested Figma designs in the edition of Agent-Native Design that Get installs.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We don't have a fair way to time opening the same editable layers and exporting matching images across these apps.",
@@ -718,6 +770,11 @@ export const gradeReasons: Partial<
       },
     },
     FigCraft: {
+      Compatibility: {
+        sentence:
+          "We couldn’t sign in to Figma with our test account, so we couldn’t test how Figma designs hold up in FigCraft.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "FigCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -742,6 +799,11 @@ export const gradeReasons: Partial<
       },
     },
     OpenPencil: {
+      Compatibility: {
+        sentence:
+          "We couldn’t sign in to Figma with our test account, so we couldn’t test how Figma designs hold up in OpenPencil.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "We don't have a fair way to time opening the same editable layers and exporting matching images across these apps.",
@@ -756,15 +818,37 @@ export const gradeReasons: Partial<
   },
   "alternatives/final-cut-pro": {
     FilmCraft: {
+      Compatibility: {
+        sentence:
+          "We haven’t opened a real Final Cut project in FilmCraft or Kdenlive yet.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "FilmCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Overall: {
+        sentence:
+          "We're still checking the files. The result could change the Overall score a lot.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for FilmCraft.",
         status: "Too few reports",
+      },
+    },
+    Kdenlive: {
+      Compatibility: {
+        sentence:
+          "We haven’t opened a real Final Cut project in FilmCraft or Kdenlive yet.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We're still checking the files. The result could change the Overall score a lot.",
+        status: "Not tested",
       },
     },
   },
@@ -1048,7 +1132,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1065,7 +1149,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1793,15 +1877,37 @@ export const gradeReasons: Partial<
   },
   "alternatives/premiere-pro": {
     FilmCraft: {
+      Compatibility: {
+        sentence:
+          "We haven’t finished testing enough Premiere Pro timelines in FilmCraft to show a result.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "FilmCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Overall: {
+        sentence:
+          "We're still checking the files. The result could change the Overall score a lot.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for FilmCraft.",
         status: "Too few reports",
+      },
+    },
+    Kdenlive: {
+      Compatibility: {
+        sentence:
+          "We haven’t finished testing enough Premiere Pro timelines in Kdenlive to show a result.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We're still checking the files. The result could change the Overall score a lot.",
+        status: "Not tested",
       },
     },
     "Premiere Pro": {
@@ -1894,9 +2000,8 @@ export const gradeReasons: Partial<
   "alternatives/substance-3d-designer": {
     "Material Maker": {
       Performance: {
-        sentence:
-          "We didn't have a working copy of Substance 3D Designer to time how quickly each app builds the same material.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps on the same material.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -1905,15 +2010,19 @@ export const gradeReasons: Partial<
       },
     },
     MaterialCraft: {
+      Compatibility: {
+        sentence:
+          "We haven’t finished checking how Designer projects hold up after an edit in MaterialCraft.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "MaterialCraft first came out in November 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
       Performance: {
-        sentence:
-          "We didn't have a working copy of Substance 3D Designer to time how quickly each app builds the same material.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps on the same material.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -1923,9 +2032,8 @@ export const gradeReasons: Partial<
     },
     "Substance 3D Designer": {
       Performance: {
-        sentence:
-          "We didn't have a working copy of Substance 3D Designer to time how quickly each app builds the same material.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps on the same material.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -1936,6 +2044,11 @@ export const gradeReasons: Partial<
   },
   "alternatives/substance-3d-painter": {
     ArmorPaint: {
+      Compatibility: {
+        sentence:
+          "We didn't try opening Substance 3D Painter projects in ArmorPaint.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We didn't have a working copy of Substance 3D Painter to time how quickly each app creates the same textures.",
@@ -1972,6 +2085,11 @@ export const gradeReasons: Partial<
       },
     },
     TextureCraft: {
+      Compatibility: {
+        sentence:
+          "Its makers’ own file list leaves out Painter projects, but we haven’t finished checking that in the app.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "TextureCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -2030,7 +2148,7 @@ export const gradeReasons: Partial<
       },
       Features: {
         sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
+          "We couldn't confirm a few of its features, and they could change the grade.",
         status: "Can't test yet",
       },
       Overall: {
@@ -2155,7 +2273,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
+          "We're still checking the files. The result could change the Overall score a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -2193,7 +2311,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
+          "We're still checking the files. The result could change the Overall score a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -2350,6 +2468,16 @@ export const gradeReasons: Partial<
   },
   "reviews/audacity": {
     "Adobe Audition": {
+      Performance: {
+        sentence:
+          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        status: "Not tested",
+      },
+      Compatibility: {
+        sentence:
+          "We haven’t tested yet whether Audition’s own WAV files keep their edits when it opens them again.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
@@ -2359,6 +2487,13 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Adobe Audition.",
         status: "Too few reports",
+      },
+    },
+    Audacity: {
+      Performance: {
+        sentence:
+          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        status: "Not tested",
       },
     },
   },
@@ -2776,6 +2911,11 @@ export const gradeReasons: Partial<
           "EffectCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Overall: {
+        sentence:
+          "We're still checking the files. The result could change the Overall score a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We don't have a common way to time when the same layers are ready to edit or when a preview frame finishes drawing.",
@@ -2826,6 +2966,11 @@ export const gradeReasons: Partial<
   },
   "reviews/figcraft": {
     FigCraft: {
+      Compatibility: {
+        sentence:
+          "We couldn’t sign in to Figma with our test account, so we couldn’t test how Figma designs hold up in FigCraft.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "FigCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -2856,6 +3001,11 @@ export const gradeReasons: Partial<
         sentence:
           "FilmCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
+      },
+      Overall: {
+        sentence:
+          "We're still checking the files. The result could change the Overall score a lot.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2968,7 +3118,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
         status: "Not tested",
       },
       "User feedback": {
@@ -3068,6 +3218,13 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/kdenlive": {
+    Kdenlive: {
+      Overall: {
+        sentence:
+          "We're still checking the files. The result could change the Overall score a lot.",
+        status: "Not tested",
+      },
+    },
     "Premiere Pro": {
       Development: {
         sentence:
@@ -3222,7 +3379,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
+          "We're still checking the files. The result could change the Overall score a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -3255,15 +3412,19 @@ export const gradeReasons: Partial<
   },
   "reviews/materialcraft": {
     MaterialCraft: {
+      Compatibility: {
+        sentence:
+          "We haven’t finished checking how Designer projects hold up after an edit in MaterialCraft.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "MaterialCraft first came out in November 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
       Performance: {
-        sentence:
-          "We didn't have a working copy of Substance 3D Designer to time how quickly each app builds the same material.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps on the same material.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -3273,9 +3434,8 @@ export const gradeReasons: Partial<
     },
     "Substance 3D Designer": {
       Performance: {
-        sentence:
-          "We didn't have a working copy of Substance 3D Designer to time how quickly each app builds the same material.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps on the same material.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -3288,8 +3448,8 @@ export const gradeReasons: Partial<
     "Apple Notes": {
       Compatibility: {
         sentence:
-          "Apple Notes didn’t import every file, leaving fewer than the 20 exported notes needed for a grade.",
-        status: "Can't test yet",
+          "We could export only 13 of the 20 notes needed for a grade because Apple Notes didn’t import every file.",
+        status: "Not graded",
       },
       Development: {
         sentence:
@@ -3626,6 +3786,11 @@ export const gradeReasons: Partial<
       },
     },
     OpenPencil: {
+      Compatibility: {
+        sentence:
+          "We couldn’t sign in to Figma with our test account, so we couldn’t test how Figma designs hold up in OpenPencil.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "We don't have a fair way to time opening the same editable layers and exporting matching images across these apps.",
@@ -3671,6 +3836,16 @@ export const gradeReasons: Partial<
   },
   "reviews/pdfcraft": {
     "Adobe Acrobat": {
+      Features: {
+        sentence:
+          "We couldn’t verify text editing, Word export, form filling or signing in Acrobat Pro.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We haven’t checked enough of Adobe Acrobat’s features for an overall score.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Acrobat on desktop.",
@@ -3829,6 +4004,16 @@ export const gradeReasons: Partial<
   },
   "reviews/soundcraft": {
     "Adobe Audition": {
+      Performance: {
+        sentence:
+          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        status: "Not tested",
+      },
+      Compatibility: {
+        sentence:
+          "We haven’t tested yet whether Audition’s own WAV files keep their edits when it opens them again.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
@@ -3841,6 +4026,11 @@ export const gradeReasons: Partial<
       },
     },
     SoundCraft: {
+      Performance: {
+        sentence:
+          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "SoundCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -3903,7 +4093,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
+          "We're still checking the files. The result could change the Overall score a lot.",
         status: "Not tested",
       },
       Performance: {
@@ -4029,6 +4219,11 @@ export const gradeReasons: Partial<
       },
     },
     TextureCraft: {
+      Compatibility: {
+        sentence:
+          "Its makers’ own file list leaves out Painter projects, but we haven’t finished checking that in the app.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "TextureCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -4061,7 +4256,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
         status: "Not tested",
       },
       "User feedback": {
@@ -4228,7 +4423,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We’re still checking its files. The result could change its Overall score a lot.",
+          "We're still checking the files. The result could change the Overall score a lot.",
         status: "Not tested",
       },
       Performance: {

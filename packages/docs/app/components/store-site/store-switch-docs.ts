@@ -170,7 +170,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "ableton-live": {
-    lead: "Use openDAW to mix audio and MIDI or Helio to write melodies. For live sets, openDAW can launch grouped clips together. We tested WAV export and haven’t checked whether you can delay one part while the others play.",
+    lead: "Use openDAW to mix audio and MIDI or Helio to write melodies. For live sets, openDAW can launch grouped clips together. We haven’t checked whether you can delay one part while the others play.",
     options: {
       opendaw: {
         fit: "Arrange recorded takes alongside software instruments.",

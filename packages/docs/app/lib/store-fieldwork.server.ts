@@ -232,23 +232,12 @@ const reports: Partial<Record<string, Report>> = {
     },
     trial: {
       summary:
-        "openDAW and Helio **kept both MIDI edits** after we reopened each project. We raised one note a semitone and moved it half a beat later. The other 15 notes kept their pitch and position.",
+        "Helio **kept both MIDI edits** after we reopened the project. We raised one note a semitone and moved it half a beat later. The other 15 notes kept their pitch and position.",
       method:
-        "December 19–22, 2026 · openDAW Studio 0.5.2 kept all 16 velocities at 96 but left tempo and meter out of the region export. Helio 3.18 for Mac exported every velocity at 95. A separate openDAW WAV test added 245 ms of silence after eight seconds of music. We didn’t run Ableton Live.",
-      source: "media/README.md#editing-a-midi-note-in-opendaw-and-helio",
+        "December 22, 2026 · Helio 3.18 for Mac changed all 16 velocities from 96 to 95 on the first export. We didn’t run Ableton Live.",
+      source: "media/README.md#editing-a-midi-note-in-helio",
       runs: [],
       images: [
-        {
-          app: "openDAW",
-          src: "/store-preview/workflows/media-opendaw.webp",
-          caption: "The waveform in openDAW starts one bar into the project.",
-        },
-        {
-          app: "openDAW",
-          src: "/store-preview/workflows/opendaw-midi-reopen.webp",
-          caption:
-            "After reopening, the selected note in openDAW’s lower editor sits halfway between beats three and four of bar three.",
-        },
         {
           app: "Helio",
           src: "/store-preview/workflows/helio-mac-pitch.webp",
@@ -2670,14 +2659,7 @@ const reports: Partial<Record<string, Report>> = {
           ],
         },
       ],
-      images: [
-        {
-          app: "Syncthing",
-          src: "/store-preview/workflows/files-syncthing.webp",
-          caption:
-            "Syncthing marks the shared Survey records folder as up to date on our local test device.",
-        },
-      ],
+      images: [],
     },
     feedback: [
       {
@@ -5858,11 +5840,11 @@ const reports: Partial<Record<string, Report>> = {
           name: "Develop camera RAW",
           id: "develop-camera-raw",
           values: ["verified", "verified", "partial", "verified"],
-          note: "PhotoCraft develops most camera RAW files, including DNG, CR2, NEF and ARW. Canon CR3 files open from their embedded preview only, so sensor detail is not available for those.",
+          note: "PhotoCraft’s web edition, which is the one Get installs, opened a Canon CR2 photo, brightened it and saved it as a PSD. Its RAW preview stayed blank, so we couldn’t see the change until we opened the photo in the editor. We tried one photo. The command-line tool in its Mac app developed all ten camera RAW files we tried, including DNG, CR2, CR3, NEF and ARW. It lacked a color profile for one of the cameras.",
           sources: [
             "https://support.apple.com/guide/pixelmator-pro/open-a-document-pix3732b64d7/mac",
             "https://github.com/robbietilton/Compositor#readme",
-            "https://github.com/storytold/photocraft/blob/v0.24.6/docs/gaps.md",
+            "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/camera-raw-web.md",
             "https://github.com/storytold/lightcraft#readme",
           ],
         },

@@ -59,6 +59,11 @@ export const clips: AppGuide = {
     "**Try Agent-Native Clips if you’ve hit Loom’s 25-video limit or only pay to trim.** Record a typical walkthrough and check that you can download it before moving your library.\n\n**Stay with Loom if you record on your phone or want storage taken care of.** If your team relies on transcripts, check a recording of your own voice in Clips before you switch.",
   feedback:
     "We compared Loom’s pricing and help pages with the public documentation and code for Agent-Native Clips. We haven’t used a Loom account. We make Agent-Native Clips.",
+  method: [
+    [
+      "We gave Loom a D for Development after its release list showed web or Mac updates in only three of the past 12 months.",
+    ],
+  ],
   original: "loom",
   notes: {
     length:

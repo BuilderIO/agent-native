@@ -58,7 +58,10 @@ import {
   type Feedback,
   type Trial,
 } from "../components/store-site/store-fieldwork";
-import { compositorPsdNote } from "../components/store-site/store-file-fidelity";
+import {
+  compositorPsdDetail,
+  psdNote,
+} from "../components/store-site/store-file-fidelity";
 import { guideScore } from "../components/store-site/store-file-results";
 import {
   publisherScreens,
@@ -110,8 +113,10 @@ const link = (label: string, href: string) => `[${label}](${href})`;
 
 const compatibility: Partial<Record<string, string>> = {
   photoshop:
-    "Of the 22 sample PSDs we could compare, 17 looked right in PhotoCraft’s Mac app and again in Photoshop after saving. Compositor 2.1.1 managed nine. " +
-    compositorPsdNote +
+    "Of the 22 small sample PSDs we could compare, 17 looked right in PhotoCraft’s Mac app and again in Photoshop after saving. Compositor 2.1.1 managed nine. " +
+    compositorPsdDetail +
+    " " +
+    psdNote +
     " All 26 files saved by PhotoCraft reopened in Photoshop. The edit was only an empty layer, so this doesn’t test changing a mask, text or a filter.",
 };
 
@@ -318,6 +323,7 @@ export function buildAlternativesPages(
         ...results.map(appValues),
       ]);
       const slug = locale === "en-US" ? guide?.slug : undefined;
+      const method = guideData(slug)?.method ?? report?.originalScores.standard;
       const original = originalGuide(slug);
       const words = slug ? alternativesGuide(slug) : undefined;
       const trial = slug ? comparisonTrial(slug) : undefined;
@@ -417,8 +423,8 @@ export function buildAlternativesPages(
                               compatibility.passed +
                                 "/" +
                                 compatibility.total) +
-                            (compatibility.note
-                              ? ". " + compatibility.note
+                            (compatibility.detail
+                              ? ". " + compatibility.detail
                               : ""),
                         ]
                       : []),
@@ -908,8 +914,8 @@ export function buildAlternativesPages(
                 ...choice.sources.map((s) => "- " + link(s.label, s.url)),
               ]
             : []),
-          ...(slug && results.length && guideData(slug)?.method
-            ? ["## " + reviewCopy.methodology, "", guideData(slug)?.method, ""]
+          ...(slug && results.length && method
+            ? ["## " + reviewCopy.methodology, "", method, ""]
             : []),
           ...(words?.credits
             ? [

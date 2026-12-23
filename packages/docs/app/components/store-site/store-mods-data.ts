@@ -34,8 +34,8 @@ export const mods = [
   {
     id: "photocraft-history-wipe",
     app: "photocraft",
-    width: 1440,
-    height: 900,
+    width: 1280,
+    height: 800,
   },
   { id: "calendar-focus-blocks", app: "calendar", width: 1860, height: 1215 },
   { id: "mail-compose-dock", app: "mail", width: 1440, height: 900 },
@@ -794,6 +794,8 @@ export type Mod = (typeof mods)[number];
 export type ModAppId = Mod["app"];
 
 export function modImage(mod: Mod) {
+  if (mod.id === "photocraft-history-wipe")
+    return "/store-preview/mods/photocraft-history-wipe.webp?v=3e33b6e4da";
   if (mod.id === "helio-custom-scale") return "/store-preview/apps/helio.webp";
   if (mod.id === "squoosh-batch-compression")
     return "/store-preview/mods/squoosh-batch-compression-detail.webp";

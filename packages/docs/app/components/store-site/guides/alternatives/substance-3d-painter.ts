@@ -5,7 +5,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
   slug: "substance-3d-painter",
   lead: "Painting rust, scratches and worn leather straight onto a 3D model is a joy, and Substance 3D Painter made it normal. The price is what sends people looking.",
   overview:
-    "TextureCraft follows Painter’s way of working closely, though it’s still an early version. ArmorPaint is past version 1.0 and costs $19 once, and Material Maker adds painting to a tool for building materials. **None of the three lists Painter projects among the files it opens**, so finish old work where you started it.",
+    "TextureCraft follows Painter’s way of working closely, though it’s still an early version. ArmorPaint is past version 1.0 and costs $19 once, and Material Maker adds painting to a tool for building materials. **Finish existing Painter projects in Painter** so you can keep editing the original layers.",
   original: {
     intro:
       "Adobe’s app for painting materials onto 3D models, widely used for games and film.",
@@ -25,9 +25,14 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "With Substance 3D Painter you turn your model around and paint straight onto it. Drop a rusty metal on a robot, and the rust finds the edges by itself. You build up layers much as you would in Photoshop, except that each one can also be shiny, rough or raised. The one-time version on Steam gets updates only for that year’s version.",
-      good: [],
-      bad: [],
+        "With Substance 3D Painter you turn your model around and paint straight onto it. Drop a rusty metal on a robot, and the rust finds the edges by itself. You build up layers much as you would in Photoshop, except that each one can also be shiny, rough or raised. The one-time purchase on Steam covers Painter 2026.",
+      good: [
+        "**Reuse a finish across props.** A mask can follow the edges of each model so you don’t have to paint every scratch.",
+        "**Adjust materials from Designer.** The sliders the author shares stay available in Painter.",
+      ],
+      bad: [
+        "**The one-time purchase has an update cutoff.** Steam lists feature updates for Painter 2026 through March 2027.",
+      ],
       quotes: [
         {
           text: "Substance Painter is just so good.",
@@ -43,7 +48,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can I buy Substance 3D Painter once and skip the subscription?",
-          a: "**Yes, on Steam.** The 2026 version is $199.99 in the US. You stay on that year’s version, so check which one your team uses before you buy.",
+          a: "**Yes, on Steam.** The 2026 version is $199.99 in the US. Steam lists feature updates through March 2027.",
           sources: [
             ["Painter on Steam", "https://store.steampowered.com/app/4329260/"],
           ],
@@ -62,14 +67,14 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
     texturecraft: {
       intro:
         "A free app for painting 3D models, with layers, masks and materials that wear at the edges.",
-      good: "**If you know Painter, the ideas carry over.** We imported a camera and used a mask to expose nickel along the lens rims. When we opened the finished project on Mac, the materials were on the left and the layers on the right, as in Painter.",
+      good: "**If you know Painter, the ideas carry over.** With TextureCraft’s command-line tool, we imported a camera and used a mask to expose nickel along the lens rims. When we opened the finished project on Mac, the materials were on the left and the layers on the right, as in Painter.",
       bad: "**It’s an early version.** Its makers call it an alpha and say the project format may change. Keep a separate copy of your finished textures.",
       slides: [
         {
           src: "/store-preview/guides/substance-3d-painter/camera-texturecraft.webp",
           alt: "A vintage camera with a tan strap in TextureCraft, with materials on the left, its flat layout beside it, and layers on the right",
           caption:
-            "The camera in TextureCraft 0.7.4, with its materials, flat layout and layers.",
+            "The camera in TextureCraft 0.7.4 on Mac, with its materials, flat layout and layers.",
           credit: {
             text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
             href: "https://polyhaven.com/a/Camera_01",
@@ -80,7 +85,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/substance-3d-painter/camera-baking-texturecraft.webp",
           alt: "The camera in gray in TextureCraft’s baking mode, with a list of maps to bake on the left",
           caption:
-            "A gray camera in TextureCraft, with options for adding surface details on the left.",
+            "A gray camera in TextureCraft on Mac, with options for adding surface details on the left.",
           credit: {
             text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
             href: "https://polyhaven.com/a/Camera_01",
@@ -91,19 +96,24 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/substance-3d-painter/camera-render-texturecraft.webp",
           alt: "A vintage camera with black leather, satin metal and a tan strap, rendered in TextureCraft",
           caption:
-            "The finished camera in TextureCraft, with a brown leather strap, black enamel and worn metal.",
+            "The camera rendered with TextureCraft’s command-line tool, with a brown leather strap, black enamel and worn metal.",
+          credit: {
+            text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
+            href: "https://polyhaven.com/a/Camera_01",
+            license: "https://creativecommons.org/publicdomain/zero/1.0/",
+          },
         },
       ],
       review: {
         intro:
-          "TextureCraft will look familiar if you’ve used Painter: materials on one side, your model in the middle, and layers on the other. You can open it in a browser before you install anything. It’s a few months old, and the rough spots are easy to find.",
+          "TextureCraft will look familiar if you’ve used Painter: materials on one side, your model in the middle, and layers on the other. Get installs the web edition.",
         good: [
-          "**Wear and scratches land where they should.** We gave it a camera with four parts. Each came in ready to paint, and the worn paint found the edges by itself.",
+          "**Wear and scratches land where they should.** In TextureCraft’s command-line tool we used a mask to reveal metal around the camera lens.",
           "**Strokes don’t stop at the seams.** Its documentation says a stroke carries on across the places where the flat texture is cut, and won’t mark the far side of your model.",
           "**An AI agent can paint too.** The makers say it can use every menu item and tool, which helps if you have thirty crates to finish the same way.",
         ],
         bad: [
-          "**It may crash on your computer.** One person says 0.7.3 crashes when they bring in a model. Try your own model before you plan around it.",
+          "**Check that your model opens.** On our Mac, opening an OBJ file directly failed in TextureCraft 0.7.3. Choosing it from File > New Project worked.",
           "**Projects can get huge.** In version 0.3, one model with a couple of layers made a file of more than 1 GB.",
         ],
         quotes: [
@@ -165,15 +175,15 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "ArmorPaint is tiny: a download of a few megabytes that you unpack and run. You drag in a model and start painting. Its manual says you can also build your own materials from connected blocks.",
+          "Drag a model into ArmorPaint and start painting. Its manual says you can also build your own materials from connected blocks.",
         good: [
-          "**$19 covers the updates too.** Its maker includes every update for free, so there’s no version to fall behind on.",
-          "**It fits in with Blender.** Its manual says it opens Blender files and has a Blender set of shortcuts, so your hands don’t have to switch.",
-          "**You can change how the model sits flat.** The manual describes an automatic layout and a basic editor for fixing it, all without leaving the app.",
+          "**You can paint in layers.** Use a mask to hide part of a finish without erasing it.",
+          "**Bring in a Blender model.** The manual lists Blender files alongside OBJ and FBX.",
+          "**You can start without a flat layout.** ArmorPaint offers to unwrap the model for you.",
         ],
         bad: [
-          "**Its maker tells you to read the manual before you buy,** to learn which parts still need work. That’s fair warning, and good advice.",
-          "**Layers confused one experienced user.** In 2023 they called ArmorPaint’s layers baffling and preferred an add-on they found for Blender. That was before version 1.0, so see for yourself.",
+          "**Texture tiles share one resolution.** You can’t give a face more detail than the rest of a character by raising the resolution for just that tile.",
+          "**Edge wear takes extra work.** To brighten just the edges, bake a map of the surface and use it as a mask. That worked on a shoe in ArmorPaint on Linux.",
         ],
         quotes: [
           {
@@ -199,11 +209,6 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
                 "https://armorpaint.org/download.html",
               ],
             ],
-          },
-          {
-            q: "Does ArmorPaint run on an iPad?",
-            a: "**Yes, but it’s experimental.** There’s an iOS version and an Android one, and the manual recommends a computer.",
-            sources: [["ArmorPaint’s manual", "https://armorpaint.org/manual"]],
           },
         ],
       },
@@ -293,10 +298,10 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
   ],
   compatibility: {
     heading: "Can I keep working on my Painter projects?",
-    body: "**Plan to finish them in Painter.** TextureCraft’s makers say it can’t open or save SPP files. ArmorPaint and Material Maker open only their own projects.\n\nSubstance 3D Painter keeps your layers editable. Hold on to the SPP and a compatible version of Painter. TextureCraft can import a folder of texture maps as a single fill layer, according to its makers. That leaves the original layers and masks behind. We haven’t tried this with a Painter export. ArmorPaint opens the model itself, from OBJ, FBX, Blender or glTF files. Material Maker keeps its own kind of project, so you’d start again from the model.\n\nA newer Painter file may not open in an older Painter either. Keep that in mind before a subscription ends.",
+    body: "**Plan to finish them in Painter.** TextureCraft’s roadmap, last reviewed on November 25, 2026 for version 0.6.1, says it has no SPP reader. ArmorPaint’s manual doesn’t list .spp files. Material Maker’s Load window offers only its own project formats.\n\nSubstance 3D Painter keeps your layers editable. Hold on to the SPP and a copy of Painter. TextureCraft can import a folder of texture maps as a single fill layer, according to its makers. That leaves the original layers and masks behind. We haven’t tried this with a Painter export. ArmorPaint opens the model itself, from OBJ, FBX, Blender or glTF files. Material Maker keeps its own kind of project, so you’d start again from the model.",
     evidence: {
       label: "TextureCraft’s plans for Painter files",
-      href: "https://github.com/storytold/texturecraft/blob/v0.7.4/ROADMAP.md",
+      href: "https://github.com/storytold/texturecraft/blob/v0.7.3/ROADMAP.md?plain=1#L17-L21",
     },
   },
   credits: [

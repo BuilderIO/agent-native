@@ -16,7 +16,7 @@ export const excel: OriginalGuide = {
       src: "/store-preview/guides/excel/dash-excel.webp",
       alt: "Microsoft’s Project Planner template open in Microsoft Excel",
       caption:
-        "In **Excel**, the planner uses stripes to tell planned work from finished work, and every period number fits.",
+        "In **Excel**, the planner uses stripes to tell planned work from finished work.",
       width: 1600,
       height: 1000,
     },
