@@ -2,4 +2,4 @@
 "@agent-native/core": patch
 ---
 
-Report the HTTP status as `error.type` on the model call duration metric when a failed call has a status but no error code, instead of `_OTHER`.
+Report an HTTP 4xx or 5xx status as `error.type` for a run's final failed model call when it has no error code, instead of `_OTHER`.
