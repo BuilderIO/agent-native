@@ -32,13 +32,14 @@ export const powerpoint: GuideData = {
       {
         id: "macro-decks",
         name: "Open decks with macros",
-        values: ["unknown", "missing", "missing"],
+        values: ["verified", "missing", "missing"],
         note: "DeckCraft doesn’t support PPTM files. If you have a PPTX copy without macros, use that instead.",
         sources: [
           "",
           "https://github.com/storytold/deckcraft/issues/523",
           "https://github.com/open-slide/open-slide#readme",
         ],
+        tested: [0],
       },
       {
         id: "slide-layouts",
@@ -90,13 +91,14 @@ export const powerpoint: GuideData = {
       {
         id: "print-handouts",
         name: "Print handouts",
-        values: ["unknown", "partial", "mod"],
+        values: ["verified", "partial", "mod"],
         note: "DeckCraft prints through a PDF. Choose handouts, then pick your printer in the PDF viewer that opens. Open Slide can’t do this itself. The Print handouts mod adds a page with room for notes, but only in the version from the Agent-Native Store. That’s why Open Slide counts as half in the features grade.",
         sources: [
           "",
           "https://github.com/storytold/deckcraft/issues/607",
           "https://www.agent-native.com/apps/store/openslide/",
         ],
+        tested: [0],
         mod: "Print handouts",
       },
       {
@@ -124,14 +126,14 @@ export const powerpoint: GuideData = {
       {
         id: "font-replacement",
         name: "Change a font across the deck",
-        values: ["unknown", "verified", "verified"],
+        values: ["verified", "verified", "verified"],
         note: "DeckCraft changes only the font you name, so repeat it for each one. Open Slide does it in the Design panel.",
         sources: [
           "",
           "https://github.com/storytold/deckcraft#readme",
           "https://github.com/open-slide/open-slide#readme",
         ],
-        tested: [1],
+        tested: [0, 1],
       },
     ],
   },
@@ -247,7 +249,7 @@ export const powerpoint: GuideData = {
     ],
   ],
   takeaway:
-    "**Stay with PowerPoint** if you depend on video. If you only present now and then, try the free web version before paying.\n\n**Choose DeckCraft** if you want to stop paying and keep your existing decks. It suits people who write their own slides and present from their own computer. Keep the originals while you get used to it.\n\n**Choose Open Slide** if you start most decks from scratch, already use an AI coding agent and care more about design than about PowerPoint files.",
+    "**Stay with PowerPoint** if you depend on macros or video. If you only present now and then, try the free web version before paying.\n\n**Choose DeckCraft** if you want to stop paying and keep your existing decks. It suits people who write their own slides and present from their own computer. Keep the originals while you get used to it.\n\n**Choose Open Slide** if you start most decks from scratch, already use an AI coding agent and care more about design than about PowerPoint files.",
   method:
-    "We used one NASA presentation in every app, then compared 26 openly shared PowerPoint decks, 836 slides in all, as drawn by Microsoft’s web version and by the command-line tool in DeckCraft 0.20.0, not its window. Every deck opened with the right number of slides, and the text matched on 94% of them. Decks came from NASA and public GitHub projects, including lectures, conference talks and Chinese-language slides. The Mac we used lacked some of their fonts. The same tool saved 30 decks, and we compared their contents before and after. Words matched in 29, notes in all 30, and all 1,474 animations were still there, though in six decks some had changed inside. Three decks saved again from DeckCraft’s window matched the tool’s files exactly. We then opened all 30, and Open Slide’s export, in PowerPoint for Mac, and looked closely at a few slides in two of them and in Open Slide’s export. In 27 we also changed a word, saved and opened the deck again. That worked in 26. In a Chinese-language deck, PowerPoint removed content it couldn’t read. Open Slide can’t open the NASA deck, so we rebuilt 14 of its slides there with a script. We haven’t judged slides an AI agent writes.\n\nUser comments come from the Mac App Store, Hacker News, Bluesky, Reddit and GitHub. Counts leave out bug trackers, where people go when something is wrong. Prices were checked on each maker’s site. There’s no speed grade. On one Mac, we timed three jobs five times each in all three apps: starting the app and opening a deck, changing a font and exporting a PDF. For Open Slide, we started the browser with its local server already running and used a copy of the deck we rebuilt. We couldn’t reliably compare the font changes or the PDF exports, and a grade needs at least three jobs that count.",
+    "We used one NASA presentation in every app, then compared 26 openly shared PowerPoint decks, 836 slides in all, as drawn by Microsoft’s web version and by the command-line tool in DeckCraft 0.20.0, not its window. Every deck opened with the right number of slides, and the text matched on 94% of them. Decks came from NASA and public GitHub projects, including lectures, conference talks and Chinese-language slides. The Mac we used lacked some of their fonts. The same tool saved 30 decks, and we compared their contents before and after. Words matched in 29, notes in all 30, and all 1,474 animations were still there, though in six decks some had changed inside. Three decks saved again from DeckCraft’s window matched the tool’s files exactly. We then opened all 30, and Open Slide’s export, in PowerPoint for Mac, and looked closely at a few slides in two of them and in Open Slide’s export. We also looked in PowerPoint for its macro window, its handout printing options and Replace Fonts. In 27 we also changed a word, saved and opened the deck again. That worked in 26. In a Chinese-language deck, PowerPoint removed content it couldn’t read. Open Slide can’t open the NASA deck, so we rebuilt 14 of its slides there with a script. We haven’t judged slides an AI agent writes.\n\nUser comments come from the Mac App Store, Hacker News, Bluesky, Reddit and GitHub. Counts leave out bug trackers, where people go when something is wrong. Prices were checked on each maker’s site. There’s no speed grade. On one Mac, we timed three jobs five times each in all three apps: starting the app and opening a deck, changing a font and exporting a PDF. For Open Slide, we started the browser with its local server already running and used a copy of the deck we rebuilt. We couldn’t reliably compare the font changes or the PDF exports, and a grade needs at least three jobs that count.",
 };
