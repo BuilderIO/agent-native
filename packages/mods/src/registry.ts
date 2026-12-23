@@ -43,11 +43,17 @@ export function nativeCommands(id: string) {
   return { launch: ["an-mod", "open", id], setup: [] };
 }
 
-const cargoFlags = ["--release", "--locked", "-p", "photocraft"];
-export const photoCraftCommands = {
-  launch: ["cargo", "run", ...cargoFlags],
-  setup: ["cargo", "build", ...cargoFlags],
-};
+export function cargoCommands(repo: string) {
+  const id = ["photocraft", "figcraft"].find(
+    (app) => repo.toLowerCase() === "storytold/" + app,
+  );
+  if (!id) return;
+  const flags = ["--release", "--locked", "-p", id];
+  return {
+    launch: ["cargo", "run", ...flags],
+    setup: ["cargo", "build", ...flags],
+  };
+}
 
 export function setupArgs(runner: string) {
   return [
@@ -101,21 +107,16 @@ function readApp(file: string, app: Installed) {
     return { ...app, ...commands };
   }
   const [runner, run, script] = app.launch;
-  if (
-    app.id === "photocraft" &&
-    (!runner || runner === "cargo") &&
-    origin(app.root)?.toLowerCase() === "storytold/photocraft"
-  ) {
+  const cargo = cargoCommands("storytold/" + app.id);
+  if (cargo && origin(app.root)?.toLowerCase() === "storytold/" + app.id) {
     check(
       (!app.launch.length && Array.isArray(app.setup) && !app.setup.length) ||
-        (JSON.stringify(app.launch) ===
-          JSON.stringify(photoCraftCommands.launch) &&
-          JSON.stringify(app.setup) ===
-            JSON.stringify(photoCraftCommands.setup)),
-      "Invalid PhotoCraft command",
+        (JSON.stringify(app.launch) === JSON.stringify(cargo.launch) &&
+          JSON.stringify(app.setup) === JSON.stringify(cargo.setup)),
+      "Invalid " + app.id + " command",
     );
     // Older installs predate support for launching Cargo apps.
-    return { ...app, ...photoCraftCommands };
+    return { ...app, ...cargo };
   }
   check(
     (app.launch.length === 0 ||

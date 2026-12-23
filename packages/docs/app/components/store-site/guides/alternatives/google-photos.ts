@@ -129,16 +129,6 @@ export const googlePhotosAlternatives: AlternativesGuide = {
         "A free photo library with phone apps, face search and shared albums that runs on your own computer.",
       slides: [
         {
-          src: "/store-preview/guides/immich/timeline-immich.webp",
-          alt: "Immich's photo timeline in a browser, with rows of bird photos and a list of years on the right",
-          caption:
-            "Immich runs from your newest photos to your oldest, and **the years on the right take you straight back**.",
-          credit: {
-            text: "Photos: NASA",
-            href: "https://images.nasa.gov/",
-          },
-        },
-        {
           src: "/store-preview/guides/google-photos/photo-immich.webp",
           alt: "A bridge photo open in Immich, with its date, camera and a small map on the right",
           caption:
@@ -146,16 +136,6 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           credit: {
             text: "Photo: Wilfredo Rodríguez, CC0. Map: OpenStreetMap",
             href: "https://commons.wikimedia.org/wiki/File:General_Rafael_Urdaneta_Bridge_view_from_the_lake_to_Cabimas_side.jpg",
-          },
-        },
-        {
-          src: "/store-preview/guides/immich/share-link-immich.webp",
-          alt: "Immich's window for sharing an album by link, with fields for a password and an end date",
-          caption:
-            "An Immich album link **can have a password and an end date**. Guests can add photos only if you allow it.",
-          credit: {
-            text: "Photos: NASA",
-            href: "https://images.nasa.gov/",
           },
         },
         {
@@ -261,10 +241,6 @@ export const googlePhotosAlternatives: AlternativesGuide = {
     },
   },
   credits: [
-    {
-      text: "Earth, birds and other photos in Immich: NASA",
-      href: "https://images.nasa.gov/",
-    },
     {
       text: "General Rafael Urdaneta Bridge: Wilfredo Rodríguez, CC0",
       href: "https://commons.wikimedia.org/wiki/File:General_Rafael_Urdaneta_Bridge_view_from_the_lake_to_Cabimas_side.jpg",

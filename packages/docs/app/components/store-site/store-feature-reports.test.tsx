@@ -281,23 +281,28 @@ it("names phone app reviews for what they are and holds unchecked letters", asyn
   expect(feedbackSummary(sheets).plus).toBe(
     "plus 57 App Store reviews of the iPhone and iPad app, which we don’t score",
   );
-  // oracle-change: Both samples have now passed the independent label check.
-  for (const name of ["Google Sheets", "Todoist"] as const) {
-    let total = 0;
-    let points = 0;
-    for (const { counts } of feedbackCounts[name].sources) {
-      expect(counts).toHaveLength(3);
-      const positive = counts.at(0);
-      const mixed = counts.at(1);
-      ok(positive !== undefined && mixed !== undefined);
-      total += counts.reduce((sum, count) => sum + count, 0);
-      points += positive + mixed / 2;
-    }
-    expect(benchmarkFeedback(reports(name).sources)).toEqual({
-      total,
-      score: (100 * points) / total,
-    });
+  let total = 0;
+  let points = 0;
+  for (const { counts } of feedbackCounts["Google Sheets"].sources) {
+    expect(counts).toHaveLength(3);
+    const positive = counts.at(0);
+    const mixed = counts.at(1);
+    ok(positive !== undefined && mixed !== undefined);
+    total += counts.reduce((sum, count) => sum + count, 0);
+    points += positive + mixed / 2;
   }
+  expect(benchmarkFeedback(sheets.sources)).toEqual({
+    total,
+    score: (100 * points) / total,
+  });
+  // oracle-change: Todoist still awaits its label check in the published sample.
+  const todoist = reports("Todoist");
+  expect(benchmarkFeedback(todoist.sources)).toEqual({
+    total: 0,
+    score: null,
+    gap: "checking",
+  });
+  expect(feedbackSummary(todoist).counts).toEqual([115, 9, 46]);
   const held = currentReports({
     name: "Example",
     sources: [{ label: "Hacker News", counts: [20, 5, 15], graded: false }],

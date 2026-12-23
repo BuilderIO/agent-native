@@ -153,35 +153,8 @@ export const squoosh: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, but change the format first. Squoosh starts on JPEG, which can't keep a transparent background. Choose OxiPNG and every color stays, but that saved only 6% on this drawing. **Turn on Reduce palette as well and it drops to less than half its size.** The background stays see-through with both, so try each one and keep the smaller file that still looks right. TinyPNG reduces the colors for you, so it's easier when you have a lot of them.",
+            "Yes, but change the format first. Squoosh starts on JPEG, which can't keep a transparent background. **Choose OxiPNG to keep every color, and turn on Reduce palette if the file is still too big.** Fewer colors can change how the picture looks, so compare the two sides before you save. TinyPNG reduces the colors for you, so it's easier when you have a lot of them.",
           ],
-        },
-        {
-          images: [
-            {
-              label: "Squoosh",
-              detail: "every color kept",
-              src: "/store-preview/guides/squoosh/transparent-full-squoosh.webp",
-              alt: "A circuit board drawing saved as a PNG in Squoosh, 6% smaller",
-              width: 2200,
-              height: 1375,
-            },
-            {
-              label: "Squoosh",
-              detail: "256 colors",
-              src: "/store-preview/guides/squoosh/transparent-256-squoosh.webp",
-              alt: "The same drawing in Squoosh with Reduce palette on, 54% smaller",
-              width: 2200,
-              height: 1375,
-            },
-          ],
-        },
-      ],
-      credit: [
-        "Drawing: ",
-        {
-          text: "Connected Interaction Kit, TU Delft",
-          href: "https://github.com/id-studiolab/Connected-Interaction-Kit/blob/main/docs/components/bitsy-expander/assets/Bitsy-Expander-RP2040.png",
         },
       ],
     },

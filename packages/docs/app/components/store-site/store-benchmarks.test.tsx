@@ -320,7 +320,29 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     for (const name of waiting)
       expect(panel?.textContent.toLowerCase()).toContain(name.toLowerCase());
   }
-  expect(text).toContain("Scores marked “so far” use only the grades we have.");
+  // oracle-change: The note counts missing file grades among ranked apps only.
+  const compared = result.ranked.filter((row) => row.compares);
+  const missing = compared.filter((row) => !row.compatibility).length;
+  expect(text).toContain(
+    `${missing} of the ${compared.length} ranked apps that need a file test don't have a grade for it yet. Their scores say “so far” and could change.`,
+  );
+  expect(view.getAllByText("Can't test yet")).toHaveLength(
+    compared.filter(
+      (row) => !row.compatibility && row.whyMissing?.Compatibility,
+    ).length,
+  );
+  expect(
+    view.getAllByText("Not tested").length +
+      view.getAllByText("Can't test yet").length,
+  ).toBe(missing);
+  const one = rows.filter(({ id }) =>
+    ["photocraft", "solidcraft"].includes(id),
+  );
+  const single = show(<StoreBenchmarks rows={one} />);
+  expect(single.container.textContent).toContain(
+    "1 of the 2 ranked apps that need a file test doesn't have a grade for it yet. Its score says “so far” and could change.",
+  );
+  single.unmount();
   // Our own apps wait until every grade is in.
   expect(result.ranked.filter((row) => row.own && !row.complete)).toEqual([]);
   expect(text).toContain("We make Agent-Native Clips and Design, so we rank");

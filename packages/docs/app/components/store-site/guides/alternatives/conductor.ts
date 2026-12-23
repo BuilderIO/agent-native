@@ -51,9 +51,9 @@ export const conductorAlternatives: AlternativesGuide = {
         },
         {
           kind: "good",
-          text: "I'm using conductor.build and running both Claude Code and Codex. It's taken 95% of my workflow and I'm loving it",
-          source: "Hacker News, 2025",
-          url: "https://news.ycombinator.com/item?id=46029331",
+          text: "They basically took 90% of the friction out of working with and using worktrees.",
+          source: "Hacker News, 2026",
+          url: "https://news.ycombinator.com/item?id=50370861",
         },
         {
           kind: "bad",

@@ -43,8 +43,7 @@ export const powerpoint: OriginalGuide = {
         "PowerPoint’s Transitions tab shows each effect as a small picture. Our own screenshot.",
     },
   ],
-  plans:
-    "PowerPoint is **free in a browser** with a Microsoft account. The desktop app comes with Microsoft 365 Personal at $9.99 a month or $99.99 a year, with a one-month free trial. You can also buy Office Home once, for one computer, at $179.99. Prices checked in December 2026.",
+  plans: "We haven’t listed PowerPoint’s prices.",
   choices: [
     [
       "LibreOffice Impress",

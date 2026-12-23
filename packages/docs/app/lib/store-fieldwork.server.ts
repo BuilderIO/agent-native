@@ -1862,9 +1862,10 @@ const reports: Partial<Record<string, Report>> = {
       {
         name: "ChatGPT",
         period: "2023–2026",
-        sources: [],
+        sources: [{ label: "Hacker News", counts: [20, 11, 23] }],
         takeaway:
-          "People used ChatGPT to practice French and check important emails. Others caught mistakes in technical answers or found that the code it wrote crashed their wiki.",
+          "Several people used ChatGPT to plan trips, outline fiction or study papers. Some built working software in Canvas, while others had to correct invented functions or syntax errors. Long conversations could slow down, and people had trouble finding old chats in a crowded sidebar.",
+        href: "chatgpt.md",
       },
       {
         name: "Open WebUI",
@@ -5036,10 +5037,20 @@ const reports: Partial<Record<string, Report>> = {
     feedback: [
       {
         name: "Manus",
-        period: "2025–2026",
-        sources: [],
+        period: "2026",
+        sources: [
+          {
+            label: "Hacker News",
+            counts: [0, 2, 1],
+          },
+          {
+            label: "Trustpilot",
+            counts: [0, 0, 17],
+          },
+        ],
         takeaway:
-          "People used Manus for research and reports. Others ran out of credits partway through a job.",
+          "Some people praised **research and PDF creation**. Others complained about **credits running out** or refunds.",
+        href: "manus.md",
       },
       {
         name: "OpenClaw",

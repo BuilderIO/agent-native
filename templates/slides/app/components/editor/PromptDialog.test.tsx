@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { createPastedTextFile } from "@agent-native/toolkit/composer/pasted-text";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   act,
@@ -337,9 +338,7 @@ describe("createPromptChatAttachments", () => {
         {
           name: "pasted-text-1.txt",
           contentType: "text/plain",
-          file: new File(["outline"], "pasted-text-1.txt", {
-            type: "text/plain",
-          }),
+          file: createPastedTextFile("outline"),
         },
       ],
       [
@@ -370,6 +369,22 @@ describe("createPromptChatAttachments", () => {
     ]);
   });
 
+  it("sends an upload named like a paste as a readable file", async () => {
+    const file = new File(["Meeting notes"], "pasted-text-notes.txt", {
+      type: "text/plain",
+    });
+    await expect(
+      createPromptChatAttachments([{ name: file.name, file }], []),
+    ).resolves.toEqual([
+      {
+        type: "file",
+        name: "pasted-text-notes.txt",
+        contentType: "text/plain",
+        data: `data:text/plain;base64,${btoa("Meeting notes")}`,
+      },
+    ]);
+  });
+
   it("can prepare attachment descriptors before uploads start", async () => {
     await expect(
       createPromptChatAttachments(
@@ -381,9 +396,7 @@ describe("createPromptChatAttachments", () => {
           {
             name: "pasted-text-1.txt",
             contentType: "text/plain",
-            file: new File(["outline"], "pasted-text-1.txt", {
-              type: "text/plain",
-            }),
+            file: createPastedTextFile("outline"),
           },
         ],
         [],

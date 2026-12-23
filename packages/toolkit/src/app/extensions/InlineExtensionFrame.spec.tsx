@@ -499,6 +499,7 @@ describe("InlineExtensionFrame", () => {
               headers: {
                 "Content-Type": "application/json",
                 "X-Request-Source": "inline-ui",
+                "X-Agent-Native-Frontend": "1",
               },
               body: JSON.stringify({ value: { threshold: 42 } }),
             },
@@ -520,6 +521,7 @@ describe("InlineExtensionFrame", () => {
     expect((request as RequestInit).headers).toBeInstanceOf(Headers);
     const headers = (request as RequestInit).headers as Headers;
     expect(headers.get("X-Request-Source")).toBe("inline-ui");
+    expect(headers.has("X-Agent-Native-Frontend")).toBe(false);
     expect(headers.get("X-Agent-Native-Extension-Id")).toBe("inline-test");
     expect(headers.get("X-Agent-Native-Browser-Tab")).toEqual(
       expect.any(String),
