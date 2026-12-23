@@ -480,6 +480,8 @@ const messages = {
         "適用於已安裝 Mailspring 的使用者。輸入操作並套用到選取的郵件。",
       "mailspring-smart-followups":
         "適用於已安裝 Mailspring 的使用者。標示寄出後尚未收到回覆的對話，一鍵延後提醒或撰寫追蹤郵件草稿。",
+      "mailspring-split-inbox":
+        "適用於已安裝 Mailspring 的使用者。專心查看與他人的往來郵件，將電子報留在獨立的檢視畫面中稍後閱讀。",
       "drawdb-copy-join": "複製兩個表之間最短的 SQL JOIN。",
       "drawdb-find-unindexed-keys": "查找沒有匹配索引的外鍵。",
       "stackedit-paste-table":

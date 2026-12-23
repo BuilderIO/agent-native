@@ -535,6 +535,8 @@ const enUS = {
         "For existing Mailspring installs. Type an action and apply it to the selected message.",
       "mailspring-smart-followups":
         "For existing Mailspring installs. Flag sent threads still awaiting a reply with one-click snooze or follow-up draft.",
+      "mailspring-split-inbox":
+        "For existing Mailspring installs. Switch from a crowded inbox to conversations with people while newsletters wait in their own view.",
       "drawdb-copy-join": "Copy the shortest SQL join between two tables.",
       "drawdb-find-unindexed-keys":
         "Find foreign keys without a matching index.",

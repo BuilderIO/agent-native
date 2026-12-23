@@ -533,6 +533,8 @@ const ptBR = {
         "Para quem já tem o Mailspring instalado. Digite uma ação e aplique-a à mensagem selecionada.",
       "mailspring-smart-followups":
         "Para quem já tem o Mailspring instalado. Identifique conversas sem resposta. Com um clique, adie o lembrete ou escreva uma mensagem de acompanhamento.",
+      "mailspring-split-inbox":
+        "Para quem já tem o Mailspring instalado. Veja as conversas pessoais e deixe as newsletters em uma visualização separada para ler depois.",
       "drawdb-copy-join": "Copie o JOIN SQL mais curto entre duas tabelas.",
       "drawdb-find-unindexed-keys":
         "Encontre chaves estrangeiras sem um índice correspondente.",

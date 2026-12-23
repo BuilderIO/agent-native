@@ -534,6 +534,8 @@ const deDE = {
         "Für bestehende Mailspring-Installationen. Gib eine Aktion ein und wende sie auf die ausgewählte Nachricht an.",
       "mailspring-smart-followups":
         "Für bestehende Mailspring-Installationen. Finde gesendete Nachrichten ohne Antwort. Verschiebe die Erinnerung oder entwirf mit einem Klick eine Nachfrage.",
+      "mailspring-split-inbox":
+        "Für bestehende Mailspring-Installationen. Konzentriere dich auf persönliche Nachrichten und lies Newsletter später in einer eigenen Ansicht.",
       "drawdb-copy-join":
         "Kopiere den kürzesten SQL-JOIN zwischen zwei Tabellen.",
       "drawdb-find-unindexed-keys":

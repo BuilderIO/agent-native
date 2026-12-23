@@ -168,8 +168,6 @@ const summaries: Partial<Record<Mod["id"], string>> = {
     "Turn monthly columns into rows on a new sheet and keep the original intact.",
   "hyperframes-copy-chapters":
     "Paste a finished list of chapter titles and timestamps straight into a video description.",
-  "mailspring-split-inbox":
-    "For existing Mailspring installs. Switch from a crowded inbox to conversations with people while newsletters wait in their own view.",
   "memos-carry-unfinished":
     "Start a linked draft with only the unchecked tasks from a memo.",
   "memos-split-headings":

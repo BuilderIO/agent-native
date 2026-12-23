@@ -476,6 +476,8 @@ const zhCN = {
         "适用于已安装 Mailspring 的用户。输入操作并将其应用到所选邮件。",
       "mailspring-smart-followups":
         "适用于已安装 Mailspring 的用户。标记发出后仍未收到回复的会话，一键推迟提醒或起草跟进邮件。",
+      "mailspring-split-inbox":
+        "适用于已安装 Mailspring 的用户。专注查看与他人的往来邮件，将订阅简报留在单独的视图中稍后阅读。",
       "drawdb-copy-join": "复制两个表之间最短的 SQL JOIN。",
       "drawdb-find-unindexed-keys": "查找没有匹配索引的外键。",
       "stackedit-paste-table":

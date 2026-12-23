@@ -534,6 +534,8 @@ const esES = {
         "Para quienes ya tienen Mailspring instalado. Escribe una acción y aplícala al mensaje seleccionado.",
       "mailspring-smart-followups":
         "Para quienes ya tienen Mailspring instalado. Identifica conversaciones sin respuesta. Con un clic, pospón el aviso o redacta un mensaje de seguimiento.",
+      "mailspring-split-inbox":
+        "Para quienes ya tienen Mailspring instalado. Céntrate en las conversaciones personales y deja los boletines en una vista aparte para leerlos más tarde.",
       "drawdb-copy-join": "Copia el JOIN SQL más corto entre dos tablas.",
       "drawdb-find-unindexed-keys":
         "Encuentra claves externas sin un índice que coincida.",

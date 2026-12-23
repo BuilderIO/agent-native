@@ -537,6 +537,8 @@ const frFR = {
         "Pour les personnes qui ont déjà installé Mailspring. Saisissez une action et appliquez-la au message sélectionné.",
       "mailspring-smart-followups":
         "Pour les personnes qui ont déjà installé Mailspring. Repérez les conversations restées sans réponse. En un clic, reportez le rappel ou préparez une relance.",
+      "mailspring-split-inbox":
+        "Pour les personnes qui ont déjà installé Mailspring. Concentrez-vous sur vos échanges et retrouvez les newsletters dans une vue séparée pour les lire plus tard.",
       "drawdb-copy-join":
         "Copiez la jointure SQL la plus courte entre deux tables.",
       "drawdb-find-unindexed-keys":
