@@ -259,7 +259,7 @@ export const dbdiagramIo: GuideData = {
   feedback: [
     {
       name: "dbdiagram.io",
-      love: "**People find dbdiagram.io’s text easy to pick up**, and like keeping it with their code.",
+      love: "**One person enjoyed learning DBML with dbdiagram.io**. Another liked how easy it was to keep DBML in version control.",
       miss: "**Export and layout.** One user reported needing to sign in to export. Another said the layout sometimes changed unexpectedly.",
       quotes: [
         {
@@ -281,7 +281,7 @@ export const dbdiagramIo: GuideData = {
     },
     {
       name: "drawDB",
-      miss: "**Importing can go wrong.** On drawDB’s GitHub page, people report SQL files that wouldn’t open, and one hit an error exporting to MySQL after bringing in DBML. Keeping one diagram open in two tabs can also erase newer work.",
+      miss: "**Importing can go wrong.** On drawDB’s GitHub page, people report SQL files that wouldn’t open. Keeping one diagram open in two tabs can also erase newer work.",
       quotes: [
         {
           text: "But I have been happy with what it offers so far.",

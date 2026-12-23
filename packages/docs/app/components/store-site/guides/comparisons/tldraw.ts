@@ -275,7 +275,7 @@ export const tldraw: GuideData = {
   feedback: [
     {
       name: "tldraw",
-      love: "**People like how quickly they can start drawing in tldraw**, and how well it works with a pen. Some recent fans draw alongside coding agents.",
+      love: "**People like how quickly they can start drawing in tldraw**, and how well it works with a pen. Two people describe sharing a canvas with coding agents.",
       miss: "**Finding and keeping old work is a sore spot.** Some people lost boards, including one who had just made an account.",
       quotes: [
         {
@@ -302,8 +302,8 @@ export const tldraw: GuideData = {
     },
     {
       name: "Excalidraw",
-      love: "**People love how little there is to think about in Excalidraw.** Many like its sketchy style.",
-      miss: "**Some outgrow it.** They find it hard to keep track of several drawings, or too casual for customers.",
+      love: "**People love how little there is to think about in Excalidraw.** Some like its sketchy style.",
+      miss: "**Some outgrow it.** Others struggle to keep track of drawings. One person switched to draw.io because the look felt too casual for customers.",
       quotes: [
         {
           text: "its small set of tools and default colors are perfect for me when I need to sketch a diagram",

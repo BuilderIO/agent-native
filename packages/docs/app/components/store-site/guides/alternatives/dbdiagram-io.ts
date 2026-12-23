@@ -91,7 +91,6 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
           "**Editing together costs extra.** drawDB lists live editing at $17 per person a month on Team Pro. Online storage and version history start at $14 a month on Solo Pro.",
           "**Keep a project file.** Clearing your browser’s data can erase free diagrams. A bug report describes an older tab saving over newer changes, so work in one tab at a time.",
           "**Take care with private diagrams.** drawDB’s code shows that opening Share can put a copy online. Send a file directly if the design needs to stay private.",
-          "**Check your MySQL export.** One person reported errors with columns such as VARCHAR(50) after importing DBML and exporting MySQL.",
         ],
         quotes: [
           {

@@ -328,7 +328,7 @@ export const lucidchart: GuideData = {
     {
       name: "Excalidraw",
       love: "**Speed and calm.** People open it, sketch the idea and share it without asking anyone to sign up.",
-      miss: "**Some people want a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
+      miss: "**One person wants a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
       quotes: [
         {
           text: "No login required, so I've used it a lot for remote job interviews.",
@@ -417,5 +417,5 @@ export const lucidchart: GuideData = {
   takeaway:
     "**Switch to Excalidraw** if your diagrams start as conversations and speed matters more than polish.\n\n**Switch to Mermaid Live Editor** if your diagrams belong in documents or code and change often.\n\n**Switch to drawDB** if you mostly design databases.\n\n**Stay with Lucidchart** if your team shares a library of formal diagrams, needs its cloud and business icons, or trades Visio files.",
   method:
-    "We used a made-up database in drawDB. We added a table with the mouse, typed a crew table and linked it to the flights table. Everything about Lucidchart comes from its own pages and from people who use it, because we haven’t used it ourselves yet. Quotes link to the original posts.\n\nWe couldn’t verify whether Lucidchart lets you draw without an account. That answer could change its Features grade, so we left Features and Overall ungraded.",
+    "We removed Lucidchart’s Development grade because the release headings we saved covered several apps and didn’t show which months Lucidchart changed.\n\nWe used a made-up database in drawDB. We added a table with the mouse, typed a crew table and linked it to the flights table. Everything about Lucidchart comes from its own pages and from people who use it, because we haven’t used it ourselves yet. Quotes link to the original posts.\n\nWe couldn’t verify whether Lucidchart lets you draw without an account. That answer could change its Features grade, so we left Features and Overall ungraded.",
 };

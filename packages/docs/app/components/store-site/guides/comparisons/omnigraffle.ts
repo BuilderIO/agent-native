@@ -213,7 +213,7 @@ export const omnigraffle: GuideData = {
     {
       name: "OmniGraffle",
       love: "**Control and polish.** Owners reach for OmniGraffle when a diagram has to look exactly right, and some still miss it years after leaving the Mac.",
-      miss: "**Sharing with people who don’t have a Mac.** The price, paid upgrades and slow pace of change come up too.",
+      miss: "**Sharing with people who don’t have a Mac.** The price and paid upgrades come up too.",
       quotes: [
         {
           text: "Legitimately, the only tool that I miss from OSX is OmniGraffle for making diagrams.",
@@ -240,7 +240,7 @@ export const omnigraffle: GuideData = {
     {
       name: "Excalidraw",
       love: "**Speed and calm.** People open it, sketch the idea and share it without asking anyone to sign up.",
-      miss: "**Some people want a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
+      miss: "**One person wants a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
       quotes: [
         {
           text: "No login required, so I've used it a lot for remote job interviews.",
@@ -267,7 +267,7 @@ export const omnigraffle: GuideData = {
     {
       name: "Graphviz Online",
       love: "**Quick answers.** Paste in a list and see the picture, without thinking about where anything goes.",
-      miss: "**A friendlier way to edit.** Some people want to drag things into place. One person reported in 2022 that a large diagram failed in the web editor.",
+      miss: "**A friendlier way to edit.** One person wanted to drag things into place. One person reported in 2022 that a large diagram failed in the web editor.",
       quotes: [
         {
           text: "For those working with DOT I've always found it great to be able to copy-paste it right onto a webpage and see the results.",
@@ -309,9 +309,9 @@ export const omnigraffle: GuideData = {
     ],
     [
       "Which one opens Visio files?",
-      "**Only OmniGraffle, with Pro.** Some buyers say text and shapes can arrive out of place, so check the result.",
-      "What OmniGraffle’s users report",
-      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/omnigraffle.md",
+      "**Only OmniGraffle, with Pro.** Check the text and shapes after you import a file.",
+      "Opening files in OmniGraffle",
+      "https://support.omnigroup.com/documentation/omnigraffle/mac/7.19/en/opening-and-importing-files-in-omnigraffle/",
     ],
     [
       "Is there a free app that works more like OmniGraffle?",

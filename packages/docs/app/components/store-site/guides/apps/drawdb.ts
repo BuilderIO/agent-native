@@ -179,7 +179,7 @@ export const drawdb: AppGuide = {
   reports: [
     {
       name: "dbdiagram.io",
-      love: "**Text that’s easy to pick up.** People like agreeing on a design with others and changing it as they talk.",
+      love: "**Text that’s easy to pick up.** One person liked agreeing on a design with others and changing it as they talked.",
       miss: "**Export without signing in.** One user points out that dbdiagram.io requires a login to export.",
       quotes: [
         {

@@ -235,8 +235,8 @@ export const miro: GuideData = {
   feedback: [
     {
       name: "Miro",
-      love: "**One place for everything.** People keep diagrams, retrospectives and early ideas on the same board, and remote teams say it helps everyone take part.",
-      miss: "**Finding things again on a big board.** Others mention the price, slow loading and too many features.",
+      love: "**One place for everything.** Teams use Miro for diagrams, retrospectives and sharing early ideas. People say it helps everyone take part.",
+      miss: "**Finding things again on a big board can be hard.** One person disliked the pricing, one waited 15 seconds for a blank board and two felt Miro had too many features.",
       quotes: [
         {
           text: "It was basically a swiss-army knife type tool which could be applied in so many situations.",
@@ -258,7 +258,7 @@ export const miro: GuideData = {
     {
       name: "Excalidraw",
       love: "**Speed and calm.** People open it, sketch the idea and share it without asking anyone to sign up.",
-      miss: "**Some people want a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
+      miss: "**One person wants a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
       quotes: [
         {
           text: "No login required, so I've used it a lot for remote job interviews.",
@@ -335,5 +335,5 @@ export const miro: GuideData = {
   takeaway:
     "**Switch to Excalidraw** if you mostly sketch, explain and brainstorm in small groups.\n\n**Switch to Mermaid Live Editor** if your diagrams belong next to code or documents and change often.\n\n**Use both** if you think out loud first and write it down later. Excalidraw can open Mermaid’s text.\n\n**Stay with Miro** if you run workshops, invite many guests, or keep long-lived boards that a whole team relies on. Its votes, templates and connections to other tools have no free match here.",
   method:
-    "We used the free web versions of Excalidraw and Mermaid Live Editor. We checked Miro’s features from its own pages.\n\nWe couldn’t verify whether Miro lets you draw without an account, works offline or turns Mermaid text into a diagram. Those answers could change its Features grade, so we left Features and Overall ungraded.",
+    "We removed Miro’s Development grade because we could verify releases for only eight of the past 12 months.\n\nWe used the free web versions of Excalidraw and Mermaid Live Editor. We checked Miro’s features from its own pages.\n\nWe couldn’t verify whether Miro lets you draw without an account, works offline or turns Mermaid text into a diagram. Those answers could change its Features grade, so we left Features and Overall ungraded.",
 };

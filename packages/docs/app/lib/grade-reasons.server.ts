@@ -1372,7 +1372,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Features: {
         sentence:
-          "We couldn't verify whether Miro works offline or turns Mermaid text into a diagram, so we haven't graded its features.",
+          "We couldn’t verify whether Miro lets you draw without an account, works offline or turns Mermaid text into a diagram.",
         status: "Can't test yet",
       },
       Overall: {
@@ -2630,7 +2630,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Features: {
         sentence:
-          "We couldn't verify whether Miro works offline or turns Mermaid text into a diagram, so we haven't graded its features.",
+          "We couldn’t verify whether Miro lets you draw without an account, works offline or turns Mermaid text into a diagram.",
         status: "Can't test yet",
       },
       Overall: {

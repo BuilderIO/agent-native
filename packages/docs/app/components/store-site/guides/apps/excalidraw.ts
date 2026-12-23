@@ -53,6 +53,9 @@ export const excalidraw: AppGuide = {
     "We used the free Excalidraw web editor without signing in. We drew a short flight plan of our own. For shared sessions and offline work, we checked Excalidraw’s documentation and code. What we say about Miro comes from its own pages and the people who use it. Prices come from each maker’s plans. Excalidraw’s user feedback grade comes from Hacker News, where programmers gather.",
   method: [
     [
+      "We removed Miro’s Development grade because we could verify releases for only eight of the past 12 months.",
+    ],
+    [
       "We couldn’t verify whether Miro lets you draw without an account, works offline or turns Mermaid text into a diagram. Those answers could change its Features grade, so we left Features and Overall ungraded.",
     ],
   ],
@@ -226,8 +229,8 @@ export const excalidraw: AppGuide = {
   reports: [
     {
       name: "Miro",
-      love: "**One place for everything.** People keep diagrams, retrospectives and early ideas on the same board, and remote teams say it helps everyone take part.",
-      miss: "**Finding things again on a big board.** Others mention the price, slow loading and too many features.",
+      love: "**One place for everything.** Teams use Miro for diagrams, retrospectives and sharing early ideas. People say it helps everyone take part.",
+      miss: "**Finding things again on a big board can be hard.** One person disliked the pricing, one waited 15 seconds for a blank board and two felt Miro had too many features.",
       quotes: [
         {
           text: "It was basically a swiss-army knife type tool which could be applied in so many situations.",
@@ -249,7 +252,7 @@ export const excalidraw: AppGuide = {
     {
       name: "Excalidraw",
       love: "**Speed and calm.** People open it, sketch the idea and share it without asking anyone to sign up.",
-      miss: "**Some people want a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
+      miss: "**One person wants a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
       quotes: [
         {
           text: "No login required, so I've used it a lot for remote job interviews.",
