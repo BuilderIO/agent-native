@@ -294,8 +294,7 @@ const zhCN = {
         task: "合并 SVG 中几乎相同的填充色",
         workflow:
           "在 SVG-Edit 菜单中选择 Merge shades。查看预览，取消勾选想要分开保留的纯色填充。点击 Merge 应用选中的组，或按 Esc 取消。撤销一次即可恢复所有原色。",
-        beforeAlt: "预览将四个蓝色图形、两个绿色图形和三个红色图形分别归组。",
-        alt: "SVG-Edit 提示已处理九个图形。橙色和藏蓝色矩形保留了原色。",
+        alt: "SVG-Edit 的 Merge shades 对话框将相近的蓝色归为一组。",
       },
       "squoosh-limit-size": {
         task: "把 JPEG 压缩到 200 KB 限制内",

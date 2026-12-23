@@ -49,7 +49,15 @@ it.each(mods.filter(hasModDetail))(
       </MemoryRouter>,
     );
     const heroes = container.querySelectorAll('article a img[loading="eager"]');
-    expect(heroes).toHaveLength(modDetail(mod)?.before ? 2 : 1);
+    // oracle-change: Merge shades keeps the instructions without a gallery.
+    if (mod.id === "svgedit-merge-shades") {
+      expect(heroes).toHaveLength(0);
+      expect(
+        screen.getByText(/Choose Merge shades from the SVG-Edit menu/),
+      ).toBeTruthy();
+    } else {
+      expect(heroes).toHaveLength(modDetail(mod)?.before ? 2 : 1);
+    }
     for (const hero of heroes) {
       expect(hero.getAttribute("decoding")).toBe("async");
       expect(hero.closest("a")?.getAttribute("href")).toBe(
@@ -198,8 +206,10 @@ it("keeps unillustrated listings and incomplete comparisons out of search", () =
     expect(new Set(images).size).toBe(images.length);
     expect(missingFiles(images)).toEqual([]);
     expect(isModIndexable(mod)).toBe(
-      // oracle-change: A verified pair suffices. Every optional theme still needs distinct files.
-      images.length === 1 || (!!detail.verifiedInApp && images.length >= 2),
+      // oracle-change: SVG-Edit still needs verification with its catalog image alone.
+      images.length === 1
+        ? mod.id !== "svgedit-merge-shades"
+        : !!detail.verifiedInApp,
     );
   }
   expect(isModIndexable(findMod("hyperframes-linked-narration"))).toBe(false);
