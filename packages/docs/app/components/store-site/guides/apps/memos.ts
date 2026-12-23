@@ -8,6 +8,8 @@ export const memos: AppGuide = {
   title: "Memos review: can a private feed replace Apple Notes in 2027?",
   description:
     "Memos suits people who write many short notes and want them on their own machine. Keep Apple Notes if you scan paper, write by hand or share lists.",
+  intro:
+    "In Memos, a shopping list goes straight into a stream of notes, with no title or folder to choose. But what happens when someone else needs to tick off the milk?",
   edition:
     "Tested December 2026 · Memos 26.11.3 · Any browser, from a computer or server you run",
   choice: "A free, open-source stream of quick notes",
@@ -36,22 +38,22 @@ export const memos: AppGuide = {
     intro:
       "Memos is for people who jot. You type in a box, press Save and move on, and everything you’ve written sits in one stream in your browser. It’s free, but it runs on a computer or server that you look after.",
     good: [
-      "**Writing something down takes no decisions.** There’s no title to think up and no folder to choose. A note can still hold a checklist, a table or pictures, and a # turns any word into a tag.",
+      "**Writing something down takes no decisions.** There’s no title to think up and no folder to choose. A note can still hold a checklist, a table or pictures, and putting # before a word turns it into a tag.",
       "**Old notes are easy to find.** Search shows each matching note in full with your word highlighted, and the first few letters are enough. If you only remember roughly when you wrote it, look through the calendar. Apple Notes can also search the text in a scan.",
       "**You can share a note for a limited time.** Make a link that stops working after a day, a week or a month. That’s handy for showing someone a note, but not for working on it together.",
-      "**You can take everything with you.** One button saves all your notes and pictures as ordinary files in a zip. Only the person who runs the server can use it. In our Store edition the button may not save the file yet, so check that it arrived.",
+      "**You can take your notes and pictures with you.** One button saves all your notes and pictures as ordinary files in a zip. Only the person who runs the server can use it. In our Store edition the button may not save the file yet, so check that it arrived.",
     ],
     bad: [
       "**It’s a poor fit for a family list.** Other people on your server can read a shared list and comment on it, but only its writer or an admin can tick things off. An admin can also read everyone’s private notes.",
-      "**You do the upkeep.** Updates that break something are the most common complaint in the bug reports we read. Back up the database and attachments before each one, because the export leaves out accounts and settings. Our Store edition needs no setup, but it keeps your notes on one Mac.",
+      "**You do the upkeep.** Back up the database and attachments before each update, because the export leaves out accounts and settings. Our Store edition needs no setup, but it keeps your notes on one Mac.",
       "**Keep your Apple Notes for now.** We couldn’t verify a way to import them into Memos. Try it with new notes before moving your archive.",
-      "**It isn’t made for long documents.** A new server refuses any note over about 8,000 characters until you raise the limit in the settings. Even then, a stream can feel like a pile if you often go back and rework what you wrote.",
+      "**It isn’t made for long documents.** A new server refuses notes over 8 KB until you raise the limit in the settings. Even then, a stream can feel like a pile if you often go back and rework what you wrote.",
     ],
   },
   headline: "How does Memos feel next to Apple Notes?",
   body: "Apple Notes opens on folders and a list of titles. Memos opens on an empty box with your latest notes underneath, pictures and all. **You don’t name a note or pick a folder.** You type, press Save and carry on.",
   result:
-    "Add a word with a # in front, and Memos turns it into a tag in the side bar.",
+    "Add a word with a # in front, and Memos turns it into a tag in the sidebar.",
   snag: "If your notes are long documents that you return to and rework, the Memos stream can feel like a pile.",
   comparison: "Features",
   tradeoff:
@@ -133,7 +135,7 @@ export const memos: AppGuide = {
       kind: "images",
       id: "long-notes-in-memos",
       heading: "Can I write long notes in Memos?",
-      body: "Not until you change a setting. A new server accepts about 8,000 characters in a note, or a few printed pages, and Memos refuses to save anything longer. **Your text stays in the box, so nothing is lost**, but you have to shorten it or raise the limit in the settings. Do that on the first day if you write meeting notes or drafts.",
+      body: "Not until you change a setting. The default limit is 8 KB per note, about 8,000 characters of plain English. If your note is too long, **the text stays in the box** until you shorten it or raise the limit in the settings. Do that on the first day if you write meeting notes or drafts.",
       images: [
         {
           label: "Memos length limit",
@@ -177,7 +179,7 @@ export const memos: AppGuide = {
     ],
     [
       "Does Memos work on my phone?",
-      "Yes, in the phone’s browser, as long as the phone can reach the computer Memos runs on. Away from home, that takes a rented server or a private network. Other people also make phone apps for it, such as Moe Memos, which works offline. We used it only on a computer.",
+      "Yes, in the phone’s browser, as long as the phone can reach the computer Memos runs on. If that computer is off, your browser can’t reach your notes. Other people also make phone apps for it, such as Moe Memos, which works offline. We used it only on a computer.",
       "Moe Memos, a phone app made by other people",
       "https://github.com/mudkipme/MoeMemos",
     ],
@@ -189,7 +191,7 @@ export const memos: AppGuide = {
     ],
     [
       "Do Memos updates go smoothly?",
-      "Not always. One person couldn’t open Memos after skipping a version it required. Most of the update complaints we read name an older version. Back up the database and attachments, and read the upgrade guide before each update. The export button isn’t a full backup, because it leaves out accounts and settings.",
+      "Not always. One person couldn’t open Memos after skipping a version it required. Back up the database and attachments, and read the upgrade guide before each update. The export button isn’t a full backup, because it leaves out accounts and settings.",
       "Memos’s upgrade guide",
       "https://usememos.com/docs/operations/upgrade",
     ],

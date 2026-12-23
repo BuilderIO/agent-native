@@ -116,7 +116,7 @@ export const appleNotes: GuideData = {
           "https://usememos.com/docs/usage/export-import",
           "https://affine.pro/download",
         ],
-        note: "Apple Notes and AFFiNE both open many Markdown files at once. Memos documents how to restore its own backups.",
+        note: "Apple’s guide says Notes can import a folder of Markdown files. AFFiNE opened a zip of Markdown files in a browser. Memos documents how to restore its own backups.",
         tested: [1, 2],
       },
       {
