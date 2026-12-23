@@ -601,9 +601,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence:
-          "We stopped setting up a speed test after a request from dbdiagram.io’s page got a “too many requests” response, so neither has a speed grade.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed dbdiagram.io and drawDB yet.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -623,9 +622,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We stopped setting up a speed test after a request from dbdiagram.io’s page got a “too many requests” response, so neither has a speed grade.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed dbdiagram.io and drawDB yet.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2869,9 +2867,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence:
-          "We stopped setting up a speed test after a request from dbdiagram.io’s page got a “too many requests” response, so neither has a speed grade.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed dbdiagram.io and drawDB yet.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2891,9 +2888,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We stopped setting up a speed test after a request from dbdiagram.io’s page got a “too many requests” response, so neither has a speed grade.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed dbdiagram.io and drawDB yet.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
