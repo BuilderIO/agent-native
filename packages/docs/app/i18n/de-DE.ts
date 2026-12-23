@@ -312,7 +312,7 @@ const deDE = {
           "Öffne Download und wähle Print handouts. Jede A4-Seite verbindet drei Folienminiaturen mit acht linierten Zeilen pro Folie. Speichere zuerst ein PDF, um kleine Diagrammbeschriftungen zu prüfen, und drucke dann Exemplare für den Raum. Eine kurze letzte Seite behält denselben Platz zum Schreiben.",
         alt: "Zwei Handout-Seiten mit Folienminiaturen links und liniertem Platz für Notizen rechts.",
         detailAlt:
-          "Im Exportmenü von Open Slide ist über der Präsentation „Product Launch Brief“ der Befehl „Print handouts“ hervorgehoben.",
+          "Im Exportmenü von Open Slide ist über der Präsentation „Papercut Zine Fest 2027“ der Befehl „Print handouts“ hervorgehoben.",
         link: "PowerPoint-Nutzer zum Freihalten von Platz für handschriftliche Notizen",
       },
       "pdfcraft-find-blanks": {
@@ -345,7 +345,7 @@ const deDE = {
         task: "Ähnliche Füllfarben in einer SVG-Datei zusammenführen",
         workflow:
           "Wähle im SVG-Edit-Menü die Option Merge shades. Prüfe die Vorschau und entferne die Häkchen bei einfarbigen Füllungen, die getrennt bleiben sollen. Mit Merge übernimmst du die Auswahl, mit Esc brichst du ab. Einmal Rückgängig stellt alle Farbtöne wieder her.",
-        alt: "Der Dialog „Merge shades“ in SVG-Edit zeigt ähnliche Blautöne.",
+        alt: "Der Dialog „Merge shades“ in SVG-Edit fasst ähnliche Farbtöne eines May-Milton-Plakats zusammen.",
       },
       "squoosh-limit-size": {
         task: "Ein JPEG auf 200 KB komprimieren",

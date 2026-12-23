@@ -1428,7 +1428,7 @@
         "id": "openslide-loop-slides",
         "version": 1,
         "base": "94bd950352398dff9066ef6962dc7b26428fdf9b",
-        "manifest": "d933507864d067a383014ab34b447033f12e4035c439d43b7f9a71e4bc4d756d",
+        "manifest": "b7d671de7664da3c31cca5b174a7b2e632f92efd5f0b251c52a1249c69947c6b",
         "patch": "c297769eb7f963de5212afd6a68eed5effa9eae3bf1d96846c7f22f734baa08a",
         "identity": "c297769eb7f963de5212afd6a68eed5effa9eae3bf1d96846c7f22f734baa08a"
       }
@@ -1540,7 +1540,7 @@
         "id": "squoosh-choose-background",
         "version": 1,
         "base": "e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3",
-        "manifest": "0f56d7a5caefb60550cc53801acc980a68487b1141b604204a93f35121f77f64",
+        "manifest": "f0b54a8fc896b2b679b2b2f377932c5d0f85ac6dc09c07474f6db0ea94a1062a",
         "patch": "dc25a35d688c68651c12cf1b139dca8868eb77a166c1e4fc45d28a8115b58e14",
         "identity": "dc25a35d688c68651c12cf1b139dca8868eb77a166c1e4fc45d28a8115b58e14"
       }
@@ -2012,7 +2012,7 @@
         "id": "super-productivity-quick-capture",
         "version": 1,
         "base": "6b023e11b87c2e5087950ac203eea941e4d79ade",
-        "manifest": "933b26c839fbc1854a3c4b0960ca0a38eb7fa8dedbfea53b9d917ce3b11ece4d",
+        "manifest": "d49f3e058acad579082df955c4a6b522ce76325e799f912842708a08a76afcba",
         "patch": "8bedc0ce1074adf9db6072c6a30958265efbd24b3db55759dc279406ce7d0d44",
         "identity": "8bedc0ce1074adf9db6072c6a30958265efbd24b3db55759dc279406ce7d0d44"
       }
@@ -2116,7 +2116,7 @@
         "id": "univer-keep-latest",
         "version": 2,
         "base": "fbd23961232b6704a14c4ff91ab567f20d89023e",
-        "manifest": "033b240bf8dc9d9bc93dc18ee04b5c7aaf69a52094c101c2222c04bfd45ca2df",
+        "manifest": "c4ab68fce6c459807793aea025aa0001f2c406b97a871ec84f1f1370fdf0f465",
         "patch": "e72f01582dbdbbae6272a46dabf12a64a8ad1462bf5ab1658b81757e617d1223",
         "identity": "e72f01582dbdbbae6272a46dabf12a64a8ad1462bf5ab1658b81757e617d1223"
       }
@@ -2332,7 +2332,7 @@
         "id": "openslide-speaker-teleprompter",
         "version": 2,
         "base": "94bd950352398dff9066ef6962dc7b26428fdf9b",
-        "manifest": "addb4a8325c623a0e23d81ac23005fb14e520eb894779c4fd6bf9f7d86a1caa7",
+        "manifest": "ca9a40568be623896f427ce9b8eec85526a0d54b38f85e07db06874280a3d5de",
         "patch": "23908aa19fcfcde8ab6759e4e2703464e46039e8e4e12d6e6c45e8aecf2bd4bd",
         "identity": "23908aa19fcfcde8ab6759e4e2703464e46039e8e4e12d6e6c45e8aecf2bd4bd"
       }

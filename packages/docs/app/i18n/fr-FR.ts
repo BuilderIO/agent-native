@@ -315,7 +315,7 @@ const frFR = {
           "Ouvre Download et choisis Print handouts. Chaque page A4 associe trois vignettes de diapositives à huit lignes réglées par diapositive. Enregistre d'abord un PDF pour vérifier les petits libellés du graphique, puis imprime des copies pour la salle. Une dernière page courte garde le même espace pour écrire.",
         alt: "Deux pages de polycopiés avec des vignettes de diapositives à gauche et un espace réglé pour les notes à droite.",
         detailAlt:
-          "Dans le menu d’exportation d’Open Slide, la commande « Print handouts » est en surbrillance au-dessus de la présentation « Product Launch Brief ».",
+          "Dans le menu d’exportation d’Open Slide, la commande « Print handouts » est en surbrillance au-dessus de la présentation « Papercut Zine Fest 2027 ».",
         link: "Utilisateurs de PowerPoint sur l'espace laissé aux notes manuscrites",
       },
       "pdfcraft-find-blanks": {
@@ -348,7 +348,7 @@ const frFR = {
         task: "Regrouper les couleurs de remplissage presque identiques d’un SVG",
         workflow:
           "Dans le menu de SVG-Edit, choisissez Merge shades. Vérifiez l’aperçu et décochez les aplats à garder distincts. Cliquez sur Merge pour appliquer les groupes cochés ou appuyez sur Échap pour quitter sans modification. Annuler restaure toutes les nuances en une fois.",
-        alt: "La fenêtre Merge shades de SVG-Edit regroupe des nuances de bleu proches.",
+        alt: "La fenêtre Merge shades de SVG-Edit regroupe les couleurs proches d’une affiche de May Milton.",
       },
       "squoosh-limit-size": {
         task: "Compresse un JPEG pour tenir dans une limite de 200 KB",
