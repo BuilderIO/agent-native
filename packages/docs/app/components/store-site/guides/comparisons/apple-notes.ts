@@ -37,19 +37,17 @@ export const appleNotes: GuideData = {
           "https://affine.pro/download",
         ],
         note: "You run the full version of Memos yourself. The edition in our Store keeps notes on one Mac.",
-        tested: [1, 2],
       },
       {
         id: "own-server",
         name: "Keep notes on your own server",
-        values: ["unknown", "verified", "verified"],
+        values: ["unknown", "partial", "partial"],
         sources: [
           "",
-          "https://usememos.com/docs",
+          "https://github.com/BuilderIO/agent-native-desktop/blob/6ac2ceae04dee9a441ae0492efcfe989985a38af/apps/desktop/src/electron/localWeb/memos.ts#L33-L42",
           "https://docs.affine.pro/self-host-affine/features/basic-user-quota",
         ],
-        note: "AFFiNE’s own server is free for up to ten people, under its own license.",
-        tested: [1],
+        note: "The full version of Memos runs on your own server. The edition in our Store keeps notes on one Mac. AFFiNE’s server is a separate edition you install yourself. It’s free for up to ten people.",
       },
       {
         id: "shared-list",
@@ -60,8 +58,7 @@ export const appleNotes: GuideData = {
           "https://github.com/usememos/memos/issues/5994",
           "https://affine.pro/pricing",
         ],
-        note: "In Memos, people can read a shared note and comment on it. Only its writer or an admin of the server can change it. AFFiNE needs its cloud or your own server.",
-        tested: [1],
+        note: "One Memos user reported that people they shared a checklist with couldn’t tick off items. AFFiNE needs its cloud or your own server.",
       },
       {
         id: "scan",
@@ -83,7 +80,7 @@ export const appleNotes: GuideData = {
           "https://usememos.com/docs/usage/spaces",
           "https://github.com/toeverything/AFFiNE/pull/14905",
         ],
-        note: "In Memos, new notes start private, except in a shared space, where its members can see them. Whoever runs the server can read them all. AFFiNE turned down a proposal to add password-locked blocks in May 2026.",
+        note: "The person who runs a Memos server can read private notes on it. AFFiNE turned down a proposal to add password-locked blocks in May 2026.",
       },
       {
         id: "handwriting",
@@ -113,11 +110,10 @@ export const appleNotes: GuideData = {
         values: ["verified", "missing", "verified"],
         sources: [
           "https://support.apple.com/guide/notes/import-export-and-print-notes-not201900c07/mac",
-          "https://usememos.com/docs/usage/export-import",
-          "https://affine.pro/download",
+          "https://github.com/usememos/memos/blob/26.11.3/core/memoexport/reader.go#L125-L128",
+          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/frontend/core/src/desktop/dialogs/import/index.tsx#L287-L288",
         ],
-        note: "Apple Notes and AFFiNE both open many Markdown files at once. Memos documents how to restore its own backups.",
-        tested: [1, 2],
+        note: "Apple’s guide says Notes can import a folder of Markdown files. AFFiNE’s desktop app lets you select several Markdown files at once. Memos documents how to restore its own backups.",
       },
       {
         id: "save-all",
@@ -125,11 +121,10 @@ export const appleNotes: GuideData = {
         values: ["partial", "verified", "partial"],
         sources: [
           "https://support.apple.com/guide/notes/import-export-and-print-notes-not201900c07/mac",
-          "https://usememos.com/docs/usage/export-import",
+          "https://github.com/usememos/memos/blob/26.11.3/docs/design/memos-export-format.md?plain=1#L30-L72",
           "https://github.com/toeverything/AFFiNE/blob/canary/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/storage/export.tsx",
         ],
-        note: "Apple’s guide describes exporting one note at a time. Memos puts every note and picture in one zip. AFFiNE saves single pages as ordinary files. Its desktop app can back up a whole workspace, in a file of AFFiNE’s own.",
-        tested: [1],
+        note: "Apple’s guide describes exporting one note at a time. The Memos export format uses Markdown files for notes and separate files for attachments. AFFiNE saves single pages as ordinary files. Its desktop app can back up a whole workspace, in a file of AFFiNE’s own.",
       },
       {
         id: "folders",
@@ -183,7 +178,6 @@ export const appleNotes: GuideData = {
           "https://usememos.com/docs/usage/tags",
           "https://docs.affine.pro/core-concepts/elements-of-affine/doc-info",
         ],
-        tested: [1],
       },
       {
         id: "search",
@@ -195,7 +189,6 @@ export const appleNotes: GuideData = {
           "https://affine.pro/download",
         ],
         note: "Apple Notes can search text in scanned documents.",
-        tested: [1],
       },
       {
         id: "checklists",
@@ -206,7 +199,6 @@ export const appleNotes: GuideData = {
           "https://usememos.com/docs/usage/writing-markdown",
           "https://docs.affine.pro/core-concepts/elements-of-affine/blocks",
         ],
-        tested: [1, 2],
       },
       {
         id: "tables",
@@ -217,7 +209,6 @@ export const appleNotes: GuideData = {
           "https://usememos.com/docs/usage/writing-markdown",
           "https://docs.affine.pro/core-concepts/elements-of-affine/blocks",
         ],
-        tested: [1, 2],
       },
       {
         id: "pictures",
@@ -228,7 +219,6 @@ export const appleNotes: GuideData = {
           "https://usememos.com/docs/usage/attachments",
           "https://docs.affine.pro/core-concepts/elements-of-affine/blocks",
         ],
-        tested: [1, 2],
       },
     ],
   },
@@ -309,5 +299,5 @@ export const appleNotes: GuideData = {
   takeaway:
     "**Switch to Memos** if you want a private stream of notes on your own server and enjoy running one.\n\n**Switch to AFFiNE** if you use Windows or Android too, or your notes keep turning into projects.\n\n**Who should stay with Apple Notes?** Most people with an iPhone and a Mac. It’s free, it’s already there, and it scans, records and takes handwriting. We found nothing here that does all of that. If your only worry is being locked in, export your most important notes as Markdown a few times a year.",
   method:
-    "On a Mac, we timed moving between the first and last items in a 100-item sample note in Apple Notes 4.13 and Memos 26.11.3. We also imported a zip of our own Markdown files into AFFiNE in a browser.\n\nFor the file test, we imported Markdown files into Apple Notes on a Mac. Some files, including architecture.md, produced no note or error message, so we couldn’t export them for the test. For notes we could export, we edited the heading in AFFiNE’s desktop app and imported its Markdown export back into Apple Notes. We used Apple’s App Store description, its Mac import and export guide and reports from people who use Notes. Its pictures are Apple’s own.\n\nEach report is one person describing their own use. We count Hacker News comments for Apple Notes and AFFiNE. We also count Linux app store reviews for AFFiNE. Lists of bug reports are never scored, because people go there when something breaks.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
+    "For Memos we used its documentation, published code and user reports.\n\nFor the file test, we imported Markdown files into Apple Notes on a Mac. Some files, including architecture.md, produced no note or error message, so we couldn’t export them for the test. For notes we could export, we edited the heading in AFFiNE’s desktop app and imported its Markdown export back into Apple Notes. We used Apple’s App Store description, its Mac import and export guide and reports from people who use Notes. Its pictures are Apple’s own.\n\nEach report is one person describing their own use. We count Hacker News comments for Apple Notes and AFFiNE. We also count Linux app store reviews for AFFiNE. Lists of bug reports are never scored, because people go there when something breaks.",
 };
