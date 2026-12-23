@@ -81,13 +81,21 @@ async function assertOk(res: Response, label: string): Promise<void> {
   }
 }
 
-type AssetAuthorization = { authorization: string; apiKey?: string };
+type AssetAuthorization = {
+  authorization: string;
+  source: "oauth" | "legacy";
+  apiKey?: string;
+};
 
-function confirmedBuilderAuthorizationFailure(error: unknown): Error {
+function confirmedBuilderAuthorizationFailure(
+  error: unknown,
+  credentialSource: AssetAuthorization["source"],
+): Error {
   const cause = error instanceof Error ? error : new Error(String(error));
   return Object.assign(new Error(cause.message, { cause }), {
     status: 401,
     errorCode: "builder_credentials_rejected",
+    credentialSource,
   });
 }
 
@@ -111,7 +119,7 @@ async function withAssetAuthorization<T>(
     // credential) cannot change the outcome: Builder has refused the only
     // credential we hold, so the connection needs reconnecting.
     if (refreshed.authorization === auth.authorization) {
-      throw confirmedBuilderAuthorizationFailure(error);
+      throw confirmedBuilderAuthorizationFailure(error, auth.source);
     }
     held.auth = refreshed;
     try {
@@ -120,7 +128,7 @@ async function withAssetAuthorization<T>(
       if ((retryError as { status?: unknown } | null)?.status !== 401) {
         throw retryError;
       }
-      throw confirmedBuilderAuthorizationFailure(retryError);
+      throw confirmedBuilderAuthorizationFailure(retryError, refreshed.source);
     }
   }
 }
@@ -295,11 +303,12 @@ async function assetAuthorization(
     import("../server/builder-api-auth.js"),
     import("../server/builder-oauth.js"),
   ]);
-  const authorization = await auth.resolveBuilderApiAuthorization(
-    BUILDER_ASSETS_WRITE_SCOPE,
-    options,
-  );
-  if (!/^Bearer\s+btk-/i.test(authorization)) return { authorization };
+  const { authorization, source } =
+    await auth.resolveBuilderApiAuthorizationWithSource(
+      BUILDER_ASSETS_WRITE_SCOPE,
+      options,
+    );
+  if (!/^Bearer\s+btk-/i.test(authorization)) return { authorization, source };
 
   const { resolveBuilderCredentialsDetailed } =
     await import("../server/credential-provider.js");
@@ -315,17 +324,23 @@ async function assetAuthorization(
   const privateKey = credentials.privateKey?.trim();
   const publicKey = credentials.publicKey?.trim();
   if (!privateKey || !publicKey) {
-    throw new Error(
-      "Builder personal access token connection is missing its space id. Sign in to Builder.io again to continue.",
+    throw Object.assign(
+      new Error(
+        "The configured Builder upload connection is missing its space id.",
+      ),
+      { errorCode: "builder_storage_configuration" },
     );
   }
   const authorized = authorization.replace(/^Bearer\s+/i, "").trim();
   if (privateKey !== authorized) {
-    throw new Error(
-      "Builder credential scope mismatch: the connection holding the upload space is not the one authorized for this request. Sign in to Builder.io again to continue.",
+    throw Object.assign(
+      new Error(
+        "Builder credential scope mismatch: the connection holding the upload space is not the one authorized for this request.",
+      ),
+      { errorCode: "builder_storage_configuration" },
     );
   }
-  return { authorization, apiKey: publicKey };
+  return { authorization, source, apiKey: publicKey };
 }
 
 export const builderFileUploadProvider: FileUploadProvider = {
