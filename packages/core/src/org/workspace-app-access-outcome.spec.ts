@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  isWorkspaceAccessRecordFailure,
+  workspaceAppAccessFailure,
+  workspaceAccessFailureDiagnostic,
+} from "./index.js";
+import {
   describeFetchFailure,
   isWorkspaceAppAccessUnavailable,
   registryErrorDetail,
@@ -10,6 +15,49 @@ import {
 } from "./workspace-app-access-outcome.js";
 
 describe("workspace app access outcome", () => {
+  it("requires a matching 500 and either the guard or action operator code", () => {
+    const reason = "access-record-failed";
+    const guard = workspaceAppAccessUnavailableBody(
+      workspaceAppAccessUnavailable(reason),
+    );
+    const action = workspaceAppAccessFailure(reason);
+    expect(isWorkspaceAccessRecordFailure(500, guard)).toBe(true);
+    expect(isWorkspaceAccessRecordFailure(500, action)).toBe(true);
+    expect(isWorkspaceAccessRecordFailure(503, guard)).toBe(false);
+    expect(isWorkspaceAccessRecordFailure(403, action)).toBe(false);
+    expect(isWorkspaceAccessRecordFailure(500, { errorCode: reason })).toBe(
+      false,
+    );
+    expect(
+      isWorkspaceAccessRecordFailure(500, { code: action.errorCode }),
+    ).toBe(false);
+    expect(isWorkspaceAccessRecordFailure(500, reason)).toBe(false);
+    expect(isWorkspaceAccessRecordFailure(500, null)).toBe(false);
+  });
+  it("retains only allowlisted error diagnostics", () => {
+    const error = Object.assign(new Error("private payload"), {
+      code: "42P01",
+    });
+    error.name = "private user value";
+    expect(workspaceAccessFailureDiagnostic(error)).toEqual({
+      kind: "Error",
+      databaseCode: "42P01",
+    });
+    error.code = "secret";
+    expect(workspaceAccessFailureDiagnostic(error)).toEqual({ kind: "Error" });
+    expect(workspaceAccessFailureDiagnostic("private value")).toEqual({
+      kind: "NonError",
+    });
+    const unreadable = Object.defineProperty(new Error(), "code", {
+      get() {
+        throw new Error("secret");
+      },
+    });
+    expect(workspaceAccessFailureDiagnostic(unreadable)).toEqual({
+      kind: "UnreadableError",
+    });
+  });
+
   it("tells an unavailable outcome apart from a verdict", () => {
     const outcome = workspaceAppAccessUnavailable("registry-timeout");
 
@@ -35,6 +83,24 @@ describe("workspace app access outcome", () => {
       upstreamStatus: 401,
       audience: "https://workspace.example.test/dispatch",
       detail: "Unauthorized",
+    });
+  });
+
+  it("keeps operator faults distinct from retryable failures", () => {
+    const outcome = workspaceAppAccessUnavailable("access-record-failed");
+    expect(workspaceAppAccessFailure(outcome.reason)).toEqual({
+      statusCode: 500,
+      errorCode: "workspace_app_access_record_failed",
+      message: "Workspace app access records require administrator attention.",
+    });
+    expect(workspaceAppAccessUnavailableBody(outcome)).toEqual({
+      code: "access-record-failed",
+      error: "Workspace app access records require administrator attention.",
+    });
+    expect(workspaceAppAccessFailure("local-access-lookup-failed")).toEqual({
+      statusCode: 503,
+      errorCode: "workspace_app_access_unavailable",
+      message: WORKSPACE_APP_ACCESS_UNAVAILABLE_MESSAGE,
     });
   });
 
