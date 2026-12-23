@@ -206,7 +206,7 @@ export const googleSheets: GuideData = {
     ],
     [
       "Which computers do they run on?",
-      "Google Sheets runs in any modern browser and has apps for iPhone and Android. GridCraft has desktop apps for Windows, Mac and Linux. Our Store installs its web version. Univer Sheets is made for the browser, and the version in our Store is a Mac app.",
+      "Google Sheets runs in any modern browser and has apps for iPhone and Android. GridCraft has desktop apps for Windows, Mac and Linux. Agent-Native installs its web version. Univer Sheets is made for the browser, and the Agent-Native version is a Mac app.",
       "Get Univer Sheets",
       "/apps/store/univer/",
     ],

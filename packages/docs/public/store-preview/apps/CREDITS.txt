@@ -1,4 +1,4 @@
-App Store screenshot credits
+App screenshot credits
 
 These WebP files show product interfaces. Names and third-party marks belong to
 their respective owners and identify the pictured software. No endorsement is implied.
@@ -1363,7 +1363,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Syncthing (MPL-2.0), copyright (c) the Syncthing Authors. Syncthing is a trademark of its authors.
-The Store icon is original Agent-Native artwork (a folder with exchange arrows). It does not use the
+The icon in Apps & Mods is original Agent-Native artwork (a folder with exchange arrows). It does not use the
 Syncthing logo, which its maintainers ask commercial apps to avoid.
 Agent-Native downloads and runs the published release binary unchanged: https://github.com/syncthing/syncthing/releases/tag/v2.2.0
 The Source Code Form of Syncthing is available at https://github.com/syncthing/syncthing/tree/v2.2.0 and its license text at
@@ -2152,13 +2152,13 @@ The GNU Affero General Public License v3 text appears above under "Readest and d
 
 Immich, https://immich.app/
 Immich gallery and mod screenshots show the local v3.4.3 web app with generated sample images.
-The Store app and mod icons are original Agent-Native artwork.
+The app and mod icons are original Agent-Native artwork.
 
 MuseScore Studio 4.7.8, https://github.com/musescore/MuseScore (GPL-3.0-only)
 musescore.webp: Captured from the verified official Apple silicon MuseScore 4.app
   with a blank score (--session-type start-with-new).
 musescore-2.webp: Captured from MuseScore 4.app rendering a synthetic MusicXML/MSCZ
-  piano etude fixture inside an isolated Store profile.
+  piano etude fixture inside an isolated Agent-Native profile.
 MuseScore Studio icon extracted at 256px from Contents/Resources/AppIcon.icns of
   MuseScore-Studio-4.7.8.261202124.dmg.
 
@@ -2166,7 +2166,7 @@ Helio 3.18, https://github.com/helio-fm/helio-sequencer (GPL-3.0-only)
 helio.webp: Captured from the verified official Apple silicon Helio.app scale picker
   with the Custom scale mod enabled (Studio Blues scale in Documents/Helio/scales.json).
 helio-2.webp: Captured from Helio.app after applying Studio Blues to a synthetic piano
-  roll project and reopening it from the isolated Store profile.
+  roll project and reopening it from the isolated Agent-Native profile.
 Helio icon extracted at 256px from Contents/Resources/Icon.icns of helio-3.18.dmg.
 
 Audacity 4.0.2, https://github.com/audacity/audacity (GPL-3.0-only)
@@ -2186,7 +2186,7 @@ profile, account, or private project data was used.
 
 CodeEdit (https://github.com/CodeEditApp/CodeEdit)
 Compositor (https://github.com/robbietilton/Compositor)
-The editor previews for these apps show their Desktop Store mods in use with sample files.
+The editor previews for these apps show their mods from Apps & Mods in use with sample files.
 Product names and marks belong to their respective owners.
 
 Lapce (Apache-2.0), copyright Lapce contributors.

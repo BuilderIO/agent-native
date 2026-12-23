@@ -75,7 +75,7 @@ export const excelAlternatives: AlternativesGuide = {
       slides: [],
       review: {
         intro:
-          "**GridCraft puts the ribbon above the formula bar and the sheet tabs at the bottom**, just like Excel. Our Store installs the web version, which runs on your computer. We timed the separate Mac app.",
+          "**GridCraft puts the ribbon above the formula bar and the sheet tabs at the bottom**, just like Excel. Agent-Native installs the web version, which runs on your computer. We timed the separate Mac app.",
         good: [
           "**It goes well past the basics.** Our PivotTable in GridCraft’s Mac app matched Excel’s totals. GridCraft’s documentation also lists Flash Fill and Forecast Sheet.",
           "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",
@@ -133,7 +133,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "Will GridCraft keep the macros in my file?",
-            a: "GridCraft’s command-line tool kept the macros in the files we edited. That result doesn’t tell us what the web version in our Store or the desktop app will save. **Keep the original workbook.**",
+            a: "GridCraft’s command-line tool kept the macros in the files we edited. That result doesn’t tell us what the web version in Apps & Mods or the desktop app will save. **Keep the original workbook.**",
             sources: [
               [
                 "GridCraft’s file format notes",
@@ -341,7 +341,7 @@ export const excelAlternatives: AlternativesGuide = {
       slides: [],
       review: {
         intro:
-          "Univer Sheets is **mostly a building block for developers**, who can fit its code into their own product. The version in our Store runs as an app of its own.",
+          "Univer Sheets is **mostly a building block for developers**, who can fit its code into their own product. The Agent-Native version runs as an app of its own.",
         good: [
           "**You can shape it around your own product.** Write a plugin, add a mod or change the source.",
           "**Everyday tools are built in.** Univer lists formulas, sorting and filtering in the free edition. A free mod adds a one-time summary by group.",
@@ -361,8 +361,8 @@ export const excelAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can you use Univer Sheets without writing code?",
-            a: "Yes. The version in our Store opens as an ordinary app and saves each edit on your Mac. It suits sheets you start from scratch.",
-            sources: [["Univer Sheets in our Store", "/apps/store/univer/"]],
+            a: "Yes. The Agent-Native version opens as an ordinary app and saves each edit on your Mac. It suits sheets you start from scratch.",
+            sources: [["Univer Sheets in Apps & Mods", "/apps/store/univer/"]],
           },
           {
             q: "What does the paid version of Univer add?",

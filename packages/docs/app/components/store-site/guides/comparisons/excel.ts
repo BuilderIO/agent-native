@@ -182,7 +182,7 @@ export const excel: GuideData = {
     summary:
       "All three apps ran the same jobs on the same workbook, one after another, and the order changed every round. We checked that each result was correct before counting its time.",
     method:
-      "December 22, 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0 and LibreOffice 26.8.3. The workbook has 120,000 rows and about 600,000 formulas. Our Store installs GridCraft’s web version. Scripts gave every command in the Mac apps. The times leave out how long a command takes to reach each app. Any app within a tenth of a second of the fastest gets full credit. We chose this rule about small differences after these runs. Without it, Excel would get a D and LibreOffice Calc a C. GridCraft would still get a D.",
+      "December 22, 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0 and LibreOffice 26.8.3. The workbook has 120,000 rows and about 600,000 formulas. Agent-Native installs GridCraft’s web version. Scripts gave every command in the Mac apps. The times leave out how long a command takes to reach each app. Any app within a tenth of a second of the fastest gets full credit. We chose this rule about small differences after these runs. Without it, Excel would get a D and LibreOffice Calc a C. GridCraft would still get a D.",
     source:
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/excel/speed.md",
     gradeNotes: {

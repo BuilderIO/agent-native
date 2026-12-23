@@ -141,7 +141,7 @@ const deDE = {
       "Öffne die DMG-Datei, ziehe Agent-Native in den Programme-Ordner und starte es dort. Mit Set up later und Start without an agent überspringst du die Einrichtung.",
     open: "FigCraft öffnen",
     openBody:
-      "Suche im App Store nach FigCraft und wähle Get. Öffne es über My Apps, erstelle eine Datei und zeichne ein Rechteck.",
+      "Öffne Apps & Mods (in älteren Versionen „Store“), suche nach FigCraft und wähle Get. Öffne es über My Apps, erstelle eine Datei und zeichne ein Rechteck.",
     save: "Speichern und erneut öffnen",
     saveBody:
       "Drücke ⌘S, wähle einen Ordner und bestätige mit Speichern. Nach einem Abbruch drücke erneut ⌘S. Schließe die Datei und prüfe deine Zeichnung über File → Open.",
@@ -168,7 +168,7 @@ const deDE = {
         "Mods geben einer App neue Funktionen oder ändern ihr Aussehen. Hol dir unten einen Mod oder sag deinem KI-Agenten, was du möchtest.",
       all: "Alle",
       title: "Mods ändern, wie eine App aussieht und funktioniert",
-      body: "Füge einen Mod hinzu, den jemand anderes erstellt hat, oder beschreibe die gewünschte Änderung und lass sie von deinem Agenten umsetzen. Du kannst einen Mod jederzeit entfernen oder deinen eigenen mit anderen teilen. Mods funktionieren mit vielen der kostenlosen Open-Source-Apps im Store.",
+      body: "Füge einen Mod hinzu, den jemand anderes erstellt hat, oder beschreibe die gewünschte Änderung und lass sie von deinem Agenten umsetzen. Du kannst einen Mod jederzeit entfernen oder deinen eigenen mit anderen teilen. Mods funktionieren mit vielen der kostenlosen Open-Source-Apps in Apps & Mods.",
       developers:
         "Für Entwickler ist es wie ein Paketmanager für Änderungen am Quellcode einer App.",
       guide: "So funktionieren Mods",
@@ -731,7 +731,7 @@ const deDE = {
         "Warum sich Figma-Nutzer eine Werkzeugleiste am oberen Rand wünschen",
       host: "Eine Mod für {{app}}",
     },
-    storeName: "Store",
+    storeName: "Apps & Mods",
     discover: "Entdecken",
     openInApp: "In der App öffnen",
     openInAgentNative: "In Agent-Native öffnen",
@@ -3196,13 +3196,13 @@ const deDE = {
     getVia: "Über Agent-Native laden",
     standard: "Lieber die Standardversion?",
     downloadFrom: "Von {{host}} herunterladen",
-    openListing: "{{app}} im Store ansehen",
+    openListing: "Seite von {{app}} ansehen",
     backHere: "Komm dann hierher zurück.",
     chooseInstaller: "Installationsprogramm wählen",
     openInstaller: "Agent-Native installieren",
     continueApp: "Mit {{app}} fortfahren",
     returnHere:
-      "Wähle im Store auf der Seite von {{app}} „Laden“, um die App zu installieren.",
+      "Wähle auf der Seite von {{app}} „Laden“, um die App zu installieren.",
     openApp: "{{app}} in Agent-Native öffnen",
     otherDownloads: "Weitere Downloads",
     chooseMac:
@@ -3220,7 +3220,7 @@ const deDE = {
     emailLimit: "Zu viele Anfragen. Bitte versuche es später erneut.",
     emailAddress: "E-Mail-Adresse",
     afterInstall: "Nach der Installation",
-    findApp: "{{app}} im Store finden",
+    findApp: "{{app}} in Apps & Mods finden",
     notAvailable: "Nicht verfügbar",
     cached: "Gespeicherte Version {{version}}.",
     getNotified: "Benachrichtigen lassen",
@@ -3857,7 +3857,7 @@ const deDE = {
     intro:
       "Installiere kostenlose Open-Source-Apps und ändere sie mit deinem eigenen KI-Agent oder mit Mods aus der Community.",
     explore: "Apps entdecken",
-    heroVideo: "Agent-Native Desktop mit dem Store neben einem Agent-Chat",
+    heroVideo: "Agent-Native Desktop mit Apps & Mods neben einem Agent-Chat",
     frictionTitle: "Mach die App zu deiner. Halte sie aktuell.",
     frictionBody:
       "KI-Agents können den Code bearbeiten, aber Einrichtung, Builds und Updates bleiben an dir hängen.",
@@ -3875,8 +3875,7 @@ const deDE = {
     pick: "Auswählen",
     prompt: "Beschreiben",
     use: "Nutzen",
-    appsTitle:
-      "Ein ganzer Store voller kostenloser, unbegrenzt anpassbarer Apps.",
+    appsTitle: "Kostenlose, unbegrenzt anpassbare Apps.",
     appsBody:
       "Skizziere einen Entwurf, bearbeite Fotos, schreibe Code oder surfe im Web.",
     subscriptionTitle: "Nutze dein bestehendes Abo",

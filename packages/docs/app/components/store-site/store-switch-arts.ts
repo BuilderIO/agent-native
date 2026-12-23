@@ -33,7 +33,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       comfyui: {
         fit: "Build a reusable image recipe on your Mac.",
         detail:
-          "In the Store edition, open start-here-no-model.json under Workflows and run it. You’ll see a solid color inverted in the preview. To generate images from text, supply a compatible model. Keep the seed fixed while you change the prompt, then try a new seed with the same words.",
+          "In the Agent-Native version, open start-here-no-model.json under Workflows and run it. You’ll see a solid color inverted in the preview. To generate images from text, supply a compatible model. Keep the seed fixed while you change the prompt, then try a new seed with the same words.",
       },
     },
     notes: [
@@ -80,7 +80,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   autocad: {
-    lead: "Ask for a **DXF copy** before moving a floor plan to CADCraft. The Store edition can’t open or save DWG. If the electrical layout lives in a separate drawing, check that the sender included it before you start revising the plan.",
+    lead: "Ask for a **DXF copy** before moving a floor plan to CADCraft. The Agent-Native version can’t open or save DWG. If the electrical layout lives in a separate drawing, check that the sender included it before you start revising the plan.",
     options: {
       cadcraft: {
         fit: "Draw and dimension a 2D plan.",
@@ -92,7 +92,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Which DWG version?", // i18n-ignore: English editorial edition only.
         detail:
-          "The native CADCraft app supports DWG. The web edition in the Store requires DXF. Confirm which format your contractor accepts before you edit the plan.",
+          "The native CADCraft app supports DWG. The Agent-Native version is the web edition and requires DXF. Confirm which format your contractor accepts before you edit the plan.",
         label: "CADCraft’s file version table", // i18n-ignore: English editorial edition only.
         url: "https://github.com/storytold/cadcraft/blob/8c0f7658a3cadea9c9b303bd1cc80b5108328bc6/docs/file-format-parity.md#L66-L85",
       },

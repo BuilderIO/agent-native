@@ -37,7 +37,7 @@ export const manus: GuideData = {
         id: "schedules",
         name: "Run work on a schedule",
         values: ["verified", "partial"],
-        note: "The free Manus plan allows two schedules. OpenClaw from its own site can run scheduled tasks. The Store edition has schedules turned off.",
+        note: "The free Manus plan allows two schedules. OpenClaw from its own site can run scheduled tasks. The Agent-Native version has schedules turned off.",
         sources: [
           "https://manus.im/docs/automations",
           "https://github.com/BuilderIO/agent-native-desktop/blob/6ac2ceae04dee9a441ae0492efcfe989985a38af/apps/desktop/src/electron/localWeb/openclaw.ts#L93-L95",
@@ -87,7 +87,7 @@ export const manus: GuideData = {
         id: "chat-apps",
         name: "Take requests from chat apps",
         values: ["verified", "partial"],
-        note: "Manus takes requests from Telegram, Slack and email. OpenClaw from its own site can take requests from chat apps. The Store edition has chat apps turned off.",
+        note: "Manus takes requests from Telegram, Slack and email. OpenClaw from its own site can take requests from chat apps. The Agent-Native version of OpenClaw has chat apps turned off.",
         sources: [
           "https://manus.im/blog/manus-agents-telegram",
           "https://github.com/BuilderIO/agent-native-desktop/blob/6ac2ceae04dee9a441ae0492efcfe989985a38af/apps/desktop/src/electron/localWeb/openclaw.ts#L93-L95",
@@ -126,7 +126,7 @@ export const manus: GuideData = {
     ],
   },
   gridIntro:
-    "OpenClaw’s Features and Overall grades went from an A to a B because the edition Get installs has schedules and chat apps turned off. OpenClaw from its own site has both.\n\n**You lose the finished product more than the abilities.** Manus wraps research, slides, websites and hosting in one place. OpenClaw matches most of the underlying skills, and adds local models and a longer list of chat apps, but you put the pieces together.\n\n**The version of OpenClaw in the Agent-Native Store is simpler.** It runs when you ask, with schedules and chat apps turned off. For a report that arrives every morning, install OpenClaw from its own site on a computer that stays on.",
+    "OpenClaw’s Features and Overall grades went from an A to a B because the edition Get installs has schedules and chat apps turned off. OpenClaw from its own site has both.\n\n**You lose the finished product more than the abilities.** Manus wraps research, slides, websites and hosting in one place. OpenClaw matches most of the underlying skills, and adds local models and a longer list of chat apps, but you put the pieces together.\n\n**The Agent-Native version of OpenClaw is simpler.** It runs when you ask, with schedules and chat apps turned off. For a report that arrives every morning, install OpenClaw from its own site on a computer that stays on.",
   feedback: [
     {
       name: "Manus",
@@ -214,5 +214,5 @@ export const manus: GuideData = {
   takeaway:
     "**Switch to OpenClaw** if you’re comfortable setting up software, want small recurring chores done cheaply, or need the model and files to stay on your own machine.\n\n**Stay with Manus** if you want polished reports, slides or websites with no setup, or work that carries on after you close your laptop.\n\nIf your main problem is running out of credits, try the same job in OpenClaw with a low-cost model before you cancel.",
   method:
-    "We removed the Development grade for Manus because its update list leaves out the years, so we couldn’t tell which releases counted.\n\nWe checked features and prices on each maker’s own pages and checked the Store edition’s settings in its public code. The pictures of Manus and OpenClaw come from their makers.\n\nFeature score. Manus earned 11 of 12 points and OpenClaw earned 10. OpenClaw gets half credit for schedules and chat apps because the edition we offer turns both off.\n\nUser feedback. We used Hacker News reports for both assistants. Neither had the 40 reports needed for a grade.\n\nOpenClaw published a release in each of the last 12 full months.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse helped sort user reports. Their makers, Anthropic, OpenAI, Google and Meta, all offer AI assistants that compete with Manus and OpenClaw.",
+    "We removed the Development grade for Manus because its update list leaves out the years, so we couldn’t tell which releases counted.\n\nWe checked features and prices on each maker’s own pages and checked the Agent-Native version’s settings in its public code. The pictures of Manus and OpenClaw come from their makers.\n\nFeature score. Manus earned 11 of 12 points and OpenClaw earned 10. OpenClaw gets half credit for schedules and chat apps because the edition we offer turns both off.\n\nUser feedback. We used Hacker News reports for both assistants. Neither had the 40 reports needed for a grade.\n\nOpenClaw published a release in each of the last 12 full months.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse helped sort user reports. Their makers, Anthropic, OpenAI, Google and Meta, all offer AI assistants that compete with Manus and OpenClaw.",
 };

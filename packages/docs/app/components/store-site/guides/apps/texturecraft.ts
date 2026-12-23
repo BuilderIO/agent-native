@@ -264,7 +264,7 @@ export const texturecraft: AppGuide = {
     ],
     [
       "Will I lose my work if TextureCraft crashes?",
-      "**Save copies as you work.** The Store installs the web edition of 0.7.3. The makers describe a choice of recovery copies in 0.7.4. We haven’t tested recovery.",
+      "**Save copies as you work.** Agent-Native installs the web edition of 0.7.3. The makers describe a choice of recovery copies in 0.7.4. We haven’t tested recovery.",
       "TextureCraft 0.7.4 release notes",
       "https://github.com/storytold/texturecraft/releases/tag/v0.7.4",
     ],

@@ -171,9 +171,9 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       slides: [],
       review: {
         intro:
-          "Univer Sheets is **mostly for developers building their own product**. The version in our Store runs as an app of its own.",
+          "Univer Sheets is **mostly for developers building their own product**. The Agent-Native version runs as an app of its own.",
         good: [
-          "**You can shape it around your own product.** Write a plugin, change the source or add a mod, a small extension from our Store.",
+          "**You can shape it around your own product.** Write a plugin, change the source or add a mod, a small extension from Apps & Mods.",
           "**Everyday tools are free.** Univer lists formulas, sorting, filtering and comments in the free edition. The Quick pivot mod makes a one-time summary by group. Run it again when the numbers change.",
         ],
         bad: [
@@ -203,8 +203,8 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           },
           {
             q: "Can you use Univer Sheets without writing code?",
-            a: "Yes. The version in our Store opens as an ordinary app and saves each edit on your Mac. It suits sheets you start from scratch.",
-            sources: [["Univer Sheets in our Store", "/apps/store/univer/"]],
+            a: "Yes. The Agent-Native version opens as an ordinary app and saves each edit on your Mac. It suits sheets you start from scratch.",
+            sources: [["Univer Sheets in Apps & Mods", "/apps/store/univer/"]],
           },
           {
             q: "Can you try Univer’s live editing before paying?",

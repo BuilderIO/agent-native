@@ -71,7 +71,7 @@ const recommendations: Record<string, string> = {
     "Choose Squoosh for a photo that **must stay on your device**. TinyPNG accepts a batch in one upload.",
   word: "Keep a contract in Word if a reviewer may need to **reject a deleted table row**. One reviewer reported losing revisions inside tables. WordCraft works for comparing separate DOCX drafts offline.",
   excel:
-    "Move a budget to GridCraft if you mainly update figures and recalculate totals in an XLSX file. Keep **macro-driven reports** in Excel. The Store edition of GridCraft downloads an XLSX copy without the VBA code.",
+    "Move a budget to GridCraft if you mainly update figures and recalculate totals in an XLSX file. Keep **macro-driven reports** in Excel. The Agent-Native version of GridCraft downloads an XLSX copy without the VBA code.",
   "google-sheets":
     "Univer Sheets matched Google Sheets on **all eight order totals**. Use it for a private copy of a budget. Stay in Google Sheets for a live price list, a record of who changed a figure or an Excel file you need to return.",
   powerpoint:

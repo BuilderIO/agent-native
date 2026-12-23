@@ -63,7 +63,7 @@ const featureIntros: Partial<Record<string, string>> = {
   photoshop:
     "All three editors let you **blend layers, paint masks and adjust contrast**. The bigger differences show up on the next revision. PhotoCraft can send editable text back to Photoshop, while Compositor turns it into pixels and leaves adjustment layers out of the PSD. If you process a shoot with **Photoshop actions and plug-ins**, check those first. PhotoCraft can run some actions, but it can’t load your Photoshop plug-ins.",
   figma:
-    "All three editors let you **reuse components**. For a clickable prototype you can send offline, choose FigCraft. For **live editing and a hosted team library**, choose Figma. The FigCraft and OpenPencil columns cover the Store editions.",
+    "All three editors let you **reuse components**. For a clickable prototype you can send offline, choose FigCraft. For **live editing and a hosted team library**, choose Figma. The FigCraft and OpenPencil columns cover the Agent-Native versions.",
   miro: "For **live workshops**, Miro has the widest range of tools. Excalidraw is a good fit for **sketching together**, while Mermaid keeps **diagrams editable as text**.",
   "vs-code":
     "Every editor here has **Git tools and a terminal**. The bigger differences are in **extensions, debugging and remote work**. Check the tools you rely on before moving a project.",
@@ -206,7 +206,7 @@ const reports: Partial<Record<string, Report>> = {
         "Shared libraries",
         "missing",
         "verified",
-        "Store FigCraft can’t link a local library or connect to a library server. Figma hosts team libraries on eligible plans.",
+        "The Agent-Native version of FigCraft can’t link a local library or connect to a library server. Figma hosts team libraries on eligible plans.",
         storeEditions,
         libraries,
       ],
@@ -224,7 +224,7 @@ const reports: Partial<Record<string, Report>> = {
         "Live collaboration",
         "missing",
         "verified",
-        "Figma lets teammates edit the same file together. Store FigCraft can’t host or join a live session.",
+        "Figma lets teammates edit the same file together. The Agent-Native version of FigCraft can’t host or join a live session.",
         storeEditions,
         sharing,
       ],

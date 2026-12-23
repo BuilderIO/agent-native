@@ -81,7 +81,7 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Open an existing DWG",
-        "Ask the sender to export a DXF copy for the Store edition",
+        "Ask the sender to export a DXF copy for the Agent-Native version",
         "Use External References to find any missing linked drawings",
       ],
       [
@@ -121,7 +121,7 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Adjust a finish",
-        "Change wear in the original MaterialCraft graph. Store TextureCraft can’t adjust its sliders",
+        "Change wear in the original MaterialCraft graph. The Agent-Native version of TextureCraft can’t adjust its sliders",
         "Adjust the material on a fill layer",
       ],
       [

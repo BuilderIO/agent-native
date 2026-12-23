@@ -100,7 +100,7 @@ export const lightcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "In LightCraft for Mac, pick two photos, open Compare and zoom in. **Both move together, so you see the same detail in each.** Flagging a favorite can leave both photos selected. Click just the one you want before exporting. In the Store’s edition, the optional Blink Compare mod switches between the two shots at the same zoom.",
+            "In LightCraft for Mac, pick two photos, open Compare and zoom in. **Both move together, so you see the same detail in each.** Flagging a favorite can leave both photos selected. Click just the one you want before exporting. In the Agent-Native version, the optional Blink Compare mod switches between the two shots at the same zoom.",
           ],
         },
         {
@@ -246,7 +246,7 @@ export const lightcraft: AppGuide = {
     [
       "Which edition of LightCraft does Get install?",
       "Get installs LightCraft 0.22.0 for the web. In that edition, no file picker appeared when we chose Import Lightroom Catalog or Import Profiles & Presets. For the Mac app, download LightCraft from its makers. Our three heath pictures show the Mac app.",
-      "How the Store version differs",
+      "How the Agent-Native version differs",
       "https://www.agent-native.com/apps/alternatives/lightroom/",
     ],
   ],

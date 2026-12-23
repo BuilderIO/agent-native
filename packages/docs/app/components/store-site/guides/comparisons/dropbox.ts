@@ -232,7 +232,7 @@ export const dropbox: GuideData = {
     ],
   ],
   takeaway:
-    "Stay with Dropbox if clients open your links, you work from borrowed computers, or you want deleted files rescued without thinking about it.\n\nSwitch to Syncthing if it’s mostly you and your own computers, privacy matters to you, and something at home can stay on.\n\nLook at Nextcloud if you want links and an online copy, and can run a server yourself. It isn’t in our Store and we haven’t graded it.\n\nUse both if that sounds like most of your files but not all of them. **A free Dropbox account for links, with Syncthing for the heavy folders, can end the subscription without ending the convenience.**",
+    "Stay with Dropbox if clients open your links, you work from borrowed computers, or you want deleted files rescued without thinking about it.\n\nSwitch to Syncthing if it’s mostly you and your own computers, privacy matters to you, and something at home can stay on.\n\nLook at Nextcloud if you want links and an online copy, and can run a server yourself. It isn’t in Apps & Mods and we haven’t graded it.\n\nUse both if that sounds like most of your files but not all of them. **A free Dropbox account for links, with Syncthing for the heavy folders, can end the subscription without ending the convenience.**",
   method:
     "We removed Dropbox’s Development grade because we couldn’t confirm whether its file sync app changed in July, August or September.\n\nLast updated December 2026. We based the feature table on Syncthing’s documentation and Dropbox’s help and pricing pages. We drew on user reports for what happens when devices are offline or two people edit the same file.",
 };

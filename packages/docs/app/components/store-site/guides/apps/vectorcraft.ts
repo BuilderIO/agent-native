@@ -163,7 +163,7 @@ export const vectorcraft: AppGuide = {
     ],
     [
       "What about Inkscape?",
-      "It's a well-known free choice with a long history and its own way of doing things. This guide covers apps you can get and change through our Store.",
+      "It's a well-known free choice with a long history and its own way of doing things. This guide covers apps you can get and change in Apps & Mods.",
       "Inkscape",
       "https://inkscape.org/",
     ],

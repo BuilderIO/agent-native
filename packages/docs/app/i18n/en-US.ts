@@ -143,7 +143,7 @@ const enUS = {
       "Open the downloaded DMG, drag Agent-Native to Applications and open it there. To skip setup, choose Set up later, then Start without an agent.",
     open: "Open FigCraft",
     openBody:
-      "In App Store, find FigCraft and choose Get. Open it from My Apps, create a file and draw a rectangle.",
+      "Open Apps & Mods (called Store in older versions), find FigCraft and choose Get. Open it from My Apps, create a file and draw a rectangle.",
     save: "Save and reopen",
     saveBody:
       "Press ⌘S, choose a folder and confirm Save. If you cancel, press ⌘S again. Close the file and use File → Open to check your drawing.",
@@ -170,7 +170,7 @@ const enUS = {
         "Mods add features to an app or change how it looks. Get one below, or tell your AI agent what you want.",
       all: "All",
       title: "Mods change how an app looks and works",
-      body: "Add a mod someone else made, or describe a change and have your agent make it. Remove a mod any time, or share your own with others. Mods work with many of the free, open-source apps in the Store.",
+      body: "Add a mod someone else made, or describe a change and have your agent make it. Remove a mod any time, or share your own with others. Mods work with many of the free, open-source apps in Apps & Mods.",
       developers:
         "For developers, it’s like a package manager for edits to an app’s source code.",
       guide: "How mods work",
@@ -725,7 +725,7 @@ const enUS = {
       toolbarDiscussion: "Why Figma users asked for a top toolbar",
       host: "A mod for {{app}}",
     },
-    storeName: "Store",
+    storeName: "Apps & Mods",
     discover: "Discover",
     openInApp: "Open in app",
     openInAgentNative: "Open in Agent-Native",
@@ -3143,7 +3143,7 @@ const enUS = {
     chooseInstaller: "Choose an installer",
     openInstaller: "Install Agent-Native",
     continueApp: "Continue with {{app}}",
-    returnHere: "Choose Get on the {{app}} Store page to install it.",
+    returnHere: "Choose Get on the {{app}} page to install it.",
     openApp: "Open {{app}} in Agent-Native",
     otherDownloads: "Other downloads",
     chooseMac:
@@ -3160,7 +3160,7 @@ const enUS = {
     emailLimit: "Too many requests. Please try again later.",
     emailAddress: "Email address",
     afterInstall: "After installation",
-    findApp: "Find {{app}} in the Store",
+    findApp: "Find {{app}} in Apps & Mods",
     notAvailable: "Unavailable",
     cached: "Showing saved version {{version}}.",
     getNotified: "Get notified",
@@ -3795,7 +3795,8 @@ const enUS = {
     intro:
       "Install free, open-source apps and change them with your own AI agent, or with mods from the community.",
     explore: "Explore apps",
-    heroVideo: "Agent-Native Desktop with the Store open beside an agent chat",
+    heroVideo:
+      "Agent-Native Desktop with Apps & Mods open beside an agent chat",
     frictionTitle: "Make it yours. Keep it up to date.",
     frictionBody:
       "AI agents can edit the code, but the setup, builds, and updates are still on you.",
@@ -3813,7 +3814,7 @@ const enUS = {
     pick: "Pick",
     prompt: "Prompt",
     use: "Use",
-    appsTitle: "A whole store of free, infinitely customizable apps.",
+    appsTitle: "Free, infinitely customizable apps.",
     appsBody: "Sketch a design, edit photos, write code or browse the web.",
     subscriptionTitle: "Use your existing subscription",
     subscriptionBody:

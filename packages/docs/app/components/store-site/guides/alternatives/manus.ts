@@ -5,7 +5,7 @@ export const manusAlternatives: AlternativesGuide = {
   slug: "manus",
   lead: "Manus says it can keep working on a research job in the cloud while your laptop is closed. **OpenClaw** runs on a computer you choose, so you decide which machine stays on.",
   overview:
-    "**Manus shows how to edit slides** before downloading a presentation. **OpenClaw’s guide explains how to schedule recurring work** on a computer you manage. The Agent-Native Store edition leaves out schedules and chat apps.",
+    "**Manus shows how to edit slides** before downloading a presentation. **OpenClaw’s guide explains how to schedule recurring work** on a computer you manage. The Agent-Native version leaves out schedules and chat apps.",
   original: {
     intro:
       "Manus is a hosted assistant. Its guide shows it planning a job and working through it on a cloud computer.",

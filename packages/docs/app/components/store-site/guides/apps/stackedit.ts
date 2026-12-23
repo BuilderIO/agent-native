@@ -171,9 +171,9 @@ export const stackedit: AppGuide = {
       "https://stackedit.io/",
     ],
     [
-      "What’s different about StackEdit in the Agent-Native Store?",
+      "What’s different about the Agent-Native version of StackEdit?",
       "Two optional add-ons, called mods, let you paste spreadsheet cells as a table and find broken links to headings.",
-      "StackEdit in our Store",
+      "StackEdit in Apps & Mods",
       "https://www.agent-native.com/apps/store/stackedit/",
     ],
   ],

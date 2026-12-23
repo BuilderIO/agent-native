@@ -132,7 +132,7 @@ const jaJP = {
       "ダウンロードした DMG を開き、Agent-Native を「アプリケーション」にドラッグして起動します。設定を省くには Set up later、Start without an agent の順に選びます。",
     open: "FigCraft を開く",
     openBody:
-      "App Store で FigCraft を探して Get を選びます。My Apps から開き、新規ファイルに長方形を描きます。",
+      "「アプリと Mod」（以前のバージョンでは「ストア」）を開き、FigCraft を探して Get を選びます。My Apps から開き、新規ファイルに長方形を描きます。",
     save: "保存して開き直す",
     saveBody:
       "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。",
@@ -159,7 +159,7 @@ const jaJP = {
         "Mod はアプリに機能を加えたり、見た目を変えたりします。下から選んで入手するか、変えたいことを AI エージェントに伝えてください。",
       all: "すべて",
       title: "Mod でアプリの見た目や動作を変えられます",
-      body: "ほかの人が作った Mod を追加することも、変えたい点を説明してエージェントに作ってもらうこともできます。Mod はいつでも削除でき、自分の Mod を共有してほかの人に使ってもらうこともできます。Mod は、ストアにある無料のオープンソースアプリの多くで使えます。",
+      body: "ほかの人が作った Mod を追加することも、変えたい点を説明してエージェントに作ってもらうこともできます。Mod はいつでも削除でき、自分の Mod を共有してほかの人に使ってもらうこともできます。Mod は、「アプリと Mod」にある無料のオープンソースアプリの多くで使えます。",
       developers:
         "開発者向けに言えば、アプリのソースコードの変更を扱うパッケージマネージャーのようなものです。",
       guide: "Mod の仕組み",
@@ -713,7 +713,7 @@ const jaJP = {
       toolbarDiscussion: "Figma ユーザーが上部ツールバーを望む理由",
       host: "{{app}} 用の Mod",
     },
-    storeName: "ストア",
+    storeName: "アプリと Mod",
     discover: "見つける",
     openInApp: "アプリで開く",
     openInAgentNative: "Agent-Native で開く",
@@ -3140,13 +3140,12 @@ const jaJP = {
     getVia: "Agent-Native で入手",
     standard: "通常版をご希望ですか？",
     downloadFrom: "{{host}} からダウンロード",
-    openListing: "{{app}} のストアページを開く",
+    openListing: "{{app}} のページを開く",
     backHere: "その後、ここに戻ってください。",
     chooseInstaller: "インストーラを選択",
     openInstaller: "Agent-Native をインストール",
     continueApp: "{{app}} で続ける",
-    returnHere:
-      "ストアの {{app}} のページで「入手」を選び、インストールします。",
+    returnHere: "{{app}} のページで「入手」を選び、インストールします。",
     openApp: "Agent-Native で {{app}} を開く",
     otherDownloads: "その他のダウンロード",
     chooseMac:
@@ -3166,7 +3165,7 @@ const jaJP = {
       "リクエストが多すぎます。しばらくしてからもう一度お試しください。",
     emailAddress: "メールアドレス",
     afterInstall: "インストール後",
-    findApp: "ストアで {{app}} を探す",
+    findApp: "「アプリと Mod」で {{app}} を探す",
     notAvailable: "提供なし",
     cached: "保存済みのバージョン {{version}} を表示しています。",
     getNotified: "通知を受け取る",
@@ -3804,7 +3803,7 @@ const jaJP = {
       "無料のオープンソースアプリをインストールして、自分の AI エージェントやコミュニティの Mod で変えられます。",
     explore: "アプリを見る",
     heroVideo:
-      "ストアとエージェントのチャットを並べて開いた Agent-Native Desktop",
+      "「アプリと Mod」とエージェントのチャットを並べて開いた Agent-Native Desktop",
     frictionTitle: "自分好みに。いつでも最新に。",
     frictionBody:
       "AI エージェントはコードを編集できても、セットアップやビルド、アップデートは結局あなたの仕事です。",
@@ -3822,7 +3821,7 @@ const jaJP = {
     pick: "選ぶ",
     prompt: "頼む",
     use: "使う",
-    appsTitle: "自由自在にカスタマイズできる無料アプリがそろうストア。",
+    appsTitle: "自由自在にカスタマイズできる無料アプリ。",
     appsBody: "デザインの下書きから写真編集、コーディング、ウェブ閲覧まで。",
     subscriptionTitle: "今のサブスクリプションをそのまま使う",
     subscriptionBody:

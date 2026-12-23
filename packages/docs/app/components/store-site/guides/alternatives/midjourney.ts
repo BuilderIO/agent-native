@@ -133,7 +133,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
       unique:
         "A PNG from ComfyUI can remember how it was made. **Drag it back onto the canvas to reopen the recipe**, ready to change.",
       good: "**You can reuse the work.** Once you’ve settled on a size for your shop’s product photos, use the same steps for the next delivery. With a local model you can work offline, too.",
-      bad: "**There’s more to set up.** To make pictures from words in the Store edition, you supply the model files. A single download can take several gigabytes.",
+      bad: "**There’s more to set up.** To make pictures from words in the Agent-Native version, you supply the model files. A single download can take several gigabytes.",
       slides: [
         {
           src: "/store-preview/apps/comfyui.webp",

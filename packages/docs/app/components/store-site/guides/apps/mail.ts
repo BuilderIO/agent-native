@@ -16,7 +16,7 @@ export const mail: AppGuide = {
       "We make Agent-Native Mail. This review covers the newer web app, separate from the older open-source version. Try it alongside Gmail before you switch.",
     good: [
       "**You can keep your address.** Our Mail page says you can use the Gmail account you already have.",
-      "**You can work from the keyboard.** The Store listing says you can move through conversations with the keyboard and see the thread as you reply.",
+      "**You can work from the keyboard.** Our listing says you can move through conversations with the keyboard and see the thread as you reply.",
     ],
     bad: [
       "**It may not replace the Gmail app on your phone.** We haven’t confirmed a phone app, offline mail or several accounts in one list.",
@@ -154,7 +154,7 @@ export const mail: AppGuide = {
       "We removed Gmail’s Development grade because blog posts, mobile updates and a limited rollout don’t give a complete web release record.",
     ],
     [
-      "We used the Store listing and our published pictures of the mods. We haven’t tried those mods.",
+      "We used its listing in Apps & Mods and our published pictures of the mods. We haven’t tried those mods.",
     ],
     [
       "Compatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.",

@@ -231,8 +231,8 @@ export const wordcraft: AppGuide = {
     ],
     [
       "What can mods add to WordCraft?",
-      "**Two mods can help you check a long document.** The Store lists Check acronyms for spotting short forms you haven’t explained yet and Find repeats for finding duplicate paragraphs.",
-      "WordCraft in the Store",
+      "**Two mods can help you check a long document.** Apps & Mods has Check acronyms for spotting short forms you haven’t explained yet and Find repeats for finding duplicate paragraphs.",
+      "WordCraft in Apps & Mods",
       "https://www.agent-native.com/apps/store/wordcraft/",
     ],
   ],

@@ -210,7 +210,7 @@ export const tinypng: GuideData = {
     ],
     [
       "Can Squoosh shrink many pictures at once?",
-      "Not by itself. The free Compress multiple images mod in our Store adds it, but only to the copy of Squoosh you run in Agent-Native. It saves JPEGs, so it isn't for logos with a see-through background.",
+      "Not by itself. The free Compress multiple images mod in Apps & Mods adds it, but only to the copy of Squoosh you run in Agent-Native. It saves JPEGs, so it isn't for logos with a see-through background.",
       "Compress multiple images",
       "https://www.agent-native.com/apps/?tab=mods&mod=squoosh-batch-compression",
     ],

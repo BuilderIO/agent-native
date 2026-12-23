@@ -167,14 +167,14 @@ export const finderAlternatives: AlternativesGuide = {
           },
           {
             q: "Does RustyFiles update itself?",
-            a: "RustyFiles’ guide says the Mac download checks for updates. Our Store turns off automatic checks, so look in the Store for a newer version.",
+            a: "RustyFiles’ guide says the Mac download checks for updates. The Agent-Native version turns off automatic checks, so look in Apps & Mods (called Store in older versions) for a newer version.",
             sources: [
               [
                 "RustyFiles’ own guide",
                 "https://github.com/gelenmedya/rustyfiles#readme",
               ],
               [
-                "Our notes on the Store version",
+                "Our notes on the Agent-Native version",
                 "https://github.com/BuilderIO/agent-native/tree/main/mods/rustyfiles",
               ],
             ],

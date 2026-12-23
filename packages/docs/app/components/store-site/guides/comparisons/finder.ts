@@ -91,7 +91,7 @@ export const finder: GuideData = {
         id: "airdrop",
         name: "AirDrop",
         values: ["verified", "partial"],
-        note: "RustyFiles: Our Store copy has nearby sharing switched off. The maker’s own Mac download has AirDrop.",
+        note: "RustyFiles: The Agent-Native version has nearby sharing switched off. The maker’s own Mac download has AirDrop.",
         sources: [
           "https://support.apple.com/guide/mac-help/mh35868/mac",
           "https://github.com/BuilderIO/agent-native/blob/main/mods/rustyfiles/README.md",
@@ -193,13 +193,13 @@ export const finder: GuideData = {
   questions: [
     [
       "Can I trust it with my files?",
-      "Finder has decades behind it.\n\nRustyFiles deserves more care. **Use it to look, sort and rename, and check the result after a big copy or a ZIP.** Keep a backup, as you should with any file manager. When you move something important, count the files at the other end before you delete the first copy.\n\nDownload it only from the Store, from rustyfiles.com or from its GitHub page. Its maker warns that a lookalike site, rustyfiles.org, hands out a copy with a hidden cryptocurrency miner.",
+      "Finder has decades behind it.\n\nRustyFiles deserves more care. **Use it to look, sort and rename, and check the result after a big copy or a ZIP.** Keep a backup, as you should with any file manager. When you move something important, count the files at the other end before you delete the first copy.\n\nDownload it only from Apps & Mods (called Store in older versions), from rustyfiles.com or from its GitHub page. Its maker warns that a lookalike site, rustyfiles.org, hands out a copy with a hidden cryptocurrency miner.",
       "RustyFiles’ source and releases",
       "https://github.com/gelenmedya/rustyfiles",
     ],
     [
       "Is RustyFiles safe?",
-      "Its source is public and it doesn’t need an account. Its Mac version is a beta, so keep a backup. Download it only from the Store, rustyfiles.com or its GitHub page. Its maker warns that rustyfiles.org hands out a copy with a hidden cryptocurrency miner.",
+      "Its source is public and it doesn’t need an account. Its Mac version is a beta, so keep a backup. Download it only from Apps & Mods, rustyfiles.com or its GitHub page. Its maker warns that rustyfiles.org hands out a copy with a hidden cryptocurrency miner.",
       "The maker’s warning about the lookalike site",
       "https://github.com/gelenmedya/rustyfiles/issues/1204",
     ],
@@ -223,8 +223,8 @@ export const finder: GuideData = {
     ],
     [
       "Can I use AirDrop from RustyFiles?",
-      "Not from the copy in our Store, which has nearby sharing switched off. In the maker’s own Mac download, we saw AirDrop under Send with Ferry when you right-click a file. We didn’t send a file with it.",
-      "How our Store copy is set up",
+      "Not from the copy in Apps & Mods, which has nearby sharing switched off. In the maker’s own Mac download, we saw AirDrop under Send with Ferry when you right-click a file. We didn’t send a file with it.",
+      "How the Agent-Native version is set up",
       "https://github.com/BuilderIO/agent-native/blob/main/mods/rustyfiles/README.md",
     ],
     [
@@ -235,7 +235,7 @@ export const finder: GuideData = {
     ],
   ],
   takeaway:
-    "Stay with Finder if it does what you need, you live in iCloud, or your Mac runs anything older than macOS 26.\n\nAdd RustyFiles if you sort photos, deliver projects or often work between two folders. **Add it, don’t switch to it.** Keep a backup and check copies before deleting originals.\n\nLook at ForkLift if you want two panes from a longer-established Mac app and don’t mind paying. It isn’t in our Store and we haven’t graded it.",
+    "Stay with Finder if it does what you need, you live in iCloud, or your Mac runs anything older than macOS 26.\n\nAdd RustyFiles if you sort photos, deliver projects or often work between two folders. **Add it, don’t switch to it.** Keep a backup and check copies before deleting originals.\n\nLook at ForkLift if you want two panes from a longer-established Mac app and don’t mind paying. It isn’t in Apps & Mods and we haven’t graded it.",
   method:
-    "We removed Finder’s Development grade because Apple’s security updates date macOS releases without saying when Finder changed.\n\nLast updated December 2026. We used Apple’s guide and support pages for Finder’s features. We couldn’t verify folder sizes, desktop icons, column view or connections to a server. That left too few answers to grade Finder’s features, so we removed that grade. The comments about column view come from Mac users. RustyFiles answers come from its documentation, public source and open bug reports, and from using version 1.3.3 on a Mac. The Store installs 1.3.0. We checked its code and documentation for the features in the table. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as its public code shows. The Store’s 1.3.0 has the same code. The open bug report about ZIPs and skipped files is issue 4021 on RustyFiles’ GitHub page. A grade needs at least 40 reports in total, and bug reports don’t count. Reports include older versions. Finder’s picture comes from an earlier folder copy test in Finder 26.4. The photographs in RustyFiles’ pictures are NASA’s.",
+    "We removed Finder’s Development grade because Apple’s security updates date macOS releases without saying when Finder changed.\n\nLast updated December 2026. We used Apple’s guide and support pages for Finder’s features. We couldn’t verify folder sizes, desktop icons, column view or connections to a server. That left too few answers to grade Finder’s features, so we removed that grade. The comments about column view come from Mac users. RustyFiles answers come from its documentation, public source and open bug reports, and from using version 1.3.3 on a Mac. Agent-Native installs 1.3.0. We checked its code and documentation for the features in the table. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as its public code shows. The Agent-Native version, 1.3.0, has the same code. The open bug report about ZIPs and skipped files is issue 4021 on RustyFiles’ GitHub page. A grade needs at least 40 reports in total, and bug reports don’t count. Reports include older versions. Finder’s picture comes from an earlier folder copy test in Finder 26.4. The photographs in RustyFiles’ pictures are NASA’s.",
 };

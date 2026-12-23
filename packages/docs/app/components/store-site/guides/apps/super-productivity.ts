@@ -25,7 +25,7 @@ export const superProductivity: AppGuide = {
       "**There’s an importer made for Todoist.** The guide says it brings projects, tasks, labels and due dates, and most repeating tasks written in English keep repeating. Sections, reminders and finished tasks stay behind. Check a project or two before you cancel Todoist.",
     ],
     bad: [
-      "**The Store edition keeps tasks on one computer.** To see the same list on your phone, get Super Productivity from its maker and set up syncing on each device.",
+      "**The Agent-Native version keeps tasks on one computer.** To see the same list on your phone, get Super Productivity from its maker and set up syncing on each device.",
       "**An iPhone reminder can arrive too late.** Super Productivity’s guide says you need to open the app on your phone before it picks up a reminder set on another device.",
       "**It isn’t for shared projects.** The team feature is a test version that relies on a separate service. If you plan work with other people, stay with Todoist.",
     ],
@@ -76,9 +76,9 @@ export const superProductivity: AppGuide = {
       "https://super-productivity.com/docs/how-to/manage-scheduled-tasks/",
     ],
     [
-      "What’s different about Super Productivity in the Agent-Native Store?",
-      "The Store edition keeps tasks on the computer you install it on and can’t connect to a sync service. Use the full version if you want your phone to match.",
-      "Super Productivity in our Store",
+      "What’s different about the Agent-Native version of Super Productivity?",
+      "The Agent-Native version keeps tasks on the computer you install it on and can’t connect to a sync service. Use the full version if you want your phone to match.",
+      "Super Productivity in Apps & Mods",
       "https://www.agent-native.com/apps/store/super-productivity/",
     ],
   ],

@@ -1,4 +1,4 @@
-Mod Store workflow screenshots
+Mod workflow screenshots
 
 The images show the apps listed below with optional Agent-Native mods.
 Product names and marks identify the software shown. No endorsement is implied.
@@ -21,7 +21,7 @@ https://www.pexels.com/photo/lake-and-mountain-417074/
 Landscape Photography of Snowy Mountain by Eberhard Grossgasteiger, via Pexels
 https://www.pexels.com/photo/landscape-photography-of-snowy-mountain-1366919/
 
-Desktop Store icons and screenshots
+Apps & Mods icons and screenshots
 
 openpencil-agent-mentions.webp
   Captured in local OpenPencil with a synthetic design and assistant response.
@@ -83,7 +83,7 @@ photocraft-darkroom-after.webp
   The same photo and window size in PhotoCraft 0.24.6, without the mod and with Darkroom Layout applied.
   Moraine Lake by Andrew Svk, https://unsplash.com/photos/00VPCxkLBbo
 
-Additional workflow images from the Agent-Native Desktop Store
+Additional workflow images from Apps & Mods in Agent-Native Desktop
 
 appflowy-export-markdown-detail.webp
   Sample release plan exported as Markdown.
@@ -109,17 +109,17 @@ zed-compare-syntax-detail.webp
 code-server-vertical-tabs-detail.webp
   Code OSS with the sample orbits project split across two editor groups.
 
-The Agent-Native Desktop Store supplied the mod icons and sample workspaces.
+Agent-Native Desktop supplied the mod icons and sample workspaces.
 The five Agent mentions examples show sample comments and simulated replies.
 The PDFCraft comparison uses a synthetic invoice. DBeaver uses sample orders.
 The Code OSS, Ghostty, Zed and OpenCode examples use sample projects and terminal output.
 The Immich screenshots use generated images. The other app notices are in ../apps/CREDITS.txt.
 
 The paired FigCraft and OpenPencil color vision charts, Ghostty tab switch,
-and Univer match and unpivot results are original Agent-Native Desktop Store
+and Univer match and unpivot results are original Agent-Native Desktop
 captures of sample projects, terminal output and fictional customer data.
 
-The Agent-Native Desktop Store supplied the mod previews and icons. The icons
+Agent-Native Desktop supplied the mod previews and icons. The icons
 are original artwork under the MIT license. See ../apps/CREDITS.txt for
 the applications, their authors, source links and license notices.
 

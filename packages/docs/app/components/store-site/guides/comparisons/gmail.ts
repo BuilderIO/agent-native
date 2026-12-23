@@ -104,7 +104,7 @@ export const gmail: GuideData = {
         id: "shortcuts",
         name: "Keyboard shortcuts",
         values: ["verified", "verified"],
-        note: "Many Gmail shortcuts are off until you turn them on in Settings. The Store listing says you can work through your inbox from the keyboard.",
+        note: "Many Gmail shortcuts are off until you turn them on in Settings. Our listing says you can work through your inbox from the keyboard.",
         sources: [
           "https://support.google.com/mail/answer/6594?hl=en",
           "https://www.agent-native.com/apps/store/mail/",
@@ -161,5 +161,5 @@ export const gmail: GuideData = {
   takeaway:
     "**Try Agent-Native Mail if you want a different view of your Gmail inbox.** Stay in Gmail if you rely on its phone app or read your mail offline.",
   method:
-    "We removed Gmail’s Development grade because blog posts, mobile updates and a limited rollout don’t give a complete web release record.\n\nGmail’s answers come from Google’s help pages. This page covers the newer Agent-Native Mail web app. We used its Store listing and published mod pictures. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features yet. We make Agent-Native Mail.\n\nCompatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.\n\nGmail is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
+    "We removed Gmail’s Development grade because blog posts, mobile updates and a limited rollout don’t give a complete web release record.\n\nGmail’s answers come from Google’s help pages. This page covers the newer Agent-Native Mail web app. We used its listing in Apps & Mods and published mod pictures. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features yet. We make Agent-Native Mail.\n\nCompatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.\n\nGmail is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

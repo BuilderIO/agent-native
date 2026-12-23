@@ -90,7 +90,7 @@ export const auditionAlternatives: AlternativesGuide = {
       unique:
         "**Audacity can learn the sound of steady hiss for free.** Its manual recommends selecting a stretch of noise without speech to build a noise profile, then applying noise reduction to the recording. Loud or changing noise won’t come out as cleanly.",
       good: "In Audacity’s spectrogram we could select a beep separately from the voice, just as in Audition. **Audacity 4 lets you select several clips and move, trim or stretch them together**, which helps when you’re arranging a whole show.",
-      bad: "**Audacity’s big redesign left some things behind.** Batch macros, the mixer panel and MIDI tracks aren’t in version 4.0, so if you process a folder of files every week, check before you upgrade. The version in our Store also leaves out outside plug-ins.",
+      bad: "**Audacity’s big redesign left some things behind.** Batch macros, the mixer panel and MIDI tracks aren’t in version 4.0, so if you process a folder of files every week, check before you upgrade. The Agent-Native version also leaves out outside plug-ins.",
       slides: [
         {
           src: "/store-preview/guides/audacity/main-audacity.webp",
@@ -131,7 +131,7 @@ export const auditionAlternatives: AlternativesGuide = {
           },
           {
             q: "Which Audacity should I use to record a voice?",
-            a: "**Use the download from Audacity’s site.** Its manual explains how to choose a microphone. We haven’t checked microphone recording in the Store edition.",
+            a: "**Use the download from Audacity’s site.** Its manual explains how to choose a microphone. We haven’t checked microphone recording in the Agent-Native version.",
             sources: [
               [
                 "Recording in Audacity",
@@ -148,7 +148,7 @@ export const auditionAlternatives: AlternativesGuide = {
       unique:
         "**SoundCraft has a real mixing desk.** Send three voices to one shared reverb, group them on a single fader, and ride the level by hand while the app remembers every move.",
       good: "Each SoundCraft track takes a chain of effects, with a compressor, limiter, de-esser and reverb included. After each export it tells you how loud the show came out, and **software instruments can play along beside the narration**.",
-      bad: "**Record elsewhere first.** The Store installs SoundCraft’s web edition, which can’t use a microphone or learn the sound of steady hiss. In our Linux test, Bounce Mix turned mono recordings into stereo, with each side 3 dB lower.",
+      bad: "**Record elsewhere first.** Agent-Native installs SoundCraft’s web edition, which can’t use a microphone or learn the sound of steady hiss. In our Linux test, Bounce Mix turned mono recordings into stereo, with each side 3 dB lower.",
       slides: [
         {
           src: "/store-preview/guides/audition/soundcraft-main.webp",
@@ -165,7 +165,7 @@ export const auditionAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "The Store installs SoundCraft’s web edition. We mixed the episode on a Mac. If you know Pro Tools you’ll recognize the layout: a timeline to arrange things and a mixer to balance them. If you’ve only used Audacity, all those buttons may be a shock.",
+          "Agent-Native installs SoundCraft’s web edition. We mixed the episode on a Mac. If you know Pro Tools you’ll recognize the layout: a timeline to arrange things and a mixer to balance them. If you’ve only used Audacity, all those buttons may be a shock.",
         good: [
           "**A whole episode can come together in it.** On a Mac we used the maximizer to bring the mix of speech and music to −16 LUFS.",
           "**The voice and music can leave separately.** With SoundCraft’s command-line tool on a Mac, we exported them as separate files, and together they matched the full mix as it was before we made it louder.",

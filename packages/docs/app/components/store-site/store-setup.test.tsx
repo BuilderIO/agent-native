@@ -243,7 +243,7 @@ it("keeps the search destination for apps without a detail route", async () => {
   fireEvent.click(screen.getByRole("link", { name: "Get CodeEdit" }));
   const find = () =>
     screen
-      .getByRole("link", { name: "Find CodeEdit in the Store" })
+      .getByRole("link", { name: "Find CodeEdit in Apps & Mods" })
       .getAttribute("href");
   expect(find()).toBe("agentnative-app://store/?tab=apps&q=codeedit");
   fireEvent.click(

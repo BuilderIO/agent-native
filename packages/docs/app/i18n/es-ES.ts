@@ -141,7 +141,7 @@ const esES = {
       "Abre el DMG, arrastra Agent-Native a Aplicaciones y ábrelo desde allí. Para omitir la configuración, elige Set up later y luego Start without an agent.",
     open: "Abre FigCraft",
     openBody:
-      "Busca FigCraft en App Store y pulsa Get. Ábrelo en My Apps, crea un archivo y dibuja un rectángulo.",
+      "Abre Apps y mods (llamado Tienda en versiones anteriores), busca FigCraft y pulsa Get. Ábrelo en My Apps, crea un archivo y dibuja un rectángulo.",
     save: "Guarda y vuelve a abrir",
     saveBody:
       "Pulsa ⌘S, elige una carpeta y confirma con Guardar. Si cancelas, vuelve a pulsar ⌘S. Cierra el archivo y comprueba el dibujo con File → Open.",
@@ -168,7 +168,7 @@ const esES = {
         "Los mods añaden funciones a una app o cambian su aspecto. Consigue uno aquí abajo o dile a tu agente de IA lo que quieres.",
       all: "Todos",
       title: "Los mods cambian el aspecto y el funcionamiento de una app",
-      body: "Añade un mod creado por otra persona o describe el cambio que quieres y pide a tu agente que lo haga. Puedes quitar un mod cuando quieras o compartir el tuyo para que otros lo usen. Los mods funcionan con muchas de las apps gratuitas y de código abierto de la Tienda.",
+      body: "Añade un mod creado por otra persona o describe el cambio que quieres y pide a tu agente que lo haga. Puedes quitar un mod cuando quieras o compartir el tuyo para que otros lo usen. Los mods funcionan con muchas de las apps gratuitas y de código abierto de Apps y mods.",
       developers:
         "Para desarrolladores, es como un gestor de paquetes para cambios en el código fuente de una app.",
       guide: "Cómo funcionan los mods",
@@ -729,7 +729,7 @@ const esES = {
         "Por qué los usuarios de Figma piden una barra de herramientas en la parte superior",
       host: "Un mod para {{app}}",
     },
-    storeName: "Tienda",
+    storeName: "Apps y mods",
     discover: "Descubrir",
     openInApp: "Abrir en la aplicación",
     openInAgentNative: "Abrir en Agent-Native",
@@ -3197,7 +3197,7 @@ const esES = {
     openInstaller: "Instalar Agent-Native",
     continueApp: "Continuar con {{app}}",
     returnHere:
-      "En la ficha de {{app}} de la tienda, elige «Obtener» para instalar la aplicación.",
+      "En la ficha de {{app}}, elige «Obtener» para instalar la aplicación.",
     openApp: "Abrir {{app}} en Agent-Native",
     otherDownloads: "Otras descargas",
     chooseMac:
@@ -3216,7 +3216,7 @@ const esES = {
     emailLimit: "Demasiadas solicitudes. Vuelve a intentarlo más tarde.",
     emailAddress: "Correo electrónico",
     afterInstall: "Después de instalar",
-    findApp: "Buscar {{app}} en la tienda",
+    findApp: "Buscar {{app}} en Apps y mods",
     notAvailable: "No disponible",
     cached: "Versión guardada {{version}}.",
     getNotified: "Recibir un aviso",
@@ -3854,7 +3854,7 @@ const esES = {
       "Instala apps gratuitas y de código abierto, y cámbialas con tu propio agente de IA o con mods de la comunidad.",
     explore: "Explorar apps",
     heroVideo:
-      "Agent-Native Desktop con la tienda abierta junto a un chat con el agente",
+      "Agent-Native Desktop con Apps y mods abierto junto a un chat con el agente",
     frictionTitle: "Hazla tuya. Mantenla al día.",
     frictionBody:
       "Los agentes de IA pueden editar el código, pero la configuración, las compilaciones y las actualizaciones siguen siendo cosa tuya.",
@@ -3872,8 +3872,7 @@ const esES = {
     pick: "Elegir",
     prompt: "Pedir",
     use: "Usar",
-    appsTitle:
-      "Una tienda llena de apps gratuitas que puedes personalizar sin límites.",
+    appsTitle: "Apps gratuitas que puedes personalizar sin límites.",
     appsBody:
       "Boceta un diseño, edita fotos, escribe código o navega por la web.",
     subscriptionTitle: "Usa tu suscripción actual",

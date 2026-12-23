@@ -162,7 +162,7 @@ export const word: GuideData = {
         id: "compare-drafts",
         name: "Compare two drafts",
         values: ["verified", "partial", "verified", "verified", "verified"],
-        note: "Useful when someone edits a copy without tracking changes. WordCraft’s desktop app does this. The edition in our Store can’t open a second file to compare.",
+        note: "Useful when someone edits a copy without tracking changes. WordCraft’s desktop app does this. The Agent-Native version can’t open a second file to compare.",
         sources: [
           "https://support.microsoft.com/en-gb/word/compare-document-differences-using-the-legal-blackline-option",
           "https://github.com/storytold/wordcraft/blob/v0.21.0/crates/ui-egui/src/dialogs/dialogs_review.rs#L172-L182",

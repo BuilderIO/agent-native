@@ -137,7 +137,7 @@ export const figmaAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Is it safe to share a private design from FigCraft?",
-            a: "Keep private work offline. FigCraft’s Share panel suggests a public server, and its documentation says files can stay there after sharing stops. The Store blocks connections to that server.",
+            a: "Keep private work offline. FigCraft’s Share panel suggests a public server, and its documentation says files can stay there after sharing stops. The Agent-Native version blocks connections to that server.",
             sources: [["FigCraft’s project page", figcraftReadme]],
           },
           {
@@ -151,11 +151,11 @@ export const figmaAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Does the FigCraft in your Store do everything the full app does?",
-            a: "No. Get installs the web edition. It shows sharing and library controls, but the Store blocks connections to outside servers. Only the desktop app has the Agent tab.",
+            q: "Does the Agent-Native version of FigCraft do everything the full app does?",
+            a: "No. Get installs the web edition. It shows sharing and library controls, but the Agent-Native version blocks connections to outside servers. Only the desktop app has the Agent tab.",
             sources: [
               [
-                "What the Store editions can connect to",
+                "What the Agent-Native versions can connect to",
                 "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/figcraft/editing/README.md#store-editions",
               ],
               [
@@ -177,7 +177,7 @@ export const figmaAlternatives: AlternativesGuide = {
         good: [
           "**There’s no conversion step.** Use Save As to make a separate Figma file and leave the original alone.",
           "**You choose the AI.** Its makers say you can ask it to rename layers or check contrast. The desktop app can use your ChatGPT plan, and most other services need a key that you pay for as you go.",
-          "**Someone can join without signing up.** Send a link and you both edit the file, according to its makers. Anyone with the link can edit, and it only opens while someone who has the file is online. The edition in our Store leaves this out.",
+          "**Someone can join without signing up.** Send a link and you both edit the file, according to its makers. Anyone with the link can edit, and it only opens while someone who has the file is online. The Agent-Native version leaves this out.",
         ],
         bad: [
           "**Clients can’t click through a flow.** Screens can’t be linked into a prototype yet. If you present flows, that decides it.",
