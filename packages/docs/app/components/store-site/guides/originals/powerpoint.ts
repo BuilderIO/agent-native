@@ -63,52 +63,5 @@ export const powerpoint: OriginalGuide = {
     ],
   ],
   guideLink: "Compare PowerPoint alternatives",
-  studies: [
-    {
-      kind: "images",
-      id: "opening-powerpoint-decks",
-      pairs: true,
-      heading: "What happens to a PowerPoint deck in DeckCraft?",
-      body: "**Check charts and fonts before you present.** We compared pictures from DeckCraft’s command-line tool with the same slides in PowerPoint’s free web version. Charts keep their numbers, but DeckCraft can show them without custom fills and label styling. If a deck uses a font you don’t have, DeckCraft picks a stand-in and text can spill out of its box, so install the font first.",
-      images: [
-        {
-          label: "PowerPoint, photo slide",
-          src: "/store-preview/guides/powerpoint/nasa-powerpoint.webp",
-          alt: "A NASA slide as PowerPoint for the web draws it",
-        },
-        {
-          label: "DeckCraft, photo slide",
-          src: "/store-preview/guides/powerpoint/nasa-deckcraft.webp",
-          alt: "The same NASA slide as DeckCraft draws it, nearly identical",
-        },
-        {
-          label: "PowerPoint, chart",
-          src: "/store-preview/guides/powerpoint/chart-powerpoint.webp",
-          alt: "A pie chart with soft patterned slices and bold labels in PowerPoint for the web",
-        },
-        {
-          label: "DeckCraft, chart",
-          src: "/store-preview/guides/powerpoint/chart-deckcraft.webp",
-          alt: "The same pie chart in DeckCraft with solid slices and small gray labels",
-        },
-        {
-          label: "PowerPoint, missing font",
-          src: "/store-preview/guides/powerpoint/text-powerpoint.webp",
-          alt: "A text slide in PowerPoint for the web",
-        },
-        {
-          label: "DeckCraft, missing font",
-          src: "/store-preview/guides/powerpoint/text-deckcraft.webp",
-          alt: "The same text slide in DeckCraft, where lines wrap and run past the box",
-        },
-      ],
-      credit: [
-        {
-          text: "“Expanding Our View”, NASA and STScI",
-          href: "https://svs.gsfc.nasa.gov/14175",
-        },
-        " · Chart: ICS course, nesfit, GPL-3.0 · Text: Caliptra workshop, CHIPS Alliance, Apache-2.0",
-      ],
-    },
-  ],
+  studies: [],
 };
