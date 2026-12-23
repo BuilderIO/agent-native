@@ -138,6 +138,10 @@ const jaJP = {
       "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。",
   },
   store: {
+    clipsChaptersAlt:
+      "Clips の「Copy chapters」Mod に表示された 5 つのチャプターのタイトルと開始時刻。",
+    clipsLoopAlt:
+      "Clips の「Loop selection」Mod で文字起こしの選択部分を繰り返し再生している様子。",
     cliTitle: "エージェントでアプリをカスタマイズ",
     cliBody:
       "スキルを一度インストールすれば、アプリのダウンロード、Mod の適用、手元のコピーの起動をエージェントに依頼できます。",

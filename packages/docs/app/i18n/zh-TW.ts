@@ -107,6 +107,10 @@ const messages = {
       "按 ⌘S，選擇檔案夾並確認儲存。若取消，請再按 ⌘S。關閉檔案，透過 File → Open 查看剛才的圖形。",
   },
   store: {
+    clipsChaptersAlt:
+      "Clips 的「Copy chapters」模組顯示五個章節的標題和開始時間。",
+    clipsLoopAlt:
+      "Clips 的「Loop selection」模組會重複播放逐字稿中反白選取的片段。",
     cliTitle: "讓代理程式幫你改造應用程式",
     cliBody:
       "安裝一次技能，然後請程式設計代理程式下載應用程式、套用模組並啟動你的副本。",

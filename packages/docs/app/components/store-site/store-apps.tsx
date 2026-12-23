@@ -31,7 +31,12 @@ import {
   storeApps,
   appsInGroup,
 } from "./store-content";
-import { listingCopy, listingText, useListingCopy } from "./store-listing-copy";
+import {
+  listingCopy,
+  listingText,
+  screenshotAlt,
+  useListingCopy,
+} from "./store-listing-copy";
 import { DiscoverMods, ModRows, StoreMods } from "./store-mods";
 import { mods, modsForApp } from "./store-mods-data";
 import { StoreActions } from "./store-open";
@@ -374,9 +379,10 @@ export function AppDetail({ app }: { app: App }) {
         height={shot.height}
         style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
         alt={
-          shots.length > 1
+          screenshotAlt(shot.src, t) ??
+          (shots.length > 1
             ? `${app.name} ${index + 1}/${shots.length}`
-            : app.name
+            : app.name)
         }
         className="block h-auto max-h-[560px] w-auto max-w-full rounded-lg object-contain shadow-xl"
       />

@@ -8,6 +8,7 @@ import {
 import { sitePathForLocale } from "../components/docs-locale";
 import { AppDetail } from "../components/store-site/store-apps";
 import { apps, appScreenshots } from "../components/store-site/store-content";
+import { screenshotAlt } from "../components/store-site/store-listing-copy";
 import {
   pageMeta,
   markdownAlternate,
@@ -51,7 +52,7 @@ export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
       url: SITE_URL + shot.src,
       width: shot.width,
       height: shot.height,
-      alt: app.name,
+      alt: screenshotAlt(shot.src, copy) ?? app.name,
     },
   );
   if (!listed || !STORE_SITE_ENABLED || params.locale) {

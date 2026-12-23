@@ -20,6 +20,7 @@ import { copyText } from "../website-redesign/ds/clipboard";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { ActionDiagram, Code } from "./framework-action";
 import { storeMuted, storePanel } from "./store-browse";
+import { clipsPreviews } from "./store-content";
 import { listingText } from "./store-listing-copy";
 import { palette, type TileTheme } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
@@ -404,9 +405,9 @@ const builtApps = [
   {
     id: "clips",
     name: "Clips", // i18n-ignore: product name
-    image: "/store-preview/apps/clips.webp",
-    width: 1200,
-    height: 750,
+    image: clipsPreviews[0].src,
+    width: clipsPreviews[0].width,
+    height: clipsPreviews[0].height,
     theme: paint(palette.purple, "ribbon"),
   },
   {
@@ -458,6 +459,7 @@ function BuiltWith() {
                 : listingText(app.id, t).tagline
             }
             image={app.image}
+            imageAlt={app.id === "clips" ? t("store.clipsChaptersAlt") : ""}
             dimensions={{ width: app.width, height: app.height }}
             badge={<StatusPill early={"early" in app} />}
             action={t("store.view")}

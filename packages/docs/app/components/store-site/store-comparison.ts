@@ -14,7 +14,7 @@ import {
 import { editorChoice } from "./store-choices";
 import { appScreenshots } from "./store-content";
 import { designComparison } from "./store-design-comparisons";
-import { listingCopy, listingText } from "./store-listing-copy";
+import { listingCopy, listingText, screenshotAlt } from "./store-listing-copy";
 import { isModIndexable, modDetail } from "./store-mod-details";
 import { modSummary } from "./store-mods-copy";
 import { featuredMods, modsForApp } from "./store-mods-data";
@@ -150,6 +150,10 @@ export function comparisonPage(
         source: "",
       }));
   const description = introduction.replaceAll("**", "");
+  const shot =
+    choice?.artwork ??
+    appScreenshots(primary ?? cover.cover).at(0) ??
+    cover.shot;
   return {
     title,
     description,
@@ -170,11 +174,11 @@ export function comparisonPage(
         ? "Keep the original Excalidraw file if you plan to revise the diagram. Pasting either version back into Excalidraw gave us the labels in a single text box. The boxes and arrows were only editable when we pasted into tldraw."
         : undefined,
     primaryId: primary?.id,
-    shot:
-      choice?.artwork ??
-      appScreenshots(primary ?? cover.cover).at(0) ??
-      cover.shot,
-    imageAlt: decision?.alt ?? (primary ?? cover.cover).name,
+    shot,
+    imageAlt:
+      decision?.alt ??
+      screenshotAlt(shot.src, store) ??
+      (primary ?? cover.cover).name,
     hub: copy.hub,
     appsLabel: store.apps,
   };

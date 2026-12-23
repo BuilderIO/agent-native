@@ -80,6 +80,7 @@ export function FeatureCard({
   name,
   summary,
   image,
+  imageAlt = "",
   video,
   dimensions,
   srcSet,
@@ -95,6 +96,7 @@ export function FeatureCard({
   name: string;
   summary: string;
   image: string;
+  imageAlt?: string;
   video?: StoreClip | undefined;
   dimensions?: { width: number; height: number };
   srcSet?: string | undefined;
@@ -129,7 +131,7 @@ export function FeatureCard({
             src={image}
             width={dimensions?.width}
             height={dimensions?.height}
-            alt=""
+            alt={imageAlt}
           />
         </div>
       </Link>
@@ -194,7 +196,7 @@ export function FeatureCard({
               src={image}
               width={dimensions?.width}
               height={dimensions?.height}
-              alt=""
+              alt={imageAlt}
               className={`mx-auto block max-w-full rounded-lg shadow-xl ${carousel ? "max-h-[30cqw]" : "max-h-[40cqw]"}`}
             />
           ))
