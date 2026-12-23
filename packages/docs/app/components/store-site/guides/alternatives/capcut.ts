@@ -14,7 +14,7 @@ export const capcutAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/capcut/editor-capcut-by-capcut.webp",
         alt: "CapCut’s desktop editor with a skateboarder in the preview, clips on the left, settings on the right and the timeline below",
         caption:
-          "CapCut’s desktop editor, with clips on the left, settings on the right and the timeline below. This is CapCut’s own App Store picture.",
+          "CapCut’s desktop editor, with clips on the left, settings on the right and the timeline below.",
         source:
           "https://apps.apple.com/us/app/capcut-video-photo-editor/id1500855883?platform=mac",
         width: 2200,

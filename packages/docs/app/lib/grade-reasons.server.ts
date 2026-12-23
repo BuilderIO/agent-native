@@ -428,7 +428,7 @@ export const gradeReasons: Partial<
       },
       Features: {
         sentence:
-          "We couldn't confirm whether CapCut can exchange editable timelines with other editors.",
+          "We couldn’t confirm whether CapCut can exchange editable timelines with other editors, and the answer could change its grade.",
         status: "Not tested",
       },
       Performance: {
@@ -3073,7 +3073,7 @@ export const gradeReasons: Partial<
       },
       Features: {
         sentence:
-          "We couldn't confirm whether CapCut can exchange editable timelines with other editors.",
+          "We couldn’t confirm whether CapCut can exchange editable timelines with other editors, and the answer could change its grade.",
         status: "Not tested",
       },
       Performance: {
