@@ -4596,7 +4596,7 @@ index 44b7aa14be6f7e7c8d96d0bd47ac2ff0f3a4968c..ee27b3762e309c9d4795a120e8950c42
  				const newModel = this.chatService.getSession(result.newSessionResource);
  				if (newModel) {
 diff --git a/src/vs/workbench/contrib/chat/browser/widget/input/chatInputPart.ts b/src/vs/workbench/contrib/chat/browser/widget/input/chatInputPart.ts
-index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..5af4ac244daca5a7c227975e22f50bae8f68e8a4 100644
+index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..825dc418fa5d03a6e053da19d60a57b6b0018894 100644
 --- a/src/vs/workbench/contrib/chat/browser/widget/input/chatInputPart.ts
 +++ b/src/vs/workbench/contrib/chat/browser/widget/input/chatInputPart.ts
 @@ -96,6 +96,7 @@ import { IChatEntitlementService } from '../../../../../services/chat/common/cha
@@ -4694,7 +4694,19 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..5af4ac244daca5a7c227975e22f50bae
  	/** Reserves horizontal space at the trailing edge of the input editor. */
  	setInputEditorTrailingSpace(width: number): void {
  		const trailingSpace = Math.max(0, width);
-@@ -1435,6 +1471,18 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -1346,6 +1382,11 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+ 		}));
+ 
+ 		this.registerChatSessionPickerListeners();
++		this._register(this.agentService.onDidChangeAgents(() => {
++			if (isSkinOn(this.configurationService) && this._widget?.lockedAgentId) {
++				this._updateInputContentContextKeys();
++			}
++		}));
+ 
+ 		// Listen for session type changes from the welcome page delegate
+ 		if (this.options.sessionTypePickerDelegate?.onDidChangeActiveSessionProvider) {
+@@ -1435,6 +1476,18 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  		this.history = this._register(this.instantiationService.createInstance(ChatHistoryNavigator, this.location));
  
  		this._register(this.configurationService.onDidChangeConfiguration(e => {
@@ -4713,7 +4725,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..5af4ac244daca5a7c227975e22f50bae
  			const newOptions: IEditorOptions = {};
  			if (e.affectsConfiguration(ChatConfiguration.GlobalAutoApprove)) {
  				this.setPermissionLevel(this._currentPermissionLevel.get());
-@@ -1591,7 +1639,19 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -1591,7 +1644,19 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  		this.registerChatModeValidation();
  	}
  
@@ -4733,7 +4745,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..5af4ac244daca5a7c227975e22f50bae
  		if (this.implicitContext && this.configurationService.getValue<boolean>('chat.implicitContext.suggestedContext')) {
  			this.implicitContext.setEnabled(this._currentModeObservable.get().name.get().toLowerCase() === 'ask');
  		}
-@@ -1854,7 +1914,7 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -1854,7 +1919,7 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  			showManageModelsAction: useRichPicker,
  			showUnavailableFeatured: useRichPicker && !this.getAgentModelPreferences()?.required,
  			showAutoModel: this._showAutoModel(),
@@ -4742,7 +4754,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..5af4ac244daca5a7c227975e22f50bae
  		};
  	}
  
-@@ -1944,8 +2004,12 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -1944,8 +2009,12 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  		return level;
  	}
  
@@ -4757,7 +4769,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..5af4ac244daca5a7c227975e22f50bae
  	}
  
  	/**
-@@ -3159,7 +3223,10 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -3159,7 +3228,10 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  		// Block sending when the session type has no usable model (and can't
  		// fall back to Auto): there is nothing to send the request with. A host
  		// that owns model selection reports that through `canSubmit` instead.
@@ -4769,7 +4781,7 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..5af4ac244daca5a7c227975e22f50bae
  			&& !getAgentModelPolicyError(this.getAgentModelPreferences(), this._currentLanguageModel.get()?.identifier, this.getModels()));
  		this.inputEditorHasSendableContent.set(hasSendableContent && hasUsableModel && (hostSubmit?.canSubmit.get() ?? true));
  	}
-@@ -3241,7 +3308,10 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
+@@ -3241,7 +3313,10 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  
  		// Check if this session type requires custom models
  		const requiresCustomModels = sessionType && this.chatSessionsService.requiresCustomModelsForSessionType(sessionType);
@@ -4781,15 +4793,9 @@ index 3d1714f4eb93ccd8e7120f67c2638ab6b7620ecf..5af4ac244daca5a7c227975e22f50bae
  
  		const visibleOptionGroups = this.getVisibleOptionGroups(sessionResource);
  		this.updateLocalSandboxToggleAvailability(sessionResource);
-@@ -3407,8 +3477,16 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
- 	}
+@@ -3408,7 +3483,10 @@ export class ChatInputPart extends Disposable implements IHistoryNavigationWidge
  
  	private registerChatSessionPickerListeners(): void {
-+		this._register(this.agentService.onDidChangeAgents(() => {
-+			if (isSkinOn(this.configurationService) && this._widget?.lockedAgentId) {
-+				this._updateInputContentContextKeys();
-+			}
-+		}));
  		// A history-backed chat can open before its live session contribution is registered.
 -		this._register(this.chatSessionsService.onDidChangeAvailability(() => this.refreshChatSessionPickers()));
 +		this._register(this.chatSessionsService.onDidChangeAvailability(() => {
