@@ -44,11 +44,12 @@ it("counts each alternative separately and locates the original on either side o
     // oracle-change: The checked Figma guide compares Agent-Native Design too.
     { app: "Agent-Native Design" },
   ]);
+  // oracle-change: The checked AutoCAD guide counts CADCraft’s desktop app, which opens and saves DWG with limits. LibreCAD and QCAD Community opened none of the DWG files we tried.
   expect(
     storeFieldwork("en-US", "autocad")?.grid?.rows.find(
-      (row) => row.id === "dwg-editing",
+      (row) => row.id === "dwg-files",
     )?.values,
-  ).toEqual(["verified", "missing"]);
+  ).toEqual(["verified", "partial", "missing", "missing"]);
   // oracle-change: The checked Lightroom guide counts what each app leaves behind, and neither moves a whole catalog. EffectCraft can import a subset of After Effects projects.
   expect(
     storeFieldwork("en-US", "lightroom")?.grid?.rows.find(

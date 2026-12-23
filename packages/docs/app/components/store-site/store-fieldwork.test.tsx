@@ -243,9 +243,7 @@ it.each([
 
 it.each([
   // oracle-change: The Excel guide has no timing section until its new timings are measured.
-  "autocad",
-  "solidworks",
-  "substance-3d-painter",
+  // oracle-change: The checked AutoCAD, SOLIDWORKS and Substance 3D Painter guides have no timing section, because nothing in them is timed.
   // oracle-change: Gmail, Superhuman and Google Calendar tests covered older app versions and were removed.
   "loom",
   "outlook",
@@ -276,10 +274,13 @@ it.each([
   "acrobat",
   "amplitude",
   "apple-notes",
+  "autocad",
   "notion",
   "onenote",
   "pitch",
   "powerpoint",
+  "solidworks",
+  "substance-3d-painter",
   "todoist",
 ])("publishes no timing or speed grade for %s", (slug) => {
   const data = storeFieldwork("en-US", slug);

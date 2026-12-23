@@ -92,7 +92,7 @@ export const artsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     ],
   },
   solidworks: {
-    columns: ["SolidCraft", "SolidWorks"],
+    columns: ["SolidCraft", "SOLIDWORKS"],
     rows: [
       [
         "Resize a bracket",

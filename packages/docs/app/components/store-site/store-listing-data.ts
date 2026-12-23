@@ -751,9 +751,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   solidcraft: {
-    alternative: "SolidWorks",
+    alternative: "SOLIDWORKS",
     overview:
-      "SolidCraft is a free, open-source alternative to SolidWorks for designing mechanical parts and objects you plan to build. The model remembers its design steps, so changing a dimension updates every feature that depends on it.",
+      "SolidCraft is a free, open-source alternative to SOLIDWORKS for designing mechanical parts and objects you plan to build. The model remembers its design steps, so changing a dimension updates every feature that depends on it.",
     features: [
       "Start from a measured drawing and make it a solid",
       "Refine the shape of mechanical parts",

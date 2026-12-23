@@ -89,6 +89,8 @@ const noFiles = new Set([
   "claude-code",
   "conductor",
   "datagrip",
+  "dropbox",
+  "finder",
   "google-chrome",
   "manus",
   "midjourney",
