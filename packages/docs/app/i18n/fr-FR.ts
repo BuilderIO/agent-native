@@ -1412,7 +1412,7 @@ const frFR = {
     },
     mods: {
       title: "Conçu pour les mods",
-      body: "Partagez le code de votre app, et chacun peut demander à son agent de code de modifier sa copie. Chaque changement est un mod à ajouter, annuler ou partager.",
+      body: "Partagez le code de votre app pour que chacun puisse faire modifier sa propre copie par son agent de code. Chaque changement peut être enregistré comme un mod à ajouter, annuler ou partager.",
       link: "Créer un mod",
       ask: {
         title: "Demander un changement",
@@ -1420,11 +1420,11 @@ const frFR = {
       },
       separate: {
         title: "Garder chaque changement à part",
-        body: "Un mod ne se mélange pas à votre app. Ajoutez-en plusieurs, ou retirez-en un et gardez les autres.",
+        body: "Un mod reste séparé du code d’origine de votre app. Ajoutez-en plusieurs, ou retirez-en un et gardez les autres.",
       },
       once: {
         title: "Modifier à un seul endroit",
-        body: "Ajoutez une action : le bouton, l’agent et d’autres outils peuvent tous l’utiliser.",
+        body: "Ajoutez une action : un bouton, l’agent et d’autres outils peuvent tous l’utiliser.",
       },
     },
     actions: {

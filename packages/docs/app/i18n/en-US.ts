@@ -1376,7 +1376,7 @@ const enUS = {
     },
     mods: {
       title: "Made for modding",
-      body: "Share your app’s code, and people can have their coding agent change their copy. Each change is a mod they can add, undo and pass on.",
+      body: "Share your app’s code, and people can have their coding agent change their copy. Each change can be saved as a mod to add, undo or pass on.",
       link: "How to make a mod",
       ask: {
         title: "Ask for a change",
@@ -1384,11 +1384,11 @@ const enUS = {
       },
       separate: {
         title: "Keep each change separate",
-        body: "A mod isn’t mixed into your app. Stack a few, or remove one and keep the rest.",
+        body: "A mod stays apart from your app’s original code. Stack a few, or remove one and keep the rest.",
       },
       once: {
         title: "Change it in one place",
-        body: "Add one action, and the button, the agent and other tools can all use it.",
+        body: "Add one action, and a button, the agent and other tools can all use it.",
       },
     },
     actions: {

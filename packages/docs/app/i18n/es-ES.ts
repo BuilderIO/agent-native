@@ -1399,7 +1399,7 @@ const esES = {
     },
     mods: {
       title: "Hecho para los mods",
-      body: "Comparte el código de tu app y cada persona podrá pedirle a su agente de programación que cambie su copia. Cada cambio es un mod que se puede añadir, deshacer y compartir.",
+      body: "Comparte el código de tu app y cada persona podrá pedirle a su agente de programación que modifique su propia copia del código. Cada cambio se puede guardar como un mod para añadirlo, deshacerlo o compartirlo.",
       link: "Cómo crear un mod",
       ask: {
         title: "Pide un cambio",
@@ -1407,11 +1407,11 @@ const esES = {
       },
       separate: {
         title: "Mantén cada cambio separado",
-        body: "Un mod no se mezcla con tu app. Combina varios, o quita uno y conserva el resto.",
+        body: "Un mod se mantiene separado del código original de tu app. Combina varios, o quita uno y conserva el resto.",
       },
       once: {
         title: "Cámbialo en un solo lugar",
-        body: "Añade una acción, y el botón, el agente y otras herramientas podrán usarla.",
+        body: "Añade una acción, y un botón, el agente y otras herramientas podrán usarla.",
       },
     },
     actions: {

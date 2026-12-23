@@ -1398,7 +1398,7 @@ const deDE = {
     },
     mods: {
       title: "Für Mods gemacht",
-      body: "Teile den Code deiner App, dann kann jeder seine Kopie vom eigenen Coding-Agenten ändern lassen. Jede Änderung ist ein Mod, den man hinzufügen, rückgängig machen und weitergeben kann.",
+      body: "Teile den Code deiner App, dann kann jeder seine Kopie vom eigenen Coding-Agenten ändern lassen. Jede Änderung lässt sich als Mod speichern, den man hinzufügen, rückgängig machen oder weitergeben kann.",
       link: "So erstellst du einen Mod",
       ask: {
         title: "Eine Änderung anfordern",
@@ -1406,11 +1406,11 @@ const deDE = {
       },
       separate: {
         title: "Jede Änderung bleibt getrennt",
-        body: "Ein Mod vermischt sich nicht mit deiner App. Kombiniere mehrere oder entferne einen und behalte den Rest.",
+        body: "Ein Mod bleibt vom ursprünglichen Code deiner App getrennt. Kombiniere mehrere oder entferne einen und behalte den Rest.",
       },
       once: {
         title: "An einer Stelle ändern",
-        body: "Füge eine Action hinzu, und der Button, der Agent und andere Tools können sie nutzen.",
+        body: "Füge eine Action hinzu, und ein Button, der Agent und andere Tools können sie nutzen.",
       },
     },
     actions: {
