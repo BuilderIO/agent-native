@@ -40,7 +40,7 @@ export const capcut: GuideData = {
         sources: [
           "https://www.capcut.com/tools/slow-motion-video-editor",
           "#scoring",
-          "https://docs.kdenlive.org/en/cutting_and_assembling/editing.html#time-remapping",
+          "https://docs.kdenlive.org/en/effects_and_filters.html#effects-time-remapping",
           "https://www.shotcut.org/features/",
           "https://github.com/storytold/filmcraft/issues/510",
         ],
@@ -50,15 +50,15 @@ export const capcut: GuideData = {
       {
         id: "green",
         name: "Green screen",
-        values: ["verified", "verified", "verified", "verified", "unknown"],
+        values: ["verified", "verified", "verified", "verified", "verified"],
         sources: [
           "https://www.capcut.com/resource/how-to-remove-green-screen-in-capcut",
           "https://concatapp.com/guides/remove-a-background",
           "https://docs.kdenlive.org/en/effects_and_filters/video_effects/alpha_mask_keying/chroma_key.html",
           "https://www.shotcut.org/features/",
-          "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md",
+          "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L145",
         ],
-        note: "Concat’s guide covers green screens. On Linux we tried its color key on an uneven blue sky and saw streaks around the towers. We didn’t try green-screen footage. We couldn’t verify green screen removal in FilmCraft 0.21.1.",
+        note: "Concat’s guide covers green screens. On Linux we tried its color key on an uneven blue sky and saw streaks around the towers. We didn’t try green-screen footage. FilmCraft’s makers list an Ultra Key effect in 0.21.1. We haven’t tried it.",
       },
       {
         id: "cutout",
@@ -90,15 +90,15 @@ export const capcut: GuideData = {
       {
         id: "noise",
         name: "Removing background noise from audio",
-        values: ["verified", "verified", "verified", "verified", "unknown"],
+        values: ["verified", "verified", "verified", "verified", "verified"],
         sources: [
           "https://www.capcut.com/tools/remove-background-noise-from-audio",
           "https://concatapp.com/guides/clean-up-a-voice",
           "https://docs.kdenlive.org/en/effects_and_filters/audio_effects/ladspa_plugins/index.html",
           "https://www.shotcut.org/features/",
-          "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md",
+          "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L161",
         ],
-        note: "Concat documents voice cleanup. We enabled Reduce noise on Linux but couldn’t listen to the result. We saw a noise removal effect in Kdenlive. We couldn’t confirm audio noise removal in FilmCraft 0.21.1.",
+        note: "Concat documents voice cleanup. We enabled Reduce noise on Linux but couldn’t listen to the result. We saw a noise removal effect in Kdenlive. FilmCraft’s makers list a DeNoise effect in 0.21.1. We haven’t tried it.",
         tested: [2],
       },
       {
