@@ -5083,6 +5083,7 @@ function reportRuntimeConfigDiagnostics(
   const required = new Set<string>();
   const warnings = new Map<string, string>();
   let localDatabase: string | undefined;
+  let signInDisabled = false;
   const missingWorkspaceSecret = report.issues.some(
     (issue) => issue.code === "missing-a2a-secret",
   );
@@ -5103,6 +5104,9 @@ function reportRuntimeConfigDiagnostics(
         for (const name of issue.envKeys) required.add(name);
         break;
       case "auth-disabled-in-production":
+        signInDisabled = true;
+        warnings.set("AUTH_DISABLED", `${issue.title}. Remove AUTH_DISABLED.`);
+        break;
       case "invalid-auth-url":
       case "missing-a2a-secret":
       case "weak-auth-secret":
@@ -5120,11 +5124,12 @@ function reportRuntimeConfigDiagnostics(
   for (const name of required) warnings.delete(name);
 
   const policy = appConfig.diagnostics?.failOnBuild;
+  const missingSettings = required.size > 0 || localDatabase !== undefined;
   const fail =
     context.isBuild &&
     (policy === true ||
       (policy === "hosted" &&
-        (required.size > 0 || localDatabase !== undefined) &&
+        (missingSettings || signInDisabled) &&
         hostProvidesBuildSettings()));
   const message = [
     fail
@@ -5134,6 +5139,7 @@ function reportRuntimeConfigDiagnostics(
     localDatabase && `Point ${localDatabase} to a hosted PostgreSQL database.`,
     ...warnings.values(),
     fail &&
+      missingSettings &&
       "If your host supplies settings at startup, set diagnostics.failOnBuild to false in agent-native.json.",
     "https://www.agent-native.com/docs/deployment",
   ]

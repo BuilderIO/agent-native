@@ -126,10 +126,10 @@ describe("production build settings", () => {
     [
       "AUTH_DISABLED",
       "true",
-      "Authentication is disabled in production (AUTH_DISABLED).",
+      "Authentication is disabled in production. Remove AUTH_DISABLED.",
     ],
     ["APP_URL", "invalid-example", "APP_URL is not a valid auth URL."],
-    ["DATABASE_URL", "", "Set DATABASE_URL before deployment."],
+    ["DATABASE_URL", "", `Set DATABASE_URL before deployment. ${optOut}`],
   ])(
     "keeps explicit true strict locally for %s",
     async (key, value, explanation) => {
@@ -142,7 +142,7 @@ describe("production build settings", () => {
       vi.stubEnv(key, value);
       await expect(buildApp()).rejects.toThrow(
         new Error(
-          `[agent-native] Production build failed. ${explanation} ${optOut} ${docs}`,
+          `[agent-native] Production build failed. ${explanation} ${docs}`,
         ),
       );
       expect(console.warn).not.toHaveBeenCalled();
@@ -276,15 +276,24 @@ describe("production build settings", () => {
       expect(console.warn).not.toHaveBeenCalled();
     });
 
-    it("warns about disabled sign-in and a weak workspace secret without blocking startup", async () => {
+    it("fails a hosted build with sign-in disabled, while a local build warns", async () => {
       vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE", "true");
       vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE_APP_ID", "my-app");
       vi.stubEnv("MY_APP_DATABASE_URL", database);
       vi.stubEnv("AUTH_DISABLED", "true");
       vi.stubEnv("A2A_SECRET", "fictional-example");
+      const explanation =
+        "Authentication is disabled in production. Remove AUTH_DISABLED. A2A_SECRET is too short.";
+      await expect(buildApp()).rejects.toThrow(
+        new Error(
+          `[agent-native] Production build failed. ${explanation} ${docs}`,
+        ),
+      );
+      expect(console.warn).not.toHaveBeenCalled();
+      vi.stubEnv("RENDER", undefined);
       await buildApp();
       expect(console.warn).toHaveBeenCalledExactlyOnceWith(
-        `[agent-native] Warning. Authentication is disabled in production (AUTH_DISABLED). A2A_SECRET is too short. ${docs}`,
+        `[agent-native] Warning. ${explanation} ${docs}`,
       );
     });
 
@@ -312,14 +321,15 @@ describe("production build settings", () => {
       vi.stubEnv("DATABASE_URL", "pglite:example-path");
       await expect(buildApp()).rejects.toThrow(
         new Error(
-          `[agent-native] Production build failed. Point DATABASE_URL to a hosted PostgreSQL database. Authentication is disabled in production (AUTH_DISABLED). BETTER_AUTH_SECRET is too short. APP_URL is not a valid auth URL. ${optOut} ${docs}`,
+          `[agent-native] Production build failed. Point DATABASE_URL to a hosted PostgreSQL database. Authentication is disabled in production. Remove AUTH_DISABLED. BETTER_AUTH_SECRET is too short. APP_URL is not a valid auth URL. ${optOut} ${docs}`,
         ),
       );
+      vi.stubEnv("AUTH_DISABLED", undefined);
       vi.stubEnv("DATABASE_URL", undefined);
       vi.stubEnv("NETLIFY_DATABASE_URL", database);
       await buildApp();
       expect(console.warn).toHaveBeenCalledExactlyOnceWith(
-        `[agent-native] Warning. Authentication is disabled in production (AUTH_DISABLED). BETTER_AUTH_SECRET is too short. APP_URL is not a valid auth URL. ${docs}`,
+        `[agent-native] Warning. BETTER_AUTH_SECRET is too short. APP_URL is not a valid auth URL. ${docs}`,
       );
     });
   });
