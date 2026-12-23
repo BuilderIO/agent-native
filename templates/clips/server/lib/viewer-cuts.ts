@@ -90,6 +90,7 @@ export type ViewerCopy =
 export async function viewerCopyFor(
   id: string,
   raw: string | null | undefined,
+  ownerEmail: string | null | undefined,
   retry = false,
 ): Promise<ViewerCopy | null> {
   const policy = viewerCuts(raw);
@@ -97,7 +98,7 @@ export async function viewerCopyFor(
   if (policy === "invalid") return { state: "failed" };
   try {
     const { resolveViewerCopy } = await import("./viewer-copy.js");
-    return await resolveViewerCopy(id, raw, retry);
+    return await resolveViewerCopy(id, raw, retry, ownerEmail);
   } catch {
     console.warn("[clips] Could not load viewer copy", id);
     return { state: "failed" };
@@ -114,8 +115,9 @@ export async function playerCopy(
   id: string,
   raw: string | null | undefined,
   editor: boolean,
+  ownerEmail: string | null | undefined,
 ) {
-  const copy = await viewerCopyFor(id, raw);
+  const copy = await viewerCopyFor(id, raw, ownerEmail);
   const ready = !editor && copy?.state === "ready" ? copy : null;
   const edits = ready ? parseEdits(raw) : null;
   return {
@@ -146,7 +148,7 @@ export async function frameRecording(
   owner: boolean,
 ) {
   if (owner) return rec;
-  const copy = await playerCopy(rec.id, rec.editsJson, false);
+  const copy = await playerCopy(rec.id, rec.editsJson, false, rec.ownerEmail);
   if (copy.blocked) return null;
   if (!copy.ready) return rec;
   return {

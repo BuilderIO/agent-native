@@ -1,7 +1,7 @@
-import { closeDbExec, getDbExec } from "@agent-native/core/db";
+import { closeDbExec, getDbExec, runMigrations } from "@agent-native/core/db";
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from "vitest";
 
-import { viewerCopySchema } from "./viewer-copy-schema.js";
+import { viewerCopyMigration } from "./viewer-copy-schema.js";
 import { discardCopies, resolveViewerCopy } from "./viewer-copy.js";
 
 const mock = vi.hoisted(() => ({
@@ -10,6 +10,7 @@ const mock = vi.hoisted(() => ({
   jobs: [] as Promise<void>[],
   row: {
     id: "demo",
+    ownerEmail: "owner@example.com",
     editsJson: "",
     status: "ready",
     durationMs: 3000,
@@ -17,8 +18,11 @@ const mock = vi.hoisted(() => ({
     storageMode: "own",
   },
 }));
+vi.mock("@agent-native/core/sharing", () => ({
+  assertAccess: async () => ({ resource: mock.row }),
+}));
 vi.mock("../db/index.js", () => ({
-  schema: { recordings: { id: "id" } },
+  schema: { recordings: { id: "id", ownerEmail: "owner_email" } },
   getDb: () => ({
     select: () => ({
       from: () => ({ where: () => ({ limit: () => [mock.row] }) }),
@@ -46,7 +50,7 @@ beforeAll(async () => {
   vi.stubEnv("DATABASE_URL", "pglite:memory");
   await getDbExec().execute("CREATE TABLE recordings (id TEXT PRIMARY KEY)");
   await getDbExec().execute("INSERT INTO recordings VALUES ('demo')");
-  await getDbExec().execute(viewerCopySchema);
+  await runMigrations([viewerCopyMigration], { table: "clips_migrations" })({});
 }, 60000);
 beforeEach(async () => {
   await getDbExec().execute("DELETE FROM clips_viewer_copies");
@@ -62,7 +66,8 @@ afterAll(async () => {
   await closeDbExec();
   vi.unstubAllEnvs();
 });
-const read = (retry = false) => resolveViewerCopy("demo", raw, retry);
+const read = (retry = false) =>
+  resolveViewerCopy("demo", raw, retry, "owner@example.com");
 it("claims a single job and removes all viewer files on undo", async () => {
   await Promise.all([read(), read(), read()]);
   await Promise.all(mock.jobs);

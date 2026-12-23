@@ -5,7 +5,8 @@ import {
   getRequestRunContext,
   runWithRequestContext,
 } from "@agent-native/core/server";
-import { eq } from "drizzle-orm";
+import { assertAccess } from "@agent-native/core/sharing";
+import { and, eq } from "drizzle-orm";
 
 import { cutRangesOf, parseEdits } from "../../app/lib/timestamp-mapping.js";
 import { getDb, schema } from "../db/index.js";
@@ -37,13 +38,18 @@ function revisionOf(rec: PublicAgentRecording) {
     .digest("hex");
 }
 
-async function current(id: string) {
-  const [rec] = await getDb()
+async function current(id: string, ownerEmail: string) {
+  const rows = await getDb()
     .select()
     .from(schema.recordings)
-    .where(eq(schema.recordings.id, id))
+    .where(
+      and(
+        eq(schema.recordings.id, id),
+        eq(schema.recordings.ownerEmail, ownerEmail),
+      ),
+    )
     .limit(1);
-  return rec;
+  return rows.shift();
 }
 
 async function removeFiles(id: string, storageMode: unknown, urls: unknown[]) {
@@ -63,8 +69,8 @@ export async function discardCopies(
   previous: string | null | undefined,
 ) {
   const exec = getDbExec();
-  const rec = await current(id);
-  if (!rec) return;
+  const access = await assertAccess("recording", id, "editor");
+  const rec = access.resource as PublicAgentRecording;
   const rows = await exec.execute({
     sql: `UPDATE clips_viewer_copies SET state='obsolete'
  WHERE recording_id=$1 AND generation=$2 RETURNING *`,
@@ -72,7 +78,7 @@ export async function discardCopies(
   });
   for (const row of rows.rows) {
     await runWithRequestContext(
-      { userEmail: rec.ownerEmail, orgId: rec.orgId ?? undefined },
+      { userEmail: rec.ownerEmail, ...(rec.orgId ? { orgId: rec.orgId } : {}) },
       () =>
         removeFiles(id, row.storage_mode, [
           row.video_url,
@@ -97,7 +103,7 @@ async function produce(
   let published = false;
   try {
     const copy = await renderViewerCopy(rec, uploaded);
-    const latest = await current(rec.id);
+    const latest = await current(rec.id, rec.ownerEmail);
     if (!latest || latest.trashedAt || revisionOf(latest) !== revision) return;
     const result = await exec.execute({
       sql: `UPDATE clips_viewer_copies SET state='ready',video_url=$4,poster_url=$5,animation_url=$6
@@ -129,8 +135,10 @@ export async function resolveViewerCopy(
   id: string,
   raw: string | null | undefined,
   retry: boolean,
+  ownerEmail: string | null | undefined,
 ): Promise<ViewerCopy> {
-  const rec = await current(id);
+  if (!ownerEmail) return { state: "failed" };
+  const rec = await current(id, ownerEmail);
   if (
     !rec ||
     rec.trashedAt ||
@@ -189,7 +197,10 @@ export async function resolveViewerCopy(
   if (claim.rows.length) {
     const job = Promise.resolve(
       runWithRequestContext(
-        { userEmail: rec.ownerEmail, orgId: rec.orgId ?? undefined },
+        {
+          userEmail: rec.ownerEmail,
+          ...(rec.orgId ? { orgId: rec.orgId } : {}),
+        },
         () => produce(rec, revision, attempt),
       ),
     ).catch(() => console.warn("[clips] Viewer copy failed", id));

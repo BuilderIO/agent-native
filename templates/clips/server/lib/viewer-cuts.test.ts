@@ -1,4 +1,4 @@
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, assert, expect, it, vi } from "vitest";
 
 import { parseEdits } from "../../app/lib/timestamp-mapping.js";
 import type { PublicAgentRecording } from "./public-agent-context.js";
@@ -37,7 +37,7 @@ it("only schedules a copy for new cuts until the older recordings are enabled", 
     "original",
   );
   expect(viewerCuts(current)).toBe("copy");
-  expect(await viewerCopyFor("demo", "{}")).toBeNull();
+  expect(await viewerCopyFor("demo", "{}", "owner@example.com")).toBeNull();
   expect(mocks.render).not.toHaveBeenCalled();
   vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
   expect(viewerCuts(legacy)).toBe("copy");
@@ -50,17 +50,23 @@ it.each([
   '{"trims":[{}]}',
   '{"viewerCopyId":"cut"}',
 ])("refuses malformed edits %s", async (raw) => {
-  expect((await playerCopy("demo", raw, false)).blocked).toBe(true);
+  expect(
+    (await playerCopy("demo", raw, false, "owner@example.com")).blocked,
+  ).toBe(true);
   expect(mocks.render).not.toHaveBeenCalled();
 });
 it.each(["preparing", "failed"])(
   "holds frames and playback when %s",
   async (state) => {
     mocks.render.mockResolvedValue({ state });
-    expect((await playerCopy("demo", current, false)).blocked).toBe(true);
+    expect(
+      (await playerCopy("demo", current, false, "owner@example.com")).blocked,
+    ).toBe(true);
     expect(await frameRecording(source, false)).toBeNull();
     expect(await frameRecording(source, true)).toBe(source);
-    expect((await playerCopy("demo", current, true)).blocked).toBe(false);
+    expect(
+      (await playerCopy("demo", current, true, "owner@example.com")).blocked,
+    ).toBe(false);
   },
 );
 it("maps captions and agent frames once and keeps the editing timeline intact", async () => {
@@ -69,9 +75,11 @@ it("maps captions and agent frames once and keeps the editing timeline intact", 
     video: "copy.mp4",
     revision: "second",
   });
-  const view = await playerCopy("demo", current, false);
+  const view = await playerCopy("demo", current, false, "owner@example.com");
   expect(view.time(2500)).toBe(1500);
-  expect((await playerCopy("demo", current, true)).time(2500)).toBe(2500);
+  expect(
+    (await playerCopy("demo", current, true, "owner@example.com")).time(2500),
+  ).toBe(2500);
   expect(await frameRecording(source, false)).toMatchObject({
     videoUrl: "copy.mp4",
     durationMs: 2000,
@@ -80,7 +88,9 @@ it("maps captions and agent frames once and keeps the editing timeline intact", 
 });
 it("retires only the old generation after another edit or undo", async () => {
   const edits = parseEdits(current);
-  edits.trims[0].endMs = 2200;
+  const trim = edits.trims[0];
+  assert.isDefined(trim);
+  trim.endMs = 2200;
   const changed = saveViewerCuts(current, edits);
   expect(parseEdits(changed).viewerCopyId).not.toBe(
     parseEdits(current).viewerCopyId,

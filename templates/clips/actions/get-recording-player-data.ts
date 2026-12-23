@@ -352,6 +352,7 @@ export default defineAction({
       args.recordingId,
       rec.editsJson,
       canEditRecording,
+      rec.ownerEmail,
     );
     const playback = playbackTranscript(
       copy.blocked ? null : transcript,

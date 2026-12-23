@@ -561,6 +561,7 @@ export async function handleContentClipPlayback(
       recording.id,
       recording.editsJson,
       ["owner", "admin", "editor"].includes(String(role)),
+      recording.ownerEmail,
     );
     if (copy.blocked)
       return errorResponse(

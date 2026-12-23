@@ -476,7 +476,7 @@ export default defineEventHandler(async (event: H3Event) => {
       const copy =
         !download && canViewWhileRedacting(role)
           ? null
-          : await viewerCopyFor(gateId, gate.editsJson);
+          : await viewerCopyFor(gateId, gate.editsJson, gate.ownerEmail);
       if (copy && (copy.state !== "ready" || clipId)) {
         setResponseStatus(event, 409);
         setResponseHeader(event, "Cache-Control", "private, no-store");

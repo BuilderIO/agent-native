@@ -33,7 +33,7 @@ import {
   uploadLeaseExpiry,
   waitingStorageLeaseExpiry,
 } from "../lib/upload-lease.js";
-import { viewerCopySchema } from "../lib/viewer-copy-schema.js";
+import { viewerCopyMigration } from "../lib/viewer-copy-schema.js";
 import "../lib/hosted-clip-allowance.js";
 
 function isDrizzleTable(value: unknown): value is object {
@@ -1552,11 +1552,7 @@ export const migrations = runMigrations(
       version: 120,
       name: "search-vectors-1024",
     }),
-    {
-      version: 121,
-      name: "clips-viewer-copies",
-      sql: viewerCopySchema,
-    },
+    viewerCopyMigration,
   ]),
   { table: "clips_migrations" },
 );

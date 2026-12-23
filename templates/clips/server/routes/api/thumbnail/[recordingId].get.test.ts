@@ -294,7 +294,7 @@ describe("/api/thumbnail/:recordingId route", () => {
       );
       await handler(makeEvent() as unknown as Parameters<typeof handler>[0]);
       const url = vi.mocked(fetch).mock.calls[0]?.[0];
-      expect(url instanceof Request ? url.url : url?.toString()).toBe(
+      expect(url instanceof Request ? url.url : String(url)).toBe(
         animated ? prepared.animation : prepared.poster,
       );
     },

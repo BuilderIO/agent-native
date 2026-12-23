@@ -406,6 +406,7 @@ export default defineEventHandler(async (event) => {
     recordingId,
     rec.editsJson,
     canViewWhileRedacting(viewerAccess?.role),
+    rec.ownerEmail,
   );
   if (copy.blocked) {
     setResponseStatus(event, 409);
@@ -560,7 +561,7 @@ export default defineEventHandler(async (event) => {
       mediaAccessToken: protectedMediaToken,
       commentAccessToken,
       videoFormat: copy.ready ? "mp4" : rec.videoFormat,
-      videoSizeBytes: copy.ready ? null : (rec.videoSizeBytes ?? null),
+      videoSizeBytes: copy.ready ? null : rec.videoSizeBytes,
       mediaUpdatedAt: copy.ready?.revision ?? rec.mediaUpdatedAt,
       width: rec.width,
       height: rec.height,

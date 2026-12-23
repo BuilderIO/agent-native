@@ -2,6 +2,8 @@ import { mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+import { noteExternalWrite } from "@agent-native/core/action";
+
 import { getKeptRanges, parseEdits } from "../../app/lib/timestamp-mapping.js";
 import {
   loadRecordingMediaFile,
@@ -45,6 +47,7 @@ export async function renderViewerCopy(
   rec: PublicAgentRecording,
   uploaded: string[],
 ) {
+  noteExternalWrite("local-disk");
   const dir = await mkdtemp(join(tmpdir(), "clips-viewer-"));
   const path = join(dir, "viewer.mp4"),
     poster = join(dir, "poster.jpg"),
@@ -59,6 +62,7 @@ export async function renderViewerCopy(
           rec.hasAudio,
         );
         const script = join(dir, "cuts.txt");
+        noteExternalWrite("local-disk");
         await writeFile(script, graph);
         await runFfmpeg(
           [

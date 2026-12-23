@@ -20,8 +20,13 @@ export default defineAction({
   run: async ({ recordingId }) => {
     const access = await assertAccess("recording", recordingId, "editor");
     assertRecordingNotExpired(access);
-    const rec = access.resource as { editsJson: string };
-    const copy = await viewerCopyFor(recordingId, rec.editsJson, true);
+    const rec = access.resource as { editsJson: string; ownerEmail: string };
+    const copy = await viewerCopyFor(
+      recordingId,
+      rec.editsJson,
+      rec.ownerEmail,
+      true,
+    );
     return { state: copy?.state ?? "original" } as const;
   },
 });
