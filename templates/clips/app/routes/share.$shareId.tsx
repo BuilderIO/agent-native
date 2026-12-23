@@ -63,7 +63,10 @@ import { AccessPasswordPrompt } from "@/components/player/access-password-prompt
 import { ChapterList } from "@/components/player/chapter-list";
 import { ClipAgentWebMcp } from "@/components/player/clip-agent-webmcp";
 import { ClipsShareTrigger } from "@/components/player/clips-share-trigger";
-import { CommentsPanel } from "@/components/player/comments-panel";
+import {
+  type Comment,
+  CommentsPanel,
+} from "@/components/player/comments-panel";
 import {
   AccountGateDialog,
   type AccountGateIntent,
@@ -197,6 +200,19 @@ type SharePageLoaderData = {
 };
 
 type SharePanel = "comments" | "transcript" | "agent";
+
+/** Where a viewer on Comments lands once comments are off. A screenshot has no
+ * transcript tab and the Desktop host has no Agent tab, so that viewer stays on
+ * Comments rather than on a hidden panel. */
+export function panelWhenCommentsOff(
+  current: SharePanel,
+  isImage: boolean,
+  desktopHostChat: boolean,
+): SharePanel {
+  if (current !== "comments") return current;
+  if (!isImage) return "transcript";
+  return desktopHostChat ? current : "agent";
+}
 
 type PendingAccountAction =
   | { intent: "comment"; atMs: number }
@@ -595,7 +611,7 @@ export default function ShareRoute() {
   const [refreshSessionAfterAuth, setRefreshSessionAfterAuth] = useState(false);
   const [processingTimeout, setProcessingTimeout] = useState(false);
   const [panel, setPanel] = useState<SharePanel>("comments");
-  const desktopChat = useHostChat() === "desktop";
+  const desktopHostChat = useHostChat() === "desktop";
   const { collapsed: sidePanelCollapsed, setCollapsed: setSidePanelCollapsed } =
     usePersistentSidebarCollapsed({
       storageKey: "clips:share-sidebar-collapsed",
@@ -729,9 +745,13 @@ export default function ShareRoute() {
       // every manual tab click (including away from Comments), and
       // `panelParam === "comments"` would then re-select Comments right
       // back, trapping the viewer on the deep link for the whole session.
-      // A screenshot has no transcript tab to fall back to.
-      const fallback = isImageRecording(recording) ? "agent" : "transcript";
-      setPanel((current) => (current === "comments" ? fallback : current));
+      setPanel((current) =>
+        panelWhenCommentsOff(
+          current,
+          isImageRecording(recording),
+          desktopHostChat,
+        ),
+      );
       return;
     }
     if (panelParam === "comments") {
@@ -741,7 +761,13 @@ export default function ShareRoute() {
     // shares with the same `panelParam`/`enableComments` values still re-runs
     // this effect instead of leaving `panel` on whatever the previous share
     // left it at.
-  }, [panelParam, recording?.enableComments, selectCommentsPanel, shareId]);
+  }, [
+    desktopHostChat,
+    panelParam,
+    recording?.enableComments,
+    selectCommentsPanel,
+    shareId,
+  ]);
   const {
     dismiss: dismissProcessingToast,
     error: failProcessingToast,
@@ -1516,12 +1542,19 @@ export default function ShareRoute() {
       </ShareRecordingPopover>
     ) : null;
 
+  // Comments need the setting, Transcript needs a video, Agent needs no host
+  // chat. A viewer with none of them would get an empty frame.
+  const hasSidePanelTab =
+    recording.enableComments || !isImage || !desktopHostChat;
+
   return (
     <div
       className={cn(
         "clips-recording-view relative flex h-[var(--agent-native-viewport-height,100vh)] min-h-0 w-full max-w-full flex-col overflow-y-auto bg-background lg:grid lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-[auto_minmax(0,1fr)] lg:overflow-hidden xl:grid-cols-[minmax(0,1fr)_420px] [&_.agent-composer-root]:!border-0",
-        sidePanelCollapsed &&
-          "lg:grid-cols-[minmax(0,1fr)_40px] xl:grid-cols-[minmax(0,1fr)_40px]",
+        hasSidePanelTab
+          ? sidePanelCollapsed &&
+              "lg:grid-cols-[minmax(0,1fr)_40px] xl:grid-cols-[minmax(0,1fr)_40px]"
+          : "lg:grid-cols-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)]",
       )}
     >
       {agentDiscovery}
@@ -1850,149 +1883,158 @@ export default function ShareRoute() {
         }}
         className="contents"
       >
-        <RecordingSidePanel
-          className={cn(
-            "lg:col-start-2 lg:row-start-2",
-            sidePanelCollapsed &&
-              "lg:me-0 lg:h-10 lg:w-10 lg:border-0 lg:bg-transparent lg:shadow-none",
-          )}
-          tabs={
-            <div
-              className={cn(
-                "flex min-w-0 items-center border-b border-border",
-                sidePanelCollapsed && "lg:border-0",
-              )}
-            >
-              <ViewerTabsList
-                className={sidePanelCollapsed ? "lg:hidden" : undefined}
+        {hasSidePanelTab ? (
+          <RecordingSidePanel
+            className={cn(
+              "lg:col-start-2 lg:row-start-2",
+              sidePanelCollapsed &&
+                "lg:me-0 lg:h-10 lg:w-10 lg:border-0 lg:bg-transparent lg:shadow-none",
+            )}
+            tabs={
+              <div
+                className={cn(
+                  "flex min-w-0 items-center border-b border-border",
+                  sidePanelCollapsed && "lg:border-0",
+                )}
               >
-                {recording.enableComments ? (
-                  <ViewerTabsTrigger
-                    value="comments"
-                    className="px-0 data-[state=active]:after:inset-x-0"
-                  >
-                    {t("sharePage.comments")}
-                  </ViewerTabsTrigger>
-                ) : null}
-                {isImage ? null : (
-                  <ViewerTabsTrigger value="transcript">
-                    {t("sharePage.transcript")}
-                  </ViewerTabsTrigger>
-                )}
-                {desktopChat ? null : (
-                  <ViewerTabsTrigger value="agent">
-                    {t("sharePage.agent")}
-                  </ViewerTabsTrigger>
-                )}
-              </ViewerTabsList>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <ViewerIconButton
-                    variant="ghost"
-                    className="ms-auto me-1 hidden size-8 shrink-0 border-0 shadow-none lg:inline-flex"
-                    aria-label={t(
+                <ViewerTabsList
+                  className={sidePanelCollapsed ? "lg:hidden" : undefined}
+                >
+                  {recording.enableComments ? (
+                    <ViewerTabsTrigger
+                      value="comments"
+                      className="px-0 data-[state=active]:after:inset-x-0"
+                    >
+                      {t("sharePage.comments")}
+                    </ViewerTabsTrigger>
+                  ) : null}
+                  {isImage ? null : (
+                    <ViewerTabsTrigger value="transcript">
+                      {t("sharePage.transcript")}
+                    </ViewerTabsTrigger>
+                  )}
+                  {desktopHostChat ? null : (
+                    <ViewerTabsTrigger value="agent">
+                      {t("sharePage.agent")}
+                    </ViewerTabsTrigger>
+                  )}
+                </ViewerTabsList>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <ViewerIconButton
+                      variant="ghost"
+                      className="ms-auto me-1 hidden size-8 shrink-0 border-0 shadow-none lg:inline-flex"
+                      aria-label={t(
+                        sidePanelCollapsed
+                          ? "navigation.expandSidebar"
+                          : "navigation.collapseSidebar",
+                      )}
+                      aria-controls="clip-share-side-panel-content"
+                      aria-expanded={!sidePanelCollapsed}
+                      onClick={() =>
+                        setSidePanelCollapsed((collapsed) => !collapsed)
+                      }
+                    >
+                      {sidePanelCollapsed ? (
+                        <IconLayoutSidebarRightExpand className="size-4" />
+                      ) : (
+                        <IconLayoutSidebarRightCollapse className="size-4" />
+                      )}
+                    </ViewerIconButton>
+                  </TooltipTrigger>
+                  <TooltipContent side="left">
+                    {t(
                       sidePanelCollapsed
                         ? "navigation.expandSidebar"
                         : "navigation.collapseSidebar",
                     )}
-                    aria-controls="clip-share-side-panel-content"
-                    aria-expanded={!sidePanelCollapsed}
-                    onClick={() =>
-                      setSidePanelCollapsed((collapsed) => !collapsed)
-                    }
-                  >
-                    {sidePanelCollapsed ? (
-                      <IconLayoutSidebarRightExpand className="size-4" />
-                    ) : (
-                      <IconLayoutSidebarRightCollapse className="size-4" />
-                    )}
-                  </ViewerIconButton>
-                </TooltipTrigger>
-                <TooltipContent side="left">
-                  {t(
-                    sidePanelCollapsed
-                      ? "navigation.expandSidebar"
-                      : "navigation.collapseSidebar",
-                  )}
-                </TooltipContent>
-              </Tooltip>
-            </div>
-          }
-        >
-          <div
-            id="clip-share-side-panel-content"
-            className={cn("contents", sidePanelCollapsed && "lg:hidden")}
+                  </TooltipContent>
+                </Tooltip>
+              </div>
+            }
           >
-            {recording.enableComments ? (
-              <TabsContent
-                forceMount
-                value="comments"
-                className="mt-0 flex min-h-0 flex-1 flex-col overflow-hidden data-[state=inactive]:hidden"
-              >
-                <section
-                  ref={commentsSectionRef}
-                  className="flex min-h-0 flex-1 flex-col overflow-hidden px-3 pb-3 pt-2"
+            <div
+              id="clip-share-side-panel-content"
+              className={cn("contents", sidePanelCollapsed && "lg:hidden")}
+            >
+              {recording.enableComments ? (
+                <TabsContent
+                  forceMount
+                  value="comments"
+                  className="mt-0 flex min-h-0 flex-1 flex-col overflow-hidden data-[state=inactive]:hidden"
                 >
-                  {!session &&
-                  sessionStatus !== "loading" &&
-                  sessionStatus !== "signing-out" &&
-                  comments.length === 0 ? (
-                    <PublicCommentsEmptyState
-                      onSignUp={() => {
-                        fireShareCtaClick("signup");
-                        openCreateAccount("comment");
-                      }}
-                    />
-                  ) : (
-                    <CommentsPanel
-                      getCommentAccessToken={
-                        recording.commentAccessToken
-                          ? getCommentAccessToken
-                          : undefined
-                      }
-                      commentAccessToken={
-                        recording.commentAccessToken ?? undefined
-                      }
-                      recordingId={recording.id}
-                      comments={comments}
-                      currentMs={playbackMs}
-                      getCurrentMs={resolvePlaybackMs}
-                      orgId={session?.orgId}
-                      currentUserEmail={session?.email}
-                      currentUserName={session?.name}
-                      enableComments={recording.enableComments}
-                      canComment={viewerCanComment}
-                      canReopenAnyThread={viewerCanEdit}
-                      onSeek={(ms) => playerRef.current?.seek(ms)}
-                      onUnauthenticated={requireSignIn}
-                      queryKey={[
-                        "public-recording",
-                        shareId,
-                        password,
-                        agentAccessToken,
-                        session?.email ?? null,
-                      ]}
-                      selectComments={(d: any) => d?.data?.comments}
-                      applyComments={(d: any, next) =>
-                        d
+                  <section
+                    ref={commentsSectionRef}
+                    className="flex min-h-0 flex-1 flex-col overflow-hidden px-3 pb-3 pt-2"
+                  >
+                    {!session &&
+                    sessionStatus !== "loading" &&
+                    sessionStatus !== "signing-out" &&
+                    comments.length === 0 ? (
+                      <PublicCommentsEmptyState
+                        onSignUp={() => {
+                          fireShareCtaClick("signup");
+                          openCreateAccount("comment");
+                        }}
+                      />
+                    ) : (
+                      <CommentsPanel
+                        {...(recording.commentAccessToken
                           ? {
-                              ...d,
-                              data: { ...(d.data ?? {}), comments: next },
+                              commentAccessToken: recording.commentAccessToken,
+                              getCommentAccessToken,
                             }
-                          : d
-                      }
-                      presentation="inline"
-                    />
-                  )}
-                </section>
-              </TabsContent>
-            ) : null}
-            {desktopChat ? null : (
+                          : {})}
+                        recordingId={recording.id}
+                        comments={comments}
+                        currentMs={playbackMs}
+                        getCurrentMs={resolvePlaybackMs}
+                        orgId={session?.orgId}
+                        {...(session?.email
+                          ? { currentUserEmail: session.email }
+                          : {})}
+                        {...(session?.name
+                          ? { currentUserName: session.name }
+                          : {})}
+                        enableComments={recording.enableComments}
+                        canComment={viewerCanComment}
+                        canReopenAnyThread={viewerCanEdit}
+                        onSeek={(ms) => playerRef.current?.seek(ms)}
+                        onUnauthenticated={requireSignIn}
+                        queryKey={[
+                          "public-recording",
+                          shareId,
+                          password,
+                          agentAccessToken,
+                          session?.email ?? null,
+                        ]}
+                        selectComments={(d) =>
+                          (d as { data?: { comments?: Comment[] } } | undefined)
+                            ?.data?.comments
+                        }
+                        applyComments={(d, next) =>
+                          d
+                            ? {
+                                ...(d as object),
+                                data: {
+                                  ...((d as { data?: object }).data ?? {}),
+                                  comments: next,
+                                },
+                              }
+                            : d
+                        }
+                        presentation="inline"
+                      />
+                    )}
+                  </section>
+                </TabsContent>
+              ) : null}
               <TabsContent
                 value="agent"
                 className="mt-0 flex min-h-0 flex-1 flex-col overflow-y-auto"
               >
-                {sessionStatus === "loading" ||
+                {desktopHostChat ||
+                sessionStatus === "loading" ||
                 sessionStatus === "signing-out" ? null : session ? (
                   <AgentPanel
                     composerContextProvider={ClipsComposerContextProvider}
@@ -2023,33 +2065,33 @@ export default function ShareRoute() {
                   />
                 )}
               </TabsContent>
-            )}
-            <TabsContent
-              value="transcript"
-              className="mt-0 min-h-0 flex-1 overflow-y-auto px-3 py-3"
-            >
-              <RecordingContextSection
-                recordingId={recording.id}
-                canManage={false}
-                accessToken={recording.mediaAccessToken ?? undefined}
-              />
-              <TranscriptPanel
-                playerRef={playerRef}
-                segments={transcriptSegments}
-                fullText={transcriptFullText}
-                durationMs={recording.durationMs}
-                editsJson={recording.editsJson}
-                currentMs={playbackMs}
-                onSeek={(ms) => playerRef.current?.seek(ms)}
-                status={transcriptStatus}
-                failureReason={transcriptFailureReason}
-                unreadable={transcriptUnreadable}
-                recordingTitle={recording.title}
-                audience="viewer"
-              />
-            </TabsContent>
-          </div>
-        </RecordingSidePanel>
+              <TabsContent
+                value="transcript"
+                className="mt-0 min-h-0 flex-1 overflow-y-auto px-3 py-3"
+              >
+                <RecordingContextSection
+                  recordingId={recording.id}
+                  canManage={false}
+                  accessToken={recording.mediaAccessToken ?? undefined}
+                />
+                <TranscriptPanel
+                  playerRef={playerRef}
+                  segments={transcriptSegments}
+                  fullText={transcriptFullText}
+                  durationMs={recording.durationMs}
+                  editsJson={recording.editsJson}
+                  currentMs={playbackMs}
+                  onSeek={(ms) => playerRef.current?.seek(ms)}
+                  status={transcriptStatus}
+                  failureReason={transcriptFailureReason}
+                  unreadable={transcriptUnreadable}
+                  recordingTitle={recording.title}
+                  audience="viewer"
+                />
+              </TabsContent>
+            </div>
+          </RecordingSidePanel>
+        ) : null}
       </Tabs>
 
       <AccountGateDialog

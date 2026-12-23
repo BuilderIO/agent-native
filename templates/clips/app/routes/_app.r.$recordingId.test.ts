@@ -51,8 +51,8 @@ describe("direct recording route shell cue", () => {
 
     expect(route).toContain("AGENT_SIDEBAR_QUERY_PARAM");
     expect(route).toContain("AGENT_SIDEBAR_QUERY_VALUE_OPEN");
-    expect(route).toContain("nextParams.delete(AGENT_SIDEBAR_QUERY_PARAM)");
-    expect(route).toContain('!nextParams.has("panel")');
+    expect(route).toContain("next.delete(AGENT_SIDEBAR_QUERY_PARAM)");
+    expect(route).toContain('!next.has("panel")');
     expect(route).toContain(
       "legacyAgentSidebar === AGENT_SIDEBAR_QUERY_VALUE_OPEN",
     );

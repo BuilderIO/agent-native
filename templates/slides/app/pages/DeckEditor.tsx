@@ -20,6 +20,7 @@ import {
   usePollLoop,
   useSession,
 } from "@agent-native/core/client/hooks";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import {
   useIsMcpAppWidgetEmbed,
@@ -194,6 +195,10 @@ import {
 import { preloadAddSlidePopover } from "@/lib/deferred-editor-surfaces";
 import { showDeletedSlidesToast } from "@/lib/deleted-slides-toast";
 import { getPreset } from "@/lib/design-systems";
+import {
+  buildDeckRefinePrompt,
+  sendEditorPromptToAgent,
+} from "@/lib/editor-agent-handoff";
 import {
   isGoogleSlidesCommentShortcut,
   shouldActivateSlidesCommentShortcut,
@@ -998,6 +1003,7 @@ export default function DeckEditor() {
     wasNewDeckCreation.current = true;
   }
   const widgetEmbed = useIsMcpAppWidgetEmbed();
+  const desktopHostChat = useHostChat() === "desktop";
   const readOnlyWidget = useIsMcpDirectoryWidgetReadOnlyEmbed();
   const writeWidget = useIsMcpDirectoryWidgetWriteEmbed();
   const directoryWidget = readOnlyWidget || writeWidget;
@@ -6413,11 +6419,21 @@ export default function DeckEditor() {
             shareLink: t("home.nextStepBar.shareLink"),
             dismiss: t("home.nextStepBar.dismiss"),
           }}
-          onRefine={() =>
+          onRefine={() => {
+            if (desktopHostChat) {
+              sendEditorPromptToAgent(
+                buildDeckRefinePrompt({
+                  deckId: id,
+                  title: deck.title,
+                  slideCount: deck.slides.length,
+                }),
+              );
+              return;
+            }
             window.dispatchEvent(
               new CustomEvent("agent-panel:open", { detail: { focus: true } }),
-            )
-          }
+            );
+          }}
           onExport={() => {
             firstOutputExportRef.current?.open();
           }}
