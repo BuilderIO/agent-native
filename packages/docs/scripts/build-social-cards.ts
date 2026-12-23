@@ -9,6 +9,7 @@ import {
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { makerWindows } from "../app/components/store-site/guides/maker-windows";
 import { agentNativeSocialImageUrl } from "../app/seo";
 import { buildAgentWebPages } from "../app/vite-sitemap-plugin";
 import { cardVersion, renderCard } from "./render-social-card";
@@ -64,6 +65,8 @@ for (const card of cards) {
       console.log("Text card", card.path);
       continue;
     }
+    const maker = card.pictures.find((src) => makerWindows.has(src));
+    if (maker) throw new Error("Maker picture on a share card: " + maker);
     const pictures = card.pictures.map(read);
     const icon = card.icon ? read(card.icon) : undefined;
     const hash = cardVersion(card, pictures, icon);

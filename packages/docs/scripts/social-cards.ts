@@ -97,24 +97,39 @@ export const textOnlyKeys = new Set([
 export const titleOnlyGuides = new Set([
   "after-effects",
   "amplitude",
+  "apple-notes",
+  "autocad",
   "chatgpt",
+  "cursor",
+  "dropbox",
   "gmail",
   "google-calendar",
+  "google-chrome",
+  "google-docs",
   "google-photos",
+  "indesign",
+  "lightroom",
   "loom",
   "lucidchart",
+  "midjourney",
   "miro",
   "notion",
   "omnigraffle",
+  "onenote",
+  "pitch",
+  "powerpoint",
   "solidworks",
+  "substance-3d-designer",
   "superhuman",
   "tinypng",
   "tldraw",
   "todoist",
   "typora",
   "vs-code",
+  "warp",
+  "word",
 ]);
-const benchmarkApps = ["photocraft", "texturecraft", "filmcraft", "gridcraft"];
+const benchmarkApps = ["photocraft", "vectorcraft", "figcraft", "mailcraft"];
 const frameworkPicture = "/store-preview/framework/calendar/family.webp";
 const picture = (id: string) => "/store-preview/apps/" + id + ".webp";
 
