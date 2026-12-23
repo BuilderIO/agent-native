@@ -491,6 +491,24 @@ describe("present-design-variants", () => {
       "Do not call generate-design after a variant pick",
     );
     expect(result.nextRequiredAction).toContain("bounded pass");
+    for (const instruction of [
+      firstOption?.value,
+      result.nextRequiredAction,
+      result.fallbackInstructions,
+    ]) {
+      expect(instruction).toContain(
+        "Only if edit-design explicitly rejects the first batch and confirms no edits were saved",
+      );
+      expect(instruction).toContain(
+        "get-design-snapshot once more for the same kept fileId",
+      );
+      expect(instruction).toContain(
+        "retry the entire rejected batch once with unique context",
+      );
+      expect(instruction).toContain(
+        "Never repeat cleanup or retry an uncertain write",
+      );
+    }
   });
 
   it("preserves exact prompt dimensions and suppresses generated breakpoints", async () => {
