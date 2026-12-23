@@ -268,24 +268,19 @@ export const capcut: GuideData = {
     {
       name: "Concat",
       love: "One editor praised **how light Concat feels** on older hardware.",
-      miss: "One Android user said **a basic font appeared** and they couldn’t find where to change it.",
+      miss: "The same editor wanted **more animations and transitions** for social videos.",
       quotes: [
         {
           text: "super fast, lightweight, and runs smoothly even on older hardware",
           source: "GitHub",
           href: "https://github.com/jub0t/Concat/issues/1016",
         },
-        {
-          text: "now it just opens a basic font and I couldn’t find where to change it",
-          source: "GitHub, Android",
-          href: "https://github.com/jub0t/Concat/discussions/1015",
-        },
       ],
     },
     {
       name: "Kdenlive",
       love: "People love that Kdenlive gives them **room to grow**. One has used it for a handful of documentaries a year for seven years.",
-      miss: "Some editors report **crashes and choppy playback** with effects. One said they hadn’t lost a project in years.",
+      miss: "Some editors report **crashes and choppy playback** with effects. One person said it had been ages since their last crash.",
       quotes: [
         {
           text: "It's much more capable than basic editors like iMovie, but doesn't have the overwhelming learning curve",
@@ -301,7 +296,7 @@ export const capcut: GuideData = {
     },
     {
       name: "Shotcut",
-      love: "Some editors report that **basic cuts work well on older laptops**. One used a MacBook Pro from 2014.",
+      love: "Some editors report that **Shotcut works well on older laptops**. One used a MacBook Pro from 2014.",
       miss: "People want **a gentler start and fewer crashes**. One reviewer found Shotcut a bit complicated without a tutorial, and another reported frequent freezing.",
       quotes: [
         {
@@ -318,8 +313,7 @@ export const capcut: GuideData = {
     },
     {
       name: "FilmCraft",
-      love: "One editor who finished a group video said **the controls felt familiar from Premiere Pro**.",
-      miss: "One editor saw the processor do the work even after selecting graphics acceleration.",
+      love: "One editor says they’ve had **no issues** editing video with it.",
       quotes: [
         {
           text: "I've been using filmcraft for video editing and I've had no issues.",

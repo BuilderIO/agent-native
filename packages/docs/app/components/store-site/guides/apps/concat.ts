@@ -313,7 +313,7 @@ export const concat: AppGuide = {
   reports: [
     {
       name: "CapCut",
-      love: "One desktop editor especially liked **the layout**.",
+      love: "One desktop editor especially liked **the interface**.",
       miss: "Another wanted **more of the phone app’s tools on desktop**. CapCut’s own help describes a smaller template selection there.",
       quotes: [
         {
@@ -331,17 +331,12 @@ export const concat: AppGuide = {
     {
       name: "Concat",
       love: "One editor praised **how smoothly Concat ran on an older computer**.",
-      miss: "The same editor wanted **more ready-made animations** for social videos. On Android, another editor struggled to find the font their client required.",
+      miss: "The same editor wanted **more ready-made animations** for social videos.",
       quotes: [
         {
           text: "super fast, lightweight, and runs smoothly even on older hardware",
           source: "GitHub, December 2026",
           href: "https://github.com/jub0t/Concat/issues/1016",
-        },
-        {
-          text: "now it just opens a basic font and I couldn’t find where to change it",
-          source: "GitHub, Android, December 2026",
-          href: "https://github.com/jub0t/Concat/discussions/1015",
         },
       ],
     },
@@ -358,12 +353,6 @@ export const concat: AppGuide = {
       "**Download a speech model first.** Concat’s guide says it then turns speech into text on your device. We tried Tiny English on Linux with a computer voice. Check names and similar-sounding words before you post.",
       "How Concat makes captions",
       "https://concatapp.com/guides/auto-captions",
-    ],
-    [
-      "Can I use my own font in Concat?",
-      "On Linux we imported a bold font and the title kept its lettering and outline after reopening. **That font was already installed on the computer.** If you need a client’s typeface, check it on the device you’ll use. An Android user had trouble finding the font control.",
-      "The Android editor’s report",
-      "https://github.com/jub0t/Concat/discussions/1015",
     ],
     [
       "How do I fit a wide shot into a vertical short?",

@@ -190,12 +190,6 @@ export const capcutAlternatives: AlternativesGuide = {
             source: "GitHub",
             url: "https://github.com/jub0t/Concat/issues/1016",
           },
-          {
-            kind: "bad",
-            text: "now it just opens a basic font and I couldn’t find where to change it",
-            source: "GitHub, Android",
-            url: "https://github.com/jub0t/Concat/discussions/1015",
-          },
         ],
         questions: [
           {
@@ -414,7 +408,7 @@ export const capcutAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I edit 4K clips on an older laptop?",
-            a: "Shotcut lists support for proxies, smaller copies of your clips you can edit with. One editor said proxies helped with 4K footage that was slow at full resolution. Try one of your own clips before committing to a long edit.",
+            a: "Shotcut lists support for proxies, smaller copies of your clips you can edit with. One editor said they used proxies because editing 4K footage was slow. Try one of your own clips before committing to a long edit.",
             sources: [
               [
                 "Shotcut’s proxy editing tools",
