@@ -200,6 +200,12 @@ it("keeps sources and feature cells aligned with the products in each English gu
           assert.match(url, /^$|^https:\/\/([a-z]+\.)?agent-native\.com(\/|$)/);
         // oracle-change: A guide with its own file leaves a source empty where it has none, but every row needs one.
         // oracle-change: CapCut cites our own checks: the page's scoring section, or a picture we took.
+        // oracle-change: The Premiere Pro and Final Cut Pro guides cite the scoring section for our own FilmCraft checks.
+        else if (
+          ["premiere-pro", "final-cut-pro"].includes(guide.slug) &&
+          url.startsWith("#")
+        )
+          expect(url).toBe("#scoring");
         else if (guide.slug === "capcut" && /^[#/]/.test(url))
           assert.match(
             url,
@@ -588,13 +594,16 @@ it("shows the Final Cut Pro guide's times without a grade and leaves it out of o
   const opening = data.additionalTrials?.[0];
   assert.isDefined(opening);
   const { apps } = data.grid;
-  expect(matchedTasks(apps, data.trial).map(({ values }) => values)).toEqual([
-    [42800, 98700, 99800, 186100],
+  // oracle-change: The guide no longer shows FilmCraft’s times, so three editors share the export.
+  const timed = ["Final Cut Pro", "Kdenlive", "Shotcut"];
+  expect(data.trial.runs.map(({ app }) => app)).toEqual(timed);
+  expect(matchedTasks(timed, data.trial).map(({ values }) => values)).toEqual([
+    [42800, 98700, 186100],
   ]);
-  const free = ["Kdenlive", "FilmCraft", "Shotcut"];
+  const free = ["Kdenlive", "Shotcut"];
   expect(opening.runs.map(({ app }) => app)).toEqual(free);
   expect(matchedTasks(free, opening).map(({ values }) => values)).toEqual([
-    [1167, 791, 1084],
+    [1167, 1084],
   ]);
   expect(speedRatios(apps, data.trial, data.additionalTrials)).toEqual(
     apps.map(() => null),
