@@ -324,6 +324,37 @@ describe("CLI execution: JSON args, approvals, --help, inspect, and --remote", (
       nullableItems: ["a", "b"],
       jsonText: '{"keep":"as text"}',
     });
+
+    logs.length = 0;
+    errs.length = 0;
+    const nullCode = await runActionCli([
+      "echo",
+      "--cwd",
+      dir,
+      "--name",
+      "plain text",
+      "--count",
+      "7",
+      "--items",
+      '[{"name":"rice"}]',
+      "--settings",
+      '{"origin":"cli"}',
+      "--nullableItems",
+      "null",
+      "--jsonText",
+      '{"keep":"as text"}',
+    ]);
+
+    expect(errs).toEqual([]);
+    expect(nullCode).toBe(0);
+    expect(JSON.parse(logs.join("\n"))).toEqual({
+      name: "plain text",
+      count: 7,
+      items: [{ name: "rice" }],
+      settings: { origin: "cli" },
+      nullableItems: null,
+      jsonText: '{"keep":"as text"}',
+    });
   });
 
   it("runs schemas that cannot be converted to JSON Schema", async () => {

@@ -50,6 +50,7 @@ function schemaTypes(schema: JsonSchemaProperty): string[] {
 
 function coerceStringToSchemaType(raw: string, types: string[]): unknown {
   const trimmed = raw.trim();
+  if (types.includes("null") && trimmed === "null") return null;
   if (types.includes("boolean")) {
     if (trimmed === "true") return true;
     if (trimmed === "false") return false;
