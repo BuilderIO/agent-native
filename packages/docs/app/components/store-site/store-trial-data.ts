@@ -220,13 +220,7 @@ const trials = [
   {
     slug: "illustrator",
     heading: "Will the next designer be able to edit the logo?", // i18n-ignore: English editorial exercise
-    samples: [
-      ["Download the sailboat (SVG, under 1 KB)", "regatta.svg"],
-      [
-        "Download the 12-shape drawing and both exports (ZIP)",
-        "svg-comparison.zip",
-      ],
-    ],
+    samples: [["Download the sailboat (SVG, under 1 KB)", "regatta.svg"]],
     image: "/store-preview/samples/regatta.svg",
     width: 560,
     height: 420,
@@ -234,7 +228,7 @@ const trials = [
     instructions:
       "In the sailboat SVG, the sails form a group, the hull is separate and the club name is editable text. That makes it easy to move the sails together or rename the club.",
     check:
-      "If you’re sending an editable logo, reopen the saved SVG in the recipient’s editor. Can you still select the sails together and type a new name? The font can also change between devices. In the ZIP, select a blue rectangle in each file and see whether you can still change its corner radius.",
+      "If you’re sending an editable logo, reopen the saved SVG in the recipient’s editor. Can you still select the sails together and type a new name? The font can also change between devices.",
   },
   {
     slug: "substance-3d-painter",

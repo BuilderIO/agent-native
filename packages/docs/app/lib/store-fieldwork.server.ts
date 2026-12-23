@@ -3735,61 +3735,6 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
-    trial: {
-      summary:
-        "The Rank sharpness mod **put the sharper photo first** in a simulated row.",
-      method:
-        "December 19, 2026 · In all five checks the Immich mod put the sharp photo first, the blurred copy second and the unreadable file last. It kept our original selection and restored the original order when we turned it off. We used a simulated gallery without an Immich server.",
-      source: "visual/README.md#what-worked",
-      runs: [],
-      images: [],
-    },
-    additionalTrials: [
-      {
-        timing: { kind: "diagnostic", apps: ["Google Photos", "Immich"] },
-        metric: "Confirmed navigation between photos",
-        scope:
-          "We timed the arrow key until both the image and the active photo in the viewer matched. The picture was already visible in the previous capture. These times include the extra check and don’t measure when the picture first appeared.",
-        summary:
-          "Moving forward and back took **65 ms and 63 ms** with local Immich, compared with **367 ms and 362 ms** in a shared Google Photos album. Both photos were already loaded. The local and hosted setups differ, so we left speed ungraded.",
-        method:
-          "December 21, 2026 · Apple M2 Pro · Chromium Headless Shell 156.0.8078.4. We used the same two originals in the signed-out Google Photos web viewer and a local server running upstream Immich 3.4.3 outside the Store. We kept three of six pairs in each direction and excluded the rest for paging or disk activity.",
-        source: "visual/photo-navigation.md",
-        runs: [
-          {
-            app: "Google Photos",
-            tasks: [
-              {
-                task: "Show the next photo",
-                ms: [367.029416, 362.120458, 377.681875],
-                attempts: 6,
-              },
-              {
-                task: "Return to the previous photo",
-                ms: [361.758666, 361.586542, 360.975541],
-                attempts: 6,
-              },
-            ],
-          },
-          {
-            app: "Immich",
-            tasks: [
-              {
-                task: "Show the next photo",
-                ms: [65.854917, 60.904459, 65.317208],
-                attempts: 6,
-              },
-              {
-                task: "Return to the previous photo",
-                ms: [63.090625, 62.931541, 61.663792],
-                attempts: 6,
-              },
-            ],
-          },
-        ],
-        images: [],
-      },
-    ],
     feedback: [
       {
         name: "Google Photos",
@@ -4073,88 +4018,6 @@ const reports: Partial<Record<string, Report>> = {
         },
       ],
     },
-    trial: {
-      summary:
-        "VectorCraft kept **all 12 shapes and 11 colors**. The four blue rectangles still looked rounded, but they became paths. Keep the original if you’ll need to adjust the corner radius later.",
-      method:
-        "December 19–20, 2026 · In Chromium, 160 of 307,200 pixels differed between the original and the VectorCraft 0.25.3 export. In SVG-Edit 7.5.0, the optional Merge shades mod reduced 11 colors to six and kept the corners editable. Undo restored all 11 colors. In a separate test, both editors preserved the bounds of all four shapes after a move.",
-      source: "visual/README.md#what-worked",
-      runs: [],
-      images: [
-        {
-          app: "VectorCraft",
-          src: "/store-preview/workflows/visual-vector-source.webp",
-          caption:
-            "VectorCraft opened the sample with all 12 shapes, including the background.",
-        },
-        {
-          app: "SVG-Edit",
-          src: "/store-preview/workflows/visual-svg-dialog.webp",
-          caption:
-            "The SVG-Edit mod grouped similar blues, greens and reds for review.",
-        },
-      ],
-    },
-    additionalTrials: [
-      {
-        timing: { kind: "diagnostic", apps: ["Adobe Illustrator", "SVG-Edit"] },
-        metric: "Selecting and moving a square",
-        scope:
-          "SVG-Edit showed the selection and the move sooner in all six pairs. We tested one square in an open SVG. We left speed ungraded because this comparison covers only two of the three editors.",
-        summary:
-          "We clicked the square and checked that the selection handles appeared. In a separate test we pressed Shift-Right with the square selected. Both editors moved it exactly 10 units without resizing it.",
-        method:
-          "December 21, 2026 · M4 Max · Illustrator 2027 (31.0.1) for Mac and SVG-Edit 7.5.0 in Chrome 159. We matched the square’s size on screen at 56.5% zoom in Illustrator and 100% in SVG-Edit. After warmup we alternated which editor went first. Times include input and two consecutive screen captures showing the expected result.",
-        source: "visual/square-selection.md",
-        runs: [
-          {
-            app: "Adobe Illustrator",
-            tasks: [
-              {
-                task: "Select the square",
-                ms: [
-                  52.344833, 57.13575, 52.117334, 51.816958, 53.195042, 73.394,
-                ],
-              },
-              {
-                task: "Move the square 10 units right",
-                ms: [
-                  58.925416, 58.978917, 50.728583, 175.735417, 48.138,
-                  67.768542,
-                ],
-              },
-            ],
-          },
-          {
-            app: "SVG-Edit",
-            tasks: [
-              {
-                task: "Select the square",
-                ms: [
-                  37.150833, 46.948792, 34.787875, 46.064208, 40.344375,
-                  53.719917,
-                ],
-              },
-              {
-                task: "Move the square 10 units right",
-                ms: [
-                  34.820208, 37.0805, 33.682708, 37.013041, 39.188375,
-                  36.747125,
-                ],
-              },
-            ],
-          },
-        ],
-        images: [
-          {
-            app: "Adobe Illustrator",
-            src: "/store-preview/workflows/illustrator-window.webp",
-            caption:
-              "Illustrator shows handles around the selected square. The Transform panel lists its width and height as 100 points each.",
-          },
-        ],
-      },
-    ],
     feedback: [
       {
         name: "Adobe Illustrator",
@@ -4264,27 +4127,6 @@ const reports: Partial<Record<string, Report>> = {
             "https://helpx.adobe.com/indesign/desktop/save-export-and-publish/export-to-epub/export-to-epub.html",
             "https://github.com/storytold/designcraft#readme",
           ],
-        },
-      ],
-    },
-    trial: {
-      summary:
-        "DesignCraft’s sample magazine exported as a **four-page PDF with selectable text** throughout. Compatibility with existing InDesign layouts remains unverified.",
-      method:
-        "December 19, 2026 · We exported the magazine from DesignCraft 0.22.0 in Chrome and checked the page count and extracted text page by page.",
-      source: "visual/README.md",
-      runs: [],
-      images: [
-        {
-          app: "DesignCraft",
-          src: "/store-preview/workflows/visual-design-source.webp",
-          caption:
-            "The magazine cover in DesignCraft with column guides visible.",
-        },
-        {
-          app: "PDF output",
-          src: "/store-preview/workflows/visual-pages.webp",
-          caption: "All four pages rendered from the exported PDF.",
         },
       ],
     },
@@ -4444,14 +4286,7 @@ const reports: Partial<Record<string, Report>> = {
         "December 22, 2026 · We exported a 3,900 × 3,900 photo from LightCraft 0.22.0 for Mac with Metadata set to All. The 2,048 × 2,048 JPEG contained a rating of 5 in both EXIF and XMP. We found no Pick field or sidecar. We didn’t test how Lightroom imports the rating.",
       source: "visual/README.md#keeping-a-rating-in-a-resized-jpeg",
       runs: [],
-      images: [
-        {
-          app: "LightCraft",
-          src: "/store-preview/workflows/visual-light-dialog.webp",
-          caption:
-            "LightCraft’s browser export dialog shows the resize and metadata options. Photo by NASA / Buzz Aldrin, Apollo 11.",
-        },
-      ],
+      images: [],
     },
     additionalTrials: [
       {
@@ -6160,14 +5995,7 @@ const reports: Partial<Record<string, Report>> = {
         "December 19–22, 2026 · We reopened native projects in Compositor 1.9.5 and PhotoCraft 0.24.6 for Mac. We compared the PNGs after changing one word and painting a second stroke. LightCraft 0.22.0 for Mac kept the star rating in a smaller JPEG. We found no Pick flag in the file. We didn’t run Pixelmator Pro.",
       source: "visual/README.md",
       runs: [],
-      images: [
-        {
-          app: "LightCraft",
-          src: "/store-preview/workflows/visual-light-source.webp",
-          caption:
-            "The original photo in LightCraft’s browser editor with five stars. Photo by NASA / Buzz Aldrin, Apollo 11.",
-        },
-      ],
+      images: [],
     },
     feedback: [
       {
