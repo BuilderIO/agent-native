@@ -35,5 +35,6 @@ describe("Content auth plugin", () => {
     void authPlugin(nitroApp);
     const options = mocks.createAuthPlugin.mock.lastCall?.[0];
     expect(options.publicPaths).toContain("/form");
+    expect(options.publicPaths).toContain("/view");
   });
 });

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "figcraft-classic",
+  "app": "figcraft",
+  "title": "Classic UI",
+  "description": "Find Classic UI under View → Panels. Tools dock across the top, with Layers on the left and Design on the right.",
+  "summary": "Dock the tools in a top bar, like classic Figma.",
+  "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+  "version": 6,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Dock the tools in a full-width top bar, with layers docked on the left and properties on the right, like classic Figma. Reuse the existing tool actions and flyouts and keep every control reachable. Preserve keyboard shortcuts and allow narrow windows without clipping. Verify that drawing a shape and undoing it still works."
+  }
+}

@@ -1008,12 +1008,17 @@ export function useCollabReconcile({
         contentUpdatedAt === lastAppliedUpdatedAtRef.current &&
         lastAppliedValueRef.current !== null &&
         value !== lastAppliedValueRef.current;
+      const sameValueWithoutVersion =
+        !contentUpdatedAt &&
+        !contentRevision &&
+        lastAppliedValueRef.current === value;
       const externalNewer =
-        revisionChangedAtSameTimestamp ||
-        valueChangedAtSameTimestamp ||
-        !lastAppliedUpdatedAtRef.current ||
-        !contentUpdatedAt ||
-        contentUpdatedAt > lastAppliedUpdatedAtRef.current;
+        !sameValueWithoutVersion &&
+        (revisionChangedAtSameTimestamp ||
+          valueChangedAtSameTimestamp ||
+          !lastAppliedUpdatedAtRef.current ||
+          !contentUpdatedAt ||
+          contentUpdatedAt > lastAppliedUpdatedAtRef.current);
 
       if (collab && !isLeadClient) {
         peerWait.deadline = null;

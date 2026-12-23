@@ -15,6 +15,7 @@ import {
   BUILDER_SPACE_SETTINGS_URL,
   CHAT_CAPABILITY_UNAVAILABLE_MESSAGE,
   CHAT_CAPABILITY_UNSUPPORTED_MESSAGE,
+  CREDENTIAL_STORE_LOOKUP_FAILED_MESSAGE,
   NEW_CHAT_ACTION_HREF,
   PROVIDER_CREDENTIAL_REJECTED_MESSAGE,
   SERVER_AUTHORED_CREDENTIAL_CODES,
@@ -43,6 +44,8 @@ function interpolate(
     "agentChat.errorMessages.startNewChat": "Neuen Chat starten",
     "agentChat.errorMessages.addCreditsInBuilder":
       "Credits bei Builder hinzufügen",
+    "agentChat.errorMessages.credentialStoreLookupFailed":
+      "Gespeicherte Verbindungen konnten nicht gelesen werden. Stelle die Verbindung neu her, wenn das Problem weiterhin besteht.",
   };
   return (messages[key] ?? String(options.defaultValue ?? key)).replace(
     /{{\s*(\w+)\s*}}/g,
@@ -51,6 +54,22 @@ function interpolate(
 }
 
 describe("formatChatErrorText", () => {
+  it.each([
+    "Daily credit limit reached. It resets at 2026-12-16T00:00:00.000Z.",
+    "This workspace's monthly credit limit is reached. It resets at 2027-01-01T00:00:00.000Z.",
+  ])(
+    "shows the Studio limit text, not the provider rate-limit text",
+    (message) => {
+      for (const code of [
+        "rate_limited",
+        "http_429",
+        "an_studio_limit_reached",
+      ]) {
+        expect(normalizeChatError(message, code).message).toBe(message);
+      }
+    },
+  );
+
   it.each(["call_app_action", "save-deck", "update-record"])(
     "keeps uncertain-write warnings readable for %s without losing diagnostics",
     (tool) => {
@@ -221,6 +240,24 @@ describe("formatChatErrorText", () => {
     expect(normalized.details).toBe("429 status code (no body)");
     expect(normalized.message).not.toContain("no body");
   });
+
+  it.each([
+    [
+      "rate_limit_exceeded",
+      "Daily gateway request cap reached (cap: 5000). Please try again tomorrow.",
+    ],
+    [
+      "too_many_concurrent_requests",
+      "Too many concurrent gateway requests for this organization (cap: 500).",
+    ],
+  ])(
+    "shows the gateway's own %s limit message instead of the provider copy",
+    (code, message) => {
+      const normalized = normalizeChatError(message, code);
+      expect(normalized.message).toBe(message);
+      expect(normalized.message).not.toContain("model provider");
+    },
+  );
 
   it.each([
     "http_413",
@@ -561,14 +598,14 @@ describe("malformed provider request", () => {
     },
   );
 
-  it("gives a typed attachment rejection smaller and supported-format guidance", () => {
+  it("gives a typed attachment rejection format, size, and URL guidance", () => {
     const normalized = normalizeChatError(
       "Invalid 'input[0].content[1].image_url': image size exceeds limit.",
       "invalid_attachment",
     );
 
     expect(normalized.message).toBe(
-      "The model provider rejected this attachment's format or size. For images, export a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported file format or paste the relevant text, then attach it again.",
+      "The model provider couldn't read this attachment. For images, use a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported format or paste the relevant text. If it's a URL, make sure it's publicly accessible and hasn't expired, then attach it again.",
     );
     expect(normalized.details).toContain("image_url");
     expect(normalized.message).not.toMatch(/retry/i);
@@ -699,15 +736,21 @@ describe("localizeKnownChatErrorText", () => {
       "provider detail",
       "invalid_attachment",
     );
+    const translate = (key: string, options?: Record<string, unknown>) =>
+      key === "agentChat.errorMessages.invalidAttachment"
+        ? "Bitte verwenden Sie ein kleineres Bild in einem unterstützten Format."
+        : interpolate(key, options);
 
+    expect(localizeKnownChatErrorText(normalized.message, translate)).toBe(
+      "Bitte verwenden Sie ein kleineres Bild in einem unterstützten Format.",
+    );
     expect(
-      localizeKnownChatErrorText(normalized.message, (key, options) =>
-        key === "agentChat.errorMessages.invalidAttachment"
-          ? "Bitte exportieren Sie ein kleineres Bild in einem unterstützten Format."
-          : interpolate(key, options),
+      localizeKnownChatErrorText(
+        "Error: The model provider rejected this attachment's format or size. For images, export a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported file format or paste the relevant text, then attach it again.",
+        translate,
       ),
     ).toBe(
-      "Bitte exportieren Sie ein kleineres Bild in einem unterstützten Format.",
+      "Fehler: Bitte verwenden Sie ein kleineres Bild in einem unterstützten Format.",
     );
   });
 
@@ -752,6 +795,17 @@ describe("localizeKnownChatErrorText", () => {
 
 describe("credential failures map on the typed code", () => {
   const translateKnown = (key: string) => `localized:${key}`;
+
+  it("localizes missing-provider guidance in new and saved chats", () => {
+    for (const message of [
+      LLM_MISSING_CREDENTIALS_MESSAGE,
+      "No LLM provider is connected. Open Settings > Agent > AI providers, then connect Builder.io or add a provider key.",
+    ]) {
+      expect(localizeKnownChatErrorText(message, translateKnown)).toBe(
+        "localized:agentChat.errorMessages.noProviderConnected",
+      );
+    }
+  });
 
   it("gives every credential code user-facing text the chat card can show", () => {
     const raw = "upstream said something provider-specific";
@@ -842,6 +896,60 @@ describe("credential failures map on the typed code", () => {
   });
 });
 
+describe("credential store lookup failures", () => {
+  const serverMessage =
+    "Could not read your saved connections. Reconnect the connection if the issue continues.";
+
+  it("normalizes the code to the non-retryable guidance", () => {
+    expect(
+      normalizeChatError(serverMessage, "credential_store_lookup_failed"),
+    ).toStrictEqual({ message: CREDENTIAL_STORE_LOOKUP_FAILED_MESSAGE });
+    expect(CREDENTIAL_STORE_LOOKUP_FAILED_MESSAGE).toBe(serverMessage);
+    expect(
+      formatChatErrorText(
+        serverMessage,
+        undefined,
+        "credential_store_lookup_failed",
+      ),
+    ).toBe(`Error: ${serverMessage}`);
+    expect(CREDENTIAL_STORE_LOOKUP_FAILED_MESSAGE).not.toMatch(
+      /try again|retry|temporar|moment/i,
+    );
+  });
+
+  it("keeps the raw server text as details when the code's copy differs", () => {
+    const raw = "credential store timed out on org lookup";
+    expect(
+      normalizeChatError(raw, "credential_store_lookup_failed"),
+    ).toStrictEqual({
+      message: CREDENTIAL_STORE_LOOKUP_FAILED_MESSAGE,
+      details: raw,
+    });
+  });
+
+  it("looks up the localized key rather than returning English", () => {
+    const keys: string[] = [];
+    const translated = localizeKnownChatErrorText(
+      formatChatErrorText(
+        serverMessage,
+        undefined,
+        "credential_store_lookup_failed",
+      ),
+      (key, options) => {
+        keys.push(key);
+        return interpolate(key, options);
+      },
+    );
+
+    expect(keys).toContain(
+      "agentChat.errorMessages.credentialStoreLookupFailed",
+    );
+    expect(translated).toBe(
+      "Fehler: Gespeicherte Verbindungen konnten nicht gelesen werden. Stelle die Verbindung neu her, wenn das Problem weiterhin besteht.",
+    );
+  });
+});
+
 describe("run outcomes the browser reads from the server's record", () => {
   it("has localized copy for every terminal message", () => {
     for (const message of [
@@ -856,5 +964,15 @@ describe("run outcomes the browser reads from the server's record", () => {
         message,
       ).toMatch(/^localized:agentChat\.errorMessages\./);
     }
+  });
+});
+
+describe("AN Studio daily cap", () => {
+  it("shows the reset time instead of the provider rate-limit text", () => {
+    const raw =
+      "Daily credit limit reached. It resets at 2026-12-16T00:00:00.000Z.";
+    expect(normalizeChatError(raw, "an_studio_limit_reached").message).toBe(
+      raw,
+    );
   });
 });

@@ -1,0 +1,2135 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 6729b11..953138e 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -2207,9 +2207,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd"
+ dependencies = [
+  "cfg-if",
++ "js-sys",
+  "libc",
+  "r-efi 5.3.0",
+  "wasip2",
++ "wasm-bindgen",
+ ]
+ 
+ [[package]]
+@@ -3812,6 +3814,7 @@ name = "notecraft-ocr"
+ version = "0.0.34"
+ dependencies = [
+  "image",
++ "notecraft-model",
+  "ocrs",
+  "rten",
+  "serde_json",
+@@ -3913,9 +3916,11 @@ dependencies = [
+  "epaint",
+  "flate2",
+  "fontdb",
++ "getrandom 0.3.4",
+  "hayro",
+  "image",
+  "jni 0.22.4",
++ "js-sys",
+  "jxl-oxide",
+  "log",
+  "notecraft-diagram",
+@@ -3942,11 +3947,31 @@ dependencies = [
+  "unicode-bidi-mirroring",
+  "unicode-segmentation",
+  "ureq",
++ "wasm-bindgen",
++ "wasm-bindgen-futures",
+  "web-time",
+  "zeroize",
+  "zip",
+ ]
+ 
++[[package]]
++name = "notecraft-web"
++version = "0.0.34"
++dependencies = [
++ "eframe",
++ "egui",
++ "js-sys",
++ "notecraft-engine",
++ "notecraft-formats",
++ "notecraft-model",
++ "notecraft-store",
++ "notecraft-ui-egui",
++ "wasm-bindgen",
++ "wasm-bindgen-futures",
++ "web-sys",
++ "zip",
++]
++
+ [[package]]
+ name = "ntapi"
+ version = "0.4.3"
+diff --git a/Cargo.toml b/Cargo.toml
+index ae83510..3c2f6a7 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -124,3 +124,9 @@ codegen-units = 16
+ debug = 0
+ 
+ 
++
++# Playground's web build (patches/onenote.yaml): release with whole-program optimisation.
++[profile.playground-web]
++inherits = "release"
++lto = "fat"
++codegen-units = 1
+diff --git a/apps/notecraft-web/Cargo.toml b/apps/notecraft-web/Cargo.toml
+new file mode 100644
+index 0000000..10848a5
+--- /dev/null
++++ b/apps/notecraft-web/Cargo.toml
+@@ -0,0 +1,29 @@
++# NoteCraft in the browser, for Playground (patches/onenote.yaml in github.com/daijro/openplayground).
++# The window is crates/ui-egui; crates/model/src/playground.rs gives the library its files and clock on wasm.
++# Build with: trunk build --release   (from apps/notecraft-web)
++[package]
++name = "notecraft-web"
++version.workspace = true
++edition.workspace = true
++rust-version.workspace = true
++license.workspace = true
++publish.workspace = true
++description = "NoteCraft in the browser"
++
++[[bin]]
++name = "notecraft-web"
++path = "src/main.rs"
++
++[target.'cfg(target_arch = "wasm32")'.dependencies]
++notecraft-engine = { workspace = true }
++notecraft-formats = { workspace = true }
++notecraft-model = { workspace = true }
++notecraft-store = { workspace = true }
++notecraft-ui-egui = { workspace = true }
++eframe = { workspace = true }
++egui = { workspace = true }
++zip = { workspace = true }
++wasm-bindgen = "0.2"
++wasm-bindgen-futures = "0.4"
++js-sys = "0.3"
++web-sys = { version = "0.3", features = ["Window", "Document", "Element", "Node", "HtmlElement", "HtmlAnchorElement", "HtmlCanvasElement", "Blob", "BlobPropertyBag", "Url", "Location", "Storage", "BeforeUnloadEvent", "console"] }
+diff --git a/apps/notecraft-web/Trunk.toml b/apps/notecraft-web/Trunk.toml
+new file mode 100644
+index 0000000..0b57fe8
+--- /dev/null
++++ b/apps/notecraft-web/Trunk.toml
+@@ -0,0 +1,4 @@
++[build]
++target = "index.html"
++public_url = "./"
++filehash = true
+diff --git a/apps/notecraft-web/index.html b/apps/notecraft-web/index.html
+new file mode 100644
+index 0000000..54ec5c1
+--- /dev/null
++++ b/apps/notecraft-web/index.html
+@@ -0,0 +1,26 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
++  <title>NoteCraft</title>
++  <link data-trunk rel="icon" href="../../assets/brand/notecraft-64.png" />
++  <link data-trunk rel="rust" data-bin="notecraft-web" data-wasm-opt="0" data-cargo-profile="release" />
++  <!-- The CJK face, loaded when a page needs it (src/main.rs), with its licence -->
++  <link data-trunk rel="copy-file" href="../../assets/fonts/NotoSansCJKsc-Regular.otf" />
++  <link data-trunk rel="copy-file" href="../../assets/fonts/OFL-NotoSansCJKsc.txt" />
++  <style>
++    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #f3f1f8; }
++    #notecraft_canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
++    #notecraft_loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
++      color: #555; font: 14px system-ui, sans-serif; pointer-events: none; }
++    .notecraft_sr_only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
++    @media (prefers-color-scheme: dark) { html, body { background: #1d1b22; } #notecraft_loading { color: #bbb; } }
++  </style>
++</head>
++<body>
++  <canvas id="notecraft_canvas" aria-describedby="notecraft_storage_notice"></canvas>
++  <p id="notecraft_storage_notice" class="notecraft_sr_only" role="status" aria-live="polite"></p>
++  <div id="notecraft_loading">Loading NoteCraft&hellip;</div>
++</body>
++</html>
+diff --git a/apps/notecraft-web/src/main.rs b/apps/notecraft-web/src/main.rs
+new file mode 100644
+index 0000000..c884040
+--- /dev/null
++++ b/apps/notecraft-web/src/main.rs
+@@ -0,0 +1,621 @@
++// SPDX-License-Identifier: MIT OR Apache-2.0
++//! NoteCraft in the browser, for Playground (patches/onenote.yaml in github.com/daijro/openplayground): the desktop
++//! window (crates/ui-egui) on the page's canvas.
++//!
++//! The notebooks folder is `/NoteCraft`, in memory (crates/model/src/playground.rs). Playground's Files keep it as the
++//! same plain folders at `browser:/NoteCraft/â€¦`: it is read from there at start, and every file NoteCraft writes or
++//! removes is written or removed there after the frame (through the page's `globalThis.playgroundFiles`). The standalone
++//! site keeps personal settings in that browser's local storage; an invitation session stays transient. The first
++//! start loads the official Welcome notebook as a separate notebook. A page opened from a Playground invitation (`?pg-session=<room>`) keeps its
++//! notebooks in the tab only, so joining someone's session never touches this browser's own notebooks.
++//! Also: pictures in pages load from the in-memory folder, files dropped on the page can be inserted, and "Open in
++//! NoteCraft" on a page file opens it (one of these notebooks') or copies it into a Quick Notes notebook. The CJK face
++//! (16 MB) is a file next to the page, fetched the first time a page or a title needs it, and a pen's pressure
++//! (from the browser's pen pointer events) reaches the window as the touch force its ink reads.
++
++#[cfg(any(target_arch = "wasm32", test))]
++#[path = "../../../.github/web-build/session_storage.web.rs"]
++mod session_storage;
++
++#[cfg(target_arch = "wasm32")]
++mod web {
++    use super::session_storage::SessionChanges;
++    use eframe::egui;
++    use notecraft_engine::{Output, Params, Session};
++    use notecraft_model::playground::std::fs;
++    use notecraft_store::Settings;
++    use notecraft_ui_egui::NoteCraftApp;
++    use std::cell::RefCell;
++    use std::io::{Cursor, Read as _};
++    use std::path::Path;
++    use wasm_bindgen::{JsCast as _, JsValue, closure::Closure};
++
++    /// The notebooks folder, in memory and in Files (`browser:/NoteCraft`).
++    pub const ROOT: &str = "/NoteCraft";
++    /// The settings (theme, the page open last), personal: a dot folder is not a notebook.
++    const SETTINGS: &str = "/NoteCraft/.notecraft/settings.toml";
++    const SETTINGS_KEY: &str = "notecraft.settings.v1";
++
++    thread_local! {
++        /// Files Playground handed in ("Open in NoteCraft"), for the next frame.
++        static OPENED: RefCell<Vec<JsValue>> = const { RefCell::new(Vec::new()) };
++        static CTX: std::cell::OnceCell<egui::Context> = const { std::cell::OnceCell::new() };
++        static CJK: RefCell<Face> = const { RefCell::new(Face::Wanted) };
++        /// The release Welcome archive's files (html/… and cmgfm/…), kept so Finish can install the chosen edition.
++        static WELCOME: RefCell<Vec<(std::path::PathBuf, Vec<u8>)>> = const { RefCell::new(Vec::new()) };
++    }
++
++    /// The CJK face, which crates/text leaves out of the wasm (patches/onenote.yaml): its file beside the page.
++    const CJK_FILE: &str = "NotoSansCJKsc-Regular.otf";
++    /// The name crates/text gives it, so the window has one face of that name either way.
++    const CJK_NAME: &str = "noto-sans-cjk-sc";
++
++    enum Face {
++        Wanted,
++        Loading,
++        Arrived(Vec<u8>),
++        Added,
++    }
++
++    /// Chinese, Japanese or Korean letters (and their punctuation and full-width forms).
++    fn cjk(text: &str) -> bool {
++        text.chars().any(|c| matches!(c as u32, 0x2E80..=0x9FFF | 0xA960..=0xA97F | 0xAC00..=0xD7AF | 0xF900..=0xFAFF | 0xFE30..=0xFE4F | 0xFF00..=0xFFEF | 0x20000..=0x3FFFF))
++    }
++
++    /// `fetch(url)`'s bytes.
++    async fn fetch(url: &str) -> Option<Vec<u8>> {
++        let global = js_sys::global();
++        let response = wait(get(&global, "fetch").dyn_into::<js_sys::Function>().ok()?.call1(&global, &url.into()).ok()).await?;
++        if !get(&response, "ok").is_truthy() {
++            return None;
++        }
++        let read = get(&response, "arrayBuffer").dyn_into::<js_sys::Function>().ok()?;
++        Some(js_sys::Uint8Array::new(&wait(read.call0(&response).ok()).await?).to_vec())
++    }
++
++    /// Replaces only the managed browser Welcome notebook; sibling notebooks stay untouched.
++    /// When the hosted archive is absent (local builds), returns Ok(None) so startup seeds a local notebook.
++    async fn ensure_welcome_notebook() -> Result<Option<String>, String> {
++        let notebook = Path::new(ROOT).join("welcome-to-notecraft");
++        let Some(bytes) = fetch("./welcome-notebook.zip").await else {
++            return Ok(None);
++        };
++        let mut archive = zip::ZipArchive::new(Cursor::new(bytes)).map_err(|e| format!("The release Welcome notebook archive is invalid: {e}"))?;
++        if archive.len() > 5000 {
++            return Err("The release Welcome notebook archive contains too many files".into());
++        }
++        let mut files = Vec::with_capacity(archive.len());
++        let mut total = 0_u64;
++        for index in 0..archive.len() {
++            let mut entry = archive.by_index(index).map_err(|e| format!("Could not read a Welcome notebook file: {e}"))?;
++            if entry.is_dir() {
++                continue;
++            }
++            let relative = entry.enclosed_name().ok_or_else(|| "The Welcome notebook archive has an unsafe path".to_string())?.to_path_buf();
++            let components = relative.components().collect::<Vec<_>>();
++            if components.len() < 2 || !matches!(components[0].as_os_str().to_str(), Some("html" | "cmgfm")) {
++                return Err("The Welcome notebook archive has an unexpected path".into());
++            }
++            total = total.saturating_add(entry.size());
++            if total > 200 * 1024 * 1024 || entry.size() > 20 * 1024 * 1024 {
++                return Err("The Welcome notebook archive is larger than expected".into());
++            }
++            let mut content = Vec::with_capacity(entry.size() as usize);
++            entry.read_to_end(&mut content).map_err(|e| format!("Could not unpack a Welcome notebook file: {e}"))?;
++            files.push((relative, content));
++        }
++        for (format, page) in [("html", "00-start/welcome/index.html"), ("cmgfm", "00-start/welcome/index.md")] {
++            for required in [Path::new(format).join("_node.toml"), Path::new(format).join(page)] {
++                if !files.iter().any(|(name, _)| name == &required) {
++                    return Err(format!("The Welcome notebook archive is missing {}", required.display()));
++                }
++            }
++            let languages = files
++                .iter()
++                .filter_map(|(name, _)| {
++                    let mut parts = name.components();
++                    let first = parts.next()?.as_os_str().to_str()?;
++                    let second = parts.next()?.as_os_str().to_str()?;
++                    (first == format && second.len() == 5 && second.as_bytes()[0].is_ascii_digit()).then_some(second.to_owned())
++                })
++                .collect::<std::collections::HashSet<_>>();
++            if languages.len() != 16 {
++                return Err(format!("The {format} Welcome notebook has {} language folders; expected 16", languages.len()));
++            }
++        }
++        WELCOME.with_borrow_mut(|w| *w = files);
++        install_edition("html")?;
++        Ok(Some(notebook.to_string_lossy().into_owned()))
++    }
++
++    /// Installs one edition ("html" or "cmgfm") of the Welcome notebook at the notebook root, replacing the managed
++    /// copy. Finish calls this through the same hook the desktop app uses, so the chosen format is what gets installed.
++    fn install_edition(format: &str) -> Result<std::path::PathBuf, String> {
++        let notebook = Path::new(ROOT).join("welcome-to-notecraft");
++        let files = WELCOME.with_borrow(|w| w.clone());
++        if files.is_empty() {
++            return Err("the Welcome notebook has not been loaded yet".into());
++        }
++        if fs::metadata(&notebook).is_ok() {
++            fs::remove_dir_all(&notebook).map_err(|e| format!("Could not replace the existing Welcome notebook: {e}"))?;
++        }
++        for (relative, content) in files {
++            let Ok(edition) = relative.strip_prefix(format) else { continue };
++            fs::write(notebook.join(edition), content).map_err(|e| format!("Could not install the Welcome notebook: {e}"))?;
++        }
++        Ok(notebook)
++    }
++    fn api() -> Option<JsValue> {
++        js_sys::Reflect::get(&js_sys::global(), &"playgroundFiles".into()).ok().filter(JsValue::is_object)
++    }
++
++    fn get(o: &JsValue, k: &str) -> JsValue {
++        js_sys::Reflect::get(o, &k.into()).unwrap_or(JsValue::UNDEFINED)
++    }
++
++    /// `playgroundFiles[method](...args)`; None when the page has none or it threw.
++    fn call(method: &str, args: &[JsValue]) -> Option<JsValue> {
++        let api = api()?;
++        let f = get(&api, method).dyn_into::<js_sys::Function>().ok()?;
++        f.apply(&api, &args.iter().collect::<js_sys::Array>()).ok()
++    }
++
++    async fn wait(v: Option<JsValue>) -> Option<JsValue> {
++        let promise = v?.dyn_into::<js_sys::Promise>().ok()?;
++        wasm_bindgen_futures::JsFuture::from(promise).await.ok()
++    }
++
++    pub fn repaint() {
++        CTX.with(|c| c.get().map(egui::Context::request_repaint));
++    }
++
++    /// Opened from a Playground invitation: the session's notebooks stay in this tab.
++    fn invited() -> bool {
++        web_sys::window().and_then(|w| w.location().search().ok()).is_some_and(|q| q.split(['?', '&']).any(|p| p.starts_with("pg-session=")))
++    }
++
++    /// Browser-local preferences for the standalone site (Playground uses its Files API instead).
++    fn browser_settings() -> Option<web_sys::Storage> {
++        web_sys::window()?.local_storage().ok().flatten()
++    }
++
++    fn load_browser_settings() {
++        let Some(storage) = browser_settings() else { return };
++        if let Ok(Some(contents)) = storage.get_item(SETTINGS_KEY) {
++            fs::put(Path::new(SETTINGS), contents.into_bytes());
++        }
++    }
++
++    /// The notebooks this browser keeps in Files, into the in-memory folder. False when there are none (or no Files).
++    async fn load() -> bool {
++        let Some(list) = wait(call("files", &[format!("browser:{ROOT}").into()])).await else { return false };
++        let paths: Vec<String> = js_sys::Array::from(&list).iter().filter_map(|p| p.as_string()).collect();
++        for p in &paths {
++            if let (Some(local), Some(bytes)) = (p.strip_prefix("browser:"), wait(call("read", &[p.into()])).await) {
++                fs::put(Path::new(local), js_sys::Uint8Array::new(&bytes).to_vec());
++            }
++        }
++        !paths.is_empty()
++    }
++
++    /// Picture links in pages (`file:///NoteCraft/â€¦/assets/x.png`), read from the in-memory folder.
++    struct Files;
++
++    impl egui::load::BytesLoader for Files {
++        fn id(&self) -> &str {
++            "notecraft::web::Files"
++        }
++        fn load(&self, _: &egui::Context, uri: &str) -> egui::load::BytesLoadResult {
++            let path = uri.strip_prefix("file://").ok_or(egui::load::LoadError::NotSupported)?.replace("%20", " ");
++            match fs::read(&path) {
++                Ok(bytes) => Ok(egui::load::BytesPoll::Ready { size: None, bytes: egui::load::Bytes::Shared(bytes.into()), mime: None }),
++                Err(e) => Err(egui::load::LoadError::Loading(e.to_string())),
++            }
++        }
++        fn forget(&self, _: &str) {}
++        fn forget_all(&self) {}
++        fn byte_size(&self) -> usize {
++            0
++        }
++    }
++
++    fn params(pairs: &[(&str, &str)]) -> Params {
++        pairs.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect()
++    }
++
++    /// Deliver an explicit export through the browser, outside the virtual filesystem.
++    fn download_picture(file: &notecraft_ui_egui::app::FileDownload) -> Result<(), JsValue> {
++        let window = web_sys::window().ok_or_else(|| JsValue::from_str("Browser window is unavailable"))?;
++        let document = window.document().ok_or_else(|| JsValue::from_str("Browser document is unavailable"))?;
++        let body = document.body().ok_or_else(|| JsValue::from_str("Browser document body is unavailable"))?;
++        let anchor = document.create_element("a")?.dyn_into::<web_sys::HtmlAnchorElement>()?;
++        let parts = js_sys::Array::new();
++        parts.push(&js_sys::Uint8Array::from(file.bytes.as_slice()));
++        let options = web_sys::BlobPropertyBag::new();
++        options.set_type(file.mime);
++        let blob = web_sys::Blob::new_with_u8_array_sequence_and_options(&parts, &options)?;
++        let url = web_sys::Url::create_object_url_with_blob(&blob)?;
++        anchor.set_href(&url);
++        anchor.set_download(&file.name);
++        if let Err(error) = body.append_child(&anchor) {
++            let _ = web_sys::Url::revoke_object_url(&url);
++            return Err(error);
++        }
++        anchor.click();
++        anchor.remove();
++        // Keep the URL alive while the browser starts reading the Blob.
++        let cleanup_url = url.clone();
++        let cleanup = Closure::once(move || {
++            let _ = web_sys::Url::revoke_object_url(&cleanup_url);
++        });
++        match window.set_timeout_with_callback_and_timeout_and_arguments_0(cleanup.as_ref().unchecked_ref(), 60_000) {
++            Ok(_) => cleanup.forget(),
++            Err(error) => {
++                let _ = web_sys::Url::revoke_object_url(&url);
++                return Err(error);
++            }
++        }
++        Ok(())
++    }
++
++    pub struct Web {
++        pub app: NoteCraftApp,
++        /// The in-memory folder is kept in Files.
++        persist: bool,
++        /// Standalone site preferences use browser-local storage; invitation sessions stay transient.
++        local_settings: bool,
++        unsaved: Option<bool>,
++        session_changes: SessionChanges,
++        /// Keeps the callback alive and prevents repeating a failed registration alert.
++        unload_warning: Option<Closure<dyn Fn(web_sys::BeforeUnloadEvent)>>,
++    }
++
++    impl Web {
++        /// Register only after note changes, not for a clean demo or preferences.
++        fn protect_session_changes(&mut self) {
++            if self.persist || !self.session_changes.needs_warning() || self.unload_warning.is_some() {
++                return;
++            }
++            let Some(window) = web_sys::window() else { return };
++            let warning = Closure::<dyn Fn(web_sys::BeforeUnloadEvent)>::new(|event: web_sys::BeforeUnloadEvent| {
++                event.prevent_default();
++                event.set_return_value("Notes in this tab will be lost.");
++            });
++            if window.add_event_listener_with_callback("beforeunload", warning.as_ref().unchecked_ref()).is_err() {
++                self.app.alert(
++                    "session-storage-guard",
++                    notecraft_ui_egui::i18n::t_id("ui.kept_in_this_tab"),
++                    notecraft_ui_egui::i18n::t_id("ui.session_storage_guard_failed"),
++                );
++            }
++            self.unload_warning = Some(warning);
++        }
++
++        /// A page file Playground handed in: one of these notebooks' pages opens; any other becomes a new page in the
++        /// Quick Notes notebook.
++        fn open(&mut self, file: &JsValue) {
++            let name = get(file, "name").as_string().unwrap_or_default();
++            let path = get(file, "path").as_string().unwrap_or_default();
++            if let Some(dir) = path.strip_prefix("browser:").map(Path::new).filter(|p| p.starts_with(ROOT)).and_then(Path::parent)
++                && self.app.session().resolve(&dir.to_string_lossy()).is_ok()
++            {
++                return self.app.open_path(&dir.to_string_lossy());
++            }
++            let text = String::from_utf8_lossy(&js_sys::Uint8Array::new(&get(file, "bytes")).to_vec()).into_owned();
++            let (stem, ext) = name.rsplit_once('.').unwrap_or((&name, ""));
++            let (format, body) = if ext.eq_ignore_ascii_case("md") {
++                ("cmgfm", notecraft_formats::frontmatter::split_front(&text).1)
++            } else {
++                ("html", notecraft_formats::html::inner(&text))
++            };
++            let s = self.app.session_mut();
++            let path = |o: Output| if let Output::Path(p) = o { Some(p.to_string_lossy().into_owned()) } else { None };
++            let notebook = s.tree().iter().find(|n| n.info.title == "Quick Notes").map(|n| n.path.to_string_lossy().into_owned());
++            let notebook = notebook.or_else(|| s.run("notebook.create", &params(&[("name", "Quick Notes"), ("empty", "true")])).ok().and_then(path));
++            let Some(notebook) = notebook else { return };
++            let section = s
++                .tree()
++                .iter()
++                .find(|n| n.path.to_string_lossy() == notebook)
++                .and_then(|n| n.children.iter().find(|c| c.info.kind == notecraft_model::NodeKind::Section));
++            let section = section.map(|c| c.path.to_string_lossy().into_owned());
++            let section = section.or_else(|| {
++                s.run("node.create", &params(&[("parent", &notebook), ("kind", "section"), ("title", "Opened files")])).ok().and_then(path)
++            });
++            let Some(section) = section else { return };
++            let Some(page) =
++                s.run("node.create", &params(&[("parent", &section), ("kind", "page"), ("title", stem), ("format", format)])).ok().and_then(path)
++            else {
++                return;
++            };
++            let _ = s.run("page.save", &params(&[("path", &page), ("body", &body)]));
++            self.app.open_path(&page);
++        }
++
++        /// The CJK face: fetched once the open page or a title in the tree has those letters, then added behind the
++        /// window's faces (after the window has put its own in, which would replace it).
++        fn faces(&mut self) {
++            let ready = CJK.with_borrow_mut(|face| match face {
++                Face::Wanted => {
++                    fn titles(n: &notecraft_store::tree::Node) -> bool {
++                        cjk(&n.info.title) || n.children.iter().any(titles)
++                    }
++                    if self.app.body().is_some_and(cjk) || self.app.session().tree().iter().any(titles) {
++                        *face = Face::Loading;
++                        wasm_bindgen_futures::spawn_local(async {
++                            let bytes = fetch(CJK_FILE).await;
++                            CJK.set(bytes.map_or(Face::Added, Face::Arrived));
++                            repaint();
++                        });
++                    }
++                    None
++                }
++                Face::Arrived(_) => match std::mem::replace(face, Face::Added) {
++                    Face::Arrived(bytes) => Some(bytes),
++                    _ => None,
++                },
++                _ => None,
++            });
++            if let (Some(bytes), Some(ctx)) = (ready, CTX.with(|c| c.get().cloned())) {
++                use egui::epaint::text::{FontInsert, FontPriority, InsertFontFamily};
++                notecraft_ui_egui::fonts::install_once(&ctx);
++                let families = [egui::FontFamily::Proportional, egui::FontFamily::Monospace];
++                let families = families.map(|family| InsertFontFamily { family, priority: FontPriority::Lowest }).to_vec();
++                ctx.add_font(FontInsert::new(CJK_NAME, egui::FontData::from_owned(bytes), families));
++            }
++        }
++
++        /// After the window's frame: files handed in, the in-memory folder's changes to Files, the unsaved state.
++        fn after(&mut self) {
++            for file in OPENED.take() {
++                self.open(&file);
++            }
++            for p in fs::changes() {
++                if !p.starts_with(ROOT) {
++                    continue;
++                }
++                if !self.persist {
++                    self.session_changes.observe_file(&p);
++                    if self.local_settings && p == Path::new(SETTINGS) {
++                        if let (Some(storage), Ok(bytes)) = (browser_settings(), fs::read(&p)) {
++                            if let Ok(contents) = String::from_utf8(bytes)
++                                && storage.set_item(SETTINGS_KEY, &contents).is_err()
++                            {
++                                web_sys::console::error_1(&"Could not save NoteCraft settings in this browser".into());
++                            }
++                        }
++                    }
++                    continue;
++                }
++                let target = JsValue::from(format!("browser:{}", p.to_string_lossy()));
++                match fs::metadata(&p) {
++                    Ok(m) if m.is_file() => {
++                        let bytes = fs::read(&p).unwrap_or_default();
++                        call("write", &[target, js_sys::Uint8Array::from(bytes.as_slice()).into()]);
++                    }
++                    Ok(_) => {}
++                    Err(_) => {
++                        call("remove", &[target]);
++                    }
++                }
++            }
++            self.faces();
++            let editor_unsaved = self.app.is_dirty();
++            if !self.persist {
++                self.session_changes.observe_editor(editor_unsaved);
++                self.protect_session_changes();
++            }
++            let unsaved = if self.persist { editor_unsaved } else { self.session_changes.needs_warning() };
++            if self.unsaved.replace(unsaved) != Some(unsaved) {
++                call("setUnsaved", &[unsaved.into()]);
++            }
++        }
++    }
++
++    impl Drop for Web {
++        fn drop(&mut self) {
++            if let (Some(window), Some(warning)) = (web_sys::window(), self.unload_warning.as_ref()) {
++                let _ = window.remove_event_listener_with_callback("beforeunload", warning.as_ref().unchecked_ref());
++            }
++        }
++    }
++
++    impl eframe::App for Web {
++        fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
++            raw_input.events.extend(self.app.take_events());
++            // A finger on the page pans it and a tap places the caret, as in the desktop and Android
++            // builds (issue #668): without this a finger was a mouse, so a drag drew or selected.
++            self.app.route_touches(ctx, raw_input);
++            // A dropped file is only a name on the web: its bytes go where that name points in the in-memory
++            // folder, so the window's "Insert the picture" / "Attach the file" copy it into the page.
++            for f in raw_input.dropped_files.clone() {
++                wasm_bindgen_futures::spawn_local(async move {
++                    if let Ok(bytes) = f.bytes_async().await {
++                        fs::put(f.path(), bytes);
++                    }
++                });
++            }
++        }
++
++        fn ui(&mut self, ui: &mut egui::Ui, _: &mut eframe::Frame) {
++            self.app.enable_file_downloads();
++            self.app.show(ui);
++            for file in self.app.take_file_downloads() {
++                if let Err(error) = download_picture(&file) {
++                    let error = error.as_string().unwrap_or_else(|| format!("{error:?}"));
++                    let message = notecraft_ui_egui::i18n::format_message_id("ui.cannot_write_the_picture_error", &[("error", &error)]);
++                    self.app.alert("picture-download", notecraft_ui_egui::i18n::t_id("ui.save_picture_2"), &message);
++                    ui.ctx().request_repaint();
++                }
++            }
++            self.after();
++        }
++
++        fn as_any_mut(&mut self) -> Option<&mut dyn std::any::Any> {
++            Some(self)
++        }
++    }
++
++    fn seed_local_starter_notebook(session: &mut Session) -> Option<String> {
++        if !session.tree().is_empty() {
++            return None;
++        }
++        let path_of = |o: Output| if let Output::Path(p) = o { Some(p.to_string_lossy().into_owned()) } else { None };
++        let nb = session
++            .run("notebook.create", &params(&[("name", "Project Notes"), ("empty", "true")]))
++            .ok()
++            .and_then(path_of)?;
++        let planning = session
++            .run("node.create", &params(&[("parent", &nb), ("kind", "section"), ("title", "Planning")]))
++            .ok()
++            .and_then(path_of)?;
++        let research = session
++            .run("node.create", &params(&[("parent", &nb), ("kind", "section"), ("title", "Research")]))
++            .ok()
++            .and_then(path_of)?;
++
++        let spec = session
++            .run("node.create", &params(&[("parent", &planning), ("kind", "page"), ("title", "Release Plan"), ("format", "cmgfm")]))
++            .ok()
++            .and_then(path_of)?;
++        let checklist = session
++            .run("node.create", &params(&[("parent", &planning), ("kind", "page"), ("title", "Launch Checklist"), ("format", "cmgfm")]))
++            .ok()
++            .and_then(path_of)?;
++        let arch = session
++            .run("node.create", &params(&[("parent", &research), ("kind", "page"), ("title", "Architecture Notes"), ("format", "cmgfm")]))
++            .ok()
++            .and_then(path_of)?;
++        let meeting = session
++            .run("node.create", &params(&[("parent", &research), ("kind", "page"), ("title", "Weekly Sync"), ("format", "cmgfm")]))
++            .ok()
++            .and_then(path_of)?;
++
++        let _ = session.run(
++            "page.save",
++            &params(&[
++                ("path", &spec),
++                (
++                    "body",
++                    "## Release overview\n\n\
++                     Coordinate sign-off milestones with the [Launch Checklist](../launch-checklist/) before tagging.\n\n\
++                     Review storage constraints in [Architecture Notes](../../research/architecture-notes/) and track upstream docs at [Rust Lang](https://www.rust-lang.org/).",
++                ),
++            ]),
++        );
++        let _ = session.run(
++            "page.save",
++            &params(&[
++                ("path", &checklist),
++                (
++                    "body",
++                    "## Pre-flight tasks\n\n\
++                     Confirm every milestone listed in the [Release Plan](../release-plan/) has an owner.\n\n\
++                     Verify offline sync behavior against the [Architecture Notes](../../research/architecture-notes/) spec.\n\n\
++                     Archive old QA steps from [Q1 Regression Matrix](../q1-regression-matrix/) once verified.",
++                ),
++            ]),
++        );
++        let _ = session.run(
++            "page.save",
++            &params(&[
++                ("path", &arch),
++                (
++                    "body",
++                    "## Local-first folder model\n\n\
++                     Target delivery dates live in the [Release Plan](../../planning/release-plan/) section.\n\n\
++                     Reference the legacy draft at [Storage Migration v1](../storage-migration-v1/) for historical context.",
++                ),
++            ]),
++        );
++        let _ = session.run(
++            "page.save",
++            &params(&[
++                ("path", &meeting),
++                (
++                    "body",
++                    "## Friday engineering sync\n\n\
++                     Walked through open items in [Release Plan](../../planning/release-plan/) and confirmed code freeze on Tuesday.\n\n\
++                     Follow up on the missing [Design Tokens Spec](../../planning/design-tokens/) link before review.",
++                ),
++            ]),
++        );
++        Some(spec)
++    }
++
++    pub fn start() {
++        let open = Closure::<dyn Fn(JsValue)>::new(|f: JsValue| {
++            OPENED.with_borrow_mut(|o| o.push(f));
++            repaint();
++        });
++        call("onOpen", &[open.into_js_value()]);
++        wasm_bindgen_futures::spawn_local(async {
++            let persist = !invited() && ["files", "write", "remove"].iter().all(|m| api().is_some_and(|a| get(&a, m).is_function()));
++            let local_settings = !persist && !invited();
++            if persist {
++                load().await;
++            }
++            if !persist && !invited() {
++                load_browser_settings();
++            }
++            let welcome_page = if !invited() { Some(ensure_welcome_notebook().await) } else { None };
++            let document = web_sys::window().and_then(|w| w.document()).expect("no document");
++            if !persist && let Some(notice) = document.get_element_by_id("notecraft_storage_notice") {
++                notice.set_text_content(Some(notecraft_ui_egui::i18n::t_id("ui.session_only_storage_notice")));
++            }
++            let canvas = document
++                .get_element_by_id("notecraft_canvas")
++                .and_then(|c| c.dyn_into::<web_sys::HtmlCanvasElement>().ok())
++                .expect("no #notecraft_canvas");
++            let started = eframe::WebRunner::new()
++                .start(
++                    canvas,
++                    eframe::WebOptions::default(),
++                    Box::new(move |cc| {
++                        CTX.with(|c| c.set(cc.egui_ctx.clone()).ok());
++                        cc.egui_ctx.add_bytes_loader(std::sync::Arc::new(Files));
++                        let mut session = Session::new(Path::new(ROOT), Settings::at(SETTINGS)).map_err(|e| e.to_string())?;
++                        // The web demo has no first-use wizard: mark it seen, so it never opens here.
++                        session.settings.set("privacy_welcome_seen", "true").map_err(|e| e.to_string())?;
++                        let fallback_page = match &welcome_page {
++                            Some(Ok(None)) | None => seed_local_starter_notebook(&mut session),
++                            _ => None,
++                        };
++                        let mut app = NoteCraftApp::new(session).with_welcome_notebook_setup(|_root, format, _expected| install_edition(format).map(Some).map_err(|error| error.to_string()));
++                        if !persist {
++                            app = app.with_session_only_storage();
++                        }
++                        if let Some(page) = welcome_page {
++                            if let Some(page) = page.map_err(|e| e.to_string())? {
++                                app.open_path(&page);
++                            } else if let Some(page) = fallback_page {
++                                app.open_path(&page);
++                            }
++                        } else if let Some(page) = fallback_page {
++                            app.open_path(&page);
++                        }
++                        if !persist {
++                            // Bootstrap Welcome files are baseline, not user changes.
++                            let _ = fs::changes();
++                        }
++                        Ok(Box::new(Web {
++                            app, persist, local_settings, unsaved: None,
++                            session_changes: SessionChanges::new(Path::new(ROOT)), unload_warning: None,
++                        }))
++                    }),
++                )
++                .await;
++            if let Some(loading) = document.get_element_by_id("notecraft_loading") {
++                match started {
++                    Ok(()) => loading.remove(),
++                    Err(e) => loading.set_text_content(Some(&format!("NoteCraft could not start: {e:?}"))),
++                }
++            }
++        });
++    }
++}
++
++fn main() {
++    #[cfg(target_arch = "wasm32")]
++    web::start();
++}
+diff --git a/crates/engine/src/commands.rs b/crates/engine/src/commands.rs
+index cbe7d3f..0babe77 100644
+--- a/crates/engine/src/commands.rs
++++ b/crates/engine/src/commands.rs
+@@ -2914,3 +2914,6 @@ mod tests {
+         assert_eq!(json["clips"][0]["start"], "00:02:03");
+     }
+ }
++
++// Playground's browser build: files (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/engine/src/session.rs b/crates/engine/src/session.rs
+index b6d1aec..77a9883 100644
+--- a/crates/engine/src/session.rs
++++ b/crates/engine/src/session.rs
+@@ -398,3 +398,6 @@ mod tests {
+         assert_eq!(guarded(|| 7).ok(), Some(7));
+     }
+ }
++
++// Playground's browser build: files (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/model/Cargo.toml b/crates/model/Cargo.toml
+index 150e30d..7225714 100644
+--- a/crates/model/Cargo.toml
++++ b/crates/model/Cargo.toml
+@@ -13,3 +13,6 @@ workspace = true
+ [dependencies]
+ # SystemTime::now() panics on wasm32-unknown-unknown; see the workspace Cargo.toml.
+ web-time = { workspace = true }
++
++[target.'cfg(all(target_arch = "wasm32"))'.dependencies]
++web-time = "1"
+diff --git a/crates/model/src/id.rs b/crates/model/src/id.rs
+index d87995a..fa16668 100644
+--- a/crates/model/src/id.rs
++++ b/crates/model/src/id.rs
+@@ -24,3 +24,6 @@ mod tests {
+         assert_eq!(a.len(), 20);
+     }
+ }
++
++// Playground's browser build: the clock (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] use crate::playground::std;
+diff --git a/crates/model/src/lib.rs b/crates/model/src/lib.rs
+index f5244cf..1ed3a5c 100644
+--- a/crates/model/src/lib.rs
++++ b/crates/model/src/lib.rs
+@@ -27,3 +27,6 @@ pub use format::{FormatError, PageFormat};
+ pub use kind::NodeKind;
+ pub use tag::{CustomTag, Tag};
+ pub use text::{Dir, direction, direction_in};
++
++// Playground's browser build (patches/onenote.yaml): files and the clock in the browser.
++#[cfg(target_arch = "wasm32")] #[doc(hidden)] pub mod playground;
+diff --git a/crates/model/src/playground.rs b/crates/model/src/playground.rs
+new file mode 100644
+index 0000000..16fd9de
+--- /dev/null
++++ b/crates/model/src/playground.rs
+@@ -0,0 +1,327 @@
++// SPDX-License-Identifier: MIT OR Apache-2.0
++//! NoteCraft's browser build in Playground (patches/onenote.yaml in github.com/daijro/openplayground).
++//! wasm32-unknown-unknown has no files and no clock, so the modules that use them take `std` from here instead (one
++//! `#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;` line each): the same std, except
++//!   fs    an in-memory file system holding the notebooks folder; every change is noted (see [`std::fs::changes`]) so
++//!         the page can keep browser storage in step with it;
++//!   time  web-time's Instant and SystemTime, which work in the browser.
++
++pub mod std {
++    pub use ::std::*;
++
++    pub mod time {
++        pub use web_time::*;
++    }
++
++    pub mod fs {
++        /// A read handle into one file in the browser's in-memory notebook.
++        pub struct File { path: PathBuf, position: usize }
++
++        impl File {
++            pub fn open<P: AsRef<Path>>(path: P) -> io::Result<Self> {
++                let path = key(path.as_ref());
++                if !metadata(&path)?.is_file() {
++                    return Err(io::Error::new(io::ErrorKind::InvalidInput, "not a file"));
++                }
++                Ok(Self { path, position: 0 })
++            }
++        }
++
++        impl io::Read for File {
++            fn read(&mut self, buffer: &mut [u8]) -> io::Result<usize> {
++                let path = self.path.clone();
++                let position = self.position;
++                let count = TREE.with(|tree| match tree.borrow().entries.get(&path) {
++                    Some(Entry::File(bytes, _)) => {
++                        let start = position.min(bytes.len());
++                        let rest = &bytes[start..];
++                        let count = rest.len().min(buffer.len());
++                        buffer[..count].copy_from_slice(&rest[..count]);
++                        Ok(count)
++                    }
++                    _ => Err(missing(&path)),
++                })?;
++                self.position += count;
++                Ok(count)
++            }
++        }
++
++        impl io::Seek for File {
++            fn seek(&mut self, from: io::SeekFrom) -> io::Result<u64> {
++                let length = metadata(&self.path)?.len() as i64;
++                let position = self.position as i64;
++                let next = match from {
++                    io::SeekFrom::Start(n) => n as i64,
++                    io::SeekFrom::Current(n) => position.saturating_add(n),
++                    io::SeekFrom::End(n) => length.saturating_add(n),
++                };
++                if next < 0 { return Err(io::Error::new(io::ErrorKind::InvalidInput, "negative seek")); }
++                self.position = next as usize;
++                Ok(self.position as u64)
++            }
++        }
++
++        pub use ::std::fs::*;
++        use ::std::{
++            cell::RefCell,
++            collections::{BTreeMap, BTreeSet},
++            io,
++            path::{Component, Path, PathBuf},
++        };
++
++        enum Entry {
++            Dir,
++            /// The bytes and their [`content_id`].
++            File(Vec<u8>, String),
++        }
++
++        #[derive(Default)]
++        struct Tree {
++            entries: BTreeMap<PathBuf, Entry>,
++            /// Paths written, created or removed since the last [`changes`].
++            changed: BTreeSet<PathBuf>,
++            /// Goes up with every change.
++            generation: u64,
++        }
++
++        thread_local! {
++            static TREE: RefCell<Tree> = RefCell::default();
++        }
++
++        fn with<T>(f: impl FnOnce(&mut Tree) -> T) -> T {
++            TREE.with(|t| f(&mut t.borrow_mut()))
++        }
++
++        /// An id that names the content: FNV-1a over the bytes, and their length.
++        // ponytail: not a cryptographic hash; collisions need intent, and the people who could craft one can edit the notebook anyway.
++        pub fn content_id(bytes: &[u8]) -> String {
++            let hash = bytes.iter().fold(0xcbf2_9ce4_8422_2325_u64, |h, b| (h ^ u64::from(*b)).wrapping_mul(0x0100_0000_01b3));
++            format!("{hash:016x}-{}", bytes.len())
++        }
++
++        /// `/a/./b/../c` -> `/a/c`: one spelling per file.
++        pub fn key(p: &Path) -> PathBuf {
++            let mut out = PathBuf::from("/");
++            for c in p.components() {
++                match c {
++                    Component::ParentDir => {
++                        out.pop();
++                    }
++                    Component::Normal(n) => out.push(n),
++                    _ => {}
++                }
++            }
++            out
++        }
++
++        fn missing(p: &Path) -> io::Error {
++            io::Error::new(io::ErrorKind::NotFound, format!("{} does not exist", p.display()))
++        }
++
++        impl Tree {
++            fn mark(&mut self, p: PathBuf) {
++                self.generation += 1;
++                self.changed.insert(p);
++            }
++            fn parents(&mut self, p: &Path) {
++                for dir in p.ancestors().skip(1) {
++                    self.entries.entry(dir.to_path_buf()).or_insert(Entry::Dir);
++                }
++            }
++            fn put(&mut self, p: PathBuf, bytes: Vec<u8>) {
++                self.parents(&p);
++                let id = content_id(&bytes);
++                self.entries.insert(p, Entry::File(bytes, id));
++            }
++            /// `p` and everything below it.
++            fn below(&self, p: &Path) -> Vec<PathBuf> {
++                self.entries.range(p.to_path_buf()..).map(|(k, _)| k).take_while(|k| k.starts_with(p)).cloned().collect()
++            }
++        }
++
++        /// Stores a file without noting a change (files the page loads from browser storage).
++        pub fn put(p: &Path, bytes: Vec<u8>) {
++            with(|t| t.put(key(p), bytes));
++        }
++
++        /// The paths changed since the last call: each now holds what browser storage should hold, or is gone.
++        pub fn changes() -> Vec<PathBuf> {
++            with(|t| ::std::mem::take(&mut t.changed).into_iter().collect())
++        }
++
++        /// Goes up with every change, so a caller can tell nothing changed.
++        pub fn generation() -> u64 {
++            with(|t| t.generation)
++        }
++
++        /// Every file at or below `root` with its bytes and content id, in path order.
++        pub fn walk(root: &Path, mut f: impl FnMut(&Path, &[u8], &str)) {
++            let root = key(root);
++            TREE.with(|t| {
++                for (p, e) in t.borrow().entries.range(root.clone()..).take_while(|(k, _)| k.starts_with(&root)) {
++                    if let Entry::File(bytes, id) = e {
++                        f(p, bytes, id);
++                    }
++                }
++            });
++        }
++
++        /// The content id of the file at `p`.
++        pub fn id_of(p: &Path) -> Option<String> {
++            TREE.with(|t| match t.borrow().entries.get(&key(p)) {
++                Some(Entry::File(_, id)) => Some(id.clone()),
++                _ => None,
++            })
++        }
++
++        pub fn write<P: AsRef<Path>, C: AsRef<[u8]>>(p: P, bytes: C) -> io::Result<()> {
++            let p = key(p.as_ref());
++            with(|t| {
++                t.put(p.clone(), bytes.as_ref().to_vec());
++                t.mark(p);
++            });
++            Ok(())
++        }
++
++        pub fn read<P: AsRef<Path>>(p: P) -> io::Result<Vec<u8>> {
++            TREE.with(|t| match t.borrow().entries.get(&key(p.as_ref())) {
++                Some(Entry::File(bytes, _)) => Ok(bytes.clone()),
++                _ => Err(missing(p.as_ref())),
++            })
++        }
++
++        pub fn read_to_string<P: AsRef<Path>>(p: P) -> io::Result<String> {
++            String::from_utf8(read(p)?).map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))
++        }
++
++        pub fn create_dir_all<P: AsRef<Path>>(p: P) -> io::Result<()> {
++            let p = key(p.as_ref());
++            with(|t| {
++                if !t.entries.contains_key(&p) {
++                    t.parents(&p);
++                    t.entries.insert(p.clone(), Entry::Dir);
++                    t.mark(p);
++                }
++            });
++            Ok(())
++        }
++
++        pub fn create_dir<P: AsRef<Path>>(p: P) -> io::Result<()> {
++            if metadata(p.as_ref()).is_ok() {
++                return Err(io::Error::new(io::ErrorKind::AlreadyExists, format!("{} exists", p.as_ref().display())));
++            }
++            create_dir_all(p)
++        }
++
++        pub fn remove_file<P: AsRef<Path>>(p: P) -> io::Result<()> {
++            let p = key(p.as_ref());
++            with(|t| match t.entries.get(&p) {
++                Some(Entry::File(..)) => {
++                    t.entries.remove(&p);
++                    t.mark(p);
++                    Ok(())
++                }
++                _ => Err(missing(&p)),
++            })
++        }
++
++        /// Removes an empty folder.
++        pub fn remove_dir<P: AsRef<Path>>(p: P) -> io::Result<()> {
++            let p = key(p.as_ref());
++            with(|t| {
++                if t.below(&p).len() != 1 || !matches!(t.entries.get(&p), Some(Entry::Dir)) {
++                    return Err(io::Error::other(format!("{} is not an empty folder", p.display())));
++                }
++                t.entries.remove(&p);
++                t.mark(p);
++                Ok(())
++            })
++        }
++
++        pub fn remove_dir_all<P: AsRef<Path>>(p: P) -> io::Result<()> {
++            let p = key(p.as_ref());
++            with(|t| {
++                let gone = t.below(&p);
++                if gone.is_empty() {
++                    return Err(missing(&p));
++                }
++                for g in gone {
++                    t.entries.remove(&g);
++                }
++                t.mark(p);
++                Ok(())
++            })
++        }
++
++        pub fn rename<P: AsRef<Path>, Q: AsRef<Path>>(from: P, to: Q) -> io::Result<()> {
++            let (from, to) = (key(from.as_ref()), key(to.as_ref()));
++            let bytes = read(&from)?;
++            with(|t| {
++                t.entries.remove(&from);
++                t.mark(from);
++                t.put(to.clone(), bytes);
++                t.mark(to);
++            });
++            Ok(())
++        }
++
++        pub fn copy<P: AsRef<Path>, Q: AsRef<Path>>(from: P, to: Q) -> io::Result<u64> {
++            let bytes = read(from)?;
++            let n = bytes.len() as u64;
++            write(to, bytes)?;
++            Ok(n)
++        }
++
++        pub fn canonicalize<P: AsRef<Path>>(p: P) -> io::Result<PathBuf> {
++            let p = key(p.as_ref());
++            metadata(&p).map(|_| p)
++        }
++
++        pub struct Metadata(Option<u64>);
++        impl Metadata {
++            pub fn len(&self) -> u64 {
++                self.0.unwrap_or(0)
++            }
++            pub fn is_file(&self) -> bool {
++                self.0.is_some()
++            }
++            pub fn is_dir(&self) -> bool {
++                self.0.is_none()
++            }
++        }
++
++        pub fn metadata<P: AsRef<Path>>(p: P) -> io::Result<Metadata> {
++            TREE.with(|t| match t.borrow().entries.get(&key(p.as_ref())) {
++                Some(Entry::File(bytes, _)) => Ok(Metadata(Some(bytes.len() as u64))),
++                Some(Entry::Dir) => Ok(Metadata(None)),
++                None => Err(missing(p.as_ref())),
++            })
++        }
++
++        pub struct DirEntry(PathBuf);
++        impl DirEntry {
++            pub fn path(&self) -> PathBuf {
++                self.0.clone()
++            }
++            pub fn file_name(&self) -> ::std::ffi::OsString {
++                self.0.file_name().unwrap_or_default().to_os_string()
++            }
++            pub fn metadata(&self) -> io::Result<Metadata> {
++                metadata(&self.0)
++            }
++            pub fn file_type(&self) -> io::Result<Metadata> {
++                metadata(&self.0)
++            }
++        }
++
++        pub fn read_dir<P: AsRef<Path>>(p: P) -> io::Result<::std::vec::IntoIter<io::Result<DirEntry>>> {
++            let dir = key(p.as_ref());
++            if !metadata(&dir)?.is_dir() {
++                return Err(io::Error::other(format!("{} is not a folder", dir.display())));
++            }
++            let entries =
++                TREE.with(|t| t.borrow().below(&dir).into_iter().filter(|k| k.parent() == Some(&dir)).map(|k| Ok(DirEntry(k))).collect::<Vec<_>>());
++            Ok(entries.into_iter())
++        }
++    }
++}
+diff --git a/crates/model/src/time.rs b/crates/model/src/time.rs
+index 5ef14f5..135fe90 100644
+--- a/crates/model/src/time.rs
++++ b/crates/model/src/time.rs
+@@ -487,3 +487,6 @@ fn custom_stamp_patterns_support_literals_and_reject_invalid_directives() {
+     assert_eq!(format_time_pattern("%d", (17, 8)), None);
+     assert_eq!(StampFormats::default().display(stamp), format_stamp(stamp));
+ }
++
++// Playground's browser build: the clock (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] use crate::playground::std;
+diff --git a/crates/ocr/Cargo.toml b/crates/ocr/Cargo.toml
+index d8bcb2c..c2e5c25 100644
+--- a/crates/ocr/Cargo.toml
++++ b/crates/ocr/Cargo.toml
+@@ -12,6 +12,7 @@ workspace = true
+ 
+ [target.'cfg(target_arch = "wasm32")'.dependencies]
+ web-sys = { version = "0.3", features = ["XmlHttpRequest"] }
++notecraft-model = { workspace = true }
+ 
+ [dependencies]
+ image = { workspace = true }
+diff --git a/crates/ocr/src/lib.rs b/crates/ocr/src/lib.rs
+index 27359f8..e12f8f5 100644
+--- a/crates/ocr/src/lib.rs
++++ b/crates/ocr/src/lib.rs
+@@ -693,3 +693,6 @@ c", quad, None,
+         assert_eq!(current_text(&picture).expect("readable"), None, "a saved file that cannot be read is not trusted");
+     }
+ }
++
++// Playground's browser build: files (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/store/src/assets.rs b/crates/store/src/assets.rs
+index 62def73..659090e 100644
+--- a/crates/store/src/assets.rs
++++ b/crates/store/src/assets.rs
+@@ -513,7 +513,7 @@ pub fn list(page_dir: &Path) -> Vec<(String, u64)> {
+     let mut out: Vec<(String, u64)> = match fs::read_dir(page_dir.join("assets")) {
+         Ok(rd) => rd
+             .filter_map(|e| e.ok())
+-            .filter(|e| e.path().is_file())
++            .filter(|e| fs::metadata(e.path()).is_ok_and(|m| m.is_file()))
+             .map(|e| (e.file_name().to_string_lossy().into_owned(), e.metadata().map(|m| m.len()).unwrap_or(0)))
+             .filter(|(name, _)| !owners.owns(page_dir, name))
+             .collect(),
+@@ -919,3 +919,6 @@ mod tests {
+         assert_eq!(media_kind("noext"), MediaKind::Other);
+     }
+ }
++
++// Playground's browser build: files (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/store/src/links.rs b/crates/store/src/links.rs
+index 66b9f05..3ae4495 100644
+--- a/crates/store/src/links.rs
++++ b/crates/store/src/links.rs
+@@ -162,9 +162,9 @@ pub fn resolve_in(roots: &[PathBuf], page_dir: &Path, href: &str) -> Link {
+     if !roots.iter().any(|r| full.starts_with(r)) {
+         return Link::Outside;
+     }
+-    if full.is_dir() {
++    if std::fs::metadata(&full).is_ok_and(|m| m.is_dir()) {
+         if read_node(&full).is_some() { Link::Node(full) } else { Link::File(full) }
+-    } else if full.is_file() {
++    } else if std::fs::metadata(&full).is_ok_and(|m| m.is_file()) {
+         Link::File(full)
+     } else {
+         Link::Missing(full)
+@@ -526,3 +526,6 @@ mod tests {
+         assert_eq!(percent_decode("%FF"), "%FF", "not UTF-8: kept as written");
+     }
+ }
++
++// Playground's browser build: files (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/store/src/ops.rs b/crates/store/src/ops.rs
+index dace61f..7356148 100644
+--- a/crates/store/src/ops.rs
++++ b/crates/store/src/ops.rs
+@@ -608,7 +608,7 @@ pub fn save_copy(node: &Path, folder: &Path) -> Result<PathBuf> {
+ fn drop_records(dir: &Path) -> std::io::Result<()> {
+     for entry in fs::read_dir(dir)? {
+         let entry = entry?;
+-        if entry.file_type()?.is_dir() {
++        if fs::metadata(entry.path()).is_ok_and(|m| m.is_dir()) {
+             if entry.file_name() == ".notecraft" {
+                 fs::remove_dir_all(entry.path())?;
+             } else {
+@@ -1519,3 +1519,6 @@ mod tests {
+         assert!(!nb.exists());
+     }
+ }
++
++// Playground's browser build: files (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/store/src/page.rs b/crates/store/src/page.rs
+index c11b351..061804e 100644
+--- a/crates/store/src/page.rs
++++ b/crates/store/src/page.rs
+@@ -1899,3 +1899,6 @@ mod tests {
+         assert_eq!(load_page(&dir2).expect("load").body, "<p>second</p>", "the words are the same");
+     }
+ }
++
++// Playground's browser build: files and the clock (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/store/src/settings.rs b/crates/store/src/settings.rs
+index 03334d1..231651f 100644
+--- a/crates/store/src/settings.rs
++++ b/crates/store/src/settings.rs
+@@ -304,3 +304,6 @@ mod tests {
+         s.reset().expect("reset missing settings");
+     }
+ }
++
++// Playground's browser build: files (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/store/src/tree.rs b/crates/store/src/tree.rs
+index c8529d7..79a4b42 100644
+--- a/crates/store/src/tree.rs
++++ b/crates/store/src/tree.rs
+@@ -88,7 +88,7 @@ pub(crate) fn raw_title(format: PageFormat, text: &str) -> Option<String> {
+ /// The content file of a page. If a folder has both `index.html` and `index.md`
+ /// (which `check` reports), HTML wins.
+ pub fn page_file(dir: &Path) -> Option<(PageFormat, PathBuf)> {
+-    PageFormat::ALL.iter().map(|f| (*f, dir.join(f.file_name()))).find(|(_, p)| p.is_file())
++    PageFormat::ALL.iter().map(|f| (*f, dir.join(f.file_name()))).find(|(_, p)| fs::metadata(p).is_ok_and(|m| m.is_file()))
+ }
+ 
+ pub fn read_node(dir: &Path) -> Option<NodeInfo> {
+@@ -137,7 +137,7 @@ pub fn child_dirs(dir: &Path) -> Vec<PathBuf> {
+     let mut dirs: Vec<(u32, String, PathBuf)> = match listing {
+         Ok(paths) => paths
+             .into_iter()
+-            .filter(|p| p.is_dir())
++            .filter(|p| fs::metadata(p).is_ok_and(|m| m.is_dir()))
+             .map(|p| (folder_name(&p), p))
+             .filter(|(n, _)| n != "assets" && !n.starts_with('.'))
+             .map(|(n, p)| (read_node(&p).map(|i| i.order).unwrap_or(0), n, p))
+@@ -310,3 +310,6 @@ mod tests {
+         assert_eq!(branches.len(), 11);
+     }
+ }
++
++// Playground's browser build: files (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/text/src/lib.rs b/crates/text/src/lib.rs
+index 96884af..7938a39 100644
+--- a/crates/text/src/lib.rs
++++ b/crates/text/src/lib.rs
+@@ -43,7 +43,8 @@ pub mod fonts {
+     pub const GEORGIAN: &[u8] = include_bytes!("../../../assets/fonts/NotoSansGeorgian.ttf");
+     /// Noto Sans CJK SC, Regular, 16 MB: Chinese, Japanese and Korean, with Simplified Chinese
+     /// forms where the scripts share a character.
+-    pub const CJK: &[u8] = include_bytes!("../../../assets/fonts/NotoSansCJKsc-Regular.otf");
++    #[cfg(not(target_arch = "wasm32"))] pub const CJK: &[u8] = include_bytes!("../../../assets/fonts/NotoSansCJKsc-Regular.otf");
++    #[cfg(target_arch = "wasm32")] pub const CJK: &[u8] = &[];
+ 
+     /// Twemoji Mozilla, 1.4 MB: the emoji in colour. It is the last resort for a machine with no emoji
+     /// font of its own; it is registered apart from [`ALL`], ahead of those faces.
+diff --git a/crates/ui-egui/Cargo.toml b/crates/ui-egui/Cargo.toml
+index e0473da..d30ebe0 100644
+--- a/crates/ui-egui/Cargo.toml
++++ b/crates/ui-egui/Cargo.toml
+@@ -75,7 +75,6 @@ clipboard-win = "5.4.1"
+ # `clipboard.android.rs`, `filepicker.android.rs` and `java.android.rs`).
+ [target.'cfg(not(target_os = "android"))'.dependencies]
+ rfd = { workspace = true }
+-arboard = { workspace = true }
+ 
+ # The APK's Java activity (android/java), reached with safe calls only: android-activity sets up
+ # this version's JavaVM singleton and the app's class loader before android_main runs, so no
+@@ -118,3 +117,13 @@ egui-wgpu = "0.37"
+ # build dependencies, which download nothing.
+ [target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))'.dependencies]
+ craft-print = { git = "https://github.com/storytold/craft-libs", rev = "60ede99985ef1e5df87a2aca66ed538eb23dec99" }
++
++# Playground's web build (patches/onenote.yaml): arboard has no browser clipboard.
++[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
++arboard = { workspace = true }
++
++[target.'cfg(all(target_arch = "wasm32"))'.dependencies]
++wasm-bindgen = "0.2"
++wasm-bindgen-futures = "0.4"
++js-sys = "0.3"
++getrandom = { version = "0.3", features = ["wasm_js"] }
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index 87475e4..cb65c92 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -3091,7 +3091,7 @@ impl NoteCraftApp {
+         } else {
+             self.session.root().join(saved.replace('/', std::path::MAIN_SEPARATOR_STR))
+         };
+-        if !path.is_dir() {
++        if !std::fs::metadata(&path).is_ok_and(|m| m.is_dir()) {
+             return;
+         }
+         // NoteCraft closed while this page was being shown, last time: opening it again would
+@@ -8178,7 +8178,7 @@ impl NoteCraftApp {
+                     if let Some(session) = std::fs::read_dir(&root)
+                         .ok()
+                         .and_then(|r| r.filter_map(Result::ok).find(|e| e.file_type().map(|t| t.is_dir()).unwrap_or(false)))
+-                        && let Some(destination) = rfd::FileDialog::new()
++                        && let Some(destination) = playground_rfd::FileDialog::new()
+                             .set_title(crate::tl_id!("ui.export_telemetry_zip"))
+                             .set_file_name(format!("notecraft-{}-telemetry.zip", session.file_name().to_string_lossy()))
+                             .save_file()
+@@ -8471,7 +8471,7 @@ impl NoteCraftApp {
+             return;
+         }
+         let Some(picked) =
+-            rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_a_notebook_a_folder_of_notebooks_or_an_empty_9de57f8f1f")).pick_folder()
++            ({ #[cfg(not(target_arch = "wasm32"))] { rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_a_notebook_a_folder_of_notebooks_or_an_empty_9de57f8f1f")).pick_folder() } #[cfg(target_arch = "wasm32")] { None::<std::path::PathBuf> } })
+         else {
+             return;
+         };
+@@ -8568,7 +8568,7 @@ impl NoteCraftApp {
+             self.browse(crate::tl_id!("ui.choose_a_onenote_notebook_folder"), crate::browse::Want::Folder, None, Picked::Import);
+             return;
+         }
+-        let mut dialog = rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_a_onenote_notebook_folder"));
++        let mut dialog = playground_rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_a_onenote_notebook_folder"));
+         if let Some(backup) = notecraft_import::discover::default_source() {
+             dialog = dialog.set_directory(backup);
+         }
+@@ -8581,7 +8581,7 @@ impl NoteCraftApp {
+             self.browse(crate::tl_id!("ui.choose_a_file_to_import"), crate::browse::Want::File(Vec::new()), None, Picked::Import);
+             return;
+         }
+-        let mut dialog = rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_a_file_to_import"));
++        let mut dialog = playground_rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_a_file_to_import"));
+         if let Some(backup) = notecraft_import::discover::default_source() {
+             dialog = dialog.set_directory(backup);
+         }
+@@ -9545,7 +9545,7 @@ impl NoteCraftApp {
+                     self.browse(crate::tl_id!("ui.choose_a_pdf_or_office_document_to_print_out"), want, None, Picked::Printout { dir });
+                     return;
+                 }
+-                let picker = rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_a_pdf_or_office_document_to_print_out")).add_filter(
++                let picker = playground_rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_a_pdf_or_office_document_to_print_out")).add_filter(
+                     crate::tl_id!("ui.pdf_and_office_documents"),
+                     &["pdf", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "odt", "odp", "ods", "rtf"],
+                 );
+@@ -9568,7 +9568,7 @@ impl NoteCraftApp {
+                     self.browse(title, want, None, Picked::Attach { dir });
+                     return;
+                 }
+-                let mut picker = rfd::FileDialog::new().set_title(if matches!(act, ribbon::Act::AddPicture) {
++                let mut picker = playground_rfd::FileDialog::new().set_title(if matches!(act, ribbon::Act::AddPicture) {
+                     crate::tl_id!("ui.choose_a_picture")
+                 } else {
+                     crate::tl_id!("ui.choose_a_file_to_attach")
+@@ -10160,6 +10160,7 @@ impl NoteCraftApp {
+     /// clipper never arrived and Ctrl+V did nothing at all. The clipboard is read here
+     /// directly instead.
+     fn paste_here(&mut self) {
++        #[cfg(target_arch = "wasm32")] if let Some(note) = crate::clipboard::arboard::ask() { return self.say(note); }
+         let Some(dir) = self.editor.as_ref().map(|e| e.dir.clone()) else {
+             self.say(crate::tl_id!("ui.open_a_page_first"));
+             return;
+@@ -16827,7 +16828,7 @@ impl NoteCraftApp {
+                     {
+                         self.browse(crate::tl_id!("ui.add_file_to_this_page"), crate::browse::Want::File(Vec::new()), None, Picked::Attach { dir });
+                     } else if let Some(dir) = self.editor.as_ref().map(|ed| ed.dir.clone())
+-                        && let Some(file) = rfd::FileDialog::new().set_title(crate::tl_id!("ui.add_file_to_this_page")).pick_file()
++                        && let Some(file) = playground_rfd::FileDialog::new().set_title(crate::tl_id!("ui.add_file_to_this_page")).pick_file()
+                     {
+                         self.dialog = Some(Dialog::FileOptions { dir, files: vec![file] });
+                     }
+@@ -20560,6 +20561,7 @@ impl NoteCraftApp {
+             self.dock_pending = false;
+             self.toggle_dock(ctx);
+         }
++        #[cfg(target_arch = "wasm32")] if crate::clipboard::arboard::arrived(ctx) { self.paste_here(); }
+         if let Some(text) = self.pending_copy.take() {
+             if let Some(html) = self.pending_copy_html.take() {
+                 if self.clipboard.set_html(&html, &text).is_err() {
+@@ -25108,3 +25110,24 @@ impl NoteCraftApp {
+         Value::Null
+     }
+ }
++
++// Playground's browser build: files and the clock (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
++
++#[cfg(target_arch = "wasm32")] mod playground_rfd {
++    use std::path::PathBuf;
++    pub struct FileDialog;
++    impl FileDialog { pub fn set_directory(self, _: impl AsRef<std::path::Path>) -> Self { self } pub fn add_filter(self, _: &str, _: &[&str]) -> Self { self } }
++
++    impl FileDialog {
++        pub fn new() -> Self { Self }
++        pub fn set_title(self, _: &str) -> Self { self }
++        pub fn set_file_name(self, _: impl AsRef<str>) -> Self { self }
++        pub fn pick_folder(self) -> Option<PathBuf> { None }
++        pub fn pick_file(self) -> Option<PathBuf> { None }
++        pub fn save_file(self) -> Option<PathBuf> { None }
++    }
++}
++#[cfg(not(target_arch = "wasm32"))] mod playground_rfd {
++    pub use ::rfd::FileDialog;
++}
+diff --git a/crates/ui-egui/src/clipboard.rs b/crates/ui-egui/src/clipboard.rs
+index 068a9b8..fb04813 100644
+--- a/crates/ui-egui/src/clipboard.rs
++++ b/crates/ui-egui/src/clipboard.rs
+@@ -342,3 +342,6 @@ mod keyboard_paste_tests {
+         assert_eq!(take_keyboard_paste(&mut events), None);
+     }
+ }
++
++// Playground's browser build: the browser's clipboard (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] #[path = "playground_clipboard.rs"] pub(crate) mod arboard;
+diff --git a/crates/ui-egui/src/codeview.rs b/crates/ui-egui/src/codeview.rs
+index 9d13ee0..efba2a7 100644
+--- a/crates/ui-egui/src/codeview.rs
++++ b/crates/ui-egui/src/codeview.rs
+@@ -369,7 +369,7 @@ pub fn files(dir: &Path, page_file: &str, named: &[String]) -> Vec<Entry> {
+     for (folder, prefix) in [(dir.to_path_buf(), ""), (dir.join("assets"), "assets/")] {
+         let Ok(entries) = std::fs::read_dir(&folder) else { continue };
+         for entry in entries.flatten() {
+-            if !entry.path().is_file() {
++            if !std::fs::metadata(entry.path()).is_ok_and(|m| m.is_file()) {
+                 continue;
+             }
+             let file = entry.file_name().to_string_lossy().into_owned();
+@@ -1385,3 +1385,6 @@ mod tests {
+         }
+     }
+ }
++
++// Playground's browser build: files (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/ui-egui/src/fonts.rs b/crates/ui-egui/src/fonts.rs
+index fd49642..7865474 100644
+--- a/crates/ui-egui/src/fonts.rs
++++ b/crates/ui-egui/src/fonts.rs
+@@ -350,6 +350,7 @@ fn definitions_with(chinese: Option<Vec<u8>>) -> egui::FontDefinitions {
+         fonts.font_data.insert(CHINESE_UI_NAME.to_owned(), Arc::new(egui::FontData::from_owned(bytes)));
+     }
+     for (name, bytes) in BUNDLED {
++        #[cfg(target_arch = "wasm32")] if bytes.is_empty() { continue; }
+         if name == "noto-sans-cjk-sc" && fonts.font_data.contains_key(CHINESE_UI_NAME) {
+             for family in [egui::FontFamily::Proportional, egui::FontFamily::Monospace] {
+                 fonts.families.entry(family).or_default().push(CHINESE_UI_NAME.to_owned());
+diff --git a/crates/ui-egui/src/fscache.rs b/crates/ui-egui/src/fscache.rs
+index 19e36d9..9062242 100644
+--- a/crates/ui-egui/src/fscache.rs
++++ b/crates/ui-egui/src/fscache.rs
+@@ -120,3 +120,6 @@ mod tests {
+         assert!(is_file(&file));
+     }
+ }
++
++// Playground's browser build: files (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/ui-egui/src/history.rs b/crates/ui-egui/src/history.rs
+index 80d8ade..0c3e823 100644
+--- a/crates/ui-egui/src/history.rs
++++ b/crates/ui-egui/src/history.rs
+@@ -319,3 +319,6 @@ mod tests {
+         assert_eq!(h.len(), 3, "the next drag is a step of its own");
+     }
+ }
++
++// Playground's browser build: the clock (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/ui-egui/src/image_text.rs b/crates/ui-egui/src/image_text.rs
+index e96eac6..622e57c 100644
+--- a/crates/ui-egui/src/image_text.rs
++++ b/crates/ui-egui/src/image_text.rs
+@@ -199,3 +199,6 @@ mod tests {
+         assert!(!showing(&ctx, page, 4), "another block is unaffected");
+     }
+ }
++
++// Playground's browser build: files (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/ui-egui/src/inkpad.rs b/crates/ui-egui/src/inkpad.rs
+index b124214..8604583 100644
+--- a/crates/ui-egui/src/inkpad.rs
++++ b/crates/ui-egui/src/inkpad.rs
+@@ -2941,3 +2941,6 @@ mod tests {
+         }
+     }
+ }
++
++// Playground's browser build: files (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/ui-egui/src/playground_clipboard.rs b/crates/ui-egui/src/playground_clipboard.rs
+new file mode 100644
+index 0000000..ce0201f
+--- /dev/null
++++ b/crates/ui-egui/src/playground_clipboard.rs
+@@ -0,0 +1,206 @@
++// SPDX-License-Identifier: MIT OR Apache-2.0
++//! NoteCraft's browser build in Playground (patches/onenote.yaml in github.com/daijro/openplayground): the `arboard`
++//! that crates/ui-egui/src/clipboard.rs reads (`mod arboard` there on wasm), answered from the browser's clipboard.
++//! arboard itself has no browser clipboard, so the web build leaves it out.
++//!
++//! The browser hands its clipboard over asynchronously (navigator.clipboard.read, which may ask the person first), so
++//! the ribbon's Paste asks for it ([`ask`], first thing in `paste_here`) and runs again once it has arrived
++//! ([`arrived`], first thing in the window's frame): that run reads it here, picture or words, as the desktop reads
++//! arboard. Copy, Cut and Ctrl+V never come here: egui and the browser carry those.
++
++use std::borrow::Cow;
++use std::cell::RefCell;
++use wasm_bindgen::{JsCast as _, JsValue};
++
++/// Nothing to hand over: no read has arrived for this Paste, or the clipboard has no such thing.
++#[derive(Clone, Copy, PartialEq, Eq)]
++pub struct Error;
++
++impl Error {
++    #[allow(non_upper_case_globals)]
++    pub const ClipboardOccupied: Self = Self;
++}
++
++impl std::fmt::Display for Error {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        f.write_str("the browser's clipboard has nothing to hand over")
++    }
++}
++
++/// A picture, as arboard gives it: unmultiplied RGBA rows.
++pub struct ImageData<'a> {
++    pub width: usize,
++    pub height: usize,
++    pub bytes: Cow<'a, [u8]>,
++}
++
++/// What the browser handed over for one Paste; `None` when it would not.
++type Read = Option<(Option<String>, Option<String>, Option<(usize, usize, Vec<u8>)>)>;
++
++enum State {
++    Idle,
++    Reading,
++    Arrived(Read),
++    /// The Paste runs again with it, this frame.
++    Serving(Read),
++}
++
++thread_local! {
++    static STATE: RefCell<State> = const { RefCell::new(State::Idle) };
++    static CTX: RefCell<Option<egui::Context>> = const { RefCell::new(None) };
++}
++
++pub struct Clipboard;
++
++pub struct Get;
++
++impl Get {
++    pub fn html(self) -> Result<String, Error> {
++        STATE.with_borrow(|s| match s {
++            State::Serving(Some((_, Some(html), _))) => Ok(html.clone()),
++            _ => Err(Error),
++        })
++    }
++}
++
++pub struct Set;
++
++impl Set {
++    pub fn html(self, html: String, alt: Option<String>) -> Result<(), Error> {
++        write_html(&html, alt.as_deref().unwrap_or("")).ok_or(Error)
++    }
++}
++
++impl Clipboard {
++    pub fn new() -> Result<Self, Error> {
++        Ok(Clipboard)
++    }
++
++    pub fn get_image(&mut self) -> Result<ImageData<'static>, Error> {
++        STATE.with_borrow(|s| match s {
++            State::Serving(Some((_, _, Some((width, height, rgba))))) => Ok(ImageData { width: *width, height: *height, bytes: Cow::Owned(rgba.clone()) }),
++            _ => Err(Error),
++        })
++    }
++
++    /// Copying goes through egui and the browser, not here.
++    pub fn set_text(&mut self, _text: String) -> Result<(), Error> {
++        Err(Error)
++    }
++
++    pub fn get_text(&mut self) -> Result<String, Error> {
++        STATE.with_borrow(|s| match s {
++            State::Serving(Some((Some(text), _, _))) => Ok(text.clone()),
++            _ => Err(Error),
++        })
++    }
++
++    pub fn get(&mut self) -> Get {
++        Get
++    }
++
++    pub fn set(&mut self) -> Set {
++        Set
++    }
++}
++
++/// The Paste: `None` when the browser's clipboard has arrived (read it now); otherwise what to say meanwhile, having
++/// asked the browser for it.
++pub fn ask() -> Option<&'static str> {
++    STATE.with_borrow_mut(|s| match s {
++        State::Serving(Some(_)) => None,
++        State::Serving(None) => Some("The browser did not hand over its clipboard: press Ctrl+V to paste"),
++        State::Idle => {
++            *s = State::Reading;
++            wasm_bindgen_futures::spawn_local(async {
++                let read = read().await;
++                STATE.set(State::Arrived(read));
++                CTX.with_borrow(|c| c.as_ref().map(egui::Context::request_repaint));
++            });
++            Some("Reading the clipboardâ€¦")
++        }
++        State::Reading | State::Arrived(_) => Some("Reading the clipboardâ€¦"),
++    })
++}
++
++/// Each frame: true when the browser's clipboard has just arrived, so the Paste that asked runs again.
++pub fn arrived(ctx: &egui::Context) -> bool {
++    CTX.with_borrow_mut(|c| { c.get_or_insert_with(|| ctx.clone()); });
++    STATE.with_borrow_mut(|s| {
++        let (next, again) = match std::mem::replace(s, State::Idle) {
++            State::Arrived(read) => (State::Serving(read), true),
++            State::Serving(_) => (State::Idle, false),
++            other => (other, false),
++        };
++        *s = next;
++        again
++    })
++}
++
++fn get(o: &JsValue, k: &str) -> JsValue {
++    js_sys::Reflect::get(o, &k.into()).unwrap_or(JsValue::UNDEFINED)
++}
++
++/// `o[method](...args)`, awaited.
++async fn call(o: &JsValue, method: &str, args: &[JsValue]) -> Option<JsValue> {
++    let f = get(o, method).dyn_into::<js_sys::Function>().ok()?;
++    let promise = f.apply(o, &args.iter().collect::<js_sys::Array>()).ok()?.dyn_into::<js_sys::Promise>().ok()?;
++    wasm_bindgen_futures::JsFuture::from(promise).await.ok()
++}
++
++/// The clipboard's words and its first picture.
++async fn read() -> Read {
++    let clipboard = get(&get(&js_sys::global(), "navigator"), "clipboard");
++    let items = call(&clipboard, "read", &[]).await?;
++    let (mut text, mut html, mut picture) = (None, None, None);
++    for item in js_sys::Array::from(&items).iter() {
++        for kind in js_sys::Array::from(&get(&item, "types")).iter().filter_map(|t| t.as_string()) {
++            if kind == "text/plain" && text.is_none() {
++                if let Some(blob) = call(&item, "getType", &[kind.into()]).await {
++                    text = call(&blob, "text", &[]).await.and_then(|t| t.as_string()).map(|t| t.replace("\r\n", "\n"));
++                }
++            } else if kind == "text/html" && html.is_none() {
++                if let Some(blob) = call(&item, "getType", &[kind.into()]).await {
++                    html = call(&blob, "text", &[]).await.and_then(|t| t.as_string());
++                }
++            } else if kind.starts_with("image/") && picture.is_none() {
++                let Some(blob) = call(&item, "getType", &[kind.into()]).await else { continue };
++                let Some(buffer) = call(&blob, "arrayBuffer", &[]).await else { continue };
++                picture = image::load_from_memory(&js_sys::Uint8Array::new(&buffer).to_vec()).ok().map(|i| {
++                    let i = i.to_rgba8();
++                    (i.width() as usize, i.height() as usize, i.into_raw())
++                });
++            }
++        }
++    }
++    Some((text, html, picture))
++}
++
++/// Writes both formats while the click's browser permission is active.
++fn write_html(html: &str, text: &str) -> Option<()> {
++    use js_sys::{Array, Function, Object, Promise, Reflect};
++    let global = js_sys::global();
++    let blob_ctor = get(&global, "Blob").dyn_into::<Function>().ok()?;
++    let make_blob = |data: &str, mime: &str| {
++        let parts = Array::new();
++        parts.push(&JsValue::from_str(data));
++        let options = Object::new();
++        Reflect::set(&options, &JsValue::from_str("type"), &JsValue::from_str(mime)).ok()?;
++        let args = Array::new();
++        args.push(&parts);
++        args.push(&options);
++        Reflect::construct(&blob_ctor, &args).ok()
++    };
++    let values = Object::new();
++    Reflect::set(&values, &JsValue::from_str("text/html"), &make_blob(html, "text/html")?).ok()?;
++    Reflect::set(&values, &JsValue::from_str("text/plain"), &make_blob(text, "text/plain")?).ok()?;
++    let item_ctor = get(&global, "ClipboardItem").dyn_into::<Function>().ok()?;
++    let item = Reflect::construct(&item_ctor, &Array::of1(&values)).ok()?;
++    let clipboard = get(&get(&global, "navigator"), "clipboard");
++    let write = get(&clipboard, "write").dyn_into::<Function>().ok()?;
++    let promise = write.apply(&clipboard, &Array::of1(&Array::of1(&item))).ok()?.dyn_into::<Promise>().ok()?;
++    wasm_bindgen_futures::spawn_local(async move {
++        let _ = wasm_bindgen_futures::JsFuture::from(promise).await;
++    });
++    Some(())
++}
+diff --git a/crates/ui-egui/src/preview.rs b/crates/ui-egui/src/preview.rs
+index acedb81..9d07541 100644
+--- a/crates/ui-egui/src/preview.rs
++++ b/crates/ui-egui/src/preview.rs
+@@ -2325,3 +2325,6 @@ mod tests {
+         assert_eq!(corners, [egui::pos2(10.0, 10.0), egui::pos2(110.0, 10.0), egui::pos2(110.0, 60.0), egui::pos2(10.0, 60.0)]);
+     }
+ }
++
++// Playground's browser build: files (patches/onenote.yaml).
++#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/ui-egui/src/session_storage.rs b/crates/ui-egui/src/session_storage.rs
+new file mode 100644
+index 0000000..bea628b
+--- /dev/null
++++ b/crates/ui-egui/src/session_storage.rs
+@@ -0,0 +1,112 @@
++//! Tracks changes which a session-only browser host will discard on close.
++
++use std::path::{Path, PathBuf};
++
++/// A dirty editor and a write to its virtual file both count as unsaved session
++/// work. Once either happens, autosave must not turn the close warning off.
++pub(crate) struct SessionChanges {
++    root: PathBuf,
++    changed: bool,
++}
++
++impl SessionChanges {
++    pub(crate) fn new(root: &Path) -> Self {
++        Self { root: root.to_path_buf(), changed: false }
++    }
++
++    pub(crate) fn observe_editor(&mut self, dirty: bool) {
++        self.changed |= dirty;
++    }
++
++    pub(crate) fn observe_file(&mut self, path: &Path) {
++        if path != self.root && path.starts_with(&self.root) && !path.starts_with(self.root.join(".notecraft")) {
++            self.changed = true;
++        }
++    }
++
++    pub(crate) fn needs_warning(&self) -> bool {
++        self.changed
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use std::fs;
++    use std::sync::atomic::{AtomicU64, Ordering};
++
++    static NEXT: AtomicU64 = AtomicU64::new(0);
++
++    struct Files(PathBuf);
++
++    impl Files {
++        fn new() -> Self {
++            loop {
++                let path =
++                    std::env::temp_dir().join(format!("notecraft-session-storage-{}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)));
++                match fs::create_dir(&path) {
++                    Ok(()) => return Self(path),
++                    Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
++                    Err(e) => panic!("temporary folder: {e}"),
++                }
++            }
++        }
++
++        fn write(&self, relative: &str) -> PathBuf {
++            let path = self.0.join(relative);
++            fs::create_dir_all(path.parent().expect("parent")).expect("folder");
++            fs::write(&path, "fixture").expect("file");
++            path
++        }
++    }
++
++    impl Drop for Files {
++        fn drop(&mut self) {
++            let _ = fs::remove_dir_all(&self.0);
++        }
++    }
++
++    #[test]
++    fn preferences_and_files_outside_the_notebook_root_do_not_arm_a_warning() {
++        let files = Files::new();
++        let root = files.0.join("NoteCraft");
++        let settings = files.write("NoteCraft/.notecraft/settings.toml");
++        let outside = files.write("NoteCraft-other/page.md");
++        let mut changes = SessionChanges::new(&root);
++        changes.observe_file(&root);
++        changes.observe_file(&settings);
++        changes.observe_file(&outside);
++        changes.observe_editor(false);
++        assert!(!changes.needs_warning(), "opening a clean demo or changing preferences is not lost note content");
++    }
++
++    #[test]
++    fn a_dirty_editor_arms_the_warning_before_autosave_and_keeps_it_afterwards() {
++        let files = Files::new();
++        let root = files.0.join("NoteCraft");
++        let mut changes = SessionChanges::new(&root);
++        changes.observe_editor(true);
++        assert!(changes.needs_warning(), "typing needs protection before a virtual file is written");
++        let page = files.write("NoteCraft/book/section/page/index.md");
++        changes.observe_file(&page);
++        changes.observe_editor(false);
++        assert!(changes.needs_warning(), "autosave only wrote a transient virtual file");
++    }
++
++    #[test]
++    fn structural_changes_and_deletions_are_protected_without_a_dirty_editor() {
++        let files = Files::new();
++        let root = files.0.join("NoteCraft");
++        let node = files.write("NoteCraft/book/section/new-page/_node.toml");
++        let page = files.write("NoteCraft/book/section/old-page/index.html");
++        let mut added = SessionChanges::new(&root);
++        added.observe_file(&node);
++        added.observe_editor(false);
++        assert!(added.needs_warning(), "a newly created page may already be clean");
++        let mut deleted = SessionChanges::new(&root);
++        fs::remove_file(&page).expect("remove owned fixture");
++        deleted.observe_file(&page);
++        deleted.observe_editor(false);
++        assert!(deleted.needs_warning(), "deletions also disappear on reload");
++    }
++}
+diff --git a/rust-toolchain.toml b/rust-toolchain.toml
+index 2e86d5c..e33835f 100644
+--- a/rust-toolchain.toml
++++ b/rust-toolchain.toml
+@@ -5,6 +5,7 @@
+ # This is a pin, not a floor. The oldest Rust that can still build NoteCraft is `rust-version`
+ # in Cargo.toml. Raise the pin in a change of its own, and run `cargo xtask ci` in that change.
+ [toolchain]
++targets = ["wasm32-unknown-unknown"]
+ channel = "1.100.1"
+ components = ["clippy", "rustfmt"]
+ profile = "minimal"
+diff --git a/vendor/eframe/src/web/events.rs b/vendor/eframe/src/web/events.rs
+index ace7ed5..176ab61 100644
+--- a/vendor/eframe/src/web/events.rs
++++ b/vendor/eframe/src/web/events.rs
+@@ -92,6 +92,7 @@ pub(crate) fn install_event_handlers(runner_ref: &WebRunner) -> Result<(), JsVal
+     install_mousemove(runner_ref, &document)?;
+     install_pointerup(runner_ref, &document)?;
+     install_pointerdown(runner_ref, &canvas)?;
++    install_pen_motion(runner_ref, &document)?;
+     install_mouseleave(runner_ref, &canvas)?;
+ 
+     install_touchstart(runner_ref, &canvas)?;
+@@ -531,17 +532,79 @@ fn prevent_default_and_stop_propagation(
+     Ok(())
+ }
+ 
++fn pen_touch_id(event: &web_sys::PointerEvent) -> egui::TouchId {
++    egui::TouchId((1_u64 << 32) | u64::from(event.pointer_id() as u32))
++}
++
++// Use the same canvas coordinates for the real pen and its companion pointer.
++fn push_pen_contact(runner: &mut AppRunner, event: &web_sys::PointerEvent, phase: egui::TouchPhase, pos: egui::Pos2) {
++    runner.input.raw.events.push(egui::Event::Touch {
++        device_id: egui::TouchDeviceId(1),
++        id: pen_touch_id(event),
++        phase,
++        pos,
++        force: Some(event.pressure()),
++    });
++}
++
++fn install_pen_motion(runner_ref: &WebRunner, target: &EventTarget) -> Result<(), JsValue> {
++    runner_ref.add_event_listener(target, "pointermove", |event: web_sys::PointerEvent, runner| {
++        if event.pointer_type() == "pen" && event.buttons() != 0
++            && is_interested_in_pointer_event(runner, egui::pos2(event.client_x() as f32, event.client_y() as f32))
++        {
++            let pos = pos_from_mouse_event(runner.canvas(), &event, runner.egui_ctx());
++            push_pen_contact(runner, &event, egui::TouchPhase::Move, pos);
++            runner.input.raw.events.push(egui::Event::PointerMoved(pos));
++            runner.needs_repaint.repaint();
++        }
++    })?;
++    runner_ref.add_event_listener(target, "pointercancel", |event: web_sys::PointerEvent, runner| {
++        if event.pointer_type() != "pen" {
++            return;
++        }
++        let id = pen_touch_id(&event);
++        // egui does not yet know about a down event queued in this frame.
++        let queued_start = runner.input.raw.events.iter().rev().find_map(|queued| match queued {
++            egui::Event::Touch { device_id, id: touch_id, phase, .. }
++                if *device_id == egui::TouchDeviceId(1) && *touch_id == id => match phase {
++                    egui::TouchPhase::Start => Some(true),
++                    egui::TouchPhase::End | egui::TouchPhase::Cancel => Some(false),
++                    egui::TouchPhase::Move => None,
++                },
++            _ => None,
++        });
++        if queued_start.unwrap_or_else(|| runner.egui_ctx().input(|input| input.any_touches())) {
++            let pos = pos_from_mouse_event(runner.canvas(), &event, runner.egui_ctx());
++            push_pen_contact(runner, &event, egui::TouchPhase::Cancel, pos);
++            runner.input.raw.events.push(egui::Event::PointerButton {
++                pos,
++                button: egui::PointerButton::Primary,
++                pressed: false,
++                modifiers: modifiers_from_mouse_event(&event),
++            });
++            runner.input.raw.events.push(egui::Event::PointerGone);
++            runner.needs_repaint.repaint_asap();
++        }
++    })
++}
++
+ fn install_pointerdown(runner_ref: &WebRunner, target: &EventTarget) -> Result<(), JsValue> {
+     runner_ref.add_event_listener(
+         target,
+         "pointerdown",
+         |event: web_sys::PointerEvent, runner: &mut AppRunner| {
++            if event.pointer_type() == "touch" {
++                return;
++            }
+             let modifiers = modifiers_from_mouse_event(&event);
+             runner.input.set_modifiers(modifiers);
+             let mut should_stop_propagation = true;
+             if let Some(button) = button_from_mouse_event(&event) {
+                 let pos = pos_from_mouse_event(runner.canvas(), &event, runner.egui_ctx());
+                 let modifiers = runner.input.modifiers;
++                if event.pointer_type() == "pen" {
++                    push_pen_contact(runner, &event, egui::TouchPhase::Start, pos);
++                }
+                 let egui_event = egui::Event::PointerButton {
+                     pos,
+                     button,
+@@ -573,6 +636,9 @@ fn install_pointerup(runner_ref: &WebRunner, target: &EventTarget) -> Result<(),
+         target,
+         "pointerup",
+         |event: web_sys::PointerEvent, runner| {
++            if event.pointer_type() == "touch" {
++                return;
++            }
+             let modifiers = modifiers_from_mouse_event(&event);
+             runner.input.set_modifiers(modifiers);
+ 
+@@ -584,6 +650,9 @@ fn install_pointerup(runner_ref: &WebRunner, target: &EventTarget) -> Result<(),
+             ) && let Some(button) = button_from_mouse_event(&event)
+             {
+                 let modifiers = runner.input.modifiers;
++                if event.pointer_type() == "pen" {
++                    push_pen_contact(runner, &event, egui::TouchPhase::End, pos);
++                }
+                 let egui_event = egui::Event::PointerButton {
+                     pos,
+                     button,
+@@ -702,6 +771,7 @@ fn install_touchstart(runner_ref: &WebRunner, target: &EventTarget) -> Result<()
+         |event: web_sys::TouchEvent, runner| {
+             let mut should_stop_propagation = true;
+             let mut should_prevent_default = true;
++            push_touches(runner, egui::TouchPhase::Start, &event);
+             if let Some((pos, _)) = primary_touch_pos(runner, &event) {
+                 let egui_event = egui::Event::PointerButton {
+                     pos,
+@@ -713,8 +783,6 @@ fn install_touchstart(runner_ref: &WebRunner, target: &EventTarget) -> Result<()
+                 should_prevent_default = (runner.web_options.should_prevent_default)(&egui_event);
+                 runner.input.raw.events.push(egui_event);
+             }
+-
+-            push_touches(runner, egui::TouchPhase::Start, &event);
+             runner.needs_repaint.repaint_asap();
+ 
+             // Use web options to tell if the web event should be propagated to parent elements based on the egui event.
+@@ -737,12 +805,11 @@ fn install_touchmove(runner_ref: &WebRunner, target: &EventTarget) -> Result<(),
+                 egui::pos2(touch.client_x() as f32, touch.client_y() as f32),
+             )
+         {
++            push_touches(runner, egui::TouchPhase::Move, &event);
+             let egui_event = egui::Event::PointerMoved(pos);
+             let should_stop_propagation = (runner.web_options.should_stop_propagation)(&egui_event);
+             let should_prevent_default = (runner.web_options.should_prevent_default)(&egui_event);
+             runner.input.raw.events.push(egui_event);
+-
+-            push_touches(runner, egui::TouchPhase::Move, &event);
+             runner.needs_repaint.repaint();
+ 
+             // Use web options to tell if the web event should be propagated to parent elements based on the egui event.
+@@ -768,6 +835,7 @@ fn install_touchend(runner_ref: &WebRunner, target: &EventTarget) -> Result<(),
+             // First release mouse to click:
+             let mut should_stop_propagation = true;
+             let mut should_prevent_default = true;
++            push_touches(runner, egui::TouchPhase::End, &event);
+             let egui_event = egui::Event::PointerButton {
+                 pos,
+                 button: egui::PointerButton::Primary,
+@@ -784,8 +852,6 @@ fn install_touchend(runner_ref: &WebRunner, target: &EventTarget) -> Result<(),
+                 (runner.web_options.should_prevent_default)(&egui::Event::PointerGone);
+             runner.input.raw.events.push(egui::Event::PointerGone);
+ 
+-            push_touches(runner, egui::TouchPhase::End, &event);
+-
+             runner.needs_repaint.repaint_asap();
+ 
+             // Use web options to tell if the web event should be propagated to parent elements based on the egui event.
+diff --git a/vendor/eframe/src/web/input.rs b/vendor/eframe/src/web/input.rs
+index 44dfaef..30cdfd2 100644
+--- a/vendor/eframe/src/web/input.rs
++++ b/vendor/eframe/src/web/input.rs
+@@ -31,11 +31,19 @@ pub fn primary_touch_pos(
+     runner: &mut AppRunner,
+     event: &web_sys::TouchEvent,
+ ) -> Option<(egui::Pos2, web_sys::Touch)> {
++    // A legacy Pencil notification must not send a pointer event for an unrelated touch.
++    if !(0..event.changed_touches().length())
++        .filter_map(|index| event.changed_touches().item(index))
++        .any(|touch| is_direct_touch(&touch))
++    {
++        return None;
++    }
+     // On touchend we don't get anything in `touches`, but we still get `changed_touches`, so include those:
+     let all_touches: Vec<_> = core::iter::chain(
+         (0..event.touches().length()).filter_map(|i| event.touches().get(i)),
+         (0..event.changed_touches().length()).filter_map(|i| event.changed_touches().get(i)),
+     )
++    .filter(is_direct_touch)
+     .collect();
+ 
+     if let Some(primary_touch) = runner.input.primary_touch {
+@@ -71,6 +79,15 @@ pub fn primary_touch_pos(
+     None
+ }
+ 
++// A Safari Pencil contact may also appear in the legacy TouchEvent stream.
++// Its PointerEvent is authoritative and has the real pen pressure.
++fn is_direct_touch(touch: &web_sys::Touch) -> bool {
++    js_sys::Reflect::get(touch.as_ref(), &"touchType".into())
++        .ok()
++        .and_then(|kind| kind.as_string())
++        .as_deref() != Some("stylus")
++}
++
+ fn pos_from_touch(
+     canvas_rect: egui::Rect,
+     touch: &web_sys::Touch,
+@@ -86,13 +103,13 @@ fn pos_from_touch(
+ pub fn push_touches(runner: &mut AppRunner, phase: egui::TouchPhase, event: &web_sys::TouchEvent) {
+     let canvas_rect = canvas_content_rect(runner.canvas());
+     for touch_idx in 0..event.changed_touches().length() {
+-        if let Some(touch) = event.changed_touches().item(touch_idx) {
++        if let Some(touch) = event.changed_touches().item(touch_idx).filter(is_direct_touch) {
+             runner.input.raw.events.push(egui::Event::Touch {
+                 device_id: egui::TouchDeviceId(0),
+                 id: egui::TouchId::from(touch.identifier()),
+                 phase,
+                 pos: pos_from_touch(canvas_rect, &touch, runner.egui_ctx()),
+-                force: Some(touch.force()),
++                force: None,
+             });
+         }
+     }

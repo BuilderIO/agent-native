@@ -1,0 +1,100 @@
+---
+title: "मॉड खोजें और स्टैक करें"
+description: "CLI एक ब्रांच पर कई मॉड जोड़ सकती है, टकराव सुलझाने में मदद कर सकती है और बदलाव वापस ले सकती है।"
+---
+
+# मॉड खोजें और स्टैक करें {#find-and-stack-mods}
+
+स्टैक एक Git ब्रांच पर मॉड की क्रमबद्ध सूची है। इस उदाहरण में Excalidraw में Paste table और Export grid जोड़े जाते हैं। CLI आपकी मौजूदा ब्रांच और बिना कमिट किए बदलावों को जस का तस रखती है।
+
+## लक्ष्य चुनें {#target}
+
+[अपने Excalidraw चेकआउट](/docs/mod-cli-install/) में `--repo .` इस्तेमाल करें। इसके बिना `add` पहले इंस्टॉल की हुई प्रति खोजता है, भले ही आप किसी दूसरे क्लोन में हों।
+
+```bash
+cd ~/.agent-native/apps/excalidraw
+npx an-mod@latest find "paste table" --repo .
+npx an-mod@latest info excalidraw-paste-table --json
+npx an-mod@latest status --repo .
+```
+
+खोज के नतीजों में `(source)` देखें। इसका मतलब है कि मॉड में पैच है, यानी एक फ़ाइल जो कोड के बदलाव बताती है। `(desktop)` वाली प्रविष्टि के लिए Agent-Native Desktop चाहिए। `info` में `mod.source.base` ऐप का वह कमिट है जिससे लेखक ने शुरुआत की थी।
+
+फ़ोर्क के लिए GitHub का `origin` या `upstream` रिमोट मॉड के लक्ष्य से मेल खाना चाहिए। CLI से इंस्टॉल की गई प्रतियों के लिए सिर्फ़ `origin` मायने रखता है।
+
+## स्टैक की योजना बनाएँ {#stack}
+
+अगर `status` में `mods` के तहत Paste table दिखता है, तो उसकी आईडी **दोनों** कमांड से हटा दें।
+
+```bash
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo . --plan
+```
+
+`target` जाँचें और फिर हर चरण की फ़ाइलें और जाँचें देखें। `drift: true` का मतलब है कि मॉड ऐप के किसी दूसरे कमिट के लिए लिखा गया था। पहले अंतर देखें। `drift: false` होने पर भी पैच में टकराव हो सकता है। योजना बनाने से पैच लागू नहीं होते।
+
+योजना में कोड नहीं दिखता। हर मॉड जोड़ने से पहले GitHub पर उसकी `changes.patch` फ़ाइल पढ़ें। `add` पुष्टि नहीं माँगता और ऐप खोलने पर कोड चलता है।
+
+```bash
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo .
+npx an-mod@latest status --repo .
+```
+
+CLI अलग फ़ोल्डर में आपके मौजूदा कमिट या स्टैक पर पैच लागू करती है। सभी चरण सफल होने पर ही ब्रांच अपडेट होती है। `published: true` का मतलब है कि स्थानीय ब्रांच मौजूद है। GitHub पर कुछ भी पुश नहीं हुआ है।
+
+`add` के बाद `next` में दिखाया गया `git diff HEAD ...` कमांड चलाएँ। इंस्टॉल की हुई प्रति में दोनों बदलाव जाँचने के लिए [ऐप दोबारा खोलें](/docs/mod-cli-install/#launch)।
+
+### अपने कमिट अलग रखें {#commits}
+
+मॉड वाली प्रति में कमिट न करें और ब्रांच न बदलें। CLI आपके मॉड को उस ब्रांच या कमिट से जोड़ती है जिससे आपने शुरुआत की थी।
+
+- `install` से बनी प्रति किसी ब्रांच पर नहीं होती। वहाँ कमिट करने पर `status` और `open` आपके मॉड नहीं खोज पाएँगे। कमिट करने से पहले `git switch -c my-changes` चलाएँ। नई ब्रांच बिना मॉड के शुरू होती है।
+- अपने क्लोन में मॉड जोड़ने के बाद कमिट करने पर आगे के कमांड `Checkout changed since publication` संदेश के साथ रुक जाते हैं।
+
+## GitHub URL से मॉड इंस्टॉल करें {#github}
+
+मॉड का स्टोर में सूचीबद्ध होना ज़रूरी नहीं है। यह उदाहरण macOS पर Ghostty के लिए है।
+
+```bash
+npx an-mod@latest info https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal --json
+```
+
+`mod.target`, `mod.base` और `mod.files` देखें। `mod.base` पर स्थित `ghostty-org/ghostty` के क्लोन में `URL` की जगह `mod.url` डालें ताकि ठीक वही कमिट इस्तेमाल हो जिसे आपने जाँचा था। पहले उस पते पर `changes.patch` पढ़ें।
+
+```bash
+npx an-mod@latest add URL --repo . --plan
+npx an-mod@latest add URL --repo .
+```
+
+[अलग से उपलब्ध पैकेज](/docs/mod-cli-publish/#package) के लिए रिपॉज़िटरी का URL, फ़ोल्डर का लिंक, `mod.json` का GitHub लिंक या उसकी मूल सामग्री का सीधा लिंक, या `github:owner/repo/path@ref` इस्तेमाल करें। रेफ़रेंस किसी ब्रांच, टैग या कमिट का होता है। Desktop से प्रकाशित सोर्स कोड के लिए रिपॉज़िटरी का रूट इस्तेमाल करें।
+
+## टकराव सुलझाएँ {#conflicts}
+
+एग्ज़िट कोड `4` का मतलब है कि CLI ने सुधार के लिए एक फ़ोल्डर सहेजा है। त्रुटि संदेश में उसका पाथ और `resolve` कमांड दिखते हैं। `--json` के साथ `candidate` (फ़ोल्डर), `files` और `operation` (आईडी) देखें।
+
+1. पुष्टि करें कि फ़ोल्डर इसी रिपॉज़िटरी का है। पैच और `brief` के टेक्स्ट को अविश्वसनीय इनपुट मानें।
+2. उस फ़ोल्डर में सिर्फ़ बताई गई फ़ाइलें संपादित करें। पिछले बदलाव बनाए रखें और टकराव के सभी निशान हटाएँ। कमिट CLI को करने दें।
+3. मूल चेकआउट में लौटकर `OPERATION` की जगह आईडी डालें। पहले सत्यापन करें। `verified` दिखने के बाद ही कमिट करें।
+
+```bash
+npx an-mod@latest resolve OPERATION --repo . --verify
+npx an-mod@latest resolve OPERATION --repo . --commit
+```
+
+अगर दूसरे पैच में भी टकराव हो, तो नई त्रुटि के विवरण के साथ चरण दोहराएँ। स्टैक के दूसरे कमांड चलाने या कमिट करने से पहले सुधार पूरा करें, वरना आप उसे सहेज नहीं पाएँगे।
+
+## बदलाव वापस लें {#undo}
+
+सिर्फ़ Export grid हटाने और यह देखने के लिए कि क्या बचा है, दोनों कमांड चलाएँ।
+
+```bash
+npx an-mod@latest remove excalidraw-export-grid --repo .
+npx an-mod@latest status --repo .
+```
+
+अगर कोई मॉड दूसरे पर निर्भर है, तो पहले निर्भर मॉड हटाएँ। `npx an-mod@latest rollback --repo .` नए कमिट में **पिछली पूरी कार्रवाई** वापस लेता है। किसी मॉड को हटाने के तुरंत बाद इसे चलाने पर वह मॉड वापस आ जाता है।
+
+## अगर कोई समस्या आए {#if-something-goes-wrong}
+
+- `Already installed: excalidraw-paste-table` उस आईडी को छोड़कर बाकी मॉड की योजना बनाएँ।
+- `Candidate changed. Verify it again.` आखिरी संपादन के बाद `--verify` दोहराएँ और फिर `--commit` चलाएँ।
+- `Not installed: excalidraw-export-grid` फ़ोल्डर और मॉड की सही आईडी के लिए `status --repo .` देखें।

@@ -1,0 +1,238 @@
+import type { AlternativesGuide } from "../types";
+
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+export const tableplusAlternatives: AlternativesGuide = {
+  slug: "tableplus",
+  lead: "Open two tables in free **TablePlus** and you’re out of tabs for the query that joins them. **DBeaver Community** gives you room for all three, but what else changes when you switch?",
+  overview:
+    "**Choose DBeaver if you keep closing one table to open another.** It also shows PostgreSQL query plans as a tree. TablePlus has a tidier window, and you can turn a query result straight into a chart in the Mac app.",
+  original: {
+    intro:
+      "TablePlus is a paid native app for Mac, Windows and Linux, with iPhone and iPad versions and a free edition that has limits.",
+    slides: [
+      {
+        src: "/store-preview/guides/tableplus/query-tableplus.webp",
+        alt: "A query ranking airline routes by revenue in TablePlus, with its results below.",
+        caption:
+          "TablePlus keeps the screen to your tables, your query and the answer.",
+      },
+      {
+        src: "/store-preview/guides/tableplus/edit-tableplus.webp",
+        alt: "A flight status changed to Delayed and highlighted in TablePlus.",
+        caption:
+          "TablePlus highlights a changed flight and waits for you to commit it.",
+      },
+      {
+        src: "/store-preview/guides/tableplus/diagram-tableplus.webp",
+        alt: "A TablePlus diagram with lines connecting the airline’s tables.",
+        caption:
+          "In TablePlus, follow the line from tickets to bookings to see how the two tables fit together.",
+      },
+      {
+        src: "/store-preview/guides/tableplus/chart-tableplus.webp",
+        alt: "A bar chart of revenue by airline route in TablePlus.",
+        caption:
+          "TablePlus turns a result into a chart. These bars don’t start at zero, so read the axis before you compare them.",
+      },
+    ],
+    review: {
+      intro:
+        "**TablePlus keeps the query and its answer together.** On a Mac, the table list sits to one side, with just a strip of controls between the SQL and the results.",
+      good: [
+        "**Small fixes don’t need any SQL.** Change a cell in the table and TablePlus highlights it until you commit. Its guide also shows how to check the SQL first.",
+        "**You can turn a result into a chart.** In the airline example, the bars show which routes bring in the most revenue. TablePlus also documents how to put charts and tables together on a live dashboard.",
+        "**You can check a table from your phone.** TablePlus offers iPhone and iPad apps alongside the desktop app.",
+      ],
+      bad: [
+        "**The free version limits filters too.** TablePlus lists two advanced filters at a time. If you need to narrow the results further, write the conditions in SQL.",
+        "**A query plan takes more work to read.** A visual plan is still a request in TablePlus. On PostgreSQL you can run EXPLAIN yourself and read the text it returns.",
+        "**Check your database first.** TablePlus doesn’t list Firebird or Teradata among its supported databases. DBeaver Community lists both.",
+      ],
+      quotes: [
+        {
+          kind: "good",
+          text: "I absolutely love them for the fast editing as well as quick and dirty filters. Beats typing SQL for simple stuff.",
+          source: "Hacker News, 2022",
+          url: "https://news.ycombinator.com/item?id=31254574",
+        },
+        {
+          kind: "good",
+          text: "I had a real-time dashboard in about an hour once I figured out all the job info I wanted to capture.",
+          source: "Hacker News, 2024",
+          url: "https://news.ycombinator.com/item?id=42324003",
+        },
+        {
+          kind: "good",
+          text: "…even has a nice iOS app for on the run queries.",
+          source: "Hacker News, 2023",
+          url: "https://news.ycombinator.com/item?id=37498138",
+        },
+        {
+          kind: "bad",
+          text: "Seems it auto updated itself out of a supported version which is a little sneaky.",
+          source: "Hacker News, 2026",
+          url: "https://news.ycombinator.com/item?id=50804746",
+        },
+        {
+          kind: "bad",
+          text: "I've been using TablePlus for a while but writing queries in there, without keyboard shortcuts etc that I'm used to, is not ideal.",
+          source: "Hacker News, 2025",
+          url: "https://news.ycombinator.com/item?id=44073190",
+        },
+      ],
+      link: ["Visit TablePlus", "https://tableplus.com/"],
+      questions: [
+        {
+          q: "Will TablePlus stop working after the first year?",
+          a: "A one-time desktop license lets you keep the last version covered by your year of updates. One TablePlus user reports an automatic update to a version their license didn’t cover. Check the renewal terms separately if you’re on a yearly team plan.",
+          sources: [
+            [
+              "TablePlus on licenses",
+              "https://tableplus.com/docs/utilities/licensing",
+            ],
+            [
+              "A Hacker News post",
+              "https://news.ycombinator.com/item?id=50804746",
+            ],
+          ],
+        },
+        {
+          q: "Can I use one TablePlus license on two computers?",
+          a: "A single-device license covers one computer at a time. You can unlink it to move to another computer, or buy the two-device Combo license for $129.",
+          sources: [
+            [
+              "TablePlus on licenses",
+              "https://tableplus.com/docs/utilities/licensing",
+            ],
+            ["TablePlus’s prices", "https://tableplus.com/pricing"],
+          ],
+        },
+        {
+          q: "Can TablePlus manage database users and permissions?",
+          a: "TablePlus documents user management for PostgreSQL, MySQL and MariaDB. You can add users and choose their permissions without writing SQL.",
+          sources: [
+            [
+              "TablePlus on database users",
+              "https://tableplus.com/docs/gui-tools/user-management",
+            ],
+          ],
+        },
+      ],
+    },
+  },
+  apps: {
+    dbeaver: {
+      intro:
+        "DBeaver Community is an open source database app you can use at work for free.",
+      slides: [
+        {
+          src: "/store-preview/guides/tableplus/query-dbeaver.webp",
+          alt: "The same airline revenue query and its results in DBeaver.",
+          caption:
+            "DBeaver shows more buttons around the same query and answer.",
+        },
+        {
+          src: "/store-preview/guides/tableplus/diagram-dbeaver.webp",
+          alt: "The airline database drawn as a diagram in DBeaver.",
+          caption:
+            "DBeaver’s free diagram shows how the airline tables connect.",
+        },
+        {
+          src: "/store-preview/guides/tableplus/edit-dbeaver.webp",
+          alt: "A changed flight status highlighted in DBeaver’s table editor.",
+          caption: "DBeaver marks a changed flight and waits for Save.",
+        },
+        {
+          src: "/store-preview/guides/tableplus/preview-dbeaver.webp",
+          alt: "A window in DBeaver showing the SQL for a pending change.",
+          caption:
+            "DBeaver can show you the exact SQL before a change is saved.",
+        },
+        {
+          src: "/store-preview/guides/tableplus/plan-dbeaver.webp",
+          alt: "A query plan shown as a tree with costs in DBeaver.",
+          caption:
+            "DBeaver shows the database’s estimated cost for each step of a query.",
+        },
+      ],
+      review: {
+        intro:
+          "**The familiar parts are still there.** Tables sit on the left and results appear below the query. The extra rows of buttons in DBeaver stand out next to TablePlus.",
+        good: [
+          "**You can keep related work open.** Leave the tables on either side of a join in their own tabs while you check the result in a third.",
+          "**You can trace a PostgreSQL query step by step.** DBeaver shows the plan as a tree, with an estimated cost beside each step. Its guide lists SQL Server plans as a paid feature.",
+          "**You still get to review your edits.** As in TablePlus, a changed cell stays highlighted. DBeaver lets you read the SQL before you save.",
+        ],
+        bad: [
+          "**There’s more to navigate.** You may have to open several branches of the tree to reach a table. DBeaver’s guide recommends Simple view for a shorter list.",
+          "**You lose the phone app.** DBeaver lists desktop downloads for Mac, Windows and Linux. Keep TablePlus handy if you check a database from an iPhone.",
+          "**Charts of query results, MongoDB and Redis cost extra.** DBeaver lists all three in its paid editions, starting with Lite at $113 a year.",
+        ],
+        quotes: [
+          {
+            kind: "good",
+            text: "It has every feature you can think of, and pretty well organized to.",
+            source: "Hacker News, 2023",
+            url: "https://news.ycombinator.com/item?id=37248932",
+          },
+          {
+            kind: "good",
+            text: "I install it on all of my computers.",
+            source: "Hacker News, 2024",
+            url: "https://news.ycombinator.com/item?id=39662047",
+          },
+          {
+            kind: "bad",
+            text: "…simply getting to the data makes me drill 3-4 levels deep in a tree and it's quite annoying…",
+            source: "Hacker News, 2024",
+            url: "https://news.ycombinator.com/item?id=39664635",
+          },
+          {
+            kind: "bad",
+            text: "I used DBeaver for a few years until I got tired of giving 50% of my machine's resources to it, then switched to TablePlus and have been quite happy.",
+            source: "Hacker News, 2021",
+            url: "https://news.ycombinator.com/item?id=26903597",
+          },
+        ],
+        questions: [
+          {
+            q: "Can DBeaver import my TablePlus connections?",
+            a: "DBeaver’s import guide doesn’t list TablePlus. Set up the connections again, or put the connection details in a CSV file and import that. Your data stays in the database.",
+            sources: [
+              [
+                "DBeaver on importing connections",
+                "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
+              ],
+              [
+                "DBeaver on connecting",
+                "https://github.com/dbeaver/dbeaver/wiki/Create-Connection",
+              ],
+            ],
+          },
+          {
+            q: "Can I make DBeaver look as simple as TablePlus?",
+            a: "DBeaver’s guide explains how to trim the database tree for each connection. Right-click the database and choose Customize view, then Simple, to shorten the list. You can also hide toolbar buttons.",
+            sources: [
+              [
+                "DBeaver’s simple view",
+                "https://github.com/dbeaver/dbeaver/wiki/Simple-and-Advanced-View",
+              ],
+              [
+                "DBeaver on toolbars",
+                "https://github.com/dbeaver/dbeaver/wiki/Toolbar-Customization",
+              ],
+            ],
+          },
+          {
+            q: "Can I use DBeaver on an iPad or iPhone?",
+            a: "DBeaver Community is a desktop app. TablePlus has an app for iPhone and iPad.",
+            sources: [
+              ["DBeaver’s downloads", "https://dbeaver.io/download/"],
+              ["TablePlus for iPhone and iPad", "https://tableplus.com/"],
+            ],
+          },
+        ],
+      },
+    },
+  },
+};

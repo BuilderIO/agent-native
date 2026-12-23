@@ -1,4 +1,8 @@
-import { isCreditsLimitErrorCode } from "@agent-native/core/agent/engine/error-detail";
+import {
+  AN_STUDIO_LIMIT_ERROR_CODE,
+  isCreditsLimitErrorCode,
+  studioLimitKind,
+} from "@agent-native/core/agent/engine/error-detail";
 import {
   isProviderAuthenticationError,
   localizeKnownChatErrorText,
@@ -43,6 +47,7 @@ import {
   PopoverPopup,
   PopoverTrigger,
 } from "@agent-native/toolkit/ui/base-ui/popover";
+import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
 import { cn } from "@agent-native/toolkit/utils";
 import {
   IconCheck,
@@ -132,6 +137,9 @@ type BuilderConnectTelemetryAttempt = {
   statusAvailableAfterStart: boolean;
   terminalErrorCleared: boolean;
 };
+
+// The limit's server message ends with its reset time as an ISO timestamp.
+const ISO_TIMESTAMP = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z/;
 
 export type LoopLimitInfo = { maxIterations?: number };
 
@@ -454,8 +462,12 @@ export function BuilderConnectCta({
               <Button
                 type="button"
                 size="sm"
-                loading={connecting}
+                aria-busy={connecting || undefined}
                 onClick={(event) => {
+                  if (connecting) {
+                    event.preventDefault();
+                    return;
+                  }
                   trackSetupFunnelEvent(
                     "integration_method_clicked",
                     "builder",
@@ -470,11 +482,10 @@ export function BuilderConnectCta({
                 data-agent-builder-setup-slot="builder-button"
                 className="shrink-0"
               >
-                {connecting
-                  ? t("agentChat.common.waiting")
-                  : needsReconnect
-                    ? t("agentChat.setup.reconnectBuilder")
-                    : t("agentChat.setup.connectBuilder")}
+                {connecting ? <Spinner /> : null}
+                {needsReconnect
+                  ? t("agentChat.setup.reconnectBuilder")
+                  : t("agentChat.setup.connectBuilder")}
               </Button>
             </DeferredBuilderConnectPopover>
           )}
@@ -571,11 +582,13 @@ export function BuilderSetupContent({
   onConnected,
   onRetry,
   retryDisabled = false,
+  statusUnavailable = false,
   layout = "default",
 }: {
   onConnected?: () => void;
   onRetry?: () => void;
   retryDisabled?: boolean;
+  statusUnavailable?: boolean;
   layout?: BuilderSetupCardLayout;
 }) {
   const t = useT();
@@ -696,9 +709,17 @@ export function BuilderSetupContent({
           on the first line. */}
       <div className="flex min-w-0 flex-wrap items-start gap-x-2 gap-y-1.5">
         <div className="agent-builder-setup-card__copy me-auto flex min-h-6 min-w-0 items-center gap-1">
-          <h3 className="truncate text-[13px] font-medium text-fg">
-            {t("agentPanel.connectAi", { defaultValue: "Connect AI" })}
-          </h3>
+          {statusUnavailable ? (
+            <h3 className="truncate text-[13px] font-medium text-fg">
+              <span role="status">
+                {t("agentChat.setup.providerStatusUnavailable")}
+              </span>
+            </h3>
+          ) : (
+            <h3 className="truncate text-[13px] font-medium text-fg">
+              {t("agentPanel.connectAi", { defaultValue: "Connect AI" })}
+            </h3>
+          )}
           {onRetry ? (
             <IconButton
               type="button"
@@ -736,11 +757,15 @@ export function BuilderSetupCard({
   bouncePulse,
   attached = false,
   fullWidth,
+  statusUnavailable = false,
+  retryRepeatable = false,
   layout = "default",
 }: {
   onConnected?: () => void;
   onDismiss?: () => void;
   onRetry?: () => void;
+  statusUnavailable?: boolean;
+  retryRepeatable?: boolean;
   bouncePulse?: number;
   attached?: boolean;
   fullWidth?: boolean;
@@ -763,12 +788,21 @@ export function BuilderSetupCard({
     );
   }, []);
 
+  const repeatableRetry = statusUnavailable || retryRepeatable;
   const handleRetry = useCallback(() => {
     if (!onRetry || retryRequestedRef.current) return;
-    retryRequestedRef.current = true;
-    setRetryRequested(true);
+    if (!repeatableRetry) {
+      retryRequestedRef.current = true;
+      setRetryRequested(true);
+    }
     onRetry();
-  }, [onRetry]);
+  }, [onRetry, repeatableRetry]);
+
+  useEffect(() => {
+    if (!repeatableRetry) return;
+    retryRequestedRef.current = false;
+    setRetryRequested(false);
+  }, [repeatableRetry]);
 
   const cardRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -809,6 +843,7 @@ export function BuilderSetupCard({
                 onConnected={onConnected}
                 onRetry={onRetry ? handleRetry : undefined}
                 retryDisabled={retryRequested}
+                statusUnavailable={statusUnavailable}
                 layout={layout}
               />
             </div>
@@ -828,6 +863,7 @@ export function BuilderSetupCard({
             onConnected={onConnected}
             onRetry={onRetry ? handleRetry : undefined}
             retryDisabled={retryRequested}
+            statusUnavailable={statusUnavailable}
             layout={layout}
           />
         )}
@@ -841,9 +877,11 @@ export function RunErrorRecoveryCard({
   verificationEmail,
   verificationCallbackURL,
   onContinue,
+  onStartSuccessor,
   onRetry,
   onRetryWithoutAttachments,
   onRetryWithoutAttachment,
+  leaseAttachmentUnavailable = false,
   retryHasUnavailableAttachment = false,
   onFork,
   onDismiss,
@@ -857,17 +895,21 @@ export function RunErrorRecoveryCard({
   verificationCallbackURL?: string;
   /** Absent when the stopped run can no longer be continued. */
   onContinue?: () => void;
+  /** User action only. A fenced execution must never be resumed or retried. */
+  onStartSuccessor?: () => void;
   continueError?: string | null;
-  onRetry: () => void;
+  onRetry?: () => void;
   /** Resends the rejected request without its attachments. */
   onRetryWithoutAttachments?: () => void;
   onRetryWithoutAttachment?: () => void;
+  leaseAttachmentUnavailable?: boolean;
   retryHasUnavailableAttachment?: boolean;
   onFork?: () => void | boolean | Promise<void | boolean>;
   onDismiss: () => void;
   onProviderConnected?: () => void;
 }) {
   const t = useT();
+  const { formatResetTime } = useFormatters();
   const peerBlocked = isPeerEndpointBlocked(info.errorCode, info.message);
   const formattedMessage = peerBlocked
     ? t("agentChat.recovery.peerEndpointBlockedHint")
@@ -898,8 +940,12 @@ export function RunErrorRecoveryCard({
   });
   // Retrying or continuing sends the rejected attachment again.
   const attachmentRejected = info.errorCode === "invalid_attachment";
+  const leaseLost = info.errorCode === "aborted_execution_lease_lost";
   const canRecover =
-    info.recoverable === true && !attachmentRejected && !peerBlocked;
+    !leaseLost &&
+    info.recoverable === true &&
+    !attachmentRejected &&
+    !peerBlocked;
   const manuallyRetryableProviderError = isManuallyRetryableProviderError(
     info.errorCode,
   );
@@ -952,6 +998,8 @@ export function RunErrorRecoveryCard({
   // deployment credential the reader cannot see, let alone edit — rendered a
   // "Connected ✓" panel with no action at all.
   const canRetry =
+    onRetry &&
+    !leaseLost &&
     !peerBlocked &&
     !retryHasUnavailableAttachment &&
     (canRecover ||
@@ -998,7 +1046,7 @@ export function RunErrorRecoveryCard({
 
   const handleProviderConnected = useCallback(() => {
     onProviderConnected?.();
-    if (retryHasUnavailableAttachment) return;
+    if (!onRetry || retryHasUnavailableAttachment) return;
     onRetry();
     onDismiss();
   }, [onDismiss, onProviderConnected, onRetry, retryHasUnavailableAttachment]);
@@ -1007,7 +1055,8 @@ export function RunErrorRecoveryCard({
     onProviderConnected?.();
   }, [onProviderConnected]);
   const handleMissingProviderRetry = useCallback(() => {
-    if (retryRequestedRef.current || retryHasUnavailableAttachment) return;
+    if (!onRetry || retryRequestedRef.current || retryHasUnavailableAttachment)
+      return;
     retryRequestedRef.current = true;
     onRetry();
   }, [onRetry, retryHasUnavailableAttachment]);
@@ -1055,7 +1104,7 @@ export function RunErrorRecoveryCard({
               : handleMissingProviderConnected
           }
           onRetry={
-            retryHasUnavailableAttachment
+            !onRetry || retryHasUnavailableAttachment
               ? undefined
               : handleMissingProviderRetry
           }
@@ -1096,6 +1145,27 @@ export function RunErrorRecoveryCard({
     </IconButton>
   );
 
+  const studioLimit = studioLimitKind(info.message);
+  if (info.errorCode === AN_STUDIO_LIMIT_ERROR_CODE || studioLimit) {
+    // Retrying can't help before the reset, so this offers only dismiss.
+    const resetsAt = ISO_TIMESTAMP.exec(info.message)?.[0];
+    return (
+      <Callout color="gray" variant="surface" className="my-1 min-w-0">
+        <CalloutText>
+          {resetsAt
+            ? t(
+                studioLimit === "monthly"
+                  ? "agentChat.errorMessages.workspaceOutOfCreditsUntil"
+                  : "agentChat.errorMessages.outOfCreditsUntil",
+                { time: formatResetTime(resetsAt) },
+              )
+            : message}
+        </CalloutText>
+        <CalloutActions>{dismiss}</CalloutActions>
+      </Callout>
+    );
+  }
+
   if (isBuilderCreditsLimit) {
     const hideCommercial = commercialSurfacesHidden();
     return (
@@ -1109,7 +1179,8 @@ export function RunErrorRecoveryCard({
         </CalloutText>
         <CalloutActions>{dismiss}</CalloutActions>
         {hideCommercial ? (
-          canRecover && (
+          canRecover &&
+          onRetry && (
             <div>
               <Button type="button" size="md" onClick={onRetry}>
                 {t("agentChat.common.retry")}
@@ -1147,7 +1218,14 @@ export function RunErrorRecoveryCard({
         });
   const reconnectBuilder =
     shouldShowBuilderReconnect && !builderReconnectResolved;
-  const canContinue = canRecover && onContinue;
+  const continueAction = leaseLost
+    ? !peerBlocked
+      ? onStartSuccessor
+      : undefined
+    : canRecover
+      ? onContinue
+      : undefined;
+  const canContinue = Boolean(continueAction);
   const retryLabel = isQueryError
     ? t("agentChat.recovery.diagnoseRetry")
     : t("agentChat.common.retry");
@@ -1193,7 +1271,13 @@ export function RunErrorRecoveryCard({
           {t("agentChat.recovery.newChatHint")}
         </CalloutText>
       )}
-      {retryHasUnavailableAttachment && (
+      {leaseLost && leaseAttachmentUnavailable && (
+        <CalloutText className="text-fg-muted">
+          {t("agentChat.recovery.leaseAttachmentUnavailable")}
+        </CalloutText>
+      )}
+      {/* Retry may refer to a later prompt than the run that lost its lease. */}
+      {!leaseLost && retryHasUnavailableAttachment && (
         <CalloutText className="text-fg-muted">
           {t("agentChat.recovery.retryAttachmentUnavailable")}
         </CalloutText>
@@ -1242,7 +1326,12 @@ export function RunErrorRecoveryCard({
           </DeferredBuilderConnectPopover>
         )}
         {canContinue && (
-          <Button type="button" size="md" color="accent" onClick={onContinue}>
+          <Button
+            type="button"
+            size="md"
+            color="accent"
+            onClick={continueAction}
+          >
             <IconPlayerPlay aria-hidden="true" />
             {t("agentChat.common.continue")}
           </Button>

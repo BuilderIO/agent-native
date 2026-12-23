@@ -6,8 +6,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
-import { templates } from "../TemplateCard";
-import { FOOTER_APPS, Footer } from "./footer";
+import { Footer } from "./footer";
 
 vi.mock("@agent-native/toolkit/app/feedback", () => ({
   FeedbackButton: () => null,
@@ -33,9 +32,9 @@ afterEach(() => {
   cleanup();
 });
 
-function renderFooter(locale: "en-US" | "es-ES") {
+function renderFooter(locale: "en-US" | "es-ES", path = "/") {
   return render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={[path]}>
       <AgentNativeI18nProvider
         catalog={docsI18nCatalog}
         initialLocale={locale}
@@ -52,25 +51,55 @@ function hrefOf(name: string): string | null {
   return screen.getByRole("link", { name }).getAttribute("href");
 }
 
+// oracle-change(packages/docs/app/components/website-redesign/footer.test.tsx): the footer no longer lists each framework template; it links the Store, Mods, framework docs, resources, community and company pages instead.
 describe("Footer", () => {
-  it("lists the same apps as the app catalog", () => {
-    expect(FOOTER_APPS).toEqual(
-      templates.map(({ slug, name }) => ({ slug, name })),
+  it("leads with apps and mods, then the framework", () => {
+    const { container } = renderFooter("en-US");
+
+    const headings = Array.from(container.querySelectorAll("footer nav")).map(
+      (nav) => nav.getAttribute("aria-label"),
     );
+    expect(headings).toEqual([
+      "Apps",
+      "Framework",
+      "Resources",
+      "Community",
+      "Company",
+    ]);
+    expect(hrefOf("Browse all apps")).toBe("/apps/");
+    expect(hrefOf("Mods")).toBe("/apps/mods/");
+    expect(hrefOf("Open-source alternatives")).toBe("/apps/alternatives/");
+    // oracle-change: The page's title is in sentence case now, and this link uses it.
+    expect(hrefOf("Open source app benchmarks")).toBe("/oss-benchmarks/");
+    // oracle-change: The benchmark index replaces the former comparison report.
+    expect(
+      screen.queryByRole("link", { name: "Comparison report" }),
+    ).toBeNull();
+    for (const product of ["Figma", "Photoshop", "Excel"]) {
+      expect(hrefOf(product + " alternatives")).toBe(
+        "/apps/alternatives/" + product.toLowerCase() + "/",
+      );
+    }
+    expect(hrefOf("Overview")).toBe("/framework/");
   });
 
-  it("links every app page, About, and the key docs", () => {
+  it("links About and the key docs", () => {
     renderFooter("en-US");
 
-    for (const app of FOOTER_APPS) {
-      expect(hrefOf(app.name)).toBe(`/apps/${app.slug}/`);
-    }
     expect(hrefOf("About Agent-Native")).toBe("/about/");
     expect(hrefOf("What is Agent-Native?")).toBe("/docs/what-is-agent-native/");
     expect(hrefOf("Key Concepts")).toBe("/docs/key-concepts/");
+    expect(hrefOf("Articles")).toBe("/articles/");
   });
 
-  it("keeps the new links in the reader's locale", () => {
+  it("no longer lists individual framework templates", () => {
+    renderFooter("en-US");
+
+    expect(screen.queryByRole("link", { name: "Slides" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Dispatch" })).toBeNull();
+  });
+
+  it("keeps the links in the reader's locale", () => {
     const { container } = renderFooter("es-ES");
 
     const hrefs = Array.from(
@@ -78,7 +107,9 @@ describe("Footer", () => {
     ).map((link) => link.getAttribute("href"));
     expect(hrefs).toEqual(
       expect.arrayContaining([
-        "/es-es/apps/chat/",
+        "/es-es/apps/",
+        "/es-es/apps/mods/",
+        "/es-es/apps/alternatives/excel/",
         "/es-es/articles/",
         "/es-es/use-cases/",
         "/es-es/about/",

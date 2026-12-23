@@ -5,6 +5,8 @@ type ReadOnlyTarget = {
   cleanup?: readonly object[];
 };
 
+type ReadOnlyPathTarget = { app: string; write?: string };
+
 const authPaths = new Set([
   "/_agent-native/auth/login",
   "/_agent-native/auth/magic-link",
@@ -68,6 +70,18 @@ export function allowsReadOnlyQaRequest(
   return authPaths.has(path);
 }
 
+// Mail-2 only renders fixture rows in explicit sample mode.
+export function resolveReadOnlyQaPath(
+  target: ReadOnlyPathTarget,
+  path: string | undefined,
+): string {
+  const resolved = path ?? "/";
+  const mailReadOnly = target.app === "mail-2" && target.write === "none";
+  return mailReadOnly && (resolved === "/" || resolved === "")
+    ? "/home?sample=1"
+    : resolved;
+}
+
 export function assertReadOnlyQaTarget(target: ReadOnlyTarget): void {
   if (target.cleanup?.length) {
     throw new Error("Read-only QA requires no cleanup actions");
@@ -89,4 +103,36 @@ export function assertReadOnlyQaTarget(target: ReadOnlyTarget): void {
       throw new Error("Read-only QA actions must be explicit GET actions");
     }
   }
+}
+
+export function assertContentQaReady(
+  status: number,
+  firstRun: unknown,
+  setupDialogVisible: boolean,
+): void {
+  if (status !== 200 || typeof firstRun !== "boolean")
+    throw new Error(`Content-2 first-run status unreadable (HTTP ${status})`);
+  if (firstRun || setupDialogVisible)
+    throw new Error(
+      "QA precondition: read-only Content-2 needs a fixture with workspace setup already complete.",
+    );
+}
+
+export function readOnlyQaVisibleSelector(
+  app: string,
+  currentUrl: string,
+  appBase: string,
+  selector: string,
+): string {
+  const current = new URL(currentUrl);
+  const home = new URL(appBase + "/home");
+  if (
+    app === "content-2" &&
+    current.origin === home.origin &&
+    current.pathname === home.pathname &&
+    selector === 'text="Ask AI"'
+  ) {
+    return 'role=button[name="Ask AI"s]';
+  }
+  return selector;
 }

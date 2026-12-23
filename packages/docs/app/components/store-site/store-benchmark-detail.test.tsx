@@ -1,0 +1,238 @@
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MemoryRouter } from "react-router";
+import { expect, it } from "vitest";
+
+import markdownNegotiation from "../../../netlify/edge-functions/markdown-negotiation";
+import nitro from "../../../nitro.config";
+import choices from "../../../scripts/store-evidence/ranking.json";
+import { docsI18nCatalog } from "../../i18n";
+import { benchmarkRows } from "../../lib/store-report.server";
+import { reviewReport } from "../../lib/store-review.server";
+import { loader as guide } from "../../routes/apps.alternatives.$slug";
+import { loader as legacyReport } from "../../routes/apps.alternatives.report";
+import { loader } from "../../routes/oss-benchmarks.$app";
+import { benchmarkHref, benchmarkIndex } from "./benchmark-pages";
+import { reviewFor } from "./guides";
+import { StoreAlternatives } from "./store-alternatives";
+import { decodeHtml } from "./store-test-pages";
+
+const site = "https://www.agent-native.com";
+
+function read(path: string) {
+  return loader({
+    request: new Request(site + path),
+    params: { app: path.split("/")[2] },
+  });
+}
+
+it("moves each old study and its Markdown mirror to its guide before content negotiation", () => {
+  // oracle-change: The ranking now covers every app, so this lists the ones that had an old study.
+  const old = {
+    figma: ["figcraft", "openpencil"],
+    photoshop: ["photocraft", "compositor"],
+    miro: ["excalidraw", "mermaid"],
+    "vs-code": ["code-server", "zed"],
+    "claude-code": ["opencode"],
+    word: ["wordcraft"],
+    excel: ["gridcraft"],
+    powerpoint: ["deckcraft"],
+    "google-chrome": ["brave"],
+    datagrip: ["dbeaver"],
+  };
+  const studies = Object.entries(old).flatMap(([slug, ids]) =>
+    ids.map((id) => ({
+      segment:
+        id === "photocraft"
+          ? "photoshop"
+          : id === "code-server"
+            ? "vs-code-oss"
+            : id,
+      slug,
+      hash:
+        ["figma", "miro", "vs-code"].includes(slug) || id === "compositor"
+          ? "#score-" + id
+          : "",
+    })),
+  );
+  studies.push({ segment: "photocraft", slug: "photoshop", hash: "" });
+  studies.push({
+    segment: "opencode-vs-t3-code",
+    slug: "conductor",
+    // oracle-change: The checked Conductor guide has no OpenCode section, so the old study opens the guide.
+    hash: "",
+  });
+  // oracle-change: The checked VS Code guide compares VS Code (OSS) and Zed. Older editor links open the guide.
+  for (const segment of ["lapce", "codeedit"])
+    studies.push({ segment, slug: "vs-code", hash: "" });
+  for (const { segment, slug, hash } of studies) {
+    for (const suffix of ["/", "", ".md"]) {
+      const from = "/oss-benchmarks/" + segment + suffix;
+      const to = ["compositor", "photocraft"].includes(segment)
+        ? "/apps/reviews/" + segment + (suffix === ".md" ? ".md" : "/")
+        : "/apps/alternatives/" +
+          slug +
+          (suffix === ".md" ? ".md" : "/" + hash);
+      expect(nitro.routeRules[from]).toEqual({ redirect: { to, status: 301 } });
+      const response = read(from);
+      if (!(response instanceof Response))
+        throw Error("Missing redirect for " + from);
+      expect(response.status).toBe(301);
+      expect(response.headers.get("Location")).toBe(to);
+      const request = new Request(site + from, {
+        headers: { Accept: "text/markdown" },
+      });
+      expect(markdownNegotiation(request)).toBeUndefined();
+    }
+  }
+  const shared = read("/oss-benchmarks/vs-code-oss/?source=share");
+  if (!(shared instanceof Response)) throw Error("Missing redirect");
+  expect(shared.headers.get("Location")).toBe(
+    "/apps/alternatives/vs-code/?source=share#score-code-server",
+  );
+  expect(read("/oss-benchmarks/missing/")).toMatchObject({
+    init: { status: 404 },
+  });
+});
+
+async function renderGuide(slug: string) {
+  const path = "/apps/alternatives/" + slug + "/";
+  const page = await guide({
+    request: new Request(site + path),
+    params: { slug },
+  });
+  if (!("items" in page)) throw Error(path);
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter initialEntries={[path]}>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  return { page, html };
+}
+
+it("ranks each app against the original picked for it", () => {
+  const rows = benchmarkRows();
+  for (const [id, slug] of Object.entries(choices.comparedWith))
+    expect({ id, slug: rows.find((row) => row.id === id)?.slug }).toEqual({
+      id,
+      slug,
+    });
+  const ids = rows.map(({ id }) => id);
+  expect(ids).toEqual(expect.arrayContaining(choices.fileTestInProgress));
+  expect(ids).toEqual(
+    expect.arrayContaining(Object.keys(choices.noReleaseDates)),
+  );
+});
+
+// oracle-change: The guide now owns the full matrix, interfaces and scores for all candidates.
+it("resolves every ranking to a unique score and the evidence in the shared guide", async () => {
+  const pages = new Map<string, string>();
+  const rows = benchmarkRows();
+  for (const slug of new Set(rows.map((row) => row.slug))) {
+    const { page, html } = await renderGuide(slug);
+    expect(html).toContain('href="' + benchmarkIndex.path + '"');
+    expect(html).toContain('href="/oss-benchmarks/methodology/');
+    expect(html).not.toMatch(/href="\/oss-benchmarks\/(?!methodology\/)[a-z]/);
+    for (const row of rows.filter((r) => r.slug === slug)) {
+      expect(row.own).toBe(["clips", "design"].includes(row.id));
+      // oracle-change: An app with its own review has the grades and link from there.
+      // oracle-change: A review against another original isn’t where the ranked grades are.
+      const reviewed = reviewFor(row.id);
+      const review = reviewed?.original === slug ? reviewed : undefined;
+      expect(benchmarkHref(row)).toBe(
+        review?.path ?? page.path + "#score-" + row.id,
+      );
+      expect(review ? reviewReport(review).score : row).toEqual(row);
+      const listed = page.scores?.some(({ id }) => id === row.id);
+      // Only a review can bring an app its guide doesn’t list.
+      expect(listed || review).toBeTruthy();
+      if (!listed) continue;
+      expect(page.scores).toContainEqual(row);
+      expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
+      expect(decodeHtml(html)).toContain(row.app);
+    }
+    // oracle-change: The ranking no longer quotes single timings. Each guide shows its own.
+    pages.set(slug, html);
+  }
+  const photo = pages.get("photoshop");
+  expect(photo).toContain('id="file-compatibility"');
+  // oracle-change: Show full editor timings instead of the decoder microbenchmark.
+  expect(photo).not.toContain('id="psd-reader"');
+  expect(photo).toContain("Open a 340 MB PSD");
+  expect(photo).toContain("Write PNG after Save");
+  // oracle-change: The checked Claude Code guide leaves out timings of a trivial fix.
+  expect(pages.get("claude-code")).not.toContain("Scripted CLI speed");
+  expect(pages.get("claude-code")).toContain("https://claude.com/");
+  expect(pages.get("google-chrome")).toContain(
+    "https://www.google.com/chrome/",
+  );
+  const code = pages.get("vs-code");
+  expect(code).toContain("Open VSX");
+  expect(code).not.toMatch(/\d\/5 metrics/);
+  // oracle-change: The checked VS Code guide compares extensions in its feature rows instead of the old catalog chart.
+  expect(code).toContain("Extensions with their own panels");
+  expect(code).not.toContain("ms-vscode.extension-test-runner");
+  expect(code).toContain("VS Code (OSS) · Features");
+  // oracle-change: Every product has an Overall cell. It reads "Not yet graded" until every category has a grade.
+  // oracle-change: Compatibility doesn’t apply to Zed, so it now has a grade in every category that does.
+  // oracle-change: Performance no longer counts toward Overall, so these editors have an overall grade without timings.
+  expect(code).toMatch(/aria-label="Zed · Overall · B · /);
+  expect(code).not.toMatch(/aria-label="[^"]+ · Performance · /);
+  // oracle-change: No speed test is planned for these editors, so the note no longer promises one.
+  expect(code).toContain("Performance isn’t graded.");
+  // oracle-change: The OpenCode study is gone, so related guides link to the Conductor guide itself.
+  expect(pages.get("claude-code")).toContain(
+    'href="/apps/alternatives/conductor/"',
+  );
+  expect(code).toContain("Zed · Features · B · ");
+  for (const [html, original] of [
+    [code, "Visual Studio Code"],
+    [photo, "Adobe Photoshop"],
+  ]) {
+    expect(html).toContain('id="option-original"');
+    // oracle-change: No guide has a speed grade yet, so none has a Performance column.
+    expect(html).not.toContain(original + " · Performance");
+    // oracle-change: Photoshop has a report link in its own section and no feedback letter.
+    expect(html).toContain(original + " User feedback ");
+    expect(html?.includes(original + " · User feedback · ")).toBe(
+      original === "Visual Studio Code",
+    );
+    const panels = [...(html ?? "").matchAll(/href="#(reports-[^"]+)"/g)];
+    // oracle-change: At 20 reports the product links to feedback even without a grade.
+    const graded = html?.match(/ · User feedback · [A-D] · /g) ?? [];
+    const editor = original === "Visual Studio Code";
+    expect(graded).toHaveLength(editor ? 2 : 1);
+    expect(new Set(panels.map((panel) => panel[1]))).toEqual(
+      new Set(
+        editor
+          ? ["reports-original", "reports-code-server", "reports-zed"]
+          : ["reports-original", "reports-photocraft"],
+      ),
+    );
+    for (const panel of panels) expect(html).toContain('id="' + panel[1] + '"');
+  }
+  const fig = pages.get("figma");
+  if (!fig) throw Error("Missing Figma guide");
+  expect(fig.indexOf('id="interface"')).toBeGreaterThan(0);
+  // oracle-change: The picture-only .fig test is gone. The section returns with the guide’s own compatibility text.
+  expect(fig).not.toContain("% diff");
+  // oracle-change: Figma’s A for its own format waits with the Compatibility column until an alternative is graded.
+  expect(fig).not.toContain(".fig is Figma’s own format");
+  expect(fig).not.toMatch(/(FigCraft|OpenPencil) · Compatibility · [A-D]/);
+});
+
+// oracle-change: OpenCode isn’t compared in the checked Conductor guide, so its section and chart are gone.
+it("compares only Conductor and T3 Code in the Conductor guide", async () => {
+  const { html, page } = await renderGuide("conductor");
+  expect(html).not.toContain("opencode-vs-t3-code");
+  expect(html).not.toContain("OpenCode vs. T3 Code");
+  expect(page.fieldwork?.grid?.apps).toEqual(["Conductor", "T3 Code"]);
+});
+
+it("permanently redirects the former overall report to the rankings", () => {
+  const response = legacyReport();
+  expect(response.status).toBe(301);
+  expect(response.headers.get("Location")).toBe(benchmarkIndex.path);
+});

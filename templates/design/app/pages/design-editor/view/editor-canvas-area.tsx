@@ -5,11 +5,11 @@ import {
   CalloutActions,
   CalloutText,
 } from "@agent-native/toolkit/ui/base-ui/callout";
+import type { AppFramePreview } from "@shared/live-patch";
 
 import { CanvasContextMenu } from "@/components/design/CanvasContextMenu";
 import { FusionAppBanner } from "@/components/design/FusionAppBanner";
 import { GenerationStatusCard } from "@/components/design/GenerationStatusCard";
-import type { PendingCounts } from "@/components/design/multi-screen/types";
 import { ReadOnlyDesignBanner } from "@/components/design/ReadOnlyDesignBanner";
 import { readSystemClipboard } from "@/lib/design-clipboard";
 import { hasExplicitOverviewZoomCommand as hasExplicitOverviewZoomCommandFromSearchParams } from "@/lib/design-editor-route";
@@ -44,6 +44,7 @@ import type { DesignData } from "../types";
 import { renderOverviewCanvas } from "./overview-canvas";
 import { renderSingleScreenCanvas } from "./single-screen-canvas";
 
+const HOST_CHAT_HIDDEN_CANVAS_ACTIONS = ["explore-with-agent"] as const;
 export function renderEditorCanvasArea({
   editorCore,
   editorHistory,
@@ -71,9 +72,9 @@ export function renderEditorCanvasArea({
   leftChromeOverlayInset,
   rightSidebarVisible,
   chromeInsetLeft,
-  pendingCounts,
+  appFramePreview,
 }: {
-  pendingCounts: PendingCounts | undefined;
+  appFramePreview: Readonly<Record<string, AppFramePreview>>;
   editorCore: EditorCore;
   editorHistory: EditorHistory;
   editorGenerationAndAccess: EditorGenerationAndAccess;
@@ -114,6 +115,7 @@ export function renderEditorCanvasArea({
     hostOwnsChrome,
     pendingVisualEditPublicationFailed,
     overviewInteractScreenId,
+    hostChat,
   } = editorCore;
   const {
     selectedLayerIdsState,
@@ -129,6 +131,7 @@ export function renderEditorCanvasArea({
     generating,
     pendingGenerationActive,
     generationIssue,
+    generationIssueIsNotice,
     retryablePrompt,
     handleRetryGeneration,
     designAccessRole,
@@ -153,10 +156,11 @@ export function renderEditorCanvasArea({
     handleCanvasPointerMove,
     inspectorPopoverOpen,
     fullAppBuildingEnabled,
+    fullAppBuildingResolved,
+    handleFusionWoke,
     fusionApp,
   } = editorLiveEditsAndPresence;
-  // Only a building or failed app shows a canvas notice; a ready app's
-  // controls are in the top-right app menu.
+  // Only a building or failed app shows a canvas notice.
   const showFusionAppBar = Boolean(
     fullAppBuildingEnabled && id && fusionApp && fusionApp.status !== "ready",
   );
@@ -326,7 +330,14 @@ export function renderEditorCanvasArea({
 
   return (
     <CanvasContextMenu
+      previewChecks={{
+        screenId:
+          selectedScreenIds.length === 1 ? selectedScreenIds[0] : undefined,
+        stress: t("layersPanel.stressText"),
+        targets: t("layersPanel.checkTapZones"),
+      }}
       ref={canvasContextMenuRef}
+      hiddenActions={hostChat ? HOST_CHAT_HIDDEN_CANVAS_ACTIONS : undefined}
       selectedCount={selectedElement ? 1 : selectedScreenIds.length}
       selectedLayerCount={selectedLayerIdsState.length}
       layerCandidates={canvasLayerHitCandidates}
@@ -631,6 +642,8 @@ export function renderEditorCanvasArea({
         <GenerationStatusCard
           issue={generationIssue}
           retryablePrompt={retryablePrompt?.prompt ?? null}
+          canRetry={Boolean(retryablePrompt)}
+          isNotice={generationIssueIsNotice}
           onRetry={handleRetryGeneration}
         />
       ) : viewMode === "overview" || activeFile ? (
@@ -695,16 +708,20 @@ export function renderEditorCanvasArea({
                   }
                 />
               )}
-            {/* Full-app build status. Renders only for designs backed by a
-                fusion app (see readFusionApp) and only while the flag is on:
-                the sync action it polls is gated on the same flag. */}
-            {fullAppBuildingEnabled && id && fusionApp && (
+            {/* The lab still gates the notice, messaging, publish and menus.
+                Without it an editor only gets a silent wake on open, so a
+                stopped app's frame loads instead of staying blank. */}
+            {/* The server hands out the one-time build prompt to lab users, so a
+                quiet banner must not mount while the lab is still loading. */}
+            {id && fusionApp && fullAppBuildingResolved && (
               <FusionAppBanner
                 designId={id}
                 status={fusionApp.status}
                 statusMessage={fusionApp.statusMessage}
                 built={Boolean(fusionApp.previewUrl)}
                 canSync={canEditDesign}
+                quiet={!fullAppBuildingEnabled}
+                onQuietWake={handleFusionWoke}
               />
             )}
             {pendingVisualEditPublicationFailed ? (
@@ -728,10 +745,13 @@ export function renderEditorCanvasArea({
             !generating &&
             !pendingGenerationActive ? (
               <div
-                role="alert"
+                role={generationIssueIsNotice ? "status" : "alert"}
                 className="pointer-events-none absolute inset-x-0 top-16 z-[70] flex justify-center px-4"
               >
-                <Callout color="danger" className="pointer-events-auto">
+                <Callout
+                  color={generationIssueIsNotice ? "warning" : "danger"}
+                  className="pointer-events-auto"
+                >
                   <CalloutText>{generationIssue}</CalloutText>
                   {retryablePrompt ? (
                     <CalloutActions>
@@ -783,7 +803,7 @@ export function renderEditorCanvasArea({
                   overviewScreenContentRenderKey,
                   chromeInsetLeft,
                   chromeInsetRight,
-                  pendingCounts,
+                  appFramePreview,
                   selectedPenPathNodeId,
                 })}
               </>

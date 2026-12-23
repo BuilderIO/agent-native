@@ -10,6 +10,8 @@ import {
 
 import { Skeleton } from "@/components/ui/skeleton";
 
+import { useExcalidrawAppSelection } from "./excalidraw-app-selection";
+
 const Excalidraw = lazy(async () => {
   await import("@excalidraw/excalidraw/index.css");
   const mod = await import("@excalidraw/excalidraw");
@@ -26,6 +28,9 @@ interface ExcalidrawSlideProps {
   initialData?: string;
   onChange?: (data: string) => void;
   readOnly?: boolean;
+  /** Deck and slide this canvas belongs to; scope its host selection. */
+  deckId?: string;
+  slideId?: string;
 }
 
 export function parseExcalidrawData(json?: string): ExcalidrawData | null {
@@ -41,6 +46,8 @@ export function ExcalidrawSlide({
   initialData,
   onChange,
   readOnly = false,
+  deckId,
+  slideId,
 }: ExcalidrawSlideProps) {
   const excalidrawRef = useRef<any>(null);
   const [mounted, setMounted] = useState(false);
@@ -49,9 +56,17 @@ export function ExcalidrawSlide({
 
   const parsed = parseExcalidrawData(initialData);
 
+  const reportSelection = useExcalidrawAppSelection({
+    deckId,
+    slideId,
+    active: !readOnly,
+  });
+
   const handleChange = useCallback(
     (elements: readonly any[], appState: any, files: any) => {
-      if (readOnly || !onChange) return;
+      if (readOnly) return;
+      reportSelection(elements, appState?.selectedElementIds);
+      if (!onChange) return;
       if (debounceRef.current) clearTimeout(debounceRef.current);
       debounceRef.current = setTimeout(() => {
         const data: ExcalidrawData = {
@@ -69,7 +84,7 @@ export function ExcalidrawSlide({
         }
       }, 500);
     },
-    [onChange, readOnly],
+    [onChange, readOnly, reportSelection],
   );
 
   useEffect(() => {

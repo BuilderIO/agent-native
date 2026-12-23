@@ -668,12 +668,28 @@ describe("new comment responsive draft", () => {
     await show(390);
     await open();
     await type("Keep this draft");
-    await act(async () => root.render(<Owner width={1280} />));
-    const outside =
-      container.querySelector<HTMLButtonElement>("[data-outside]")!;
-    outside.focus();
-    await settle();
-    expect(document.activeElement).toBe(outside);
+    vi.useFakeTimers({
+      toFake: [
+        "setTimeout",
+        "clearTimeout",
+        "requestAnimationFrame",
+        "cancelAnimationFrame",
+      ],
+    });
+    try {
+      await act(async () => root.render(<Owner width={1280} />));
+      const outside =
+        container.querySelector<HTMLButtonElement>("[data-outside]");
+      if (!outside) throw new Error("Outside focus target was not rendered");
+      outside.focus();
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(50);
+        vi.advanceTimersToNextFrame();
+      });
+      expect(document.activeElement).toBe(outside);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("wires the production document owner through every responsive sidebar", () => {

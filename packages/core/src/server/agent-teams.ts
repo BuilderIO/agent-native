@@ -2,6 +2,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 
 import { applyAgentTextEventToBuffer } from "../a2a/response-text.js";
 import { AGENT_TEAM_PROCESS_RUN_PATH } from "../agent/durable-background.js";
+import { CREDENTIAL_STORE_UNAVAILABLE_ERROR_CODE } from "../agent/engine/credential-errors.js";
 import { resolveMainChatMaxOutputTokens } from "../agent/engine/output-tokens.js";
 import type {
   AgentEngine,
@@ -165,6 +166,7 @@ export function evaluateSubagentDepth(
 const RUN_QUEUE_HEARTBEAT_MS = 5_000;
 const RUN_DISPATCH_RETRY_COOLDOWN_MS = 60_000;
 const MAX_STALE_AGENT_TEAM_RUNS_PER_SWEEP = 5;
+const MAX_CREDENTIAL_LOOKUP_ATTEMPTS = 3;
 const recentRunDispatchAttempts = new Map<string, number>();
 const activeTaskRunIds = new Map<string, string>();
 
@@ -1838,7 +1840,17 @@ export interface SpawnTaskOptions {
   instructions?: string;
   model?: string;
   ownerEmail: string;
+  /**
+   * Custom base prompt for the sub-agent, persisted with the queued run. It
+   * replaces the deployment's sub-agent prompt; the task owner's app resources
+   * are still appended when the run executes.
+   */
   systemPrompt?: string;
+  /**
+   * The sub-agent's action surface. Only the names are persisted; the run
+   * resolves them from the deployment's action registry, so each must be
+   * registered there.
+   */
   actions?: Record<string, ActionEntry>;
   engine?: AgentEngine;
   apiKey?: string;
@@ -1954,24 +1966,32 @@ export async function spawnTask(opts: SpawnTaskOptions): Promise<AgentTask> {
     status: "running",
   });
 
+  const declaredActionNames =
+    opts.actions !== undefined
+      ? Object.keys(opts.actions).filter(
+          (name) =>
+            opts.allowedActionNames === undefined ||
+            opts.allowedActionNames.includes(name),
+        )
+      : opts.allowedActionNames && [...opts.allowedActionNames];
+  const childActionNames =
+    parentAllowedActionNames === undefined
+      ? declaredActionNames
+      : (declaredActionNames ?? []).filter((name) =>
+          parentAllowedActionNames.includes(name),
+        );
+
   const payload: AgentTeamRunPayload = {
     description: opts.description,
     instructions: opts.instructions,
     model: opts.model,
+    ...(opts.systemPrompt ? { systemPrompt: opts.systemPrompt } : {}),
     ...(opts.parentThreadId ? { parentThreadId: opts.parentThreadId } : {}),
     ...(opts.parentRunId ? { parentRunId: opts.parentRunId } : {}),
     ...(opts.name ? { name: opts.name } : {}),
-    ...(opts.allowedActionNames !== undefined
-      ? {
-          allowedActionNames: opts.allowedActionNames.filter(
-            (name) =>
-              parentAllowedActionNames === undefined ||
-              parentAllowedActionNames.includes(name),
-          ),
-        }
-      : parentAllowedActionNames !== undefined
-        ? { allowedActionNames: Object.keys(opts.actions ?? {}) }
-        : {}),
+    ...(childActionNames !== undefined
+      ? { allowedActionNames: childActionNames }
+      : {}),
     turnId: runId,
   };
 
@@ -2291,6 +2311,8 @@ async function finalizeAgentTeamRun(
 
 export interface AgentTeamRunConfig {
   baseSystemPrompt: string;
+  /** The task owner's app resources, appended to the base or custom prompt. */
+  resourcePrompt?: string;
   actions: Record<string, ActionEntry>;
   engine: AgentEngine;
   model: string;
@@ -2487,6 +2509,25 @@ export async function processAgentTeamRun(
           };
         }
       } catch (err) {
+        if (
+          err instanceof Error &&
+          "errorCode" in err &&
+          err.errorCode === CREDENTIAL_STORE_UNAVAILABLE_ERROR_CODE &&
+          "retryable" in err &&
+          err.retryable === true &&
+          claimedAttempts - claimed.continuationCount <
+            MAX_CREDENTIAL_LOOKUP_ATTEMPTS
+        ) {
+          if (
+            !(await requeueAgentTeamRunContinuation(
+              task.taskId,
+              claimedAttempts,
+            ))
+          ) {
+            return { ok: true, skipped: "superseded" };
+          }
+          throw err;
+        }
         const message =
           err instanceof Error
             ? `Failed to prepare sub-agent: ${err.message}`
@@ -2513,7 +2554,8 @@ export async function processAgentTeamRun(
         opts.mode ?? (claimed.continuationCount > 0 ? "continue" : "start");
 
       const systemPrompt = buildSubAgentSystemPrompt(
-        config.baseSystemPrompt,
+        (payload.systemPrompt ?? config.baseSystemPrompt) +
+          (config.resourcePrompt ?? ""),
         config.actions,
         payload.instructions,
       );

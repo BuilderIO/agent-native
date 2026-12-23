@@ -39,6 +39,7 @@ import {
   markRequestBoundaryInstalled,
   runWithRequestContext,
 } from "./request-context.js";
+import { createRequestMemo } from "./request-memo.js";
 
 const BOOTSTRAPPED = new WeakSet<object>();
 const IN_BOOTSTRAP = new WeakSet<object>();
@@ -247,11 +248,22 @@ export function getH3App(nitroApp: any): H3AppShim {
 
     const readinessGate = (async (event: H3Event) => {
       const eventAny = event as any;
-      await awaitFrameworkRoutesReadyForRequest(
-        nitroApp,
-        eventAny.context?._mountedPathname ?? event.url?.pathname ?? "",
-      );
-      return undefined;
+      const reqPath = eventAny.context?._mountedPathname ?? event.url.pathname;
+      const startedAt = Date.now();
+      try {
+        const ready = await awaitFrameworkRoutesReadyForRequest(
+          nitroApp,
+          reqPath,
+        );
+        if (!ready) {
+          setResponseStatus(event, 503);
+          setResponseHeader(event, "retry-after", "5");
+          return { error: "agent-native routes are still initializing" };
+        }
+        return undefined;
+      } finally {
+        recordFrameworkReadyWait(event, Date.now() - startedAt);
+      }
     }) as EventHandler;
     registerMiddleware(nitroApp, FRAMEWORK_PREFIX, readinessGate, {
       prepend: true,
@@ -274,22 +286,6 @@ export function getH3App(nitroApp: any): H3AppShim {
       eventNitroApps.set(event, nitroApp);
       keepRequestOpenForPluginInit(nitroApp, event);
       translatePublicFrameworkRequest(event);
-      const reqPath = event.url?.pathname ?? "";
-      if (
-        resolveMountMatch(reqPath, FRAMEWORK_PREFIX) ||
-        resolveMountMatch(reqPath, WELL_KNOWN_PREFIX) ||
-        resolveMountMatch(reqPath, MCP_PUBLIC_ROUTE_PREFIX) ||
-        FRAMEWORK_AUTH_EARLY_PATHS.some((path) =>
-          resolveMountMatch(reqPath, path),
-        )
-      ) {
-        const startedAt = Date.now();
-        try {
-          await awaitFrameworkRoutesReadyForRequest(nitroApp, reqPath);
-        } finally {
-          recordFrameworkReadyWait(event, Date.now() - startedAt);
-        }
-      }
     });
   }
 
@@ -339,10 +335,12 @@ function registerRequestContextBoundary(nitroApp: any): void {
             ? {}
             : { isSyntheticTraffic: syntheticTraffic }),
           trackingScope,
+          requestMemo: createRequestMemo(),
         }
       : {
           isSyntheticTraffic: syntheticTraffic,
           trackingScope,
+          requestMemo: createRequestMemo(),
         };
     return runWithRequestDbPoolScope(hasCloudflareRuntime(), event.req, () =>
       runWithRequestContext(requestContext, () => next()),
@@ -564,30 +562,35 @@ function installPluginReadyPlaceholders(
         ) {
           return undefined;
         }
-        const ready = await awaitFrameworkRoutesReadyForRequest(
-          nitroApp,
-          reqPath,
-        );
-        if (!ready) {
-          setResponseStatus(event, 503);
-          setResponseHeader(event, "retry-after", "5");
-          return { error: "agent-native routes are still initializing" };
-        }
-        const failures = nitroApp[PLUGIN_FAILED_KEY] as
-          | Map<string, string>
-          | undefined;
-        if (failures?.size) {
-          for (const [failedPath, msg] of failures) {
-            if (resolveMountMatch(reqPath, failedPath)) {
-              setResponseStatus(event, 503);
-              setResponseHeader(event, "retry-after", "5");
-              return {
-                error: `agent-native route is initializing or unavailable: ${msg}`,
-              };
+        const startedAt = Date.now();
+        try {
+          const ready = await awaitFrameworkRoutesReadyForRequest(
+            nitroApp,
+            reqPath,
+          );
+          if (!ready) {
+            setResponseStatus(event, 503);
+            setResponseHeader(event, "retry-after", "5");
+            return { error: "agent-native routes are still initializing" };
+          }
+          const failures = nitroApp[PLUGIN_FAILED_KEY] as
+            | Map<string, string>
+            | undefined;
+          if (failures?.size) {
+            for (const [failedPath, msg] of failures) {
+              if (resolveMountMatch(reqPath, failedPath)) {
+                setResponseStatus(event, 503);
+                setResponseHeader(event, "retry-after", "5");
+                return {
+                  error: `agent-native route is initializing or unavailable: ${msg}`,
+                };
+              }
             }
           }
+          return undefined;
+        } finally {
+          recordFrameworkReadyWait(event, Date.now() - startedAt);
         }
-        return undefined;
       }) as EventHandler,
       {
         prepend: true,
@@ -899,6 +902,7 @@ function createMountedMiddleware(
         // Clients name a failure by its code (no model connected, run slot
         // busy); a bare HTTP status reaches them as an unnamed "forbidden".
         ...(typeof e?.data?.code === "string" ? { code: e.data.code } : {}),
+        ...(e?.data?.state === "missing" ? { state: "missing" as const } : {}),
         ...(status >= 500 &&
         process.env.AGENT_NATIVE_DEBUG_ERRORS === "1" &&
         e?.stack

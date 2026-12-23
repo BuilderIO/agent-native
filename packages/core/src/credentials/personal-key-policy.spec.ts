@@ -10,6 +10,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("../secrets/storage.js", () => ({
   readAppSecret: mocks.readAppSecret,
   isMissingAppSecretsTableError: mocks.isMissingAppSecretsTableError,
+  prefetchAppSecrets: async () => {},
 }));
 vi.mock("../settings/store.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../settings/store.js")>()),

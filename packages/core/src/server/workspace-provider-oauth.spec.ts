@@ -193,6 +193,22 @@ describe("workspace provider OAuth", () => {
     },
   );
 
+  it("refuses a callback for the shared AUTH_DISABLED identity before provider work", async () => {
+    callbackMocks.getSession.mockResolvedValue({ email: "dev@local.test" });
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const event = mockEvent(
+      new Request(
+        "https://example.test/_agent-native/connections/oauth/jira/callback?code=fake-code&state=fake-state",
+      ),
+    );
+    await handleWorkspaceProviderOAuthCallback(event, "jira");
+    expect(event.res.status).toBe(403);
+    expect(callbackMocks.getOrgContext).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(callbackMocks.saveOAuthTokens).not.toHaveBeenCalled();
+  });
+
   describe.each(["start", "callback"] as const)(
     "%s org resolution",
     (phase) => {

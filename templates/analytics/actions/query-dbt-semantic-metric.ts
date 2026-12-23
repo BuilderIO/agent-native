@@ -16,13 +16,14 @@ import {
 } from "@agent-native/core/workspace-connections";
 import { z } from "zod";
 
+import { safeDbtMessage } from "../server/lib/dbt-connection";
 import { rowReadiness, tokenConfiguredFor } from "../server/lib/dbt-readiness";
 import { executeProviderApiRequest } from "../server/lib/provider-api";
 import { ANALYTICS_APP_ID } from "../server/lib/provider-credentials";
 
 const LOOKUP_METRIC = `query AnalyticsMetricLookup($environmentId: BigInt!, $search: String!, $pageNum: Int!) {
   metricsPaginated(environmentId: $environmentId, search: $search, pageNum: $pageNum, pageSize: 100) {
-    items { name description type dimensions { name description type queryableGranularities } queryableGranularities }
+    items { name description type dimensions { name description type queryableTimeGranularities } queryableTimeGranularities }
     totalItems
     totalPages
   }
@@ -31,6 +32,13 @@ const LOOKUP_METRIC = `query AnalyticsMetricLookup($environmentId: BigInt!, $sea
 const COUNT_METRICS = `query AnalyticsMetricCount($environmentId: BigInt!) {
   metricsPaginated(environmentId: $environmentId, pageNum: 1, pageSize: 1) {
     totalItems
+  }
+}`;
+
+// No metric: MetricFlow answers a metric_time-only query from the time spine.
+const CREATE_PERIOD_QUERY = `mutation AnalyticsPeriodQuery($environmentId: BigInt!, $groupBy: [GroupByInput!], $where: [WhereInput!], $queryRowCap: Int!) {
+  createQuery(environmentId: $environmentId, groupBy: $groupBy, where: $where, limit: $queryRowCap) {
+    queryId
   }
 }`;
 
@@ -56,15 +64,17 @@ const IN_PROGRESS_QUERY_STATUSES = new Set(["COMPILED", "PENDING", "RUNNING"]);
 const MAX_METADATA_PAGES = 10;
 const MAX_METRIC_QUERY_ROWS = 1_000;
 const MAX_METRIC_QUERY_DAYS = 366;
-const DBT_TIME_GRANULARITIES = [
-  "DAY",
-  "WEEK",
-  "MONTH",
-  "QUARTER",
-  "YEAR",
-] as const;
+const STANDARD_TIME_GRANULARITIES = ["DAY", "WEEK", "MONTH", "QUARTER", "YEAR"];
+// One row per day: the current and previous period must both start inside this
+// window, and it stays under the query row cap.
+const PERIOD_LOOKUP_DAYS = 730;
+const MAX_PERIOD_LOOKUP_PAGES = 10;
 const DBT_ENVIRONMENT_FIELD = "semanticLayerEnvironmentId";
 const metricConnectionSchema = z.object({ id: z.string(), label: z.string() });
+const grainNameSchema = z
+  .string()
+  .trim()
+  .regex(/^[A-Za-z][A-Za-z0-9_]{0,63}$/);
 const metricGroupBySchema = z
   .object({
     name: z
@@ -73,10 +83,23 @@ const metricGroupBySchema = z
       .min(1)
       .max(160)
       .describe("Exact dimension name returned by dbt metric metadata"),
-    grain: z
-      .enum(DBT_TIME_GRANULARITIES)
+    grain: grainNameSchema
       .optional()
-      .describe("Required for time dimensions; use a returned queryable grain"),
+      .describe(
+        "Required for time dimensions; use a returned queryable grain, including custom grains such as fiscal_quarter",
+      ),
+  })
+  .strict();
+const metricPeriodSchema = z
+  .object({
+    grain: grainNameSchema.describe(
+      "A grain the metric lists, usually a custom one such as fiscal_quarter",
+    ),
+    which: z
+      .enum(["current", "previous"])
+      .describe(
+        "current: from the period's first day through today; previous: the whole period before it",
+      ),
   })
   .strict();
 const metricTimeRangeSchema = z
@@ -129,9 +152,18 @@ const metricQuerySpecSchema = z
     groupBy: z.array(metricGroupBySchema).max(5),
     timeRange: metricTimeRangeSchema.optional(),
     allTime: z.literal(true).optional(),
+    // With a timeRange, these are the dates dbt's time spine gave the period.
+    period: metricPeriodSchema.optional(),
   })
   .strict()
-  .superRefine(({ groupBy, timeRange, allTime }, context) => {
+  .superRefine(({ groupBy, timeRange, allTime, period }, context) => {
+    if (period && allTime) {
+      context.addIssue({
+        code: "custom",
+        path: ["period"],
+        message: "Choose either a period or all time, not both.",
+      });
+    }
     if (timeRange && allTime) {
       context.addIssue({
         code: "custom",
@@ -139,7 +171,7 @@ const metricQuerySpecSchema = z
         message: "Choose either a bounded date range or all time, not both.",
       });
     }
-    if (groupBy.length > 0 && (!timeRange || allTime)) {
+    if (groupBy.length > 0 && !timeRange && !period) {
       context.addIssue({
         code: "custom",
         path: ["timeRange"],
@@ -147,7 +179,7 @@ const metricQuerySpecSchema = z
           "Dimension-grouped MetricFlow queries require a bounded date range.",
       });
     }
-    if (groupBy.length === 0 && !timeRange && !allTime) {
+    if (groupBy.length === 0 && !timeRange && !allTime && !period) {
       context.addIssue({
         code: "custom",
         path: ["allTime"],
@@ -530,11 +562,13 @@ function normalizedMetricQuerySpec(
   groupBy: MetricQuerySpec["groupBy"] | undefined,
   timeRange: MetricQuerySpec["timeRange"],
   allTime: MetricQuerySpec["allTime"],
+  period?: MetricQuerySpec["period"],
 ): MetricQuerySpec {
   const querySpec = metricQuerySpecSchema.parse({
     groupBy: groupBy ?? [],
     ...(timeRange ? { timeRange } : {}),
     ...(allTime ? { allTime } : {}),
+    ...(period ? { period } : {}),
   });
   return {
     ...querySpec,
@@ -555,7 +589,9 @@ function metricDefinitionSummary(
         .map(record)
         .filter((dimension) => typeof dimension.name === "string")
     : [];
-  const granularities = queryableGranularities(metric.queryableGranularities);
+  const granularities = queryableGranularities(
+    metric.queryableTimeGranularities,
+  );
   return {
     name: metricName,
     ...(typeof metric.description === "string"
@@ -571,7 +607,7 @@ function metricDefinitionSummary(
         : {}),
       ...(typeof dimension.type === "string" ? { type: dimension.type } : {}),
       queryableGranularities: queryableGranularities(
-        dimension.queryableGranularities,
+        dimension.queryableTimeGranularities,
       ),
     })),
     queryableGranularities: granularities.slice(0, 10),
@@ -631,17 +667,6 @@ function graphQlErrors(value: unknown): {
     if (typeof code === "string") codes.push(code);
   }
   return { messages, codes };
-}
-
-function safeDbtMessage(value: unknown): string {
-  return (typeof value === "string" ? value : "")
-    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[redacted email]")
-    .replace(
-      /\b(?:bearer|api[_ -]?key|secret|password|token)\s*[:=]\s*\S+/gi,
-      "[redacted credential]",
-    )
-    .replace(/https?:\/\/\S+/gi, "[redacted URL]")
-    .slice(0, 600);
 }
 
 function classifyDbtFailure(
@@ -735,23 +760,57 @@ function fullCalendarMonthRange(
   };
 }
 
+// Keeps dbt's spelling: custom grain names go back to dbt as it listed them.
 function queryableGranularities(value: unknown): string[] {
   return Array.isArray(value)
-    ? value
-        .filter((item): item is string => typeof item === "string")
-        .map((item) => item.toUpperCase())
+    ? value.filter((item): item is string => typeof item === "string")
     : [];
+}
+
+function listedGrain(granularities: string[], grain: string): string | null {
+  return (
+    granularities.find((item) => item.toUpperCase() === grain.toUpperCase()) ??
+    null
+  );
+}
+
+function withCumulativeMetricTime(
+  metric: Record<string, unknown>,
+  querySpec: MetricQuerySpec,
+): MetricQuerySpec {
+  if (
+    typeof metric.type !== "string" ||
+    metric.type.toUpperCase() !== "CUMULATIVE" ||
+    !querySpec.timeRange ||
+    querySpec.groupBy.length >= 5 ||
+    querySpec.groupBy.some(({ name }) => name === "metric_time")
+  ) {
+    return querySpec;
+  }
+  const granularities = queryableGranularities(
+    metric.queryableTimeGranularities,
+  );
+  const grain = STANDARD_TIME_GRANULARITIES.find((item) =>
+    listedGrain(granularities, item),
+  );
+  if (!grain) return querySpec;
+  return normalizedMetricQuerySpec(
+    [...querySpec.groupBy, { name: "metric_time", grain }],
+    querySpec.timeRange,
+    querySpec.allTime,
+    querySpec.period,
+  );
 }
 
 function validateMetricQuerySpec(
   metric: Record<string, unknown>,
   querySpec: MetricQuerySpec,
 ): {
-  groupBy: Array<{ name: string; grain?: string }>;
+  groupBy: Array<{ name: string; timeGranularity?: string }>;
   where: Array<{ sql: string }>;
 } {
   const metricGranularities = queryableGranularities(
-    metric.queryableGranularities,
+    metric.queryableTimeGranularities,
   );
   const dimensions = Array.isArray(metric.dimensions)
     ? metric.dimensions.map(record)
@@ -767,13 +826,14 @@ function validateMetricQuerySpec(
           },
         );
       }
-      if (!metricGranularities.includes(grain)) {
+      const timeGranularity = listedGrain(metricGranularities, grain);
+      if (!timeGranularity) {
         fail(`The metric does not support the ${grain} metric_time grain.`, {
           errorCode: "dbt_metric_grain_unsupported",
           statusCode: 400,
         });
       }
-      return { name, grain };
+      return { name, timeGranularity };
     }
 
     const dimension = dimensions.find((item) => item.name === name);
@@ -786,7 +846,7 @@ function validateMetricQuerySpec(
     const dimensionType =
       typeof dimension.type === "string" ? dimension.type.toUpperCase() : "";
     const dimensionGranularities = queryableGranularities(
-      dimension.queryableGranularities,
+      dimension.queryableTimeGranularities,
     );
     const isTimeDimension =
       dimensionType === "TIME" || dimensionGranularities.length > 0;
@@ -796,7 +856,10 @@ function validateMetricQuerySpec(
         statusCode: 400,
       });
     }
-    if (grain && !dimensionGranularities.includes(grain)) {
+    const timeGranularity = grain
+      ? listedGrain(dimensionGranularities, grain)
+      : null;
+    if (grain && !timeGranularity) {
       fail(`The dimension ${name} does not support the ${grain} grain.`, {
         errorCode: "dbt_metric_grain_unsupported",
         statusCode: 400,
@@ -808,15 +871,15 @@ function validateMetricQuerySpec(
         statusCode: 400,
       });
     }
-    return grain ? { name, grain } : { name };
+    return timeGranularity ? { name, timeGranularity } : { name };
   });
 
   const where = querySpec.timeRange
     ? (() => {
         const monthRange = fullCalendarMonthRange(querySpec.timeRange);
-        const filterGrain = metricGranularities.includes("DAY")
+        const filterGrain = listedGrain(metricGranularities, "DAY")
           ? "day"
-          : metricGranularities.includes("MONTH") && monthRange
+          : listedGrain(metricGranularities, "MONTH") && monthRange
             ? "month"
             : null;
         if (!filterGrain) {
@@ -936,6 +999,247 @@ function parseRows(value: unknown): unknown[] {
   );
 }
 
+type TableRows = { fields: string[]; rows: unknown[] };
+
+function parseTable(value: unknown): TableRows {
+  let parsed = value;
+  if (typeof parsed === "string") {
+    try {
+      parsed = JSON.parse(parsed) as unknown;
+    } catch {
+      throw new DbtSemanticLayerError(
+        "provider_error",
+        "dbt Semantic Layer returned unreadable period results.",
+        false,
+      );
+    }
+  }
+  const schemaFields = record(record(parsed).schema).fields;
+  const fields = Array.isArray(schemaFields)
+    ? schemaFields
+        .map((field) => record(field).name)
+        .filter((name): name is string => typeof name === "string")
+    : [];
+  return { fields, rows: parseRows(parsed) };
+}
+
+function columnValue(row: unknown, fields: string[], column: string): unknown {
+  const wanted = column.toLowerCase();
+  if (Array.isArray(row)) {
+    const index = fields.findIndex((field) => field.toLowerCase() === wanted);
+    return index === -1 ? undefined : row[index];
+  }
+  return Object.entries(record(row)).find(
+    ([key]) => key.toLowerCase() === wanted,
+  )?.[1];
+}
+
+function addDays(day: string, days: number): string {
+  const date = new Date(`${day}T00:00:00.000Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+async function readPeriodRows(args: {
+  connectionId: string;
+  environmentId: string;
+  queryId: string;
+  signal: AbortSignal;
+}): Promise<TableRows> {
+  const readPage = async (pageNum: number) =>
+    record(
+      (
+        await executeGraphQl({
+          connectionId: args.connectionId,
+          signal: args.signal,
+          responseKind: "result",
+          body: {
+            query: READ_METRIC_QUERY,
+            variables: {
+              environmentId: args.environmentId,
+              queryId: args.queryId,
+              pageNum,
+            },
+          },
+        })
+      ).query,
+    );
+  for (let attempt = 0; attempt < MAX_POLL_ATTEMPTS; attempt += 1) {
+    const first = await readPage(1);
+    const status = typeof first.status === "string" ? first.status : "";
+    if (status === "FAILED") {
+      throw (
+        classifyDbtFailure({ errors: [{ message: first.error }] }) ??
+        new DbtSemanticLayerError(
+          "provider_error",
+          safeDbtMessage(first.error) ||
+            "MetricFlow could not read the period's dates from dbt.",
+          false,
+        )
+      );
+    }
+    if (status === "SUCCESSFUL") {
+      const totalPages = first.totalPages;
+      if (
+        typeof totalPages !== "number" ||
+        !Number.isSafeInteger(totalPages) ||
+        totalPages < 0 ||
+        totalPages > MAX_PERIOD_LOOKUP_PAGES
+      ) {
+        throw new DbtSemanticLayerError(
+          "provider_error",
+          `dbt returned the period's dates with missing or invalid pagination (totalPages ${shapeOf(totalPages)}).`,
+          false,
+        );
+      }
+      const table = parseTable(first.jsonResult);
+      for (let pageNum = 2; pageNum <= totalPages; pageNum += 1) {
+        const page = await readPage(pageNum);
+        if (page.status !== "SUCCESSFUL") {
+          throw new DbtSemanticLayerError(
+            "provider_error",
+            "dbt stopped returning the period's dates partway through.",
+            false,
+          );
+        }
+        table.rows.push(...parseTable(page.jsonResult).rows);
+      }
+      return table;
+    }
+    if (!IN_PROGRESS_QUERY_STATUSES.has(status)) {
+      throw new DbtSemanticLayerError(
+        "provider_error",
+        status
+          ? `dbt Semantic Layer returned an unsupported query status (${safeDbtMessage(status)}).`
+          : "dbt Semantic Layer returned no query status.",
+        false,
+      );
+    }
+    if (attempt < MAX_POLL_ATTEMPTS - 1) {
+      await sleep(POLL_INTERVAL_MS, args.signal);
+    }
+  }
+  throw new DbtSemanticLayerError(
+    "connection_error",
+    "dbt did not finish reading the period's dates in time. Retry the request.",
+    false,
+  );
+}
+
+// dbt's time spine owns custom calendars such as fiscal quarters, so a period's
+// dates come from grouping its days by the period grain, never from Analytics.
+async function resolveMetricPeriod(args: {
+  connectionId: string;
+  environmentId: string;
+  signal: AbortSignal;
+  metric: Record<string, unknown>;
+  period: NonNullable<MetricQuerySpec["period"]>;
+  today: string;
+}): Promise<NonNullable<MetricQuerySpec["timeRange"]>> {
+  const granularities = queryableGranularities(
+    args.metric.queryableTimeGranularities,
+  );
+  const grain = listedGrain(granularities, args.period.grain);
+  if (!grain) {
+    fail(`The metric does not list the ${args.period.grain} grain.`, {
+      errorCode: "dbt_metric_grain_unsupported",
+      statusCode: 400,
+    });
+  }
+  const dayGrain = listedGrain(granularities, "DAY") ?? "DAY";
+  const windowStart = addDays(args.today, -PERIOD_LOOKUP_DAYS);
+  // raw-sql-ok: MetricFlow filters are Jinja SQL strings; both dates come from the clock here.
+  const created = await executeGraphQl({
+    connectionId: args.connectionId,
+    signal: args.signal,
+    responseKind: "query",
+    body: {
+      query: CREATE_PERIOD_QUERY,
+      variables: {
+        environmentId: args.environmentId,
+        groupBy: [
+          { name: "metric_time", timeGranularity: dayGrain },
+          { name: "metric_time", timeGranularity: grain },
+        ],
+        where: [
+          {
+            sql: `{{ TimeDimension('metric_time', 'day') }} >= '${windowStart}'`,
+          },
+          {
+            sql: `{{ TimeDimension('metric_time', 'day') }} <= '${args.today}'`,
+          },
+        ],
+        queryRowCap: MAX_METRIC_QUERY_ROWS,
+      },
+    },
+  });
+  const queryId = record(created.createQuery).queryId;
+  if (typeof queryId !== "string" || !queryId.trim()) {
+    throw new DbtSemanticLayerError(
+      "provider_error",
+      "dbt Semantic Layer did not return a query ID for the period's dates.",
+      false,
+    );
+  }
+  const table = await readPeriodRows({
+    connectionId: args.connectionId,
+    environmentId: args.environmentId,
+    queryId,
+    signal: args.signal,
+  });
+  const dayColumn = `metric_time__${dayGrain}`;
+  const grainColumn = `metric_time__${grain}`;
+  const periodByDay = new Map<string, string>();
+  for (const row of table.rows) {
+    const day = columnValue(row, table.fields, dayColumn);
+    const value = columnValue(row, table.fields, grainColumn);
+    // A missing value would cut a period short without anyone seeing it.
+    if (
+      typeof day !== "string" ||
+      !/^\d{4}-\d{2}-\d{2}/.test(day) ||
+      value === undefined ||
+      value === null
+    ) {
+      throw new DbtSemanticLayerError(
+        "provider_error",
+        `dbt returned a day without both ${dayColumn} and ${grainColumn}.`,
+        false,
+      );
+    }
+    periodByDay.set(day.slice(0, 10), JSON.stringify(value));
+  }
+  // A period is the unbroken run of days sharing one value, so a label that
+  // repeats every year (Q1, Q2) still yields one period.
+  const periodStart = (end: string) => {
+    const value = periodByDay.get(end);
+    if (value === undefined) {
+      throw new DbtSemanticLayerError(
+        "provider_error",
+        `dbt's time spine has no ${grain} for ${end}.`,
+        false,
+      );
+    }
+    let start = end;
+    while (periodByDay.get(addDays(start, -1)) === value) {
+      start = addDays(start, -1);
+    }
+    if (start <= windowStart) {
+      throw new DbtSemanticLayerError(
+        "provider_error",
+        `A ${grain} period reaches past the ${PERIOD_LOOKUP_DAYS}-day lookup window, so its dates cannot be read.`,
+        false,
+      );
+    }
+    return start;
+  };
+  const currentStart = periodStart(args.today);
+  if (args.period.which === "current") {
+    return { startDate: currentStart, endDate: args.today };
+  }
+  const previousEnd = addDays(currentStart, -1);
+  return { startDate: periodStart(previousEnd), endDate: previousEnd };
+}
+
 function sleep(ms: number, signal: AbortSignal): Promise<void> {
   return new Promise((resolve, reject) => {
     if (signal.aborted) {
@@ -959,7 +1263,8 @@ export default defineAction({
     "Query an exact owner-defined dbt Semantic Layer metric through the caller's workspace connection. " +
     "Choose a bounded inclusive date range up to 366 days for scalar queries or explicitly set allTime:true; grouped queries require a bounded range. " +
     "Daily-capable metrics accept exact dates; monthly-only metrics require complete calendar months. Unsupported filter grains return an explicit error. " +
-    "The action returns the metric definition, querySpec, and live rows with explicit permission, deployment, or connection states. Grouped time columns are returned as metric_time__<GRAIN>. It cannot run dbt jobs or accept arbitrary GraphQL. " +
+    "When the metric lists a custom period grain such as fiscal_quarter, pass `period` instead of `timeRange` for this or last period: dbt supplies its dates and the returned querySpec carries them. " +
+    "The action returns the metric definition, querySpec, and live rows with explicit permission, deployment, or connection states. Grouped time columns are returned as metric_time__<GRAIN>. A cumulative metric over a timeRange is grouped by metric_time automatically; its latest row is the current value. It cannot run dbt jobs or accept arbitrary GraphQL. " +
     "On `not_found`, search `find-data` for the exact name once; retry only with a different exact name it returns. On `ambiguous_metric`, list the matching names and ask which one is meant. " +
     "On `connection_selection_required`, pass a `connectionId` from its `connections` list. On a connection-required error, report the Settings step (Settings → Integrations) and do not answer with a different metric.",
   schema: z
@@ -1022,28 +1327,35 @@ export default defineAction({
         .describe(
           "Set to true only when the metric should cover all available time; scalar queries must pass this or a bounded timeRange, and it cannot be combined with timeRange.",
         ),
+      period: metricPeriodSchema
+        .optional()
+        .describe(
+          "This or the previous period on a grain the metric lists, such as fiscal_quarter; dbt supplies the dates. Use instead of timeRange and allTime.",
+        ),
     })
     .strict()
     .superRefine(
-      ({ queryId, nextPage, groupBy, timeRange, allTime }, context) => {
+      ({ queryId, nextPage, groupBy, timeRange, allTime, period }, context) => {
         const metadataCursorContinuation = nextPage?.startsWith(
           METRIC_METADATA_CURSOR_PREFIX,
         );
         const hasQueryScope =
-          (groupBy?.length ?? 0) > 0 || Boolean(timeRange) || Boolean(allTime);
+          (groupBy?.length ?? 0) > 0 ||
+          Boolean(timeRange) ||
+          Boolean(allTime) ||
+          Boolean(period);
         if (!queryId && !(metadataCursorContinuation && !hasQueryScope)) {
+          const scopes = [timeRange, allTime, period].filter(Boolean).length;
           const hasInvalidTimeScope =
-            (Boolean(timeRange) && Boolean(allTime)) ||
-            (groupBy?.length
-              ? !timeRange || Boolean(allTime)
-              : !timeRange && !allTime);
+            scopes > 1 ||
+            (groupBy?.length ? Boolean(allTime) || scopes === 0 : scopes === 0);
           if (hasInvalidTimeScope) {
             context.addIssue({
               code: "custom",
               path: ["timeRange"],
               message: groupBy?.length
-                ? "Dimension-grouped MetricFlow queries require a bounded date range and cannot use allTime."
-                : "Choose exactly one of a bounded timeRange or allTime:true for a scalar metric query.",
+                ? "Dimension-grouped MetricFlow queries require one bounded date range or period and cannot use allTime."
+                : "Choose exactly one of a bounded timeRange, a period, or allTime:true for a scalar metric query.",
             });
           }
         }
@@ -1075,7 +1387,7 @@ export default defineAction({
             message: "A MetricFlow result page requires its queryId.",
           });
         }
-        if (queryId && ((groupBy?.length ?? 0) > 0 || timeRange || allTime)) {
+        if (queryId && hasQueryScope) {
           context.addIssue({
             code: "custom",
             path: ["queryId"],
@@ -1100,11 +1412,15 @@ export default defineAction({
     groupBy,
     timeRange,
     allTime,
+    period,
   }): Promise<z.input<typeof queryMetricOutputSchema>> => {
     const hasRequestedMetricQueryScope =
-      (groupBy?.length ?? 0) > 0 || Boolean(timeRange) || Boolean(allTime);
+      (groupBy?.length ?? 0) > 0 ||
+      Boolean(timeRange) ||
+      Boolean(allTime) ||
+      Boolean(period);
     const requestedMetadataQuerySpec = hasRequestedMetricQueryScope
-      ? normalizedMetricQuerySpec(groupBy, timeRange, allTime)
+      ? normalizedMetricQuerySpec(groupBy, timeRange, allTime, period)
       : null;
     const userEmail = getRequestUserEmail();
     if (!userEmail) {
@@ -1286,6 +1602,7 @@ export default defineAction({
           groupBy: groupBy ?? [],
           ...(timeRange ? { timeRange } : {}),
           ...(allTime ? { allTime } : {}),
+          ...(period ? { period } : {}),
         }));
     let activeQuerySpec = resultCursor?.querySpec ?? requestedQuerySpec;
 
@@ -1473,6 +1790,20 @@ export default defineAction({
         metric = exactMatches[0]!;
         activeMetricDefinition = metricDefinitionSummary(metricName, metric);
         if (!activeQueryId) {
+          if (activeQuerySpec.period && !activeQuerySpec.timeRange) {
+            activeQuerySpec = {
+              ...activeQuerySpec,
+              timeRange: await resolveMetricPeriod({
+                connectionId: selected.id,
+                environmentId,
+                signal: controller.signal,
+                metric,
+                period: activeQuerySpec.period,
+                today: new Date().toISOString().slice(0, 10),
+              }),
+            };
+          }
+          activeQuerySpec = withCumulativeMetricTime(metric, activeQuerySpec);
           const metricQuery = validateMetricQuerySpec(metric, activeQuerySpec);
           const created = await executeGraphQl({
             connectionId: selected.id,

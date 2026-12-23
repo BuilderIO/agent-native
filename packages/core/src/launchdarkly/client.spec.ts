@@ -1,19 +1,23 @@
+import path from "node:path";
+
+import { build } from "vite";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const getAppConfigMock = vi.fn();
-const loadSdkMock = vi.fn();
+import { closeLaunchDarklyClient, getLaunchDarklyClient } from "./client.js";
+
+const { getAppConfigMock, initMock, loadSdkMock } = vi.hoisted(() => ({
+  getAppConfigMock: vi.fn(),
+  initMock: vi.fn(),
+  loadSdkMock: vi.fn(),
+}));
 vi.mock("../app-config/index.js", () => ({
   getAppConfig: () => getAppConfigMock(),
 }));
 
-const initMock = vi.fn();
 vi.mock("@launchdarkly/node-server-sdk", () => {
   loadSdkMock();
   return { init: (...args: unknown[]) => initMock(...args) };
 });
-
-const { getLaunchDarklyClient, closeLaunchDarklyClient } =
-  await import("./client.js");
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -129,5 +133,65 @@ describe("closeLaunchDarklyClient", () => {
     });
     await getLaunchDarklyClient();
     expect(initMock).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("LaunchDarkly SSR bundle", () => {
+  it("bundles the installed optional SDK into server output", async () => {
+    const entry = path.resolve("src/launchdarkly/client.ts");
+    const result = await build({
+      configFile: false,
+      root: process.cwd(),
+      ssr: {
+        noExternal:
+          /^(?!(?:react|react-dom|react-router|@tanstack\/react-query)(?:\/|$))(?!node:)/,
+        external: [],
+      },
+      build: { ssr: entry, write: false, minify: false },
+    });
+    const outputs = Array.isArray(result)
+      ? result.flatMap((item) => item.output)
+      : result.output;
+
+    expect(
+      outputs.some(
+        (output) =>
+          output.type === "chunk" &&
+          Object.keys(output.modules).some((moduleId) =>
+            moduleId.includes("/@launchdarkly/node-server-sdk/"),
+          ),
+      ),
+    ).toBe(true);
+  });
+
+  it("keeps the SDK as an external import for apps that do not install it", async () => {
+    const entry = path.resolve("src/launchdarkly/client.ts");
+    const result = await build({
+      configFile: false,
+      root: process.cwd(),
+      ssr: {
+        noExternal:
+          /^(?!(?:react|react-dom|react-router|@tanstack\/react-query)(?:\/|$))(?!node:)/,
+        external: ["@launchdarkly/node-server-sdk"],
+      },
+      build: { ssr: entry, write: false, minify: false },
+    });
+    const outputs = Array.isArray(result)
+      ? result.flatMap((item) => item.output)
+      : result.output;
+    const chunks = outputs.filter((output) => output.type === "chunk");
+
+    expect(
+      chunks.some((chunk) =>
+        chunk.code.includes('import("@launchdarkly/node-server-sdk")'),
+      ),
+    ).toBe(true);
+    expect(
+      chunks.some((chunk) =>
+        Object.keys(chunk.modules).some((moduleId) =>
+          moduleId.includes("/@launchdarkly/node-server-sdk/"),
+        ),
+      ),
+    ).toBe(false);
   });
 });

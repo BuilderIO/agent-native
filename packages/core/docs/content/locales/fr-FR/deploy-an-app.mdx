@@ -23,14 +23,22 @@ Node.js `22.22+` est requis.
 | --------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | [Node.js](/docs/node-js)                                  | Sur un serveur que vous gérez, par exemple une machine virtuelle              |
 | [Docker](/docs/docker)                                    | Dans un conteneur sur un serveur ou un hébergeur de conteneurs que vous gérez |
+| [Render](/docs/render)                                    | Un service web que Render construit à partir de votre dépôt Git               |
 | [Vercel](/docs/vercel)                                    | Sur l'hébergement de Vercel, sans serveur à gérer                             |
 | [Netlify](/docs/netlify)                                  | Sur l'hébergement de Netlify, sans serveur à gérer                            |
 | [Cloudflare Workers](/docs/cloudflare#cloudflare-workers) | Sur le réseau de Cloudflare, sans serveur à gérer                             |
 
 Choisissez Node.js ou Docker si vous voulez garder le contrôle total de la
-machine sur laquelle l'application s'exécute. Choisissez Vercel, Netlify ou
-Cloudflare Workers si vous voulez que l'hébergeur exécute l'application à votre
+machine sur laquelle l'application s'exécute. Choisissez l'une des autres options si vous voulez que l'hébergeur exécute l'application à votre
 place et lui fournisse une adresse publique en HTTPS.
+
+Des guides sont également disponibles pour [Koyeb](/docs/koyeb), [Deno Deploy](/docs/deno-deploy), [AWS Amplify](/docs/aws-amplify), [AWS Lambda](/docs/aws-lambda) et [Azure Static Web Apps](/docs/azure-static-web-apps).
+
+<Callout tone="warning">
+
+Par défaut, toute personne qui ouvre l'application Chat peut créer un compte. Si votre application est réservée à votre équipe, [limitez les inscriptions](/docs/administered-deployments#close-signup-and-organization-creation) avant de communiquer l'adresse.
+
+</Callout>
 
 ## Les étapes de chaque déploiement {#the-steps-every-deployment-follows}
 
@@ -72,7 +80,7 @@ liste tous les autres paramètres de production.
 
 Les migrations créent et mettent à jour les tables dont l'application a besoin
 dans votre base de données. Exécutez-les sur la base de données de production
-avant la première visite, puis de nouveau après chaque mise à niveau :
+avant la première visite, puis de nouveau après chaque mise à niveau. Définissez `DATABASE_URL` dans le terminal où vous exécuterez cette commande :
 
 ```bash
 pnpm migrate:production
@@ -84,14 +92,14 @@ Une table manquante fait alors échouer la première vraie requête.
 
 ### Étape 4 : Construire {#step-4-build}
 
-Construisez l'application pour votre hébergeur. Chaque guide définit
+Construisez l'application pour votre hébergeur. La plupart des guides définissent
 `NITRO_PRESET` afin que le build produise le format attendu par cet hébergeur,
 par exemple `node`, `vercel`, `netlify` ou `cloudflare_module`.
 
 ### Étape 5 : Déployer {#step-5-deploy}
 
 Démarrez ou envoyez le build. Avec Node.js et Docker, vous démarrez vous-même le
-serveur ou le conteneur. Avec Vercel, Netlify et Cloudflare Workers, un outil en
+serveur ou le conteneur. Avec Render, vous connectez un dépôt Git. Avec Vercel, Netlify et Cloudflare Workers, un outil en
 ligne de commande envoie le build et affiche l'adresse publique de
 l'application.
 
@@ -115,6 +123,20 @@ vérifiez les points suivants :
 - Vous pouvez créer un compte et vous connecter.
 - Les données que vous créez sont toujours là après le rechargement de la page.
 - Chaque connexion OAuth et chaque webhook utilisés par votre application pointent vers l'adresse publique.
+
+## Tester d'abord le serveur de production {#test-the-production-server-locally}
+
+Vous pouvez exécuter la version de production sur votre ordinateur avant de payer un hébergeur. Utilisez une base de données PostgreSQL distincte et vide, puis remplacez l'adresse de l'exemple par sa chaîne de connexion. Ouvrez un nouveau terminal dans le dossier de l'application et exécutez ces commandes :
+
+```bash
+export DATABASE_URL='postgresql://localhost:5432/my_app_test'
+export BETTER_AUTH_SECRET="$(openssl rand -hex 32)"
+NITRO_PRESET=node pnpm build
+pnpm migrate:production
+NODE_ENV=production HOST=127.0.0.1 PORT=3000 pnpm start
+```
+
+Ouvrez `http://127.0.0.1:3000` et créez un compte avec des données de test. Appuyez sur **Ctrl+C** dans le terminal pour arrêter le serveur. Ce secret est réservé au test.
 
 ## Et ensuite {#whats-next}
 

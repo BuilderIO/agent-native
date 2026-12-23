@@ -261,6 +261,17 @@ export function isSkillPath(path: string): boolean {
   );
 }
 
+/**
+ * The folder that holds a skill's files, with its trailing "/": "skills/review/"
+ * for "skills/review/SKILL.md". A skill kept as one file ("skills/review.md")
+ * has none.
+ */
+export function skillFolderFromPath(path: string): string | null {
+  return /^(?:agents\/[^/]+\/)?skills\/.+\/SKILL\.md$/s.test(path)
+    ? path.slice(0, -"SKILL.md".length)
+    : null;
+}
+
 export function getSkillNameFromPath(path: string): string {
   const relative = path
     .replace(/^\.agents\/skills\//, "")

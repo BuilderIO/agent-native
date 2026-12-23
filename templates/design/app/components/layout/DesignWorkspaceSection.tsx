@@ -16,9 +16,9 @@ import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import {
   ArchiveIcon,
+  FileIcon,
   GearIcon,
   PersonIcon,
-  ViewGridIcon,
 } from "@radix-ui/react-icons";
 import { Link, useLocation } from "react-router";
 
@@ -71,7 +71,7 @@ export function DesignWorkspaceSection() {
   const items = [
     {
       route: "/files",
-      icon: <ViewGridIcon />,
+      icon: <FileIcon />,
       label: t("navigation.files"),
       active: location.pathname.startsWith("/files"),
     },

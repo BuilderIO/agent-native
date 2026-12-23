@@ -1,0 +1,516 @@
+import { IconChevronDown } from "@tabler/icons-react";
+import { useId, useState, type ReactNode } from "react";
+
+import { DataDate } from "./store-data-date";
+import { EditorLabel } from "./store-editor-label";
+import { EditorOpen } from "./store-editor-open";
+import { ExpandRows } from "./store-expand-rows";
+import { Grade } from "./store-grade";
+import { Highlights } from "./store-highlights";
+import {
+  desktopEditors,
+  formatMilliseconds,
+  formatDuration,
+  largeEditorTask,
+  extensionHeading,
+  textNavigation,
+} from "./store-performance-reading";
+import { evidenceUrl } from "./store-photo-report-data";
+
+const palette = [
+  "bg-sky-300",
+  "bg-emerald-300",
+  "bg-amber-200",
+  "bg-violet-300",
+  "bg-rose-300",
+];
+export function timingColor(names: string[], name: string) {
+  return name === "Compositor" ? "bg-amber-200" : palette[names.indexOf(name)];
+}
+type Row = { task: string; values: number[]; image?: string; names?: string[] };
+export function TimingChart({
+  names,
+  rows,
+  showAll = false,
+}: {
+  names: string[];
+  rows: Row[];
+  showAll?: boolean;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const id = useId();
+  const max = Math.max(...rows.flatMap((row) => row.values));
+  return (
+    <figure className="m-0">
+      <figcaption className="mb-3 text-sm text-[var(--b-text-secondary)]">
+        {showAll ? "Median time · Longer bars are faster" : article.median}
+      </figcaption>
+      <div id={id}>
+        {rows.map(({ task, values, image, names: editors = names }, index) => (
+          <div
+            key={task}
+            hidden={!showAll && !expanded && index >= 3}
+            className="grid items-center gap-2 border-t border-[var(--b-border-subtle)] py-3 md:grid-cols-[14rem_1fr]"
+          >
+            <span
+              className={showAll ? "grid gap-1" : "flex items-center gap-3"}
+            >
+              {image && (
+                <a href={image} className="group relative shrink-0">
+                  <img
+                    decoding="async"
+                    loading="lazy"
+                    className="size-12 rounded-md bg-white/5 object-contain"
+                    src={image}
+                    alt={"View " + task + " file preview"}
+                  />
+                  <img
+                    decoding="async"
+                    loading="lazy"
+                    aria-hidden
+                    alt=""
+                    src={image}
+                    className="pointer-events-none absolute bottom-full start-0 z-20 mb-1 hidden w-56 max-w-none rounded-lg bg-black shadow-xl group-hover:block group-focus-visible:block"
+                  />
+                </a>
+              )}
+              {task}
+              {showAll && task === "Launch to Open dialog" && (
+                <span className="text-xs text-[var(--b-text-secondary)]">
+                  {sampleFindings.launch}
+                </span>
+              )}
+            </span>
+            {showAll && task === "Launch to Open dialog" ? (
+              <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm tabular-nums">
+                {values.map((value, i) => (
+                  <span
+                    key={editors[i]}
+                    className="inline-flex items-center gap-2"
+                  >
+                    <EditorLabel
+                      compact="inline"
+                      name={measurement(editors[i], task)}
+                    />
+                    {formatDuration(value)}
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {values.map((value, i) => (
+                  <div
+                    key={editors[i]}
+                    className="grid grid-cols-[minmax(0,40%)_1fr_5rem] items-center gap-2 text-xs tabular-nums sm:grid-cols-[11rem_1fr_5.5rem] sm:text-sm"
+                  >
+                    <EditorLabel
+                      compact="inline"
+                      name={measurement(editors[i], task)}
+                    />
+                    <div className="h-3 rounded-sm bg-white/5">
+                      <div
+                        className={
+                          "h-full rounded-sm " +
+                          timingColor(names, measurement(editors[i], task))
+                        }
+                        style={{
+                          width:
+                            (showAll
+                              ? (100 * Math.min(...values)) / value
+                              : (100 * value) / max) + "%",
+                        }}
+                      />
+                    </div>
+                    <span className="text-end">{formatDuration(value)}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+      {!showAll && (
+        <ExpandRows
+          expanded={expanded}
+          onToggle={() => setExpanded(!expanded)}
+          target={id}
+          count={rows.length}
+          limit={3}
+          noun="tasks"
+        />
+      )}
+    </figure>
+  );
+}
+export function TimingSection({
+  id = "performance",
+  heading = article.performance,
+  score,
+  summary,
+  children,
+  more,
+  method,
+}: {
+  id?: string;
+  heading?: string;
+  score?: number | null | undefined;
+  summary: string;
+  children: ReactNode;
+  more: ReactNode;
+  method: string;
+}) {
+  return (
+    <section
+      id={id}
+      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-7"
+    >
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="m-0 text-2xl font-medium tracking-tight">{heading}</h2>
+        <Grade value={score ?? null} />
+      </div>
+      <p className="my-4 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
+        <Highlights text={summary} />
+      </p>
+      {children}
+      <details className="group border-t border-[var(--b-border-subtle)]">
+        <summary className="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden py-4 text-sm">
+          Methodology
+          <IconChevronDown
+            size={17}
+            aria-hidden
+            className="shrink-0 group-open:rotate-180"
+          />
+        </summary>
+        {more}
+        <a
+          className="inline-block my-4 text-sm underline underline-offset-4"
+          href={method}
+        >
+          {article.setup}
+        </a>
+      </details>
+      <div className="mt-2">
+        <DataDate section="performance" />
+      </div>
+    </section>
+  );
+}
+function measurement<T>(value: T | undefined, label: string): T {
+  if (value === undefined) throw new Error(`Missing benchmark data: ${label}`);
+  return value;
+}
+
+export function EditorTiming({
+  app,
+  score,
+}: { app?: string; score?: number | null } = {}) {
+  if (app && !desktopEditors.some((editor) => editor.name === app)) return null;
+  const editors = desktopEditors.filter(
+    ({ name }) => !app || name === "VS Code" || name === app,
+  );
+  const names = editors.map(({ name }) => name);
+  const large = largeEditorTask();
+  return (
+    <TimingSection
+      score={score}
+      summary={app ? article.pairSummary : article.editorSummary}
+      method={evidenceUrl.replace("/README.md", "/editors/save/README.md")}
+      more={
+        <>
+          <p className="text-sm leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
+            {article.visibleMethod}{" "}
+            <a
+              className="underline underline-offset-4"
+              href={evidenceUrl.replace("/README.md", "/editors/m2/README.md")}
+            >
+              {article.visibleSource}
+            </a>
+          </p>
+          <p className="text-sm leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
+            {article.saveMethod}
+          </p>
+        </>
+      }
+    >
+      <EditorOpen />
+      <SpeedRow
+        label={article.visibleEdit}
+        note={article.visibleScale}
+        names={names}
+        values={editors.map(({ edit }) => edit)}
+      />
+      <SpeedRow
+        label={article.editAndSave}
+        note={article.saveScale}
+        names={names}
+        values={editors.map(({ save }) => save)}
+      />
+      {!app && (
+        <>
+          <h3 className="mt-6 text-lg font-medium">{textNavigation.title}</h3>
+          <p className="my-3 text-sm leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
+            {textNavigation.summary}{" "}
+            <a
+              className="underline underline-offset-4"
+              href={evidenceUrl.replace("README.md", textNavigation.source)}
+            >
+              {textNavigation.link}
+            </a>
+          </p>
+          {textNavigation.rows.map(({ label, values }) => (
+            <SpeedRow
+              key={label}
+              label={label}
+              names={textNavigation.names}
+              values={values}
+              note="Median of four pairs"
+            />
+          ))}
+          <h3 className="mt-6 text-lg font-medium">{extensionHeading}</h3>
+          <SpeedRow
+            label={article.openLarge}
+            note={article.command}
+            names={["VS Code"]}
+            values={[large.openMs]}
+          />
+          <SpeedRow
+            label={article.editLarge}
+            note={article.command}
+            names={["VS Code"]}
+            values={[large.insertMs]}
+          />
+          <p className="my-4 text-sm text-[var(--b-text-secondary)]">
+            {article.commandNote}{" "}
+            <a
+              className="underline"
+              href={evidenceUrl.replace(
+                "/README.md",
+                "/editors/edit/README.md",
+              )}
+            >
+              {article.commandSource}
+            </a>
+          </p>
+        </>
+      )}
+    </TimingSection>
+  );
+}
+function SpeedRow({
+  label,
+  note,
+  names,
+  values,
+}: {
+  label: string;
+  note: string;
+  names: string[];
+  values: number[];
+}) {
+  const colors: Record<string, string> = {
+    "VS Code": "bg-sky-300",
+    Zed: "bg-amber-200",
+    CodeEdit: "bg-emerald-300",
+    Lapce: "bg-rose-300",
+  };
+  return (
+    <div
+      role="group"
+      aria-label={label}
+      className="grid items-center gap-3 border-t border-[var(--b-border-subtle)] py-4 md:grid-cols-[15rem_1fr]"
+    >
+      <div>
+        {label}
+        <span className="block text-sm text-[var(--b-text-secondary)]">
+          {note}
+        </span>
+      </div>
+      <div className="space-y-2">
+        {names.map((name, i) => (
+          <div
+            key={name}
+            className="grid grid-cols-[8rem_1fr_5rem] items-center gap-2 text-xs tabular-nums sm:grid-cols-[8.5rem_1fr_5.5rem] sm:text-sm"
+          >
+            <EditorLabel compact="inline" name={name} />
+            <div className="h-3 rounded-sm bg-white/5">
+              <div
+                className={"h-full rounded-sm " + colors[name]}
+                style={{
+                  width:
+                    (100 * measurement(values[i], name)) / Math.max(...values) +
+                    "%",
+                }}
+              />
+            </div>
+            <span className="text-end">
+              {formatMilliseconds(measurement(values[i], name))}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// These checks describe what survived an edit or import. The original studies
+// used browser builds, so their timings stay in the source records.
+export const sampleFindings = {
+  launch: "Includes a Photoshop disk warning",
+  boards:
+    "Miro, Excalidraw and Mermaid each restored the diagram’s original position in all six trials. Zooming in and back out restored the original size in all three editors.",
+  photo:
+    "Inverting a layer in the mountain photograph produced an almost identical image in Photoshop and PhotoCraft. The PNG exports differed by at most two levels per color channel.",
+  poster:
+    "All three editors kept the Riviera poster’s five layers separate. You can move the sun independently of the hills. The original lettering is part of an image, so even in Photoshop you need to replace it to change the title.",
+  decoder:
+    "We ran Compositor 2.1.1’s own PSD reader outside the app, and it handled 23 of 26 files. It rejected all three 32-bit files. That check stopped before displaying the files.",
+  figcraft:
+    "The FigCraft browser editor couldn’t open the 85.7 MB Nuxt UI design kit.",
+  pencil:
+    "We stopped the OpenPencil core reader before it finished importing the 85.7 MB Nuxt UI design kit.",
+  cli: "All 24 edits made with the FigCraft command line reopened successfully. Each saved file contained the new rectangle.",
+};
+
+export function PhotoSamples({
+  showDecoder = false,
+}: {
+  showDecoder?: boolean;
+}) {
+  return (
+    <details className="group border-t border-[var(--b-border-subtle)]">
+      <summary className="flex cursor-pointer list-none items-center gap-2 py-4 [&::-webkit-details-marker]:hidden">
+        {article.posterHeading}
+        <IconChevronDown
+          size={17}
+          aria-hidden
+          className="group-open:rotate-180"
+        />
+      </summary>
+      <div className="grid gap-4 md:grid-cols-2">
+        {[
+          ["PhotoCraft", "editor"],
+          ["Photoshop", "photoshop"],
+        ].map(([app, file]) => (
+          <figure key={file} className="m-0">
+            <a href={"/store-preview/samples/riviera-" + file + ".webp"}>
+              <img
+                decoding="async"
+                loading="lazy"
+                className="aspect-video w-full object-contain"
+                src={"/store-preview/samples/riviera-" + file + ".webp"}
+                alt={"Riviera poster and its layers in " + app}
+              />
+            </a>
+            <figcaption>{app}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className="lg:max-w-[75%]">
+        {sampleFindings.poster}{" "}
+        <a className="underline" href="/store-preview/samples/riviera.psd">
+          {article.samePsd}
+        </a>
+        {" · "}
+        <a
+          className="underline"
+          href={evidenceUrl.replace("/README.md", "/photocraft/README.md")}
+        >
+          {article.posterSource}
+        </a>
+      </p>
+      <p className="lg:max-w-[75%]">
+        {sampleFindings.photo}{" "}
+        <a
+          className="underline"
+          href={evidenceUrl.replace(
+            "/README.md",
+            "/psd-import/workflow/README.md",
+          )}
+        >
+          {article.photoSource}
+        </a>
+      </p>
+      {showDecoder && (
+        <p className="lg:max-w-[75%]">
+          {sampleFindings.decoder}{" "}
+          <a
+            className="underline"
+            href={evidenceUrl.replace(
+              "/README.md",
+              "/psd-import/compositor/README.md",
+            )}
+          >
+            {article.decoderSource}
+          </a>
+        </p>
+      )}
+    </details>
+  );
+}
+
+export function BoardSamples() {
+  return (
+    <p className="lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]">
+      {sampleFindings.boards}{" "}
+      <a
+        className="underline"
+        href={evidenceUrl.replace(
+          "/README.md",
+          "/fieldwork/boards/README.md#diagram-navigation",
+        )}
+      >
+        {article.boardSource}
+      </a>
+    </p>
+  );
+}
+
+export function DesignSamples({ app }: { app?: string }) {
+  return (
+    <p className="lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]">
+      {app !== "OpenPencil" && sampleFindings.figcraft}{" "}
+      {app !== "FigCraft" && sampleFindings.pencil}{" "}
+      {app !== "OpenPencil" && sampleFindings.cli}{" "}
+      <a
+        className="underline"
+        href={evidenceUrl.replace("/README.md", "/fig-import/README.md")}
+      >
+        {article.importSource}
+      </a>
+    </p>
+  );
+}
+
+// Editorial content for the English comparison edition.
+const article = {
+  median: "Median time · Lower is faster",
+  performance: "Performance comparison",
+  setup: "Test setup, code and results",
+  openLarge: "Open a 50 MiB text file",
+  editLarge: "Insert a character in 50 MiB",
+  command: "Extension command · M4 Max",
+  commandNote:
+    "In a separate test, a VS Code extension opened a local file five times and inserted 55 characters in total. The timer stopped when the command finished, before checking the screen.",
+  commandSource: "Large-file trials",
+  pairSummary:
+    "We graded four desktop editors on two M2 Pro tasks. One measured when a sample YAML file became readable after launch. The other measured when an edit appeared in an already open lockfile of the same size. We left saves out of the grade because the input methods differed.",
+  editorSummary:
+    "In three desktop editors, we saw the **first typed character within 67 ms** in the median trial. CodeEdit took 131 ms. The character could appear between screenshots, so close results are hard to distinguish. The separate save test used a larger file on a different Mac.",
+  visibleEdit: "First visible edit",
+  visibleScale: "1.8 MiB YAML · Median on M2 Pro",
+  visibleMethod:
+    "We sent an x to the start of an open file and timed the first screenshot showing it. Each median covers three runs and includes capture time.",
+  visibleSource: "See the paired screenshots and edit timings",
+  editAndSave: "Edit and save",
+  saveScale: "10 MiB text · Median on M4 Max",
+  saveMethod:
+    "We sent keyboard shortcuts to Lapce, CodeEdit and Zed. An extension sent commands to VS Code. Each time, we added a letter, waited 5 ms and requested a save. We stopped the clock when the file grew, then checked every byte. We used the middle of 11 runs per editor after a warm-up on a shared Mac.",
+
+  posterHeading: "Opening the Riviera poster",
+  samePsd: "Download the layered PSD",
+  posterSource: "Poster results",
+  decoderSource: "Decoder results",
+  boardSource: "Diagram navigation tests",
+  photoSource: "Compare the PNG exports",
+  importSource: "Import tests and files",
+};

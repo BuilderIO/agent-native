@@ -1,0 +1,595 @@
+diff --git a/frontend/appflowy_flutter/lib/agent_native/agent_bridge.dart b/frontend/appflowy_flutter/lib/agent_native/agent_bridge.dart
+new file mode 100644
+index 0000000..c6069b3
+--- /dev/null
++++ b/frontend/appflowy_flutter/lib/agent_native/agent_bridge.dart
+@@ -0,0 +1,294 @@
++import 'dart:async';
++import 'dart:convert';
++import 'dart:io';
++import 'dart:math';
++
++import 'package:appflowy/startup/startup.dart';
++import 'package:flutter/foundation.dart';
++
++/// A person who can answer a question, as listed by Agent Native Desktop.
++class AgentNativeAssistant {
++  const AgentNativeAssistant({required this.handle, required this.name});
++
++  final String handle;
++  final String name;
++}
++
++/// The reply to one question, or the reason there is none.
++class AgentNativeReply {
++  const AgentNativeReply({required this.text, this.isError = false});
++
++  final String text;
++  final bool isError;
++}
++
++class _Question {
++  _Question({
++    required this.deliveryId,
++    required this.handle,
++    required this.assistantName,
++    required this.text,
++    required this.question,
++  });
++
++  final String deliveryId;
++  final String handle;
++  final String assistantName;
++  final String text;
++  final String question;
++  final Completer<AgentNativeReply> reply = Completer<AgentNativeReply>();
++  bool claimed = false;
++}
++
++/// A loopback-only bridge to Agent Native Desktop. It exists only when Desktop launches this
++/// edition with a per-launch token and a bridge file. It sends the text a person selects and their
++/// question, never anything else, and it never edits a document.
++class AgentNativeBridge {
++  AgentNativeBridge._();
++
++  static final AgentNativeBridge instance = AgentNativeBridge._();
++
++  static const String version = '1.0.0';
++  static const int _maxText = 6000;
++  static const int _maxQuestion = 500;
++  static const int _maxAssistants = 20;
++  static const Duration _replyTimeout = Duration(minutes: 5);
++
++  final ValueNotifier<List<AgentNativeAssistant>> assistants =
++      ValueNotifier<List<AgentNativeAssistant>>(const []);
++  final Map<String, _Question> _questions = {};
++  final Random _random = Random.secure();
++  HttpServer? _server;
++  String? _token;
++  String? _bridgeFile;
++
++  bool get enabled => _server != null;
++
++  static Future<void> startIfRequested() async {
++    final env = Platform.environment;
++    final token = env['AGENT_NATIVE_APPFLOWY_TOKEN'];
++    final file = env['AGENT_NATIVE_APPFLOWY_BRIDGE_FILE'];
++    if (token == null || token.length < 32 || file == null || file.isEmpty) {
++      return;
++    }
++    await instance._start(token, file);
++  }
++
++  Future<void> _start(String token, String bridgeFile) async {
++    if (_server != null) return;
++    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
++    _server = server;
++    _token = token;
++    _bridgeFile = bridgeFile;
++    server.listen(_handle);
++    final descriptor = jsonEncode({
++      'pid': pid,
++      'port': server.port,
++      'token': token,
++      'modVersion': version,
++    });
++    final temp = File('$bridgeFile.tmp');
++    await temp.writeAsString(descriptor, flush: true);
++    await temp.rename(bridgeFile);
++  }
++
++  Future<void> stop() async {
++    final file = _bridgeFile;
++    await _server?.close(force: true);
++    _server = null;
++    _token = null;
++    if (file != null) {
++      try {
++        await File(file).delete();
++      } catch (_) {}
++    }
++  }
++
++  /// Queues one question for the chosen assistant and waits for its reply.
++  Future<AgentNativeReply> ask({
++    required AgentNativeAssistant assistant,
++    required String text,
++    required String question,
++  }) {
++    final trimmed = question.trim();
++    if (text.trim().isEmpty || text.length > _maxText) {
++      return Future.value(
++        const AgentNativeReply(
++          text: 'Select between 1 and 6000 characters.',
++          isError: true,
++        ),
++      );
++    }
++    if (trimmed.length > _maxQuestion) {
++      return Future.value(
++        const AgentNativeReply(
++          text: 'Keep the question under 500 characters.',
++          isError: true,
++        ),
++      );
++    }
++    final id = _newId();
++    final entry = _Question(
++      deliveryId: id,
++      handle: assistant.handle,
++      assistantName: assistant.name,
++      text: text,
++      question: trimmed,
++    );
++    _questions[id] = entry;
++    return entry.reply.future.timeout(
++      _replyTimeout,
++      onTimeout: () => const AgentNativeReply(
++        text: 'The assistant did not answer. Try again.',
++        isError: true,
++      ),
++    ).whenComplete(() => _questions.remove(id));
++  }
++
++  String _newId() {
++    final bytes = List<int>.generate(12, (_) => _random.nextInt(256));
++    return bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
++  }
++
++  Future<void> _handle(HttpRequest request) async {
++    final response = request.response;
++    try {
++      final port = _server?.port;
++      final host = request.headers.host;
++      // A web page cannot reach this bridge: it must name the loopback host and carry no Origin.
++      if (host != '127.0.0.1' || request.headers.port != port) {
++        return _send(response, HttpStatus.forbidden, {'ok': false});
++      }
++      if (request.headers.value('origin') != null) {
++        return _send(response, HttpStatus.forbidden, {'ok': false});
++      }
++      final auth = request.headers.value(HttpHeaders.authorizationHeader);
++      if (!_sameToken(auth, 'Bearer $_token')) {
++        return _send(response, HttpStatus.unauthorized, {'ok': false});
++      }
++      if (request.method == 'GET' && request.uri.path == '/health') {
++        return _send(response, HttpStatus.ok, {
++          'ok': true,
++          'modVersion': version,
++          'pendingMentionCount':
++              _questions.values.where((q) => !q.claimed).length,
++          'assistants': [
++            for (final a in assistants.value)
++              {'handle': a.handle, 'name': a.name},
++          ],
++        });
++      }
++      if (request.method == 'POST' && request.uri.path == '/action') {
++        final body = await utf8
++            .decoder
++            .bind(request.timeout(const Duration(seconds: 5)))
++            .join();
++        if (body.length > 64 * 1024) {
++          return _send(response, HttpStatus.badRequest, {'ok': false});
++        }
++        final decoded = jsonDecode(body);
++        if (decoded is! Map<String, dynamic>) {
++          return _send(response, HttpStatus.badRequest, {'ok': false});
++        }
++        return _send(response, HttpStatus.ok, _action(decoded));
++      }
++      return _send(response, HttpStatus.notFound, {'ok': false});
++    } catch (_) {
++      return _send(response, HttpStatus.badRequest, {'ok': false});
++    }
++  }
++
++  Map<String, dynamic> _action(Map<String, dynamic> body) {
++    switch (body['action']) {
++      case 'sync_assistants':
++        final list = body['assistants'];
++        if (list is! List) return {'ok': false, 'error': 'Invalid roster.'};
++        final next = <AgentNativeAssistant>[];
++        for (final item in list.take(_maxAssistants)) {
++          if (item is! Map) continue;
++          final handle = item['handle'];
++          final name = item['name'];
++          if (handle is String &&
++              name is String &&
++              handle.isNotEmpty &&
++              handle.length <= 80 &&
++              name.isNotEmpty &&
++              name.length <= 80) {
++            next.add(AgentNativeAssistant(handle: handle, name: name));
++          }
++        }
++        assistants.value = next;
++        return {'ok': true};
++      case 'claim_pending_mentions':
++        final claimed = <Map<String, dynamic>>[];
++        for (final q in _questions.values) {
++          if (q.claimed) continue;
++          q.claimed = true;
++          claimed.add({
++            'deliveryId': q.deliveryId,
++            'threadId': q.deliveryId,
++            'handle': q.handle,
++            'assistantName': q.assistantName,
++            'text': q.text,
++            'question': q.question,
++          });
++        }
++        return {'ok': true, 'mentions': claimed};
++      case 'post_thread_reply':
++        final id = body['deliveryId'];
++        final text = body['text'];
++        final entry = id is String ? _questions[id] : null;
++        if (entry == null || text is! String) {
++          return {'ok': false, 'error': 'Unknown question.'};
++        }
++        if (!entry.reply.isCompleted) {
++          entry.reply.complete(
++            AgentNativeReply(
++              text: text.length > 8000 ? text.substring(0, 8000) : text,
++              isError: body['error'] == true,
++            ),
++          );
++        }
++        return {'ok': true};
++      default:
++        return {'ok': false, 'error': 'Unsupported action.'};
++    }
++  }
++
++  bool _sameToken(String? given, String expected) {
++    if (given == null || given.length != expected.length) return false;
++    var diff = 0;
++    for (var i = 0; i < given.length; i++) {
++      diff |= given.codeUnitAt(i) ^ expected.codeUnitAt(i);
++    }
++    return diff == 0;
++  }
++
++  Future<void> _send(
++    HttpResponse response,
++    int status,
++    Map<String, dynamic> json,
++  ) async {
++    response
++      ..statusCode = status
++      ..headers.contentType = ContentType.json
++      ..write(jsonEncode(json));
++    await response.close();
++  }
++}
++
++class AgentNativeBridgeTask extends LaunchTask {
++  const AgentNativeBridgeTask();
++
++  @override
++  Future<void> initialize(LaunchContext context) async {
++    await super.initialize(context);
++    await AgentNativeBridge.startIfRequested();
++  }
++
++  @override
++  Future<void> dispose() async {
++    await super.dispose();
++    await AgentNativeBridge.instance.stop();
++  }
++}
+diff --git a/frontend/appflowy_flutter/lib/agent_native/ask_agent_dialog.dart b/frontend/appflowy_flutter/lib/agent_native/ask_agent_dialog.dart
+new file mode 100644
+index 0000000..4f3a0e3
+--- /dev/null
++++ b/frontend/appflowy_flutter/lib/agent_native/ask_agent_dialog.dart
+@@ -0,0 +1,188 @@
++import 'package:appflowy/agent_native/agent_bridge.dart';
++import 'package:appflowy_editor/appflowy_editor.dart';
++import 'package:flowy_infra_ui/flowy_infra_ui.dart';
++import 'package:flutter/material.dart';
++import 'package:flutter/services.dart';
++
++/// Asks one question about the selected text. Nothing is sent until Ask is pressed, and a reply
++/// changes the document only when Insert below is pressed.
++Future<void> showAskAgentDialog(
++  BuildContext context, {
++  required EditorState editorState,
++  required Selection selection,
++  required String text,
++}) {
++  return showDialog<void>(
++    context: context,
++    builder: (_) => _AskAgentDialog(
++      editorState: editorState,
++      selection: selection,
++      text: text,
++    ),
++  );
++}
++
++class _AskAgentDialog extends StatefulWidget {
++  const _AskAgentDialog({
++    required this.editorState,
++    required this.selection,
++    required this.text,
++  });
++
++  final EditorState editorState;
++  final Selection selection;
++  final String text;
++
++  @override
++  State<_AskAgentDialog> createState() => _AskAgentDialogState();
++}
++
++class _AskAgentDialogState extends State<_AskAgentDialog> {
++  final TextEditingController question = TextEditingController();
++  AgentNativeAssistant? chosen;
++  AgentNativeReply? reply;
++  bool asking = false;
++
++  @override
++  void dispose() {
++    question.dispose();
++    super.dispose();
++  }
++
++  Future<void> ask(AgentNativeAssistant assistant) async {
++    setState(() {
++      asking = true;
++      reply = null;
++    });
++    final next = await AgentNativeBridge.instance.ask(
++      assistant: assistant,
++      text: widget.text,
++      question: question.text,
++    );
++    if (!mounted) return;
++    setState(() {
++      asking = false;
++      reply = next;
++    });
++  }
++
++  Future<void> insertBelow(String text) async {
++    final node = widget.editorState.getNodeAtPath(widget.selection.end.path);
++    if (node == null) return;
++    final transaction = widget.editorState.transaction
++      ..insertNode(node.path.next, paragraphNode(text: text));
++    await widget.editorState.apply(transaction);
++    if (mounted) Navigator.of(context).pop();
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final preview = widget.text.length > 240
++        ? '${widget.text.substring(0, 240)}…'
++        : widget.text;
++    final overLimit = widget.text.length > 6000;
++    return ValueListenableBuilder<List<AgentNativeAssistant>>(
++      valueListenable: AgentNativeBridge.instance.assistants,
++      builder: (context, roster, _) {
++        final assistant = roster.contains(chosen) ? chosen : null;
++        final current = assistant ?? (roster.isEmpty ? null : roster.first);
++        return AlertDialog(
++          title: const FlowyText.semibold('Ask an assistant', fontSize: 16),
++          content: SizedBox(
++            width: 460,
++            child: Column(
++              mainAxisSize: MainAxisSize.min,
++              crossAxisAlignment: CrossAxisAlignment.start,
++              children: [
++                FlowyText.regular(
++                  'Only this text and your question are sent. Nothing else in the document is shared and nothing is changed for you.',
++                  fontSize: 12,
++                  maxLines: 3,
++                ),
++                const SizedBox(height: 12),
++                Container(
++                  padding: const EdgeInsets.all(10),
++                  decoration: BoxDecoration(
++                    border: Border.all(color: Theme.of(context).dividerColor),
++                    borderRadius: BorderRadius.circular(6),
++                  ),
++                  child: FlowyText.regular(preview, fontSize: 13, maxLines: 6),
++                ),
++                if (overLimit)
++                  const Padding(
++                    padding: EdgeInsets.only(top: 8),
++                    child: FlowyText.regular(
++                      'Select 6000 characters or fewer.',
++                      fontSize: 12,
++                    ),
++                  ),
++                const SizedBox(height: 12),
++                if (roster.isEmpty)
++                  const FlowyText.regular(
++                    'No assistant is connected. Open Agent Native and connect Claude or another assistant.',
++                    fontSize: 12,
++                    maxLines: 3,
++                  )
++                else
++                  DropdownButton<AgentNativeAssistant>(
++                    isExpanded: true,
++                    value: current,
++                    items: [
++                      for (final a in roster)
++                        DropdownMenuItem(value: a, child: Text('@${a.name}')),
++                    ],
++                    onChanged: asking ? null : (a) => setState(() => chosen = a),
++                  ),
++                TextField(
++                  controller: question,
++                  maxLength: 500,
++                  enabled: !asking,
++                  decoration: const InputDecoration(
++                    hintText: 'Optional question, for example: make this shorter',
++                  ),
++                ),
++                if (asking)
++                  const Padding(
++                    padding: EdgeInsets.only(top: 8),
++                    child: LinearProgressIndicator(),
++                  ),
++                if (reply != null) ...[
++                  const SizedBox(height: 12),
++                  Container(
++                    constraints: const BoxConstraints(maxHeight: 220),
++                    child: SingleChildScrollView(
++                      child: SelectableText(reply!.text),
++                    ),
++                  ),
++                ],
++              ],
++            ),
++          ),
++          actions: [
++            if (reply != null && !reply!.isError) ...[
++              TextButton(
++                onPressed: () =>
++                    Clipboard.setData(ClipboardData(text: reply!.text)),
++                child: const Text('Copy reply'),
++              ),
++              TextButton(
++                onPressed: () => insertBelow(reply!.text),
++                child: const Text('Insert below'),
++              ),
++            ],
++            TextButton(
++              onPressed: () => Navigator.of(context).pop(),
++              child: const Text('Close'),
++            ),
++            FilledButton(
++              onPressed: asking || current == null || overLimit
++                  ? null
++                  : () => ask(current),
++              child: const Text('Ask'),
++            ),
++          ],
++        );
++      },
++    );
++  }
++}
+diff --git a/frontend/appflowy_flutter/lib/agent_native/ask_agent_toolbar_item.dart b/frontend/appflowy_flutter/lib/agent_native/ask_agent_toolbar_item.dart
+new file mode 100644
+index 0000000..c798011
+--- /dev/null
++++ b/frontend/appflowy_flutter/lib/agent_native/ask_agent_toolbar_item.dart
+@@ -0,0 +1,55 @@
++import 'package:appflowy/agent_native/agent_bridge.dart';
++import 'package:appflowy/agent_native/ask_agent_dialog.dart';
++import 'package:appflowy/generated/flowy_svgs.g.dart';
++import 'package:appflowy/plugins/document/presentation/editor_plugins/ai/ai_writer_toolbar_item.dart';
++import 'package:appflowy/plugins/document/presentation/editor_plugins/desktop_toolbar/desktop_floating_toolbar.dart';
++import 'package:appflowy/plugins/document/presentation/editor_style.dart';
++import 'package:appflowy/startup/startup.dart';
++import 'package:appflowy_editor/appflowy_editor.dart';
++import 'package:appflowy_ui/appflowy_ui.dart';
++import 'package:flowy_infra_ui/flowy_infra_ui.dart';
++import 'package:flutter/material.dart';
++
++const String _askAgentToolbarItemId = 'editor.agentNativeAskAgent';
++
++/// Appears only in an edition Desktop launched with its bridge, so the stock toolbar is unchanged
++/// everywhere else.
++final ToolbarItem askAgentItem = ToolbarItem(
++  id: _askAgentToolbarItemId,
++  group: 0,
++  isActive: (editorState) =>
++      AgentNativeBridge.instance.enabled &&
++      onlyShowInTextTypeAndExcludeTable(editorState),
++  builder: (context, editorState, _, __, tooltipBuilder) {
++    final theme = AppFlowyTheme.of(context);
++    final child = FlowyIconButton(
++      width: 36,
++      height: 32,
++      hoverColor: EditorStyleCustomizer.toolbarHoverColor(context),
++      icon: FlowySvg(
++        FlowySvgs.toolbar_ai_ask_anything_m,
++        size: const Size.square(20.0),
++        color: theme.iconColorScheme.primary,
++      ),
++      onPressed: () {
++        final selection = editorState.selection;
++        if (selection == null || selection.isCollapsed) return;
++        final text = editorState.getTextInSelection(selection).join('\n');
++        getIt<FloatingToolbarController>().hideToolbar();
++        showAskAgentDialog(
++          context,
++          editorState: editorState,
++          selection: selection,
++          text: text,
++        );
++      },
++    );
++    return tooltipBuilder?.call(
++          context,
++          _askAgentToolbarItemId,
++          'Ask an assistant about the selected text',
++          child,
++        ) ??
++        child;
++  },
++);
+diff --git a/frontend/appflowy_flutter/lib/plugins/document/presentation/editor_page.dart b/frontend/appflowy_flutter/lib/plugins/document/presentation/editor_page.dart
+index 404f087..736c252 100644
+--- a/frontend/appflowy_flutter/lib/plugins/document/presentation/editor_page.dart
++++ b/frontend/appflowy_flutter/lib/plugins/document/presentation/editor_page.dart
+@@ -1,5 +1,6 @@
+ import 'dart:ui' as ui;
+ 
++import 'package:appflowy/agent_native/ask_agent_toolbar_item.dart';
+ import 'package:appflowy/core/helpers/url_launcher.dart';
+ import 'package:appflowy/features/page_access_level/logic/page_access_level_bloc.dart';
+ import 'package:appflowy/plugins/document/application/document_bloc.dart';
+@@ -97,6 +98,7 @@ class _AppFlowyEditorPageState extends State<AppFlowyEditorPage>
+     improveWritingItem,
+     group0PaddingItem,
+     aiWriterItem,
++    askAgentItem,
+     customTextHeadingItem,
+     buildPaddingPlaceholderItem(
+       1,
+diff --git a/frontend/appflowy_flutter/lib/startup/startup.dart b/frontend/appflowy_flutter/lib/startup/startup.dart
+index 1f5ce5e..a2d976f 100644
+--- a/frontend/appflowy_flutter/lib/startup/startup.dart
++++ b/frontend/appflowy_flutter/lib/startup/startup.dart
+@@ -1,6 +1,7 @@
+ import 'dart:async';
+ import 'dart:io';
+ 
++import 'package:appflowy/agent_native/agent_bridge.dart';
+ import 'package:appflowy/env/cloud_env.dart';
+ import 'package:appflowy/plugins/document/presentation/editor_plugins/desktop_toolbar/desktop_floating_toolbar.dart';
+ import 'package:appflowy/plugins/document/presentation/editor_plugins/desktop_toolbar/link/link_hover_menu.dart';
+@@ -134,6 +135,8 @@ class FlowyRunner {
+         InitAppWindowTask(),
+         // Init Rust SDK
+         InitRustSDKTask(customApplicationPath: applicationDataDirectory),
++        if (!mode.isUnitTest && !mode.isIntegrationTest)
++          const AgentNativeBridgeTask(),
+         // Load Plugins, like document, grid ...
+         const PluginLoadTask(),
+         const FileStorageTask(),

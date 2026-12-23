@@ -18,6 +18,7 @@ import {
 import type { ArtifactReceipt } from "../artifacts/detect.js";
 import type { AgentMcpAppPayload } from "../mcp-client/app-result.js";
 import { normalizeConnectRequiredResult } from "../shared/connect-required.js";
+import { shouldOmitChatEventFromHistory } from "../shared/private-snapshot.js";
 import { isNonProgressEventType } from "../shared/progress-events.js";
 import { toolInputsMatch } from "../shared/tool-inputs.js";
 import { getBrowserTabId } from "./browser-tab-id.js";
@@ -1455,6 +1456,7 @@ export function hasFailedOrUnknownToolResult(content: ContentPart[]): boolean {
 export function appendMissingFinalResponseWarning(
   content: ContentPart[],
   completedToolNames?: Iterable<string>,
+  omitFromPersistedHistory = false,
 ): {
   message: string;
   errorCode: string;
@@ -1502,7 +1504,11 @@ export function appendMissingFinalResponseWarning(
       ? `The agent stopped after ${formatToolNames([...materializedToolNames])} without sending a final message. Review the tool card above or ask the agent to continue.`
       : "The agent stopped without sending a final message. Ask the agent to continue or retry.");
   if (!content.some((part) => part.type === "text" && part.text === message)) {
-    content.push({ type: "text", text: message });
+    content.push({
+      type: "text",
+      text: message,
+      ...(omitFromPersistedHistory ? { omitFromPersistedHistory: true } : {}),
+    });
   }
   return {
     message,
@@ -1731,9 +1737,10 @@ export function processEvent(
   } else if (ev.omitFromPersistedHistory === true && state) {
     state.omitFromPersistedHistory = true;
   }
-  const omitFromPersistedHistory =
-    ev.omitFromPersistedHistory === true ||
-    state?.omitFromPersistedHistory === true;
+  const omitFromPersistedHistory = shouldOmitChatEventFromHistory(
+    ev,
+    state?.omitFromPersistedHistory === true,
+  );
 
   if (ev.type === "clear") {
     // Server is retrying — discard rejected draft text and unfinished tool
@@ -1764,12 +1771,11 @@ export function processEvent(
     if (
       lastPart &&
       lastPart.type === "text" &&
+      (lastPart.omitFromPersistedHistory === true) ===
+        omitFromPersistedHistory &&
       state?.assistantTurnBoundaryPending !== true
     ) {
       lastPart.text += ev.text ?? "";
-      if (omitFromPersistedHistory) {
-        lastPart.omitFromPersistedHistory = true;
-      }
     } else {
       content.push({
         type: "text",
@@ -2018,7 +2024,7 @@ export function processEvent(
       // Upgrade the pending card in place. Prefer the server-assigned id so the
       // subsequent tool_done can match it precisely (parallel same-name calls
       // each carry their own id). Fall back to the locally-generated id.
-      content[pendingToolCallIndex] = {
+      const startedToolCall: ContentPart = {
         type: "tool-call",
         toolCallId: ev.id ?? pendingToolCall.toolCallId,
         toolName: tool,
@@ -2026,6 +2032,31 @@ export function processEvent(
         args,
         ...(omitFromPersistedHistory ? { omitFromPersistedHistory: true } : {}),
       };
+      content[pendingToolCallIndex] = startedToolCall;
+      if (pendingIsActivityPlaceholder) {
+        // Move narration ahead of the pending batch together. Moving one card
+        // per start would reorder parallel calls by arrival instead of id.
+        const inBatch = (part: ContentPart | undefined) =>
+          part?.type === "text" ||
+          part?.type === "reasoning" ||
+          (part?.type === "tool-call" &&
+            part.activity === true &&
+            part.result === undefined);
+        let first = pendingToolCallIndex;
+        while (first > 0 && inBatch(content.at(first - 1))) first--;
+        let end = pendingToolCallIndex + 1;
+        while (end < content.length && inBatch(content.at(end))) end++;
+        const batch = content.slice(first, end);
+        const narration = batch.filter((part) => part.type !== "tool-call");
+        if (narration.length > 0) {
+          content.splice(
+            first,
+            batch.length,
+            ...narration,
+            ...batch.filter((part) => part.type === "tool-call"),
+          );
+        }
+      }
     } else {
       content.push({
         type: "tool-call",
@@ -2498,6 +2529,7 @@ export function processEvent(
       content.push({
         type: "text",
         text: formatChatErrorText(errMsg, ev.upgradeUrl, ev.errorCode),
+        ...(omitFromPersistedHistory ? { omitFromPersistedHistory: true } : {}),
       });
     }
     return {
@@ -2558,6 +2590,7 @@ export function processEvent(
       content.push({
         type: "text",
         text: formatChatErrorText(message, undefined, runError.errorCode),
+        ...(omitFromPersistedHistory ? { omitFromPersistedHistory: true } : {}),
       });
       return {
         action: "error",
@@ -2582,6 +2615,7 @@ export function processEvent(
       const finalResponseWarning = appendMissingFinalResponseWarning(
         content,
         state ? state.completedToolsAfterLastAssistantText : undefined,
+        omitFromPersistedHistory,
       );
       return {
         action: "done",
@@ -2606,6 +2640,7 @@ export function processEvent(
         : appendMissingFinalResponseWarning(
             content,
             state ? state.completedToolsAfterLastAssistantText : undefined,
+            omitFromPersistedHistory,
           );
     if (runWarning) {
       return {

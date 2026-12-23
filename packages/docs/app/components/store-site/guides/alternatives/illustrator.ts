@@ -1,0 +1,270 @@
+import type { AlternativesGuide } from "../types";
+
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+export const illustratorAlternatives: AlternativesGuide = {
+  slug: "illustrator",
+  lead: "All three of these apps can fix a simple logo. The trouble starts when a client sends an Illustrator file, or a printer asks for one. VectorCraft gets surprisingly close to Illustrator for everyday drawing. SVG-Edit is all you need to fix a small icon. **Choose by the files you have to hand over, and the rest is easy.**",
+  overview:
+    "Illustrator and VectorCraft’s web version put the drawing tools on the left and the settings on the right. Both let you hide or lock individual layers. **SVG-Edit opens in your browser with a white canvas and a small strip of tools. It needs an SVG copy of an Illustrator drawing.**",
+  original: {
+    intro:
+      "The standard for professional logos, packaging and print, with native support for .ai files.",
+    slides: [
+      {
+        src: "/store-preview/workflows/illustrator-window.webp",
+        alt: "A blue square selected in Adobe Illustrator with the Properties panel open",
+        caption:
+          "Select a shape in Illustrator to see its size and position on the right.",
+        width: 2804,
+        height: 2156,
+      },
+    ],
+    review: {
+      intro:
+        "Illustrator is a drawing table with a drawer for everything. You place points, bend the lines between them and stack the shapes into a logo, a label or a map. **There’s a tool for almost any job, and most people learn only the ones they need.**",
+      good: [
+        "**Familiar tools are hard to give up.** One person says the shortcuts are burned into their brain, and that they truly enjoy using it.",
+        "**You can hand over the original.** If a printer or agency asks for an .ai file, Illustrator saves one directly.",
+        "**It gets on with the rest of Adobe.** Draw a shape here and animate it in After Effects, or drop it into an InDesign page. If you use two or three of those apps, that’s hard to give up.",
+      ],
+      bad: [
+        "**It’s easy to forget between projects.** If you open it twice a year, expect to look things up again. The screen may have changed since last time too.",
+        "**There’s no version you simply own.** You keep paying for as long as you want to edit in it. One occasional user pays the same as someone who’s in it all day.",
+      ],
+      quotes: [
+        {
+          kind: "good",
+          text: "the shortcuts, the workflows are all burned into my brain. I truly enjoy it.",
+          source: "Hacker News, 2026",
+          url: "https://news.ycombinator.com/item?id=50011300",
+        },
+        {
+          kind: "bad",
+          text: "As a casual user, I used to be able to use their tools fairly proficiently, but now I find them virtually unusable.",
+          source: "Hacker News, 2025, about Photoshop and Illustrator",
+          url: "https://news.ycombinator.com/item?id=43928237",
+        },
+      ],
+      link: [
+        "Visit Adobe Illustrator",
+        "https://www.adobe.com/products/illustrator.html",
+      ],
+      questions: [
+        {
+          q: "Is there a free version of Illustrator?",
+          a: "No. There’s a seven-day free trial of the full app. Put the end date in your calendar before you start it.",
+          sources: [
+            [
+              "Illustrator’s plans",
+              "https://www.adobe.com/products/illustrator/plans.html",
+            ],
+          ],
+        },
+        {
+          q: "Does it cost anything to cancel Illustrator early?",
+          a: "It depends which plan you picked. A yearly plan that you pay monthly has a fee after the first 14 days: half of what’s left on the year. Check which plan you’re on before you cancel.",
+          sources: [
+            [
+              "Adobe on cancelling",
+              "https://helpx.adobe.com/account/individual/terms-policies-and-regulations/adobe-subscription-terms.html",
+            ],
+          ],
+        },
+        {
+          q: "Will an .ai file open in other apps?",
+          a: "It depends how it was saved. Adobe recommends keeping a PDF copy inside the .ai file, and even then another app may not be able to edit all of it. If you’re about to leave Illustrator, save SVG and PDF copies of your work first.",
+          sources: [
+            [
+              "Adobe on .ai files",
+              "https://www.adobe.com/creativecloud/file-types/image/vector/ai-file.html",
+            ],
+          ],
+        },
+      ],
+    },
+  },
+  apps: {
+    vectorcraft: {
+      intro:
+        "A free drawing app for Mac, Windows, Linux and the browser that puts Illustrator's tools where you expect them.",
+      slides: [
+        {
+          src: "/store-preview/apps/vectorcraft-2.webp",
+          alt: "Colorful ribbons in VectorCraft with Layer 1 expanded",
+          caption:
+            "Open Layer 1 to see the lettering and shapes that make up the drawing.",
+          width: 2240,
+          height: 1400,
+          credit: {
+            text: "Screenshot and Live Blends artwork by the VectorCraft contributors (MIT)",
+            href: "https://github.com/storytold/vectorcraft/blob/v0.25.3/docs/images/shot-2-ribbons.png",
+            license: "/store-preview/apps/CREDITS.txt",
+          },
+        },
+      ],
+      review: {
+        intro:
+          "Open VectorCraft and you could mistake it for Illustrator, with the same column of tools on the left and settings on the right. **Your habits come with you**, down to many of the shortcuts. It’s also only months old, so save as you go.",
+        good: [
+          "**VectorCraft’s makers list .ai support.** You can try opening the original before asking for an SVG copy.",
+          "**It has the tools you’d miss first.** Its makers list Pathfinder, gradient mesh, image tracing and several artboards in one file. The browser version means you can look around before you install anything.",
+        ],
+        bad: [
+          "**Going back to Illustrator is the weak spot.** VectorCraft can save .ai, but its makers don’t call that reliable yet.",
+          "**It isn’t finished, and its makers say so.** They call it an alpha, about two-thirds ready for real work. People have reported crashes on its public bug list.",
+          "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line.",
+        ],
+        quotes: [
+          {
+            kind: "good",
+            text: "I spent over a decade looking for an Illustrator alternative. Muscle memory and specific workflows won out. VectorCraft is extremely close.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=50570957",
+          },
+          {
+            kind: "good",
+            text: "It's very hard to imagine using Inkscape ever again since I tried VectorCraft.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=50571295",
+          },
+        ],
+        questions: [
+          {
+            q: "Can VectorCraft turn a picture of my logo into a clean drawing?",
+            a: "Yes, if the picture is sharp and simple. The tool is called Image Trace, as in Illustrator. The makers say there are a few gaps left in how it traces lines. One person reported a freeze in December, and the makers say they’ve fixed it, so save your work first.",
+            sources: [
+              [
+                "VectorCraft compared with Illustrator",
+                "https://github.com/storytold/vectorcraft/blob/main/docs/target-app-parity.md",
+              ],
+              [
+                "The Image Trace report",
+                "https://github.com/storytold/vectorcraft/issues/11147",
+              ],
+            ],
+          },
+          {
+            q: "Can VectorCraft open Affinity files?",
+            a: "Yes, according to its makers. It reads Affinity Designer and Publisher files with their layers and text. It can’t save them, so the trip is one way.",
+            sources: [
+              [
+                "VectorCraft’s current status",
+                "https://github.com/storytold/vectorcraft#status",
+              ],
+            ],
+          },
+          {
+            q: "Can I use VectorCraft without installing it?",
+            a: "Yes. It has a browser version. For everyday work there are apps for Mac, Windows and Linux.",
+            sources: [
+              [
+                "VectorCraft’s project page",
+                "https://github.com/storytold/vectorcraft#readme",
+              ],
+            ],
+          },
+        ],
+      },
+    },
+    svgedit: {
+      intro:
+        "A small, free drawing editor that opens in your browser and does one thing: change SVG files.",
+      slides: [
+        {
+          src: "/store-preview/apps/svgedit.webp",
+          alt: "A poster of a sailboat at sunset in SVG-Edit",
+          caption:
+            "SVG-Edit puts the drawing tools on the left and the colors along the bottom.",
+          width: 2560,
+          height: 1600,
+          credit: {
+            text: "Our Tidal poster in SVG-Edit. Screenshot and artwork by Agent-Native.",
+          },
+        },
+      ],
+      review: {
+        intro:
+          "SVG-Edit is a small drawing page in your browser, with a strip of tools down the side and a white canvas in the middle. It looks a bit like software from fifteen years ago. **You open it, fix one thing and close the tab.**",
+        good: [
+          "**You can be done in a couple of minutes.** There’s nothing to install and no account. Open the file, click the shape, pick a new color and save.",
+          "**You can type the exact answer.** Open the code behind the drawing and change a width or a color by hand. That’s handy when a website needs one precise shade.",
+          "**Illustrator can open SVG files.** Both apps support the format, so you can take a simple edit back to Illustrator.",
+        ],
+        bad: [
+          "**It won’t open an .ai file.** Somebody has to save the drawing as SVG first, so it can’t rescue old Illustrator work alone.",
+          "**It may not be looked after for long.** The current maintainer plans to stop and is asking for someone to take over. It still works, but don’t expect much new.",
+        ],
+        quotes: [
+          {
+            kind: "good",
+            text: "It is an older project but it works quite well for me when I need to draw some SVG (not very often).",
+            source: "Hacker News, 2015",
+            url: "https://news.ycombinator.com/item?id=10456913",
+          },
+          {
+            kind: "good",
+            text: "Very handy online tool for vector drawing.",
+            source: "Hacker News, 2013",
+            url: "https://news.ycombinator.com/item?id=5177659",
+          },
+          {
+            kind: "bad",
+            text: "it's missing important features to subtract, add, intersect, etc. shapes",
+            source: "Hacker News, 2010",
+            url: "https://news.ycombinator.com/item?id=1635710",
+          },
+          {
+            kind: "bad",
+            text: "the SVG Edit interface isn’t real user friendly.",
+            source: "LightBurn Software Forum, 2023",
+            url: "https://forum.lightburnsoftware.com/t/universal-laser-systems-support/112229/16",
+          },
+        ],
+        questions: [
+          {
+            q: "Will my text look the same in SVG-Edit?",
+            a: "It depends on the font. If it isn’t there, you’ll see another one. For a logo, turn the letters into outlines in Illustrator before you save the SVG. You won’t be able to retype them, so keep a copy with live text.",
+            sources: [
+              [
+                "Adobe on outlining text",
+                "https://helpx.adobe.com/illustrator/desktop/design-with-text/edit-format-text/convert-type-to-outlines-and-set-anti-aliasing.html",
+              ],
+            ],
+          },
+          {
+            q: "Can SVG-Edit make a PDF for a printer?",
+            a: "SVG-Edit puts a flat picture of your drawing inside the PDF, so edges can go soft when it’s enlarged. Ask your printer whether that works, or make the PDF in VectorCraft or Illustrator.",
+            sources: [
+              [
+                "SVG-Edit’s PDF code",
+                "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/packages/svgcanvas/core/svg-exec.js",
+              ],
+            ],
+          },
+          {
+            q: "Is SVG-Edit good enough to design a logo?",
+            a: "No, not from scratch. You can’t cut one shape out of another, and most logos need that sooner or later. It’s better for fixing a logo you already have. VectorCraft is free too and has the tools.",
+            sources: [
+              [
+                "SVG-Edit’s list of tools",
+                "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/locale/lang.en.js",
+              ],
+              [
+                "VectorCraft’s project page",
+                "https://github.com/storytold/vectorcraft#readme",
+              ],
+            ],
+          },
+        ],
+      },
+    },
+  },
+  compatibility: {
+    heading: "Will your Illustrator files open in VectorCraft?",
+    body: "VectorCraft’s makers say it opens .ai files, but some brushes and effects turn into plain shapes. **Keep the original if you need to adjust those effects later.**",
+    evidence: {
+      label: "What VectorCraft reads and writes",
+      href: "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",
+    },
+  },
+};

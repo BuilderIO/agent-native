@@ -52,6 +52,7 @@ registerGroundingActions([
   "provider-api-request",
   "provider-corpus-job",
   "query-agent-native-analytics",
+  "query-dbt-semantic-metric",
   "query-staged-dataset",
   "run-gong-native-insight",
   "slack-messages",
@@ -1491,6 +1492,204 @@ describe("analytics turn classification probe", () => {
 });
 
 describe("draftClaimsAnalyticsMetrics qualitative verdicts", () => {
+  it("ignores fenced code but detects unsupported claims in surrounding prose", () => {
+    const sql = "```sql\nSELECT COUNT(*) AS signups FROM events\n```";
+    expect(draftClaimsAnalyticsMetrics(sql)).toBe(false);
+    expect(draftClaimsAnalyticsMetrics(`Signups rose last week.\n${sql}`)).toBe(
+      true,
+    );
+    expect(draftClaimsAnalyticsMetrics(`${sql}\nSignups were 42.`)).toBe(true);
+    expect(
+      draftClaimsAnalyticsMetrics("~~~sql\nSELECT COUNT(*) FROM events\n~~~"),
+    ).toBe(false);
+    expect(
+      draftClaimsAnalyticsMetrics(
+        "````sql\n```\nSELECT COUNT(*) FROM events\n```\n````",
+      ),
+    ).toBe(false);
+    expect(
+      draftClaimsAnalyticsMetrics(
+        "```sql\nSELECT COUNT(*) FROM events\n```sql\nSignups were 42.",
+      ),
+    ).toBe(true);
+  });
+
+  it("detects factual claims in non-SQL fences and conservatively handles incomplete SQL", () => {
+    for (const draft of [
+      "```text\nSignups were 42.\n```",
+      "```\nSignups were 42.\n```",
+      '```json\n{"signups": 42}\n```',
+      "```text\n```sql\nSELECT COUNT(*) FROM events\n```\nSignups were 42.\n```",
+      "```sql\nSELECT COUNT(*) FROM events\nSignups were 42.",
+    ]) {
+      expect(draftClaimsAnalyticsMetrics(draft)).toBe(true);
+    }
+  });
+
+  it("detects claims in SQL comments and literal result projections", () => {
+    for (const draft of [
+      "```sql\nSELECT COUNT(*) FROM events; -- Signups were 42.\n```",
+      "```sql\n/* Signups were 42. */ SELECT COUNT(*) FROM events\n```",
+      "```sql\nSELECT 42 AS signups\n```",
+      "```sql\nSELECT 42 AS total\n```",
+      "```sql\nSELECT 42\n```",
+      "```sql\nSELECT 42 AS `signups`\n```",
+      "```sql\nSELECT 'Signups were 42.'\n```",
+    ])
+      expect(draftClaimsAnalyticsMetrics(draft)).toBe(true);
+    expect(
+      draftClaimsAnalyticsMetrics(
+        "```sql\nSELECT COUNT(*) AS signups FROM events",
+      ),
+    ).toBe(false);
+    expect(
+      draftClaimsAnalyticsMetrics(
+        "````sql\n```\nSELECT COUNT(*) FROM events\n```\n````",
+      ),
+    ).toBe(false);
+  });
+
+  it("does not mistake grouping and ordering ordinals for returned figures", () => {
+    for (const sql of [
+      "SELECT category, COUNT(*) AS signups FROM events GROUP BY 1 ORDER BY 1, 2",
+      "SELECT category, COUNT(*) AS signups FROM events GROUP BY 1, 2 ORDER BY 1, 2 DESC",
+    ])
+      expect(draftClaimsAnalyticsMetrics(`\`\`\`sql\n${sql}\n\`\`\``)).toBe(
+        false,
+      );
+    expect(
+      draftClaimsAnalyticsMetrics(
+        "```sql\nSELECT category, COUNT(*) FROM events GROUP BY 1 ORDER BY 1, 2 -- 42 users\n```",
+      ),
+    ).toBe(true);
+  });
+
+  it.each([
+    "WITH params AS (SELECT 1 AS threshold) SELECT COUNT(*) AS signups FROM events",
+    "SELECT COUNT(*) AS total FROM events WHERE value = $1",
+    "SELECT revenue + 42 AS adjusted FROM events",
+    "SELECT 100 * revenue / total AS ratio FROM events",
+    "SELECT CAST(revenue AS NUMERIC) FROM events",
+    "SELECT CAST(revenue AS NUMERIC(10,2)) AS signups FROM events",
+    "SELECT revenue::decimal(12, 4) FROM events",
+    "SELECT NULL::numeric(10,2) AS missing",
+    "SELECT COUNT(*) FROM events WHERE value > (SELECT 1)",
+    "SELECT COUNT(*) FILTER (WHERE value > (SELECT 1)) FROM events",
+    "SELECT category FROM events GROUP BY category HAVING COUNT(*) > (SELECT 2)",
+    "SELECT a.id FROM a JOIN b ON b.id = a.id AND b.count > (SELECT 0)",
+    "SELECT category FROM events WHERE category IN (1, 2, 3)",
+    "SELECT COALESCE(value, 2, 3) AS value FROM events",
+    "SELECT IF(category IN (1, 2), COALESCE(value, 3), 4) FROM events",
+    "SELECT 1 IN (1, 2) AS matches FROM events",
+    "SELECT category FROM events WHERE value IN (SELECT value FROM events WHERE category IN (1, 2))",
+    "SELECT category FROM events WHERE EXISTS (SELECT 1 FROM events)",
+    "SELECT category FROM events WHERE value IN (SELECT 1 UNION ALL SELECT 2)",
+    "SELECT category /* outer /* SELECT 42 AS value */ SELECT 99 AS value */ FROM events",
+    "SELECT category FROM events /* outer /* inner */ SELECT 42 AS value */",
+    "SELECT 100 * revenue / amount AS ratio FROM events",
+    "SELECT (100 * revenue / amount) AS ratio FROM events",
+    "SELECT 'text, 42' AS label FROM events",
+    "SELECT 'isn''t SELECT 42' AS label FROM events",
+    "SELECT E'quoted \\' SELECT 42' AS label FROM events",
+    "SELECT 'quoted \\' SELECT 42' AS label FROM events",
+    "SELECT 'note \\' , 42 -- example' AS value",
+    "SELECT COALESCE(value, 2, 3) FROM events WHERE category IN (1, 2) AND label = 'quoted \\' text'",
+    "SELECT (SELECT COALESCE(value, 42) FROM events) AS value",
+    "SELECT 42 + amount AS value FROM events",
+    "SELECT $tag$SELECT 42$tag$ AS label FROM events",
+    'SELECT "select, 42" FROM events',
+    "SELECT `select, 42` FROM events",
+    "SELECT category /* select 42, */ FROM events",
+    "SELECT category FROM events -- select 42,\nWHERE value IN (1, 2)",
+  ])(
+    "does not treat SQL arguments, predicates, strings or comments as projections: %s",
+    (sql) => {
+      expect(draftClaimsAnalyticsMetrics(`\`\`\`sql\n${sql}\n\`\`\``)).toBe(
+        false,
+      );
+    },
+  );
+
+  it.each([
+    "SELECT 42::int AS signups",
+    "SELECT CAST(42 AS INT64) AS signups",
+    "SELECT CAST(42 AS NUMERIC(10,2)) AS signups",
+    "SELECT 42::numeric(10,2) AS signups",
+    "SELECT (20 + 22)::decimal(12, 3) signups",
+    "SELECT COUNT(*) FROM events WHERE value > (SELECT 1) UNION ALL SELECT 42::numeric(10,2)",
+    "SELECT CAST(42 AS NUMERIC(10)) AS signups FROM events WHERE value > (SELECT 1)",
+    "SELECT DISTINCT ON (category) 42 AS signups FROM events",
+    "SELECT 42 & 15 AS signups",
+    "SELECT 0x2 AS signups",
+    "SELECT CASE WHEN TRUE THEN 42 ELSE 0 END AS signups",
+    "SELECT payload #- '{key}', 42 AS signups FROM events",
+    "WITH a AS (SELECT 42 AS n), b AS (SELECT n AS x FROM a) SELECT x FROM b",
+    "SELECT DISTINCT 42 AS value",
+    "SELECT ALL -1.5e+3 AS value",
+    "SELECT 1e3 AS value",
+    "SELECT category, .5E-2 AS value FROM events",
+    "SELECT category, ((42)) AS value FROM events",
+    "SELECT 42 + 0 AS value",
+    "SELECT (42 + 0) * -2 AS value",
+    "SELECT '\\', 42 AS value",
+    "SELECT 'quoted \\' text', 42 AS value",
+    "SELECT E'quoted \\' text', 42 AS value",
+    "SELECT (SELECT COALESCE(value, 42) FROM (SELECT 1e3 AS value)) AS value",
+    "WITH sample AS (SELECT 42 AS value) SELECT value FROM sample",
+    "SELECT value FROM (SELECT DISTINCT 1e3 AS value)",
+    "SELECT (SELECT 42) AS value",
+    'SELECT 42 "signups"',
+    "SELECT 42 `signups`",
+    "SELECT payload #>> '{plan}' AS plan, 42 AS x FROM events",
+    "SELECT category, 42 AS value FROM events WHERE category IN (1, 2)",
+    "SELECT category FROM events UNION ALL SELECT 42 AS category",
+  ])("detects numeric SQL result projections: %s", (sql) => {
+    expect(draftClaimsAnalyticsMetrics(`\`\`\`sql\n${sql}\n\`\`\``)).toBe(true);
+  });
+
+  it("treats an unterminated dollar quote as opaque even with many distinct tags", () => {
+    const tags = Array.from(
+      { length: 1000 },
+      (_, index) => `$tag${index}$`,
+    ).join(" ");
+    expect(
+      draftClaimsAnalyticsMetrics(
+        `\`\`\`sql\nSELECT ${tags} SELECT 42\n\`\`\``,
+      ),
+    ).toBe(false);
+  });
+
+  it.each(["postgres", "postgresql", "psql", "bigquery"])(
+    "distinguishes %s examples from claimed results",
+    (dialect) => {
+      const fence = (sql: string) => "~~~" + dialect + "\n" + sql + "\n~~~";
+      expect(
+        draftClaimsAnalyticsMetrics(
+          fence("SELECT COUNT(*) AS total FROM events"),
+        ),
+      ).toBe(false);
+      expect(draftClaimsAnalyticsMetrics(fence("SELECT 42 AS total"))).toBe(
+        true,
+      );
+      expect(
+        draftClaimsAnalyticsMetrics(
+          fence("SELECT 1 FROM events WHERE FALSE -- 42 users"),
+        ),
+      ).toBe(true);
+    },
+  );
+
+  it("preserves factual claims in SQL comments and surrounding prose", () => {
+    for (const draft of [
+      "```sql\nSELECT value FROM events WHERE value IN (1, 2) -- 42 users\n```",
+      "```sql\nSELECT value FROM events /* Signups were 42. */\n```",
+      "```sql\nSELECT 100 * revenue / total AS ratio FROM events -- signups rose\n```",
+      "Signups were 42.\n```sql\nSELECT value FROM events WHERE value IN (1, 2)\n```",
+    ]) {
+      expect(draftClaimsAnalyticsMetrics(draft)).toBe(true);
+    }
+  });
+
   it("treats a qualitative verdict about a metric as a claim", () => {
     expect(
       draftClaimsAnalyticsMetrics("Signup conversion was strong last week."),
@@ -2069,6 +2268,62 @@ describe("incomplete evidence detection", () => {
               },
             },
           }),
+        },
+      ]),
+    ).toBe(false);
+  });
+
+  it("reads a complete result's truncated: false as complete", () => {
+    expect(
+      hasIncompleteDataEvidence([
+        {
+          name: "query-dbt-semantic-metric",
+          content: JSON.stringify({
+            status: "success",
+            metricName: "builder_signups",
+            rows: [{ BUILDER_SIGNUPS: 1234 }],
+            rowCount: 1,
+            truncated: false,
+            queryId: "query-1",
+            source: "dbt-semantic-layer",
+          }),
+        },
+      ]),
+    ).toBe(false);
+    expect(
+      hasIncompleteDataEvidence([
+        {
+          name: "run-code",
+          content: JSON.stringify({
+            ok: false,
+            error: "Error running gong-calls: Run aborted",
+          }),
+        },
+      ]),
+    ).toBe(true);
+    expect(
+      hasIncompleteDataEvidence([
+        {
+          name: "provider-api-request",
+          content: JSON.stringify({ status: 429, message: "quota exhausted" }),
+        },
+      ]),
+    ).toBe(true);
+    expect(
+      hasIncompleteDataEvidence([
+        {
+          name: "provider-api-request",
+          content: JSON.stringify({
+            error: { code: 429, message: "Quota exceeded" },
+          }),
+        },
+      ]),
+    ).toBe(true);
+    expect(
+      hasIncompleteDataEvidence([
+        {
+          name: "bigquery",
+          content: JSON.stringify({ rows: [{ status: 429, requests: 12 }] }),
         },
       ]),
     ).toBe(false);

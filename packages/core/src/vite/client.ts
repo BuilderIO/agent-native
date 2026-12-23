@@ -40,7 +40,11 @@ import {
 import {
   getRuntimeDatabaseUrl,
   isPgliteUrl,
+  isProcessAlive,
+  pgliteClientKeyFromUrl,
   pgliteDataDirFromUrl,
+  pgliteProcessLockPath,
+  readPgliteProcessLockOwner,
 } from "../db/client.js";
 import { writeAgentNativeNitroPresetMarker } from "../deploy/nitro-preset.js";
 import { findWorkspaceRoot } from "../scripts/workspace-root.js";
@@ -48,18 +52,24 @@ import {
   RECURRING_JOBS_BUILD_MARKER_ENV_VAR,
   resolveRecurringJobsBuildMarker,
 } from "../server/agent-chat/recurring-jobs-runtime.js";
+import { hostProvidesBuildSettings } from "../server/deploy-environment.js";
 import {
   hashDatabaseKey,
+  isLoopbackDevActionOrigin,
   removeDevActionDiscoveryFile,
   writeDevActionDiscoveryFile,
 } from "../server/dev-action-bridge.js";
-import { devActionDiscoveryFilePath } from "../server/dev-action-discovery.js";
+import {
+  devActionDiscoveryFilePath,
+  readDevActionDiscoveryFile,
+} from "../server/dev-action-discovery.js";
 import { validateEmbedRequestOrigin } from "../server/embed-request-origin.js";
 import { resolveEmbedSessionTokenForOrigin } from "../server/embed-session.js";
 import { isPublicDevContainer } from "../server/loopback.js";
 import { getForwardedRequestOriginFromHeaders } from "../server/request-origin.js";
 import { isAuthDisabled } from "../shared/auth-disabled.js";
 import { resolveAgentNativeBuildIdentity } from "../shared/build-id.js";
+import { isUsableDatabaseUrl } from "../shared/database-address.js";
 import {
   EMBED_SESSION_COOKIE,
   EMBED_TOKEN_QUERY_PARAM,
@@ -88,7 +98,7 @@ import {
   type AgentNativeRouteWarmupConfigInput,
 } from "../shared/route-warmup-config.js";
 import {
-  formatRuntimeConfigReport,
+  databaseEnvKeys,
   getRuntimeConfigReport,
   isTruthyRuntimeValue,
 } from "../shared/runtime-config.js";
@@ -3263,12 +3273,40 @@ function portExposer(): Plugin {
   };
 }
 
+function checkDevDatabaseOwner(appRoot: string, databaseUrl: string) {
+  if (!isPgliteUrl(databaseUrl)) return;
+  const dir = pgliteClientKeyFromUrl(databaseUrl);
+  if (dir === "memory://") return;
+  const lock = pgliteProcessLockPath(dir);
+  if (!fs.existsSync(lock)) return;
+  const { pid } = readPgliteProcessLockOwner(fs, lock, dir);
+  if (pid === process.pid || !isProcessAlive(pid)) return;
+
+  const server = readDevActionDiscoveryFile(appRoot);
+  if (
+    server?.pid === pid &&
+    server.databaseKey === hashDatabaseKey(databaseUrl)
+  ) {
+    const address = isLoopbackDevActionOrigin(server.origin)
+      ? " at " + new URL(server.origin).origin
+      : "";
+    throw new Error(
+      `This app is already running${address}. Press Ctrl+C in that terminal to stop it, or set DATABASE_URL to a separate database.`,
+    );
+  }
+  throw new Error(
+    `Process ${pid} is using this app's local database. Stop that process or set DATABASE_URL to a separate database.`,
+  );
+}
+
 function devActionBridgePlugin(): Plugin {
   return {
     name: "agent-native-dev-action-bridge",
     apply: "serve",
     configureServer(server) {
       const appRoot = process.cwd();
+      const databaseUrl = getRuntimeDatabaseUrl("pglite:./data/pglite");
+      checkDevDatabaseOwner(appRoot, databaseUrl);
       server.httpServer?.once("listening", () => {
         const addr = server.httpServer?.address();
         if (!addr || typeof addr !== "object" || !addr.port) return;
@@ -3286,7 +3324,7 @@ function devActionBridgePlugin(): Plugin {
         writeDevActionDiscoveryFile(
           appRoot,
           printedOrigin,
-          hashDatabaseKey(getRuntimeDatabaseUrl("pglite:./data/pglite")),
+          hashDatabaseKey(databaseUrl),
         );
       });
       const cleanup = () => removeDevActionDiscoveryFile(appRoot);
@@ -5052,6 +5090,62 @@ function resolveAgentNativeTemplate(cwd: string): string {
   );
 }
 
+function workspaceAppId(
+  env: Record<string, string | undefined>,
+): string | undefined {
+  return [
+    env.AGENT_NATIVE_WORKSPACE_APP_ID,
+    env.VITE_AGENT_NATIVE_WORKSPACE_APP_ID,
+  ].find((value) => value?.trim());
+}
+
+/**
+ * The server reads `<NAME>_DATABASE_URL` before the shared variables. A name in
+ * defineAppConfig() replaces APP_NAME, and the build can't run that code. This
+ * explains each variable another name would select with a different result. A
+ * workspace ID comes before any name, so it leaves nothing uncertain.
+ */
+function databasesForOtherNames(
+  env: Record<string, string | undefined>,
+  hosted: boolean,
+): Map<string, string> {
+  const warnings = new Map<string, string>();
+  if (workspaceAppId(env)) return warnings;
+  const usable = (key: string) => {
+    const url = env[key]?.trim();
+    return url && isUsableDatabaseUrl(url) ? url : undefined;
+  };
+  const isHosted = (key: string) => {
+    const url = usable(key);
+    return url !== undefined && !isPgliteUrl(url);
+  };
+  const shared = ["DATABASE_URL", "NETLIFY_DATABASE_URL"];
+  const usedKey = shared.find(usable);
+  const sharedKey = usedKey ?? "DATABASE_URL";
+  if (isHosted(sharedKey) !== hosted) {
+    warnings.set(
+      sharedKey,
+      `The server ${usedKey ? "uses" : "needs"} ${sharedKey} if defineAppConfig() gives the app another name.`,
+    );
+  }
+  // An app named Netlify reads NETLIFY_DATABASE_URL first. Say so only when it
+  // is local, so a hosted one never excuses a local DATABASE_URL.
+  const known = databaseEnvKeys(env).filter(
+    (key) => !hosted || key !== "NETLIFY_DATABASE_URL",
+  );
+  for (const key of Object.keys(env)) {
+    // The server uppercases the name and replaces its hyphens.
+    const name = /^([^a-z-]+)_DATABASE_URL$/.exec(key)?.[1];
+    if (!name || known.includes(key) || !usable(key)) continue;
+    if (isHosted(key) === hosted) continue;
+    warnings.set(
+      key,
+      `The server uses ${key} if the app is named ${name} in defineAppConfig().`,
+    );
+  }
+  return warnings;
+}
+
 function reportRuntimeConfigDiagnostics(
   appConfig: AgentNativeConfig,
   context: AgentNativeConfigContext,
@@ -5062,34 +5156,101 @@ function reportRuntimeConfigDiagnostics(
     mode === "production" || process.env.NODE_ENV === "production";
   if (!production) return;
 
+  const appName = workspaceAppId(env) ?? env.APP_NAME;
+  const databaseRequired = appConfig.runtime?.database?.required ?? true;
   const report = getRuntimeConfigReport(
     env,
     {
       authEnabled: appConfig.runtime?.auth?.enabled,
-      databaseRequired: appConfig.runtime?.database?.required,
+      databaseRequired,
       requiredEnv: appConfig.runtime?.environment?.required,
     },
     {
       environment: "production",
       phase: context.isBuild ? "build" : "runtime",
-      appName: process.env.APP_NAME,
+      appName,
     },
   );
-  if (report.issues.length === 0) return;
 
-  const key = [
-    process.cwd(),
-    context.command,
-    mode,
-    report.issues.map((issue) => `${issue.code}:${issue.severity}`).join(","),
-  ].join("|");
+  const required = new Set<string>();
+  const warnings = new Map<string, string>();
+  let databaseMissing = false;
+  let localDatabase: string | undefined;
+  let signInDisabled = false;
+  const missingWorkspaceSecret = report.issues.some(
+    (issue) => issue.code === "missing-a2a-secret",
+  );
+  for (const issue of report.issues) {
+    switch (issue.code) {
+      case "missing-auth-secret":
+        required.add(
+          missingWorkspaceSecret ? "A2A_SECRET" : "BETTER_AUTH_SECRET",
+        );
+        break;
+      case "missing-database-url":
+        databaseMissing = true;
+        break;
+      case "local-database-in-production":
+        localDatabase = issue.envKeys[0];
+        break;
+      case "missing-required-env":
+        for (const name of issue.envKeys) required.add(name);
+        break;
+      case "auth-disabled-in-production":
+        signInDisabled = true;
+        warnings.set("AUTH_DISABLED", `${issue.title}. Remove AUTH_DISABLED.`);
+        break;
+      case "invalid-auth-url":
+      case "missing-a2a-secret":
+      case "weak-auth-secret":
+      case "weak-a2a-secret":
+        for (const name of issue.envKeys) {
+          warnings.set(
+            name,
+            issue.title.includes(name)
+              ? `${issue.title}.`
+              : `${issue.title} (${name}).`,
+          );
+        }
+    }
+  }
+  const databaseProblem = databaseMissing || localDatabase !== undefined;
+  const otherDatabases = databaseRequired
+    ? databasesForOtherNames(env, !databaseProblem)
+    : new Map<string, string>();
+  const missingSettings =
+    required.size > 0 || (databaseProblem && otherDatabases.size === 0);
+  if (databaseMissing) required.add("DATABASE_URL");
+  for (const name of required) warnings.delete(name);
+  for (const [key, warning] of otherDatabases) warnings.set(key, warning);
+  if (report.issues.length === 0 && otherDatabases.size === 0) return;
+
+  const policy = appConfig.diagnostics?.failOnBuild;
+  const fail =
+    context.isBuild &&
+    ((policy === true && report.issues.length > 0) ||
+      (policy === "hosted" &&
+        (missingSettings || signInDisabled) &&
+        hostProvidesBuildSettings()));
+  const message = [
+    fail
+      ? "[agent-native] Production build failed."
+      : "[agent-native] Warning.",
+    required.size && `Set ${[...required].join(", ")} before deployment.`,
+    localDatabase && `Point ${localDatabase} to a hosted PostgreSQL database.`,
+    ...warnings.values(),
+    fail &&
+      missingSettings &&
+      "If your host supplies settings at startup, set diagnostics.failOnBuild to false in agent-native.json.",
+    "https://www.agent-native.com/docs/deployment",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  if (fail) throw new Error(message);
+
+  const key = [process.cwd(), message].join("|");
   if (emittedRuntimeConfigDiagnostics.has(key)) return;
   emittedRuntimeConfigDiagnostics.add(key);
-
-  const message = formatRuntimeConfigReport(report);
-  if (context.isBuild && appConfig.diagnostics?.failOnBuild === true) {
-    throw new Error(message);
-  }
   console.warn(message);
 }
 
@@ -5284,6 +5445,9 @@ function createAgentNativeConfig(
       __AGENT_NATIVE_COMMIT_SHA__: JSON.stringify(commitSha),
       __AGENT_NATIVE_LAZY_TOOLKIT_LOCALES__: JSON.stringify(
         process.env.AGENT_NATIVE_LAZY_TOOLKIT_LOCALES === "1",
+      ),
+      __AGENT_NATIVE_FIRST_LOAD_REQUEST_CAP__: JSON.stringify(
+        isBuildCommand(command),
       ),
       __AGENT_NATIVE_PACKAGE_VERSIONS__: JSON.stringify(packageVersions),
       __AGENT_NATIVE_CLIENT_COMPATIBILITY_VERSION__: JSON.stringify(

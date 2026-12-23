@@ -196,6 +196,23 @@ const mockDb: any = {
         rowsAffected: 0,
       };
     }
+    if (
+      /WITH inserted AS \(\s*INSERT INTO agent_turn_initiators/i.test(rawSql)
+    ) {
+      if (turnInitiatorRows.length === 0 && priorTurnRunRows.length === 0) {
+        turnInitiatorRows = [
+          {
+            principal_email: args[2],
+            auth_user_id: args[3],
+            org_id: args[4],
+            org_scope: args[5],
+            is_anonymous: args[6],
+            first_run_id: args[7],
+          },
+        ];
+      }
+      return { rows: turnInitiatorRows.slice(0, 1), rowsAffected: 0 };
+    }
     if (/FROM agent_runs r\s+JOIN agent_turn_initiators/i.test(rawSql)) {
       return { rows: turnInitiatorByRunRows, rowsAffected: 0 };
     }
@@ -218,21 +235,6 @@ const mockDb: any = {
             row.terminal_reason !== "aborted:duplicate_submission"),
       );
       return { rows, rowsAffected: 0 };
-    }
-    if (/INSERT INTO agent_turn_initiators/i.test(rawSql)) {
-      if (turnInitiatorRows.length === 0) {
-        turnInitiatorRows = [
-          {
-            principal_email: args[2],
-            auth_user_id: args[3],
-            org_id: args[4],
-            org_scope: args[5],
-            is_anonymous: args[6],
-            first_run_id: args[7],
-          },
-        ];
-      }
-      return { rows: [], rowsAffected: 1 };
     }
     if (
       /SELECT id FROM agent_runs\s*WHERE thread_id/i.test(rawSql) &&
@@ -655,6 +657,13 @@ describe("run store", () => {
       error: "The agent run was stopped before it finished.",
       errorCode: "aborted_background_worker_died",
       recoverable: true,
+    });
+    expect(terminalEventForAbortReason("execution_lease_lost")).toEqual({
+      type: "error",
+      error:
+        "The agent run stopped because the server lost track of it. Unsaved output may be missing.",
+      errorCode: "aborted_execution_lease_lost",
+      recoverable: false,
     });
     expect(terminalEventForAbortReason("slack_cancel")).toEqual({
       type: "error",
@@ -1926,6 +1935,11 @@ describe("run store", () => {
       false,
       "run-first",
       expect.any(Number),
+      "thread-bound",
+      "turn-bound",
+      "run-first",
+      "thread-bound",
+      "turn-bound",
     ]);
   });
 

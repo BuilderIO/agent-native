@@ -1,9 +1,14 @@
 import { trackEvent } from "@agent-native/core/client/analytics";
 import { useT } from "@agent-native/core/client/i18n";
+import {
+  parseSearchQuery,
+  searchQueryNeedles,
+} from "@agent-native/core/search-query";
 import { IconClock, IconSearch, IconX } from "@tabler/icons-react";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 
+import { SearchShortcut } from "@/components/library/search-shortcut";
 import { msToClock } from "@/components/player/scrubber";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,7 +18,6 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { Input } from "@/components/ui/input";
-import { Kbd } from "@/components/ui/kbd";
 import {
   Popover,
   PopoverAnchor,
@@ -27,17 +31,35 @@ import {
 } from "@/lib/search-focus";
 import { cn } from "@/lib/utils";
 
+function queryNeedles(query: string): string[] {
+  const needles = searchQueryNeedles(parseSearchQuery(query))
+    .map((needle) => needle.trim().toLowerCase())
+    .filter(Boolean);
+  return needles.length ? needles : query ? [query.toLowerCase()] : [];
+}
+
 function highlight(
   text: string,
   query: string,
 ): (string | React.JSX.Element)[] {
-  if (!query) return [text];
+  const needles = queryNeedles(query);
+  if (!needles.length) return [text];
   const lower = text.toLowerCase();
-  const q = query.toLowerCase();
   const parts: (string | React.JSX.Element)[] = [];
   let i = 0;
   while (i < text.length) {
-    const idx = lower.indexOf(q, i);
+    let idx = -1;
+    let length = 0;
+    for (const needle of needles) {
+      const at = lower.indexOf(needle, i);
+      if (
+        at !== -1 &&
+        (idx === -1 || at < idx || (at === idx && needle.length > length))
+      ) {
+        idx = at;
+        length = needle.length;
+      }
+    }
     if (idx === -1) {
       parts.push(text.slice(i));
       break;
@@ -48,10 +70,10 @@ function highlight(
         key={`${idx}-${parts.length}`}
         className="bg-highlight/30 text-foreground rounded-sm px-0.5"
       >
-        {text.slice(idx, idx + q.length)}
+        {text.slice(idx, idx + length)}
       </mark>,
     );
-    i = idx + q.length;
+    i = idx + length;
   }
   return parts;
 }
@@ -71,6 +93,8 @@ function matchLabel(hit: SearchHit, t: ReturnType<typeof useT>): string {
       return t("searchBar.transcript");
     case "comment":
       return t("searchBar.comment");
+    case "meaning":
+      return t("searchBar.meaning");
     default:
       return t("searchBar.titleOrDescription");
   }
@@ -135,34 +159,6 @@ export function SearchBar({ className, side = "right" }: SearchBarProps) {
     });
     return () => cancelAnimationFrame(frame);
   }, [focusSearchInput, routeRequestsFocus, setSearchParams]);
-
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (
-        event.key !== "/" ||
-        event.defaultPrevented ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.altKey
-      ) {
-        return;
-      }
-
-      const target = event.target;
-      if (
-        target instanceof HTMLElement &&
-        (target.isContentEditable ||
-          target.closest("input, textarea, select, [role='textbox']"))
-      ) {
-        return;
-      }
-
-      event.preventDefault();
-      focusSearchInput();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [focusSearchInput]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -245,14 +241,8 @@ export function SearchBar({ className, side = "right" }: SearchBarProps) {
               >
                 <IconX className="size-3.5" />
               </Button>
-            ) : (
-              <Kbd
-                aria-hidden="true"
-                className="absolute end-1.5 top-1/2 h-5 -translate-y-1/2 px-1 font-mono text-[10px]"
-              >
-                /
-              </Kbd>
-            )}
+            ) : null}
+            <SearchShortcut inputRef={inputRef} showHint={!query} />
           </div>
         </PopoverAnchor>
 

@@ -4,6 +4,7 @@ import {
   setClientAppState,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { projectTableColumns } from "@agent-native/toolkit/dashboard/panel-columns";
 import {
   BREAKDOWN_OVER_BYTE_CAP_ERROR,
   BREAKDOWN_SMALL_GROUP,
@@ -18,6 +19,7 @@ import type {
   SqlPanel,
   TableColumnConfig,
 } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
+import { subtotalLevel } from "@agent-native/toolkit/dashboard/table-subtotals";
 import { SqlQueryRefusalError } from "@shared/sql-query-contract";
 import {
   useEffect,
@@ -71,19 +73,6 @@ export interface RowBreakdownSelection {
   openedAt: number;
 }
 
-function shownColumns(
-  panel: SqlPanel,
-  row: Record<string, unknown>,
-): TableColumnConfig[] {
-  const configured = (panel.config?.columns ?? []).filter(
-    (column) =>
-      !column.hidden && Object.prototype.hasOwnProperty.call(row, column.key),
-  );
-  return configured.length > 0
-    ? configured
-    : Object.keys(row).map((key) => ({ key }));
-}
-
 export function RowBreakdownSheet({
   panel,
   breakdowns,
@@ -110,19 +99,28 @@ export function RowBreakdownSheet({
   const row = selection?.row;
   const panelRows = selection?.rows ?? [];
   const resultRows = selection?.resultRows ?? [];
-  const columns = useMemo(
-    () => (row ? shownColumns(panel, row) : []),
-    [panel, row],
-  );
-  const dimensions = useMemo(
+  const { visible: columns, editable } = useMemo(
     () =>
-      breakdownRowDimensions(
+      projectTableColumns(
         panel.config?.columns,
-        row,
-        activeColumn,
-        resultRows,
+        new Set(Object.keys(row ?? {})),
+        panel.config?.subtotalKey,
       ),
-    [panel.config?.columns, row, activeColumn, resultRows],
+    [panel.config?.columns, panel.config?.subtotalKey, row],
+  );
+  const canBreakDown =
+    columns.length > 0 &&
+    activeColumn !== panel.config?.subtotalKey &&
+    !editable.some((item) => item.key === activeColumn && item.hidden) &&
+    (!row ||
+      !Object.prototype.hasOwnProperty.call(row, activeColumn) ||
+      columns.some((item) => item.key === activeColumn));
+  const dimensions = useMemo(
+    () => breakdownRowDimensions(editable, row, activeColumn, resultRows),
+    [editable, row, activeColumn, resultRows],
+  );
+  const shownDimensions = dimensions.filter((key) =>
+    columns.some((item) => item.key === key),
   );
   const sizeKey =
     columns.find(
@@ -146,7 +144,7 @@ export function RowBreakdownSheet({
     breakdownSql,
     panel.source,
     {
-      enabled: selection !== null && plan.kind === "query",
+      enabled: selection !== null && canBreakDown && plan.kind === "query",
       reuseCompletedOnEnable: true,
       purpose: "row-breakdown",
     },
@@ -156,18 +154,25 @@ export function RowBreakdownSheet({
   // which would otherwise read as one "(none)" group.
   const firstQueryRow = query.data?.rows[0];
   const unavailable =
+    !canBreakDown ||
     plan.kind === "unavailable" ||
     (plan.kind === "query" &&
       firstQueryRow !== undefined &&
       !Object.prototype.hasOwnProperty.call(firstQueryRow, activeColumn));
+  // The table passes detail rows only; a re-run rollup query brings its
+  // subtotal rows back, and they would count twice.
+  const subtotalKey = panel.config?.subtotalKey;
+  const queryRows = query.data?.rows ?? null;
   const sourceRows =
     plan.kind === "reuse"
       ? resultRows
-      : unavailable
+      : unavailable || !queryRows
         ? null
-        : (query.data?.rows ?? null);
+        : subtotalKey
+          ? queryRows.filter((item) => subtotalLevel(item, subtotalKey) === 0)
+          : queryRows;
   const table = useMemo(() => {
-    if (!sourceRows || !row) return null;
+    if (!sourceRows || !row || !canBreakDown) return null;
     return buildBreakdownTable({
       rows: rowsForBreakdown(sourceRows, dimensions, row),
       column: activeColumn,
@@ -175,11 +180,19 @@ export function RowBreakdownSheet({
       // A reused row is one (row, column) pair, not the whole row it names.
       parentSize: sizeKey && plan.kind === "query" ? row[sizeKey] : null,
     });
-  }, [sourceRows, row, dimensions, activeColumn, sizeKey, plan.kind]);
+  }, [
+    sourceRows,
+    row,
+    dimensions,
+    activeColumn,
+    sizeKey,
+    plan.kind,
+    canBreakDown,
+  ]);
 
   const rowName = row
     ? JSON.stringify(
-        Object.fromEntries(dimensions.map((key) => [key, row[key]])),
+        Object.fromEntries(shownDimensions.map((key) => [key, row[key]])),
       )
     : null;
   const published = useRef(false);
@@ -199,15 +212,16 @@ export function RowBreakdownSheet({
     // clears the state on close.
     if (!open && !published.current) return;
     published.current = open;
-    const state = open
-      ? {
-          dashboardId: dashboardId ?? null,
-          panelId: panel.id,
-          panelTitle: panel.title,
-          row: rowName ? JSON.parse(rowName) : null,
-          breakdownColumn: activeColumn,
-        }
-      : null;
+    const state =
+      open && canBreakDown
+        ? {
+            dashboardId: dashboardId ?? null,
+            panelId: panel.id,
+            panelTitle: panel.title,
+            row: rowName ? JSON.parse(rowName) : null,
+            breakdownColumn: activeColumn,
+          }
+        : null;
     setClientAppState(stateKey, state).catch((error) => {
       console.warn(
         "[row-breakdown] Could not publish the open breakdown",
@@ -216,6 +230,7 @@ export function RowBreakdownSheet({
     });
   }, [
     open,
+    canBreakDown,
     dashboardId,
     panel.id,
     panel.title,
@@ -323,10 +338,7 @@ export function RowBreakdownSheet({
       >
         <SheetTitle className="truncate pe-8 text-base">
           {row
-            ? dimensions
-                .filter((key) => columns.some((item) => item.key === key))
-                .map((key) => groupLabel(row[key]))
-                .join(" · ")
+            ? shownDimensions.map((key) => groupLabel(row[key])).join(" · ")
             : null}
         </SheetTitle>
         {breakdowns.length > 1 ? (

@@ -914,6 +914,12 @@ function installStubPackages(root: string, names: readonly string[]): void {
     const dir = path.join(root, "node_modules", ...name.split("/"));
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, "package.json"), JSON.stringify({ name }));
+    if (name === "@agent-native/toolkit") {
+      fs.writeFileSync(
+        path.join(dir, "migration-manifest.json"),
+        JSON.stringify({ sinceVersion: "0.198.0", moves: {} }),
+      );
+    }
   }
 }
 
@@ -2874,7 +2880,7 @@ describe("agent-native app config", () => {
       await configPlugin.config({}, { command: "build", mode: "production" });
       expect(warn).toHaveBeenCalledOnce();
       expect(warn.mock.calls[0][0]).toContain(
-        "production configuration errors",
+        "https://www.agent-native.com/docs/deployment",
       );
     } finally {
       warn.mockRestore();
@@ -5202,6 +5208,7 @@ describe("Vite SSR optional dependencies", () => {
       "node_modules/@agent-native/toolkit",
     );
     const catalogPath = path.join(toolkitRoot, "dist/icons/catalog.js");
+    installStubPackages(appRoot, ["@agent-native/toolkit"]);
     fs.mkdirSync(path.dirname(catalogPath), { recursive: true });
     fs.writeFileSync(
       path.join(appRoot, "package.json"),

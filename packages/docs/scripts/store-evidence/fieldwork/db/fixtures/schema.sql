@@ -1,0 +1,10 @@
+CREATE TABLE authors (
+  id INTEGER PRIMARY KEY,
+  name VARCHAR(100) NOT NULL
+);
+CREATE TABLE books (
+  id INTEGER PRIMARY KEY,
+  title VARCHAR(200) NOT NULL,
+  author_id INTEGER NOT NULL,
+  FOREIGN KEY (author_id) REFERENCES authors(id)
+);

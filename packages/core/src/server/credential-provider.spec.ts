@@ -54,6 +54,7 @@ vi.mock("../secrets/storage.js", () => ({
   readAppSecret: (...args: any[]) => mockReadAppSecret(...args),
   readAppSecretMeta: (...args: any[]) => mockReadAppSecretMeta(...args),
   readAppSecrets: (...args: any[]) => mockReadAppSecrets(...args),
+  prefetchAppSecrets: async () => {},
   writeAppSecret: (...args: any[]) => mockWriteAppSecret(...args),
   deleteAppSecret: (...args: any[]) => mockDeleteAppSecret(...args),
 }));
@@ -2912,6 +2913,26 @@ describe("unreadable credential store is not 'not configured'", () => {
         cause: new AppSecretDecryptionError(),
       }),
     ).toThrow(CredentialStoreLookupError);
+  });
+
+  it("uses a safe public message for permanent credential lookup failures", () => {
+    let failure: unknown;
+    try {
+      assertCredentialStoreReadable({
+        lookupFailed: true,
+        cause: new AppSecretDecryptionError(),
+      });
+    } catch (error) {
+      failure = error;
+    }
+
+    expect(failure).toMatchObject({
+      publicMessage:
+        "Could not read your saved connections. Reconnect the connection if the issue continues.",
+      statusCode: 500,
+      errorCode: "credential_store_lookup_failed",
+      retryable: false,
+    });
   });
 
   it.each([

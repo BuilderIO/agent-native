@@ -47,6 +47,7 @@ const rootScripts: Record<string, string> = (() => {
 const guards = [
   "guard:hooks-registered",
   "guard:agent-native-brand",
+  "guard:no-reference-skin",
   "guard:readme-link-tags",
   "guard:no-drizzle-push",
   "guard:mcp-registry",
@@ -148,10 +149,10 @@ const guards = [
   "guard:no-new-mcp-parity-gaps",
   "guard:no-new-read-app-views",
   "guard:action-output-schema",
+  "guard:graduated-baselines",
   "guard:no-new-escape-hatches",
   "guard:compiler-strictness",
   "guard:strict-lint",
-  "guard:new-prose-comments",
   "guard:mcp-unredacted-call-boundary",
   "guard:dead-settings-keys",
   "guard:serverless-function-payload",
@@ -174,7 +175,6 @@ type GuardResult = {
 
 const diffScopedGuards = new Set<GuardName>([
   "guard:no-silent-coercion",
-  "guard:new-prose-comments",
   "guard:no-legacy-config",
   "guard:e2e-harness",
   "guard:no-raw-colors",
@@ -193,6 +193,7 @@ const diffScopedGuards = new Set<GuardName>([
   "guard:action-output-schema",
   "guard:strict-lint",
   "guard:compiler-strictness",
+  "guard:graduated-baselines",
   "guard:no-new-escape-hatches",
   "guard:no-new-legacy-mcp-hints",
   "guard:no-new-mcp-parity-gaps",

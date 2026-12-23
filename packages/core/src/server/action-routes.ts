@@ -48,6 +48,7 @@ import { assertActionAccess } from "../authorization/check-action.js";
 import { isTransientDatabaseError } from "../db/client.js";
 import { declaresFeatureFlagDelegation } from "../feature-flags/a2a-action-route.js";
 import { isFeatureFlagAdminEmail } from "../feature-flags/permissions.js";
+import { parseRequestLocale } from "../localization/shared.js";
 import { mcpCallAttribution } from "../mcp/call-attribution.js";
 import {
   hasForbiddenOrgScope,
@@ -58,6 +59,7 @@ import {
 } from "../org/context.js";
 import {
   isWorkspaceAppAccessUnavailable,
+  workspaceAppAccessFailure,
   workspaceAppAccessUnavailableBody,
 } from "../org/workspace-app-access-outcome.js";
 import { checkWorkspaceAppAccessForRequest } from "../org/workspace-app-access-request.js";
@@ -174,13 +176,10 @@ function currentBuildId(): string {
   return configured?.trim() || "unknown";
 }
 
-import {
-  getBrowserCookieSession,
-  isLoopbackRequest,
-  registerAuthPublicPaths,
-} from "./auth.js";
+import { getBrowserCookieSession, registerAuthPublicPaths } from "./auth.js";
 import { getH3App } from "./framework-request-handler.js";
 import { ensureActionEntryLoaded } from "./lazy-actions.js";
+import { isLocalDevLoopbackRequest } from "./local-dev-identity.js";
 import { isDirectLoopbackRequest } from "./loopback.js";
 import {
   getVerifiedMcpCredentialFromEvent,
@@ -328,6 +327,12 @@ async function isProvenUiRequest(
   embedded: boolean,
   embedSession: ResolvedEmbedSession | null,
 ): Promise<boolean> {
+  // Bridge requests share the host's browser credentials, even in a panel.
+  if (
+    getHeader(event, "x-agent-native-tool-bridge") === "1" ||
+    getHeader(event, "x-agent-native-extension-bridge") === "1"
+  )
+    return false;
   // A full-app panel's own requests: the host's agent can navigate the panel
   // but cannot send them, so they carry the owner's UI authority.
   if (embedSession && embedSession.scope === FULL_APP_EMBED_SCOPE) {
@@ -409,7 +414,7 @@ function handleOptionsRequest(event: any): string {
       corsAllowHeadersFor(
         getHeader(event, "access-control-request-headers"),
         cors.credentials
-          ? `Content-Type,Authorization,X-Requested-With,X-Request-Source,X-Content-Save-Origin,X-Agent-Native-Browser-Tab,X-Agent-Native-CSRF,X-User-Timezone,X-Agent-Native-Session-Id,X-Agent-Native-Client-Platform,X-Agent-Native-Tool-Bridge,X-Agent-Native-Tool-Id,X-Agent-Native-Frontend,X-Agent-Native-Interactive,X-Agent-Native-Client-Compatibility,X-Agent-Native-Build-Id,${EMBED_TARGET_HEADER}`
+          ? `Content-Type,Authorization,X-Requested-With,X-Request-Source,X-Content-Save-Origin,X-Agent-Native-Browser-Tab,X-Agent-Native-CSRF,X-User-Timezone,X-User-Locale,X-Agent-Native-Session-Id,X-Agent-Native-Client-Platform,X-Agent-Native-Tool-Bridge,X-Agent-Native-Tool-Id,X-Agent-Native-Frontend,X-Agent-Native-Interactive,X-Agent-Native-Client-Compatibility,X-Agent-Native-Build-Id,${EMBED_TARGET_HEADER}`
           : `${MCP_EMBED_CORS_ALLOW_HEADERS},X-Agent-Native-Tool-Bridge,X-Agent-Native-Tool-Id,X-Agent-Native-Frontend,X-Agent-Native-Interactive,X-Agent-Native-Client-Compatibility,X-Agent-Native-Build-Id`,
       ),
     );
@@ -740,7 +745,7 @@ async function denyWithoutWorkspaceAppAccess(
   resolvedCaller: ActionRouteResolvedCaller | null,
   resolveOrgId: MountActionRoutesInternalOptions["resolveOrgId"],
 ): Promise<{
-  status: 403 | 503;
+  status: 403 | 500 | 503;
   body: { error: string } & Record<string, unknown>;
 } | null> {
   const workspaceOrgId = resolvedCaller
@@ -772,7 +777,7 @@ async function denyWithoutWorkspaceAppAccess(
       : await checkWorkspaceAccess();
   if (isWorkspaceAppAccessUnavailable(workspaceAppAccess)) {
     return {
-      status: 503,
+      status: workspaceAppAccessFailure(workspaceAppAccess.reason).statusCode,
       body: workspaceAppAccessUnavailableBody(workspaceAppAccess),
     };
   }
@@ -1434,6 +1439,7 @@ function mountActionRoutesInternal(
         }
         if (privateScope !== undefined && !orgId) orgScope = "personal";
         const timezone = readTimezoneHeader(event);
+        const locale = parseRequestLocale(getHeader(event, "x-user-locale"));
         const browserSessionId = readBrowserSessionIdHeader(event);
         const clientPlatform = readAnalyticsClientPlatformHeader(event);
         const isSyntheticTraffic = readSyntheticTrafficHeader(event);
@@ -1484,6 +1490,7 @@ function mountActionRoutesInternal(
               ? { capabilitySessionId: embedSession.sessionId }
               : {}),
             timezone,
+            ...(locale ? { locale } : {}),
             browserSessionId,
             clientPlatform,
             ...(browserTabId || requestWaitUntil
@@ -1500,7 +1507,7 @@ function mountActionRoutesInternal(
             requestOrigin: getForwardedRequestOrigin(event),
             federationMembershipValidated:
               isFederationMembershipValidatedForEvent(event, userEmail, orgId),
-            isLoopbackRequest: isLoopbackRequest(event),
+            isLoopbackRequest: isLocalDevLoopbackRequest(event),
             isDirectLoopbackRequest: isDirectLoopbackRequest(event),
           },
           async () => {
@@ -1720,6 +1727,9 @@ function mountActionRoutesInternal(
                     }
                   : {}),
                 ...(event.req?.signal ? { signal: event.req.signal } : {}),
+                ...((event.req as { signal?: AbortSignal } | undefined)?.signal
+                  ? { signalSource: "http-request" as const }
+                  : {}),
                 actionName: name,
                 ...(caller === "mcp"
                   ? mcpCallAttribution({

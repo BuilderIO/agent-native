@@ -497,6 +497,94 @@ describe("fetchReportPanelData", () => {
 });
 
 describe("renderReportEmail", () => {
+  it.each([
+    { columns: [] },
+    { columns: [null, { key: "private", hidden: true, width: "wide" }] },
+    { columns: [{ key: "missing" }, { key: "private", hidden: true }] },
+    { columns: [{ key: "private" }, { key: "private", hidden: true }] },
+    { columns: { private: { hidden: true } } },
+    { columns: [null, {}] },
+  ])(
+    "does not repopulate an empty table projection in either email body: $columns",
+    async ({ columns }) => {
+      const rendered = await renderReportEmail({
+        snapshot: snapshotOf([
+          panel({ id: "restricted", config: { columns: columns as never } }),
+        ]),
+        panelData: new Map([
+          [
+            "restricted",
+            {
+              status: "rows" as const,
+              rows: [{ private: "hidden-value", extra: "unlisted-value" }],
+              schema: [],
+            },
+          ],
+        ]),
+      });
+      for (const body of [rendered.html, rendered.text]) {
+        expect(body).toContain("No visible columns.");
+        expect(body).not.toContain("hidden-value");
+        expect(body).not.toContain("unlisted-value");
+      }
+    },
+  );
+
+  it("renders only the visible cell and suppresses its hidden link target", async () => {
+    const rendered = await renderReportEmail({
+      snapshot: snapshotOf([
+        panel({
+          id: "restricted",
+          config: {
+            columns: [
+              { key: "name", format: "link", linkKey: "destination" },
+              { key: "destination" },
+              null,
+              { key: "destination", hidden: true },
+            ] as never,
+          },
+        }),
+      ]),
+      panelData: new Map([
+        [
+          "restricted",
+          {
+            status: "rows" as const,
+            rows: [
+              {
+                name: "Visible label",
+                destination: "https://files.example.test/hidden-value",
+              },
+            ],
+            schema: [],
+          },
+        ],
+      ]),
+    });
+    for (const body of [rendered.html, rendered.text]) {
+      expect(body).toContain("Visible label");
+      expect(body).not.toContain("hidden-value");
+      expect(body).not.toContain("destination");
+    }
+  });
+
+  it("renders table data when legacy columns are object-shaped", async () => {
+    const rendered = await renderReportEmail({
+      snapshot: snapshotOf([
+        panel({ id: "legacy", config: { columns: { name: {} } as never } }),
+      ]),
+      panelData: new Map([
+        [
+          "legacy",
+          { status: "rows" as const, rows: [{ name: "Ada" }], schema: [] },
+        ],
+      ]),
+    });
+
+    expect(rendered.degradedPanelIds).toEqual([]);
+    expect(rendered.html).toContain("Ada");
+  });
+
   it("reports no degraded panels for a fully successful report", async () => {
     const panels = [
       panel({ id: "t1" }),
@@ -931,6 +1019,33 @@ describe("renderReportEmail", () => {
     expect(rendered.text).toContain("day | alpha | beta");
     expect(rendered.text).toContain("2026-07-01 | 5 | 3");
     expect(rendered.text).not.toContain("| team |");
+  });
+
+  it("draws rollup subtotal rows the way the dashboard does", async () => {
+    const rendered = await renderReportEmail({
+      snapshot: snapshotOf([
+        panel({ id: "rollup", config: { subtotalKey: "level" } }),
+      ]),
+      panelData: new Map([
+        [
+          "rollup",
+          {
+            status: "rows" as const,
+            rows: [
+              { region: "EMEA", product: "Pro", revenue: 10, level: 0 },
+              { region: "EMEA", product: null, revenue: 10, level: 1 },
+              { region: null, product: null, revenue: 10, level: 2 },
+            ],
+            schema: [],
+          },
+        ],
+      ]),
+    });
+
+    expect(rendered.text).toContain("region | product | revenue\n");
+    expect(rendered.text).toContain("EMEA | Total | 10");
+    expect(rendered.text).toContain("Total |  | 10");
+    expect(rendered.html).toContain("font-weight:600;");
   });
 
   it("charts legacy stacked-* panels instead of dropping them to a table", async () => {

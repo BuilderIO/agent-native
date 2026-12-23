@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "opendaw-strip-silence",
+  "app": "opendaw",
+  "title": "Strip silence",
+  "description": "Cut the dead air between vocal takes while keeping every phrase on the beat.",
+  "summary": "Cut the dead air between vocal takes while keeping every phrase on the beat.",
+  "base": "8984bf5adf302d12e2da3a00200fc24e086d946e",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add Strip silence beside Reverse in the audio region menu. Show the cuts on the waveform as threshold, minimum gap and fade change. Apply the cuts and edge fades in one undoable edit without shifting any phrases."
+  }
+}

@@ -7,7 +7,7 @@ import {
   T3CodeUnreachableError,
 } from "@agent-native/core/mcp-client";
 import { runWithRequestContext } from "@agent-native/core/server";
-import { and, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from "vitest";
 
 // guard:allow-unscoped — isolated PGlite fixtures intentionally inspect rows directly.
@@ -142,16 +142,12 @@ beforeEach(async () => {
 });
 
 async function replyTo(commentId: string) {
-  const replies = await dbModule
-    .getDb()
-    .select()
-    .from(dbModule.schema.documentComments)
-    .where(
-      and(
-        eq(dbModule.schema.documentComments.parentId, commentId),
-        eq(dbModule.schema.documentComments.actorKind, "agent"),
-      ),
-    );
+  const fixture =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  const replies = await fixture.storedComments(
+    (comment) =>
+      comment.parentId === commentId && comment.actorKind === "agent",
+  );
   return replies.map((reply) => reply.content);
 }
 
@@ -405,11 +401,11 @@ it("starts a new thread with the comment, the discussion and the page, then post
 
   const [answered] = await requestsFor(human.id);
   expect(answered.status).toBe("answered");
-  const replies = await dbModule
-    .getDb()
-    .select()
-    .from(dbModule.schema.documentComments)
-    .where(eq(dbModule.schema.documentComments.parentId, human.id));
+  const fixture =
+    await import("../server/lib/document-comment-mirror.test-fixture.js");
+  const replies = await fixture.storedComments(
+    (comment) => comment.parentId === human.id,
+  );
   expect(replies).toHaveLength(1);
   expect(replies[0]).toMatchObject({
     id: answered.replyCommentId,

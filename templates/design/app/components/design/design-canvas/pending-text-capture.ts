@@ -44,6 +44,7 @@ interface ActiveCapture {
   buffer: string;
   intercepting: boolean;
   handedOff: boolean;
+  armedAtRequest: boolean;
   interceptUntil: number;
   pendingBegin: { options?: BeginTextEditOptions } | null;
   commitOnBegin: boolean;
@@ -60,6 +61,12 @@ interface ActiveCapture {
 }
 
 let active: ActiveCapture | null = null;
+let lastSettledCapture: {
+  owner: OwnerIdentity;
+  nodeId: string;
+  outcome: "canceled" | "settled";
+  armedAtRequest: boolean;
+} | null = null;
 let nextToken = 1;
 const owners = new Map<OwnerIdentity, TextEditOwner>();
 let hostCommit: PendingTextHostCommitFn | null = null;
@@ -103,9 +110,19 @@ function startListening(): void {
   window.addEventListener("pointerdown", onPointerDown, true);
 }
 
-function clearRecord(): ActiveCapture | null {
+function clearRecord(
+  outcome: "canceled" | "settled" = "settled",
+): ActiveCapture | null {
   const record = active;
   active = null;
+  if (record?.nodeId) {
+    lastSettledCapture = {
+      owner: record.owner,
+      nodeId: record.nodeId,
+      outcome,
+      armedAtRequest: record.armedAtRequest,
+    };
+  }
   stopListening();
   if (record && typeof window !== "undefined") {
     for (const timer of record.timers) window.clearTimeout(timer);
@@ -122,7 +139,7 @@ function runTeardown(capture: ActiveCapture, kind?: TeardownKind): void {
 }
 
 function cancelActive(): void {
-  const canceled = clearRecord();
+  const canceled = clearRecord("canceled");
   if (!canceled) return;
   runTeardown(canceled);
 }
@@ -274,6 +291,7 @@ export function queuePendingTextHostCommit(
     buffer: text,
     intercepting: false,
     handedOff: false,
+    armedAtRequest: false,
     interceptUntil: 0,
     pendingBegin: null,
     commitOnBegin: true,
@@ -357,6 +375,7 @@ function onPointerDown(): void {
 
 export function armPendingTextCapture(args: {
   owner: OwnerIdentity;
+  atRequest?: boolean;
 }): PendingTextCaptureHandle {
   const token = nextToken++;
   cancelActive();
@@ -367,6 +386,7 @@ export function armPendingTextCapture(args: {
     buffer: "",
     intercepting: true,
     handedOff: false,
+    armedAtRequest: args.atRequest === true,
     interceptUntil: Date.now() + PENDING_TEXT_INTERCEPT_CAP_MS,
     pendingBegin: null,
     commitOnBegin: false,
@@ -403,6 +423,54 @@ export function armPendingTextCapture(args: {
   };
 }
 
+/**
+ * The last capture that settled for this owner/node, if any. Creation
+ * completion runs after the request-time capture may already have committed
+ * (fast Escape) or been canceled (empty Escape); a settled record tells it
+ * not to arm a duplicate session over the finished creation.
+ */
+export function pendingTextCaptureSettled(
+  owner: OwnerIdentity,
+  nodeId: string,
+): "canceled" | "settled" | null {
+  const settled = lastSettledCapture;
+  if (
+    settled &&
+    settled.owner === owner &&
+    settled.nodeId === nodeId &&
+    settled.armedAtRequest
+  ) {
+    return settled.outcome;
+  }
+  return null;
+}
+
+/**
+ * Reuse a capture armed at creation-request time instead of arming a fresh
+ * one (which cancels the live record and drops keystrokes buffered in the
+ * window between the click and creation completion). Returns null when no
+ * live, unbound-or-matching capture exists for the owner.
+ */
+export function adoptPendingTextCapture(
+  owner: OwnerIdentity,
+  nodeId?: string,
+): PendingTextCaptureHandle | null {
+  const capture = liveCapture();
+  if (!capture || capture.owner !== owner) return null;
+  if (capture.nodeId && nodeId && capture.nodeId !== nodeId) return null;
+  const token = capture.token;
+  return {
+    token,
+    bind(nextNodeId: string) {
+      if (active?.token !== token) return;
+      active.nodeId = nextNodeId;
+    },
+    cancel() {
+      if (active?.token === token) cancelActive();
+    },
+  };
+}
+
 export function onPendingTextCaptureCancel(
   owner: OwnerIdentity,
   nodeId: string,
@@ -410,7 +478,16 @@ export function onPendingTextCaptureCancel(
   options?: { kind?: TeardownKind },
 ): void {
   const capture = liveCapture();
-  if (!matches(capture, owner, nodeId)) return;
+  if (!matches(capture, owner, nodeId)) {
+    // The capture already settled before creation completion registered this
+    // teardown (slow insert effect, fast Escape). Running it now keeps the
+    // empty-node cleanup alive instead of dropping it with the record.
+    const settled = lastSettledCapture;
+    if (settled && settled.owner === owner && settled.nodeId === nodeId) {
+      teardown();
+    }
+    return;
+  }
   capture.teardown.push({
     run: teardown,
     kind: options?.kind ?? "revoke",

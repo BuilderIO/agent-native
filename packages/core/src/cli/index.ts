@@ -25,7 +25,11 @@ import {
   reportAtExit,
   startDevReadyReport,
 } from "./activation-telemetry.js";
-import { buildStepFailureReport } from "./build-failure-report.js";
+import {
+  appendOutputTail,
+  buildStepFailureReport,
+  settleBuildStep,
+} from "./build-failure-report.js";
 import { resolveDeployPostBuildInvocation } from "./deploy-build.js";
 import {
   cliSpawnOptions,
@@ -452,6 +456,14 @@ function inferFirstPartyTemplate(cwd: string): string | undefined {
 
 // What `build` was doing when it ended, for its finished event.
 let buildStep = "doctor";
+let buildStdoutClosed = false;
+
+function tolerateClosedBuildStdout(): void {
+  process.stdout.on("error", (err: NodeJS.ErrnoException) => {
+    if (err.code !== "EPIPE") throw err;
+    buildStdoutClosed = true;
+  });
+}
 
 function runBuildStep(
   cmd: string,
@@ -465,51 +477,66 @@ function runBuildStep(
       env: opts.env ?? process.env,
     });
 
+    const output = { stdout: "", stderr: "" };
+    let pendingWrites = 0;
+    let writesFinished: (() => void) | undefined;
+    const relay = (stream: NodeJS.WriteStream, chunk: Buffer) => {
+      pendingWrites++;
+      stream.write(chunk, () => {
+        if (--pendingWrites === 0) writesFinished?.();
+      });
+    };
     child.stdout?.on("data", (chunk: Buffer) => {
-      process.stdout.write(chunk);
+      output.stdout = appendOutputTail(output.stdout, chunk);
+      if (!buildStdoutClosed) relay(process.stdout, chunk);
     });
     child.stderr?.on("data", (chunk: Buffer) => {
-      process.stderr.write(chunk);
+      output.stderr = appendOutputTail(output.stderr, chunk);
+      relay(process.stderr, chunk);
     });
 
-    child.on("error", (err) => {
-      const template = inferFirstPartyTemplate(process.cwd());
-      const tags = {
-        source: "build-step",
-        buildStep: opts.label,
-        ...(template ? { template } : {}),
-      };
-      captureCliException(err, {
-        handled: false,
-        tags,
-        extra: { stage: "spawn" },
-      });
-      reportToSentryAndExit(1, err, { tags, extra: { stage: "spawn" } });
-    });
-
-    child.on("exit", (code, signal) => {
-      const exitCode = code ?? (signal ? 1 : 0);
-      if (exitCode === 0) {
-        resolve();
-        return;
-      }
-      const report = buildStepFailureReport({
-        label: opts.label,
-        exitCode,
-        signal: signal ?? null,
-        template: inferFirstPartyTemplate(process.cwd()),
-      });
-      const err = report.error;
-      captureCliException(err, {
-        handled: false,
-        tags: report.tags,
-        extra: report.extra,
-      });
-      reportToSentryAndExit(exitCode, err, {
-        fingerprint: report.fingerprint,
-        tags: report.tags,
-        extra: report.extra,
-      });
+    settleBuildStep(child, {
+      waitForWrites(done) {
+        if (pendingWrites === 0) done();
+        else writesFinished = done;
+      },
+      onError: (err) => {
+        const template = inferFirstPartyTemplate(process.cwd());
+        const tags = {
+          source: "build-step",
+          buildStep: opts.label,
+          ...(template ? { template } : {}),
+        };
+        captureCliException(err, {
+          handled: false,
+          tags,
+          extra: { stage: "spawn" },
+        });
+        reportToSentryAndExit(1, err, { tags, extra: { stage: "spawn" } });
+      },
+      onSuccess: resolve,
+      onFailure: (exitCode, signal, outputDrainTimedOut) => {
+        const template = inferFirstPartyTemplate(process.cwd());
+        const report = buildStepFailureReport({
+          label: opts.label,
+          exitCode,
+          signal,
+          outputDrainTimedOut,
+          ...(template ? { template } : {}),
+          output,
+        });
+        const err = report.error;
+        captureCliException(err, {
+          handled: false,
+          tags: report.tags,
+          extra: report.extra,
+        });
+        reportToSentryAndExit(exitCode, err, {
+          fingerprint: report.fingerprint,
+          tags: report.tags,
+          extra: report.extra,
+        });
+      },
     });
   });
 }
@@ -597,6 +624,7 @@ switch (command) {
         }),
       );
     }
+    tolerateClosedBuildStdout();
     (async () => {
       try {
         const { runDoctorBuildHook } = await import("./doctor.js");

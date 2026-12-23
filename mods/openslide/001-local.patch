@@ -1,0 +1,4303 @@
+diff --git a/apps/demo/open-slide.config.ts b/apps/demo/open-slide.config.ts
+index e4678b9..104f417 100644
+--- a/apps/demo/open-slide.config.ts
++++ b/apps/demo/open-slide.config.ts
+@@ -1,5 +1,7 @@
+ import type { OpenSlideConfig } from '@open-slide/core';
+ 
+-const openSlideConfig: OpenSlideConfig = {};
++const openSlideConfig: OpenSlideConfig = {
++  base: './',
++};
+ 
+ export default openSlideConfig;
+diff --git a/apps/demo/slides/product-launch-starter/index.tsx b/apps/demo/slides/product-launch-starter/index.tsx
+new file mode 100644
+index 0000000..d009bb8
+--- /dev/null
++++ b/apps/demo/slides/product-launch-starter/index.tsx
+@@ -0,0 +1,463 @@
++import type { DesignSystem, Page, SlideMeta, SlideTransition } from '@open-slide/core';
++
++export const design: DesignSystem = {
++  palette: { bg: '#FAF9F6', text: '#141413', accent: '#2563EB' },
++  fonts: {
++    display: '"Geist Variable", "Geist", system-ui, -apple-system, sans-serif',
++    body: '"Geist Variable", "Geist", system-ui, -apple-system, sans-serif',
++  },
++  typeScale: { hero: 112, body: 30 },
++  radius: 16,
++};
++
++export const meta: SlideMeta = {
++  title: 'Product Launch Brief',
++  createdAt: '2026-12-17T08:00:00.000Z',
++};
++
++export const transition: SlideTransition = {
++  duration: 280,
++  easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
++  enter: {
++    keyframes: [
++      { opacity: 0, transform: 'translateY(14px)' },
++      { opacity: 1, transform: 'translateY(0)' },
++    ],
++  },
++  exit: {
++    keyframes: [{ opacity: 1 }, { opacity: 0 }],
++    duration: 180,
++  },
++};
++
++const SURFACE = '#FFFFFF';
++const BORDER = 'rgba(20, 20, 19, 0.10)';
++const MUTED = '#5C5B57';
++const SUBTLE = '#F2F0EA';
++const MONO = 'ui-monospace, "SF Mono", Menlo, monospace';
++
++const CoverSlide: Page = () => (
++  <div
++    style={{
++      position: 'relative',
++      width: '100%',
++      height: '100%',
++      padding: '88px 104px',
++      display: 'flex',
++      flexDirection: 'column',
++      justifyContent: 'space-between',
++      background: 'var(--osd-bg)',
++      color: 'var(--osd-text)',
++      fontFamily: 'var(--osd-font-body)',
++      boxSizing: 'border-box',
++    }}
++  >
++    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
++      <div
++        style={{
++          display: 'inline-flex',
++          alignItems: 'center',
++          gap: 12,
++          padding: '10px 20px',
++          borderRadius: 999,
++          background: SUBTLE,
++          border: `1px solid ${BORDER}`,
++          fontFamily: MONO,
++          fontSize: 20,
++          letterSpacing: '0.06em',
++          textTransform: 'uppercase',
++          color: MUTED,
++        }}
++      >
++        Q1 Release · Executive Brief
++      </div>
++      <div style={{ fontFamily: MONO, fontSize: 20, color: MUTED }}>01 / 04</div>
++    </div>
++
++    <div style={{ maxWidth: 1460 }}>
++      <h1
++        style={{
++          margin: 0,
++          fontFamily: 'var(--osd-font-display)',
++          fontSize: 'var(--osd-size-hero)',
++          fontWeight: 700,
++          lineHeight: 0.98,
++          letterSpacing: '-0.035em',
++        }}
++      >
++        Build decks that ship as fast as your product.
++      </h1>
++      <p
++        style={{
++          margin: '36px 0 0',
++          maxWidth: 1080,
++          fontSize: 34,
++          lineHeight: 1.4,
++          color: MUTED,
++        }}
++      >
++        Double-click any headline, metric, or note to edit directly on canvas. Press Play to
++        present, or switch to Comment mode to review with teammates.
++      </p>
++    </div>
++
++    <div
++      style={{
++        display: 'grid',
++        gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
++        gap: 24,
++        borderTop: `1px solid ${BORDER}`,
++        paddingTop: 32,
++      }}
++    >
++      <div>
++        <div style={{ fontFamily: MONO, fontSize: 18, color: MUTED, textTransform: 'uppercase' }}>
++          Target Launch
++        </div>
++        <div style={{ marginTop: 8, fontSize: 28, fontWeight: 600 }}>February 18</div>
++      </div>
++      <div>
++        <div style={{ fontFamily: MONO, fontSize: 18, color: MUTED, textTransform: 'uppercase' }}>
++          Audience
++        </div>
++        <div style={{ marginTop: 8, fontSize: 28, fontWeight: 600 }}>Product &amp; GTM Leads</div>
++      </div>
++      <div>
++        <div style={{ fontFamily: MONO, fontSize: 18, color: MUTED, textTransform: 'uppercase' }}>
++          Status
++        </div>
++        <div style={{ marginTop: 8, fontSize: 28, fontWeight: 600, color: 'var(--osd-accent)' }}>
++          Ready for Review
++        </div>
++      </div>
++    </div>
++  </div>
++);
++
++const MetricsSlide: Page = () => (
++  <div
++    style={{
++      position: 'relative',
++      width: '100%',
++      height: '100%',
++      padding: '84px 104px',
++      display: 'flex',
++      flexDirection: 'column',
++      justifyContent: 'space-between',
++      background: 'var(--osd-bg)',
++      color: 'var(--osd-text)',
++      fontFamily: 'var(--osd-font-body)',
++      boxSizing: 'border-box',
++    }}
++  >
++    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
++      <div
++        style={{
++          fontFamily: MONO,
++          fontSize: 20,
++          letterSpacing: '0.08em',
++          textTransform: 'uppercase',
++          color: 'var(--osd-accent)',
++          fontWeight: 600,
++        }}
++      >
++        Traction &amp; Impact
++      </div>
++      <div style={{ fontFamily: MONO, fontSize: 20, color: MUTED }}>02 / 04</div>
++    </div>
++
++    <div>
++      <h2
++        style={{
++          margin: 0,
++          fontFamily: 'var(--osd-font-display)',
++          fontSize: 72,
++          fontWeight: 700,
++          lineHeight: 1.06,
++          letterSpacing: '-0.03em',
++          maxWidth: 1320,
++        }}
++      >
++        Early beta teams cut deck prep time in half.
++      </h2>
++      <p style={{ margin: '20px 0 0', fontSize: 28, color: MUTED, maxWidth: 1020 }}>
++        Measured across 48 design, engineering, and executive reviews during our four-week pilot.
++      </p>
++    </div>
++
++    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 28 }}>
++      <div
++        style={{
++          padding: 40,
++          borderRadius: 'var(--osd-radius)',
++          background: SURFACE,
++          border: `1px solid ${BORDER}`,
++        }}
++      >
++        <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: '-0.04em', lineHeight: 1 }}>
++          2.4x
++        </div>
++        <div style={{ marginTop: 18, fontSize: 28, fontWeight: 600 }}>Faster iteration</div>
++        <p style={{ margin: '10px 0 0', fontSize: 22, lineHeight: 1.45, color: MUTED }}>
++          Live canvas edits and reusable tokens replace manual slide reformatting.
++        </p>
++      </div>
++
++      <div
++        style={{
++          padding: 40,
++          borderRadius: 'var(--osd-radius)',
++          background: SURFACE,
++          border: `1px solid ${BORDER}`,
++        }}
++      >
++        <div
++          style={{
++            fontSize: 84,
++            fontWeight: 700,
++            letterSpacing: '-0.04em',
++            lineHeight: 1,
++            color: 'var(--osd-accent)',
++          }}
++        >
++          94%
++        </div>
++        <div style={{ marginTop: 18, fontSize: 28, fontWeight: 600 }}>Review completion</div>
++        <p style={{ margin: '10px 0 0', fontSize: 22, lineHeight: 1.45, color: MUTED }}>
++          Pinned comments keep feedback anchored to exact headlines and charts.
++        </p>
++      </div>
++
++      <div
++        style={{
++          padding: 40,
++          borderRadius: 'var(--osd-radius)',
++          background: SURFACE,
++          border: `1px solid ${BORDER}`,
++        }}
++      >
++        <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: '-0.04em', lineHeight: 1 }}>
++          0 ms
++        </div>
++        <div style={{ marginTop: 18, fontSize: 28, fontWeight: 600 }}>Offline presenter lag</div>
++        <p style={{ margin: '10px 0 0', fontSize: 22, lineHeight: 1.45, color: MUTED }}>
++          Every deck runs locally on your Mac with instant slide transitions.
++        </p>
++      </div>
++    </div>
++  </div>
++);
++
++const RolloutSlide: Page = () => (
++  <div
++    style={{
++      position: 'relative',
++      width: '100%',
++      height: '100%',
++      padding: '84px 104px',
++      display: 'flex',
++      flexDirection: 'column',
++      justifyContent: 'space-between',
++      background: 'var(--osd-bg)',
++      color: 'var(--osd-text)',
++      fontFamily: 'var(--osd-font-body)',
++      boxSizing: 'border-box',
++    }}
++  >
++    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
++      <div
++        style={{
++          fontFamily: MONO,
++          fontSize: 20,
++          letterSpacing: '0.08em',
++          textTransform: 'uppercase',
++          color: 'var(--osd-accent)',
++          fontWeight: 600,
++        }}
++      >
++        Rollout Plan
++      </div>
++      <div style={{ fontFamily: MONO, fontSize: 20, color: MUTED }}>03 / 04</div>
++    </div>
++
++    <h2
++      style={{
++        margin: 0,
++        fontFamily: 'var(--osd-font-display)',
++        fontSize: 68,
++        fontWeight: 700,
++        lineHeight: 1.06,
++        letterSpacing: '-0.03em',
++      }}
++    >
++      Three milestones to general availability.
++    </h2>
++
++    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 28 }}>
++      <div
++        style={{
++          padding: 36,
++          borderRadius: 'var(--osd-radius)',
++          background: SURFACE,
++          border: `1px solid ${BORDER}`,
++          display: 'flex',
++          flexDirection: 'column',
++          gap: 16,
++        }}
++      >
++        <div style={{ fontFamily: MONO, fontSize: 20, color: 'var(--osd-accent)', fontWeight: 600 }}>
++          PHASE 01 · WEEK 1
++        </div>
++        <div style={{ fontSize: 32, fontWeight: 700, letterSpacing: '-0.02em' }}>
++          Design &amp; Copy Freeze
++        </div>
++        <p style={{ margin: 0, fontSize: 23, lineHeight: 1.5, color: MUTED }}>
++          Finalize keynote narrative, tighten customer quotes, and lock visual tokens across slides.
++        </p>
++      </div>
++
++      <div
++        style={{
++          padding: 36,
++          borderRadius: 'var(--osd-radius)',
++          background: SURFACE,
++          border: `1px solid ${BORDER}`,
++          display: 'flex',
++          flexDirection: 'column',
++          gap: 16,
++        }}
++      >
++        <div style={{ fontFamily: MONO, fontSize: 20, color: 'var(--osd-accent)', fontWeight: 600 }}>
++          PHASE 02 · WEEK 2
++        </div>
++        <div style={{ fontSize: 32, fontWeight: 700, letterSpacing: '-0.02em' }}>
++          Dry Run &amp; QA Pass
++        </div>
++        <p style={{ margin: 0, fontSize: 23, lineHeight: 1.5, color: MUTED }}>
++          Rehearse full presentation flow, verify speaker notes, and resolve every open comment.
++        </p>
++      </div>
++
++      <div
++        style={{
++          padding: 36,
++          borderRadius: 'var(--osd-radius)',
++          background: SURFACE,
++          border: `1px solid ${BORDER}`,
++          display: 'flex',
++          flexDirection: 'column',
++          gap: 16,
++        }}
++      >
++        <div style={{ fontFamily: MONO, fontSize: 20, color: 'var(--osd-accent)', fontWeight: 600 }}>
++          PHASE 03 · WEEK 3
++        </div>
++        <div style={{ fontSize: 32, fontWeight: 700, letterSpacing: '-0.02em' }}>
++          Launch &amp; Distribution
++        </div>
++        <p style={{ margin: 0, fontSize: 23, lineHeight: 1.5, color: MUTED }}>
++          Present live, export standalone HTML or PDF leave-behinds, and share the recap deck.
++        </p>
++      </div>
++    </div>
++  </div>
++);
++
++const NextStepsSlide: Page = () => (
++  <div
++    style={{
++      position: 'relative',
++      width: '100%',
++      height: '100%',
++      padding: '88px 104px',
++      display: 'flex',
++      flexDirection: 'column',
++      justifyContent: 'space-between',
++      background: 'var(--osd-bg)',
++      color: 'var(--osd-text)',
++      fontFamily: 'var(--osd-font-body)',
++      boxSizing: 'border-box',
++    }}
++  >
++    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
++      <div
++        style={{
++          fontFamily: MONO,
++          fontSize: 20,
++          letterSpacing: '0.08em',
++          textTransform: 'uppercase',
++          color: 'var(--osd-accent)',
++          fontWeight: 600,
++        }}
++      >
++        Decisions &amp; Next Steps
++      </div>
++      <div style={{ fontFamily: MONO, fontSize: 20, color: MUTED }}>04 / 04</div>
++    </div>
++
++    <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 1fr', gap: 56, alignItems: 'center' }}>
++      <div>
++        <h2
++          style={{
++            margin: 0,
++            fontFamily: 'var(--osd-font-display)',
++            fontSize: 76,
++            fontWeight: 700,
++            lineHeight: 1.04,
++            letterSpacing: '-0.03em',
++          }}
++        >
++          Ready to sign off on the launch story.
++        </h2>
++        <p style={{ margin: '28px 0 0', fontSize: 28, lineHeight: 1.45, color: MUTED }}>
++          Leave comments directly on any slide element or adjust copy and colors before tomorrow’s
++          rehearsal.
++        </p>
++      </div>
++
++      <div
++        style={{
++          padding: 40,
++          borderRadius: 'var(--osd-radius)',
++          background: SURFACE,
++          border: `1px solid ${BORDER}`,
++          display: 'flex',
++          flexDirection: 'column',
++          gap: 24,
++        }}
++      >
++        <div style={{ borderBottom: `1px solid ${BORDER}`, paddingBottom: 20 }}>
++          <div style={{ fontFamily: MONO, fontSize: 17, color: MUTED }}>01 · PRODUCT</div>
++          <div style={{ marginTop: 6, fontSize: 26, fontWeight: 600 }}>
++            Confirm headline metrics with analytics
++          </div>
++        </div>
++        <div style={{ borderBottom: `1px solid ${BORDER}`, paddingBottom: 20 }}>
++          <div style={{ fontFamily: MONO, fontSize: 17, color: MUTED }}>02 · DESIGN</div>
++          <div style={{ marginTop: 6, fontSize: 26, fontWeight: 600 }}>
++            Approve light &amp; dark theme contrast
++          </div>
++        </div>
++        <div>
++          <div style={{ fontFamily: MONO, fontSize: 17, color: MUTED }}>03 · GTM</div>
++          <div style={{ marginTop: 6, fontSize: 26, fontWeight: 600 }}>
++            Export PDF leave-behind for partner briefing
++          </div>
++        </div>
++      </div>
++    </div>
++
++    <div style={{ fontFamily: MONO, fontSize: 20, color: MUTED }}>
++      Edit freely · All changes save locally on this Mac
++    </div>
++  </div>
++);
++
++export const notes: (string | undefined)[] = [
++  'Welcome everyone. Frame the goal of the launch brief in 60 seconds before walking through pilot metrics.',
++  'Highlight the 2.4x iteration speed and 94% review completion from the four-week pilot.',
++  'Walk through the three weekly milestones and call out any open dependencies.',
++  'Collect final sign-off items and assign owners before tomorrow’s rehearsal.',
++];
++
++export default [CoverSlide, MetricsSlide, RolloutSlide, NextStepsSlide];
+diff --git a/packages/core/src/app/app.tsx b/packages/core/src/app/app.tsx
+index fc7d7f2..21d3329 100644
+--- a/packages/core/src/app/app.tsx
++++ b/packages/core/src/app/app.tsx
+@@ -1,5 +1,5 @@
+ import config from 'virtual:open-slide/config';
+-import { BrowserRouter, Route, Routes } from 'react-router-dom';
++import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom';
+ import { Toaster } from './components/ui/sonner';
+ import { TooltipProvider } from './components/ui/tooltip';
+ import { WhatsNewDialog } from './components/update/whats-new-dialog';
+@@ -15,8 +15,8 @@ import { Slide } from './routes/slide';
+ import { ThemeDetailPage, ThemesGalleryPage } from './routes/themes';
+ 
+ export function App() {
+-  return (
+-    <BrowserRouter basename={import.meta.env.BASE_URL}>
++  const routes = (
++    <>
+       {/* One app-wide provider so adjacent tooltips group: after the first
+           opens, moving along a toolbar shows the rest instantly. */}
+       <TooltipProvider delay={200}>
+@@ -40,8 +40,13 @@ export function App() {
+       {import.meta.env.DEV && <WhatsNewDialog />}
+       <Toaster />
+       <DesktopBridge />
+-    </BrowserRouter>
++    </>
+   );
++
++  if (import.meta.env.DEV) {
++    return <BrowserRouter basename={import.meta.env.BASE_URL}>{routes}</BrowserRouter>;
++  }
++  return <HashRouter>{routes}</HashRouter>;
+ }
+ 
+ function NotFound() {
+diff --git a/packages/core/src/app/components/inspector/canvas-context-menu.tsx b/packages/core/src/app/components/inspector/canvas-context-menu.tsx
+index 78faf75..d7566fb 100644
+--- a/packages/core/src/app/components/inspector/canvas-context-menu.tsx
++++ b/packages/core/src/app/components/inspector/canvas-context-menu.tsx
+@@ -56,7 +56,7 @@ export function CanvasContextMenu({ children }: { children: ReactElement }) {
+   } = useInspector();
+   const { inspector: t } = useLocale();
+   const [open, setOpen] = useState(false);
+-  const enabled = import.meta.env.DEV && active && !inlineEdit;
++  const enabled = active && !inlineEdit;
+ 
+   // Right-clicking an element outside the selection selects it first, so the
+   // menu always acts on what is under the pointer.
+diff --git a/packages/core/src/app/components/inspector/comment-layer.tsx b/packages/core/src/app/components/inspector/comment-layer.tsx
+index 1030821..d52b7bb 100644
+--- a/packages/core/src/app/components/inspector/comment-layer.tsx
++++ b/packages/core/src/app/components/inspector/comment-layer.tsx
+@@ -1,17 +1,24 @@
+-import { ArrowUp, Check, MessageSquare, Trash2 } from 'lucide-react';
++import { ArrowUp, Check, MessageSquare, Pencil, Sparkles, Trash2 } from 'lucide-react';
+ import {
+   type ComponentProps,
+   type CSSProperties,
++  type KeyboardEvent as ReactKeyboardEvent,
+   type ReactNode,
+   type RefObject,
+   useCallback,
+   useEffect,
+   useLayoutEffect,
++  useMemo,
+   useRef,
+   useState,
+ } from 'react';
+ import { toast } from 'sonner';
+ import { requestAgent, useAgentStatus } from '@/lib/agent/use-agent';
++import {
++  type CommentMentionPerson,
++  commentModMentionable,
++  subscribeCommentMods,
++} from '@/lib/inspector/comment-mod-hooks';
+ import { findSlideSource } from '@/lib/inspector/fiber';
+ import { useFreezeSlideMotion } from '@/lib/inspector/freeze-motion';
+ import { type Point, type Rect, rectContains } from '@/lib/inspector/geometry';
+@@ -118,10 +125,27 @@ function containerFor(rect: Rect, canvas: Canvas, slideId: string): SelectedTarg
+ }
+ 
+ export function CommentLayer() {
+-  const { commentMode, exitCommentMode, slideId, pageIndex, comments, add, update, remove, error } =
+-    useInspector();
++  const {
++    commentMode,
++    exitCommentMode,
++    slideId,
++    pageIndex,
++    comments,
++    add,
++    update,
++    reply,
++    remove,
++    error,
++  } = useInspector();
+   const t = useLocale();
+   const agent = useAgentStatus();
++  const [mentionable, setMentionable] = useState<CommentMentionPerson[]>(() =>
++    commentModMentionable(),
++  );
++  useEffect(
++    () => subscribeCommentMods(() => setMentionable(commentModMentionable())),
++    [],
++  );
+   useFreezeSlideMotion(commentMode ? 'comment' : null);
+   const overlayRef = useRef<HTMLDivElement>(null);
+   const gestureRef = useRef<Gesture | null>(null);
+@@ -396,9 +420,18 @@ export function CommentLayer() {
+               h: Math.round(draft.rect.height),
+             }
+           : undefined;
++      const targetText = (target.anchor.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 240);
+       try {
+-        await add({ line: target.line, column: target.column, text, rect, page: pageIndex });
++        const created = await add({
++          line: target.line,
++          column: target.column,
++          text,
++          rect,
++          page: pageIndex,
++          ...(targetText ? { targetText } : {}),
++        });
+         setDraft(null);
++        if (created) setOpenId(created.id);
+       } catch (err) {
+         toast.error(`${t.inspector.commentAddFailed} ${String((err as Error).message ?? err)}`);
+       }
+@@ -410,7 +443,6 @@ export function CommentLayer() {
+     async (id: string, text: string) => {
+       try {
+         await update(id, text);
+-        setOpenId(null);
+       } catch (err) {
+         toast.error(`${t.inspector.commentUpdateFailed} ${String((err as Error).message ?? err)}`);
+       }
+@@ -418,6 +450,24 @@ export function CommentLayer() {
+     [update, t],
+   );
+ 
++  const handleReply = useCallback(
++    async (comment: SlideComment, text: string) => {
++      const canvas = readCanvas();
++      const anchor = comment.target
++        ? canvas?.root.querySelector<HTMLElement>(
++            `[data-slide-loc="${comment.target.line}:${comment.target.column}"]`,
++          )
++        : null;
++      const targetText = (anchor?.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 240);
++      try {
++        await reply(comment.id, text, targetText || undefined);
++      } catch (err) {
++        toast.error(`${t.inspector.commentUpdateFailed} ${String((err as Error).message ?? err)}`);
++      }
++    },
++    [reply, t],
++  );
++
+   const handleRemove = useCallback(
+     async (id: string) => {
+       try {
+@@ -474,7 +524,9 @@ export function CommentLayer() {
+             }}
+             onHover={(hovering) => setHoverId(hovering ? comment.id : null)}
+             onSave={(text) => handleUpdate(comment.id, text)}
++            onReply={(text) => handleReply(comment, text)}
+             onRemove={() => handleRemove(comment.id)}
++            mentionable={mentionable}
+           />
+         );
+       })}
+@@ -485,12 +537,21 @@ export function CommentLayer() {
+           anchor={pinRect(layout.draftFrame)}
+           bounds={bounds}
+           onSubmit={submit}
++          mentionable={mentionable}
+         />
+       )}
+       <div className="absolute inset-x-0 bottom-3 flex justify-center">
+         <IslandHint
+           contentKey={
+-            error ? 'error' : count === 0 ? 'empty' : agent.connected ? 'count-agent' : 'count'
++            error
++              ? 'error'
++              : count === 0
++                ? 'empty'
++                : !import.meta.env.DEV
++                  ? 'count-local'
++                  : agent.connected
++                    ? 'count-agent'
++                    : 'count'
+           }
+           tone={error ? 'error' : 'default'}
+         >
+@@ -498,6 +559,14 @@ export function CommentLayer() {
+             error
+           ) : count === 0 ? (
+             t.inspector.commentEmptyHint
++          ) : !import.meta.env.DEV ? (
++            <>
++              <CommentCountLabel count={count} />
++              <span aria-hidden className="mx-1.5">
++                ·
++              </span>
++              Saved on this Mac
++            </>
+           ) : agent.connected ? (
+             <>
+               <CommentCountLabel count={count} />
+@@ -713,7 +782,9 @@ function CommentPin({
+   onToggle,
+   onHover,
+   onSave,
++  onReply,
+   onRemove,
++  mentionable,
+ }: {
+   comment: SlideComment;
+   frame: ScreenRect;
+@@ -725,18 +796,21 @@ function CommentPin({
+   onToggle: () => void;
+   onHover: (hovering: boolean) => void;
+   onSave: (text: string) => Promise<void>;
++  onReply: (text: string) => Promise<void>;
+   onRemove: () => void;
++  mentionable: readonly CommentMentionPerson[];
+ }) {
+   const t = useLocale();
+   const lit = open || hovered;
+   const [cardRef, cardSize] = useMeasuredSize(
+-    { width: 288, height: 120 },
++    { width: 312, height: 160 },
+     open ? 'editor' : hovered ? 'preview' : null,
+   );
+   const card = placeBeside(anchor, cardSize, bounds);
+   const meta = `${format(t.inspector.commentLineLabel, { n: comment.line })}${
+     region ? ` · ${t.inspector.commentRegionLabel}` : ''
+   }`;
++  const replyCount = comment.replies?.length ?? 0;
+   return (
+     <>
+       {(lit || region) && (
+@@ -759,7 +833,7 @@ function CommentPin({
+         onFocus={() => onHover(true)}
+         onBlur={() => onHover(false)}
+       >
+-        <MessageSquare className="size-3" />
++        {replyCount > 0 ? <span>{replyCount + 1}</span> : <MessageSquare className="size-3" />}
+       </Pin>
+       {open ? (
+         <CommentEditor
+@@ -767,9 +841,11 @@ function CommentPin({
+           cardRef={cardRef}
+           style={card}
+           meta={meta}
+-          note={comment.note}
++          comment={comment}
+           onSave={onSave}
++          onReply={onReply}
+           onRemove={onRemove}
++          mentionable={mentionable}
+         />
+       ) : (
+         hovered && (
+@@ -783,7 +859,7 @@ function CommentPin({
+               {meta}
+             </div>
+             <p className="px-3 pt-1 pb-3 leading-relaxed break-words whitespace-pre-wrap">
+-              {comment.note}
++              <CommentRichText text={comment.note} mentionable={mentionable} />
+             </p>
+           </div>
+         )
+@@ -792,70 +868,428 @@ function CommentPin({
+   );
+ }
+ 
++type MentionQuery = { start: number; end: number; query: string };
++
++function findMentionQuery(text: string, caret: number): MentionQuery | null {
++  const before = text.slice(0, caret);
++  const match = /(?:^|[\s([{"'])@([^\s@]*)$/.exec(before);
++  if (!match) return null;
++  const query = match[1] ?? '';
++  const start = caret - query.length - 1;
++  return { start, end: caret, query };
++}
++
++function CommentRichText({
++  text,
++  mentionable,
++}: {
++  text: string;
++  mentionable: readonly CommentMentionPerson[];
++}) {
++  const names = useMemo(
++    () =>
++      [...mentionable]
++        .map((p) => p.name.trim())
++        .filter(Boolean)
++        .sort((a, b) => b.length - a.length),
++    [mentionable],
++  );
++  if (names.length === 0 && !text.includes('@')) return <>{text}</>;
++  const escaped = names.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
++  const pattern =
++    escaped.length > 0
++      ? new RegExp(`(@(?:${escaped.join('|')}|[A-Za-z][\\w-]{1,24}))(?=\\b|\\s|$|[.,!?;:)])`, 'gi')
++      : /(@[A-Za-z][\w-]{1,24})(?=\b|\s|$|[.,!?;:)])/g;
++  const parts = text.split(pattern);
++  return (
++    <>
++      {parts.map((part, idx) =>
++        part.startsWith('@') ? (
++          <span
++            key={idx}
++            data-comment-mention
++            className="inline-block rounded-[4px] bg-brand/12 px-1 py-px font-medium text-brand"
++          >
++            {part}
++          </span>
++        ) : (
++          <span key={idx}>{part}</span>
++        ),
++      )}
++    </>
++  );
++}
++
++function AvatarBadge({ author, isAgent }: { author: string; isAgent?: boolean }) {
++  const letter = (author.trim()[0] ?? 'Y').toUpperCase();
++  return (
++    <span
++      aria-hidden
++      className={cn(
++        'flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold',
++        isAgent
++          ? 'bg-brand/15 text-brand ring-1 ring-brand/30'
++          : 'bg-muted text-foreground ring-1 ring-border/70',
++      )}
++    >
++      {isAgent ? <Sparkles className="size-2.5" /> : letter}
++    </span>
++  );
++}
++
++function MentionTextarea({
++  ref,
++  value,
++  onChange,
++  onSubmit,
++  mentionable,
++  placeholder,
++  disabled,
++  className,
++}: {
++  ref: RefObject<HTMLTextAreaElement | null>;
++  value: string;
++  onChange: (next: string) => void;
++  onSubmit: () => void;
++  mentionable: readonly CommentMentionPerson[];
++  placeholder?: string;
++  disabled?: boolean;
++  className?: string;
++}) {
++  const [caret, setCaret] = useState(value.length);
++  const [selectedIndex, setSelectedIndex] = useState(0);
++  const [dismissedAt, setDismissedAt] = useState<number | null>(null);
++
++  const query = useMemo(
++    () => (mentionable.length > 0 ? findMentionQuery(value, caret) : null),
++    [mentionable.length, value, caret],
++  );
++  const matches = useMemo(() => {
++    if (!query || dismissedAt === query.start) return [];
++    const needle = query.query.toLowerCase();
++    return mentionable.filter(
++      (person) =>
++        person.name.toLowerCase().includes(needle) || person.handle.toLowerCase().includes(needle),
++    );
++  }, [query, dismissedAt, mentionable]);
++
++  const activeIndex = matches.length > 0 ? Math.min(selectedIndex, matches.length - 1) : 0;
++
++  const insertPerson = useCallback(
++    (person: CommentMentionPerson) => {
++      if (!query) return;
++      const before = value.slice(0, query.start);
++      const after = value.slice(query.end);
++      const inserted = `@${person.name} `;
++      const next = `${before}${inserted}${after}`;
++      const nextCaret = before.length + inserted.length;
++      onChange(next);
++      setCaret(nextCaret);
++      setDismissedAt(null);
++      setSelectedIndex(0);
++      queueMicrotask(() => {
++        const node = ref.current;
++        if (node) {
++          node.focus({ preventScroll: true });
++          node.setSelectionRange(nextCaret, nextCaret);
++        }
++      });
++    },
++    [query, value, onChange, ref],
++  );
++
++  const handleKeyDown = (event: ReactKeyboardEvent<HTMLTextAreaElement>) => {
++    if (event.nativeEvent.isComposing) return;
++    if (matches.length > 0) {
++      if (event.key === 'ArrowDown') {
++        event.preventDefault();
++        setSelectedIndex((idx) => (idx + 1) % matches.length);
++        return;
++      }
++      if (event.key === 'ArrowUp') {
++        event.preventDefault();
++        setSelectedIndex((idx) => (idx - 1 + matches.length) % matches.length);
++        return;
++      }
++      if (event.key === 'Enter' || event.key === 'Tab') {
++        if (!event.metaKey && !event.ctrlKey) {
++          event.preventDefault();
++          insertPerson(matches[activeIndex]);
++          return;
++        }
++      }
++      if (event.key === 'Escape') {
++        event.preventDefault();
++        event.stopPropagation();
++        if (query) setDismissedAt(query.start);
++        return;
++      }
++    }
++    if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) {
++      event.preventDefault();
++      onSubmit();
++    }
++  };
++
++  return (
++    <div className="relative">
++      {matches.length > 0 && (
++        <div
++          role="listbox"
++          aria-label="Mention assistant"
++          data-comment-mention-menu
++          className="absolute right-2 bottom-full left-2 z-50 mb-1 overflow-hidden rounded-[8px] border border-border/80 bg-popover p-1 shadow-overlay backdrop-blur-xl"
++        >
++          {matches.map((person, idx) => (
++            <button
++              key={person.id}
++              type="button"
++              role="option"
++              aria-selected={idx === activeIndex}
++              data-mention-option={person.handle}
++              onMouseDown={(event) => {
++                event.preventDefault();
++                insertPerson(person);
++              }}
++              className={cn(
++                'flex w-full items-center gap-2 rounded-[6px] px-2 py-1.5 text-left text-[12px] transition-colors',
++                idx === activeIndex ? 'bg-brand/12 text-foreground' : 'hover:bg-muted/70',
++              )}
++            >
++              <AvatarBadge author={person.name} isAgent />
++              <span className="font-medium text-foreground">@{person.name}</span>
++              <span className="ml-auto font-mono text-[10px] text-muted-foreground">Assistant</span>
++            </button>
++          ))}
++        </div>
++      )}
++      <textarea
++        ref={ref}
++        rows={2}
++        value={value}
++        disabled={disabled}
++        placeholder={placeholder}
++        onChange={(event) => {
++          onChange(event.target.value);
++          setCaret(event.target.selectionStart ?? event.target.value.length);
++          setDismissedAt(null);
++          setSelectedIndex(0);
++        }}
++        onClick={(event) => setCaret(event.currentTarget.selectionStart ?? value.length)}
++        onKeyUp={(event) => setCaret(event.currentTarget.selectionStart ?? value.length)}
++        onKeyDown={handleKeyDown}
++        className={cn(
++          'field-sizing-content block max-h-40 min-h-[2.75rem] w-full resize-none bg-transparent px-3 pt-2 pb-1 text-[12.5px] leading-[1.5] text-foreground outline-none',
++          'placeholder:text-muted-foreground/60 disabled:opacity-60',
++          className,
++        )}
++      />
++    </div>
++  );
++}
++
+ function CommentEditor({
+   cardRef,
+   style,
+   meta,
+-  note,
++  comment,
+   onSave,
++  onReply,
+   onRemove,
++  mentionable,
+ }: {
+   cardRef: RefObject<HTMLDivElement | null>;
+   style: { left: number; top: number };
+   meta: string;
+-  note: string;
++  comment: SlideComment;
+   onSave: (text: string) => Promise<void>;
++  onReply: (text: string) => Promise<void>;
+   onRemove: () => void;
++  mentionable: readonly CommentMentionPerson[];
+ }) {
+   const t = useLocale();
+-  const [text, setText] = useState(note);
++  const [editing, setEditing] = useState(false);
++  const [editText, setEditText] = useState(comment.note);
++  const [replyText, setReplyText] = useState('');
+   const [saving, setSaving] = useState(false);
+-  const textareaRef = useRef<HTMLTextAreaElement>(null);
+-  const dirty = text.trim() !== note && text.trim() !== '';
++  const editRef = useRef<HTMLTextAreaElement>(null);
++  const replyRef = useRef<HTMLTextAreaElement>(null);
++  const dirty = editText.trim() !== comment.note && editText.trim() !== '';
+ 
+   useEffect(() => {
+-    const node = textareaRef.current;
++    setEditText(comment.note);
++  }, [comment.note]);
++
++  useEffect(() => {
++    const node = editing ? editRef.current : replyRef.current;
+     if (!node) return;
+     node.focus({ preventScroll: true });
+     node.setSelectionRange(node.value.length, node.value.length);
+-  }, []);
++  }, [editing]);
+ 
+-  const save = async () => {
++  const saveEdit = async () => {
+     if (!dirty || saving) return;
+     setSaving(true);
+     try {
+-      await onSave(text.trim());
++      await onSave(editText.trim());
++      setEditing(false);
+     } finally {
+       setSaving(false);
+     }
+   };
+ 
++  const sendReply = async () => {
++    const trimmed = replyText.trim();
++    if (!trimmed || saving) return;
++    setSaving(true);
++    try {
++      await onReply(trimmed);
++      setReplyText('');
++    } finally {
++      setSaving(false);
++    }
++  };
++
++  const replies = comment.replies ?? [];
++
+   return (
+-    <CommentCard ref={cardRef} style={style} data-comment-editor>
+-      <div className="flex h-8 items-center justify-between gap-2 pr-1.5 pl-3">
+-        <span className="truncate font-mono text-[10px] text-muted-foreground">{meta}</span>
+-        <button
+-          type="button"
+-          onClick={onRemove}
+-          disabled={saving}
+-          className="flex size-6 shrink-0 items-center justify-center rounded-[5px] text-muted-foreground transition-[color,background-color,scale] duration-150 hover:bg-muted hover:text-destructive active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+-          aria-label={t.inspector.commentDeleteAria}
+-          title={t.inspector.commentDeleteAria}
+-        >
+-          <Trash2 className="size-3.5" />
+-        </button>
++    <CommentCard ref={cardRef} style={style} data-comment-editor className="w-[312px]">
++      <div className="flex h-8 items-center justify-between gap-2 border-b border-border/60 pr-1.5 pl-3">
++        <div className="flex min-w-0 items-center gap-1.5">
++          <AvatarBadge author={comment.author ?? 'You'} />
++          <span className="truncate text-[11.5px] font-medium text-foreground">
++            {comment.author ?? 'You'}
++          </span>
++          <span className="truncate font-mono text-[10px] text-muted-foreground">· {meta}</span>
++        </div>
++        <div className="flex items-center gap-0.5">
++          <button
++            type="button"
++            onClick={() => setEditing((v) => !v)}
++            disabled={saving}
++            className="flex size-6 shrink-0 items-center justify-center rounded-[5px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
++            aria-label={t.common.rename}
++            title="Edit comment"
++          >
++            <Pencil className="size-3" />
++          </button>
++          <button
++            type="button"
++            onClick={onRemove}
++            disabled={saving}
++            className="flex size-6 shrink-0 items-center justify-center rounded-[5px] text-muted-foreground transition-[color,background-color,scale] duration-150 hover:bg-muted hover:text-destructive active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
++            aria-label={t.inspector.commentDeleteAria}
++            title={t.inspector.commentDeleteAria}
++          >
++            <Trash2 className="size-3.5" />
++          </button>
++        </div>
+       </div>
+-      <CommentTextarea
+-        ref={textareaRef}
+-        value={text}
+-        disabled={saving}
+-        onChange={(event) => setText(event.target.value)}
+-        onSubmit={save}
+-        className="pt-0"
+-      />
+-      <CommentCardFooter>
+-        <SendButton icon={Check} label={t.common.save} onClick={save} disabled={saving || !dirty} />
+-      </CommentCardFooter>
++
++      <div className="max-h-64 overflow-y-auto">
++        {editing ? (
++          <div>
++            <MentionTextarea
++              ref={editRef}
++              value={editText}
++              disabled={saving}
++              onChange={setEditText}
++              onSubmit={saveEdit}
++              mentionable={mentionable}
++            />
++            <CommentCardFooter>
++              <div className="flex items-center gap-1.5">
++                <button
++                  type="button"
++                  onClick={() => {
++                    setEditText(comment.note);
++                    setEditing(false);
++                  }}
++                  className="rounded px-2 py-1 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground"
++                >
++                  {t.common.cancel}
++                </button>
++                <SendButton
++                  icon={Check}
++                  label={t.common.save}
++                  onClick={saveEdit}
++                  disabled={saving || !dirty}
++                />
++              </div>
++            </CommentCardFooter>
++          </div>
++        ) : (
++          <p
++            data-comment-root-body
++            className="px-3 py-2.5 text-[12.5px] leading-[1.5] break-words whitespace-pre-wrap text-foreground"
++          >
++            <CommentRichText text={comment.note} mentionable={mentionable} />
++          </p>
++        )}
++
++        {replies.length > 0 && (
++          <div className="divide-y divide-border/50 border-t border-border/60">
++            {replies.map((entry) => (
++              <div
++                key={entry.id}
++                data-comment-reply
++                data-agent-reply={entry.isAgent ? 'true' : undefined}
++                data-pending-reply={entry.pending ? 'true' : undefined}
++                className={cn('px-3 py-2.5', entry.isAgent && 'bg-brand/[0.03]')}
++              >
++                <div className="mb-1 flex items-center gap-1.5">
++                  <AvatarBadge author={entry.author} isAgent={entry.isAgent} />
++                  <span className="text-[11.5px] font-medium text-foreground">{entry.author}</span>
++                  {entry.isAgent && (
++                    <span className="rounded-[4px] bg-brand/10 px-1.5 py-px font-mono text-[9.5px] font-medium text-brand">
++                      Assistant
++                    </span>
++                  )}
++                </div>
++                <p
++                  className={cn(
++                    'pl-6.5 text-[12.5px] leading-[1.5] break-words whitespace-pre-wrap',
++                    entry.pending ? 'italic text-muted-foreground' : 'text-foreground/90',
++                  )}
++                >
++                  {entry.pending ? (
++                    entry.text
++                  ) : (
++                    <CommentRichText text={entry.text} mentionable={mentionable} />
++                  )}
++                </p>
++              </div>
++            ))}
++          </div>
++        )}
++      </div>
++
++      {!editing && (
++        <div className="border-t border-border/60">
++          <MentionTextarea
++            ref={replyRef}
++            value={replyText}
++            disabled={saving}
++            onChange={setReplyText}
++            onSubmit={sendReply}
++            mentionable={mentionable}
++            placeholder={
++              mentionable.length > 0
++                ? `Reply or tag @${mentionable[0].name}…`
++                : 'Reply…'
++            }
++            className="min-h-[2.4rem] pt-2"
++          />
++          <CommentCardFooter>
++            <SendButton
++              icon={ArrowUp}
++              label="Reply"
++              onClick={sendReply}
++              disabled={saving || !replyText.trim()}
++            />
++          </CommentCardFooter>
++        </div>
++      )}
+     </CommentCard>
+   );
+ }
+@@ -866,18 +1300,20 @@ function Composer({
+   anchor,
+   bounds,
+   onSubmit,
++  mentionable,
+ }: {
+   frame: ScreenRect;
+   region: boolean;
+   anchor: ScreenRect;
+   bounds: Size;
+   onSubmit: (text: string) => Promise<void>;
++  mentionable: readonly CommentMentionPerson[];
+ }) {
+   const t = useLocale();
+   const [text, setText] = useState('');
+   const [submitting, setSubmitting] = useState(false);
+   const textareaRef = useRef<HTMLTextAreaElement>(null);
+-  const [cardRef, cardSize] = useMeasuredSize({ width: 288, height: 112 });
++  const [cardRef, cardSize] = useMeasuredSize({ width: 312, height: 118 });
+   const card = placeBeside(anchor, cardSize, bounds);
+ 
+   useEffect(() => {
+@@ -901,14 +1337,19 @@ function Composer({
+       <Pin anchor={anchor} lit aria-hidden tabIndex={-1}>
+         <MessageSquare className="size-3" />
+       </Pin>
+-      <CommentCard ref={cardRef} style={card} data-comment-composer>
+-        <CommentTextarea
++      <CommentCard ref={cardRef} style={card} data-comment-composer className="w-[312px]">
++        <MentionTextarea
+           ref={textareaRef}
+           value={text}
+           disabled={submitting}
+-          onChange={(event) => setText(event.target.value)}
++          onChange={setText}
+           onSubmit={post}
+-          placeholder={t.inspector.commentPlaceholder}
++          mentionable={mentionable}
++          placeholder={
++            mentionable.length > 0
++              ? `Add a comment… (type @${mentionable[0].name})`
++              : t.inspector.commentPlaceholder
++          }
+         />
+         <CommentCardFooter>
+           <SendButton
+@@ -940,34 +1381,6 @@ function CommentCard({
+   );
+ }
+ 
+-function CommentTextarea({
+-  onSubmit,
+-  className,
+-  ...props
+-}: Omit<ComponentProps<'textarea'>, 'onSubmit'> & {
+-  ref: RefObject<HTMLTextAreaElement | null>;
+-  onSubmit: () => void;
+-}) {
+-  return (
+-    <textarea
+-      rows={2}
+-      {...props}
+-      onKeyDown={(event) => {
+-        if (event.nativeEvent.isComposing) return;
+-        if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) {
+-          event.preventDefault();
+-          onSubmit();
+-        }
+-      }}
+-      className={cn(
+-        'field-sizing-content block max-h-40 min-h-[3.25rem] w-full resize-none bg-transparent px-3 pt-2.5 pb-1 text-[12.5px] leading-[1.5] text-foreground outline-none',
+-        'placeholder:text-muted-foreground/60 disabled:opacity-60',
+-        className,
+-      )}
+-    />
+-  );
+-}
+-
+ function CommentCardFooter({ children }: { children: ReactNode }) {
+   return (
+     <div className="flex items-center justify-between gap-2 px-2 pt-0.5 pb-2 pl-3">
+diff --git a/packages/core/src/app/components/inspector/inline-text-editor.tsx b/packages/core/src/app/components/inspector/inline-text-editor.tsx
+index db1929a..790c838 100644
+--- a/packages/core/src/app/components/inspector/inline-text-editor.tsx
++++ b/packages/core/src/app/components/inspector/inline-text-editor.tsx
+@@ -124,7 +124,6 @@ export function InlineEditLayer() {
+     };
+   }, [inlineEdit, stopInlineEdit]);
+ 
+-  if (import.meta.env.PROD) return null;
+   return (
+     <div ref={layerRef} data-inspector-ui className="pointer-events-none absolute inset-0 z-30">
+       {inlineEdit && (
+diff --git a/packages/core/src/app/components/inspector/insert-toolbar.tsx b/packages/core/src/app/components/inspector/insert-toolbar.tsx
+index be6903d..03a9454 100644
+--- a/packages/core/src/app/components/inspector/insert-toolbar.tsx
++++ b/packages/core/src/app/components/inspector/insert-toolbar.tsx
+@@ -25,7 +25,7 @@ export function InsertToolbar() {
+   const { insertText, insertShape } = structure;
+ 
+   useEffect(() => {
+-    if (import.meta.env.PROD || !active || committing || inlineEdit) return;
++    if (!active || committing || inlineEdit) return;
+     const onKey = (event: KeyboardEvent) => {
+       if (
+         event.defaultPrevented ||
+@@ -47,7 +47,7 @@ export function InsertToolbar() {
+     return () => window.removeEventListener('keydown', onKey);
+   }, [active, committing, inlineEdit, insertText, insertShape]);
+ 
+-  if (import.meta.env.PROD || !active) return null;
++  if (!active) return null;
+ 
+   const shapes: { kind: ShapeKind; label: string; icon: typeof Square; shortcut?: string }[] = [
+     { kind: 'rect', label: t.shapeRectangle, icon: Square, shortcut: 'R' },
+@@ -102,21 +102,23 @@ export function InsertToolbar() {
+           </DropdownMenuGroup>
+         </DropdownMenuContent>
+       </DropdownMenu>
+-      <IconTooltip label={t.insertImage}>
+-        <TooltipTrigger
+-          render={
+-            <Button
+-              size="sm"
+-              variant="ghost"
+-              aria-label={t.insertImage}
+-              onClick={() => setPicking(true)}
+-            />
+-          }
+-        >
+-          <ImageIcon className="size-3.5" />
+-          <span className={label}>{t.elementImage}</span>
+-        </TooltipTrigger>
+-      </IconTooltip>
++      {import.meta.env.DEV && (
++        <IconTooltip label={t.insertImage}>
++          <TooltipTrigger
++            render={
++              <Button
++                size="sm"
++                variant="ghost"
++                aria-label={t.insertImage}
++                onClick={() => setPicking(true)}
++              />
++            }
++          >
++            <ImageIcon className="size-3.5" />
++            <span className={label}>{t.elementImage}</span>
++          </TooltipTrigger>
++        </IconTooltip>
++      )}
+       {picking && (
+         <AssetPickerDialog
+           slideId={slideId}
+diff --git a/packages/core/src/app/components/inspector/inspector-provider.tsx b/packages/core/src/app/components/inspector/inspector-provider.tsx
+index 937654b..71e4712 100644
+--- a/packages/core/src/app/components/inspector/inspector-provider.tsx
++++ b/packages/core/src/app/components/inspector/inspector-provider.tsx
+@@ -444,8 +444,9 @@ type InspectorCtx = {
+   cancel: () => void;
+   comments: SlideComment[];
+   error: string | null;
+-  add: (input: AddCommentInput) => Promise<void>;
++  add: (input: AddCommentInput) => Promise<SlideComment | null>;
+   update: (id: string, text: string) => Promise<void>;
++  reply: (id: string, text: string, targetText?: string) => Promise<void>;
+   remove: (id: string) => Promise<void>;
+   selection: SelectedTarget[];
+   setSelection: (targets: SelectedTarget[]) => void;
+@@ -492,6 +493,8 @@ export function useOptionalInspector(): InspectorCtx | null {
+ 
+ export function InspectorProvider({
+   slideId,
++  slideTitle,
++  totalPages,
+   pageIndex,
+   panelHidden = false,
+   onPanelOpen,
+@@ -499,6 +502,8 @@ export function InspectorProvider({
+   children,
+ }: {
+   slideId: string;
++  slideTitle?: string;
++  totalPages?: number;
+   pageIndex: number;
+   // Changes whenever the slide module reloads, which is when a written edit
+   // reaches the canvas.
+@@ -507,7 +512,7 @@ export function InspectorProvider({
+   onPanelOpen?: () => void;
+   children: ReactNode;
+ }) {
+-  const [mode, setModeState] = useState<InspectorMode>(import.meta.env.DEV ? 'edit' : 'preview');
++  const [mode, setModeState] = useState<InspectorMode>('edit');
+   const active = mode === 'edit';
+   const commentMode = mode === 'comment';
+   // Where Esc / toggling the comment tool off returns the user to.
+@@ -557,8 +562,11 @@ export function InspectorProvider({
+     [],
+   );
+   const [opsVersion, setOpsVersion] = useState(0);
+-  const { comments, error, add, update, remove } = useComments(slideId);
+-  const { applyEdit, applyBatch, restoreStructure } = useEditor(slideId);
++  const { comments, error, add, update, reply, remove } = useComments(slideId, {
++    slideTitle,
++    totalPages,
++  });
++  const { applyEdit, applyBatch, restoreStructure } = useEditor(slideId, pageIndex);
+   const history = useHistory();
+ 
+   const pendingRef = useRef<Map<string, Bucket>>(new Map());
+@@ -1414,6 +1422,22 @@ export function InspectorProvider({
+     return () => trackWrite(pendingRef, () => saveRef.current());
+   }, []);
+ 
++  useEffect(() => {
++    if (import.meta.env.DEV) return;
++    const flush = () => {
++      if (hasBufferedOps(pendingRef.current)) void commitRef.current().catch(() => {});
++    };
++    const onVis = () => {
++      if (document.visibilityState === 'hidden') flush();
++    };
++    window.addEventListener('pagehide', flush);
++    document.addEventListener('visibilitychange', onVis);
++    return () => {
++      window.removeEventListener('pagehide', flush);
++      document.removeEventListener('visibilitychange', onVis);
++    };
++  }, []);
++
+   useUnsavedSource({
+     kind: 'draft',
+     dirty: () => commitQueue.busy() || hasBufferedOps(pendingRef.current),
+@@ -1635,7 +1659,6 @@ export function InspectorProvider({
+   }, []);
+ 
+   useEffect(() => {
+-    if (import.meta.env.PROD) return;
+     const onKey = (e: KeyboardEvent) => {
+       if (
+         e.defaultPrevented ||
+@@ -1706,6 +1729,7 @@ export function InspectorProvider({
+       error,
+       add,
+       update,
++      reply,
+       remove,
+       selection,
+       setSelection,
+@@ -1749,6 +1773,7 @@ export function InspectorProvider({
+       error,
+       add,
+       update,
++      reply,
+       remove,
+       selection,
+       setSelection,
+@@ -1908,7 +1933,6 @@ function parsePercent(s: string, fallback: number): number {
+ export function InspectModeSwitcher() {
+   const t = useLocale();
+   const { mode, setMode, comments } = useInspector();
+-  if (import.meta.env.PROD) return null;
+   const items: { value: InspectorMode; label: string; shortcut: string; icon: ReactNode }[] = [
+     { value: 'preview', label: t.inspector.previewMode, shortcut: 'V', icon: <Eye /> },
+     { value: 'edit', label: t.inspector.editMode, shortcut: 'E', icon: <Pencil /> },
+@@ -1971,7 +1995,6 @@ export function InspectModeSwitcher() {
+ export function InspectPanelButton() {
+   const t = useLocale();
+   const { active, panelOpen, panelHidden, togglePanel } = useInspector();
+-  if (import.meta.env.PROD) return null;
+   const pressed = active && panelOpen && !panelHidden;
+   return (
+     <Button
+diff --git a/packages/core/src/app/components/sidebar/folder-item.tsx b/packages/core/src/app/components/sidebar/folder-item.tsx
+index 467f392..b486317 100644
+--- a/packages/core/src/app/components/sidebar/folder-item.tsx
++++ b/packages/core/src/app/components/sidebar/folder-item.tsx
+@@ -197,7 +197,7 @@ export function FolderItem({
+       onDragLeave={handleDragLeave}
+       onDrop={handleDrop}
+     >
+-      {row.kind === 'folder' && import.meta.env.DEV ? (
++      {row.kind === 'folder' ? (
+         <Popover>
+           <PopoverTrigger
+             render={
+@@ -256,14 +256,13 @@ export function FolderItem({
+         className={cn(
+           'folio ml-auto shrink-0 transition-opacity',
+           row.kind === 'folder' &&
+-            import.meta.env.DEV &&
+             'group-hover:opacity-0 group-has-[[aria-expanded=true]]:opacity-0',
+         )}
+       >
+         {pad2(count)}
+       </span>
+ 
+-      {row.kind === 'folder' && import.meta.env.DEV && (
++      {row.kind === 'folder' && (
+         <DropdownMenu>
+           <DropdownMenuTrigger
+             render={
+diff --git a/packages/core/src/app/components/sidebar/sidebar.tsx b/packages/core/src/app/components/sidebar/sidebar.tsx
+index 506f8b9..0b30103 100644
+--- a/packages/core/src/app/components/sidebar/sidebar.tsx
++++ b/packages/core/src/app/components/sidebar/sidebar.tsx
+@@ -188,22 +188,20 @@ export function Sidebar({
+ 
+       <div className="mt-5 flex h-6 items-center justify-between pr-2.5 pl-4 pb-0.5">
+         <span className="eyebrow">{t.home.folders}</span>
+-        {import.meta.env.DEV && (
+-          <button
+-            type="button"
+-            onClick={startCreating}
+-            aria-label={t.home.newFolder}
+-            title={t.home.newFolder}
+-            className={cn(
+-              'flex size-5 items-center justify-center rounded-[4px] text-muted-foreground/70 opacity-0 outline-none',
+-              'transition-[opacity,background-color,color,scale] duration-100',
+-              'hover:bg-muted hover:text-foreground active:scale-90',
+-              'group-hover/side:opacity-100 focus-visible:opacity-100 focus-visible:ring-1 focus-visible:ring-brand',
+-            )}
+-          >
+-            <Plus className="size-3.5" />
+-          </button>
+-        )}
++        <button
++          type="button"
++          onClick={startCreating}
++          aria-label={t.home.newFolder}
++          title={t.home.newFolder}
++          className={cn(
++            'flex size-5 items-center justify-center rounded-[4px] text-muted-foreground/70 opacity-0 outline-none',
++            'transition-[opacity,background-color,color,scale] duration-100',
++            'hover:bg-muted hover:text-foreground active:scale-90',
++            'group-hover/side:opacity-100 focus-visible:opacity-100 focus-visible:ring-1 focus-visible:ring-brand',
++          )}
++        >
++          <Plus className="size-3.5" />
++        </button>
+       </div>
+ 
+       <div className="flex-1 space-y-0.5 overflow-y-auto px-2 pb-2">
+@@ -230,9 +228,8 @@ export function Sidebar({
+                   'after:absolute after:inset-x-2 after:-bottom-px after:h-[2px] after:rounded-full after:bg-brand',
+                 dragId === folder.id && 'opacity-50',
+               )}
+-              draggable={import.meta.env.DEV}
++              draggable
+               onDragStart={(e) => {
+-                if (!import.meta.env.DEV) return;
+                 e.dataTransfer.setData(FOLDER_DND_MIME, folder.id);
+                 e.dataTransfer.effectAllowed = 'move';
+                 setDragId(folder.id);
+@@ -288,7 +285,7 @@ export function Sidebar({
+           );
+         })}
+ 
+-        {import.meta.env.DEV && creating && (
++        {creating && (
+           <div
+             data-folder-create
+             className="mt-1 flex items-center gap-2.5 rounded-[5px] border border-dashed border-foreground/30 bg-card px-2 py-[5px]"
+diff --git a/packages/core/src/app/components/style-panel/style-panel.tsx b/packages/core/src/app/components/style-panel/style-panel.tsx
+index 5d0bbdd..0214b90 100644
+--- a/packages/core/src/app/components/style-panel/style-panel.tsx
++++ b/packages/core/src/app/components/style-panel/style-panel.tsx
+@@ -197,7 +197,6 @@ export function DesignToggleButton({
+   onToggle: () => void;
+ }) {
+   const t = useLocale();
+-  if (import.meta.env.PROD) return null;
+   return (
+     <Button
+       size="sm"
+diff --git a/packages/core/src/app/components/style-panel/use-design.ts b/packages/core/src/app/components/style-panel/use-design.ts
+index d6e504e..cbb6820 100644
+--- a/packages/core/src/app/components/style-panel/use-design.ts
++++ b/packages/core/src/app/components/style-panel/use-design.ts
+@@ -1,5 +1,7 @@
+ import { useCallback, useEffect, useRef, useState } from 'react';
+ import type { DesignSystem } from '../../lib/design';
++import { DEFAULT_LOCAL_DESIGN, getLocalDesign, saveLocalDesign } from '../../lib/local-store';
++import { loadSlide } from '../../lib/slides';
+ 
+ type FetchedState = {
+   design: DesignSystem | null;
+@@ -28,6 +30,23 @@ export function useDesign(slideId: string): UseDesignReturn {
+   const refresh = useCallback(async () => {
+     const id = slideIdRef.current;
+     if (!id) return;
++    if (!import.meta.env.DEV) {
++      try {
++        const stored = getLocalDesign(id);
++        const mod = await loadSlide(id).catch(() => null);
++        const design = stored ?? mod?.design ?? DEFAULT_LOCAL_DESIGN;
++        setState({
++          design,
++          savedFrom: null,
++          exists: Boolean(stored || mod?.design),
++          warning: null,
++          loaded: true,
++        });
++      } catch (err) {
++        setState((s) => ({ ...s, warning: String((err as Error).message), loaded: true }));
++      }
++      return;
++    }
+     try {
+       const res = await fetch(`/__design?slideId=${encodeURIComponent(id)}`);
+       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+@@ -51,11 +70,42 @@ export function useDesign(slideId: string): UseDesignReturn {
+   useEffect(() => {
+     setState({ design: null, savedFrom: null, exists: false, warning: null, loaded: false });
+     void refresh();
+-  }, [refresh]);
++  }, [slideId, refresh]);
+ 
+   const save = useCallback(async (patch: Partial<DesignSystem>) => {
+     const id = slideIdRef.current;
+     if (!id) return { ok: false, error: 'no slide id' };
++    if (!import.meta.env.DEV) {
++      const merged: DesignSystem = {
++        ...DEFAULT_LOCAL_DESIGN,
++        ...(getLocalDesign(id) ?? {}),
++        ...patch,
++        palette: {
++          ...DEFAULT_LOCAL_DESIGN.palette,
++          ...(getLocalDesign(id)?.palette ?? {}),
++          ...(patch.palette ?? {}),
++        },
++        fonts: {
++          ...DEFAULT_LOCAL_DESIGN.fonts,
++          ...(getLocalDesign(id)?.fonts ?? {}),
++          ...(patch.fonts ?? {}),
++        },
++        typeScale: {
++          ...DEFAULT_LOCAL_DESIGN.typeScale,
++          ...(getLocalDesign(id)?.typeScale ?? {}),
++          ...(patch.typeScale ?? {}),
++        },
++      };
++      const saved = saveLocalDesign(id, merged);
++      setState((s) => ({
++        ...s,
++        design: saved,
++        savedFrom: patch,
++        exists: true,
++        warning: null,
++      }));
++      return { ok: true };
++    }
+     try {
+       const res = await fetch(`/__design?slideId=${encodeURIComponent(id)}`, {
+         method: 'PUT',
+diff --git a/packages/core/src/app/lib/__tests__/local-store.test.ts b/packages/core/src/app/lib/__tests__/local-store.test.ts
+new file mode 100644
+index 0000000..281c9b1
+--- /dev/null
++++ b/packages/core/src/app/lib/__tests__/local-store.test.ts
+@@ -0,0 +1,234 @@
++import { beforeEach, describe, expect, it, vi } from 'vitest';
++import {
++  commentModMentionable,
++  commentModPendingReplies,
++  notifyCommentPost,
++  registerCommentMod,
++} from '../inspector/comment-mod-hooks';
++import {
++  addLocalComment,
++  addLocalCommentReply,
++  addLocalPage,
++  applyLocalBatch,
++  createLocalDeck,
++  deleteLocalComment,
++  deleteLocalDeck,
++  deleteLocalPage,
++  duplicateLocalDeck,
++  duplicateLocalPage,
++  getEffectivePagePlan,
++  getEffectiveSlideIds,
++  readLocalStore,
++  writeLocalStore,
++  getLocalNote,
++  getLocalPagePatch,
++  getLocalTitleOverride,
++  hasLiveLocalComment,
++  isValidStoreData,
++  listLocalComments,
++  parseInsertedJsx,
++  renameLocalDeck,
++  reorderLocalPages,
++  resetLocalStoreForTests,
++  restoreLocalStructure,
++  saveLocalDesign,
++  saveLocalNote,
++  getLocalDesign,
++  DEFAULT_LOCAL_DESIGN,
++} from '../local-store';
++
++describe('local-store', () => {
++  beforeEach(() => {
++    resetLocalStoreForTests();
++  });
++
++  it('validates stored schema safely and rejects malformed payloads', () => {
++    expect(isValidStoreData(null)).toBe(false);
++    expect(isValidStoreData({})).toBe(false);
++    expect(isValidStoreData({ version: 2 })).toBe(false);
++  });
++
++  it('creates, renames, duplicates, and deletes local decks', () => {
++    const id = createLocalDeck(['product-launch-starter'], 'Q1 Launch');
++    expect(id).toBe('q1-launch');
++    expect(getEffectiveSlideIds(['product-launch-starter'])).toEqual([
++      'q1-launch',
++      'product-launch-starter',
++    ]);
++    expect(getEffectivePagePlan(id, 0)).toHaveLength(3);
++
++    renameLocalDeck(id, 'Q1 Launch Final');
++    expect(getLocalTitleOverride(id)).toBe('Q1 Launch Final');
++
++    const copyId = duplicateLocalDeck(id, ['product-launch-starter'], 'Q1 Launch Final', 3);
++    expect(getLocalTitleOverride(copyId)).toBe('Q1 Launch Final Copy');
++    expect(getEffectivePagePlan(copyId, 0)).toHaveLength(3);
++
++    deleteLocalDeck(id);
++    expect(getEffectiveSlideIds(['product-launch-starter'])).not.toContain(id);
++  });
++
++  it('persists page reordering, adding, duplicating, and deleting', () => {
++    const id = 'product-launch-starter';
++    const initial = getEffectivePagePlan(id, 4);
++    expect(initial.map((s) => s.pageKey)).toEqual(['src-0', 'src-1', 'src-2', 'src-3']);
++
++    reorderLocalPages(id, 4, [1, 0, 2, 3]);
++    expect(getEffectivePagePlan(id, 4).map((s) => s.pageKey)).toEqual([
++      'src-1',
++      'src-0',
++      'src-2',
++      'src-3',
++    ]);
++
++    addLocalPage(id, 4, 0);
++    const afterAdd = getEffectivePagePlan(id, 4);
++    expect(afterAdd).toHaveLength(5);
++    expect(afterAdd[1]?.kind).toBe('starter');
++
++    saveLocalNote(id, afterAdd[0].pageKey, 'Speaker cue 1');
++    duplicateLocalPage(id, 4, 0);
++    const afterDup = getEffectivePagePlan(id, 4);
++    expect(afterDup).toHaveLength(6);
++    expect(getLocalNote(id, afterDup[1].pageKey)).toBe('Speaker cue 1');
++
++    deleteLocalPage(id, 4, 1);
++    expect(getEffectivePagePlan(id, 4)).toHaveLength(5);
++  });
++
++  it('persists text, style, insert, remove, and structure undo/redo', () => {
++    const id = 'product-launch-starter';
++    const pageKey = 'src-0';
++    const batch = applyLocalBatch(id, pageKey, [
++      { line: 42, column: 6, ops: [{ kind: 'set-text', value: 'Ship faster with OpenSlide' }] },
++      { line: 42, column: 6, ops: [{ kind: 'set-style', key: 'color', value: '#2563EB' }] },
++      {
++        page: 0,
++        ops: [
++          {
++            kind: 'insert-element',
++            jsx: `<div style={{ position: 'absolute', left: 100, top: 200, fontSize: 48 }}>Hello<br />World</div>`,
++          },
++        ],
++      },
++    ]);
++
++    expect(batch.results.every((r) => r.ok)).toBe(true);
++    expect(batch.undoToken).toBeTruthy();
++    const created = batch.results[2]?.created;
++    expect(created).toBeTruthy();
++
++    const patch = getLocalPagePatch(id, pageKey);
++    expect(patch.texts['42:6']?.value).toBe('Ship faster with OpenSlide');
++    expect(patch.styles['42:6']?.color).toBe('#2563EB');
++    expect(patch.inserted).toHaveLength(1);
++    expect(patch.inserted[0]?.text).toBe('Hello\nWorld');
++    expect(patch.inserted[0]?.style.left).toBe('100px');
++
++    expect(restoreLocalStructure(id, batch.undoToken!, 'undo')).toBe(true);
++    expect(getLocalPagePatch(id, pageKey).inserted).toHaveLength(0);
++
++    expect(restoreLocalStructure(id, batch.undoToken!, 'redo')).toBe(true);
++    expect(getLocalPagePatch(id, pageKey).inserted).toHaveLength(1);
++  });
++
++  it('persists design tokens and comment threads with replies', () => {
++    const id = 'product-launch-starter';
++    saveLocalDesign(id, {
++      ...DEFAULT_LOCAL_DESIGN,
++      palette: { ...DEFAULT_LOCAL_DESIGN.palette, accent: '#E11D48' },
++    });
++    expect(getLocalDesign(id)?.palette.accent).toBe('#E11D48');
++
++    const comment = addLocalComment(id, {
++      line: 42,
++      column: 6,
++      page: 0,
++      text: 'Tighten the hero headline',
++    });
++    expect(hasLiveLocalComment(id, comment.id)).toBe(true);
++    addLocalCommentReply(id, comment.id, {
++      id: 'r1',
++      author: 'You',
++      text: 'Shortened to 6 words.',
++      ts: '2026-12-17T08:00:00Z',
++    });
++    const list = listLocalComments(id);
++    expect(list).toHaveLength(1);
++    expect(list[0]?.replies).toHaveLength(1);
++
++    deleteLocalComment(id, comment.id);
++    expect(hasLiveLocalComment(id, comment.id)).toBe(false);
++    expect(listLocalComments(id)).toHaveLength(0);
++  });
++
++  it('parses inserted shape and text JSX safely', () => {
++    const shape = parseInsertedJsx(
++      `<div style={{ position: 'absolute', left: 720, top: 390, width: 480, height: 300, backgroundColor: 'var(--osd-accent)', borderRadius: 32 }} />`,
++    );
++    expect(shape).toEqual({
++      tag: 'div',
++      text: '',
++      style: {
++        position: 'absolute',
++        left: '720px',
++        top: '390px',
++        width: '480px',
++        height: '300px',
++        backgroundColor: 'var(--osd-accent)',
++        borderRadius: '32px',
++      },
++    });
++  });
++
++  it('keeps comment mod hooks empty by default and cleanly registers opt-in mods', () => {
++    expect(commentModMentionable()).toEqual([]);
++    const received: string[] = [];
++    const unregister = registerCommentMod({
++      mentionable: () => [{ id: 'a1', handle: 'claude', name: 'Claude' }],
++      pendingReplies: (_slideId, commentId) =>
++        commentId === 'c1'
++          ? [{ id: 'p1', author: 'Claude', text: 'Thinking…', ts: '', isAgent: true, pending: true }]
++          : [],
++      onPost: (event) => received.push(event.postedText),
++    });
++    try {
++      expect(commentModMentionable()).toEqual([{ id: 'a1', handle: 'claude', name: 'Claude' }]);
++      expect(commentModPendingReplies('deck', 'c1')).toHaveLength(1);
++      notifyCommentPost({
++        slideId: 'deck',
++        slideTitle: 'Deck',
++        pageIndex: 0,
++        totalPages: 1,
++        comment: { id: 'c1', line: 10, ts: '', note: '@Claude review' },
++        postedText: '@Claude review',
++        isReply: false,
++        addReply: () => {},
++        isLive: () => true,
++      });
++      expect(received).toEqual(['@Claude review']);
++    } finally {
++      unregister();
++    }
++    expect(commentModMentionable()).toEqual([]);
++  });
++});
++
++it('retains the previous state on a full disk or stale window', () => {
++  resetLocalStoreForTests();
++  const stored = vi.fn((): string | null => null);
++  const save = vi.fn(() => { throw new Error('quota'); });
++  vi.stubGlobal('window', { localStorage: { getItem: stored, setItem: save } });
++  try {
++    const original = readLocalStore();
++    const edit = () => writeLocalStore(d => { d.titleOverrides.example = 'Draft'; });
++    expect(edit).toThrow(/Could not save/);
++    expect(readLocalStore()).toBe(original);
++    stored.mockReturnValue('different');
++    expect(edit).toThrow(/Reload/);
++    expect(save).toHaveBeenCalledTimes(1);
++    expect(readLocalStore()).toBe(original);
++  } finally {
++    vi.unstubAllGlobals();
++  }
++});
+diff --git a/packages/core/src/app/lib/folders.ts b/packages/core/src/app/lib/folders.ts
+index 32d34ef..efe14b1 100644
+--- a/packages/core/src/app/lib/folders.ts
++++ b/packages/core/src/app/lib/folders.ts
+@@ -1,14 +1,28 @@
+ import buildManifest from 'virtual:open-slide/folders';
+ import { useCallback, useEffect, useState } from 'react';
++import {
++  assignLocalFolder,
++  createLocalFolder,
++  deleteLocalDeck,
++  deleteLocalFolder,
++  duplicateLocalDeck,
++  getLocalFolders,
++  renameLocalDeck,
++  reorderLocalFolders,
++  subscribeLocalStore,
++  updateLocalFolder,
++} from './local-store';
+ import type { Folder, FolderIcon, FoldersManifest } from './sdk';
++import { bundledSlideIds, getKnownSourcePageCount } from './slides';
+ 
+ const EMPTY: FoldersManifest = { folders: [], assignments: {} };
+ 
++const FALLBACK_MANIFEST: FoldersManifest = {
++  folders: buildManifest.folders ?? [],
++  assignments: buildManifest.assignments ?? {},
++};
++
+ async function getManifest(): Promise<FoldersManifest> {
+-  // In dev the manifest is mutable: read live from the plugin endpoint so
+-  // edits made in the sidebar reflect immediately. In a static build there
+-  // is no server, so fall back to the bundled snapshot from the virtual
+-  // module (populated at build time from slides/.folders.json).
+   if (import.meta.env.DEV) {
+     const res = await fetch('/__folders');
+     if (!res.ok) throw new Error(`GET /__folders ${res.status}`);
+@@ -18,10 +32,7 @@ async function getManifest(): Promise<FoldersManifest> {
+       assignments: raw.assignments ?? {},
+     };
+   }
+-  return {
+-    folders: buildManifest.folders ?? [],
+-    assignments: buildManifest.assignments ?? {},
+-  };
++  return getLocalFolders(FALLBACK_MANIFEST);
+ }
+ 
+ async function send(method: string, path: string, body?: unknown): Promise<Response> {
+@@ -64,10 +75,22 @@ function asFolder(value: unknown): Folder {
+ }
+ 
+ async function patchSlideName(slideId: string, name: string): Promise<void> {
++  if (!import.meta.env.DEV) {
++    renameLocalDeck(slideId, name);
++    return;
++  }
+   await request('PATCH', `/__slides/${slideId}`, { name });
+ }
+ 
+ async function duplicateSlideReq(slideId: string, newId?: string): Promise<string> {
++  if (!import.meta.env.DEV) {
++    return duplicateLocalDeck(
++      slideId,
++      bundledSlideIds,
++      undefined,
++      getKnownSourcePageCount(slideId) || 1,
++    );
++  }
+   const body = await requestJson<{ slideId?: unknown }>(
+     'POST',
+     `/__slides/${slideId}/duplicate`,
+@@ -78,10 +101,17 @@ async function duplicateSlideReq(slideId: string, newId?: string): Promise<strin
+ }
+ 
+ async function deleteSlideReq(slideId: string): Promise<void> {
++  if (!import.meta.env.DEV) {
++    deleteLocalDeck(slideId);
++    return;
++  }
+   await request('DELETE', `/__slides/${slideId}`);
+ }
+ 
+ async function postFolder(name: string, icon: FolderIcon): Promise<Folder> {
++  if (!import.meta.env.DEV) {
++    return createLocalFolder(FALLBACK_MANIFEST, name, icon);
++  }
+   return asFolder(await requestJson('POST', '/__folders', { name, icon }));
+ }
+ 
+@@ -89,18 +119,36 @@ async function patchFolder(
+   id: string,
+   patch: { name?: string; icon?: FolderIcon },
+ ): Promise<Folder> {
++  if (!import.meta.env.DEV) {
++    updateLocalFolder(FALLBACK_MANIFEST, id, patch);
++    const updated = getLocalFolders(FALLBACK_MANIFEST).folders.find((f) => f.id === id);
++    if (!updated) throw new Error('folder not found');
++    return updated;
++  }
+   return asFolder(await requestJson('PATCH', `/__folders/${id}`, patch));
+ }
+ 
+ async function deleteFolder(id: string): Promise<void> {
++  if (!import.meta.env.DEV) {
++    deleteLocalFolder(FALLBACK_MANIFEST, id);
++    return;
++  }
+   await request('DELETE', `/__folders/${id}`);
+ }
+ 
+ async function putAssign(slideId: string, folderId: string | null): Promise<void> {
++  if (!import.meta.env.DEV) {
++    assignLocalFolder(FALLBACK_MANIFEST, slideId, folderId);
++    return;
++  }
+   await request('PUT', '/__folders/assign', { slideId, folderId });
+ }
+ 
+ async function putReorder(ids: string[]): Promise<void> {
++  if (!import.meta.env.DEV) {
++    reorderLocalFolders(FALLBACK_MANIFEST, ids);
++    return;
++  }
+   await request('PUT', '/__folders/reorder', { ids });
+ }
+ 
+@@ -143,6 +191,13 @@ export function useFolders(): UseFoldersResult {
+     };
+   }, []);
+ 
++  useEffect(() => {
++    if (import.meta.env.DEV) return;
++    return subscribeLocalStore(() => {
++      void refresh();
++    });
++  }, [refresh]);
++
+   useEffect(() => {
+     if (!import.meta.hot) return;
+     const handler = () => {
+diff --git a/packages/core/src/app/lib/inspector/comment-mod-hooks.ts b/packages/core/src/app/lib/inspector/comment-mod-hooks.ts
+new file mode 100644
+index 0000000..22e404a
+--- /dev/null
++++ b/packages/core/src/app/lib/inspector/comment-mod-hooks.ts
+@@ -0,0 +1,104 @@
++import type { SlideComment } from './use-comments';
++
++export interface CommentMentionPerson {
++  readonly id: string;
++  readonly handle: string;
++  readonly name: string;
++}
++
++export interface CommentReply {
++  readonly id: string;
++  readonly author: string;
++  readonly text: string;
++  readonly ts: string;
++  readonly isAgent?: boolean;
++  readonly pending?: boolean;
++}
++
++export interface CommentPostEvent {
++  readonly slideId: string;
++  readonly slideTitle: string;
++  readonly pageIndex: number;
++  readonly totalPages: number;
++  readonly comment: SlideComment;
++  readonly postedText: string;
++  readonly isReply: boolean;
++  readonly targetText?: string;
++  readonly addReply: (reply: CommentReply) => void;
++  readonly isLive: () => boolean;
++}
++
++export interface CommentMod {
++  readonly mentionable?: () => readonly CommentMentionPerson[];
++  readonly onPost?: (event: CommentPostEvent) => void;
++  readonly pendingReplies?: (slideId: string, commentId: string) => readonly CommentReply[];
++  readonly subscribe?: (listener: () => void) => () => void;
++}
++
++const mods = new Set<CommentMod>();
++const listeners = new Set<() => void>();
++const modStops = new Map<CommentMod, () => void>();
++
++function emitChange(): void {
++  for (const listener of listeners) listener();
++}
++
++export function registerCommentMod(mod: CommentMod): () => void {
++  mods.add(mod);
++  if (mod.subscribe) {
++    modStops.set(mod, mod.subscribe(emitChange));
++  }
++  emitChange();
++  return () => {
++    modStops.get(mod)?.();
++    modStops.delete(mod);
++    mods.delete(mod);
++    emitChange();
++  };
++}
++
++export function hasCommentMods(): boolean {
++  return mods.size > 0;
++}
++
++export function subscribeCommentMods(listener: () => void): () => void {
++  listeners.add(listener);
++  return () => {
++    listeners.delete(listener);
++  };
++}
++
++export function commentModMentionable(): CommentMentionPerson[] {
++  if (mods.size === 0) return [];
++  const seen = new Set<string>();
++  const merged: CommentMentionPerson[] = [];
++  for (const mod of mods) {
++    for (const person of mod.mentionable?.() ?? []) {
++      const key = person.name.trim().toLowerCase();
++      if (!key || seen.has(key)) continue;
++      seen.add(key);
++      merged.push(person);
++    }
++  }
++  return merged;
++}
++
++export function notifyCommentPost(event: CommentPostEvent): void {
++  for (const mod of mods) {
++    try {
++      mod.onPost?.(event);
++    } catch (error) {
++      console.warn('[open-slide] comment mod post handler failed:', error);
++    }
++  }
++}
++
++export function commentModPendingReplies(slideId: string, commentId: string): CommentReply[] {
++  if (mods.size === 0) return [];
++  const out: CommentReply[] = [];
++  for (const mod of mods) {
++    const items = mod.pendingReplies?.(slideId, commentId);
++    if (items && items.length > 0) out.push(...items);
++  }
++  return out;
++}
+diff --git a/packages/core/src/app/lib/inspector/use-comments.ts b/packages/core/src/app/lib/inspector/use-comments.ts
+index 4bff779..6b44f7a 100644
+--- a/packages/core/src/app/lib/inspector/use-comments.ts
++++ b/packages/core/src/app/lib/inspector/use-comments.ts
+@@ -1,4 +1,19 @@
+-import { useCallback, useEffect, useState } from 'react';
++import { useCallback, useEffect, useMemo, useState } from 'react';
++import {
++  addLocalComment,
++  addLocalCommentReply,
++  deleteLocalComment,
++  hasLiveLocalComment,
++  listLocalComments,
++  subscribeLocalStore,
++  updateLocalComment,
++} from '../local-store';
++import {
++  type CommentReply,
++  commentModPendingReplies,
++  notifyCommentPost,
++  subscribeCommentMods,
++} from './comment-mod-hooks';
+ 
+ export type CommentRect = { x: number; y: number; w: number; h: number };
+ 
+@@ -7,10 +22,12 @@ export type SlideComment = {
+   line: number;
+   ts: string;
+   note: string;
++  author?: string;
+   hint?: string;
+   rect?: CommentRect;
+   page?: number;
+   target?: { line: number; column: number } | null;
++  replies?: CommentReply[];
+ };
+ 
+ export type AddCommentInput = {
+@@ -19,16 +36,25 @@ export type AddCommentInput = {
+   text: string;
+   rect?: CommentRect;
+   page?: number;
++  targetText?: string;
+ };
+ 
+ type ListResponse = { comments: SlideComment[] };
+ 
+-export function useComments(slideId: string) {
+-  const [comments, setComments] = useState<SlideComment[]>([]);
++export function useComments(slideId: string, meta?: { slideTitle?: string; totalPages?: number }) {
++  const [rawComments, setRawComments] = useState<SlideComment[]>([]);
+   const [error, setError] = useState<string | null>(null);
++  const [modVersion, setModVersion] = useState(0);
++
++  useEffect(() => subscribeCommentMods(() => setModVersion((v) => v + 1)), []);
+ 
+   const refetch = useCallback(async () => {
+     if (!slideId) return;
++    if (!import.meta.env.DEV) {
++      setRawComments(listLocalComments(slideId));
++      setError(null);
++      return;
++    }
+     try {
+       const res = await fetch(`/__comments?slideId=${encodeURIComponent(slideId)}`);
+       if (!res.ok) {
+@@ -36,15 +62,45 @@ export function useComments(slideId: string) {
+         return;
+       }
+       const data = (await res.json()) as ListResponse;
+-      setComments(data.comments);
++      setRawComments(data.comments);
+       setError(null);
+     } catch (e) {
+       setError(String((e as Error).message ?? e));
+     }
+   }, [slideId]);
+ 
++  const dispatchToMods = useCallback(
++    (comment: SlideComment, postedText: string, isReply: boolean, targetText?: string) => {
++      notifyCommentPost({
++        slideId,
++        slideTitle: meta?.slideTitle ?? slideId,
++        pageIndex: comment.page ?? 0,
++        totalPages: meta?.totalPages ?? 1,
++        comment,
++        postedText,
++        isReply,
++        ...(targetText ? { targetText } : {}),
++        addReply: (reply) => {
++          if (!import.meta.env.DEV) {
++            if (!hasLiveLocalComment(slideId, comment.id)) return;
++            addLocalCommentReply(slideId, comment.id, reply);
++            setRawComments(listLocalComments(slideId));
++          }
++        },
++        isLive: () => (!import.meta.env.DEV ? hasLiveLocalComment(slideId, comment.id) : true),
++      });
++    },
++    [slideId, meta?.slideTitle, meta?.totalPages],
++  );
++
+   const add = useCallback(
+-    async (input: AddCommentInput) => {
++    async (input: AddCommentInput): Promise<SlideComment | null> => {
++      if (!import.meta.env.DEV) {
++        const created = addLocalComment(slideId, input);
++        setRawComments(listLocalComments(slideId));
++        dispatchToMods(created, created.note, false, input.targetText);
++        return created;
++      }
+       const res = await fetch('/__comments/add', {
+         method: 'POST',
+         headers: { 'content-type': 'application/json' },
+@@ -55,12 +111,18 @@ export function useComments(slideId: string) {
+         throw new Error(body.error ?? `POST /__comments/add → ${res.status}`);
+       }
+       await refetch();
++      return null;
+     },
+-    [slideId, refetch],
++    [slideId, refetch, dispatchToMods],
+   );
+ 
+   const update = useCallback(
+     async (id: string, text: string) => {
++      if (!import.meta.env.DEV) {
++        updateLocalComment(slideId, id, text);
++        setRawComments(listLocalComments(slideId));
++        return;
++      }
+       const res = await fetch(`/__comments/${id}`, {
+         method: 'PUT',
+         headers: { 'content-type': 'application/json' },
+@@ -75,8 +137,35 @@ export function useComments(slideId: string) {
+     [slideId, refetch],
+   );
+ 
++  const reply = useCallback(
++    async (id: string, text: string, targetText?: string) => {
++      const trimmed = text.trim();
++      if (!trimmed) return;
++      if (!import.meta.env.DEV) {
++        const updated = addLocalCommentReply(slideId, id, {
++          id: `r-${Date.now().toString(36)}`,
++          author: 'You',
++          text: trimmed,
++          ts: new Date().toISOString(),
++        });
++        setRawComments(listLocalComments(slideId));
++        if (updated) {
++          dispatchToMods(updated, trimmed, true, targetText);
++        }
++        return;
++      }
++      await update(id, trimmed);
++    },
++    [slideId, dispatchToMods, update],
++  );
++
+   const remove = useCallback(
+     async (id: string) => {
++      if (!import.meta.env.DEV) {
++        deleteLocalComment(slideId, id);
++        setRawComments(listLocalComments(slideId));
++        return;
++      }
+       const res = await fetch(`/__comments/${id}?slideId=${encodeURIComponent(slideId)}`, {
+         method: 'DELETE',
+       });
+@@ -87,17 +176,36 @@ export function useComments(slideId: string) {
+   );
+ 
+   useEffect(() => {
+-    refetch();
++    void refetch();
+   }, [refetch]);
+ 
++  useEffect(() => {
++    if (import.meta.env.DEV) return;
++    return subscribeLocalStore(() => {
++      setRawComments(listLocalComments(slideId));
++    });
++  }, [slideId]);
++
+   useEffect(() => {
+     if (!import.meta.hot) return;
+-    const handler = () => refetch();
++    const handler = () => void refetch();
+     import.meta.hot.on('vite:afterUpdate', handler);
+     return () => {
+       import.meta.hot?.off('vite:afterUpdate', handler);
+     };
+   }, [refetch]);
+ 
+-  return { comments, error, add, update, remove };
++  const comments = useMemo(() => {
++    void modVersion;
++    return rawComments.map((comment) => {
++      const pending = commentModPendingReplies(slideId, comment.id);
++      if (pending.length === 0) return comment;
++      return {
++        ...comment,
++        replies: [...(comment.replies ?? []), ...pending],
++      };
++    });
++  }, [rawComments, slideId, modVersion]);
++
++  return { comments, error, add, update, reply, remove };
+ }
+diff --git a/packages/core/src/app/lib/inspector/use-editor.ts b/packages/core/src/app/lib/inspector/use-editor.ts
+index 645dcce..b1c1195 100644
+--- a/packages/core/src/app/lib/inspector/use-editor.ts
++++ b/packages/core/src/app/lib/inspector/use-editor.ts
+@@ -1,4 +1,10 @@
+ import { useCallback } from 'react';
++import {
++  applyLocalBatch,
++  getPageKeyAt,
++  restoreLocalStructure,
++} from '../local-store';
++import { getKnownSourcePageCount } from '../slides';
+ 
+ export type EditOp =
+   | { kind: 'set-style'; key: string; value: string | null; prevText?: string }
+@@ -49,9 +55,14 @@ export class NoOpEditError extends Error {
+   }
+ }
+ 
+-export function useEditor(slideId: string) {
++export function useEditor(slideId: string, pageIndex = 0) {
+   const applyEdit = useCallback(
+     async (line: number, column: number, ops: EditOp[]) => {
++      if (!import.meta.env.DEV) {
++        const pageKey = getPageKeyAt(slideId, getKnownSourcePageCount(slideId), pageIndex);
++        applyLocalBatch(slideId, pageKey, [{ line, column, ops }]);
++        return;
++      }
+       const res = await fetch('/__edit', {
+         method: 'POST',
+         headers: { 'content-type': 'application/json' },
+@@ -65,7 +76,7 @@ export function useEditor(slideId: string) {
+         throw new NoOpEditError();
+       }
+     },
+-    [slideId],
++    [slideId, pageIndex],
+   );
+ 
+   // Batch many element edits into one file write and one HMR tick.
+@@ -74,6 +85,12 @@ export function useEditor(slideId: string) {
+   const applyBatch = useCallback(
+     async (edits: Array<Edit | StructureEdit>, options?: BatchOptions): Promise<BatchResponse> => {
+       if (edits.length === 0) return { results: [] };
++      if (!import.meta.env.DEV) {
++        const firstPage = edits.find((item): item is Extract<StructureEdit, { page: number }> => 'page' in item);
++        const targetIndex = firstPage ? firstPage.page : pageIndex;
++        const pageKey = getPageKeyAt(slideId, getKnownSourcePageCount(slideId), targetIndex);
++        return applyLocalBatch(slideId, pageKey, edits, options);
++      }
+       const res = await fetch('/__edit/batch', {
+         method: 'POST',
+         headers: { 'content-type': 'application/json' },
+@@ -87,7 +104,7 @@ export function useEditor(slideId: string) {
+       }
+       return { results: body.results ?? [], undoToken: body.undoToken, aborted: body.aborted };
+     },
+-    [slideId],
++    [slideId, pageIndex],
+   );
+ 
+   const applyEdits = useCallback(
+@@ -97,6 +114,12 @@ export function useEditor(slideId: string) {
+ 
+   const restoreStructure = useCallback(
+     async (token: string, direction: 'undo' | 'redo') => {
++      if (!import.meta.env.DEV) {
++        if (!restoreLocalStructure(slideId, token, direction)) {
++          throw new Error('Could not restore previous slide state.');
++        }
++        return;
++      }
+       const res = await fetch('/__edit/restore', {
+         method: 'POST',
+         headers: { 'content-type': 'application/json' },
+diff --git a/packages/core/src/app/lib/inspector/use-notes.ts b/packages/core/src/app/lib/inspector/use-notes.ts
+index a75a9c7..2bbe942 100644
+--- a/packages/core/src/app/lib/inspector/use-notes.ts
++++ b/packages/core/src/app/lib/inspector/use-notes.ts
+@@ -1,5 +1,7 @@
+ import { useCallback, useEffect, useRef, useState } from 'react';
+ import { forgetWrite, onAbandon, trackWrite, useUnsavedSource } from '@/lib/unsaved';
++import { getLocalNotesLayout, getPageKeyAt, saveLocalNote } from '../local-store';
++import { getKnownSourcePageCount } from '../slides';
+ 
+ export type NoteSaveStatus =
+   | { kind: 'idle' }
+@@ -61,6 +63,9 @@ export function cachedNotes(slideId: string, index: number): string | undefined
+ const errorMessage = (err: unknown) => String((err as Error).message ?? err);
+ 
+ async function fetchLayout(slideId: string): Promise<string> {
++  if (!import.meta.env.DEV) {
++    return getLocalNotesLayout(slideId, getKnownSourcePageCount(slideId));
++  }
+   const res = await fetch(`/__notes?slideId=${encodeURIComponent(slideId)}`);
+   const body = (await res.json().catch(() => ({}))) as { layout?: unknown; error?: string };
+   if (!res.ok || typeof body.layout !== 'string') {
+@@ -108,6 +113,17 @@ async function sendNotes(target: Target, text: string): Promise<WriteResult> {
+ 
+   const key = cacheKey(slot.slideId, slot.index);
+   const startSeq = seq;
++  if (!import.meta.env.DEV) {
++    const pageKey = getPageKeyAt(slot.slideId, getKnownSourcePageCount(slot.slideId), slot.index);
++    saveLocalNote(slot.slideId, pageKey, text);
++    sessionCache.set(key, text);
++    for (const left of detached) {
++      if (!sameTarget(left, slot) || left.seq > startSeq) continue;
++      detached.delete(left);
++      forgetWrite(left);
++    }
++    return { kind: 'saved' };
++  }
+   inflight.get(key)?.ctl.abort();
+   const ctl = new AbortController();
+   const entry = { ctl };
+diff --git a/packages/core/src/app/lib/local-slide-renderer.tsx b/packages/core/src/app/lib/local-slide-renderer.tsx
+new file mode 100644
+index 0000000..6633990
+--- /dev/null
++++ b/packages/core/src/app/lib/local-slide-renderer.tsx
+@@ -0,0 +1,101 @@
++import { useLayoutEffect, useRef, useSyncExternalStore } from 'react';
++import {
++  applyLocalDomPatch,
++  getLocalPagePatch,
++  getLocalStoreVersion,
++  type PageSlot,
++  subscribeLocalStore,
++} from './local-store';
++import type { Page } from './sdk';
++
++const MONO = 'ui-monospace, "SF Mono", Menlo, monospace';
++
++export function createStarterPage(slot: Extract<PageSlot, { kind: 'starter' }>): Page {
++  const StarterPage: Page = () => (
++    <div
++      data-slide-loc="10:2"
++      style={{
++        position: 'relative',
++        width: '100%',
++        height: '100%',
++        padding: '96px 112px',
++        display: 'flex',
++        flexDirection: 'column',
++        justifyContent: slot.variant === 'cover' ? 'center' : 'flex-start',
++        gap: 32,
++        background: 'var(--osd-bg, #FAF9F6)',
++        color: 'var(--osd-text, #141413)',
++        fontFamily: 'var(--osd-font-body, "Geist Variable", system-ui, sans-serif)',
++        boxSizing: 'border-box',
++      }}
++    >
++      <div
++        data-slide-loc="20:4"
++        style={{
++          fontFamily: MONO,
++          fontSize: 20,
++          letterSpacing: '0.08em',
++          textTransform: 'uppercase',
++          color: 'var(--osd-accent, #2563EB)',
++          fontWeight: 600,
++        }}
++      >
++        {slot.eyebrow}
++      </div>
++      <h1
++        data-slide-loc="30:4"
++        style={{
++          margin: 0,
++          maxWidth: 1420,
++          fontFamily: 'var(--osd-font-display, "Geist Variable", system-ui, sans-serif)',
++          fontSize: slot.variant === 'cover' ? 'var(--osd-size-hero, 96px)' : 72,
++          fontWeight: 700,
++          lineHeight: 1.04,
++          letterSpacing: '-0.03em',
++        }}
++      >
++        {slot.heading}
++      </h1>
++      <p
++        data-slide-loc="40:4"
++        style={{
++          margin: 0,
++          maxWidth: 1120,
++          fontSize: 'var(--osd-size-body, 32px)',
++          lineHeight: 1.45,
++          opacity: 0.72,
++        }}
++      >
++        {slot.body}
++      </p>
++    </div>
++  );
++  return StarterPage;
++}
++
++export function withLocalPageEdits(slideId: string, pageKey: string, Inner: Page): Page {
++  const WrappedPage: Page = () => {
++    const containerRef = useRef<HTMLDivElement>(null);
++    const version = useSyncExternalStore(
++      subscribeLocalStore,
++      getLocalStoreVersion,
++      getLocalStoreVersion,
++    );
++
++    useLayoutEffect(() => {
++      void version;
++      const root = containerRef.current;
++      if (!root) return;
++      const patch = getLocalPagePatch(slideId, pageKey);
++      applyLocalDomPatch(root, patch);
++    }, [version]);
++
++    return (
++      <div ref={containerRef} data-osd-local-page={pageKey} className="h-full w-full">
++        <Inner />
++      </div>
++    );
++  };
++  WrappedPage.transition = Inner.transition;
++  return WrappedPage;
++}
+diff --git a/packages/core/src/app/lib/local-store.ts b/packages/core/src/app/lib/local-store.ts
+new file mode 100644
+index 0000000..bb71b73
+--- /dev/null
++++ b/packages/core/src/app/lib/local-store.ts
+@@ -0,0 +1,1110 @@
++import { toast } from 'sonner';
++import type { DesignSystem } from './design';
++import type { CommentReply } from './inspector/comment-mod-hooks';
++import type { AddCommentInput, SlideComment } from './inspector/use-comments';
++import type {
++  BatchOptions,
++  BatchResponse,
++  Edit,
++  EditOp,
++  EditResult,
++  StructureEdit,
++} from './inspector/use-editor';
++import type { Folder, FolderIcon, FoldersManifest } from './sdk';
++
++export const LOCAL_STORE_KEY = 'openslide:local:v1';
++
++export type PageSlot =
++  | { kind: 'source'; sourceIndex: number; pageKey: string }
++  | {
++      kind: 'starter';
++      pageKey: string;
++      variant: 'cover' | 'content' | 'closing';
++      eyebrow: string;
++      heading: string;
++      body: string;
++    };
++
++export type LocalTextRangeStyle = {
++  start: number;
++  end: number;
++  key: string;
++  value: string | null;
++};
++
++export type LocalTextPatch = {
++  value?: string;
++  rangeStyles?: LocalTextRangeStyle[];
++};
++
++export type LocalInsertedElement = {
++  id: string;
++  line: number;
++  column: number;
++  tag: string;
++  text: string;
++  style: Record<string, string>;
++  attrs?: Record<string, string>;
++};
++
++export type LocalPagePatch = {
++  styles: Record<string, Record<string, string | null>>;
++  texts: Record<string, LocalTextPatch>;
++  attrs: Record<string, Record<string, string>>;
++  removed: string[];
++  inserted: LocalInsertedElement[];
++};
++
++export type LocalDeck = {
++  id: string;
++  title: string;
++  createdAt: number;
++  baseSlideId?: string;
++  design: DesignSystem;
++};
++
++export type LocalStoreData = {
++  version: 1;
++  nextLocLine: number;
++  decks: Record<string, LocalDeck>;
++  deletedDeckIds: string[];
++  titleOverrides: Record<string, string>;
++  designOverrides: Record<string, DesignSystem>;
++  pagePlans: Record<string, PageSlot[]>;
++  pageEdits: Record<string, Record<string, LocalPagePatch>>;
++  notes: Record<string, Record<string, string>>;
++  folders?: FoldersManifest;
++  comments: Record<string, SlideComment[]>;
++};
++
++export const DEFAULT_LOCAL_DESIGN: DesignSystem = {
++  palette: { bg: '#FAF9F6', text: '#141413', accent: '#2563EB' },
++  fonts: {
++    display: '"Geist Variable", "Geist", system-ui, -apple-system, sans-serif',
++    body: '"Geist Variable", "Geist", system-ui, -apple-system, sans-serif',
++  },
++  typeScale: { hero: 96, body: 32 },
++  radius: 16,
++};
++
++const EMPTY_DATA = (): LocalStoreData => ({
++  version: 1,
++  nextLocLine: 900_000,
++  decks: {},
++  deletedDeckIds: [],
++  titleOverrides: {},
++  designOverrides: {},
++  pagePlans: {},
++  pageEdits: {},
++  notes: {},
++  comments: {},
++});
++
++const EMPTY_PAGE_PATCH = (): LocalPagePatch => ({
++  styles: {},
++  texts: {},
++  attrs: {},
++  removed: [],
++  inserted: [],
++});
++
++let memoryCache: LocalStoreData | null = null;
++let storeVersion = 0;
++let idSeq = 0;
++const listeners = new Set<() => void>();
++const structureSnapshots = new Map<
++  string,
++  { slideId: string; pageKey: string; before: LocalPagePatch; after: LocalPagePatch }
++>();
++
++function clone<T>(value: T): T {
++  return JSON.parse(JSON.stringify(value)) as T;
++}
++
++function nextId(prefix: string): string {
++  idSeq += 1;
++  return `${prefix}-${Date.now().toString(36)}-${idSeq.toString(36)}`;
++}
++
++// A second tab or a failed save must never silently overwrite the stored deck.
++let loadedValue: string | null = null;
++function getStorage(): Storage | null {
++  try {
++    return typeof window !== 'undefined' && window.localStorage ? window.localStorage : null;
++  } catch {
++    return null;
++  }
++}
++
++export function isValidStoreData(value: unknown): value is LocalStoreData {
++  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
++  const record = value as Record<string, unknown>;
++  return (
++    record.version === 1 &&
++    typeof record.nextLocLine === 'number' &&
++    typeof record.decks === 'object' &&
++    record.decks !== null &&
++    Array.isArray(record.deletedDeckIds) &&
++    typeof record.titleOverrides === 'object' &&
++    record.titleOverrides !== null &&
++    typeof record.designOverrides === 'object' &&
++    record.designOverrides !== null &&
++    typeof record.pagePlans === 'object' &&
++    record.pagePlans !== null &&
++    typeof record.pageEdits === 'object' &&
++    record.pageEdits !== null &&
++    typeof record.notes === 'object' &&
++    record.notes !== null &&
++    typeof record.comments === 'object' &&
++    record.comments !== null
++  );
++}
++
++export function readLocalStore(): LocalStoreData {
++  if (memoryCache) return memoryCache;
++  const storage = getStorage();
++  if (storage) {
++    try {
++      const raw = storage.getItem(LOCAL_STORE_KEY);
++      if (raw) {
++        const parsed = JSON.parse(raw) as unknown;
++        if (isValidStoreData(parsed)) {
++          loadedValue = raw;
++          memoryCache = parsed;
++          return memoryCache;
++        }
++      }
++    } catch {
++      // Fall through to fresh state without throwing on boot.
++    }
++  }
++  memoryCache = EMPTY_DATA();
++  return memoryCache;
++}
++
++function emit(): void {
++  storeVersion += 1;
++  for (const listener of listeners) listener();
++}
++
++export function writeLocalStore(mut: (data: LocalStoreData) => void): LocalStoreData {
++  const data = clone(readLocalStore());
++  mut(data);
++  if (typeof window !== 'undefined') {
++    const storage = getStorage();
++    let message = 'Could not save this edit. Check local storage space and try again.';
++    try {
++      if (!storage) throw new Error(message);
++      if (storage.getItem(LOCAL_STORE_KEY) !== loadedValue) {
++        message = 'This deck library changed or could not be read. Reload before editing.';
++        throw new Error(message);
++      }
++      const serialized = JSON.stringify(data);
++      storage.setItem(LOCAL_STORE_KEY, serialized);
++      loadedValue = serialized;
++    } catch (cause) {
++      toast.error(message);
++      throw new Error(message, { cause });
++    }
++  }
++  memoryCache = data;
++  emit();
++  return data;
++}
++
++export function resetLocalStoreForTests(): void {
++  memoryCache = null;
++  loadedValue = null;
++  structureSnapshots.clear();
++  const storage = getStorage();
++  try {
++    storage?.removeItem(LOCAL_STORE_KEY);
++  } catch {}
++  emit();
++}
++
++export function subscribeLocalStore(listener: () => void): () => void {
++  listeners.add(listener);
++  return () => {
++    listeners.delete(listener);
++  };
++}
++
++export function getLocalStoreVersion(): number {
++  return storeVersion;
++}
++
++export function getEffectiveSlideIds(bundledIds: readonly string[]): string[] {
++  const data = readLocalStore();
++  const deleted = new Set(data.deletedDeckIds);
++  const localIds = Object.keys(data.decks).sort(
++    (a, b) => (data.decks[b]?.createdAt ?? 0) - (data.decks[a]?.createdAt ?? 0),
++  );
++  const seen = new Set<string>();
++  const merged: string[] = [];
++  for (const id of [...localIds, ...bundledIds]) {
++    if (deleted.has(id) || seen.has(id)) continue;
++    seen.add(id);
++    merged.push(id);
++  }
++  return merged;
++}
++
++export function getLocalDeck(slideId: string): LocalDeck | undefined {
++  return readLocalStore().decks[slideId];
++}
++
++export function getLocalTitleOverride(slideId: string): string | undefined {
++  const data = readLocalStore();
++  return data.titleOverrides[slideId] ?? data.decks[slideId]?.title;
++}
++
++export function getLocalCreatedAt(slideId: string): number | undefined {
++  return readLocalStore().decks[slideId]?.createdAt;
++}
++
++function uniqueDeckId(base: string, existingIds: readonly string[]): string {
++  const taken = new Set([...existingIds, ...Object.keys(readLocalStore().decks)]);
++  const clean =
++    base
++      .toLowerCase()
++      .replace(/[^a-z0-9]+/g, '-')
++      .replace(/^-+|-+$/g, '')
++      .slice(0, 48) || 'untitled-deck';
++  if (!taken.has(clean)) return clean;
++  for (let i = 2; i < 10_000; i++) {
++    const candidate = `${clean}-${i}`;
++    if (!taken.has(candidate)) return candidate;
++  }
++  return `${clean}-${Date.now().toString(36)}`;
++}
++
++export function createStarterPageSlots(): PageSlot[] {
++  return [
++    {
++      kind: 'starter',
++      pageKey: nextId('p'),
++      variant: 'cover',
++      eyebrow: 'NEW PRESENTATION · 01 / 03',
++      heading: 'Untitled Presentation',
++      body: 'Double-click any headline or paragraph to edit directly on the canvas. Your edits save locally on this Mac.',
++    },
++    {
++      kind: 'starter',
++      pageKey: nextId('p'),
++      variant: 'content',
++      eyebrow: 'KEY POINTS · 02 / 03',
++      heading: 'Lead with your strongest takeaway',
++      body: 'Use the Insert toolbar to add text blocks or shapes, adjust styling in the Format panel, or switch to Comment mode for feedback.',
++    },
++    {
++      kind: 'starter',
++      pageKey: nextId('p'),
++      variant: 'closing',
++      eyebrow: 'NEXT STEPS · 03 / 03',
++      heading: 'Decisions & timeline',
++      body: 'Summarize owners, target dates, and open questions before pressing Play to present.',
++    },
++  ];
++}
++
++export function createLocalDeck(existingIds: readonly string[], title = 'Untitled Deck'): string {
++  const id = uniqueDeckId(title, existingIds);
++  const now = Date.now();
++  const slots = createStarterPageSlots();
++  writeLocalStore((data) => {
++    data.deletedDeckIds = data.deletedDeckIds.filter((item) => item !== id);
++    data.decks[id] = {
++      id,
++      title,
++      createdAt: now,
++      design: clone(DEFAULT_LOCAL_DESIGN),
++    };
++    data.pagePlans[id] = slots;
++    data.notes[id] = {
++      [slots[0].pageKey]: 'Introduce the topic and set expectations for the presentation.',
++    };
++  });
++  return id;
++}
++
++export function duplicateLocalDeck(
++  sourceId: string,
++  existingIds: readonly string[],
++  sourceTitle?: string,
++  sourcePageCount = 1,
++): string {
++  const data = readLocalStore();
++  const titleBase = data.titleOverrides[sourceId] ?? data.decks[sourceId]?.title ?? sourceTitle ?? sourceId;
++  const nextTitle = `${titleBase} Copy`;
++  const id = uniqueDeckId(`${sourceId}-copy`, existingIds);
++  const existingPlan = getEffectivePagePlan(sourceId, sourcePageCount);
++  const baseSlideId = data.decks[sourceId]?.baseSlideId ?? (data.decks[sourceId] ? undefined : sourceId);
++
++  writeLocalStore((draft) => {
++    draft.decks[id] = {
++      id,
++      title: nextTitle,
++      createdAt: Date.now(),
++      ...(baseSlideId ? { baseSlideId } : {}),
++      design: clone(draft.designOverrides[sourceId] ?? draft.decks[sourceId]?.design ?? DEFAULT_LOCAL_DESIGN),
++    };
++    draft.pagePlans[id] = clone(existingPlan);
++    if (draft.designOverrides[sourceId]) {
++      draft.designOverrides[id] = clone(draft.designOverrides[sourceId]);
++    }
++    if (draft.pageEdits[sourceId]) {
++      draft.pageEdits[id] = clone(draft.pageEdits[sourceId]);
++    }
++    if (draft.notes[sourceId]) {
++      draft.notes[id] = clone(draft.notes[sourceId]);
++    }
++    if (draft.comments[sourceId]) {
++      draft.comments[id] = clone(draft.comments[sourceId]);
++    }
++    if (draft.folders?.assignments[sourceId]) {
++      draft.folders.assignments[id] = draft.folders.assignments[sourceId];
++    }
++  });
++  return id;
++}
++
++export function renameLocalDeck(slideId: string, name: string): void {
++  const trimmed = name.trim();
++  if (!trimmed) return;
++  writeLocalStore((data) => {
++    data.titleOverrides[slideId] = trimmed;
++    if (data.decks[slideId]) data.decks[slideId].title = trimmed;
++  });
++}
++
++export function deleteLocalDeck(slideId: string): void {
++  writeLocalStore((data) => {
++    if (data.decks[slideId]) {
++      delete data.decks[slideId];
++    } else if (!data.deletedDeckIds.includes(slideId)) {
++      data.deletedDeckIds.push(slideId);
++    }
++    delete data.titleOverrides[slideId];
++    delete data.designOverrides[slideId];
++    delete data.pagePlans[slideId];
++    delete data.pageEdits[slideId];
++    delete data.notes[slideId];
++    delete data.comments[slideId];
++    if (data.folders) {
++      delete data.folders.assignments[slideId];
++    }
++  });
++}
++
++export function getEffectivePagePlan(slideId: string, sourceCount: number): PageSlot[] {
++  const stored = readLocalStore().pagePlans[slideId];
++  if (stored && stored.length > 0) return stored;
++  return Array.from({ length: sourceCount }, (_, sourceIndex) => ({
++    kind: 'source' as const,
++    sourceIndex,
++    pageKey: `src-${sourceIndex}`,
++  }));
++}
++
++export function getPageKeyAt(slideId: string, sourceCount: number, index: number): string {
++  const plan = getEffectivePagePlan(slideId, sourceCount);
++  return plan[index]?.pageKey ?? `src-${index}`;
++}
++
++export function getLocalNotesLayout(slideId: string, sourceCount = 0): string {
++  const plan = getEffectivePagePlan(slideId, sourceCount);
++  return plan.map((slot) => slot.pageKey).join(',');
++}
++
++export function reorderLocalPages(
++  slideId: string,
++  sourceCount: number,
++  order: number[],
++): string {
++  let layout = '';
++  writeLocalStore((data) => {
++    const current = data.pagePlans[slideId]?.length
++      ? data.pagePlans[slideId]
++      : getEffectivePagePlan(slideId, sourceCount);
++    const next = order.map((idx) => current[idx]).filter((slot): slot is PageSlot => Boolean(slot));
++    if (next.length === current.length) {
++      data.pagePlans[slideId] = next;
++    }
++    layout = (data.pagePlans[slideId] ?? current).map((slot) => slot.pageKey).join(',');
++  });
++  return layout;
++}
++
++export function duplicateLocalPage(
++  slideId: string,
++  sourceCount: number,
++  index: number,
++): string {
++  let layout = '';
++  writeLocalStore((data) => {
++    const current = data.pagePlans[slideId]?.length
++      ? clone(data.pagePlans[slideId])
++      : getEffectivePagePlan(slideId, sourceCount);
++    const target = current[index];
++    if (!target) return;
++    const copyKey = nextId('p');
++    const copy: PageSlot = { ...clone(target), pageKey: copyKey };
++    current.splice(index + 1, 0, copy);
++    data.pagePlans[slideId] = current;
++    const prevPatch = data.pageEdits[slideId]?.[target.pageKey];
++    if (prevPatch) {
++      data.pageEdits[slideId] ??= {};
++      data.pageEdits[slideId][copyKey] = clone(prevPatch);
++    }
++    const prevNote = data.notes[slideId]?.[target.pageKey];
++    if (prevNote !== undefined) {
++      data.notes[slideId] ??= {};
++      data.notes[slideId][copyKey] = prevNote;
++    }
++    layout = current.map((slot) => slot.pageKey).join(',');
++  });
++  return layout;
++}
++
++export function addLocalPage(
++  slideId: string,
++  sourceCount: number,
++  afterIndex: number,
++): string {
++  let layout = '';
++  writeLocalStore((data) => {
++    const current = data.pagePlans[slideId]?.length
++      ? clone(data.pagePlans[slideId])
++      : getEffectivePagePlan(slideId, sourceCount);
++    const pageNumber = current.length + 1;
++    const slot: PageSlot = {
++      kind: 'starter',
++      pageKey: nextId('p'),
++      variant: 'content',
++      eyebrow: `SLIDE ${String(pageNumber).padStart(2, '0')}`,
++      heading: 'New Slide',
++      body: 'Double-click to add your headline, key points, or takeaways.',
++    };
++    const at = Math.max(0, Math.min(current.length, afterIndex + 1));
++    current.splice(at, 0, slot);
++    data.pagePlans[slideId] = current;
++    layout = current.map((entry) => entry.pageKey).join(',');
++  });
++  return layout;
++}
++
++export function deleteLocalPage(
++  slideId: string,
++  sourceCount: number,
++  index: number,
++): string {
++  let layout = '';
++  writeLocalStore((data) => {
++    const current = data.pagePlans[slideId]?.length
++      ? clone(data.pagePlans[slideId])
++      : getEffectivePagePlan(slideId, sourceCount);
++    if (current.length <= 1 || index < 0 || index >= current.length) return;
++    const [removed] = current.splice(index, 1);
++    data.pagePlans[slideId] = current;
++    if (removed) {
++      delete data.pageEdits[slideId]?.[removed.pageKey];
++      delete data.notes[slideId]?.[removed.pageKey];
++    }
++    layout = current.map((slot) => slot.pageKey).join(',');
++  });
++  return layout;
++}
++
++// Folders
++export function getLocalFolders(fallback: FoldersManifest): FoldersManifest {
++  const stored = readLocalStore().folders;
++  if (stored) {
++    return {
++      folders: clone(stored.folders),
++      assignments: clone(stored.assignments),
++    };
++  }
++  return {
++    folders: clone(fallback.folders ?? []),
++    assignments: clone(fallback.assignments ?? {}),
++  };
++}
++
++function ensureFolders(data: LocalStoreData, fallback: FoldersManifest): FoldersManifest {
++  if (!data.folders) {
++    data.folders = {
++      folders: clone(fallback.folders ?? []),
++      assignments: clone(fallback.assignments ?? {}),
++    };
++  }
++  return data.folders;
++}
++
++export function createLocalFolder(
++  fallback: FoldersManifest,
++  name: string,
++  icon: FolderIcon,
++): Folder {
++  const folder: Folder = { id: nextId('folder'), name: name.trim(), icon };
++  writeLocalStore((data) => {
++    const manifest = ensureFolders(data, fallback);
++    manifest.folders.push(folder);
++  });
++  return folder;
++}
++
++export function updateLocalFolder(
++  fallback: FoldersManifest,
++  id: string,
++  patch: { name?: string; icon?: FolderIcon },
++): void {
++  writeLocalStore((data) => {
++    const manifest = ensureFolders(data, fallback);
++    const target = manifest.folders.find((f) => f.id === id);
++    if (!target) return;
++    if (patch.name !== undefined) target.name = patch.name.trim() || target.name;
++    if (patch.icon !== undefined) target.icon = patch.icon;
++  });
++}
++
++export function deleteLocalFolder(fallback: FoldersManifest, id: string): void {
++  writeLocalStore((data) => {
++    const manifest = ensureFolders(data, fallback);
++    manifest.folders = manifest.folders.filter((f) => f.id !== id);
++    for (const [slideId, assigned] of Object.entries(manifest.assignments)) {
++      if (assigned === id) delete manifest.assignments[slideId];
++    }
++  });
++}
++
++export function assignLocalFolder(
++  fallback: FoldersManifest,
++  slideId: string,
++  folderId: string | null,
++): void {
++  writeLocalStore((data) => {
++    const manifest = ensureFolders(data, fallback);
++    if (folderId === null) delete manifest.assignments[slideId];
++    else manifest.assignments[slideId] = folderId;
++  });
++}
++
++export function reorderLocalFolders(fallback: FoldersManifest, ids: string[]): void {
++  writeLocalStore((data) => {
++    const manifest = ensureFolders(data, fallback);
++    const byId = new Map(manifest.folders.map((f) => [f.id, f]));
++    const next = ids.map((id) => byId.get(id)).filter((f): f is Folder => Boolean(f));
++    if (next.length === manifest.folders.length) manifest.folders = next;
++  });
++}
++
++// Design overrides
++export function getLocalDesign(slideId: string): DesignSystem | undefined {
++  const data = readLocalStore();
++  return data.designOverrides[slideId] ?? data.decks[slideId]?.design;
++}
++
++export function saveLocalDesign(slideId: string, design: DesignSystem): DesignSystem {
++  const copy = clone(design);
++  writeLocalStore((data) => {
++    data.designOverrides[slideId] = copy;
++    if (data.decks[slideId]) data.decks[slideId].design = clone(copy);
++  });
++  return copy;
++}
++
++// Speaker notes
++export function getLocalNote(slideId: string, pageKey: string): string | undefined {
++  return readLocalStore().notes[slideId]?.[pageKey];
++}
++
++export function saveLocalNote(slideId: string, pageKey: string, text: string): void {
++  writeLocalStore((data) => {
++    data.notes[slideId] ??= {};
++    data.notes[slideId][pageKey] = text;
++  });
++}
++
++// Comments + Replies
++export function listLocalComments(slideId: string): SlideComment[] {
++  return clone(readLocalStore().comments[slideId] ?? []);
++}
++
++export function hasLiveLocalComment(slideId: string, commentId: string): boolean {
++  const list = readLocalStore().comments[slideId] ?? [];
++  return list.some((item) => item.id === commentId);
++}
++
++export function addLocalComment(slideId: string, input: AddCommentInput): SlideComment {
++  const created: SlideComment = {
++    id: nextId('c'),
++    line: input.line,
++    ts: new Date().toISOString(),
++    note: input.text.trim(),
++    author: 'You',
++    ...(input.rect ? { rect: input.rect } : {}),
++    ...(input.page !== undefined ? { page: input.page } : {}),
++    target: { line: input.line, column: input.column },
++    replies: [],
++  };
++  writeLocalStore((data) => {
++    data.comments[slideId] ??= [];
++    data.comments[slideId].push(created);
++  });
++  return created;
++}
++
++export function updateLocalComment(slideId: string, id: string, text: string): SlideComment | null {
++  let updated: SlideComment | null = null;
++  writeLocalStore((data) => {
++    const list = data.comments[slideId];
++    const target = list?.find((item) => item.id === id);
++    if (!target) return;
++    target.note = text.trim();
++    updated = clone(target);
++  });
++  return updated;
++}
++
++export function deleteLocalComment(slideId: string, id: string): void {
++  writeLocalStore((data) => {
++    const list = data.comments[slideId];
++    if (!list) return;
++    data.comments[slideId] = list.filter((item) => item.id !== id);
++  });
++}
++
++export function addLocalCommentReply(
++  slideId: string,
++  commentId: string,
++  reply: CommentReply,
++): SlideComment | null {
++  let updated: SlideComment | null = null;
++  writeLocalStore((data) => {
++    const list = data.comments[slideId];
++    const target = list?.find((item) => item.id === commentId);
++    if (!target) return;
++    target.replies ??= [];
++    target.replies.push({
++      id: reply.id || nextId('r'),
++      author: reply.author,
++      text: reply.text,
++      ts: reply.ts || new Date().toISOString(),
++      ...(reply.isAgent ? { isAgent: true } : {}),
++    });
++    updated = clone(target);
++  });
++  return updated;
++}
++
++// Element edits + structure ops
++export function getLocalPagePatch(slideId: string, pageKey: string): LocalPagePatch {
++  return clone(readLocalStore().pageEdits[slideId]?.[pageKey] ?? EMPTY_PAGE_PATCH());
++}
++
++const LOCAL_CLONE_PREFIX = '__local_clone__:';
++
++const NUMERIC_PX_PROPS = new Set([
++  'left',
++  'top',
++  'right',
++  'bottom',
++  'width',
++  'height',
++  'fontSize',
++  'borderRadius',
++  'padding',
++  'paddingTop',
++  'paddingRight',
++  'paddingBottom',
++  'paddingLeft',
++  'margin',
++  'gap',
++]);
++
++export function parseInsertedJsx(
++  jsx: string,
++): { tag: string; text: string; style: Record<string, string>; attrs?: Record<string, string> } | null {
++  if (jsx.startsWith(LOCAL_CLONE_PREFIX)) {
++    try {
++      const parsed = JSON.parse(jsx.slice(LOCAL_CLONE_PREFIX.length)) as {
++        tag?: string;
++        text?: string;
++        style?: Record<string, string>;
++        attrs?: Record<string, string>;
++      };
++      if (typeof parsed.tag === 'string') {
++        return {
++          tag: parsed.tag,
++          text: typeof parsed.text === 'string' ? parsed.text : '',
++          style: parsed.style && typeof parsed.style === 'object' ? parsed.style : {},
++          ...(parsed.attrs ? { attrs: parsed.attrs } : {}),
++        };
++      }
++    } catch {
++      return null;
++    }
++  }
++
++  const trimmed = jsx.trim();
++  const tagMatch = /^<([a-z][a-z0-9-]*)\b/i.exec(trimmed);
++  const tag = tagMatch?.[1]?.toLowerCase() ?? 'div';
++  const style: Record<string, string> = {};
++  const styleMatch = /style=\{\{\s*([\s\S]*?)\s*\}\}/.exec(trimmed);
++  if (styleMatch?.[1]) {
++    const propRegex =
++      /([a-zA-Z0-9_]+)\s*:\s*(?:'((?:\\.|[^'\\])*)'|"((?:\\.|[^"\\])*)"|(-?\d+(?:\.\d+)?))/g;
++    for (const match of styleMatch[1].matchAll(propRegex)) {
++      const key = match[1];
++      const strVal = match[2] ?? match[3];
++      const numVal = match[4];
++      if (strVal !== undefined) {
++        style[key] = strVal
++          .replace(/\\n/g, '\n')
++          .replace(/\\'/g, "'")
++          .replace(/\\"/g, '"')
++          .replace(/\\\\/g, '\\');
++      } else if (numVal !== undefined) {
++        style[key] = NUMERIC_PX_PROPS.has(key) ? `${numVal}px` : numVal;
++      }
++    }
++  }
++
++  let text = '';
++  if (!trimmed.endsWith('/>')) {
++    const closeOpen = trimmed.indexOf('>');
++    const lastClose = trimmed.lastIndexOf(`</${tag}>`);
++    if (closeOpen !== -1 && lastClose > closeOpen) {
++      const rawBody = trimmed.slice(closeOpen + 1, lastClose);
++      text = rawBody
++        .split(/<br\s*\/?>/i)
++        .map((line) => {
++          const expr = /^\{\s*'((?:\\.|[^'\\])*)'\s*\}$/.exec(line.trim());
++          if (expr?.[1] !== undefined) {
++            return expr[1]
++              .replace(/\\n/g, '\n')
++              .replace(/\\'/g, "'")
++              .replace(/\\\\/g, '\\');
++          }
++          return line;
++        })
++        .join('\n');
++    }
++  }
++
++  return { tag, text, style };
++}
++
++function captureDomCloneDescriptor(line: number, column: number): string | null {
++  if (typeof document === 'undefined') return null;
++  const el = document.querySelector<HTMLElement>(
++    `[data-inspector-root] [data-slide-loc="${line}:${column}"]`,
++  );
++  if (!el) return null;
++  const style: Record<string, string> = {};
++  for (let i = 0; i < el.style.length; i++) {
++    const prop = el.style[i];
++    const camel = prop.replace(/-([a-z])/g, (_, ch: string) => ch.toUpperCase());
++    style[camel] = el.style.getPropertyValue(prop);
++  }
++  const cs = getComputedStyle(el);
++  if (!style.color) style.color = cs.color;
++  if (!style.fontSize) style.fontSize = cs.fontSize;
++  if (!style.fontWeight) style.fontWeight = cs.fontWeight;
++  if (!style.lineHeight) style.lineHeight = cs.lineHeight;
++  if (!style.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)') {
++    style.backgroundColor = cs.backgroundColor;
++  }
++  if (!style.borderRadius && cs.borderRadius !== '0px') style.borderRadius = cs.borderRadius;
++  const attrs: Record<string, string> = {};
++  if (el.tagName === 'IMG' && el.getAttribute('src')) {
++    attrs.src = el.getAttribute('src') ?? '';
++  }
++  return (
++    LOCAL_CLONE_PREFIX +
++    JSON.stringify({
++      tag: el.tagName.toLowerCase(),
++      text: el.innerText ?? el.textContent ?? '',
++      style,
++      ...(Object.keys(attrs).length ? { attrs } : {}),
++    })
++  );
++}
++
++function applyOpToPatch(patch: LocalPagePatch, locKey: string, op: EditOp): void {
++  if (op.kind === 'set-style') {
++    const inserted = patch.inserted.find((item) => `${item.line}:${item.column}` === locKey);
++    if (inserted) {
++      if (op.value === null) delete inserted.style[op.key];
++      else inserted.style[op.key] = op.value;
++      return;
++    }
++    patch.styles[locKey] ??= {};
++    patch.styles[locKey][op.key] = op.value;
++  } else if (op.kind === 'set-text') {
++    const inserted = patch.inserted.find((item) => `${item.line}:${item.column}` === locKey);
++    if (inserted) {
++      inserted.text = op.value;
++    }
++    patch.texts[locKey] = {
++      ...(patch.texts[locKey] ?? {}),
++      value: op.value,
++    };
++  } else if (op.kind === 'set-text-range-style') {
++    patch.texts[locKey] ??= {};
++    patch.texts[locKey].rangeStyles ??= [];
++    patch.texts[locKey].rangeStyles.push({
++      start: op.start,
++      end: op.end,
++      key: op.key,
++      value: op.value,
++    });
++  } else if (op.kind === 'set-attr-asset') {
++    const inserted = patch.inserted.find((item) => `${item.line}:${item.column}` === locKey);
++    if (inserted) {
++      inserted.attrs ??= {};
++      inserted.attrs[op.attr] = op.previewUrl;
++      return;
++    }
++    patch.attrs[locKey] ??= {};
++    patch.attrs[locKey][op.attr] = op.previewUrl;
++  } else if (op.kind === 'remove-element') {
++    const beforeCount = patch.inserted.length;
++    patch.inserted = patch.inserted.filter((item) => `${item.line}:${item.column}` !== locKey);
++    if (patch.inserted.length === beforeCount && !patch.removed.includes(locKey)) {
++      patch.removed.push(locKey);
++    }
++  }
++}
++
++export function applyLocalBatch(
++  slideId: string,
++  pageKey: string,
++  edits: Array<Edit | StructureEdit>,
++  options?: BatchOptions,
++): BatchResponse {
++  const dryRun = options?.dryRun ?? false;
++  if (dryRun) {
++    const results: EditResult[] = edits.map((edit) => {
++      if ('ops' in edit && edit.ops[0]?.kind === 'copy-element' && 'line' in edit) {
++        const jsx = captureDomCloneDescriptor(edit.line, edit.column);
++        return jsx ? { ok: true, jsx } : { ok: false, error: 'Element not found on page.' };
++      }
++      return { ok: true };
++    });
++    return { results };
++  }
++
++  let results: EditResult[] = [];
++  let undoToken: string | undefined;
++  let hadStructure = false;
++
++  writeLocalStore((data) => {
++    data.pageEdits[slideId] ??= {};
++    const existing = data.pageEdits[slideId][pageKey] ?? EMPTY_PAGE_PATCH();
++    const before = clone(existing);
++    const next = clone(existing);
++
++    results = edits.map((edit): EditResult => {
++      if ('page' in edit) {
++        const op = edit.ops[0];
++        if (op.kind === 'insert-element') {
++          const parsed = parseInsertedJsx(op.jsx);
++          if (!parsed) return { ok: false, error: 'Could not parse inserted element.' };
++          const line = ++data.nextLocLine;
++          const column = 1;
++          next.inserted.push({
++            id: nextId('el'),
++            line,
++            column,
++            tag: parsed.tag,
++            text: parsed.text,
++            style: parsed.style,
++            ...(parsed.attrs ? { attrs: parsed.attrs } : {}),
++          });
++          hadStructure = true;
++          return { ok: true, created: { line, column } };
++        }
++        return { ok: false, error: 'Unsupported page edit.' };
++      }
++
++      const locKey = `${edit.line}:${edit.column}`;
++      const first = edit.ops[0];
++      if (first && 'kind' in first && first.kind === 'duplicate-element') {
++        const existingInserted = next.inserted.find(
++          (item) => `${item.line}:${item.column}` === locKey,
++        );
++        const descriptor =
++          first.jsx ??
++          (existingInserted
++            ? LOCAL_CLONE_PREFIX +
++              JSON.stringify({
++                tag: existingInserted.tag,
++                text: existingInserted.text,
++                style: existingInserted.style,
++                ...(existingInserted.attrs ? { attrs: existingInserted.attrs } : {}),
++              })
++            : captureDomCloneDescriptor(edit.line, edit.column));
++        const parsed = descriptor ? parseInsertedJsx(descriptor) : null;
++        if (!parsed) return { ok: false, error: 'Could not duplicate element.' };
++        const line = ++data.nextLocLine;
++        const column = 1;
++        next.inserted.push({
++          id: nextId('el'),
++          line,
++          column,
++          tag: parsed.tag,
++          text: parsed.text,
++          style: {
++            position: 'absolute',
++            ...parsed.style,
++            ...(first.style ?? {}),
++          },
++          ...(parsed.attrs ? { attrs: parsed.attrs } : {}),
++        });
++        hadStructure = true;
++        return { ok: true, created: { line, column } };
++      }
++
++      if (first && 'kind' in first && first.kind === 'copy-element') {
++        const jsx = captureDomCloneDescriptor(edit.line, edit.column);
++        return jsx ? { ok: true, jsx } : { ok: false, error: 'Could not copy element.' };
++      }
++
++      for (const op of edit.ops as EditOp[]) {
++        applyOpToPatch(next, locKey, op);
++      }
++      return { ok: true };
++    });
++
++    data.pageEdits[slideId][pageKey] = next;
++    if (hadStructure) {
++      undoToken = nextId('undo');
++      structureSnapshots.set(undoToken, {
++        slideId,
++        pageKey,
++        before,
++        after: clone(next),
++      });
++    }
++  });
++
++  return { results, ...(undoToken ? { undoToken } : {}) };
++}
++
++export function restoreLocalStructure(
++  slideId: string,
++  token: string,
++  direction: 'undo' | 'redo',
++): boolean {
++  const snapshot = structureSnapshots.get(token);
++  if (!snapshot || snapshot.slideId !== slideId) return false;
++  writeLocalStore((data) => {
++    data.pageEdits[slideId] ??= {};
++    data.pageEdits[slideId][snapshot.pageKey] = clone(
++      direction === 'undo' ? snapshot.before : snapshot.after,
++    );
++  });
++  return true;
++}
++
++function setElementLines(el: HTMLElement, text: string): void {
++  const lines = text.split('\n');
++  el.textContent = '';
++  for (let i = 0; i < lines.length; i++) {
++    if (lines[i]) el.append(document.createTextNode(lines[i]));
++    if (i < lines.length - 1) el.append(document.createElement('br'));
++  }
++}
++
++function applyRangeStyleToElement(el: HTMLElement, op: LocalTextRangeStyle): void {
++  const value =
++    op.value ?? (op.key === 'fontWeight' ? '400' : op.key === 'fontStyle' ? 'normal' : null);
++  if (value === null) return;
++  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
++  const textNodes: Text[] = [];
++  for (let current = walker.nextNode(); current; current = walker.nextNode()) {
++    if (current instanceof Text) textNodes.push(current);
++  }
++  let offset = 0;
++  for (const node of textNodes) {
++    const len = node.data.length;
++    const partStart = offset;
++    const partEnd = offset + len;
++    offset = partEnd;
++    const start = Math.max(op.start, partStart);
++    const end = Math.min(op.end, partEnd);
++    if (start >= end) continue;
++    const before = node.data.slice(0, start - partStart);
++    const selected = node.data.slice(start - partStart, end - partStart);
++    const after = node.data.slice(end - partStart);
++    const span = document.createElement('span');
++    (span.style as unknown as Record<string, string>)[op.key] = value;
++    span.textContent = selected;
++    node.replaceWith(document.createTextNode(before), span, document.createTextNode(after));
++  }
++}
++
++export function applyLocalDomPatch(root: HTMLElement, patch: LocalPagePatch): void {
++  // Remove previously injected local nodes before re-inserting so re-renders stay idempotent.
++  for (const existing of root.querySelectorAll<HTMLElement>('[data-osd-local-inserted]')) {
++    existing.remove();
++  }
++
++  const host = (root.firstElementChild as HTMLElement | null) ?? root;
++  if (patch.inserted.length > 0 && getComputedStyle(host).position === 'static') {
++    host.style.position = 'relative';
++  }
++
++  for (const item of patch.inserted) {
++    const node = document.createElement(item.tag);
++    node.dataset.slideLoc = `${item.line}:${item.column}`;
++    node.dataset.osdLocalInserted = item.id;
++    const style = node.style as unknown as Record<string, string>;
++    for (const [key, value] of Object.entries(item.style)) {
++      style[key] = value;
++    }
++    if (item.attrs) {
++      for (const [attr, value] of Object.entries(item.attrs)) {
++        node.setAttribute(attr, value);
++      }
++    }
++    if (item.text) setElementLines(node, item.text);
++    host.append(node);
++  }
++
++  for (const [loc, styles] of Object.entries(patch.styles)) {
++    for (const el of root.querySelectorAll<HTMLElement>(`[data-slide-loc="${loc}"]`)) {
++      const style = el.style as unknown as Record<string, string>;
++      for (const [key, value] of Object.entries(styles)) {
++        style[key] = value ?? '';
++      }
++    }
++  }
++
++  for (const [loc, textPatch] of Object.entries(patch.texts)) {
++    for (const el of root.querySelectorAll<HTMLElement>(`[data-slide-loc="${loc}"]`)) {
++      if (el.isContentEditable) continue;
++      if (textPatch.value !== undefined) setElementLines(el, textPatch.value);
++      for (const rangeOp of textPatch.rangeStyles ?? []) {
++        applyRangeStyleToElement(el, rangeOp);
++      }
++    }
++  }
++
++  for (const [loc, attrs] of Object.entries(patch.attrs)) {
++    for (const el of root.querySelectorAll<HTMLElement>(`[data-slide-loc="${loc}"]`)) {
++      for (const [attr, value] of Object.entries(attrs)) {
++        el.setAttribute(attr, value);
++      }
++    }
++  }
++
++  for (const loc of patch.removed) {
++    for (const el of root.querySelectorAll<HTMLElement>(`[data-slide-loc="${loc}"]`)) {
++      el.style.display = 'none';
++      el.setAttribute('data-osd-persisted-removed', 'true');
++    }
++  }
++}
+diff --git a/packages/core/src/app/lib/slides.ts b/packages/core/src/app/lib/slides.ts
+index ebb953b..29d1adb 100644
+--- a/packages/core/src/app/lib/slides.ts
++++ b/packages/core/src/app/lib/slides.ts
+@@ -4,24 +4,100 @@ import {
+   loadSlide as load,
+   slideThemes as themes,
+ } from 'virtual:open-slide/slides';
+-import type { SlideModule } from './sdk';
++import { useMemo, useSyncExternalStore } from 'react';
++import { createStarterPage, withLocalPageEdits } from './local-slide-renderer';
++import {
++  getEffectivePagePlan,
++  getEffectiveSlideIds,
++  getLocalCreatedAt,
++  getLocalDeck,
++  getLocalDesign,
++  getLocalNote,
++  getLocalStoreVersion,
++  getLocalTitleOverride,
++  subscribeLocalStore,
++} from './local-store';
++import type { Page, SlideModule } from './sdk';
+ 
++export const bundledSlideIds: readonly string[] = ids;
+ export const slideIds: string[] = ids;
+ export const slideThemes: Record<string, string> = themes;
+ export const slideCreatedAt: Record<string, number> = createdAt;
+ 
++export function getSlideCreatedAt(id: string): number {
++  return getLocalCreatedAt(id) ?? slideCreatedAt[id] ?? 0;
++}
++
++export function useSlideIds(): string[] {
++  const version = useSyncExternalStore(
++    subscribeLocalStore,
++    getLocalStoreVersion,
++    getLocalStoreVersion,
++  );
++  return useMemo(() => {
++    void version;
++    if (import.meta.env.DEV) return [...ids];
++    return getEffectiveSlideIds(ids);
++  }, [version]);
++}
++
+ export function slidesByTheme(themeId: string): string[] {
+-  return slideIds.filter((id) => slideThemes[id] === themeId);
++  const activeIds = import.meta.env.DEV ? slideIds : getEffectiveSlideIds(ids);
++  return activeIds.filter((id) => slideThemes[id] === themeId);
++}
++
++const sourceCountCache = new Map<string, number>();
++
++export function getKnownSourcePageCount(slideId: string): number {
++  return sourceCountCache.get(slideId) ?? 0;
+ }
+ 
+ export async function loadSlide(id: string): Promise<SlideModule> {
+-  return load(id);
++  if (import.meta.env.DEV) {
++    return load(id);
++  }
++
++  const localDeck = getLocalDeck(id);
++  const sourceId = localDeck?.baseSlideId ?? (localDeck ? undefined : id);
++  const baseMod: SlideModule | null = sourceId ? await load(sourceId) : null;
++  const sourcePages = baseMod?.default ?? [];
++  sourceCountCache.set(id, sourcePages.length);
++
++  const plan = getEffectivePagePlan(id, sourcePages.length);
++  const pages: Page[] = plan.map((slot) => {
++    const rawPage: Page =
++      slot.kind === 'source'
++        ? (sourcePages[slot.sourceIndex] ?? (() => null))
++        : createStarterPage(slot);
++    return withLocalPageEdits(id, slot.pageKey, rawPage);
++  });
++
++  const mergedNotes: (string | undefined)[] = plan.map((slot) => {
++    const localNote = getLocalNote(id, slot.pageKey);
++    if (localNote !== undefined) return localNote;
++    if (slot.kind === 'source') return baseMod?.notes?.[slot.sourceIndex];
++    return undefined;
++  });
++
++  const titleOverride = getLocalTitleOverride(id);
++  const designOverride = getLocalDesign(id);
++
++  return {
++    ...(baseMod ?? {}),
++    default: pages,
++    design: designOverride ?? baseMod?.design ?? localDeck?.design,
++    meta: {
++      ...(baseMod?.meta ?? {}),
++      title: titleOverride ?? baseMod?.meta?.title ?? localDeck?.title ?? id,
++    },
++    notes: mergedNotes,
++  };
+ }
+ 
+ export function changedSlideIds(data: unknown): string[] {
+   if (!data || typeof data !== 'object') return [];
+-  const ids = (data as { slideIds?: unknown }).slideIds;
+-  return Array.isArray(ids) ? (ids as string[]) : [];
++  const list = (data as { slideIds?: unknown }).slideIds;
++  return Array.isArray(list) ? (list as string[]) : [];
+ }
+ 
+ export function slideChangeIncludes(data: unknown, slideId: string): boolean {
+diff --git a/packages/core/src/app/lib/use-slide-module.ts b/packages/core/src/app/lib/use-slide-module.ts
+index 7432448..a1f257b 100644
+--- a/packages/core/src/app/lib/use-slide-module.ts
++++ b/packages/core/src/app/lib/use-slide-module.ts
+@@ -1,5 +1,6 @@
+ import config from 'virtual:open-slide/config';
+ import { useCallback, useEffect, useRef, useState } from 'react';
++import { subscribeLocalStore } from './local-store';
+ import type { SlideModule } from './sdk';
+ import { describeLoadError, type SlideErrorInfo } from './slide-errors';
+ import { loadSlide, slideChangeIncludes } from './slides';
+@@ -41,6 +42,16 @@ export function useSlideModule(slideId: string) {
+     reload(true);
+   }, [reload]);
+ 
++  useEffect(() => {
++    if (import.meta.env.DEV) return;
++    let cancelled = false;
++    return subscribeLocalStore(() => {
++      queueMicrotask(() => {
++        if (!cancelled) reload(false);
++      });
++    });
++  }, [reload]);
++
+   useEffect(() => {
+     if (!import.meta.hot) return;
+     let cancelled = false;
+diff --git a/packages/core/src/app/main.tsx b/packages/core/src/app/main.tsx
+index 586492f..6eec836 100644
+--- a/packages/core/src/app/main.tsx
++++ b/packages/core/src/app/main.tsx
+@@ -4,6 +4,9 @@ import { createRoot } from 'react-dom/client';
+ import { App } from './app';
+ import './styles.css';
+ 
++// Opt-in local mods register synchronously before window load so host bridges never miss the handshake.
++import.meta.glob('./mods/*.ts', { eager: true });
++
+ // biome-ignore lint/style/noNonNullAssertion: #root is guaranteed by index.html
+ createRoot(document.getElementById('root')!).render(
+   <StrictMode>
+diff --git a/packages/core/src/app/routes/home-shell.tsx b/packages/core/src/app/routes/home-shell.tsx
+index 270344a..fca7ba2 100644
+--- a/packages/core/src/app/routes/home-shell.tsx
++++ b/packages/core/src/app/routes/home-shell.tsx
+@@ -20,7 +20,7 @@ import { HomeCommandMenu } from '../components/command/home-command-menu';
+ import { SystemViewIcon } from '../components/sidebar/folder-item';
+ import { ALL_SLIDES_ID, ASSETS_ID, Sidebar, THEMES_ID } from '../components/sidebar/sidebar';
+ import type { FoldersManifest } from '../lib/sdk';
+-import { slideIds } from '../lib/slides';
++import { useSlideIds } from '../lib/slides';
+ import { themes as themeRegistry } from '../lib/themes';
+ 
+ export type HomeOutletContext = {
+@@ -62,6 +62,7 @@ export function HomeShell() {
+   const location = useLocation();
+   const [searchParams] = useSearchParams();
+   const t = useLocale();
++  const slideIds = useSlideIds();
+ 
+   const selectedId = pathToSelectedId(location.pathname, searchParams);
+ 
+@@ -106,7 +107,7 @@ export function HomeShell() {
+       }
+     }
+     return { draftSlides: draft, slidesByFolder: byFolder };
+-  }, [manifest]);
++  }, [manifest, slideIds]);
+ 
+   const countFor = (folderId: string | null) =>
+     folderId === null ? draftSlides.length : (slidesByFolder[folderId]?.length ?? 0);
+diff --git a/packages/core/src/app/routes/home.tsx b/packages/core/src/app/routes/home.tsx
+index a49ced0..8e5070e 100644
+--- a/packages/core/src/app/routes/home.tsx
++++ b/packages/core/src/app/routes/home.tsx
+@@ -14,7 +14,7 @@ import {
+   X,
+ } from 'lucide-react';
+ import { useEffect, useMemo, useRef, useState } from 'react';
+-import { Link, useOutletContext } from 'react-router-dom';
++import { Link, useNavigate, useOutletContext } from 'react-router-dom';
+ import { toast } from 'sonner';
+ import { Button } from '@/components/ui/button';
+ import {
+@@ -39,9 +39,10 @@ import { FolderIconChip, SLIDE_DND_MIME, SystemViewIcon } from '../components/si
+ import { ALL_SLIDES_ID, DRAFT_ID } from '../components/sidebar/sidebar';
+ import { SlideCanvas } from '../components/slide-canvas';
+ import { SafePage } from '../components/slide-error';
++import { createLocalDeck, getLocalStoreVersion, subscribeLocalStore } from '../lib/local-store';
+ import { SlidePageProvider } from '../lib/page-context';
+ import type { Folder, SlideModule } from '../lib/sdk';
+-import { loadSlide, slideCreatedAt, slideIds } from '../lib/slides';
++import { bundledSlideIds, getSlideCreatedAt, loadSlide, useSlideIds } from '../lib/slides';
+ import type { HomeOutletContext } from './home-shell';
+ 
+ type SortKey = 'created-desc' | 'created-asc' | 'title-asc' | 'title-desc';
+@@ -89,6 +90,7 @@ export function Home() {
+     deleteSlide,
+   } = useOutletContext<HomeOutletContext>();
+   const t = useLocale();
++  const slideIds = useSlideIds();
+ 
+   const isAll = selectedId === ALL_SLIDES_ID;
+   const isDraft = selectedId === DRAFT_ID;
+@@ -125,10 +127,10 @@ export function Home() {
+         list.sort((a, b) => TITLE_COLLATOR.compare(titleOf(b), titleOf(a)));
+         break;
+       case 'created-asc':
+-        list.sort((a, b) => (slideCreatedAt[a] ?? 0) - (slideCreatedAt[b] ?? 0));
++        list.sort((a, b) => getSlideCreatedAt(a) - getSlideCreatedAt(b));
+         break;
+       default:
+-        list.sort((a, b) => (slideCreatedAt[b] ?? 0) - (slideCreatedAt[a] ?? 0));
++        list.sort((a, b) => getSlideCreatedAt(b) - getSlideCreatedAt(a));
+     }
+     return list;
+   }, [filteredSlides, sortKey, titleMap]);
+@@ -197,7 +199,7 @@ export function Home() {
+           <div className="ml-auto flex w-full items-center gap-2 md:w-auto">
+             <SortControl value={sortKey} onChange={setSortKey} />
+             <SearchInput value={query} onChange={setQuery} />
+-            {import.meta.env.DEV && <NewDeckButton />}
++            <NewDeckButton />
+           </div>
+         </div>
+       </header>
+@@ -335,18 +337,36 @@ function useCreateDeckWithAgent() {
+ 
+ function NewDeckButton() {
+   const t = useLocale();
++  const navigate = useNavigate();
+   const agent = useCreateDeckWithAgent();
+-  if (!agent) return null;
++  if (import.meta.env.DEV) {
++    if (!agent) return null;
++    return (
++      <Button
++        size="sm"
++        className="h-8 shrink-0"
++        onClick={agent.start}
++        title={
++          agent.provider
++            ? format(t.agent.createDeckWith, { provider: agent.provider.name })
++            : t.agent.createDeck
++        }
++      >
++        <Plus />
++        {t.agent.createDeck}
++      </Button>
++    );
++  }
+   return (
+     <Button
+       size="sm"
+       className="h-8 shrink-0"
+-      onClick={agent.start}
+-      title={
+-        agent.provider
+-          ? format(t.agent.createDeckWith, { provider: agent.provider.name })
+-          : t.agent.createDeck
+-      }
++      data-new-deck-button
++      onClick={() => {
++        const id = createLocalDeck(bundledSlideIds, 'Untitled Deck');
++        navigate(`/s/${encodeURIComponent(id)}`);
++      }}
++      title={t.agent.createDeck}
+     >
+       <Plus />
+       {t.agent.createDeck}
+@@ -512,13 +532,26 @@ function SlideCard({
+ 
+   useEffect(() => {
+     let cancelled = false;
+-    loadSlide(id)
+-      .then((mod) => {
+-        if (!cancelled) setSlide(mod);
+-      })
+-      .catch(() => {});
++    const load = () => {
++      loadSlide(id)
++        .then((mod) => {
++          if (!cancelled) setSlide(mod);
++        })
++        .catch(() => {});
++    };
++    load();
++    if (import.meta.env.DEV) {
++      return () => {
++        cancelled = true;
++      };
++    }
++    const stop = subscribeLocalStore(() => {
++      void getLocalStoreVersion();
++      load();
++    });
+     return () => {
+       cancelled = true;
++      stop();
+     };
+   }, [id]);
+ 
+@@ -585,42 +618,40 @@ function SlideCard({
+           )}
+         </div>
+ 
+-        {import.meta.env.DEV && (
+-          <div className="absolute right-2 top-2 z-20">
+-            <DropdownMenu>
+-              <DropdownMenuTrigger
+-                render={
+-                  <button
+-                    type="button"
+-                    onClick={(e) => e.stopPropagation()}
+-                    className="flex size-7 items-center justify-center rounded-[5px] bg-material text-foreground shadow-edge ring-1 ring-border opacity-0 outline-none backdrop-blur-xl backdrop-saturate-150 hover:bg-card group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-ring/40 aria-expanded:opacity-100 motion-safe:transition-opacity motion-safe:duration-150"
+-                    aria-label={tCard.home.slideActions}
+-                  >
+-                    <MoreHorizontal className="size-3.5" />
+-                  </button>
+-                }
+-              />
+-              <DropdownMenuContent align="end" className="min-w-[160px]">
+-                <DropdownMenuItem onClick={() => setDialog('rename')}>
+-                  <Pencil />
+-                  {tCard.common.rename}
+-                </DropdownMenuItem>
+-                <DropdownMenuItem onClick={() => onDuplicate()}>
+-                  <Copy />
+-                  {tCard.home.duplicate}
+-                </DropdownMenuItem>
+-                <DropdownMenuItem onClick={() => setDialog('move')}>
+-                  <FolderInput />
+-                  {tCard.home.moveToFolder}
+-                </DropdownMenuItem>
+-                <DropdownMenuItem variant="destructive" onClick={() => setDialog('delete')}>
+-                  <Trash2 />
+-                  {tCard.common.delete}
+-                </DropdownMenuItem>
+-              </DropdownMenuContent>
+-            </DropdownMenu>
+-          </div>
+-        )}
++        <div className="absolute right-2 top-2 z-20">
++          <DropdownMenu>
++            <DropdownMenuTrigger
++              render={
++                <button
++                  type="button"
++                  onClick={(e) => e.stopPropagation()}
++                  className="flex size-7 items-center justify-center rounded-[5px] bg-material text-foreground shadow-edge ring-1 ring-border opacity-0 outline-none backdrop-blur-xl backdrop-saturate-150 hover:bg-card group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-ring/40 aria-expanded:opacity-100 motion-safe:transition-opacity motion-safe:duration-150"
++                  aria-label={tCard.home.slideActions}
++                >
++                  <MoreHorizontal className="size-3.5" />
++                </button>
++              }
++            />
++            <DropdownMenuContent align="end" className="min-w-[160px]">
++              <DropdownMenuItem onClick={() => setDialog('rename')}>
++                <Pencil />
++                {tCard.common.rename}
++              </DropdownMenuItem>
++              <DropdownMenuItem onClick={() => onDuplicate()}>
++                <Copy />
++                {tCard.home.duplicate}
++              </DropdownMenuItem>
++              <DropdownMenuItem onClick={() => setDialog('move')}>
++                <FolderInput />
++                {tCard.home.moveToFolder}
++              </DropdownMenuItem>
++              <DropdownMenuItem variant="destructive" onClick={() => setDialog('delete')}>
++                <Trash2 />
++                {tCard.common.delete}
++              </DropdownMenuItem>
++            </DropdownMenuContent>
++          </DropdownMenu>
++        </div>
+       </div>
+ 
+       <RenameDialog
+diff --git a/packages/core/src/app/routes/slide.tsx b/packages/core/src/app/routes/slide.tsx
+index 7a41e0e..d8c7fad 100644
+--- a/packages/core/src/app/routes/slide.tsx
++++ b/packages/core/src/app/routes/slide.tsx
+@@ -115,6 +115,13 @@ import {
+   exportSlideAsPptx,
+   type PptxExportProgress,
+ } from '../lib/export-pptx';
++import {
++  addLocalPage,
++  deleteLocalPage,
++  duplicateLocalPage,
++  reorderLocalPages,
++} from '../lib/local-store';
++import { getKnownSourcePageCount } from '../lib/slides';
+ import { changeNotesPages } from '../lib/inspector/use-notes';
+ import type { SlideModule } from '../lib/sdk';
+ import { embedCode, embedUrl } from '../lib/share-links';
+@@ -134,6 +141,7 @@ type PagePlan = {
+   order: number[];
+   request: string;
+   init: RequestInit;
++  local?: () => string;
+ };
+ 
+ export function Slide() {
+@@ -336,6 +344,9 @@ export function Slide() {
+           apply: async () => {
+             setDeck({ slideId, pages: moved });
+             if (nextIndex !== at) showPage(nextIndex);
++            if (!import.meta.env.DEV && next.local) {
++              return next.local();
++            }
+             const res = await fetch(next.request, next.init);
+             const body = (await res.json().catch(() => ({ error: res.statusText }))) as {
+               error?: string;
+@@ -369,6 +380,7 @@ export function Slide() {
+               headers: { 'content-type': 'application/json' },
+               body: JSON.stringify({ order }),
+             },
++            local: () => reorderLocalPages(slideId, getKnownSourcePageCount(slideId), order),
+           };
+         });
+       } catch (err) {
+@@ -388,6 +400,7 @@ export function Slide() {
+             order,
+             request: `/__slides/${encodeURIComponent(slideId)}/pages/${i}/duplicate`,
+             init: { method: 'POST' },
++            local: () => duplicateLocalPage(slideId, getKnownSourcePageCount(slideId), i),
+           };
+         });
+         if (changed) toast.success(format(t.thumbnailRail.toastDuplicated, { n: i + 1 }));
+@@ -410,6 +423,7 @@ export function Slide() {
+             order,
+             request: `/__slides/${encodeURIComponent(slideId)}/pages/${i}/add`,
+             init: { method: 'POST' },
++            local: () => addLocalPage(slideId, getKnownSourcePageCount(slideId), i),
+           };
+         });
+         if (changed) showPage(i + 1);
+@@ -430,6 +444,7 @@ export function Slide() {
+             order,
+             request: `/__slides/${encodeURIComponent(slideId)}/pages/${i}`,
+             init: { method: 'DELETE' },
++            local: () => deleteLocalPage(slideId, getKnownSourcePageCount(slideId), i),
+           };
+         });
+         if (changed) toast.success(format(t.thumbnailRail.toastDeleted, { n: i + 1 }));
+@@ -443,14 +458,11 @@ export function Slide() {
+   );
+ 
+   const thumbnailActions = useMemo<ThumbnailActions | undefined>(
+-    () =>
+-      import.meta.env.DEV
+-        ? {
+-            onAdd: addPage,
+-            onDuplicate: duplicatePage,
+-            onDelete: deletePage,
+-          }
+-        : undefined,
++    () => ({
++      onAdd: addPage,
++      onDuplicate: duplicatePage,
++      onDelete: deletePage,
++    }),
+     [addPage, duplicatePage, deletePage],
+   );
+ 
+@@ -497,7 +509,7 @@ export function Slide() {
+       } else if (e.key === 'p' || e.key === 'P') {
+         if (slideId) openPresenterWindow(slideId);
+         present('window');
+-      } else if (import.meta.env.DEV && (e.key === 'd' || e.key === 'D')) {
++      } else if (e.key === 'd' || e.key === 'D') {
+         setDesignOpen((v) => !v);
+       } else if (import.meta.env.DEV && (e.key === 'a' || e.key === 'A')) {
+         toggleAgent();
+@@ -768,6 +780,8 @@ export function Slide() {
+     <HistoryProvider pageIndex={index} onPageChange={goTo}>
+       <InspectorProvider
+         slideId={slideId}
++        slideTitle={title}
++        totalPages={pageCount}
+         pageIndex={index}
+         revision={pages}
+         panelHidden={designOpen || agentOpen}
+@@ -899,7 +913,7 @@ export function Slide() {
+                     )}
+                   </DropdownMenuTrigger>
+                   <DropdownMenuContent align="end" className="min-w-[200px]">
+-                    {narrowToolbar && import.meta.env.DEV && (
++                    {narrowToolbar && (
+                       <EditorMenuItems
+                         designOpen={designOpen}
+                         onDesignToggle={() => setDesignOpen((v) => !v)}
+@@ -945,7 +959,15 @@ export function Slide() {
+                     size="sm"
+                     variant="brand"
+                     aria-label={t.slide.present}
+-                    onClick={() => present(isMobile ? 'window' : 'fullscreen')}
++                    onClick={() =>
++                      present(
++                        isMobile ||
++                          !document.fullscreenEnabled ||
++                          window.parent !== window
++                          ? 'window'
++                          : 'fullscreen',
++                      )
++                    }
+                     className="rounded-r-none px-2.5 lg:px-3"
+                   >
+                     <Play className="size-3.5 fill-current" />
+@@ -1015,7 +1037,7 @@ export function Slide() {
+                       design={slide.design}
+                       current={index}
+                       onSelect={goTo}
+-                      onReorder={import.meta.env.DEV ? reorderPage : undefined}
++                      onReorder={reorderPage}
+                       actions={thumbnailActions}
+                       moduleTransition={slide.transition}
+                       onOverview={openOverview}
+@@ -1048,7 +1070,7 @@ export function Slide() {
+                       <InspectOverlay />
+                       <InlineEditLayer />
+                       <SaveBar />
+-                      {import.meta.env.DEV && <CommentLayer />}
++                      <CommentLayer />
+                       {agentActivity && <AgentPresence activity={agentActivity} revision={pages} />}
+                     </main>
+                   </CanvasContextMenu>
+@@ -1093,14 +1115,12 @@ export function Slide() {
+                     }
+                   />
+                 </div>
+-                {import.meta.env.DEV && (
+-                  <NotesDrawer
+-                    slideId={slideId}
+-                    index={index}
+-                    total={pageCount}
+-                    initial={slide.notes?.[index]}
+-                  />
+-                )}
++                <NotesDrawer
++                  slideId={slideId}
++                  index={index}
++                  total={pageCount}
++                  initial={slide.notes?.[index]}
++                />
+                 <OverviewGrid
+                   pages={pages}
+                   design={slide.design}
+@@ -1408,16 +1428,6 @@ function InlineTitleEditor({
+     );
+   }
+ 
+-  if (!import.meta.env.DEV) {
+-    return (
+-      <div className="flex min-w-0 items-baseline justify-center">
+-        <h1 className="truncate font-heading text-[13.5px] font-semibold tracking-[-0.01em]">
+-          {title}
+-        </h1>
+-      </div>
+-    );
+-  }
+-
+   return (
+     <div className="flex min-w-0 items-center justify-center">
+       <button
+diff --git a/packages/core/src/vite/loc-tags-plugin.ts b/packages/core/src/vite/loc-tags-plugin.ts
+index 4126f5a..114f616 100644
+--- a/packages/core/src/vite/loc-tags-plugin.ts
++++ b/packages/core/src/vite/loc-tags-plugin.ts
+@@ -70,7 +70,6 @@ export function locTagsPlugin(opts: LocTagsPluginOptions): Plugin {
+   const slidesRoot = path.resolve(opts.userCwd, opts.slidesDir ?? 'slides').replace(/\\/g, '/');
+   return {
+     name: 'open-slide:loc-tags',
+-    apply: 'serve',
+     // Must run before @vitejs/plugin-react so the JSX transform
+     // sees our injected attributes.
+     enforce: 'pre',

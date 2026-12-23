@@ -149,6 +149,7 @@ const {
   isValidProviderApiBaseUrl,
   listProviderApiIdsForTemplateUse,
   resolveProviderApiOAuthAccessToken,
+  resolveProviderApiBearerToken,
 } = await import("./index.js");
 const { createGitHubRepoFilesAction } =
   await import("./actions/github-repo-files.js");
@@ -190,6 +191,7 @@ describe("provider API template-use allow-list", () => {
     expect(listProviderApiIdsForTemplateUse("slides")).toEqual([
       "google_drive",
       "google_slides",
+      "notion",
     ]);
   });
 });
@@ -1331,9 +1333,10 @@ describe("provider API runtime", () => {
       connectionId: "dbt-connection",
     });
 
+    // oracle-change: dbt has no shared default host; each connection supplies its own URL.
     expect(catalog[0]).toMatchObject({
       requiresConnectionId: true,
-      defaultBaseUrl: "https://wg204.semantic-layer.us1.dbt.com/api/graphql",
+      defaultBaseUrl: null,
       credentialKeys: ["DBT_SEMANTIC_LAYER_TOKEN"],
     });
     expect(catalog[0]?.examples?.[0]?.body?.query).toContain(
@@ -1380,6 +1383,27 @@ describe("provider API runtime", () => {
         connectionId: "dbt-connection",
       }),
     ).rejects.toThrow(/registered provider host suffix/);
+
+    resolveWorkspaceConnectionForApp.mockResolvedValue({
+      available: true,
+      connection: {
+        id: "dbt-connection",
+        ownerEmail: "ada@example.com",
+        orgId: "org-1",
+        config: {},
+      },
+      appAccess: null,
+      reason: "Connected.",
+    });
+    await expect(
+      runtime.executeRequest({
+        provider: "dbt",
+        method: "POST",
+        path: "/api/graphql",
+        body: { query: "query { viewer { id } }" },
+        connectionId: "dbt-connection",
+      }),
+    ).rejects.toThrow(/no URL configured/);
     expect(calls).toHaveLength(1);
   });
 
@@ -2139,10 +2163,13 @@ describe("provider API runtime", () => {
       path: "/spreadsheets",
     });
 
+    // Sheets writes into the token owner's Drive, so another member's
+    // org-shared connection must never resolve for this caller.
     expect(resolveWorkspaceConnectionForApp).toHaveBeenCalledWith(
       expect.objectContaining({
         appId: "analytics",
         provider: "google_sheets",
+        connectionOwnerEmail: "ada@example.com",
         requireConnected: true,
       }),
     );
@@ -3643,6 +3670,26 @@ describe("provider API runtime", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("requires a dbt workspace connectionId before resolving its bearer token", async () => {
+    const runtime = createProviderApiRuntime({
+      appId: "analytics",
+      providerIds: ["dbt"],
+      getCredentialContext: () => credentialContext,
+    });
+
+    for (const connectionId of [undefined, " "]) {
+      await expect(
+        resolveProviderApiBearerToken(runtime, {
+          provider: "dbt",
+          connectionId,
+        }),
+      ).rejects.toThrow(
+        "dbt Semantic Layer Provider API requests require a workspace connectionId.",
+      );
+    }
+    expect(resolveWorkspaceConnectionForApp).not.toHaveBeenCalled();
+  });
+
   it("keeps a Salesforce OAuth token on its exact connection instance", async () => {
     listOAuthAccountsByOwner.mockResolvedValue([
       {
@@ -4546,7 +4593,7 @@ describe("provider API runtime", () => {
     expect(throttled.guidance).not.toContain("••• → Connections");
   });
 
-  it("catalogs Notion's integration-label caveat", async () => {
+  it("catalogs Notion search and page reads alongside its connection guidance", async () => {
     const runtime = createProviderApiRuntime({
       appId: "analytics",
       providerIds: ["notion"],
@@ -4555,6 +4602,21 @@ describe("provider API runtime", () => {
 
     const [catalogEntry] = (await runtime.listCatalog("notion")) as any[];
 
+    expect(catalogEntry.templateUses).toEqual([
+      "analytics",
+      "brain",
+      "content",
+      "dispatch",
+      "slides",
+    ]);
+    expect(catalogEntry.examples).toEqual([
+      { label: "Search", method: "POST", path: "/search", body: {} },
+      {
+        label: "Read page markdown",
+        method: "GET",
+        path: "/pages/{page_id}/markdown",
+      },
+    ]);
     expect(catalogEntry.notes[0]).toContain("Notion-side integration label");
     expect(catalogEntry.accessErrorGuidance).toContain("••• → Connections");
   });

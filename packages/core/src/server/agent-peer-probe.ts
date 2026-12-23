@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 
 import { ANTHROPIC_MANAGED_AGENTS_BETA_HEADER } from "../a2a/anthropic-managed-agents.js";
+import { canonicalA2AAudience } from "../a2a/audience.js";
 import { resolveA2ACallerAuth } from "../a2a/caller-auth.js";
 import { A2AClient } from "../a2a/client.js";
 import {
@@ -101,7 +102,11 @@ export async function probePeerAgent(
   let auth: Awaited<ReturnType<PeerProbeDeps["resolveCallerAuth"]>> | undefined;
   let apiKey: string | undefined;
   try {
-    auth = agent.auth ? undefined : await deps.resolveCallerAuth();
+    auth = agent.auth
+      ? undefined
+      : await deps.resolveCallerAuth({
+          audience: canonicalA2AAudience(agent.url),
+        });
     apiKey = agent.auth
       ? await deps.resolveRemoteAgentToken(agent.auth, {
           userEmail: getRequestUserEmail(),

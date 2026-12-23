@@ -1,0 +1,100 @@
+import { useState } from "react";
+
+import type { Credit } from "./guides/types";
+import { CreditLine } from "./store-guide-parts";
+import { Highlights } from "./store-highlights";
+import { StoreScreenshot } from "./store-tiles";
+
+export const publisherScreenshot = "Publisher image"; // i18n-ignore: English comparison articles only.
+
+export function InterfaceGallery({
+  slides,
+  name,
+}: {
+  name?: string;
+  slides: {
+    src: string;
+    alt: string;
+    caption: string;
+    source?: string | undefined;
+    credit?: Credit | undefined;
+    width?: number | undefined;
+    height?: number | undefined;
+  }[];
+}) {
+  const [selected, setSelected] = useState(0);
+  const slide = slides.at(selected) ?? slides.at(0);
+  if (!slide) return null;
+  return (
+    <figure className="m-0 min-w-0">
+      <a
+        href={slide.src}
+        target="_blank"
+        rel="noreferrer"
+        className="block cursor-zoom-in"
+      >
+        <StoreScreenshot
+          src={slide.src}
+          hero={Boolean(name)}
+          referrerPolicy="no-referrer"
+          alt={slide.alt}
+          width={slide.width}
+          height={slide.height}
+          className={
+            "w-full rounded-xl object-contain " +
+            (slide.width ? "h-auto" : "aspect-[8/5]")
+          }
+        />
+      </a>
+      {slides.length > 1 && (
+        <div className="mt-3 flex gap-2">
+          {slides.map((item, i) => (
+            <button
+              key={item.src}
+              type="button"
+              aria-label={item.alt}
+              aria-pressed={selected === i}
+              onClick={() => setSelected(i)}
+              className="min-w-0 cursor-pointer rounded-md opacity-65 transition-opacity hover:opacity-100 aria-pressed:opacity-100 aria-pressed:ring-2 aria-pressed:ring-[var(--b-text-primary)] aria-pressed:ring-offset-2 aria-pressed:ring-offset-[var(--b-bg-page)]"
+            >
+              <StoreScreenshot
+                src={item.src}
+                alt=""
+                hero={false}
+                referrerPolicy="no-referrer"
+                className="aspect-[5/3] w-16 max-w-full rounded-md object-cover"
+              />
+            </button>
+          ))}
+        </div>
+      )}
+      <figcaption
+        aria-live="polite"
+        className={
+          "mt-3 leading-relaxed text-[var(--b-text-secondary)]" +
+          (name ? " text-sm" : "")
+        }
+      >
+        {name && (
+          <span className="mb-1 block font-medium text-[var(--b-text-primary)]">
+            {name}
+          </span>
+        )}
+        <Highlights text={slide.caption} />
+        {slide.credit && (
+          <span className="mt-1 block text-sm [&_a]:underline! [&_a]:underline-offset-4">
+            <CreditLine {...slide.credit} />
+          </span>
+        )}
+        {slide.source && !slide.credit && (
+          <>
+            {" "}
+            <a className="underline! underline-offset-4" href={slide.source}>
+              {publisherScreenshot}
+            </a>
+          </>
+        )}
+      </figcaption>
+    </figure>
+  );
+}

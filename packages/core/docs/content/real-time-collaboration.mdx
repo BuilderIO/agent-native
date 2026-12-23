@@ -108,11 +108,10 @@ the same result regardless of order.
 ### 2. SQL canonical content (durable source of truth)
 
 Yjs state is persisted in a `_collab_docs` table as base64-encoded binary.
-The table is framework-managed and uses PostgreSQL. Each row carries an
-optimistic-concurrency version column
-to prevent concurrent write races. Tombstone compaction runs opportunistically
-when the stored blob exceeds 4× the freshly encoded state — no background job
-required.
+The table is framework-managed and uses PostgreSQL. Each row carries a version
+column. Server edits lock the row, load it, apply their change and save a
+freshly encoded copy of the whole document before they commit, so concurrent
+writes take turns and the stored state never needs a separate compaction job.
 
 ### 3. `updatedAt`-gated reconcile (agent-edit propagation)
 
@@ -588,16 +587,15 @@ plugin:
 
 ## Transport and performance {#transport}
 
-| Property                     | Value                                                      |
-| ---------------------------- | ---------------------------------------------------------- |
-| Update debounce              | ~80 ms (coalesces rapid keystrokes via `Y.mergeUpdates`)   |
-| Poll interval (no SSE)       | 2 s (configurable via `pollInterval`)                      |
-| Poll interval (SSE healthy)  | ~12 s (configurable via `pollIntervalWithSse`)             |
-| State-vector fetch frequency | On reconnect, ring-buffer gap, or every 15th poll cycle    |
-| Backoff on error             | Exponential with jitter, cap ~15 s                         |
-| Max payload (writes)         | 2 MB default, configurable via `maxPayloadBytes`           |
-| Compaction threshold         | Stored blob > 4× fresh encoding triggers tombstone compact |
-| Per-write DB reads           | 1 (CAS version read inside `persistMergedState` only)      |
+| Property                     | Value                                                    |
+| ---------------------------- | -------------------------------------------------------- |
+| Update debounce              | ~80 ms (coalesces rapid keystrokes via `Y.mergeUpdates`) |
+| Poll interval (no SSE)       | 2 s (configurable via `pollInterval`)                    |
+| Poll interval (SSE healthy)  | ~12 s (configurable via `pollIntervalWithSse`)           |
+| State-vector fetch frequency | On reconnect, ring-buffer gap, or every 15th poll cycle  |
+| Backoff on error             | Exponential with jitter, cap ~15 s                       |
+| Max payload (writes)         | 2 MB default, configurable via `maxPayloadBytes`         |
+| Per-write DB work            | One transaction: lock the row, load it, save it          |
 
 ## Hosted Realtime Sync Gateway {#hosted-gateway}
 
@@ -879,10 +877,17 @@ Key properties:
 </Callout>
 
 - **In-process write locks on serverless** — The `_writeLocks` map is
-  process-local. Concurrent requests landing on different serverless
-  invocations serialize at the SQL CAS layer (optimistic concurrency) rather
-  than the in-memory lock. This is safe but means high-throughput scenarios on
-  serverless may see more CAS retries.
+  process-local, so server edits from different serverless invocations take
+  turns on the document's database row instead. `applyText`, `applyJson`,
+  `applyPatchOps`, `searchAndReplace` and `applyUpdate` each lock the row
+  (`SELECT … FOR UPDATE`), load it, apply their change and save before they
+  commit; reads never wait. An edit waits at most five seconds for another
+  edit to the same document, then throws `CollabWriteBusyError` without saving
+  anything; retry it shortly (the collab HTTP routes answer 503). These edits
+  refuse to run inside a caller's database transaction and throw
+  `CollabWriteInTransactionError`; call them after the transaction commits.
+  Seeding, snapshot adoption and `withPreparedYDocMutation` keep their own
+  version-checked saves.
 - **Awareness is per-process** — The awareness in-memory store is
   process-local. Serverless / multi-process deployments see partial awareness
   state per invocation. Clients still receive full awareness snapshots on each

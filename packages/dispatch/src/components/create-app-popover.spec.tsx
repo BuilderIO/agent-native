@@ -3,7 +3,7 @@ import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { CreateAppFlow } from "./create-app-popover";
+import { CreateAppFlow, describeNewAppAccess } from "./create-app-popover";
 
 const sendToAgentChatMock = vi.hoisted(() => vi.fn());
 const devState = vi.hoisted(() => ({ isDevMode: false }));
@@ -314,6 +314,45 @@ describe("CreateAppFlow", () => {
     expect(findButton(container, "Try again")).toBeTruthy();
   });
 
+  it("shows a Builder rejection as an error with no Try again control", async () => {
+    const message =
+      "Builder refused to start the app branch: A signed-in caller can only run the agent as themselves. Retrying will not help; ask a workspace admin to check the workspace's Builder connection and space membership.";
+    startWorkspaceAppCreationResponse.result = {
+      mode: "builder-unavailable",
+      reason: "builder-rejected",
+      message,
+      appId: "release-notes-tracker",
+      projectId: "proj_1",
+    };
+    await renderAndSubmit("Build a release notes tracker");
+
+    await act(async () => {
+      await vi.waitFor(() => expect(container.textContent).toContain(message));
+    });
+    expect(container.textContent).not.toContain("usually temporary");
+    expect(
+      Array.from(container.querySelectorAll("div")).some(
+        (el) =>
+          el.textContent.includes(message) &&
+          el.className.includes("border-destructive"),
+      ),
+    ).toBe(true);
+    expect(() => findButton(container, "Try again")).toThrow();
+  });
+
+  it("asks Builder for a short app id from a long sentence prompt", async () => {
+    await renderAndSubmit(
+      "Build a release notes tracker where team members can draft, review, and publish release notes",
+    );
+
+    const call = fetchSpy.mock.calls.find(([input]) =>
+      String(input).includes("start-workspace-app-creation"),
+    );
+    expect(JSON.parse(String(call?.[1]?.body))).toMatchObject({
+      appId: "release-notes-tracker",
+    });
+  });
+
   it("renders coming-soon messages neutrally with no Builder setup control", async () => {
     startWorkspaceAppCreationResponse.result = {
       mode: "coming-soon",
@@ -391,5 +430,41 @@ describe("CreateAppFlow", () => {
     expect(branchLink?.getAttribute("href")).toBe(
       "https://branch.example.test",
     );
+  });
+});
+
+describe("describeNewAppAccess", () => {
+  it("names what a new app may use in plain words", () => {
+    expect(
+      describeNewAppAccess({
+        vaultAccessMode: "all-apps",
+        keyCount: 0,
+        resourceCount: 0,
+      }),
+    ).toBe("All saved keys");
+    expect(
+      describeNewAppAccess({
+        vaultAccessMode: "all-apps",
+        keyCount: 0,
+        resourceCount: 1,
+      }),
+    ).toBe("All saved keys and 1 resource pack");
+    expect(
+      describeNewAppAccess({
+        vaultAccessMode: "manual",
+        keyCount: 2,
+        resourceCount: 3,
+      }),
+    ).toBe("2 keys and 3 resource packs");
+  });
+
+  it("asks for a choice instead of listing what is missing", () => {
+    expect(
+      describeNewAppAccess({
+        vaultAccessMode: "manual",
+        keyCount: 0,
+        resourceCount: 0,
+      }),
+    ).toBe("Choose keys and resources");
   });
 });
