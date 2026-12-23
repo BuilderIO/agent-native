@@ -295,6 +295,16 @@ export function useEditorGenerationAndAccess({
     }
   }, []);
   const staleToastShownRef = useRef(false);
+  const replyOnlyToastRef = useRef<string | null>(null);
+  const closeReplyOnlyToast = useCallback(() => {
+    if (replyOnlyToastRef.current === null) return;
+    toast.close(replyOnlyToastRef.current);
+    replyOnlyToastRef.current = null;
+  }, []);
+  useEffect(() => {
+    if (hasPendingGeneration) closeReplyOnlyToast();
+  }, [closeReplyOnlyToast, hasPendingGeneration]);
+  useEffect(() => closeReplyOnlyToast, [closeReplyOnlyToast, id]);
   const generationModelRef = useRef<{
     model?: string;
     engine?: string;
@@ -448,24 +458,25 @@ export function useEditorGenerationAndAccess({
           return;
         }
 
-        const settledWithoutOutput =
-          outputState === "no_output" &&
-          isAttachmentOnlyGeneration(
-            completedPending?.prompt,
-            completedPending?.files ?? [],
-          );
-        if (outputState !== "has_output" && !settledWithoutOutput) {
+        if (outputState !== "has_output") {
           const preservedForRetry = rememberPendingGenerationForRetry(false);
+          const mayHaveOnlyReplied =
+            outputState === "no_output" &&
+            isAttachmentOnlyGeneration(
+              completedPending?.prompt,
+              completedPending?.files ?? [],
+            );
           clearPendingGeneration(id);
           setHasPendingGeneration(false);
           setRetryablePrompt(preservedForRetry);
-          const issue = preservedForRetry
-            ? t("designEditor.generationStoppedRetry")
-            : t("designEditor.generationStoppedCheckAgent");
-          setGenerationIssue(issue);
+          const issue =
+            preservedForRetry && !mayHaveOnlyReplied
+              ? t("designEditor.generationStoppedRetry")
+              : t("designEditor.generationStoppedCheckAgent");
+          setGenerationIssue(mayHaveOnlyReplied ? null : issue);
           if (preservedForRetry) {
             const retryToastId = toast.add({
-              type: "error",
+              ...(mayHaveOnlyReplied ? { timeout: 0 } : { type: "error" }),
               title: issue,
               actionProps: {
                 children: t("designEditor.tryAgain"),
@@ -475,6 +486,7 @@ export function useEditorGenerationAndAccess({
                 },
               },
             });
+            if (mayHaveOnlyReplied) replyOnlyToastRef.current = retryToastId;
           }
           staleToastShownRef.current = false;
           return;

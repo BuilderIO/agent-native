@@ -1046,12 +1046,22 @@ describe("a generation run that completes with nothing saved", () => {
     return access;
   }
 
-  it("settles an attachment-only turn quietly, since the agent may have only replied", async () => {
+  // oracle-change: an attached task that saved nothing must keep a retry, so the turn no longer drops its prompt; it still raises no error
+  it("keeps a retry without an error for an attachment-only turn, since the agent may have only replied", async () => {
     const access = await complete({ prompt: "", files: [SPEC_FILE] });
 
     expect(access().generationIssue).toBeNull();
-    expect(access().retryablePrompt).toBeNull();
+    expect(access().retryablePrompt).toMatchObject({
+      prompt: "",
+      files: [SPEC_FILE],
+      autoRetry: false,
+    });
     expect(mocks.toast.error).not.toHaveBeenCalled();
+    const offers = Object.values(mocks.toast).flatMap((fn) => fn.mock.calls);
+    expect(JSON.stringify(offers)).toContain(
+      "designEditor.generationStoppedCheckAgent",
+    );
+    expect(JSON.stringify(offers)).toContain("designEditor.tryAgain");
     expect(
       readPendingGeneration(DESIGN_ID, { allowUntimestamped: true }),
     ).toBeNull();
