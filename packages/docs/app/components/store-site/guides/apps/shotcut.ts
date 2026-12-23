@@ -68,6 +68,9 @@ export const shotcut: AppGuide = {
     "Shotcut’s user feedback comes from Linux app store reviews and Hacker News. We haven’t graded performance.",
   method: [
     [
+      "Premiere Pro sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
       "We opened three finished projects in Shotcut’s window on a Mac and looked through its menus, tools and filters. It crashed on us once, while panels were being moved. We haven’t edited a whole film in it by hand. In Shotcut 26.11.15 on Linux we tried seven files, three Premiere Pro projects and one each of Final Cut Pro 7 XML, FCPXML, OpenTimelineIO and EDL. The Premiere projects come from a public test collection, whose records say they were saved in Premiere Pro 26.5 and changed slightly afterward. We tried the Final Cut Pro 7 XML again on Windows. Open File turns that one away, because ",
       {
         text: "Shotcut’s code accepts only its own kind of XML",

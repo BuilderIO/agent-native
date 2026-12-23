@@ -77,6 +77,11 @@ export const drawdb: AppGuide = {
     "**Switch to drawDB if you design databases on your own.** It’s free, it needs no account, and your dbdiagram.io diagrams come with you. **Stay with dbdiagram.io to edit with colleagues**, to share a link safely or to keep files in VS Code. Either way, keep a saved file, because free drawDB stores your work only in the browser you used.",
   feedback:
     "User feedback isn’t graded yet for either app. Most of what we read about drawDB is in its own bug tracker, which says little about how happy people are.",
+  method: [
+    [
+      "dbdiagram.io sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+  ],
   original: "dbdiagram-io",
   stories: [
     {

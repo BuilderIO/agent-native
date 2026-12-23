@@ -124,6 +124,9 @@ export const figcraft: AppGuide = {
   feedback: "People like that FigCraft feels familiar and costs nothing.",
   method: [
     [
+      "Figma sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
       "We tried FigCraft 0.21.0 in two ways. The windows, the prototype and the comment come from its web version. We tried opening 21 public Figma files with its command-line tool, saved copies of the 20 that opened and exported the pictures we compared. We haven’t repeated those checks in the desktop app.",
     ],
     [

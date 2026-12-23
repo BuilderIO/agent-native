@@ -59,6 +59,11 @@ export const opendaw: AppGuide = {
   },
   takeaway:
     "**Choose openDAW if you’re starting out, teaching, or sketching ideas on whatever computer is in front of you.** Finish one song in it and export every track, so nothing you make is stuck there. **Stay with Ableton Live if you play live, record a band, or rely on plug-ins.** Those are the jobs it’s built for, and openDAW is still early software. If you mostly write melodies and want your plug-ins, look at Helio too.",
+  method: [
+    [
+      "Ableton Live sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+  ],
   original: "ableton-live",
   stories: [
     {
