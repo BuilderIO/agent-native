@@ -22,6 +22,7 @@ import {
 } from "../components/store-site/store-community-data";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
 import { editorPrice } from "../components/store-site/store-comparison-sources";
+import { storeApps } from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { developmentMarkdown } from "../components/store-site/store-development";
 import type { guideScore as scoreGuide } from "../components/store-site/store-file-results";
@@ -118,7 +119,7 @@ export function reviewReport(review: AppGuide) {
           : { name: app.name, path: "/apps/store/" + app.id + "/", icon };
       }),
     // These links stay on this site, so an app outside the Store needs a review.
-    // A review can bring its own app before its guide lists it.
+    // A review can bring its own app, which its guide may not list.
     ...reviews
       .filter(
         ({ id, original }) =>
@@ -128,7 +129,8 @@ export function reviewReport(review: AppGuide) {
           !guide.apps.some((app) => app.id === id),
       )
       .flatMap((other) => {
-        const app = outsideApp(other.name);
+        const app =
+          outsideApp(other.name) ?? storeApps.find(({ id }) => id === other.id);
         return app
           ? [
               {
