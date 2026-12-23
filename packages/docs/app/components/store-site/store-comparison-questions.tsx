@@ -294,7 +294,7 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Is PhotoCraft faster than Photoshop?",
-      "**Not at opening the large PSD we tried.** You wouldn’t notice a difference with a 340 MB file on a fast Mac. We haven’t graded their speed.",
+      "**We can’t call either one faster overall.** Both opened a 340 MB PSD in under a second on a fast Mac, and we haven’t graded their speed.",
       "See how we compared them",
       "#scoring",
     ],

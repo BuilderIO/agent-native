@@ -100,7 +100,7 @@ export const compositor: AppGuide = {
     scope: "Opening a 340 MB PSD in Compositor 1.9.5 on one M4 Max.",
   },
   performance:
-    "Compositor 1.9.5 took 1.2 seconds to import the layered file, about three times as long as Photoshop. Both wrote identical PNG pixels.",
+    "Compositor 1.9.5 took 1.2 seconds to import the layered file, about three times as long as Photoshop.",
   stories: [
     {
       kind: "story",
