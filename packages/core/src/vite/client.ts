@@ -5092,7 +5092,11 @@ function databasesForOtherNames(
       `The server ${usedKey ? "uses" : "needs"} ${sharedKey} if defineAppConfig() gives the app another name.`,
     );
   }
-  const known = databaseEnvKeys(env);
+  // An app named Netlify reads NETLIFY_DATABASE_URL first. Say so only when it
+  // is local, so a hosted one never excuses a local DATABASE_URL.
+  const known = databaseEnvKeys(env).filter(
+    (key) => !hosted || key !== "NETLIFY_DATABASE_URL",
+  );
   for (const key of Object.keys(env)) {
     // The server uppercases the name and replaces its hyphens.
     const name = /^([^a-z-]+)_DATABASE_URL$/.exec(key)?.[1];

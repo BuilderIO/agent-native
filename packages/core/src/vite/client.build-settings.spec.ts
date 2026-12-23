@@ -445,6 +445,23 @@ describe("production build settings", () => {
       },
     );
 
+    it("warns about a local Netlify database without excusing a local DATABASE_URL", async () => {
+      vi.stubEnv("BETTER_AUTH_SECRET", signingSecret);
+      vi.stubEnv("DATABASE_URL", database);
+      vi.stubEnv("NETLIFY_DATABASE_URL", "pglite:example-path");
+      await buildApp();
+      expect(console.warn).toHaveBeenLastCalledWith(
+        `[agent-native] Warning. The server uses NETLIFY_DATABASE_URL if the app is named NETLIFY in defineAppConfig(). ${docs}`,
+      );
+      defineAppConfig({ app: { name: "Netlify" } });
+      expect(getRuntimeDatabaseSource()).toBe("NETLIFY_DATABASE_URL");
+      vi.stubEnv("DATABASE_URL", "pglite:example-path");
+      vi.stubEnv("NETLIFY_DATABASE_URL", database);
+      await expect(buildApp()).rejects.toThrow(
+        "Point DATABASE_URL to a hosted PostgreSQL database.",
+      );
+    });
+
     it("ignores the app's name when a workspace ID selects the database", async () => {
       vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_ID", "mail");
       vi.stubEnv("BETTER_AUTH_SECRET", signingSecret);
