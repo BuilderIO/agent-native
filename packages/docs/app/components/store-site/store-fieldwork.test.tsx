@@ -505,7 +505,7 @@ it("shows the recorded database timings without grades in the dbdiagram.io guide
   expect(data.trial.unranked).toBe(true);
   expect(data.trial.images).toEqual([]);
   expect(data.additionalTrials).toBeUndefined();
-  expect(speedRatios(data.grid.apps, data.trial, "dbdiagram-io")).toEqual(
+  expect(speedRatios(data.grid.apps, data.trial)).toEqual(
     data.grid.apps.map(() => null),
   );
 });
@@ -529,11 +529,7 @@ it("uses the same PSD import and PNG write observations for all three native edi
   const extras = storeFieldwork("en-US", "photoshop")?.additionalTrials;
   // oracle-change: The editors ran in a fixed order with too much spread, so the
   // times stay on the page without a grade.
-  expect(speedRatios(apps, trial, extras)).toEqual([
-    null,
-    null,
-    null,
-  ]);
+  expect(speedRatios(apps, trial, extras)).toEqual([null, null, null]);
   // Graded, saving and blur count for the two editors that ran them, and a
   // geometric mean combines the tasks. Compositor skipped two, so it has none.
   const valid = { ...trial, unranked: false };
