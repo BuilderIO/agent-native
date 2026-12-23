@@ -16,7 +16,7 @@ import { Link, useLocation, useSearchParams } from "react-router";
 
 import { useShellSettled } from "../../shell-ready";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
-import { withoutPublicSource } from "./store-comparison";
+import { notPlainlyOpenSource } from "./store-comparison";
 import { type AppGroupId, apps, supportsLargeCards } from "./store-content";
 import { listingCopy, listingText } from "./store-listing-copy";
 import { ModCloseUp } from "./store-mod-detail";
@@ -574,7 +574,7 @@ export function ModHost({ mod }: { mod: Mod }) {
           </h2>
           <p className="m-0 max-w-prose text-base leading-relaxed">
             {summary}{" "}
-            {product && !withoutPublicSource.has(host.id)
+            {product && !notPlainlyOpenSource.has(host.id)
               ? t("store.modDetail.alternativeInfo", {
                   app: host.name,
                   product,
@@ -670,7 +670,7 @@ export function ReviewMods({ appId }: { appId: string }) {
                 height={400}
                 src={modImage(mod) ?? modIcon(mod)}
                 alt=""
-                className="aspect-[285/200] w-full rounded-[10px] border border-solid border-[var(--b-border-default)] object-cover object-left-top"
+                className={`aspect-[285/200] w-full rounded-[10px] border border-solid border-[var(--b-border-default)] ${modImage(mod) ? "object-cover object-left-top" : "object-contain p-[15%]"}`}
               />
               <CornerBadge>
                 <AppBadge app={mod.app} size={36} />

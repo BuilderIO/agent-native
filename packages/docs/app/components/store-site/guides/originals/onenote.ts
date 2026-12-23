@@ -5,7 +5,8 @@ export const onenote: OriginalGuide = {
   slug: "onenote",
   name: "Microsoft OneNote",
   icon: "/store-preview/brands/onenote.png",
-  plans: "OneNote is free with a Microsoft account. Checked December 2026.",
+  plans:
+    "OneNote for the web is free with a Microsoft account. Checked December 2026.",
   slides: [
     {
       src: "/store-preview/guides/onenote/official-onenote.webp",

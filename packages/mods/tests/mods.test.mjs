@@ -24,7 +24,7 @@ import { pathToFileURL } from "node:url";
 
 import { liveComponentCommand, shortcut } from "../src/apps.ts";
 import { catalogData, listing } from "../src/catalog.ts";
-import { paths, remoteLocation } from "../src/packages.ts";
+import { hasPrivateText, paths, remoteLocation } from "../src/packages.ts";
 import { hash, withLease, rootOf } from "../src/runtime.ts";
 import { job } from "../src/updates.ts";
 const cli = resolve("src/cli.ts");
@@ -886,6 +886,126 @@ test("publication dry run and immutable Git reference round trip", (t) => {
   assert.equal(result.mods[0].source, published.ref);
   writeFileSync(join(folder, "secret.txt"), "private");
   call([...args, "--yes"], 2);
+});
+
+test("publishing allows app folders named home or users", (t) => {
+  const { home, call, mod, repo } = setup(t);
+  const target = "app/components/home/page/item.tsx";
+  mkdirSync(join(repo, "app/components/home/page"), { recursive: true });
+  writeFileSync(join(repo, target), "original\n");
+  git(repo, "add", ".");
+  const folder = mod("feature", target);
+  const patch = join(folder, "changes.patch");
+  writeFileSync(
+    patch,
+    readFileSync(patch, "utf8")
+      .replace("@@ -1 +1 @@", "@@ -1 +1,3 @@")
+      .replace(
+        "+feature\n",
+        '+feature\n+import HomePage from "@/components/home/HomePage";\n+import { Card } from "@/components/ui/card";\n',
+      ),
+  );
+  const args = ["publish", folder, "--to", "example/fixture/mods/feature"];
+  assert.equal(call([...args, "--dry-run"]).state, "planned");
+  const published = call([...args, "--yes"]);
+  assert.match(
+    git(
+      join(home, "fixture.git"),
+      "show",
+      published.branch + ":mods/feature/changes.patch",
+    ),
+    /@\/components\/home\/HomePage/,
+  );
+  writeFileSync(
+    patch,
+    readFileSync(patch, "utf8").replace(
+      "@/components/ui/card",
+      "/home/sam/card/x",
+    ),
+  );
+  call([...args, "--dry-run"], 2);
+});
+
+test("the publishing check separates app paths from home folders", () => {
+  const next = '\nimport { Card } from "@/components/ui/card";\n';
+  for (const text of [
+    'import HomePage from "@/components/home/HomePage";',
+    "import { Row } from '@/features/users/table/Row';",
+    'import { Tab } from "./components/home/Tab";',
+    'import { Row } from "@/routes/(main)/users/[id]/Row";',
+    "See `app/components/home/HomePage.tsx`.",
+    '{"file":"src/routes/users/list/index.tsx"}',
+    "--- a/app/routes/home/page.tsx",
+    "+++ b/app/routes/home/page.tsx",
+    "diff --git a/app/users/list/a.tsx b/app/users/list/a.tsx",
+  ])
+    assert.equal(hasPrivateText(text + next), false, text);
+  for (const text of [
+    '+const file = "/Users/sam/work/app.ts";',
+    "+const file = '/home/sam/work/app.ts';",
+    "+/home/sam/work/app.ts",
+    "+cat ~/x /Users/sam/work/app.ts",
+    "+file:///Users/sam/work/app.ts",
+    "+scp server:/home/sam/work/app.ts",
+    "+cc -I/home/sam/include/x.h",
+    "+cd C:/Users/sam/work",
+    '+const file = "C:\\Users\\sam\\work";',
+    '+const file = "/Volumes/My Disk/Users/sam/work";',
+    '+const file = "/mnt/c/Users/sam/work";',
+    '+const file = "../../Users/sam/work";',
+    '+const file = "@/components/../../../Users/sam/work";',
+    "+curl -d '@/home/sam/work/data.json'",
+    "+const file = root + '/home/sam/work';",
+    '+import { a } from "@/components/home/A"; // /Users/sam/work/a.ts',
+    "+curl -d '@/mnt/c/Users/sam/work/data.json'",
+    "+curl -d '@/var/home/sam/work/data.json'",
+    '+tar -C / "./System/Volumes/Data/Users/sam/work"',
+    "+rsync -av '~/backups/Users/sam/docs' backup:/mnt",
+    '+DATA_DIR="~/mnt/home/sam/work"',
+    "+Loaded from `src/foo(/Users/sam/work/src/foo.ts)`",
+    '+console.log("src/index.ts(/home/sam/work/src/index.ts)");',
+    '+console.log("src/index.ts[/home/sam/work/src/index.ts]");',
+    '+const file = "./src/$(pwd)/home/sam/work/a.ts";',
+    "+const file = `src/foo-/home/sam/work/a.ts`;",
+    '+const file = "src/Users/sam/work/a.ts";',
+    "--- a/var/home/sam/a.ts",
+    '{"main":"lib/home/sam/work/index.js"}',
+    '+tar -C /var -cf dump.tar "./lib/lxc/dev/rootfs/home/sam/work"',
+    "diff --git a/mnt/c/Users/sam/a.ts b/mnt/c/Users/sam/b.ts",
+    "+ghp_" + "a".repeat(24),
+    "+-----BEGIN " + "PRIVATE KEY-----",
+  ])
+    assert.equal(hasPrivateText(text + next), true, text);
+  const app = 'import HomePage from "@/components/home/HomePage";\n';
+  assert.equal(hasPrivateText(app), false);
+  for (const text of [
+    'const dir="/Users/sam";',
+    'const dir="/home/sam";',
+    "const dir='/Users/sam'",
+    "const dir=`/home/sam`",
+    "HOME=/Users/sam",
+    "cd /home/sam",
+    "cd C:/Users/sam",
+    "file:///Users/sam",
+    "/Users/Sam Lee",
+    "/Users//sam/work/a.ts",
+    "/home//sam/work/a.ts",
+    "//home///sam",
+    'const dir="/Users//sam";',
+    "cd C:/Users//sam",
+    '{"dir":"C:\\\\Users\\\\sam"}',
+    '{"dir":"\\/home\\/sam\\/work"}',
+    "\\\\server\\Users\\sam",
+    "file=%2FUsers%2Fsam%2Fwork",
+    '{"dir":"\\u002Fhome\\u002Fsam"}',
+    'to="/users/settings"',
+    'to="/home/overview"',
+  ])
+    for (const end of ["", "\n", "\r\n", "\nplain text\n"]) {
+      assert.equal(hasPrivateText(text + end), true, text);
+      assert.equal(hasPrivateText(app + "+" + text + end), true, text);
+      assert.equal(hasPrivateText(app + "+" + text + end + app), true, text);
+    }
 });
 
 test("a multi-add publishes nothing on conflict and refuses stale or checked-out results", (t) => {

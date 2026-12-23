@@ -1,4 +1,5 @@
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
+import { developmentRule, developmentLimits } from "./store-development";
 import { benchmarkFields, defaults, weightsText } from "./store-scoring";
 
 const docs =
@@ -65,8 +66,7 @@ export const methodSections: MethodSection[] = [
       },
       {
         topic: topic(3),
-        explanation:
-          "We divide the months that had a public release by the full months since the product first came out, counting at most the last 12. Previews and nightly builds don’t count. We leave out months we couldn’t check, and give no grade when that’s more than one in five or when a product publishes neither numbered versions nor dated notes. The small charts show how often the public code changed. They don’t affect the grade.",
+        explanation: `${developmentRule} ${developmentLimits} The small charts show how often the public code changed. They don’t affect the grade.`,
         sources: [
           ["Release months", evidence + "activity/releases.json"],
           ["Method and project mapping", evidence + "activity/README.md"],
@@ -87,7 +87,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "How we collect reports",
         explanation:
-          "We search Hacker News by app name, starting on March 10 and September 10 each year from 2023 to 2026. For common names like Arc, we also check for a word like “browser”. We take Linux app store reviews in date order, including short ones. On review sites, we follow the site’s own order. We count each person’s latest opinion on each site. Using an app alone doesn’t mean someone likes it. Two readers judge each report independently. A third settles disagreements. We exclude bug trackers, support forums, automated accounts and people who say they make or sell the app or a competing product.",
+          "We search Hacker News by app name, starting on March 10 and September 10 each year from 2023 to 2026. For common names like Arc, we also check for a word like “browser”. We take Linux app store reviews in date order, including short ones. On review sites, we follow the site’s own order. We count each person’s latest opinion on each site. Using an app alone doesn’t mean someone likes it. Two AI models from different companies judge each report independently. Where they disagree, another AI model reads it too. We exclude bug trackers, support forums, automated accounts and people who say they make or sell the app or a competing product.",
         sources: [
           [
             "Source counts",
@@ -103,7 +103,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Places in the ranking",
         explanation:
-          "We rank eligible open source alternatives that have a features grade. The ranking page explains why some apps don’t have a place yet. When a grade that counts is missing, the score is a weighted average of the others and says “so far”. A letter waits for every grade that applies and counts. We hold our own apps until they have a letter. We also hold a score when our file tests suggest it could change by more than 10 points. Guides and reviews hold back the same scores and say why. Each page checks the features people need when switching from that original, so an app we compare with several has several features grades. The ranking uses one: the original whose main job is closest to what the app’s own maker says it is. That choice doesn’t depend on the scores. Apps that show the same score share a place, and a complete grade is listed before one “so far”.",
+          "We rank eligible open source alternatives that have a features grade. The ranking page explains why some apps don’t have a place yet. When a grade that counts is missing, the score is a weighted average of the others and says “so far”. A letter waits for every grade that applies and counts. We hold our own apps until they have a letter. We also hold a score when our file tests suggest it could change by more than 10 points. If we take down an app’s file grade or count, it has no overall score or place until we can grade its files again. Guides and reviews hold back the same scores and say why. Each page checks the features people need when switching from that original, so an app we compare with several has several features grades. The ranking uses one: the original whose main job is closest to what the app’s own maker says it is. That choice doesn’t depend on the scores. Apps that show the same score share a place, and a complete grade is listed before one “so far”.",
         sources: [
           ["Ranked apps", docs + "app/lib/store-report.server.ts"],
           ["Ranking rule", components + "store-scoring.ts"],

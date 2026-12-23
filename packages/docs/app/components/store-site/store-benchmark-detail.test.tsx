@@ -15,6 +15,7 @@ import { loader } from "../../routes/oss-benchmarks.$app";
 import { benchmarkHref, benchmarkIndex } from "./benchmark-pages";
 import { reviewFor } from "./guides";
 import { StoreAlternatives } from "./store-alternatives";
+import { development } from "./store-development";
 import { decodeHtml } from "./store-test-pages";
 
 const site = "https://www.agent-native.com";
@@ -121,9 +122,8 @@ it("ranks each app against the original picked for it", () => {
     });
   const ids = rows.map(({ id }) => id);
   expect(ids).toEqual(expect.arrayContaining(choices.fileTestInProgress));
-  expect(ids).toEqual(
-    expect.arrayContaining(Object.keys(choices.noReleaseDates)),
-  );
+  // oracle-change: Release eligibility now comes from the same product records as the grades.
+  for (const row of rows) expect(development(row.app)).toBeDefined();
 });
 
 // oracle-change: The guide now owns the full matrix, interfaces and scores for all candidates.

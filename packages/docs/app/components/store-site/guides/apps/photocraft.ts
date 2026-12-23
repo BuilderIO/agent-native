@@ -148,6 +148,9 @@ export const photocraft: AppGuide = {
         href: "https://github.com/storytold/photocraft/releases",
       },
     ],
+    [
+      "PhotoCraft’s overall grade went from a B to a C because we now wait until an app has been out for six full months before we grade its development. The app itself didn’t get worse.",
+    ],
   ],
   activity:
     "The activity chart includes automated code changes. It doesn’t tell you how many new features shipped.",

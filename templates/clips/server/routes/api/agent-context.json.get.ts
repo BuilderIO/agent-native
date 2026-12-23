@@ -51,7 +51,7 @@ export default defineEventHandler(async (event: H3Event) => {
   const recording = accessResult.access.recording;
   if (
     !accessResult.access.viewerIsOwner &&
-    viewerCuts(recording.editsJson) === "invalid"
+    viewerCuts(recording.editsJson, recording.ownerEmail) === "invalid"
   ) {
     setResponseStatus(event, 409);
     return { error: "This clip is unavailable." };

@@ -32,31 +32,32 @@ export const datagrip: OriginalGuide = {
     {
       src: "/store-preview/guides/datagrip/plan-datagrip.webp",
       alt: "A query plan shown as a tree with costs in DataGrip.",
-      caption: "DataGrip breaks a query into steps, with the cost of each one.",
+      caption:
+        "DataGrip shows the steps in a query plan and what the database expects each to cost.",
     },
   ],
   plans:
-    "DataGrip is **free for non-commercial use**. For paid work, one person pays $109 for the first year, $87 for the second and $65 a year after that, or $10.90 a month. A company seat is $259 a year. JetBrains raises its prices on February 1, 2027. If you already pay for IntelliJ IDEA Ultimate, its database tools give you the same features. Prices checked December 2026.",
+    "DataGrip is **free for non-commercial use**. For commercial work, an individual subscription costs $109 for the first year, $87 for the second and $65 a year after that, or $10.90 a month. JetBrains announced new prices starting February 1, 2027. Prices checked December 2026.",
   choices: [
     [
       "Beekeeper Studio",
       "https://www.beekeeperstudio.io/",
-      "for a calm window that keeps to your tables, your query and the answer. Diagrams and imports need a paid plan, and its maker asks larger organizations to buy a license",
+      "for a simple view of your query and the rows it returns",
     ],
     [
       "DbGate",
-      "https://www.dbgate.io/",
-      "for MongoDB and Redis beside your SQL databases, on your desktop or in a browser",
+      "https://github.com/dbgate/dbgate#readme",
+      "for working with MongoDB and SQL databases in one free app, according to DbGate’s list of supported databases",
     ],
     [
       "pgAdmin",
       "https://www.pgadmin.org/",
-      "for looking after PostgreSQL servers, with query plans drawn as a picture. It works with nothing else",
+      "for a picture of how PostgreSQL runs a query",
     ],
     [
       "HeidiSQL",
       "https://www.heidisql.com/",
-      "for light, quick work on MySQL and MariaDB. It saves an edit as soon as you move to another row",
+      "for editing MySQL tables, if you’re comfortable saving a change as you move to the next row",
     ],
   ],
   guideLink: "Compare DataGrip alternatives",
@@ -65,7 +66,7 @@ export const datagrip: OriginalGuide = {
       kind: "images",
       id: "everyday-query",
       heading: "What does a day’s work look like in each app?",
-      body: "Here’s an airline’s flight data in each app, with the routes ranked. **You get the same basic view everywhere: tables on the left, your query on top and the answer below.** What changes is how much surrounds it. Beekeeper Studio shows the least. DBeaver and pgAdmin show the most. HeidiSQL has a smaller MySQL copy, ranked by flights instead of revenue.",
+      body: "**You can keep the tables, the SQL and the result in sight together.** On a Mac, DataGrip and DBeaver Community both put the query above the rows it returns. Beekeeper Studio leaves more space around them. The HeidiSQL example uses a smaller MySQL copy and ranks routes by flights instead of revenue.",
       images: [
         {
           label: "DataGrip",
@@ -111,7 +112,7 @@ export const datagrip: OriginalGuide = {
       kind: "images",
       id: "fixing-data",
       heading: "Can I fix data without breaking anything?",
-      body: "The safest design holds your changes until you say so. DataGrip, DBeaver, Beekeeper Studio, DbGate and pgAdmin all do that, so a slip is easy to take back. **HeidiSQL is the exception: move to another row and your change is already in the database.** Take care with it on live data.",
+      body: "**DataGrip and DBeaver Community give you a chance to catch a slip.** Change a flight status in the table and the edit stays highlighted until you submit or save it. Beekeeper Studio, DbGate and pgAdmin also hold edits. In HeidiSQL, moving to another row saves the change.",
       images: [
         {
           label: "DataGrip",
@@ -157,7 +158,7 @@ export const datagrip: OriginalGuide = {
       kind: "images",
       id: "database-diagram",
       heading: "Can I see how my database fits together?",
-      body: "A diagram is often the fastest way into a database you didn’t build. **DataGrip, DBeaver, DbGate and pgAdmin all draw one, and the last three do it for free.** Beekeeper Studio charges for diagrams, so its free edition lists each table’s structure instead. HeidiSQL has a table editor and no diagram.",
+      body: "**Start with a diagram when you inherit a database.** DataGrip, DBeaver Community, DbGate and pgAdmin draw lines between related tables. The free Beekeeper Studio and HeidiSQL windows below show the columns of a single table instead.",
       images: [
         {
           label: "DataGrip",
@@ -203,7 +204,7 @@ export const datagrip: OriginalGuide = {
       kind: "images",
       id: "slow-query",
       heading: "Can I find out why a query is slow?",
-      body: "Databases can explain how they run a query, and these apps differ in how readable they make it. **pgAdmin gives the most help for free, because it draws the steps as a picture.** DataGrip and DBeaver show a tree with costs, and DataGrip can draw a diagram too. DbGate and Beekeeper Studio start with the database’s own text. Each picture explains its own query, so compare how easy they are to read.",
+      body: "**DataGrip and DBeaver Community show a query plan as a tree.** The estimates beside each step help you decide where to investigate. pgAdmin draws a diagram, while DbGate and Beekeeper Studio show the plan as text. The queries differ, so use these pictures to compare the views, not the costs.",
       images: [
         {
           label: "DataGrip",

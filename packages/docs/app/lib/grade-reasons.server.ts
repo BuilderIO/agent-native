@@ -12,7 +12,8 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     },
     Helio: {
       Compatibility: {
-        sentence: "We found no Helio download we could use for this test.",
+        sentence:
+          "We didn’t have MIDI files exported from Ableton Live to check how edits in Helio held up.",
         status: "Can't test yet",
       },
       Development: {
@@ -158,7 +159,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     AFFiNE: {
       Compatibility: {
         sentence:
-          "Apple Notes didn’t import every file, leaving fewer than the 20 exported notes needed for a grade.",
+          "Seven of the original notes were missing, so we can’t give AFFiNE a compatibility grade.",
         status: "Can't test yet",
       },
       Performance: {
@@ -577,10 +578,20 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "alternatives/excel": {
     "GenOffice Sheets": {
+      Compatibility: {
+        sentence:
+          "We left out two Excel workbooks, leaving 18 of the 20 needed for a grade.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "GenOffice Sheets first came out in August 2026, so we have fewer than six full months of releases to check.",
         status: "New",
+      },
+      Overall: {
+        sentence:
+          "We took down its file grade and haven’t replaced it yet. A new grade could change its Overall score a lot.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -594,15 +605,37 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     GridCraft: {
+      Compatibility: {
+        sentence:
+          "We left out two Excel workbooks, leaving 18 of the 20 needed for a grade.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about working with spreadsheets in GridCraft, so we haven’t graded user feedback.",
         status: "Too few reports",
+      },
+    },
+    "LibreOffice Calc": {
+      Compatibility: {
+        sentence:
+          "We left out two Excel workbooks, leaving 18 of the 20 needed for a grade.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We took down its file grade and haven’t replaced it yet. A new grade could change its Overall score a lot.",
+        status: "Not tested",
       },
     },
     "Microsoft Excel": {
@@ -612,6 +645,16 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     "Univer Sheets": {
+      Compatibility: {
+        sentence:
+          "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc.",
@@ -736,6 +779,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
           "We couldn’t verify a complete release history for the Mail app in Agent-Native Desktop.",
         status: "No public record",
       },
+      Features: {
+        sentence:
+          "We couldn’t verify 9 of the 13 features we checked for Agent-Native Mail.",
+        status: "Can't test yet",
+      },
       Overall: {
         sentence:
           "Even with a features grade, Agent-Native Mail would have only one of the two grades needed for an overall grade.",
@@ -762,6 +810,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "alternatives/google-calendar": {
     "Agent-Native Calendar": {
+      Compatibility: {
+        sentence:
+          "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "We couldn’t verify a complete release history for the Calendar app in Agent-Native Desktop.",
@@ -789,6 +842,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     "Google Calendar": {
+      Compatibility: {
+        sentence:
+          "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "Google’s announcements don’t tell us which updates reached Calendar on the web in every month we checked.",
@@ -936,10 +994,20 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     GridCraft: {
+      Compatibility: {
+        sentence:
+          "We haven’t finished testing files from Google Sheets in GridCraft’s web version, which is the one Get installs.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -950,8 +1018,13 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     "Univer Sheets": {
       Compatibility: {
         sentence:
-          "The free version of Univer Sheets can’t open Excel files, and we haven’t verified another Google Sheets export format.",
+          "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
         status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -1301,6 +1374,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "alternatives/notion": {
     AFFiNE: {
+      Compatibility: {
+        sentence:
+          "We couldn’t finish bringing the edited pages back into Notion, so there’s no file grade yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AFFiNE.",
@@ -1308,6 +1386,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     AppFlowy: {
+      Compatibility: {
+        sentence:
+          "We couldn’t finish bringing the edited pages back into Notion, so there’s no file grade yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AppFlowy.",
@@ -1517,7 +1600,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     PhotoCraft: {
       Development: {
         sentence:
-          "PhotoCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
+          "PhotoCraft first came out in October 2026. PhotoCraft’s overall grade went from a B to a C because we now wait until an app has been out for six full months before we grade its development. The app itself didn’t get worse.",
         status: "New",
       },
     },
@@ -1807,6 +1890,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
           "We couldn’t verify a complete release history for the Mail app in Agent-Native Desktop.",
         status: "No public record",
       },
+      Features: {
+        sentence:
+          "We couldn’t verify 14 of the 19 features we checked for Agent-Native Mail.",
+        status: "Can't test yet",
+      },
       Overall: {
         sentence:
           "Even with a features grade, Agent-Native Mail would have only one of the two grades needed for an overall grade.",
@@ -1949,6 +2037,16 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "alternatives/typora": {
     MarkText: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We haven't timed MarkText because our Markdown speed test only covers Typora and Zettlr.",
@@ -1961,6 +2059,15 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     Typora: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "Typora lists some versions without dates, so we couldn’t verify which months had updates.",
@@ -1968,6 +2075,20 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     Zettlr: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Zettlr.",
@@ -2087,6 +2208,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/appflowy": {
     AppFlowy: {
+      Compatibility: {
+        sentence:
+          "We couldn’t finish bringing the edited pages back into Notion, so there’s no file grade yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AppFlowy.",
@@ -2157,6 +2283,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/calendar": {
     "Agent-Native Calendar": {
+      Compatibility: {
+        sentence:
+          "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "We couldn’t verify a complete release history for the Calendar app in Agent-Native Desktop.",
@@ -2184,6 +2315,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     "Google Calendar": {
+      Compatibility: {
+        sentence:
+          "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "Google’s announcements don’t tell us which updates reached Calendar on the web in every month we checked.",
@@ -2649,10 +2785,20 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/gridcraft": {
     GridCraft: {
+      Compatibility: {
+        sentence:
+          "We left out two Excel workbooks, leaving 18 of the 20 needed for a grade.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2677,7 +2823,8 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     },
     Helio: {
       Compatibility: {
-        sentence: "We found no Helio download we could use for this test.",
+        sentence:
+          "We didn’t have MIDI files exported from Ableton Live to check how edits in Helio held up.",
         status: "Can't test yet",
       },
       Development: {
@@ -2815,6 +2962,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
           "We couldn’t verify a complete release history for the Mail app in Agent-Native Desktop.",
         status: "No public record",
       },
+      Features: {
+        sentence:
+          "We couldn’t verify 9 of the 13 features we checked for Agent-Native Mail.",
+        status: "Can't test yet",
+      },
       Overall: {
         sentence:
           "Even with a features grade, Agent-Native Mail would have only one of the two grades needed for an overall grade.",
@@ -2892,6 +3044,16 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/marktext": {
     MarkText: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We haven't timed MarkText because our Markdown speed test only covers Typora and Zettlr.",
@@ -2904,6 +3066,15 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     Typora: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "Typora lists some versions without dates, so we couldn’t verify which months had updates.",
@@ -3529,9 +3700,18 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/stackedit": {
     StackEdit: {
-      Performance: {
+      Compatibility: {
         sentence:
-          "StackEdit cut off part of our test novel, so the two editors would have worked on different amounts of text.",
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence: "We haven’t timed StackEdit and Typora on the same document.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -3541,14 +3721,18 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     Typora: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "Typora lists some versions without dates, so we couldn’t verify which months had updates.",
         status: "No public record",
       },
       Performance: {
-        sentence:
-          "StackEdit cut off part of our test novel, so the two editors would have worked on different amounts of text.",
+        sentence: "We haven’t timed StackEdit and Typora on the same document.",
         status: "Can't test yet",
       },
     },
@@ -3674,6 +3858,16 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     "Univer Sheets": {
+      Compatibility: {
+        sentence:
+          "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about the Univer spreadsheet editor, so we haven’t graded user feedback.",
@@ -3815,6 +4009,15 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/zettlr": {
     Typora: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "Typora lists some versions without dates, so we couldn’t verify which months had updates.",
@@ -3822,6 +4025,20 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     Zettlr: {
+      Compatibility: {
+        sentence:
+          "We’re checking these files again, so there’s no file grade yet.",
+        status: "Not tested",
+      },
+      Overall: {
+        sentence:
+          "We’re still checking its files. The result could change its Overall score a lot.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Zettlr.",

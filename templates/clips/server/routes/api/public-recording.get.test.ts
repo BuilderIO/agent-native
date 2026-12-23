@@ -556,6 +556,25 @@ describe("/api/public-recording route", () => {
     });
   });
 
+  it("keeps another owner's existing revision outside share and embed scope", async () => {
+    vi.stubEnv("CLIPS_VIEWER_COPIES", "selected@example.com");
+    vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+    viewerCopy.mockClear();
+    const recording = makeRecording({
+      password: null,
+      ownerEmail: "other@example.com",
+      editsJson: cutEdits,
+      durationMs: 3000,
+    });
+    mockGetDb.mockReturnValue(
+      createDbWithSelectResults([[recording], [], [], []]),
+    );
+    const result = await handler({ setCookies: [] } as never);
+    expect(result).toMatchObject({
+      recording: { durationMs: 3000, editsJson: cutEdits },
+    });
+    expect(viewerCopy).not.toHaveBeenCalled();
+  });
   it("serves the share page and embed one compact timeline with matching captions", async () => {
     viewerCopy.mockResolvedValue(prepared);
     const recording = makeRecording({

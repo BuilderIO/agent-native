@@ -753,17 +753,10 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1600, 1000],
     [1600, 1000],
   ],
-  calendar: [
-    [1860, 1215, "briefs"],
-    [1860, 1215, "focus"],
-  ],
+  calendar: [[1860, 1215, "ceffec48c080"]],
   "chrome-devtools": [
     [1280, 800],
     [1440, 900],
-  ],
-  clips: [
-    [1200, 750],
-    [1200, 750],
   ],
   "code-server": [
     [1760, 1100, "e2e0f1c5e2fe"],
@@ -934,10 +927,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1850, 1070],
     [1132, 1274],
   ],
-  plannotator: [
-    [1996, 1252],
-    [2000, 1250],
-  ],
+  plannotator: [[2000, 1250, "bf6f88170dfa"]],
   posthog: [[1644, 1164]],
   readest: [[1440, 930]],
   presenton: [
@@ -1009,7 +999,21 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
 
 export type Screenshot = { src: string; width: number; height: number };
 
+export const clipsPreviews = [
+  {
+    src: "/store-preview/mods/clips-copy-chapters.webp",
+    width: 1184,
+    height: 740,
+  },
+  {
+    src: "/store-preview/mods/clips-loop-selection.webp",
+    width: 1216,
+    height: 760,
+  },
+] as const;
+
 export function appScreenshots(app: App): Screenshot[] {
+  if (app.id === "clips") return [...clipsPreviews];
   return (shotSizes[app.id] ?? []).map(([width, height, revision], index) => ({
     src: `/store-preview/apps/${app.id}${index ? "-" + (index + 1) : ""}.webp${revision ? "?v=" + revision : ""}`,
     width,
