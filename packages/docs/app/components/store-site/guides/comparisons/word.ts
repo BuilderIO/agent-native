@@ -437,9 +437,9 @@ export const word: GuideData = {
   questions: [
     [
       "What is the best free alternative to Microsoft Word?",
-      "**For Word files, try WordCraft and ONLYOFFICE side by side.** WordCraft feels closer to Word and kept more lines in place for us, but it’s an alpha, so keep your original files. ONLYOFFICE scores higher in a separate benchmark and has been around for years. For long documents of your own, choose LibreOffice Writer. GenOffice Docs suits people who want an AI assistant in the page.",
-      "What WordCraft can do",
-      "https://github.com/storytold/wordcraft#readme",
+      "**Start with LibreOffice Writer for documents of your own.** It has more of Word’s features than the other three. For Word files you’ll send back, try WordCraft and ONLYOFFICE side by side. WordCraft feels closer to Word and kept more lines in place for us, but it’s an alpha, so keep your original files. ONLYOFFICE scores higher in a separate benchmark and has been around for years. GenOffice Docs suits people who want an AI assistant in the page.",
+      "Every feature we compared",
+      "#matrix",
     ],
     [
       "Will my tracked changes survive?",
@@ -475,5 +475,5 @@ export const word: GuideData = {
   method:
     "WordCraft, LibreOffice and GenOffice ran from their command-line tools. We edited and saved with ONLYOFFICE in its own window.",
   takeaway:
-    "**For Word files, try WordCraft and ONLYOFFICE side by side.** For long documents of your own, choose LibreOffice Writer. **Stay with Word if other people edit your documents every day**, if you depend on macros, or if a page number in the wrong place has consequences.",
+    "**For documents of your own, start with LibreOffice Writer.** For Word files you’ll send back, try WordCraft and ONLYOFFICE side by side. **Stay with Word if other people edit your documents every day**, if you depend on macros, or if a page number in the wrong place has consequences.",
 };
