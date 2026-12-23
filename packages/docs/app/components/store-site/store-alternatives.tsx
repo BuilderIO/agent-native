@@ -91,7 +91,7 @@ import {
   webScreens,
 } from "./store-interface-sources";
 import { modDetail } from "./store-mod-details";
-import { ModRows } from "./store-mods";
+import { ModPreview, ModPreviewLink, ModRows } from "./store-mods";
 import { modImage } from "./store-mods-data";
 import { modName } from "./store-mods-text";
 import { MakeModAction, StoreActions } from "./store-open";
@@ -1680,22 +1680,25 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             {promos.length > 0 && (
               <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
                 {promos.map(({ mod, summary }) => (
-                  <Link
+                  <ModPreviewLink
+                    mod={mod}
+                    label={modName(mod.id)}
                     key={mod.id}
-                    id={"mod-" + mod.id}
                     to={modHref(path, mod)}
                     className="group flex min-w-0 scroll-mt-36 items-center gap-4 rounded-xl text-[var(--b-text-primary)] no-underline! sm:gap-6"
                   >
-                    <span className="relative w-[42%] shrink-0 sm:w-[48%]">
-                      <StoreScreenshot
-                        hero={false}
-                        src={modImage(mod)}
-                        {...("width" in mod
-                          ? { width: mod.width, height: mod.height }
-                          : {})}
-                        className="block w-full rounded-lg border border-[var(--b-border-subtle)]"
-                        alt=""
-                      />
+                    <span className="relative w-[42%] shrink-0 rounded-lg sm:w-[48%]">
+                      <ModPreview mod={mod}>
+                        <StoreScreenshot
+                          hero={false}
+                          src={modImage(mod)}
+                          {...("width" in mod
+                            ? { width: mod.width, height: mod.height }
+                            : {})}
+                          className="block w-full rounded-lg border border-[var(--b-border-subtle)]"
+                          alt=""
+                        />
+                      </ModPreview>
                       <span className="absolute -bottom-1 start-1 rounded-lg bg-[var(--b-bg-page)] p-0.5 shadow-sm">
                         <EvenIcon src={appIcon(app)} size={28} />
                       </span>
@@ -1711,7 +1714,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                         {t("store.viewMod")}
                       </span>
                     </span>
-                  </Link>
+                  </ModPreviewLink>
                 ))}
               </div>
             )}
