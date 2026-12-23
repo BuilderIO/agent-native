@@ -27,7 +27,7 @@ const recommendations: Record<string, string> = {
   chatgpt:
     "Choose Open WebUI if you want to **keep prompts on your Mac** and can run a local model with external tools off. Stay with ChatGPT if you want web citations without configuring a search provider.",
   "ableton-live":
-    "For live sets, Ableton Live lets you **keep the drums playing across scene changes**. For studio work, openDAW kept our clip exactly where we placed it, but the exported WAV needed a quarter-second trim before looping.",
+    "Choose openDAW to **build a beat with built-in instruments** or Helio to write a melody. Keep Ableton Live if you piece together a vocal from several takes.",
   sibelius:
     "MuseScore Studio kept **every transposed note** when we reopened our short score as MusicXML. Use it to share a transposed part. Keep the Sibelius parts for rehearsal until you’ve checked the page turns.",
   audition:
