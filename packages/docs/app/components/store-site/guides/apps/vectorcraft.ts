@@ -39,7 +39,7 @@ export const vectorcraft: AppGuide = {
       "VectorCraft is a free drawing app for logos, icons, posters and maps, with a layout familiar to Illustrator users. **It’s at its best when you hand over a finished PDF or SVG.** The first version only came out in October 2026, so keep copies of anything you care about.",
     good: [
       "**VectorCraft’s makers list .ai support.** You can try opening the original before asking for an SVG copy.",
-      "**It goes well past basic shapes.** The makers list Image Trace, gradient mesh and several artboards in one file.",
+      "**You can hide part of a drawing.** In our SVG, turning off the only layer hid the whole village. We could hide and restore just the hut in front by switching its group off and on.",
     ],
     bad: [
       "**Don’t promise anyone an editable .ai.** VectorCraft can save one, but its makers warn that layers and live effects may not survive. Coming the other way, effects and some brushes turn into plain shapes, so you can’t adjust them as you would in Illustrator.",
@@ -68,7 +68,7 @@ export const vectorcraft: AppGuide = {
     "Early users like how close VectorCraft feels to Illustrator. On its public bug list, people report crashes and drawing tablets that don't respond.",
   method: [
     [
-      "We tried Image Trace and Expand in the web edition of VectorCraft 0.25.3. Our information about .ai support comes from the makers’ documentation. We haven’t tested gradient mesh or several artboards in one file.",
+      "We tried Image Trace and Expand in the web edition of VectorCraft 0.25.3. In an SVG, we moved one point with Direct Selection and the adjoining curve moved with it. In Separations Preview, we could view just the cyan ink in shades of gray. We didn’t print the drawing. Our information about .ai support comes from the makers’ documentation. We haven’t tested gradient mesh or several artboards in one file.",
     ],
   ],
   original: "illustrator",
