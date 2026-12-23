@@ -236,7 +236,7 @@ export const onenote: GuideData = {
     {
       name: "Microsoft OneNote",
       love: "**OneNote keeps the same notes on every device**, and its search finds words even inside pictures. Some people have relied on it for well over ten years.",
-      miss: "**Glitches and crashes draw the most complaints about OneNote**, then syncing trouble. Some people get lost in its loose layout. Others feel locked in, because their notes are hard to take anywhere else.",
+      miss: "**OneNote can slow down as notebooks grow.** People also report crashes and trouble syncing. Some people get lost in its loose layout. Others feel locked in, because their notes are hard to take anywhere else.",
       quotes: [
         {
           text: "It even searches text in images, so you can pop in images of slides and it'll know what's on them",

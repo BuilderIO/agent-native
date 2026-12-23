@@ -29,7 +29,7 @@ export const onenoteAlternatives: AlternativesGuide = {
       ],
       bad: [
         "**Getting a whole notebook out takes some work.** The website exports personal notebooks only. One from work or school has to go through OneNote for Windows. On a Mac, you’d copy its sections into a personal notebook first.",
-        "**Syncing can let you down.** People describe notes stuck on one device, pages that turn read-only and, for a few, lost work. After glitches and crashes, it’s the complaint that comes up most.",
+        "**Syncing can let you down.** People describe notes stuck on one device, pages that turn read-only and, for a few, lost work.",
         "**All that freedom can turn into a mess.** With text boxes anywhere and pages inside sections inside notebooks, some people never find a system that sticks.",
       ],
       quotes: [

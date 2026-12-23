@@ -135,28 +135,28 @@ export const chatgpt: GuideData = {
   feedback: [
     {
       name: "ChatGPT",
-      love: "People praise how much is in one place. One called it “just so far ahead” as an app for its code, search, voice, images and memory. Another built a working room booking system in four hours: “it felt like a breeze”. A third uploads research papers and asks for a quiz at the end.",
-      miss: "Speed and order. One person describes a “1+ second delay from keypress to input” in the web version. Another says “The sidebar is jungle, and trying to find chats is tough”.",
+      love: "Help with small jobs. One person runs important emails through ChatGPT. Another uses ChatGPT to fix problems in their Emacs settings and write extensions.",
+      miss: "Answers they can use without repairs. One person said the extension ChatGPT wrote crashed their wiki. Another found unexpected Cyrillic letters in the text.",
       quotes: [
         {
-          text: "just so far ahead",
-          source: "Hacker News, 2024",
-          href: "https://news.ycombinator.com/item?id=41987016",
+          text: "I’ve started running important emails through chat gpt. It’s actually really helpful.",
+          source: "Bluesky, 2025",
+          href: "https://bsky.app/profile/grsullivan.bsky.social/post/3ljyd2tp4lk2k",
         },
         {
-          text: "it felt like a breeze",
-          source: "Hacker News, 2024",
-          href: "https://news.ycombinator.com/item?id=41757440",
-        },
-        {
-          text: "1+ second delay from keypress to input",
+          text: "…I've found ChatGPT to be quite good at debugging my init.el and also writing little extensions I wish I had.",
           source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=50310485",
+          href: "https://news.ycombinator.com/item?id=47324278",
         },
         {
-          text: "The sidebar is jungle, and trying to find chats is tough",
+          text: "…asked ChatGPT about it and it only managed to make an extension that crashed MediaWiki",
+          source: "Bluesky, 2024",
+          href: "https://bsky.app/profile/yee.nu/post/3l3rcngumxa2u",
+        },
+        {
+          text: "…ChatGPT mixing in words with cyrillic letters…",
           source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=49948888",
+          href: "https://news.ycombinator.com/item?id=49640075",
         },
       ],
     },
@@ -229,5 +229,5 @@ export const chatgpt: GuideData = {
   takeaway:
     "**Switch to Open WebUI** if some of your chats shouldn’t leave your computer, if you want to use several companies’ models in one place, or if you’re setting up chat for a family or team. Its code is public and it’s free to run, but a group of more than 50 has to keep its name and logo unless it gets permission or buys a license.\n\n**Stay with ChatGPT** if you want the strongest answers with no setup, or you rely on image making, live video or a phone app.\n\nYou can also keep both: ChatGPT for hard questions, Open WebUI for private ones.",
   method:
-    "Versions. Open WebUI 0.14.3 on an M2 Pro Mac, December 22, 2026, with Qwen 3.5 9B running locally. ChatGPT features and limits come from OpenAI’s own help pages, read the same day. We didn’t use a ChatGPT account for this page, so what we say about it comes from OpenAI and from people who use it.\n\nModels. ChatGPT only runs OpenAI’s models and we ran Open WebUI with a small local one, so the answers in the pictures don’t compare the two apps’ quality.\n\nFeature score. One point for each supported feature, half for partial, none for missing, across the 12 rows both could be checked on. Each app scores 10.5 of 12; Open WebUI’s score is for the full app, not the Agent-Native Store edition. In Open WebUI we used pictures and chat import ourselves. The rest comes from its documentation.\n\nChat import. We imported a file we built in ChatGPT’s export format. All three chats arrived, including one regenerated reply and one edited question. It wasn’t a real account’s export.\n\nCompatibility. Doesn’t apply, because these are chat apps with no shared file type to pass back and forth. What happens to your old chats is described above.\n\nUser feedback. Open WebUI’s grade comes from Hacker News and Bluesky, and ChatGPT’s from Hacker News. A positive report is worth one point and a mixed one half. Hacker News readers are more technical than most people who use ChatGPT.\n\nDevelopment. The number of months with a dated public release, out of the last 12 full months, or every full month since the first release if that’s shorter. Both had releases in 12 of 12 months.\n\nLeft out. An earlier test timed typing two words and undoing them. It is too small to count as performance.\n\nPictures. The pictures of ChatGPT are OpenAI’s own, from its App Store page.",
+    "Versions. Open WebUI 0.14.3 on an M2 Pro Mac, December 22, 2026, with Qwen 3.5 9B running locally. ChatGPT features and limits come from OpenAI’s own help pages, read the same day. We didn’t use a ChatGPT account for this page, so what we say about it comes from OpenAI and from people who use it.\n\nModels. ChatGPT only runs OpenAI’s models and we ran Open WebUI with a small local one, so the answers in the pictures don’t compare the two apps’ quality.\n\nFeature score. One point for each supported feature, half for partial, none for missing, across the 12 rows both could be checked on. Each app scores 10.5 of 12; Open WebUI’s score is for the full app, not the Agent-Native Store edition. In Open WebUI we used pictures and chat import ourselves. The rest comes from its documentation.\n\nChat import. We imported a file we built in ChatGPT’s export format. All three chats arrived, including one regenerated reply and one edited question. It wasn’t a real account’s export.\n\nCompatibility. Doesn’t apply, because these are chat apps with no shared file type to pass back and forth. What happens to your old chats is described above.\n\nUser feedback. Both grades come from Hacker News and Bluesky. A positive report is worth one point and a mixed one half. Hacker News readers are more technical than most people who use ChatGPT.\n\nDevelopment. The number of months with a dated public release, out of the last 12 full months, or every full month since the first release if that’s shorter. Both had releases in 12 of 12 months.\n\nLeft out. An earlier test timed typing two words and undoing them. It is too small to count as performance.\n\nPictures. The pictures of ChatGPT are OpenAI’s own, from its App Store page.",
 };
