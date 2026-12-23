@@ -313,8 +313,46 @@ describe("update-dashboard saves that change nothing", () => {
     });
   });
 
+  it("refuses verified UI ops without a revision", async () => {
+    const before = structuredClone(row);
+    await expect(
+      runWithRequestContext({ provenUiRequest: true }, () =>
+        updateDashboard.run(
+          { dashboardId: "growth", ops: setSql(EDITED_SQL).ops },
+          frontend,
+        ),
+      ),
+    ).rejects.toMatchObject({
+      errorCode: "expected_updated_at_required",
+      statusCode: 400,
+    });
+    expect(row).toEqual(before);
+    expect(writes).toBe(0);
+    expect(mocks.queueDashboardCollabSync).not.toHaveBeenCalled();
+    expect(mocks.track).not.toHaveBeenCalled();
+  });
+
+  it("applies a verified UI edit at its current revision only", async () => {
+    await runWithRequestContext({ provenUiRequest: true }, () =>
+      updateDashboard.run(
+        { dashboardId: "growth", ...setSql(EDITED_SQL) },
+        frontend,
+      ),
+    );
+    expect(row).toMatchObject({
+      config: {
+        panels: [
+          { id: "a", sql: EDITED_SQL },
+          { id: "b", sql: SQL },
+        ],
+      },
+      updatedAt: "v2",
+    });
+    expect(writes).toBe(1);
+  });
+
   it("rejects a UI ops edit when a peer writes after the fenced revision was read", async () => {
-    const concurrent = dashboard(panel("a", EDITED_SQL), panel("b"));
+    const concurrent = dashboard(panel("inserted"), panel("a"), panel("b"));
     mocks.assertDashboardEditable.mockImplementationOnce(async () => {
       save(concurrent);
     });
@@ -328,8 +366,7 @@ describe("update-dashboard saves that change nothing", () => {
       ),
     ).rejects.toBeInstanceOf(mocks.DashboardConflictError);
 
-    expect(row!.config).toEqual(concurrent);
-    expect(row!.updatedAt).toBe("v2");
+    expect(row).toEqual({ config: concurrent, updatedAt: "v2" });
     expect(writes).toBe(1);
     expect(mocks.queueDashboardCollabSync).not.toHaveBeenCalled();
     expect(mocks.track).not.toHaveBeenCalled();

@@ -379,25 +379,6 @@ describe("update-dashboard saves that outlive their read", () => {
       });
       expect(row).toEqual(before);
     });
-
-    it("refuses verified UI ops without a revision", async () => {
-      save(dashboard(panel("a")));
-      const before = structuredClone(row);
-
-      await expect(
-        runWithRequestContext({ provenUiRequest: true }, () =>
-          updateDashboard.run(
-            { dashboardId: "growth", ops: retitleFirst },
-            frontend,
-          ),
-        ),
-      ).rejects.toMatchObject({
-        errorCode: "expected_updated_at_required",
-        statusCode: 400,
-      });
-
-      expect(row).toEqual(before);
-    });
   });
 
   describe("panelOrder", () => {
