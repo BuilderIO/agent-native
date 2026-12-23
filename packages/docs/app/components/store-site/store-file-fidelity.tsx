@@ -533,7 +533,7 @@ const article = {
   compositor:
     "Compositor opened 23 of the same 26 files and turned down the three 32-bit ones. Before importing most of them, it listed what it would change or leave out. Color adjustments caused most of its misses. It skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference.",
   psdMethod:
-    "We compared the red, green and blue values of every pixel on a scale of 0 to 255. A difference of up to eight levels in each channel counted as small. The percentages below show how much of PhotoCraft’s picture exceeded that limit. The number under Pass or Fail is the largest difference we found, in the app or in Photoshop after saving. We excluded three 32-bit files and one artboard with a different crop. These small compatibility samples are separate from the Mac performance tests and the artwork above.",
+    "We compared the red, green and blue values of every pixel on a scale of 0 to 255. A difference of up to eight levels in each channel counted as small. The percentages below show how much of PhotoCraft’s picture exceeded that limit. The number under Pass or Fail is the largest difference we found, in the app or in Photoshop after saving. We excluded three 32-bit files and one artboard with a different crop. These small compatibility samples are separate from the artwork above.",
   compositorCopies:
     "We didn’t save copies of files that already looked wrong in Compositor.",
   psdFile: "Source PSD",

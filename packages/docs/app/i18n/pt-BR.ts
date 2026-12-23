@@ -146,6 +146,10 @@ const ptBR = {
       "Pressione ⌘S, escolha uma pasta e confirme em Salvar. Se cancelar, pressione ⌘S de novo. Feche o arquivo e confira o desenho em File → Open.",
   },
   store: {
+    clipsChaptersAlt:
+      "O mod Copy chapters do Clips mostra os títulos e os tempos de início de cinco capítulos.",
+    clipsLoopAlt:
+      "O mod Loop selection do Clips repete o trecho destacado na transcrição.",
     cliTitle: "Personalize um app com seu agente",
     cliBody:
       "Instale a habilidade uma vez. Depois, peça ao agente para baixar o app, aplicar o mod e abrir sua cópia.",
@@ -340,16 +344,13 @@ const ptBR = {
         task: "Unificar cores de preenchimento quase idênticas em um SVG",
         workflow:
           "Escolha Merge shades no menu do SVG-Edit. Confira a prévia e desmarque os preenchimentos sólidos que deseja manter separados. Clique em Merge para aplicar os grupos marcados ou pressione Esc para cancelar. Desfazer restaura todos os tons de uma vez.",
-        beforeAlt:
-          "A prévia agrupa quatro formas azuis, duas verdes e três vermelhas.",
-        alt: "O SVG-Edit informa que nove formas foram atualizadas. Os retângulos laranja e azul-marinho mantêm suas cores.",
+        alt: "A janela Merge shades do SVG-Edit agrupa tons de azul semelhantes.",
       },
       "squoosh-limit-size": {
         task: "Comprima um JPEG para caber em um limite de 200 KB",
         workflow:
-          "Escolha MozJPEG, digite 200 KB em Limit size e clique em Fit. Nesta foto, a qualidade caiu de 75 para 17 e o tamanho passou de 862.478 para 198.558 bytes. Arraste o divisor sobre os pelos para conferir os detalhes. Se o arquivo passar do limite mesmo na qualidade mínima, reduza as dimensões e tente de novo.",
-        beforeAlt: "O JPEG ultrapassa 200 KB na qualidade 75.",
-        alt: "A mesma foto fica abaixo de 200 KB na qualidade 17.",
+          "Escolha MozJPEG, digite 200 KB em Limit size e clique em Fit. Arraste o divisor sobre os pelos para conferir os detalhes. Se o arquivo passar do limite mesmo na qualidade mínima, reduza as dimensões e tente de novo.",
+        alt: "O Squoosh mostra o divisor sobre um panda-vermelho e o campo Limit size.",
       },
       "univer-compare-sheets": {
         task: "Compare duas versões de uma planilha",

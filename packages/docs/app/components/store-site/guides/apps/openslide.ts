@@ -227,7 +227,7 @@ export const openslide: AppGuide = {
     ],
     [
       "Can I use Open Slide without AI?",
-      "**Yes, to edit and present a deck you already have.** Making new slides without an agent means writing code.",
+      "**Yes, to edit and present a deck that’s already in Open Slide.** Making new slides without an agent means writing code.",
       "What Open Slide includes",
       "https://github.com/open-slide/open-slide#readme",
     ],

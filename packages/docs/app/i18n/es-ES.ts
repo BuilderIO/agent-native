@@ -147,6 +147,10 @@ const esES = {
       "Pulsa ⌘S, elige una carpeta y confirma con Guardar. Si cancelas, vuelve a pulsar ⌘S. Cierra el archivo y comprueba el dibujo con File → Open.",
   },
   store: {
+    clipsChaptersAlt:
+      "El mod «Copy chapters» de Clips muestra los títulos y las horas de inicio de cinco capítulos.",
+    clipsLoopAlt:
+      "El mod «Loop selection» de Clips repite la parte resaltada de la transcripción.",
     cliTitle: "Personaliza una aplicación con tu agente",
     cliBody:
       "Instala la habilidad una vez. Luego pide a tu agente que descargue la aplicación, aplique el mod y abra tu copia.",
@@ -341,16 +345,13 @@ const esES = {
         task: "Unificar colores de relleno casi idénticos en un SVG",
         workflow:
           "Elige Merge shades en el menú de SVG-Edit. Revisa la vista previa y desmarca los rellenos sólidos que quieras mantener separados. Pulsa Merge para aplicar los grupos marcados o Esc para cancelar. Con Deshacer recuperas todos los tonos en un paso.",
-        beforeAlt:
-          "La vista previa agrupa cuatro formas azules, dos verdes y tres rojas.",
-        alt: "SVG-Edit indica que se han combinado los colores de nueve formas. Los rectángulos naranja y azul marino conservan sus colores.",
+        alt: "El cuadro Merge shades de SVG-Edit agrupa tonos de azul similares.",
       },
       "squoosh-limit-size": {
         task: "Comprime un JPEG para ajustarlo a un límite de 200 KB",
         workflow:
-          "Elige MozJPEG, escribe 200 KB en Limit size y pulsa Fit. En esta foto, la calidad bajó de 75 a 17 y el tamaño pasó de 862 478 a 198 558 bytes. Arrastra el separador sobre el pelaje para comprobar los detalles. Si el archivo supera el límite incluso con la calidad mínima, reduce las dimensiones y vuelve a intentarlo.",
-        beforeAlt: "El JPEG supera los 200 KB con la calidad en 75.",
-        alt: "La misma foto ocupa menos de 200 KB con la calidad en 17.",
+          "Elige MozJPEG, escribe 200 KB en Limit size y pulsa Fit. Arrastra el separador sobre el pelaje para comprobar los detalles. Si el archivo supera el límite incluso con la calidad mínima, reduce las dimensiones y vuelve a intentarlo.",
+        alt: "Squoosh muestra el separador sobre un panda rojo y el campo Limit size.",
       },
       "univer-compare-sheets": {
         task: "Compara dos versiones de una hoja de cálculo",

@@ -264,7 +264,7 @@ export const powerpointAlternatives: AlternativesGuide = {
           "**A finished deck can be a web page.** Put it on any web host and send a link, so nobody needs PowerPoint to see it.",
         ],
         bad: [
-          "**It starts from nothing.** You can’t bring in a deck you already have, so it suits your next talk and not your archive.",
+          "**You can’t bring in your PowerPoint decks.** You’d have to rebuild them, so it suits your next talk and not your archive.",
           "**Colleagues get a stiff PowerPoint file.** They can fix a typo, but line breaks are fixed, tables aren’t real tables and animations are gone. Text can also overlap in Google Slides.",
           "**Check every page yourself.** Your agent can only look at its own slides if it has a browser tool. Without one, text can run past the edge and nobody notices until you present.",
         ],

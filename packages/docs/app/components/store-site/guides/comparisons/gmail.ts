@@ -116,7 +116,7 @@ export const gmail: GuideData = {
     {
       name: "Gmail",
       love: "**Labels, categories and a simple web page to work in.** Some people still call Gmail’s spam filter the best they’ve used.",
-      miss: "**A calmer inbox.** People find Gmail’s layout confusing, say search has got worse and are tired of AI prompts and ads they can’t remove.",
+      miss: "**A calmer inbox.** Some people find Gmail’s layout confusing or dislike the AI prompts and ads. One says search has got worse.",
       quotes: [
         {
           text: "Also, Gmail actually blocks true spam, whereas nothing I tried on my shared-hosting server with SpamAssassin ever worked.",
@@ -153,7 +153,7 @@ export const gmail: GuideData = {
     ],
     [
       "Can I use Agent-Native Mail with Outlook or iCloud mail?",
-      "**Not as far as we can tell.** Our own pages only describe it for Gmail. Gmail’s phone app can add Outlook, iCloud and Yahoo accounts, and Thunderbird can do it on a computer.",
+      "**No.** The version live on December 23, 2026, connects only to Gmail. Gmail’s phone app can add Outlook, iCloud and Yahoo accounts, and Thunderbird can do it on a computer.",
       "Add another account in the Gmail app",
       "https://support.google.com/mail/answer/6078445?hl=en",
     ],
@@ -161,5 +161,5 @@ export const gmail: GuideData = {
   takeaway:
     "**Try Agent-Native Mail if you want a different view of your Gmail inbox.** Stay in Gmail if you rely on its phone app or read your mail offline.",
   method:
-    "Gmail’s answers come from Google’s help pages. This page covers the newer Agent-Native Mail web app. We used its Store listing and published mod pictures. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features yet. We make Agent-Native Mail.\n\nCompatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.",
+    "Gmail’s answers come from Google’s help pages. This page covers the newer Agent-Native Mail web app. We used its Store listing and published mod pictures. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features yet. We make Agent-Native Mail.\n\nCompatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.\n\nGmail is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

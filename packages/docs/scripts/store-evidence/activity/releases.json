@@ -5,16 +5,19 @@
     "released": 10
   },
   "Adobe Acrobat": {
+    "source": "https://www.adobe.com/devnet-docs/acrobatetk/tools/ReleaseNotesDC/index.html",
     "counted": 12,
     "released": 0,
     "unknown": 12
   },
   "Adobe After Effects": {
+    "source": "https://blog.adobe.com/en/publish/2026/01/20/new-ai-powered-video-editing-tools-premiere-major-motion-design-upgrades-after-effects",
     "counted": 12,
     "released": 0,
     "unknown": 12
   },
   "Adobe Audition": {
+    "source": "https://helpx.adobe.com/audition/kb/fixed-issues.html",
     "counted": 12,
     "released": 0,
     "unknown": 12
@@ -37,7 +40,13 @@
   "AFFiNE": {
     "source": "https://github.com/toeverything/AFFiNE/releases",
     "counted": 12,
-    "released": 8
+    "released": 4
+  },
+  "Agent-Native Calendar": {
+    "source": "https://www.agent-native.com/apps/calendar/",
+    "counted": 12,
+    "released": 0,
+    "unknown": 12
   },
   "Agent-Native Clips": {
     "source": "https://github.com/BuilderIO/agent-native/tree/main/templates/clips/changelog",
@@ -50,6 +59,12 @@
     "first": "2026-04-27",
     "counted": 7,
     "released": 6
+  },
+  "Agent-Native Mail": {
+    "source": "https://www.agent-native.com/apps/mail/",
+    "counted": 12,
+    "released": 0,
+    "unknown": 12
   },
   "Amplitude": {
     "source": "https://amplitude.com/releases",
@@ -64,16 +79,17 @@
   "Apple Notes": {
     "source": "https://support.apple.com/en-us/100100",
     "counted": 12,
-    "released": 11
-  },
-  "Arc": {
-    "source": "https://arc.net/",
-    "counted": 12,
     "released": 0,
     "unknown": 12
   },
+  "Arc": {
+    "source": "https://resources.arc.net/hc/en-us/articles/44412972248471-Arc-Sunset-Key-Dates-and-What-to-Expect",
+    "counted": 12,
+    "released": 0,
+    "discontinued": true
+  },
   "ArmorPaint": {
-    "source": "https://github.com/armory3d/armory/tags",
+    "source": "https://github.com/armory3d/armory/releases",
     "counted": 12,
     "released": 2
   },
@@ -99,10 +115,10 @@
     "released": 1
   },
   "CapCut": {
-    "source": "https://apps.apple.com/us/app/capcut-video-photo-editor/id1500855883",
+    "source": "https://www.capcut.com/help/update-capcut-pc-for-latest-version",
     "counted": 12,
-    "released": 5,
-    "unknown": 7
+    "released": 0,
+    "unknown": 12
   },
   "ChatGPT": {
     "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
@@ -125,6 +141,12 @@
     "counted": 2,
     "released": 2
   },
+  "Concat": {
+    "source": "https://github.com/jub0t/Concat/releases",
+    "first": "2026-08-27",
+    "counted": 3,
+    "released": 3
+  },
   "Conductor": {
     "source": "https://www.conductor.build/changelog",
     "counted": 12,
@@ -133,7 +155,8 @@
   "Cursor": {
     "source": "https://cursor.com/changelog",
     "counted": 12,
-    "released": 12
+    "released": 7,
+    "unknown": 5
   },
   "DataGrip": {
     "source": "https://www.jetbrains.com/datagrip/download/other.html",
@@ -164,15 +187,16 @@
   },
   "drawDB": {
     "source": "https://github.com/drawdb-io/drawdb/releases",
+    "secondSource": "https://github.com/drawdb-io/drawdb/releases/tag/v1.9.0",
     "first": "2024-04-09",
     "counted": 12,
-    "released": 5
+    "released": 1
   },
   "Dropbox": {
     "source": "https://www.dropbox.com/release-notes",
     "counted": 12,
-    "released": 11,
-    "unknown": 1
+    "released": 7,
+    "unknown": 3
   },
   "EffectCraft": {
     "source": "https://github.com/storytold/effectcraft/releases",
@@ -182,7 +206,7 @@
   },
   "Excalidraw": {
     "source": "https://github.com/excalidraw/excalidraw/releases",
-    "counted": 0,
+    "counted": 12,
     "released": 0,
     "unversioned": true
   },
@@ -205,13 +229,15 @@
   },
   "Final Cut Pro": {
     "source": "https://apps.apple.com/us/app/final-cut-pro/id424389933",
+    "secondSource": "https://apps.apple.com/us/app/id1631624924?platform=mac",
     "counted": 12,
     "released": 5
   },
   "Finder": {
     "source": "https://support.apple.com/en-us/100100",
     "counted": 12,
-    "released": 11
+    "released": 0,
+    "unknown": 12
   },
   "FreeCAD": {
     "source": "https://github.com/FreeCAD/FreeCAD/releases",
@@ -238,13 +264,14 @@
   "Gmail": {
     "source": "https://workspaceupdates.googleblog.com/",
     "counted": 12,
-    "released": 12
+    "released": 0,
+    "unknown": 12
   },
   "Google Calendar": {
-    "source": "https://workspaceupdates.googleblog.com/",
+    "source": "https://workspaceupdates.googleblog.com/search/label/Google%20Calendar",
     "counted": 12,
-    "released": 9,
-    "unknown": 3
+    "released": 0,
+    "unknown": 12
   },
   "Google Chrome": {
     "source": "https://chromereleases.googleblog.com/",
@@ -252,26 +279,26 @@
     "released": 12
   },
   "Google Docs": {
-    "source": "https://workspaceupdates.googleblog.com/",
+    "source": "https://workspaceupdates.googleblog.com/search/label/Google%20Docs",
     "counted": 12,
-    "released": 9,
-    "unknown": 3
+    "released": 0,
+    "unknown": 12
   },
   "Google Photos": {
-    "source": "https://apps.apple.com/us/app/id962194608",
+    "source": "https://blog.google/products-and-platforms/products/photos/",
     "counted": 12,
-    "released": 6,
-    "unknown": 6
+    "released": 0,
+    "unknown": 12
   },
   "Google Sheets": {
     "source": "https://workspaceupdates.googleblog.com/",
     "counted": 12,
-    "released": 10,
-    "unknown": 2
+    "released": 0,
+    "unknown": 12
   },
   "Graphviz Online": {
     "source": "https://github.com/dreampuf/GraphvizOnline/releases",
-    "counted": 0,
+    "counted": 12,
     "released": 0,
     "unversioned": true
   },
@@ -283,8 +310,10 @@
   },
   "Helio": {
     "source": "https://github.com/helio-fm/helio-sequencer/releases",
+    "secondSource": "https://github.com/helio-fm/helio-sequencer/blob/develop/CHANGELOG.md",
     "counted": 12,
-    "released": 2
+    "released": 0,
+    "unversioned": true
   },
   "HyperFrames": {
     "source": "https://github.com/heygen-com/hyperframes/releases",
@@ -303,7 +332,7 @@
     "released": 12
   },
   "LibreCAD": {
-    "source": "https://github.com/LibreCAD/LibreCAD/tags",
+    "source": "https://github.com/LibreCAD/LibreCAD/releases",
     "counted": 12,
     "released": 4
   },
@@ -326,13 +355,13 @@
   "Loom": {
     "source": "https://loomreleases.atlassian.com/",
     "counted": 12,
-    "released": 8,
-    "unknown": 4
+    "released": 3
   },
   "Lucidchart": {
     "source": "https://community.lucid.co/product-updates",
     "counted": 12,
-    "released": 11
+    "released": 0,
+    "unknown": 11
   },
   "MailCraft": {
     "source": "https://github.com/UCSLabs/mailcraft/releases",
@@ -341,25 +370,26 @@
     "released": 1
   },
   "Manus": {
-    "source": "https://manus.im/blog",
+    "source": "https://manus.im/updates",
     "counted": 12,
-    "released": 12
+    "released": 0,
+    "unknown": 12
   },
   "MarkText": {
     "source": "https://github.com/marktext/marktext/releases",
     "counted": 12,
     "released": 3
   },
+  "Material Maker": {
+    "source": "https://github.com/RodZill4/material-maker/releases",
+    "counted": 12,
+    "released": 5
+  },
   "MaterialCraft": {
     "source": "https://github.com/storytold/materialcraft/releases",
     "first": "2026-11-03",
     "counted": 0,
     "released": 0
-  },
-  "Material Maker": {
-    "source": "https://github.com/RodZill4/material-maker/tags",
-    "counted": 12,
-    "released": 5
   },
   "Memos": {
     "source": "https://github.com/usememos/memos/releases",
@@ -368,34 +398,34 @@
   },
   "Mermaid Live Editor": {
     "source": "https://github.com/mermaid-js/mermaid-live-editor/releases",
-    "counted": 0,
+    "counted": 12,
     "released": 0,
     "unversioned": true
   },
   "Microsoft Excel": {
-    "source": "https://learn.microsoft.com/en-us/officeupdates/release-notes-office-for-mac",
     "counted": 12,
-    "released": 12
+    "released": 0,
+    "unknown": 12
   },
   "Microsoft OneNote": {
-    "source": "https://learn.microsoft.com/en-us/officeupdates/release-notes-office-for-mac",
     "counted": 12,
-    "released": 12
+    "released": 0,
+    "unknown": 12
   },
   "Microsoft Outlook": {
-    "source": "https://learn.microsoft.com/en-us/officeupdates/release-notes-office-for-mac",
     "counted": 12,
-    "released": 12
+    "released": 0,
+    "unknown": 12
   },
   "Microsoft PowerPoint": {
-    "source": "https://learn.microsoft.com/en-us/officeupdates/release-notes-office-for-mac",
     "counted": 12,
-    "released": 12
+    "released": 0,
+    "unknown": 12
   },
   "Microsoft Word": {
-    "source": "https://learn.microsoft.com/en-us/officeupdates/release-notes-office-for-mac",
     "counted": 12,
-    "released": 12
+    "released": 0,
+    "unknown": 12
   },
   "Midjourney": {
     "source": "https://www.midjourney.com/release-notes",
@@ -406,7 +436,8 @@
   "Miro": {
     "source": "https://miro.com/whats-new/",
     "counted": 12,
-    "released": 12
+    "released": 8,
+    "unknown": 4
   },
   "MuseScore Studio": {
     "source": "https://github.com/musescore/MuseScore/releases",
@@ -420,10 +451,9 @@
     "released": 1
   },
   "Notion": {
-    "source": "https://www.notion.com/releases",
+    "source": "https://www.notion.com/releases/rss.xml",
     "counted": 12,
-    "released": 11,
-    "unknown": 1
+    "released": 10
   },
   "OmniGraffle": {
     "source": "https://www.omnigroup.com/releasenotes/omnigraffle",
@@ -457,8 +487,8 @@
     "released": 12
   },
   "openDAW": {
-    "source": "https://github.com/andremichelle/openDAW/tags",
-    "counted": 0,
+    "source": "https://github.com/andremichelle/openDAW/releases",
+    "counted": 12,
     "released": 0,
     "unversioned": true
   },
@@ -481,17 +511,19 @@
     "released": 1
   },
   "Photoshop": {
-    "source": "https://community.adobe.com/announcements-710",
+    "source": "https://helpx.adobe.com/photoshop/desktop/whats-new/photoshop-on-desktop-release-notes.html",
+    "secondSource": "https://community.adobe.com/announcements-710",
     "counted": 12,
     "released": 11
   },
   "Pitch": {
     "source": "https://pitch.com/whats-new",
     "counted": 12,
-    "released": 12
+    "released": 9
   },
   "Pixelmator Pro": {
     "source": "https://apps.apple.com/us/app/pixelmator-pro/id1289583905",
+    "secondSource": "https://apps.apple.com/us/app/id6746662575?platform=mac",
     "counted": 12,
     "released": 5
   },
@@ -501,6 +533,7 @@
     "released": 12
   },
   "Premiere Pro": {
+    "source": "https://blog.adobe.com/en/publish/2026/01/20/new-ai-powered-video-editing-tools-premiere-major-motion-design-upgrades-after-effects",
     "counted": 12,
     "released": 0,
     "unknown": 12
@@ -511,7 +544,7 @@
     "released": 8
   },
   "RustyFiles": {
-    "source": "https://github.com/gelenmedya/rustyfiles/releases",
+    "source": "https://github.com/gelenmedya/rustyfiles/releases/tag/v0.3.2",
     "first": "2026-11-08",
     "counted": 0,
     "released": 0
@@ -522,10 +555,10 @@
     "released": 8
   },
   "Sibelius": {
-    "source": "https://www.avid.com/resource-center/sibelius-december-2025-release",
+    "source": "https://kb.avid.com/pkb/articles/en_US/Knowledge/Avid-Supported-Software-Releases",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 1,
+    "unknown": 11
   },
   "SolidCraft": {
     "source": "https://github.com/tangency-labs/solidcraft/releases",
@@ -534,7 +567,7 @@
     "released": 1
   },
   "SOLIDWORKS": {
-    "source": "https://www.solidworks.com/sw/support/CustomerBulletins.html?atime=365",
+    "source": "https://3dswym.3dexperience.3ds.com/post/solidworks-news-info/solidworks-2026-fd02-is-here-it-s-delivery-day_WZmTuHjXQYSoNQxZNWKo-Q",
     "counted": 12,
     "released": 0,
     "unknown": 12
@@ -573,13 +606,13 @@
   "Superhuman": {
     "source": "https://superhuman.com/products/whats-new",
     "counted": 12,
-    "released": 8,
-    "unknown": 4
+    "released": 2,
+    "unknown": 10
   },
   "SVG-Edit": {
-    "source": "https://www.npmjs.com/package/svgedit?activeTab=versions",
+    "source": "https://github.com/SVG-Edit/svgedit/releases",
     "counted": 12,
-    "released": 3
+    "released": 0
   },
   "Syncthing": {
     "source": "https://github.com/syncthing/syncthing/releases",
@@ -605,13 +638,13 @@
   },
   "TinyPNG": {
     "source": "https://tinypng.com/blog",
-    "counted": 0,
+    "counted": 12,
     "released": 0,
-    "unversioned": true
+    "unknown": 12
   },
   "tldraw": {
     "source": "https://tldraw.dev/releases",
-    "counted": 0,
+    "counted": 12,
     "released": 0,
     "unversioned": true
   },
@@ -621,10 +654,10 @@
     "released": 12
   },
   "Typora": {
-    "source": "https://typora.io/releases/stable.html",
+    "source": "https://support.typora.io/what%27s-new/",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 2,
+    "unknown": 10
   },
   "Univer Sheets": {
     "source": "https://github.com/dream-num/univer/releases",
@@ -672,12 +705,6 @@
     "source": "https://github.com/zen-browser/desktop/releases",
     "counted": 12,
     "released": 12
-  },
-  "Concat": {
-    "source": "https://github.com/jub0t/Concat/releases",
-    "first": "2026-08-27",
-    "counted": 3,
-    "released": 3
   },
   "Zettlr": {
     "source": "https://github.com/Zettlr/Zettlr/releases",

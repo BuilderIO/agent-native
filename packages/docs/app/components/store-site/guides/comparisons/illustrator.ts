@@ -71,6 +71,7 @@ export const illustrator: GuideData = {
           "https://github.com/storytold/vectorcraft/blob/main/docs/target-app-parity.md",
           "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/locale/lang.en.js",
         ],
+        tested: [1],
       },
       {
         id: "text-styles-you-can-reuse",
@@ -87,12 +88,13 @@ export const illustrator: GuideData = {
         id: "see-each-ink-before-printing",
         name: "See each ink before printing",
         values: ["verified", "verified", "missing"],
-        note: "Useful for premixed inks, called spot colors, and for catching text that would print in the wrong ink.",
+        note: "In VectorCraft’s Separations Preview, we hid magenta, yellow and black. The cyan ink appeared in shades of gray. We didn’t print the drawing.",
         sources: [
           "https://helpx.adobe.com/illustrator/desktop/manage-colors/learn-color-basics/preview-color-separations.html",
           "https://github.com/storytold/vectorcraft/blob/main/docs/target-app-parity.md",
           "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/locale/lang.en.js",
         ],
+        tested: [1],
       },
       {
         id: "pdf-x-files-for-printers",
@@ -142,24 +144,25 @@ export const illustrator: GuideData = {
         id: "edit-svg-files",
         name: "Edit SVG files",
         values: ["verified", "verified", "verified"],
-        note: "SVG is the safest format for moving a logo between all three.",
+        note: "In VectorCraft, hiding a group in an SVG hid one hut and left the rest of the scene visible. In SVG-Edit, we ungrouped a diagram to change a label in an unsaved copy.",
         sources: [
           "https://helpx.adobe.com/illustrator/desktop/get-started/learn-the-basics/supported-file-formats.html",
           "https://github.com/storytold/vectorcraft#readme",
           "https://github.com/SVG-Edit/svgedit#readme",
         ],
-        tested: [2],
+        tested: [1, 2],
       },
       {
         id: "draw-and-reshape-curves",
         name: "Draw and reshape curves",
         values: ["verified", "verified", "verified"],
-        note: "In SVG-Edit the pen is called the Path tool.",
+        note: "In VectorCraft, we moved one point in an SVG with Direct Selection. The curve next to it moved too. In SVG-Edit the pen is called the Path tool.",
         sources: [
           "https://helpx.adobe.com/illustrator/using/tool-techniques/pen-tool.html",
           "https://github.com/storytold/vectorcraft#readme",
           "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/locale/lang.en.js",
         ],
+        tested: [1],
       },
       {
         id: "gradients",
@@ -192,7 +195,7 @@ export const illustrator: GuideData = {
     {
       name: "VectorCraft",
       love: "**It feels close to Illustrator**, so old habits carry over.",
-      miss: "**Drawing tablets and stability.** On its public bug list, people report crashes and tablets that don't respond.",
+      miss: "**Drawing tablets and stability.** On its public bug list, people report crashes and pen strokes that don’t register.",
       quotes: [
         {
           text: "I spent over a decade looking for an Illustrator alternative. Muscle memory and specific workflows won out. VectorCraft is extremely close.",

@@ -9,16 +9,7 @@ export const illustratorAlternatives: AlternativesGuide = {
   original: {
     intro:
       "The standard for professional logos, packaging and print, with native support for .ai files.",
-    slides: [
-      {
-        src: "/store-preview/workflows/illustrator-window.webp",
-        alt: "A blue square selected in Adobe Illustrator with the Properties panel open",
-        caption:
-          "Select a shape in Illustrator to see its size and position on the right.",
-        width: 2804,
-        height: 2156,
-      },
-    ],
+    slides: [],
     review: {
       intro:
         "Illustrator is a drawing table with a drawer for everything. You place points, bend the lines between them and stack the shapes into a logo, a label or a map. **There’s a tool for almost any job, and most people learn only the ones they need.**",
@@ -131,15 +122,11 @@ export const illustratorAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can VectorCraft turn a picture of my logo into a clean drawing?",
-            a: "Yes, if the picture is sharp and simple. The tool is called Image Trace, as in Illustrator. The makers say there are a few gaps left in how it traces lines. One person reported a freeze in December, and the makers say they’ve fixed it, so save your work first.",
+            a: "Try Image Trace on a sharp, simple picture. With 16 Colors in VectorCraft 0.25.3, the orange on our butterfly photo turned brown and fine details looked speckled. The photo was 2,000 pixels wide, above the recommended 1,500. After choosing Expand, we could recolor one shape on the wing.",
             sources: [
               [
                 "VectorCraft compared with Illustrator",
                 "https://github.com/storytold/vectorcraft/blob/main/docs/target-app-parity.md",
-              ],
-              [
-                "The Image Trace report",
-                "https://github.com/storytold/vectorcraft/issues/11147",
               ],
             ],
           },

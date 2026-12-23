@@ -10,6 +10,7 @@ import { guideScore } from "./store-file-results";
 import { Grade } from "./store-grade";
 import { GradeLink, type gradePanels } from "./store-grade-preview";
 import { validSeries } from "./store-performance-reading";
+import { GuideQuestion } from "./store-question-columns";
 import {
   appValues,
   gradeColumns,
@@ -27,6 +28,7 @@ import {
 const copy = {
   app: "App",
   table: "Grades for each app",
+  reasons: "Why some grades are missing",
   method: "How we grade",
   columns: [...gradeColumns, "Price", "Customization"],
   levels: {
@@ -71,11 +73,12 @@ export function originalGrades(
 }
 
 function linked(
-  { overall, pending, original, cells }: ProductGrades,
+  { overall, overallReason, pending, original, cells }: ProductGrades,
   anchors: string[],
 ) {
   return {
     overall,
+    overallReason,
     pending,
     original,
     cells: cells.map((item, i) => ({ ...item, href: anchors[i] ?? "scoring" })),
@@ -122,7 +125,8 @@ function filesAnchor({ slug }: RankingRows[number]) {
 
 const cell =
   "flex min-h-14 items-center px-3 py-2 no-underline! hover:bg-[var(--b-bg-raised)]";
-const plain = "text-xs leading-snug text-[var(--b-text-secondary)]";
+const plain =
+  "text-xs leading-snug whitespace-normal wrap-anywhere text-[var(--b-text-secondary)]";
 
 export function GradeTable({
   products,
@@ -132,7 +136,15 @@ export function GradeTable({
   /** Adds a panel to every grade of a product. */
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
 }) {
-  const { shown, note } = gradeCoverage(products);
+  const { shown, note, reasons } = gradeCoverage(products);
+  const explanations = reasons.map(({ label, sentence }) => (
+    <p
+      key={sentence}
+      className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
+    >
+      <strong className="font-medium">{label}:</strong> {sentence}
+    </p>
+  ));
   const labels = copy.columns.filter((_, i) => shown[i] ?? true);
   return (
     <div>
@@ -176,6 +188,13 @@ export function GradeTable({
           </tbody>
         </table>
       </div>
+      {reasons.length > 4 ? (
+        <GuideQuestion question={copy.reasons}>
+          <div className="pb-6">{explanations}</div>
+        </GuideQuestion>
+      ) : (
+        explanations
+      )}
       {note && (
         <p className="mt-3 mb-6 text-sm text-[var(--b-text-secondary)]">
           {note}
@@ -264,15 +283,14 @@ function Row({
               <Grade
                 value={value}
                 standard={Boolean(item.standard)}
+                range={item.range}
                 soFar={soFar}
               />
             );
           const grade = item.sourceNote ? (
             <span className="flex flex-col items-start gap-1">
               {mark}
-              <span className={plain + " whitespace-normal"}>
-                {item.sourceNote}
-              </span>
+              <span className={plain}>{item.sourceNote}</span>
             </span>
           ) : (
             mark
@@ -292,7 +310,9 @@ function Row({
                   {grade}
                 </GradeLink>
               ) : value == null ? (
-                <span className={"flex h-14 items-center px-3 " + plain}>
+                <span
+                  className={"flex min-h-14 items-center px-3 py-2 " + plain}
+                >
                   {text}
                 </span>
               ) : (

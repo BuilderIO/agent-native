@@ -149,6 +149,10 @@ const enUS = {
       "Press ⌘S, choose a folder and confirm Save. If you cancel, press ⌘S again. Close the file and use File → Open to check your drawing.",
   },
   store: {
+    clipsChaptersAlt:
+      "The Copy chapters mod in Clips shows five chapter titles and their start times.",
+    clipsLoopAlt:
+      "The Loop selection mod in Clips repeats the highlighted part of a transcript.",
     cliTitle: "Mod an app with your agent",
     cliBody:
       "Install the skill once. Then ask your coding agent to download the app, apply a mod and launch your copy.",
@@ -342,16 +346,13 @@ const enUS = {
         task: "Merge near-identical fill colors in an SVG",
         workflow:
           "Choose Merge shades from the SVG-Edit menu. Check the preview and uncheck any solid fills you want to keep separate. Choose Merge to apply the checked groups or press Escape to cancel. One Undo restores all the original shades.",
-        beforeAlt:
-          "The preview groups four blue shapes, two green shapes and three red shapes.",
-        alt: "SVG-Edit reports nine shapes merged. The orange and navy rectangles keep their colors.",
+        alt: "The Merge shades dialog in SVG-Edit groups similar shades of blue.",
       },
       "squoosh-limit-size": {
         task: "Compress a JPEG to fit a 200 KB limit",
         workflow:
-          "Choose MozJPEG, enter 200 KB in Limit size and click Fit. For this photo, Fit lowered the quality from 75 to 17 and the file size from 862,478 to 198,558 bytes. Drag the divider over the fur to check the detail. If even the lowest quality exceeds the limit, resize the image and try again.",
-        beforeAlt: "The JPEG at quality 75 exceeds the 200 KB limit.",
-        alt: "The same photo at quality 17 fits under 200 KB.",
+          "Choose MozJPEG, enter 200 KB in Limit size and click Fit. Drag the divider over the fur to check the detail. If even the lowest quality exceeds the limit, resize the image and try again.",
+        alt: "Squoosh shows a divider over a red panda and the Limit size field.",
       },
       "univer-compare-sheets": {
         task: "Compare two versions of a spreadsheet",

@@ -98,16 +98,10 @@ export const outlookAlternatives: AlternativesGuide = {
           alt: "A week of invented meetings in MailCraft’s calendar",
           caption: "A week in MailCraft’s sample calendar.",
         },
-        {
-          src: "/store-preview/guides/outlook-alternatives/mailcraft-create-rule.webp",
-          alt: "MailCraft’s Rules window open over the sample inbox, ready to make a rule from an invoice",
-          caption:
-            "Making a rule from a message in MailCraft. It can also sort mail you already have.",
-        },
       ],
       review: {
         intro:
-          "MailCraft looks like the Outlook many offices grew up with: folders, a message list, a reading pane and a ribbon that folds down to one row. Mail, calendar, people and tasks share one window. It’s only about ten weeks old, and we’ve used it only with its sample mailbox.",
+          "MailCraft’s makers show the folders, message list and reading pane side by side. Their guide says you can use the full ribbon or shrink it to one row.",
         good: [
           "**Your old Outlook file comes along.** Its makers say a .pst import brings in your mail, contacts, calendar and tasks. Keep the original file.",
           "**It takes meetings seriously.** With a Microsoft 365 account, its makers say you can send and answer invitations, see when colleagues are free and add a Teams link.",

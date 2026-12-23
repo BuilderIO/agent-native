@@ -24,7 +24,7 @@ export const publisherScreens: Partial<
     app: "VS Code",
     src: "/store-preview/interfaces/devui-vs-code.png",
     caption: // i18n-ignore: Credited English-edition interface caption.
-      "VS Code splits the workspace into editor groups. Here, two source files sit beside a Markdown preview.",
+      "Visual Studio Code splits the workspace into editor groups. Here, two source files sit beside a Markdown preview. Side-by-side editor. © Microsoft Corporation. Creative Commons Attribution 3.0 United States (creativecommons.org/licenses/by/3.0/us). Unchanged PNG.",
     source:
       "https://code.visualstudio.com/assets/docs/editing/userinterface/sidebyside.png",
   },
@@ -41,7 +41,7 @@ export const publisherScreens: Partial<
     app: "Google Chrome",
     src: "/store-preview/interfaces/devui-google-chrome.webp",
     caption: // i18n-ignore: Credited English-edition interface caption.
-      "Google shows Gemini alongside a recipe in Chrome, with the phone view on the left.",
+      "Google shows Gemini alongside a recipe in Chrome, with the phone view on the left. Google Chrome is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
     width: 2020,
     height: 1137,
     source: "https://www.google.com/chrome/",
@@ -106,42 +106,6 @@ export const publisherScreens: Partial<
     caption: // i18n-ignore: Credited English-edition interface caption.
       "Todoist’s Today view brings tasks from three projects into one list, with scheduled times under the first two.",
     source: "https://www.todoist.com/brand-assets/todoist-screenshots.zip",
-  },
-};
-
-// Signed-out captures. See scripts/store-evidence/web-interfaces.md.
-export const webScreens: Partial<
-  Record<string, { src: string; alt: string; caption: string }>
-> = {
-  "google-calendar": {
-    src: "/store-preview/interfaces/web-google-calendar.png",
-    alt: "Thanksgiving Day details over the November 2026 grid in Google Calendar’s public holiday calendar", // i18n-ignore: English guide screenshot.
-    caption: // i18n-ignore: English guide screenshot.
-      "Google’s public calendar opens holiday details over the month. The popover includes a link to copy the event to your own calendar.",
-  },
-  amplitude: {
-    src: "/store-preview/interfaces/web-amplitude.png",
-    alt: "Amplitude dashboard with five product categories and a table of average cart values", // i18n-ignore: English guide screenshot.
-    caption: // i18n-ignore: English guide screenshot.
-      "Digital content leads by purchases, while fashion has the highest average cart value in this sample.",
-  },
-  capcut: {
-    src: "/store-preview/interfaces/web-capcut.png",
-    alt: "A mint-green title selected above a three-second text clip in CapCut", // i18n-ignore: English guide screenshot.
-    caption: // i18n-ignore: English guide screenshot.
-      "CapCut’s web editor keeps text templates on the left and formatting controls on the right. The orange clip shows how long the title stays on screen.",
-  },
-  tinypng: {
-    src: "/store-preview/interfaces/web-tinypng.png",
-    alt: "TinyPNG’s empty drop zone with automatic conversion to AVIF and WebP selected", // i18n-ignore: English guide screenshot.
-    caption: // i18n-ignore: English guide screenshot.
-      "TinyPNG lets you choose several output formats before uploading a batch. Here, AVIF and WebP are selected.",
-  },
-  manus: {
-    src: "/store-preview/interfaces/web-manus-slides.png",
-    alt: "An unsent weekly sales report prompt above four presentation templates in Manus", // i18n-ignore: English guide screenshot.
-    caption: // i18n-ignore: English guide screenshot.
-      "In Manus, you can choose a slide count and browse templates while you write the brief. This draft requests 8 to 12 slides.",
   },
 };
 

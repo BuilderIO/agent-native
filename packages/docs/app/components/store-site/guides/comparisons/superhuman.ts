@@ -8,32 +8,26 @@ export const superhuman: GuideData = {
       {
         id: "m365",
         name: "Microsoft 365 accounts",
-        values: ["verified", "unknown"],
-        note: "Superhuman works with Gmail and Microsoft 365. Our own pages only describe Agent-Native Mail for Gmail.",
+        values: ["verified", "missing"],
+        note: "Superhuman works with Gmail and Microsoft 365. The Agent-Native Mail version live on December 23, 2026, connects only to Gmail.",
         sources: [
           "https://help.superhuman.com/hc/en-us/articles/46005777934733-Managing-Accounts",
-          "",
+          "https://www.agent-native.com/apps/mail/",
         ],
       },
       {
         id: "phone",
         name: "Phone app",
-        values: ["verified", "unknown"],
-        note: "Superhuman has iPhone and Android apps. We haven’t confirmed this in Agent-Native Mail yet.",
-        sources: [
-          "https://help.superhuman.com/hc/en-us/articles/46005778798605-Download-Superhuman-Mail",
-          "",
-        ],
+        values: ["unknown", "unknown"],
+        note: "We haven’t confirmed this for either app yet.",
+        sources: ["", ""],
       },
       {
         id: "desktop",
         name: "Desktop app",
-        values: ["verified", "partial"],
-        note: "Superhuman has Mac and Windows apps. Agent-Native Mail opens inside the Agent-Native desktop app instead of having one to itself.",
-        sources: [
-          "https://help.superhuman.com/hc/en-us/articles/46005778798605-Download-Superhuman-Mail",
-          "https://www.agent-native.com/apps/mail/",
-        ],
+        values: ["unknown", "partial"],
+        note: "Agent-Native Mail opens inside the Agent-Native desktop app instead of having one to itself.",
+        sources: ["", "https://www.agent-native.com/apps/mail/"],
       },
       {
         id: "summaries",
@@ -47,7 +41,10 @@ export const superhuman: GuideData = {
         name: "See when someone opened your mail",
         values: ["verified", "unknown"],
         note: "We haven’t confirmed this in Agent-Native Mail yet.",
-        sources: ["https://superhuman.com/plans/mail", ""],
+        sources: [
+          "https://help.superhuman.com/hc/en-us/articles/46005603745293-Read-Statuses-and-Recent-Opens-Feed",
+          "",
+        ],
       },
       {
         id: "offline",
@@ -69,12 +66,9 @@ export const superhuman: GuideData = {
       {
         id: "accounts",
         name: "All your accounts in one inbox",
-        values: ["missing", "unknown"],
-        note: "We haven’t confirmed this in Agent-Native Mail.",
-        sources: [
-          "https://help.superhuman.com/hc/en-us/articles/46005722297229-Unified-Inbox-Workaround",
-          "",
-        ],
+        values: ["unknown", "unknown"],
+        note: "We haven’t confirmed this for either app yet.",
+        sources: ["", ""],
       },
       {
         id: "split",
@@ -92,7 +86,7 @@ export const superhuman: GuideData = {
         values: ["verified", "verified"],
         note: "The Store listing says you can work through your inbox from the keyboard.",
         sources: [
-          "https://superhuman.com/mail",
+          "https://help.superhuman.com/hc/en-us/articles/46005701270541-Keyboard-Shortcuts-in-Superhuman-Mail",
           "https://www.agent-native.com/apps/store/mail/",
         ],
       },
@@ -164,13 +158,18 @@ export const superhuman: GuideData = {
   feedback: [
     {
       name: "Superhuman",
-      love: "**Clearing a full inbox in less time.** People credit Superhuman’s shortcuts and quick response.",
-      miss: "**A price that’s easier to justify.** In iPhone and iPad reviews, people also report bugs and trouble cancelling or signing in.",
+      love: "**Speed and shortcuts.** One person says doing “absolutely everything” from the keyboard, in an app that responds so fast, makes a huge difference.",
+      miss: "**A price that’s easier to justify.** One person stopped using it because of what it cost.",
       quotes: [
         {
-          text: "I’ve used superhuman for years and the redesign killed some of my favorite features.",
-          source: "Apple App Store (iPhone and iPad), October 2026",
-          href: "https://apps.apple.com/us/app/id1120837655?see-all=reviews",
+          text: "The ability to do absolutely everything from the keyboard and being so responsive really makes a huge difference.",
+          source: "Hacker News, 2020",
+          href: "https://news.ycombinator.com/item?id=23868917",
+        },
+        {
+          text: "At the end I dropped it because of the price.",
+          source: "Hacker News, 2021",
+          href: "https://news.ycombinator.com/item?id=25627119",
         },
       ],
     },
@@ -178,7 +177,7 @@ export const superhuman: GuideData = {
   questions: [
     [
       "Does Agent-Native Mail work with Outlook?",
-      "**We haven’t confirmed that it does.** Our own pages only describe Agent-Native Mail for Gmail. Superhuman works with Gmail and Microsoft 365.",
+      "**No.** The version live on December 23, 2026, connects only to Gmail. Superhuman works with Gmail and Microsoft 365.",
       "Accounts Superhuman supports",
       "https://help.superhuman.com/hc/en-us/articles/46005777934733-Managing-Accounts",
     ],
@@ -210,5 +209,5 @@ export const superhuman: GuideData = {
   takeaway:
     "**Try Agent-Native Mail alongside Superhuman if you use Gmail and want a free inbox.** Keep Superhuman if you use Microsoft 365 or rely on read receipts.",
   method:
-    "Superhuman’s answers come from its plans and help pages, and we haven’t used it. This page covers the newer Agent-Native Mail web app. We used its Store listing and published mod pictures. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade Agent-Native Mail’s features yet. We make Agent-Native Mail. Compatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.",
+    "Superhuman’s answers come from its plans and help pages, and we haven’t used it. This page covers the newer Agent-Native Mail web app. We used its Store listing and published mod pictures. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade either app’s features yet. We make Agent-Native Mail. We counted firsthand reports about Superhuman on Hacker News. A user feedback grade needs 40 reports. Compatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.",
 };

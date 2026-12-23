@@ -6,20 +6,20 @@ import type { ReviewQuote } from "../types";
 export const superProductivityHighlights: ReviewQuote[] = [
   {
     kind: "good",
-    text: "I’ve paid for Todoist for 10+ years and this app replaces it for me and adds so much more like detailed project notes and time tracking.",
-    source: "Mac App Store, 2026",
-    url: "https://apps.apple.com/us/app/id1482572463?see-all=reviews",
+    text: "It makes tracking my time and planning my day so much easier.",
+    source: "Linux app store, 2026",
+    url: "https://odrs.gnome.org/1.0/reviews/api/app/io.snapcraft.superproductivity-wZo5sef6NuUKCW6DP83fJ6zIZyd5R1sA#674171",
   },
   {
     kind: "good",
-    text: "sync is always on point, I haven’t had any support issues even after months of using it, & the reminders work better than even some paid apps I’ve used.",
-    source: "Mac App Store, 2026",
-    url: "https://apps.apple.com/us/app/id1482572463?see-all=reviews",
+    text: "I use it as a lightweight project management tool to help me plan and focus on work across different clients and projects.",
+    source: "Linux app store, 2026",
+    url: "https://odrs.gnome.org/1.0/reviews/api/app/com.super_productivity.SuperProductivity#676759",
   },
   {
     kind: "bad",
-    text: "Every update breaks basic functions to the point where you're losing notes, losing data, and the app just does not work.",
-    source: "Mac App Store, 2026",
-    url: "https://apps.apple.com/us/app/id1482572463?see-all=reviews",
+    text: "When on focus mode, minimizing the app causes it to crash and hide.",
+    source: "Linux app store, 2026",
+    url: "https://odrs.gnome.org/1.0/reviews/api/app/com.super_productivity.SuperProductivity#674539",
   },
 ];

@@ -44,20 +44,6 @@ export const sibeliusAlternatives: AlternativesGuide = {
       link: ["Visit Sibelius", "https://www.avid.com/sibelius"],
       questions: [
         {
-          q: "Is Sibelius on the iPad good enough by itself?",
-          a: "**It depends on the job.** Two reviewers found it useful for first drafts or for putting in notes on the go. Others report crashes and lost work, so keep the computer version for anything that matters.",
-          sources: [
-            [
-              "US reviews of the iPhone and iPad app",
-              "https://apps.apple.com/us/app/id1503221259?see-all=reviews",
-            ],
-            [
-              "UK reviews of the iPhone and iPad app",
-              "https://apps.apple.com/gb/app/id1503221259?see-all=reviews",
-            ],
-          ],
-        },
-        {
           q: "Is Sibelius easier to use than MuseScore Studio?",
           a: "**Not for everyone.** One person copied out more than 1,600 pages in Sibelius and wished they’d used MuseScore Studio, which they found easier and cleaner.",
           sources: [

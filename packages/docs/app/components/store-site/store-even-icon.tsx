@@ -61,10 +61,13 @@ export const appIcon = (app: { icon: string }) =>
 export const brandIcon = (slug: string) =>
   "/store-preview/brands/" + slug + ".png";
 
+/** Keeps black icons visible on the dark theme and white ones on the light theme. */
+export const iconEdge =
+  "drop-shadow-[0_0_0.5px_rgb(255_255_255/0.5)] light:drop-shadow-[0_0_0.5px_rgb(0_0_0/0.35)]";
+
 /**
- * An app's icon on a guide. All of them look the same size, and a hairline
- * around the shape keeps black icons visible on the dark theme and white ones
- * on the light theme. The rounding is for square pictures.
+ * An app's icon on a guide. All of them look the same size, and each has a
+ * hairline around its shape. The rounding is for square pictures.
  */
 export function EvenIcon({ src, size }: { src: string; size: number }) {
   const style: CSSProperties = { width: size, height: size };
@@ -79,7 +82,7 @@ export function EvenIcon({ src, size }: { src: string; size: number }) {
       loading="lazy"
       decoding="async"
       style={style}
-      className="shrink-0 rounded-[22%] object-contain drop-shadow-[0_0_0.5px_rgb(255_255_255/0.5)] light:drop-shadow-[0_0_0.5px_rgb(0_0_0/0.35)]"
+      className={"shrink-0 rounded-[22%] object-contain " + iconEdge}
     />
   );
 }

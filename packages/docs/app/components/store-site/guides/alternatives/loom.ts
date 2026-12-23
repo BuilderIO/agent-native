@@ -2,12 +2,12 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const loomAlternatives: AlternativesGuide = {
   slug: "loom",
-  lead: "Loom turned “can we hop on a call?” into a link, then capped its free library at 25 videos per person. We found no such limit in Agent-Native Clips once you connect storage, and trimming is free. **Is that worth looking after your own storage?**",
+  lead: "What happens when you make your 26th walkthrough? **Loom** caps its free library at 25 videos per person, while **Agent-Native Clips** lets you connect your own storage.",
   overview:
-    "Try Agent-Native Clips if you’ve hit Loom’s limit of 25 videos, or you only pay Loom so you can trim them. Stay with Loom if you record on your phone, or want your videos stored for you without setting anything up.",
+    "**Try Agent-Native Clips if you’ve hit Loom’s free limit or only pay to trim recordings.** Stay with Loom if you record on your phone or want someone else to look after the videos.",
   original: {
     intro:
-      "Loom records your screen and camera, then gives you a link to send. It belongs to Atlassian, the company behind Jira.",
+      "Loom records your screen and camera, stores the video and gives you a link to send.",
     slides: [
       {
         src: "/store-preview/guides/loom-alternatives/loom-trim-by-loom.webp",
@@ -30,15 +30,15 @@ export const loomAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "With Loom you press one button, talk over your screen with your face in a small circle, and press stop. A link is ready to paste. The other person watches when it suits them and leaves a comment on the exact moment they mean.",
+        "Loom lets you talk someone through a change on your screen. They can watch when it suits them and leave a comment at the exact moment they mean.",
       good: [
-        "**It can replace a meeting.** Record five minutes instead of booking thirty. One person says they can’t count the meetings they’ve skipped that way.",
+        "**Skip a meeting.** One person says they’ve lost count of the meetings they’ve saved by sending a video for comments.",
         "**The link is ready when you stop.** There’s nothing to export or attach, and Loom stores the video for you.",
         "**You can record almost anywhere.** There are apps for Windows, Mac, iPhone and Android, and an extension for Chrome.",
       ],
       bad: [
-        "**The free plan runs out.** You get 25 videos of up to five minutes each, and you can’t trim or download them. Unlimited recording starts at $18 a month.",
-        "**Some people have lost recordings.** Failed uploads come up again and again in the reviews we read, mostly on iPhone. Do a short test before you record something you can’t repeat.",
+        "**Short recordings only on the free plan.** Each person can keep 25 videos and record up to five minutes at a time.",
+        "**Even a small edit can cost you.** Loom’s pricing page puts trimming and downloads on Business, at $18 per person a month.",
       ],
       quotes: [
         {
@@ -54,6 +54,7 @@ export const loomAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=37858250",
         },
       ],
+      link: ["Visit Loom", "https://www.loom.com/"],
       questions: [
         {
           q: "Can I use Loom’s desktop app on the free plan?",
@@ -68,7 +69,7 @@ export const loomAlternatives: AlternativesGuide = {
         },
         {
           q: "Which Loom plan has automatic chapters?",
-          a: "It depends on how big you are. One person or a small team needs Business + AI, at $24 a month. Bigger companies get them with Enterprise. Both also add summaries and remove filler words. Automatic titles come with every plan, even the free one.",
+          a: "Loom lists automatic chapters, summaries and filler word removal on Business + AI ($24 per person a month) and Enterprise. Automatic titles come with every plan.",
           sources: [
             [
               "Loom’s help page",
@@ -83,7 +84,7 @@ export const loomAlternatives: AlternativesGuide = {
   apps: {
     clips: {
       intro:
-        "Agent-Native Clips is a free, open-source screen recorder with trimming and share links. We make Agent-Native Clips. It’s still in beta, and you connect the storage for your videos yourself.",
+        "We make Agent-Native Clips, a free, open-source screen recorder. It’s in beta.",
       slides: [
         {
           src: "/store-preview/guides/loom-alternatives/clips-copy-chapters.webp",
@@ -94,19 +95,18 @@ export const loomAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Loom stores your recordings for you. With Clips, you set up storage yourself. We based this comparison on Clips’ documentation and public bug reports.",
+          "Loom stores your recordings for you. With Clips, you connect your own storage. We based this review on Clips’ documentation, where we found no 25-video limit for connected storage.",
         good: [
           "**Trim for free.** Drag the ends of a cut on the timeline to adjust it. You can undo it, too.",
-          "**You can bring videos over from Loom.** Paste the link of a public Loom video. Clips saves a copy if Loom makes the file available, along with any public transcript. If Loom doesn’t, the video still plays from there, so keep the original.",
+          "**Bring over a public Loom video.** Clips saves a copy when Loom offers a downloadable MP4. Otherwise it uses Loom’s player. We haven’t tried an import.",
         ],
         bad: [
-          "**You need storage to get everything working.** You connect Builder.io, which has a free tier, or your own storage account such as Amazon S3. If those words mean nothing to you, Loom will be easier.",
-          "**One person reported problems with a long video and with the editor.** Their GitHub reports describe a long recording that arrived unreadable and an editor their team found hard to learn. Both reports are now closed. Try your own recordings first.",
+          "**Storage can cost extra.** You can connect Builder.io, which has a free tier, or use your own S3-compatible storage. Check what you’ll pay as your library grows.",
         ],
         questions: [
           {
-            q: "Can I cancel Loom after importing my videos into Clips?",
-            a: "Check each one first. Clips saves a copy only if Loom makes the video file available. Otherwise it plays the video from Loom, so you’d need to keep the original there. We haven’t tried it, so open every video in Clips and play it before you cancel.",
+            q: "How can I tell if I have my own copy of a Loom video?",
+            a: "If the video plays from Loom, you won’t see the Clips editor. Keep the original in Loom in that case. We haven’t tried an import ourselves.",
             sources: [
               [
                 "How Clips imports from Loom",
@@ -120,7 +120,7 @@ export const loomAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I run Clips on my own server?",
-            a: "Yes. The code is free to copy and change. You’ll need somewhere to run it and storage for the videos, so it’s a job for someone who’s comfortable with that.",
+            a: "Yes. Clips is open source. You’ll need a server to run it and somewhere to store your recordings.",
             sources: [
               [
                 "Agent-Native’s license",

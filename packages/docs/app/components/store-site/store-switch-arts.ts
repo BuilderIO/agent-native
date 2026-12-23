@@ -2,7 +2,7 @@ import type { Reading } from "./store-alternative-guides";
 
 export const artsGuides: Partial<Record<string, Reading>> = {
   indesign: {
-    lead: "If the next designer needs an **editable INDD file**, keep InDesign. DesignCraft exported a four-page magazine with selectable text. We didn’t check whether an IDML exchange preserved the layout or whether the PDF met a printer’s requirements.",
+    lead: "If the next designer needs an **editable INDD file**, keep InDesign. We didn’t check whether an IDML exchange preserved the layout or whether the PDF met a printer’s requirements.",
     options: {
       designcraft: {
         fit: "Lay out a publication whose text keeps changing.",
@@ -59,7 +59,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       squoosh: {
         fit: "Compare a compressed image with the original.",
         detail:
-          "Squoosh normally opens one photo at a time. In Agent-Native, the optional Compress multiple images mod lets you drop in several photos and save the JPEGs individually or together in a ZIP. Our 200 KB example used a separate mod, Limit size.",
+          "Squoosh normally opens one photo at a time. In Agent-Native, the optional Compress multiple images mod lets you drop in several photos and save the JPEGs individually or together in a ZIP.",
       },
     },
     notes: [

@@ -3,7 +3,7 @@ import recounts from "../../../scripts/store-evidence/community/december/feedbac
 import type { Feedback, Fieldwork } from "./store-fieldwork";
 import { display, letterGrade } from "./store-grade";
 import { evidenceUrl } from "./store-photo-report-data";
-import { notGraded } from "./store-scoring";
+import { countText, notGraded } from "./store-scoring";
 
 type Id = keyof typeof counts;
 export const pilotIds: Partial<Record<string, Id>> = {
@@ -28,7 +28,7 @@ const apps: Record<Id, [string, string, string, string]> = {
     "Compositor",
     "icons/compositor.svg",
     "",
-    "Users missed **precise text selection**. Resizing a few letters could change the whole layer. Some shortcuts failed on non-English keyboards.",
+    "Resizing a few letters could change the whole layer. Some shortcuts failed on non-English keyboards.",
   ],
   openpencil: [
     "OpenPencil",
@@ -39,13 +39,13 @@ const apps: Record<Id, [string, string, string, string]> = {
   photocraft: [
     "PhotoCraft",
     "icons/photocraft.png",
-    "Photoshop users felt at home with **layers and masks**. Several praised its speed.",
-    "Artists wanted **smoother brush strokes**. They reported lag and jagged edges. Others struggled to get a clean cutout with Select Subject.",
+    "Photoshop users felt at home with **PhotoCraft’s controls**. Several praised its speed.",
+    "People wanted **smoother brush strokes**. Some reported lag, and one saw sharp corners on curves. Another found subject selection too clumsy to make the switch.",
   ],
   photoshop: [
     "Photoshop",
     "brands/photoshop.png",
-    "People valued **precise brushes and selections** for retouching fine details.",
+    "People liked Photoshop’s **brushes and selection tools**.",
     "Some longtime users missed **buying Photoshop outright**. Subscription costs and cancellation fees were recurring complaints.",
   ],
   figcraft: [
@@ -64,7 +64,7 @@ const apps: Record<Id, [string, string, string, string]> = {
     "Miro",
     "brands/miro.png",
     "**Live collaboration** helped more people join workshops.",
-    "Some described **getting lost on large boards**.",
+    "One user found a growing board **hard to manage**.",
   ],
   mermaid: [
     "Mermaid",
@@ -259,16 +259,19 @@ export function feedbackMarkdown({
     [feedbackLabels.miss, miss],
   ].flatMap(([label, body]) => (body ? [`**${label}**\n\n${body}`] : []));
   const { counts, text, plus, phoneNote } = feedbackSummary(reports);
-  const { score } = benchmarkFeedback(reports.sources);
+  const { score, count, gap } = benchmarkFeedback(reports.sources);
   const names = reports.sources.map(({ label }) => label).join(", ");
   return [
     [
-      score === null
-        ? notGraded
-        : letterGrade(score) + " (" + display(score) + ")",
+      score !== null
+        ? letterGrade(score) + " (" + display(score) + ")"
+        : count
+          ? countText(count)
+          : notGraded,
       text + (plus ? ", " + plus : ""),
       ...(counts && names ? ["Sources: " + names] : []),
     ].join(" · "),
+    ...(count && gap !== "split" ? [count.reason] : []),
     ...(phoneNote ? [phoneNote] : []),
     ...(topics.length ? topics : takeaway ? [takeaway] : []),
     ...quotes.map(
@@ -299,7 +302,10 @@ export function isSupportSource(label: string) {
   );
 }
 
-type Counted = Pick<Source, "label" | "counts" | "graded" | "rechecked">;
+type Counted = Pick<
+  Source,
+  "label" | "counts" | "graded" | "rechecked" | "finalCheck"
+>;
 /**
  * Why there’s no letter: too few reports in a full search, no full search yet,
  * a recheck underway, or sources that disagree.
@@ -307,6 +313,13 @@ type Counted = Pick<Source, "label" | "counts" | "graded" | "rechecked">;
 export type FeedbackGap = "few" | "unsearched" | "checking" | "split";
 
 const reportsNeeded = 40;
+/** What a page shows for enough checked reports that didn’t earn a letter. */
+export type FeedbackCount = { positive: number; total: number; reason: string };
+export const countReasons = {
+  few: `A grade needs ${reportsNeeded} reports.`,
+  split:
+    "The grade changes too much when we leave out one source, so we show only the count.",
+};
 // Turn this on to take the letter away from every app that hasn’t been rechecked.
 export const lettersNeedRecheck: boolean = false;
 
@@ -315,7 +328,7 @@ function pool(sources: readonly Counted[]) {
     sources.reduce((sum, { counts }) => sum + (counts[i] ?? 0), 0),
   ) as [number, number, number];
   const total = positive + mixed + negative;
-  return { total, score: (100 * (positive + mixed / 2)) / total };
+  return { positive, total, score: (100 * (positive + mixed / 2)) / total };
 }
 const letterRank = (score: number) => "ABCD".indexOf(letterGrade(score));
 
@@ -328,30 +341,39 @@ export function benchmarkFeedback(sources: readonly Counted[]): {
   total: number;
   score: number | null;
   gap?: FeedbackGap;
+  count?: FeedbackCount;
   singleSource?: { label: string; total: number };
   majoritySource?: string;
 } {
   const all = pool(sources);
   if (sources.some(({ rechecked }) => rechecked)) {
-    if (all.total < reportsNeeded)
-      return { total: all.total, score: null, gap: "few" };
+    const { total, positive, score } = all;
+    const ungraded = (gap: "few" | "split") => ({
+      total,
+      score: null,
+      gap,
+      ...(total >= minimumVisibleReports &&
+        sources.every(({ finalCheck }) => finalCheck) && {
+          count: { positive, total, reason: countReasons[gap] },
+        }),
+    });
+    if (total < reportsNeeded) return ungraded("few");
     const contributing = sources.filter(({ counts }) =>
       counts.some((n) => n > 0),
     );
     const only = contributing.at(0);
     if (only && contributing.length === 1)
-      return { ...all, singleSource: { label: only.label, total: all.total } };
+      return { total, score, singleSource: { label: only.label, total } };
     let majoritySource: string | undefined;
     for (const left of contributing) {
       const rest = pool(contributing.filter((source) => source !== left));
       if (Math.abs(letterRank(rest.score) - letterRank(all.score)) <= 1)
         continue;
-      if (rest.total >= minimumVisibleReports)
-        return { total: all.total, score: null, gap: "split" };
+      if (rest.total >= minimumVisibleReports) return ungraded("split");
       // Only disclose a majority when the smaller sample would have changed the decision.
       majoritySource = left.label;
     }
-    return majoritySource ? { ...all, majoritySource } : all;
+    return majoritySource ? { total, score, majoritySource } : { total, score };
   }
   const counted = lettersNeedRecheck
     ? []

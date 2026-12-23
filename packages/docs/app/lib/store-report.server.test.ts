@@ -62,12 +62,12 @@ it("counts each alternative separately and locates the original on either side o
     )?.values,
     // oracle-change: The checked After Effects guide lists EffectCraft before HyperFrames.
   ).toEqual(["verified", "partial", "missing"]);
-  // oracle-change: The newer browser editor and the command line both exported the film, so MP4 export is confirmed for all three.
+  // oracle-change: Neither EffectCraft’s nor HyperFrames’ MP4 export is confirmed in the edition Get installs, so both are partial.
   expect(
     storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
       (row) => row.id === "mp4",
     )?.values,
-  ).toEqual(["verified", "verified", "verified"]);
+  ).toEqual(["verified", "partial", "partial"]);
   // Miro is in the first column. Excalidraw's layout mod is partial.
   expect(countsFor("miro")).toMatchObject([
     { app: "Excalidraw" },
@@ -137,7 +137,8 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
     storeFieldwork("en-US", "manus")?.grid?.rows.find(
       (r) => r.id === "schedules",
     )?.values,
-  ).toEqual(["verified", "verified"]);
+    // oracle-change: The OpenClaw edition Get installs has schedules turned off.
+  ).toEqual(["verified", "partial"]);
   // oracle-change: The checked guide scores the full app and says what the Store edition leaves out.
   expect(guideData("manus")?.gridIntro).toContain(
     "with schedules and chat apps turned off",
@@ -153,12 +154,12 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
     "verified",
     "verified",
   ]);
-  // oracle-change: The row says how much of the FilmCraft export we checked, and the method names the tool.
+  // oracle-change: The FilmCraft check now covers its web edition at two and seven seconds, in the row and in the method.
   expect(watermark?.note).toContain(
-    "In FilmCraft 0.21.1 we checked just the first five seconds",
+    "We saw no watermark at two or seven seconds in either the 720p MP4 or the MOV.",
   );
   expect(guideData("capcut")?.method).toContain(
-    "just its first five seconds with FilmCraft’s command-line tool",
+    "We checked the words and sound at two and seven seconds. We checked those frames for watermarks too.",
   );
   for (const [slug, id] of [
     // oracle-change: The checked guides call this row captions and don't always list FilmCraft last.
@@ -214,9 +215,9 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
 
 it("counts missing recording and backup features against each alternative", () => {
   // oracle-change: The covered and compromise totals described no page, so only the per-app counts remain.
-  // oracle-change: The checked Google Photos guide covers the full version of Immich, not the smaller Store edition.
+  // oracle-change: Features Get’s Immich turns off count as partly, and two we haven’t tried there are unknown.
   expect(countsFor("google-photos")).toMatchObject([
-    { app: "Immich", supported: 9, missing: 2 },
+    { app: "Immich", supported: 4, missing: 2 },
   ]);
   // oracle-change: The checked guide counts what the openDAW website records and says the Store version can’t.
   const live = storeFieldwork("en-US", "ableton-live")?.grid;
@@ -263,6 +264,16 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
       missingPictures([page, originalGuide(guide.slug), guideData(guide.slug)]),
     ).toEqual([]);
   }
+});
+
+it("prints a guide's own grading notes in its Markdown edition", () => {
+  const method = guideData("acrobat")?.method;
+  assert.isDefined(method);
+  const guide = alternatives.find(({ slug }) => slug === "acrobat");
+  const page = buildAlternativesPages(undefined).find(
+    ({ path }) => path === guide?.path,
+  );
+  expect(page?.markdown).toContain("## How we grade\n\n" + method);
 });
 
 it("keeps every review complete, with its pictures and Markdown edition", () => {
