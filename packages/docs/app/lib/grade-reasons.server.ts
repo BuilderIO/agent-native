@@ -2331,7 +2331,7 @@ export const gradeReasons: Partial<
     TextureCraft: {
       Compatibility: {
         sentence:
-          "Its makers’ own file list leaves out Painter projects, but we haven’t finished checking that in the app.",
+          "Its makers’ own file list leaves out Painter projects, and we haven’t tested one in the app.",
         status: "Not tested",
       },
       Development: {
@@ -2341,7 +2341,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
+          "We haven’t tested Painter projects in TextureCraft. The result could change the Overall score a lot, so we’re holding it back.",
         status: "Not tested",
       },
       Performance: {
@@ -4732,7 +4732,7 @@ export const gradeReasons: Partial<
     TextureCraft: {
       Compatibility: {
         sentence:
-          "Its makers’ own file list leaves out Painter projects, but we haven’t finished checking that in the app.",
+          "Its makers’ own file list leaves out Painter projects, and we haven’t tested one in the app.",
         status: "Not tested",
       },
       Development: {
@@ -4742,7 +4742,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
+          "We haven’t tested Painter projects in TextureCraft. The result could change the Overall score a lot, so we’re holding it back.",
         status: "Not tested",
       },
       Performance: {
