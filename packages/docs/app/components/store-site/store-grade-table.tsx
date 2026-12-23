@@ -136,7 +136,7 @@ export function GradeTable({
   /** Adds a panel to every grade of a product. */
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
 }) {
-  const { shown, note, reasons } = gradeCoverage(products);
+  const { shown, files, note, reasons } = gradeCoverage(products);
   const explanations = reasons.map(({ label, sentence }) => (
     <p
       key={sentence}
@@ -188,6 +188,14 @@ export function GradeTable({
           </tbody>
         </table>
       </div>
+      {files.map((text) => (
+        <p
+          key={text}
+          className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
+        >
+          {text}
+        </p>
+      ))}
       {reasons.length > 4 ? (
         <GuideQuestion question={copy.reasons}>
           <div className="pb-6">{explanations}</div>

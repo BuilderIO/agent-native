@@ -845,12 +845,18 @@ it("keeps the readable-text claim within every paired observation interval", () 
 
 // oracle-change: Keep a fixed, explained threshold and the complete raw data behind a gallery of real artwork.
 it("accounts for all comparable PSDs without showing the synthetic fixtures", async () => {
-  const { compositorPsdGrade, PsdFidelity, psdGrade } =
+  const { compositorPsdGrade, PsdFidelity, psdGrade, psdNote } =
     await import("./store-file-fidelity");
   const view = render(<PsdFidelity />);
   // oracle-change: Both grades now come from the Mac apps, with a saved copy opened in Photoshop.
   expect(psdGrade).toEqual({ passed: 17, total: 22 });
   expect(compositorPsdGrade).toEqual({ passed: 9, total: 22 });
+  // Both letters say what the files are, wherever they appear.
+  const { fileResult } = await import("./store-file-results");
+  expect(psdNote).toContain("22 small sample files");
+  expect(view.container.textContent).toContain(psdNote);
+  for (const app of ["PhotoCraft", "Compositor"])
+    expect(fileResult(app)?.note).toContain(psdNote);
   const figure = view.container.querySelector("#psd-benchmark");
   ok(figure);
   expect(
