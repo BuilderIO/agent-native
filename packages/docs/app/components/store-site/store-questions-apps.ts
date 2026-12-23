@@ -282,7 +282,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I have a teammate check a reply before I send it?",
-      "**Yes, but they can only read it.** Send them a link to the draft. Shared drafts don’t take comments, so they’ll need to get back to you some other way.",
+      "**Yes, but they can only read it.** Send them a link to the draft. Turn the link off before you send. We could turn the link off while the draft was still unsent. Shared drafts don’t take comments, so they’ll need to get back to you some other way.",
       "About Agent-Native Mail",
       "/apps/store/mail/",
     ],
