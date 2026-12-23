@@ -765,9 +765,14 @@ export const gradeReasons: Partial<
           "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
         status: "No public record",
       },
+      Features: {
+        sentence:
+          "We couldn't verify enough Finder features, including sorting folders by size, managing desktop icons and connecting to a server.",
+        status: "Can't test yet",
+      },
       Overall: {
         sentence:
-          "Finder has only one of the two grades needed for an overall grade.",
+          "Finder has no overall grade yet because we couldn't grade its features or development.",
         status: "Can't test yet",
       },
     },
@@ -1314,19 +1319,29 @@ export const gradeReasons: Partial<
     ComfyUI: {
       Compatibility: {
         sentence:
-          "These tools generate images from prompts, so there’s no Midjourney project file to edit and send back.",
+          "A finished Midjourney picture doesn’t contain a ComfyUI workflow to edit and send back.",
         status: "Doesn't apply",
       },
       Performance: {
         sentence:
-          "Midjourney makes images on its servers and ComfyUI uses our computer, so we couldn’t compare them on the same hardware.",
+          "Midjourney’s terms don’t allow the automated input we use for timing, so we couldn’t compare their speed.",
         status: "Can't test yet",
       },
     },
     Midjourney: {
+      Features: {
+        sentence:
+          "We couldn’t confirm five of the 14 Midjourney features we compare, so it has no features grade.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We couldn’t confirm five of the 14 Midjourney features we compare, so it has no features grade.",
+        status: "Can't test yet",
+      },
       Compatibility: {
         sentence:
-          "These tools generate images from prompts, so there’s no Midjourney project file to edit and send back.",
+          "A finished Midjourney picture doesn’t contain a ComfyUI workflow to edit and send back.",
         status: "Doesn't apply",
       },
       Development: {
@@ -1336,7 +1351,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Midjourney makes images on its servers and ComfyUI uses our computer, so we couldn’t compare them on the same hardware.",
+          "Midjourney’s terms don’t allow the automated input we use for timing, so we couldn’t compare their speed.",
         status: "Can't test yet",
       },
     },
@@ -1650,10 +1665,19 @@ export const gradeReasons: Partial<
   },
   "alternatives/pixelmator": {
     Compositor: {
+      Compatibility: {
+        sentence:
+          "We haven't yet tested whether layered Photoshop files exported from Pixelmator Pro stay editable when they return.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "Compositor first came out in September 2026, so we have fewer than six full months of releases to check.",
         status: "New",
+      },
+      Performance: {
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -1662,15 +1686,45 @@ export const gradeReasons: Partial<
       },
     },
     PhotoCraft: {
+      Compatibility: {
+        sentence:
+          "We haven't yet tested whether layered Photoshop files exported from Pixelmator Pro stay editable when they return.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "PhotoCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Performance: {
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
+      },
+    },
+    "Pixelmator Pro": {
+      Features: {
+        sentence:
+          "We couldn't confirm enough of its features to give a fair grade.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We need a features grade for Pixelmator Pro before we can give it an overall grade.",
+        status: "Can't test yet",
+      },
+      Performance: {
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
+      },
     },
   },
   "alternatives/powerpoint": {
     DeckCraft: {
+      Compatibility: {
+        sentence:
+          "The earlier check used a command-line tool, and we couldn’t find enough permitted PowerPoint files for DeckCraft’s web version.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "DeckCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -1688,6 +1742,16 @@ export const gradeReasons: Partial<
       },
     },
     "Microsoft PowerPoint": {
+      Overall: {
+        sentence:
+          "PowerPoint has only one of the two grades needed for an overall grade.",
+        status: "Can't test yet",
+      },
+      Features: {
+        sentence:
+          "We couldn't confirm enough of its features to give a fair grade.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "We couldn't check a full year of dated releases for PowerPoint.",
@@ -1735,6 +1799,16 @@ export const gradeReasons: Partial<
   },
   "alternatives/sibelius": {
     "MuseScore Studio": {
+      Compatibility: {
+        sentence:
+          "We couldn’t activate the Sibelius trial to check whether it would reopen scores edited in MuseScore Studio.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We can't give MuseScore Studio an overall grade without checking how edited scores reopen in Sibelius.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "We don’t have a common way to time how long both apps take to transpose and lay out the same score.",
@@ -2445,19 +2519,29 @@ export const gradeReasons: Partial<
     ComfyUI: {
       Compatibility: {
         sentence:
-          "These tools generate images from prompts, so there’s no Midjourney project file to edit and send back.",
+          "A finished Midjourney picture doesn’t contain a ComfyUI workflow to edit and send back.",
         status: "Doesn't apply",
       },
       Performance: {
         sentence:
-          "Midjourney makes images on its servers and ComfyUI uses our computer, so we couldn’t compare them on the same hardware.",
+          "Midjourney’s terms don’t allow the automated input we use for timing, so we couldn’t compare their speed.",
         status: "Can't test yet",
       },
     },
     Midjourney: {
+      Features: {
+        sentence:
+          "We couldn’t confirm five of the 14 Midjourney features we compare, so it has no features grade.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We couldn’t confirm five of the 14 Midjourney features we compare, so it has no features grade.",
+        status: "Can't test yet",
+      },
       Compatibility: {
         sentence:
-          "These tools generate images from prompts, so there’s no Midjourney project file to edit and send back.",
+          "A finished Midjourney picture doesn’t contain a ComfyUI workflow to edit and send back.",
         status: "Doesn't apply",
       },
       Development: {
@@ -2467,7 +2551,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Midjourney makes images on its servers and ComfyUI uses our computer, so we couldn’t compare them on the same hardware.",
+          "Midjourney’s terms don’t allow the automated input we use for timing, so we couldn’t compare their speed.",
         status: "Can't test yet",
       },
     },
@@ -2552,6 +2636,11 @@ export const gradeReasons: Partial<
   },
   "reviews/deckcraft": {
     DeckCraft: {
+      Compatibility: {
+        sentence:
+          "The earlier check used a command-line tool, and we couldn’t find enough permitted PowerPoint files for DeckCraft’s web version.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "DeckCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -2569,6 +2658,16 @@ export const gradeReasons: Partial<
       },
     },
     "Microsoft PowerPoint": {
+      Overall: {
+        sentence:
+          "PowerPoint has only one of the two grades needed for an overall grade.",
+        status: "Can't test yet",
+      },
+      Features: {
+        sentence:
+          "We couldn't confirm enough of its features to give a fair grade.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "We couldn't check a full year of dated releases for PowerPoint.",
@@ -3269,6 +3368,16 @@ export const gradeReasons: Partial<
   },
   "reviews/musescore": {
     "MuseScore Studio": {
+      Compatibility: {
+        sentence:
+          "We couldn’t activate the Sibelius trial to check whether it would reopen scores edited in MuseScore Studio.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We can't give MuseScore Studio an overall grade without checking how edited scores reopen in Sibelius.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "We don’t have a common way to time how long both apps take to transpose and lay out the same score.",
@@ -3511,6 +3620,16 @@ export const gradeReasons: Partial<
   },
   "reviews/openslide": {
     "Microsoft PowerPoint": {
+      Overall: {
+        sentence:
+          "PowerPoint has only one of the two grades needed for an overall grade.",
+        status: "Can't test yet",
+      },
+      Features: {
+        sentence:
+          "We couldn't confirm enough of its features to give a fair grade.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "We couldn't check a full year of dated releases for PowerPoint.",
@@ -3619,9 +3738,14 @@ export const gradeReasons: Partial<
           "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
         status: "No public record",
       },
+      Features: {
+        sentence:
+          "We couldn't verify enough Finder features, including sorting folders by size, managing desktop icons and connecting to a server.",
+        status: "Can't test yet",
+      },
       Overall: {
         sentence:
-          "Finder has only one of the two grades needed for an overall grade.",
+          "Finder has no overall grade yet because we couldn't grade its features or development.",
         status: "Can't test yet",
       },
     },
