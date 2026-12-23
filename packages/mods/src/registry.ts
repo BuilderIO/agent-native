@@ -30,6 +30,19 @@ const folder = () => join(stateHome(), "apps");
 export const registry = (root: string) =>
   join(folder(), hash(dirname(root) + "\n" + basename(root)) + ".json");
 
+export const nativeApps = [
+  {
+    id: "vscode",
+    name: "VS Code",
+    repo: "microsoft/vscode",
+    base: "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  },
+];
+
+export function nativeCommands(id: string) {
+  return { launch: ["an-mod", "open", id], setup: [] };
+}
+
 const cargoFlags = ["--release", "--locked", "-p", "photocraft"];
 export const photoCraftCommands = {
   launch: ["cargo", "run", ...cargoFlags],
@@ -75,6 +88,18 @@ function readApp(file: string, app: Installed) {
     3,
   );
   check(Array.isArray(app.launch), "Invalid app launch");
+  const native = nativeApps.find((a) => a.id === app.id);
+  if (native && origin(app.root)?.toLowerCase() === native.repo) {
+    const commands = nativeCommands(app.id);
+    check(
+      Array.isArray(app.setup) &&
+        !app.setup.length &&
+        (!app.launch.length ||
+          JSON.stringify(app.launch) === JSON.stringify(commands.launch)),
+      "Invalid app launch or setup command",
+    );
+    return { ...app, ...commands };
+  }
   const [runner, run, script] = app.launch;
   if (
     app.id === "photocraft" &&

@@ -244,12 +244,12 @@ const { send, isGenerating } = useSendToAgentChat();
 您在其他地方建置，放下一層 - 但繼續讓框架擁有
 執行時、actions 和 SQL 支援的狀態：
 
-- **在標準執行時擁有 chrome。**使用 `<AgentChatSurface>`
+- **在標準執行時擁有 chrome。** 使用 `<AgentChatSurface>`
   專用聊天路由，或者當您需要自訂標題時為 `<AssistantChat>`，
   分頁，以及標準對話週圍的空白狀態。完整圖層圖 —
   每個元件、鉤子、編寫器和轉接器，以及匯入路徑 - 都位於
   [Component API](/docs/components#agent-chat-ui).
-- **自帶代理執行時。**如果您在其他地方建置的代理應該
+- **自帶代理執行時。** 如果您在其他地方建置的代理應該
   在 Agent-Native 保留撰寫器、文字紀錄和工具的同時推動對話
   卡片、核准和本機小工具，將 `AgentChatRuntime` 傳遞給
   `<AssistantChat runtime={...} />`。連線器

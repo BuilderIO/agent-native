@@ -39,12 +39,6 @@
     "counted": 12,
     "released": 8
   },
-  "Agent-Native Calendar": {
-    "source": "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar/changelog",
-    "first": "2026-03-14",
-    "counted": 8,
-    "released": 6
-  },
   "Agent-Native Clips": {
     "source": "https://github.com/BuilderIO/agent-native/tree/main/templates/clips/changelog",
     "first": "2026-04-17",
@@ -55,12 +49,6 @@
     "source": "https://github.com/BuilderIO/agent-native/tree/main/templates/design/changelog",
     "first": "2026-04-27",
     "counted": 7,
-    "released": 6
-  },
-  "Agent-Native Mail": {
-    "source": "https://github.com/BuilderIO/agent-native/tree/main/templates/mail/changelog",
-    "first": "2026-03-15",
-    "counted": 8,
     "released": 6
   },
   "Amplitude": {
@@ -83,6 +71,11 @@
     "counted": 12,
     "released": 0,
     "unknown": 12
+  },
+  "ArmorPaint": {
+    "source": "https://github.com/armory3d/armory/tags",
+    "counted": 12,
+    "released": 2
   },
   "Audacity": {
     "source": "https://github.com/audacity/audacity/releases",
@@ -220,6 +213,11 @@
     "counted": 12,
     "released": 11
   },
+  "FreeCAD": {
+    "source": "https://github.com/FreeCAD/FreeCAD/releases",
+    "counted": 12,
+    "released": 4
+  },
   "GenOffice Docs": {
     "source": "https://github.com/genspark-ai/genoffice/releases",
     "first": "2026-08-02",
@@ -299,6 +297,16 @@
     "counted": 12,
     "released": 9
   },
+  "Kdenlive": {
+    "source": "https://apps.kde.org/kdenlive/",
+    "counted": 12,
+    "released": 12
+  },
+  "LibreCAD": {
+    "source": "https://github.com/LibreCAD/LibreCAD/tags",
+    "counted": 12,
+    "released": 4
+  },
   "LibreOffice Calc": {
     "source": "https://blog.documentfoundation.org/blog/category/announcements/",
     "counted": 12,
@@ -337,11 +345,21 @@
     "counted": 12,
     "released": 12
   },
+  "MarkText": {
+    "source": "https://github.com/marktext/marktext/releases",
+    "counted": 12,
+    "released": 3
+  },
   "MaterialCraft": {
     "source": "https://github.com/storytold/materialcraft/releases",
     "first": "2026-11-03",
     "counted": 0,
     "released": 0
+  },
+  "Material Maker": {
+    "source": "https://github.com/RodZill4/material-maker/tags",
+    "counted": 12,
+    "released": 5
   },
   "Memos": {
     "source": "https://github.com/usememos/memos/releases",
@@ -487,11 +505,21 @@
     "released": 0,
     "unknown": 12
   },
+  "QCAD Community": {
+    "source": "https://qcad.org/en/changelog/",
+    "counted": 12,
+    "released": 8
+  },
   "RustyFiles": {
     "source": "https://github.com/gelenmedya/rustyfiles/releases",
     "first": "2026-11-08",
     "counted": 0,
     "released": 0
+  },
+  "Shotcut": {
+    "source": "https://github.com/mltframework/shotcut/releases",
+    "counted": 12,
+    "released": 8
   },
   "Sibelius": {
     "source": "https://www.avid.com/resource-center/sibelius-december-2025-release",
@@ -505,7 +533,7 @@
     "counted": 1,
     "released": 1
   },
-  "SolidWorks": {
+  "SOLIDWORKS": {
     "source": "https://www.solidworks.com/sw/support/CustomerBulletins.html?atime=365",
     "counted": 12,
     "released": 0,
@@ -527,12 +555,12 @@
     "counted": 12,
     "released": 0
   },
-  "Substance Designer": {
+  "Substance 3D Designer": {
     "source": "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/release-notes/all-changes",
     "counted": 12,
     "released": 10
   },
-  "Substance Painter": {
+  "Substance 3D Painter": {
     "source": "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/release-notes/all-changes",
     "counted": 12,
     "released": 11
@@ -609,6 +637,11 @@
     "counted": 1,
     "released": 1
   },
+  "Vikunja": {
+    "source": "https://github.com/go-vikunja/vikunja/releases",
+    "counted": 12,
+    "released": 8
+  },
   "VS Code": {
     "source": "https://github.com/microsoft/vscode/releases",
     "counted": 12,
@@ -639,5 +672,16 @@
     "source": "https://github.com/zen-browser/desktop/releases",
     "counted": 12,
     "released": 12
+  },
+  "Concat": {
+    "source": "https://github.com/jub0t/Concat/releases",
+    "first": "2026-08-27",
+    "counted": 3,
+    "released": 3
+  },
+  "Zettlr": {
+    "source": "https://github.com/Zettlr/Zettlr/releases",
+    "counted": 12,
+    "released": 11
   }
 }

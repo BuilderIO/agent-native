@@ -19,7 +19,7 @@ export const zed: AppGuide = {
     good: [
       "**A lot comes in the box.** Debuggers for eight languages, a Git panel, Vim controls and live collaboration with voice are all part of Zed. None of them needs an extension.",
       "**You choose the AI, or none at all.** Run Claude, Codex, Copilot or OpenCode in a panel beside your code, on the plan you already have. Zed doesn’t charge for that. One setting turns all AI off.",
-      "**People say it feels light.** They praise how fast it feels, often after leaving VS Code. We haven’t timed it for this guide, so that’s their opinion and not our result.",
+      "**People say it feels light.** They praise how fast it feels, often after leaving VS Code. We don’t have a fair timing of Zed against Cursor, so that’s their opinion and not our result.",
     ],
     bad: [
       "**VS Code’s extensions don’t run in it.** Zed has its own, smaller catalog. Its extensions can’t add a panel of their own, so there’s no database browser or live preview to install.",
@@ -33,7 +33,16 @@ export const zed: AppGuide = {
     height: 1100,
     alt: "Zed with one TypeScript file open, changed lines marked beside the line numbers, and the project’s folders on the right",
   },
-  slides: [],
+  slides: [
+    {
+      src: "/store-preview/guides/zed-review/c-zed-main.webp",
+      alt: "Zed with one TypeScript file open, changed lines marked beside the line numbers, and the project’s folders on the right",
+      caption:
+        "Zed keeps the code in front and puts the project’s folders on the right.",
+      width: 1760,
+      height: 1100,
+    },
+  ],
   originalLead: "/store-preview/guides/zed-review/c-vs-main.webp",
   headline: "What is Zed like next to VS Code and Cursor?",
   body: "Zed looks familiar: files down the side, tabs along the top, a terminal when you want one. What’s different is what comes in the box. **Debugging, Git, Vim controls, AI agents and working together live are all part of Zed**, where VS Code adds some of them with extensions. Cursor, now called Grok Build, started from VS Code’s code, though its newer agents window leaves that layout behind.",
@@ -260,7 +269,7 @@ export const zed: AppGuide = {
   takeaway:
     "**Switch from VS Code to Zed if you want fewer moving parts:** agents, debugging and live collaboration in one open-source app. **Switch from Cursor to Zed if you want an open-source editor that puts code first**, with the agent as your choice. Stay with VS Code if you depend on particular extensions, notebooks or its merge editor. Stay with Cursor for its cloud agents, or if you love its Tab suggestions. To find out, open one real project in Zed for a week and note each time you go back.",
   feedback:
-    "The grades cover features, development and user feedback. User feedback comes from people who describe using each editor, and posts from an editor’s own community are left out. Speed isn’t graded, so there’s no overall grade. Development is the share of the last 12 full months that brought a finished release. Compatibility doesn’t apply, because all three edit the same ordinary files. In Zed and VS Code, we ran debugging, the terminal, Git changes and a merge conflict on one sample project. We read the other rows in each maker’s documentation or code. We didn’t run Cursor. What we say about it comes from its documentation and the people who use it. A free extension counts in full for both. It counts as partly if you may also have to set up something the other editor doesn’t need, such as a separate tool or your own server. Cursor is now called Grok Build. We use the name most people still know.",
+    "The grades cover features, development and user feedback. User feedback comes from people who describe using each editor, and posts from an editor’s own community are left out. Speed isn’t graded. Development is the share of the last 12 full months that brought a finished release. Compatibility doesn’t apply, because all three edit the same ordinary files. In Zed and VS Code, we ran debugging, the terminal, Git changes and a merge conflict on one sample project. We read the other rows in each maker’s documentation or code. We didn’t run Cursor. What we say about it comes from its documentation and the people who use it. A free extension counts in full for both. It counts as partly if you may also have to set up something the other editor doesn’t need, such as a separate tool or your own server. Cursor is now called Grok Build. We use the name most people still know.",
   original: "vs-code",
   studies: {},
   questions: [

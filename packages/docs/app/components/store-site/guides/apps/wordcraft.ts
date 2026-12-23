@@ -75,7 +75,7 @@ export const wordcraft: AppGuide = {
   takeaway:
     "**Switch to WordCraft if you mostly write and edit ordinary documents on your own** and want Word’s layout without the subscription. It’s an especially good fit on Linux, where Word has no desktop app. **Stay with Microsoft Word if a page number in the wrong place has consequences**, if you run macros, or if colleagues edit alongside you. **Stay with Google Docs if you write with other people most days.** You can try WordCraft without giving anything up: open copies of your own files in it for a week, then decide.",
   feedback:
-    "WordCraft’s user feedback comes from Reddit and Hacker News. More than half of the Reddit reports are from its makers’ own community, which may be kinder than most, and many describe versions from October. WordCraft’s bug tracker and Word’s questions on Super User are left out, because people go there when something is broken. Speed, compatibility and the overall grade aren’t in yet.",
+    "WordCraft’s user feedback comes from Reddit and Hacker News. More than half of the Reddit reports are from its makers’ own community, which may be kinder than most, and many describe versions from October. WordCraft’s bug tracker and Word’s questions on Super User are left out, because people go there when something is broken. Speed and compatibility aren’t graded yet.",
   original: "word",
   studies: {},
   stories: [
@@ -241,11 +241,11 @@ export const wordcraft: AppGuide = {
     "mail-merge":
       "Word can print or email merged letters. WordCraft creates the letters but doesn’t send them. Google Docs has no mail merge of its own, but add-ons from other companies can make the letters.",
     "ai-writing-help":
-      "Copilot in Word and Gemini in Google Docs need an eligible plan. WordCraft has no built-in assistant.",
+      "Copilot in Word and Gemini in Google Docs need an eligible plan. WordCraft has none of its own, but you can connect an outside one, such as Claude, with some technical setup.",
     "spelling-and-grammar":
       "All three check spelling. Word and Google Docs check grammar too. WordCraft has simpler grammar rules for a few languages.",
     dictation:
-      "Word and Google Docs have dictation built in. WordCraft shows a Dictate button, but it doesn’t work yet. Your computer’s own dictation may.",
+      "Word and Google Docs have dictation built in. WordCraft doesn’t support dictation yet, though your computer’s own dictation may work in it.",
     "document-translation":
       "Word and Google Docs can translate a document. WordCraft can’t.",
     "runs-on-linux":

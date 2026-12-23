@@ -7,6 +7,12 @@ description: "CLI 可以將 Git 差異打包成模組，在本機檢查模組，
 
 原始碼模組把程式碼變更打包，方便他人安裝。你可以使用 [`an-mod-publish` 技能](/docs/skills/)，也可以在本機試試這個例子。
 
+<Callout tone="warning">
+  `an-mod publish` 會立即向 GitHub
+  推送新分支，無需確認。在公開儲存庫中，任何人都能看到該分支及其提交記錄中的 Git
+  姓名和電子郵件地址。請先加上 `--dry-run` 執行。
+</Callout>
+
 ## 擷取一項變更 {#capture}
 
 先確認[從目錄安裝的 Excalidraw 副本](/docs/mod-cli-install/#source)中沒有未提交的變更。開啟 `packages/excalidraw/locales/en.json`。將 `exportImage` 的值從 `Export image...` 改為 `Export drawing as image...` 並儲存。先不要提交。

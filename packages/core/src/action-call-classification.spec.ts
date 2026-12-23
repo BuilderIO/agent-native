@@ -179,6 +179,24 @@ describe("actionCallIsAutomatic", () => {
 describe("actionChangeResource", () => {
   const resource = { resourceType: "document", resourceId: "doc-1" };
 
+  it("takes the tenant from the changed row returned by the action", () => {
+    const entry = {
+      changeResource: (_input: unknown, row: { orgId: string }) => ({
+        ...resource,
+        resourceOrgId: row.orgId,
+      }),
+    };
+    const input = { orgId: "request-org" };
+    expect(actionChangeResource(entry, input, { orgId: "row-org" })).toEqual({
+      ...resource,
+      resourceOrgId: "row-org",
+    });
+    expect(actionChangeResource(entry, input, { orgId: "  " })).toEqual(
+      resource,
+    );
+    expect(actionChangeResource(entry, input, { orgId: 7 })).toEqual(resource);
+  });
+
   it("returns nothing for an action that declares no resource", () => {
     expect(actionChangeResource({}, { id: "doc-1" }, {})).toBeUndefined();
   });

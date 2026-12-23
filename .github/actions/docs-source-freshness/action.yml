@@ -6,6 +6,10 @@ inputs:
   source-ref:
     description: Exact commit SHA used to build or migrate docs.
     required: true
+  select-snapshot:
+    description: Allow the initial queue check to pin current main for a delayed push.
+    required: false
+    default: "false"
   fail-on-stale:
     description: Fail instead of skip when newer docs inputs are present.
     required: false
@@ -21,6 +25,9 @@ inputs:
     required: false
     default: ""
 outputs:
+  snapshot:
+    description: Verified main revision selected by the initial queue check.
+    value: ${{ steps.freshness.outputs.snapshot }}
   current:
     description: Whether the source is current for production docs deployment.
     value: ${{ steps.freshness.outputs.current }}
@@ -32,6 +39,7 @@ runs:
       uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
       env:
         SOURCE_REF: ${{ inputs.source-ref }}
+        SELECT_SNAPSHOT: ${{ inputs.select-snapshot }}
         FAIL_ON_STALE: ${{ inputs.fail-on-stale }}
         LIVE_SITE_ID: ${{ inputs.live-site-id }}
         NETLIFY_AUTH_TOKEN: ${{ inputs.netlify-auth-token }}
@@ -79,6 +87,68 @@ runs:
               return path === directory || path.startsWith(`${directory}/`);
             });
           };
+
+          function validFiles(files) {
+            return Array.isArray(files) && files.every(file =>
+              typeof file?.filename === "string" && file.filename.length > 0 &&
+              (file.previous_filename === undefined ||
+                (typeof file.previous_filename === "string" && file.previous_filename.length > 0)),
+            );
+          }
+
+          // Compare returns at most 300 files, even across commit pages.
+          // At the limit, read only the parent trees of the watched paths.
+          // A package tree ID covers all its descendants, including deletes.
+          async function changedInputs(base, head, files) {
+            if (files.length < 300) {
+              return files.flatMap(file => [file.filename, file.previous_filename]).filter(matchesDocsPath);
+            }
+            const trees = new Map();
+            const validId = id => typeof id === "string" && /^[0-9a-f]{40}$/.test(id);
+            async function readTree(sha) {
+              if (trees.has(sha)) return trees.get(sha);
+              const { data } = await github.rest.git.getTree({ ...context.repo, tree_sha: sha });
+              if (data.sha !== sha || data.truncated !== false || !Array.isArray(data.tree)) {
+                throw new Error(`Cannot verify complete docs input tree ${sha}.`);
+              }
+              const entries = new Map();
+              for (const entry of data.tree) {
+                if (typeof entry?.path !== "string" || !entry.path || entry.path.includes("/") ||
+                    entries.has(entry.path) || !validId(entry.sha) || !entry.mode || !entry.type) {
+                  throw new Error(`Invalid entry in docs input tree ${sha}.`);
+                }
+                entries.set(entry.path, entry);
+              }
+              trees.set(sha, entries);
+              return entries;
+            }
+            async function inputsAt(commit) {
+              const { data } = await github.rest.git.getCommit({ ...context.repo, commit_sha: commit });
+              if (data.sha !== commit || !validId(data.tree?.sha)) {
+                throw new Error(`Cannot verify root tree for ${commit}.`);
+              }
+              const inputs = new Map();
+              for (const pattern of docsPaths) {
+                const path = pattern.endsWith("/**") ? pattern.slice(0, -3) : pattern;
+                const parts = path.split("/");
+                let tree = data.tree.sha;
+                for (const [index, name] of parts.entries()) {
+                  const entry = (await readTree(tree)).get(name);
+                  if (!entry) break;
+                  if (index === parts.length - 1) {
+                    inputs.set(path, `${entry.mode}:${entry.type}:${entry.sha}`);
+                  } else if (entry.type !== "tree") {
+                    throw new Error(`Cannot verify parent of docs input ${path}.`);
+                  }
+                  tree = entry.sha;
+                }
+              }
+              return inputs;
+            }
+            const before = await inputsAt(base);
+            const after = await inputsAt(head);
+            return [...new Set([...before.keys(), ...after.keys()])].filter(path => before.get(path) !== after.get(path));
+          }
 
           const liveSiteId = (process.env.LIVE_SITE_ID || "").trim();
           if (liveSiteId) {
@@ -180,13 +250,15 @@ runs:
               }
               // A newer main can differ from the live snapshot only in
               // unrelated packages. Skip only with a complete comparison.
-              if (queuedPush && status === "ahead" && Array.isArray(changes) &&
-                  changes.length < 300 && changes.every((file) =>
-                    typeof file?.filename === "string" &&
-                    (file.previous_filename === undefined || typeof file.previous_filename === "string") &&
-                    ![file.filename, file.previous_filename].some(matchesDocsPath))) {
-                core.notice(`Skipping ${sourceRef}: docs inputs are already live.`);
-                return;
+              if (queuedPush && status === "ahead") {
+                if (!validFiles(changes)) {
+                  core.setFailed("Cannot verify the live docs input comparison.");
+                  return;
+                }
+                if ((await changedInputs(liveRef, sourceRef, changes)).length === 0) {
+                  core.notice(`Skipping ${sourceRef}: docs inputs are already live.`);
+                  return;
+                }
               }
               if (status === "behind") {
                 const message = `Docs source ${sourceRef} is older than the live deploy's ${liveRef}.`;
@@ -214,7 +286,13 @@ runs:
             repo: context.repo.repo,
             ref: "heads/main",
           })).data.object.sha.toLowerCase();
+          if (!/^[0-9a-f]{40}$/.test(mainSha)) throw new Error("Invalid docs main revision.");
+          const selectSnapshot = process.env.SELECT_SNAPSHOT === "true";
+          const catchUp = selectSnapshot && context.eventName === "push" &&
+            process.env.GITHUB_RUN_ATTEMPT === "1" &&
+            Date.now() - Date.parse(context.payload.head_commit?.timestamp) >= 20 * 60_000;
           if (sourceRef === mainSha) {
+            if (catchUp) core.setOutput("snapshot", mainSha);
             core.setOutput("current", "true");
             return;
           }
@@ -239,14 +317,7 @@ runs:
             !Number.isInteger(totalCommits) ||
             totalCommits < 0 ||
             !Array.isArray(firstPage.commits) ||
-            !Array.isArray(files) ||
-            !files.every(
-              (file) =>
-                typeof file?.filename === "string" &&
-                (file.previous_filename === undefined ||
-                  typeof file.previous_filename === "string"),
-            ) ||
-            files.length >= 300
+            !validFiles(files)
           ) {
             core.setFailed("Cannot verify all newer docs deployment inputs; refusing to publish this queued source.");
             return;
@@ -294,16 +365,24 @@ runs:
             return;
           }
 
-          const newerDocsChange = files.some((file) =>
-            [file.filename, file.previous_filename].some(matchesDocsPath),
+          const changed = await changedInputs(sourceRef, mainSha, files);
+          // A local reusable workflow still runs from the triggering commit.
+          const changedControls = changed.some(path =>
+            path.startsWith(".github/") || path.startsWith("scripts/") || path === ".nvmrc",
           );
-          if (newerDocsChange) {
+          if (catchUp && !changedControls) {
+            core.notice(`Queued docs push ${sourceRef} caught up to ${mainSha}.`);
+            core.setOutput("snapshot", mainSha);
+            core.setOutput("current", "true");
+            return;
+          }
+          if (changed.length) {
             const message = `Docs source ${sourceRef} is stale: main contains newer docs deployment inputs.`;
             if (
               process.env.FAIL_ON_STALE === "true" ||
               context.eventName === "workflow_dispatch"
             ) {
-              core.setFailed(`Refusing to publish ${message}`);
+              core.setFailed(selectSnapshot ? `Requested ${message}` : `Refusing to publish ${message}`);
             } else {
               core.notice(`Skipping queued ${message}`);
             }

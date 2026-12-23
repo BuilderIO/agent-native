@@ -1789,6 +1789,25 @@ export const AgentKitAssistantChat = forwardRef<
           cause && typeof cause === "object" && "status" in cause
             ? cause.status
             : undefined;
+        if (
+          status === 503 &&
+          "code" in (cause as object) &&
+          (cause as { code: unknown }).code ===
+            "upload_builder_oauth_reauthorization_required"
+        ) {
+          throw Object.assign(
+            new Error(
+              translatorRef.current(
+                "agentChat.composer.uploadBuilderReconnect",
+              ),
+            ),
+            {
+              code: "upload_builder_oauth_reauthorization_required",
+              status,
+              retryable: false,
+            },
+          );
+        }
         if (typeof status === "number")
           throw uploadHttpError(status, translatorRef.current);
         const code =
@@ -1841,6 +1860,8 @@ export const AgentKitAssistantChat = forwardRef<
   scopeRef.current = props.contextScope;
   isolateHistoryByScopeRef.current = props.isolateHistoryByScope;
   createTransportRef.current = props.createTransport;
+  const ownsBuiltInRuntime =
+    !props.createTransport && !injectedRuntimeRef.current;
   const autoContinueLabelRef = useRef("");
   autoContinueLabelRef.current = t("agentChat.status.resuming");
   const transport = useMemo(() => {
@@ -1950,6 +1971,7 @@ export const AgentKitAssistantChat = forwardRef<
       get scope() {
         return scopeRef.current;
       },
+      historyLimits: props.historyLimits,
     };
     const builtTransport = withSerializedThreadSnapshotPersistence(
       createAgentNativeAgentKitTransport({
@@ -2007,6 +2029,9 @@ export const AgentKitAssistantChat = forwardRef<
     props.createTransport,
     props.streamingUrl,
     props.tabId,
+    ownsBuiltInRuntime ? props.historyLimits?.maxToolCalls : undefined,
+    ownsBuiltInRuntime ? props.historyLimits?.maxBytes : undefined,
+    ownsBuiltInRuntime ? props.historyLimits?.maxValueBytes : undefined,
     props.createTransport ? threadId : undefined,
   ]);
   const agentKitLoad =
@@ -8244,6 +8269,7 @@ function queueSubmissionErrorMessage(
     t("agentChat.composer.uploadFailed"),
     t("agentChat.composer.uploadUnavailable"),
     t("agentChat.composer.uploadOffline"),
+    t("agentChat.composer.uploadBuilderReconnect"),
     t("onboarding.fileStorage.title"),
   ];
   return localizedUploadMessages.some(

@@ -119,6 +119,7 @@ export interface AgentChatRuntimeToolCallPart extends AgentChatRuntimeContentPar
   readonly inputText?: string;
   readonly approval?: {
     readonly approvalKey: string;
+    readonly label?: string;
     readonly askId?: string;
   };
   /** Keeps the exact approved invocation available within the continuation budget. */
