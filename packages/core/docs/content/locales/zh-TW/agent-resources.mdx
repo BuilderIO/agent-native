@@ -174,7 +174,7 @@ description: "Claude - 每個使用者的程式碼級自訂 - skills、記憶、
 1. 開啟 **資源** 分頁 → **共用** → `AGENTS.md`（使用 `+` 建立它 → **檔案** 如果缺少）。
 2. 新增一條規則，例如：
 
-   ```降價
+   ```markdown
    ## 語氣
 
    要簡潔。以答案開頭。
@@ -454,10 +454,10 @@ pnpm action resource-read --scope workspace --path "context/brand.md"
 pnpm action resource-effective --path "context/brand.md"
 
 # 寫一個資源
-pnpm action resource-write --path "notes/meeting.md" --content "# 會議紀錄...”
+pnpm action resource-write --path "notes/meeting.md" --content "# 會議紀錄..."
 
 # 僅在你讀取之後無人儲存時才取代資源
-pnpm action resource-write --path "notes/meeting.md" --content "# 會議紀錄...” --expected-revision "rev_…"
+pnpm action resource-write --path "notes/meeting.md" --content "# 會議紀錄..." --expected-revision "rev_…"
 
 # 刪除資源
 pnpm action resource-delete --path "notes/old.md"
