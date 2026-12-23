@@ -66,6 +66,41 @@ test("builds prerendering apps last and one at a time", () => {
   );
 });
 
+test("keeps community templates in the parallel pass when included", () => {
+  assert.deepEqual(
+    buildPasses({
+      full: true,
+      includeCommunityTemplates: true,
+      filters: [],
+      prerenderPackages: ["@agent-native/docs", "community-prerender"],
+      rootPackage: "agentnative",
+    }),
+    [
+      [
+        "-r",
+        "--filter",
+        "!agentnative",
+        "--filter",
+        "!@agent-native/docs",
+        "--filter",
+        "!community-prerender",
+        "run",
+        "build",
+      ],
+      [
+        "-r",
+        "--workspace-concurrency=1",
+        "--filter",
+        "@agent-native/docs",
+        "--filter",
+        "community-prerender",
+        "run",
+        "build",
+      ],
+    ],
+  );
+});
+
 test("keeps the affected selection and no-bail mode in both passes", () => {
   assert.deepEqual(
     buildPasses({

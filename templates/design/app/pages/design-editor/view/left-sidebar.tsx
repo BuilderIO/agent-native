@@ -14,6 +14,7 @@ import { ClipboardIcon, MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import { memo, type ReactElement } from "react";
 
 import { AppSetupProgressCard } from "@/components/design/AppSetupProgressCard";
+import { ComponentsPanel } from "@/components/design/ComponentsPanel";
 import {
   AssetLibraryPanel,
   DesignExtensionsPanel,
@@ -23,6 +24,7 @@ import { ReadOnlyEditorPanel } from "@/components/design/editor/ReadOnlyEditorPa
 import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
 import { SidebarResizeHandle } from "@/components/design/editor/SidebarResizeHandle";
 import { FirstRunStart } from "@/components/design/FirstRunStart";
+import { TOGGLE_MINIMAL_UI_SHORTCUT } from "@/components/design/keyboard-shortcuts";
 import { LayersPanel } from "@/components/design/LayersPanel";
 import { TokensPanel } from "@/components/design/TokensPanel";
 import { DesignComposerContextProvider } from "@/components/editor/DesignComposerContextProvider";
@@ -186,11 +188,12 @@ export function renderLeftSidebar({
     handleReorderPages,
     handleDeletePage,
   } = editorGenerationAndAccess;
-  const { handleTokensApplied } = editorFilesAndSaving;
+  const { designSourceType, handleTokensApplied } = editorFilesAndSaving;
   const { handleLayerLeave } = editorCanvasAndScreens;
   const { initialGenerationChromeLimited, resolveAssetScreenPoint } =
     editorLiveEditsAndPresence;
-  const { hoveredCodeLayerNode } = editorContentAndComponents;
+  const { hoveredCodeLayerNode, handleSelectComponentFromLibrary } =
+    editorContentAndComponents;
   const { designExtensionContext } = editorSelectionAndStyles;
   const { layersPanelRef } = editorExportAndHandoff;
   const {
@@ -338,6 +341,15 @@ export function renderLeftSidebar({
                   {firstRunStart}
                 </div>
               ) : null}
+              {designSourceType === "inline" ? (
+                <ComponentsPanel
+                  designId={id}
+                  selectedIds={layerPanelSelectedIds}
+                  onSelectComponent={(target) => {
+                    void handleSelectComponentFromLibrary(target);
+                  }}
+                />
+              ) : null}
               <div className="min-h-0 flex-1">
                 <LayersPanel
                   ref={layersPanelRef}
@@ -405,6 +417,9 @@ export function renderLeftSidebar({
                   suggestionLayout="wrap"
                   chatOnly={true}
                   onCollapse={collapseLeftPanel}
+                  collapseShortcut={editorCore.shortcut(
+                    TOGGLE_MINIMAL_UI_SHORTCUT,
+                  )}
                   showCollapseButton={false}
                   storageKey={DESIGN_CHAT_STORAGE_KEY}
                   emptyStateText={t(chatGreetingKey)}

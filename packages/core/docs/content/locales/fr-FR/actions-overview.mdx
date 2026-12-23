@@ -1,217 +1,93 @@
 ---
-title: "Vue d’ensemble"
-description: "Les actions sont la source unique de vérité pour tout ce que fait votre application. Définissez-en une avec defineAction() et elle se propage vers un outil agent, des hooks d’UI, HTTP, un outil MCP, un outil A2A et une commande CLI."
+title: "Vue d’ensemble des actions"
+description: "L’exemple de Chat ajoute une action et l’appelle depuis le terminal, une page React et l’agent."
 ---
 
-# Vue d’ensemble
+# Votre première action {#overview}
 
-Les actions sont la source unique de vérité pour tout ce que fait votre application. Définissez-en une avec `defineAction()` et placez-la dans `actions/`. Chaque surface ci-dessous la récupère automatiquement. Vous écrivez la logique une seule fois. Aucune surface n’a sa propre copie, et aucune ne peut dériver et se désynchroniser des autres.
+Une action est une fonction côté serveur que l’application et son agent peuvent appeler. Dans le [modèle Chat](/docs/getting-started), testez le message d’accueil intégré depuis le dossier qui contient `package.json`.
 
-<Cards columns={2}>
-
-### :robot: [Outil agent](/docs/agent-surfaces)
-
-L’agent lit la description et le schéma comme un outil qu’il peut appeler. Demandez-le dans le chat, par exemple « répondre à ce ticket » ou « résumer ce fil ».
-
-### :components: [Hooks d’UI](/docs/client-data)
-
-`useActionQuery()`, `useActionMutation()` et `callAction()` appellent la même action depuis React. Un clic et un message de chat exécutent exactement la même opération.
-
-### :server: [Transport du framework](/docs/http-api)
-
-Monté automatiquement sur `/_agent-native/actions/<name>` au démarrage. Les hooks d’UI appellent cette route en coulisses, et un client HTTP externe peut aussi l’appeler directement.
-
-### :plug: [Outil MCP](/docs/actions-other-surfaces#mcp)
-
-Apparaît comme un outil pour tout hôte MCP : Claude, Claude Desktop, Cursor, Codex. Utilisez-le lorsqu’un autre client IA doit piloter votre application.
-
-### :network: [Outil A2A](/docs/actions-other-surfaces#a2a)
-
-D’autres applications natives d’agent la découvrent et l’appellent via A2A. Utilisez-la lorsqu’une seconde application de votre espace de travail a besoin que celle-ci agisse en son nom.
-
-### :terminal: [Commande CLI](/docs/actions-other-surfaces#cli)
-
-`pnpm action <name>` l’exécute depuis un terminal. Utilisez-la pour les scripts, les tâches cron, et les tests manuels rapides.
-
-</Cards>
-
-La plupart des applications construisent une couche API séparée entre le frontend et la base de données, une couche que seul le navigateur peut appeler. Un agent qui veut la même capacité a besoin de sa propre intégration séparée, écrite et maintenue à nouveau. Les applications natives d’agent évitent cette séparation. L’UI et l’agent appellent exactement la même action, il n’y a donc qu’une seule implémentation à écrire, et un seul endroit où un bug peut se cacher.
-
-<Diagram id="doc-block-actions-overview-2" title="Frontend traditionnel vs. Agent-Native" summary="Un frontend traditionnel appelle sa propre couche API, que lui seul peut atteindre. Dans Agent-Native, app/ et l’agent appellent tous deux les mêmes actions, donc chaque fonctionnalité construite ici est appelable par l’agent gratuitement.">
-
-```html
-<div class="diagram-cocmp">
-  <div class="cocmp-col">
-    <div class="cocmp-label diagram-muted">Traditionnel</div>
-    <div class="diagram-node">app/ (frontend React)</div>
-    <div class="cocmp-arrow diagram-muted" aria-hidden="true">&#8595;</div>
-    <div class="diagram-panel" data-rough>
-      <strong>Couche API</strong>
-      <small class="diagram-muted">seul le frontend l’appelle</small>
-    </div>
-    <div class="cocmp-arrow diagram-muted" aria-hidden="true">&#8595;</div>
-    <div class="diagram-box" data-rough>Base de données</div>
-  </div>
-  <div class="cocmp-vs diagram-muted">vs</div>
-  <div class="cocmp-col">
-    <div class="cocmp-label diagram-muted">Agent-Native</div>
-    <div class="cocmp-callers">
-      <div class="diagram-node">app/ (frontend React)</div>
-      <div class="diagram-node">Agent</div>
-    </div>
-    <div class="cocmp-arrow diagram-muted" aria-hidden="true">&#8595;</div>
-    <div class="diagram-panel" data-rough>
-      <span class="diagram-pill accent">Actions</span
-      ><small class="diagram-muted">partenaires égaux, mêmes opérations</small>
-    </div>
-    <div class="cocmp-arrow diagram-muted" aria-hidden="true">&#8595;</div>
-    <div class="diagram-box" data-rough>base de données SQL</div>
-  </div>
-</div>
+```bash
+pnpm action hello --name Sam
 ```
 
-```css
-.diagram-cocmp {
-  display: flex;
-  align-items: flex-start;
-  gap: 28px;
-  flex-wrap: wrap;
-}
-.cocmp-col {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  flex: 1;
-  min-width: 180px;
-}
-.cocmp-label {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-weight: 600;
-}
-.cocmp-callers {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.cocmp-vs {
-  font-size: 13px;
-  font-weight: 600;
-  padding-top: 52px;
-}
-.diagram-cocmp .diagram-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 12px 16px;
-  align-self: stretch;
-  align-items: center;
-}
-.cocmp-arrow {
-  font-size: 18px;
-  line-height: 1;
-}
-```
+Vous devriez voir `{ message: 'Hello, Sam!' }`. Vous pouvez exécuter des actions depuis le terminal et React sans connecter de modèle.
 
-</Diagram>
+## Commencer par une action {#hello-action}
 
-Si l’UI et l’agent doivent tous les deux faire quelque chose, utilisez une action plutôt qu’une route personnalisée. Pour le cas rare où un protocole en forme de route est le bon choix, consultez [Préférer les actions pour les opérations d’application](/docs/server-overview#actions-first).
+Chat contient déjà `actions/hello.ts`. Conservez ce fichier et ajoutez une deuxième action qui souhaite la bienvenue à quelqu’un dans le chat. Le nom du fichier donne à l’action le nom `welcome`.
 
-## Où s’intègrent les actions {#role}
-
-`app/` (consultez [Vue d’ensemble du client](/docs/client-overview#role)) et l’agent aboutissent tous deux aux mêmes actions et à la même base de données SQL. Il n’existe pas de « backend d’application » séparé auquel cette couche parle et que l’agent ne pourrait pas aussi atteindre. Construire une fonctionnalité signifie définir une opération ici et obtenir en même temps une UI, un outil agent, et toute autre surface pour elle.
-
-`actions/` lui-même est un dossier plat. Chaque fichier est une action : un appel à `defineAction()` exporté comme export par défaut du fichier. Le framework scanne ce dossier au démarrage et monte chaque fichier qu’il trouve. Il n’y a aucune étape d’enregistrement ni de fichier d’index à tenir à jour.
-
-Le corps de `run()` d’une action est du code serveur ordinaire, il touche donc généralement à quelques autres répertoires :
-
-<FileTree
-  id="doc-block-actions-overview-filetree"
-  entries={[
-    {
-      path: "actions/reply-to-email.ts",
-      note: "Une action par fichier. Exporte un appel à defineAction(), et le framework le monte automatiquement.",
-    },
-    {
-      path: "server/db/schema.ts",
-      note: "Définitions de tables Drizzle à travers lesquelles la plupart des actions lisent et écrivent.",
-    },
-    {
-      path: "server/lib/access.ts",
-      note: "Gardes d’accès partagés (accessFilter, assertAccess, authorize) réutilisés dans plusieurs actions.",
-    },
-    {
-      path: "shared/feature-flags.ts",
-      note: "Définitions de flags qu’une action et un plugin serveur vérifient tous deux.",
-    },
-    {
-      path: "app/components/ReplyButton.tsx",
-      note: "Appelle l’action depuis l’UI avec useActionMutation.",
-    },
-  ]}
-/>
-
-Rien en dehors de `actions/` ne doit importer directement la fonction `run` d’une action. Appelez-la plutôt via l’une des surfaces ci-dessus : l’outil agent, un hook d’UI, HTTP, MCP, A2A, ou la CLI. Chacun de ces chemins exécute la même validation de schéma, les mêmes contrôles d’accès, et la même piste d’audit.
-
-## Commencer avec une seule action {#hello-action}
-
-La première opération d’une application chat-first peut être minuscule. Dans le template Chat,
-remplacez `actions/hello.ts` ou ajoutez un nouveau fichier à côté :
-
-```ts
-// actions/hello.ts
+```ts filename="actions/welcome.ts"
 import { defineAction } from "@agent-native/core/action";
 import { z } from "zod";
 
-// One action powers every app surface: UI, agent, HTTP, MCP, A2A, and CLI.
 export default defineAction({
-  description: "Say hello from the local agent.",
-  schema: z.object({
-    name: z.string().default("world"),
-  }),
+  description: "Welcome someone to the chat by name.",
+  schema: z.object({ name: z.string().trim().min(1) }),
+  outputSchema: z.object({ message: z.string() }),
   http: { method: "GET" },
   readOnly: true,
-  run: async ({ name }) => {
-    return { message: `Hello, ${name}!` };
-  },
+  run: async ({ name }) => ({ message: `Welcome, ${name}!` }),
 });
 ```
 
-Exécutez-la depuis le même répertoire :
+`defineAction()` prend un seul objet en argument. Le champ `description` indique à l’agent quand utiliser l’action. Les deux schémas [Zod](https://zod.dev/) décrivent l’entrée et le résultat. Ici, `schema` supprime les espaces en début et en fin de chaîne et refuse les noms vides avant que `run()` ne compose le message. `outputSchema` vérifie le résultat. Comme cette action ne modifie rien, elle utilise la méthode HTTP `GET` et déclare `readOnly: true`.
+
+### Exécuter l’action depuis le terminal {#cli-command}
+
+Les deux commandes transmettent la même entrée. La deuxième forme accepte un objet JSON, ce qui est pratique pour les valeurs imbriquées.
 
 ```bash
-pnpm action hello '{"name":"Steve"}'
+pnpm action welcome --name Sam
+pnpm action welcome '{"name":"Sam"}'
 ```
 
-La CLI accepte un objet JSON comme entrée de l’action, ce qui correspond aux
-appels d’outils structurés que les agents effectuent déjà. Des flags simples
-fonctionnent toujours pour des exécutions manuelles rapides :
+Les deux commandes devraient afficher `{ message: 'Welcome, Sam!' }`. Pour tester la validation, exécutez `pnpm action welcome '{}'`. Une erreur devrait signaler l’absence de `name`.
 
-```bash
-pnpm action hello --name Steve
+### Appeler l’action depuis React {#ui-hooks}
+
+Ajoutez ce fichier dans `app/routes/`. Chat en fait une page accessible à l’adresse `/welcome`.
+
+```tsx filename="app/routes/welcome.tsx"
+import { useActionQuery } from "@agent-native/core/client/hooks";
+import { useSearchParams } from "react-router";
+
+export default function WelcomePage() {
+  const [params] = useSearchParams();
+  const name = params.get("name") ?? "Sam";
+  const { data, error } = useActionQuery("welcome", { name });
+
+  if (error) return <p role="alert">{error.message}</p>;
+  return <h1>{data?.message ?? "Loading…"}</h1>;
+}
 ```
 
-Exécutez ensuite la boucle app-agent sur le répertoire :
+Redémarrez le serveur de développement avec `pnpm dev`. Connectez-vous, puis ouvrez `/welcome` à la même adresse locale. Le titre devrait afficher **Welcome, Sam!** Remplacez le chemin par `/welcome?name=Lee` pour voir **Welcome, Lee!**
 
-```bash
-npx agent-native agent "Call hello for Steve and explain the result"
-```
+[`useActionQuery()`](/docs/client-data#use-action-query) lit les données à partir du nom de l’action et de son entrée. Les deux messages d’accueil sont mis en cache séparément. Pour une action qui modifie des données, utilisez [`useActionMutation()`](/docs/client-data#use-action-mutation).
 
-C’est la même boucle app-agent que vos tâches planifiées, votre UI de chat,
-vos outils MCP externes, et vos futurs écrans utiliseront. Les templates Chat
-et de domaine servent à ajouter une UI autour des actions, ce n’est pas un
-prérequis pour l’action elle-même.
+### Essayer dans le chat {#agent-tool}
 
-## Quelle est la prochaine étape
+Une fois [le modèle connecté](/docs/onboarding), ouvrez **Nouveau chat** et demandez « Appelle l’action welcome avec le nom Lee. Montre-moi le message qu’elle renvoie. » Vérifiez que la conversation contient à la fois un appel à l’outil `welcome` et le message d’accueil.
 
-- [**Définir des actions**](/docs/actions-defining) — anatomie de `defineAction()`, schéma, et configuration HTTP
-- [**Accès et autorisation**](/docs/actions-access-control) — flags d’exposition, portée de `ctx`, et `authorize`
-- [**Contexte d’exécution**](/docs/actions-run-context) — le tableau complet des champs de `ctx`
-- [**Autres surfaces**](/docs/actions-other-surfaces) — UI de chat native, CLI, A2A, MCP, et actions standard
-- [**Avancé et hérité**](/docs/actions-advanced) — activation par feature-flag et actions de style CLI héritées
-- [**Vue d’ensemble**](/docs/client-overview) — le côté `app/` de ce même contrat
-- [**Données et synchronisation**](/docs/client-data) — `useActionQuery`, `useActionMutation`, et `callAction` dans l’UI
-- [**Surfaces de l’agent**](/docs/agent-surfaces) — comment une action évolue d’un outil de chat vers un écran complet
+## Où utiliser les actions {#role}
+
+Tous les appels passent par la même fonction `run()`. Placez les [contrôles d’autorisation](/docs/actions-access-control) dans l’action pour qu’ils s’appliquent même si quelqu’un contourne la page.
+
+### Requêtes HTTP {#framework-transport}
+
+Dans le navigateur où vous êtes connecté, ouvrez `/_agent-native/actions/welcome?name=Lee` à l’adresse de l’application pour voir le résultat JSON. Si vous obtenez le code `401`, connectez-vous d’abord. La documentation de l’[API HTTP](/docs/http-api#get-actions) explique les appels hors du navigateur.
+
+### Autres clients d’IA {#mcp-tool}
+
+Le [Model Context Protocol (MCP)](/docs/actions-other-surfaces#mcp) permet à des clients d’IA externes d’utiliser les outils de votre application. Les actions visibles par un client dépendent de la configuration du serveur et du paramètre `mcpTool` de chaque action.
+
+### Autres applications {#a2a-tool}
+
+Les [appels entre agents (A2A)](/docs/actions-other-surfaces#a2a) permettent à une application de confier une tâche à une autre. Par exemple, un outil de suivi de projets peut demander à une application de calendrier de planifier une réunion.
+
+## Et ensuite ? {#whats-next}
+
+- [Définir des actions](/docs/actions-defining) présente les options de `defineAction()`.
+- [Contexte d’exécution](/docs/actions-run-context) explique comment identifier l’appelant.
+- [Déployer une application](/docs/deploy-an-app) vous guide pour mettre en ligne la page et son action ensemble.

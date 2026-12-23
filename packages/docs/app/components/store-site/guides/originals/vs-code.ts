@@ -3,7 +3,7 @@ import type { OriginalGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const vsCode: OriginalGuide = {
   slug: "vs-code",
-  name: "Visual Studio Code",
+  name: "VS Code",
   icon: "/store-preview/brands/vs-code.png",
   slides: [
     {
@@ -67,7 +67,7 @@ export const vsCode: OriginalGuide = {
       kind: "images",
       id: "git",
       heading: "Git",
-      body: "VS Code: Old and new code, side by side. VS Code (OSS): The same view as VS Code. Zed: Changed files and the commit box sit beside your code.",
+      body: "VS Code: Old and new code, side by side. VS Code (OSS): The same view as VS Code. Zed: Old and new code, side by side.",
       images: [
         {
           label: "VS Code",

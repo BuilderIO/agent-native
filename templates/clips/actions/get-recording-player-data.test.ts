@@ -563,6 +563,11 @@ describe("get-recording-player-data view count", () => {
           expiresAt: null,
           status: "ready",
           chaptersJson: "[]",
+          enableDownloads: true,
+          editsJson: JSON.stringify({
+            trims: [{ startMs: 1000, endMs: 2000, excluded: true }],
+          }),
+          filmstripUrl: "/original.jpg",
         },
       });
       let transcriptRead = false;
@@ -592,6 +597,11 @@ describe("get-recording-player-data view count", () => {
 
       const result = await action.run({ recordingId: "rec-1" });
 
+      expect(result.recording.enableDownloads).toBe(listed);
+      expect(result.recording.filmstripUrl).toBe(
+        listed ? "/original.jpg" : null,
+      );
+      expect(result.transcript?.fullText).toBe(listed ? "Imported words." : "");
       if (listed) {
         expect(result.transcript?.versions).toEqual(versions);
         expect(mockListTranscriptVersions).toHaveBeenCalledWith(

@@ -19,7 +19,7 @@ import {
   buildAlternativesPages,
   guideScore,
 } from "./alternatives-pages.server";
-import { storeFieldwork } from "./store-fieldwork.server";
+import { recordedFieldwork, storeFieldwork } from "./store-fieldwork.server";
 import { guideScores } from "./store-report.server";
 import { buildReviewPages, reviewReport } from "./store-review.server";
 
@@ -71,9 +71,9 @@ it("counts each alternative separately and locates the original on either side o
   ]);
 });
 
-// oracle-change: The new TablePlus grid timings replace the CSV baseline in this guide only.
+// oracle-change: The checked TablePlus and DataGrip guides leave timings out, so these read the recorded runs.
 it("scores only the two matched desktop queries for TablePlus", () => {
-  const trial = storeFieldwork("en-US", "tableplus")?.trial;
+  const trial = recordedFieldwork("tableplus")?.trial;
   if (!trial) throw new Error("Missing query results");
   const apps = ["TablePlus", "DBeaver"];
   expect(matchedTasks(apps, trial)).toEqual([
@@ -109,7 +109,7 @@ it("scores only the two matched desktop queries for TablePlus", () => {
 });
 
 it("keeps the earlier DataGrip CSV export separate from query timings", () => {
-  const data = storeFieldwork("en-US", "datagrip");
+  const data = recordedFieldwork("datagrip");
   assert.isDefined(data?.trial);
   expect(
     matchedTasks(["DataGrip", "DBeaver"], data.trial).map((r) => r.task),
@@ -180,6 +180,8 @@ it("uses the same feedback counts, links and takeaways when a product has a dedi
       "Mermaid Live Editor",
       "PhotoCraft",
       "Excalidraw",
+      // oracle-change: The checked Miro guide shows the shared count for Miro too.
+      "Miro",
     ]),
   );
 });
@@ -253,12 +255,16 @@ it("reviews an app from its guide's own feature list when the original has no co
   expect(report.trials).toEqual([]);
 });
 
-it("uses the same Graphviz Online sample for both diagram guides", () => {
+// oracle-change: The checked Lucidchart guide no longer compares Graphviz Online.
+it("shows the Graphviz Online sample only in the guide that compares it", () => {
   const sample = (slug: string) =>
     storeFieldwork("en-US", slug)?.feedback?.find(
       (item) => item.name === "Graphviz Online",
     );
   const graphviz = sample("omnigraffle");
   assert.isDefined(graphviz);
-  expect(sample("lucidchart")).toEqual(graphviz);
+  expect(sample("lucidchart")).toBeUndefined();
+  expect(storeFieldwork("en-US", "lucidchart")?.grid?.apps).not.toContain(
+    "Graphviz Online",
+  );
 });

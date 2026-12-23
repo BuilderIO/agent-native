@@ -3411,6 +3411,8 @@ describe("production Netlify site concurrency guard", () => {
       page2Commits: Array<{ sha: string }>,
       eventName = "push",
       failOnStale = false,
+      attempt = "1",
+      timestamp = "invalid",
     ) => {
       const outputs: Record<string, string> = {};
       const failures: string[] = [];
@@ -3447,6 +3449,7 @@ describe("production Netlify site concurrency guard", () => {
       };
       const context = {
         eventName,
+        payload: { head_commit: { timestamp } },
         repo: { owner: "BuilderIO", repo: "agent-native" },
       };
       const core = {
@@ -3458,6 +3461,7 @@ describe("production Netlify site concurrency guard", () => {
       };
       const process = {
         env: {
+          GITHUB_RUN_ATTEMPT: attempt,
           SOURCE_REF: "a".repeat(40),
           FAIL_ON_STALE: failOnStale ? "true" : "false",
         },
@@ -3495,6 +3499,47 @@ describe("production Netlify site concurrency guard", () => {
     assert.equal(stale.outputs.current, "false");
     assert.match(stale.notices[0] ?? "", /newer docs deployment inputs/);
     assert.deepEqual(stale.failures, []);
+
+    // Replay a backlogged queue with a newer docs input, including renames
+    // across the deployment control boundary. A rerun keeps its original SHA.
+    const delayedPush = (
+      file: { filename: string; previous_filename?: string },
+      attempt = "1",
+      event = "push",
+    ) =>
+      runFreshnessScript(
+        script,
+        [file],
+        [{ sha: "commit-100" }],
+        event,
+        false,
+        attempt,
+        "2020-01-01T00:00:00Z",
+      );
+    const guide = { filename: "packages/docs/content/guide.mdx" };
+    const caughtUp = await delayedPush(guide);
+    assert.equal(caughtUp.outputs.snapshot, "b".repeat(40));
+    assert.equal(caughtUp.outputs.current, "true");
+    assert.deepEqual(caughtUp.failures, []);
+    assert.equal((await delayedPush(guide, "2")).outputs.current, "false");
+    assert.equal(
+      (await delayedPush(guide, "1", "workflow_dispatch")).outputs.current,
+      "false",
+    );
+    const controls = await delayedPush({
+      ...guide,
+      previous_filename: ".github/workflows/deploy-netlify-prebuilt.yml",
+    });
+    assert.equal(controls.outputs.current, "false");
+    assert.equal(controls.outputs.snapshot, undefined);
+    assert.equal(
+      (jobs.deploy.with as Workflow).source_ref,
+      (postQueueFreshness.with as Workflow)["source-ref"],
+    );
+    assert.match(
+      String((jobs.deploy.with as Workflow).source_ref),
+      /needs\.docs-source-freshness\.outputs\.snapshot/,
+    );
 
     const staleBeforeProductionPause = await runFreshnessScript(
       actionScript,
@@ -3546,6 +3591,8 @@ describe("production Netlify site concurrency guard", () => {
     const runLiveCheck = async ({
       responses,
       compareStatus = "ahead",
+      changes,
+      attempt = "1",
       compareError,
       sourceExists = true,
       eventName = "push",
@@ -3556,6 +3603,8 @@ describe("production Netlify site concurrency guard", () => {
         | { status: number; body?: unknown; headers?: Record<string, string> }
       >;
       compareStatus?: string;
+      changes?: Array<{ filename: string; previous_filename?: string }>;
+      attempt?: string;
       compareError?: Error & { status?: number };
       sourceExists?: boolean;
       eventName?: string;
@@ -3606,7 +3655,7 @@ describe("production Netlify site concurrency guard", () => {
             compareCommits: async (args: unknown) => {
               compared.push(args);
               if (compareError) throw compareError;
-              return { data: { status: compareStatus } };
+              return { data: { status: compareStatus, files: changes } };
             },
             getCommit: async (args: unknown) => {
               readCommits.push(args);
@@ -3646,6 +3695,7 @@ describe("production Netlify site concurrency guard", () => {
           env: {
             SOURCE_REF: "a".repeat(40),
             FAIL_ON_STALE: failOnStale ? "true" : "false",
+            GITHUB_RUN_ATTEMPT: attempt,
             LIVE_SITE_ID: "site-fw",
             NETLIFY_AUTH_TOKEN: "netlify-token",
           },
@@ -3705,6 +3755,44 @@ describe("production Netlify site concurrency guard", () => {
     });
     assert.equal(alreadyLive.outputs.current, "true");
     assert.deepEqual(alreadyLive.compared, []);
+
+    const queued = { failOnStale: false, responses: [liveDeploy(liveTitle)] };
+    const covered = {
+      ...queued,
+      responses: [
+        liveDeploy("GitHub Actions prebuilt deploy " + "a".repeat(40)),
+      ],
+    };
+    assert.equal((await runLiveCheck(covered)).outputs.current, "false");
+    assert.equal(
+      (await runLiveCheck({ ...covered, attempt: "2" })).outputs.current,
+      "true",
+    );
+    assert.equal(
+      (await runLiveCheck({ ...queued, changes: [{ filename: "README.md" }] }))
+        .outputs.current,
+      "false",
+    );
+    assert.equal(
+      (
+        await runLiveCheck({
+          ...queued,
+          changes: [
+            { filename: "README.md", previous_filename: guide.filename },
+          ],
+        })
+      ).outputs.current,
+      "true",
+    );
+    assert.equal(
+      (
+        await runLiveCheck({
+          ...queued,
+          changes: Array(300).fill({ filename: "README.md" }),
+        })
+      ).outputs.current,
+      "true",
+    );
 
     const olderThanLive = await runLiveCheck({
       responses: [liveDeploy(liveTitle)],
@@ -4828,7 +4916,7 @@ describe("production Netlify site concurrency guard", () => {
     ]);
     assert.equal(
       report.if,
-      "${{ !cancelled() && github.event_name == 'push' && (needs.docs-source-freshness.result == 'failure' || needs.pause-netlify-builds.result != 'skipped') }}",
+      "${{ !cancelled() && github.event_name == 'push' && (needs.docs-source-freshness.result == 'failure' || needs.pause-netlify-builds.result == 'failure' || needs.pause-netlify-builds.outputs.freshness_current == 'true') }}",
     );
     const [change, post] = report.steps as Workflow[];
     const script = String((change!.with as Workflow).script);

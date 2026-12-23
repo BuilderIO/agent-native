@@ -21,7 +21,7 @@ describe("publish-nightly build", () => {
     assert.equal(steps.length, 1);
     assert.equal(
       steps[0].run,
-      "node --experimental-strip-types scripts/ci-build-workspaces.ts --full",
+      "node --experimental-strip-types scripts/ci-build-workspaces.ts --full --include-community-templates",
     );
   });
 });

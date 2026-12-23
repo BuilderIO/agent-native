@@ -1,44 +1,66 @@
 ---
 title: "複製並啟動應用程式"
-description: "an-install 技能為你的應用程式版本設定一個 Git 檢出。在 macOS 上，你可以為它在 Dock 裡加上單獨的啟動器。"
+description: "CLI 可以下載可編輯的應用程式副本，在不同資料夾中保留多個副本，並建立 macOS 啟動器。"
 ---
 
-# 複製並啟動應用程式
+# 複製並啟動應用程式 {#clone-and-launch-apps}
 
-`an-install` 技能為你的程式碼代理提供設定可編輯應用程式的方法。在[設定 CLI](/docs/mod-cli/#setup)之後，你也可以自己執行每一步。
+使用 [`an-install` 技能](/docs/skills/)或 [CLI](/docs/mod-cli/#setup) 可以設定可編輯的應用程式副本。執行前，你可以先檢視程式碼。
 
 ## 選擇來源 {#source}
 
-目錄 ID 會選取一個固定修訂版本。GitHub 座標接受可選的分支、標籤或提交。這些範例是互替方案，兩者都使用資料夾名稱 `excalidraw`。
+目錄中的 ID 對應特定的 Git 提交。使用 `--no-setup` 可以推遲安裝相依套件。如果你已按[快速入門](/docs/mod-cli/#paste-table)操作，請跳過第一條指令。
 
 ```bash
-npx an-mod install excalidraw --no-setup
+npx an-mod@latest install excalidraw --no-setup
 ```
+
+這會建立 `~/.agent-native/apps/excalidraw`。要把第二份副本放在 `~/Projects/apps/excalidraw`，請加上 `--dir`。也可以用 GitHub 的 `owner/repo@ref` 代替目錄 ID。可選的 `@ref` 用於指定分支、標籤或提交。
 
 ```bash
-npx an-mod install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84 --dir ~/Projects/apps
+npx an-mod@latest install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84 --dir ~/Projects/apps
+npx an-mod@latest list --apps
 ```
 
-預設檢出位於 `~/.agent-native/apps/excalidraw`。CLI 會拒絕覆寫已有目錄。使用自訂上層目錄時，後續指令要重複 `--dir ~/Projects/apps`，或設定 `AGENT_NATIVE_APPS_DIR`。如果你已有檢出，請跳過安裝並把它的路徑[傳給](/docs/mod-cli-stack/#target) `--repo`。
+`--dir` 指定**包含應用程式的資料夾**。以後的指令也要帶上它，或者把 `AGENT_NATIVE_APPS_DIR` 設為該資料夾。如果已經有 Git 副本，可以[改用 `--repo`](/docs/mod-cli-stack/#target)。
 
 ## 檢查啟動指令 {#launch}
 
-結果包含檢出根目錄、提交、設定指令與啟動指令。請先檢視專案的 README 與指令碼。只有目錄中的 Excalidraw 會自動設定相依套件。如果你用了 `--no-setup`，開啟前要在檢出內執行回報的設定指令。
+安裝結果會顯示資料夾（`root`）、提交（`base`）、相依套件安裝指令（`setup`）和啟動指令（`launch`）。執行前請檢視專案的 README 和指令碼。
+
+預設情況下，只有從目錄安裝 Excalidraw 時，`install` 才會安裝相依套件。上面兩個例子中，`open` 都會補裝缺少的相依套件。對於顯示 `prepared: false` 的其他應用程式，請檢視專案需求。如果結果中提供了 `setup` 指令，請在 `root` 中執行它。
+
+Excalidraw 使用 Node.js 22.x 和 Yarn Classic 1.22.22。在 macOS 和 Linux（arm64 或 x64）上，CLI 可透過 npm 取得這兩個工具。在其他平台上，請將 Node.js 22.x 系列中的 22.18 或更高版本和 Yarn 1.22.22 加入可執行檔案搜尋路徑。選擇一個副本開啟。
 
 ```bash
-npx an-mod open excalidraw
+npx an-mod@latest open excalidraw --dir ~/.agent-native/apps --foreground
 ```
-
-CLI 會依序查找名為 `start`、`dev` 或 `serve` 的套件指令碼。沒有這類指令碼的專案需要自己提供啟動說明。處理程序 ID 確認已啟動。開啟一幅圖並做一次編輯以確認應用程式可用。
-
-## 在 Dock 保留啟動器 {#dock}
-
-在 macOS 上，`npx an-mod install excalidraw --dock` 會同時建立檢出與啟動器。如果應用程式已註冊，只需加入啟動器即可。
 
 ```bash
-npx an-mod shortcut add excalidraw
+npx an-mod@latest open excalidraw --dir ~/Projects/apps --foreground
 ```
 
-在 Finder 中開啟 `~/Applications`，把 **Excalidraw Custom.app** 拖到 Dock。每個啟動器都遵循 `<App> Custom.app` 命名模式。CLI 不會更動 Dock 偏好設定。
+`--foreground` 會顯示應用程式輸出，你可以按 **Ctrl+C** 停止應用程式。省略該旗標時，應用程式會在背景執行，`open` 會傳回處理程序 ID。CLI 沒有 `stop` 指令，想方便地停止應用程式，請使用 `--foreground`。確認應用程式能正常載入。
 
-啟動器會在獨立工作樹中開啟最新的本機 mod 結果。沒有 mod 結果時，它會開啟已註冊的檢出。要移除啟動器，把它的圖示拖出 Dock，並執行 `npx an-mod shortcut remove excalidraw`。你的檢出會保留原樣。
+新增模組後，`open` 會在單獨的資料夾中執行修改後的應用程式，不包含你尚未提交的變更。[請勿在有模組的副本中提交變更](/docs/mod-cli-stack/#commits)。
+
+## 在 Dock 中保留啟動器 {#dock}
+
+在 macOS 上，可以將 `--dock` 加到 `install` 指令中，也可以為現有副本建立啟動器。
+
+```bash
+npx an-mod@latest shortcut add excalidraw --dir ~/.agent-native/apps
+```
+
+在 Finder 中開啟 `~/Applications`，將 **Excalidraw Custom.app** 拖到 Dock。要復原此操作，請先把圖示拖出 Dock，再移除啟動器。工作目錄會留在原處。
+
+```bash
+npx an-mod@latest shortcut remove excalidraw --dir ~/.agent-native/apps
+```
+
+## 遇到問題時 {#if-something-goes-wrong}
+
+- `command not found: yarn` 使用 `--no-setup` 後，`next` 中的建議可能假定你已安裝 Yarn。請使用上面的 [Excalidraw `open` 指令](#launch)，讓 CLI 為你選擇 Yarn。
+- `Destination already exists` 請選擇其他 `--dir`。CLI 不會覆蓋該資料夾。
+- `Excalidraw needs Node 22.x and Yarn Classic 1.22.22.` 請檢查能否存取 npm，或按上文說明準備好這些工具。如果 `list --apps` 已列出該副本，請重試 `open`。
+- `No known launch command` 請按專案 README 中的說明操作。對於大多數應用程式，CLI 會依次尋找名為 `start`、`dev` 或 `serve` 的套件指令碼。
