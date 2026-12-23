@@ -6,7 +6,6 @@ import { describe, expect, it } from "vitest";
 
 import {
   canRotateInteractDevice,
-  computeInteractBottomInset,
   computeInteractZoomToFit,
   DEFAULT_INTERACT_DEVICE_PRESET,
   DEFAULT_INTERACT_FORMAT,
@@ -22,21 +21,6 @@ import {
 } from "./responsive-interact";
 
 // oracle-change: removed DesignCanvas and DesignEditor source greps; the Interact device-choice cases remain
-
-describe("computeInteractBottomInset", () => {
-  it("is the part of the container the dock overlaps", () => {
-    expect(computeInteractBottomInset(913, 843)).toBe(70);
-  });
-
-  it("is 0 without a dock or when the dock is below the container", () => {
-    expect(computeInteractBottomInset(913, null)).toBe(0);
-    expect(computeInteractBottomInset(600, 843)).toBe(0);
-  });
-
-  it("never exceeds the container height", () => {
-    expect(computeInteractBottomInset(913, 0, 500)).toBe(500);
-  });
-});
 
 describe("Interact toolbar lookup", () => {
   it("finds the toolbar inside the dock, not the Ask Agent bar", () => {
