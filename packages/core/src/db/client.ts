@@ -759,7 +759,7 @@ async function acquirePgliteProcessLock(
       ) {
         throw new Error(
           `PGlite database directory "${dataDir}" is already owned by process ${owner.pid}. ` +
-            "Stop that local process before opening this directory from another process.",
+            `Close \`pnpm dev\` first if it is running; otherwise stop process ${owner.pid} before opening this directory from another process.`,
         );
       }
       if (owner.pid === process.pid) {

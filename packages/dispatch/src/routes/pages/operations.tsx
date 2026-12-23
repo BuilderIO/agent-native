@@ -11,6 +11,7 @@ import {
 } from "@tabler/icons-react";
 import { Link, useSearchParams } from "react-router";
 
+import { DispatchAdminGate } from "../../components/admin-access";
 import { DispatchShell } from "../../components/dispatch-shell";
 import {
   Tabs,
@@ -82,7 +83,7 @@ export function meta() {
   return [{ title: "Operations — Dispatch" }];
 }
 
-export default function OperationsRoute() {
+function OperationsPage() {
   const t = useT();
   const [searchParams, setSearchParams] = useSearchParams();
   const view = selectedView(searchParams.get("view"));
@@ -128,5 +129,14 @@ export default function OperationsRoute() {
         </TabsContent>
       </Tabs>
     </DispatchShell>
+  );
+}
+
+export default function OperationsRoute() {
+  const t = useT();
+  return (
+    <DispatchAdminGate title={t("dispatch.nav.operations")}>
+      <OperationsPage />
+    </DispatchAdminGate>
   );
 }

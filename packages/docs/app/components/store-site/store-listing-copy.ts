@@ -1,6 +1,7 @@
 import { useT } from "@agent-native/core/client/i18n";
 
 import type enUS from "../../i18n/en-US";
+import { clipsPreviews } from "./store-content";
 import { listings } from "./store-listing-data";
 
 export type Listing = {
@@ -16,6 +17,17 @@ export function listingCopy(id: string): Listing | undefined {
 }
 
 type StoreCopy = typeof enUS.store | ReturnType<typeof useT>;
+
+export function screenshotAlt(src: string, copy: StoreCopy) {
+  if (src === clipsPreviews[0].src)
+    return typeof copy === "function"
+      ? copy("store.clipsChaptersAlt")
+      : copy.clipsChaptersAlt;
+  if (src === clipsPreviews[1].src)
+    return typeof copy === "function"
+      ? copy("store.clipsLoopAlt")
+      : copy.clipsLoopAlt;
+}
 
 function craftTagline(id: string, copy: StoreCopy) {
   const product = id.endsWith("craft")

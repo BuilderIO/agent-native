@@ -146,6 +146,10 @@ const ptBR = {
       "Pressione ⌘S, escolha uma pasta e confirme em Salvar. Se cancelar, pressione ⌘S de novo. Feche o arquivo e confira o desenho em File → Open.",
   },
   store: {
+    clipsChaptersAlt:
+      "O mod Copy chapters do Clips mostra os títulos e os tempos de início de cinco capítulos.",
+    clipsLoopAlt:
+      "O mod Loop selection do Clips repete o trecho destacado na transcrição.",
     cliTitle: "Personalize um app com seu agente",
     cliBody:
       "Instale a habilidade uma vez. Depois, peça ao agente para baixar o app, aplicar o mod e abrir sua cópia.",

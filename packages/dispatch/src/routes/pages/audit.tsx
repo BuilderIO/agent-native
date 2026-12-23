@@ -1,6 +1,7 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
 
 import { ActionQueryError } from "../../components/action-query-error";
+import { DispatchAdminGate } from "../../components/admin-access";
 import { DispatchShell } from "../../components/dispatch-shell";
 import { Skeleton } from "../../components/ui/skeleton";
 
@@ -8,7 +9,7 @@ export function meta() {
   return [{ title: "Audit — Dispatch" }];
 }
 
-export default function AuditRoute() {
+function AuditPage() {
   const query = useActionQuery("list-dispatch-audit", { limit: 100 });
   const { data } = query;
 
@@ -67,5 +68,13 @@ export default function AuditRoute() {
         )}
       </section>
     </DispatchShell>
+  );
+}
+
+export default function AuditRoute() {
+  return (
+    <DispatchAdminGate title="Audit">
+      <AuditPage />
+    </DispatchAdminGate>
   );
 }
