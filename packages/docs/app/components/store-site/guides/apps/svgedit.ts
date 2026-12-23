@@ -26,6 +26,9 @@ export const svgedit: AppGuide = {
         "SVG-Edit puts the drawing tools on the left and the colors along the bottom.",
       width: 2560,
       height: 1600,
+      credit: {
+        text: "Our Tidal poster in SVG-Edit. Screenshot and artwork by Agent-Native.",
+      },
     },
   ],
   verdict: {
@@ -100,14 +103,6 @@ export const svgedit: AppGuide = {
           width: 2200,
           height: 1375,
         },
-      ],
-      credit: [
-        "Icon: ",
-        {
-          text: "U.S. National Park Service",
-          href: "https://github.com/nationalparkservice/symbol-library",
-        },
-        ". We changed the tent colors in SVG-Edit.",
       ],
     },
   ],

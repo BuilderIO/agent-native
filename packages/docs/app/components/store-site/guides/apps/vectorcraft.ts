@@ -8,8 +8,7 @@ export const vectorcraft: AppGuide = {
   title: "VectorCraft review: Can it replace Illustrator in 2027?",
   description:
     "VectorCraft suits people who make their own logos, icons, posters or maps and hand over a PDF or SVG. Keep Illustrator if clients need an editable .ai file.",
-  edition:
-    "Tested December 2026 · VectorCraft 0.27.0, command-line tool and web version",
+  edition: "Checked December 2026 · VectorCraft 0.27.0, from its own guides",
   choice:
     "A free, open-source Illustrator alternative for Mac, Windows, Linux and the browser",
   reason:
@@ -27,6 +26,11 @@ export const vectorcraft: AppGuide = {
       caption: "Select the title to see its font and size on the right.",
       width: 2240,
       height: 1400,
+      credit: {
+        text: "Screenshot and Neon Drive artwork by the VectorCraft contributors (MIT)",
+        href: "https://github.com/storytold/vectorcraft/blob/v0.25.3/docs/images/shot-1-neon.png",
+        license: "/store-preview/apps/CREDITS.txt",
+      },
     },
   ],
   verdict: {
@@ -63,7 +67,7 @@ export const vectorcraft: AppGuide = {
     "Early users like how close VectorCraft feels to Illustrator. On its public bug list, people report crashes and drawing tablets that don't respond.",
   method: [
     [
-      "We checked .ai support with VectorCraft’s command-line tool. We haven’t tested gradient mesh or several artboards in one file.",
+      "What we say about VectorCraft’s .ai support comes from its makers’ documentation. We haven’t tested gradient mesh or several artboards in one file.",
     ],
   ],
   original: "illustrator",

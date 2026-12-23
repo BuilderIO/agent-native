@@ -95,6 +95,11 @@ export const illustratorAlternatives: AlternativesGuide = {
             "Open Layer 1 to see the lettering and shapes that make up the drawing.",
           width: 2240,
           height: 1400,
+          credit: {
+            text: "Screenshot and Live Blends artwork by the VectorCraft contributors (MIT)",
+            href: "https://github.com/storytold/vectorcraft/blob/v0.25.3/docs/images/shot-2-ribbons.png",
+            license: "/store-preview/apps/CREDITS.txt",
+          },
         },
       ],
       review: {
@@ -150,7 +155,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I use VectorCraft without installing it?",
-            a: "Yes. It has a browser version, and that’s where we took our pictures. For everyday work there are apps for Mac, Windows and Linux.",
+            a: "Yes. It has a browser version. For everyday work there are apps for Mac, Windows and Linux.",
             sources: [
               [
                 "VectorCraft’s project page",
@@ -172,6 +177,9 @@ export const illustratorAlternatives: AlternativesGuide = {
             "SVG-Edit puts the drawing tools on the left and the colors along the bottom.",
           width: 2560,
           height: 1600,
+          credit: {
+            text: "Our Tidal poster in SVG-Edit. Screenshot and artwork by Agent-Native.",
+          },
         },
       ],
       review: {
