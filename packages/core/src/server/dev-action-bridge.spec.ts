@@ -68,6 +68,34 @@ vi.mock("../scripts/db/query.js", () => ({
   runDbQuery: (...args: unknown[]) => mockRunDbQuery(...args),
 }));
 
+const mockForwardedDbScripts = vi.hoisted(() => ({
+  checkScoping: vi.fn(async (_args: string[]) => {}),
+  exec: vi.fn(async (_args: string[]) => {}),
+  patch: vi.fn(async (_args: string[]) => {}),
+  resetDevOwner: vi.fn(async (_args: string[]) => {}),
+  schema: vi.fn(async (_args: string[]) => {}),
+  wipeLeakedBuilderKeys: vi.fn(async (_args: string[]) => {}),
+}));
+vi.mock("../scripts/db/check-scoping.js", () => ({
+  default: (args: string[]) => mockForwardedDbScripts.checkScoping(args),
+}));
+vi.mock("../scripts/db/exec.js", () => ({
+  default: (args: string[]) => mockForwardedDbScripts.exec(args),
+}));
+vi.mock("../scripts/db/patch.js", () => ({
+  default: (args: string[]) => mockForwardedDbScripts.patch(args),
+}));
+vi.mock("../scripts/db/reset-dev-owner.js", () => ({
+  default: (args: string[]) => mockForwardedDbScripts.resetDevOwner(args),
+}));
+vi.mock("../scripts/db/schema.js", () => ({
+  default: (args: string[]) => mockForwardedDbScripts.schema(args),
+}));
+vi.mock("../scripts/db/wipe-leaked-builder-keys.js", () => ({
+  default: (args: string[]) =>
+    mockForwardedDbScripts.wipeLeakedBuilderKeys(args),
+}));
+
 const mockGetPgliteClient = vi.hoisted(() => vi.fn());
 const mockDrizzle = vi.hoisted(() => vi.fn());
 const mockMigrate = vi.hoisted(() => vi.fn());
@@ -97,6 +125,7 @@ import {
   DEV_ACTION_USER_HEADER,
   getDevActionToken,
   hashDatabaseKey,
+  isForwardedDevDbScript,
   isValidDevActionHandoffUrl,
   mountDevActionForwardRoute,
   mountDevDbMigrateForwardRoute,
@@ -313,12 +342,169 @@ describe("mountDevActionForwardRoute", () => {
     mockResolveDevUserEmail.mockReset();
     mockResolveDevUserEmail.mockResolvedValue(undefined);
     approvalAudit.mockClear();
+    for (const mockScript of Object.values(mockForwardedDbScripts)) {
+      mockScript.mockReset();
+      mockScript.mockResolvedValue(undefined);
+    }
   });
 
   afterEach(() => {
     vi.unstubAllEnvs();
     removeDevActionDiscoveryFile(tmpDir);
     fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  it("refuses forwarded db script argv with a --db override or non-string args", async () => {
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const handler = mountedHandler({});
+    for (const cliArgs of [
+      ["--db", "other"],
+      ["--format", "json", "--db=other"],
+      ["--sql", 1],
+    ]) {
+      const event = proxiedEvent({}, { name: "db-exec", cliArgs });
+      expect(await handler(event)).toEqual({
+        ok: false,
+        error: 'Action "db-exec" not found.',
+      });
+      expect(event._status).toBe(404);
+    }
+  });
+
+  it.each([undefined, "not-array", { sql: "select 1" }])(
+    "rejects forwarded db script cliArgs that are not string arrays (%j)",
+    async (cliArgs) => {
+      writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+      const handler = mountedHandler({});
+      const event = proxiedEvent({}, { name: "db-exec", cliArgs });
+
+      expect(await handler(event)).toEqual({
+        ok: false,
+        error: 'Action "db-exec" not found.',
+      });
+      expect(event._status).toBe(404);
+      expect(mockForwardedDbScripts.exec).not.toHaveBeenCalled();
+    },
+  );
+
+  it("does not forward database scripts when the dev server database is not PGlite", async () => {
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    vi.stubEnv("DATABASE_URL", "postgres://localhost/db");
+    const handler = mountedHandler({});
+    const event = proxiedEvent({}, { name: "db-exec", cliArgs: [] });
+
+    expect(await handler(event)).toEqual({
+      ok: false,
+      error: 'Action "db-exec" not found.',
+    });
+    expect(event._status).toBe(404);
+    expect(mockForwardedDbScripts.exec).not.toHaveBeenCalled();
+  });
+
+  it("runs a forwarded db script and restores the server exit code", async () => {
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const handler = mountedHandler({});
+    const previousExitCode = process.exitCode;
+    try {
+      process.exitCode = 7;
+      mockForwardedDbScripts.checkScoping.mockImplementationOnce(async () => {
+        console.log("denied");
+        process.exitCode = 2;
+      });
+
+      const response = await handler(
+        proxiedEvent(
+          {},
+          { name: "db-check-scoping", cliArgs: ["--format", "json"] },
+        ),
+      );
+
+      expect(response).toEqual({ ok: true, result: "denied", exitCode: 2 });
+      expect(mockForwardedDbScripts.checkScoping).toHaveBeenCalledWith([
+        "--format",
+        "json",
+      ]);
+      expect(process.exitCode).toBe(7);
+    } finally {
+      process.exitCode = previousExitCode;
+    }
+  });
+
+  it("runs every other forwarded db script with its cli args", async () => {
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const handler = mountedHandler({});
+    const cases: Array<[string, string[], ReturnType<typeof vi.fn>]> = [
+      ["db-exec", ["--sql", "select 1"], mockForwardedDbScripts.exec],
+      ["db-patch", ["--table", "notes"], mockForwardedDbScripts.patch],
+      [
+        "db-reset-dev-owner",
+        ["--to", "owner@example.test"],
+        mockForwardedDbScripts.resetDevOwner,
+      ],
+      ["db-schema", ["--format", "json"], mockForwardedDbScripts.schema],
+      [
+        "db-wipe-leaked-builder-keys",
+        [],
+        mockForwardedDbScripts.wipeLeakedBuilderKeys,
+      ],
+    ];
+
+    for (const [name, cliArgs, mockScript] of cases) {
+      const response = await handler(proxiedEvent({}, { name, cliArgs }));
+      expect(response).toMatchObject({ ok: true, exitCode: 0 });
+      expect(mockScript).toHaveBeenCalledWith(cliArgs);
+    }
+  });
+
+  it("propagates a script failure and keeps the forwarded queue usable", async () => {
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const handler = mountedHandler({});
+    mockForwardedDbScripts.exec.mockRejectedValueOnce(
+      new Error("script failed"),
+    );
+
+    const failedEvent = proxiedEvent({}, { name: "db-exec", cliArgs: [] });
+    await expect(handler(failedEvent)).resolves.toEqual({
+      ok: false,
+      error: "script failed",
+    });
+    expect(failedEvent._status).toBe(500);
+
+    const next = await handler(
+      proxiedEvent({}, { name: "db-patch", cliArgs: ["--table", "notes"] }),
+    );
+    expect(next).toMatchObject({ ok: true, exitCode: 0 });
+    expect(mockForwardedDbScripts.patch).toHaveBeenCalled();
+  });
+
+  it("runs an action registered under a forwarded db script name", async () => {
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const run = vi.fn(async () => "local");
+    const handler = mountedHandler({
+      "db-exec": defineAction({ schema: z.object({}).strict(), run }),
+    });
+
+    const response = await handler(
+      proxiedEvent({}, { name: "db-exec", input: {} }),
+    );
+
+    expect(response).toMatchObject({ ok: true, result: "local" });
+    expect(run).toHaveBeenCalledWith(
+      {},
+      expect.objectContaining({ caller: "cli" }),
+    );
+    expect(mockForwardedDbScripts.exec).not.toHaveBeenCalled();
+  });
+
+  it("detects forwarded db script names and rejects --db overrides", () => {
+    expect(isForwardedDevDbScript("db-exec", [])).toBe(true);
+    expect(
+      isForwardedDevDbScript("db-check-scoping", ["--format", "json"]),
+    ).toBe(true);
+    expect(isForwardedDevDbScript("db-schema", [])).toBe(true);
+    expect(isForwardedDevDbScript("db-query", [])).toBe(false);
+    expect(isForwardedDevDbScript("db-exec", ["--db", "other"])).toBe(false);
+    expect(isForwardedDevDbScript("db-exec", ["--db=other"])).toBe(false);
   });
 
   it("rejects with 401 on a production deploy, before checking the token", async () => {

@@ -381,7 +381,10 @@ export default defineEventHandler(async (event: H3Event) => {
           setResponseStatus(event, 404);
           return { error: "Not found" };
         }
-        if (footage.trashedAt || viewerCuts(footage.editsJson) !== "original") {
+        if (
+          footage.trashedAt ||
+          viewerCuts(footage.editsJson, footage.ownerEmail) !== "original"
+        ) {
           setResponseStatus(event, 404);
           return { error: "Not found" };
         }

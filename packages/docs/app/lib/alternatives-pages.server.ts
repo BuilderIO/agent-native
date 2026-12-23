@@ -62,7 +62,6 @@ import { compositorPsdNote } from "../components/store-site/store-file-fidelity"
 import { guideScore } from "../components/store-site/store-file-results";
 import {
   publisherScreens,
-  webScreens,
   interfaceReferences,
 } from "../components/store-site/store-interface-sources";
 import { isModIndexable } from "../components/store-site/store-mod-details";
@@ -134,6 +133,12 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
     // A page can list apps we never timed. The ones we did time still compare.
     const timed = names.filter((name) =>
       trial.runs.some(({ app }) => app === name),
+    );
+    lines.push(
+      ...timed.flatMap((name) => {
+        const note = trial.gradeNotes?.[name];
+        return note ? [note, ""] : [];
+      }),
     );
     const matched = matchedTasks(timed, trial);
     for (const { task, values } of matched) {
@@ -330,7 +335,6 @@ export function buildAlternativesPages(
         : [];
       const verdict =
         reading?.takeaway ?? (slug ? recommendationFor(slug) : undefined);
-      const web = sharedEntry(webScreens, slug);
       const publisher = sharedEntry(publisherScreens, slug);
       const reference = sharedEntry(interfaceReferences, slug);
       const desktop = sharedEntry(desktopSuites, slug);
@@ -513,11 +517,15 @@ export function buildAlternativesPages(
                   ? [
                       decision.overview,
                       "",
-                      capture(
-                        decision.canvas,
-                        decision.galleryPair?.app.src ?? shot.src,
-                      ),
-                      "",
+                      ...(shot
+                        ? [
+                            capture(
+                              decision.canvas,
+                              decision.galleryPair?.app.src ?? shot.src,
+                            ),
+                            "",
+                          ]
+                        : []),
                       capture(
                         decision.originalCanvas,
                         decision.galleryPair?.original.src ??
@@ -530,7 +538,6 @@ export function buildAlternativesPages(
                       "",
                     ]
                   : [
-                      ...(web ? [capture(web.caption, web.src), ""] : []),
                       ...(publisher
                         ? [
                             capture(

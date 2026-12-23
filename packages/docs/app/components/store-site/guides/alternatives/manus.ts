@@ -3,12 +3,12 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const manusAlternatives: AlternativesGuide = {
   slug: "manus",
-  lead: "Manus takes a job, such as researching fifty suppliers, and comes back with a finished report while you do something else. OpenClaw can take on the same kind of job on your own computer, with the AI model you choose. The app is free, but you become the person who sets it up and keeps an eye on it.",
+  lead: "Manus says it can keep working on a research job in the cloud while your laptop is closed. **OpenClaw** runs on a computer you choose, so you decide which machine stays on.",
   overview:
-    "**Manus shows you the finished work beside the files it made.** With the full version of OpenClaw, you can ask for something in a WhatsApp conversation and get the answer there. The version in the Agent-Native Store leaves chat apps out.",
+    "**Manus shows how to edit slides** before downloading a presentation. **OpenClaw’s guide explains how to schedule recurring work** on a computer you manage. The Agent-Native Store edition leaves out schedules and chat apps.",
   original: {
     intro:
-      "Manus is a hosted assistant that plans a job, works through it on its own cloud computer, and hands back something finished.",
+      "Manus is a hosted assistant. Its guide shows it planning a job and working through it on a cloud computer.",
     slides: [
       {
         src: "/store-preview/guides/manus/manus-result.webp",
@@ -38,16 +38,16 @@ export const manusAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Ask Manus for a market report or a pitch deck and it goes off to its own computer in the cloud. You can watch it open websites and build the thing, or leave and come back to something finished. It feels closer to hiring help than to chatting.",
+        "Manus’s guide shows how to watch its browser as it gathers material for a report. You can also leave and come back for the result.",
       good: [
-        "**You get a file, not advice.** Choose PowerPoint mode for your slides and you get a real PowerPoint file, with charts you can click into and edit.",
-        "**You can step in when it gets stuck.** If a website asks for a code or wants proof you’re human, Manus hands you its browser, then carries on.",
-        "**You don’t need to know how to code.** One reviewer, aged 70, says they built the system their company runs on in a couple of months.",
+        "**You can edit the numbers behind a chart.** Manus says the PowerPoint mode it introduced in beta keeps chart data in the slide deck.",
+        "**You can step in when it gets stuck.** Manus says you can take over its browser if a site asks for a code or a human check.",
+        "**A small charity built its own website.** Someone who helps the charity says the site it made with Manus saves time on day-to-day work.",
       ],
       bad: [
-        "**One request can eat a month’s credits.** Someone on a plan with 4,000 a month says a single change to their website used about 3,900.",
-        "**It doesn’t always listen.** One person says it kept misreading clear instructions, so they had to repeat the same task over and over. Another spent £500 and still didn’t get a website.",
-        "**It’s been a bumpy year.** Manus split from Meta in 2026, and some people had to back up their work and restore it to keep it.",
+        "**Try a small job first.** One person found that even simple tasks took too long and used too many credits.",
+        "**Check the references.** One person said Manus got some sources right, but others looked made up.",
+        "**Keep your own copies.** When Manus split from Meta in 2026, it told some users to back up their work and restore it to keep it.",
       ],
       quotes: [
         {
@@ -82,7 +82,7 @@ export const manusAlternatives: AlternativesGuide = {
   apps: {
     openclaw: {
       intro:
-        "OpenClaw is an open-source assistant that runs on your own computer or server and answers you in the chat apps you already use.",
+        "OpenClaw is an open-source assistant you run yourself. Its documentation lists WhatsApp among the chat apps supported by the full version.",
       slides: [
         {
           src: "/store-preview/guides/manus/openclaw-chat.webp",
@@ -102,39 +102,19 @@ export const manusAlternatives: AlternativesGuide = {
           width: 1728,
           height: 980,
         },
-        {
-          src: "/store-preview/guides/manus/openclaw-schedule.webp",
-          alt: "OpenClaw Automations page with a request called Weekly telescope news set to run each Monday",
-          caption: "OpenClaw keeps a weekly request ready to run.",
-          width: 2880,
-          height: 860,
-        },
-        {
-          src: "/store-preview/guides/manus/openclaw-access.webp",
-          alt: "OpenClaw permission menu with Read only, Ask me, Auto-review and Full access, which is marked as the default",
-          caption:
-            "OpenClaw starts on Full access. You can choose a stricter setting for each conversation.",
-          width: 1584,
-          height: 778,
-        },
-        {
-          src: "/store-preview/guides/manus/openclaw-skills.webp",
-          alt: "OpenClaw Skills page with search, categories and a list of installed add-ons on the left",
-          caption: "OpenClaw lists its installed skills and more you can add.",
-        },
       ],
       review: {
         intro:
-          "OpenClaw is the assistant you text. Set it up on a spare computer, connect it to WhatsApp or Telegram, and ask it to remember a birthday or check a website every Monday. Getting there takes some setup and some care, because it runs on your machine, with your files.",
+          "OpenClaw’s guide shows how to connect the full version to WhatsApp or Telegram and set permissions for each conversation.",
         good: [
-          "**It lives where you already talk.** Send a message from your phone, and the computer at home does the work.",
-          "**What it knows about you is yours.** Its memory is a set of files you can open and edit, and they come along if you change models.",
+          "**You can ask from your phone.** One person used OpenClaw to post a daily itinerary in a WhatsApp group on a trip.",
+          "**You can edit its memory.** One user keeps OpenClaw’s notes in files they can read, change and track over time.",
           "**Small chores can cost very little.** One person spent about $10 setting theirs up. It now runs their to-do lists and teaches them Chinese words for about 25 cents a week, on a low-cost model.",
         ],
         bad: [
-          "**A careless first day can be expensive.** One person’s first try with a top model cost about $500. Set a spending limit first.",
-          "**It begins with the run of your computer.** Until you choose “Ask me” or something stricter, it can use your files and run commands without checking.",
-          "**Big jobs can fall apart.** One person gave up because it couldn’t handle real work. Another says it got muddled about its own scheduled tasks.",
+          "**Model bills can add up quickly.** One person’s first try with a top model cost about $500. Set a spending limit first.",
+          "**Check its permissions before you start.** OpenClaw’s guide says even “Ask me” lets it change files in its working folder.",
+          "**Big jobs can fall apart.** One person who gave up says it struggled with real work and needed too much tinkering. Another says it got muddled about its own scheduled tasks.",
         ],
         quotes: [
           {
