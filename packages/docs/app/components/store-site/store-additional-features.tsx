@@ -70,5 +70,5 @@ const copy = {
   scope:
     "support comes from its published documentation and code. Feature names link to",
   method:
-    "The Features grade counts every row in the main list, and these extra features don’t change it. A row we couldn’t check is left out of that app’s grade. Select a status to check the alternative’s support.",
+    "The Features grade counts every row in the main list. These extra features can lower the app’s grade but never raise it. A row we couldn’t check can’t raise it either. Select a status to check the alternative’s support.",
 };

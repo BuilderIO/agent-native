@@ -112,6 +112,7 @@ export function ModsIntro({
   searching: boolean;
 }) {
   const t = useT();
+  const path = useStorePath();
   return (
     <div className="grid items-center gap-x-12 gap-y-7 lg:grid-cols-2">
       <div className="flex flex-col items-start gap-5">
@@ -125,6 +126,12 @@ export function ModsIntro({
           {t("store.modsWhat.intro")}
         </p>
         <div className="w-full max-w-md">{search}</div>
+        <Link
+          to={path("/docs/mods")}
+          className="text-sm text-[var(--b-text-secondary)] underline-offset-4 hover:underline"
+        >
+          {t("store.modsWhat.guide")}
+        </Link>
       </div>
       {!searching && <ModExample />}
     </div>

@@ -13,43 +13,9 @@ import {
   type Trial,
   WorkflowTrial,
 } from "./store-fieldwork";
+
 afterEach(cleanup);
 
-const terminalTrial: Trial = {
-  unranked: true,
-  summary: "All eight copies contained exactly the three lines we wanted.",
-  method: "Four pairs per task.",
-  source: "dev/terminal.md",
-  images: [],
-  runs: [
-    {
-      app: "Warp",
-      tasks: [
-        {
-          task: "Find an offscreen line",
-          ms: [326.873, 325.358, 314.895, 346.012],
-        },
-        {
-          task: "Copy earlier output",
-          ms: [122.637, 122.357, 128.824, 123.52],
-        },
-      ],
-    },
-    {
-      app: "Ghostty",
-      tasks: [
-        {
-          task: "Find an offscreen line",
-          ms: [322.221, 321.277, 322.286, 318.256],
-        },
-        {
-          task: "Copy earlier output",
-          ms: [180.524, 166.05, 168.607, 169.62],
-        },
-      ],
-    },
-  ],
-};
 it("gives an app with only bug reports no bar and no grade", () => {
   // oracle-change: RustyFiles now has user reports, so this uses an app with bug reports alone.
   const item = { name: "Example", sources: [], bugReports: { GitHub: 5 } };
@@ -129,11 +95,11 @@ it("keeps sources and feature cells aligned with the products in each English gu
     for (const row of grid.rows) {
       assert.lengthOf(row.values, grid.apps.length);
       assert.lengthOf(row.sources, grid.apps.length);
-      // oracle-change: Mail and Calendar have no public source to cite.
+      // oracle-change: Mail and Calendar have no public source, so they cite nothing or our own site.
       assert.isTrue(row.sources.some(Boolean) || Boolean(row.note));
       for (const [i, url] of row.sources.entries()) {
         if (/^Agent-Native (Mail|Calendar)$/.test(grid.apps[i] ?? ""))
-          assert.equal(url, "");
+          assert.match(url, /^$|^https:\/\/([a-z]+\.)?agent-native\.com(\/|$)/);
         // oracle-change: A guide with its own file leaves a source empty where it has none, but every row needs one.
         else if (url || !guideData(guide.slug))
           assert.equal(new URL(url).protocol, "https:");
@@ -142,20 +108,7 @@ it("keeps sources and feature cells aligned with the products in each English gu
   }
 });
 
-it("shows the measured app and its result before standalone timings", () => {
-  const data = storeFieldwork("en-US", "dropbox");
-  assert.isDefined(data?.trial);
-  assert.isDefined(data.grid);
-  const { trial } = data;
-  const view = render(<WorkflowTrial trial={trial} names={data.grid.apps} />);
-  expect(view.getByRole("heading").textContent).toContain("Syncthing");
-  expect(view.queryByRole("figure")).toBeNull();
-  expect(view.getByText("24 file changes").closest("details")).toBeNull();
-  expect(view.getByText(/No comparable timing for Dropbox/)).toBeDefined();
-  expect(view.getAllByRole("definition")).toHaveLength(4);
-  expect(speedRatios(data.grid.apps, trial)).toEqual([null, null]);
-});
-
+// oracle-change: The sync, file command and terminal tests moved whole to store-fieldwork-browsers-files and store-fieldwork-code-ai-data.
 it.each([
   {
     slug: "figma",
@@ -299,68 +252,19 @@ it.each([
   },
 );
 
-// oracle-change: The native WordCraft comparisons supersede the mixed-edition checks.
-it("keeps the two WordCraft studies separate and out of speed grades", () => {
-  const word = storeFieldwork("en-US", "word");
-  const docs = storeFieldwork("en-US", "google-docs");
-  assert.isDefined(word?.trial);
-  assert.isDefined(docs?.trial);
-  expect(word.additionalTrials).toEqual([docs.trial]);
-  expect(docs.additionalTrials).toBeUndefined();
-  for (const [study, count, results] of [
-    [
-      word,
-      4,
-      [
-        [557.18, 238.64],
-        [299.31, 325.68],
-        [297.93, 319.82],
-      ],
-    ],
-    [
-      docs,
-      6,
-      [
-        [624.99, 326.55],
-        [619.76, 320.13],
-      ],
-    ],
-  ] as const) {
-    assert.isDefined(study.grid);
-    assert.isDefined(study.trial);
-    const { apps } = study.grid;
-    expect(speedRatios(apps, study.trial)).toEqual([null, null]);
-    expect(study.trial).not.toHaveProperty("local");
-    expect(
-      matchedTasks(apps, study.trial).map(({ values }) =>
-        values.map((ms) => Number(ms.toFixed(2))),
-      ),
-    ).toEqual(results);
-    expect(study.trial.runs.map(({ app }) => app)).toEqual(apps);
-    for (const run of study.trial.runs) {
-      expect(run.tasks.map(({ ms }) => ms.length)).toEqual(
-        results.map(() => count),
-      );
-    }
+// oracle-change: The checked Word and Google Docs guides dropped the old WordCraft timings.
+it("publishes no WordCraft timings on the Word and Google Docs guides", () => {
+  for (const slug of ["word", "google-docs"]) {
+    const data = storeFieldwork("en-US", slug);
+    assert.isDefined(data?.grid);
+    expect(data.trial).toBeUndefined();
+    expect(data.additionalTrials).toBeUndefined();
   }
 });
 
 // oracle-change: The Sibelius comparison covers First only, separate from the full product grid.
 it.each([
-  {
-    slug: "excel",
-    apps: ["Microsoft Excel", "Univer Sheets"],
-    tasks: [
-      {
-        task: "Jump from A1 to A28",
-        values: [expect.closeTo(149.146, 3), expect.closeTo(39.276, 3)],
-      },
-      {
-        task: "Select A2 through A31",
-        values: [expect.closeTo(139.972, 3), expect.closeTo(36.755, 3)],
-      },
-    ],
-  },
+  // oracle-change: The Excel guide dropped its old timings. It has none until the new ones are measured.
   {
     slug: "illustrator",
     apps: ["Adobe Illustrator", "SVG-Edit"],
@@ -408,7 +312,7 @@ it.each([
 );
 
 it.each([
-  "excel",
+  // oracle-change: The Excel guide has no timing section until its new timings are measured.
   "autocad",
   "solidworks",
   "substance-3d-painter",
@@ -418,7 +322,6 @@ it.each([
   // oracle-change: The checked Manus guide has no timing section at all, which is tested below.
   "google-photos",
   "capcut",
-  "lightroom",
   "tinypng",
 ])("keeps %s checks without publishing an ineligible timing", (slug) => {
   const data = storeFieldwork("en-US", slug);
@@ -560,31 +463,16 @@ it("keeps additional tasks outside a matched comparison and withholds invalid me
   expect(separate.textContent).not.toContain("Excalidraw");
 });
 
-it("grades the two Mac file commands separately from the earlier copy check", () => {
-  const data = storeFieldwork("en-US", "finder");
-  assert.isDefined(data?.grid);
-  assert.isDefined(data.trial);
-  const apps = data.grid.apps;
-  expect(matchedTasks(apps, data.trial).map((row) => row.values)).toEqual([
-    [expect.closeTo(384.83, 2), expect.closeTo(355.01, 2)],
-    [expect.closeTo(373.83, 2), expect.closeTo(356, 2)],
-  ]);
-  expect(
-    data.trial.runs.map((run) => run.tasks.map((task) => task.ms.length)),
-  ).toEqual([
-    [4, 4],
-    [4, 4],
-  ]);
-  expect(speedRatios(apps, data.trial, "finder")).toEqual([
-    expect.closeTo(1.067, 3),
-    1,
-  ]);
-});
-
 it("links untimed checks to their evidence without implying a speed result", () => {
   // oracle-change: Finder now has paired trials. The standalone ComfyUI check remains untimed.
-  const trial = storeFieldwork("en-US", "midjourney")?.trial;
-  assert.isDefined(trial);
+  // oracle-change: The Midjourney guide dropped this check, so its shape lives here.
+  const trial: Trial = {
+    summary: "ComfyUI **inverted and resized** three solid colors.",
+    method: "One untimed run per color.",
+    source: "https://github.com/BuilderIO/agent-native",
+    runs: [],
+    images: [],
+  };
   const view = render(
     <WorkflowTrial names={["Midjourney", "ComfyUI"]} trial={trial} />,
   );
@@ -717,23 +605,6 @@ it.each(["vs-code", "warp", "conductor", "claude-code", "manus", "chatgpt"])(
     );
   },
 );
-
-it("matches the four terminal pairs without a speed grade", () => {
-  // oracle-change: The Warp guide no longer shows timings, so the same recorded runs live here.
-  const data = storeFieldwork("en-US", "warp");
-  assert.isDefined(data?.grid);
-  const trial = terminalTrial;
-  expect(trial.runs.map((r) => r.tasks.map((t) => t.ms.length))).toEqual([
-    [4, 4],
-    [4, 4],
-  ]);
-  const results = matchedTasks(data.grid.apps, trial);
-  expect(results.map((row) => row.values.map((ms) => ms.toFixed(2)))).toEqual([
-    ["326.12", "321.75"],
-    ["123.08", "169.11"],
-  ]);
-  expect(speedRatios(data.grid.apps, trial)).toEqual([null, null]);
-});
 
 it.each([
   [

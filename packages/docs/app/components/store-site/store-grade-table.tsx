@@ -1,10 +1,13 @@
+import { IconArrowDown } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
 import { options, prices } from "./store-comparison-sources";
 import type { App } from "./store-content";
+import { EvenIcon } from "./store-even-icon";
 import type { Fieldwork } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { Grade } from "./store-grade";
+import { GradeLink, type gradePanels } from "./store-grade-preview";
 import { validSeries } from "./store-performance-reading";
 import {
   appValues,
@@ -17,7 +20,6 @@ import {
   type ProductGrades,
   type RankingRows,
 } from "./store-scoring";
-import { AppIcon } from "./store-tiles";
 
 const copy = {
   app: "App",
@@ -30,6 +32,7 @@ const copy = {
   } as Record<string, string>,
 };
 
+type GradePanels = ReturnType<typeof gradePanels>;
 type Cell = GradeValue & { href: string };
 export type GradedProduct = {
   id?: string;
@@ -40,20 +43,6 @@ export type GradedProduct = {
   overall: number | null;
   cells: Cell[];
 };
-
-function appIcon(src: string) {
-  return (
-    <img
-      alt=""
-      src={src}
-      className="size-7 rounded-[22%] object-contain"
-      loading="lazy"
-      decoding="async"
-      width={28}
-      height={28}
-    />
-  );
-}
 
 export function originalGrades(
   name: string,
@@ -67,7 +56,7 @@ export function originalGrades(
     name,
     listed,
     href,
-    icon: appIcon(icon),
+    icon: <EvenIcon src={icon} size={28} rounded />,
     ...linked(originalValues(scores), [
       "matrix",
       "scoring",
@@ -98,7 +87,13 @@ export function appGrades(
     name: app.name,
     listed,
     href,
-    icon: <AppIcon app={app} size={28} />,
+    icon: (
+      <EvenIcon
+        src={"/store-preview/icons/" + app.icon}
+        size={28}
+        rounded={app.id === "immich"}
+      />
+    ),
     ...linked(appValues(row && guideScore(row)), [
       "matrix",
       row ? filesAnchor(row) : "scoring",
@@ -132,12 +127,18 @@ const plain = "text-xs leading-snug text-[var(--b-text-secondary)]";
 export function GradeTable({
   products,
   note: ownNote,
+  panels,
 }: {
   products: GradedProduct[];
   note?: string | undefined;
+  /** Adds a panel to every grade of a product. */
+  panels?: ((product: GradedProduct) => GradePanels) | undefined;
 }) {
   const coverage = gradeCoverage(products);
-  const { shown } = coverage;
+  const shown = gradeColumns.map(
+    (_, i) =>
+      i === 0 || products.some(({ cells }) => cells[i - 1]?.applies !== false),
+  );
   const note = ownNote ?? coverage.note;
   const labels = copy.columns.filter((_, i) => shown[i] ?? true);
   return (
@@ -171,7 +172,12 @@ export function GradeTable({
           </thead>
           <tbody>
             {products.map((product) => (
-              <Row key={product.name} product={product} shown={shown} />
+              <Row
+                key={product.name}
+                product={product}
+                shown={shown}
+                panels={panels?.(product)}
+              />
             ))}
           </tbody>
         </table>
@@ -190,7 +196,15 @@ const first =
 const line = " border-s border-s-[var(--b-border-subtle)]";
 const above = " border-t border-t-[var(--b-border-subtle)]";
 
-function Row({ product, shown }: { product: GradedProduct; shown: boolean[] }) {
+function Row({
+  product,
+  shown,
+  panels,
+}: {
+  product: GradedProduct;
+  shown: boolean[];
+  panels?: GradePanels | undefined;
+}) {
   const { id, name, listed, icon, href, overall, cells } = product;
   const price = prices[listed];
   const custom = options[listed]?.level;
@@ -206,9 +220,16 @@ function Row({ product, shown }: { product: GradedProduct; shown: boolean[] }) {
         className={"px-4 text-start font-medium " + first + above}
       >
         {href ? (
-          <a href={href} className={label}>
+          <a href={href} className={label + " group/app no-underline!"}>
             {icon}
-            {name}
+            <span className="underline-offset-4 group-hover/app:underline">
+              {name}
+            </span>
+            <IconArrowDown
+              size={15}
+              aria-hidden
+              className="-ms-1.5 text-[var(--b-text-secondary)] group-hover/app:text-[var(--b-text-primary)]"
+            />
           </a>
         ) : (
           <span className={label}>
@@ -221,12 +242,23 @@ function Row({ product, shown }: { product: GradedProduct; shown: boolean[] }) {
         if (!shown[i]) return [];
         const { value, href } = item;
         const text = gradeText(item);
+        const panel = panels?.find(({ label }) => label === copy.columns[i]);
+        const grade =
+          value == null ? (
+            <span className={plain}>{text}</span>
+          ) : (
+            <Grade value={value} />
+          );
         return (
           <td
             key={copy.columns[i]}
             className={"p-0" + above + (shown.indexOf(true) < i ? line : "")}
           >
-            {value == null && i ? (
+            {panel ? (
+              <GradeLink name={name} {...panel} side="bottom" className={cell}>
+                {grade}
+              </GradeLink>
+            ) : value == null && i ? (
               <span className={"flex h-14 items-center px-3 " + plain}>
                 {text}
               </span>
@@ -236,11 +268,7 @@ function Row({ product, shown }: { product: GradedProduct; shown: boolean[] }) {
                 className={cell}
                 aria-label={[name, copy.columns[i], text].join(" · ")}
               >
-                {value == null ? (
-                  <span className={plain}>{text}</span>
-                ) : (
-                  <Grade value={value} />
-                )}
+                {grade}
               </a>
             )}
           </td>

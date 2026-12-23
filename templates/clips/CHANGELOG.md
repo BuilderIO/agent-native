@@ -54,6 +54,7 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Fixed
 
+- The Google sign-in button now shows a loading spinner while sign-in is starting.
 - Recording recovery prompts stay clear of library controls.
 
 ## 2026-12-08

@@ -39,7 +39,15 @@ const monthLabel = (month: string, style: "long" | "short" = "long") =>
     timeZone: "UTC",
   });
 const [firstMonth = "", lastMonth = ""] = [months.at(0), months.at(-1)];
-export const activityPeriod = `${monthLabel(firstMonth)} to ${monthLabel(lastMonth)} ${lastMonth.slice(0, 4)}`;
+const periodFrom = (first: string) =>
+  (first === lastMonth
+    ? ""
+    : monthLabel(first) +
+      (first.slice(0, 4) === lastMonth.slice(0, 4)
+        ? ""
+        : " " + first.slice(0, 4)) +
+      " to ") + `${monthLabel(lastMonth)} ${lastMonth.slice(0, 4)}`;
+export const activityPeriod = periodFrom(firstMonth);
 
 function activity(name: string) {
   const project = projects.find((item) => item.name === name);
@@ -49,8 +57,18 @@ function activity(name: string) {
   if (stats.mirror) return;
   if (stats.commits.length !== months.length)
     throw new Error("Incomplete activity for " + project.repo);
+  // Leave out the months before the code existed. A new project starts at its
+  // first change, because its repository can be made before any code is in it.
+  const start =
+    stats.created.slice(0, 7) < firstMonth
+      ? 0
+      : stats.commits.findIndex(Boolean);
+  if (start < 0) return;
   return {
-    commits: stats.commits,
+    start,
+    labels: months.slice(start).map((month) => monthLabel(month, "short")),
+    period: periodFrom(months[start] ?? ""),
+    commits: stats.commits.slice(start),
     archived: stats.archived,
     scope: project.scope,
     url: "https://github.com/" + stats.repo,
@@ -77,23 +95,48 @@ export function newSince({ releases }: ProductDevelopment) {
   return `New: first released ${monthLabel(month)} ${month.slice(0, 4)}`;
 }
 
-export function releaseSummary({ score, releases }: ProductDevelopment) {
+const releaseNotes: Partial<Record<string, string>> = {
+  Photoshop:
+    "Adobe calls 27.11 its September release, but it came out on October 5.",
+};
+
+export function releaseSummary({ name, score, releases }: ProductDevelopment) {
   if (score === null || !releases)
     return releases?.unversioned
       ? "no numbered versions or dated notes, so not yet graded"
       : releases?.first && !releases.counted
         ? "no full month since its first release, so not yet graded"
         : "too few months we could check, so not yet graded";
-  const known = releases.counted - (releases.unknown ?? 0);
-  return `public releases in ${releases.released} of ${known} ${known === 1 ? "month" : "months"}`;
+  const { counted, released, unknown = 0, first } = releases;
+  const known = counted - unknown;
+  const every = released === known;
+  if (unknown)
+    return every
+      ? `a public release in all ${known} months we could check, out of the last ${counted}`
+      : `public releases in ${released} of the ${known} months we could check, out of the last ${counted}`;
+  if (counted >= 12 || !first) {
+    const note = releaseNotes[name];
+    return (
+      (every
+        ? `a public release in each of the last ${counted} months`
+        : `public releases in ${released} of the last ${counted} months`) +
+      (note ? ". " + note : "")
+    );
+  }
+  // The first, partial month never counts, so name the months that do.
+  const from = new Date(lastMonth + "-01T00:00:00Z");
+  from.setUTCMonth(from.getUTCMonth() - counted + 1);
+  const period = periodFrom(from.toISOString().slice(0, 7));
+  if (counted === 1)
+    return `${released ? "a" : "no"} public release in ${period}, its only full month so far`;
+  return every
+    ? `a public release in all ${counted} of its full months, ${period}`
+    : `public releases in ${released} of its ${counted} full months, ${period}`;
 }
 
 export function changesText({ changes }: ProductDevelopment) {
   return changes?.commits
-    .map(
-      (count, i) =>
-        `${monthLabel(months[i] ?? "", "short")} ${count.toLocaleString("en-US")}`,
-    )
+    .map((count, i) => `${changes.labels[i]} ${count.toLocaleString("en-US")}`)
     .join(", ");
 }
 
