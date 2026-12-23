@@ -257,7 +257,7 @@ index 0000000..a94df5a
 +        return Promise.resolve(false);
 +      const id = ++sequence;
 +      return new Promise((resolve) => {
-+        const timeout = setTimeout(() => {
++        const timeout = mention.handle === "connect-agent" ? undefined : setTimeout(() => {
 +          pending.delete(id);
 +          resolve(false);
 +        }, 30000);
