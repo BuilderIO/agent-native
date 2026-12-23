@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { pictureCredit } from "./guides/picture-credits";
+import { pictureFrame } from "./guides/picture-frames";
 import type { Credit } from "./guides/types";
 import { CreditLine } from "./store-guide-parts";
 import { Highlights } from "./store-highlights";
@@ -28,6 +29,7 @@ export function InterfaceGallery({
   const slide = slides.at(selected) ?? slides.at(0);
   if (!slide) return null;
   const attribution = pictureCredit(slide.src);
+  const { width, height, border } = pictureFrame(slide);
   return (
     <figure className="m-0 min-w-0">
       <a
@@ -41,11 +43,12 @@ export function InterfaceGallery({
           hero={Boolean(name)}
           referrerPolicy="no-referrer"
           alt={slide.alt}
-          width={slide.width}
-          height={slide.height}
+          width={width}
+          height={height}
           className={
             "w-full rounded-xl object-contain " +
-            (slide.width ? "h-auto" : "aspect-[8/5]") +
+            (width ? "h-auto" : "aspect-[8/5]") +
+            (border ? " border border-[var(--b-border-subtle)]" : "") +
             (attribution?.lightBackground ? " bg-white" : "")
           }
         />
