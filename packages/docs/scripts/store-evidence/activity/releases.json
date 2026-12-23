@@ -39,6 +39,12 @@
     "counted": 12,
     "released": 8
   },
+  "Agent-Native Clips": {
+    "source": "https://github.com/BuilderIO/agent-native/tree/main/templates/clips/changelog",
+    "first": "2026-04-17",
+    "counted": 7,
+    "released": 6
+  },
   "Agent-Native Design": {
     "source": "https://github.com/BuilderIO/agent-native/tree/main/templates/design/changelog",
     "first": "2026-04-27",
