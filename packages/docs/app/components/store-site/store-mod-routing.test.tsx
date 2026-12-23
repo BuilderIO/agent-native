@@ -6,8 +6,10 @@ import { afterEach, expect, it, vi } from "vitest";
 
 import sourceLock from "../../../../../mods/source-lock.json" with { type: "json" };
 import index from "../../../public/mods/index.json" with { type: "json" };
+import { socialCards } from "../../../scripts/social-cards";
 import deDE from "../../i18n/de-DE";
 import Detail, { loader, meta } from "../../routes/apps.mods.$slug";
+import { agentNativeSocialImageUrl } from "../../seo";
 import { canonicalPathForPath } from "../docs-seo";
 import { storeApps } from "./store-content";
 import { storeModMeta } from "./store-meta";
@@ -31,6 +33,16 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
 afterEach(cleanup);
 
 const site = "https://www.agent-native.com";
+const cards = new Map(
+  Array.from(socialCards("public"), (card) => [card.key, card]),
+);
+function cardFor(id: string) {
+  const card = cards.get("mods/" + id);
+  if (!card) throw new Error("Missing mod card " + id);
+  return card.pictures
+    ? site + "/store-preview/social/" + card.key + ".jpg?v=test"
+    : agentNativeSocialImageUrl(card.title, card.subtitle);
+}
 const { hasModDetail, isModIndexable, modDetail } = eligibility;
 const published = mods.filter(hasModDetail);
 it.each(published)(
@@ -72,14 +84,14 @@ it.each(published)(
         ),
       ).toBe(true);
       const head = meta({
-        loaderData: { mod },
+        loaderData: { mod, card: cardFor(mod.id) },
         matches: [],
         params: { slug: mod.id },
         location: router.state.location,
       });
       expect(head).toContainEqual({
         property: "og:image",
-        content: site + modDetail(mod)?.screenshot,
+        content: cardFor(mod.id),
       });
       expect(JSON.stringify(head)).not.toContain("unrelated");
       const link = screen.getByRole("link", {
@@ -153,7 +165,7 @@ it("keeps the SVG-Edit catalog guide accessible but out of search", () => {
   expect(pages.some((page) => page.path === storeModPath(svg))).toBe(false);
 });
 
-it("indexes only complete records and uses each original screenshot for sharing", () => {
+it("indexes only complete records and shares cards while retaining original screenshots in structured data", () => {
   const pages = buildStorePages(undefined).filter(
     (p) => p.path.startsWith("/apps/mods/") && p.path !== "/apps/mods/",
   );
@@ -171,15 +183,21 @@ it("indexes only complete records and uses each original screenshot for sharing"
   for (const mod of published) {
     const detail = modDetail(mod);
     if (!detail) throw new Error(mod.id);
-    const tags = storeModMeta(mod, undefined, true);
+    const tags = storeModMeta(mod, undefined, true, undefined, cardFor(mod.id));
     const path = "/apps/mods/" + mod.id + "/";
     expect(storeModMeta(mod, undefined, false)).toContainEqual({
       name: "robots",
       content: "noindex",
     });
     const image = site + detail.screenshot;
-    expect(tags).toContainEqual({ property: "og:image", content: image });
-    expect(tags).toContainEqual({ name: "twitter:image", content: image });
+    expect(tags).toContainEqual({
+      property: "og:image",
+      content: cardFor(mod.id),
+    });
+    expect(tags).toContainEqual({
+      name: "twitter:image",
+      content: cardFor(mod.id),
+    });
     const indexable = isModIndexable(mod);
     expect(
       tags.filter((tag) => "name" in tag && tag.name === "robots"),
@@ -288,11 +306,11 @@ it("publishes an eligible record in the sitemap input, both related mirrors and 
     pages.find((page) => page.path === "/apps/store/figcraft/")?.markdown,
   ).toContain("](/apps/alternatives/figma/)");
   expect(buildStorePages("false")).toEqual([]);
-  const tags = storeModMeta(mod, "de-de", true, deDE.store);
+  const tags = storeModMeta(mod, "de-de", true, deDE.store, cardFor(mod.id));
   expect(tags).toContainEqual(
     expect.objectContaining({
       property: "og:image:alt",
-      content: deDE.store.modImages.figcraft.after,
+      content: storeModPage(mod, deDE.store).name,
     }),
   );
   expect(tags).toContainEqual(

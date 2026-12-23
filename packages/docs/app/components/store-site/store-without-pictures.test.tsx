@@ -89,9 +89,9 @@ const part = (html: string, id: string) =>
 /** Everything above the grades. */
 const heading = (html: string) => html.split("<table").at(0);
 
-function head(review: AppGuide) {
+function head(review: AppGuide, card?: string) {
   const tags = meta({
-    loaderData: reviewReport(review) as Parameters<
+    loaderData: { ...reviewReport(review), card } as Parameters<
       typeof meta
     >[0]["loaderData"],
     matches: [],
@@ -212,15 +212,17 @@ it("borrows no Store screenshot on a translated guide either", async () => {
   expect(used(await guide("typora", "fr-fr"))).not.toEqual([]);
 });
 
-it("shares a review without a window with the site’s default card", () => {
+it("shares a review with its card, or the site’s default until the cards are built", () => {
   const none = head(bare("zettlr"));
   expect(none.content("og:image")).toEqual([DEFAULT_SOCIAL_IMAGE]);
   expect(none.content("og:image:alt")).toHaveLength(1);
   expect(none.data).not.toContain('"image":');
   const review = published.find(({ id }) => id === "zettlr");
   assert(review?.window);
-  const own = head(review);
-  expect(own.content("og:image")).toEqual([SITE_URL + review.window.src]);
-  expect(own.content("og:image:alt")).toEqual([review.window.alt]);
+  const card = SITE_URL + "/store-preview/social/reviews/zettlr.jpg?v=test";
+  const own = head(review, card);
+  // oracle-change: Reviews share their generated card. The window stays in structured data.
+  expect(own.content("og:image")).toEqual([card]);
+  expect(own.content("og:image:alt")).toEqual([review.title]);
   expect(own.data).toContain('"image":"' + SITE_URL + review.window.src);
 });

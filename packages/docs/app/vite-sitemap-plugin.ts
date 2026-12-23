@@ -609,6 +609,13 @@ ${enUS.store.title} ${enUS.store.tagline}
       lastmod: gitLastmod(path.resolve(rootDir, "app/routes/_index.tsx")),
     },
     {
+      path: "/framework/",
+      title: `${enUS.homepage.hero.title} · Agent-Native`,
+      description: enUS.store.framework,
+      markdown: `# ${enUS.homepage.hero.title}\n\n${enUS.homepage.hero.bodyLine1}\n`,
+      lastmod: gitLastmod(path.resolve(rootDir, "app/routes/framework.tsx")),
+    },
+    {
       path: sitePathForLocale("/download"),
       title: "Download Agent-Native",
       description: "Download the Agent-Native desktop app.",

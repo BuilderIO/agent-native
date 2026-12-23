@@ -8,6 +8,7 @@ import {
   sitePathForLocale,
 } from "../components/docs-locale";
 import { ArticlesList } from "../components/site-content/articles";
+import enUS from "../i18n/en-US";
 import { articlesListCopy } from "../lib/articles-copy.server";
 import { siteContentMeta, localeAlternates } from "../lib/site-content-seo";
 import { articlesPageData } from "./articles._index";
@@ -48,6 +49,9 @@ export const meta = ({
           `${ARTICLES_BASE}/page/${content.page}`,
           "website",
           params?.locale,
+          undefined,
+          undefined,
+          enUS.siteContent.articles,
         ),
         ...localeAlternates(
           `${ARTICLES_BASE}/page/${content.page}/`,

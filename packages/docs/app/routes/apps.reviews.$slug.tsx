@@ -9,8 +9,14 @@ import { reviewFor } from "../components/store-site/guides";
 import { makerWindows } from "../components/store-site/guides/maker-windows";
 import { StoreReview } from "../components/store-site/store-review";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
+import { socialCard } from "../lib/social-card.server";
 import { reviewReport } from "../lib/store-review.server";
-import { DEFAULT_SOCIAL_IMAGE, SITE_URL, withDefaultSocialImage } from "../seo";
+import {
+  DEFAULT_SOCIAL_IMAGE,
+  SITE_URL,
+  storeSocialImageMeta,
+  withDefaultSocialImage,
+} from "../seo";
 
 export function loader({
   params,
@@ -19,7 +25,7 @@ export function loader({
   const review = reviewFor(params.slug);
   if (!review || !storeRequestEnabled(request))
     return data(null, { status: 404 });
-  return reviewReport(review);
+  return { ...reviewReport(review), card: socialCard(review.path) };
 }
 
 export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
@@ -34,12 +40,7 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
     { property: "og:type", content: "article" },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
-    ...(window && !useDefault
-      ? [
-          { property: "og:image", content: SITE_URL + window.src },
-          { property: "og:image:alt", content: window.alt },
-        ]
-      : []),
+    ...storeSocialImageMeta(loaderData.card, title),
     {
       tagName: "link",
       rel: "alternate",
