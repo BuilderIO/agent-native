@@ -18,22 +18,16 @@ export const superhuman: GuideData = {
       {
         id: "phone",
         name: "Phone app",
-        values: ["verified", "unknown"],
-        note: "Superhuman has iPhone and Android apps. We haven’t confirmed this in Agent-Native Mail yet.",
-        sources: [
-          "https://help.superhuman.com/hc/en-us/articles/46005778798605-Download-Superhuman-Mail",
-          "",
-        ],
+        values: ["unknown", "unknown"],
+        note: "We haven’t confirmed this for either app yet.",
+        sources: ["", ""],
       },
       {
         id: "desktop",
         name: "Desktop app",
-        values: ["verified", "partial"],
-        note: "Superhuman has Mac and Windows apps. Agent-Native Mail opens inside the Agent-Native desktop app instead of having one to itself.",
-        sources: [
-          "https://help.superhuman.com/hc/en-us/articles/46005778798605-Download-Superhuman-Mail",
-          "https://www.agent-native.com/apps/mail/",
-        ],
+        values: ["unknown", "partial"],
+        note: "Agent-Native Mail opens inside the Agent-Native desktop app instead of having one to itself.",
+        sources: ["", "https://www.agent-native.com/apps/mail/"],
       },
       {
         id: "summaries",
@@ -71,12 +65,9 @@ export const superhuman: GuideData = {
       {
         id: "accounts",
         name: "All your accounts in one inbox",
-        values: ["missing", "unknown"],
-        note: "You switch between accounts in Superhuman, which suggests keeping a tab open for each. Agent-Native Mail’s menu offers to add another account, but we haven’t tried it with two.",
-        sources: [
-          "https://help.superhuman.com/hc/en-us/articles/46005722297229-Unified-Inbox-Workaround",
-          "",
-        ],
+        values: ["unknown", "unknown"],
+        note: "Agent-Native Mail’s menu offers to add another account, but we haven’t tried it with two.",
+        sources: ["", ""],
       },
       {
         id: "split",
@@ -93,7 +84,10 @@ export const superhuman: GuideData = {
         name: "Clear mail from the keyboard",
         values: ["verified", "verified"],
         note: "In Agent-Native Mail, J and K move through the list, R replies and E archives.",
-        sources: ["https://superhuman.com/mail", ""],
+        sources: [
+          "https://help.superhuman.com/hc/en-us/articles/46005701270541-Keyboard-Shortcuts-in-Superhuman-Mail",
+          "",
+        ],
         tested: [1],
       },
       {
@@ -224,7 +218,7 @@ export const superhuman: GuideData = {
     ],
   ],
   takeaway:
-    "**Try Agent-Native Mail if you use Gmail and mostly pay Superhuman for snoozing, keyboard shortcuts and split tabs.** Check that your tabs catch the right messages before you cancel. Keep Superhuman if you use Microsoft 365 mail, rely on its phone apps or want the replies its Business plan drafts for you.",
+    "**Try Agent-Native Mail if you use Gmail and mostly pay Superhuman for snoozing, keyboard shortcuts and split tabs.** Check that your tabs catch the right messages before you cancel. Keep Superhuman if you use Microsoft 365 mail or want the replies its Business plan drafts for you.",
   method:
-    "Superhuman’s answers come from its plans and help pages, and we haven’t used it. We used the web version of Agent-Native Mail on December 22, 2026, in one browser with one test account, and only sent messages to that same account. Its split tabs come from our published picture. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade Agent-Native Mail’s features yet. We make Agent-Native Mail. Compatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.",
+    "Superhuman’s answers come from its plans and help pages, and we haven’t used it. We used the web version of Agent-Native Mail on December 22, 2026, in one browser with one test account, and only sent messages to that same account. Its split tabs come from our published picture. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade either app’s features yet. We make Agent-Native Mail. Compatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.",
 };
