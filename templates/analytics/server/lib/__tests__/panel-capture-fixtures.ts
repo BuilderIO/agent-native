@@ -1,3 +1,4 @@
+import { APP_SERIES_COLORS } from "@agent-native/toolkit/dashboard/tokens/app-series-colors";
 import { beforeEach, vi } from "vitest";
 
 export const mocks = {
@@ -53,7 +54,11 @@ export const SIGNUPS = {
   chartType: "line",
   width: 2,
   sql: "SELECT week, signups FROM t WHERE r = '{{timeRange}}'",
-  config: { xKey: "week", yKey: "signups" },
+  config: {
+    xKey: "week",
+    yKey: "signups",
+    colors: [APP_SERIES_COLORS.analytics],
+  },
 };
 
 export function dashboard(

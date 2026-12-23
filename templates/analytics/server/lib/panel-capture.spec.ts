@@ -1,4 +1,5 @@
 import { analyticsPanelCaptureSchema } from "@agent-native/core/shared";
+import { APP_SERIES_COLORS } from "@agent-native/toolkit/dashboard/tokens/app-series-colors";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -44,7 +45,11 @@ describe("captureDashboardPanel", () => {
       },
       filters: { timeRange: "90d" },
       filterSummary: "Range: Last 90 days",
-      chart: { xKey: "week", yKey: "signups" },
+      chart: {
+        xKey: "week",
+        yKey: "signups",
+        colors: [APP_SERIES_COLORS.analytics],
+      },
       columns: ["week", "signups"],
       truncated: false,
       capturedAt: "2026-11-07T17:00:00.000Z",
