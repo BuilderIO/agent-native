@@ -158,44 +158,59 @@ describe("application-state handlers", () => {
     });
   });
 
-  it("applies the request filter to normalized keys without changing other requests", async () => {
-    const value = { example: true };
-    const filter = vi.fn(
-      (_session: string, key: string, _value: unknown) => key !== "restricted",
-    );
-    const context = { [APP_STATE_READ_FILTER_CONTEXT_KEY]: filter };
-    mockAppStateGet.mockResolvedValue(value);
-    mockAppStateGetManyEntries.mockResolvedValue([
-      { key: "restricted", value },
-      { key: "navigation", value },
-    ]);
-    const single = { _params: { key: "restric!ted" } };
-    const batch = { _query: { keys: ["restric!ted,navigation", "missing"] } };
-    await expect(
-      Promise.all([
-        getState({ ...single, context }),
-        getStateMany({ ...batch, context }),
-        getState(single),
-        getStateMany(batch),
-      ]),
-    ).resolves.toEqual([
-      null,
-      { values: { navigation: value }, missing: ["restricted", "missing"] },
-      value,
-      {
-        values: { restricted: value, navigation: value },
-        missing: ["missing"],
-      },
-    ]);
-    expect(filter).toHaveBeenCalledWith(
-      "user@example.com",
-      "restricted",
-      value,
-    );
-    expect(filter).toHaveBeenCalledTimes(3);
-    expect(mockAppStatePut).not.toHaveBeenCalled();
-    expect(mockAppStateDelete).not.toHaveBeenCalled();
-  });
+  it.each([null, "team"])(
+    "applies the request filter to normalized keys without changing other requests (org %s)",
+    async (orgId) => {
+      mockGetOrgContext.mockResolvedValue({ orgId });
+      const storageSession = scopeAppStateSessionId("user@example.com", orgId);
+      const value = { example: true };
+      const filter = vi.fn(
+        (_session: string, key: string, _value: unknown) =>
+          key !== "restricted",
+      );
+      const context = { [APP_STATE_READ_FILTER_CONTEXT_KEY]: filter };
+      mockAppStateGet.mockResolvedValue(value);
+      mockAppStateGetManyEntries.mockResolvedValue([
+        { key: "restricted", value },
+        { key: "navigation", value },
+      ]);
+      const single = { _params: { key: "restric!ted" } };
+      const batch = { _query: { keys: ["restric!ted,navigation", "missing"] } };
+      await expect(
+        Promise.all([
+          getState({ ...single, context }),
+          getStateMany({ ...batch, context }),
+          getState(single),
+          getStateMany(batch),
+        ]),
+      ).resolves.toEqual([
+        null,
+        { values: { navigation: value }, missing: ["restricted", "missing"] },
+        value,
+        {
+          values: { restricted: value, navigation: value },
+          missing: ["missing"],
+        },
+      ]);
+      expect(filter).toHaveBeenCalledWith(
+        "user@example.com",
+        "restricted",
+        value,
+      );
+      expect(filter).toHaveBeenCalledTimes(3);
+      expect(mockAppStateGet).toHaveBeenCalledWith(
+        storageSession,
+        "restricted",
+      );
+      expect(mockAppStateGetManyEntries).toHaveBeenCalledWith(storageSession, [
+        "restricted",
+        "navigation",
+        "missing",
+      ]);
+      expect(mockAppStatePut).not.toHaveBeenCalled();
+      expect(mockAppStateDelete).not.toHaveBeenCalled();
+    },
+  );
 
   describe("getState", () => {
     it("returns state value when found", async () => {

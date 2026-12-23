@@ -47,12 +47,12 @@ export const APP_STATE_READ_FILTER_CONTEXT_KEY =
   "agentNativeAppStateReadFilter";
 
 export type AppStateReadFilter = (
-  sessionId: string,
+  identity: string,
   storageKey: string,
   value: unknown,
 ) => boolean | Promise<boolean>;
 
-async function getSessionId(event: H3Event): Promise<string> {
+async function getStateSession(event: H3Event) {
   const { getSession } = await import("../server/auth.js");
   const session = await getSession(event);
   const anonymousOwner = event.context?.[
@@ -65,7 +65,17 @@ async function getSessionId(event: H3Event): Promise<string> {
       statusMessage: "Unauthenticated",
     });
   }
-  return appStateSessionIdForUser(identity, await resolveAppStateOrgId(event));
+  return {
+    identity,
+    sessionId: appStateSessionIdForUser(
+      identity,
+      await resolveAppStateOrgId(event),
+    ),
+  };
+}
+
+async function getSessionId(event: H3Event): Promise<string> {
+  return (await getStateSession(event)).sessionId;
 }
 
 /** Resolve the authenticated request's storage scope before entering a nested context. */
@@ -168,14 +178,14 @@ function stateReadFilter(
 }
 
 export const getState = defineEventHandler(async (event: H3Event) => {
-  const sessionId = await getSessionId(event);
+  const { identity, sessionId } = await getStateSession(event);
   const key = requestScopedKey(
     safeKey(String(getRouterParam(event, "key"))),
     event,
   );
   const value = await appStateGet(sessionId, key);
   const filter = stateReadFilter(event.context);
-  if (filter && value != null && !(await filter(sessionId, key, value)))
+  if (filter && value != null && !(await filter(identity, key, value)))
     return null;
   return value ?? null;
 });
@@ -183,7 +193,7 @@ export const getState = defineEventHandler(async (event: H3Event) => {
 export const MAX_APP_STATE_BATCH_KEYS = 100;
 
 export const getStateMany = defineEventHandler(async (event: H3Event) => {
-  const sessionId = await getSessionId(event);
+  const { identity, sessionId } = await getStateSession(event);
   const raw = getQuery(event).keys;
   const requested = [
     ...new Set(
@@ -213,7 +223,7 @@ export const getStateMany = defineEventHandler(async (event: H3Event) => {
   const filter = stateReadFilter(event.context);
   const entriesByKey = new Map<string, unknown>();
   for (const entry of entries) {
-    if (!filter || (await filter(sessionId, entry.key, entry.value))) {
+    if (!filter || (await filter(identity, entry.key, entry.value))) {
       entriesByKey.set(entry.key, entry.value);
     }
   }
