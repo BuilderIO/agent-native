@@ -22,10 +22,4 @@ export const designcraftHighlights: ReviewQuote[] = [
     source: "Hacker News, 2026",
     url: "https://news.ycombinator.com/item?id=50053116",
   },
-  {
-    kind: "bad",
-    text: "…I open a very simple IDML file as a test and every single time it fails to generate a useable file…",
-    source: "Bluesky, 2026",
-    url: "https://bsky.app/profile/adamjury.com/post/3mylco4i6ns23",
-  },
 ];

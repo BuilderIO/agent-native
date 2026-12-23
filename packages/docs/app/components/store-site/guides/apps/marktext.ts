@@ -228,14 +228,9 @@ export const marktext: AppGuide = {
   reports: [
     {
       name: "MarkText",
-      love: "**People like how little there is on MarkText’s page**, and that the finished text is right where they type. Some chose it because it’s open source.",
+      love: "**People like seeing the finished text right where they type.** Some chose it because it’s open source.",
       miss: "**Where MarkText puts pictures has annoyed a couple of people.** Someone else wants MarkText on Android. The older complaint that nobody was updating it no longer holds.",
       quotes: [
-        {
-          text: "no hassle at all, no ribbons or lots of visible features, just your text",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/xalinai.bsky.social/post/3n45dq74ahk2r",
-        },
         {
           text: "I switch between VS Code and MarkText. It does the job perfectly.",
           source: "Hacker News, 2025",

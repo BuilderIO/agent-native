@@ -1,6 +1,6 @@
 # ChatGPT · Community feedback
 
-This earlier sample is archived. None of these comments count toward the current grade. See the [current counts by source](../community/december/feedback-counts.json).
+Several people used ChatGPT to plan trips, outline fiction or study papers. Some built working software in Canvas, while others had to correct invented functions or syntax errors. Long conversations could slow down, and people had trouble finding old chats in a crowded sidebar.
 
 [How we selected reports](README.md#community-feedback)
 

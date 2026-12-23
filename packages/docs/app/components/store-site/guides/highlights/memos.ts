@@ -22,10 +22,4 @@ export const memosHighlights: ReviewQuote[] = [
     source: "Bluesky, 2025",
     url: "https://bsky.app/profile/mark.mastodon.fixermark.com.ap.brid.gy/post/3li5bi4xapkx2",
   },
-  {
-    kind: "bad",
-    text: "I have begun using usememos.com at work and it is good but not as easily hackable as I had hoped.",
-    source: "Bluesky, 2026",
-    url: "https://bsky.app/profile/scavamungus.bsky.social/post/3mjidecgsis2y",
-  },
 ];

@@ -51,9 +51,9 @@ export const conductorAlternatives: AlternativesGuide = {
         },
         {
           kind: "good",
-          text: "Seems pretty great so far and has a really nice UI/UX for creating PRs.",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/marclittlemore.com/post/3m7slwmlsg42f",
+          text: "They basically took 90% of the friction out of working with and using worktrees.",
+          source: "Hacker News, 2026",
+          url: "https://news.ycombinator.com/item?id=50370861",
         },
         {
           kind: "bad",
