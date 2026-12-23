@@ -5118,6 +5118,127 @@ describe("createAgentNativeAgentKitTransport", () => {
       await transport.dispose();
     });
 
+    it.each(["original", "optimized"])(
+      "preserves the durable %s image mapping through reload and explicit Continue",
+      async (kind) => {
+        const threadId = "thread-lease-durable";
+        const at = "2026-10-01T00:00:00.000Z";
+        const transport = threadServer({}, threadId);
+        const object = new URL(
+          "https://cdn.builder.io/o/synthetic-fixture.png",
+        );
+        object.searchParams.set("alt", "media");
+        object.searchParams.set("token", "synthetic-test-only");
+        const referenceUrl =
+          kind === "original"
+            ? object.href
+            : "https://files.example.test/original.png";
+        const url =
+          kind === "optimized"
+            ? object.href
+            : "https://files.example.test/optimized.png";
+        const image = {
+          type: "image",
+          name: "chart.png",
+          contentType: "image/png",
+          url,
+          referenceUrl,
+        };
+        const continueRun = vi.fn(async () => ({ runId: "successor" }));
+        const client = new AgentKitClient({
+          transport: {
+            ...transport,
+            getThreadSnapshot: async () => {
+              const snapshot = await transport.getThreadSnapshot?.({
+                threadId,
+              });
+              if (!snapshot) throw new Error("Expected the saved prompt");
+              return {
+                ...snapshot,
+                activeRunIds: [],
+                runs: [
+                  {
+                    id: "run-original",
+                    threadId,
+                    status: "failed",
+                    startedAt: at,
+                    lastSequence: 1,
+                    error: {
+                      code: "aborted_execution_lease_lost",
+                      message: "Interrupted",
+                      retryable: false,
+                    },
+                  },
+                ],
+              };
+            },
+            continueRun,
+            async *subscribeToRun({ runId }) {
+              yield {
+                id: "event",
+                threadId,
+                runId,
+                sequence: 1,
+                occurredAt: at,
+                type: "run.completed",
+              };
+            },
+          },
+        });
+        try {
+          await transport.persistThreadSnapshot?.({
+            threadId,
+            snapshot: {
+              id: threadId,
+              createdAt: at,
+              updatedAt: at,
+              messages: [
+                {
+                  id: "source",
+                  role: "user",
+                  parts: [
+                    {
+                      type: "file",
+                      name: image.name,
+                      mediaType: image.contentType,
+                      url: referenceUrl,
+                    },
+                  ],
+                  metadata: {
+                    custom: {
+                      submittedRunId: "run-original",
+                      agentNativeRetryRequestAttachments: [image],
+                    },
+                  },
+                },
+              ],
+            },
+          });
+          await client.loadThread(threadId);
+          expect(continueRun).not.toHaveBeenCalled();
+          await client.continueRun(threadId, "run-original");
+          expect(continueRun).toHaveBeenCalledOnce();
+          expect(continueRun).toHaveBeenCalledWith(
+            {
+              threadId,
+              runId: "run-original",
+              attachments: [
+                {
+                  type: "file",
+                  name: image.name,
+                  url,
+                  mediaType: image.contentType,
+                },
+              ],
+            },
+            expect.anything(),
+          );
+        } finally {
+          await client.shutdown();
+        }
+      },
+    );
+
     it("marks a single inline optimized image unavailable after reloading its durable original", async () => {
       const threadId = "thread-lease-optimized";
       const transport = threadServer({}, threadId);

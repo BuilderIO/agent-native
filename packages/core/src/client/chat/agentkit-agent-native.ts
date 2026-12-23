@@ -40,6 +40,7 @@ import {
   createCapabilityUnsupportedError,
   agentEventSequenceEnd,
   isAgentKitProtocolVersion,
+  isPersistableAttachmentUrl,
   negotiateAgentKitProtocolVersion,
   AgentProtocolValidationError,
   parseAgentEvent,
@@ -2238,26 +2239,14 @@ function assistantMessageIdsByRun(
 }
 
 function persistedFileUrl(url?: string): string | undefined {
+  // Keep the exact spelling used by persistableFilePart for unique matching.
   if (
-    !url ||
-    /[\u0000-\u0020\u007f]/.test(url) ||
-    /[?#]/.test(url) ||
-    !URL.canParse(url)
-  ) {
+    !isPersistableAttachmentUrl(url) ||
+    /[\u0000-\u0020\u007f#]/.test(url) ||
+    url.endsWith("?")
+  )
     return undefined;
-  }
-  const parsed = new URL(url);
-  if (
-    parsed.protocol !== "https:" ||
-    !parsed.hostname ||
-    parsed.username ||
-    parsed.password ||
-    parsed.search ||
-    parsed.hash
-  ) {
-    return undefined;
-  }
-  return parsed.href;
+  return url;
 }
 
 function persistedRetryRequestAttachments(value: unknown): Array<{
@@ -2802,8 +2791,14 @@ function persistedMessageMetadata(
       (!Array.isArray(requestImages) ||
         requestImages.length !== retryRequestAttachments.length ||
         requestImages.some((image) => {
-          const url = asRecord(image)?.url;
-          return typeof url !== "string" || !persistedFileUrl(url);
+          const item = asRecord(image);
+          return (
+            typeof item?.url !== "string" ||
+            !persistedFileUrl(item.url) ||
+            (item.referenceUrl !== undefined &&
+              (typeof item.referenceUrl !== "string" ||
+                !persistedFileUrl(item.referenceUrl)))
+          );
         }))) ||
     message.parts.some((part) => {
       if (part.type !== "file") return false;
