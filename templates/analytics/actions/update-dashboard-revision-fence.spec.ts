@@ -358,12 +358,12 @@ describe("update-dashboard saves that outlive their read", () => {
       },
     );
 
-    it("refuses a frontend claim without a verified UI capability", async () => {
+    it("requires a revision even for a frontend request with verified UI provenance", async () => {
       save(dashboard(panel("a")));
       const before = structuredClone(row);
       await expect(
         runWithRequestContext(
-          { appPageRequest: true, provenUiRequest: false },
+          { appPageRequest: true, provenUiRequest: true },
           () =>
             updateDashboard.run(
               { dashboardId: "growth", ops: retitleFirst },
@@ -378,30 +378,6 @@ describe("update-dashboard saves that outlive their read", () => {
         statusCode: 400,
       });
       expect(row).toEqual(before);
-    });
-
-    it("re-reads and reapplies an in-app edit when another writer lands during verification", async () => {
-      save(dashboard(panel("a")));
-      mocks.dryRunQuery.mockImplementationOnce(async () => {
-        save(concurrent());
-        return null;
-      });
-
-      const saved = await runWithRequestContext({ provenUiRequest: true }, () =>
-        updateDashboard.run(
-          {
-            dashboardId: "growth",
-            ops: retitleFirst,
-          },
-          frontend,
-        ),
-      );
-
-      expect(saved).toMatchObject({ saved: true });
-      expect(panelIds()).toEqual(["a", "added-elsewhere"]);
-      expect((stored().config.panels as Array<{ sql: string }>)[0].sql).toBe(
-        "SELECT week, app, n FROM t2",
-      );
     });
   });
 
