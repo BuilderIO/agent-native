@@ -112,7 +112,7 @@ export const pitch: GuideData = {
         id: "powerpoint-export",
         name: "Export to PowerPoint",
         values: ["partial", "partial"],
-        note: "Pitch needs a paid plan, so check that Plus includes it. Open Slide’s release notes describe editable text, but users report losing animations.",
+        note: "Pitch needs a paid plan, so check that Plus includes it. Open Slide’s release notes describe editable text, but two users report losing animations.",
         sources: [
           "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",
           "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/lib/export-pptx.ts#L43-L183",
@@ -151,7 +151,7 @@ export const pitch: GuideData = {
     {
       name: "Open Slide",
       love: "Developers praise **Open Slide’s PDF export** and the idea behind it.",
-      miss: "People report **animations lost on the way to PowerPoint**, and tables that are hard to edit there. The reports we quote come from Open Slide’s public issue list, where people go when something breaks.",
+      miss: "Two people report **animations lost on the way to PowerPoint**, and another says tables are hard to edit there. The reports we quote come from Open Slide’s public issue list, where people go when something breaks.",
       quotes: [
         {
           text: "Hello, thanks for this great slide framework.",

@@ -68,6 +68,11 @@ export const designcraft: AppGuide = {
   },
   takeaway:
     "**Choose DesignCraft for your own flyers, menus, zines and small booklets, or to get into an old .indd file.** Stay with InDesign for paid work with a deadline, for long books and for anyone who expects an .indd back.",
+  method: [
+    [
+      "InDesign sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+  ],
   original: "indesign",
   studies: {},
   stories: [

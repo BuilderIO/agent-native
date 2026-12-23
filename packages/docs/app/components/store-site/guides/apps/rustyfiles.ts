@@ -281,7 +281,7 @@ export const rustyfiles: AppGuide = {
       miss: "**A search they can trust, and simple things kept simple.**",
       quotes: [
         {
-          text: "the best way to manage and explore files",
+          text: "Finder does have Miller columns, which to me is the best way to manage and explore files.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46040004",
         },

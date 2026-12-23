@@ -76,6 +76,9 @@ export const compositor: AppGuide = {
     "**Compositor makes sense for Mac users who design their own graphics.** For a podcast cover or tour poster, you can keep one editable project and export a fresh image for each release. We’d steer clear of Compositor for client PSDs. Even when every layer was present, the color or lettering could change enough to spoil the design.",
   method: [
     [
+      "Photoshop sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
       "We used Compositor 2.1.1 for the sample PSDs and their saved copies, cutouts, object removal, the space photo, the city name and the Smart Object template. Our copy ran offline, with update checks and access to ChatGPT’s and Claude’s settings turned off. We used version 1.9.5 without those limits to move the sun, send the poster back to Photoshop and reopen a saved project. The interface pictures also show 1.9.5. We kept the earlier pictures of the space photo and city name because 2.1.1 had the same problems.",
     ],
     [
