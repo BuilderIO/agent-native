@@ -7,19 +7,19 @@ export const effectcraft: AppGuide = {
   path: "/apps/reviews/effectcraft/",
   title: "EffectCraft review: A free After Effects alternative in 2027",
   description:
-    "EffectCraft gives you layers, keyframes and a Graph Editor for free. See how it handles titles, transparent exports and the trip back to After Effects.",
+    "EffectCraft gives you layers, keyframes and a Graph Editor for free. See how it handles titles and transparent exports.",
   edition:
     "December 2026 · Get installs the 0.26.0 web edition · We tested the 0.27.0 Mac command-line tool",
   choice:
     "A free, open-source After Effects alternative for Mac, Windows, Linux and the browser",
   reason:
-    "EffectCraft works the way After Effects does, so your habits come with you. Your plug-ins don’t.",
+    "EffectCraft’s documentation describes layers, keyframes and a Graph Editor much like After Effects. Your plug-ins don’t come with you.",
   slides: [],
   headline: "Can EffectCraft replace After Effects?",
   body: "**Yes, for titles and layered graphics.** EffectCraft’s guide describes a familiar way to animate them. Put each title on a layer, set keyframes and adjust the timing in the Graph Editor.",
   result:
     "EffectCraft’s source code lists H.264 MP4 export. We couldn’t confirm it in the 0.26.0 web edition Get installs.",
-  snag: "Our one-minute 1080p film used about 8 GB at its peak with command-line software rendering. We didn’t measure memory use with the desktop app’s graphics processor.",
+  snag: "Rendering our one-minute 1080p film on the CPU with the command-line tool used about 8 GB of memory at its peak, so on an 8 GB laptop there is little room left for other apps. We didn’t measure the desktop app using the graphics processor.",
   comparison: "Features",
   tradeoff:
     "EffectCraft’s documentation lists tracking, keying, 3D cameras, expressions and hundreds of effects. **What it can’t do is run the plug-ins or .ffx presets you’ve collected.** If your signature look comes from one of those, you’d be rebuilding it by hand.",
@@ -40,7 +40,7 @@ export const effectcraft: AppGuide = {
       "We built 20 different projects in After Effects from public video clips. They aren’t projects downloaded from other people. In EffectCraft’s web edition (0.26.0), the videos were missing until we chose each clip again.",
     ],
     [
-      "We checked EffectCraft’s features against its documentation and source code. We used its 0.27.0 Mac command-line tool to export a transparent ProRes 4444 title and checked it over another clip with FFmpeg. We measured memory during a separate one-minute export with software rendering.",
+      "We checked EffectCraft’s features against its documentation and source code. We exported a transparent ProRes 4444 title with its 0.27.0 Mac command-line tool and checked it over another clip with FFmpeg. Rendering a one-minute film on the CPU with the Mac command-line tool used about 8 GB of memory at its peak.",
     ],
   ],
   original: "after-effects",
@@ -56,7 +56,7 @@ export const effectcraft: AppGuide = {
     bad: [
       "**Check MP4 export before you commit.** EffectCraft’s source code lists H.264 MP4 export. We couldn’t confirm it in the 0.26.0 web edition Get installs.",
       "**The looks you’ve paid for stay behind.** It can’t run After Effects plug-ins or load .ffx presets.",
-      "**Leave time to check memory use.** One person reported that memory use rose with every frame. Our one-minute 1080p export peaked at about 8 GB with software rendering on the Mac command line.",
+      "**Leave time to check memory use.** One person reported that memory use rose with every frame. When we rendered a one-minute 1080p export on the CPU with the Mac command-line tool, it used about 8 GB of memory at its peak, which is a lot on an 8 GB laptop.",
     ],
   },
   notes: {
