@@ -235,6 +235,12 @@ export default defineAction({
       ids = args.sourceRecordingIds;
     }
     ids = ids.filter((s) => typeof s === "string" && s.length > 0);
+    if (new Set(ids).size !== ids.length) {
+      fail("Choose different recordings to stitch.", {
+        errorCode: "stitch_duplicate_source",
+        statusCode: 400,
+      });
+    }
     if (ids.length < 2) {
       throw new Error("stitch-recordings needs at least 2 sourceRecordingIds");
     }
@@ -248,16 +254,15 @@ export default defineAction({
           ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
         ),
       );
-    if (sources.length !== ids.length) {
-      throw new Error(
-        `Not all source recordings were found: asked for ${ids.length}, got ${sources.length}`,
-      );
-    }
-
     const byId = new Map(sources.map((s) => [s.id, s]));
     const ordered = ids.map((id) => {
       const source = byId.get(id);
-      if (!source) throw new Error("A source recording was not found.");
+      if (!source) {
+        fail("A source recording was not found.", {
+          errorCode: "stitch_source_not_found",
+          statusCode: 404,
+        });
+      }
       return source;
     });
     for (const source of ordered) {
