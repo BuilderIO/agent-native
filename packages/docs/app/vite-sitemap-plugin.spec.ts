@@ -791,7 +791,7 @@ describe("docs agent web generation", () => {
       const prose = page.markdown!.replace(/```[\s\S]*?(?:```|$)/g, "");
       for (const [, href] of prose.matchAll(/\]\((\/[a-zA-Z][^)\s]*)\)/g)) {
         if (!href.includes("/docs/")) continue;
-        const path = href.split(/[?#]/)[0]!;
+        const path = href.replace(/[?#].*$/, "");
         if (path.endsWith(".md")) continue;
         if (!path.endsWith("/") || path !== path.toLowerCase()) {
           bare.push(`${page.path} -> ${href}`);
