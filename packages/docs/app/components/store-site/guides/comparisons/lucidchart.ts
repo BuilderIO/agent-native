@@ -419,7 +419,7 @@ export const lucidchart: GuideData = {
     ],
     [
       "Can I open my Lucidchart files in a free app?",
-      "**Not in any of these three.** draw.io says you can copy a Lucidchart diagram and paste it straight in, though we haven’t tried it. Otherwise, save finished diagrams as PDF or SVG and redraw the ones you still change. For a database, you can take Lucidchart’s SQL to drawDB, but you’d add the links between tables again.",
+      "**Not directly in any of these three.** Lucid says an AI assistant connected to Lucidchart can turn a diagram into Mermaid text, which you could paste into Mermaid Live Editor or Excalidraw. draw.io, another free app, says you can copy a Lucidchart diagram and paste it straight in. We haven’t tried either. Otherwise, save finished diagrams as PDF or SVG and redraw the ones you still change. For a database, you can take Lucidchart’s SQL to drawDB, but you’d add the links between tables again.",
       "How to move Lucidchart diagrams to draw.io",
       "https://www.drawio.com/docs/manual/import/lucidchart-import/",
     ],

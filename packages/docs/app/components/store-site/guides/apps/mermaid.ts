@@ -24,7 +24,7 @@ export const mermaid: AppGuide = {
     bad: [
       "**You give up control of the layout.** With a dozen steps and a few decisions, an ordinary flowchart sends lines on long loops. Lanes help, and you can type a row and column for a box, but you can’t drag the one that’s in the way.",
       "**Nobody can work on it with you.** A link holds your diagram as it was when you shared it. Change a line and you have to send a new link.",
-      "**Your Lucidchart diagrams don’t come with you.** Mermaid Live Editor can’t open them, so you’d retype the ones you still change.",
+      "**You can’t open a Lucidchart file here.** Lucid says an AI assistant connected to Lucidchart can turn a diagram into Mermaid text for you to paste in. We haven’t tried it, so check one diagram before you move the rest.",
       "**There’s no PDF, and the SVG can be fussy.** Some people can’t open the SVG in other apps, though it opens in a browser. If you’re not sure what someone will open it with, send a PNG.",
     ],
   },
@@ -64,7 +64,7 @@ export const mermaid: AppGuide = {
     "Mermaid Live Editor covers more kinds of diagram than most people will ever need. **What you give up is moving things by hand**, along with editing together and PDF export. Lucidchart has all three, plus a big library of business shapes, though its free plan stops at three diagrams.",
   compatibility: {
     heading: "Can people who use Lucidchart open your Mermaid diagram?",
-    body: "Yes, if they have a paid Lucidchart plan. **They paste in your text and Lucidchart draws it.** They can keep editing the text, or choose “Disconnect from code” to get shapes they can move by hand. Lucidchart lists 11 kinds of Mermaid diagram, and flowcharts with lanes aren’t among them. You can also send anyone a PNG or SVG, and GitHub and many note apps draw Mermaid text by themselves. Going the other way is harder. Mermaid Live Editor can’t open a Lucidchart file, so you’d retype the diagrams you still change.",
+    body: "Yes, if they have a paid Lucidchart plan. **They paste in your text and Lucidchart draws it.** They can keep editing the text, or choose “Disconnect from code” to get shapes they can move by hand. Lucidchart lists 11 kinds of Mermaid diagram, and flowcharts with lanes aren’t among them. You can also send anyone a PNG or SVG, and GitHub and many note apps draw Mermaid text by themselves. Going the other way is harder. Mermaid Live Editor can’t open a Lucidchart file. Lucid says an AI assistant connected to Lucidchart can turn a diagram into Mermaid text for you to paste in. We haven’t tried it, so keep the original until you’ve checked the copy.",
     evidence: {
       label: "How Lucidchart handles Mermaid text",
       href: "https://help.lucid.co/hc/en-us/articles/29549366940948-Diagram-as-code-with-Mermaid-in-Lucidchart",
@@ -75,6 +75,21 @@ export const mermaid: AppGuide = {
   feedback:
     "Mermaid Live Editor’s user feedback isn’t graded yet. We leave out posts about Mermaid, the language it uses. We haven’t used Lucidchart ourselves, so what we say about it comes from its own pages and the people who use it. Some other grades are missing too, so both overall scores say “so far”.",
   original: "lucidchart",
+  method: [
+    [
+      "What we say about moving a Lucidchart diagram to Mermaid comes from Lucid’s own pages. One lists ",
+      {
+        text: "the plans that can connect an AI assistant",
+        href: "https://help.lucid.co/hc/en-us/articles/42578801807508-Integrate-Lucid-with-AI-tools-using-the-Lucid-MCP-server",
+      },
+      ". Another, from November 2026, says ",
+      {
+        text: "Lucid doesn’t currently export to Mermaid",
+        href: "https://community.lucid.co/ideas/how-would-you-want-to-export-lucid-diagrams-as-text-mermaid-json-and-more-14264",
+      },
+      ".",
+    ],
+  ],
   stories: [
     {
       kind: "story",
@@ -290,9 +305,9 @@ export const mermaid: AppGuide = {
     ],
     [
       "Can I open my Lucidchart diagrams in Mermaid?",
-      "**No.** Retype the ones you still change. Flowcharts go quickly, because you list the steps and skip the arranging.",
-      "What Lucidchart can export",
-      "https://help.lucid.co/hc/en-us/articles/16324571257492-Export-or-print-a-Lucid-document",
+      "**Not directly.** Lucidchart’s export menu doesn’t offer Mermaid. Lucid says you can connect an AI assistant, such as Claude or ChatGPT, and have it turn a diagram into Mermaid text to paste in. Any Lucid plan can connect one, even the free one, though on Team and Enterprise an admin has to allow it first. A later Lucid post says Lucidchart can’t export to Mermaid yet, but doesn’t mention the AI option. We haven’t tried it, so start with one diagram. If it doesn’t work for you, flowcharts are quick to retype, because you list the steps and skip the arranging.",
+      "Lucid on turning diagrams into Mermaid text",
+      "https://community.lucid.co/community-news-and-announcements-9/new-capabilities-for-the-lucid-mcp-server-generate-mermaid-diagrams-timelines-and-more-14121",
     ],
     [
       "Can I run Mermaid Live Editor on my own server?",

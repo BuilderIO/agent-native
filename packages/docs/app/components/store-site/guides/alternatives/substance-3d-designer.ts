@@ -208,7 +208,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           "MaterialCraft puts things where Designer users expect them: a library on the left, connected blocks in the middle and the model beside them. It’s only weeks old. You’ll recognize how it works long before you can rely on it.",
         good: [
           "**Your habits carry over.** Its documentation describes the same way of working: search for a block with the space bar, connect it, and adjust it in a panel on the right.",
-          "**Most of its library works.** At a common texture size, 163 of its 180 ready-made patterns, noises and materials worked for us.",
+          "**Most of its library works.** We tried the ready-made patterns, noises and materials at a common texture size. Some gave errors or were still running after a minute.",
           "**An AI agent can build a material for you.** The makers say an agent can use every command in the app, so you can describe a surface and then change the blocks yourself.",
         ],
         bad: [
@@ -268,7 +268,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
   ],
   compatibility: {
     heading: "Can I bring my Designer projects?",
-    body: "**Open a copy, and trust your eyes more than the file name.** A material can open and still look different. MaterialCraft gave us usable images from five of the eight shared SBS projects we tried. Two stopped with an error and one didn’t finish. Its makers don’t promise that a project survives the trip there and back, so don’t delete the original. Material Maker doesn’t list SBS projects among the files it opens, so you’d rebuild them.\n\nA published SBSAR is different. It holds the sliders, not the steps, so ask for the SBS project if you need to change how a material was built.",
+    body: "**Open a copy, and trust your eyes more than the file name.** A material can open and still look different. More than half of the shared SBS projects we opened in MaterialCraft gave usable images, while others failed or stalled. Its makers don’t promise that a project survives the trip there and back, so don’t delete the original. Material Maker doesn’t list SBS projects among the files it opens, so you’d rebuild them.\n\nA published SBSAR is different. It holds the sliders, not the steps, so ask for the SBS project if you need to change how a material was built.",
     evidence: {
       label: "Adobe on SBSAR files",
       href: "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",
