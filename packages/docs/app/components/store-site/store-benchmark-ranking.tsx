@@ -429,14 +429,14 @@ function Row({
           </GradeLink>
         )}
       </td>
-      {columns.map(({ field, i }) => {
+      {columns.map(({ field, i, apart }) => {
         const value = r.values[i] ?? null;
         return (
           <td
             key={field}
             className={box + " hidden ps-3 text-end lg:table-cell"}
           >
-            {value !== null ? (
+            {testing && apart ? null : value !== null ? (
               <>
                 <Grade value={value} />
                 {field === development && (
