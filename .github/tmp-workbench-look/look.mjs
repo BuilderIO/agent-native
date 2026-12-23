@@ -4,13 +4,13 @@
 // picks the named pictures of a phase that passed.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
 import { sandboxed, trustOnly } from "../tmp-chat-standin/trust.ts";
+import { IdentityError, plainGit, verifySource } from "./identity.mjs";
 import { absent, captures, size, titles, views, widths } from "./media.mjs";
 import {
   describe,
@@ -57,38 +57,17 @@ async function until(test, ms = 20_000) {
     assert(Date.now() < end, "timeout");
   }
 }
-const git = (args, env = {}) =>
-  execFileSync("/usr/bin/git", args, {
-    cwd: src,
-    encoding: "utf8",
-    maxBuffer: 1024 ** 3,
-    stdio: ["ignore", "pipe", "ignore"],
-    env: {
-      PATH: "/usr/bin:/bin",
-      GIT_CONFIG_NOSYSTEM: "1",
-      GIT_CONFIG_GLOBAL: "/dev/null",
-      ...env,
-    },
-  }).trim();
-
 /** The build must be VS Code's pinned source, with exactly the published patch or without it. */
 function verifyBuild(patched) {
   stage = "BUILD_IDENTITY";
-  assert.equal(git(["rev-parse", "HEAD"]), vscode.commit);
-  assert.equal(
-    createHash("sha256").update(fs.readFileSync(patch)).digest("hex"),
-    mod.patchSha256,
-  );
-  const index = { GIT_INDEX_FILE: join(out, "verify-index-" + phase) };
-  git(["read-tree", vscode.commit], index);
-  if (patched) git(["apply", "--cached", patch], index);
-  git(["diff", "--quiet", "--", ".", ":(exclude,top)product.json"], index);
-  assert.equal(git(["ls-files", "-o", "--exclude-standard"], index), "");
-  const product = JSON.parse(git(["show", vscode.commit + ":product.json"]));
-  assert.deepEqual(
-    JSON.parse(fs.readFileSync(join(src, "product.json"), "utf8")),
-    { ...product, ...vscode.productIdentity },
-  );
+  verifySource({
+    src,
+    commit: vscode.commit,
+    patch: patched && patch,
+    sha: mod.patchSha256,
+    index: join(out, "verify-index-" + phase),
+    product: vscode.productIdentity,
+  });
   for (const file of [
     "workbench/workbench.common.main.js",
     "sessions/sessions.common.main.js",
@@ -103,7 +82,11 @@ function verifyBuild(patched) {
 
 function removeMod() {
   stage = "REMOVE_MOD";
-  git(["apply", "--reverse", patch]);
+  execFileSync("/usr/bin/git", ["apply", "--reverse", patch], {
+    cwd: src,
+    stdio: "ignore",
+    env: { PATH: "/usr/bin:/bin", ...plainGit },
+  });
   const start = Date.now();
   // Behind the firewall like everything here. Only the client's changed files are compiled.
   execFileSync(
@@ -853,6 +836,8 @@ try {
   }
 } catch (error) {
   failed = true;
+  if (error instanceof IdentityError)
+    log("IDENTITY", { phase, result: error.code, ...error.fields });
   log("FAILED", { phase, stage, line: lineOf(error) });
 }
 process.exitCode = failed ? 1 : 0;

@@ -1,12 +1,11 @@
 // Builds My Code from VS Code's pinned source with the mod, using VS Code's own three build steps and nothing else.
 // A refused download ends it. Build output stays on the runner.
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, statfsSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 import { guarded } from "./guarded.mjs";
+import { IdentityError, plainGit, verifySource } from "./identity.mjs";
 import { rawHostBlocked } from "./raw-host.mjs";
 
 const [src, patchFile] = process.argv.slice(2).map((path) => resolve(path));
@@ -18,17 +17,22 @@ const { mod, vscode } = JSON.parse(
 );
 const tools = join(process.env.RUNNER_TEMP, "tools");
 const buildLog = join(process.env.RUNNER_TEMP, "build.log");
-const env = { ...process.env, LOG: buildLog };
-delete env.GITHUB_TOKEN;
+Object.assign(process.env, plainGit, { LOG: buildLog });
 const token = process.env.GITHUB_TOKEN;
 delete process.env.GITHUB_TOKEN;
-const git = (...args) =>
-  execFileSync("git", args, {
-    cwd: src,
-    env,
-    encoding: "utf8",
-    stdio: ["ignore", "pipe", "ignore"],
-  }).trim();
+/** Right after the patch, so a wrong source ends the run early, and again after the build. */
+function verify(name) {
+  current = name;
+  verifySource({
+    src,
+    commit: vscode.commit,
+    patch: patchFile,
+    sha: mod.patchSha256,
+    index: join(process.env.RUNNER_TEMP, "build-index"),
+    product: vscode.productIdentity,
+  });
+  console.log(JSON.stringify({ step: name }));
+}
 
 let current = "START";
 async function step(name, program, ...args) {
@@ -56,13 +60,7 @@ try {
   await rawHostBlocked();
   const disk = statfsSync(process.env.RUNNER_TEMP);
   assert((disk.bavail * disk.bsize) / 1024 ** 3 >= 14);
-  const patch = readFileSync(patchFile);
-  assert.equal(
-    createHash("sha256").update(patch).digest("hex"),
-    mod.patchSha256,
-  );
   mkdirSync(src);
-  process.env.LOG = buildLog;
 
   await step("INIT", "git", "init", "-q");
   await step(
@@ -76,7 +74,6 @@ try {
     vscode.commit,
   );
   await step("CHECKOUT", "git", "checkout", "-q", "--detach", "FETCH_HEAD");
-  assert.equal(git("rev-parse", "HEAD"), vscode.commit);
   await step("APPLY", "git", "apply", patchFile);
   const file = join(src, "product.json");
   writeFileSync(
@@ -87,6 +84,7 @@ try {
       "\t",
     ) + "\n",
   );
+  verify("SOURCE_BEFORE");
   await step(
     "PNPM",
     "npm",
@@ -98,20 +96,19 @@ try {
     "pnpm@" + vscode.pnpmVersion,
   );
   process.env.PATH = join(tools, "node_modules/.bin") + ":" + process.env.PATH;
-  const before = git("status", "--porcelain=v1", "--untracked-files=all");
   process.env.GITHUB_TOKEN = token; // Only for the two steps that download from GitHub.
   await step("DEPENDENCIES", "pnpm", "install", "--frozen-lockfile");
   await step("ELECTRON", "pnpm", "run", "electron");
   delete process.env.GITHUB_TOKEN;
   await step("COMPILE", "pnpm", "run", "build-fast");
-  current = "VERIFY";
-  assert.equal(
-    git("status", "--porcelain=v1", "--untracked-files=all"),
-    before,
-  );
+  verify("SOURCE_AFTER");
   await rawHostBlocked();
   console.log(JSON.stringify({ code: "BUILT" }));
 } catch (error) {
+  if (error instanceof IdentityError)
+    console.log(
+      JSON.stringify({ code: "IDENTITY", result: error.code, ...error.fields }),
+    );
   const line = /build\.mjs:(\d+)/.exec(error?.stack ?? "")?.[1];
   console.log(
     JSON.stringify({ code: "FAIL", step: current, line: Number(line ?? 0) }),

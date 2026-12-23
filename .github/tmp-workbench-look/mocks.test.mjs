@@ -1,5 +1,7 @@
 // Tries the stop rules with stand-ins: no app, no window and no real picture.
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import {
   existsSync,
   mkdirSync,
@@ -14,6 +16,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 
+import { plainGit, verifySource } from "./identity.mjs";
 import { captures, fileOf, published, widths } from "./media.mjs";
 import { compare, runCases } from "./runner.mjs";
 import { run, shoot } from "./shoot.mjs";
@@ -252,4 +255,84 @@ test("only the named pictures of a passed phase are staged", (t) => {
     assert.throws(() => stage("look", from, to));
     assert(!existsSync(to));
   }
+});
+
+test("source identity: the Git LFS failure of the first run, and each other difference", (t) => {
+  const dir = folder(t);
+  const src = join(dir, "src");
+  const origin = join(dir, "origin");
+  const global = join(dir, "gitconfig");
+  const patch = join(dir, "x.patch");
+  mkdirSync(origin);
+  // Stands in for Git LFS, which is switched on in the settings of GitHub's Macs.
+  writeFileSync(
+    global,
+    '[filter "lfs"]\n\tsmudge = echo real\n\tclean = echo pointer\n\trequired = true\n',
+  );
+  const git = (cwd, env, ...args) =>
+    execFileSync("/usr/bin/git", args, {
+      cwd,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+      env: { PATH: "/usr/bin:/bin", HOME: dir, ...env },
+    }).trim();
+  const theirs = { GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: global };
+  writeFileSync(join(origin, ".gitattributes"), "*.sqlite filter=lfs -text\n");
+  writeFileSync(join(origin, "base.sqlite"), "pointer\n");
+  writeFileSync(join(origin, "a.txt"), "one\n");
+  writeFileSync(join(origin, "product.json"), '{"name":"x"}');
+  git(origin, plainGit, "init", "-q");
+  git(origin, plainGit, "add", ".");
+  const who = ["-c", "user.name=Demo", "-c", "user.email=demo@example.invalid"];
+  git(origin, plainGit, ...who, "commit", "-qm", "x");
+  const commit = git(origin, plainGit, "rev-parse", "HEAD");
+  writeFileSync(
+    patch,
+    "--- a/a.txt\n+++ b/a.txt\n@@ -1 +1 @@\n-one\n+two\n",
+  );
+  const sha = createHash("sha256").update(readFileSync(patch)).digest("hex");
+  const checkout = (env) => {
+    rmSync(src, { recursive: true, force: true });
+    mkdirSync(src);
+    git(src, env, "init", "-q");
+    git(src, env, "fetch", "-q", "--depth", "1", "file://" + origin, commit);
+    git(src, env, "checkout", "-q", "--detach", "FETCH_HEAD");
+    git(src, env, "apply", patch);
+    writeFileSync(join(src, "product.json"), '{"name":"My Code"}');
+  };
+  const result = (change = {}) => {
+    try {
+      verifySource({
+        src,
+        commit,
+        patch,
+        sha,
+        index: join(dir, "index"),
+        product: { name: "My Code" },
+        ...change,
+      });
+      return "OK";
+    } catch (error) {
+      return [error.code, ...Object.values(error.fields ?? {})].join(" ");
+    }
+  };
+
+  checkout(theirs);
+  // The old check used the same settings as the checkout and saw nothing.
+  assert.equal(
+    git(src, theirs, "status", "--porcelain=v1"),
+    "M a.txt\n M product.json",
+  );
+  assert.equal(result(), "SOURCE_DIFFERS 1");
+
+  checkout(plainGit);
+  assert.equal(result(), "OK");
+  assert.equal(result({ patch: undefined }), "SOURCE_DIFFERS 1");
+  assert.equal(result({ sha: "0" }), "PATCH_DIFFERS");
+  assert.equal(result({ product: {} }), "PRODUCT_DIFFERS");
+  assert.equal(result({ commit: "0".repeat(40) }), "HEAD_DIFFERS");
+  assert.equal(result({ index: join(dir, "no/index") }), "READ_TREE_GIT_ERROR 128");
+  assert.equal(result({ src: dir }), "HEAD_GIT_ERROR 128");
+  writeFileSync(join(src, "extra"), "");
+  assert.equal(result(), "EXTRA_FILES 1");
 });
