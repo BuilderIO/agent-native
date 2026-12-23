@@ -731,6 +731,7 @@ const hiIN = {
     all: "सभी ऐप",
     get: "Agent-Native डाउनलोड करें",
     source: "सोर्स देखें",
+    builtWith: "Agent-Native से बना",
     explore: "और देखें",
     open: "{{app}} खोलें",
     desktop: "डेस्कटॉप झलक",
