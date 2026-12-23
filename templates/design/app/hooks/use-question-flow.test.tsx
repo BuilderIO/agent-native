@@ -304,15 +304,16 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
       });
 
       await act(async () => {
+        if (!latestHook) throw new Error("The question flow was not mounted");
         if (action === "handleSubmit")
-          latestHook!.handleSubmit({ q1: "answer" });
-        else latestHook!.handleSkip();
+          latestHook.handleSubmit({ q1: "answer" });
+        else latestHook.handleSkip();
       });
 
-      const call = agentChatMocks.sendToDesignAgentChat.mock.calls[0]![0] as {
+      const call = agentChatMocks.sendToDesignAgentChat.mock.calls[0]?.[0] as {
         context?: string;
       };
-      const context = call.context ?? "";
+      const context = call?.context ?? "";
       const snapshot = context.indexOf("get-design-snapshot");
       const screenshot = context.indexOf("take-design-screenshot");
 
@@ -320,7 +321,9 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
         GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
       );
       expect(context).toContain("pass each `savedFiles[].id` it returns");
-      expect(context).toContain("rather than `present-design-variants`");
+      expect(context).toContain(
+        "For `present-design-variants`, follow the variant pick instructions.",
+      );
       expect(screenshot).toBeGreaterThan(-1);
       expect(snapshot).toBeGreaterThan(-1);
       expect(snapshot).toBeLessThan(screenshot);
@@ -344,26 +347,28 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
       });
 
       await act(async () => {
+        if (!latestHook) throw new Error("The question flow was not mounted");
         if (action === "handleSubmit")
-          latestHook!.handleSubmit({ q1: "answer" });
-        else latestHook!.handleSkip();
+          latestHook.handleSubmit({ q1: "answer" });
+        else latestHook.handleSkip();
       });
 
-      const call = agentChatMocks.sendToDesignAgentChat.mock.calls[0]![0] as {
+      const call = agentChatMocks.sendToDesignAgentChat.mock.calls[0]?.[0] as {
         context?: string;
       };
-      const context = call.context ?? "";
+      const context = call?.context ?? "";
 
       expect(context).toContain(
         GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
       );
-      expect(context).toContain("rather than `present-design-variants`");
-      if (action === "handleSubmit") {
-        expect(context).toContain("call present-design-variants with 2-5");
-        expect(context).toContain(
-          "call get-design-snapshot exactly once with fileId for the kept screen",
-        );
-      }
+      expect(context).toContain(
+        "For `present-design-variants`, follow the variant pick instructions.",
+      );
+      expect(context).toContain(
+        action === "handleSubmit"
+          ? "Call `get-design-snapshot` exactly once with the kept screen's fileId"
+          : "unless the original prompt explicitly requested options",
+      );
 
       await cleanup();
     },

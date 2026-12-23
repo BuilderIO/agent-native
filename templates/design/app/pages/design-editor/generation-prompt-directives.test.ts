@@ -262,7 +262,7 @@ describe("designCanvasIntentDirectives", () => {
       expect(text).toContain(
         "pass each `savedFiles[].id` it returns as `fileId` to `get-design-snapshot`",
       );
-      expect(text).toContain("not the original generated payload");
+      expect(text).toContain("searches from the saved snapshot");
     },
   );
 
@@ -273,7 +273,7 @@ describe("designCanvasIntentDirectives", () => {
       "Explore 3 directions for a LinkedIn ad",
     ).join("\n");
 
-    expect(text).toContain("call `get-design-snapshot` exactly once");
+    expect(text).toContain("Call `get-design-snapshot` exactly once");
     expect(text).not.toContain(
       GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
     );

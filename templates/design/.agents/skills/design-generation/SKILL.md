@@ -57,6 +57,11 @@ sections are complete. Inspect the images, requested data, layout and interactio
 Check diagnostics and repair hints against the actual render. Report any size
 or behavior you could not check. Recheck repaired screens at the same size.
 
+Before repairing a screen saved by `generate-design`, pass its returned
+`savedFiles[].id` as `fileId` to `get-design-snapshot`. Use the saved markup
+for `edit-design` searches because saving normalizes the generated HTML.
+Keep the existing snapshot and edit sequence for variant picks.
+
 For routine edits or template copies, go directly to `get-design-snapshot`.
 Use `edit-design` with unique search text and the smallest non-overlapping
 `targetNodeIds` for local changes. Inspect those IDs in the screenshot. On

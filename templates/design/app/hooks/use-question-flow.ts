@@ -14,6 +14,7 @@ import { sendToDesignAgentChat } from "@/lib/agent-chat";
 import { formatComposerContext } from "@/lib/composer-context";
 import {
   AFTER_VARIANT_PICK,
+  GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
   designCanvasIntentDirectives,
   designTaskDirectives,
   variantContentDirective,
@@ -178,6 +179,7 @@ export function useQuestionFlow(
         context: [
           briefContext,
           ...designTaskDirectives(brief?.designOptions, brief?.images?.length),
+          GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
           designCanvasIntentDirectives(brief?.prompt).join("\n"),
           context,
           DESIGN_MUTATION_REQUIRED_DIRECTIVE,
