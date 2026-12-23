@@ -101,11 +101,13 @@
   "illustrator": {
     "label": "Drawings that opened, kept our edit and reopened correctly",
     "total": 20,
-    "passed": { "VectorCraft": 11, "SVG-Edit": 13 },
+    "passed": { "SVG-Edit": 13 },
     "note": "Graded on 20 published drawings exported from Illustrator as SVG. Most are small icons, maps and diagrams.",
+    "counts": {
+      "VectorCraft": "11 of 20 published drawings exported from Illustrator passed. Eight failed, and we couldn’t tell for one. We give a letter only when at least 20 files have a clear result. Here 19 did. On four drawings, VectorCraft’s web edition showed pink boxes behind text that it displayed in a different font. Three of them failed because of that."
+    },
     "notes": {
-      "SVG-Edit": "In two of the 13, Illustrator got the text back in more pieces.",
-      "VectorCraft": "On four drawings, VectorCraft’s web edition showed pink boxes behind text that it displayed in a different font. Three of them failed because of that."
+      "SVG-Edit": "In two of the 13, Illustrator got the text back in more pieces."
     }
   }
 }
