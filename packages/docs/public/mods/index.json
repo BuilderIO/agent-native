@@ -3106,6 +3106,22 @@
       }
     },
     {
+      "id": "lightcraft-darkroom",
+      "app": "lightcraft",
+      "title": "Darkroom theme",
+      "summary": "A charcoal theme with rounded floating panels, a slim tool rail and pink accents. Switch back to Charcoal at any time.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/lightcraft/lightcraft-darkroom",
+      "status": "source",
+      "source": {
+        "id": "lightcraft-darkroom",
+        "version": 1,
+        "base": "84fad67b66816941bd8b35adf86f60ec5155413c",
+        "manifest": "c8c2690f0e8136c3c99c6ee4da72578cbf2fd36852abb4f0d17eb5ef6747482f",
+        "patch": "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223",
+        "identity": "ec62da5ec94d18179fc66c7dc495918126063efd34a1d63fb6e74eaa77189223"
+      }
+    },
+    {
       "id": "openpencil-copy-all-text",
       "app": "openpencil",
       "title": "Copy all text",
