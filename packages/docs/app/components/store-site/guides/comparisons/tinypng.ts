@@ -131,7 +131,7 @@ export const tinypng: GuideData = {
         id: "pictures-over-5-mb-for-free",
         name: "Pictures over 5 MB for free",
         values: ["partial", "verified"],
-        note: "TinyPNG's free website stops at 5 MB. Its developer tools take pictures up to 500 MB, with 500 free pictures a month. Squoosh sets no limit, but two people reported memory errors saving AVIF.",
+        note: "TinyPNG's free website stops at 5 MB. Its developer tools take pictures up to 500 MB, with 500 free pictures a month. Squoosh sets no limit, but one person reported a memory error when switching to AVIF.",
         sources: [
           "https://tinypng.com/developers/reference",
           "https://github.com/GoogleChromeLabs/squoosh/issues/996",
@@ -175,8 +175,8 @@ export const tinypng: GuideData = {
     },
     {
       name: "Squoosh",
-      love: "People love **comparing one format with another**, and a layout made for shrinking large pictures.",
-      miss: "One user found **the number of settings overwhelming**.",
+      love: "One user likes **comparing one format with another**. Another loves the layout for shrinking large pictures.",
+      miss: "One user says **the number of settings can feel overwhelming**.",
       quotes: [
         {
           text: "https://squoosh.app/ has long been my go-to. UI is fantastic for letting me do the thing I most often am looking for, shrinking down large image files.",

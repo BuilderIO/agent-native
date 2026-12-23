@@ -19,7 +19,7 @@ export const squoosh: AppGuide = {
     bad: [
       "**You do one picture at a time.** TinyPNG's free website takes 20 a session, and Squoosh opens one. Our free mod opens several at once, but only in the copy you run in Agent-Native, and it saves only JPEGs.",
       "**You have to pick the format.** JPEG can’t keep a logo’s background transparent. Choose OxiPNG or WebP instead. TinyPNG keeps a PNG as a PNG.",
-      "**A large photo can strain your browser.** Squoosh users have reported running out of memory when saving as AVIF. Keep the original and try a smaller width if that happens.",
+      "**AVIF can fail on some phones.** One person saw a memory error on an Android phone after switching to AVIF. Keep the original and try another format if that happens.",
     ],
   },
   edition: "December 2026 · Squoosh web app",
@@ -167,7 +167,7 @@ export const squoosh: AppGuide = {
     {
       name: "Squoosh",
       love: "One user likes **the layout for shrinking large pictures**.",
-      miss: "One user found **the number of settings overwhelming**.",
+      miss: "One user says **the number of settings can feel overwhelming**.",
       quotes: [
         {
           text: "I love squoosh! It’s been one of the few PWAs I have installed and actually use regularly.",
