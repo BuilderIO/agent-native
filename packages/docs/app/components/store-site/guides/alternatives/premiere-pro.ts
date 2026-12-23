@@ -468,15 +468,15 @@ export const premiereProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I move my Premiere sequence into Shotcut?",
-            a: "We found no documented way to import a Premiere sequence. If you just need to trim a finished movie, open the exported video. The original tracks won’t be separate.",
+            a: "No. The three Premiere Pro projects we tried didn’t open, and Shotcut’s code has no importer for them. If you just need to trim a finished movie, open the exported video. The original tracks won’t be separate.",
             sources: [
               [
                 "Shotcut’s supported formats",
                 "https://www.shotcut.org/features/",
               ],
               [
-                "Premiere project discussion",
-                "https://forum.shotcut.org/t/prproj-files/31796",
+                "The file types Shotcut’s video engine recognizes",
+                "https://github.com/mltframework/mlt/blob/2a51ed9cca0b7edca5f1c34749bad67b76b0051a/src/modules/core/loader.dict",
               ],
             ],
           },
