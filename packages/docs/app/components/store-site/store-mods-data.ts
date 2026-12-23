@@ -34,10 +34,40 @@ const siteClips: Record<string, ModClip> = {
       alt: "Weekly sales chart with four panels: Online, Pickup, Delivery and Wholesale. With deuteranopia simulated, the red, green and orange panels all turn similar olive tones.",
     },
   },
+  "figcraft-stress-test-text": {
+    src: "/store-preview/mods/figcraft-stress-test-text.mp4?v=19b2e1c3d9",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-stress-test-text-result.webp?v=7101d1413b",
+      alt: "FigCraft canvas: a coffee item screen beside its stressed copy, where longer accented text runs into the price and past the edge.",
+    },
+  },
+  "openpencil-simulate-colorblindness": {
+    src: "/store-preview/mods/openpencil-simulate-colorblindness.mp4?v=9dfb98deae",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-simulate-colorblindness-result.webp?v=ba519e1a6b",
+      alt: "In OpenPencil, choosing Deuteranopia under View > Color vision turns a poster's red poppies and green leaves olive and brown. Choosing Normal brings the colors back.",
+    },
+  },
   "photocraft-darkroom": {
     src: "/store-preview/mods/photocraft-darkroom.mp4?v=39edee143c",
     width: 1280,
     height: 720,
+  },
+  "photocraft-separate-texture": {
+    src: "/store-preview/mods/photocraft-separate-texture.mp4?v=f2c38596fc",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/photocraft-separate-texture-result.webp?v=02c82076af",
+      alt: "In PhotoCraft, a generated picture of an orange with water drops and leaves is split into Tone and Texture layers, then the step is undone.",
+    },
   },
 };
 

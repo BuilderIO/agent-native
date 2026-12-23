@@ -52,7 +52,7 @@ export const creditText = (src: string) => {
   return credit
     ? " · " +
         credit.prefix +
-        link(credit.maker, credit.href) +
+        (credit.href ? link(credit.maker, credit.href) : credit.maker) +
         (credit.suffix ?? "")
     : "";
 };

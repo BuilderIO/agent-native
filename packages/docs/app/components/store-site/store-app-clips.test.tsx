@@ -4,9 +4,10 @@ import { cleanup, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
+import { pictureCredit } from "./guides/picture-credits";
 import type { AppClip } from "./store-app-clips";
 import { AppDetail } from "./store-apps";
-import { appScreenshots, featuredApps } from "./store-content";
+import { apps, appScreenshots, featuredApps } from "./store-content";
 import { featuredTiles } from "./store-palettes";
 import { PromoTile } from "./store-tiles";
 
@@ -75,6 +76,32 @@ it("plays an app’s clip in place of its first picture only", () => {
   expect(page.querySelector(`img[src="${shots[0]?.src}"]`)).toBeNull();
   for (const { src } of shots.slice(1))
     expect(page.querySelector(`img[src="${src}"]`)).not.toBeNull();
+});
+
+it("shows the credit for each app clip’s sample under the pictures", async () => {
+  const real =
+    await vi.importActual<typeof import("./store-app-clips")>(
+      "./store-app-clips",
+    );
+  const credited = apps.flatMap((app) => {
+    const clip = real.appClip(app);
+    const credit = clip && pictureCredit(clip.src.split("?")[0] ?? "");
+    return clip && credit ? [{ app, clip, credit }] : [];
+  });
+  expect(credited.length).toBeGreaterThan(0);
+  for (const { app, clip, credit } of credited) {
+    appClip.mockReturnValue(clip);
+    const { container } = render(
+      <MemoryRouter>
+        <AppDetail app={app} />
+      </MemoryRouter>,
+    );
+    const link = [...container.querySelectorAll("a")].find(
+      (anchor) => anchor.textContent === credit.maker,
+    );
+    expect([app.id, link?.getAttribute("href")]).toEqual([app.id, credit.href]);
+    cleanup();
+  }
 });
 
 it("keeps the pictures of an app without a clip", () => {
