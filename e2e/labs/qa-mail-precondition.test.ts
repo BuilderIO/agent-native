@@ -1,145 +1,214 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import type { Page } from "@playwright/test";
+
+import { runStep, type QaStep, type QaStepRuntime } from "./qa-live-steps.ts";
 import {
-  mailContentTarget,
+  assertMailConnected,
   MailPreconditionStateUnreadableError,
-  isTimeoutError,
-  mailDisconnectedPreconditionError,
+  mailContentTarget,
 } from "./qa-mail-precondition.ts";
 
-test("Mail-2 row selectors and conversations are guarded, but Inbox is not", () => {
-  for (const expectVisible of [
-    "[data-mail-row-index]",
-    "[data-inbox-thread-id]",
-    "[data-mail-thread-id]",
-    "[data-thread-id]",
-  ])
-    assert.equal(mailContentTarget({ expectVisible }, "mail-2"), expectVisible);
+type MailPage = Parameters<typeof assertMailConnected>[0];
+type MailLocator = ReturnType<MailPage["locator"]>;
+type MailState = "connected" | "disconnected" | "unreadable" | "closed";
+
+function mailPage(state: MailState) {
+  let waits = 0;
+  let clicks = 0;
+  const locator = (visible: boolean) => ({
+    or(other: MailLocator): MailLocator {
+      return locator(visible || ("visible" in other && other.visible === true));
+    },
+    first() {
+      return this;
+    },
+    async waitFor() {
+      waits++;
+      if (state === "closed") throw new Error("Target page closed");
+      if (state === "unreadable") {
+        const error = new Error("wait timed out");
+        error.name = "TimeoutError";
+        throw error;
+      }
+      if (!visible) throw new Error("unexpected hidden target");
+    },
+    async isVisible() {
+      return visible;
+    },
+    async click() {
+      clicks++;
+    },
+    visible,
+  });
+  return {
+    locator: () => locator(state === "connected"),
+    getByText: (text: string) =>
+      locator(text === "Gmail is not connected" && state === "disconnected"),
+    waits: () => waits,
+    clicks: () => clicks,
+  };
+}
+
+const runtime: QaStepRuntime = {
+  target: { app: "mail-2", write: "none" },
+  appBase: "https://qa.example/mail-2",
+  vars: {},
+  actionReadbacks: [],
+  interpolate: <T>(value: T) => value,
+  callAction: async () => {
+    throw new Error("unexpected action");
+  },
+  shot: async () => {
+    throw new Error("unexpected screenshot");
+  },
+};
+
+await test("the runner stops disconnected inbox reads and clicks before using a row", async () => {
+  const row = "[data-mail-row-index], [data-inbox-thread-id]";
+  const steps: QaStep[] = [
+    { expectVisible: row },
+    { expectText: "QA conversation 1" },
+    { expectAttr: row, attr: "aria-selected", value: "true" },
+    { expectValue: row, value: "fixture" },
+    { click: row },
+  ];
+  for (const step of steps) {
+    const page = mailPage("disconnected");
+    await assert.rejects(
+      runStep(page as unknown as Page, step, runtime),
+      /QA precondition: Mail-2 shows "Gmail is not connected"/,
+    );
+    assert.equal(page.waits(), 1);
+    assert.equal(page.clicks(), 0);
+  }
+});
+
+await test("optional Mail rows distinguish a disconnected mailbox from an absent target", async () => {
+  const conditionalRuntime = {
+    ...runtime,
+    target: { app: "mail-2", write: "app-state" },
+  };
+  const run = (page: ReturnType<typeof mailPage>, ifVisible: string) =>
+    runStep(
+      page as unknown as Page,
+      { ifVisible, then: [{ click: "Inbox" }] },
+      conditionalRuntime,
+    );
+  const row = '[data-mail-row-index="0"]';
+  for (const condition of [row, "text=QA conversation 1"]) {
+    const page = mailPage("disconnected");
+    await assert.rejects(
+      run(page, condition),
+      /QA precondition: Mail-2 shows "Gmail is not connected"/,
+    );
+    assert.equal(page.clicks(), 0);
+  }
+  for (const state of ["unreadable", "connected"] as const) {
+    const page = mailPage(state);
+    await run(page, row);
+    assert.equal(page.clicks(), state === "connected" ? 1 : 0);
+    assert.equal(page.waits(), 1);
+  }
+  await assert.rejects(run(mailPage("closed"), row), /Target page closed/);
+});
+
+await test("the runner clicks a visible row once for a connected mailbox", async () => {
+  const page = mailPage("connected");
+  await runStep(
+    page as unknown as Page,
+    { click: "[data-mail-row-index]" },
+    runtime,
+  );
+  assert.equal(page.waits(), 1);
+  assert.equal(page.clicks(), 1);
+});
+
+await test("detects row selectors with attribute values", async () => {
+  const page = mailPage("disconnected");
+  await assert.rejects(
+    assertMailConnected(
+      page,
+      "mail-2",
+      { expectVisible: '[data-mail-row-index="0"]' },
+      20_000,
+    ),
+    /QA precondition: Mail-2 shows "Gmail is not connected"/,
+  );
+});
+
+await test("keeps unreadable mailbox state distinct from disconnected", async () => {
+  const page = mailPage("unreadable");
+  await assert.rejects(
+    assertMailConnected(
+      page,
+      "mail-2",
+      { expectVisible: "[data-mail-row-index]" },
+      20_000,
+    ),
+    MailPreconditionStateUnreadableError,
+  );
+});
+
+await test("does not intercept an explicit disconnected-state assertion", async () => {
+  const page = mailPage("disconnected");
+  assert.equal(
+    await assertMailConnected(
+      page,
+      "mail-2",
+      { expectVisible: "text=Gmail is not connected" },
+      20_000,
+    ),
+    undefined,
+  );
+  assert.equal(page.waits(), 0);
+});
+
+await test("does not apply the Mail precondition to other apps", async () => {
+  const page = mailPage("disconnected");
+  assert.equal(
+    await assertMailConnected(
+      page,
+      "forms-2",
+      { expectVisible: "[data-mail-row-index]" },
+      20_000,
+    ),
+    undefined,
+  );
+  assert.equal(page.waits(), 0);
+});
+
+await test("does not treat ordinary Mail text clicks as row selectors", async () => {
+  const page = mailPage("disconnected");
+  assert.equal(
+    await assertMailConnected(page, "mail-2", { click: "Inbox" }, 5_000),
+    undefined,
+  );
+  assert.equal(page.waits(), 0);
+});
+
+await test("checks mandatory conversations and row values but allows an explicit disconnected state", () => {
+  const row = '[data-thread-id="fixture"]';
   assert.equal(
     mailContentTarget({ expectText: "QA conversation 1" }, "mail-2"),
     "QA conversation 1",
   );
+  assert.equal(mailContentTarget({ expectValue: row }, "mail-2"), row);
+  assert.equal(mailContentTarget({ expectAttr: row }, "mail-2"), row);
   assert.equal(
-    mailContentTarget({ expectText: "QA conversation 3" }, "mail-2"),
-    "QA conversation 3",
-  );
-  assert.equal(mailContentTarget({ expectText: "Inbox" }, "mail-2"), null);
-});
-
-test("attribute and value assertions on Mail rows are guarded", () => {
-  for (const target of ["[data-thread-id]", "[data-mail-row-index]"]) {
-    assert.equal(
-      mailContentTarget(
-        { expectAttr: target, attr: "aria-current", value: "true" },
-        "mail-2",
-      ),
-      target,
-    );
-    assert.equal(
-      mailContentTarget({ expectValue: target, value: "thread-1" }, "mail-2"),
-      target,
-    );
-  }
-});
-
-test("explicit disconnected assertion and other apps/selectors are left alone", () => {
-  assert.equal(
-    mailContentTarget({ expectText: "Gmail is not connected" }, "mail-2"),
-    null,
-  );
-  assert.equal(
-    mailContentTarget({ expectVisible: "[data-mail-row-index]" }, "forms-2"),
+    mailContentTarget({ ifVisible: "text=Connect Gmail" }, "mail-2"),
     null,
   );
   assert.equal(
     mailContentTarget(
-      { expectAttr: "[data-thread-id]", attr: "aria-current", value: "true" },
-      "forms-2",
+      { expectVisible: row + ", text=Gmail is not connected" },
+      "mail-2",
     ),
     null,
   );
   assert.equal(
-    mailContentTarget({ expectVisible: ".compose-button" }, "mail-2"),
+    mailContentTarget({ expectVisible: "[data-thread-id-other]" }, "mail-2"),
     null,
   );
-});
-
-test("click steps on rows and QA conversations are guarded", () => {
-  for (const click of [
-    "text=QA conversation 1",
-    'role=button[name="QA conversation 1"]',
-    "[data-mail-row-index]",
-    "[data-inbox-thread-id]",
-    "[data-mail-thread-id]",
-    "[data-thread-id]",
-  ])
-    assert.equal(mailContentTarget({ click }, "mail-2"), click);
-  assert.equal(
-    mailContentTarget({ click: "text=QA conversation 1" }, "forms-2"),
-    null,
-  );
-});
-
-test("clicks and assertions that address the disconnected state are exempt", () => {
-  for (const step of [
-    { click: "text=Gmail is not connected" },
-    { click: 'role=button[name="Connect Gmail"]' },
-    { expectVisible: "text=Gmail is not connected" },
-    { expectVisible: "[data-mail-row-index], text=Gmail is not connected" },
-    { expectText: "Gmail is not connected" },
-  ])
-    assert.equal(mailContentTarget(step, "mail-2"), null);
-  assert.equal(mailContentTarget({ click: ".compose-button" }, "mail-2"), null);
-});
-
-test("conditional row and QA conversation targets are guarded", () => {
-  for (const ifVisible of [
-    "[data-mail-row-index]",
-    "[data-inbox-thread-id]",
-    "[data-mail-thread-id]",
-    "[data-thread-id]",
-    "text=QA conversation 1",
-    'role=button[name="QA conversation 3"]',
-  ])
-    assert.equal(mailContentTarget({ ifVisible }, "mail-2"), ifVisible);
-  assert.equal(
-    mailContentTarget({ ifVisible: "[data-mail-row-index]" }, "forms-2"),
-    null,
-  );
-});
-
-test("conditional disconnected-state targets are exempt", () => {
-  for (const ifVisible of [
-    "text=Gmail is not connected",
-    'role=button[name="Connect Gmail"]',
-    "[data-mail-row-index], text=Gmail is not connected",
-    "text=QA conversation 1, text=Connect Gmail",
-    ".compose-button",
-  ])
-    assert.equal(mailContentTarget({ ifVisible }, "mail-2"), null);
-});
-
-test("disconnected error is generic and never echoes a target", () => {
-  const error = mailDisconnectedPreconditionError();
-  assert.match(error.message, /^QA precondition: /);
-  assert.equal(mailDisconnectedPreconditionError.length, 0);
-  assert.doesNotMatch(error.message, /QA conversation|data-mail|Inbox/);
-});
-
-test("unreadable state is a distinct typed error, not a precondition", () => {
-  const error = new MailPreconditionStateUnreadableError();
-  assert.ok(error instanceof MailPreconditionStateUnreadableError);
-  assert.equal(error.name, "MailPreconditionStateUnreadableError");
-  assert.match(error.message, /^QA precondition state unreadable: /);
-  assert.notEqual(error.message, mailDisconnectedPreconditionError().message);
-});
-
-test("only a TimeoutError counts as an absent target", () => {
-  const timeout = new Error("waiting for locator");
-  timeout.name = "TimeoutError";
-  assert.equal(isTimeoutError(timeout), true);
-  assert.equal(isTimeoutError(new Error("Target page closed")), false);
-  assert.equal(isTimeoutError("TimeoutError"), false);
-  assert.equal(isTimeoutError(undefined), false);
 });

@@ -109,6 +109,67 @@ describe("probePeerAgent", () => {
     });
   });
 
+  it("uses distinct canonical audiences for workspace peers on one origin", async () => {
+    const audiences: Array<string | string[] | undefined> = [];
+    const deps = makeDeps({
+      resolveCallerAuth: async (options) => {
+        audiences.push(options?.audience);
+        return { metadata: {} };
+      },
+    });
+
+    await Promise.all([
+      probePeerAgent(
+        { ...agent, id: "design", url: "https://workspace.example.com/design" },
+        deps,
+      ),
+      probePeerAgent(
+        { ...agent, id: "chat", url: "https://workspace.example.com/chat" },
+        deps,
+      ),
+    ]);
+
+    expect(audiences).toHaveLength(2);
+    expect(audiences).toEqual(
+      expect.arrayContaining([
+        "https://workspace.example.com/design",
+        "https://workspace.example.com/chat",
+      ]),
+    );
+  });
+
+  it("uses explicit remote auth without resolving workspace caller auth", async () => {
+    const remoteAuth = { type: "bearer" as const, credentialRef: "REMOTE_KEY" };
+    const peer = { ...agent, auth: remoteAuth };
+    let callerAuthCalls = 0;
+    let remoteAuthCalls = 0;
+    const deps = makeDeps({
+      resolveCallerAuth: async () => {
+        callerAuthCalls += 1;
+        return { metadata: {} };
+      },
+      resolveRemoteAgentToken: async (auth) => {
+        remoteAuthCalls += 1;
+        expect(auth).toEqual(remoteAuth);
+        return "remote-token";
+      },
+      createClient: (_baseUrl, apiKey) => {
+        expect(apiKey).toBe("remote-token");
+        return {
+          getTask: async () => {
+            throw new Error("A2A error (-32001): Task not found");
+          },
+        };
+      },
+    });
+
+    const result = await probePeerAgent(peer, deps);
+
+    expect(result.authorized).toBe(true);
+    expect(callerAuthCalls).toBe(0);
+    expect(remoteAuthCalls).toBe(1);
+  });
+
   it("reports authorized:true when the no-op call comes back as task-not-found", async () => {
     const result = await probePeerAgent(agent, makeDeps());
 

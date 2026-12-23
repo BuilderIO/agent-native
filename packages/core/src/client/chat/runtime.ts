@@ -12,6 +12,7 @@ import {
   AUTO_CONTINUE_OF_RUN_METADATA_KEY,
   CONTINUE_OF_RUN_METADATA_KEY,
 } from "../../agent/auto-continue.js";
+import { isGenericInternalServerErrorMessage } from "../../agent/engine/error-detail.js";
 import {
   AGENT_CALL_APPROVAL_WIDGET_KIND,
   ASSISTANT_RUN_DURATION_METADATA_KEY,
@@ -24,14 +25,19 @@ import {
 } from "../../agent/types.js";
 import type { AgentMcpAppPayload } from "../../mcp-client/app-result.js";
 import { RUN_NOT_STARTED_METADATA_KEY } from "../../shared/agent-chat-run-not-started.js";
+import { shouldOmitChatEventFromHistory } from "../../shared/private-snapshot.js";
 import type { ReasoningEffort } from "../../shared/reasoning-effort.js";
 import {
+  AGENT_CHAT_AI_SETUP_REQUIRED_CODE,
   agentEngineStatusUrlForChatApi,
   requireAgentEngineConfiguredForDispatch,
 } from "../agent-engine-readiness.js";
 import { getOrCreateAnalyticsSessionId } from "../analytics-session.js";
 import { agentChatStreamingUrl, agentNativePath } from "../api-path.js";
-import { CHAT_REQUEST_TOO_LARGE_MESSAGE } from "../error-format.js";
+import {
+  CHAT_CAPABILITY_UNAVAILABLE_MESSAGE,
+  CHAT_REQUEST_TOO_LARGE_MESSAGE,
+} from "../error-format.js";
 import {
   appendMissingFinalResponseWarning,
   clearAssistantDraftContent,
@@ -114,6 +120,7 @@ export interface AgentChatRuntimeToolCallPart extends AgentChatRuntimeContentPar
   readonly inputText?: string;
   readonly approval?: {
     readonly approvalKey: string;
+    readonly label?: string;
     readonly askId?: string;
   };
   /** Keeps the exact approved invocation available within the continuation budget. */
@@ -1402,17 +1409,23 @@ function defaultHttpRuntimeRequest(input: {
 function runtimeErrorMessage(text: string, status: number): string {
   if (status === 413) return CHAT_REQUEST_TOO_LARGE_MESSAGE;
   if (!text) return `HTTP ${status}`;
+  let message = text.slice(0, 500);
   try {
     const parsed = asRecord(JSON.parse(text));
     const nestedError = asRecord(parsed?.error);
-    if (typeof parsed?.error === "string") return parsed.error;
-    if (typeof parsed?.message === "string") return parsed.message;
-    if (typeof parsed?.statusMessage === "string") return parsed.statusMessage;
-    if (typeof nestedError?.message === "string") return nestedError.message;
+    if (typeof parsed?.error === "string") message = parsed.error;
+    else if (typeof parsed?.message === "string") message = parsed.message;
+    else if (typeof parsed?.statusMessage === "string") {
+      message = parsed.statusMessage;
+    } else if (typeof nestedError?.message === "string") {
+      message = nestedError.message;
+    }
   } catch {
     // Keep raw text.
   }
-  return text.slice(0, 500);
+  return status >= 500 && isGenericInternalServerErrorMessage(message)
+    ? CHAT_CAPABILITY_UNAVAILABLE_MESSAGE
+    : message;
 }
 
 async function readErrorText(response: Response): Promise<string> {
@@ -1484,6 +1497,7 @@ async function readHttpRuntimeError(response: Response): Promise<Error> {
   const activeRunIdValue =
     typeof activeRunId === "string" && activeRunId.length > 0;
   const explicitCode = typeof code === "string" ? code : undefined;
+  const setupState = data?.state ?? payload?.state ?? nestedError?.state;
   const runSlotBusy =
     status === 409 &&
     (explicitCode === "run_slot_busy" ||
@@ -1507,6 +1521,10 @@ async function readHttpRuntimeError(response: Response): Promise<Error> {
     : new Error(runtimeErrorMessage(text, response.status));
   Object.assign(error, {
     code: runSlotBusy ? "run_slot_busy" : errorCode,
+    ...(errorCode === AGENT_CHAT_AI_SETUP_REQUIRED_CODE &&
+    setupState === "missing"
+      ? { state: "missing" }
+      : {}),
     ...(hasActiveRunId ? { activeRunId } : {}),
     ...(typeof submittedRunId === "string" && submittedRunId.length > 0
       ? { submittedRunId }
@@ -4522,6 +4540,10 @@ function mapAgentNativeEvent(
   if (ev.type === "text" || ev.type === "thinking" || ev.type === "reasoning") {
     const text = ev.text ?? "";
     const type = ev.type === "text" ? "text" : "reasoning";
+    const omitFromPersistedHistory = shouldOmitChatEventFromHistory(
+      ev,
+      input.message.omitFromPersistedHistory === true,
+    );
     const extended = ev as SSEEvent & {
       partId?: string;
       signature?: string;
@@ -4540,42 +4562,37 @@ function mapAgentNativeEvent(
         },
       });
     }
-    const last = input.message.content.at(-1);
-    let part = partId
-      ? input.message.content.find(
-          (candidate) => candidate.type === type && candidate.id === partId,
-        )
-      : last?.type === type && !last.id
-        ? last
-        : undefined;
-    if (!part) {
-      const nextPart: AgentNativeMessageContentState =
-        type === "reasoning"
-          ? {
-              type: "reasoning",
-              text: "",
-              ...(input.message.omitFromPersistedHistory
-                ? { omitFromPersistedHistory: true }
-                : {}),
-              ...(partId ? { id: partId } : {}),
-            }
-          : {
-              type: "text",
-              text: "",
-              ...(input.message.omitFromPersistedHistory
-                ? { omitFromPersistedHistory: true }
-                : {}),
-              ...(partId ? { id: partId } : {}),
-            };
-      input.message.content.push(nextPart);
-      part = nextPart;
-    }
-    if (part.type === "text" || part.type === "reasoning") {
-      part.text += text;
-      if (input.message.omitFromPersistedHistory) {
-        part.omitFromPersistedHistory = true;
+    const content = input.message.content;
+    const last = content.at(-1);
+    let part = last?.type === type && !last.id ? last : undefined;
+    if (partId) {
+      part = undefined;
+      for (let index = content.length - 1; index >= 0; index--) {
+        const candidate = content.at(index);
+        if (
+          candidate?.type === type &&
+          "id" in candidate &&
+          candidate.id === partId
+        ) {
+          part = candidate as NonNullable<typeof part>;
+          break;
+        }
       }
     }
+    if (
+      !part ||
+      (part.omitFromPersistedHistory === true) !== omitFromPersistedHistory
+    ) {
+      const nextPart: NonNullable<typeof part> = {
+        type,
+        text: "",
+        ...(omitFromPersistedHistory ? { omitFromPersistedHistory: true } : {}),
+        ...(partId ? { id: partId } : {}),
+      };
+      content.push(nextPart);
+      part = nextPart;
+    }
+    part.text += text;
     if (part.type === "reasoning" && extended.signature) {
       part.signature = extended.signature;
     }

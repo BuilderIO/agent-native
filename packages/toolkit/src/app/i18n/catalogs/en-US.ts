@@ -622,6 +622,8 @@ const messages = {
   "composer.sessionExpired":
     "Your session expired. Sign in again, then send your message.",
   "composer.unsupportedFileType": "This file type isn't supported.",
+  "composer.uploadBuilderReconnect":
+    "Your Builder.io connection needs to be reconnected. Reconnect Builder in Settings, then try again.",
   "composer.uploadUnavailable":
     "File uploads are unavailable right now. Try again in a moment.",
   "composer.uploadOffline":
@@ -770,6 +772,8 @@ const messages = {
     "I stopped before running a write action again because an earlier attempt may have already saved changes and I could not confirm the result. Check what was saved before retrying.",
   "errorMessages.runUnverified":
     "This chat lost track of the agent, which may still be running. Reload to see its progress.",
+  "errorMessages.credentialStoreLookupFailed":
+    "Could not read your saved connections. Reconnect the connection if the issue continues.",
   "errorMessages.runSignedOut":
     "You're signed out, so this chat can't follow the agent. Sign in again, then reload.",
   "errorMessages.malformedRequestAttachment":
@@ -777,7 +781,7 @@ const messages = {
   "errorMessages.invalidAttachment":
     "The model provider couldn't read this attachment. For images, use a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported format or paste the relevant text. If it's a URL, make sure it's publicly accessible and hasn't expired, then attach it again.",
   "errorMessages.noProviderConnected":
-    "No LLM provider is connected. Open Settings > Agent > AI providers, then connect Builder.io or add a provider key.",
+    "No LLM provider is connected. Open Settings > Agent > Model, then connect Builder.io or add a provider key.",
   "errorMessages.openBuilderSpaceSettings": "Open Builder space settings",
   "errorMessages.providerAuthentication":
     "The model provider rejected the saved API key. Update the key in Settings → Integrations → API keys, then retry.",
@@ -793,6 +797,10 @@ const messages = {
   "errorMessages.providerTransientRejection":
     "The AI provider temporarily refused this request. This usually clears within a minute — retry.",
   "errorMessages.startNewChat": "Start new chat",
+  "errorMessages.outOfCreditsUntil":
+    "You're out of credits until {{time}}. Messages to the agent need credits.",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "Your workspace is out of credits until {{time}}. The agent needs credits to reply.",
   "errorMessages.addCreditsInBuilder": "Add credits in Builder",
   "feedback.inaccurate": "Inaccurate",
   "feedback.keyboardHint": "{{shortcut}} Enter to send",
@@ -1314,6 +1322,10 @@ const messages = {
   "recovery.connectingBuilder": "Setting up Builder.io",
   "recovery.copyDebug": "Copy debug",
   "recovery.copyFailed": "Copy failed",
+  "recovery.leaseLost":
+    "The agent run stopped because the server lost track of it. Unsaved output may be missing.",
+  "recovery.leaseAttachmentUnavailable":
+    "A file from the original message is unavailable. Attach it to a new message to continue.",
   "recovery.continueUnavailable":
     "This run can't be continued anymore. Send a message to keep going.",
   "errorMessages.invalidAttachmentNamed":
@@ -2996,10 +3008,6 @@ const messages = {
   "settingsResources.skills.emptyTitle": "No skills yet",
   "settingsResources.skills.orgEmpty": "No shared skills yet",
   "settingsResources.skills.add": "Add skill",
-  "settingsResources.skills.describe": "Describe it to the agent",
-  "settingsResources.skills.upload": "Upload a skill file",
-  "settingsResources.skills.describePlaceholder":
-    "A skill that reviews pull requests for security issues",
   "settingsResources.skills.personalHint": "Only you have these.",
   "settingsResources.skills.orgHint":
     "Shared with everyone at {{org}}. Your switches are just for you.",
@@ -3047,6 +3055,73 @@ const messages = {
     "Couldn't change how {{name}} starts for people.",
   "settingsResources.skills.addForMe": "Add for me",
   "settingsResources.skills.addForEveryone": "Add for everyone",
+  "settingsResources.skills.import.title": "Add a skill",
+  "settingsResources.skills.import.intro":
+    "Paste a GitHub link or a skill's text, say what you want, or drop its files.",
+  "settingsResources.skills.import.boxLabel":
+    "GitHub link, skill text or description",
+  "settingsResources.skills.import.boxPlaceholder":
+    "https://github.com/owner/repo, a SKILL.md, or what the skill should do",
+  "settingsResources.skills.import.hintGithub":
+    "Lists the skills at this link so you can pick.",
+  "settingsResources.skills.import.hintSkill":
+    "Shows the skill before it's added.",
+  "settingsResources.skills.import.hintDescription":
+    "The agent will write a skill from this description.",
+  "settingsResources.skills.import.dropHint":
+    "Drop a folder, ZIP, Claude .skill file or SKILL.md here",
+  "settingsResources.skills.import.chooseFiles": "Choose files",
+  "settingsResources.skills.import.chooseFolder": "Choose a folder",
+  "settingsResources.skills.import.cancel": "Cancel",
+  "settingsResources.skills.import.findSkills": "Find skills",
+  "settingsResources.skills.import.preview": "Preview",
+  "settingsResources.skills.import.askAgent": "Have the agent write it",
+  "settingsResources.skills.import.yourFiles": "your files",
+  "settingsResources.skills.import.pastedText": "the pasted text",
+  "settingsResources.skills.import.found_one":
+    "Found {{count}} skill in {{source}}.",
+  "settingsResources.skills.import.found_other":
+    "Found {{count}} skills in {{source}}.",
+  "settingsResources.skills.import.noneFound":
+    "No skill found in {{source}}. A skill is a folder with a SKILL.md file in it.",
+  "settingsResources.skills.import.listLabel": "Skills found",
+  "settingsResources.skills.import.files_one": "{{count}} file",
+  "settingsResources.skills.import.files_other": "{{count}} files",
+  "settingsResources.skills.import.flagsIntro":
+    "Read the flagged lines before you add. They can be harmless, but a skill can carry instructions you didn't write.",
+  "settingsResources.skills.import.flagHidden":
+    "Hidden characters in {{path}}, line {{line}}",
+  "settingsResources.skills.import.flagOverride":
+    "Text telling the agent to ignore its instructions in {{path}}, line {{line}}",
+  "settingsResources.skills.import.flagNetwork":
+    "A script that reaches the internet: {{path}}, line {{line}}",
+  "settingsResources.skills.import.skippedBinary_one":
+    "Skipped {{count}} file that isn't text.",
+  "settingsResources.skills.import.skippedBinary_other":
+    "Skipped {{count}} files that aren't text.",
+  "settingsResources.skills.import.skippedOutside_one":
+    "Skipped {{count}} file outside any skill.",
+  "settingsResources.skills.import.skippedOutside_other":
+    "Skipped {{count}} files outside any skill.",
+  "settingsResources.skills.import.back": "Back",
+  "settingsResources.skills.import.added": "Added {{name}}",
+  "settingsResources.skills.import.addedMany_one": "Added {{count}} skill",
+  "settingsResources.skills.import.addedMany_other": "Added {{count}} skills",
+  "settingsResources.skills.import.empty": "No files found there.",
+  "settingsResources.skills.import.oneZip":
+    "Add one ZIP or .skill file at a time.",
+  "settingsResources.skills.import.readFailed": "Couldn't read {{name}}.",
+  "settingsResources.skills.import.timedOut":
+    "Reading that took too long. Try again, or link to one skill's folder.",
+  "settingsResources.skills.import.tooManyFiles":
+    "That's {{files}} files, over the 300-file limit.",
+  "settingsResources.skills.import.tooLarge":
+    "These files add up to {{size}}, over the 10 MB limit.",
+  "settingsResources.skills.import.connectGithub": "Connect GitHub",
+  "settingsResources.skills.flagged_one": "{{count}} flag",
+  "settingsResources.skills.flagged_other": "{{count}} flags",
+  "settingsResources.skills.flaggedHint":
+    "Flagged when it was added. Check these lines before relying on it.",
   "settingsResources.skills.offFor_one": "Off for {{off}} of {{count}} person",
   "settingsResources.skills.offFor_other":
     "Off for {{off}} of {{count}} people",
@@ -3952,6 +4027,7 @@ const messages = {
   "sqlDashboard.chartPointLimitNewest":
     "Showing the newest {{shown}} of {{total}} points",
   "sqlDashboard.waterfallTotal": "Total",
+  "sqlDashboard.subtotalLabel": "Total",
   "sqlDashboard.waterfallSubtotal": "Subtotal",
   "sqlDashboard.waterfallIncrease": "Increase",
   "sqlDashboard.waterfallDecrease": "Decrease",
@@ -3968,6 +4044,11 @@ const messages = {
   "sqlDashboard.rowsNotDrawnMissingEndpoint":
     "Rows not drawn (no source and target columns): {{formattedCount}}",
   "sqlDashboard.collapseDescription": "Collapse description",
+  "sqlDashboard.columnConditionalFormat": "Color by value",
+  "sqlDashboard.columnConditionalFormatOff": "Off",
+  "sqlDashboard.columnConditionalFormatHigherBetter": "Higher is better",
+  "sqlDashboard.columnConditionalFormatLowerBetter": "Lower is better",
+  "sqlDashboard.columnConditionalFormatRules": "Custom rules",
   "sqlDashboard.columnFormat": "Format",
   "sqlDashboard.columnFormatCurrency": "Currency",
   "sqlDashboard.columnFormatDate": "Date",
@@ -3982,6 +4063,7 @@ const messages = {
   "sqlDashboard.columnShow": 'Show "{{name}}"',
   "sqlDashboard.columnShowHidden": "Show hidden columns",
   "sqlDashboard.drilldownChartPoints": "Chart points",
+  "sqlDashboard.metricShowRows": "Show the data for this number",
   "sqlDashboard.drilldownNextPage": "Next page of chart points",
   "sqlDashboard.drilldownPageRange": "Showing {{start}}–{{end}} of {{total}}",
   "sqlDashboard.drilldownPreviousPage": "Previous page of chart points",

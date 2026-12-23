@@ -1,7 +1,7 @@
 ---
 name: dashboard-management
 description: >-
-  Create, lay out, organize, or share Analytics dashboards and panels: sources, placement, folders, verification, chart markers. Use to create a dashboard, to move, reorder, or lay out panels, or to add a key date or data note; a small edit of one existing panel needs no skill.
+  Create, lay out, organize, or share Analytics dashboards and panels: sources, placement, folders, verification, chart markers. Use to create a dashboard, to move, reorder, or lay out panels, to add a key date or data note, or to give a table subtotals or totals; a small edit of one existing panel needs no skill.
 ---
 
 # Dashboard Management
@@ -669,9 +669,13 @@ groups, so make it a count such as people, not an average or a rate.
 Breakdowns don't work on a pivoted table (`config.pivot`). The
 open breakdown is in `view-screen` as `rowBreakdown`.
 
-BigQuery and first-party line, area, bar, combo, pie and funnel charts can
-declare `config.drilldown: { sql: "…" }`
-to open records for a clicked point instead of aggregate rows. The template
+BigQuery and first-party metric tiles and line, area, bar, combo, pie and
+funnel charts can declare `config.drilldown: { sql: "…" }`
+to open records for a clicked point instead of aggregate rows. A metric tile
+is one number, so its click sends an empty `{{drillX}}` and `{{drillSeries}}`:
+write its template to return the records the number counts, filtered only by
+the dashboard filters. Without a template, a tile click shows only the
+tile's own query result. The template
 receives the dashboard filters plus `{{drillX}}` (raw x-axis value) and
 `{{drillSeries}}` (raw series key, or empty when absent), escaped for the source.
 In declared BigQuery templates, variables must be inside ordinary quoted strings.
@@ -881,6 +885,48 @@ Metric tiles, chart axes and tooltips take `config.yFormatter` (and
 Table columns take `config.columns[].format`: `"number"`, `"currency"`,
 `"percent"`, `"delta"`, `"date"`, `"link"`, `"text"`, or `"duration"`.
 
+To color table cells by value, set `config.columns[].conditionalFormat`:
+
+- `scale`: `"higher-is-better"` or `"lower-is-better"` tints numbers green to
+  red across the column's lowest-to-highest range; the middle stays plain.
+- `rules`: `[{ op, value, tone }]`, first match wins and beats the scale.
+  Only the first 20 rules apply, and a text `value` is at most 200 characters.
+  `op` is `>`, `>=`, `<`, `<=`, `=`, or `!=`; `tone` is `"positive"`,
+  `"negative"`, or `"warning"`. Comparisons use the value the query
+  returned, not the displayed one: a `"percent"` column holding `0.12` needs
+  a threshold of `0.1`, not `10`. With a text `value`, `=` and `!=` match
+  the text exactly, such as a status or an id; use a number to compare numbers.
+
+For example, `{ "key": "margin", "format": "percent", "conditionalFormat":
+{ "rules": [{ "op": "<", "value": 0, "tone": "negative" }] } }`. Editors can
+also set a scale from the column header's right-click menu.
+
+For subtotals or a totals row, or a "pivot with subtotals", compute them in
+SQL with `GROUP BY ROLLUP` on BigQuery, Postgres, or first-party sources. Then
+set `config.subtotalKey` to a column holding each row's level: the sum of
+`GROUPING()` over the rolled-up columns, so 0 is a detail row and the highest
+level is the grand total. Order the rows so each subtotal follows its group.
+The table hides that column, labels a subtotal's first rolled-up column
+"Total", draws subtotal rows in bold, leaves them out of color scales, and
+turns off header sorting so totals stay under their groups:
+
+```sql
+SELECT region, product, SUM(revenue) AS revenue,
+  GROUPING(region) + GROUPING(product) AS subtotal_level
+FROM orders
+GROUP BY ROLLUP(region, product)
+ORDER BY region NULLS LAST, subtotal_level, product NULLS LAST
+```
+
+with `config: { "subtotalKey": "subtotal_level" }`. The table takes a
+subtotal's first empty cell for its label, so give a rolled-up column that
+can hold a real NULL a stand-in: use `COALESCE(region, '(none)')` in the
+select list, `ROLLUP(...)`, and `GROUPING(...)` alike. Coalescing only in the
+select list would turn the rollup's own NULLs into `(none)` too. Totals only
+make sense for measures that add up: roll up `SUM` and `COUNT`, and
+recompute a ratio from summed parts rather than averaging rows. Sources without SQL, such as GA4 and
+dbt metrics, have no rollup; say so rather than summing rows by hand.
+
 For a time span (time to merge, CI run time, session length), return a number
 of **seconds** and use `"duration"`. It shows "45 sec", "16 min", "7.4 hours"
 or "3.1 days", a table sorts it by the number, and an empty cell shows "–".
@@ -1029,7 +1075,10 @@ Native tool call:
 ```
 
 Use `update-dashboard` only for new full-config saves, UI full-config saves, or
-when the user specifically requests low-level JSON-pointer edits.
+when the user specifically requests low-level JSON-pointer edits. Every `ops`
+call must send `expectedUpdatedAt` (the `updatedAt` from `get-sql-dashboard`):
+array-index pointers go stale when the dashboard changes, so without it the call
+is refused and nothing is saved.
 
 `get-sql-dashboard` is compact by default: per-panel summaries (ids, titles,
 chart types, sources, `bindings` — the config keys that name result columns —

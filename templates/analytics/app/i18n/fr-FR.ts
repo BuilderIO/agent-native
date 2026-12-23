@@ -468,6 +468,8 @@ export default {
       "Ce tableau de bord est vide. Indiquez à l’assistant IA les graphiques et données que vous souhaitez voir ici, par exemple « montre-moi les inscriptions par source d’attribution sur les 90 derniers jours », et il remplira ce tableau de bord pour vous.",
     editSqlQuery: "Modifier la requête SQL",
     chartUnavailable: "Graphique indisponible",
+    invalidPanelSql:
+      "Le SQL de ce panneau est invalide pour la source de données sélectionnée. Vérifiez les types de colonnes et les fonctions prises en charge.",
     failedToDecodePanel: "Impossible de décoder le panneau",
     untitledAnalysis: "Analyse sans titre",
     untitledDashboard: "Tableau de bord sans titre",
@@ -759,7 +761,7 @@ export default {
     uploadFile: "Télécharger le fichier",
     googleSheetsExport: "Export Google Sheets",
     googleSheetsExportDescription:
-      "Exportez les rapports du tableau de bord vers Google Sheets grâce à une connexion Google partagée.",
+      "Exportez les rapports du tableau de bord vers Google Sheets dans votre propre Google Drive.",
     connected: "Connecté",
     googleSheets: "Google Sheets",
     open: "Ouvrir",
@@ -1416,6 +1418,10 @@ export default {
     collapseDescription: "Réduire la description",
     expandDescription: "Développer la description",
     drilldownChartPoints: "Points du graphique",
+    drilldownMetricAggregateOnly:
+      "Cette tuile n’a pas de requête d’enregistrements : voici le résultat de sa propre requête.",
+    chartCsvIncomplete:
+      "Export incomplet : la requête n’a renvoyé qu’une partie de ses lignes.",
     drilldownPreviousPage: "Page précédente des points du graphique",
     drilldownNextPage: "Page suivante des points du graphique",
     drilldownPageRange: "Affichage de {{start}} à {{end}} sur {{total}}",
@@ -1473,6 +1479,10 @@ export default {
     promoteCustomBlockMessage:
       "Promouvoir le bloc personnalisé « {{title}} » en code Analytics natif et réutilisable.",
     fullScreen: "Plein écran",
+    viewData: "Voir les données",
+    panelViewLabel: "Vue du panneau",
+    chartView: "Graphique",
+    dataView: "Données",
     refresh: "Actualiser",
     refreshing: "Actualisation...",
     updating: "Mise à jour",
@@ -1507,6 +1517,10 @@ export default {
     exportingToGoogleSheets: "Exportation vers Google Sheets...",
     googleSheetsExported: "Exporté vers Google Sheets",
     openGoogleSheet: "Ouvrir la feuille",
+    googleSheetsConnectRequired:
+      "Connectez Google Sheets pour exporter ce panneau.",
+    googleSheetsReconnectRequired:
+      "Reconnectez Google Sheets pour exporter ce panneau.",
     googleSheetsExportFailed:
       "Impossible d’exporter vers Google Sheets : {{message}}",
     viewSql: "Voir SQL",
@@ -2298,6 +2312,12 @@ export default {
     addDefinition: "Ajouter une définition",
     adminOnlyNote:
       "Seuls les administrateurs de l'organisation peuvent modifier les définitions.",
+    dbtEmpty: "Aucune métrique dbt pour l’instant.",
+    dbtLoadFailed: "Impossible de charger les métriques dbt. Réessayez.",
+    dbtNotConnected:
+      "Connectez dbt Cloud dans Paramètres › Intégrations pour afficher ses métriques ici.",
+    dbtPartial: "Certaines métriques dbt n’ont pas pu être lues.",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "Définitions",
     edit: "Modifier",
     editNamed: "Modifier {{name}}",
@@ -2379,13 +2399,20 @@ export default {
     dbtAdminOnly:
       "Seuls les administrateurs de l’organisation peuvent modifier cette connexion.",
     dbtReadFailed: "La connexion dbt n’a pas pu être chargée.",
+    dbtConnectionRestricted:
+      "Analytics dispose d'une connexion dbt limitée à d'autres personnes, vous ne pouvez donc ni la voir ni la modifier ici. Un administrateur peut modifier son accès dans les paramètres de connexion de l'espace de travail.",
     dbtSeveralConnections:
       "Plusieurs connexions dbt sont accordées à Analytics, donc ce panneau ne peut en modifier aucune. Supprimez les connexions en trop dans Paramètres → Intégrations pour n'en garder qu'une.",
     dbtSave: "Enregistrer la connexion",
     dbtChecking: "Vérification",
     dbtSaveFailed: "La connexion dbt n’a pas pu être enregistrée.",
-    dbtRestoreFailed:
-      "Le jeton n’a pas été enregistré et la connexion dbt est toujours en pause. Enregistrez à nouveau pour la rétablir.",
+    dbtDisconnect: "Déconnecter",
+    dbtDisconnectTitle: "Déconnecter dbt Cloud ?",
+    dbtDisconnectDescription:
+      "Analytics cesse d’utiliser ce compte dbt, et le jeton dbt de l’organisation est supprimé, sauf si la connexion dbt d’une autre app l’utilise encore. Pour utiliser un autre compte dbt, configurez-le à nouveau ensuite.",
+    dbtDisconnectFailed: "Impossible de déconnecter dbt Cloud.",
+    dbtTokenCleanupFailed:
+      "dbt Cloud est déconnecté, mais son jeton enregistré n'a pas pu être supprimé. Déconnectez à nouveau pour le supprimer.",
   },
   dataNotes: {
     since: "Depuis le {{date}}",

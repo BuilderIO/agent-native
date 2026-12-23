@@ -1,0 +1,432 @@
+diff --git a/keymaps/keyboard-triage.json b/keymaps/keyboard-triage.json
+new file mode 100644
+index 0000000..38bb0f3
+--- /dev/null
++++ b/keymaps/keyboard-triage.json
+@@ -0,0 +1,3 @@
++{
++  "keyboard-triage:toggle": "mod+shift+p"
++}
+diff --git a/lib/commands.js b/lib/commands.js
+new file mode 100644
+index 0000000..ac4f460
+--- /dev/null
++++ b/lib/commands.js
+@@ -0,0 +1,121 @@
++// Each entry dispatches an existing Mailspring command from displayed-keybindings.ts.
++const COMMANDS = [
++  { label: "Archive", command: "core:archive-item" },
++  { label: "Move to Trash", command: "core:delete-item" },
++  { label: "Star or unstar", command: "core:star-item" },
++  { label: "Mark as read", command: "core:mark-as-read" },
++  { label: "Mark as unread", command: "core:mark-as-unread" },
++  { label: "Snooze", command: "core:snooze-item" },
++  { label: "Reply", command: "core:reply" },
++  { label: "Reply all", command: "core:reply-all" },
++  { label: "Forward", command: "core:forward" },
++  { label: "Change labels", command: "core:change-labels" },
++  { label: "Change folder", command: "core:change-folders" },
++  { label: "Report spam", command: "core:report-as-spam" },
++  { label: "Archive and open next", command: "core:remove-and-next" },
++  { label: "Archive and open previous", command: "core:remove-and-previous" },
++  { label: "Next conversation", command: "core:next-item" },
++  { label: "Previous conversation", command: "core:previous-item" },
++  { label: "Undo", command: "core:undo" },
++  { label: "Search mail", command: "core:focus-search" },
++  { label: "New message", command: "keyboard-triage:compose", keymapCommand: "application:new-message" },
++  { label: "Go to Inbox", command: "navigation:go-to-inbox" },
++  { label: "Go to Unread", command: "navigation:go-to-unread" },
++  { label: "Go to Starred", command: "navigation:go-to-starred" },
++  { label: "Go to Sent", command: "navigation:go-to-sent" },
++  { label: "Go to Drafts", command: "navigation:go-to-drafts" },
++];
++
++const MAC_TOKENS = {
++  mod: "⌘",
++  command: "⌘",
++  meta: "⌘",
++  ctrl: "⌃",
++  alt: "⌥",
++  option: "⌥",
++  shift: "⇧",
++  enter: "↵",
++  return: "↵",
++  backspace: "⌫",
++  del: "⌦",
++  escape: "Esc",
++  esc: "Esc",
++  space: "Space",
++  up: "↑",
++  down: "↓",
++  left: "←",
++  right: "→",
++};
++
++const OTHER_TOKENS = {
++  mod: "Ctrl",
++  command: "Ctrl",
++  meta: "Super",
++  ctrl: "Ctrl",
++  alt: "Alt",
++  option: "Alt",
++  shift: "Shift",
++  enter: "Enter",
++  return: "Enter",
++  backspace: "Bksp",
++  del: "Del",
++  escape: "Esc",
++  esc: "Esc",
++  space: "Space",
++  up: "↑",
++  down: "↓",
++  left: "←",
++  right: "→",
++};
++
++function formatKeystroke(raw, platform) {
++  if (typeof raw !== "string" || !raw.trim()) return [];
++  const isMac = (platform || (typeof process !== "undefined" && process.platform)) === "darwin";
++  const table = isMac ? MAC_TOKENS : OTHER_TOKENS;
++  return raw
++    .trim()
++    .split(/\s+/)
++    .map((chord) => {
++      const parts = chord
++        .split("+")
++        .filter(Boolean)
++        .map((part) => {
++          const lower = part.toLowerCase();
++          if (table[lower]) return table[lower];
++          return part.length === 1 ? part.toUpperCase() : part;
++        });
++      return isMac ? parts.join("") : parts.join("+");
++    })
++    .filter(Boolean);
++}
++
++function pickPrimaryBinding(bindings) {
++  if (!Array.isArray(bindings) || bindings.length === 0) return null;
++  const nonEmpty = bindings.filter((b) => typeof b === "string" && b.trim());
++  if (nonEmpty.length === 0) return null;
++  const concise = nonEmpty.find((b) => !/^(up|down|left|right|enter)$/i.test(b.trim()));
++  return concise || nonEmpty[0];
++}
++
++function resolveShortcutKeys(entry, keymaps, platform) {
++  if (!keymaps || typeof keymaps.getBindingsForCommand !== "function") return [];
++  const target = entry.keymapCommand || entry.command;
++  const binding = pickPrimaryBinding(keymaps.getBindingsForCommand(target));
++  return binding ? formatKeystroke(binding, platform) : [];
++}
++
++function filterCommands(query) {
++  const words = (query || "").toLowerCase().trim().split(/\s+/).filter(Boolean);
++  if (!words.length) return COMMANDS;
++  const prefix = words.join(" ");
++  return COMMANDS.filter(({ label }) => {
++    const text = label.toLowerCase();
++    return words.every((word) => text.includes(word));
++  }).sort((a, b) => {
++    const aStarts = a.label.toLowerCase().startsWith(prefix) ? 0 : 1;
++    const bStarts = b.label.toLowerCase().startsWith(prefix) ? 0 : 1;
++    return aStarts - bStarts;
++  });
++}
++
++module.exports = { COMMANDS, filterCommands, formatKeystroke, resolveShortcutKeys };
+diff --git a/lib/main.js b/lib/main.js
+new file mode 100644
+index 0000000..af3bc27
+--- /dev/null
++++ b/lib/main.js
+@@ -0,0 +1,30 @@
++const { React, Actions } = require("mailspring-exports");
++const Palette = require("./palette");
++
++let disposables = [];
++
++function dispatch(command) {
++  if (command === "keyboard-triage:compose") {
++    Actions.composeNewBlankDraft();
++    return;
++  }
++  const target = document.activeElement || document.body;
++  target.dispatchEvent(new CustomEvent(command, { bubbles: true, cancelable: true }));
++}
++
++exports.activate = function activate() {
++  disposables.push(
++    AppEnv.commands.add(document.body, "keyboard-triage:toggle", () => {
++      Actions.openModal({
++        component: React.createElement(Palette, { dispatch }),
++        height: "auto",
++        width: 460,
++      });
++    }),
++  );
++};
++
++exports.deactivate = function deactivate() {
++  disposables.forEach((d) => d.dispose());
++  disposables = [];
++};
+diff --git a/lib/palette.js b/lib/palette.js
+new file mode 100644
+index 0000000..b323a5b
+--- /dev/null
++++ b/lib/palette.js
+@@ -0,0 +1,124 @@
++const { React, Actions } = require("mailspring-exports");
++const { filterCommands, resolveShortcutKeys } = require("./commands");
++
++class Palette extends React.Component {
++  static displayName = "KeyboardTriagePalette";
++
++  constructor(props) {
++    super(props);
++    this.state = { query: "", index: 0, keymapRev: 0 };
++    this._rowRefs = {};
++  }
++
++  componentDidMount() {
++    if (this._input) this._input.focus();
++    const keymaps = this._keymaps();
++    if (keymaps && typeof keymaps.onDidReloadKeymap === "function") {
++      this._keymapSub = keymaps.onDidReloadKeymap(() => {
++        this.setState((prev) => ({ keymapRev: prev.keymapRev + 1 }));
++      });
++    }
++  }
++
++  componentDidUpdate(_prevProps, prevState) {
++    if (prevState.index !== this.state.index) {
++      const node = this._rowRefs[this.state.index];
++      if (node && typeof node.scrollIntoView === "function") {
++        node.scrollIntoView({ block: "nearest" });
++      }
++    }
++  }
++
++  componentWillUnmount() {
++    if (this._keymapSub && typeof this._keymapSub.dispose === "function") {
++      this._keymapSub.dispose();
++    }
++  }
++
++  _keymaps() {
++    return this.props.keymaps || (typeof AppEnv !== "undefined" ? AppEnv.keymaps : null);
++  }
++
++  _run(entry) {
++    if (!entry) return;
++    Actions.closeModal();
++    setTimeout(() => this.props.dispatch(entry.command), 0);
++  }
++
++  _onKeyDown = (event) => {
++    const matches = filterCommands(this.state.query);
++    if (event.key === "ArrowDown") {
++      event.preventDefault();
++      if (matches.length > 0) {
++        this.setState({ index: Math.min(this.state.index + 1, matches.length - 1) });
++      }
++    } else if (event.key === "ArrowUp") {
++      event.preventDefault();
++      if (matches.length > 0) {
++        this.setState({ index: Math.max(this.state.index - 1, 0) });
++      }
++    } else if (event.key === "Enter") {
++      event.preventDefault();
++      this._run(matches[this.state.index]);
++    } else if (event.key === "Escape") {
++      event.preventDefault();
++      Actions.closeModal();
++    }
++  };
++
++  render() {
++    const matches = filterCommands(this.state.query);
++    const activeIndex = matches.length === 0 ? -1 : Math.min(this.state.index, matches.length - 1);
++    const keymaps = this._keymaps();
++    this._rowRefs = {};
++
++    return React.createElement(
++      "div",
++      { className: "keyboard-triage", role: "dialog", "aria-label": "Mail commands" },
++      React.createElement("input", {
++        ref: (el) => (this._input = el),
++        className: "keyboard-triage-input",
++        placeholder: "Type a mail command…",
++        value: this.state.query,
++        onChange: (event) => this.setState({ query: event.target.value, index: 0 }),
++        onKeyDown: this._onKeyDown,
++      }),
++      React.createElement(
++        "div",
++        { className: "keyboard-triage-list", role: "listbox" },
++        matches.length === 0
++          ? React.createElement("div", { className: "keyboard-triage-empty" }, "No matching command")
++          : matches.map((entry, i) => {
++              const keys = resolveShortcutKeys(entry, keymaps);
++              const selected = i === activeIndex;
++              return React.createElement(
++                "div",
++                {
++                  key: entry.command,
++                  ref: (el) => {
++                    if (el) this._rowRefs[i] = el;
++                  },
++                  role: "option",
++                  "aria-selected": selected,
++                  className: "keyboard-triage-row" + (selected ? " selected" : ""),
++                  onMouseEnter: () => this.setState({ index: i }),
++                  onClick: () => this._run(entry),
++                },
++                React.createElement("span", { className: "label" }, entry.label),
++                keys.length > 0
++                  ? React.createElement(
++                      "span",
++                      { className: "keyboard-triage-keys", "aria-hidden": "true" },
++                      keys.map((cap, k) =>
++                        React.createElement("kbd", { key: k, className: "keyboard-triage-key" }, cap),
++                      ),
++                    )
++                  : null,
++              );
++            }),
++      ),
++    );
++  }
++}
++
++module.exports = Palette;
+diff --git a/package.json b/package.json
+new file mode 100644
+index 0000000..bb7e7aa
+--- /dev/null
++++ b/package.json
+@@ -0,0 +1,12 @@
++{
++  "name": "keyboard-triage",
++  "displayName": "Mail commands",
++  "version": "2.0.0",
++  "private": true,
++  "description": "Type an action and apply it to the selected message.",
++  "license": "GPL-3.0",
++  "main": "./lib/main",
++  "engines": {
++    "mailspring": "*"
++  }
++}
+diff --git a/styles/keyboard-triage.less b/styles/keyboard-triage.less
+new file mode 100644
+index 0000000..28bc185
+--- /dev/null
++++ b/styles/keyboard-triage.less
+@@ -0,0 +1,106 @@
++// Modals ignore the active theme, so keep crisp light-surface native Mailspring contrast.
++.modal:has(.keyboard-triage) {
++  overflow: hidden !important;
++  border-radius: 10px !important;
++  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.2), 0 0 0 1px rgba(15, 23, 42, 0.08) !important;
++
++  > .modal-close {
++    display: none;
++  }
++}
++
++.keyboard-triage {
++  display: flex;
++  flex-direction: column;
++  height: auto;
++  box-sizing: border-box;
++  background: #ffffff;
++  color: #1f2328;
++  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
++
++  .keyboard-triage-input {
++    width: 100%;
++    box-sizing: border-box;
++    padding: 12px 14px;
++    border: 0;
++    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
++    border-radius: 0;
++    font-size: 14px;
++    line-height: 20px;
++    color: #111827;
++    background: #ffffff;
++    outline: none;
++    box-shadow: none;
++
++    &::placeholder {
++      color: #8c959f;
++    }
++
++    &:focus {
++      outline: none;
++      box-shadow: none;
++    }
++  }
++
++  .keyboard-triage-list {
++    max-height: 288px;
++    overflow-y: auto;
++    padding: 6px;
++  }
++
++  .keyboard-triage-row {
++    display: flex;
++    align-items: center;
++    justify-content: space-between;
++    gap: 12px;
++    padding: 7px 10px;
++    border-radius: 6px;
++    cursor: default;
++    font-size: 13px;
++    line-height: 18px;
++    color: #24292f;
++
++    &.selected {
++      background: rgba(15, 23, 42, 0.075);
++      color: #111827;
++      font-weight: 500;
++
++      .keyboard-triage-key {
++        background: #ffffff;
++        border-color: rgba(15, 23, 42, 0.16);
++        color: #111827;
++      }
++    }
++  }
++
++  .keyboard-triage-keys {
++    display: inline-flex;
++    align-items: center;
++    gap: 4px;
++    flex-shrink: 0;
++  }
++
++  .keyboard-triage-key {
++    display: inline-flex;
++    align-items: center;
++    justify-content: center;
++    min-width: 20px;
++    height: 20px;
++    padding: 0 5px;
++    box-sizing: border-box;
++    border-radius: 4px;
++    border: 1px solid rgba(15, 23, 42, 0.11);
++    background: #f6f8fa;
++    color: #57606a;
++    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
++    font-size: 11px;
++    font-weight: 500;
++    line-height: 1;
++  }
++
++  .keyboard-triage-empty {
++    padding: 12px 10px;
++    font-size: 13px;
++    color: #6e7781;
++  }
++}

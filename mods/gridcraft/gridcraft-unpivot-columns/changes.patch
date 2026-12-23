@@ -1,0 +1,705 @@
+diff --git a/crates/engine/src/cmd/data.rs b/crates/engine/src/cmd/data.rs
+index b53db3d..9dd6575 100644
+--- a/crates/engine/src/cmd/data.rs
++++ b/crates/engine/src/cmd/data.rs
+@@ -21,6 +21,7 @@ mod filter;
+ mod grouping;
+ mod sort;
+ mod tools;
++mod unpivot;
+ mod validation;
+ 
+ pub use filter::{
+@@ -34,6 +35,8 @@ use sort::{quick_sort, sort};
+ #[cfg(test)]
+ use tools::split_delimited;
+ use tools::{remove_duplicates, text_to_columns};
++pub use unpivot::{UnpivotColumn, UnpivotPreview, inspect_unpivot, preview_row_count, read_columns};
++use unpivot::unpivot_columns;
+ pub use validation::{
+     LIST_MATCH_CAP, LIST_SOURCE_BUDGET, ListSource, check_validation, filter_list_items, list_items, list_search_source, search_fold, search_matches,
+     search_term,
+@@ -85,6 +88,15 @@ pub fn specs() -> Vec<CommandSpec> {
+             has_doc,
+             remove_duplicates
+         ),
++        cmd!(
++            "data.unpivotColumns",
++            "Unpivot Columns…",
++            ["Data", "Data Tools"],
++            None,
++            "{range?, idColumns?: [\"A\"], attributeHeader?: \"Attribute\", valueHeader?: \"Value\", skipBlanks?: true, sheetName?}",
++            has_doc,
++            unpivot_columns
++        ),
+         cmd!(
+             "data.textToColumns",
+             "Text to Columns",
+diff --git a/crates/engine/src/cmd/data/unpivot.rs b/crates/engine/src/cmd/data/unpivot.rs
+new file mode 100644
+index 0000000..fde7e88
+--- /dev/null
++++ b/crates/engine/src/cmd/data/unpivot.rs
+@@ -0,0 +1,431 @@
++use std::collections::HashSet;
++use std::sync::Arc;
++
++use gridcraft_core::{CellRef, RangeRef, Value, col_to_letters};
++use gridcraft_model::{BorderLine, BorderStyle, Cell, Color, Fill, LineInfo, Sheet, Style, Workbook};
++use serde_json::{Value as Json, json};
++
++use super::{
++    EngineError, Result, Session, bad, bool_param, col_param, data_target, str_param,
++};
++use crate::selection::current_region;
++
++const MAX_SHEET_NAME: usize = 31;
++const MAX_OUTPUT_ROWS: usize = 250_000;
++
++/// One column in a detected unpivot table.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub struct UnpivotColumn {
++    pub col: u32,
++    pub letter: String,
++    pub label: String,
++}
++
++/// Detected table shape and smart default ID columns for the Unpivot Columns dialog.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub struct UnpivotPreview {
++    pub range: RangeRef,
++    pub columns: Vec<UnpivotColumn>,
++    pub default_id_cols: Vec<u32>,
++    pub data_rows: usize,
++}
++
++/// Inspects the active table or selection and chooses smart default ID columns.
++/// If the user selected a subset of columns inside a contiguous region (for example monthly
++/// columns C:F), columns to the left of that selection stay checked as ID columns by default.
++pub fn inspect_unpivot(wb: &Workbook, sheet: usize, selection: RangeRef, active: CellRef) -> Option<UnpivotPreview> {
++    let sh = wb.sheet(sheet)?;
++    let used = sh.used_range()?;
++    let region = if let Some(t) = sh.table_at(active) {
++        t.data_range().map(|dr| RangeRef::new(t.range.start, dr.end)).unwrap_or(t.range)
++    } else {
++        current_region(sh, active)
++    };
++    let sel_trimmed = selection.intersection(&used).unwrap_or(selection);
++    let (range, default_id_cols) = if !selection.is_single() && region.width() > sel_trimmed.width() && region.contains(sel_trimmed.start) && region.contains(sel_trimmed.end) && sel_trimmed.start.col > region.start.col {
++        let ids: Vec<u32> = (region.start.col..sel_trimmed.start.col).collect();
++        (region, ids)
++    } else {
++        let range = if !selection.is_single() { sel_trimmed } else { region };
++        let ids = if range.width() >= 2 { vec![range.start.col] } else { Vec::new() };
++        (range, ids)
++    };
++    let columns = read_columns(wb, sh, range);
++    let data_rows = range.end.row.saturating_sub(range.start.row) as usize;
++    Some(UnpivotPreview { range, columns, default_id_cols, data_rows })
++}
++
++/// Counts how many output rows unpivoting `range` with `id_cols` will generate.
++pub fn preview_row_count(sh: &Sheet, range: RangeRef, id_cols: &[u32], skip_blanks: bool) -> usize {
++    if range.height() < 2 {
++        return 0;
++    }
++    let id_set: HashSet<u32> = id_cols.iter().copied().collect();
++    let unpivot_cols: Vec<u32> = (range.start.col..=range.end.col).filter(|c| !id_set.contains(c)).collect();
++    if unpivot_cols.is_empty() {
++        return 0;
++    }
++    let mut rows = 0usize;
++    for row in (range.start.row + 1)..=range.end.row {
++        for &col in &unpivot_cols {
++            let val = sh.value(CellRef::new(row, col));
++            if skip_blanks && is_blank_value(&val) {
++                continue;
++            }
++            rows += 1;
++        }
++    }
++    rows
++}
++
++/// Reads column headers from row `range.start.row` of `sh`.
++pub fn read_columns(wb: &Workbook, sh: &Sheet, range: RangeRef) -> Vec<UnpivotColumn> {
++    (range.start.col..=range.end.col)
++        .map(|col| {
++            let letter = col_to_letters(col);
++            let label = header_label(wb, sh, CellRef::new(range.start.row, col), &letter);
++            UnpivotColumn { col, letter, label }
++        })
++        .collect()
++}
++
++fn header_label(wb: &Workbook, sh: &Sheet, at: CellRef, fallback_letter: &str) -> String {
++    let fmt = wb.styles.get(sh.style_id(at)).num_fmt.as_str();
++    let shown = crate::display::format(&sh.value(at), fmt, wb).text;
++    let trimmed = shown.trim();
++    if trimmed.is_empty() { format!("Column {fallback_letter}") } else { trimmed.to_string() }
++}
++
++fn is_blank_value(v: &Value) -> bool {
++    match v {
++        Value::Empty => true,
++        Value::Text(s) => s.trim().is_empty(),
++        _ => false,
++    }
++}
++
++fn unique_sheet_name(wb: &Workbook, requested: Option<&str>, source_name: &str) -> Result<String> {
++    if let Some(raw) = requested.map(str::trim).filter(|s| !s.is_empty()) {
++        wb.check_sheet_name(raw, None).map_err(EngineError::Other)?;
++        return Ok(raw.to_string());
++    }
++    let suffix = " (Unpivoted)";
++    let max_prefix = MAX_SHEET_NAME.saturating_sub(suffix.len());
++    let prefix: String = source_name.chars().take(max_prefix).collect();
++    let base = format!("{prefix}{suffix}");
++    if wb.check_sheet_name(&base, None).is_ok() {
++        return Ok(base);
++    }
++    for n in 2..=999 {
++        let numbered_suffix = format!(" (Unpivoted) {n}");
++        let max_p = MAX_SHEET_NAME.saturating_sub(numbered_suffix.len());
++        let p: String = source_name.chars().take(max_p).collect();
++        let candidate = format!("{p}{numbered_suffix}");
++        if wb.check_sheet_name(&candidate, None).is_ok() {
++            return Ok(candidate);
++        }
++    }
++    Ok(wb.next_sheet_name())
++}
++
++fn parse_id_columns(p: &Json, range: RangeRef) -> Result<Vec<u32>> {
++    let Some(arr) = p.get("idColumns").and_then(Json::as_array) else {
++        return Ok(if range.width() >= 2 { vec![range.start.col] } else { Vec::new() });
++    };
++    let mut cols = Vec::new();
++    let mut seen = HashSet::new();
++    for item in arr {
++        let Some(c) = col_param(Some(item), range.start.col) else {
++            return Err(bad("data.unpivotColumns", "invalid column in `idColumns`"));
++        };
++        if !(range.start.col..=range.end.col).contains(&c) {
++            return Err(bad("data.unpivotColumns", "`idColumns` must stay inside the range"));
++        }
++        if seen.insert(c) {
++            cols.push(c);
++        }
++    }
++    cols.sort_unstable();
++    Ok(cols)
++}
++
++fn unique_header(taken: &[String], want: String) -> String {
++    let clash = |s: &str| taken.iter().any(|t| t.eq_ignore_ascii_case(s));
++    if !clash(&want) {
++        return want;
++    }
++    (2..).map(|n| format!("{want} {n}")).find(|c| !clash(c)).unwrap()
++}
++
++fn header_style(wb: &mut Workbook) -> gridcraft_model::StyleId {
++    let mut st = Style::default();
++    st.font.bold = true;
++    st.fill = Fill::solid(Color::Rgb(0xEEF2F6));
++    st.borders.bottom = BorderLine { style: BorderStyle::Thin, color: Color::Rgb(0xC8D1DC) };
++    wb.styles.intern(st)
++}
++
++fn width_for_chars(chars: usize) -> f32 {
++    let px = (chars as f32) * 7.4 + 22.0;
++    px.clamp(84.0, 240.0)
++}
++
++struct PreparedOutput {
++    headers: Vec<String>,
++    rows: Vec<Vec<(Value, gridcraft_model::StyleId)>>,
++    col_chars: Vec<usize>,
++    target_name: String,
++    insert_at: usize,
++}
++
++fn prepare_unpivot(s: &Session, p: &Json) -> Result<PreparedOutput> {
++    let (sheet_idx, raw_range) = data_target(s, p, "data.unpivotColumns")?;
++    let d = s.doc()?;
++    if d.wb.protected_structure {
++        return Err(EngineError::Other("The workbook is protected and cannot be changed.".into()));
++    }
++    let sh = d.wb.sheet(sheet_idx).ok_or(EngineError::NoDocument)?;
++    let range = sh.used_range().and_then(|u| raw_range.intersection(&u)).unwrap_or(raw_range);
++    if range.height() < 2 {
++        return Err(bad("data.unpivotColumns", "Select a table with a header row and at least one data row."));
++    }
++    let id_cols = parse_id_columns(p, range)?;
++    let id_set: HashSet<u32> = id_cols.iter().copied().collect();
++    let unpivot_cols: Vec<u32> = (range.start.col..=range.end.col).filter(|c| !id_set.contains(c)).collect();
++    if unpivot_cols.is_empty() {
++        return Err(bad("data.unpivotColumns", "Leave at least one column unchecked to unpivot."));
++    }
++    let attr_header = str_param(p, "attributeHeader").map(str::trim).filter(|v| !v.is_empty()).unwrap_or("Attribute").to_string();
++    let val_header = str_param(p, "valueHeader").map(str::trim).filter(|v| !v.is_empty()).unwrap_or("Value").to_string();
++    let skip_blanks = bool_param(p, "skipBlanks").unwrap_or(true);
++
++    let mut headers: Vec<String> = id_cols
++        .iter()
++        .map(|&c| header_label(&d.wb, sh, CellRef::new(range.start.row, c), &col_to_letters(c)))
++        .collect();
++    headers.push(unique_header(&headers, attr_header));
++    let val_header = unique_header(&headers, val_header);
++    headers.push(val_header);
++
++    let unpivot_labels: Vec<(u32, String)> = unpivot_cols
++        .iter()
++        .map(|&c| (c, header_label(&d.wb, sh, CellRef::new(range.start.row, c), &col_to_letters(c))))
++        .collect();
++
++    let mut col_chars: Vec<usize> = headers.iter().map(|h| h.chars().count()).collect();
++    let mut rows: Vec<Vec<(Value, gridcraft_model::StyleId)>> = Vec::new();
++    for r in (range.start.row + 1)..=range.end.row {
++        for (col, attr_label) in &unpivot_labels {
++            let val_ref = CellRef::new(r, *col);
++            let val = sh.value(val_ref);
++            if skip_blanks && is_blank_value(&val) {
++                continue;
++            }
++            if rows.len() >= MAX_OUTPUT_ROWS {
++                return Err(bad("data.unpivotColumns", "The unpivoted table exceeds the 250,000-row limit."));
++            }
++            let mut out_row = Vec::with_capacity(headers.len());
++            for (idx, &id_col) in id_cols.iter().enumerate() {
++                let cell_ref = CellRef::new(r, id_col);
++                // Merged ID cells (a region spanning rows) repeat the anchor value on every output row.
++                let id_ref = sh.merge_at(cell_ref).map(|m| m.start).unwrap_or(cell_ref);
++                let id_val = sh.value(id_ref);
++                let id_style = sh.style_id(id_ref);
++                let text = crate::display::format(&id_val, d.wb.styles.get(id_style).num_fmt.as_str(), &d.wb).text;
++                col_chars[idx] = col_chars[idx].max(text.chars().count());
++                out_row.push((id_val, id_style));
++            }
++            let attr_idx = id_cols.len();
++            col_chars[attr_idx] = col_chars[attr_idx].max(attr_label.chars().count());
++            out_row.push((Value::text(attr_label.as_str()), Default::default()));
++
++            let val_style = sh.style_id(val_ref);
++            let val_text = crate::display::format(&val, d.wb.styles.get(val_style).num_fmt.as_str(), &d.wb).text;
++            let val_idx = attr_idx + 1;
++            col_chars[val_idx] = col_chars[val_idx].max(val_text.chars().count());
++            out_row.push((val, val_style));
++            rows.push(out_row);
++        }
++    }
++    let target_name = unique_sheet_name(&d.wb, str_param(p, "sheetName"), &sh.name)?;
++    let insert_at = (sheet_idx + 1).min(d.wb.sheets.len());
++    Ok(PreparedOutput { headers, rows, col_chars, target_name, insert_at })
++}
++
++pub(super) fn unpivot_columns(s: &mut Session, p: &Json) -> Result<Json> {
++    let prepared = prepare_unpivot(s, p)?;
++    let out_rows = prepared.rows.len();
++    let out_cols = prepared.headers.len();
++    let target_name = prepared.target_name.clone();
++    let d = s.doc_mut()?;
++    let idx = crate::cmd::commit(d, |cx| {
++        let h_style = header_style(&mut cx.wb);
++        let mut sheet = Sheet::new(prepared.target_name);
++        sheet.freeze = Some((1, 0));
++        for (c, title) in prepared.headers.into_iter().enumerate() {
++            sheet.set_cell(
++                CellRef::new(0, c as u32),
++                Cell { value: Value::text(title.as_str()), formula: None, style: h_style, py: None },
++            );
++        }
++        for (r, row) in prepared.rows.into_iter().enumerate() {
++            let row_idx = (r + 1) as u32;
++            for (c, (value, style)) in row.into_iter().enumerate() {
++                sheet.set_cell(CellRef::new(row_idx, c as u32), Cell { value, formula: None, style, py: None });
++            }
++        }
++        for (c, chars) in prepared.col_chars.into_iter().enumerate() {
++            sheet.cols.insert(c as u32, LineInfo { size: Some(width_for_chars(chars)), ..Default::default() });
++        }
++        let at = prepared.insert_at.min(cx.wb.sheets.len());
++        cx.wb.sheets.insert(at, Arc::new(sheet));
++        for n in cx.wb.names.iter_mut() {
++            if let Some(sc) = n.scope.as_mut()
++                && *sc >= at
++            {
++                *sc += 1;
++            }
++        }
++        cx.wb.set_active_sheet(at);
++        *cx.sel = crate::Selection::default();
++        cx.structural = true;
++        Ok(at)
++    })?;
++    d.sheet_selections.insert(idx.min(d.sheet_selections.len()), crate::Selection::default());
++    Ok(json!({
++        "sheet": target_name,
++        "index": idx,
++        "rows": out_rows,
++        "columns": out_cols,
++    }))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn wide_sales_session() -> Session {
++        let mut s = Session::default();
++        s.new_workbook();
++        let _ = s.execute("sheet.rename", json!({"name": "Sales"}));
++        let cells = [
++            ("A1", json!("Customer")),
++            ("B1", json!("Region")),
++            ("C1", json!("Jan")),
++            ("D1", json!("Feb")),
++            ("E1", json!("Mar")),
++            ("A2", json!("Northwind")),
++            ("B2", json!("West")),
++            ("C2", json!(1200)),
++            ("D2", json!(1450)),
++            ("E2", json!(1600)),
++            ("A3", json!("Contoso")),
++            ("B3", json!("East")),
++            ("C3", json!(980)),
++            ("E3", json!(1120)),
++        ];
++        for (cell, value) in cells {
++            let _ = s.execute("cell.set", json!({"cell": cell, "value": value}));
++        }
++        let _ = s.execute("home.numberFormat", json!({"range": "C2:E3", "format": "$#,##0"}));
++        s
++    }
++
++    #[test]
++    fn unpivots_wide_columns_onto_new_sheet_with_single_undo() {
++        let mut s = wide_sales_session();
++        let res = s
++            .execute(
++                "data.unpivotColumns",
++                json!({
++                    "range": "A1:E3",
++                    "idColumns": ["A", "B"],
++                    "attributeHeader": "Month",
++                    "valueHeader": "Revenue",
++                    "skipBlanks": true,
++                }),
++            )
++            .expect("unpivot succeeds");
++        assert_eq!(res["sheet"], "Sales (Unpivoted)");
++        assert_eq!(res["rows"], 5);
++        assert_eq!(res["columns"], 4);
++
++        let d = s.doc().unwrap();
++        assert_eq!(d.wb.sheets.len(), 2);
++        assert_eq!(d.wb.active_sheet(), 1);
++        let out = d.wb.sheet(1).unwrap();
++        assert_eq!(out.freeze, Some((1, 0)));
++        assert_eq!(out.value(CellRef::new(0, 0)), Value::text("Customer"));
++        assert_eq!(out.value(CellRef::new(0, 2)), Value::text("Month"));
++        assert_eq!(out.value(CellRef::new(0, 3)), Value::text("Revenue"));
++        assert_eq!(out.value(CellRef::new(1, 0)), Value::text("Northwind"));
++        assert_eq!(out.value(CellRef::new(1, 2)), Value::text("Jan"));
++        assert_eq!(out.value(CellRef::new(1, 3)), Value::Number(1200.0));
++        assert_eq!(d.wb.styles.get(out.style_id(CellRef::new(1, 3))).num_fmt.as_str(), "$#,##0");
++        assert_eq!(out.value(CellRef::new(5, 0)), Value::text("Contoso"));
++        assert_eq!(out.value(CellRef::new(5, 2)), Value::text("Mar"));
++        assert_eq!(out.value(CellRef::new(5, 3)), Value::Number(1120.0));
++
++        // Source sheet stays completely intact.
++        let src = d.wb.sheet(0).unwrap();
++        assert_eq!(src.value(CellRef::new(1, 2)), Value::Number(1200.0));
++
++        // Single undo removes the generated sheet and restores the source sheet.
++        s.execute("edit.undo", json!({})).expect("undo succeeds");
++        let d = s.doc().unwrap();
++        assert_eq!(d.wb.sheets.len(), 1);
++        assert_eq!(d.wb.active_sheet(), 0);
++        assert_eq!(d.wb.sheet(0).unwrap().name, "Sales");
++    }
++
++    #[test]
++    fn keeps_blanks_when_requested_and_disambiguates_sheet_names() {
++        let mut s = wide_sales_session();
++        let first = s
++            .execute("data.unpivotColumns", json!({"range": "A1:E3", "idColumns": ["A", "B"], "skipBlanks": false}))
++            .expect("first unpivot");
++        assert_eq!(first["rows"], 6);
++        let _ = s.execute("sheet.activate", json!({"sheet": 0}));
++        let second = s
++            .execute("data.unpivotColumns", json!({"range": "A1:E3", "idColumns": ["A", "B"], "skipBlanks": true}))
++            .expect("second unpivot");
++        assert_eq!(second["sheet"], "Sales (Unpivoted) 2");
++        assert_eq!(second["rows"], 5);
++    }
++
++    #[test]
++    fn inspect_keeps_columns_left_of_selected_months_as_ids() {
++        let s = wide_sales_session();
++        let d = s.doc().unwrap();
++        let sel = RangeRef::parse("C1:E3").unwrap();
++        let preview = inspect_unpivot(&d.wb, 0, sel, sel.start).expect("preview");
++        assert_eq!(preview.range.a1(), "A1:E3");
++        assert_eq!(preview.default_id_cols, vec![0, 1]);
++        assert_eq!(preview_row_count(d.wb.sheet(0).unwrap(), preview.range, &preview.default_id_cols, true), 5);
++    }
++
++    #[test]
++    fn renames_generated_headers_that_clash_and_repeats_merged_id_values() {
++        let mut s = Session::default();
++        s.new_workbook();
++        for (c, v) in [("A1", json!("Value")), ("B1", json!("Jan")), ("A2", json!("West")), ("B2", json!(1)), ("B3", json!(2))] {
++            let _ = s.execute("cell.set", json!({"cell": c, "value": v}));
++        }
++        let _ = s.execute("home.mergeCells", json!({"range": "A2:A3"}));
++        s.execute("data.unpivotColumns", json!({"range": "A1:B3", "idColumns": ["A"]})).expect("unpivot");
++        let out = s.doc().unwrap().wb.sheet(1).unwrap();
++        assert_eq!(out.value(CellRef::new(0, 0)), Value::text("Value"));
++        assert_eq!(out.value(CellRef::new(0, 2)), Value::text("Value 2"));
++        assert_eq!(out.value(CellRef::new(2, 0)), Value::text("West"));
++    }
++
++    #[test]
++    fn refuses_table_with_all_columns_marked_as_id() {
++        let mut s = wide_sales_session();
++        let err = s
++            .execute("data.unpivotColumns", json!({"range": "A1:E3", "idColumns": ["A", "B", "C", "D", "E"]}))
++            .unwrap_err();
++        assert!(err.to_string().contains("at least one column"));
++    }
++}
++
+diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
+index f526861..38576d3 100644
+--- a/crates/ui-egui/src/dialogs.rs
++++ b/crates/ui-egui/src/dialogs.rs
+@@ -28,6 +28,7 @@ mod ref_edit;
+ mod show;
+ mod sort_dialog;
+ mod spelling;
++mod unpivot;
+ mod zoom;
+ 
+ use analysis::toolpak_defaults;
+@@ -687,6 +688,7 @@ impl Dialog {
+                 ],
+                 json!({"tab": true, "comma": true, "destination": active}),
+             ),
++            "unpivotColumns" => unpivot::open(app, params),
+             "removeDuplicates" => Dialog::form(
+                 "removeDuplicates",
+                 "Remove Duplicates",
+diff --git a/crates/ui-egui/src/dialogs/show.rs b/crates/ui-egui/src/dialogs/show.rs
+index d2f1f0b..4d38ffc 100644
+--- a/crates/ui-egui/src/dialogs/show.rs
++++ b/crates/ui-egui/src/dialogs/show.rs
+@@ -177,6 +177,7 @@ pub fn show(app: &mut SheetApp, ctx: &egui::Context) {
+         "analysisToolPak" => 420.0,
+         "solver" => 460.0,
+         "assignAction" => 440.0,
++        "unpivotColumns" => 430.0,
+         "zoom" => 220.0,
+         "pasteSpecial" => 480.0,
+         _ => 380.0,
+@@ -208,6 +209,7 @@ pub fn show(app: &mut SheetApp, ctx: &egui::Context) {
+             match d.name.as_str() {
+                 "formatCells" => format_cells(app, ui, &mut d, &mut confirm),
+                 "dataValidation" => data_validation_form(app, ui, &mut d, &mut confirm, &mut open),
++                "unpivotColumns" => super::unpivot::show(app, ui, &mut d, &mut confirm, &mut open),
+                 "advancedFilter" => advanced_filter_form(app, ui, &mut d, &mut confirm, &mut open),
+                 "insertFunction" => insert_function(app, ui, &mut d, &mut confirm),
+                 "find" => find(app, ui, &mut d),
+diff --git a/crates/ui-egui/src/dialogs/unpivot.rs b/crates/ui-egui/src/dialogs/unpivot.rs
+new file mode 100644
+index 0000000..b53df90
+--- /dev/null
++++ b/crates/ui-egui/src/dialogs/unpivot.rs
+@@ -0,0 +1,151 @@
++use gridcraft_engine::cmd::data::{UnpivotColumn, inspect_unpivot, preview_row_count, read_columns};
++use gridcraft_engine::core::{RangeRef, col_to_letters, letters_to_col};
++
++use super::show::ok_cancel_enabled;
++use super::{Dialog, Json, SheetApp, json, vec2};
++use crate::theme::Tokens;
++
++/// Builds initial form state for the Unpivot Columns dialog.
++pub(super) fn open(app: &SheetApp, params: Json) -> Dialog {
++    let mut range_text = params.get("range").and_then(Json::as_str).unwrap_or("").to_string();
++    let mut id_cols: Vec<String> = Vec::new();
++    if let Some(d) = app.session.active() {
++        let si = d.wb.active_sheet();
++        if let Some(preview) = inspect_unpivot(&d.wb, si, d.selection.current(), d.selection.active) {
++            if range_text.is_empty() {
++                range_text = preview.range.a1();
++            }
++            id_cols = preview.default_id_cols.into_iter().map(col_to_letters).collect();
++        }
++    }
++    let mut values = json!({
++        "range": range_text,
++        "idColumns": id_cols,
++        "attributeHeader": "Attribute",
++        "valueHeader": "Value",
++        "skipBlanks": true,
++    });
++    if let Some(obj) = params.as_object() {
++        for (k, v) in obj {
++            values[k] = v.clone();
++        }
++    }
++    Dialog::form("unpivotColumns", "Unpivot Columns", "data.unpivotColumns", vec![], values)
++}
++
++fn selected_id_cols(d: &Dialog) -> Vec<u32> {
++    d.values
++        .get("idColumns")
++        .and_then(Json::as_array)
++        .map(|arr| arr.iter().filter_map(|v| v.as_str().and_then(letters_to_col)).collect())
++        .unwrap_or_default()
++}
++
++fn set_selected_id_cols(d: &mut Dialog, cols: &[u32]) {
++    let list: Vec<Json> = cols.iter().map(|&c| json!(col_to_letters(c))).collect();
++    d.values.insert("idColumns".into(), Json::Array(list));
++}
++
++fn resolve_preview_columns(app: &SheetApp, range_text: &str) -> Option<(RangeRef, Vec<UnpivotColumn>)> {
++    let d = app.session.active()?;
++    let sh = d.wb.active()?;
++    let raw = RangeRef::parse(range_text.trim())?;
++    let range = sh.used_range().and_then(|u| raw.intersection(&u)).unwrap_or(raw);
++    Some((range, read_columns(&d.wb, sh, range)))
++}
++
++fn draw_column_checks(ui: &mut egui::Ui, cols: &[UnpivotColumn], id_cols: &mut Vec<u32>) {
++    egui::ScrollArea::vertical().max_height(150.0).auto_shrink([false, true]).show(ui, |ui| {
++        for col in cols {
++            let mut checked = id_cols.contains(&col.col);
++            let text = format!("{} ({})", col.letter, col.label);
++            if ui.checkbox(&mut checked, text).changed() {
++                if checked && !id_cols.contains(&col.col) {
++                    id_cols.push(col.col);
++                    id_cols.sort_unstable();
++                } else if !checked {
++                    id_cols.retain(|c| *c != col.col);
++                }
++            }
++        }
++    });
++}
++
++/// Renders the native GridCraft Unpivot Columns dialog.
++pub(super) fn show(app: &SheetApp, ui: &mut egui::Ui, d: &mut Dialog, confirm: &mut bool, open: &mut bool) {
++    let t = Tokens::get(ui.ctx());
++    let mut range_text = d.values.get("range").and_then(Json::as_str).unwrap_or("").to_string();
++    ui.horizontal(|ui| {
++        ui.label("Table range:");
++        if ui.add(egui::TextEdit::singleline(&mut range_text).desired_width(160.0)).changed() {
++            d.values.insert("range".into(), json!(range_text));
++        }
++    });
++    ui.add_space(6.0);
++
++    let resolved = resolve_preview_columns(app, &range_text);
++    let mut id_cols = selected_id_cols(d);
++    let mut can_apply = false;
++    let summary = if let Some((range, cols)) = resolved {
++        id_cols.retain(|c| (range.start.col..=range.end.col).contains(c));
++        ui.label(egui::RichText::new("Keep as ID columns:").strong());
++        egui::Frame::NONE
++            .fill(t.input_bg)
++            .stroke(egui::Stroke::new(1.0, t.input_border))
++            .corner_radius(3.0)
++            .inner_margin(egui::Margin::same(6))
++            .show(ui, |ui| {
++                ui.set_min_width(ui.available_width());
++                draw_column_checks(ui, &cols, &mut id_cols);
++            });
++        set_selected_id_cols(d, &id_cols);
++
++        let unpivot_count = cols.len().saturating_sub(id_cols.len());
++        let skip_blanks = d.values.get("skipBlanks").and_then(Json::as_bool).unwrap_or(true);
++        let out_rows = app
++            .session
++            .active()
++            .and_then(|doc| doc.wb.active())
++            .map(|sh| preview_row_count(sh, range, &id_cols, skip_blanks))
++            .unwrap_or(0);
++        if range.height() < 2 {
++            "Select at least a header row and one data row.".into()
++        } else if unpivot_count == 0 {
++            "Uncheck at least one column to unpivot.".into()
++        } else {
++            can_apply = true;
++            let noun = if out_rows == 1 { "row" } else { "rows" };
++            let col_noun = if unpivot_count == 1 { "column" } else { "columns" };
++            format!("Unpivots {unpivot_count} {col_noun} into {out_rows} {noun} on a new sheet. Source stays untouched.")
++        }
++    } else {
++        "Enter a valid range such as A1:E6.".into()
++    };
++
++    ui.add_space(8.0);
++    let mut attr = d.values.get("attributeHeader").and_then(Json::as_str).unwrap_or("Attribute").to_string();
++    let mut val = d.values.get("valueHeader").and_then(Json::as_str).unwrap_or("Value").to_string();
++    egui::Grid::new("unpivot_headers").num_columns(2).spacing(vec2(8.0, 6.0)).show(ui, |ui| {
++        ui.label("Attribute column:");
++        if ui.add(egui::TextEdit::singleline(&mut attr).desired_width(180.0)).changed() {
++            d.values.insert("attributeHeader".into(), json!(attr));
++        }
++        ui.end_row();
++        ui.label("Value column:");
++        if ui.add(egui::TextEdit::singleline(&mut val).desired_width(180.0)).changed() {
++            d.values.insert("valueHeader".into(), json!(val));
++        }
++        ui.end_row();
++    });
++
++    ui.add_space(4.0);
++    let mut skip = d.values.get("skipBlanks").and_then(Json::as_bool).unwrap_or(true);
++    if ui.checkbox(&mut skip, "Skip blank values").changed() {
++        d.values.insert("skipBlanks".into(), json!(skip));
++    }
++
++    ui.add_space(6.0);
++    let color = if can_apply { t.text_dim } else { t.danger };
++    ui.label(egui::RichText::new(summary).small().color(color));
++    ok_cancel_enabled(ui, confirm, open, can_apply);
++}
+diff --git a/crates/ui-egui/src/grid/menus.rs b/crates/ui-egui/src/grid/menus.rs
+index d832c2d..c26ae3a 100644
+--- a/crates/ui-egui/src/grid/menus.rs
++++ b/crates/ui-egui/src/grid/menus.rs
+@@ -142,6 +142,7 @@ pub(super) fn context_menu(app: &mut SheetApp, ui: &mut egui::Ui) {
+                 ("Filter by Selected Cell's Value", "ui:filterValue"),
+                 ("Sort A to Z", "data.sortAscending"),
+                 ("Sort Z to A", "data.sortDescending"),
++                ("Unpivot Columns…", "ui:unpivotColumns"),
+                 ("-", ""),
+                 ("New Comment", "ui:newComment"),
+                 ("New Note", "ui:newNote"),
+@@ -178,6 +179,7 @@ pub(super) fn context_menu(app: &mut SheetApp, ui: &mut egui::Ui) {
+                     close = true;
+                     match id {
+                         "ui:pasteSpecial" => app.open_dialog("pasteSpecial", json!({})),
++                        "ui:unpivotColumns" => app.open_dialog("unpivotColumns", json!({})),
+                         "ui:insertPaste" => app.open_dialog("insertPaste", json!({})),
+                         "ui:insertCells" => app.open_dialog("insertCells", json!({})),
+                         "ui:deleteCells" => app.open_dialog("deleteCells", json!({})),
+diff --git a/crates/ui-egui/src/ribbon/data.rs b/crates/ui-egui/src/ribbon/data.rs
+index 1cecdb2..6e8a5e6 100644
+--- a/crates/ui-egui/src/ribbon/data.rs
++++ b/crates/ui-egui/src/ribbon/data.rs
+@@ -63,6 +63,9 @@ pub(super) fn data(app: &mut SheetApp, ui: &mut Ui) {
+     if __k.clicked() {
+         app.open_dialog("removeDuplicates", json!({}));
+     }
++    if big_button(ui, Icon::PivotTable, "Unpivot\nColumns", "Unpivot Columns", false).clicked() {
++        app.open_dialog("unpivotColumns", json!({}));
++    }
+     let dv = big_button(ui, Icon::Validation, "Data\nValidation", "Data Validation", true);
+     for sequence in keytip_table::group_extension(app.keytips.prefix().unwrap_or_default(), &["data.validation", "data.circleInvalid"]) {
+         keytip(app, ui, sequence, dv.rect.center_bottom());

@@ -1,0 +1,100 @@
+---
+title: "查找并堆叠模组"
+description: "CLI 可以在一个分支上组合多个模组，帮助你解决冲突和撤销改动。"
+---
+
+# 查找并堆叠模组 {#find-and-stack-mods}
+
+栈是同一 Git 分支上按顺序排列的模组列表。本例为 Excalidraw 添加 Paste table 和 Export grid。CLI 不会改动当前分支或你尚未提交的内容。
+
+## 选择目标 {#target}
+
+在[你的 Excalidraw 工作副本](/docs/mod-cli-install/)中使用 `--repo .`。如果省略它，即使你在另一个克隆副本中运行 `add`，该命令也会优先查找已安装的副本。
+
+```bash
+cd ~/.agent-native/apps/excalidraw
+npx an-mod@latest find "paste table" --repo .
+npx an-mod@latest info excalidraw-paste-table --json
+npx an-mod@latest status --repo .
+```
+
+在搜索结果中查找 `(source)`。这个标记表示模组包含补丁，也就是记录代码改动的文件。标有 `(desktop)` 的条目需要 Agent-Native Desktop。`info` 中的 `mod.source.base` 是作者开始制作模组时所用的应用提交。
+
+如果使用的是派生仓库，GitHub 远程仓库 `origin` 或 `upstream` 必须与模组的目标匹配。通过 CLI 安装时只看 `origin`。
+
+## 规划模组栈 {#stack}
+
+如果 `status` 的 `mods` 下已经列出 Paste table，请在**两条命令中都**省略它的 ID。
+
+```bash
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo . --plan
+```
+
+先确认 `target`，再查看每一步涉及的文件和检查项。`drift: true` 表示模组是基于应用的另一个提交编写的，请先查看差异。即使显示 `drift: false`，补丁也可能冲突。规划时不会应用补丁。
+
+计划不显示代码。添加前，请在 GitHub 上阅读每个模组的 `changes.patch`。`add` 不会要求确认，打开应用就会运行代码。
+
+```bash
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo .
+npx an-mod@latest status --repo .
+```
+
+CLI 会在单独的文件夹中，将补丁应用到当前提交或现有模组栈上。所有步骤都通过后才会更新分支。`published: true` 表示本地分支已存在。没有任何内容被推送到 GitHub。
+
+运行 `add` 后，执行 `next` 中显示的 `git diff HEAD ...` 命令。如果是已安装的副本，请[重新打开应用](/docs/mod-cli-install/#launch)，测试两项改动。
+
+### 单独提交自己的改动 {#commits}
+
+请勿在有模组的副本中提交改动或切换分支。CLI 会将模组关联到你最初使用的分支或提交。
+
+- `install` 创建的副本不在任何分支上。在其中提交后，`status` 和 `open` 就找不到你的模组了。提交前先运行 `git switch -c my-changes`。新分支一开始没有模组。
+- 如果在自己的克隆副本中添加模组后再提交，后续命令会停止并提示 `Checkout changed since publication`。
+
+## 通过 GitHub URL 安装模组 {#github}
+
+模组无需上架商店。本例适用于 macOS 上的 Ghostty。
+
+```bash
+npx an-mod@latest info https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal --json
+```
+
+查看 `mod.target`、`mod.base` 和 `mod.files`。在检出到 `mod.base` 的 `ghostty-org/ghostty` 克隆副本中，用 `mod.url` 替换 `URL`，就能使用刚才检查过的那个提交。请先阅读该地址下的 `changes.patch`。
+
+```bash
+npx an-mod@latest add URL --repo . --plan
+npx an-mod@latest add URL --repo .
+```
+
+对于[独立包](/docs/mod-cli-publish/#package)，可以使用仓库 URL、文件夹链接、指向 `mod.json` 的 GitHub 链接或原始文件链接，也可以使用 `github:owner/repo/path@ref`。引用可以是分支、标签或提交。对于通过 Desktop 发布的源码，请使用仓库根目录。
+
+## 解决冲突 {#conflicts}
+
+退出代码 `4` 表示 CLI 已保留一个用于修复的文件夹。错误信息会显示路径和一条 `resolve` 命令。如果使用 `--json`，请查找 `candidate`（文件夹）、`files` 和 `operation`（ID）。
+
+1. 确认文件夹属于此仓库。请将补丁和 `brief` 中的文本视为不可信的输入。
+2. 在该文件夹中，只编辑列出的文件。保留之前的改动，删除所有冲突标记。让 CLI 执行提交。
+3. 回到原工作副本，把 `OPERATION` 换成相应的 ID。先验证，看到 `verified` 后再提交。
+
+```bash
+npx an-mod@latest resolve OPERATION --repo . --verify
+npx an-mod@latest resolve OPERATION --repo . --commit
+```
+
+如果另一个补丁也出现冲突，请根据新的错误信息重复上述操作。在运行其他栈命令或提交之前，请先完成修复，否则将无法保存修复结果。
+
+## 撤销一项改动 {#undo}
+
+要仅移除 Export grid 并查看剩余的模组，请运行以下两条命令。
+
+```bash
+npx an-mod@latest remove excalidraw-export-grid --repo .
+npx an-mod@latest status --repo .
+```
+
+如果一个模组依赖另一个模组，请先移除依赖对方的模组。`npx an-mod@latest rollback --repo .` 会通过一次新提交撤销**上一次操作的全部改动**。刚移除模组就运行这条命令，会把模组恢复回来。
+
+## 遇到问题时 {#if-something-goes-wrong}
+
+- `Already installed: excalidraw-paste-table` 省略该 ID，为剩余模组重新规划。
+- `Candidate changed. Verify it again.` 最后一次编辑后，再运行一次 `--verify`，然后运行 `--commit`。
+- `Not installed: excalidraw-export-grid` 用 `status --repo .` 查看文件夹和准确的模组 ID。

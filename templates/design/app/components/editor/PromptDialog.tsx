@@ -2,6 +2,7 @@ import { trackEvent } from "@agent-native/core/client/analytics";
 import { appApiPath } from "@agent-native/core/client/api-path";
 import { useT } from "@agent-native/core/client/i18n";
 import { useOrg } from "@agent-native/core/client/org";
+import { ATTACHMENT_ONLY_MESSAGE } from "@agent-native/core/shared";
 import {
   type AgentChatContextItem,
   type ComposerContextMenuItem,
@@ -16,8 +17,15 @@ import { LazyChunkErrorBoundary } from "@agent-native/toolkit/app/shared";
 import { LazyChunkRetryFallback } from "@agent-native/toolkit/app/shared";
 import { useEagerFileUploads } from "@agent-native/toolkit/composer/use-eager-file-uploads";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { Toggle } from "@agent-native/toolkit/ui/base-ui/toggle";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { ColorWheelIcon, ViewGridIcon } from "@radix-ui/react-icons";
-import { IconArtboard } from "@tabler/icons-react";
+import type { DesignHarnessOptions } from "@shared/design-harness/options";
+import { IconArrowsSplit, IconArtboard } from "@tabler/icons-react";
 import {
   lazy,
   Suspense,
@@ -68,6 +76,7 @@ import {
   MAX_IMAGE_ATTACHMENT_MB,
   MAX_TOTAL_IMAGE_ATTACHMENT_BYTES,
   MAX_TOTAL_IMAGE_ATTACHMENT_MB,
+  capExtractedUploadText,
   MAX_UPLOAD_BYTES,
   MAX_UPLOAD_FILES_PER_REQUEST,
   MAX_UPLOAD_MB,
@@ -82,6 +91,8 @@ export interface UploadedFile {
   size: number;
   textContent?: string;
   textTruncated?: boolean;
+  textUnreadable?: boolean;
+  textUnsupported?: boolean;
   dataUrl?: string;
 }
 
@@ -143,7 +154,12 @@ export function preloadPromptComposer() {
 
 export type PromptCreationMode = "design" | "app";
 
+export type DesignSubmitOptions = PromptComposerSubmitOptions & {
+  designOptions?: DesignHarnessOptions;
+};
+
 interface PromptPopoverProps {
+  showDesignControls?: boolean;
   composerComponent?: ComponentType<PromptComposerProps>;
   inline?: boolean;
   submissionIdentity?: string;
@@ -170,6 +186,7 @@ interface PromptPopoverProps {
   modelStatusChecksEnabled?: boolean;
   requireAgentEngine?: boolean;
   showMissingApiKeySetup?: boolean;
+  hideProviderStatusNotice?: boolean;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: string;
@@ -181,7 +198,7 @@ interface PromptPopoverProps {
   onSubmit: (
     prompt: string,
     files: UploadedFile[],
-    options: PromptComposerSubmitOptions,
+    options: DesignSubmitOptions,
   ) => void | Promise<void>;
   onBeforeSubmit?: (
     draft?: ComposerDraftSnapshot,
@@ -235,6 +252,7 @@ function hasOpenNestedPromptPopoverSurface() {
 export default function PromptPopover({
   composerComponent,
   inline = false,
+  showDesignControls = false,
   submissionIdentity,
   contextItems,
   contextMenuItems,
@@ -256,6 +274,7 @@ export default function PromptPopover({
   modelStatusChecksEnabled,
   requireAgentEngine,
   showMissingApiKeySetup,
+  hideProviderStatusNotice,
   open,
   onOpenChange: onPopoverOpenChange,
   title,
@@ -312,6 +331,9 @@ export default function PromptPopover({
       ? `${baseDraftScope}:pending`
       : `${baseDraftScope}:${org?.orgId ?? "none"}`
     : `${baseDraftScope}:anonymous`;
+  const [experimentScope, setExperimentScope] = useState<string | null>(null);
+  const experiment =
+    showDesignControls && experimentScope === orgScopedDraftScope;
   const recoveryScope = `${orgScopedDraftScope}:${submissionIdentity ?? ""}`;
   const draftScopeRef = useRef(recoveryScope);
   draftScopeRef.current = recoveryScope;
@@ -446,7 +468,7 @@ export default function PromptPopover({
             }),
           );
         }
-        return uploadedFiles;
+        return capExtractedUploadText(uploadedFiles);
       } catch (error) {
         const cleanupResults = await Promise.allSettled(
           uploadedFiles.map(deleteUploadedFile),
@@ -510,7 +532,12 @@ export default function PromptPopover({
       options: PromptComposerSubmitOptions,
     ) => {
       if (submittingRef.current) return;
-      const recoveryText = inline ? (draftTextRef.current ?? text) : text;
+      const recoveryText =
+        text === ATTACHMENT_ONLY_MESSAGE && files.length > 0
+          ? (draftTextRef.current ?? "")
+          : inline
+            ? (draftTextRef.current ?? text)
+            : text;
       const submissionScope = recoveryScope;
       submittingRef.current = true;
       setSubmitting(true);
@@ -562,7 +589,13 @@ export default function PromptPopover({
       }
       try {
         retainFiles(files);
-        await onSubmit(text, uploaded, submissionOptions);
+        await onSubmit(
+          text,
+          uploaded,
+          experiment
+            ? { ...submissionOptions, designOptions: { experiment: true } }
+            : submissionOptions,
+        );
         commitFiles(files);
         setSubmitting(false);
         submittingRef.current = false;
@@ -587,6 +620,7 @@ export default function PromptPopover({
       }
     },
     [
+      experiment,
       commitFiles,
       discardFiles,
       onOpenChange,
@@ -674,6 +708,7 @@ export default function PromptPopover({
       modelStatusChecksEnabled={modelStatusChecksEnabled}
       requireAgentEngine={requireAgentEngine}
       showMissingApiKeySetup={showMissingApiKeySetup}
+      hideProviderStatusNotice={hideProviderStatusNotice}
       placeholder={placeholder ?? t("home.describeBuild")}
       onSubmit={handleSubmit}
       onBeforeSubmit={onBeforeSubmit}
@@ -700,7 +735,43 @@ export default function PromptPopover({
         ? {}
         : { includeDefaultMentionSearch })}
       // Inside the composer so an attached setup card above meets the box directly.
-      toolbarSlot={inline ? creationModeToggle : undefined}
+      toolbarSlot={
+        showDesignControls ? (
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <Toggle
+                  type="button"
+                  size="md"
+                  radius="full"
+                  color={experiment ? "accent" : "gray"}
+                  aria-label={t("promptDialog.experiment")}
+                  aria-description={t("promptDialog.experimentHint")}
+                  pressed={experiment}
+                  onPressedChange={(enabled) =>
+                    setExperimentScope(enabled ? orgScopedDraftScope : null)
+                  }
+                  disabled={
+                    disabled ||
+                    loading ||
+                    submitting ||
+                    uploading ||
+                    (scopeDraftsToOrg && orgPending)
+                  }
+                />
+              }
+            >
+              <IconArrowsSplit aria-hidden="true" />
+              {t("promptDialog.experiment")}
+            </TooltipTrigger>
+            <TooltipPopup side="top">
+              {t("promptDialog.experimentHint")}
+            </TooltipPopup>
+          </Tooltip>
+        ) : inline ? (
+          creationModeToggle
+        ) : undefined
+      }
     />
   );
 

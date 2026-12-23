@@ -1,0 +1,139 @@
+ArtCraft application icons
+
+These unmodified 128px icons are distributed under the MIT license.
+
+anicraft.png
+Copyright (c) 2026 ArtCraft Team and the AniCraft contributors
+https://github.com/storytold/anicraft/blob/main/assets/app-icon/hicolor/128x128/apps/ai.storyteller.anicraft.png
+
+cadcraft.png
+Copyright (c) 2026 ArtCraft Team and the CADCraft contributors
+https://github.com/storytold/cadcraft/blob/main/assets/app-icon/hicolor/128x128/apps/ai.storyteller.cadcraft.png
+
+deckcraft.png
+Copyright (c) 2026 ArtCraft Team and the DeckCraft contributors
+https://github.com/storytold/deckcraft/blob/main/assets/app-icon/hicolor/128x128/apps/ai.storyteller.deckcraft.png
+
+designcraft.png
+Copyright (c) 2026 ArtCraft Team and the DesignCraft contributors
+https://github.com/storytold/designcraft/blob/main/assets/app-icon/hicolor/128x128/apps/ai.storyteller.designcraft.png
+
+effectcraft.png
+Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors
+https://github.com/storytold/effectcraft/blob/main/assets/app-icon/hicolor/128x128/apps/ai.storyteller.effectcraft.png
+
+figcraft.png
+Copyright (c) 2026 ArtCraft Team and the FigCraft contributors
+https://github.com/storytold/figcraft/blob/main/assets/app-icon/hicolor/128x128/apps/ai.storyteller.figcraft.png
+
+filmcraft.png
+Copyright (c) 2026 ArtCraft Team and the FilmCraft contributors
+Icon design by Brandon Thomas
+https://github.com/storytold/filmcraft/blob/main/assets/app-icon/hicolor/128x128/apps/ai.storyteller.filmcraft.png
+
+fontcraft.png
+Copyright (c) 2026 the FontCraft contributors
+https://github.com/storytold/fontcraft/blob/main/assets/app-icon/hicolor/128x128/apps/ai.storyteller.fontcraft.png
+
+gridcraft.png
+Copyright (c) 2026 ArtCraft Team and the GridCraft contributors
+https://github.com/storytold/gridcraft/blob/main/assets/app-icon/hicolor/128x128/apps/ai.storyteller.gridcraft.png
+
+lightcraft.png
+Copyright (c) 2026 ArtCraft Team and the LightCraft contributors
+https://github.com/storytold/lightcraft/blob/main/assets/app-icon/hicolor/128x128/apps/ai.storyteller.lightcraft.png
+
+loopcraft.png
+Copyright (c) 2026 ArtCraft Team and the LoopCraft contributors
+https://github.com/storytold/loopcraft/blob/main/assets/app-icon/hicolor/128x128/apps/ai.storyteller.loopcraft.png
+
+mailcraft.png
+Copyright (c) 2026 the MailCraft contributors
+Icon design by Martin Ball
+https://github.com/UCSLabs/mailcraft/blob/main/assets/app-icon/hicolor/128x128/apps/io.github.billsecond.mailcraft.png
+
+materialcraft.png
+Copyright (c) 2026 ArtCraft Team and the MaterialCraft contributors
+https://github.com/storytold/materialcraft/blob/main/assets/app-icon/hicolor/128x128/apps/ai.storyteller.materialcraft.png
+
+pdfcraft.png
+Copyright (c) 2026 ArtCraft Team and the PdfCraft contributors
+https://github.com/storytold/pdfcraft/blob/main/assets/app-icon/hicolor/128x128/apps/ai.storyteller.pdfcraft.png
+
+photocraft.png
+Copyright (c) 2026 ArtCraft Team and the PhotoCraft contributors
+https://github.com/storytold/photocraft/blob/main/assets/app-icon/hicolor/128x128/apps/ai.storyteller.photocraft.png
+
+soundcraft.png
+Copyright (c) 2026 ArtCraft Team and the SoundCraft contributors
+https://github.com/storytold/soundcraft/blob/main/assets/app-icon/hicolor/128x128/apps/ai.storyteller.soundcraft.png
+
+stencilcraft.png
+Copyright (c) 2026 StencilCraft contributors
+https://github.com/storytold/stencilcraft/blob/main/assets/app-icon/hicolor/128x128/apps/ai.storyteller.stencilcraft.png
+
+texturecraft.png
+Copyright (c) 2026 ArtCraft Team and the TextureCraft contributors
+https://github.com/storytold/texturecraft/blob/main/assets/app-icon/hicolor/128x128/apps/ai.storyteller.texturecraft.png
+
+vectorcraft.png
+Copyright (c) 2026 ArtCraft Team and the VectorCraft contributors
+https://github.com/storytold/vectorcraft/blob/main/assets/app-icon/hicolor/128x128/apps/ai.storyteller.vectorcraft.png
+
+wordcraft.png
+Copyright (c) 2026 ArtCraft Team and the WordCraft contributors
+https://github.com/storytold/wordcraft/blob/main/assets/app-icon/hicolor/128x128/apps/ai.storyteller.wordcraft.png
+
+Hosted app artwork
+
+The following unmodified icons and screenshots of the MIT-licensed interfaces
+identify the upstream hosted apps. The screenshots were captured on 2026-12-13
+with original sample content. No user documents or third-party media are included.
+
+hosted/excalidraw.png
+Copyright (c) 2020 Excalidraw
+https://github.com/excalidraw/excalidraw/blob/3eeb6026bc7f25884491fbadc1941aaffe0ed104/public/apple-touch-icon.png
+
+hosted/markmap.png and ../previews/markmap.png
+Copyright (c) 2020 Gerald
+PNG decoded from brandImage in https://github.com/markmap/markmap/blob/f5c2f161f2ad1d02da48a5fedfe3a0fc0cf9e772/packages/page/src/client/brand.ts
+https://markmap.js.org/editor with a sample video outline in Cards mode
+
+hosted/opencut.png and ../previews/opencut.png
+Copyright 2025-2026 OpenCut
+https://github.com/OpenCut-app/opencut-classic/blob/cf5e79e919144200294fb9fed22a222592a0aeea/apps/web/public/icons/android-icon-192x192.png
+https://opencut.app/projects with an original title card on the timeline
+
+marktext.png
+Copyright (c) 2017-present Luo Ran
+Copyright (c) 2018-present MarkText Contributors
+https://github.com/marktext/marktext/blob/b35418715b83cc1f83b66014a1d12c52886966fb/packages/desktop/build/icons/256x256/marktext.png
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+For the unmodified hosted icons for Super Productivity, Pixelorama, Readest,
+marimo, drawDB, DBeaver, Memos, Syncthing, OpenClaw, Open WebUI and ComfyUI, see “Store screenshots and app icons” for sources and license terms. The Syncthing icon is original Agent-Native artwork.
+
+zettlr.png is not covered by the MIT license above. Zettlr is a registered
+trademark and its icon is all rights reserved. The unmodified icon identifies
+Zettlr in our comparison, which its usage terms allow:
+https://www.zettlr.com/press#usage-rights
+https://github.com/Zettlr/Zettlr/blob/661e6292c85dc60fe6ad73b0b10a9d9fdf08d6aa/resources/icons/png/256x256.png

@@ -1273,7 +1273,7 @@ describe("call-agent action", () => {
         ).catch((error) => error);
 
         expect(outcome.message).toContain(
-          `Open ${origin}/settings/model#llm (Settings > Agent > AI providers)`,
+          `Open ${origin}/settings/model#llm (Settings > Agent > Model)`,
         );
         expect(outcome.message).toContain("in the Slides app");
       },

@@ -428,6 +428,8 @@ export default {
       "此仪表板为空。告诉 AI 助手你想在这里看到哪些图表和数据，例如“显示过去 90 天按归因来源划分的注册数”，它会为你填充此仪表板。",
     editSqlQuery: "编辑 SQL 查询",
     chartUnavailable: "图表不可用",
+    invalidPanelSql:
+      "此面板的 SQL 与所选数据源不兼容。请检查列类型和支持的函数。",
     failedToDecodePanel: "无法解码面板",
     untitledAnalysis: "未命名分析",
     untitledDashboard: "未命名仪表板",
@@ -691,7 +693,7 @@ export default {
     uploadFile: "上传文件",
     googleSheetsExport: "Google Sheets 导出",
     googleSheetsExportDescription:
-      "通过共享的 Google 连接将仪表板报告导出到 Google Sheets。",
+      "将仪表板报告导出到您自己 Google 云端硬盘中的 Google Sheets。",
     connected: "已连接",
     googleSheets: "Google Sheets",
     open: "打开",
@@ -1310,6 +1312,9 @@ export default {
     collapseDescription: "折叠说明",
     expandDescription: "展开说明",
     drilldownChartPoints: "图表数据点",
+    drilldownMetricAggregateOnly:
+      "此卡片没有记录查询，因此这里显示的是卡片自身查询的结果。",
+    chartCsvIncomplete: "导出不完整：查询仅返回了部分行。",
     drilldownPreviousPage: "上一页图表数据点",
     drilldownNextPage: "下一页图表数据点",
     drilldownPageRange: "显示第 {{start}}–{{end}} 项，共 {{total}} 项",
@@ -1365,6 +1370,10 @@ export default {
     promoteCustomBlockMessage:
       "将自定义块“{{title}}”提升为可复用的原生 Analytics 应用代码。",
     fullScreen: "全屏",
+    viewData: "查看数据",
+    panelViewLabel: "面板视图",
+    chartView: "图表",
+    dataView: "数据",
     refresh: "刷新",
     refreshing: "正在刷新...",
     updating: "正在更新",
@@ -1395,6 +1404,8 @@ export default {
     exportingToGoogleSheets: "正在导出到 Google Sheets...",
     googleSheetsExported: "已导出到 Google Sheets",
     openGoogleSheet: "打开表格",
+    googleSheetsConnectRequired: "连接 Google Sheets 以导出此面板。",
+    googleSheetsReconnectRequired: "重新连接 Google Sheets 以导出此面板。",
     googleSheetsExportFailed: "无法导出到 Google Sheets：{{message}}",
     viewSql: "查看 SQL",
     dragToReorder: "拖动以重新排序",
@@ -2114,6 +2125,11 @@ export default {
   semanticLayer: {
     addDefinition: "添加定义",
     adminOnlyNote: "只有组织管理员可以修改定义。",
+    dbtEmpty: "尚无 dbt 指标。",
+    dbtLoadFailed: "无法加载 dbt 指标。请重试。",
+    dbtNotConnected: "在 设置 › 集成 中连接 dbt Cloud，即可在此列出其指标。",
+    dbtPartial: "部分 dbt 指标无法读取。",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "定义",
     edit: "编辑",
     editNamed: "编辑 {{name}}",
@@ -2192,12 +2208,20 @@ export default {
     dbtDisabled: "已停用",
     dbtAdminOnly: "只有组织管理员可以更改此连接。",
     dbtReadFailed: "无法加载 dbt 连接。",
+    dbtConnectionRestricted:
+      "Analytics 有一个仅限其他人使用的 dbt 连接，因此您无法在此查看或更改它。管理员可以在工作区的连接设置中更改其访问权限。",
     dbtSeveralConnections:
       "Analytics 已被授权多个 dbt 连接，因此此面板无法编辑其中任何一个。请在设置 → 集成中移除多余的连接，只保留一个。",
     dbtSave: "保存连接",
     dbtChecking: "检查中",
     dbtSaveFailed: "无法保存 dbt 连接。",
-    dbtRestoreFailed: "令牌未保存，dbt 连接仍处于暂停状态。请再次保存以恢复。",
+    dbtDisconnect: "断开连接",
+    dbtDisconnectTitle: "要断开 dbt Cloud 的连接吗？",
+    dbtDisconnectDescription:
+      "Analytics 将停止使用此 dbt 账户，并会移除组织的 dbt 令牌，除非其他应用的 dbt 连接仍在使用它。如需使用其他 dbt 账户，请之后重新设置。",
+    dbtDisconnectFailed: "无法断开 dbt Cloud 的连接。",
+    dbtTokenCleanupFailed:
+      "dbt Cloud 已断开连接，但无法删除其已保存的令牌。请再次断开连接以删除它。",
   },
   dataNotes: {
     since: "自 {{date}} 起",

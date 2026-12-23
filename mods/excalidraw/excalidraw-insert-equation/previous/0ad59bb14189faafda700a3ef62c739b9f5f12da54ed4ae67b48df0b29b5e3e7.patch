@@ -1,0 +1,587 @@
+diff --git a/packages/excalidraw/actions/actionEditEquation.ts b/packages/excalidraw/actions/actionEditEquation.ts
+new file mode 100644
+index 0000000..3c6f061
+--- /dev/null
++++ b/packages/excalidraw/actions/actionEditEquation.ts
+@@ -0,0 +1,30 @@
++import { equationIcon } from "../components/icons";
++import { isImageElement } from "../element/typeChecks";
++import { CaptureUpdateAction } from "../store";
++import { register } from "./register";
++
++export const actionEditEquation = register({
++  name: "editEquation",
++  label: "labels.editEquation",
++  icon: equationIcon,
++  trackEvent: { category: "element" },
++  predicate: (_, state, __, app) => {
++    const selected = app.scene.getSelectedElements(state);
++    const element = selected[0];
++    return (
++      selected.length === 1 &&
++      isImageElement(element) &&
++      !element.locked &&
++      typeof element.customData?.latex === "string"
++    );
++  },
++  perform: (_, state, __, app) => ({
++    appState: {
++      openDialog: {
++        name: "equation",
++        elementId: app.scene.getSelectedElements(state)[0].id,
++      },
++    },
++    captureUpdate: CaptureUpdateAction.EVENTUALLY,
++  }),
++});
+diff --git a/packages/excalidraw/actions/types.ts b/packages/excalidraw/actions/types.ts
+index 71ac9f4..619cf48 100644
+--- a/packages/excalidraw/actions/types.ts
++++ b/packages/excalidraw/actions/types.ts
+@@ -135,6 +135,7 @@ export type ActionName =
+   | "autoResize"
+   | "elementStats"
+   | "searchMenu"
++  | "editEquation"
+   | "copyElementLink"
+   | "linkToElement"
+   | "cropEditor"
+diff --git a/packages/excalidraw/components/Actions.tsx b/packages/excalidraw/components/Actions.tsx
+index cd9120f..e448c76 100644
+--- a/packages/excalidraw/components/Actions.tsx
++++ b/packages/excalidraw/components/Actions.tsx
+@@ -42,6 +42,7 @@ import "./Actions.scss";
+ import DropdownMenu from "./dropdownMenu/DropdownMenu";
+ import {
+   EmbedIcon,
++  equationIcon,
+   extraToolsIcon,
+   frameToolIcon,
+   mermaidLogoIcon,
+@@ -376,6 +377,14 @@ export const ShapesSwitcher = ({
+           >
+             {t("toolBar.embeddable")}
+           </DropdownMenu.Item>
++          {UIOptions.tools?.image !== false && (
++            <DropdownMenu.Item
++              onSelect={() => app.setOpenDialog({ name: "equation" })}
++              icon={equationIcon}
++            >
++              {t("labels.equation")}
++            </DropdownMenu.Item>
++          )}
+           <DropdownMenu.Item
+             onSelect={() => app.setActiveTool({ type: "laser" })}
+             icon={laserPointerToolIcon}
+diff --git a/packages/excalidraw/components/App.tsx b/packages/excalidraw/components/App.tsx
+index cf2ef3c..6ec204e 100644
+--- a/packages/excalidraw/components/App.tsx
++++ b/packages/excalidraw/components/App.tsx
+@@ -456,6 +456,7 @@ import {
+ } from "@excalidraw/math";
+ import { cropElement } from "../element/cropElement";
+ import { wrapText } from "../element/textWrapping";
++import { actionEditEquation } from "../actions/actionEditEquation";
+ import { actionCopyElementLink } from "../actions/actionElementLink";
+ import { isElementLink, parseElementLinkFromURL } from "../element/elementLink";
+ import {
+@@ -10884,6 +10885,9 @@ class App extends React.Component<AppProps, AppState> {
+       actionRemoveAllElementsFromFrame,
+       actionWrapSelectionInFrame,
+       CONTEXT_MENU_SEPARATOR,
++      ...(this.actionManager.isActionEnabled(actionEditEquation)
++        ? [actionEditEquation]
++        : []),
+       actionToggleCropEditor,
+       CONTEXT_MENU_SEPARATOR,
+       ...options,
+diff --git a/packages/excalidraw/components/EquationDialog.scss b/packages/excalidraw/components/EquationDialog.scss
+new file mode 100644
+index 0000000..80abf2b
+--- /dev/null
++++ b/packages/excalidraw/components/EquationDialog.scss
+@@ -0,0 +1,18 @@
++.excalidraw .EquationDialog {
++  .EquationDialog__output {
++    display: flex;
++    align-items: center;
++    justify-content: center;
++    min-height: 9rem;
++    margin: 1rem 0;
++    color: var(--color-danger);
++    img {
++      max-width: 100%;
++      filter: var(--theme-filter);
++      max-height: 14rem;
++    }
++  }
++  button:disabled {
++    opacity: 0.5;
++  }
++}
+diff --git a/packages/excalidraw/components/EquationDialog.tsx b/packages/excalidraw/components/EquationDialog.tsx
+new file mode 100644
+index 0000000..130b866
+--- /dev/null
++++ b/packages/excalidraw/components/EquationDialog.tsx
+@@ -0,0 +1,149 @@
++import { useEffect, useState } from "react";
++import { MIME_TYPES } from "../constants";
++import { equationImage, updateEquation } from "../equation";
++import { newImageElement } from "../element/newElement";
++import { isImageElement } from "../element/typeChecks";
++import { t } from "../i18n";
++import { CaptureUpdateAction } from "../store";
++import { getUpdatedTimestamp } from "../utils";
++import { useApp } from "./App";
++import { Dialog } from "./Dialog";
++import DialogActionButton from "./DialogActionButton";
++import { TextField } from "./TextField";
++import "./EquationDialog.scss";
++
++export default function EquationDialog({ elementId }: { elementId?: string }) {
++  const app = useApp();
++  const target = elementId
++    ? app.scene.getNonDeletedElementsMap().get(elementId)
++    : null;
++  const [source, setSource] = useState<string>(
++    target?.customData?.latex ?? String.raw`\frac{a}{b}`,
++  );
++  const [result, setResult] = useState<{
++    source: string;
++    image: Awaited<ReturnType<typeof equationImage>> | null;
++  }>();
++  const image = result?.source === source ? result.image : undefined;
++
++  useEffect(() => {
++    let cancelled = false;
++    const frame = requestAnimationFrame(async () => {
++      const image = await equationImage(source).catch(() => null);
++      if (!cancelled) {
++        setResult({ source, image });
++      }
++    });
++    return () => {
++      cancelled = true;
++      cancelAnimationFrame(frame);
++    };
++  }, [source]);
++
++  const close = () => {
++    app.setOpenDialog(null);
++    app.focusContainer();
++  };
++  const submit = () => {
++    if (!image) {
++      return;
++    }
++    const { fileId } = image;
++    const files = {
++      [fileId]: {
++        id: fileId,
++        mimeType: MIME_TYPES.svg,
++        dataURL: image.dataURL,
++        created: getUpdatedTimestamp(),
++      },
++    };
++    if (elementId) {
++      const current = app.scene.getNonDeletedElementsMap().get(elementId);
++      if (
++        !current ||
++        !isImageElement(current) ||
++        current.locked ||
++        current.customData?.latex === source
++      ) {
++        close();
++        return;
++      }
++      const previous =
++        current.fileId && app.imageCache.get(current.fileId)?.image;
++      const updated = updateEquation(
++        current,
++        source,
++        image,
++        previous instanceof HTMLImageElement
++          ? previous.naturalHeight
++          : current.height,
++      );
++      app.syncActionResult({
++        elements: app.scene
++          .getElementsIncludingDeleted()
++          .map((el) => (el === current ? updated : el)),
++        files,
++        captureUpdate: CaptureUpdateAction.IMMEDIATELY,
++      });
++    } else {
++      app.addElementsFromPasteOrLibrary({
++        elements: [
++          newImageElement({
++            type: "image",
++            x: 0,
++            y: 0,
++            width: image.width,
++            height: image.height,
++            fileId,
++            customData: { latex: source },
++          }),
++        ],
++        files,
++        position: "center",
++      });
++    }
++    close();
++  };
++  return (
++    <Dialog
++      title={elementId ? t("labels.editEquation") : t("labels.insertEquation")}
++      size="small"
++      onCloseRequest={close}
++      className="EquationDialog"
++    >
++      <label>
++        <TextField
++          label="LaTeX"
++          value={source}
++          fullWidth
++          selectOnRender
++          onChange={setSource}
++          onKeyDown={(event) => {
++            if (event.key === "Enter" && !event.nativeEvent.isComposing) {
++              event.preventDefault();
++              submit();
++            }
++          }}
++        />
++      </label>
++      <div className="EquationDialog__output" aria-live="polite">
++        {image ? (
++          <img src={image.dataURL} alt={source} />
++        ) : image === null && source.trim() ? (
++          t("labels.invalidEquation")
++        ) : null}
++      </div>
++      <div className="confirm-dialog-buttons">
++        <DialogActionButton label={t("buttons.cancel")} onClick={close} />
++        <DialogActionButton
++          label={
++            elementId ? t("labels.applyEquation") : t("labels.insertEquation")
++          }
++          actionType="primary"
++          disabled={!image || target?.customData?.latex === source}
++          onClick={submit}
++        />
++      </div>
++    </Dialog>
++  );
++}
+diff --git a/packages/excalidraw/components/LayerUI.tsx b/packages/excalidraw/components/LayerUI.tsx
+index 11914d0..0292e82 100644
+--- a/packages/excalidraw/components/LayerUI.tsx
++++ b/packages/excalidraw/components/LayerUI.tsx
+@@ -118,6 +118,8 @@ const DefaultOverwriteConfirmDialog = () => {
+   );
+ };
+
++const EquationDialog = React.lazy(() => import("./EquationDialog"));
++
+ const LayerUI = ({
+   actionManager,
+   appState,
+@@ -487,6 +489,11 @@ const LayerUI = ({
+       <tunnels.OverwriteConfirmDialogTunnel.Out />
+       {renderImageExportDialog()}
+       {renderJSONExportDialog()}
++      {appState.openDialog?.name === "equation" && (
++        <React.Suspense fallback={null}>
++          <EquationDialog elementId={appState.openDialog.elementId} />
++        </React.Suspense>
++      )}
+       {appState.pasteDialog.shown && (
+         <PasteChartDialog
+           setAppState={setAppState}
+diff --git a/packages/excalidraw/components/icons.tsx b/packages/excalidraw/components/icons.tsx
+index 073d7a9..3a41735 100644
+--- a/packages/excalidraw/components/icons.tsx
++++ b/packages/excalidraw/components/icons.tsx
+@@ -1775,6 +1775,11 @@ export const extraToolsIcon = createIcon(
+   tablerIconProps,
+ );
+
++export const equationIcon = createIcon(
++  <path d="M19 8V5H5l7 7-7 7h14v-3" />,
++  tablerIconProps,
++);
++
+ export const frameToolIcon = createIcon(
+   <g strokeWidth={1.5}>
+     <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+diff --git a/packages/excalidraw/equation.ts b/packages/excalidraw/equation.ts
+new file mode 100644
+index 0000000..d58b08e
+--- /dev/null
++++ b/packages/excalidraw/equation.ts
+@@ -0,0 +1,172 @@
++import katex from "katex";
++import "katex/dist/katex.min.css";
++import TTFReader from "fonteditor-core/lib/ttf/ttfreader";
++import glyf2svg from "fonteditor-core/lib/ttf/util/glyf2svg";
++import { COLOR_PALETTE } from "./colors";
++import { MIME_TYPES, SVG_NS } from "./constants";
++import { newElementWith } from "./element/mutateElement";
++import type { ExcalidrawImageElement } from "./element/types";
++import {
++  generateIdFromFile,
++  SVGStringToFile,
++  getDataURL_sync,
++} from "./data/blob";
++
++const fonts = import.meta.glob<string>(
++  "../../node_modules/katex/dist/fonts/*.ttf",
++  { eager: true, query: "?url", import: "default" },
++);
++const loaded = new Map<string, Promise<ReturnType<TTFReader["read"]>>>();
++
++const loadFont = (style: CSSStyleDeclaration) => {
++  const family = style.fontFamily.split(",")[0];
++  const variant =
++    (Number(style.fontWeight) >= 600 ? "Bold" : "") +
++    (style.fontStyle === "italic" ? "Italic" : "");
++  const name = `${family}-${variant || "Regular"}`;
++  const url = fonts[`../../node_modules/katex/dist/fonts/${name}.ttf`];
++  if (!url) {
++    throw new Error("Unsupported math font");
++  }
++  let font = loaded.get(name);
++  if (!font) {
++    font = fetch(url)
++      .then((response) => response.arrayBuffer())
++      .then((data) => new TTFReader().read(data))
++      .catch((error) => {
++        loaded.delete(name);
++        throw error;
++      });
++    loaded.set(name, font);
++  }
++  return font;
++};
++
++// Use KaTeX for layout. Outline the glyphs so the saved image needs neither
++// a browser HTML renderer nor installed math fonts for export.
++export const equationImage = async (source: string) => {
++  if (!source.trim() || source.length > 2048) {
++    throw new Error("Invalid equation length");
++  }
++  const box = document.createElement("div");
++  box.style.cssText =
++    "position:fixed;visibility:hidden;white-space:nowrap;width:max-content;font-size:32px;left:0;top:0";
++  katex.render(source, box, {
++    displayMode: true,
++    output: "html",
++    trust: false,
++    strict: "error",
++    maxExpand: 500,
++    maxSize: 10,
++  });
++  const math = box.querySelector<HTMLElement>(".katex-html")!;
++  const runs = Array.from(math.querySelectorAll("span")).filter(
++    (span) =>
++      span.childElementCount === 0 &&
++      span.textContent?.replace(/[\s\u200b]/g, ""),
++  );
++  if (!runs.length || runs.length > 512) {
++    throw new Error("Invalid equation");
++  }
++  // An empty inline block sits on the baseline, including in scripts and fractions.
++  const markers = runs.map((run) => {
++    const marker = document.createElement("span");
++    marker.style.display = "inline-block";
++    run.append(marker);
++    return marker;
++  });
++  document.body.append(box);
++  try {
++    const styles = runs.map((run) => getComputedStyle(run));
++    const faces = await Promise.all(styles.map(loadFont));
++    math.getBoundingClientRect();
++    await document.fonts.ready;
++    const bounds = math.getBoundingClientRect();
++    const width = Math.ceil(bounds.width) + 16;
++    const height = Math.ceil(bounds.height) + 16;
++    const x = (left: number) => left - bounds.left + 8;
++    const y = (top: number) => top - bounds.top + 8;
++    const svg = document.createElementNS(SVG_NS, "svg");
++    svg.setAttribute("xmlns", SVG_NS);
++    svg.setAttribute("width", String(width));
++    svg.setAttribute("height", String(height));
++    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
++    svg.setAttribute("fill", COLOR_PALETTE.black);
++    const range = document.createRange();
++    runs.forEach((run, i) => {
++      const font = faces[i];
++      const scale = parseFloat(styles[i].fontSize) / font.head.unitsPerEm;
++      const baseline = y(markers[i].getBoundingClientRect().top);
++      let offset = 0;
++      for (const char of run.textContent!) {
++        range.setStart(run.firstChild!, offset);
++        offset += char.length;
++        range.setEnd(run.firstChild!, offset);
++        if (!char.trim() || char === "\u200b") {
++          continue;
++        }
++        const glyph = font.glyf[font.cmap[char.codePointAt(0)!]];
++        if (!glyph) {
++          throw new Error("Unsupported glyph");
++        }
++        const path = document.createElementNS(SVG_NS, "path");
++        path.setAttribute(
++          "transform",
++          `translate(${x(
++            range.getBoundingClientRect().left,
++          )} ${baseline}) scale(${scale} ${-scale})`,
++        );
++        path.setAttribute("d", glyf2svg(glyph, font));
++        svg.append(path);
++      }
++    });
++    // KaTeX draws rules with borders and radicals with clipped SVG paths.
++    for (const part of math.querySelectorAll(
++      ".frac-line,.overline-line,.underline-line,.hline,svg",
++    )) {
++      const b = part.getBoundingClientRect();
++      const shape =
++        part instanceof SVGSVGElement
++          ? (part.cloneNode(true) as SVGSVGElement)
++          : document.createElementNS(SVG_NS, "rect");
++      shape.setAttribute("x", String(x(b.left)));
++      shape.setAttribute("y", String(y(b.top)));
++      shape.setAttribute("width", String(b.width));
++      shape.setAttribute("height", String(b.height));
++      svg.append(shape);
++    }
++    const markup = svg.outerHTML;
++    return {
++      fileId: await generateIdFromFile(SVGStringToFile(markup)),
++      width,
++      height,
++      dataURL: getDataURL_sync(markup, MIME_TYPES.svg),
++    };
++  } finally {
++    box.remove();
++  }
++};
++
++export const updateEquation = (
++  current: ExcalidrawImageElement,
++  source: string,
++  image: Pick<
++    Awaited<ReturnType<typeof equationImage>>,
++    "width" | "height" | "fileId"
++  >,
++  naturalHeight: number,
++) => {
++  const scale = current.height / naturalHeight;
++  const width = image.width * scale;
++  const height = image.height * scale;
++  return newElementWith(current, {
++    fileId: image.fileId,
++    status: "pending",
++    crop: null,
++    width,
++    height,
++    x: current.x + (current.width - width) / 2,
++    y: current.y + (current.height - height) / 2,
++    customData: { ...current.customData, latex: source },
++  });
++};
+diff --git a/packages/excalidraw/equationFonts.d.ts b/packages/excalidraw/equationFonts.d.ts
+new file mode 100644
+index 0000000..88c7ef4
+--- /dev/null
++++ b/packages/excalidraw/equationFonts.d.ts
+@@ -0,0 +1,12 @@
++declare module "fonteditor-core/lib/ttf/ttfreader" {
++  export default class TTFReader {
++    read(data: ArrayBuffer): {
++      head: { unitsPerEm: number };
++      cmap: Record<number, number>;
++      glyf: unknown[];
++    };
++  }
++}
++declare module "fonteditor-core/lib/ttf/util/glyf2svg" {
++  export default function glyf2svg(glyph: unknown, font: unknown): string;
++}
+diff --git a/packages/excalidraw/locales/en.json b/packages/excalidraw/locales/en.json
+index f14b797..ad8bb00 100644
+--- a/packages/excalidraw/locales/en.json
++++ b/packages/excalidraw/locales/en.json
+@@ -11,6 +11,11 @@
+     "copyAsPng": "Copy to clipboard as PNG",
+     "copyAsSvg": "Copy to clipboard as SVG",
+     "copyText": "Copy to clipboard as text",
++    "equation": "Equation",
++    "insertEquation": "Insert equation",
++    "editEquation": "Edit equation",
++    "applyEquation": "Apply",
++    "invalidEquation": "Check the LaTeX and try again.",
+     "copySource": "Copy source to clipboard",
+     "convertToCode": "Convert to code",
+     "bringForward": "Bring forward",
+diff --git a/packages/excalidraw/types.ts b/packages/excalidraw/types.ts
+index 0562736..5bcb9b7 100644
+--- a/packages/excalidraw/types.ts
++++ b/packages/excalidraw/types.ts
+@@ -336,6 +336,7 @@ export interface AppState {
+     | null
+     | { name: "imageExport" | "help" | "jsonExport" }
+     | { name: "ttd"; tab: "text-to-diagram" | "mermaid" }
++    | { name: "equation"; elementId?: string }
+     | { name: "commandPalette" }
+     | { name: "elementLinkSelector"; sourceElementId: ExcalidrawElement["id"] };
+
+diff --git a/packages/excalidraw/tests/equation.test.ts b/packages/excalidraw/tests/equation.test.ts
+new file mode 100644
+index 0000000..954418c
+--- /dev/null
++++ b/packages/excalidraw/tests/equation.test.ts
+@@ -0,0 +1,40 @@
++import { newImageElement } from "../element/newElement";
++import type { FileId } from "../element/types";
++import { equationImage, updateEquation } from "../equation";
++
++it("keeps a resized equation centered and its previous file intact for undo", () => {
++  const current = newImageElement({
++    type: "image",
++    x: 40,
++    y: 20,
++    width: 200,
++    height: 100,
++    fileId: "before" as FileId,
++    groupIds: ["group"],
++    customData: { latex: "x", subject: "Algebra" },
++  });
++  const next = updateEquation(
++    current,
++    "x^2",
++    { width: 120, height: 60, fileId: "after" as FileId },
++    50,
++  );
++  expect(next).toMatchObject({
++    id: current.id,
++    x: 20,
++    y: 10,
++    width: 240,
++    height: 120,
++    fileId: "after",
++    groupIds: ["group"],
++    customData: { latex: "x^2", subject: "Algebra" },
++  });
++  expect(current.fileId).toBe("before");
++  expect(current.customData?.latex).toBe("x");
++});
++
++it("rejects incomplete or oversized input before loading fonts", async () => {
++  for (const source of ["  ", String.raw`\frac{1}`, "a".repeat(2049)]) {
++    await expect(equationImage(source)).rejects.toThrow();
++  }
++});

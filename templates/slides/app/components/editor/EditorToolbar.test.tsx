@@ -124,7 +124,8 @@ vi.mock("@/lib/utils", () => ({
       .join(" "),
 }));
 
-vi.mock("@/lib/prompt-file-uploads", () => ({
+vi.mock("@/lib/prompt-file-uploads", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/prompt-file-uploads")>()),
   uploadPromptFiles: mocks.uploadPromptFiles,
   cleanupUploadedPromptFiles: mocks.cleanupUploadedPromptFiles,
   formatPromptUploadFailure: mocks.formatPromptUploadFailure,

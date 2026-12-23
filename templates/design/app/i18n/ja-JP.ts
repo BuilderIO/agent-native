@@ -136,11 +136,10 @@ export default {
     loadError: "チェックリストを読み込めませんでした",
     retry: "再試行",
     steps: {
-      createDesign: "最初のデザインを作成",
-      useRealData: "実際のデータを使う",
+      buildApp: "最初のアプリを作成",
+      makeEdits: "最初の編集を行う",
       shareFeedback: "フィードバックのために共有",
       inviteTeammate: "チームメイトを招待",
-      saveTemplate: "デザインをテンプレートとして保存",
     },
   },
   settings: {
@@ -1087,10 +1086,24 @@ export default {
     },
   },
   anStudioLimit: {
-    daily: "今日のクレジットを使い切りました。{{time}} にリセットされます。",
-    monthly:
-      "ワークスペースの今月のクレジットを使い切りました。{{time}} にリセットされます。",
-    apps: "アプリの上限 {{count}} 個に達しました。新しく作成するには 1 つ削除してください。",
+    daily: "{{time}}までクレジットがありません",
+    monthly: "ワークスペースのクレジットは{{time}}までありません",
+    apps: "アプリの上限（{{count}}個）に達しました",
+    creditsBody:
+      "エージェントがアプリを作成・更新するにはクレジットが必要です。デザインは引き続き手作業で編集できます。プロンプトは入力欄に残っています。",
+    creditsBodyJoined:
+      "エージェントがアプリを作成・更新するにはクレジットが必要です。デザインは引き続き手作業で編集できます。プロンプトは入力欄に残っています。以前のウェイトリスト登録は受け付け済みです。",
+    appsBody:
+      "不要になったアプリを削除して空きを作るか、アプリ追加のウェイトリストに登録してください。プロンプトは入力欄に残っています。",
+    appsBodyJoined:
+      "不要になったアプリを削除して空きを作ってください。プロンプトは入力欄に残っています。以前のウェイトリスト登録は受け付け済みです。",
+    joinWaitlist: "ウェイトリストに登録",
+    ok: "OK",
+    done: "完了",
+    close: "閉じる",
+    joinedTitle: "ウェイトリストに登録しました",
+    joinFailed:
+      "ウェイトリストに登録できませんでした。もう一度お試しください。",
     deleteApp: "古いアプリを削除",
   },
   appRuns: {
@@ -1390,29 +1403,11 @@ export default {
       },
       unreadable: "キャプチャするためのページを読み取れませんでした。",
       failed: "キャンバスへのキャプチャに失敗しました。",
-      refreshed: "{{name}} をアプリから更新しました",
-      refreshedBuild:
-        "{{name}} を更新しました: {{landed}} 件反映、{{missed}} 件未反映",
-      pending: "保留中 {{count}} 件",
-      pendingHint:
-        "まだコードに反映されていないこのフレームの編集です。Build メニューから反映してください。",
-      codeChanged: "コード変更あり",
-      codeChangedHint:
-        "エージェントがこのフレームのコードを変更しました。Interact で開くか、キャンバスのコピーを更新してください。",
-      building: "ビルド中",
-      buildFailed: "ビルド失敗",
-      statusUnknown: "状態不明",
       notInPreview: "プレビューにありません",
       notInPreviewAtWidth: "この幅ではプレビューにありません",
-      statusUnknownHint:
-        "このフレームのコードが変更されたか確認できませんでした。",
-      origin: "キャプチャ元",
       originWidth: "幅 {{width}} px",
       askAgent: "エージェントに質問",
       openInInteract: "Interact で開く",
-      refreshFrame: "アプリから更新",
-      refreshFrameWarning:
-        "このフレームをアプリの現在のページに置き換えます。キャンバス上のコピーに加えた編集は失われる場合があります。",
       deleteFrame: "フレームを削除",
       captured: "{{name}} としてキャンバスにキャプチャしました",
       showOnCanvas: "キャンバスに表示",
@@ -1752,36 +1747,40 @@ export default {
       binary: "バイナリファイル",
       select: "ファイルを選択",
     },
+    liveFrame: {
+      badge: "ライブ: 実行中のアプリ",
+      building: "ビルド中",
+      locked: "これはライブアプリです。編集できません。",
+      makeCopy: "コピーを作成",
+      inspectorTitle: "ライブ · {{route}}",
+      inspectorBody:
+        "実行中のアプリです。アプリが変わるたびに更新されます。インタラクトで操作できますが、編集はできません。",
+      built: "{{name}} を {{route}} にビルドしました",
+      copyOf: "{{route}} のコピー",
+      made: "作成日時",
+      differs: "ライブとの違い",
+      leftOut: "対象外: ソースの場所なし",
+      frames_other: "{{count}} 個のフレーム",
+    },
+    buildChip: {
+      placeholder: "質問するか選択範囲を変更…",
+      note: "メモを追加（任意）",
+      label: "{{name}} をビルド · {{detail}}",
+      places_other: "{{count}} か所",
+      overlap: "どちらも {{route}} を変更します。エージェントがまとめます。",
+      stale:
+        "このコピーは {{time}} 時点の {{route}} に基づいています。その後アプリが変更されました。",
+      buildOnLatest: "最新版にビルド",
+      refreshFirst: "先にコピーを更新",
+      send: "送信",
+      remove: "削除",
+    },
     build: {
-      trigger: "ビルド",
-      dismiss: "変更を破棄",
-      retry: "再試行",
-      text: "テキスト",
-      loadError: "変更を読み込めませんでした",
-      truncated: "変更の確認は最初の50フレームのみです",
-      cannotDismiss: "この変更はここでは破棄できません",
-      added: "追加",
-      removed: "削除",
       copies: "ビルドすると {{count}} 件すべてのコピーが変わります",
       justThisOne: "これだけ",
       justThisOneFailed: "この設定を変更できませんでした",
-      run: "変更をビルド",
-      finished: "ビルドが完了しました",
-      result:
-        "{{landed}} 件反映、{{missed}} 件未反映、{{waiting}} 件は更新待ち",
-      files: "変更されたファイル: {{files}}",
-      filesUnknown: "変更されたファイルは不明です",
-      statusLanded: "反映済み",
-      statusMissed: "反映されず",
-      statusSent: "更新待ち",
-      statusFailed: "適用されていません",
-      switchTitle: "ビルドしていない変更を残して移動しますか？",
-      switchDescription: "まだアプリのコードにない変更: {{count}} 件。",
-      stay: "とどまる",
-      discard: "破棄",
       textFromData:
-        "このテキストはデータから来ています。変更はエージェントに依頼してください。",
-      askAgent: "エージェントに依頼",
+        "このテキストはデータから来ています。Buildは、そのデータが定義されている場所で変更します。",
     },
     signUpToSave: "登録",
     signUpToSaveDescription:
@@ -1823,6 +1822,10 @@ export default {
       askAgent: "エージェントに質問",
       more: "その他のツール",
       options: "{{tool}}のオプション",
+    },
+    orgAutoSwitch: {
+      switched: "{{org}} に切り替えました",
+      failed: "組織を切り替えられませんでした",
     },
     toolHint: {
       done: "完了",
@@ -2489,10 +2492,13 @@ export default {
     copyAgentPrompt: "エージェント用プロンプトをコピー",
   },
   layersPanel: {
+    stressText: "テキストを伸ばす",
+    checkTapZones: "タップ領域を確認",
     title: "レイヤー",
     screens: "フレーム",
     pages: "ページ",
     components: "コンポーネント",
+    noComponents: "コンポーネントはありません",
     resizeScreens: "ページセクションのサイズを変更",
     thumbnail: "サムネイル",
     addScreen: "ページを追加",
@@ -2642,6 +2648,9 @@ export default {
     decideDescription: "判断して進めてください。",
   },
   promptDialog: {
+    experiment: "発想を広げる",
+    experimentHint:
+      "要件を守りながら、より大胆なレイアウトや操作方法を探ります。",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets 画像ピッカー",
     loadingAssetsPicker: "Assets ピッカーをロード中",
@@ -3426,9 +3435,14 @@ export default {
   fusionApp: {
     banner: {
       starting: "アプリを起動しています…",
-      building: "アプリをビルドしています…",
       buildFailed: "アプリをビルドできませんでした",
       retry: "再試行",
+    },
+    setup: {
+      title: "アプリを設定しています",
+      project: "プロジェクトを準備中",
+      install: "必要なものをインストール中",
+      start: "アプリを起動中",
     },
     menu: {
       previewOrPublish: "アプリをプレビューまたは公開",

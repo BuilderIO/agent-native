@@ -140,6 +140,8 @@ const task = await spawnTask({
 });
 ```
 
+`actions` aporta solo nombres: cada clave debe existir en el registro de acciones del subagente desplegado, y el worker resuelve los controladores desde ese registro en lugar de serializar las funciones pasadas.
+
 La mayoría del código de la aplicación no llama a esto directamente; el marco lo hace de forma interna para `@mentions` y para la herramienta `agent-teams`. Utilice `spawnTask()` solo cuando esté cableando un nuevo punto de entrada (por ejemplo, un botón que inicia un trabajo en segundo plano que se ejecuta como un subagente).
 
 ## Ciclo de vida de la tarea {#lifecycle}

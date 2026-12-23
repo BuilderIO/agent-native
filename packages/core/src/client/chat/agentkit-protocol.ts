@@ -50,6 +50,7 @@ import {
   resumeOptionId,
 } from "@agent-native/agentkit/protocol";
 
+import { EXECUTION_LEASE_LOST_ERROR } from "../../agent/abort-reasons.js";
 import { approvalKeyForPrivateHistory } from "../../agent/approval-key.js";
 import {
   AUTO_CONTINUE_OF_RUN_METADATA_KEY,
@@ -1064,6 +1065,10 @@ function runtimePartToProtocolPart(
         : privateMessage || part.omitFromPersistedHistory === true
           ? undefined
           : part.approval?.approvalKey;
+      const approvalLabel =
+        privateMessage || part.omitFromPersistedHistory === true
+          ? undefined
+          : part.approval?.label;
       return {
         type: "data",
         mediaType: AGENT_TOOL_CALL_HISTORY_MEDIA_TYPE,
@@ -1074,6 +1079,7 @@ function runtimePartToProtocolPart(
           inputText: part.inputText,
           ...(approvalKey ? { approvalKey } : {}),
           ...(approvalKey && approvalAskId ? { approvalAskId } : {}),
+          ...(approvalKey && approvalLabel ? { approvalLabel } : {}),
         },
       } satisfies DataPart;
     }
@@ -1174,6 +1180,10 @@ function protocolPartToRuntimePart(
                   ...(typeof data.approvalAskId === "string" &&
                   data.approvalAskId.length > 0
                     ? { askId: data.approvalAskId }
+                    : {}),
+                  ...(typeof data.approvalLabel === "string" &&
+                  data.approvalLabel.length > 0
+                    ? { label: data.approvalLabel }
                     : {}),
                 },
               }
@@ -2448,7 +2458,16 @@ export function createAgentKitProtocolAdapter(
       runId: run.runId,
       sequence,
       occurredAt: eventTime ?? now(),
-      metadata: mergeProtocolMetadata(run.metadata, event.metadata),
+      metadata: mergeProtocolMetadata(
+        run.metadata,
+        event.metadata,
+        // A resumed stream may start after run.started. Only the run owner can
+        // associate the terminal event with the initiating AgentKit message.
+        event.type === "run.failed" &&
+          asRecord(event.error)?.code === EXECUTION_LEASE_LOST_ERROR.code
+          ? { "x-agent-native.startMessageId": run.startMessageId ?? null }
+          : undefined,
+      ),
     } as AgentEvent;
     run.events.push(protocolEvent);
     if (
@@ -3411,12 +3430,16 @@ export function createAgentKitProtocolAdapter(
           },
         ];
       case "error": {
-        const error: AgentError = {
-          code: event.code ?? "runtime_error",
-          message: event.error,
-          retryable: event.retryable ?? event.recoverable,
-          details: event.details ?? event.cause,
-        };
+        const retryable = event.retryable ?? event.recoverable;
+        const error: AgentError =
+          event.code === EXECUTION_LEASE_LOST_ERROR.code
+            ? { ...EXECUTION_LEASE_LOST_ERROR }
+            : {
+                code: event.code ?? "runtime_error",
+                message: event.error,
+                ...(retryable !== undefined ? { retryable } : {}),
+                details: event.details ?? event.cause,
+              };
         // An interruption ends this runtime run, not necessarily the turn.
         if (
           runAuthority &&

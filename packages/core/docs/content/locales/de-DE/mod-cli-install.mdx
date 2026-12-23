@@ -1,0 +1,66 @@
+---
+title: "Apps klonen und starten"
+description: "Die CLI kann eine bearbeitbare App-Kopie herunterladen, mehrere Kopien in verschiedenen Ordnern verwalten und ein Startprogramm für macOS erstellen."
+---
+
+# Apps klonen und starten {#clone-and-launch-apps}
+
+Mit dem [Skill `an-install`](/docs/skills/) und der [CLI](/docs/mod-cli/#setup) können Sie eine bearbeitbare App-Kopie einrichten. Vor dem Start können Sie den Code prüfen.
+
+## Quelle wählen {#source}
+
+Eine Katalog-ID verweist auf einen bestimmten Git-Commit. Mit `--no-setup` verschieben Sie die Installation der Abhängigkeiten auf später. Wenn Sie der [Kurzanleitung](/docs/mod-cli/#paste-table) gefolgt sind, überspringen Sie den ersten Befehl.
+
+```bash
+npx an-mod@latest install excalidraw --no-setup
+```
+
+Dadurch entsteht `~/.agent-native/apps/excalidraw`. Für eine zweite Kopie in `~/Projects/apps/excalidraw` ergänzen Sie `--dir`. Anstelle einer Katalog-ID können Sie auch `owner/repo@ref` für GitHub angeben. Mit dem optionalen Zusatz `@ref` wählen Sie einen Branch, ein Tag oder einen Commit.
+
+```bash
+npx an-mod@latest install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84 --dir ~/Projects/apps
+npx an-mod@latest list --apps
+```
+
+`--dir` gibt den Ordner an, der die App **enthält**. Wiederholen Sie die Angabe bei späteren Befehlen oder setzen Sie `AGENT_NATIVE_APPS_DIR` auf diesen Ordner. Sie haben schon einen Klon? [Verwenden Sie stattdessen `--repo`](/docs/mod-cli-stack/#target).
+
+## Startbefehl prüfen {#launch}
+
+Die Installationsausgabe zeigt Ordner (`root`), Commit (`base`), Befehl zur Installation der Abhängigkeiten (`setup`) und Startbefehl (`launch`). Lesen Sie vor der Ausführung die README und die Skripte des Projekts.
+
+Standardmäßig installiert `install` nur für Excalidraw aus dem Katalog die Abhängigkeiten. In beiden Beispielen oben installiert `open` fehlende Abhängigkeiten. Prüfen Sie bei anderen Apps mit `prepared: false` die Projektanforderungen und führen Sie den angezeigten `setup`-Befehl, falls vorhanden, in `root` aus.
+
+Excalidraw nutzt Node.js 22.x und Yarn Classic 1.22.22. Unter macOS und Linux (arm64 oder x64) kann die CLI beides über npm beziehen. Auf anderen Systemen nehmen Sie Node.js 22.x ab 22.18 und Yarn 1.22.22 in den Suchpfad auf. Wählen Sie eine Kopie zum Öffnen.
+
+```bash
+npx an-mod@latest open excalidraw --dir ~/.agent-native/apps --foreground
+```
+
+```bash
+npx an-mod@latest open excalidraw --dir ~/Projects/apps --foreground
+```
+
+`--foreground` zeigt die App-Ausgabe an und ermöglicht das Beenden mit **Ctrl+C**. Ohne diese Option läuft die App im Hintergrund und `open` gibt eine Prozess-ID zurück. Die CLI hat keinen `stop`-Befehl. Verwenden Sie deshalb `--foreground`, um die App einfach beenden zu können. Prüfen Sie, ob die App lädt.
+
+Nach dem Hinzufügen eines Mods startet `open` das Ergebnis in einem separaten Ordner ohne Ihre noch nicht eingecheckten Änderungen. [Erstellen Sie in einer Kopie mit Mods keine Commits](/docs/mod-cli-stack/#commits).
+
+## Startprogramm im Dock behalten {#dock}
+
+Unter macOS ergänzen Sie `install` um `--dock` oder erstellen ein Startprogramm für eine vorhandene Kopie.
+
+```bash
+npx an-mod@latest shortcut add excalidraw --dir ~/.agent-native/apps
+```
+
+Öffnen Sie im Finder `~/Applications` und ziehen Sie **Excalidraw Custom.app** ins Dock. Um dies rückgängig zu machen, ziehen Sie das Symbol aus dem Dock und entfernen dann das Startprogramm. Ihr Checkout bleibt erhalten.
+
+```bash
+npx an-mod@latest shortcut remove excalidraw --dir ~/.agent-native/apps
+```
+
+## Bei Problemen {#if-something-goes-wrong}
+
+- `command not found: yarn` Der Vorschlag unter `next` nach `--no-setup` setzt möglicherweise voraus, dass Yarn installiert ist. Verwenden Sie den obigen [Befehl `open` für Excalidraw](#launch), damit die CLI Yarn für Sie auswählen kann.
+- `Destination already exists` Wählen Sie einen anderen Pfad für `--dir`. Die CLI überschreibt den Ordner nicht.
+- `Excalidraw needs Node 22.x and Yarn Classic 1.22.22.` Prüfen Sie den npm-Zugriff oder stellen Sie die Werkzeuge wie oben beschrieben bereit. Wenn `list --apps` die Kopie bereits anzeigt, versuchen Sie es erneut mit `open`.
+- `No known launch command` Folgen Sie der README des Projekts. Bei den meisten Apps sucht die CLI der Reihe nach nach einem Paketskript namens `start`, `dev` oder `serve`.

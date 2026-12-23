@@ -1,13 +1,7 @@
 export const MAIL_DISCONNECTED_TEXT = "Gmail is not connected";
 
-const MAIL_ROW_SELECTORS = [
-  "[data-mail-row-index]",
-  "[data-inbox-thread-id]",
-  "[data-mail-thread-id]",
-  "[data-thread-id]",
-];
-
-const DISCONNECTED_STATE_TARGETS = [MAIL_DISCONNECTED_TEXT, "Connect Gmail"];
+const MAIL_ROW =
+  /\[data-(?:mail-row-index|inbox-thread-id|mail-thread-id|thread-id)(?=[\]\s~|^$*=])/;
 
 export function mailContentTarget(
   step: {
@@ -28,10 +22,15 @@ export function mailContentTarget(
     step.expectText ??
     step.click ??
     step.ifVisible;
-  if (target === undefined) return null;
-  if (DISCONNECTED_STATE_TARGETS.some((t) => target.includes(t))) return null;
-  if (MAIL_ROW_SELECTORS.some((s) => target.includes(s))) return target;
-  return /QA conversation\b/.test(target) ? target : null;
+  if (
+    !target ||
+    target.includes(MAIL_DISCONNECTED_TEXT) ||
+    target.includes("Connect Gmail")
+  )
+    return null;
+  return MAIL_ROW.test(target) || /\bQA conversation\b/.test(target)
+    ? target
+    : null;
 }
 
 export function mailDisconnectedPreconditionError(): Error {
@@ -49,7 +48,7 @@ export class MailPreconditionStateUnreadableError extends Error {
   }
 }
 
-export function isTimeoutError(error: unknown): boolean {
+function isTimeoutError(error: unknown): boolean {
   return error instanceof Error && error.name === "TimeoutError";
 }
 
@@ -74,9 +73,9 @@ export async function assertMailConnected(
   const mailTarget = mailContentTarget(step, app);
   if (mailTarget === null) return undefined;
   const stepTarget =
-    step.expectText !== undefined
-      ? page.getByText(mailTarget)
-      : page.locator(mailTarget);
+    step.expectText === undefined
+      ? page.locator(mailTarget)
+      : page.getByText(mailTarget);
   const disconnected = page.getByText(MAIL_DISCONNECTED_TEXT, { exact: true });
   const appeared = await stepTarget
     .or(disconnected)

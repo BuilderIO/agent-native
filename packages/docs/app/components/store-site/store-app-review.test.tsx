@@ -1,0 +1,205 @@
+// @vitest-environment jsdom
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MemoryRouter } from "react-router";
+import { expect, it, onTestFinished, vi } from "vitest";
+
+import { docsI18nCatalog } from "../../i18n";
+import { loader } from "../../routes/apps.alternatives.$slug";
+import { alternativesGuide, reviewFor } from "./guides";
+import type { AppReviewText, ReviewQuote } from "./guides/types";
+import { StoreAlternatives } from "./store-alternatives";
+import { AppReview } from "./store-app-review";
+import { development } from "./store-development";
+import { GradeLink } from "./store-grade-preview";
+import { QuestionColumns } from "./store-question-columns";
+
+const quote = (kind: ReviewQuote["kind"], text: string): ReviewQuote => ({
+  kind,
+  text,
+  source: "Hacker News, 2026",
+  url: "https://example.com/" + text.replaceAll(" ", "-"),
+});
+const text = (quotes: ReviewQuote[]): AppReviewText => ({
+  intro: "It feels **familiar**.",
+  good: ["**Good point.**"],
+  bad: ["**Bad point.**"],
+  quotes,
+  questions: [{ q: "Is it free?", a: "Yes.", sources: [["Docs", "/d"]] }],
+});
+const review = (quotes: ReviewQuote[]) => (
+  <AppReview
+    text={text(quotes)}
+    slides={[]}
+    feedbackId="reports-app"
+    actions={null}
+  />
+);
+
+const servedPage = async (slug: string) => {
+  const request = new Request(
+    "https://www.agent-native.com/apps/alternatives/" + slug + "/",
+  );
+  const page = await loader({ params: { slug }, request });
+  if (!("title" in page)) throw new Error("Expected a comparison");
+  const root = document.createElement("div");
+  root.innerHTML = renderToStaticMarkup(
+    <AgentNativeI18nProvider
+      catalog={docsI18nCatalog}
+      persistPreference={false}
+      initialPreference="en-US"
+      initialLocale="en-US"
+      initialMessages={null}
+    >
+      <MemoryRouter>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  return root;
+};
+
+it("draws an app's icon the same way everywhere on a guide", async () => {
+  const root = await servedPage("excel");
+  const icons = [
+    ...root.querySelectorAll<HTMLImageElement>('img[src$="/brands/excel.png"]'),
+  ];
+  expect(icons.length).toBeGreaterThan(5);
+  expect(new Set(icons.map((icon) => icon.style.scale))).toEqual(
+    new Set(["1.25"]),
+  );
+});
+
+it("serves every grade panel, highlight and answer in the page", async () => {
+  const photocraft = alternativesGuide("photoshop")?.apps.photocraft;
+  if (!photocraft) throw new Error("Missing PhotoCraft");
+  onTestFinished(() => {
+    delete photocraft.review;
+  });
+  photocraft.review = text([quote("good", "a"), quote("bad", "b")]);
+  const root = await servedPage("photoshop");
+  const section = root.querySelector("#option-photocraft");
+  const panels = [...(section?.querySelectorAll("[popover]") ?? [])];
+  const names = [...(section?.querySelectorAll("a[aria-controls]") ?? [])].map(
+    (link) => link.querySelector(".sr-only")?.textContent.trim(),
+  );
+  // oracle-change: A section shows only the grades the app has. The table at the top lists what's missing.
+  expect(names).toContain("PhotoCraft Features");
+  expect(section?.textContent).not.toContain("Not yet graded");
+  expect(root.querySelector("table")?.textContent).toContain("Not yet graded");
+  expect(panels).toHaveLength(names.length);
+  const commits = development("PhotoCraft")?.changes?.commits.at(-1);
+  expect(
+    panels[names.indexOf("PhotoCraft Development")]?.textContent,
+  ).toContain(commits?.toLocaleString("en-US"));
+  expect(
+    [...(section?.querySelectorAll("a") ?? [])].find((link) =>
+      link.textContent.startsWith("See our full PhotoCraft breakdown"),
+    )?.pathname,
+  ).toBe(reviewFor("photocraft")?.path);
+  expect(section?.querySelector("details:not([open])")?.textContent).toMatch(
+    /Source/,
+  );
+  const targets = [
+    ...root.querySelectorAll('[id^="option-"] a[href^="#"]'),
+  ].map((link) => link.getAttribute("href")?.slice(1) ?? "");
+  expect(targets.filter((id) => !root.querySelector(`[id="${id}"]`))).toEqual(
+    [],
+  );
+});
+
+it("keeps closed highlights in the page and out of reach", () => {
+  const html = renderToStaticMarkup(
+    review([quote("bad", "a"), quote("good", "b"), quote("bad", "c")]),
+  );
+  // oracle-change: Every app leads with a quote from each side, so one fewer is behind the button.
+  expect(html).toContain("1 more user report highlight<");
+  expect(
+    renderToStaticMarkup(review([quote("good", "a"), quote("bad", "b")])),
+  ).not.toContain("more user report");
+  expect(renderToStaticMarkup(review([]))).not.toContain("In their words");
+
+  render(
+    <AppReview
+      text={text([
+        quote("good", "a"),
+        quote("good", "b"),
+        quote("bad", "c"),
+        quote("bad", "d"),
+      ])}
+      slides={[]}
+      grades={<a href="#reports-app">User feedback</a>}
+      feedbackId="reports-app"
+      actions={null}
+    />,
+  );
+  const panel = document.getElementById("reports-app-more");
+  const lead = document.getElementById("reports-app");
+  if (!panel || !lead) throw new Error("Missing quotes");
+  expect(lead.textContent).toContain("“a”");
+  expect(lead.textContent).toContain("“c”");
+  expect(panel.hidden).toBe(true);
+  const button = screen.getByRole("button", { name: /2 more/ });
+  fireEvent.click(button);
+  expect(panel.hidden).toBe(false);
+  fireEvent.click(button);
+  expect(panel.hidden).toBe(true);
+  // The User feedback grade goes to the quotes and opens the rest.
+  const link = screen.getByRole("link", { name: "User feedback" });
+  onTestFinished(() => window.history.replaceState(null, "", "/"));
+  fireEvent.click(link);
+  expect(panel.hidden).toBe(false);
+  const headings = within(panel).getAllByRole("heading");
+  const liked = headings.at(0)?.parentElement;
+  const disliked = headings.at(1)?.parentElement;
+  expect(liked?.textContent).toContain("“b”");
+  expect(liked?.textContent).not.toContain("“d”");
+  expect(disliked?.textContent).toContain("“d”");
+});
+
+it("opens a grade panel on the first tap and follows the link on the second", () => {
+  const show = vi.fn();
+  const hide = vi.fn();
+  Object.assign(HTMLElement.prototype, {
+    showPopover: show,
+    hidePopover: hide,
+  });
+  render(
+    <GradeLink name="App" label="Features" href="#matrix" go="See" panel="Why">
+      C
+    </GradeLink>,
+  );
+  const link = document.querySelector("a[aria-controls]");
+  if (!link) throw new Error("Missing grade");
+  const tap = () => {
+    fireEvent.pointerDown(link, { pointerType: "touch" });
+    return fireEvent.click(link);
+  };
+  expect(tap()).toBe(false);
+  expect(show).toHaveBeenCalledOnce();
+  expect(tap()).toBe(true);
+  expect(hide).toHaveBeenCalledOnce();
+  tap();
+  fireEvent.keyDown(document, { key: "Escape" });
+  expect(link.getAttribute("aria-expanded")).toBe("false");
+});
+
+it.each([
+  [1, [1]],
+  [2, [1, 1]],
+  [3, [2, 1]],
+  [4, [2, 2]],
+])("keeps the order of %i questions in columns", (count, columns) => {
+  const items = Array.from({ length: count }, (_, i) => (
+    <details key={i}>{i}</details>
+  ));
+  const { container } = render(<QuestionColumns items={items} className="" />);
+  const stacks = new Set(
+    [...container.querySelectorAll("details")].map(
+      (item) => item.parentElement,
+    ),
+  );
+  expect([...stacks].map((stack) => stack?.children.length)).toEqual(columns);
+  expect(container.textContent).toBe("0123".slice(0, count));
+});

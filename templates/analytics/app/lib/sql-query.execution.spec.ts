@@ -142,7 +142,12 @@ describe("SQL execution boundary with the real cost counter", () => {
     },
   );
 
-  it.each(["missing_api_key", "invalid_query", "unsupported_by_backend"])(
+  it.each([
+    "missing_api_key",
+    "invalid_query",
+    "unsupported_by_backend",
+    "panel_sql_rejected",
+  ])(
     "preserves the exact %s body refusal without inventing a status or scan",
     async (code) => {
       callAction.mockResolvedValue({ error: code, message: "Query refused" });

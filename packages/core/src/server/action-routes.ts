@@ -59,6 +59,7 @@ import {
 } from "../org/context.js";
 import {
   isWorkspaceAppAccessUnavailable,
+  workspaceAppAccessFailure,
   workspaceAppAccessUnavailableBody,
 } from "../org/workspace-app-access-outcome.js";
 import { checkWorkspaceAppAccessForRequest } from "../org/workspace-app-access-request.js";
@@ -175,13 +176,10 @@ function currentBuildId(): string {
   return configured?.trim() || "unknown";
 }
 
-import {
-  getBrowserCookieSession,
-  isLoopbackRequest,
-  registerAuthPublicPaths,
-} from "./auth.js";
+import { getBrowserCookieSession, registerAuthPublicPaths } from "./auth.js";
 import { getH3App } from "./framework-request-handler.js";
 import { ensureActionEntryLoaded } from "./lazy-actions.js";
+import { isLocalDevLoopbackRequest } from "./local-dev-identity.js";
 import { isDirectLoopbackRequest } from "./loopback.js";
 import {
   getVerifiedMcpCredentialFromEvent,
@@ -329,6 +327,12 @@ async function isProvenUiRequest(
   embedded: boolean,
   embedSession: ResolvedEmbedSession | null,
 ): Promise<boolean> {
+  // Bridge requests share the host's browser credentials, even in a panel.
+  if (
+    getHeader(event, "x-agent-native-tool-bridge") === "1" ||
+    getHeader(event, "x-agent-native-extension-bridge") === "1"
+  )
+    return false;
   // A full-app panel's own requests: the host's agent can navigate the panel
   // but cannot send them, so they carry the owner's UI authority.
   if (embedSession && embedSession.scope === FULL_APP_EMBED_SCOPE) {
@@ -741,7 +745,7 @@ async function denyWithoutWorkspaceAppAccess(
   resolvedCaller: ActionRouteResolvedCaller | null,
   resolveOrgId: MountActionRoutesInternalOptions["resolveOrgId"],
 ): Promise<{
-  status: 403 | 503;
+  status: 403 | 500 | 503;
   body: { error: string } & Record<string, unknown>;
 } | null> {
   const workspaceOrgId = resolvedCaller
@@ -773,7 +777,7 @@ async function denyWithoutWorkspaceAppAccess(
       : await checkWorkspaceAccess();
   if (isWorkspaceAppAccessUnavailable(workspaceAppAccess)) {
     return {
-      status: 503,
+      status: workspaceAppAccessFailure(workspaceAppAccess.reason).statusCode,
       body: workspaceAppAccessUnavailableBody(workspaceAppAccess),
     };
   }
@@ -1503,7 +1507,7 @@ function mountActionRoutesInternal(
             requestOrigin: getForwardedRequestOrigin(event),
             federationMembershipValidated:
               isFederationMembershipValidatedForEvent(event, userEmail, orgId),
-            isLoopbackRequest: isLoopbackRequest(event),
+            isLoopbackRequest: isLocalDevLoopbackRequest(event),
             isDirectLoopbackRequest: isDirectLoopbackRequest(event),
           },
           async () => {
@@ -1723,6 +1727,9 @@ function mountActionRoutesInternal(
                     }
                   : {}),
                 ...(event.req?.signal ? { signal: event.req.signal } : {}),
+                ...((event.req as { signal?: AbortSignal } | undefined)?.signal
+                  ? { signalSource: "http-request" as const }
+                  : {}),
                 actionName: name,
                 ...(caller === "mcp"
                   ? mcpCallAttribution({

@@ -337,6 +337,53 @@ describe("Jev context preload", () => {
       }),
     ]);
   });
+
+  it.each([
+    ["failed", "failed"],
+    ["timed_out", "timed out"],
+  ] as const)(
+    "keeps an app-reported %s when automatic prefetch is off",
+    async (status, reason) => {
+      contextPreloadCalls.length = 0;
+      const { text, runContext } = await firstPrompt({
+        disableAutomaticContextPrefetch: true,
+        prepareRequest: () => ({ status }),
+      });
+      expect(contextPreloadCalls).toEqual([]);
+      expect(runContext?.contextStatus?.prefetch).toBe(status);
+      expect(text).toContain(
+        `Preloaded context was unavailable this turn (${reason})`,
+      );
+    },
+  );
+
+  it("skips automatic context collection and failure notes when disabled", async () => {
+    contextPreloadCalls.length = 0;
+    const prepareRequest = vi.fn(() => ({
+      jevPromptCandidates: [
+        {
+          id: "memory-1",
+          name: "Personal memory",
+          scope: "personal",
+          description: "Automatically collected memory.",
+          metadata: { kind: "personal-memory", scope: "personal" },
+          content: "",
+        },
+      ],
+      jevFallbackCandidateIds: ["memory-1"],
+    }));
+
+    const { text, runContext } = await firstPrompt({
+      disableAutomaticContextPrefetch: true,
+      prepareRequest,
+    });
+
+    expect(prepareRequest).toHaveBeenCalledOnce();
+    expect(contextPreloadCalls).toEqual([]);
+    expect(text).not.toContain("Preloaded context was unavailable");
+    expect(text).not.toContain("Automatically collected memory.");
+    expect(runContext?.contextStatus?.prefetch).toBeUndefined();
+  });
 });
 
 describe("server-prepared prior image context", () => {

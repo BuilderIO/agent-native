@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Select alternates">
+  <rect width="64" height="64" rx="14" fill="#14232a"/>
+  <g fill="#63828c">
+    <rect x="8" y="14" width="10" height="9" rx="2"/>
+    <rect x="33" y="14" width="10" height="9" rx="2"/>
+  </g>
+  <g fill="#63f1bf">
+    <rect x="20.5" y="14" width="10" height="9" rx="2"/>
+    <rect x="45.5" y="14" width="10" height="9" rx="2"/>
+  </g>
+  <path d="M13 30v20m25-20v20" stroke="#63828c" stroke-width="4"/>
+  <path d="M25.5 37v13m25-13v13" stroke="#63f1bf" stroke-width="4"/>
+  <g fill="#63828c">
+    <circle cx="13" cy="31" r="4"/>
+    <circle cx="38" cy="31" r="4"/>
+  </g>
+  <g fill="#63f1bf">
+    <circle cx="25.5" cy="38" r="4"/>
+    <circle cx="50.5" cy="38" r="4"/>
+  </g>
+</svg>

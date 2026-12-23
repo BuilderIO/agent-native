@@ -1,0 +1,68 @@
+---
+title: "Mod CLI"
+description: "an-mod 指令可以將模組套用到本機應用程式副本。本例會為 Excalidraw 新增 Paste table，並示範如何復原這項變更。"
+---
+
+# Mod CLI {#mod-cli}
+
+如果你使用 Claude Code、Codex 等程式碼代理，可以跳過本頁，從[技能](/docs/skills/)開始。技能會替你執行這個指令列工具。
+
+在指令碼中使用或想親自執行每一步時，可以直接執行 `an-mod`。無需安裝 Agent-Native Desktop，也無需帳號。
+
+## 設定 CLI {#setup}
+
+你需要 Node.js 22.18 或更高版本、npm 和 Git。請在空資料夾中檢查這些工具和你的 Git 身分資料。
+
+```bash
+node --version
+git --version
+git var GIT_AUTHOR_IDENT
+npx an-mod@latest --help
+```
+
+如果 Git 無法辨識你的身分，請[設定姓名和電子郵件地址](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup)。再檢視你所在平台的 [Excalidraw 執行要求](/docs/mod-cli-install/#launch)。
+
+## 逐步套用模組 {#paste-table}
+
+[Paste table](/apps/mods/excalidraw-paste-table/) 會把複製的儲存格變成可編輯的表格。請先檢視 [Excalidraw 原始碼](https://github.com/excalidraw/excalidraw)。安裝時會下載相依套件，開啟應用程式時會執行它的指令碼。
+
+```bash
+npx an-mod@latest install excalidraw
+npx an-mod@latest find "paste table"
+npx an-mod@latest add excalidraw-paste-table --plan
+```
+
+找到標有 `(source)` 的 `excalidraw-paste-table`。套用前，檢查計畫中的 `target`（預設為 `~/.agent-native/apps/excalidraw`）和 `steps` 中的檔案。
+
+```bash
+npx an-mod@latest add excalidraw-paste-table
+npx an-mod@latest status --repo excalidraw
+npx an-mod@latest open excalidraw --foreground
+```
+
+確認 `mods` 下列出了 `excalidraw-paste-table`。保持終端機開啟。如果瀏覽器沒有自動開啟，請存取終端機中 **Local** 旁的網址。
+
+複製下面兩行，貼到畫布上，然後選擇 **Table**。按兩下包含 **Lee** 的儲存格，按 **Enter**，再輸入另一個名字。
+
+```text
+Name,Team
+Lee,Blue
+```
+
+按 **Ctrl+C** 停止應用程式，然後復原上次變更。
+
+```bash
+npx an-mod@latest rollback --repo excalidraw
+npx an-mod@latest status --repo excalidraw
+```
+
+如果用的是全新副本，`mods` 現在應該為空。如果想保留後續變更，請改為[僅移除 Paste table](/docs/mod-cli-stack/#undo)。
+
+## 遇到問題時 {#if-something-goes-wrong}
+
+- `Already installed. Use open excalidraw or specify a different --dir.` 用 `npx an-mod@latest list --apps` 檢視路徑。要沿用該副本，跳過安裝即可。
+- `Cannot read properties of undefined (reading 'endsWith')` 你的 Node.js 版本過舊。請安裝 22.18 或更高版本。
+- `Already installed: excalidraw-paste-table` 跳過兩條 `add` 指令，直接執行 `status` 和 `open`。
+- `Nothing to roll back` 用 `status --repo excalidraw` 確認副本是否正確，並檢視已安裝的模組。
+
+[CLI 參考](/docs/mod-cli-reference/)介紹了如何用一條指令完成操作，還列出了旗標和結束代碼。

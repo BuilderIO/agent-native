@@ -1,30 +1,25 @@
 ---
 title: "はじめに"
-description: "チャットUIを備えたエージェントを作成し、エージェントとUIから同じアクションを呼び出します。"
+description: "手元のコンピューターで Agent-Native アプリを作り、ターミナル、エージェント、React ページから同じアクションを呼び出します。"
 ---
 
-# はじめに
+# はじめに {#getting-started}
 
 <GettingStartedPaths />
 
-Agent-Nativeは、直感的なUIを備えた自律型エージェントを構築するための
-オープンソースTypeScriptフレームワークです。各機能を一度だけ
-[アクション](/docs/actions-overview)として定義します。アクションは、エージェントが
-ツールとして使用し、UIがコードから呼び出す型付き関数です。
+数分で、チャットを内蔵した Web アプリが手元のコンピューターで動きます。次に `hello` アクションを呼び出し、それを使うページを書いてから、アクションを変更します。[アクション](/docs/actions-overview)は一度書けば、ページからもアプリの AI エージェントからも呼び出せる関数です。
 
-このガイドでは、チャットUIを備えたエージェントを作成し、付属の`hello`アクションをエージェントとUIから呼び出します。
+このページでは自分でコマンドを実行し、少しコードを書きます。両方とも AI エージェントに任せるには[AI エージェントでアプリを作成する](/docs/create-with-an-agent)を、既製のアプリや mod を使うには [Agent-Native とは？](/docs/what-is-agent-native#framework-or-mod) をご覧ください。
 
-AIエージェントにセットアップを任せたい場合は、[AIエージェントでアプリを作成する](/docs/create-with-an-agent)を参照してください。
+## 事前に用意するもの {#prerequisites}
 
-## 前提条件
+- [Node.js](https://nodejs.org) 22.22 以降。`node -v` で確認できます。
+- pnpm。後述の `corepack enable` で有効にします。Node.js に `corepack` が付属していない場合は、代わりに `npm install -g pnpm` を実行してください。
+- AI モデルが必要なのはアプリのエージェントに回答してもらうときだけです。モデルがなくてもアプリのセットアップとこのガイドの大半の手順を進められます。
 
-- [Node.js](https://nodejs.org) 22.22以降
-- [pnpm](https://pnpm.io)がインストールされ、`PATH`から実行できること
-- セットアップ中は任意。エージェントの実行には必要です: Builder.io、Anthropic/OpenAI のキー、またはローカル Ollama
+## アプリを作成する {#create-an-agent}
 
-## エージェントを作成する
-
-新しいディレクトリでChatテンプレートから始めます。
+空のフォルダで次のコマンドを実行します。
 
 ```bash
 npx --yes @agent-native/core@latest create my-app --standalone --template chat
@@ -33,63 +28,72 @@ corepack enable
 pnpm install
 ```
 
-テンプレートには、エージェント用のブラウザUI、認証、永続的な会話、
-ライブ同期、アプリケーションコンテキスト、`actions/`ディレクトリが含まれます。
-このガイドで使う小さな`hello`アクションも含まれています。
+最初のコマンドは `Standalone app ready` と表示されて終了します。このコマンドと `pnpm install` にはそれぞれ 1～2 分かかる場合があります。Corepack が pnpm をダウンロードするか尋ねてきたら `Y` と答えます。
 
-CLI は匿名の利用データを収集し、初回実行時にその旨を表示します。送信する内容と無効にする方法は[テレメトリ](/docs/telemetry)をご覧ください。
+これでサインイン機能、チャット履歴、データベースを備えたアプリができました。`actions/` フォルダには小さな `hello` アクションが入っています。
 
-<Callout tone="info">
+コマンドラインツールは匿名の利用データを収集し、初回実行時にその旨を表示します。送信内容と無効にする方法は[テレメトリ](/docs/telemetry)をご覧ください。
 
-これらのコマンドがピア依存関係のエラーで失敗する場合は、npx キャッシュ内の古いパッケージが原因の可能性があります。`npx clear-npx-cache` を実行してキャッシュを消去してから、もう一度コマンドを実行してください。
-
-</Callout>
-
-## 開発サーバーを起動する
-
-開発サーバーを起動します。
+## 開発サーバーを起動する {#start-the-development-server}
 
 ```bash
 pnpm dev
 ```
 
-ブラウザUIは自動で開きます。開かない場合は`pnpm dev`が表示するローカルURLを使ってください。8080が使用中ならポート番号が増えます。
+ブラウザでアプリが開きます。開かない場合はターミナルの `Local:` に表示されたアドレス（通常は `http://localhost:8080`）を開きます。このターミナルは起動したままにして、以降のコマンドには別のターミナルを使います。
 
-<Callout tone="info">
+**ようこそ** 画面で **ローカル開発として続行** を選びます。メールアドレスもパスワードも不要です。**はじめに** ページが開きます。
 
-Welcome画面で**Continue as local dev**を選択します。ローカル開発ではメールアドレスやパスワードを入力する必要はありません。
+![「はじめに」ページ。プロンプト入力欄の上に「AI に接続」カードがあり、「Builder.io を使用」と「カスタムキー」を選べます](/screenshots/framework-get-started.webp)
 
-</Callout>
+## ターミナルからアクションを実行する {#run-from-terminal}
 
-## LLMを接続する（任意） {#connect-an-llm}
+AI モデルは不要です。2 つ目のターミナルで実行します。
 
-任意: **Use Builder.io** で接続するか、**Custom keys** でキーを追加するか、ローカル開発用のプロバイダーキーを `.env` に設定してください。セルフホスト型のデプロイでは、サーバー側のキーをアプリ全体のフォールバックとして使用できます。詳しくは[LLM プロバイダーキー](/docs/environment-variables#llm-provider-keys)を参照してください。
-
-## エージェントからアクションを実行する
-
-アクションは、React UIがコードから呼び出せ、エージェントがツールとして使える型付き関数です。Chatテンプレートにはシンプルな`hello`アクションが含まれているため、自分で書く前にこのパターンを試せます。
-
-**はじめに**ページのプロンプトで次のように依頼します。
-
-> Call the hello action for Alex.
-
-エージェントは説明と入力スキーマから`hello`を見つけ、`Alex`を`name`入力として渡し、次のように応答します。
-
-```text
-Hello, Alex!
+```bash
+cd my-app
+pnpm action hello --name=Alex
 ```
 
-## アクションを確認する
+次のように表示されます。
 
-ローカルの `my-app` ディレクトリで、コードエディターから `actions/hello.ts` を開きます。
+```text
+{ message: 'Hello, Alex!' }
+```
+
+## AI モデルを接続する（任意） {#connect-an-llm}
+
+モデルを接続するまでプロンプト入力欄は使えません。次のいずれかの方法で接続します。
+
+- **AI に接続** カードで **Builder.io を使用** を選び、Builder にサインインします。
+- **カスタムキー**、**設定でキーを追加** の順に選び、モデルプロバイダーのキーを貼り付けます。
+- `my-app` に `.env` ファイルを作成してキーを記入し、`pnpm dev` を停止して再起動します。
+
+  ```bash filename=".env"
+  ANTHROPIC_API_KEY=your-key
+  ```
+
+`OPENAI_API_KEY`、`OPENROUTER_API_KEY`、`GOOGLE_GENERATIVE_AI_API_KEY` も同じように使えます。Git は `.env` を無視します。デプロイしたアプリについては [LLM プロバイダーのキー](/docs/environment-variables#llm-provider-keys)を参照してください。
+
+## エージェントからアクションを実行する {#run-the-action-from-the-agent}
+
+モデルを接続したら、プロンプト入力欄に次のように入力します。
+
+> Alex に対して hello アクションを呼び出してください。
+
+エージェントは説明をもとに `hello` を選び、`name` に `Alex` を渡して、`Hello, Alex!` というあいさつを伝えます。回答の文面は変わることがあります。実際に実行されたかどうかは、会話に `hello` のツール呼び出しがあるか確認してください。
+
+## アクションの中身を確認する {#inspect-the-action}
+
+`actions/hello.ts` を開きます。
 
 ```ts filename="actions/hello.ts"
 import { defineAction } from "@agent-native/core/action";
 import { z } from "zod";
 
-// One action powers every app surface: UI, agent, HTTP, MCP, A2A, and CLI.
 export default defineAction({
   description: "Return a friendly greeting.",
+  mcpTool: true,
   schema: z.object({
     name: z.string().default("world").describe("Name to greet"),
   }),
@@ -100,19 +104,17 @@ export default defineAction({
 });
 ```
 
-まずは次の4つに注目してください。
+- `description` はアクションをいつ使うかエージェントに伝えます。
+- `schema` は入力を検証し、何を送るかエージェントに伝えます。
+- `http` はアプリが `GET` リクエストで呼び出せるようにします。`useActionQuery()` もこれを使います。
+- `run` は呼び出し元にかかわらず実際の処理を行います。
+- `mcpTool` はアプリに接続する[外部の AI ツール](/docs/actions-other-surfaces#mcp)にもアクションを公開します。
 
-- `description`は、エージェントにアクションを使うタイミングを伝えます。
-- `schema`は入力を検証し、エージェントに型付きツール定義を提供します。
-- `http`は、この読み取り専用アクションを`GET`で公開し、`useActionQuery`からReactで呼び出せるようにします。
-- `run`には、エージェントとUIで共有されるアプリケーションロジックが含まれます。
+各オプションについては[アクションの定義](/docs/actions-defining)をご覧ください。
 
-完全なAPIは[アクションを定義する](/docs/actions-defining)を参照してください。
+## React からアクションを呼び出す {#call-the-action-from-react}
 
-## Reactからアクションを呼び出す
-
-テンプレートには`actions/hello.ts`が含まれますが、そのページはありません。
-`app/routes/hello.tsx`を作成します。
+`app/routes/hello.tsx` ファイルを作成します。
 
 ```tsx filename="app/routes/hello.tsx"
 import { useActionQuery } from "@agent-native/core/client/hooks";
@@ -142,59 +144,69 @@ export default function HelloRoute() {
 }
 ```
 
-<Callout tone="info">
+アプリのローカルアドレスの末尾に `/hello` を付けて開きます。たとえば `http://localhost:8080/hello` です。**Hello, Alex!** と表示され、別の名前を入力するとその場で変わります。ページが見つからない場合は `pnpm dev` を停止して再起動します。API ルートは書かずに済みました。
 
-新しいルートを検出できるように開発サーバーを再起動してから、`http://localhost:<port>/hello`を開いてください。
+## アクションを変更する {#change-the-action}
 
-</Callout>
-
-名前を入力すると、`useActionQuery`が`hello`を呼び出して結果を表示します。アクションの入力型と結果型を推論するため、このページにカスタムAPIルートや挨拶の2つ目の実装は必要ありません。
-
-## アクションを変更する
-
-`actions/hello.ts`で戻り値を変更します。
+`actions/hello.ts` の return 行を変更します。
 
 ```ts
 return { message: `Welcome, ${name}.` };
 ```
 
-`/hello`を更新してから、エージェントにもう一度`hello`を呼び出すよう依頼します。同じアクションを呼び出しているため、どちらも更新後の挨拶を返します。
+`/hello` を再読み込みすると **Welcome, Alex.** と表示されます。ターミナルのコマンドもエージェントも同じアクションを実行するので、新しいあいさつを受け取ります。
 
-## ほかの方法でアクションを呼び出す
+## ほかの方法でアクションを呼び出す {#call-actions-in-other-ways}
 
-同じアクションをエージェントとUIから呼び出しました。このアクションは次からも呼び出せます。
+- [HTTP API](/docs/http-api) でスクリプトや別のサービスから呼び出します。呼び出し側はセッション Cookie または[トークン](/docs/http-api#mint-token)で認証します。
+- [コマンドライン](/docs/actions-other-surfaces#cli)で先ほどのようにアクションを実行したりテストしたりします。
+- [MCP](/docs/actions-other-surfaces#mcp) で外部の AI ツールからアクションを使えるようにします。
+- [A2A](/docs/actions-other-surfaces#a2a) で別のエージェントから自分のエージェントに作業を引き継げます。
 
-| 呼び出し元                              | 用途                                                               |
-| --------------------------------------- | ------------------------------------------------------------------ |
-| [HTTP API](/docs/http-api)              | スクリプト、バックエンド、連携からアクションを呼び出す。           |
-| [CLI](/docs/actions-other-surfaces#cli) | ターミナルからアクションを実行またはテストする。                   |
-| [MCP](/docs/actions-other-surfaces#mcp) | 外部AIクライアントにアクションをツールとして検出・呼び出しさせる。 |
-| [A2A](/docs/actions-other-surfaces#a2a) | 別のエージェントから自分のエージェントに作業を委任する。           |
+## アプリを停止、再起動、削除する {#stop-or-remove}
 
-すべての呼び出し元が同じアクション定義を使います。呼び出し元ごとに別の実装は不要です。この共有アクションモデルはAgent-Nativeの中心です。機能を追加しても、UI、エージェント、連携の間で動作、検証、権限が揃ったままになります。
+ターミナルで `Ctrl+C` を押すと停止します。再起動するには `my-app` で `pnpm dev` を実行します。削除するには `my-app` フォルダを削除します。ローカルデータもこの中にあります。
 
-## 作成したもの
+## よくある問題の解決方法 {#troubleshooting}
 
-チャットUIを備えたエージェントを作成し、同じ`hello`アクションをエージェントとReact UIから呼び出し、挨拶を一度変更して両方が更新されることを確認しました。これから書くすべてのアクションも同じパターンに従います。
+**`agent-native requires Node.js 22.22.0 or newer`.** Node.js が古すぎます。新しいバージョンをインストールし、`node -v` で確認してから再実行します。
 
-## 次のステップ
+**`Directory "my-app" already exists.`** 別の名前を選ぶか、不要ならフォルダを削除します。
+
+**`PGlite database directory "./data/pglite" is already owned by process`.** ローカルデータベースを開けるのは一度に 1 つのプログラムだけです。同じアプリで 2 つ目の `pnpm dev` を起動するとアドレスは表示されますが、ページは開けません。最初のターミナルに戻るか、そこで `Ctrl+C` を押して停止します。`pnpm action db-schema` などデータベースを読み取るコマンドを実行するときも `pnpm dev` を停止してください。
+
+**`Port 8080 was in use`.** 別のプログラムがそのポートを使っています。ターミナルに表示されたアドレスを使います。
+
+**`Command "action" not found`.** アプリのフォルダにいません。先に `cd my-app` を実行します。
+
+**プロンプト入力欄に入力できない。** [AI モデル](#connect-an-llm)を接続してください。
+
+**`The model provider rejected the saved API key.`** キーが間違っているか、使えなくなっています。**設定** で修正するか、`.env` で修正してから `pnpm dev` を再起動します。
+
+**作成時にピア依存関係のエラーが出る。** npx のキャッシュに古いコピーが残っている可能性があります。`npx clear-npx-cache` を実行してから再試行してください。
+
+## ここまでに作ったもの {#what-you-built}
+
+チャット付きのアプリを作り、ターミナルと自作の React ページから同じアクションを呼び出し、1 か所で変更しました。これから書くアクションもすべて同じ仕組みです。
+
+## 次のステップ {#next-steps}
 
 <Cards>
 
-### [Agent-Nativeとは？](/docs/what-is-agent-native)
+### [Agent-Native とは？](/docs/what-is-agent-native)
 
-UIとエージェントがアクション、データ、コンテキストを共有する理由を理解します。
+フレームワークの用途と mod のほうが向いている場合を紹介します。
 
 ### [主要な概念](/docs/key-concepts)
 
-アクション、SQLデータ、アプリケーションコンテキスト、アクセス、ライブ同期がどのように連携するかを学びます。
+アクション、データ、画面のコンテキスト、リアルタイム更新の関係を説明します。
 
 ### [アクション](/docs/actions-overview)
 
-読み取り、書き込み、承認のアクションを定義し、UI、エージェント、外部クライアントから呼び出します。
+読み取り、書き込み、承認を定義し、どこからでも呼び出します。
 
-### [アプリをデプロイ](/docs/deploy-an-app)
+### [アプリをデプロイする](/docs/deploy-an-app)
 
-ローカル開発から、永続データベース、本番認証、対応するデプロイ先へ進みます。
+本番用のデータベース、認証、ホスティング環境に移行します。
 
 </Cards>

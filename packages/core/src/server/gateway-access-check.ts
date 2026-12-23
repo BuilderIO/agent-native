@@ -9,6 +9,7 @@ import {
 
 import { resolveAccess } from "../sharing/access.js";
 import { getBuilderBranchProjectId } from "./builder-browser.js";
+import { hasChangeDeliveryAccess } from "./poll.js";
 import { resolveRegisteredRealtimeChannel } from "./realtime-registration.js";
 import { getRealtimeSigningSecret } from "./realtime-token.js";
 import { runWithRequestContext } from "./request-context.js";
@@ -54,6 +55,7 @@ export function createGatewayAccessCheckHandler() {
     }
 
     const { resourceType, resourceId, userEmail, orgId } = verified;
+    if (hasChangeDeliveryAccess(resourceType)) return { allowed: false };
     return runWithRequestContext({ userEmail, orgId }, async () => {
       try {
         const access = await resolveAccess(

@@ -1,116 +1,21 @@
 import { analyticsPanelCaptureSchema } from "@agent-native/core/shared";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { APP_SERIES_COLORS } from "@agent-native/toolkit/dashboard/tokens/app-series-colors";
+import { describe, expect, it } from "vitest";
 
-const mocks = vi.hoisted(() => ({
-  getDashboard: vi.fn(),
-  loadBuiltin: vi.fn(),
-  builtinVisibility: vi.fn(),
-  resolvePanel: vi.fn(),
-  listKeyDateSets: vi.fn(),
-}));
-
-vi.mock("./open-dashboard", () => ({
-  openDashboard: async (id: string, scope: unknown) => {
-    const saved = await mocks.getDashboard(id, scope);
-    if (saved) return { saved };
-    const config = mocks.loadBuiltin(id);
-    return config ? { builtin: { id, title: id, version: 1, config } } : null;
-  },
-  openedDashboardVisibility: async (opened: {
-    saved?: { visibility: string };
-  }) => opened.saved?.visibility ?? mocks.builtinVisibility(),
-}));
-vi.mock("./dashboard-panel-source-resolver", () => ({
-  resolveAnalyticsPanelSource: mocks.resolvePanel,
-}));
-vi.mock("./key-dates-store", () => ({
-  listKeyDateSets: mocks.listKeyDateSets,
-}));
-
-const {
+import {
+  mocks,
   captureDashboardPanel,
   dashboardPanelStatus,
   fitCaptureToChars,
-  fitRowsToChars,
   PanelCaptureError,
   panelFingerprint,
-  readDashboardPanelRows,
   roundCaptureNumber,
-} = await import("./panel-capture");
-
-const TIME_RANGE = {
-  id: "timeRange",
-  type: "select",
-  label: "Range",
-  default: "30d",
-  options: [
-    { value: "30d", label: "Last 30 days" },
-    { value: "90d", label: "Last 90 days" },
-  ],
-};
-
-const SIGNUPS = {
-  id: "signups",
-  title: "Signups",
-  source: "bigquery",
-  chartType: "line",
-  width: 2,
-  sql: "SELECT week, signups FROM t WHERE r = '{{timeRange}}'",
-  config: { xKey: "week", yKey: "signups", colors: ["#0284C7"] },
-};
-
-function dashboard(
-  panels: Record<string, unknown>[] = [SIGNUPS],
-  visibility: "private" | "org" | "public" = "org",
-) {
-  return {
-    id: "growth",
-    kind: "sql",
-    title: "Growth",
-    ownerEmail: "alice@example.com",
-    orgId: "org-1",
-    visibility,
-    updatedAt: "2026-10-01T00:00:00.000Z",
-    config: { name: "Growth", filters: [TIME_RANGE], panels },
-  };
-}
-
-function result(rows: Record<string, unknown>[]) {
-  return {
-    rows,
-    schema: Object.keys(rows[0] ?? {}).map((name) => ({
-      name,
-      type: "STRING",
-    })),
-  };
-}
-
-const CTX = {
-  email: "alice@example.com",
-  orgId: "org-1",
-  timeoutMs: 10_000,
-  maxChars: 49_000,
-  now: Date.parse("2026-11-07T17:00:00.000Z"),
-};
-
-beforeEach(() => {
-  process.env.DASHBOARD_REPORT_BASE_URL = "https://analytics.example.test";
-  mocks.getDashboard.mockReset();
-  mocks.getDashboard.mockResolvedValue(dashboard());
-  mocks.loadBuiltin.mockReset();
-  mocks.loadBuiltin.mockReturnValue(null);
-  mocks.builtinVisibility.mockReset();
-  mocks.builtinVisibility.mockReturnValue("org");
-  mocks.resolvePanel.mockReset();
-  mocks.resolvePanel.mockResolvedValue(
-    result([
-      { week: "2026-10-27", signups: 10 },
-      { week: "2026-11-03", signups: 12 },
-    ]),
-  );
-  mocks.listKeyDateSets.mockReset();
-  mocks.listKeyDateSets.mockResolvedValue([]);
-});
+  TIME_RANGE,
+  SIGNUPS,
+  dashboard,
+  result,
+  CTX,
+} from "./__tests__/panel-capture-fixtures";
 
 describe("captureDashboardPanel", () => {
   it("keeps a line panel's rows with the link it came from", async () => {
@@ -140,7 +45,11 @@ describe("captureDashboardPanel", () => {
       },
       filters: { timeRange: "90d" },
       filterSummary: "Range: Last 90 days",
-      chart: { xKey: "week", yKey: "signups", colors: ["#0284C7"] },
+      chart: {
+        xKey: "week",
+        yKey: "signups",
+        colors: [APP_SERIES_COLORS.analytics],
+      },
       columns: ["week", "signups"],
       truncated: false,
       capturedAt: "2026-11-07T17:00:00.000Z",
@@ -255,6 +164,86 @@ describe("captureDashboardPanel", () => {
     expect(capture.rows).toEqual([[1234]]);
     expect(capture.display?.value).toBe("1,234");
   });
+
+  it.each([0.5, 25.75, 4001])(
+    "exports only visible keys and values with legacy width %s",
+    async (width) => {
+      mocks.getDashboard.mockResolvedValue(
+        dashboard([
+          {
+            id: "accounts",
+            title: "Accounts",
+            source: "bigquery",
+            chartType: "table",
+            width: 2,
+            sql: "SELECT name, private FROM accounts",
+            config: {
+              columns: [
+                { key: "name", width },
+                { key: "private", hidden: true },
+              ],
+            },
+          },
+        ]),
+      );
+      mocks.resolvePanel.mockResolvedValue(
+        result([{ name: "Acme", private: "secret" }]),
+      );
+      const capture = await captureDashboardPanel(
+        { dashboardId: "growth", panelId: "accounts" },
+        CTX,
+      );
+      expect(capture.columns).toEqual(["name"]);
+      expect(capture.rows).toEqual([["Acme"]]);
+      expect(JSON.stringify(capture.rows)).not.toContain("secret");
+    },
+  );
+
+  it.each([
+    { columns: { name: {} } },
+    { columns: [{ key: "private", hidden: true }] },
+    { columns: [{ key: "unavailable" }, { key: "private", hidden: true }] },
+    {
+      columns: [
+        { key: "name", linkKey: "private" },
+        { key: "private", hidden: true },
+      ],
+    },
+    { columns: [{ key: "name" }, { key: "name", hidden: true }] },
+    {
+      columns: [
+        { key: "name", label: "x".repeat(5000) },
+        { key: "private", hidden: true },
+      ],
+    },
+    { columns: [] },
+  ])(
+    "refuses an unsafe or empty explicit table projection",
+    async ({ columns }) => {
+      mocks.getDashboard.mockResolvedValue(
+        dashboard([
+          {
+            id: "accounts",
+            title: "Accounts",
+            source: "bigquery",
+            chartType: "table",
+            width: 2,
+            sql: "SELECT name, private FROM accounts",
+            config: { columns },
+          },
+        ]),
+      );
+      mocks.resolvePanel.mockResolvedValue(
+        result([{ name: "Acme", private: "secret" }]),
+      );
+      await expect(
+        captureDashboardPanel(
+          { dashboardId: "growth", panelId: "accounts" },
+          CTX,
+        ),
+      ).rejects.toMatchObject({ errorCode: "panel_not_supported" });
+    },
+  );
 
   it("keeps at most fifty table rows and says so", async () => {
     mocks.getDashboard.mockResolvedValue(
@@ -454,6 +443,39 @@ describe("captureDashboardPanel", () => {
     expect(capture.columns).toEqual(["name"]);
     expect(capture.chart.columns).toEqual([{ key: "name", label: "Account" }]);
     expect(capture.truncated).toBe(false);
+  });
+
+  it("keeps a table's subtotal level column, which marks its total rows", async () => {
+    mocks.getDashboard.mockResolvedValue(
+      dashboard([
+        {
+          id: "revenue",
+          title: "Revenue",
+          source: "bigquery",
+          chartType: "table",
+          width: 2,
+          sql: "SELECT region, revenue, level, owner FROM revenue",
+          config: {
+            subtotalKey: "level",
+            columns: [{ key: "region" }, { key: "revenue" }],
+          },
+        },
+      ]),
+    );
+    mocks.resolvePanel.mockResolvedValue(
+      result([
+        { region: "EMEA", revenue: 10, level: 0, owner: "Ann" },
+        { region: null, revenue: 10, level: 1, owner: null },
+      ]),
+    );
+
+    const capture = await captureDashboardPanel(
+      { dashboardId: "growth", panelId: "revenue" },
+      CTX,
+    );
+
+    expect(capture.columns).toEqual(["region", "revenue", "level"]);
+    expect(capture.chart.subtotalKey).toBe("level");
   });
 
   it("keeps the first columns a chart draws when it draws too many", async () => {
@@ -735,186 +757,7 @@ describe("fitting a capture to the result limit", () => {
     expect(() => fitCaptureToChars(capture, 100)).toThrow(PanelCaptureError);
   });
 });
-
-describe("readDashboardPanelRows", () => {
-  const ARTICLES = {
-    id: "articles",
-    title: "Articles",
-    source: "bigquery",
-    chartType: "table",
-    width: 2,
-    sql: "SELECT href, title, pageviews FROM articles",
-    config: {
-      columns: [
-        { key: "href", label: "URL" },
-        { key: "pageviews", label: "Pageviews" },
-      ],
-    },
-  };
-  const ROWS = Array.from({ length: 120 }, (_, index) => ({
-    href: `/blog/post-${index}`,
-    title: `Post ${index}`,
-    pageviews: index * 10,
-  }));
-
-  beforeEach(() => {
-    mocks.getDashboard.mockResolvedValue(dashboard([ARTICLES]));
-    mocks.resolvePanel.mockResolvedValue(result(ROWS));
-  });
-
-  it("reads every row and column of a table in batches, past the fifty a chart keeps", async () => {
-    const first = await readDashboardPanelRows(
-      { dashboardId: "growth", panelId: "articles", limit: 100 },
-      CTX,
-    );
-    expect(first.columns).toEqual(["href", "title", "pageviews"]);
-    expect(first.labels).toEqual({ href: "URL", pageviews: "Pageviews" });
-    expect(first.rows).toHaveLength(100);
-    expect(first.rows[0]).toEqual(["/blog/post-0", "Post 0", 0]);
-    expect(first).toMatchObject({
-      offset: 0,
-      totalRows: 120,
-      nextOffset: 100,
-      truncated: false,
-      dashboard: { id: "growth", visibility: "org" },
-      panel: { id: "articles", type: "table" },
-      filters: {},
-      filterSummary: "Range: Last 30 days",
-    });
-
-    const last = await readDashboardPanelRows(
-      { dashboardId: "growth", panelId: "articles", offset: 100, limit: 100 },
-      CTX,
-    );
-    expect(last.rows).toHaveLength(20);
-    expect(last.rows[19]).toEqual(["/blog/post-119", "Post 119", 1190]);
-    expect(last).toMatchObject({ offset: 100, nextOffset: null });
-  });
-
-  it("runs the panel as the caller with the filters it was given", async () => {
-    const rows = await readDashboardPanelRows(
-      {
-        dashboardId: "growth",
-        panelId: "articles",
-        filters: { f_timeRange: "90d" },
-      },
-      CTX,
-    );
-    expect(mocks.getDashboard).toHaveBeenCalledWith("growth", {
-      email: "alice@example.com",
-      orgId: "org-1",
-    });
-    expect(mocks.resolvePanel.mock.lastCall?.[1]).toEqual({
-      userEmail: "alice@example.com",
-      orgId: "org-1",
-    });
-    expect(rows.filters).toEqual({ timeRange: "90d" });
-    expect(rows.filterSummary).toBe("Range: Last 90 days");
-  });
-
-  it("reads a chart panel's rows as its query returns them", async () => {
-    mocks.getDashboard.mockResolvedValue(dashboard());
-    mocks.resolvePanel.mockResolvedValue(
-      result([
-        { week: "2026-10-27", signups: 10 },
-        { week: "2026-11-03", signups: 12 },
-      ]),
-    );
-    const rows = await readDashboardPanelRows(
-      { dashboardId: "growth", panelId: "signups" },
-      CTX,
-    );
-    expect(rows.panel.type).toBe("line");
-    expect(rows.columns).toEqual(["week", "signups"]);
-    expect(rows.rows).toEqual([
-      ["2026-10-27", 10],
-      ["2026-11-03", 12],
-    ]);
-    expect(rows.nextOffset).toBeNull();
-  });
-
-  it("returns no rows for an empty panel rather than refusing it", async () => {
-    mocks.resolvePanel.mockResolvedValue(result([]));
-    const rows = await readDashboardPanelRows(
-      { dashboardId: "growth", panelId: "articles" },
-      CTX,
-    );
-    expect(rows).toMatchObject({
-      columns: [],
-      rows: [],
-      totalRows: 0,
-      nextOffset: null,
-    });
-  });
-
-  it("keeps an empty result's columns from the query's schema", async () => {
-    mocks.resolvePanel.mockResolvedValue({
-      rows: [],
-      schema: [
-        { name: "href", type: "STRING" },
-        { name: "pageviews", type: "INTEGER" },
-      ],
-    });
-    const rows = await readDashboardPanelRows(
-      { dashboardId: "growth", panelId: "articles" },
-      CTX,
-    );
-    expect(rows.columns).toEqual(["href", "pageviews"]);
-    expect(rows.rows).toEqual([]);
-  });
-
-  it("keeps long text whole and numbers as the query returned them", async () => {
-    const longUrl = `https://example.test/${"a".repeat(1200)}`;
-    mocks.resolvePanel.mockResolvedValue(
-      result([{ href: longUrl, title: "Long", pageviews: 1.23456789 }]),
-    );
-    const rows = await readDashboardPanelRows(
-      { dashboardId: "growth", panelId: "articles" },
-      CTX,
-    );
-    expect(rows.rows).toEqual([[longUrl, "Long", 1.23456789]]);
-    expect(rows.truncated).toBe(false);
-  });
-
-  it("gives every batch of one result the same fingerprint, and a new result a new one", async () => {
-    const first = await readDashboardPanelRows(
-      { dashboardId: "growth", panelId: "articles", limit: 50 },
-      CTX,
-    );
-    const second = await readDashboardPanelRows(
-      { dashboardId: "growth", panelId: "articles", offset: 50, limit: 50 },
-      CTX,
-    );
-    expect(second.resultFingerprint).toBe(first.resultFingerprint);
-
-    mocks.resolvePanel.mockResolvedValue(result(ROWS.slice(1)));
-    const changed = await readDashboardPanelRows(
-      { dashboardId: "growth", panelId: "articles", offset: 50, limit: 50 },
-      CTX,
-    );
-    expect(changed.resultFingerprint).not.toBe(first.resultFingerprint);
-  });
-
-  it("refuses a panel that is gone, as a kept chart does", async () => {
-    await expect(
-      readDashboardPanelRows({ dashboardId: "growth", panelId: "gone" }, CTX),
-    ).rejects.toMatchObject({ errorCode: "panel_not_found" });
-  });
-
-  it("ends a batch sooner when it would pass the result limit", async () => {
-    const full = await readDashboardPanelRows(
-      { dashboardId: "growth", panelId: "articles", limit: 100 },
-      CTX,
-    );
-    const limit = Math.floor(JSON.stringify(full, null, 2).length / 2);
-    const fitted = fitRowsToChars(full, limit);
-    expect(fitted.rows.length).toBeLessThan(100);
-    expect(fitted.rows.length).toBeGreaterThan(0);
-    expect(fitted.nextOffset).toBe(fitted.rows.length);
-    expect(JSON.stringify(fitted, null, 2).length).toBeLessThanOrEqual(limit);
-    expect(() => fitRowsToChars(full, 100)).toThrow(PanelCaptureError);
-  });
-});
+// oracle-change: readDashboardPanelRows is reverted with Analytics columns on Content collections; its cases go with it, and the kept-chart cases above stay.
 
 describe("dashboardPanelStatus", () => {
   it("reports the sharing and each panel's fingerprint without running a query", async () => {

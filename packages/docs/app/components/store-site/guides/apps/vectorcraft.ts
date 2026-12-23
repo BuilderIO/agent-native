@@ -1,0 +1,108 @@
+import type { AppGuide } from "../types";
+
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+export const vectorcraft: AppGuide = {
+  id: "vectorcraft",
+  name: "VectorCraft",
+  path: "/apps/reviews/vectorcraft/",
+  title: "VectorCraft review: Can it replace Illustrator in 2027?",
+  description:
+    "VectorCraft suits people who make their own logos, icons, posters or maps and hand over a PDF or SVG. Keep Illustrator if clients need an editable .ai file.",
+  edition:
+    "Checked December 2026 · Get installs VectorCraft 0.25.3 for the web",
+  choice:
+    "A free, open-source Illustrator alternative for Mac, Windows, Linux and the browser",
+  reason:
+    "VectorCraft puts the tools, panels and shortcuts where an Illustrator user expects them, and its makers say it opens many .ai files.",
+  window: {
+    src: "/store-preview/apps/vectorcraft.webp",
+    alt: "The Neon Drive poster in VectorCraft with the title selected",
+    width: 2240,
+    height: 1400,
+  },
+  slides: [
+    {
+      src: "/store-preview/apps/vectorcraft.webp",
+      alt: "The Neon Drive poster in VectorCraft with the title selected",
+      caption: "Select the title to see its font and size on the right.",
+      width: 2240,
+      height: 1400,
+      credit: {
+        text: "Screenshot and Neon Drive artwork by the VectorCraft contributors (MIT)",
+        href: "https://github.com/storytold/vectorcraft/blob/v0.25.3/docs/images/shot-1-neon.png",
+        license: "/store-preview/apps/CREDITS.txt",
+      },
+    },
+  ],
+  verdict: {
+    intro:
+      "VectorCraft is a free drawing app for logos, icons, posters and maps, with a layout familiar to Illustrator users. **It’s at its best when you hand over a finished PDF or SVG.** The first version only came out in October 2026, so keep copies of anything you care about.",
+    good: [
+      "**VectorCraft’s makers list .ai support.** You can try opening the original before asking for an SVG copy.",
+      "**It goes well past basic shapes.** The makers list Image Trace, gradient mesh and several artboards in one file.",
+    ],
+    bad: [
+      "**Don’t promise anyone an editable .ai.** VectorCraft can save one, but its makers warn that layers and live effects may not survive. Coming the other way, effects and some brushes turn into plain shapes, so you can’t adjust them as you would in Illustrator.",
+      "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line, though one Linux user says a later update fixed theirs. Crashes come up there too. The makers call VectorCraft an alpha and put it at about two-thirds ready for professional work.",
+    ],
+  },
+  headline: "How does VectorCraft feel next to Illustrator?",
+  body: "Like sitting at a colleague's desk. VectorCraft's tools run down the left, and layers and properties sit on the right. **Many of the tools are in familiar places.** It's also young, and some people report crashes and drawing tablets that don't respond.",
+  result:
+    "VectorCraft puts the drawing tools on the left and the settings for the selected object on the right.",
+  snag: "Effects and some brushes arrive in VectorCraft as plain shapes. It can save .ai too, but layers and effects may not survive the trip. Its makers call it about two-thirds ready for professional work.",
+  comparison: "Features",
+  tradeoff:
+    "VectorCraft covers logos, icons, posters and maps, with gradient mesh, image tracing and several artboards in one file. It has no review links for clients and can't draw from a written description.",
+  compatibility: {
+    heading: "Will your Illustrator files open in VectorCraft?",
+    body: "VectorCraft’s makers say it opens .ai files, but some brushes and effects turn into plain shapes. **Keep the original if you need to adjust those effects later.**",
+    evidence: {
+      label: "What VectorCraft reads and writes",
+      href: "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",
+    },
+  },
+  takeaway:
+    "**Switch to VectorCraft if you make your own logos, icons, posters or maps and hand over a PDF or an SVG.** Its makers say it can open many older .ai files. Stay with Illustrator if clients expect an editable .ai file back, or if you draw all day with a tablet.",
+  feedback:
+    "Early users like how close VectorCraft feels to Illustrator. On its public bug list, people report crashes and drawing tablets that don't respond.",
+  method: [
+    [
+      "What we say about VectorCraft’s .ai support comes from its makers’ documentation. We haven’t tested gradient mesh or several artboards in one file.",
+    ],
+  ],
+  original: "illustrator",
+  studies: {},
+  questions: [
+    [
+      "Can VectorCraft open my .ai files?",
+      "VectorCraft’s makers list .ai support. Some brushes and effects turn into plain shapes, so keep your originals.",
+      "VectorCraft's supported formats",
+      "https://github.com/storytold/vectorcraft#readme",
+    ],
+    [
+      "Can I send a VectorCraft file to someone with Illustrator?",
+      "Send an SVG or a PDF. It can also save .ai, but layers and effects may not come through.",
+      "What VectorCraft still lacks",
+      "https://github.com/storytold/vectorcraft/blob/main/docs/gaps.md",
+    ],
+    [
+      "Is VectorCraft ready for paid work?",
+      "For simple jobs where you deliver an SVG, PNG or PDF, it can be. Its makers still call it an early version, so keep backups and check the final file.",
+      "VectorCraft's current status",
+      "https://github.com/storytold/vectorcraft#status",
+    ],
+    [
+      "Does it work on an iPad?",
+      "Illustrator has an iPad app. VectorCraft doesn't. It runs on Mac, Windows, Linux and in a desktop browser.",
+      "Where VectorCraft runs",
+      "https://github.com/storytold/vectorcraft#readme",
+    ],
+    [
+      "What about Inkscape?",
+      "It's a well-known free choice with a long history and its own way of doing things. This guide covers apps you can get and change through our Store.",
+      "Inkscape",
+      "https://inkscape.org/",
+    ],
+  ],
+};

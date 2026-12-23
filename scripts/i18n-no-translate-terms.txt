@@ -57,6 +57,7 @@ Cursor · Codex
 dashboard_.$ticketId.tsx
 dbQuery / dbExec
 dbt MCP
+dbt Semantic Layer
 Debian / Ubuntu
 Fedora / RHEL
 Deno Deploy
@@ -121,6 +122,7 @@ Sandboxed iframe
 Secret proxy
 Secret vault
 Sentry
+Server Actions
 session.orgId
 Shell & Hooks
 Signed app route

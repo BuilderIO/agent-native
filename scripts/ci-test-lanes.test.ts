@@ -172,6 +172,34 @@ void test("includes disk-referenced CLI tests for Core source and launcher chang
   assert.equal(requiresFullCoreFastTests(["packages/core/package.json"]), true);
 });
 
+void test("installs the workspace for Core lanes and keeps package-only lanes filtered", () => {
+  const specs = [
+    "src/vite/client.spec.ts",
+    "src/mcp/directory-template-profiles.spec.ts",
+  ];
+  const lanes = partitionWeighted(
+    pkgs(["mail", 200]),
+    3,
+    2,
+    undefined,
+    weighTests("packages/core", specs, null),
+  );
+
+  assert.equal(lanes.length, 3);
+  assert.deepEqual(
+    lanes.flatMap((lane) => lane.coreFiles ?? []).sort(),
+    [...specs].sort(),
+  );
+  for (const lane of lanes) {
+    if (lane.coreShard) {
+      assert.equal(lane.installFilter, "", lane.coreFiles?.join(", "));
+    } else {
+      assert.deepEqual(lane.packages, ["mail"]);
+      assert.equal(lane.installFilter, "{.} mail...");
+    }
+  }
+});
+
 test("runs the catalog contract specs for any workspace source change", (t) => {
   const root = mkdtempSync(join(tmpdir(), "standalone-e2e-catalog-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -320,11 +348,12 @@ test("refuses lanes that skip or repeat a core shard", () => {
   const lane = (coreShard: string, packages: string[] = []) => ({
     lane: "lane",
     filters: "",
+    installFilter: "",
     packages,
     packageShards: [],
     files: 1,
     coreShard,
-    coreMode: coreShard ? "full" : "",
+    coreMode: coreShard ? ("full" as const) : ("" as const),
   });
   assert.throws(
     () => assertFullCoverage([lane("1/2"), lane("1/2")], [], true),
@@ -545,6 +574,7 @@ test("refuses lanes that skip, repeat, or also run a sharded package whole", () 
   ) => ({
     lane: "lane",
     filters: "",
+    installFilter: "",
     packages,
     packageShards,
     files: 1,
@@ -805,4 +835,26 @@ test("browser flag follows real browser launches, not type-only imports", () => 
   });
   assert.equal(laneNeedsBrowser(lane(["src/cli/recap.spec.ts"]), dirs), true);
   assert.equal(laneNeedsBrowser(lane(["src/cli/add.spec.ts"]), dirs), false);
+});
+
+test("browser flag follows Playwright loaded through createRequire", () => {
+  const editor = "templates/design/app/pages/design-editor";
+  const lane = (file: string) => ({
+    lane: "lane-x",
+    packages: [],
+    packageShards: [{ name: "design", shard: "1/1", tests: [file] }],
+  });
+  const needsBrowser = (file: string) =>
+    laneNeedsBrowser(lane(file), new Map());
+  assert.equal(needsBrowser(`${editor}/portable-style.spec.ts`), true);
+  assert.equal(
+    needsBrowser(
+      "templates/design/app/components/design/bridge/portable-typed-om-capture.spec.ts",
+    ),
+    true,
+  );
+  assert.equal(
+    needsBrowser("scripts/guard-no-cold-setup-in-tests.test.ts"),
+    false,
+  );
 });

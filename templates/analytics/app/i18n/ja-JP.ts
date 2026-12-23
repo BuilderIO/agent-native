@@ -454,6 +454,8 @@ export default {
       "このダッシュボードは空です。ここで見たいグラフやデータを AI アシスタントに伝えてください。たとえば「過去90日間の流入元別サインアップを表示」と依頼すると、このダッシュボードに追加されます。",
     editSqlQuery: "SQL クエリを編集",
     chartUnavailable: "グラフを表示できません",
+    invalidPanelSql:
+      "このパネルの SQL は選択したデータソースに対して無効です。列の型とサポートされている関数を確認してください。",
     failedToDecodePanel: "パネルをデコードできませんでした",
     untitledAnalysis: "無題の分析",
     untitledDashboard: "無題のダッシュボード",
@@ -742,7 +744,7 @@ export default {
     uploadFile: "ファイルをアップロードする",
     googleSheetsExport: "Google スプレッドシートへのエクスポート",
     googleSheetsExportDescription:
-      "共有 Google 接続を使用してダッシュボードレポートを Google スプレッドシートにエクスポートします。",
+      "ダッシュボードレポートを自分の Google ドライブの Google スプレッドシートにエクスポートします。",
     connected: "接続済み",
     googleSheets: "Google Sheets",
     open: "開ける",
@@ -1388,6 +1390,10 @@ export default {
     collapseDescription: "説明を折りたたむ",
     expandDescription: "説明を展開する",
     drilldownChartPoints: "グラフのデータポイント",
+    drilldownMetricAggregateOnly:
+      "このタイルにはレコードクエリがないため、タイル自身のクエリ結果を表示しています。",
+    chartCsvIncomplete:
+      "不完全なエクスポート: クエリは行の一部のみを返しました。",
     drilldownPreviousPage: "グラフのデータポイントの前のページ",
     drilldownNextPage: "グラフのデータポイントの次のページ",
     drilldownPageRange: "全{{total}}件中{{start}}～{{end}}件を表示",
@@ -1445,6 +1451,10 @@ export default {
     promoteCustomBlockMessage:
       "カスタムブロック「{{title}}」を再利用可能なネイティブ Analytics アプリコードに昇格します。",
     fullScreen: "全画面表示",
+    viewData: "データを表示",
+    panelViewLabel: "パネル表示",
+    chartView: "グラフ",
+    dataView: "データ",
     refresh: "更新",
     refreshing: "更新中...",
     updating: "更新中",
@@ -1479,6 +1489,10 @@ export default {
     exportingToGoogleSheets: "Google スプレッドシートにエクスポート中...",
     googleSheetsExported: "Google スプレッドシートにエクスポートしました",
     openGoogleSheet: "シートを開く",
+    googleSheetsConnectRequired:
+      "このパネルをエクスポートするには Google スプレッドシートを接続してください。",
+    googleSheetsReconnectRequired:
+      "このパネルをエクスポートするには Google スプレッドシートを再接続してください。",
     googleSheetsExportFailed:
       "Google スプレッドシートへのエクスポートに失敗しました: {{message}}",
     viewSql: "SQLを見る",
@@ -2259,6 +2273,13 @@ export default {
   semanticLayer: {
     addDefinition: "定義を追加",
     adminOnlyNote: "組織の管理者のみが定義を変更できます。",
+    dbtEmpty: "dbt のメトリクスはまだありません。",
+    dbtLoadFailed:
+      "dbt のメトリクスを読み込めませんでした。もう一度お試しください。",
+    dbtNotConnected:
+      "設定 › 連携 で dbt Cloud を接続すると、ここにメトリクスが表示されます。",
+    dbtPartial: "一部の dbt メトリクスを読み取れませんでした。",
+    dbtSection: "dbt Semantic Layer",
     definitionsSection: "定義",
     edit: "編集",
     editNamed: "{{name}} を編集",
@@ -2338,13 +2359,20 @@ export default {
     dbtDisabled: "無効",
     dbtAdminOnly: "この接続を変更できるのは組織の管理者のみです。",
     dbtReadFailed: "dbt 接続を読み込めませんでした。",
+    dbtConnectionRestricted:
+      "Analytics には他のユーザーに限定された dbt 接続があるため、ここでは表示も変更もできません。管理者がワークスペースの接続設定でアクセスを変更できます。",
     dbtSeveralConnections:
       "Analytics に複数の dbt 接続が許可されているため、このパネルでは編集できません。設定 → 連携 で余分な接続を削除し、1 つだけ残してください。",
     dbtSave: "接続を保存",
     dbtChecking: "確認中",
     dbtSaveFailed: "dbt 接続を保存できませんでした。",
-    dbtRestoreFailed:
-      "トークンは保存されず、dbt 接続は一時停止したままです。復元するにはもう一度保存してください。",
+    dbtDisconnect: "接続を解除",
+    dbtDisconnectTitle: "dbt Cloud の接続を解除しますか？",
+    dbtDisconnectDescription:
+      "Analytics はこの dbt アカウントの使用を停止し、他のアプリの dbt 接続がまだ使用していない限り、組織の dbt トークンは削除されます。別の dbt アカウントを使うには、その後もう一度設定してください。",
+    dbtDisconnectFailed: "dbt Cloud の接続を解除できませんでした。",
+    dbtTokenCleanupFailed:
+      "dbt Cloud の接続は解除されましたが、保存済みのトークンを削除できませんでした。もう一度接続を解除して削除してください。",
   },
   dataNotes: {
     since: "{{date}} から",

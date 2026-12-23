@@ -1,0 +1,364 @@
+diff --git a/examples/src/mods/formula-helper.ts b/examples/src/mods/formula-helper.ts
+new file mode 100644
+index 0000000..325ef8a
+--- /dev/null
++++ b/examples/src/mods/formula-helper.ts
+@@ -0,0 +1,13 @@
++import type { FUniver } from '@univerjs/core/facade';
++import { installFormulaHelper } from './formula-helper/helper';
++
++document.addEventListener(
++    'univer-ready',
++    () => {
++        const { univerAPI } = window as typeof window & { univerAPI?: FUniver };
++        if (univerAPI) {
++            installFormulaHelper(univerAPI);
++        }
++    },
++    { once: true }
++);
+diff --git a/examples/src/mods/formula-helper/__tests__/place.spec.ts b/examples/src/mods/formula-helper/__tests__/place.spec.ts
+new file mode 100644
+index 0000000..3d55766
+--- /dev/null
++++ b/examples/src/mods/formula-helper/__tests__/place.spec.ts
+@@ -0,0 +1,25 @@
++import { describe, expect, it } from 'vitest';
++import { isOccupied } from '../place';
++
++describe('isOccupied', () => {
++    it.each([
++        ['nothing', undefined],
++        ['null', null],
++        ['an empty cell', {}],
++        ['an empty string', { v: '' }],
++        ['a style only', { s: 'bold' }],
++    ])('treats %s as free', (_name, cell) => {
++        expect(isOccupied(cell as never)).toBe(false);
++    });
++
++    it.each([
++        ['text', { v: 'a' }],
++        ['zero', { v: 0 }],
++        ['false', { v: false }],
++        ['a formula that shows nothing', { f: '=""', v: '' }],
++        ['a shared formula', { si: 'abc' }],
++        ['rich text', { p: { id: 'doc' } }],
++    ])('treats %s as taken, so it is never overwritten', (_name, cell) => {
++        expect(isOccupied(cell as never)).toBe(true);
++    });
++});
+diff --git a/examples/src/mods/formula-helper/formulas.ts b/examples/src/mods/formula-helper/formulas.ts
+new file mode 100644
+index 0000000..48d5046
+--- /dev/null
++++ b/examples/src/mods/formula-helper/formulas.ts
+@@ -0,0 +1,30 @@
++export interface FormulaIdea {
++    name: string;
++    summary: string;
++    // {range} is the selection, {first} its first cell.
++    template: string;
++}
++
++export const FORMULA_IDEAS: FormulaIdea[] = [
++    { name: 'SUM', summary: 'Add up the selected cells', template: '=SUM({range})' },
++    { name: 'AVERAGE', summary: 'Average of the selected cells', template: '=AVERAGE({range})' },
++    { name: 'COUNT', summary: 'Count the numbers in the selection', template: '=COUNT({range})' },
++    { name: 'COUNTA', summary: 'Count the cells that are not empty', template: '=COUNTA({range})' },
++    { name: 'MAX', summary: 'Largest number in the selection', template: '=MAX({range})' },
++    { name: 'MIN', summary: 'Smallest number in the selection', template: '=MIN({range})' },
++    { name: 'SUMIF', summary: 'Add up only the numbers above zero', template: '=SUMIF({range}, ">0")' },
++    { name: 'COUNTIF', summary: 'Count the numbers above zero', template: '=COUNTIF({range}, ">0")' },
++    { name: 'AVERAGEIF', summary: 'Average only the numbers above zero', template: '=AVERAGEIF({range}, ">0")' },
++    { name: 'IF', summary: 'Show one word when the first cell is above zero, another when not', template: '=IF({first}>0, "Yes", "No")' },
++    { name: 'IFERROR', summary: 'Show nothing instead of an error', template: '=IFERROR({first}, "")' },
++    { name: 'ROUND', summary: 'Round the first cell to two decimals', template: '=ROUND({first}, 2)' },
++    { name: 'MEDIAN', summary: 'Middle number of the selection', template: '=MEDIAN({range})' },
++    { name: 'RANK', summary: 'Where the first cell stands among the selected numbers', template: '=RANK({first}, {range})' },
++    { name: 'TEXTJOIN', summary: 'Join the selected cells into one line', template: '=TEXTJOIN(", ", TRUE, {range})' },
++    { name: 'TRIM', summary: 'Remove extra spaces from the first cell', template: '=TRIM({first})' },
++    { name: 'UPPER', summary: 'Make the first cell uppercase', template: '=UPPER({first})' },
++    { name: 'LOWER', summary: 'Make the first cell lowercase', template: '=LOWER({first})' },
++    { name: 'LEN', summary: 'Count the characters in the first cell', template: '=LEN({first})' },
++    { name: 'LEFT', summary: 'Take the first three characters of the first cell', template: '=LEFT({first}, 3)' },
++    { name: 'TODAY', summary: 'Today’s date', template: '=TODAY()' },
++];
+diff --git a/examples/src/mods/formula-helper/helper.css b/examples/src/mods/formula-helper/helper.css
+new file mode 100644
+index 0000000..5df29aa
+--- /dev/null
++++ b/examples/src/mods/formula-helper/helper.css
+@@ -0,0 +1,76 @@
++.formula-panel {
++    position: absolute;
++    bottom: calc(100% + 6px);
++    left: 0;
++    display: flex;
++    width: 340px;
++    max-height: 60vh;
++    flex-direction: column;
++    gap: 6px;
++    padding: 10px;
++    border: 1px solid #cbd5e1;
++    border-radius: 10px;
++    color: #1e293b;
++    background: #fff;
++    font: 13px/1.4 Inter, ui-sans-serif, system-ui, sans-serif;
++    box-shadow: 0 8px 24px rgb(15 23 42 / 18%);
++}
++
++.formula-panel[hidden] {
++    display: none;
++}
++
++.formula-note,
++.formula-message {
++    margin: 0;
++    color: #64748b;
++}
++
++.formula-search,
++.formula-preview {
++    box-sizing: border-box;
++    width: 100%;
++    padding: 4px 8px;
++    border: 1px solid #cbd5e1;
++    border-radius: 6px;
++    color: inherit;
++    background: transparent;
++    font: inherit;
++}
++
++.formula-list {
++    overflow: auto;
++    margin: 0;
++    padding: 0;
++    list-style: none;
++}
++
++#local-tools .formula-panel .formula-choice {
++    display: flex;
++    width: 100%;
++    flex-direction: column;
++    align-items: flex-start;
++    border: 0;
++    text-align: left;
++}
++
++.formula-choice span {
++    color: #64748b;
++}
++
++html.univer-dark .formula-panel {
++    border-color: #334155;
++    color: #e2e8f0;
++    background: #1e293b;
++}
++
++html.univer-dark .formula-note,
++html.univer-dark .formula-message,
++html.univer-dark .formula-choice span {
++    color: #94a3b8;
++}
++
++html.univer-dark .formula-search,
++html.univer-dark .formula-preview {
++    border-color: #334155;
++}
+diff --git a/examples/src/mods/formula-helper/helper.ts b/examples/src/mods/formula-helper/helper.ts
+new file mode 100644
+index 0000000..3e36ce7
+--- /dev/null
++++ b/examples/src/mods/formula-helper/helper.ts
+@@ -0,0 +1,141 @@
++import type { FUniver } from '@univerjs/core/facade';
++import { FORMULA_IDEAS } from './formulas';
++import type { Place } from './place';
++import { selectionPlace } from './place';
++import './helper.css';
++
++function element<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: string) {
++    const node = document.createElement(tag);
++    if (className) {
++        node.className = className;
++    }
++    if (text !== undefined) {
++        node.textContent = text;
++    }
++    return node;
++}
++
++const REASONS = {
++    'no-selection': 'Select the cells to work with first.',
++    'no-room': 'There is no row below the selection. Select cells higher up.',
++    taken: (name?: string) => `${name ?? 'The cell below the selection'} already has something in it, so nothing is added. Select a different area.`,
++};
++
++function explain(place: Extract<Place, { ok: false }>): string {
++    return place.reason === 'taken' ? REASONS.taken(place.targetName) : REASONS[place.reason];
++}
++
++function fill(template: string, place: { range: string; first: string }) {
++    return template.replaceAll('{range}', place.range).replaceAll('{first}', place.first);
++}
++
++export function installFormulaHelper(univerAPI: FUniver): void {
++    const tools = document.querySelector<HTMLElement>('#local-tools');
++    if (!tools) {
++        return;
++    }
++    const open = element('button', 'formula-open', 'Formula ideas');
++    open.type = 'button';
++    const panel = element('div', 'formula-panel');
++    panel.hidden = true;
++    panel.setAttribute('role', 'dialog');
++    panel.setAttribute('aria-label', 'Formula ideas');
++    const note = element('p', 'formula-note', 'Pick a formula. It uses the cells you selected, and nothing leaves this window.');
++    const search = element('input', 'formula-search');
++    search.type = 'search';
++    search.placeholder = 'Search, like “sum” or “lookup”';
++    const list = element('ul', 'formula-list');
++    const preview = element('input', 'formula-preview');
++    preview.type = 'text';
++    preview.setAttribute('aria-label', 'Formula');
++    const insert = element('button', 'formula-insert', 'Add formula');
++    insert.type = 'button';
++    insert.disabled = true;
++    const message = element('p', 'formula-message');
++    panel.append(note, search, list, preview, insert, message);
++    tools.append(open, panel);
++
++    let chosen: string | undefined;
++    let notice: string | undefined;
++
++    // Adding is only possible while the cell below the selection is free. This runs when the selection or sheet
++    // changes, and again right before anything is written.
++    function sync(refill: boolean): Place {
++        const place = selectionPlace(univerAPI);
++        if (place.ok) {
++            if (chosen && refill) {
++                preview.value = fill(chosen, place);
++            }
++            insert.disabled = !chosen || !preview.value.startsWith('=');
++            insert.textContent = `Add to ${place.targetName}`;
++            message.textContent = notice ?? '';
++        } else {
++            insert.disabled = true;
++            insert.textContent = 'Add formula';
++            message.textContent = notice ?? explain(place);
++        }
++        return place;
++    }
++
++    function render() {
++        const text = search.value.trim().toLowerCase();
++        list.replaceChildren();
++        for (const idea of FORMULA_IDEAS) {
++            if (text && !`${idea.name} ${idea.summary}`.toLowerCase().includes(text)) {
++                continue;
++            }
++            const item = element('li');
++            const choose = element('button', 'formula-choice');
++            choose.type = 'button';
++            choose.append(element('strong', undefined, idea.name), element('span', undefined, idea.summary));
++            choose.addEventListener('click', () => {
++                chosen = idea.template;
++                notice = undefined;
++                preview.value = idea.template;
++                sync(true);
++            });
++            item.append(choose);
++            list.append(item);
++        }
++        sync(false);
++    }
++
++    univerAPI.addEvent(univerAPI.Event.SelectionChanged, () => {
++        notice = undefined;
++        if (!panel.hidden) {
++            sync(true);
++        }
++    });
++    univerAPI.addEvent(univerAPI.Event.CommandExecuted, (event) => {
++        if (/undo|redo/i.test(event.id)) {
++            notice = undefined;
++        }
++        if (!panel.hidden) {
++            sync(false);
++        }
++    });
++
++    open.addEventListener('click', () => {
++        panel.hidden = !panel.hidden;
++        if (!panel.hidden) {
++            render();
++            search.focus();
++        }
++    });
++    search.addEventListener('input', render);
++    insert.addEventListener('click', () => {
++        const place = sync(false);
++        if (!place.ok || !preview.value.startsWith('=')) {
++            return;
++        }
++        place.set(preview.value);
++        notice = `Added to ${place.targetName}. Undo works as usual.`;
++        sync(false);
++    });
++    document.addEventListener('keydown', (event) => {
++        if (event.key === 'Escape' && !panel.hidden) {
++            panel.hidden = true;
++            open.focus();
++        }
++    });
++}
+diff --git a/examples/src/mods/formula-helper/place.ts b/examples/src/mods/formula-helper/place.ts
+new file mode 100644
+index 0000000..d8d0ec9
+--- /dev/null
++++ b/examples/src/mods/formula-helper/place.ts
+@@ -0,0 +1,43 @@
++import type { ICellData } from '@univerjs/core';
++import type { FUniver } from '@univerjs/core/facade';
++
++// A cell counts as taken when it holds anything at all: text, a number (zero included), TRUE or FALSE, a formula
++// (even one that shows nothing), rich text or a shared formula. Only this yes or no is ever looked at.
++export function isOccupied(cell: ICellData | null | undefined): boolean {
++    if (!cell) {
++        return false;
++    }
++    if (cell.f || cell.si || cell.p) {
++        return true;
++    }
++    return cell.v !== undefined && cell.v !== null && cell.v !== '';
++}
++
++export type Place =
++    | { ok: true; range: string; first: string; targetName: string; set: (formula: string) => void }
++    | { ok: false; reason: 'no-selection' | 'no-room' | 'taken'; targetName?: string };
++
++// Where a formula would go: the cell just below the selection. It is checked again right before it is written.
++export function selectionPlace(univerAPI: FUniver): Place {
++    const sheet = univerAPI.getActiveWorkbook()?.getActiveSheet();
++    const range = sheet?.getSelection()?.getActiveRange();
++    if (!sheet || !range) {
++        return { ok: false, reason: 'no-selection' };
++    }
++    const { startRow, startColumn, endRow } = range.getRange();
++    if (endRow + 1 >= sheet.getMaxRows()) {
++        return { ok: false, reason: 'no-room' };
++    }
++    const target = sheet.getRange(endRow + 1, startColumn);
++    const targetName = target.getA1Notation();
++    if (isOccupied(target.getCellData()) || target.isPartOfMerge()) {
++        return { ok: false, reason: 'taken', targetName };
++    }
++    return {
++        ok: true,
++        range: range.getA1Notation(),
++        first: sheet.getRange(startRow, startColumn).getA1Notation(),
++        targetName,
++        set: (formula) => void target.setValue(formula),
++    };
++}

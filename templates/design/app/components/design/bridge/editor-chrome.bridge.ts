@@ -101,6 +101,7 @@ import {
   type FrameworkDebugProvenance,
 } from "./debug-provenance";
 import { NATIVE_EDITOR_VIEWPORT_CLIP_RULE } from "./native-region-export";
+import { previewChecks } from "./preview-checks";
 import { serializeRuntimeLayerSnapshot as serializeSharedRuntimeLayerSnapshot } from "./runtime-layer-snapshot";
 import {
   collectRuntimeSnapshotResources,
@@ -1240,19 +1241,42 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     });
     var next = document.createElement("head");
     next.innerHTML = nextSourceHtml || "";
-    var present: Record<string, number> = {};
+    var present: Record<string, Element[] | undefined> = {};
     Array.prototype.forEach.call(
       document.head.children,
       function (node: Element) {
         var key = node.outerHTML;
-        present[key] = (present[key] || 0) + 1;
+        (present[key] || (present[key] = [])).push(node);
       },
     );
-    var anchor = document.head.firstChild;
-    Array.prototype.slice.call(next.children).forEach(function (node: Element) {
+    // Insert after the previous source node so later CSS keeps winning the cascade.
+    var cursor: Node | null = null;
+    // Nodes after the last one that matches a live node are new at the end of
+    // the head; inserting them after the cursor or at the top would put them
+    // ahead of live rules the source doesn't know, and those would win.
+    var remaining: Record<string, number> = {};
+    Object.keys(present).forEach(function (key) {
+      remaining[key] = (present[key] || []).length;
+    });
+    var lastMatched = -1;
+    Array.prototype.forEach.call(
+      next.children,
+      function (node: Element, index: number) {
+        var key = node.outerHTML;
+        if (remaining[key]) {
+          remaining[key] -= 1;
+          lastMatched = index;
+        }
+      },
+    );
+    Array.prototype.slice.call(next.children).forEach(function (
+      node: Element,
+      index: number,
+    ) {
       var key = node.outerHTML;
-      if (present[key]) {
-        present[key] -= 1;
+      var match = present[key] && present[key].shift();
+      if (match) {
+        cursor = match;
         return;
       }
       var signature =
@@ -1260,13 +1284,22 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       if (signature) {
         var existing = findHeadNodeBySignature(signature);
         if (existing) {
-          var nextAnchor = existing.nextSibling;
-          document.head.replaceChild(document.importNode(node, true), existing);
-          if (anchor === existing) anchor = nextAnchor;
+          var replacement = document.importNode(node, true);
+          document.head.replaceChild(replacement, existing);
+          cursor = replacement;
           return;
         }
       }
-      document.head.insertBefore(document.importNode(node, true), anchor);
+      var inserted = document.importNode(node, true);
+      document.head.insertBefore(
+        inserted,
+        index > lastMatched
+          ? null
+          : cursor
+            ? (cursor as Node).nextSibling
+            : document.head.firstChild,
+      );
+      cursor = inserted;
     });
     scheduleScreenRootStyleSnapshot();
   }
@@ -1696,7 +1729,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       return false;
     }
     return !(
-      isOverlayElement(el) || el.closest("[data-agent-native-edit-overlay]")
+      isOverlayElement(el) ||
+      el.closest("[data-agent-native-edit-overlay]") ||
+      // Sonner's toast region is app chrome, not a screen layer.
+      el.matches('section[aria-label^="Notifications"][aria-live]')
     );
   }
 
@@ -2598,10 +2634,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (container.parentElement !== document.body) return false;
     var primitive = container.getAttribute("data-an-primitive");
     return (
-      hasSelectableLayerChildren(container) &&
       (primitive === "frame" ||
         primitive === "section" ||
-        container.tagName.toLowerCase() === "section")
+        container.tagName.toLowerCase() === "section") &&
+      hasSelectableLayerChildren(container)
     );
   }
 
@@ -2638,13 +2674,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       opened.add(scope);
     }
 
-    if (document.body) {
-      var topLevel = document.body.children;
-      for (var i = 0; i < topLevel.length; i += 1) {
-        var child = topLevel[i]!;
-        if (opensByItself(child)) opened.add(child);
-      }
-    }
     return opened;
   }
 
@@ -2656,7 +2685,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     while (node && !isDocumentRootElement(node)) {
       var parent = node.parentElement;
       if (!parent) return null;
-      if (openedContainers.has(parent)) return node;
+      if (openedContainers.has(parent) || opensByItself(parent)) return node;
       node = parent;
     }
     return null;
@@ -5427,7 +5456,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var vectorStrokeGradient = strokeCs
       .getPropertyValue("--an-vector-stroke-gradient")
       .trim();
-    return {
+    var styles = {
       color: cs.color,
       backgroundColor: cs.backgroundColor,
       backgroundImage: cs.backgroundImage,
@@ -5556,6 +5585,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       isolation: cs.isolation,
       whiteSpace: cs.whiteSpace,
     };
+    return Object.fromEntries(
+      Object.entries(styles).filter(([, value]) => value !== undefined),
+    ) as Record<string, string>;
   }
 
   function measureNormalLineHeightPx(
@@ -6177,6 +6209,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       selector: getSelector(el),
       classes: Array.from(el.classList),
       computedStyles: {},
+      needsLiveMeasurement: true,
       boundingRect: {
         x: rect.x + (window.scrollX || window.pageXOffset || 0),
         y: rect.y + (window.scrollY || window.pageYOffset || 0),
@@ -7687,10 +7720,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   function cancelActiveBridgeDrag(): boolean {
     var cancel = activeDragCancel;
     if (!cancel) return false;
-    activeDragCancel = null;
-    detachDragInterruptionListeners();
-    postEditorDragState(false);
-    activeEditorDragId = "";
+    clearActiveDragCancel(cancel);
     return cancel();
   }
 
@@ -8092,7 +8122,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       hideSelectionOverlay();
     }
     if (survivors.length > 0) {
-      postElementMarqueeSelect(survivors, false, undefined);
+      // A toggle has no later pointer-up marquee update to commit its survivors.
+      postElementMarqueeSelect(survivors, false, undefined, true);
     } else {
       (window.parent as Window).postMessage({ type: "clear-selection" }, "*");
     }
@@ -11799,19 +11830,20 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     overlay.style.cssText =
       "position:fixed;pointer-events:none;z-index:99996;border-width:1.5px;display:none;";
     appendPassiveSelectionHandles(overlay);
-    overlay.addEventListener(
-      "mousedown",
-      function (e) {
-        if (readOnly) return;
-        var corner =
-          e.target &&
-          (e.target as Element).getAttribute &&
-          (e.target as Element).getAttribute("data-corner");
-        if (!corner) return;
-        startGroupResize(corner, e);
-      },
-      true,
-    );
+    function onHandleDown(e: MouseEvent) {
+      if (
+        readOnly ||
+        !isPrimaryDragPress(e) ||
+        !(e.target instanceof Element) ||
+        activeDragCancel
+      ) {
+        return;
+      }
+      var corner = e.target.getAttribute("data-corner");
+      if (corner) startGroupResize(corner, e);
+    }
+    overlay.addEventListener("pointerdown", onHandleDown, true);
+    overlay.addEventListener("mousedown", onHandleDown, true);
     appendEditorChromeNode(overlay);
     multiSelectionBoundsOverlay = overlay;
     return overlay;
@@ -13551,6 +13583,68 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return pointerGesture
       ? { move: "pointermove", up: "pointerup" }
       : { move: "mousemove", up: "mouseup" };
+  }
+
+  function isPrimaryDragPress(event: MouseEvent): boolean {
+    return (
+      event.button === 0 &&
+      (!(event instanceof PointerEvent) || !event.isTrusted || event.isPrimary)
+    );
+  }
+
+  function listenForTransformDrag(
+    start: MouseEvent,
+    onMove: (event: MouseEvent) => void,
+    onUp: (event: MouseEvent) => void,
+    cancel: () => boolean,
+  ): () => void {
+    var events = dragEventNames(start);
+    var pointerId = start instanceof PointerEvent ? start.pointerId : null;
+    var captureTarget = start.currentTarget as Element | null;
+    function ownsEvent(event: MouseEvent): boolean {
+      return (
+        pointerId === null || (event as PointerEvent).pointerId === pointerId
+      );
+    }
+    function move(event: MouseEvent) {
+      if (ownsEvent(event)) onMove(event);
+    }
+    function up(event: MouseEvent) {
+      if (ownsEvent(event)) onUp(event);
+    }
+    function interrupt() {
+      resetBridgeDragModifierStateOnCancel();
+      cancel();
+    }
+    function onBlur() {
+      if (editorWindowLostFocus()) interrupt();
+    }
+    function onVisibilityChange() {
+      if (document.visibilityState === "hidden") interrupt();
+    }
+    var stopPointerCancellation = listenForPointerDragCancellation(
+      pointerId,
+      interrupt,
+    );
+    document.addEventListener(events.move, move, true);
+    document.addEventListener(events.up, up, true);
+    window.addEventListener("blur", onBlur);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    if (pointerId !== null && start.isTrusted) {
+      captureTarget?.setPointerCapture(pointerId);
+    }
+    setActiveDragCancel(cancel, eventEpochMilliseconds(start));
+    return function cleanup() {
+      stopPointerCancellation();
+      document.removeEventListener(events.move, move, true);
+      document.removeEventListener(events.up, up, true);
+      window.removeEventListener("blur", onBlur);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      if (pointerId !== null && captureTarget?.hasPointerCapture(pointerId)) {
+        captureTarget.releasePointerCapture(pointerId);
+      }
+      clearActiveDragCancel(cancel);
+    };
   }
 
   function bridgeGestureViewport() {
@@ -16184,7 +16278,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (!radiusTransformInverse(boxToScreen)) return;
     e.preventDefault();
     e.stopPropagation();
-    var events = dragEventNames(e);
     var movesStart = end === "start";
     var original = {
       position: lineEl.style.position,
@@ -16318,10 +16411,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       refreshOverlays();
     }
     function cleanupLineEndpointDrag() {
-      document.removeEventListener(events.move, onMove, true);
-      document.removeEventListener(events.up, onUp, true);
+      stopListening();
       document.removeEventListener("keydown", onLineEndpointKeyDown, true);
-      clearActiveDragCancel(cancelLineEndpointDrag);
     }
     function cancelLineEndpointDrag() {
       cleanupLineEndpointDrag();
@@ -16387,10 +16478,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       recordSourceOwnership(lineEl);
       releaseLiveVisualEditOriginalStyles(lineEl);
     }
-    document.addEventListener(events.move, onMove, true);
-    document.addEventListener(events.up, onUp, true);
     document.addEventListener("keydown", onLineEndpointKeyDown, true);
-    setActiveDragCancel(cancelLineEndpointDrag);
+    var stopListening = listenForTransformDrag(
+      e,
+      onMove,
+      onUp,
+      cancelLineEndpointDrag,
+    );
   }
 
   function cornerRadiusMap(cs, width, height) {
@@ -17140,7 +17234,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     e.preventDefault();
     e.stopPropagation();
     if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-    var events = dragEventNames(e);
     var dragEl = selectedEl;
     var originValue = handle.value;
     var spacingProperties = propertiesForSpacingHandle(handle);
@@ -17210,11 +17303,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }
 
     function cleanupSpacingDrag() {
-      document.removeEventListener(events.move, onMove, true);
-      document.removeEventListener(events.up, onUp, true);
+      stopListening();
       document.removeEventListener("keydown", onKey, true);
       document.removeEventListener("keyup", onKey, true);
-      clearActiveDragCancel(cancelSpacingDrag);
     }
 
     function restoreSpacingDragValue() {
@@ -17330,11 +17421,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       positionOverlay(selectionOverlay, dragEl);
     }
 
-    document.addEventListener(events.move, onMove, true);
-    document.addEventListener(events.up, onUp, true);
     document.addEventListener("keydown", onKey, true);
     document.addEventListener("keyup", onKey, true);
-    setActiveDragCancel(cancelSpacingDrag);
+    var stopListening = listenForTransformDrag(
+      e,
+      onMove,
+      onUp,
+      cancelSpacingDrag,
+    );
   }
 
   function postTextContentChange(
@@ -26982,7 +27076,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (isLayerInteractionBlocked(selectedEl)) return;
     e.preventDefault();
     e.stopPropagation();
-    var events = dragEventNames(e);
     var resizeEl = selectedEl;
     var originalInlinePosition = resizeEl.style.position;
     var originalInlineLeft = resizeEl.style.left;
@@ -27248,10 +27341,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       refreshOverlays();
     }
     function cleanupResizeDrag() {
-      document.removeEventListener(events.move, onMove, true);
-      document.removeEventListener(events.up, onUp, true);
+      stopListening();
       document.removeEventListener("keydown", onResizeKeyDown, true);
-      clearActiveDragCancel(cancelResizeDrag);
     }
     function cancelResizeDrag() {
       bridgeResizeController.cancel();
@@ -27391,10 +27482,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       }
       releaseLiveVisualEditOriginalStyles(resizeEl);
     }
-    document.addEventListener(events.move, onMove, true);
-    document.addEventListener(events.up, onUp, true);
     document.addEventListener("keydown", onResizeKeyDown, true);
-    setActiveDragCancel(cancelResizeDrag);
+    var stopListening = listenForTransformDrag(
+      e,
+      onMove,
+      onUp,
+      cancelResizeDrag,
+    );
   }
 
   function startGroupResize(handle, e) {
@@ -27403,7 +27497,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (members.length < 2) return;
     e.preventDefault();
     e.stopPropagation();
-    var events = dragEventNames(e);
     var groupLeft = Infinity;
     var groupTop = Infinity;
     var groupRight = -Infinity;
@@ -27640,10 +27733,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }
 
     function cleanupGroupResizeDrag() {
-      document.removeEventListener(events.move, onMove, true);
-      document.removeEventListener(events.up, onUp, true);
+      stopListening();
       document.removeEventListener("keydown", onGroupResizeKeyDown, true);
-      clearActiveDragCancel(cancelGroupResizeDrag);
     }
 
     function cancelGroupResizeDrag() {
@@ -27737,10 +27828,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       });
     }
 
-    document.addEventListener(events.move, onMove, true);
-    document.addEventListener(events.up, onUp, true);
     document.addEventListener("keydown", onGroupResizeKeyDown, true);
-    setActiveDragCancel(cancelGroupResizeDrag);
+    var stopListening = listenForTransformDrag(
+      e,
+      onMove,
+      onUp,
+      cancelGroupResizeDrag,
+    );
   }
 
   function startRotate(e) {
@@ -27749,7 +27843,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (isLayerInteractionBlocked(selectedEl)) return;
     e.preventDefault();
     e.stopPropagation();
-    var events = dragEventNames(e);
     var rect = selectedEl.getBoundingClientRect();
     var center = {
       x: rect.left + rect.width / 2,
@@ -27792,10 +27885,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       refreshOverlays();
     }
     function cleanupRotateDrag() {
-      document.removeEventListener(events.move, onMove, true);
-      document.removeEventListener(events.up, onUp, true);
+      stopListening();
       document.removeEventListener("keydown", onRotateKeyDown, true);
-      clearActiveDragCancel(cancelRotateDrag);
     }
     function cancelRotateDrag() {
       cleanupRotateDrag();
@@ -27831,10 +27922,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       );
       recordSourceOwnership(rotateEl);
     }
-    document.addEventListener(events.move, onMove, true);
-    document.addEventListener(events.up, onUp, true);
     document.addEventListener("keydown", onRotateKeyDown, true);
-    setActiveDragCancel(cancelRotateDrag);
+    var stopListening = listenForTransformDrag(
+      e,
+      onMove,
+      onUp,
+      cancelRotateDrag,
+    );
   }
 
   function listenForPointerDragCancellation(
@@ -27880,7 +27974,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }
     e.preventDefault();
     e.stopPropagation();
-    var events = dragEventNames(e);
     var radiusPointerId = activeRadiusPointerId;
     var cs = window.getComputedStyle(radiusEl);
     var cornerProperty =
@@ -28023,14 +28116,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       refreshOverlays();
     }
     function cleanupRadiusDrag() {
-      document.removeEventListener(events.move, onMove, true);
-      document.removeEventListener(events.up, onUp, true);
+      stopListening();
       document.removeEventListener("keydown", onRadiusKeyDown, true);
       removePointerCancelListeners();
       if (activeRadiusPointerId === radiusPointerId) {
         activeRadiusPointerId = null;
       }
-      clearActiveDragCancel(cancelRadiusDrag);
       hoveredRadiusHandleKey = activeRadiusHandleKey;
       activeRadiusHandleKey = "";
     }
@@ -28103,14 +28194,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       recordSourceOwnership(radiusEl);
       releaseLiveVisualEditOriginalStyles(radiusEl);
     }
-    document.addEventListener(events.move, onMove, true);
-    document.addEventListener(events.up, onUp, true);
     document.addEventListener("keydown", onRadiusKeyDown, true);
+    var stopListening = listenForTransformDrag(
+      e,
+      onMove,
+      onUp,
+      cancelRadiusDrag,
+    );
     removePointerCancelListeners = listenForPointerDragCancellation(
       radiusPointerId,
       cancelRadiusDrag,
     );
-    setActiveDragCancel(cancelRadiusDrag);
   }
 
   function startVectorRadiusDrag(handle, e) {
@@ -28128,8 +28222,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (!vertex) return;
     e.preventDefault();
     e.stopPropagation();
-    var events = dragEventNames(e);
-    var radiusPointerId = activeRadiusPointerId;
     var originalD = originalPath.getAttribute("d") || "";
     var originalRadiusAttribute = radiusEl.getAttribute(
       "data-an-corner-radius",
@@ -28144,7 +28236,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var startX = e.clientX;
     var startY = e.clientY;
     var radiusMoved = false;
-    var removePointerCancelListeners = function () {};
     activeRadiusHandleKey = String(handle);
     applySelectionHandleHitGeometry(radiusEl);
     refreshLiveVisualEditOriginalStyles(radiusEl);
@@ -28156,14 +28247,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       originalPath.setAttribute("d", rounded.d);
     }
     function cleanupVectorRadiusDrag() {
-      document.removeEventListener(events.move, onMove, true);
-      document.removeEventListener(events.up, onUp, true);
+      stopListening();
       document.removeEventListener("keydown", onRadiusKeyDown, true);
-      removePointerCancelListeners();
-      if (activeRadiusPointerId === radiusPointerId) {
-        activeRadiusPointerId = null;
-      }
-      clearActiveDragCancel(cancelVectorRadiusDrag);
       hoveredRadiusHandleKey = activeRadiusHandleKey;
       activeRadiusHandleKey = "";
     }
@@ -28235,14 +28320,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       recordSourceOwnership(radiusEl);
       releaseLiveVisualEditOriginalStyles(radiusEl);
     }
-    document.addEventListener(events.move, onMove, true);
-    document.addEventListener(events.up, onUp, true);
     document.addEventListener("keydown", onRadiusKeyDown, true);
-    removePointerCancelListeners = listenForPointerDragCancellation(
-      radiusPointerId,
+    var stopListening = listenForTransformDrag(
+      e,
+      onMove,
+      onUp,
       cancelVectorRadiusDrag,
     );
-    setActiveDragCancel(cancelVectorRadiusDrag);
   }
 
   function clearPendingShieldDrag() {
@@ -28773,24 +28857,63 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return true;
   }
 
+  function startSelectionHandleDrag(e: MouseEvent): boolean {
+    if (!(e.target instanceof Element)) return false;
+    var target = e.target;
+    var spacingKey = target.getAttribute("data-spacing-key");
+    if (spacingKey) {
+      startSpacingDrag(spacingKey, e);
+      return true;
+    }
+    var lineEndpoint = target.getAttribute(
+      "data-agent-native-line-endpoint-handle",
+    );
+    if (lineEndpoint) {
+      startLineEndpointDrag(lineEndpoint, e);
+      return true;
+    }
+    var resizeHandle =
+      target.getAttribute("data-agent-native-edit-handle") ||
+      target.getAttribute("data-agent-native-edge-handle");
+    if (resizeHandle) {
+      startResize(resizeHandle, e);
+      return true;
+    }
+    var rotateHandle = target.getAttribute("data-agent-native-rotate-handle");
+    if (rotateHandle) {
+      startRotate(e);
+      return true;
+    }
+    var radiusHandle = target.getAttribute("data-agent-native-radius-handle");
+    if (radiusHandle) {
+      startRadiusDrag(radiusHandle, e);
+      return true;
+    }
+    return false;
+  }
+
   selectionOverlay.addEventListener(
     "pointerdown",
     function (e) {
-      if (readOnly || e.button !== 0) return;
+      if (readOnly || !isPrimaryDragPress(e)) return;
       if ((e.metaKey || e.ctrlKey) && spacingKeyFromTarget(e.target)) {
         beginPotentialShieldDrag(e);
         return;
       }
       if (rerouteStaleSelectionHandleHitToMove(e)) return;
       if (
-        e.pointerId !== undefined &&
-        e.target &&
-        e.target.getAttribute &&
+        e.target instanceof Element &&
+        (
+          e.target.getAttribute("data-agent-native-radius-handle") || ""
+        ).indexOf("vertex-") !== 0 &&
         e.target.getAttribute("data-agent-native-radius-handle")
       ) {
         activeRadiusPointerId = e.pointerId;
+        if (e.isTrusted) selectionOverlay.setPointerCapture(e.pointerId);
+        return;
       }
-      if (e.pointerId !== undefined && selectionOverlay.setPointerCapture) {
+      if (startSelectionHandleDrag(e)) return;
+      if (e.isTrusted) {
         selectionOverlay.setPointerCapture(e.pointerId);
       }
     },
@@ -28800,55 +28923,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   selectionOverlay.addEventListener(
     "mousedown",
     function (e) {
-      if (readOnly) return;
+      if (readOnly || e.button !== 0) return;
       if (selectionHandleMoveRerouted) {
         selectionHandleMoveRerouted = false;
         return;
       }
-      var spacingKey =
-        e.target &&
-        e.target.getAttribute &&
-        e.target.getAttribute("data-spacing-key");
-      if (spacingKey) {
-        startSpacingDrag(spacingKey, e);
-        return;
-      }
-      var lineEndpoint =
-        e.target &&
-        e.target.getAttribute &&
-        e.target.getAttribute("data-agent-native-line-endpoint-handle");
-      if (lineEndpoint) {
-        startLineEndpointDrag(lineEndpoint, e);
-        return;
-      }
-      var resizeHandle =
-        e.target &&
-        e.target.getAttribute &&
-        e.target.getAttribute("data-agent-native-edit-handle");
-      if (!resizeHandle && e.target && e.target.getAttribute) {
-        resizeHandle = e.target.getAttribute("data-agent-native-edge-handle");
-      }
-      if (resizeHandle) {
-        startResize(resizeHandle, e);
-        return;
-      }
-      var rotateHandle =
-        e.target &&
-        e.target.getAttribute &&
-        e.target.getAttribute("data-agent-native-rotate-handle");
-      if (rotateHandle) {
-        startRotate(e);
-        return;
-      }
-      var radiusHandle =
-        e.target &&
-        e.target.getAttribute &&
-        e.target.getAttribute("data-agent-native-radius-handle");
-      if (radiusHandle) {
-        startRadiusDrag(radiusHandle, e);
-        return;
-      }
-      startMove(e);
+      // A pointerdown-started drag already owns this press; the
+      // compatibility mousedown must not start a second concurrent drag.
+      if (activeDragCancel) return;
+      if (!startSelectionHandleDrag(e)) startMove(e);
     },
     true,
   );
@@ -29581,6 +29664,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       : findTextEditTarget(elementFromEditorPoint(e.clientX, e.clientY)) ||
         findTextEditTarget(eventTarget) ||
         rawTargetFallback;
+    if (!target && !programmaticFlag && eventTarget) {
+      var dataTextHost = eventTarget.closest(
+        "[" + TEXT_FROM_DATA_ATTRIBUTE + "]",
+      );
+      if (dataTextHost && hasTextContent(dataTextHost)) target = dataTextHost;
+    }
     if (!target || target.nodeType !== 1) {
       if (!programmaticFlag) {
         var descendHit = elementFromEditorPoint(e.clientX, e.clientY);
@@ -29643,18 +29732,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
             postElementSelect(selectedEl, e);
           }
         }
-      }
-      return;
-    }
-    if (
-      target.closest("[" + TEXT_FROM_DATA_ATTRIBUTE + "]") ||
-      target.querySelector("[" + TEXT_FROM_DATA_ATTRIBUTE + "]")
-    ) {
-      var dataTextFallback = selectionTargetForHit(target);
-      if (dataTextFallback && !isLayerInteractionBlocked(dataTextFallback)) {
-        selectedEl = dataTextFallback;
-        positionOverlay(selectionOverlay, selectedEl);
-        postElementSelect(selectedEl, e);
       }
       return;
     }
@@ -30530,9 +30607,18 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     { capture: true, passive: true },
   );
 
+  let restorePreviewChecks: (() => void) | undefined;
   window.addEventListener("message", function (e) {
     if (e.source !== window.parent) return;
     if (!e.data) return;
+    if (e.data.type === "agent-native:preview-checks") {
+      restorePreviewChecks?.();
+      restorePreviewChecks =
+        e.data.stress === true || e.data.targets === true
+          ? previewChecks(e.data.stress === true, e.data.targets === true)
+          : undefined;
+      return;
+    }
     if (e.data.type === "agent-native:cross-screen-modifier-snapshot-probe") {
       if (typeof e.data.requestId !== "string") return;
       var snapshotId =

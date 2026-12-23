@@ -1,0 +1,958 @@
+diff --git a/build/next/resources.ts b/build/next/resources.ts
+index d0f7a1ee..1d543acf 100644
+--- a/build/next/resources.ts
++++ b/build/next/resources.ts
+@@ -18,6 +18,7 @@ const globAsync = promisify(glob);
+ 
+ // Common resources needed by all targets
+ const commonResourcePatterns = [
++	'vs/workbench/contrib/liveComponent/browser/liveComponent.html',
+ 	// Tree-sitter queries
+ 	'vs/editor/common/languages/highlights/*.scm',
+ 	'vs/editor/common/languages/injections/*.scm',
+diff --git a/scripts/live-component.mjs b/scripts/live-component.mjs
+new file mode 100644
+index 00000000..9225b530
+--- /dev/null
++++ b/scripts/live-component.mjs
+@@ -0,0 +1,107 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import { readFile, realpath } from 'node:fs/promises';
++import { createRequire } from 'node:module';
++import { join, relative, resolve, isAbsolute } from 'node:path';
++import { pathToFileURL } from 'node:url';
++import { instrument } from './live-component/instrument.mjs';
++
++// Run from the app root. Resolve Vite from the app, not the editor checkout.
++const require = createRequire(join(process.cwd(), 'package.json'));
++const { createServer, normalizePath } = await import(pathToFileURL(require.resolve('vite')).href);
++const route = '/__live_component/';
++const client = await readFile(new URL('./live-component/client.mjs', import.meta.url), 'utf8');
++const snapshots = new Map();
++const plugin = {
++	name: 'editor-live-component',
++	enforce: 'pre',
++	load(id) {
++		// A one-use, in-memory module keeps relative imports and Vite plugins
++		// working without writing changes into the project.
++		const code = snapshots.get(id);
++		if (code !== undefined) {
++			snapshots.delete(id);
++			return code;
++		}
++	},
++	configureServer(server) {
++		const root = server.config.root;
++		server.middlewares.use(async (req, res, next) => {
++			if (req.url !== route) {
++				return next();
++			}
++			const host = '127.0.0.1:' + req.socket.localPort;
++			res.setHeader('Cache-Control', 'no-store');
++			res.setHeader('Content-Security-Policy', "frame-ancestors http://localhost:* http://127.0.0.1:* vscode-file:");
++			if (req.headers.host !== host) {
++				res.writeHead(403).end();
++				return;
++			}
++			try {
++				if (req.method === 'GET') {
++					const html = '<!doctype html><meta charset="utf-8"><style>body{margin:0}#root{display:flow-root}</style><div id="root"></div><script type="module">' + client + '</script>';
++					res.setHeader('Content-Type', 'text/html; charset=utf-8');
++					res.end(await server.transformIndexHtml(route + 'index.html', html));
++					return;
++				}
++				if (req.method !== 'POST' || req.headers.origin !== 'http://' + host || req.headers['content-type'] !== 'application/json') {
++					res.writeHead(403).end();
++					return;
++				}
++				res.setHeader('Content-Type', 'application/json');
++				let body = '';
++				req.setEncoding('utf8');
++				for await (const chunk of req) {
++					body += chunk;
++					if (body.length > 1024 * 1024) {
++						throw new Error('Component file too large.');
++					}
++				}
++				const { file, source, cursor, session } = JSON.parse(body);
++				if (!file) {
++					res.end(JSON.stringify({ root }));
++					return;
++				}
++				if (typeof session !== 'string' || !/^[a-f0-9-]{36}$/.test(session) || typeof source !== 'string' || !Number.isInteger(cursor)) {
++					throw new Error('Invalid component request.');
++				}
++				const path = await realpath(resolve(root, file));
++				const name = relative(root, path);
++				if (name.startsWith('..') || isAbsolute(name) || !/\.[jt]sx$/i.test(name)) {
++					throw new Error('Choose a React file in this Vite project.');
++				}
++				const { code, numbers, anchor } = instrument(path, source, cursor);
++				// One graph node per open frame. Only the browser import needs a fresh timestamp.
++				const query = '?live-component=' + session;
++				const id = normalizePath(path) + query;
++				const previous = server.moduleGraph.getModuleById(id);
++				if (previous) {
++					server.moduleGraph.invalidateModule(previous);
++				}
++				snapshots.set(id, code);
++				try {
++					const url = '/' + normalizePath(name).split('/').map(encodeURIComponent).join('/') + query;
++					await server.transformRequest(url);
++					if (snapshots.has(id)) {
++						throw new Error('Vite could not load the live module.');
++					}
++					res.end(JSON.stringify({ url: url + '&t=' + Date.now(), numbers, anchor }));
++				} finally {
++					snapshots.delete(id);
++				}
++			} catch (error) {
++				res.writeHead(400).end(JSON.stringify({ error: error.message.split('\n')[0] }));
++			}
++		});
++	}
++};
++const server = await createServer({
++	plugins: [plugin],
++	server: { host: '127.0.0.1', strictPort: true, open: false, cors: false, hmr: { overlay: false } },
++	optimizeDeps: { include: ['react', 'react-dom', 'react-dom/client'] }
++});
++await server.listen();
++server.printUrls();
+diff --git a/scripts/live-component/client.mjs b/scripts/live-component/client.mjs
+new file mode 100644
+index 00000000..195746ef
+--- /dev/null
++++ b/scripts/live-component/client.mjs
+@@ -0,0 +1,93 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import { createElement } from 'react';
++import { flushSync } from 'react-dom';
++import { createRoot } from 'react-dom/client';
++
++const element = document.getElementById('root');
++const session = crypto.randomUUID();
++let port;
++let version;
++let current;
++let lastHeight;
++
++function report(error) {
++	port?.postMessage({ type: 'error', version, message: String(error?.message ?? error).split('\n')[0] });
++}
++
++const root = createRoot(element, { onUncaughtError: report });
++function measure() {
++	const height = Math.ceil(element.getBoundingClientRect().height);
++	if (height !== lastHeight) {
++		lastHeight = height;
++		port.postMessage({ type: 'height', height });
++	}
++}
++
++async function request(data) {
++	const response = await fetch('/__live_component/', {
++		method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, session })
++	});
++	const result = await response.json();
++	if (!response.ok) {
++		throw new Error(result.error);
++	}
++	return result;
++}
++
++function render() {
++	flushSync(() => root.render(createElement(current.__LiveComponent)));
++}
++
++async function update({ data }) {
++	if (data.type === 'value') {
++		if (current && data.version === version) {
++			current.__liveNumbers[data.index] = data.value;
++			render();
++		}
++		return;
++	}
++	version = data.version;
++	current = undefined;
++	try {
++		const { url, numbers, anchor } = await request(data);
++		if (version !== data.version) {
++			return;
++		}
++		const module = await import(/* @vite-ignore */ url);
++		if (version !== data.version) {
++			return;
++		}
++		current = module;
++		port.postMessage({ type: 'render', version, numbers, anchor });
++		render();
++		measure();
++	} catch (error) {
++		if (version === data.version) {
++			report(error);
++		}
++	}
++}
++
++window.addEventListener('message', async event => {
++	if (port || event.source !== window.top || event.data !== 'live-component' || !event.ports[0]) {
++		return;
++	}
++	if (event.origin !== 'vscode-file://vscode-app' && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(event.origin)) {
++		return;
++	}
++	port = event.ports[0];
++	port.onmessage = update;
++	try {
++		const { root } = await request({});
++		port.postMessage({ type: 'ready', root });
++		new ResizeObserver(measure).observe(element);
++	} catch (error) {
++		report(error);
++	}
++});
++window.addEventListener('error', event => report(event.error ?? event.message));
++window.addEventListener('unhandledrejection', event => report(event.reason));
+diff --git a/scripts/live-component/instrument.mjs b/scripts/live-component/instrument.mjs
+new file mode 100644
+index 00000000..feb4fdb7
+--- /dev/null
++++ b/scripts/live-component/instrument.mjs
+@@ -0,0 +1,106 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import ts from 'typescript';
++
++const decimal = /^-?(?:0|[1-9]\d*)(?:\.\d+)?$|^-?\.\d+$/;
++const dimension = /^(-?(?:(?:0|[1-9]\d*)(?:\.\d+)?|\.\d+))(px|rem|em|%|vh|vw|vmin|vmax|deg|turn|s|ms|fr|ch)$/;
++
++/** Resolve the component lexically. Keep its imports, closures, hooks and helpers intact. */
++export function instrument(file, source, cursor) {
++	const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
++	if (tree.parseDiagnostics.length) {
++		throw new Error(ts.flattenDiagnosticMessageText(tree.parseDiagnostics[0].messageText, ' '));
++	}
++	const candidates = [];
++	for (const statement of tree.statements) {
++		if (ts.isFunctionDeclaration(statement) && statement.body && statement.name) {
++			candidates.push({ name: statement.name.text, node: statement, body: statement.body });
++		} else if (ts.isVariableStatement(statement)) {
++			for (const declaration of statement.declarationList.declarations) {
++				const fn = declaration.initializer;
++				if (ts.isIdentifier(declaration.name) && fn && (ts.isArrowFunction(fn) || ts.isFunctionExpression(fn))) {
++					candidates.push({ name: declaration.name.text, node: declaration, body: fn.body });
++				}
++			}
++		}
++	}
++	const contains = node => node.getStart(tree) <= cursor && cursor <= node.end;
++	const components = candidates.filter(c => /^[A-Z]/.test(c.name));
++	const component = components.find(c => contains(c.node)) ?? components.find(c => c.node.end >= cursor) ?? components.at(-1);
++	if (!component) {
++		throw new Error('Place the cursor in a named React function component.');
++	}
++	let tag;
++	function locate(node) {
++		if (!contains(node)) {
++			return;
++		}
++		if (ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node)) {
++			tag = node;
++		}
++		ts.forEachChild(node, locate);
++	}
++	locate(component.body);
++	const anchor = tag ? (ts.isJsxElement(tag) ? tag.openingElement : tag).end : component.body.getStart(tree);
++	// Only extract a directly nested tag. A tag inside a callback or branch
++	// needs that scope, so render the owning component in those cases.
++	let expression = tag;
++	while (expression && (ts.isJsxElement(expression.parent) || ts.isJsxFragment(expression.parent) || ts.isParenthesizedExpression(expression.parent))) {
++		expression = expression.parent;
++	}
++	const isolate = tag && expression !== tag && (ts.isReturnStatement(expression.parent) || expression === component.body);
++	const edits = [];
++	const numbers = [];
++	let binding = '__liveValues';
++	while (source.includes(binding)) {
++		binding += '_';
++	}
++	function visit(node) {
++		if (isolate && node === expression) {
++			visit(tag);
++			return;
++		}
++		if (ts.isTypeNode(node)) {
++			return;
++		}
++		const start = node.getStart(tree);
++		const text = source.slice(start, node.end);
++		const numeric = ts.isNumericLiteral(node) || (ts.isPrefixUnaryExpression(node) && node.operator === ts.SyntaxKind.MinusToken && ts.isNumericLiteral(node.operand));
++		const unit = ts.isStringLiteral(node) && dimension.exec(text.slice(1, -1));
++		if ((numeric && decimal.test(text)) || unit) {
++			if (node.parent.name === node || ts.isImportDeclaration(node.parent) || ts.isExportDeclaration(node.parent)) {
++				return;
++			}
++			const offset = start + (unit ? 1 : 0);
++			const value = unit ? unit[1] : text;
++			const index = numbers.push({ offset, value }) - 1;
++			let replacement = '(' + binding + '[' + index + '] ?? ' + text + ')';
++			if (unit) {
++				replacement = '(' + binding + '[' + index + '] === undefined ? ' + text + ' : ' + binding + '[' + index + '] + "' + unit[2] + '")';
++				if (ts.isJsxAttribute(node.parent)) {
++					replacement = '{' + replacement + '}';
++				}
++			}
++			edits.push({ start, end: node.end, replacement });
++			return;
++		}
++		ts.forEachChild(node, visit);
++	}
++	visit(component.body);
++	if (isolate) {
++		edits.push({ start: expression.getStart(tree), end: tag.getStart(tree), replacement: '(' });
++		edits.push({ start: tag.end, end: expression.end, replacement: ')' });
++	}
++	let code = '';
++	let position = 0;
++	for (const edit of edits.sort((a, b) => a.start - b.start)) {
++		code += source.slice(position, edit.start) + edit.replacement;
++		position = edit.end;
++	}
++	code += source.slice(position);
++	code += '\nconst ' + binding + ' = [];\nexport { ' + component.name + ' as __LiveComponent, ' + binding + ' as __liveNumbers };\n';
++	return { code, numbers, anchor };
++}
+diff --git a/scripts/live-component/instrument.test.mjs b/scripts/live-component/instrument.test.mjs
+new file mode 100644
+index 00000000..2a4f1528
+--- /dev/null
++++ b/scripts/live-component/instrument.test.mjs
+@@ -0,0 +1,49 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import ts from 'typescript';
++import { instrument } from './instrument.mjs';
++
++function compile(source, cursor) {
++	const result = instrument('Sample.tsx', source, source.indexOf(cursor));
++	const parsed = ts.createSourceFile('Sample.tsx', result.code, ts.ScriptTarget.Latest, true);
++	assert.deepEqual(parsed.parseDiagnostics.map(d => d.messageText), []);
++	for (const { offset, value } of result.numbers) {
++		assert.equal(source.slice(offset, offset + value.length), value);
++	}
++	return result;
++}
++
++test('keeps imports and closure while targeting the tag under the cursor', () => {
++	const source = 'import { Card } from "./Card";\nfunction Demo() { const x = 3; return (<main><Card x={x} y={1.20} /><hr /></main>); }';
++	const result = compile(source, '1.20');
++	assert.deepEqual(result.numbers.map(n => n.value), ['3', '1.20']);
++	assert.equal(result.anchor, source.indexOf('<hr'));
++	assert.match(result.code, /const x = .*; return \(<Card/);
++	assert.doesNotMatch(result.code, /<hr/);
++});
++
++test('ignores comments, types, identifiers and colors while preserving units', () => {
++	const source = 'export const View = () => { /* 40 */ const a2: 7 = 7; return <Shape color="#123" top="-1.50rem" x={.2} style={{left:"20%"}} />; }';
++	const result = compile(source, 'const View');
++	assert.deepEqual(result.numbers.map(n => n.value), ['7', '-1.50', '.2', '20']);
++	assert.match(result.code, /\+ "rem"/);
++	assert.match(result.code, /\+ "%"/);
++});
++
++test('chooses the owner and preserves callback scope', () => {
++	const source = 'function Other(){return <b/>} export function Row() { return <div>{items.map(i => <Cell x={i} y={-2} />)}</div> }';
++	const result = compile(source, 'y={');
++	assert.match(result.code, /items.map/);
++	assert.match(result.code, /Row as __LiveComponent/);
++	assert.deepEqual(result.numbers.map(n => n.value), ['-2']);
++});
++
++test('does not treat incomplete edits as runnable components', () => {
++	assert.throws(() => instrument('Sample.tsx', 'function Demo(){return <Wave', 0));
++	assert.throws(() => instrument('Sample.tsx', 'export const pi = 3.14;', 0));
++});
+diff --git a/src/vs/workbench/contrib/liveComponent/browser/liveComponent.contribution.ts b/src/vs/workbench/contrib/liveComponent/browser/liveComponent.contribution.ts
+new file mode 100644
+index 00000000..82c7918f
+--- /dev/null
++++ b/src/vs/workbench/contrib/liveComponent/browser/liveComponent.contribution.ts
+@@ -0,0 +1,225 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import * as dom from '../../../../base/browser/dom.js';
++import { ActionBar } from '../../../../base/browser/ui/actionbar/actionbar.js';
++import { Action } from '../../../../base/common/actions.js';
++import { RunOnceScheduler } from '../../../../base/common/async.js';
++import { Codicon } from '../../../../base/common/codicons.js';
++import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '../../../../base/common/lifecycle.js';
++import { FileAccess } from '../../../../base/common/network.js';
++import { isMacintosh } from '../../../../base/common/platform.js';
++import { relativePath } from '../../../../base/common/resources.js';
++import { ThemeIcon } from '../../../../base/common/themables.js';
++import { ICodeEditor, IViewZone } from '../../../../editor/browser/editorBrowser.js';
++import { EditorAction2, EditorContributionInstantiation, registerEditorContribution, ServicesAccessor } from '../../../../editor/browser/editorExtensions.js';
++import { Range } from '../../../../editor/common/core/range.js';
++import { EditorContextKeys } from '../../../../editor/common/editorContextKeys.js';
++import { TrackedRangeStickiness } from '../../../../editor/common/model.js';
++import { localize, localize2 } from '../../../../nls.js';
++import { MenuId, registerAction2 } from '../../../../platform/actions/common/actions.js';
++import { IConfigurationService } from '../../../../platform/configuration/common/configuration.js';
++import { ConfigurationScope, Extensions, IConfigurationRegistry } from '../../../../platform/configuration/common/configurationRegistry.js';
++import { ContextKeyExpr } from '../../../../platform/contextkey/common/contextkey.js';
++import { Registry } from '../../../../platform/registry/common/platform.js';
++import { IWorkspaceContextService } from '../../../../platform/workspace/common/workspace.js';
++import { IWorkspaceTrustManagementService } from '../../../../platform/workspace/common/workspaceTrust.js';
++import { WorkspaceTrustContext } from '../../workspace/common/workspace.js';
++import { LiveNumber, isDecimal, updateNumbers } from '../common/numbers.js';
++import { NumberDrag } from './numberDrag.js';
++import './liveComponent.css';
++
++class LiveComponent extends Disposable {
++	static readonly ID = 'editor.contrib.liveComponent';
++	private readonly session = this._register(new MutableDisposable<DisposableStore>());
++
++	constructor(
++		private readonly editor: ICodeEditor,
++		@IWorkspaceContextService private readonly workspace: IWorkspaceContextService,
++		@IWorkspaceTrustManagementService private readonly trust: IWorkspaceTrustManagementService,
++		@IConfigurationService private readonly configuration: IConfigurationService,
++	) {
++		super();
++		this._register(editor.onDidChangeModel(() => this.session.clear()));
++		this._register(this.trust.onDidChangeTrust(() => this.session.clear()));
++	}
++
++	toggle(): void {
++		const editor = this.editor;
++		if (this.session.value) {
++			this.session.clear();
++			editor.focus();
++			return;
++		}
++		if (!editor.hasModel() || !this.trust.isWorkspaceTrusted()) {
++			return;
++		}
++		const model = editor.getModel();
++		const folder = this.workspace.getWorkspaceFolder(model.uri);
++		if (!folder || !/\.[jt]sx$/i.test(model.uri.path)) {
++			return;
++		}
++		const store = this.session.value = new DisposableStore();
++		const port = this.configuration.getValue<number>('liveComponent.port', { resource: model.uri });
++		if (!Number.isInteger(port) || port < 1 || port > 65535) {
++			this.session.clear();
++			return;
++		}
++		const origin = 'http://127.0.0.1:' + port;
++		const domNode = dom.$('.live-component');
++		const row = dom.append(domNode, dom.$('.live-row'));
++		const content = dom.append(row, dom.$('.live-content'));
++		const zone: IViewZone = { domNode, afterLineNumber: editor.getPosition().lineNumber, heightInPx: 48 };
++		let id: string;
++		editor.changeViewZones(accessor => id = accessor.addZone(zone));
++		store.add(toDisposable(() => editor.changeViewZones(accessor => accessor.removeZone(id))));
++		const layout = () => {
++			content.style.width = Math.max(80, Math.min(670, editor.getLayoutInfo().contentWidth - 52)) + 'px';
++		};
++		layout();
++		store.add(editor.onDidLayoutChange(layout));
++		const bar = store.add(new ActionBar(row));
++		bar.push(store.add(new Action('close', localize('close', "Close Live Component"), ThemeIcon.asClassName(Codicon.close), true, () => this.toggle())), { icon: true, label: false });
++		// Keep loopback content in a sandbox with its own frame policy. The
++		// workbench never grants script execution to the project origin.
++		const host = dom.append(content, dom.$<HTMLIFrameElement>('iframe'));
++		host.style.visibility = 'hidden';
++		host.title = localize('live', "Live Component");
++		const status = dom.append(content, dom.$('.live-status'));
++		status.setAttribute('role', 'status');
++		const anchor = editor.createDecorationsCollection([{
++			range: Range.fromPositions(editor.getPosition()),
++			options: { description: 'live-component-anchor', stickiness: TrackedRangeStickiness.NeverGrowsWhenTypingAtEdges }
++		}]);
++		store.add(toDisposable(() => anchor.clear()));
++		let height = 32;
++		let error = false;
++		const resize = () => {
++			const next = error ? 48 : Math.max(48, Math.min(720, height + 16));
++			if (zone.heightInPx !== next) {
++				zone.heightInPx = next;
++				editor.changeViewZones(accessor => accessor.layoutZone(id));
++			}
++		};
++		const showError = (message: string) => {
++			error = true;
++			host.style.visibility = 'hidden';
++			status.textContent = message.slice(0, 200);
++			status.title = status.textContent;
++			resize();
++		};
++		const timeout = store.add(new RunOnceScheduler(() => showError(localize('offline', "Live Component isn’t responding on port {0}.", port)), 8000));
++		timeout.schedule();
++
++		let connection: MessagePort | undefined;
++		let version = 0;
++		let numbers: LiveNumber[] = [];
++		let ready = false;
++		const send = (index: number, value: string) => connection?.postMessage({ type: 'value', version, index, value: Number(value) });
++		const drag = store.add(new NumberDrag(editor, send));
++		const refresh = store.add(new RunOnceScheduler(() => {
++			if (!ready) {
++				return;
++			}
++			const cursor = anchor.getRange(0)?.getStartPosition() ?? editor.getPosition();
++			connection?.postMessage({
++				type: 'source', version: ++version, file: relativePath(folder.uri, model.uri),
++				source: model.getValue(), cursor: model.getOffsetAt(cursor)
++			});
++		}, 180));
++		store.add(editor.onDidChangeModelContent(event => {
++			const change = event.changes.length === 1 ? event.changes[0] : undefined;
++			// Scrubs, undo and redo can all reuse the mounted React tree.
++			if (change && !error && !refresh.isScheduled()) {
++				const updated = updateNumbers(numbers, change);
++				if (updated) {
++					numbers = updated.numbers;
++					drag.setNumbers(numbers);
++					send(updated.index, change.text);
++					return;
++				}
++			}
++			numbers = [];
++			++version;
++			refresh.schedule();
++		}));
++		store.add(toDisposable(() => connection?.close()));
++		store.add(dom.addDisposableListener(host, 'load', () => {
++			const frame = host.contentDocument?.querySelector('iframe');
++			if (!frame) {
++				return;
++			}
++			frame.title = host.title;
++			store.add(dom.addDisposableListener(frame, 'load', () => {
++				connection?.close();
++				const channel = new MessageChannel();
++				connection = channel.port1;
++				ready = false;
++				timeout.schedule();
++				connection.onmessage = ({ data }) => {
++					if (!data || typeof data.type !== 'string') {
++						return;
++					}
++					if (data.type === 'ready') {
++						if (typeof data.root !== 'string' || data.root !== folder.uri.fsPath.replaceAll('\\', '/')) {
++							timeout.cancel();
++							showError(localize('mismatch', "Start Vite in the open workspace folder."));
++							return;
++						}
++						ready = true;
++						refresh.schedule(0);
++					} else if (data.type === 'height' && Number.isFinite(data.height)) {
++						height = Math.ceil(data.height);
++						resize();
++					} else if (data.type === 'error' && (data.version === version || data.version === undefined)) {
++						timeout.cancel();
++						showError(String(data.message));
++					} else if (data.type === 'render' && data.version === version && Array.isArray(data.numbers) && Number.isInteger(data.anchor)) {
++						timeout.cancel();
++						error = false;
++						status.textContent = '';
++						status.title = '';
++						host.style.visibility = '';
++						numbers = data.numbers.every((n: LiveNumber) => Number.isInteger(n?.offset) && n.offset >= 0 && typeof n.value === 'string' && isDecimal(n.value)) ? data.numbers : [];
++						drag.setNumbers(numbers);
++						zone.afterLineNumber = model.getPositionAt(data.anchor).lineNumber;
++						editor.changeViewZones(accessor => accessor.layoutZone(id));
++						resize();
++					}
++				};
++				frame.contentWindow?.postMessage('live-component', origin, [channel.port2]);
++			}));
++			frame.src = origin + '/__live_component/';
++		}));
++		host.src = FileAccess.asBrowserUri('vs/workbench/contrib/liveComponent/browser/liveComponent.html').toString(true);
++	}
++}
++
++registerEditorContribution(LiveComponent.ID, LiveComponent, EditorContributionInstantiation.Lazy);
++
++const when = ContextKeyExpr.and(WorkspaceTrustContext.IsTrusted, ContextKeyExpr.regex(EditorContextKeys.languageId.key, /^(javascript|typescript)react$/));
++registerAction2(class extends EditorAction2 {
++	constructor() {
++		super({
++			id: 'editor.action.toggleLiveComponent', title: localize2('toggle', "Toggle Live Component"),
++			tooltip: localize('gesture', "Toggle Live Component ({0}+drag a number)", isMacintosh ? '⌘' : 'Ctrl'),
++			icon: Codicon.openPreview, f1: true, precondition: when,
++			menu: { id: MenuId.EditorTitle, when, group: 'navigation', order: 2 }
++		});
++	}
++	override runEditorCommand(_accessor: ServicesAccessor, editor: ICodeEditor): void {
++		editor.getContribution<LiveComponent>(LiveComponent.ID)?.toggle();
++	}
++});
++
++Registry.as<IConfigurationRegistry>(Extensions.Configuration).registerConfiguration({
++	id: 'liveComponent',
++	properties: {
++		'liveComponent.port': {
++			type: 'integer', minimum: 1, maximum: 65535, default: 5173, scope: ConfigurationScope.RESOURCE,
++			description: localize('port', "Local Vite port for Live Component.")
++		}
++	}
++});
+diff --git a/src/vs/workbench/contrib/liveComponent/browser/liveComponent.css b/src/vs/workbench/contrib/liveComponent/browser/liveComponent.css
+new file mode 100644
+index 00000000..33e96729
+--- /dev/null
++++ b/src/vs/workbench/contrib/liveComponent/browser/liveComponent.css
+@@ -0,0 +1,63 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++.monaco-editor .live-component {
++	z-index: 10;
++}
++
++.monaco-editor .live-row {
++	height: 100%;
++	display: flex;
++	align-items: flex-start;
++	gap: 4px;
++	padding: 8px 0;
++	box-sizing: border-box;
++}
++
++.monaco-editor .live-content {
++	position: relative;
++	height: 100%;
++	border-radius: var(--vscode-cornerRadius-medium);
++	overflow: hidden;
++}
++
++.monaco-editor .live-content iframe {
++	display: block;
++	width: 100%;
++	height: 100%;
++	border: 0;
++}
++
++.monaco-editor .live-status {
++	position: absolute;
++	inset: 0;
++	color: var(--vscode-descriptionForeground);
++	font: var(--vscode-fontSize-body1) / 32px var(--vscode-font-family);
++	overflow: hidden;
++	text-overflow: ellipsis;
++	white-space: nowrap;
++	pointer-events: none;
++}
++
++.monaco-editor .live-number:hover,
++.monaco-editor.live-dragging,
++.monaco-editor.live-dragging .view-lines {
++	cursor: ew-resize;
++}
++
++.monaco-editor .live-number:hover {
++	text-decoration: underline dotted;
++	text-underline-offset: 3px;
++}
++
++.monaco-editor .live-replaced:not(.live-value) {
++	display: none;
++}
++
++.monaco-editor .live-value {
++	color: var(--vscode-editor-foreground);
++	background: var(--vscode-editor-selectionBackground);
++	border-radius: var(--vscode-cornerRadius-small);
++}
+diff --git a/src/vs/workbench/contrib/liveComponent/browser/liveComponent.html b/src/vs/workbench/contrib/liveComponent/browser/liveComponent.html
+new file mode 100644
+index 00000000..ce8f6493
+--- /dev/null
++++ b/src/vs/workbench/contrib/liveComponent/browser/liveComponent.html
+@@ -0,0 +1,12 @@
++<!-- Copyright (C) Microsoft Corporation. All rights reserved. -->
++<!DOCTYPE html>
++<html>
++<head>
++	<meta charset="utf-8">
++	<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src http://127.0.0.1:*; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
++	<style>html, body, iframe { width: 100%; height: 100%; margin: 0; display: block; border: 0; }</style>
++</head>
++<body>
++	<iframe sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
++</body>
++</html>
+diff --git a/src/vs/workbench/contrib/liveComponent/browser/numberDrag.ts b/src/vs/workbench/contrib/liveComponent/browser/numberDrag.ts
+new file mode 100644
+index 00000000..3fa34f1f
+--- /dev/null
++++ b/src/vs/workbench/contrib/liveComponent/browser/numberDrag.ts
+@@ -0,0 +1,142 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import * as dom from '../../../../base/browser/dom.js';
++import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '../../../../base/common/lifecycle.js';
++import { isMacintosh } from '../../../../base/common/platform.js';
++import { IActiveCodeEditor } from '../../../../editor/browser/editorBrowser.js';
++import { EditorOption } from '../../../../editor/common/config/editorOptions.js';
++import { Range } from '../../../../editor/common/core/range.js';
++import { ContentHoverController } from '../../../../editor/contrib/hover/browser/contentHoverController.js';
++import { LiveNumber, scrubNumber } from '../common/numbers.js';
++
++/** Keep previews out of the buffer so autosave, formatters and undo see one edit. */
++export class NumberDrag extends Disposable {
++	private readonly drag = this._register(new MutableDisposable<DisposableStore>());
++	private readonly marks;
++	private readonly preview;
++	private numbers: LiveNumber[] = [];
++
++	constructor(private readonly editor: IActiveCodeEditor, private readonly send: (index: number, value: string) => void) {
++		super();
++		this.marks = editor.createDecorationsCollection();
++		this.preview = editor.createDecorationsCollection();
++		this._register(toDisposable(() => this.marks.clear()));
++		this._register(dom.addDisposableListener(editor.getDomNode(), 'pointerdown', event => this.start(event), true));
++		this._register(editor.onDidChangeModelContent(() => this.setNumbers([])));
++		this._register(editor.onDidChangeConfiguration(event => {
++			if (event.hasChanged(EditorOption.readOnly)) {
++				this.setNumbers(this.numbers);
++			}
++		}));
++	}
++
++	setNumbers(numbers: LiveNumber[]): void {
++		this.drag.clear();
++		this.numbers = numbers;
++		const model = this.editor.getModel();
++		this.marks.set(this.editor.getOption(EditorOption.readOnly) ? [] : numbers.map(({ offset, value }) => ({
++			range: Range.fromPositions(model.getPositionAt(offset), model.getPositionAt(offset + value.length)),
++			options: { description: 'live-number', inlineClassName: 'live-number' }
++		})));
++	}
++
++	private start(event: PointerEvent): void {
++		if (this.drag.value || event.button !== 0 || !event.isPrimary || !(isMacintosh ? event.metaKey : event.ctrlKey)) {
++			return;
++		}
++		const editor = this.editor;
++		const target = editor.getTargetAtClientPoint(event.clientX, event.clientY);
++		const position = target?.position;
++		if (!position || !dom.isHTMLElement(event.target) || !event.target.closest('.live-number')) {
++			return;
++		}
++		const index = this.marks.getRanges().findIndex(range => range.containsPosition(position));
++		const range = index >= 0 ? this.marks.getRange(index) : null;
++		if (!range || editor.getOption(EditorOption.readOnly)) {
++			return;
++		}
++		const original = this.numbers[index].value;
++		const model = editor.getModel();
++		if (model.getValueInRange(range) !== original) {
++			return;
++		}
++		event.preventDefault();
++		event.stopImmediatePropagation();
++		ContentHoverController.get(editor)?.cancel();
++		editor.focus();
++		const store = this.drag.value = new DisposableStore();
++		const node = editor.getDomNode();
++		const win = dom.getWindow(node);
++		const pointer = event.pointerId;
++		node.setPointerCapture(pointer);
++		node.classList.add('live-dragging');
++		let lastX = event.clientX;
++		let distance = 0;
++		let value = original;
++		let frame = 0;
++		let committed = false;
++		const draw = () => {
++			frame = 0;
++			const next = scrubNumber(original, distance / 30);
++			if (value === next) {
++				return;
++			}
++			value = next;
++			this.send(index, value);
++			this.preview.set([{ range, options: {
++				description: 'live-number-preview', inlineClassName: 'live-replaced',
++				before: { content: value, inlineClassName: 'live-value' }
++			} }]);
++		};
++		const move = (e: PointerEvent) => {
++			if (e.pointerId !== pointer) {
++				return;
++			}
++			distance += (e.clientX - lastX) * (e.shiftKey ? 100 : e.altKey ? 1 : 10);
++			lastX = e.clientX;
++			if (!frame) {
++				frame = win.requestAnimationFrame(draw);
++			}
++		};
++		store.add(toDisposable(() => {
++			win.cancelAnimationFrame(frame);
++			this.preview.clear();
++			node.classList.remove('live-dragging');
++			if (node.hasPointerCapture(pointer)) {
++				node.releasePointerCapture(pointer);
++			}
++			if (!committed && value !== original) {
++				this.send(index, original);
++			}
++		}));
++		store.add(dom.addDisposableListener(node, 'pointermove', move, true));
++		store.add(dom.addDisposableListener(node, 'pointerup', e => {
++			if (e.pointerId !== pointer) {
++				return;
++			}
++			move(e);
++			win.cancelAnimationFrame(frame);
++			draw();
++			committed = value !== original;
++			this.drag.clear();
++			if (committed) {
++				editor.pushUndoStop();
++				editor.executeEdits('liveComponent', [{ range, text: value }]);
++				editor.pushUndoStop();
++			}
++		}, true));
++		store.add(dom.addDisposableListener(node, 'lostpointercapture', () => this.drag.clear()));
++		store.add(dom.addDisposableListener(node, 'pointercancel', () => this.drag.clear()));
++		store.add(dom.addDisposableListener(win, 'blur', () => this.drag.clear()));
++		store.add(dom.addDisposableListener(win, 'keydown', e => {
++			if (e.key === 'Escape') {
++				e.preventDefault();
++				e.stopImmediatePropagation();
++				this.drag.clear();
++			}
++		}, true));
++	}
++}
+diff --git a/src/vs/workbench/contrib/liveComponent/common/numbers.ts b/src/vs/workbench/contrib/liveComponent/common/numbers.ts
+new file mode 100644
+index 00000000..91f669f3
+--- /dev/null
++++ b/src/vs/workbench/contrib/liveComponent/common/numbers.ts
+@@ -0,0 +1,38 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++export interface LiveNumber {
++	readonly offset: number;
++	readonly value: string;
++}
++
++export function isDecimal(value: string): boolean {
++	return /^-?(?:(?:0|[1-9]\d*)(?:\.\d+)?|\.\d+)$/.test(value);
++}
++
++export function updateNumbers(numbers: LiveNumber[], change: { rangeOffset: number; rangeLength: number; text: string }): { numbers: LiveNumber[]; index: number } | undefined {
++	const index = numbers.findIndex(n => n.offset === change.rangeOffset && n.value.length === change.rangeLength);
++	if (index < 0 || !isDecimal(change.text)) {
++		return undefined;
++	}
++	const delta = change.text.length - change.rangeLength;
++	return {
++		index,
++		numbers: numbers.map((n, i) => i === index ? { offset: n.offset, value: change.text }
++			: n.offset > change.rangeOffset ? { offset: n.offset + delta, value: n.value } : n)
++	};
++}
++
++/** One step changes the least significant decimal digit. Never change the unit. */
++export function scrubNumber(original: string, steps: number): string {
++	const decimals = original.split('.')[1]?.length ?? 0;
++	const scale = 10 ** decimals;
++	const scaled = Math.round(Number(original) * scale) + Math.trunc(steps);
++	if (!Number.isSafeInteger(scaled) || decimals > 15 || Math.trunc(steps) === 0) {
++		return original;
++	}
++	const result = (scaled / scale).toFixed(decimals);
++	return /^-?\./.test(original) ? result.replace(/^(-?)0\./, '$1.') : result;
++}
+diff --git a/src/vs/workbench/contrib/liveComponent/test/common/numberDrag.test.ts b/src/vs/workbench/contrib/liveComponent/test/common/numberDrag.test.ts
+new file mode 100644
+index 00000000..4f7575cd
+--- /dev/null
++++ b/src/vs/workbench/contrib/liveComponent/test/common/numberDrag.test.ts
+@@ -0,0 +1,39 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import assert from 'assert';
++import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../base/test/common/utils.js';
++import { scrubNumber, updateNumbers } from '../../common/numbers.js';
++
++suite('Live Component', () => {
++	ensureNoDisposablesAreLeakedInTestSuite();
++
++	test('keeps precision, signs and omitted leading zero', () => {
++		assert.strictEqual(scrubNumber('0.20', 10), '0.30');
++		assert.strictEqual(scrubNumber('-.5', 6), '.1');
++		assert.strictEqual(scrubNumber('4', -6), '-2');
++		assert.strictEqual(scrubNumber('10.00', -1000), '0.00');
++	});
++
++	test('fine motion accumulates before stepping and huge integers stay intact', () => {
++		assert.strictEqual(scrubNumber('1', -0.99), '1');
++		assert.strictEqual(scrubNumber('1', -1.01), '0');
++		assert.strictEqual(scrubNumber('9007199254740991', 1), '9007199254740991');
++	});
++
++	test('repositions later numbers on edit and undo', () => {
++		const before = [{ offset: 8, value: '9' }, { offset: 21, value: '0.5' }];
++		const after = updateNumbers(before, { rangeOffset: 8, rangeLength: 1, text: '-12' })!;
++		assert.strictEqual(after.index, 0);
++		assert.strictEqual(after.numbers[1].offset, 23);
++		assert.deepStrictEqual(updateNumbers(after.numbers, { rangeOffset: 8, rangeLength: 3, text: '9' })?.numbers, before);
++	});
++
++	test('requires a fresh transform for an expression or partial edit', () => {
++		const before = [{ offset: 8, value: '9' }];
++		assert.strictEqual(updateNumbers(before, { rangeOffset: 8, rangeLength: 1, text: 'x * 2' }), undefined);
++		assert.strictEqual(updateNumbers(before, { rangeOffset: 8, rangeLength: 0, text: '1' }), undefined);
++	});
++});
+diff --git a/src/vs/workbench/workbench.common.main.ts b/src/vs/workbench/workbench.common.main.ts
+index 9eaae1fd..48e2ea4a 100644
+--- a/src/vs/workbench/workbench.common.main.ts
++++ b/src/vs/workbench/workbench.common.main.ts
+@@ -387,6 +387,7 @@ import './contrib/emmet/browser/emmet.contribution.js';
+ 
+ // CodeEditor Contributions
+ import './contrib/codeEditor/browser/codeEditor.contribution.js';
++import './contrib/liveComponent/browser/liveComponent.contribution.js';
+ 
+ // Markdown
+ import './contrib/markdown/browser/markdown.contribution.js';

@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { registerLabs } from "@agent-native/core/labs/registry";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { CREATIVE_CONTEXT_LIBRARY_LAB } from "@agent-native/creative-context";
-import { and, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import {
   afterAll,
   beforeAll,
@@ -2707,10 +2707,11 @@ describe("Agents set to Can view on a page", () => {
       for (const call of refused) {
         await expect(call()).rejects.toMatchObject(viewOnly);
       }
-      const comments = await getDb()
-        .select()
-        .from(schema.documentComments)
-        .where(eq(schema.documentComments.documentId, page.id));
+      const { storedComments } =
+        await import("../server/lib/document-comment-mirror.test-fixture.js");
+      const comments = await storedComments(
+        (comment) => comment.documentId === page.id,
+      );
       expect(comments).toHaveLength(1);
       expect(comments[0]).toMatchObject({
         content: "A person's note.",
@@ -2836,7 +2837,7 @@ describe("Agents set to Can view on a page", () => {
   it("refuses an agent's Notion unlink, which deletes Notion's comments, not a person's", async () => {
     await asOwner(async () => {
       const page = await viewOnlyPage("Linked page");
-      const { seedDocumentComments } =
+      const { seedDocumentComments, storedComments } =
         await import("../server/lib/document-comment-mirror.test-fixture.js");
       const addNotionComment = async (id: string) =>
         seedDocumentComments({
@@ -2852,15 +2853,11 @@ describe("Agents set to Can view on a page", () => {
         });
       const notionComments = async () =>
         (
-          await getDb()
-            .select({ id: schema.documentComments.id })
-            .from(schema.documentComments)
-            .where(
-              and(
-                eq(schema.documentComments.documentId, page.id),
-                eq(schema.documentComments.authorEmail, "notion@sync"),
-              ),
-            )
+          await storedComments(
+            (comment) =>
+              comment.documentId === page.id &&
+              comment.authorEmail === "notion@sync",
+          )
         ).map((row) => row.id);
 
       await addNotionComment("view-notion-1");

@@ -1087,7 +1087,7 @@ describe("accepting into the live copy", () => {
       range!,
     );
   }
-  function pageTransaction() {
+  function pageTransaction(savedVersions: string[] = []) {
     const writes: Array<{ sql: string; args?: unknown[] }> = [];
     const tx = {
       execute: vi.fn(
@@ -1114,6 +1114,11 @@ describe("accepting into the live copy", () => {
           }
           if (sql.startsWith("SELECT id FROM content_database_items")) {
             return { rows: [] };
+          }
+          if (sql.startsWith("WITH live AS")) {
+            return {
+              rows: savedVersions.map((content) => ({ content })),
+            };
           }
           return { rows: [], rowsAffected: 1 };
         },
@@ -1300,7 +1305,10 @@ describe("accepting into the live copy", () => {
     present.mockResolvedValueOnce([
       { clientId: AGENT_CLIENT_ID, state: "{}", lastSeen: Date.now() },
     ]);
-    const { tx, storedBody, collabRevision } = pageTransaction();
+    const { tx, storedBody, collabRevision } = pageTransaction([
+      stored,
+      "The very lazy dog sleeps.\nSecond paragraph.",
+    ]);
     const coordination = decisionCoordination();
     coordination.ydoc.doc = liveCopy(
       "The very lazy dog sleeps.\nSecond paragraph.",
@@ -1318,5 +1326,48 @@ describe("accepting into the live copy", () => {
     expect(liveMarkdown(coordination.ydoc.doc)).toBe(accepted);
     expect(storedBody()).toBe(accepted);
     expect(collabRevision()).toBe(1);
+  });
+
+  it("refuses an unplaced accept over unsaved typing when nobody shows as present", async () => {
+    const { tx, storedBody } = pageTransaction([stored]);
+    const coordination = decisionCoordination();
+    const typed = "The very lazy dog sleeps.\nSecond paragraph. Unsaved.";
+    coordination.ydoc.doc = liveCopy(typed).doc;
+    await expect(
+      contentDocumentSuggestionAdapter.apply(
+        acceptContext(
+          replaceWord(stored, "lazy", "sleepy"),
+          "suggestion-1",
+          tx,
+          coordination,
+        ),
+      ),
+    ).rejects.toMatchObject({
+      statusCode: 409,
+      errorCode: "suggestion_conflict",
+    });
+    expect(liveMarkdown(coordination.ydoc.doc)).toBe(typed);
+    expect(storedBody()).toBeUndefined();
+    expect(coordination.ydoc.persist).not.toHaveBeenCalled();
+  });
+
+  it("won't take back an Accept over unsaved typing when nobody shows as present", async () => {
+    const { tx, storedBody } = pageTransaction([stored]);
+    const coordination = decisionCoordination();
+    const typed = "The very lazy dog sleeps.\nSecond paragraph. Unsaved.";
+    coordination.ydoc.doc = liveCopy(typed).doc;
+    await expect(
+      contentDocumentSuggestionAdapter.apply({
+        ...acceptContext(
+          replaceWord(stored, "lazy", "sleepy"),
+          "suggestion-1",
+          tx,
+          coordination,
+        ),
+        reopening: true,
+      }),
+    ).rejects.toMatchObject({ name: "SuggestionStaleError" });
+    expect(liveMarkdown(coordination.ydoc.doc)).toBe(typed);
+    expect(storedBody()).toBeUndefined();
   });
 });

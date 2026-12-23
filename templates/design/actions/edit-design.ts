@@ -10,6 +10,7 @@ import {
 } from "@agent-native/core/collab";
 import { accessFilter, assertAccess } from "@agent-native/core/sharing";
 import { and, eq } from "drizzle-orm";
+import { parseFragment, type DefaultTreeAdapterTypes as Tree } from "parse5";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
@@ -30,6 +31,10 @@ import {
   type DesignEdit,
 } from "../shared/apply-edits.js";
 import { promoteAuthoredSvgArtworkInHtml } from "../shared/authored-svg-layers.js";
+import {
+  buildCodeLayerProjection,
+  reconcileIntroducedIdsInHtml,
+} from "../shared/code-layer.js";
 import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
 import {
   assertLockedLayersPreserved,
@@ -60,17 +65,17 @@ const editBlocksSchema = z.preprocess(
     .min(1),
 );
 
+const stableIdPattern =
+  /\sdata-agent-native-node-id\s*=\s*(?:"[^"]*"|'[^']*'|[^\s/>]+)/gi;
+
 function stripStableNodeIdAttributes(value: string): {
   content: string;
   indexMap: number[];
 } {
-  const stableIdPattern =
-    /\sdata-agent-native-node-id\s*=\s*(?:"[^"]*"|'[^']*'|[^\s/>]+)/gi;
   let content = "";
   const indexMap: number[] = [];
   let cursor = 0;
-  let match: RegExpExecArray | null;
-  while ((match = stableIdPattern.exec(value))) {
+  for (const match of value.matchAll(stableIdPattern)) {
     const chunk = value.slice(cursor, match.index);
     for (let i = 0; i < chunk.length; i += 1) {
       content += chunk[i];
@@ -137,6 +142,65 @@ function findUniqueStableIdAgnosticSpan(
   return { start: originalStart, end: originalEnd };
 }
 
+function preserveLiveNodeIds(live: string, replacement: string, index: number) {
+  function ambiguous(): never {
+    throw new ApplyEditConflictError(
+      `Edit ${index + 1}: cannot uniquely place a stable node ID. Re-read the current file and edit a smaller span.`,
+      "ambiguous",
+    );
+  }
+
+  const attribute = "data-agent-native-node-id";
+  function elements(html: string) {
+    const paths = new Map<string, Tree.Element | null>();
+    const ids = new Map<string, string>();
+    function visit(parent: Tree.ParentNode, prefix: string) {
+      for (const node of parent.childNodes) {
+        if (!("tagName" in node)) continue;
+        const path = `${prefix}/${node.tagName}`;
+        paths.set(path, paths.has(path) ? null : node);
+        const location = node.sourceCodeLocation?.attrs?.[attribute];
+        if (location) {
+          ids.set(path, html.slice(location.startOffset, location.endOffset));
+        }
+        visit(node, path);
+      }
+    }
+    visit(parseFragment(html, { sourceCodeLocationInfo: true }), "");
+    if (ids.size !== (html.match(stableIdPattern)?.length ?? 0)) ambiguous();
+    return { paths, ids };
+  }
+
+  const before = elements(live);
+  const after = elements(replacement);
+  const patches: { start: number; end: number; text: string }[] = [];
+  for (const path of new Set([...before.ids.keys(), ...after.ids.keys()])) {
+    const id = before.ids.get(path);
+    const target = after.paths.get(path);
+    if (!id || !target) ambiguous();
+    const location = target.sourceCodeLocation;
+    const tag = location?.startTag;
+    if (!tag) ambiguous();
+    for (let key = path; key; key = key.slice(0, key.lastIndexOf("/"))) {
+      if (!before.paths.get(key) || !after.paths.get(key)) ambiguous();
+    }
+    const existing = location.attrs?.[attribute];
+    const start =
+      existing?.startOffset ?? tag.startOffset + 1 + target.tagName.length;
+    patches.push({
+      start,
+      end: existing?.endOffset ?? start,
+      text: existing ? id : " " + id,
+    });
+  }
+  for (const { start, end, text } of patches.sort(
+    (a, b) => b.start - a.start,
+  )) {
+    replacement = replacement.slice(0, start) + text + replacement.slice(end);
+  }
+  return replacement;
+}
+
 function applyOneEditWithStableIdFallback(
   content: string,
   edit: DesignEdit,
@@ -149,7 +213,12 @@ function applyOneEditWithStableIdFallback(
     if (error.kind === "not_found") {
       const span = findUniqueStableIdAgnosticSpan(content, edit.search, index);
       if (span) {
-        return `${content.slice(0, span.start)}${edit.replace}${content.slice(span.end)}`;
+        const replacement = preserveLiveNodeIds(
+          content.slice(span.start, span.end),
+          edit.replace,
+          index,
+        );
+        return `${content.slice(0, span.start)}${replacement}${content.slice(span.end)}`;
       }
     }
     throw error;
@@ -183,6 +252,43 @@ export function preCheckpointNoWriteError(error: unknown): NoWriteError {
       ? { errorCode: error.errorCode, statusCode: error.statusCode }
       : undefined,
   );
+}
+
+function scopeConflict(): never {
+  throw new ActionContractError(
+    "The edit changed source outside the requested layers, or their IDs were missing, duplicated, nested or reordered. Read get-design-snapshot again and edit only the named HTML subtrees. Keep their IDs.",
+    { errorCode: "design_edit_out_of_scope", statusCode: 409 },
+  );
+}
+
+function outsideTargets(html: string, targets: Set<string>) {
+  const parts: string[] = [];
+  const found = new Set<string>();
+  let cursor = 0;
+  for (const node of buildCodeLayerProjection(html).nodes) {
+    const stamped = node.dataAttributes["data-agent-native-node-id"];
+    const id = stamped || node.attributes.id;
+    if (typeof id !== "string" || !targets.has(id)) continue;
+    const span = node.source;
+    if (!span || found.has(id) || span.start < cursor) scopeConflict();
+    found.add(id);
+    parts.push(html.slice(cursor, span.start), stamped ? "stamp" : "id", id);
+    cursor = span.end;
+  }
+  if (found.size !== targets.size) scopeConflict();
+  parts.push(html.slice(cursor));
+  return parts;
+}
+
+function assertEditScope(
+  before: string,
+  after: string,
+  targetNodeIds: string[],
+) {
+  const targets = new Set(targetNodeIds);
+  const previous = outsideTargets(before, targets);
+  const next = outsideTargets(after, targets);
+  if (previous.some((part, index) => part !== next[index])) scopeConflict();
 }
 
 export default defineAction({
@@ -227,6 +333,13 @@ export default defineAction({
         .optional()
         .describe(
           "File to edit (e.g. 'index.html'). Defaults to index.html only when fileId is omitted.",
+        ),
+      targetNodeIds: z
+        .array(z.string().min(1).max(256))
+        .max(25)
+        .optional()
+        .describe(
+          "For scoped HTML repairs, list up to 25 non-overlapping data-agent-native-node-id values (HTML id for unstamped elements). Preserves these IDs and all source outside their subtrees. Omit for an unscoped edit.",
         ),
       mode: z
         .enum(["search-replace", "replace-file"])
@@ -294,7 +407,15 @@ export default defineAction({
         ? "replace-file"
         : "search-replace")) === "replace-file",
   run: async (
-    { designId, fileId, filename, edits, mode, replacementContent },
+    {
+      designId,
+      fileId,
+      filename,
+      edits,
+      mode,
+      replacementContent,
+      targetNodeIds,
+    },
     context,
   ) => {
     await assertAccess("design", designId, "editor");
@@ -404,6 +525,17 @@ export default defineAction({
           previousHtml: base,
         }).content;
       }
+      if (targetNodeIds?.length) {
+        try {
+          if (file.fileType !== "html") scopeConflict();
+          // Check the same ID reconciliation the writer applies to copied layers.
+          nextContent = reconcileIntroducedIdsInHtml(base, nextContent).content;
+          assertEditScope(base, nextContent, targetNodeIds);
+        } catch (error) {
+          if (checkpointed) throw error;
+          throw preCheckpointNoWriteError(error);
+        }
+      }
       changed = nextContent !== base;
 
       if (!changed) break;
@@ -474,6 +606,9 @@ export default defineAction({
       editsApplied: applied,
       changed,
       _receipt: designOutputWriteReceipt(designId, changed ? 1 : 0),
+      ...(targetNodeIds?.length
+        ? { scope: { targetNodeIds, outsideSourcePreserved: true as const } }
+        : {}),
       bytesBefore: base.length,
       bytesAfter: nextContent.length,
     };

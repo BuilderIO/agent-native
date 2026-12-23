@@ -1,0 +1,116 @@
+---
+title: "Mod CLI リファレンス"
+description: "an-mod CLI はアプリのローカルコピーと Mod を管理します。このリファレンスではフラグ、既定値、終了コードを説明します。"
+---
+
+# Mod CLI リファレンス {#mod-cli-reference}
+
+各コマンドの先頭に `npx an-mod@latest` を付けて実行します。セットアップは[クイックスタート](/docs/mod-cli/)を参照してください。
+
+```bash
+npx an-mod@latest --help
+npx an-mod@latest find "paste table" --json
+```
+
+## ダウンロード、適用、実行 {#download-apply-and-run}
+
+`<app> <mod>` は同梱のカタログの ID を使います。`--plan` を付けると、インストールせずにリポジトリ、コミット、ファイルを表示します。
+
+```bash
+npx an-mod@latest t3-code simple-sidebar --plan
+npx an-mod@latest opencode opencode-diff-bookmarks --plan
+```
+
+[T3 Code の `38bf07b`](https://github.com/pingdotgg/t3code/blob/38bf07b48706076ac2138b0cb508312acc2feb15/package.json) では Node.js 26.14.0 と pnpm 12.26.0 が、[OpenCode の `d98c6c1`](https://github.com/anomalyco/opencode/blob/d98c6c183c72d0f9aa66108721b2a27c04936df2/package.json) では Bun 1.4.4 が指定されています。コミットが変わったら、計画の `mod.base` が指すコミットで `package.json` を確認してください。
+
+`--plan` を省くと、コマンドは Mod を適用してアプリのスクリプトを実行します。選択を求められたら、インストールする場合は **Enter** を押します。既存のクローンを使うには **2** を入力して **Use an existing clone and remember it** を選びます。
+
+- `--repo <clone>` でクローンを選択すると、Mod の適用後にパスが保存されます。`--plan` では選択は保存されません。
+- `--dir <folder>` で今回だけ使う CLI のコピーを選択します。`<app> <mod>` に指定できるのは `--dir` と `--repo` のどちらか一方です。
+- `--yes` は確認を省きます。CLI は保存済みのクローンか既定のコピーを使います。どちらもなければインストールして実行します。`--json`、`--dir`、CI、ターミナルなしでの実行でも確認は省略されます。
+- `--foreground` はアプリが終了するまで待機します。
+
+T3 Code は専用のデータを使ってブラウザーで開くため、既存のチャットは表示されません。CLI は他のアプリのデータを分離しないため、すでにお使いのバージョンとデータを共有する場合があります。
+
+## 共通フラグ {#flags}
+
+- `--help`、`help`、またはコマンドを指定せずに実行すると、コマンド一覧を表示します。
+- `--json` は `protocolVersion` と `state` を標準出力に返します。`skills install --json` には `--yes` が必要です。
+- `--repo <target>` には、`search`、スタックコマンド、`diff`、`init` でアプリ ID または Git チェックアウトのパスを指定できます。
+- `--dir <folder>` で CLI のインストール先を含むフォルダーを選びます。`AGENT_NATIVE_APPS_DIR` より優先されます。新規インストールの既定の場所は `~/.agent-native/apps` です。
+- `--catalog <file>` は `AGENT_NATIVE_MODS_CATALOG` より優先され、`install`、`search`、`info`、`add`、`update` のカタログ検索に使われます。指定がなければ、CLI はオンラインのインデックス、キャッシュ、同梱のカタログの順に試します。
+
+## アプリと検索 {#apps}
+
+| コマンド                         | 機能                                                                                                                                                                                       |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `list --apps`                    | CLI と Desktop でインストールしたアプリを一覧表示します。`--dir` を付けると指定フォルダー内の CLI のコピーだけを表示します。                                                               |
+| `install <app>`                  | カタログ ID または `owner/repo[@ref]` を指定してクローンします。[インストールオプション](/docs/mod-cli-install/#source)には `--dir`、`--no-setup`、`--desktop-base`、`--dock` があります。 |
+| `open <app>`                     | 登録済みのアプリをバックグラウンドで起動します。`--foreground` を付けるとターミナルに出力が表示され、**Ctrl+C** で停止できます。`--dir` でコピーを選びます。                               |
+| `shortcut add <app>`             | `~/Applications` に macOS 用ランチャーを作成します。`--dir` を指定できます。                                                                                                               |
+| `shortcut remove <app>`          | チェックアウトを残してランチャーを削除します。`--dir` を指定できます。                                                                                                                     |
+| `search [query]`, `find [query]` | ID、タイトル、概要、アプリ名を検索します。検索語を省くと一覧を表示します。`--repo` で絞り込めます。                                                                                        |
+| `info <ref>`                     | Store ID、ソース ID、ローカルパッケージ、GitHub 上の Mod の詳細を確認します。                                                                                                              |
+| `skills install`                 | [5 つのスキル](/docs/skills/#skills)をインストールします。`--agent <name>` でエージェントを選びます。`--yes` は確認を省き、`--global` がなければプロジェクトにインストールします。         |
+
+## スタックコマンド {#stack}
+
+`~/Projects/apps/excalidraw` にある[スタック](/docs/mod-cli-stack/)には `--repo excalidraw --dir ~/Projects/apps` を使います。クローン内では `--repo .` だけを使います。
+
+| コマンド              | 機能                                                                                                                                                                                     |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `add <ref>...`        | 1 つのアプリに 1～100 個の Mod を順に適用します。`--plan` で事前に手順を確認できます。                                                                                                   |
+| `list`, `status`      | 指定したチェックアウトまたは現在のチェックアウトのブランチ、コミット、Mod を表示します。Git の管理外で対象を指定しない場合や、`--dir` だけを指定した場合はインストール一覧を表示します。 |
+| `resolve <operation>` | `--verify` で[競合を解決](/docs/mod-cli-stack/#conflicts)し、`--commit` を付けて再実行します。                                                                                           |
+| `remove <id>...`      | インストール済みの Mod を ID で 1～100 個削除します。                                                                                                                                    |
+| `rollback`            | 新しいコミットで直前のスタック変更を取り消します。                                                                                                                                       |
+
+`add` には Store ID、ローカルパッケージのフォルダー、`owner/repo/path@ref`、[GitHub リンク](/docs/mod-cli-stack/#github)を指定できます。`--repo` を省くと、現在のチェックアウトを試す前に条件に合うインストール済みのコピーを探します。
+
+## Mod の作成 {#authoring}
+
+| コマンド                             | 機能                                                                                                                                                                         |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `diff`                               | `--base <ref>`（既定値は `HEAD`）に対する追跡対象ファイルの変更を出力します。                                                                                                |
+| `init <id>`                          | その差分を `.agent-native/mods/<id>` に保存します。同じ `--base` オプションを使えます。                                                                                      |
+| `validate [dir]`                     | パッケージを検証し、マニフェストとダイジェストを表示します。既定では現在のフォルダーを使います。                                                                             |
+| `publish [dir] --to owner/repo/path` | 指定したフォルダーまたは現在のフォルダーのパッケージを含むブランチを、確認なしでプッシュします。`--dry-run` で[事前にプレビューしてください](/docs/mod-cli-publish/#share)。 |
+
+## 更新の確認 {#updates}
+
+```bash
+npx an-mod@latest update --check
+npx an-mod@latest updates status
+```
+
+`update --check` は CLI でインストールしたアプリとその Store の Mod をカタログと比較します。使っていないアプリも対象です。未コミットの変更があるなどの理由でスキップしたコピーも報告します。更新は適用しません。
+
+`updates enable` は現地時間の毎日（`--daily`）または毎週月曜日（`--weekly`）の午前 10 時に更新を確認するよう設定します。インストール済みの Node ランタイムと CLI のコピーを使います。スケジューラーは `--scheduled` を渡し、まだ予定時刻に達していない確認を省きます。対象は過去 30 日間に CLI またはそのランチャーから開いたアプリに限られます。
+
+`updates status` はスケジュールを表示します。有効な間は、保存済みのレポートがあれば最新のものも表示します。頻度を変更する前や確認を停止するときは `updates disable` を実行します。
+
+## ロックファイルと Desktop {#lockfile}
+
+ロックファイル `.agent-native/mods.lock.json` はローカルの Mod ブランチに起点のコミットとパッチを記録します。`status` は各 Mod のソース、パッチのフィンガープリント、コミット、チェック項目を表示します。
+
+既定では `install` は元のプロジェクトを使います。`--desktop-base` を付けると、カタログに Desktop 用のパッチがあれば新しい CLI のコピーに適用します。Desktop のコピーには手を加えません。
+
+Desktop でインストールしたコピーを選ぶには `desktop:excalidraw` を使います。macOS では `open` で Desktop の既定のプロファイルでの起動を要求できます。対象に合う Store の Mod を 1 つ指定すると、`add` は `requires_desktop` とリンクを返します。Desktop で変更を完了してください。
+
+## 終了コード {#exit-codes}
+
+JSON の `state` も確認してください。計画の作成、起動要求、Desktop へのリンクの取得では、パッチを適用せずに `0` が返ることがあります。
+
+| コード | 状態                       | 次の手順                                                                                                     |
+| ------ | -------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `0`    | コマンドによって異なります | 結果を確認し、適用後に機能をテストします。                                                                   |
+| `1`    | `error`                    | Git のフェッチエラーなど、報告された問題を確認します。                                                       |
+| `2`    | `invalid`                  | 入力を修正するか、表示された制限を確認します。                                                               |
+| `3`    | `busy_or_stale`            | エラーを読みます。他のコマンドが実行中、コピーが複数ある、またはチェックアウトが変更された可能性があります。 |
+| `4`    | `needs_resolution`         | [保存されたファイルを修復](/docs/mod-cli-stack/#conflicts)し、検証してからコミットします。                   |
+
+## うまくいかないときは {#if-something-goes-wrong}
+
+- `Multiple installs of excalidraw` `npx an-mod@latest list --apps` を実行します。`--dir` で CLI のコピーを選ぶか、`desktop:excalidraw` を使います。
+- `Use --yes for noninteractive skills installation with --json` `--yes` を追加して `--agent` を指定します。対話形式で進めるには `--json` を省きます。
+- `Disable before changing frequency` 新しいスケジュールを有効にする前に `npx an-mod@latest updates disable` を実行します。

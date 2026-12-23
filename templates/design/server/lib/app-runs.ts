@@ -152,6 +152,21 @@ export function outcomeForResult(
   return "failed";
 }
 
+const FILE_WRITING_TOOLS = new Set(["Write", "Edit", "MultiEdit"]);
+
+function toolFilePath(content: unknown): string | undefined {
+  if (typeof content !== "string") return undefined;
+  try {
+    const input: unknown = JSON.parse(content);
+    return input && typeof input === "object" && "file_path" in input
+      ? str(input.file_path)
+      : undefined;
+  } catch {
+    // coercion-ok: the caller marks the run's files unknown when no path comes back
+    return undefined;
+  }
+}
+
 const TOOLS_THAT_NAME_EVERY_FILE_THEY_WRITE = new Set([
   "Read",
   "Write",
@@ -204,11 +219,14 @@ export async function runFusionAgent(
   args: SendArgs,
 ): Promise<SendFusionMessageResult> {
   const result = await sendWithRunLog(run, args);
-  if (result.completed) await markRunFinished(run.designId);
+  // An unconfirmed run may still have written files, and the preview only
+  // reloads on this stamp.
+  if (result.completed || result.unconfirmed || result.timedOut)
+    await markRunFinished(run.designId);
   return result;
 }
 
-async function markRunFinished(designId: string): Promise<void> {
+export async function markRunFinished(designId: string): Promise<void> {
   const at = new Date().toISOString();
   try {
     await mutateDesignData({
@@ -308,14 +326,52 @@ async function logFusionRun(
 
   const changed = new Set<string>();
   const unlistedTools = new Set<string>();
+  const writesAwaitingResult = new Map<string, string>();
+  const openTools: string[] = [];
+  let toolsSeen = 0;
   const onEvent = (step: Record<string, unknown>) => {
     if (step.type === "file" || step.type === "diff") {
       const filePath = str(step.filePath);
       if (filePath) changed.add(filePath);
     } else if (step.type === "tool") {
-      const tool = str(step.name);
-      if (!tool || !TOOLS_THAT_NAME_EVERY_FILE_THEY_WRITE.has(tool))
+      const tool = str(step.name) ?? str(step.toolName);
+      const key = str(step.id) ?? `unnumbered-${toolsSeen}`;
+      toolsSeen += 1;
+      openTools.push(key);
+      if (!tool || !TOOLS_THAT_NAME_EVERY_FILE_THEY_WRITE.has(tool)) {
         unlistedTools.add(tool ?? "unnamed");
+      } else if (FILE_WRITING_TOOLS.has(tool)) {
+        // Edit's file step is never streamed, so its input is the only place the path appears.
+        const filePath = toolFilePath(step.content);
+        if (filePath) writesAwaitingResult.set(key, filePath);
+        else unlistedTools.add(tool);
+      }
+    } else if (step.type === "tool_result") {
+      const readable =
+        typeof step.result === "object" &&
+        step.result !== null &&
+        !Array.isArray(step.result) &&
+        Object.keys(step.result).length > 0;
+      const result = (readable ? step.result : {}) as Record<string, unknown>;
+      const knownId = str(result.tool_use_id) ?? str(result.id);
+      // Same pairing as the Fusion feed: no id (or one never started) finishes the oldest open call.
+      const key =
+        knownId && openTools.includes(knownId) ? knownId : openTools[0];
+      if (key) openTools.splice(openTools.indexOf(key), 1);
+      const filePath = key ? writesAwaitingResult.get(key) : undefined;
+      if (key && filePath) {
+        writesAwaitingResult.delete(key);
+        const failed = result.is_error;
+        if (
+          readable &&
+          "content" in result &&
+          (failed === undefined || failed === false)
+        ) {
+          changed.add(filePath);
+        } else if (failed !== true) {
+          unlistedTools.add("unreadable tool result");
+        }
+      }
     }
     args.onEvent?.(step);
   };
@@ -343,7 +399,10 @@ async function logFusionRun(
   const recorded = await finishRun(id, run.buildBatchId, {
     outcome,
     summary: (result.response ?? result.error)?.slice(0, MAX_SUMMARY_LENGTH),
-    changedFiles: streamSeen && unlistedTools.size === 0 ? [...changed] : null,
+    changedFiles:
+      streamSeen && unlistedTools.size === 0 && writesAwaitingResult.size === 0
+        ? [...changed]
+        : null,
   });
   if (recorded) trackFinished(outcome);
   return result;

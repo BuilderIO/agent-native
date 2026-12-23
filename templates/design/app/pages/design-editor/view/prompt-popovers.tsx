@@ -2,7 +2,6 @@ import {
   actionErrorCode,
   actionErrorMessage,
 } from "@agent-native/core/client/hooks";
-import { type PromptComposerSubmitOptions } from "@agent-native/toolkit/app/chat/composer/index";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { InvalidCanvasDimensionsError } from "@shared/canvas-dimensions";
 import { getOverviewScreenFileIds } from "@shared/design-files";
@@ -11,9 +10,14 @@ import { HistoryPanel } from "@/components/design/editor/HistoryPanel";
 import { MakeRealDialog } from "@/components/design/editor/MakeRealDialog";
 import { SaveTemplateDialog } from "@/components/design/editor/SaveTemplateDialog";
 import PromptPopover, {
+  type DesignSubmitOptions,
   type UploadedFile,
 } from "@/components/editor/PromptDialog";
 import { getDesignHostChannel } from "@/host/design-host-channel";
+import {
+  attachmentOnlyDirectives,
+  resolveAttachmentOnlyGenerationPrompt,
+} from "@/lib/attachment-only-generation";
 import { figmaReferenceDirectives } from "@/lib/figma-attachment";
 import { patchPendingGeneration } from "@/lib/pending-generation";
 
@@ -98,6 +102,7 @@ export function renderPromptPopovers({
     <>
       <PromptPopover
         scopeDraftsToOrg={isSignedIn}
+        showDesignControls={!isBuilderDesignEmbed && canEditDesign}
         open={showPrompt}
         onOpenChange={handlePromptOpenChange}
         requireAgentEngine
@@ -106,11 +111,18 @@ export function renderPromptPopovers({
         onSubmit={async (
           prompt: string,
           files: UploadedFile[],
-          options: PromptComposerSubmitOptions,
+          options: DesignSubmitOptions,
         ) => {
           const images = imageAttachmentsFromUploadedFiles(files);
+          const fileContext = formatUploadedFileContext(files);
+          const { attachmentOnly, message, directivePrompt } =
+            resolveAttachmentOnlyGenerationPrompt(prompt, files);
           if (isBuilderDesignEmbed) {
-            const data = builderDesignEmbedSubmitData(prompt, images);
+            const data = builderDesignEmbedSubmitData(
+              message,
+              images,
+              fileContext,
+            );
             getDesignHostChannel().send({
               type: "agentNative.submitChat",
               data,
@@ -123,19 +135,36 @@ export function renderPromptPopovers({
           if (outputBaselineFiles === undefined) {
             throw new Error(t("promptDialog.failedToSubmitPrompt"));
           }
-          const fileContext = formatUploadedFileContext(files);
           const hasReferenceImages = images.length > 0;
           const shouldExploreVariants =
-            !hasReferenceImages && promptRequestsVariantExploration(prompt);
+            !attachmentOnly &&
+            !hasReferenceImages &&
+            promptRequestsVariantExploration(directivePrompt);
           const shouldSkipQuestions =
-            shouldExploreVariants || hasReferenceImages;
+            attachmentOnly ||
+            shouldExploreVariants ||
+            hasReferenceImages ||
+            design.skipIntakeQuestions !== false;
           let generationDirectives: string[];
           try {
             generationDirectives = shouldExploreVariants
-              ? designVariantGenerationDirectives(id, prompt)
+              ? designVariantGenerationDirectives(
+                  id,
+                  directivePrompt,
+                  options.designOptions,
+                )
               : shouldSkipQuestions
-                ? designGenerationDirectives(id, images.length, prompt)
-                : designIntakeQuestionDirectives(id, images.length, prompt);
+                ? designGenerationDirectives(
+                    id,
+                    images.length,
+                    directivePrompt,
+                    options.designOptions,
+                  )
+                : designIntakeQuestionDirectives(
+                    id,
+                    images.length,
+                    directivePrompt,
+                  );
           } catch (error) {
             if (!(error instanceof InvalidCanvasDimensionsError)) throw error;
             const issue = t("designEditor.invalidCanvasDimensions");
@@ -143,11 +172,15 @@ export function renderPromptPopovers({
             throw new Error(issue);
           }
           const context = [
-            `The user has design "${id}" (title: "${design.title}") open and wants to fill it with design files.`,
-            `User request: "${prompt}"`,
+            attachmentOnly
+              ? `The user has design "${id}" (title: "${design.title}") open.`
+              : `The user has design "${id}" (title: "${design.title}") open and wants to fill it with design files.`,
+            ...(attachmentOnly ? [] : [`User request: "${prompt}"`]),
             fileContext,
             "",
-            ...generationDirectives,
+            ...(attachmentOnly
+              ? attachmentOnlyDirectives(generationDirectives)
+              : generationDirectives),
             ...figmaReferenceDirectives(options.contextItems),
           ].join("\n");
           clearGenerationCompleteTimer();
@@ -158,29 +191,34 @@ export function renderPromptPopovers({
             effort: options.effort,
           };
           const startedAt = Date.now();
-          const { attachments: _composerAttachments, ...agentOptions } =
-            options;
+          const {
+            attachments: _composerAttachments,
+            designOptions,
+            ...agentOptions
+          } = options;
           patchPendingGeneration(id, {
-            prompt,
+            prompt: message,
             files,
             title: design.title,
             ...options,
+            designOptions,
             attempt: 1,
             startedAt,
             outputBaselineFiles,
           });
           setHasPendingGeneration(true);
-          const runTabId = agentSubmit(prompt, context, {
+          const runTabId = agentSubmit(message, context, {
             ...agentOptions,
             newTab: true,
             images,
           });
           setGenerationChatTabId(runTabId);
           patchPendingGeneration(id, {
-            prompt,
+            prompt: message,
             files,
             title: design.title,
             ...options,
+            designOptions,
             runTabId,
             attempt: 1,
             startedAt,

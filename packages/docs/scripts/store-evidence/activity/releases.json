@@ -1,0 +1,687 @@
+{
+  "Ableton Live": {
+    "source": "https://www.ableton.com/en/release-notes/live-12/",
+    "counted": 12,
+    "released": 10
+  },
+  "Adobe Acrobat": {
+    "counted": 12,
+    "released": 0,
+    "unknown": 12
+  },
+  "Adobe After Effects": {
+    "counted": 12,
+    "released": 0,
+    "unknown": 12
+  },
+  "Adobe Audition": {
+    "counted": 12,
+    "released": 0,
+    "unknown": 12
+  },
+  "Adobe Illustrator": {
+    "source": "https://helpx.adobe.com/illustrator/release-notes.html",
+    "counted": 12,
+    "released": 9
+  },
+  "Adobe InDesign": {
+    "source": "https://helpx.adobe.com/indesign/release-notes.html",
+    "counted": 12,
+    "released": 10
+  },
+  "Adobe Lightroom": {
+    "source": "https://apps.apple.com/us/app/adobe-lightroom-photo-editor/id1451544217?mt=12",
+    "counted": 12,
+    "released": 9
+  },
+  "AFFiNE": {
+    "source": "https://github.com/toeverything/AFFiNE/releases",
+    "counted": 12,
+    "released": 8
+  },
+  "Agent-Native Clips": {
+    "source": "https://github.com/BuilderIO/agent-native/tree/main/templates/clips/changelog",
+    "first": "2026-04-17",
+    "counted": 7,
+    "released": 6
+  },
+  "Agent-Native Design": {
+    "source": "https://github.com/BuilderIO/agent-native/tree/main/templates/design/changelog",
+    "first": "2026-04-27",
+    "counted": 7,
+    "released": 6
+  },
+  "Amplitude": {
+    "source": "https://amplitude.com/releases",
+    "counted": 12,
+    "released": 12
+  },
+  "AppFlowy": {
+    "source": "https://github.com/AppFlowy-IO/AppFlowy/releases",
+    "counted": 12,
+    "released": 12
+  },
+  "Apple Notes": {
+    "source": "https://support.apple.com/en-us/100100",
+    "counted": 12,
+    "released": 11
+  },
+  "Arc": {
+    "source": "https://arc.net/",
+    "counted": 12,
+    "released": 0,
+    "unknown": 12
+  },
+  "ArmorPaint": {
+    "source": "https://github.com/armory3d/armory/tags",
+    "counted": 12,
+    "released": 2
+  },
+  "Audacity": {
+    "source": "https://github.com/audacity/audacity/releases",
+    "counted": 12,
+    "released": 4
+  },
+  "AutoCAD": {
+    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-ReleaseNotes/files/autocad_2026_updates/AUTOCAD_2026_1_1_FIXED_ISSUES.html",
+    "counted": 12,
+    "released": 5
+  },
+  "Brave": {
+    "source": "https://github.com/brave/brave-browser/releases",
+    "counted": 12,
+    "released": 12
+  },
+  "CADCraft": {
+    "source": "https://github.com/storytold/cadcraft/releases",
+    "first": "2026-10-08",
+    "counted": 1,
+    "released": 1
+  },
+  "CapCut": {
+    "source": "https://apps.apple.com/us/app/capcut-video-photo-editor/id1500855883",
+    "counted": 12,
+    "released": 5,
+    "unknown": 7
+  },
+  "ChatGPT": {
+    "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "counted": 12,
+    "released": 12
+  },
+  "Claude Code": {
+    "source": "https://github.com/anthropics/claude-code/releases",
+    "counted": 12,
+    "released": 12
+  },
+  "ComfyUI": {
+    "source": "https://github.com/Comfy-Org/ComfyUI/releases",
+    "counted": 12,
+    "released": 12
+  },
+  "Compositor": {
+    "source": "https://github.com/robbietilton/Compositor/releases",
+    "first": "2026-09-16",
+    "counted": 2,
+    "released": 2
+  },
+  "Conductor": {
+    "source": "https://www.conductor.build/changelog",
+    "counted": 12,
+    "released": 12
+  },
+  "Cursor": {
+    "source": "https://cursor.com/changelog",
+    "counted": 12,
+    "released": 12
+  },
+  "DataGrip": {
+    "source": "https://www.jetbrains.com/datagrip/download/other.html",
+    "counted": 12,
+    "released": 11
+  },
+  "dbdiagram.io": {
+    "source": "https://docs.dbdiagram.io/release-notes/",
+    "counted": 12,
+    "released": 9
+  },
+  "DBeaver": {
+    "source": "https://github.com/dbeaver/dbeaver/releases",
+    "counted": 12,
+    "released": 12
+  },
+  "DeckCraft": {
+    "source": "https://github.com/storytold/deckcraft/releases",
+    "first": "2026-10-08",
+    "counted": 1,
+    "released": 1
+  },
+  "DesignCraft": {
+    "source": "https://github.com/storytold/designcraft/releases",
+    "first": "2026-10-02",
+    "counted": 1,
+    "released": 1
+  },
+  "drawDB": {
+    "source": "https://github.com/drawdb-io/drawdb/releases",
+    "first": "2024-04-09",
+    "counted": 12,
+    "released": 5
+  },
+  "Dropbox": {
+    "source": "https://www.dropbox.com/release-notes",
+    "counted": 12,
+    "released": 11,
+    "unknown": 1
+  },
+  "EffectCraft": {
+    "source": "https://github.com/storytold/effectcraft/releases",
+    "first": "2026-10-02",
+    "counted": 1,
+    "released": 1
+  },
+  "Excalidraw": {
+    "source": "https://github.com/excalidraw/excalidraw/releases",
+    "counted": 0,
+    "released": 0,
+    "unversioned": true
+  },
+  "FigCraft": {
+    "source": "https://github.com/storytold/figcraft/releases",
+    "first": "2026-10-10",
+    "counted": 1,
+    "released": 1
+  },
+  "Figma": {
+    "source": "https://www.figma.com/release-notes/feed/feed.json",
+    "counted": 12,
+    "released": 12
+  },
+  "FilmCraft": {
+    "source": "https://github.com/storytold/filmcraft/releases",
+    "first": "2026-10-02",
+    "counted": 1,
+    "released": 1
+  },
+  "Final Cut Pro": {
+    "source": "https://apps.apple.com/us/app/final-cut-pro/id424389933",
+    "counted": 12,
+    "released": 5
+  },
+  "Finder": {
+    "source": "https://support.apple.com/en-us/100100",
+    "counted": 12,
+    "released": 11
+  },
+  "FreeCAD": {
+    "source": "https://github.com/FreeCAD/FreeCAD/releases",
+    "counted": 12,
+    "released": 4
+  },
+  "GenOffice Docs": {
+    "source": "https://github.com/genspark-ai/genoffice/releases",
+    "first": "2026-08-02",
+    "counted": 3,
+    "released": 3
+  },
+  "GenOffice Sheets": {
+    "source": "https://github.com/genspark-ai/genoffice/releases",
+    "first": "2026-08-02",
+    "counted": 3,
+    "released": 3
+  },
+  "Ghostty": {
+    "source": "https://ghostty.org/docs/install/release-notes",
+    "counted": 12,
+    "released": 2
+  },
+  "Gmail": {
+    "source": "https://workspaceupdates.googleblog.com/",
+    "counted": 12,
+    "released": 12
+  },
+  "Google Calendar": {
+    "source": "https://workspaceupdates.googleblog.com/",
+    "counted": 12,
+    "released": 9,
+    "unknown": 3
+  },
+  "Google Chrome": {
+    "source": "https://chromereleases.googleblog.com/",
+    "counted": 12,
+    "released": 12
+  },
+  "Google Docs": {
+    "source": "https://workspaceupdates.googleblog.com/",
+    "counted": 12,
+    "released": 9,
+    "unknown": 3
+  },
+  "Google Photos": {
+    "source": "https://apps.apple.com/us/app/id962194608",
+    "counted": 12,
+    "released": 6,
+    "unknown": 6
+  },
+  "Google Sheets": {
+    "source": "https://workspaceupdates.googleblog.com/",
+    "counted": 12,
+    "released": 10,
+    "unknown": 2
+  },
+  "Graphviz Online": {
+    "source": "https://github.com/dreampuf/GraphvizOnline/releases",
+    "counted": 0,
+    "released": 0,
+    "unversioned": true
+  },
+  "GridCraft": {
+    "source": "https://github.com/storytold/gridcraft/releases",
+    "first": "2026-10-08",
+    "counted": 1,
+    "released": 1
+  },
+  "Helio": {
+    "source": "https://github.com/helio-fm/helio-sequencer/releases",
+    "counted": 12,
+    "released": 2
+  },
+  "HyperFrames": {
+    "source": "https://github.com/heygen-com/hyperframes/releases",
+    "first": "2026-03-23",
+    "counted": 8,
+    "released": 8
+  },
+  "Immich": {
+    "source": "https://github.com/immich-app/immich/releases",
+    "counted": 12,
+    "released": 9
+  },
+  "Kdenlive": {
+    "source": "https://apps.kde.org/kdenlive/",
+    "counted": 12,
+    "released": 12
+  },
+  "LibreCAD": {
+    "source": "https://github.com/LibreCAD/LibreCAD/tags",
+    "counted": 12,
+    "released": 4
+  },
+  "LibreOffice Calc": {
+    "source": "https://blog.documentfoundation.org/blog/category/announcements/",
+    "counted": 12,
+    "released": 11
+  },
+  "LibreOffice Writer": {
+    "source": "https://blog.documentfoundation.org/blog/category/announcements/",
+    "counted": 12,
+    "released": 11
+  },
+  "LightCraft": {
+    "source": "https://github.com/storytold/lightcraft/releases",
+    "first": "2026-10-02",
+    "counted": 1,
+    "released": 1
+  },
+  "Loom": {
+    "source": "https://loomreleases.atlassian.com/",
+    "counted": 12,
+    "released": 8,
+    "unknown": 4
+  },
+  "Lucidchart": {
+    "source": "https://community.lucid.co/product-updates",
+    "counted": 12,
+    "released": 11
+  },
+  "MailCraft": {
+    "source": "https://github.com/UCSLabs/mailcraft/releases",
+    "first": "2026-10-12",
+    "counted": 1,
+    "released": 1
+  },
+  "Manus": {
+    "source": "https://manus.im/blog",
+    "counted": 12,
+    "released": 12
+  },
+  "MarkText": {
+    "source": "https://github.com/marktext/marktext/releases",
+    "counted": 12,
+    "released": 3
+  },
+  "MaterialCraft": {
+    "source": "https://github.com/storytold/materialcraft/releases",
+    "first": "2026-11-03",
+    "counted": 0,
+    "released": 0
+  },
+  "Material Maker": {
+    "source": "https://github.com/RodZill4/material-maker/tags",
+    "counted": 12,
+    "released": 5
+  },
+  "Memos": {
+    "source": "https://github.com/usememos/memos/releases",
+    "counted": 12,
+    "released": 9
+  },
+  "Mermaid Live Editor": {
+    "source": "https://github.com/mermaid-js/mermaid-live-editor/releases",
+    "counted": 0,
+    "released": 0,
+    "unversioned": true
+  },
+  "Microsoft Excel": {
+    "source": "https://learn.microsoft.com/en-us/officeupdates/release-notes-office-for-mac",
+    "counted": 12,
+    "released": 12
+  },
+  "Microsoft OneNote": {
+    "source": "https://learn.microsoft.com/en-us/officeupdates/release-notes-office-for-mac",
+    "counted": 12,
+    "released": 12
+  },
+  "Microsoft Outlook": {
+    "source": "https://learn.microsoft.com/en-us/officeupdates/release-notes-office-for-mac",
+    "counted": 12,
+    "released": 12
+  },
+  "Microsoft PowerPoint": {
+    "source": "https://learn.microsoft.com/en-us/officeupdates/release-notes-office-for-mac",
+    "counted": 12,
+    "released": 12
+  },
+  "Microsoft Word": {
+    "source": "https://learn.microsoft.com/en-us/officeupdates/release-notes-office-for-mac",
+    "counted": 12,
+    "released": 12
+  },
+  "Midjourney": {
+    "source": "https://www.midjourney.com/release-notes",
+    "counted": 12,
+    "released": 0,
+    "unknown": 12
+  },
+  "Miro": {
+    "source": "https://miro.com/whats-new/",
+    "counted": 12,
+    "released": 12
+  },
+  "MuseScore Studio": {
+    "source": "https://github.com/musescore/MuseScore/releases",
+    "counted": 12,
+    "released": 7
+  },
+  "NoteCraft": {
+    "source": "https://github.com/AlienTechSoftware/notecraft/releases",
+    "first": "2026-10-23",
+    "counted": 1,
+    "released": 1
+  },
+  "Notion": {
+    "source": "https://www.notion.com/releases",
+    "counted": 12,
+    "released": 11,
+    "unknown": 1
+  },
+  "OmniGraffle": {
+    "source": "https://www.omnigroup.com/releasenotes/omnigraffle",
+    "counted": 12,
+    "released": 4
+  },
+  "ONLYOFFICE": {
+    "source": "https://github.com/ONLYOFFICE/DesktopEditors/releases",
+    "counted": 12,
+    "released": 5
+  },
+  "Open Slide": {
+    "source": "https://github.com/open-slide/open-slide/releases",
+    "first": "2026-05-02",
+    "counted": 6,
+    "released": 6
+  },
+  "Open WebUI": {
+    "source": "https://github.com/open-webui/open-webui/releases",
+    "counted": 12,
+    "released": 12
+  },
+  "OpenClaw": {
+    "source": "https://github.com/openclaw/openclaw/releases",
+    "counted": 12,
+    "released": 12
+  },
+  "OpenCode": {
+    "source": "https://github.com/anomalyco/opencode/releases",
+    "counted": 12,
+    "released": 12
+  },
+  "openDAW": {
+    "source": "https://github.com/andremichelle/openDAW/tags",
+    "counted": 0,
+    "released": 0,
+    "unversioned": true
+  },
+  "OpenPencil": {
+    "source": "https://github.com/open-pencil/open-pencil/releases",
+    "first": "2026-03-01",
+    "counted": 9,
+    "released": 7
+  },
+  "PdfCraft": {
+    "source": "https://github.com/storytold/pdfcraft/releases",
+    "first": "2026-10-02",
+    "counted": 1,
+    "released": 1
+  },
+  "PhotoCraft": {
+    "source": "https://github.com/storytold/photocraft/releases",
+    "first": "2026-10-02",
+    "counted": 1,
+    "released": 1
+  },
+  "Photoshop": {
+    "source": "https://community.adobe.com/announcements-710",
+    "counted": 12,
+    "released": 11
+  },
+  "Pitch": {
+    "source": "https://pitch.com/whats-new",
+    "counted": 12,
+    "released": 12
+  },
+  "Pixelmator Pro": {
+    "source": "https://apps.apple.com/us/app/pixelmator-pro/id1289583905",
+    "counted": 12,
+    "released": 5
+  },
+  "PostHog": {
+    "source": "https://posthog.com/changelog",
+    "counted": 12,
+    "released": 12
+  },
+  "Premiere Pro": {
+    "counted": 12,
+    "released": 0,
+    "unknown": 12
+  },
+  "QCAD Community": {
+    "source": "https://qcad.org/en/changelog/",
+    "counted": 12,
+    "released": 8
+  },
+  "RustyFiles": {
+    "source": "https://github.com/gelenmedya/rustyfiles/releases",
+    "first": "2026-11-08",
+    "counted": 0,
+    "released": 0
+  },
+  "Shotcut": {
+    "source": "https://github.com/mltframework/shotcut/releases",
+    "counted": 12,
+    "released": 8
+  },
+  "Sibelius": {
+    "source": "https://www.avid.com/resource-center/sibelius-december-2025-release",
+    "counted": 12,
+    "released": 0,
+    "unknown": 12
+  },
+  "SolidCraft": {
+    "source": "https://github.com/tangency-labs/solidcraft/releases",
+    "first": "2026-10-09",
+    "counted": 1,
+    "released": 1
+  },
+  "SOLIDWORKS": {
+    "source": "https://www.solidworks.com/sw/support/CustomerBulletins.html?atime=365",
+    "counted": 12,
+    "released": 0,
+    "unknown": 12
+  },
+  "SoundCraft": {
+    "source": "https://github.com/storytold/soundcraft/releases",
+    "first": "2026-10-08",
+    "counted": 1,
+    "released": 1
+  },
+  "Squoosh": {
+    "source": "https://github.com/GoogleChromeLabs/squoosh/releases",
+    "counted": 12,
+    "released": 0
+  },
+  "StackEdit": {
+    "source": "https://github.com/benweet/stackedit/releases",
+    "counted": 12,
+    "released": 0
+  },
+  "Substance 3D Designer": {
+    "source": "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/release-notes/all-changes",
+    "counted": 12,
+    "released": 10
+  },
+  "Substance 3D Painter": {
+    "source": "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/release-notes/all-changes",
+    "counted": 12,
+    "released": 11
+  },
+  "Super Productivity": {
+    "source": "https://github.com/super-productivity/super-productivity/releases",
+    "counted": 12,
+    "released": 12
+  },
+  "Superhuman": {
+    "source": "https://superhuman.com/products/whats-new",
+    "counted": 12,
+    "released": 8,
+    "unknown": 4
+  },
+  "SVG-Edit": {
+    "source": "https://www.npmjs.com/package/svgedit?activeTab=versions",
+    "counted": 12,
+    "released": 3
+  },
+  "Syncthing": {
+    "source": "https://github.com/syncthing/syncthing/releases",
+    "counted": 12,
+    "released": 11
+  },
+  "T3 Code": {
+    "source": "https://github.com/pingdotgg/t3code/releases",
+    "first": "2026-03-07",
+    "counted": 8,
+    "released": 8
+  },
+  "TablePlus": {
+    "source": "https://tableplus.com/osx/changelog",
+    "counted": 12,
+    "released": 12
+  },
+  "TextureCraft": {
+    "source": "https://github.com/storytold/texturecraft/releases",
+    "first": "2026-10-24",
+    "counted": 1,
+    "released": 1
+  },
+  "TinyPNG": {
+    "source": "https://tinypng.com/blog",
+    "counted": 0,
+    "released": 0,
+    "unversioned": true
+  },
+  "tldraw": {
+    "source": "https://tldraw.dev/releases",
+    "counted": 0,
+    "released": 0,
+    "unversioned": true
+  },
+  "Todoist": {
+    "source": "https://todoist.com/changelog",
+    "counted": 12,
+    "released": 12
+  },
+  "Typora": {
+    "source": "https://typora.io/releases/stable.html",
+    "counted": 12,
+    "released": 0,
+    "unknown": 12
+  },
+  "Univer Sheets": {
+    "source": "https://github.com/dream-num/univer/releases",
+    "counted": 12,
+    "released": 10
+  },
+  "VectorCraft": {
+    "source": "https://github.com/storytold/vectorcraft/releases",
+    "first": "2026-10-02",
+    "counted": 1,
+    "released": 1
+  },
+  "Vikunja": {
+    "source": "https://github.com/go-vikunja/vikunja/releases",
+    "counted": 12,
+    "released": 8
+  },
+  "VS Code": {
+    "source": "https://github.com/microsoft/vscode/releases",
+    "counted": 12,
+    "released": 12
+  },
+  "VS Code (OSS)": {
+    "source": "https://github.com/coder/code-server/releases",
+    "counted": 12,
+    "released": 12
+  },
+  "Warp": {
+    "source": "https://docs.warp.dev/changelog/",
+    "counted": 12,
+    "released": 12
+  },
+  "WordCraft": {
+    "source": "https://github.com/storytold/wordcraft/releases",
+    "first": "2026-10-07",
+    "counted": 1,
+    "released": 1
+  },
+  "Zed": {
+    "source": "https://github.com/zed-industries/zed/releases",
+    "counted": 12,
+    "released": 12
+  },
+  "Zen": {
+    "source": "https://github.com/zen-browser/desktop/releases",
+    "counted": 12,
+    "released": 12
+  },
+  "Concat": {
+    "source": "https://github.com/jub0t/Concat/releases",
+    "first": "2026-08-27",
+    "counted": 3,
+    "released": 3
+  },
+  "Zettlr": {
+    "source": "https://github.com/Zettlr/Zettlr/releases",
+    "counted": 12,
+    "released": 11
+  }
+}

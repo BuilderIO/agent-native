@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "kind": "source",
+  "id": "vscode-canvas",
+  "app": "vscode",
+  "title": "Canvas",
+  "summary": "Turn open VS Code tabs into editable cards connected by their imports.",
+  "description": "Press Control-Command-M on Mac or Ctrl+Alt+Space elsewhere to see your files together. Open a definition beside its caller, then press the shortcut again to return to tabs.",
+  "author": "Agent-Native",
+  "defaultOn": false,
+  "version": 1,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-2.png",
+  "screenshots": ["assets/preview-1.png", "assets/preview-2.png"],
+  "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "target": {
+    "repo": "microsoft/vscode",
+    "subdir": "."
+  },
+  "metadata": {
+    "intent": "Show the open files as live editors on a zoomable canvas and put them back in their tabs on leaving.",
+    "checks": [
+      {
+        "file": "src/vs/workbench/contrib/editorCanvas/browser/editorCanvas.contribution.ts",
+        "includes": "workbench.action.toggleEditorCanvas"
+      },
+      {
+        "file": "src/vs/workbench/workbench.common.main.ts",
+        "includes": "editorCanvas.contribution.js"
+      }
+    ]
+  }
+}

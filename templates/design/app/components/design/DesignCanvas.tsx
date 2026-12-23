@@ -136,6 +136,7 @@ import { animateReviewReveal } from "./canvas-interactions/review-reveal";
 import { ANIMATION_PAUSE_BRIDGE_SCRIPT } from "./design-canvas/animation-pause";
 import {
   canvasImageBootstrapMarkup,
+  canvasImageProxyOrigin,
   withCanvasImageBootstrap,
   withCanvasRenderSources,
 } from "./design-canvas/canvas-image-sources";
@@ -152,6 +153,7 @@ import {
 import {
   isComputedStyleMap,
   isElementInfoPayload,
+  isSelectionElementInfoPayload,
   parseRuntimeSnapshotHtml,
 } from "./design-canvas/element-payload";
 import {
@@ -4143,7 +4145,7 @@ export function DesignCanvas({
           allowedOrigins: canvasBridgeAllowedOrigins,
         });
       if (trustedRuntimeVerificationFrame) {
-        restoreCanvasImageUrlsInMessage(e.data, window.location.origin);
+        restoreCanvasImageUrlsInMessage(e.data, canvasImageProxyOrigin());
         if (e.data?.type === "agent-native:runtime-layer-snapshot-error") {
           onRuntimeStructureInsertRejected?.(
             e.data.payload?.reason === "snapshot-too-large"
@@ -4205,7 +4207,7 @@ export function DesignCanvas({
       if (!trusted) {
         return;
       }
-      restoreCanvasImageUrlsInMessage(e.data, window.location.origin);
+      restoreCanvasImageUrlsInMessage(e.data, canvasImageProxyOrigin());
       // The live route ref, onRoutePathChange and every stored routePath compare
       // against this one key-free value; stripping the bridge key anywhere
       // later would make keyed frames drop pending style, text and rename replays.
@@ -4821,6 +4823,24 @@ export function DesignCanvas({
         return;
       }
       if (e.data.type === "element-select") {
+        if (!isSelectionElementInfoPayload(e.data.payload)) {
+          // A malformed mirror reply must not trigger another echo.
+          if (!e.data.hostEcho) {
+            const selector = selectedSelectorRef.current;
+            iframeRef.current?.contentWindow?.postMessage(
+              selector
+                ? {
+                    type: "select-element",
+                    selector,
+                    selectorCandidates: selectedSelectorCandidatesRef.current,
+                    mirror: true,
+                  }
+                : { type: "clear-selection" },
+              e.origin === "null" ? "*" : e.origin,
+            );
+          }
+          return;
+        }
         if (e.data.hostEcho === true && !selectedSelectorRef.current) return;
         const generation = e.data.selectionGeneration;
         iframePointerSelectionGenerationRef.current =
@@ -4880,14 +4900,16 @@ export function DesignCanvas({
         e.data.type === "agent-native:layer-marquee-selection" ||
         e.data.type === "element-marquee-select"
       ) {
-        onElementMarqueeSelect?.(
-          Array.isArray(e.data.payload) ? e.data.payload : [],
-          e.data.intent,
-        );
+        if (!Array.isArray(e.data.payload)) return;
+        const validHits = e.data.payload.filter(isSelectionElementInfoPayload);
+        if (validHits.length || e.data.payload.length === 0)
+          onElementMarqueeSelect?.(validHits, e.data.intent);
         return;
       }
       if (e.data.type === "element-hover") {
-        onElementHover(e.data.payload);
+        if (e.data.payload === null || isElementInfoPayload(e.data.payload)) {
+          onElementHover(e.data.payload);
+        }
       }
       if (e.data.type === "agent-native:editor-drag-state") {
         onEditorDragStateChange?.({
@@ -5708,14 +5730,14 @@ export function DesignCanvas({
       if (e.data.type === "frame-label-rename") {
         if (
           typeof e.data.name === "string" &&
-          e.data.payload &&
-          typeof e.data.payload === "object"
+          isElementInfoPayload(e.data.payload)
         ) {
           onFrameLabelRename?.(e.data.payload, e.data.name);
         }
         return;
       }
       if (e.data.type === "element-dblclick-text") {
+        if (!isSelectionElementInfoPayload(e.data.payload)) return;
         onElementDblClickText?.(e.data.payload);
         return;
       }
@@ -5767,6 +5789,11 @@ export function DesignCanvas({
         return;
       }
       if (e.data.type === "element-contextmenu") {
+        if (
+          e.data.payload != null &&
+          !isSelectionElementInfoPayload(e.data.payload)
+        )
+          return;
         const clientX = Number(e.data.clientX);
         const clientY = Number(e.data.clientY);
         if (Number.isFinite(clientX) && Number.isFinite(clientY)) {

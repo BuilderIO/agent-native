@@ -1,3 +1,4 @@
+import { H3, setCookie } from "h3";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -77,6 +78,7 @@ function createEvent(pathname: string, method = "GET", init: RequestInit = {}) {
   return {
     url: new URL(url),
     req: new Request(url, { method, ...init }),
+    res: { headers: new Headers() },
   };
 }
 
@@ -620,6 +622,33 @@ describe("createH3SSRHandler", () => {
     expectDefaultSsrCacheHeaders(response);
     expect(response.headers.get("set-cookie")).toBeNull();
     expect(response.headers.get("vary")).toBe("Accept-Encoding");
+  });
+
+  it("never marks a page shared-cacheable while it carries a cookie staged by earlier middleware", async () => {
+    mocks.requestHandler.mockResolvedValueOnce(
+      new Response("<html><head></head><body>ok</body></html>", {
+        headers: { "content-type": "text/html; charset=utf-8" },
+      }),
+    );
+    const app = new H3();
+    app.use((event, next) => {
+      setCookie(event, "an_session", "viewer-session-token", { path: "/" });
+      return next();
+    });
+    app.all(
+      "/**",
+      createH3SSRHandler(() => ({})),
+    );
+
+    const response = await app.fetch(new Request("http://example.test/fleet"));
+
+    expect(response.headers.getSetCookie()).toEqual([
+      "an_session=viewer-session-token; Path=/",
+    ]);
+    for (const [name, value] of Object.entries(DISABLED_SSR_CACHE_HEADERS)) {
+      expect(response.headers.get(name)).toBe(value);
+    }
+    expect(response.headers.get("netlify-vary")).toBeNull();
   });
 
   it("strips credential headers before React Router renders the public shell", async () => {

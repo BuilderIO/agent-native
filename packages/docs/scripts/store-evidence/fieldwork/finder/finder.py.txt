@@ -1,0 +1,25 @@
+from rust import *
+for i in range(1,4):
+ d=Path('finder')/f'Run{i}'
+ d.mkdir(parents=True,exist_ok=True)
+ src=d/f'Sample{i}';dst=d/f'Sample{i} copy'
+ def call(op):
+  return subprocess.check_output(['osascript','evidence/finder.applescript',str(d.absolute()),str(i),op],text=True).strip().splitlines()
+ for op in ['create','rename','duplicate','search']:
+  result=call(op)
+  if op=='create':assert (d/'New folder').is_dir()
+  if op=='rename':
+   assert src.is_dir() and not (d/'New folder').exists()
+   seed(src,i)
+  if op=='duplicate':
+   verify(src,i);verify(dst,i)
+   assert all(not p.samefile(dst/p.name) for p in src.glob('*.bin'))
+  if op=='search':
+   assert sorted(result[1:])==sorted(str((p/f'Probe{i}-07.bin').absolute()) for p in (src,dst)),result
+   print('verified', [str(Path(p).relative_to(d.absolute())) for p in result[1:]])
+  save('Finder',i,op,float(result[0])/1000)
+ window=str(int(call('window')[0]))
+ try:
+  time.sleep(.8)
+  subprocess.run(['screencapture','-x','-o','-l',window,f'finder-{i}.png'],check=True)
+ finally: subprocess.run(['osascript','-e',f'tell application "Finder" to close Finder window id {window}'],check=True)

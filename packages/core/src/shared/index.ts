@@ -24,6 +24,10 @@ export {
 } from "./agent-selection.js";
 export { agentEnv, type EnvVar } from "./agent-env.js";
 export {
+  ATTACHMENT_ONLY_MESSAGE,
+  isAttachmentOnlyMessage,
+} from "./attachment-only-message.js";
+export {
   ACTION_BROWSER_PERSIST_ALLOW,
   ACTION_BROWSER_PERSIST_HEADER,
 } from "./action-browser-persist.js";
@@ -96,24 +100,16 @@ export {
   ANALYTICS_CAPTURE_MAX_TIME_RANGE_DAYS,
   ANALYTICS_CAPTURE_PANEL_TYPES,
   ANALYTICS_CAPTURE_SOURCES,
-  ANALYTICS_PANEL_ROWS_MAX_CELL_TEXT,
-  ANALYTICS_PANEL_ROWS_MAX_COLUMNS,
-  ANALYTICS_PANEL_ROWS_MAX_OFFSET,
-  ANALYTICS_PANEL_ROWS_MAX_PAGE,
   analyticsCaptureCellSchema,
   analyticsCaptureChartConfigSchema,
   analyticsCaptureEventSchema,
   analyticsCaptureRecords,
   analyticsPanelCaptureRequestSchema,
   analyticsPanelCaptureSchema,
-  analyticsPanelRowCellSchema,
-  analyticsPanelRowsRequestSchema,
-  analyticsPanelRowsSchema,
   analyticsPanelStatusRequestSchema,
   analyticsPanelStatusSchema,
   parseAnalyticsPanelLink,
   type AnalyticsCaptureCell,
-  type AnalyticsPanelRowCell,
   type AnalyticsCaptureChartConfig,
   type AnalyticsCaptureChartType,
   type AnalyticsCaptureEvent,
@@ -121,8 +117,6 @@ export {
   type AnalyticsCaptureSource,
   type AnalyticsPanelCapture,
   type AnalyticsPanelCaptureRequest,
-  type AnalyticsPanelRows,
-  type AnalyticsPanelRowsRequest,
   type AnalyticsPanelStatus,
   type AnalyticsPanelStatusRequest,
 } from "./analytics-panel-capture.js";
@@ -420,3 +414,4 @@ export {
   parseAgentProfileMetadata,
   type AgentProfileMetadata,
 } from "./agent-profile.js";
+export { agentNativeMcpInstructions } from "./agent-mcp-metadata.js";

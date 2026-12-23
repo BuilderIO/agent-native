@@ -6,6 +6,7 @@ import {
 import type { ShareEmailExtras } from "@agent-native/core/sharing";
 
 import { isImageRecording } from "../../shared/recording-kind.js";
+import { viewerCuts } from "./viewer-cuts.js";
 
 /**
  * Origin plus the configured mount path. Deployments served under
@@ -73,6 +74,8 @@ export function recordingShareEmailExtras(ctx: {
 }
 
 export type ShareHeroRecording = {
+  ownerEmail: string;
+  editsJson: string | null;
   thumbnailUrl?: string | null;
   animatedThumbnailUrl?: string | null;
   kind?: string | null;
@@ -86,7 +89,11 @@ export function recordingShareHeroHtml(
   // that checks password, expiry and the redaction hold — none of which an
   // email can pass. No preview, rather than the storage URL under a play
   // button.
-  if (isImageRecording(recording)) return undefined;
+  if (
+    isImageRecording(recording) ||
+    viewerCuts(recording.editsJson, recording.ownerEmail) !== "original"
+  )
+    return undefined;
   // GIF-only recordings leave `thumbnailUrl` empty, so fall back to the
   // animated thumbnail rather than dropping the preview entirely.
   const thumb = absoluteUrl(

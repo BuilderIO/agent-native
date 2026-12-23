@@ -223,20 +223,20 @@ GitHub가 구성된 모든 레이블과 일치하는 온라인 러너를 찾지 
 
 백엔드 외에도 다음 저장소 변수들이 에이전트가 실행되는 방식을 조정합니다.
 
-- **`VISUAL_RECAP_MODEL`**은 CLI에 전달되는 모델을 고정합니다(`--model`) —
+- **`VISUAL_RECAP_MODEL`** 은 CLI에 전달되는 모델을 고정합니다(`--model`) —
   예를 들어 Codex라면 `gpt-5.6-luna`, Claude 모델 ID, 또는 DeepSeek라면
   `deepseek-chat`. `openai-compatible`에서는 필수입니다. **Claude** 백엔드의
   경우 설정하지 않으면 이제 `claude-sonnet-5-5`가 기본값이 됩니다. 다른
   Claude 모델을 쓰려면(더 저렴한 `claude-haiku-4-5` 등) 변수를 명시적으로
   설정하세요. **Codex** 백엔드의 경우 설정하지 않으면 Codex CLI 자체의
   기본 모델이 사용됩니다.
-- **`VISUAL_RECAP_REASONING`**은 추론 깊이를 설정합니다: `none`, `minimal`,
+- **`VISUAL_RECAP_REASONING`** 은 추론 깊이를 설정합니다: `none`, `minimal`,
   `low`, `medium`, `high`, `xhigh` 중 하나입니다. 이는 Codex 백엔드에
   적용되며, Claude의 추론은 모델에 의해 결정되므로 이 변수는 무시됩니다.
-- **`VISUAL_RECAP_BASE_URL`**은 `openai-compatible` 백엔드의 HTTP(S) 기본
+- **`VISUAL_RECAP_BASE_URL`** 은 `openai-compatible` 백엔드의 HTTP(S) 기본
   URL을 선택합니다. URL에 자격 증명을 넣지 말고 DeepSeek나 Kimi 같은
   제공업체의 OpenAI 호환 엔드포인트를 사용하세요.
-- **`VISUAL_RECAP_SKILL_SOURCE`**는 프롬프트 신선도를 제어합니다:
+- **`VISUAL_RECAP_SKILL_SOURCE`** 는 프롬프트 신선도를 제어합니다:
   `auto`/미설정은 최신 번들 스킬 안내를 사용하고, `repo`는 저장소에
   커밋된 로컬 `visual-recap` 스킬 폴더에 고정합니다.
 

@@ -18,7 +18,19 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 vi.mock("@agent-native/toolkit/app/chat", () => ({
-  AgentChatSurface: () => <div data-test-agent-chat-surface />,
+  AgentChatSurface: ({
+    suggestionLayout,
+    collapseShortcut,
+  }: {
+    suggestionLayout?: string;
+    collapseShortcut?: string;
+  }) => (
+    <div
+      data-test-agent-chat-surface
+      data-suggestion-layout={suggestionLayout}
+      data-collapse-shortcut={collapseShortcut}
+    />
+  ),
 }));
 vi.mock("@agent-native/toolkit/app/feedback", () => ({
   FeedbackButton: () => null,
@@ -35,7 +47,7 @@ vi.mock("@/components/design/editor/ReadOnlyEditorPanel", () => ({
   ReadOnlyEditorPanel: () => null,
 }));
 vi.mock("@/components/design/FirstRunStart", () => ({
-  FirstRunStart: () => null,
+  FirstRunStart: () => <div data-test-first-run-start />,
 }));
 vi.mock("@/components/design/LayersPanel", () => ({ LayersPanel: () => null }));
 vi.mock("@/components/design/TokensPanel", () => ({ TokensPanel: () => null }));
@@ -63,9 +75,19 @@ afterEach(async () => {
   container.remove();
 });
 
-async function renderSidebar(hostChat: boolean, mode = "edit") {
+async function renderSidebar(
+  hostChat: boolean,
+  mode = "edit",
+  editorLayerModels: Record<string, unknown> = {},
+) {
   const sidebar = renderLeftSidebar({
-    editorCore: { t: (key: string) => key, mode, isSignedIn: true, hostChat },
+    editorCore: {
+      t: (key: string) => key,
+      mode,
+      isSignedIn: true,
+      hostChat,
+      shortcut: (binding: string) => binding,
+    },
     editorHistory: { designLeftPanel: "agent" },
     editorGenerationAndAccess: { canEditDesign: true },
     editorFilesAndSaving: {},
@@ -76,7 +98,7 @@ async function renderSidebar(hostChat: boolean, mode = "edit") {
     editorClipboard: {},
     editorModes: {},
     editorExportAndHandoff: {},
-    editorLayerModels: {},
+    editorLayerModels,
     editorLayerActions: {},
     editorSourceAndSync: {},
     id: "design-one",
@@ -100,6 +122,12 @@ async function renderSidebar(hostChat: boolean, mode = "edit") {
       tab.getAttribute("data-design-left-tab"),
     ),
     agentChat: container.querySelector("[data-test-agent-chat-surface]"),
+    suggestionLayout: container
+      .querySelector("[data-test-agent-chat-surface]")
+      ?.getAttribute("data-suggestion-layout"),
+    filePanelFirstRun: container.querySelector(
+      "[data-design-first-run-start] [data-test-first-run-start]",
+    ),
     agentPanelShown: container
       .querySelector("[data-design-agent-panel]")
       ?.classList.contains("flex"),
@@ -111,6 +139,10 @@ describe("left column agent chat", () => {
     const sidebar = await renderSidebar(false);
     expect(sidebar.tabs).toEqual(["agent", "file", "library"]);
     expect(sidebar.agentChat).not.toBeNull();
+    expect(sidebar.suggestionLayout).toBe("wrap");
+    expect(sidebar.agentChat?.getAttribute("data-collapse-shortcut")).toBe(
+      "$mod+shift+\\",
+    );
     expect(sidebar.agentPanelShown).toBe(true);
   });
 
@@ -123,4 +155,18 @@ describe("left column agent chat", () => {
       expect(sidebar.agentPanelShown).toBe(false);
     },
   );
+
+  it("keeps the starter templates for an empty design when the host owns chat", async () => {
+    const empty = { designIsEmpty: true, chatMessageCount: 0 };
+    expect(
+      (await renderSidebar(true, "edit", empty)).filePanelFirstRun,
+    ).not.toBeNull();
+    expect(
+      (await renderSidebar(false, "edit", empty)).filePanelFirstRun,
+    ).toBeNull();
+    expect(
+      (await renderSidebar(true, "edit", { designIsEmpty: false }))
+        .filePanelFirstRun,
+    ).toBeNull();
+  });
 });

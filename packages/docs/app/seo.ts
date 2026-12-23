@@ -1,16 +1,17 @@
 import {
-  AGENT_NATIVE_DEFAULT_SOCIAL_IMAGE,
   AGENT_NATIVE_SOCIAL_IMAGE_PATH,
-  defaultSocialImageMeta as coreDefaultSocialImageMeta,
+  defaultSocialImageMeta,
   withAgentNativeSocialImageCacheBuster,
   withDefaultSocialImage as coreWithDefaultSocialImage,
 } from "@agent-native/core/shared";
 import type { MetaDescriptor } from "react-router";
 
-const SITE_URL = "https://www.agent-native.com";
+export const SITE_URL = "https://www.agent-native.com";
 const DOCS_SOCIAL_IMAGE_ACCENT = "Agent-Native Docs";
 
-export const DEFAULT_SOCIAL_IMAGE = AGENT_NATIVE_DEFAULT_SOCIAL_IMAGE;
+const SOCIAL_IMAGE_ALT = "Open-source apps you can make your own.";
+
+export const DEFAULT_SOCIAL_IMAGE = SITE_URL + "/agent-native-apps.png";
 
 export function agentNativeSocialImageUrl(
   title: string,
@@ -25,10 +26,6 @@ export function agentNativeSocialImageUrl(
     url.searchParams.set("accentText", accentText);
   }
   return url.toString();
-}
-
-export function defaultSocialImageMeta(): MetaDescriptor[] {
-  return coreDefaultSocialImageMeta() as MetaDescriptor[];
 }
 
 function hasMetaProperty(meta: MetaDescriptor[], property: string): boolean {
@@ -69,10 +66,56 @@ export function withDefaultSocialImage(
     withOgText.push({ property: "og:type", content: "website" });
   }
 
+  if (
+    image === DEFAULT_SOCIAL_IMAGE &&
+    !hasMetaProperty(meta, "og:image") &&
+    !meta.some(
+      (item) =>
+        "name" in item &&
+        (item.name === "twitter:image" || item.name === "twitter:card"),
+    )
+  ) {
+    return [...withOgText, ...defaultSocialImageMeta(image, SOCIAL_IMAGE_ALT)];
+  }
+
   return coreWithDefaultSocialImage(
     withOgText as any,
     image,
   ) as MetaDescriptor[];
+}
+
+/** Guides without a sharing card of their own. They get the site’s default one. */
+const guidesWithoutCard: readonly string[] = [
+  "after-effects",
+  "amplitude",
+  "chatgpt",
+  "gmail",
+  "google-calendar",
+  "google-photos",
+  "loom",
+  "solidworks",
+  "superhuman",
+  "vs-code",
+];
+
+/** The page’s own card, or nothing, so that withDefaultSocialImage adds the default. */
+export function storeSocialImageMeta(
+  key: string,
+  title: string,
+): MetaDescriptor[] {
+  if (guidesWithoutCard.includes(key)) return [];
+  const image = SITE_URL + "/store-preview/social/" + key + ".jpg?v=2";
+  return [
+    { property: "og:image", content: image },
+    { property: "og:image:secure_url", content: image },
+    { property: "og:image:type", content: "image/jpeg" },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: title },
+    { name: "twitter:image", content: image },
+    { name: "twitter:image:alt", content: title },
+    { name: "twitter:card", content: "summary_large_image" },
+  ];
 }
 
 export function withTemplateSocialImage(

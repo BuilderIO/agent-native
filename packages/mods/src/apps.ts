@@ -1,0 +1,410 @@
+import { spawn, spawnSync } from "node:child_process";
+import { once } from "node:events";
+import {
+  cpSync,
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  mkdtempSync,
+  realpathSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { homedir } from "node:os";
+import { dirname, isAbsolute, join } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
+import { fileURLToPath } from "node:url";
+
+import { type App, type Catalog, payload } from "./catalog.ts";
+import { figCraftLaunch } from "./figcraft.ts";
+import { nativeLaunch } from "./native.ts";
+import { fetchRepo, origin, remoteRef } from "./packages.ts";
+import {
+  type Installed,
+  installed,
+  opened,
+  cargoCommands,
+  nativeApps,
+  nativeCommands,
+  registry,
+  repoId,
+  setupArgs,
+} from "./registry.ts";
+import {
+  appHome,
+  Failure,
+  assertCliPath,
+  check,
+  git,
+  json,
+  save,
+  shellQuote,
+  slug,
+  command,
+  rootOf,
+} from "./runtime.ts";
+import { toolEnvironment } from "./toolchain.ts";
+import { project } from "./transaction.ts";
+
+export function liveComponentCommand(cwd: string) {
+  return "node " + shellQuote(join(cwd, "scripts/live-component.mjs"));
+}
+
+export const xml = (s: string) =>
+  s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+export function shortcut(
+  app: Installed,
+  action: string,
+  applications = join(homedir(), "Applications"),
+) {
+  check(action === "add" || action === "remove", "Use shortcut add or remove");
+  const name = app.name.replace(/[^\p{L}\p{N} ._&-]/gu, "").trim() + " Custom";
+  check(name.length > 7 && slug(app.id), "Invalid launcher name");
+  const bundle = join(applications, name + ".app"),
+    marker = join(bundle, "Contents", "owner.json");
+  if (existsSync(bundle)) {
+    check(
+      lstatSync(bundle).isDirectory() &&
+        existsSync(marker) &&
+        json(marker).root === app.root,
+      "Refusing to change another app",
+    );
+    if (action === "remove") rmSync(bundle, { recursive: true });
+    return bundle;
+  }
+  if (action === "remove") return bundle;
+  check(app.launch.length, "No known launch command");
+  mkdirSync(applications, { recursive: true });
+  const temp = mkdtempSync(join(applications, ".an-mods-"));
+  try {
+    const bin = join(temp, "Contents/MacOS");
+    mkdirSync(bin, { recursive: true });
+    save(join(temp, "Contents/owner.json"), { root: app.root });
+    writeFileSync(
+      join(temp, "Contents/Info.plist"),
+      '<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>CFBundleExecutable</key><string>launch</string><key>CFBundleIdentifier</key><string>com.agent-native.custom.' +
+        app.id +
+        "</string><key>CFBundleName</key><string>" +
+        xml(name) +
+        "</string><key>CFBundlePackageType</key><string>APPL</string><key>NSHighResolutionCapable</key><true/></dict></plist>",
+    );
+    const resource = join(temp, "Contents/Resources");
+    const source = dirname(fileURLToPath(import.meta.url));
+    cpSync(source, resource, { recursive: true, verbatimSymlinks: true });
+    save(join(resource, "package.json"), { type: "module" });
+    const cli = existsSync(join(resource, "cli.js")) ? "cli.js" : "cli.ts";
+    const args = [
+      process.execPath,
+      join(bundle, "Contents/Resources", cli),
+      "open",
+      app.id,
+      "--dir",
+      dirname(app.root),
+      "--foreground",
+    ];
+    const script = [
+      "#!/bin/sh",
+      "set -eu",
+      "export PATH=" + shellQuote(process.env.PATH ?? "/usr/bin:/bin"),
+      "cd " + shellQuote(app.root),
+      "exec " + args.map(shellQuote).join(" "),
+      "",
+    ].join("\n");
+    writeFileSync(join(bin, "launch"), script, { mode: 0o755 });
+    renameSync(temp, bundle);
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+  return bundle;
+}
+
+function appEnvironment(app: Installed, cwd: string) {
+  if (
+    app.id !== "excalidraw" ||
+    app.launch[0] !== "yarn" ||
+    origin(app.root) !== "excalidraw/excalidraw"
+  )
+    return;
+  const pkg = json(join(cwd, "package.json"));
+  if (
+    pkg.engines?.node !== "18.0.0 - 22.x.x" ||
+    pkg.packageManager !== "yarn@1.22.22"
+  )
+    return;
+
+  return toolEnvironment(
+    "22.24.0",
+    "yarn",
+    "1.22.22",
+    "Excalidraw needs Node 22.x and Yarn Classic 1.22.22. Check npm access or put them on PATH for this command only, then retry with " +
+      openCommand(app),
+  );
+}
+
+function openCommand(app: Installed) {
+  return (
+    "npx an-mod open " + app.id + " --dir " + shellQuote(dirname(app.root))
+  );
+}
+
+export function launchCommands(root: string, repo: string) {
+  const native = nativeApps.find((a) => a.repo === repo.toLowerCase());
+  if (native) return nativeCommands(native.id);
+  const cargo = cargoCommands(repo);
+  if (cargo) return cargo;
+  // Launch uses a separate worktree. Ignore local changes to scripts and lockfiles.
+  const files = git(root, ["ls-tree", "--name-only", "HEAD"]).split("\n");
+  const pkg = files.includes("package.json")
+    ? JSON.parse(git(root, ["show", "HEAD:package.json"]))
+    : {};
+  const runner =
+    files.includes("bun.lock") || files.includes("bun.lockb")
+      ? "bun"
+      : files.includes("yarn.lock")
+        ? "yarn"
+        : files.includes("pnpm-lock.yaml")
+          ? "pnpm"
+          : "npm";
+  // T3's start serves a prebuilt app. OpenCode's default dev script starts its terminal UI.
+  const scripts =
+    repo.toLowerCase() === "pingdotgg/t3code"
+      ? ["dev"]
+      : repo.toLowerCase() === "anomalyco/opencode"
+        ? ["dev:desktop"]
+        : ["start", "dev", "serve"];
+  const script = scripts.find((s) => typeof pkg.scripts?.[s] === "string");
+  return {
+    launch: script ? [runner, "run", script] : [],
+    setup: script ? setupArgs(runner) : [],
+  };
+}
+
+export async function install(
+  input: string,
+  data: Catalog | undefined,
+  dir?: string,
+  dock = false,
+  desktop = false,
+  setup = true,
+) {
+  const known: App | undefined =
+    nativeApps.find((a) => a.id === input) ??
+    data?.apps.find((a) => a.id === input);
+  check(known || input.includes("/"), "Unknown app slug");
+  const remote = remoteRef(known?.repo ?? input);
+  const id = known?.id ?? repoId(remote.repo);
+  const native = nativeApps.find((a) => a.repo === remote.repo.toLowerCase());
+  check(slug(id) && !remote.path, "Expected app slug or owner/repo[@ref]");
+  check(!dock || process.platform === "darwin", "Dock launchers require macOS");
+  check(
+    !installed(id, dir, false),
+    "Already installed. Use open " + id + " or specify a different --dir.",
+  );
+  const parent = appHome(dir);
+  assertCliPath(parent);
+  mkdirSync(parent, { recursive: true });
+  const root = join(realpathSync(parent), id);
+  assertCliPath(root);
+  check(!existsSync(root), "Destination already exists: " + root);
+  const stage = mkdtempSync(join(parent, ".install-"));
+  const recipe: string[] = [];
+  let base: string;
+  try {
+    base = fetchRepo(stage, remote.url, known?.base ?? remote.ref);
+    if (desktop) {
+      check(known?.recipe?.length && data, "No Desktop recipe for this target");
+      for (const r of known.recipe) {
+        const patch = await payload(data, id + "/" + r.file, r.digest);
+        git(stage, ["apply", "--index", "-"], patch);
+        recipe.push(r.file + ":" + r.digest);
+      }
+      const proof = data.mods.find(
+        (m) => m.app === id && m.source?.proof?.recipe === "desktop",
+      )?.source?.proof;
+      if (proof)
+        check(
+          git(stage, ["write-tree"]) === proof.stock,
+          "Incomplete or changed Desktop recipe",
+        );
+      git(stage, ["commit", "-q", "-m", "Apply pinned Desktop base recipe"]);
+    }
+    save(join(stage, ".git", "agent-native", "base.json"), { base, recipe });
+    renameSync(stage, root);
+  } finally {
+    rmSync(stage, { recursive: true, force: true });
+  }
+  const app: Installed = {
+    id,
+    name: known?.name ?? native?.name ?? id,
+    root,
+    base,
+    recipe,
+    ...launchCommands(root, remote.repo),
+  };
+  save(registry(root), app);
+  const canPrepare =
+    known?.id === "excalidraw" &&
+    known.repo === "excalidraw/excalidraw" &&
+    app.setup.length > 0;
+  const prepare = setup && canPrepare;
+  if (prepare && app.setup[0])
+    command(root, app.setup[0], app.setup.slice(1), {
+      env: appEnvironment(app, root) ?? process.env,
+    });
+  return {
+    ...app,
+    prepared: prepare,
+    shortcut: dock ? shortcut(app, "add") : undefined,
+    next:
+      canPrepare || native || app.launch[0] === "cargo"
+        ? openCommand(app)
+        : app.launch.length
+          ? "cd " + shellQuote(root) + " && " + app.launch.join(" ")
+          : "Inspect the project's README for launch instructions.",
+  };
+}
+// Cargo checks its cache on repeat launches. Wait for the actual binary rather
+// than counting a still-running compiler as a successful background launch.
+function buildCargo(
+  app: Installed,
+  cwd: string,
+  env: NodeJS.ProcessEnv,
+): string {
+  const name = app.id === "figcraft" ? "FigCraft" : "PhotoCraft";
+  console.error("Building " + name + ". The first build can take 20 minutes.");
+  const build = spawnSync(
+    "cargo",
+    [...app.setup.slice(1), "--message-format=json-render-diagnostics"],
+    {
+      cwd,
+      env,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", 2],
+      maxBuffer: 64 * 1024 * 1024,
+    },
+  );
+  if (build.error && "code" in build.error && build.error.code === "ENOENT")
+    throw new Failure(
+      1,
+      name +
+        " needs Rust and Cargo. Install them from https://rustup.rs and retry.",
+    );
+  if (build.error) throw build.error;
+  check(
+    build.status === 0,
+    name + " failed to build. Check the Cargo diagnostics above.",
+    1,
+  );
+  for (const line of build.stdout.trimEnd().split("\n")) {
+    if (!line) continue;
+    const msg = JSON.parse(line);
+    if (
+      msg.reason === "compiler-artifact" &&
+      msg.target?.name === app.id &&
+      msg.target.kind.includes("bin") &&
+      msg.executable &&
+      isAbsolute(msg.executable)
+    )
+      return msg.executable;
+  }
+  throw new Failure(1, "Cargo did not report a " + name + " executable.");
+}
+
+export async function openApp(
+  app: Installed,
+  foreground = false,
+  expectedCommit?: string,
+  managed = true,
+) {
+  check(app.launch.length, "No known launch command");
+  const state = project(app.root).status();
+  check(
+    !expectedCommit || expectedCommit === state.commit,
+    "Mod stack changed before launch",
+    3,
+  );
+  let cwd = app.root;
+  const native = app.launch[0] === "an-mod";
+  const figcraft = app.id === "figcraft" && app.launch[0] === "cargo";
+  if (native || figcraft || state.published || !managed) {
+    const { common } = rootOf(cwd);
+    cwd = join(common, "agent-native", "launch", state.commit);
+    if (!existsSync(cwd)) {
+      git(app.root, ["worktree", "add", "--detach", cwd, state.commit]);
+    }
+    check(
+      realpathSync(cwd) === cwd &&
+        rootOf(cwd).common === common &&
+        git(cwd, ["rev-parse", "HEAD"]) === state.commit,
+      "Launch checkout changed",
+      3,
+    );
+  }
+  const runtime = appEnvironment(app, cwd);
+  const env: NodeJS.ProcessEnv = runtime ?? { ...process.env };
+  delete env.ELECTRON_RUN_AS_NODE;
+  if (app.id === "t3")
+    env.T3CODE_HOME = join(rootOf(app.root).common, "agent-native", "t3-home");
+  if (
+    app.setup[0] !== "cargo" &&
+    (state.published || !managed || runtime) &&
+    app.setup[0] &&
+    !existsSync(join(cwd, "node_modules"))
+  )
+    command(cwd, app.setup[0], app.setup.slice(1), { env });
+  // Keep rustup proxies from provisioning missing toolchains during probes or builds.
+  if (app.launch[0] === "cargo") env.RUSTUP_AUTO_INSTALL = "0";
+  const cargo = () => buildCargo(app, cwd, env);
+  const launch = native
+    ? nativeLaunch(app.id, cwd, rootOf(app.root).common, env)
+    : figcraft
+      ? [figCraftLaunch(cwd, rootOf(app.root).common, env, cargo)]
+      : app.launch[0] === "cargo"
+        ? [cargo()]
+        : app.id === "t3" && app.launch[2] === "dev"
+          ? [...app.launch, "--browser"]
+          : app.launch;
+  const [executable, ...args] = launch;
+  check(executable, "No known launch command");
+  const child = spawn(executable, args, {
+    cwd,
+    env,
+    detached: !foreground,
+    stdio: foreground ? ["ignore", 2, 2] : "ignore",
+  });
+  if (
+    app.id === "vscode" &&
+    state.mods.some((m) => m.id === "vscode-live-component")
+  )
+    console.error(
+      "In your trusted Vite project, start Live Component with:\n" +
+        liveComponentCommand(cwd),
+    );
+  const exited = once(child, "exit").then(([code, signal]) => {
+    if (code !== 0) throw new Error("App exited with " + (signal ?? code));
+  });
+  const markOpened = () => (managed ? opened(app) : undefined);
+  // A foreground launch has a definitive outcome, even after a slow startup.
+  if (foreground) {
+    await exited;
+    return {
+      state: "closed",
+      cwd,
+      commit: state.commit,
+      lastOpenedAt: markOpened(),
+    };
+  }
+  // Background apps stay open. Allow their package manager to reject startup.
+  await Promise.race([exited, delay(2000, undefined, { ref: false })]);
+  child.unref();
+  const lastOpenedAt = markOpened();
+  return {
+    pid: child.pid,
+    cwd,
+    launch,
+    state: "started",
+    commit: state.commit,
+    lastOpenedAt,
+  };
+}

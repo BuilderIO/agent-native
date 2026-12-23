@@ -14,6 +14,7 @@ import {
   toNumber,
   type ExtendedChartData,
 } from "./extended-charts.js";
+import { isValidPanelColumns, readPanelColumns } from "./panel-columns.js";
 import {
   isValidPanelDrilldown,
   panelDrilldownSqlProblem,
@@ -33,6 +34,7 @@ import {
   type SqlPanel,
   type SqlPanelConfig,
 } from "./sql-dashboard-types.js";
+import { subtotalLevel } from "./table-subtotals.js";
 import {
   NON_APP_SERIES_COLORS,
   UNKNOWN_APP_COLOR,
@@ -97,6 +99,7 @@ export const PANEL_CONFIG_KEYS = {
   breakdowns: { onlyFor: ["table"] },
   drilldown: {
     onlyFor: [
+      "metric",
       "line",
       "area",
       "bar",
@@ -109,6 +112,7 @@ export const PANEL_CONFIG_KEYS = {
     ],
   },
   limit: {},
+  subtotalKey: { onlyFor: ["table"] },
   orientation: { onlyFor: ["bar"] },
   stackMode: { onlyFor: ["bar", "area"] },
   curve: { onlyFor: ["line", "area"] },
@@ -159,6 +163,9 @@ const CONFIG_KEY_ALIASES: Record<string, string> = {
   from: "sourceKey",
   to: "targetKey",
   max: "maxValue",
+  rollupKey: "subtotalKey",
+  groupingKey: "subtotalKey",
+  totalsKey: "subtotalKey",
 };
 
 const ROLLING_WINDOW = "ORDER BY week ROWS BETWEEN 3 PRECEDING AND CURRENT ROW";
@@ -426,6 +433,11 @@ const CONFIG_VALUE_SHAPES: Record<string, ConfigValueShape> = {
     expected:
       "an object with string xKey, seriesKey and valueKey, and an optional seriesOrder array of series values",
   },
+  columns: {
+    valid: isValidPanelColumns,
+    expected:
+      'an array of { key: result column name, label?: string, format?: "number" | "currency" | "percent" | "date" | "link" | "text" | "delta" | "duration", linkKey?: string, hidden?: boolean, width?: integer from 1 to 4000 }, one entry per column (not an object keyed by column name)',
+  },
   breakdowns: {
     valid: isValidPanelBreakdowns,
     expected:
@@ -560,7 +572,8 @@ export function unknownPanelConfigKeys(
       });
     }
     for (const [key, value] of Object.entries(panel.config)) {
-      if (value == null) continue;
+      if (value === undefined || (value === null && key !== "columns"))
+        continue;
       if (!hasOwn(CONFIG_KEY_INFO, key)) {
         if (changedConfig(key, panel.config)) {
           issues.push(unknownConfigKeyIssue(panel, key));
@@ -747,10 +760,11 @@ function collectMissingKeys(
     for (const key of keyList(config?.yKeys)) check(key, raw);
     for (const key of keyList(config?.rightYKeys)) check(key, raw);
   }
-  for (const col of Array.isArray(config?.columns) ? config.columns : []) {
+  for (const col of readPanelColumns(config?.columns) ?? []) {
     check(col?.key, bound);
     check(col?.linkKey, bound);
   }
+  if (panel.chartType === "table") check(config?.subtotalKey, raw);
   if (panel.chartType === "heatmap") check(config?.color, bound);
   if (panel.chartType === "scatter") {
     check(config?.sizeKey, bound);
@@ -1282,6 +1296,19 @@ export function planPanelRender(
   const ignoredConfig = noRows
     ? []
     : collectIgnoredConfig(panel, yKeys, pivoted?.seriesKeys, missingKeys);
+  const subtotalKey =
+    panel.chartType === "table" ? config?.subtotalKey : undefined;
+  if (
+    subtotalKey &&
+    !noRows &&
+    !missingKeys.includes(subtotalKey) &&
+    !rawRows.some((row) => subtotalLevel(row, subtotalKey) > 0)
+  ) {
+    ignoredConfig.push({
+      key: "subtotalKey",
+      reason: `no row has a ${subtotalKey} above 0, so the table draws no subtotals. Select GROUPING() of each rolled-up column, summed, from a GROUP BY ROLLUP query.`,
+    });
+  }
   const stackType =
     LEGACY_CHART_TYPE_ALIASES[panel.chartType] ?? panel.chartType;
   if (
