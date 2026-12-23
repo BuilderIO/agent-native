@@ -216,7 +216,7 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   ).toBe("89.65");
   // oracle-change: Leaving out one round can lift Zed from B to A, so its grade is borderline.
   expect(code).toContain(
-    'aria-label="Zed · Performance · B · 89.7/100, borderline (89 to 90)"',
+    'aria-label="Zed · Performance · B · 89.7/100, borderline (89 to 90 with one round left out)"',
   );
   // oracle-change: VS Code (OSS) was not timed, so it has no graded Performance label and keeps its Can't test yet reason.
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · C ·');

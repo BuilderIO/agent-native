@@ -74,5 +74,5 @@
       "why": "Warp (client) is open source too, but we only graded it against its own feature list, so it isn’t ranked."
     }
   ],
-  "speedGrades": ["excel", "vs-code", "claude-code"]
+  "speedGrades": ["excel", "vs-code", "claude-code", "google-chrome", "arc"]
 }

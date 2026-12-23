@@ -518,7 +518,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(rows.filter((r) => r.feedback !== null).map((r) => r.app)).toEqual(
     expect.arrayContaining(["Immich", "Brave", "OpenCode"]),
   );
-  // oracle-change: The Excel, VS Code and Zed, and Claude Code and OpenCode timings meet the published standard, so only the apps in them have a speed grade.
+  // oracle-change: Brave and Zen now share the three-browser test, even on the Arc page.
   expect(
     rows.flatMap(({ app, performance }) =>
       performance === null ? [] : [[app, performance.toFixed(1)]],
@@ -526,6 +526,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   ).toEqual([
     ["OpenCode", "38.8"],
     ["Zed", "89.7"],
+    ["Brave", "49.3"],
+    ["Zen", "100.0"],
     // oracle-change: Opening the workbook no longer counts, because each app used its own window size.
     ["GridCraft", "29.0"],
     ["LibreOffice Calc", "77.0"],

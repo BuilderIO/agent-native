@@ -1,8 +1,19 @@
+import { browserTrial } from "../browser-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
+const arcNote =
+  "We timed Chrome, Brave and Zen against each other. Arc wasn’t in this test, so the grades don’t say how they compare with Arc.";
+
 export const arc: GuideData = {
   slug: "arc",
+  trial: {
+    ...browserTrial,
+    gradeNotes: {
+      Zen: arcNote,
+      Brave: arcNote,
+    },
+  },
   gridIntro:
     "Here’s what some Arc users look for in another browser. **Zen covers how Arc worked. Brave runs Chrome extensions and has phone apps.**",
   grid: {

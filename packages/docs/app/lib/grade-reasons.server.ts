@@ -297,22 +297,12 @@ export const gradeReasons: Partial<
           "These browsers open websites directly, so there’s no browser project file to exchange.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence:
-          "Arc stopped working on Mac and Windows on December 22, 2026, so we have no Arc times to compare with.",
-        status: "Can't test yet",
-      },
     },
     Zen: {
       Compatibility: {
         sentence:
           "These browsers open websites directly, so there’s no browser project file to exchange.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence:
-          "Arc stopped working on Mac and Windows on December 22, 2026, so we have no Arc times to compare with.",
-        status: "Can't test yet",
       },
     },
   },
@@ -1077,10 +1067,6 @@ export const gradeReasons: Partial<
           "These browsers open websites directly, so there’s no browser project file to exchange.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
     },
     "Google Chrome": {
       Compatibility: {
@@ -1088,20 +1074,12 @@ export const gradeReasons: Partial<
           "These browsers open websites directly, so there’s no browser project file to exchange.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
     },
     Zen: {
       Compatibility: {
         sentence:
           "These browsers open websites directly, so there’s no browser project file to exchange.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
       },
     },
   },
@@ -2793,20 +2771,12 @@ export const gradeReasons: Partial<
           "These browsers open websites directly, so there’s no browser project file to exchange.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
     },
     "Google Chrome": {
       Compatibility: {
         sentence:
           "These browsers open websites directly, so there’s no browser project file to exchange.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
       },
     },
   },
@@ -4898,11 +4868,6 @@ export const gradeReasons: Partial<
         sentence:
           "These browsers open websites directly, so there’s no browser project file to exchange.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence:
-          "Arc stopped working on Mac and Windows on December 22, 2026, so we have no Arc times to compare with.",
-        status: "Can't test yet",
       },
     },
   },

@@ -388,10 +388,18 @@ function PerformancePanel({
   );
   const original = timed.find(({ id }) => !id);
   const other = timed.find((item) => item !== original);
-  const columns = timed.filter(
-    (item) =>
-      item === original || item === (product === original ? other : product),
-  );
+  const group = trials.find((trial) => trial.fullGroup);
+  const columns = group
+    ? group.runs.map(({ app }) => ({
+        name: app,
+        listed: app,
+        icon: app,
+      }))
+    : timed.filter(
+        (item) =>
+          item === original ||
+          item === (product === original ? other : product),
+      );
   const rows = trials.flatMap((trial) => {
     const names = columns.flatMap(
       ({ name, listed }) =>
@@ -412,7 +420,7 @@ function PerformancePanel({
             {columns.map(({ name, icon }) => (
               <th key={name} scope="col" className="ps-3 pb-1.5">
                 <span className="flex justify-end [&_img]:size-5!">{icon}</span>
-                <span className="sr-only">{name}</span>
+                {!group && <span className="sr-only">{name}</span>}
               </th>
             ))}
           </tr>

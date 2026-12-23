@@ -8,6 +8,7 @@ import {
   display,
   letterGrade,
   rangeText,
+  roundOmitted,
   setsTheStandard,
   type ScoreRange,
 } from "./store-grade";
@@ -789,7 +790,7 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
     shown,
     files: fileNotes(products),
     reasons: gradeReasons(products),
-    note: notes.filter(Boolean).join(" ") || undefined,
+    note: [...new Set(notes.filter(Boolean))].join(" ") || undefined,
   };
 }
 
@@ -823,7 +824,15 @@ export function gradeText({
     : letterGrade(value) +
         " · " +
         (standard ? setsTheStandard : display(value) + "/100") +
-        (range ? ", " + borderline + " (" + rangeText(range) + ")" : "");
+        (range
+          ? ", " +
+            borderline +
+            " (" +
+            rangeText(range) +
+            " " +
+            roundOmitted +
+            ")"
+          : "");
 }
 
 export function gradesMarkdown(product: ProductGrades, shown: boolean[]) {

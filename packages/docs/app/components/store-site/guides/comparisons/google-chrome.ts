@@ -1,8 +1,10 @@
+import { browserTrial } from "../browser-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleChrome: GuideData = {
   slug: "google-chrome",
+  trial: browserTrial,
   gridIntro:
     "Brave covers most of what Chrome does and adds the blocking Chrome leaves out. What it can’t copy is the Google Account. Zen is a different kind of browser: strong on organizing tabs, with real gaps for video and phones.",
   grid: {

@@ -3,6 +3,10 @@ import { cleanup, render } from "@testing-library/react";
 import { afterEach, assert, expect, it } from "vitest";
 
 import { storeFieldwork } from "../../lib/store-fieldwork.server";
+import { guideScores } from "../../lib/store-report.server";
+import { reviewReport } from "../../lib/store-review.server";
+import { reviewFor } from "./guides";
+import { alternatives } from "./store-alternatives-data";
 import {
   matchedTasks,
   speedRatios,
@@ -102,4 +106,50 @@ it("times the two Mac file commands separately from the earlier copy check", () 
   ]);
   // oracle-change: Two tasks no longer earn a speed grade.
   expect(speedRatios(apps, trial)).toEqual([null, null]);
+});
+
+it("keeps all three browsers in the speed comparison on both guides and reviews", () => {
+  const scores = (slug: string) => {
+    const guide = alternatives.find((page) => page.slug === slug);
+    assert.isDefined(guide);
+    return guideScores(guide);
+  };
+  const chrome = scores("google-chrome");
+  const arc = scores("arc");
+  expect(chrome.originalScores.performance).toBeCloseTo(50.5, 2);
+  expect(arc.originalScores.performance).toBeNull();
+  const note =
+    "We timed Chrome, Brave and Zen against each other. Arc wasn’t in this test, so the grades don’t say how they compare with Arc.";
+  for (const page of [chrome, arc]) {
+    const brave = page.rows.find((row) => row.id === "brave");
+    expect(brave?.performance).toBeCloseTo(49.33, 2);
+    expect(brave?.performanceRange?.[1]).toBeGreaterThan(50);
+    expect(page.rows.find((row) => row.id === "zen")?.performance).toBe(100);
+  }
+  expect(arc.rows.find((row) => row.id === "zen")?.performanceNote).toBe(note);
+  expect(arc.rows.find((row) => row.id === "brave")?.performanceNote).toBe(
+    note,
+  );
+  const brave = reviewFor("brave");
+  const zen = reviewFor("zen");
+  assert(brave && zen);
+  const bravePage = reviewReport(brave);
+  const zenPage = reviewReport(zen);
+  expect(bravePage.score.performance).toBe(
+    chrome.rows.find((row) => row.id === "brave")?.performance,
+  );
+  expect(bravePage.originalScores.performance).toBe(
+    chrome.originalScores.performance,
+  );
+  expect(zenPage.score.performance).toBe(100);
+  expect(zenPage.score.performanceNote).toBe(note);
+  expect(zenPage.originalScores.performance).toBeNull();
+  for (const page of [bravePage, zenPage]) {
+    expect(page.trials[0]?.runs).toEqual(chrome.fieldwork?.trial?.runs);
+    expect(page.trials[0]?.runs.map(({ app }) => app)).toEqual([
+      "Google Chrome",
+      "Brave",
+      "Zen",
+    ]);
+  }
 });
