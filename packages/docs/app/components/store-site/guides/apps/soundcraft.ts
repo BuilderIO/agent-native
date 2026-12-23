@@ -49,7 +49,7 @@ export const soundcraft: AppGuide = {
     "**Choose SoundCraft if your voices are already clean and you want real control over the mix without paying every month.** Keep the original recordings, because its makers still call it pre-alpha. Stay with Audition if you rescue noisy recordings or hand sessions to a team that uses Adobe’s apps.",
   method: [
     [
-      "We made the separate voice and music files with SoundCraft’s command line tool.",
+      "We mixed one narrator, in six clips, with three pieces of music. We made the separate voice and music files with SoundCraft’s command line tool. On Linux, we tried Bounce Mix on 20 mono field recordings.",
     ],
   ],
   original: "audition",
@@ -139,13 +139,13 @@ export const soundcraft: AppGuide = {
     intro:
       "SoundCraft is where a show comes together once the recording is done. You line up voices and music on a timeline, then switch to a mixer to set how loud each one sits. If you’ve used Pro Tools, you’ll know your way around. If you’ve only used Audacity, set aside an evening to get your bearings.",
     good: [
-      "**You get a whole mixing desk for free.** Each voice can have its own EQ, de-esser and compressor, and voices can share one reverb so they sound like they’re in the same room. We used the mixer to balance one narrator, in six clips, with three pieces of music.",
+      "**You get a whole mixing desk for free.** Each voice can have its own EQ, de-esser and compressor, and voices can share one reverb so they sound like they’re in the same room. We used the mixer to balance the narrator’s voice against the music.",
       "**Nothing is locked in when the mix is done.** You can also export the voice and the music as separate files, so someone can swap a song later. Ours added up to the mix as it was before we raised the loudness. In the app, turn off the maximizer (the loudness control), solo one track at a time and export the same stretch of time for each.",
       "**You can hand the tedious parts to an AI agent.** SoundCraft can be controlled by the agent you already use. On GitHub, a Linux audio engineer says this runs remarkably smoothly in real work.",
     ],
     bad: [
       "**Check that long recordings are all there.** In version 0.21.0, our recording of nearly two hours came in 22 minutes short and nothing told us. It happens when a long file’s sample rate doesn’t match the session’s. Choose the recording’s rate, often 44.1 kHz, when you create the session.",
-      "**A mono voice comes out in stereo, with each side 3 dB lower.** On Linux, Bounce Mix in version 0.21.0 did this to all 20 of our mono field recordings, so check the level before you send a file on. To keep a recording mono at its original level, select the clips you want, press Cmd+Shift+K on Mac or Ctrl+Shift+K on Windows and Linux, and choose a folder. You’ll get a separate WAV for each clip, without anything you did in the mixer. If you need the mixer, raise the voice’s track by 3 dB. The file will still be stereo.",
+      "**A mono voice comes out in stereo, with each side 3 dB lower.** On Linux, Bounce Mix in version 0.21.0 did this to every mono field recording we tried, so check the level before you send a file on. To keep a recording mono at its original level, select the clips you want, press Cmd+Shift+K on Mac or Ctrl+Shift+K on Windows and Linux, and choose a folder. You’ll get a separate WAV for each clip, without anything you did in the mixer. If you need the mixer, raise the voice’s track by 3 dB. The file will still be stereo.",
       "**You’ll need a second app for rescue work.** A noise gate can hush the gaps between words, but nothing here learns a fan or a hum and takes it out. Clean the voice in Audacity, then bring it over as WAV.",
       "**You’re left to work it out yourself.** On GitHub in October 2026, a newcomer who knew Audacity couldn’t find any help files and found the menus confusing. Its makers call it pre-alpha, so keep your original recordings.",
     ],

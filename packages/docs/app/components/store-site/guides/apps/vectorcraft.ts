@@ -84,7 +84,7 @@ export const vectorcraft: AppGuide = {
     intro:
       "VectorCraft is a free drawing app for logos, icons, posters and maps, laid out so much like Illustrator that you can follow most tutorials written for it. **It’s at its best when you hand over a finished PDF or SVG.** Getting an Illustrator file in goes much better than sending an editable one back. The first version only came out in October 2026, so keep copies of anything you care about.",
     good: [
-      "**Your old .ai files don’t need Adobe to open.** All nine National Park Service maps we tried came up, including two saved without the PDF copy that Illustrator can tuck inside a file. On the Denali map, the roads, rivers and icons all landed where they should.",
+      "**Your old .ai files don’t need Adobe to open.** VectorCraft opened our National Park Service maps, even two saved without the PDF copy that Illustrator can tuck inside a file. On the Denali map, the roads, rivers and icons all landed where they should.",
       "**You can get back into a drawing, not just look at it.** Hide the trails on that map and work on the rivers alone, because its layers came across. Click a riverbank and its points appear, ready to move, smooth or cut.",
       "**It goes well past basic shapes.** We turned a photo of a bird into flat shapes with Image Trace, and looked at one printing ink at a time. The makers also list gradient mesh and several artboards in one file.",
     ],

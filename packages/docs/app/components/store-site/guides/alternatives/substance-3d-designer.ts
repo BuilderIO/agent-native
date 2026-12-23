@@ -187,7 +187,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
     materialcraft: {
       intro:
         "A free app laid out like Designer, with a large library and a lot still being finished.",
-      good: "**It can rebuild a Designer project from its SBS file.** We opened eight finished materials that people had shared, and five gave usable images. The window is laid out like Designer’s too.",
+      good: "**It can rebuild a Designer project from its SBS file.** More than half of the shared materials we opened gave usable images. The window is laid out like Designer’s too.",
       bad: "**Detailed materials can stop with an error.** A bark and a stone floor did, and some wood planks were still running after seven minutes. Colors from a Designer project can also come out pale until you change one export setting.",
       slides: [
         {

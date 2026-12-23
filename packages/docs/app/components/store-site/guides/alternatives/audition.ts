@@ -226,7 +226,7 @@ export const auditionAlternatives: AlternativesGuide = {
         intro:
           "SoundCraft is a mixing desk more than a repair shop. If you know Pro Tools you’ll recognize the layout: a timeline to arrange things and a mixer to balance them. If you’ve only used Audacity, all those buttons may be a shock.",
         good: [
-          "**A whole episode can come together in it.** We mixed six voice clips and three pieces of music, and got the show to a normal podcast loudness.",
+          "**A whole episode can come together in it.** We mixed speech and music and got the show to a normal podcast loudness.",
           "**The voice and music can leave separately.** We exported them as their own files, and together they matched the full mix as it was before we made it louder.",
           "**An AI agent can work the controls.** One audio engineer found that this ran smoothly in real work.",
         ],

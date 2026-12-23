@@ -3,7 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const capcutAlternatives: AlternativesGuide = {
   slug: "capcut",
-  lead: "CapCut says you can try a Pro effect while editing and get asked to pay when you export. If you switch to **Concat**, **Kdenlive**, **Shotcut** or **FilmCraft**, how would you caption your next short for free, and what could you keep from your last edit?",
+  lead: "CapCut gives you templates and automatic captions, but a single Pro effect can hold up a free export. If you switch to **Concat**, **Kdenlive**, **Shotcut** or **FilmCraft**, what can you keep from your last edit, and how do you caption the next one for free?",
   overview:
     "These four editors are free and open source. We saw no watermark on exports from Concat, Kdenlive or Shotcut, or on the first five seconds we exported with FilmCraft’s command-line tool. **For automatic captions**, Concat and Shotcut document a speech model you can download. Kdenlive also needs Python, and the FilmCraft release we checked needs typed or imported captions.",
   original: {
@@ -470,7 +470,7 @@ export const capcutAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "FilmCraft may feel familiar if you’ve used Premiere Pro. One editor who finished a group video said so. Its makers call it an alpha, so try the handoff you need before starting a shared project.",
+          "FilmCraft may feel familiar if you’ve used Premiere Pro. One editor who finished a group video said the controls did. Its makers call it an alpha, so try the handoff you need before starting a shared project.",
         good: [
           "**Keep captions editable.** In FilmCraft’s Mac app, we corrected an imported subtitle and could still edit it after reopening the project. We could burn the words into the video or save a separate subtitle file.",
           "**Send the cut to another editor.** FilmCraft lists XML, AAF and OpenTimelineIO among its exchange formats. Send a reference video too, so the next editor can check for changes.",

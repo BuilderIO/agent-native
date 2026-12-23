@@ -221,7 +221,7 @@ export const solidworks: GuideData = {
         id: "3mf-printing",
         name: "3MF for 3D printing",
         values: ["verified", "verified", "verified"],
-        note: "SolidCraft’s web version saved a 3MF. In FreeCAD on Linux, we opened a 3MF and moved the mesh. We didn’t check slicer settings or print either model.",
+        note: "SolidCraft’s web version saved a 3MF. In FreeCAD on Linux, we opened a 3MF and moved the mesh. We didn’t slice the SolidCraft enclosure, check slicer settings or print either model.",
         sources: [
           "https://help.solidworks.com/2025/english/solidworks/sldworks/t_exporting_3D_print_files.htm",
           "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
