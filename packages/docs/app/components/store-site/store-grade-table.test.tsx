@@ -457,6 +457,8 @@ it("records which files every guide compares", () => {
     expect([slug, Boolean(comparedFiles[slug])]).toEqual([slug, applies]);
     expect(applies || standardFor(slug, name) === undefined).toBe(true);
   }
+  expect(comparedFiles.audition).toEqual({ format: "WAV", own: false });
+  expect(standardFor("audition", "Adobe Audition")).toBeUndefined();
   expect(standardFor("lightroom", "Adobe Lightroom")).toBeUndefined();
   expect(standardFor("after-effects", "Adobe After Effects")).toContain(
     "After Effects’ own format",
@@ -916,6 +918,11 @@ it("grades files from the results file alone", () => {
     instead: "No way to open Typora themes",
   });
   expect(fileGrade("typora", "MarkText", { typora })).toBeUndefined();
+  expect(fileGrade("audition", "Audacity")).toMatchObject({
+    passed: 20,
+    total: 20,
+    note: "Audacity’s copies had very faint noise added outside the part we edited, too small to see in Audition’s normal view.",
+  });
   // A result only counts on the guide it was tested for.
   expect(fileGrade("excel", "GridCraft")?.passed).toBe(6);
   expect(fileGrade("google-sheets", "GridCraft")).toBeUndefined();

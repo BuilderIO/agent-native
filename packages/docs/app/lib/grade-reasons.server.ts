@@ -272,6 +272,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "alternatives/audition": {
     "Adobe Audition": {
+      Compatibility: {
+        sentence:
+          "We haven’t tested yet whether Audition’s own WAV files keep their edits when it opens them again.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
@@ -2103,6 +2108,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/audacity": {
     "Adobe Audition": {
+      Compatibility: {
+        sentence:
+          "We haven’t tested yet whether Audition’s own WAV files keep their edits when it opens them again.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
@@ -3462,6 +3472,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/soundcraft": {
     "Adobe Audition": {
+      Compatibility: {
+        sentence:
+          "We haven’t tested yet whether Audition’s own WAV files keep their edits when it opens them again.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",

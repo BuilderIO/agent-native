@@ -133,10 +133,7 @@ export const auditionAlternatives: AlternativesGuide = {
             q: "Which Audacity should I use to record a voice?",
             a: "**Use the download from Audacity’s site.** Its manual explains how to choose a microphone. We haven’t checked microphone recording in the Store edition.",
             sources: [
-              [
-                "Recording in Audacity",
-                "https://www.audacityteam.org/manual/menu-bar/record/",
-              ],
+              ["Recording in Audacity", "https://www.audacityteam.org/manual/menu-bar/record/"],
             ],
           },
         ],
@@ -223,7 +220,7 @@ export const auditionAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can I keep working on my Audition sessions?",
-    body: "**Keep the Audition session if you need editable cuts, fades or effects.** For Audacity or SoundCraft, export a WAV for each track from the same starting point and place them all at the start of the new project. Check the timing against a reference mix. We haven’t tried this transfer from Audition.",
+    body: "**Keep the Audition session if you need editable cuts, fades or effects.** For Audacity or SoundCraft, export a WAV for each track from the same starting point and place them all at the start of the new project. Check the timing against a reference mix. We haven’t tried this transfer from Audition.\n\nIn the other direction, **all 20 short mono WAV recordings we edited in Audacity opened in Audition with the edits intact.** Audacity’s copies had very faint noise added outside the part we edited, too small to see in Audition’s normal view.",
     evidence: {
       label: "Exporting from Audition",
       href: "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html",

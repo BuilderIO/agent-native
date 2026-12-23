@@ -8,8 +8,7 @@ export const audacity: AppGuide = {
   title: "Audacity review: Is it a good free alternative to Audition in 2027?",
   description:
     "Audacity suits people who record and clean up speech and want to stop paying. Keep Audition if you process files by the folder or trade sessions.",
-  edition:
-    "December 2026 · Audacity 4.0.2 for Mac, Windows and Linux · The Store edition requires a Mac with Apple silicon",
+  edition: "December 2026 · Audacity 4.0.2 for Mac, Windows and Linux · The Store edition requires a Mac with Apple silicon",
   choice: "A free audio editor for recording, cleaning up and cutting speech",
   reason:
     "Audacity’s manual covers the whole job, from recording a voice to exporting an MP3. Keep a copy of your project before moving to version 4.",
@@ -51,7 +50,7 @@ export const audacity: AppGuide = {
     "Audacity covers the cleaning and cutting that most voice work needs. **Audition is still the better place for a big batch or a complicated mix.** It can run the same set of effects over a folder of files, and Audacity 4 has no macros yet. Audacity 4 also has no mixer window, so you balance tracks one at a time beside the timeline.",
   compatibility: {
     heading: "Can I open my Audition sessions in Audacity?",
-    body: "**Keep your Audition session for future edits.** We haven’t tried this transfer from Audition. When you export the mix from Audition, choose to save the tracks as separate files. Then drop them all at the start of a new Audacity project. Your cuts, fades and effects will be fixed in place, so keep the Audition session for anything you might need to change. Projects from Audacity 3 open in version 4, but it doesn’t have time tracks or MIDI tracks yet.",
+    body: "**Keep your Audition session for future edits.** We haven’t tried this transfer from Audition. When you export the mix from Audition, choose to save the tracks as separate files. Then drop them all at the start of a new Audacity project. Your cuts, fades and effects will be fixed in place, so keep the Audition session for anything you might need to change.\n\nIn the other direction, **all 20 short mono WAV recordings we edited in Audacity opened in Audition with the edits intact.** Audacity’s copies had very faint noise added outside the part we edited, too small to see in Audition’s normal view.\n\nProjects from Audacity 3 open in version 4, but it doesn’t have time tracks or MIDI tracks yet.",
     evidence: {
       label: "What changes between Audacity 3 and 4",
       href: "https://www.audacityteam.org/manual/audacity-3-to-4-transition-guide/",
@@ -86,8 +85,7 @@ export const audacity: AppGuide = {
     recording:
       "Audacity’s manual explains how to choose a microphone. We haven’t checked recording in the Store edition.",
     "volume-automation": "",
-    "wav-mix":
-      "Choose mono in Audacity’s export settings for a single voice recorded in mono.",
+    "wav-mix": "Choose mono in Audacity’s export settings for a single voice recorded in mono.",
     mp3: "",
     omf: "Audacity can export each track as its own audio file instead, but your cuts and fades won’t stay editable.",
     macros:
