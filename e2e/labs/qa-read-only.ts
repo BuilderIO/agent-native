@@ -14,6 +14,14 @@ const authPaths = new Set([
   "/_agent-native/auth/email-link/landing",
 ]);
 
+const contentOnboardingPaths = new Set([
+  "/_agent-native/actions/save-content-welcome-profile",
+  "/_agent-native/actions/set-content-workspace-purpose",
+  "/_agent-native/onboarding/first-run/complete",
+]);
+const contentBatchPath = "/_agent-native/actions/get-actions-batch";
+const contentApp = "content-2";
+
 const mailReadActionPrefix = "/mail-2/_agent-native/actions/";
 const mailReadPostActions = new Set([
   "evaluate-ai-split",
@@ -48,12 +56,21 @@ export function allowsReadOnlyQaRequest(
   origin: string,
   app: string,
   signingIn: boolean,
+  onboarding = false,
 ): boolean {
   const request = new URL(url);
   if (navigation && request.origin !== origin) return false;
   if (method === "GET" || method === "HEAD" || method === "OPTIONS")
     return true;
   if (method !== "POST" || request.origin !== origin) return false;
+  const prefix = "/" + app + "/";
+  const path = request.pathname.startsWith(prefix)
+    ? request.pathname.slice(prefix.length - 1)
+    : request.pathname;
+  if (app === contentApp && path === contentBatchPath) return true;
+  if (signingIn && authPaths.has(path)) return true;
+  if (onboarding && app === contentApp && contentOnboardingPaths.has(path))
+    return true;
   if (!signingIn) {
     return (
       app === "mail-2" &&
@@ -63,11 +80,7 @@ export function allowsReadOnlyQaRequest(
       )
     );
   }
-  const prefix = "/" + app + "/";
-  const path = request.pathname.startsWith(prefix)
-    ? request.pathname.slice(prefix.length - 1)
-    : request.pathname;
-  return authPaths.has(path);
+  return false;
 }
 
 // Mail-2 only renders fixture rows in explicit sample mode.
@@ -80,6 +93,26 @@ export function resolveReadOnlyQaPath(
   return mailReadOnly && (resolved === "/" || resolved === "")
     ? "/home?sample=1"
     : resolved;
+}
+
+export async function verifyQaFirstRunSetup(
+  required: boolean,
+  isStillRequired: () => Promise<boolean>,
+): Promise<boolean> {
+  if (!required) return false;
+  if (await isStillRequired())
+    throw new Error("content-2 first-run setup is still required");
+  return true;
+}
+
+export async function runQaTargetAfterSetup(
+  setup: () => Promise<void>,
+  verifySetup: () => Promise<void>,
+  runTarget: () => Promise<void>,
+): Promise<void> {
+  await setup();
+  await verifySetup();
+  await runTarget();
 }
 
 export function assertReadOnlyQaTarget(target: ReadOnlyTarget): void {

@@ -687,36 +687,6 @@ await test("read-only Mail QA opens the root in explicit sample mode and leaves 
   );
 });
 
-await test("Content onboarding stays read-only and requires a ready fixture", () => {
-  const { assertContentQaReady } = qaReadOnly;
-  assert.doesNotThrow(() => assertContentQaReady(200, false));
-  assert.throws(
-    () => assertContentQaReady(200, true),
-    /workspace setup already complete/,
-  );
-  assert.throws(() => assertContentQaReady(200, undefined), /unreadable/);
-  assert.throws(() => assertContentQaReady(503, false), /unreadable/);
-  const origin = "https://qa.example";
-  for (const path of [
-    "actions/save-content-welcome-profile",
-    "actions/set-content-workspace-purpose",
-    "onboarding/first-run/complete",
-    "actions/get-actions-batch",
-  ]) {
-    assert.equal(
-      allowsReadOnlyQaRequest(
-        "POST",
-        origin + "/content-2/_agent-native/" + path,
-        false,
-        origin,
-        "content-2",
-        false,
-      ),
-      false,
-    );
-  }
-});
-
 await test("Ask AI is an exact button on Content home only", () => {
   const base = "https://qa.example/content-2";
   const selector = 'text="Ask AI"';
@@ -729,5 +699,70 @@ await test("Ask AI is an exact button on Content home only", () => {
   assert.equal(
     resolve(base + "/home", "content-2", "text=Another"),
     "text=Another",
+  );
+});
+
+await test("Content-2 first-run setup is the only read-only onboarding write window", () => {
+  const origin = "https://qa.example";
+  const endpoints = [
+    "/_agent-native/actions/save-content-welcome-profile",
+    "/_agent-native/actions/set-content-workspace-purpose",
+    "/_agent-native/onboarding/first-run/complete",
+  ];
+  const allows = (path: string, onboarding = false, app = "content-2") =>
+    allowsReadOnlyQaRequest(
+      "POST",
+      origin + "/" + app + path,
+      false,
+      origin,
+      app,
+      false,
+      onboarding,
+    );
+  for (const endpoint of endpoints) {
+    assert.equal(allows(endpoint, true), true);
+    assert.equal(allows(endpoint), false);
+    assert.equal(allows(endpoint, false, "decks-2"), false);
+  }
+  assert.equal(allows("/_agent-native/actions/get-actions-batch"), true);
+  assert.equal(
+    allows("/_agent-native/actions/create-content-page", true),
+    false,
+  );
+});
+
+await test("read-only Content-2 target waits for setup and verifies completion", async () => {
+  let stillRequired = true;
+  const order: string[] = [];
+  const runTarget = () =>
+    qaReadOnly.runQaTargetAfterSetup(
+      async () => {
+        order.push("setup");
+      },
+      async () => {
+        order.push("verify setup");
+        await qaReadOnly.verifyQaFirstRunSetup(true, async () => stillRequired);
+      },
+      async () => {
+        order.push("target");
+      },
+    );
+
+  await assert.rejects(runTarget(), /first-run setup is still required/);
+  assert.deepEqual(order, ["setup", "verify setup"]);
+  stillRequired = false;
+  await runTarget();
+  assert.deepEqual(order, [
+    "setup",
+    "verify setup",
+    "setup",
+    "verify setup",
+    "target",
+  ]);
+  assert.equal(
+    await qaReadOnly.verifyQaFirstRunSetup(false, async () => {
+      throw new Error("status should not be read when setup was not required");
+    }),
+    false,
   );
 });
