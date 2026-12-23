@@ -1189,7 +1189,7 @@ export function RunErrorRecoveryCard({
   const reconnectBuilder =
     shouldShowBuilderReconnect && !builderReconnectResolved;
   const continueAction = leaseLost
-    ? !peerBlocked && !retryHasUnavailableAttachment
+    ? !peerBlocked
       ? onStartSuccessor
       : undefined
     : canRecover
@@ -1241,7 +1241,7 @@ export function RunErrorRecoveryCard({
           {t("agentChat.recovery.newChatHint")}
         </CalloutText>
       )}
-      {retryHasUnavailableAttachment && (
+      {retryHasUnavailableAttachment && !onStartSuccessor && (
         <CalloutText className="text-fg-muted">
           {t("agentChat.recovery.retryAttachmentUnavailable")}
         </CalloutText>

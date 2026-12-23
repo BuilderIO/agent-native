@@ -2800,7 +2800,11 @@ function persistedMessageMetadata(
     custom?.agentNativeRetryAttachmentsUnavailable === true ||
     (requestImages !== undefined &&
       (!Array.isArray(requestImages) ||
-        requestImages.length !== retryRequestAttachments.length)) ||
+        requestImages.length !== retryRequestAttachments.length ||
+        requestImages.some((image) => {
+          const url = asRecord(image)?.url;
+          return typeof url !== "string" || !persistedFileUrl(url);
+        }))) ||
     message.parts.some((part) => {
       if (part.type !== "file") return false;
       const stored = persistableFilePart(part);

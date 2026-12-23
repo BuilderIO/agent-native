@@ -2534,7 +2534,7 @@ describe("chunk-boundary recovery", () => {
       const messages: EngineMessage[] = [
         { role: "user", content: [{ type: "text", text: "go" }] },
       ];
-      mockRunAgentLoop.mockImplementation(async (opts: any) => {
+      mockRunAgentLoop.mockImplementation(async (opts) => {
         turn.abort(reason);
         await waitForAbort(opts.signal);
         throw Object.assign(new Error("aborted"), { name: "AbortError" });

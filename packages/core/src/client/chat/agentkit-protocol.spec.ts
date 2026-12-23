@@ -7758,7 +7758,8 @@ describe("createAgentKitProtocolAdapter", () => {
       }));
       const transport = createAgentKitProtocolAdapter(runtime);
       try {
-        const { runId } = await transport.continueRun!({
+        if (!transport.continueRun) throw new Error("Missing continuation");
+        const { runId } = await transport.continueRun({
           threadId: "thread-1",
           runId: "run-original",
         });

@@ -5118,6 +5118,63 @@ describe("createAgentNativeAgentKitTransport", () => {
       await transport.dispose();
     });
 
+    it("marks a single inline optimized image unavailable after reloading its durable original", async () => {
+      const threadId = "thread-lease-optimized";
+      const transport = threadServer({}, threadId);
+      const referenceUrl = "https://files.example.test/original.png";
+      const original = {
+        type: "file" as const,
+        name: "chart.png",
+        url: referenceUrl,
+        mediaType: "image/png",
+      };
+      try {
+        await transport.persistThreadSnapshot?.({
+          threadId,
+          snapshot: {
+            id: threadId,
+            createdAt: "2026-10-01T00:00:00.000Z",
+            updatedAt: "2026-10-01T00:00:01.000Z",
+            messages: [
+              {
+                id: "source",
+                role: "user",
+                parts: [original],
+                metadata: {
+                  custom: {
+                    submittedRunId: "run-original",
+                    agentNativeRetryRequestAttachments: [
+                      {
+                        type: "image",
+                        name: original.name,
+                        url: "data:image/png;base64,private-pixels",
+                        referenceUrl,
+                      },
+                    ],
+                  },
+                },
+              },
+            ],
+          },
+        });
+        const reloaded = await transport.getThreadSnapshot?.({ threadId });
+        expect(reloaded?.messages[0]).toMatchObject({
+          metadata: {
+            custom: {
+              submittedRunId: "run-original",
+              agentNativeRetryAttachmentsUnavailable: true,
+              agentNativeRetryRequestAttachments: [
+                { type: "image", name: original.name, url: referenceUrl },
+              ],
+            },
+          },
+        });
+        expect(JSON.stringify(reloaded)).not.toContain("private-pixels");
+      } finally {
+        await transport.dispose();
+      }
+    });
+
     it("persists only durable retry image fields needed by Continue after reload", async () => {
       const threadId = "thread-continue-resized-image";
       const transport = threadServer({}, threadId);
