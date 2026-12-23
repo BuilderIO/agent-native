@@ -325,7 +325,7 @@ function Row({
                 </span>
               ) : (
                 <a
-                  href={"#" + href}
+                  href={item.performanceHref ?? "#" + href}
                   className={cell}
                   aria-label={[name, copy.columns[i], text, item.sourceNote]
                     .filter(Boolean)

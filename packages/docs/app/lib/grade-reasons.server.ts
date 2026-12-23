@@ -618,10 +618,6 @@ export const gradeReasons: Partial<
           "These editors work directly on your source files, so there’s no editor project to convert.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence: "We can’t finish timing these apps without a Cursor account.",
-        status: "Not tested",
-      },
     },
   },
   "alternatives/datagrip": {
@@ -1234,11 +1230,6 @@ export const gradeReasons: Partial<
         sentence:
           "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
-      },
-      Performance: {
-        sentence:
-          "We couldn’t find a fair way to time these apps against each other. Google Sheets works with Google’s servers, so our times would partly measure the internet connection.",
-        status: "Can't test yet",
       },
       "User feedback": {
         sentence:
