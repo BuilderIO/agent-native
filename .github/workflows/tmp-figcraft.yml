@@ -1,0 +1,83 @@
+name: Temporary FigCraft install
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - ".github/workflows/tmp-figcraft.yml"
+      - ".github/tmp-figcraft/**"
+      - "packages/mods/**"
+      - "packages/docs/public/mods/index.json"
+      - "mods/**"
+      - "skills/an-*/**"
+      - "package.json"
+      - "pnpm-workspace.yaml"
+      - "pnpm-lock.yaml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tmp-figcraft-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  install:
+    if: >-
+      github.repository == 'BuilderIO/agent-native' &&
+      github.event.repository.private == false &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.head_ref == 'steve8708/figcraft-explode-layers'
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - name: Check standard runner capacity before checkout
+        run: |
+          df -h "$HOME"
+          mkdir -p "$RUNNER_TEMP/evidence"
+          df -k "$HOME" > "$RUNNER_TEMP/evidence/disk-before.txt"
+          test "$(uname -m)" = arm64
+          if (( $(df -k "$HOME" | tail -1 | awk '{print $4}') < 8 * 1024 * 1024 )); then
+            echo "::error::FigCraft needs at least 8 GiB free for this check. Stopping before checkout."
+            exit 1
+          fi
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/tmp-figcraft
+            packages/mods
+            packages/docs/public/mods
+            mods
+            skills
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.22.3"
+          package-manager-cache: false
+      - name: Provision Rust 1.95.0 on the disposable runner
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          rustup default 1.95.0
+          rustc --version
+          cargo --version
+      - name: Verify FigCraft install, explode layers, reopen and removal
+        shell: bash
+        run: |
+          set -eo pipefail
+          unset CRAFT_FONTS_DIR CRAFT_FONTS_REQUIRED
+          node .github/tmp-figcraft/check.mjs 2>&1 | tee "$RUNNER_TEMP/evidence/run.log"
+      - name: Save evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: figcraft-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/
+          retention-days: 3
+      - name: Save My FigCraft app bundle
+        if: success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: my-figcraft-app-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/app-bundle/
+          retention-days: 1
