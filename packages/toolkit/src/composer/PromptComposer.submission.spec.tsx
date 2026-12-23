@@ -573,14 +573,16 @@ describe("pasted text and an upload named like it", () => {
     });
     await vi.waitFor(() =>
       expect(
-        composerRef.current!.getDraftSnapshot!().attachmentIds,
+        composerRef.current?.getDraftSnapshot?.().attachmentIds,
       ).toHaveLength(1),
     );
     await act(async () => {
-      expect(await composerRef.current!.submit!()).toBe(true);
+      expect(await composerRef.current?.submit?.()).toBe(true);
     });
     expect(onSubmit).toHaveBeenCalledOnce();
-    const [message, files, , options] = onSubmit.mock.calls[0]!;
+    const call = onSubmit.mock.calls[0];
+    if (!call) throw new Error("The composer did not submit.");
+    const [message, files, , options] = call;
     return {
       message,
       files,
@@ -602,7 +604,7 @@ describe("pasted text and an upload named like it", () => {
       },
     });
     const sent = await submitted(() => {
-      container.querySelector(".ProseMirror")!.dispatchEvent(paste);
+      container.querySelector(".ProseMirror")?.dispatchEvent(paste);
     });
 
     expect(sent).toEqual({ message: notes, files: [], seen: [], handoff: {} });
@@ -613,7 +615,7 @@ describe("pasted text and an upload named like it", () => {
       type: "text/plain",
     });
     const sent = await submitted(() =>
-      composerRef.current!.addAttachment(file),
+      composerRef.current?.addAttachment(file),
     );
 
     expect(sent.message).toBe("Use the attached context.");
