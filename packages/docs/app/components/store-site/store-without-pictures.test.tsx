@@ -9,9 +9,12 @@ import { reviewReport } from "../../lib/store-review.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { meta } from "../../routes/apps.reviews.$slug";
 import { DEFAULT_SOCIAL_IMAGE, SITE_URL } from "../../seo";
+import type { DocsLocale } from "../docs-locale";
 import { alternativesGuide, originalGuide, reviewFor, reviews } from "./guides";
 import type { AppGuide } from "./guides/types";
 import { StoreAlternatives } from "./store-alternatives";
+import { alternatives } from "./store-alternatives-data";
+import { appScreenshots, storeApps } from "./store-content";
 import { StoreReview } from "./store-review";
 
 const published = [...reviews];
@@ -50,19 +53,28 @@ afterEach(() => {
   }
 });
 
-const render = (page: ReactNode) =>
+const render = (page: ReactNode, locale: DocsLocale = "en-US") =>
   renderToStaticMarkup(
-    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale={locale}>
       <MemoryRouter>{page}</MemoryRouter>
     </AgentNativeI18nProvider>,
   );
-async function guide(slug: string) {
+async function guide(slug: string, locale?: string) {
   const page = await loader({
-    params: { slug, locale: undefined },
-    request: new Request(SITE_URL + "/apps/alternatives/" + slug + "/"),
+    params: { slug, locale },
+    request: new Request(
+      SITE_URL +
+        (locale ? "/" + locale : "") +
+        "/apps/alternatives/" +
+        slug +
+        "/",
+    ),
   });
   assert("items" in page);
-  return { page, html: render(<StoreAlternatives page={page} />) };
+  return {
+    page,
+    html: render(<StoreAlternatives page={page} />, page.locale),
+  };
 }
 const part = (html: string, id: string) =>
   html.split('id="' + id + '"')[1]?.split("</section>")[0];
@@ -139,22 +151,47 @@ it("shows the only picture left on its own", async () => {
 });
 
 it("never borrows a picture for an app whose review has none", async () => {
-  const id = "effectcraft";
-  const before = (await guide("after-effects")).page.items;
-  const text = alternativesGuide("after-effects")?.apps[id];
-  assert.isDefined(text?.slides?.[0]);
-  const image = before.find(({ path }) => path.includes(id))?.image;
-  expect(image).not.toContain("/icons/");
-  reviews.splice(
-    reviews.findIndex((review) => review.id === id),
-    1,
-    bare(id),
+  // Any app that still has a review picture, a guide picture and a Store screenshot.
+  const listed = new Set(
+    storeApps.flatMap((app) => (appScreenshots(app).length ? [app.id] : [])),
   );
-  const { page, html } = await guide("after-effects");
-  expect(heading(html)).not.toContain(text.slides[0].src);
-  expect(page.items.find(({ path }) => path.includes(id))?.image).toContain(
-    "/icons/",
+  const review = reviews.find(
+    ({ id, original, window }) =>
+      window &&
+      listed.has(id) &&
+      alternativesGuide(original)?.apps[id]?.slides?.length &&
+      alternatives
+        .find(({ slug }) => slug === original)
+        ?.apps.some((app) => app.id === id),
   );
+  assert.isDefined(review);
+  const { id, original } = review;
+  const slide = alternativesGuide(original)?.apps[id]?.slides?.[0];
+  assert.isDefined(slide);
+  const image = ({ page }: Awaited<ReturnType<typeof guide>>) =>
+    page.items.find(({ path }) => path === "/apps/store/" + id + "/")?.image;
+  expect(image(await guide(original))).not.toContain("/icons/");
+  reviews.splice(reviews.indexOf(review), 1, bare(id));
+  const after = await guide(original);
+  expect(image(after)).toContain("/icons/");
+  expect(heading(after.html)).not.toContain(slide.src);
+});
+
+it("borrows no Store screenshot on a translated guide either", async () => {
+  const bareIds = published.flatMap(({ id, original }) =>
+    original === "typora" ? [id] : [],
+  );
+  const shots = storeApps
+    .filter(({ id }) => bareIds.includes(id))
+    .flatMap(appScreenshots);
+  const used = ({ page, html }: Awaited<ReturnType<typeof guide>>) =>
+    shots.filter(
+      ({ src }) => html.includes(src) || JSON.stringify(page).includes(src),
+    );
+  expect(used(await guide("typora", "fr-fr"))).toEqual([]);
+  // With their pictures back, the same guide shows them.
+  reviews.splice(0, reviews.length, ...published);
+  expect(used(await guide("typora", "fr-fr"))).not.toEqual([]);
 });
 
 it("shares a review without a window with the site’s default card", () => {
