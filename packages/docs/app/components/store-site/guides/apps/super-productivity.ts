@@ -10,7 +10,7 @@ export const superProductivity: AppGuide = {
     "Super Productivity suits people who overfill their days or track their time. Keep Todoist if you add most tasks from your phone or share lists.",
   edition:
     "Tested December 2026 · Super Productivity 20.4.0 in a browser (also runs on Mac, Windows, Linux, iPhone, iPad and Android)",
-  choice: "A free, open-source to-do list with a timer",
+  choice: "A free, open-source to‑do list with a timer",
   reason:
     "Super Productivity suits people who overfill their days. **It asks how long each task takes, then shows you what that adds up to.**",
   window: {
@@ -55,7 +55,7 @@ export const superProductivity: AppGuide = {
     "Super Productivity adds a timer, a daily plan and free reminders. You give up Todoist’s effortless syncing and shared projects.",
   compatibility: {
     heading: "Can you bring your Todoist tasks into Super Productivity?",
-    body: "Yes, with an importer made for Todoist. **Projects, tasks, labels and due dates come across, and most repeating tasks written in English keep repeating.** Sections, reminders, attached files, finished tasks and labels on subtasks stay behind. Priorities come across only if you choose how. Super Productivity shows you what it found before adding anything. We haven’t moved a real account, so check a project or two before you cancel Todoist.",
+    body: "Yes. The importer connects to your account with a key you copy from Todoist’s settings. Treat that key like a password. The importer can’t read CSV files. **Projects, tasks, labels and due dates come across, and most repeating tasks written in English keep repeating.** Sections, reminders, attached files, finished tasks and labels on subtasks stay behind. Priorities come across only if you choose how. Super Productivity shows you what it found before adding anything. We haven’t moved a real account, so check a project or two before you cancel Todoist.",
     evidence: {
       label: "What Super Productivity imports from Todoist",
       href: "https://super-productivity.com/docs/how-to/import-from-todoist/",
@@ -187,7 +187,10 @@ export const superProductivity: AppGuide = {
     ],
   ],
   notes: {
-    "time-tracking": "Todoist works with separate timers such as Toggl Track.",
+    "time-tracking":
+      "Todoist needs the Toggl Track browser extension and an account for this, and it works only in Todoist’s web app. Toggl says you don’t need one of its paid plans.",
+    "focus-timer":
+      "Todoist’s 2day add-on starts 25-minute focus sessions from a task and reminds you to take breaks. In Super Productivity, turn on Focus mode in the settings first.",
     calendar:
       "Todoist’s calendar needs Pro. In Super Productivity, turn on Schedule in the settings first.",
     "custom-reminders":

@@ -66,6 +66,7 @@ export const deckcraft: AppGuide = {
   original: "powerpoint",
   studies: {
     "opening-powerpoint-decks": {
+      pairs: false,
       heading:
         "Can DeckCraft open my PowerPoint files and keep them looking right?",
       body: "Mostly. We compared 26 decks as drawn by DeckCraft’s command-line tool and by Microsoft’s free web version of PowerPoint. Every deck had the right number of slides, and photo slides looked nearly identical. **Fonts and charts are where the look slips.** When a font is missing, DeckCraft tells you and picks a similar one, but lines can wrap and spill out of a box, as they do in the green one here. Charts keep their numbers, but DeckCraft can show them without patterned fills and bold labels. When we saved this chart deck with that tool and opened it in PowerPoint, the patterns and bold labels were still there. One person found equations drawn wrongly.",

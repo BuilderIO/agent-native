@@ -20,7 +20,7 @@ export const stackedit: AppGuide = {
       "**Formulas are easy to check.** Type one in LaTeX, a way of writing math as text, and StackEdit draws it beside your words. Our square root and fraction came out right.",
     ],
     bad: [
-      "**It cut a novel short and didn’t tell us.** StackEdit keeps the first 250,000 characters of a document, roughly 44,000 words. Use another app for a thesis or a book.",
+      "**It cuts long files short and doesn’t tell you.** StackEdit keeps only the first 250,000 characters of a file, roughly 44,000 words. In our test, two of 20 Markdown files were longer than that, and the end of each was missing on the screen. Keep your original if a file is that long.",
       "**Don’t count on problems being fixed.** People still report bugs, but the last change to its code was in May 2023. In 2025, one person said almost all their notes had disappeared and they couldn’t get them back.",
       "**Syncing may let you down.** Many people say Google has blocked StackEdit from their Drive since late 2024, and some say syncing scrambled their text. We didn’t link an account, so try it with a page you don’t need.",
     ],
@@ -68,6 +68,9 @@ export const stackedit: AppGuide = {
   method: [
     [
       "We used StackEdit 5.15.4 in a browser on a Mac in December 2026. We opened an exhibition plan, a page of math and a whole novel, saved a Markdown file and a web page, and wrote with the connection cut. We didn’t link a cloud account or pay for a sponsorship. Typora 1.14.18 was open on the same plan.",
+    ],
+    [
+      "We also ran our own copy of version 5.15.4 on Linux. We opened 20 Markdown files there, added a few words to a heading in each and looked at the result on the screen. The two longest had lost their endings.",
     ],
     [
       "The exhibition is a sample plan. The prints are real works by Katsushika Hokusai, from ",
@@ -163,7 +166,7 @@ export const stackedit: AppGuide = {
       kind: "images",
       id: "keeping-notes-safe-in-stackedit",
       heading: "Will my notes be safe in StackEdit?",
-      body: "Not without a copy somewhere else. This is where StackEdit struggles. We gave it a whole novel, and **it kept about the first fifth and dropped the rest without a warning**. The limit is 250,000 characters, or roughly 44,000 words. Someone lost work to that limit in 2019. In 2025, another person found almost all their notes gone and couldn’t get them back. Short notes did survive closing the connection and reloading in our test. Still, save a Markdown file of anything that matters.",
+      body: "Not without a copy somewhere else. We gave it a whole novel, and **it kept about the first fifth and dropped the rest without a warning**. The limit is 250,000 characters, or roughly 44,000 words. In a file that’s already at the limit, adding text at the top also removes the same amount from the end. Short notes did survive closing the connection and reloading in our test. Save a separate copy of important notes. For long files, keep the original.",
       images: [
         {
           label: "StackEdit, where the novel stops",
@@ -175,14 +178,10 @@ export const stackedit: AppGuide = {
         "Text from Moby-Dick by Herman Melville, public domain. ",
         {
           text: "The limit in StackEdit’s code",
-          href: "https://github.com/benweet/stackedit/blob/master/src/data/constants.js",
+          href: "https://github.com/benweet/stackedit/blob/6dce2a5e36b755a0c244522b48a06c91a2df0f59/src/data/constants.js#L25",
         },
         {
-          text: "Work lost to the limit",
-          href: "https://github.com/benweet/stackedit/issues/1453",
-        },
-        {
-          text: "The report about lost notes",
+          text: "The 2025 report about lost notes",
           href: "https://github.com/benweet/stackedit/issues/1879",
         },
       ],
@@ -269,7 +268,7 @@ export const stackedit: AppGuide = {
     citations: {
       value: "missing",
       source: "https://github.com/benweet/stackedit/issues/1580",
-      note: "People have asked StackEdit for citations and Typora for reference manager support.",
+      note: "People have asked StackEdit for citations. Typora has no built-in Zotero link, but a free add-on offers one with extra setup.",
     },
     "one-document": {
       value: "missing",

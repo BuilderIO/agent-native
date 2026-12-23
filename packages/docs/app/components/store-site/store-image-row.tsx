@@ -33,9 +33,11 @@ const step =
 export function ImageRow({
   images,
   wide = false,
+  pairs = false,
 }: {
   images: RowImage[];
   wide?: boolean | undefined;
+  pairs?: boolean | undefined;
 }) {
   const [open, setOpen] = useState<number | null>(null);
   const opener = useRef<HTMLAnchorElement | null>(null);
@@ -47,7 +49,9 @@ export function ImageRow({
       <div
         className={
           "grid gap-2 sm:gap-4 " +
-          (columns[images.length] ?? "grid-cols-2 sm:grid-cols-3")
+          (pairs
+            ? "grid-cols-2"
+            : (columns[images.length] ?? "grid-cols-2 sm:grid-cols-3"))
         }
       >
         {images.map(({ label, detail, src, alt, width, height }, i) => (
