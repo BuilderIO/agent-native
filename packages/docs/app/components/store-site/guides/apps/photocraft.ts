@@ -159,14 +159,14 @@ export const photocraft: AppGuide = {
     "**PhotoCraft is changing quickly.** Nearly all of this work landed in October and November. The count includes automated changes, so it doesn’t tell you how many new features shipped.",
   original: "photoshop",
   performance:
-    "**On a large, simple PSD, most waits feel the same.** A 340 MB file opens in about four tenths of a second in either editor, and saving it back is slightly quicker in PhotoCraft. A blur on a separate 4K image lands almost instantly in both. PNG export is the exception. It takes about 1.9 times as long as in Photoshop, which adds up if you export large files all day.",
+    "**On a large, simple PSD, most waits feel the same.** A 340 MB file opens in about four tenths of a second in either editor, and saving it back takes about as long in both. A blur on a separate 4K image lands almost instantly in both. PNG export is the exception. It takes about 1.9 times as long as in Photoshop, which adds up if you export large files all day.",
   performanceText: {
     scope:
       "Opening, saving and exporting a 340 MB PSD, plus blurring a separate 4K PNG, in the Mac apps on one M4 Max",
     method:
       "We haven’t graded speed yet, because the apps ran in a fixed order and some times varied by more than 15% from run to run. The times here are medians of at least three runs, and each small chart compares speed within one task.",
     limits:
-      "We tested on one M4 Max with warm caches. The apps ran one after another, not in alternating rounds. That order, different zoom levels and low scratch space may have affected the results. PNG timing starts at the final Save confirmation, so it excludes earlier preparation. The download has every run we counted.",
+      "We tested on one M4 Max with warm caches. The fixed order, different zoom levels and low scratch space may have affected the results. PNG timing starts at the final Save confirmation, so it excludes earlier preparation. The download has every run we counted.",
     evidence: "How we timed the 340 MB PSD",
   },
   stories: [

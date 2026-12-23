@@ -47,9 +47,9 @@ export const photoshop: OriginalGuide = {
     scope:
       "Opening, saving and exporting a 340 MB PSD, plus blurring a separate 4K PNG, on one M4 Max. We haven’t timed saving or blur in Compositor.",
     method:
-      "We haven’t graded speed yet. The apps ran in a fixed order, and some times varied by more than 15% from run to run. We’ll grade it once we’ve timed the same four tasks in all three editors, taking turns. The times here are medians of at least three runs, and each small chart compares speed within one task.",
+      "We haven’t graded speed yet. The apps ran in a fixed order, and some times varied by more than 15% from run to run. We’ll grade it once we’ve timed the same four tasks in Photoshop, PhotoCraft and Compositor, taking turns. The times here are medians of at least three runs, and each small chart compares speed within one task.",
     limits:
-      "We tested on one M4 Max with warm caches. Compositor’s times are from version 1.9.5. The apps ran one after another, not in alternating rounds. That order, different zoom levels and low scratch space may have affected the results. PNG timing starts at the final Save confirmation, so it excludes earlier preparation. Photoshop showed a scratch space warning at every launch, and the launch times include that delay.",
+      "We tested on one M4 Max with warm caches. Compositor’s times are from version 1.9.5. The fixed order, different zoom levels and low scratch space may have affected the results. PNG timing starts at the final Save confirmation, so it excludes earlier preparation. Photoshop showed a scratch space warning at every launch, and the launch times include that delay.",
     evidence: "Test files and measurements",
     extraEvidence: "Layer shortcut tests",
     shortLabels: {
