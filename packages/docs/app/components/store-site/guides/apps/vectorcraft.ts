@@ -39,7 +39,8 @@ export const vectorcraft: AppGuide = {
       "VectorCraft is a free drawing app for logos, icons, posters and maps, with a layout familiar to Illustrator users. **It’s at its best when you hand over a finished PDF or SVG.** The first version only came out in October 2026, so keep copies of anything you care about.",
     good: [
       "**VectorCraft’s makers list .ai support.** You can try opening the original before asking for an SVG copy.",
-      "**You can hide part of a drawing.** In our SVG, turning off the only layer hid the whole village. We could hide and restore just the hut in front by switching its group off and on.",
+      "**It goes well past basic shapes.** The makers list Image Trace, gradient mesh and several artboards in one file.",
+      "**You can hide part of a drawing.** We hid the whole village by switching off its layer, or just the front hut by switching off its group.",
     ],
     bad: [
       "**Don’t promise anyone an editable .ai.** VectorCraft can save one, but its makers warn that layers and live effects may not survive. Coming the other way, effects and some brushes turn into plain shapes, so you can’t adjust them as you would in Illustrator.",
@@ -52,6 +53,33 @@ export const vectorcraft: AppGuide = {
     "We traced a butterfly photo in VectorCraft 0.25.3 and changed the color of one patch on its wing.",
   snag: "Effects and some brushes arrive in VectorCraft as plain shapes. It can save .ai too, but layers and effects may not survive the trip. Its makers call it about two-thirds ready for professional work.",
   comparison: "Features",
+  notes: {
+    "open-ai-files":
+      "VectorCraft’s makers say it opens many .ai files. Some brushes and effects become plain shapes.",
+    "save-an-ai-file-someone-else-can-edit":
+      "VectorCraft’s makers warn that layers and live effects can change when you save as .ai.",
+    "combine-and-cut-shapes":
+      "Use Pathfinder to join shapes or cut one out of another.",
+    "several-artboards-in-one-file":
+      "VectorCraft’s makers list support for several artboards in one document.",
+    "turn-a-picture-into-vector-shapes":
+      "Use Image Trace, then choose Expand to edit individual shapes.",
+    "text-styles-you-can-reuse":
+      "Change a text style once to update every heading that uses it.",
+    "pdf-x-files-for-printers":
+      "VectorCraft supports PDF/X. Ask your printer which version to use.",
+    "3d-shapes":
+      "VectorCraft can shade 3D shapes, but its lighting and surface textures are limited.",
+    "draw-from-a-written-description":
+      "VectorCraft has no built-in tool for drawing from a text prompt.",
+    "share-a-link-for-comments":
+      "Send a PDF for comments. VectorCraft has no built-in review links.",
+    "edit-svg-files":
+      "In VectorCraft, hiding a group in an SVG hid one hut and left the rest of the scene visible.",
+    "draw-and-reshape-curves":
+      "In VectorCraft, we moved one point in an SVG with Direct Selection. The curve next to it moved too.",
+    gradients: "VectorCraft offers linear and radial gradients.",
+  },
   tradeoff:
     "VectorCraft covers logos, icons, posters and maps, with gradient mesh, image tracing and several artboards in one file. It has no review links for clients and can't draw from a written description.",
   compatibility: {

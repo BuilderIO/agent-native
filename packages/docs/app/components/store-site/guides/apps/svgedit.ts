@@ -50,6 +50,32 @@ export const svgedit: AppGuide = {
     "We opened a National Park Service campground icon and changed the color of one tent.",
   snag: "SVG-Edit can’t open .ai files. Ask for an SVG copy if someone sends you an Illustrator drawing.",
   comparison: "Features",
+  notes: {
+    "open-ai-files": "SVG-Edit needs an SVG copy of an .ai drawing.",
+    "save-an-ai-file-someone-else-can-edit":
+      "SVG-Edit saves SVG and exports PNG or a flat PDF. It can’t save .ai.",
+    "combine-and-cut-shapes":
+      "You can group shapes, but you can’t cut one out of another.",
+    "gradient-mesh":
+      "SVG-Edit has linear and radial gradients. It can’t shade a surface with a mesh.",
+    "turn-a-picture-into-vector-shapes":
+      "SVG-Edit has no automatic tracing tool. Draw the outline with the Path tool instead.",
+    "text-styles-you-can-reuse":
+      "Format each piece of text separately in SVG-Edit.",
+    "see-each-ink-before-printing":
+      "Useful for premixed inks, called spot colors, and for catching text that would print in the wrong ink.",
+    "pdf-x-files-for-printers":
+      "SVG-Edit puts a flat picture in a PDF and has no PDF/X option.",
+    "3d-shapes": "SVG-Edit has no tool for making 3D shapes.",
+    "draw-from-a-written-description":
+      "SVG-Edit has no built-in tool for drawing from a text prompt.",
+    "share-a-link-for-comments":
+      "Send a copy for comments. SVG-Edit has no built-in review links.",
+    "edit-svg-files":
+      "In SVG-Edit, we ungrouped a diagram to change a label in an unsaved copy.",
+    "draw-and-reshape-curves": "In SVG-Edit the pen is called the Path tool.",
+    gradients: "SVG-Edit offers linear and radial gradients.",
+  },
   tradeoff:
     "SVG-Edit covers shapes, curves, text, layers and gradients. It can't cut one shape out of another, trace a picture or work on several artboards. For a new logo, use VectorCraft or Illustrator.",
   compatibility: {
