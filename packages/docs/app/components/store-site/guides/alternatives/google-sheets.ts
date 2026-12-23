@@ -21,7 +21,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       good: [
         "**One link keeps everyone on the same sheet.** Google lets you choose who can edit, comment or only view, and shows changes as people type.",
         "**You can undo last week’s mistake.** Version history keeps earlier copies of the sheet, and you can bring one back.",
-        "**Google Sheets is free for personal use.** Your sheets share 15 GB of free storage with Gmail and Google Photos.",
+        "**Google Sheets is free for personal use.**",
       ],
       bad: [
         "**Big sheets can get slow.** Some people notice delays when formulas pull in data from other files.",
