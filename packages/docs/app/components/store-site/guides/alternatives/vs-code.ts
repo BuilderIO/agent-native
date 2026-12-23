@@ -3,7 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const vsCodeAlternatives: AlternativesGuide = {
   slug: "vs-code",
-  lead: "VS Code is already free, so what would you gain by switching? We compared it with **VS Code (OSS)** and **Zed** to see which extensions, shortcuts and ways of working you could keep.",
+  lead: "VS Code is already free, so what would you gain by switching? Its core is open source, but the app you download from Microsoft adds Microsoft’s own extras and has its own license. **VS Code (OSS)** is built from the open code and gets its extensions from Open VSX, an open alternative to Microsoft’s marketplace. We compared both with **Zed** to see which extensions and shortcuts you could keep.",
   overview:
     "**VS Code (OSS) keeps the familiar layout** inside Agent-Native. **Zed gives more of the window to your code** and shows several changed files in one scrolling view.",
   original: {

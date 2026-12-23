@@ -15,7 +15,7 @@ export const codeServer: AppGuide = {
     "VS Code (OSS) looks and works like the editor you know because it’s built from the same open code. The Store edition runs on your computer. If you host code-server yourself, you can reach the same files, terminal and extensions from a laptop or tablet.",
   verdict: {
     intro:
-      "**The Store edition opens inside Agent-Native.** You can use mods to move your tabs to the side or change the layout. Which of your extensions can you take with you?",
+      "**VS Code and VS Code (OSS) share the same open-source core.** Microsoft’s download adds its own extras, like the Visual Studio Marketplace, and has its own license. The Store edition runs on your computer inside Agent-Native. You can change its layout with mods and get extensions from Open VSX.",
     good: [
       "**You can bring your settings and shortcuts.** Coder’s guide explains how to copy them from VS Code.",
       "**You can share one setup across devices.** If you host code-server yourself, you can reach your tools from another laptop or an iPad with a keyboard.",
