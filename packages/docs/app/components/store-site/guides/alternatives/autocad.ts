@@ -7,8 +7,7 @@ export const autocadAlternatives: AlternativesGuide = {
   overview:
     "**Start with DXF for LibreCAD and QCAD Community.** Neither opened the DWGs we tried on Linux, and both lost sheet content when saving DXF. CADCraft’s desktop app opened a DWG, but its makers warn that saving can drop objects.",
   original: {
-    intro:
-      "AutoCAD lets you type commands below the drawing. If you already know the shortcuts, you can start a line or trim a wall without reaching for a menu.",
+    intro: "AutoCAD lets you type commands below the drawing.",
     good: "**Keep the drawing in DWG.** When a client wants an editable AutoCAD file back, you can work in the original format. Autodesk’s eTransmit tool bundles the drawing with its linked files.",
     bad: "**The subscription adds up.** Autodesk lists one US seat at $2,095 a year or $260 paid monthly. Autodesk also offers a 15-day trial.",
     slides: [
@@ -25,7 +24,7 @@ export const autocadAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "AutoCAD lets you type commands below the drawing. If you already know the shortcuts, you can start a line or trim a wall without reaching for a menu.",
+        "If you already know the shortcuts, you can start a line or trim a wall without reaching for a menu.",
       good: [
         "**Keep the drawing in DWG.** When a client wants an editable AutoCAD file back, you can work in the original format. Autodesk’s eTransmit tool bundles the drawing with its linked files.",
         "**Automate repeated work.** An AutoCAD drafter describes using AutoLISP to turn routine drafting tasks into scripts.",
@@ -103,7 +102,7 @@ export const autocadAlternatives: AlternativesGuide = {
   apps: {
     cadcraft: {
       intro:
-        "CADCraft puts the command line below the drawing and the layer list on the right. The Store edition runs in a browser, so the first thing to ask for is a DXF.",
+        "CADCraft puts the command line below the drawing and the layer list on the right.",
       good: "**Familiar commands carry over.** In CADCraft’s browser edition, DLI added a dimension and H opened the hatch dialog. The dimension and hatch survived a save and reopen in CADCraft.",
       bad: "**A saved DWG can lose objects.** CADCraft’s makers still call it pre-alpha and warn that some large or 3D files may fail to open. Keep the original and check the return copy in AutoCAD.",
       slides: [
@@ -124,7 +123,7 @@ export const autocadAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "CADCraft puts the command line below the drawing and the layer list on the right. The Store edition runs in a browser, so the first thing to ask for is a DXF.",
+          "The Store edition runs in a browser, so the first thing to ask for is a DXF.",
         good: [
           "**Familiar commands carry over.** In CADCraft’s browser edition, DLI added a dimension and H opened the hatch dialog. The dimension and hatch survived a save and reopen in CADCraft.",
           "**You can hand over a PDF.** The browser edition plotted a sheet of colored layers in black. Check a known length on paper with page scaling off.",
@@ -201,7 +200,7 @@ export const autocadAlternatives: AlternativesGuide = {
     },
     librecad: {
       intro:
-        "LibreCAD is a free 2D drafting app for plans you can exchange as DXF. The drawing sits between the tools on the left and the layer list on the right.",
+        "LibreCAD is a free 2D drafting app for plans you can exchange as DXF.",
       good: "**You can work from a DXF.** LibreCAD opened the church plan we converted with CADCraft’s command-line tool. If a survey looks like a dot, zoom in on the drawing before assuming it’s empty.",
       bad: "**Ask for DXF before you start.** LibreCAD describes its DWG support as basic. On Linux, even the older DWGs we tried failed to open.",
       slides: [
@@ -215,7 +214,7 @@ export const autocadAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "LibreCAD is a free 2D drafting app for plans you can exchange as DXF. The drawing sits between the tools on the left and the layer list on the right.",
+          "The drawing sits between the tools on the left and the layer list on the right.",
         good: [
           "**You can work from a DXF.** LibreCAD opened the church plan we converted with CADCraft’s command-line tool. If a survey looks like a dot, zoom in on the drawing before assuming it’s empty.",
           "**Edit one block to change every copy.** In LibreCAD on Linux, adding a ring to a plant symbol updated all three places we’d used it. The changes survived reopening.",
@@ -286,8 +285,7 @@ export const autocadAlternatives: AlternativesGuide = {
       },
     },
     qcad: {
-      intro:
-        "QCAD Community is the free 2D edition of QCAD. It opened newer DXF drawings on Linux, but Save As offered only DXF 2000 (R15).",
+      intro: "QCAD Community is the free 2D edition of QCAD.",
       good: "**Protect a layer while you draw.** In QCAD Community on Linux, locking the glass layer kept us from selecting it by mistake. We could also hide it and bring it back.",
       bad: "**Ask for DXF.** QCAD Community on Linux couldn’t open either DWG we tried. Even if a DWG opens in the Professional trial, check that you have a DXF before the trial ends.",
       slides: [
@@ -301,7 +299,7 @@ export const autocadAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "QCAD Community is the free 2D edition of QCAD. It opened newer DXF drawings on Linux, but Save As offered only DXF 2000 (R15).",
+          "QCAD Community opened newer DXF drawings on Linux, but Save As offered only DXF 2000 (R15).",
         good: [
           "**Protect a layer while you draw.** In QCAD Community on Linux, locking the glass layer kept us from selecting it by mistake. We could also hide it and bring it back.",
           "**Start tools with two letters.** QCAD lists two-letter shortcuts for Community. On Linux, TR selected a rectangle, so use the Trim tool to shorten a line.",
