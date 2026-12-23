@@ -863,15 +863,14 @@ const cases = {
       { from: 300, to: 1440 },
     ]);
     // One of them for real: the search button at the top left opens its list.
-    const search = await agents
-      .locator(".part.titlebar .left-toolbar-container .codicon-search:visible")
-      .first()
-      .boundingBox();
+    const searchButton =
+      ".part.titlebar .left-toolbar-container .action-label.codicon-search";
+    const search = await agents.locator(searchButton).boundingBox();
     const list = agents.locator(".quick-input-widget:visible");
     const tools = await hand(agents, agentsId);
     await byHand("agents_search_opens", {}, async () => {
       const middle = [search.x + search.width / 2, search.y + search.height / 2];
-      await clickButton(tools, middle.map(Math.round), { act: true });
+      await clickButton(tools, middle.map(Math.round), { act: searchButton });
       await list.waitFor({ timeout: 5000 });
       await tools.disarm();
     });

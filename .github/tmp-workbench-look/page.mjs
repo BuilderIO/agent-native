@@ -263,7 +263,8 @@ export function dragMarks({ from, to, height }) {
 
 /**
  * Gets ready for one real click on the button at this point. False when no button is there. Every press is noted with
- * whether its way led through that button. Unless `act`, the page's own code never hears of it.
+ * whether its way led through that button, and the page's own code never hears of it. Only when `act` is the selector of
+ * the one button that may do its work, and this is that button, presses on it get through. Presses elsewhere never do.
  */
 export function armPress({ point, act }) {
   globalThis.__press?.end();
@@ -271,11 +272,13 @@ export function armPress({ point, act }) {
     .elementFromPoint(...point)
     ?.closest(".frame-button, .action-label");
   if (!button || button.closest(".disabled")) return false;
+  if (act && !button.matches(act)) return false;
   const types = ["pointerdown", "mousedown", "pointerup", "mouseup", "click", "dblclick"];
   const events = [];
   const note = (e) => {
-    events.push({ type: e.type, inside: e.composedPath().includes(button) });
-    if (act) return;
+    const inside = e.composedPath().includes(button);
+    events.push({ type: e.type, inside });
+    if (act && inside) return;
     e.stopImmediatePropagation();
     e.preventDefault();
   };

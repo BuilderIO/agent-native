@@ -18,7 +18,8 @@ import test from "node:test";
 
 import { plainGit, verifySource } from "./identity.mjs";
 import { captures, fileOf, published, widths } from "./media.mjs";
-import { clickButtons, moveAndReturn } from "./press.mjs";
+import { armPress, disarmPress, pressEvents } from "./page.mjs";
+import { clickButton, clickButtons, moveAndReturn } from "./press.mjs";
 import { compare, runCases, until } from "./runner.mjs";
 import { run, shoot } from "./shoot.mjs";
 import { stage } from "./stage.mjs";
@@ -350,14 +351,15 @@ test("a question that throws has no answer yet, and stops in time", async () => 
 });
 
 /** A made-up window for the real mouse. `answer` changes what one press reports or does. */
-function hand({ armed = true, events, answer = () => ({}), app = () => {} } = {}) {
+function hand({ armed = true, events, answer = () => ({}), app = () => {}, wait = () => {} } = {}) {
   const place = { x: 0, y: 30, width: 1440, height: 900 };
   let presses = 0;
   let disarmed = 0;
+  let waits = 0;
   const good = ["pointerdown", "mousedown", "pointerup", "mouseup", "click"];
   return {
     tools: {
-      wait: async () => {},
+      wait: async () => wait(place, ++waits),
       bounds: async () => ({ ...place }),
       arm: async () => armed,
       disarm: async () => disarmed++,
@@ -412,6 +414,78 @@ for (const [name, options, code, presses] of [
     await assert.rejects(moveAndReturn(h.tools, [100, 20]), { code });
     assert.equal(h.result().presses, presses);
   });
+test("refuses the return when the window drifts between the two drags", async () => {
+  const h = hand({ wait: (place, n) => n === 1 && (place.x += 2) });
+  await assert.rejects(moveAndReturn(h.tools, [100, 20]), { code: "WINDOW_NOT_IN_PLACE" });
+  assert.equal(h.result().presses, 1);
+});
+test("notices a window that drifts after the return", async () => {
+  const h = hand({ wait: (place, n) => n === 2 && (place.y += 1) });
+  await assert.rejects(moveAndReturn(h.tools, [100, 20]), { code: "WINDOW_NOT_BACK" });
+  assert.equal(h.result().presses, 2);
+});
+
+/** A page with a Search button at x 10 and another button at x 40. `press` sends one event the way a browser would. */
+function madeUpPage(t) {
+  const button = (kind) => ({
+    kind,
+    closest: (selector) => (selector === ".disabled" ? null : button[kind]),
+    matches: (selector) => selector === "." + kind,
+  });
+  for (const kind of ["search", "other"]) button[kind] = button(kind);
+  const listeners = new Map();
+  const names = ["document", "addEventListener", "removeEventListener", "__press"];
+  const before = names.map((name) => Object.getOwnPropertyDescriptor(globalThis, name));
+  t.after(() =>
+    names.forEach((name, i) =>
+      before[i] ? Object.defineProperty(globalThis, name, before[i]) : delete globalThis[name],
+    ),
+  );
+  globalThis.document = { elementFromPoint: (x) => (x < 30 ? button.search : button.other) };
+  globalThis.addEventListener = (type, f) => listeners.set(type, f);
+  globalThis.removeEventListener = (type) => listeners.delete(type);
+  const acted = [];
+  const press = (kind) => {
+    for (const type of ["mousedown", "mouseup", "click"]) {
+      let through = true;
+      listeners.get(type)?.({
+        type,
+        composedPath: () => [button[kind]],
+        stopImmediatePropagation: () => (through = false),
+        preventDefault() {},
+      });
+      if (through) acted.push(kind + " " + type);
+    }
+  };
+  return { press, acted, listeners };
+}
+test("Search may act, and nothing else", (t) => {
+  const { press, acted, listeners } = madeUpPage(t);
+  // Another button where Search should be: nothing is armed, so nothing is pressed.
+  assert.equal(armPress({ point: [40, 20], act: ".search" }), false);
+  assert.equal(listeners.size, 0);
+
+  assert.equal(armPress({ point: [10, 20], act: ".search" }), true);
+  press("other"); // A press that lands elsewhere is noted and goes nowhere.
+  assert.deepEqual(acted, []);
+  assert(pressEvents().every((e) => !e.inside));
+  press("search");
+  assert.deepEqual(acted, ["search mousedown", "search mouseup", "search click"]);
+
+  // Without a named button nothing gets through, not even on the right one.
+  acted.length = 0;
+  assert.equal(armPress({ point: [10, 20] }), true);
+  press("search");
+  press("other");
+  assert.deepEqual(acted, []);
+  disarmPress();
+  assert.equal(listeners.size, 0);
+});
+test("a wrong target for Search ends without a press", async () => {
+  const h = hand({ armed: false });
+  await assert.rejects(clickButton(h.tools, [10, 20], { act: ".search" }), { code: "NO_BUTTON_THERE" });
+  assert.equal(h.result().presses, 0);
+});
 test("no strip, no buttons", async () => {
   const h = hand();
   await assert.rejects(moveAndReturn(h.tools, undefined), { code: "NO_STRIP" });
