@@ -285,7 +285,7 @@ export const appleNotes: GuideData = {
     ],
     [
       "What is the best free Apple Notes alternative?",
-      "AFFiNE for most people, because it runs on Windows, Linux and Android and opens Markdown notes. Its free plan syncs three devices. Choose Memos for short notes on a server of your own.",
+      "It depends on your devices. AFFiNE runs on Windows, Linux and Android, and its free plan syncs three devices. Choose Memos for short notes on a server of your own.",
       "AFFiNE pricing",
       "https://affine.pro/pricing",
     ],

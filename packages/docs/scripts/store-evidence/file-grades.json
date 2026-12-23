@@ -7,6 +7,14 @@
       "EffectCraft": "0 of 20 projects opened correctly. We made the projects ourselves."
     }
   },
+  "dbdiagram-io": {
+    "label": "Diagrams moved between dbdiagram.io and drawDB",
+    "total": 12,
+    "passed": {},
+    "counts": {
+      "drawDB": "0 of 12 diagrams came back complete. Four didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and six lost a setting for empty text fields. We made the files from our own apps’ database designs."
+    }
+  },
   "audition": {
     "label": "Edited recordings that opened correctly in Audition",
     "total": 20,
@@ -38,6 +46,9 @@
     },
     "instead": {
       "Shotcut": "No way to open Premiere Pro projects"
+    },
+    "counts": {
+      "FilmCraft": "0 of 12 timelines exported from Premiere opened correctly in FilmCraft’s web edition. We made the timelines ourselves."
     }
   },
   "final-cut-pro": {
@@ -50,13 +61,28 @@
       "Shotcut": "No way to open Final Cut Pro projects"
     }
   },
+  "autocad": {
+    "label": "Drawings that matched the original apart from our edit",
+    "total": 20,
+    "note": "Graded on 20 public drawings, mostly of single parts and panels. They don’t show how a full set of construction sheets opens.",
+    "passed": {
+      "QCAD Community": 0,
+      "LibreCAD": 0,
+      "CADCraft": 0
+    },
+    "notes": {
+      "QCAD Community": "QCAD Community opened 18 of the 20 drawings, and none of the 20 passed. AutoCAD couldn’t open one of the copies QCAD saved. In twelve, the drawing itself looked right in both apps, but each of those copies gained an empty page tab (14 copies in all) and unused line types (17 of the 18 copies it saved).",
+      "LibreCAD": "LibreCAD opened 18 of the 20 drawings, and none came back without other changes. AutoCAD couldn’t open one of the copies LibreCAD saved. In twelve, the drawing itself looked right in both apps, but LibreCAD had added unused line types to every copy it saved and lost the page tabs in four. It also changed the units in three of those twelve. We couldn’t judge how two others looked.",
+      "CADCraft": "CADCraft’s web edition opened 18 of the 20 drawings, and none came back without other changes. AutoCAD couldn’t open one of the copies CADCraft saved. In fourteen, the drawing itself looked right in both apps, but CADCraft had added an empty layer to 17 copies. In another, two lines under the drill notes were cut short."
+    }
+  },
   "acrobat": {
     "label": "PDFs that kept their page changes and looked right in the app and in Acrobat",
-    "total": 35,
-    "passed": {
-      "PdfCraft": 35
-    },
-    "note": "Graded on 35 documents published by other people. Eight were already PDFs, and we saved the other 27 as PDFs from their published presentations."
+    "total": 23,
+    "passed": {},
+    "counts": {
+      "PdfCraft": "10 of 23 documents passed. We give a letter only when at least 20 files have a clear result. Here 16 did. All 23 kept both page changes. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell. Three were already PDFs, and we saved the other 20 as PDFs from their published presentations. All 23 were published by other people."
+    }
   },
   "tldraw": {
     "label": "Boards that stayed editable",
@@ -114,6 +140,26 @@
     "passed": {},
     "counts": {
       "GridCraft": "13 of 20 spreadsheets came through an edit in the web version with everything in place. In the other seven, GridCraft showed the words “Axis Title” on a chart but didn’t save them into the file. We made the spreadsheets ourselves."
+    }
+  },
+  "illustrator": {
+    "label": "Drawings that opened, kept our edit and reopened correctly",
+    "total": 20,
+    "passed": { "SVG-Edit": 13 },
+    "note": "Graded on 20 published drawings exported from Illustrator as SVG. Most are small icons, maps and diagrams.",
+    "counts": {
+      "VectorCraft": "11 of 20 published drawings exported from Illustrator passed. Eight failed, and we couldn’t tell for one. We give a letter only when at least 20 files have a clear result. Here 19 did. On four drawings, VectorCraft’s web edition showed pink boxes behind text that it displayed in a different font. Three of them failed because of that."
+    },
+    "notes": {
+      "SVG-Edit": "In two of the 13, Illustrator got the text back in more pieces."
+    }
+  },
+  "notion": {
+    "label": "Pages that looked right in the app and back in Notion",
+    "total": 22,
+    "passed": {},
+    "counts": {
+      "AFFiNE": "0 of 22 pages looked right in the app and back in Notion. We made the pages ourselves."
     }
   }
 }
