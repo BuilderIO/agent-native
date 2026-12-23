@@ -102,7 +102,7 @@ jobs:
             --arg repo "$REPO" \
             --arg head "$HEAD_SHA" \
             '.state == "open" and .draft == false and
-              .user.login == "builder-io-integration[bot]" and
+              (.user.login == "builder-io-integration[bot]" or .user.login == "builderio-ci[bot]") and
               .head.ref == "changeset-release/main" and
               .head.repo.full_name == $repo and
               .head.sha == $head and
@@ -275,7 +275,7 @@ jobs:
             --arg repo "$REPO" \
             --arg head "$HEAD_SHA" \
             '.state == "open" and .draft == false and
-              .user.login == "builder-io-integration[bot]" and
+              (.user.login == "builder-io-integration[bot]" or .user.login == "builderio-ci[bot]") and
               .head.ref == "changeset-release/main" and
               .head.repo.full_name == $repo and
               .head.sha == $head and
@@ -301,7 +301,7 @@ jobs:
             --arg repo "$REPO" \
             --arg head "$HEAD_SHA" \
             '.state == "open" and .draft == false and
-              .user.login == "builder-io-integration[bot]" and
+              (.user.login == "builder-io-integration[bot]" or .user.login == "builderio-ci[bot]") and
               .head.ref == "changeset-release/main" and
               .head.repo.full_name == $repo and .head.sha == $head and
               .base.ref == "main" and .base.repo.full_name == $repo' <<< "$pull_request" >/dev/null; then

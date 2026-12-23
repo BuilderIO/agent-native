@@ -92,6 +92,7 @@ describe("listingThumbnailUrl", () => {
     // expiry and redaction-hold checks.
     const url = listingThumbnailUrl({
       id: "shot-1",
+      ownerEmail: "owner@example.com",
       kind: "image",
       thumbnailUrl: "https://store.example/shot.png",
     });
@@ -103,15 +104,40 @@ describe("listingThumbnailUrl", () => {
       listingThumbnailUrl({
         id: "rec-1",
         kind: "video",
+        ownerEmail: "owner@example.com",
         thumbnailUrl: "https://store.example/poster.jpg",
       }),
     ).toBe("https://store.example/poster.jpg");
   });
 });
 
+it("scopes embed and listing previews to their owner", () => {
+  vi.stubEnv("CLIPS_VIEWER_COPIES", "selected@example.com");
+  vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+  const row = {
+    id: "one",
+    ownerEmail: "other@example.com",
+    thumbnailUrl: "poster.jpg",
+    animatedThumbnailUrl: "preview.gif",
+    editsJson: JSON.stringify({
+      viewerCopyId: "existing",
+      trims: [{ startMs: 0, endMs: 1000, excluded: true }],
+    }),
+  };
+  expect(embedThumbnails(row)).toEqual({
+    thumbnailUrl: "poster.jpg",
+    animatedThumbnailUrl: "preview.gif",
+  });
+  expect(listingThumbnailUrl(row)).toBe("poster.jpg");
+  expect(
+    embedThumbnails({ ...row, ownerEmail: "selected@example.com" })
+      .thumbnailUrl,
+  ).toBe("/api/thumbnail/one");
+});
 it("keeps source thumbnails out of embed metadata and library cards after a cut", () => {
   const rec = {
     id: "one",
+    ownerEmail: "owner@example.com",
     thumbnailUrl: "source.jpg",
     animatedThumbnailUrl: "source.gif",
   };

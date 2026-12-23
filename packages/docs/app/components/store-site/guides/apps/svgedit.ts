@@ -35,7 +35,7 @@ export const svgedit: AppGuide = {
     intro:
       "SVG-Edit is a free editor that runs in your browser and changes SVG files, the kind often used for icons and logos on websites. **It’s made for small repairs**: a wrong color, a wobbly curve, a typo. You’ll learn it quickly, but you’ll also reach the end of it quickly.",
     good: [
-      "**Recoloring an icon is two clicks.** In SVG-Edit 7.5.0 we clicked the front tent in a National Park Service campground icon and chose green from the strip along the bottom. The two lines behind it stayed black. Use Open for this. One person found that a drawing they brought in with Import couldn’t be recolored.",
+      "**Recoloring an icon is two clicks.** In SVG-Edit 7.5.0 we clicked the front tent in a National Park Service campground icon and chose green from the strip along the bottom. The two lines behind it stayed black. Use Open for this.",
       "**The code is one button away.** Press SVG at the top, change a number or a color, choose Apply Changes and look at the result. If a developer has given you an exact brand color, you can paste it straight in.",
     ],
     bad: [
@@ -97,7 +97,7 @@ export const svgedit: AppGuide = {
       kind: "images",
       id: "recolor-icon",
       heading: "Can SVG-Edit recolor an icon?",
-      body: "Yes, and it's the best reason to use it. Click a part, then click a color along the bottom. **Use Open for your file, not Import.** One person found that imported drawings couldn't be recolored.",
+      body: "Yes, and it's the best reason to use it. Click a part, then click a color along the bottom. **Use Open for your file, not Import.**",
       images: [
         {
           label: "SVG-Edit",

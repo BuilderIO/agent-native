@@ -195,7 +195,7 @@ export const illustrator: GuideData = {
     {
       name: "VectorCraft",
       love: "**It feels close to Illustrator**, so old habits carry over.",
-      miss: "**Drawing tablets and stability.** On its public bug list, people report crashes and tablets that don't respond.",
+      miss: "**Drawing tablets and stability.** On its public bug list, people report crashes and pen strokes that don’t register.",
       quotes: [
         {
           text: "I spent over a decade looking for an Illustrator alternative. Muscle memory and specific workflows won out. VectorCraft is extremely close.",

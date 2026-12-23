@@ -307,6 +307,36 @@ describe("/api/thumbnail/:recordingId route", () => {
     },
   );
 
+  it.each([false, true])(
+    "preserves another owner's thumbnail selection (animated=%s)",
+    async (animated) => {
+      vi.stubEnv("CLIPS_VIEWER_COPIES", "selected@example.com");
+      vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+      viewerCopy.mockClear();
+      const recording = makeRow({
+        ownerEmail: "other@example.com",
+        editsJson: cutEdits,
+        animatedThumbnailUrl: "https://cdn.example.com/thumb.gif",
+      });
+      mockResolveAccess.mockResolvedValue({
+        role: "viewer",
+        resource: recording,
+      });
+      mockGetDb.mockReturnValue(createDbWithSelectSequence([]));
+      mockGetQuery.mockReturnValue({ animated: animated ? "1" : "0" });
+      vi.mocked(fetch).mockResolvedValue(
+        new Response("preview", {
+          headers: { "content-type": animated ? "image/gif" : "image/jpeg" },
+        }),
+      );
+      await handler(makeEvent() as never);
+      const url = vi.mocked(fetch).mock.calls[0]?.[0];
+      expect(url instanceof Request ? url.url : String(url)).toBe(
+        animated ? "https://cdn.example.com/thumb.gif" : recording.thumbnailUrl,
+      );
+      expect(viewerCopy).not.toHaveBeenCalled();
+    },
+  );
   it("proxies a public provider thumbnail", async () => {
     mockGetDb.mockReturnValue(createDbWithRow(makeRow()));
     vi.mocked(fetch).mockResolvedValue(

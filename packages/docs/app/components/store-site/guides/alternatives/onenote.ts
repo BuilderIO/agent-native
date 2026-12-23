@@ -145,8 +145,8 @@ export const onenoteAlternatives: AlternativesGuide = {
             url: "https://github.com/AlienTechSoftware/notecraft/issues/314",
           },
           {
-            kind: "good",
-            text: "I have imported one of my smaller notebooks and it now works perfectly :)",
+            kind: "bad",
+            text: "Pages can have replicated titles, and the page content is that of a page previous.",
             source: "GitHub, 2026",
             url: "https://github.com/AlienTechSoftware/notecraft/issues/416",
           },

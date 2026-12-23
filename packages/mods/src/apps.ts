@@ -39,6 +39,7 @@ import {
   git,
   json,
   save,
+  shellQuote,
   slug,
   command,
   rootOf,
@@ -46,9 +47,6 @@ import {
 import { toolEnvironment } from "./toolchain.ts";
 import { project } from "./transaction.ts";
 
-export function shellQuote(s: string) {
-  return "'" + s.replaceAll("'", "'\\''") + "'";
-}
 export function liveComponentCommand(cwd: string) {
   return "node " + shellQuote(join(cwd, "scripts/live-component.mjs"));
 }

@@ -134,7 +134,7 @@ export const conductor: GuideData = {
     {
       name: "Conductor",
       love: "“A beautiful clean UI, great UX and just an overall smooth experience,” writes one person, who calls it “a huge productivity boost”. For another, the automatic copy of the project for each agent is “the killer feature”.",
-      miss: "Openness and stability. “I don’t want to give up my freedom and get heavily reliant on closed source,” says one person who otherwise likes it. An early user stopped when their laptop “needed to be rebooted twice a day”. Older complaints about controlling it from elsewhere are out of date, because its iPhone app can now do that.",
+      miss: "Openness and stability. “I don’t want to give up my freedom and get heavily reliant on closed source,” says one person who otherwise likes it. An early user stopped when their laptop “needed to be rebooted twice a day”.",
       quotes: [
         {
           text: "a huge productivity boost",
@@ -161,7 +161,7 @@ export const conductor: GuideData = {
     {
       name: "T3 Code",
       love: "The way it handles many tasks. One person says “it’s so nice to be able to settle/snooze threads”. A “hardcore user of Conductor for a while” now calls T3 Code “excellent”.",
-      miss: "Some of Conductor’s tidiness. One person who switched misses how easily it cleans up finished work, and still opens a separate editor “just to jump to definitions”. Bugs and slowdowns come up most in its public issue list. One person found it “too buggy” in a short trial, and others object that usage reporting is on by default.",
+      miss: "One person who switched misses how easily Conductor cleans up finished work and still opens a separate editor “just to jump to definitions”. Bugs and slowdowns come up in T3 Code’s public issue list. One person found it “too buggy” in a short trial, and others object that usage reporting is on by default.",
       quotes: [
         {
           text: "it's so nice to be able to settle/snooze threads",

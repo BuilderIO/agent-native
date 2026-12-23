@@ -172,7 +172,7 @@ export const notion: GuideData = {
           "https://appflowy.com/pricing",
           "https://affine.pro/pricing",
         ],
-        note: "Notion’s free plan takes ten guests and limits how much you can add. AppFlowy’s free cloud plan is for one person, and its free server takes one person and up to three guests. AFFiNE’s free cloud takes three people, and its own server takes ten for free.",
+        note: "Notion’s free plan lets you invite up to ten guests. AppFlowy’s free cloud plan is for one person, and its free server takes one person and up to three guests. AFFiNE’s free cloud takes three people, and its own server takes ten for free.",
       },
       {
         id: "comments",
@@ -293,9 +293,9 @@ export const notion: GuideData = {
   questions: [
     [
       "Is Notion free?",
-      "For one person, up to a point. You can add others to try it out. The free plan holds a limited number of blocks, and every paragraph, list item and table row counts as one. Notion’s help pages don’t give the number, but Settings → Upgrade plan shows how many you’ve used. After that you can edit but not add, until you pay for Plus at $10 a person each month, paid yearly.",
-      "Notion on block limits",
-      "https://www.notion.com/help/understanding-block-usage",
+      "Yes. You can use Notion for free on your own. Plus costs $10 per person a month when you pay yearly.",
+      "Notion’s pricing",
+      "https://www.notion.com/pricing",
     ],
     [
       "What is the best free Notion alternative?",
@@ -323,7 +323,7 @@ export const notion: GuideData = {
     ],
   ],
   takeaway:
-    "**Switch to AppFlowy** if you want Notion’s mix of pages and databases on your own computer, and you mostly work alone at a desk.\n\n**Switch to AFFiNE** if you think in sketches and boards as much as in documents, or a few of you want to share without paying for each person.\n\n**Who should stay with Notion?** Stay if other people depend on your workspace. Shared databases, permissions and comments are what you’d miss first. Stay, too, if the free plan has room for everything you keep and you’re happy with your work being online.",
+    "**Switch to AppFlowy** if you want Notion’s mix of pages and databases on your own computer, and you mostly work alone at a desk.\n\n**Switch to AFFiNE** if you think in sketches and boards as much as in documents, or a few of you want to share without paying for each person.\n\n**Who should stay with Notion?** Stay if other people depend on your workspace. Shared databases, permissions and comments are what you’d miss first. If you work alone and you’re happy keeping your notes online, you can stay on Notion’s free plan.",
   method:
     "We checked AFFiNE’s features against its public code and guides. We used AppFlowy 0.15.3 on a Mac set to US Pacific time, without an account. For AppFlowy we used our own Markdown and CSV files, laid out the way Notion writes them, not a real export. We didn’t sign in to Notion to check its features. What we say about Notion comes from its help pages, its price page and the people who use it. The Notion picture is its maker’s own. AFFiNE’s Features grade went from a B to a C because we now give it half credit for running on your own server. That takes a separate edition you install yourself.\n\nEach report is one person describing their own use. They were picked from Hacker News, Linux app store reviews and SoftwareSuggest, so they show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 40 reports about it, and lists of bug reports never count, because people go there when something breaks.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
 };

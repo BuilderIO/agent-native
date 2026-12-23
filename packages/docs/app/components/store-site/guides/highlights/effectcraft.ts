@@ -12,8 +12,8 @@ export const effectcraftHighlights: ReviewQuote[] = [
   },
   {
     kind: "bad",
-    text: "Ram keep filling up with every frame rendered and it reaches 100%",
+    text: "When rendering with the GPU, VRAM use climbs with every frame rendered and is not released.",
     source: "GitHub, 2026",
-    url: "https://github.com/storytold/effectcraft/issues/4403",
+    url: "https://github.com/storytold/effectcraft/issues/879",
   },
 ];
