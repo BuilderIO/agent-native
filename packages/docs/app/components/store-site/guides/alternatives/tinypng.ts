@@ -20,7 +20,8 @@ export const tinypngAlternatives: AlternativesGuide = {
         credit: {
           text: "Birds: NASA/Glenn Benson. Pattern: Connected Interaction Kit, TU Delft",
           href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
-          license: "CERN-OHL-S 2.0",
+          license:
+            "https://github.com/id-studiolab/Connected-Interaction-Kit/blob/main/LICENSE",
         },
       },
       {
