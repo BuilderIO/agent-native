@@ -2,6 +2,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 
+import { BeforeAfter, beforeAfterShot } from "../before-after";
 import { apps } from "./store-content";
 import { useModCopy } from "./store-mods-copy";
 import { mods } from "./store-mods-data";
@@ -40,7 +41,7 @@ function ModExample() {
             ? "store.modsWhat.darkroomBefore"
             : "store.modsWhat.darkroomAfter",
         )}
-        className="block aspect-[16/10] h-auto w-full rounded-xl border border-solid border-[var(--b-border-default)] object-cover shadow-xl"
+        className={beforeAfterShot}
       />
     );
   }
@@ -74,28 +75,7 @@ function ModExample() {
   return (
     <div className="flex flex-col gap-3">
       <Link to={modHref(path, mod)} className="block rounded-xl">
-        <span className="relative block pb-6 ps-[16%]">
-          {shot("after")}
-          <span className="absolute bottom-0 start-0 w-[44%]">
-            {/* From the app, up to the same app with the mod. */}
-            <svg
-              aria-hidden
-              viewBox="0 0 56 48"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.5}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="absolute bottom-full end-[66%] mb-2 h-auto w-[22%] max-w-16 text-[var(--b-text-secondary)] rtl:-scale-x-100"
-            >
-              <path
-                vectorEffect="non-scaling-stroke"
-                d="M8 46C10 24 26 10 53 10M44 3l9 7-9 7"
-              />
-            </svg>
-            {shot("before")}
-          </span>
-        </span>
+        <BeforeAfter before={shot("before")} after={shot("after")} />
       </Link>
       <p className="m-0 text-end text-sm text-[var(--b-text-secondary)]">
         {caption}

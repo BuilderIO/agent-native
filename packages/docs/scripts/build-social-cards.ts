@@ -24,7 +24,8 @@ const folder = "/store-preview/social/";
 const output = join(publicDir, folder);
 // Do not republish obsolete artwork from a previous build.
 rmSync(output, { recursive: true, force: true });
-const read = (src: string) => readFileSync(join(publicDir, src.split("?")[0]));
+const read = (src: string) =>
+  readFileSync(join(publicDir, src.replace(/\?.*$/, "")));
 const manifest: Record<string, string> = {};
 const start = performance.now();
 let bytes = 0;

@@ -15,7 +15,7 @@ Choose a test to see its setup, measurements and checks on the result.
 | [Development tools](dev/README.md)              | Run local commands and read files with a scripted provider.      |
 | [Notes and tasks](notes/README.md)              | Render Markdown, open a timeline or add tasks.                   |
 | [Mail, calendars and captions](comms/README.md) | Inspect a sample message, search events or export subtitles.     |
-| [Artwork and photos](visual/README.md)          | Check exported graphics, documents and compressed images.        |
+| [Artwork and photos](visual/README.md)          | Check a JPEG rating, an editable text layer and a painted mask.  |
 | [CAD and materials](cad/README.md)              | Inspect the outputs of modeling and material workflows.          |
 | [Browsers and file sync](files/README.md)       | Restore a draft, verify a download or sync local folders.        |
 | [Zen sidebar](zen/README.md)                    | Check whether a pinned tab returns after restarting the browser. |
@@ -25,7 +25,7 @@ Choose a test to see its setup, measurements and checks on the result.
 
 **What the clock measures.** Each test defines its start, finish and success check. The median is the middle reading after sorting, or the mean of the two middle readings for an even number of trials. Some timings include automated typing, deliberate pauses, startup or waiting for the interface. Tests of individual components cover only that part of the app. A scripted AI provider checks the tool’s behavior without measuring model speed or reasoning.
 
-**When to compare.** The [scorecard rules](../README.md#reading-the-alternatives-scorecards) require the usual edition of each app, two or more matching tasks and at least three verified trials per app on each task. Older Office browser runs document which edits worked. They contribute no desktop performance scores. Look at the versions, hardware and inputs before interpreting a gap. Shared Macs were running other work during some tests. The [whiteboard test](db/README.md) included pauses for typing and the small difference was inconclusive. The [browser tests](files/README.md) used different generations of Chrome and Brave. A single product’s result can show that a workflow finished even when there’s no comparable time for another product. The [MailCraft web demo](comms/README.md) opened the sample message each time. We could not verify the same workflow in Outlook for Mac.
+**When to compare.** The [method page](https://www.agent-native.com/oss-benchmarks/methodology/?utm_source=github&utm_medium=referral&utm_content=store-evidence-readme) says which timings can earn a speed grade. Older Office browser runs document which edits worked. They contribute no desktop performance scores. Look at the versions, hardware and inputs before interpreting a gap. Shared Macs were running other work during some tests. The [whiteboard test](db/README.md) included pauses for typing and the small difference was inconclusive. The [browser tests](files/README.md) used different generations of Chrome and Brave. A single product’s result can show that a workflow finished even when there’s no comparable time for another product. The [MailCraft web demo](comms/README.md) opened the sample message each time. We could not verify the same workflow in Outlook for Mac.
 
 ## Community feedback
 

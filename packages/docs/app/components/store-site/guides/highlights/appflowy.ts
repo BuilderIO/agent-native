@@ -6,20 +6,14 @@ import type { ReviewQuote } from "../types";
 export const appflowyHighlights: ReviewQuote[] = [
   {
     kind: "good",
-    text: "Before we started this we didn’t have a good system for collaboration on projects. Now app flowy solved this. We use it for our international business and project management",
-    source: "App Store (iPhone and iPad), 2026",
-    url: "https://apps.apple.com/us/app/id6457261352?see-all=reviews",
+    text: "Good for making plans, todo lists, orginize project and so on.",
+    source: "Linux app store, 2024",
+    url: "https://odrs.gnome.org/1.0/reviews/api/app/io.appflowy.AppFlowy#616803",
   },
   {
     kind: "bad",
-    text: "The app really needs to be updated to work on the iPad. Currently it just emulates an iPhone version of the app.",
-    source: "App Store (iPhone and iPad), 2025",
-    url: "https://apps.apple.com/us/app/id6457261352?see-all=reviews",
-  },
-  {
-    kind: "bad",
-    text: "This app could be great, but you can’t even restore or import a backup without using servers!",
-    source: "App Store (iPhone and iPad), 2026",
-    url: "https://apps.apple.com/us/app/id6457261352?see-all=reviews",
+    text: "It used to work well, but after the most recent update it completely broke on my system, and doing a purge and reinstall did not solve the problem.",
+    source: "Linux app store, 2026",
+    url: "https://odrs.gnome.org/1.0/reviews/api/app/io.appflowy.AppFlowy#675981",
   },
 ];

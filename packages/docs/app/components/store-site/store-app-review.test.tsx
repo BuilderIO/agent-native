@@ -87,7 +87,10 @@ it("serves every grade panel, highlight and answer in the page", async () => {
   // oracle-change: A section shows only the grades the app has. The table at the top lists what's missing.
   expect(names).toContain("PhotoCraft Features");
   expect(section?.textContent).not.toContain("Not yet graded");
-  expect(root.querySelector("table")?.textContent).toContain("Not yet graded");
+  // oracle-change: Empty grades use their own status in the table.
+  expect(root.querySelector("table")?.textContent).not.toContain(
+    "Not yet graded",
+  );
   expect(panels).toHaveLength(names.length);
   const commits = development("PhotoCraft")?.changes?.commits.at(-1);
   expect(

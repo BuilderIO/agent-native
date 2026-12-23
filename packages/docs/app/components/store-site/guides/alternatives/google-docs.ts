@@ -78,12 +78,6 @@ export const googleDocsAlternatives: AlternativesGuide = {
           source: "Hacker News, 2024",
           url: "https://news.ycombinator.com/item?id=42226089",
         },
-        {
-          kind: "bad",
-          text: "Offline mode doesn't work on firefox for either gmail or google docs.",
-          source: "Hacker News, 2024",
-          url: "https://news.ycombinator.com/item?id=42177642",
-        },
       ],
       questions: [
         {
@@ -169,12 +163,6 @@ export const googleDocsAlternatives: AlternativesGuide = {
           "**You lose both of Docs’s safety nets.** Two people can’t type in one document, and there’s no version history to go back to. Save dated copies.",
         ],
         quotes: [
-          {
-            kind: "good",
-            text: "A plain report with a table opened almost exactly like in Word (the font changed, that's it).",
-            source: "LinkedIn, 2026",
-            url: "https://www.linkedin.com/posts/picoito_wordcraft-the-free-lookalike-we-tried-activity-7516229441841156096-jE_g",
-          },
           {
             kind: "good",
             text: "Just get a nice document going -> print -> pdf. Very easy.",
@@ -267,7 +255,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         bad: [
           "**You’re back to emailing files.** Only one person can write at a time. When a file goes to someone with Word and back, lines and pages can shift.",
           "**It looks crowded after Docs.** The buttons are small and there are many. Expect to hunt at first.",
-          "**The Mac App Store copy costs money and causes trouble.** It’s $8.99 there, and buyers reported freezes in 2024. The same app is free from LibreOffice’s own site.",
+          "**The Mac App Store copy costs money.** It’s $8.99 there. The same app is free from LibreOffice’s own site.",
         ],
         quotes: [
           {

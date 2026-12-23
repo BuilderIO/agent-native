@@ -139,15 +139,23 @@ it.each(published)(
   },
 );
 
-it("publishes the flowchart result but holds the unreleased SVG comparison", () => {
+it("publishes the flowchart result", () => {
   const pages = buildStorePages(undefined);
   const flowchart = pages.find(
     (page) => page.path === "/apps/mods/excalidraw-tidy-diagram/",
   );
   expect(flowchart?.markdown).toContain("excalidraw-tidy-diagram-result.webp");
   expect(flowchart?.markdown).toContain("#store=mod/excalidraw-tidy-diagram");
+});
+
+it("keeps the SVG-Edit catalog guide accessible but out of search", () => {
+  const pages = buildStorePages(undefined);
   const svg = publicMod("svgedit-merge-shades");
   if (!svg) throw new Error("Missing SVG-Edit guide");
+  expect(modDetail(svg)).toMatchObject({
+    screenshot: "/store-preview/mods/svgedit-merge-shades.webp",
+    before: undefined,
+  });
   expect(storeModMeta(svg, undefined, true)).toContainEqual({
     name: "robots",
     content: "noindex",

@@ -2,9 +2,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const superhumanAlternatives: AlternativesGuide = {
   slug: "superhuman",
-  lead: "Superhuman turned email into something you can race through, then put a premium price on it. Agent-Native Mail splits your inbox into tabs too, and costs nothing. **Which parts of Superhuman are really worth $30 a month to you?**",
+  lead: "Superhuman lets you split your inbox and work through it from the keyboard. **If you use Gmail, how much of that routine can you keep for free with Agent-Native Mail?**",
   overview:
-    "Try Agent-Native Mail if you use Gmail and want split tabs, snoozing and keyboard shortcuts without a monthly fee. Stay with Superhuman if you have Microsoft 365 mail, need phone apps, or want replies drafted before you open a message, which takes the $40 Business plan.",
+    "**Try Agent-Native Mail alongside Superhuman if you use Gmail and want a free inbox.** Keep Superhuman if you use Microsoft 365 or rely on read receipts.",
   original: {
     intro:
       "Superhuman is a premium mail app for Gmail and Microsoft 365 that’s designed to be driven from the keyboard.",
@@ -39,16 +39,15 @@ export const superhumanAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Superhuman shows you one conversation at a time and very little else. You press a key to reply, archive or set a reminder, and the next message appears. Reach the end of your inbox and you get a photograph as a reward.",
+        "Superhuman puts a conversation in front of you and gives you keyboard shortcuts to reply, archive it or set a reminder. Split your inbox into groups and you can work through one kind of mail at a time.",
       good: [
         "**You rarely need the mouse.** Almost everything has a key. One person says doing “absolutely everything” that way makes a huge difference.",
         "**You can deal with mail in batches.** Split it into groups, and send a message away until the day you need it.",
-        "**It works with Outlook mail too.** Superhuman takes Gmail and Microsoft 365, on a computer or a phone.",
+        "**It works with Microsoft 365 too.** You can use Superhuman with a work account on Microsoft 365 as well as with Gmail.",
       ],
       bad: [
         "**It’s a lot to pay for email.** Starter is $30 a month, or $25 if you pay yearly, and there’s no free plan. Replies drafted before you ask, and answers to questions about your mail, cost more: $40, or $33 yearly.",
-        "**The new look upset some regulars.** In iPhone and iPad reviews from autumn 2026, people say the redesign took away features they relied on.",
-        "**Your accounts stay apart.** You switch between inboxes instead of seeing them together, which wears on you if you check three.",
+        "**You still need a mailbox.** Superhuman connects to Gmail or Microsoft 365. If you pay for your mailbox, that bill continues.",
       ],
       quotes: [
         {
@@ -63,12 +62,6 @@ export const superhumanAlternatives: AlternativesGuide = {
           source: "Hacker News, 2021",
           url: "https://news.ycombinator.com/item?id=25627119",
         },
-        {
-          kind: "bad",
-          text: "I’ve used superhuman for years and the redesign killed some of my favorite features.",
-          source: "App Store (iPhone and iPad), 2026",
-          url: "https://apps.apple.com/us/app/id1120837655?see-all=reviews",
-        },
       ],
       questions: [
         {
@@ -80,7 +73,7 @@ export const superhumanAlternatives: AlternativesGuide = {
         },
         {
           q: "Does Superhuman include a calendar?",
-          a: "Yes. You can see your day or week beside your mail, create events and share booking links. The events themselves stay in your Google or Microsoft calendar.",
+          a: "Yes, according to Superhuman’s website. You can see your day or week beside your mail, create events and share booking links. The events stay in your Google or Microsoft calendar.",
           sources: [
             ["Superhuman’s plans", "https://superhuman.com/plans/mail"],
             ["Superhuman’s website", "https://superhuman.com/mail"],
@@ -92,7 +85,7 @@ export const superhumanAlternatives: AlternativesGuide = {
   apps: {
     mail: {
       intro:
-        "Agent-Native Mail is a free inbox made for Gmail, with split tabs. We make Agent-Native Mail. It’s an alpha, which means an early version.",
+        "We make Agent-Native Mail, a free inbox for Gmail. It’s still in alpha.",
       slides: [
         {
           src: "/store-preview/guides/superhuman-alternatives/mail-priority-inbox.webp",
@@ -104,25 +97,24 @@ export const superhumanAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/superhuman-alternatives/mail-unanswered-questions.webp",
           alt: "A reply in Agent-Native Mail with the Unanswered questions mod listing what the reply hasn’t covered",
           caption:
-            "The Unanswered questions mod in Agent-Native Mail points out what your reply missed.",
+            "In this published example, Agent-Native Mail’s Unanswered questions mod points out a question the reply missed.",
         },
       ],
       review: {
         intro:
-          "Agent-Native Mail is a free inbox for people who use Gmail. You can work through your messages from the keyboard, snooze them and schedule a message to go out later. There’s an older, open-source Mail app too. This is the newer one. We used the web version for one evening with a test account and didn’t race it against Superhuman, so we can’t say which is quicker.",
+          "This page covers the newer Agent-Native Mail web app. It’s separate from the older open-source version.",
         good: [
-          "**You can try it beside Superhuman.** Both work with Gmail accounts, so you don’t have to choose on day one. Archive one message in Agent-Native Mail first, and check that it leaves your inbox in Superhuman too.",
-          "**Several Superhuman habits carry over.** J and K move through the list, E archives and H sends a message away until later. You can schedule a message, or ask for a reminder if nobody replies.",
+          "**You can try it beside Superhuman.** Both work with Gmail accounts, so you don’t have to choose on day one.",
+          "**You can work from the keyboard.** The Store listing says you can move through conversations with the keyboard and see the thread as you reply.",
         ],
         bad: [
-          "**You may miss some Superhuman features.** Sharing a conversation by link is off at first. Search Settings for “Labs” to turn it on. We haven’t confirmed read receipts or a phone app. Look for the features you use every day before you cancel anything.",
-          "**Don’t count on it for Outlook mail.** The privacy policy describes Gmail. Superhuman says it works with Gmail and Outlook, so keep it if your work mail is on Outlook.",
+          "**Check where your work mail lives.** Agent-Native Mail connects only to Gmail. If you use Microsoft 365, keep Superhuman.",
           "**Disconnecting doesn’t delete what it stored.** Its privacy policy says you have to get in touch to have that removed.",
         ],
         questions: [
           {
             q: "Will my Superhuman reminders and snippets come across?",
-            a: "We haven’t found out whether they can. Agent-Native Mail has reminders and snippets of its own, so you can set them up again there. To add a snippet to a message that’s already open, search Settings for “Labs” and turn on Snippets first. Save the snippets you use most in a document, and let your reminders finish in Superhuman before you cancel.",
+            a: "We haven’t confirmed that they transfer. Save the snippets you use most in a document, and let your reminders finish in Superhuman before you cancel.",
             sources: [["Superhuman’s website", "https://superhuman.com/mail"]],
           },
           {

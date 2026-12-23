@@ -10,15 +10,13 @@ import {
   alternatives,
   alternativesPath,
 } from "../app/components/store-site/store-alternatives-data";
-import {
-  comparisonPage,
-  withoutPublicSource,
-} from "../app/components/store-site/store-comparison";
+import { comparisonPage } from "../app/components/store-site/store-comparison";
 import { storeApps } from "../app/components/store-site/store-content";
 import {
   appIcon,
   brandIcon,
 } from "../app/components/store-site/store-even-icon";
+import { notPlainlyOpenSource } from "../app/components/store-site/store-license";
 import {
   listingCopy,
   listingText,
@@ -107,30 +105,25 @@ export const textOnlyKeys = new Set([
   "reviews/zettlr",
 ]);
 const benchmarkApps = ["photocraft", "texturecraft", "filmcraft", "gridcraft"];
-const frameworkPicture = "/store-preview/framework/chat-dark.webp";
+const frameworkPicture = "/store-preview/framework/calendar/family.webp";
 const picture = (id: string) => "/store-preview/apps/" + id + ".webp";
 
 export interface SocialCard {
   path: string;
   key: string;
   title: string;
-  subtitle?: string;
-  icon?: string;
+  subtitle?: string | undefined;
+  icon?: string | undefined;
   pictures: string[] | null;
-  glow?: string;
+  glow?: string | undefined;
 }
-
-// Open WebUI restricts rebranding and PostHog separately licenses enterprise features.
-const omitOpenSource = new Set([
-  ...withoutPublicSource,
-  "open-webui",
-  "posthog",
-]);
 
 function appSubtitle(id: string) {
   const product = listingCopy(id)?.alternative;
   return product
-    ? (omitOpenSource.has(id) ? "" : "Open source ") + product + " alternative"
+    ? (notPlainlyOpenSource.has(id) ? "" : "Open source ") +
+        product +
+        " alternative"
     : listingText(id, en.store).summary;
 }
 
@@ -172,11 +165,12 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
     const listed = storeApps.find((app) => app.id === review.id);
     const app = listed ?? outsideApp(review.name);
     if (!app) throw new Error("Missing app for " + review.path);
-    const [title, question] = review.title
-      .replace(/ (?:in )?20\d\d\b/g, "")
-      .split(/: (.+)/);
+    const heading = review.title.replace(/ (?:in )?20\d\d\b/g, "");
+    const colon = heading.indexOf(": ");
+    const title = colon < 0 ? heading : heading.slice(0, colon);
+    const question = colon < 0 ? undefined : heading.slice(colon + 2);
     const subtitle =
-      listed && question?.length > maxTextSubtitle
+      listed && question && question.length > maxTextSubtitle
         ? appSubtitle(listed.id)
         : question;
     yield {
@@ -189,7 +183,11 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
         textOnlyKeys.has("apps/" + review.id) ||
         textOnlyKeys.has("reviews/" + review.id)
           ? null
-          : [listed ? picture(listed.id) : review.window.src],
+          : listed
+            ? [picture(listed.id)]
+            : review.window
+              ? [review.window.src]
+              : null,
       glow: byApp[review.id]?.style["--night-c"],
     };
   }
@@ -199,7 +197,7 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
       : alternatives.map((item) => item.cover);
     const apps = [...new Set(candidates)];
     const allowed = apps.filter((app) => !textOnlyKeys.has("apps/" + app.id));
-    const cover = allowed[0];
+    const cover = allowed.at(0);
     const featured = cover ? allowed : apps;
     const names = featured.slice(0, 2).map((app) => app.name);
     const icon = guide && brandIcon(guide.slug);

@@ -6,12 +6,6 @@ import type { ReviewQuote } from "../types";
 export const gridcraftHighlights: ReviewQuote[] = [
   {
     kind: "good",
-    text: "It's in the same ribbon and has the same name as in Excel. Which means that I can use the muscle memory from Excel.",
-    source: "Lemmy, 2026",
-    url: "https://feddit.org/comment/16159822",
-  },
-  {
-    kind: "good",
     text: "Very fast app, much better than LibreOffice",
     source: "Linux app store reviews, 2026",
     url: "https://odrs.gnome.org/1.0/reviews/api/app/ai.storyteller.gridcraft#684907",

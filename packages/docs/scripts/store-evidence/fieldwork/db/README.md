@@ -46,7 +46,7 @@ Run `cd fixtures && python3 verify.py.txt` to replay the [four rejected writes a
 
 ## Matched schema workflows
 
-On December 20, 2026 we ran [dbdiagram.io](https://dbdiagram.io/d) (index-BWfvpMi-.js) and [drawDB](https://www.drawdb.app/editor) (index-Ywcbst1n.js) in Chromium 159.0.8154.6 on a shared M4 Max. We excluded one warmup pair and alternated first app, starting with dbdiagram.io. All 24 measured operations passed. The grade covers the two hosted editors. The installed Store package was outside this study. The earlier measurements above used other workflows and do not contribute to the score.
+On December 20, 2026 we ran [dbdiagram.io](https://dbdiagram.io/d) (index-BWfvpMi-.js) and [drawDB](https://www.drawdb.app/editor) (index-Ywcbst1n.js) in Chromium 159.0.8154.6 on a shared M4 Max. We excluded one warmup pair and alternated first app, starting with dbdiagram.io. All 24 measured operations passed. We timed the two hosted editors. Neither has a speed grade, because a grade takes at least three shared jobs and we timed two. The installed Store package was outside this study. The earlier measurements above used other workflows.
 
 1. Prepare the PostgreSQL import dialog. Start the timer when supplying the [same two-table file](fixtures/library-base.sql). Include validation and clicking Submit or Import. Check for the author and book tables, columns and drawn connection.
 2. Select the current source in the editor. Time a simulated paste of the [expanded DBML](fixtures/library-expanded.dbml) through the appearance of five tables and their new columns. Verify five references after the edit.

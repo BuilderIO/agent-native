@@ -68,7 +68,6 @@ export type PerformanceText = {
   method: string;
   limits: string;
   evidence: string;
-  extraEvidence?: string;
   /** Short chart labels for long task names. */
   shortLabels?: Record<string, string>;
 };
@@ -165,8 +164,8 @@ export type AppGuide = {
   speed?: string;
   choice: string;
   reason: string;
-  /** The full app window. */
-  window: GuideWindow;
+  /** The full app window. Leave out when there’s no picture we may show. */
+  window?: GuideWindow;
   slides: GuideSlide[];
   /** `src` of the original’s close-up to show first. */
   originalLead?: string;

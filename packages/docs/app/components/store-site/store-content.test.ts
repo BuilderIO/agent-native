@@ -154,7 +154,7 @@ describe("Store categories", () => {
   });
 });
 
-it.each(["zen", "openclaw"])(
+it.each(["zen", "openclaw", "calendar", "plannotator"])(
   "refreshes the cached %s preview when its image changes",
   (id) => {
     const app = storeApps.find((entry) => entry.id === id);
@@ -172,6 +172,19 @@ it.each(["zen", "openclaw"])(
     );
   },
 );
+
+it.each(["calendar", "plannotator"])("shows one picture for %s", (id) => {
+  const app = storeApps.find((entry) => entry.id === id);
+  if (!app) throw new Error(`Missing ${id} listing`);
+  expect(appScreenshots(app)).toHaveLength(1);
+});
+
+it("keeps Meeting Briefs available with its icon and no screenshot", () => {
+  const mod = mods.find((entry) => entry.id === "calendar-meeting-briefs");
+  if (!mod) throw new Error("Missing Meeting Briefs listing");
+  expect(modImage(mod)).toBeUndefined();
+  expect(modIcon(mod)).toContain("calendar-meeting-briefs.svg");
+});
 
 it("ships every advertised screenshot and unique mod destination", () => {
   const images = storeApps.flatMap((app) =>

@@ -117,7 +117,7 @@ async function fitPicture(input: Buffer, width: number, height: number) {
     bottom = -1;
   for (let y = 0; y < info.height; y++) {
     for (let x = 0; x < info.width; x++) {
-      if (data[y * info.width + x] <= 200) continue;
+      if (data.readUInt8(y * info.width + x) <= 200) continue;
       left = Math.min(left, x);
       right = Math.max(right, x);
       top = Math.min(top, y);

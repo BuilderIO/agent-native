@@ -364,8 +364,8 @@ export const googleDocs: GuideData = {
   feedback: [
     {
       name: "Google Docs",
-      love: "People choose Google Docs for **drafting together**: reports with several authors, or a manuscript reviewed with an editor.",
-      miss: "Others **draft in Google Docs and finish in Word**, because references, numbering or formatting didn’t hold up.",
+      love: "**Writing together.** One person prefers its comments and live editing to Word’s. Another likes not sending files back and forth.",
+      miss: "**Keeping the formatting.** One person calls that “a huge pain”.",
       quotes: [
         {
           text: "I've come to enjoy the comment/live editing functionality of Google Docs more than Word.",
@@ -408,8 +408,8 @@ export const googleDocs: GuideData = {
     },
     {
       name: "LibreOffice Writer",
-      love: "Long-time users praise LibreOffice Writer for **novels, dissertations and other long work**.",
-      miss: "Others report **styles and alignment changing on the way to Word**. On the Mac, some report slow or jerky scrolling, and a few had trouble with the paid App Store edition. The download on LibreOffice’s own site is free.",
+      love: "People praise LibreOffice Writer for **long work**, such as a novel or a dissertation.",
+      miss: "One person reports **lost alignment and mangled styles**. The Mac App Store copy costs $8.99. The download on LibreOffice’s own site is free.",
       quotes: [
         {
           text: "Writing a novel in Writer is a pleasure.",
@@ -431,7 +431,7 @@ export const googleDocs: GuideData = {
     {
       name: "ONLYOFFICE Document Editor",
       love: "People like **how it handles Word files** and how they can write together.",
-      miss: "One person left after **losing several days of work** a few years ago. Another found that character styles don’t work properly, and another couldn’t use Bengali text.",
+      miss: "One person left after **losing several days of work** a few years ago.",
       quotes: [
         {
           text: 'I edit things like "my resume" in both word and onlyoffice and see no formatting differences.',
@@ -500,7 +500,7 @@ export const googleDocs: GuideData = {
     ],
   ],
   method:
-    "To compare line and page breaks, we tried 22 published Word files with each of the four alternatives’ command-line tools. GenOffice Docs finished 21, and the others finished all 22. For editing and saving, we used ONLYOFFICE’s own window and the command-line tools for WordCraft, LibreOffice Writer and GenOffice Docs. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs. For Google Docs we relied on Google’s own documentation and what people report.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Docs.",
+    "To compare line and page breaks, we tried 22 published Word files with each of the four alternatives’ command-line tools. GenOffice Docs finished 21, and the others finished all 22. For editing and saving, we used ONLYOFFICE’s own window and the command-line tools for WordCraft, LibreOffice Writer and GenOffice Docs. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs. For Google Docs we relied on Google’s own documentation and what people report.\n\nLibreOffice Writer’s user feedback grade went from a C to a D after we read the reports again. We added three that were negative, removed one that was also negative and judged two others less favorably. The score fell from about 51 to about 46, and a C needs 50. The change comes from our count, not from a new version of Writer.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Docs.",
   takeaway:
     "**It depends on whether you write alone.** Alone, choose LibreOffice Writer for long work or WordCraft for Word-style pages. Together, choose ONLYOFFICE, connected to a cloud service or your own server. **Stay with Google Docs if you write with other people most days.**",
 };

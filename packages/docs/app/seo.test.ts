@@ -34,7 +34,7 @@ it("uses English only inside image URLs for scripts missing from the renderer", 
     );
     expect(metaProperty(tags, "og:title")).toBe(title);
     expect(
-      new URL(metaProperty(tags, "og:image")!).searchParams.get("title"),
+      new URL(metaProperty(tags, "og:image") ?? "").searchParams.get("title"),
     ).toBe(["القائمة", "Catálogo"].includes(title) ? title : "Catalog");
   }
 });

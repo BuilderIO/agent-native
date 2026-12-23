@@ -11,20 +11,7 @@ December 19, 2026 · Apple M2 Pro · macOS 26.5.2 (25F84) · arm64
 | Lapce (L)    | 0.4.6   | 2378.3464–2428.9471      |
 | Zed (Z)      | 0.174.6 | 3862.933–3919.598        |
 
-## How much can the capture interval change a grade?
-
-We graded two separate M2 Pro tasks using the same four desktop versions. The launch test used synthetic YAML. The [visible edit test](../m2/README.md) used an already open repository lockfile with the same byte and line counts. Each editor received the same file within each task.
-
-| Editor   | Speed score using capture completion | Score range varying launch only | Possible grades |
-| -------- | -----------------------------------: | ------------------------------: | --------------- |
-| Lapce    |                             97.9 (A) |                       89.0–97.9 | A or B          |
-| Zed      |                             99.2 (A) |                      89.4–100.0 | A or B          |
-| CodeEdit |                             47.9 (D) |                       43.6–50.7 | C or D          |
-| VS Code  |                             39.0 (D) |                       33.4–40.4 | D               |
-
-For the published scores, take each editor’s median upper launch bound before rounding. Hold its median [edit capture time](../m2/times.csv) fixed. Divide each time by the fastest median for that task, then divide 200 by the sum of the two ratios.
-
-For the ranges, take the median of the lower bounds as the other endpoint for each editor. Try all 16 combinations of lower and upper medians, recalculating the fastest launch each time. An editor scores best with its earliest launch and its rivals’ latest launches, and worst with the reverse. These ranges isolate launch sampling only. They exclude uncertainty in edit capture times and variation across machines.
+These launches don’t earn a speed grade. The [visible edit test](../m2/README.md) used the same four versions with an already open repository lockfile of the same size and line count.
 
 ## Recreate the file
 

@@ -4,7 +4,7 @@ import {
   IconArrowRight,
   IconArrowUpRight,
 } from "@tabler/icons-react";
-import { useState } from "react";
+import { useState, type ComponentProps } from "react";
 import { Link } from "react-router";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
@@ -14,6 +14,7 @@ import {
   inPageOrder,
   originalGuide,
   reviewFor,
+  withoutPictures,
 } from "./guides";
 import { guideData, sharedEntry } from "./guides/comparisons";
 import { GuideStudies } from "./guides/studies";
@@ -51,7 +52,7 @@ import {
   EditorTiming,
   DesignSamples,
 } from "./store-editor-timing";
-import { EditorWindows } from "./store-editor-windows";
+import { EditorWindows, heroGrid, heroText } from "./store-editor-windows";
 import { appIcon, brandIcon, EvenIcon } from "./store-even-icon";
 import { ExtensionCatalog } from "./store-extension-catalog";
 import {
@@ -88,8 +89,8 @@ import {
 import {
   publisherScreens,
   interfaceReferences,
-  webScreens,
 } from "./store-interface-sources";
+import { screenshotAlt } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { ModRows } from "./store-mods";
 import { modImage } from "./store-mods-data";
@@ -520,14 +521,14 @@ const heroDescriptions: Partial<Record<string, string>> = {
   rustyfiles: "A project folder with file sizes, types and modification dates",
   mail: "Split tabs, with the optional Priority Inbox mod listing important messages first",
   calendar:
-    "A week of appointments with the optional Pre-Meeting Briefs mod in the event details",
+    "A workweek with three suggested times for focused work along the bottom",
   brave: "A video with a summary and key points in the sidebar",
   wordcraft: "A handbook with a heading outline and a formatting ribbon",
   immich: "A photo library with landscape thumbnails grouped by day",
   vectorcraft: "A neon poster with its vector objects in the Layers panel",
   designcraft: "A two-page spread with columns and layout guides",
   lightcraft: "A black-and-white landscape with a filmstrip and tone controls",
-  clips: "A video library with screen recording options open",
+  clips: "The Copy chapters mod with five chapter titles and start times",
   mermaid: "Diagram source beside a server and database diagram",
   graphviz: "DOT source beside a network of connected places",
   openclaw: "A conversation about choosing a cover photo for a trail guide",
@@ -569,14 +570,16 @@ const heroMods: Partial<Record<string, { mod: string; alt: string }>> = {
 // Captions accompany the English-only editorial screenshots.
 const englishCaptions = {
   mailcraft: "This sample inbox can’t send or receive mail.",
-  squoosh: "With the Limit size mod, 2.79 MB became 199 kB.",
 };
 function heroImage(
   page: Page,
   slug: string,
   app: Comparison["apps"][number],
   index: number,
-): { shot: Page["shot"]; alt: string; caption?: string } | undefined {
+):
+  | { shot: NonNullable<Page["shot"]>; alt: string; caption?: string }
+  | undefined {
+  if (withoutPictures(app.id)) return;
   if (
     page.locale === "en-US" &&
     slug === "photoshop" &&
@@ -584,10 +587,7 @@ function heroImage(
   ) {
     const review = reviewFor(app.id);
     if (review)
-      return {
-        shot: review.window,
-        alt: review.window.alt,
-      };
+      return review.window && { shot: review.window, alt: review.window.alt };
   }
   const shots = appScreenshots(app);
   const shot = index === 0 ? page.shot : shots.at(0);
@@ -669,16 +669,6 @@ function heroImage(
       alt: "MailCraft with a sample meeting update open in the reading pane",
       caption: englishCaptions.mailcraft,
     };
-  if (app.id === "squoosh")
-    return {
-      shot: {
-        src: "/store-preview/workflows/visual-sq-after.webp",
-        width: 1440,
-        height: 960,
-      },
-      alt: "Squoosh comparing the fur on a red panda before and after JPEG compression",
-      caption: englishCaptions.squoosh,
-    };
   if (app.id === "stackedit" && slug === "notion")
     return {
       shot: {
@@ -692,7 +682,8 @@ function heroImage(
   return { shot, alt: description ? app.name + ". " + description : app.name };
 }
 
-function ComparisonHero({
+/** The pictures beside a guide’s heading. A guide can have none. */
+function heroWindows({
   apps,
   page,
   slug,
@@ -702,7 +693,7 @@ function ComparisonHero({
   page: Page;
   slug: string;
   originalName: string;
-}) {
+}): ComponentProps<typeof EditorWindows> {
   const { decision } = page;
   const words = page.locale === "en-US" ? alternativesGuide(slug) : undefined;
   if (words && (words.outside || guideData(slug))) {
@@ -710,7 +701,9 @@ function ComparisonHero({
       ...inPageOrder(slug, [...apps, ...(words.outside ?? [])]).map((app) => ({
         name: app.name,
         icon: appIcon(app),
-        slide: reviewFor(app.id)?.window ?? words.apps[app.id]?.slides?.[0],
+        slide: withoutPictures(app.id)
+          ? undefined
+          : (reviewFor(app.id)?.window ?? words.apps[app.id]?.slides?.[0]),
       })),
       {
         name: originalName,
@@ -718,22 +711,20 @@ function ComparisonHero({
         slide: originalGuide(slug)?.window ?? words.original.slides?.[0],
       },
     ];
-    return (
-      <EditorWindows
-        note={words.heroNote}
-        windows={tour.flatMap(({ slide, ...item }) =>
-          slide
-            ? [
-                {
-                  ...item,
-                  shot: { width: 1600, height: 1000, ...slide },
-                  alt: slide.alt,
-                },
-              ]
-            : [],
-        )}
-      />
-    );
+    return {
+      note: words.heroNote,
+      windows: tour.flatMap(({ slide, ...item }) =>
+        slide
+          ? [
+              {
+                ...item,
+                shot: { width: 1600, height: 1000, ...slide },
+                alt: slide.alt,
+              },
+            ]
+          : [],
+      ),
+    };
   }
 
   const windows = apps
@@ -772,7 +763,7 @@ function ComparisonHero({
       alt: reference.caption,
     });
   }
-  return <EditorWindows windows={windows} note={words?.heroNote} />;
+  return { windows, note: words?.heroNote };
 }
 
 export function guideScreens(
@@ -807,13 +798,17 @@ export function guideScreens(
     const posterFirst = guide.slug === "photoshop";
     captures.set(primary.name, [
       ...(posterFirst ? [decision.detail] : []),
-      {
-        ...(decision.galleryPair?.app ?? {
-          src: page.shot.src,
-          alt: decision.alt,
-        }),
-        caption: decision.canvas,
-      },
+      ...(page.shot
+        ? [
+            {
+              ...(decision.galleryPair?.app ?? {
+                src: page.shot.src,
+                alt: decision.alt,
+              }),
+              caption: decision.canvas,
+            },
+          ]
+        : []),
       ...(posterFirst ? [] : [decision.detail]),
       ...(!posterFirst && image
         ? [{ src: image, alt: decision.modAlt, caption: decision.example }]
@@ -828,8 +823,6 @@ export function guideScreens(
       ...(posterFirst ? [] : [decision.originalDetail, decision.reference]),
     ]);
   }
-  const web = page.locale === "en-US" && sharedEntry(webScreens, guide.slug);
-  if (web) captures.set(guide.name, [web]);
   const publisher = sharedEntry(publisherScreens, guide.slug);
   const reference = sharedEntry(interfaceReferences, guide.slug);
   if (publisher)
@@ -994,7 +987,9 @@ function AppSections({
       slides: english
         ? (words?.apps[id]?.slides ??
           reviewFor(id)?.slides ??
-          (app && captures.get(displayName(app.name))) ??
+          (app && !withoutPictures(id)
+            ? captures.get(displayName(app.name))
+            : undefined) ??
           [])
         : [],
     })),
@@ -1033,7 +1028,10 @@ function AppSections({
         const reports = feedbackFor(page.fieldwork, name, displayName(name));
         const option = app && page.reading?.options[app.id];
         const graded = grades.find((entry) => entry.id === id);
-        const shots = app && !english ? appScreenshots(app) : [];
+        const shots =
+          app && !english && !withoutPictures(app.id)
+            ? appScreenshots(app)
+            : [];
         const shot = shots.at(1) ?? (apps.length > 1 ? shots.at(0) : undefined);
         const notes = text
           ? ([
@@ -1182,7 +1180,7 @@ function AppSections({
                     <StoreScreenshot
                       {...(guideIllustration(page, app.id) ?? {
                         ...shot,
-                        alt: app.name,
+                        alt: screenshotAlt(shot.src, t) ?? app.name,
                       })}
                       hero={false}
                       className="block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]"
@@ -1259,6 +1257,12 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     ? [primary, ...listed.filter((app) => app !== primary)]
     : [];
   const screens = guideScreens(guide, apps, page);
+  const hero = heroWindows({
+    slug: guide.slug,
+    originalName: screens.displayName(guide.name),
+    apps,
+    page,
+  });
   const single = apps.length === 1;
   const original = originalGuide(guide.slug);
   const scores = page.scores ?? [];
@@ -1346,8 +1350,8 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     .slice(0, 3);
   return (
     <>
-      <div className="grid items-center gap-8 md:grid-cols-2">
-        <div className="flex min-w-0 flex-col gap-5">
+      <div className={heroGrid(hero.windows.length)}>
+        <div className={heroText(hero.windows.length)}>
           <EvenIcon src={brandIcon(guide.slug)} size={52} />
           <h1 className={title}>{page.title}</h1>
           <p className={intro}>
@@ -1374,13 +1378,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             </div>
           )}
         </div>
-        <ComparisonHero
-          key={guide.slug}
-          slug={guide.slug}
-          originalName={screens.displayName(guide.name)}
-          apps={apps}
-          page={page}
-        />
+        {hero.windows.length > 0 && (
+          <EditorWindows key={guide.slug} {...hero} />
+        )}
       </div>
       {page.locale === "en-US" && scores.length > 0 && (
         <GradeTable products={products} />
@@ -1481,6 +1481,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               names={trialNames(page.fieldwork)}
               score={
                 scores.length === 1 ? (scores[0]?.performance ?? null) : null
+              }
+              range={
+                scores.length === 1 ? scores[0]?.performanceRange : undefined
               }
             />
           )}

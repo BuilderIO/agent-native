@@ -22,11 +22,14 @@ function required(name: string) {
 }
 
 // oracle-change: Development grades now count months with a public release instead of weeks with commits.
-it("scores the known months that had a release", () => {
+// oracle-change: Require six months and complete coverage, including months with no releases.
+it("grades only six or more fully checked months", () => {
   expect(releaseScore({ counted: 12, released: 9 })).toBe(75);
-  expect(releaseScore({ counted: 1, released: 1 })).toBe(100);
+  expect(releaseScore({ counted: 5, released: 5 })).toBeNull();
+  expect(releaseScore({ counted: 6, released: 6 })).toBe(100);
+  expect(releaseScore({ counted: 12, released: 0 })).toBe(0);
   expect(releaseScore({ counted: 0, released: 0 })).toBeNull();
-  expect(releaseScore({ counted: 12, released: 10, unknown: 2 })).toBe(100);
+  expect(releaseScore({ counted: 12, released: 11, unknown: 1 })).toBeNull();
   expect(releaseScore({ counted: 12, released: 9, unknown: 3 })).toBeNull();
 });
 
@@ -37,18 +40,18 @@ it("grades originals and alternatives by the same rule, under either name", () =
   expect(required("Adobe Acrobat").score).toBeNull();
   expect(required("Adobe InDesign").score).toBeCloseTo(83.3, 1);
   expect(required("Adobe Illustrator").score).toBe(75);
-  expect(required("SVG-Edit").score).toBe(25);
-  expect(releaseSummary(required("Excalidraw"))).toContain("not yet graded");
-  // One rule for every product: name the months that count.
-  expect(releaseSummary(required("GridCraft"))).toBe(
-    "a public release in November 2026, its only full month so far",
-  );
+  // oracle-change: Only dated app releases count, and the six-month minimum applies equally to new apps.
+  expect(required("SVG-Edit").score).toBe(0);
+  expect(required("drawDB").score).toBeCloseTo(8.3, 1);
+  expect(required("Helio").status).toBe("No dated releases");
+  expect(required("Arc").status).toBe("No longer available");
+  expect(required("Cursor").status).toBe("No public record");
+  expect(releaseSummary(required("Excalidraw"))).toBe("No dated releases");
+  expect(releaseSummary(required("GridCraft"))).toBe("New");
   expect(releaseSummary(required("OpenPencil"))).toBe(
     "public releases in 7 of its 9 full months, March to November 2026",
   );
-  expect(releaseSummary(required("GenOffice Sheets"))).toBe(
-    "a public release in all 3 of its full months, September to November 2026",
-  );
+  expect(releaseSummary(required("GenOffice Sheets"))).toBe("New");
   expect(releaseSummary(required("LibreOffice Calc"))).toBe(
     "public releases in 11 of the last 12 months",
   );
@@ -56,14 +59,15 @@ it("grades originals and alternatives by the same rule, under either name", () =
     "public releases in 11 of the last 12 months. Adobe calls 27.11 its September release, but it came out on October 5.",
   );
   expect(releaseSummary(required("Notion"))).toBe(
-    "a public release in all 11 months we could check, out of the last 12",
+    "public releases in 10 of the last 12 months",
   );
 });
 
-it("marks only products with less than a year of releases as new", () => {
+it("marks only products with fewer than six months of releases as new", () => {
   expect(newSince(required("GridCraft"))).toBe(
     "New: first released October 2026",
   );
+  expect(newSince(required("Open Slide"))).toBeUndefined();
   expect(newSince(required("Univer Sheets"))).toBeUndefined();
   expect(newSince(required("Adobe Illustrator"))).toBeUndefined();
 });
@@ -85,9 +89,19 @@ it("starts each chart in the month the project began and keeps later zeros", () 
   const { changes } = required("MaterialCraft");
   expect(changes?.period).toBe("November 2026");
   const view = render(<Development names={["MaterialCraft"]} />);
-  expect(
-    view.getByRole("img").querySelector("polyline")?.getAttribute("points"),
-  ).not.toContain("NaN");
+  // oracle-change: One month is no line, so its number is written out instead.
+  expect(view.queryByRole("img")).toBeNull();
+  expect(view.getByText(/changes in November 2026/).textContent).toBe(
+    changes?.commits[0]?.toLocaleString("en-US") + " changes in November 2026",
+  );
+  expect(view.queryByText(/per month|same scale/)).toBeNull();
+  view.rerender(<Development names={["MaterialCraft", "GridCraft"]} />);
+  expect(view.getAllByRole("img")).toHaveLength(1);
+  expect(view.getByText("Monthly changes to public code.")).toBeTruthy();
+  view.rerender(
+    <Development names={["MaterialCraft", "GridCraft", "Univer Sheets"]} />,
+  );
+  expect(view.getByText(/All line charts use the same scale/)).toBeTruthy();
 });
 
 it("draws public projects on one scale and leaves out private code", () => {
@@ -110,10 +124,9 @@ it("draws public projects on one scale and leaves out private code", () => {
   expect(gridcraft).toBe(2);
   expect(univer).toBeGreaterThan(40);
   expect(view.getByText(/all on the same scale/)).toBeTruthy();
-  expect(
-    view.getByRole("link", { name: "Microsoft Excel" }).closest("li")
-      ?.textContent,
-  ).toBe("Microsoft Excel: a public release in each of the last 12 months");
+  // oracle-change: No verified Office release history covers these months.
+  expect(view.getByText("Microsoft Excel: Couldn’t check")).toBeTruthy();
+  expect(view.queryByRole("link", { name: "Microsoft Excel" })).toBeNull();
 });
 
 it("shows the evidence straight away when there is nothing to chart", () => {
@@ -126,10 +139,16 @@ it("shows the evidence straight away when there is nothing to chart", () => {
 });
 
 it("puts the grades and the charts in Markdown", () => {
-  const text = developmentMarkdown(["Microsoft Excel", "GridCraft"]).join("\n");
+  // oracle-change: Brave has a complete year of releases. Office has no verified dates.
+  const text = developmentMarkdown([
+    "Brave",
+    "Microsoft Excel",
+    "GridCraft",
+  ]).join("\n");
   expect(text).toContain(
     "A (100) · a public release in each of the last 12 months",
   );
+  expect(text).toContain("Microsoft Excel · Couldn’t check");
   expect(text).toContain("New: first released October 2026");
   expect(text).toMatch(
     /\[GridCraft\]\(https:\/\/github\.com\S+\): Oct [\d,]+, Nov/,

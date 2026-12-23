@@ -3,18 +3,13 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleCalendarAlternatives: AlternativesGuide = {
   slug: "google-calendar",
-  lead: "Your calendar already knows where you need to be. The work is everything around it: sharing a booking link, finding a time for a group, protecting an afternoon. Agent-Native Calendar is made to sit on top of the Google Calendar you already have. **Is that worth opening a second calendar for?**",
+  lead: "Google Calendar already lets people book time with you. We make **Agent-Native Calendar**, which works with those same calendars. **What do you gain by opening a second app, and when is Google Calendar enough?**",
   overview:
     "Try Agent-Native Calendar if you’re curious about its mods and can use a Google account with nothing important in it. Stay with Google Calendar if clients book you, you charge for appointments or you plan mostly from your phone.",
   original: {
     intro:
-      "Google Calendar is the shared calendar many families and offices already use, free with any Google account.",
+      "People use Google Calendar to share schedules at home and at work, and there’s a free version.",
     slides: [
-      {
-        src: "/store-preview/guides/google-calendar-alternatives/month-google-calendar.webp",
-        alt: "Google Calendar showing a month of public holidays with details for Thanksgiving Day open",
-        caption: "A month in Google Calendar, showing public holidays.",
-      },
       {
         src: "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",
         alt: "Google’s illustration of setting bookable hours in Google Calendar",
@@ -36,7 +31,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
       intro:
         "Google Calendar is a grid of colored blocks, one color for each calendar you keep. Click an empty hour, type a name and it’s booked. You can lay your family’s calendar over your own and see the clash before you agree to anything.",
       good: [
-        "**A household can run on it.** Make a calendar, share it, and everyone sees the dentist and the school play. One person says it “works way better” than anything their family tried before.",
+        "**A household can run on it.** Make a calendar, share it, and everyone sees the dentist and the school play. One person says it “works way better” than what they used before.",
         "**It gets your attention.** Reminders pop up on your phone and computer.",
         "**Other apps can build on it.** It has add-ons, and developers can connect their own apps. Agent-Native Calendar works that way, so you can try it and keep your calendar.",
       ],
@@ -53,9 +48,9 @@ export const googleCalendarAlternatives: AlternativesGuide = {
         },
         {
           kind: "bad",
-          text: "Our family shared calendar just disappeared overnight. It’s not even listed on the list of calendars anymore.",
-          source: "App Store (iPhone and iPad), 2026",
-          url: "https://apps.apple.com/us/app/id909319292?see-all=reviews",
+          text: "I have Outlook (at work) and Google Calendar (at home) and synchronising them through HTTP is completely unreliable.",
+          source: "Hacker News, 2025",
+          url: "https://news.ycombinator.com/item?id=43644178",
         },
       ],
       questions: [
@@ -71,10 +66,14 @@ export const googleCalendarAlternatives: AlternativesGuide = {
         },
         {
           q: "Can I see my Outlook or iCloud calendar in Google Calendar?",
-          a: "Yes, to look at. Google says a calendar has to be public before you can add its link, so think about what’s on it. Add the link on a computer. To change an event, go back to the calendar it came from.",
+          a: "On your phone, add your Outlook or Apple account in Google Calendar to see events and create new ones. On a computer, you can only view the calendar by adding a public link. Keep private calendars private by using the phone app.",
           sources: [
             [
-              "Google’s help page",
+              "Google Calendar on your phone",
+              "https://support.google.com/calendar/answer/13322290?co=GENIE.Platform%3DiOS&hl=en",
+            ],
+            [
+              "Adding a public calendar on a computer",
               "https://support.google.com/calendar/answer/37100",
             ],
           ],
@@ -85,27 +84,25 @@ export const googleCalendarAlternatives: AlternativesGuide = {
   apps: {
     calendar: {
       intro:
-        "Agent-Native Calendar is a free calendar made to work with your Google Calendar. We make Agent-Native Calendar. It’s an alpha, which means an early version.",
+        "Agent-Native Calendar is a free calendar made to work with your Google Calendar. It’s an alpha, which means an early version.",
       slides: [
         {
           src: "/store-preview/guides/google-calendar-alternatives/calendar-focus-blocks-agent-native-calendar.webp",
           alt: "A working week in Agent-Native Calendar with three suggested focus blocks listed along the bottom",
           caption:
-            "A week in Agent-Native Calendar. The Focus Blocks mod has found three free slots for uninterrupted work.",
+            "Our published picture of Agent-Native Calendar shows the Focus Blocks mod suggesting three free slots. We haven’t tried the mod.",
         },
       ],
       review: {
         intro:
-          "Agent-Native Calendar is made to work with the Google Calendar you already have. You can add events, drag them to a new time and share a booking link. There’s an older, open-source Calendar app too. This is the newer one. We used the web version for one evening with a test account, so we don’t know how it copes with a packed work calendar.",
+          "We make Agent-Native Calendar. This page covers the newer web app. It’s separate from the open-source version.",
         good: [
-          "**Nothing has to move.** It works with the calendars in your Google account, so there’s nothing to export first.",
+          "**Keep your Google Calendar.** Our Store listing says Agent-Native Calendar syncs changes with it.",
           "**Your family doesn’t have to change anything.** Sharing is set in Google Calendar, so a shared calendar stays shared.",
-          "**The booking page hides times already taken on your main calendar.** You can also ask for a day’s notice, set an end date or make a link that works only once.",
+          "**Guests can pick a time.** Our Store listing says they can choose from your bookable hours.",
         ],
         bad: [
-          "**It can change your real events.** Try it on a spare calendar before you let it near your work week.",
-          "**Tell guests to keep their booking page open or save its link.** That’s where they cancel, and we got no email with it. They can’t change the time there. Deleting the event yourself doesn’t cancel the booking either.",
-          "**Its booking page is basic.** It asks guests only for a name and email, and we found no way to take payment. Google’s free booking page lets you add your own questions.",
+          "**Check before taking paid bookings.** We couldn’t confirm whether Agent-Native Calendar lets you collect payments or ask guests your own questions.",
         ],
         questions: [
           {

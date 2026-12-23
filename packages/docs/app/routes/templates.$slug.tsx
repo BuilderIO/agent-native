@@ -16,6 +16,7 @@ import {
   trackEvent,
   type Template,
 } from "../components/TemplateCard";
+import { TemplateScreenshot } from "../components/TemplateScreenshot";
 import { AppStatusBadge } from "../components/website-redesign/ds/app-status-badge";
 import enUS from "../i18n/en-US";
 import { withDefaultSocialImage, withTemplateSocialImage } from "../seo";
@@ -59,6 +60,18 @@ export const meta = ({ params }: { params: { slug?: string } }) => {
 function TemplateFallbackArt({ template }: { template: Template }) {
   const t = useT();
   const screenshot = genericHeroScreenshots[template.slug];
+
+  if (template.slug === "clips") {
+    return (
+      <div className="builder-brand-tokens relative aspect-[8/5] w-full">
+        <TemplateScreenshot
+          alt={t("templateCard.screenshotAlt", { name: template.name })}
+          sizes="100vw"
+          variants={template.screenshot}
+        />
+      </div>
+    );
+  }
 
   if (screenshot) {
     return (

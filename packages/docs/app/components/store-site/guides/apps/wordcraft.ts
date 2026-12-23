@@ -255,11 +255,11 @@ export const wordcraft: AppGuide = {
   reports: [
     {
       name: "Microsoft Word",
-      love: "**Praise for Word is spread across single features.** One person likes working on a document together, another trading contracts with tracked edits, and others its mail merge, search or grammar check.",
-      miss: "**Getting into Word is the biggest complaint in recent reviews**: subscriptions it doesn’t recognize and accounts that clash. Moving pictures is an old one.",
+      love: "**Seeing a co-editor’s changes live.** One person likes that every change appears as it’s made.",
+      miss: "**Moving pictures without the guesswork.** One person has used Word nearly all their life and still can’t say what the rules are.",
       quotes: [
         {
-          text: "You can see every change that your co-editors make as they make it.",
+          text: "You can see every change that your co-editors make as they make it. You can work on one file on two different devices at the same time. That is the kind of sync that I’d like.",
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=34074135",
         },
@@ -272,8 +272,8 @@ export const wordcraft: AppGuide = {
     },
     {
       name: "Google Docs",
-      love: "**Writing with other people is why they stay with Google Docs.** An editor can suggest changes with no files going back and forth.",
-      miss: "**Demanding layouts send people elsewhere.** Several draft in Google Docs, then finish in Word.",
+      love: "**Writing with other people.** One person prefers its comments and live editing to Word’s.",
+      miss: "**Finishing the layout.** One person regularly moves documents to another app, such as LibreOffice, to format them.",
       quotes: [
         {
           text: "I've come to enjoy the comment/live editing functionality of Google Docs more than Word.",
@@ -289,8 +289,8 @@ export const wordcraft: AppGuide = {
     },
     {
       name: "WordCraft",
-      love: "**People like how quickly WordCraft opens and how familiar it looks.** Several use it for everyday work on Linux.",
-      miss: "**Formatting is where WordCraft lets them down.** People describe damaged layouts, and stubborn tables and pictures. One saw it crash.",
+      love: "**Getting the job done.** One person says WordCraft handled their task well, though it might not do everything Word does.",
+      miss: "**More trust for critical work.** One person wouldn’t use it for that without checking the features they need.",
       quotes: [
         {
           text: "Maybe it won't do everything Word does, but it did this task well.",

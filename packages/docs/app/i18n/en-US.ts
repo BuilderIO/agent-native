@@ -149,6 +149,10 @@ const enUS = {
       "Press ⌘S, choose a folder and confirm Save. If you cancel, press ⌘S again. Close the file and use File → Open to check your drawing.",
   },
   store: {
+    clipsChaptersAlt:
+      "The Copy chapters mod in Clips shows five chapter titles and their start times.",
+    clipsLoopAlt:
+      "The Loop selection mod in Clips repeats the highlighted part of a transcript.",
     cliTitle: "Mod an app with your agent",
     cliBody:
       "Install the skill once. Then ask your coding agent to download the app, apply a mod and launch your copy.",
@@ -342,16 +346,13 @@ const enUS = {
         task: "Merge near-identical fill colors in an SVG",
         workflow:
           "Choose Merge shades from the SVG-Edit menu. Check the preview and uncheck any solid fills you want to keep separate. Choose Merge to apply the checked groups or press Escape to cancel. One Undo restores all the original shades.",
-        beforeAlt:
-          "The preview groups four blue shapes, two green shapes and three red shapes.",
-        alt: "SVG-Edit reports nine shapes merged. The orange and navy rectangles keep their colors.",
+        alt: "The Merge shades dialog in SVG-Edit groups similar shades of blue.",
       },
       "squoosh-limit-size": {
         task: "Compress a JPEG to fit a 200 KB limit",
         workflow:
-          "Choose MozJPEG, enter 200 KB in Limit size and click Fit. For this photo, Fit lowered the quality from 75 to 17 and the file size from 862,478 to 198,558 bytes. Drag the divider over the fur to check the detail. If even the lowest quality exceeds the limit, resize the image and try again.",
-        beforeAlt: "The JPEG at quality 75 exceeds the 200 KB limit.",
-        alt: "The same photo at quality 17 fits under 200 KB.",
+          "Choose MozJPEG, enter 200 KB in Limit size and click Fit. Drag the divider over the fur to check the detail. If even the lowest quality exceeds the limit, resize the image and try again.",
+        alt: "Squoosh shows a divider over a red panda and the Limit size field.",
       },
       "univer-compare-sheets": {
         task: "Compare two versions of a spreadsheet",
@@ -748,6 +749,8 @@ const enUS = {
     demo: "Install two FigCraft mods, then ask Claude for a tool that edits text without moving the artwork.",
     browseAll: "Browse all apps",
     mods: "Free mods",
+    framework:
+      "Build with the Agent-Native framework so people and agents can use the same tools, work on the same data, and customize the app together.",
     download: "Download for macOS",
     apps: "Apps",
     intro: "Explore free, open-source apps you can customize any part of.",
@@ -761,6 +764,7 @@ const enUS = {
     all: "All apps",
     get: "Download Agent-Native",
     source: "View source",
+    builtWith: "Built with Agent-Native",
     explore: "More to explore",
     open: "Open {{app}}",
     desktop: "Desktop preview",
@@ -1037,141 +1041,6 @@ const enUS = {
     feedbackPlaceholder:
       "Describe what happened before this Docs error appeared.",
     openGitHubIssue: "Open GitHub issue",
-  },
-  frameworkPage: {
-    metaTitle:
-      "Agent-Native: the React framework for apps your agent can use too",
-    title: "The React framework for apps your agent can use too",
-    intro:
-      "Write each thing your app does once, in TypeScript. Your buttons, a built-in agent chat, Claude, ChatGPT and your terminal all run that same code. Sign-in and a database are already set up.",
-    start: "Get started",
-    copyPrompt: "Copy the prompt for your coding agent",
-    existingShort: "Already have a Next.js app?",
-    license: "Free and open source",
-    actionTitle: "One action, six ways to run it",
-    actionBody:
-      "An action is one thing your app can do. It says who’s allowed to run it and when to ask a person first, and that holds everywhere it runs. Pick another one to see.",
-    surfaces: {
-      ui: "UI",
-      chat: "Agent chat",
-      http: "HTTP API",
-      mcp: "MCP",
-      a2a: "A2A",
-      cli: "CLI",
-    },
-    surfaceTitle: {
-      ui: "A button runs it",
-      chat: "The agent in your app runs it",
-      http: "Any script or service can call it",
-      mcp: "Claude, ChatGPT, Codex and Cursor can use it",
-      a2a: "Another app’s agent can ask for it",
-      cli: "Run it from your terminal",
-    },
-    surfaceBody: {
-      ui: "One hook calls the action from any React component. Its types come from the schema, and the table updates when it’s done.",
-      chat: "Every new app comes with an agent chat, and your actions are its tools. This refund is over $100, so it stops and asks you first.",
-      http: "Each action gets its own address. The same schema and sign-in checks apply.",
-      mcp: "Connect them to your app once it’s online, and choose which actions they see. This refund is over $100, so they get a link where you approve it.",
-      a2a: "One agent asks in plain words, and your app’s agent works out which action to run.",
-      cli: "Handy for testing, and for coding agents like Claude Code. For a refund over $100, it stops until a person confirms.",
-    },
-    reply: "Reply",
-    toolCall: "Claude’s request",
-    chatAlt:
-      "An orders app with a table of orders. In the chat beside it, someone asks to refund Marcus $240, and the agent waits with Approve and Deny buttons.",
-    tableAlt:
-      "A table of orders. Priya Shah’s camp stove is marked Refunded, and the orders below have Refund buttons.",
-    includedTitle: "Already set up in a new app",
-    includedBody: "You’d usually add these yourself, one library at a time.",
-    included: {
-      chat: "Agent chat",
-      chatBody:
-        "Replies stream in, results show as tables and charts, and risky steps wait for your OK.",
-      screen: "An agent that sees the page",
-      screenBody:
-        "It knows which page and record you’re on, and its changes show up right away.",
-      signIn: "Sign-in, teams and sharing",
-      signInBody: "Accounts, organizations, roles and links you can share.",
-      database: "A PostgreSQL database",
-      databaseBody:
-        "It runs on your computer with nothing to install. Use a hosted one when you go live.",
-      schedules: "Work that runs by itself",
-      schedulesBody:
-        "Agents can start on a schedule, or when something happens in your app.",
-      coding: "Notes for coding agents",
-      codingBody:
-        "Claude Code, Codex and Cursor can read how your app is built before they change it.",
-    },
-    compareTitle: "Agent-Native or Next.js?",
-    compareBody:
-      "Both are full-stack React frameworks. You can build agents with either, but Agent-Native comes with that part done.",
-    compare: {
-      call: "Code your buttons run",
-      callOurs: "Actions, with typed React hooks",
-      callNext: "Server Actions",
-      agents: "The same code for agents, MCP and the terminal",
-      agentsOurs: "Included",
-      agentsNext: "You add it, for example with the AI SDK and an MCP adapter",
-      chat: "Agent chat in your app",
-      chatOurs: "Included, with approvals and live updates",
-      chatNext: "You build it",
-      signIn: "Sign-in",
-      signInOurs: "Included, with teams and sharing",
-      signInNext: "You add a library",
-      database: "Database",
-      databaseOurs: "PostgreSQL, set up for you",
-      databaseNext: "You choose and connect one",
-      server: "Server Components, image and caching tools",
-      serverOurs: "Not included",
-      serverNext: "Included",
-      age: "Track record",
-      ageOurs: "New, still below version 1.0",
-      ageNext: "Many years, and a very large community",
-    },
-    otherTitle: "When to pick something else",
-    otherBody:
-      "Pick Astro or Next.js for a blog, docs or a marketing site. Pick Next.js if you need Server Components or its image and caching tools, or if an agent wouldn’t have a real job in your app.",
-    existingTitle: "Already have a Next.js app?",
-    existingBody:
-      "Keep it, and add just the actions. You get the hooks, HTTP API, MCP and CLI, without the chat, sign-in or live updates. It works with Vite, SvelteKit, Vue and SolidStart too.",
-    existingLink: "Add actions to your app",
-    stackTitle: "Built on tools you know",
-    stackBody:
-      "It’s ordinary React and TypeScript. Your components and npm packages work, and all the code is yours.",
-    stack: {
-      ui: "Pages and UI",
-      server: "Build and server",
-      data: "Data",
-      signIn: "Sign-in",
-      model: "Your choice of model",
-      modelBody: "Anthropic, OpenAI, Google and more",
-      database: "Your choice of database",
-      databaseBody: "Neon, Supabase, Amazon RDS or any PostgreSQL",
-      host: "Your choice of host",
-      hostBody: "Vercel, Netlify, Cloudflare, AWS, Docker or Node.js",
-    },
-    builtTitle: "Apps built with Agent-Native",
-    builtBody: "We made these with the framework. Open one and look around.",
-    designBody: "Interactive prototypes with your AI agent.",
-    live: "Live",
-    early: "Early build",
-    startTitle: "Start your app",
-    startBody:
-      "You’ll have a working app on your computer in a few minutes, with sign-in, a database and an agent chat.",
-    withTerminal: "In your terminal",
-    withTerminalNote: "You need Node.js 22.22 or later, and pnpm.",
-    withAgent: "Or ask your coding agent",
-    prompt:
-      "Follow https://www.agent-native.com/docs/create-with-an-agent/ to create and start an Agent-Native app. Then ask me what it should do, and build it with me.",
-    withAgentNote:
-      "Paste this into Claude Code, Codex, Cursor or another agent that can run commands.",
-    linkStart: "Getting started",
-    linkDeploy: "Put it online",
-    copy: "Copy",
-    otherWays:
-      "Don’t want to build one? Get a free open-source app, or change how one works with a mod.",
-    browseApps: "Browse apps",
-    browseMods: "Browse mods",
   },
   home: {
     hero: {
@@ -1497,12 +1366,88 @@ const enUS = {
     },
   },
   homepage: {
+    hero: {
+      title: "The framework for apps that adapt to every user",
+      bodyLine1: "People can make any part of your app their own with mods.",
+      bodyLine2: "Bring your own LLM. Deploy anywhere.",
+      tryAnApp: "Try an app",
+    },
     install: {
       copyCommand: "Copy install command",
+    },
+    mods: {
+      title: "Personalize anything with mods",
+      body: "Share your app’s code, and people can change how it looks, rearrange it, and add features you never thought of. They describe what they want to an AI agent, or add a mod someone else made. Mods can change any of the code, so no part is off limits.",
+      link: "How to make a mod",
+      original: "The original calendar app",
+      versions: {
+        family: "Calendar for a family",
+        freelancer: "Calendar for a freelancer",
+        day: "Calendar for one day at a time",
+      },
+    },
+    actions: {
+      title: "One Action powers every surface",
+      bodyLine1: "Define a capability once with defineAction().",
+      bodyLine2:
+        "Your agent, UI, HTTP clients, and integrations all call the same code.",
+      diagramAlt:
+        "One Action powers UI, MCP, Agent Chat, A2A, HTTP API, and CLI",
+    },
+    builtIn: {
+      title: "Everything your agent needs",
+      body: "UI, context, data, permissions, and infrastructure, already wired together.",
+      pillars: {
+        screens: {
+          title: "Full app UI",
+          body: "Give users familiar screens for browsing, editing, and reviewing work.",
+        },
+        agentChat: {
+          title: "Embedded agent chat",
+          body: "Let users delegate work, ask questions, and review results in the same UI.",
+        },
+        sharedState: {
+          title: "Shared application state",
+          body: "The agent knows what users are viewing, selecting, and editing.",
+        },
+        sharedSql: {
+          title: "Shared PostgreSQL data",
+          body: "Users and agents read and update the same source of truth.",
+        },
+        skillsMemory: {
+          title: "Skills and memory",
+          body: "Give agents reusable expertise and persistent context.",
+        },
+        automations: {
+          title: "Automations",
+          body: "Run agent work automatically on schedules or events.",
+        },
+        agentTeams: {
+          title: "Agent teams",
+          body: "Delegate work to specialist agents in the same workspace or across connected agents.",
+        },
+        auth: {
+          title: "Authentication and organizations",
+          body: "Sign-in, user accounts, and organization membership are built in.",
+        },
+        sharing: {
+          title: "Sharing and permissions",
+          body: "Control who can view, comment, edit, or manage what people share.",
+        },
+      },
+    },
+    stack: {
+      title: "Bring your own stack",
+      body: "Agent-Native is open-source TypeScript. Choose your model, PostgreSQL database, and host, then keep the application code in your repository.",
+      integrations: "See all integrations",
     },
     showcase: {
       scrollLeft: "Scroll apps left",
       scrollRight: "Scroll apps right",
+    },
+    bottomCta: {
+      title: "Build your first app",
+      body: "The agent and UI share the same capabilities. Bring your own LLM and deploy anywhere.",
     },
     footer: {
       tagline: "Your apps should adapt to you.",
@@ -2160,10 +2105,6 @@ const enUS = {
       teammatesLine:
         "Your teammates can watch the same recording in the player.",
       teammatesLinkLabel: "Read the agent-sharing guide",
-      seeInActionHeading: "See Clips in action",
-      seeInActionBody:
-        "Watch Clips in use, from recording a browser workflow to showing an AI agent how to perform a task.",
-      watchClipLabel: "Watch the clip",
       finalCtaHeading: "Put your next clip to work",
       finalCtaBody:
         "Record an explanation or bring a shared clip to your AI agent.",

@@ -25,7 +25,6 @@ export function loader({
 export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
   if (!loaderData) return [{ name: "robots", content: "noindex" }];
   const { title, description, path, window, name } = loaderData.review;
-  const { src: image } = window;
   const url = SITE_URL + path;
   return withDefaultSocialImage([
     { title },
@@ -48,7 +47,7 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
         headline: title,
         description,
         url,
-        image: SITE_URL + image,
+        ...(window && { image: SITE_URL + window.src }),
         about: { "@type": "SoftwareApplication", name },
       },
     },

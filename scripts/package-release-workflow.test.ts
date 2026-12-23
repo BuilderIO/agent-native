@@ -1162,6 +1162,7 @@ esac
     assert.match(verifierSource, /commits\/\$SHA\/pulls/);
     assert.match(verifierSource, /changeset-release\/main/);
     assert.match(verifierSource, /builder-io-integration\[bot\]/);
+    assert.match(verifierSource, /builderio-ci\[bot\]/);
     assert.match(verifierSource, /merge_commit_sha == \$sha/);
     assert.deepEqual(notify.needs, ["release", "verify-stable-merge"]);
     assert.match(

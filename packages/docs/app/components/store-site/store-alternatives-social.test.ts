@@ -34,7 +34,8 @@ vi.mock("../../lib/social-card.server", async () => {
 });
 
 it("invalidates the URL when picture bytes change and rejects unbreakable titles", () => {
-  const card = socialCards("public").next().value!;
+  const card = Array.from(socialCards("public")).at(0);
+  if (!card) throw new Error("Missing cards");
   expect(cardVersion(card, [Buffer.from("first")])).not.toBe(
     cardVersion(card, [Buffer.from("second")]),
   );
