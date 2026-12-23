@@ -30,7 +30,6 @@ export const notionAlternatives: AlternativesGuide = {
         "**Your tables can talk to each other.** Notion’s guide shows how to link tasks to a project and add up their hours or costs.",
       ],
       bad: [
-        "**Deleting pages won’t reset a block limit.** If your workspace hits one, Notion says you can still edit or export what’s there, but you can’t keep adding new blocks.",
         "**Plan ahead for working offline.** Notion says free users need to download each page separately in the desktop or mobile app. That includes the pages nested inside it.",
       ],
       quotes: [
@@ -48,16 +47,6 @@ export const notionAlternatives: AlternativesGuide = {
         },
       ],
       questions: [
-        {
-          q: "How can I check my workspace’s block limit?",
-          a: "Notion’s help page points to Settings, then Upgrade plan. If your workspace has a limit, check it before you move a large project in.",
-          sources: [
-            [
-              "Notion’s help page",
-              "https://www.notion.com/help/understanding-block-usage",
-            ],
-          ],
-        },
         {
           q: "Which Notion export should I choose?",
           a: "Notion’s export menu offers HTML or Markdown with CSV files for databases. AFFiNE’s guide recommends HTML. For AppFlowy on your computer, choose Markdown and CSV, unzip the export and import the files separately.",

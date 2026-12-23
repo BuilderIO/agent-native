@@ -3,17 +3,18 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const claudeCodeAlternatives: AlternativesGuide = {
   slug: "claude-code",
-  lead: "Claude Code reads your project, edits the files and runs the commands, and you need a paid Claude plan or an API account to use it. OpenCode does the same job with almost any model, including free ones and the ones on your own machine. Switching is easier than you might expect. Whether you should depends on the models you like.",
+  lead: "Claude Code and OpenCode can both edit your project and run its tests. If you switch to **OpenCode** for its free models, can you keep your project instructions and still run jobs overnight?",
   overview:
-    "Both let you watch the code change as you work. **Claude Code can show you several jobs at a glance**, with the ones waiting for you first. **OpenCode’s desktop app puts the changes beside the chat**, so you can read the request and the new code together.",
+    "In the makers’ screenshots, **Claude Code puts the test it wrote beside the file you’re working on** in VS Code. **OpenCode puts the test results beside the changes** in its desktop app. You can see what changed without leaving the conversation in either one.",
   original: {
     intro:
-      "Claude Code is Anthropic’s own coding agent, built around Claude models and included in every paid Claude plan.",
+      "Claude Code is Anthropic’s coding agent for Claude models. You can use it with a paid Claude plan starting with Pro, or pay for API usage.",
     slides: [
       {
         src: "/store-preview/guides/claude-code/claude-code-editor.webp",
         alt: "VS Code with a TypeScript file in the middle and a Claude Code conversation on the right that has written a test file",
-        caption: "Claude Code in VS Code, writing a test for the open file.",
+        caption:
+          "Claude Code writes a test for the currency function open in VS Code.",
         source: "https://code.claude.com/docs/en/vs-code",
         width: 2440,
         height: 1236,
@@ -22,7 +23,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/claude-code/claude-code-sessions.webp",
         alt: "Claude Code in a terminal with one session needing input, one working and two completed",
         caption:
-          "Claude Code lists your background sessions, with the ones waiting for you first.",
+          "Claude Code puts a question about a failed request above the jobs that can carry on without you.",
         source: "https://code.claude.com/docs/en/agent-view",
         width: 1872,
         height: 680,
@@ -30,16 +31,16 @@ export const claudeCodeAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "You describe a job in plain English, and Claude Code reads your project, changes the files and runs the commands while you watch. It feels like working beside a quick colleague. In a terminal it gets on with most things by itself, with a second check looking for risky actions, and you can make it ask you first.",
+        "When several jobs are running, the one that needs an answer can be easy to miss. Claude Code’s terminal view groups those questions at the top, above work in progress and finished jobs.",
       good: [
-        "**It learns how you like things done.** It keeps its own notes on your corrections and preferences, so you don’t explain them again every morning.",
-        "**It can start work without being asked.** Have it look over each new pull request on GitHub, or step in when another tool reports a problem. This part is still an early preview.",
-        "**You can keep several jobs going.** One screen shows which are working, which are finished and which need an answer from you. It’s an early preview too.",
+        "**It can remember the little things.** One developer says Claude Code remembers the terms they use and tracks details they’d otherwise overlook.",
+        "**You can close your laptop.** Anthropic says its cloud service runs scheduled jobs for you. Local desktop schedules still need your computer on.",
+        "**You can review code inside your editor.** Anthropic’s VS Code example shows the conversation, the original function and the new test together.",
       ],
       bad: [
-        "**You can run out partway through the day.** Most plans have a five-hour limit and a weekly one, and chatting on claude.ai uses up the same allowance. Type /usage to see what’s left.",
-        "**Your instructions aren’t rules.** Claude treats CLAUDE.md as advice, and one person sees it slip more often once a conversation passes about 55% full. To stop something for certain, you have to write a hook.",
-        "**A bug can cost you real money.** One person says Claude Code showed the wrong state for Fast Mode, and it cost them $150.",
+        "**Chat and coding share an allowance.** Anthropic says using Claude on the web can leave you with less of your plan for Claude Code.",
+        "**Instructions can get overlooked.** One developer says Claude Code started missing rules as the conversation filled up. Put limits on commands in your permissions too.",
+        "**Undo can miss a change.** Anthropic says its checkpoints skip files changed only by shell commands and most edits by helper agents. Commit first if you’ll need a way back.",
       ],
       quotes: [
         {
@@ -70,8 +71,8 @@ export const claudeCodeAlternatives: AlternativesGuide = {
       link: ["Visit Claude Code", "https://claude.com/product/claude-code"],
       questions: [
         {
-          q: "Can you make Claude Code ask before it changes anything?",
-          a: "Yes. Press Shift+Tab until it says Manual. It then stops before most edits, commands and web requests. You can make that the way every session starts in your settings.",
+          q: "Can Claude Code ask before it edits a file?",
+          a: "Yes. Anthropic says to press Shift+Tab until you see Manual. Claude Code will ask before most edits, commands and web requests.",
           sources: [
             [
               "Claude Code’s permission modes",
@@ -81,7 +82,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         },
         {
           q: "Why are you being charged when you already pay for a plan?",
-          a: "It may be a saved API key. If your computer has one set as ANTHROPIC_API_KEY, Claude Code can use it instead of your plan, and you pay for each use. Usage credits are the other place to look, because they keep you working past a limit at extra cost.",
+          a: "Check how Claude Code signed in. Anthropic says a saved API key can put usage on a separate bill. Also check whether you’ve turned on paid usage credits for work beyond your plan’s limit.",
           sources: [
             [
               "Claude Code with a paid plan",
@@ -95,7 +96,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         },
         {
           q: "Do you have to stop when you reach a limit?",
-          a: "No, but carrying on costs more. You can wait for the reset, move to a bigger plan, which starts right away, or turn on usage credits and pay for the extra.",
+          a: "You can wait for your allowance to reset. Anthropic also lets you buy extra usage or move to a larger plan.",
           sources: [
             [
               "Claude’s usage limits",
@@ -109,20 +110,21 @@ export const claudeCodeAlternatives: AlternativesGuide = {
   apps: {
     opencode: {
       intro:
-        "OpenCode is an open-source coding agent that works with more than 200 model providers, so the tool stays the same when you change models.",
+        "OpenCode is a free, open-source coding agent that works with more than 200 model providers, according to its maker.",
       slides: [
         {
           src: "/store-preview/guides/claude-code/opencode-session.webp",
           alt: "OpenCode in a terminal with added lines in green, a removed line in red and passing tests below",
           caption:
-            "OpenCode shows each edit in color, with the conversation’s size on the right.",
+            "OpenCode shows the new discount calculation in green and the old one in red. The test results sit just below.",
           source:
             "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
         },
         {
           src: "/store-preview/guides/claude-code/opencode-desktop.webp",
           alt: "OpenCode desktop app with a finished dark mode request on the left and the new code on the right",
-          caption: "OpenCode’s desktop app puts the changes beside the chat.",
+          caption:
+            "OpenCode’s desktop app shows which files changed to add dark mode and whether the tests passed.",
           source:
             "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
           width: 1540,
@@ -131,16 +133,16 @@ export const claudeCodeAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "OpenCode will feel familiar within minutes: you ask, it reads, edits and runs things, and the changes show up in color. The difference is the list of models. You can start on a free one, switch halfway through, or point it at one running on your own computer.",
+          "You can keep working in the same project when you change models. One developer switches models depending on the task and the limits of each plan.",
         good: [
-          "**A limit doesn’t have to end your day.** When one plan runs out, pick another model and stay in the same session. One person uses an add-on that switches for them.",
-          "**It finds the models on your computer.** If Ollama is running, OpenCode adds its models to the list without a key or an account. It looks for LM Studio too.",
-          "**You can try it for nothing.** One person says they build finished products on the free models, plus an occasional $20 plan.",
+          "**You can start for free.** OpenCode offers free models. One developer says they’ve built working products with those and an occasional paid subscription.",
+          "**You can use a model on your own computer.** One developer reports using OpenCode with Ollama for this. Try a task you know well before trusting a new model with a bigger job.",
+          "**You can keep project instructions.** OpenCode’s guide says it normally reads CLAUDE.md if the folder has no AGENTS.md. Its Claude Agent mode skips those Claude Code instructions.",
         ],
         bad: [
-          "**The model decides how good it is.** A small one on your laptop may stall or fail partway through a job, and you’re the one who has to work out which to trust.",
-          "**Free can mean you pay with your code.** About half the free models may use what you send to improve them. Check before you open a client’s project.",
-          "**The last big update broke add-ons.** Plugins made for version 1 don’t run in version 2. Your settings, agents, commands and skills should carry over.",
+          "**A local model can struggle.** One developer says their model stopped in the middle of jobs. Check the changes and run your tests before you move on.",
+          "**Free models have different terms.** OpenCode lists how each provider can use what you send. Check before you open a client’s project.",
+          "**Overnight jobs need a computer that stays on.** OpenCode’s documentation and code show how to run its server on another machine. You have to look after that machine yourself.",
         ],
         quotes: [
           {
@@ -171,18 +173,32 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can you use your ChatGPT plan in OpenCode?",
-            a: "Yes. Sign in with ChatGPT Plus or Pro and use the models that come with it, with no separate key to buy.",
+            a: "OpenCode lists ChatGPT Plus and Pro as sign-in options. You can use the models your plan includes without setting up separate API billing.",
             sources: [
               ["OpenCode’s providers", "https://opencode.ai/docs/providers/"],
             ],
           },
           {
-            q: "Does OpenCode ask before it changes things?",
-            a: "Not by default. It edits files and runs commands without asking, inside your project or outside it. It does check before reading .env files, which often hold passwords. You can set any kind of action to ask first or to be blocked.",
+            q: "Can you make OpenCode ask before it edits files?",
+            a: "Yes. OpenCode’s guide says you can require approval for edits and commands separately. Check the order of your rules because the last match wins.",
             sources: [
               [
                 "OpenCode’s permissions",
                 "https://opencode.ai/docs/permissions/",
+              ],
+            ],
+          },
+          {
+            q: "Can OpenCode run a scheduled job while my laptop is closed?",
+            a: "Yes. OpenCode’s documentation and code show how to run its server on another computer with access to your project. Ask the agent there to schedule the job and use /automation to manage it.",
+            sources: [
+              [
+                "OpenCode’s standalone server",
+                "https://opencode.ai/docs/cli/web/",
+              ],
+              [
+                "How OpenCode schedules jobs",
+                "https://github.com/anomalyco/opencode/blob/v2.6.7/packages/core/src/automation.ts#L881-L923",
               ],
             ],
           },

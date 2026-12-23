@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   buildRuntimeConfigPrompt,
+  databaseEnvKeys,
   formatRuntimeConfigReport,
   getRuntimeConfigReport,
   isTruthyRuntimeValue,
@@ -144,6 +145,72 @@ describe("runtime configuration diagnostics", () => {
     expect(report.issues.map((issue) => issue.code)).toEqual([
       "missing-a2a-secret",
     ]);
+  });
+
+  it("reports disabled sign-in on every build, but only checked apps at runtime", () => {
+    const codes = (phase: "build" | "runtime", authEnabled: boolean) =>
+      getRuntimeConfigReport(
+        { NODE_ENV: "production", AUTH_DISABLED: "true" },
+        { authEnabled, databaseRequired: false },
+        { phase },
+      ).issues.map((issue) => issue.code);
+    expect(codes("build", false)).toEqual(["auth-disabled-in-production"]);
+    expect(codes("build", true)).toContain("auth-disabled-in-production");
+    expect(codes("runtime", true)).toContain("auth-disabled-in-production");
+    expect(codes("runtime", false)).toEqual([]);
+  });
+
+  it("checks the first database address the server can use", () => {
+    const issues = (env: Record<string, string>) =>
+      getRuntimeConfigReport(
+        { NODE_ENV: "production", ...env },
+        { authEnabled: false },
+        { appName: "my-app" },
+      ).issues.map((issue) => [issue.code, issue.envKeys]);
+    const hosted = "postgres://db.example/app";
+    const invalid = "https://example.invalid";
+    const local = "local-database-in-production";
+    expect(
+      issues({ MY_APP_DATABASE_URL: invalid, DATABASE_URL: hosted }),
+    ).toEqual([]);
+    expect(
+      issues({ DATABASE_URL: "pglite:db", NETLIFY_DATABASE_URL: hosted }),
+    ).toEqual([[local, ["DATABASE_URL"]]]);
+    expect(issues({ MY_APP_DATABASE_URL: " ", DATABASE_URL: invalid })).toEqual(
+      [[local, ["DATABASE_URL"]]],
+    );
+    expect(issues({})).toEqual([
+      [
+        "missing-database-url",
+        ["MY_APP_DATABASE_URL", "DATABASE_URL", "NETLIFY_DATABASE_URL"],
+      ],
+    ]);
+  });
+
+  it.each([" my-app ", "3d-app", "My App"])(
+    "reads the database for the app name %j the way the server does",
+    (appName) => {
+      const [key] = databaseEnvKeys({}, appName);
+      const report = getRuntimeConfigReport(
+        { NODE_ENV: "production", [key]: "pglite:db", DATABASE_URL: "x" },
+        { authEnabled: false },
+        { appName },
+      );
+      expect(report.issues.map((issue) => issue.envKeys)).toEqual([[key]]);
+    },
+  );
+
+  it("names only variables a host can store", () => {
+    const report = getRuntimeConfigReport(
+      { NODE_ENV: "production" },
+      { authEnabled: false },
+      { appName: "My App" },
+    );
+    expect(report.issues[0]?.envKeys).toEqual([
+      "DATABASE_URL",
+      "NETLIFY_DATABASE_URL",
+    ]);
+    expect(report.issues[0]?.message).not.toContain("MY APP");
   });
 
   it("checks the database independently when an app opts out of auth", () => {

@@ -13,8 +13,8 @@ export const googleSheets: GuideData = {
       {
         id: "live-coauthoring",
         name: "Several people editing at once",
-        values: ["verified", "missing", "missing"],
-        note: "Google Sheets shows edits as people type. Univer Sheets has this only in its paid version.",
+        values: ["verified", "missing", "partial"],
+        note: "Google Sheets shows edits as people type. Univer Sheets has this only in its paid commercial version.",
         sources: [
           "https://support.google.com/drive/answer/2494822?hl=en",
           `${GRIDCRAFT}gaps.md`,
@@ -24,8 +24,8 @@ export const googleSheets: GuideData = {
       {
         id: "version-history",
         name: "Version history",
-        values: ["verified", "missing", "missing"],
-        note: "Google Sheets lets you open and restore earlier versions. Univer Sheets has this only in its paid version. In GridCraft, save copies as you go.",
+        values: ["verified", "missing", "partial"],
+        note: "Google Sheets lets you open and restore earlier versions. Univer Sheets has this only in its paid commercial version. In GridCraft, save copies as you go.",
         sources: [
           "https://support.google.com/docs/answer/190843?hl=en",
           "https://github.com/storytold/gridcraft/issues/243",
@@ -58,7 +58,7 @@ export const googleSheets: GuideData = {
         id: "phone-app",
         name: "An app for your phone",
         values: ["verified", "missing", "missing"],
-        note: "Google Sheets has apps for iPhone, iPad and Android, though people often complain about editing on a small screen. Neither of the others has a phone app.",
+        note: "Google Sheets has apps for iPhone, iPad and Android, though one person found it painful to use on a phone. Neither of the others has a phone app.",
         sources: [
           "https://support.google.com/docs/answer/6000292?hl=en",
           `${GRIDCRAFT}target-app-parity.md`,
@@ -68,8 +68,8 @@ export const googleSheets: GuideData = {
       {
         id: "excel-files",
         name: "Opens and saves Excel files",
-        values: ["verified", "verified", "missing"],
-        note: "Google Sheets can edit an Excel file in Drive and save it in the same format. The open-source version of Univer Sheets can’t open one.",
+        values: ["verified", "verified", "partial"],
+        note: "Google Sheets can edit an Excel file in Drive and save it in the same format. Univer’s maker sells Excel import and export only in the paid commercial version.",
         sources: [
           "https://support.google.com/docs/answer/9331167?hl=en",
           `${GRIDCRAFT}file-format-parity.md`,
@@ -79,8 +79,8 @@ export const googleSheets: GuideData = {
       {
         id: "charts",
         name: "Charts that follow your data",
-        values: ["verified", "partial", "missing"],
-        note: "Ordinary charts work in GridCraft. Special types, such as a Pareto chart, can change when it saves. Charts are a paid add-on for Univer Sheets.",
+        values: ["verified", "partial", "partial"],
+        note: "Ordinary charts work in GridCraft. Its documentation says you can’t add error bars. Univer Sheets has charts only in its paid commercial version.",
         sources: [
           "https://support.google.com/docs/answer/63824?hl=en",
           `${GRIDCRAFT}chart-parity.md`,
@@ -91,7 +91,7 @@ export const googleSheets: GuideData = {
         id: "pivots",
         name: "PivotTables",
         values: ["verified", "partial", "mod"],
-        note: "A PivotTable sums up a long list by group. A simple one we made in GridCraft’s Mac app gave the right totals, but people report that some lose fields when it saves. Univer Sheets can make a one-time summary with the Quick pivot mod.",
+        note: "A PivotTable sums up a long list by group. A simple one we made in GridCraft’s Mac app gave the right totals. GridCraft doesn’t support calculated items. Univer Sheets can make a one-time summary with the Quick pivot mod.",
         sources: [
           "https://support.google.com/docs/answer/1272900?hl=en",
           `${GRIDCRAFT}target-app-parity.md`,
@@ -102,7 +102,7 @@ export const googleSheets: GuideData = {
         id: "cell-formulas",
         name: "Cell formulas",
         values: ["verified", "verified", "verified"],
-        note: "All three handle everyday formulas like SUM, IF and COUNTIF. Functions such as QUERY and GOOGLETRANSLATE belong to Google Sheets. GridCraft has FILTER and SORT, but in its command-line tool, some written for Google Sheets gave a wrong answer or an error.",
+        note: "All three include spreadsheet formulas. Functions such as QUERY and GOOGLETRANSLATE belong to Google Sheets. GridCraft has FILTER and SORT, but in its command-line tool, some written for Google Sheets gave a wrong answer or an error.",
         sources: [
           "https://support.google.com/docs/table/25273?hl=en",
           `${GRIDCRAFT}function-parity.md`,
@@ -113,7 +113,7 @@ export const googleSheets: GuideData = {
         id: "sorting-and-filtering",
         name: "Sorting and filtering",
         values: ["verified", "verified", "verified"],
-        note: "Google Sheets also has filter views, so you can narrow a list without changing what your teammates see. In GridCraft, clear the filter before you delete rows. People report that it deletes the hidden ones too.",
+        note: "Google Sheets also has filter views, so you can narrow a list without changing what your teammates see. In GridCraft, clear the filter before you delete rows.",
         sources: [
           "https://support.google.com/docs/answer/3540681?hl=en",
           `${GRIDCRAFT}target-app-parity.md`,
@@ -138,7 +138,7 @@ export const googleSheets: GuideData = {
   feedback: [
     {
       name: "Google Sheets",
-      love: "**Sharing a sheet with other people**, and not having to install or save anything. Many also use it to run small things in their lives, such as budgets and trip plans.",
+      love: "**People like sharing a sheet with others**. Some use it for tasks, budgets or trip plans. One likes having nothing to install or save by hand.",
       miss: "People report **slowdowns in large sheets**, crashes, limits on automation and mistakes by Gemini.",
       quotes: [
         {
@@ -151,7 +151,7 @@ export const googleSheets: GuideData = {
     {
       name: "GridCraft",
       love: "That it **covers everyday spreadsheets**. Some also call it fast.",
-      miss: "**Excel features that aren’t there yet** and fonts that don’t show up in the list. Some say large files lag or freeze the window. A few people lost work.",
+      miss: "**Excel features that aren’t there yet** and fonts that don’t show up in the list. Some say large files lag or freeze the window. One person lost work.",
       quotes: [
         {
           text: "I used gridcraft and it worked incredibly well for my needs.",
@@ -163,7 +163,7 @@ export const googleSheets: GuideData = {
     {
       name: "Univer Sheets",
       love: "One developer who builds with it calls it **very powerful**.",
-      miss: "The same developer found it hard to set up and wanted **better documentation**.",
+      miss: "The same developer found it hard to use and wanted **better documentation**.",
       quotes: [
         {
           text: "My experience with it has been that it's very powerful, but quite difficult to use due to the boilerplate involved, the lacking documentation, and the fact that it seems to be developed mainly for the Chinese market.",
@@ -182,7 +182,7 @@ export const googleSheets: GuideData = {
     ],
     [
       "What gets left behind when I move a sheet?",
-      "**Sharing, version history and anything live.** The Excel file you download is a copy, so the people you shared the sheet with, its earlier versions and its Apps Script stay with the original. In GridCraft, formulas that only Google has keep their last result, and some FILTER and SORT formulas went wrong in its command-line tool. Don’t delete the original until you’ve checked the copy.",
+      "**Sharing, version history and anything live.** The Excel file you download is a copy, so the people you shared the sheet with, its earlier versions and its Apps Script stay with the original. In GridCraft, formulas that only Google has keep their last result, and some FILTER and SORT formulas failed in GridCraft’s command-line tool. Don’t delete the original until you’ve checked the copy.",
       "How Google Sheets downloads a file",
       "https://support.google.com/docs/answer/9331167?hl=en",
     ],
@@ -200,13 +200,13 @@ export const googleSheets: GuideData = {
     ],
     [
       "Is Excel a better choice than either?",
-      "It can be, if you need live editing outside Google. Excel on the web is free with a Microsoft account and lets several people edit at once, but those shared files live in Microsoft’s cloud instead. The desktop app costs money.",
+      "It can be, if you need live editing outside Google. Excel on the web is free and lets several people edit at once, but those shared files live in Microsoft’s cloud instead. The desktop app costs money.",
       "Compare Excel alternatives",
       "/apps/alternatives/excel/",
     ],
     [
       "Which computers do they run on?",
-      "Google Sheets runs in any modern browser and has apps for iPhone and Android. GridCraft has desktop apps for Windows, Mac and Linux, and also runs in a browser. Univer Sheets is made for the browser, and the version in our Store is a Mac app.",
+      "Google Sheets runs in any modern browser and has apps for iPhone and Android. GridCraft has desktop apps for Windows, Mac and Linux. Our Store installs its web version. Univer Sheets is made for the browser, and the version in our Store is a Mac app.",
       "Get Univer Sheets",
       "/apps/store/univer/",
     ],
@@ -214,5 +214,5 @@ export const googleSheets: GuideData = {
   takeaway:
     "**Yes, for spreadsheets that are only yours.** Start with GridCraft, rewrite any formula that only Google has, and check your totals against the original. Stay with Google Sheets when other people edit the file, because neither free app gives a team the same shared link, permissions and history.",
   method:
-    "Features come from each project’s documentation and from using the apps. We opened Google’s sample class list in GridCraft and made a PivotTable in its Mac app. The rest of the list comes from documentation. The open-source version of Univer Sheets can’t open Excel files, so we put the data in with code for the pictures. The score is the share of the list an app covers, with partial support, or support through a mod, counting as half. A is 90 or more, B is 75 or more, C is 50 or more.\n\nFor the formula check, we made a small workbook with formulas stored the way Google Sheets stores them in an Excel download. We opened it with GridCraft 0.20.0’s command-line tool, not the full app, changed one number and saved it. SUM and a FILTER with one condition gave the new answer. QUERY and ARRAYFORMULA should have changed too, but kept their old one. In a second file, SPLIT kept its old answer, a FILTER with two conditions gave a wrong total, and SORT from high to low showed an error. GridCraft gave no warning about the frozen formulas or the wrong total. We didn’t test a live IMPORTRANGE. GridCraft’s documentation says formulas like that keep their saved value. A report about the missing warning was closed on December 17, 2026, after version 0.20.0 came out, so a later version may tell you.\n\nThe development score is the share of full months with a public release, over the last 12 months or since the first release if that’s more recent. Univer Sheets is counted through the project it belongs to. The charts show changes to the code and don’t affect the score.\n\nWe count Hacker News comments for Google Sheets and GridCraft. We also count Linux app store reviews for GridCraft. The grade is the share that are positive, with mixed reports counting as half. We don’t count reviews of the Google Sheets iPhone and iPad app. People use GitHub to report problems, so what they say there can appear among the quotes but never counts toward a grade.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Sheets.",
+    "Features come from each project’s documentation and from using the apps. We made a PivotTable in GridCraft’s Mac app. We checked formulas with GridCraft’s command-line tool. Other features come from documentation. Univer lists Excel import and export as paid features. The score is the share of the list an app covers, with partial support, or support through a mod, counting as half. A is 90 or more, B is 75 or more, C is 50 or more. Univer Sheets’ features grade went from a D to a C because we now give half a point for features its maker sells in the paid commercial version. The free version didn’t change.\n\nGridCraft first came out in October 2026. We wait until an app has been out for six full months before we grade its development, so GridCraft is still too new for that grade.\n\nWe took down GridCraft’s and Univer Sheets’ file counts from our Excel guide. Neither app has an overall score until a new count is in.\n\nFor the formula check, we made a small workbook with formulas stored the way Google Sheets stores them in an Excel download. We used GridCraft’s command-line tool to open the workbook, change one number and save it. SUM and a FILTER with one condition gave the new answer. QUERY and ARRAYFORMULA should have changed too, but kept their old one. In a second file, SPLIT kept its old answer, a FILTER with two conditions gave a wrong total, and SORT from high to low showed an error. GridCraft gave no warning about the frozen formulas or the wrong total. We didn’t test a live IMPORTRANGE. GridCraft’s documentation says formulas like that keep their saved value. A report about the missing warning was closed on December 17, 2026, after version 0.20.0 came out, so a later version may tell you.\n\nWe count the share of full months with a dated app release, up to the last 12 months. We need at least six full months and a complete record. Univer Sheets is counted through the project it belongs to. The charts show changes to the code and don’t affect the score.\n\nWe count Hacker News comments for Google Sheets and GridCraft. We also count Linux app store reviews for GridCraft. The grade is the share that are positive, with mixed reports counting as half. We don’t count reviews of the Google Sheets iPhone and iPad app. People use GitHub to report problems, so what they say there can appear among the quotes but never counts toward a grade.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Sheets.\n\nGoogle Sheets is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };
