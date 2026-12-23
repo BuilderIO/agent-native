@@ -280,25 +280,6 @@ const trials = [
     ] as const,
   },
   {
-    slug: "lightroom",
-    heading: "Which shot would you keep?", // i18n-ignore: English editorial exercise
-    image: "/store-preview/samples/lightcraft-compare.png",
-    width: 1440,
-    height: 960,
-    alt: "LightCraft shows the upright bootprint on the left and the angled shot on the right. The angled shot has five stars and a pick flag.",
-    instructions:
-      "Download both JPEGs and import them into LightCraft. Select the pair, open Compare and zoom in on the tread. Both views move together. Which angle makes the ridges easier to see?",
-    check:
-      "Flagging your favorite leaves both photos selected. To export just your pick, click its thumbnail first.",
-    // i18n-ignore: English editorial exercise
-    caption: // i18n-ignore: English editorial edition only.
-      "Buzz Aldrin photographed the same bootprint from two angles during Apollo 11. Photos courtesy of NASA.",
-    samples: [
-      ["Upright shot (JPEG)", "AS11-40-5877.jpg"],
-      ["Angled shot (JPEG)", "AS11-40-5878.jpg"],
-    ] as const,
-  },
-  {
     slug: "word",
     heading: "Can the reviewer undo a change to the order?", // i18n-ignore: English editorial exercise
     image: "/store-preview/samples/review.webp",
