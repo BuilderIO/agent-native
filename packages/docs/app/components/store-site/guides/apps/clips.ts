@@ -14,7 +14,7 @@ export const clips: AppGuide = {
     "Agent-Native Clips suits people who’ve hit Loom’s 25-video limit or only pay Loom to trim. **You connect storage for your videos yourself.**",
   verdict: {
     intro:
-      "Agent-Native Clips records your screen, lets you tidy the result and gives you a link to send. **It’s worth a look if you’ve hit Loom’s limit of 25 videos, or you only pay Loom so you can trim them.** It’s still in beta, and you have to set up storage. We recorded a screen in a browser, trimmed it, hid part of the picture and opened the sharing options. The rest of what we say comes from its public documentation and code. We make Clips, so weigh our opinion with that in mind.",
+      "Agent-Native Clips records your screen, lets you tidy the result and gives you a link to send. **It’s worth a look if you’ve hit Loom’s limit of 25 videos, or you only pay Loom so you can trim them.** It’s still in beta, and you have to set up storage. We recorded a screen in a browser, trimmed it, hid part of the picture and opened the sharing options. We also tried downloading the edited recording. For features we didn’t test, we relied on Clips’ public documentation and code. We make Clips, so weigh our opinion with that in mind.",
     good: [
       "**A bad cut isn’t permanent.** We cut both ends off a recording, then brought one back.",
       "**It warns you about a half-hidden secret.** Cover something private, and a line under the video says everything still shows until you make the cover permanent.",

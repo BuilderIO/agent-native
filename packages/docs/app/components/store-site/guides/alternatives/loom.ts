@@ -108,7 +108,7 @@ export const loomAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/loom-alternatives/clips-cover-emails.webp",
           alt: "The Agent-Native Clips editor with a blurred box over a column of invented email addresses and a warning that it isn’t applied yet",
           caption:
-            "Covering email addresses in Agent-Native Clips. Nothing is hidden until you press Burn in.",
+            "Covering email addresses in Agent-Native Clips. Burn in permanently deletes the original and can’t be undone. Until then, nothing is hidden.",
         },
         {
           src: "/store-preview/guides/loom-alternatives/clips-copy-chapters.webp",
