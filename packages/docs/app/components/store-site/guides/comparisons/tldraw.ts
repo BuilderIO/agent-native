@@ -364,5 +364,5 @@ export const tldraw: GuideData = {
   takeaway:
     "**Switch to Excalidraw** if you want to draw with people right now without accounts, if you’re adding a whiteboard to your own product, or if you like a real pencil look.\n\n**Stay with tldraw** if you draw with a pen, split your boards into pages, comment on each other’s work, or often send links that people should only look at. It’s free, so there’s no bill to escape.\n\nUse both if you like. They’re each one click away.",
   method:
-    "We drew the same plan in both apps, in windows of the same size. The drawing is our own. Quotes link to the original posts. Prices come from each maker’s own page.",
+    "tldraw sets the standard for its own files, so we didn't measure its A for compatibility.\n\nWe drew the same plan in both apps, in windows of the same size. The drawing is our own. Quotes link to the original posts. Prices come from each maker’s own page.",
 };

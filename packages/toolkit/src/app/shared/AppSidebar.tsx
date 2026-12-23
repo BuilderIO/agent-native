@@ -9,18 +9,53 @@ import {
   type AppSidebarHeaderProps as ToolkitAppSidebarHeaderProps,
   type AppSidebarFooterProps as ToolkitAppSidebarFooterProps,
 } from "@agent-native/toolkit/app-shell";
-import { forwardRef } from "react";
-import { useHref, useLinkClickHandler } from "react-router";
+import { forwardRef, useContext } from "react";
+import {
+  matchRoutes,
+  UNSAFE_DataRouterContext,
+  useHref,
+  useLinkClickHandler,
+  type RouteObject,
+} from "react-router";
 
 import { FeedbackButton } from "../feedback/FeedbackButton.js";
 import { AgentNativeIcon } from "./AgentNativeIcon.js";
 import { EnvironmentBadge } from "./EnvironmentBadge.js";
 
+function matchedPattern(routes: RouteObject[], path: string): string[] | null {
+  const matches = matchRoutes(routes, path.split(/[?#]/, 1)[0] || "/");
+  if (!matches) return null;
+  return matches
+    .flatMap((match) => match.route.path?.split("/") ?? [])
+    .filter(Boolean);
+}
+
+// Router links add the basename themselves, so a mounted app passing
+// `appPath("/home")` would land on `/<app>/<app>/home`. Keep the path as given
+// only when a static route segment names the mount (Tasks at /tasks has a
+// `/tasks` route); a dynamic `:id` or splat route also matches the mount name,
+// so it does not count.
+function useRouterRelativeDestination(destination: string): string {
+  const base = useHref("/").replace(/\/+$/, "");
+  const routes = useContext(UNSAFE_DataRouterContext)?.router.routes;
+  if (!base || !routes) return destination;
+  const pathname = destination.split(/[?#]/, 1)[0] ?? destination;
+  if (pathname !== base && !pathname.startsWith(`${base}/`)) {
+    return destination;
+  }
+  const head = matchedPattern(routes, destination)?.[0];
+  if (head && !head.startsWith(":") && head !== "*") return destination;
+  const rest = destination.slice(base.length);
+  const stripped = rest.startsWith("/") ? rest : `/${rest}`;
+  const strippedPattern = matchedPattern(routes, stripped);
+  return strippedPattern && strippedPattern[0] !== "*" ? stripped : destination;
+}
+
 export const RouterSidebarLink = forwardRef<
   HTMLAnchorElement,
   AppSidebarLinkProps
 >(({ to, href, children, onClick, target, ...props }, ref) => {
-  const destination = to ?? href ?? "/";
+  const destination = useRouterRelativeDestination(to ?? href ?? "/");
   const resolvedHref = useHref(destination);
   const handleRouterClick = useLinkClickHandler(destination, { target });
 

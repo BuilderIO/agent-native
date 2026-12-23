@@ -323,6 +323,7 @@ export function buildAlternativesPages(
         ...results.map(appValues),
       ]);
       const slug = locale === "en-US" ? guide?.slug : undefined;
+      const method = guideData(slug)?.method ?? report?.originalScores.standard;
       const original = originalGuide(slug);
       const words = slug ? alternativesGuide(slug) : undefined;
       const trial = slug ? comparisonTrial(slug) : undefined;
@@ -413,7 +414,7 @@ export function buildAlternativesPages(
                       " missing, " +
                       row.unknown +
                       " unverified",
-                    ...(compatibility
+                    ...(compatibility?.total
                       ? [
                           "- " +
                             compatibility.label +
@@ -913,8 +914,8 @@ export function buildAlternativesPages(
                 ...choice.sources.map((s) => "- " + link(s.label, s.url)),
               ]
             : []),
-          ...(slug && results.length && guideData(slug)?.method
-            ? ["## " + reviewCopy.methodology, "", guideData(slug)?.method, ""]
+          ...(slug && results.length && method
+            ? ["## " + reviewCopy.methodology, "", method, ""]
             : []),
           ...(words?.credits
             ? [

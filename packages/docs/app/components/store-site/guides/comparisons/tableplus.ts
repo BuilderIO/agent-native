@@ -272,7 +272,7 @@ export const tableplus: GuideData = {
           href: "https://news.ycombinator.com/item?id=36629497",
         },
         {
-          text: "My favorite part was that you could hook a query up to a chart.",
+          text: "I used to love table plus. My favorite part was that you could hook a query up to a chart.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=42324003",
         },

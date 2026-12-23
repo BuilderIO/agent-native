@@ -82,6 +82,9 @@ export const figcraft: AppGuide = {
   feedback: "One reviewer kept finding tools where Figma keeps them.",
   method: [
     [
+      "Figma sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
       "FigCraft’s Features grade fell from B to C because we now give half credit for its desktop assistant and connecting your own AI account.",
     ],
     [

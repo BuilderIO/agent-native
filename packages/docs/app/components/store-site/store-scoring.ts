@@ -647,13 +647,13 @@ function gradeReasons(products: ProductGrades[]) {
   }));
 }
 
-/** What the files behind these letters are. Apps with the same note share a line. */
+/** What the files behind these letters are, or an app’s count without a letter. Apps with the same note share a line. */
 export function fileNotes(products: ProductGrades[]) {
   const apps = products.filter(({ original }) => !original);
   const notes = new Map<string, string[]>();
   for (const { name, cells } of apps) {
-    const { value, note } = cells.at(1) ?? {};
-    if (value == null || !note || !name) continue;
+    const { note } = cells.at(1) ?? {};
+    if (!note || !name) continue;
     notes.set(note, [...(notes.get(note) ?? []), name]);
   }
   return [...notes].map(([note, names]) =>

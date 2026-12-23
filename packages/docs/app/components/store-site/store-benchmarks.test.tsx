@@ -11,6 +11,7 @@ import { alternativesGuide } from "./guides";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
 import { StoreBenchmarkMethodology } from "./store-benchmark-methodology";
+import { Ranking } from "./store-benchmark-ranking";
 import { StoreBenchmarks } from "./store-benchmarks";
 import { development } from "./store-development";
 import { guideScore } from "./store-file-results";
@@ -198,6 +199,49 @@ it("shows only the grades that count for an app on hold", () => {
     expect([values[1], values[2], values[4]]).toEqual([null, null, null]);
 });
 
+it("shows a written Not graded file status without changing the overall hold", () => {
+  const rows = benchmarkRows()
+    .filter(({ app }) =>
+      ["GridCraft", "FilmCraft", "MuseScore Studio"].includes(app),
+    )
+    .map((row) => ({
+      ...row,
+      testing: row.app !== "FilmCraft",
+      reasons:
+        row.app === "MuseScore Studio"
+          ? {}
+          : {
+              Compatibility: {
+                status: "Not graded" as const,
+                sentence: "We checked too few files for a grade.",
+              },
+            },
+    }));
+  const view = show(
+    <Ranking rows={rows} notes={[]}>
+      {null}
+    </Ranking>,
+  );
+  const column = view
+    .getAllByRole("columnheader")
+    .findIndex((header) => header.textContent === "Compatibility");
+  const file = (name: string) =>
+    view
+      .getByRole("rowheader", {
+        name: (label) => label.startsWith(name + " Compared with"),
+      })
+      .closest("tr")
+      ?.cells.item(column)?.textContent;
+  expect(file("GridCraft")).toBe("Not graded");
+  expect(file("FilmCraft")).toBe("Not graded");
+  expect(file("MuseScore Studio")).toBe("In progress");
+  expect(ranking(view).find(({ app }) => app === "GridCraft")).toEqual({
+    rank: "—",
+    app: "GridCraft",
+    score: "Waiting for a file grade",
+  });
+});
+
 it("links to every guide, including comparisons outside the ranked sample", () => {
   const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
   const guides = view.getByRole("navigation", {
@@ -353,7 +397,8 @@ it("ranks every open source app once, with unfinished scores marked", () => {
   );
   expect(
     view.getAllByText("Not tested").length +
-      view.getAllByText("Can't test yet").length,
+      view.getAllByText("Can't test yet").length +
+      view.queryAllByText("Not graded").length,
   ).toBe(missing);
   const one = rows.filter(({ id }) =>
     ["photocraft", "solidcraft"].includes(id),

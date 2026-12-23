@@ -1126,3 +1126,29 @@ it("says once, in the open, which files a letter comes from", () => {
   );
   expect(view.getByText(/^Graded on 22 small sample files/)).toBeTruthy();
 });
+
+it("shows a count as openly as a letter, without grading it", () => {
+  const count =
+    "0 of 20 projects opened correctly. We made the projects ourselves.";
+  const sample = {
+    label: "Projects",
+    total: 20,
+    passed: {},
+    counts: { One: count },
+  };
+  const compatibility = fileGrade("sample", "One", { sample });
+  expect(fileGrade("sample", "Two", { sample })).toBeUndefined();
+  const counted = {
+    ...appValues(fitScore({ ...full, app: "One", compatibility }, defaults)),
+    name: "One",
+  };
+  const [, cell] = counted.cells;
+  assert.isDefined(cell);
+  expect(cell).toMatchObject({ value: null, note: count });
+  expect(gradeText(cell)).toBe("Not graded");
+  expect(fileNotes([counted])).toEqual([count]);
+  const other = { ...appValues(fitScore(full, defaults)), name: "Two" };
+  expect(gradeNotesMarkdown(gradeCoverage([counted, other]))).toContain(
+    "One: " + count,
+  );
+});

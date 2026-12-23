@@ -35,6 +35,7 @@ const text = {
   heading: "Rankings",
   untested: "Not tested",
   blocked: "Can't test yet",
+  counted: "Not graded",
   started: "In progress",
   adjust: "Score weights",
   reset: "Reset",
@@ -324,7 +325,7 @@ export function Ranking({
         </table>
       )}
       {[...ranked, ...testing].some(
-        ({ values, compatibility }) => values[1] != null && compatibility?.note,
+        ({ compatibility }) => compatibility?.note,
       ) && (
         <p
           className={
@@ -369,6 +370,15 @@ function Row({
   /** Its file test could still move it a long way, so it has no score. */
   testing?: boolean;
 }) {
+  const fileStatus = r.reasons?.Compatibility?.status;
+  const missingFileLabel =
+    fileStatus === "Not graded"
+      ? fileStatus
+      : testing
+        ? text.started
+        : r.whyMissing.Compatibility
+          ? text.blocked
+          : text.untested;
   return (
     <tr className="group relative hover:bg-black/5">
       <td className={box + " pe-3 " + muted}>{r.rank ?? "—"}</td>
@@ -457,7 +467,7 @@ function Row({
             key={field}
             className={box + " hidden ps-3 text-end lg:table-cell"}
           >
-            {testing && apart ? null : value !== null && files ? (
+            {testing && apart ? null : files ? (
               <GradeLink
                 name={r.app}
                 label={field}
@@ -468,7 +478,8 @@ function Row({
                 panel={
                   <p className={"m-0 text-sm " + muted}>
                     {[
-                      `${files.label}: ${files.passed} of ${files.total}.`,
+                      files.total > 0 &&
+                        `${files.label}: ${files.passed} of ${files.total}.`,
                       files.detail,
                       files.note,
                     ]
@@ -477,7 +488,11 @@ function Row({
                   </p>
                 }
               >
-                <Grade value={value} />
+                {value === null ? (
+                  <span className={fine}>{text.counted}</span>
+                ) : (
+                  <Grade value={value} />
+                )}
               </GradeLink>
             ) : value !== null ? (
               <>
@@ -492,13 +507,7 @@ function Row({
                 )}
               </>
             ) : i === 1 && r.compares ? (
-              <span className={fine}>
-                {testing
-                  ? text.started
-                  : r.whyMissing.Compatibility
-                    ? text.blocked
-                    : text.untested}
-              </span>
+              <span className={fine}>{missingFileLabel}</span>
             ) : field === development ? (
               <span className={fine}>
                 {gradeStatusLabel(r.project?.status ?? "No public record")}
