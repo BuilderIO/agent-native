@@ -390,8 +390,9 @@ describe("WorkspaceAppCard", () => {
     // oracle-change: Base UI's menu surface owns width, background and elevation.
     expect(openMenu?.classList.contains("menu-popup")).toBe(true);
     expect(openMenu?.getAttribute("data-size")).toBe("md");
-    expect(openMenu?.getAttribute("data-variant")).toBe("soft");
-    expect(openMenu?.getAttribute("data-color")).toBe("gray");
+    // oracle-change: menus default to the solid accent highlight
+    expect(openMenu?.getAttribute("data-variant")).toBe("solid");
+    expect(openMenu?.getAttribute("data-color")).toBe("accent");
     expect(newTabItem?.querySelector("svg")).not.toBeNull();
 
     const settingsButton = container.querySelector<HTMLButtonElement>(

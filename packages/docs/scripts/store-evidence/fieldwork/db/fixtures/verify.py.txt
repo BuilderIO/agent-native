@@ -1,0 +1,32 @@
+"""Run with Python 3 in the folder holding schema.sql and drawDB output.sql."""
+from pathlib import Path
+import sqlite3
+
+print('SQLite', sqlite3.sqlite_version)
+for source in ['schema.sql', 'output.sql']:
+    db = sqlite3.connect(':memory:')
+    db.execute('PRAGMA foreign_keys = ON')
+    db.executescript(Path(source).read_text())
+    assert db.execute('PRAGMA foreign_keys').fetchone() == (1,)
+    assert db.execute('PRAGMA foreign_key_list(books)').fetchall() == [
+        (0, 0, 'authors', 'author_id', 'id', 'NO ACTION', 'NO ACTION', 'NONE')
+    ]
+    db.execute("INSERT INTO authors VALUES (1,'Ana')")
+    db.execute("INSERT INTO books VALUES (1,'Notes',1)")
+    for statement, message in [
+        ("INSERT INTO books VALUES (2,'Orphan',99)", 'FOREIGN KEY constraint failed'),
+        ("DELETE FROM authors WHERE id = 1", 'FOREIGN KEY constraint failed'),
+        ("INSERT INTO books VALUES (1,'Duplicate',1)", 'UNIQUE constraint failed: books.id'),
+        ("INSERT INTO books VALUES (3,NULL,1)", 'NOT NULL constraint failed: books.title'),
+    ]:
+        try:
+            db.execute(statement)
+        except sqlite3.IntegrityError as error:
+            assert str(error) == message, error
+        else:
+            raise AssertionError(statement)
+    assert db.execute('PRAGMA foreign_key_check').fetchall() == []
+    assert db.execute('SELECT title, name FROM books JOIN authors ON author_id = authors.id').fetchall() == [('Notes', 'Ana')]
+    print(source, 'PASS. Valid join retained. Rejected orphan, parent deletion, duplicate ID and null title.')
+    print([r[2] for t in ['authors', 'books'] for r in db.execute(f'PRAGMA table_info({t})')])
+    db.close()

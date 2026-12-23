@@ -5,7 +5,7 @@ import {
 } from "@agent-native/design-system";
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import { CheckboxGroup as BaseCheckboxGroup } from "@base-ui/react/checkbox-group";
-import { IconCheck, IconMinus } from "@tabler/icons-react";
+import { CheckIcon, MinusIcon } from "@radix-ui/react-icons";
 import * as React from "react";
 
 import { createGroupProps } from "./group-props.js";
@@ -84,7 +84,7 @@ const CheckboxCardsItem = React.forwardRef<HTMLElement, CheckboxCardsItemProps>(
               <span {...indicatorProps} aria-hidden>
                 {state.checked || state.indeterminate ? (
                   <span className="checkbox-indicator">
-                    {state.indeterminate ? <IconMinus /> : <IconCheck />}
+                    {state.indeterminate ? <MinusIcon /> : <CheckIcon />}
                   </span>
                 ) : null}
               </span>

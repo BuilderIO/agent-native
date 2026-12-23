@@ -42,6 +42,18 @@ const shortcut = (
   definition: DesignShortcutDefinition,
 ): DesignShortcutDefinition => definition;
 
+export const DESIGN_HELD_SHORTCUTS: readonly Omit<
+  DesignShortcutDefinition,
+  "handler"
+>[] = [
+  {
+    id: "show-source",
+    category: "view",
+    bindings: ["alt"],
+    labelKey: "designEditor.keyboardShortcuts.commands.showSource",
+  },
+];
+
 export const DESIGN_SHORTCUTS: readonly DesignShortcutDefinition[] = [
   shortcut({
     id: "show-shortcuts",
@@ -96,7 +108,7 @@ export const DESIGN_SHORTCUTS: readonly DesignShortcutDefinition[] = [
   shortcut({
     id: "hand-tool",
     category: "tools",
-    bindings: ["h"],
+    bindings: ["space"],
     labelKey: "designEditor.keyboardShortcuts.commands.handTool",
     handler: "onHandTool",
   }),
@@ -633,6 +645,7 @@ const KEY_LABELS: Record<string, string> = {
   enter: "↩",
   escape: "Esc",
   plus: "+",
+  space: "Space",
   tab: "Tab",
 };
 
@@ -654,6 +667,10 @@ export function formatShortcutKeycaps(
     if (held("$mod") || held("ctrl")) keycaps.push("Ctrl");
     if (held("alt")) keycaps.push("Alt");
     if (held("shift")) keycaps.push("Shift");
+  }
+  if (key === "alt") {
+    keycaps.push(applePlatform ? "⌥" : "Alt");
+    return keycaps;
   }
   keycaps.push(KEY_LABELS[key] ?? (key.length === 1 ? key.toUpperCase() : key));
   return keycaps;
@@ -680,6 +697,7 @@ const ACCESSIBLE_KEY_NAME_BY_TOKEN: Record<string, string> = {
   delete: "delete",
   enter: "enter",
   shift: "shift",
+  space: "space",
   tab: "tab",
   "?": "questionMark",
   "\\": "backslash",

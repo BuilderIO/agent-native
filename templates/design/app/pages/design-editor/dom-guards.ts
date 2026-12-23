@@ -6,6 +6,7 @@ export const OVERLAY_STATE_ATTRIBUTES = ["data-open", "data-closed", "hidden"];
 export function isOverlayPopupOpen(popup: Element): boolean {
   return (
     popup.hasAttribute("data-open") &&
+    !popup.hasAttribute("data-design-canvas-passthrough") &&
     !popup.hasAttribute("data-closed") &&
     !popup.hasAttribute("hidden") &&
     popup.getAttribute("aria-hidden") !== "true"

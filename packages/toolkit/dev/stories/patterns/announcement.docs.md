@@ -16,13 +16,14 @@ import {
 import {
   ImageCard,
   ImageCardActions,
+  ImageCardMedia,
   ImageCardBody,
   ImageCardTarget,
 } from "@agent-native/toolkit/ui/base-ui/image-card";
 import { Button, ButtonLink } from "@agent-native/toolkit/ui/base-ui/button";
 import { Link } from "@agent-native/toolkit/ui/base-ui/link";
 
-function StyleAnnouncement({
+export function StyleAnnouncement({
   featureUrl,
   coverUrl,
 }: {
@@ -34,6 +35,9 @@ function StyleAnnouncement({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <ImageCard>
+        <ImageCardMedia>
+          <img src={coverUrl} alt="" width={800} height={400} />
+        </ImageCardMedia>
         <ImageCardBody>
           <ImageCardTarget render={<DialogTrigger />}>
             Meet the style library

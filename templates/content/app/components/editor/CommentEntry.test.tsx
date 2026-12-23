@@ -605,6 +605,11 @@ it("lets a long author shrink while keeping thread actions inline after the menu
   const buttons = [...(actions?.querySelectorAll("button") ?? [])];
   expect(buttons[buttons.length - 1]?.dataset.testid).toBe("resolve");
   expect(
+    actions?.querySelector(
+      "[data-comment-quiet-actions] > [data-comment-add-reaction]",
+    ),
+  ).not.toBeNull();
+  expect(
     buttons.some(
       (button) =>
         button.getAttribute("aria-label") === "comments.commentActions",

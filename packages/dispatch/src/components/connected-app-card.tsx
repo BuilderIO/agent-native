@@ -1,5 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { withBuilderUtmTrackingParams } from "@agent-native/core/shared/builder-link-tracking";
+import { AppStageBadge } from "@agent-native/toolkit/app/shared";
 import type { MouseEvent } from "react";
 
 import type { ConnectedAppSummary } from "../lib/other-apps";
@@ -55,8 +56,11 @@ export function ConnectedAppCard({
     <AppListRow className={className}>
       <AppIcon id={app.id} name={app.name} color={app.color} size="sm" />
       <div className="min-w-0 flex-1">
-        <div className="truncate text-sm font-semibold text-foreground">
-          {app.name}
+        <div className="flex min-w-0 items-center gap-1.5">
+          <div className="truncate text-sm font-semibold text-foreground">
+            {app.name}
+          </div>
+          <AppStageBadge appId={app.id} />
         </div>
         <div className="mt-0.5 truncate text-xs text-muted-foreground">
           {app.description || app.url}

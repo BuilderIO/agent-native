@@ -11,6 +11,15 @@ import {
   INTERACT_REVIEW_WATCH,
   INTERACT_SELECT,
 } from "../../../../shared/interact-capture";
+import {
+  INTERACT_MARK_STYLE,
+  INTERACT_PIN_CLEAR,
+  INTERACT_PIN_FOCUS,
+  INTERACT_PIN_RECTS,
+  INTERACT_PIN_STYLE,
+  INTERACT_PIN_TEXT,
+  INTERACT_PIN_TEXT_RESULT,
+} from "../../../../shared/interact-pins";
 import { itemAt } from "../../../../shared/item-at";
 import {
   buildInteractPreviewDocument,
@@ -210,6 +219,66 @@ describe("interact capture bridge", () => {
     await page.close();
   });
 
+  it("waits for a still-loading app to render before copying its page", async () => {
+    const page = await browser.newPage();
+    const frame = await openInteractFrame(page);
+    await waitForMessage(page, INTERACT_READY);
+    await frame.evaluate(() => {
+      document.body.innerHTML =
+        '<div role="status" aria-label="Loading application">Loading</div>';
+      setTimeout(() => {
+        document.body.innerHTML = "<main>Snow report</main>";
+      }, 400);
+    });
+    await post(page, {
+      type: INTERACT_CAPTURE,
+      requestId: 10,
+      mode: "visible",
+    });
+    const result = await waitForMessage(page, INTERACT_CAPTURE_RESULT);
+    expect(result).toMatchObject({ requestId: 10, ok: true });
+    expect(String(result.html)).toContain("Snow report");
+    expect(String(result.html)).not.toContain("Loading application");
+
+    await frame.evaluate(() => {
+      document.body.insertAdjacentHTML(
+        "beforeend",
+        '<div role="status" aria-label="Loading results">Loading</div>',
+      );
+      setTimeout(() => {
+        document.querySelector('[aria-label="Loading results"]')?.remove();
+      }, 3_000);
+    });
+    await post(page, { type: INTERACT_CAPTURE, requestId: 11, mode: "page" });
+    await page.waitForFunction(() =>
+      (window as unknown as { __messages: Message[] }).__messages.some(
+        (message) => message.requestId === 11,
+      ),
+    );
+    const loaded = await waitForMessage(page, INTERACT_CAPTURE_RESULT);
+    expect(loaded).toMatchObject({ requestId: 11, ok: true });
+    expect(String(loaded.html)).toContain("Loading results");
+    await page.close();
+  });
+
+  it("leaves the app's empty toast region out of a copy", async () => {
+    const page = await browser.newPage();
+    const frame = await openInteractFrame(page);
+    await waitForMessage(page, INTERACT_READY);
+    await frame.evaluate(() => {
+      document.body.insertAdjacentHTML(
+        "beforeend",
+        '<section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite"><ol data-sonner-toaster></ol></section>',
+      );
+    });
+    await post(page, { type: INTERACT_CAPTURE, requestId: 9, mode: "page" });
+    const result = await waitForMessage(page, INTERACT_CAPTURE_RESULT);
+    expect(result).toMatchObject({ requestId: 9, ok: true });
+    expect(String(result.html)).toContain("Card");
+    expect(String(result.html)).not.toContain("Notifications");
+    await page.close();
+  });
+
   it("reports a running app's page, state and each element's code location when asked", async () => {
     const page = await browser.newPage();
     await openRunningApp(page, { path: "/?an-state=empty&tab=open" });
@@ -348,7 +417,7 @@ describe("interact capture bridge", () => {
     {
       name: "an app shell whose columns scroll inside a 100vh page",
       body: `<style>body{margin:0}</style><div style="height:100vh;display:flex;overflow:hidden"><section style="overflow:auto;height:100%"><div style="height:7000px">Column</div></section></div>`,
-      documentHeight: 600,
+      documentHeight: 7000,
     },
     {
       name: "a page that clips its own overflow",
@@ -524,6 +593,100 @@ describe("interact capture bridge", () => {
         document.querySelector("[data-agent-native-capture-root]"),
       ),
     ).toBeNull();
+    await page.close();
+  });
+
+  it("reports the picked element's styles, previews a pin's styles, tracks it and puts it back", async () => {
+    const page = await browser.newPage();
+    const frame = await openInteractFrame(page);
+    await waitForMessage(page, INTERACT_READY);
+    await post(page, { type: INTERACT_SELECT, active: true });
+    await frame.click("#card");
+    const mark = await waitForMessage(page, INTERACT_MARK_STYLE);
+    expect(mark).toMatchObject({
+      text: "Card",
+      layout: "block",
+      styles: { color: "rgb(1, 2, 3)" },
+    });
+
+    await post(page, {
+      type: INTERACT_PIN_STYLE,
+      pin: "pin-1",
+      selector: "#card",
+      styles: { color: "rgb(200, 0, 0)", fontSize: "30px" },
+    });
+    const color = () =>
+      frame.evaluate(
+        () =>
+          getComputedStyle(document.querySelector("#card") as Element).color,
+      );
+    await expect.poll(color).toBe("rgb(200, 0, 0)");
+    const rects = await waitForMessage(page, INTERACT_PIN_RECTS);
+    expect(
+      (rects.rects as Record<string, { width: number }>)["pin-1"]?.width,
+    ).toBeGreaterThan(0);
+
+    await post(page, { type: INTERACT_PIN_CLEAR, pins: ["pin-1"] });
+    await expect.poll(color).toBe("rgb(1, 2, 3)");
+    expect(
+      await frame.evaluate(() =>
+        document.querySelector("#card")?.getAttribute("style"),
+      ),
+    ).toBeNull();
+    await page.close();
+  });
+
+  it("edits a leaf's text in place and reports it on Enter, and re-picks a pin it is asked to focus", async () => {
+    const page = await browser.newPage();
+    const frame = await openInteractFrame(page);
+    await waitForMessage(page, INTERACT_READY);
+    await post(page, { type: INTERACT_SELECT, active: true });
+    await frame.click("#card");
+    await waitForMessage(page, INTERACT_MARK_STYLE);
+
+    await post(page, {
+      type: INTERACT_PIN_TEXT,
+      pin: "pin-1",
+      selector: "#card",
+    });
+    await frame.waitForSelector("#card[contenteditable]");
+    await page.keyboard.type("Hello");
+    await page.keyboard.press("Enter");
+    expect(await waitForMessage(page, INTERACT_PIN_TEXT_RESULT)).toMatchObject({
+      pin: "pin-1",
+      text: "Hello",
+    });
+    expect(
+      await frame.evaluate(() =>
+        document.querySelector("#card")?.hasAttribute("contenteditable"),
+      ),
+    ).toBe(false);
+
+    await frame.click("nav a");
+    const before = (await messages(page, INTERACT_PICK)).length;
+    await post(page, {
+      type: INTERACT_PIN_FOCUS,
+      pin: "pin-1",
+      selector: "#card",
+    });
+    await page.waitForFunction(
+      ([type, count]) =>
+        (window as unknown as { __messages: Message[] }).__messages.filter(
+          (message) => message.type === type,
+        ).length > (count as number),
+      [INTERACT_PICK, before] as const,
+    );
+    const pick = itemAt(await messages(page, INTERACT_PICK), -1);
+    expect(
+      (pick?.chain as Array<{ sourceId: string | null }>)[0]?.sourceId,
+    ).toBe("card");
+
+    await post(page, { type: INTERACT_PIN_CLEAR });
+    await expect
+      .poll(() =>
+        frame.evaluate(() => document.querySelector("#card")?.textContent),
+      )
+      .toBe("Card");
     await page.close();
   });
 });

@@ -188,6 +188,7 @@ export interface ElementInfo {
   classes: string[];
   computedStyles: Record<string, string>;
   inlineStyles?: Record<string, string>;
+  mixedTokenStyles?: string[];
   authoredSizeStyles?: Partial<Record<"width" | "height", string>>;
   primitiveKind?: string;
   isGroup?: boolean;

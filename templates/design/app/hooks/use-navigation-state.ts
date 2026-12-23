@@ -41,9 +41,12 @@ export interface NavigationState {
   zoom?: number;
   tool?: string;
   interactDevice?: string;
+  interactFormat?: "responsive" | "fixed";
+  interactOrientation?: "portrait" | "landscape";
   interactTheme?: InteractThemeMode;
   path?: string;
   search?: string;
+  copyLiveFrame?: boolean;
 }
 
 export interface DesignEditorCommand {
@@ -61,8 +64,11 @@ export interface DesignEditorCommand {
   zoom?: number;
   tool?: string;
   interactDevice?: string;
+  interactFormat?: "responsive" | "fixed";
+  interactOrientation?: "portrait" | "landscape";
   interactTheme?: InteractThemeMode;
   path?: string;
+  copyLiveFrame?: boolean;
   issuedAt: number;
 }
 
@@ -203,7 +209,12 @@ export function editorCommandFromNavigate(
   const tool = normalizeDesignTool(cmd.tool);
   if (tool) command.tool = tool;
   if (cmd.interactDevice) command.interactDevice = cmd.interactDevice;
+  if (cmd.interactFormat) command.interactFormat = cmd.interactFormat;
+  if (cmd.interactOrientation) {
+    command.interactOrientation = cmd.interactOrientation;
+  }
   if (cmd.interactTheme) command.interactTheme = cmd.interactTheme;
+  if (cmd.copyLiveFrame) command.copyLiveFrame = true;
   return command;
 }
 

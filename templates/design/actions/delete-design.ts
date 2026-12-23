@@ -5,7 +5,10 @@ import {
 } from "@agent-native/core/action";
 import { deleteFusionProject } from "@agent-native/core/server";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
-import { assertAccess } from "@agent-native/core/sharing";
+import {
+  assertAccess,
+  deleteAccessRequestsForResource,
+} from "@agent-native/core/sharing";
 import { eq, sql } from "drizzle-orm";
 import { z } from "zod";
 
@@ -52,7 +55,7 @@ export default defineAction({
     const access = await assertAccess("design", id, "admin");
 
     const fusionApp =
-      expectedCreatedShell || !(await isAnStudioEnabled())
+      expectedCreatedShell || !(await isAnStudioEnabled(id))
         ? null
         : readFusionApp(
             (access.resource as typeof schema.designs.$inferSelect).data,
@@ -272,6 +275,7 @@ export default defineAction({
       },
     );
     if (!deletion.deleted) return { id, deleted: false };
+    await deleteAccessRequestsForResource("design", id);
     await deleteVisualEditSnapshotBlobs(deletion.privateBlobHandles);
 
     return { id, deleted: true };

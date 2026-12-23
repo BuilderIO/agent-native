@@ -47,6 +47,7 @@ import {
 } from "./trace-redaction.js";
 export { redactSensitiveFields } from "./trace-redaction.js";
 import { llmConnectionTrackingProperties } from "../shared/llm-connection.js";
+import { shouldOmitChatEventFromHistory } from "../shared/private-snapshot.js";
 import {
   recordAgentToolCall,
   recordGenAiChat,
@@ -1049,7 +1050,10 @@ export async function instrumentAgentLoop(opts: {
         const currentIndex = modelRoundTrips.length - 1;
         if (currentIndex >= 0) privateModelRoundTrips.add(currentIndex);
         privateTurn = true;
-        if (event.omitFromPersistedHistory !== true) {
+        if (
+          shouldOmitChatEventFromHistory(event, true) &&
+          event.omitFromPersistedHistory !== true
+        ) {
           event = { ...event, omitFromPersistedHistory: true };
         }
       }

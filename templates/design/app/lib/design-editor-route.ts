@@ -1,3 +1,7 @@
+import { appPath } from "@agent-native/core/client/api-path";
+import { rememberRouteChunkRecoveryNavigation } from "@agent-native/core/client/route-chunk-recovery";
+import type { NavigateFunction, NavigateOptions } from "react-router";
+
 import { SHELL_DESIGN_ID } from "./shell-design";
 
 const DESIGN_EDITOR_ROUTE =
@@ -45,4 +49,13 @@ export function hasExplicitOverviewZoomCommand(
     zoom !== null &&
     Number.isFinite(Number(zoom))
   );
+}
+
+export function openDesignPath(
+  navigate: NavigateFunction,
+  path: string,
+  options?: NavigateOptions,
+): void {
+  rememberRouteChunkRecoveryNavigation(appPath(path));
+  void (options ? navigate(path, options) : navigate(path));
 }

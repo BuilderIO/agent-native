@@ -184,7 +184,7 @@ const messages = {
     newFolder: "New folder",
     noSpaces: "Bring your team’s Clips together",
     noSpacesAdminCta: "Ask an organization admin to create the first space.",
-    desktopCta: "Get desktop app",
+    desktopCta: "Agent-Native desktop app",
     desktopTitle: "Get the Clips desktop app.",
     desktopBody: "Record from the menu bar, global shortcut, auto-updates.",
     expandSidebar: "Expand sidebar",
@@ -457,44 +457,13 @@ const messages = {
     passwordProtected: "This clip is password-protected",
     linkExpired: "Link expired",
     linkExpiredMessage: "The creator set an expiry on this share link.",
-    privateClip: "Private clip",
-    privateClipMessage:
-      "This clip is private. Request access and the owner will be notified.",
-    privateClipSignedOutMessage:
-      "This clip is private. Sign in or enter your email to request access.",
-    requestAccess: "Request access",
-    requestAccessDialogTitle: "Request access",
-    requestAccessDialogDescription:
-      "Sign in, or enter the email address the owner should share this clip with.",
-    requestAccessSignIn: "Sign in or sign up",
-    requestAccessOr: "or",
-    requestAccessEmailLabel: "Email address",
-    requestAccessEmailPlaceholder: "you@example.com",
-    requestAccessEmailHint:
-      "After access is granted, sign in with this email to view the clip.",
-    requestAccessWithEmail: "Request with email",
-    requestAccessEmailRequired: "Enter a valid email address.",
-    requestingAccess: "Requesting access...",
-    accessRequested: "Access requested",
-    accessRequestSent: "The clip owner was notified.",
-    accessRequestSentWithEmail:
-      "The clip owner was asked to share this clip with {{email}}.",
-    accessRequestFailed: "Couldn't request access. Try again.",
-    accessApprovalTitle: "Access granted",
-    accessApprovalAlreadyTitle: "Access already granted",
-    accessApprovalMessage: "{{email}} can now view this clip.",
-    accessApprovalAlreadyMessage: "{{email}} already has access to this clip.",
-    accessApprovalErrorTitle: "Couldn't grant access",
-    accessApprovalInvalid: "This access request is invalid or expired.",
-    accessApprovalSignInTitle: "Sign in to allow access",
-    accessApprovalSignInMessage:
-      "Sign in as the clip owner or admin to approve this request.",
-    accessApprovalOpenClip: "Open clip",
-    accessApprovalSignIn: "Sign in",
-    accessApprovalLoading: "Granting access...",
     clipUnavailable: "Clip unavailable",
-    clipUnavailableMessage:
-      "This recording isn't public, or the link is invalid. If it's your clip, sign in to check access.",
+    clipUnavailableMessage: "This clip can't be shown right now.",
+    clipNoAccess: "You don't have access to this clip",
+    clipMissing: "This clip doesn't exist",
+    clipInTrash: "This clip is in the trash",
+    clipInTrashAskOwner: "Ask the owner to restore it.",
+    goToLibrary: "Go to my library",
     signIn: "Sign in",
     somethingWentWrong: "Something went wrong",
     pleaseTryAgain: "Please try again.",
@@ -902,35 +871,10 @@ const messages = {
     saved: "Saved",
   },
   downloadRoute: {
-    pageTitle: "Download Clips Desktop",
-    description:
-      "Record your screen from the system tray. Auto-updating desktop app for macOS, Windows, and Linux.",
-    macSublabel: "Universal (Apple Silicon + Intel)",
-    windowsSublabel: "64-bit MSI installer",
+    pageTitle: "Download the Agent-Native desktop app",
     downloadFor: "Download for {{platform}}",
-    downloadStarted: "Download started",
-    downloadAgain: "Didn't work? Try downloading again",
-    alsoFor: "Also available for {{platform}}",
     backToLibrary: "Back to library",
-    clipsDesktop: "Download Clips",
-    stable: "Stable",
-    nightly: "Nightly",
-    allPlatforms: "All platforms",
-    releaseChannel: "Release channel",
-    switchToNightly: "Switch to Nightly builds",
-    switchToStable: "Switch to stable builds",
-    retry: "Try again",
-    mountError:
-      "Clips could not find its workspace path. Ask your workspace admin to check the app mount configuration.",
-    heroDescription:
-      "A menu-bar recorder for screen, camera, and screen + camera. One-click start, draggable camera bubble, instant-share link when you stop.",
-    versionReleased: "Version {{version}} — released {{date}}",
-    version: "Version {{version}}",
-    manifestError: "Could not load release manifest. Try again.",
-    loadingRelease: "Loading latest release…",
     chromeTitle: "Chrome extension for browser logs",
-    chromeDescription:
-      "Use the extension when you want a recording plus redacted console and fetch/XHR diagnostics from the tab you launch from. The desktop app is still the smoothest everyday recorder.",
     installChrome: "Install Chrome extension",
     chromePending: "Chrome Web Store URL pending",
   },
@@ -1263,6 +1207,9 @@ const messages = {
     clear: "Clear filters",
   },
   libraryGrid: {
+    addToSpace: "Add to space",
+    addedToSpace: "Added to space ({{count}})",
+    addToSpaceFailed: "Couldn’t add to space ({{count}})",
     spaceRoot: "Space root",
     libraryRoot: "Library root",
     engagement: "Engagement",
@@ -1325,6 +1272,8 @@ const messages = {
     titleLabel: "Title",
     combining:
       "Combining with ffmpeg.wasm — {{progress}}%. Large stitches may take a minute.",
+    combiningWithoutProgress:
+      "Combining with ffmpeg.wasm. Large stitches may take a minute.",
     combine: "Combine",
   },
   inviteDialog: {
@@ -1486,6 +1435,7 @@ const messages = {
     transcript: "Transcript",
     comment: "Comment",
     titleOrDescription: "Title or description",
+    meaning: "Related by meaning",
     matchAt: "Match at {{time}} in video",
   },
   organizationSwitcher: {
@@ -1603,6 +1553,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "Delete space",
     renameSpace: "Rename space",
+    nameTaken: "A space with this name already exists in this organization.",
     deleteTitle: 'Delete "{{name}}"?',
     deleteDescription:
       "This will delete the space and remove it from all recordings. This action cannot be undone.",
@@ -1737,8 +1688,7 @@ const messages = {
     chromeDescription: "Capture browser tabs with the Chrome extension.",
     chromePendingDescription:
       "Browser logs option is ready, pending the Chrome Web Store URL.",
-    desktopTitle: "Desktop app",
-    desktopDescription: "Record with global shortcuts and system audio.",
+    desktopTitle: "Agent-Native desktop app",
     openDesktopApp: "Open desktop app",
   },
   editableTitle: {
@@ -1750,6 +1700,10 @@ const messages = {
     editLabel: "Edit clip title",
   },
   chapterList: {
+    intro: "Introduction",
+    copyChapters: "Copy chapters",
+    loopSelection: "Loop selection",
+    stopLoop: "Stop looping",
     add: "Add chapters",
     editLabel: "Edit chapters",
     placeholder: "0:00 Introduction\n1:30 Next section",
@@ -2274,6 +2228,7 @@ const messages = {
     flowSavingHistory: "Saving to history…",
     flowPasted: "Pasted",
     flowCopied: "Copied to clipboard",
+    flowAlsoOnClipboard: "Also copied to your clipboard",
     flowPastedHistoryFailed: "Pasted, but history wasn’t saved",
     flowCopiedHistoryFailed: "Copied, but history wasn’t saved",
     flowHistoryNotSaved: "Dictation history wasn’t saved",

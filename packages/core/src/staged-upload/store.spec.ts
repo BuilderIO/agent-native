@@ -148,7 +148,7 @@ async function kindOf(promise: Promise<unknown>): Promise<string> {
 }
 
 beforeEach(async () => {
-  postgres = await createTestPglite();
+  postgres = await createTestPglite({ reuseEmptyBootstrap: true });
   db = drizzle(postgres.db);
   blobs.clear();
   presign.enabled = true;

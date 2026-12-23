@@ -1,6 +1,6 @@
 import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
 import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
-import { IconShare } from "@tabler/icons-react";
+import { Share1Icon } from "@radix-ui/react-icons";
 import {
   useCallback,
   useEffect,
@@ -236,7 +236,7 @@ export function InteractActionsIsland({
             onClick={() => unfold(keyboardModalityRef.current ? "last" : null)}
             className="relative"
           >
-            <IconShare aria-hidden="true" />
+            <Share1Icon aria-hidden="true" />
             {hasUnreadComments ? (
               <Badge
                 dot

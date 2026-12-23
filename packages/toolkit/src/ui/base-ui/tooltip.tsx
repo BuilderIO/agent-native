@@ -107,7 +107,8 @@ export interface TooltipPopupProps
 }
 
 /**
- * The tooltip's label, portaled and positioned above its trigger.
+ * The tooltip's label, portaled and positioned above its trigger, with an arrow
+ * pointing at it.
  *
  * @import import { TooltipPopup } from "@agent-native/toolkit/ui/base-ui/tooltip";
  */
@@ -119,7 +120,7 @@ const TooltipPopup = React.forwardRef<HTMLDivElement, TooltipPopupProps>(
       hideWhenDetached = true,
       side = "top",
       align,
-      sideOffset = 6,
+      sideOffset = 10,
       alignOffset,
       collisionPadding,
       collisionAvoidance,
@@ -162,6 +163,7 @@ const TooltipPopup = React.forwardRef<HTMLDivElement, TooltipPopupProps>(
           {typeof children === "string"
             ? normalizeTooltipText(children)
             : children}
+          <BaseTooltip.Arrow className="tooltip-arrow" />
         </BaseTooltip.Popup>
       </BaseTooltip.Positioner>
     </TooltipPortal>

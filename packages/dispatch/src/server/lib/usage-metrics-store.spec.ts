@@ -32,7 +32,8 @@ vi.mock("@agent-native/core/agent/engine", () => ({
   registerBuiltinEngines: () => mocks.registerBuiltinEngines(),
 }));
 
-vi.mock("@agent-native/core/db", () => ({
+vi.mock("@agent-native/core/db", async (importOriginal) => ({
+  sql: (await importOriginal<typeof import("@agent-native/core/db")>()).sql,
   getDbExec: () => ({
     execute: (...args: any[]) => mocks.execute(...args),
   }),
@@ -70,7 +71,8 @@ vi.mock("@agent-native/core/server", () => ({
   },
 }));
 
-vi.mock("@agent-native/core/usage", () => ({
+vi.mock("@agent-native/core/usage", async () => ({
+  ...(await import("../../../../core/src/usage/org-scope.js")),
   builderCreditsFromCostCents: (cents: number) => cents / 4,
   deploymentUsageBilling: (billing: unknown) => billing,
   getUsageSummary: (...args: any[]) => mocks.getUsageSummary(...args),
@@ -99,21 +101,6 @@ vi.mock("@agent-native/core/usage", () => ({
     label: "Unknown billing unit",
     shortLabel: "Unknown",
     source: "unknown",
-  },
-  isSelfScopedUsageRead: (ownerEmails: string[], viewerEmail: string) => {
-    const viewer = viewerEmail.trim().toLowerCase();
-    if (!viewer || ownerEmails.length !== 1) return false;
-    return ownerEmails[0]!.trim().toLowerCase() === viewer;
-  },
-  usageOrgScope: (options: {
-    orgId: string | null | undefined;
-    selfScoped: boolean;
-  }) => {
-    const trimmed = options.orgId?.trim();
-    if (!trimmed) return { where: "", args: [] };
-    return options.selfScoped
-      ? { where: "(org_id = ? OR org_id IS NULL)", args: [trimmed] }
-      : { where: "org_id = ?", args: [trimmed] };
   },
 }));
 

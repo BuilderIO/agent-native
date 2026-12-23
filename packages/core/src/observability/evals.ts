@@ -162,13 +162,15 @@ function buildConversationTranscript(
   events: Array<{ seq: number; eventData: string }>,
 ): string {
   const lines: string[] = [];
+  let privateTurn = false;
   for (const { eventData } of events) {
     try {
       const event = JSON.parse(eventData);
+      privateTurn ||= event.omitFromPersistedHistory === true;
       if (event.type === "user-message") {
         lines.push(`[User]: ${event.text ?? JSON.stringify(event.content)}`);
       } else if (event.type === "text-delta" || event.type === "text") {
-        lines.push(`[Agent]: ${event.text}`);
+        lines.push(`[Agent]: ${privateTurn ? "" : event.text}`);
       } else if (event.type === "tool_start") {
         lines.push(`[Tool Call: ${event.tool}] ${JSON.stringify(event.input)}`);
       } else if (event.type === "tool_done") {

@@ -66,15 +66,16 @@ import {
   buildDeepLink,
   isAgentNativeOpenUrl,
   isSameOriginUrl,
-  toAbsoluteOpenUrl,
   toDesktopOpenUrl,
   toVsCodeOpenUrl,
+  toWebOpenUrl,
 } from "../server/deep-link.js";
 import {
   getEmbedSessionOrigin,
   validateEmbedRequestOrigin,
 } from "../server/embed-request-origin.js";
-import { refusesLocalDevCredential } from "../server/local-dev-identity.js";
+import { publicFrameworkPath } from "../server/framework-route-prefix.js";
+import { refusesPrivilegedOperation } from "../server/privileged-operation.js";
 import {
   getRequestContext,
   getRequestOrgId,
@@ -86,7 +87,10 @@ import {
   agentNativeMcpInstructions,
   agentNativeToolTitle,
 } from "../shared/agent-mcp-metadata.js";
-import { withCollapsedAgentSidebarParam } from "../shared/agent-sidebar-url.js";
+import {
+  AGENT_NATIVE_OPEN_PATH,
+  withCollapsedAgentSidebarParam,
+} from "../shared/agent-sidebar-url.js";
 import {
   createMcpDirectoryWidgetReadCapability,
   createMcpDirectoryWidgetWriteCapability,
@@ -126,6 +130,7 @@ import {
   createMcpSkillCatalog,
   filterAuthorizedMcpSkills,
   resolveConfiguredMcpSkills,
+  withMcpSkillsPointer,
   type McpSkillAuthContext,
   type McpSkillCatalog,
   type McpSkillConfig,
@@ -1050,15 +1055,9 @@ export function validateMcpDirectoryProfile(
     config,
     withoutToolSearch(sourceActions),
   );
-  const reserved = new Set([
-    ...COMPACT_MCP_APP_CATALOG_BUILTINS,
-    "ask-agent",
-    "ask-app",
-    "ask_app",
-  ]);
   for (const name of names) {
     if (
-      reserved.has(name) ||
+      RESERVED_MCP_TOOL_NAMES.has(name) ||
       /^(?:provider-api-|db-(?:schema|query|exec|patch)$|seed-)/i.test(name)
     ) {
       throw new McpDirectoryProfileValidationError(
@@ -1414,6 +1413,14 @@ const COMPACT_MCP_APP_CATALOG_BUILTINS = new Set([
   TOOL_SEARCH_TOOL_NAME,
 ]);
 
+/** The framework's own tools, whatever action an app registers by that name. */
+const RESERVED_MCP_TOOL_NAMES = new Set([
+  ...COMPACT_MCP_APP_CATALOG_BUILTINS,
+  "ask-agent",
+  "ask-app",
+  "ask_app",
+]);
+
 function isActionAdvertisedInCompactMcpAppCatalog(
   name: string,
   entry: ActionEntry,
@@ -1537,6 +1544,7 @@ interface McpAppResourceContext {
 interface VersionedMcpAppResourceUri {
   uri: string;
   legacyUris?: string[];
+  resultView?: true;
 }
 
 export function metadataObject(value: unknown): Record<string, unknown> {
@@ -1621,10 +1629,11 @@ export function mcpAppEmbedOpenLinkMeta(
         : null;
   if (!embedStartUrl) return {};
 
-  const webUrl = toAbsoluteOpenUrl(
+  const webUrl = toWebOpenUrl(
     withMcpChatBridgeParam(embedStartUrl),
     meta?.origin,
   );
+  if (!webUrl) return {};
   const deepLinkUrl =
     typeof out.deepLinkUrl === "string" && out.deepLinkUrl !== HIDDEN_EMBED_URL
       ? out.deepLinkUrl
@@ -1654,7 +1663,7 @@ export function mcpAppEmbedOpenLinkMeta(
       ? out.url
       : pathFromRouteLike;
   const safeOpenUrl = explicitOpenUrl
-    ? toAbsoluteOpenUrl(explicitOpenUrl, meta?.origin)
+    ? toWebOpenUrl(explicitOpenUrl, meta?.origin)
     : null;
   const isNativeOpenUrl = safeOpenUrl
     ? isAgentNativeOpenUrl(safeOpenUrl, meta?.origin, meta?.basePath)
@@ -2434,6 +2443,15 @@ async function renewMcpDirectoryWidgetEmbedSession(
   };
 }
 
+function markdownLink(label: string, url: string): string {
+  const text = label.replace(/\s+/g, " ").replace(/[\\[\]`<>]/g, "\\$&");
+  const destination = url
+    .replace(/\(/g, "%28")
+    .replace(/\)/g, "%29")
+    .replace(/(&#?[a-z0-9]+);/gi, "$1%3B");
+  return `[${text}](${destination})`;
+}
+
 export function buildLinkArtifacts(
   entry: ActionEntry,
   args: Record<string, any>,
@@ -2455,12 +2473,16 @@ export function buildLinkArtifacts(
     const linkUrl = isNativeOpenUrl
       ? withCollapsedAgentSidebarParam(lk.url)
       : lk.url;
-    const webUrl = toAbsoluteOpenUrl(linkUrl, meta?.origin);
-    const desktopUrl = isNativeOpenUrl ? toDesktopOpenUrl(linkUrl) : webUrl;
+    const webUrl = toWebOpenUrl(linkUrl, meta?.origin);
+    if (!webUrl) return {};
+    const desktopUrl = isNativeOpenUrl ? toDesktopOpenUrl(webUrl) : webUrl;
     const vscodeUrl = toVsCodeOpenUrl(webUrl);
     const markdownUrl = meta?.target === "desktop" ? desktopUrl : webUrl;
     return {
-      block: { type: "text", text: `\n\n[${lk.label} →](${markdownUrl})` },
+      block: {
+        type: "text",
+        text: `\n\n${markdownLink(`${lk.label} →`, markdownUrl)}`,
+      },
       _meta: {
         "agent-native/openLink": {
           label: lk.label,
@@ -2652,6 +2674,10 @@ function safeUiSegment(value: string | undefined, fallback: string): string {
 
 const MCP_APP_RESOURCE_SHELL_VERSION = "shell-v65";
 const MCP_DIRECTORY_APP_RESOURCE_SHELL_VERSION = "shell-v69";
+// A host may keep a resource's HTML by its URI, so an action that moves from
+// the app view to a result view gets a URI of its own.
+const MCP_RESULT_VIEW_SHELL_VERSION = "result-v1";
+const MCP_RESULT_VIEW_VERSIONED_PATH = /^([^?#]*)\/result-v\d+\/*(?=[?#]|$)/;
 
 export function getMcpDirectoryWidgetResourceUri(
   appId: string | undefined,
@@ -2727,8 +2753,14 @@ function matchesMcpAppResourceUri(
   const requested = requestedUri.trim();
   if (resourceUri.uri === requested) return true;
   if (resourceUri.legacyUris?.includes(requested)) return true;
-  const requestedBase = normalizeMcpAppResourceUriForMatch(requested);
-  const currentBase = normalizeMcpAppResourceUriForMatch(resourceUri.uri);
+  const baseOf = (value: string) =>
+    normalizeMcpAppResourceUriForMatch(
+      resourceUri.resultView
+        ? value.replace(MCP_RESULT_VIEW_VERSIONED_PATH, "$1")
+        : value,
+    );
+  const requestedBase = baseOf(requested);
+  const currentBase = baseOf(resourceUri.uri);
   return Boolean(requestedBase && currentBase && requestedBase === currentBase);
 }
 
@@ -2741,6 +2773,13 @@ function getMcpAppResourceUri(
   if (!resource) return null;
   const baseUri =
     resource.uri?.trim() || legacyDefaultMcpAppUri(config, actionName);
+  if (resource.resultView && config.catalogMode !== "directory") {
+    const viewUri = versionMcpAppResourceUri(
+      baseUri,
+      MCP_RESULT_VIEW_SHELL_VERSION,
+    );
+    return viewUri && { ...viewUri, resultView: true };
+  }
   const actionResource = versionMcpAppResourceUri(baseUri);
   if (
     !actionResource ||
@@ -2928,8 +2967,13 @@ export async function resolveMcpAppResourceSafely(
   entry: ActionEntry,
   requestMeta?: MCPRequestMeta,
 ): Promise<ResolvedMcpAppResource | null> {
-  const resource = entry.mcpApp?.resource;
-  if (!resource) return null;
+  const declaredResource = entry.mcpApp?.resource;
+  if (!declaredResource) return null;
+  const directoryResource = declaredResource.resultView?.directoryResource;
+  const resource =
+    config.catalogMode === "directory" && directoryResource
+      ? directoryResource
+      : declaredResource;
   // A directory listing only mounts scoped widgets. Elsewhere a tool whose
   // resource needs an embed session and has no widget target mounts the full
   // app from the session ticket its own result carries.
@@ -2942,9 +2986,10 @@ export async function resolveMcpAppResourceSafely(
   }
   const resolvedUri = getMcpAppResourceUri(config, actionName, entry);
   if (!resolvedUri) return null;
-  const opensFullApp =
-    resource.requiresEmbedSession === true &&
-    (!widgetTargets || !Object.hasOwn(widgetTargets, actionName));
+  const needsOrigin =
+    resource.resultView !== undefined ||
+    (resource.requiresEmbedSession === true &&
+      (!widgetTargets || !Object.hasOwn(widgetTargets, actionName)));
   let requestOrigin: string | undefined;
   try {
     requestOrigin = requestMeta?.resolveEmbedRequestOrigin
@@ -2953,17 +2998,17 @@ export async function resolveMcpAppResourceSafely(
         ? undefined
         : validateEmbedRequestOrigin(requestMeta.origin);
   } catch (error) {
-    // A full-app tool falls back to its link; one rejected origin must not
-    // fail the whole catalog it is listed in.
-    if (!opensFullApp) throw error;
+    // A full-app or result-view tool falls back to its link; one rejected
+    // origin must not fail the whole catalog it is listed in.
+    if (!needsOrigin) throw error;
     console.warn(
       `[mcp] ${actionName} opens as a link: the server rejects this request's embed origin: ${describeThrownForLog(error)}`,
     );
     return null;
   }
-  if (opensFullApp && !requestOrigin) {
-    // A full-app session is minted for the request's origin; without one the
-    // tool answers with a link.
+  if (needsOrigin && !requestOrigin) {
+    // A full-app session is minted for the request's origin, and a result view
+    // loads its page from there; without one the tool answers with a link.
     return null;
   }
   try {
@@ -3093,16 +3138,89 @@ async function getMcpAppResources(
   });
 }
 
+/**
+ * Whether `tools/call` runs this entry for this name, and no call of it can
+ * write.
+ */
+function isResultViewReadTool(name: string, entry: ActionEntry): boolean {
+  return (
+    !RESERVED_MCP_TOOL_NAMES.has(name) &&
+    name !== CALL_TOOL_NAME &&
+    !MCP_SCRIPT_TOOL_NAMES.has(name) &&
+    !isFrameworkMcpTool(entry) &&
+    isMcpReadOnlyTool(entry)
+  );
+}
+
+/**
+ * Throws for a result view whose read tool no caller could use. It reads only
+ * what the app registered: an operator's `denyActions` or a caller's grant
+ * takes the tool from a view without making the app wrong.
+ */
+function validateResultViewReads(config: MCPConfig): void {
+  const actions = withoutExternalOptOuts(
+    config,
+    config.productionActions ?? config.actions,
+    new Set(),
+  );
+  for (const [name, entry] of Object.entries(actions)) {
+    const readTool = entry.mcpApp?.resource?.resultView?.read?.tool;
+    if (readTool === undefined) continue;
+    const target = actionNamed(actions, readTool);
+    if (target && isResultViewReadTool(readTool, target)) continue;
+    throw new Error(
+      `${name}'s result view reads with "${readTool}", which is not an action of this app that external agents can call and that never writes.`,
+    );
+  }
+}
+
+/**
+ * Whether a result view may call its declared read tool. `served` holds the
+ * actions this request's `tools/call` resolves, and `surface` the ones the app
+ * registered for it.
+ */
+function canReadResultView(
+  actionName: string,
+  served: Record<string, ActionEntry>,
+  surface: Record<string, ActionEntry>,
+): boolean {
+  const readTool = actionNamed(served, actionName)?.mcpApp?.resource?.resultView
+    ?.read?.tool;
+  if (readTool === undefined) return false;
+  const target = actionNamed(served, readTool);
+  if (
+    target &&
+    target === actionNamed(surface, readTool) &&
+    isResultViewReadTool(readTool, target)
+  ) {
+    return true;
+  }
+  console.warn(
+    `[mcp] ${actionName}'s result view cannot read its item again here: this caller is not served a read-only "${readTool}".`,
+  );
+  return false;
+}
+
 function renderMcpAppHtml(
   resource: ResolvedMcpAppResource,
   actionName: string,
   config: MCPConfig,
+  served: Record<string, ActionEntry>,
+  surface: Record<string, ActionEntry>,
+  basePath?: string,
 ): string {
   if (typeof resource.html === "function") {
     return resource.html({
       actionName,
       appId: config.appId,
       requestOrigin: resource.requestOrigin,
+      basePath: basePath ?? getConfiguredAppBasePath(),
+      resultView: {
+        openPath: publicFrameworkPath(AGENT_NATIVE_OPEN_PATH),
+        canRead:
+          config.catalogMode !== "directory" &&
+          canReadResultView(actionName, served, surface),
+      },
       catalogMode: config.catalogMode,
       startToolName:
         config.catalogMode === "directory" &&
@@ -3562,13 +3680,15 @@ export function conciseToolResultText(
   if (result === true || result == null) return `${name} completed.`;
   if (result && typeof result === "object" && !Array.isArray(result)) {
     const record = result as Record<string, unknown>;
-    const link = firstShownField(record, "url", "webUrl", "urlPath", "path");
+    const rawLink = firstShownField(record, "url", "webUrl", "urlPath", "path");
+    const hasLink = typeof rawLink === "string" && rawLink.trim().length > 0;
+    const link = hasLink ? toWebOpenUrl(rawLink, undefined) : null;
     const nextAction = firstShownField(record, "nextRequiredAction");
     const next =
       typeof nextAction === "string" && nextAction.trim()
         ? ` Next: ${nextAction.trim()}`
         : "";
-    const tail = `${typeof link === "string" && link.trim() ? ` ${shortenLinkText(link.trim())}` : ""}${next}`;
+    const tail = `${link ? ` ${shortenLinkText(link)}` : ""}${next}`;
     const message = firstShownField(record, "message", "summary");
     if (typeof message === "string" && message.trim()) {
       return `${truncateToolText(message.trim(), maxTextLength, paging)}${tail}`;
@@ -3584,9 +3704,7 @@ export function conciseToolResultText(
     if (typeof id === "string" && id.trim()) {
       return `${name} completed for ${id.trim()}.${tail}`;
     }
-    if (typeof link === "string" && link.trim()) {
-      return `${name} completed:${tail}`;
-    }
+    if (hasLink) return `${name} completed${link ? ":" : "."}${tail}`;
     if (isSuccessOnlyResult(record)) return `${name} completed.${next}`;
   }
   const text = JSON.stringify(result);
@@ -3661,6 +3779,8 @@ export async function createMCPServerForRequest(
   if (directoryCatalog) {
     validateMcpDirectoryProfile(config, baseActions);
     validateMcpDirectoryWidgetDomain(config.widgetDomain);
+  } else {
+    validateResultViewReads(config);
   }
   const fullCatalogRequested =
     !appCatalog &&
@@ -4050,19 +4170,22 @@ export async function createMCPServerForRequest(
     configuredSkills.length > 0 &&
     hasEligibleMcpSkillsIdentity(effectiveIdentity);
   const server = new Server(mcpServerInfo(config, requestMeta), {
-    instructions: directoryCatalog
-      ? config.directoryProfile?.instructions
-      : scriptCatalog
-        ? mcpScriptInstructions({ writes: scriptWrites })
-        : withMcpScriptCatalogPointer(
-            agentNativeMcpInstructions(
-              config.instructions,
-              servedKeyToolNames,
-              TOOL_SEARCH_TOOL_NAME in advertisedActions &&
-                isAdvertisable(TOOL_SEARCH_TOOL_NAME),
+    instructions: withMcpSkillsPointer(
+      directoryCatalog
+        ? config.directoryProfile?.instructions
+        : scriptCatalog
+          ? mcpScriptInstructions({ writes: scriptWrites })
+          : withMcpScriptCatalogPointer(
+              agentNativeMcpInstructions(
+                config.instructions,
+                servedKeyToolNames,
+                TOOL_SEARCH_TOOL_NAME in advertisedActions &&
+                  isAdvertisable(TOOL_SEARCH_TOOL_NAME),
+              ),
+              pointedScriptCatalog,
             ),
-            pointedScriptCatalog,
-          ),
+      servesSkills ? configuredSkills : [],
+    ),
     capabilities: {
       tools: {},
       ...(supportsMcpApps || servesSkills
@@ -4413,14 +4536,19 @@ export async function createMCPServerForRequest(
         );
   }
 
-  async function grantedResourceActions(
-    actionName: string,
-  ): Promise<typeof advertisedActions> {
-    return Object.fromEntries(
-      Object.entries(await grantedServedActions(actionName)).filter(
+  const withMcpAppResource = (
+    served: typeof advertisedActions,
+  ): typeof advertisedActions =>
+    Object.fromEntries(
+      Object.entries(served).filter(
         ([name, entry]) => entry.mcpApp?.resource && isAdvertisable(name),
       ),
     );
+
+  async function grantedResourceActions(
+    actionName: string,
+  ): Promise<typeof advertisedActions> {
+    return withMcpAppResource(await grantedServedActions(actionName));
   }
 
   server.setRequestHandler("tools/list", async (request: any, ctx: any) => {
@@ -4548,8 +4676,10 @@ export async function createMCPServerForRequest(
             };
             if (directoryCatalog) {
               delete annotations["agent-native/producesOpenLink"];
-            } else if (hasLink) {
-              annotations["agent-native/producesOpenLink"] = true;
+            } else {
+              annotations["agent-native/declaresApproval"] =
+                entry.needsApproval !== undefined;
+              if (hasLink) annotations["agent-native/producesOpenLink"] = true;
             }
             const outputSchema = directoryCatalog
               ? mcpAppResource
@@ -5527,8 +5657,9 @@ export async function createMCPServerForRequest(
             emitRead({ resourceName: uri });
             return skillFile;
           }
-          const grantedActions =
-            await grantedResourceActions("mcp:resources/read");
+          const servedActions =
+            await grantedServedActions("mcp:resources/read");
+          const grantedActions = withMcpAppResource(servedActions);
           return await withCallerContext(async () => {
             let found: {
               actionName: string;
@@ -5580,6 +5711,9 @@ export async function createMCPServerForRequest(
                     found.resource,
                     found.actionName,
                     config,
+                    advertisable(servedActions),
+                    baseActions,
+                    requestMeta.basePath,
                   ),
                   ...(found.resource._meta
                     ? { _meta: found.resource._meta }
@@ -6400,7 +6534,7 @@ export async function verifyAuth(
         );
       }
       if (issued) {
-        if (refusesLocalDevCredential(issued.userEmail, options.event)) {
+        if (refusesPrivilegedOperation(issued.userEmail, options.event)) {
           return { authed: false, refusal: "local-dev-identity" };
         }
         return admitIssuedMcpCredential(issued, options.requestOrigin);

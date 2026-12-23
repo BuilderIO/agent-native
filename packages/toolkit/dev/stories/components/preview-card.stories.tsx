@@ -26,16 +26,24 @@ function Card({
     <PreviewCard defaultOpen>
       <PreviewCardTrigger
         delay={0}
-        href="#profile"
+        href="./?path=/docs/components-navigation-menu--docs"
+        target="_top"
         className="text-fg-brand underline"
       >
-        @agent-native
+        Navigation menu
       </PreviewCardTrigger>
       <PreviewCardPopup {...props} container={container}>
         <PreviewCardArrow />
-        <div className="text-sm font-medium">Agent-Native</div>
-        <div className="text-sm text-fg-muted">
-          Apps where the agent and the UI are equal partners.
+        <div className="grid gap-3">
+          <div className="text-sm font-medium">Navigation menu</div>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs">
+            <dt className="text-fg-muted">Library</dt>
+            <dd>Editor controls</dd>
+            <dt className="text-fg-muted">Owner</dt>
+            <dd>Design systems</dd>
+            <dt className="text-fg-muted">Includes</dt>
+            <dd>Links, groups and badges</dd>
+          </dl>
         </div>
       </PreviewCardPopup>
     </PreviewCard>

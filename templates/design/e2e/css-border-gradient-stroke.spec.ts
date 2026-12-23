@@ -98,7 +98,7 @@ test("HTML rectangle border gradient paints, persists, reloads, and returns to s
 
   const strokeSection = page
     .locator("section")
-    .filter({ has: page.getByRole("heading", { name: /^Stroke$/i }) })
+    .filter({ has: page.getByRole("heading", { name: /^Border$/i }) })
     .first();
   await expect(strokeSection).toBeVisible();
   const strokePicker = strokeSection.getByRole("button", {
@@ -170,7 +170,7 @@ test("HTML rectangle border gradient paints, persists, reloads, and returns to s
 
   const reloadedSection = page
     .locator("section")
-    .filter({ has: page.getByRole("heading", { name: /^Stroke$/i }) })
+    .filter({ has: page.getByRole("heading", { name: /^Border$/i }) })
     .first();
   const reloadedPicker = reloadedSection.getByRole("button", {
     name: "Open color picker",

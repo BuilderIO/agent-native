@@ -6,6 +6,7 @@ import { assertLabEnabled } from "../../labs/guard.js";
 import { disconnectT3Code } from "../../mcp-client/t3-code.js";
 
 export default defineAction({
+  privileged: true,
   requiresSignedInBrowser: true,
   description:
     "Sign the current user out of T3 Code. Their agents leave the @ menu at once; T3 is asked to revoke the sign-in.",

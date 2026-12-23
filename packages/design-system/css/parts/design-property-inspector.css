@@ -6,7 +6,7 @@
     --_field-inset: var(--inspector-inset-start, var(--space-4));
     --_action-inset: var(--inspector-inset-end, var(--space-2));
     --_field-end-offset: calc(var(--_field-inset) - var(--_action-inset));
-    --_action-track: var(--inspector-action-width, var(--control-height-3));
+    --_action-track: var(--inspector-action-width, var(--size-4));
     --_field-gap: var(--inspector-gap, var(--space-2));
     --_property-tracks: repeat(2, minmax(0, 1fr)) var(--_action-track);
     background: var(--surface-nav);
@@ -22,6 +22,9 @@
   .design-property-inspector-selection {
     min-block-size: var(--design-selection-height, var(--control-height-4));
     box-shadow: inset 0 -1px var(--line-subtle);
+  }
+  .design-property-inspector-selection:has(+ .inspector-section) {
+    box-shadow: none;
   }
   .design-property-inspector-locked {
     margin: 0;
@@ -95,6 +98,7 @@
   .design-property-inspector-instance > .select-trigger {
     margin-block-start: var(--space-2);
   }
+  .design-property-inspector .inspector-grid,
   .design-property-inspector-section > .inspector-content {
     grid-template-columns: var(--_property-tracks);
     gap: var(--_field-gap);
@@ -165,9 +169,23 @@
     justify-items: center;
     gap: var(--space-1);
   }
-  .design-property-inspector-layout
-    .input-slot[data-side="right"]:has(> .icon-button) {
+  /* A field's value starts on the same column for text and icon prefixes.
+     Only the decorative menu indicator can yield its space to a narrow value. */
+  .design-property-inspector .inspector-grid .number-field-scrub-area {
+    min-inline-size: var(--size-3);
+    padding-inline: var(--space-1);
+    justify-content: center;
+  }
+  .design-property-inspector
+    .inspector-grid
+    .number-field
+    > .input-slot[data-side="right"]:has(
+      > [data-property-token-chevron],
+      > .icon-button
+    ) {
+    inline-size: var(--size-3);
     padding-inline: 0;
+    justify-content: center;
   }
   .design-property-inspector-layout
     .input-slot[data-side="right"]
@@ -175,22 +193,22 @@
     width: var(--control-height-3);
     height: var(--control-height-3);
   }
-  .design-property-inspector-layout
-    .number-field-scrub-area:has(
-      + .input-slot[data-side="right"] > .icon-button
-    ) {
-    padding-inline-end: var(--control-gap);
+  .design-property-inspector-constraint {
+    container: inspector-constraint / inline-size;
+    min-inline-size: 0;
   }
-  .design-property-inspector-layout
-    .inspector-field:has(.input-slot > .icon-button) {
-    container: inspector-dimension / inline-size;
+  .design-property-inspector
+    .inspector-grid
+    .design-property-inspector-constraint
+    .number-field-scrub-area {
+    inline-size: calc(var(--size-5) + var(--space-1));
+    padding-inline: 0;
+    white-space: nowrap;
   }
-  @container inspector-dimension (max-width: 5rem) {
-    .design-property-inspector-layout
-      .number-field-scrub-area:has(
-        + .input-slot[data-side="right"] > .icon-button
-      ) {
-      padding-inline: var(--space-1) calc(var(--space-1) / 2);
+  /* 44px label, 36px for four digits, 24px indicator. */
+  @container inspector-constraint (width < 104px) {
+    .input-slot[data-side="right"]:has(> [data-property-token-chevron]) {
+      display: none;
     }
   }
   .design-property-inspector-transform {

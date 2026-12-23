@@ -309,6 +309,11 @@ describe("listbox semantics", () => {
     const listbox = document.getElementById("mentions");
     expect(listbox?.getAttribute("role")).toBe("listbox");
     expect(listbox?.getAttribute("aria-label")).toBe("Add context");
+    expect(
+      document
+        .querySelector('[data-agent-native-mention-popover="true"]')
+        ?.getAttribute("aria-label"),
+    ).toBe("Add context");
     const options = [...document.querySelectorAll('[role="option"]')];
     expect(options.map((option) => option.id)).toEqual([
       "mentions-option-0",

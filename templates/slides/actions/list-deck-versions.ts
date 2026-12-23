@@ -146,7 +146,12 @@ export default defineAction({
           title: version.title,
           label: version.changeLabel,
           createdAt: version.createdAt,
-          editable: Boolean(chatContext),
+          // Tool backups remain in version history but aren't chat results.
+          // Before phases were recorded, only Chat autosave marked a completed turn.
+          editable: Boolean(
+            chatContext &&
+            (chatContext.phase || version.changeLabel === "Chat autosave"),
+          ),
           ...(chatContext ? { chatContext } : {}),
           ...summarizeVersionData(version.data),
         };

@@ -178,6 +178,28 @@ export function lastAnsweredThread(
     : null;
 }
 
+export function discussionThread(
+  requests: readonly T3AgentRequest[],
+  agent: T3AgentKind,
+  discussionId: string | undefined,
+): { threadId: string; title: string | null } | null {
+  if (!discussionId) return null;
+  const tagged = requests.reduce<T3AgentRequest | null>(
+    (latest, request) =>
+      request.threadId === discussionId &&
+      request.agent === agent &&
+      request.status !== "failed" &&
+      request.t3ThreadId &&
+      (!latest || request.createdAt.localeCompare(latest.createdAt) > 0)
+        ? request
+        : latest,
+    null,
+  );
+  return tagged?.t3ThreadId
+    ? { threadId: tagged.t3ThreadId, title: tagged.t3ThreadTitle }
+    : null;
+}
+
 export function useT3Threads(
   agent: T3AgentKind | null,
   query: string,

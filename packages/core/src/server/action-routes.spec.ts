@@ -5814,6 +5814,42 @@ describe("mountActionRoutes", () => {
     expect(actions.mutate.run).not.toHaveBeenCalled();
   });
 
+  it("answers preflight and wrong-method requests without importing a deployed action", async () => {
+    const { mountActionRoutes } = await import("./action-routes.js");
+    const { deployedAction } = await import("./lazy-actions.harness.js");
+    type Handler = (event: object) => Promise<unknown>;
+    const handlers: Handler[] = [];
+    const nitroApp = {
+      use: vi.fn((_path: string, handler: Handler) => handlers.push(handler)),
+    };
+    const module = {
+      default: defineAction({
+        description: "Save a note",
+        schema: z.object({ title: z.string() }),
+        run: async () => ({ ok: true }),
+      }),
+    };
+    const load = vi.fn(async () => module);
+    const entry = deployedAction("save-note", module, load);
+    mountActionRoutes(nitroApp, { "save-note": entry });
+    const handler = handlers.at(0);
+    if (!handler) throw new Error("save-note route was not mounted");
+
+    const preflight = { _method: "OPTIONS" };
+    await handler(preflight);
+    const wrongMethod = {
+      _method: "GET",
+      req: { url: "http://app.test/_agent-native/actions/save-note" },
+    };
+    await expect(handler(wrongMethod)).resolves.toEqual({
+      error: "Method not allowed. Use POST.",
+    });
+
+    expect(preflight).toMatchObject({ _status: 204 });
+    expect(wrongMethod).toMatchObject({ _status: 405 });
+    expect(load).not.toHaveBeenCalled();
+  });
+
   it("rejects OPTIONS from disallowed cross-origin callers", async () => {
     const { mountActionRoutes } = await import("./action-routes.js");
     const mounted: Array<{ path: string; handler: any }> = [];
@@ -5929,6 +5965,7 @@ describe("mountActionRoutes", () => {
     expect(allowHeaders).toContain("x-agent-native-embed-target");
     expect(allowHeaders).toContain("x-request-source");
     expect(allowHeaders).toContain("x-user-timezone");
+    expect(allowHeaders).toContain("x-user-locale");
     expect(allowHeaders).toContain("x-agent-native-session-id");
     expect(allowHeaders.split(",")).toContain("x-content-save-origin");
     expect(getOwnerFromEvent).not.toHaveBeenCalled();
@@ -8179,7 +8216,11 @@ describe("action boundary error classification", () => {
       "padded-call-test",
       provider,
     );
-    const run = vi.fn(async () => ({ ok: true }));
+    const run = vi.fn(
+      async (_args: { id: string; title?: string; label?: string }) => ({
+        ok: true,
+      }),
+    );
     mockCountActionFailure.mockClear();
     try {
       mountActionRoutes(
@@ -8201,14 +8242,13 @@ describe("action boundary error classification", () => {
           }) as any,
         },
       );
-      // `title: null` is padding, but `label: ""` could be a real clear.
       const event = {
         _method: "POST",
         req: { json: async () => ({ id: "a", title: null, label: "" }) },
       };
       const result = await mounted[0].handler(event);
 
-      expect((event as any)._status).toBe(400);
+      expect((event as typeof event & { _status?: number })._status).toBe(400);
       expect(result).toEqual({
         error: expect.stringContaining(
           "Retry the native tool with sparse JSON",

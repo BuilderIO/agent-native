@@ -7,7 +7,7 @@ import {
   type AgentKitSnapshot,
   type AgentThreadState,
 } from "@agent-native/agentkit/client";
-import type { AgentEvent } from "@agent-native/agentkit/protocol";
+import type { AgentEvent, AgentWidget } from "@agent-native/agentkit/protocol";
 import { act, useEffect } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -544,5 +544,392 @@ describe("a reply that narrates between steps", () => {
 
     expect(follows(reply, card())).toBe(true);
     expect(mounts.mock.calls.filter(([id]) => id === "first")).toHaveLength(1);
+  });
+});
+
+describe("a draft a final-answer check withdraws", () => {
+  const step = (
+    sequence: number,
+    id: string,
+    status: "running" | "completed",
+  ) =>
+    event(sequence, {
+      type: status === "running" ? "tool.started" : "tool.updated",
+      toolCall: {
+        id,
+        name: "query-metric",
+        status,
+        messageId: "reply",
+        input: { metric: id },
+      },
+    });
+  const reply = (sequence: number) =>
+    event(sequence, {
+      type: "message.created",
+      message: {
+        id: "reply",
+        role: "assistant",
+        status: "streaming",
+        parts: [],
+      },
+    });
+  const withdraw = (sequence: number, parts: unknown[]) =>
+    event(sequence, {
+      type: "message.replaced",
+      message: { id: "reply", role: "assistant", parts },
+    });
+  // The app's own text renderer, which also draws an empty text part.
+  const MarkdownText = ({ value }: { value: { text: string } }) => (
+    <p>{value.text}</p>
+  );
+  const liveRow = () => {
+    const visible = [
+      ...container.querySelectorAll<HTMLElement>(".agentkit-activities"),
+    ].filter((candidate) => !candidate.hidden);
+    expect(visible).toHaveLength(1);
+    const row = visible.at(0);
+    if (!row) throw new Error("No work row on screen");
+    return row;
+  };
+
+  beforeEach(() => stubReducedMotion(true));
+
+  afterEach(async () => {
+    await act(async () => root.unmount());
+    container.remove();
+    vi.unstubAllGlobals();
+  });
+
+  const DataCard = () => <div data-card="">card</div>;
+  // A host that draws whole messages itself, which counts every one visible.
+  const WholeMessage = () => <div data-whole-message="" />;
+
+  async function renderThread(
+    events: AgentEvent[],
+    slots?: {
+      text?: typeof MarkdownText;
+      data?: typeof DataCard;
+      message?: typeof WholeMessage;
+      widget?: typeof DataCard;
+    },
+    // A widget hydrated onto the reply with no event of its own.
+    attachedWidget?: AgentWidget,
+  ) {
+    const thread = reduce(events);
+    if (attachedWidget) {
+      thread.widgets = {
+        ...thread.widgets,
+        [attachedWidget.id]: attachedWidget,
+      };
+      thread.widgetMessageIds = {
+        ...thread.widgetMessageIds,
+        [attachedWidget.id]: "reply",
+      };
+    }
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    root = createRoot(container);
+    await act(async () => {
+      root.render(
+        <AgentKitRoot
+          controller={observableController(snapshotOf(thread, 0)).controller}
+          threadId={threadId}
+          load="manual"
+          slots={slots}
+        >
+          <AgentKitChat composer={false} />
+        </AgentKitRoot>,
+      );
+      await Promise.resolve();
+    });
+    await flush();
+  }
+
+  const worked = [
+    event(1, { type: "run.started" }),
+    step(2, "revenue", "running"),
+    step(3, "revenue", "completed"),
+    step(4, "orders", "running"),
+    step(5, "orders", "completed"),
+    reply(6),
+    event(7, {
+      type: "message.delta",
+      messageId: "reply",
+      text: "Draft answer.",
+    }),
+  ];
+
+  it.each([
+    ["no parts", [], undefined],
+    ["a paragraph break", [{ type: "text", text: "" }], undefined],
+    ["no parts and a text renderer", [], { text: MarkdownText }],
+    [
+      "a paragraph break and a text renderer",
+      [{ type: "text", text: "" }],
+      { text: MarkdownText },
+    ],
+    ["no parts and a whole-message renderer", [], { message: WholeMessage }],
+  ])(
+    "keeps the finished steps on screen while it retries, leaving %s",
+    async (_, parts, slots) => {
+      await renderThread([...worked, withdraw(8, parts)], slots);
+
+      const row = liveRow();
+      expect(row.dataset.running).toBe("true");
+      expect(row.textContent).toContain("revenue");
+      expect(row.textContent).toContain("orders");
+      expect(container.textContent).not.toContain("Draft");
+    },
+  );
+
+  it("keeps the steps after narration the draft did not replace", async () => {
+    await renderThread(
+      [
+        event(1, { type: "run.started" }),
+        reply(2),
+        event(3, {
+          type: "message.delta",
+          messageId: "reply",
+          text: "Checking the metrics.",
+        }),
+        step(4, "revenue", "running"),
+        step(5, "revenue", "completed"),
+        step(6, "orders", "running"),
+        step(7, "orders", "completed"),
+        event(8, {
+          type: "message.delta",
+          messageId: "reply",
+          text: " Draft answer.",
+        }),
+        withdraw(9, [
+          { type: "text", text: "Checking the metrics." },
+          { type: "text", text: "" },
+        ]),
+      ],
+      { text: MarkdownText },
+    );
+
+    const row = liveRow();
+    expect(row.dataset.running).toBe("true");
+    expect(row.textContent).toContain("orders");
+    const message = container.querySelector('[data-message-id="reply"]');
+    if (!message) throw new Error("No reply on screen");
+    expect(message.textContent).toContain("Checking the metrics.");
+    expect(follows(row, message)).toBe(true);
+    expect(container.textContent).not.toContain("Draft");
+  });
+
+  it("orders the steps before a replacement that rewrites the draft", async () => {
+    await renderThread(
+      [
+        event(1, { type: "run.started" }),
+        reply(2),
+        event(3, {
+          type: "message.delta",
+          messageId: "reply",
+          text: "Draft answer.",
+        }),
+        step(4, "revenue", "running"),
+        step(5, "revenue", "completed"),
+        step(6, "orders", "running"),
+        step(7, "orders", "completed"),
+        withdraw(8, [{ type: "text", text: "Revenue rose 4% this week." }]),
+      ],
+      { text: MarkdownText },
+    );
+
+    const message = container.querySelector('[data-message-id="reply"]');
+    if (!message) throw new Error("No reply on screen");
+    const rows = [
+      ...container.querySelectorAll<HTMLElement>(".agentkit-activities"),
+    ];
+    // The rewrite is the reply's latest output, and the steps came before it,
+    // so no live row shows, as while any answer after a step streams. Before
+    // this check, a live row followed the withdrawn draft instead.
+    expect(message.textContent).toContain("Revenue rose 4% this week.");
+    expect(rows.filter((row) => !row.hidden)).toEqual([]);
+    expect(container.textContent).not.toContain("Draft");
+  });
+
+  it("takes back text the reply was created with when the draft is withdrawn", async () => {
+    await renderThread(
+      [
+        event(1, { type: "run.started" }),
+        step(2, "revenue", "running"),
+        step(3, "revenue", "completed"),
+        step(4, "orders", "running"),
+        step(5, "orders", "completed"),
+        event(6, {
+          type: "message.created",
+          message: {
+            id: "reply",
+            role: "assistant",
+            status: "streaming",
+            parts: [{ type: "text", text: "Draft answer." }],
+          },
+        }),
+        withdraw(7, [{ type: "text", text: "" }]),
+      ],
+      { text: MarkdownText },
+    );
+
+    const row = liveRow();
+    expect(row.dataset.running).toBe("true");
+    expect(row.textContent).toContain("orders");
+    expect(container.textContent).not.toContain("Draft");
+  });
+
+  it("keeps work after a replacement that arrives without its streamed history", async () => {
+    // Saved history dropped the reply's created and delta events.
+    await renderThread(
+      [
+        event(1, { type: "run.started" }),
+        step(2, "revenue", "running"),
+        step(3, "revenue", "completed"),
+        withdraw(4, [{ type: "text", text: "Checking the metrics." }]),
+        step(5, "orders", "running"),
+      ],
+      { text: MarkdownText },
+    );
+
+    const message = container.querySelector('[data-message-id="reply"]');
+    if (!message) throw new Error("No reply on screen");
+    expect(message.textContent).toContain("Checking the metrics.");
+    const row = liveRow();
+    expect(row.textContent).toContain("orders");
+    expect(follows(row, message)).toBe(true);
+  });
+
+  it("keeps the steps when a replacement without history leaves nothing, under a whole-message renderer", async () => {
+    await renderThread(
+      [
+        event(1, { type: "run.started" }),
+        step(2, "revenue", "running"),
+        step(3, "revenue", "completed"),
+        step(4, "orders", "running"),
+        step(5, "orders", "completed"),
+        withdraw(6, []),
+      ],
+      { message: WholeMessage },
+    );
+
+    const row = liveRow();
+    expect(row.dataset.running).toBe("true");
+    expect(row.textContent).toContain("orders");
+  });
+
+  it("orders the steps before a replacement without history that only a whole-message renderer draws", async () => {
+    await renderThread(
+      [
+        event(1, { type: "run.started" }),
+        step(2, "revenue", "running"),
+        step(3, "revenue", "completed"),
+        step(4, "orders", "running"),
+        step(5, "orders", "completed"),
+        withdraw(6, [
+          { type: "data", mediaType: "application/json", data: { rows: 2 } },
+        ]),
+      ],
+      { message: WholeMessage },
+    );
+
+    const message = container.querySelector("[data-whole-message]");
+    if (!message) throw new Error("No reply on screen");
+    const rows = [
+      ...container.querySelectorAll<HTMLElement>(".agentkit-activities"),
+    ];
+    expect(rows.filter((row) => !row.hidden && follows(row, message))).toEqual(
+      [],
+    );
+  });
+
+  it("orders the steps before a withdrawn reply that still shows an attached widget", async () => {
+    await renderThread(
+      [...worked, withdraw(8, [])],
+      { widget: DataCard },
+      { id: "chart", kind: "app.chart", data: { rows: 2 } },
+    );
+
+    const message = container.querySelector('[data-message-id="reply"]');
+    if (!message) throw new Error("No reply on screen");
+    expect(message.querySelector("[data-card]")).not.toBeNull();
+    const rows = [
+      ...container.querySelectorAll<HTMLElement>(".agentkit-activities"),
+    ];
+    expect(rows.filter((row) => !row.hidden && follows(row, message))).toEqual(
+      [],
+    );
+  });
+
+  it("keeps the steps after text the reply was created with when a replacement drops its card", async () => {
+    await renderThread(
+      [
+        event(1, { type: "run.started" }),
+        step(2, "revenue", "running"),
+        step(3, "revenue", "completed"),
+        event(4, {
+          type: "message.created",
+          message: {
+            id: "reply",
+            role: "assistant",
+            status: "streaming",
+            parts: [
+              { type: "text", text: "Checking the metrics." },
+              {
+                type: "data",
+                mediaType: "application/json",
+                data: { rows: 2 },
+              },
+            ],
+          },
+        }),
+        step(5, "orders", "running"),
+        step(6, "orders", "completed"),
+        withdraw(7, [{ type: "text", text: "Checking the metrics." }]),
+      ],
+      { text: MarkdownText, data: DataCard },
+    );
+
+    const message = container.querySelector('[data-message-id="reply"]');
+    if (!message) throw new Error("No reply on screen");
+    expect(message.textContent).toContain("Checking the metrics.");
+    const row = liveRow();
+    expect(row.textContent).toContain("orders");
+    // The kept text is the reply's output, so the steps after it run inside
+    // the reply rather than trailing it on their own.
+    expect(message.contains(row)).toBe(true);
+  });
+
+  it("orders the steps before a kept prefix that adds a card", async () => {
+    await renderThread(
+      [
+        event(1, { type: "run.started" }),
+        reply(2),
+        event(3, {
+          type: "message.delta",
+          messageId: "reply",
+          text: "Checking the metrics.",
+        }),
+        step(4, "revenue", "running"),
+        step(5, "revenue", "completed"),
+        step(6, "orders", "running"),
+        step(7, "orders", "completed"),
+        withdraw(8, [
+          { type: "text", text: "Checking the metrics." },
+          { type: "data", mediaType: "application/json", data: { rows: 2 } },
+        ]),
+      ],
+      { text: MarkdownText, data: DataCard },
+    );
+
+    const message = container.querySelector('[data-message-id="reply"]');
+    if (!message) throw new Error("No reply on screen");
+    expect(message.querySelector("[data-card]")).not.toBeNull();
+    const rows = [
+      ...container.querySelectorAll<HTMLElement>(".agentkit-activities"),
+    ];
+    expect(rows.filter((row) => !row.hidden && follows(row, message))).toEqual(
+      [],
+    );
   });
 });

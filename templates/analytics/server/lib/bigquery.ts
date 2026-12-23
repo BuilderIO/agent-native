@@ -455,6 +455,53 @@ export async function listBigQueryTablesPage(
   };
 }
 
+export interface BigQueryDatasetSummary {
+  projectId: string | undefined;
+  datasetId: string | undefined;
+  friendlyName: string | undefined;
+  labels: Record<string, string> | undefined;
+  location: string | undefined;
+}
+
+export async function listBigQueryDatasetsPage(
+  projectId: string,
+  limit: number,
+  { pageToken, signal }: { pageToken?: string; signal?: AbortSignal } = {},
+): Promise<{
+  datasets: BigQueryDatasetSummary[];
+  nextPageToken?: string;
+  totalItems?: number;
+}> {
+  const url = new URL(
+    `https://bigquery.googleapis.com/bigquery/v2/projects/${encodeURIComponent(projectId)}/datasets`,
+  );
+  url.searchParams.set("maxResults", String(Math.min(limit, 1000)));
+  if (pageToken) url.searchParams.set("pageToken", pageToken);
+  const result = await bigQueryGet<{
+    datasets?: Array<{
+      datasetReference?: { projectId?: string; datasetId?: string };
+      friendlyName?: string;
+      labels?: Record<string, string>;
+      location?: string;
+    }>;
+    nextPageToken?: string;
+    totalItems?: number;
+  }>(url.toString(), signal);
+  return {
+    datasets: (result.datasets ?? []).map((dataset) => ({
+      projectId: dataset.datasetReference?.projectId,
+      datasetId: dataset.datasetReference?.datasetId,
+      friendlyName: dataset.friendlyName,
+      labels: dataset.labels,
+      location: dataset.location,
+    })),
+    ...(result.nextPageToken ? { nextPageToken: result.nextPageToken } : {}),
+    ...(typeof result.totalItems === "number"
+      ? { totalItems: result.totalItems }
+      : {}),
+  };
+}
+
 const TABLE_METADATA_TTL_MS = 10 * 60_000;
 const MAX_TABLE_METADATA_ENTRIES = 300;
 const tableMetadataCache = new Map<
@@ -601,7 +648,7 @@ interface L1Entry {
   fenceToken: string | null;
 }
 
-const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+const CACHE_TTL_MS = 60 * 60 * 1000;
 const MAX_L1_ENTRIES = 200;
 const STALE_REFRESH_MS = 5 * 60 * 1000;
 const CACHE_CANCEL_TIMEOUT_MS = 5_000;
@@ -2377,16 +2424,16 @@ ${sourceGenerationCacheKey(options.sourceGeneration)}`
     if (agentAdmission)
       await agentGate?.submitted(agentAdmission, "accepted", jobLocation);
 
-    const locationQuery = jobLocation
-      ? `?location=${encodeURIComponent(jobLocation)}`
-      : "";
-    const resultsUrl = `https://bigquery.googleapis.com/bigquery/v2/projects/${projectId}/queries/${jobId}${locationQuery}`;
+    const resultsUrl = () =>
+      `https://bigquery.googleapis.com/bigquery/v2/projects/${projectId}/queries/${jobId}${
+        jobLocation ? `?location=${encodeURIComponent(jobLocation)}` : ""
+      }`;
     let data: BigQueryGetQueryResultsResponse = { jobComplete: false };
     let attempts = 0;
     traceStage(trace, "polling");
     while (!data.jobComplete && attempts < 60) {
       throwIfAborted(signal);
-      const pollRes = await fetch(resultsUrl, {
+      const pollRes = await fetch(resultsUrl(), {
         ...(signal ? { signal } : {}),
         headers: {
           Authorization: `Bearer ${token}`,
@@ -2399,12 +2446,35 @@ ${sourceGenerationCacheKey(options.sourceGeneration)}`
           jobId = null;
           throw new BigQueryMaximumBytesBilledError(pollRes.status);
         }
-        throw new BigQueryBackendError(
+        const pollError = new BigQueryBackendError(
           "poll",
           pollRes.status,
           bigQueryReasonFromResponse(text),
           bigQueryProviderDetailFromResponse(text),
         );
+        // A regional job polled without its location is a 404; the listing
+        // gives the location only when it confirms this same job.
+        if (pollRes.status !== 404 || pollError.backendReason !== "not_found")
+          throw pollError;
+        const listed = await findQueryJob(
+          projectId,
+          jobId,
+          token,
+          jobCreatedAfter - 60_000,
+          signal,
+        );
+        if (
+          listed.kind !== "found" ||
+          !listed.location ||
+          listed.location === jobLocation
+        ) {
+          throw pollError;
+        }
+        jobLocation = listed.location;
+        usage.location = jobLocation;
+        if (agentAdmission)
+          await agentGate?.submitted(agentAdmission, "accepted", jobLocation);
+        continue;
       }
       data = (await pollRes.json()) as BigQueryGetQueryResultsResponse;
       attempts++;

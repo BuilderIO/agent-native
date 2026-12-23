@@ -10,7 +10,6 @@ import {
   createPage,
   noiseFailures,
   postAction,
-  READ_RETRIES,
 } from "../helpers";
 import { enterGateArm } from "../live-body-gate";
 
@@ -60,7 +59,6 @@ async function readAction<T>(
   const response = await page.request.get(`/_agent-native/actions/${name}`, {
     params,
     headers: ACTION_HEADERS,
-    maxRetries: READ_RETRIES,
   });
   const text = await response.text();
   expect(response.ok(), `${name} (${response.status()}): ${text}`).toBe(true);

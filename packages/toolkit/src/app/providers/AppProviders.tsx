@@ -19,8 +19,11 @@ import {
   EMBEDDED_THEME_CHANGE_EVENT,
   THEME_STORAGE_KEY_ATTRIBUTE,
   applyEmbeddedThemeUpdate,
+  getUrlColorSchemeOverride,
+  isTrustedEmbeddedThemeMessage,
   parseEmbeddedThemeUpdate,
   themeStorageKeyForApp,
+  type ResolvedTheme,
 } from "@agent-native/core/client/theme";
 import { useThemeFamily } from "@agent-native/core/client/ui";
 import { scheduleAfterPaint } from "@agent-native/core/client/use-after-paint";
@@ -40,6 +43,7 @@ import { TooltipProvider } from "@agent-native/toolkit/ui/tooltip";
 import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
 import { ThemeProvider, type Attribute, useTheme } from "next-themes";
 import React, {
+  useCallback,
   useContext,
   useEffect,
   useLayoutEffect,
@@ -456,9 +460,13 @@ function writeStoredTheme(key: string, value: string | null): void {
 
 function EmbeddedThemeSync({
   storageKey,
+  initialUrlTheme,
+  onInitialUrlThemeApplied,
   children,
 }: {
   storageKey: string;
+  initialUrlTheme?: ResolvedTheme | undefined;
+  onInitialUrlThemeApplied?: (() => void) | undefined;
   children: React.ReactNode;
 }) {
   const { theme, setTheme } = useTheme();
@@ -471,6 +479,21 @@ function EmbeddedThemeSync({
   useEffect(() => {
     themeRef.current = theme;
   }, [theme]);
+
+  const applyUpdate = useCallback(
+    (update: ReturnType<typeof parseEmbeddedThemeUpdate>) => {
+      if (!update) return;
+      applyEmbeddedThemeUpdate(document.documentElement, update);
+      for (const name of Object.keys(update.vars ?? {})) {
+        hostVarNamesRef.current.add(name);
+      }
+      setHostedFrom((current) => current ?? { savedChoice: themeRef.current });
+      const savedChoice = readStoredTheme(storageKey);
+      setTheme(update.theme);
+      if (savedChoice.readable) writeStoredTheme(storageKey, savedChoice.value);
+    },
+    [setTheme, storageKey],
+  );
 
   const hosted = useMemo<HostedThemeChoice | null>(
     () =>
@@ -491,22 +514,14 @@ function EmbeddedThemeSync({
   );
 
   useEffect(() => {
-    const applyUpdate = (
-      update: ReturnType<typeof parseEmbeddedThemeUpdate>,
-    ) => {
-      if (!update) return;
-      applyEmbeddedThemeUpdate(document.documentElement, update);
-      for (const name of Object.keys(update.vars ?? {})) {
-        hostVarNamesRef.current.add(name);
-      }
-      setHostedFrom((current) => current ?? { savedChoice: themeRef.current });
-      const savedChoice = readStoredTheme(storageKey);
-      setTheme(update.theme);
-      if (savedChoice.readable) writeStoredTheme(storageKey, savedChoice.value);
-    };
+    if (!initialUrlTheme) return;
+    applyUpdate({ theme: initialUrlTheme });
+    onInitialUrlThemeApplied?.();
+  }, [applyUpdate, initialUrlTheme, onInitialUrlThemeApplied]);
 
+  useEffect(() => {
     const onMessage = (event: MessageEvent) => {
-      if (window.parent === window || event.source !== window.parent) return;
+      if (!isTrustedEmbeddedThemeMessage(event)) return;
       applyUpdate(parseEmbeddedThemeUpdate(event.data));
     };
 
@@ -521,7 +536,7 @@ function EmbeddedThemeSync({
       window.removeEventListener("message", onMessage);
       window.removeEventListener(EMBEDDED_THEME_CHANGE_EVENT, onThemeChange);
     };
-  }, [setTheme, storageKey]);
+  }, [applyUpdate]);
 
   return (
     <HostedThemeChoiceContext.Provider value={hosted}>
@@ -714,6 +729,12 @@ function ProvidersInner({
 
   const resolvedThemeStorageKey =
     themeStorageKey ?? themeStorageKeyForApp(injectedAgentNativeAppId());
+  const [pendingInitialUrlTheme, setPendingInitialUrlTheme] = useState<
+    ResolvedTheme | undefined
+  >(() => getUrlColorSchemeOverride() ?? undefined);
+  const clearPendingInitialUrlTheme = useCallback(() => {
+    setPendingInitialUrlTheme(undefined);
+  }, []);
 
   const content = (
     <TooltipProvider delayDuration={tooltipDelayDuration}>
@@ -740,12 +761,17 @@ function ProvidersInner({
         <ThemeProvider
           attribute={themeAttribute}
           defaultTheme={defaultTheme}
+          forcedTheme={pendingInitialUrlTheme}
           storageKey={resolvedThemeStorageKey}
           enableSystem
           disableTransitionOnChange={disableThemeTransitions}
           scriptProps={clientOnly ? CLIENT_ONLY_THEME_SCRIPT_PROPS : undefined}
         >
-          <EmbeddedThemeSync storageKey={resolvedThemeStorageKey}>
+          <EmbeddedThemeSync
+            storageKey={resolvedThemeStorageKey}
+            initialUrlTheme={pendingInitialUrlTheme}
+            onInitialUrlThemeApplied={clearPendingInitialUrlTheme}
+          >
             <StartupThemeKeySync storageKey={resolvedThemeStorageKey} />
             {content}
           </EmbeddedThemeSync>

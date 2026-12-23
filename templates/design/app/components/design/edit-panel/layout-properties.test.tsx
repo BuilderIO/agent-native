@@ -245,27 +245,22 @@ describe("LayoutContextProperties", () => {
     expect(markup).not.toContain("Clip content");
   });
 
-  it("offers Remove auto layout in the section header only while auto layout is on", () => {
-    const rendered = (info: Parameters<typeof element>[0]) =>
-      renderToStaticMarkup(
-        createElement(LayoutContextProperties, {
-          element: element(info),
-          onStyleChange: vi.fn(),
-          onDisableAutoLayout: vi.fn(),
+  it("turns auto layout off from Flow, not a header button", () => {
+    // oracle-change: Freeform in Flow removes auto layout, so the section header no longer carries a Remove auto layout button
+    const markup = renderToStaticMarkup(
+      createElement(LayoutContextProperties, {
+        element: element({
+          primitiveKind: "frame",
+          sourceId: "frame-1",
+          isFlexContainer: true,
+          computedStyles: { display: "flex", width: "120px", height: "80px" },
         }),
-      );
-
-    expect(
-      rendered({
-        primitiveKind: "frame",
-        sourceId: "frame-1",
-        isFlexContainer: true,
-        computedStyles: { display: "flex", width: "120px", height: "80px" },
+        onStyleChange: vi.fn(),
+        onDisableAutoLayout: vi.fn(),
       }),
-    ).toContain("canvasMenu.removeAutoLayout");
-    expect(
-      rendered({ primitiveKind: "frame", sourceId: "frame-1" }),
-    ).not.toContain("canvasMenu.removeAutoLayout");
+    );
+    expect(markup).not.toContain("canvasMenu.removeAutoLayout");
+    expect(markup).toContain("editPanel.flowSettings.freeform");
   });
 
   it("maps gap-mode Auto to space-between and restores the last packed alignment on Fixed", () => {
@@ -328,7 +323,7 @@ describe("LayoutContextProperties", () => {
         `aria-pressed="false" aria-label="editPanel.flowSettings.${label}"`,
       );
     }
-    expect(markup).toContain("Gap mode: Mixed");
+    // oracle-change: gap mode moved into the gap field's list, so the mixed field itself carries Mixed
     expect(markup).toContain('data-mixed=""');
     expect(markup).toContain('aria-label="top left"');
   });

@@ -349,6 +349,29 @@ describe("runLlmJudgeEval", () => {
     expect(capturedPrompt).toContain("[Tool Result]: found 3 results");
   });
 
+  it("keeps private-turn replies out of the judge transcript", async () => {
+    runStore.getRunEventsSince.mockResolvedValue(
+      [
+        { type: "text", text: "I’ll look it up." },
+        {
+          type: "tool_done",
+          tool: "search",
+          result: "[Private content omitted]",
+          omitFromPersistedHistory: true,
+        },
+        { type: "text", text: "The requested entry was found." },
+      ].map((event, seq) => ({ seq, eventData: JSON.stringify(event) })),
+    );
+    const engine = fakeEngine('{"score": 1, "reasoning": "ok"}');
+    const stream = vi.spyOn(engine, "stream");
+    await runLlmJudgeEval("run-1", criteria, { engine });
+
+    const messages = JSON.stringify(stream.mock.calls[0]?.[0].messages);
+    expect(messages).toContain("I’ll look it up.");
+    expect(messages).toContain("[Tool Result]: [Private content omitted]");
+    expect(messages).not.toContain("The requested entry was found.");
+  });
+
   it("normalizes a custom score range to [0,1]", async () => {
     const out = await runLlmJudgeEval(
       "run-1",

@@ -477,7 +477,9 @@ function GitHubStatusLineContent({
           rel="noreferrer"
           className="inline-flex items-center gap-0.5 rounded-sm underline-offset-2 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
         >
-          {dbText("githubEditOnGitHub")}
+          {status.mode === "review"
+            ? dbText("githubOpenFolder")
+            : dbText("githubEditOnGitHub")}
           <IconExternalLink className="size-3" aria-hidden />
         </a>,
         ...(status.skippedCount > 0

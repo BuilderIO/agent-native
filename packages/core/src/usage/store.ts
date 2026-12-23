@@ -6,6 +6,7 @@ import {
   ensureIndexExists,
   ensureTableExists,
 } from "../db/ddl-guard.js";
+import { sql } from "../db/sql.js";
 import { defineStore } from "../db/store-registry.js";
 import { widenIntColumnsToBigInt } from "../db/widen-columns.js";
 import { getRequestOrgId } from "../server/request-context.js";
@@ -13,6 +14,7 @@ import { getRequestOrgId } from "../server/request-context.js";
 export {
   isSelfScopedUsageRead,
   usageOrgScope,
+  usageOrgPredicate,
   type UsageOrgScope,
   type UsageOrgScopeOptions,
 } from "./org-scope.js";
@@ -750,8 +752,9 @@ export async function getUsageSummary(
   });
   const t = (totalRow.rows[0] ?? {}) as Record<string, number | null>;
 
-  const bucketSql = (col: string) => ({
-    sql: `SELECT ${col} AS k,
+  const bucketSql = (
+    col: "label" | "model" | "app",
+  ) => sql`SELECT ${sql.ident(col)} AS k,
         COALESCE(SUM(cost_cents_x100), 0) AS known_cents,
         COALESCE(SUM(CASE WHEN cost_source = 'unavailable' THEN 1 ELSE 0 END), 0) AS unavailable_calls,
         COUNT(*) AS calls,
@@ -760,11 +763,9 @@ export async function getUsageSummary(
         COALESCE(SUM(cache_read_tokens), 0) AS cr_tok,
         COALESCE(SUM(cache_write_tokens), 0) AS cw_tok
       FROM token_usage
-      WHERE owner_email = ? AND created_at >= ?
-      GROUP BY ${col}
-      ORDER BY known_cents DESC`,
-    args: [options.ownerEmail, sinceMs],
-  });
+      WHERE owner_email = ${sql.value(options.ownerEmail)} AND created_at >= ${sql.value(sinceMs)}
+      GROUP BY ${sql.ident(col)}
+      ORDER BY known_cents DESC`;
 
   const mapBuckets = (rows: unknown[]): UsageBucket[] =>
     rows.map((r) => {
@@ -798,7 +799,9 @@ export async function getUsageSummary(
     string,
     { knownCentsX100: number; unavailableCalls: number; calls: number }
   >();
-  for (const row of dayRows.rows as Array<Record<string, number | string>>) {
+  for (const row of dayRows.rows as Array<
+    Record<string, number | string | null>
+  >) {
     const date = new Date(Number(row.created_at)).toISOString().slice(0, 10);
     const prev = dayMap.get(date) ?? {
       knownCentsX100: 0,

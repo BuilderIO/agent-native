@@ -220,7 +220,7 @@ function rekeyPairs(registry: any): Array<{ table: string; column: string }> {
 }
 
 beforeAll(async () => {
-  pg = await createTestPglite();
+  pg = await createTestPglite({ reuseEmptyBootstrap: true });
   state.exec = {
     async execute(input: any) {
       if (typeof input === "string") {

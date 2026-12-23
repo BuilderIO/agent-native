@@ -105,6 +105,50 @@ void describe("findColdSetupInTests", () => {
     assert.deepEqual(kinds(source), []);
   });
 
+  void it("flags cold Core agent and auth imports in test callbacks", () => {
+    const source = [
+      'it("agent", async () => { await import("../agent/production-agent.js"); });',
+      'test.each([1])("auth %s", async () => { await import("./auth.js"); });',
+      'it("auth by relative path", async () => { await import("../server/auth.js"); });',
+      'it.extend({ foo: true })("extended", async () => { await import("./auth.js"); });',
+      'it("not server auth", async () => { await import("../shared/auth.js"); });',
+      'it.extend("auth", async () => await import("./auth.js"));',
+    ].join("\n");
+    assert.deepEqual(
+      findColdSetupInTests(
+        "packages/core/src/server/example.spec.ts",
+        source,
+        null,
+      ).map(({ line, kind }) => ({ line, kind })),
+      [1, 2, 3, 4].map((line) => ({
+        line,
+        kind: "heavy Core module imported inside a test without a beforeAll warm-up",
+      })),
+    );
+  });
+
+  void it("exempts a heavy import only when the file warms that module in beforeAll or a static import, never for a doMock", () => {
+    const warm = [
+      'beforeAll(async () => { await import("./auth.js"); vi.resetModules(); }, 120_000);',
+      'it("mocked", async () => { vi.doMock("./dep.js"); await import("./auth.js"); });',
+      'it("agent", async () => { await import("../agent/production-agent.js"); });',
+    ].join("\n");
+    const staticImport = [
+      'import { runAgentLoop } from "../agent/production-agent.js";',
+      'it("agent", async () => { await import("../agent/production-agent.js"); });',
+      'beforeEach(async () => { await import("./auth.js"); });',
+      'it("auth warmed only per test", async () => { vi.doMock("./dep.js"); await import("./auth.js"); });',
+    ].join("\n");
+    const lines = (source: string) =>
+      findColdSetupInTests(
+        "packages/core/src/server/example.spec.ts",
+        source,
+        null,
+      ).map(({ line }) => line);
+    assert.deepEqual(lines(warm), [3]);
+    assert.deepEqual(lines(staticImport), [4]);
+  });
+
   void it("flags a lease expiry that leaves updated_at at the claim time", () => {
     const source = [
       "await sql`",

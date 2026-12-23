@@ -4,12 +4,25 @@ ColorSlider is a one-thumb track for a color channel. A hue track runs 0 to 360 
 
 ```tsx
 import { ColorSlider } from "@agent-native/toolkit/ui/base-ui/color-slider";
+import { useState } from "react";
 
-<ColorSlider channel="hue" label="Hue" value={hue} onValueChange={setHue} />;
-<ColorSlider
-  channel="alpha"
-  label="Opacity"
-  color="#0a6bd6"
-  defaultValue={100}
-/>;
+export function ColorSliderExample() {
+  const [hue, setHue] = useState(211);
+  return (
+    <>
+      <ColorSlider
+        channel="hue"
+        label="Hue"
+        value={hue}
+        onValueChange={setHue}
+      />
+      <ColorSlider
+        channel="alpha"
+        label="Opacity"
+        color="#0a6bd6"
+        defaultValue={100}
+      />
+    </>
+  );
+}
 ```

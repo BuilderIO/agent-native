@@ -38,6 +38,7 @@ import {
 import { runEscapeHotkey } from "../commands/escape-hotkey";
 import { runModeChange } from "../commands/mode-change";
 import { runRequestDarkStyles } from "../commands/request-dark-styles";
+import { runTrackUndoableEdit } from "../commands/track-undoable-edit";
 import {
   clearEditsDiscardedLocalEdits,
   runFencedVisualEditClear,
@@ -51,11 +52,6 @@ import { getDesignDataRecord } from "../design-data-geometry-utils";
 import { hasOpenOverlay, OVERLAY_STATE_ATTRIBUTES } from "../dom-guards";
 import { OVERVIEW_ZOOM_THRESHOLD } from "../editor-constants";
 import {
-  INTERACT_ZOOM_FIT,
-  resolveInteractZoom,
-  type InteractZoomChoice,
-} from "../interact-zoom";
-import {
   getAllScreenFrameEntries,
   getScreenFrameOriginCanvas,
   shouldPopToOverviewOnZoomChange,
@@ -67,7 +63,6 @@ import {
 import { cancelPrototypeNavigationTransition } from "../prototype-navigation-transition";
 import {
   computeInteractZoomToFit,
-  findInteractDevicePreset,
   resolveInteractPreviewSize,
 } from "../responsive-interact";
 import { hasSelectableCodeLayerParent } from "../selection-state";
@@ -76,6 +71,7 @@ import {
   resolveCommentModeExit,
 } from "../tool-state";
 import { type EditorMode } from "../types";
+import { useDesignBuildBatch } from "../use-design-build-batch";
 import type { EditorActiveScreenAndGeometry } from "./use-editor-active-screen-and-geometry";
 import type { EditorCanvasAndScreens } from "./use-editor-canvas-and-screens";
 import type { EditorContentAndComponents } from "./use-editor-content-and-components";
@@ -154,7 +150,6 @@ export function useEditorModes({
     pendingVisualStyleEditsRef,
     pendingLiveNonStyleEditsRef,
     clearPendingLiveEditState,
-    setActiveLeftPanel,
     setMinimalUi,
     setExpandedLayerIds,
     selectedLayerIdsState,
@@ -174,6 +169,8 @@ export function useEditorModes({
     fileHistoryMutationPendingRef,
     pendingHistoryDirectionsRef,
     replayPendingHistoryRef,
+    historyOrderRef,
+    undoManagerRef,
   } = editorHistory;
   const {
     setRuntimeLayerSnapshotRequest,
@@ -187,6 +184,7 @@ export function useEditorModes({
   } = editorGenerationAndAccess;
   const {
     files,
+    overviewFiles,
     pendingNodeRewriteByFile,
     canvasFrameGeometryById,
     boardFileId,
@@ -210,7 +208,6 @@ export function useEditorModes({
     setCameraCommand,
     cameraCommandNonceRef,
     screenZoomByIdRef,
-    interactDeviceName,
     setInteractDeviceName,
     interactDeviceSize,
     setInteractDeviceSize,
@@ -220,6 +217,8 @@ export function useEditorModes({
     exportCanvasFrameGeometryById,
     activeFile,
     handleBreakpointBarSelect,
+    liveFrameCopyRequested,
+    setLiveFrameCopyRequested,
   } = editorActiveScreenAndGeometry;
   const {
     setOverviewClearSelectionRequest,
@@ -242,18 +241,12 @@ export function useEditorModes({
     () =>
       resolveInteractPreviewSize({
         format: interactFormat,
-        category: findInteractDevicePreset(interactDeviceName)?.category,
         device: interactDeviceSize,
         available: interactAvailableSize,
       }),
-    [
-      interactAvailableSize,
-      interactDeviceName,
-      interactDeviceSize,
-      interactFormat,
-    ],
+    [interactAvailableSize, interactDeviceSize, interactFormat],
   );
-  const interactFitZoom = interactAvailableSize
+  const interactZoom = interactAvailableSize
     ? computeInteractZoomToFit({
         availableWidth: interactAvailableSize.width,
         availableHeight: interactAvailableSize.height,
@@ -261,9 +254,6 @@ export function useEditorModes({
         deviceHeight: interactPreviewSize.height,
       })
     : 100;
-  const [interactZoomChoice, setInteractZoomChoice] =
-    useState<InteractZoomChoice>(INTERACT_ZOOM_FIT);
-  const interactZoom = resolveInteractZoom(interactZoomChoice, interactFitZoom);
   const [keyboardShortcutsOpen, setKeyboardShortcutsOpen] = useState(false);
   const [nudgeAmountOpen, setNudgeAmountOpen] = useState(false);
   const keyboardShortcutsReturnFocusRef = useRef<HTMLElement | null>(null);
@@ -314,6 +304,14 @@ export function useEditorModes({
   const handleRedo = useCallback(
     () => dispatchHistory("redo"),
     [dispatchHistory],
+  );
+  const trackUndoableEdit = useCallback(
+    (edit: () => void) =>
+      runTrackUndoableEdit(
+        { historyOrderRef, undoManagerRef, undo: handleUndo },
+        edit,
+      ),
+    [handleUndo],
   );
 
   const runEditorViewTransition = useCallback((update: () => void) => {
@@ -366,8 +364,13 @@ export function useEditorModes({
   }, []);
 
   const focusOverviewScreen = useCallback(
-    (screenId: string, options?: { fromPrototypeNavigation?: boolean }) => {
-      if (!files.some((file) => file.id === screenId)) return;
+    (
+      screenId: string,
+      options?: { fromPrototypeNavigation?: boolean; allowUnloaded?: boolean },
+    ) => {
+      // A fresh copy has no loaded source yet; only Show on canvas may focus it.
+      const known = options?.allowUnloaded ? overviewFiles : files;
+      if (!known.some((file) => file.id === screenId)) return;
       if (!options?.fromPrototypeNavigation) {
         cancelPrototypeNavigationTransition();
       }
@@ -422,6 +425,7 @@ export function useEditorModes({
       clearPendingOverviewLayerSelectionTimer,
       exportCanvasFrameGeometryById,
       files,
+      overviewFiles,
       handleBreakpointBarSelect,
       lastOverviewSelectedScreenIdsRef,
       overviewInteractScreenIdRef,
@@ -684,6 +688,49 @@ export function useEditorModes({
       navigateInteractToScreen,
     ],
   );
+  const [pendingRefreshFrameId, setPendingRefreshFrameId] = useState<
+    string | null
+  >(null);
+  const clearPendingRefreshFrame = useCallback(
+    () => setPendingRefreshFrameId(null),
+    [],
+  );
+  const refreshAppFrame = useCallback(
+    (frameId: string) => {
+      setPendingRefreshFrameId(frameId);
+      openAppFrameInInteract(frameId);
+    },
+    [openAppFrameInInteract],
+  );
+  const copyLiveFrame = useCallback(() => {
+    if (!appScreenId) return;
+    toast.close("live-frame-locked");
+    setPendingRefreshFrameId(appScreenId);
+    navigateInteractToScreen(appScreenId);
+  }, [appScreenId, navigateInteractToScreen]);
+  // The agent's request can land before the overview screens load, so it waits for the live frame.
+  useEffect(() => {
+    if (!liveFrameCopyRequested || !appScreenId) return;
+    setLiveFrameCopyRequested(false);
+    copyLiveFrame();
+  }, [
+    liveFrameCopyRequested,
+    appScreenId,
+    copyLiveFrame,
+    setLiveFrameCopyRequested,
+  ]);
+  const editLiveFrame = useCallback(() => {
+    toast.add({
+      id: "live-frame-locked",
+      title: t("designEditor.liveFrame.locked"),
+      actionProps: canEditDesign
+        ? {
+            children: t("designEditor.liveFrame.makeCopy"),
+            onClick: copyLiveFrame,
+          }
+        : undefined,
+    });
+  }, [canEditDesign, copyLiveFrame, t]);
   const capturedFrames = useMemo(
     () =>
       interactLocationEnabled
@@ -727,11 +774,51 @@ export function useEditorModes({
     { designId: id ?? "" },
     { enabled: Boolean(id) && capturedFrames.length > 0 },
   );
-  const lastBuild = useActionQuery(
-    "read-build-batch",
-    { designId: id ?? "" },
-    { enabled: Boolean(id) && capturedFrames.length > 0 },
-  );
+  const designBuild = useDesignBuildBatch(id ?? "", anStudioEnabled);
+  const wasBuilding = useRef(false);
+  const seenBatchId = useRef<string | null | undefined>(undefined);
+  useEffect(() => {
+    if (designBuild.batchId === undefined) return;
+    const previousBatchId = seenBatchId.current;
+    seenBatchId.current = designBuild.batchId;
+    // A short build can start and finish between two polls, so a new settled batch counts too.
+    const newBatch =
+      previousBatchId !== undefined &&
+      Boolean(designBuild.batchId) &&
+      designBuild.batchId !== previousBatchId;
+    const finished = !designBuild.running && (wasBuilding.current || newBatch);
+    wasBuilding.current = designBuild.running;
+    if (!finished) return;
+    if (designBuild.changes?.some((row) => row.status === "error")) {
+      toast.add({
+        id: "build-failed",
+        type: "error",
+        title: t("fusionApp.banner.buildFailed"),
+      });
+    }
+    const landed = new Set(
+      designBuild.changes
+        ?.filter((row) => row.status === "sent" || row.status === "landed")
+        .map((row) => row.frameId),
+    );
+    for (const frame of capturedFrames) {
+      if (!landed.has(frame.id)) continue;
+      toast.add({
+        id: `built-${frame.id}`,
+        type: "success",
+        title: t("designEditor.liveFrame.built", {
+          name: frame.name,
+          route: frame.route,
+        }),
+      });
+    }
+  }, [
+    designBuild.running,
+    designBuild.batchId,
+    designBuild.changes,
+    capturedFrames,
+    t,
+  ]);
   const appFrameLabels = useMemo(
     () =>
       Object.fromEntries(
@@ -739,36 +826,36 @@ export function useEditorModes({
           frame.id,
           {
             page: frame.page,
-            badge:
-              frameStatus.isError ||
-              (frameStatus.data?.truncated &&
-                !(frame.id in frameStatus.data.frames))
-                ? ("status-unknown" as const)
-                : frameStatus.data?.frames[frame.id]?.codeChanged
-                  ? ("code-changed" as const)
-                  : undefined,
+            stale: Boolean(frameStatus.data?.frames[frame.id]?.codeChanged),
           },
         ]),
       ),
-    [capturedFrames, frameStatus.isError, frameStatus.data],
+    [capturedFrames, frameStatus.data],
   );
   const appFrameRefresh = useMemo(() => {
-    const frame = capturedFrames.find(
+    const atPage = capturedFrames.find(
       (captured) => captured.id === capturedFrameAtPage,
     );
+    // Several copies can share a page; refresh the one that was asked for.
+    const pending = capturedFrames.find(
+      (captured) => captured.id === pendingRefreshFrameId,
+    );
+    const frame =
+      pending && atPage && pending.page === atPage.page ? pending : atPage;
     const scope = frame ? appFrameScope(screenMetadata[frame.id]) : null;
     if (!frame || (scope !== "page" && scope !== "viewport")) return null;
-    const batch = lastBuild.data?.batch;
-    const waitingOnBuild = batch?.changes.some(
-      (change) => change.frameId === frame.id && change.status === "sent",
-    );
     return {
       id: frame.id,
       name: frame.name,
       mode: scope === "page" ? ("page" as const) : ("visible" as const),
-      ...(batch && waitingOnBuild ? { buildBatchId: batch.batchId } : {}),
+      route: frame.route,
     };
-  }, [capturedFrameAtPage, capturedFrames, screenMetadata, lastBuild.data]);
+  }, [
+    capturedFrameAtPage,
+    capturedFrames,
+    pendingRefreshFrameId,
+    screenMetadata,
+  ]);
   const requestDarkStyles = useCallback(() => {
     runRequestDarkStyles({
       designId: id,
@@ -776,10 +863,15 @@ export function useEditorModes({
       activeFile,
     });
   }, [activeFile, design?.title, id]);
+  // A captured copy is a snapshot of the running app, not another app to run.
+  const interactPickerScreens = useMemo(() => {
+    const copyIds = new Set(capturedFrames.map((frame) => frame.id));
+    return overviewScreens.filter((screen) => !copyIds.has(screen.id));
+  }, [capturedFrames, overviewScreens]);
   const interactControls = useInteractControls({
     active: responsiveInteractActive,
     activeScreenId: activeFile?.id ?? null,
-    screens: overviewScreens,
+    screens: interactPickerScreens,
     interactTheme,
     setInteractTheme,
     requestDarkStyles,
@@ -796,6 +888,24 @@ export function useEditorModes({
     (screenId: string) => focusOverviewScreen(screenId),
     [focusOverviewScreen],
   );
+  const pendingShowOnCanvasRef = useRef<string | null>(null);
+  const showScreenOnCanvas = useCallback(
+    (screenId: string) => {
+      if (overviewFiles.some((file) => file.id === screenId)) {
+        pendingShowOnCanvasRef.current = null;
+        focusOverviewScreen(screenId, { allowUnloaded: true });
+      } else {
+        pendingShowOnCanvasRef.current = screenId;
+      }
+    },
+    [overviewFiles, focusOverviewScreen],
+  );
+  useEffect(() => {
+    const pending = pendingShowOnCanvasRef.current;
+    if (!pending || !overviewFiles.some((file) => file.id === pending)) return;
+    pendingShowOnCanvasRef.current = null;
+    focusOverviewScreen(pending, { allowUnloaded: true });
+  }, [overviewFiles, focusOverviewScreen]);
   useEffect(() => {
     if (!responsiveInteractActive) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -805,10 +915,6 @@ export function useEditorModes({
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [responsiveInteractActive, handleExitResponsiveInteract]);
-  // The zoom chosen in Interact lasts until Interact is left, then Fit again.
-  useEffect(() => {
-    if (!responsiveInteractActive) setInteractZoomChoice(INTERACT_ZOOM_FIT);
-  }, [responsiveInteractActive]);
   useEffect(() => {
     if (!responsiveInteractActive) return;
     const container = canvasContainerRef.current;
@@ -947,7 +1053,6 @@ export function useEditorModes({
       return;
     }
     showComments();
-    setActiveLeftPanel("threads");
     if (viewMode !== "overview") {
       enterOverviewFromZoom("comment");
       return;
@@ -1517,8 +1622,6 @@ export function useEditorModes({
   return {
     interactPreviewSize,
     interactZoom,
-    interactZoomChoice,
-    handleInteractZoomChange: setInteractZoomChoice,
     keyboardShortcutsOpen,
     nudgeAmountOpen,
     projectMenuTriggerRef,
@@ -1526,17 +1629,26 @@ export function useEditorModes({
     overviewCommentPinRequest,
     handleUndo,
     handleRedo,
+    trackUndoableEdit,
     responsiveInteractActive,
     interactLocationEnabled,
     interactRoutePathFor,
     openAppFrameInInteract,
+    refreshAppFrame,
+    pendingRefreshFrameId,
+    clearPendingRefreshFrame,
+    copyLiveFrame,
+    editLiveFrame,
+    liveBuilding: designBuild.running,
     appFrameRefresh,
     appFrameLabels,
     capturedFrames,
-    appScreenId,
+    // The live-frame lock is a studio behavior; other fusion designs keep drill-in.
+    appScreenId: interactLocationEnabled ? appScreenId : null,
     suppressOverviewPopForExplicitZoomRef,
     handleModeChange,
     handleOverviewFrameAction,
+    showScreenOnCanvas,
     handleViewModeToggle,
     handleSidebarScreenSelect,
     handleReviewNodeRewrite,

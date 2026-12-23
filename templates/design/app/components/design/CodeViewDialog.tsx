@@ -1,6 +1,6 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
-import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   Dialog,
   DialogBody,
@@ -10,7 +10,6 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/dialog";
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
-import { IconCode } from "@tabler/icons-react";
 import { useState } from "react";
 
 interface CodeViewResult {
@@ -19,38 +18,19 @@ interface CodeViewResult {
   file?: { path: string; content: string | null };
 }
 
-export function CodeViewButton({ designId }: { designId: string }) {
-  const t = useT();
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <IconButton
-        type="button"
-        size="sm"
-        variant="ghost"
-        color="gray"
-        aria-label={t("designEditor.code.menu")}
-        title={t("designEditor.code.menu")}
-        onClick={() => setOpen(true)}
-      >
-        <IconCode aria-hidden="true" />
-      </IconButton>
-      <CodeViewDialog designId={designId} open={open} onOpenChange={setOpen} />
-    </>
-  );
-}
-
-function CodeViewDialog({
+export function CodeViewDialog({
   designId,
   open,
   onOpenChange,
+  initialPath,
 }: {
   designId: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  initialPath?: string;
 }) {
   const t = useT();
-  const [path, setPath] = useState<string | undefined>();
+  const [path, setPath] = useState<string | undefined>(initialPath);
   const { data, error } = useActionQuery<CodeViewResult>(
     "read-builder-code",
     { designId, path },

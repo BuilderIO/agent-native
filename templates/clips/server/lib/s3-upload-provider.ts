@@ -14,6 +14,7 @@ import {
 import { readAppSecret } from "@agent-native/core/secrets";
 import {
   getAppConfig,
+  getRequestContext,
   getRequestOrgId,
   prefetchSecrets,
   resolveClipsHostedStorageConfig,
@@ -1269,6 +1270,21 @@ function createS3FileUploadProvider(
   };
 }
 
-export const s3FileUploadProvider = createS3FileUploadProvider("own");
+export const s3FileUploadProvider: FileUploadProvider = {
+  ...createS3FileUploadProvider("own"),
+  async isOwnedUrl(value) {
+    const origin = getRequestContext()?.requestOrigin;
+    if (!origin || !URL.canParse(value) || new URL(value).origin !== origin)
+      return false;
+    const cfg = await readS3Config();
+    if (!cfg?.publicBaseUrl) return false;
+    const key = keyFromUrlPrefix(new URL(value), cfg.publicBaseUrl);
+    return (
+      key !== null &&
+      isCompletedClipObjectKey(key) &&
+      publicObjectUrl(cfg, key) === value
+    );
+  },
+};
 export const clipsHostedFileUploadProvider =
   createS3FileUploadProvider("hosted");

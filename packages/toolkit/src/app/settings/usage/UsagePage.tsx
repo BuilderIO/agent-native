@@ -242,10 +242,12 @@ export function UsagePage({ context }: { context: SettingsPageContext }) {
     tab === "overview" &&
     data?.access.canViewWorkspace,
   );
+  // The server already bounds the upstream call and types its outages, so a
+  // failure shows Retry at once instead of a skeleton through three retries.
   const creditQuery = useActionQuery<BuilderCreditUsageData | null>(
     "get-builder-credit-usage",
     {},
-    { enabled: showCreditPanel },
+    { enabled: showCreditPanel, retry: false },
   );
 
   const rangeLabel = t(RANGE_KEYS[sinceDays]);
@@ -617,9 +619,9 @@ export function UsagePage({ context }: { context: SettingsPageContext }) {
                 </Button>
               }
             />
-          ) : (
+          ) : creditQuery.isLoading ? (
             <BuilderCreditUsageSkeleton />
-          )
+          ) : null
         ) : null}
         <div
           className={cn(

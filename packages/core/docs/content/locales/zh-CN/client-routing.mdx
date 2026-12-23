@@ -53,6 +53,8 @@ description: "基于 React Router v8 为代理本机应用提供的文件式路�
 
 在 Chat 中，根据主页路径配置，`rootAuth: true` 可能在 React Router 到达 `_index.tsx` 之前于 `/` 返回登录页。请在认证插件中自定义此响应。
 
+`app.homePath` 是已登录用户进入的私有路由，默认为 `/home`。当它不是 `/` 时，`/` 上提供的页面会包含一段脚本，把带有会话 Cookie 的访问者转到 `homePath`，因此已登录用户无法停留在 `/` 的公开首页上。`rootAuth: false` 不会改变这一点。若要保留已登录用户仍可打开的公开 `/`，请将 `homePath` 设为 `/`，并直接链接到应用路由。
+
 ## 基于文件的路由 {#file-based-routing}
 
 ### 文件 → URL 映射

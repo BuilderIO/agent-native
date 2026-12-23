@@ -8,6 +8,10 @@ import {
 } from "@playwright/test";
 
 import {
+  STUDIO_CARD,
+  assertStudioInspector,
+} from "../../../../templates/design/e2e/studio-inspector";
+import {
   attemptsFor,
   describeActionFailure,
   isSuccessStatus,
@@ -887,6 +891,32 @@ test.describe("authenticated beta Design interactions", () => {
   );
 
   test.beforeEach(() => skipUnlessAuthed());
+
+  test("Studio inspector matches the grid at 240, 280 and 320 px", async ({
+    browser,
+  }) => {
+    const { context, page, appErrors } = await openAuthedPage(browser);
+    let designId = "";
+    let primaryFailure = false;
+    try {
+      await createFixture(
+        page,
+        (id) => {
+          designId = id;
+        },
+        STUDIO_CARD,
+      );
+      await openEditor(page, designId, "card");
+      await expandLayers(page);
+      await selectLayer(page, "Grid card");
+      await assertStudioInspector(page);
+    } catch (error) {
+      primaryFailure = true;
+      throw error;
+    } finally {
+      await cleanupTest({ context, page, designId, appErrors, primaryFailure });
+    }
+  });
 
   test("component variant overrides survive propagation, reload, and reset", async ({
     browser,

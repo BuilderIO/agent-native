@@ -1070,6 +1070,55 @@ describe("Builder CMS read client", () => {
     }
   });
 
+  it("returns a live entry's data only when Builder sent it", async () => {
+    resolveBuilderRequestAuthorizationMock.mockResolvedValue({
+      token: "general-oauth-token",
+      authorization: "Bearer general-oauth-token",
+      source: "oauth",
+      oauthResource: "general",
+      oauthSelectedPublicKey: "selected-space-key",
+    });
+    const entry = (data?: Record<string, unknown>) =>
+      vi.fn(async (input: URL) =>
+        input.pathname === "/api/v1/models"
+          ? new Response(
+              JSON.stringify({
+                models: [
+                  { id: "model-uuid", name: "blog_article", fields: [] },
+                ],
+              }),
+              { status: 200 },
+            )
+          : new Response(
+              JSON.stringify({
+                results: [
+                  {
+                    id: "builder-entry-1",
+                    modelId: "model-uuid",
+                    published: "published",
+                    ...(data ? { data } : {}),
+                  },
+                ],
+                totalCount: 1,
+              }),
+              { status: 200 },
+            ),
+      );
+    const read = (fetchImpl: ReturnType<typeof entry>) =>
+      readBuilderCmsEntryLiveState({
+        model: "blog_article",
+        entryId: "builder-entry-1",
+        fetchImpl: fetchImpl as unknown as typeof fetch,
+      });
+
+    await expect(
+      read(entry({ title: "Live title", handle: "live-title" })),
+    ).resolves.toMatchObject({
+      data: { title: "Live title", handle: "live-title" },
+    });
+    await expect(read(entry())).resolves.toMatchObject({ data: null });
+  });
+
   describe("when the general grant predates builder:content:read", () => {
     const reauthorizationRequired = new ActionContractError(
       "Re-authorize Builder.io to grant Content read access.",

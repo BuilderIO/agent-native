@@ -69,6 +69,10 @@ import {
 } from "./identity-sso-store.js";
 import { getPublicOAuthOrigin } from "./oauth-public-origin.js";
 import { getWorkspaceGatewayReturnOrigin } from "./oauth-return-url.js";
+import {
+  getChatGptSignInClientId,
+  hasChatGptSignInCredentials,
+} from "./social-sign-in-providers.js";
 function hasGoogleOAuth(): boolean {
   return hasGoogleSignInCredentials();
 }
@@ -1198,6 +1202,8 @@ function serializeAuthPageData(value: unknown): string {
 
 export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   const showGoogle = hasGoogleOAuth();
+  const showChatgpt = hasChatGptSignInCredentials();
+  const chatgptClientId = getChatGptSignInClientId();
   const googleOnly = !!opts.googleOnly;
   const authMode = opts.authMode ?? "password";
   const simplifiedAuth = opts.initialPrompt === true;
@@ -1330,7 +1336,9 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   const socialPageUrl = opts.requestOrigin
     ? `${opts.requestOrigin}${appBasePath || "/"}`
     : undefined;
-  const t = (key: keyof typeof EN_AUTH_COPY) => EN_AUTH_COPY[key];
+  const t = (
+    key: Exclude<keyof typeof EN_AUTH_COPY, "builderSignupCombinedPrefix">,
+  ) => EN_AUTH_COPY[key];
   const hostedSignupLegalNotice: SignupLegalNoticeOptions | undefined =
     opts.signupLegalNotice === undefined &&
     isAgentNativeHostedHost(opts.requestHost)
@@ -1419,6 +1427,8 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
     githubUrl: "https://github.com/BuilderIO/agent-native",
     appName: hasMarketing ? marketing?.appName : undefined,
     showGoogle,
+    showChatgpt,
+    ...(chatgptClientId ? { chatgptClientId } : {}),
     organizationSsoEnabled: getAppConfig().access.sso.enabled,
     signupLegalNotice,
     signupLocalModeNote,
@@ -1716,6 +1726,7 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   .form.active { display: block; }
   .card.verifying :is(.tabs, .auth-tabs),
   .card.verifying #google-btn,
+  .card.verifying #chatgpt-btn,
   .card.verifying #google-err,
   .card.verifying #auth-divider,
   .card.verifying #identity-sso-entry,
@@ -2021,6 +2032,7 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   }
   .card.magic-link-complete .subtitle,
   .card.magic-link-complete #google-signin,
+  .card.magic-link-complete #chatgpt-signin,
   .card.magic-link-complete #auth-divider,
   .card.magic-link-complete #auth-tabs,
   .card.magic-link-complete #identity-sso-entry,
@@ -2078,7 +2090,14 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   @media (prefers-reduced-motion: reduce) {
     .animate-spin { animation: none; }
   }
-  .google-signin {
+  .social-signin-providers {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+  .google-signin,
+  .chatgpt-signin {
     position: relative;
     width: 100%;
   }
@@ -2272,13 +2291,13 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   .auth-marketing-learn-more { font-size: 0.8rem; }
   .auth-marketing-home .auth-marketing-layout {
     min-height: 100vh;
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
   }
   .auth-marketing-home .split { width: 100%; max-width: none; margin: 0; }
   .auth-marketing-home .marketing-panel {
-    order: 1;
-    flex: 1 1 50%;
+    grid-area: 1 / 1;
     max-width: none;
     min-width: 0;
     min-height: 100vh;
@@ -2306,8 +2325,8 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
   }
   .auth-marketing-visual .marketing-copy { margin-top: auto; }
   .auth-marketing-home .form-panel {
-    order: 2;
-    flex: 1 1 50%;
+    grid-area: 1 / 2;
+    justify-self: stretch;
     width: auto;
     max-width: none;
     min-width: 0;
@@ -2569,6 +2588,7 @@ export function getOnboardingHtml(opts: OnboardingHtmlOptions = {}): string {
       display: none;
     }
     .auth-marketing-home .auth-marketing-layout {
+      display: flex;
       flex-direction: column;
     }
     .auth-marketing-home .auth-marketing-visual {

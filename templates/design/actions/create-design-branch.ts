@@ -126,7 +126,10 @@ export default defineAction({
         : false;
     const caps =
       sourceType === "fusion"
-        ? resolveFusionCapabilities(builderEnabled, await isAnStudioEnabled())
+        ? resolveFusionCapabilities(
+            builderEnabled,
+            await isAnStudioEnabled(designId),
+          )
         : resolveSourceCapabilities(sourceType);
 
     if (!hasCapability(caps, "branch")) {

@@ -170,6 +170,12 @@ Las filas propias de cada aplicación siguen la misma regla: cada control de `ge
 
 Los propietarios y administradores usan primero las claves de proveedor y la conexión de Builder.io de la organización, con las suyas como respaldo; los miembros usan primero las suyas. Al guardar una clave, los propietarios y administradores la guardan para la organización de forma predeterminada y pueden elegir **Personal**; los miembros la guardan como personal.
 
+### Conectar Builder.io desde tu propia pantalla {#builder-connect-flow}
+
+`useBuilderStatus` y `useBuilderConnectFlow`, de `@agent-native/toolkit/app/settings`, permiten que una aplicación muestre un botón para conectar Builder.io en su propia pantalla. `useBuilderStatus` indica si hay una conexión configurada; `useBuilderConnectFlow` devuelve `start()`, que abre la ventana emergente de conexión.
+
+Llama a `start()` sin `scope`, a menos que necesites una conexión exacta. El servidor elige entonces según el rol, siguiendo la tabla anterior: los propietarios y administradores se conectan para la organización, y los miembros se conectan de forma personal. Pasar `scope: "personal"` como propietario o administrador se rechaza. En una aplicación donde cada usuario tiene una organización de una sola persona, todos los usuarios son propietarios, así que omite `scope` y la conexión de cada usuario pasa a ser la de su organización.
+
 ## Criterios de UX {#ux-standard}
 
 - Los ajustes persistentes van en Ajustes. La barra lateral del agente enlaza a una página en vez de mostrar los ajustes directamente.

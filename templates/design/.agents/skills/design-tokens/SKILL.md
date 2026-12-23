@@ -9,9 +9,26 @@ description: >-
 # Design Tokens
 
 A design's tokens are the CSS custom properties in its HTML `:root` block, plus
-the user's tweak selections and saved token types in `designs.data`
-(`tweakSelections`, `tokenTypes`). There is no separate design-system record:
-tokens live on the design.
+the design's own token record, `designs.data.tokens`: `items` (`--var` →
+`{ value, type?, source? }`), `order`, `imports` (last 10 import events) and
+`baseline` (values a running app's source last confirmed). Only token actions
+write it (`shared/design-token-store.ts`: `readTokenStore` / `writeTokenStore`).
+
+Tokens are not tweaks. `tweaks` / `tweakSelections` are only a board's declared
+knobs; a token whose `--var` a tweak declares edits that tweak's knob. Discard
+(`clear-edits`) resets tweaks only and never changes a token value; on a running
+app it moves `baseline` up to the current values so tokens stop reading as
+pending source edits.
+
+Older designs kept token values as `--var` keys in `tweakSelections` plus
+`tokenTypes`, `tokenOrder`, `tokenImportSources`, `tokenImports`. They read as the
+same tokens, and the first token, tweak-save or discard write moves them into the
+record and removes the old copies.
+
+The canvas gets token variables from the record and tweak variables from tweaks.
+A running localhost/Fusion design hands token values that differ from `baseline`
+to source with the rest of the visual-edit handoff; acknowledging that handoff
+advances `baseline`. Inline designs have no source, so tokens stay in the record.
 
 ## Actions
 
@@ -29,8 +46,12 @@ tokens live on the design.
   `shared/design-token-import-limits.ts`.
 - `preview-design-token-edit` — returns the `{ '--var': 'value' }` payload the
   client pushes into the iframe. No writes.
-- `apply-design-token-edit` — persists edits through the same tweak bridge as
-  `apply-tweaks`. Pass `type` on new tokens to save it in `tokenTypes`.
+- `apply-design-token-edit` — saves edits in the token record (never in tweak
+  selections). Pass `type` on new tokens to save it with the token, and
+  `source` to file a new token under a library: one of the `source` values
+  `index-design-tokens` returns (an imported file's name, or the starter set's
+  `starter-tokens.dtcg.json`, which the inspector calls "Agent-Native brand").
+  Without `source` the token stays in this design file.
 
 ## Brand extraction and Figma
 

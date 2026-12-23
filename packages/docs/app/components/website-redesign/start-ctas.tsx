@@ -24,7 +24,7 @@ export function StartCtas({ location }: { location: StartCtaLocation }) {
       <Button
         variant="cta"
         icon={null}
-        href={sitePathForLocale("/docs", locale)}
+        href={sitePathForLocale("/docs/getting-started", locale)}
         className="uppercase"
         onClick={() => {
           trackEvent("click get started", { location });

@@ -5,11 +5,8 @@ import {
   appBasePath,
   appPath,
 } from "@agent-native/core/client/api-path";
-import {
-  useActionMutation,
-  useSession,
-  getBrowserTabId,
-} from "@agent-native/core/client/hooks";
+import { useSession, getBrowserTabId } from "@agent-native/core/client/hooks";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { buildSignInReturnHref } from "@agent-native/core/client/sign-in-return";
 import { usePersistentSidebarCollapsed } from "@agent-native/toolkit/app-shell";
@@ -41,7 +38,6 @@ import {
   useMemo,
   useRef,
   useState,
-  type FormEvent,
   type ReactNode,
 } from "react";
 import {
@@ -77,9 +73,9 @@ import {
   REACTION_EMOJIS,
   REACTION_NAMES,
 } from "@/components/player/reaction-emojis";
+import { RecordingAccessScreen } from "@/components/player/recording-access-screen";
 import { RecordingSidePanel } from "@/components/player/recording-side-panel";
 import { RecordingViewsBadge } from "@/components/player/recording-views-badge";
-import { RequestAccessDialog } from "@/components/player/request-access-dialog";
 import { ScreenshotStage } from "@/components/player/screenshot-stage";
 import { ShareRecordingPopover } from "@/components/player/share-dialog";
 import {
@@ -125,6 +121,7 @@ import { useSonnerLifecycleToast } from "@/hooks/use-sonner-lifecycle-toast";
 import { useViewTracking } from "@/hooks/use-view-tracking";
 import { withMediaVersion } from "@/lib/media-url";
 import { parsePlaybackSpeed } from "@/lib/playback-speed";
+import { readPublicRecording } from "@/lib/public-recording-read";
 import {
   readRecoverableRecordingBackupForServerId,
   recordingBackupFilename,
@@ -163,10 +160,6 @@ import {
   usesOrganizationLogoRoute,
 } from "../../shared/organization-logo.js";
 import {
-  CLIPS_ACCESS_REQUEST_TOKEN_PREFIX,
-  CLIPS_ACCESS_REQUEST_TOKEN_TTL_SECONDS,
-} from "../../shared/recording-link";
-import {
   buildShareContinuationQuery,
   readShareAttribution,
 } from "../../shared/share-attribution";
@@ -201,7 +194,6 @@ type SharePageLoaderData = {
   origin: string | null;
   shareUrl: string | null;
   accessDeniedStatus?: 401 | 403;
-  accessRequestToken?: string;
 };
 
 type SharePanel = "comments" | "transcript" | "agent";
@@ -246,11 +238,7 @@ export async function loader({ params, url }: LoaderFunctionArgs) {
   const id = params.shareId;
   if (!id) return emptyLoaderData(url);
   const [
-    {
-      getRequestUserEmail,
-      signScopedAgentAccessToken,
-      verifyScopedAgentAccessToken,
-    },
+    { getRequestUserEmail, verifyScopedAgentAccessToken },
     { resolveAccess },
     { getRecordingAccessTokenResourceId },
   ] = await Promise.all([
@@ -315,14 +303,7 @@ export async function loader({ params, url }: LoaderFunctionArgs) {
     const access = userEmail ? await resolveAccess("recording", id) : null;
     if (!access) {
       const status = userEmail ? 403 : 401;
-      const deniedData = emptyLoaderData(url, status);
-      deniedData.accessRequestToken = signScopedAgentAccessToken({
-        resourceKind: CLIPS_ACCESS_REQUEST_TOKEN_PREFIX,
-        resourceId: id,
-        ...(userEmail ? { viewerEmail: userEmail } : {}),
-        ttlSeconds: CLIPS_ACCESS_REQUEST_TOKEN_TTL_SECONDS,
-      });
-      return privateShareLoaderData(deniedData, status);
+      return privateShareLoaderData(emptyLoaderData(url, status), status);
     }
   }
 
@@ -598,7 +579,6 @@ export default function ShareRoute() {
   const [currentMs, setCurrentMs] = useState(startMs);
   const [commentOpen, setCommentOpen] = useState(false);
   const [commentAtMs, setCommentAtMs] = useState(0);
-  const [commentDraft, setCommentDraft] = useState("");
   const [isPlayerFullscreen, setIsPlayerFullscreen] = useState(false);
   const {
     session,
@@ -608,20 +588,6 @@ export default function ShareRoute() {
   } = useSession();
   const homeHref = session ? appPath("/home") : appPath("/");
   const retriedUnavailableSessionRef = useRef(false);
-  const requestAccess = useActionMutation<
-    {
-      alreadyHasAccess: boolean;
-      alreadyRequested?: boolean;
-      message: string;
-      notifiedOwner: boolean;
-      ok: true;
-    },
-    {
-      accessRequestToken?: string;
-      recordingId: string;
-      requesterEmail?: string;
-    }
-  >("request-recording-access");
   const [accountGateIntent, setAccountGateIntent] =
     useState<AccountGateIntent | null>(null);
   const pendingAccountActionRef = useRef<PendingAccountAction | null>(null);
@@ -629,6 +595,7 @@ export default function ShareRoute() {
   const [refreshSessionAfterAuth, setRefreshSessionAfterAuth] = useState(false);
   const [processingTimeout, setProcessingTimeout] = useState(false);
   const [panel, setPanel] = useState<SharePanel>("comments");
+  const desktopChat = useHostChat() === "desktop";
   const { collapsed: sidePanelCollapsed, setCollapsed: setSidePanelCollapsed } =
     usePersistentSidebarCollapsed({
       storageKey: "clips:share-sidebar-collapsed",
@@ -646,15 +613,6 @@ export default function ShareRoute() {
     });
   }, [setSidePanelCollapsed]);
   const [downloading, setDownloading] = useState(false);
-  const [accessRequestSent, setAccessRequestSent] = useState(false);
-  const [accessRequestError, setAccessRequestError] = useState<string | null>(
-    null,
-  );
-  const [requestAccessDialogOpen, setRequestAccessDialogOpen] = useState(false);
-  const [requesterEmail, setRequesterEmail] = useState("");
-  const [requestAccessDialogError, setRequestAccessDialogError] = useState<
-    string | null
-  >(null);
   const agentAccessToken = useMemo(() => {
     return searchParams.get(CLIPS_AGENT_ACCESS_PARAM) ?? "";
   }, [searchParams]);
@@ -672,63 +630,6 @@ export default function ShareRoute() {
     returnTo: appPath(shareReturnTo),
   });
   const queryClient = useQueryClient();
-
-  const submitAccessRequest = useCallback(
-    (email?: string) => {
-      if (!shareId || accessRequestSent || requestAccess.isPending) return;
-      const normalizedEmail = email?.trim() || undefined;
-      setAccessRequestError(null);
-      setRequestAccessDialogError(null);
-      requestAccess.mutate(
-        {
-          accessRequestToken: loaderData.accessRequestToken,
-          recordingId: shareId,
-          ...(normalizedEmail ? { requesterEmail: normalizedEmail } : {}),
-        },
-        {
-          onSuccess: () => {
-            setAccessRequestSent(true);
-            setRequestAccessDialogOpen(false);
-            toast.success(
-              normalizedEmail
-                ? t("sharePage.accessRequestSentWithEmail", {
-                    email: normalizedEmail,
-                  })
-                : t("sharePage.accessRequestSent"),
-            );
-          },
-          onError: (error: unknown) => {
-            const message =
-              error instanceof Error && error.message
-                ? error.message
-                : t("sharePage.accessRequestFailed");
-            setAccessRequestError(message);
-            setRequestAccessDialogError(message);
-          },
-        },
-      );
-    },
-    [
-      accessRequestSent,
-      loaderData.accessRequestToken,
-      requestAccess,
-      shareId,
-      t,
-    ],
-  );
-
-  const submitGuestAccessRequest = useCallback(
-    (event: FormEvent<HTMLFormElement>) => {
-      event.preventDefault();
-      const email = requesterEmail.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        setRequestAccessDialogError(t("sharePage.requestAccessEmailRequired"));
-        return;
-      }
-      submitAccessRequest(email);
-    },
-    [requesterEmail, submitAccessRequest, t],
-  );
 
   const shareQueryKey = [
     "public-recording",
@@ -749,17 +650,17 @@ export default function ShareRoute() {
       if (agentAccessToken) {
         url.searchParams.set(CLIPS_AGENT_ACCESS_PARAM, agentAccessToken);
       }
-      const cachedMediaAccessToken = queryClient.getQueryData<{
+      const cachedRecording = queryClient.getQueryData<{
         data?: { recording?: { mediaAccessToken?: unknown } };
-      }>(shareQueryKey)?.data?.recording?.mediaAccessToken;
+      }>(shareQueryKey)?.data?.recording;
+      const cachedMediaAccessToken = cachedRecording?.mediaAccessToken;
       const res = await fetch(url.toString(), {
         headers:
           typeof cachedMediaAccessToken === "string" && cachedMediaAccessToken
             ? { "x-clips-media-token": cachedMediaAccessToken }
             : undefined,
       });
-      const data = await res.json().catch(() => ({}));
-      return { ok: res.ok, status: res.status, data };
+      return readPublicRecording(res, Boolean(cachedRecording));
     },
     enabled: !!shareId,
     refetchInterval: (q) => {
@@ -1380,78 +1281,39 @@ export default function ShareRoute() {
     );
   }
 
-  if (accessDeniedStatus === 401 || accessDeniedStatus === 403) {
-    const canRequestAccess = accessDeniedStatus === 403 && Boolean(session);
-    const requestSent =
-      accessRequestSent || Boolean(dataQ.data?.data?.alreadyRequested);
-
+  if (
+    accessDeniedStatus === 401 ||
+    accessDeniedStatus === 403 ||
+    dataQ.data?.status === 404
+  ) {
     return (
       <>
         {agentDiscovery}
-        <EndState
-          icon={<IconLock className="h-5 w-5" aria-hidden="true" />}
-          title={t("sharePage.privateClip")}
-          message={t(
-            canRequestAccess
-              ? "sharePage.privateClipMessage"
-              : "sharePage.privateClipSignedOutMessage",
-          )}
-          homeHref={homeHref}
-          error={canRequestAccess ? accessRequestError : null}
-          action={
-            canRequestAccess ? (
-              <Button
-                size="sm"
-                disabled={requestAccess.isPending || requestSent}
-                onClick={() => submitAccessRequest()}
-              >
-                {requestSent
-                  ? t("sharePage.accessRequested")
-                  : requestAccess.isPending
-                    ? t("sharePage.requestingAccess")
-                    : t("sharePage.requestAccess")}
-              </Button>
-            ) : shareId ? (
-              <Button
-                size="sm"
-                onClick={() => {
-                  setAccessRequestError(null);
-                  setRequestAccessDialogError(null);
-                  setRequestAccessDialogOpen(true);
-                }}
-              >
-                {t("sharePage.requestAccess")}
-              </Button>
-            ) : null
+        <RecordingAccessScreen
+          recordingId={recordingId}
+          reloading={dataQ.isFetching}
+          onReload={() => void dataQ.refetch()}
+          onSignIn={() => window.location.assign(signInHref)}
+          loading={<SharePageSkeleton />}
+          unavailable={
+            <EndState
+              title={t("sharePage.clipUnavailable")}
+              message={t("sharePage.clipUnavailableMessage")}
+              homeHref={homeHref}
+            />
           }
-        />
-        {!canRequestAccess && shareId ? (
-          <RequestAccessDialog
-            open={requestAccessDialogOpen}
-            onOpenChange={setRequestAccessDialogOpen}
-            signInHref={signInHref}
-            email={requesterEmail}
-            onEmailChange={(value) => {
-              setRequesterEmail(value);
-              setRequestAccessDialogError(null);
-            }}
-            onSubmit={submitGuestAccessRequest}
-            isSubmitting={requestAccess.isPending}
-            error={requestAccessDialogError}
-          />
-        ) : null}
-      </>
-    );
-  }
-
-  if (dataQ.data?.status === 404) {
-    return (
-      <>
-        {agentDiscovery}
-        <EndState
-          title={t("sharePage.clipUnavailable")}
-          message={t("sharePage.clipUnavailableMessage")}
-          homeHref={homeHref}
+          renderError={(retry) => (
+            <EndState
+              title={t("sharePage.somethingWentWrong")}
+              message={t("sharePage.pleaseTryAgain")}
+              homeHref={homeHref}
+              action={
+                <Button size="sm" onClick={retry}>
+                  {t("sharePage.checkAgain")}
+                </Button>
+              }
+            />
+          )}
         />
       </>
     );
@@ -1825,8 +1687,8 @@ export default function ShareRoute() {
                     }
                     recordingId={recording.id}
                     atMs={commentAtMs}
-                    draft={commentDraft}
-                    onDraftChange={setCommentDraft}
+                    currentUserEmail={session?.email}
+                    orgId={session?.orgId}
                     onClose={() => setCommentOpen(false)}
                     onAdded={() => {
                       void dataQ.refetch();
@@ -2017,9 +1879,11 @@ export default function ShareRoute() {
                     {t("sharePage.transcript")}
                   </ViewerTabsTrigger>
                 )}
-                <ViewerTabsTrigger value="agent">
-                  {t("sharePage.agent")}
-                </ViewerTabsTrigger>
+                {desktopChat ? null : (
+                  <ViewerTabsTrigger value="agent">
+                    {t("sharePage.agent")}
+                  </ViewerTabsTrigger>
+                )}
               </ViewerTabsList>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -2093,6 +1957,7 @@ export default function ShareRoute() {
                       comments={comments}
                       currentMs={playbackMs}
                       getCurrentMs={resolvePlaybackMs}
+                      orgId={session?.orgId}
                       currentUserEmail={session?.email}
                       currentUserName={session?.name}
                       enableComments={recording.enableComments}
@@ -2122,41 +1987,43 @@ export default function ShareRoute() {
                 </section>
               </TabsContent>
             ) : null}
-            <TabsContent
-              value="agent"
-              className="mt-0 flex min-h-0 flex-1 flex-col overflow-y-auto"
-            >
-              {sessionStatus === "loading" ||
-              sessionStatus === "signing-out" ? null : session ? (
-                <AgentPanel
-                  composerContextProvider={ClipsComposerContextProvider}
-                  emptyStateText={t("recordingPage.askAboutClip")}
-                  dynamicSuggestions={false}
-                  scope={
-                    recording
-                      ? { type: "recording" as const, id: recording.id }
-                      : null
-                  }
-                  missingApiKeySetupLayout="sidebar"
-                  suggestions={[
-                    t("recordingPage.summarizeClip"),
-                    t("recordingPage.findKeyMoments"),
-                    t("recordingPage.listFollowUpActions"),
-                    t("recordingPage.draftQuestions"),
-                  ]}
-                  browserTabId={getBrowserTabId()}
-                  showHeader={false}
-                  showTabBar={false}
-                />
-              ) : (
-                <PublicAgentEmptyState
-                  signupHref={signupHref}
-                  signInHref={signInHref}
-                  onCtaClick={fireShareCtaClick}
-                  onSignup={() => openCreateAccount("agent")}
-                />
-              )}
-            </TabsContent>
+            {desktopChat ? null : (
+              <TabsContent
+                value="agent"
+                className="mt-0 flex min-h-0 flex-1 flex-col overflow-y-auto"
+              >
+                {sessionStatus === "loading" ||
+                sessionStatus === "signing-out" ? null : session ? (
+                  <AgentPanel
+                    composerContextProvider={ClipsComposerContextProvider}
+                    emptyStateText={t("recordingPage.askAboutClip")}
+                    dynamicSuggestions={false}
+                    scope={
+                      recording
+                        ? { type: "recording" as const, id: recording.id }
+                        : null
+                    }
+                    missingApiKeySetupLayout="sidebar"
+                    suggestions={[
+                      t("recordingPage.summarizeClip"),
+                      t("recordingPage.findKeyMoments"),
+                      t("recordingPage.listFollowUpActions"),
+                      t("recordingPage.draftQuestions"),
+                    ]}
+                    browserTabId={getBrowserTabId()}
+                    showHeader={false}
+                    showTabBar={false}
+                  />
+                ) : (
+                  <PublicAgentEmptyState
+                    signupHref={signupHref}
+                    signInHref={signInHref}
+                    onCtaClick={fireShareCtaClick}
+                    onSignup={() => openCreateAccount("agent")}
+                  />
+                )}
+              </TabsContent>
+            )}
             <TabsContent
               value="transcript"
               className="mt-0 min-h-0 flex-1 overflow-y-auto px-3 py-3"
@@ -2167,6 +2034,7 @@ export default function ShareRoute() {
                 accessToken={recording.mediaAccessToken ?? undefined}
               />
               <TranscriptPanel
+                playerRef={playerRef}
                 segments={transcriptSegments}
                 fullText={transcriptFullText}
                 durationMs={recording.durationMs}
@@ -2281,7 +2149,7 @@ function PublicCommentsEmptyState({ onSignUp }: { onSignUp: () => void }) {
 
   return (
     <div className="mx-auto flex min-h-0 w-full max-w-sm flex-1 flex-col items-center justify-center gap-4 overflow-y-auto px-5 py-5 text-center">
-      <AgentNativeIcon aria-hidden="true" className="h-5 w-8 text-primary" />
+      <AgentNativeIcon aria-hidden="true" className="h-5 w-8 text-foreground" />
       <h2 className="max-w-64 text-xl leading-6 font-semibold tracking-tight">
         {t("sharePage.commentSignupTitle")}
       </h2>
@@ -2371,14 +2239,12 @@ function EndState({
   icon,
   title,
   message,
-  error,
   action,
   homeHref,
 }: {
   icon?: ReactNode;
   title: string;
   message: string;
-  error?: string | null;
   action?: ReactNode;
   homeHref: string;
 }) {
@@ -2395,14 +2261,6 @@ function EndState({
       <p className="mb-6 max-w-md text-center text-sm text-muted-foreground">
         {message}
       </p>
-      {error ? (
-        <p
-          className="mb-6 max-w-md text-center text-sm text-destructive"
-          role="alert"
-        >
-          {error}
-        </p>
-      ) : null}
       <div className="flex flex-wrap items-center justify-center gap-2">
         {action}
         <Button asChild variant="ghost" size="sm">

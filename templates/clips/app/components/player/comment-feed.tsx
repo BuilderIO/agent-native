@@ -2,9 +2,10 @@ import { useT } from "@agent-native/core/client/i18n";
 import type { ReviewMention } from "@agent-native/core/review/types";
 
 import type { MentionMember } from "../../hooks/use-mention-members";
-import { ClipCommentBox } from "./clip-comment-box";
+import { ClipCommentBox, type ClipImageDraft } from "./clip-comment-box";
 
 export interface CommentSubmissionWidgetProps {
+  imageDraft?: ClipImageDraft | undefined;
   draft: string;
   onDraftChange: (value: string) => void;
   mentions: readonly ReviewMention[];
@@ -14,6 +15,7 @@ export interface CommentSubmissionWidgetProps {
 }
 
 export function CommentSubmissionWidget({
+  imageDraft,
   draft,
   onDraftChange,
   mentions,
@@ -26,6 +28,7 @@ export function CommentSubmissionWidget({
   return (
     <div className="comment-widget-shadow w-full px-2.5 py-3">
       <ClipCommentBox
+        imageDraft={imageDraft}
         value={draft}
         onChange={onDraftChange}
         mentions={mentions}

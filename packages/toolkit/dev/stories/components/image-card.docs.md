@@ -8,16 +8,20 @@ import {
   ImageCardTarget,
 } from "@agent-native/toolkit/ui/base-ui/image-card";
 
-<ImageCard>
-  <ImageCardMedia>
-    <img src="/paper.webp" alt="" width={800} height={400} />
-  </ImageCardMedia>
-  <ImageCardBody>
-    <ImageCardTarget render={<a href="/library/paper" />}>
-      Paper studies
-    </ImageCardTarget>
-  </ImageCardBody>
-</ImageCard>;
+export function Example() {
+  return (
+    <ImageCard>
+      <ImageCardMedia>
+        <img src="/paper.webp" alt="" width={800} height={400} />
+      </ImageCardMedia>
+      <ImageCardBody>
+        <ImageCardTarget render={<a href="/library/paper" />}>
+          Paper studies
+        </ImageCardTarget>
+      </ImageCardBody>
+    </ImageCard>
+  );
+}
 ```
 
 ### Media

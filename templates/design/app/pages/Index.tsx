@@ -3,6 +3,7 @@ import {
   useAgentEngineConfigured,
 } from "@agent-native/core/client/agent-chat";
 import {
+  callAction,
   useActionQuery,
   useActionMutation,
   useSession,
@@ -13,16 +14,7 @@ import { warmRoute } from "@agent-native/core/client/route-warmup";
 import { scheduleAfterPaint } from "@agent-native/core/client/use-after-paint";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import {
-  AgentSuggestionBar,
-  agentSuggestionPrompt,
-} from "@agent-native/toolkit/agentkit";
-import {
   PromptHome,
-  createHomeSuggestionRandom,
-  normalizeHomeSuggestionRole,
-  pickHomeSuggestions,
-  useHomeSuggestionRole,
-  useHomeSuggestionSeed,
   useFirstPaintPromptDraft,
   useSetPageTitle,
   writeHomeSuggestionRole,
@@ -31,6 +23,7 @@ import { BuilderSetupCard } from "@agent-native/toolkit/app/chat/chat/run-recove
 import {
   PromptComposer,
   snapshotComposerContextItems,
+  type ComposerContextMenuItem,
   type PromptComposerSubmitOptions,
   type TiptapComposerHandle,
 } from "@agent-native/toolkit/app/chat/composer/index";
@@ -56,6 +49,7 @@ import { Card } from "@agent-native/toolkit/ui/base-ui/card";
 import { Heading } from "@agent-native/toolkit/ui/base-ui/heading";
 import { Input } from "@agent-native/toolkit/ui/base-ui/input";
 import { Separator } from "@agent-native/toolkit/ui/base-ui/separator";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
@@ -63,18 +57,19 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
+import {
+  ArrowRightIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  Cross2Icon,
+  TrashIcon,
+  UploadIcon,
+} from "@radix-ui/react-icons";
 import type { DesignBrief } from "@shared/design-briefs";
 import { designTemplateRetryKey } from "@shared/design-template-retry";
 import { FULL_APP_BUILDING_LAB } from "@shared/labs";
 import { derivePromptTitle } from "@shared/prompt-title";
-import {
-  IconArrowRight,
-  IconChecks,
-  IconChevronLeft,
-  IconChevronRight,
-  IconTrash,
-  IconX,
-} from "@tabler/icons-react";
+import { IconChecks } from "@tabler/icons-react";
 import { useMutationState, useQueryClient } from "@tanstack/react-query";
 import { nanoid } from "nanoid";
 import {
@@ -96,11 +91,11 @@ import {
 import { trace } from "@/components/design/design-trace";
 import { useDetectedFigmaComposerLink } from "@/components/editor/FigmaLinkComposerBubble";
 import { HomeFigmaLinkBubble } from "@/components/editor/HomeFigmaLinkBubble";
+import { useHomeImport } from "@/components/editor/HomeImportButton";
 import { useHomePromptContext } from "@/components/editor/HomePromptContext";
-import PromptPopover from "@/components/editor/PromptDialog";
-import type {
-  PromptTemplateOption,
-  UploadedFile,
+import PromptPopover, {
+  type PromptTemplateOption,
+  type UploadedFile,
 } from "@/components/editor/PromptDialog";
 import {
   DesignHomeLibrary,
@@ -114,15 +109,18 @@ import {
 import { type DesignActivePerson } from "@/components/home/DesignPresenceAvatars";
 import { homeGreetingName } from "@/components/home/home-greeting";
 import { HomeHero } from "@/components/home/HomeHero";
+import { LimitDialog, type AppStartLimit } from "@/components/home/LimitDialog";
 import { QueryErrorState } from "@/components/QueryErrorState";
 import { DesignTemplateLibrary } from "@/components/templates/DesignTemplateLibrary";
-import {
-  DESIGN_HOME_SUGGESTION_POOLS,
-  trackDesignHomeSuggestionClick,
-} from "@/home-suggestions";
 import { useDesignArchive } from "@/hooks/use-design-archive";
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
-import { anStudioLimitNotice } from "@/lib/an-studio-limit";
+import {
+  anStudioLimitNotice,
+  DELETE_OLD_APP_CONTEXT,
+  isAnStudioAppLimit,
+} from "@/lib/an-studio-limit";
+import { pickForToday } from "@/lib/daily-pick";
+import { openDesignPath } from "@/lib/design-editor-route";
 import {
   parseDesignFilter,
   readStoredDesignFilter,
@@ -138,7 +136,10 @@ import {
   writeDesignLibraryPrefs,
   type DesignLibraryPrefs,
 } from "@/lib/design-library-prefs";
-import { warmDesignOpen } from "@/lib/design-open-prefetch";
+import {
+  holdWarmUntilCreated,
+  warmDesignOpen,
+} from "@/lib/design-open-prefetch";
 import {
   clearPendingGeneration,
   writePendingGeneration,
@@ -150,7 +151,7 @@ import {
   subscribeToDesignHomeLibraryTab,
   writeHomeLibraryHasRecents,
 } from "../home-library-state";
-import { useAnStudioEnabled } from "../lib/an-studio";
+import { useAnStudioFlag } from "../lib/an-studio";
 
 type ProjectType = "prototype" | "other";
 interface Design {
@@ -195,13 +196,28 @@ function designMutationId(variables: unknown) {
 
 function readDesignSearchFilter(search: string, urlFilter?: DesignFilter) {
   if (urlFilter) return urlFilter;
-  const stored = readStoredDesignFilter() ?? "mine";
+  const stored = readStoredDesignFilter() ?? "all";
   return search.trim() && stored === "mine" ? "all" : stored;
+}
+
+async function readAppStartLimit(): Promise<AppStartLimit | null> {
+  try {
+    const { limit, onWaitlist } = await callAction(
+      "check-app-limits",
+      {},
+      { method: "GET", timeoutMs: 5_000 },
+    );
+    return limit ? { ...limit, onWaitlist } : null;
+  } catch {
+    // coercion-ok: this check only spares an empty design; starting the app still enforces every limit.
+    return null;
+  }
 }
 
 export default function Index() {
   const t = useT();
-  const { formatDate: formatLocaleDate } = useFormatters();
+  const { formatResetTime } = useFormatters();
+  const [startLimit, setStartLimit] = useState<AppStartLimit | null>(null);
   const location = useLocation();
   const navigationType = useNavigationType();
   const navigate = useNavigate();
@@ -245,7 +261,8 @@ export default function Index() {
   const composerRef = useRef<TiptapComposerHandle>(null);
   const focusComposer = useCallback(() => composerRef.current?.focus(), []);
   const submissionErrorRef = useRef(false);
-  const anStudioEnabled = useAnStudioEnabled();
+  const anStudioFlag = useAnStudioFlag();
+  const anStudioEnabled = anStudioFlag.value;
   const fullAppBuildingEnabled =
     useLab(FULL_APP_BUILDING_LAB) || anStudioEnabled;
   const [newDesignHandoffPending, setNewDesignHandoffPending] = useState(false);
@@ -372,14 +389,9 @@ export default function Index() {
     compact: "true",
     includePreview: "false",
   });
-  const [returningPromptTitle] = useState(() => {
-    const utcDay = Math.floor(Date.now() / 86_400_000);
-    return (
-      RETURNING_DESIGN_PROMPT_TITLES[
-        utcDay % RETURNING_DESIGN_PROMPT_TITLES.length
-      ] ?? RETURNING_DESIGN_PROMPT_TITLES[0]
-    );
-  });
+  const [returningPromptTitle] = useState(() =>
+    pickForToday(RETURNING_DESIGN_PROMPT_TITLES),
+  );
   const homePromptTitle =
     ownedDesignsSummary.isSuccess && ownedDesignsSummary.data.totalCount === 0
       ? "home.designTodayPromptTitle"
@@ -480,8 +492,12 @@ export default function Index() {
     window.dispatchEvent(new Event("agent-engine:configured-changed"));
   }, []);
   const quickActionsEnabled = agentEngineConfigured;
-  const { session: suggestionSession, isLoading: suggestionSessionLoading } =
-    useSession();
+  const {
+    session: suggestionSession,
+    isLoading: suggestionSessionLoading,
+    status: suggestionSessionStatus,
+  } = useSession();
+  const homeComposerMounted = suggestionSessionStatus !== "loading";
   const greetingName = homeGreetingName(suggestionSession?.name);
   const homeSuggestionsIdentity = [
     suggestionSession?.authUserId ??
@@ -507,12 +523,8 @@ export default function Index() {
     firstPaintPromptDraft.status === "present"
       ? firstPaintPromptDraft.draft
       : null;
-  const [homePromptInitialText, setHomePromptInitialText] = useState(
-    () => firstPaintPrompt?.text,
-  );
-  const [homePromptInitialTextKey, setHomePromptInitialTextKey] = useState(
-    () => firstPaintPrompt?.revision,
-  );
+  const [homePromptInitialText] = useState(() => firstPaintPrompt?.text);
+  const [homePromptInitialTextKey] = useState(() => firstPaintPrompt?.revision);
   const homeSuggestionPromptSourceRef = useRef(
     firstPaintPrompt?.source === "home_suggestion",
   );
@@ -523,8 +535,10 @@ export default function Index() {
   );
   const { link: detectedFigmaLink, onComposerTextChange: detectFigmaLink } =
     useDetectedFigmaComposerLink();
+  const homePromptTextRef = useRef<string | null>(null);
   const handleHomePromptTextChange = useCallback(
     (text: string) => {
+      homePromptTextRef.current = text;
       detectFigmaLink(text);
       if (
         homeSuggestionPromptSourceRef.current &&
@@ -537,8 +551,6 @@ export default function Index() {
     },
     [detectFigmaLink],
   );
-  const homeSuggestionSeed = useHomeSuggestionSeed();
-  const shellSuggestionRole = useHomeSuggestionRole();
   const firstRunOwnsSurface = useFirstRunOnboardingGateOwnsSurface();
   const homeSuggestionsProfile = useActionQuery<{
     onboardingRole?: string | null;
@@ -563,10 +575,6 @@ export default function Index() {
         handleFirstRunCompleted,
       );
   }, [homeSuggestionsProfile.refetch]);
-  const homeSuggestionRole =
-    homeSuggestionsProfile.data !== undefined
-      ? normalizeHomeSuggestionRole(homeSuggestionsProfile.data.onboardingRole)
-      : (shellSuggestionRole ?? "general");
   useEffect(() => {
     if (homeSuggestionsProfile.data === undefined) return;
     writeHomeSuggestionRole(
@@ -582,19 +590,39 @@ export default function Index() {
       !firstPaintPrompt.text.trim() ||
       !quickActionsEnabled ||
       firstRunOwnsSurface ||
+      !homeComposerMounted ||
+      anStudioFlag.status === "loading" ||
       firstPaintSubmitRevisionRef.current === firstPaintPrompt.revision
     ) {
       return;
     }
-    const composer = composerRef.current;
-    if (!composer) return;
     firstPaintSubmitRevisionRef.current = firstPaintPrompt.revision;
+    const composer = composerRef.current;
+    if (!composer) {
+      firstPaintSubmitRevisionRef.current = null;
+      return;
+    }
     submissionErrorRef.current = false;
     void (async () => {
       try {
         for (const file of firstPaintPrompt.files ?? []) {
           await composer.addAttachment(file);
         }
+      } catch {
+        toast.add({ type: "error", title: t("home.failedToCreateDesign") });
+        return;
+      }
+      if (anStudioFlag.status === "error") {
+        toast.add({ type: "error", title: t("home.anStudioFlagUnavailable") });
+        return;
+      }
+      if (
+        homePromptTextRef.current !== null &&
+        homePromptTextRef.current !== firstPaintPrompt.text
+      ) {
+        return;
+      }
+      try {
         const accepted = await composer.submitWithText(firstPaintPrompt.text);
         if (!accepted && !submissionErrorRef.current) {
           toast.add({ type: "error", title: t("homeContext.notReady") });
@@ -614,24 +642,11 @@ export default function Index() {
     firstPaintPrompt?.text,
     firstPaintPrompt?.files,
     firstRunOwnsSurface,
+    homeComposerMounted,
+    anStudioFlag.status,
     quickActionsEnabled,
     t,
   ]);
-  const selectedHomeSuggestionKeys = useMemo(
-    () =>
-      pickHomeSuggestions(
-        DESIGN_HOME_SUGGESTION_POOLS,
-        homeSuggestionRole,
-        createHomeSuggestionRandom(homeSuggestionSeed),
-      ),
-    [homeSuggestionsIdentityScope, homeSuggestionRole, homeSuggestionSeed],
-  );
-  const homeSuggestions = selectedHomeSuggestionKeys.map(
-    ({ id, label, prompt }) => {
-      return { id, label: t(label), prompt: t(prompt ?? label) };
-    },
-  );
-
   const designs = useMemo(() => {
     const items = designsData?.designs ?? [];
     if (deletingDesignIds.length === 0) return items;
@@ -744,6 +759,26 @@ export default function Index() {
     onTemplateChange: handleTemplateChange,
   });
   const { briefsFor: homeBriefsFor } = homeContext;
+  const homeImport = useHomeImport();
+  const startMenuItems: ComposerContextMenuItem[] = agentEngineConfigured
+    ? [
+        {
+          id: "import-file",
+          order: 1,
+          section: "commands",
+          icon: <UploadIcon aria-hidden="true" />,
+          label: t("designEditor.fileMenu.import"),
+          onSelect: homeImport.pickFile,
+        },
+      ]
+    : [];
+  const handleNewFile = () => {
+    void startBlankDesign().catch((error: unknown) => {
+      trace("persist", "skip-to-editor-failed", {
+        message: error instanceof Error ? error.message : String(error),
+      });
+    });
+  };
   // Submitting navigates away, and unmounting discards every Figma
   // attachment the context still holds; accepting hands the sent ones over.
   const acceptHomeContext = useRef(homeContext.submissionAccepted);
@@ -925,6 +960,7 @@ export default function Index() {
           });
           throw error;
         });
+      holdWarmUntilCreated(id, ready);
       void ready.catch(() => {});
       return { id, title: finalTitle, ready };
     },
@@ -967,6 +1003,10 @@ export default function Index() {
       options: PromptComposerSubmitOptions,
       pendingOptions?: { skipQuestions?: boolean; fromSkip?: boolean },
     ) => {
+      if (anStudioFlag.status !== "ready") {
+        anStudioFlag.refetch();
+        throw new Error(t("home.anStudioFlagUnavailable"));
+      }
       const promptSource = homeSuggestionPromptSourceRef.current
         ? "home_suggestion"
         : "composer";
@@ -1042,7 +1082,7 @@ export default function Index() {
             })
             .catch(() => {});
           reportPromptSubmitted(result.id);
-          void navigate(`/design/${result.id}`);
+          openDesignPath(navigate, `/design/${result.id}`);
           return;
         } catch (error) {
           setNewDesignHandoffPending(false);
@@ -1106,13 +1146,15 @@ export default function Index() {
               error instanceof Error && error.message
                 ? error.message
                 : String(error);
-            const limitNotice = anStudioLimitNotice(error, t, formatLocaleDate);
+            const limitNotice = anStudioLimitNotice(error, t, formatResetTime);
             if (limitNotice) {
               sendToDesignAgentChat({
                 message: prompt,
                 context:
-                  `Design ${id} could not start its app. Tell the user exactly ` +
-                  `this and nothing else: "${limitNotice}" Do not retry, and do not offer an upgrade.`,
+                  `Design ${id} could not start its app. ` +
+                  (isAnStudioAppLimit(error)
+                    ? `Tell the user: "${limitNotice}" ${DELETE_OLD_APP_CONTEXT} Only then retry create-builder-app.`
+                    : `Tell the user exactly this and nothing else: "${limitNotice}" Do not retry, and do not offer an upgrade.`),
                 submit: true,
               });
               return;
@@ -1175,12 +1217,14 @@ export default function Index() {
       homeSuggestionPromptTextRef.current = null;
       trace("persist", "new-design-handoff", { id });
       setNewDesignHandoffPending(true);
-      void navigate(`/design/${id}`);
+      openDesignPath(navigate, `/design/${id}`);
     },
     [
       createDesign,
       createFromTemplateMutation,
+      anStudioFlag.status,
       createFusionAppMutation,
+      formatResetTime,
       fullAppBuildingEnabled,
       handleGenerateDesignTitle,
       homeBriefsFor,
@@ -1200,7 +1244,7 @@ export default function Index() {
     try {
       const { id, ready } = createDesign(t("home.untitledDesign"), "blank");
       await ready;
-      void navigate(`/design/${id}`);
+      openDesignPath(navigate, `/design/${id}`);
     } catch (error) {
       skipToEditorPendingRef.current = false;
       setNewDesignHandoffPending(false);
@@ -1209,8 +1253,26 @@ export default function Index() {
     }
   }, [createDesign, navigate, t]);
 
+  const checkAppStartLimit = useCallback(async () => {
+    if (!fullAppBuildingEnabled || newDesignMode !== "app") return true;
+    const limit = await readAppStartLimit();
+    if (limit) setStartLimit(limit);
+    return !limit;
+  }, [fullAppBuildingEnabled, newDesignMode]);
+
   const handleSkipToEditor = useCallback(async () => {
     if (selectedTemplate && newDesignMode === "design") {
+      if (anStudioFlag.status !== "ready") {
+        if (anStudioFlag.status === "error") {
+          anStudioFlag.refetch();
+          toast.add({
+            type: "error",
+            title: t("home.anStudioFlagUnavailable"),
+          });
+          throw new Error(t("home.anStudioFlagUnavailable"));
+        }
+        return false;
+      }
       try {
         await requireAgentEngineConfiguredForDispatch();
       } catch {
@@ -1235,6 +1297,7 @@ export default function Index() {
     return false;
   }, [
     handleSubmitPrompt,
+    anStudioFlag,
     agentEngine.missing,
     homeContext.contextItems,
     newDesignMode,
@@ -1264,7 +1327,7 @@ export default function Index() {
             queryKey: ["action", "list-designs"],
           });
           if (data?.id) {
-            void navigate(`/design/${data.id}`);
+            openDesignPath(navigate, `/design/${data.id}`);
           } else {
             setNewDesignHandoffPending(false);
           }
@@ -1322,6 +1385,7 @@ export default function Index() {
   return (
     <>
       {homeContext.dialogs}
+      {homeImport.input}
       <HomeHero>
         <PromptHome
           title={
@@ -1354,118 +1418,76 @@ export default function Index() {
               onFocusCapture={bounceSetupCard}
               onPointerDownCapture={bounceSetupCard}
             >
-              <PromptPopover
-                inline
-                open
-                onOpenChange={() => {}}
-                composerComponent={PromptComposer}
-                composerRef={composerRef}
-                showModelSelector
-                modelStatusChecksEnabled
-                requireAgentEngine
-                showMissingApiKeySetup={false}
-                title={t("home.newDesignLower")}
-                draftScope={`design:new:0:${homeSuggestionDraftScope}`}
-                initialText={homePromptInitialText}
-                initialTextKey={homePromptInitialTextKey}
-                initialTextOverridesSavedDraft={
-                  homePromptInitialText !== undefined
-                }
-                onPromptTextChange={handleHomePromptTextChange}
-                composerHeaderSlot={
-                  detectedFigmaLink ? (
-                    <HomeFigmaLinkBubble link={detectedFigmaLink} />
-                  ) : null
-                }
-                placeholder={
-                  selectedTemplate
-                    ? t("promptDialog.templatePromptPlaceholder", {
-                        title: selectedTemplate.title,
-                      })
-                    : t("home.describeBuild")
-                }
-                onSkip={handleSkipToEditor}
-                showInlineSkip={false}
-                skipLabel={
-                  selectedTemplate
-                    ? t("templatesPage.useTemplate")
-                    : t("promptDialog.goToCanvas")
-                }
-                onSubmit={handleSubmitPrompt}
-                onSubmitError={() => {
-                  submissionErrorRef.current = true;
-                }}
-                beforeSubmitContext={homeContext.prepareSubmission}
-                onPasteContext={homeContext.onPasteContext}
-                submissionIdentity={homeContext.identity}
-                contextItems={homeContext.contextItems}
-                contextMenuItems={homeContext.menuItems}
-                onRemoveContextItem={homeContext.remove}
-                onRetryContextItem={homeContext.retry}
-                templateOptions={templateOptions}
-                templatesLoading={templatesLoading}
-                selectedTemplateId={newTemplateId}
-                onTemplateChange={handleTemplateChange}
-                loading={newDesignHandoffPending}
-              />
-            </div>
-          }
-          quickActions={
-            <div
-              data-home-prompt-actions
-              className="flex w-full min-w-0 items-center justify-between gap-1"
-            >
-              <AgentSuggestionBar
-                announceUpdates
-                layout="single-line"
-                homeTracking={{
-                  appId: "design",
-                  role: homeSuggestionRole,
-                  seed: homeSuggestionSeed,
-                }}
-                onHomeSuggestionClick={trackDesignHomeSuggestionClick}
-                suggestions={homeSuggestions.map((suggestion) => ({
-                  ...suggestion,
-                  disabled: newDesignHandoffPending,
-                }))}
-                ariaLabel={t("home.suggestedPrompts")}
-                className="min-w-0 flex-1 px-0 py-0"
-                onSelect={(suggestion) => {
-                  if (!composerRef.current) return;
-                  homeSuggestionPromptSourceRef.current = true;
-                  const prompt = agentSuggestionPrompt(suggestion);
-                  homeSuggestionPromptTextRef.current = prompt;
-                  setHomePromptInitialText(prompt);
-                  setHomePromptInitialTextKey(Date.now());
-                  composerRef.current.setText(prompt);
-                  composerRef.current.focus();
-                }}
-              />
-              {!selectedTemplate ? (
-                <Button
-                  type="button"
-                  variant="outline"
-                  color="gray"
-                  size="sm"
-                  disabled={newDesignHandoffPending}
-                  className="shrink-0"
-                  data-testid="design-home-skip-prompt"
-                  onClick={() => {
-                    void handleSkipToEditor().catch((error: unknown) => {
-                      trace("persist", "skip-to-editor-failed", {
-                        message:
-                          error instanceof Error
-                            ? error.message
-                            : String(error),
-                      });
-                    });
+              {!homeComposerMounted ? (
+                <Skeleton className="h-28 w-full rounded-2xl" />
+              ) : (
+                <PromptPopover
+                  inline
+                  open
+                  onOpenChange={() => {}}
+                  showDesignControls={
+                    newDesignMode === "design" && !newTemplateId
+                  }
+                  composerComponent={PromptComposer}
+                  composerRef={composerRef}
+                  showModelSelector
+                  modelStatusChecksEnabled
+                  requireAgentEngine
+                  showMissingApiKeySetup={false}
+                  title={t("home.newDesignLower")}
+                  draftScope={`design:new:0:${homeSuggestionDraftScope}`}
+                  initialText={homePromptInitialText}
+                  initialTextKey={homePromptInitialTextKey}
+                  initialTextOverridesSavedDraft={
+                    homePromptInitialText !== undefined
+                  }
+                  onPromptTextChange={handleHomePromptTextChange}
+                  composerHeaderSlot={
+                    detectedFigmaLink ? (
+                      <HomeFigmaLinkBubble link={detectedFigmaLink} />
+                    ) : null
+                  }
+                  placeholder={
+                    selectedTemplate
+                      ? t("promptDialog.templatePromptPlaceholder", {
+                          title: selectedTemplate.title,
+                        })
+                      : t("home.describeBuild")
+                  }
+                  onSkip={handleSkipToEditor}
+                  showInlineSkip={false}
+                  skipLabel={
+                    selectedTemplate
+                      ? t("templatesPage.useTemplate")
+                      : t("promptDialog.goToCanvas")
+                  }
+                  submissionDisabled={anStudioFlag.status === "loading"}
+                  onBeforeSubmit={checkAppStartLimit}
+                  onSubmit={handleSubmitPrompt}
+                  onSubmitError={() => {
+                    submissionErrorRef.current = true;
                   }}
-                >
-                  {t("promptDialog.goToCanvas")}
-                </Button>
-              ) : null}
+                  beforeSubmitContext={homeContext.prepareSubmission}
+                  onPasteContext={homeContext.onPasteContext}
+                  submissionIdentity={homeContext.identity}
+                  contextItems={homeContext.contextItems}
+                  contextMenuItems={[
+                    ...startMenuItems,
+                    ...homeContext.menuItems,
+                  ]}
+                  includeDefaultMentionSearch={false}
+                  onRemoveContextItem={homeContext.remove}
+                  onRetryContextItem={homeContext.retry}
+                  templateOptions={templateOptions}
+                  templatesLoading={templatesLoading}
+                  selectedTemplateId={newTemplateId}
+                  onTemplateChange={handleTemplateChange}
+                  loading={newDesignHandoffPending}
+                />
+              )}
             </div>
           }
+          connectPillAbove
         >
           {accessibleDesignsSummary.isError &&
           !(homeSection === "recent" && isError) ? (
@@ -1494,14 +1516,26 @@ export default function Index() {
                 recent: t("home.recent"),
               }}
               browseAll={
-                <ButtonLink
-                  variant="ghost"
-                  size="sm"
-                  render={<Link to="/templates" />}
-                >
-                  {t("home.browseAllTemplates")}
-                  <IconArrowRight />
-                </ButtonLink>
+                <>
+                  <ButtonLink
+                    variant="ghost"
+                    size="sm"
+                    render={<Link to="/templates" />}
+                  >
+                    {t("home.browseAllTemplates")}
+                    <ArrowRightIcon />
+                  </ButtonLink>
+                  {newDesignHandoffPending ? null : (
+                    <Button
+                      type="button"
+                      variant="solid"
+                      size="md"
+                      onClick={handleNewFile}
+                    >
+                      {t("home.newFile")}
+                    </Button>
+                  )}
+                </>
               }
               recentActions={
                 <DesignLibraryControls
@@ -1509,6 +1543,9 @@ export default function Index() {
                   onFilterChange={handleDesignFilterChange}
                   prefs={libraryPrefs}
                   onPrefsChange={updateLibraryPrefs}
+                  onNewFile={
+                    newDesignHandoffPending ? undefined : handleNewFile
+                  }
                 />
               }
               templates={
@@ -1591,7 +1628,7 @@ export default function Index() {
                                   />
                                 }
                               >
-                                <IconX />
+                                <Cross2Icon />
                               </TooltipTrigger>
                               <TooltipPopup>
                                 {t("home.clearSelection")}
@@ -1603,7 +1640,7 @@ export default function Index() {
                               size="sm"
                               onClick={() => setBulkDeleteOpen(true)}
                             >
-                              <IconTrash />
+                              <TrashIcon />
                               {t("home.delete")}
                             </Button>
                           </div>
@@ -1614,7 +1651,9 @@ export default function Index() {
                         items={designs}
                         selectedIds={selectedDesignIds}
                         onSelectedIdsChange={setSelectedDesignIds}
-                        onOpen={(id) => void navigate(`/design/${id}`)}
+                        onOpen={(id) =>
+                          openDesignPath(navigate, `/design/${id}`)
+                        }
                         onIntent={warmDesignOpen}
                         presence={designPresence.data?.presence}
                         actions={{
@@ -1652,7 +1691,7 @@ export default function Index() {
                               disabled={page <= 1 || isFetching}
                               color="gray"
                             >
-                              <IconChevronLeft />
+                              <ChevronLeftIcon />
                               {t("home.paginationPrevious")}
                             </Button>
                             <Text
@@ -1671,7 +1710,7 @@ export default function Index() {
                               color="gray"
                             >
                               {t("home.paginationNext")}
-                              <IconChevronRight />
+                              <ChevronRightIcon />
                             </Button>
                           </div>
                         </nav>
@@ -1684,6 +1723,8 @@ export default function Index() {
           </ClientOnly>
         </PromptHome>
       </HomeHero>
+
+      <LimitDialog limit={startLimit} onClose={() => setStartLimit(null)} />
 
       <AlertDialog
         open={!!deleteId || bulkDeleteOpen}
