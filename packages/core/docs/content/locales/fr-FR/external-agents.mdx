@@ -479,7 +479,7 @@ La politique est authentifiée, et non anonyme. L'identité MCP OAuth/connect es
 
 Les outils Core `db-schema` et `db-query` ne sont pas automatiquement exposés comme lectures externes. Ils restent disponibles pour l'agent interne de l'application via le chemin SQL habituellement délimité, mais un accès large au schéma/SQL est trop puissant pour être déduit de simples métadonnées de lecture. Si une application a besoin de requêtes externes directes, elle doit exposer une action GET propre avec des contrôles d'accès et des limites, ou une liste explicite de tables/colonnes avec des limites de lignes, d'octets, de durée et d'audit. `db-exec` et `db-patch` restent hors de la surface automatique.
 
-L’exclusion repose strictement sur le nom. Les outils génériques de base de données, de peuplement, de session du navigateur et de Context X-Ray ne sont jamais exposés automatiquement, même si on leur attribue un jour par erreur tous les indicateurs de lecture authentifiée. Ajouter leur nom à `connectorCatalog` ne les expose pas non plus.
+L’exclusion repose strictement sur le nom. Les outils génériques de base de données, de données initiales, de session du navigateur et de Context X-Ray ne sont jamais exposés automatiquement, même si on leur attribue un jour par erreur tous les indicateurs de lecture authentifiée. Ajouter leur nom à `connectorCatalog` ne les expose pas non plus.
 
 Une application qui fournit `resolveExecutionContext` remplace explicitement cette chaîne d'identité par défaut. Son résolveur doit refuser indépendamment les appelants non vérifiés, les invités, les membres externes et les espaces de travail non liés avant de renvoyer un principal.
 
