@@ -84,10 +84,19 @@ export function withDefaultSocialImage(
   ) as MetaDescriptor[];
 }
 
+/** Guides without a sharing card of their own. They get the site’s default one. */
+const guidesWithoutCard: readonly string[] = [
+  "after-effects",
+  "amplitude",
+  "solidworks",
+];
+
+/** The page’s own card, or nothing, so that withDefaultSocialImage adds the default. */
 export function storeSocialImageMeta(
   key: string,
   title: string,
 ): MetaDescriptor[] {
+  if (guidesWithoutCard.includes(key)) return [];
   const image = SITE_URL + "/store-preview/social/" + key + ".jpg?v=2";
   return [
     { property: "og:image", content: image },
