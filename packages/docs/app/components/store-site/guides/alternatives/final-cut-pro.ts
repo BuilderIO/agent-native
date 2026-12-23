@@ -263,7 +263,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
     },
     filmcraft: {
       intro:
-        "FilmCraft is a track-based editor whose makers describe it as an alpha. Gradual speed changes don’t work yet in version 0.21.1.",
+        "FilmCraft is a track-based editor whose makers describe it as an alpha. It suits a short new edit that you start and finish yourself. Gradual speed changes don’t work yet in version 0.21.1. For those, choose Kdenlive. It also covers more of the Final Cut Pro features we compared.",
       slides: [
         {
           src: "/store-preview/guides/final-cut-pro/main-filmcraft.webp",
