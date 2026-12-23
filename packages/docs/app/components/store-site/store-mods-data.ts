@@ -1,13 +1,14 @@
+import videos from "../../../../mods/desktop/store/store-mod-videos.json";
+import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import {
   type AppGroupId,
   apps,
   canPromote,
   groupForApp,
 } from "./store-content";
-import videos from "./store-mod-videos.json";
 
-export function modVideo(mod: Mod): string | undefined {
-  const clips: Record<string, string> = videos;
+export function modVideo(mod: Mod): StoreClip | undefined {
+  const clips: Record<string, StoreClip> = videos;
   return clips[mod.id];
 }
 

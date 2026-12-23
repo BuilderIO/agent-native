@@ -5,15 +5,18 @@ import {
 } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 
-import { attachVideo } from "../../../../mods/desktop/store/videoPlayback";
+import {
+  attachVideo,
+  type StoreClip,
+} from "../../../../mods/desktop/store/videoPlayback";
 
 export function StoreVideo({
-  src,
+  clip: { src, width, height },
   poster,
   alt,
   tile = false,
 }: {
-  src: string;
+  clip: StoreClip;
   poster: string;
   alt: string;
   tile?: boolean;
@@ -28,13 +31,16 @@ export function StoreVideo({
   }, [src]);
   const Icon = paused ? IconPlayerPlayFilled : IconPlayerPauseFilled;
   return (
-    <span className="relative block aspect-[16/10] w-full rounded-[inherit] bg-[var(--b-bg-raised)]">
+    <span
+      style={{ aspectRatio: width / height }}
+      className="relative block w-full rounded-[inherit]"
+    >
       <img
         src={poster}
         alt={alt}
         loading="lazy"
         decoding="async"
-        className="absolute inset-0 size-full rounded-[inherit] object-contain"
+        className="absolute inset-0 size-full rounded-[inherit] object-cover"
       />
       <video
         ref={video}

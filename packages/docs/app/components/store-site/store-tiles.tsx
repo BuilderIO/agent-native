@@ -3,6 +3,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 
+import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import { type App, appScreenshots, homeCatalog } from "./store-content";
 import { listingText } from "./store-listing-copy";
 import type { TileTheme } from "./store-palettes";
@@ -94,7 +95,7 @@ export function FeatureCard({
   name: string;
   summary: string;
   image: string;
-  video?: string;
+  video?: StoreClip | undefined;
   dimensions?: { width: number; height: number };
   srcSet?: string | undefined;
   eager?: boolean;
@@ -172,8 +173,14 @@ export function FeatureCard({
         className={`relative w-[53%] min-w-0 ${video ? "pointer-events-none" : "motion-safe:transition-transform motion-safe:group-hover:scale-[1.025]"} ${closeUp ? "@max-[500px]:w-full" : ""}`}
       >
         {video ? (
-          <div className="rounded-lg shadow-xl">
-            <StoreVideo src={video} poster={image} alt="" tile />
+          <div
+            className="mx-auto rounded-lg shadow-xl"
+            style={{
+              maxWidth:
+                ((carousel ? 30 : 40) * video.width) / video.height + "cqw",
+            }}
+          >
+            <StoreVideo clip={video} poster={image} alt="" tile />
           </div>
         ) : (
           (closeUp ?? (

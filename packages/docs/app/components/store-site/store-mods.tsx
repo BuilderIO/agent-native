@@ -433,7 +433,7 @@ export function ModsBrowser({
           {video && preview ? (
             <div className="min-w-0 self-center rounded-xl">
               <StoreVideo
-                src={video}
+                clip={video}
                 poster={preview}
                 alt={copy.name(selected.id)}
               />

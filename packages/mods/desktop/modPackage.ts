@@ -37,6 +37,7 @@ export interface ModPackage {
   readme: string;
   patch: string;
   digest: string;
+  videoSize?: { width: number; height: number };
 }
 
 function requireValid(value: unknown, field: string): asserts value {
@@ -280,6 +281,7 @@ function checkVideo(data: Buffer) {
       config.length > 7,
     "H.264 yuv420p",
   );
+  return { width, height };
 }
 
 export function readModPackage(directory: string): ModPackage {
@@ -386,8 +388,15 @@ export function readModPackage(directory: string): ModPackage {
   for (const asset of assets) {
     checkImage(asset, file(asset, 8 * 1024 * 1024));
   }
-  if (manifest.video) checkVideo(file(manifest.video, maxVideoBytes));
-  return { manifest, readme, patch, digest: hash.digest("hex") };
+  const videoSize =
+    manifest.video && checkVideo(file(manifest.video, maxVideoBytes));
+  return {
+    manifest,
+    readme,
+    patch,
+    digest: hash.digest("hex"),
+    ...(videoSize && { videoSize }),
+  };
 }
 export function readModPackages(root: string): ModPackage[] {
   requireValid(NodeFS.lstatSync(root).isDirectory(), "root");

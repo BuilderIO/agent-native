@@ -1,3 +1,9 @@
+export interface StoreClip {
+  src: string;
+  width: number;
+  height: number;
+}
+
 type Connection = EventTarget & { saveData?: boolean };
 
 export function attachVideo(

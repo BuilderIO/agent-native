@@ -145,7 +145,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
       {video && (
         <div className="mx-auto w-full max-w-4xl rounded-xl">
           <StoreVideo
-            src={video}
+            clip={video}
             poster={modImage(mod) ?? detail.screenshot}
             alt={name}
           />

@@ -12,6 +12,7 @@ import {
   modSummary,
 } from "../../docs/app/components/store-site/store-mods-text";
 import { readModPackage } from "../desktop/modPackage.ts";
+import type { StoreClip } from "../desktop/store/videoPlayback.ts";
 import { nativeApps } from "../src/registry.ts";
 
 const root = join(import.meta.dirname, "../../../mods");
@@ -50,12 +51,16 @@ const extra: {
   summary: string;
   url: string;
 }[] = [];
-const videos: Record<string, string> = {};
+const videos: Record<string, StoreClip & { id: string }> = {};
 const packages = new Map();
 const targets = new Map(nativeApps.map(({ id, base }) => [id, base]));
 for (const path of Object.keys(JSON.parse(read("source-lock.json")))) {
   const manifest = read(path + "/mod.json");
-  const { manifest: metadata, patch } = readModPackage(join(root, path));
+  const {
+    manifest: metadata,
+    patch,
+    videoSize,
+  } = readModPackage(join(root, path));
   const { app, id, base, version, kind, video } = metadata;
   const slug = slugs[id] ?? id;
   if (
@@ -65,11 +70,16 @@ for (const path of Object.keys(JSON.parse(read("source-lock.json")))) {
     packages.has(slug)
   )
     throw Error("Unmatched package " + path);
-  if (video && mods.some((m) => m.id === slug)) {
+  if (video && videoSize) {
     const url = "/store-preview/mods/" + slug + ".mp4";
     const bytes = readFileSync(join(root, path, video));
-    writeFileSync("../docs/public" + url, bytes);
-    videos[slug] = url + "?v=" + hash(bytes).slice(0, 10);
+    if (mods.some((m) => m.id === slug))
+      writeFileSync("../docs/public" + url, bytes);
+    videos[slug] = {
+      id,
+      src: url + "?v=" + hash(bytes).slice(0, 10),
+      ...videoSize,
+    };
   }
   if (!mods.some((m) => m.id === slug)) {
     const { title, summary } = metadata;
@@ -164,7 +174,7 @@ const output = "../docs/public/mods/index.json";
 const { code, errors } = await format(output, JSON.stringify(index, null, 2));
 if (errors.length) throw Error(errors.map((e) => e.message).join("\n"));
 writeFileSync(
-  "../docs/app/components/store-site/store-mod-videos.json",
+  "desktop/store/store-mod-videos.json",
   JSON.stringify(videos, null, 2) + "\n",
 );
 writeFileSync(output, code);
