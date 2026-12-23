@@ -1227,8 +1227,8 @@ export const gradeReasons: Partial<
     GridCraft: {
       Compatibility: {
         sentence:
-          "We’ve only tried small spreadsheets we made ourselves. A grade needs 20 real ones.",
-        status: "Not graded",
+          "We removed our file test because of a problem with how we set up the browser, so GridCraft has no count here for now.",
+        status: "Not tested",
       },
       Development: {
         sentence:
