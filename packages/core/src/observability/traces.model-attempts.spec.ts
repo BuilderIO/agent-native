@@ -9,6 +9,7 @@ import {
 import type { ModelAttemptMetrics } from "../agent/model-attempt.js";
 import { runAgentLoop } from "../agent/production-agent.js";
 import { observabilityConfig } from "../app-config/observability.js";
+import { registerObservabilityProvider } from "./otel-provider.js";
 import * as store from "./store.js";
 import { instrumentAgentLoop } from "./traces.js";
 import type { TraceSpan } from "./types.js";
@@ -17,6 +18,82 @@ afterEach(() => {
   vi.useRealTimers();
   vi.restoreAllMocks();
 });
+
+it.each([
+  { errorCode: undefined, errorType: "http_503" },
+  { errorCode: "http_402", errorType: "http_402" },
+])(
+  "labels a failed model stream as $errorType",
+  async ({ errorCode, errorType }) => {
+    vi.spyOn(store, "insertTraceSpan").mockResolvedValue(undefined);
+    vi.spyOn(store, "upsertTraceSummary").mockResolvedValue(undefined);
+    const errorTypes: unknown[] = [];
+    const instrument = (name: string) => {
+      const write = (_value: number, attributes?: Record<string, unknown>) => {
+        if (name === "gen_ai.client.operation.duration")
+          errorTypes.push(attributes?.["error.type"]);
+      };
+      return { record: write, add: write };
+    };
+    const unregister = registerObservabilityProvider({
+      meterProvider: {
+        getMeter: () => ({
+          createHistogram: instrument,
+          createCounter: instrument,
+        }),
+      },
+    });
+    const failure = Object.assign(new Error("Synthetic provider failure"), {
+      statusCode: 503,
+      ...(errorCode ? { errorCode } : {}),
+    });
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test",
+      supportedModels: ["test"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: false,
+      },
+      async *stream(options): AsyncIterable<EngineEvent> {
+        await startModelDispatch(options, () => undefined);
+        throw failure;
+      },
+    };
+
+    try {
+      await expect(
+        instrumentAgentLoop({
+          runAgentLoop,
+          loopOpts: {
+            engine,
+            model: "test",
+            systemPrompt: "",
+            tools: [],
+            messages: [
+              { role: "user", content: [{ type: "text", text: "hello" }] },
+            ],
+            actions: {},
+            signal: new AbortController().signal,
+            send: () => {},
+          },
+          runId: "run-stream-failure",
+          threadId: null,
+          userId: null,
+          config: { ...observabilityConfig.parse({}), enabled: true },
+        }),
+      ).rejects.toBe(failure);
+    } finally {
+      unregister();
+    }
+
+    expect(errorTypes).toEqual([errorType]);
+  },
+);
 
 it.each(["retry", "async cleanup", "early settings failure"])(
   "preserves model-attempt measurements through %s without capturing content",

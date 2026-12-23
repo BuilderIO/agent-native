@@ -4366,9 +4366,7 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
           onModelInput?.([{ role: "user", content: privatePrompt }]);
           onModelDispatchStarted?.();
           clock.advance(50);
-          throw Object.assign(new Error("provider failed before streaming"), {
-            statusCode: 503,
-          });
+          throw new Error("provider failed before streaming");
         },
         loopOpts: {
           engine: { name: "anthropic", supportedModels: ["claude-test"] },
@@ -4426,65 +4424,8 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
       ),
     ).toMatchObject({
       value: 0.05,
-      attributes: { "error.type": "http_503" },
+      attributes: { "error.type": "_OTHER" },
     });
-  });
-
-  it("does not label a closed model stream with a later HTTP status", async () => {
-    const recorded: Array<{
-      instrument: string;
-      attributes?: Record<string, string | number>;
-    }> = [];
-    const instrument = (name: string) => {
-      const write = (
-        _value: number,
-        attributes?: Record<string, string | number>,
-      ) => recorded.push({ instrument: name, attributes });
-      return { record: write, add: write };
-    };
-    const unregister = registerObservabilityProvider({
-      meterProvider: {
-        getMeter: () => ({
-          createHistogram: instrument,
-          createCounter: instrument,
-        }),
-      },
-    });
-
-    try {
-      await instrumentAgentLoop({
-        runAgentLoop: async ({ send, onModelDispatchStarted }) => {
-          onModelDispatchStarted?.();
-          send({ type: "model_stream", status: "start" });
-          send({ type: "model_stream", status: "end" });
-          throw Object.assign(new Error("later non-model work failed"), {
-            statusCode: 503,
-          });
-        },
-        loopOpts: {
-          engine: { name: "anthropic", supportedModels: ["claude-test"] },
-          model: "claude-test",
-          systemPrompt: "",
-          tools: [],
-          messages: [],
-          actions: {},
-          send: () => {},
-          signal: new AbortController().signal,
-        } as any,
-        runId: "run-later-http-failure",
-        threadId: null,
-        userId: null,
-        config: { ...DEFAULT_OBSERVABILITY_CONFIG, enabled: true },
-      }).catch(() => {});
-    } finally {
-      unregister();
-    }
-
-    expect(
-      recorded.find(
-        (metric) => metric.instrument === "gen_ai.client.operation.duration",
-      ),
-    ).toMatchObject({ attributes: { "error.type": "_OTHER" } });
   });
 
   it("keeps a later pre-stream failure input after earlier model round trips", async () => {

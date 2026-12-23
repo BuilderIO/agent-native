@@ -9456,9 +9456,22 @@ async function runAgentLoopInternal(opts: {
         } catch (err: unknown) {
           // A thrown engine error skips the `stop` event, so its code must
           // reach the bracket end here or the failed attempt goes unlabeled.
-          const thrownCode = (err as { errorCode?: unknown } | null)?.errorCode;
-          if (typeof thrownCode === "string")
-            terminalStopErrorCode ??= thrownCode;
+          const thrown = err as {
+            errorCode?: unknown;
+            statusCode?: unknown;
+            status?: unknown;
+          } | null;
+          const status = thrown?.statusCode ?? thrown?.status;
+          if (typeof thrown?.errorCode === "string") {
+            terminalStopErrorCode ??= thrown.errorCode;
+          } else if (
+            typeof status === "number" &&
+            Number.isInteger(status) &&
+            status >= 400 &&
+            status <= 599
+          ) {
+            terminalStopErrorCode ??= `http_${status}`;
+          }
           throw err;
         } finally {
           measurement?.endStream();
