@@ -59,7 +59,7 @@ export const mailcraft: AppGuide = {
   headline: "Does MailCraft feel like Outlook?",
   body: "Yes, if you mean classic Outlook. Folders sit on the left, the open message is on the right, and the ribbon keeps Delete, Reply and Move where you’d reach for them. The small habits carry over too, such as colored categories, pinned messages and folders you keep under Favorites. **If the new Outlook is what you’re trying to get away from, MailCraft brings the older layout back.**",
   result:
-    "MailCraft is free for personal use. **You keep your email address and the company that runs your mailbox**, so you still pay them if you do now.",
+    "MailCraft is free for everyone. MailCraft for Business adds paid deployment, support and features for organizations. **You keep your email address and the company that runs your mailbox**, so you still pay them if you do now.",
   snag: "The Store version of MailCraft is a sample mailbox for looking around. **For your own mail, download the full app from MailCraft.** On a Mac, you’ll have to allow it once in System Settings before it opens, because the Mac version isn’t signed with Apple yet.",
   comparison: "Features",
   tradeoff:
@@ -85,7 +85,7 @@ export const mailcraft: AppGuide = {
   questions: [
     [
       "Is MailCraft really free?",
-      "**Yes, for personal use.** The code is public under the MIT and Apache 2.0 licenses, which let anyone use or change it. You still pay for your mailbox if you do today.",
+      "**Yes, the app is free for everyone.** MailCraft for Business adds paid deployment, support and features for organizations. The code is public under the MIT and Apache 2.0 licenses, which let anyone use or change it. You still pay for your mailbox if you do today.",
       "MailCraft’s license",
       "https://github.com/UCSLabs/mailcraft#license",
     ],
