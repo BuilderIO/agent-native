@@ -7690,10 +7690,6 @@ const reports: Partial<Record<string, Report>> = {
             counts: [1, 0, 0],
           },
           {
-            label: "MSWhite Blog",
-            counts: [1, 0, 0],
-          },
-          {
             label: "Negi-note",
             counts: [0, 1, 0],
           },
@@ -7701,7 +7697,6 @@ const reports: Partial<Record<string, Report>> = {
             label: "Netexl Blog",
             counts: [1, 0, 0],
           },
-          { label: "Heeya's Daily Life", counts: [0, 1, 0] },
         ],
         takeaway:
           "People liked **shrinking transparent graphics with little effort**. Some saw artifacts in gradients or avoided uploading sensitive images. The oldest reports date to 2012, when the service focused on PNG files.",

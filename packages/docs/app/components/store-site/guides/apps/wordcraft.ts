@@ -60,7 +60,7 @@ export const wordcraft: AppGuide = {
   takeaway:
     "**Switch to WordCraft if you mostly write and edit ordinary documents on your own** and want Word’s layout without the subscription. It’s an especially good fit on Linux, where Word has no desktop app. **Stay with Microsoft Word if a page number in the wrong place has consequences**, if you run macros, or if colleagues edit alongside you. **Stay with Google Docs if you write with other people most days.** You can try WordCraft without giving anything up: open copies of your own files in it for a week, then decide.",
   feedback:
-    "WordCraft’s user feedback comes from Reddit and Hacker News. More than half of the Reddit reports are from its makers’ own community, which may be kinder than most, and many describe versions from October. WordCraft’s bug tracker and Word’s questions on Super User are left out, because people go there when something is broken. Speed and compatibility aren’t graded.",
+    "WordCraft’s user feedback comes from Hacker News and Linux app store reviews. WordCraft’s bug tracker and Word’s questions on Super User are left out, because people go there when something is broken. Speed and compatibility aren’t graded.",
   original: "word",
   studies: {},
   stories: [

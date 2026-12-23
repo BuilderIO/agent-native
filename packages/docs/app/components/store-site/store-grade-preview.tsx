@@ -57,6 +57,7 @@ const copy = {
   times: "How long each task took",
   faster: "Lower is faster.",
   fewReports: "We’re still collecting reports. We grade once we have 40.",
+  thin: "We haven’t graded these reports yet.",
   split: "The sources disagree too much for a grade.",
   held: "We’re still checking how we sorted these reports, so there’s no grade yet.",
   oneSource: "The reports we counted come from {{source}}.",
@@ -433,6 +434,7 @@ const gapText = {
   few: copy.fewReports,
   unsearched: copy.fewReports,
   checking: copy.held,
+  thin: copy.thin,
   split: copy.split,
 } satisfies Record<FeedbackGap, string>;
 
@@ -474,15 +476,13 @@ function FeedbackPanel({
         </div>
       )}
       <div className="grid gap-1.5">
-        {sources.length > 0 && (
+        {counts && (
           <p className={line}>
             {text}
-            {counts &&
-              ": " + list(counts.map((n, i) => n + " " + feedbackLabels[i]))}
-            .
+            {": " + list(counts.map((n, i) => n + " " + feedbackLabels[i]))}.
           </p>
         )}
-        {sources[0] && (
+        {counts && sources[0] && (
           <p className={line}>
             {sources.length === 1
               ? copy.oneSource.replace("{{source}}", sources[0].label)

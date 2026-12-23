@@ -6,7 +6,6 @@ export const substance3dPainter: GuideData = {
   feedback: [
     {
       name: "Substance 3D Painter",
-      love: "Painting on the model itself, with layers and masks.",
     },
     {
       name: "TextureCraft",

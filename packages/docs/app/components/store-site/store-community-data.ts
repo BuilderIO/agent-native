@@ -140,8 +140,6 @@ function triple(counts: number[], name: string) {
   return counts;
 }
 
-const lettersAwaitingLabelCheck = new Set<string>(["Todoist"]);
-
 export const feedbackMeaning =
   "This shows how positive people’s posts about the app are. People post more often when something annoys them, so scores tend to run low.";
 
@@ -162,10 +160,8 @@ export function currentReports<T extends Reports>(
         (source): Source => ({
           ...source,
           counts: triple(source.counts, name),
-          ...(lettersAwaitingLabelCheck.has(name) && {
-            graded: false as const,
-          }),
-          ...("rechecked" in rest && { rechecked: true }),
+          ...("rechecked" in rest && { rechecked: rest.rechecked }),
+          ...("finalCheck" in rest && { finalCheck: rest.finalCheck === true }),
         }),
       ),
       href: undefined,
@@ -201,7 +197,7 @@ export function communitySample(id: Id) {
   };
 }
 
-const enoughReports = 20;
+export const minimumVisibleReports = 20;
 export function feedbackSummary({ sources, bugReports }: Reports) {
   const counts = [0, 1, 2].map((i) =>
     sources.reduce((sum, source) => sum + (source.counts[i] ?? 0), 0),
@@ -211,7 +207,7 @@ export function feedbackSummary({ sources, bugReports }: Reports) {
     .find(({ label }) => label === "Apple App Store (iPhone and iPad)")
     ?.counts.reduce((sum, n) => sum + n, 0);
   const phoneNote =
-    mobile && mobile * 5 >= total
+    total >= minimumVisibleReports && mobile && mobile * 5 >= total
       ? `${mobile} of these ${total} reports are about its iPhone and iPad app.`
       : undefined;
   const left = Object.entries(bugReports ?? {})
@@ -235,10 +231,11 @@ export function feedbackSummary({ sources, bugReports }: Reports) {
         ", which we don’t score"
       : undefined;
   return {
-    counts: total >= enoughReports ? counts : undefined,
-    text: total
-      ? total + (total === 1 ? " report" : " reports")
-      : "Still collecting reports",
+    counts: total >= minimumVisibleReports ? counts : undefined,
+    text:
+      total >= minimumVisibleReports
+        ? total + " reports"
+        : "Still collecting reports",
     plus,
     phoneNote,
   };
@@ -303,7 +300,7 @@ type Counted = Pick<Source, "label" | "counts" | "graded" | "rechecked">;
  * Why there’s no letter: too few reports in a full search, no full search yet,
  * a recheck underway, or sources that disagree.
  */
-export type FeedbackGap = "few" | "unsearched" | "checking" | "split";
+export type FeedbackGap = "few" | "unsearched" | "checking" | "thin" | "split";
 
 const reportsNeeded = 40;
 // Turn this on to take the letter away from every app that hasn’t been rechecked.
@@ -318,14 +315,15 @@ function pool(sources: readonly Counted[]) {
 }
 const letterRank = (score: number) => "ABCD".indexOf(letterGrade(score));
 
-function swayedByOneSource(sources: readonly Counted[], score: number) {
-  return (
-    sources.length > 1 &&
-    sources.some((left) => {
-      const rest = pool(sources.filter((source) => source !== left));
-      return Math.abs(letterRank(rest.score) - letterRank(score)) > 1;
-    })
-  );
+function sourceGap(sources: readonly Counted[], score: number) {
+  let thin = false;
+  for (const left of sources) {
+    const rest = pool(sources.filter((source) => source !== left));
+    if (Math.abs(letterRank(rest.score) - letterRank(score)) <= 1) continue;
+    if (rest.total >= minimumVisibleReports) return "split";
+    thin = true;
+  }
+  return thin ? "thin" : undefined;
 }
 
 /**
@@ -337,14 +335,20 @@ export function benchmarkFeedback(sources: readonly Counted[]): {
   total: number;
   score: number | null;
   gap?: FeedbackGap;
+  singleSource?: { label: string; total: number };
 } {
   const all = pool(sources);
   if (sources.some(({ rechecked }) => rechecked)) {
     if (all.total < reportsNeeded)
       return { total: all.total, score: null, gap: "few" };
-    return swayedByOneSource(sources, all.score)
-      ? { total: all.total, score: null, gap: "split" }
-      : all;
+    const contributing = sources.filter(({ counts }) =>
+      counts.some((n) => n > 0),
+    );
+    const only = contributing.at(0);
+    if (only && contributing.length === 1)
+      return { ...all, singleSource: { label: only.label, total: all.total } };
+    const gap = sourceGap(contributing, all.score);
+    return gap ? { total: all.total, score: null, gap } : all;
   }
   const counted = lettersNeedRecheck
     ? []

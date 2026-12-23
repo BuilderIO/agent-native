@@ -178,8 +178,8 @@ it.each(products.filter((name) => totalFor(name) < 20))(
     const { container: card } = await showFeedback(name);
     expect(within(card).queryByRole("img")).toBeNull();
     expect(
-      // oracle-change: Our search missed real posts, so we no longer say an app has too few reports.
-      within(card).getByText(/^(\d+ reports?|Still collecting reports)$/),
+      // oracle-change: Below 20 reports we show neither a total nor a bar.
+      within(card).getByText("Still collecting reports"),
     ).toBeTruthy();
   },
 );
@@ -235,14 +235,26 @@ it("grades a rechecked app on 40 reports in total, unless one source sways it", 
     score: null,
     gap: "few",
   });
-  // Without the first source an A falls to a C, which is two letters.
-  expect(grade(true, [90, 0, 0], [5, 0, 5])).toMatchObject({
+  // oracle-change: An unstable letter still waits, but a small remainder
+  // doesn't establish that two substantial sources disagree.
+  expect(grade(true, [90, 0, 0], [5, 0, 5])).toEqual({
+    total: 100,
+    score: null,
+    gap: "thin",
+  });
+  expect(grade(true, [90, 0, 0], [10, 0, 10])).toEqual({
+    total: 110,
     score: null,
     gap: "split",
   });
   // One letter apart is close enough, and a single source has nothing to leave out.
   expect(grade(true, [80, 0, 20], [6, 0, 4]).score).toBeCloseTo(78.2, 1);
   expect(grade(true, [30, 5, 5]).score).toBeCloseTo(81.25);
+  expect(grade(true, [0, 0, 0], [30, 5, 5])).toEqual({
+    total: 40,
+    score: 81.25,
+    singleSource: { label: "Source 1", total: 40 },
+  });
   // An app that hasn’t been rechecked can’t gain a letter under the new rule.
   expect(grade(false, [15, 4, 1], [16, 2, 2])).toMatchObject({
     score: null,
@@ -278,31 +290,36 @@ it("names phone app reviews for what they are and holds unchecked letters", asyn
   const reports = (name: string) => currentReports({ name, sources: [] });
   const sheets = reports("Google Sheets");
   expect(feedbackSummary(sheets).phoneNote).toBeUndefined();
-  expect(feedbackSummary(sheets).plus).toBe(
-    "plus 57 App Store reviews of the iPhone and iPad app, which we don’t score",
-  );
-  let total = 0;
-  let points = 0;
-  for (const { counts } of feedbackCounts["Google Sheets"].sources) {
-    expect(counts).toHaveLength(3);
-    const positive = counts.at(0);
-    const mixed = counts.at(1);
+  // oracle-change: Removed store reviews no longer appear as unscored totals either.
+  expect(feedbackSummary(sheets).plus).toBeUndefined();
+  // oracle-change: Sheets now has one source. Todoist has two checked sources.
+  const checked = (name: "Google Sheets" | "Todoist") => {
+    const item = reports(name);
+    const totals = [0, 1, 2].map((i) =>
+      feedbackCounts[name].sources.reduce(
+        (n, source) => n + (source.counts[i] ?? 0),
+        0,
+      ),
+    );
+    const total = totals.reduce((n, count) => n + count, 0);
+    const [positive, mixed] = totals;
     ok(positive !== undefined && mixed !== undefined);
-    total += counts.reduce((sum, count) => sum + count, 0);
-    points += positive + mixed / 2;
-  }
-  expect(benchmarkFeedback(sheets.sources)).toEqual({
+    expect(feedbackSummary(item).counts).toEqual(totals);
+    return { value: benchmarkFeedback(item.sources), total, positive, mixed };
+  };
+  const google = checked("Google Sheets");
+  expect(google.total).toBeGreaterThanOrEqual(40);
+  expect(google.value).toEqual({
+    total: google.total,
+    score: (100 * (google.positive + google.mixed / 2)) / google.total,
+    singleSource: { label: "Hacker News", total: google.total },
+  });
+  const { value, total, positive, mixed } = checked("Todoist");
+  expect(total).toBeGreaterThanOrEqual(40);
+  expect(value).toEqual({
     total,
-    score: (100 * points) / total,
+    score: (100 * (positive + mixed / 2)) / total,
   });
-  // oracle-change: Todoist still awaits its label check in the published sample.
-  const todoist = reports("Todoist");
-  expect(benchmarkFeedback(todoist.sources)).toEqual({
-    total: 0,
-    score: null,
-    gap: "checking",
-  });
-  expect(feedbackSummary(todoist).counts).toEqual([115, 9, 46]);
   const held = currentReports({
     name: "Example",
     sources: [{ label: "Hacker News", counts: [20, 5, 15], graded: false }],

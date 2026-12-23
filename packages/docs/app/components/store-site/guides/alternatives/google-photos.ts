@@ -58,12 +58,6 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=38931775",
         },
         {
-          kind: "good",
-          text: "But for images I have yet to find a service that lets me search the heap better than Google Photos.",
-          source: "Hacker News, 2023",
-          url: "https://news.ycombinator.com/item?id=38435310",
-        },
-        {
           kind: "bad",
           text: "I've been trying to get my photos off Google Photos to backup elsewhere, but takeout misses something like 20%-30% of them.",
           source: "Hacker News, 2026",

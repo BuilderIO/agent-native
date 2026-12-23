@@ -237,7 +237,7 @@ export const solidworks: GuideData = {
     {
       name: "SOLIDWORKS",
       love: "A carefully built SOLIDWORKS model can follow a single change in a sketch.",
-      miss: "Users describe crashes, lost work and trouble keeping versions straight.",
+      miss: "One user reports crashes, lost work and trouble keeping file versions straight.",
       quotes: [
         {
           text: "Then you just change a value (sketch dimension or global constant), hit rebuild, and everything regenerates fairly reliably.",
@@ -253,11 +253,6 @@ export const solidworks: GuideData = {
           text: "Solidworks crashing and losing my work or fiddling with file versioning with coworkers is super annoying.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=40436417",
-        },
-        {
-          text: "Solidworks (3D CAD) will crash on you in a heartbeat.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/jleep86.blacksky.app/post/3mit5fzuc522d",
         },
       ],
     },

@@ -165,10 +165,14 @@ it("shows how many months are behind a Development grade", () => {
 });
 
 it("shows only the grades that count for an app on hold", () => {
-  const rows = benchmarkRows();
-  expect(
-    rows.some(({ testing, feedback }) => testing && feedback !== null),
-  ).toBe(true);
+  // oracle-change: No app on hold has a feedback letter after the recount.
+  // Supply a score to prove it stays out of the ranking even when available.
+  const rows = benchmarkRows().map((row) =>
+    row.testing ? { ...row, feedback: 75 } : row,
+  );
+  expect(rows.filter((row) => row.testing && row.feedback === 75)).toHaveLength(
+    4,
+  );
   const { testing } = rankApps(rows.map(guideScore));
   expect(testing.length).toBe(4);
   for (const { values } of testing)
@@ -382,8 +386,14 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   // oracle-change: Report counts come from the counts file, so check the rule instead of each number.
   for (const { feedback, reports } of rows)
     expect(feedback === null || reports >= 40).toBe(true);
+  // oracle-change: DBeaver changes two letters without Hacker News.
+  expect(rows.find((r) => r.app === "DBeaver")).toMatchObject({
+    feedback: null,
+    feedbackGap: "thin",
+    reports: 80,
+  });
   expect(rows.filter((r) => r.feedback !== null).map((r) => r.app)).toEqual(
-    expect.arrayContaining(["DBeaver", "Brave", "OpenCode"]),
+    expect.arrayContaining(["Immich", "Brave", "OpenCode"]),
   );
   // oracle-change: No app shows a speed grade until the tests meet the published standard.
   for (const { performance } of rows) expect(performance).toBeNull();

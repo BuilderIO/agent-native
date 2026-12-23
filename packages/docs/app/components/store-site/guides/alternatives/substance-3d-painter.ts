@@ -25,12 +25,9 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "With Substance 3D Painter you turn your model around and paint straight onto it. Drop a rusty metal on a robot, and the rust finds the edges by itself. You build up layers much as you would in Photoshop, except that each one can also be shiny, rough or raised.",
+        "With Substance 3D Painter you turn your model around and paint straight onto it. Drop a rusty metal on a robot, and the rust finds the edges by itself. You build up layers much as you would in Photoshop, except that each one can also be shiny, rough or raised. The one-time version on Steam gets updates only for that year’s version.",
       good: [],
-      bad: [
-        "**Buying once can leave you behind.** The one-time version on Steam gets updates only for that year’s version.",
-        "**It can use a lot of memory.** One artist saw 31 of 32 GB in use with the 2023 version.",
-      ],
+      bad: [],
       quotes: [
         {
           text: "Substance Painter is just so good.",

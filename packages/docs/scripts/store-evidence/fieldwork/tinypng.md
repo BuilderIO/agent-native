@@ -4,7 +4,7 @@ People liked shrinking transparent graphics with little effort. Some saw artifac
 
 [How we selected reports](README.md#community-feedback)
 
-We counted one report per author on each site. Hacker News supplies most of this sample. We included personal blog posts when the writer described using the web app. Individual results depend on the source image and settings. We could not read Reddit, Trustpilot or G2 reviews for this update.
+These are examples from an earlier study. The [current counts](../community/december/feedback-counts.json) use a separate sample. Blog posts found through keyword searches do not count toward a grade.
 
 | Date       | Source                                                                       | Assessment | Experience                                                                                                                                                |
 | ---------- | ---------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -14,10 +14,8 @@ We counted one report per author on each site. Hacker News supplies most of this
 | 2022-08-19 | [Hacker News](https://news.ycombinator.com/item?id=32526849)                 | Positive   | Kept using the service for years for its PNG results.                                                                                                     |
 | 2022-07-18 | [Hacker News](https://news.ycombinator.com/item?id=32140185)                 | Positive   | Repeatedly cut the size of images larger than 5 MB using just the website.                                                                                |
 | 2021-05-06 | [Hacker News](https://news.ycombinator.com/item?id=27062426)                 | Mixed      | Liked the reduction on a second file after hitting an upload limit.                                                                                       |
-| 2020-07-25 | [MSWhite Blog](https://www.mswhite.com/blog/reduce-image-file-sizes)         | Positive   | Was pleased with the image quality when compressing individual files on the website.                                                                      |
 | 2019-12-31 | [Hacker News](https://news.ycombinator.com/item?id=21920947)                 | Mixed      | Used it regularly but avoided uploading sensitive material.                                                                                               |
 | 2019-05-10 | [Kanakugi](https://kanakugi.com/web/image-compression/)                      | Positive   | Cut a blog image from 1 MB to 279 KB, a 72.1% reduction, without changing its dimensions.                                                                 |
-| 2018-10-21 | [Heeya's Daily Life](https://www.ihee.com/424)                               | Mixed      | Reduced the combined size of 26 blog photos from about 7.7 MB to 4.9 MB. Lettering looked the same at normal size but showed rougher edges when enlarged. |
 | 2017-12-16 | [Hacker News](https://news.ycombinator.com/item?id=15941285)                 | Positive   | Liked results on both JPEG and PNG files.                                                                                                                 |
 | 2017-05-03 | [Hacker News](https://news.ycombinator.com/item?id=14255496)                 | Positive   | Cut a background image by nearly half.                                                                                                                    |
 | 2017-04-26 | [Netexl Blog](https://www.netexl.com/blog/optimizeminify-html5-game-assets/) | Positive   | Reduced game images from 739 KB to 289 KB with little visible difference.                                                                                 |

@@ -279,7 +279,6 @@ export const texturecraft: AppGuide = {
     },
     {
       name: "Substance 3D Painter",
-      love: "**Painting directly on the model.**",
     },
   ],
 };

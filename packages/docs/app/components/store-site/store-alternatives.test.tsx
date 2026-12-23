@@ -196,14 +196,19 @@ it("keeps app links and visible switching advice in the generated guides", async
     pages.filter(({ path }) => path.endsWith("/alternatives/photoshop/")),
   ).toHaveLength(DOCS_LOCALES.length);
   expect(new Set(pages.map(({ path }) => path)).size).toBe(pages.length);
-  // oracle-change: No guide has a product with a single report any more, so this checks the wording directly.
+  // oracle-change: Markdown hides report totals below 20, just like the feedback panel.
   const reports = (count: number) =>
     feedbackMarkdown({
       name: "Example",
       sources: [{ label: "Reddit", counts: [count, 0, 0], href: "" }],
     });
-  expect(reports(1)).toContain(" · 1 report · ");
-  expect(reports(2)).toContain(" · 2 reports · ");
+  for (const n of [1, 2, 19]) {
+    expect(reports(n)).not.toMatch(/\d+ reports?/);
+    expect(reports(n)).toContain("Not yet graded");
+  }
+  expect(reports(20)).toContain(" · 20 reports · ");
+  for (const { markdown } of pages)
+    expect(markdown).not.toMatch(/Scored reports · 1?\d\b/);
   expect(buildAlternativesPages("false")).toEqual([]);
 });
 
