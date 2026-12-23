@@ -257,7 +257,6 @@ export const freecad: AppGuide = {
           href: "https://news.ycombinator.com/item?id=40436417",
         },
       ],
-      href: "https://news.ycombinator.com/item?id=46792229",
     },
     {
       name: "FreeCAD",
@@ -285,7 +284,6 @@ export const freecad: AppGuide = {
           href: "https://news.ycombinator.com/item?id=46344879",
         },
       ],
-      href: "https://news.ycombinator.com/item?id=46341391",
     },
   ],
 };
