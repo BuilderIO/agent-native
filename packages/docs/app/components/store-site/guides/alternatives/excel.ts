@@ -25,16 +25,30 @@ export const excelAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "You probably know Excel already, so **there’s nothing to relearn and nobody to convince**. Some people do find that Copilot prompts and the push to save in OneDrive get in the way.",
+        "If your team already works in Excel, **there’s nothing to relearn and nobody to convince**.",
       good: [
         "**It’s the only app here with macros, Power Query and live editing together.** Power Query pulls in and cleans data for you, macros run your buttons, and several people can type in one workbook at once.",
         "**Some people stay for big, complicated workbooks.** A few say other spreadsheet apps slowed down or crashed on files like theirs.",
         "**It goes where you go.** There’s an Excel for Windows, Mac, the web and your phone.",
       ],
       bad: [
-        "**Crashes and lost work come up often.** Some describe losing hours, so check that AutoSave or AutoRecover is on.",
-        "**Most plans keep charging you.** Microsoft 365 Personal is $9.99 a month. The free web version leaves out the desktop app.",
-        "**The Mac and phone versions let some people down.** They describe missing features and slower work than on Windows.",
+        "**Excel can change your codes.** When we typed MAR1 in Excel for Mac, it became March 1. The code 00123 lost its first two zeros.",
+        "**The desktop app costs money.** Microsoft 365 Personal is $9.99 a month. You can use Excel on the web for free.",
+        "**Check Windows macros on a Mac.** One Excel user says a workbook that ran on Windows opened on the Mac without running its macros or showing an error.",
+      ],
+      quotes: [
+        {
+          kind: "good",
+          text: "I myself use it for low-stakes tasks such as personal budgeting and quick analysis to validate my assumptions on tabular data.",
+          source: "Hacker News, 2023",
+          url: "https://news.ycombinator.com/item?id=37452416",
+        },
+        {
+          kind: "bad",
+          text: "A workbook that runs perfectly on Windows will open on Mac and just do nothing, with no error.",
+          source: "Hacker News, 2026",
+          url: "https://news.ycombinator.com/item?id=47322931",
+        },
       ],
       link: [
         "Visit Microsoft Excel",
@@ -42,44 +56,12 @@ export const excelAlternatives: AlternativesGuide = {
       ],
       questions: [
         {
-          q: "Can you get your work back after Excel crashes?",
-          a: "Often, yes. Open Excel again and it lists the files it recovered, as they were when last saved automatically. You can lose whatever you did after that. With Microsoft 365, AutoSave keeps saving as you work, but only if the file is in OneDrive or SharePoint.",
-          sources: [
-            [
-              "Microsoft on recovering files",
-              "https://support.microsoft.com/en-us/office/recover-your-office-files-dc901de2-acae-47f2-9175-fb5a91e9b3c8",
-            ],
-            [
-              "Microsoft on AutoSave and AutoRecover",
-              "https://support.microsoft.com/en-us/office/help-protect-your-files-in-case-of-a-crash-551c29b1-6a4b-4415-a3ff-a80415b92f99",
-            ],
-          ],
-        },
-        {
-          q: "How do you stop Excel turning codes into dates?",
-          a: "In Microsoft 365 or Excel 2024 on Windows, go to File, Options, Data and turn off the date option under Automatic Data Conversion. On a Mac it’s in Preferences, under Edit. That covers codes like MAR1. Codes with a dash or a space, such as JAN-1, may still turn into dates, so format those cells as text first.",
-          sources: [
-            [
-              "Microsoft on automatic data conversion",
-              "https://support.microsoft.com/en-us/excel/set-automatic-data-conversions",
-            ],
-          ],
-        },
-        {
-          q: "Is free Excel on the web enough?",
-          a: "For everyday sheets, it may be. Excel is free in your browser. If your workbook uses macros, the web version keeps them in the file but can’t run them.",
+          q: "Can I use Excel for free?",
+          a: "Yes. Excel is free in your browser. Microsoft 365 Personal includes the desktop app for $9.99 a month.",
           sources: [
             [
               "Microsoft’s plans and prices",
               "https://www.microsoft.com/en-us/microsoft-365/buy/compare-all-microsoft-365-products",
-            ],
-            [
-              "Microsoft on Excel in the browser",
-              "https://support.microsoft.com/en-us/office/differences-between-using-a-workbook-in-the-browser-and-in-excel-f0dc28ed-b85d-4e1d-be6d-5878005db3b6",
-            ],
-            [
-              "Microsoft on macros on the web",
-              "https://support.microsoft.com/en-us/office/work-with-vba-macros-in-excel-for-the-web-98784ad0-898c-43aa-a1da-4f0fb5014343",
             ],
           ],
         },
@@ -95,31 +77,37 @@ export const excelAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/excel/dash-gridcraft.webp",
           alt: "The same Project Planner file open in GridCraft",
           caption:
-            "The same Excel file opened in **GridCraft**, with its bars and legend in place. Striped bars are filled in solid, and some narrow columns show # instead of the period number.",
+            "The same Excel file opened in **GridCraft’s web version**, with its bars and legend in place. Striped bars are filled in solid, and some narrow columns show # instead of the period number.",
         },
         {
           src: "/store-preview/guides/excel/gridcraft-dashboard.webp",
           alt: "A sales dashboard with charts and data bars open in GridCraft",
           caption:
-            "A sales dashboard in **GridCraft**: three charts, data bars and growth arrows on one sheet. The bold and italic text shows as plain here.",
+            "This sales dashboard in **GridCraft’s web version** has three charts, data bars and growth arrows on one sheet. The bold and italic text shows as plain here.",
         },
       ],
       review: {
         intro:
-          "Open GridCraft and **your hands already know where to go**, because the tabs, ribbon and formula bar sit where Excel puts them. It’s only months old, though, so keep a backup of anything that matters.",
+          "**GridCraft puts the ribbon above the formula bar and the sheet tabs at the bottom**, just like Excel. Our Store installs the web version, which runs on your computer. We used it for the file test and the separate Mac app for speed.",
         good: [
-          "**It goes well past the basics.** Flash Fill and Forecast Sheet are here, and so are PivotTables, with some limits.",
-          "**Its files open in Excel.** Excel opened every workbook we saved from GridCraft without a repair message. Nearly half looked different there, though, so check even a plain table.",
+          "**It goes well past the basics.** Our PivotTable in GridCraft’s Mac app matched Excel’s totals. GridCraft’s documentation also lists Flash Fill and Forecast Sheet.",
+          "**Excel opened every copy we saved from GridCraft’s web version** without a repair message. Nearly half looked different there, though, so check even a plain table.",
           "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",
         ],
         bad: [
-          "**It can change a workbook someone designed.** Some charts come out differently, custom table colors can disappear for good, and some cells can turn black in Excel. Text can vanish too, if part of a cell had its own color. It happened to the state names in a census table we saved.",
-          "**Pictures inside cells and some PivotTables can break when it saves.**",
-          "**Some reported bugs can cost you work.** Deleting rows while a filter is on also deletes the hidden ones, so clear the filter first. One person lost work when GridCraft closed without asking to save.",
+          "**It can change a workbook someone designed.** Some charts come out differently, custom table colors can disappear for good, and some cells can turn black in Excel. In a census table we saved in the web version, the state names turned white on white. The names were still in the cells.",
+          "**People report broken pictures and PivotTables after saving.** Check pictures placed inside cells and make sure your PivotTable still has all its fields.",
+          "**Some reported bugs can cost you work.** Deleting rows while a filter is on also deletes the hidden ones, so clear the filter first. One person lost work when an earlier version, 0.9.0, closed without asking to save.",
           "**Saving can be awkward.** People say it keeps asking them to save CSV files. In GridCraft’s own Mac app, Save As can also leave out XLSX or close the app. The version in our Store does save XLSX.",
           "**There are no Excel macros, Power Query or live co-editing.** If your team works in one file together, this isn’t the app for it.",
         ],
         quotes: [
+          {
+            kind: "good",
+            text: "I used gridcraft and it worked incredibly well for my needs.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=50662657",
+          },
           {
             kind: "bad",
             text: "i can't save the file, i've tried save as then save it to my Desktop and still doesn't work at all",
@@ -142,7 +130,7 @@ export const excelAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will my own fonts show up in GridCraft?",
-            a: "Maybe not yet. People on Windows, Mac and Linux say the font list shows only a short set of common fonts, however many they’ve installed. If your workbook uses a company font, try a copy first.",
+            a: "Maybe not yet. People on Windows and Linux say the font list shows only a short set of common fonts, however many they’ve installed. If your workbook uses a company font, try a copy first.",
             sources: [
               [
                 "The Windows report",
@@ -212,10 +200,10 @@ export const excelAlternatives: AlternativesGuide = {
         good: [
           "**You get a whole office suite for free,** with a word processor and slides beside the spreadsheet.",
           "**It’s the only free app here that can run Excel macros,** though not all of them.",
-          "**It’s less eager to make dates.** Type a part number like 1-2 and it stays 1-2. Every other app here turned it into a date.",
+          "**It’s less eager to make dates.** When a script entered the part number 1-2 in Calc, it stayed as text. The other apps treated it as a date.",
         ],
         bad: [
-          "**Sending files back to Excel is the risk.** Excel asked to repair nearly a third of the workbooks we saved from it, so open your copy there before you send it.",
+          "**Sending files back to Excel is the risk.** Excel asked to repair nearly a third of the workbooks a script saved in Calc, so open your copy there before you send it.",
           "**Large sheets can slow it down.** One person reports crashes when working with many rows.",
           "**Some newer charts don’t work.** A Pareto chart stayed blank in our test, and a funnel chart came out slanted.",
         ],
@@ -246,7 +234,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "Do Excel macros really run in LibreOffice Calc?",
-            a: "Some do. LibreOffice supports part of Excel’s macro language, but it blocks most macros until you set Macro Security to Medium in its Security settings. After that it asks before running one, so say yes only for files you trust. When we changed and saved a workbook in LibreOffice with a script, the macros were still there, but LibreOffice had rewritten that part of the file. We haven’t checked that they still run in Excel, so keep the original.",
+            a: "Some do. LibreOffice’s documentation says it supports part of Excel’s macro language. Your security settings determine which macros can run. When we changed and saved a workbook in LibreOffice with a script, the macros were still there, but LibreOffice had rewritten that part of the file. We haven’t checked that they still run in Excel, so keep the original.",
             sources: [
               [
                 "LibreOffice on Microsoft Office files",
@@ -302,12 +290,12 @@ export const excelAlternatives: AlternativesGuide = {
         intro:
           "The ribbon in GenOffice Sheets is close to Excel’s, so **you won’t hunt for much**, and an AI agent sits beside the sheet. It’s only months old, so keep a backup.",
         good: [
-          "**Files that go back to Excel are its strong point.** Nearly all the copies we saved looked right in Excel, though Excel asked to repair one. Check your first few.",
-          "**It leaves macros in the file.** It can’t run them, but they were still there in the copies we saved.",
+          "**Files that go back to Excel are its strong point.** Nearly all the copies saved with GenOffice’s command-line tool looked right in Excel, though Excel asked to repair one. Try a copy first if you save from the app’s window.",
+          "**Its command-line tool kept the macros** in the files we saved. GenOffice Sheets can’t run them.",
           "**It’s careful with codes in a CSV file.** 1-2 stayed as it was, and 00123 kept its zeros. Typing them is different: 1-2 becomes a date and 00123 loses its zeros.",
         ],
         bad: [
-          "**A designed workbook can be hard to read on screen.** Every designed template we opened had black areas, often hiding the text, though the colors stayed in the files we saved.",
+          "**A designed workbook can be hard to read on screen.** Every designed template we opened had black areas, often hiding the text, though the colors stayed in the copies we saved with its command-line tool.",
           "**It can’t run macros, refresh Power Query or let several people edit at once.** In December 2026 its team said live editing together wasn’t on the roadmap.",
         ],
         quotes: [
@@ -370,7 +358,7 @@ export const excelAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/univer/univer-sales.webp",
           alt: "A sales list in Univer Sheets with orange data bars, and three formulas beside it",
           caption:
-            "A sales list in **Univer Sheets**, with orange data bars and three formulas beside it.",
+            "A script put this sales list into **Univer Sheets** and added the orange data bars. The free version can’t open the Excel workbook.",
         },
       ],
       review: {
@@ -381,8 +369,8 @@ export const excelAlternatives: AlternativesGuide = {
           "**Everyday tools are built in.** Formulas, sorting and filtering work from the start, and a free mod adds a simple PivotTable-style summary.",
         ],
         bad: [
-          "**It’s not for opening the workbook someone emailed you.** The open-source version can’t open or save Excel files, and it has no charts. Both need the paid version.",
-          "**Setting it up takes patience.** Developers have reported errors along the way and wished for better documentation.",
+          "**It’s not for opening the workbook someone emailed you.** Opening and saving Excel files and making charts require a paid Univer license in a finished product.",
+          "**Setting it up can take patience.** One developer found it hard to use and wanted better documentation.",
         ],
         quotes: [
           {
@@ -400,7 +388,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "What does the paid version of Univer add?",
-            a: "Excel files, charts, printing and live editing with other people. It starts at $99 a month. You can try all of it free while you’re building, with watermarks and up to three live editing connections. A live product needs the license only if it uses those paid parts.",
+            a: "Excel files, charts, printing and live editing with other people. It starts at $99 a month. You can try all of it free while you’re building, with up to three live editing connections and ten watermark-free exports a month. A live product needs the license only if it uses those paid parts.",
             sources: [["Univer’s prices", "https://univer.ai/pricing/"]],
           },
         ],
@@ -429,7 +417,7 @@ export const excelAlternatives: AlternativesGuide = {
       caption:
         "Out of the same 20 workbooks. “Looks right in the app too” sets the grade.",
     },
-    body: "**Plain tables fared best. No designed template passed in any of the free apps.** We changed a cell in each workbook and checked the saved copy in Excel.\n\n**Keep Excel for templates and check every file before you send it.** GenOffice Sheets’ command-line tool made the most faithful copies, but black areas could hide text in the app’s window. We haven’t tested saving from that window. Excel asked to repair some files we saved with a script in LibreOffice Calc, and Calc turned a count of units into dollars. Copies saved from GridCraft’s web version opened without a repair message, but charts could change and state names disappeared from a table.\n\nThe free version of Univer Sheets can’t open Excel files. Its maker sells that feature as part of the paid version.",
+    body: "**Plain tables fared best. No designed template passed in any of the free apps.** Where we could open a workbook, we changed a cell and checked the saved copy in Excel.\n\n**Keep Excel for templates and check every file before you send it.** GenOffice Sheets’ command-line tool made the most faithful copies, but black areas could hide text in its own window. We haven’t tested saving from that window. Excel asked to repair some copies a script saved in LibreOffice Calc, and Calc turned a count of units into dollars. Copies from GridCraft’s web version opened without a repair message, but charts could change and state names turned invisible in a table.\n\nThe free version of Univer Sheets can’t open Excel files. Its maker sells that feature as part of the paid version.",
     evidence: {
       label: "What Univer’s paid version adds",
       href: "https://univer.ai/pricing/",

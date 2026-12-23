@@ -8,7 +8,7 @@ export const univer: AppGuide = {
   path: "/apps/reviews/univer/",
   title: "Univer Sheets review: a free spreadsheet for your own app",
   description:
-    "Univer Sheets is a free, open-source spreadsheet that developers can put inside their own apps. See what it does well, what costs extra and who should stay with Excel.",
+    "Univer Sheets puts a spreadsheet inside your web app for free. Keep Excel for workbooks you exchange with colleagues, or budget for Univer’s commercial license.",
   edition:
     "Reviewed December 2026 · Univer Sheets 1.6.3 in a browser · Compared with Microsoft Excel",
   intro:
@@ -18,16 +18,16 @@ export const univer: AppGuide = {
     "Univer Sheets puts a working spreadsheet inside your own web app, free for commercial use. As a replacement for Excel on your desk, it leaves out too much.",
   verdict: {
     intro:
-      "Univer Sheets is **a good find if you’re building an app that needs a spreadsheet in it**. If you just want to open and edit workbooks, choose something else.",
+      "**Choose Univer Sheets if you’re building a spreadsheet into your own app.** A customer can change a quantity in a quote and see the deposit update beside it. If you need to edit a workbook someone sent you, the free version won’t open it.",
     good: [
-      "**It works inside your own page.** In our sample quote form, changing a quantity in the sheet updated the total and deposit beside it.",
-      "**It got our sums right.** Every formula we tried gave the correct answer, including newer ones such as XLOOKUP and FILTER.",
-      "**Deleting filtered rows left the hidden ones alone.** In our short sales list, every hidden row was still there afterward.",
+      "**It works inside your own page.** A script changed a quantity in our sample order form, and the total and deposit updated outside the sheet.",
+      "**Familiar Excel formulas work.** A script entered nine formulas in the browser, including XLOOKUP and FILTER. All nine gave the right answer.",
+      "**Deleting filtered rows left the hidden ones alone.** When a script deleted the visible sales in the browser, the other regions’ rows stayed in place.",
       "**The core is free, even in a product you sell.** That covers formulas, sorting, filtering, comments and color rules.",
     ],
     bad: [
-      "**It can’t open or save Excel files for free.** That’s part of the commercial version, from $99 a month.",
-      "**Charts and PivotTables cost extra too.** So do printing, version history and several people editing at once.",
+      "**You need a paid license to open and save Excel files in a finished product.** Univer’s commercial plans start at $99 a month.",
+      "**Charts and PivotTables cost extra too.** Univer also lists printing, version history and live editing as paid features.",
       "**You need to write code to get the most from it.** One developer who uses it calls it very powerful but hard to set up, with too little documentation.",
       "**Saving is your job.** Univer Sheets doesn’t store anything until a developer adds that. The version in our Store does save your sheet, but only on that computer.",
     ],
@@ -42,7 +42,8 @@ export const univer: AppGuide = {
     {
       src: "/store-preview/guides/google-sheets/class-data-univer.webp",
       alt: "Google’s sample class list in Univer Sheets",
-      caption: "Google’s sample class list in **Univer Sheets**.",
+      caption:
+        "A script copied the values from Google’s sample class list into **Univer Sheets**. The free version couldn’t open the downloaded workbook.",
       credit: {
         text: "Google’s sample sheet",
         href: "https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit",
@@ -67,7 +68,7 @@ export const univer: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, and this is the reason to choose it. We made a quote page for an imaginary furniture shop and put Univer Sheets in the middle, with its toolbar hidden. Then a script clicked into the sheet and changed the chairs from 6 to 8, as someone filling in the quote might. **The quote total went from $3,140 to $3,510, and the deposit beside it followed.** Your customer gets a real spreadsheet, and never has to leave your page.",
+            "Yes. You can hide the toolbar and let customers edit an order without leaving your page. In our sample furniture shop, a script changed the order from six chairs to eight. **The total beside the sheet went from $3,140 to $3,510 and the deposit rose to $1,053.**",
           ],
         },
         {
@@ -92,7 +93,7 @@ export const univer: AppGuide = {
         },
         {
           text: [
-            "You’ll need a developer for this. It also makes a page heavier: the code for ours was about 2.7 MB to download, so load it only where people need it. **Plan for saving from the start.** When the script reloaded the page, the change was gone, because we hadn’t written the part that stores it.",
+            "**Your developer needs to save the order too.** Without that code, reloading our page put the order back to six chairs.",
           ],
         },
       ],
@@ -163,7 +164,7 @@ export const univer: AppGuide = {
       blocks: [
         {
           text: [
-            "Most of what makes Excel useful in an office. **Excel files, charts, PivotTables, printing, version history and live editing are all in the commercial version.** It starts at $99 a month, or $1,000 a year. The price depends on how many people edit together and how many files you export, not on how many people use your app. Developers can try those tools for free while they build, with watermarks and up to three live connections. For a simple summary without paying, our Store has a free mod called Quick pivot. It makes a one-time copy, so run it again when your numbers change.",
+            "Univer lists **Excel files, charts, PivotTables, printing, version history and live editing** as commercial features. It starts at $99 a month, or $1,000 a year. The price depends on how many people edit together and how many files you export, not on how many people use your app. Developers can try those tools for free while they build, with up to three live connections and ten watermark-free exports a month. For a simple summary without paying, our Store has a free mod called Quick pivot. It makes a one-time copy, so run it again when your numbers change.",
           ],
         },
       ],
@@ -181,7 +182,7 @@ export const univer: AppGuide = {
   ],
   compatibility: {
     heading: "Can Univer Sheets open an Excel workbook?",
-    body: "Not in the free version. **It can’t open an XLSX file or save one**, so you can’t edit someone’s workbook and send it back. That’s why it scores 0 of 20: we never got as far as testing the workbooks we used for the other apps. The commercial version can open Excel files, but we haven’t tried it. We used code to put the data into Univer Sheets for the pictures on this page. To move a small sheet over for free, you’d copy the cells and check the result. To open a whole workbook of your own, LibreOffice Calc, GenOffice Sheets and GridCraft are free. Keep Excel for designed workbooks and files you send back and forth.",
+    body: "Not in the free version. **It can’t open an XLSX file or save one**, so you can’t edit someone’s workbook and send it back. Univer lists Excel import and export under its commercial license. We haven’t tried the paid version. To move a small sheet over for free, you’d copy the cells and check the result. To open a whole workbook of your own, LibreOffice Calc, GenOffice Sheets and GridCraft are free. Keep Excel for designed workbooks and files you send back and forth.",
     evidence: {
       label: "See what’s in each version",
       href: "https://univer.ai/pricing/",
@@ -190,10 +191,10 @@ export const univer: AppGuide = {
   takeaway:
     "**Choose Univer Sheets if you’re building an app and people need to work with rows and numbers in it.** A quote form, a price list or an order sheet are good fits. Budget for the commercial version if they’ll expect charts or Excel files.\n\n**Stay with Excel if you just need a spreadsheet.** With the free version, you couldn’t open the workbook a colleague emails you. If you want to stop paying for Excel, start with our guide to Excel alternatives instead.",
   feedback:
-    "Univer Sheets doesn’t have a user feedback grade. We leave bug reports out of that grade for every app, because people file them only when something is wrong.",
+    "We leave bug reports out of the user feedback grade for every app.",
   method: [
     [
-      "We used Univer Sheets 1.6.3 in December 2026, the release our Store uses, in a copy we built from its free packages. A script ran it in a browser, clicking and typing as a person would. On a made-up sales list of 24 rows, it typed formulas, sorted, filtered, deleted filtered rows, added data bars and started a comment. It also opened every menu to look for charts and for a way to open or save a file. We built a small quote page around the spreadsheet too. We didn’t test the commercial version, large sheets, phones or the Quick pivot mod. What we say about the commercial version, prices, macros and repeat data cleanup comes from Univer’s website and documentation. The Quick pivot details come from the mod’s own notes, the phone problem from a public bug report, and how the Store version saves from its Store listing.",
+      "We used Univer Sheets 1.6.3 in December 2026, the release our Store uses, in a copy we built from its free packages. A script ran it in a browser, clicking and typing as a person would. On a made-up sales list of 24 rows, it typed formulas, sorted, filtered, deleted filtered rows, added data bars and started a comment. It also opened every menu to look for charts and for a way to open or save a file. We built a small quote page around the spreadsheet too. We didn’t test the commercial version, large sheets, phones or the Quick pivot mod. What we say about the commercial version, prices, macros and repeat data cleanup comes from Univer’s website and documentation. The Quick pivot details come from the mod’s own notes, the phone problem from a public bug report, and how the Store version saves from its Store listing. The free version couldn’t open any of the 20 Excel workbooks. For the pictures, a script put the data into Univer Sheets. The class list illustrates the interface only. We didn’t move it back to Google Sheets.",
     ],
   ],
   original: "excel",
@@ -237,7 +238,7 @@ export const univer: AppGuide = {
     ],
     [
       "Does Univer Sheets work on a phone?",
-      "**We haven’t tried it, so test it before you count on it.** Univer has a version of its controls for phones. An open bug report about version 1.0.4 says its cell menu left out Copy, Cut and Paste.",
+      "**We haven’t tried it, so test it before you count on it.** Univer has a version of its controls for phones. A report about version 1.0.4 says that in a browser set to phone size, the cell menu left out Copy, Cut and Paste.",
       "The report about phones",
       "https://github.com/dream-num/univer/issues/8623",
     ],

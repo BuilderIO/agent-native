@@ -8,7 +8,7 @@ const sample = {
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleSheetsAlternatives: AlternativesGuide = {
   slug: "google-sheets",
-  lead: "Google Sheets is already free, so the reason to leave is rarely the price. More often you want your files on your own computer, or a spreadsheet you can change. We compared it with **GridCraft** and **Univer Sheets** to see what you’d gain, and what your team would lose.",
+  lead: "Google Sheets lets a team edit one spreadsheet from a single link. What happens to your formulas and the people you share with if you move to a file on your computer in **GridCraft**, or build **Univer Sheets** into your own app?",
   overview:
     "**Neither replaces Google Sheets for a team that edits together.** GridCraft suits the spreadsheets only you use. Univer Sheets is for developers who want a spreadsheet inside their own app.",
   original: {
@@ -27,14 +27,14 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       intro:
         "Google Sheets opens in a browser tab and saves as you type, so **there’s nothing to install and no file to email around**. It’s at its best when several people share one sheet.",
       good: [
-        "**Working together is easy.** Everyone’s edits appear as they type, and you choose who can edit, comment or only view.",
+        "**One link keeps everyone on the same sheet.** Google lets you choose who can edit, comment or only view, and shows changes as people type.",
         "**You can undo last week’s mistake.** Version history keeps earlier copies of the sheet, and you can bring one back.",
         "**It’s free on almost any device.** All you need is a Google account. Your sheets share its 15 GB of free storage with Gmail and Google Photos.",
       ],
       bad: [
         "**Big sheets can get slow.** Some people notice delays when formulas pull in data from other files.",
         "**Working offline takes some setup.** You need Chrome or Microsoft Edge and an extension from Google, and it won’t work in a private window.",
-        "**The AI costs extra, and people are split on it.** Gemini, Google’s AI, usually needs a paid plan. Some say it writes good formulas, and others say it gets things wrong.",
+        "**Some AI features cost extra.** Google reserves some Gemini tools for paid plans. Check the answers before you use them.",
       ],
       quotes: [
         {
@@ -69,12 +69,8 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Why is my Google Sheet so slow?",
-          a: "Large sheets can slow down, especially when formulas such as IMPORTRANGE pull in data from other files. Try moving old rows to another file, and pasting finished results as plain values so they stop recalculating. Google’s limit is 20 million cells or 100 MB, and people describe slow sheets well below that.",
+          a: "Large sheets can slow down, especially when formulas such as IMPORTRANGE pull in data from other files. Try moving old rows to another file, and pasting finished results as plain values so they stop recalculating.",
           sources: [
-            [
-              "Google’s file size limits",
-              "https://support.google.com/drive/answer/37603?hl=en",
-            ],
             [
               "How IMPORTRANGE works",
               "https://support.google.com/docs/answer/3093340?hl=en",
@@ -93,7 +89,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         },
         {
           q: "Does Google use what’s in your spreadsheets?",
-          a: "Not for ads, according to Google. It also says it doesn’t use your private content to train Gemini or its other main AI models. It does process your files to run the service, such as checking for viruses and letting you search them.",
+          a: "Google says it processes files to run services such as search and virus checks and doesn’t use the contents of your sheets for ads.",
           sources: [
             [
               "Google on privacy in Docs and Sheets",
@@ -107,7 +103,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
   apps: {
     gridcraft: {
       intro:
-        "A free, open-source spreadsheet that **keeps your files on your own computer** and looks a lot like Excel.",
+        "Get installs **GridCraft’s web version**, but we checked the PivotTable in its Mac app and formulas with its command-line tool.",
       slides: [
         {
           src: "/store-preview/guides/google-sheets/class-data-gridcraft.webp",
@@ -119,18 +115,24 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "GridCraft feels like Excel, with tabs and a ribbon across the top, so expect to hunt for a few things at first. **Each spreadsheet is a file you keep**, not a page you visit. It first came out in October 2026, so back up anything that matters.",
+          "GridCraft is a free, open-source spreadsheet that runs on your computer. The ribbon sits above the formula bar, as it does in Excel. **Save downloads a copy.** Anyone still using the Google Sheets link will see the original.",
         good: [
           "**Your files stay with you.** They’re ordinary Excel files on your own computer, so you can copy them, back them up or open them in Excel.",
-          "**Simple formulas carry on working.** In our test, SUM and a FILTER with one condition updated as they should.",
-          "**There’s plenty in it.** A simple PivotTable we made gave the right totals, though people report that some lose fields when saved. Its documentation also lists charts and Flash Fill, which spots a pattern and fills in the rest. You can also add a mod, a small add-on that changes the app, or have an AI agent build what’s missing.",
+          "**Simple formulas can keep working.** In a workbook we made to match a Google Sheets download, GridCraft’s command-line tool recalculated SUM and a FILTER with one condition correctly.",
+          "**You can sum up sales by region or month.** A PivotTable in GridCraft’s separate Mac app matched Excel’s totals. Check the saved copy, because people report that some PivotTables lose fields.",
         ],
         bad: [
-          "**Some Google formulas freeze or give a wrong answer, with no warning.** In our test files, QUERY, ARRAYFORMULA and SPLIT kept their old results after we changed a number. A FILTER with two conditions ignored the second and gave the wrong total.",
-          "**Nobody can work in it with you.** There’s no live editing, so you’re back to sending copies around.",
-          "**You have to save it yourself, and there’s no version history.** The AutoSave switch starts off, so turn it on. It does nothing until you’ve saved the sheet as an Excel file. To go back to last week, you need a copy you kept.",
+          "**A total can look right and still be wrong.** In our sample files, GridCraft’s command-line tool kept old results for QUERY, ARRAYFORMULA and SPLIT after a value changed. A FILTER with two conditions ignored the second and returned the wrong total without a warning.",
+          "**You can’t edit together live.** If two people change separate copies, someone has to combine their edits.",
+          "**You lose Google’s version history.** Save a copy before making big changes so you have a way back.",
         ],
         quotes: [
+          {
+            kind: "good",
+            text: "I used gridcraft and it worked incredibly well for my needs.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=50662657",
+          },
           {
             kind: "bad",
             text: "i can't save the file, i've tried save as then save it to my Desktop and still doesn't work at all",
@@ -141,7 +143,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What happens to QUERY and IMPORTRANGE formulas in GridCraft?",
-            a: "They keep Google’s last result and stop updating. Rewrite Google-only formulas or paste the results as plain values so nobody mistakes them for live ones. **Check FILTER and SORT too.** In a test with GridCraft’s command-line tool, filtering on two conditions gave the wrong total and sorting from high to low gave an error. We tested QUERY with GridCraft’s command-line tool too, but relied on GridCraft’s documentation for IMPORTRANGE.",
+            a: "GridCraft’s command-line tool kept the old QUERY result in our sample workbook. GridCraft’s documentation says to expect the same for IMPORTRANGE. Rewrite any formulas that need to update. **Check FILTER and SORT too.** In the same tool, filtering on two conditions gave the wrong total and sorting from high to low gave an error.",
             sources: [
               [
                 "GridCraft on files from Google Sheets",
@@ -155,7 +157,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           },
           {
             q: "How do you move a Google Sheet to GridCraft?",
-            a: "In Google Sheets, choose File, then Download, then Microsoft Excel, and open that file in GridCraft. Google’s sample class list came across this way with its rows, columns and frozen heading in place. One person on Windows saw an error about a Google feature and said some formulas didn’t load, so compare the totals before you delete anything.",
+            a: "In Google Sheets, choose File, then Download, then Microsoft Excel, and open that file in GridCraft. In GridCraft’s web version, Google’s sample class list kept its rows, columns and frozen heading. One Windows user reported missing formulas, so check the totals and keep the original.",
             sources: [
               [
                 "Google on downloading a sheet",
@@ -189,23 +191,24 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         "A free, open-source spreadsheet that **developers can put inside their own web apps**.",
       slides: [
         {
-          src: "/store-preview/guides/univer/univer-sales.webp",
-          alt: "A sales list in Univer Sheets with orange data bars, and three formulas beside it",
+          src: "/store-preview/guides/google-sheets/class-data-univer.webp",
+          alt: "The same class list recreated in Univer Sheets from Google’s sample data",
           caption:
-            "A sales list in **Univer Sheets**, with orange data bars and three formulas beside it.",
+            "A script copied the values into **Univer Sheets** to show the same class list. The free version can’t open the Excel file that Google Sheets downloads.",
+          credit: sample,
         },
       ],
       review: {
         intro:
           "Univer Sheets is **mostly for developers building their own product**. The version in our Store runs as an app of its own: a clean spreadsheet with a short menu and one row of tools.",
         good: [
-          "**You can shape it around your own product.** Write a plugin, add a mod or change the source.",
-          "**Everyday tools are free.** The version in our Store comes with formulas, sorting, filtering and comments, and a free mod adds a simple PivotTable-style summary.",
+          "**You can shape it around your own product.** Write a plugin, change the source or add a mod, a small extension from our Store.",
+          "**Everyday tools are free.** The version in our Store comes with formulas, sorting, filtering and comments, and the free Quick pivot mod makes a one-time summary by group. Run it again when the numbers change.",
         ],
         bad: [
           "**Working together costs money.** Live editing and version history are both in the paid version, which starts at $99 a month.",
-          "**You can’t open your downloaded Google Sheets in it.** The open-source version doesn’t read Excel files, and it has no charts. Both need the paid version.",
-          "**Setting it up takes patience.** Developers have reported errors along the way and wished for better documentation.",
+          "**You can’t open a Google Sheet downloaded as an Excel workbook for free.** Excel import and export require a paid Univer license in a finished product. Charts cost extra too.",
+          "**Setting it up can take patience.** One developer found it hard to use and wanted better documentation.",
         ],
         quotes: [
           {
@@ -234,7 +237,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           },
           {
             q: "Can you try Univer’s live editing before paying?",
-            a: "Yes. While you’re building, it’s free for up to three live editing connections, with watermarks. Once your product is live, using it needs a license.",
+            a: "Yes. While you’re building, you can try up to three live editing connections and export ten files a month without a watermark. Once your product is live, using it needs a license.",
             sources: [["Univer’s prices", "https://univer.ai/pricing/"]],
           },
         ],
