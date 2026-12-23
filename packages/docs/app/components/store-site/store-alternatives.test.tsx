@@ -293,7 +293,7 @@ it.each([
         : 'href="/download/#store=app/' + app + '"',
     );
     // oracle-change: Use the editor showing the same file readers can download.
-    expect(html).toContain('src="' + page.shot.src);
+    expect(html).toContain('src="' + page.shot?.src);
     for (const content of [html, markdown]) {
       expect(content).toContain(source);
       expect(content).toContain(mod);
