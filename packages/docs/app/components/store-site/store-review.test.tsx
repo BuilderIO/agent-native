@@ -80,10 +80,8 @@ it.each(reviews)(
     // oracle-change: A review can have no picture we may show, and then its heading has none.
     expect(header?.includes("aspect-[8/5]")).toBe(windows.length > 0);
     for (const src of windows) expect(header).toContain(src);
-    if (windows[0]) {
-      const hero = html
-        .split(">")
-        .find((tag) => tag.includes(`src="${windows[0]}"`));
+    for (const src of windows.slice(0, 1)) {
+      const hero = html.split(">").find((tag) => tag.includes(`src="${src}"`));
       expect(hero).toContain('loading="eager"');
       expect(hero).toContain('decoding="async"');
     }

@@ -50,14 +50,12 @@ it.each(mods.filter(hasModDetail))(
     );
     const heroes = container.querySelectorAll('article a img[loading="eager"]');
     // oracle-change: Merge shades keeps the instructions without a gallery.
-    if (mod.id === "svgedit-merge-shades") {
-      expect(heroes).toHaveLength(0);
-      expect(
-        screen.getByText(/Choose Merge shades from the SVG-Edit menu/),
-      ).toBeTruthy();
-    } else {
-      expect(heroes).toHaveLength(modDetail(mod)?.before ? 2 : 1);
-    }
+    const bare = mod.id === "svgedit-merge-shades";
+    const pictures = modDetail(mod)?.before ? 2 : 1;
+    expect(heroes).toHaveLength(bare ? 0 : pictures);
+    expect(
+      screen.queryAllByText(/Choose Merge shades from the SVG-Edit menu/),
+    ).toHaveLength(bare ? 1 : 0);
     for (const hero of heroes) {
       expect(hero.getAttribute("decoding")).toBe("async");
       expect(hero.closest("a")?.getAttribute("href")).toBe(

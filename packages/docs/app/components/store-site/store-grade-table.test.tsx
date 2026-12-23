@@ -224,13 +224,14 @@ it("excludes incomplete Office release histories on guides and their reviews", (
         "Couldn’t check",
       );
       // oracle-change: Withholding Features also removes Overall, independent of release coverage.
-      if (originalScores.features === null) expect(product.overall).toBeNull();
-      else {
-        expect(display(product.overall)).toBe(score);
-        expect(Boolean(product.pending)).toBe(
+      const withheld = originalScores.features === null;
+      expect(product.overall === null ? null : display(product.overall)).toBe(
+        withheld ? null : score,
+      );
+      expect(withheld || Boolean(product.pending)).toBe(
+        withheld ||
           ["Microsoft OneNote", "Microsoft Outlook"].includes(guide.name),
-        );
-      }
+      );
       expect(
         originalValues({ ...originalScores, features: null }).overall,
       ).toBeNull();

@@ -59,18 +59,19 @@ describe("TemplateCard screenshots", () => {
   });
 
   it("has dark and light screenshots for every app in the catalog", () => {
-    for (const template of templates) {
-      if (template.slug === "clips") {
-        expect(template.screenshot).toEqual({
-          dark: "/store-preview/mods/clips-copy-chapters.webp",
-          light: "/store-preview/mods/clips-loop-selection.webp",
-        });
-      } else {
-        expect(template.screenshot.dark).toMatch(/^\/app-hero-screenshots\//);
-        expect(template.screenshot.light).toMatch(/^\/app-hero-screenshots\//);
-      }
-      expect(TEMPLATE_SCREENSHOTS[template.slug]).toEqual(template.screenshot);
+    const clips = templates.find((template) => template.slug === "clips");
+    expect(clips?.screenshot).toEqual({
+      dark: "/store-preview/mods/clips-copy-chapters.webp",
+      light: "/store-preview/mods/clips-loop-selection.webp",
+    });
+    for (const { slug, screenshot } of templates.filter(
+      (template) => template !== clips,
+    )) {
+      expect(screenshot.dark, slug).toMatch(/^\/app-hero-screenshots\//);
+      expect(screenshot.light, slug).toMatch(/^\/app-hero-screenshots\//);
     }
+    for (const { slug, screenshot } of templates)
+      expect(TEMPLATE_SCREENSHOTS[slug]).toEqual(screenshot);
   });
 });
 
