@@ -88,7 +88,7 @@ export const qcad: AppGuide = {
         },
       ],
       credit: [
-        "Our drawing, CC0.",
+        "Our drawing, CC0. ",
         {
           text: "QCAD project icons, CC BY 3.0",
           href: "https://creativecommons.org/licenses/by/3.0/",
@@ -113,7 +113,7 @@ export const qcad: AppGuide = {
         },
       ],
       credit: [
-        "Our drawing, CC0.",
+        "Our drawing, CC0. ",
         {
           text: "QCAD project icons, CC BY 3.0",
           href: "https://creativecommons.org/licenses/by/3.0/",
@@ -138,7 +138,7 @@ export const qcad: AppGuide = {
         },
       ],
       credit: [
-        "Our drawing, CC0.",
+        "Our drawing, CC0. ",
         {
           text: "QCAD project icons, CC BY 3.0",
           href: "https://creativecommons.org/licenses/by/3.0/",

@@ -89,7 +89,7 @@ export const librecad: AppGuide = {
         },
       ],
       credit: [
-        "Our own drawing, CC0.",
+        "Our own drawing, CC0. ",
         {
           text: "LibreCAD’s guide to linked blocks",
           href: "https://docs.librecad.org/en/latest/guides/blocks.html",
@@ -155,7 +155,7 @@ export const librecad: AppGuide = {
           text: "CC BY-SA 3.0",
           href: "https://creativecommons.org/licenses/by-sa/3.0/",
         },
-        "Shown on white with two layer colors changed.",
+        " · Shown on white with two layer colors changed.",
       ],
     },
   ],
