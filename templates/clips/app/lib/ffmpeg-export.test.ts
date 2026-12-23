@@ -178,9 +178,13 @@ describe("exportConcat", () => {
     ]);
 
     const filter = lastExecArgs[lastExecArgs.indexOf("-filter_complex") + 1];
-    expect(filter).toContain("[0:v]trim=start=0:end=1,setpts=PTS-STARTPTS");
-    expect(filter).toContain("[0:v]trim=start=2:end=5,setpts=PTS-STARTPTS");
-    expect(filter).toContain("[0:a]atrim=start=2:end=5,asetpts=PTS-STARTPTS");
+    expect(filter).toContain(
+      "[0:v]trim=start=0:end=1,settb=AVTB,setpts=PTS-0/TB",
+    );
+    expect(filter).toContain(
+      "[0:v]trim=start=2:end=5,settb=AVTB,setpts=PTS-2/TB",
+    );
+    expect(filter).toContain("atrim=start=2:end=5,asetpts=PTS-2/TB");
     expect(filter).not.toContain("[1:v]trim");
     expect(filter).toContain("concat=n=3:v=1:a=1");
     expect(result.durationMs).toBe(7_000);

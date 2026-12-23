@@ -149,6 +149,20 @@ export function resetFfmpegInstance(): void {
   ffmpegLogListeners = [];
 }
 
+// Both tracks share the interval boundary, even if the first frame or
+// sample arrives later. Fill audio gaps so concat preserves that silence.
+function intervalFilters(range: KeptRange | null) {
+  const sync = "aresample=async=1:first_pts=0:min_hard_comp=0.05";
+  if (!range) return { video: "", audio: sync };
+  const start = range.startMs / 1000;
+  const end = range.endMs / 1000;
+  const bounds = `start=${start}:end=${end}`;
+  return {
+    video: `trim=${bounds},settb=AVTB,setpts=PTS-${start}/TB`,
+    audio: `${sync},apad=whole_dur=${end},atrim=${bounds},asetpts=PTS-${start}/TB`,
+  };
+}
+
 export async function exportMp4(
   recording: ExportRecording,
   editsJsonRaw: EditsJson | string | null | undefined,
@@ -220,14 +234,8 @@ export async function exportMp4(
       const filterParts: string[] = [];
       const concatInputs: string[] = [];
       kept.forEach((range, i) => {
-        const startSec = range.startMs / 1000;
-        const endSec = range.endMs / 1000;
-        filterParts.push(
-          `[0:v]trim=start=${startSec}:end=${endSec},setpts=PTS-STARTPTS[v${i}]`,
-        );
-        filterParts.push(
-          `[0:a]atrim=start=${startSec}:end=${endSec},asetpts=PTS-STARTPTS[a${i}]`,
-        );
+        const { video, audio } = intervalFilters(range);
+        filterParts.push(`[0:v]${video}[v${i}]`, `[0:a]${audio}[a${i}]`);
         concatInputs.push(`[v${i}][a${i}]`);
       });
       filterParts.push(
@@ -244,6 +252,8 @@ export async function exportMp4(
         "[outv]",
         "-map",
         "[outa]",
+        "-fps_mode",
+        "vfr",
         "-c:v",
         "libx264",
         "-preset",
@@ -507,16 +517,12 @@ export async function exportConcat(
     sources.forEach((_, i) => {
       for (const range of keptBySource[i] ?? [null]) {
         const piece = concatInputs.length;
-        const seconds = range
-          ? `start=${range.startMs / 1000}:end=${range.endMs / 1000}`
-          : null;
+        const { video, audio } = intervalFilters(range);
         filterParts.push(
-          `[${i}:v]${seconds ? `trim=${seconds},setpts=PTS-STARTPTS,` : ""}scale=${targetWidth}:${targetHeight}:force_original_aspect_ratio=decrease,pad=${targetWidth}:${targetHeight}:(ow-iw)/2:(oh-ih)/2,setsar=1,setpts=PTS-STARTPTS[v${piece}]`,
+          `[${i}:v]${video ? video + "," : ""}scale=${targetWidth}:${targetHeight}:force_original_aspect_ratio=decrease,pad=${targetWidth}:${targetHeight}:(ow-iw)/2:(oh-ih)/2,setsar=1[v${piece}]`,
         );
         if (includesAudio) {
-          filterParts.push(
-            `[${i}:a]${seconds ? `atrim=${seconds},` : ""}asetpts=PTS-STARTPTS[a${piece}]`,
-          );
+          filterParts.push(`[${i}:a]${audio}[a${piece}]`);
           concatInputs.push(`[v${piece}][a${piece}]`);
         } else {
           concatInputs.push(`[v${piece}]`);
