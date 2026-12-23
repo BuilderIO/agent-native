@@ -11,6 +11,16 @@ export const googleDocsAlternatives: AlternativesGuide = {
       "Google Docs is a free word processor in the browser, made for several people working on the same page.",
     slides: [
       {
+        src: "/store-preview/guides/google-docs/document-google-docs.webp",
+        alt: "A project plan open in Google Docs, with the toolbar above the page and a list of document tabs on the left",
+        caption:
+          "Google Docs with a sample project plan. The tabs on the left split one long document into parts. Picture by Google.",
+        source:
+          "https://workspaceupdates.googleblog.com/2024/10/tabs-in-google-docs.html",
+        width: 1200,
+        height: 675,
+      },
+      {
         src: "/store-preview/guides/google-docs/editor-google-docs.webp",
         alt: "A Google Docs page beside the choice between Pages and Pageless",
         caption:

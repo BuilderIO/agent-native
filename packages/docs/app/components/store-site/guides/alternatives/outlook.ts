@@ -59,6 +59,10 @@ export const outlookAlternatives: AlternativesGuide = {
           url: "https://bsky.app/profile/very-simple.com/post/3mg4c5f4wws2c",
         },
       ],
+      link: [
+        "Visit Outlook",
+        "https://www.microsoft.com/en-us/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook",
+      ],
       questions: [
         {
           q: "Is classic Outlook going away?",

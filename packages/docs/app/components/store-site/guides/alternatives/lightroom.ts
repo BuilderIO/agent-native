@@ -92,6 +92,10 @@ export const lightroomAlternatives: AlternativesGuide = {
           url: "https://bsky.app/profile/reckless.bsky.social/post/3ld2wyfutds2u",
         },
       ],
+      link: [
+        "Visit Adobe Lightroom",
+        "https://www.adobe.com/products/photoshop-lightroom.html",
+      ],
       questions: [
         {
           q: "What's the difference between Lightroom and Lightroom Classic?",

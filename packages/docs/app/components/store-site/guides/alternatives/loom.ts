@@ -67,6 +67,7 @@ export const loomAlternatives: AlternativesGuide = {
           url: "https://bsky.app/profile/superpixels.bsky.social/post/3ms6muisx3k2y",
         },
       ],
+      link: ["Visit Loom", "https://www.loom.com/"],
       questions: [
         {
           q: "Can I use Loom’s desktop app on the free plan?",

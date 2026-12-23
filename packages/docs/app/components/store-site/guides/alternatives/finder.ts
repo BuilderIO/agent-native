@@ -92,6 +92,10 @@ export const finderAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=45260959",
         },
       ],
+      link: [
+        "Read Apple’s Finder guide",
+        "https://support.apple.com/guide/mac-help/organize-your-files-in-the-finder-mchlp2605/mac",
+      ],
       questions: [
         {
           q: "Can Finder search only the folder you’re in?",
@@ -131,7 +135,7 @@ export const finderAlternatives: AlternativesGuide = {
       intro:
         "A free, open source file manager with two panes, tabs and a look inside ZIP files. Its Mac version is a first beta.",
       good: "**Jobs that take two Finder windows take one here.** Both folders sit side by side, and you can pull a single file out of a ZIP. Renaming a batch shows every new name before anything changes. It picks up the color tags you already use in Finder.",
-      bad: "**It can fail without telling you.** ZIPs it makes on a Mac leave out linked files, and programs inside them may not run afterward. Nothing on screen says so. An open bug report says unpacking has the same fault, so use Finder for software. It lists other actions that skip a file in silence, too.",
+      bad: "**Its ZIPs leave out linked files, and we saw no message.** An open bug report says unpacking does the same, and lists other actions that skip a file in silence.",
       slides: [
         {
           src: "/store-preview/guides/finder/rustyfiles-dual.webp",
@@ -169,7 +173,7 @@ export const finderAlternatives: AlternativesGuide = {
           "**It shows where your space went.** The biggest folders come first, and you can keep opening them until you find the culprit.",
         ],
         bad: [
-          "**It can leave files out without a word.** On a Mac, the ZIPs it makes skip linked files, and programs inside may not run afterward. Use Finder to zip anything you’re handing over.",
+          "**Its ZIPs leave out linked files, and we saw no message.** These links point to other files or folders. Without them, an app or a code project can stop working.",
           "**The Mac version is a first beta.** One person couldn’t drag files at all on their Mac, and another couldn’t in the tile view, though dragging worked on ours.",
           "**Your fingers have to relearn a key.** Return opens a file here. In Finder it renames one.",
         ],

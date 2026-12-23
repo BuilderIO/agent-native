@@ -31,10 +31,10 @@ export const finder: GuideData = {
         id: "make-and-open-zip-files",
         name: "Make and open ZIP files",
         values: ["verified", "partial"],
-        note: "RustyFiles: Linked files can be left out.",
+        note: "RustyFiles: It leaves linked files out of the ZIPs it makes.",
         sources: [
           "https://support.apple.com/guide/mac-help/mchlp2528/mac",
-          "https://github.com/gelenmedya/rustyfiles/issues/4021",
+          "https://github.com/gelenmedya/rustyfiles/blob/v1.3.3/crates/rf-archive/src/lib.rs#L1835",
         ],
         tested: [1],
       },
@@ -252,5 +252,5 @@ export const finder: GuideData = {
   takeaway:
     "Stay with Finder if it does what you need, you live in iCloud, or your Mac runs anything older than macOS 26.\n\nAdd RustyFiles if you sort photos, deliver projects or often work between two folders. **Add it, don’t switch to it.** Keep Finder for anything that can’t go wrong until RustyFiles is out of beta.\n\nLook at ForkLift if you want two panes from a longer-established Mac app and don’t mind paying. It isn’t in our Store and we haven’t graded it.",
   method:
-    "Last updated December 2026. Finder answers come from Apple’s Mac User Guide and well-known Finder behavior. We didn’t open Finder for this page. RustyFiles answers come from using version 1.3.3 on a Mac (the Store installs 1.3.0), and from its documentation, public source and open bug reports. A grade needs at least 40 reports in total, and bug reports don’t count. Reports include older versions. Finder ships as part of macOS, so its grade counts macOS releases. RustyFiles first came out in November 2026, so it has no full month to count yet. Finder’s pictures are Apple’s own, from its Mac User Guide for macOS 27. The photographs in RustyFiles’ pictures are NASA’s.\n\nCompatibility. Doesn’t apply. Both apps show the same files on your Mac, so there’s nothing to convert.",
+    "Last updated December 2026. What we say about Finder comes from Apple’s own guide and support pages, well-known Finder behavior and people’s posts. RustyFiles answers come from using version 1.3.3 on a Mac (the Store installs 1.3.0), and from its documentation, public source and open bug reports. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as its public code shows. The Store’s 1.3.0 has the same code. The open bug report about ZIPs and skipped files is issue 4021 on RustyFiles’ GitHub page. A grade needs at least 40 reports in total, and bug reports don’t count. Reports include older versions. Finder ships as part of macOS, so its grade counts macOS releases. RustyFiles first came out in November 2026, so it has no full month to count yet. Finder’s pictures are Apple’s own, from its Mac User Guide for macOS 27. The photographs in RustyFiles’ pictures are NASA’s.\n\nCompatibility. Doesn’t apply. Both apps show the same files on your Mac, so there’s nothing to convert.",
 };

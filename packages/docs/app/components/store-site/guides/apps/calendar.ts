@@ -170,5 +170,8 @@ export const calendar: AppGuide = {
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Calendar.",
     ],
+    [
+      "Google Calendar is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way.",
+    ],
   ],
 };

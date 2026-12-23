@@ -71,6 +71,10 @@ export const googleCalendarAlternatives: AlternativesGuide = {
           url: "https://apps.apple.com/us/app/id909319292?see-all=reviews",
         },
       ],
+      link: [
+        "Visit Google Calendar",
+        "https://workspace.google.com/products/calendar/",
+      ],
       questions: [
         {
           q: "Can I take my events with me if I leave Google Calendar?",
