@@ -24,7 +24,8 @@
     "total": 35,
     "passed": {
       "PdfCraft": 35
-    }
+    },
+    "note": "Graded on 35 documents published by other people. Eight were already PDFs, and we saved the other 27 as PDFs from their published presentations."
   },
   "powerpoint": {
     "label": "PowerPoint files",
