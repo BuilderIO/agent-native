@@ -15,13 +15,13 @@ export const word: GuideData = {
       {
         id: "live-coauthoring",
         name: "Live coauthoring",
-        values: ["verified", "missing", "missing", "verified", "missing"],
-        note: "In Word, several people can type in one shared document. ONLYOFFICE offers this through its own cloud, a service such as Nextcloud or your own server. With WordCraft, LibreOffice Writer and GenOffice Docs, you pass files back and forth.",
+        values: ["verified", "missing", "missing", "partial", "missing"],
+        note: "In Word, several people can type in one shared document. ONLYOFFICE offers this through its own cloud or your own server, not in the free desktop app alone. With WordCraft, LibreOffice Writer and GenOffice Docs, you pass files back and forth.",
         sources: [
           "https://support.microsoft.com/en-us/word/word-features-comparison-word-for-the-web-vs-desktop",
           "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
           "https://help.libreoffice.org/latest/en-US/text/shared/guide/collab.html",
-          "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/collaborative-editing",
+          "https://helpcenter.onlyoffice.com/desktop/connection/desktop-connect-saas",
           "https://github.com/genspark-ai/genoffice/issues/2003",
         ],
       },
@@ -31,7 +31,7 @@ export const word: GuideData = {
         values: ["verified", "partial", "verified", "partial", "partial"],
         note: "Word and LibreOffice Writer can print or email merged letters. WordCraft and GenOffice Docs create the letters but don’t send them. ONLYOFFICE offers mail merge for documents stored online, not for files on your computer.",
         sources: [
-          "https://support.microsoft.com/en-us/word/word-features-comparison-word-for-the-web-vs-desktop",
+          "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/word-online#mail-merge",
           "https://github.com/storytold/wordcraft/blob/main/docs/target-app-parity.md",
           "https://help.libreoffice.org/latest/en-US/text/swriter/guide/form_letters_main.html",
           "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/use-mail-merge",
@@ -54,10 +54,10 @@ export const word: GuideData = {
       {
         id: "citations",
         name: "Citations and bibliography",
-        values: ["verified", "verified", "verified", "partial", "partial"],
-        note: "Word, WordCraft and LibreOffice Writer have citation tools built in. ONLYOFFICE relies on plugins for Zotero or Mendeley. GenOffice Docs works with Zotero.",
+        values: ["unknown", "verified", "verified", "partial", "partial"],
+        note: "WordCraft and LibreOffice Writer have citation tools built in. ONLYOFFICE relies on plugins for Zotero or Mendeley. GenOffice Docs works with Zotero.",
         sources: [
-          "https://support.microsoft.com/en-us/word/word-features-comparison-word-for-the-web-vs-desktop",
+          "",
           "https://github.com/storytold/wordcraft/blob/main/docs/target-app-parity.md",
           "https://help.libreoffice.org/latest/en-US/text/swriter/guide/indices_literature.html",
           "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/program-interface/plugins-tab",
@@ -68,10 +68,10 @@ export const word: GuideData = {
       {
         id: "ai-writing-help",
         name: "AI writing help",
-        values: ["verified", "partial", "verified", "partial", "verified"],
-        note: "Copilot in Word needs an eligible plan. ONLYOFFICE needs an AI service or a model on your own computer that you connect yourself. GenOffice Docs lets you sign in with Genspark or connect another AI. Some services charge for use. LibreOffice Writer’s free LibreThinker extension includes an AI assistant you can use without connecting your own model. WordCraft has none of its own, but you can connect an outside one, such as Claude, with some technical setup.",
+        values: ["unknown", "partial", "verified", "partial", "verified"],
+        note: "ONLYOFFICE needs an AI service or a model on your own computer that you connect yourself. GenOffice Docs lets you sign in with Genspark or connect another AI. Some services charge for use. LibreOffice Writer’s free LibreThinker extension includes an AI assistant you can use without connecting your own model. WordCraft has none of its own, but you can connect an outside one, such as Claude, with some technical setup.",
         sources: [
-          "https://support.microsoft.com/en-us/word/welcome-to-copilot-in-word",
+          "",
           "https://github.com/storytold/wordcraft/blob/main/docs/mcp.md",
           "https://extensions.libreoffice.org/en/extensions/show/99471",
           "https://helpcenter.onlyoffice.com/desktop/desktop-using-ai/desktop-setting-ai",
@@ -120,10 +120,10 @@ export const word: GuideData = {
       {
         id: "runs-on-linux",
         name: "Runs on Linux",
-        values: ["partial", "verified", "verified", "verified", "verified"],
-        note: "WordCraft, LibreOffice Writer, ONLYOFFICE and GenOffice Docs all have Linux versions. On Linux, Word means Word for the web in a browser.",
+        values: ["unknown", "verified", "verified", "verified", "verified"],
+        note: "WordCraft, LibreOffice Writer, ONLYOFFICE and GenOffice Docs all have Linux versions.",
         sources: [
-          "https://support.microsoft.com/en-us/word/word-features-comparison-word-for-the-web-vs-desktop",
+          "",
           "https://github.com/storytold/wordcraft#readme",
           "https://www.libreoffice.org/download/download-libreoffice/",
           "https://www.onlyoffice.com/desktop.aspx",
@@ -161,11 +161,11 @@ export const word: GuideData = {
       {
         id: "compare-drafts",
         name: "Compare two drafts",
-        values: ["verified", "verified", "verified", "verified", "verified"],
-        note: "Useful when someone edits a copy without tracking changes.",
+        values: ["verified", "partial", "verified", "verified", "verified"],
+        note: "Useful when someone edits a copy without tracking changes. WordCraft’s desktop app does this. The edition in our Store can’t open a second file to compare.",
         sources: [
-          "https://support.microsoft.com/en-us/word/compare-and-merge-two-versions-of-a-document",
-          "https://github.com/storytold/wordcraft#readme",
+          "https://support.microsoft.com/en-gb/word/compare-document-differences-using-the-legal-blackline-option",
+          "https://github.com/storytold/wordcraft/blob/v0.21.0/crates/ui-egui/src/dialogs/dialogs_review.rs#L172-L182",
           "https://help.libreoffice.org/latest/en-US/text/shared/guide/redlining_doccompare.html",
           "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/comparison",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/shell/src/renderer/src/i18n/help/topics/docs.en.md",
@@ -279,10 +279,10 @@ export const word: GuideData = {
       {
         id: "columns",
         name: "Text columns",
-        values: ["verified", "verified", "verified", "verified", "verified"],
-        note: "All five can set text in columns, as in a newsletter.",
+        values: ["unknown", "verified", "verified", "verified", "verified"],
+        note: "WordCraft, LibreOffice Writer, ONLYOFFICE and GenOffice Docs can set text in columns, as in a newsletter.",
         sources: [
-          "https://support.microsoft.com/en-us/word/word-features-comparison-word-for-the-web-vs-desktop",
+          "",
           "https://github.com/storytold/wordcraft/blob/main/docs/target-app-parity.md",
           "https://help.libreoffice.org/latest/en-US/text/swriter/01/05040500.html",
           "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/page-formatting/set-page-parameters",
@@ -293,10 +293,10 @@ export const word: GuideData = {
       {
         id: "find-and-replace",
         name: "Find and replace",
-        values: ["verified", "verified", "verified", "verified", "verified"],
-        note: "All five can replace a word throughout a document.",
+        values: ["unknown", "verified", "verified", "verified", "verified"],
+        note: "WordCraft, LibreOffice Writer, ONLYOFFICE and GenOffice Docs can replace a word throughout a document.",
         sources: [
-          "https://support.microsoft.com/en-us/word/word-features-comparison-word-for-the-web-vs-desktop",
+          "",
           "https://github.com/storytold/wordcraft#readme",
           "https://help.libreoffice.org/latest/en-US/text/swriter/guide/finding.html",
           "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/tools-and-settings/search",
@@ -437,13 +437,13 @@ export const word: GuideData = {
   questions: [
     [
       "What is the best free alternative to Microsoft Word?",
-      "**Start with LibreOffice Writer for documents of your own.** It has more of Word’s features than the other three. For Word files you’ll send back, try WordCraft and ONLYOFFICE side by side. WordCraft feels closer to Word and kept more lines in place for us, but it’s an alpha, so keep your original files. ONLYOFFICE scores higher in a separate benchmark and has been around for years. GenOffice Docs suits people who want an AI assistant in the page.",
+      "**Start with LibreOffice Writer for documents of your own.** It has more of Word’s features than the other three. For a familiar layout, try WordCraft and ONLYOFFICE side by side. WordCraft feels closer to Word. In 13 of 22 files, its Mac command-line tool kept at least 95% of the words within about 2 mm of where Word put them. ONLYOFFICE did that in seven. WordCraft is still an alpha, so keep your original files. ONLYOFFICE’s server edition scored higher in a separate benchmark, and ONLYOFFICE has been around for years. GenOffice Docs suits people who want an AI assistant in the page.",
       "Every feature we compared",
       "#matrix",
     ],
     [
       "Will my tracked changes survive?",
-      "**WordCraft, LibreOffice Writer, ONLYOFFICE and GenOffice Docs save them as tracked changes**, not as plain text. We haven’t yet confirmed this by reopening the files in Word. Send one test file to your colleague before you rely on it.",
+      "**We found existing tracked changes in all four apps’ saved copies.** We also made a new edit in a file with tracking on. WordCraft, LibreOffice Writer and ONLYOFFICE saved it as a tracked change, but GenOffice Docs’ command-line tool saved it as plain text. We haven’t reopened the copies in Word. Send one test file to your colleague before you rely on it.",
       "Tracked changes in ONLYOFFICE",
       "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/review",
     ],
@@ -473,7 +473,7 @@ export const word: GuideData = {
     ],
   ],
   method:
-    "To compare line and page breaks, we tried 22 published Word files with each of the four alternatives’ command-line tools. GenOffice Docs finished 21, and the others finished all 22. For editing and saving, we used ONLYOFFICE’s own window and the command-line tools for WordCraft, LibreOffice Writer and GenOffice Docs. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs.\n\nLibreOffice Writer’s user feedback grade went from a C to a D after we read the reports again. We added three that were negative, removed one that was also negative and judged two others less favorably. The score fell from about 51 to about 46, and a C needs 50. The change comes from our count, not from a new version of Writer.",
+    "We removed Word’s Features grade because we couldn’t confirm enough of the features on our list. Without it, Word has no overall grade either.\n\nTo compare line and page breaks, we tried 22 published Word files with each of the four alternatives’ command-line tools. For WordCraft that was version 0.21.0’s command-line tool on a Mac. The Store installs the web edition, which we haven’t put through these checks. GenOffice Docs finished 21, and the others finished all 22. We compared the pages with PDFs their authors made in Word. WordCraft and ONLYOFFICE kept the page count in 18 of 22 files, GenOffice Docs in 18 of the 21 it finished and LibreOffice Writer in 15 of 22. We left out an Arabic and a Chinese file because we couldn’t match their fonts. A separate benchmark ranked ONLYOFFICE’s server edition first and an older WordCraft, 0.19.1, second among these four.\n\nFor editing and saving, we used ONLYOFFICE’s own window, a script that ran LibreOffice Writer without opening a window, and the command-line tools for WordCraft and GenOffice Docs. In two documents ONLYOFFICE kept a hidden comment but lost its link to the page, and in another it dropped spaces from picture captions. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs.\n\nLibreOffice Writer’s user feedback grade went from a C to a D after we read the reports again. We added three that were negative, removed one that was also negative and judged two others less favorably. The score fell from about 51 to about 46, and a C needs 50. The change comes from our count, not from a new version of Writer.",
   takeaway:
-    "**For documents of your own, start with LibreOffice Writer.** For Word files you’ll send back, try WordCraft and ONLYOFFICE side by side. **Stay with Word if other people edit your documents every day**, if you depend on macros, or if a page number in the wrong place has consequences.",
+    "**For documents of your own, start with LibreOffice Writer.** For a familiar layout, try WordCraft and ONLYOFFICE side by side. **Stay with Word if other people edit your documents every day**, if you depend on macros, or if a page number in the wrong place has consequences.",
 };

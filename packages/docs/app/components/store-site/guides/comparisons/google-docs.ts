@@ -15,13 +15,13 @@ export const googleDocs: GuideData = {
       {
         id: "live-coauthoring",
         name: "Live coauthoring",
-        values: ["verified", "missing", "missing", "verified", "missing"],
-        note: "Google Docs lets everyone type in the same document. ONLYOFFICE offers this through its own cloud, a service such as Nextcloud or your own server. With WordCraft, LibreOffice Writer and GenOffice Docs, you pass files back and forth.",
+        values: ["verified", "missing", "missing", "partial", "missing"],
+        note: "Google Docs lets everyone type in the same document. ONLYOFFICE offers this through its own cloud or your own server, not in the free desktop app alone. With WordCraft, LibreOffice Writer and GenOffice Docs, you pass files back and forth.",
         sources: [
           "https://workspace.google.com/products/docs/",
           "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
           "https://help.libreoffice.org/latest/en-US/text/shared/guide/collab.html",
-          "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/collaborative-editing",
+          "https://helpcenter.onlyoffice.com/desktop/connection/desktop-connect-saas",
           "https://github.com/genspark-ai/genoffice/issues/2003",
         ],
       },
@@ -82,8 +82,8 @@ export const googleDocs: GuideData = {
       {
         id: "ai-writing-help",
         name: "AI writing help",
-        values: ["verified", "partial", "verified", "partial", "verified"],
-        note: "Gemini in Google Docs needs an eligible plan. ONLYOFFICE needs an AI service or a model on your own computer that you connect yourself. GenOffice Docs lets you sign in with Genspark or connect another AI. Some services charge for use. LibreOffice Writer’s free LibreThinker extension includes an AI assistant you can use without connecting your own model. WordCraft has none of its own, but you can connect an outside one, such as Claude, with some technical setup.",
+        values: ["partial", "partial", "verified", "partial", "verified"],
+        note: "Gemini in Google Docs needs an eligible Google Workspace or Google AI plan. ONLYOFFICE needs an AI service or a model on your own computer that you connect yourself. GenOffice Docs lets you sign in with Genspark or connect another AI. Some services charge for use. LibreOffice Writer’s free LibreThinker extension includes an AI assistant you can use without connecting your own model. WordCraft has none of its own, but you can connect an outside one, such as Claude, with some technical setup.",
         sources: [
           "https://support.google.com/docs/answer/13447609",
           "https://github.com/storytold/wordcraft/blob/main/docs/mcp.md",
@@ -162,11 +162,11 @@ export const googleDocs: GuideData = {
       {
         id: "compare-drafts",
         name: "Compare two drafts",
-        values: ["verified", "verified", "verified", "verified", "verified"],
-        note: "Useful when someone edits a copy without suggesting changes.",
+        values: ["verified", "partial", "verified", "verified", "verified"],
+        note: "Useful when someone edits a copy without suggesting changes. WordCraft’s desktop app does this. The edition in our Store can’t open a second file to compare.",
         sources: [
           "https://support.google.com/docs/answer/18512262",
-          "https://github.com/storytold/wordcraft#readme",
+          "https://github.com/storytold/wordcraft/blob/v0.21.0/crates/ui-egui/src/dialogs/dialogs_review.rs#L172-L182",
           "https://help.libreoffice.org/latest/en-US/text/shared/guide/redlining_doccompare.html",
           "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/comparison",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/shell/src/renderer/src/i18n/help/topics/docs.en.md",
@@ -500,7 +500,7 @@ export const googleDocs: GuideData = {
     ],
   ],
   method:
-    "To compare line and page breaks, we tried 22 published Word files with each of the four alternatives’ command-line tools. GenOffice Docs finished 21, and the others finished all 22. For editing and saving, we used ONLYOFFICE’s own window and the command-line tools for WordCraft, LibreOffice Writer and GenOffice Docs. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs. For Google Docs we relied on Google’s own documentation and what people report.\n\nLibreOffice Writer’s user feedback grade went from a C to a D after we read the reports again. We added three that were negative, removed one that was also negative and judged two others less favorably. The score fell from about 51 to about 46, and a C needs 50. The change comes from our count, not from a new version of Writer.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Docs.",
+    "To compare line and page breaks, we tried 22 published Word files with each of the four alternatives’ command-line tools. For WordCraft that was version 0.21.0’s command-line tool on a Mac. The Store installs the web edition, which we haven’t put through these checks. GenOffice Docs finished 21, and the others finished all 22. For editing and saving, we used ONLYOFFICE’s own window, a script that ran LibreOffice Writer without opening a window, and the command-line tools for WordCraft and GenOffice Docs. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs. For Google Docs we relied on Google’s own documentation and what people report.\n\nLibreOffice Writer’s user feedback grade went from a C to a D after we read the reports again. We added three that were negative, removed one that was also negative and judged two others less favorably. The score fell from about 51 to about 46, and a C needs 50. The change comes from our count, not from a new version of Writer.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Docs.\n\nGoogle Docs is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
   takeaway:
     "**It depends on whether you write alone.** Alone, choose LibreOffice Writer for long work or WordCraft for Word-style pages. Together, choose ONLYOFFICE, connected to a cloud service or your own server. **Stay with Google Docs if you write with other people most days.**",
 };

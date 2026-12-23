@@ -857,6 +857,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "alternatives/google-docs": {
     "GenOffice Docs": {
+      Compatibility: {
+        sentence:
+          "We haven’t finished this test. Our test computers were missing some of the fonts these documents use.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "GenOffice Docs first came out in August 2026, so we have fewer than six full months of releases to check.",
@@ -874,6 +879,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     "Google Docs": {
+      Compatibility: {
+        sentence:
+          "We haven’t checked enough Word files exported from Google Docs to tell whether formatting and edits survive when they return.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "We couldn’t verify every month of Google Docs updates on the web from Google’s announcements.",
@@ -886,6 +896,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     "LibreOffice Writer": {
+      Compatibility: {
+        sentence:
+          "We haven’t finished this test. Our test computers were missing some of the fonts these documents use.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "We couldn’t time opening, editing and exporting the same long report the same way in the browser and the desktop editors.",
@@ -893,6 +908,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     "ONLYOFFICE Document Editor": {
+      Compatibility: {
+        sentence:
+          "We haven’t finished this test. Our test computers were missing some of the fonts these documents use.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "We couldn’t time opening, editing and exporting the same long report the same way in the browser and the desktop editors.",
@@ -905,6 +925,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     WordCraft: {
+      Compatibility: {
+        sentence:
+          "We haven’t finished this test. Our test computers were missing some of the fonts these documents use.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "WordCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -2042,6 +2067,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "alternatives/word": {
     "GenOffice Docs": {
+      Compatibility: {
+        sentence:
+          "We haven’t reopened edited documents from this app in Word yet to check whether text and layout stay intact.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "GenOffice Docs first came out in August 2026, so we have fewer than six full months of releases to check.",
@@ -2059,6 +2089,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     "LibreOffice Writer": {
+      Compatibility: {
+        sentence:
+          "We haven’t reopened edited documents from this app in Word yet to check whether text and layout stay intact.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
@@ -2070,6 +2105,16 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
       },
+      Features: {
+        sentence:
+          "We couldn't confirm enough of its features to give a fair grade.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "Word has only one of the two grades needed for an overall grade.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
@@ -2077,6 +2122,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     "ONLYOFFICE Document Editor": {
+      Compatibility: {
+        sentence:
+          "We haven’t reopened edited documents from this app in Word yet to check whether text and layout stay intact.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
@@ -2089,6 +2139,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     WordCraft: {
+      Compatibility: {
+        sentence:
+          "We haven’t reopened edited documents from this app in Word yet to check whether text and layout stay intact.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "WordCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -3164,6 +3219,16 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
       },
+      Features: {
+        sentence:
+          "We couldn't confirm enough of its features to give a fair grade.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "Word has only one of the two grades needed for an overall grade.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
@@ -3171,6 +3236,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     "ONLYOFFICE Document Editor": {
+      Compatibility: {
+        sentence:
+          "We haven’t reopened edited documents from this app in Word yet to check whether text and layout stay intact.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
@@ -3769,6 +3839,16 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
       },
+      Features: {
+        sentence:
+          "We couldn't confirm enough of its features to give a fair grade.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "Word has only one of the two grades needed for an overall grade.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
@@ -3776,6 +3856,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     WordCraft: {
+      Compatibility: {
+        sentence:
+          "We haven’t reopened edited documents from this app in Word yet to check whether text and layout stay intact.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "WordCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
