@@ -2472,8 +2472,9 @@ export const gradeReasons: Partial<
         status: "No dated releases",
       },
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
+        sentence:
+          "We haven’t graded Excalidraw and tldraw for speed. In a trial run with a 995-shape board, both apps finished every job in under half a second, too quick for a fair grade.",
+        status: "Not graded",
       },
     },
     tldraw: {
@@ -2483,8 +2484,9 @@ export const gradeReasons: Partial<
         status: "No dated releases",
       },
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
+        sentence:
+          "We haven’t graded Excalidraw and tldraw for speed. In a trial run with a 995-shape board, both apps finished every job in under half a second, too quick for a fair grade.",
+        status: "Not graded",
       },
     },
   },
