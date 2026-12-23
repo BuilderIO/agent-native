@@ -725,6 +725,8 @@ const messages = {
       "Nenhuma fala foi capturada localmente e a transcrição de backup não foi concluída. Tente novamente ou verifique as permissões de microfone e fala.",
     backupNotSetup:
       "Nenhuma fala foi capturada localmente e a transcrição de backup não está configurada.",
+    ffmpegUnavailable:
+      "O Clips não conseguiu iniciar o ffmpeg para preparar o áudio desta gravação. Peça ao administrador do workspace para verificar a configuração do ffmpeg no servidor do Clips e tente transcrever novamente.",
     cleanupKept:
       "A limpeza não pôde ser concluída. A transcrição nativa foi mantida.",
     cleanupBuilderFailed:

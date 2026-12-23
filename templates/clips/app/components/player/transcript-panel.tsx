@@ -808,6 +808,9 @@ function friendlyTranscriptFailure(
 ): string {
   if (!reason) return t("transcriptPanel.noTranscriptCaptured");
   const normalized = reason.toLowerCase();
+  if (normalized.includes("requires ffmpeg to extract")) {
+    return t("transcriptPanel.ffmpegUnavailable");
+  }
   if (
     normalized.includes("builder transcription failed") ||
     normalized.includes("connecttimeout") ||

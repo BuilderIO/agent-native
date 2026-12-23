@@ -22,10 +22,14 @@ vi.mock("@agent-native/toolkit/app/settings", () => ({
 }));
 
 vi.mock("@agent-native/core/client/i18n", () => ({
-  useT: () => (key: string, values?: Record<string, string>) =>
-    values
+  useT: () => (key: string, values?: Record<string, string>) => {
+    if (key === "transcriptPanel.transcriptUnavailable") {
+      return `Transcript unavailable: ${values?.reason ?? ""}`;
+    }
+    return values
       ? key.replace(/\{\{(\w+)\}\}/g, (_, name: string) => values[name] ?? "")
-      : key,
+      : key;
+  },
   useFormatters: () => ({
     formatRelativeTime: (value: number, unit: string) => `${value} ${unit}`,
     formatDate: (date: Date) => date.toISOString(),
@@ -82,6 +86,28 @@ describe("TranscriptPanel no-audio failures", () => {
     expect(container.querySelector(".text-destructive")).toBeNull();
   });
 
+  it("shows server ffmpeg setup guidance to creators", () => {
+    act(() => {
+      root.render(
+        <TranscriptPanel
+          segments={[]}
+          currentMs={0}
+          onSeek={vi.fn()}
+          status="failed"
+          failureReason="Audio-only transcription requires ffmpeg to extract the recording's audio track."
+          audience="creator"
+          onRetry={vi.fn()}
+        />,
+      );
+    });
+
+    expect(container.textContent).toContain(
+      "transcriptPanel.ffmpegUnavailable",
+    );
+    expect(container.textContent).toContain("transcriptPanel.regenerate");
+    expect(container.textContent).not.toContain("requires ffmpeg to extract");
+  });
+
   it("shows captured segments with a partial marker when a transcript failed after capturing text", () => {
     for (const audience of ["creator", "viewer"] as const) {
       act(() => {
@@ -114,6 +140,7 @@ describe("TranscriptPanel no-audio failures", () => {
       "No transcription provider configured.",
       "Builder credits exhausted.",
       "The media decoder returned malformed input.",
+      "Audio-only transcription requires ffmpeg to extract the recording's audio track.",
     ]) {
       act(() => {
         root.render(
