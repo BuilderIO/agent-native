@@ -188,11 +188,6 @@ export const mailcraft: AppGuide = {
       body: "With Gmail, it should: MailCraft’s guide says it can show Gmail’s own groups, such as Promotions and Social. With other accounts, it takes some work. Outlook’s Focused Inbox sorts mail without being asked, while in MailCraft you make a rule from a message, tick the sender and pick a folder. **The rule can also run over mail already in that inbox, so the old ones go at the same time.** Another tool, Clean Up, lists the senders in a folder and is meant to unsubscribe you from several at once. We made a mod that shows people and mailing lists as two tabs. It only works in the Store version of MailCraft, which holds sample mail.",
       images: [
         {
-          label: "Outlook",
-          src: "/store-preview/guides/outlook-alternatives/outlook-focused-inbox-setting.webp",
-          alt: "Outlook’s settings with the Focused Inbox option switched on",
-        },
-        {
           label: "MailCraft",
           src: "/store-preview/guides/outlook-alternatives/mailcraft-create-rule.webp",
           alt: "MailCraft’s rule window, with the sender and subject of a sample invoice offered as conditions",
@@ -203,14 +198,7 @@ export const mailcraft: AppGuide = {
           alt: "MailCraft’s sample inbox with separate Direct and Lists tabs above the messages",
         },
       ],
-      credit: [
-        "Outlook picture from ",
-        {
-          text: "Microsoft",
-          href: "https://support.microsoft.com/en-us/office/focused-inbox-for-outlook-f445ad7f-02f4-4294-a82e-71d8964e3978",
-        },
-        ", used with permission from Microsoft. The people and messages in MailCraft are invented.",
-      ],
+      credit: ["The people and messages in MailCraft are invented."],
     },
   ],
 };
