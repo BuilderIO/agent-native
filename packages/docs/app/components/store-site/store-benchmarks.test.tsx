@@ -360,6 +360,15 @@ it("ranks every open source app once, with unfinished scores marked", () => {
   );
 });
 
+it("shows the age of the SiteJabber reviews beside Gmail’s feedback grade", async () => {
+  const view = await showGuide("gmail");
+  // oracle-change: Gmail’s grade includes 86 dated SiteJabber reviews from 2007–2022.
+  const note = view.getByText(
+    "86 of these reports are SiteJabber reviews from 2007 to 2022.",
+  );
+  expect(note.closest("td")?.textContent).toContain("C");
+});
+
 it("opens the study on the landscape and keeps the complete source data accessible", async () => {
   const view = await showGuide("photoshop");
   // oracle-change: Use the mountain image first and keep synthetic fixtures out of the gallery.
