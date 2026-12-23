@@ -216,7 +216,7 @@ export const ghostty: AppGuide = {
       "For Development we counted months with dated public releases from December 2025 through November 2026. Warp shipped in all twelve. Ghostty’s test builds don’t count.",
     ],
     [
-      "The pictures of Ghostty are ours and show the history and status of Git’s own project. The pictures of Warp are its maker’s own.",
+      "The pictures of Ghostty are ours and show the history and status of Git’s own project.",
     ],
     [
       "Agent-Native, which publishes this review, also makes the Suggest commands mod.",

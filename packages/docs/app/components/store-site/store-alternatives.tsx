@@ -533,7 +533,6 @@ const heroDescriptions: Partial<Record<string, string>> = {
   mermaid: "Diagram source beside a server and database diagram",
   graphviz: "DOT source beside a network of connected places",
   openclaw: "A conversation about choosing a cover photo for a trail guide",
-  comfyui: "Connected image processing nodes and a preview of a purple bottle",
   excalidraw: "A flowchart linking sketches, prototypes, feedback and release",
   appflowy: "A Yosemite trip plan with a daily itinerary and a checklist",
   stackedit: "Markdown travel notes beside their formatted preview",

@@ -12,26 +12,7 @@ export const comfyui: AppGuide = {
   choice: "A free, open-source picture maker that runs on your own computer",
   reason:
     "If your shop gets a new batch of product photos every week, it’s worth setting up the edit once and keeping the recipe.",
-  window: {
-    src: "/store-preview/apps/comfyui.webp",
-    width: 1200,
-    height: 952,
-    alt: "A list of finished pictures in ComfyUI beside the connected steps that made one, a purple bottle",
-  },
-  slides: [
-    {
-      src: "/store-preview/apps/comfyui.webp",
-      alt: "A list of finished pictures in ComfyUI beside the connected steps that made one, a purple bottle",
-      caption:
-        "Follow the lines in ComfyUI from the model and the words to the finished picture.",
-      width: 1200,
-      height: 952,
-      credit: {
-        text: "Picture: ComfyUI’s tutorials",
-        href: "https://docs.comfy.org/",
-      },
-    },
-  ],
+  slides: [],
   headline: "How does ComfyUI feel next to Midjourney?",
   body: "In Midjourney, you start with a sentence. ComfyUI is a workbench. Each job sits in its own box, with lines carrying the result from one to the next. **Start with a template.** Change the words first, then follow the lines to see where the picture gets its size and style.",
   result:
@@ -60,7 +41,7 @@ export const comfyui: AppGuide = {
       "We checked both apps’ documentation and read firsthand accounts. Get installs a modified copy of ComfyUI 0.49.0 that we didn’t test.",
     ],
     [
-      "The ComfyUI picture comes from its makers’ tutorial. We didn’t buy a Midjourney plan or test how closely either app follows a prompt or a reference picture.",
+      "We didn’t buy a Midjourney plan or test how closely either app follows a prompt or a reference picture.",
     ],
   ],
   original: "midjourney",

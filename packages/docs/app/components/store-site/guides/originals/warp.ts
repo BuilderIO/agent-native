@@ -5,24 +5,7 @@ export const warp: OriginalGuide = {
   slug: "warp",
   name: "Warp",
   icon: "/store-preview/brands/warp.png",
-  slides: [
-    {
-      src: "/store-preview/guides/warp/warp-blocks.webp",
-      alt: "Warp with one command and its output outlined as a block, and a menu to copy or share it",
-      caption:
-        "Warp keeps a command and its output together, with a menu to copy or share either one.",
-      source: "https://docs.warp.dev/terminal/blocks/",
-    },
-    {
-      src: "/store-preview/guides/warp/warp-editor.webp",
-      alt: "Warp with a long two-line command in the text box at the bottom of the window",
-      caption:
-        "Warp’s text box at the bottom wraps a long command so you can edit it.",
-      source: "https://docs.warp.dev/terminal/editor/",
-      width: 1282,
-      height: 262,
-    },
-  ],
+  slides: [],
   plans:
     "Warp’s terminal is free. The Build plan, with AI use included, costs $20 a month or $18 a month paid yearly. Checked December 2026.",
   choices: [
