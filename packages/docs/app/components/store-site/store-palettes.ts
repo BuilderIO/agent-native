@@ -173,6 +173,7 @@ export const byApp: Partial<Record<string, Swatch>> = {
   photocraft: palette.teal,
   "photocraft-darkroom": palette.teal,
   "simple-sidebar": palette.blue,
+  "figcraft-explode-layers": palette.rose,
   "figcraft-classic-tools": palette.blue,
   "browser-element-picker": palette.green,
   "photocraft-history-wipe": palette.green,
