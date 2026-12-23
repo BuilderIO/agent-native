@@ -70,7 +70,10 @@ export const rustyfiles: AppGuide = {
   studies: {},
   method: [
     [
-      "Last updated December 2026, for RustyFiles 1.3.3 on macOS 26. The Store installs 1.3.0. We copied, moved, renamed and compressed files with it, opened a ZIP, used Undo and measured a folder. Other answers come from its documentation, public source and open bug reports, and Finder’s come from Apple’s Mac User Guide and well-known Finder behavior. We checked the ZIP problem ourselves. RustyFiles doesn’t have enough yet. Reports include older versions. RustyFiles first came out in November 2026, so it has no full month to count yet. Finder’s picture is Apple’s own, from its Mac User Guide for macOS 27. The photographs in RustyFiles’ pictures are NASA’s.",
+      "Last updated December 2026, for RustyFiles 1.3.3 on macOS 26. The Store installs 1.3.0. We copied, moved, renamed and compressed files with it, opened a ZIP, used Undo and measured a folder. Other answers come from its documentation, public source and open bug reports, and Finder’s come from Apple’s Mac User Guide and well-known Finder behavior. We checked the ZIP problem ourselves. Reports include older versions. RustyFiles first came out in November 2026, so it has no full month to count yet. Finder’s picture is Apple’s own, from its Mac User Guide for macOS 27. The photographs in RustyFiles’ pictures are NASA’s.",
+    ],
+    [
+      "Compatibility. Doesn’t apply. Both apps show the same files on your Mac, so there’s nothing to convert.",
     ],
   ],
   stories: [
@@ -272,7 +275,7 @@ export const rustyfiles: AppGuide = {
       love: "",
       miss: "",
       takeaway:
-        "It’s too early for a score. The app only became public in November 2026. One person on Bluesky likes that it’s “incredibly fast, has a clean UI, dual panes, and instant file previews.”",
+        "It’s too early for a score. The app only became public in November 2026.",
       quotes: [
         {
           text: "incredibly fast, has a clean UI, dual panes, and instant file previews",

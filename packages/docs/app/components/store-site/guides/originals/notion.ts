@@ -6,7 +6,7 @@ export const notion: OriginalGuide = {
   name: "Notion",
   icon: "/store-preview/brands/notion.png",
   plans:
-    "Free for one person, with a limited number of blocks and 512 MB of files. Plus costs $10 and Business $20 a person each month, paid yearly. Checked December 2026.",
+    "Notion is free for one person, with a limited number of blocks and 512 MB of files. Plus costs $10 and Business $20 a person each month, paid yearly. Checked December 2026.",
   slides: [
     {
       src: "/store-preview/guides/notion/official-notion.webp",
