@@ -16,6 +16,7 @@ import {
 import { loadSiteContentFromDisk } from "../lib/site-content-node";
 import { inventoryPublicAssets } from "../nitro.config";
 import { DOCS_LOCALES, sitePathForLocale } from "./components/docs-locale";
+import { benchmarkHref } from "./components/store-site/benchmark-pages";
 import { reviewFor } from "./components/store-site/guides";
 import { heldApps } from "./components/store-site/held-ranking";
 import { alternatives } from "./components/store-site/store-alternatives-data";
@@ -87,6 +88,14 @@ describe("docs agent web generation", () => {
         "](" + SITE_URL + "/oss-benchmarks/methodology/)",
       );
     }
+    // oracle-change: The index keeps the apps it had until every app gets a place.
+    for (const held of heldApps) {
+      const href = benchmarkHref(held);
+      expect(index).toContain(`[${held.app} vs. ${held.original}](${href})`);
+      expect(byPath.get(href.replace(/#.*/, ""))?.markdown).toContain(
+        "### " + (href.includes("#") ? "[" : "") + held.app,
+      );
+    }
     for (const row of benchmarkRows()) {
       const { id, slug, app, performance } = row;
       const path = "/apps/alternatives/" + slug + "/";
@@ -94,11 +103,6 @@ describe("docs agent web generation", () => {
       // oracle-change: An app links to its review when the review compares it with the same original. The rest link to that original’s guide.
       const reviewed = reviewFor(id)?.original === slug;
       expect(reviewed && !byPath.has(review)).toBe(false);
-      const destination = reviewed ? review : path + "#score-" + id;
-      // oracle-change: The index keeps the apps it had until every app gets a place.
-      expect(index?.includes("(" + destination + ")")).toBe(
-        heldApps.some((held) => held.id === id),
-      );
       const page = byPath.get(path)?.markdown?.split("### [" + app + "](")[1];
       const own = byPath.get(review)?.markdown?.split("### " + app)[1];
       const scores = (page ?? own)?.split("### ")[0];
