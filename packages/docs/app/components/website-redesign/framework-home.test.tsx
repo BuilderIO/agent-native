@@ -27,8 +27,7 @@ describe("FrameworkHome", () => {
       </MemoryRouter>,
     );
 
-    const { hero, adapts, actions, builtIn, stack, builtWith, bottomCta } =
-      enUS.homepage;
+    const { hero, adapts, actions, builtIn, stack, bottomCta } = enUS.homepage;
     expect(
       screen.getByRole("heading", { level: 1, name: hero.title }),
     ).toBeTruthy();
@@ -37,9 +36,7 @@ describe("FrameworkHome", () => {
         .getAllByRole("heading", { level: 2 })
         .map((heading) => heading.textContent),
     ).toEqual(
-      [adapts, actions, builtIn, stack, builtWith, bottomCta].map(
-        ({ title }) => title,
-      ),
+      [adapts, actions, builtIn, stack, bottomCta].map(({ title }) => title),
     );
     for (const heading of screen.getAllByRole("heading")) {
       expect(heading.textContent).not.toMatch(/React|Next\.js|homepage\./);

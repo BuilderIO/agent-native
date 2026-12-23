@@ -1463,10 +1463,6 @@ const ptBR = {
       body: "Agent-Native é TypeScript de código aberto. Escolha seu modelo, banco de dados PostgreSQL e hospedagem, e mantenha o código da aplicação no seu repositório.",
       integrations: "Ver todas as integrações",
     },
-    builtWith: {
-      title: "Apps criados com Agent-Native",
-      body: "Nós os criamos com o framework. Abra um e dê uma olhada.",
-    },
     showcase: {
       scrollLeft: "Rolar apps para a esquerda",
       scrollRight: "Rolar apps para a direita",

@@ -18,7 +18,7 @@ export function FeaturesActions() {
         {t("homepage.actions.bodyLine2")}
       </SectionIntro>
 
-      <GridInner className="border-t border-solid border-[var(--b-border-default)] bg-[var(--b-bg-surface)]">
+      <GridInner className="border-t border-solid border-[var(--b-border-subtle)] bg-[var(--b-bg-surface)]">
         <div
           aria-hidden="true"
           className="absolute inset-0 grid grid-cols-3 grid-rows-3"

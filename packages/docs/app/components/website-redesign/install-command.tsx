@@ -34,8 +34,9 @@ export function InstallCommand({ location }: { location: StartCtaLocation }) {
   return (
     <button
       type="button"
+      dir="ltr"
       onClick={handleCopy}
-      aria-label={t("homepage.install.copyCommand")}
+      aria-label={`${t("homepage.install.copyCommand")}: ${INSTALL_COMMAND}`}
       className={CLASSES}
     >
       <span aria-hidden="true" className="text-[var(--b-text-muted)]">

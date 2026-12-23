@@ -1397,7 +1397,7 @@ const deDE = {
       copyCommand: "Installationsbefehl kopieren",
     },
     adapts: {
-      title: "Alle können sie zu ihrer App machen",
+      title: "Jeder kann die App anpassen",
       body: "Alle beginnen mit derselben App. Schalte Erweiterungen ein, dann kann jeder den Agenten um die Ansicht bitten, die er braucht.",
       link: "So funktionieren Erweiterungen",
       ask: {
@@ -1467,10 +1467,6 @@ const deDE = {
       title: "Bring deinen eigenen Stack mit",
       body: "Agent-Native ist Open-Source-TypeScript. Wähle dein Modell, deine PostgreSQL-Datenbank und dein Hosting und behalte den Anwendungscode in deinem Repository.",
       integrations: "Alle Integrationen ansehen",
-    },
-    builtWith: {
-      title: "Apps, die mit Agent-Native gebaut sind",
-      body: "Wir haben sie mit dem Framework gebaut. Öffne eine und schau dich um.",
     },
     showcase: {
       scrollLeft: "Apps nach links scrollen",

@@ -1289,11 +1289,11 @@ const messages = {
       body: "所有人都從同一個應用程式開始。開啟擴充功能後，每個人都可以請 agent 做出自己需要的檢視畫面。",
       link: "擴充功能如何運作",
       ask: {
-        title: "提出需要的畫面",
+        title: "請 agent 建立檢視畫面",
         body: "需要圖表、清單或表單？agent 會直接在應用程式裡做好。",
       },
       own: {
-        title: "保持私人或分享出去",
+        title: "設為不公開或分享給他人",
         body: "在分享之前，只有提出需求的人看得到。",
       },
       code: {
@@ -1353,10 +1353,6 @@ const messages = {
       title: "使用你自己的技術堆疊",
       body: "Agent-Native 是開放原始碼 TypeScript。選擇你的模型、PostgreSQL 資料庫和代管方式，並將應用程式碼保留在你的程式碼儲存庫中。",
       integrations: "查看所有整合",
-    },
-    builtWith: {
-      title: "用 Agent-Native 打造的應用程式",
-      body: "這些應用程式由我們用這個框架打造。打開一個看看吧。",
     },
     showcase: {
       scrollLeft: "向左捲動應用",

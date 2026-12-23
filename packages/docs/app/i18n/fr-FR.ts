@@ -1482,10 +1482,6 @@ const frFR = {
       body: "Agent-Native est en TypeScript open source. Choisissez votre modèle, votre base de données PostgreSQL et votre hébergement, puis gardez le code de l’application dans votre dépôt.",
       integrations: "Voir toutes les intégrations",
     },
-    builtWith: {
-      title: "Des applications créées avec Agent-Native",
-      body: "Nous les avons créées avec le framework. Ouvres-en une et regarde.",
-    },
     showcase: {
       scrollLeft: "Défiler les apps vers la gauche",
       scrollRight: "Défiler les apps vers la droite",

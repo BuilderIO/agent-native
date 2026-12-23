@@ -157,7 +157,7 @@ const PARTS = [
   {
     id: "code",
     art: (
-      <AppSketch accent="text-[var(--c-red-400)]" outline cursor={[338, 206]}>
+      <AppSketch accent="text-[var(--c-red-400)]" outline cursor={[326, 206]}>
         <rect x="84" y="70" width="248" height="40" {...block} />
         {[84, 170, 256].map((x) => (
           <rect key={x} x={x} y="122" width="76" height="98" {...block} />

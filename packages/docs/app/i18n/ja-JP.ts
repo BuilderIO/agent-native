@@ -1440,10 +1440,6 @@ const jaJP = {
       body: "Agent-Native はオープンソースの TypeScript です。モデル、PostgreSQL データベース、ホスティングを選び、アプリケーションコードを自分のリポジトリに保持できます。",
       integrations: "すべての連携を見る",
     },
-    builtWith: {
-      title: "Agent-Native で作られたアプリ",
-      body: "私たちがこのフレームワークで作りました。開いて見てみてください。",
-    },
     showcase: {
       scrollLeft: "アプリを左へスクロール",
       scrollRight: "アプリを右へスクロール",

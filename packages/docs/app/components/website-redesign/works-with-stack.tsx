@@ -283,7 +283,7 @@ export function WorksWithStack() {
       </SectionIntro>
 
       <GridInner className="bg-[var(--b-bg-page)]">
-        <div className="grid grid-cols-9 border border-solid border-[var(--b-border-subtle)] mobile:grid-cols-6">
+        <div className="grid grid-cols-9 border border-b-0 border-solid border-[var(--b-border-subtle)] mobile:grid-cols-6">
           {LOGOS.map((logo) => (
             <div
               key={logo.id}

@@ -1446,10 +1446,6 @@ const enUS = {
       body: "Agent-Native is open-source TypeScript. Choose your model, PostgreSQL database, and host, then keep the application code in your repository.",
       integrations: "See all integrations",
     },
-    builtWith: {
-      title: "Apps built with Agent-Native",
-      body: "We made these with the framework. Open one and look around.",
-    },
     showcase: {
       scrollLeft: "Scroll apps left",
       scrollRight: "Scroll apps right",

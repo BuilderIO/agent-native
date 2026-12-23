@@ -6,7 +6,7 @@ import { Children, type ReactNode } from "react";
    layout, which the spacer fills. */
 export function FeatureGrid({ children }: { children: ReactNode }) {
   return (
-    <div className="grid grid-cols-3 gap-px border border-solid border-[var(--b-border-subtle)] bg-[var(--b-border-subtle)] mobile:grid-cols-2 narrow:grid-cols-1">
+    <div className="grid grid-cols-3 gap-px border border-b-0 border-solid border-[var(--b-border-subtle)] bg-[var(--b-border-subtle)] mobile:grid-cols-2 narrow:grid-cols-1">
       {children}
       {Children.count(children) % 2 === 1 && (
         <div

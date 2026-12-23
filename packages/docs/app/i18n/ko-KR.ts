@@ -1431,10 +1431,6 @@ const koKR = {
       body: "Agent-Native는 오픈 소스 TypeScript입니다. 모델, PostgreSQL 데이터베이스, 호스팅을 선택하고 애플리케이션 코드를 자신의 저장소에 보관하세요.",
       integrations: "모든 통합 보기",
     },
-    builtWith: {
-      title: "Agent-Native로 만든 앱",
-      body: "저희가 이 프레임워크로 만든 앱입니다. 하나 열어서 둘러보세요.",
-    },
     showcase: {
       scrollLeft: "앱 왼쪽으로 스크롤",
       scrollRight: "앱 오른쪽으로 스크롤",

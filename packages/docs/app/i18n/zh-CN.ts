@@ -1285,7 +1285,7 @@ const zhCN = {
       body: "所有人都从同一个应用开始。开启扩展后，每个人都可以让 agent 做出自己需要的视图。",
       link: "扩展如何运作",
       ask: {
-        title: "提出需要的视图",
+        title: "请 agent 创建视图",
         body: "需要图表、列表或表单？agent 会直接在应用里做好。",
       },
       own: {
@@ -1349,10 +1349,6 @@ const zhCN = {
       title: "使用你自己的技术栈",
       body: "Agent-Native 是开源 TypeScript。选择你的模型、PostgreSQL 数据库和托管方式，并将应用代码保留在你的代码仓库中。",
       integrations: "查看所有集成",
-    },
-    builtWith: {
-      title: "用 Agent-Native 构建的应用",
-      body: "这些应用由我们用这个框架构建。打开一个看看吧。",
     },
     showcase: {
       scrollLeft: "向左滚动应用",
