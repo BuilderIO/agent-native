@@ -134,9 +134,7 @@ export function comparisonPage(
         features:
           locale === "en-US" ? listingCopy(app.id)?.features : undefined,
         image:
-          (locale === "en-US" && withoutPictures(app.id)
-            ? undefined
-            : appScreenshots(app)[0]?.src) ??
+          (withoutPictures(app.id) ? undefined : appScreenshots(app)[0]?.src) ??
           "/store-preview/icons/" + app.icon,
         source: app.source,
       }))
@@ -173,10 +171,12 @@ export function comparisonPage(
         ? "Keep the original Excalidraw file if you plan to revise the diagram. Pasting either version back into Excalidraw gave us the labels in a single text box. The boxes and arrows were only editable when we pasted into tldraw."
         : undefined,
     primaryId: primary?.id,
-    shot:
-      choice?.artwork ??
-      appScreenshots(primary ?? cover.cover).at(0) ??
-      cover.shot,
+    /** Unset when the first app has no picture we may show. */
+    shot: withoutPictures((primary ?? cover.cover).id)
+      ? undefined
+      : (choice?.artwork ??
+        appScreenshots(primary ?? cover.cover).at(0) ??
+        cover.shot),
     imageAlt: decision?.alt ?? (primary ?? cover.cover).name,
     hub: copy.hub,
     appsLabel: store.apps,

@@ -577,7 +577,10 @@ function heroImage(
   slug: string,
   app: Comparison["apps"][number],
   index: number,
-): { shot: Page["shot"]; alt: string; caption?: string } | undefined {
+):
+  | { shot: NonNullable<Page["shot"]>; alt: string; caption?: string }
+  | undefined {
+  if (withoutPictures(app.id)) return;
   if (
     page.locale === "en-US" &&
     slug === "photoshop" &&
@@ -806,13 +809,17 @@ export function guideScreens(
     const posterFirst = guide.slug === "photoshop";
     captures.set(primary.name, [
       ...(posterFirst ? [decision.detail] : []),
-      {
-        ...(decision.galleryPair?.app ?? {
-          src: page.shot.src,
-          alt: decision.alt,
-        }),
-        caption: decision.canvas,
-      },
+      ...(page.shot
+        ? [
+            {
+              ...(decision.galleryPair?.app ?? {
+                src: page.shot.src,
+                alt: decision.alt,
+              }),
+              caption: decision.canvas,
+            },
+          ]
+        : []),
       ...(posterFirst ? [] : [decision.detail]),
       ...(!posterFirst && image
         ? [{ src: image, alt: decision.modAlt, caption: decision.example }]
@@ -993,7 +1000,9 @@ function AppSections({
       slides: english
         ? (words?.apps[id]?.slides ??
           reviewFor(id)?.slides ??
-          (app && captures.get(displayName(app.name))) ??
+          (app && !withoutPictures(id)
+            ? captures.get(displayName(app.name))
+            : undefined) ??
           [])
         : [],
     })),
@@ -1032,7 +1041,10 @@ function AppSections({
         const reports = feedbackFor(page.fieldwork, name, displayName(name));
         const option = app && page.reading?.options[app.id];
         const graded = grades.find((entry) => entry.id === id);
-        const shots = app && !english ? appScreenshots(app) : [];
+        const shots =
+          app && !english && !withoutPictures(app.id)
+            ? appScreenshots(app)
+            : [];
         const shot = shots.at(1) ?? (apps.length > 1 ? shots.at(0) : undefined);
         const notes = text
           ? ([
