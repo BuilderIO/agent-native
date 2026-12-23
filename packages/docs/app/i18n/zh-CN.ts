@@ -1789,7 +1789,7 @@ const zhCN = {
       faq: {
         question1: "Agent-Native Calendar 是什么？",
         answer1:
-          "Agent-Native Calendar 是一款免费开源的 AI 日程助手，可连接到 Google Calendar。使用 AI 代理管理事件、查找会议时间，或分享预约链接让他人可以与你预约。",
+          "Agent-Native Calendar 模板免费且开源。它是一款 AI 日程助手，可连接到 Google Calendar。使用 AI 代理管理事件、查找会议时间，或分享预约链接让他人可以与你预约。",
         question2: "我可以连接哪些日历？",
         answer2:
           "连接多个 Google 账户，即可一起查看它们的事件。新建和更新的事件会写入所选账户的主日历。你还可以显示只读的 ICS 或 webcal 订阅；这些不是与 Outlook 或 Apple 日历的双向集成。共享的 Google 日历仅供查看。",
@@ -2486,7 +2486,7 @@ const zhCN = {
       faq: {
         question1: "什么是 Agent-Native Mail？",
         answer1:
-          "Agent-Native Mail 是一款面向 Gmail 的免费开源邮件客户端，内置 AI 邮件助手。你可以阅读和搜索邮件、总结对话、起草回复，并通过收件箱或你的 AI 智能体整理邮件。",
+          "Agent-Native Mail 模板免费且开源。它是一款面向 Gmail 的邮件客户端，内置 AI 邮件助手。你可以阅读和搜索邮件、总结对话、起草回复，并通过收件箱或你的 AI 智能体整理邮件。",
         question2: "Mail 能配合我现有的 Gmail 账号使用吗？",
         answer2:
           "可以。连接你现有的 Gmail 账号，即可通过 Mail 收发邮件。你可以连接多个 Gmail 账号并同时搜索所有账号。Mail 不会提供新的邮箱地址，目前也只支持 Gmail，暂不支持 Outlook 或其他邮件服务商。",

@@ -1834,7 +1834,7 @@ const ptBR = {
       faq: {
         question1: "O que é o Agent-Native Calendar?",
         answer1:
-          "O Agent-Native Calendar é um assistente de agendamento com IA gratuito e de código aberto que se conecta ao Google Calendar. Use um agente de IA para gerenciar eventos e encontrar horários, ou compartilhe links de reserva para que outras pessoas agendem com você.",
+          "O modelo Agent-Native Calendar é gratuito e de código aberto. Ele é um assistente de agendamento com IA que se conecta ao Google Calendar. Use um agente de IA para gerenciar eventos e encontrar horários, ou compartilhe links de reserva para que outras pessoas agendem com você.",
         question2: "Quais calendários posso conectar?",
         answer2:
           "Conecte várias contas do Google para ver os eventos delas juntos. Eventos novos e atualizados são gravados no calendário principal da conta selecionada. Você também pode exibir feeds ICS ou webcal somente leitura; eles não são integrações bidirecionais com Outlook ou Apple Calendar. Calendários do Google compartilhados são somente visualização.",
@@ -2714,7 +2714,7 @@ const ptBR = {
       faq: {
         question1: "O que é o Agent-Native Mail?",
         answer1:
-          "O Agent-Native Mail é um cliente de e-mail gratuito e de código aberto para o Gmail com um assistente de e-mail com IA. Leia e pesquise mensagens, resuma conversas, redija respostas e organize seu e-mail pela caixa de entrada ou pelo seu agente de IA.",
+          "O modelo Agent-Native Mail é gratuito e de código aberto. Ele é um cliente de e-mail para o Gmail com um assistente de e-mail com IA. Leia e pesquise mensagens, resuma conversas, redija respostas e organize seu e-mail pela caixa de entrada ou pelo seu agente de IA.",
         question2: "O Mail funciona com minha conta do Gmail existente?",
         answer2:
           "Sim. Conecte sua conta do Gmail existente para ler e enviar e-mails pelo Mail. Você pode conectar várias contas do Gmail e pesquisar em todas elas. O Mail não oferece um novo endereço de e-mail, e atualmente é compatível com o Gmail, e não com o Outlook ou outros provedores de e-mail.",

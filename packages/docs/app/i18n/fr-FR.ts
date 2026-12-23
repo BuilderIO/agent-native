@@ -1856,7 +1856,7 @@ const frFR = {
       faq: {
         question1: "Qu'est-ce qu'Agent-Native Calendar ?",
         answer1:
-          "Agent-Native Calendar est un assistant de planification IA gratuit et open source qui se connecte à Google Calendar. Utilisez un agent IA pour gérer vos événements et trouver des créneaux, ou partagez des liens de réservation pour que d'autres puissent planifier avec vous.",
+          "Le modèle Agent-Native Calendar est gratuit et open source. C'est un assistant de planification IA qui se connecte à Google Calendar. Utilisez un agent IA pour gérer vos événements et trouver des créneaux, ou partagez des liens de réservation pour que d'autres puissent planifier avec vous.",
         question2: "Quels calendriers puis-je connecter ?",
         answer2:
           "Connectez plusieurs comptes Google pour afficher leurs événements ensemble. Les événements nouveaux et modifiés sont écrits dans le calendrier principal du compte sélectionné. Vous pouvez aussi afficher des flux ICS ou webcal en lecture seule ; ce ne sont pas des intégrations bidirectionnelles avec Outlook ou Apple Calendar. Les calendriers Google partagés sont en lecture seule.",
@@ -2744,7 +2744,7 @@ const frFR = {
       faq: {
         question1: "Qu'est-ce qu'Agent-Native Mail ?",
         answer1:
-          "Agent-Native Mail est un client de messagerie gratuit et open source pour Gmail, avec un assistant e-mail par IA. Lisez et recherchez des messages, résumez des conversations, rédigez des réponses et organisez vos e-mails depuis la boîte de réception ou avec votre agent IA.",
+          "Le modèle Agent-Native Mail est gratuit et open source. C'est un client de messagerie pour Gmail, avec un assistant e-mail par IA. Lisez et recherchez des messages, résumez des conversations, rédigez des réponses et organisez vos e-mails depuis la boîte de réception ou avec votre agent IA.",
         question2: "Mail fonctionne-t-il avec mon compte Gmail existant ?",
         answer2:
           "Oui. Connectez votre compte Gmail existant pour lire et envoyer des e-mails via Mail. Vous pouvez connecter plusieurs comptes Gmail et effectuer des recherches sur l'ensemble d'entre eux. Mail ne fournit pas de nouvelle adresse e-mail, et prend actuellement en charge Gmail plutôt qu'Outlook ou d'autres fournisseurs de messagerie.",

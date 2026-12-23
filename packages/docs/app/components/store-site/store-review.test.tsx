@@ -339,6 +339,8 @@ it.each(reviews.filter(({ id }) => storeApps.some((app) => app.id === id)))(
         {
           dbeaver: "tableplus",
           filmcraft: "final-cut-pro",
+          // oracle-change: Mail’s listing names Superhuman, and its new review compares it with Gmail.
+          mail: "superhuman",
           openslide: "pitch",
           univer: "google-sheets",
           zed: "cursor",

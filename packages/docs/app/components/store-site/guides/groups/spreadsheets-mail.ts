@@ -5,8 +5,10 @@ import { googleSheetsAlternatives } from "../alternatives/google-sheets";
 import { loomAlternatives } from "../alternatives/loom";
 import { outlookAlternatives } from "../alternatives/outlook";
 import { superhumanAlternatives } from "../alternatives/superhuman";
+import { calendar } from "../apps/calendar";
 import { clips } from "../apps/clips";
 import { gridcraft } from "../apps/gridcraft";
+import { mail } from "../apps/mail";
 import { mailcraft } from "../apps/mailcraft";
 import { univer } from "../apps/univer";
 import { excel as excelData } from "../comparisons/excel";
@@ -35,7 +37,7 @@ export const spreadsheetsMail: GuideGroup = {
     outlook,
     loom,
   ],
-  reviews: [gridcraft, univer, mailcraft, clips],
+  reviews: [gridcraft, univer, mail, calendar, mailcraft, clips],
   alternatives: [
     excelAlternatives,
     googleSheetsAlternatives,
