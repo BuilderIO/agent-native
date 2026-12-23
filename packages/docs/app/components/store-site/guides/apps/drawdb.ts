@@ -27,6 +27,12 @@ export const drawdb: AppGuide = {
       "**Check your imports.** The tables in our PostgreSQL file came through, but a view was missing. A SQLite user reported the same problem.",
     ],
   },
+  window: {
+    src: "/store-preview/guides/drawdb-review/window-drawdb.webp",
+    width: 2880,
+    height: 1800,
+    alt: "drawDB’s web editor with our own made-up example of ten linked tables: a list of the tables on the left and the diagram on the drawing",
+  },
   slides: [],
   headline: "How does drawDB feel next to dbdiagram.io?",
   body: "If you already write DBML in dbdiagram.io, you can keep typing in drawDB. **Switch between Structure and Code** to see the same design as a list of tables or as text.",
@@ -67,6 +73,17 @@ export const drawdb: AppGuide = {
         {
           text: [
             "**Either works.** Click Add table to put a new table on the diagram. If you already write DBML, switch to Code. We typed a crew table with four columns and linked it to the flights table.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "drawDB web editor, typing our made-up example",
+              src: "/store-preview/guides/drawdb-review/typing-drawdb.webp",
+              alt: "Our own made-up example in drawDB’s web editor: DBML text naming links between tables beside the diagram, with a crew_members table typed at the bottom",
+              width: 2880,
+              height: 1800,
+            },
           ],
         },
       ],

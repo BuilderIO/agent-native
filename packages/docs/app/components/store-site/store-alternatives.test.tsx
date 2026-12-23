@@ -860,9 +860,9 @@ it.each(["tinypng", "lucidchart", "miro", "outlook"])(
       html.matchAll(/<[i]mg\s[^>]*loading="eager"[^>]*>/g),
       (match) => match[0],
     );
-    // oracle-change: Only Mermaid has an opening picture on the Miro and Lucidchart guides.
+    // oracle-change: Mermaid opens the Miro guide. Mermaid and drawDB open the Lucidchart guide.
     // oracle-change: Neither TinyPNG nor Squoosh has a cleared opening picture.
-    const count = { tinypng: 0, lucidchart: 1, miro: 1, outlook: 2 }[slug];
+    const count = { tinypng: 0, lucidchart: 2, miro: 1, outlook: 2 }[slug];
     expect(screenshots).toHaveLength(count ?? 0);
     expect(Boolean(screenshots[0]?.includes("/mermaid-review/"))).toBe(
       slug === "miro" || slug === "lucidchart",
