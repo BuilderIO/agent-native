@@ -178,6 +178,7 @@ export {
   ensureAgentEngineReadiness,
   getAgentEngineReadiness,
   getAgentEngineReadinessAnswerRevision,
+  getAgentEngineReadinessSession,
   invalidateAgentEngineReadiness,
   isAgentChatAiSetupRequiredError,
   isLocalRuntimeEngine,

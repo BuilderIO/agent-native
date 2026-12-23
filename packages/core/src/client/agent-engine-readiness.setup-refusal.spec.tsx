@@ -6,11 +6,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   ensureAgentEngineReadiness,
   getAgentEngineReadinessAnswerRevision,
+  getAgentEngineReadinessSession,
   getAgentEngineSetupHint,
   rememberAgentEngineSetupRefusal,
   resetAgentEngineReadinessForTests,
 } from "./agent-engine-readiness.js";
 import { invalidateClientStatusRequests } from "./client-status-requests.js";
+import { announceSessionInvalidated } from "./session-identity.js";
 import { useAgentEngineConfigured } from "./use-agent-engine-configured.js";
 
 describe("server setup refusal", () => {
@@ -67,7 +69,10 @@ describe("server setup refusal", () => {
     answer = () => new Response("Unavailable", { status: 503 });
     const revision = getAgentEngineReadinessAnswerRevision(chatSource);
     await act(async () => {
-      rememberAgentEngineSetupRefusal(chatSource);
+      rememberAgentEngineSetupRefusal(
+        getAgentEngineReadinessSession(),
+        chatSource,
+      );
       window.dispatchEvent(new CustomEvent("agent-chat:missing-api-key"));
       await Promise.resolve();
       await ensureAgentEngineReadiness();
@@ -85,7 +90,12 @@ describe("server setup refusal", () => {
     });
     expect(hostPage()).toEqual({ state: "unavailable", setupHint: "false" });
 
-    await act(async () => rememberAgentEngineSetupRefusal(chatSource));
+    await act(async () =>
+      rememberAgentEngineSetupRefusal(
+        getAgentEngineReadinessSession(),
+        chatSource,
+      ),
+    );
 
     expect(hostPage()).toEqual({ state: "unavailable", setupHint: "true" });
   });
@@ -93,7 +103,10 @@ describe("server setup refusal", () => {
   it("drops the refusal once the status confirms AI is connected", async () => {
     answer = () => new Response("Unavailable", { status: 503 });
     await ensureAgentEngineReadiness();
-    rememberAgentEngineSetupRefusal(chatSource);
+    rememberAgentEngineSetupRefusal(
+      getAgentEngineReadinessSession(),
+      chatSource,
+    );
     expect(getAgentEngineSetupHint()).toBe(true);
 
     answer = () => Response.json({ configured: true, chatEligible: true });
@@ -102,5 +115,20 @@ describe("server setup refusal", () => {
     await ensureAgentEngineReadiness({ fresh: true });
 
     expect(getAgentEngineSetupHint()).toBe(false);
+  });
+
+  it("ignores a refusal that arrives after the session it was sent in has ended", async () => {
+    const session = getAgentEngineReadinessSession();
+    announceSessionInvalidated();
+    rememberAgentEngineSetupRefusal(session, chatSource);
+    answer = () => new Response("Unavailable", { status: 503 });
+    await ensureAgentEngineReadiness();
+    expect(getAgentEngineSetupHint()).toBe(false);
+
+    rememberAgentEngineSetupRefusal(
+      getAgentEngineReadinessSession(),
+      chatSource,
+    );
+    expect(getAgentEngineSetupHint()).toBe(true);
   });
 });

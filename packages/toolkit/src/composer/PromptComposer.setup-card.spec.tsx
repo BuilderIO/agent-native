@@ -241,7 +241,7 @@ describe("PromptComposer with no AI connected", () => {
     });
 
     await act(async () => {
-      expect(await composerRef.current!.submitWithText("Try again")).toBe(
+      expect(await composerRef.current?.submitWithText("Try again")).toBe(
         false,
       );
     });

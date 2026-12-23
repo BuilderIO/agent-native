@@ -767,6 +767,7 @@ vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => {
     ...actual,
     getAgentEngineReadinessAnswerRevision: () =>
       chatMocks.readiness.answerRevision ?? 0,
+    getAgentEngineReadinessSession: () => 7,
     rememberAgentEngineSetupRefusal: chatMocks.rememberSetupRefusal,
     readAssistantChatComposerDraft: (key: string) =>
       chatMocks.composerDrafts.get(key) ?? null,
@@ -8121,6 +8122,7 @@ describe("AgentKitAssistantChat host behavior", () => {
       threadId,
     });
     expect(chatMocks.rememberSetupRefusal).toHaveBeenCalledWith(
+      7,
       expect.objectContaining({ credentials: "include" }),
     );
   });

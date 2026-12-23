@@ -72,6 +72,7 @@ import {
 import {
   agentEngineStatusUrlForChatApi,
   getAgentEngineReadinessAnswerRevision,
+  getAgentEngineReadinessSession,
   isAgentChatAiSetupRequiredError,
   isLocalRuntimeEngine,
   rememberAgentEngineSetupRefusal,
@@ -2231,6 +2232,7 @@ const AgentKitAssistantChatBody = forwardRef<
     providerChecksEnabled &&
     serverConfirmedSetupMissingForScope?.scope === setupRefusalScope &&
     !serverRefusalSupersededByConfiguredAnswer;
+  const readinessSession = getAgentEngineReadinessSession();
   const rememberServerSetupRefusal = useCallback(
     (error: unknown) => {
       if (
@@ -2245,10 +2247,10 @@ const AgentKitAssistantChatBody = forwardRef<
         };
         serverConfirmedSetupMissingForScopeRef.current = refusal;
         setServerConfirmedSetupMissingForScope(refusal);
-        rememberAgentEngineSetupRefusal(readinessSource);
+        rememberAgentEngineSetupRefusal(readinessSession, readinessSource);
       }
     },
-    [readinessSource, setupRefusalScope],
+    [readinessSession, readinessSource, setupRefusalScope],
   );
   const setupConfirmedMissing =
     providerChecksEnabled && effectiveReadiness === "missing";

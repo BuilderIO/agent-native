@@ -87,6 +87,7 @@ const lastAnswersByKey = new Map<string, "configured" | "missing">();
 const pendingRefreshStores = new Set<AgentEngineReadinessStore>();
 let eventsInstalled = false;
 let invalidationQueued = false;
+let readinessSession = 0;
 
 export class AgentChatAiSetupRequiredError extends Error {
   readonly code = AGENT_CHAT_AI_SETUP_REQUIRED_CODE;
@@ -355,6 +356,7 @@ function installInvalidationEvents(): void {
   if (eventsInstalled || typeof window === "undefined") return;
   eventsInstalled = true;
   const resetSessionReadiness = () => {
+    readinessSession += 1;
     lastAnswersByKey.clear();
     pendingRefreshStores.clear();
     invalidationQueued = false;
@@ -582,15 +584,25 @@ export function getAgentEngineSetupHint(
   );
 }
 
+/** A number that changes whenever the signed-in session does. */
+export function getAgentEngineReadinessSession(): number {
+  installInvalidationEvents();
+  return readinessSession;
+}
+
 /**
  * Records that the server refused a send because setup is missing, so every
  * setup callout for this status source stays up if the recheck goes unanswered.
  * It is not a status answer: `state` and `answerRevision` do not change.
+ * `session` is `getAgentEngineReadinessSession()` from when the message was
+ * sent; a refusal from an earlier session is ignored.
  */
 export function rememberAgentEngineSetupRefusal(
+  session: number,
   source?: AgentEngineReadinessSource,
 ): void {
   installInvalidationEvents();
+  if (session !== readinessSession) return;
   const { setupHintKey } = storeFor(source);
   setLastAnswer(setupHintKey, "missing");
   for (const store of stores.values()) {
