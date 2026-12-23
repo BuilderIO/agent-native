@@ -1121,8 +1121,11 @@ describe("verifyAuth — connect-token revoke check", () => {
         orgId: "org-domain",
       });
       expect(session).toEqual(accepted ? memberSession : null);
-      expect(recordOAuthClientActivityMock).toHaveBeenCalledTimes(
-        accepted ? 2 : 0,
+      const grant = { clientId: "client-123", email, orgId: null, resource };
+      const expectedGrantCalls = accepted ? [[grant], [grant]] : [];
+      expect(getOAuthGrantStandingMock.mock.calls).toEqual(expectedGrantCalls);
+      expect(recordOAuthClientActivityMock.mock.calls).toEqual(
+        expectedGrantCalls,
       );
       expect(touchTokenUsedMock).not.toHaveBeenCalled();
       expect(isCredentialMembershipUnavailable(event)).toBe(

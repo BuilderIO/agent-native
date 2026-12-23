@@ -6487,7 +6487,8 @@ async function admitIssuedMcpCredential(
       await recordOAuthClientActivity({
         clientId: credential.oauthClientId,
         email: credential.userEmail,
-        orgId: orgId ?? null,
+        // Activity is keyed by the issued grant, even when admission resolved its domain.
+        orgId: credential.orgId ?? null,
         resource: credential.oauthResource,
       });
     } catch (error) {
