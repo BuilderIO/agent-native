@@ -1319,19 +1319,29 @@ export const gradeReasons: Partial<
     ComfyUI: {
       Compatibility: {
         sentence:
-          "These tools generate images from prompts, so there’s no Midjourney project file to edit and send back.",
+          "A finished Midjourney picture doesn’t contain a ComfyUI workflow to edit and send back.",
         status: "Doesn't apply",
       },
       Performance: {
         sentence:
-          "Midjourney makes images on its servers and ComfyUI uses our computer, so we couldn’t compare them on the same hardware.",
+          "Midjourney’s terms don’t allow the automated input we use for timing, so we couldn’t compare their speed.",
         status: "Can't test yet",
       },
     },
     Midjourney: {
+      Features: {
+        sentence:
+          "We couldn’t confirm five of the 14 Midjourney features we compare, so it has no features grade.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We couldn’t confirm five of the 14 Midjourney features we compare, so it has no features grade.",
+        status: "Can't test yet",
+      },
       Compatibility: {
         sentence:
-          "These tools generate images from prompts, so there’s no Midjourney project file to edit and send back.",
+          "A finished Midjourney picture doesn’t contain a ComfyUI workflow to edit and send back.",
         status: "Doesn't apply",
       },
       Development: {
@@ -1341,7 +1351,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Midjourney makes images on its servers and ComfyUI uses our computer, so we couldn’t compare them on the same hardware.",
+          "Midjourney’s terms don’t allow the automated input we use for timing, so we couldn’t compare their speed.",
         status: "Can't test yet",
       },
     },
@@ -2465,19 +2475,29 @@ export const gradeReasons: Partial<
     ComfyUI: {
       Compatibility: {
         sentence:
-          "These tools generate images from prompts, so there’s no Midjourney project file to edit and send back.",
+          "A finished Midjourney picture doesn’t contain a ComfyUI workflow to edit and send back.",
         status: "Doesn't apply",
       },
       Performance: {
         sentence:
-          "Midjourney makes images on its servers and ComfyUI uses our computer, so we couldn’t compare them on the same hardware.",
+          "Midjourney’s terms don’t allow the automated input we use for timing, so we couldn’t compare their speed.",
         status: "Can't test yet",
       },
     },
     Midjourney: {
+      Features: {
+        sentence:
+          "We couldn’t confirm five of the 14 Midjourney features we compare, so it has no features grade.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We couldn’t confirm five of the 14 Midjourney features we compare, so it has no features grade.",
+        status: "Can't test yet",
+      },
       Compatibility: {
         sentence:
-          "These tools generate images from prompts, so there’s no Midjourney project file to edit and send back.",
+          "A finished Midjourney picture doesn’t contain a ComfyUI workflow to edit and send back.",
         status: "Doesn't apply",
       },
       Development: {
@@ -2487,7 +2507,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Midjourney makes images on its servers and ComfyUI uses our computer, so we couldn’t compare them on the same hardware.",
+          "Midjourney’s terms don’t allow the automated input we use for timing, so we couldn’t compare their speed.",
         status: "Can't test yet",
       },
     },
