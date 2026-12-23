@@ -860,15 +860,18 @@ it.each(["tinypng", "lucidchart", "miro", "outlook"])(
       (match) => match[0],
     );
     // oracle-change: Miro and Lucidchart now open with screenshots of their alternatives only.
-    const count = { tinypng: 2, lucidchart: 3, miro: 2, outlook: 2 }[slug];
+    // oracle-change: Neither TinyPNG nor Squoosh has a cleared opening picture.
+    const count = { tinypng: 0, lucidchart: 3, miro: 2, outlook: 2 }[slug];
     expect(screenshots).toHaveLength(count ?? 0);
     for (const screenshot of screenshots) {
       const alt = screenshot.match(/alt="([^"]+)"/)?.[1];
       expect(alt).toBeTruthy();
       expect(page.items.map((item) => item.name)).not.toContain(alt);
     }
-    const src = screenshots.at(0)?.match(/src="([^"]+)"/)?.[1];
-    expect(html).toContain('href="' + src + '"');
+    if (slug !== "tinypng") {
+      const src = screenshots.at(0)?.match(/src="([^"]+)"/)?.[1];
+      expect(html).toContain('href="' + src + '"');
+    }
     // oracle-change: The checked TinyPNG guide replaced the old size-limit test, so its 199 kB result is gone.
     expect(html).not.toContain("199 kB");
     // oracle-change: The checked Outlook guide says this in its answer about the Store version.
