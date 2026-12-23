@@ -138,7 +138,7 @@ it.each(reviews)(
         `aria-label="Customize with mods · ${review.name}"`,
       ),
     ).toBe(listed);
-    const mods = html.split('id="mods"')[1]?.split("</section>")[0];
+    const mods = html.split('id="mods"').at(1)?.split("</section>").at(0);
     // The app’s icon is on the picture, not beside the mod’s name.
     expect(Boolean(mods)).toBe(listed);
     for (const title of mods?.split("<h3").slice(1) ?? [])

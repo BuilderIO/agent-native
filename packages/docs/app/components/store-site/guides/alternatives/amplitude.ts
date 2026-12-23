@@ -5,7 +5,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
   slug: "amplitude",
   lead: "Price is a common reason to look beyond Amplitude, so here’s a surprise: its free plan now covers more events than PostHog’s. That makes choosing between them more interesting. Is this about price, or about how you like to work?",
   overview:
-    "Amplitude is made for product managers and marketers who want to explore a chart themselves. PostHog is made for engineers, with visit recordings, feature flags and error reports beside the charts. **Pick by who’ll use it most.** PostHog is also the one to choose if you need the source code or your own servers.",
+    "Amplitude’s example shows one chart of what people bought. PostHog’s dashboard puts several charts together, so you can see how many people started a task and how many finished. **PostHog’s guides also show how to watch a recorded visit to see where someone got stuck.**",
   original: {
     intro:
       "Amplitude is a product analytics service for teams that want to know what people do before they sign up, stay or leave.",

@@ -21,7 +21,7 @@ const count = reviews.length;
 function outsideReview(id: string, name: string, extra?: Partial<AppGuide>) {
   const base = reviewFor("stackedit");
   assert.isDefined(base);
-  const { features, ...shared } = base;
+  const { features, reports = [], ...shared } = base;
   assert.isDefined(features);
   const review: AppGuide = {
     ...shared,
@@ -29,7 +29,7 @@ function outsideReview(id: string, name: string, extra?: Partial<AppGuide>) {
     name,
     path: "/apps/reviews/" + id + "/",
     slides: [],
-    reports: shared.reports?.map((report) => ({ ...report, name })),
+    reports: reports.map((report) => ({ ...report, name })),
     ...extra,
   };
   reviews.push(review);

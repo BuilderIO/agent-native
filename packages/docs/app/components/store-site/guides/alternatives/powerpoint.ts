@@ -5,7 +5,7 @@ export const powerpointAlternatives: AlternativesGuide = {
   slug: "powerpoint",
   lead: "Most of us learned to present in PowerPoint, and most of the decks we get sent were made there. So the real question isn’t whether another app can make slides. It’s whether DeckCraft or Open Slide can take over the decks you already have, and whether your colleagues would notice.",
   overview:
-    "**DeckCraft is the one to try if you already have PowerPoint decks.** It looks like PowerPoint, opens its files and saves back to the same format. Open Slide can’t open those decks. It’s for starting from scratch with an AI agent that writes the slides for you.",
+    "PowerPoint for Mac and DeckCraft put the slide list on the left, the tools across the top and your notes below. DeckCraft opens and saves PowerPoint’s PPTX files. **Open Slide puts the formatting controls beside the slide in your browser, but you can’t bring an existing PPTX file into it.**",
   original: {
     intro:
       "PowerPoint is the presentation app whose file format everyone else has to read, with the deepest set of slide tools of the three.",
