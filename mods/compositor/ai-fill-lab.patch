@@ -2,7 +2,7 @@ diff --git a/Compositor/Document/HostedFill.swift b/Compositor/Document/HostedFi
 new file mode 100644
 --- /dev/null
 +++ b/Compositor/Document/HostedFill.swift
-@@ -0,0 +1,171 @@
+@@ -0,0 +1,177 @@
 +// Source-build test adapter. An inherited socket connects only to the
 +// simulated host. A normal launch keeps the app's original local fill.
 +import AppKit
@@ -42,13 +42,19 @@ new file mode 100644
 +    private static func receive(_ id: UUID) throws -> Data {
 +        let deadline = DispatchTime.now().uptimeNanoseconds + 240_000_000_000
 +        var buffer = Data()
++        var chunk = [UInt8](repeating: 0, count: 65536)
 +        while DispatchTime.now().uptimeNanoseconds < deadline {
 +            var event = pollfd(fd: 3, events: Int16(POLLIN), revents: 0)
 +            let ready = poll(&event, 1, 1000)
 +            if ready == 0 { continue }
-+            guard ready > 0, let piece = try pipe.read(upToCount: 65536), !piece.isEmpty,
-+                  buffer.count + piece.count <= 23_000_000 else { throw ExportError.render }
-+            buffer.append(piece)
++            if ready < 0 && errno == EINTR { continue }
++            guard ready > 0 else { throw ExportError.render }
++            // A reply is newline-delimited. Read only bytes already available,
++            // without waiting for the host to close the socket or fill a block.
++            let count = chunk.withUnsafeMutableBytes { Darwin.read(3, $0.baseAddress, $0.count) }
++            if count < 0 && (errno == EINTR || errno == EAGAIN) { continue }
++            guard count > 0, buffer.count + count <= 23_000_000 else { throw ExportError.render }
++            buffer.append(contentsOf: chunk.prefix(count))
 +            while let end = buffer.firstIndex(of: 10) {
 +                let reply = try JSONDecoder().decode(Reply.self, from: buffer[..<end])
 +                buffer.removeSubrange(...end)
