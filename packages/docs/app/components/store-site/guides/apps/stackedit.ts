@@ -166,7 +166,7 @@ export const stackedit: AppGuide = {
       kind: "images",
       id: "keeping-notes-safe-in-stackedit",
       heading: "Will my notes be safe in StackEdit?",
-      body: "Not without a copy somewhere else. This is where StackEdit struggles. We gave it a whole novel, and **it kept about the first fifth and dropped the rest without a warning**. The limit is 250,000 characters, or roughly 44,000 words. In a file that’s already at the limit, adding text at the top also removes the same amount from the end. Someone lost work to that limit in 2019. In 2025, another person found almost all their notes gone and couldn’t get them back. Short notes did survive closing the connection and reloading in our test. Save a separate copy of important notes. For long files, keep the original, because StackEdit’s downloaded copy loses the ending too. You can also split a long file at a heading, so each part stays under the limit. That worked with the one file we tried. If you join the parts again, delete the invisible character StackEdit adds to the start of each file it saves.",
+      body: "Not without a copy somewhere else. We gave it a whole novel, and **it kept about the first fifth and dropped the rest without a warning**. The limit is 250,000 characters, or roughly 44,000 words. In a file that’s already at the limit, adding text at the top also removes the same amount from the end. Short notes did survive closing the connection and reloading in our test. Save a separate copy of important notes. For long files, keep the original, because StackEdit’s downloaded copy loses the ending too. Before opening a long file in StackEdit, split a copy at a heading so each part is under 250,000 characters. This worked for the one file we tried. We didn’t test footnotes or links between parts.",
       images: [
         {
           label: "StackEdit, where the novel stops",
@@ -179,10 +179,6 @@ export const stackedit: AppGuide = {
         {
           text: "The limit in StackEdit’s code",
           href: "https://github.com/benweet/stackedit/blob/6dce2a5e36b755a0c244522b48a06c91a2df0f59/src/data/constants.js#L25",
-        },
-        {
-          text: "Work lost to the limit",
-          href: "https://github.com/benweet/stackedit/issues/1453",
         },
         {
           text: "The report about lost notes",
