@@ -11,7 +11,15 @@ import * as jose from "jose";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import { gfmFromMarkdown } from "mdast-util-gfm";
 import { gfm } from "micromark-extension-gfm";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  assert,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 import { z } from "zod";
 
 import { CHATGPT_DIRECTORY_PROFILE as contentDirectoryProfile } from "../../../../templates/content/server/lib/chatgpt-directory-tools.js";
@@ -2841,7 +2849,7 @@ describe("handleMcpRequest — web-standard runtime fallback (no Node req/res)",
           },
         });
         const entry = widgetConfig.actions["echo-thing"];
-        if (!entry) throw new Error("Expected fixture widget");
+        assert.isDefined(entry, "Expected fixture widget");
         await expect(
           mcpBuildServer.resolveMcpAppResourceSafely(
             widgetConfig,
