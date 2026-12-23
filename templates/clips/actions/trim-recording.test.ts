@@ -14,7 +14,7 @@ vi.mock("@agent-native/core/application-state", () => ({
 vi.mock("@agent-native/core/sharing", () => ({
   assertAccess: vi.fn(async () => ({
     role: "editor",
-    resource: { expiresAt: null },
+    resource: { expiresAt: null, ownerEmail: "owner@example.com" },
   })),
 }));
 vi.mock("drizzle-orm", () => ({

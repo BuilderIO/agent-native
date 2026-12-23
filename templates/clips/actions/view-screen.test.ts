@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 beforeEach(() => {
   vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+  vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+  vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", "release-verified");
 });
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -421,6 +423,7 @@ describe("view-screen recording access", () => {
     recording = {
       id: "rec-test",
       title: "Fake recording",
+      editsJson: "{}",
       ownerEmail: "owner@example.com",
       status: "ready",
       enableComments: true,

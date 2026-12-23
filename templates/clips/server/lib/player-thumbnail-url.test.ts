@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 beforeEach(() => {
   vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+  vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+  vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", "release-verified");
 });
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -104,6 +106,7 @@ describe("listingThumbnailUrl", () => {
       listingThumbnailUrl({
         id: "rec-1",
         kind: "video",
+        editsJson: "{}",
         ownerEmail: "owner@example.com",
         thumbnailUrl: "https://store.example/poster.jpg",
       }),
@@ -111,7 +114,7 @@ describe("listingThumbnailUrl", () => {
   });
 });
 
-it("scopes embed and listing previews to their owner", () => {
+it("routes all held previews through the thumbnail handler", () => {
   vi.stubEnv("CLIPS_VIEWER_COPIES", "selected@example.com");
   vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
   const row = {
@@ -125,10 +128,10 @@ it("scopes embed and listing previews to their owner", () => {
     }),
   };
   expect(embedThumbnails(row)).toEqual({
-    thumbnailUrl: "poster.jpg",
-    animatedThumbnailUrl: "preview.gif",
+    thumbnailUrl: "/api/thumbnail/one",
+    animatedThumbnailUrl: "/api/thumbnail/one?animated=1",
   });
-  expect(listingThumbnailUrl(row)).toBe("poster.jpg");
+  expect(listingThumbnailUrl(row)).toBe("/api/thumbnail/one");
   expect(
     embedThumbnails({ ...row, ownerEmail: "selected@example.com" })
       .thumbnailUrl,
@@ -139,6 +142,7 @@ it("keeps source thumbnails out of embed metadata and library cards after a cut"
     id: "one",
     ownerEmail: "owner@example.com",
     thumbnailUrl: "source.jpg",
+    editsJson: "{}",
     animatedThumbnailUrl: "source.gif",
   };
   expect(embedThumbnails(rec)).toMatchObject({

@@ -585,13 +585,14 @@ export default defineEventHandler(async (event: H3Event) => {
         );
       }
 
-      const copy = canViewWhileRedacting(loaded.role)
-        ? null
-        : await viewerCopyFor(
-            loaded.gateId,
-            recording.editsJson,
-            recording.ownerEmail,
-          );
+      const copy =
+        !granted && canViewWhileRedacting(loaded.role)
+          ? null
+          : await viewerCopyFor(
+              loaded.gateId,
+              recording.editsJson,
+              recording.ownerEmail,
+            );
       if (copy && (copy.state !== "ready" || loaded.gateId !== recordingId))
         return defaultSocialImageResponse();
       const sourceUrl =

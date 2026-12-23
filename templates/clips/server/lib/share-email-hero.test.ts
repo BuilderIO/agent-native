@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { recordingShareHeroHtml } from "./share-email-hero";
 
-const owner = { ownerEmail: "owner@example.com", editsJson: null };
+const owner = { ownerEmail: "owner@example.com", editsJson: "{}" };
 const CTX = { href: "https://clips.example.com/r/rec-1" };
 
 describe("recordingShareHeroHtml", () => {
@@ -10,7 +10,7 @@ describe("recordingShareHeroHtml", () => {
     vi.unstubAllEnvs();
   });
 
-  it("applies the owner scope to email previews during rollout and rollback", () => {
+  it("holds email previews for all owners during rollout and rollback", () => {
     vi.stubEnv("APP_URL", "https://clips.example.com");
     vi.stubEnv("CLIPS_VIEWER_COPIES", owner.ownerEmail);
     vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
@@ -25,7 +25,7 @@ describe("recordingShareHeroHtml", () => {
     expect(recordingShareHeroHtml(row, CTX)).toBeUndefined();
     expect(
       recordingShareHeroHtml({ ...row, ownerEmail: "other@example.com" }, CTX),
-    ).toContain("/poster.jpg");
+    ).toBeUndefined();
     vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", owner.ownerEmail);
     vi.stubEnv("CLIPS_VIEWER_COPIES", undefined);
     expect(recordingShareHeroHtml(row, CTX)).toBeUndefined();
