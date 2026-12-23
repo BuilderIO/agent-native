@@ -762,10 +762,6 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1200, 750],
     [1200, 750],
   ],
-  "code-server": [
-    [1760, 1100, "e2e0f1c5e2fe"],
-    [2400, 1500, "260c620f7563"],
-  ],
   codeedit: [
     [1280, 800],
     [1440, 900],

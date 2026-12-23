@@ -3,18 +3,18 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const vsCodeAlternatives: AlternativesGuide = {
   slug: "vs-code",
-  lead: "VS Code is already free, so people leave because it feels heavy, because the AI keeps growing, or because they want an editor that’s open source all the way through. We compared it with **VS Code (OSS)** and **Zed** to see which one you could actually work in.",
+  lead: "VS Code is already free, so what would you gain by switching? We compared it with **VS Code (OSS)** and **Zed** to see which extensions, shortcuts and ways of working you could keep.",
   overview:
-    "**VS Code (OSS) is the easy one**: it’s VS Code, open all the way through, so there’s very little to relearn. **Zed is where you start to notice a different idea** of what an editor should be: less around the edges, more room for code.",
+    "**VS Code (OSS) keeps the familiar layout** inside Agent-Native. **Zed gives more of the window to your code** and shows several changed files in one scrolling view.",
   original: {
     intro:
-      "The original, from Microsoft: **the editor most people already know**, with more extensions than anything else.",
+      "**Microsoft’s free editor** has a catalog that includes tools you won’t find in either alternative, such as Pylance for Python.",
     slides: [
       {
         src: "/store-preview/guides/vs-code/d-vs-main.webp",
         alt: "VS Code with a project open.",
         caption:
-          "The layout everyone else gets compared with. Icons down the left, tabs on top.",
+          "VS Code puts the file tree on the left and open files in tabs above the code.",
       },
       {
         src: "/store-preview/guides/vs-code/d-vs-git.webp",
@@ -24,7 +24,8 @@ export const vsCodeAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/vs-code/d-vs-debug.webp",
         alt: "Debugging in VS Code.",
-        caption: "Pause on any line and step through the program from there.",
+        caption:
+          "The yellow line shows where the program paused. The call stack is on the left.",
       },
       {
         src: "/store-preview/guides/vs-code/d-vs-term.webp",
@@ -34,16 +35,16 @@ export const vsCodeAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "If you’ve written code in the last few years, you’ve probably used this one. Files on the left, code in the middle, a terminal underneath. **It starts out fairly plain, and you build it up with extensions as you need them.**",
+        "Files on the left, code in the middle, a terminal underneath. **You build up the editor with extensions** as you need them.",
       good: [
-        "**A new language is usually one install away.** Add the Python or Java extension and you get suggestions and error checking without writing config files. It’s the reason some people switched to it in the first place.",
-        "**Working on another computer feels normal.** Connect over SSH and your files, terminal and extensions all run over there, while you type here.",
-        "**It’s a good home for notebooks.** You can run a Jupyter notebook in the same window as the rest of your project, and some people keep VS Code around just for this.",
+        "**You can add support for a language as you go.** One developer says installing an extension was enough to get started in most languages.",
+        "**You can leave the project on a server.** Microsoft’s Remote SSH extension lets you open the files and run commands there from the editor on your laptop.",
+        "**Notebooks fit alongside your code.** Microsoft’s Jupyter extension lets you run a notebook in the same window as your project. One PyCharm user still opens VS Code for notebooks.",
       ],
       bad: [
-        "**It can drag.** People describe lag while typing, and laptops that bog down. If yours suddenly slows, an extension may be the cause.",
-        "**Extensions get a lot of access.** One can read your files, use the network and run other programs, so stick to publishers you trust.",
-        "**People don’t agree on Copilot.** One says it won them over from Emacs. Another turned it off because the code it wrote had become a hurdle.",
+        "**It can drag.** People describe lag while typing. Microsoft’s Extension Bisect command can help you check whether an extension is responsible.",
+        "**Extensions need your trust.** One developer limits how many they install because of the access they get to the computer.",
+        "**Copilot divides opinion.** One developer credits it with helping them switch from Emacs. If you’d rather work without it, Microsoft offers one setting to hide the AI tools.",
       ],
       quotes: [
         {
@@ -107,41 +108,18 @@ export const vsCodeAlternatives: AlternativesGuide = {
   apps: {
     "code-server": {
       intro:
-        "**VS Code, completely open source, and yours to change.** The Store edition opens inside Agent-Native. Try a mod to move your tabs to the side or change the whole layout.",
-      slides: [
-        {
-          src: "/store-preview/guides/vs-code/d-oss-main.webp",
-          alt: "VS Code (OSS) with the same project open.",
-          caption:
-            "You’ll know your way around. Same layout, same menus, same settings.",
-        },
-        {
-          src: "/store-preview/guides/vs-code/d-oss-three.webp",
-          alt: "Resolving a merge conflict in VS Code (OSS).",
-          caption: "The same three-way merge editor as VS Code.",
-        },
-        {
-          src: "/store-preview/guides/vs-code/d-oss-debug.webp",
-          alt: "Debugging in VS Code (OSS).",
-          caption: "Breakpoints and stepping work the way you’re used to.",
-        },
-        {
-          src: "/store-preview/guides/vs-code/d-oss-side.webp",
-          alt: "Two files side by side in VS Code (OSS).",
-          caption: "Split the window as often as you like.",
-        },
-      ],
+        "**VS Code (OSS) is built on VS Code’s open-source core.** The Store edition opens inside Agent-Native.",
       review: {
         intro:
           "**You’ll recognize the layout, menus and settings.** Agent-Native runs code-server on your computer. You can also host it yourself to reach the same workspace from another device.",
         good: [
-          "**Your laptop can be the weak one.** The heavy work happens on the computer that hosts it, so people code from old laptops and small tablets.",
+          "**You can work from a tablet if you host code-server yourself.** One developer used an iPad and keyboard on a long bus commute.",
           "**The app itself is yours to change.** Mods can go further than extensions. One moves your open files into a searchable sidebar, for example.",
-          "**It isn’t a stripped-down copy.** Debugging, the merge editor and Copilot come with it, and Python and Jupyter are in its catalog.",
+          "**You can bring your shortcuts.** Coder’s guide explains how to copy your VS Code settings and keyboard shortcuts.",
         ],
         bad: [
-          "**You’re the one who looks after it.** Something has to stay switched on, and you have to keep strangers out. A few people describe fighting with Docker and Git logins.",
-          "**It’s made for one person.** There are no separate accounts for a team. Its makers suggest a virtual machine for each person instead.",
+          "**Remote access takes setup.** If you host code-server yourself, you need to keep that computer on and control who can connect.",
+          "**Check your extensions first.** We found Python and Jupyter in Open VSX, but Pylance, Live Share and Microsoft’s C# and C++ tools were missing.",
           "**iPads can be fussy.** Safari may pause the tab when you switch apps, and then you lose your connection.",
         ],
         quotes: [
@@ -167,17 +145,21 @@ export const vsCodeAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I really code on an iPad with it?",
-            a: "Yes, and people do. Open it in Safari and choose Add to Home Screen, which gives you more room and more of your shortcuts. Bring a real keyboard. Cmd+N still opens a browser window instead of a new file.",
+            a: "Yes, if you host code-server on another computer and connect from the iPad’s browser. One iPad user got Cmd+N back by adding it to the home screen, but the keyboard stopped responding after a switch to Safari and back.",
             sources: [
               [
                 "code-server’s iPad guide",
                 "https://coder.com/docs/code-server/ipad",
               ],
+              [
+                "An iPad user’s experience",
+                "https://news.ycombinator.com/item?id=29027498",
+              ],
             ],
           },
           {
-            q: "Is it safe to put on the internet?",
-            a: "Only behind a password and an encrypted connection. Anyone who gets in has your terminal, and so your whole computer. One safe setup is to keep it private and reach it over SSH.",
+            q: "How do I protect a server I host myself?",
+            a: "Anyone who signs in can run commands on the host. The setup guide recommends keeping the server private and connecting over SSH, or using HTTPS with a password.",
             sources: [
               [
                 "code-server’s setup guide",
@@ -187,14 +169,14 @@ export const vsCodeAlternatives: AlternativesGuide = {
           },
           {
             q: "What if my extension isn’t in the catalog?",
-            a: "Microsoft doesn’t let other editors use its marketplace. If its makers offer a .vsix file, you can add that by hand. Microsoft’s own tools, like Pylance, are the ones you’ll probably have to give up.",
+            a: "Check whether its publisher offers a .vsix file for other editors. The code-server FAQ explains how to install one by hand. For Pylance, you’ll need a different Python tool.",
             sources: [
               ["code-server’s FAQ", "https://coder.com/docs/code-server/FAQ"],
             ],
           },
           {
             q: "How is this different from VSCodium?",
-            a: "VSCodium opens in its own window. The Store edition of VS Code (OSS) opens inside Agent-Native. Both are built from VS Code’s open core.",
+            a: "The Store edition of VS Code (OSS) opens inside Agent-Native. VSCodium opens in its own window. Both are built from VS Code’s open core.",
             sources: [
               ["VSCodium", "https://vscodium.com/"],
               ["code-server on GitHub", "https://github.com/coder/code-server"],
@@ -205,7 +187,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
     },
     zed: {
       intro:
-        "**Written from scratch in Rust to feel instant**, with coding agents and live collaboration built in.",
+        "**Zed is an open-source desktop editor** with live collaboration and a choice of coding agents.",
       slides: [
         {
           src: "/store-preview/guides/vs-code/d-zed-main.webp",
@@ -216,7 +198,8 @@ export const vsCodeAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/vs-code/d-zed-git.webp",
           alt: "Reviewing changes in Zed.",
-          caption: "Review and commit without leaving the editor.",
+          caption:
+            "Zed shows changes to the README and the code together, one file below the other.",
         },
         {
           src: "/store-preview/guides/vs-code/d-zed-term.webp",
@@ -234,13 +217,13 @@ export const vsCodeAlternatives: AlternativesGuide = {
           "Zed gives most of the window to your code. The file tree sits on the right, there are few buttons, and the keyboard gets you almost everywhere. **If VS Code feels crowded, you’ll notice the quiet first.**",
         good: [
           "**People praise how fast it feels.** One person who switched says it doesn’t lag or eat all their memory.",
-          "**You can edit search results right where they are.** Search the whole project, then fix every match in one scrolling view without opening each file.",
-          "**Pairing doesn’t need an extension.** Share your project with a teammate and type in the same files. Voice chat is built in too.",
+          "**You can edit search results right where they are.** Zed’s guide to multibuffers shows how to search a project and fix matches in one scrolling view without opening each file.",
+          "**Pairing doesn’t need an extension.** Zed’s collaboration guide describes how to share a project, edit the same files and talk to a teammate as you work.",
         ],
         bad: [
           "**Your VS Code extensions stay behind.** Zed’s own can’t add a custom panel, so some of them can’t be rebuilt for it at all.",
-          "**Python and TypeScript don’t suit everyone.** Simple projects are usually fine. People run into trouble with unusual setups and Python version managers.",
-          "**Notebooks aren’t there yet.** You can run code a piece at a time in an ordinary file, but one regular notebook user points out that it can’t play audio.",
+          "**Try your own project before you switch.** One Python developer kept returning to PyCharm. Another found VS Code handled an unusual TypeScript setup better.",
+          "**Running a cell is different from editing a notebook.** Zed’s documentation shows how to run sections of an ordinary file. Microsoft’s Jupyter extension gives VS Code a dedicated notebook editor.",
         ],
         quotes: [
           {
@@ -275,7 +258,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
           },
           {
             q: "Is Zed ready for Python?",
-            a: "For many projects, yes. Error checking, formatting and a debugger work without extra extensions, and its terminal turns on your virtual environment for you. Try it on your own project before you commit, because this is where people’s experiences differ most.",
+            a: "Zed’s Python guide covers error checking, formatting and debugging. Try your project’s virtual environment and run its tests before you switch.",
             sources: [
               ["Zed’s Python guide", "https://zed.dev/docs/languages/python"],
             ],
