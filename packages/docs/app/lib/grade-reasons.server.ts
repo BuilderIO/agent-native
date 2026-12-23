@@ -238,8 +238,8 @@ export const gradeReasons: Partial<
     Memos: {
       Compatibility: {
         sentence:
-          "Memos documents how to restore its own backups, but we couldn’t verify a way to import files from Apple Notes.",
-        status: "Can't test yet",
+          "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -3805,8 +3805,8 @@ export const gradeReasons: Partial<
     Memos: {
       Compatibility: {
         sentence:
-          "Memos documents how to restore its own backups, but we couldn’t verify a way to import files from Apple Notes.",
-        status: "Can't test yet",
+          "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
+        status: "Not tested",
       },
       Performance: {
         sentence:

@@ -74,7 +74,7 @@ export const docsQuestions: Record<string, Question[]> = {
   "apple-notes": [
     [
       "Which Apple Notes export should I use for notes I want to edit in Memos?",
-      "**Choose Markdown for editable text.** Open the exported file, copy the text and paste it into a new memo. Attach photos separately. The Memos importer expects a Memos ZIP and won’t open an Apple Notes export directly.",
+      "**Choose Markdown for editable text.** Open the exported file, copy the text and paste it into a new memo. Attach photos separately.",
       "Export notes on a Mac",
       "https://support.apple.com/guide/notes/import-export-and-print-notes-not201900c07/mac",
     ],

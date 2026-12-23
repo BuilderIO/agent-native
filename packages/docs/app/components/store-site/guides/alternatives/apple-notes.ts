@@ -120,7 +120,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I move my Apple Notes into Memos?",
-            a: "Memos’ guide explains how to restore its own backups. We couldn’t verify a way to import an Apple Notes export.",
+            a: "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
             sources: [
               [
                 "Memos documentation",
