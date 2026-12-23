@@ -270,6 +270,33 @@ export const typora: GuideData = {
         },
       ],
     },
+    {
+      name: "Zettlr",
+      love: "**Writers like keeping plain text files** they can open in other apps. They can link notes offline and cite sources from Zotero.",
+      miss: "**Notes with lots of equations can slow down.** One writer noticed this while taking scientific notes. Another reported crashes when a different program changed an open file.",
+      quotes: [
+        {
+          text: "I was using Typora, but now I use Zettlr. It's free for every desktop platform and open source.",
+          source: "Hacker News, 2023",
+          href: "https://news.ycombinator.com/item?id=38237220",
+        },
+        {
+          text: "Coolest feature: You can hyperlink your notes offline.",
+          source: "Bluesky, 2025",
+          href: "https://bsky.app/profile/noaharroyo.bsky.social/post/3m2xybcmags2l",
+        },
+        {
+          text: "What I don't like is that the performance is quite bad, especially when there are many equations in a note.",
+          source: "Hacker News, 2024",
+          href: "https://news.ycombinator.com/item?id=41326879",
+        },
+        {
+          text: "I really like Zettlr, but I find it is always crashing when markdown changes behind the scenes and it has the document open.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=47883809",
+        },
+      ],
+    },
   ],
   questions: [
     [

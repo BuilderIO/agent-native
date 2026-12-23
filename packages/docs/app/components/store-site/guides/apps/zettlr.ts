@@ -251,35 +251,6 @@ export const zettlr: AppGuide = {
       "https://www.zettlr.com/download",
     ],
   ],
-  reports: [
-    {
-      name: "Zettlr",
-      love: "**Several people praise Zettlr for academic writing**, and especially that it works with Zotero. Others came for a free, open app that keeps ordinary files, some of them from Obsidian.",
-      miss: "**Two people left Zettlr for Obsidian, partly for its add-ons.** One person finds there’s too much on Zettlr’s screen, and another found it slow to learn. A couple say it crashed or didn’t run properly.",
-      quotes: [
-        {
-          text: "I was using Typora, but now I use Zettlr. It's free for every desktop platform and open source.",
-          source: "Hacker News, 2023",
-          href: "https://news.ycombinator.com/item?id=38237220",
-        },
-        {
-          text: "I used it exclusively for writing my Masters thesis and it won me over.",
-          source: "Hacker News, 2021",
-          href: "https://news.ycombinator.com/item?id=26724005",
-        },
-        {
-          text: "I really like Zettlr, but I find it is always crashing when markdown changes behind the scenes and it has the document open.",
-          source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=47883809",
-        },
-        {
-          text: "I was a heavy Zettlr user for a few years, but I've since switched to Obsidian and haven't looked back.",
-          source: "Hacker News, 2024",
-          href: "https://news.ycombinator.com/item?id=41327990",
-        },
-      ],
-    },
-  ],
   notes: {
     citations:
       "In Zettlr, you first save your Zotero library to a file. Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to connect Typora to Zotero. It needs a separate plugin system and a Zotero plugin called Better BibTeX, both set up by hand. We haven’t tried it.",

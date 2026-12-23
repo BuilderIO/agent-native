@@ -17,21 +17,9 @@ export const vectorcraftHighlights: ReviewQuote[] = [
     url: "https://bsky.app/profile/warpcoregames.bsky.social/post/3n2uxhmuewk2a",
   },
   {
-    kind: "good",
-    text: "Not tried everything yet, but the shape-builder tool is cleaner than the one from Inkscape.",
-    source: "Bluesky, 2026",
-    url: "https://bsky.app/profile/sachapfister.bsky.social/post/3n3ajtj5ebk2j",
-  },
-  {
     kind: "bad",
-    text: "if only pressure sensitivity would work. #VectorCraft is close, but not close enough to lure me over.",
+    text: "I tried out VectorCraft, and it is as inscrutable as Illustrator.",
     source: "Bluesky, 2026",
-    url: "https://bsky.app/profile/oosterhagen.bsky.social/post/3mxj6ckbolc2m",
-  },
-  {
-    kind: "bad",
-    text: "Handling of variable fonts just sucks. There are currently no slider controls.",
-    source: "Signs101, 2026",
-    url: "https://www.signs101.com/threads/vectorcraft-is-anyone-using-it.184260/#post-1702201",
+    url: "https://bsky.app/profile/padcrafting.com/post/3mycsoxq2nu2x",
   },
 ];

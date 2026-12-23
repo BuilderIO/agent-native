@@ -235,15 +235,9 @@ export const illustratorAlternatives: AlternativesGuide = {
           },
           {
             kind: "good",
-            text: "managed to make my game's multiplayer badges. No crashes, no jankiness.",
+            text: "I managed to make my game's multiplayer badges. No crashes, no jankiness.",
             source: "Bluesky, 2026",
             url: "https://bsky.app/profile/warpcoregames.bsky.social/post/3n2uxhmuewk2a",
-          },
-          {
-            kind: "good",
-            text: "Not tried everything yet, but the shape-builder tool is cleaner than the one from Inkscape.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/sachapfister.bsky.social/post/3n3ajtj5ebk2j",
           },
           {
             kind: "bad",

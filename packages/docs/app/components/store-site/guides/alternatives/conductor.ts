@@ -51,9 +51,9 @@ export const conductorAlternatives: AlternativesGuide = {
         },
         {
           kind: "good",
-          text: "Seems pretty great so far and has a really nice UI/UX for creating PRs.",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/marclittlemore.com/post/3m7slwmlsg42f",
+          text: "I'm using conductor.build and running both Claude Code and Codex. It's taken 95% of my workflow and I'm loving it",
+          source: "Hacker News, 2025",
+          url: "https://news.ycombinator.com/item?id=46029331",
         },
         {
           kind: "bad",
@@ -63,9 +63,9 @@ export const conductorAlternatives: AlternativesGuide = {
         },
         {
           kind: "bad",
-          text: "I find myself switching panes between conductor or codex and zed because of code navigation.",
+          text: "Conductor's been crashing on startup all morning, and nothing I try fixes it.",
           source: "Hacker News, 2026",
-          url: "https://news.ycombinator.com/item?id=47627210",
+          url: "https://news.ycombinator.com/item?id=47650258",
         },
       ],
       link: ["Visit Conductor", "https://www.conductor.build/"],

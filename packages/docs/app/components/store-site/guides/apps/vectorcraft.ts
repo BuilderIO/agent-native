@@ -113,7 +113,7 @@ export const vectorcraft: AppGuide = {
   takeaway:
     "**Switch to VectorCraft if you make your own logos, icons, posters or maps and hand over a PDF or an SVG.** It's also a good way to open old .ai files after you stop paying Adobe. Stay with Illustrator if clients expect an editable .ai file back, or if you draw all day with a tablet.",
   feedback:
-    "Early users like how close VectorCraft feels to Illustrator. On its public bug list, people report crashes and drawing tablets that don't respond.",
+    "The feedback count includes Hacker News, Bluesky and Linux app store reviews. Reports about drawing tablets on the public bug list are separate.",
   method: [
     [
       "We opened the nine maps with VectorCraft’s command-line tool. We haven’t tested gradient mesh or several artboards in one file.",

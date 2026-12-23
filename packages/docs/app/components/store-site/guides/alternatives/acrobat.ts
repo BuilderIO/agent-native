@@ -155,27 +155,21 @@ export const acrobatAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
-            text: "…PdfCraft works well enough for me that I cancelled my subscription",
+            text: "PdfCraft works well enough for me that I cancelled my subscription.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50065902",
           },
           {
             kind: "good",
-            text: "Finally an open-source PDF reader with all the functionalities we need!",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/gonzalezgarcia.bsky.social/post/3mxmuyaalh22e",
+            text: "PDFCraft works fine for me on a 4k screen connected to an older laptop with an integrated Intel graphics card, blazing fast and smooth.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=50410810",
           },
           {
             kind: "bad",
-            text: "Since 0.23.0 page content renders soft. 0.22.0 with the same file and zoom is sharp, so I went back to 0.22.0 for now.",
-            source: "GitHub, 2026",
-            url: "https://github.com/storytold/pdfcraft/issues/8820",
-          },
-          {
-            kind: "bad",
-            text: "but it would be convenient if the print in grayscale works fine",
-            source: "GitHub, 2026, on printing in gray",
-            url: "https://github.com/storytold/pdfcraft/issues/9275",
+            text: "It will get better, but the released I tried in the < 0.10 range really needed a lot more work.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=50802441",
           },
         ],
         questions: [
