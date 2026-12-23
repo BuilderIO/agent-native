@@ -138,6 +138,11 @@ const jaJP = {
       "⌘S を押し、フォルダを選んで保存します。キャンセルしたら再度 ⌘S を押します。ファイルを閉じ、File → Open で図形を確認します。",
   },
   store: {
+    resizedPreview: "。プレビューは縮小してトリミングしています。",
+    comfyResizeAlt:
+      "ComfyUI のサイズ変更ステップと、その横に表示された縮小後の蝶の写真",
+    comfyResizeCaption:
+      "ComfyUI で蝶の写真のサイズを変更し、結果を表示しています。モデルは使用していません。",
     clipsChaptersAlt:
       "Clips の「Copy chapters」Mod に表示された 5 つのチャプターのタイトルと開始時刻。",
     clipsLoopAlt:

@@ -129,6 +129,10 @@ const arSA = {
       "اضغط ⌘S واختر مجلدًا وأكّد الحفظ. إذا ألغيت العملية فاضغط ⌘S مجددًا. أغلق الملف وافتحه من File → Open للتحقق من الرسم.",
   },
   store: {
+    resizedPreview: ". تم تصغير صورة المعاينة واقتصاصها.",
+    comfyResizeAlt: "خطوة تغيير الحجم في ComfyUI بجوار صورة الفراشة المصغّرة",
+    comfyResizeCaption:
+      "يغيّر ComfyUI حجم صورة فراشة ويعرض النتيجة دون استخدام أي نموذج.",
     clipsChaptersAlt:
       "يعرض تعديل «Copy chapters» في Clips عناوين خمسة فصول ووقت بدء كل منها.",
     clipsLoopAlt:

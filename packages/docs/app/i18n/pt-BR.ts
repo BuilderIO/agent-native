@@ -146,6 +146,11 @@ const ptBR = {
       "Pressione ⌘S, escolha uma pasta e confirme em Salvar. Se cancelar, pressione ⌘S de novo. Feche o arquivo e confira o desenho em File → Open.",
   },
   store: {
+    resizedPreview: ". Prévia redimensionada e recortada.",
+    comfyResizeAlt:
+      "A etapa de redimensionamento no ComfyUI ao lado da foto reduzida da borboleta",
+    comfyResizeCaption:
+      "O ComfyUI redimensiona a foto de uma borboleta e mostra o resultado. Nenhum modelo é usado.",
     clipsChaptersAlt:
       "O mod Copy chapters do Clips mostra os títulos e os tempos de início de cinco capítulos.",
     clipsLoopAlt:

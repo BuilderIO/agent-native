@@ -147,6 +147,11 @@ const deDE = {
       "Drücke ⌘S, wähle einen Ordner und bestätige mit Speichern. Nach einem Abbruch drücke erneut ⌘S. Schließe die Datei und prüfe deine Zeichnung über File → Open.",
   },
   store: {
+    resizedPreview: ". Vorschau verkleinert und zugeschnitten.",
+    comfyResizeAlt:
+      "Der Schritt zum Skalieren in ComfyUI neben dem verkleinerten Schmetterlingsfoto",
+    comfyResizeCaption:
+      "ComfyUI verkleinert ein Schmetterlingsfoto und zeigt das Ergebnis an. Dabei wird kein Modell verwendet.",
     clipsChaptersAlt:
       "Die Mod „Copy chapters“ in Clips zeigt fünf Kapitel mit Titel und Startzeit.",
     clipsLoopAlt:

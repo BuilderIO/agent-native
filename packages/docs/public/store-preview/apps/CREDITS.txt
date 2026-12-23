@@ -2119,9 +2119,10 @@ Ghostty (command palette and background image)
 https://ghostty.org/images/1-2-0/palette-macos.png
 https://ghostty.org/images/1-2-0/background-image.png
 
-ComfyUI (workflow tutorials)
-https://mintcdn.com/dripart/Y1vvksJIVhyGxEpl/images/tutorial/gettingstarted/result.png
-https://mintcdn.com/dripart/OltlUSVBSNcJsDMs/images/tutorial/basic/text-image-workflow.jpg
+ComfyUI (comfyui-butterfly.webp and comfyui-butterfly-2.webp)
+Local captures of ComfyUI 0.49.0 running a small sample workflow without a model: it loads, resizes and previews a photo.
+Photo of a butterfly by Wilfredo Rodríguez (Wilfredor), CC0. Preview resized and cropped.
+https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg
 
 Zen Browser, https://zen-browser.app/
 zen.webp is a local capture of Zen Browser 1.27b in split view with two sample pages.

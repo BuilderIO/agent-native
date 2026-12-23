@@ -149,6 +149,10 @@ const enUS = {
       "Press ⌘S, choose a folder and confirm Save. If you cancel, press ⌘S again. Close the file and use File → Open to check your drawing.",
   },
   store: {
+    resizedPreview: ". Preview resized and cropped.",
+    comfyResizeAlt: "ComfyUI’s resize step beside the smaller butterfly photo",
+    comfyResizeCaption:
+      "ComfyUI resizes a butterfly photo and shows the result. No model is used.",
     clipsChaptersAlt:
       "The Copy chapters mod in Clips shows five chapter titles and their start times.",
     clipsLoopAlt:

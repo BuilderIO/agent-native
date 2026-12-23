@@ -109,6 +109,10 @@ const zhCN = {
       "按 ⌘S，选择文件夹并确认保存。若取消，请再按 ⌘S。关闭文件，通过 File → Open 查看刚才的图形。",
   },
   store: {
+    resizedPreview: "。预览图已缩小并裁剪。",
+    comfyResizeAlt: "ComfyUI 中的尺寸调整步骤和旁边缩小后的蝴蝶照片",
+    comfyResizeCaption:
+      "ComfyUI 调整一张蝴蝶照片的尺寸并显示结果。这个过程没有使用模型。",
     clipsChaptersAlt:
       "Clips 的“Copy chapters”模组显示五个章节的标题和起始时间。",
     clipsLoopAlt:

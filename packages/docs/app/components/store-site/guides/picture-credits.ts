@@ -6,6 +6,7 @@ type Credit = {
   href: string;
   prefix: string;
   suffix?: string;
+  suffixKey?: "store.resizedPreview";
   lightBackground?: boolean;
 };
 
@@ -425,12 +426,14 @@ credit(
   "https://github.com/storytold/texturecraft/tree/v0.7.4/docs/images",
   "/store-preview/guides/texturecraft-review/workspace-texturecraft.webp",
 );
-credit(
-  "ComfyUI",
-  "https://docs.comfy.org/",
-  "/store-preview/apps/comfyui.webp",
-  "/store-preview/apps/comfyui-2.webp",
-);
+for (const view of ["", "-2"])
+  credits.set(`/store-preview/apps/comfyui-butterfly${view}.webp`, {
+    prefix: "Photo: ",
+    maker: "Wilfredo Rodríguez (CC0)",
+    href: "https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg",
+    suffix: ". Preview resized and cropped.",
+    suffixKey: "store.resizedPreview",
+  });
 credit(
   "Warp",
   "https://docs.warp.dev/terminal/blocks/",

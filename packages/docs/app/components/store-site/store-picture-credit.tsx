@@ -18,7 +18,7 @@ export function PictureCredit({ src }: { src: string }) {
       <a href={credit.href} className="underline! underline-offset-4">
         {credit.maker}
       </a>
-      {credit.suffix}
+      {credit.suffixKey ? t(credit.suffixKey) : credit.suffix}
     </span>
   );
 }

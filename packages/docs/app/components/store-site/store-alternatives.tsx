@@ -534,7 +534,8 @@ const heroDescriptions: Partial<Record<string, string>> = {
   mermaid: "Diagram source beside a server and database diagram",
   graphviz: "DOT source beside a network of connected places",
   openclaw: "A conversation about choosing a cover photo for a trail guide",
-  comfyui: "Connected image processing nodes and a preview of a purple bottle",
+  comfyui:
+    "Three connected steps that load, resize and preview a butterfly photo",
   excalidraw: "A flowchart linking sketches, prototypes, feedback and release",
   appflowy: "A Yosemite trip plan with a daily itinerary and a checklist",
   stackedit: "Markdown travel notes beside their formatted preview",
@@ -1024,6 +1025,16 @@ function AppSections({
             ? appScreenshots(app)
             : [];
         const shot = shots.at(1) ?? (apps.length > 1 ? shots.at(0) : undefined);
+        const gallery =
+          shot?.src === "/store-preview/apps/comfyui-butterfly-2.webp"
+            ? [
+                {
+                  ...shot,
+                  alt: t("store.comfyResizeAlt"),
+                  caption: t("store.comfyResizeCaption"),
+                },
+              ]
+            : slides;
         const illustration =
           app &&
           shot &&
@@ -1172,9 +1183,9 @@ function AppSections({
                     : "mt-4"
                 }
               >
-                {slides.length > 0 ? (
+                {gallery.length > 0 ? (
                   <div className="min-w-0">
-                    <InterfaceGallery slides={slides} />
+                    <InterfaceGallery slides={gallery} />
                   </div>
                 ) : (
                   illustration && (
