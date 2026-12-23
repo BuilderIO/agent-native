@@ -181,7 +181,7 @@ export const univer: AppGuide = {
   ],
   compatibility: {
     heading: "Can Univer Sheets open an Excel workbook?",
-    body: "Not in the free version. **It can’t open an XLSX file or save one**, so you can’t edit someone’s workbook and send it back. That’s why it scores 0 of 20: we never got as far as testing the workbooks we used for the other apps. The commercial version can open Excel files, but we haven’t tried it. We entered the data in the pictures on this page ourselves. To move a small sheet over for free, you’d copy the cells and check the result. To open a whole workbook of your own, LibreOffice Calc, GenOffice Sheets and GridCraft are free. Keep Excel for designed workbooks and files you send back and forth.",
+    body: "Not in the free version. **It can’t open an XLSX file or save one**, so you can’t edit someone’s workbook and send it back. That’s why it scores 0 of 20: we never got as far as testing the workbooks we used for the other apps. The commercial version can open Excel files, but we haven’t tried it. The data in the pictures on this page was added with code. To move a small sheet over for free, you’d copy the cells and check the result. To open a whole workbook of your own, LibreOffice Calc, GenOffice Sheets and GridCraft are free. Keep Excel for designed workbooks and files you send back and forth.",
     evidence: {
       label: "See what’s in each version",
       href: "https://univer.ai/pricing/",
