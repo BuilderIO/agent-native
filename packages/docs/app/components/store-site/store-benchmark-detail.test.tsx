@@ -178,8 +178,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(code).toContain("Extensions with their own panels");
   expect(code).not.toContain("ms-vscode.extension-test-runner");
   const ossRow = code?.split('id="score-code-server"')[1]?.split("</tr>")[0];
-  // oracle-change: Both withheld grades must be visible in the editor’s score row.
-  expect(ossRow?.match(/Can’t test yet/g)).toHaveLength(2);
+  // oracle-change: All three withheld grades, Overall, Features and Performance, must be visible in the editor’s score row.
+  expect(ossRow?.match(/Can’t test yet/g)).toHaveLength(3);
   // oracle-change: 16 of 28 unconfirmed features prevent a VS Code (OSS) Features grade.
   expect(code).not.toContain('aria-label="VS Code (OSS) · Features');
   // oracle-change: A missing Features grade also withholds Overall for VS Code (OSS).
@@ -193,9 +193,9 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(guideText).toContain(
     "Overall (VS Code (OSS)): VS Code (OSS) has no overall grade yet because its features grade is missing.",
   );
-  // oracle-change: VS Code (OSS) keeps its Not tested Performance reason because this test did not time it.
+  // oracle-change: VS Code (OSS) keeps its Can't test yet Performance reason because timing stopped before it started.
   expect(guideText).toContain(
-    "Performance (VS Code (OSS)): We haven’t finished timing VS Code (OSS) yet.",
+    "Performance (VS Code (OSS)): We stopped before timing VS Code (OSS) because macOS showed a prompt we couldn’t identify after we started Agent-Native, the app it runs in.",
   );
   // oracle-change: Zed still has every grade that counts toward Overall. Speed does not count toward Overall, so its letter stays B.
   expect(code).toMatch(/aria-label="Zed · Overall · B · /);
@@ -218,7 +218,7 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(code).toContain(
     'aria-label="Zed · Performance · B · 89.7/100, borderline (89 to 90)"',
   );
-  // oracle-change: VS Code (OSS) was not timed, so it has no graded Performance label and keeps its Not tested reason.
+  // oracle-change: VS Code (OSS) was not timed, so it has no graded Performance label and keeps its Can't test yet reason.
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · C ·');
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · B ·');
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · A ·');
