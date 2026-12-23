@@ -3725,6 +3725,8 @@ describe("compact skills summary and the request registry", () => {
       AgentChatPluginOptions,
       | "validateDataWidget"
       | "reasoningEffort"
+      | "actions"
+      | "lazyContext"
       | "disableAutomaticContextPrefetch"
       | "initialToolNames"
       | "leanPrompt"
@@ -3777,6 +3779,62 @@ describe("compact skills summary and the request registry", () => {
     // batching rule itself.
     expect(systemPrompt).toContain("emit them in the same step");
   });
+
+  it.each([
+    {
+      lazyContext: true,
+      disableAutomaticContextPrefetch: true,
+      deferred: false,
+    },
+    {
+      lazyContext: false,
+      disableAutomaticContextPrefetch: true,
+      deferred: true,
+    },
+    {
+      lazyContext: true,
+      disableAutomaticContextPrefetch: false,
+      deferred: true,
+    },
+  ])(
+    "limits widget hints to permitted starter tools for lazy=$lazyContext opt-out=$disableAutomaticContextPrefetch",
+    async ({ lazyContext, disableAutomaticContextPrefetch, deferred }) => {
+      const widget = (renderer: string) => ({
+        tool: {
+          description: "Render a chart",
+          parameters: { type: "object" as const, properties: {} },
+        },
+        chatUI: { renderer },
+        run: async () => ({}),
+      });
+      const { handler } = await mountLeanHandler("minimal", {
+        leanPrompt: false,
+        lazyContext,
+        disableAutomaticContextPrefetch,
+        initialToolNames: ["starter-chart", "hidden-chart"],
+        actions: () => ({
+          "starter-chart": widget("starter-widget"),
+          "deferred-chart": widget("deferred-widget"),
+          "hidden-chart": widget("hidden-widget"),
+        }),
+      });
+      const prompt = await runWithRequestContext(
+        {
+          userEmail: "user@example.test",
+          orgScope: "personal",
+          run: { allowedActionNames: ["starter-chart", "deferred-chart"] },
+        },
+        () =>
+          handler.systemPrompt(
+            new H3Event(new Request("https://app.example.test/chat")),
+          ),
+      );
+      expect(prompt).toContain("starter-widget");
+      expect(prompt.includes("deferred-widget")).toBe(deferred);
+      expect(prompt).not.toContain("hidden-widget");
+      expect(handler.actions).toHaveProperty("deferred-chart");
+    },
+  );
 
   it("forwards the context opt-out and keeps starter tools on the standard prompt path", async () => {
     const { handler, systemPrompt } = await mountLeanHandler(
