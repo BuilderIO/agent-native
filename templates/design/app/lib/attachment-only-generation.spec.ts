@@ -119,10 +119,5 @@ describe("isAttachmentOnlyGeneration", () => {
       expect(isAttachmentOnlyGeneration("", [image])).toBe(false);
       expect(isAttachmentOnlyGeneration("", [image, file("Notes")])).toBe(true);
     }
-    const svg = { ...file(undefined, "logo.svg"), type: "image/svg+xml" };
-    expect(isAttachmentOnlyGeneration("", [svg])).toBe(true);
-    expect(promptWithAttachedText(ATTACHMENT_ONLY_MESSAGE, [svg])).toContain(
-      ATTACHMENT_ONLY_MESSAGE,
-    );
   });
 });

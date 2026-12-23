@@ -2,7 +2,11 @@ import { appendAgentChatContextToMessage } from "@agent-native/core/shared";
 import { DESIGN_MUTATION_REQUIRED_DIRECTIVE } from "@shared/mutation-turn";
 import { describe, expect, it } from "vitest";
 
-import { resolveAttachmentOnlyGenerationPrompt } from "@/lib/attachment-only-generation";
+import {
+  ATTACHMENT_ONLY_MESSAGE,
+  isAttachmentOnlyGeneration,
+  resolveAttachmentOnlyGenerationPrompt,
+} from "@/lib/attachment-only-generation";
 import {
   agentChatContentFromImages,
   imageAttachmentsFromUploadedFiles,
@@ -20,6 +24,20 @@ import {
   structuralReferenceDirectives,
   variantContentDirective,
 } from "./generation-prompt-directives";
+
+describe("isAttachmentOnlyGeneration", () => {
+  it("treats SVG-only uploads as attached file context", () => {
+    expect(
+      isAttachmentOnlyGeneration(ATTACHMENT_ONLY_MESSAGE, [
+        {
+          type: "image/svg+xml",
+          originalName: "logo.svg",
+          filename: "logo.svg",
+        },
+      ]),
+    ).toBe(true);
+  });
+});
 
 describe("imageAttachmentsFromUploadedFiles", () => {
   it("requires a visual payload for every attached image", () => {
