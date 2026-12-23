@@ -42,8 +42,11 @@ export const dropbox: GuideData = {
         id: "files-that-stay-online-until-you-open-them",
         name: "Files that stay online until you open them",
         values: ["verified", "missing"],
-        sources: ["https://help.dropbox.com/sync/make-files-online-only", ""],
-        note: "",
+        sources: [
+          "https://help.dropbox.com/sync/make-files-online-only",
+          "https://docs.syncthing.net/users/contrib.html",
+        ],
+        note: "Syncthing: Not in Syncthing itself. Synctrain, a separate app, offers files on demand. We haven’t tried it.",
       },
       {
         id: "iphone-and-ipad-app",
