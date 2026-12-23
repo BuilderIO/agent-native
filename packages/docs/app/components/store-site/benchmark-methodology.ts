@@ -87,7 +87,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "How we collect reports",
         explanation:
-          "We search Hacker News by app name, starting on March 10 and September 10 each year from 2023 to 2026. For common names like Arc, we also check for a word like “browser”. We take Linux app store reviews in date order, including short ones. On review sites, we follow the site’s own order. We count each person’s latest opinion on each site. Using an app alone doesn’t mean someone likes it. Two readers judge each report independently. A third settles disagreements. We exclude bug trackers, support forums, automated accounts and people who say they make or sell the app or a competing product.",
+          "We search Hacker News by app name, starting on March 10 and September 10 each year from 2023 to 2026. For common names like Arc, we also check for a word like “browser”. We take Linux app store reviews in date order, including short ones. On review sites, we follow the site’s own order. We count each person’s latest opinion on each site. Using an app alone doesn’t mean someone likes it. Two AI models from different companies judge each report independently. Where they disagree, another AI model reads it too. We exclude bug trackers, support forums, automated accounts and people who say they make or sell the app or a competing product.",
         sources: [
           [
             "Source counts",

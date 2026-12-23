@@ -40,7 +40,11 @@ import {
 import {
   getRuntimeDatabaseUrl,
   isPgliteUrl,
+  isProcessAlive,
+  pgliteClientKeyFromUrl,
   pgliteDataDirFromUrl,
+  pgliteProcessLockPath,
+  readPgliteProcessLockOwner,
 } from "../db/client.js";
 import { writeAgentNativeNitroPresetMarker } from "../deploy/nitro-preset.js";
 import { findWorkspaceRoot } from "../scripts/workspace-root.js";
@@ -50,10 +54,14 @@ import {
 } from "../server/agent-chat/recurring-jobs-runtime.js";
 import {
   hashDatabaseKey,
+  isLoopbackDevActionOrigin,
   removeDevActionDiscoveryFile,
   writeDevActionDiscoveryFile,
 } from "../server/dev-action-bridge.js";
-import { devActionDiscoveryFilePath } from "../server/dev-action-discovery.js";
+import {
+  devActionDiscoveryFilePath,
+  readDevActionDiscoveryFile,
+} from "../server/dev-action-discovery.js";
 import { validateEmbedRequestOrigin } from "../server/embed-request-origin.js";
 import { resolveEmbedSessionTokenForOrigin } from "../server/embed-session.js";
 import { isPublicDevContainer } from "../server/loopback.js";
@@ -3263,12 +3271,40 @@ function portExposer(): Plugin {
   };
 }
 
+function checkDevDatabaseOwner(appRoot: string, databaseUrl: string) {
+  if (!isPgliteUrl(databaseUrl)) return;
+  const dir = pgliteClientKeyFromUrl(databaseUrl);
+  if (dir === "memory://") return;
+  const lock = pgliteProcessLockPath(dir);
+  if (!fs.existsSync(lock)) return;
+  const { pid } = readPgliteProcessLockOwner(fs, lock, dir);
+  if (pid === process.pid || !isProcessAlive(pid)) return;
+
+  const server = readDevActionDiscoveryFile(appRoot);
+  if (
+    server?.pid === pid &&
+    server.databaseKey === hashDatabaseKey(databaseUrl)
+  ) {
+    const address = isLoopbackDevActionOrigin(server.origin)
+      ? " at " + new URL(server.origin).origin
+      : "";
+    throw new Error(
+      `This app is already running${address}. Press Ctrl+C in that terminal to stop it, or set DATABASE_URL to a separate database.`,
+    );
+  }
+  throw new Error(
+    `Process ${pid} is using this app's local database. Stop that process or set DATABASE_URL to a separate database.`,
+  );
+}
+
 function devActionBridgePlugin(): Plugin {
   return {
     name: "agent-native-dev-action-bridge",
     apply: "serve",
     configureServer(server) {
       const appRoot = process.cwd();
+      const databaseUrl = getRuntimeDatabaseUrl("pglite:./data/pglite");
+      checkDevDatabaseOwner(appRoot, databaseUrl);
       server.httpServer?.once("listening", () => {
         const addr = server.httpServer?.address();
         if (!addr || typeof addr !== "object" || !addr.port) return;
@@ -3286,7 +3322,7 @@ function devActionBridgePlugin(): Plugin {
         writeDevActionDiscoveryFile(
           appRoot,
           printedOrigin,
-          hashDatabaseKey(getRuntimeDatabaseUrl("pglite:./data/pglite")),
+          hashDatabaseKey(databaseUrl),
         );
       });
       const cleanup = () => removeDevActionDiscoveryFile(appRoot);
