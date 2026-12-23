@@ -11,12 +11,12 @@ export const capcutAlternatives: AlternativesGuide = {
       "CapCut combines a phone template gallery with automatic captions and editors for desktop and web.",
     slides: [
       {
-        src: "/store-preview/guides/capcut/editor-capcut.webp",
-        alt: "CapCut for Mac with a vertical video in the player, the clip on the left, its size settings on the right and the timeline below",
+        src: "/store-preview/interfaces/web-capcut.png",
+        alt: "CapCut’s web editor with a green title selected in the player, title designs on the left, text settings on the right and the timeline below",
         caption:
-          "CapCut for Mac, with a vertical video in the player and its clip on the timeline.",
-        width: 1424,
-        height: 871,
+          "CapCut’s web editor, with a title selected and its clip on the timeline.",
+        width: 1280,
+        height: 804,
       },
       {
         src: "/store-preview/guides/capcut/editor-capcut-by-capcut.webp",
