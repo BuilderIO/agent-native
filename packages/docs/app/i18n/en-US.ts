@@ -1375,7 +1375,7 @@ const enUS = {
     },
     mods: {
       title: "Personalize anything with mods",
-      body: "Share your app’s code, and people can change how it looks, rearrange it and add features you never thought of. They describe what they want to an AI agent, or add a mod someone else made. A mod changes the app’s own code, so no part is off limits.",
+      body: "Share your app’s code, and people can change how it looks, rearrange it, and add features you never thought of. They describe what they want to an AI agent, or add a mod someone else made. Mods can change any of the code, so no part is off limits.",
       link: "How to make a mod",
       original: "The original calendar app",
       versions: {

@@ -6,14 +6,18 @@ export const beforeAfterShot =
 export function BeforeAfter({
   before,
   after,
+  compact,
 }: {
   before: ReactNode;
   after: ReactNode;
+  compact?: boolean;
 }) {
   return (
-    <span className="relative block pb-6 ps-[16%]">
+    <span className={`relative block ps-[16%] ${compact ? "pb-[4%]" : "pb-6"}`}>
       {after}
-      <span className="absolute bottom-0 start-0 w-[44%]">
+      <span
+        className={`absolute bottom-0 start-0 ${compact ? "w-[40%]" : "w-[44%]"}`}
+      >
         {/* From the app, up to the same app with the mod. */}
         <svg
           aria-hidden

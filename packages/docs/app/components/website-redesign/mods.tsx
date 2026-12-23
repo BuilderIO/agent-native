@@ -58,6 +58,7 @@ function Example() {
     >
       <div data-hold>
         <BeforeAfter
+          compact
           before={
             <img
               src={`${PICTURES}original.webp`}
