@@ -119,7 +119,7 @@ export const gmailAlternatives: AlternativesGuide = {
           "**You can clear your inbox from the keyboard.** J and K move through the list, R replies and E archives. Press H to send a message away until later.",
         ],
         bad: [
-          "**It’s an early version.** We found no way to share a whole conversation. You can share a draft by link. We could put saved text into a new message, but not into one that was already open. Try it beside Gmail for a week.",
+          "**It’s an early version.** Sharing a conversation by link is off at first. Search Settings for “Labs” to turn it on. Try it beside Gmail for a week.",
           "**Disconnecting doesn’t delete what it stored.** Its privacy policy says you have to get in touch to have that removed.",
         ],
         questions: [
