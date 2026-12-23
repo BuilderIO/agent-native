@@ -1389,7 +1389,7 @@ const deDE = {
     hero: {
       title: "Das Framework für Apps, die sich jedem Nutzer anpassen",
       bodyLine1:
-        "Alle können deine App mit Mods so ändern, dass sie zu ihrer Arbeitsweise passt.",
+        "Mit Mods können alle jeden Teil deiner App für sich anpassen.",
       bodyLine2: "Bring dein eigenes LLM mit. Deploye überall.",
       tryAnApp: "App ausprobieren",
     },
@@ -1397,20 +1397,14 @@ const deDE = {
       copyCommand: "Installationsbefehl kopieren",
     },
     mods: {
-      title: "Für Mods gemacht",
-      body: "Teile den Code deiner App, dann kann jeder seine Kopie vom eigenen Coding-Agenten ändern lassen. Jede Änderung lässt sich als Mod speichern, den man hinzufügen, rückgängig machen oder weitergeben kann.",
+      title: "Mit Mods alles personalisieren",
+      body: "Teile den Code deiner App, dann können andere ihr Aussehen ändern, sie umbauen und Funktionen hinzufügen, an die du nie gedacht hast. Sie beschreiben einem KI-Agenten, was sie möchten, oder fügen einen Mod von jemand anderem hinzu. Ein Mod ändert den Code der App selbst, deshalb lässt sich jeder Teil anpassen.",
       link: "So erstellst du einen Mod",
-      ask: {
-        title: "Eine Änderung anfordern",
-        body: "Beschreibe sie deinem Coding-Agenten. Jede neue App enthält Anleitungen, die ihm zeigen, wie es geht.",
-      },
-      separate: {
-        title: "Jede Änderung bleibt getrennt",
-        body: "Ein Mod bleibt vom ursprünglichen Code deiner App getrennt. Kombiniere mehrere oder entferne einen und behalte den Rest.",
-      },
-      once: {
-        title: "An einer Stelle ändern",
-        body: "Füge eine Action hinzu, und ein Button, der Agent und andere Tools können sie nutzen.",
+      original: "Die ursprüngliche Kalender-App",
+      versions: {
+        family: "Kalender für eine Familie",
+        freelancer: "Kalender für Freiberufler",
+        day: "Kalender für jeweils einen Tag",
       },
     },
     actions: {

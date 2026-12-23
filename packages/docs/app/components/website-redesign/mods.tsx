@@ -56,7 +56,7 @@ function Example() {
       data-waiting={!inView || undefined}
       className="framework-mods flex flex-col gap-[var(--spacing-8)]"
     >
-      <div data-hold>
+      <div data-hold dir="ltr">
         <BeforeAfter
           compact
           before={

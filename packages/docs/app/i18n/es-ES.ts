@@ -1390,7 +1390,7 @@ const esES = {
     hero: {
       title: "El framework para apps que se adaptan a cada usuario",
       bodyLine1:
-        "Cada persona puede cambiar tu app con mods para que encaje con su forma de trabajar.",
+        "Con mods, cada persona puede hacer suya cualquier parte de tu app.",
       bodyLine2: "Usa tu propio LLM. Despliega donde quieras.",
       tryAnApp: "Probar una app",
     },
@@ -1398,20 +1398,14 @@ const esES = {
       copyCommand: "Copiar comando de instalación",
     },
     mods: {
-      title: "Hecho para los mods",
-      body: "Comparte el código de tu app y cada persona podrá pedirle a su agente de programación que modifique su propia copia del código. Cada cambio se puede guardar como un mod para añadirlo, deshacerlo o compartirlo.",
+      title: "Personaliza lo que quieras con mods",
+      body: "Comparte el código de tu app y cualquiera podrá cambiar su aspecto, reorganizarla y añadir funciones que nunca se te habían ocurrido. Basta con describirle a un agente de IA lo que se quiere, o añadir un mod creado por otra persona. Un mod cambia el código de la propia app, así que se puede modificar cualquier parte.",
       link: "Cómo crear un mod",
-      ask: {
-        title: "Pide un cambio",
-        body: "Descríbeselo a tu agente de programación. Cada app nueva incluye guías que le muestran cómo hacerlo.",
-      },
-      separate: {
-        title: "Mantén cada cambio separado",
-        body: "Un mod se mantiene separado del código original de tu app. Combina varios, o quita uno y conserva el resto.",
-      },
-      once: {
-        title: "Cámbialo en un solo lugar",
-        body: "Añade una acción, y un botón, el agente y otras herramientas podrán usarla.",
+      original: "La app de calendario original",
+      versions: {
+        family: "Calendario para una familia",
+        freelancer: "Calendario para trabajar por cuenta propia",
+        day: "Calendario para ver un solo día",
       },
     },
     actions: {

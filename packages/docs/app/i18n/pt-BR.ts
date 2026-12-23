@@ -1384,7 +1384,7 @@ const ptBR = {
     hero: {
       title: "O framework para apps que se adaptam a cada usuário",
       bodyLine1:
-        "As pessoas podem mudar seu app com mods, para que ele combine com o jeito como trabalham.",
+        "Com mods, cada pessoa pode deixar qualquer parte do seu app do jeito dela.",
       bodyLine2: "Traga seu próprio LLM. Implante em qualquer lugar.",
       tryAnApp: "Experimentar um app",
     },
@@ -1392,20 +1392,14 @@ const ptBR = {
       copyCommand: "Copiar comando de instalação",
     },
     mods: {
-      title: "Feito para mods",
-      body: "Compartilhe o código do seu app, e cada pessoa pode pedir ao próprio agente de programação que mude a cópia dela. Cada mudança pode ser salva como um mod para adicionar, desfazer ou compartilhar.",
+      title: "Personalize qualquer coisa com mods",
+      body: "Compartilhe o código do seu app, e as pessoas podem mudar a aparência, reorganizar tudo e adicionar recursos em que você nunca pensou. Elas descrevem o que querem a um agente de IA ou adicionam um mod feito por outra pessoa. Um mod muda o código do próprio app, então qualquer parte pode ser alterada.",
       link: "Como criar um mod",
-      ask: {
-        title: "Peça uma mudança",
-        body: "Descreva a mudança ao seu agente de programação. Todo app novo vem com guias que mostram como implementá-la.",
-      },
-      separate: {
-        title: "Mantenha cada mudança separada",
-        body: "Um mod fica separado do código original do seu app. Combine vários, ou remova um e mantenha o resto.",
-      },
-      once: {
-        title: "Mude em um só lugar",
-        body: "Adicione uma ação, e um botão, o agente e outras ferramentas podem usá-la.",
+      original: "O app de calendário original",
+      versions: {
+        family: "Calendário para uma família",
+        freelancer: "Calendário para freelancers",
+        day: "Calendário para ver um dia de cada vez",
       },
     },
     actions: {

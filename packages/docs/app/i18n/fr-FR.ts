@@ -1403,7 +1403,7 @@ const frFR = {
     hero: {
       title: "Le framework des apps qui s’adaptent à chaque utilisateur",
       bodyLine1:
-        "Chacun peut modifier votre app avec des mods, pour l’adapter à sa façon de travailler.",
+        "Avec des mods, chacun peut personnaliser n’importe quelle partie de votre app.",
       bodyLine2: "Apportez votre propre LLM. Déployez où vous voulez.",
       tryAnApp: "Essayer une app",
     },
@@ -1411,20 +1411,14 @@ const frFR = {
       copyCommand: "Copier la commande d'installation",
     },
     mods: {
-      title: "Conçu pour les mods",
-      body: "Partagez le code de votre app pour que chacun puisse faire modifier sa propre copie par son agent de code. Chaque changement peut être enregistré comme un mod à ajouter, annuler ou partager.",
+      title: "Tout personnaliser avec des mods",
+      body: "Partagez le code de votre app, et chacun peut changer son apparence, la réorganiser et ajouter des fonctionnalités auxquelles vous n’aviez jamais pensé. Il suffit de décrire ce qu’on veut à un agent IA, ou d’ajouter un mod créé par quelqu’un d’autre. Un mod modifie le code même de l’app : aucune partie n’est hors de portée.",
       link: "Créer un mod",
-      ask: {
-        title: "Demander un changement",
-        body: "Décrivez-le à votre agent de code. Chaque nouvelle app contient des guides qui lui montrent comment faire.",
-      },
-      separate: {
-        title: "Garder chaque changement à part",
-        body: "Un mod reste séparé du code d’origine de votre app. Ajoutez-en plusieurs, ou retirez-en un et gardez les autres.",
-      },
-      once: {
-        title: "Modifier à un seul endroit",
-        body: "Ajoutez une action : un bouton, l’agent et d’autres outils peuvent tous l’utiliser.",
+      original: "L’app de calendrier d’origine",
+      versions: {
+        family: "Calendrier pour une famille",
+        freelancer: "Calendrier pour freelance",
+        day: "Calendrier pour un seul jour à la fois",
       },
     },
     actions: {
