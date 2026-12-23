@@ -42,10 +42,7 @@ export const dropbox: GuideData = {
         id: "files-that-stay-online-until-you-open-them",
         name: "Files that stay online until you open them",
         values: ["verified", "missing"],
-        sources: [
-          "https://help.dropbox.com/sync/make-files-online-only",
-          "https://docs.syncthing.net/users/faq.html",
-        ],
+        sources: ["https://help.dropbox.com/sync/make-files-online-only", ""],
         note: "",
       },
       {
