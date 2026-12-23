@@ -132,7 +132,7 @@ it("publishes the flowchart result but holds the unreleased SVG comparison", () 
   const flowchart = pages.find(
     (page) => page.path === "/apps/mods/excalidraw-tidy-diagram/",
   );
-  expect(flowchart?.markdown).toContain("excalidraw-tidy-diagram-result.webp");
+  expect(flowchart?.markdown).toContain("excalidraw-tidy-diagram.webp");
   expect(flowchart?.markdown).toContain("#store=mod/excalidraw-tidy-diagram");
   const svg = publicMod("svgedit-merge-shades");
   if (!svg) throw new Error("Missing SVG-Edit guide");

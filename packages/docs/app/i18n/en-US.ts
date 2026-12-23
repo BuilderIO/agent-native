@@ -261,8 +261,8 @@ const enUS = {
         workflow:
           "Right-click an audio region and choose Strip silence. Check the shaded gaps before applying the edit. Lower Threshold to keep a quiet syllable, raise Min gap to preserve a short breath and adjust Fade to soften the cuts. The remaining phrases stay in time with the other tracks.",
         detailAlt:
-          "Six separate lead vocal clips sit above continuous harmony, electric piano, bass and drum tracks in openDAW.",
-        alt: "A vocal waveform divided into six phrases with threshold, gap and fade controls.",
+          "A vocal waveform divided into six phrases with threshold, gap and fade controls.",
+        alt: "Six separate lead vocal clips sit above continuous harmony, electric piano, bass and drum tracks in openDAW.",
         link: "How Ableton users cut pauses from recorded clips",
       },
       "openpencil-merge-shades": {
@@ -270,8 +270,8 @@ const enUS = {
         workflow:
           "Select the icon frames and choose Edit → Merge shades. OpenPencil compares visible solid fills and strokes, then uses the most frequent shade in each group. Check the outlines against the backgrounds. If a subtle difference was intentional, undo the merge in one step.",
         detailAlt:
-          "Six selected icon backgrounds in OpenPencil now share a single gray fill, #404040.",
-        alt: "Six selected navigation icons with matching charcoal backgrounds and white strokes.",
+          "Six selected navigation icons with matching charcoal backgrounds and white strokes.",
+        alt: "Six selected icon backgrounds in OpenPencil now share a single gray fill, #404040.",
         link: "A Figma discussion about cleaning up similar colors",
       },
       "openpencil-remap-fonts": {
@@ -317,8 +317,8 @@ const enUS = {
         workflow:
           "Choose Edit → Pages → Find blank pages. PDFCraft checks the scan locally and selects likely blanks. Look through the selected thumbnails for faint signatures, pencil marks or a short final paragraph. Deselect pages you need to keep before deleting the rest together.",
         detailAlt:
-          "PDFCraft shows a sample purchase order beside a blank scan, with pages 2, 4 and 6 selected in the thumbnail panel.",
-        alt: "The Find blank pages command in the PDF page thumbnails menu.",
+          "The Find blank pages command in the PDF page thumbnails menu.",
+        alt: "PDFCraft shows a sample purchase order beside a blank scan, with pages 2, 4 and 6 selected in the thumbnail panel.",
         link: "How Acrobat users handle blank pages in scans",
       },
       "photocraft-separate-texture": {

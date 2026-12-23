@@ -258,18 +258,18 @@ const ptBR = {
         task: "Remova o silêncio entre frases vocais",
         workflow:
           "Clique com o botão direito em uma região de áudio e escolha Strip silence. Verifique os espaços sombreados antes de aplicar a edição. Diminua Threshold para manter uma sílaba suave, aumente Min gap para preservar uma respiração curta e ajuste Fade para suavizar os cortes. As frases restantes ficam no tempo com as outras faixas.",
-        alt: "Uma forma de onda vocal dividida em seis frases com controles de threshold, gap e fade.",
+        alt: "No openDAW, seis clipes separados de voz principal aparecem acima das faixas contínuas de vocais de apoio, piano elétrico, baixo e bateria.",
         detailAlt:
-          "No openDAW, seis clipes separados de voz principal aparecem acima das faixas contínuas de vocais de apoio, piano elétrico, baixo e bateria.",
+          "Uma forma de onda vocal dividida em seis frases com controles de threshold, gap e fade.",
         link: "Como usuários do Ableton cortam pausas de clipes gravados",
       },
       "openpencil-merge-shades": {
         task: "Unifique as cores de um conjunto de ícones",
         workflow:
           "Selecione as molduras dos ícones e escolha Edit → Merge shades. O OpenPencil compara preenchimentos e traços sólidos visíveis e usa o tom mais frequente em cada grupo. Verifique os contornos sobre os fundos. Se uma diferença sutil era intencional, desfaça a mesclagem em uma etapa.",
-        alt: "Seis ícones de navegação selecionados com fundos carvão combinando e traços brancos.",
+        alt: "Os seis fundos de ícones selecionados no OpenPencil agora têm o mesmo preenchimento cinza (#404040).",
         detailAlt:
-          "Os seis fundos de ícones selecionados no OpenPencil agora têm o mesmo preenchimento cinza (#404040).",
+          "Seis ícones de navegação selecionados com fundos carvão combinando e traços brancos.",
         link: "Uma discussão no Figma sobre limpar cores semelhantes",
       },
       "openpencil-remap-fonts": {
@@ -314,9 +314,9 @@ const ptBR = {
         task: "Encontre os versos em branco em uma digitalização PDF frente e verso",
         workflow:
           "Escolha Edit → Pages → Find blank pages. O PDFCraft verifica a digitalização localmente e seleciona as prováveis páginas em branco. Examine as miniaturas selecionadas em busca de assinaturas fracas, marcas de lápis ou um parágrafo final curto. Desmarque as páginas que você precisa manter antes de excluir o restante junto.",
-        alt: "O comando Find blank pages no menu de miniaturas das páginas PDF.",
+        alt: "O PDFCraft mostra um exemplo de pedido de compra ao lado de uma página digitalizada em branco. As páginas 2, 4 e 6 estão selecionadas no painel de miniaturas.",
         detailAlt:
-          "O PDFCraft mostra um exemplo de pedido de compra ao lado de uma página digitalizada em branco. As páginas 2, 4 e 6 estão selecionadas no painel de miniaturas.",
+          "O comando Find blank pages no menu de miniaturas das páginas PDF.",
         link: "Como usuários do Acrobat lidam com páginas em branco em digitalizações",
       },
       "photocraft-separate-texture": {

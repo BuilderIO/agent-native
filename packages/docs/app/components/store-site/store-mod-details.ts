@@ -224,7 +224,7 @@ const comparisons: Partial<
     verifiedInApp: true,
   },
   "openpencil-simulate-colorblindness": {
-    step: "after",
+    step: "before",
     width: 1280,
     height: 800,
     verifiedInApp: true,
@@ -253,10 +253,10 @@ const detailSizes: Partial<Record<GuideId, [number, number]>> = {
   "appflowy-export-markdown": [1920, 1200],
   "dbeaver-copy-mermaid": [1440, 900],
   "excalidraw-paste-table": [2048, 1280],
-  "opendaw-strip-silence": [2880, 1800],
+  "opendaw-strip-silence": [1440, 900],
   "openpencil-merge-shades": [1280, 800],
   "openslide-print-handouts": [2240, 1400],
-  "pdfcraft-find-blanks": [2560, 1600],
+  "pdfcraft-find-blanks": [896, 560],
   "photocraft-separate-texture": [2560, 1600],
   "univer-formula-auditor": [2400, 1500],
   "zed-compare-syntax": [1280, 800],
@@ -267,11 +267,6 @@ const detailSizes: Partial<Record<GuideId, [number, number]>> = {
 const guideFrames: Partial<Record<GuideId, ModFrame>> = {
   "squoosh-limit-size": {
     screenshot: "/store-preview/mods/squoosh-limit-size-before.webp",
-    width: 2880,
-    height: 1800,
-  },
-  "excalidraw-tidy-diagram": {
-    screenshot: "/store-preview/mods/excalidraw-tidy-diagram-result.webp",
     width: 2880,
     height: 1800,
   },

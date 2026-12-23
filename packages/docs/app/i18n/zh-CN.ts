@@ -214,18 +214,16 @@ const zhCN = {
         task: "去掉演唱短语之间的静音",
         workflow:
           "右键音频区域，选择 Strip silence。应用编辑前先看阴影间隙。调低 Threshold 保留轻声，调高 Min gap 保留短呼吸，调整 Fade 柔化切口。保留的短语仍与其他轨道对齐。",
-        detailAlt:
-          "openDAW 中，六段独立的主唱音频下方是连续的和声、电钢琴、贝斯和鼓轨道。",
-        alt: "六个短语的演唱波形旁有阈值和间隙和淡化控制。",
+        detailAlt: "六个短语的演唱波形旁有阈值和间隙和淡化控制。",
+        alt: "openDAW 中，六段独立的主唱音频下方是连续的和声、电钢琴、贝斯和鼓轨道。",
         link: "谈论从录音片段剪掉停顿的 Ableton 用户",
       },
       "openpencil-merge-shades": {
         task: "在整套图标中统一颜色",
         workflow:
           "选择图标框架，选择 Edit → Merge shades。OpenPencil 会比较可见的纯色填充和描边，用每组最常见的颜色。检查描边与背景的对比。若细微差别是有意保留的，一步就能撤销合并。",
-        detailAlt:
-          "OpenPencil 中选中的六个图标背景都已填充为同一种灰色（#404040）。",
-        alt: "六个选中的导航图标，炭灰色背景配白色描边一致。",
+        detailAlt: "六个选中的导航图标，炭灰色背景配白色描边一致。",
+        alt: "OpenPencil 中选中的六个图标背景都已填充为同一种灰色（#404040）。",
         link: "关于整理相似颜色的 Figma 讨论",
       },
       "openpencil-remap-fonts": {
@@ -269,9 +267,8 @@ const zhCN = {
         task: "在双面 PDF 扫描中找出空白背面",
         workflow:
           "选择 Edit → Pages → Find blank pages。PDFCraft 会在本地检查扫描并选中疑似空白页。查看选中的缩略图里有无淡签名或铅笔痕或一小段结尾文字。取消选中要保留的页，再一起删除其余页面。",
-        detailAlt:
-          "PDFCraft 并排显示采购订单示例和空白扫描页，缩略图面板中选中了第 2、4、6 页。",
-        alt: "PDF 页面缩略图菜单中的 Find blank pages 命令。",
+        detailAlt: "PDF 页面缩略图菜单中的 Find blank pages 命令。",
+        alt: "PDFCraft 并排显示采购订单示例和空白扫描页，缩略图面板中选中了第 2、4、6 页。",
         link: "谈论如何处理扫描空白页的 Acrobat 用户",
       },
       "photocraft-separate-texture": {

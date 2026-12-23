@@ -88,10 +88,10 @@ dbeaver-copy-mermaid-detail.webp
 excalidraw-paste-table-detail.webp
   Sample May release plan on the Excalidraw canvas.
 
-opendaw-strip-silence-detail.webp
+opendaw-strip-silence.webp
   Multitrack example with six separate lead vocal clips.
 
-openpencil-merge-shades-detail.webp
+openpencil-merge-shades.webp
   Sample icon grid with a shared gray fill.
 
 photocraft-separate-texture-detail.webp
