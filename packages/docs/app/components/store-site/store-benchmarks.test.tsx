@@ -278,6 +278,16 @@ it("ranks every open source app once, with unfinished scores marked", () => {
       score: "File test in progress",
     });
     expect(chart(view)).not.toContain(app);
+    // Its feedback grade is held back, so no reader hears that it has none.
+    const link = view.getByRole("link", {
+      name: (name) => name.startsWith(app + " Compared with"),
+    });
+    const cells = link.closest("tr")?.querySelectorAll("th, td");
+    const feedback = view
+      .getAllByRole("columnheader")
+      .findIndex(({ textContent }) => textContent.includes("User feedback"));
+    expect(feedback).toBeGreaterThan(0);
+    expect(cells?.item(feedback).textContent).toBe("");
   }
   for (const name of result.ungraded) expect(text).toContain(name);
   const placed = result.ranked.map((row, i) => {
