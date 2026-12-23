@@ -154,9 +154,6 @@ export const calendar: AppGuide = {
       "Our descriptions of Agent-Native Calendar come from the Store listing and published pictures. We haven’t tried the mods.",
     ],
     [
-      "Our picture of a month in Google Calendar is a public holiday calendar, opened without an account, so some buttons are missing.",
-    ],
-    [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Calendar.",
     ],
   ],
