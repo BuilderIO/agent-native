@@ -3,7 +3,10 @@ import path from "node:path";
 
 import { chromium, type Browser, type Page } from "@playwright/test";
 
-import { waitForVerificationEmail } from "../signup/lib/mailosaur.ts";
+import {
+  requestFailure,
+  waitForVerificationEmail,
+} from "../signup/lib/mailosaur.ts";
 import {
   readQaBuildEvidence,
   type QaBuildWitness,
@@ -171,17 +174,24 @@ async function bb<T>(method: string, url: string, body?: unknown): Promise<T> {
   const key = process.env.BROWSERBASE_API_KEY?.trim();
   if (!key)
     throw new Error("BROWSERBASE_API_KEY is required for provider=browserbase");
-  const res = await fetch(`${BB_API}${url}`, {
-    method,
-    headers: { "X-BB-API-Key": key, "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-    signal: AbortSignal.timeout(30_000),
-  });
-  const text = await res.text();
-  if (!res.ok)
-    throw new Error(
-      `Browserbase ${method} ${url}: HTTP ${res.status} ${text.slice(0, 200)}`,
-    );
+  const request =
+    method === "POST"
+      ? "Browserbase POST /sessions"
+      : "Browserbase GET /sessions/:id";
+  let res: Response;
+  let text: string;
+  try {
+    res = await fetch(`${BB_API}${url}`, {
+      method,
+      headers: { "X-BB-API-Key": key, "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(30_000),
+    });
+    text = await res.text();
+  } catch (error) {
+    throw requestFailure(request, error);
+  }
+  if (!res.ok) throw new Error(`${request}: HTTP ${res.status}`);
   return JSON.parse(text) as T;
 }
 
