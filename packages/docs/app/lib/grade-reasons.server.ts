@@ -998,8 +998,8 @@ export const gradeReasons: Partial<
     GridCraft: {
       Compatibility: {
         sentence:
-          "We haven’t finished testing files from Google Sheets in GridCraft’s web version, which is the one Get installs.",
-        status: "Not tested",
+          "We’ve only tried small spreadsheets we made ourselves. A grade needs 20 real ones.",
+        status: "Not graded",
       },
       Development: {
         sentence:
@@ -1008,7 +1008,7 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
+          "GridCraft needs a file grade from real spreadsheets before we can give it an overall score.",
         status: "Not tested",
       },
       "User feedback": {
