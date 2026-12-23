@@ -111,33 +111,42 @@ export const capcutAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/capcut/main-concat.webp",
           alt: "Concat open with the Arctic Norway travel film",
-          caption:
-            "Concat. A travel film with titles, crossfades and music. Footage by anotherview, CC BY 3.0.",
-          source:
-            "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          caption: "Concat. A travel film with titles, crossfades and music.",
+          credit: {
+            text: "Footage by anotherview, CC BY 3.0",
+            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
         },
         {
           src: "/store-preview/guides/capcut/color-concat.webp",
           alt: "Concat with its color tools beside a frozen waterfall",
-          caption:
-            "Concat. Color settings and wheels beside the shot. Footage by anotherview, CC BY 3.0.",
-          source:
-            "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          caption: "Concat. Color settings and wheels beside the shot.",
+          credit: {
+            text: "Footage by anotherview, CC BY 3.0",
+            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
         },
         {
           src: "/store-preview/guides/capcut/captions-concat.webp",
           alt: "Concat with captions on a scene from Tears of Steel",
-          caption:
-            "Concat. The script used the film’s own English subtitles. Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0.",
-          source: "https://mango.blender.org/",
+          caption: "Concat. The film’s own English subtitles on the picture.",
+          credit: {
+            text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
+            href: "https://mango.blender.org/",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
         },
         {
           src: "/store-preview/guides/capcut/vertical-concat.webp",
           alt: "Concat with a vertical film of Earth from orbit",
-          caption:
-            "Concat. A vertical short made from wide shots. Footage by ESA, CC BY-SA 3.0 IGO.",
-          source:
-            "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
+          caption: "Concat. A vertical short made from wide shots.",
+          credit: {
+            text: "Footage by ESA, CC BY-SA 3.0 IGO",
+            href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
+            license: "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+          },
         },
       ],
       review: {
@@ -215,33 +224,42 @@ export const capcutAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/capcut/main-kdenlive.webp",
           alt: "Kdenlive open with the Arctic Norway travel film",
-          caption:
-            "Kdenlive. A travel film with titles, crossfades and music. Footage by anotherview, CC BY 3.0.",
-          source:
-            "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          caption: "Kdenlive. A travel film with titles, crossfades and music.",
+          credit: {
+            text: "Footage by anotherview, CC BY 3.0",
+            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
         },
         {
           src: "/store-preview/guides/capcut/color-kdenlive.webp",
           alt: "Kdenlive with its color tools beside a frozen waterfall",
-          caption:
-            "Kdenlive. Color controls and scopes beside the shot. Footage by anotherview, CC BY 3.0.",
-          source:
-            "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          caption: "Kdenlive. Color controls and scopes beside the shot.",
+          credit: {
+            text: "Footage by anotherview, CC BY 3.0",
+            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
         },
         {
           src: "/store-preview/guides/capcut/captions-kdenlive.webp",
           alt: "Kdenlive with captions on a scene from Tears of Steel",
-          caption:
-            "Kdenlive. The script used the film’s own English subtitles. Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0.",
-          source: "https://mango.blender.org/",
+          caption: "Kdenlive. The film’s own English subtitles on the picture.",
+          credit: {
+            text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
+            href: "https://mango.blender.org/",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
         },
         {
           src: "/store-preview/guides/capcut/vertical-kdenlive.webp",
           alt: "Kdenlive with a vertical film of Earth from orbit",
-          caption:
-            "Kdenlive. A vertical short made from wide shots. Footage by ESA, CC BY-SA 3.0 IGO.",
-          source:
-            "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
+          caption: "Kdenlive. A vertical short made from wide shots.",
+          credit: {
+            text: "Footage by ESA, CC BY-SA 3.0 IGO",
+            href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
+            license: "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+          },
         },
       ],
       review: {
@@ -308,33 +326,42 @@ export const capcutAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/capcut/main-shotcut.webp",
           alt: "Shotcut open with the Arctic Norway travel film",
-          caption:
-            "Shotcut. A travel film with titles, crossfades and music. Footage by anotherview, CC BY 3.0.",
-          source:
-            "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          caption: "Shotcut. A travel film with titles, crossfades and music.",
+          credit: {
+            text: "Footage by anotherview, CC BY 3.0",
+            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
         },
         {
           src: "/store-preview/guides/capcut/color-shotcut.webp",
           alt: "Shotcut with its color tools beside a frozen waterfall",
-          caption:
-            "Shotcut. Color controls and scopes beside the shot. Footage by anotherview, CC BY 3.0.",
-          source:
-            "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          caption: "Shotcut. Color controls and scopes beside the shot.",
+          credit: {
+            text: "Footage by anotherview, CC BY 3.0",
+            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
         },
         {
           src: "/store-preview/guides/capcut/captions-shotcut.webp",
           alt: "Shotcut with captions on a scene from Tears of Steel",
-          caption:
-            "Shotcut. The script used the film’s own English subtitles. Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0.",
-          source: "https://mango.blender.org/",
+          caption: "Shotcut. The film’s own English subtitles on the picture.",
+          credit: {
+            text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
+            href: "https://mango.blender.org/",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
         },
         {
           src: "/store-preview/guides/capcut/vertical-shotcut.webp",
           alt: "Shotcut with a vertical film of Earth from orbit",
-          caption:
-            "Shotcut. A vertical short made from wide shots. Footage by ESA, CC BY-SA 3.0 IGO.",
-          source:
-            "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
+          caption: "Shotcut. A vertical short made from wide shots.",
+          credit: {
+            text: "Footage by ESA, CC BY-SA 3.0 IGO",
+            href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
+            license: "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+          },
         },
       ],
       review: {
@@ -402,32 +429,43 @@ export const capcutAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/capcut/main-filmcraft.webp",
           alt: "FilmCraft open with the Arctic Norway travel film",
           caption:
-            "FilmCraft. A travel film with titles, crossfades and music. Footage by anotherview, CC BY 3.0.",
-          source:
-            "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+            "FilmCraft. A travel film with titles, crossfades and music.",
+          credit: {
+            text: "Footage by anotherview, CC BY 3.0",
+            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
         },
         {
           src: "/store-preview/guides/capcut/color-filmcraft.webp",
           alt: "FilmCraft with its color tools beside a frozen waterfall",
-          caption:
-            "FilmCraft. Color controls and scopes beside the shot. Footage by anotherview, CC BY 3.0.",
-          source:
-            "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+          caption: "FilmCraft. Color controls and scopes beside the shot.",
+          credit: {
+            text: "Footage by anotherview, CC BY 3.0",
+            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
         },
         {
           src: "/store-preview/guides/capcut/captions-filmcraft.webp",
           alt: "FilmCraft with captions on a scene from Tears of Steel",
           caption:
-            "FilmCraft. The script used the film’s own English subtitles. Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0.",
-          source: "https://mango.blender.org/",
+            "FilmCraft. The film’s own English subtitles on the picture.",
+          credit: {
+            text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
+            href: "https://mango.blender.org/",
+            license: "https://creativecommons.org/licenses/by/3.0/",
+          },
         },
         {
           src: "/store-preview/guides/capcut/vertical-filmcraft.webp",
           alt: "FilmCraft with a vertical film of Earth from orbit",
-          caption:
-            "FilmCraft. A vertical short made from wide shots. Footage by ESA, CC BY-SA 3.0 IGO.",
-          source:
-            "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
+          caption: "FilmCraft. A vertical short made from wide shots.",
+          credit: {
+            text: "Footage by ESA, CC BY-SA 3.0 IGO",
+            href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",
+            license: "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+          },
         },
       ],
       review: {

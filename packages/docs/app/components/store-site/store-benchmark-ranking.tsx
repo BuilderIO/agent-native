@@ -47,7 +47,7 @@ const text = {
 /** How many apps the chart has room for. */
 const charted = 12;
 /** The grades that count come first, then the ones beside them. */
-const columns = benchmarkFields
+const everyColumn = benchmarkFields
   .map((field, i) => ({ field, i, apart: notCounted.includes(field) }))
   .sort((a, b) => Number(a.apart) - Number(b.apart));
 const colors = ["#168477", "#75bfa4", "#daaa49", "#7197c6", "#aa8acc"];
@@ -104,6 +104,11 @@ export function Ranking({
   };
   const ranked = result.ranked.map(listed);
   const testing = result.testing.map((row) => listed({ ...row, rank: null }));
+  // A grade that doesn’t count gets its column with the first app that has one.
+  const columns = everyColumn.filter(
+    ({ i, apart }) =>
+      !apart || [...ranked, ...testing].some(({ values }) => values[i] != null),
+  );
   const top = ranked.filter(({ rank }) => rank !== null).slice(0, charted);
   return (
     <section className={rule + " pt-6"}>
@@ -274,10 +279,10 @@ export function Ranking({
           </thead>
           <tbody>
             {ranked.map((item) => (
-              <Row key={item.id} item={item} />
+              <Row key={item.id} columns={columns} item={item} />
             ))}
             {testing.map((item) => (
-              <Row key={item.id} item={item} testing />
+              <Row key={item.id} columns={columns} item={item} testing />
             ))}
           </tbody>
         </table>
@@ -307,9 +312,11 @@ const scoreText = ({ average, complete }: Ranked) =>
 /** The whole row opens the app’s page. An unfinished score says why first. */
 function Row({
   item: r,
+  columns,
   testing = false,
 }: {
   item: Listed;
+  columns: typeof everyColumn;
   /** Its file test could still move it a long way, so it has no score. */
   testing?: boolean;
 }) {

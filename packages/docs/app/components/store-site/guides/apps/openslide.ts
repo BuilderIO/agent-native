@@ -279,7 +279,7 @@ export const openslide: AppGuide = {
     {
       name: "Open Slide",
       love: "People praise **using AI for the first draft** and how exported slides look.",
-      miss: "People want **PowerPoint exports that keep their tables and animations**, and steadier control on video calls. The reports we read come from Open Slide’s public issue list, where people go when something breaks.",
+      miss: "People want **PowerPoint exports that keep their tables and animations**, and steadier control on video calls. The reports we quote come from Open Slide’s public issue list, where people go when something breaks.",
       quotes: [
         {
           text: "Hello, thanks for this great slide framework.",

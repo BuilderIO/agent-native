@@ -90,6 +90,28 @@ it.each([390, 1440])(
   },
 );
 
+it("shows a Performance column only once an app in the ranking has a speed grade", () => {
+  const rows = benchmarkRows();
+  const headers = (performance: number | null) => {
+    const view = show(
+      <StoreBenchmarks
+        rows={rows.map((row) =>
+          row.id === "photocraft" ? { ...row, performance } : row,
+        )}
+      />,
+    );
+    const names = view
+      .getAllByRole("columnheader")
+      .map((header) => header.textContent);
+    cleanup();
+    return names;
+  };
+  const before = headers(null);
+  expect(before.join()).not.toContain("Performance");
+  expect(before.join()).toContain("User feedback");
+  expect(headers(83).join()).toContain("Performance");
+});
+
 it("links to every guide, including comparisons outside the ranked sample", () => {
   const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
   const guides = view.getByRole("navigation", {

@@ -109,8 +109,7 @@ export const chatgptAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/chatgpt/open-webui-picture.webp",
           alt: "Open WebUI with a written label about the Carina Nebula and a table of three things to look for",
-          caption:
-            "Open WebUI writes a label and a table about a photo. The small local model gets some of the science wrong.",
+          caption: "Open WebUI writes a label and a table about a photo.",
         },
         {
           src: "/store-preview/guides/chatgpt/open-webui-rewrite.webp",
@@ -127,8 +126,7 @@ export const chatgptAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/chatgpt/open-webui-import.webp",
           alt: "Open WebUI’s Data Controls page with the message Successfully imported 3 chats",
-          caption:
-            "Open WebUI imports three sample chats in ChatGPT’s export format.",
+          caption: "Open WebUI can bring in chats you export from ChatGPT.",
         },
       ],
       review: {

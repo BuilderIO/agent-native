@@ -14,6 +14,8 @@ export type GuideData = {
   feedback: GuideFeedback[];
   trial?: Trial;
   additionalTrials?: Trial[];
+  /** Show the recorded timings, without a grade. */
+  recordedTimings?: true;
   questions: Question[];
   takeaway?: string;
   method?: string;
