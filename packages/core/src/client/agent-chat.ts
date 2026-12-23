@@ -12,6 +12,7 @@ import { parseBase64DataUrl } from "../shared/data-url.js";
 import type { ReasoningEffort } from "../shared/reasoning-effort.js";
 import { trackEvent } from "./analytics.js";
 import {
+  compareAndSetClientAppState,
   readClientAppState,
   writeClientAppState,
 } from "./application-state.js";
@@ -40,6 +41,7 @@ import {
   sendMcpAppHostMessage,
   type McpAppModelContextContentPart,
 } from "./mcp-app-host.js";
+import { currentSessionScope } from "./session-identity.js";
 
 export { appendAgentChatContextToMessage } from "../shared/agent-chat-context.js";
 
@@ -576,11 +578,46 @@ function notifyAgentChatContextListeners(): void {
 
 // Saved through the ordered app-state writer, like the persisted calls, so a
 // save made earlier can't land after a later one and replace it.
-function persistAgentChatContextState(state: AgentChatContextState): void {
+function persistAgentChatContextState(
+  state: AgentChatContextState,
+  unchanged: boolean,
+): void {
   if (typeof window === "undefined" || typeof fetch !== "function") return;
+  if (unchanged) {
+    // A synchronous publish is best effort. Never fall back to a blind save.
+    void persistUnchangedAgentChatContext(state).catch(() => {});
+    return;
+  }
   writeClientAppState(AGENT_CHAT_CONTEXT_STATE_KEY, state, {
     keepalive: true,
   }).catch(() => {});
+}
+
+// A republish can be the first save after persist:false. Only fill in a
+// missing or older snapshot, and never race a peer with an unconditional PUT.
+async function persistUnchangedAgentChatContext(
+  state: AgentChatContextState,
+): Promise<void> {
+  const scope = currentSessionScope();
+  const stored = await readClientAppState<Record<string, unknown>>(
+    AGENT_CHAT_CONTEXT_STATE_KEY,
+  );
+  if (scope !== currentSessionScope() || state !== agentChatContextState)
+    return;
+  if (
+    stored !== null &&
+    (!Array.isArray(stored.items) ||
+      typeof stored.updatedAt !== "number" ||
+      !Number.isFinite(stored.updatedAt) ||
+      stored.updatedAt >= state.updatedAt)
+  )
+    return;
+  await compareAndSetClientAppState(
+    AGENT_CHAT_CONTEXT_STATE_KEY,
+    stored,
+    { ...state },
+    { keepalive: true, requestSource: getBrowserTabId() },
+  );
 }
 
 export function publishAgentChatContextItems(
@@ -594,15 +631,18 @@ export function publishAgentChatContextItems(
   if (next.updatedAt < agentChatContextState.updatedAt) {
     return agentChatContextState;
   }
-  if (
-    JSON.stringify(next.items) === JSON.stringify(agentChatContextState.items)
-  ) {
+  const unchanged =
+    next.items.length === agentChatContextState.items.length &&
+    next.items.every((item, index) =>
+      sameAgentChatContextItem(item, agentChatContextState.items[index]),
+    );
+  if (unchanged) {
     if (
       options?.updatedAt === undefined ||
       next.updatedAt === agentChatContextState.updatedAt
     ) {
       if (options?.persist !== false) {
-        persistAgentChatContextState(agentChatContextState);
+        persistAgentChatContextState(agentChatContextState, true);
       }
       return agentChatContextState;
     }
@@ -618,7 +658,7 @@ export function publishAgentChatContextItems(
     );
   }
   if (options?.persist !== false) {
-    persistAgentChatContextState(next);
+    persistAgentChatContextState(next, unchanged);
   }
   return next;
 }
@@ -1711,6 +1751,7 @@ async function writeAgentChatContextState(
   persistedState: AgentChatContextState | null;
   removedMidWrite: Set<string> | "all" | null;
 }> {
+  const scope = currentSessionScope();
   agentChatContextRemovedMidWrite = new Set();
   try {
     const persistedState = normalizeAgentChatContextState(
@@ -1719,6 +1760,8 @@ async function writeAgentChatContextState(
         ownRequest: true,
       }),
     );
+    if (currentSessionScope() !== scope)
+      throw new Error("Agent chat context session changed during persistence.");
     return { persistedState, removedMidWrite: agentChatContextRemovedMidWrite };
   } finally {
     agentChatContextRemovedMidWrite = null;
@@ -1740,6 +1783,33 @@ async function publishPersistedAgentChatContextKey(
   removedMidWrite: Set<string> | "all" | null,
 ): Promise<void> {
   const currentState = agentChatContextState;
+  if (removedMidWrite === "all" || removedMidWrite?.has(key)) {
+    // Removing an item not yet visible to the composer leaves the local
+    // snapshot untouched. Undo only the exact write we just completed.
+    if (
+      currentState === baseState &&
+      persistedState.items.some((item) => item.key === key)
+    ) {
+      const updatedAt = Math.max(Date.now(), persistedState.updatedAt + 1);
+      const scope = currentSessionScope();
+      const changed = await compareAndSetClientAppState(
+        AGENT_CHAT_CONTEXT_STATE_KEY,
+        { ...persistedState },
+        { items: currentState.items, updatedAt },
+        { keepalive: true, requestSource: getBrowserTabId() },
+      );
+      if (
+        changed &&
+        scope === currentSessionScope() &&
+        currentState === agentChatContextState
+      )
+        publishAgentChatContextItems(currentState.items, {
+          persist: false,
+          updatedAt,
+        });
+    }
+    return;
+  }
   if (currentState === baseState) {
     publishAgentChatContextItems(persistedState.items, {
       persist: false,
@@ -1749,11 +1819,7 @@ async function publishPersistedAgentChatContextKey(
   }
   const keyIn = (state: AgentChatContextState) =>
     state.items.find((candidate) => candidate.key === key);
-  if (
-    removedMidWrite === "all" ||
-    removedMidWrite?.has(key) ||
-    !sameAgentChatContextItem(keyIn(baseState), keyIn(currentState))
-  ) {
+  if (!sameAgentChatContextItem(keyIn(baseState), keyIn(currentState))) {
     // The newer state's own save, queued after this write, keeps the server
     // matching it.
     return;
@@ -1860,9 +1926,15 @@ export function removeAgentChatContextItem(
   if (agentChatContextRemovedMidWrite instanceof Set) {
     agentChatContextRemovedMidWrite.add(key);
   }
-  publishAgentChatContextItems(
-    agentChatContextState.items.filter((item) => item.key !== key),
+  const remaining = agentChatContextState.items.filter(
+    (item) => item.key !== key,
   );
+  if (
+    !agentChatContextRemovedMidWrite ||
+    remaining.length !== agentChatContextState.items.length
+  ) {
+    publishAgentChatContextItems(remaining);
+  }
   postAgentChatContextMessage(
     AGENT_CHAT_REMOVE_CONTEXT_MESSAGE_TYPE,
     { key },
@@ -1875,7 +1947,8 @@ export function clearAgentChatContext(
 ): void {
   if (typeof window === "undefined") return;
   if (agentChatContextRemovedMidWrite) agentChatContextRemovedMidWrite = "all";
-  publishAgentChatContextItems([]);
+  if (!agentChatContextRemovedMidWrite || agentChatContextState.items.length)
+    publishAgentChatContextItems([]);
   postAgentChatContextMessage(
     AGENT_CHAT_CLEAR_CONTEXT_MESSAGE_TYPE,
     {},
