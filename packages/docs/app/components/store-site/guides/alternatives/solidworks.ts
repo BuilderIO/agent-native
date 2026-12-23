@@ -104,29 +104,45 @@ export const solidworksAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/solidworks/hand-solidcraft.webp",
           alt: "A robotic hand with named components in SolidCraft’s web version",
           caption:
-            "SolidCraft’s web version kept the names and colors but warned that five faces were missing. Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0.",
-          source: "https://www.schutawill.com/en/library/",
+            "SolidCraft’s web version kept the names and colors but warned that five faces were missing.",
+          credit: {
+            text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
+            href: "https://www.schutawill.com/en/library/",
+            license: "https://creativecommons.org/licenses/by/4.0/",
+          },
         },
         {
           src: "/store-preview/guides/solidworks/section-solidcraft.webp",
           alt: "A section through the robotic hand in SolidCraft’s web version showing the hollow forearm and the parts inside the fingers",
           caption:
-            "SolidCraft’s web version opened a robotic hand from a STEP file with its parts named and let us cut it open to see inside. Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0.",
-          source: "https://www.schutawill.com/en/library/",
+            "SolidCraft’s web version opened a robotic hand from a STEP file with its parts named and let us cut it open to see inside.",
+          credit: {
+            text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
+            href: "https://www.schutawill.com/en/library/",
+            license: "https://creativecommons.org/licenses/by/4.0/",
+          },
         },
         {
           src: "/store-preview/guides/solidworks/import-warning-solidcraft.webp",
           alt: "The yellow import warning in SolidCraft’s web version lists five missing faces",
           caption:
-            "In SolidCraft’s web version, the yellow triangle tells you which parts need attention. Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0.",
-          source: "https://www.schutawill.com/en/library/",
+            "In SolidCraft’s web version, the yellow triangle tells you which parts need attention.",
+          credit: {
+            text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
+            href: "https://www.schutawill.com/en/library/",
+            license: "https://creativecommons.org/licenses/by/4.0/",
+          },
         },
         {
           src: "/store-preview/guides/solidworks/clearance-solidcraft.webp",
           alt: "SolidCraft’s web version lists pairs of hand components it could not check",
           caption:
-            "SolidCraft’s web version skipped 33 pairs in the overlap check. Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0.",
-          source: "https://www.schutawill.com/en/library/",
+            "SolidCraft’s web version skipped 33 pairs in the overlap check.",
+          credit: {
+            text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
+            href: "https://www.schutawill.com/en/library/",
+            license: "https://creativecommons.org/licenses/by/4.0/",
+          },
         },
         {
           src: "/store-preview/guides/solidworks/resized-solidcraft.webp",
@@ -224,8 +240,12 @@ export const solidworksAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/solidworks/hand-freecad.webp",
           alt: "The robotic hand in FreeCAD with its components listed on the left",
           caption:
-            "FreeCAD on a Mac opened the same STEP file with named parts. Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0.",
-          source: "https://www.schutawill.com/en/library/",
+            "FreeCAD on a Mac opened the same STEP file with named parts.",
+          credit: {
+            text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
+            href: "https://www.schutawill.com/en/library/",
+            license: "https://creativecommons.org/licenses/by/4.0/",
+          },
         },
       ],
       review: {

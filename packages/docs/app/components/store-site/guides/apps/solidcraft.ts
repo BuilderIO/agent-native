@@ -40,15 +40,23 @@ export const solidcraft: AppGuide = {
       src: "/store-preview/guides/solidworks/hand-solidcraft.webp",
       alt: "A robotic hand made of many parts, open in SolidCraft’s web version",
       caption:
-        "SolidCraft’s web version listed the parts by name but warned that five faces were missing. Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0.",
-      source: "https://www.schutawill.com/en/library/",
+        "SolidCraft’s web version listed the parts by name but warned that five faces were missing.",
+      credit: {
+        text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
+        href: "https://www.schutawill.com/en/library/",
+        license: "https://creativecommons.org/licenses/by/4.0/",
+      },
     },
     {
       src: "/store-preview/guides/solidcraft-review/drawing-solidcraft.webp",
       alt: "A drawing sheet in SolidCraft with four views of a robotic hand, a parts list and a title block",
       caption:
-        "SolidCraft’s web version laid out four views with a parts list and title block. You still add the dimensions a shop needs. Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0.",
-      source: "https://www.schutawill.com/en/library/",
+        "SolidCraft’s web version laid out four views with a parts list and title block. You still add the dimensions a shop needs.",
+      credit: {
+        text: "Robotic hand SW-RH5 by Schutawill – schutawill.com, CC BY 4.0",
+        href: "https://www.schutawill.com/en/library/",
+        license: "https://creativecommons.org/licenses/by/4.0/",
+      },
     },
     {
       src: "/store-preview/guides/solidcraft-review/mouse-settings-solidcraft.webp",

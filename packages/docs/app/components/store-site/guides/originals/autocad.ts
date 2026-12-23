@@ -13,7 +13,7 @@ export const autocad: OriginalGuide = {
       src: "/store-preview/guides/autocad/office-plan-autocad.webp",
       alt: "An office floor plan in AutoCAD for Mac with rows of desks, green chairs selected, and a palette of repeated shapes",
       caption:
-        "Autodesk’s picture of AutoCAD for Mac 2027 shows repeated chairs selected beside the Detect palette. It uses an office plan, a different drawing from the church below.",
+        "Autodesk’s picture of AutoCAD for Mac 2027 shows repeated chairs selected beside the Detect palette. It uses an office plan, a different drawing from ours.",
       source:
         "https://help.autodesk.com/cloudhelp/2027/ENU/AutoCAD-MAC-WhatsNew/files/GUID-81FF4C76-6077-4D2B-9081-250BDBEA645D.htm",
       width: 1186,

@@ -15,7 +15,7 @@ export const autocadAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/autocad/office-plan-autocad.webp",
         alt: "An office floor plan in AutoCAD for Mac with rows of desks, green chairs selected, and a palette of repeated shapes",
         caption:
-          "Autodesk’s picture of AutoCAD for Mac 2027 shows repeated chairs selected beside the Detect palette. It uses an office plan, a different drawing from the church below.",
+          "Autodesk’s picture of AutoCAD for Mac 2027 shows repeated chairs selected beside the Detect palette. It uses an office plan, a different drawing from ours.",
         source:
           "https://help.autodesk.com/cloudhelp/2027/ENU/AutoCAD-MAC-WhatsNew/files/GUID-81FF4C76-6077-4D2B-9081-250BDBEA645D.htm",
         width: 1186,
@@ -110,15 +110,23 @@ export const autocadAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/autocad/church-plan-cadcraft.webp",
           alt: "The floor plan of a Roman church in CADCraft, with drawing tools on the left and layers and properties on the right",
           caption:
-            "The DWG of Sant’Andrea della Valle in Rome, rotated to fit the window in CADCraft’s desktop app. Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0.",
-          source: "https://doi.org/10.5281/zenodo.17508809",
+            "The DWG of Sant’Andrea della Valle in Rome, rotated to fit the window in CADCraft’s desktop app.",
+          credit: {
+            text: "Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0",
+            href: "https://doi.org/10.5281/zenodo.17508809",
+            license: "https://creativecommons.org/licenses/by/4.0/",
+          },
         },
         {
           src: "/store-preview/guides/autocad/church-sheet-cadcraft.webp",
           alt: "The same church plan on a printable sheet in CADCraft, with a title and scale",
           caption:
-            "The rotated plan on a sheet in CADCraft. We made the layout with CADCraft’s command-line tool. Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0.",
-          source: "https://doi.org/10.5281/zenodo.17508809",
+            "The rotated plan on a sheet in CADCraft. We made the layout with CADCraft’s command-line tool.",
+          credit: {
+            text: "Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0",
+            href: "https://doi.org/10.5281/zenodo.17508809",
+            license: "https://creativecommons.org/licenses/by/4.0/",
+          },
         },
       ],
       review: {
@@ -208,8 +216,12 @@ export const autocadAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/autocad/church-plan-librecad.webp",
           alt: "The church plan in LibreCAD, with drawing tools on the left and the drawing’s layers on the right",
           caption:
-            "LibreCAD 2.2.1.6 displaying the rotated church plan. We converted the DWG to DXF with CADCraft’s command-line tool. Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0.",
-          source: "https://doi.org/10.5281/zenodo.17508809",
+            "LibreCAD 2.2.1.6 displaying the rotated church plan. We converted the DWG to DXF with CADCraft’s command-line tool.",
+          credit: {
+            text: "Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0",
+            href: "https://doi.org/10.5281/zenodo.17508809",
+            license: "https://creativecommons.org/licenses/by/4.0/",
+          },
         },
       ],
       review: {
@@ -293,8 +305,12 @@ export const autocadAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/autocad/church-plan-qcad.webp",
           alt: "The church plan in QCAD Professional’s trial, with layers on the right and a trial panel",
           caption:
-            "QCAD 3.33.1 with the Professional trial active. The rotated plan is a DXF 2018 made with CADCraft’s command-line tool. We tested the free Community edition separately on Linux. Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0.",
-          source: "https://doi.org/10.5281/zenodo.17508809",
+            "QCAD 3.33.1 with the Professional trial active. The rotated plan is a DXF 2018 made with CADCraft’s command-line tool. We tested the free Community edition separately on Linux.",
+          credit: {
+            text: "Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0",
+            href: "https://doi.org/10.5281/zenodo.17508809",
+            license: "https://creativecommons.org/licenses/by/4.0/",
+          },
         },
       ],
       review: {

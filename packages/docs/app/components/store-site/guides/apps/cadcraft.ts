@@ -38,21 +38,33 @@ export const cadcraft: AppGuide = {
       alt: "A church plan in CADCraft with colored layers and the layer list open",
       caption:
         "CADCraft’s browser edition shows the DXF with the layer list on the right. The colors distinguish parts of the plan.",
-      source: "https://doi.org/10.5281/zenodo.17508809",
+      credit: {
+        text: "Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0",
+        href: "https://doi.org/10.5281/zenodo.17508809",
+        license: "https://creativecommons.org/licenses/by/4.0/",
+      },
     },
     {
       src: "/store-preview/guides/cadcraft-review/hatch-cadcraft.webp",
       alt: "The Hatch and Gradient dialog open over a church plan in CADCraft",
       caption:
         "In CADCraft’s browser edition, H opens the hatch dialog. Its pattern list has no preview button.",
-      source: "https://doi.org/10.5281/zenodo.17508809",
+      credit: {
+        text: "Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0",
+        href: "https://doi.org/10.5281/zenodo.17508809",
+        license: "https://creativecommons.org/licenses/by/4.0/",
+      },
     },
     {
       src: "/store-preview/guides/cadcraft-review/sheet-cadcraft.webp",
       alt: "The church plan placed on a sheet layout in CADCraft",
       caption:
         "A view of the church plan on a sheet in CADCraft’s browser edition. The dimensions and hatching appear on the sheet.",
-      source: "https://doi.org/10.5281/zenodo.17508809",
+      credit: {
+        text: "Survey plan by Carlo Bianchini, Marika Griffo, Francesca Porfiri and Gabriele Giuliani, CC BY 4.0",
+        href: "https://doi.org/10.5281/zenodo.17508809",
+        license: "https://creativecommons.org/licenses/by/4.0/",
+      },
     },
     {
       src: "/store-preview/guides/autocad/office-plan-autocad.webp",

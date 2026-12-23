@@ -39,8 +39,12 @@ export const texturecraft: AppGuide = {
       src: "/store-preview/guides/substance-3d-painter/camera-texturecraft.webp",
       alt: "A vintage camera with a tan strap in TextureCraft, with materials on the left, its flat layout beside it, and layers on the right",
       caption:
-        "TextureCraft 0.7.4 on Mac, with the model and flat texture side by side. We built the layers with its command-line tool. Camera 01 by Rajil Jose Macatangay, Poly Haven.",
-      source: "https://polyhaven.com/a/Camera_01",
+        "TextureCraft 0.7.4 on Mac, with the model and flat texture side by side. We built the layers with its command-line tool.",
+      credit: {
+        text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
+        href: "https://polyhaven.com/a/Camera_01",
+        license: "https://creativecommons.org/publicdomain/zero/1.0/",
+      },
     },
     {
       src: "/store-preview/guides/texturecraft-review/workspace-texturecraft.webp",
@@ -68,15 +72,23 @@ export const texturecraft: AppGuide = {
       height: 1000,
       alt: "A vintage camera with black leather, satin metal and a tan strap, rendered in TextureCraft",
       caption:
-        "We rendered the leather strap, enamel and worn metal with TextureCraft’s command-line tool. Camera 01 by Rajil Jose Macatangay, Poly Haven.",
-      source: "https://polyhaven.com/a/Camera_01",
+        "We rendered the leather strap, enamel and worn metal with TextureCraft’s command-line tool.",
+      credit: {
+        text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
+        href: "https://polyhaven.com/a/Camera_01",
+        license: "https://creativecommons.org/publicdomain/zero/1.0/",
+      },
     },
     {
       src: "/store-preview/guides/substance-3d-painter/camera-baking-texturecraft.webp",
       alt: "The camera in gray in TextureCraft’s baking mode, with a list of maps to bake on the left",
       caption:
-        "The camera in TextureCraft’s desktop baking view. We baked the maps with its command-line tool. Camera 01 by Rajil Jose Macatangay, Poly Haven.",
-      source: "https://polyhaven.com/a/Camera_01",
+        "The camera in TextureCraft’s desktop baking view. We baked the maps with its command-line tool.",
+      credit: {
+        text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
+        href: "https://polyhaven.com/a/Camera_01",
+        license: "https://creativecommons.org/publicdomain/zero/1.0/",
+      },
     },
   ],
   originalLead:
