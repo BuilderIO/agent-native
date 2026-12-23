@@ -52,6 +52,7 @@ import {
   DesignSamples,
 } from "./store-editor-timing";
 import { EditorWindows } from "./store-editor-windows";
+import { appIcon, brandIcon, EvenIcon } from "./store-even-icon";
 import { ExtensionCatalog } from "./store-extension-catalog";
 import {
   type Fieldwork,
@@ -107,13 +108,7 @@ import {
   type OriginalScores,
 } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
-import {
-  AppIcon,
-  FeatureCard,
-  Shelf,
-  StoreScreenshot,
-  rowGrid,
-} from "./store-tiles";
+import { FeatureCard, Shelf, StoreScreenshot, rowGrid } from "./store-tiles";
 import { comparisonTrial } from "./store-trial-data";
 import { StoreTrial } from "./store-trials";
 type Page = ReturnType<typeof comparisonPage> & {
@@ -160,7 +155,6 @@ function GuideIcon({ guide }: { guide: Comparison }) {
           "amplitude",
           "superhuman",
         ].includes(guide.slug)));
-  const size = paired ? 29 : 40;
   return (
     <span
       className="relative flex size-11 shrink-0 items-center justify-center"
@@ -168,23 +162,18 @@ function GuideIcon({ guide }: { guide: Comparison }) {
     >
       {paired && (
         <span className="absolute start-0 top-0">
-          <AppIcon app={guide.cover} size={31} />
+          <EvenIcon src={appIcon(guide.cover)} size={31} />
         </span>
       )}
-      <img
-        alt=""
-        loading="lazy"
-        decoding="async"
-        src={`/store-preview/brands/${guide.slug}.png`}
-        width={size}
-        height={size}
+      <span
         className={
-          "rounded-[22%] object-contain " +
-          (paired
-            ? "absolute end-0 bottom-0 shadow-sm ring-2 ring-[var(--b-bg-page)]"
-            : "size-10")
+          paired
+            ? "absolute end-0 bottom-0 rounded-[22%] shadow-sm ring-2 ring-[var(--b-bg-page)]"
+            : undefined
         }
-      />
+      >
+        <EvenIcon src={brandIcon(guide.slug)} size={paired ? 29 : 40} />
+      </span>
     </span>
   );
 }
@@ -322,27 +311,19 @@ function Differences({
             className="inline-flex items-center gap-2 underline-offset-4 hover:underline"
             href={"#option-" + app.id}
           >
-            <AppIcon app={app} size={24} />
+            <EvenIcon src={appIcon(app)} size={24} />
             {name}
             <IconArrowRight size={15} aria-hidden />
           </a>
         ) : guide?.cover.name === name ? (
           <span className="inline-flex items-center gap-2">
-            <AppIcon app={guide.cover} size={24} />
+            <EvenIcon src={appIcon(guide.cover)} size={24} />
             {name}
           </span>
         ) : guide &&
           (guide.name === name || (summary && name === columns[1])) ? (
           <span className="inline-flex items-center gap-2">
-            <img
-              loading="lazy"
-              decoding="async"
-              src={`/store-preview/brands/${guide.slug}.png`}
-              alt=""
-              width={24}
-              height={24}
-              className="rounded-[22%]"
-            />
+            <EvenIcon src={brandIcon(guide.slug)} size={24} />
             {name}
           </span>
         ) : (
@@ -723,12 +704,12 @@ function ComparisonHero({
     const tour = [
       ...inPageOrder(slug, [...apps, ...(words.outside ?? [])]).map((app) => ({
         name: app.name,
-        icon: "/store-preview/icons/" + app.icon,
+        icon: appIcon(app),
         slide: reviewFor(app.id)?.window ?? words.apps[app.id]?.slides?.[0],
       })),
       {
         name: originalName,
-        icon: "/store-preview/brands/" + slug + ".png",
+        icon: brandIcon(slug),
         slide: originalGuide(slug)?.window ?? words.original.slides?.[0],
       },
     ];
@@ -757,7 +738,7 @@ function ComparisonHero({
         ? [
             {
               name: app.name,
-              icon: "/store-preview/icons/" + app.icon,
+              icon: appIcon(app),
               ...image,
             },
           ]
@@ -767,7 +748,7 @@ function ComparisonHero({
   if (decision) {
     windows.push({
       name: decision.reference.name,
-      icon: "/store-preview/brands/" + slug + ".png",
+      icon: brandIcon(slug),
       shot: decision.editor,
       alt: decision.editor.alt,
     });
@@ -777,7 +758,7 @@ function ComparisonHero({
   if (!decision && reference && reference.width && reference.height) {
     windows.push({
       name: reference.app,
-      icon: "/store-preview/brands/" + slug + ".png",
+      icon: brandIcon(slug),
       shot: {
         src: reference.src,
         width: reference.width,
@@ -1059,17 +1040,9 @@ function AppSections({
         const label = (
           <>
             {listed ? (
-              <AppIcon app={listed} size={36} />
+              <EvenIcon src={appIcon(listed)} size={36} />
             ) : (
-              <img
-                loading="lazy"
-                decoding="async"
-                width={36}
-                height={36}
-                src={"/store-preview/brands/" + guide.slug + ".png"}
-                alt=""
-                className="size-9 object-contain"
-              />
+              <EvenIcon src={brandIcon(guide.slug)} size={36} />
             )}
             {name}
           </>
@@ -1310,7 +1283,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     originalGrades(
       guide.name,
       screens.displayName(guide.name),
-      `/store-preview/brands/${guide.slug}.png`,
+      brandIcon(guide.slug),
       page.originalScores,
       "reports-original",
       originalSection(guide, page, screens).length > 0
@@ -1359,15 +1332,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     <>
       <div className="grid items-center gap-8 md:grid-cols-2">
         <div className="flex min-w-0 flex-col gap-5">
-          <img
-            loading="lazy"
-            decoding="async"
-            src={`/store-preview/brands/${guide.slug}.png`}
-            width={52}
-            height={52}
-            className="size-13 object-contain"
-            alt=""
-          />
+          <EvenIcon src={brandIcon(guide.slug)} size={52} />
           <h1 className={title}>{page.title}</h1>
           <p className={intro}>
             <Highlights
@@ -1557,7 +1522,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                   href={"#option-" + app.id}
                   className="group flex gap-4 border-t border-[var(--b-border-subtle)] py-5 no-underline hover:no-underline"
                 >
-                  <AppIcon app={app} size={36} />
+                  <EvenIcon src={appIcon(app)} size={36} />
                   <span className="min-w-0">
                     <span className="block font-medium text-[var(--b-text-primary)] group-hover:underline underline-offset-4">
                       {app.name} ↓
@@ -1658,7 +1623,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                     onClick={() => setModHost(app.id)}
                     className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--b-border-default)] px-3 py-2 text-sm text-[var(--b-text-secondary)] aria-pressed:border-[var(--b-text-primary)] aria-pressed:text-[var(--b-text-primary)]"
                   >
-                    <AppIcon app={app} size={22} />
+                    <EvenIcon src={appIcon(app)} size={22} />
                     {app.name}
                   </button>
                 ))}
@@ -1711,7 +1676,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                         alt=""
                       />
                       <span className="absolute -bottom-1 start-1 rounded-lg bg-[var(--b-bg-page)] p-0.5 shadow-sm">
-                        <AppIcon app={app} size={28} />
+                        <EvenIcon src={appIcon(app)} size={28} />
                       </span>
                     </span>
                     <span className="flex min-w-0 flex-col items-start gap-1.5 [overflow-wrap:anywhere]">
@@ -1779,7 +1744,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {!decision && page.choice && primary && first && (
         <>
           <Link className={link + " self-start"} to={path(first.path)}>
-            <AppIcon app={primary} size={32} />
+            <EvenIcon src={appIcon(primary)} size={32} />
             {t("store.modDetail.about", { app: primary.name })}
             <IconArrowRight size={15} aria-hidden />
           </Link>
