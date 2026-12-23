@@ -92,6 +92,7 @@ const RELATED_SCRIPT_TESTS = new Map<string, string | readonly string[]>([
   ["scripts/feedback-fix-proof.ts", "scripts/feedback-fix-proof.test.ts"],
   ["scripts/ci-run-script-tests.ts", "scripts/ci-run-script-tests.test.ts"],
   ["scripts/ci-wait.ts", "scripts/ci-wait.test.ts"],
+  ["scripts/ci-build-workspaces.ts", "scripts/ci-build-workspaces.test.ts"],
   [
     "scripts/chat-health.mjs",
     ["scripts/chat-health.test.ts", "scripts/chat-health-terminal.test.ts"],
@@ -113,6 +114,8 @@ const RELATED_SCRIPT_TESTS = new Map<string, string | readonly string[]>([
     ".github/workflows/auto-publish.yml",
     [
       "scripts/package-release-workflow.test.ts",
+      "scripts/auto-publish-build-options.test.ts",
+      "scripts/auto-publish-build-step.test.ts",
       "scripts/nightly-publish-build.test.ts",
     ],
   ],
