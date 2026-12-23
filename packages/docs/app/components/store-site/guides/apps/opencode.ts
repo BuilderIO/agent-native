@@ -12,7 +12,7 @@ export const opencode: AppGuide = {
     "OpenCode does the same job as Claude Code with almost any model, including free ones and ones on your own computer. Claude Code is built around Claude. Is a free choice of models worth leaving it for?",
   verdict: {
     intro:
-      "The makers’ pictures show a similar routine in both apps: you type a request, follow the steps and check the changes. **Both let you switch models. OpenCode also lets you choose models from other companies, or run one on your own computer.** That freedom has a cost: how good the work is depends on your choice.",
+      "OpenCode is a free, open-source coding agent for people who want to pick their own AI model. You type a request, follow the steps and check the changes, much as you do in Claude Code. **Both let you switch models. OpenCode also lets you choose models from other companies, or run one on your own computer.** That freedom has a cost: how good the work is depends on your choice.",
     good: [
       "**You can choose almost any model.** OpenCode connects to more than 200 providers, and each helper agent can use a different one. Claude Code is designed for Claude, and its maker doesn’t support using it with anything else.",
       "**You can start without paying.** Some models are free and don’t need an account. About half of those may use what you send to improve the model, so read the terms before you try one on private work. OpenCode also accepts ChatGPT Plus and Pro subscriptions.",
@@ -54,7 +54,7 @@ export const opencode: AppGuide = {
   snag: "More choice means more to decide. Before your first real job you’ll want to pick a model, read its terms and set your permissions.",
   comparison: "Features: can OpenCode replace Claude Code?",
   tradeoff:
-    "Yes, for most work on your own computer. Both apps have project instructions, skills, helper agents and undo. **OpenCode gives you a wider choice of models. Claude Code offers cloud scheduling.** Scheduled jobs can run while your computer is off if you set up and maintain a separate always-on OpenCode server. The interface for creating them is experimental. Claude Code’s cloud scheduled tasks run on Anthropic’s computers while yours is off, unless your organization hosts them itself. Its desktop schedules and /loop need your computer on.",
+    "For most work on your own computer, OpenCode can take over. Both apps have project instructions, skills, helper agents and undo. **OpenCode gives you a wider choice of models. Claude Code offers cloud scheduling.** Scheduled jobs can run while your computer is off if you set up and maintain a separate always-on OpenCode server. The interface for creating them is experimental. Claude Code’s cloud scheduled tasks run on Anthropic’s computers while yours is off, unless your organization hosts them itself. Its desktop schedules and /loop need your computer on.",
   stories: [
     {
       kind: "story",

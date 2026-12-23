@@ -59,7 +59,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       intro:
         "Pixelmator Pro looks like it came with your Mac. You pick a tool from a strip of icons and its settings open beside the picture. People often say it's quick to learn.",
       good: [
-        "**It has tools for the fiddly jobs.** On the one owl photo we tried, a single use of Remove Background in the subscription version kept most of the fine feathers. Apple's guide also covers enlarging a small photo and wiping away an object.",
+        "**It has tools for the fiddly jobs.** On our photo of an owl, Remove Background in the subscription version kept most of the fine feathers. Apple's guide also covers enlarging a small photo and wiping away an object.",
         "**One app covers a lot.** Apple lists photo fixes, logo drawing, poster templates and short clips, all in the same program.",
         "**You can still pay once.** The $49.99 Mac app has no monthly fee, which is why many people picked it over Photoshop.",
       ],

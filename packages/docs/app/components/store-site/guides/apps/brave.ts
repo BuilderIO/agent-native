@@ -72,7 +72,7 @@ export const brave: AppGuide = {
   studies: {},
   method: [
     [
-      "Last updated December 2026. Brave 1.101 and Google Chrome 159 on a Mac, both with new, empty profiles. We used tab groups, vertical tabs, split view, Shields and Brave’s copy of uBlock Origin, and imported bookmarks from a Chrome profile made for the purpose. The number for National Geographic comes from four visits in each browser, and those for CNN and The Guardian from one. Answers about phones, sync and prices come from Brave’s own pages. The pages in the pictures are from NASA and the National Park Service. The photograph on Brave’s new tab is credited there to Queensland.",
+      "Last updated December 2026. Brave 1.101 and Google Chrome 159 on a Mac, both with new, empty profiles. We used tab groups, vertical tabs, split view, Shields and Brave’s copy of uBlock Origin, and imported bookmarks from a Chrome profile made for the purpose. The number for National Geographic comes from four visits in each browser, and those for CNN and The Guardian from one. We didn’t try linking a phone. Answers about phones, sync and prices come from Brave’s own pages. The pages in the pictures are from NASA and the National Park Service. The photograph on Brave’s new tab is credited there to Queensland.",
     ],
   ],
   stories: [
@@ -312,7 +312,7 @@ export const brave: AppGuide = {
       "**Ads are blocked before you touch a setting.** The blocker is called Shields, and it stops ads and trackers that come from other companies. You’ll notice it more on some sites than others. National Geographic’s home page contacted 10 other web addresses in Brave and at least 35 in Chrome. CNN and The Guardian contacted the same number in both.",
       "**You can still use the full uBlock Origin.** Chrome no longer runs it. Brave keeps its own copy in the extension settings, for when you want finer control than Shields gives you. For everything else there’s the Chrome Web Store, and Brave says any extension that works in Chrome works here.",
       "**Trying it doesn’t cost you Chrome.** The two browsers share nothing, so you can use both for a while and there’s nothing to undo. Brave offers to copy your bookmarks, history and extensions across.",
-      "**Your phone can keep up without an account.** Install Brave there too and link the two with a private code. Brave’s documentation says bookmarks, passwords and open tabs can then follow you. We didn’t try this part.",
+      "**Your phone can keep up without an account.** Install Brave there too and link the two with a private code. Brave’s documentation says bookmarks, passwords and open tabs can then follow you.",
     ],
     bad: [
       "**You have to tidy it first.** A new tab starts with sponsored ads, a news feed invitation and an offer for a VPN. One switch turns off the ads, and the rest have settings of their own. The crypto wallet and rewards stay off unless you start them.",

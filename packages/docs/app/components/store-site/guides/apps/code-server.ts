@@ -18,7 +18,7 @@ export const codeServer: AppGuide = {
     intro:
       "VS Code (OSS) is the VS Code editor in a browser window instead of an app. It runs on a computer you choose, and any laptop or tablet that can reach that computer opens the same files, terminal and settings.",
     good: [
-      "**You already know how to use it.** The file list, debugger, Git panel and merge editor are where VS Code has them, and Copilot is built in, though we didn’t sign in to try it. You can copy your VS Code settings and shortcuts over too.",
+      "**You already know how to use it.** The file list, debugger, Git panel and merge editor are where VS Code has them, and Copilot is built in. You can copy your VS Code settings and shortcuts over too.",
       "**You set up your tools once.** Every other screen is then a way in, including an iPad with a keyboard. Several people keep it on a home server or a rented one.",
       "**All of it is open.** You can read the source, change the editor itself and host a copy for each person on a team. Microsoft’s terms don’t allow offering its own VS Code server as a service.",
     ],
@@ -52,7 +52,7 @@ export const codeServer: AppGuide = {
   snag: "Two things take getting used to. The first is Microsoft’s own extensions: some of the best known, including Pylance and Live Share, aren’t in the catalog it uses. The second is that you’re in charge of the server. Anyone who gets in can run commands on that computer, so keep the password on and don’t put it on the open internet without encryption.",
   comparison: "Features: can VS Code (OSS) replace VS Code?",
   tradeoff:
-    "For writing, running and debugging code, yes. The two share the same core, so most rows below match. **The gaps are mostly Microsoft’s own extensions, not the editor.** That’s why live collaboration and dev containers take more setup. VS Code can run in a browser too, so that alone isn’t a reason to switch. The better reasons are that VS Code (OSS) is fully open source, has its own password sign-in, and lets you host copies for other people. Microsoft’s terms don’t allow that for its own server.",
+    "VS Code (OSS) can replace VS Code for writing, running and debugging code. The two share the same core, so most rows below match. **The gaps are mostly Microsoft’s own extensions, not the editor.** That’s why live collaboration and dev containers take more setup. VS Code can run in a browser too, so that alone isn’t a reason to switch. The better reasons are that VS Code (OSS) is fully open source, has its own password sign-in, and lets you host copies for other people. Microsoft’s terms don’t allow that for its own server.",
   stories: [
     {
       kind: "story",
