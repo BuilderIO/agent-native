@@ -137,14 +137,14 @@ it("counts only the apps with a score at the chosen weights", () => {
     fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
       target: { value: "100" },
     });
-  // oracle-change: VS Code (OSS) has no Features grade, and three video apps are on hold now, leaving 56 ranked apps apart from the eleven on hold for file grades.
-  expect(text()).toContain("Showing 12 of 56 ranked apps");
+  // oracle-change: VS Code (OSS) has no Features grade, and three video apps are on hold now, leaving 57 ranked apps apart from the ten on hold for file grades.
+  expect(text()).toContain("Showing 12 of 57 ranked apps");
   compatibility();
   const scored = chart(view).length;
   expect(scored).toBeLessThan(12);
-  // oracle-change: Changing weights still uses the same 56 ranked apps.
+  // oracle-change: Changing weights still uses the same 57 ranked apps.
   expect(text()).toContain(
-    `${scored} of 56 apps have a score with these weights.`,
+    `${scored} of 57 apps have a score with these weights.`,
   );
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
@@ -177,11 +177,11 @@ it("shows only the grades that count for an app on hold", () => {
     row.testing ? { ...row, feedback: 75 } : row,
   );
   expect(rows.filter((row) => row.testing && row.feedback === 75)).toHaveLength(
-    // oracle-change: MuseScore Studio, four Excel apps, three Markdown apps and three video apps are waiting for a file count.
-    11,
+    // oracle-change: MuseScore Studio, four Excel apps, StackEdit, Zettlr and three video apps are on hold because of their files.
+    10,
   );
   const { testing } = rankApps(rows.map(guideScore));
-  // oracle-change: The same eleven apps.
+  // oracle-change: The same ten apps.
   expect(testing.map(({ app }) => app).sort()).toEqual([
     "EffectCraft",
     "FilmCraft",
@@ -189,7 +189,6 @@ it("shows only the grades that count for an app on hold", () => {
     "GridCraft",
     "Kdenlive",
     "LibreOffice Calc",
-    "MarkText",
     "MuseScore Studio",
     "StackEdit",
     "Univer Sheets",
@@ -387,7 +386,8 @@ it("ranks every open source app once, with unfinished scores marked", () => {
   }
   // oracle-change: The note counts missing file grades among ranked apps only.
   const compared = result.ranked.filter((row) => row.compares);
-  const missing = compared.filter((row) => !row.compatibility).length;
+  // oracle-change: A count without a letter isn’t a grade, so its app still counts as missing one.
+  const missing = compared.filter((row) => row.values[1] == null).length;
   expect(text).toContain(
     `${missing} of the ${compared.length} ranked apps that need a file test don't have a grade for it yet. Their scores say “so far” and could change.`,
   );
@@ -399,7 +399,10 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     view.getAllByText("Not tested").length +
       view.getAllByText("Can't test yet").length +
       view.queryAllByText("Not graded").length,
-  ).toBe(missing);
+    // oracle-change: An app on hold can show a count without a letter too.
+  ).toBe(
+    missing + result.testing.filter((row) => row.compatibility?.note).length,
+  );
   const one = rows.filter(({ id }) =>
     ["photocraft", "solidcraft"].includes(id),
   );
