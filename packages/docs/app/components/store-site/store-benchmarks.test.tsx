@@ -478,12 +478,13 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(rows.filter((r) => r.feedback !== null).map((r) => r.app)).toEqual(
     expect.arrayContaining(["Immich", "Brave", "OpenCode"]),
   );
-  // oracle-change: The Excel timings are the first to meet the published standard, so only the apps in them have a speed grade.
+  // oracle-change: The Excel timings and the VS Code and Zed timings meet the published standard, so only the apps in them have a speed grade.
   expect(
     rows.flatMap(({ app, performance }) =>
       performance === null ? [] : [[app, performance.toFixed(1)]],
     ),
   ).toEqual([
+    ["Zed", "89.7"],
     ["GridCraft", "34.3"],
     ["LibreOffice Calc", "75.7"],
   ]);
