@@ -17,7 +17,7 @@ export const vikunja: AppGuide = {
     good: [
       "**You can share with as many people as you like.** Vikunja’s guide says a project can go to a person, a team or anyone with the link, free on your own server. Todoist’s free plan stops at five personal projects, with five people in each, and five team projects.",
       "**You can see a project four ways.** Switch between a list, a board, a table and a timeline with one click, all of them free.",
-      "**One typed line can set up a whole task.** Type a label, a priority and “every 2 weeks” or “next monday at 10:00” with the task’s name, and Vikunja fills them in. Its guide says you can name a person on the same line too.",
+      "**One typed line can set up a whole task.** Vikunja understood a label, a priority and “every 2 weeks” on one line, and a label and “next monday at 10:00” on another. Its guide says you can name a person on the same line too.",
     ],
     bad: [
       "**Someone has to run it.** Your own server means a computer that’s always on, regular updates and backups. If you’d rather not, Vikunja hosts it for €4 a month for one person, or €10 for a household of up to five.",
