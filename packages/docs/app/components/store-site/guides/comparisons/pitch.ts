@@ -30,7 +30,7 @@ export const pitch: GuideData = {
         id: "powerpoint-import",
         name: "Open PowerPoint files",
         values: ["partial", "missing"],
-        note: "Pitch imports widescreen PPTX files only, and parts can go missing. Our NASA cover lost its big telescope picture, and its black background turned cream. Open Slide doesn’t import PowerPoint files.",
+        note: "Pitch imports widescreen PPTX files only, and parts can go missing. Our NASA cover kept its logo and title, but lost the big telescope picture. Its black background turned cream. Open Slide doesn’t import PowerPoint files.",
         sources: [
           "https://help.pitch.com/en/articles/4615453-import-a-presentation",
           "https://github.com/open-slide/open-slide#readme",
