@@ -205,13 +205,13 @@ export const excel: GuideData = {
     ],
     [
       "Will it change my codes into dates, like Excel does?",
-      "**Sometimes, but less often than Excel did for us.** All four free apps leave a code like MAR1 alone. Excel for Mac turned it into a date. A code like 1-2 still becomes a date in GridCraft, GenOffice Sheets and Univer Sheets, but not in LibreOffice Calc. Like Excel, all four drop the zeros from 00123 as you type. Start with an apostrophe to keep a code exactly as typed. GenOffice Sheets also leaves codes alone when you open a CSV file.",
+      "**Sometimes, but less often than Excel did for us.** All four free apps left MAR1 alone, and Excel for Mac turned it into a date. We typed the codes in Excel and GenOffice Sheets, and used a script in the other three. A code like 1-2 still becomes a date in GridCraft, GenOffice Sheets and Univer Sheets, but not in LibreOffice Calc. Like Excel, all four drop the zeros from 00123 as you type. Start with an apostrophe to keep a code exactly as typed. GenOffice Sheets also leaves codes alone when you open a CSV file.",
       "How we tested the files",
       "#scoring",
     ],
     [
       "Which apps protect my work if they crash?",
-      "**LibreOffice Calc saves recovery copies while you work.** GenOffice Sheets and GridCraft each have an AutoSave switch that starts off, so save the file once and turn it on. We haven’t tested what GridCraft recovers after a crash. Univer Sheets leaves saving to the app it’s built into.",
+      "**LibreOffice Calc saves recovery copies while you work.** GenOffice Sheets and GridCraft each have an AutoSave switch that starts off, so save the file once and turn it on. In GridCraft’s web version, Save downloads a copy. We haven’t tested what either app recovers after a crash. Univer Sheets leaves saving to the app it’s built into.",
       "How recovery works in LibreOffice",
       "https://help.libreoffice.org/latest/en-US/text/shared/guide/doc_autosave.html",
     ],

@@ -150,7 +150,7 @@ export const figma: GuideData = {
         id: "components",
         name: "Reusable components",
         values: ["verified", "verified", "verified", "partial"],
-        note: "Change the main button and every copy follows in Figma, FigCraft and OpenPencil. In Agent-Native Design, that works directly only in designs made in the app, not in ones connected to your own code.",
+        note: "Change the main button and every copy follows in Figma, FigCraft and OpenPencil. In Agent-Native Design, linked copies update directly only when the design stores its own HTML. If you’ve given a copy its own color, it keeps that color.",
         sources: [
           help + "39723547036055-Components-collection-Library-fundamentals",
           figcraft + "docs/components-parity.md",
