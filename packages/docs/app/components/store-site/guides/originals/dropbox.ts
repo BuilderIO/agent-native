@@ -52,10 +52,4 @@ export const dropbox: OriginalGuide = {
   ],
   guideLink: "Best Dropbox alternatives",
   studies: [],
-  window: {
-    src: "/store-preview/guides/dropbox/dropbox-files.webp",
-    width: 1920,
-    height: 1080,
-    alt: "A Dropbox folder in a web browser, with a team folder, a photo of a pink hibiscus and a PDF",
-  },
 };
