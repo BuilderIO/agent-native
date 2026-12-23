@@ -2,7 +2,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const loomAlternatives: AlternativesGuide = {
   slug: "loom",
-  lead: "Loom turned “can we hop on a call?” into a link, then capped its free library at 25 videos per person. We found no such limit in Agent-Native Clips, and trimming is free. **Is that worth looking after your own storage?**",
+  lead: "Loom turned “can we hop on a call?” into a link, then capped its free library at 25 videos per person. We found no such limit in Agent-Native Clips once you connect storage, and trimming is free. **Is that worth looking after your own storage?**",
   overview:
     "Try Agent-Native Clips if you’ve hit Loom’s limit of 25 videos, or you only pay Loom so you can trim them. Stay with Loom if you record on your phone, or want your videos stored for you without setting anything up.",
   original: {

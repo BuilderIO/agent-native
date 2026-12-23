@@ -67,15 +67,15 @@ export const clips: AppGuide = {
   takeaway:
     "**Switch to Agent-Native Clips if you’ve hit Loom’s 25-video limit, only pay to trim, or want your videos in storage you control.** Record one short walkthrough first, and send it to someone you trust.\n\n**Stay with Loom if you record on your phone, already pay for it and make long videos, or don’t want to think about storage.** Stay, too, if your team relies on Loom’s summaries every day.",
   feedback:
-    "We used our own copy of Agent-Native Clips in a test browser, with an invented list of orders. We didn’t use a camera, join videos, import from Loom or try the desktop apps. We also didn’t try passwords, comments, view counts, browser logs or AI titles. Saving an edited copy hadn’t finished when we stopped waiting, and it may have been our test browser. Those parts come from the public documentation and code. Loom’s side comes from its pricing and help pages, because we haven’t used a Loom account. We make Agent-Native Clips.",
+    "We used our own copy of Agent-Native Clips in a test browser, with an invented list of orders. We didn’t use a camera, join videos, import from Loom or try the desktop apps. We also didn’t try passwords, comments, view counts, browser logs or AI titles. For the features we didn’t try, we used the public documentation and code. We did try downloading an edited video, but it was still being prepared when we stopped waiting. Our test browser may have been the reason. Loom’s side comes from its pricing and help pages, because we haven’t used a Loom account. We make Agent-Native Clips.",
   method: [
     [
-      "Compatibility isn’t graded, because ",
+      "We haven’t graded compatibility because we didn’t download and test Loom videos. ",
       {
-        text: "Loom only lets you download videos on a paid plan",
+        text: "Loom’s free Starter plan doesn’t include downloads",
         href: "https://support.atlassian.com/loom/docs/download-your-loom-video/",
       },
-      " and we don’t have one.",
+      ".",
     ],
   ],
   original: "loom",
@@ -158,7 +158,7 @@ export const clips: AppGuide = {
     ],
     [
       "Is there a limit on how long I can record?",
-      "**We didn’t find one, but we haven’t tried a long recording.** The storage you connect may have its own limits. If your videos are long, try a full-length one before you rely on it, including the download.",
+      "**We found no time limit when you connect your own storage.** Free trial recordings hosted by Clips can have one. We haven’t tried a long recording. The storage you connect may have its own limits. If your videos are long, try a full-length one before you rely on it, including the download.",
       "Setting up storage in Clips",
       "https://www.agent-native.com/docs/template-clips-developers",
     ],
