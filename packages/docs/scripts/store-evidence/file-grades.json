@@ -53,7 +53,17 @@
       "Material Maker": 0
     },
     "instead": {
-      "Material Maker": "Material Maker’s Load window doesn’t list Painter projects, and its code only loads its own two file types."
+      "Material Maker": "Can’t open Substance 3D Painter projects"
+    }
+  },
+  "substance-3d-designer": {
+    "label": "Substance 3D Designer projects (.sbs)",
+    "total": 1,
+    "passed": {
+      "Material Maker": 0
+    },
+    "instead": {
+      "Material Maker": "Can’t open Substance 3D Designer projects"
     }
   }
 }
