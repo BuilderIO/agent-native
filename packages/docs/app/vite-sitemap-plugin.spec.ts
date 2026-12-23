@@ -125,13 +125,16 @@ describe("docs agent web generation", () => {
       .filter((line) => / compared with /.test(line));
     // oracle-change: LibreCAD, QCAD Community, ArmorPaint and Material Maker now have a place in the ranking.
     expect(rows).toHaveLength(68);
-    const speeds = benchmarkRows().some((row) => row.performance !== null);
+    // oracle-change: The Excel timings turn the field on, for every app except the four on hold.
+    expect(benchmarkRows().some((row) => row.performance !== null)).toBe(true);
     expect(
       rows?.filter((line) => line.includes("; Performance · ")),
-    ).toHaveLength(speeds ? 68 : 0);
+    ).toHaveLength(64);
     const held = rows?.filter((line) => line.includes("File test in progress"));
     expect(held).toHaveLength(4);
-    expect(held?.join()).not.toMatch(/; (User feedback|Compatibility) · /);
+    expect(held?.join()).not.toMatch(
+      /; (Performance|User feedback|Compatibility) · /,
+    );
     expect(index).toContain(
       "Development · A · 100/100 (a release in 1 of 1 month)",
     );
@@ -153,6 +156,18 @@ describe("docs agent web generation", () => {
     expect(index).toContain("](" + pilot + ")");
     expect(byPath.get(pilot)?.markdown).toContain("T3 Code");
     expect(byPath.get(pilot)?.markdown).not.toContain("opencode-vs-t3-code");
+  });
+
+  it("compares the timed apps on a page that also lists apps we never timed", () => {
+    const excel = pages.find(
+      ({ path }) => path === "/apps/alternatives/excel/",
+    )?.markdown;
+    for (const app of ["Microsoft Excel", "GridCraft", "LibreOffice Calc"])
+      expect(excel).toContain("- Sort by three columns · " + app + " · ");
+    expect(excel).not.toContain("can’t be compared across apps");
+    expect(excel).toMatch(
+      /No timing available for (GenOffice|Univer) Sheets, (GenOffice|Univer) Sheets\./,
+    );
   });
 
   it("connects the benchmark index to the Photoshop study and its data", () => {

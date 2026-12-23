@@ -92,7 +92,7 @@ export const finalCutPro: OriginalGuide = {
     method:
       "On December 22, 2026, we made the same edit from 4K clips in all four apps, as a 1080p film. We restarted each app before every round and changed the order each time. An export ends when the finished file stops growing. Opening starts once the file is chosen and confirmed, and ends when the picture and the timeline are on screen. That doesn’t tell you when an app was ready for a click.",
     limits:
-      "Final Cut Pro isn’t in the opening times. It switched to a project in a library that was already open, in 0.16 seconds, while the other three opened a file. FilmCraft draws all ten minutes of the project. Kdenlive and Shotcut draw about the first minute, and Kdenlive’s loading box takes until about 1.2 to 1.3 seconds to fade away. All four exported H.264 at about 20 Mb/s, though the bit rate of FilmCraft’s video was about 4% lower than Final Cut Pro’s. This is one film on one Mac, so your times may differ.",
+      "Final Cut Pro isn’t in the opening times. It switched to a project in a library that was already open, while the other three opened a file. FilmCraft draws all ten minutes of the project. Kdenlive and Shotcut draw about the first minute, and Kdenlive’s loading box takes until about 1.2 to 1.3 seconds to fade away. All four exported H.264 at about 20 Mb/s, though the bit rate of FilmCraft’s video was about 4% lower than Final Cut Pro’s. This is one film on one Mac, so your times may differ.",
     evidence: "Test details and measurements",
     shortLabels: {
       "Export a five-minute film": "Export",

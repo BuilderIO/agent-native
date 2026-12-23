@@ -129,9 +129,13 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
     ];
   if (trial) {
     if (trial.scope) lines.push(trial.scope, "");
-    const matched = matchedTasks(names, trial);
+    // A page can list apps we never timed. The ones we did time still compare.
+    const timed = names.filter((name) =>
+      trial.runs.some(({ app }) => app === name),
+    );
+    const matched = matchedTasks(timed, trial);
     for (const { task, values } of matched) {
-      names.forEach((name, i) => {
+      timed.forEach((name, i) => {
         const ms = values.at(i);
         if (ms !== undefined) lines.push(row(task, name, ms));
       });

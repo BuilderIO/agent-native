@@ -1,0 +1,91 @@
+{
+  "runs": [
+    {
+      "app": "Microsoft Excel",
+      "tasks": [
+        {
+          "task": "Start the app and open a large workbook",
+          "ms": [4988.6, 4924, 4820.6, 4720.3]
+        },
+        {
+          "task": "Recalculate after changing one rate",
+          "ms": [505.6, 508.1, 850.9, 484.1, 628.3]
+        },
+        {
+          "task": "Filter to one region",
+          "ms": [576.8, 569.4, 552.9, 586.6, 544.2]
+        },
+        {
+          "task": "Sort by three columns",
+          "ms": [9764.9, 9643.4, 9568, 9681.9, 8906.3]
+        },
+        {
+          "task": "Refresh a PivotTable",
+          "ms": [230.3, 208.6, 215.3]
+        },
+        {
+          "task": "Save the workbook",
+          "ms": [1102.3, 1120.1, 1110.5, 1522.9, 1053.7]
+        }
+      ]
+    },
+    {
+      "app": "GridCraft",
+      "tasks": [
+        {
+          "task": "Start the app and open a large workbook",
+          "ms": [6272.3, 6289.1, 6437.7, 6457.5]
+        },
+        {
+          "task": "Recalculate after changing one rate",
+          "ms": [1699.1, 1707.7, 1623.7, 1657.2, 1563.8]
+        },
+        {
+          "task": "Filter to one region",
+          "ms": [1892.3, 1804.5, 1820.1, 1819.5, 1725.3]
+        },
+        {
+          "task": "Sort by three columns",
+          "ms": [2721.7, 2703.3, 2681.8, 2715.5, 2531.4]
+        },
+        {
+          "task": "Refresh a PivotTable",
+          "ms": [1892, 1966.5, 1918.5]
+        },
+        {
+          "task": "Save the workbook",
+          "ms": [2193, 2252, 2202.4, 2260.9, 2115.3]
+        }
+      ]
+    },
+    {
+      "app": "LibreOffice Calc",
+      "tasks": [
+        {
+          "task": "Start the app and open a large workbook",
+          "ms": [7002.5, 7387.5, 7166.7, 7193]
+        },
+        {
+          "task": "Recalculate after changing one rate",
+          "ms": [224.4, 206.4, 251.6, 236.2, 226.6]
+        },
+        {
+          "task": "Filter to one region",
+          "ms": [92.4, 111.4, 115.4, 106, 128.3]
+        },
+        {
+          "task": "Sort by three columns",
+          "ms": [2672.5, 2764.8, 2640.9, 2648.9, 1957.8]
+        },
+        {
+          "task": "Refresh a PivotTable",
+          "ms": [433.2, 421, 443.7]
+        },
+        {
+          "task": "Save the workbook",
+          "ms": [3159.7, 3246.6, 3279.2, 3116.1, 3352.3]
+        }
+      ]
+    }
+  ]
+}

@@ -95,9 +95,11 @@ it("shows a Performance column only once an app in the ranking has a speed grade
   const headers = (performance: number | null) => {
     const view = show(
       <StoreBenchmarks
-        rows={rows.map((row) =>
-          row.id === "photocraft" ? { ...row, performance } : row,
-        )}
+        // oracle-change: GridCraft has a speed grade now, so clear every other grade first.
+        rows={rows.map((row) => ({
+          ...row,
+          performance: row.id === "photocraft" ? performance : null,
+        }))}
       />,
     );
     const names = view
@@ -364,8 +366,15 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(rows.filter((r) => r.feedback !== null).map((r) => r.app)).toEqual(
     expect.arrayContaining(["DBeaver", "Brave", "OpenCode"]),
   );
-  // oracle-change: No app shows a speed grade until the tests meet the published standard.
-  for (const { performance } of rows) expect(performance).toBeNull();
+  // oracle-change: The Excel timings are the first to meet the published standard, so only the apps in them have a speed grade.
+  expect(
+    rows.flatMap(({ app, performance }) =>
+      performance === null ? [] : [[app, performance.toFixed(1)]],
+    ),
+  ).toEqual([
+    ["GridCraft", "34.3"],
+    ["LibreOffice Calc", "75.7"],
+  ]);
   const view = show(<StoreBenchmarks rows={rows} />);
   const weights = () =>
     view
