@@ -177,17 +177,14 @@ export function validate(input: unknown, patch: string, legacy = false) {
   return files;
 }
 const filenames = ["mod.json", "README.md", "changes.patch"];
-const segment = String.raw`[\w$([][\w$.()[\]-]*`;
+const segment = String.raw`(?:\w+(?:[.-]\w+)*|\(\w[\w-]*\)|\[\w[\w-]*\])`;
 const appPath = new RegExp(
-  String.raw`(?:["'\x60](?:@[\w-]*|[~.]|app|src)|^(?:---|\+\+\+) [ab]|^diff --git a|(?<=^diff --git \S+) b)/${segment}(?:/${segment})+`,
+  String.raw`(?:["'\x60](?:@/|\./)?|^(?:---|\+\+\+) [ab]/|^diff --git a/|(?<=^diff --git \S+) b/)(?:app|components|features|lib|packages|pages|routes|src|templates)(?:/${segment})+`,
   "gm",
 );
 export function hasPrivateText(text: string) {
   const checked = text.replace(appPath, (path) =>
-    path
-      .split("/")
-      .map((part, i) => (i > 1 && /^(?:users|home)$/i.test(part) ? "_" : part))
-      .join("/"),
+    path.replace(/\/(?:home|users)(?=\/)/g, "/_"),
   );
   return /(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_|sk-)[\w-]{20,}|\/(Users|home)\/[^/]+\/|[A-Za-z]:\\Users\\)/i.test(
     checked,
