@@ -1716,15 +1716,10 @@ export const gradeReasons: Partial<
       },
     },
     AppFlowy: {
-      Compatibility: {
-        sentence:
-          "We haven’t finished checking the pages that came back into Notion, so there’s no file grade yet.",
-        status: "Not tested",
-      },
       Overall: {
         sentence:
-          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
-        status: "Not tested",
+          "We made the test pages ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
@@ -2746,15 +2741,10 @@ export const gradeReasons: Partial<
   },
   "reviews/appflowy": {
     AppFlowy: {
-      Compatibility: {
-        sentence:
-          "We haven’t finished checking the pages that came back into Notion, so there’s no file grade yet.",
-        status: "Not tested",
-      },
       Overall: {
         sentence:
-          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
-        status: "Not tested",
+          "We made the test pages ourselves, so they don’t earn a grade. Counting them would change the Overall score a lot, so we’re holding it back.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
