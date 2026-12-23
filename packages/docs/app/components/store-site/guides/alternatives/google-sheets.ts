@@ -216,7 +216,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Working together costs money.** Live editing and version history are both in the paid version, which starts at $99 a month.",
-          "**You can’t open your downloaded Google Sheets in it.** The open-source version doesn’t read Excel files, and it has no charts. Both need the paid version.",
+          "**You can’t open your downloaded Google Sheets in it.** The open-source version doesn’t read Excel files, and it has no charts. Both need the paid version. We entered the data in our picture ourselves.",
           "**Setting it up takes patience.** Developers have reported errors along the way and wished for better documentation.",
         ],
         quotes: [
