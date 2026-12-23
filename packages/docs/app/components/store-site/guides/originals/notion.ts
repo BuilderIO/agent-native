@@ -5,6 +5,12 @@ export const notion: OriginalGuide = {
   slug: "notion",
   name: "Notion",
   icon: "/store-preview/brands/notion.png",
+  window: {
+    src: "/store-preview/guides/notion/campaign-notion.webp",
+    width: 1374,
+    height: 858,
+    alt: "Notion with a marketing calendar and a campaign page open beside it",
+  },
   plans:
     "Notion is free for one person, with a limited number of blocks and 512 MB of files. Plus costs $10 and Business $20 a person each month, paid yearly. Checked December 2026.",
   slides: [
