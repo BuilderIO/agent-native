@@ -676,6 +676,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "alternatives/final-cut-pro": {
     FilmCraft: {
+      Compatibility: {
+        sentence:
+          "We haven’t opened a real Final Cut project in FilmCraft or Kdenlive yet.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "FilmCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -685,6 +690,13 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for FilmCraft.",
         status: "Too few reports",
+      },
+    },
+    Kdenlive: {
+      Compatibility: {
+        sentence:
+          "We haven’t opened a real Final Cut project in FilmCraft or Kdenlive yet.",
+        status: "Not tested",
       },
     },
   },

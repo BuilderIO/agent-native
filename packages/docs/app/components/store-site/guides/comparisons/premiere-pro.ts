@@ -191,7 +191,7 @@ export const premierePro: GuideData = {
   feedback: [
     {
       name: "Premiere Pro",
-      love: "Editors value **working across Adobe apps** and using lighter copies of high-resolution footage while cutting.",
+      love: "Editors value **working across Adobe apps**. One person says lighter copies of footage are essential for editing at high resolutions.",
       miss: "One editor switched because Premiere was **unstable** and reported losing work less often in Kdenlive.",
       quotes: [
         {
