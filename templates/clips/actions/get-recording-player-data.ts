@@ -61,6 +61,7 @@ import {
   isHeldForRedaction,
   readEditsRecord,
 } from "../server/lib/pending-redactions.js";
+import { playbackTranscript } from "../server/lib/playback-transcript.js";
 import { resolvePlayerThumbnailUrl } from "../server/lib/player-thumbnail-url.js";
 import { resolvePlayerVideoUrl } from "../server/lib/player-video-url.js";
 import { listRecordingComments } from "../server/lib/recording-comments.js";
@@ -91,11 +92,7 @@ import {
 } from "../shared/builder-credits.js";
 import { displayCommentMentions } from "../shared/comment-mentions.js";
 import { parseStoredChapters } from "../shared/stored-chapters.js";
-import {
-  normalizeTranscriptSegments,
-  parseTranscriptSegments,
-  storedSegmentsUnreadable,
-} from "../shared/transcript-segments.js";
+import { storedSegmentsUnreadable } from "../shared/transcript-segments.js";
 import { resolveTranscriptPresentation } from "../shared/transcript-status.js";
 import { boundTranscriptForAgent } from "./lib/transcript-preview.js";
 
@@ -143,7 +140,7 @@ function recordingDeepLink(recordingId: string): string {
 
 export default defineAction({
   description:
-    "Fetch everything the player page needs for a recording: metadata, transcript, comments, reactions, chapters, tags, CTAs, the counted-view total, and the caller's effective role. Agent calls receive a bounded transcript chunk; pass transcriptOffset from nextFullTextOffset until it is null to read the complete transcript. Agent calls also get media (whether frames exist; a YouTube clip has none) and, on each comment, transcriptContext: the transcript spoken around its videoTimestampMs. Browser player calls receive the full transcript.",
+    "Fetch everything the player page needs for a recording: metadata, transcript, comments, reactions, chapters, tags, CTAs, the counted-view total, and the caller's effective role. Agent calls receive a bounded transcript chunk; pass transcriptOffset from nextFullTextOffset until it is null to read the complete transcript. Agent calls also get media (whether frames exist; a YouTube clip has none) and, on each comment, transcriptContext: the transcript spoken around its videoTimestampMs. Browser player calls receive the transcript visible to the caller.",
   schema: z.object({
     recordingId: z.string().describe("Recording ID"),
     transcriptOffset: z.coerce.number().int().min(0).optional(),
@@ -350,13 +347,15 @@ export default defineAction({
       );
     }
 
-    const chapters = parseStoredChapters(rec.chaptersJson);
-
-    const transcriptSegments = normalizeTranscriptSegments({
-      segments: parseTranscriptSegments(transcript?.segmentsJson),
-      fullText: transcript?.fullText,
-      durationMs: rec.durationMs,
-    });
+    const playback = playbackTranscript(
+      transcript,
+      rec.durationMs,
+      canEditRecording ? null : rec.editsJson,
+    );
+    const chapters = parseStoredChapters(rec.chaptersJson).filter((chapter) =>
+      playback.visibleAt(chapter.startMs),
+    );
+    const transcriptSegments = playback.segments;
     const segmentsUnreadable = storedSegmentsUnreadable(
       transcript?.segmentsJson,
     );
@@ -374,7 +373,7 @@ export default defineAction({
     const readiness = getAgentClipReadiness(rec.status);
     const agentTranscript = isAgentCall
       ? boundTranscriptForAgent({
-          fullText: transcript?.fullText,
+          fullText: playback.fullText,
           segments: transcriptSegments,
           fullTextOffset: args.transcriptOffset,
         })
@@ -459,9 +458,10 @@ export default defineAction({
         animatedThumbnailUrl: rec.animatedThumbnailUrl
           ? resolvePlayerThumbnailUrl(rec, { animated: true })
           : null,
-        filmstripUrl: isHeldForRedaction(rec.editsJson, access.role)
-          ? null
-          : (rec.filmstripUrl ?? null),
+        filmstripUrl:
+          playback.trimmed || isHeldForRedaction(rec.editsJson, access.role)
+            ? null
+            : (rec.filmstripUrl ?? null),
         filmstripFrameCount: rec.filmstripFrameCount ?? 0,
         filmstripColumns: rec.filmstripColumns ?? 0,
         filmstripRows: rec.filmstripRows ?? 0,
@@ -509,7 +509,7 @@ export default defineAction({
         expiresAt: rec.expiresAt,
         enableComments: Boolean(rec.enableComments),
         enableReactions: Boolean(rec.enableReactions),
-        enableDownloads: Boolean(rec.enableDownloads),
+        enableDownloads: !playback.trimmed && Boolean(rec.enableDownloads),
         defaultSpeed: rec.defaultSpeed,
         animatedThumbnailEnabled: Boolean(rec.animatedThumbnailEnabled),
         visibility: rec.visibility,
@@ -528,7 +528,7 @@ export default defineAction({
             language: transcript.language,
             source: transcript.source ?? null,
             importId: transcript.importId ?? null,
-            fullText: agentTranscript?.fullText ?? transcript.fullText,
+            fullText: agentTranscript?.fullText ?? playback.fullText,
             ...(agentTranscript
               ? {
                   fullTextLength: agentTranscript.fullTextLength,

@@ -45,6 +45,41 @@ runs:
             return;
           }
 
+          const docsPaths = [
+            ".nvmrc",
+            "package.json",
+            "pnpm-lock.yaml",
+            "pnpm-workspace.yaml",
+            "packages/actions/**",
+            "packages/agentkit/**",
+            "packages/core/**",
+            "packages/core-corpus/**",
+            "packages/design-system/**",
+            "packages/docs/**",
+            "packages/recap-cli/**",
+            "packages/toolkit/**",
+            "scripts/netlify-prebuilt-target.ts",
+            "scripts/netlify-prebuilt-build.ts",
+            "scripts/netlify-migration-url.ts",
+            "scripts/netlify-api-error.ts",
+            "scripts/netlify-api-request.ts",
+            "scripts/netlify-production-sites.json",
+            "scripts/check-function-size-baseline.mjs",
+            "scripts/ssr-boot-smoke.mjs",
+            "scripts/check-production-cache-contract.mjs",
+            ".github/actions/docs-source-freshness/action.yml",
+            ".github/workflows/deploy-docs-production.yml",
+            ".github/workflows/deploy-netlify-prebuilt.yml",
+          ];
+          const matchesDocsPath = (path) => {
+            if (typeof path !== "string") return false;
+            return docsPaths.some((pattern) => {
+              if (!pattern.endsWith("/**")) return path === pattern;
+              const directory = pattern.slice(0, -3);
+              return path === directory || path.startsWith(`${directory}/`);
+            });
+          };
+
           const liveSiteId = (process.env.LIVE_SITE_ID || "").trim();
           if (liveSiteId) {
             // A run that started from the newest source publishes unless the
@@ -107,10 +142,18 @@ runs:
               core.setOutput("current", "true");
               return;
             }
+            // Only the pre-pause queue check is allowed to skip a covered
+            // push. The later checks and explicit reruns may republish.
+            const queuedPush = context.eventName === "push" &&
+              process.env.FAIL_ON_STALE === "false" && process.env.GITHUB_RUN_ATTEMPT === "1";
+            if (queuedPush && liveRef === sourceRef) {
+              core.notice(`Skipping docs push ${sourceRef} already live.`);
+              return;
+            }
             if (liveRef !== sourceRef) {
-              let status;
+              let status, changes;
               try {
-                ({ status } = (await github.rest.repos.compareCommits({
+                ({ status, files: changes } = (await github.rest.repos.compareCommits({
                   owner: context.repo.owner,
                   repo: context.repo.repo,
                   base: liveRef,
@@ -133,6 +176,16 @@ runs:
                   `Live deploy ${live.id} names commit ${liveRef}, which GitHub can't find; nothing to regress against.`,
                 );
                 core.setOutput("current", "true");
+                return;
+              }
+              // A newer main can differ from the live snapshot only in
+              // unrelated packages. Skip only with a complete comparison.
+              if (queuedPush && status === "ahead" && Array.isArray(changes) &&
+                  changes.length < 300 && changes.every((file) =>
+                    typeof file?.filename === "string" &&
+                    (file.previous_filename === undefined || typeof file.previous_filename === "string") &&
+                    ![file.filename, file.previous_filename].some(matchesDocsPath))) {
+                core.notice(`Skipping ${sourceRef}: docs inputs are already live.`);
                 return;
               }
               if (status === "behind") {
@@ -241,40 +294,6 @@ runs:
             return;
           }
 
-          const docsPaths = [
-            ".nvmrc",
-            "package.json",
-            "pnpm-lock.yaml",
-            "pnpm-workspace.yaml",
-            "packages/actions/**",
-            "packages/agentkit/**",
-            "packages/core/**",
-            "packages/core-corpus/**",
-            "packages/design-system/**",
-            "packages/docs/**",
-            "packages/recap-cli/**",
-            "packages/toolkit/**",
-            "scripts/netlify-prebuilt-target.ts",
-            "scripts/netlify-prebuilt-build.ts",
-            "scripts/netlify-migration-url.ts",
-            "scripts/netlify-api-error.ts",
-            "scripts/netlify-api-request.ts",
-            "scripts/netlify-production-sites.json",
-            "scripts/check-function-size-baseline.mjs",
-            "scripts/ssr-boot-smoke.mjs",
-            "scripts/check-production-cache-contract.mjs",
-            ".github/actions/docs-source-freshness/action.yml",
-            ".github/workflows/deploy-docs-production.yml",
-            ".github/workflows/deploy-netlify-prebuilt.yml",
-          ];
-          const matchesDocsPath = (path) => {
-            if (typeof path !== "string") return false;
-            return docsPaths.some((pattern) => {
-              if (!pattern.endsWith("/**")) return path === pattern;
-              const directory = pattern.slice(0, -3);
-              return path === directory || path.startsWith(`${directory}/`);
-            });
-          };
           const newerDocsChange = files.some((file) =>
             [file.filename, file.previous_filename].some(matchesDocsPath),
           );
