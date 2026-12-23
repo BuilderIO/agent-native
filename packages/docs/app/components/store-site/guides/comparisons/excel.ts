@@ -2,6 +2,7 @@ import speed from "../../../../../scripts/store-evidence/fieldwork/excel/speed.j
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
+const opening = "Start the app and open a large workbook";
 export const excel: GuideData = {
   slug: "excel",
   grid: {
@@ -175,22 +176,46 @@ export const excel: GuideData = {
     },
   ],
   trial: {
-    metric: "Six everyday jobs on one large workbook",
+    metric: "Five everyday jobs on one large workbook",
     scope:
-      "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc. We timed starting the app and opening a large workbook, recalculating, filtering, sorting, refreshing a PivotTable and saving on one M4 Max.",
+      "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc. We graded recalculating, filtering, sorting, refreshing a PivotTable and saving one large workbook on one M4 Max.",
     summary:
-      "All three apps ran the same six jobs on the same workbook, one after another, and the order changed every round. We checked that each result was correct before counting its time.",
+      "All three apps ran the same jobs on the same workbook, one after another, and the order changed every round. We checked that each result was correct before counting its time.",
     method:
-      "December 22, 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0 and LibreOffice 26.8.3. The workbook has 120,000 rows and about 600,000 formulas. Our Store installs GridCraft’s web version. Scripts gave every command in the Mac apps. The times leave out how long a command takes to reach each app. Any app within a tenth of a second of the fastest gets full credit. We chose this rule about small differences after these runs. Without it, LibreOffice Calc would get a C, and the other grades would stay the same.",
+      "December 22, 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0 and LibreOffice 26.8.3. The workbook has 120,000 rows and about 600,000 formulas. Our Store installs GridCraft’s web version. Scripts gave every command in the Mac apps. The times leave out how long a command takes to reach each app. Any app within a tenth of a second of the fastest gets full credit. We chose this rule about small differences after these runs. Without it, Excel would get a D and LibreOffice Calc a C. GridCraft would still get a D.",
     source:
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/excel/speed.md",
     gradeNotes: {
       GridCraft:
         "We timed GridCraft’s Mac app. Get installs the web edition, and we haven’t tested its speed yet.",
     },
-    runs: speed.runs,
+    runs: speed.runs.map(({ app, tasks }) => ({
+      app,
+      tasks: tasks.filter(({ task }) => task !== opening),
+    })),
     images: [],
   },
+  // Each app opened at its own window size, so these times show without counting.
+  additionalTrials: [
+    {
+      metric: "Starting the app and opening a large workbook",
+      scope:
+        "We timed starting each app and opening the workbook, but these times don’t count toward the grade.",
+      summary:
+        "Each app was closed before we started it, and each opened at its own window size.",
+      method:
+        "We also timed starting each app and opening the workbook, but those times don’t count toward the grade, because each app opened at its own window size. For the other five jobs, all windows were the same size. Until December 23, the opening times did count. Leaving them out changed Excel’s score from 63.9 to 58.4, GridCraft’s from 34.3 to 29.0 and LibreOffice Calc’s from 75.7 to 77.0. No letter changed.",
+      source:
+        "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/excel/speed.md",
+      runs: speed.runs.map(({ app, tasks }) => ({
+        app,
+        tasks: tasks
+          .filter(({ task }) => task === opening)
+          .map((entry) => ({ ...entry, task: opening + " (not graded)" })),
+      })),
+      images: [],
+    },
+  ],
   questions: [
     [
       "What’s the best free alternative to Excel?",
@@ -244,5 +269,5 @@ export const excel: GuideData = {
   takeaway:
     "**Yes, for the spreadsheets you keep yourself.** Start with LibreOffice Calc. Choose GridCraft if you’d rather have something that looks like Excel and your workbooks stay with you. Keep Excel for macros, Power Query and live editing, and for any workbook you send back and forth.",
   method:
-    "Excel sets the standard for its own files, so we didn't measure its A for compatibility.\n\nWe couldn’t verify a full year of dated releases for Excel, so we removed its Development grade.\n\nFeatures come from each project’s documentation and from using the apps. We checked formulas, sorting and filtering in Univer Sheets 1.6.3 with a script in a browser. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more. Univer Sheets’ features grade went from a D to a C because we now give half a point for features its maker sells in the paid commercial version. The free version didn’t change.\n\nWe left out two Excel workbooks, leaving 18 of the 20 needed for a grade. We removed GridCraft’s earlier file grade because only 18 of the 20 workbooks count now. We’ve also left out GridCraft’s file counts because we need to run its test again. GridCraft, LibreOffice Calc, GenOffice Sheets and Univer Sheets have no overall scores until we can grade their files again. We also wait six full months before grading development, so GridCraft and GenOffice Sheets are too new for that grade. Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.\n\nFor LibreOffice Calc and GenOffice Sheets, we changed one cell in each workbook, saved it with a script in LibreOffice Calc or the command-line tool in GenOffice Sheets, then opened the copy in Excel for Mac. We counted copies that opened without repairs and kept the edit, copies that also looked right in Excel, and copies that looked right in both apps. We checked values, number formats, colors, charts and pictures on the first screen. We allowed small spacing changes, different fonts and missing bold text. Two readers judged most pictures, one without knowing which app was which. We used the stricter verdict unless a measurement or our edit explained the difference. After we saw a count displayed as dollars, we checked number formats across the workbooks and counted that change as a failure.\n\nFor macros, we changed a cell in public workbooks using the command-line tools for GridCraft and GenOffice Sheets, then checked that the macro code inside was identical. LibreOffice Calc saved one such workbook. It kept the macros but rewrote the part of the file that holds them. We didn’t run the macros afterwards. We checked the PivotTable and XLOOKUP and measured speed in GridCraft’s Mac app.\n\nFor speed, we timed six jobs on one workbook with 120,000 rows, in the Mac apps of Excel, GridCraft and LibreOffice Calc. Scripts gave every command, and we took off the time each app’s commands need to arrive. Four rounds of recalculating, filtering, sorting and saving ran in the afternoon of December 22, 2026, and a fifth that evening. The Mac was busy with other work in the afternoon, but within limits we set beforehand. Starting the app with the workbook, and refreshing the PivotTable, were timed that evening. Every app was closed before it was timed starting up. The Performance section says where each job ends and how the grade works. We didn’t time GenOffice Sheets or Univer Sheets.\n\nWe count the share of full months with a dated app release, up to the last 12 months. We need at least six full months and a complete record. LibreOffice Calc and Univer Sheets are counted through the projects they belong to. The charts show changes to the code and don’t affect the score.\n\nWe count Hacker News comments for Excel, GridCraft and LibreOffice Calc. We also count Linux app store reviews for GridCraft and LibreOffice Calc. The grade is the share that are positive, with mixed reports counting as half. We don’t count reviews of Excel’s iPhone and iPad app. People use GitHub to report problems, so what they say there can appear among the quotes but never counts toward a grade.",
+    "Excel sets the standard for its own files, so we didn't measure its A for compatibility.\n\nWe couldn’t verify a full year of dated releases for Excel, so we removed its Development grade.\n\nFeatures come from each project’s documentation and from using the apps. We checked formulas, sorting and filtering in Univer Sheets 1.6.3 with a script in a browser. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more. Univer Sheets’ features grade went from a D to a C because we now give half a point for features its maker sells in the paid commercial version. The free version didn’t change.\n\nWe left out two Excel workbooks, leaving 18 of the 20 needed for a grade. We removed GridCraft’s earlier file grade because only 18 of the 20 workbooks count now. We’ve also left out GridCraft’s file counts because we need to run its test again. GridCraft, LibreOffice Calc, GenOffice Sheets and Univer Sheets have no overall scores until we can grade their files again. We also wait six full months before grading development, so GridCraft and GenOffice Sheets are too new for that grade. Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.\n\nFor LibreOffice Calc and GenOffice Sheets, we changed one cell in each workbook, saved it with a script in LibreOffice Calc or the command-line tool in GenOffice Sheets, then opened the copy in Excel for Mac. We counted copies that opened without repairs and kept the edit, copies that also looked right in Excel, and copies that looked right in both apps. We checked values, number formats, colors, charts and pictures on the first screen. We allowed small spacing changes, different fonts and missing bold text. Two readers judged most pictures, one without knowing which app was which. We used the stricter verdict unless a measurement or our edit explained the difference. After we saw a count displayed as dollars, we checked number formats across the workbooks and counted that change as a failure.\n\nFor macros, we changed a cell in public workbooks using the command-line tools for GridCraft and GenOffice Sheets, then checked that the macro code inside was identical. LibreOffice Calc saved one such workbook. It kept the macros but rewrote the part of the file that holds them. We didn’t run the macros afterwards. We checked the PivotTable and XLOOKUP and measured speed in GridCraft’s Mac app.\n\nFor speed, we timed six jobs on one workbook with 120,000 rows, in the Mac apps of Excel, GridCraft and LibreOffice Calc. Five of them count toward the grade. Scripts gave every command, and we took off the time each app’s commands need to arrive. Four rounds of recalculating, filtering, sorting and saving ran in the afternoon of December 22, 2026, and a fifth that evening. The Mac was busy with other work in the afternoon, but within limits we set beforehand. Starting the app with the workbook, and refreshing the PivotTable, were timed that evening. Every app was closed before it was timed starting up. The Performance section says where each job ends and how the grade works. We didn’t time GenOffice Sheets or Univer Sheets.\n\nWe count the share of full months with a dated app release, up to the last 12 months. We need at least six full months and a complete record. LibreOffice Calc and Univer Sheets are counted through the projects they belong to. The charts show changes to the code and don’t affect the score.\n\nWe count Hacker News comments for Excel, GridCraft and LibreOffice Calc. We also count Linux app store reviews for GridCraft and LibreOffice Calc. The grade is the share that are positive, with mixed reports counting as half. We don’t count reviews of Excel’s iPhone and iPad app. People use GitHub to report problems, so what they say there can appear among the quotes but never counts toward a grade.",
 };
