@@ -223,7 +223,7 @@ export const outlook: GuideData = {
     ],
     [
       "Will leaving Outlook delete my mail?",
-      "**Mail stored on the server stays there.** Before you remove Outlook, check that MailCraft can open your account, and make a copy of anything stored only on your computer.",
+      "**Check that you can see your mail in MailCraft before you remove Outlook.** Back up anything stored only on your computer.",
       "MailCraft’s account setup",
       "https://github.com/UCSLabs/mailcraft",
     ],
