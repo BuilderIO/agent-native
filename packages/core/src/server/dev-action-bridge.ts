@@ -30,7 +30,7 @@ import type { ActionRunContext, PreparedActionCall } from "../action.js";
 import type { ActionEntry } from "../agent/production-agent.js";
 import { getAppConfig } from "../app-config/index.js";
 import { runApprovedCliAction } from "../cli/action-approval.js";
-import { getRuntimeDatabaseUrl } from "../db/client.js";
+import { getRuntimeDatabaseUrl, isPgliteUrl } from "../db/client.js";
 import {
   type DevOrgChoice,
   resolveDevOrgScope,
@@ -293,7 +293,7 @@ const REVIEWED_CALL_TTL_MS = 10 * 60_000;
 
 export function mountDevActionForwardRoute(
   nitroApp: any,
-  actions: Record<string, ActionEntry>,
+  actions: Partial<Record<string, ActionEntry>>,
   options?: MountDevActionForwardRouteOptions,
 ): void {
   // The calls each refusal showed, so a prompted retry runs what the person
@@ -373,7 +373,7 @@ export function mountDevActionForwardRoute(
       // otherwise act on.
       const body = (await readBody(event).catch(() => null)) as {
         name?: unknown;
-        input?: unknown;
+        input?: Record<string, unknown>;
         approved?: unknown;
         approvalSource?: unknown;
         approvalArgumentsHash?: unknown;
@@ -386,19 +386,23 @@ export function mountDevActionForwardRoute(
           error: "Request body must include an action name.",
         };
       }
+      const params = body?.input ?? {};
       const entry = actions[name];
-      if (!entry || entry.cliWrapper) {
+      const canInspectSchema =
+        name === "db-schema" &&
+        !Object.hasOwn(params, "db") &&
+        isPgliteUrl(getRuntimeDatabaseUrl("pglite:./data/pglite"));
+      if ((!entry && !canInspectSchema) || entry?.cliWrapper) {
         setResponseStatus(event, 404);
         return { ok: false, error: `Action "${name}" not found.` };
       }
-      if (entry.uiOnly === true) {
+      if (entry?.uiOnly === true) {
         setResponseStatus(event, 403);
         return {
           ok: false,
           error: "This action can only be called from the signed-in app UI.",
         };
       }
-      const params = (body?.input ?? {}) as Record<string, unknown>;
       const userEmail =
         getHeader(event, DEV_ACTION_USER_HEADER) ||
         (await resolveDevUserEmail());
@@ -412,6 +416,16 @@ export function mountDevActionForwardRoute(
       };
       return runWithRequestContext(context, async () => {
         try {
+          if (!entry) {
+            const { default: dbSchema } =
+              await import("../scripts/db/schema.js");
+            const { captureCliOutput } = await import("./cli-capture.js");
+            const args = params.format === "json" ? ["--format", "json"] : [];
+            const result = await captureCliOutput(() => dbSchema(args), {
+              swallowErrors: false,
+            });
+            return { ok: true, result };
+          }
           const ctx: ActionRunContext = {
             userEmail: getRequestUserEmail(),
             orgId: getRequestOrgId() ?? null,

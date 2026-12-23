@@ -857,6 +857,33 @@ describe("mountDevActionForwardRoute", () => {
     expect(event._status).toBe(404);
   });
 
+  it("keeps an app's own db-schema action ahead of the built-in script", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const run = vi.fn(async () => "app schema");
+    const handler = mountedHandler({ "db-schema": { readOnly: true, run } });
+    const response = await handler({
+      _headers: { [DEV_ACTION_TOKEN_HEADER]: getDevActionToken() },
+      _body: { name: "db-schema" },
+    });
+    expect(response).toMatchObject({ ok: true, result: "app schema" });
+    expect(run).toHaveBeenCalledOnce();
+  });
+
+  it("leaves PostgreSQL schema inspection with the CLI", async () => {
+    vi.stubEnv("DATABASE_URL", "postgres://db.invalid/test");
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const event = {
+      _headers: { [DEV_ACTION_TOKEN_HEADER]: getDevActionToken() },
+      _body: { name: "db-schema" },
+      _status: 200,
+    };
+    await expect(mountedHandler({})(event)).resolves.toMatchObject({
+      ok: false,
+    });
+    expect(event._status).toBe(404);
+  });
+
   it("returns 404 for a CLI wrapper entry instead of forwarding back into pnpm action", async () => {
     writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
     const token = getDevActionToken()!;
