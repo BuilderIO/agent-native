@@ -775,11 +775,15 @@ it("uses the selected mod for the link preview and ignores arbitrary query text"
 
 it("gives neighboring highlights on Apps and Mods clearly different colors", () => {
   // oracle-change: Featured shows one card at a time, so only its first color sits above the shelves.
+  // oracle-change: A card that plays a clip links from its heading instead of being the link.
   const cards = (root: Element) =>
-    Array.from(root.querySelectorAll("a:has(h3)"), (link) => ({
-      href: link.getAttribute("href"),
-      gradient: link.getAttribute("style"),
-      finish: link.getAttribute("data-art"),
+    Array.from(root.querySelectorAll(".store-poster:has(h3)"), (card) => ({
+      href: (card.matches("a")
+        ? card
+        : card.querySelector("h3 a")
+      )?.getAttribute("href"),
+      gradient: card.getAttribute("style"),
+      finish: card.getAttribute("data-art"),
     }));
   const discover = render(<StorePages at="/apps/" />);
   const highlights = cards(discover.container);
