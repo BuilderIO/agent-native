@@ -32,12 +32,14 @@ vi.mock("@agent-native/core/agent/engine", () => ({
   registerBuiltinEngines: () => mocks.registerBuiltinEngines(),
 }));
 
-vi.mock("@agent-native/core/db", async (importOriginal) => ({
-  sql: (await importOriginal<typeof import("@agent-native/core/db")>()).sql,
-  getDbExec: () => ({
-    execute: (...args: any[]) => mocks.execute(...args),
-  }),
-}));
+vi.mock("@agent-native/core/db", async (importOriginal) => {
+  return {
+    ...(await importOriginal<typeof import("@agent-native/core/db")>()),
+    getDbExec: () => ({
+      execute: (...args: unknown[]) => mocks.execute(...args),
+    }),
+  };
+});
 
 vi.mock("@agent-native/core/settings", () => ({
   getSetting: (...args: any[]) => mocks.getSetting(...args),
