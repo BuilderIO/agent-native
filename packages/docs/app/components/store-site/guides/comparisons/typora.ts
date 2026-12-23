@@ -23,10 +23,9 @@ export const typora: GuideData = {
         sources: [
           "https://support.typora.io/Export/",
           "https://github.com/marktext/marktext/blob/v0.24.0/packages/desktop/src/main/utils/pandoc.ts",
-          "https://docs.zettlr.com/en/first-time-users/exporting-files.html",
+          "https://docs.zettlr.com/en/export/custom-templates.html",
         ],
         note: "Typora and MarkText need a free helper called Pandoc for this. In MarkText, you also switch on its menu in the settings. Zettlr has it built in.",
-        tested: [2],
       },
       {
         id: "slides",
@@ -60,7 +59,6 @@ export const typora: GuideData = {
           "https://docs.zettlr.com/en/file-manager/projects.html",
         ],
         note: "In Zettlr, a folder can become one project. The export guides for the other two cover one file at a time.",
-        tested: [2],
       },
       {
         id: "daily-count",
@@ -108,7 +106,6 @@ export const typora: GuideData = {
           "https://docs.zettlr.com/en/first-time-users/exporting-files.html",
         ],
         note: "Zettlr makes a simple PDF on its own. One laid out like a printed paper needs another program, usually LaTeX.",
-        tested: [1, 2],
       },
       {
         id: "phone",
@@ -208,7 +205,7 @@ export const typora: GuideData = {
           "https://marktext.me/docs/export",
           "https://docs.zettlr.com/en/first-time-users/exporting-files.html",
         ],
-        tested: [1, 2],
+        tested: [1],
       },
       {
         id: "themes",
@@ -308,5 +305,5 @@ export const typora: GuideData = {
   takeaway:
     "**Switch to MarkText** if you like how Typora works and want open source.\n\n**Switch to Zettlr** if you’re writing a thesis, a book or anything with sources.\n\n**Who should stay with Typora?** Stay if you’ve bought it and enjoy it. It’s polished, it’s still being updated, and your files are never locked in. You can change your mind any day.",
   method:
-    "We opened an exhibition plan in Typora 1.14.18 and a four-chapter guide in Zettlr 4.11.1, both on a Mac. On Linux, we tried many of the features in the table in MarkText 0.24.0 and Zettlr 4.11.1, and saved a PDF and a web page from each. On Linux, we also changed the titles of 20 files in MarkText and saved them. We haven’t used MarkText on a Mac, and we didn’t save a finished document from Typora. The MarkText pictures here come from its maker, and so does the Typora picture of a folder search. Prices come from each maker’s own pages.\n\nEach report is one person describing their own use. They were picked from Hacker News, Bluesky and blogs, so they show patterns, not what everyone thinks. Lists of bug reports are never scored, because people go there when something breaks. Most of the Typora reports come from Hacker News, which attracts programmers.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
+    "We opened an exhibition plan in Typora 1.14.18 and a four-chapter guide in Zettlr 4.11.1, both on a Mac. On Linux, we tried many of the features in the table in MarkText 0.24.0 and Zettlr 4.11.1, and saved a web page from MarkText. On Linux, we also changed the titles of 20 files in MarkText and saved them. We haven’t used MarkText on a Mac, and we didn’t save a finished document from Typora. The MarkText pictures here come from its maker, and so does the Typora picture of a folder search. Prices come from each maker’s own pages.\n\nEach report is one person describing their own use. They were picked from Hacker News, Bluesky and blogs, so they show patterns, not what everyone thinks. Lists of bug reports are never scored, because people go there when something breaks. Most of the Typora reports come from Hacker News, which attracts programmers.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
 };

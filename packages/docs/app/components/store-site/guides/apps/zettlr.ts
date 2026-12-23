@@ -13,15 +13,15 @@ export const zettlr: AppGuide = {
     "Zettlr turns Markdown into finished text as you type, like Typora, then adds what a long piece of work needs: citations, chapters, linked notes and Word files.",
   verdict: {
     intro:
-      "Zettlr suits theses, papers and books, and it’s free. **It keeps your sources, chapters and notes in one place, but turn on autosave before you start.** If you link notes to each other, read each export before you send it, because Zettlr left those names out of ours.",
+      "Zettlr suits theses, papers and books, and it’s free. **It keeps your sources, chapters and notes in one place, but turn on autosave before you start.** If you link notes to each other, read each export before you send it, because Zettlr’s first settings take those links out, names and all.",
     good: [
       "**Citing a source takes a few letters.** Type @ and part of a name, pick the book, and Zettlr builds the list of references. It reads a file saved from Zotero. Typora has no Zotero link of its own.",
-      "**Separate chapters become one document.** We put four in a project, and they came out in the right order as one PDF and one web page.",
+      "**Separate chapters become one document.** Its guide says you put them in a project, choose their order and save them all as one file.",
       "**It left our files alone.** On Linux we changed a heading in 20 files, and a small program we wrote found no other change in any of them. They stay ordinary Markdown, so you can still open them in Typora.",
     ],
     bad: [
       "**Autosave is off at first.** Twice on Linux we forced Zettlr to quit with a new sentence unsaved, and both times the sentence was gone. Turn autosave on before you write anything.",
-      "**Linked names can vanish from your finished document.** When we exported a chapter, links written as [[note name]] left gaps in the text. Zettlr’s settings have a choice called “Unlink internal links”, which we haven’t tried. Read the finished document before you send it.",
+      "**Linked names can vanish from your finished document.** Zettlr’s code shows that its first settings remove links written as [[note name]] completely when you export. The settings also have a choice called “Unlink internal links”, which we haven’t tried. Read the finished document before you send it.",
       "**There’s a lot to learn.** One person who wrote a thesis in Zettlr found the learning curve steep. A PDF laid out like a printed paper usually needs LaTeX, another free program.",
     ],
   },
@@ -78,7 +78,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "citations-in-zettlr",
       heading: "Does Zettlr work with Zotero?",
-      body: "Yes, and it’s a big reason people pick it. **Save your Zotero library to a file once, and Zettlr suggests sources as you type.** It lists everything you’ve cited beside your page, and adds the finished list when you export. A free Zotero add-on, Better BibTeX, can keep that file up to date if you choose “Keep updated” when you save it. We didn’t test Zotero itself. We made a file of three books and used that on Linux. Typing @ and part of a name brought up the book, and the Tab key added it. While you write, citations always look the same. The style your school or journal wants is applied when you export, and ours came out right in a PDF and a web page. Typora has no Zotero link of its own. People have made add-ons for that, which we haven’t tried.",
+      body: "Yes, and it’s a big reason people pick it. **Save your Zotero library to a file once, and Zettlr suggests sources as you type.** It lists everything you’ve cited beside your page, and adds the finished list when you export. A free Zotero add-on, Better BibTeX, can keep that file up to date if you choose “Keep updated” when you save it. We didn’t test Zotero itself. We made a file of three books and used that on Linux. Typing @ and part of a name brought up the book, and the Tab key added it. While you write, citations always look the same. Zettlr’s guide says the style your school or journal wants is applied when you export. Typora has no Zotero link of its own. People have made add-ons for that, which we haven’t tried.",
       images: [
         {
           label: "Zettlr on Linux, two books cited in a chapter",
@@ -101,7 +101,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "chapters-in-zettlr",
       heading: "Can Zettlr turn chapters into one document?",
-      body: "Yes. **Turn a folder into a project, choose the files and their order, and Zettlr exports them as one document.** Our four chapters came out in the right order as a PDF and as a web page, and the PDF had a clickable outline. We made that PDF on Linux with LaTeX installed. You can keep notes and drafts in the same folder and leave them out. If you add or rename a chapter later, you have to update the list yourself. Typora’s export guide covers one file at a time.",
+      body: "Yes. **Turn a folder into a project, choose the files and their order, and Zettlr exports them as one document.** That comes from its guide, not from a test of ours. You can keep notes and drafts in the same folder and leave them out. If you add or rename a chapter later, you have to update the list yourself. Typora’s export guide covers one file at a time.",
       images: [
         {
           label:
@@ -121,18 +121,12 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "notes-in-zettlr",
       heading: "Can I link and search my notes in Zettlr?",
-      body: "Yes. **One search covers a whole folder and shows the words around each match.** Typora searches a folder too. Zettlr adds tags, a list of related notes and links written as [[note name]]. Its guide also describes a map of how notes connect, in the window called More statistics. Check those links when you export, though. With its first settings, Zettlr left the linked names out of the finished document, so our sentence about two linked notes had two gaps in it. The import and export settings have a choice called “Unlink internal links”. Its name suggests it keeps the words, but we haven’t exported with it. Zettlr can also open the folder you use with Obsidian, and some people use both apps on it. Close a file in Zettlr before you change it anywhere else. When we changed an open file in another program on Linux, its tab showed the new title but the page kept the old text until we opened it again. One person says Zettlr is “always crashing” when that happens.",
+      body: "Yes. **One search covers a whole folder and shows the words around each match.** Typora searches a folder too. Zettlr adds tags, a list of related notes and links written as [[note name]]. Its guide also describes a map of how notes connect, in the window called More statistics. Check those links when you export, though. Zettlr’s code shows that its first settings remove them completely, so a sentence that uses a note’s name can end up with a gap. The import and export settings also have a choice called “Unlink internal links”. The code says it removes only the brackets, but we haven’t tried it. Zettlr can also open the folder you use with Obsidian, and some people use both apps on it. Close a file in Zettlr before you change it anywhere else. When we changed an open file in another program on Linux, its tab showed the new title but the page kept the old text until we opened it again. One person says Zettlr is “always crashing” when that happens.",
       images: [
         {
           label: "Zettlr, one search across four chapters",
           src: "/store-preview/guides/typora/search-zettlr.webp",
           alt: "Zettlr with a search for the word mountain, showing six matches in four chapters",
-        },
-        {
-          label:
-            "A PDF from Zettlr on Linux, with two linked names missing from a sentence",
-          src: "/store-preview/guides/zettlr/gaps-zettlr.webp",
-          alt: "A PDF made from four Zettlr chapters. One sentence has gaps where the names of linked notes should be",
         },
       ],
       credit: [
@@ -151,6 +145,10 @@ export const zettlr: AppGuide = {
         {
           text: "The map of links",
           href: "https://docs.zettlr.com/en/pkms/graph.html",
+        },
+        {
+          text: "What the first settings do to linked names",
+          href: "https://github.com/Zettlr/Zettlr/blob/v4.11.1/source/app/service-providers/config/get-config-template.ts#L361",
         },
         {
           text: "The setting for linked names",
@@ -207,10 +205,10 @@ export const zettlr: AppGuide = {
       "We used Zettlr 4.11.1 in December 2026, on a Mac and on Linux (Debian 13). On the Mac we opened a guide in four chapters, searched it and looked at the export window.",
     ],
     [
-      "On Linux we wrote four short chapters, edited a table, cited books from a small file we made, and linked notes. We also tried a footnote, a formula, a diagram, the outline, two looks and the daily word count. The rest of the feature table comes from each app’s guides or code. We exported all four together as a PDF and as a web page. We also saved one chapter as a Word file and opened it in AbiWord, not in Word. We read about the “Unlink internal links” setting in Zettlr’s code, and didn’t export with it. We also forced Zettlr to quit twice, and added two words to a heading in each of 20 public files to see whether anything else in them changed. We didn’t edit the tables in those files. Linux can behave differently from a Mac, above all when Zettlr quits or another program changes a file.",
+      "On Linux we wrote four short chapters, edited a table, cited books from a small file we made, and linked notes. We also tried a footnote, a formula, a diagram, the outline, two looks and the daily word count. The rest of the feature table comes from each app’s guides or code. We also forced Zettlr to quit twice, and added two words to a heading in each of 20 public files to see whether anything else in them changed. We didn’t edit the tables in those files. Linux can behave differently from a Mac, above all when Zettlr quits or another program changes a file.",
     ],
     [
-      "We didn’t connect Zotero itself or open a file made in Typora. We didn’t find the map of links that Zettlr’s guide describes. We couldn’t judge slides, because our test computer had limited internet access. Spelling suggestions worked, but we saw none for two sentences with wrong grammar. On the Mac, Typora 1.14.18 was open on an exhibition plan. We also opened 18 of the 20 public files there and compared pictures of them with Zettlr’s. Zettlr has no grade for Compatibility. We haven’t finished checking the saved files in Typora.",
+      "We didn’t connect Zotero itself or open a file made in Typora. We didn’t find the map of links that Zettlr’s guide describes. We have no results of our own for PDFs, web pages, Word files or slides saved from Zettlr. What we say about those comes from its guides and its code. Spelling suggestions worked, but we saw none for two sentences with wrong grammar. On the Mac, Typora 1.14.18 was open on an exhibition plan. We also opened 18 of the 20 public files there and compared pictures of them with Zettlr’s. Zettlr has no grade for Compatibility. We haven’t finished checking the saved files in Typora.",
     ],
     [
       "The chapters about the coast are made up. The exhibition is a sample. The prints are real works by Katsushika Hokusai, from ",
@@ -237,8 +235,8 @@ export const zettlr: AppGuide = {
     [
       "Can Zettlr save a Word document?",
       "Yes, with nothing extra to install. It can turn Word files into Markdown too.",
-      "Zettlr’s export guide",
-      "https://docs.zettlr.com/en/first-time-users/exporting-files.html",
+      "Zettlr’s guide to Word files",
+      "https://docs.zettlr.com/en/export/custom-templates.html",
     ],
     [
       "Can Zettlr open my Obsidian notes?",
@@ -291,7 +289,7 @@ export const zettlr: AppGuide = {
     "export-word":
       "Typora needs a free helper called Pandoc. Zettlr has it built in.",
     slides:
-      "Zettlr’s guide describes slides that open in a browser. Ours came out as one long page, on a computer with limited internet access. Typora needs Pandoc for this.",
+      "Zettlr’s guide describes slides that open in a browser. Typora needs Pandoc for this.",
     "format-in-place":
       "In both, the symbols come back while you edit that spot.",
     "export-pdf":

@@ -127,14 +127,8 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "export-in-marktext",
       heading: "Can MarkText save a PDF or a Word document?",
-      body: "PDF, yes. **MarkText makes PDFs and web pages by itself, in a choice of three looks.** We saved a short report both ways. The PDF kept its picture and table but split a block of code across two pages. We checked the web page’s code with a command-line tool and found a link to a picture on our own computer, so check your pictures before you put one online. You can set the paper size and margins and add a line of text at the top or bottom. It has no setting for page numbers, though, and Typora does. We didn’t try Word files. MarkText’s code shows they need Pandoc, a free helper that Typora uses for them too. In MarkText you also switch on the Pandoc menu in the settings.",
-      images: [
-        {
-          label: "A PDF saved from MarkText on Linux",
-          src: "/store-preview/guides/marktext/pdf-marktext.webp",
-          alt: "A two-page PDF saved from MarkText, with a picture, a table and a block of code that continues on the second page",
-        },
-      ],
+      body: "PDF, yes. **MarkText makes PDFs and web pages by itself, in a choice of three looks.** We saved a short report as a web page, checked its code with a command-line tool and found a link to a picture on our own computer, so check your pictures before you put one online. You can set the paper size and margins and add a line of text at the top or bottom. It has no setting for page numbers, though, and Typora does. We didn’t try Word files. MarkText’s code shows they need Pandoc, a free helper that Typora uses for them too. In MarkText you also switch on the Pandoc menu in the settings.",
+      images: [],
       credit: [
         {
           text: "MarkText’s export guide",
@@ -184,7 +178,7 @@ export const marktext: AppGuide = {
       "We used MarkText 0.24.0 on Linux (Debian 13) in December 2026. We didn’t open it on a Mac, because Apple hasn’t checked its Mac download and we don’t switch off that protection to test an app. It may look or behave a little differently there.",
     ],
     [
-      "On Linux we wrote and changed sample notes, made a table, pasted a picture, searched a folder and saved a PDF and a web page. We also opened 20 public files from open-source projects, added two words to each title, saved them and used a command-line tool to compare every line. That test shows whether the text survives, not whether every page looks right, so MarkText has no grade for Compatibility. We didn’t save a Word document or drag table rows. The spelling check marked neither of our two misspellings, and we couldn’t find out why, so try it on your own computer before you rely on it.",
+      "On Linux we wrote and changed sample notes, made a table, pasted a picture, searched a folder and saved a web page. We also opened 20 public files from open-source projects, added two words to each title, saved them and used a command-line tool to compare every line. That test shows whether the text survives, not whether every page looks right, so MarkText has no grade for Compatibility. We have no results of our own for PDFs or Word documents, and we didn’t drag table rows. What we say about PDFs comes from MarkText’s guide. The spelling check marked neither of our two misspellings, and we couldn’t find out why, so try it on your own computer before you rely on it.",
     ],
     [
       "We saw the missing table text ourselves, twice. What we say about unsaved edits lost in earlier versions comes from its users and its developers. The rest comes from MarkText’s guides, its code, its public bug reports and what people wrote on Hacker News and Bluesky. The focus mode picture is its maker’s and shows an older version. We used Typora 1.14.18 on a Mac in December 2026. We didn’t run the 20-file check on Typora.",

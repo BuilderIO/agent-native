@@ -20,7 +20,7 @@ export const stackedit: AppGuide = {
       "**Formulas are easy to check.** Type one in LaTeX, a way of writing math as text, and StackEdit draws it beside your words. Our square root and fraction came out right.",
     ],
     bad: [
-      "**It cuts long files short and doesn’t tell you.** StackEdit keeps only the first 250,000 characters of a file, roughly 44,000 words. In our test, two of 20 Markdown files were longer than that, and the end of each was missing in StackEdit and in the file it saved. Keep your original if a file is that long.",
+      "**It cuts long files short and doesn’t tell you.** StackEdit keeps only the first 250,000 characters of a file, roughly 44,000 words. In our test, two of 20 Markdown files were longer than that, and the end of each was missing on the screen. Keep your original if a file is that long.",
       "**Don’t count on problems being fixed.** People still report bugs, but the last change to its code was in May 2023. In 2025, one person said almost all their notes had disappeared and they couldn’t get them back.",
       "**Syncing may let you down.** Many people say Google has blocked StackEdit from their Drive since late 2024, and some say syncing scrambled their text. We didn’t link an account, so try it with a page you don’t need.",
     ],
@@ -70,7 +70,7 @@ export const stackedit: AppGuide = {
       "We used StackEdit 5.15.4 in a browser on a Mac in December 2026. We opened an exhibition plan, a page of math and a whole novel, saved a Markdown file and a web page, and wrote with the connection cut. We didn’t link a cloud account or pay for a sponsorship. Typora 1.14.18 was open on the same plan.",
     ],
     [
-      "We also ran our own copy of version 5.15.4 on Linux. In Firefox, we opened 20 Markdown files, changed a heading in each and saved all 20. In Chromium, none of the downloads worked, and we don’t know why. Later we split one of the two long files in two, changed the title in the first part and saved both from Firefox. Nothing was missing from either part.",
+      "We also ran our own copy of version 5.15.4 on Linux. We opened 20 Markdown files there, added a few words to a heading in each and looked at the result on the screen. The two longest had lost their endings.",
     ],
     [
       "The exhibition is a sample plan. The prints are real works by Katsushika Hokusai, from ",
@@ -166,7 +166,7 @@ export const stackedit: AppGuide = {
       kind: "images",
       id: "keeping-notes-safe-in-stackedit",
       heading: "Will my notes be safe in StackEdit?",
-      body: "Not without a copy somewhere else. We gave it a whole novel, and **it kept about the first fifth and dropped the rest without a warning**. The limit is 250,000 characters, or roughly 44,000 words. In a file that’s already at the limit, adding text at the top also removes the same amount from the end. Short notes did survive closing the connection and reloading in our test. Save a separate copy of important notes. For long files, keep the original, because StackEdit’s downloaded copy loses the ending too. Before opening a long file in StackEdit, split a copy at a heading so each part is under 250,000 characters. This worked for the one file we tried. We didn’t test footnotes or links between parts.",
+      body: "Not without a copy somewhere else. We gave it a whole novel, and **it kept about the first fifth and dropped the rest without a warning**. The limit is 250,000 characters, or roughly 44,000 words. In a file that’s already at the limit, adding text at the top also removes the same amount from the end. Short notes did survive closing the connection and reloading in our test. Save a separate copy of important notes. For long files, keep the original.",
       images: [
         {
           label: "StackEdit, where the novel stops",
