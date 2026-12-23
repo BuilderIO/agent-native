@@ -23,6 +23,7 @@ import { ReadOnlyEditorPanel } from "@/components/design/editor/ReadOnlyEditorPa
 import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
 import { SidebarResizeHandle } from "@/components/design/editor/SidebarResizeHandle";
 import { FirstRunStart } from "@/components/design/FirstRunStart";
+import { TOGGLE_MINIMAL_UI_SHORTCUT } from "@/components/design/keyboard-shortcuts";
 import { LayersPanel } from "@/components/design/LayersPanel";
 import { TokensPanel } from "@/components/design/TokensPanel";
 import { DesignComposerContextProvider } from "@/components/editor/DesignComposerContextProvider";
@@ -405,6 +406,9 @@ export function renderLeftSidebar({
                   suggestionLayout="wrap"
                   chatOnly={true}
                   onCollapse={collapseLeftPanel}
+                  collapseShortcut={editorCore.shortcut(
+                    TOGGLE_MINIMAL_UI_SHORTCUT,
+                  )}
                   showCollapseButton={false}
                   storageKey={DESIGN_CHAT_STORAGE_KEY}
                   emptyStateText={t(chatGreetingKey)}

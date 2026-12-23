@@ -127,6 +127,8 @@ export function useEditorContentAndComponents({
   } = editorCore;
   const {
     setActiveLeftPanel,
+    uiHidden,
+    setUiHidden,
     setMinimalUi,
     setSelectedLayerIdsState,
     invalidateRenderedElementInfo,
@@ -202,7 +204,6 @@ export function useEditorContentAndComponents({
     replacePreviewContent,
   } = editorLiveEditsAndPresence;
   const requestLocalhostWriteRef = useRef<RequestLocalhostWrite | null>(null);
-  const [uiHidden, setUiHidden] = useState(false);
   const contentHistorySelectionAfterRef =
     useRef<ContentHistorySelectionAfterMap>(new WeakMap());
   const suppressContentHistoryRef = useRef(false);
