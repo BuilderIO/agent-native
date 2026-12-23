@@ -85,6 +85,8 @@ export const opendaw: AppGuide = {
           label: "openDAW",
           src: "/store-preview/guides/opendaw/notes-opendaw.webp",
           alt: "A saved melody reopened in openDAW, with the note we edited still selected",
+          width: 1440,
+          height: 960,
         },
       ],
       credit: [],

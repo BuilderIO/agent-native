@@ -108,6 +108,8 @@ export const zettlr: AppGuide = {
             "Zettlr, choosing the parts of a paper, from its documentation",
           src: "/store-preview/guides/zettlr/project-zettlr.webp",
           alt: "Zettlr’s project settings, with seven parts of a paper in order and other files left out",
+          width: 1051,
+          height: 908,
         },
       ],
       credit: [

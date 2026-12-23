@@ -153,7 +153,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         intro:
           "ComfyUI looks more like a wiring diagram than an art app. Each box does one job, such as loading a photo or writing the description, and you join them with lines. **Press Run and the picture moves from box to box until it’s done.**",
         good: [
-          "**A saved picture brings its recipe back.** Drop it onto an empty canvas and every step and setting returns.",
+          "**A saved PNG can bring its recipe back.** Drop it onto an empty canvas and every step and setting returns.",
           "**You only work it out once.** Swap in the next photo, press Run, and every step repeats.",
           "**Nobody’s watching or counting.** Once a model is on your computer, you can work with the internet off and make as many pictures as you like.",
         ],

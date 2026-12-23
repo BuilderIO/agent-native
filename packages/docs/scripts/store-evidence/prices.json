@@ -366,7 +366,7 @@
   },
   "Notion": {
     "label": "Free tier",
-    "note": "Notion Free includes unlimited pages and blocks for individuals. Team and file upload limits apply.",
+    "note": "Notion Free holds a limited number of blocks, even if you work alone. File upload limits also apply.",
     "url": "https://www.notion.com/pricing"
   },
   "OmniGraffle": {

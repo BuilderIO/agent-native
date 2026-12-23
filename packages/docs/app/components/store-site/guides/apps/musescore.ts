@@ -103,6 +103,8 @@ export const musescore: AppGuide = {
           label: "MuseScore Studio",
           src: "/store-preview/guides/musescore/page-turns-musescore.webp",
           alt: "Check page turns in MuseScore Studio, set to four beats of rest, listing turns in the first violin in the full score",
+          width: 1120,
+          height: 903,
         },
       ],
       credit: [

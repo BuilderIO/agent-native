@@ -324,7 +324,7 @@ const psdsByDifference = psds
 
 function GradingLinks({ folder }: { folder: "psd-import" }) {
   return (
-    <>
+    <div className="mb-4 flex flex-wrap gap-x-6 gap-y-2">
       <a
         className="underline! underline-offset-4"
         href={benchmarkMethodology.path + "#evidence"}
@@ -337,7 +337,7 @@ function GradingLinks({ folder }: { folder: "psd-import" }) {
       >
         {article.compareCode}
       </a>
-    </>
+    </div>
   );
 }
 

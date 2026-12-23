@@ -141,7 +141,7 @@ export function releaseSummary({ name, score, releases }: ProductDevelopment) {
   if (counted === 1)
     return `${released ? "a" : "no"} public release in ${period}, its only full month so far`;
   return every
-    ? `a public release in all ${counted} of its full months, ${period}`
+    ? `a public release in ${counted === 2 ? "both" : `all ${counted}`} of its full months, ${period}`
     : `public releases in ${released} of its ${counted} full months, ${period}`;
 }
 
