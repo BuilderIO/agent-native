@@ -6,7 +6,7 @@ import { listVaultOverview } from "../server/lib/vault-store.js";
 
 export default defineAction({
   description:
-    "Get the dispatch overview metrics, recent activity, approval settings, and vault health.",
+    "Get the dispatch overview metrics, recent activity, vault health, and (for Dispatch admins) approval settings.",
   schema: z.object({}),
   http: { method: "GET" },
   run: async () => {

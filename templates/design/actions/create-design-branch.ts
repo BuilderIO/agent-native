@@ -169,7 +169,6 @@ export default defineAction({
       prompt: buildBranchPrompt(designTitle, purpose, designId),
       projectId,
       branchName: branchName?.trim() || undefined,
-      userEmail,
     });
 
     const branchEntry = {

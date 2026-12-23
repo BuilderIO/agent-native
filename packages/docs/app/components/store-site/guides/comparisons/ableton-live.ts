@@ -69,7 +69,7 @@ export const abletonLive: GuideData = {
         sources: [
           "https://www.ableton.com/en/manual/midi-and-key-remote-control/",
           "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
-          "",
+          "https://github.com/helio-fm/helio-sequencer/blob/3.18/Docs/getting-started.md?plain=1#L270-L310",
         ],
       },
       {
@@ -98,19 +98,18 @@ export const abletonLive: GuideData = {
         id: "mix-export",
         name: "Exporting a finished mix",
         values: ["verified", "verified", "verified"],
-        note: "openDAW can also export a separate file for each track.",
+        note: "All three can save a finished mix as audio.",
         sources: [
           "https://www.ableton.com/en/manual/managing-files-and-sets/",
           "https://opendaw.org/",
           "https://docs.helio.fm/print.html",
         ],
-        tested: [1],
       },
       {
         id: "vst",
         name: "VST plug-ins",
         values: ["verified", "missing", "verified"],
-        note: "Helio hosts them on a computer, not a phone. A report that the Vital synth crashes Helio is still open. openDAW only runs WebCLAP plug-ins, which are made for the browser.",
+        note: "Helio hosts them on a computer, not a phone. One musician reported that the VST version of Vital crashed Helio. openDAW only runs WebCLAP plug-ins, which are made for the browser.",
         sources: [
           "https://www.ableton.com/en/live/compare-editions/",
           "https://opendaw.studio/manuals/community-webclaps",
@@ -126,7 +125,6 @@ export const abletonLive: GuideData = {
           "https://github.com/andremichelle/openDAW",
           "https://helio.fm",
         ],
-        tested: [1],
       },
       {
         id: "linux",
@@ -160,15 +158,15 @@ export const abletonLive: GuideData = {
           "https://opendaw.studio/manuals/devices/midi/arpeggio",
           "https://www.agent-native.com/apps/store/helio/",
         ],
-        mod: "helio-arpeggio-patterns",
+        mod: "Arpeggio patterns",
       },
     ],
   },
   feedback: [
     {
       name: "Ableton Live",
-      love: "**People love how fast ideas move in Ableton Live.** They praise its clean layout, its built-in effects and how it plays with the Push controller.",
-      miss: "**They miss stability and a Linux version.** Crashes come up often, though others find it very stable, along with a dated note editor and big sets that strain the computer.",
+      love: "**It keeps things simple.** One person says having so little to fiddle with is what makes it work for them.",
+      miss: "**Fewer crashes.** One person who loves it says it crashes “almost every session”.",
       quotes: [
         {
           text: "what makes Ableton Live so valuable to me, is that there is no tinker. It's the fact that it is so bare-bones in a lot of ways, that makes it work for me",
@@ -184,9 +182,14 @@ export const abletonLive: GuideData = {
     },
     {
       name: "openDAW",
-      love: "**People like that it runs in a browser at all.**",
+      love: "**Its instruments.** One person was particularly impressed by them.",
       miss: "**They miss their own plug-ins and a way to work offline.**",
       quotes: [
+        {
+          text: "The interface looks excellent, and I'm particularly impressed by the instruments, especially the physical modelling synthesis.",
+          source: "GitHub, 2026",
+          href: "https://github.com/andremichelle/openDAW/issues/589",
+        },
         {
           text: "I tried turning off my internet, and neither figma nor openDAW showed anything more than a blank page",
           source: "Hacker News, 2025",
@@ -245,7 +248,7 @@ export const abletonLive: GuideData = {
     ],
   ],
   takeaway:
-    "**Choose openDAW** if you make beats and arrangements with built-in sounds, teach music, or want something you can open in a browser on any computer.\n\n**Choose Helio** if you write melodies first and worry about production later.\n\n**Stay with Ableton Live** if you perform, record singers or instruments, or have years of sounds tied up in plug-ins. You pay for it once, and neither free app replaces those things today.",
+    "**Choose openDAW** if you make beats and arrangements with built-in sounds, teach music, or want something you can open in a browser on any computer.\n\n**Choose Helio** if you write melodies first and worry about production later.\n\n**Stay with Ableton Live** if you build a performance from the best parts of several takes.",
   method:
-    "Ableton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using openDAW and Helio, from their source code and from the makers’ own help pages. A feedback score needs 40 firsthand reports, and we’re still collecting them for openDAW and Helio. Bug trackers attract people with problems, so they’re quoted and never scored.\n\nPerformance has no grade because we haven’t timed the three apps on one Mac.",
+    "Ableton Live sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nWe removed Helio’s Development grade because we couldn’t verify release dates for the versions on its change list.\n\nAbleton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. We checked features against source code and the makers’ help pages. A feedback score needs 40 firsthand reports, and we’re still collecting them for openDAW and Helio. Bug trackers attract people with problems, so they’re quoted and never scored.",
 };

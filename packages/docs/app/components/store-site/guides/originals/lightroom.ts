@@ -46,7 +46,7 @@ export const lightroom: OriginalGuide = {
       src: "/store-preview/guides/lightroom/culling-lightroom.webp",
       alt: "A grid of studio portraits in Lightroom beside the Assisted Culling controls",
       caption:
-        "Assisted Culling in Lightroom looks for blurry shots and closed eyes, **so you have fewer photos to go through**. Picture: Adobe.",
+        "Assisted Culling in Lightroom looks for blurry shots and closed eyes, **so you have fewer photos to go through**.",
       source:
         "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
     },
@@ -54,7 +54,7 @@ export const lightroom: OriginalGuide = {
       src: "/store-preview/guides/lightroom/anywhere-lightroom.webp",
       alt: "The same photo of a shell open in Lightroom on a desktop, a tablet and a phone",
       caption:
-        "The same Lightroom photo on a computer, tablet and phone. **LightCraft has nothing like this.** Picture: Adobe.",
+        "Adobe shows the same Lightroom photo on a computer, tablet and phone. **You can pick up an edit on another device.**",
       source:
         "https://apps.apple.com/us/app/adobe-lightroom/id1451544217?mt=12",
       width: 2000,
@@ -62,7 +62,7 @@ export const lightroom: OriginalGuide = {
     },
   ],
   plans:
-    "Lightroom costs **$11.99 a month on Adobe's one-year plan**, after a free week. That covers Lightroom on your computer, phone and the web, Lightroom Classic and 1 TB of online storage. Adobe also sells a month-to-month plan at a higher price. The Mac App Store sells Lightroom for $11.99 a month without the one-year commitment, or $118.99 a year. If you need Classic, buy from Adobe. The phone app is free to download, with paid upgrades. US prices checked in December 2026.",
+    "Adobe’s US annual plan costs **$11.99 a month** and includes Lightroom, Lightroom Classic and 1 TB of online storage. The phone app is free to download, with paid upgrades. Prices checked in December 2026.",
   choices: [
     [
       "darktable",

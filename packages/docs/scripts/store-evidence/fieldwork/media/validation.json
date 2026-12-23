@@ -1,10 +1,4 @@
 {
-  "daw-1.wav": {
-    "alignment_samples": 96000,
-    "correlation": 0.9999999999999992,
-    "samples": 491744,
-    "tail_samples": 11744
-  },
   "score-1.musicxml": {
     "shift": 2,
     "notes": 32,
@@ -23,12 +17,6 @@
     "decoded_frames": 1,
     "colors_and_title": true
   },
-  "daw-2.wav": {
-    "alignment_samples": 96000,
-    "correlation": 0.9999999999999992,
-    "samples": 491744,
-    "tail_samples": 11744
-  },
   "score-2.musicxml": {
     "shift": 2,
     "notes": 32,
@@ -46,12 +34,6 @@
   "effectcraft-web-0.26.0-2-frame.png": {
     "decoded_frames": 1,
     "colors_and_title": true
-  },
-  "daw-3.wav": {
-    "alignment_samples": 96000,
-    "correlation": 0.9999999999999992,
-    "samples": 491744,
-    "tail_samples": 11744
   },
   "score-3.musicxml": {
     "shift": 2,

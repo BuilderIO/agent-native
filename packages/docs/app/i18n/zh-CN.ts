@@ -109,6 +109,10 @@ const zhCN = {
       "按 ⌘S，选择文件夹并确认保存。若取消，请再按 ⌘S。关闭文件，通过 File → Open 查看刚才的图形。",
   },
   store: {
+    clipsChaptersAlt:
+      "Clips 的“Copy chapters”模组显示五个章节的标题和起始时间。",
+    clipsLoopAlt:
+      "Clips 的“Loop selection”模组循环播放转写文本中高亮显示的片段。",
     cliTitle: "让智能体帮你改造应用",
     cliBody: "安装一次技能，然后让编程智能体下载应用、应用模组并启动你的副本。",
     cliSetup: "阅读技能和 CLI 指南",
@@ -161,7 +165,7 @@ const zhCN = {
         task: "突出段落中的部分文字",
         workflow:
           "双击文本框，只选想标记的词。在 Highlight 下选择颜色。截止时间改了就地修改句子。点击高亮内部可以在不移动段落其余内容的情况下改色。",
-        alt: "手写段落中一段黄色高亮的周五中午。",
+        alt: "三张灯塔照片下方的便条中，before Friday 14 May 以黄色高亮显示。",
         link: "想要词级高亮的 Excalidraw 用户",
       },
       "excalidraw-paste-table": {
@@ -170,14 +174,14 @@ const zhCN = {
           "复制带列标题的区域，粘贴到画布上并选择 Table。双击单元格按 Enter 编辑文字。计划变化时可以移动整个网格，之后仍可更新单个里程碑。",
         detailAlt:
           "粘贴到 Excalidraw 画布上的五月发布计划表列出了各项工作、负责人、里程碑和进度。",
-        alt: "粘贴对话框预览项目进度表，并分开提供 Text 和 Table 选项。",
+        alt: "六天的旅行预算以表格形式粘贴在三座灯塔的照片旁。",
         link: "请求可编辑表格的 Excalidraw 社区",
       },
       "figcraft-compare-gaps": {
         task: "测量卡片之间的间隙",
         workflow:
-          "选择一行同级图层或其外层框架，选择 View → Compare gaps。读取相邻卡片之间的距离。中间间隙是 20 像素，其他是 16 像素，所以能准确看出这一行节奏在哪里断了。",
-        alt: "四张仪表盘卡片，间隙分别为 16 像素和 20 像素和 16 像素，红色标出中间距离。",
+          "选择一行同级图层或其外层框架，选择 View → Compare gaps。读取相邻卡片之间的距离。最后一个间隙是 36 像素，其他是 24 像素，所以能准确看出这一行节奏在哪里断了。",
+        alt: "四张商品卡片，间隙分别为 24、24 和 36 像素，红色标出最后一段距离。",
       },
       "figcraft-merge-shades": {
         task: "合并几乎相同的颜色",
@@ -187,18 +191,19 @@ const zhCN = {
         link: "谈论如何处理几乎相同颜色的 Figma 设计师",
       },
       "figcraft-simulate-colorblindness": {
-        task: "检查图表线条是否仍可区分",
+        task: "检查图表颜色是否仍可区分",
         workflow:
-          "打开 View → Color vision 并选择 Deuteranopia。从图例开始沿每条线看到两线交叉处。如果跟丢了，试试虚线描边或直接标签。切回 Normal 检查原始配色。",
-        alt: "Color vision 菜单打开时 Deuteranopia 预览下的交通图表。",
-        beforeAlt: "正常模式下的原始流量图，红线和绿线清晰可辨。",
+          "打开 View → Color vision 并选择 Deuteranopia。对比左侧和右侧的柱子。如果看起来太相似，就加上图案或直接标签。切回 Normal 检查原始配色。",
+        alt: "Deuteranopia 预览下的每日收入图表，绿色柱子看起来变成了灰色。",
+        beforeAlt:
+          "Normal 模式下的原始每日收入图表，前半段是灰色柱子，后半段是绿色柱子。",
         link: "Figma 设计师使用的色觉工具",
       },
       "figcraft-stress-test-text": {
         task: "翻译前测试按钮标签",
         workflow:
-          "选择一个框架，选择 Text → Stress test text。旁边会出现约长 35% 的临时副本。对比两个结账按钮，检查是否有截断文字或第二行，再决定留多少空间。",
-        alt: "计划卡片旁是更长的重音版本，按钮文字已放不下。",
+          "选择一个框架，选择 Text → Stress test text。旁边会出现约长 35% 的临时副本。对比两个下单按钮，检查是否有截断文字或第二行，再决定留多少空间。",
+        alt: "咖啡点单界面旁是更长的重音版本，标题和按钮文字已放不下。",
         link: "谈论如何跨语言检查版式的设计团队",
       },
       "ghostty-toggle-tabs": {
@@ -214,18 +219,16 @@ const zhCN = {
         task: "去掉演唱短语之间的静音",
         workflow:
           "右键音频区域，选择 Strip silence。应用编辑前先看阴影间隙。调低 Threshold 保留轻声，调高 Min gap 保留短呼吸，调整 Fade 柔化切口。保留的短语仍与其他轨道对齐。",
-        detailAlt:
-          "openDAW 中，六段独立的主唱音频下方是连续的和声、电钢琴、贝斯和鼓轨道。",
-        alt: "六个短语的演唱波形旁有阈值和间隙和淡化控制。",
+        detailAlt: "六个短语的演唱波形旁有阈值和间隙和淡化控制。",
+        alt: "openDAW 中，六段独立的主唱音频下方是连续的和声、电钢琴、贝斯和鼓轨道。",
         link: "谈论从录音片段剪掉停顿的 Ableton 用户",
       },
       "openpencil-merge-shades": {
         task: "在整套图标中统一颜色",
         workflow:
           "选择图标框架，选择 Edit → Merge shades。OpenPencil 会比较可见的纯色填充和描边，用每组最常见的颜色。检查描边与背景的对比。若细微差别是有意保留的，一步就能撤销合并。",
-        detailAlt:
-          "OpenPencil 中选中的六个图标背景都已填充为同一种灰色（#404040）。",
-        alt: "六个选中的导航图标，炭灰色背景配白色描边一致。",
+        detailAlt: "六个选中的导航图标，炭灰色背景配白色描边一致。",
+        alt: "OpenPencil 中选中的六个图标背景都已填充为同一种灰色（#404040）。",
         link: "关于整理相似颜色的 Figma 讨论",
       },
       "openpencil-remap-fonts": {
@@ -261,7 +264,7 @@ const zhCN = {
         workflow:
           "打开 Download 并选择 Print handouts。每张 A4 页面把三张幻灯片缩略图和每张幻灯片八条横线配在一起。先存 PDF 检查小号图表标签，再打印给会场用的份数。较短的最后一页也留出同样笔记空间。",
         detailAlt:
-          "Open Slide 在 Product Launch Brief 幻灯片上方展开导出菜单，并突出显示 Print handouts 选项。",
+          "Open Slide 在 Papercut Zine Fest 2027 幻灯片上方展开导出菜单，并突出显示 Print handouts 选项。",
         alt: "两页讲义，左边是幻灯片缩略图，右边是手写笔记留白。",
         link: "谈论留手写笔记空间的 PowerPoint 用户",
       },
@@ -269,9 +272,8 @@ const zhCN = {
         task: "在双面 PDF 扫描中找出空白背面",
         workflow:
           "选择 Edit → Pages → Find blank pages。PDFCraft 会在本地检查扫描并选中疑似空白页。查看选中的缩略图里有无淡签名或铅笔痕或一小段结尾文字。取消选中要保留的页，再一起删除其余页面。",
-        detailAlt:
-          "PDFCraft 并排显示采购订单示例和空白扫描页，缩略图面板中选中了第 2、4、6 页。",
-        alt: "PDF 页面缩略图菜单中的 Find blank pages 命令。",
+        detailAlt: "PDF 页面缩略图菜单中的 Find blank pages 命令。",
+        alt: "PDFCraft 并排显示采购订单示例和空白扫描页，缩略图面板中选中了第 2、4、6 页。",
         link: "谈论如何处理扫描空白页的 Acrobat 用户",
       },
       "photocraft-separate-texture": {
@@ -287,22 +289,21 @@ const zhCN = {
         task: "理顺杂乱的流程图",
         workflow:
           "选中图形和箭头，右键点击一个图形，选择 Tidy diagram。两个分支会并排对齐，箭头仍然连着原来的图形。锁定的图形不会移动。撤销即可恢复原来的布局。",
-        beforeAlt: "两个分支高低不齐，Worker 偏向左侧。",
-        alt: "Cache 和 Auth 并排位于 Request 下方，两条路径都经过 Queue 到达 Worker。锁定的方框仍在右侧。",
+        beforeAlt:
+          "照片上传流程图中，方框之间的箭头相互交叉，有些从其他方框后面穿过。",
+        alt: "同一张图排成四行，箭头从上到下，互不交叉。",
       },
       "svgedit-merge-shades": {
         task: "合并 SVG 中几乎相同的填充色",
         workflow:
           "在 SVG-Edit 菜单中选择 Merge shades。查看预览，取消勾选想要分开保留的纯色填充。点击 Merge 应用选中的组，或按 Esc 取消。撤销一次即可恢复所有原色。",
-        beforeAlt: "预览将四个蓝色图形、两个绿色图形和三个红色图形分别归组。",
-        alt: "SVG-Edit 提示已处理九个图形。橙色和藏蓝色矩形保留了原色。",
+        alt: "SVG-Edit 的 Merge shades 对话框将 May Milton 海报中相近的颜色归为一组。",
       },
       "squoosh-limit-size": {
         task: "把 JPEG 压缩到 200 KB 限制内",
         workflow:
-          "选择 MozJPEG，在 Limit size 中输入 200 KB，点击 Fit。这张照片的质量从 75 降至 17，文件大小从 862,478 字节降至 198,558 字节。拖动分隔线，检查毛发细节。如果最低质量仍超出限制，请缩小图片尺寸再试。",
-        beforeAlt: "质量为 75 的 JPEG 超出 200 KB 限制。",
-        alt: "同一张照片在质量为 17 时小于 200 KB。",
+          "选择 MozJPEG，在 Limit size 中输入 200 KB，点击 Fit。拖动分隔线，检查毛发细节。如果最低质量仍超出限制，请缩小图片尺寸再试。",
+        alt: "Squoosh 中小熊猫照片上的分隔线和 Limit size 输入框。",
       },
       "univer-compare-sheets": {
         task: "比较电子表格的两个版本",
@@ -473,6 +474,14 @@ const zhCN = {
       "audacity-tame-sibilance": "抑制齿音",
     },
     modSummaries: {
+      "mailspring-check-recipients":
+        "适用于已安装 Mailspring 的用户。发送前检查是否会回复所有人，并可改为仅回复发件人。",
+      "mailspring-palette":
+        "适用于已安装 Mailspring 的用户。输入操作并将其应用到所选邮件。",
+      "mailspring-smart-followups":
+        "适用于已安装 Mailspring 的用户。标记发出后仍未收到回复的会话，一键推迟提醒或起草跟进邮件。",
+      "mailspring-split-inbox":
+        "适用于已安装 Mailspring 的用户。专注查看与他人的往来邮件，将订阅简报留在单独的视图中稍后阅读。",
       "drawdb-copy-join": "复制两个表之间最短的 SQL JOIN。",
       "drawdb-find-unindexed-keys": "查找没有匹配索引的外键。",
       "stackedit-paste-table":
@@ -624,8 +633,6 @@ const zhCN = {
       appInfo: "免费下载 {{app}}，并通过 Agent-Native 进行自定义。",
       get: "在 Agent-Native 中获取",
       selectMod: "在 {{app}} 页面上的模组列表中选择“{{name}}”。",
-      narrationExample:
-        "特写图单独展示了 Narration 面板，使用的是示例字幕和模拟音频。",
       before: "修改前",
       after: "修改后",
       figcraft:
@@ -669,6 +676,8 @@ const zhCN = {
     demo: "安装两个 FigCraft 模组，然后让 Claude 添加只编辑文字的工具。",
     browseAll: "浏览所有应用",
     mods: "免费模组",
+    framework:
+      "使用 Agent-Native 框架，让人和智能体共享工具和数据，一起定制应用。",
     download: "下载 macOS 版",
     apps: "应用",
     intro: "探索免费开源应用。",
@@ -682,6 +691,7 @@ const zhCN = {
     all: "所有应用",
     get: "下载 Agent-Native",
     source: "查看源码",
+    builtWith: "用 Agent-Native 构建",
     explore: "探索更多",
     open: "打开 {{app}}",
     desktop: "桌面预览版",
@@ -928,136 +938,6 @@ const zhCN = {
     sendFeedback: "发送反馈",
     feedbackPlaceholder: "描述此 Docs 错误出现前发生了什么。",
     openGitHubIssue: "打开 GitHub issue",
-  },
-  frameworkPage: {
-    metaTitle: "Agent-Native：打造智能体也能使用的应用的 React 框架",
-    title: "打造智能体也能使用的应用的 React 框架",
-    intro:
-      "应用能做的每件事，用 TypeScript 写一次就够了。按钮、内置的智能体聊天、Claude、ChatGPT 和终端都运行同一份代码。登录和数据库已经配置好了。",
-    start: "开始使用",
-    copyPrompt: "复制给编程智能体的提示词",
-    existingShort: "已经有 Next.js 应用？",
-    license: "免费开源",
-    actionTitle: "一个操作，六种运行方式",
-    actionBody:
-      "操作就是应用能做的一件事。它写明谁可以运行、什么时候要先问人，无论在哪里运行都照此执行。选择另一种看看。",
-    surfaces: {
-      ui: "UI",
-      chat: "智能体聊天",
-      http: "HTTP API",
-      mcp: "MCP",
-      a2a: "A2A",
-      cli: "CLI",
-    },
-    surfaceTitle: {
-      ui: "按钮来运行",
-      chat: "应用里的智能体来运行",
-      http: "任何脚本或服务都能调用",
-      mcp: "Claude、ChatGPT、Codex 和 Cursor 都能使用",
-      a2a: "另一个应用的智能体可以提出请求",
-      cli: "在终端里运行",
-    },
-    surfaceBody: {
-      ui: "一个 hook 就能在任何 React 组件中调用这个操作。类型来自 schema，完成后表格会自动更新。",
-      chat: "每个新应用都自带智能体聊天，你的操作就是它的工具。这笔退款超过 100 美元，所以它会停下来先问你。",
-      http: "每个操作都有自己的地址，并使用同样的 schema 和登录检查。",
-      mcp: "应用上线后把它们连接进来，并选择它们能看到哪些操作。这笔退款超过 100 美元，所以它们会收到一个由你批准的链接。",
-      a2a: "对方的智能体用平常的话提出请求，你应用的智能体会判断该运行哪个操作。",
-      cli: "适合测试，也适合 Claude Code 这样的编程智能体。退款超过 100 美元时，它会停下来等人确认。",
-    },
-    reply: "回复",
-    toolCall: "Claude 的请求",
-    chatAlt:
-      "一个带有订单表格的应用。在旁边的聊天中，有人要求给 Marcus 退款 240 美元，智能体显示“Approve”和“Deny”按钮并等待。",
-    tableAlt:
-      "订单表格。Priya Shah 的露营炉已标记为退款，下面的订单带有退款按钮。",
-    includedTitle: "新应用里已经配置好的",
-    includedBody: "这些通常要你自己一个库一个库地添加。",
-    included: {
-      chat: "智能体聊天",
-      chatBody: "回复实时显示，结果以表格和图表呈现，有风险的步骤会等你同意。",
-      screen: "看得见页面的智能体",
-      screenBody: "它知道你在哪个页面、哪条记录上，所做的更改会立刻显示。",
-      signIn: "登录、团队和共享",
-      signInBody: "账户、组织、角色和可分享的链接。",
-      database: "PostgreSQL 数据库",
-      databaseBody: "无需安装，直接在你的电脑上运行。上线时换用托管的数据库。",
-      schedules: "自动进行的工作",
-      schedulesBody: "智能体可以按计划启动，也可以在应用中发生某件事时启动。",
-      coding: "给编程智能体的说明",
-      codingBody:
-        "Claude Code、Codex 和 Cursor 在修改应用之前，可以先了解它是怎么构建的。",
-    },
-    compareTitle: "Agent-Native 还是 Next.js？",
-    compareBody:
-      "两者都是全栈 React 框架，都可以用来构建智能体，但 Agent-Native 已经把这部分做好了。",
-    compare: {
-      call: "按钮运行的代码",
-      callOurs: "操作，配有带类型的 React hook",
-      callNext: "Server Actions",
-      agents: "智能体、MCP 和终端共用同一份代码",
-      agentsOurs: "已包含",
-      agentsNext: "需要自己添加，例如使用 AI SDK 和 MCP 适配器",
-      chat: "应用内的智能体聊天",
-      chatOurs: "已包含，支持审批和实时更新",
-      chatNext: "需要自己构建",
-      signIn: "登录",
-      signInOurs: "已包含，支持团队和共享",
-      signInNext: "需要添加一个库",
-      database: "数据库",
-      databaseOurs: "PostgreSQL，已配置好",
-      databaseNext: "自己选择并连接",
-      server: "Server Components、图片和缓存工具",
-      serverOurs: "不包含",
-      serverNext: "已包含",
-      age: "成熟度",
-      ageOurs: "较新，尚未到 1.0 版本",
-      ageNext: "多年积累，社区非常庞大",
-    },
-    otherTitle: "什么时候该选别的",
-    otherBody:
-      "博客、文档或营销网站，请选 Astro 或 Next.js。如果你需要 Server Components 或 Next.js 的图片和缓存工具，或者智能体在你的应用里没有实际用处，请选 Next.js。",
-    existingTitle: "已经有 Next.js 应用？",
-    existingBody:
-      "保留它，只添加操作即可。你会得到 hook、HTTP API、MCP 和 CLI，但不包括聊天、登录和实时更新。它也支持 Vite、SvelteKit、Vue 和 SolidStart。",
-    existingLink: "为你的应用添加操作",
-    stackTitle: "基于你熟悉的工具",
-    stackBody:
-      "就是普通的 React 和 TypeScript。你的组件和 npm 包都能用，所有代码都归你。",
-    stack: {
-      ui: "页面和界面",
-      server: "构建和服务器",
-      data: "数据",
-      signIn: "登录",
-      model: "模型任你选",
-      modelBody: "Anthropic、OpenAI、Google 等",
-      database: "数据库任你选",
-      databaseBody: "Neon、Supabase、Amazon RDS 或任何 PostgreSQL",
-      host: "托管平台任你选",
-      hostBody: "Vercel、Netlify、Cloudflare、AWS、Docker 或 Node.js",
-    },
-    builtTitle: "用 Agent-Native 构建的应用",
-    builtBody: "这些应用由我们用这个框架构建。打开一个看看吧。",
-    designBody: "与 AI 智能体一起创建交互式原型。",
-    live: "已上线",
-    early: "早期版本",
-    startTitle: "开始做你的应用",
-    startBody:
-      "几分钟后，你的电脑上就会有一个能用的应用，自带登录、数据库和智能体聊天。",
-    withTerminal: "在终端中",
-    withTerminalNote: "你需要 Node.js 22.22 或更高版本，以及 pnpm。",
-    withAgent: "或者交给你的编程智能体",
-    prompt:
-      "按照 https://www.agent-native.com/docs/create-with-an-agent/ 创建并启动一个 Agent-Native 应用。然后问我它应该做什么，并和我一起构建。",
-    withAgentNote:
-      "粘贴到 Claude Code、Codex、Cursor 或其他能运行命令的智能体中。",
-    linkStart: "快速入门",
-    linkDeploy: "发布上线",
-    copy: "复制",
-    otherWays:
-      "不想自己构建？你可以获取免费的开源应用，或用模组改变应用的工作方式。",
-    browseApps: "浏览应用",
-    browseMods: "浏览模组",
   },
   home: {
     hero: {
@@ -1399,12 +1279,86 @@ const zhCN = {
     viewAllApps: "查看所有应用",
   },
   homepage: {
+    hero: {
+      title: "让应用适应每一位用户的框架",
+      bodyLine1: "大家可以用模组，把你应用的任何部分改成自己喜欢的样子。",
+      bodyLine2: "使用你自己的 LLM，随处部署。",
+      tryAnApp: "试用应用",
+    },
     install: {
       copyCommand: "复制安装命令",
+    },
+    mods: {
+      title: "用模组自定义一切",
+      body: "分享应用代码后，大家可以改变它的外观、重新安排布局，还能添加你从没想到的功能。只要把想法告诉 AI 智能体，或者添加别人做好的模组。模组修改的是应用本身的代码，所以任何部分都可以改。",
+      link: "如何制作模组",
+      original: "原版日历应用",
+      versions: {
+        family: "适合家庭的日历",
+        freelancer: "适合自由职业者的日历",
+        day: "一次只看一天的日历",
+      },
+    },
+    actions: {
+      title: "一个 Action 驱动所有能力面",
+      bodyLine1: "使用 defineAction() 一次定义一项能力。",
+      bodyLine2: "你的 agent、UI、HTTP 客户端和集成都调用同一份代码。",
+      diagramAlt: "一个 Action 驱动 UI、MCP、Agent 对话、A2A、HTTP API 和 CLI",
+    },
+    builtIn: {
+      title: "你的 agent 所需的一切",
+      body: "UI、上下文、数据、权限和基础设施都已连接在一起。",
+      pillars: {
+        screens: {
+          title: "完整的应用界面",
+          body: "为用户提供熟悉的界面，用于浏览、编辑和审核工作。",
+        },
+        agentChat: {
+          title: "内嵌 agent 对话",
+          body: "让用户在同一个 UI 中委派工作、提问和查看结果。",
+        },
+        sharedState: {
+          title: "共享的应用状态",
+          body: "agent 知道用户正在查看、选择和编辑的内容。",
+        },
+        sharedSql: {
+          title: "共享的 PostgreSQL 数据",
+          body: "用户和 agent 读取并更新同一份可信数据源。",
+        },
+        skillsMemory: {
+          title: "Skills 与 memory",
+          body: "为 agent 提供可复用的专业知识和持久上下文。",
+        },
+        automations: {
+          title: "自动化",
+          body: "按计划或事件自动运行 agent 工作。",
+        },
+        agentTeams: {
+          title: "Agent 团队",
+          body: "在同一个工作区或相互连接的 agent 之间，把工作委派给专业 agent。",
+        },
+        auth: {
+          title: "身份认证与组织",
+          body: "登录、用户账户和组织成员关系均已内置。",
+        },
+        sharing: {
+          title: "分享与权限",
+          body: "控制谁可以查看、评论、编辑或管理分享的内容。",
+        },
+      },
+    },
+    stack: {
+      title: "使用你自己的技术栈",
+      body: "Agent-Native 是开源 TypeScript。选择你的模型、PostgreSQL 数据库和托管方式，并将应用代码保留在你的代码仓库中。",
+      integrations: "查看所有集成",
     },
     showcase: {
       scrollLeft: "向左滚动应用",
       scrollRight: "向右滚动应用",
+    },
+    bottomCta: {
+      title: "构建你的第一个应用",
+      body: "Agent 和 UI 共享相同的能力。使用你自己的 LLM，并随处部署。",
     },
     footer: {
       tagline: "你的应用应当适应你。",
@@ -1968,10 +1922,6 @@ const zhCN = {
         "在桌面应用中按住 Fn 键,即可向其他应用口述输入。在历史记录中可以回看文字记录和整理后的文本。",
       teammatesLine: "你的团队成员可以在播放器中观看同一段录制内容。",
       teammatesLinkLabel: "阅读智能体分享指南",
-      seeInActionHeading: "看看 Clips 的实际效果",
-      seeInActionBody:
-        "看看 Clips 的实际使用场景,从录制浏览器操作流程到向 AI 智能体演示如何完成一项任务。",
-      watchClipLabel: "观看这段 Clip",
       finalCtaHeading: "让你的下一段 Clip 发挥作用",
       finalCtaBody: "录制一段说明,或把一段分享的 Clip 交给你的 AI 智能体。",
       finalCtaButton: "录制一段 Clip",
@@ -3563,7 +3513,7 @@ const zhCN = {
     workspaceGovernance: "工作区治理",
     recurringJobs: "定期任务",
     automations: "自动化",
-    extensions: "扩展",
+    modYourApp: "为自己的应用制作模组",
     dataPrograms: "数据程序",
     multiAppWorkspaces: "多应用工作区",
     onboardingApiKeys: "入门与 API 密钥",

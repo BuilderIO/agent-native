@@ -4,7 +4,6 @@ invoice-scan.pdf — Image-only scan of a fictional Harbor Press invoice created
 invoice-pair.pdf — Two copies of the same fictional invoice image with simulated search text. Page 1 has a deliberate one-digit error. Page 2 matches the printed number.
 riviera.psd — Five original raster layers drawn on a canvas. The editor and layers WebPs show the file open in PhotoCraft 0.24.6.
 regatta.svg — Original paths and a live text label. The editor supplies the display font.
-svg-comparison.zip — Our original 12-shape drawing, its VectorCraft 0.25.3 export and the SVG-Edit 7.5.0 result with Merge shades. Files match fixture.svg, vector1.svg and merged1.svg in scripts/store-evidence/fieldwork/visual.
 tide.musicxml and tide.svg — Tide Study, our eight-bar flute exercise reconstructed from scripts/store-evidence/fieldwork/media/score.py.txt, and an original diagram of the expected opening pitches.
 tile.obj and tile-maps.svg — Our two-triangle UV tile and the map properties recorded in three TextureCraft 0.7.3 exports. Source and measurements in scripts/store-evidence/fieldwork/cad.
 tide.wav and tide-waveform.svg — Original eight-second mono test signal recreated from the FFmpeg expression in scripts/store-evidence/fieldwork/media/README.md. Each vertical line gives the peak absolute sample value over 3,000 frames.
@@ -13,11 +12,6 @@ bug-triage and bug-triage-palette — Original flowcharts saved in Excalidraw an
 review.docx — Original fictional print order with an editable table. The WebP shows a detail of the document in macOS Quick Look.
 return-trip.webp — Excalidraw 0.18.1 editing the single text object received from the same tldraw drawing.
 
-AS11-40-5877.jpg and AS11-40-5878.jpg — NASA / Edwin “Buzz” Aldrin, Apollo 11. Original scans via the Lunar and Planetary Institute, Apollo Image Atlas.
-https://www.lpi.usra.edu/resources/apollo/images/print/AS11/40/5877.jpg
-https://www.lpi.usra.edu/resources/apollo/images/print/AS11/40/5878.jpg
-https://science.nasa.gov/resource/apollo-11-bootprint/
-lightcraft-compare.png — LightCraft 0.22.0 showing those two frames in Compare, with 5878 rated and picked.
 rail-figma-editor.png — Our Figma capture of the original Fern Rail ticket with SVG export settings open. The same capture appears in scripts/store-evidence/rail-ticket.
 storefront-figcraft.webp and storefront-figma.webp — Our captures of the same fictional audio shop imported from a single SVG in FigCraft and Figma.
 lake-photocraft.webp and lake-photoshop-window.webp — Our captures of the same alpine lake photograph from https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=2700.

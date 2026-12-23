@@ -93,7 +93,6 @@ export default defineAction({
       noteExternalWrite("app-customization");
       const result = await runBuilderAgent({
         projectId: target.builderProjectId,
-        userEmail: target.userEmail,
         prompt: `Update only the existing workspace app apps/${target.appId}.\n\n${execution.editSpec}`,
       });
       return {

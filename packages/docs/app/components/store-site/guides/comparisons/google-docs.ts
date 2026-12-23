@@ -15,13 +15,13 @@ export const googleDocs: GuideData = {
       {
         id: "live-coauthoring",
         name: "Live coauthoring",
-        values: ["verified", "missing", "missing", "verified", "missing"],
-        note: "Google Docs lets everyone type in the same document. ONLYOFFICE offers this through its own cloud, a service such as Nextcloud or your own server. With WordCraft, LibreOffice Writer and GenOffice Docs, you pass files back and forth.",
+        values: ["verified", "missing", "missing", "partial", "missing"],
+        note: "Google Docs lets everyone type in the same document. ONLYOFFICE offers this through its own cloud or your own server, not in the free desktop app alone. With WordCraft, LibreOffice Writer and GenOffice Docs, you pass files back and forth.",
         sources: [
           "https://workspace.google.com/products/docs/",
           "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
           "https://help.libreoffice.org/latest/en-US/text/shared/guide/collab.html",
-          "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/collaborative-editing",
+          "https://helpcenter.onlyoffice.com/desktop/connection/desktop-connect-saas",
           "https://github.com/genspark-ai/genoffice/issues/2003",
         ],
       },
@@ -82,8 +82,8 @@ export const googleDocs: GuideData = {
       {
         id: "ai-writing-help",
         name: "AI writing help",
-        values: ["verified", "partial", "verified", "partial", "verified"],
-        note: "Gemini in Google Docs needs an eligible plan. ONLYOFFICE needs an AI service or a model on your own computer that you connect yourself. GenOffice Docs lets you sign in with Genspark or connect another AI. Some services charge for use. LibreOffice Writer’s free LibreThinker extension includes an AI assistant you can use without connecting your own model. WordCraft has none of its own, but you can connect an outside one, such as Claude, with some technical setup.",
+        values: ["partial", "partial", "verified", "partial", "verified"],
+        note: "Gemini in Google Docs needs an eligible Google Workspace or Google AI plan. ONLYOFFICE needs an AI service or a model on your own computer that you connect yourself. GenOffice Docs lets you sign in with Genspark or connect another AI. Some services charge for use. LibreOffice Writer’s free LibreThinker extension includes an AI assistant you can use without connecting your own model. WordCraft has none of its own, but you can connect an outside one, such as Claude, with some technical setup.",
         sources: [
           "https://support.google.com/docs/answer/13447609",
           "https://github.com/storytold/wordcraft/blob/main/docs/mcp.md",
@@ -162,11 +162,11 @@ export const googleDocs: GuideData = {
       {
         id: "compare-drafts",
         name: "Compare two drafts",
-        values: ["verified", "verified", "verified", "verified", "verified"],
-        note: "Useful when someone edits a copy without suggesting changes.",
+        values: ["verified", "partial", "verified", "verified", "verified"],
+        note: "Useful when someone edits a copy without suggesting changes. WordCraft’s desktop app does this. The edition in our Store can’t open a second file to compare.",
         sources: [
           "https://support.google.com/docs/answer/18512262",
-          "https://github.com/storytold/wordcraft#readme",
+          "https://github.com/storytold/wordcraft/blob/v0.21.0/crates/ui-egui/src/dialogs/dialogs_review.rs#L172-L182",
           "https://help.libreoffice.org/latest/en-US/text/shared/guide/redlining_doccompare.html",
           "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/comparison",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/shell/src/renderer/src/i18n/help/topics/docs.en.md",
@@ -348,11 +348,11 @@ export const googleDocs: GuideData = {
       {
         id: "pdf-export",
         name: "PDF export",
-        values: ["verified", "verified", "verified", "verified", "verified"],
-        note: "All five can make a PDF for readers who won’t be editing.",
+        values: ["verified", "partial", "verified", "verified", "verified"],
+        note: "In WordCraft, we tried File → Export → PDF. In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
         sources: [
           "https://support.google.com/a/users/answer/9299931",
-          "https://github.com/storytold/wordcraft#readme",
+          "",
           "https://help.libreoffice.org/latest/en-US/text/shared/01/ref_pdf_export.html",
           "https://www.onlyoffice.com/desktop.aspx",
           "https://github.com/genspark-ai/genoffice/blob/main/apps/shell/src/renderer/src/i18n/help/topics/docs.en.md",
@@ -364,8 +364,8 @@ export const googleDocs: GuideData = {
   feedback: [
     {
       name: "Google Docs",
-      love: "People choose Google Docs for **drafting together**: reports with several authors, or a manuscript reviewed with an editor.",
-      miss: "Others **draft in Google Docs and finish in Word**, because references, numbering or formatting didn’t hold up.",
+      love: "**Writing together.** One person prefers its comments and live editing to Word’s. Another likes not sending files back and forth.",
+      miss: "**Keeping the formatting.** One person calls that “a huge pain”.",
       quotes: [
         {
           text: "I've come to enjoy the comment/live editing functionality of Google Docs more than Word.",
@@ -386,18 +386,18 @@ export const googleDocs: GuideData = {
     },
     {
       name: "WordCraft",
-      love: "One writer found it easy to **make a document and print it to PDF**.",
+      love: "One person says WordCraft **hasn’t crashed on them** and estimates it already has 90% of the features.",
       miss: "One Mac user says WordCraft **crashed** when they changed a line of text to a heading.",
       quotes: [
         {
-          text: "Just get a nice document going -> print -> pdf. Very easy.",
+          text: "hasn't crashed on me and has 90% of the features already there.",
           source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=50052553",
+          href: "https://news.ycombinator.com/item?id=50046901",
         },
         {
-          text: "Maybe it won't do everything Word does, but it did this task well.",
+          text: "I’ve been using PhotoCraft and WordCraft along with others in the suite and honestly I haven’t found any features yet that they are missing.",
           source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=50260647",
+          href: "https://news.ycombinator.com/item?id=50486996",
         },
         {
           text: "changing a text to a headline made it just crash on my M4 MacBook",
@@ -408,8 +408,8 @@ export const googleDocs: GuideData = {
     },
     {
       name: "LibreOffice Writer",
-      love: "Long-time users praise LibreOffice Writer for **novels, dissertations and other long work**.",
-      miss: "Others report **styles and alignment changing on the way to Word**. On the Mac, some report slow or jerky scrolling, and a few had trouble with the paid App Store edition. The download on LibreOffice’s own site is free.",
+      love: "Two people praise LibreOffice Writer for **long work**: one for a novel, one for a whole dissertation. Another **trades files with Word users** and rarely has a problem.",
+      miss: "Several people had trouble **exchanging files with Word**. One says their Word files still look different in LibreOffice. A small family business switched back because its documents came out misaligned. The Mac App Store copy costs $8.99. The download on LibreOffice’s own site is free.",
       quotes: [
         {
           text: "Writing a novel in Writer is a pleasure.",
@@ -422,16 +422,21 @@ export const googleDocs: GuideData = {
           href: "https://news.ycombinator.com/item?id=48342551",
         },
         {
-          text: "works in general, but loses some alignment, magles styles etc.",
-          source: "Hacker News, 2021",
-          href: "https://news.ycombinator.com/item?id=29268403",
+          text: "I can use it and exchange documents with people using Word without problem in the enormous majority of the cases.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50047499",
+        },
+        {
+          text: "…when existing documents showed up visually misaligned, they had to switch back.",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=43493180",
         },
       ],
     },
     {
       name: "ONLYOFFICE Document Editor",
       love: "People like **how it handles Word files** and how they can write together.",
-      miss: "One person left after **losing several days of work** a few years ago. Another found that character styles don’t work properly, and another couldn’t use Bengali text.",
+      miss: "One person left after **losing several days of work** a few years ago.",
       quotes: [
         {
           text: 'I edit things like "my resume" in both word and onlyoffice and see no formatting differences.',
@@ -452,17 +457,12 @@ export const googleDocs: GuideData = {
     },
     {
       name: "GenOffice Docs",
-      miss: "People have reported **misplaced letterheads and missing pictures** to GenOffice’s makers. The letterhead problem quoted here has since been fixed. The picture problem is fixed for .docx files, but drawings in older .doc files can still go missing.",
+      miss: "One reader saw **headers and footers shift** when converting older .doc files to .docx.",
       quotes: [
         {
-          text: "The same file displays all images properly when opened in Microsoft Word",
+          text: "the conversion frequently breaks the layout (table widths, page setup, fonts, headers/footers drift)",
           source: "GitHub, 2026",
-          href: "https://github.com/genspark-ai/genoffice/issues/2688",
-        },
-        {
-          text: "The body text overlaps the header area and covers the image inside it",
-          source: "GitHub, 2026",
-          href: "https://github.com/genspark-ai/genoffice/issues/2116",
+          href: "https://github.com/genspark-ai/genoffice/issues/2958",
         },
       ],
     },
@@ -500,7 +500,7 @@ export const googleDocs: GuideData = {
     ],
   ],
   method:
-    "To compare line and page breaks, we tried 22 published Word files with each of the four alternatives’ command-line tools. GenOffice Docs finished 21, and the others finished all 22. For editing and saving, we used ONLYOFFICE’s own window and the command-line tools for WordCraft, LibreOffice Writer and GenOffice Docs. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs. For Google Docs we relied on Google’s own documentation and what people report.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Docs.",
+    "To compare line and page breaks, we tried 22 published Word files with each of the four alternatives’ command-line tools. GenOffice Docs finished 21, and the others finished all 22. For WordCraft, we used version 0.21.0’s command-line tool on a Mac. Agent-Native installs WordCraft’s web edition, which we haven’t put through those 22-file checks. We tested its Export menu separately. We also exported a short document to PDF in WordCraft’s Mac app, version 0.21.0. For editing and saving, we used ONLYOFFICE’s own window, a script that ran LibreOffice Writer without opening a window, and the command-line tools for WordCraft and GenOffice Docs. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs. For Google Docs we relied on Google’s own documentation and what people report.\n\nLibreOffice Writer’s user feedback grade went from a C to a D after we read the reports again. We added three that were negative, removed one that was also negative and judged two others less favorably. The score fell from about 51 to about 46, and a C needs 50. The change comes from our count, not from a new version of Writer.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Docs.\n\nGoogle Docs is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
   takeaway:
     "**It depends on whether you write alone.** Alone, choose LibreOffice Writer for long work or WordCraft for Word-style pages. Together, choose ONLYOFFICE, connected to a cloud service or your own server. **Stay with Google Docs if you write with other people most days.**",
 };

@@ -9,7 +9,7 @@ export const substance3dPainter: GuideData = {
     },
     {
       name: "TextureCraft",
-      miss: "One person said versions 0.7.0 to 0.7.2 closed at startup on their PC. Version 0.7.3 disabled a memory check suspected in those crashes. Another user reported a crash importing a model in 0.7.3.",
+      miss: "One person said versions 0.7.0 to 0.7.2 closed at startup on their PC. Version 0.7.3 disabled a memory check suspected in those crashes.",
     },
   ],
   grid: {
@@ -24,25 +24,26 @@ export const substance3dPainter: GuideData = {
         id: "painter-projects",
         name: "Painter projects",
         values: ["verified", "missing", "missing", "missing"],
-        note: "TextureCraft’s file guide lists its own .tcraft projects. Its makers confirm there’s no reader for Painter’s .spp files. ArmorPaint and Material Maker open only their own projects.",
+        note: "TextureCraft’s roadmap for version 0.6.1 says it has no reader for Painter’s .spp files. ArmorPaint’s manual doesn’t list .spp files. Material Maker’s Load window offers only its own project formats.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-dev/painter-python/api/substancepainter-package/project",
-          "https://github.com/storytold/texturecraft/blob/v0.7.4/ROADMAP.md?plain=1#L14-L20",
-          "https://github.com/armory3d/armory/blob/4ee0896ae5956deac93aa6d83cb805dee9454953/paint/sources/project.c#L11-L29",
+          "https://github.com/storytold/texturecraft/blob/v0.7.3/ROADMAP.md?plain=1#L17-L21",
+          "https://armorpaint.org/manual",
           "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/main_window.gd#L820-L835",
         ],
       },
       {
         id: "studio-color",
         name: "Studio color settings",
-        values: ["verified", "missing", "unknown", "unknown"],
-        note: "TextureCraft shows the OpenColorIO setting but doesn’t let you use it. On Linux, we found no OpenColorIO setting in ArmorPaint or Material Maker, but we couldn’t rule one out.",
+        values: ["verified", "missing", "unknown", "missing"],
+        note: "TextureCraft shows the OpenColorIO setting but doesn’t let you use it. On Linux, we found no OpenColorIO setting in ArmorPaint, but we couldn’t rule one out. We found no OpenColorIO settings in Material Maker 1.8 on Mac.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/features/color-management/color-management-with-opencolorio",
           "https://github.com/storytold/texturecraft/blob/v0.7.4/docs/features.md#files-and-texture-sets",
           "",
           "",
         ],
+        tested: [3],
       },
       {
         id: "pen-pressure",
@@ -85,28 +86,28 @@ export const substance3dPainter: GuideData = {
       {
         id: "smart-materials",
         name: "Materials that wear at the edges",
-        values: ["verified", "verified", "partial", "unknown"],
-        note: "Adobe documents a Metal Edge Wear generator. In TextureCraft’s command-line tool, we used an edge wear mask to expose nickel around the lens. In ArmorPaint on Linux, we got bright edges by using a baked map as a mask, which is a workaround. We couldn’t confirm edge wear in Material Maker. Our curvature map came out blank, and we don’t know why.",
+        values: ["verified", "verified", "partial", "partial"],
+        note: "Adobe documents a Metal Edge Wear generator. In TextureCraft’s command-line tool, we used an edge wear mask to expose nickel around the lens. In ArmorPaint on Linux, we got bright edges by using a baked map as a mask, which is a workaround. In Material Maker 1.8 on Mac, we got worn edges only with a hand-made mask we connected outside the app.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/effects/generators/metal-edge-wear",
           "https://github.com/storytold/texturecraft/blob/v0.7.4/docs/features.md#layers-masks-and-smart-materials",
           "https://armorpaint.org/manual",
           "",
         ],
-        tested: [1, 2],
+        tested: [1, 2, 3],
       },
       {
         id: "mesh-map-baking",
         name: "Baking maps from the model",
-        values: ["verified", "verified", "verified", "unknown"],
-        note: "Baking records details such as the curvature of a surface so a mask can follow its edges. We baked the camera with TextureCraft’s command-line tool. ArmorPaint’s included plug-in baked three maps of a shoe on Linux. We couldn’t get a curvature map out of Material Maker there.",
+        values: ["verified", "verified", "verified", "verified"],
+        note: "Baking records details such as the curvature of a surface so a mask can follow its edges. We baked the camera with TextureCraft’s command-line tool. ArmorPaint’s included plug-in baked three maps of a shoe on Linux. In Material Maker 1.8 on Mac, one test model baked cleanly. Another gave us a blank map without a warning, so check the result before you paint.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/baking/how-to-bake-mesh-maps",
           "https://github.com/storytold/texturecraft/blob/v0.7.4/docs/features.md#bake-and-export",
           "https://armorpaint.org/manual",
           "",
         ],
-        tested: [1, 2],
+        tested: [1, 2, 3],
       },
       {
         id: "export-presets",
@@ -149,15 +150,15 @@ export const substance3dPainter: GuideData = {
       {
         id: "path-tracing",
         name: "Realistic preview",
-        values: ["verified", "verified", "verified", "unknown"],
-        note: "Adobe documents the Iray renderer. We rendered the camera with TextureCraft’s command-line tool. ArmorPaint’s needs a graphics card with ray tracing or Apple silicon, and we haven’t run it. We found no such preview in Material Maker, but we couldn’t rule one out.",
+        values: ["verified", "verified", "verified", "missing"],
+        note: "Adobe documents the Iray renderer. We rendered the camera with TextureCraft’s command-line tool. ArmorPaint’s needs a graphics card with ray tracing or Apple silicon, and we haven’t run it. We found no path-traced preview in Material Maker 1.8 on Mac.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/features/iray-renderer/iray-renderer",
           "https://github.com/storytold/texturecraft/blob/v0.7.4/docs/features.md#the-viewport",
           "https://armorpaint.org/manual",
           "",
         ],
-        tested: [1],
+        tested: [1, 3],
       },
       {
         id: "channel-blending",
@@ -226,7 +227,7 @@ export const substance3dPainter: GuideData = {
   questions: [
     [
       "Does TextureCraft support pen pressure?",
-      "The desktop app does, though it’s new on Mac and Linux and we haven’t tried it. Desktop browsers don’t have it. If pressure matters to you, test your own pen first.",
+      "TextureCraft’s guide rules out pen pressure in desktop browsers. Its release notes list support in the Mac and Linux apps. We haven’t tried a pen. If pressure matters to you, test your own pen first.",
       "TextureCraft 0.7.3 release notes",
       "https://github.com/storytold/texturecraft/releases/tag/v0.7.3",
     ],
@@ -268,9 +269,9 @@ export const substance3dPainter: GuideData = {
     ],
   ],
   gridIntro:
-    "**TextureCraft lists most of a painter’s daily tools.** ArmorPaint has the basics, from masks to baking and game exports. Material Maker is a material builder first, and too many of its painting tools are unconfirmed for a grade.",
+    "**TextureCraft lists most of a painter’s daily tools.** ArmorPaint has the basics, from masks to baking and game exports. Material Maker lets you build a repeating pattern and paint with it in the same app.",
   takeaway:
-    "**Stay with Substance 3D Painter** if you share projects with a team or have old projects to finish.\n\n**Try TextureCraft** for new props of your own, if you can live with an early version. Keep copies of your work, because its file format may still change.\n\n**Look at ArmorPaint** if you’d rather pay a little once for an app that’s past 1.0. It has fewer of Painter’s tools than TextureCraft, and wear at the edges takes more work.\n\n**Look at Material Maker** if you enjoy building materials and only sometimes paint. It has the fewest confirmed painting tools here, and we couldn’t confirm edge wear.",
+    "**Stay with Substance 3D Painter** if you share projects with a team or have old projects to finish.\n\n**Try TextureCraft** for new props of your own, if you can live with an early version. Keep copies of your work, because its file format may still change.\n\n**Look at ArmorPaint** if you’d rather pay a little once for an app that’s past 1.0. For edge wear, we used a baked map as a mask on Linux.\n\n**Look at Material Maker** if you enjoy building materials and only sometimes paint.",
   method:
-    "We checked Substance 3D Painter against Adobe’s documentation and didn’t run it. We used TextureCraft 0.7.4 to bring in a camera model, bake it, add leather, metal and glass with masks and edge wear, and render it, all with its command-line tool. That covers four of the 16 rows: layers and masks, materials that wear at the edges, baking maps from the model, and the realistic preview. The other 12 come from its makers’ documentation and source code. We also opened the finished camera in the desktop app, but didn’t paint in it. We built ArmorPaint 1.1 from its source code on Linux and tried its layers, masks, baking, exports and texture tiles. We haven’t bought the $19 app. We also tried Material Maker 1.8 on Linux. Each row says what we tried, and the rest comes from each app’s manual and source code. An unknown counts as no, and an app with more than one unknown in five gets no features grade. The features grade covers 16 tools: full support counts as one point, partial support as half, and every tool counts the same. Performance isn’t graded because we haven’t timed any of these apps. The camera is Camera 01 by Rajil Jose Macatangay, from Poly Haven. Last updated December 2026.",
+    "We gave Material Maker a D for Features after checking four more tools on a Mac, including map baking and edge wear.\n\nWe took Substance 3D Painter’s features from Adobe’s documentation. Painter sets the compatibility standard because SPP is its own format. We didn’t measure that grade. We haven’t tried opening a Painter project in TextureCraft web 0.7.3. Get installs TextureCraft’s web edition (0.7.3). We used TextureCraft 0.7.4 to bring in a camera model, bake it, add leather, metal and glass with masks and edge wear, and render it, all with its command-line tool. That covers four of the 16 rows: layers and masks, materials that wear at the edges, baking maps from the model, and the realistic preview. The other 12 come from its makers’ documentation and source code. We also opened the finished camera in the Mac app. We built ArmorPaint 1.1 from its source code on Linux and tried its layers, masks, baking, exports and texture tiles. We haven’t bought the $19 app. We checked Material Maker 1.8 on Linux and on a Mac. On Linux we tried masks, filling one piece of the flat layout and bending an image to fit a surface. On the Mac we checked baking, edge wear, studio color settings and the realistic preview. We also looked at its Load window, which doesn’t list Painter projects, but we haven’t tried opening one yet. Its code only loads its own two project file types, so its compatibility score is 0. Each row says what we tried, and the rest comes from each app’s manual and source code. We calculate the feature score twice, first skipping unknowns and then counting them as missing. If the letters match, we use the lower score. We give no grade if the letters differ or more than one in five features is unknown. The features grade covers 16 tools: full support counts as one point, partial support as half, and every tool counts the same. Performance isn’t graded because we haven’t timed any of these apps. The camera is Camera 01 by Rajil Jose Macatangay, from Poly Haven. Last updated December 2026.",
 };

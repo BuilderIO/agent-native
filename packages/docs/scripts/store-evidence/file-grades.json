@@ -1,12 +1,51 @@
 {
-  "excel": {
-    "label": "Workbooks that look right in the app and back in Excel",
+  "photoshop": {
+    "label": "Photoshop templates that kept our edit and looked right",
+    "total": 19,
+    "passed": {},
+    "counts": {
+      "PhotoCraft": "16 of 19 templates looked right in PhotoCraft’s web edition, version 0.24.6, opened in Photoshop with our edit in place, and still looked right there. All 16 stayed just as editable. Based on 19 free Photoshop templates from two design sites, one short of the 20 a grade needs. None had a separate text layer, and we didn’t test photo edits or paintings.",
+      "Compositor": "10 of 19 templates looked right in Compositor 1.9.5, opened in Photoshop with our edit in place, and still looked right there. All 10 came back less editable, because their Smart Objects had become ordinary pictures. Based on 19 free Photoshop templates from two design sites, one short of the 20 a grade needs. None had a separate text layer, and we didn’t test photo edits or paintings."
+    }
+  },
+  "after-effects": {
+    "label": "Projects that opened correctly",
     "total": 20,
+    "passed": {},
+    "counts": {
+      "EffectCraft": "0 of 20 projects opened correctly. We made the projects ourselves."
+    }
+  },
+  "dbdiagram-io": {
+    "label": "Diagrams moved between dbdiagram.io and drawDB",
+    "total": 12,
+    "passed": {},
+    "counts": {
+      "drawDB": "0 of 12 diagrams came back complete. Four didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and six lost a setting for empty text fields. We made the files from our own apps’ database designs."
+    }
+  },
+  "audition": {
+    "label": "Edited recordings that opened correctly in Audition",
+    "total": 20,
+    "note": "Graded on 20 five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
     "passed": {
-      "LibreOffice Calc": 9,
-      "GenOffice Sheets": 9,
-      "GridCraft": 6,
-      "Univer Sheets": 0
+      "Audacity": 20,
+      "SoundCraft": 20
+    },
+    "notes": {
+      "Audacity": "Audacity’s copies had very faint noise added outside the part we edited, too small to see in Audition’s normal view.",
+      "SoundCraft": "SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger."
+    }
+  },
+  "typora": {
+    "label": "Markdown files that passed",
+    "total": 18,
+    "passed": {},
+    "counts": {
+      "StackEdit": "9 of 18 Markdown files from open-source projects passed so far. Two more aren’t included yet. An app needs 20 different files for a letter, so we show only the count. Typora itself got 7 of these 18 right.",
+      "MarkText": "8 of 18 Markdown files from open-source projects passed. An app needs 20 different files for a letter, so we show only the count. Typora itself got 7 of these 18 right.",
+      "Zettlr": "3 of 18 Markdown files from open-source projects passed. An app needs 20 different files for a letter, so we show only the count. Typora itself got 7 of these 18 right.",
+      "Typora": "7 of 18 Markdown files from open-source projects displayed correctly in its free trial on a Mac and kept our heading edit. We didn’t give Typora a letter because this test is for the apps you’d switch to."
     }
   },
   "premiere-pro": {
@@ -17,6 +56,9 @@
     },
     "instead": {
       "Shotcut": "No way to open Premiere Pro projects"
+    },
+    "counts": {
+      "FilmCraft": "0 of 12 timelines exported from Premiere opened correctly in FilmCraft’s web edition. We made the timelines ourselves."
     }
   },
   "final-cut-pro": {
@@ -29,11 +71,120 @@
       "Shotcut": "No way to open Final Cut Pro projects"
     }
   },
+  "autocad": {
+    "label": "Drawings that matched the original apart from our edit",
+    "total": 20,
+    "note": "Graded on 20 public drawings, mostly of single parts and panels. They don’t show how a full set of construction sheets opens.",
+    "passed": {
+      "QCAD Community": 0,
+      "LibreCAD": 0,
+      "CADCraft": 0
+    },
+    "notes": {
+      "QCAD Community": "QCAD Community opened 18 of the 20 drawings, and none of the 20 passed. AutoCAD couldn’t open one of the copies QCAD saved. In twelve, the drawing itself looked right in both apps, but each of those copies gained an empty page tab (14 copies in all) and unused line types (17 of the 18 copies it saved).",
+      "LibreCAD": "LibreCAD opened 18 of the 20 drawings, and none came back without other changes. AutoCAD couldn’t open one of the copies LibreCAD saved. In twelve, the drawing itself looked right in both apps, but LibreCAD had added unused line types to every copy it saved and lost the page tabs in four. It also changed the units in three of those twelve. We couldn’t judge how two others looked.",
+      "CADCraft": "CADCraft’s web edition opened 18 of the 20 drawings, and none came back without other changes. AutoCAD couldn’t open one of the copies CADCraft saved. In fourteen, the drawing itself looked right in both apps, but CADCraft had added an empty layer to 17 copies. In another, two lines under the drill notes were cut short."
+    }
+  },
   "acrobat": {
     "label": "PDFs that kept their page changes and looked right in the app and in Acrobat",
-    "total": 35,
+    "total": 23,
+    "passed": {},
+    "counts": {
+      "PdfCraft": "10 of 23 documents passed with PdfCraft. We give a letter only when at least 20 files have a clear result. Here 16 did. All 23 kept both page changes. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell. Three were already PDFs, and we saved the other 20 as PDFs from their published presentations. All 23 were published by other people."
+    }
+  },
+  "tldraw": {
+    "label": "Boards that stayed editable",
+    "total": 20,
     "passed": {
-      "PdfCraft": 35
+      "Excalidraw": 0
+    },
+    "instead": {
+      "Excalidraw": "Can’t open tldraw files"
+    }
+  },
+  "powerpoint": {
+    "label": "PowerPoint files",
+    "total": 1,
+    "passed": {
+      "Open Slide": 0
+    },
+    "instead": {
+      "Open Slide": "No way to open PowerPoint files"
+    }
+  },
+  "pitch": {
+    "label": "PowerPoint files",
+    "total": 1,
+    "passed": {
+      "Open Slide": 0
+    },
+    "instead": {
+      "Open Slide": "No way to open PowerPoint files"
+    }
+  },
+  "substance-3d-painter": {
+    "label": "Substance 3D Painter projects (.spp)",
+    "total": 1,
+    "passed": {
+      "Material Maker": 0
+    },
+    "instead": {
+      "Material Maker": "Can’t open Substance 3D Painter projects"
+    }
+  },
+  "substance-3d-designer": {
+    "label": "Substance 3D Designer projects (.sbs)",
+    "total": 1,
+    "passed": {
+      "Material Maker": 0
+    },
+    "counts": {
+      "MaterialCraft": "7 of the 12 saved copies opened in Designer with our change in place and no repair after all 12 projects had opened in MaterialCraft’s web edition, and 4 of those 7 looked right to both of our AI readers. Other people made and published all 12 projects. Five are built from the same blocks, and 12 projects are too few for a letter."
+    },
+    "instead": {
+      "Material Maker": "Can’t open Substance 3D Designer projects"
+    }
+  },
+  "google-sheets": {
+    "label": "Spreadsheets that kept the edit and looked right back in Google Sheets",
+    "total": 20,
+    "passed": {},
+    "counts": {
+      "GridCraft": "13 of 20 spreadsheets came through an edit in the web version with everything in place. In the other seven, GridCraft showed the words “Axis Title” on a chart but didn’t save them into the file. We made the spreadsheets ourselves."
+    }
+  },
+  "illustrator": {
+    "label": "Drawings that opened, kept our edit and reopened correctly",
+    "total": 20,
+    "passed": { "SVG-Edit": 13 },
+    "note": "Graded on 20 published drawings exported from Illustrator as SVG. Most are small icons, maps and diagrams.",
+    "counts": {
+      "VectorCraft": "11 of 20 published drawings exported from Illustrator passed. Eight failed, and we couldn’t tell for one. We give a letter only when at least 20 files have a clear result. Here 19 did. On four drawings, VectorCraft’s web edition showed pink boxes behind text that it displayed in a different font. Three of them failed because of that."
+    },
+    "notes": {
+      "SVG-Edit": "In two of the 13, Illustrator got the text back in more pieces."
+    }
+  },
+  "notion": {
+    "label": "Pages that looked right in the app and back in Notion",
+    "total": 22,
+    "passed": {},
+    "counts": {
+      "AFFiNE": "0 of 22 pages looked right in the app and back in Notion. We made the pages ourselves.",
+      "AppFlowy": "0 of 12 pages looked right once they were back in Notion. We made the pages ourselves."
+    }
+  },
+  "word": {
+    "label": "Documents that came back right in Word after one small edit",
+    "total": 12,
+    "passed": {},
+    "counts": {
+      "WordCraft": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in WordCraft’s web edition. In one that didn’t, a table lost its black shading, so white headings came back black on white. In WordCraft itself, 5 of the 12 originals looked the way they do in Word.",
+      "LibreOffice Writer": "3 of 12 GOV.UK documents came back right in Word after a script made one small edit without opening Writer’s window. In one that didn’t, the footnotes started at 8 instead of 1. We haven’t checked how the originals look in Writer itself.",
+      "ONLYOFFICE Document Editor": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in ONLYOFFICE’s own window. In one that didn’t, words were newly hyphenated throughout the text. We haven’t checked how the originals look in ONLYOFFICE itself.",
+      "GenOffice Docs": "11 of 12 GOV.UK documents came back right in Word after a script made one small edit with GenOffice’s command-line tool. In the twelfth, our edit inside a text box was never made. We haven’t checked how the originals look in GenOffice itself."
     }
   }
 }

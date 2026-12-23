@@ -10,13 +10,12 @@ export const illustrator: GuideData = {
         id: "open-ai-files",
         name: "Open .ai files",
         values: ["verified", "partial", "missing"],
-        note: "VectorCraft opens many .ai files, including some saved without a PDF copy inside. Objects with effects, several fills or some brushes come in as plain shapes. SVG-Edit needs an SVG.",
+        note: "VectorCraft’s makers say it opens many .ai files. Objects with effects, several fills or some brushes come in as plain shapes. SVG-Edit needs an SVG.",
         sources: [
           "https://helpx.adobe.com/illustrator/desktop/get-started/learn-the-basics/supported-file-formats.html",
           "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",
           "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/extensions/ext-opensave/ext-opensave.js",
         ],
-        tested: [1],
       },
       {
         id: "save-an-ai-file-someone-else-can-edit",
@@ -72,6 +71,7 @@ export const illustrator: GuideData = {
           "https://github.com/storytold/vectorcraft/blob/main/docs/target-app-parity.md",
           "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/locale/lang.en.js",
         ],
+        tested: [1],
       },
       {
         id: "text-styles-you-can-reuse",
@@ -88,7 +88,7 @@ export const illustrator: GuideData = {
         id: "see-each-ink-before-printing",
         name: "See each ink before printing",
         values: ["verified", "verified", "missing"],
-        note: "Useful for premixed inks, called spot colors, and for catching text that would print in the wrong ink.",
+        note: "In VectorCraft’s Separations Preview, we hid magenta, yellow and black. The cyan ink appeared in shades of gray. We didn’t print the drawing.",
         sources: [
           "https://helpx.adobe.com/illustrator/desktop/manage-colors/learn-color-basics/preview-color-separations.html",
           "https://github.com/storytold/vectorcraft/blob/main/docs/target-app-parity.md",
@@ -144,7 +144,7 @@ export const illustrator: GuideData = {
         id: "edit-svg-files",
         name: "Edit SVG files",
         values: ["verified", "verified", "verified"],
-        note: "SVG is the safest format for moving a logo between all three.",
+        note: "In VectorCraft, hiding a group in an SVG hid one hut and left the rest of the scene visible. In SVG-Edit, we ungrouped a diagram to change a label in an unsaved copy.",
         sources: [
           "https://helpx.adobe.com/illustrator/desktop/get-started/learn-the-basics/supported-file-formats.html",
           "https://github.com/storytold/vectorcraft#readme",
@@ -156,12 +156,13 @@ export const illustrator: GuideData = {
         id: "draw-and-reshape-curves",
         name: "Draw and reshape curves",
         values: ["verified", "verified", "verified"],
-        note: "In SVG-Edit the pen is called the Path tool.",
+        note: "In VectorCraft, we moved one point in an SVG with Direct Selection. The curve next to it moved too. In SVG-Edit the pen is called the Path tool.",
         sources: [
           "https://helpx.adobe.com/illustrator/using/tool-techniques/pen-tool.html",
           "https://github.com/storytold/vectorcraft#readme",
           "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/locale/lang.en.js",
         ],
+        tested: [1],
       },
       {
         id: "gradients",
@@ -194,7 +195,7 @@ export const illustrator: GuideData = {
     {
       name: "VectorCraft",
       love: "**It feels close to Illustrator**, so old habits carry over.",
-      miss: "**Drawing tablets and stability.** On its public bug list, people report crashes and tablets that don't respond.",
+      miss: "**Drawing tablets and stability.** On its public bug list, people report crashes and pen strokes that don’t register.",
       quotes: [
         {
           text: "I spent over a decade looking for an Illustrator alternative. Muscle memory and specific workflows won out. VectorCraft is extremely close.",
@@ -234,7 +235,7 @@ export const illustrator: GuideData = {
   questions: [
     [
       "Can VectorCraft open my .ai files?",
-      "Usually, yes. The artwork tends to look right, but effects and some brushes can't be adjusted afterwards. Keep your originals.",
+      "VectorCraft’s makers list .ai support. Some brushes and effects turn into plain shapes, so keep your originals.",
       "VectorCraft's supported formats",
       "https://github.com/storytold/vectorcraft#readme",
     ],
@@ -264,7 +265,7 @@ export const illustrator: GuideData = {
     ],
   ],
   takeaway:
-    "**Switch to VectorCraft if you make your own logos, icons, posters or maps and hand over a PDF or an SVG.** It's also a good way to open old .ai files after you stop paying Adobe. Stay with Illustrator if clients expect an editable .ai file back, or if you draw all day with a tablet.\n\n**Use SVG-Edit for the odd repair: a color, a curve, a word in an icon.** Its maintainer is stepping down and looking for someone to take over, so don't build a business on it.",
+    "**Switch to VectorCraft if you make your own logos, icons, posters or maps and hand over a PDF or an SVG.** Its makers say it can open many older .ai files. Stay with Illustrator if clients expect an editable .ai file back, or if you draw all day with a tablet.\n\n**Use SVG-Edit for the odd repair: a color, a curve, a word in an icon.** Its maintainer is stepping down and looking for someone to take over, so don't build a business on it.",
   method:
-    "We gave VectorCraft’s command-line tool nine National Park Service maps saved as .ai, and all nine opened.",
+    "Illustrator sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nWe opened each published drawing in Illustrator and exported it as an SVG for the other apps. Fourteen of the 20 were already SVGs. Seven of the 20 exported drawings already looked different when we reopened them in Illustrator. We didn’t count differences that Illustrator’s own version of the SVG shows too. That decided two drawings in each app. Without that rule, SVG-Edit would keep its C and VectorCraft would have 9 of 20 passes instead of 11. Two different AI models compared the pictures. Where they disagreed, another reader decided, using the same model as one of the first two. In SVG-Edit, 15 of the 20 drawings looked right, 14 of those kept our edit, and 13 also looked right back in Illustrator. In VectorCraft, 12 looked right, all 12 kept our edit, and 11 also looked right back in Illustrator. We couldn’t tell for the twelfth, which looked right in VectorCraft but split our readers on the copy back in Illustrator, so VectorCraft has 19 clear results and no letter. The two apps ran in desktop browsers on separate Macs, so their installed fonts differed; Illustrator reopened the saved copies on one Mac. A drawing passed only if it looked right in the app, reopened in Illustrator without a repair prompt with our edit in place, and still looked right there. One drawing was left out because it is also part of another drawing in the set, leaving 20.\n\nWhat we say about VectorCraft’s .ai support comes from its makers’ documentation.",
 };

@@ -96,7 +96,7 @@
   },
   "CADCraft": {
     "label": "Free",
-    "note": "Open-source desktop app. The code is available under MIT or Apache 2.0.",
+    "note": "Open source. The code is available under MIT or Apache 2.0.",
     "url": "https://github.com/storytold/cadcraft#readme"
   },
   "CapCut": {
@@ -366,7 +366,7 @@
   },
   "Notion": {
     "label": "Free tier",
-    "note": "Notion Free includes unlimited pages and blocks for individuals. Team and file upload limits apply.",
+    "note": "Notion is free for one person. Plus costs $10 per person a month when you pay yearly.",
     "url": "https://www.notion.com/pricing"
   },
   "OmniGraffle": {
@@ -401,7 +401,7 @@
   },
   "PdfCraft": {
     "label": "Free",
-    "note": "Open-source desktop app. The code is available under MIT or Apache 2.0.",
+    "note": "Open source. The code is available under MIT or Apache 2.0.",
     "url": "https://github.com/storytold/pdfcraft#readme"
   },
   "Compositor": {
@@ -411,7 +411,7 @@
   },
   "PhotoCraft": {
     "label": "Free",
-    "note": "Open-source desktop app. The code is available under MIT or Apache 2.0.",
+    "note": "Open source. The code is available under MIT or Apache 2.0.",
     "url": "https://github.com/storytold/photocraft#readme"
   },
   "Photoshop": {
@@ -571,7 +571,7 @@
   },
   "WordCraft": {
     "label": "Free",
-    "note": "Open-source desktop app. The code is available under MIT or Apache 2.0.",
+    "note": "Open source. The code is available under MIT or Apache 2.0.",
     "url": "https://github.com/storytold/wordcraft#readme"
   },
   "Zed": {

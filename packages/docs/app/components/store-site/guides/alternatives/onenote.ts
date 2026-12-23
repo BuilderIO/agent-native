@@ -3,32 +3,32 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const onenoteAlternatives: AlternativesGuide = {
   slug: "onenote",
-  lead: "OneNote is the notebook many of us started in and never left. It’s free, it lets you write anywhere on the page, and it’s on your phone, tablet and computer. The trouble begins when you want to leave. Years of notes sit in a format that few other apps can read.",
+  lead: "OneNote keeps typed notes and pen marks side by side. When you move a notebook to **NoteCraft** or **AFFiNE**, will the underlines still sit beneath the right words?",
   overview:
-    "NoteCraft opens OneNote notebooks and turns them into ordinary folders on your computer, in a layout you’ll recognize at once. AFFiNE is the more modern choice, with documents and whiteboards in one place. **NoteCraft is the way out for old notebooks. It’s also young enough that you should keep the originals.**",
+    "**NoteCraft’s desktop app feels closest to OneNote.** It turns notebooks into folders of files, but pen marks can shift. Keep the originals. AFFiNE suits a fresh start if you want to switch between writing on a page and sketching on a whiteboard.",
   original: {
     intro:
-      "OneNote is a free notebook with sections and pages, where you can type, draw or drop something anywhere.",
+      "Microsoft OneNote organizes notes into notebooks, sections and pages. The web app is free with a Microsoft account.",
     slides: [
       {
         src: "/store-preview/guides/onenote/official-onenote.webp",
         alt: "OneNote for Mac with handwritten notes around a hummingbird diagram",
-        caption: "OneNote, handwriting over a diagram. Picture by Microsoft.",
+        caption: "OneNote, handwriting over a diagram.",
         source:
           "https://support.microsoft.com/en-us/onenote/media/on16-onenote2016-mac-screenshot.png",
       },
     ],
     review: {
       intro:
-        "OneNote feels like a ring binder with no lines on the paper. You open a notebook, pick a colored section, then a page, and put words, pictures or pen marks wherever there’s room. It saves on its own, and the same notebook opens on your phone and your other computers.",
+        "OneNote feels like a ring binder with no lines on the paper. Open a notebook, pick a section and choose a page. OneNote saves as you work and syncs your notes across devices.",
       good: [
-        "**One search covers everything you’ve kept.** It looks through all your notebooks at once, including words inside photos and in your own handwriting. People use it as a filing cabinet for exactly that reason.",
-        "**Handwriting and typing share the page.** You can write over a lecture slide, circle something in red and record the talk beside it. For classes and meetings, people find that hard to replace.",
-        "**It keeps up with you for years.** One person has kept the same notebook for 20 years and says it stays in step on their computers and phone.",
+        "**You can share a whole notebook.** Keep a project in OneDrive and give your team access to the same pages.",
+        "**Handwriting and typing share the page.** You can sketch a diagram beside your notes or circle a detail by hand.",
+        "**You can keep a notebook for years.** One person has used the same one for 20 years and says it stays in step across computers and phones.",
       ],
       bad: [
-        "**Getting a whole notebook out takes some work.** The website exports personal notebooks only. One from work or school has to go through OneNote for Windows. On a Mac, you’d copy its sections into a personal notebook first.",
-        "**All that freedom can turn into a mess.** With text boxes anywhere and pages inside sections inside notebooks, some people never find a system that sticks.",
+        "**Getting a whole notebook out takes some work.** The website only exports notebooks kept in a personal OneDrive, not ones in a work or school account.",
+        "**It’s easy to lose track of a page.** One person kept trying OneNote and found it hard to stay organized.",
       ],
       quotes: [
         {
@@ -52,32 +52,40 @@ export const onenoteAlternatives: AlternativesGuide = {
       ],
       questions: [
         {
-          q: "Is OneNote being shut down?",
-          a: "No. Only the old “OneNote for Windows 10” app has ended, in October 2025. You can still read and export notes there, but not edit them. The app now simply called OneNote carries on.",
+          q: "How can I share one page without sharing the notebook?",
+          a: "On a Mac, open the page and choose File, then Save as PDF. Send that copy. A link to a page works for people who already have access to the notebook.",
           sources: [
             [
-              "Microsoft’s help page",
-              "https://support.microsoft.com/en-us/office/what-is-happening-to-onenote-for-windows-10-2b453bfe-66bc-4ab2-9118-01e7eb54d2d6",
+              "Save a OneNote page as a PDF on Mac",
+              "https://support.microsoft.com/en-us/onenote/onenote-for-mac-help-and-learning/export-notes-as-a-pdf-file-in-onenote-for-mac",
+            ],
+            [
+              "Sharing a OneNote notebook",
+              "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/how-to-share-a-onenote-notebook",
             ],
           ],
         },
         {
           q: "If I export a OneNote notebook, can I open it again later?",
-          a: "Yes. In OneNote itself, that only works on a Windows computer, because Microsoft has retired the import button on the website. NoteCraft’s desktop app can also convert OneNote section files and notebook packages.",
+          a: "Yes, on Windows. Unzip the download, then open the OneNote Table of Contents file in OneNote. NoteCraft’s desktop app can also convert OneNote section files and notebook packages.",
           sources: [
             [
               "Microsoft’s help page",
-              "https://support.microsoft.com/en-us/onenote/export-and-import-onenote-notebooks",
+              "https://support.microsoft.com/en-us/office/export-and-import-onenote-notebooks-a4b60da5-8f33-464e-b1ba-b95ce540f309",
+            ],
+            [
+              "NoteCraft’s guide to moving notes",
+              "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/how-to/move-your-notes.md",
             ],
           ],
         },
         {
-          q: "Can OneNote turn my handwriting into text on a Mac?",
-          a: "No. You can write and draw in OneNote for Mac, but turning that into typed text isn’t offered there.",
+          q: "Why did OneNote make two copies of a page?",
+          a: "Two people may have changed the same paragraph at once. Compare the pages and copy any missing text into the one you want to keep before deleting the other.",
           sources: [
             [
               "Microsoft’s help page",
-              "https://support.microsoft.com/en-us/office/draw-and-annotate-with-ink-in-onenote-for-mac-07dcdd04-140c-4e1e-9e01-ed40938f21a9",
+              "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/fix-issues-when-you-can-t-sync-onenote",
             ],
           ],
         },
@@ -87,7 +95,7 @@ export const onenoteAlternatives: AlternativesGuide = {
   apps: {
     notecraft: {
       intro:
-        "NoteCraft is a free notebook app that looks and works much like OneNote, with your notes in ordinary folders.",
+        "NoteCraft’s desktop app puts a familiar OneNote layout over ordinary folders on your computer.",
       slides: [
         {
           src: "/store-preview/guides/onenote/page-notecraft.webp",
@@ -112,16 +120,16 @@ export const onenoteAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "NoteCraft looks so much like OneNote that you won’t need a tour. The ribbon, the colored sections and the click-anywhere page are all where you’d expect. What’s different is underneath: every notebook is a normal folder on your computer, with your text and pictures inside.",
+          "On a Mac, NoteCraft opens with a ribbon, colored sections and a page you can click anywhere to type. **The Store edition runs in a browser and keeps edits only while the tab is open.**",
         good: [
-          "**It can open the notebooks you already have.** NoteCraft’s app for your computer converts whole OneNote notebooks, even ones holding more than a thousand pictures, along with typed notes, slides and pen strokes.",
-          "**Your notes outlast the app.** Each page is a web page or plain text file with its pictures beside it. If you stop using NoteCraft tomorrow, you can still open them all.",
-          "**You decide where notes live.** There’s no account. Keep them on one computer, or put the folder in Dropbox or iCloud and it syncs like any other files.",
+          "**You can bring in old notebooks.** On a Mac, NoteCraft’s import tool converted all five OneNote notebooks we tried. The tool reported missing pictures or files in two notebooks, so check the pages you rely on.",
+          "**You can read your notes without NoteCraft.** The desktop app saves each page in a folder with its text and pictures.",
+          "**You choose where to keep each notebook.** In the desktop app, you can keep the folder on one computer or sync it through Dropbox or iCloud. You don’t need a NoteCraft account.",
         ],
         bad: [
-          "**Handwriting can land in the wrong place.** On the marked-up pages we checked, underlines and highlights sat about two lines above their words. Keep the original notebook if you annotate slides.",
-          "**It’s early software, and its makers say so.** Trouble installing or starting it came up most in the bug reports we read. Keep a backup of anything you care about.",
-          "**The browser version forgets your notes.** Close the tab and they’re gone unless you exported them first. That’s also the edition in our Store, so get the app for your computer for real notes.",
+          "**Handwriting can land in the wrong place.** In the notebook we opened in the Mac app, underlines and highlights sat about two lines above their words on both pages we checked.",
+          "**Keep a backup.** NoteCraft’s makers call it an early version. If you share a notebook, take turns editing because NoteCraft can’t merge changes.",
+          "**Keep the OneNote originals.** We found a way to import OneNote sections, but no way to send an editable notebook back.",
         ],
         quotes: [
           {
@@ -137,8 +145,8 @@ export const onenoteAlternatives: AlternativesGuide = {
             url: "https://github.com/AlienTechSoftware/notecraft/issues/314",
           },
           {
-            kind: "good",
-            text: "I have imported one of my smaller notebooks and it now works perfectly :)",
+            kind: "bad",
+            text: "Pages can have replicated titles, and the page content is that of a page previous.",
             source: "GitHub, 2026",
             url: "https://github.com/AlienTechSoftware/notecraft/issues/416",
           },
@@ -152,7 +160,7 @@ export const onenoteAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does everything come across from OneNote to NoteCraft?",
-            a: "No. Password-protected sections stay locked out, page dates are lost, and a section with pictures, files or handwriting loses its tags. When we brought notebooks in, some were missing a picture or a file. NoteCraft says so when it happens, so read its message before you delete anything.",
+            a: "No. The desktop app skips password-protected sections and page dates. Tags can disappear in sections with pictures, files or handwriting. Read the import messages and compare the pages you need with the originals.",
             sources: [
               [
                 "NoteCraft’s documentation",
@@ -162,7 +170,7 @@ export const onenoteAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I take handwritten notes in NoteCraft?",
-            a: "It depends on your computer. A red arrow or a word in the margin works fine. On a Mac it can’t sense how hard you press, and one person on Windows found their palm left marks as they wrote. If you fill pages by hand, stay with OneNote for now.",
+            a: "You can draw an arrow or write in the margin. On a Mac, NoteCraft can’t sense how hard you press. One person using an earlier Windows version reported that their palm left marks as they wrote.",
             sources: [
               [
                 "NoteCraft’s documentation",
@@ -190,52 +198,30 @@ export const onenoteAlternatives: AlternativesGuide = {
     affine: {
       intro:
         "AFFiNE is a free workspace where a page can turn into a whiteboard and back again.",
-      slides: [
-        {
-          src: "/store-preview/guides/onenote/board-affine.webp",
-          alt: "AFFiNE with the exhibition plan laid out on its whiteboard",
-          caption: "AFFiNE, a page on its whiteboard.",
-        },
-        {
-          src: "/store-preview/guides/onenote/plan-affine.webp",
-          alt: "AFFiNE with an exhibition plan titled Thirty-six Views of Mount Fuji and Hokusai’s Great Wave",
-          caption: "AFFiNE, the exhibition plan with Hokusai’s Great Wave.",
-        },
-        {
-          src: "/store-preview/guides/onenote/table-affine.webp",
-          alt: "AFFiNE with a table of prints, their sizes, rooms and status",
-          caption: "AFFiNE, the table of prints.",
-        },
-        {
-          src: "/store-preview/guides/onenote/label-affine.webp",
-          alt: "AFFiNE with Hokusai’s Red Fuji above its wall label",
-          caption: "AFFiNE, a wall label under Red Fuji.",
-        },
-      ],
+      slides: [],
       review: {
         intro:
-          "AFFiNE is a tidy page with a whiteboard behind it. You write a normal document, press one button, and the same words sit on an endless board where you can draw, add sticky notes and pull arrows between things. It’s cleaner to look at than OneNote, and less like a notebook.",
+          "AFFiNE combines documents and a whiteboard. Use a page for the details and the board to sketch how they fit together.",
         good: [
           "**You get the open canvas without the clutter.** Keep the page as a clean document, and switch to the board only when you want to sketch or spread things out.",
-          "**You can try it without signing up.** AFFiNE opens in a browser with no account, and there are apps for Windows, Mac, Linux, iPhone and Android when you want to stay.",
-          "**It does more than notes.** A list can become a table or a task board on the same page, which OneNote was never built for.",
+          "**You can work without an account.** The desktop app keeps a workspace on your computer.",
+          "**Keep details together.** You can put a checklist and a table on the same page.",
         ],
         bad: [
-          "**Moving old notebooks in is a gamble.** AFFiNE itself labels its OneNote importer experimental, and it’s only in the desktop app. Test one notebook before you count on it.",
+          "**Keep the original notebook.** AFFiNE’s desktop app lists OneNote import as experimental. Try it with a copy.",
           "**Your notebook tabs don’t have a match.** There are no notebooks split into colored sections. You’d rebuild that order with folders, tags and links.",
-          "**Notes made in a browser can disappear.** They stay in that browser until you turn on sync, and AFFiNE warns they may be cleared when space runs low.",
         ],
         questions: [
           {
             q: "Can I write by hand in AFFiNE?",
-            a: "Yes, but only on its whiteboard, and the full whiteboard is for a computer. AFFiNE’s phone apps are for jotting and reading. If you write on a tablet, or scribble between typed lines, stay with OneNote.",
+            a: "You can draw on the whiteboard. If you write between lines of typed notes, OneNote is the closer fit.",
             sources: [
               ["AFFiNE’s download page", "https://affine.pro/download"],
             ],
           },
           {
             q: "Will my AFFiNE notes sync for free?",
-            a: "Yes, up to 10 GB, once you make an account. The free plan takes files up to 10 MB each and three signed-in devices, so one phone, one tablet and one computer uses it up.",
+            a: "Yes, once you make an account. The free plan gives you 10 GB, with a limit of 10 MB per file. A phone, a tablet and a computer fill all three device slots.",
             sources: [["AFFiNE’s pricing", "https://affine.pro/pricing"]],
           },
         ],

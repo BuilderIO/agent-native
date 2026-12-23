@@ -135,14 +135,6 @@ Die App verwendet dateisystembasiertes Routing (`flatRoutes()` in `app/routes.ts
       note: "/observability: Agent-Traces, Kosten, Evals und Feedback",
     },
     {
-      path: "app/routes/extensions._index.tsx",
-      note: "/extensions: leitet zu /settings/extensions weiter, was erst existiert, wenn Erweiterungen eingeschaltet sind",
-    },
-    {
-      path: "app/routes/extensions.$id.tsx",
-      note: "/extensions/:id (und /extensions/:id/:slug): führt eine gespeicherte Erweiterung aus",
-    },
-    {
       path: "app/components/chat/ChatRouteContent.tsx",
       note: "die Vollseiten-Chatoberfläche. Bearbeiten Sie hier den Leerzustand, den Composer und die Nachrichten-Slots",
     },
@@ -160,8 +152,6 @@ Die App verwendet dateisystembasiertes Routing (`flatRoutes()` in `app/routes.ts
 **Datenbank** (`/database`) ist dieselbe `DbAdminPage`, die jede Vorlage erhält. Sie ist ein direkter Tabellenbrowser und -editor über die SQL-Datenbank der App. Das dahinterliegende Verbindungsmodell finden Sie unter [Datenbank](/docs/server-database).
 
 **Beobachtbarkeit** (`/observability`) ist dasselbe konfigurationsfreie `ObservabilityDashboard`, das jede Vorlage erhält. Es zeigt Traces, Kosten, Evals und Feedback für jeden Agentenlauf, berechnet aus Daten, die bereits in Ihrer eigenen Datenbank liegen. Siehe [Agent-Observability](/docs/observability).
-
-**Erweiterungen** sind isolierte Alpine.js-Mini-Apps. Chat bindet die Routen ein, die sie anzeigen und ausführen (`/extensions/:id`), und leitet `/extensions` auf `/settings/extensions` weiter. Chat lässt Erweiterungen an zwei Stellen ausgeschaltet. Die Einstellungsseite erscheint nur, wenn `app/routes/settings.tsx` `extensionTools: true` an `useAgentSettingsTabs()` übergibt. Der Agent kann Erweiterungen erst erstellen, wenn `frameworkTools.extensions` in `server/plugins/agent-chat.ts` eingeschaltet ist. Was sie können und was nicht, erfahren Sie unter [Erweiterungen](/docs/extensions).
 
 ## Anpassen {#customizing}
 
@@ -560,5 +550,4 @@ Starten Sie `pnpm dev` neu, damit die neuen Aktionen und die Migration geladen w
 - [**Native Chat-UI**](/docs/native-chat-ui): Bausteine der Chatoberfläche und Laufzeitoptionen
 - [**Datenbank**](/docs/server-database): PostgreSQL anbinden und das Datenmodell des Frameworks
 - [**Agent-Observability**](/docs/observability): was das Dashboard erfasst und wie
-- [**Erweiterungen**](/docs/extensions): Mini-Apps innerhalb einer Vorlage bauen
 - [**Authentifizierung**](/docs/authentication): Sitzungen, Organisationen und geschützte Routen

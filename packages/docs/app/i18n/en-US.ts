@@ -149,6 +149,10 @@ const enUS = {
       "Press ⌘S, choose a folder and confirm Save. If you cancel, press ⌘S again. Close the file and use File → Open to check your drawing.",
   },
   store: {
+    clipsChaptersAlt:
+      "The Copy chapters mod in Clips shows five chapter titles and their start times.",
+    clipsLoopAlt:
+      "The Loop selection mod in Clips repeats the highlighted part of a transcript.",
     cliTitle: "Mod an app with your agent",
     cliBody:
       "Install the skill once. Then ask your coding agent to download the app, apply a mod and launch your copy.",
@@ -206,7 +210,7 @@ const enUS = {
         task: "Highlight part of a paragraph",
         workflow:
           "Double-click a text box and select just the words you want to mark. Choose a color under Highlight. If the deadline moves, edit the sentence in place. Click inside the highlight to change its color without moving the rest of the paragraph.",
-        alt: "Friday at noon highlighted in yellow inside one handwritten paragraph.",
+        alt: "The words before Friday 14 May highlighted in yellow in a note below three lighthouse photos.",
         link: "Why Excalidraw users wanted word-level highlighting",
       },
       "excalidraw-paste-table": {
@@ -215,14 +219,14 @@ const enUS = {
           "Copy a range from a spreadsheet, including the header row. Paste them onto the Excalidraw canvas and choose Table in the paste dialog. To change a value, double-click the cell and press Enter to edit its text.",
         detailAlt:
           "A pasted May release plan table on the Excalidraw canvas lists workstreams, owners, milestones and status.",
-        alt: "A paste dialog previews a project schedule with separate Text and Table choices.",
+        alt: "A six-day trip budget pasted as a table beside photos of three lighthouses.",
         link: "The Excalidraw community’s request for editable tables",
       },
       "figcraft-compare-gaps": {
         task: "Measure the gaps between cards",
         workflow:
-          "Select a row of sibling layers or the frame around them and choose View → Compare gaps. Read the distances between neighboring cards. Here the middle gap is 20 pixels while the others are 16, so you can see exactly where the row loses its rhythm.",
-        alt: "Four dashboard cards with gaps of 16, 20 and 16 pixels and the middle distance marked in red.",
+          "Select a row of sibling layers or the frame around them and choose View → Compare gaps. Read the distances between neighboring cards. Here the last gap is 36 pixels while the others are 24, so you can see exactly where the row loses its rhythm.",
+        alt: "Four product cards with gaps of 24, 24 and 36 pixels and the last distance marked in red.",
       },
       "figcraft-merge-shades": {
         task: "Consolidate near-identical colors",
@@ -232,19 +236,19 @@ const enUS = {
         link: "How Figma designers deal with near-identical colors",
       },
       "figcraft-simulate-colorblindness": {
-        task: "Check whether chart lines stay distinguishable",
+        task: "Check whether chart colors stay distinguishable",
         workflow:
-          "Open View → Color vision and choose Deuteranopia. Follow each line from the legend to the point where the two lines cross. If you lose track, try a dashed stroke or a direct label. Switch back to Normal to check the original palette.",
-        alt: "A traffic chart under the Deuteranopia preview with the Color vision menu open.",
+          "Open View → Color vision and choose Deuteranopia. Compare the bars on the left with the bars on the right. If they look too similar, add a pattern or a direct label. Switch back to Normal to check the original palette.",
+        alt: "A daily revenue chart under the Deuteranopia preview, with the green bars turned gray.",
         beforeAlt:
-          "The original traffic chart with separate red and green lines in Normal mode.",
+          "The original daily revenue chart in Normal mode, with gray bars before and green bars after.",
         link: "Color vision tools used by Figma designers",
       },
       "figcraft-stress-test-text": {
         task: "Test button labels before translation",
         workflow:
-          "Select a frame and choose Text → Stress test text. A temporary copy appears beside the original with labels about 35% longer. Compare the two checkout buttons and look for clipped letters or a second line before deciding how much space to leave.",
-        alt: "A plan card beside a longer accented version whose button text no longer fits.",
+          "Select a frame and choose Text → Stress test text. A temporary copy appears beside the original with labels about 35% longer. Compare the two order buttons and look for clipped letters or a second line before deciding how much space to leave.",
+        alt: "A coffee order screen beside a longer accented version whose title and button text no longer fit.",
         link: "How design teams check layouts across languages",
       },
       "ghostty-toggle-tabs": {
@@ -261,8 +265,8 @@ const enUS = {
         workflow:
           "Right-click an audio region and choose Strip silence. Check the shaded gaps before applying the edit. Lower Threshold to keep a quiet syllable, raise Min gap to preserve a short breath and adjust Fade to soften the cuts. The remaining phrases stay in time with the other tracks.",
         detailAlt:
-          "Six separate lead vocal clips sit above continuous harmony, electric piano, bass and drum tracks in openDAW.",
-        alt: "A vocal waveform divided into six phrases with threshold, gap and fade controls.",
+          "A vocal waveform divided into six phrases with threshold, gap and fade controls.",
+        alt: "Six separate lead vocal clips sit above continuous harmony, electric piano, bass and drum tracks in openDAW.",
         link: "How Ableton users cut pauses from recorded clips",
       },
       "openpencil-merge-shades": {
@@ -270,8 +274,8 @@ const enUS = {
         workflow:
           "Select the icon frames and choose Edit → Merge shades. OpenPencil compares visible solid fills and strokes, then uses the most frequent shade in each group. Check the outlines against the backgrounds. If a subtle difference was intentional, undo the merge in one step.",
         detailAlt:
-          "Six selected icon backgrounds in OpenPencil now share a single gray fill, #404040.",
-        alt: "Six selected navigation icons with matching charcoal backgrounds and white strokes.",
+          "Six selected navigation icons with matching charcoal backgrounds and white strokes.",
+        alt: "Six selected icon backgrounds in OpenPencil now share a single gray fill, #404040.",
         link: "A Figma discussion about cleaning up similar colors",
       },
       "openpencil-remap-fonts": {
@@ -308,7 +312,7 @@ const enUS = {
         workflow:
           "Open Download and choose Print handouts. Each A4 page pairs three slide thumbnails with eight ruled lines per slide. Save a PDF first to check small chart labels, then print copies for the room. A short final page keeps the same space for writing.",
         detailAlt:
-          "Print handouts is highlighted in the Open Slide export menu above the Product Launch Brief deck.",
+          "Print handouts is highlighted in the Open Slide export menu above the Papercut Zine Fest 2027 deck.",
         alt: "Two handout pages with slide thumbnails on the left and ruled space for notes on the right.",
         link: "PowerPoint users on leaving room for handwritten notes",
       },
@@ -317,8 +321,8 @@ const enUS = {
         workflow:
           "Choose Edit → Pages → Find blank pages. PDFCraft checks the scan locally and selects likely blanks. Look through the selected thumbnails for faint signatures, pencil marks or a short final paragraph. Deselect pages you need to keep before deleting the rest together.",
         detailAlt:
-          "PDFCraft shows a sample purchase order beside a blank scan, with pages 2, 4 and 6 selected in the thumbnail panel.",
-        alt: "The Find blank pages command in the PDF page thumbnails menu.",
+          "The Find blank pages command in the PDF page thumbnails menu.",
+        alt: "PDFCraft shows a sample purchase order beside a blank scan, with pages 2, 4 and 6 selected in the thumbnail panel.",
         link: "How Acrobat users handle blank pages in scans",
       },
       "photocraft-separate-texture": {
@@ -335,23 +339,20 @@ const enUS = {
         workflow:
           "Select the shapes and arrows, right-click a shape and choose Tidy diagram. The branches line up side by side and the arrows stay connected. Locked shapes stay where you put them. Undo restores the original layout.",
         beforeAlt:
-          "The two branches of the flowchart sit at different heights, with Worker off to the left.",
-        alt: "Cache and Auth sit side by side below Request. Both lead to Queue, then Worker. The locked box remains on the right.",
+          "Arrows cross between the boxes of a photo upload diagram, and some run behind other boxes.",
+        alt: "The same diagram in four rows. The arrows run from top to bottom without crossing.",
       },
       "svgedit-merge-shades": {
         task: "Merge near-identical fill colors in an SVG",
         workflow:
           "Choose Merge shades from the SVG-Edit menu. Check the preview and uncheck any solid fills you want to keep separate. Choose Merge to apply the checked groups or press Escape to cancel. One Undo restores all the original shades.",
-        beforeAlt:
-          "The preview groups four blue shapes, two green shapes and three red shapes.",
-        alt: "SVG-Edit reports nine shapes merged. The orange and navy rectangles keep their colors.",
+        alt: "The Merge shades dialog in SVG-Edit groups similar colors in a May Milton poster.",
       },
       "squoosh-limit-size": {
         task: "Compress a JPEG to fit a 200 KB limit",
         workflow:
-          "Choose MozJPEG, enter 200 KB in Limit size and click Fit. For this photo, Fit lowered the quality from 75 to 17 and the file size from 862,478 to 198,558 bytes. Drag the divider over the fur to check the detail. If even the lowest quality exceeds the limit, resize the image and try again.",
-        beforeAlt: "The JPEG at quality 75 exceeds the 200 KB limit.",
-        alt: "The same photo at quality 17 fits under 200 KB.",
+          "Choose MozJPEG, enter 200 KB in Limit size and click Fit. Drag the divider over the fur to check the detail. If even the lowest quality exceeds the limit, resize the image and try again.",
+        alt: "Squoosh shows a divider over a red panda and the Limit size field.",
       },
       "univer-compare-sheets": {
         task: "Compare two versions of a spreadsheet",
@@ -529,6 +530,14 @@ const enUS = {
       "audacity-tame-sibilance": "Tame sibilance",
     },
     modSummaries: {
+      "mailspring-check-recipients":
+        "For existing Mailspring installs. Catch a reply headed to the whole group and switch to the sender before sending.",
+      "mailspring-palette":
+        "For existing Mailspring installs. Type an action and apply it to the selected message.",
+      "mailspring-smart-followups":
+        "For existing Mailspring installs. Flag sent threads still awaiting a reply with one-click snooze or follow-up draft.",
+      "mailspring-split-inbox":
+        "For existing Mailspring installs. Switch from a crowded inbox to conversations with people while newsletters wait in their own view.",
       "drawdb-copy-join": "Copy the shortest SQL join between two tables.",
       "drawdb-find-unindexed-keys":
         "Find foreign keys without a matching index.",
@@ -703,8 +712,6 @@ const enUS = {
       appInfo: "Download {{app}} for free and customize it with Agent-Native.",
       get: "Get it in Agent-Native",
       selectMod: "In the {{app}} listing, choose {{name}} under Mods.",
-      narrationExample:
-        "The close-up shows the Narration panel on its own with sample captions and simulated audio.",
       before: "Before",
       after: "After",
       figcraft:
@@ -748,6 +755,8 @@ const enUS = {
     demo: "Install two FigCraft mods, then ask Claude for a tool that edits text without moving the artwork.",
     browseAll: "Browse all apps",
     mods: "Free mods",
+    framework:
+      "Build with the Agent-Native framework so people and agents can use the same tools, work on the same data, and customize the app together.",
     download: "Download for macOS",
     apps: "Apps",
     intro: "Explore free, open-source apps you can customize any part of.",
@@ -761,6 +770,7 @@ const enUS = {
     all: "All apps",
     get: "Download Agent-Native",
     source: "View source",
+    builtWith: "Built with Agent-Native",
     explore: "More to explore",
     open: "Open {{app}}",
     desktop: "Desktop preview",
@@ -1037,141 +1047,6 @@ const enUS = {
     feedbackPlaceholder:
       "Describe what happened before this Docs error appeared.",
     openGitHubIssue: "Open GitHub issue",
-  },
-  frameworkPage: {
-    metaTitle:
-      "Agent-Native: the React framework for apps your agent can use too",
-    title: "The React framework for apps your agent can use too",
-    intro:
-      "Write each thing your app does once, in TypeScript. Your buttons, a built-in agent chat, Claude, ChatGPT and your terminal all run that same code. Sign-in and a database are already set up.",
-    start: "Get started",
-    copyPrompt: "Copy the prompt for your coding agent",
-    existingShort: "Already have a Next.js app?",
-    license: "Free and open source",
-    actionTitle: "One action, six ways to run it",
-    actionBody:
-      "An action is one thing your app can do. It says who’s allowed to run it and when to ask a person first, and that holds everywhere it runs. Pick another one to see.",
-    surfaces: {
-      ui: "UI",
-      chat: "Agent chat",
-      http: "HTTP API",
-      mcp: "MCP",
-      a2a: "A2A",
-      cli: "CLI",
-    },
-    surfaceTitle: {
-      ui: "A button runs it",
-      chat: "The agent in your app runs it",
-      http: "Any script or service can call it",
-      mcp: "Claude, ChatGPT, Codex and Cursor can use it",
-      a2a: "Another app’s agent can ask for it",
-      cli: "Run it from your terminal",
-    },
-    surfaceBody: {
-      ui: "One hook calls the action from any React component. Its types come from the schema, and the table updates when it’s done.",
-      chat: "Every new app comes with an agent chat, and your actions are its tools. This refund is over $100, so it stops and asks you first.",
-      http: "Each action gets its own address. The same schema and sign-in checks apply.",
-      mcp: "Connect them to your app once it’s online, and choose which actions they see. This refund is over $100, so they get a link where you approve it.",
-      a2a: "One agent asks in plain words, and your app’s agent works out which action to run.",
-      cli: "Handy for testing, and for coding agents like Claude Code. For a refund over $100, it stops until a person confirms.",
-    },
-    reply: "Reply",
-    toolCall: "Claude’s request",
-    chatAlt:
-      "An orders app with a table of orders. In the chat beside it, someone asks to refund Marcus $240, and the agent waits with Approve and Deny buttons.",
-    tableAlt:
-      "A table of orders. Priya Shah’s camp stove is marked Refunded, and the orders below have Refund buttons.",
-    includedTitle: "Already set up in a new app",
-    includedBody: "You’d usually add these yourself, one library at a time.",
-    included: {
-      chat: "Agent chat",
-      chatBody:
-        "Replies stream in, results show as tables and charts, and risky steps wait for your OK.",
-      screen: "An agent that sees the page",
-      screenBody:
-        "It knows which page and record you’re on, and its changes show up right away.",
-      signIn: "Sign-in, teams and sharing",
-      signInBody: "Accounts, organizations, roles and links you can share.",
-      database: "A PostgreSQL database",
-      databaseBody:
-        "It runs on your computer with nothing to install. Use a hosted one when you go live.",
-      schedules: "Work that runs by itself",
-      schedulesBody:
-        "Agents can start on a schedule, or when something happens in your app.",
-      coding: "Notes for coding agents",
-      codingBody:
-        "Claude Code, Codex and Cursor can read how your app is built before they change it.",
-    },
-    compareTitle: "Agent-Native or Next.js?",
-    compareBody:
-      "Both are full-stack React frameworks. You can build agents with either, but Agent-Native comes with that part done.",
-    compare: {
-      call: "Code your buttons run",
-      callOurs: "Actions, with typed React hooks",
-      callNext: "Server Actions",
-      agents: "The same code for agents, MCP and the terminal",
-      agentsOurs: "Included",
-      agentsNext: "You add it, for example with the AI SDK and an MCP adapter",
-      chat: "Agent chat in your app",
-      chatOurs: "Included, with approvals and live updates",
-      chatNext: "You build it",
-      signIn: "Sign-in",
-      signInOurs: "Included, with teams and sharing",
-      signInNext: "You add a library",
-      database: "Database",
-      databaseOurs: "PostgreSQL, set up for you",
-      databaseNext: "You choose and connect one",
-      server: "Server Components, image and caching tools",
-      serverOurs: "Not included",
-      serverNext: "Included",
-      age: "Track record",
-      ageOurs: "New, still below version 1.0",
-      ageNext: "Many years, and a very large community",
-    },
-    otherTitle: "When to pick something else",
-    otherBody:
-      "Pick Astro or Next.js for a blog, docs or a marketing site. Pick Next.js if you need Server Components or its image and caching tools, or if an agent wouldn’t have a real job in your app.",
-    existingTitle: "Already have a Next.js app?",
-    existingBody:
-      "Keep it, and add just the actions. You get the hooks, HTTP API, MCP and CLI, without the chat, sign-in or live updates. It works with Vite, SvelteKit, Vue and SolidStart too.",
-    existingLink: "Add actions to your app",
-    stackTitle: "Built on tools you know",
-    stackBody:
-      "It’s ordinary React and TypeScript. Your components and npm packages work, and all the code is yours.",
-    stack: {
-      ui: "Pages and UI",
-      server: "Build and server",
-      data: "Data",
-      signIn: "Sign-in",
-      model: "Your choice of model",
-      modelBody: "Anthropic, OpenAI, Google and more",
-      database: "Your choice of database",
-      databaseBody: "Neon, Supabase, Amazon RDS or any PostgreSQL",
-      host: "Your choice of host",
-      hostBody: "Vercel, Netlify, Cloudflare, AWS, Docker or Node.js",
-    },
-    builtTitle: "Apps built with Agent-Native",
-    builtBody: "We made these with the framework. Open one and look around.",
-    designBody: "Interactive prototypes with your AI agent.",
-    live: "Live",
-    early: "Early build",
-    startTitle: "Start your app",
-    startBody:
-      "You’ll have a working app on your computer in a few minutes, with sign-in, a database and an agent chat.",
-    withTerminal: "In your terminal",
-    withTerminalNote: "You need Node.js 22.22 or later, and pnpm.",
-    withAgent: "Or ask your coding agent",
-    prompt:
-      "Follow https://www.agent-native.com/docs/create-with-an-agent/ to create and start an Agent-Native app. Then ask me what it should do, and build it with me.",
-    withAgentNote:
-      "Paste this into Claude Code, Codex, Cursor or another agent that can run commands.",
-    linkStart: "Getting started",
-    linkDeploy: "Put it online",
-    copy: "Copy",
-    otherWays:
-      "Don’t want to build one? Get a free open-source app, or change how one works with a mod.",
-    browseApps: "Browse apps",
-    browseMods: "Browse mods",
   },
   home: {
     hero: {
@@ -1497,12 +1372,88 @@ const enUS = {
     },
   },
   homepage: {
+    hero: {
+      title: "The framework for apps that adapt to every user",
+      bodyLine1: "People can make any part of your app their own with mods.",
+      bodyLine2: "Bring your own LLM. Deploy anywhere.",
+      tryAnApp: "Try an app",
+    },
     install: {
       copyCommand: "Copy install command",
+    },
+    mods: {
+      title: "Personalize anything with mods",
+      body: "Share your app’s code, and people can change how it looks, rearrange it, and add features you never thought of. They describe what they want to an AI agent, or add a mod someone else made. Mods can change any of the code, so no part is off limits.",
+      link: "How to make a mod",
+      original: "The original calendar app",
+      versions: {
+        family: "Calendar for a family",
+        freelancer: "Calendar for a freelancer",
+        day: "Calendar for one day at a time",
+      },
+    },
+    actions: {
+      title: "One Action powers every surface",
+      bodyLine1: "Define a capability once with defineAction().",
+      bodyLine2:
+        "Your agent, UI, HTTP clients, and integrations all call the same code.",
+      diagramAlt:
+        "One Action powers UI, MCP, Agent Chat, A2A, HTTP API, and CLI",
+    },
+    builtIn: {
+      title: "Everything your agent needs",
+      body: "UI, context, data, permissions, and infrastructure, already wired together.",
+      pillars: {
+        screens: {
+          title: "Full app UI",
+          body: "Give users familiar screens for browsing, editing, and reviewing work.",
+        },
+        agentChat: {
+          title: "Embedded agent chat",
+          body: "Let users delegate work, ask questions, and review results in the same UI.",
+        },
+        sharedState: {
+          title: "Shared application state",
+          body: "The agent knows what users are viewing, selecting, and editing.",
+        },
+        sharedSql: {
+          title: "Shared PostgreSQL data",
+          body: "Users and agents read and update the same source of truth.",
+        },
+        skillsMemory: {
+          title: "Skills and memory",
+          body: "Give agents reusable expertise and persistent context.",
+        },
+        automations: {
+          title: "Automations",
+          body: "Run agent work automatically on schedules or events.",
+        },
+        agentTeams: {
+          title: "Agent teams",
+          body: "Delegate work to specialist agents in the same workspace or across connected agents.",
+        },
+        auth: {
+          title: "Authentication and organizations",
+          body: "Sign-in, user accounts, and organization membership are built in.",
+        },
+        sharing: {
+          title: "Sharing and permissions",
+          body: "Control who can view, comment, edit, or manage what people share.",
+        },
+      },
+    },
+    stack: {
+      title: "Bring your own stack",
+      body: "Agent-Native is open-source TypeScript. Choose your model, PostgreSQL database, and host, then keep the application code in your repository.",
+      integrations: "See all integrations",
     },
     showcase: {
       scrollLeft: "Scroll apps left",
       scrollRight: "Scroll apps right",
+    },
+    bottomCta: {
+      title: "Build your first app",
+      body: "The agent and UI share the same capabilities. Bring your own LLM and deploy anywhere.",
     },
     footer: {
       tagline: "Your apps should adapt to you.",
@@ -2160,10 +2111,6 @@ const enUS = {
       teammatesLine:
         "Your teammates can watch the same recording in the player.",
       teammatesLinkLabel: "Read the agent-sharing guide",
-      seeInActionHeading: "See Clips in action",
-      seeInActionBody:
-        "Watch Clips in use, from recording a browser workflow to showing an AI agent how to perform a task.",
-      watchClipLabel: "Watch the clip",
       finalCtaHeading: "Put your next clip to work",
       finalCtaBody:
         "Record an explanation or bring a shared clip to your AI agent.",
@@ -3727,7 +3674,7 @@ const enUS = {
     workspaceGovernance: "Workspace Governance",
     recurringJobs: "Recurring Jobs",
     automations: "Automations",
-    extensions: "Extensions",
+    modYourApp: "Mod your own app",
     dataPrograms: "Data Programs",
     multiAppWorkspaces: "Multi-App Workspaces",
     onboardingApiKeys: "Onboarding & API Keys",

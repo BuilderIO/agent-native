@@ -3,11 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googlePhotosAlternatives: AlternativesGuide = {
   slug: "google-photos",
-  lead: "Every birthday, every trip and every blurry dinner is probably sitting in one Google account. Immich can hold all of it on a computer you own, and it looks so familiar you may forget which app you opened. The difference is who looks after it. **With Google, someone else keeps the lights on. With Immich, that someone is you.**",
+  lead: "Google Photos can find an old picture of a friend even if you never sorted your albums. Immich offers face search and phone backup too, but **you decide where the originals live and you look after the server.**",
   heroNote:
-    "The Store edition is a private library on this computer. It needs Docker and Linux on an Intel or AMD computer. It leaves out phone backup, face and object search, map backgrounds and sharing links. Get the full version from immich.app for those.",
+    "This guide covers the full version from immich.app. The Store edition runs on one Intel or AMD Linux computer with Docker. Photo search by description, face groups and the map are turned off. It isn’t set up for other devices to connect. We haven’t tried phone backup or shared albums in the Store edition.",
   overview:
-    "Google Photos and Immich both put your newest pictures first and bring back memories from past years. Google Photos shows those memories above your photos on the phone. **In Immich’s browser window, the years down the right let you jump straight back.**",
+    "Google Photos puts memories above your recent pictures on your phone. Immich’s guides explain how to find photos by face or subject on your own server.",
   original: {
     intro:
       "Google's photo library for your phone and the web, with search that can find a picture from a half-remembered detail.",
@@ -16,7 +16,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/google-photos/home-google-photos.webp",
         alt: "The Google Photos home screen on a phone, with memories above recent photos",
         caption:
-          "Google Photos puts **memories at the top and your newest photos below**. This is Google's own picture.",
+          "Google Photos puts **memories at the top and your newest photos below**.",
         source: "https://www.google.com/photos/about/",
         width: 1800,
         height: 993,
@@ -25,7 +25,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/google-photos/documents-google-photos.webp",
         alt: "The Documents page in Google Photos, with groups for receipts, notes and recipes",
         caption:
-          "Google Photos **gathers screenshots, receipts and recipes** so they don't crowd your albums. This is Google's own picture.",
+          "Google Photos groups **screenshots, receipts and recipes** under Documents.",
         source: "https://www.google.com/photos/about/",
         width: 1168,
         height: 1000,
@@ -33,16 +33,16 @@ export const googlePhotosAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Google Photos is one long scroll of your life, newest at the top. Once backup is on, you can take a picture, forget about it, and find it years later by typing “beach” or “red car”. **Most of the time you don’t manage it at all, and that’s the appeal.**",
+        "Google Photos puts your newest pictures first. Once you turn on backup, your phone sends new photos to your account automatically. **You can search by place or subject without sorting them into albums first.**",
       good: [
-        "**You can find a photo you barely remember.** Type a thing or a place, and you don’t need to have sorted anything first. In most places, you can also put a name to a face once and search for that.",
+        "**Find a photo you barely remember.** Search for a place or a subject like “beach”. Where face groups are available, you can also put a name to a face and search for that.",
         "**Old holidays come back on their own.** Open the app and it may show you what you were doing this same week years ago.",
-        "**Family will actually use it.** One parent has an album that adds photos of their daughter on its own and sends them to the grandparents’ picture frames.",
+        "**An album can update itself.** One parent shares an album that adds pictures of their daughter automatically and sends them to her grandparents’ picture frames.",
       ],
       bad: [
         "**A full account can stop your email.** Photos share 15 free gigabytes with Gmail and Drive. Fill it and backups stop, and Gmail can too.",
-        "**Getting everything out is a chore.** A big library arrives as a stack of zip files, with anything you added in Google Photos in separate files. One person says 20 to 30% of their photos were missing. Another got everything, but called it a mess.",
-        "**It all hangs on one account.** If you’re ever locked out of Google, you’re locked out of your photos too. Keep a second copy somewhere else.",
+        "**Getting everything out takes care.** Google Takeout can split your library across several downloads and put comments in separate files. Check the photos and their details before you delete the originals.",
+        "**Keep a second copy.** If you lose access to your Google account, you’ll want a copy of your photos you can open without signing in.",
       ],
       quotes: [
         {
@@ -74,7 +74,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "If I delete a photo from my phone, is it still in Google Photos?",
-          a: "It depends where you delete it. Delete it in the Google Photos app and it goes from your phone and your account. It stays in the trash for 30 days in case you change your mind. To clear space on your phone and keep the photos in your account, use “Free up space on this device” in the app.",
+          a: "To clear space on your phone and keep the pictures in your account, Google recommends “Free up space on this device”. Check that backup has finished first. Deleting a picture in the Google Photos app can remove it from both places.",
           sources: [
             [
               "Google on deleting photos",
@@ -98,7 +98,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
         },
         {
           q: "Can I download everything from Google Photos at once?",
-          a: "Yes, with Google Takeout. You choose Google Photos and Google sends you the files. Check that the number of photos matches before you delete anything.",
+          a: "Yes. Select Google Photos in Google Takeout. One person got their whole library back and another reported missing pictures. Check every download before deleting anything.",
           sources: [
             [
               "Google on downloading your data",
@@ -120,41 +120,19 @@ export const googlePhotosAlternatives: AlternativesGuide = {
   apps: {
     immich: {
       intro:
-        "A free photo library with phone apps, face search and shared albums that runs on your own computer.",
-      slides: [
-        {
-          src: "/store-preview/guides/google-photos/photo-immich.webp",
-          alt: "A bridge photo open in Immich, with its date, camera and a small map on the right",
-          caption:
-            "Open a photo in Immich to see **when and where it was taken**, and with which camera.",
-          credit: {
-            text: "Photo: Wilfredo Rodríguez, CC0. Map: OpenStreetMap",
-            href: "https://commons.wikimedia.org/wiki/File:General_Rafael_Urdaneta_Bridge_view_from_the_lake_to_Cabimas_side.jpg",
-          },
-        },
-        {
-          src: "/store-preview/guides/google-photos/edit-immich.webp",
-          alt: "Immich's photo editor with buttons to rotate and flip, and a list of crop shapes",
-          caption:
-            "Immich's editor can **crop, rotate and flip**, and that's all.",
-          credit: {
-            text: "Photo: Wilfredo Rodríguez, CC0",
-            href: "https://commons.wikimedia.org/wiki/File:General_Rafael_Urdaneta_Bridge_view_from_the_lake_to_Cabimas_side.jpg",
-          },
-        },
-      ],
+        "A free photo library you run on your own server, with phone apps, face search and shared albums.",
       review: {
         intro:
-          "Immich looks so much like Google Photos that you may tap the wrong one. There’s the same endless timeline, the same row of faces and the same memories from years ago. **The difference is that you run the server it lives on.**",
+          "The full version of Immich keeps your originals on a drive you control. **You also look after the server.** That matters when you want your phone to back up on holiday or a friend to open an album from home.",
         good: [
-          "**It covers most of what you’d miss.** Phone backup, faces, a map and search all work on your own computer. One recent convert says they only open Google’s app to edit.",
-          "**Your storage is a drive you bought once.** Need more room? Add a bigger drive. There’s no monthly bill and no email to clog up.",
-          "**Friends can add their photos without joining.** Send an album link after a party and people can upload and download from it. They don’t need an account, but they need a way to reach your server. Turn on guest uploads if you want them to add photos.",
+          "**Keep familiar ways to find photos.** Immich’s guides describe searching by face or subject and browsing a map. One user keeps Google Photos around just for editing.",
+          "**Add storage on your own terms.** Immich charges no subscription for space on your own drive. Budget for a second copy, too.",
+          "**Friends can add their photos without joining.** Immich’s sharing guide says you can turn on guest uploads for an album link. Leave them off if you only want people to look.",
         ],
         bad: [
-          "**Setting it up is a project.** You’ll install server software, usually on Linux, and learn a little about networks. If those words worry you, find a patient friend first.",
-          "**Nobody rescues you if a drive fails.** Back up the photos and Immich’s database, and keep one copy away from home.",
-          "**Sharing can take extra setup.** Friends need a secure way to reach your server, either through a web address or a private connection. Get advice on doing that safely.",
+          "**You look after the software.** Immich recommends Linux. You’ll need to install updates and check the release notes before you do.",
+          "**One drive can fail.** Immich recommends backing up both the photos and the database. Keep a copy away from home.",
+          "**Sharing can take extra setup.** Anyone opening your link needs a way to reach your server, even if they don’t have an Immich account.",
         ],
         quotes: [
           {
@@ -191,26 +169,22 @@ export const googlePhotosAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I move my Google Photos library into Immich?",
-            a: "Yes. Download it with Google Takeout, then use a free helper called immich-go. It reads the zip files and puts the albums and other details back. You run it by typing commands, and it isn’t made by the Immich team. Its makers say it’s “not yet extensively tested”, so keep the Google copy until you’ve checked.",
+            a: "Immich recommends a separate tool called immich-go for Google Takeout downloads. It runs from the command line and can read the extra files Google puts beside the photos. Keep your Google copy until you’ve checked your dates, captions and albums.",
             sources: [["immich-go", "https://github.com/simulot/immich-go"]],
           },
           {
             q: "Do I need an expensive computer for Immich?",
-            a: "No. The makers recommend 8 GB of memory. They ask for at least 6 GB, though 4 GB can work with some features turned off. One person with about 200,000 photos and videos says a used mini PC will do just fine.",
+            a: "Immich’s makers recommend 8 GB of memory. They ask for at least 6 GB, though 4 GB can work with features like face recognition turned off. Allow space for a backup, too.",
             sources: [
               [
                 "Immich’s requirements",
                 "https://docs.immich.app/install/requirements",
               ],
-              [
-                "A Hacker News post",
-                "https://news.ycombinator.com/item?id=50217316",
-              ],
             ],
           },
           {
             q: "Does the Immich in your Store back up my phone?",
-            a: "No. The Store edition is for browsing a photo library on one computer. For phone backup, run the full version on your own server. In Immich’s phone app, choose the albums you want to back up and turn on backup.",
+            a: "We haven’t tried phone backup in the Store edition. It runs on one computer and isn’t set up to accept connections from your phone.",
             sources: [
               [
                 "Immich in our Store",
@@ -228,20 +202,10 @@ export const googlePhotosAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can you bring your Google Photos library with you?",
-    body: "Yes, and it's the hardest day of the whole move. Google hands you your library as a set of zip files. The original date stays inside each photo, but **anything you added in Google Photos comes in separate files.** The files themselves can also get today's date when you download them, so don't rely on that to sort them.\n\n**Get it all out first.** Ask Google Takeout for the whole library, and check every zip before you delete anything. People with big libraries describe failed downloads and missing photos, so compare the totals.\n\n**Use an importer that reads Google's extra files.** Immich's own uploader doesn't. Its documentation recommends a community tool called immich-go. Check your albums afterwards.\n\n**Keep Google going for a month.** Let both apps back up your phone until you trust the new one. **Don't cancel the old plan on the day you switch.**\n\n**Leaving Immich takes planning too.** Your originals are already on your drive, but Immich gives the files random names unless you turn on its Storage Template, ideally before you upload. **Albums and people's names stay in Immich's database,** so another app won't see them.",
+    body: "Google Takeout can put details like comments in separate files beside your pictures. **Keep the whole download together.** Immich’s guides recommend a community tool called immich-go that can read those extra files.\n\n**Check more than the photo count.** Pick a few pictures with captions, dates you changed and albums you share. Find them in Immich and check the details before deleting anything in Google Photos.\n\n**Keep a backup of Immich’s database, too.** Your original photos live on your drive, but the albums and names you give people in Immich live in the database.",
     evidence: {
       label: "Immich on importing with immich-go",
       href: "https://docs.immich.app/features/command-line-interface",
     },
   },
-  credits: [
-    {
-      text: "General Rafael Urdaneta Bridge: Wilfredo Rodríguez, CC0",
-      href: "https://commons.wikimedia.org/wiki/File:General_Rafael_Urdaneta_Bridge_view_from_the_lake_to_Cabimas_side.jpg",
-    },
-    {
-      text: "Map: © OpenStreetMap contributors",
-      href: "https://www.openstreetmap.org/copyright",
-    },
-  ],
 };

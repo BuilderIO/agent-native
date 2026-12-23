@@ -1,17 +1,19 @@
 import releases from "../../../scripts/store-evidence/activity/releases.json";
 import projects from "../../../scripts/store-evidence/activity/repos.json";
 import snapshot from "../../../scripts/store-evidence/activity/snapshot.json";
-import { display, letterGrade } from "./store-grade";
+import { display, gradeStatusLabel, letterGrade } from "./store-grade";
 
 export const { months } = snapshot;
 export const developmentTitle = "Active development";
 export const developmentRule =
-  "We divide the months that had a public release by the full months since the product first came out, counting at most the last 12.";
+  "We count the share of full months with at least one dated release in the past year, starting when the app came out. We need at least six full months and a record covering every month. A month with no release counts as zero.";
 export const developmentLimits =
-  "Previews and nightly builds don’t count. We leave out months we couldn’t check, and give no grade when that’s more than one in five or when a product publishes neither numbered versions nor dated notes.";
+  "We use the maker’s dated release notes for the app, with or without version numbers, including Mac App Store histories for Mac apps. We exclude blog posts, partial rollouts, previews, nightly builds, phone and tablet updates, community roundups, code changes and releases of a library or package alone.";
 
 type Releases = {
   source?: string;
+  secondSource?: string;
+  discontinued?: boolean;
   first?: string;
   counted: number;
   released: number;
@@ -30,10 +32,18 @@ const siteNames: Partial<Record<string, string>> = {
   "ONLYOFFICE Spreadsheet Editor": "ONLYOFFICE",
 };
 
-export function releaseScore({ counted, released, unknown = 0 }: Releases) {
-  return !counted || unknown / counted > 0.2
+function releaseStatus(record: Releases | undefined) {
+  if (record?.discontinued) return "No longer available";
+  if (record?.unversioned) return "No dated releases";
+  if (record && record.counted < 6) return "New";
+  if (!record || record.unknown) return "No public record";
+  return undefined;
+}
+
+export function releaseScore(record: Releases) {
+  return releaseStatus(record)
     ? null
-    : (100 * released) / (counted - unknown);
+    : (100 * record.released) / record.counted;
 }
 
 const monthLabel = (month: string, style: "long" | "short" = "long") =>
@@ -85,46 +95,48 @@ export function development(product: string) {
   if (!record && !changes) return;
   return {
     name,
+    status: releaseStatus(record),
     score: record ? releaseScore(record) : null,
     releases: record,
     changes,
-  };
+  } as const;
 }
 export type ProductDevelopment = NonNullable<ReturnType<typeof development>>;
 
 export function newSince({ releases }: ProductDevelopment) {
-  if (!releases?.first || releases.counted >= 12) return;
+  if (!releases?.first || releases.counted >= 6) return;
   const month = releases.first.slice(0, 7);
   return `New: first released ${monthLabel(month)} ${month.slice(0, 4)}`;
 }
 
-/** How many of the months behind a grade had a release, such as "1 of 1 month". */
 export function releaseMonths(project: ProductDevelopment | undefined) {
   if (!project?.releases || project.score === null) return;
-  const { counted, released, unknown = 0 } = project.releases;
-  const known = counted - unknown;
-  return `${released} of ${known} ${known === 1 ? "month" : "months"}`;
+  const { counted, released } = project.releases;
+  return `${released} of ${counted} months`;
 }
+
+export const releaseGradeNotes: Partial<Record<string, string>> = {
+  drawDB:
+    "November 2026 was the only month from December 2025 through November 2026 with a dated drawDB release note.",
+  "SVG-Edit":
+    "SVG-Edit’s release list shows nothing between December 2025 and November 2026. Version 7.5.0 followed on December 7, 2026.",
+};
 
 const releaseNotes: Partial<Record<string, string>> = {
   Photoshop:
     "Adobe calls 27.11 its September release, but it came out on October 5.",
 };
 
-export function releaseSummary({ name, score, releases }: ProductDevelopment) {
+export function releaseSummary({
+  name,
+  score,
+  releases,
+  status,
+}: ProductDevelopment) {
   if (score === null || !releases)
-    return releases?.unversioned
-      ? "no numbered versions or dated notes, so not yet graded"
-      : releases?.first && !releases.counted
-        ? "no full month since its first release, so not yet graded"
-        : "too few months we could check, so not yet graded";
-  const { counted, released, unknown = 0, first } = releases;
-  const known = counted - unknown;
-  const every = released === known;
-  if (unknown)
-    return every
-      ? `a public release in all ${known} months we could check, out of the last ${counted}`
-      : `public releases in ${released} of the ${known} months we could check, out of the last ${counted}`;
+    return gradeStatusLabel(status ?? "No public record");
+  const { counted, released, first } = releases;
+  const every = released === counted;
   if (counted >= 12 || !first) {
     const note = releaseNotes[name];
     return (
@@ -138,8 +150,6 @@ export function releaseSummary({ name, score, releases }: ProductDevelopment) {
   const from = new Date(lastMonth + "-01T00:00:00Z");
   from.setUTCMonth(from.getUTCMonth() - counted + 1);
   const period = periodFrom(from.toISOString().slice(0, 7));
-  if (counted === 1)
-    return `${released ? "a" : "no"} public release in ${period}, its only full month so far`;
   return every
     ? `a public release in all ${counted} of its full months, ${period}`
     : `public releases in ${released} of its ${counted} full months, ${period}`;
@@ -169,6 +179,9 @@ export function developmentMarkdown(names: readonly string[]) {
           (item.releases?.source
             ? `[${item.name}](${item.releases.source})`
             : item.name),
+        item.releases?.secondSource
+          ? `[Second source](${item.releases.secondSource})`
+          : undefined,
         item.score === null
           ? undefined
           : `${letterGrade(item.score)} (${display(item.score)})`,

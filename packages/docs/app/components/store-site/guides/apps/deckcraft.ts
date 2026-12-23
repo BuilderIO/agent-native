@@ -7,12 +7,12 @@ export const deckcraft: AppGuide = {
   path: "/apps/reviews/deckcraft/",
   title: "DeckCraft review: can it replace PowerPoint in 2027?",
   description:
-    "DeckCraft suits people who write and give their own talks. Keep PowerPoint if several people edit the same deck or you rely on video, macros or animations.",
+    "DeckCraft suits people who write and give their own talks. Keep PowerPoint if you rely on video or complex animations.",
   edition:
-    "DeckCraft 0.20.0, tested on a Mac in December 2026. Also runs on Windows, Linux and in a browser",
+    "DeckCraft 0.20.0 for Mac, tested in December 2026. Get installs the web edition.",
   choice: "A free, open-source PowerPoint alternative",
   reason:
-    "DeckCraft opens the PowerPoint decks you already have and keeps the tabs where you expect them. It suits people who write and give their own talks. It’s still alpha, and its makers call it about 55% ready for real work.",
+    "DeckCraft for Mac puts the tabs and speaker notes where PowerPoint users expect them. **Check your fonts before you switch.** The web edition can’t use fonts installed on your computer.",
   window: {
     src: "/store-preview/guides/powerpoint/galaxy-deckcraft.webp",
     width: 2000,
@@ -30,88 +30,57 @@ export const deckcraft: AppGuide = {
   originalLead: "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",
   verdict: {
     intro:
-      "DeckCraft is easy to trust with writing a talk and harder to trust with giving one. The PowerPoint decks we tried all opened, and the copies we saved kept nearly all their words and notes. What catches people out is fonts, and what happens once the show starts.",
+      "Writing a talk in DeckCraft for Mac feels familiar from the first slide. Giving it takes more preparation, especially if you’re playing video or sharing your screen.",
     good: [
-      "**Nearly all your words and notes stay in the saved file.** The speaker notes survived in every public deck we saved, and the words in all but one. The copies all opened in PowerPoint for Mac without a repair message. PowerPoint removed some content from one of the decks we edited and saved again.",
-      "**Everyday edits take no searching.** Home, Insert, Transitions, Animations and Slide Show are where PowerPoint puts them. The slide sorter shows the whole deck, and Replace Fonts changes a font everywhere at once.",
+      "**Everyday edits take little searching.** In the Mac app, click a heading to retype it or open the slide sorter to rearrange the talk.",
+      "**Your speaking notes are in reach.** They sit just below the slide as you write, so you can move a long explanation off the screen.",
       "**There’s nothing to sign up for.** You don’t need an account or a subscription, there’s no built-in AI assistant, and the desktop app works offline on Mac, Windows and Linux.",
     ],
     bad: [
-      "**Fonts decide how a deck looks.** Most of the public decks we checked used at least one font our Mac didn’t have, most often Calibri. DeckCraft swaps in a similar font, and lines can then run out of their box. Install the missing fonts first.",
-      "**Presenting is where surprises happen.** People have reported a crash as the show starts on a MacBook Pro with a Touch Bar, a video that didn’t start and private notes showing in a shared screen. DeckCraft can’t play WMV videos, and it plays about a third of PowerPoint’s animation effects.",
+      "**Check which fonts you need.** Get installs the web edition, which can’t use fonts installed on your computer. For a company typeface, use the desktop app with that font installed.",
+      "**Presenting is where surprises happen.** People have reported a crash as the show starts on a MacBook Pro with a Touch Bar, a video that didn’t start and private notes showing in a shared screen. DeckCraft’s documentation rules out WMV video and lists 64 animation effects.",
       "**You have to remember to save.** DeckCraft can recover work after a crash, but it doesn’t save as you go.",
-      "**Some files should stay in PowerPoint.** DeckCraft doesn’t support decks with macros (.pptm), and saving over one can damage it. If you change a chart’s numbers, the Excel sheet behind it is removed. Some animation details changed when we saved. PowerPoint also removed some content from one deck when we edited and saved it again, so keep your original.",
     ],
   },
   headline: "What is DeckCraft like if you know PowerPoint?",
   body: "DeckCraft’s tabs have the names you know, thumbnails run down the left and notes sit under the slide. **You’ll spend your time on the deck, not on the app.**",
   result:
     "Everyday edits in DeckCraft feel like PowerPoint. Click a heading, retype it, drag a slide somewhere else.",
-  snag: "DeckCraft prints through a PDF and doesn’t save as you go. It can recover work after a crash, but press Save often. In version 0.20 its menus are only in English, though you can write slides in other languages.",
+  snag: "In DeckCraft for Mac, press Save often. It can recover work after a crash, but it doesn’t save as you go.",
   comparison: "Features",
   tradeoff:
-    "DeckCraft covers layouts, sections, tables, charts, transitions, animations and comments. SmartArt is limited, there’s no password protection, and files with macros (.pptm) aren’t supported. Saving over one can damage it, so keep your only copy out of DeckCraft.",
+    "DeckCraft for Mac has slide layouts, tables, charts and comments. **Rehearse any slide that builds up one step at a time.** DeckCraft’s documentation lists only some of PowerPoint’s animation effects.",
   compatibility: {
-    heading: "Can I send a DeckCraft deck back to a PowerPoint user?",
-    body: "Save it as PPTX and nearly all the words, notes and links go back with it. We saved our 30 test decks with DeckCraft’s command-line tool, not its window. Three that we saved again from the window came out identical. All 30 then opened in PowerPoint for Mac without a repair message. **We changed a word, saved and reopened 27 of them. In 26, no message appeared and the new word was kept.** In the other, PowerPoint said while saving that it couldn’t read some content and had removed it. The original deck didn’t do that. What it dropped includes the untouched original of a blurred photo. We haven’t compared how that deck’s slides look yet, and we’ve checked only a few slides in the others. Some animation details changed or went missing in six of the 30 saved decks, such as color changes. We played a busy slide in just one of those six, and its 20 animations looked the same as before, so keep your original. If you change a number in a chart, the Excel sheet behind it is removed, so your colleague may not be able to edit its data in PowerPoint.",
+    heading: "What should I check before sending a deck back?",
+    body: "**Keep a copy of the original if someone needs to update the numbers.** DeckCraft’s own tests show that editing a chart can remove the Excel workbook behind it. Ask the recipient to check that they can still edit the data.",
     evidence: {
       label: "DeckCraft’s tests for embedded workbooks",
       href: "https://github.com/storytold/deckcraft/blob/99f845c691382f9d6e38d224cd19b617ac49096d/crates/pptx/tests/it/chart_embed.rs#L94-L144",
     },
   },
   takeaway:
-    "**DeckCraft makes sense if you write and give your own talks**, want to stop paying and can rehearse on the computer you’ll use. Stay with PowerPoint if several people edit the same deck, or if you rely on video, macros or complex animations.\n\nDeckCraft is free and open source, under the MIT or Apache 2.0 license, and needs no account. Mods are small changes you add to an open source app. Two help on a deadline: **Flag overflow** finds text that no longer fits its box, and **Estimate pacing** finds slides whose notes take too long to say.",
+    "**Choose DeckCraft if you write and give your own talks** and can rehearse on the computer you’ll use. Keep PowerPoint for talks that depend on video or complex animations. If your slides use a company font, use DeckCraft’s desktop app with that font installed.",
   feedback:
     "Most of DeckCraft’s user reports come from its issue tracker, where people go when something breaks.",
+  method: [
+    [
+      "PowerPoint sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
+      "We removed PowerPoint’s Features grade because we couldn’t confirm four features, including opening decks with macros and printing handouts.",
+    ],
+    [
+      "We couldn’t verify a full year of dated releases for PowerPoint, so we removed its Development grade.",
+    ],
+  ],
   original: "powerpoint",
-  studies: {
-    "opening-powerpoint-decks": {
-      pairs: false,
-      heading:
-        "Can DeckCraft open my PowerPoint files and keep them looking right?",
-      body: "Mostly. We compared 26 decks as drawn by DeckCraft’s command-line tool and by Microsoft’s free web version of PowerPoint. Every deck had the right number of slides, and photo slides looked nearly identical. **Fonts and charts are where the look slips.** When a font is missing, DeckCraft tells you and picks a similar one, but lines can wrap and spill out of a box, as they do in the green one here. Charts keep their numbers, but DeckCraft can show them without patterned fills and bold labels. When we saved this chart deck with that tool and opened it in PowerPoint, the patterns and bold labels were still there. One person found equations drawn wrongly.",
-      images: [
-        {
-          label: "PowerPoint web viewer, text slide",
-          src: "/store-preview/guides/powerpoint/textwin-powerpoint.webp",
-          alt: "A text slide in Microsoft’s free web viewer for PowerPoint, with every line inside its box",
-        },
-        {
-          label: "DeckCraft, same slide",
-          src: "/store-preview/guides/powerpoint/textwin-deckcraft.webp",
-          alt: "The same slide in the DeckCraft window. Text runs past the green box, and a note says the Bierstadt font isn’t installed",
-        },
-        {
-          label: "PowerPoint web viewer, chart",
-          src: "/store-preview/guides/powerpoint/chartwin-powerpoint.webp",
-          alt: "A pie chart with patterned slices and bold labels in Microsoft’s free web viewer for PowerPoint",
-        },
-        {
-          label: "DeckCraft, same chart",
-          src: "/store-preview/guides/powerpoint/chartwin-deckcraft.webp",
-          alt: "The same pie chart in the DeckCraft window, with solid slices and small gray labels",
-        },
-      ],
-      credit: [
-        "Text: Caliptra workshop, CHIPS Alliance, Apache-2.0",
-        " · ",
-        "Chart: ICS course, nesfit, GPL-3.0",
-        " · ",
-        "DeckCraft shows a copy of each deck shortened to eight slides.",
-        " · ",
-        {
-          text: "The report about equations",
-          href: "https://github.com/storytold/deckcraft/issues/2274",
-        },
-      ],
-    },
-  },
+  studies: {},
   stories: [
     {
       kind: "images",
       id: "presenting-with-deckcraft",
       heading: "Does DeckCraft work well for giving a presentation?",
-      body: "For a simple talk, yes, once you’ve rehearsed on the same computer. It doesn’t play WMV videos. Transitions and animations stay in the file, and DeckCraft plays 64 of PowerPoint’s roughly 190 animation effects, the common ones among them. **The bigger risk is a surprise in front of people.** Users have reported a crash as the show starts on a MacBook Pro with a Touch Bar, a video that didn’t start on Linux and private notes showing in a shared screen. The slides and presenter view can open on the same screen, so put each on the right one before you begin. Use the arrow keys, because the space bar can stop working after a click. Carry a PDF as a backup.",
+      body: "**Rehearse on the computer you’ll use.** DeckCraft’s documentation lists 64 animation effects and rules out WMV video. Users have reported a crash on a MacBook Pro with a Touch Bar and a video that wouldn’t start on Linux. **Check what your audience sees.** One presenter shared their notes by mistake when the two windows appeared on the same screen. Move the notes to your own screen before you start.",
       images: [
         {
           label: "PowerPoint’s Transitions tab",
@@ -148,11 +117,6 @@ export const deckcraft: AppGuide = {
         },
         " · ",
         {
-          text: "Space bar",
-          href: "https://github.com/storytold/deckcraft/issues/2871",
-        },
-        " · ",
-        {
           text: "Animation effects",
           href: "https://github.com/storytold/deckcraft/blob/v0.20.0/docs/animation-parity.md",
         },
@@ -167,7 +131,7 @@ export const deckcraft: AppGuide = {
       kind: "images",
       id: "fonts-in-deckcraft",
       heading: "Does DeckCraft show fonts correctly?",
-      body: "If the font is installed, usually. DeckCraft uses only the regular, bold and italic styles, so light or heavy ones are missing, and one person found an installed Arabic font wasn’t recognized. To settle on one font, use Replace Fonts on DeckCraft’s Home tab. **It changes the whole deck at once, but only the font you name**, so repeat it for each one and look over small labels afterward. We ran a script to check the fonts in 27 public decks. Our Mac was missing at least one font in 25 of them, most often Calibri.",
+      body: "**The edition matters.** DeckCraft for Mac uses installed fonts, though one user reported trouble with an Arabic font. DeckCraft’s documentation warns that the web edition can show boxes in place of Arabic or Hebrew letters. **Use the slide sorter to spot crowded headings**, then open those slides to check the smaller labels.",
       images: [
         {
           label: "PowerPoint’s slide sorter",
@@ -175,8 +139,7 @@ export const deckcraft: AppGuide = {
           alt: "The NASA deck as a grid of thumbnails in PowerPoint for Mac",
         },
         {
-          label:
-            "DeckCraft’s slide sorter, for checking the deck after a font change",
+          label: "DeckCraft for Mac with the whole talk in view",
           src: "/store-preview/guides/powerpoint/sorter-deckcraft.webp",
           alt: "The NASA deck as a grid of thumbnails in DeckCraft",
         },
@@ -195,8 +158,8 @@ export const deckcraft: AppGuide = {
         },
         " · ",
         {
-          text: "Missing font styles",
-          href: "https://github.com/storytold/deckcraft/issues/2897",
+          text: "DeckCraft’s web fonts and language support",
+          href: "https://github.com/storytold/deckcraft/blob/v0.20.0/docs/gaps.md#localization",
         },
       ],
     },
@@ -242,11 +205,31 @@ export const deckcraft: AppGuide = {
       ],
     },
   ],
+  notes: {
+    "editable-pptx-files":
+      "DeckCraft opens and saves PPTX files. Work on a copy if you need to send changes back.",
+    "live-editing": "Take turns editing the DeckCraft file.",
+    "macro-decks": "DeckCraft doesn’t support PPTM files.",
+    "slide-layouts":
+      "Use a slide layout in DeckCraft to give successive slides the same structure.",
+    "presenter-view":
+      "DeckCraft for Mac opens your notes in a separate window. Move it to your own screen before you start.",
+    "pdf-export": "DeckCraft for Mac lets you include speaker notes.",
+    "hidden-slides":
+      "Hide a slide in DeckCraft to leave it out of the talk without deleting it.",
+    "print-handouts":
+      "In DeckCraft for Mac, choose a layout and finish printing in the viewer that opens.",
+    "slide-comments": "Leave a comment on a slide in DeckCraft.",
+    "slide-transitions":
+      "Some effects look different in DeckCraft. Rehearse the ones that matter.",
+    "font-replacement":
+      "DeckCraft for Mac changes one typeface at a time. Check small labels after each change.",
+  },
   reports: [
     {
       name: "DeckCraft",
-      love: "One person says it runs better than LibreOffice on a weak laptop and opens PPTX files better too. Another likes how easily it makes a PDF.",
-      miss: "Printing without a PDF in between and smaller PDFs. Most complaints come from its issue tracker, where people go when something breaks.",
+      love: "One user likes how DeckCraft runs on a weak laptop. Another appreciates being able to script it.",
+      miss: "One presenter’s notes window also appeared on the shared screen. That report comes from DeckCraft’s issue tracker.",
       quotes: [
         {
           text: "I have to do powerpoint presentations all the time on a weak laptop and I can say that Deckcraft runs much better than LibreOffice",

@@ -66,8 +66,10 @@ import {
   appValues,
   gradeColumns,
   benchmarkFields,
+  fileNotes,
   gradesMarkdown,
   gradeText,
+  inTest,
   notCountedText,
   overallValue,
   rankApps,
@@ -607,6 +609,13 @@ ${enUS.store.title} ${enUS.store.tagline}
       lastmod: gitLastmod(path.resolve(rootDir, "app/routes/_index.tsx")),
     },
     {
+      path: "/framework/",
+      title: `${enUS.homepage.hero.title} · Agent-Native`,
+      description: enUS.store.framework,
+      markdown: `# ${enUS.homepage.hero.title}\n\n${enUS.homepage.hero.bodyLine1}\n`,
+      lastmod: gitLastmod(path.resolve(rootDir, "app/routes/framework.tsx")),
+    },
+    {
       path: sitePathForLocale("/download"),
       title: "Download Agent-Native",
       description: "Download the Agent-Native desktop app.",
@@ -837,13 +846,14 @@ function benchmarkPages() {
   const waiting = result.testing.map((row) => ({ ...row, rank: null }));
   const ranking = [...result.ranked, ...waiting].map((row) => {
     const grades = appValues(row);
+    const testing = row.hold === "testing";
     // A row on hold lists only the grades it has.
     const others = gradesMarkdown(
       grades,
       gradeColumns.map(
         (label, i) =>
           i > 0 &&
-          (row.rank === null && result.testing.some(({ id }) => id === row.id)
+          (testing
             ? grades.cells[i - 1]?.value != null
             : fields.includes(label)),
       ),
@@ -854,7 +864,7 @@ function benchmarkPages() {
     });
     return [
       `- ${row.rank === null ? "" : `#${row.rank} · `}[${row.app}](${benchmarkHref(row)}), compared with ${row.original}`,
-      "Overall · " + gradeText(overallValue(grades)),
+      "Overall · " + (testing ? inTest : gradeText(overallValue(grades))),
       ...others,
       ...(connections[row.id] ? [connections[row.id]] : []),
     ].join("; ");
@@ -875,6 +885,9 @@ function benchmarkPages() {
         ),
         ...ranking,
         "",
+        ...fileNotes(
+          [...result.ranked, ...result.testing].map((row) => appValues(row)),
+        ).flatMap((note) => [note, ""]),
         ...(unranked ? [unranked, ""] : []),
         `- [${benchmarkMethodology.title}](${benchmarkMethodology.path})`,
         "",

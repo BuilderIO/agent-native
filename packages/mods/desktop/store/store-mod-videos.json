@@ -4,5 +4,11 @@
     "src": "/store-preview/mods/excalidraw-run-diagram.mp4?v=bc6d2f9200",
     "width": 1280,
     "height": 760
+  },
+  "photocraft-history-wipe": {
+    "id": "photocraft-history",
+    "src": "/store-preview/mods/photocraft-history-wipe.mp4?v=52ff890ddd",
+    "width": 1280,
+    "height": 800
   }
 }

@@ -5,23 +5,23 @@ description: "誰可以呼叫一個 action：曝露旗標（agentTool、mcpTool�
 
 # 存取與授權
 
-七項設定決定誰可以呼叫一個 action：代理、前端、擴充功能、外部 API 呼叫者，或是在沒有人工先核准的情況下沒有任何人可以呼叫。大多數 action 永遠不需要碰這些設定，因為預設值已經符合一般 UI 與代理的使用情境。
+七項設定決定誰可以呼叫一個 action：代理、前端、產生的 UI、外部 API 呼叫者，或是在沒有人工先核准的情況下沒有任何人可以呼叫。大多數 action 永遠不需要碰這些設定，因為預設值已經符合一般 UI 與代理的使用情境。
 
 ### 曝露旗標 {#exposure-flags}
 
 這七個旗標預設都是寬鬆值，其中 `mcpTool` 是繼承 `agentTool` 而來，因此只有在需要收緊特定介面時才需要設定其中一個。下方表格是快速摘要，其後的章節則補充每個旗標各自需要的細節。
 
-| 旗標            | 預設值       | 收緊後的值 → 誰仍然可以呼叫                                                      | 典型用途                                                            |
-| --------------- | ------------ | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `agentTool`     | `true`       | `false` → 僅限 UI、HTTP 與 CLI（對模型、MCP 與 A2A 隱藏）                        | 不該佔用工具位置的僅限 UI 或程式化用途的 action                     |
-| `mcpTool`       | `agentTool`  | `false` → 只有你自己應用程式的代理（對 MCP 與 A2A 隱藏）                         | 需要對端具備應用程式畫面或工作階段的 action                         |
-| `toolCallable`  | `true`       | `false` → 除了沙盒化擴充功能 iframe 橋接以外的一切都仍可呼叫（該橋接會收到 403） | 敏感的帳號或組織變更（刪除帳號、變更成員資格）                      |
-| `publicAgent`   | 關閉（私有） | `{ expose: true }` → 將此 action 加入**公開**的 MCP/A2A/OpenAPI 介面             | 不需要驗證的安全讀取或匯入工具                                      |
-| `needsApproval` | `false`      | `true` → 代理會**暫停**，必須由人工核准該次特定呼叫                              | 具有重大影響的副作用（傳送電子郵件、刷卡扣款、刪除）                |
-| `access`        | 無           | 一項宣告的政策 → 只有具備它所指定角色的呼叫者才能通過，適用於**每一種**介面      | 讀取或變更單一共用資源的 action（編輯表單）                         |
-| `authorize`     | 無           | 一個守衛函式 → 只有它接受的呼叫者才能通過，適用於**每一種**介面                  | 限定角色才能執行的操作（每個應用程式各自的 RBAC、僅限管理員的操作） |
+| 旗標            | 預設值       | 收緊後的值 → 誰仍然可以呼叫                                                 | 典型用途                                                            |
+| --------------- | ------------ | --------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `agentTool`     | `true`       | `false` → 僅限 UI、HTTP 與 CLI（對模型、MCP 與 A2A 隱藏）                   | 不該佔用工具位置的僅限 UI 或程式化用途的 action                     |
+| `mcpTool`       | `agentTool`  | `false` → 只有你自己應用程式的代理（對 MCP 與 A2A 隱藏）                    | 需要對端具備應用程式畫面或工作階段的 action                         |
+| `toolCallable`  | `true`       | `false` → 僅拒絕沙盒中[產生的 UI](/docs/generative-ui) 發出的呼叫（403）    | 敏感的帳號或組織變更（刪除帳號、變更成員資格）                      |
+| `publicAgent`   | 關閉（私有） | `{ expose: true }` → 將此 action 加入**公開**的 MCP/A2A/OpenAPI 介面        | 不需要驗證的安全讀取或匯入工具                                      |
+| `needsApproval` | `false`      | `true` → 代理會**暫停**，必須由人工核准該次特定呼叫                         | 具有重大影響的副作用（傳送電子郵件、刷卡扣款、刪除）                |
+| `access`        | 無           | 一項宣告的政策 → 只有具備它所指定角色的呼叫者才能通過，適用於**每一種**介面 | 讀取或變更單一共用資源的 action（編輯表單）                         |
+| `authorize`     | 無           | 一個守衛函式 → 只有它接受的呼叫者才能通過，適用於**每一種**介面             | 限定角色才能執行的操作（每個應用程式各自的 RBAC、僅限管理員的操作） |
 
-這些旗標彼此獨立，只有一個例外：未宣告的 `mcpTool` 會繼承 `agentTool`。`agentTool` 控制模型能看到什麼，請參閱下方的[對模型隱藏](#agent-tool)。`mcpTool` 會把這一點進一步收斂到只針對外部代理，請參閱下方的[對外部代理隱藏](#mcp-tool)。`toolCallable` 只控制擴充功能 iframe，請參閱下方的[封鎖擴充功能 iframe](#tool-callable)。`publicAgent` 會新增一個選擇加入的公開介面，公開的網頁路由絕不代表工具也會公開曝露，請參閱下方的[曝露給公開代理](#public-agent)。`needsApproval` 會在呼叫已經發出之後、於執行前設下關卡，請參閱下方的[要求人工核准](#needs-approval)。`access` 宣告呼叫者在某個資源上必須具備的角色，適用於每一條分派路徑，且在進入 `run()` 之前檢查，請參閱下方的[要求資源的存取權](#access)。`authorize` 則決定此呼叫者是否完全可以執行此 action，適用於每一條分派路徑，且在進入 `run()` 之前執行，請參閱下方的[依角色限制呼叫者](#authorize)。
+這些旗標彼此獨立，只有一個例外：未宣告的 `mcpTool` 會繼承 `agentTool`。`agentTool` 控制模型能看到什麼，請參閱下方的[對模型隱藏](#agent-tool)。`mcpTool` 會把這一點進一步收斂到只針對外部代理，請參閱下方的[對外部代理隱藏](#mcp-tool)。`toolCallable` 只控制來自產生的 UI 的呼叫，請參閱下方的[封鎖來自產生的 UI 的呼叫](#tool-callable)。`publicAgent` 會新增一個選擇加入的公開介面，公開的網頁路由絕不代表工具也會公開曝露，請參閱下方的[曝露給公開代理](#public-agent)。`needsApproval` 會在呼叫已經發出之後、於執行前設下關卡，請參閱下方的[要求人工核准](#needs-approval)。`access` 宣告呼叫者在某個資源上必須具備的角色，適用於每一條分派路徑，且在進入 `run()` 之前檢查，請參閱下方的[要求資源的存取權](#access)。`authorize` 則決定此呼叫者是否完全可以執行此 action，適用於每一條分派路徑，且在進入 `run()` 之前執行，請參閱下方的[依角色限制呼叫者](#authorize)。
 
 ## 對模型隱藏 {#agent-tool}
 
@@ -79,14 +79,14 @@ export default defineAction({
 
 列在目錄中並不等於擁有權限。外部呼叫者仍然必須通過 OAuth scope 檢查與 `externalAgents` 政策；在不經過模型的直接 A2A 路徑上，還要通過下方的 `publicAgent` 選擇加入。
 
-## 封鎖擴充功能 iframe {#tool-callable}
+## 封鎖來自產生的 UI 的呼叫 {#tool-callable}
 
-擴充功能（[沙盒化 iframe 中的 Alpine.js 迷你應用程式](/docs/extensions)）會透過 `appAction(name, params)` 呼叫 action，並以檢視者自己的權限、密鑰與 SQL 範圍執行。對於敏感操作來說，預設情況下這信任程度過高。設定 `toolCallable: false` 可以讓擴充功能橋接回傳 403，同時保留此 action 仍可從 UI、代理、CLI、MCP 與 A2A 呼叫：
+[產生的 UI](/docs/generative-ui) 在沙盒 iframe 中執行，透過 `appAction(name, params)` 以檢視者自己的權限、密鑰和 SQL 範圍呼叫動作。對敏感操作來說，預設權限過大。`toolCallable: false` 會向 iframe 回傳 403，UI、代理、CLI、MCP 和 A2A 仍可呼叫該動作。
 
 ```ts
 export default defineAction({
   description: "Delete the current user's account.",
-  toolCallable: false, // never callable from an extension iframe
+  toolCallable: false, // never callable from generated UI
   schema: z.object({ confirm: z.literal("yes") }),
   run: async () => {
     /* ... */
@@ -446,5 +446,5 @@ export default defineAction({
 - [**執行情境**](/docs/actions-run-context) — 這些檢查所讀取的 `ctx` 引數
 - [**郵件範本**](/docs/template-mail) — `send-email` 是 `needsApproval` 的參考範例
 - [**稽核記錄**](/docs/audit-log) — 自動記錄誰變更了什麼的紀錄
-- [**安全性**](/docs/security) — `accessFilter`/`assertAccess`，以及擴充功能 iframe 的信任邊界
+- [**安全性**](/docs/security) — `accessFilter`/`assertAccess` 與資料範圍設定
 - [**分享**](/docs/sharing) — 這些輔助函式所支援的框架分享系統

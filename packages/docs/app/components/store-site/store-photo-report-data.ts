@@ -5,9 +5,13 @@ import { relatedFeatures } from "./store-related-features";
 // Support can be verified from first-party references. Hands-on checks are identified separately.
 export const evidenceUrl =
   "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/README.md";
-const photoEditing = evidenceUrl.replace(
+const macPsdResults = evidenceUrl.replace(
   "/README.md",
-  "/photocraft/editing/README.md",
+  "/psd-import/mac-apps/README.md",
+);
+const posterType = evidenceUrl.replace(
+  "/README.md",
+  "/fieldwork/visual/template-edits.md#type-on-the-riviera-poster",
 );
 const adobe = "https://helpx.adobe.com/photoshop/desktop/";
 const pinned =
@@ -89,8 +93,11 @@ const reports: Partial<Record<string, Report>> = {
         "Layer masks",
         "verified",
         "verified",
-        "Masks let you hide part of a layer without erasing it. In a saved PhotoCraft project you can keep refining the mask while the original image stays intact.",
-        photo + "#L119-L125",
+        "In PhotoCraft’s Mac app, we reopened a project and painted on the same mask again. The original image stayed intact.",
+        evidenceUrl.replace(
+          "/README.md",
+          "/fieldwork/visual/README.md#painting-on-a-saved-photocraft-mask",
+        ),
         adobe + "create-masks/layer-masks/edit-and-refine-layer-masks.html",
       ],
       [
@@ -98,8 +105,8 @@ const reports: Partial<Record<string, Report>> = {
         "Curves adjustment layers",
         "verified",
         "verified",
-        "A Curves adjustment we added in PhotoCraft’s web version stayed separate from the image in both editors. We haven’t checked how precisely a custom curve carries over.",
-        photo + "#L103-L105",
+        "In PhotoCraft’s Mac app, our Curves sample looked almost identical to Photoshop’s original. When Photoshop reopened the saved copy, the pictures matched pixel for pixel.",
+        macPsdResults + "#results",
         adobe +
           "adjust-color/color-corrections/apply-color-adjustments-with-adjustments-panel.html",
       ],
@@ -108,8 +115,8 @@ const reports: Partial<Record<string, Report>> = {
         "Editable filters",
         "verified",
         "verified",
-        "Gaussian Blur stayed adjustable in PhotoCraft. Photoshop recognized the Smart Filter with the same radius.",
-        photo,
+        "PhotoCraft’s guide says you can change, hide or reorder filters applied to a Smart Object.",
+        photo + "#L151-L154",
         adjustments,
       ],
       [
@@ -117,7 +124,7 @@ const reports: Partial<Record<string, Report>> = {
         "Compare edits",
         "verified",
         "verified",
-        "Toggle Last State switches between edits in PhotoCraft. Photoshop lets you revisit snapshots in the History panel.",
+        "PhotoCraft’s guide lists Toggle Last State for switching between edits. Photoshop lets you revisit snapshots in the History panel.",
         photo + "#L167",
         adobe +
           "get-started/set-up-toolbars-panels/history-panel-overview.html",
@@ -138,9 +145,9 @@ const reports: Partial<Record<string, Report>> = {
         "Text and masks in saved PSDs",
         "partial",
         "verified",
-        "Text we added in PhotoCraft’s web version stayed editable in Photoshop, even after replacing a missing font. Blank masks stayed linked and enabled. We haven’t checked whether fine painted edges survive a PSD handoff.",
-        photoEditing,
-        photoEditing + "#photoshop-handoff",
+        "We changed Nice to Lyon in PhotoCraft’s Mac app. The city name stayed editable in Photoshop. We haven’t checked whether a painted mask stays editable there.",
+        posterType,
+        posterType,
       ],
       [
         "actions",
@@ -276,7 +283,7 @@ export function featureReport(
   if (own) return own.grid;
   const editing =
     slug === "photoshop"
-      ? ["masks", "curves", "smart-filters", "history"]
+      ? ["masks", "curves"]
       : ["layout", "components", "inspection"];
   const pair = reports[slug];
   if (!pair) return groupReport(slug);
@@ -302,26 +309,19 @@ export function featureReport(
               : note + " " + extra,
         sources:
           id === "open-psd"
-            ? ["psd-import/mac-apps", "psd-import", "psd-import/mac-apps"].map(
-                (dir) =>
-                  evidenceUrl.replace("/README.md", "/" + dir + "/README.md"),
-              )
+            ? [macPsdResults, macPsdResults + "#how-we-ran-it", macPsdResults]
             : id === "fig"
               ? ["fig-files", "storefront/figma", "fig-files"].map((dir) =>
                   evidenceUrl.replace("/README.md", "/" + dir + "/README.md"),
                 )
               : [
-                  ...(editing.includes(id)
-                    ? [
-                        slug === "photoshop"
-                          ? photoEditing
-                          : evidenceUrl.replace(
-                              "/README.md",
-                              "/figcraft/editing/README.md",
-                            ),
-                        b,
-                      ]
-                    : [a, b]),
+                  slug === "figma" && editing.includes(id)
+                    ? evidenceUrl.replace(
+                        "/README.md",
+                        "/figcraft/editing/README.md",
+                      )
+                    : a,
+                  b,
                   source,
                 ],
         ...(mod ? { mod } : {}),

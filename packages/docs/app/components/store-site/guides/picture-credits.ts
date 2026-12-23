@@ -1,0 +1,385 @@
+// i18n-raw-literal-disable-file: Picture credits for English guides.
+import { publisherScreens } from "../store-interface-sources";
+
+type Credit = {
+  maker: string;
+  href: string;
+  prefix: string;
+  suffix?: string;
+  lightBackground?: boolean;
+};
+
+// The same file can appear in an opening window, a gallery and a comparison.
+const credits = new Map<string, Credit>();
+function illustration(maker: string, href: string, ...pictures: string[]) {
+  for (const picture of pictures)
+    credits.set(picture, { prefix: "Illustration: ", maker, href });
+}
+function credit(maker: string, href: string, ...pictures: string[]) {
+  for (const picture of pictures)
+    credits.set(picture, { prefix: "Picture: ", maker, href });
+}
+
+credit(
+  "Ableton",
+  "https://www.ableton.com/en/press/",
+  "/store-preview/guides/ableton-live/ableton-live-main.webp",
+);
+credit(
+  "Adobe",
+  "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/home",
+  "/store-preview/guides/substance-3d-designer/stone-designer.webp",
+);
+credit(
+  "Adobe",
+  "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/home",
+  "/store-preview/guides/substance-3d-painter/paint-machine-painter.webp",
+);
+credit(
+  "Adobe",
+  "https://www.adobe.com/products/photoshop-lightroom.html",
+  "/store-preview/guides/lightroom/anywhere-lightroom.webp",
+  "/store-preview/guides/lightroom/culling-lightroom.webp",
+);
+credit(
+  "Amplitude",
+  "https://amplitude.com/session-replay",
+  "/store-preview/guides/posthog/replay-amplitude.webp",
+);
+credit(
+  "Amplitude",
+  "https://amplitude.com/web-analytics",
+  "/store-preview/guides/posthog/funnel-amplitude.webp",
+);
+credit(
+  "Anthropic",
+  "https://claude.com/resources/articles/preview-review-and-merge-with-claude-code",
+  "/store-preview/guides/opencode-review/claude-code-review.webp",
+);
+credit(
+  "Anthropic",
+  "https://code.claude.com/docs/en/agent-view",
+  "/store-preview/guides/claude-code/claude-code-sessions.webp",
+);
+credit(
+  "Anthropic",
+  "https://code.claude.com/docs/en/vs-code",
+  "/store-preview/guides/claude-code/claude-code-editor.webp",
+);
+credit(
+  "ArmorPaint (ArmorTools)",
+  "https://armorpaint.org/",
+  "/store-preview/guides/substance-3d-painter/dragon-ship-armorpaint.webp",
+  "/store-preview/guides/substance-3d-painter/pilot-suit-armorpaint.webp",
+);
+credit(
+  "Autodesk",
+  "https://help.autodesk.com/cloudhelp/2027/ENU/AutoCAD-MAC-WhatsNew/files/GUID-81FF4C76-6077-4D2B-9081-250BDBEA645D.htm",
+  "/store-preview/guides/autocad/office-plan-autocad.webp",
+);
+credit(
+  "Avid",
+  "https://resources.avid.com/SupportFiles/Sibelius/2025.10/Whats_New_in_Sibelius.pdf",
+  "/store-preview/guides/sibelius-alternatives/sibelius-ultimate-main.webp",
+);
+credit(
+  "CapCut",
+  "https://www.capcut.com/",
+  "/store-preview/guides/capcut/captions-capcut-by-capcut.webp",
+);
+credit(
+  "Conductor",
+  "https://www.conductor.build/",
+  "/store-preview/guides/conductor/conductor-workspace.webp",
+);
+credit(
+  "Conductor",
+  "https://www.conductor.build/changelog",
+  "/store-preview/guides/conductor/conductor-artifact.webp",
+);
+credit(
+  "Cursor (Anysphere)",
+  "https://cursor.com/blog/cursor-3",
+  "/store-preview/guides/cursor/c-cur-changes.webp",
+  "/store-preview/guides/zed-review/cursor-agents.webp",
+);
+credit(
+  "Cursor (Anysphere)",
+  "https://cursor.com/changelog/2-3",
+  "/store-preview/guides/cursor/c-cur-editor.webp",
+);
+credit(
+  "Cursor (Anysphere)",
+  "https://cursor.com/changelog/3-0",
+  "/store-preview/guides/cursor/c-cur-main.webp",
+);
+credit(
+  "Dassault Systèmes",
+  "https://blogs.solidworks.com/products/solidworks/whats-new-in-solidworks-2026-design",
+  "/store-preview/guides/solidworks/control-panel-solidworks.webp",
+  "/store-preview/guides/solidworks/wiring-solidworks.webp",
+);
+credit(
+  "Dropbox",
+  "https://learn.dropbox.com/video-library/add-dropbox-to-file-explorer",
+  "/store-preview/guides/dropbox/dropbox-files.webp",
+);
+credit(
+  "Dropbox",
+  "https://learn.dropbox.com/video-library/make-dropbox-files-available-offline",
+  "/store-preview/guides/dropbox/dropbox-online-only.webp",
+);
+illustration(
+  "Dropbox",
+  "https://www.dropbox.com/desktop",
+  "/store-preview/guides/dropbox/dropbox-menu.webp",
+);
+illustration(
+  "Dropbox",
+  "https://www.dropbox.com/features/sync",
+  "/store-preview/guides/dropbox/dropbox-restore.webp",
+);
+illustration(
+  "Google",
+  "https://workspace.google.com/products/docs/",
+  "/store-preview/guides/google-docs/assign-comment-google-docs.webp",
+  "/store-preview/guides/google-docs/editor-google-docs.webp",
+  "/store-preview/guides/google-docs/sharing-google-docs.webp",
+  "/store-preview/guides/google-docs/version-history-google-docs.webp",
+  "/store-preview/guides/google-docs/working-together-google-docs.webp",
+);
+illustration(
+  "Google",
+  "https://workspace.google.com/products/gmail/",
+  "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",
+);
+illustration(
+  "Google",
+  "https://workspace.google.com/resources/appointment-scheduling/",
+  "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-schedule-by-google.webp",
+  "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",
+  "/store-preview/guides/google-calendar-alternatives/google-calendar-conflict-check-by-google.webp",
+);
+credit(
+  "Google",
+  "https://www.google.com/photos/about/",
+  "/store-preview/guides/google-photos/documents-google-photos.webp",
+  "/store-preview/guides/google-photos/home-google-photos.webp",
+  "/store-preview/guides/google-photos/phone-google-photos.webp",
+);
+credit(
+  "Immich",
+  "https://immich.app/",
+  "/store-preview/guides/immich/faces-immich.webp",
+  "/store-preview/guides/immich/phone-backup-immich.webp",
+);
+credit(
+  "Manus",
+  "https://manus.im/blog/introducing-manus-flex",
+  "/store-preview/guides/manus/manus-models.webp",
+);
+credit(
+  "Manus",
+  "https://manus.im/docs/automations",
+  "/store-preview/guides/manus/manus-schedule.webp",
+);
+credit(
+  "Manus",
+  "https://manus.im/docs/features/skills",
+  "/store-preview/guides/manus/manus-skills.webp",
+);
+credit(
+  "Manus",
+  "https://manus.im/docs/features/video-editor",
+  "/store-preview/guides/manus/manus-result.webp",
+);
+credit(
+  "Microsoft",
+  "https://www.microsoft.com/en-us/microsoft-365/onenote/",
+  "/store-preview/guides/onenote/official-onenote.webp",
+  "/store-preview/interfaces/notesui-onenote.webp",
+);
+credit(
+  "Microsoft",
+  "https://www.microsoft.com/en-us/microsoft-365/outlook/",
+  "/store-preview/interfaces/notesui-outlook.webp",
+);
+credit(
+  "Microsoft",
+  "https://www.microsoft.com/en-us/microsoft-365/word",
+  "/store-preview/guides/onlyoffice/comments-microsoft-word.webp",
+  "/store-preview/guides/word/comments-microsoft-word.webp",
+  "/store-preview/guides/word/editor-microsoft-word.webp",
+  "/store-preview/guides/word/table-microsoft-word.webp",
+);
+credit(
+  "Notion Labs",
+  "https://notion.notion.site/Media-Kit-205535b1d9c4440497a3d7a2ac096286",
+  "/store-preview/guides/notion/official-notion.webp",
+);
+credit(
+  "Open Slide",
+  "https://github.com/open-slide/open-slide#readme",
+  "/store-preview/guides/openslide-review/agent-openslide.webp",
+);
+credit(
+  "OpenAI",
+  "https://openai.com/chatgpt/",
+  "/store-preview/guides/chatgpt/chatgpt-images.webp",
+  "/store-preview/guides/chatgpt/chatgpt-photo.webp",
+);
+credit(
+  "OpenClaw",
+  "https://openclaw.ai/",
+  "/store-preview/guides/manus/openclaw-chat.webp",
+  "/store-preview/guides/manus/openclaw-trip.webp",
+);
+credit(
+  "OpenCode (Anomaly)",
+  "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
+  "/store-preview/guides/claude-code/opencode-desktop.webp",
+);
+credit(
+  "OpenCode (Anomaly)",
+  "https://opencode.ai/desktop",
+  "/store-preview/guides/opencode-review/opencode-agents.webp",
+);
+credit(
+  "T3 Tools",
+  "https://t3.codes/",
+  "/store-preview/guides/conductor/t3-tablet.webp",
+  "/store-preview/guides/conductor/t3-thread.webp",
+);
+credit(
+  "The Browser Company",
+  "https://arc.net/",
+  "/store-preview/guides/arc/arc-library.webp",
+);
+for (const picture of [
+  "/store-preview/guides/graphviz-review/inspector-omnigraffle.webp",
+  "/store-preview/guides/graphviz-review/process-omnigraffle.webp",
+  "/store-preview/guides/omnigraffle-alternatives/inspector-omnigraffle.webp",
+  "/store-preview/guides/omnigraffle-alternatives/process-omnigraffle.webp",
+  "/store-preview/guides/omnigraffle-alternatives/wireframe-omnigraffle.webp",
+]) {
+  credits.set(picture, {
+    prefix: "Image courtesy of ",
+    maker: "the Omni Group",
+    href: "https://www.omnigroup.com/omnigraffle",
+    suffix: ".",
+  });
+}
+credit(
+  "Zed Industries",
+  "https://zed.dev/blog/parallel-agents",
+  "/store-preview/guides/cursor/c-zed-agent.webp",
+  "/store-preview/guides/zed-review/zed-agents.webp",
+);
+
+credit(
+  "CapCut",
+  "https://www.capcut.com/",
+  "/store-preview/guides/capcut/editor-capcut-by-capcut.webp",
+);
+credit(
+  "Apple",
+  "https://www.apple.com/final-cut-pro/",
+  "/store-preview/guides/final-cut-pro/search-final-cut-pro.webp",
+);
+credit(
+  "OpenCode (Anomaly)",
+  "https://opencode.ai/",
+  "/store-preview/guides/claude-code/opencode-session.webp",
+  "/store-preview/guides/opencode-review/opencode-model.webp",
+  "/store-preview/guides/opencode-review/opencode-changes.webp",
+);
+
+credits.set("/store-preview/guides/pixelmator/butterfly-pixelmator.png", {
+  prefix: "Photo: ",
+  maker: "Wilfredo Rodríguez (CC0)",
+  href: "https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg",
+});
+
+credit(
+  "Typora",
+  "https://typora.io/",
+  "/store-preview/guides/typora/official-typora.webp",
+  "/store-preview/interfaces/notesui-typora.webp",
+);
+credit(
+  "MarkText",
+  "https://github.com/marktext/marktext",
+  "/store-preview/guides/typora/table-marktext.webp",
+);
+credit(
+  "Compositor",
+  "https://github.com/robbietilton/Compositor#readme",
+  "/store-preview/samples/compositor-portrait.webp",
+);
+credit(
+  "T3 Tools",
+  "https://github.com/pingdotgg/t3code",
+  "/store-preview/guides/conductor/t3-phone.webp",
+);
+credit(
+  "MailCraft contributors",
+  "https://github.com/UCSLabs/mailcraft",
+  "/store-preview/guides/outlook-alternatives/mailcraft-inbox.webp",
+  "/store-preview/guides/outlook-alternatives/mailcraft-import-pst.webp",
+  "/store-preview/guides/outlook-alternatives/mailcraft-calendar-week.webp",
+);
+credit(
+  "ArtCraft",
+  "https://github.com/storytold/texturecraft/tree/v0.7.4/docs/images",
+  "/store-preview/guides/texturecraft-review/workspace-texturecraft.webp",
+);
+credit(
+  "ComfyUI",
+  "https://docs.comfy.org/",
+  "/store-preview/apps/comfyui.webp",
+);
+credit(
+  "Warp",
+  "https://docs.warp.dev/terminal/blocks/",
+  "/store-preview/guides/warp/warp-blocks.webp",
+);
+credit(
+  "Warp",
+  "https://docs.warp.dev/terminal/editor/",
+  "/store-preview/guides/warp/warp-editor.webp",
+);
+
+credit(
+  "Pitch",
+  "https://pitch.com/",
+  "/store-preview/interfaces/notesui-pitch.webp",
+);
+credit(
+  "Microsoft",
+  "https://code.visualstudio.com/",
+  "/store-preview/interfaces/devui-vs-code.png",
+);
+
+for (const picture of Object.values(publisherScreens)) {
+  if (picture && !credits.has(picture.src)) {
+    credit(picture.maker, picture.source, picture.src);
+  }
+}
+
+for (const file of ["notes-checklist-photo.png", "notes-tags-photo.png"]) {
+  credits.set("/store-preview/guides/apple-notes/" + file, {
+    prefix: "Photo: ",
+    maker: "Carol M. Highsmith Archive, Library of Congress",
+    href: "https://www.loc.gov/item/2013632217/",
+    lightBackground: true,
+  });
+}
+
+credits.set("/store-preview/guides/designcraft/coastal-light.png", {
+  prefix: "Photo: ",
+  maker: "Carol M. Highsmith Archive, Library of Congress",
+  href: "https://www.loc.gov/item/2011630359/",
+  suffix: ". Cropped.",
+});
+
+export const pictureCredit = (src: string) => credits.get(src);

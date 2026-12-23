@@ -16,13 +16,13 @@ export const premierePro: GuideData = {
           "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/gaps.md?plain=1#L55",
           "https://github.com/mltframework/mlt/blob/2a51ed9cca0b7edca5f1c34749bad67b76b0051a/src/modules/core/loader.dict",
         ],
-        note: "We found no documented way to open a Premiere project file in the current releases of these three. The three Premiere Pro projects we tried didn’t open in Shotcut, and its code has no importer for them. FilmCraft’s makers describe partial import in later test builds. We haven’t tried it.",
+        note: "We found no documented way to open a Premiere project file in the current releases of these three. The three Premiere Pro projects we tried on Linux didn’t open in Shotcut, and its code has no importer for them. FilmCraft’s makers describe partial import in later test builds. We haven’t tried it.",
       },
       {
         id: "exchange",
         name: "Timelines to and from other editors",
-        values: ["verified", "verified", "verified", "partial"],
-        note: "Premiere opened an XML file made outside Premiere, and its own AAF and OpenTimelineIO exports. Both exports lost color, and AAF also lost titles and changed the picture shape. FilmCraft opened one Kdenlive OpenTimelineIO export, but the titles and color were missing. We haven’t tried the reverse direction or exchanged a timeline with Premiere. Shotcut documents EDL export for a basic list of cuts.",
+        values: ["verified", "verified", "partial", "partial"],
+        note: "Premiere opened an XML file made outside Premiere, and its own AAF and OpenTimelineIO exports. Both exports lost color, and AAF also lost titles and changed the picture shape. None of the 12 timelines we exported from Premiere opened correctly in FilmCraft’s web edition. It opened them but couldn’t link their clips. Separately, FilmCraft’s command-line tool opened one Kdenlive OpenTimelineIO export. The tool reported missing titles, and Kdenlive left out the color adjustments. Shotcut documents EDL export for a basic list of cuts.",
         sources: [
           "https://developer.adobe.com/premiere/uxp/ppro-reference/classes/projectconverter",
           "https://docs.kdenlive.org/en/user_interface/menu/file_menu.html",
@@ -157,10 +157,10 @@ export const premierePro: GuideData = {
         sources: [
           "https://blog.frame.io/2023/10/16/premiere-pro-text-based-editing/",
           "https://docs.kdenlive.org/en/effects_and_filters/subtitles.html",
-          "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L172",
+          "#scoring",
           "https://forum.shotcut.org/t/view-subtitles/45312",
         ],
-        note: "We imported and exported subtitles in Premiere and FilmCraft’s standalone Mac app. The pictures show the film’s own subtitles.",
+        note: "We imported and exported subtitles in Premiere. A script imported two captions into FilmCraft 0.21.1’s web edition and saved both in a new SRT file. The pictures show the film’s own subtitles.",
       },
       {
         id: "color",
@@ -191,7 +191,7 @@ export const premierePro: GuideData = {
   feedback: [
     {
       name: "Premiere Pro",
-      love: "Editors value **working across Adobe apps** and using lighter copies of high-resolution footage while cutting.",
+      love: "Editors value **working across Adobe apps**. One person says lighter copies of footage are essential for editing at high resolutions.",
       miss: "One editor switched because Premiere was **unstable** and reported losing work less often in Kdenlive.",
       quotes: [
         {
@@ -245,7 +245,7 @@ export const premierePro: GuideData = {
     },
     {
       name: "FilmCraft",
-      love: "One editor finished a group video with **controls that felt familiar from Premiere**.",
+      love: "One editor says they’ve had **no issues** editing video with it.",
       quotes: [
         {
           text: "I've been using filmcraft for video editing and I've had no issues",
@@ -288,7 +288,7 @@ export const premierePro: GuideData = {
     },
   ],
   method:
-    "We opened the same script-built edits on a Mac in Premiere Pro 27.0.1, Kdenlive 26.12, FilmCraft 0.21.1 and Shotcut 26.11.15. The pictures use the film’s own subtitles. We tried speech transcription, SRT files, color controls, keyframes and a single-frame mask in Premiere, color controls in Kdenlive and SRT editing and export in the standalone FilmCraft Mac app. We checked the other features in menus and documentation. In FilmCraft and Shotcut we saw the scopes and read about the color wheels.\n\nPremiere imported a script-made XML file and reopened its own AAF and OpenTimelineIO exports. We used FilmCraft’s command-line tool to open one short film exported from Kdenlive as OpenTimelineIO. It reported missing titles and treated three unrecognized transitions as crossfades. Kdenlive had left the color adjustments out of the file. Separately, we used the same tool to export one FilmCraft edit as XML and AAF and reopen both files. No Premiere sequence has made the trip to another editor and back, and we haven’t tried opening one in Kdenlive. Premiere sets the standard for its own project format, so its A is unmeasured. We have no comparable timings.\n\nDevelopment counts the share of full months with a public release since launch, up to the last 12. FilmCraft’s first full month was November 2026. We couldn’t verify enough months for Premiere. Kdenlive has no chart of code changes, because the public copy we read on GitHub is a mirror.",
+    "We opened the same script-built edits on a Mac in Premiere Pro 27.0.1, Kdenlive 26.12, the standalone FilmCraft 0.21.1 Mac app and Shotcut 26.11.15. The pictures use the film’s own subtitles. We tried speech transcription, SRT files, color controls, keyframes and a single-frame mask in Premiere, color controls in Kdenlive and SRT editing and export in the standalone FilmCraft Mac app. Get installs FilmCraft 0.21.1’s web edition. We ran it in Chrome on a Mac outside the desktop app. We planned 20 different timelines using public video clips and built them with a script. In an order we’d set beforehand, we exported timelines from Premiere Pro and tested the first 12 in FilmCraft. They aren’t projects downloaded from other people. None of the 12 opened correctly in FilmCraft’s web edition: the timelines opened but their clips stayed missing, even after we used FilmCraft’s Locate command to find them. You can replace a missing shot by hand, one at a time. FilmCraft has two commands for that, and From Bin started the third shot of one project at the clip’s start instead of 16 seconds, while Match Frame got all four shots right after we set each position by hand. We gave FilmCraft half a point for timeline exchange. In our scripted check on a Mac, we imported an eight-second OpenTimelineIO file we made ourselves. FilmCraft kept the cut at four seconds but couldn’t link the two clips, even when we loaded them first. We didn’t test a round trip to Premiere in this check. That half point, instead of a full point, dropped FilmCraft’s Features grade here from B to C. A script imported two SRT captions, saved them as a separate file and burned them into MP4 and MOV exports. We checked the words and sound at two and seven seconds. We checked the other features in menus and documentation. In FilmCraft and Shotcut we saw the scopes and read about the color wheels.\n\nPremiere imported a script-made XML file and reopened its own AAF and OpenTimelineIO exports. We used FilmCraft’s command-line tool to open one short film exported from Kdenlive as OpenTimelineIO. It reported missing titles and treated three unrecognized transitions as crossfades. Kdenlive had left the color adjustments out of the file. Separately, we used the same tool to export one FilmCraft edit as XML and AAF and reopen both files. Premiere sets the standard for its own project format, so its A is unmeasured. We have no comparable timings.\n\nDevelopment counts the share of full months with a public release since launch, up to the last 12. FilmCraft has fewer than six full months of releases. We couldn’t verify a complete release history for Premiere Pro. Kdenlive has no chart of code changes, because the public copy we read on GitHub is a mirror.",
   takeaway:
     "**Keep Premiere Pro** if a client expects an editable Premiere project back or you still revise graphics in After Effects.\n\n**Choose Kdenlive** for a new interview or documentary you’ll finish yourself. Its manual covers switching camera angles and editing with lighter copies of your footage. Allow time to set up speech recognition.\n\n**Try FilmCraft** if you know Premiere’s layout and make short videos. Check a complete export with your own footage before trusting it with a deadline.\n\n**Choose Shotcut** for a straightforward cut from mixed footage. Its documentation covers combining different frame rates and sizes on one timeline. Plan to deliver a finished video.",
   questions: [

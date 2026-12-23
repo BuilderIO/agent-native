@@ -836,3 +836,25 @@ test("browser flag follows real browser launches, not type-only imports", () => 
   assert.equal(laneNeedsBrowser(lane(["src/cli/recap.spec.ts"]), dirs), true);
   assert.equal(laneNeedsBrowser(lane(["src/cli/add.spec.ts"]), dirs), false);
 });
+
+test("browser flag follows Playwright loaded through createRequire", () => {
+  const editor = "templates/design/app/pages/design-editor";
+  const lane = (file: string) => ({
+    lane: "lane-x",
+    packages: [],
+    packageShards: [{ name: "design", shard: "1/1", tests: [file] }],
+  });
+  const needsBrowser = (file: string) =>
+    laneNeedsBrowser(lane(file), new Map());
+  assert.equal(needsBrowser(`${editor}/portable-style.spec.ts`), true);
+  assert.equal(
+    needsBrowser(
+      "templates/design/app/components/design/bridge/portable-typed-om-capture.spec.ts",
+    ),
+    true,
+  );
+  assert.equal(
+    needsBrowser("scripts/guard-no-cold-setup-in-tests.test.ts"),
+    false,
+  );
+});

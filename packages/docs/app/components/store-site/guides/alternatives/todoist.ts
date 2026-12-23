@@ -3,26 +3,19 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const todoistAlternatives: AlternativesGuide = {
   slug: "todoist",
-  lead: "Todoist is very good at one small thing: you type “call the framer every other Tuesday” and it understands. That’s why people stay for a decade. They start looking around when the free plan runs out of projects, or when a to-do list starts to feel like one more subscription.",
+  lead: "Type “call the framer every other Tuesday” and Todoist turns it into a repeating task. Can **Super Productivity** help you fit that call into a busy day, or would you rather share the project with someone in **Vikunja**?",
   overview:
-    "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja is the one to pick if you share projects with other people. **Both can bring your Todoist tasks across. Neither is as easy to live with on a phone.**",
+    "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja is the one to pick if you share projects with other people. Both offer Todoist importers. **Stay with Todoist if you add tasks on your phone and expect them to be waiting on your computer.**",
   original: {
     intro:
       "Todoist is a to-do list that turns a typed sentence into a task with a date.",
-    slides: [
-      {
-        src: "/store-preview/guides/todoist/official-todoist.webp",
-        alt: "Todoist’s Today view with tasks from three projects in one list",
-        caption: "Todoist, the Today view. This is the maker’s own picture.",
-        source: "https://www.todoist.com/brand-assets/todoist-screenshots.zip",
-      },
-    ],
+    slides: [],
     review: {
       intro:
         "Todoist is a plain list that you type sentences into. Write “water the plants every Friday” and you get a repeating task with the date already set. Its Today view then gathers what’s due from all your projects, so you can ignore everything else until tomorrow.",
       good: [
-        "**Adding a task takes one sentence.** The date, the time and the repeat can all go in the same line, down to “every third Friday”. People name this quick capture as a reason they stay.",
-        "**People trust it to remember.** Some have used Todoist for close to a decade, and several say they’ve stopped worrying that something will slip.",
+        "**Adding a task takes one sentence.** The date, the time and the repeat can all go in the same line, down to “every third Friday”.",
+        "**It remembers for you.** One person says recurring tasks and tasks far in the future are what keep them on Todoist.",
         "**You can say your list out loud.** Todoist’s Ramble mode listens while you talk and splits what you say into separate tasks. The free plan includes ten sessions a month, shared with Todoist’s other capture tool.",
       ],
       bad: [
@@ -38,22 +31,10 @@ export const todoistAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=44864719",
         },
         {
-          kind: "good",
-          text: "My favorite thing about Todoist is that it works and gets out of the way.",
-          source: "App Store (iPhone and iPad), 2026",
-          url: "https://apps.apple.com/us/app/id572688855?see-all=reviews",
-        },
-        {
           kind: "bad",
           text: "I spend a good few hours a week trying to work around the lack of start dates in Todoist haha.",
           source: "Hacker News, 2021",
           url: "https://news.ycombinator.com/item?id=28035376",
-        },
-        {
-          kind: "bad",
-          text: "The subscription basis makes this app very expensive and they do withhold important tools in order to encourage you to pay up.",
-          source: "App Store (Mac), 2021",
-          url: "https://apps.apple.com/us/app/id585829637?see-all=reviews",
         },
       ],
       questions: [
@@ -98,54 +79,32 @@ export const todoistAlternatives: AlternativesGuide = {
     "super-productivity": {
       intro:
         "Super Productivity is a free task list with a timer on every task and a plan for each day.",
-      slides: [
-        {
-          src: "/store-preview/guides/todoist/project-super-productivity.webp",
-          alt: "Super Productivity with the exhibition project and its tasks",
-          caption: "Super Productivity, the exhibition project.",
-        },
-        {
-          src: "/store-preview/guides/todoist/planner-super-productivity.webp",
-          alt: "Super Productivity with four days side by side. Thursday’s bar is red, with 9 hours planned and 8 available",
-          caption:
-            "Super Productivity, planning the week, with Thursday over its limit.",
-        },
-        {
-          src: "/store-preview/guides/todoist/today-super-productivity.webp",
-          alt: "Super Productivity with today’s tasks and a timer running",
-          caption: "Super Productivity, today’s tasks with the timer running.",
-        },
-        {
-          src: "/store-preview/guides/todoist/import-super-productivity.webp",
-          alt: "Super Productivity’s import window with Todoist, TickTick and Microsoft To Do",
-          caption: "Super Productivity, bringing tasks from other apps.",
-        },
-      ],
+      slides: [],
       review: {
         intro:
-          "Super Productivity is a to-do list with a stopwatch in it. You guess how long each task will take, press play when you begin, and it keeps count while you work. By the end of the day you have a record of where your hours went as well as a list of what’s done.",
+          "Super Productivity is a to-do list with a stopwatch in it. You guess how long each task will take, start the timer when you begin, and it keeps count while you work. By the end of the day you have a record of where your hours went as well as a list of what’s done.",
         good: [
-          "**It warns you when a day is too full.** The planner adds up your estimates for each day and turns red once they go past your working hours, so you can move something before the day starts.",
+          "**You can see if the day’s work will fit.** Super Productivity’s guide says the planner adds up your estimates for each day.",
           "**You get all of it for free, with no account.** Repeating tasks, reminders, the timer and focus sessions aren’t held back for a paid plan. There isn’t one.",
-          "**Your Todoist projects can come with you.** Its importer brings in open tasks, subtasks, labels and due dates. You choose which projects to take, and it never changes what’s already in Super Productivity. The importer needs a key from Todoist’s settings and can’t read CSV files.",
+          "**Your Todoist projects can come with you.** Its guide says the importer brings in open tasks, subtasks, labels and due dates. You choose which projects to take, and it never changes what’s already in Super Productivity. The importer needs a key from Todoist’s settings and can’t read CSV files.",
         ],
         bad: [
-          "**Syncing is your job.** You connect each device yourself, through Dropbox, Nextcloud or its own service, which is still a test version. Sync trouble is among the most common complaints, mostly in its bug reports.",
+          "**The Store edition doesn’t sync.** To use the same list on your phone and computer, get the apps from Super Productivity’s site and connect each device to a sync service.",
           "**Moving in flattens some of your order.** Projects that sat inside other projects end up side by side, and subtasks lose their labels.",
-          "**The iPhone app needs you to open it.** A reminder you set on your computer only reaches the iPhone once you’ve opened the app there. One person also says updates cost them notes, so keep a backup.",
+          "**The iPhone app needs you to open it.** A reminder you set on your computer only reaches the iPhone once you’ve opened the app there.",
         ],
         quotes: [
           {
             kind: "good",
-            text: "I’ve paid for Todoist for 10+ years and this app replaces it for me and adds so much more like detailed project notes and time tracking.",
-            source: "App Store, 2026",
-            url: "https://apps.apple.com/us/app/id1482572463?see-all=reviews",
+            text: "It makes tracking my time and planning my day so much easier.",
+            source: "Linux app store, 2026",
+            url: "https://odrs.gnome.org/1.0/reviews/api/app/io.snapcraft.superproductivity-wZo5sef6NuUKCW6DP83fJ6zIZyd5R1sA#674171",
           },
           {
             kind: "bad",
-            text: "Every update breaks basic functions to the point where you're losing notes, losing data, and the app just does not work.",
-            source: "App Store (iPhone and iPad), 2026",
-            url: "https://apps.apple.com/us/app/id1482572463?see-all=reviews",
+            text: "When on focus mode, minimizing the app causes it to crash and hide.",
+            source: "Linux app store, 2026",
+            url: "https://odrs.gnome.org/1.0/reviews/api/app/com.super_productivity.SuperProductivity#674539",
           },
         ],
         questions: [
@@ -202,7 +161,7 @@ export const todoistAlternatives: AlternativesGuide = {
         },
         {
           src: "/store-preview/guides/todoist/timeline-vikunja.webp",
-          alt: "Vikunja with ten exhibition tasks as bars on a timeline from 21 to 30 December",
+          alt: "Vikunja with ten exhibition tasks as bars on a timeline from December 21 to 30",
           caption: "Vikunja, the same tasks on a timeline.",
         },
         {
@@ -215,14 +174,14 @@ export const todoistAlternatives: AlternativesGuide = {
         intro:
           "Vikunja is closer to a small project board than a pocket to-do list. You open a project in your browser and look at the same tasks as a list, cards, a table or bars on a timeline. It runs on a server, either yours or one its makers look after for a monthly fee.",
         good: [
-          "**You can share a project with someone who has no account.** Send them a link, or invite people properly and hand tasks to them.",
-          "**You can still type tasks the way you talk.** Vikunja reads “every 2 weeks” and “next Monday at 10:00” from the task’s name and fills in the details.",
-          "**The free version has no caps.** On your own server, projects, tasks and people are unlimited. A few extras, such as a built-in timer, need a paid add-on that’s still in private testing.",
+          "**You can share a project by link.** Guests don’t need an account. To assign tasks to teammates on Vikunja’s hosted service, choose a Family or Organization plan.",
+          "**You can still type tasks the way you talk.** We typed “every 2 weeks” in one task and “next monday at 10:00” in another. Vikunja set the repeat on the first and the date and time on the second, and picked up the labels and the one priority we typed.",
+          "**You can run it on your own server for free.** On your own server, projects, tasks and people are unlimited. A few extras, such as a built-in timer, need a paid add-on that’s still in private testing.",
         ],
         bad: [
           "**Someone has to keep the server going.** Updates and backups are yours to handle. If you’d rather not, hosting starts at €4 a month for one person and €10 for a household of up to five.",
           "**It isn’t ready for your phone yet.** The Android app is a test version and the iPhone one is still to come. Until then you’d use it in the phone’s browser.",
-          "**Repeating tasks are simpler than Todoist’s.** It can repeat every two weeks or on the 15th of each month. “Every two weeks on Tuesday” and “the first Tuesday of the month” don’t work yet.",
+          "**Repeating tasks are simpler than Todoist’s.** It can repeat every two weeks or on the 15th of each month. “Every two weeks on Tuesday” and “the first Tuesday of the month” don’t work yet. When we typed “every 2 weeks”, Vikunja also set today as the due date.",
         ],
         quotes: [
           {
@@ -241,7 +200,7 @@ export const todoistAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can Vikunja import my Todoist account?",
-            a: "Yes, but on your own server the Todoist option starts switched off. Whoever runs the server has to turn it on using a key from Todoist’s developer site. You can also bring in a CSV file, though check it before you confirm. In a two-task file we typed in Todoist’s layout, it picked the wrong column for the names, and “every Friday” arrived with no date.",
+            a: "Yes, but on your own server the Todoist option starts switched off. Whoever runs the server has to turn it on using a key from Todoist’s developer site. Vikunja’s guide also lists CSV imports. In a two-row CSV we made in Todoist’s layout, Vikunja’s own column choices would have given two untitled tasks without dates, so check the columns before importing. After we set the title and due date columns by hand, both names and the plain date arrived, a label written as @Rooms stayed in the title, and “every Friday” arrived with no date, no repeat and no warning.",
             sources: [
               ["Vikunja’s guide", "https://vikunja.io/docs/config-options/"],
               ["Vikunja’s guide", "https://vikunja.io/help/import-and-export/"],
@@ -254,7 +213,7 @@ export const todoistAlternatives: AlternativesGuide = {
           },
           {
             q: "Will Vikunja remind me when something is due?",
-            a: "Yes, inside Vikunja and by email if you turn that on. You can set as many reminders as you like on a task, such as two days before and again an hour before.",
+            a: "Yes, inside Vikunja and by email if you turn that on and your server can send mail. You can set as many reminders as you like on a task, such as two days before and again an hour before.",
             sources: [
               [
                 "Vikunja’s guide",

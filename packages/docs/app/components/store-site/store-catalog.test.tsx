@@ -11,7 +11,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
 import frFR from "../../i18n/fr-FR";
-import { loader, meta } from "../../routes/apps.store.$slug";
+import { clientLoader, loader, meta } from "../../routes/apps.store.$slug";
 import { AppDetail } from "./store-apps";
 import { STORE_META, storeAppsMeta, storeHubMeta } from "./store-meta";
 import { hasModDetail } from "./store-mod-details";
@@ -41,13 +41,21 @@ function loadApp(slug: string) {
   });
 }
 
+it("navigates to a Store app with local data only", () => {
+  const result = clientLoader({
+    params: { slug: "figcraft" },
+    request: new Request("https://www.agent-native.com/apps/store/figcraft/"),
+  });
+  expect(result).toEqual({ app: expect.objectContaining({ id: "figcraft" }) });
+});
+
 it("publishes a matching app identity and Markdown link only for listed apps", () => {
   const result = loadApp("figcraft");
   if (!("app" in result)) throw new Error("Missing Store detail");
-  const { app } = result;
+  const { app, card } = result;
   function tags(slug: string) {
     return meta({
-      loaderData: { app: { ...app, id: slug } },
+      loaderData: { ...(card && { card }), app: { ...app, id: slug } },
       matches: [],
       params: { slug },
       location: {

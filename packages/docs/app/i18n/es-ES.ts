@@ -147,6 +147,10 @@ const esES = {
       "Pulsa ⌘S, elige una carpeta y confirma con Guardar. Si cancelas, vuelve a pulsar ⌘S. Cierra el archivo y comprueba el dibujo con File → Open.",
   },
   store: {
+    clipsChaptersAlt:
+      "El mod «Copy chapters» de Clips muestra los títulos y las horas de inicio de cinco capítulos.",
+    clipsLoopAlt:
+      "El mod «Loop selection» de Clips repite la parte resaltada de la transcripción.",
     cliTitle: "Personaliza una aplicación con tu agente",
     cliBody:
       "Instala la habilidad una vez. Luego pide a tu agente que descargue la aplicación, aplique el mod y abra tu copia.",
@@ -205,14 +209,14 @@ const esES = {
         task: "Resalta parte de un párrafo",
         workflow:
           "Haz doble clic en un cuadro de texto y selecciona solo las palabras que quieres marcar. Elige un color en Highlight. Si cambia la fecha límite, edita la frase en el mismo sitio. Haz clic dentro del resaltado para cambiar su color sin mover el resto del párrafo.",
-        alt: "Viernes al mediodía resaltado en amarillo dentro de un párrafo manuscrito.",
+        alt: "Las palabras before Friday 14 May resaltadas en amarillo en una nota bajo tres fotos de faros.",
         link: "Por qué los usuarios de Excalidraw querían un resaltado por palabra",
       },
       "excalidraw-paste-table": {
         task: "Pega celdas de una hoja de cálculo como tabla",
         workflow:
           "Copia un intervalo con sus encabezados de columna, pégalo en el lienzo y elige Table. Haz doble clic en una celda y pulsa Enter para editar su texto. Puedes mover toda la cuadrícula cuando cambie el plan y seguir actualizando un solo hito después.",
-        alt: "Un diálogo de pegado muestra una vista previa de un cronograma con opciones separadas de Text y Table.",
+        alt: "Un presupuesto de viaje de seis días pegado como tabla junto a fotos de tres faros.",
         detailAlt:
           "La tabla del lanzamiento de mayo pegada en el lienzo de Excalidraw muestra las líneas de trabajo, los responsables, los hitos y el estado de cada una.",
         link: "La petición de la comunidad de Excalidraw de tablas editables",
@@ -220,8 +224,8 @@ const esES = {
       "figcraft-compare-gaps": {
         task: "Mide los espacios entre tarjetas",
         workflow:
-          "Selecciona una fila de capas hermanas o el marco que las rodea y elige View → Compare gaps. Lee las distancias entre tarjetas vecinas. Aquí el espacio central mide 20 píxeles mientras los demás miden 16, así ves exactamente dónde la fila pierde su ritmo.",
-        alt: "Cuatro tarjetas de panel con espacios de 16, 20 y 16 píxeles y la distancia central marcada en rojo.",
+          "Selecciona una fila de capas hermanas o el marco que las rodea y elige View → Compare gaps. Lee las distancias entre tarjetas vecinas. Aquí el último espacio mide 36 píxeles mientras los demás miden 24, así ves exactamente dónde la fila pierde su ritmo.",
+        alt: "Cuatro tarjetas de producto con espacios de 24, 24 y 36 píxeles y la última distancia marcada en rojo.",
       },
       "figcraft-merge-shades": {
         task: "Unifica colores casi idénticos",
@@ -231,19 +235,19 @@ const esES = {
         link: "Cómo los diseñadores de Figma tratan los colores casi idénticos",
       },
       "figcraft-simulate-colorblindness": {
-        task: "Comprueba si las líneas del gráfico se distinguen",
+        task: "Comprueba si los colores del gráfico se distinguen",
         workflow:
-          "Abre View → Color vision y elige Deuteranopia. Sigue cada línea desde la leyenda hasta el punto donde se cruzan las dos líneas. Si pierdes el rastro, prueba un trazo punteado o una etiqueta directa. Vuelve a Normal para comprobar la paleta original.",
-        alt: "Un gráfico de tráfico con la vista previa Deuteranopia y el menú Color vision abierto.",
+          "Abre View → Color vision y elige Deuteranopia. Compara las barras de la izquierda con las de la derecha. Si se parecen demasiado, añade un patrón o una etiqueta directa. Vuelve a Normal para comprobar la paleta original.",
+        alt: "Un gráfico de ingresos diarios con la vista previa Deuteranopia, donde las barras verdes se ven grises.",
         beforeAlt:
-          "El gráfico de tráfico original con líneas rojas y verdes en modo Normal.",
+          "El gráfico original de ingresos diarios en modo Normal, con barras grises antes y verdes después.",
         link: "Herramientas de visión del color usadas por diseñadores de Figma",
       },
       "figcraft-stress-test-text": {
         task: "Prueba las etiquetas de botones antes de traducir",
         workflow:
-          "Selecciona un marco y elige Text → Stress test text. Aparece una copia temporal junto al original con etiquetas aproximadamente un 35% más largas. Compara los dos botones de pago y busca letras cortadas o una segunda línea antes de decidir cuánto espacio dejar.",
-        alt: "Una tarjeta de plan junto a una versión más larga con acentos cuyo texto del botón ya no cabe.",
+          "Selecciona un marco y elige Text → Stress test text. Aparece una copia temporal junto al original con etiquetas aproximadamente un 35% más largas. Compara los dos botones de pedido y busca letras cortadas o una segunda línea antes de decidir cuánto espacio dejar.",
+        alt: "Una pantalla de pedido de café junto a una versión más larga con acentos cuyo título y texto del botón ya no caben.",
         link: "Cómo los equipos de diseño comprueban diseños en varios idiomas",
       },
       "ghostty-toggle-tabs": {
@@ -259,18 +263,18 @@ const esES = {
         task: "Elimina el silencio entre frases vocales",
         workflow:
           "Haz clic con el botón derecho en una región de audio y elige Strip silence. Comprueba los espacios sombreados antes de aplicar la edición. Baja Threshold para conservar una sílaba suave, sube Min gap para conservar una respiración breve y ajusta Fade para suavizar los cortes. Las frases restantes quedan en tiempo con las demás pistas.",
-        alt: "Una forma de onda vocal dividida en seis frases con controles de threshold, gap y fade.",
+        alt: "En openDAW, seis fragmentos de voz principal aparecen sobre las pistas continuas de coros, piano eléctrico, bajo y batería.",
         detailAlt:
-          "En openDAW, seis fragmentos de voz principal aparecen sobre las pistas continuas de coros, piano eléctrico, bajo y batería.",
+          "Una forma de onda vocal dividida en seis frases con controles de threshold, gap y fade.",
         link: "Cómo los usuarios de Ableton cortan pausas de clips grabados",
       },
       "openpencil-merge-shades": {
         task: "Unifica los colores de un conjunto de iconos",
         workflow:
           "Selecciona los marcos de los iconos y elige Edit → Merge shades. OpenPencil compara los rellenos y trazos sólidos visibles y usa el tono más frecuente de cada grupo. Comprueba los contornos sobre los fondos. Si una diferencia sutil era intencional, deshaz la fusión en un paso.",
-        alt: "Seis iconos de navegación seleccionados con fondos gris carbón iguales y trazos blancos.",
+        alt: "Los seis fondos de iconos seleccionados en OpenPencil ahora tienen el mismo relleno gris (#404040).",
         detailAlt:
-          "Los seis fondos de iconos seleccionados en OpenPencil ahora tienen el mismo relleno gris (#404040).",
+          "Seis iconos de navegación seleccionados con fondos gris carbón iguales y trazos blancos.",
         link: "Un debate de Figma sobre limpiar colores similares",
       },
       "openpencil-remap-fonts": {
@@ -308,16 +312,16 @@ const esES = {
           "Abre Download y elige Print handouts. Cada página A4 combina tres miniaturas de diapositiva con ocho líneas pautadas por diapositiva. Guarda primero un PDF para comprobar las etiquetas pequeñas del gráfico y luego imprime copias para la sala. Una última página breve mantiene el mismo espacio para escribir.",
         alt: "Dos páginas de folletos con miniaturas de diapositivas a la izquierda y espacio pautado para notas a la derecha.",
         detailAlt:
-          "La opción «Print handouts» aparece resaltada en el menú de exportación de Open Slide, sobre la presentación «Product Launch Brief».",
+          "La opción «Print handouts» aparece resaltada en el menú de exportación de Open Slide, sobre la presentación «Papercut Zine Fest 2027».",
         link: "Usuarios de PowerPoint sobre dejar espacio para notas manuscritas",
       },
       "pdfcraft-find-blanks": {
         task: "Encuentra los reversos en blanco en un escaneo PDF a doble cara",
         workflow:
           "Elige Edit → Pages → Find blank pages. PDFCraft comprueba el escaneo localmente y selecciona las páginas probablemente en blanco. Revisa las miniaturas seleccionadas en busca de firmas tenues, marcas de lápiz o un párrafo final breve. Deselecciona las páginas que debes conservar antes de borrar el resto juntas.",
-        alt: "El comando Find blank pages en el menú de miniaturas de páginas PDF.",
+        alt: "PDFCraft muestra un pedido de ejemplo junto a una página escaneada en blanco. En el panel de miniaturas están seleccionadas las páginas 2, 4 y 6.",
         detailAlt:
-          "PDFCraft muestra un pedido de ejemplo junto a una página escaneada en blanco. En el panel de miniaturas están seleccionadas las páginas 2, 4 y 6.",
+          "El comando Find blank pages en el menú de miniaturas de páginas PDF.",
         link: "Cómo los usuarios de Acrobat tratan las páginas en blanco en escaneos",
       },
       "photocraft-separate-texture": {
@@ -334,23 +338,20 @@ const esES = {
         workflow:
           "Selecciona las formas y las flechas, haz clic derecho en una forma y elige Tidy diagram. Las ramas quedan alineadas una junto a la otra y las flechas siguen conectadas. Las formas bloqueadas no se mueven. Deshacer restaura la distribución original.",
         beforeAlt:
-          "Las dos ramas están a distintas alturas y Worker queda desplazado a la izquierda.",
-        alt: "Cache y Auth aparecen en paralelo bajo Request. Ambas rutas llevan a Queue y luego a Worker. El recuadro bloqueado sigue a la derecha.",
+          "Las flechas se cruzan entre los recuadros de un diagrama de subida de fotos y algunas pasan por detrás de otros.",
+        alt: "El mismo diagrama en cuatro filas. Las flechas van de arriba abajo sin cruzarse.",
       },
       "svgedit-merge-shades": {
         task: "Unificar colores de relleno casi idénticos en un SVG",
         workflow:
           "Elige Merge shades en el menú de SVG-Edit. Revisa la vista previa y desmarca los rellenos sólidos que quieras mantener separados. Pulsa Merge para aplicar los grupos marcados o Esc para cancelar. Con Deshacer recuperas todos los tonos en un paso.",
-        beforeAlt:
-          "La vista previa agrupa cuatro formas azules, dos verdes y tres rojas.",
-        alt: "SVG-Edit indica que se han combinado los colores de nueve formas. Los rectángulos naranja y azul marino conservan sus colores.",
+        alt: "El cuadro Merge shades de SVG-Edit agrupa los colores similares de un cartel de May Milton.",
       },
       "squoosh-limit-size": {
         task: "Comprime un JPEG para ajustarlo a un límite de 200 KB",
         workflow:
-          "Elige MozJPEG, escribe 200 KB en Limit size y pulsa Fit. En esta foto, la calidad bajó de 75 a 17 y el tamaño pasó de 862 478 a 198 558 bytes. Arrastra el separador sobre el pelaje para comprobar los detalles. Si el archivo supera el límite incluso con la calidad mínima, reduce las dimensiones y vuelve a intentarlo.",
-        beforeAlt: "El JPEG supera los 200 KB con la calidad en 75.",
-        alt: "La misma foto ocupa menos de 200 KB con la calidad en 17.",
+          "Elige MozJPEG, escribe 200 KB en Limit size y pulsa Fit. Arrastra el separador sobre el pelaje para comprobar los detalles. Si el archivo supera el límite incluso con la calidad mínima, reduce las dimensiones y vuelve a intentarlo.",
+        alt: "Squoosh muestra el separador sobre un panda rojo y el campo Limit size.",
       },
       "univer-compare-sheets": {
         task: "Compara dos versiones de una hoja de cálculo",
@@ -528,6 +529,14 @@ const esES = {
       "audacity-tame-sibilance": "Domar la sibilancia",
     },
     modSummaries: {
+      "mailspring-check-recipients":
+        "Para quienes ya tienen Mailspring instalado. Detecta si vas a responder a todo el grupo y cambia al remitente antes de enviar.",
+      "mailspring-palette":
+        "Para quienes ya tienen Mailspring instalado. Escribe una acción y aplícala al mensaje seleccionado.",
+      "mailspring-smart-followups":
+        "Para quienes ya tienen Mailspring instalado. Identifica conversaciones sin respuesta. Con un clic, pospón el aviso o redacta un mensaje de seguimiento.",
+      "mailspring-split-inbox":
+        "Para quienes ya tienen Mailspring instalado. Céntrate en las conversaciones personales y deja los boletines en una vista aparte para leerlos más tarde.",
       "drawdb-copy-join": "Copia el JOIN SQL más corto entre dos tablas.",
       "drawdb-find-unindexed-keys":
         "Encuentra claves externas sin un índice que coincida.",
@@ -706,8 +715,6 @@ const esES = {
       appInfo: "Descarga {{app}} gratis y personalízala con Agent-Native.",
       get: "Obtener en Agent-Native",
       selectMod: "En la ficha de {{app}}, elige «{{name}}» en Mods.",
-      narrationExample:
-        "El detalle muestra el panel Narration por separado, con subtítulos de ejemplo y audio simulado.",
       before: "Antes",
       after: "Después",
       figcraft:
@@ -752,6 +759,8 @@ const esES = {
     demo: "Instala dos mods en FigCraft y pide a Claude una herramienta para editar solo el texto.",
     browseAll: "Ver todas las aplicaciones",
     mods: "Mods gratuitos",
+    framework:
+      "Con el framework de Agent-Native, personas y agentes usan las mismas herramientas y datos para personalizar la aplicación juntos.",
     download: "Descargar para macOS",
     apps: "Aplicaciones",
     intro: "Explora apps gratuitas de código abierto.",
@@ -765,6 +774,7 @@ const esES = {
     all: "Todas las aplicaciones",
     get: "Descargar Agent-Native",
     source: "Ver código fuente",
+    builtWith: "Creada con Agent-Native",
     explore: "Más por descubrir",
     open: "Abrir {{app}}",
     desktop: "Vista previa de escritorio",
@@ -1039,143 +1049,6 @@ const esES = {
     feedbackPlaceholder:
       "Describe qué pasó antes de que apareciera este error de Docs.",
     openGitHubIssue: "Abrir issue en GitHub",
-  },
-  frameworkPage: {
-    metaTitle:
-      "Agent-Native: el framework de React para apps que tu agente también puede usar",
-    title: "El framework de React para apps que tu agente también puede usar",
-    intro:
-      "Escribe una sola vez, en TypeScript, cada cosa que hace tu app. Tus botones, un chat con agente integrado, Claude, ChatGPT y tu terminal ejecutan ese mismo código. El inicio de sesión y la base de datos ya están listos.",
-    start: "Empezar",
-    copyPrompt: "Copiar el prompt para tu agente de código",
-    existingShort: "¿Ya tienes una app de Next.js?",
-    license: "Gratis y de código abierto",
-    actionTitle: "Una acción, seis formas de ejecutarla",
-    actionBody:
-      "Una acción es algo que tu app sabe hacer. Dice quién puede ejecutarla y cuándo hay que preguntar antes a una persona, y eso vale en todos los sitios donde se ejecuta. Elige otra forma para verla.",
-    surfaces: {
-      ui: "UI",
-      chat: "Chat con agente",
-      http: "HTTP API",
-      mcp: "MCP",
-      a2a: "A2A",
-      cli: "CLI",
-    },
-    surfaceTitle: {
-      ui: "Un botón la ejecuta",
-      chat: "El agente de tu app la ejecuta",
-      http: "Cualquier script o servicio puede llamarla",
-      mcp: "Claude, ChatGPT, Codex y Cursor pueden usarla",
-      a2a: "El agente de otra app puede pedirla",
-      cli: "Ejecútala desde tu terminal",
-    },
-    surfaceBody: {
-      ui: "Un hook llama a la acción desde cualquier componente de React. Sus tipos salen del esquema y la tabla se actualiza al terminar.",
-      chat: "Cada app nueva trae un chat con agente, y tus acciones son sus herramientas. Este reembolso supera los 100 $, así que se detiene y te pregunta antes.",
-      http: "Cada acción tiene su propia dirección. Se aplican el mismo esquema y las mismas comprobaciones de inicio de sesión.",
-      mcp: "Conéctalos a tu app cuando esté en línea y elige qué acciones ven. Este reembolso supera los 100 $, así que reciben un enlace donde tú lo apruebas.",
-      a2a: "Un agente lo pide con palabras normales y el agente de tu app averigua qué acción ejecutar.",
-      cli: "Útil para probar y para agentes de código como Claude Code. Si el reembolso supera los 100 $, espera a que una persona lo confirme.",
-    },
-    reply: "Respuesta",
-    toolCall: "Petición de Claude",
-    chatAlt:
-      "Una app de pedidos con una tabla. En el chat de al lado, alguien pide reembolsar 240 $ a Marcus y el agente espera con los botones «Approve» y «Deny».",
-    tableAlt:
-      "Una tabla de pedidos. El hornillo de Priya Shah aparece como reembolsado y los pedidos de abajo tienen botones de reembolso.",
-    includedTitle: "Ya listo en una app nueva",
-    includedBody:
-      "Normalmente añades todo esto por tu cuenta, biblioteca a biblioteca.",
-    included: {
-      chat: "Chat con agente",
-      chatBody:
-        "Las respuestas llegan en directo, los resultados salen en tablas y gráficos, y los pasos delicados esperan tu visto bueno.",
-      screen: "Un agente que ve la página",
-      screenBody:
-        "Sabe en qué página y registro estás, y sus cambios aparecen al momento.",
-      signIn: "Inicio de sesión, equipos y uso compartido",
-      signInBody: "Cuentas, organizaciones, roles y enlaces para compartir.",
-      database: "Una base de datos PostgreSQL",
-      databaseBody:
-        "Funciona en tu ordenador sin instalar nada. Usa una alojada cuando publiques la app.",
-      schedules: "Trabajo que se hace solo",
-      schedulesBody:
-        "Los agentes pueden empezar a una hora fija o cuando pasa algo en tu app.",
-      coding: "Notas para agentes de código",
-      codingBody:
-        "Claude Code, Codex y Cursor pueden leer cómo está hecha tu app antes de cambiarla.",
-    },
-    compareTitle: "¿Agent-Native o Next.js?",
-    compareBody:
-      "Los dos son frameworks full-stack de React. Puedes crear agentes con ambos, pero en Agent-Native esa parte ya viene hecha.",
-    compare: {
-      call: "El código que ejecutan tus botones",
-      callOurs: "Acciones, con hooks de React tipados",
-      callNext: "Server Actions",
-      agents: "El mismo código para agentes, MCP y la terminal",
-      agentsOurs: "Incluido",
-      agentsNext:
-        "Lo añades tú, por ejemplo con el AI SDK y un adaptador de MCP",
-      chat: "Chat con agente en tu app",
-      chatOurs: "Incluido, con aprobaciones y cambios en directo",
-      chatNext: "Lo creas tú",
-      signIn: "Inicio de sesión",
-      signInOurs: "Incluido, con equipos y uso compartido",
-      signInNext: "Añades una biblioteca",
-      database: "Base de datos",
-      databaseOurs: "PostgreSQL, ya configurado",
-      databaseNext: "Eliges una y la conectas",
-      server: "Server Components, herramientas de imágenes y caché",
-      serverOurs: "No incluido",
-      serverNext: "Incluido",
-      age: "Trayectoria",
-      ageOurs: "Nuevo, todavía por debajo de la versión 1.0",
-      ageNext: "Muchos años y una comunidad muy grande",
-    },
-    otherTitle: "Cuándo elegir otra cosa",
-    otherBody:
-      "Elige Astro o Next.js para un blog, documentación o una web de marketing. Elige Next.js si necesitas Server Components o sus herramientas de imágenes y caché, o si un agente no tendría nada útil que hacer en tu app.",
-    existingTitle: "¿Ya tienes una app de Next.js?",
-    existingBody:
-      "Consérvala y añade solo las acciones. Tendrás los hooks, la API HTTP, MCP y la CLI, sin el chat, el inicio de sesión ni los cambios en directo. También funciona con Vite, SvelteKit, Vue y SolidStart.",
-    existingLink: "Añade acciones a tu app",
-    stackTitle: "Hecho con herramientas que ya conoces",
-    stackBody:
-      "Es React y TypeScript de siempre. Tus componentes y paquetes de npm funcionan, y todo el código es tuyo.",
-    stack: {
-      ui: "Páginas e interfaz",
-      server: "Compilación y servidor",
-      data: "Datos",
-      signIn: "Inicio de sesión",
-      model: "El modelo que elijas",
-      modelBody: "Anthropic, OpenAI, Google y más",
-      database: "La base de datos que elijas",
-      databaseBody: "Neon, Supabase, Amazon RDS o cualquier PostgreSQL",
-      host: "El alojamiento que elijas",
-      hostBody: "Vercel, Netlify, Cloudflare, AWS, Docker o Node.js",
-    },
-    builtTitle: "Apps creadas con Agent-Native",
-    builtBody: "Las hicimos con el framework. Abre una y échale un vistazo.",
-    designBody: "Prototipos interactivos con tu agente de IA.",
-    live: "Disponible",
-    early: "Versión temprana",
-    startTitle: "Empieza tu app",
-    startBody:
-      "En unos minutos tendrás una app funcionando en tu ordenador, con inicio de sesión, base de datos y un chat con agente.",
-    withTerminal: "En tu terminal",
-    withTerminalNote: "Necesitas Node.js 22.22 o posterior y pnpm.",
-    withAgent: "O pídeselo a tu agente de código",
-    prompt:
-      "Sigue https://www.agent-native.com/docs/create-with-an-agent/ para crear e iniciar una app de Agent-Native. Después pregúntame qué debe hacer y créala conmigo.",
-    withAgentNote:
-      "Pégalo en Claude Code, Codex, Cursor u otro agente que pueda ejecutar comandos.",
-    linkStart: "Primeros pasos",
-    linkDeploy: "Publícala",
-    copy: "Copiar",
-    otherWays:
-      "¿No quieres crear una? Consigue una app gratuita de código abierto o cambia cómo funciona una con un mod.",
-    browseApps: "Ver apps",
-    browseMods: "Ver mods",
   },
   home: {
     hero: {
@@ -1522,12 +1395,89 @@ const esES = {
     viewAllApps: "Ver todas las aplicaciones",
   },
   homepage: {
+    hero: {
+      title: "El framework para apps que se adaptan a cada usuario",
+      bodyLine1:
+        "Con mods, cada persona puede hacer suya cualquier parte de tu app.",
+      bodyLine2: "Usa tu propio LLM. Despliega donde quieras.",
+      tryAnApp: "Probar una app",
+    },
     install: {
       copyCommand: "Copiar comando de instalación",
+    },
+    mods: {
+      title: "Personaliza lo que quieras con mods",
+      body: "Comparte el código de tu app y cualquiera podrá cambiar su aspecto, reorganizarla y añadir funciones que nunca se te habían ocurrido. Basta con describirle a un agente de IA lo que se quiere, o añadir un mod creado por otra persona. Un mod cambia el código de la propia app, así que se puede modificar cualquier parte.",
+      link: "Cómo crear un mod",
+      original: "La app de calendario original",
+      versions: {
+        family: "Calendario para una familia",
+        freelancer: "Calendario para trabajar por cuenta propia",
+        day: "Calendario para ver un solo día",
+      },
+    },
+    actions: {
+      title: "Una acción impulsa cada superficie",
+      bodyLine1: "Define una capacidad una vez con defineAction().",
+      bodyLine2:
+        "Tu agente, la UI, los clientes HTTP y las integraciones usan el mismo código.",
+      diagramAlt:
+        "Una acción impulsa la UI, MCP, el chat del agente, A2A, HTTP API y CLI",
+    },
+    builtIn: {
+      title: "Todo lo que necesita tu agente",
+      body: "UI, contexto, datos, permisos e infraestructura, ya conectados entre sí.",
+      pillars: {
+        screens: {
+          title: "UI completa",
+          body: "Dale a los usuarios pantallas familiares para explorar, editar y revisar el trabajo.",
+        },
+        agentChat: {
+          title: "Chat de agente integrado",
+          body: "Deja que los usuarios deleguen trabajo, hagan preguntas y revisen resultados en la misma UI.",
+        },
+        sharedState: {
+          title: "Estado de aplicación compartido",
+          body: "El agente sabe qué están viendo, seleccionando y editando los usuarios.",
+        },
+        sharedSql: {
+          title: "Datos compartidos de PostgreSQL",
+          body: "Usuarios y agentes leen y actualizan la misma fuente de verdad.",
+        },
+        skillsMemory: {
+          title: "Habilidades y memoria",
+          body: "Dale a los agentes experiencia reutilizable y contexto persistente.",
+        },
+        automations: {
+          title: "Automatizaciones",
+          body: "Ejecuta trabajo del agente automáticamente según horarios o eventos.",
+        },
+        agentTeams: {
+          title: "Equipos de agentes",
+          body: "Delega trabajo a agentes especializados en el mismo espacio de trabajo o entre agentes conectados.",
+        },
+        auth: {
+          title: "Autenticación y organizaciones",
+          body: "El inicio de sesión, las cuentas de usuario y la membresía de organización están integrados.",
+        },
+        sharing: {
+          title: "Compartir y permisos",
+          body: "Controla quién puede ver, comentar, editar o gestionar lo que se comparte.",
+        },
+      },
+    },
+    stack: {
+      title: "Usa tu propio stack",
+      body: "Agent-Native es TypeScript de código abierto. Elige tu modelo, tu base de datos PostgreSQL y tu hosting, y conserva el código de la aplicación en tu repositorio.",
+      integrations: "Ver todas las integraciones",
     },
     showcase: {
       scrollLeft: "Desplazar apps a la izquierda",
       scrollRight: "Desplazar apps a la derecha",
+    },
+    bottomCta: {
+      title: "Crea tu primera app",
+      body: "El agente y la UI comparten las mismas capacidades. Usa tu propio LLM y despliega donde quieras.",
     },
     footer: {
       tagline: "Tus apps deberían adaptarse a ti.",
@@ -2200,10 +2150,6 @@ const esES = {
       teammatesLine:
         "Tus compañeros pueden ver la misma grabación en el reproductor.",
       teammatesLinkLabel: "Leer la guía para compartir con agentes",
-      seeInActionHeading: "Ve Clips en acción",
-      seeInActionBody:
-        "Mira Clips en uso, desde grabar un flujo de trabajo en el navegador hasta mostrarle a un agente de IA cómo realizar una tarea.",
-      watchClipLabel: "Ver el clip",
       finalCtaHeading: "Pon tu próximo clip a trabajar",
       finalCtaBody:
         "Graba una explicación o lleva un clip compartido a tu agente de IA.",
@@ -3788,7 +3734,7 @@ const esES = {
     workspaceGovernance: "Gobernanza del workspace",
     recurringJobs: "Tareas recurrentes",
     automations: "Automatizaciones",
-    extensions: "Extensiones",
+    modYourApp: "Crear mods para tu propia aplicación",
     dataPrograms: "Programas de datos",
     multiAppWorkspaces: "Workspaces multi-app",
     onboardingApiKeys: "Onboarding y claves API",

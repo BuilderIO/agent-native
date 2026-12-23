@@ -4,7 +4,7 @@ import { benchmarkHref, connections } from "./benchmark-pages";
 import { outsideApp } from "./guides";
 import { storeApps } from "./store-content";
 import { releaseMonths } from "./store-development";
-import { Grade, display, soFarLabel } from "./store-grade";
+import { Grade, display, gradeStatusLabel, soFarLabel } from "./store-grade";
 import { GradeLink } from "./store-grade-preview";
 import {
   benchmarkFields,
@@ -12,6 +12,7 @@ import {
   doesNotApply,
   inTest,
   notCounted,
+  countText,
   notGraded,
   pendingText,
   rankApps,
@@ -34,6 +35,7 @@ const text = {
   heading: "Rankings",
   untested: "Not tested",
   blocked: "Can't test yet",
+  counted: "Not graded",
   started: "In progress",
   adjust: "Score weights",
   reset: "Reset",
@@ -49,8 +51,11 @@ const text = {
   compared: "Compared with ",
   months: "Months with a release",
   open: "See its grades",
+  files:
+    "Some file grades come from small samples. Select a grade to see which files we used.",
 };
 const development = "Development";
+const performance = "Performance";
 /** How many apps the chart has room for. */
 const charted = 12;
 /** The grades that count come first, then the ones beside them. */
@@ -113,15 +118,6 @@ export function Ranking({
   const [weights, setWeights] = useState(defaults);
   const path = useStorePath();
   const result = rankApps(rows, weights);
-  const compared = result.ranked.filter((row) => row.compares);
-  const missing = compared.filter((row) => row.values[1] == null).length;
-  const subject =
-    compared.length === 1
-      ? "The only ranked app that needs a file test"
-      : `${missing} of the ${compared.length} ranked apps that need a file test`;
-  const note = missing
-    ? `${subject} ${missing === 1 ? "doesn't" : "don't"} have a grade for it yet. ${missing === 1 ? "Its score says" : "Their scores say"} “so far” and could change.`
-    : rankingNote(result);
   const unranked = [unrankedNote(result), ...notes].filter(Boolean).join(" ");
   const listed = <T extends RankedApp>(row: T) => {
     const icon =
@@ -134,6 +130,15 @@ export function Ranking({
   const fields = rankingFields(result);
   const columns = everyColumn.filter(({ field }) => fields.includes(field));
   const scored = ranked.filter(({ rank }) => rank !== null);
+  const compared = scored.filter((row) => row.compares);
+  const missing = compared.filter((row) => row.values[1] == null).length;
+  const subject =
+    compared.length === 1
+      ? "The only ranked app that needs a file test"
+      : `${missing} of the ${compared.length} ranked apps that need a file test`;
+  const note = missing
+    ? `${subject} ${missing === 1 ? "doesn't" : "don't"} have a grade for it yet. ${missing === 1 ? "Its score says" : "Their scores say"} “so far” and could change.`
+    : rankingNote(result);
   const top = scored.slice(0, charted);
   const caption = !scored.length
     ? text.none
@@ -319,6 +324,19 @@ export function Ranking({
           </tbody>
         </table>
       )}
+      {[...ranked, ...testing].some(
+        ({ compatibility }) => compatibility?.note,
+      ) && (
+        <p
+          className={
+            rule +
+            " mt-0 mb-0 hidden py-4 text-sm leading-relaxed lg:block " +
+            muted
+          }
+        >
+          {text.files}
+        </p>
+      )}
       {unranked && (
         <p
           className={rule + " mt-0 mb-0 pt-4 text-sm leading-relaxed " + muted}
@@ -352,6 +370,15 @@ function Row({
   /** Its file test could still move it a long way, so it has no score. */
   testing?: boolean;
 }) {
+  const fileStatus = r.reasons?.Compatibility?.status;
+  const missingFileLabel =
+    fileStatus === "Not graded"
+      ? fileStatus
+      : testing
+        ? text.started
+        : r.whyMissing.Compatibility
+          ? text.blocked
+          : text.untested;
   return (
     <tr className="group relative hover:bg-black/5">
       <td className={box + " pe-3 " + muted}>{r.rank ?? "—"}</td>
@@ -431,14 +458,48 @@ function Row({
       </td>
       {columns.map(({ field, i, apart }) => {
         const value = r.values[i] ?? null;
+        const files =
+          field === "Compatibility" && r.compatibility?.note
+            ? r.compatibility
+            : undefined;
         return (
           <td
             key={field}
             className={box + " hidden ps-3 text-end lg:table-cell"}
           >
-            {testing && apart ? null : value !== null ? (
+            {testing && apart ? null : files ? (
+              <GradeLink
+                name={r.app}
+                label={field}
+                href={r.href}
+                go={text.open}
+                side="bottom"
+                className="relative z-10 inline-flex rounded py-1"
+                panel={
+                  <p className={"m-0 text-sm " + muted}>
+                    {[
+                      files.total > 0 &&
+                        `${files.label}: ${files.passed} of ${files.total}.`,
+                      files.detail,
+                      files.note,
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
+                  </p>
+                }
+              >
+                {value === null ? (
+                  <span className={fine}>{text.counted}</span>
+                ) : (
+                  <Grade value={value} />
+                )}
+              </GradeLink>
+            ) : value !== null ? (
               <>
-                <Grade value={value} />
+                <Grade
+                  value={value}
+                  range={field === performance ? r.performanceRange : undefined}
+                />
                 {field === development && (
                   <span className={"block whitespace-nowrap " + fine}>
                     {releaseMonths(r.project)}
@@ -446,15 +507,15 @@ function Row({
                 )}
               </>
             ) : i === 1 && r.compares ? (
+              <span className={fine}>{missingFileLabel}</span>
+            ) : field === development ? (
               <span className={fine}>
-                {testing
-                  ? text.started
-                  : r.whyMissing.Compatibility
-                    ? text.blocked
-                    : text.untested}
+                {gradeStatusLabel(r.project?.status ?? "No public record")}
               </span>
             ) : i === 1 && !r.compares ? (
               <span className={fine}>{doesNotApply}</span>
+            ) : field === "User feedback" && r.feedbackCount ? (
+              <span className={fine}>{countText(r.feedbackCount)}</span>
             ) : (
               <span className={fine}>
                 <span aria-hidden>—</span>

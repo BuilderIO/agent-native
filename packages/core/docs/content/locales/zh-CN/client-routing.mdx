@@ -63,7 +63,7 @@ description: "基于 React Router v8 为代理本机应用提供的文件式路�
 | -------------------------- | ---------------------- | -------------------------------------------------------------------- |
 | `_index.tsx`               | `/`                    | 索引路由                                                             |
 | `dashboard.tsx`            | `/dashboard`           | 简单页面                                                             |
-| `extensions.$id.tsx`       | `/extensions/:id`      | 嵌套在 `extensions.tsx` 的 `<Outlet/>` 中。`$` 是动态参数            |
+| `reports.$id.tsx`          | `/reports/:id`         | 嵌套在 `reports.tsx` 的 `<Outlet/>` 中。`$` 是动态参数               |
 | `dashboard_.$ticketId.tsx` | `/dashboard/:ticketId` | 结尾的 `_` 跳过在 `dashboard.tsx` 下的嵌套，因此这是它自己的独立页面 |
 | `_app.tsx`                 | （无 URL 段）          | 无路径布局。以 `_` 作前缀                                            |
 | `inbox/route.tsx`          | `/inbox`               | 文件夹形式。`route.tsx` 即索引                                       |

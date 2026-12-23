@@ -10,10 +10,4 @@ export const pdfcraftHighlights: ReviewQuote[] = [
     source: "Hacker News, 2026",
     url: "https://news.ycombinator.com/item?id=50065902",
   },
-  {
-    kind: "good",
-    text: "Pdfcraft replaced Acrobat, it can sign, it can stamp, it can do pretty much everything most people need already.",
-    source: "Lemmy, 2026",
-    url: "https://lemmy.world/comment/26723815",
-  },
 ];

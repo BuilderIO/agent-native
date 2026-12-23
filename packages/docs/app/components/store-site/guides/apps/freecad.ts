@@ -22,7 +22,7 @@ export const freecad: AppGuide = {
     ],
     bad: [
       "**Ask for STEP, then check the shape.** FreeCAD refused our SOLIDWORKS valve twice. In a separate scripted check, FreeCAD reported that a motor’s shape was valid but gave it a negative volume when we reopened the STEP copy.",
-      "**Check the part as well as the number.** When we reopened a motor mount we’d changed by hand, the new dimension was still there but a rounded edge had lost its reference. Another older FreeCAD part failed during conversion before we could edit it.",
+      "**Check the part as well as the number.** When we reopened a motor mount we’d changed by hand, the new dimension was still there but a rounded edge had lost its reference. When we opened an older FreeCAD part by hand, the conversion failed before we could edit it.",
       "**Sheet metal took extra setup.** FreeCAD’s Addon Manager couldn’t load its catalog on our machine. We had to install the free SheetMetal add-on and a separate Python package by hand.",
     ],
   },
@@ -166,7 +166,12 @@ export const freecad: AppGuide = {
   takeaway:
     "**We’d switch for new parts we make ourselves.** FreeCAD let us revise the same part, put it on a sheet and see what the cutter would leave behind. Before moving older FreeCAD designs, try changing a dimension and checking every feature that depends on it.\n\n**We’d keep SOLIDWORKS for customers who send native parts back for revisions.** Ask whether a STEP solid is enough. If the next person needs to move a hole by editing your sketch, keep the original design in SOLIDWORKS.",
   feedback:
-    "We used FreeCAD’s window by hand for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats. Seventeen passed geometry checks. We repeated 12 by hand and 11 passed. These overlap. The valve and printer toolhead were separate checks. IGES checks used a script. OBJ, GLB, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation.\n\nCompatibility isn’t graded, because we had no way to run SOLIDWORKS. It needs a Windows computer that we don’t have. Speed isn’t graded either, because we haven’t timed matching jobs. FreeCAD’s user feedback comes from Hacker News and Linux app store reviews. The comments are individual experiences. Development counts months with a public release over the last 12 full months. Last updated December 2026.",
+    "We used FreeCAD 26.3.0 on Linux by hand for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats. Seventeen passed the geometry checks. We repeated 12 of those checks by hand and 11 passed. The valve and printer toolhead were separate checks. A script checked IGES surfaces. OBJ, GLB, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation.\n\nWe checked FreeCAD’s saved copies in FreeCAD itself. Those checks don’t tell us whether SOLIDWORKS would keep the edits. FreeCAD’s user feedback comes from Hacker News and Linux app store reviews. Most of the Linux app store reviews we counted for FreeCAD were positive. Most of the Hacker News comments were negative. Last updated December 2026.",
+  method: [
+    [
+      "SOLIDWORKS sets the standard for its own files, so we didn’t measure its A for compatibility.",
+    ],
+  ],
   original: "solidworks",
   studies: {},
   questions: [
@@ -244,7 +249,7 @@ export const freecad: AppGuide = {
     {
       name: "SOLIDWORKS",
       love: "A carefully built SOLIDWORKS model can follow a single change in a sketch.",
-      miss: "One longtime CAD user described **losing work in a crash** and struggling with file versions.",
+      miss: "One user reports **crashes, lost work** and trouble keeping file versions straight.",
       quotes: [
         {
           text: "Then you just change a value (sketch dimension or global constant), hit rebuild, and everything regenerates fairly reliably.",
@@ -260,8 +265,8 @@ export const freecad: AppGuide = {
     },
     {
       name: "FreeCAD",
-      love: "One user found FreeCAD **easier to use** after the 1.0 update. Another found editing earlier operations more reliable.",
-      miss: "One user preferred working in SOLIDWORKS. Another reported **unexpected crashes** in FreeCAD 1.0.",
+      love: "One user found FreeCAD **easier to use** after the 1.0 update. Another found editing as reliable as in SOLIDWORKS or Onshape.",
+      miss: "One user preferred working in SOLIDWORKS. Another reported **unexpected crashes** in FreeCAD.",
       quotes: [
         {
           text: "It so far has suited all my needs as well as being significantly easier to use than the pre 1.0 versions.",

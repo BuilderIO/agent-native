@@ -16,7 +16,7 @@ import {
 } from "./store-mod-details";
 import { modExample } from "./store-mod-examples";
 import { ModPromoGrid, ModsBrowser } from "./store-mods";
-import { mods } from "./store-mods-data";
+import { modPicture, mods } from "./store-mods-data";
 import { StoreVideo } from "./store-video";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
@@ -36,7 +36,9 @@ function findMod(id: string) {
 function missingFiles(images: string[]) {
   return images.filter(
     (image) =>
-      !existsSync(resolve(import.meta.dirname, "../../../public" + image)),
+      !existsSync(
+        resolve(import.meta.dirname, "../../../public" + image.split("?")[0]),
+      ),
   );
 }
 
@@ -49,7 +51,13 @@ it.each(mods.filter(hasModDetail))(
       </MemoryRouter>,
     );
     const heroes = container.querySelectorAll('article a img[loading="eager"]');
-    expect(heroes).toHaveLength(modDetail(mod)?.before ? 2 : 1);
+    // oracle-change: Merge shades keeps the instructions without a gallery.
+    const bare = mod.id === "svgedit-merge-shades";
+    const pictures = modDetail(mod)?.before ? 2 : 1;
+    expect(heroes).toHaveLength(bare ? 0 : pictures);
+    expect(
+      screen.queryAllByText(/Choose Merge shades from the SVG-Edit menu/),
+    ).toHaveLength(bare ? 1 : 0);
     for (const hero of heroes) {
       expect(hero.getAttribute("decoding")).toBe("async");
       expect(hero.closest("a")?.getAttribute("href")).toBe(
@@ -79,11 +87,51 @@ it.each(mods.filter(hasModDetail))(
         ? "agentnative-app://store/app/" + mod.app
         : "agentnative-app://store/mod/" + mod.id,
     );
-    expect(!!screen.queryByText("store.modDetail.narrationExample")).toBe(
-      mod.id === "hyperframes-linked-narration",
+    // oracle-change: The note about simulated audio is gone. The new pictures show the whole editor with narration files that play.
+    const narration = ["", "-after"].map((step) =>
+      modPicture(`hyperframes-linked-narration${step}`),
     );
+    const shown = [...heroes].map((hero) => hero.getAttribute("src") ?? "");
+    const expected =
+      mod.id === "hyperframes-linked-narration"
+        ? narration
+        : shown.filter((src) => !narration.includes(src));
+    expect(shown).toEqual(expected);
   },
 );
+
+it("plays Darkroom in the main image slot and keeps its poster link separate from pause", () => {
+  const mod = findMod("photocraft-darkroom");
+  const { container } = render(
+    <MemoryRouter>
+      <StoreModDetail mod={mod} />
+    </MemoryRouter>,
+  );
+  const detail = modDetail(mod);
+  assert(detail);
+  const videos = container.querySelectorAll("article video");
+  expect(videos).toHaveLength(1);
+  expect(
+    container.querySelectorAll(`img[src="${detail.screenshot}"]`),
+  ).toHaveLength(1);
+  const player = videos[0]?.parentElement;
+  expect(player?.querySelector("a")?.getAttribute("href")).toBe(
+    detail.screenshot,
+  );
+  expect(player?.querySelector("button")).toBeTruthy();
+  expect(player?.querySelector("a button")).toBeNull();
+  const poster = `img[src="${detail.screenshot}"]`;
+  expect(player?.querySelector(poster)?.getAttribute("loading")).toBe("eager");
+
+  const tile = render(
+    <MemoryRouter>
+      <ModPromoGrid list={[mod]} />
+    </MemoryRouter>,
+  );
+  expect(tile.container.querySelector(poster)?.getAttribute("loading")).toBe(
+    "lazy",
+  );
+});
 
 const galleries = mods.flatMap((mod) => {
   const detail = modDetail(mod);
@@ -159,15 +207,10 @@ it("compares the selected mod and hands its public ID to Desktop", () => {
   expect(screen.getByText(/View → Panels/)).toBeTruthy();
   const shots = () =>
     screen.getAllByRole("img").map((img) => img.getAttribute("src"));
-  const afterShots = [
-    "/store-preview/mods/figcraft-classic-tools-light-after.webp",
-    "/store-preview/mods/figcraft-classic-tools-dark-after.webp",
-  ];
   // oracle-change: Both images are visible together, so tab selection and focus no longer apply.
   expect(shots()).toEqual([
-    "/store-preview/mods/figcraft-classic-tools-light-before.webp",
-    "/store-preview/mods/figcraft-classic-tools-dark-before.webp",
-    ...afterShots,
+    modPicture("figcraft-classic-tools-before"),
+    modPicture("figcraft-classic-tools"),
   ]);
 });
 
@@ -190,16 +233,16 @@ it("keeps unillustrated listings and incomplete comparisons out of search", () =
       if (detail.before) images.push(detail.before.screenshot);
     } else {
       images.push(detail.before);
-      if (detail.otherTheme)
-        images.push(detail.otherTheme.before, detail.otherTheme.screenshot);
     }
     expect(detail.workflow.length).toBeGreaterThan(0);
     expect("id" in detail ? detail.alt : detail.before).toBeTruthy();
     expect(new Set(images).size).toBe(images.length);
     expect(missingFiles(images)).toEqual([]);
     expect(isModIndexable(mod)).toBe(
-      // oracle-change: A verified pair suffices. Every optional theme still needs distinct files.
-      images.length === 1 || (!!detail.verifiedInApp && images.length >= 2),
+      // oracle-change: SVG-Edit still needs verification with its catalog image alone.
+      images.length === 1
+        ? mod.id !== "svgedit-merge-shades"
+        : !!detail.verifiedInApp,
     );
   }
   expect(isModIndexable(findMod("hyperframes-linked-narration"))).toBe(false);
@@ -243,8 +286,8 @@ it("pairs the Classic toolbar close-up with a populated editor", () => {
       image.getAttribute("src"),
     ),
   ).toEqual([
-    "/store-preview/mods/figcraft-classic-tools.webp",
-    "/store-preview/mods/figcraft-classic-tools-light-after.webp",
+    modPicture("figcraft-classic-tools"),
+    modPicture("figcraft-classic-tools"),
   ]);
 });
 
@@ -260,15 +303,9 @@ it("frames feature close-ups within the original Store captures", () => {
     const art = modArtwork(mod);
     if (!art) throw new Error(`Missing artwork for ${mod.id}`);
     const { focus, width, height, screenshot } = art;
-    const closeUps = "closeUps" in focus ? focus.closeUps : undefined;
-    const displayed = closeUps?.after ?? screenshot;
-    expect(container.querySelector(`img[src="${displayed}"]`)).toBeTruthy();
-    const files = closeUps
-      ? [screenshot, closeUps.before, closeUps.after]
-      : [screenshot];
-    expect(missingFiles(files)).toEqual([]);
-    const origins =
-      "after" in focus ? [focus.after, focus.before ?? focus.after] : [];
+    expect(container.querySelector(`img[src="${screenshot}"]`)).toBeTruthy();
+    expect(missingFiles([screenshot])).toEqual([]);
+    const origins = [focus.after, focus.before ?? focus.after];
     for (const [x, y] of origins) {
       expect(x).toBeGreaterThanOrEqual(0);
       expect(y).toBeGreaterThanOrEqual(0);

@@ -1,8 +1,9 @@
-import { readFileSync } from "node:fs";
+import { expect, it, vi } from "vitest";
 
-import { expect, it } from "vitest";
-
+import { cardVersion, fitText } from "../../../scripts/render-social-card";
+import { socialCards, titleOnlyGuides } from "../../../scripts/social-cards";
 import { loader, meta } from "../../routes/apps.alternatives.$slug";
+import { agentNativeSocialImageUrl } from "../../seo";
 import { canonicalPathForPath } from "../docs-seo";
 import {
   benchmarkIndex,
@@ -10,19 +11,89 @@ import {
   benchmarkMeta,
 } from "./benchmark-pages";
 import { alternatives } from "./store-alternatives-data";
+import { mods } from "./store-mods-data";
 
 const site = "https://www.agent-native.com";
 
-function expectSocialCard(image: string) {
-  const path = new URL(image).pathname;
-  const bytes = readFileSync(
-    new URL("../../../public" + path, import.meta.url),
+vi.mock("../../lib/social-card.server", async () => {
+  const { agentNativeSocialImageUrl } = await import("../../seo");
+  const { socialCards } = await import("../../../scripts/social-cards");
+  const cards = new Map(
+    Array.from(socialCards("public"), (card) => [
+      card.path,
+      card.pictures || card.kept
+        ? "https://www.agent-native.com/store-preview/social/" +
+          card.key +
+          ".jpg?v=test"
+        : agentNativeSocialImageUrl(card.title, card.subtitle),
+    ]),
   );
-  expect(bytes.readUInt16BE(0)).toBe(0xffd8);
-}
+  return {
+    socialCard: (path: string) => cards.get(path),
+  };
+});
+
+it("invalidates the URL when picture bytes change and rejects unbreakable titles", () => {
+  const card = Array.from(socialCards("public")).at(0);
+  if (!card) throw new Error("Missing cards");
+  expect(cardVersion(card, [Buffer.from("first")])).not.toBe(
+    cardVersion(card, [Buffer.from("second")]),
+  );
+  expect(() => fitText("W".repeat(40), 600)).toThrow("Cannot fit");
+});
+
+it("gives every guide a picture card except the listed title-only ones", () => {
+  const cards = new Map(
+    Array.from(socialCards("public"), (card) => [card.key, card]),
+  );
+  const withoutPicture = alternatives
+    .map(({ slug }) => slug)
+    .filter((slug) => {
+      const card = cards.get(slug);
+      return !card?.pictures && !card?.kept;
+    });
+  expect(withoutPicture.sort()).toEqual([...titleOnlyGuides].sort());
+});
+
+it("capitalizes card subtitles while preserving product names", () => {
+  const lowercase = Array.from(socialCards("public"))
+    .filter(
+      ({ subtitle = "" }) =>
+        /^\p{Ll}/u.test(subtitle) && !/^(openDAW|drawDB)\b/.test(subtitle),
+    )
+    .map((card) => card.path);
+  expect(lowercase).toEqual([]);
+});
+
+it("avoids blanket open source claims on cards for restricted or mixed licenses", () => {
+  const restricted = new Set(["mail", "calendar", "open-webui", "posthog"]);
+  const keys = new Set([
+    ...Array.from(restricted).flatMap((id) => ["apps/" + id, "reviews/" + id]),
+    ...mods
+      .filter((mod) => restricted.has(mod.app))
+      .map((mod) => "mods/" + mod.id),
+    ...alternatives
+      .filter((guide) =>
+        [guide.cover, ...guide.apps].some((app) => restricted.has(app.id)),
+      )
+      .map((guide) => guide.slug),
+  ]);
+  const checked = Array.from(socialCards("public")).filter((card) =>
+    keys.has(card.key),
+  );
+  expect(checked).not.toEqual([]);
+  expect(
+    checked
+      .filter(({ subtitle }) => !subtitle || /open source/i.test(subtitle))
+      .map((card) => card.path),
+  ).toEqual([]);
+});
 
 it("shares the right large card without duplicating the root canonical or Open Graph tags", async () => {
   const titles = new Map<string, string>();
+  const cards = new Map(
+    Array.from(socialCards("public"), (card) => [card.key, card]),
+  );
   for (const { slug, locale } of [
     { slug: undefined, locale: undefined },
     ...alternatives.map(({ slug }) => ({ slug, locale: undefined })),
@@ -54,9 +125,12 @@ it("shares the right large card without duplicating the root canonical or Open G
     titles.set(pathname, String(documentTitle.title));
     expect(documentTitle.title).not.toContain("Features and user feedback");
     expect(page.title).not.toContain("and user feedback");
+    const card = cards.get(slug ?? "index");
+    if (!card) throw new Error("Missing card for " + pathname);
     const image =
-      site + "/store-preview/social/" + (slug ?? "index") + ".jpg?v=2";
-    expectSocialCard(image);
+      card.pictures || card.kept
+        ? site + "/store-preview/social/" + card.key + ".jpg?v=test"
+        : agentNativeSocialImageUrl(card.title, card.subtitle);
     const canonical = site + canonicalPathForPath(pathname);
     expect(canonical).toBe(site + pathname);
     expect(head).toContainEqual({
@@ -91,7 +165,9 @@ it("shares the right large card without duplicating the root canonical or Open G
       "og:locale": locale ? "fr_FR" : "en_US",
       "og:image": image,
       "og:image:secure_url": image,
-      "og:image:type": "image/jpeg",
+      "og:image:type": image.includes("og-image.png")
+        ? "image/png"
+        : "image/jpeg",
       "og:image:width": "1200",
       "og:image:height": "630",
       // oracle-change: The new cards lead with the guide title, including the alternatives index.
@@ -139,8 +215,13 @@ it("shares distinct cards for the benchmark index and methodology", () => {
   for (const page of [benchmarkIndex, benchmarkMethodology]) {
     const app = page.path.split("/")[2];
     const meta = benchmarkMeta(page);
+    const image =
+      site +
+      "/store-preview/social/benchmarks/" +
+      (app || "index") +
+      ".jpg?v=test";
     const tags = meta({
-      loaderData: true,
+      loaderData: { card: image },
       params: { app },
       matches: [],
       location: {
@@ -151,11 +232,6 @@ it("shares distinct cards for the benchmark index and methodology", () => {
         key: "share",
       },
     });
-    const image =
-      site +
-      "/store-preview/social/benchmarks/" +
-      (app || "index") +
-      ".jpg?v=2";
     expect(
       tags?.filter((tag) => "property" in tag && tag.property === "og:image"),
     ).toEqual([{ property: "og:image", content: image }]);
@@ -167,7 +243,7 @@ it("shares distinct cards for the benchmark index and methodology", () => {
         { name: "twitter:card", content: "summary_large_image" },
       ]),
     );
-    expectSocialCard(image);
+
     images.add(image);
   }
   expect(images.size).toBe(2);

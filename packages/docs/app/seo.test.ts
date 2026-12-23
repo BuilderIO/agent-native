@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { siteContentMeta } from "./lib/site-content-seo";
 import { withDefaultSocialImage } from "./seo";
 
 function metaProperty(
@@ -11,6 +12,32 @@ function metaProperty(
       "property" in item && item.property === property,
   )?.content;
 }
+
+it("uses English only inside image URLs for scripts missing from the renderer", () => {
+  for (const title of [
+    "カタログ",
+    "목록",
+    "清单",
+    "सूची",
+    "القائمة",
+    "Catálogo",
+  ]) {
+    const tags = siteContentMeta(
+      title,
+      "",
+      "/articles",
+      "website",
+      undefined,
+      undefined,
+      title,
+      "Catalog",
+    );
+    expect(metaProperty(tags, "og:title")).toBe(title);
+    expect(
+      new URL(metaProperty(tags, "og:image") ?? "").searchParams.get("title"),
+    ).toBe(["القائمة", "Catálogo"].includes(title) ? title : "Catalog");
+  }
+});
 
 describe("withDefaultSocialImage", () => {
   it("backfills og:title, og:description, and og:type from the plain title/description", () => {

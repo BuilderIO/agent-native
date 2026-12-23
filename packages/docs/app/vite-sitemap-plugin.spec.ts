@@ -15,6 +15,11 @@ import {
 } from "../lib/site-content";
 import { loadSiteContentFromDisk } from "../lib/site-content-node";
 import { inventoryPublicAssets } from "../nitro.config";
+import {
+  type SocialCard,
+  socialCardPaths,
+  socialCards,
+} from "../scripts/social-cards";
 import { DOCS_LOCALES, sitePathForLocale } from "./components/docs-locale";
 import { reviewFor } from "./components/store-site/guides";
 import { alternatives } from "./components/store-site/store-alternatives-data";
@@ -60,6 +65,19 @@ it(
   AGENT_WEB_GENERATION_TIMEOUT_MS,
 );
 
+function servesCard(
+  publicDir: string,
+  card: SocialCard,
+  image: string | undefined,
+) {
+  if (!image) return false;
+  if (!card.pictures && !card.kept)
+    return new URL(image).searchParams.get("title") === card.title;
+  if (!/\.jpg\?v=[a-f0-9]{16}$/.test(image)) return false;
+  const file = path.join(publicDir, image.replace(/\?.*$/, ""));
+  return fs.readFileSync(file).readUInt16BE(0) === 0xffd8;
+}
+
 describe("docs agent web generation", () => {
   let pages: ReturnType<typeof buildAgentWebPages>;
 
@@ -67,9 +85,45 @@ describe("docs agent web generation", () => {
     pages = buildAgentWebPages(rootDir);
   }, AGENT_WEB_GENERATION_TIMEOUT_MS);
 
+  it("covers each indexed Store detail, guide, benchmark and framework page with a social card", () => {
+    const publicDir = path.join(rootDir, "public");
+    const cards = new Map(
+      Array.from(socialCards(publicDir), (card) => [card.path, card]),
+    );
+    const pictures = Array.from(
+      cards.values(),
+      (card) => card.pictures ?? [],
+    ).flat();
+    expect(pictures.filter((src) => /denali-|zion-/i.test(src))).toEqual([]);
+    const manifestFile = path.join(rootDir, ".generated/social-cards.json");
+    const manifest = fs.existsSync(manifestFile)
+      ? new Map(
+          Object.entries<string>(
+            JSON.parse(fs.readFileSync(manifestFile, "utf8")),
+          ),
+        )
+      : undefined;
+    const missing: string[] = [];
+    const wrong: string[] = [];
+    for (const page of socialCardPaths(pages)) {
+      const card = cards.get(page);
+      if (!card) throw new Error("Missing card for " + page);
+      for (const src of card.pictures ?? []) {
+        if (!fs.existsSync(path.join(publicDir, src.replace(/\?.*$/, ""))))
+          missing.push(page + " " + src);
+      }
+      // The manifest exists only after a build.
+      if (manifest && !servesCard(publicDir, card, manifest.get(page)))
+        wrong.push(page);
+    }
+    expect(missing).toEqual([]);
+    expect(wrong).toEqual([]);
+  });
+
   // oracle-change: Each comparison has one canonical page for the article and its benchmark results.
   it("publishes one guide per comparison and links every score from the benchmark index", () => {
     const byPath = new Map(pages.map((page) => [page.path, page]));
+    expect(byPath.has("/framework/")).toBe(true);
     const index = byPath.get("/oss-benchmarks/")?.markdown;
     expect(
       pages
@@ -123,26 +177,48 @@ describe("docs agent web generation", () => {
     const rows = index
       ?.split("\n")
       .filter((line) => / compared with /.test(line));
-    // oracle-change: LibreCAD, QCAD Community, ArmorPaint and Material Maker now have a place in the ranking.
-    expect(rows).toHaveLength(68);
-    const speeds = benchmarkRows().some((row) => row.performance !== null);
+    // oracle-change: VS Code (OSS) lost its Features grade, and ten more apps wait for their file tests now, leaving 47 ranked apps and 20 waiting for file grades.
+    expect(rows).toHaveLength(67);
+    // oracle-change: Two Excel apps have a speed grade, too few to show the field.
+    expect(benchmarkRows().some((row) => row.performance !== null)).toBe(true);
     expect(
       rows?.filter((line) => line.includes("; Performance · ")),
-    ).toHaveLength(speeds ? 68 : 0);
-    const held = rows?.filter((line) => line.includes("File test in progress"));
-    expect(held).toHaveLength(4);
-    expect(held?.join()).not.toMatch(/; (User feedback|Compatibility) · /);
-    expect(index).toContain(
-      "Development · A · 100/100 (a release in 1 of 1 month)",
+    ).toHaveLength(0);
+    const held = rows?.filter((line) =>
+      line.includes("Waiting for a file grade"),
     );
+    // oracle-change: MuseScore Studio, four Excel apps, Zettlr, three video apps, drawDB and ten more apps are on hold because of their files.
+    expect(held).toHaveLength(20);
+    expect(held?.join()).not.toMatch(
+      /; (Performance|User feedback|Compatibility) · /,
+    );
+    // oracle-change: A single full month no longer earns a Development grade.
+    expect(index).toContain("Development · New");
+    expect(index).toContain(
+      "Development · A · 100/100 (a release in 12 of 12 months)",
+    );
+    // oracle-change: Both photo editors have a template count without a letter. Every page with it says what the files are.
+    const filesNote =
+      "Based on 19 free Photoshop templates from two design sites";
+    const counts = { PhotoCraft: 16, Compositor: 10 };
+    for (const page of [
+      index,
+      byPath.get("/apps/alternatives/photoshop/")?.markdown,
+    ])
+      for (const [app, count] of Object.entries(counts))
+        expect(page).toMatch(
+          new RegExp(app + "[^:\\n]*: " + count + " of 19 templates"),
+        );
     for (const editor of ["photocraft", "compositor"]) {
       const review = byPath.get("/apps/reviews/" + editor + "/")?.markdown;
-      expect(review).toContain("Open a 340 MB PSD");
-      // oracle-change: Performance no longer counts toward Overall. PhotoCraft moves from 78.8 to 77.6, and Compositor’s file grade completes its own.
+      expect(review).toContain(filesNote);
+      // oracle-change: No photo editor has a speed grade, so neither review shows a time.
+      expect(review).not.toContain("Open a 340 MB PSD");
+      // oracle-change: Both editors have fewer than six full months, so Development drops out of Overall.
       expect(review).toContain(
         editor === "photocraft"
-          ? "- Overall · B · 77.6/100"
-          : "- Overall · D · 48.2/100",
+          ? "- Overall · 72.2/100 so far"
+          : "- Overall · 38.9/100 so far",
       );
     }
     const pilot = "/apps/alternatives/conductor/";
@@ -150,6 +226,18 @@ describe("docs agent web generation", () => {
     expect(index).toContain("](" + pilot + ")");
     expect(byPath.get(pilot)?.markdown).toContain("T3 Code");
     expect(byPath.get(pilot)?.markdown).not.toContain("opencode-vs-t3-code");
+  });
+
+  it("compares the timed apps on a page that also lists apps we never timed", () => {
+    const excel = pages.find(
+      ({ path }) => path === "/apps/alternatives/excel/",
+    )?.markdown;
+    for (const app of ["Microsoft Excel", "GridCraft", "LibreOffice Calc"])
+      expect(excel).toContain("- Sort by three columns · " + app + " · ");
+    expect(excel).not.toContain("can’t be compared across apps");
+    expect(excel).toContain(
+      "No timing available for GenOffice Sheets, Univer Sheets.",
+    );
   });
 
   it("connects the benchmark index to the Photoshop study and its data", () => {
@@ -171,7 +259,12 @@ describe("docs agent web generation", () => {
     expect(byPath.get(methods)?.markdown).toContain(
       "/apps/alternatives/photoshop/",
     );
-    expect(study).toContain("/store-preview/samples/psd/results.csv");
+    // oracle-change: The Mac study is the source for both editors' PSD results.
+    expect(study).toContain(
+      "scripts/store-evidence/psd-import/mac-apps/README.md",
+    );
+    expect(study).not.toContain("/store-preview/samples/psd/results.csv");
+    expect(study).not.toContain("/psd-import/handoff/README.md");
   });
   it(
     "includes docs markdown mirrors for the start page and every section",

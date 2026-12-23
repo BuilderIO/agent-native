@@ -15,20 +15,13 @@ description: "透過 frameworkTools 和 codeExecution，控制已部署的正式
 export default createAgentChatPlugin({
   frameworkTools: {
     database: "read", // "write" | "read" | "off", default "read"
-    extensions: true, // default false
     sharing: false, // this app has no share surface
     review: false,
   },
 });
 ```
 
-```ts filename="server/plugins/core-routes.ts"
-export default createCoreRoutesPlugin({
-  extensionTools: true,
-});
-```
-
-`database` 和 `extensions` 接受和舊版頂層旗標相同的值：
+`database` 接受的值與舊版頂層旗標相同。
 
 - `database: "read"`。預設值。只註冊 `db-schema` 和 `db-query`。
   代理可以用 SQL 檢查資料，但寫入必須使用型別化的應用程式 actions。
@@ -37,10 +30,6 @@ export default createCoreRoutesPlugin({
   目前的使用者/組織，且結構描述變更會被封鎖。
 - `database: "off"` 或 `false`。從代理介面中移除原始資料庫
   工具，使應用程式的 actions 成為唯一的資料存取路徑。
-- `extensions: true`。讓應用程式選擇加入框架的擴充功能管理
-  actions 和提示指引（`create-extension`、`update-extension` 等等）。
-  也要在 core-routes 外掛程式上設定 `extensionTools: true`，才能允許
-  已驗證的 REST 建立方式。擴充功能預設是停用的。
 
 其餘的群組都是布林值，預設全部開啟：`sharing`、`review`、
 `history`、`featureFlags`、`localization`、`audit`、`contextXray`、
@@ -64,10 +53,8 @@ hooks 存取它們的。停用 `sharing` 絕對不能讓畫面上仍然存在的
 `initialToolNames` 中指名它們時立即載入。
 
 <Callout tone="warning">
-  頂層的 `databaseTools` 和 `extensionTools` 選項已被棄用，建議改用
-  `frameworkTools.database` 和 `frameworkTools.extensions`。它們目前仍然
-  有效，但如果將頂層旗標和對應的 `frameworkTools` 設定為互相衝突的值，
-  外掛程式會在啟動時擲出例外，而不是以一個沒有人選擇的工具介面啟動。
+  頂層選項 `databaseTools` 已淘汰，請改用
+  `frameworkTools.database`。舊選項仍有效，但如果兩個值衝突，外掛程式會在啟動時報錯，以免啟用非預期的工具組合。
 </Callout>
 
 ## 正式環境程式碼執行 {#production-code-execution}

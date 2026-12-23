@@ -107,6 +107,10 @@ const messages = {
       "按 ⌘S，選擇檔案夾並確認儲存。若取消，請再按 ⌘S。關閉檔案，透過 File → Open 查看剛才的圖形。",
   },
   store: {
+    clipsChaptersAlt:
+      "Clips 的「Copy chapters」模組顯示五個章節的標題和開始時間。",
+    clipsLoopAlt:
+      "Clips 的「Loop selection」模組會重複播放逐字稿中反白選取的片段。",
     cliTitle: "讓代理程式幫你改造應用程式",
     cliBody:
       "安裝一次技能，然後請程式設計代理程式下載應用程式、套用模組並啟動你的副本。",
@@ -161,7 +165,7 @@ const messages = {
         task: "突出段落中的部分文字",
         workflow:
           "雙擊文字框，只選想標記的詞。在 Highlight 下選擇顏色。截止時間改了就地修改句子。點擊高亮內部可以在不移動段落其餘內容的情況下改色。",
-        alt: "手寫段落中一段黃色高亮的星期五中午。",
+        alt: "三張燈塔照片下方的便條中，before Friday 14 May 以黃色高亮顯示。",
         link: "想要詞級高亮的 Excalidraw 使用者",
       },
       "excalidraw-paste-table": {
@@ -170,14 +174,14 @@ const messages = {
           "複製帶欄位標題的範圍，貼到畫布上並選擇 Table。雙擊儲存格按 Enter 編輯文字。計畫變化時可以移動整個網格，之後仍可更新單一里程碑。",
         detailAlt:
           "貼到 Excalidraw 畫布上的五月發布計畫表列出了各項工作、負責人、里程碑和進度。",
-        alt: "貼上對話框預覽專案進度表，並分開提供 Text 和 Table 選項。",
+        alt: "六天的旅行預算以表格形式貼在三座燈塔的照片旁。",
         link: "請求可編輯表格的 Excalidraw 社群",
       },
       "figcraft-compare-gaps": {
         task: "測量卡片之間的間隙",
         workflow:
-          "選擇一行同級圖層或其外層框架，選擇 View → Compare gaps。讀取相鄰卡片之間的距離。中間間隙是 20 像素，其他是 16 像素，所以能準確看出這一行節奏在哪裡斷了。",
-        alt: "四張儀表板卡片，間隙分別為 16 像素和 20 像素和 16 像素，紅色標出中間距離。",
+          "選擇一行同級圖層或其外層框架，選擇 View → Compare gaps。讀取相鄰卡片之間的距離。最後一個間隙是 36 像素，其他是 24 像素，所以能準確看出這一行節奏在哪裡斷了。",
+        alt: "四張商品卡片，間隙分別為 24、24 和 36 像素，紅色標出最後一段距離。",
       },
       "figcraft-merge-shades": {
         task: "合併幾乎相同的顏色",
@@ -187,18 +191,19 @@ const messages = {
         link: "談論如何處理幾乎相同顏色的 Figma 設計師",
       },
       "figcraft-simulate-colorblindness": {
-        task: "檢查圖表線條是否仍可區分",
+        task: "檢查圖表顏色是否仍可區分",
         workflow:
-          "打開 View → Color vision 並選擇 Deuteranopia。從圖例開始沿每條線看到兩線交叉處。如果跟丟了，試試虛線描邊或直接標籤。切回 Normal 檢查原始配色。",
-        alt: "Color vision 選單打開時 Deuteranopia 預覽下的交通圖表。",
-        beforeAlt: "一般模式下的原始流量圖，紅線與綠線清楚可辨。",
+          "打開 View → Color vision 並選擇 Deuteranopia。對比左側和右側的長條。如果看起來太相似，就加上圖案或直接標籤。切回 Normal 檢查原始配色。",
+        alt: "Deuteranopia 預覽下的每日營收圖表，綠色長條看起來變成了灰色。",
+        beforeAlt:
+          "Normal 模式下的原始每日營收圖表，前半段是灰色長條，後半段是綠色長條。",
         link: "Figma 設計師使用的色覺工具",
       },
       "figcraft-stress-test-text": {
         task: "翻譯前測試按鈕標籤",
         workflow:
-          "選擇一個框架，選擇 Text → Stress test text。旁邊會出現約長 35% 的臨時副本。對比兩個結帳按鈕，檢查是否有截斷文字或第二行，再決定留多少空間。",
-        alt: "計畫卡片旁是更長的重音版本，按鈕文字已放不下。",
+          "選擇一個框架，選擇 Text → Stress test text。旁邊會出現約長 35% 的臨時副本。對比兩個下單按鈕，檢查是否有截斷文字或第二行，再決定留多少空間。",
+        alt: "咖啡點單畫面旁是更長的重音版本，標題和按鈕文字已放不下。",
         link: "談論如何跨語言檢查版式的設計團隊",
       },
       "ghostty-toggle-tabs": {
@@ -214,18 +219,16 @@ const messages = {
         task: "去掉演唱短語之間的靜默",
         workflow:
           "右鍵音訊區域，選擇 Strip silence。套用編輯前先看陰影間隙。調低 Threshold 保留輕聲，調高 Min gap 保留短呼吸，調整 Fade 柔化切口。保留的短語仍與其他軌道對齊。",
-        detailAlt:
-          "openDAW 中，六段獨立的主唱音訊下方是連續的和聲、電鋼琴、貝斯和鼓聲音軌。",
-        alt: "六個短語的演唱波形旁有閾值和間隙和淡化控制。",
+        detailAlt: "六個短語的演唱波形旁有閾值和間隙和淡化控制。",
+        alt: "openDAW 中，六段獨立的主唱音訊下方是連續的和聲、電鋼琴、貝斯和鼓聲音軌。",
         link: "談論從錄音片段剪掉停頓的 Ableton 使用者",
       },
       "openpencil-merge-shades": {
         task: "在整套圖示中統一顏色",
         workflow:
           "選擇圖示框架，選擇 Edit → Merge shades。OpenPencil 會比較可見的純色填充和描邊，用每組最常見的顏色。檢查描邊與背景的對比。若細微差別是有意保留的，一步就能復原合併。",
-        detailAlt:
-          "OpenPencil 中選取的六個圖示背景都已填滿相同的灰色（#404040）。",
-        alt: "六個選中的導覽圖示，炭灰色背景配白色描邊一致。",
+        detailAlt: "六個選中的導覽圖示，炭灰色背景配白色描邊一致。",
+        alt: "OpenPencil 中選取的六個圖示背景都已填滿相同的灰色（#404040）。",
         link: "關於整理相似顏色的 Figma 討論",
       },
       "openpencil-remap-fonts": {
@@ -261,7 +264,7 @@ const messages = {
         workflow:
           "打開 Download 並選擇 Print handouts。每張 A4 頁面把三張投影片縮圖和每張投影片八條橫線配在一起。先存 PDF 檢查小號圖表標籤，再印給會場用的份數。較短的最後一頁也留出同樣筆記空間。",
         detailAlt:
-          "Open Slide 在 Product Launch Brief 投影片上方展開匯出選單，並醒目標示 Print handouts 選項。",
+          "Open Slide 在 Papercut Zine Fest 2027 投影片上方展開匯出選單，並醒目標示 Print handouts 選項。",
         alt: "兩頁講義，左邊是投影片縮圖，右邊是手寫筆記留白。",
         link: "談論留手寫筆記空間的 PowerPoint 使用者",
       },
@@ -269,9 +272,8 @@ const messages = {
         task: "在雙面 PDF 掃描中找出空白背面",
         workflow:
           "選擇 Edit → Pages → Find blank pages。PDFCraft 會在本地檢查掃描並選中疑似空白頁。查看選中的縮圖裡有無淡簽名或鉛筆痕或一小段結尾文字。取消選中要保留的頁，再一起刪除其餘頁面。",
-        detailAlt:
-          "PDFCraft 並排顯示採購單範例和空白掃描頁，縮圖面板中選取了第 2、4、6 頁。",
-        alt: "PDF 頁面縮圖選單中的 Find blank pages 指令。",
+        detailAlt: "PDF 頁面縮圖選單中的 Find blank pages 指令。",
+        alt: "PDFCraft 並排顯示採購單範例和空白掃描頁，縮圖面板中選取了第 2、4、6 頁。",
         link: "談論如何處理掃描空白頁的 Acrobat 使用者",
       },
       "photocraft-separate-texture": {
@@ -287,22 +289,21 @@ const messages = {
         task: "整理雜亂的流程圖",
         workflow:
           "選取圖形與箭頭，在其中一個圖形上按右鍵，選擇 Tidy diagram。兩個分支會並排對齊，箭頭仍連著原來的圖形。鎖定的圖形不會移動。按復原即可還原原本的配置。",
-        beforeAlt: "兩個分支的高度不一致，Worker 偏向左側。",
-        alt: "Cache 和 Auth 並排位於 Request 下方，兩條路徑都經過 Queue 到達 Worker。鎖定的方框仍在右側。",
+        beforeAlt:
+          "照片上傳流程圖中，方框之間的箭頭互相交叉，有些從其他方框後面穿過。",
+        alt: "同一張圖排成四列，箭頭由上而下，互不交叉。",
       },
       "svgedit-merge-shades": {
         task: "合併 SVG 中幾乎相同的填色",
         workflow:
           "在 SVG-Edit 選單中選擇 Merge shades。查看預覽，取消勾選想分開保留的純色填色。按一下 Merge 套用勾選的群組，或按 Esc 取消。復原一次即可還原所有原色。",
-        beforeAlt: "預覽將四個藍色圖形、兩個綠色圖形和三個紅色圖形分別歸組。",
-        alt: "SVG-Edit 顯示已處理九個圖形。橘色和深藍色矩形保留了原色。",
+        alt: "SVG-Edit 的 Merge shades 對話框將 May Milton 海報中相近的顏色歸為一組。",
       },
       "squoosh-limit-size": {
         task: "把 JPEG 壓縮到 200 KB 限制內",
         workflow:
-          "選擇 MozJPEG，在 Limit size 中輸入 200 KB，按一下 Fit。這張照片的品質從 75 降到 17，檔案大小從 862,478 位元組降到 198,558 位元組。拖曳分隔線以檢查毛髮細節。如果最低品質仍超出限制，請縮小圖片尺寸再試一次。",
-        beforeAlt: "品質為 75 的 JPEG 超過 200 KB 限制。",
-        alt: "同一張照片在品質為 17 時小於 200 KB。",
+          "選擇 MozJPEG，在 Limit size 中輸入 200 KB，按一下 Fit。拖曳分隔線以檢查毛髮細節。如果最低品質仍超出限制，請縮小圖片尺寸再試一次。",
+        alt: "Squoosh 中小貓熊照片上的分隔線和 Limit size 輸入欄位。",
       },
       "univer-compare-sheets": {
         task: "比較試算表的兩個版本",
@@ -477,6 +478,14 @@ const messages = {
       "audacity-tame-sibilance": "抑制齒音",
     },
     modSummaries: {
+      "mailspring-check-recipients":
+        "適用於已安裝 Mailspring 的使用者。寄出前確認是否會回覆所有人，並可改為只回覆寄件者。",
+      "mailspring-palette":
+        "適用於已安裝 Mailspring 的使用者。輸入操作並套用到選取的郵件。",
+      "mailspring-smart-followups":
+        "適用於已安裝 Mailspring 的使用者。標示寄出後尚未收到回覆的對話，一鍵延後提醒或撰寫追蹤郵件草稿。",
+      "mailspring-split-inbox":
+        "適用於已安裝 Mailspring 的使用者。專心查看與他人的往來郵件，將電子報留在獨立的檢視畫面中稍後閱讀。",
       "drawdb-copy-join": "複製兩個表之間最短的 SQL JOIN。",
       "drawdb-find-unindexed-keys": "查找沒有匹配索引的外鍵。",
       "stackedit-paste-table":
@@ -628,8 +637,6 @@ const messages = {
       appInfo: "免費下載 {{app}}，並透過 Agent-Native 自訂功能。",
       get: "在 Agent-Native 中取得",
       selectMod: "在 {{app}} 頁面的模組清單中選取「{{name}}」。",
-      narrationExample:
-        "特寫圖單獨呈現 Narration 面板，使用範例字幕和模擬音訊。",
       before: "修改前",
       after: "修改後",
       figcraft:
@@ -673,6 +680,8 @@ const messages = {
     demo: "安裝兩個 FigCraft 模組，再請 Claude 加入只編輯文字的工具。",
     browseAll: "瀏覽所有應用程式",
     mods: "免費模組",
+    framework:
+      "透過 Agent-Native 框架，讓人與代理共用工具和資料，一起自訂應用程式。",
     download: "下載 macOS 版",
     apps: "應用程式",
     intro: "探索免費開源應用程式。",
@@ -686,6 +695,7 @@ const messages = {
     all: "所有應用程式",
     get: "下載 Agent-Native",
     source: "檢視原始碼",
+    builtWith: "以 Agent-Native 打造",
     explore: "探索更多",
     open: "開啟 {{app}}",
     desktop: "桌面預覽版",
@@ -932,136 +942,6 @@ const messages = {
     sendFeedback: "傳送意見回饋",
     feedbackPlaceholder: "描述此 Docs 錯誤出現前發生了什麼。",
     openGitHubIssue: "開啟 GitHub issue",
-  },
-  frameworkPage: {
-    metaTitle: "Agent-Native：打造代理也能使用的應用程式的 React 框架",
-    title: "打造代理也能使用的應用程式的 React 框架",
-    intro:
-      "應用程式能做的每件事，用 TypeScript 寫一次就夠了。按鈕、內建的代理聊天、Claude、ChatGPT 和終端機都執行同一份程式碼。登入和資料庫已經設定好了。",
-    start: "開始使用",
-    copyPrompt: "複製給程式設計代理的提示詞",
-    existingShort: "已經有 Next.js 應用程式？",
-    license: "免費開源",
-    actionTitle: "一個操作，六種執行方式",
-    actionBody:
-      "操作就是應用程式能做的一件事。它寫明誰可以執行、什麼時候要先問人，無論在哪裡執行都會照做。選擇另一種看看。",
-    surfaces: {
-      ui: "UI",
-      chat: "代理聊天",
-      http: "HTTP API",
-      mcp: "MCP",
-      a2a: "A2A",
-      cli: "CLI",
-    },
-    surfaceTitle: {
-      ui: "由按鈕執行",
-      chat: "由應用程式裡的代理執行",
-      http: "任何腳本或服務都能呼叫",
-      mcp: "Claude、ChatGPT、Codex 和 Cursor 都能使用",
-      a2a: "另一個應用程式的代理可以提出請求",
-      cli: "在終端機執行",
-    },
-    surfaceBody: {
-      ui: "一個 hook 就能在任何 React 元件中呼叫這個操作。型別來自 schema，完成後表格會自動更新。",
-      chat: "每個新應用程式都內建代理聊天，你的操作就是它的工具。這筆退款超過 100 美元，所以它會停下來先問你。",
-      http: "每個操作都有自己的網址，並套用同樣的 schema 和登入檢查。",
-      mcp: "應用程式上線後把它們連接進來，並選擇它們能看到哪些操作。這筆退款超過 100 美元，所以它們會收到一個由你核准的連結。",
-      a2a: "對方的代理用平常的話提出請求，你應用程式的代理會判斷該執行哪個操作。",
-      cli: "適合測試，也適合 Claude Code 這類程式設計代理。退款超過 100 美元時，它會停下來等人確認。",
-    },
-    reply: "回覆",
-    toolCall: "Claude 的請求",
-    chatAlt:
-      "一個有訂單表格的應用程式。在旁邊的聊天中，有人要求退款 240 美元給 Marcus，代理顯示「Approve」和「Deny」按鈕並等待。",
-    tableAlt:
-      "訂單表格。Priya Shah 的露營爐已標示為退款，下方的訂單有退款按鈕。",
-    includedTitle: "新應用程式裡已經設定好的",
-    includedBody: "這些通常要你自己一個套件一個套件地加入。",
-    included: {
-      chat: "代理聊天",
-      chatBody: "回覆即時顯示，結果以表格和圖表呈現，有風險的步驟會等你同意。",
-      screen: "看得見頁面的代理",
-      screenBody: "它知道你在哪個頁面、哪筆記錄上，所做的變更會立刻顯示。",
-      signIn: "登入、團隊和共用",
-      signInBody: "帳號、組織、角色和可分享的連結。",
-      database: "PostgreSQL 資料庫",
-      databaseBody: "不必安裝，直接在你的電腦上執行。上線時改用代管的資料庫。",
-      schedules: "自動進行的工作",
-      schedulesBody: "代理可以按排程啟動，也可以在應用程式中發生某件事時啟動。",
-      coding: "給程式設計代理的說明",
-      codingBody:
-        "Claude Code、Codex 和 Cursor 在修改應用程式之前，可以先了解它是怎麼建構的。",
-    },
-    compareTitle: "Agent-Native 還是 Next.js？",
-    compareBody:
-      "兩者都是全端 React 框架，都可以用來建構代理，但 Agent-Native 已經把這部分做好了。",
-    compare: {
-      call: "按鈕執行的程式碼",
-      callOurs: "操作，搭配有型別的 React hook",
-      callNext: "Server Actions",
-      agents: "代理、MCP 和終端機共用同一份程式碼",
-      agentsOurs: "已包含",
-      agentsNext: "需要自己加入，例如使用 AI SDK 和 MCP 轉接器",
-      chat: "應用程式內的代理聊天",
-      chatOurs: "已包含，支援核准和即時更新",
-      chatNext: "需要自己建構",
-      signIn: "登入",
-      signInOurs: "已包含，支援團隊和共用",
-      signInNext: "需要加入一個套件",
-      database: "資料庫",
-      databaseOurs: "PostgreSQL，已設定好",
-      databaseNext: "自己選擇並連接",
-      server: "Server Components、圖片和快取工具",
-      serverOurs: "不包含",
-      serverNext: "已包含",
-      age: "成熟度",
-      ageOurs: "較新，尚未到 1.0 版",
-      ageNext: "多年累積，社群非常龐大",
-    },
-    otherTitle: "什麼時候該選別的",
-    otherBody:
-      "部落格、文件或行銷網站，請選 Astro 或 Next.js。如果你需要 Server Components 或 Next.js 的圖片和快取工具，或者代理在你的應用程式裡沒有實際用處，請選 Next.js。",
-    existingTitle: "已經有 Next.js 應用程式？",
-    existingBody:
-      "保留它，只加入操作即可。你會得到 hook、HTTP API、MCP 和 CLI，但不包括聊天、登入和即時更新。它也支援 Vite、SvelteKit、Vue 和 SolidStart。",
-    existingLink: "為你的應用程式加入操作",
-    stackTitle: "以你熟悉的工具打造",
-    stackBody:
-      "就是一般的 React 和 TypeScript。你的元件和 npm 套件都能用，所有程式碼都屬於你。",
-    stack: {
-      ui: "頁面和介面",
-      server: "建置和伺服器",
-      data: "資料",
-      signIn: "登入",
-      model: "模型任你選",
-      modelBody: "Anthropic、OpenAI、Google 等",
-      database: "資料庫任你選",
-      databaseBody: "Neon、Supabase、Amazon RDS 或任何 PostgreSQL",
-      host: "代管平台任你選",
-      hostBody: "Vercel、Netlify、Cloudflare、AWS、Docker 或 Node.js",
-    },
-    builtTitle: "用 Agent-Native 打造的應用程式",
-    builtBody: "這些應用程式由我們用這個框架打造。打開一個看看吧。",
-    designBody: "與 AI 代理一起建立互動式原型。",
-    live: "已上線",
-    early: "早期版本",
-    startTitle: "開始做你的應用程式",
-    startBody:
-      "幾分鐘後，你的電腦上就會有一個能用的應用程式，內建登入、資料庫和代理聊天。",
-    withTerminal: "在終端機中",
-    withTerminalNote: "你需要 Node.js 22.22 或更新版本，以及 pnpm。",
-    withAgent: "或者交給你的程式設計代理",
-    prompt:
-      "依照 https://www.agent-native.com/docs/create-with-an-agent/ 建立並啟動一個 Agent-Native 應用程式。然後問我它應該做什麼，並和我一起打造。",
-    withAgentNote:
-      "貼到 Claude Code、Codex、Cursor 或其他能執行指令的代理程式中。",
-    linkStart: "快速入門",
-    linkDeploy: "發布上線",
-    copy: "複製",
-    otherWays:
-      "不想自己打造？你可以取得免費的開源應用程式，或用模組改變應用程式的運作方式。",
-    browseApps: "瀏覽應用程式",
-    browseMods: "瀏覽模組",
   },
   home: {
     hero: {
@@ -1403,12 +1283,86 @@ const messages = {
     viewAllApps: "查看所有應用",
   },
   homepage: {
+    hero: {
+      title: "讓應用程式適應每一位使用者的框架",
+      bodyLine1: "大家可以用模組，把你應用程式的任何部分改成自己喜歡的樣子。",
+      bodyLine2: "使用你自己的 LLM，隨處部署。",
+      tryAnApp: "試用應用程式",
+    },
     install: {
       copyCommand: "複製安裝指令",
+    },
+    mods: {
+      title: "用模組自訂一切",
+      body: "分享應用程式的程式碼後，大家可以改變它的外觀、重新安排版面，還能加入你從沒想到的功能。只要把想法告訴 AI 代理程式，或者加入別人做好的模組。模組修改的是應用程式本身的程式碼，所以任何部分都可以改。",
+      link: "如何製作模組",
+      original: "原版行事曆應用程式",
+      versions: {
+        family: "適合家庭的行事曆",
+        freelancer: "適合自由工作者的行事曆",
+        day: "一次只看一天的行事曆",
+      },
+    },
+    actions: {
+      title: "一個 Action 驅動所有能力面",
+      bodyLine1: "使用 defineAction() 一次定義一項能力。",
+      bodyLine2: "你的 agent、UI、HTTP 用戶端和整合功能都會呼叫同一份程式碼。",
+      diagramAlt: "一個 Action 驅動 UI、MCP、Agent 對話、A2A、HTTP API 和 CLI",
+    },
+    builtIn: {
+      title: "你的 agent 所需的一切",
+      body: "UI、脈絡、資料、權限和基礎設施都已連接在一起。",
+      pillars: {
+        screens: {
+          title: "完整的應用程式介面",
+          body: "為使用者提供熟悉的畫面，用於瀏覽、編輯和審閱工作。",
+        },
+        agentChat: {
+          title: "內嵌 agent 對話",
+          body: "讓使用者在同一個 UI 中委派工作、提問和查看結果。",
+        },
+        sharedState: {
+          title: "共用的應用狀態",
+          body: "agent 知道使用者正在查看、選取和編輯的內容。",
+        },
+        sharedSql: {
+          title: "共用的 PostgreSQL 資料",
+          body: "使用者和 agent 讀取並更新同一份可信資料來源。",
+        },
+        skillsMemory: {
+          title: "Skills 與 memory",
+          body: "為 agent 提供可重複使用的專業知識和持久脈絡。",
+        },
+        automations: {
+          title: "自動化",
+          body: "按排程或事件自動執行 agent 工作。",
+        },
+        agentTeams: {
+          title: "Agent 團隊",
+          body: "在同一個工作區或相互連接的 agent 之間，把工作委派給專業 agent。",
+        },
+        auth: {
+          title: "身分驗證與組織",
+          body: "登入、使用者帳號和組織成員關係均已內建。",
+        },
+        sharing: {
+          title: "分享與權限",
+          body: "控制誰可以查看、留言、編輯或管理分享的內容。",
+        },
+      },
+    },
+    stack: {
+      title: "使用你自己的技術堆疊",
+      body: "Agent-Native 是開放原始碼 TypeScript。選擇你的模型、PostgreSQL 資料庫和代管方式，並將應用程式碼保留在你的程式碼儲存庫中。",
+      integrations: "查看所有整合",
     },
     showcase: {
       scrollLeft: "向左捲動應用",
       scrollRight: "向右捲動應用",
+    },
+    bottomCta: {
+      title: "打造你的第一個應用程式",
+      body: "Agent 和 UI 共享相同的能力。使用你自己的 LLM，並隨處部署。",
     },
     footer: {
       tagline: "你的應用程式應該適應你。",
@@ -1973,10 +1927,6 @@ const messages = {
         "在桌面應用程式中按住 Fn 鍵,即可向其他應用程式口述輸入。在歷史記錄中可以回顧逐字稿與整理後的文字。",
       teammatesLine: "你的團隊成員可以在播放器中觀看同一段錄製內容。",
       teammatesLinkLabel: "閱讀代理分享指南",
-      seeInActionHeading: "看看 Clips 的實際運用",
-      seeInActionBody:
-        "看看 Clips 的實際使用情境,從錄製瀏覽器操作流程,到向 AI 代理示範如何完成一項工作。",
-      watchClipLabel: "觀看這段 Clip",
       finalCtaHeading: "讓你的下一段 Clip 發揮作用",
       finalCtaBody: "錄製一段說明,或把一段分享的 Clip 交給你的 AI 代理。",
       finalCtaButton: "錄製一段 Clip",
@@ -3569,7 +3519,7 @@ const messages = {
     workspaceGovernance: "工作區治理",
     recurringJobs: "定期工作",
     automations: "自動化",
-    extensions: "擴充功能",
+    modYourApp: "為自己的應用程式製作模組",
     dataPrograms: "資料程式",
     multiAppWorkspaces: "多應用工作區",
     onboardingApiKeys: "入門與 API 金鑰",

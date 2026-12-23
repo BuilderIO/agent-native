@@ -600,7 +600,14 @@ it("keeps the layered poster and decoder results separate", async () => {
   expect(
     photo.getByText("Opening the Riviera poster").closest("details")?.open,
   ).toBe(false);
-  expect(photo.container.textContent).toContain("two levels per color channel");
+  // oracle-change: Only the layer check in the Compositor Mac app stays with the poster.
+  expect(photo.container.textContent).toContain(
+    "We moved the sun without moving the coastline or the title.",
+  );
+  expect(photo.container.textContent).not.toContain(
+    "two levels per color channel",
+  );
+  expect(photo.container.querySelector('a[href*="workflow"]')).toBeNull();
   expect(photo.container.textContent).toContain("23 of 26 files");
   expect(photo.container.textContent).not.toMatch(/\d+ ms|5\.59 seconds/);
 });
@@ -639,14 +646,15 @@ it("distinguishes the tested button handoff from full design system support", as
   const rows = featureReport("figma")?.rows;
   ok(rows);
   // oracle-change: The checked Figma guide words its own rows and adds Agent-Native Design. The same limits still have to hold.
+  // oracle-change: Agent-Native Design’s linked components and OpenPencil’s live editing each count as partly there.
   for (const [id, values] of [
     ["auto-layout", ["verified", "verified", "verified", "verified"]],
-    ["components", ["verified", "verified", "verified", "unknown"]],
+    ["components", ["verified", "verified", "verified", "partial"]],
     ["handoff", ["verified", "partial", "partial", "partial"]],
     ["open-figma", ["verified", "partial", "partial", "partial"]],
     ["save-figma", ["verified", "partial", "partial", "missing"]],
     ["libraries", ["verified", "partial", "partial", "missing"]],
-    ["live-editing", ["verified", "partial", "verified", "verified"]],
+    ["live-editing", ["verified", "partial", "partial", "verified"]],
   ] as const) {
     const row = rows.find((item) => item.id === id);
     ok(row);
@@ -664,9 +672,12 @@ it("distinguishes the tested button handoff from full design system support", as
   expect(editors.apps).toEqual(["VS Code", "VS Code (OSS)", "Zed"]);
   for (const [id, values] of [
     ["vscode-extensions", ["verified", "partial", "missing"]],
-    ["panels", ["verified", "verified", "missing"]],
-    ["notebooks", ["verified", "verified", "partial"]],
-    ["merge", ["verified", "verified", "partial"]],
+    // oracle-change: The upstream VS Code source alone does not confirm extension panels in code-server 4.150.0.
+    ["panels", ["verified", "unknown", "missing"]],
+    // oracle-change: The Open VSX listing for Jupyter does not confirm notebook support in the installed build.
+    ["notebooks", ["verified", "unknown", "partial"]],
+    // oracle-change: We could not verify the merge editor in the VS Code revision bundled with code-server 4.150.0.
+    ["merge", ["verified", "unknown", "partial"]],
     ["browser", ["verified", "verified", "missing"]],
   ] as const)
     expect(editors.rows.find((row) => row.id === id)?.values).toEqual(values);
@@ -681,22 +692,48 @@ it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
   const { featureReport } = await import("./store-photo-report-data");
   const rows = featureReport("photoshop")?.rows;
   ok(rows);
-  for (const id of ["masks", "curves", "smart-filters", "history"]) {
+  // oracle-change: Masks and curves were checked in the Mac app. The other two rows cite PhotoCraft’s guide.
+  for (const [id, source] of [
+    [
+      "masks",
+      "/fieldwork/visual/README.md#painting-on-a-saved-photocraft-mask",
+    ],
+    ["curves", "/psd-import/mac-apps/README.md#results"],
+  ] as const) {
     const row = rows.find((item) => item.id === id);
     ok(row);
+    expect(row.values[0]).toBe("verified");
     expect(row.tested).toEqual([0]);
-    expect(row.sources[0]).toContain("/photocraft/editing/README.md");
+    expect(row.sources[0]?.endsWith(source)).toBe(true);
   }
-  // oracle-change: Photoshop reopened the exports. Only blank masks were exercised.
+  for (const [id, source] of [
+    [
+      "smart-filters",
+      /^https:\/\/github\.com\/storytold\/photocraft\/blob\/[0-9a-f]{40}\/README\.md#L151-L154$/,
+    ],
+    [
+      "history",
+      /^https:\/\/github\.com\/storytold\/photocraft\/blob\/[0-9a-f]{40}\/README\.md#L167$/,
+    ],
+  ] as const) {
+    const row = rows.find((item) => item.id === id);
+    ok(row);
+    expect(row.values[0]).toBe("verified");
+    expect(row.tested).toEqual([]);
+    expect(row.sources[0]).toMatch(source);
+  }
+  // oracle-change: The city name was changed in the Mac app and edited again in Photoshop.
   const handoff = rows.find((item) => item.id === "psd-handoff");
   ok(handoff);
   expect(handoff.tested).toEqual([0, 1]);
   expect(handoff.values).toEqual(["partial", "verified", "partial"]);
-  expect(handoff.sources[1]).toContain("editing/README.md#photoshop-handoff");
-  expect(handoff.note).toContain("missing font");
-  expect(handoff.note).toContain("linked and enabled");
-  expect(rows.find((row) => row.id === "smart-filters")?.note).toContain(
-    "same radius",
+  for (const source of handoff.sources.slice(0, 2))
+    expect(source).toContain(
+      "/fieldwork/visual/template-edits.md#type-on-the-riviera-poster",
+    );
+  expect(handoff.note).toContain("PhotoCraft’s Mac app");
+  expect(handoff.note).toContain(
+    "We haven’t checked whether a painted mask stays editable there.",
   );
 });
 
@@ -741,7 +778,8 @@ it.each(["FigCraft", "OpenPencil"])(
     for (const row of rows) {
       const cell = appValues(guideScore(row)).cells[1];
       ok(cell);
-      expect(gradeText(cell)).toBe("Not yet graded");
+      // oracle-change: File tests have a specific status until there is a result.
+      expect(gradeText(cell)).toMatch(/^(Not tested|Can’t test yet)$/);
     }
   },
 );
@@ -783,14 +821,15 @@ it("keeps launch uncertainty visible and excludes the four warm-ups", async () =
 // oracle-change: The Word, Excel and PowerPoint file checks used made-up files, so those pages no longer show them or a grade from them.
 it("gives the Office apps no Compatibility grade without tests on real files", async () => {
   const { fileResult } = await import("./store-file-results");
-  // oracle-change: GridCraft has now been tested with 20 real Excel files.
-  expect(["WordCraft", "GridCraft", "DeckCraft"].filter(fileResult)).toEqual([
-    "GridCraft",
-  ]);
+  // oracle-change: Fewer than 20 of the Excel files were eligible, so GridCraft has no file grade.
+  expect(["WordCraft", "GridCraft", "DeckCraft"].filter(fileResult)).toEqual(
+    [],
+  );
   // oracle-change: FigCraft has no file result now that the picture-only test is gone.
   expect(
     ["PhotoCraft", "FigCraft", "VS Code (OSS)"].filter(fileResult),
-  ).toEqual(["PhotoCraft", "VS Code (OSS)"]);
+    // oracle-change: PhotoCraft has a template count and no letter.
+  ).toEqual(["VS Code (OSS)"]);
 });
 
 it("keeps the readable-text claim within every paired observation interval", () => {
@@ -808,12 +847,21 @@ it("keeps the readable-text claim within every paired observation interval", () 
 
 // oracle-change: Keep a fixed, explained threshold and the complete raw data behind a gallery of real artwork.
 it("accounts for all comparable PSDs without showing the synthetic fixtures", async () => {
-  const { compositorPsdGrade, PsdFidelity, psdGrade } =
+  const { compositorPsdGrade, PsdFidelity, psdGrade, psdNote } =
     await import("./store-file-fidelity");
   const view = render(<PsdFidelity />);
   // oracle-change: Both grades now come from the Mac apps, with a saved copy opened in Photoshop.
   expect(psdGrade).toEqual({ passed: 17, total: 22 });
   expect(compositorPsdGrade).toEqual({ passed: 9, total: 22 });
+  // oracle-change: The samples no longer count. Both apps show a template count without a letter.
+  const { fileGrade } = await import("./store-file-results");
+  expect(psdNote).toContain("22 small sample files");
+  expect(view.container.textContent).toContain(psdNote);
+  for (const app of ["PhotoCraft", "Compositor"])
+    expect(fileGrade("photoshop", app)).toMatchObject({
+      total: 0,
+      note: expect.stringContaining("of 19 templates"),
+    });
   const figure = view.container.querySelector("#psd-benchmark");
   ok(figure);
   expect(
@@ -829,30 +877,41 @@ it("accounts for all comparable PSDs without showing the synthetic fixtures", as
   );
   expect(view.container.querySelector("#psd-blend-and-clipping")).toBeNull();
   expect(view.container.querySelectorAll("details tbody tr")).toHaveLength(26);
-  expect(view.getByText(/Download all 26 results/).getAttribute("href")).toBe(
-    "/store-preview/samples/psd/results.csv",
-  );
+  // oracle-change: The panel links only to the Mac app results. The CSV also holds an older web test.
+  expect(
+    view.getByText("Results in both Mac apps").getAttribute("href"),
+  ).toMatch(/\/psd-import\/mac-apps\/README\.md$/);
+  expect(
+    view.container.querySelector('a[href$="/psd/results.csv"]'),
+  ).toBeNull();
 });
 
 it("reopens a real PSD example from a shared link and tracks later selections", async () => {
-  const { PsdFidelity } = await import("./store-file-fidelity");
+  const { FileGallery, psdExamples } = await import("./store-file-fidelity");
+  // oracle-change: The page has one PSD sample, so a second entry stands in for the next one.
+  const [nebula] = psdExamples;
+  ok(nebula);
+  const files = [
+    { ...nebula, name: "Second sample", anchor: "psd-second" },
+    nebula,
+  ];
   const previous = location.href;
   try {
     history.replaceState(null, "", "/apps/alternatives/photoshop/");
-    const gallery = render(<PsdFidelity />);
+    const gallery = render(<FileGallery files={files} />);
     // oracle-change: Preserve deep links and history navigation on the new native artwork examples.
     fireEvent.click(gallery.getByRole("button", { name: "Omega Nebula" }));
     expect(location.hash).toBe("#psd-m17");
     gallery.unmount();
-    const reopened = render(<PsdFidelity />);
+    const reopened = render(<FileGallery files={files} />);
     expect(
       reopened.getByRole("button", { name: "Omega Nebula", pressed: true }),
     ).toBeTruthy();
-    history.replaceState(null, "", "#psd-summit");
+    history.replaceState(null, "", "#psd-second");
     fireEvent(window, new HashChangeEvent("hashchange"));
     expect(
       reopened.getByRole("button", {
-        name: "Mountain landscape",
+        name: "Second sample",
         pressed: true,
       }),
     ).toBeTruthy();

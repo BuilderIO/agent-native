@@ -8,65 +8,55 @@ export const designcraft: AppGuide = {
   title: "DesignCraft review: Can it replace InDesign in 2027?",
   description:
     "DesignCraft suits your own flyers, menus, zines and small booklets, and it's free. Stay with InDesign for long books and paid work with a deadline.",
+  intro:
+    "Can you update an old InDesign flyer without paying for another year? DesignCraft opens .indd files for free, but you’ll need to check what happened to the type.",
   edition:
-    "Tested December 2026 · DesignCraft 0.23.0, web version and command-line tool",
+    "December 2026 · We tried the 0.22.0 web edition that Get installs and DesignCraft’s 0.23.0 command-line tool.",
   choice:
     "A free, open-source InDesign alternative for Mac, Windows, Linux and the browser",
   reason:
-    "DesignCraft opens .indd files and works with frames, parent pages and styles much as InDesign does. It's a good home for your own small layouts, and a way into old ones without a subscription, as long as you check every page.",
+    "DesignCraft can open an old .indd layout without a subscription. It suits projects you can check page by page and deliver as a PDF.",
   window: {
-    src: "/store-preview/guides/indesign/booklet-window-designcraft.webp",
-    width: 2200,
-    height: 1375,
-    alt: "A spread from an electronics booklet open in DesignCraft, with tools on the left and pages and layers on the right",
+    src: "/store-preview/guides/designcraft/coastal-light.png",
+    width: 1440,
+    height: 900,
+    alt: "A lighthouse photo on the left page of Coastal light and two columns of text on the right, with one text frame selected in DesignCraft",
   },
   verdict: {
     intro:
       "DesignCraft suits someone who opens a layout app a few times a year: a menu, a zine, a club newsletter, or an old InDesign booklet that needs one date changed. Most of the tools you'd reach for are there, and it costs nothing. The risk is in what goes missing quietly, so it isn't ready for work you can't check page by page.",
     good: [
-      "**Your old layouts open and stay editable.** DesignCraft reads .indd files without InDesign on your computer. A 28-page booklet kept its pictures, its named styles and nearly all its text.",
-      "**The working tools are here.** Long text runs through linked frames, one style controls every heading, and a spreadsheet can fill in names for personalized copies.",
-      "**Nobody can lock you out.** There's no subscription or license server, and the code is public. InDesign costs $22.99 a month on a yearly plan, even if you open it twice.",
+      "**You can reopen old work.** DesignCraft’s command-line tool opened a flyer and a leaflet saved in InDesign. Keep the originals so you can compare the text.",
+      "**Text flows between linked frames.** In the 0.22.0 web edition, we added a line near the top of the first frame. Its last line moved into the second frame.",
+      "**You can use it without a subscription.** DesignCraft is free and open source. InDesign’s US annual plan costs $22.99 a month.",
     ],
     bad: [
-      "**Text can vanish when you open an InDesign file.** Every file we opened lost some, though most of them were missing their fonts. DesignCraft also drops endnotes without telling you, so compare against a PDF from InDesign.",
+      "**Check every heading.** A leaflet opened without its original fonts lost three headings in DesignCraft’s command-line tool. The importer also skips endnotes without warning.",
       "**Sending work back is a gamble.** DesignCraft can't save .indd. It exports IDML for InDesign to open, but its makers say that trip isn't proven on real files.",
-      "**Print files need care.** The newer PDF/X-4 failed DesignCraft's own check on our booklet because some artwork was still in RGB, or screen color. The older PDF/X-1a passed.",
+      "**Ask your printer for a proof.** One report describes gray or brown bands in blue gradients in PDF/X-1a files. Check skies and other smooth changes of color.",
     ],
   },
   slides: [
     {
-      src: "/store-preview/guides/indesign/booklet-window-designcraft.webp",
-      alt: "A booklet spread open in DesignCraft with pages and layers on the right",
+      src: "/store-preview/guides/designcraft/coastal-light.png",
+      width: 1440,
+      height: 900,
+      alt: "A lighthouse photo on the left page of Coastal light and two columns of text on the right, with one text frame selected in DesignCraft",
       caption:
-        "Two facing pages of a booklet in DesignCraft, with the Pages and Layers panels on the right.",
-      credit: {
-        text: "Booklet: Connected Interaction Kit, TU Delft",
-        href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
-      },
-    },
-    {
-      src: "/store-preview/guides/indesign/text-designcraft.webp",
-      alt: "A paragraph selected in DesignCraft, with its style, font and size on the right",
-      caption:
-        "Select some text in DesignCraft and its style, font and spacing appear on the right, much as in InDesign.",
-      credit: {
-        text: "Booklet: Connected Interaction Kit, TU Delft",
-        href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
-      },
+        "Our sample spread in DesignCraft 0.22.0 on the web. The type settings for the column under “The tower” appear on the right.",
     },
   ],
   headline: "How does DesignCraft feel next to InDesign?",
-  body: "Familiar. The tools are on the left, pages and layers are on the right, and text runs through linked frames. **If you've made a booklet in InDesign, you'll know your way around DesignCraft.** It's also very new. Its makers call it pre-alpha, and say it has had little testing on Windows and Linux.",
+  body: "**How you hand off the layout matters.** If a colleague needs to edit it in InDesign, send an IDML copy and a PDF so they can check the layout.",
   result:
-    "Opened with its command-line tool, DesignCraft kept the pictures, named styles and nearly all the text of a 28-page InDesign booklet. Body text mostly landed where it should, and some pages looked almost the same.",
-  snag: "The line under the booklet’s headings disappeared throughout, and text was cut off in three places. Pink shadows appeared behind four drawings that weren’t in InDesign’s PDF.",
+    "DesignCraft’s command-line tool opened all four InDesign files we tried, from a one-page flyer to a 28-page booklet.",
+  snag: "All four layouts lost some text. Even with the booklet’s original fonts and pictures, text was cut off in three frames.",
   comparison: "Features",
   tradeoff:
-    "DesignCraft covers columns, linked text, styles, tables, data merge and print PDFs. **It can't save an .indd file, build one index for a whole book or collect comments through a link.** InDesign does all three.",
+    "**For personalized mailings, use the desktop app.** DesignCraft’s guide shows how Data Merge fills a layout from a CSV file. In the 0.22.0 web edition, Select Data Source opened no file picker, so we couldn’t choose our CSV. Data Merge made no copies. **Stay with InDesign if you need to save .indd files, build one index across several chapters or collect comments through a link.**",
   compatibility: {
     heading: "Can you send DesignCraft work back to InDesign?",
-    body: "Perhaps, so don't promise it. DesignCraft can't save .indd, but it can export IDML, which InDesign is meant to open. **Its makers say that trip isn't proven on real files, and we haven't tested it.** Try one file with the other person first, keep the original, and send a PDF so they can see how each page should look.",
+    body: "**If your colleague needs an .indd file, keep the job in InDesign.** DesignCraft can export IDML, the format InDesign uses to exchange layouts. Send one sample along with a PDF and ask your colleague to check the text and pictures in InDesign before you move the rest.",
     evidence: {
       label: "What DesignCraft can open and save",
       href: "https://github.com/storytold/designcraft/blob/main/docs/file-format-parity.md",
@@ -74,95 +64,47 @@ export const designcraft: AppGuide = {
   },
   takeaway:
     "**Choose DesignCraft for your own flyers, menus, zines and small booklets, or to get into an old .indd file.** Stay with InDesign for paid work with a deadline, for long books and for anyone who expects an .indd back.",
-  feedback:
-    "DesignCraft has grades for features and development. Compatibility isn't graded yet, so its overall score says “so far”. Speed and user feedback aren't graded either. We opened four InDesign files with DesignCraft's command-line tool. All four lost some text, though three of them were missing their fonts.",
+  method: [
+    [
+      "InDesign sets the standard for its own files, so we didn’t measure its A for compatibility.",
+    ],
+  ],
   original: "indesign",
   studies: {},
   stories: [
     {
-      kind: "images",
+      kind: "story",
       id: "open-indd",
       heading: "Can DesignCraft open InDesign files?",
-      body: "Yes, .indd and IDML, but check every page. Here the line under the heading is gone, the small labels have pushed the text apart, and the last line has dropped out of its frame. Other pages came much closer. **Endnotes are the bigger danger: DesignCraft drops them, text and all, without a warning.** Install the document's fonts first, or whole headings can go missing, and keep a PDF from InDesign to compare.",
-      images: [
+      blocks: [
         {
-          label: "Adobe InDesign",
-          src: "/store-preview/guides/indesign/component-page-original.webp",
-          alt: "A component list from the booklet in InDesign's own PDF",
-          width: 1250,
-          height: 2000,
-        },
-        {
-          label: "DesignCraft",
-          src: "/store-preview/guides/indesign/component-page-designcraft.webp",
-          alt: "The same page from DesignCraft, with wider gaps between the lines and no line under the heading",
-          width: 1250,
-          height: 2000,
-        },
-        {
-          label: "What changed",
-          src: "/store-preview/guides/indesign/component-page-difference.webp",
-          alt: "The differences between the two pages marked in red",
-          width: 1250,
-          height: 2000,
-        },
-      ],
-      credit: [
-        "Booklet: ",
-        {
-          text: "Connected Interaction Kit, TU Delft",
-          href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
+          text: [
+            "DesignCraft reads .indd and IDML. **Compare the last line in each frame with your original.** When we used the command-line tool to open a flyer without its fonts, text no longer fit in 24 places. The importer also skips endnotes without warning.",
+          ],
         },
       ],
     },
     {
-      kind: "images",
+      kind: "story",
       id: "missing-text",
-      heading: "Will DesignCraft tell you when text doesn't fit?",
-      body: "Yes, and this is the first place to look after opening an InDesign file. A page with a missing line can still look finished. **DesignCraft's Preflight list gives you the page and the number of characters that don't fit**, along with missing fonts and pictures. Start with the errors, because the warnings run long. If text doesn't fit, make the frame taller or cut a few words. It won't tell you about lost endnotes.",
-      images: [
+      heading: "How do you find missing text?",
+      blocks: [
         {
-          label: "DesignCraft",
-          src: "/store-preview/guides/indesign/preflight-designcraft.webp",
-          alt: "DesignCraft's Preflight list showing 22 characters that don't fit on page 2",
-          width: 2200,
-          height: 1375,
-        },
-      ],
-      credit: [
-        "Booklet: ",
-        {
-          text: "Connected Interaction Kit, TU Delft",
-          href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
+          text: [
+            "**Keep a PDF of the original open beside the layout.** Check the last few words in each frame. If the text runs past the bottom, make the frame taller or shorten the text. Check endnotes separately.",
+          ],
         },
       ],
     },
     {
-      kind: "images",
+      kind: "story",
       id: "print-pdf",
       heading: "Can DesignCraft make a PDF for a print shop?",
-      body: "Yes, but ask the shop which kind it takes. **PDF/X-1a is the one that passed.** All 28 pages of this booklet cleared DesignCraft's own check. One open report says it can leave gray or brown bands in pictures with blue gradients, such as skies, so look at those closely. PDF/X-4 failed because some artwork was still in RGB, or screen color. Going by DesignCraft's code, ordinary photos should pass that check, but RGB colors you pick in the layout, or RGB inside a placed PDF, can fail. The Commercial Printing preset adds marks but doesn't set either standard. We haven't sent a file to a press, so ask for a proof.",
-      images: [
+      blocks: [
         {
-          label: "Adobe InDesign",
-          src: "/store-preview/guides/indesign/export-indesign.webp",
-          alt: "InDesign's Export Adobe PDF window, with menus for the preset and the PDF/X standard",
-          width: 2200,
-          height: 1375,
-        },
-        {
-          label: "DesignCraft",
-          src: "/store-preview/guides/indesign/export-designcraft.webp",
-          alt: "PDF/X-1a and PDF/X-4 in DesignCraft's list of PDF presets",
-          width: 2200,
-          height: 1375,
-        },
-      ],
-      credit: [
-        "Booklet: ",
-        {
-          text: "Connected Interaction Kit, TU Delft",
-          href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
+          text: [
+            "Ask the print shop whether it takes PDF/X-1a or PDF/X-4. **The Commercial Printing preset alone doesn’t select either standard.** DesignCraft’s code shows that RGB colors in a layout or a placed PDF can fail its PDF/X-4 check. A user reported bands in blue gradients with PDF/X-1a. Ask for a proof before the full run.",
+          ],
         },
       ],
     },
@@ -173,35 +115,8 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, with paragraph styles, as in InDesign. The booklet's styles came across with their names. **Change a style once and every heading that uses it follows**, on every page. The text below moves down to make room. Here the last link now touches the pink box, so look at the bottom of each page afterwards.",
+            "Yes. **Change a paragraph style once and every heading that uses it follows.** In the 0.22.0 web edition, we enlarged a heading and applied the same style to a second heading. A character style let us underline just one word. Check the bottom of the page afterwards, since larger headings push the text below them down.",
           ],
-        },
-        {
-          images: [
-            {
-              label: "DesignCraft",
-              detail: "before",
-              src: "/store-preview/guides/indesign/heading-style-before-designcraft.webp",
-              alt: "A booklet page of links with three small red headings",
-              width: 1029,
-              height: 1616,
-            },
-            {
-              label: "DesignCraft",
-              detail: "after",
-              src: "/store-preview/guides/indesign/heading-style-after-designcraft.webp",
-              alt: "The same page after one style change, with all three red headings larger",
-              width: 1029,
-              height: 1616,
-            },
-          ],
-        },
-      ],
-      credit: [
-        "Booklet: ",
-        {
-          text: "Connected Interaction Kit, TU Delft",
-          href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
         },
       ],
     },
@@ -212,7 +127,7 @@ export const designcraft: AppGuide = {
     "text-that-flows-from-frame-to-frame":
       "Both can run one story through linked frames. DesignCraft’s makers say its automatic page creation can leave extra pages that are hard to delete, so link frames by hand.",
     "pdf-x-files-for-printers":
-      "DesignCraft’s PDF/X-4 failed its own check on our booklet because some artwork was still in RGB. Its older PDF/X-1a passed that check, though an open report shows gray or brown bands in pictures with blue gradients. Ask your printer which one they take.",
+      "DesignCraft’s PDF/X-4 check can flag RGB colors in a layout or a placed PDF. One user reported gray or brown bands in blue gradients with PDF/X-1a. Ask your printer for a proof.",
   },
   questions: [
     [
@@ -223,7 +138,7 @@ export const designcraft: AppGuide = {
     ],
     [
       "Is DesignCraft ready for paid print work?",
-      "Not for anything you can't check yourself. **Its makers still call it pre-alpha**, and they list what's missing in public. For a simple flyer or booklet with a printed proof, it can do the job.",
+      "Start with a small job you can proof yourself. **Its makers still call it pre-alpha.** Check a printed copy before you order a full run, especially if the design has gradients.",
       "What DesignCraft still lacks",
       "https://github.com/storytold/designcraft/blob/main/docs/gaps.md",
     ],
@@ -241,7 +156,7 @@ export const designcraft: AppGuide = {
     ],
     [
       "Does DesignCraft save my work reliably?",
-      "It keeps a recovery copy of unsaved work every 30 seconds. Still, one person had a long InDesign document that opened but wouldn't save in an earlier version, and nobody has found the cause. **Before you move a long document, save it, close it and open it again.**",
+      "DesignCraft’s guide says it keeps a recovery copy every 30 seconds. One user reported a long layout that opened but wouldn’t save in an earlier version. **Before you move a long document, save a copy, close it and open it again.**",
       "The open report about saving",
       "https://github.com/storytold/designcraft/issues/3211",
     ],

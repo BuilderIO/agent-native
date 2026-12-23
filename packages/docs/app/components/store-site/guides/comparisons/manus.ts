@@ -30,17 +30,17 @@ export const manus: GuideData = {
         id: "local-model",
         name: "Run on a model on your own computer",
         values: ["missing", "verified"],
-        note: "Manus works on its own cloud service.",
+        note: "Manus’s own assistant runs in the cloud.",
         sources: ["https://manus.im/models", "https://docs.openclaw.ai/"],
       },
       {
         id: "schedules",
         name: "Run work on a schedule",
-        values: ["verified", "verified"],
-        note: "The free Manus plan allows two schedules. The OpenClaw edition in the Agent-Native Store has schedules turned off.",
+        values: ["verified", "partial"],
+        note: "The free Manus plan allows two schedules. OpenClaw from its own site can run scheduled tasks. The Store edition has schedules turned off.",
         sources: [
           "https://manus.im/docs/automations",
-          "https://docs.openclaw.ai/automation/cron-jobs",
+          "https://github.com/BuilderIO/agent-native-desktop/blob/6ac2ceae04dee9a441ae0492efcfe989985a38af/apps/desktop/src/electron/localWeb/openclaw.ts#L93-L95",
         ],
       },
       {
@@ -86,11 +86,11 @@ export const manus: GuideData = {
       {
         id: "chat-apps",
         name: "Take requests from chat apps",
-        values: ["verified", "verified"],
-        note: "Manus takes requests from Telegram, Slack and email. OpenClaw also works with WhatsApp, Discord, iMessage and more. The edition in the Agent-Native Store has chat apps turned off.",
+        values: ["verified", "partial"],
+        note: "Manus takes requests from Telegram, Slack and email. OpenClaw from its own site can take requests from chat apps. The Store edition has chat apps turned off.",
         sources: [
           "https://manus.im/blog/manus-agents-telegram",
-          "https://docs.openclaw.ai/",
+          "https://github.com/BuilderIO/agent-native-desktop/blob/6ac2ceae04dee9a441ae0492efcfe989985a38af/apps/desktop/src/electron/localWeb/openclaw.ts#L93-L95",
         ],
       },
       {
@@ -126,12 +126,12 @@ export const manus: GuideData = {
     ],
   },
   gridIntro:
-    "**You lose the finished product more than the abilities.** Manus wraps research, slides, websites and hosting in one place. OpenClaw matches most of the underlying skills, and adds local models and a longer list of chat apps, but you put the pieces together.\n\n**The version of OpenClaw in the Agent-Native Store is simpler.** It runs when you ask, with schedules and chat apps turned off. For a report that arrives every morning, install OpenClaw from its own site on a computer that stays on.",
+    "OpenClaw’s Features and Overall grades went from an A to a B because the edition Get installs has schedules and chat apps turned off. OpenClaw from its own site has both.\n\n**You lose the finished product more than the abilities.** Manus wraps research, slides, websites and hosting in one place. OpenClaw matches most of the underlying skills, and adds local models and a longer list of chat apps, but you put the pieces together.\n\n**The version of OpenClaw in the Agent-Native Store is simpler.** It runs when you ask, with schedules and chat apps turned off. For a report that arrives every morning, install OpenClaw from its own site on a computer that stays on.",
   feedback: [
     {
       name: "Manus",
-      love: "Finished work from a short request. One person “used it for months for exploring ideas, making reports”. Another says it helped them make “an American football game” and a children’s book.",
-      miss: "Predictable costs. One person calls the cost “ridiculous”.",
+      love: "Exploring ideas and making reports. One person used it for that “for months”.",
+      miss: "A lower price. One person says it “ends up being expensive”.",
       quotes: [
         {
           text: "used it for months for exploring ideas, making reports",
@@ -139,21 +139,16 @@ export const manus: GuideData = {
           href: "https://news.ycombinator.com/item?id=48094286",
         },
         {
-          text: "an American football game",
-          source: "App Store",
-          href: "https://apps.apple.com/us/app/id6740909540?see-all=reviews",
-        },
-        {
-          text: "but the cost is ridiculous",
-          source: "App Store",
-          href: "https://apps.apple.com/us/app/id6740909540?see-all=reviews",
+          text: "Of course Manus has a wrapper around this w some token system, but it ends up being expensive",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=49260781",
         },
       ],
     },
     {
       name: "OpenClaw",
       love: "Small daily chores and a memory they own. One person uses it for to-do lists and Chinese vocabulary, and “now it uses about 25¢ per week”. Another keeps it on an old MacBook for weekly summaries, and likes that you “send one message from my phone and it does something probably productive”.",
-      miss: "Reliability and restraint. One person who gave up on it says “it seems to fall apart when you give it any real work”. Of a first day with an expensive model, another says “it costs me ~$500”.",
+      miss: "Reliability and restraint. One person who gave up on it and on Hermes, a similar agent, says “it seems to fall apart when you give it any real work”. Of a first day with an expensive model, another says “it costs me ~$500”.",
       quotes: [
         {
           text: "now it uses about 25¢ per week",
@@ -219,5 +214,5 @@ export const manus: GuideData = {
   takeaway:
     "**Switch to OpenClaw** if you’re comfortable setting up software, want small recurring chores done cheaply, or need the model and files to stay on your own machine.\n\n**Stay with Manus** if you want polished reports, slides or websites with no setup, or work that carries on after you close your laptop.\n\nIf your main problem is running out of credits, try the same job in OpenClaw with a low-cost model before you cancel.",
   method:
-    "Versions. OpenClaw 2026.12.17 and Manus Studio 2.1.13, December 2026. Features and prices come from each product’s own pages, read December 22, 2026. The pictures of Manus are its maker’s own, and so are the OpenClaw chats about invoices and a family trip. The other OpenClaw pictures are ours. We didn’t use a Manus account, so nothing about Manus comes from our own testing.\n\nFeature score. One point for supported, half for partial, none for missing, across 12 rows. Each scores 11. The Agent-Native version of OpenClaw would score 9, because it has no schedules or chat apps.\n\nCompatibility. Doesn’t apply, because neither app has a file format of its own. What you can take with you is described above.\n\nUser feedback. We used Hacker News reports for both assistants. Neither had the 40 reports needed for a grade.\n\nDevelopment. The number of months with a dated public release, out of the last 12 full months, or every full month since the first release if that’s shorter. OpenClaw had releases in 12 of 12 months. Manus did too, counting dated product launches on its blog and versions in the App Store.\n\nA Claude model wrote this page, and Gemini and Muse models helped sort the user reviews. Their makers, Anthropic, Google and Meta, all offer AI assistants that compete with Manus and OpenClaw.",
+    "We removed the Development grade for Manus because its update list leaves out the years, so we couldn’t tell which releases counted.\n\nWe checked features and prices on each maker’s own pages and checked the Store edition’s settings in its public code. The pictures of Manus and OpenClaw come from their makers.\n\nFeature score. Manus earned 11 of 12 points and OpenClaw earned 10. OpenClaw gets half credit for schedules and chat apps because the edition we offer turns both off.\n\nUser feedback. We used Hacker News reports for both assistants. Neither had the 40 reports needed for a grade.\n\nOpenClaw published a release in each of the last 12 full months.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse helped sort user reports. Their makers, Anthropic, OpenAI, Google and Meta, all offer AI assistants that compete with Manus and OpenClaw.",
 };

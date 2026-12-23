@@ -7,76 +7,47 @@ export const posthog: AppGuide = {
   path: "/apps/reviews/posthog/",
   title: "PostHog review: Can it replace Amplitude?",
   description:
-    "PostHog suits teams where engineers own the analytics. Keep Amplitude if product managers and marketers do most of the exploring.",
+    "PostHog suits teams where engineers own the analytics. Keep Amplitude if your team relies on its dashboards or wants more free recordings.",
   edition:
-    "Reviewed December 2026 · PostHog Cloud · From its documentation, demo pictures and user reports",
+    "Reviewed December 2026 · PostHog Cloud · Documentation and user reports",
   choice: "A mostly open source Amplitude alternative for engineering teams",
   reason:
-    "PostHog suits teams where engineers own the analytics. Charts, recordings, error tracking and feature flags share one place, and most of the code is open.",
-  window: {
-    src: "/store-preview/guides/posthog/dashboard-posthog.webp",
-    width: 1644,
-    height: 1164,
-    alt: "A PostHog dashboard for a made-up video service, with viewer trends and a free trial funnel.",
-  },
-  slides: [
-    {
-      src: "/store-preview/guides/posthog/funnel-posthog.webp",
-      alt: "A three-step purchase funnel in PostHog with the people who left and the time taken at each step.",
-      caption:
-        "PostHog counts the people you lost at each step and shows how long the others took. Picture from PostHog’s guide.",
-      source: "https://posthog.com/docs/product-analytics/funnels",
-    },
-    {
-      src: "/store-preview/guides/posthog/paths-posthog.webp",
-      alt: "A PostHog paths chart following visitors from a home page through the documentation to pricing.",
-      caption:
-        "PostHog’s paths show the routes people really take. Picture from PostHog’s guide.",
-      source: "https://posthog.com/docs/product-analytics/paths",
-    },
-    {
-      src: "/store-preview/guides/posthog/flag-editor-posthog.webp",
-      alt: "The feature flag editor in PostHog, beside a long menu of its other tools.",
-      caption:
-        "PostHog’s menu runs from dashboards to surveys, and feature flags share it. Picture from PostHog’s guide.",
-      source: "https://posthog.com/docs/feature-flags/creating-feature-flags",
-    },
-  ],
-  originalLead: "/store-preview/guides/amplitude/chart-amplitude.webp",
+    "PostHog puts recordings, errors and feature flags beside your charts. If you move from Amplitude, plan time to rebuild the dashboards your team uses.",
+  slides: [],
   verdict: {
     intro:
-      "PostHog is analytics for the people who write the code. Charts, session recordings and a full error tracker sit in one app with feature flags, which let you turn something on for some people first. Most of its source code is open. The same breadth can make it hard going for everyone else on the team.",
+      "Signups fall after a release. Was it a broken form or a change people didn’t like? **PostHog puts the signup funnel, recorded visits and error reports in one place.** That helps engineers investigate, though the long menu can take time to learn.",
     good: [
-      "**You can follow a bad number to the bug behind it.** Open the recording of someone who gave up, find the error they hit and assign it to an engineer, all in PostHog. Amplitude has recordings too, but it doesn’t have that list of errors to assign and resolve.",
-      "**You can start for free without risking a bill.** If you pass the free limit with no card on file, PostHog stops collecting until the next month. You get a gap in your data, not a bill. Test results are free too, so you can see which version of an A/B test won.",
-      "**It’s open about its code and its prices.** Engineers can check how a number is worked out, because most of the source is public. If the rules say your data has to stay with you, there’s a free version to install yourself. The rates are published as well, so you can estimate a bill without a sales call.",
+      "**You can assign an error to an engineer.** Both services document how to open recordings from a funnel. PostHog’s error tracker also groups errors into issues your team can assign and resolve.",
+      "**You can start without a card.** PostHog’s pricing page says collection stops at the free limit if you haven’t added one. You won’t get a bill, but you can lose data until the allowance renews.",
+      "**You can run your own copy.** Most of PostHog’s code is public under the MIT license. If your data has to stay on your servers, check which features you need before you install it.",
     ],
     bad: [
-      "**There’s a lot to find your way around.** Charts share one long menu with tools for errors, surveys and moving data, and some people find it overwhelming. If product managers or marketers will use PostHog, have them build a chart in it before you decide.",
-      "**Hosting it yourself makes you the administrator.** You install it, keep it updated and fix it when it breaks, because PostHog doesn’t offer support for your own copy. Some features are missing too, such as grouping your numbers by customer company. Past about 100,000 events a month, PostHog recommends moving to its hosted service.",
-      "**Amplitude’s free plan covers more events.** It allows twice as many a month as PostHog’s. You also have to join a paid PostHog plan before you bring your Amplitude history over, though PostHog doesn’t charge for the import. Once you’re paying, events from signed-in people cost far more than anonymous ones, so check which kind you mostly have.",
+      "**A simple dashboard comes with a long menu.** Charts share space with surveys, feature flags and error tracking. If you only need a visitor count, that can be a lot to learn.",
+      "**Hosting it yourself makes you the administrator.** You install it, keep it updated and fix it when it breaks, because PostHog doesn’t offer paid support for your own copy. Some features are missing too, such as grouping your numbers by customer company. Past about 100,000 events a month, PostHog recommends moving to its hosted service.",
+      "**Moving your history takes more than a free account.** PostHog requires a paid plan to import Amplitude events, even though the import itself is free. You’ll need to rebuild saved charts and dashboards.",
     ],
   },
   headline: "Will PostHog feel like home after Amplitude?",
-  body: "If you’re an engineer, it should. PostHog keeps **charts, recordings, errors and feature flags in one long menu**, with an SQL editor among them. The basics carry over from Amplitude: funnels, retention and paths work on the same idea of events and the people behind them. What changes is how much sits around them, from surveys to data pipelines.",
+  body: "You’ll recognize the funnels, retention charts and paths. PostHog puts them in a menu that also includes recordings, errors and feature flags. **Start with the funnel to see where signups fell.**",
   result:
-    "The payoff comes when a number looks wrong. Both apps can open the recordings of people who dropped out. **PostHog also gathers the errors they hit into a list your engineers can assign and resolve**, so the bug behind a drop doesn’t need a second tool.",
-  snag: "PostHog’s size is a common complaint. One person **felt it was “a labyrinth”**. Another likes PostHog but is “overwhelmed by their huge UI”. Someone who chose it for its simplicity now asks an AI assistant to make the changes instead. Amplitude has the opposite reputation in places: one company says it’s the only analytics tool its whole team took to. If product managers do the exploring, let them try PostHog before you move.",
+    "A recording can show what happened on the page just before someone gave up. The error tracker gives engineers a place to follow up.",
+  snag: "One user who persuaded their team to switch to PostHog for its simplicity later struggled to find the controls and asked Claude to make changes. Before moving, have someone who uses your Amplitude dashboard try rebuilding a chart.",
   comparison: "Features",
   tradeoff:
-    "PostHog covers the everyday Amplitude charts. Amplitude has recordings and feature flags too, but PostHog goes further with errors, grouping them into issues you can assign and resolve. **Its free plan includes saved behavioral cohorts and a few alerts.** Amplitude adds those on its Plus plan, which is free up to 2 million events but needs a card. Hosting it yourself is the weak spot. PostHog aims that version at hobbyists, offers no paid support for it and leaves out features such as group analytics and dashboard subscriptions.",
+    "**Consider which people you want to follow.** PostHog’s free plan lets you save groups based on what people did, such as visiting the signup page without finishing. Amplitude lists saved groups on Plus. PostHog’s free plan limits paths to five steps, so check whether that covers the journey you want to see.",
   compatibility: {
     heading: "Can you bring your Amplitude history to PostHog?",
-    body: "Yes, your events can move, but **PostHog asks you to join a paid plan before you import them**. The import itself is free. Each job covers up to a year. A very large history has to be exported and prepared by hand. Charts, dashboards and cohorts have to be made again. Don’t panic if PostHog shows fewer visitors afterwards. It blocks bots by default, and its guide says Amplitude doesn’t.",
+    body: "**Your events can move. Your charts, dashboards and saved groups need rebuilding.** PostHog’s migration guide says each import covers up to a year and requires a paid plan. The import itself is free. Large projects may need a manual export.\n\nRun both services side by side before you compare totals. PostHog says it filters out bots by default and Amplitude doesn’t, so visitor counts can differ.",
     evidence: {
       label: "PostHog’s guide to moving from Amplitude",
       href: "https://posthog.com/docs/migrate/migrate-from-amplitude",
     },
   },
   takeaway:
-    "**Switch to PostHog if engineers own your analytics** and you want recordings, errors and feature flags beside your charts. It can also save money if you mostly track anonymous visitors, as long as you set a billing limit for each product on the first day. **Stay with Amplitude if product managers and marketers do most of the exploring**, or if nearly all your events belong to signed-in people, because PostHog charges far more for those. Stay too if you’re under 2 million events a month and price is the only reason to go. Amplitude is still free there.",
+    "**Choose PostHog if engineers investigate problems in your signup flow.** They can check recordings, assign errors and try a fix with a feature flag. Before switching, estimate the bill using the share of events tied to identified people.\n\n**Stay with Amplitude if the team already relies on its dashboards** and the free plan covers your needs. You can record more visits for free, and you won’t have to rebuild those charts.",
   feedback:
-    "PostHog’s user feedback comes from people describing their own use on public forums. Its bug tracker is left out, because people go there when something is broken. We haven’t loaded the same events into both, so neither app has a grade for speed.",
+    "We used the makers’ documentation for PostHog Cloud and Amplitude features, prices and migration limits. Amplitude published the funnel and checkout illustrations. User feedback excludes bug trackers. Last updated December 2026.",
   original: "amplitude",
   studies: {},
   stories: [
@@ -84,13 +55,8 @@ export const posthog: AppGuide = {
       kind: "images",
       id: "funnels",
       heading: "Can PostHog show me where people give up?",
-      body: "You won’t lose your funnels by moving. PostHog and Amplitude both show how many people reach each step of a signup or a purchase, how many leave and how long the rest take. Both also open recordings of the people who left. What Amplitude does better: **it can name the leakiest or slowest step for you**. What to watch in PostHog: it ignores any step after the end of your date range. If people take a day or two to buy, extend the dates and count only the people who started in the period you care about. Otherwise your PostHog conversion rate will look worse than it is.",
+      body: "**A funnel shows where people leave.** For a shop, compare how many people view a product, add it to their cart and check out. Both services document how to open recordings of the people who left.\n\nWhen rebuilding an Amplitude funnel, check the dates. PostHog’s guide says it ignores steps after the end date. If someone starts on Friday and buys on Saturday, a chart ending on Friday misses the sale. Extend the dates and compare the same group of starters.",
       images: [
-        {
-          label: "PostHog",
-          src: "/store-preview/guides/posthog/funnel-posthog.webp",
-          alt: "PostHog’s purchase funnel: view product, add to cart and checkout, with people lost and time taken.",
-        },
         {
           label: "Amplitude",
           src: "/store-preview/guides/posthog/funnel-amplitude.webp",
@@ -98,12 +64,7 @@ export const posthog: AppGuide = {
         },
       ],
       credit: [
-        "Pictures by the makers, with different sample data. PostHog’s is from ",
-        {
-          text: "its funnel guide",
-          href: "https://posthog.com/docs/product-analytics/funnels",
-        },
-        ". Amplitude’s is a simplified illustration from ",
+        "Amplitude’s funnel illustration comes from ",
         {
           text: "its website",
           href: "https://amplitude.com/web-analytics",
@@ -115,13 +76,8 @@ export const posthog: AppGuide = {
       kind: "images",
       id: "session-replay",
       heading: "Can PostHog show me what went wrong?",
-      body: "A recording can settle an argument that a chart can’t. PostHog and Amplitude both play back a visit beside a list of what the person did, and both can show console messages and network requests. What works well: PostHog **hides what people type into forms** before it leaves their browser, and so does Amplitude unless you loosen its setting. What doesn’t: other text on the page stays visible in both until you mask it. The makers’ pictures here show typed text too, which a real recording hides unless you change that setting. PostHog’s free plan covers 5,000 recordings a month to Amplitude’s 10,000, and both keep them for about a month.",
+      body: "**A recording can show what happened between two steps.** Both companies show how to follow a visit beside a list of events.\n\nBoth companies say their default settings hide what people type into forms. Text elsewhere on the page can still show up. Check a sample recording with made-up details before you turn replay on for customers.",
       images: [
-        {
-          label: "PostHog",
-          src: "/store-preview/guides/posthog/replay-posthog.webp",
-          alt: "A recorded visit to a camper van site in PostHog, beside a timed list of pages and clicks.",
-        },
         {
           label: "Amplitude",
           src: "/store-preview/guides/posthog/replay-amplitude.webp",
@@ -129,12 +85,7 @@ export const posthog: AppGuide = {
         },
       ],
       credit: [
-        "Pictures by the makers, with different sample data. PostHog’s is from ",
-        {
-          text: "its session replay page",
-          href: "https://posthog.com/session-replay",
-        },
-        ". Amplitude’s is an illustration from ",
+        "Amplitude’s checkout illustration comes from ",
         {
           text: "its session replay page",
           href: "https://amplitude.com/session-replay",
@@ -143,29 +94,27 @@ export const posthog: AppGuide = {
       ],
     },
     {
-      kind: "images",
+      kind: "story",
       id: "experiments",
       heading: "Can PostHog test a change before everyone gets it?",
-      body: "This is where PostHog’s free plan gives you more. Both apps let you turn a feature on for some people first, and both let you start an A/B test for free. What works well: **PostHog’s free plan shows you which version won** and how sure it is, and you can run several tests at once. Amplitude’s Free and Plus plans run one at a time. Amplitude’s guide lists its statistical tests on every plan, but its price page only includes experiment results from Growth, which you buy through its sales team. Ask what you’ll see before you rely on it. What to watch: PostHog counts how often your app asks about its flags. A million requests a month are free, and a busy site can pass that.",
-      images: [
+      blocks: [
         {
-          label: "PostHog",
-          src: "/store-preview/guides/posthog/experiment-posthog.webp",
-          alt: "PostHog experiment results: two new versions against the original, for signups and purchase value.",
+          text: [
+            "**Use a feature flag to show a change to just some visitors.** ",
+            {
+              text: "PostHog’s experiment guide",
+              href: "https://posthog.com/docs/experiments/analyzing-results",
+            },
+            " shows how to compare results. PostHog’s free allowance covers a million flag requests a month.",
+          ],
         },
-      ],
-      credit: [
-        "Picture by PostHog, with sample data, from ",
         {
-          text: "its guide to reading results",
-          href: "https://posthog.com/docs/experiments/analyzing-results",
+          text: [
+            "Amplitude lists one active experiment at a time on Free and Plus. Its guide describes statistical tests on every plan, but its ",
+            { text: "pricing page", href: "https://amplitude.com/pricing" },
+            " lists the results chart under Growth. Check which results you’ll see before you move a test.",
+          ],
         },
-        ". Amplitude’s limits are on ",
-        {
-          text: "its pricing page",
-          href: "https://amplitude.com/pricing",
-        },
-        ".",
       ],
     },
   ],
@@ -178,13 +127,13 @@ export const posthog: AppGuide = {
     ],
     [
       "Will PostHog cost less than Amplitude?",
-      "**It depends on whether you know who people are.** At 10 million events a month, PostHog lists $324 if they’re all anonymous and $1,080 if they’re all tied to known people. Events from your own servers count as known unless you change a setting. Amplitude lists $720, or $576 a month if you pay yearly. At 2 million, Amplitude is free and PostHog costs about $50 to $248.",
-      "Amplitude’s prices by volume",
-      "https://amplitude.com/pricing.md",
+      "**Check how many events are tied to a person.** At 5 million events a month, PostHog’s published rates work out to about $153 if all are anonymous or $560 if all are identified. Server events count as identified by default. Amplitude lists $281 per month for the same volume, or $225 a month billed yearly.",
+      "PostHog’s event rates",
+      "https://posthog.com/product-analytics/pricing",
     ],
     [
       "Can PostHog’s AI answer questions about my data?",
-      "**Yes, if you use PostHog Cloud.** Ask in plain English and it builds the chart, writes the SQL or finds the recording, then explains what it found. The free plan includes 500 credits a month, and after that each credit costs a cent. It isn’t in the version you host yourself. Amplitude has AI agents on every plan too, including the free one.",
+      "**Yes, if your organization has enabled PostHog AI on PostHog Cloud.** PostHog’s guide says you can ask in plain English to build a chart, write SQL or find a recording. The free plan includes 500 credits a month, and after that each credit costs a cent. It isn’t in the version you host yourself. Amplitude has AI agents on every plan too, including the free one.",
       "What PostHog AI can do",
       "https://posthog.com/docs/posthog-ai",
     ],
@@ -196,13 +145,13 @@ export const posthog: AppGuide = {
     ],
     [
       "Is all of PostHog open source?",
-      "**No, but most of it is.** The code for its enterprise features sits in its own folder, under a separate, proprietary license. The version you host yourself also leaves out paid features, such as audit logs, SAML sign-in and group analytics. Those come only with PostHog Cloud.",
+      "**Most of it is.** PostHog publishes its core under the MIT license. The enterprise features in its ee folder have a separate, proprietary license.",
       "PostHog’s license",
       "https://github.com/PostHog/posthog/blob/master/LICENSE",
     ],
     [
       "Should I host PostHog myself?",
-      "**Only if you’re happy to be its administrator.** PostHog suggests a server with 16 GB of memory, has no numbered releases for it and says it’s unlikely to grow past a few hundred thousand events without serious work.",
+      "**Only if you can look after the installation.** PostHog suggests a server with 16 GB of memory and recommends the cloud service above about 100,000 events a month. Its self-hosted version leaves out features such as group analytics and dashboard subscriptions.",
       "What to know before hosting PostHog",
       "https://posthog.com/docs/self-host/open-source/disclaimer",
     ],
@@ -214,7 +163,7 @@ export const posthog: AppGuide = {
     ],
     [
       "Do I need a PostHog account to use the app from this Store?",
-      "**Yes, a PostHog Cloud account.** The app opens your own project, and you can add mods such as Pin baseline, which shows how each number has changed since you pinned it.",
+      "**Yes, a PostHog Cloud account.** On a dashboard, the Pin baseline mod lets you compare loaded number tiles with their values when you pinned them. Changing dates or leaving the dashboard clears the comparison.",
       "PostHog in the Store",
       "https://www.agent-native.com/apps/store/posthog/",
     ],
@@ -227,13 +176,13 @@ export const posthog: AppGuide = {
     "source-code":
       "Most of PostHog is MIT licensed. Its enterprise features have a separate, proprietary license.",
     "self-hosting":
-      "PostHog offers no paid support for your own copy, and leaves out features such as group analytics, audit logs and SAML sign-in.",
+      "PostHog offers no paid support for your own copy, and leaves out features such as group analytics and dashboard subscriptions.",
   },
   reports: [
     {
       name: "Amplitude",
-      love: "People like **exploring a question in Amplitude** rather than staring at a fixed dashboard, and its generous free plan. One company says it’s the only analytics tool its whole team took to.",
-      miss: "They miss **a gentler step up from the free plan**. Several describe a steep jump in price. One spent days getting to a useful chart.",
+      love: "One company got **the whole team using Amplitude**, from engineers to designers. Another user liked the generous free plan.",
+      miss: "One person found the **jump in price** steep. Another spent days trying to make a useful chart.",
       quotes: [
         {
           text: "Amplitude has been the only analytics product that we've gotten the whole team using (operators, engineers, designers, product).",
@@ -254,8 +203,8 @@ export const posthog: AppGuide = {
     },
     {
       name: "PostHog",
-      love: "People like PostHog’s **free plan and having everything in one place**. Several also praise its AI, including one who doesn’t usually want AI in their tools.",
-      miss: "They miss **the simpler PostHog of a few years ago**. Others gave up on running it themselves, and a few found it slow. We haven’t timed it.",
+      love: "One startup relies on **the free plan**. Another user liked PostHog’s AI despite usually disliking AI additions to other products.",
+      miss: "One person struggled to **find the tools they needed**. Another switched to PostHog Cloud after trouble running it on their own servers.",
       quotes: [
         {
           text: "We use it at a startup I'm involved in (~5k MAU) and we have never paid a penny which I am constantly surprised by since it's such a backbone for us.",

@@ -20,6 +20,7 @@ import { comparisonPage } from "../components/store-site/store-comparison";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { loadDocsMessages } from "../i18n";
 import { localeAlternates } from "../lib/site-content-seo";
+import { socialCard } from "../lib/social-card.server";
 import { guideScores } from "../lib/store-report.server";
 import { SITE_URL, storeSocialImageMeta, withDefaultSocialImage } from "../seo";
 
@@ -37,6 +38,7 @@ export async function loader({
   if (!messages) throw new Error("Missing catalog for " + locale);
   const report = guide && locale === "en-US" ? guideScores(guide) : undefined;
   return {
+    card: socialCard(guide?.path ?? alternativesPath),
     ...comparisonPage(locale, messages, guide),
     fieldwork: report?.fieldwork,
     scores: report?.rows,
@@ -100,7 +102,7 @@ export const meta: MetaFunction<typeof loader> = ({
       property: "og:locale:alternate",
       content: other.replace("-", "_"),
     })),
-    ...storeSocialImageMeta(params.slug ?? "index", title),
+    ...storeSocialImageMeta(page.card, title),
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
     {

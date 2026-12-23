@@ -2,36 +2,36 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const outlookAlternatives: AlternativesGuide = {
   slug: "outlook",
-  lead: "Outlook is where work mail lives, and plenty of people would leave if their calendar could come too. MailCraft keeps the ribbon and the folders, works with Microsoft 365 calendars, and costs nothing. **Can something this familiar stand in for the one your office runs on?**",
+  lead: "MailCraft brings back the folders, reading pane and ribbon of classic Outlook. **Can you use it for your work mail and your old Outlook archives?**",
   overview:
-    "Try MailCraft if you miss classic Outlook, use Linux or have old Outlook files you still need to read. Stay with Outlook if your company blocks mail apps it hasn’t approved, you book meeting rooms or you do most of your mail on an iPhone.",
+    "**For your own mail, download MailCraft’s desktop app.** It imports .pst files and connects to Microsoft 365 work accounts. The Store edition opens a sample inbox and can’t do either. Keep Outlook if you depend on Quick Steps or your employer won’t approve another mail app.",
   original: {
     intro:
-      "Outlook is Microsoft’s mail and calendar app, and the usual choice wherever a company runs on Microsoft 365.",
+      "Outlook is Microsoft’s mail and calendar app, with contacts and tasks in the same place.",
     slides: [
       {
-        src: "/store-preview/guides/outlook-alternatives/outlook-focused-inbox-setting.webp",
-        alt: "Outlook’s settings window with the Focused Inbox option switched on",
+        src: "/store-preview/interfaces/notesui-outlook.webp",
+        alt: "Microsoft Outlook’s Message List settings with Focused and Other selected",
         caption:
-          "Turning on Focused Inbox in Outlook’s settings. Picture by Microsoft.",
+          "Microsoft Outlook’s Message List settings show where to split incoming mail into Focused and Other.",
         source:
-          "https://support.microsoft.com/en-us/office/focused-inbox-for-outlook-f445ad7f-02f4-4294-a82e-71d8964e3978",
+          "https://support.microsoft.com/en-us/outlook/media/email-settings-focused-updated.png",
         width: 1800,
         height: 414,
       },
     ],
     review: {
       intro:
-        "Outlook puts your whole working day in one window: folders on the left, messages in the middle, and the calendar a click away. It feels at home in an office, with meeting invitations, shared mailboxes and rules. There are two Windows versions now, classic and new, and they don’t do all the same things.",
+        "Outlook puts your message list beside a reading pane, with your calendar, contacts and tasks close at hand. Rules can sort incoming mail, and Quick Steps let you run several actions with one click.",
       good: [
         "**Mail and calendar live together.** An invitation arrives, you see what else is on that day, and you answer it. One person moved their phone over for just that reason and wouldn’t go back.",
-        "**It handles a team’s mail.** Several people can look after one shared address, such as accounts@, or an assistant can manage a manager’s calendar.",
-        "**It copes with several accounts.** Work, Gmail and Outlook.com can all sit in the same app.",
+        "**You can separate important mail from the rest.** Focused Inbox puts messages in two groups, Focused and Other. Check both while you get used to the split.",
+        "**One click can do several jobs.** Outlook’s Quick Steps let you group actions you repeat. MailCraft doesn’t have an equivalent.",
       ],
       bad: [
-        "**The new version leaves things behind.** Older add-ins don’t run in it, and rules and Quick Steps only partly carry over. If your office depends on those, check before you switch the toggle.",
+        "**Important mail can be out of sight.** If you use Focused Inbox and can’t find a message, look in Other before you assume it never arrived.",
         "**Finding an old email can be a struggle.** People say search misses messages they know are there.",
-        "**It can stop connecting.** Sign-in and sync trouble comes up often in the reviews we read. Before you reinstall, see whether your mail opens at outlook.com.",
+        "**Mail can stop arriving.** Some reviewers describe trouble signing in or syncing. If a message seems to be missing, check your inbox on the web before you reinstall Outlook.",
       ],
       quotes: [
         {
@@ -43,32 +43,22 @@ export const outlookAlternatives: AlternativesGuide = {
       ],
       questions: [
         {
-          q: "Is classic Outlook going away?",
-          a: "Yes, but not yet. Microsoft says it will support copies already installed until at least 2029. It wants companies to start making the new Outlook the default from March 2027, and people can still switch back at that stage.",
+          q: "Can I try MailCraft without giving it access to Outlook?",
+          a: "Yes. The Store opens a sample mailbox. You can explore the folders and reading pane there without connecting your account.",
           sources: [
             [
-              "Microsoft’s help page",
-              "https://learn.microsoft.com/en-us/microsoft-365-apps/outlook/get-started/guide-product-availability",
+              "MailCraft in the Store",
+              "https://www.agent-native.com/apps/store/mailcraft/",
             ],
           ],
         },
         {
-          q: "Can I go back after trying the new Outlook?",
-          a: "Yes, for now. Turn off the toggle in the top right corner, or run both side by side. If you use Outlook at work, your company may decide which one you get.",
+          q: "Will my Outlook Quick Steps work in MailCraft?",
+          a: "No. MailCraft doesn’t have Quick Steps. If you use one to run several actions at once, try doing those jobs separately before you switch.",
           sources: [
             [
-              "Microsoft’s help page",
-              "https://learn.microsoft.com/en-us/microsoft-365-apps/outlook/get-started/guide-product-availability",
-            ],
-          ],
-        },
-        {
-          q: "Will the new Outlook open my .pst file?",
-          a: "Yes, but not everything classic does with one. It can import mail, calendar events, contacts and tasks from a .pst. Microsoft still lists its support as partial, so keep classic installed if you work out of old files.",
-          sources: [
-            [
-              "Microsoft’s help page",
-              "https://support.microsoft.com/en-us/office/feature-comparison-between-new-outlook-and-classic-outlook-de453583-1e76-48bf-975a-2e9cd2ee16dd",
+              "MailCraft’s list of missing features",
+              "https://github.com/UCSLabs/mailcraft/blob/b7136c823e071d14ec82e07ce69a17a5c9c366a6/docs/gaps.md#L35",
             ],
           ],
         },
@@ -78,44 +68,39 @@ export const outlookAlternatives: AlternativesGuide = {
   apps: {
     mailcraft: {
       intro:
-        "MailCraft is a free, open-source mail and calendar app for Windows, Mac and Linux that looks a lot like classic Outlook. The Store version is a sample mailbox, so download the full app from MailCraft for your own mail.",
+        "MailCraft is a free, open-source mail and calendar app for Windows, Mac and Linux. You can explore its classic Outlook layout in the Store. To connect your own mailbox, download the desktop app from MailCraft.",
       slides: [
         {
           src: "/store-preview/guides/outlook-alternatives/mailcraft-inbox.webp",
           alt: "MailCraft’s sample inbox with the ribbon across the top, folders on the left and a message open on the right",
-          caption:
-            "MailCraft’s sample inbox. The layout will be familiar from classic Outlook.",
+          caption: "MailCraft’s sample inbox with the full ribbon open.",
+          source: "https://github.com/UCSLabs/mailcraft",
         },
         {
           src: "/store-preview/guides/outlook-alternatives/mailcraft-import-pst.webp",
-          alt: "MailCraft’s import window with choices for where an old Outlook data file goes",
+          alt: "MailCraft’s import window with choices for where an old Outlook file’s contents go",
           caption:
-            "Bringing an old Outlook data file into MailCraft. The picture is from MailCraft’s makers.",
+            "MailCraft’s makers show the import options for a sample .pst file. To import your own, use the desktop app.",
           source: "https://github.com/UCSLabs/mailcraft",
         },
         {
           src: "/store-preview/guides/outlook-alternatives/mailcraft-calendar-week.webp",
           alt: "A week of invented meetings in MailCraft’s calendar",
           caption: "A week in MailCraft’s sample calendar.",
-        },
-        {
-          src: "/store-preview/guides/outlook-alternatives/mailcraft-create-rule.webp",
-          alt: "MailCraft’s Rules window open over the sample inbox, ready to make a rule from an invoice",
-          caption:
-            "Making a rule from a message in MailCraft. It can also sort mail you already have.",
+          source: "https://github.com/UCSLabs/mailcraft",
         },
       ],
       review: {
         intro:
-          "MailCraft looks like the Outlook many offices grew up with: folders, a message list, a reading pane and a ribbon that folds down to one row. Mail, calendar, people and tasks share one window. It’s only about ten weeks old, and we’ve used it only with its sample mailbox.",
+          "MailCraft’s makers show the folders, message list and reading pane side by side. Their guide says you can use the full ribbon or shrink it to one row.",
         good: [
-          "**Your old Outlook file comes along.** Its makers say a .pst import brings in your mail, contacts, calendar and tasks. Keep the original file.",
-          "**It takes meetings seriously.** With a Microsoft 365 account, its makers say you can send and answer invitations, see when colleagues are free and add a Teams link.",
+          "**The desktop app can open an old Outlook archive.** MailCraft says it imports mail, contacts, calendar entries and tasks from a .pst file. Keep the original. We haven’t tried the desktop import.",
+          "**You can plan meetings in the desktop app.** With a Microsoft 365 work account, MailCraft says you can send and answer invitations, see when colleagues are free and add a Teams link.",
           "**It’s an escape from the new Outlook.** It keeps the classic layout, costs nothing and runs on Windows, Mac and Linux.",
         ],
         bad: [
           "**Your company may not let it in.** One person’s work account refused it because their employer doesn’t allow outside apps. Ask your IT team first.",
-          "**Some Outlook.com addresses can’t send.** Microsoft has switched off the route it uses for many newer accounts. Their mail waits in the Outbox. You can send it from Outlook on the web instead.",
+          "**Check that you can send as well as receive.** MailCraft’s makers warn that outgoing mail can get stuck in the Outbox on some Outlook.com accounts. Send yourself a test message from the desktop app before you switch.",
           "**Some everyday tools are missing.** There’s no Snooze button, Quick Steps or Focused Inbox, and it can’t save your mail back out as a .pst.",
         ],
         quotes: [
@@ -147,11 +132,11 @@ export const outlookAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I use MailCraft and Outlook at the same time?",
-            a: "Yes, if your mail lives on a server, as it does with Microsoft 365 and Gmail. Both apps then show the same mailbox. A .pst you import is different: it’s a copy, so later changes won’t appear in the other app.",
+            a: "Yes. MailCraft’s desktop app and Outlook can both show mail kept on a server, as it is with Microsoft 365 and Gmail. A .pst file imported into the desktop app is a separate copy. Later changes won’t carry over.",
             sources: [
               [
                 "MailCraft’s documentation",
-                "https://github.com/UCSLabs/mailcraft#readme",
+                "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/README.md?plain=1#L43-L98",
               ],
             ],
           },

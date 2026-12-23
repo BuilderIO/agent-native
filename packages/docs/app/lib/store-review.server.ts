@@ -9,6 +9,7 @@ import {
 import { highlightsFor } from "../components/store-site/guides/highlights";
 import {
   fileTableMarkdown,
+  galleryMarkdown,
   inlineMarkdown,
   pointsMarkdown,
   studyMarkdown,
@@ -25,6 +26,8 @@ import { editorPrice } from "../components/store-site/store-comparison-sources";
 import { storeApps } from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { developmentMarkdown } from "../components/store-site/store-development";
+import { withoutQuickTasks } from "../components/store-site/store-fieldwork";
+import { psdNote } from "../components/store-site/store-file-fidelity";
 import type { guideScore as scoreGuide } from "../components/store-site/store-file-results";
 import {
   labels,
@@ -35,6 +38,7 @@ import {
   appValues,
   featuresText,
   gradeCoverage,
+  gradeNotesMarkdown,
   gradesMarkdown,
   originalValues,
 } from "../components/store-site/store-scoring";
@@ -71,7 +75,7 @@ export function reviewReport(review: AppGuide) {
   };
   const shared = fieldwork?.trial;
   // Without performance text the page has no timing section, so Markdown skips it too.
-  const trials = review.performance
+  const everyTrial = review.performance
     ? [
         ...(shared
           ? [
@@ -87,7 +91,7 @@ export function reviewReport(review: AppGuide) {
           .filter(
             (trial) =>
               trial.runs.some((run) => run.app === review.name) &&
-              (trial.runs.length <= 2 || review.launch),
+              (trial.graded || trial.runs.length <= 2 || review.launch),
           )
           .map((trial) =>
             trial.runs.length > 2
@@ -100,6 +104,19 @@ export function reviewReport(review: AppGuide) {
           ),
       ]
     : [];
+  // A grade comes from the whole group, so its review shows every task that counts.
+  // Without one, a task that’s quick in both of these apps stays out.
+  const speedGrade = score.performance ?? originalScores.performance;
+  // The page needs both texts to show the times behind this app’s grade.
+  if (
+    score.performance !== null &&
+    !(review.performance?.trim() && reviewOriginal(review).performance)
+  )
+    throw new Error("Missing performance text: " + review.id);
+  const trials =
+    speedGrade === null
+      ? everyTrial.flatMap((trial) => withoutQuickTasks(trial) ?? [])
+      : everyTrial;
   const guideOutside = alternativesGuide(guide.slug)?.outside ?? [];
   const related = [
     {
@@ -164,6 +181,11 @@ export function buildReviewPages(
   return reviews.map((review) => {
     const canonical = new URL(review.path, siteUrl);
     const original = reviewOriginal(review);
+    const windows = review.pairs?.windows ?? [review.window, original.window];
+    const slides = review.pairs?.slides ?? [
+      ...review.slides,
+      ...original.slides,
+    ];
     const outside = outsideApp(review.name);
     const {
       score: row,
@@ -201,12 +223,15 @@ export function buildReviewPages(
       gradesMarkdown(grades[0], coverage.shown).join("\n"),
       "### " + original.name,
       gradesMarkdown(grades[1], coverage.shown).join("\n"),
-      coverage.note,
+      gradeNotesMarkdown(coverage),
       featuresText(original.name),
       ...(verdict ? pointsMarkdown(verdict, "##") : []),
       "## " + review.headline,
       review.body,
-
+      ...galleryMarkdown([...(windows[0] ? windows : []), ...slides]),
+      ...(original.interfaceLink
+        ? [inlineMarkdown([original.interfaceLink])]
+        : []),
       review.result,
       review.snag,
       ...(review.proof
@@ -243,10 +268,12 @@ export function buildReviewPages(
         ? [fileTableMarkdown(review.compatibility.table)]
         : []),
       `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`,
+      ...(review.compatibility.samples ? [psdNote] : []),
       ...(trials.length ? ["## Performance", review.edition] : []),
       ...trials.flatMap((t) => [
         t.scope,
         t.summary,
+        ...t.runs.flatMap(({ app }) => t.gradeNotes?.[app] ?? []),
         ...t.runs.flatMap((r) =>
           r.tasks.map(
             (task) =>

@@ -28,24 +28,6 @@ export function ModCloseUp({
   src?: string;
 }) {
   const { focus } = detail;
-  if ("closeUps" in focus) {
-    return (
-      <span
-        className="block overflow-hidden rounded-xl ring-1 ring-[var(--b-border-subtle)]"
-        aria-hidden="true"
-      >
-        <img
-          src={before ? focus.closeUps.before : focus.closeUps.after}
-          width={focus.width}
-          height={focus.height}
-          className="block h-auto w-full"
-          loading="lazy"
-          decoding="async"
-          alt=""
-        />
-      </span>
-    );
-  }
   const [x, y] = before && focus.before ? focus.before : focus.after;
   return (
     <span
@@ -85,6 +67,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   const video = modVideo(mod);
 
   const secondary = "id" in detail ? detail.secondary : undefined;
+  const singleFrame = "id" in detail && !detail.before && !secondary;
   const frames =
     "id" in detail && secondary
       ? ([
@@ -142,7 +125,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
       {"id" in detail && example && (
         <p className="m-0 max-w-3xl text-lg leading-relaxed">{example.intro}</p>
       )}
-      {video && (
+      {video && !singleFrame && (
         <div className="mx-auto w-full max-w-4xl rounded-xl">
           <StoreVideo
             clip={video}
@@ -153,39 +136,54 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
       )}
       {"id" in detail ? (
         <>
-          <ModGallery
-            key={mod.id}
-            name={name}
-            compare={!!detail.before}
-            thumbnails={frames}
-          >
-            {(before) => {
-              const frame = before
-                ? (detail.before ?? secondary ?? detail)
-                : detail;
-              return (
-                <a
-                  href={frame.screenshot}
-                  className="block min-w-0 cursor-zoom-in rounded-xl"
-                >
-                  <StoreScreenshot
-                    hero
-                    src={frame.screenshot}
-                    width={frame.width}
-                    height={frame.height}
-                    alt={
-                      frames?.[before ? 1 : 0].alt ??
-                      t(
-                        `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
-                        { defaultValue: frame.alt },
-                      )
-                    }
-                    className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
-                  />
-                </a>
-              );
-            }}
-          </ModGallery>
+          {detail.id !== "svgedit-merge-shades" && (
+            <ModGallery
+              key={mod.id}
+              name={name}
+              compare={!!detail.before}
+              thumbnails={frames}
+            >
+              {(before) => {
+                if (video && singleFrame)
+                  return (
+                    <div className="rounded-xl">
+                      <StoreVideo
+                        hero
+                        clip={video}
+                        poster={detail.screenshot}
+                        alt={t(`store.modGuides.${detail.id}.alt`, {
+                          defaultValue: detail.alt,
+                        })}
+                      />
+                    </div>
+                  );
+                const frame = before
+                  ? (detail.before ?? secondary ?? detail)
+                  : detail;
+                return (
+                  <a
+                    href={frame.screenshot}
+                    className="block min-w-0 cursor-zoom-in rounded-xl"
+                  >
+                    <StoreScreenshot
+                      hero
+                      src={frame.screenshot}
+                      width={frame.width}
+                      height={frame.height}
+                      alt={
+                        frames?.[before ? 1 : 0].alt ??
+                        t(
+                          `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
+                          { defaultValue: frame.alt },
+                        )
+                      }
+                      className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
+                    />
+                  </a>
+                );
+              }}
+            </ModGallery>
+          )}
           <section className="mt-2 flex min-w-0 max-w-3xl flex-col items-start gap-3">
             <h2 className="m-0 text-balance text-2xl font-medium leading-tight">
               {t(`store.modGuides.${detail.id}.task`, {
@@ -401,24 +399,12 @@ function ModComparison({
             `store.modImages.${detail.key}.${before ? "before" : "after"}`,
           );
           const step = before ? "before" : "screenshot";
-          const shots = detail.otherTheme
-            ? [
-                { src: detail[step], theme: detail.theme },
-                {
-                  src: detail.otherTheme[step],
-                  theme: detail.theme === "light" ? "dark" : "light",
-                },
-              ]
-            : [{ src: detail[step], theme: undefined }];
+          const src = detail[step];
 
-          return shots.map(({ src, theme }) => (
-            <a
-              key={theme ?? "default"}
-              href={src}
-              className={`block min-w-0 cursor-zoom-in rounded-xl ${theme ? "theme-img-" + theme : ""}`}
-            >
+          return (
+            <a href={src} className="block min-w-0 cursor-zoom-in rounded-xl">
               <StoreScreenshot
-                hero={theme !== "dark"}
+                hero
                 src={src}
                 width={detail.width}
                 height={detail.height}
@@ -432,18 +418,13 @@ function ModComparison({
                 <ModCloseUp detail={detail} src={src} before={before} />
               </span>
             </a>
-          ));
+          );
         }}
       </ModGallery>
       <div className="max-w-3xl text-base leading-relaxed">
         {t(`store.modDetail.${detail.key}`, {
           defaultValue: detail.workflow,
         })}
-        {detail.key === "hyperframes" && (
-          <span className="mt-2 block text-sm text-[var(--b-text-secondary)]">
-            {t("store.modDetail.narrationExample")}
-          </span>
-        )}
         {detail.discussion && (
           <a
             href={detail.discussion.url}
