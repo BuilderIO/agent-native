@@ -86,7 +86,7 @@ it("keeps DBeaver’s DataGrip grade and range beside separate TablePlus times",
       const missing = guideScores(guide).rows[0]?.performance;
       Object.assign(data, { trial: postgres });
       const page = guideScores(guide);
-      const db = guideScores(source).rows[0];
+      const db = guideScores(source).rows.at(0);
       return { missing, page, db };
     } finally {
       Object.assign(data, { trial: before[0] });
@@ -99,6 +99,6 @@ it("keeps DBeaver’s DataGrip grade and range beside separate TablePlus times",
   expect(page.fieldwork?.trial?.runs).toEqual(mysql.runs);
   expect(db?.performance).toBeCloseTo(89.43, 2);
   expect(db?.performanceRange).toBeDefined();
-  expect(page.rows[0]?.performance).toBe(db?.performance);
-  expect(page.rows[0]?.performanceRange).toEqual(db?.performanceRange);
+  expect(page.rows.at(0)?.performance).toBe(db?.performance);
+  expect(page.rows.at(0)?.performanceRange).toEqual(db?.performanceRange);
 });
