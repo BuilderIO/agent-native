@@ -70,7 +70,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
     "OpenClaw suits people happy to set up software and run small jobs on their own computer. Manus suits people who want finished reports with no setup.",
   midjourney:
     "ComfyUI suits people who want to choose the model and reuse the same steps on many images. Midjourney suits people who’d rather just type a prompt.",
-  miro: "Sketch together in Excalidraw or turn text into diagrams in Mermaid Live Editor. Choose Miro Starter for workshops with voting and a timer.",
+  miro: "Sketch together in Excalidraw or turn text into diagrams in Mermaid Live Editor. Choose Miro Starter for workshops with voting.",
   notion:
     "AppFlowy suits pages and databases you use alone on your own computer. AFFiNE suits people who sketch as well as write. Keep Notion for a busy team.",
   omnigraffle:
