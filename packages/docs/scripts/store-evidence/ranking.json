@@ -30,12 +30,6 @@
     "mailcraft": "We don’t have an Outlook test mailbox to check edited drafts.",
     "freecad": "We can’t open the edited STEP files in SOLIDWORKS to check them."
   },
-  "noReleaseDates": {
-    "excalidraw": "We found release dates for the editor library, but none for the drawing app itself.",
-    "mermaid": "We couldn’t find numbered releases or dated release notes for the live editor.",
-    "graphviz": "We couldn’t find numbered releases or dated release notes for Graphviz Online.",
-    "opendaw": "We couldn’t find numbered releases or dated release notes for openDAW."
-  },
   "notRanked": [
     {
       "id": "open-webui",

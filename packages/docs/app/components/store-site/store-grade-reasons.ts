@@ -1,3 +1,4 @@
+import { development } from "./store-development";
 import type { GradeValue, ProductGrades } from "./store-scoring";
 
 export type GradeReason = {
@@ -41,6 +42,9 @@ export function missingReason(
   if (grade === "User feedback") {
     if (cell.gap === "few" || cell.count) return { status: "Too few reports" };
   }
-  if (grade === "Development") return { status: "No public record" };
+  if (grade === "Development")
+    return {
+      status: development(product.name ?? "")?.status ?? "No public record",
+    };
   return { status: "Not tested" };
 }
