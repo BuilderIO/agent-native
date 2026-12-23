@@ -147,7 +147,8 @@ export function comparisonPage(
           (guideApps(entry, locale).length
             ? undefined
             : alternativesGuide(entry.slug)?.original.slides?.[0]?.src) ??
-          entry.shot.src,
+          entry.shot?.src ??
+          "/store-preview/icons/" + entry.cover.icon,
         source: "",
       }));
   const description = introduction.replaceAll("**", "");
@@ -174,9 +175,7 @@ export function comparisonPage(
     /** Unset when the first app has no picture we may show. */
     shot: withoutPictures((primary ?? cover.cover).id)
       ? undefined
-      : (choice?.artwork ??
-        appScreenshots(primary ?? cover.cover).at(0) ??
-        cover.shot),
+      : (choice?.artwork ?? appScreenshots(primary ?? cover.cover).at(0)),
     imageAlt: decision?.alt ?? (primary ?? cover.cover).name,
     hub: copy.hub,
     appsLabel: store.apps,

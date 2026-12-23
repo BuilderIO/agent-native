@@ -45,7 +45,8 @@ export type Comparison = {
   apps: App[];
   /** The app whose Store listing points to this guide. */
   cover: App;
-  shot: Screenshot;
+  /** The index card’s picture. Unset when no app on the page has one in the Store. */
+  shot: Screenshot | undefined;
 };
 
 function pageApps(slug: string) {
@@ -102,15 +103,13 @@ function buildComparisons() {
     const candidates = apps.length ? apps : listed.apps;
     const cover =
       (chosen ? undefined : apps.find((app) => app.id === recommended[slug])) ??
-      candidates.find((app) => appScreenshots(app).length > 0);
-    const shot = cover && appScreenshots(cover)[0];
-    if (!cover || !shot)
-      throw new Error("Missing comparison artwork for " + name);
+      candidates[0];
+    if (!cover) throw new Error("Missing Store app for " + name);
     return {
       name,
       slug,
       path: alternativesPath + slug + "/",
-      shot,
+      shot: [cover, ...candidates].flatMap(appScreenshots).at(0),
       cover,
       apps: apps.length ? [cover, ...apps.filter((app) => app !== cover)] : [],
     };

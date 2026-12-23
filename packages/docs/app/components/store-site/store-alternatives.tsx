@@ -229,7 +229,7 @@ function GuideCards({
           badge={<GuideIcon guide={item} />}
           theme={theme}
           action={t("alternatives.compare")}
-          image={item.shot.src}
+          image={item.shot?.src ?? appIcon(item.cover)}
           dimensions={item.shot}
           eager={eager}
           summary={item.apps.map((app) => app.name).join(", ")}
