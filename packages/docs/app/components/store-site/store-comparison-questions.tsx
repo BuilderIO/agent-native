@@ -298,19 +298,19 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Can I change a mask after reopening a project?",
-      "**Yes.** The mask stays separate from the photograph, so you can paint hidden parts back in. If the canvas looks out of date, reopen the project to refresh it.",
+      "**Yes.** In PhotoCraft’s Mac app, we reopened a saved project and painted on the same mask again. If the canvas looks out of date, reopen the project to refresh it.",
       "See how the editors compare",
       "#interface",
     ],
     [
       "Can PhotoCraft remove a background?",
-      "**Yes, with some cleanup.** One click often leaves background behind. Drawing a box around the subject works better, though fine hair and feathers still need a hand-painted mask.",
+      "In PhotoCraft’s Mac app, one click left much of the background around our owl. Drawing a box helped, but we still had to clean up the edges.",
       "Compare the cutouts",
       "#cutouts",
     ],
     [
       "Can I swap the picture inside a Smart Object?",
-      "**Yes, for most layouts.** In a layered poster we tried, one swap updated both copies and kept the mask and blur. If the picture is bent into a shape, such as a waving flag, PhotoCraft can put the new one in flat with no warning. Keep Photoshop for those files.",
+      "**Yes, in the layered poster we tried.** In PhotoCraft’s Mac app, one swap updated both copies and kept the mask and blur. If the picture is bent into a shape, such as a waving flag, PhotoCraft can put the new one in flat with no warning. Keep Photoshop for those files.",
       "See how the features compare",
       "#matrix",
     ],

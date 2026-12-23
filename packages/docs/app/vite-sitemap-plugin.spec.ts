@@ -192,7 +192,12 @@ describe("docs agent web generation", () => {
     expect(byPath.get(methods)?.markdown).toContain(
       "/apps/alternatives/photoshop/",
     );
-    expect(study).toContain("/store-preview/samples/psd/results.csv");
+    // oracle-change: The Mac study is the source for both editors' PSD results.
+    expect(study).toContain(
+      "scripts/store-evidence/psd-import/mac-apps/README.md",
+    );
+    expect(study).not.toContain("/store-preview/samples/psd/results.csv");
+    expect(study).not.toContain("/psd-import/handoff/README.md");
   });
   it(
     "includes docs markdown mirrors for the start page and every section",
