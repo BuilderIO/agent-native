@@ -2676,6 +2676,66 @@ test("a changed branch explains how to save commits and recover each mod set", (
   }
 });
 
+test("recovery keeps an ignored local file that the saved mods would replace", (t) => {
+  const { call, mod, env, home, repo } = setup(t);
+  const origin = "https://github.com/example/fixture.git";
+  git(repo, "remote", "add", "origin", origin);
+  git(repo, "switch", "-qc", "tracked");
+  writeFileSync(join(repo, "local.cfg"), "from the mods branch");
+  git(repo, "add", "local.cfg");
+  const identity = ["-c", "user.name=Fixture"];
+  identity.push("-c", "user.email=test@example.invalid");
+  git(repo, ...identity, "commit", "-qm", "Track settings");
+  call(["add", mod("first")], 0, repo);
+  git(repo, "rm", "-q", "--cached", "local.cfg");
+  writeFileSync(join(repo, ".gitignore"), "local.cfg\n");
+  git(repo, "add", ".gitignore");
+  const personal = personalCommit(repo);
+  writeFileSync(join(repo, "local.cfg"), "mine");
+  const [saved] = call(["status"], 3, repo).savedMods;
+  assert.throws(
+    () =>
+      execFileSync("/bin/sh", ["-ec", saved.recover], {
+        env,
+        cwd: home,
+        stdio: "pipe",
+      }),
+    /local\.cfg/,
+  );
+  assert.equal(readFileSync(join(repo, "local.cfg"), "utf8"), "mine");
+  assert.equal(git(repo, "rev-parse", "HEAD"), personal);
+  git(repo, "switch", "-q", "--detach", personal);
+  const [detached] = call(["status"], 0, repo).savedMods;
+  assert.ok(detached.recover.includes("switch --no-overwrite-ignore"));
+});
+
+test("unreadable saved mods don't hide the sets that still work", (t) => {
+  const { call, mod, env, home, repo } = setup(t);
+  const broken = call(["add", mod("first")], 0, repo);
+  git(repo, "switch", "-qc", "other");
+  const healthy = call(["add", mod("second")], 0, repo);
+  git(repo, "switch", "-q", "--detach", broken.commit);
+  const lock = ".agent-native/mods.lock.json";
+  writeFileSync(join(repo, lock), "{");
+  git(repo, "add", lock);
+  personalCommit(repo);
+  git(repo, "update-ref", "refs/heads/" + broken.branch, "HEAD");
+  git(repo, "switch", "-qc", "named", "other");
+  const named = call(["status"], 0, repo);
+  assert.ok(named.note.includes(healthy.branch));
+  assert.ok(named.note.includes("can't be read: " + broken.branch));
+  git(repo, "switch", "-q", "--detach", "other");
+  personalCommit(repo);
+  const report = call(["status"], 0, repo);
+  assert.deepEqual(
+    report.savedMods.map((s) => s.branch),
+    [healthy.branch],
+  );
+  assert.ok(report.brief.includes("can't be read: " + broken.branch));
+  recover(report, report.savedMods[0], env, home);
+  assert.equal(git(repo, "rev-parse", "HEAD"), healthy.commit);
+});
+
 test("FigCraft upgrades old installs, isolates the build and opens only its own Cargo artifact", (t) => {
   if (process.platform === "win32")
     return t.skip("Uses POSIX fixture binaries");

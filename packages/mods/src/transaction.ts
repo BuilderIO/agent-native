@@ -125,7 +125,8 @@ export function project(dir: string) {
       "--format=%(refname) %(objectname)",
       prefix,
     ]);
-    return refs.split("\n").flatMap((line) => {
+    const unreadable: string[] = [];
+    const sets = refs.split("\n").flatMap((line) => {
       const [branch, commit] = line.split(" ");
       if (
         !branch ||
@@ -133,7 +134,12 @@ export function project(dir: string) {
         !/^[a-f0-9]{16}$/.test(branch.slice(prefix.length))
       )
         return [];
-      const stack = readStack(commit);
+      let stack: Stack | undefined;
+      try {
+        stack = readStack(commit);
+      } catch {
+        unreadable.push(branch.slice(11));
+      }
       if (!stack?.mods.length) return [];
       return [
         {
@@ -145,6 +151,12 @@ export function project(dir: string) {
         },
       ];
     });
+    return { sets, unreadable };
+  }
+  function unreadableNote(branches: string[]) {
+    return branches.length
+      ? ["These saved mods can't be read: " + branches.join(", ") + "."]
+      : [];
   }
   function availableBranch(base: string) {
     let candidate = base;
@@ -152,7 +164,7 @@ export function project(dir: string) {
       candidate = base + "-" + n;
     return candidate;
   }
-  function recovery(sets: ReturnType<typeof savedStacks>) {
+  function recovery({ sets, unreadable }: ReturnType<typeof savedStacks>) {
     const backupBranch = availableBranch("my-work-" + head.slice(0, 8));
     const command = "git -C " + shellQuote(root);
     const save = `${command} branch ${backupBranch} HEAD`;
@@ -165,7 +177,7 @@ export function project(dir: string) {
           entry.commit;
       return {
         ...entry,
-        recover: `${save} && ${command} switch ${destination}`,
+        recover: `${save} && ${command} switch --no-overwrite-ignore ${destination}`,
       };
     });
     const brief = [
@@ -175,8 +187,13 @@ export function project(dir: string) {
       ...(git(root, ["status", "--porcelain"])
         ? ["Commit or stash your uncommitted changes first."]
         : []),
+      ...unreadableNote(unreadable),
       ...(sets.length > 1 ? ["Choose one set of mods."] : []),
-      `Run this to save your commits on ${backupBranch} and return to your mods:`,
+      ...(sets.length
+        ? [
+            `Run this to save your commits on ${backupBranch} and return to your mods:`,
+          ]
+        : []),
       ...savedMods.map(
         (s) => s.mods.join(", ") + " (" + s.branch + ")\n" + s.recover,
       ),
@@ -199,23 +216,30 @@ export function project(dir: string) {
     const base = expected || head;
     const stack = readStack(base);
     if (!stack) {
-      const sets =
+      const saved =
         !expected && managed && (inspect || name === "HEAD")
           ? savedStacks()
-          : [];
-      const inactive =
-        sets.length && name === "HEAD" ? recovery(sets) : undefined;
+          : { sets: [], unreadable: [] };
+      const found = saved.sets.length + saved.unreadable.length > 0;
+      const inactive = found && name === "HEAD" ? recovery(saved) : undefined;
       if (inactive && !inspect) stop(inactive);
       return {
         expected,
         base,
         notice:
           inactive ??
-          (sets.length
+          (found
             ? {
-                note:
-                  "Mods saved elsewhere: " +
-                  sets.map((s) => s.branch).join(", "),
+                note: [
+                  ...(saved.sets.length
+                    ? [
+                        "Mods saved elsewhere: " +
+                          saved.sets.map((s) => s.branch).join(", ") +
+                          ".",
+                      ]
+                    : []),
+                  ...unreadableNote(saved.unreadable),
+                ].join(" "),
               }
             : undefined),
         stack: {
@@ -234,9 +258,9 @@ export function project(dir: string) {
       stack.upstream !== head &&
       git(root, ["merge-base", head, expected]) !== head
     ) {
-      const sets = savedStacks();
+      const saved = savedStacks();
       check(
-        sets.length,
+        saved.sets.length + saved.unreadable.length,
         "Branch " +
           name +
           " changed. No saved mods remain on " +
@@ -244,7 +268,7 @@ export function project(dir: string) {
           ".",
         3,
       );
-      stop(recovery(sets));
+      stop(recovery(saved));
     }
     return { base, expected, stack };
   }
