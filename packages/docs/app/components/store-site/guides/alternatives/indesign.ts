@@ -96,6 +96,10 @@ export const indesignAlternatives: AlternativesGuide = {
           alt: "A magazine spread in DesignCraft with linked text frames and the Properties panel open",
           caption:
             "In DesignCraft’s built-in sample magazine, a blue line connects the text frames across the spread.",
+          credit: {
+            text: "DesignCraft picture by the ArtCraft team, MIT or Apache 2.0 license",
+            href: "https://github.com/storytold/designcraft/tree/v0.22.0/docs/images",
+          },
         },
       ],
       review: {
@@ -140,7 +144,7 @@ export const indesignAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will my InDesign layout look the same in DesignCraft?",
-            a: "It depends on the page. In our 28-page booklet, most pages looked slightly different, and text was cut off in three places. Install the original fonts first. The booklet came from a public collection the makers used while building this feature, so your files may do worse.",
+            a: "It depends on the page. When we opened a 28-page booklet with DesignCraft’s command-line tool, most pages looked slightly different, and text was cut off in three places. Install the original fonts first. The booklet came from a public collection the makers used while building this feature, so your files may do worse.",
             sources: [["How we compared the layouts", "#scoring"]],
           },
           {

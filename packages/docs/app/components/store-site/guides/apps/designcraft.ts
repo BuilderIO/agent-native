@@ -42,6 +42,10 @@ export const designcraft: AppGuide = {
       alt: "A magazine spread in DesignCraft with linked text frames and the Properties panel open",
       caption:
         "In DesignCraft’s built-in sample magazine, a blue line connects the text frames across the spread.",
+      credit: {
+        text: "DesignCraft picture by the ArtCraft team, MIT or Apache 2.0 license",
+        href: "https://github.com/storytold/designcraft/tree/v0.22.0/docs/images",
+      },
     },
   ],
   headline: "How does DesignCraft feel next to InDesign?",
@@ -74,7 +78,7 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, .indd and IDML, but check every page. On one page of a 28-page booklet, the line under the heading disappeared, small labels pushed the text apart and the last line fell out of its frame. Other pages came much closer. **Endnotes are the bigger danger: DesignCraft drops them, text and all, without a warning.** Install the document's fonts first, or whole headings can go missing, and keep a PDF from InDesign to compare.",
+            "Yes, .indd and IDML, but check every page. We opened a 28-page booklet with DesignCraft's command-line tool. On one page, the line under the heading disappeared, small labels pushed the text apart and the last line fell out of its frame. Other pages came much closer. **Endnotes are the bigger danger: DesignCraft drops them, text and all, without a warning.** Install the document's fonts first, or whole headings can go missing, and keep a PDF from InDesign to compare.",
           ],
         },
       ],
