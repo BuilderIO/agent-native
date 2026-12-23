@@ -16,7 +16,7 @@ export const word: GuideData = {
         id: "live-coauthoring",
         name: "Live coauthoring",
         values: ["verified", "missing", "missing", "partial", "missing"],
-        note: "In Word, several people can type in one shared document. ONLYOFFICE offers this through its own cloud, a service such as Nextcloud or your own server, not in the free desktop app alone. With WordCraft, LibreOffice Writer and GenOffice Docs, you pass files back and forth.",
+        note: "In Word, several people can type in one shared document. ONLYOFFICE offers this through its own cloud or your own server, not in the free desktop app alone. With WordCraft, LibreOffice Writer and GenOffice Docs, you pass files back and forth.",
         sources: [
           "https://support.microsoft.com/en-us/word/word-features-comparison-word-for-the-web-vs-desktop",
           "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",

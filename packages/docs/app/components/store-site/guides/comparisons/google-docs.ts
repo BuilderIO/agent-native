@@ -16,7 +16,7 @@ export const googleDocs: GuideData = {
         id: "live-coauthoring",
         name: "Live coauthoring",
         values: ["verified", "missing", "missing", "partial", "missing"],
-        note: "Google Docs lets everyone type in the same document. ONLYOFFICE offers this through its own cloud, a service such as Nextcloud or your own server, not in the free desktop app alone. With WordCraft, LibreOffice Writer and GenOffice Docs, you pass files back and forth.",
+        note: "Google Docs lets everyone type in the same document. ONLYOFFICE offers this through its own cloud or your own server, not in the free desktop app alone. With WordCraft, LibreOffice Writer and GenOffice Docs, you pass files back and forth.",
         sources: [
           "https://workspace.google.com/products/docs/",
           "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
