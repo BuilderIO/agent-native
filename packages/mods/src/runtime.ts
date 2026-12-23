@@ -35,7 +35,8 @@ export function shellQuote(s: string) {
 }
 export const hash = (data: string | Buffer) =>
   createHash("sha256").update(data).digest("hex");
-export const oid = (s: string) => /^[0-9a-f]{40}$/.test(s);
+export const oid = (s: string) =>
+  typeof s === "string" && /^[0-9a-f]{40}$/.test(s);
 export const slug = (s: string) =>
   typeof s === "string" && /^[a-z0-9][a-z0-9-]{0,99}$/.test(s);
 export const repoName = (s: string) =>

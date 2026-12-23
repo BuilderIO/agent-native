@@ -2749,6 +2749,56 @@ test("unreadable saved mods don't hide the sets that still work", (t) => {
   assert.equal(git(repo, "rev-parse", "HEAD"), healthy.commit);
 });
 
+test("a saved set with the wrong kind of value doesn't hide the others", (t) => {
+  const { call, mod, repo } = setup(t);
+  const broken = call(["add", mod("first")], 0, repo);
+  git(repo, "switch", "-qc", "other");
+  const healthy = call(["add", mod("second")], 0, repo);
+  const lock = ".agent-native/mods.lock.json";
+  const stack = JSON.parse(git(repo, "show", broken.commit + ":" + lock));
+  const [saved] = stack.mods;
+  for (const damage of [
+    { upstream: [stack.upstream] },
+    { repo: undefined },
+    { mods: [{ ...saved, id: [saved.id] }] },
+    { mods: [{ ...saved, commit: [saved.commit] }] },
+    { mods: [{ ...saved, checks: undefined }] },
+    { mods: [{ ...saved, checks: [{ file: "a.txt" }] }] },
+  ]) {
+    git(repo, "switch", "-q", "--detach", broken.commit);
+    writeFileSync(join(repo, lock), JSON.stringify({ ...stack, ...damage }));
+    git(repo, "add", lock);
+    personalCommit(repo);
+    git(repo, "update-ref", "refs/heads/" + broken.branch, "HEAD");
+    git(repo, "switch", "-q", "main");
+    const current = call(["status"], 3, repo);
+    assert.ok(current.error.startsWith(`The mods on ${broken.branch} can't`));
+    git(repo, "switch", "-q", "--detach", "other");
+    const report = call(["status"], 0, repo);
+    assert.ok(report.brief.includes("can't be read: " + broken.branch));
+    for (const { savedMods } of [current, report])
+      assert.deepEqual(
+        savedMods.map((s) => s.branch),
+        [healthy.branch],
+      );
+  }
+});
+
+test("a Git failure isn't reported as a damaged mods file", (t) => {
+  const { call, mod, repo } = setup(t);
+  const saved = call(["add", mod("first")], 0, repo);
+  const lock = ".agent-native/mods.lock.json";
+  git(repo, "switch", "-qc", "recovered", saved.commit);
+  const blob = git(repo, "rev-parse", "HEAD:" + lock);
+  const object = join(repo, ".git/objects", blob.slice(0, 2), blob.slice(2));
+  renameSync(object, object + ".moved");
+  const { error } = call(["status"], 1, repo);
+  assert.match(error, /^fatal: /);
+  assert.ok(!error.includes("Restore"));
+  renameSync(object + ".moved", object);
+  assert.equal(call(["status"], 0, repo).mods[0].id, "first");
+});
+
 test("a branch recreated with unrelated history still offers its saved mods", (t) => {
   const { call, mod, env, home, repo } = setup(t);
   const saved = call(["add", mod("first")], 0, repo);

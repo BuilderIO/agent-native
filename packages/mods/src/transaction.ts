@@ -107,14 +107,28 @@ export function project(dir: string) {
   const target = () =>
     git(root, ["for-each-ref", "--format=%(objectname)", ref]);
   const tree = (commit: string) => git(root, ["rev-parse", commit + "^{tree}"]);
-  function readStack(base: string) {
+  function readLock(base: string) {
     if (!git(root, ["ls-tree", base, "--", lock])) return;
-    const stack: Stack = JSON.parse(git(root, ["show", base + ":" + lock]));
+    return git(root, ["show", base + ":" + lock]);
+  }
+  function parseStack(text: string | undefined) {
+    if (text === undefined) return;
+    const stack: Stack = JSON.parse(text);
     check(
       stack.schemaVersion === 1 &&
         oid(stack.upstream) &&
+        typeof stack.repo === "string" &&
         Array.isArray(stack.mods) &&
-        stack.mods.every((m) => slug(m.id) && oid(m.commit)),
+        stack.mods.every(
+          (m) =>
+            slug(m.id) &&
+            oid(m.commit) &&
+            Array.isArray(m.checks) &&
+            m.checks.every(
+              (c) =>
+                typeof c.file === "string" && typeof c.includes === "string",
+            ),
+        ),
       "Invalid mods lock",
     );
     return stack;
@@ -136,7 +150,7 @@ export function project(dir: string) {
         return [];
       let stack: Stack | undefined;
       try {
-        stack = readStack(commit);
+        stack = parseStack(readLock(commit));
       } catch {
         unreadable.push(branch.slice(11));
       }
@@ -222,9 +236,10 @@ export function project(dir: string) {
     const managed = existsSync(join(common, "agent-native", "operations"));
     check(!expected || managed, "Unrecognized result branch", 3);
     const base = expected || head;
+    const text = readLock(base);
     let stack: Stack | undefined;
     try {
-      stack = readStack(base);
+      stack = parseStack(text);
     } catch {
       const place =
         name === "HEAD" ? "commit " + head.slice(0, 8) : "branch " + name;
