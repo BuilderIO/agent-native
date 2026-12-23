@@ -68,13 +68,13 @@ export const onenote: GuideData = {
       {
         id: "ink-to-text",
         name: "Turn handwriting into text",
-        values: ["partial", "partial", "unknown"],
+        values: ["partial", "partial", "missing"],
         sources: [
           "https://support.microsoft.com/en-us/office/draw-and-annotate-with-ink-in-onenote-for-mac-07dcdd04-140c-4e1e-9e01-ed40938f21a9",
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/gaps.md",
-          "",
+          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/frontend/core/src/blocksuite/ai/entries/edgeless/actions-config.ts",
         ],
-        note: "OneNote can’t do this on a Mac. NoteCraft needs its text reader set up first, and that’s made for printed text, so expect mistakes. We haven’t tried it.",
+        note: "OneNote can’t do this on a Mac. NoteCraft needs its text reader set up first, and that’s made for printed text, so expect mistakes. We haven’t tried it. AFFiNE’s pen and whiteboard menus have no command to convert handwriting to text. We haven’t checked whether its AI chat can read a photo of handwriting.",
       },
       {
         id: "edit-together",
@@ -149,20 +149,20 @@ export const onenote: GuideData = {
         sources: [
           "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/search-notes-in-onenote",
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
-          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/common/reader/src/reader.ts#L719-L729",
+          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/common/reader/src/reader.ts#L719-L725",
         ],
         note: "NoteCraft reads printed words in Latin letters, once you’ve set up its text reader. We haven’t tried this. AFFiNE’s search covers a picture’s caption, not the words in the picture.",
       },
       {
         id: "password",
         name: "Lock notes with a password",
-        values: ["verified", "verified", "unknown"],
+        values: ["verified", "verified", "missing"],
         sources: [
           "https://support.microsoft.com/en-us/office/protect-notes-with-a-password-in-microsoft-onenote-280af2bf-0959-4889-9191-e326b2bbedee",
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
-          "",
+          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/index.tsx#L39-L62",
         ],
-        note: "NoteCraft can’t read password-protected sections from OneNote.",
+        note: "NoteCraft can’t read password-protected sections from OneNote. AFFiNE’s settings and page controls offer no password lock for a note or notebook. Its whiteboard lock applies to objects.",
       },
       {
         id: "handwriting",

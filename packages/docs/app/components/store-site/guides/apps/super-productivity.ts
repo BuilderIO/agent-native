@@ -10,7 +10,7 @@ export const superProductivity: AppGuide = {
     "Super Productivity suits people who overfill their days or track their time. Keep Todoist if you add most tasks from your phone or share lists.",
   edition:
     "Tested December 2026 · Super Productivity 20.4.0 in a browser (also runs on Mac, Windows, Linux, iPhone, iPad and Android)",
-  choice: "A free, open-source to-do list with a timer",
+  choice: "A free, open-source to‑do list with a timer",
   reason:
     "Super Productivity suits people who overfill their days. **It asks how long each task takes, then shows you what that adds up to.**",
   window: {

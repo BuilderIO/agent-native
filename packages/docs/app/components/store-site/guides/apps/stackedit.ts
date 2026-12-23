@@ -20,7 +20,7 @@ export const stackedit: AppGuide = {
       "**Formulas are easy to check.** Type one in LaTeX, a way of writing math as text, and StackEdit draws it beside your words. Our square root and fraction came out right.",
     ],
     bad: [
-      "**It cut a novel short and didn’t tell us.** StackEdit keeps the first 250,000 characters of a document, roughly 44,000 words. Use another app for a thesis or a book.",
+      "**It cuts long files short and doesn’t tell you.** StackEdit keeps only the first 250,000 characters of a file, roughly 44,000 words. In our test, two of 20 Markdown files were longer than that, and the end of each was missing in StackEdit and in the file it saved. Keep your original if a file is that long.",
       "**Don’t count on problems being fixed.** People still report bugs, but the last change to its code was in May 2023. In 2025, one person said almost all their notes had disappeared and they couldn’t get them back.",
       "**Syncing may let you down.** Many people say Google has blocked StackEdit from their Drive since late 2024, and some say syncing scrambled their text. We didn’t link an account, so try it with a page you don’t need.",
     ],
@@ -68,6 +68,9 @@ export const stackedit: AppGuide = {
   method: [
     [
       "We used StackEdit 5.15.4 in a browser on a Mac in December 2026. We opened an exhibition plan, a page of math and a whole novel, saved a Markdown file and a web page, and wrote with the connection cut. We didn’t link a cloud account or pay for a sponsorship. Typora 1.14.18 was open on the same plan.",
+    ],
+    [
+      "We also ran our own copy of version 5.15.4 on Linux. We opened 20 Markdown files there, changed a heading in each and saved them all.",
     ],
     [
       "The exhibition is a sample plan. The prints are real works by Katsushika Hokusai, from ",
@@ -175,7 +178,7 @@ export const stackedit: AppGuide = {
         "Text from Moby-Dick by Herman Melville, public domain. ",
         {
           text: "The limit in StackEdit’s code",
-          href: "https://github.com/benweet/stackedit/blob/master/src/data/constants.js",
+          href: "https://github.com/benweet/stackedit/blob/6dce2a5e36b755a0c244522b48a06c91a2df0f59/src/data/constants.js#L25",
         },
         {
           text: "Work lost to the limit",
