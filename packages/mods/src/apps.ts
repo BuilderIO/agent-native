@@ -275,7 +275,7 @@ function buildCargo(
 ): string {
   const name = app.id === "figcraft" ? "FigCraft" : "PhotoCraft";
   console.error(
-    "Building " + name + ". The first build can take several minutes.",
+    "Building " + name + ". The first build can take 20 minutes.",
   );
   const build = spawnSync(
     "cargo",
