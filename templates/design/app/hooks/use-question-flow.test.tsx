@@ -310,10 +310,13 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
         else latestHook.handleSkip();
       });
 
-      const call = agentChatMocks.sendToDesignAgentChat.mock.calls[0]?.[0] as {
-        context?: string;
-      };
-      const context = call?.context ?? "";
+      const call = agentChatMocks.sendToDesignAgentChat.mock.calls[0]?.[0] as
+        | {
+            context?: string;
+          }
+        | undefined;
+      if (!call) throw new Error("Expected a question continuation");
+      const context = call.context ?? "";
       const snapshot = context.indexOf("get-design-snapshot");
       const screenshot = context.indexOf("take-design-screenshot");
 
@@ -353,10 +356,13 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
         else latestHook.handleSkip();
       });
 
-      const call = agentChatMocks.sendToDesignAgentChat.mock.calls[0]?.[0] as {
-        context?: string;
-      };
-      const context = call?.context ?? "";
+      const call = agentChatMocks.sendToDesignAgentChat.mock.calls[0]?.[0] as
+        | {
+            context?: string;
+          }
+        | undefined;
+      if (!call) throw new Error("Expected a question continuation");
+      const context = call.context ?? "";
 
       expect(context).toContain("pass each `savedFiles[].id` it returns");
       expect(context).toContain(
