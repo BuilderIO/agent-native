@@ -1,10 +1,5 @@
-import {
-  IconBackspace,
-  IconCheck,
-  IconChevronDown,
-  IconCornerDownLeft,
-  IconPlus,
-} from "@tabler/icons-react";
+import { CheckIcon, ChevronDownIcon, PlusIcon } from "@radix-ui/react-icons";
+import { IconBackspace, IconCornerDownLeft } from "@tabler/icons-react";
 import * as React from "react";
 
 import type { PropertyNumberApi } from "./layout-properties.js";
@@ -389,7 +384,7 @@ export function PropertyTokenCombobox({
       title: detachable?.label,
     },
     suffix: showChevron ? (
-      <IconChevronDown
+      <ChevronDownIcon
         aria-hidden
         data-property-token-chevron=""
         className={chevronClassName}
@@ -537,7 +532,7 @@ export function PropertyTokenCombobox({
             ) : row.kind === "create" && !creating ? (
               <OptionRow key={row.id} {...rowProps(row, index)}>
                 <span className="combobox-item-indicator">
-                  <IconPlus aria-hidden />
+                  <PlusIcon aria-hidden />
                 </span>
                 <span style={truncate}>{typed?.create?.label}</span>
               </OptionRow>
@@ -599,7 +594,7 @@ function OptionContent({
   return (
     <>
       <span className="combobox-item-indicator">
-        {option.selected ? <IconCheck aria-hidden /> : null}
+        {option.selected ? <CheckIcon aria-hidden /> : null}
       </span>
       {option.icon}
       <TruncatedName

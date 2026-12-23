@@ -1,0 +1,35 @@
+{
+  "app": "stock",
+  "id": "3",
+  "browser": "156.0.8078.4",
+  "date": "2026-12-20T01:13:17.964Z",
+  "import": {
+    "errors": [],
+    "items": [900011],
+    "paths": ["/files/Palette.mp4"]
+  },
+  "project": {
+    "migrated": false,
+    "missingMedia": 0,
+    "path": "/projects/Palette-edited.fcproj",
+    "schemaVersion": 19
+  },
+  "edit": null,
+  "mp4Error": "page.evaluate: Error: encode: invalid configuration: cannot build the 1-thread pool: operation not supported on this platform",
+  "mov": {
+    "done": 96,
+    "finished": true,
+    "id": 1,
+    "label": "Export Palette.mov",
+    "offlineMedia": [],
+    "progress": 1,
+    "result": {
+      "bytes": 2038865,
+      "encoder": "software",
+      "frames": 96,
+      "path": "/exports/Palette.mov"
+    },
+    "status": "Done",
+    "total": 96
+  }
+}

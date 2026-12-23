@@ -47,6 +47,7 @@ import {
   getCachedBuilderSupportedModels,
 } from "../builder-gateway-models.js";
 import { isInBackgroundFunctionRuntime } from "../durable-background.js";
+import { isShortRequestWallRuntime } from "../host-runtime.js";
 import { BUILDER_MODEL_CONFIG } from "../model-config.js";
 import { getBuilderGatewayRequestHeaders } from "./builder-gateway-headers.js";
 import {
@@ -384,11 +385,7 @@ class BuilderEngine implements AgentEngine {
           ? `Bearer ${creds.privateKey}`
           : null;
     const spaceId = studio ? studio.key.spaceId : creds.publicKey;
-    const builderUserId = studio
-      ? studio.key.builderUserId
-      : oauthAccess
-        ? undefined
-        : creds.userId;
+    const builderUserId = studio || oauthAccess ? undefined : creds.userId;
     const creditsLane =
       oauthAccess || studio ? false : isBuilderCreditsLane(creds);
     if (!authHeader || (!oauthAccess && !spaceId)) {
@@ -1819,7 +1816,7 @@ function resolveMaxBuilderGatewayTimeoutMs(): number {
     return MAX_BACKGROUND_BUILDER_GATEWAY_TIMEOUT_MS;
   }
 
-  if (!isHostedBuilderRuntime()) {
+  if (!isShortRequestWallRuntime()) {
     return MAX_LOCAL_BUILDER_GATEWAY_TIMEOUT_MS;
   }
 
@@ -1832,30 +1829,6 @@ function resolveMaxBuilderGatewayTimeoutMs(): number {
     // ignore malformed override
   }
   return MAX_HOSTED_FOREGROUND_BUILDER_GATEWAY_TIMEOUT_MS;
-}
-
-function isHostedBuilderRuntime(): boolean {
-  if (
-    process.env.NETLIFY &&
-    process.env.NETLIFY !== "false" &&
-    process.env.NETLIFY_LOCAL !== "true"
-  ) {
-    return true;
-  }
-  if (
-    process.env.AWS_LAMBDA_FUNCTION_NAME &&
-    process.env.NETLIFY_LOCAL !== "true"
-  ) {
-    return true;
-  }
-  return Boolean(
-    process.env.CF_PAGES ||
-    process.env.VERCEL ||
-    process.env.VERCEL_ENV ||
-    process.env.RENDER ||
-    process.env.FLY_APP_NAME ||
-    process.env.K_SERVICE,
-  );
 }
 
 function getBuilderGatewayTimeoutMs(): number {

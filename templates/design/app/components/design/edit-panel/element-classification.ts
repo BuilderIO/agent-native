@@ -580,7 +580,7 @@ export function commitElementMinMax(
         ? "maxWidth"
         : "maxHeight";
   if (value == null) {
-    onStyleChange(property, kind === "min" ? "0px" : "none", meta);
+    onStyleChange(property, "", meta);
     return;
   }
   onStyleChange(

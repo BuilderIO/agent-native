@@ -1,6 +1,7 @@
 import { roundGeometryStylesPx } from "@shared/canvas-math";
 import { buildCodeLayerProjection } from "@shared/code-layer";
 import type { InteractionState } from "@shared/interaction-states";
+import { isRunningAppSourceType } from "@shared/source-mode";
 
 import type { ElementInfo } from "@/components/design/types";
 import type { ClipboardContentMutationPublication } from "@/lib/clipboard-content-lineage";
@@ -102,7 +103,7 @@ export function runScreenVisualStyleChange(
   );
   const canEditScreen =
     canEditDesign ||
-    (screenSourceType === "localhost" && canEditLiveScreen?.(screenId));
+    (isRunningAppSourceType(screenSourceType) && canEditLiveScreen?.(screenId));
   if (screenId === activeFile?.id) {
     if (!canEditScreen) return;
     handleVisualStyleChange(selector, styles, elementInfo, metadata);
@@ -112,7 +113,7 @@ export function runScreenVisualStyleChange(
   const wholePixelStyles = roundGeometryStylesPx(styles, {
     containingBlockTransform: elementInfo?.positionContainingBlockTransform,
   });
-  if (screenSourceType === "localhost") {
+  if (isRunningAppSourceType(screenSourceType)) {
     if (!canEditScreen) return;
     recordPendingVisualStyleEdit(
       screenId,

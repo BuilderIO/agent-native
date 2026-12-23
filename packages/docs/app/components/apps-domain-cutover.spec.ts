@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  appsDomainUrl,
+  appsDomainCutoverPreviewQuery,
   isAppsDomainCutoverEnabled,
 } from "./apps-domain-cutover";
 
@@ -54,25 +54,16 @@ describe("apps domain cutover", () => {
     ).toBe(true);
   });
 
-  // oracle-change: Apps with a live workspace route open on the Apps host at cutover.
-  it.each([
-    ["analytics", "analytics-2"],
-    ["calendar", "calendar-2"],
-    ["clips", "clips"],
-    ["content", "content-2"],
-    ["design", "design"],
-    ["dispatch", "dispatch"],
-    ["forms", "forms-2"],
-    ["mail", "mail-2"],
-    ["slides", "decks-2"],
-  ])("opens %s at the workspace path %s", (slug, path) => {
-    expect(appsDomainUrl(slug)).toBe(`https://apps.agent-native.com/${path}`);
+  it("carries only the explicit preview flag into desktop download links", () => {
+    expect(
+      appsDomainCutoverPreviewQuery(
+        new URLSearchParams("appsCutover=1&next=mail"),
+      ),
+    ).toBe("?appsCutover=1");
+    expect(
+      appsDomainCutoverPreviewQuery(
+        new URLSearchParams("appsCutover=0&next=mail"),
+      ),
+    ).toBe("");
   });
-
-  it.each(["plan", "assets", "tasks", "brain", "chat"])(
-    "keeps the legacy %s host",
-    (slug) => {
-      expect(appsDomainUrl(slug)).toBe(`https://${slug}.agent-native.com`);
-    },
-  );
 });

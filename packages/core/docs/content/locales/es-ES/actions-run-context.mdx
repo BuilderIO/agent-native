@@ -165,6 +165,22 @@ La mayoría de las acciones solo llegan a leer `ctx?.userEmail` y `ctx?.orgId`, 
 
 `run()` se mantiene retrocompatible: los manejadores existentes de un solo argumento y los que solo desestructuran `{ send }` siguen funcionando sin cambios.
 
+### Puntos de control de cancelación {#cancellation}
+
+Las llamadas a la base de datos mediante los helpers `getDb()` y `getDbExec()` del framework comprueban automáticamente la señal activa de la acción antes de iniciar una sentencia. Las acciones personalizadas pueden usar la misma señal para el trabajo que no sea de base de datos con `throwIfActionAborted(ctx)`:
+
+```ts
+import { throwIfActionAborted } from "@agent-native/core/action";
+
+run: async (args, ctx) => {
+  const result = await fetchExternalResult(args);
+  throwIfActionAborted(ctx);
+  return saveResult(result);
+};
+```
+
+Usa el punto de control después de una operación esperada y antes de iniciar otro efecto secundario; no hacen falta comprobaciones manuales después de cada consulta. Una operación que el driver ya aceptó no se interrumpe con esta comprobación y puede completarse. La cancelación no garantiza revertir el trabajo ya confirmado. Consulta [Cancelación de la base de datos](/docs/server-database#cancellation) para conocer el comportamiento de las colas, las consultas y las transacciones.
+
 ### La unión `caller` {#caller}
 
 `caller` es la unión `"tool" | "http" | "frontend" | "cli" | "mcp" | "a2a" | "automation"`:

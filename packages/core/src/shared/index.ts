@@ -321,6 +321,7 @@ export {
   isAutozQaEmail,
   isQaTestEmail,
   isTestIdentityEmail,
+  legacyStoredTestIdentityEmailSql,
   testIdentityEmailSql,
 } from "./qa-test-email.js";
 export {
@@ -409,3 +410,4 @@ export {
   parseAgentProfileMetadata,
   type AgentProfileMetadata,
 } from "./agent-profile.js";
+export { agentNativeMcpInstructions } from "./agent-mcp-metadata.js";

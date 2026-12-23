@@ -36,12 +36,26 @@ const database = {
   githubLinkTitle: "ربط مجلد GitHub",
   githubNewCollectionTitle: "مجموعة جديدة من مجلد GitHub",
   githubLinkDescription:
-    "تظهر مستنداته هنا كصفحات للقراءة فقط، وتتحدّث تلقائيًا عندما تتغيّر الملفات على GitHub.",
+    "تظهر مستنداته هنا كصفحات، وتتحدّث تلقائيًا عندما تتغيّر الملفات على GitHub.",
   githubNewCollectionDescription:
-    "ينشئ Content مجموعة باسم المجلد. تظهر مستنداته فيها كصفحات للقراءة فقط، وتتحدّث تلقائيًا عندما تتغيّر الملفات على GitHub.",
+    "ينشئ Content مجموعة باسم المجلد. تظهر مستنداته فيها كصفحات، وتتحدّث تلقائيًا عندما تتغيّر الملفات على GitHub.",
   githubLinkUrlLabel: "رابط مجلد GitHub",
   githubLinkUrlHelp: "افتح المجلد على GitHub، ثم انسخ العنوان من المتصفح.",
   githubLinkCheck: "فحص المجلد",
+  githubModeHeading: "التحرير",
+  githubModeViewOnly: "للعرض فقط",
+  githubModeViewOnlyHelp: "لتغيير صفحة، عدّل ملفها على GitHub.",
+  githubModeReview: "المراجعة قبل إرسال التعديلات",
+  githubModeReviewHelp:
+    "تُحرَّر الصفحات هنا. يقترح روبوت GitHub الخاص بـ Content هذه التعديلات في طلب سحب، ويُدمج كل push معها.",
+  githubModeBotNotInstalled:
+    "يحتاج التحرير هنا إلى تثبيت روبوت GitHub الخاص بـ Content على هذا المستودع.",
+  githubModeInstallBot: "تثبيت الروبوت على GitHub",
+  githubModeCheckAgain: "التحقق مرة أخرى",
+  githubModeBotSuspended:
+    "روبوت GitHub الخاص بـ Content معلَّق على هذا المستودع. يمكن لمن يدير المستودع إعادة تشغيله من إعدادات GitHub.",
+  githubModeBotUnreachable:
+    "تعذّر التحقق من روبوت GitHub الخاص بـ Content على هذا المستودع.",
   githubLinkReading: "جارٍ قراءة المجلد على GitHub…",
   githubConnectChecking: "جارٍ التحقق من اتصال حسابك على GitHub…",
   githubConnectPrompt:
@@ -185,6 +199,8 @@ const database = {
   sourceNoDetailsChosen: "لم يتم اختيار أي تفاصيل بعد.",
   sourceLoadingPageContent: "جارٍ تحميل محتوى الصفحات: {{done}} من {{total}}",
   sourceEditingGitHub: "لا يمكنك تعديل هذه الصفحات هنا. عدّلها على GitHub.",
+  sourceEditingGitHubReview:
+    "يمكنك تعديل هذه الصفحات هنا. إذا كان روبوت GitHub الخاص بـ Content مثبتًا على هذا المستودع، فإنه يقترح هذه التعديلات في طلب سحب. ويُدمج كل push إلى GitHub معها.",
   sourceEditingNotion: "لا يمكنك تعديل تفاصيل Notion هنا. عدّلها في Notion.",
   sourceEditingBuilderDetails:
     "لا يمكنك تعديل تفاصيل Builder هنا. عدّلها في Builder.",
@@ -209,6 +225,8 @@ const database = {
   sourceMatchedOn: "تُطابَق الصفحات حسب {{field}}.",
   sourceMatchedOnIgnoringCase:
     "تُطابَق الصفحات حسب {{field}}، مع تجاهل حالة الأحرف.",
+  sourceAmbiguousMatch:
+    "بعض الخلايا فارغة لأن أكثر من صف في المصدر يطابقها. تحقّق من القيم المكررة في حقل المطابقة.",
   sourceMatchedOnCustom: "تُطابَق الصفحات حسب {{field}} بقاعدة مخصّصة.",
   sourceUnlinkKeepsPages: "تبقى الصفحات هنا وتصبح لك لتعديلها.",
   sourceUnlinkKeepsDetailPages: "تبقى الصفحات هنا وتظل لك لتعديلها.",
@@ -802,6 +820,31 @@ const editor = {
   githubSourceReadOnly:
     "للعرض فقط. تتبع هذه الصفحة ملفًا في GitHub وتتحدث بعد كل دفع.",
   githubSourceOpenFile: "فتح في GitHub",
+  githubSourceReview:
+    "تتبع هذه الصفحة ملفًا في GitHub. إذا كان روبوت GitHub الخاص بـ Content مثبتًا على المستودع، فإنه يقترح التعديلات التي تُجرى هنا في طلب سحب. ويُدمج كل push مع هذه التعديلات.",
+  githubSourceConflict:
+    "غيّر push إلى GitHub شيئًا عُدِّل هنا أيضًا، لذلك احتفظت هذه الصفحة بتعديلاتها وتخطّت تلك النسخة من الملف.",
+  githubSourceUseFile: "استخدام نسخة GitHub",
+  githubSourceUseFileConfirmTitle: "هل تريد استخدام نسخة GitHub من هذه الصفحة؟",
+  githubSourceUseFileConfirmBody:
+    "يصبح نص الصفحة وعنوانها وأعمدتها مثل الملف. يبقى النص والعنوان السابقان في السجل، أما قيم الأعمدة السابقة فلا.",
+  githubSourceTakingFile: "جارٍ أخذ نسخة GitHub…",
+  githubSourceUseFileFailed: "تعذّر أخذ نسخة GitHub. حاول مرة أخرى.",
+  githubSourceUseFileQueued:
+    "سيستخدم Content نسخة GitHub في المزامنة التالية، ما لم يعدّل أحد الصفحة قبل ذلك.",
+  githubSourceTryAgain: "حاول مرة أخرى",
+  githubSourceUseFileHeldAgain:
+    "عُدّلت الصفحة بعد طلبك، لذا احتفظ Content بهذه التعديلات ولم يستخدم نسخة GitHub.",
+  githubSourceReviewSends:
+    "تتبع هذه الصفحة ملفًا في GitHub. تنتقل التعديلات هنا إلى طلب سحب، ويُدمج كل push معها.",
+  githubWriteBackInPullRequest: "في PR #{{number}}",
+  githubWriteBackWaiting: "تعديلات جديدة قيد الانتظار",
+  githubWriteBackWaitingReason:
+    "تنتظر التعديلات الجديدة على هذه الصفحة إرسالها إلى GitHub.",
+  githubWriteBackRefused: "تعديلات جديدة لم تُرسل",
+  githubWriteBackRefusedReason:
+    "لا يمكن إرسال التعديلات الجديدة على هذه الصفحة إلى GitHub.",
+  githubWriteBackLine: "راجع السطر {{line}} من الملف.",
   syncedPageBuilder: "تأتي هذه الصفحة من نموذج {{name}} في Builder.",
   syncedPageBuilderReadOnly: "لا تُرسل التعديلات هنا إلى Builder.",
   syncedPageBuilderStageOnly:
@@ -999,6 +1042,8 @@ const editor = {
     imageAdded: "تمت إضافة الصورة",
     imagesAdded: "تمت إضافة الصور",
     imageBroken: "تعذّر تحميل الصورة",
+    audioBroken: "تعذّر تحميل الصوت",
+    videoBroken: "تعذّر تحميل الفيديو",
     imageCopied: "تم نسخ الصورة.",
     imageDownloadStarted: "بدأ تنزيل الصورة.",
     imageLinkHint: "يعمل مع أي صورة من الويب",
@@ -1513,10 +1558,12 @@ const rawLiterals = {
   publicDocument: {
     chat: "الدردشة",
     freeAndOpenSource: "مجاني ومفتوح المصدر على GitHub",
+    openToRead: "افتح هذه الصفحة في Content لقراءتها.",
     pagePath: "مسار الصفحة",
     privateDescription:
       "اطلب من المالك مشاركته مع حسابك أو مساحة عملك قبل فتح هذا الرابط.",
     privateTitle: "هذا المستند خاص",
+    restInContent: "هذه بداية الصفحة. البقية في Content.",
     signIn: "تسجيل الدخول",
     signUp: "إنشاء حساب",
     signUpFree: "أنشئ حسابًا مجانًا",
@@ -1716,6 +1763,7 @@ const exactEnglish = {
       "تم تعديل نصه بعد قبوله، لذا لا يزال مقبولاً. أعد النص بنفسك.",
     suggestionUndoAcceptDecidedAgain:
       "أُعيد فتحه أو قبوله مرة أخرى منذ ذلك الحين، لذا بقي كما هو.",
+    suggestionRedoAcceptChanged: "تغيّر بعد التراجع عن قبوله، لذا بقي كما هو.",
     suggestionDecisionReverted:
       "عاد الاقتراح معلّقًا. يُحتفظ بكل ما كتبته بعد ذلك.",
     proposalDecisionReverted:
@@ -2079,6 +2127,9 @@ const overrides = {
     labDependencies: "التبعيات",
     labDependenciesDescription:
       "يضيف إلى المجموعة عمودي «محجوب بواسطة» و«يحجب»، ليتمكن كل صف من تحديد الصفوف التي ينتظرها.",
+    labSaveCheck: "فحص حفظ الصفحات",
+    labSaveCheckDescription:
+      "يقارن ما يحفظه Content أثناء الكتابة بما ستحفظه طريقة الحفظ الجديدة. تُحفظ صفحاتك كالمعتاد، ولا تتضمن النتائج كتاباتك أبدًا.",
     labSlashAdvancedCode: "كتل التعليمات البرمجية المتقدمة",
     labSlashAdvancedCodeDescription:
       "أضف كتل التعليمات البرمجية وعلامات تبويبها إلى قائمة الشرطة المائلة.",
@@ -2248,6 +2299,7 @@ const overrides = {
     t3NewThread: "محادثة جديدة",
     t3PickedThread: "المحادثة المختارة",
     t3LastAnsweredHere: "آخر من أجاب في هذه الصفحة",
+    t3AnsweringThisDiscussion: "يجيب في هذه المناقشة",
     t3OtherThreads: "المحادثات الأخيرة",
     t3NoThreads: "لا توجد محادثات مطابقة.",
     t3ThreadsLoadFailed: "تعذّر الوصول إلى T3 Code لعرض المحادثات.",

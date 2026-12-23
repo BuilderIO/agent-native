@@ -1,6 +1,6 @@
 import { type Page } from "@playwright/test";
 
-import { appPath, designFrame, selectTool } from "./helpers";
+import { appPath, designFrame, selectTool, expectToolArmed } from "./helpers";
 import {
   expect,
   expectOnlyChanged,
@@ -521,10 +521,11 @@ test.describe("physical cross-screen auto-layout behavior", () => {
     );
     const boardPoint = await emptyBoardPoint(page);
     const rectangleTool = page.locator(
-      '[data-design-bottom-toolbar] button[aria-label="Frame options"]',
+      '[data-design-bottom-toolbar] button[aria-label="Rectangle"]',
     );
     await selectTool(page, "Rectangle");
-    await expect(rectangleTool).toHaveAttribute("data-pressed", "");
+    // oracle-change: the armed-tool check moved into expectToolArmed, which no longer asserts a shape in the Frame button.
+    await expectToolArmed(page, "Rectangle");
     await page.mouse.move(boardPoint.x, boardPoint.y);
     await page.mouse.down();
     await page.mouse.move(boardPoint.x + 100, boardPoint.y + 64, { steps: 8 });

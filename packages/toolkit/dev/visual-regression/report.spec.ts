@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  checkInspectorScreenshots,
   imagesFor,
   parseResult,
   renderHtml,
@@ -56,6 +57,57 @@ describe("screenshot results", () => {
       parseResult('{"storyId":"a--b","appearance":"sepia"}', "a.json"),
     ).toThrow("a.json is not a screenshot result");
   });
+});
+
+describe("Studio inspector visual check", () => {
+  const frames = (outcome: ShotResult["outcome"]) =>
+    ["default", "compact", "wide"].flatMap((size) =>
+      (["light", "dark"] as const).map((appearance) =>
+        shot(`patterns-studio-inspector--${size}`, appearance, outcome),
+      ),
+    );
+
+  it("requires all six frames and leaves unrelated changes advisory", () => {
+    const matched = frames("matched");
+    checkInspectorScreenshots(
+      [...matched, shot("other--story", "dark", "changed")],
+      "compare",
+      false,
+    );
+    expect(() =>
+      checkInspectorScreenshots(matched.slice(1), "compare", false),
+    ).toThrow("default (light)");
+    expect(() =>
+      checkInspectorScreenshots([...matched, ...matched], "compare", false),
+    ).toThrow("2 results");
+  });
+
+  it("only accepts new frames on the PR introducing the stories", () => {
+    checkInspectorScreenshots(frames("new"), "compare", true);
+    checkInspectorScreenshots(frames("recorded"), "record", false);
+    expect(() =>
+      checkInspectorScreenshots(frames("new"), "compare", false),
+    ).toThrow("new");
+    expect(() =>
+      checkInspectorScreenshots(frames("recorded"), "compare", false),
+    ).toThrow("recorded");
+  });
+
+  it.each(["changed", "skipped", "unstable"] as const)(
+    "rejects a %s frame even on first comparison",
+    (outcome) => {
+      expect(() =>
+        checkInspectorScreenshots(
+          [
+            ...frames("matched").slice(0, -1),
+            shot("patterns-studio-inspector--wide", "dark", outcome),
+          ],
+          "compare",
+          true,
+        ),
+      ).toThrow("wide (dark)");
+    },
+  );
 });
 
 describe("summarize", () => {

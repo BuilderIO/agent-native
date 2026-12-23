@@ -15,6 +15,9 @@ export interface AgentResourcePackMessages {
   importPackInvalid: string;
   defaultModel: string;
   modelOptionsUnavailable: string;
+  useAutomatically: string;
+  useAutomaticallyHint: string;
+  slashMenuHint: string;
 }
 
 export const AGENT_RESOURCE_PACK_MESSAGES: Record<
@@ -31,6 +34,10 @@ export const AGENT_RESOURCE_PACK_MESSAGES: Record<
     importPackInvalid: "That file is not a valid resource pack",
     defaultModel: "Default model",
     modelOptionsUnavailable: "Model options unavailable",
+    useAutomatically: "Use automatically",
+    useAutomaticallyHint:
+      "When on, the agent uses this skill whenever it fits. When off, it runs only when someone types /{{name}}.",
+    slashMenuHint: "Show /{{name}} in the / menu",
   },
   "es-ES": {
     exportPack: "Exportar paquete",
@@ -43,6 +50,10 @@ export const AGENT_RESOURCE_PACK_MESSAGES: Record<
     importPackInvalid: "Ese archivo no es un paquete de recursos válido",
     defaultModel: "Modelo predeterminado",
     modelOptionsUnavailable: "Opciones de modelo no disponibles",
+    useAutomatically: "Usar automáticamente",
+    useAutomaticallyHint:
+      "Si está activado, el agente usa esta habilidad cuando encaja. Si está desactivado, solo se ejecuta cuando alguien escribe /{{name}}.",
+    slashMenuHint: "Mostrar /{{name}} en el menú /",
   },
   "fr-FR": {
     exportPack: "Exporter le pack",
@@ -54,6 +65,10 @@ export const AGENT_RESOURCE_PACK_MESSAGES: Record<
     importPackInvalid: "Ce fichier n'est pas un pack de ressources valide",
     defaultModel: "Modèle par défaut",
     modelOptionsUnavailable: "Options de modèle indisponibles",
+    useAutomatically: "Utiliser automatiquement",
+    useAutomaticallyHint:
+      "Activé : l'agent utilise cette compétence quand elle convient. Désactivé : elle ne s'exécute que si quelqu'un tape /{{name}}.",
+    slashMenuHint: "Afficher /{{name}} dans le menu /",
   },
   "de-DE": {
     exportPack: "Paket exportieren",
@@ -66,6 +81,10 @@ export const AGENT_RESOURCE_PACK_MESSAGES: Record<
     importPackInvalid: "Diese Datei ist kein gültiges Ressourcenpaket",
     defaultModel: "Standardmodell",
     modelOptionsUnavailable: "Modelloptionen nicht verfügbar",
+    useAutomatically: "Automatisch verwenden",
+    useAutomaticallyHint:
+      "Ein: Der Agent nutzt diesen Skill, wenn er passt. Aus: Er läuft nur, wenn jemand /{{name}} eingibt.",
+    slashMenuHint: "/{{name}} im /-Menü anzeigen",
   },
   "pt-BR": {
     exportPack: "Exportar pacote",
@@ -78,6 +97,10 @@ export const AGENT_RESOURCE_PACK_MESSAGES: Record<
     importPackInvalid: "Esse arquivo não é um pacote de recursos válido",
     defaultModel: "Modelo padrão",
     modelOptionsUnavailable: "Opções de modelo indisponíveis",
+    useAutomatically: "Usar automaticamente",
+    useAutomaticallyHint:
+      "Ativado: o agente usa esta habilidade quando ela se aplica. Desativado: ela só roda quando alguém digita /{{name}}.",
+    slashMenuHint: "Mostrar /{{name}} no menu /",
   },
   "zh-CN": {
     exportPack: "导出资源包",
@@ -89,6 +112,10 @@ export const AGENT_RESOURCE_PACK_MESSAGES: Record<
     importPackInvalid: "该文件不是有效的资源包",
     defaultModel: "默认模型",
     modelOptionsUnavailable: "模型选项不可用",
+    useAutomatically: "自动使用",
+    useAutomaticallyHint:
+      "开启时，代理会在合适时使用此技能。关闭时，只有输入 /{{name}} 才会运行。",
+    slashMenuHint: "在 / 菜单中显示 /{{name}}",
   },
   "zh-TW": {
     exportPack: "匯出資源包",
@@ -100,6 +127,10 @@ export const AGENT_RESOURCE_PACK_MESSAGES: Record<
     importPackInvalid: "該檔案不是有效的資源包",
     defaultModel: "預設模型",
     modelOptionsUnavailable: "模型選項無法使用",
+    useAutomatically: "自動使用",
+    useAutomaticallyHint:
+      "開啟時，代理會在適合時使用此技能。關閉時，只有輸入 /{{name}} 才會執行。",
+    slashMenuHint: "在 / 選單中顯示 /{{name}}",
   },
   "ja-JP": {
     exportPack: "パックを書き出す",
@@ -112,6 +143,10 @@ export const AGENT_RESOURCE_PACK_MESSAGES: Record<
     importPackInvalid: "このファイルは有効なリソースパックではありません",
     defaultModel: "既定のモデル",
     modelOptionsUnavailable: "モデルの選択肢を利用できません",
+    useAutomatically: "自動で使う",
+    useAutomaticallyHint:
+      "オンにすると、エージェントは合う場面でこのスキルを使います。オフにすると、/{{name}} と入力したときだけ実行されます。",
+    slashMenuHint: "/ メニューに /{{name}} を表示",
   },
   "ko-KR": {
     exportPack: "팩 내보내기",
@@ -124,6 +159,10 @@ export const AGENT_RESOURCE_PACK_MESSAGES: Record<
     importPackInvalid: "이 파일은 유효한 리소스 팩이 아닙니다",
     defaultModel: "기본 모델",
     modelOptionsUnavailable: "모델 옵션을 사용할 수 없습니다",
+    useAutomatically: "자동으로 사용",
+    useAutomaticallyHint:
+      "켜면 에이전트가 알맞을 때 이 스킬을 사용합니다. 끄면 /{{name}}을(를) 입력할 때만 실행됩니다.",
+    slashMenuHint: "/ 메뉴에 /{{name}} 표시",
   },
   "hi-IN": {
     exportPack: "पैक निर्यात करें",
@@ -135,6 +174,10 @@ export const AGENT_RESOURCE_PACK_MESSAGES: Record<
     importPackInvalid: "यह फ़ाइल एक मान्य संसाधन पैक नहीं है",
     defaultModel: "डिफ़ॉल्ट मॉडल",
     modelOptionsUnavailable: "मॉडल विकल्प उपलब्ध नहीं हैं",
+    useAutomatically: "अपने आप इस्तेमाल करें",
+    useAutomaticallyHint:
+      "चालू होने पर, एजेंट सही मौके पर यह स्किल इस्तेमाल करता है। बंद होने पर, यह केवल /{{name}} लिखने पर चलती है।",
+    slashMenuHint: "/ मेनू में /{{name}} दिखाएं",
   },
   "ar-SA": {
     exportPack: "تصدير الحزمة",
@@ -146,6 +189,10 @@ export const AGENT_RESOURCE_PACK_MESSAGES: Record<
     importPackInvalid: "هذا الملف ليس حزمة موارد صالحة",
     defaultModel: "النموذج الافتراضي",
     modelOptionsUnavailable: "خيارات النماذج غير متاحة",
+    useAutomatically: "الاستخدام تلقائيًا",
+    useAutomaticallyHint:
+      "عند التشغيل، يستخدم الوكيل هذه المهارة عندما تناسب. عند الإيقاف، لا تعمل إلا عندما يكتب أحدهم /{{name}}.",
+    slashMenuHint: "إظهار /{{name}} في قائمة /",
   },
 };
 

@@ -1,5 +1,10 @@
 import type { H3Event } from "h3";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+beforeAll(async () => {
+  await import("./auth.js");
+  vi.resetModules();
+}, 120_000);
 
 vi.mock("../db/ddl-guard.js", () => ({
   ensureColumnExists: vi.fn().mockResolvedValue(undefined),

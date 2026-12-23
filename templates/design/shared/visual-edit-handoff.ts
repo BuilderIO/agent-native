@@ -27,6 +27,10 @@ export function handoffRecordSlot(record: {
   return `${record.kind}\u0000${record.key}`;
 }
 
+export function handoffRecordIdentity(record: VisualEditHandoffRecord): string {
+  return `${handoffRecordSlot(record)}\u0000${typeof record.value}\u0000${String(record.value)}`;
+}
+
 export function sameHandoffRecordValue(
   a: VisualEditHandoffRecord["value"],
   b: VisualEditHandoffRecord["value"],

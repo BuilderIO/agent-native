@@ -1,6 +1,9 @@
 import { sendToAgentChatAndConfirm } from "@agent-native/core/client/agent-chat";
 import { agentNativePath } from "@agent-native/core/client/api-path";
-import { useFeatureFlag } from "@agent-native/core/client/feature-flags";
+import {
+  useFeatureFlag,
+  useFeatureFlagState,
+} from "@agent-native/core/client/feature-flags";
 import {
   useActionMutation,
   useActionQuery,
@@ -40,6 +43,7 @@ import {
   isWorkspaceSsoApp,
   isDispatchWorkspaceAppId,
   navigateToWorkspaceApp,
+  type NavigateToWorkspaceAppOptions,
   shouldOpenWorkspaceAppInTopWindow,
   workspaceAppRouteForChildPath,
   workspaceAppDirectHref,
@@ -439,9 +443,16 @@ export type WorkspaceAppViewReader = (signal: AbortSignal) => Promise<
   | null
 >;
 
+type NavigateToTopWindow = (
+  href: string,
+  options?: NavigateToWorkspaceAppOptions,
+) => boolean | void;
+
 interface WorkspaceAppFrameProps {
   app: WorkspaceAppFrameApp;
-  navigateToTopWindow?: (href: string) => boolean | void;
+  navigateToTopWindow?: NavigateToTopWindow;
+  /** Leave Dispatch for the app's own address instead of embedding it. */
+  openDirectly?: boolean;
   embedPath?: string;
   initialPath?: string;
   onChildRouteChange?: (path: string) => void;
@@ -461,6 +472,7 @@ export function WorkspaceAppFrame({
   claimBrowserTab = false,
   chatSidebar = false,
   copy = defaultChatFirstCopy,
+  openDirectly = false,
 }: WorkspaceAppFrameProps) {
   const { resolvedTheme } = useTheme();
   const theme: WorkspaceAppTheme =
@@ -474,7 +486,8 @@ export function WorkspaceAppFrame({
     typeof window !== "undefined" &&
     new URLSearchParams(window.location.search).get("embedded") === "1";
   const openInTopWindow =
-    !isExplicitEmbeddedHostRoute && shouldOpenWorkspaceAppInTopWindow();
+    !isExplicitEmbeddedHostRoute &&
+    (openDirectly || shouldOpenWorkspaceAppInTopWindow());
   const requestedPath = embedPath ?? initialPath;
   const [launchPath, setLaunchPath] = useState(requestedPath);
   const [completedNavigation, setCompletedNavigation] = useState({
@@ -522,8 +535,10 @@ export function WorkspaceAppFrame({
     setLoadedDocument(embedUrl ? { url: embedUrl } : null);
     if (isDirectFallback) setEmbedError(null);
   }, [embedUrl, isDirectFallback, postThemeToFrame]);
-  const workspaceSsoEnabled = useFeatureFlag(DISPATCH_WORKSPACE_SSO_FLAG.key);
-  const useWorkspaceSso = workspaceSsoEnabled && isWorkspaceSsoApp(app);
+  const workspaceSsoFlag = useFeatureFlagState(DISPATCH_WORKSPACE_SSO_FLAG.key);
+  const useWorkspaceSso = workspaceSsoFlag.enabled && isWorkspaceSsoApp(app);
+  const workspaceSsoPending =
+    workspaceSsoFlag.status === "loading" && isWorkspaceSsoApp(app);
   const createEmbedSession = useActionMutation<
     EmbedSessionResult,
     EmbedSessionInput
@@ -621,6 +636,7 @@ export function WorkspaceAppFrame({
       setTopWindowNavigationFailed(false);
       return;
     }
+    if (workspaceSsoPending) return;
     if (!topWindowHref) {
       setTopWindowNavigationFailed(true);
       return;
@@ -628,7 +644,8 @@ export function WorkspaceAppFrame({
 
     let didNavigate = false;
     try {
-      didNavigate = navigateToTopWindow(topWindowHref) !== false;
+      didNavigate =
+        navigateToTopWindow(topWindowHref, { replace: openDirectly }) !== false;
     } catch {
       didNavigate = false;
     }
@@ -636,9 +653,11 @@ export function WorkspaceAppFrame({
   }, [
     embedInput,
     navigateToTopWindow,
+    openDirectly,
     openInTopWindow,
     topWindowHref,
     useWorkspaceSso,
+    workspaceSsoPending,
   ]);
 
   useEffect(() => {
@@ -695,7 +714,10 @@ export function WorkspaceAppFrame({
         if (useTopWindowSso) {
           let didNavigate = false;
           try {
-            didNavigate = navigateToTopWindow(result.startUrl) !== false;
+            didNavigate =
+              navigateToTopWindow(result.startUrl, {
+                replace: openDirectly,
+              }) !== false;
           } catch {
             didNavigate = false;
           }
@@ -750,6 +772,7 @@ export function WorkspaceAppFrame({
     framePath,
     sameOriginDirectUrl,
     embedAttempt,
+    openDirectly,
     openInTopWindow,
     navigateToTopWindow,
     topWindowSsoAttemptKey,
@@ -1143,7 +1166,7 @@ export function WorkspaceAppHost({
   claimBrowserTab,
 }: {
   appId?: string;
-  navigateToTopWindow?: (href: string) => boolean | void;
+  navigateToTopWindow?: NavigateToTopWindow;
   initialPath?: string;
   onChildRouteChange?: (path: string) => void;
   onViewReaderChange?: (read: WorkspaceAppViewReader) => () => void;
@@ -1278,6 +1301,7 @@ export function WorkspaceAppHost({
           key={app.id}
           app={app}
           navigateToTopWindow={navigateToTopWindow}
+          openDirectly
           initialPath={initialPath}
           onChildRouteChange={onChildRouteChange}
           onViewReaderChange={onViewReaderChange}

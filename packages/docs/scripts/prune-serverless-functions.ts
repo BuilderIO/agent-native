@@ -83,7 +83,7 @@ function assertPrerendered(keys: string[]): string[] {
     if (!locale) continue;
     const localeDir = locale.toLowerCase();
     const candidates =
-      slug === "getting-started"
+      slug === "index"
         ? [path.join(PUBLISH_DIR, localeDir, "docs", "index.html")]
         : [path.join(PUBLISH_DIR, localeDir, "docs", slug, "index.html")];
     if (!candidates.some((file) => existsSync(file)))

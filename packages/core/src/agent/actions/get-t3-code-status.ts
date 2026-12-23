@@ -6,6 +6,7 @@ import { assertLabEnabled } from "../../labs/guard.js";
 import { getT3CodeStatus } from "../../mcp-client/t3-code.js";
 
 export default defineAction({
+  privileged: true,
   description:
     "Return the current user's T3 Code connection: its computer, access level, the agents it offers, and when T3 will ask them to sign in again.",
   schema: z.object({}),

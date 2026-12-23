@@ -17,7 +17,7 @@ function useLiveDescriptions(engine: string, enabled: boolean) {
   const query = useActionQuery(
     "describe-models",
     enabled ? { engine } : undefined,
-    { enabled, staleTime: LIVE_STALE_MS },
+    { enabled, staleTime: LIVE_STALE_MS, priority: "low" },
   ) as { data?: DescribeModelsResponse };
   return query.data?.models;
 }

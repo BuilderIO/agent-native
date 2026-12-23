@@ -1,0 +1,299 @@
+diff --git a/crates/ui-egui/src/app/frame.rs b/crates/ui-egui/src/app/frame.rs
+index 1dbd32c..903618e 100644
+--- a/crates/ui-egui/src/app/frame.rs
++++ b/crates/ui-egui/src/app/frame.rs
+@@ -512,2 +512,5 @@ impl EffectcraftApp {
+         self.auto.begin_frame();
++        if self.dialog.is_none() {
++            crate::gaps::show(self, &ctx);
++        }
+         panels::viewer_tools::clear_sample_source(&ctx);
+diff --git a/crates/ui-egui/src/gaps.rs b/crates/ui-egui/src/gaps.rs
+new file mode 100644
+index 0000000..99bb93d
+--- /dev/null
++++ b/crates/ui-egui/src/gaps.rs
+@@ -0,0 +1,264 @@
++use egui::{RichText, Ui};
++use std::sync::Arc;
++const TITLE: &str = "Find gaps";
++const SLOT: &str = "review_inspector";
++#[derive(Clone)]
++struct Report {
++    comp: Arc<Comp>,
++    epoch: u64,
++    times: Arc<std::collections::BTreeMap<ItemId, Tick>>,
++    rows: Arc<Vec<Row>>,
++    current: Option<usize>,
++}
++struct Row {
++    title: String,
++    detail: String,
++    target: Tick,
++}
++pub(crate) fn open(app: &mut crate::EffectcraftApp, ctx: &egui::Context) {
++    let Some(comp) = app.session.active_comp_arc() else {
++        return;
++    };
++    let rows = scan(&comp, &app.session.project);
++    let report = Report {
++        comp,
++        epoch: app.session.script_ui.project_epoch,
++        times: Arc::new(app.session.state.times.clone()),
++        rows: Arc::new(rows),
++        current: None,
++    };
++    ctx.data_mut(|m| {
++        m.insert_temp(egui::Id::unique(SLOT), TITLE);
++        m.insert_temp(egui::Id::unique(TITLE), report);
++    });
++    ctx.request_repaint();
++}
++
++pub(crate) fn show(app: &mut crate::EffectcraftApp, ctx: &egui::Context) {
++    let slot = egui::Id::unique(SLOT);
++    let key = egui::Id::unique(TITLE);
++    let Some(mut report) = ctx.data_mut(|m| {
++        if m.get_temp::<&str>(slot) != Some(TITLE) {
++            return None;
++        }
++        m.get_temp::<Report>(key)
++    }) else {
++        return;
++    };
++    let valid = app.session.script_ui.project_epoch == report.epoch
++        && app.session.active_comp_arc().is_some_and(|c| Arc::ptr_eq(&c, &report.comp));
++    let mut close = !valid || ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape));
++    craft_ui::runtime::keys::with_window_intents(ctx, false, |intents| {
++        let cancel = intents.take(craft_ui::runtime::keys::Intent::Cancel);
++        close |= cancel;
++        cancel
++    });
++    let mut jump = None;
++    if !close {
++        let t = app.tokens;
++        let (bg, text, hover, line) = (t.panel_bg, t.text, t.hover, t.field_border);
++        let muted = bg.lerp_to_gamma(text, 0.78);
++        let accent = t.accent.lerp_to_gamma(text, 0.35);
++        let selected = bg.lerp_to_gamma(accent, 0.15);
++        let width = 328.0_f32.min((ctx.content_rect().width() - 50.0).max(160.0));
++        let pos = ctx.content_rect().right_top() + egui::vec2(-20.0, 86.0);
++        egui::Window::new(TITLE)
++            .pivot(egui::Align2::RIGHT_TOP)
++            .default_width(width)
++            .default_pos(pos)
++            .title_bar(false)
++            .collapsible(false)
++            .resizable(false)
++            .frame(
++                egui::Frame::window(&ctx.global_style())
++                    .fill(bg)
++                    .stroke(egui::Stroke::new(1.0, line))
++                    .inner_margin(16)
++                    .corner_radius(9),
++            )
++            .show(ctx, |ui| {
++                ui.set_width(width);
++                ui.style_mut().interaction.selectable_labels = false;
++                ui.horizontal(|ui| {
++                    ui.label(RichText::new(TITLE).size(17.0).color(text).strong());
++                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
++                        close |= ui
++                            .add(egui::Button::new(RichText::new("×").size(19.0).color(muted)).frame(false))
++                            .on_hover_text("Close (Esc)")
++                            .clicked();
++                    });
++                });
++                ui.add_space(4.0);
++                let caption = "Work area gaps based on enabled visual layer timing only.";
++                ui.label(RichText::new(caption).size(13.0).color(muted));
++                ui.add_space(9.0);
++                let rows = &report.rows;
++                let count = rows.len();
++                if count == 0 {
++                    ui.separator();
++                    ui.label(RichText::new("Every frame has a visual layer.").color(text).size(14.0));
++                    return;
++                }
++                ui.horizontal(|ui| {
++                    let status = match report.current {
++                        Some(i) => format!("{} of {count}", i + 1),
++                        None => format!("{count} {}", if count == 1 { "gap" } else { "gaps" }),
++                    };
++                    ui.label(RichText::new(status).size(13.0).color(accent).strong());
++                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
++                        if nav(ui, "Next", text, line) {
++                            jump = Some(report.current.map_or(0, |i| (i + 1) % count));
++                        }
++                        if nav(ui, "Previous", text, line) {
++                            jump = Some(report.current.map_or(count - 1, |i| (i + count - 1) % count));
++                        }
++                    });
++                });
++                ui.add_space(6.0);
++                ui.separator();
++                ui.add_space(3.0);
++                egui::ScrollArea::vertical()
++                    .max_height((ctx.content_rect().height() - 290.0).clamp(95.0, 430.0))
++                    .auto_shrink([false, true])
++                    .show(ui, |ui| {
++                        for (i, row) in rows.iter().enumerate() {
++                            let active = jump.or(report.current) == Some(i);
++                            let mut item = egui::Frame::NONE.inner_margin(10).corner_radius(6).begin(ui);
++                            let inner = &mut item.content_ui;
++                            inner.set_min_width(inner.available_width());
++                            inner.label(RichText::new(&row.title).strong().size(14.0).color(if active {
++                                accent
++                            } else {
++                                text
++                            }));
++                            inner.add_space(2.0);
++                            inner.label(RichText::new(&row.detail).size(13.0).color(muted));
++                            let response = item
++                                .allocate_space(ui)
++                                .interact(egui::Sense::click())
++                                .on_hover_cursor(egui::CursorIcon::PointingHand);
++                            if response.clicked() {
++                                jump = Some(i);
++                            }
++                            item.frame.fill = if active {
++                                selected
++                            } else if response.hovered() {
++                                hover
++                            } else {
++                                egui::Color32::TRANSPARENT
++                            };
++                            item.paint(ui);
++                            if jump == Some(i) {
++                                response.scroll_to_me(None);
++                            }
++                            ui.add_space(2.0);
++                        }
++                    });
++            });
++    }
++    if close {
++        ctx.data_mut(|m| {
++            m.remove::<Report>(key);
++            m.remove::<&str>(slot);
++        });
++        if valid && report.current.is_some() {
++            app.session.state.times = (*report.times).clone();
++        }
++        ctx.request_repaint();
++    } else if let Some(i) = jump {
++        let target = &report.rows[i].target;
++        app.session.set_time(*target);
++        report.current = Some(i);
++        ctx.data_mut(|m| m.insert_temp(key, report));
++        ctx.request_repaint();
++    }
++}
++fn nav(ui: &mut Ui, label: &str, text: egui::Color32, line: egui::Color32) -> bool {
++    ui.add(
++        egui::Button::new(RichText::new(label).size(13.0).color(text))
++            .min_size(egui::vec2(54.0, 24.0))
++            .stroke(egui::Stroke::new(1.0, line))
++            .corner_radius(5),
++    )
++    .clicked()
++}
++
++use effectcraft_engine::{
++    project::{Comp, ItemId, ItemKind, LayerSource, Project},
++    time::Tick,
++};
++fn range(a: i64, b: i64) -> String {
++    if a + 1 == b { format!("Frame {a}") } else { format!("Frames {a} to {}", b - 1) }
++}
++
++fn scan(comp: &Comp, project: &Project) -> Vec<Row> {
++    let rate = comp.frame_rate;
++    // Coverage is sampled at frame starts. The work area and layer out points are exclusive.
++    let frame = |t| {
++        let f = rate.frame_at(t);
++        f.saturating_add(i64::from(rate.tick_of(f) < t))
++    };
++    let first = frame(comp.work_area.0.max(Tick::ZERO));
++    let end = frame(comp.work_area.1.min(comp.duration));
++    let solo = comp.any_solo();
++    let intervals = comp.layers.iter().enumerate().filter_map(|(i, l)| {
++        if !l.has_video() || (solo && !l.switches.solo) || l.switches.guide || l.switches.adjustment || l.environment {
++            return None;
++        }
++        if let LayerSource::Footage { item } = l.source
++            && matches!(project.item(item).map(|i|&i.kind),Some(ItemKind::Footage(f)) if !f.has_video)
++        {
++            return None;
++        }
++        let a = frame(l.in_point).max(first);
++        let b = frame(l.out_point).min(end);
++        (a < b).then_some((a, b, i))
++    });
++    let mut spans = intervals.collect::<Vec<_>>();
++    spans.sort_unstable();
++    let mut cursor = first;
++    let mut rows = Vec::new();
++    for (a, b, _) in spans.into_iter().chain([(end, end, 0)]) {
++        if a > cursor {
++            let n = a - cursor;
++            rows.push(Row {
++                title: range(cursor, a),
++                detail: if n == 1 { "1 frame uncovered".into() } else { format!("{n} frames uncovered") },
++                target: rate.tick_of(cursor),
++            });
++        }
++        cursor = cursor.max(b);
++    }
++    rows
++}
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use effectcraft_engine::{project::build, time::FrameRate};
++    #[test]
++    fn clips_to_work_area_and_respects_disabled_and_solo_layers() {
++        let mut project = Project::default();
++        let rate = FrameRate::FPS_29_97;
++        let t = |f| rate.tick_of(f);
++        let mut comp = Comp::new(800, 600, rate, t(40));
++        comp.work_area = (t(2), t(32));
++        for (name, a, b) in [("Intro", 0, 10), ("Title", 6, 10), ("Logo", 10, 16), ("Outro", 21, 26), ("Muted", 0, 40)]
++        {
++            let mut l = build::layer(&mut project, &comp, name, LayerSource::Shape, (800, 600), None);
++            l.in_point = t(a);
++            l.out_point = t(b);
++            l.switches.video = name != "Muted";
++            comp.layers.push(l);
++        }
++        comp.layers[3].in_point.0 += 1;
++        let rows = scan(&comp, &project);
++        assert_eq!(rows.len(), 2);
++        assert_eq!(rows[0].target, t(16));
++        assert_eq!(rows[0].title, "Frames 16 to 21");
++        assert_eq!(rows[1].target, t(26));
++        comp.layers[2].switches.solo = true;
++        assert_eq!(scan(&comp, &project)[0].title, "Frames 2 to 9");
++        comp.layers[2].switches.video = false;
++        assert_eq!(scan(&comp, &project)[0].title, "Frames 2 to 31");
++    }
++}
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index 3e1e7ec..88a773e 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -30,2 +30,3 @@ pub mod display_gpu;
+ pub mod dock;
++mod gaps;
+ pub mod dock_command;
+diff --git a/crates/ui-egui/src/panels/timeline.rs b/crates/ui-egui/src/panels/timeline.rs
+index 26be3d2..2845e67 100644
+--- a/crates/ui-egui/src/panels/timeline.rs
++++ b/crates/ui-egui/src/panels/timeline.rs
+@@ -2456,2 +2456,6 @@ fn work_area_bar(app: &mut EffectcraftApp, ui: &mut egui::Ui, g: &mut Tl) {
+     crate::widgets::context_menu(&bresp, |ui| {
++        if ui.button((egui::AtomExt::atom_size("", egui::vec2(14.0, 14.0)), "Find gaps")).clicked() {
++            crate::gaps::open(app, ui.ctx());
++            ui.close();
++        }
+         let mut chosen = None;

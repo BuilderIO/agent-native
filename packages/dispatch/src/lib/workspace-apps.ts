@@ -458,7 +458,18 @@ export function shouldOpenWorkspaceAppInTopWindow(): boolean {
   return isEmbeddedInExternalHost();
 }
 
-export function navigateToWorkspaceApp(href: string): boolean {
+export interface NavigateToWorkspaceAppOptions {
+  /**
+   * Replace this window's history entry instead of pushing one. A host's top
+   * window never held Dispatch's entry, so it is still pushed there.
+   */
+  replace?: boolean;
+}
+
+export function navigateToWorkspaceApp(
+  href: string,
+  options: NavigateToWorkspaceAppOptions = {},
+): boolean {
   if (typeof window === "undefined") return false;
 
   try {
@@ -470,7 +481,11 @@ export function navigateToWorkspaceApp(href: string): boolean {
       (isInBuilderFrame() || getClientSurface() !== "web") &&
       Boolean(window.top);
     const targetWindow = useTopWindow && window.top ? window.top : window;
-    targetWindow.location.href = targetUrl.href;
+    if (options.replace && targetWindow === window) {
+      window.location.replace(targetUrl.href);
+    } else {
+      targetWindow.location.href = targetUrl.href;
+    }
     return true;
   } catch {
     // coercion-ok: a blocked top-window assignment is an expected fallback signal.

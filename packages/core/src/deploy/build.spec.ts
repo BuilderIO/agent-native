@@ -119,7 +119,7 @@ import {
   NETLIFY_RECURRING_JOBS_FUNCTION_NAME,
   NITRO_RUNTIME_IGNORE_PATTERNS,
   nitroNoExternalsForPreset,
-  nitroServerCodeSplittingConfigForPreset,
+  nitroServerRolldownConfigForPreset,
   nitroServerCodeSplittingGroupsForPreset,
   patchCloudflareModuleNitroEntry,
   publicRecurringJobsSweepPath,
@@ -242,7 +242,7 @@ describe("nitroServerCodeSplittingGroupsForPreset", () => {
   });
 
   it("passes the groups through Nitro's Rolldown configuration", () => {
-    const config = nitroServerCodeSplittingConfigForPreset("vercel");
+    const config = nitroServerRolldownConfigForPreset("vercel");
 
     expect(
       config.output?.codeSplitting?.groups.map((group) => group.name("")),
@@ -307,7 +307,7 @@ describe("Nitro server code-splitting output", { timeout: 30_000 }, () => {
       minify: false,
       noExternals: true,
       serverDir: "./server",
-      rolldownConfig: nitroServerCodeSplittingConfigForPreset("node"),
+      rolldownConfig: nitroServerRolldownConfigForPreset("node"),
     });
     await prepare(nitro);
     await build(nitro);
@@ -327,6 +327,47 @@ describe("Nitro server code-splitting output", { timeout: 30_000 }, () => {
     expect(packageChunk).toContain("core-marker");
     expect(packageChunk).toContain("creative-marker");
     await nitro.close();
+  });
+});
+
+describe("Nitro server function names", { timeout: 30_000 }, () => {
+  it("keeps function names through minification", async () => {
+    const appDir = fs.mkdtempSync(
+      path.join(os.tmpdir(), "agent-native-nitro-names-test-"),
+    );
+    try {
+      const routesDir = path.join(appDir, "server", "routes");
+      fs.mkdirSync(routesDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(routesDir, "index.ts"),
+        "function readSettingRawForTest() { return new Error().stack; }\nexport default defineEventHandler(() => readSettingRawForTest());\n",
+      );
+
+      const { build, createNitro, prepare } = await import("nitro/builder");
+      const nitro = await createNitro({
+        rootDir: appDir,
+        preset: "node",
+        dev: false,
+        minify: true,
+        noExternals: true,
+        serverDir: "./server",
+        rolldownConfig: nitroServerRolldownConfigForPreset("node"),
+      });
+      await prepare(nitro);
+      await build(nitro);
+
+      const outputDir = nitro.options.output.serverDir;
+      const output = fs
+        .readdirSync(outputDir, { recursive: true })
+        .map(String)
+        .filter((file) => file.endsWith(".mjs"))
+        .map((file) => fs.readFileSync(path.join(outputDir, file), "utf8"))
+        .join("\n");
+      expect(output).toContain("readSettingRawForTest");
+      await nitro.close();
+    } finally {
+      fs.rmSync(appDir, { recursive: true, force: true });
+    }
   });
 });
 
@@ -373,7 +414,7 @@ describe("serverless lazy framework chunks", { timeout: 30_000 }, () => {
       try {
         const { output } = await bundle.generate({
           format: "esm",
-          ...nitroServerCodeSplittingConfigForPreset("netlify").output,
+          ...nitroServerRolldownConfigForPreset("netlify").output,
         });
         const chunks = new Map(
           output
@@ -4608,6 +4649,7 @@ export default {
     expect(allowHeaders).toContain("X-Agent-Native-Client-Compatibility");
     expect(allowHeaders).toContain("X-Agent-Native-Build-Id");
     expect(allowHeaders).toContain("X-User-Timezone");
+    expect(allowHeaders).toContain("X-User-Locale");
   });
 
   it("mounts an action under its custom http.path, not its name", async () => {
@@ -7566,6 +7608,7 @@ describe("durable-background Netlify function emit (single-template, default-on)
       "AGENT_NATIVE_DISABLE_KEEP_WARM",
       "AGENT_NATIVE_DISABLE_KEEP_WARM_BACKGROUND",
       "AGENT_NATIVE_KEEP_WARM_SCHEDULE",
+      "AGENT_NATIVE_KEEP_WARM_CONCURRENCY",
     ] as const;
     let saved: Record<string, string | undefined> = {};
 
@@ -7673,6 +7716,36 @@ describe("durable-background Netlify function emit (single-template, default-on)
       ]) {
         process.env.AGENT_NATIVE_KEEP_WARM_SCHEDULE = good;
         expect(resolveKeepWarmSchedule()).toBe(good);
+      }
+    });
+
+    it("warms as many server instances as the concurrency setting asks for", async () => {
+      process.env.AGENT_NATIVE_ENABLE_KEEP_WARM = "1";
+      process.env.AGENT_NATIVE_KEEP_WARM_CONCURRENCY = "3";
+      const cwd = setupNetlifyOutput();
+      emitSingleTemplateNetlifyKeepWarmFunction(cwd);
+      const entryPath = path.join(
+        keepWarmDir(cwd),
+        "agent-native-keep-warm.mjs",
+      );
+      const { default: handler } = (await import(
+        pathToFileURL(entryPath).href
+      )) as { default: (request: Request) => Promise<Response> };
+      const fetchMock = vi.fn(async () => new Response("ok"));
+      vi.stubGlobal("fetch", fetchMock);
+      try {
+        const response = await handler(new Request("https://app.test/cron"));
+        expect(response.status).toBe(204);
+        expect(fetchMock).toHaveBeenCalledTimes(3);
+
+        fetchMock.mockImplementation(
+          async () => new Response("down", { status: 503 }),
+        );
+        await expect(
+          handler(new Request("https://app.test/cron")),
+        ).rejects.toThrow(/Health request failed with 503/);
+      } finally {
+        vi.unstubAllGlobals();
       }
     });
 
@@ -9056,7 +9129,7 @@ describe("Node preset external SSR runtime output", { timeout: 60_000 }, () => {
       minify: false,
       noExternals: true,
       serverDir: "./server",
-      rolldownConfig: nitroServerCodeSplittingConfigForPreset("node"),
+      rolldownConfig: nitroServerRolldownConfigForPreset("node"),
     });
     try {
       await runNitroBuildPipeline({
@@ -9220,7 +9293,7 @@ describe("Node preset external SSR runtime output", { timeout: 60_000 }, () => {
       minify: false,
       noExternals: true,
       serverDir: "./server",
-      rolldownConfig: nitroServerCodeSplittingConfigForPreset("node"),
+      rolldownConfig: nitroServerRolldownConfigForPreset("node"),
     });
     try {
       await runNitroBuildPipeline({

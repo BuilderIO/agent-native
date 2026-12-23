@@ -171,6 +171,12 @@ buildSettingsRoute("model", null, { anchor: "limits" }); // /settings/model#limi
 
 所有者和管理员优先使用组织的提供方密钥和 Builder.io 连接，自己的作为备用；成员优先使用自己的。保存密钥时，所有者和管理员默认保存为组织级，也可以选择**个人**；成员保存为个人。
 
+### 从你自己的界面连接 Builder.io {#builder-connect-flow}
+
+`@agent-native/toolkit/app/settings` 中的 `useBuilderStatus` 和 `useBuilderConnectFlow` 可以让应用在自己的界面上放置 Builder.io 连接按钮。`useBuilderStatus` 返回是否已配置连接；`useBuilderConnectFlow` 返回 `start()`，调用后会打开连接弹窗。
+
+除非需要指定某个确切的连接，否则调用 `start()` 时不要传 `scope`。服务器会根据角色，按照上表进行选择：所有者和管理员为组织连接，成员为个人连接。所有者或管理员传入 `scope: "personal"` 会被拒绝。在每个用户都拥有单人组织的应用中，每个用户都是所有者，因此省略 `scope`，每个用户的连接就会成为其组织的连接。
+
 ## UX 标准 {#ux-standard}
 
 - 持久设置放在“设置”中。代理侧栏应链接到相应页面，而不是在侧栏内直接渲染设置。

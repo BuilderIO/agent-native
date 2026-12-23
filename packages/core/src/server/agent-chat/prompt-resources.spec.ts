@@ -240,6 +240,36 @@ describe("buildCompactSkillsSummary", () => {
     expect(summary).toContain("Review risky changes.");
   });
 
+  it("leaves out skills with disable-model-invocation and appends when_to_use", () => {
+    const summary = buildCompactSkillsSummary(
+      [
+        {
+          meta: {
+            name: "manual",
+            description: "Run by hand.",
+            disableModelInvocation: true,
+          },
+        },
+        {
+          meta: {
+            name: "auto",
+            description: "Review risky changes.",
+            whenToUse: "Before a merge.",
+          },
+        },
+      ],
+      "docs-search",
+    );
+    expect(summary).not.toContain("manual");
+    expect(summary).toContain("Review risky changes. Before a merge.");
+    expect(
+      buildCompactSkillsSummary(
+        [{ meta: { name: "manual", disableModelInvocation: true } }],
+        "docs-search",
+      ),
+    ).toBeNull();
+  });
+
   it("returns nothing when there is no read tool or no skill", () => {
     expect(buildCompactSkillsSummary(skills, null)).toBeNull();
     expect(buildCompactSkillsSummary([], "docs-search")).toBeNull();

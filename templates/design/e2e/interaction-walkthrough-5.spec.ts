@@ -1,4 +1,4 @@
-import { appPath } from "./helpers";
+import { appPath, expectToolArmed } from "./helpers";
 import {
   childrenOf,
   expect,
@@ -116,17 +116,8 @@ async function drawWithTool(
   box: { x: number; y: number; width: number; height: number },
 ) {
   await app.page.keyboard.press(tool.key);
-  // oracle-change: shapes have no toolbar button of their own; an armed Rectangle marks the Frame group's options chevron and Frame arms its main button.
-  const toolbar = app.page.locator("[data-design-bottom-toolbar]");
-  if (tool.name === "Frame") {
-    await expect(
-      toolbar.getByRole("button", { name: "Frame", exact: true }),
-    ).toHaveAttribute("aria-pressed", "true");
-  } else {
-    await expect(
-      toolbar.getByRole("button", { name: "Frame options", exact: true }),
-    ).toHaveAttribute("data-pressed", "");
-  }
+  // oracle-change: the armed-tool check moved into expectToolArmed, which no longer asserts a shape in the Frame button.
+  await expectToolArmed(app.page, tool.name);
   await drag(
     app,
     await app.pagePoint(box.x, box.y),

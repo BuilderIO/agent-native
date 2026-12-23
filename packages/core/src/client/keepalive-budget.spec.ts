@@ -7,11 +7,14 @@ vi.mock("./use-session.js", () => ({
 
 import {
   ACTION_KEEPALIVE_BODY_BUDGET_BYTES,
+  ANALYTICS_KEEPALIVE_RESERVE_BYTES,
   KEEPALIVE_PAGE_LIMIT_BYTES,
 } from "./keepalive-budget.js";
 
 const APP_STATE_ROOM =
-  KEEPALIVE_PAGE_LIMIT_BYTES - ACTION_KEEPALIVE_BODY_BUDGET_BYTES;
+  KEEPALIVE_PAGE_LIMIT_BYTES -
+  ACTION_KEEPALIVE_BODY_BUDGET_BYTES -
+  ANALYTICS_KEEPALIVE_RESERVE_BYTES;
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -40,6 +43,26 @@ describe("keepalive budget", () => {
     );
     expect(action).toBeDefined();
     expect(budget.availableKeepaliveBytes("action")).toBe(0);
+  });
+
+  it("keeps analytics room application state cannot take", async () => {
+    const budget = await freshBudget();
+    const appState = budget.reserveKeepaliveBytes(
+      "app-state",
+      budget.availableKeepaliveBytes("app-state"),
+    );
+    expect(appState).toBeDefined();
+    // A pageview flushed as the page hides goes as a keepalive request, so
+    // application state never gets the last slice of the shared room.
+    expect(budget.availableKeepaliveBytes("analytics")).toBe(
+      ANALYTICS_KEEPALIVE_RESERVE_BYTES,
+    );
+    expect(
+      budget.reserveKeepaliveBytes(
+        "analytics",
+        ANALYTICS_KEEPALIVE_RESERVE_BYTES,
+      ),
+    ).toBeDefined();
   });
 
   it("gives application state the room an action in flight leaves", async () => {

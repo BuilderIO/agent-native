@@ -111,7 +111,10 @@ const RELATED_SCRIPT_TESTS = new Map<string, string | readonly string[]>([
   ],
   [
     ".github/workflows/auto-publish.yml",
-    "scripts/package-release-workflow.test.ts",
+    [
+      "scripts/package-release-workflow.test.ts",
+      "scripts/nightly-publish-build.test.ts",
+    ],
   ],
 ]);
 const GUARD_SCOPE_FILES = new Set([
@@ -693,6 +696,7 @@ const CORE_BUILDER_CODE_SCAFFOLD_FILES = new Set([
 
 const CORE_CLI_SCAFFOLD_FILES = new Set([
   "packages/core/src/agent/engine/ai-sdk-engine.ts",
+  "packages/core/src/cli/app-quality-scaffold.ts",
   "packages/core/src/cli/setup-agents.ts",
   "packages/core/src/cli/skills.ts",
   "packages/core/src/cli/tar-command.ts",
@@ -812,6 +816,8 @@ const CORE_INTEGRATION_PATH_PREFIXES = [
 
 const CORE_INTEGRATION_RUNTIME_FILES = new Set([
   "packages/core/src/application-state/store.ts",
+  "packages/core/src/collab/storage.ts",
+  "packages/core/src/collab/ydoc-manager.ts",
   "packages/core/src/client/route-chunk-recovery.ts",
   "packages/core/src/client/session-replay-iframe.e2e-host.tsx",
   "packages/core/src/extensions/session-replay-iframe.ts",
@@ -835,6 +841,7 @@ const CORE_INTEGRATION_RUNTIME_FILES = new Set([
 
 const CORE_INTEGRATION_TEST_FILES = new Set([
   "packages/core/src/provider-api/write-queue.postgres.integration.test.ts",
+  "packages/core/src/collab/ydoc-manager.postgres.integration.test.ts",
   "packages/core/src/agent/engine/translate-ai-sdk.integration.spec.ts",
   "packages/core/src/agent/run-loop-with-resume.integration.spec.ts",
   "packages/core/src/agent/run-store.fencing.postgres.integration.spec.ts",
@@ -851,20 +858,22 @@ const CORE_INTEGRATION_TEST_FILES = new Set([
 // Every first-party template the cold-request query budget builds and
 // measures. A template change measures only that template; anything the
 // templates share measures all of them.
+// The four slowest builds come first: shards are dealt round-robin by index, so
+// each shard gets exactly one of them instead of analytics+design+mail sharing one.
 export const QUERY_BUDGET_APPS = [
   "analytics",
+  "design",
+  "content",
+  "mail",
   "assets",
   "brain",
   "calendar",
   "chat",
   "clips",
-  "content",
   "crm",
-  "design",
   "dispatch",
   "factory",
   "forms",
-  "mail",
   "plan",
   "slides",
   "tasks",
@@ -880,8 +889,8 @@ const CREATIVE_CONTEXT_QUERY_BUDGET_APPS = [
 ] as const satisfies readonly (typeof QUERY_BUDGET_APPS)[number][];
 
 // The query budget splits its apps across this many jobs. Each job pays for
-// its own checkout, install, and dist restore, so a third shard buys less.
-export const QUERY_BUDGET_SHARD_COUNT = 2;
+// its own checkout, install, and dist restore, so more shards trade runner time for wall-clock.
+export const QUERY_BUDGET_SHARD_COUNT = 4;
 
 // Apps the SSR cold-start smoke builds and imports. Shared packages rebuild
 // every one; a template change rebuilds only that template.
@@ -992,6 +1001,7 @@ export type ChangeScope = {
   designCanvasE2eSpecCount: number;
   designCanvasBroadWorkflowShards: string[];
   docsOnly: boolean;
+  docsChanged: boolean;
   full: boolean;
   nonDocsPaths: string[];
   checks: CheckSelection;
@@ -1288,6 +1298,9 @@ export function scriptTestsForPaths(
 }
 
 const STORYBOOK_TEST_PREFIXES = [
+  "templates/design/app/components/design/edit-panel/",
+  "templates/design/app/components/design/inspector/",
+  "templates/design/storybook/",
   "packages/design-system/",
   "packages/design-system-react/",
   "packages/toolkit/src/",
@@ -1296,6 +1309,10 @@ const STORYBOOK_TEST_PREFIXES = [
 ] as const;
 
 const STORYBOOK_TEST_FILES = new Set([
+  "templates/design/app/components/design/EditPanel.tsx",
+  "templates/design/app/global.css",
+  "templates/design/app/i18n/en-US.ts",
+  "templates/design/shared/layout-model.ts",
   "packages/toolkit/vitest.storybook.config.ts",
   "packages/toolkit/package.json",
   ".github/workflows/storybook-tests.yml",
@@ -2989,6 +3006,7 @@ export function classifyChangedPaths(
     designCanvasE2eSpecCount: designCanvasE2eSpecs.length,
     designCanvasBroadWorkflowShards,
     docsOnly,
+    docsChanged: changedPaths.some(isDocsPath),
     full,
     nonDocsPaths,
     checks,
@@ -3239,6 +3257,7 @@ function writeOutputs(scope: ChangeScope, changelogOnly: boolean): void {
   if (outputPath) {
     const lines = [
       `docs_only=${scope.docsOnly ? "true" : "false"}`,
+      `docs_changed=${scope.docsChanged ? "true" : "false"}`,
       `changelog_only=${changelogOnly ? "true" : "false"}`,
       `full=${scope.full ? "true" : "false"}`,
       `changed_count=${scope.changedPaths.length}`,

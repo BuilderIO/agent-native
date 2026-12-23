@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "lapce",
+  "name": "Lapce",
+  "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://github.com/lapce/lapce/blob/v0.4.6/LICENSE"
+  },
+  "upstream": {
+    "repository": "https://github.com/lapce/lapce",
+    "tag": "v0.4.6",
+    "commit": "b012cef466741528f338879fa708355217fc40bd",
+    "macosUniversalDmg": {
+      "url": "https://github.com/lapce/lapce/releases/download/v0.4.6/Lapce-macos.dmg",
+      "sha256": "d4ba42218148446c265c6a823107a969b3b0dca5e14df834563f2859927228f5",
+      "bytes": 45483653,
+      "bundleName": "Lapce.app",
+      "bundleId": "io.lapce",
+      "bundleVersion": "1",
+      "shortVersion": "0.4.6",
+      "teamId": "CYSGAZFR8D",
+      "executableName": "lapce",
+      "architectures": ["x86_64", "arm64"]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "pdfcraft-interleave-scans",
+  "app": "pdfcraft",
+  "title": "Interleave scans",
+  "description": "Combine a stack of fronts and a reversed stack of backs into one correctly ordered PDF.",
+  "summary": "Combine a stack of fronts and a reversed stack of backs into one correctly ordered PDF.",
+  "base": "1955e5635f37405e001a086eb00f06762d3296a7",
+  "version": 2,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add an Order menu with Interleave scans to Combine files for two PDFs without adding idle chrome on the main PDF view. Show interleaved page thumbnails, a Reverse backs toggle enabled by default, a Swap fronts/backs button, and a clear warning whenever page counts do not match before creating a new Interleaved.pdf while keeping both source files untouched."
+  }
+}

@@ -28,16 +28,16 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import {
-  IconArrowForwardUp,
-  IconBorderBottom,
-  IconBorderLeft,
-  IconBorderRight,
-  IconBorderTop,
-  IconBoxModel2,
-  IconBoxPadding,
-  IconCheck,
-  IconChevronDown,
-} from "@tabler/icons-react";
+  BorderBottomIcon,
+  BorderLeftIcon,
+  BorderRightIcon,
+  BorderTopIcon,
+  BoxModelIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  PaddingIcon,
+} from "@radix-ui/react-icons";
+import { IconArrowBack } from "@tabler/icons-react";
 import {
   Fragment,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -74,8 +74,6 @@ import {
   IconGapVertical,
   IconPaddingHorizontal,
   IconPaddingVertical,
-  IconSizingMax,
-  IconSizingMin,
 } from "./design-icons";
 import { ScrubInput, type ScrubInputChangeMeta } from "./ScrubInput";
 import {
@@ -225,6 +223,7 @@ export interface AutoLayoutMatrixValue {
     vertical?: { min?: number | null; max?: number | null };
   };
   display?: "flex" | "grid" | "block" | "freeform";
+  blockAvailable?: boolean | undefined;
   flowMixed?: boolean;
   crossGap?: number;
   crossGapMixed?: boolean;
@@ -424,6 +423,7 @@ export function AutoLayoutMatrix({
   const isFlex = activeFlow === "flex";
 
   const selectFlow = (flow: AutoLayoutFlow) => {
+    if (flow === "block" && value.blockAvailable === false && !isBlock) return;
     if (onFlowChange) {
       onFlowChange(flow);
       return;
@@ -505,6 +505,11 @@ export function AutoLayoutMatrix({
                 <FlowItem
                   value="block"
                   label={t("editPanel.flowSettings.block")}
+                  unavailableReason={
+                    value.blockAvailable === false && !isBlock
+                      ? t("editPanel.flowSettings.blockUnavailable")
+                      : undefined
+                  }
                 >
                   <IconFlowBlock />
                 </FlowItem>
@@ -588,7 +593,7 @@ export function AutoLayoutMatrix({
                   onWrapChange(value.wrap === "wrap" ? "nowrap" : "wrap")
                 }
               >
-                <IconArrowForwardUp />
+                <IconArrowBack />
               </SectionIconToggle>
             </div>
             <div className="col-start-2 min-w-0">
@@ -884,20 +889,33 @@ function CompactAlignmentMatrix({
 function FlowItem({
   value,
   label,
+  unavailableReason,
   children,
 }: {
   value: string;
   label: string;
+  unavailableReason?: string | undefined;
   children: ReactNode;
 }) {
   return (
     <Tooltip>
       <TooltipTrigger
-        render={<SegmentedControlItem value={value} aria-label={label} />}
+        render={
+          <SegmentedControlItem
+            value={value}
+            aria-label={label}
+            {...(unavailableReason !== undefined
+              ? {
+                  "aria-disabled": true,
+                  className: "text-fg-disabled cursor-not-allowed",
+                }
+              : {})}
+          />
+        }
       >
         {children}
       </TooltipTrigger>
-      <TooltipPopup>{label}</TooltipPopup>
+      <TooltipPopup>{unavailableReason ?? label}</TooltipPopup>
     </Tooltip>
   );
 }
@@ -1008,6 +1026,19 @@ function GapField({
   );
 }
 
+export function pairedSpacingText(
+  first: number,
+  second: number,
+  firstAuthored: string | undefined,
+  secondAuthored: string | undefined,
+): string | undefined {
+  const show = (value: number, authored: string | undefined) =>
+    authored ?? String(Math.round(value * 10) / 10);
+  const a = show(first, firstAuthored);
+  const b = show(second, secondAuthored);
+  return a === b ? firstAuthored : `${a}, ${b}`;
+}
+
 interface FourSideSpacingPropertiesProps {
   label: string;
   value: AutoLayoutPadding;
@@ -1057,6 +1088,18 @@ function FourSideSpacingProperties({
   const verticalValue = value.top;
   const horizontalMixed = Boolean(mixed?.left || mixed?.right);
   const verticalMixed = Boolean(mixed?.top || mixed?.bottom);
+  const horizontalText = pairedSpacingText(
+    value.left,
+    value.right,
+    textValues?.left,
+    textValues?.right,
+  );
+  const verticalText = pairedSpacingText(
+    value.top,
+    value.bottom,
+    textValues?.top,
+    textValues?.bottom,
+  );
 
   const update = (
     side: keyof AutoLayoutPadding,
@@ -1104,7 +1147,7 @@ function FourSideSpacingProperties({
                 icon={IconPaddingHorizontal}
                 ariaLabel={sideLabels.left + " / " + sideLabels.right}
                 value={horizontalValue}
-                textValue={textValues?.left}
+                textValue={horizontalText}
                 mixed={horizontalMixed}
                 min={min}
                 onChange={(next, meta) =>
@@ -1119,7 +1162,7 @@ function FourSideSpacingProperties({
                 icon={IconPaddingVertical}
                 ariaLabel={sideLabels.top + " / " + sideLabels.bottom}
                 value={verticalValue}
-                textValue={textValues?.top}
+                textValue={verticalText}
                 mixed={verticalMixed}
                 min={min}
                 onChange={(next, meta) =>
@@ -1142,10 +1185,10 @@ function FourSideSpacingProperties({
           <InspectorGrid className={gridClass}>
             {(
               [
-                ["top", IconBorderTop],
-                ["right", IconBorderRight],
-                ["bottom", IconBorderBottom],
-                ["left", IconBorderLeft],
+                ["top", BorderTopIcon],
+                ["right", BorderRightIcon],
+                ["bottom", BorderBottomIcon],
+                ["left", BorderLeftIcon],
               ] as const
             ).map(([side, icon], index) => (
               <Fragment key={side}>
@@ -1306,14 +1349,14 @@ function SpacingLinkButton({
           <IconButton
             type="button"
             variant="ghost"
-            color={linked ? "accent" : "gray"}
+            color="gray"
             disabled={disabled}
             aria-label={linked ? unlinkLabel : linkLabel}
             onClick={onToggle}
           />
         }
       >
-        {linked ? <IconBoxPadding /> : <IconBoxModel2 />}
+        {linked ? <PaddingIcon /> : <BoxModelIcon />}
       </TooltipTrigger>
       <TooltipPopup>{linked ? unlinkLabel : linkLabel}</TooltipPopup>
     </Tooltip>
@@ -1384,6 +1427,7 @@ export function SizingField({
     : resolvedSize == null
       ? ""
       : String(Math.round(resolvedSize));
+  const fieldText = disabled && sizeText ? sizeText : modeLabel;
 
   const addMinLabel = isWidth ? labels.addMinWidth : labels.addMinHeight;
   const addMaxLabel = isWidth ? labels.addMaxWidth : labels.addMaxHeight;
@@ -1534,7 +1578,7 @@ export function SizingField({
           tooltipLabel={`${axis} size`}
           icon={null}
           value={mixed ? 0 : Math.round(resolvedSize ?? 0)}
-          {...(showWord && !mixed && { textValue: modeLabel })}
+          {...(showWord && !mixed && { textValue: fieldText })}
           onChange={(next, meta) =>
             editableSizeChange(Math.max(0, Math.round(next)), meta)
           }
@@ -1566,9 +1610,9 @@ export function SizingField({
             >
               <span>{axis}</span>
               <span className="min-w-0 grow truncate text-left">
-                {showWord ? modeLabel : sizeText}
+                {showWord ? fieldText : sizeText}
               </span>
-              <IconChevronDown />
+              <ChevronDownIcon />
             </TooltipTrigger>
             <TooltipPopup>{`${axis} · ${modeLabel} — click to change sizing mode`}</TooltipPopup>
           </Tooltip>
@@ -1595,7 +1639,7 @@ function SizingMenuItem({
       data-design-sizing-menu-item={label}
       disabled={disabled}
       onClick={onSelect}
-      trailing={active ? <IconCheck /> : null}
+      trailing={active ? <CheckIcon /> : null}
     >
       <span className="min-w-0 flex-1 truncate">{label}</span>
     </MenuItem>
@@ -1672,7 +1716,7 @@ export function SizingConstraintRows({
 
   const field = (axis: AutoLayoutSizingAxis, kind: SizingConstraintKind) => {
     const horizontal = axis === "horizontal";
-    const [label, placeholder, removeLabel] = horizontal
+    const [label, shortLabel, removeLabel] = horizontal
       ? kind === "min"
         ? [labels.minWidth, labels.minWidthShort, labels.removeMinWidth]
         : [labels.maxWidth, labels.maxWidthShort, labels.removeMaxWidth]
@@ -1684,9 +1728,8 @@ export function SizingConstraintRows({
     return (
       <SizingConstraintField
         key={`${kind}-${axis}`}
-        kind={kind}
         label={label}
-        placeholder={placeholder}
+        shortLabel={shortLabel}
         value={value}
         disabled={disabled}
         tokenBinding={tokenBinding?.(axis, kind)}
@@ -1722,9 +1765,8 @@ export function SizingConstraintRows({
 }
 
 function SizingConstraintField({
-  kind,
   label,
-  placeholder,
+  shortLabel,
   value,
   disabled,
   tokenBinding,
@@ -1734,9 +1776,8 @@ function SizingConstraintField({
   onRemove,
   onChange,
 }: {
-  kind: SizingConstraintKind;
   label: string;
-  placeholder: string;
+  shortLabel: string;
   value: number | null;
   disabled: boolean;
   tokenBinding: Omit<TokenFieldBinding, "extraGroups"> | undefined;
@@ -1747,7 +1788,7 @@ function SizingConstraintField({
   onChange: (value: number, meta?: ScrubInputChangeMeta) => void;
 }) {
   return (
-    <div className="min-w-0">
+    <div className="design-property-inspector-constraint">
       <TokenScrubInput
         tokenBinding={{
           ...(tokenBinding ?? NO_FIELD_TOKENS),
@@ -1766,13 +1807,11 @@ function SizingConstraintField({
             },
           ],
         }}
-        label={label}
+        label={shortLabel}
         ariaLabel={label}
-        icon={kind === "min" ? IconSizingMin : IconSizingMax}
-        prefix="icon"
         value={value ?? 0}
         mixed={value == null}
-        mixedLabel={placeholder}
+        mixedLabel=""
         onChange={onChange}
         unit="px"
         min={0}

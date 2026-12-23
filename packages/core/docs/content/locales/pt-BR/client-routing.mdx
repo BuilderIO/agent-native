@@ -53,6 +53,8 @@ Esta página cobre as rotas de cliente, as páginas renderizadas no navegador a 
 
 No Chat, `rootAuth: true` pode servir o login em `/` antes de o React Router chegar a `_index.tsx`, conforme o caminho inicial. Personalize essa resposta no plugin de autenticação.
 
+`app.homePath` é a rota privada para onde os usuários autenticados são levados, por padrão `/home`. Quando o valor é diferente de `/`, a página servida em `/` inclui um script que envia para `homePath` qualquer visitante com cookie de sessão, então usuários autenticados não podem permanecer em uma página inicial pública em `/`. `rootAuth: false` não muda isso. Para manter um `/` público que usuários autenticados ainda possam abrir, defina `homePath` como `/` e linke diretamente para a rota do seu app.
+
 ## Roteamento baseado em arquivo {#file-based-routing}
 
 ### Mapeamento de arquivo → URL

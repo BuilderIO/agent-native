@@ -1,6 +1,6 @@
 import { type Page } from "@playwright/test";
 
-import { appPath, selectTool } from "./helpers";
+import { appPath, selectTool, expectToolArmed } from "./helpers";
 import { expect, styleOf, test, type App, type SavedNode } from "./rails";
 
 /** An empty design the app fixture owns: seeds one screen, then deletes it, leaving only the board. */
@@ -124,9 +124,9 @@ test.use({ viewport: { width: 1440, height: 1000 } });
 for (const { theme, canvasHex, expectedCanvasRgb, boardTextColor } of [
   {
     theme: "dark",
-    // oracle-change: Design's dark --surface-canvas now resolves to #212121.
-    canvasHex: "212121",
-    expectedCanvasRgb: "33,33,33",
+    // oracle-change: Design's dark --surface-canvas now resolves to #2B2B2B.
+    canvasHex: "2B2B2B",
+    expectedCanvasRgb: "43,43,43",
     boardTextColor: "rgb(255, 255, 255)",
   },
   {
@@ -164,12 +164,7 @@ for (const { theme, canvasHex, expectedCanvasRgb, boardTextColor } of [
     const rectStart = { x: sampleX - 100, y: sampleY - 240 };
     const rectEnd = { x: rectStart.x + 200, y: rectStart.y + 140 };
     await selectTool(page, "Rectangle");
-    // oracle-change: a shape tool armed from the Frame menu marks the group's options button, not a Rectangle button
-    await expect(
-      page.locator(
-        '[data-design-toolbar-group="frame"] [data-toolbar-disclosure]',
-      ),
-    ).toHaveAttribute("data-pressed", "");
+    await expectToolArmed(page, "Rectangle");
     await page.mouse.move(rectStart.x, rectStart.y);
     await page.mouse.down();
     await page.mouse.move(rectEnd.x, rectEnd.y, { steps: 12 });

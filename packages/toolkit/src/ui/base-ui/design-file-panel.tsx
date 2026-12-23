@@ -1,4 +1,4 @@
-import { IconChevronDown, IconFile } from "@tabler/icons-react";
+import { ChevronDownIcon, FileIcon } from "@radix-ui/react-icons";
 import * as React from "react";
 
 import {
@@ -138,7 +138,7 @@ export function DesignFileSection({
           aria-controls={id}
           onClick={() => onExpandedChange(!expanded)}
         >
-          <IconChevronDown className="disclosure-chevron" aria-hidden />
+          <ChevronDownIcon className="disclosure-chevron" aria-hidden />
           {label}
         </button>
         {actions && (
@@ -248,7 +248,7 @@ export function DesignFilePageList({
       {pages.map((page, index) => {
         const icon = (
           <span className="design-file-panel-page-icon" aria-hidden>
-            {page.icon ?? <IconFile />}
+            {page.icon ?? <FileIcon />}
           </span>
         );
         if (renamingId === page.id) {
