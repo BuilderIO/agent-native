@@ -488,6 +488,11 @@ const reading: Partial<Record<string, string[]>> = {
   lucidchart: ["miro", "tldraw"],
   "google-photos": ["lightroom", "photoshop"],
   capcut: ["premiere-pro", "final-cut-pro"],
+  "substance-3d-designer": ["substance-3d-painter", "photoshop"],
+  "substance-3d-painter": ["substance-3d-designer", "photoshop"],
+  autocad: ["solidworks"],
+  solidworks: ["autocad"],
+  omnigraffle: ["lucidchart", "miro"],
   word: ["google-docs", "acrobat"],
   acrobat: ["word"],
 };
@@ -780,7 +785,7 @@ export function guideScreens(
     { src: string; alt: string; caption: string }[]
   >();
   const { decision } = page;
-  const primary = apps[0];
+  const primary = apps.at(0);
   const highlight = page.tasks.find(({ mod }) => mod.id === decision?.mod)?.mod;
   const roster =
     page.fieldwork?.grid?.apps ??
@@ -1261,7 +1266,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const extra = additional.at(0);
   const hasPrimary = hasGuideTimings(page.fieldwork?.trial);
   const extras = hasPrimary ? additional : additional.slice(1);
-  const first = page.items[0];
+  const first = page.items.at(0);
   if (primary && !first)
     throw new Error("Missing comparison items for " + guide.slug);
   const verdict =

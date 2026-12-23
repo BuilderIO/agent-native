@@ -138,7 +138,7 @@ it.each(reviews)(
         `aria-label="Customize with mods · ${review.name}"`,
       ),
     ).toBe(listed);
-    const mods = html.split('id="mods"')[1]?.split("</section>")[0];
+    const mods = html.split('id="mods"').at(1)?.split("</section>").at(0);
     // The app’s icon is on the picture, not beside the mod’s name.
     expect(Boolean(mods)).toBe(listed);
     for (const title of mods?.split("<h3").slice(1) ?? [])
@@ -264,7 +264,7 @@ it.each(reviews)(
     const photo = review.id === "photocraft";
     // oracle-change: Both have every grade that counts, so the line about what’s missing is gone.
     for (const output of [html, md])
-      expect(output).not.toContain("No overall grade yet");
+      expect(output).not.toContain("No overall grade");
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
       photo ? "curves-photoshop-window.webp" : "riviera-photoshop.webp",
@@ -274,22 +274,15 @@ it.each(reviews)(
     expect(html.includes("Save a layered PSD")).toBe(photo);
     // The review and the alternatives page read the same grade.
     const { score: overall, values } = guideScore(report.score);
-    // oracle-change: Compositor ran two of the four graded tasks, so it has no
-    // performance grade. Its file grade still completes the overall grade.
-    expect([overall, values[2]].map((v) => v?.toFixed(1))).toEqual(
-      // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.
-      photo ? ["77.6", "83.0"] : ["48.2", undefined],
-    );
-    // The bars run in the trial’s order, not the review’s.
-    const bars = html
-      .split('id="performance"')[1]
-      ?.split("<details")[0]
-      ?.replace(/<[^>]+>/g, "");
-    expect(bars).toMatch(
-      photo
-        ? /PhotoshopA97\.9PhotoCraftB83/
-        : /PhotoshopA97\.9CompositorNot yet graded/,
-    );
+    // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.
+    expect(overall?.toFixed(1)).toBe(photo ? "77.6" : "48.2");
+    // oracle-change: The timings stay, but no page shows a speed grade for now.
+    expect(values[2]).toBeNull();
+    // The names run in the trial’s order, not the review’s.
+    const legend = speed.split("<details")[0]?.replace(/<[^>]+>/g, "");
+    expect(legend).toMatch(photo ? /PhotoshopPhotoCraft$/ : /PhotoshopCompositor$/);
+    expect(speed).not.toMatch(/Not yet graded|97\.9/);
+    expect(md).not.toContain("- Performance · ");
     expect(html.includes("New: first released October 2026")).toBe(photo);
     const trial = report.trials[0];
     assert(trial);
@@ -343,6 +336,7 @@ it.each(reviews.filter(({ id }) => storeApps.some((app) => app.id === id)))(
       const guide =
         {
           dbeaver: "tableplus",
+          filmcraft: "final-cut-pro",
           openslide: "pitch",
           univer: "google-sheets",
           zed: "cursor",

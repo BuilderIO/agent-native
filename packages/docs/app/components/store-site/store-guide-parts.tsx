@@ -371,7 +371,11 @@ export function CreditLine({ text, href, license }: Credit) {
       {license && (
         <>
           {" · "}
-          <a href={license}>{copy.license}</a>
+          {/^(https:\/)?\//.test(license) ? (
+            <a href={license}>{copy.license}</a>
+          ) : (
+            license
+          )}
         </>
       )}
     </>

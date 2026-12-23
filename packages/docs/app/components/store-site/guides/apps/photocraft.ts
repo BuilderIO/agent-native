@@ -164,7 +164,7 @@ export const photocraft: AppGuide = {
     scope:
       "Opening, saving and exporting a 340 MB PSD, plus blurring a separate 4K PNG, in the Mac apps on one M4 Max",
     method:
-      "All four tasks count toward the grade. For each task we take the median of at least three runs and divide it by the faster editor’s median. We combine the four ratios with a geometric mean, so one slow task can’t decide the grade alone. The score is 100 divided by that mean. Each small chart compares speed within one task.",
+      "Each time is the median of at least three runs. Each small chart compares speed within one task.",
     limits:
       "We tested on one M4 Max with warm caches. The apps ran one after another, not in alternating rounds. That order, different zoom levels and low scratch space may have affected the results. PNG timing starts at the final Save confirmation, so it excludes earlier preparation. The linked notes explain an earlier grade based on two tasks. The download has every run behind the current one.",
     evidence: "How we timed the 340 MB PSD",

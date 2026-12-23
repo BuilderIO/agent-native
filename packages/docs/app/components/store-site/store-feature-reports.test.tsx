@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { fireEvent, render, cleanup, within } from "@testing-library/react";
 import { it, expect, afterEach, vi } from "vitest";
 
+import feedbackCounts from "../../../scripts/store-evidence/community/december/feedback-counts.json";
 import readable from "../../../scripts/store-evidence/editors/readable/trials.json";
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import designImports from "../../../scripts/store-evidence/fig-import/results.json";
@@ -248,14 +249,25 @@ it("names phone app reviews for what they are and holds unchecked letters", asyn
   const { currentReports, feedbackSummary, benchmarkFeedback } =
     await import("./store-community-data");
   const reports = (name: string) => currentReports({ name, sources: [] });
-  expect(feedbackSummary(reports("Google Sheets")).plus).toBe(
+  const sheets = reports("Google Sheets");
+  expect(feedbackSummary(sheets).plus).toBe(
     "plus 57 App Store reviews of the iPhone and iPad app, which we don’t score",
   );
-  // oracle-change: Google Sheets has been rechecked and has new counts.
-  expect(benchmarkFeedback(reports("Google Sheets").sources).score).toBeCloseTo(
-    49.2,
-    1,
-  );
+  // oracle-change: Check the published sample independently of the grade calculation.
+  let total = 0;
+  let points = 0;
+  for (const { counts } of feedbackCounts["Google Sheets"].sources) {
+    expect(counts).toHaveLength(3);
+    const positive = counts.at(0);
+    const mixed = counts.at(1);
+    ok(positive !== undefined && mixed !== undefined);
+    total += counts.reduce((sum, count) => sum + count, 0);
+    points += positive + mixed / 2;
+  }
+  expect(benchmarkFeedback(sheets.sources)).toEqual({
+    total,
+    score: (100 * points) / total,
+  });
   // oracle-change: Photoshop has been rechecked. Todoist hasn’t.
   const held = reports("Todoist");
   expect(benchmarkFeedback(held.sources)).toMatchObject({

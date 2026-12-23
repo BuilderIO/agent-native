@@ -11,8 +11,6 @@ export const googleSheetsAlternatives: AlternativesGuide = {
   lead: "Google Sheets is already free, so the reason to leave is rarely the price. More often you want your files on your own computer, or a spreadsheet you can change. We compared it with **GridCraft** and **Univer Sheets** to see what you’d gain, and what your team would lose.",
   overview:
     "**Neither replaces Google Sheets for a team that edits together.** GridCraft suits the spreadsheets only you use. Univer Sheets is for developers who want a spreadsheet inside their own app.",
-  heroNote:
-    "Univer Sheets can’t open the file, so we put the data in with code.",
   original: {
     intro:
       "The spreadsheet from Google that **a whole team can open from one link**.",
@@ -34,7 +32,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         "**It’s free on almost any device.** All you need is a Google account. Your sheets share its 15 GB of free storage with Gmail and Google Photos.",
       ],
       bad: [
-        "**Big sheets can get slow.** It’s one of the most common complaints. Some people blame formulas that pull in data from other files.",
+        "**Big sheets can get slow.** Some people notice delays when formulas pull in data from other files.",
         "**Working offline takes some setup.** You need Chrome or Microsoft Edge and an extension from Google, and it won’t work in a private window.",
         "**The AI costs extra, and people are split on it.** Gemini, Google’s AI, usually needs a paid plan. Some say it writes good formulas, and others say it gets things wrong.",
       ],
@@ -71,7 +69,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Why is my Google Sheet so slow?",
-          a: "Often it’s the size, or formulas such as IMPORTRANGE that pull in data from other files. Those are what people blame most. Try moving old rows to another file, and pasting finished results as plain values so they stop recalculating. Google’s limit is 20 million cells or 100 MB, and people describe slow sheets well below that.",
+          a: "Large sheets can slow down, especially when formulas such as IMPORTRANGE pull in data from other files. Try moving old rows to another file, and pasting finished results as plain values so they stop recalculating. Google’s limit is 20 million cells or 100 MB, and people describe slow sheets well below that.",
           sources: [
             [
               "Google’s file size limits",
@@ -203,11 +201,10 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         "A free, open-source spreadsheet that **developers can put inside their own web apps**.",
       slides: [
         {
-          src: "/store-preview/guides/google-sheets/class-data-univer.webp",
-          alt: "The same class list rebuilt in Univer Sheets",
+          src: "/store-preview/guides/univer/univer-sales.webp",
+          alt: "A sales list in Univer Sheets with orange data bars, and three formulas beside it",
           caption:
-            "The same class list in Univer Sheets. **The open-source version can’t open Excel files, so we put the data in with code.**",
-          credit: sample,
+            "A sales list in **Univer Sheets**, with orange data bars and three formulas beside it.",
         },
       ],
       review: {
@@ -219,7 +216,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Working together costs money.** Live editing and version history are both in the paid version, which starts at $99 a month.",
-          "**You can’t open your downloaded Google Sheets in it.** The open-source version doesn’t read Excel files, and it has no charts. Both need the paid version.",
+          "**You can’t open your downloaded Google Sheets in it.** The open-source version doesn’t read Excel files, and it has no charts. Both need the paid version. The data in our picture was added with code.",
           "**Setting it up takes patience.** Developers have reported errors along the way and wished for better documentation.",
         ],
         quotes: [

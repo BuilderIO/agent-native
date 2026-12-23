@@ -8,6 +8,7 @@ const aliases: Partial<Record<string, string>> = {
   "PhotoCraft web": "PhotoCraft",
   "Photoshop desktop": "Photoshop",
   Mermaid: "Mermaid Live Editor",
+  ONLYOFFICE: "ONLYOFFICE Document Editor",
   "code-server (browser editor)": "VS Code (OSS)",
 };
 

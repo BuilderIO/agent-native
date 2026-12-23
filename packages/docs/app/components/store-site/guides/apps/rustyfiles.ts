@@ -275,7 +275,7 @@ export const rustyfiles: AppGuide = {
       love: "",
       miss: "",
       takeaway:
-        "It’s too early for a score. The app only became public in November 2026. One person on Bluesky likes that it’s “incredibly fast, has a clean UI, dual panes, and instant file previews.”",
+        "It’s too early for a score. The app only became public in November 2026.",
       quotes: [
         {
           text: "incredibly fast, has a clean UI, dual panes, and instant file previews",

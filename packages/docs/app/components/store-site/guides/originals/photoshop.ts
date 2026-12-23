@@ -45,11 +45,11 @@ export const photoshop: OriginalGuide = {
     summary:
       "Photoshop wrote the PNG in about half the time of either alternative. PhotoCraft came close to Photoshop when opening the large PSD, while Compositor 1.9.5 needed just over a second.",
     scope:
-      "Graded on opening, saving and exporting a 340 MB PSD, plus blurring a separate 4K PNG, on one M4 Max. We haven’t timed saving or blur in Compositor.",
+      "Opening, saving and exporting a 340 MB PSD, plus blurring a separate 4K PNG, on one M4 Max. We haven’t timed saving or blur in Compositor.",
     method:
-      "The grade covers opening, PNG export, saving a PSD and blur. Every editor needs all four, so Compositor isn’t graded until we time it on saving and blur. For each task we divide the editor’s median time by the fastest median. We combine those ratios with a geometric mean, and the score is 100 divided by that. Launch and layer shortcuts carry no weight. Each small chart compares speed within one task.",
+      "Each time is the median of the runs for that task. Each small chart compares speed within one task.",
     limits:
-      "We tested on one M4 Max with warm caches. Compositor’s times are from version 1.9.5. The apps ran one after another, not in alternating rounds. That order, different zoom levels and low scratch space may have affected the results. PNG timing starts at the final Save confirmation, so it excludes earlier preparation. Photoshop showed a scratch space warning at every launch. The launch times include that delay and carry no weight in the grade.",
+      "We tested on one M4 Max with warm caches. Compositor’s times are from version 1.9.5. The apps ran one after another, not in alternating rounds. That order, different zoom levels and low scratch space may have affected the results. PNG timing starts at the final Save confirmation, so it excludes earlier preparation. Photoshop showed a scratch space warning at every launch. The launch times include that delay.",
     evidence: "Test files and measurements",
     extraEvidence: "Layer shortcut tests",
     shortLabels: {

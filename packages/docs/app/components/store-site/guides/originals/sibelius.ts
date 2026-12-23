@@ -6,7 +6,7 @@ export const sibelius: OriginalGuide = {
   name: "Sibelius",
   icon: "/store-preview/brands/sibelius.png",
   plans:
-    "Sibelius First is free for scores with up to eight staves. Larger scores need a paid edition, and Avid’s own page has the current prices. Checked December 2026.",
+    "Sibelius First is free for scores with up to eight staves. Editing larger scores takes a paid edition, and Avid’s own page has the current prices. Checked December 2026.",
   guideLink: "See the free Sibelius alternative",
   slides: [
     {

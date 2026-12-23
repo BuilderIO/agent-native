@@ -267,7 +267,7 @@ export const word: GuideData = {
         id: "equations",
         name: "Equations",
         values: ["verified", "verified", "verified", "verified", "verified"],
-        note: "All five have an equation editor.",
+        note: "All five have an equation editor. GenOffice Docs opens Word’s equations, but check the symbols. In our research paper, the bar over one y was out of place.",
         sources: [
           "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/word-online#equations",
           "https://github.com/storytold/wordcraft/blob/main/docs/target-app-parity.md",

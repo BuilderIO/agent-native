@@ -73,7 +73,8 @@ export const audition: GuideData = {
           "https://www.audacityteam.org/manual/getting-started/export-your-audio",
           "https://github.com/storytold/soundcraft",
         ],
-        tested: [2],
+        note: "In our Linux test, SoundCraft’s mix export turned mono recordings into stereo files, with each side 3 dB lower. With mono export selected, Audacity kept the original level outside our edit.",
+        tested: [1, 2],
       },
       {
         id: "dynamics",

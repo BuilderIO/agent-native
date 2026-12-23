@@ -509,7 +509,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   posthog: {
     alternative: "Amplitude",
     overview:
-      "PostHog is a free, open-source alternative to Amplitude for seeing how people use your product through dashboards and funnels. It connects to your own PostHog Cloud project, so you need a PostHog account.",
+      "PostHog is a free alternative to Amplitude for seeing how people use your product through dashboards and funnels. It connects to your own PostHog Cloud project, so you need a PostHog account. Most of PostHog is open source. The enterprise features in Cloud aren’t.",
     features: [
       "Review product usage on dashboards",
       "Analyze funnels step by step",
@@ -751,9 +751,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   solidcraft: {
-    alternative: "SolidWorks",
+    alternative: "SOLIDWORKS",
     overview:
-      "SolidCraft is a free, open-source alternative to SolidWorks for designing mechanical parts and objects you plan to build. The model remembers its design steps, so changing a dimension updates every feature that depends on it.",
+      "SolidCraft is a free, open-source alternative to SOLIDWORKS for designing mechanical parts and objects you plan to build. The model remembers its design steps, so changing a dimension updates every feature that depends on it.",
     features: [
       "Start from a measured drawing and make it a solid",
       "Refine the shape of mechanical parts",

@@ -11,12 +11,22 @@
   },
   "premiere-pro": {
     "label": "Projects from other editors",
-    "total": 5,
+    "total": 7,
     "passed": {
       "Shotcut": 0
     },
     "instead": {
       "Shotcut": "No way to open Premiere Pro projects"
+    }
+  },
+  "final-cut-pro": {
+    "label": "Projects from other editors",
+    "total": 1,
+    "passed": {
+      "Shotcut": 0
+    },
+    "instead": {
+      "Shotcut": "No way to open Final Cut Pro projects"
     }
   }
 }

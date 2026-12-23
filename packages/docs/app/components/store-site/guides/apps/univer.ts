@@ -40,10 +40,13 @@ export const univer: AppGuide = {
   },
   slides: [
     {
-      src: "/store-preview/guides/excel/dash-univer.webp",
-      alt: "Microsoft’s Project Planner rebuilt in Univer Sheets",
-      caption:
-        "We rebuilt this planner in **Univer Sheets** with code, because the free version can’t open the original file. The colored bars are only cell colors, so they won’t move if you change a date.",
+      src: "/store-preview/guides/google-sheets/class-data-univer.webp",
+      alt: "Google’s sample class list in Univer Sheets",
+      caption: "Google’s sample class list in **Univer Sheets**.",
+      credit: {
+        text: "Google’s sample sheet",
+        href: "https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit",
+      },
       width: 1600,
       height: 1000,
     },
@@ -178,7 +181,7 @@ export const univer: AppGuide = {
   ],
   compatibility: {
     heading: "Can Univer Sheets open an Excel workbook?",
-    body: "Not in the free version. **It can’t open an XLSX file or save one**, so you can’t edit someone’s workbook and send it back. That’s why it scores 0 of 20: we never got as far as testing the workbooks we used for the other apps. The commercial version can open Excel files, but we haven’t tried it. To move a small sheet over for free, you’d copy the cells and check the result. To open a whole workbook of your own, LibreOffice Calc, GenOffice Sheets and GridCraft are free. Keep Excel for designed workbooks and files you send back and forth.",
+    body: "Not in the free version. **It can’t open an XLSX file or save one**, so you can’t edit someone’s workbook and send it back. That’s why it scores 0 of 20: we never got as far as testing the workbooks we used for the other apps. The commercial version can open Excel files, but we haven’t tried it. We used code to put the data into Univer Sheets for the pictures on this page. To move a small sheet over for free, you’d copy the cells and check the result. To open a whole workbook of your own, LibreOffice Calc, GenOffice Sheets and GridCraft are free. Keep Excel for designed workbooks and files you send back and forth.",
     evidence: {
       label: "See what’s in each version",
       href: "https://univer.ai/pricing/",

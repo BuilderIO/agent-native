@@ -4889,7 +4889,7 @@ const reports: Partial<Record<string, Report>> = {
         timing: { kind: "diagnostic", apps: ["Lucidchart", "Graphviz Online"] },
         metric: "Finding a field and restoring the full diagram",
         scope:
-          "Both apps revealed the same fields in about 0.6 seconds. Graphviz Online restored the full diagram in 187 ms versus 569 ms in Lucidchart. This separate two-app study does not determine the four-app speed grade.",
+          "Both apps revealed the same fields in about 0.6 seconds. Graphviz Online restored the full diagram in 187 ms versus 569 ms in Lucidchart. We timed only these two apps on these tasks.",
         summary:
           "We moved each diagram 835 pixels left and 240 up to reveal Schedules and its Target date. For the second task, we started with Schedule history clipped and checked that all three entities, nine attributes and two relationships came back into view.",
         method:
@@ -6813,13 +6813,13 @@ const reports: Partial<Record<string, Report>> = {
   },
   solidworks: {
     grid: {
-      apps: ["SolidWorks", "SolidCraft"],
+      apps: ["SOLIDWORKS", "SolidCraft"],
       rows: [
         {
           name: "Native assembly files",
           id: "native-assembly-files",
           values: ["verified", "missing"],
-          note: "SolidCraft cannot open SolidWorks (.sldasm/.sldprt) files directly. Export the assembly as STEP from SolidWorks and open that here instead.",
+          note: "SolidCraft cannot open SOLIDWORKS (.sldasm/.sldprt) files directly. Export the assembly as STEP from SOLIDWORKS and open that here instead.",
           sources: [
             "https://help.solidworks.com/2026/english/solidworks/acadhelp/c_moving2d3d_types_files.htm",
             "https://github.com/tangency-labs/solidcraft/blob/v0.62.0/crates/io/src/native_cad/tests.rs",
@@ -6829,7 +6829,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "Assembly motion",
           id: "assembly-motion",
           values: ["verified", "verified"],
-          note: "SolidWorks uses mates to restrict movement. SolidCraft uses joints and supports gears and cams.",
+          note: "SOLIDWORKS uses mates to restrict movement. SolidCraft uses joints and supports gears and cams.",
           sources: [
             "https://help.solidworks.com/2020/english/solidworks/sldworks/c_Mates_Overview_Assemblies.htm",
             "https://github.com/tangency-labs/solidcraft#readme",
@@ -6839,7 +6839,7 @@ const reports: Partial<Record<string, Report>> = {
           name: "STEP exchange",
           id: "step-exchange",
           values: ["verified", "verified"],
-          note: "SolidCraft imports the shape as an Import feature. Check a known dimension and keep the SolidWorks files for the original sketches and mates.",
+          note: "SolidCraft imports the shape as an Import feature. Check a known dimension and keep the SOLIDWORKS files for the original sketches and mates.",
           sources: [
             "https://help.solidworks.com/2024/english/SolidWorks/Sldworks/c_Step_Files.htm",
             "https://github.com/tangency-labs/solidcraft/blob/dd93d97dabb9425838c3523bcd2a2a827ea37c09/docs/step-import.md#L34-L76",
@@ -6891,7 +6891,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "SolidCraft kept **all nine features** in the editable project. The STL contained 14,828 triangles. Keep the project if you’ll need to change a hole or fillet later.",
       method:
-        "December 19, 2026 · In SolidCraft 0.62.0 for the web, the first attempt saved only the Sample Plate project. The next three produced identical STL files spanning 80 × 50 × 22 coordinate units. We didn’t check print readiness, desktop SolidCraft or SolidWorks.",
+        "December 19, 2026 · In SolidCraft 0.62.0 for the web, the first attempt saved only the Sample Plate project. The next three produced identical STL files spanning 80 × 50 × 22 coordinate units. We didn’t check print readiness, desktop SolidCraft or SOLIDWORKS.",
       source: "cad/README.md",
       runs: [],
       images: [
@@ -6904,7 +6904,7 @@ const reports: Partial<Record<string, Report>> = {
     },
     feedback: [
       {
-        name: "SolidWorks",
+        name: "SOLIDWORKS",
         period: "2011–2026",
         sources: [
           {

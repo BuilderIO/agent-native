@@ -118,15 +118,15 @@ export const artsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Does the shop need the shape or the design steps?", // i18n-ignore: English editorial edition only.
         detail:
-          "SolidCraft lists STEP import and export. A shop may only need the finished solid. If your customer needs to change the original sketch, keep the SolidWorks master and check which dimensions they can actually edit in the exchanged file.",
+          "SolidCraft lists STEP import and export. A shop may only need the finished solid. If your customer needs to change the original sketch, keep the SOLIDWORKS master and check which dimensions they can actually edit in the exchanged file.",
         label: "SolidCraft’s supported formats", // i18n-ignore: English editorial edition only.
         url: "https://github.com/tangency-labs/solidcraft#readme",
       },
       {
         title: "Try moving a hinge", // i18n-ignore: English editorial edition only.
         detail:
-          "SolidWorks mates control how parts can move. A hinge can look correct when closed even if its pin slides out. Rotate the hinge, then try pulling the halves apart. Check both the movement you expect and the movement you want to prevent.",
-        label: "How SolidWorks mates work", // i18n-ignore: English editorial edition only.
+          "SOLIDWORKS mates control how parts can move. A hinge can look correct when closed even if its pin slides out. Rotate the hinge, then try pulling the halves apart. Check both the movement you expect and the movement you want to prevent.",
+        label: "How SOLIDWORKS mates work", // i18n-ignore: English editorial edition only.
         url: "https://help.solidworks.com/2020/english/solidworks/sldworks/c_Mates_Overview_Assemblies.htm",
       },
     ],

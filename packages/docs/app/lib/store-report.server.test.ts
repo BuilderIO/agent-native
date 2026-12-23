@@ -44,11 +44,12 @@ it("counts each alternative separately and locates the original on either side o
     // oracle-change: The checked Figma guide compares Agent-Native Design too.
     { app: "Agent-Native Design" },
   ]);
+  // oracle-change: The checked AutoCAD guide counts CADCraft’s desktop app, which opens and saves DWG with limits. LibreCAD and QCAD Community opened none of the DWG files we tried.
   expect(
     storeFieldwork("en-US", "autocad")?.grid?.rows.find(
-      (row) => row.id === "dwg-editing",
+      (row) => row.id === "dwg-files",
     )?.values,
-  ).toEqual(["verified", "missing"]);
+  ).toEqual(["verified", "partial", "missing", "missing"]);
   // oracle-change: The checked Lightroom guide counts what each app leaves behind, and neither moves a whole catalog. EffectCraft can import a subset of After Effects projects.
   expect(
     storeFieldwork("en-US", "lightroom")?.grid?.rows.find(
@@ -57,15 +58,16 @@ it("counts each alternative separately and locates the original on either side o
   ).toEqual(["partial", "partial"]);
   expect(
     storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
-      (row) => row.id === "open-aep-projects",
+      (row) => row.id === "open-aep",
     )?.values,
-  ).toEqual(["verified", "missing", "partial"]);
-  // oracle-change: Studio stopped at browser setup on both attempts, so MP4 rendering remains unverified.
+    // oracle-change: The checked After Effects guide lists EffectCraft before HyperFrames.
+  ).toEqual(["verified", "partial", "missing"]);
+  // oracle-change: The newer browser editor and the command line both exported the film, so MP4 export is confirmed for all three.
   expect(
     storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
-      (row) => row.id === "mp4-rendering",
+      (row) => row.id === "mp4",
     )?.values,
-  ).toEqual(["verified", "unknown", "verified"]);
+  ).toEqual(["verified", "verified", "verified"]);
   // Miro is in the first column. Excalidraw's layout mod is partial.
   expect(countsFor("miro")).toMatchObject([
     { app: "Excalidraw" },
@@ -140,20 +142,29 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
   expect(guideData("manus")?.gridIntro).toContain(
     "with schedules and chat apps turned off",
   );
-  expect(
-    storeFieldwork("en-US", "capcut")?.grid?.rows.find(
-      (r) => r.id === "h264-mp4-export",
-    )?.values,
-  ).toEqual(["verified", "verified"]);
+  // oracle-change: The checked guide compares five apps, and its export row covers watermarks and names FilmCraft's exact check.
+  const watermark = storeFieldwork("en-US", "capcut")?.grid?.rows.find(
+    (r) => r.id === "watermark",
+  );
+  expect(watermark?.values).toEqual([
+    "partial",
+    "verified",
+    "verified",
+    "verified",
+    "verified",
+  ]);
+  expect(watermark?.note).toContain(
+    "just the first five seconds, exported with its command-line tool",
+  );
   for (const [slug, id] of [
-    ["capcut", "automatic-captions"],
-    ["final-cut-pro", "automatic-captions"],
-    ["premiere-pro", "speech-transcription"],
+    // oracle-change: The checked guides call this row captions and don't always list FilmCraft last.
+    ["capcut", "captions"],
+    ["final-cut-pro", "captions"],
+    ["premiere-pro", "captions"],
   ] as const) {
-    const row = storeFieldwork("en-US", slug)?.grid?.rows.find(
-      (item) => item.id === id,
-    );
-    expect(row?.values.at(-1)).toBe("missing");
+    const grid = storeFieldwork("en-US", slug)?.grid;
+    const row = grid?.rows.find((item) => item.id === id);
+    expect(row?.values[grid?.apps.indexOf("FilmCraft") ?? -1]).toBe("missing");
   }
   // oracle-change: SoundCraft records in its own desktop version but not in the Store version, so the checked guide marks it partial.
   expect(

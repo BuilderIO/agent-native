@@ -15,7 +15,7 @@ export const opencode: AppGuide = {
     "OpenCode keeps the way you work and lets you change the model behind it. Start on a free one, use the Claude or ChatGPT plan you already pay for, or run a model on your own computer so your code never leaves it.",
   verdict: {
     intro:
-      "OpenCode is a free, open-source coding agent for your terminal, with desktop and phone apps too. You pick the model for each job, and if you know Claude Code, the rest will feel familiar.",
+      "OpenCode is a free, open-source coding agent for your terminal and desktop, and it has phone apps too. You pick the model for each job, and if you know Claude Code, the rest will feel familiar.",
     good: [
       "**You can try it without paying or signing up.** It comes with free models that don’t need an account. When you want more, connect the ChatGPT or Claude plan you already have, or one of more than 200 model providers.",
       "**Private code can stay on your computer.** If Ollama or LM Studio is running, OpenCode finds its models by itself. Pick one of those and your code doesn’t have to go to an AI company.",

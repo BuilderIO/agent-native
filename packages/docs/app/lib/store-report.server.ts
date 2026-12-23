@@ -27,6 +27,7 @@ import { featureReport } from "../components/store-site/store-photo-report-data"
 import {
   comparesFiles,
   featureScore,
+  speedGrades,
 } from "../components/store-site/store-scoring";
 import { ownReports, storeFieldwork } from "./store-fieldwork.server";
 
@@ -39,7 +40,7 @@ function featureCounts() {
 export function reviewGrid(guide: Comparison, review: AppGuide) {
   if (review.table) return review.table;
   const grid = featureReport(guide.slug, review.id);
-  const { features } = review;
+  const features: Partial<AppGuide["features"]> = review.features;
   if (!grid || !features) return grid;
   const column = grid.apps.length;
   return {
@@ -225,7 +226,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         outside: Boolean(outside),
         slug: guide.slug,
         original: guide.name,
-        performance: ratio ? 100 / ratio : null,
+        performance: speedGrades && ratio ? 100 / ratio : null,
         feedback: feedback.score,
         feedbackGap: feedback.gap,
         reports: feedback.total,
@@ -236,7 +237,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const feedback = benchmarkFeedback(products.at(original)?.sources ?? []);
   const originalScores = {
     features: originalFeatures,
-    performance: ratio ? 100 / ratio : null,
+    performance: speedGrades && ratio ? 100 / ratio : null,
     feedback: feedback.score,
     feedbackGap: feedback.gap,
     development: development(guide.name)?.score ?? null,

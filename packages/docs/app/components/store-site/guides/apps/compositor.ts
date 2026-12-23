@@ -98,7 +98,7 @@ export const compositor: AppGuide = {
   original: "photoshop",
   performanceText: {
     scope:
-      "Opening a 340 MB PSD and writing a full-size PNG in Compositor 1.9.5 on one M4 Max. Performance grades also need saving and blur, which we haven’t timed in Compositor.",
+      "Opening a 340 MB PSD and writing a full-size PNG in Compositor 1.9.5 on one M4 Max. We haven’t timed saving or blur in Compositor.",
   },
   performance:
     "Compositor 1.9.5 took 1.2 seconds to import the layered file, about three times as long as Photoshop. Both wrote identical PNG pixels in under half a second.",

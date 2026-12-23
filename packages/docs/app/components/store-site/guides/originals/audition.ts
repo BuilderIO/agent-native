@@ -19,7 +19,7 @@ export const audition: OriginalGuide = {
       src: "/store-preview/guides/audition/audition-spectral.webp",
       alt: "Audition’s spectral view of a voice recording, with one of two bright bars selected",
       caption:
-        "Audition’s spectral view shows frequency as height. We added two beeps to this narration, and they show up as bright bars you can select on their own, apart from the voice. Narration: Farthest North, LibriVox, public domain.",
+        "Audition’s spectral view shows frequency as height. A beep shows up as a bright bar you can select on its own, apart from the voice. Narration: Farthest North, LibriVox, public domain.",
     },
     {
       src: "/store-preview/guides/audition/audition-mixer.webp",

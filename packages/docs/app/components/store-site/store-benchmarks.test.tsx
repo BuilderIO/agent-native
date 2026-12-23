@@ -261,26 +261,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(rows.filter((r) => r.feedback !== null).map((r) => r.app)).toEqual(
     expect.arrayContaining(["DBeaver", "Brave", "OpenCode"]),
   );
-  // oracle-change: PhotoCraft is graded on four tasks. Compositor ran two of them, so it has no grade.
-  expect(rows.find((r) => r.id === "photocraft")?.performance).toBeCloseTo(
-    83.035,
-    2,
-  );
-  expect(rows.find((r) => r.id === "compositor")?.performance).toBeNull();
-  const held = [
-    "figcraft",
-    "excalidraw",
-    "mermaid",
-    "code-server",
-    "gridcraft",
-    "deckcraft",
-    "openpencil",
-    "wordcraft",
-  ];
-  for (const id of held) {
-    const row = rows.find((entry) => entry.id === id);
-    expect(row?.performance).toBeNull();
-  }
+  // oracle-change: No app shows a speed grade until the tests meet the published standard.
+  for (const { performance } of rows) expect(performance).toBeNull();
   const view = show(<StoreBenchmarks rows={rows} />);
   const weights = () =>
     view

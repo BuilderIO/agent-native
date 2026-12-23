@@ -8,12 +8,9 @@ import {
   gradedTasks,
   matchedTasks,
   MeasurementsDownload,
-  speedRatios,
   type Trial,
 } from "./store-fieldwork";
-import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
-import { notCountedText, notGraded } from "./store-scoring";
 
 // i18n-ignore: Only English reviews and the en-US Photoshop report render this chart.
 const copy = {
@@ -29,21 +26,15 @@ export function EditorPerformance({
   slug,
   text,
   summary,
-  speeds,
 }: {
   trial: Trial;
   extras: Trial[];
   slug: string;
   text: PerformanceText;
   summary: string;
-  /** Ratios from the full guide, when this page shows only some of its editors. */
-  speeds?: Record<string, number | null>;
 }) {
   const names = trial.runs.map((r) => r.app);
-  const ratios = speeds
-    ? names.map((name) => speeds[name] ?? null)
-    : speedRatios(names, trial, undefined, extras);
-  // The bars above grade these tasks, so the small charts show the same ones.
+  // The short view leaves out tasks that measure something small, like a shortcut.
   const graded = gradedTasks(names, trial, extras);
   const rows = [trial, ...extras].flatMap((t) => {
     const participants = t.runs.map((r) => r.app);
@@ -59,45 +50,23 @@ export function EditorPerformance({
     >
       <h2 className="m-0 text-2xl font-medium tracking-tight">{copy.title}</h2>
       <p className="mt-3 mb-4 max-w-[74ch] leading-relaxed text-[var(--b-text-secondary)]">
-        <Highlights text={summary} /> {notCountedText(["Performance"])}
+        <Highlights text={summary} />
       </p>
       <div className="mt-3 mb-5 flex flex-wrap justify-between gap-2 text-sm text-[var(--b-text-secondary)]">
         <span>{text.scope}</span>
         <span>{copy.scale}</span>
       </div>
-      <div className="mb-5 grid gap-4">
-        {names.map((name, i) => {
-          const ratio = ratios[i];
-          const score = ratio ? 100 / ratio : null;
-          return (
-            <div
-              key={name}
-              className="grid grid-cols-[minmax(7.5rem,32%)_1fr_4.5rem] items-center gap-3 text-sm sm:grid-cols-[11rem_1fr_5.5rem] sm:text-base"
-            >
-              <EditorLabel name={name} compact="inline" />
-              <span className="h-3 overflow-hidden rounded-sm bg-[var(--b-border-subtle)]">
-                {score !== null && (
-                  <span
-                    className={
-                      "block h-full rounded-sm " + timingColor(names, name)
-                    }
-                    style={{ width: score + "%" }}
-                  />
-                )}
-              </span>
-              <span className="text-end tabular-nums">
-                {score === null ? (
-                  <span className="text-xs text-[var(--b-text-secondary)] sm:whitespace-nowrap">
-                    {notGraded}
-                  </span>
-                ) : (
-                  <Grade value={score} />
-                )}
-              </span>
-            </div>
-          );
-        })}
-      </div>
+      <ul className="m-0 mb-5 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm">
+        {names.map((name) => (
+          <li key={name} className="flex items-center gap-2">
+            <span
+              aria-hidden
+              className={"size-3 rounded-sm " + timingColor(names, name)}
+            />
+            <EditorLabel name={name} compact="inline" />
+          </li>
+        ))}
+      </ul>
       <details className="group border-t border-[var(--b-border-subtle)]">
         <summary className="cursor-pointer list-none text-sm [&::-webkit-details-marker]:hidden">
           <span className="block pt-4 group-open:hidden" aria-hidden="true">

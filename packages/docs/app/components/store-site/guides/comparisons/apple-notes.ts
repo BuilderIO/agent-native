@@ -161,9 +161,9 @@ export const appleNotes: GuideData = {
         sources: [
           "https://apps.apple.com/us/app/notes/id1110145109",
           "https://github.com/usememos/memos",
-          "https://affine.pro/pricing",
+          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/LICENSE",
         ],
-        note: "AFFiNE’s editor is open source. Its server has a separate license.",
+        note: "AFFiNE’s editor is open source. Its server and some of the desktop app’s native code have separate licenses.",
       },
       {
         id: "links",
@@ -283,6 +283,7 @@ export const appleNotes: GuideData = {
         },
       ],
     },
+    { name: "AFFiNE" },
   ],
   questions: [
     [
@@ -319,5 +320,5 @@ export const appleNotes: GuideData = {
   takeaway:
     "**Switch to Memos** if you want a private stream of notes on your own server and enjoy running one.\n\n**Switch to AFFiNE** if you use Windows or Android too, or your notes keep turning into projects.\n\n**Who should stay with Apple Notes?** Most people with an iPhone and a Mac. It’s free, it’s already there, and it scans, records and takes handwriting. We found nothing here that does all of that. If your only worry is being locked in, export your most important notes as Markdown a few times a year.",
   method:
-    "We used Memos 26.11.3 on our own Mac and AFFiNE in a browser. We haven’t used Apple Notes for this page, so what we say about it comes from Apple’s guides and the people who use it. Its pictures are Apple’s own.\n\nEach report is one person describing their own use. They were picked from Hacker News, Bluesky, Lemmy, the App Store and a blog, so they show patterns, not what everyone thinks. Lists of bug reports are never scored, because people go there when something breaks. The App Store reviews are about the iPhone and iPad apps.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
+    "We used Memos 26.11.3 on our own Mac and AFFiNE in a browser. We haven’t used Apple Notes for this page, so what we say about it comes from Apple’s guides and the people who use it. Its pictures are Apple’s own.\n\nEach report is one person describing their own use. They were picked from Hacker News, Bluesky, Lemmy, app stores and a blog, so they show patterns, not what everyone thinks. Lists of bug reports are never scored, because people go there when something breaks. The App Store reviews are about the iPhone and iPad apps.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
 };

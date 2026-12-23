@@ -20,6 +20,7 @@ import {
   storePanel,
   useSeeAll,
 } from "./store-browse";
+import { withoutPublicSource } from "./store-comparison";
 import {
   type App,
   appGroups,
@@ -428,7 +429,7 @@ export function AppDetail({ app }: { app: App }) {
                     {app.name}
                   </h1>
                   <p className="m-0 mt-1 text-lg leading-snug text-[var(--b-text-secondary)]">
-                    {alternative
+                    {alternative && !withoutPublicSource.has(app.id)
                       ? t("store.freeAlternative", {
                           defaultValue:
                             "Free, open-source alternative to {{product}}",

@@ -39,6 +39,12 @@ const fieldWeights = [40, 20, 20, 10, 10];
  */
 export const notCounted: readonly string[] = ["Performance", "User feedback"];
 
+/**
+ * Whether pages show a speed grade. They show the timings alone until the
+ * tests meet the standard on the method page.
+ */
+export const speedGrades: boolean = false;
+
 /** One weight per field, adding up to 100. A field that doesn’t count has none. */
 export type Weights = readonly (number | undefined)[];
 export function overallWeights(left = notCounted): Weights {
@@ -111,9 +117,11 @@ const noFiles = new Set([
   "datagrip",
   "dropbox",
   "finder",
+  "gmail",
   "google-chrome",
   "manus",
   "midjourney",
+  "superhuman",
   "tableplus",
   "warp",
 ]);
@@ -383,6 +391,9 @@ export function unrankedNote({ ungraded, own }: ReturnType<typeof rankApps>) {
     .join(" ");
 }
 
+const isUngraded = (names: readonly string[]) =>
+  (names.length > 1 ? " aren’t" : " isn’t") + " graded.";
+
 /** The grades a score “so far” is waiting for, or why one isn’t coming. */
 export function waitingFor(
   missing: readonly string[],
@@ -395,9 +406,7 @@ export function waitingFor(
     ),
     ...(waiting.length
       ? [
-          capital(listed(lower(waiting))) +
-            (waiting.length > 1 ? " aren’t" : " isn’t") +
-            " graded yet.",
+          capital(listed(lower(waiting))) + isUngraded(waiting),
         ]
       : []),
   ].join(" ");
@@ -478,12 +487,19 @@ export function missingGrades(
     .map((cell, i) => ({
       ...cell,
       need: needs[i],
-      counts: !left.includes(gradeColumns[i + 1] ?? ""),
+      label: gradeColumns[i + 1] ?? "",
     }))
     .filter(
-      ({ value, applies, counts }) =>
-        value == null && applies !== false && counts,
+      ({ value, applies, label }) =>
+        value == null && applies !== false && !left.includes(label),
     );
+  // We can’t test files for every app, so this line doesn’t promise it.
+  if (missing.some(({ label }) => label === "Compatibility")) {
+    const names = missing.map(({ label }) => label);
+    return (
+      "No overall grade, because " + listed(lower(names)) + isUngraded(names)
+    );
+  }
   const gap = missing
     .map((cell) => cell.gap)
     .find((entry) => entry && entry !== "few");

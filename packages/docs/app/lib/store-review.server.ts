@@ -24,7 +24,6 @@ import { questionsFor } from "../components/store-site/store-comparison-question
 import { editorPrice } from "../components/store-site/store-comparison-sources";
 import { dataDate } from "../components/store-site/store-data-date";
 import { developmentMarkdown } from "../components/store-site/store-development";
-import { speedRatios } from "../components/store-site/store-fieldwork";
 import type { guideScore as scoreGuide } from "../components/store-site/store-file-results";
 import {
   labels,
@@ -71,19 +70,6 @@ export function reviewReport(review: AppGuide) {
     })),
   };
   const shared = fieldwork?.trial;
-  // Graded against every editor in the guide, so both pages show the same number.
-  const ratios = speedRatios(
-    grid.apps,
-    shared,
-    guide.slug,
-    fieldwork?.additionalTrials,
-  );
-  const speeds = Object.fromEntries(
-    names.map((name, i) => [
-      name,
-      requiredCell(ratios, requiredCell(indices, i)),
-    ]),
-  );
   // Without performance text the page has no timing section, so Markdown skips it too.
   const trials = review.performance
     ? [
@@ -165,7 +151,6 @@ export function reviewReport(review: AppGuide) {
         : (review.reports ?? []).map(ownReports)),
       ...(fieldwork?.feedback ?? []),
     ],
-    speeds,
     highlights: highlightsFor(review.id),
     related,
   };

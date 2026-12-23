@@ -166,6 +166,23 @@ it("says why user feedback has no grade", () => {
   );
 });
 
+it("doesn’t promise a file test when compatibility is what’s missing", () => {
+  const line = (...values: (number | null)[]) =>
+    missingGrades("SolidCraft", {
+      overall: null,
+      cells: values.map((value) => ({ value })),
+    });
+  expect(line(90, null, null, null, 100)).toBe(
+    "No overall grade, because compatibility isn’t graded.",
+  );
+  expect(line(90, null, null, null, null)).toBe(
+    "No overall grade, because compatibility and development aren’t graded.",
+  );
+  expect(line(90, 80, null, null, null)).toBe(
+    "No overall grade yet. SolidCraft needs a public release history.",
+  );
+});
+
 it("counts a category that doesn’t apply as complete, not as missing", () => {
   const chat = { ...full, app: "PhotoCraft", slug: "chatgpt" };
   expect(guideScore(chat)).toMatchObject({
@@ -218,7 +235,8 @@ it("shows a column once one of the alternatives has a grade in it", () => {
   expect(empty.container.textContent).not.toContain("Not yet graded");
   expect(
     empty.getByText(
-      "Compatibility, performance, user feedback and overall aren’t graded yet.",
+      // oracle-change: Some of these tests aren’t planned, so the line no longer says “yet”.
+      "Compatibility, performance, user feedback and overall aren’t graded.",
     ),
   ).toBeTruthy();
   cleanup();
@@ -496,7 +514,8 @@ it("ranks every app on the grades it has, and our own only when they’re comple
     ["a", 1],
   ]);
   expect(waitingFor(["Compatibility", "Development"])).toBe(
-    "Compatibility and development aren’t graded yet.",
+    // oracle-change: Some of these tests aren’t planned, so the line no longer says “yet”.
+    "Compatibility and development aren’t graded.",
   );
   // It never promises a test that isn’t coming.
   expect(
@@ -504,7 +523,8 @@ it("ranks every app on the grades it has, and our own only when they’re comple
       Compatibility: "We can’t open its files.",
     }),
   ).toBe(
-    "Compatibility isn’t graded. We can’t open its files. Development isn’t graded yet.",
+    // oracle-change: Some of these tests aren’t planned, so the line no longer says “yet”.
+    "Compatibility isn’t graded. We can’t open its files. Development isn’t graded.",
   );
   expect(rankingNote(rankApps(rows.slice(0, 2)))).toBeUndefined();
 });
@@ -556,10 +576,12 @@ it("only says a grade is missing when nothing in its column has one", () => {
   // Features and Development stay on show with the original’s grades in them.
   // Performance is left out, so the page has no grade for it to point at.
   expect(gradeCoverage([original, app]).note).toBe(
-    "Compatibility, performance, user feedback and overall aren’t graded yet.",
+    // oracle-change: Some of these tests aren’t planned, so the line no longer says “yet”.
+    "Compatibility, performance, user feedback and overall aren’t graded.",
   );
   expect(gradeCoverage([app]).note).toBe(
-    "Features, compatibility, performance, user feedback, development and overall aren’t graded yet.",
+    // oracle-change: Some of these tests aren’t planned, so the line no longer says “yet”.
+    "Features, compatibility, performance, user feedback, development and overall aren’t graded.",
   );
 });
 
