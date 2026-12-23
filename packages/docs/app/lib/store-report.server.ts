@@ -314,7 +314,12 @@ export function benchmarkRows() {
     ...reviewed,
     ...alternatives.flatMap((guide) => guideScores(guide).rows),
   ])
-    if (!rows.has(row.id) || comparedWith.get(row.id) === row.slug)
+    // Keep the review’s own explanations when it already uses the chosen original.
+    if (
+      !rows.has(row.id) ||
+      (comparedWith.get(row.id) === row.slug &&
+        rows.get(row.id)?.slug !== row.slug)
+    )
       rows.set(row.id, row);
   return [...rows.values()].flatMap((row) => {
     const listed = storeApps.find((app) => app.id === row.id);
