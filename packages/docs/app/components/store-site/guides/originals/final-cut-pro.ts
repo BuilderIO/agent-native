@@ -56,12 +56,6 @@ export const finalCutPro: OriginalGuide = {
       width: 3200,
       height: 2000,
     },
-    {
-      src: "/store-preview/guides/final-cut-pro/search-final-cut-pro.webp",
-      alt: "Final Cut Pro finding clips that match the words climbing stairs",
-      caption: "Final Cut Pro. Searching footage by what’s in the shot.",
-      source: "https://www.apple.com/final-cut-pro/",
-    },
   ],
   plans:
     "Apple lists Final Cut Pro for Mac at $299.99 in the U.S. Apple Creator Studio includes it for $12.99 a month or $129 a year after a 30-day free trial. Checked December 2026.",

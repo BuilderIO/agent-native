@@ -61,12 +61,6 @@ export const finalCutProAlternatives: AlternativesGuide = {
         width: 3200,
         height: 2000,
       },
-      {
-        src: "/store-preview/guides/final-cut-pro/search-final-cut-pro.webp",
-        alt: "Final Cut Pro finding clips that match the words climbing stairs",
-        caption: "Final Cut Pro. Searching footage by what’s in the shot.",
-        source: "https://www.apple.com/final-cut-pro/",
-      },
     ],
     review: {
       intro:

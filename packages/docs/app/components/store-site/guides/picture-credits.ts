@@ -283,11 +283,6 @@ credit(
   "/store-preview/guides/capcut/editor-capcut-by-capcut.webp",
 );
 credit(
-  "Apple",
-  "https://www.apple.com/final-cut-pro/",
-  "/store-preview/guides/final-cut-pro/search-final-cut-pro.webp",
-);
-credit(
   "OpenCode (Anomaly)",
   "https://opencode.ai/",
   "/store-preview/guides/claude-code/opencode-session.webp",
