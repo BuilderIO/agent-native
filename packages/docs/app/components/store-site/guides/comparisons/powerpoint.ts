@@ -3,6 +3,8 @@ import type { GuideData } from "./types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const powerpoint: GuideData = {
   slug: "powerpoint",
+  gridIntro:
+    "**Of the two free apps, only DeckCraft opens and saves PowerPoint files.** Open Slide has no PowerPoint importer, so start it from a blank deck or from slides your agent writes as code.",
   grid: {
     apps: ["Microsoft PowerPoint", "DeckCraft", "Open Slide"],
     rows: [
