@@ -331,5 +331,4 @@ export const dbdiagramIo: GuideData = {
     "**Switch to drawDB** if you design databases on your own, want SQL without signing up, or like to mix typing with clicking. It’s free, and your DBML comes with you.\n\n**Stay with dbdiagram.io** if you work on diagrams with a few colleagues, keep DBML files in VS Code, or publish documentation from the same text. For a small group, one paid account there can cost less than a drawDB seat for everyone.\n\nNot sure? Bring one real diagram into drawDB. You don’t need an account to find out.",
   method:
     "We opened the same airline database in both apps, in windows of the same size. It’s the Airlines demo by Postgres Professional, simplified to nine tables. Quotes link to the original posts. Prices come from each maker’s own page.",
-  recordedTimings: true,
 };

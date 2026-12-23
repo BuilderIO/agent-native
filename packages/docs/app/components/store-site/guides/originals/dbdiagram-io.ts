@@ -34,20 +34,6 @@ export const dbdiagramIo: OriginalGuide = {
     "dbdiagram.io is **free for ten diagrams**, with one editor, private diagrams and any number of viewers. Personal Pro costs $14 a month, or $8 a month paid yearly. It adds unlimited diagrams, version history, password-protected links and editing with a few other people. Team costs $100 a month for three editors, or $75 a month paid yearly. Students, teachers and researchers can get Personal Pro free for a year. Prices checked December 2026.",
   choices: [],
   guideLink: "Compare dbdiagram.io alternatives",
-  performance: {
-    summary:
-      "**In a scripted browser test, drawDB imported a small PostgreSQL file sooner in all six rounds.** The median was 0.14 seconds in drawDB and 1.34 seconds in dbdiagram.io.",
-    scope:
-      "We imported the same two-table file six times in each web editor on one M4 Max.",
-    method:
-      "On December 20, 2026, we ran both websites in Chromium 159, alternating which went first. Our script started when it supplied the file, included the confirmation step and waited two animation frames after the diagram appeared.",
-    limits:
-      "We checked the drawing every 10 milliseconds. The times include the clicks our script made and the pauses in each app, so they don’t show how fast either app reads a file. We didn’t time the drawDB app from the Store.",
-    evidence: "Test files and measurements",
-    shortLabels: {
-      "Import a two-table PostgreSQL file": "Import a file",
-    },
-  },
   studies: [
     {
       kind: "images",

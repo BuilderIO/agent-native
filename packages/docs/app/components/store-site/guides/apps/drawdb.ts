@@ -78,8 +78,6 @@ export const drawdb: AppGuide = {
   feedback:
     "We used both web editors signed out. Plan details come from the makers. We checked drawDB’s SQL in an empty PostgreSQL 16 database.",
   original: "dbdiagram-io",
-  performance:
-    "**In our scripted browser test, drawDB imported a small PostgreSQL file sooner.** The median was 0.14 seconds in drawDB and 1.34 seconds in dbdiagram.io.",
   stories: [
     {
       kind: "story",
