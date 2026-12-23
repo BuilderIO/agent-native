@@ -42,6 +42,10 @@
     "scope": "The Mac image editor by Robbie Tilton."
   },
   {
+    "name": "Concat",
+    "repo": "jub0t/Concat"
+  },
+  {
     "name": "DBeaver",
     "repo": "dbeaver/dbeaver",
     "scope": "Community Edition."

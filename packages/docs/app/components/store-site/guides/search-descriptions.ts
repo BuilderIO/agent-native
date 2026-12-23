@@ -22,7 +22,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   autocad:
     "Use DXF for LibreCAD and QCAD Community. Try CADCraft for personal 2D plans and PDFs. Keep AutoCAD if clients need editable DWGs.",
   capcut:
-    "FilmCraft suits interviews and screen recordings you cut on a computer. Keep CapCut for automatic captions and making videos on your phone.",
+    "Choose Concat for captioned shorts or Kdenlive for color work and subtitles. Keep CapCut for iPhone editing and its phone templates.",
   chatgpt:
     "Open WebUI suits people who want private chats or models from several companies. Keep ChatGPT if you want no setup, image making or a phone app.",
   "claude-code":
@@ -42,7 +42,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   figma:
     "FigCraft suits one person designing screens and clickable prototypes. OpenPencil suits screens without prototypes. Keep Figma if your team edits together.",
   "final-cut-pro":
-    "FilmCraft suits videos you edit and finish yourself. Keep Final Cut Pro if another editor needs your project or you want automatic captions.",
+    "Choose Kdenlive for multicamera interviews or Shotcut for a single camera and captions. Keep Final Cut Pro if you still work in your existing libraries.",
   finder:
     "RustyFiles suits moving files between two folders and pulling single files out of a ZIP. Its Mac version is a beta, so keep using Finder too.",
   gmail:

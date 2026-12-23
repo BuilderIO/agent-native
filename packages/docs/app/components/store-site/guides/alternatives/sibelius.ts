@@ -3,7 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const sibeliusAlternatives: AlternativesGuide = {
   slug: "sibelius",
-  lead: "Sibelius has filled a great many music stands, and the people who know it well can write in it almost without looking. MuseScore Studio asks for nothing, not even for a full orchestra, **so the interesting question is what happens when an orchestra’s worth of music moves from one to the other.**",
+  lead: "Sibelius and MuseScore Studio both turn a full score into parts for each player. MuseScore Studio does it for free, but **can you move your score and still turn the page during a rest?**",
   overview:
     "Choose MuseScore Studio if you teach, arrange for a school or community group, or write for more than eight staves without wanting to pay for it. **Stay with Sibelius if a publisher, copyist or ensemble expects Sibelius files**, or your parts are already approved and in rehearsal.",
   original: {
@@ -99,13 +99,25 @@ export const sibeliusAlternatives: AlternativesGuide = {
   apps: {
     musescore: {
       intro:
-        "MuseScore Studio is a free, open-source notation app for Mac, Windows and Linux. **It has no small version and no staff limit**, so a school band and a symphony get the same tools.",
+        "MuseScore Studio is a free, open-source notation app for Mac, Windows and Linux. **The same free edition handles more than eight staves**, so a school band and a symphony get the same tools.",
       slides: [
         {
           src: "/store-preview/guides/sibelius-alternatives/musescore-main.webp",
           alt: "The first page of Beethoven’s Grosse Fuge for string quartet open in MuseScore Studio, with palettes of symbols on the left",
           caption:
             "Beethoven’s Grosse Fuge in MuseScore Studio, on the page as it will print. Score from OpenScore, free to reuse under CC0.",
+        },
+        {
+          src: "/store-preview/guides/sibelius-alternatives/musescore-parts.webp",
+          alt: "The cello part of the Grosse Fuge in MuseScore Studio, with a tab for each of the four players",
+          caption:
+            "MuseScore Studio made all four players’ parts from the same score. Each one opens in its own tab, and this is the cello’s.",
+        },
+        {
+          src: "/store-preview/guides/sibelius-alternatives/musescore-page-turns.webp",
+          alt: "The Check page turns mod open over the first violin part in MuseScore Studio, listing turns with too little rest",
+          caption:
+            "The Check page turns mod flags short rests in the first violin part. Check those spots before printing so the player has time to turn the page.",
         },
       ],
       review: {

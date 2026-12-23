@@ -643,5 +643,10 @@
     "level": "source",
     "note": "GenOffice is open source, so you can change the code.",
     "url": "https://github.com/genspark-ai/genoffice"
+  },
+  "Concat": {
+    "level": "source",
+    "note": "Concat’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/jub0t/Concat"
   }
 }

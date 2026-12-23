@@ -671,6 +671,16 @@
       "archived": false,
       "mirror": false,
       "commits": [0, 2, 46, 90, 93, 66]
+    },
+    "jub0t/Concat": {
+      "repo": "jub0t/Concat",
+      "branch": "main",
+      "oid": "08b59d72020972f5a4b31b2aa9c2ca268c5fdb25",
+      "created": "2026-08-25",
+      "last": "2026-12-18",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 155, 606, 520, 514]
     }
   }
 }

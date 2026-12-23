@@ -648,5 +648,10 @@
     "label": "Free",
     "note": "Free and open source. The AI assistant uses your own key or a model on your computer.",
     "url": "https://github.com/genspark-ai/genoffice"
+  },
+  "Concat": {
+    "label": "Free",
+    "note": "The open-source desktop editor is free. It’s an early release.",
+    "url": "https://github.com/jub0t/Concat"
   }
 }

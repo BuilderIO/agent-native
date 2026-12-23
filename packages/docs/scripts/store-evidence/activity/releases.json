@@ -673,6 +673,12 @@
     "counted": 12,
     "released": 12
   },
+  "Concat": {
+    "source": "https://github.com/jub0t/Concat/releases",
+    "first": "2026-08-27",
+    "counted": 3,
+    "released": 3
+  },
   "Zettlr": {
     "source": "https://github.com/Zettlr/Zettlr/releases",
     "counted": 12,

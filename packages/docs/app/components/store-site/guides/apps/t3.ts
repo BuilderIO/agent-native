@@ -259,7 +259,7 @@ export const t3: AppGuide = {
       "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. What we say about both apps comes from their makers’ documentation and from people who use them. We opened T3 Code for the picture of its message box, but we didn’t run any jobs in it, and we didn’t use a Conductor account.",
     ],
     [
-      "Speed isn’t graded yet, so there’s no overall grade. Compatibility doesn’t apply, because both apps work on the same Git projects. How good the code is depends on the agent and model you connect, so it isn’t part of any grade.",
+      "Speed isn’t graded yet. Compatibility doesn’t apply, because both apps work on the same Git projects. How good the code is depends on the agent and model you connect, so it isn’t part of any grade.",
     ],
     [
       "Development is the share of full months with a public release since the first one, counting at most the last 12. Conductor had one in all 12. T3 Code first came out in March 2026 and has had one in each of the 8 full months since.",

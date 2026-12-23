@@ -225,7 +225,7 @@ export const ghostty: AppGuide = {
       "We compared Ghostty 1.4.0 on an M2 Pro Mac with Warp Stable 0.2026.12.16, in December 2026. In Ghostty we used search, split panes and the command palette ourselves. The other Ghostty features, everything about Linux and everything about Warp come from each maker’s documentation and from people who use them.",
     ],
     [
-      "Speed isn’t graded, so there’s no overall grade. People often say Ghostty feels quick, but nobody has timed it against Warp for this review. Compatibility doesn’t apply, because terminals have no documents of their own to exchange.",
+      "Speed isn’t graded. People often say Ghostty feels quick, but nobody has timed it against Warp for this review. Compatibility doesn’t apply, because terminals have no documents of their own to exchange.",
     ],
     [
       "Development is the share of the last 12 full months with a finished release. Ghostty had one in 2 of them, and Warp in all 12. Ghostty’s daily test version doesn’t count.",
