@@ -190,7 +190,7 @@ export const univer: AppGuide = {
   takeaway:
     "**Choose Univer Sheets if you’re building an app and people need to work with rows and numbers in it.** A quote form, a price list or an order sheet are good fits. Budget for the commercial version if they’ll expect charts or Excel files.\n\n**Stay with Excel if you just need a spreadsheet.** With the free version, you couldn’t open the workbook a colleague emails you. If you want to stop paying for Excel, start with our guide to Excel alternatives instead.",
   feedback:
-    "User feedback isn’t graded yet. We leave bug reports out of that grade for every app, because people file them only when something is wrong.",
+    "Univer Sheets doesn’t have a user feedback grade. We leave bug reports out of that grade for every app, because people file them only when something is wrong.",
   method: [
     [
       "We used Univer Sheets 1.6.3 in December 2026, the release our Store uses, in a copy we built from its free packages. A script ran it in a browser, clicking and typing as a person would. On a made-up sales list of 24 rows, it typed formulas, sorted, filtered, deleted filtered rows, added data bars and started a comment. It also opened every menu to look for charts and for a way to open or save a file. We built a small quote page around the spreadsheet too. We didn’t test the commercial version, large sheets, phones or the Quick pivot mod. What we say about the commercial version, prices, macros and repeat data cleanup comes from Univer’s website and documentation. The Quick pivot details come from the mod’s own notes, the phone problem from a public bug report, and how the Store version saves from its Store listing.",
