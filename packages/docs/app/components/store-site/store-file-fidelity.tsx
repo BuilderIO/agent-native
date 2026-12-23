@@ -872,7 +872,7 @@ const article = {
   filesPassed: "files passed",
   csv: "Download all 26 results (CSV)",
   comparison:
-    "PhotoCraft opened all 26 files in our small PSD test set. Each isolates a feature such as a blend mode or a color adjustment. Three 32-bit files needed a different color conversion and one artboard came out at the wrong size.",
+    "PhotoCraft’s web version opened all 26 files in our small PSD test set. Each isolates a feature such as a blend mode or a color adjustment. Three 32-bit files needed a different color conversion and one artboard came out at the wrong size.",
   decoded: "Decoded",
   compositor:
     "Compositor’s PSD reader handled 23 of the same 26 files. It rejected the three 32-bit images. That tells us which files it could read, but the yellow nebula shows why we also look at what appears on the canvas.",
@@ -883,7 +883,7 @@ const article = {
   evidence: "Test files, code and results",
   // i18n-ignore: English research edition.
   figSave:
-    "On one design system, FigCraft 0.20 reopened 57 of 2,334 layers after exporting to .fig. Calendar dates and upload controls disappeared. Its native save kept all 2,334 layers. OpenPencil 0.18’s .fig export preserved the text and layer counts in both editors. We didn’t reopen these copies in Figma.",
+    "On one design system, FigCraft 0.20’s web version reopened 57 of 2,334 layers after exporting to .fig. Calendar dates and upload controls disappeared. Its native save kept all 2,334 layers. OpenPencil 0.18’s web version exported a .fig file that preserved the text and layer counts in both editors. We didn’t reopen these copies in Figma.",
   figSaveLink: "Save and reopen results", // i18n-ignore: English research edition.
   figHeading: "Compatibility",
   figMedian:

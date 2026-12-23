@@ -718,7 +718,6 @@ const enUS = {
     },
     storeName: "Store",
     discover: "Discover",
-    appsAndMods: "Apps and mods",
     openInApp: "Open in app",
     openInAgentNative: "Open in Agent-Native",
     seeAllMods: "See all mods",
@@ -971,6 +970,7 @@ const enUS = {
   },
   docs: {
     navigateAria: "Navigate docs",
+    pages: "Pages",
     onThisPage: "On this page",
     copyMarkdown: "Copy doc as Markdown",
     copiedMarkdown: "Copied Markdown",
@@ -3501,7 +3501,10 @@ const enUS = {
     },
   },
   nav: {
-    modCli: "Mod CLI and skills",
+    mods: "Mods",
+    cli: "CLI",
+    legacyApps: "Legacy apps",
+    headlessApps: "Headless apps",
     modStart: "Quickstart",
     modInstall: "Clone and launch apps",
     modStack: "Find and stack mods",

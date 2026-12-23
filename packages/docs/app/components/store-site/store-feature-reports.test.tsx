@@ -3,7 +3,7 @@ import { ok } from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 import { fireEvent, render, cleanup, within } from "@testing-library/react";
-import { it, expect, afterEach } from "vitest";
+import { it, expect, afterEach, vi } from "vitest";
 
 import readable from "../../../scripts/store-evidence/editors/readable/trials.json";
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
@@ -187,6 +187,41 @@ it("counts bug reports and support posts apart from user feedback", async () => 
   ).toBeNull();
 });
 
+it("grades a rechecked app on 40 reports in total, unless one source sways it", async () => {
+  const { benchmarkFeedback } = await import("./store-community-data");
+  type Counts = [number, number, number];
+  const grade = (rechecked: boolean, ...counts: Counts[]) =>
+    benchmarkFeedback(
+      counts.map((item, i) => ({
+        label: "Source " + i,
+        counts: item,
+        rechecked,
+      })),
+    );
+  expect(grade(true, [15, 4, 1], [16, 2, 2])).toEqual({ total: 40, score: 85 });
+  expect(grade(true, [15, 4, 1], [16, 2, 1])).toMatchObject({
+    score: null,
+    gap: "few",
+  });
+  // Without the first source an A falls to a C, which is two letters.
+  expect(grade(true, [90, 0, 0], [5, 0, 5])).toMatchObject({
+    score: null,
+    gap: "split",
+  });
+  // One letter apart is close enough, and a single source has nothing to leave out.
+  expect(grade(true, [80, 0, 20], [6, 0, 4]).score).toBeCloseTo(78.2, 1);
+  expect(grade(true, [30, 5, 5]).score).toBeCloseTo(81.25);
+  // An app that hasn’t been rechecked can’t gain a letter under the new rule.
+  expect(grade(false, [15, 4, 1], [16, 2, 2])).toMatchObject({
+    score: null,
+    gap: "checking",
+  });
+  expect(grade(false, [30, 5, 5], [0, 0, 39])).toEqual({
+    total: 40,
+    score: 81,
+  });
+});
+
 it("names phone app reviews for what they are and holds unchecked letters", async () => {
   const { currentReports, feedbackSummary, benchmarkFeedback } =
     await import("./store-community-data");
@@ -194,10 +229,26 @@ it("names phone app reviews for what they are and holds unchecked letters", asyn
   expect(feedbackSummary(reports("Google Sheets")).plus).toBe(
     "plus 57 App Store reviews of the iPhone and iPad app, which we don’t score",
   );
-  expect(benchmarkFeedback(reports("Google Sheets").sources).score).toBe(48);
-  const held = reports("Photoshop");
-  expect(benchmarkFeedback(held.sources).score).toBeNull();
+  // oracle-change: Google Sheets has been rechecked and has new counts.
+  expect(benchmarkFeedback(reports("Google Sheets").sources).score).toBeCloseTo(
+    49.2,
+    1,
+  );
+  // oracle-change: Photoshop has been rechecked. Todoist hasn’t.
+  const held = reports("Todoist");
+  expect(benchmarkFeedback(held.sources)).toMatchObject({
+    score: null,
+    gap: "checking",
+  });
   expect(feedbackSummary(held).counts).toBeDefined();
+  // Every report about GenOffice Docs is a bug report, so nothing is left to count.
+  const none = reports("GenOffice Docs");
+  expect(benchmarkFeedback(none.sources)).toEqual({
+    total: 0,
+    score: null,
+    gap: "few",
+  });
+  expect(feedbackSummary(none).plus).toContain("46 bug reports on GitHub");
 });
 
 it("links the feedback method once, below the last product", async () => {
@@ -307,6 +358,84 @@ it("shows the three-trial M2 edit medians separately from M4 saves", async () =>
   expect(
     view.getByText(/paired screenshots and edit timings/).getAttribute("href"),
   ).toContain("/editors/m2/README.md");
+});
+
+it("lists the apps in the section menu and marks the one being read", async () => {
+  const { SectionNav } = await import("./store-guide-parts");
+  const hide = vi.fn();
+  Object.assign(HTMLElement.prototype, { hidePopover: hide });
+  const app = (name: string, overall: number | null, href?: string) => ({
+    name,
+    overall,
+    href,
+    icon: null,
+  });
+  const view = render(
+    <>
+      <SectionNav
+        sections={{ interface: true, matrix: true, reports: true }}
+        apps={[
+          app("Excel", null, "#option-original"),
+          app("GridCraft", 91, "#option-gridcraft"),
+          app("Unlisted", null),
+        ]}
+      />
+      <section id="interface">
+        <section id="option-original">
+          <span id="reports" />
+        </section>
+        <section id="option-gridcraft" />
+      </section>
+      <section id="matrix" />
+    </>,
+  );
+  const tops = { "option-gridcraft": 500, matrix: 900 };
+  for (const id of ["option-gridcraft", "matrix"] as const) {
+    const target = view.container.querySelector("#" + id);
+    ok(target);
+    target.getBoundingClientRect = () => new DOMRect(0, tops[id], 0, 0);
+  }
+  const menu = view.container.querySelector("[popover]");
+  ok(menu);
+  const links = [...menu.querySelectorAll("a")];
+  const current = () =>
+    links.find((link) => link.hasAttribute("aria-current"))?.textContent;
+  const button = view.getByRole("button", { name: /^Apps/ });
+  const icons = () =>
+    [...button.querySelectorAll<HTMLElement>("[aria-hidden] > span")].map(
+      (icon) => icon.style.opacity,
+    );
+  const picker = view.getByRole("combobox") as HTMLSelectElement;
+  expect(links.map((link) => link.textContent)).toEqual([
+    "Excel",
+    "GridCraftA91",
+  ]);
+  // User feedback starts inside the original's section, which is still the apps.
+  fireEvent.scroll(window);
+  expect(button.getAttribute("aria-current")).toBe("location");
+  expect(current()).toBe("Excel");
+  expect(button.textContent).toBe("Apps: Excel");
+  expect(icons()).toEqual(["1", "0"]);
+  expect(picker.value).toBe("option-original");
+  tops["option-gridcraft"] = 128;
+  fireEvent.scroll(window);
+  expect(current()).toBe("GridCraftA91");
+  expect(button.textContent).toBe("Apps: GridCraft");
+  expect(icons()).toEqual(["0", "1"]);
+  expect(picker.value).toBe("option-gridcraft");
+  tops.matrix = 128;
+  fireEvent.scroll(window);
+  expect(button.hasAttribute("aria-current")).toBe(false);
+  expect(button.textContent).toBe("Apps");
+  expect(icons()).toEqual(["1", "1"]);
+  expect(picker.value).toBe("matrix");
+  const href = window.location.href;
+  try {
+    links.at(1)?.click();
+    expect(hide).toHaveBeenCalledOnce();
+  } finally {
+    window.history.replaceState(null, "", href);
+  }
 });
 
 it("tracks the current section while reading a comparison", async () => {
@@ -522,6 +651,11 @@ it.each(["lightroom", "illustrator", "tldraw"])(
     const view = render(<ComparisonQuestions slug={slug} />);
     // oracle-change: Each of these guides has five sourced questions.
     expect(view.container.querySelectorAll("details")).toHaveLength(5);
+    // Two columns, so an open answer only moves the questions under it.
+    const columns = [
+      ...view.container.querySelectorAll("#questions > div > div"),
+    ].map((column) => column.querySelectorAll("details").length);
+    expect(columns).toEqual([3, 2]);
     expect(view.container.querySelector("details[open]")).toBeNull();
   },
 );
@@ -633,16 +767,16 @@ it("keeps extra Word checks in the same expandable matrix without a differences 
     );
   expect(visible()).toHaveLength(7);
   const toggle = view.getByRole("button", {
-    name: "Show all 19 features · 12 more",
+    // oracle-change: The checked Word guide compares 24 features.
+    name: "Show all 24 features · 17 more",
   });
   fireEvent.click(toggle);
-  expect(visible()).toHaveLength(19);
+  expect(visible()).toHaveLength(24);
   expect(toggle.getAttribute("aria-expanded")).toBe("true");
-  expect(
-    visible().some((cell) =>
-      cell.parentElement?.id.startsWith("matrix-extra-"),
-    ),
-  ).toBe(true);
+  // oracle-change: The checked Word guide lists every feature itself, so no rows come from the extra checks.
+  expect(visible().map((cell) => cell.parentElement?.id)).toEqual(
+    grid.rows.map(({ id }) => "matrix-" + id),
+  );
   fireEvent.click(toggle);
   expect(visible()).toHaveLength(7);
   // oracle-change: All comparisons keep the full feature set and retire the differences filter.

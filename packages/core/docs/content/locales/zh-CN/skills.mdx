@@ -1,0 +1,34 @@
+---
+title: "编码智能体的技能"
+description: "安装这些技能后，Claude Code、Codex 或其他编码智能体就能下载开源应用、添加模组并运行你自己的副本。"
+---
+
+# 编码智能体的技能
+
+这些技能教你的编码智能体下载开源应用、用模组修改它，并运行你自己的副本。你在聊天中提出要求，智能体完成各个步骤。
+
+## 设置 Agent Skills {#skills}
+
+在项目中运行一次以下命令，并选择你的编程智能体。
+
+```bash
+npx an-mod skills install
+```
+
+在聊天中输入以下任一命令。智能体会下载指定版本，在单独的 Git 分支上应用模组并启动应用。请只运行你信任的代码。
+
+```text
+/an-mod t3-code simple-sidebar
+/an-mod opencode opencode-diff-bookmarks
+```
+
+## 其他技能 {#other-skills}
+
+| 在聊天中尝试                                                       | 智能体的操作                                                 |
+| ------------------------------------------------------------------ | ------------------------------------------------------------ |
+| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | 准备可编辑的 Excalidraw 副本并显示其路径。                   |
+| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | 查找 Paste table 并检查是否提供源码补丁。                    |
+| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | 在单独的分支上应用补丁并显示差异。                           |
+| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | 将更改打包为 `my-mod` 并预览发布位置。推送前需要你明确授权。 |
+
+每项技能都使用 [Mod CLI](/docs/mod-cli/)。你也可以自己运行这些命令。

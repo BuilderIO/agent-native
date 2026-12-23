@@ -25,6 +25,12 @@ time from the command menu (Cmd+K → "What's new").
 
 - Inside Agent-Native Desktop, Slides leaves chat to the Desktop sidebar: the full-page chat, the Open chat pill and the open-agent-only toolbar button no longer appear.
 
+## 2026-12-09
+
+### Fixed
+
+- The Google sign-in button now shows a loading spinner while sign-in is starting.
+
 ## 2026-11-29
 
 ### Fixed
@@ -63,6 +69,7 @@ time from the command menu (Cmd+K → "What's new").
 
 ### Fixed
 
+- PowerPoint references retain supported vector shapes and their placement when creating a deck.
 - Slide edits no longer reject empty regex flags when unused fields are padded.
 
 ## 2026-11-13
@@ -1461,23 +1468,5 @@ time from the command menu (Cmd+K → "What's new").
 ### Added
 
 - New Agent page: see and manage your agent's context, files, connections, jobs, and external access in one place
-
-## 2026-07-11
-
-### Added
-
-- The assistant can now resolve, reopen, and delete slide comments
-
-### Improved
-
-- Comment pins now clear with a faster, smoother confirmation after they are sent.
-- Comments now update from live collaboration events without continuous background requests
-- Editor toggles and toolbar menus now animate smoothly
-- Viewing slides no longer loads every deck's full contents in the background
-
-### Fixed
-
-- Comment load failures now show a retry action instead of saying there are no comments.
-- Deck and design system load failures now show a retry action instead of an empty collection.
 
 For the full list of updates, see the [changelog folder](./changelog/).

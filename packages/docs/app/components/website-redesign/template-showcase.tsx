@@ -199,7 +199,7 @@ export function TemplateShowcase() {
                   variant="secondary"
                   icon={null}
                   compact
-                  href={sitePathForLocale("/docs", locale)}
+                  href={sitePathForLocale("/docs/getting-started", locale)}
                   className="uppercase"
                   onClick={() => sendAhrefsEvent("read_docs_click")}
                 >

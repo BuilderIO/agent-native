@@ -2,7 +2,7 @@
 // in pnpm's node_modules. Logic is correct; types just don't unify across instances.
 import crypto from "node:crypto";
 
-import { ActionContractError } from "@agent-native/core";
+import { ActionContractError, runActionCleanup } from "@agent-native/core";
 import {
   parseIconValue,
   serializeIconValue,
@@ -433,15 +433,17 @@ async function tryClaimSyncLink(
 async function releaseSyncLink(documentId: string, owner: string) {
   const db = getDb();
   try {
-    await db
-      .update(schema.documentSyncLinks)
-      .set({ syncClaimedAt: null })
-      .where(
-        and(
-          eq(schema.documentSyncLinks.documentId, documentId),
-          eq(schema.documentSyncLinks.ownerEmail, owner),
-        ),
-      );
+    await runActionCleanup(async () => {
+      await db
+        .update(schema.documentSyncLinks)
+        .set({ syncClaimedAt: null })
+        .where(
+          and(
+            eq(schema.documentSyncLinks.documentId, documentId),
+            eq(schema.documentSyncLinks.ownerEmail, owner),
+          ),
+        );
+    });
   } catch {
     // Best-effort — an unreleased stale claim self-heals after
     // SYNC_CLAIM_STALE_MS.

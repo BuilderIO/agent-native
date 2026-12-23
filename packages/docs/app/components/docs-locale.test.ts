@@ -18,8 +18,10 @@ describe("docsPathForSlug", () => {
     expect(docsPathForSlug("actions-overview")).toBe("/docs/actions-overview/");
   });
 
-  it("emits the docs root for getting-started rather than a slug path", () => {
-    expect(docsPathForSlug("getting-started")).toBe("/docs/");
+  it("emits the docs root for the start page rather than a slug path", () => {
+    // oracle-change: /docs/ is the start page; Getting Started has its own address.
+    expect(docsPathForSlug("index")).toBe("/docs/");
+    expect(docsPathForSlug("getting-started")).toBe("/docs/getting-started/");
   });
 
   it("lowercases the locale segment for a non-default locale", () => {
@@ -28,8 +30,8 @@ describe("docsPathForSlug", () => {
     );
   });
 
-  it("emits the localized docs root for getting-started", () => {
-    expect(docsPathForSlug("getting-started", "es-ES")).toBe("/es-es/docs/");
+  it("emits the localized docs root for the start page", () => {
+    expect(docsPathForSlug("index", "es-ES")).toBe("/es-es/docs/");
   });
 
   it.each(DOCS_LOCALES)(
@@ -256,9 +258,9 @@ describe("inbound path reading", () => {
   });
 
   it.each(["/docs", "/docs/", "/es-es/docs/"])(
-    "resolves %s to getting-started",
+    "resolves %s to the start page",
     (pathname) => {
-      expect(docsSlugFromPathname(pathname)).toBe("getting-started");
+      expect(docsSlugFromPathname(pathname)).toBe("index");
     },
   );
 });

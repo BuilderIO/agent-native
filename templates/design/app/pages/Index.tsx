@@ -69,6 +69,7 @@ import type { DesignBrief } from "@shared/design-briefs";
 import { designTemplateRetryKey } from "@shared/design-template-retry";
 import { FULL_APP_BUILDING_LAB } from "@shared/labs";
 import { derivePromptTitle } from "@shared/prompt-title";
+import { MAX_TEMPLATE_PROMPT_CHARS } from "@shared/template-prompt";
 import { IconChecks } from "@tabler/icons-react";
 import { useMutationState, useQueryClient } from "@tanstack/react-query";
 import { nanoid } from "nanoid";

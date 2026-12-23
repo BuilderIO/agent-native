@@ -564,6 +564,16 @@
     "note": "Modify the whiteboard interface in the tldraw.com client and test it locally with the sync service.",
     "url": "https://github.com/tldraw/tldraw/tree/main/apps/dotcom"
   },
+  "LibreOffice Calc": {
+    "level": "source",
+    "note": "LibreOffice is open source. You can also install extensions from its site or write your own macros.",
+    "url": "https://extensions.libreoffice.org/"
+  },
+  "GenOffice Sheets": {
+    "level": "source",
+    "note": "GenOffice is open source, so you can change the code.",
+    "url": "https://github.com/genspark-ai/genoffice"
+  },
   "AFFiNE": {
     "level": "source",
     "note": "Edit the MIT-licensed community edition to change how pages and whiteboards work, then host your own build.",
@@ -573,5 +583,20 @@
     "level": "source",
     "note": "Edit the web app or the server to change how tasks and projects behave, then host your own build.",
     "url": "https://github.com/go-vikunja/vikunja"
+  },
+  "LibreOffice Writer": {
+    "level": "source",
+    "note": "LibreOffice is open source. You can also install extensions from its site or write your own macros.",
+    "url": "https://extensions.libreoffice.org/"
+  },
+  "ONLYOFFICE Document Editor": {
+    "level": "source",
+    "note": "ONLYOFFICE is open source, so you can change the code.",
+    "url": "https://github.com/ONLYOFFICE/DesktopEditors"
+  },
+  "GenOffice Docs": {
+    "level": "source",
+    "note": "GenOffice is open source, so you can change the code.",
+    "url": "https://github.com/genspark-ai/genoffice"
   }
 }

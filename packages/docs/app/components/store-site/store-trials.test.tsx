@@ -11,8 +11,6 @@ afterEach(cleanup);
 
 // Serve the real sample file, not the thumbnail or a missing public asset.
 it.each([
-  // oracle-change: Readers now use a real DOCX to test tracked table edits.
-  ["word", "DOCX", "PK\x03\x04"],
   ["photoshop", "PSD", "8BPS"],
   ["illustrator", "SVG", "<svg "],
 ])("offers a usable %s practice file", (slug, format, signature) => {
@@ -27,29 +25,11 @@ it.each([
   ).toBeGreaterThan(0);
 });
 
-it("leaves the old exercise off a guide with its own page file", () => {
-  // oracle-change: The checked Acrobat guide replaced the scan exercise and its two practice PDFs.
-  const { container } = render(<StoreTrial slug="acrobat" />);
-  expect(container.innerHTML).toBe("");
-});
-
-it.each(["lightroom"])(
-  "shows a concrete %s exercise with its own product capture",
+// oracle-change: The checked Acrobat, Word and Lightroom guides replaced their old exercises and practice files.
+it.each(["acrobat", "word", "lightroom"])(
+  "leaves the old exercise off the %s guide, which has its own page file",
   (slug) => {
-    render(<StoreTrial slug={slug} />);
-    const src = screen.getByRole("img").getAttribute("src");
-    // oracle-change: The exercise now uses a guest capture and both original photos.
-    expect(src).toBe("/store-preview/samples/lightcraft-compare.png");
-    for (const frame of ["Upright shot", "Angled shot"]) {
-      const link = screen.getByRole("link", { name: new RegExp(frame) });
-      expect(link.hasAttribute("download")).toBe(true);
-      const file = readFileSync(
-        resolve("public", "." + link.getAttribute("href")),
-      );
-      expect(file.readUInt16BE(0)).toBe(0xffd8);
-    }
-    expect(readFileSync(resolve("public", "." + src)).length).toBeGreaterThan(
-      0,
-    );
+    const { container } = render(<StoreTrial slug={slug} />);
+    expect(container.innerHTML).toBe("");
   },
 );

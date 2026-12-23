@@ -36,6 +36,17 @@ describe("a file with no typed request, for a host that extracts uploads", () =>
     });
   });
 
+  it.each(["", "application/octet-stream"])(
+    "treats a lone image of type %o as an image",
+    async (type) => {
+      const file = new File(["pixels"], "photo.PNG", { type });
+      await expect(submit(file, "")).resolves.toEqual({
+        text: "",
+        files: [file],
+      });
+    },
+  );
+
   it("leaves typed text as the whole request", async () => {
     const file = new File(["Pasted notes"], "brief.pdf", {
       type: "application/pdf",
