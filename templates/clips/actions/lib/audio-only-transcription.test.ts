@@ -126,6 +126,34 @@ describe("audio-only transcription media", () => {
     expect(await readFile(input)).toEqual(Buffer.from(bytes));
   });
 
+  it("logs the exit code without the input path or encoder output", async () => {
+    const input = join(dir, "invalid-media.mp4");
+    await writeFile(input, "invalid video");
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      await expect(
+        extractAudioOnlyWithFfmpeg({
+          source: { kind: "file", path: input },
+          timeoutMs: 30_000,
+        }),
+      ).rejects.toMatchObject({
+        code: "EXTRACTION_FAILED",
+        message: expect.not.stringMatching(/ffmpeg|invalid-media/i),
+      });
+      expect(warn.mock.calls).toEqual([
+        [
+          "[clips] Audio extraction failed",
+          {
+            code: "EXTRACTION_FAILED",
+            message: expect.stringMatching(/^ffmpeg exited with code \d+$/),
+          },
+        ],
+      ]);
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
   it("always re-encodes to mono 16 kHz AAC, even from stereo 44.1 kHz input", async () => {
     const input = join(dir, "stereo.wav");
     await writeFile(

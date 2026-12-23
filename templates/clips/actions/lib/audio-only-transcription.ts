@@ -453,7 +453,19 @@ export async function extractAudioOnlyWithFfmpeg({
     };
   } catch (err) {
     if (err instanceof AudioOnlyExtractionError) throw err;
-    throw mapFfmpegError(err);
+    const failure = mapFfmpegError(err);
+    if (failure.code === "EXTRACTION_FAILED") {
+      // stderr and spawn errors can contain local paths or signed media URLs.
+      const summary =
+        err instanceof FfmpegRunError
+          ? err.message.match(/^ffmpeg exited with code (?:-?\d+|null)$/)?.[0]
+          : undefined;
+      console.warn("[clips] Audio extraction failed", {
+        code: failure.code,
+        message: summary ?? "Audio processing failed",
+      });
+    }
+    throw failure;
   } finally {
     await rm(dir, { recursive: true, force: true }).catch(() => {});
   }
