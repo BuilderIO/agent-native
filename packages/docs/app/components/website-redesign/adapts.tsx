@@ -12,7 +12,6 @@ const block = {
   className: "fill-[var(--b-bg-prominent)]",
 };
 
-/* The same small app each time, with one part changed in the accent color. */
 function AppSketch({
   accent,
   outline,

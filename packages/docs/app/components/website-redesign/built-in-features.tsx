@@ -41,8 +41,6 @@ const PILLARS: Pillar[] = [
   { id: "sharing" },
 ];
 
-/* The drawings are hidden below three columns, so a tall illustrated cell never
-   sits beside a short one. */
 function PillarArt({ pillar }: { pillar: Pillar }) {
   if (!pillar.darkImage || !pillar.lightImage) return null;
   const image = {

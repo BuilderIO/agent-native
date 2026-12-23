@@ -291,10 +291,6 @@ export function WorksWithStack() {
               aria-label={logo.label}
               role="img"
             >
-              {/* The per-logo multipliers were tuned by eye against the mobile
-                  6-column layout, so the scale only applies there — the
-                  9-column desktop grid needs the shared cap but not this
-                  additional per-mark nudging. */}
               <div
                 className="flex items-center justify-center mobile:scale-[var(--logo-scale,1)]"
                 style={{ "--logo-scale": logo.scale ?? 1 } as CSSProperties}

@@ -1,9 +1,5 @@
 import { Children, type ReactNode } from "react";
 
-/* Dividers are a 1px gap over the border color, with each cell painting the
-   page background on top, so a line only shows between cells that end up side
-   by side at any column count. An odd count leaves a gap in the two-column
-   layout, which the spacer fills. */
 export function FeatureGrid({ children }: { children: ReactNode }) {
   return (
     <div className="grid grid-cols-3 gap-px border border-b-0 border-solid border-[var(--b-border-subtle)] bg-[var(--b-border-subtle)] mobile:grid-cols-2 narrow:grid-cols-1">

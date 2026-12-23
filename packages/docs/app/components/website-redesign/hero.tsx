@@ -9,9 +9,6 @@ export function Hero() {
 
   return (
     <PageSection>
-      {/* No top border on the GridInner below: the sticky SiteHeader already
-          draws the border directly above this section, so a second one would
-          double the line. */}
       <GridInner className="flex flex-col items-center gap-[var(--spacing-10)] px-[var(--spacing-10)] py-[var(--spacing-24)] mobile:px-[var(--spacing-6)] mobile:py-[var(--spacing-16)]">
         <div className="flex w-full flex-col items-center gap-[var(--b-hero-inner-gap)]">
           <h1 className="m-0 max-w-[16em] text-balance text-center font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-heading-1)] font-medium leading-[1.05] tracking-[-0.03em] text-[var(--b-text-primary)]">
