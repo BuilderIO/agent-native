@@ -70,24 +70,47 @@ type Measurement = Trial["runs"][number]["tasks"][number];
 
 /** A wait shorter than this, in every app, is too quick to show or grade. */
 const quickMs = 1000;
+
+/** How many rounds the longest series has, so each can be left out in turn. */
+const roundCount = (series: readonly number[][]) =>
+  Math.max(0, ...series.map((ms) => ms.length));
+/** The same series without one round. A median needs two, so shorter ones stay. */
+const withoutRound = (series: readonly number[][], left: number) =>
+  series.map((ms) =>
+    ms.length < 3 ? ms : ms.filter((_, round) => round !== left),
+  );
+
 /** The extra wait an app gets full credit for, for each action. */
 const allowanceMs = 100;
 
+/** Whether a task takes at least one app a second, whichever round we leave out. */
+function slowEnough(series: readonly number[][]) {
+  const reaches = (rounds: readonly number[][]) =>
+    rounds.some((ms) => medianMs(ms) >= quickMs);
+  return (
+    reaches(series) &&
+    Array.from({ length: roundCount(series) }).every((_, left) =>
+      reaches(withoutRound(series, left)),
+    )
+  );
+}
+
 /**
- * Leaves out the tasks that take every app less than a second. It’s undefined
- * when that was every task, so a page has nothing left to show.
+ * Leaves out the tasks that take every app less than a second, or that would if
+ * we dropped one round. It’s undefined when that was every task, so a page has
+ * nothing left to show.
  */
 export function withoutQuickTasks(trial: Trial): Trial | undefined {
   if (!hasGuideTimings(trial)) return trial;
-  const slow = new Set(
-    trial.runs.flatMap(({ tasks }) =>
-      tasks
-        .filter((entry) => validSeries(entry) && medianMs(entry.ms) >= quickMs)
-        .map(({ task }) => task.trim()),
-    ),
-  );
+  const all = trial.runs.flatMap(({ tasks }) => tasks.filter(validSeries));
   const runs = trial.runs.flatMap((run) => {
-    const tasks = run.tasks.filter(({ task }) => slow.has(task.trim()));
+    const tasks = run.tasks.filter(({ task }) =>
+      slowEnough(
+        all
+          .filter((entry) => entry.task.trim() === task.trim())
+          .map(({ ms }) => ms),
+      ),
+    );
     return tasks.length ? [{ ...run, tasks }] : [];
   });
   return runs.length ? { ...trial, runs } : undefined;
@@ -189,6 +212,9 @@ export function speedRatios(
   );
 }
 
+// Drops the last few digits, so a score of exactly 88 isn’t 87.99999999999999.
+const scoreFor = (ratio: number) => Number((100 / ratio).toFixed(11));
+
 /** Points either side of a letter’s cutoff where we check every round’s effect. */
 const closeCall = 2;
 
@@ -209,30 +235,26 @@ export function speedScores(
 ): (SpeedScore | null)[] {
   if (!trial || trial.unranked) return names.map(() => null);
   const rows = gradedTasks(names, trial, extras);
-  const longest = Math.max(
-    0,
-    ...rows.flatMap(({ rounds }) => rounds.map((ms) => ms.length)),
-  );
-  const checks = Array.from({ length: longest }, (_, left) =>
-    ratiosFor(
-      names,
-      rows.map((row) => ({
-        ...row,
-        values: row.rounds.map((ms) =>
-          medianMs(ms.filter((_, round) => round !== left)),
-        ),
-      })),
-    ),
+  const checks = Array.from(
+    { length: roundCount(rows.flatMap(({ rounds }) => rounds)) },
+    (_, left) =>
+      ratiosFor(
+        names,
+        rows.map((row) => ({
+          ...row,
+          values: withoutRound(row.rounds, left).map(medianMs),
+        })),
+      ),
   );
   return ratiosFor(names, rows).map((ratio, i) => {
     if (ratio === null) return null;
-    const score = 100 / ratio;
+    const score = scoreFor(ratio);
     const near = letterCutoffs.some(
       (cutoff) => Math.abs(score - cutoff) <= closeCall,
     );
     const without = checks.flatMap((ratios) => {
       const other = ratios.at(i);
-      return other ? [100 / other] : [];
+      return other ? [scoreFor(other)] : [];
     });
     return near &&
       without.some((other) => letterGrade(other) !== letterGrade(score))
