@@ -16,7 +16,7 @@ import {
 } from "./store-mod-details";
 import { modExample } from "./store-mod-examples";
 import { ModPromoGrid, ModsBrowser } from "./store-mods";
-import { modPicture, mods } from "./store-mods-data";
+import { modPicture, mods, modVideo } from "./store-mods-data";
 import { StoreVideo } from "./store-video";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
@@ -51,9 +51,10 @@ it.each(mods.filter(hasModDetail))(
       </MemoryRouter>,
     );
     const heroes = container.querySelectorAll('article a img[loading="eager"]');
-    // oracle-change: Merge shades keeps the instructions without a gallery.
+    // oracle-change: Merge shades keeps the instructions without a gallery, and
+    // a clip that plays alone takes the place of the before and after pair.
     const bare = mod.id === "svgedit-merge-shades";
-    const pictures = modDetail(mod)?.before ? 2 : 1;
+    const pictures = !modVideo(mod)?.alone && modDetail(mod)?.before ? 2 : 1;
     expect(heroes).toHaveLength(bare ? 0 : pictures);
     expect(
       screen.queryAllByText(/Choose Merge shades from the SVG-Edit menu/),
@@ -315,8 +316,29 @@ it("frames feature close-ups within the original Store captures", () => {
   }
 });
 
+it("plays the Color vision clip alone over its finished result", () => {
+  const mod = findMod("figcraft-simulate-colorblindness");
+  const detail = modDetail(mod);
+  const clip = modVideo(mod);
+  if (!detail || !("id" in detail) || !detail.before || !clip?.alone)
+    throw new Error(mod.id);
+  const { container } = render(
+    <MemoryRouter>
+      <StoreModDetail mod={mod} />
+    </MemoryRouter>,
+  );
+  expect(container.querySelectorAll("article video")).toHaveLength(1);
+  expect(container.querySelector("figcaption")).toBeNull();
+  for (const frame of [detail.before, detail])
+    expect(
+      container.querySelector(`img[src="${frame.screenshot}"]`),
+    ).toBeNull();
+  const still = screen.getByAltText(clip.alone.alt);
+  expect(still.getAttribute("src")).toBe(clip.alone.poster);
+  expect(still.getAttribute("loading")).toBe("eager");
+});
+
 it.each([
-  "figcraft-simulate-colorblindness",
   "openpencil-simulate-colorblindness",
   "ghostty-toggle-tabs",
   "univer-match-names",

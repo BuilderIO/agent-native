@@ -20,7 +20,7 @@ it("finds the file behind every Store clip", () => {
   const files = [
     ...mods.flatMap((mod) => {
       const clip = modVideo(mod);
-      return clip ? [clip.src, ...(clip.poster ? [clip.poster] : [])] : [];
+      return clip ? [clip.src, ...(clip.alone ? [clip.alone.poster] : [])] : [];
     }),
     ...apps.flatMap((app) => {
       const clip = appClip(app);
