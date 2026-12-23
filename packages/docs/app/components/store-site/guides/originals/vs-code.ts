@@ -5,12 +5,26 @@ export const vsCode: OriginalGuide = {
   slug: "vs-code",
   name: "VS Code",
   icon: "/store-preview/brands/vs-code.png",
+  window: {
+    src: "/store-preview/guides/zed-review/c-vs-main.webp",
+    width: 1760,
+    height: 1100,
+    alt: "VS Code with the scheduling project on the left and round-robin.ts open on the right",
+  },
   slides: [
+    {
+      src: "/store-preview/guides/zed-review/c-vs-main.webp",
+      width: 1760,
+      height: 1100,
+      alt: "The scheduling project and round-robin.ts in VS Code",
+      caption:
+        "VS Code marks changed lines beside the code and modified files in the file tree.",
+    },
     {
       src: "/store-preview/guides/vs-code/d-vs-main.webp",
       alt: "VS Code with a project open.",
       caption:
-        "The layout everyone else gets compared with. Icons down the left, tabs on top.",
+        "VS Code puts the file tree on the left and open files in tabs above the code.",
     },
     {
       src: "/store-preview/guides/vs-code/d-vs-git.webp",
@@ -20,7 +34,8 @@ export const vsCode: OriginalGuide = {
     {
       src: "/store-preview/guides/vs-code/d-vs-debug.webp",
       alt: "Debugging in VS Code.",
-      caption: "Pause on any line and step through the program from there.",
+      caption:
+        "The yellow line shows where the program paused. The call stack is on the left.",
     },
     {
       src: "/store-preview/guides/vs-code/d-vs-term.webp",
@@ -43,17 +58,12 @@ export const vsCode: OriginalGuide = {
       kind: "images",
       id: "merge-conflicts",
       heading: "Merge conflicts",
-      body: "VS Code: Both versions on top, the result underneath. VS Code (OSS): The same merge editor as VS Code. Zed: Pick a side right in the file.",
+      body: "VS Code shows both versions above the result. Zed lets you pick a side in the file.",
       images: [
         {
           label: "VS Code",
           src: "/store-preview/guides/vs-code/d-vs-merge.webp",
           alt: "Merge editor in VS Code.",
-        },
-        {
-          label: "VS Code (OSS)",
-          src: "/store-preview/guides/vs-code/d-oss-three.webp",
-          alt: "Merge editor in VS Code (OSS).",
         },
         {
           label: "Zed",
@@ -67,17 +77,12 @@ export const vsCode: OriginalGuide = {
       kind: "images",
       id: "git",
       heading: "Git",
-      body: "VS Code: Old and new code, side by side. VS Code (OSS): The same view as VS Code. Zed: Old and new code, side by side.",
+      body: "VS Code shows one file’s changes. Zed stacks the README above the TypeScript file, with old and new lines side by side in each.",
       images: [
         {
           label: "VS Code",
           src: "/store-preview/guides/vs-code/d-vs-git.webp",
           alt: "Reviewing changes in VS Code.",
-        },
-        {
-          label: "VS Code (OSS)",
-          src: "/store-preview/guides/vs-code/d-oss-git.webp",
-          alt: "Reviewing changes in VS Code (OSS).",
         },
         {
           label: "Zed",
@@ -91,17 +96,12 @@ export const vsCode: OriginalGuide = {
       kind: "images",
       id: "debugging",
       heading: "Debugging",
-      body: "VS Code: The paused line is highlighted, with the call stack on the left. VS Code (OSS): The same debugger, in a browser. Zed: The paused line is highlighted, with the call stack underneath.",
+      body: "VS Code puts the call stack on the left. Zed puts it below the paused line.",
       images: [
         {
           label: "VS Code",
           src: "/store-preview/guides/vs-code/d-vs-debug.webp",
           alt: "Debugging in VS Code.",
-        },
-        {
-          label: "VS Code (OSS)",
-          src: "/store-preview/guides/vs-code/d-oss-debug.webp",
-          alt: "Debugging in VS Code (OSS).",
         },
         {
           label: "Zed",
@@ -115,17 +115,12 @@ export const vsCode: OriginalGuide = {
       kind: "images",
       id: "terminal",
       heading: "Terminal",
-      body: "VS Code: Along the bottom, under your code. VS Code (OSS): Runs on the machine that hosts it. Zed: Docked under the file you’re working on.",
+      body: "VS Code and Zed both show a terminal below the code.",
       images: [
         {
           label: "VS Code",
           src: "/store-preview/guides/vs-code/d-vs-term.webp",
           alt: "Terminal in VS Code.",
-        },
-        {
-          label: "VS Code (OSS)",
-          src: "/store-preview/guides/vs-code/d-oss-term.webp",
-          alt: "Terminal in VS Code (OSS).",
         },
         {
           label: "Zed",
@@ -139,17 +134,12 @@ export const vsCode: OriginalGuide = {
       kind: "images",
       id: "finding-files",
       heading: "Finding files",
-      body: "VS Code: Type part of a name and jump straight there. VS Code (OSS): The same shortcut and the same list. Zed: Type part of a name here too.",
+      body: "Type part of a filename in VS Code or Zed to see matching files.",
       images: [
         {
           label: "VS Code",
           src: "/store-preview/guides/vs-code/d-vs-find.webp",
           alt: "Finding a file in VS Code.",
-        },
-        {
-          label: "VS Code (OSS)",
-          src: "/store-preview/guides/vs-code/d-oss-find.webp",
-          alt: "Finding a file in VS Code (OSS).",
         },
         {
           label: "Zed",
@@ -163,17 +153,12 @@ export const vsCode: OriginalGuide = {
       kind: "images",
       id: "side-by-side-files",
       heading: "Side-by-side files",
-      body: "VS Code: Split as often as you like. VS Code (OSS): Works the same way here. Zed: Each side keeps its own tabs.",
+      body: "VS Code and Zed both keep separate tabs on each side of a split window.",
       images: [
         {
           label: "VS Code",
           src: "/store-preview/guides/vs-code/d-vs-side.webp",
           alt: "Split panes in VS Code.",
-        },
-        {
-          label: "VS Code (OSS)",
-          src: "/store-preview/guides/vs-code/d-oss-side.webp",
-          alt: "Split panes in VS Code (OSS).",
         },
         {
           label: "Zed",

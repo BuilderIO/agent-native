@@ -26,14 +26,31 @@
       "PdfCraft": 35
     }
   },
+  "powerpoint": {
+    "label": "PowerPoint files",
+    "total": 1,
+    "passed": {
+      "Open Slide": 0
+    },
+    "instead": {
+      "Open Slide": "No way to open PowerPoint files"
+    }
+  },
+  "pitch": {
+    "label": "PowerPoint files",
+    "total": 1,
+    "passed": {
+      "Open Slide": 0
+    },
+    "instead": {
+      "Open Slide": "No way to open PowerPoint files"
+    }
+  },
   "tldraw": {
     "label": "Boards that stayed editable",
     "total": 20,
     "passed": {
       "Excalidraw": 0
-    },
-    "notes": {
-      "Excalidraw": "We copied 20 tldraw boards and pasted them into Excalidraw. Only the words came across. The boxes and arrows were gone on every board."
     }
   }
 }
