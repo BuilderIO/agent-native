@@ -1,0 +1,575 @@
+diff --git a/src/vs/workbench/contrib/chat/browser/actions/chatExecuteActions.ts b/src/vs/workbench/contrib/chat/browser/actions/chatExecuteActions.ts
+index 8059ba8fec2e4e2cecd7ef43ef8f87bfaf841dd4..ce5919cb05c4f93e7cb110264e23193d29c4469a 100644
+--- a/src/vs/workbench/contrib/chat/browser/actions/chatExecuteActions.ts
++++ b/src/vs/workbench/contrib/chat/browser/actions/chatExecuteActions.ts
+@@ -5,7 +5,7 @@
+ 
+ import { Codicon } from '../../../../../base/common/codicons.js';
+ import { KeyCode, KeyMod } from '../../../../../base/common/keyCodes.js';
+-import { DisposableStore, IDisposable, MutableDisposable } from '../../../../../base/common/lifecycle.js';
++import { DisposableStore } from '../../../../../base/common/lifecycle.js';
+ import { MarshalledId } from '../../../../../base/common/marshallingIds.js';
+ import { basename } from '../../../../../base/common/resources.js';
+ import { ThemeIcon } from '../../../../../base/common/themables.js';
+@@ -73,15 +73,6 @@ export function createChatInputToolbarContext(widget: IChatWidget): IChatExecute
+ 
+ abstract class SubmitAction extends Action2 {
+ 	async run(accessor: ServicesAccessor, ...args: unknown[]) {
+-		const sending = new MutableDisposable();
+-		try {
+-			await this.submit(accessor, sending, args);
+-		} finally {
+-			sending.dispose();
+-		}
+-	}
+-
+-	private async submit(accessor: ServicesAccessor, sending: MutableDisposable<IDisposable>, args: unknown[]) {
+ 		const context = args[0] as IChatExecuteActionContext | undefined;
+ 		const telemetryService = accessor.get(ITelemetryService);
+ 		const widgetService = accessor.get(IChatWidgetService);
+@@ -98,8 +89,6 @@ abstract class SubmitAction extends Action2 {
+ 		}
+ 
+ 		if (widget?.viewModel?.editing) {
+-			// Restoring the files comes before the send, and the chat must not change in between
+-			sending.value = widget.startSending?.();
+ 			const configurationService = accessor.get(IConfigurationService);
+ 			const dialogService = accessor.get(IDialogService);
+ 			const chatService = accessor.get(IChatService);
+diff --git a/src/vs/workbench/contrib/chat/browser/chat.ts b/src/vs/workbench/contrib/chat/browser/chat.ts
+index 9a682743396d9bf25ff7660b3cb2dd50e8a83786..30b5d92cffeedd0de19b54faac53d73e96d7c05a 100644
+--- a/src/vs/workbench/contrib/chat/browser/chat.ts
++++ b/src/vs/workbench/contrib/chat/browser/chat.ts
+@@ -611,8 +611,6 @@ export interface IChatWidget {
+ 	registerBackgroundActivityPillSections(sections: IChatBackgroundActivityPillSections): IDisposable;
+ 	logInputHistory(): void;
+ 	acceptInput(query?: string, options?: IChatAcceptInputOptions): Promise<IChatResponseModel | undefined>;
+-	/** With the look on: counts work that comes before a send as part of the send, until disposed. */
+-	startSending?(): IDisposable;
+ 	getSelectedModelRequestOptions(): Pick<IChatSendRequestOptions, 'userSelectedModelId' | 'userSelectedModelConfiguration'>;
+ 	startEditing(requestId: string): void;
+ 	takeSuggestedRequestIntoInput(id: string): void;
+diff --git a/src/vs/workbench/contrib/chat/browser/widget/chatWidget.ts b/src/vs/workbench/contrib/chat/browser/widget/chatWidget.ts
+index be92812c56f1f2a41602f3b9b0542b1d8ea19641..ee27b3762e309c9d4795a120e8950c425c945d9b 100644
+--- a/src/vs/workbench/contrib/chat/browser/widget/chatWidget.ts
++++ b/src/vs/workbench/contrib/chat/browser/widget/chatWidget.ts
+@@ -90,7 +90,7 @@ import { IChatSuggestedRequestService } from '../../common/sessionObserver/chatS
+ import { ChatMessageRole, IChatMessage } from '../../common/languageModels.js';
+ import { ChatAgentLocation, ChatConfiguration, ChatModeKind, ChatPermissionLevel, CONTINUE_CHAT_IN_COPILOT_ACTION_ID, getAgentHostSessionResource, IResolvedNewChatSessionType, isLocalChatSessionSubjectToManagedPolicy, managedPolicyRequiresAgentHostMessage, ThinkingDisplayMode } from '../../common/constants.js';
+ import { IManagedSettingsService, requiresCopilotAgentHost } from '../../../../../platform/policy/common/copilotManagedSettings.js';
+-import { isSkinOn, SKIN_SETTING_ID } from '../../../skin/common/skin.js';
++import { SKIN_SETTING_ID } from '../../../skin/common/skin.js';
+ import { ChatAgentUnavailableError } from '../chatAgentUnavailable.js';
+ import { INotificationService } from '../../../../../platform/notification/common/notification.js';
+ import { ICommandService } from '../../../../../platform/commands/common/commands.js';
+@@ -377,9 +377,6 @@ export class ChatWidget extends Disposable implements IChatWidget {
+ 	private readonly _onDidAcceptRequest = this._register(new Emitter<IChatWidgetRequestAcceptedEvent>());
+ 	/** User input accepted by this widget for sending or queuing, excluding preserved-input background requests. */
+ 	readonly onDidAcceptRequest = this._onDidAcceptRequest.event;
+-	private readonly _sendsUnderWay = observableValue(this, 0);
+-	/** With the look on: a message is on its way from here and is not yet accepted, refused or failed. */
+-	readonly isSending: IObservable<boolean> = this._sendsUnderWay.map(count => count > 0);
+ 	private _submitHandlerInFlight = false;
+ 	/** A submission that a pre-submit handler holds: another one meanwhile is not sent. */
+ 	private _preSubmitInFlight = false;
+@@ -3099,7 +3096,7 @@ export class ChatWidget extends Disposable implements IChatWidget {
+ 		}
+ 
+ 		let confirmed = true;
+-		if (this.hasRequestEditChanges()) {
++		if (this._hasRequestEditChanges()) {
+ 			this._requestEditCancellationPending = true;
+ 			try {
+ 				const result = await this.dialogService.confirm({
+@@ -3125,8 +3122,7 @@ export class ChatWidget extends Disposable implements IChatWidget {
+ 		this.finishedEditing();
+ 	}
+ 
+-	/** @returns whether the text or the attachments of the sent message that is being edited were changed. */
+-	hasRequestEditChanges(): boolean {
++	private _hasRequestEditChanges(): boolean {
+ 		const snapshot = this._requestEditSnapshot;
+ 		if (!snapshot) {
+ 			return false;
+@@ -4157,30 +4153,7 @@ export class ChatWidget extends Disposable implements IChatWidget {
+ 		return !!(this._readOnly || modelInputBlocked || this.isTranscriptProgressActive || this.input.hasPendingProgrammaticModelSelection || this.isSubmissionBlockedByManagedSettingsRefresh());
+ 	}
+ 
+-	acceptInput(query?: string, options?: IChatAcceptInputOptions): Promise<IChatResponseModel | undefined> {
+-		return isSkinOn(this.configurationService) ? this._acceptInputWithSignal(query, options) : this._submitInput(query, options);
+-	}
+-
+-	private async _acceptInputWithSignal(query?: string, options?: IChatAcceptInputOptions): Promise<IChatResponseModel | undefined> {
+-		const sending = this.startSending();
+-		try {
+-			return await this._submitInput(query, options, () => sending.dispose());
+-		} finally {
+-			sending.dispose();
+-		}
+-	}
+-
+-	/** Ends on its own disposal only, also when the look is switched off meanwhile. */
+-	startSending(): IDisposable {
+-		if (!isSkinOn(this.configurationService)) {
+-			return Disposable.None;
+-		}
+-		this._sendsUnderWay.set(this._sendsUnderWay.get() + 1, undefined);
+-		return toDisposable(() => this._sendsUnderWay.set(Math.max(0, this._sendsUnderWay.get() - 1), undefined));
+-	}
+-
+-	/** @param onDidSettle Called once the message is accepted, before the wait for its turn or its answer. */
+-	private async _submitInput(query?: string, options?: IChatAcceptInputOptions, onDidSettle?: () => void): Promise<IChatResponseModel | undefined> {
++	async acceptInput(query?: string, options?: IChatAcceptInputOptions): Promise<IChatResponseModel | undefined> {
+ 		if (options?.suggestedRequestId && (this._scheduledRequestEdit || this.viewModel?.editing || this.viewOptions.hostSubmit)) {
+ 			return undefined;
+ 		}
+@@ -4254,7 +4227,7 @@ export class ChatWidget extends Disposable implements IChatWidget {
+ 				if (kind === 'queued') {
+ 					interaction.cancel('queued');
+ 				}
+-			}, forkPromptSourceInput, onDidSettle);
++			}, forkPromptSourceInput);
+ 			if (!response) {
+ 				// Nothing is still running the fork, so its outcome is settled.
+ 				forkPromptSourceInput?.dispose();
+@@ -4434,7 +4407,7 @@ export class ChatWidget extends Disposable implements IChatWidget {
+ 		return blocked;
+ 	}
+ 
+-	private async _acceptInput(query: { query: string } | undefined, options: IChatAcceptInputOptions = {}, onDidCreateResponse?: IChatSendRequestOptions['onDidCreateResponse'], forkPromptSourceInput?: IForkPromptSourceInput, onDidSettle?: () => void): Promise<IChatResponseModel | undefined> {
++	private async _acceptInput(query: { query: string } | undefined, options: IChatAcceptInputOptions = {}, onDidCreateResponse?: IChatSendRequestOptions['onDidCreateResponse'], forkPromptSourceInput?: IForkPromptSourceInput): Promise<IChatResponseModel | undefined> {
+ 		if (this.isTranscriptProgressActive || this.isSubmissionBlockedByManagedSettingsRefresh()) {
+ 			return undefined;
+ 		}
+@@ -4840,9 +4813,6 @@ export class ChatWidget extends Disposable implements IChatWidget {
+ 				this.chatPetService.unlockAchievement(ChatPetAchievementIds.QueueOrSteeringMessage);
+ 			}
+ 			options.onRequestAccepted?.();
+-			if (ChatSendResult.isQueued(result)) {
+-				onDidSettle?.();
+-			}
+ 		});
+ 		if (!sent) {
+ 			return;
+@@ -4874,7 +4844,6 @@ export class ChatWidget extends Disposable implements IChatWidget {
+ 				this.setCommittedModel(newModel);
+ 			}
+ 		}
+-		onDidSettle?.();
+ 
+ 		sent.data.responseCreatedPromise.then(() => {
+ 			// Only start accessibility progress once a real request/response model exists.
+@@ -5420,7 +5389,6 @@ export class ChatWidget extends Disposable implements IChatWidget {
+ 	}
+ 
+ 	override dispose(): void {
+-		this._sendsUnderWay?.set(0, undefined);
+ 		this._requestToolsSources = new WeakMap();
+ 		this._requestToolsWidget.set(undefined, undefined);
+ 		super.dispose();
+diff --git a/src/vs/workbench/contrib/chat/browser/widgetHosts/viewPane/chatViewPane.ts b/src/vs/workbench/contrib/chat/browser/widgetHosts/viewPane/chatViewPane.ts
+index 8d965da0a4a1953e16d695fa1004f2da8614b673..ca26cb65564b881680f5301dd49b548ce0c242d4 100644
+--- a/src/vs/workbench/contrib/chat/browser/widgetHosts/viewPane/chatViewPane.ts
++++ b/src/vs/workbench/contrib/chat/browser/widgetHosts/viewPane/chatViewPane.ts
+@@ -18,7 +18,7 @@ import { Event } from '../../../../../../base/common/event.js';
+ import { MutableDisposable, toDisposable, DisposableStore, IDisposable } from '../../../../../../base/common/lifecycle.js';
+ import { LRUCache } from '../../../../../../base/common/map.js';
+ import { MarshalledId } from '../../../../../../base/common/marshallingIds.js';
+-import { autorun, derived, IObservable, IReader, observableFromEvent, observableValue, runOnChange, waitForState } from '../../../../../../base/common/observable.js';
++import { autorun, derived, IObservable, IReader, observableFromEvent, observableValue, runOnChange } from '../../../../../../base/common/observable.js';
+ import { getComparisonKey, isEqual } from '../../../../../../base/common/resources.js';
+ import { ScrollbarVisibility } from '../../../../../../base/common/scrollable.js';
+ import { URI } from '../../../../../../base/common/uri.js';
+@@ -1510,10 +1510,6 @@ export class ChatViewPane extends ViewPane implements IViewWelcomeDelegate {
+ 			if (!isSkinOn(this.configurationService) || chatWidget.getInput() || chatWidget.attachmentModel.size || this._loadingSessionCount) {
+ 				return;
+ 			}
+-			if (model && chatWidget.isSending.get()) {
+-				void waitForState(chatWidget.isSending, isSending => !isSending).then(() => selectDefaultAgent());
+-				return;
+-			}
+ 			// A signed-out window may have no local participant and no model at
+ 			// all. Allow the first host to bind once initial restoration is over.
+ 			if (!model && this.restoringSession) {
+diff --git a/src/vs/workbench/contrib/skin/browser/editorChatTabs.ts b/src/vs/workbench/contrib/skin/browser/editorChatTabs.ts
+index 84a444caedcd1dfa4db965bdaa6618c5a94c5c83..dd874248d7065899ec7e816614330673edc810e4 100644
+--- a/src/vs/workbench/contrib/skin/browser/editorChatTabs.ts
++++ b/src/vs/workbench/contrib/skin/browser/editorChatTabs.ts
+@@ -5,26 +5,20 @@
+ 
+ import { $, addDisposableListener, EventType } from '../../../../base/browser/dom.js';
+ import { glyph } from './editorFrame.js';
+-import { disposableTimeout } from '../../../../base/common/async.js';
+-import { CancellationTokenSource } from '../../../../base/common/cancellation.js';
+ import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '../../../../base/common/lifecycle.js';
+-import { autorun, waitForState } from '../../../../base/common/observable.js';
++import { autorun } from '../../../../base/common/observable.js';
+ import { isEqual } from '../../../../base/common/resources.js';
+ import { URI } from '../../../../base/common/uri.js';
+ import { localize } from '../../../../nls.js';
+-import { ICommandService } from '../../../../platform/commands/common/commands.js';
+ import { IConfigurationService } from '../../../../platform/configuration/common/configuration.js';
+-import { IDialogService } from '../../../../platform/dialogs/common/dialogs.js';
+ import { IInstantiationService } from '../../../../platform/instantiation/common/instantiation.js';
+-import { INotificationService, Severity } from '../../../../platform/notification/common/notification.js';
+ import { isHighContrast } from '../../../../platform/theme/common/theme.js';
+ import { IThemeService } from '../../../../platform/theme/common/themeService.js';
+ import { IWorkbenchContribution } from '../../../common/contributions.js';
+-import { ACTIVE_GROUP, IEditorService } from '../../../services/editor/common/editorService.js';
+ import { IStatusbarService, StatusbarAlignment } from '../../../services/statusbar/browser/statusbar.js';
+ import { IViewsService } from '../../../services/views/common/viewsService.js';
+ import { AgentSessionsPicker } from '../../chat/browser/agentSessions/agentSessionsPicker.js';
+-import { ChatViewId, IChatWidgetService } from '../../chat/browser/chat.js';
++import { ChatViewId } from '../../chat/browser/chat.js';
+ import type { ChatViewPane } from '../../chat/browser/widgetHosts/viewPane/chatViewPane.js';
+ import { IChatService } from '../../chat/common/chatService/chatService.js';
+ import { isUntitledChatSession, LocalChatSessionUri } from '../../chat/common/model/chatUri.js';
+@@ -41,9 +35,6 @@ export class EditorChatTabs extends Disposable implements IWorkbenchContribution
+ 	static readonly ID = 'workbench.contrib.editorChatTabs';
+ 	private readonly tabs: IChatTab[] = [];
+ 	private readonly binding = this._register(new MutableDisposable());
+-	/** The last click that would show another chat, while the message on its way holds it. */
+-	private readonly waiting = this._register(new MutableDisposable());
+-	private waitingElement: HTMLElement | undefined;
+ 	private readonly strip = $('.editor-chat-tabs', { role: 'tablist', 'aria-label': localize('chats', "Chats") });
+ 	private readonly history = $('button.editor-chat-history', { type: 'button', title: localize('history', "Chat History") });
+ 
+@@ -54,18 +45,13 @@ export class EditorChatTabs extends Disposable implements IWorkbenchContribution
+ 		@IConfigurationService private readonly configuration: IConfigurationService,
+ 		@IThemeService private readonly themes: IThemeService,
+ 		@IInstantiationService instantiation: IInstantiationService,
+-		@INotificationService private readonly notifications: INotificationService,
+-		@IChatWidgetService private readonly widgets: IChatWidgetService,
+-		@ICommandService private readonly commands: ICommandService,
+-		@IEditorService private readonly editors: IEditorService,
+-		@IDialogService private readonly dialogs: IDialogService,
+ 	) {
+ 		super();
+ 		this.history.setAttribute('aria-label', this.history.title);
+ 		this.history.append(glyph('history'));
+ 		this._register(addDisposableListener(this.history, EventType.CLICK, () => {
+ 			void instantiation.createInstance(AgentSessionsPicker, this.history, {
+-				overrideSessionOpen: async session => { await this.open(session.resource); }
++				overrideSessionOpen: session => this.open(session.resource)
+ 			}).pickAgentSession();
+ 		}));
+ 		this._register(themes.onDidColorThemeChange(() => this.bind()));
+@@ -94,7 +80,6 @@ export class EditorChatTabs extends Disposable implements IWorkbenchContribution
+ 
+ 		const store = new DisposableStore();
+ 		this.binding.value = store;
+-		store.add(toDisposable(() => this.waiting.clear()));
+ 		// The input is usable before the pane finishes resolving its provider.
+ 		// Keep a real, focusable tab in the header during that interval.
+ 		const starter = $<HTMLButtonElement>('button.editor-chat-tab', { type: 'button', role: 'tab', 'aria-selected': 'true' });
+@@ -108,11 +93,7 @@ export class EditorChatTabs extends Disposable implements IWorkbenchContribution
+ 			}
+ 		}));
+ 		const create = $<HTMLButtonElement>('button.editor-chat-new', { title: localize('new', "New Chat"), type: 'button' }, glyph('plus'));
+-		store.add(addDisposableListener(create, EventType.CLICK, async () => {
+-			if (await this.whenSent(pane, create)) {
+-				await pane.newChat(undefined, { ownChat: true });
+-			}
+-		}));
++		store.add(addDisposableListener(create, EventType.CLICK, () => pane.newChat(undefined, { ownChat: true })));
+ 		store.add(toDisposable(() => create.remove()));
+ 		title.append(this.strip, create, this.history);
+ 		store.add(toDisposable(() => {
+@@ -164,9 +145,6 @@ export class EditorChatTabs extends Disposable implements IWorkbenchContribution
+ 			}
+ 			starter.remove();
+ 			if (replace && active !== previousTab) {
+-				if (this.waitingElement === previousTab.element) {
+-					this.showWaiting(active.element);
+-				}
+ 				this.remove(previousTab);
+ 			}
+ 			for (const tab of this.tabs) {
+@@ -175,13 +153,7 @@ export class EditorChatTabs extends Disposable implements IWorkbenchContribution
+ 			}
+ 			active.element.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+ 		};
+-		store.add(pane.widget.onDidChangeViewModel(e => {
+-			if (!e.committed) {
+-				// Another chat is shown already, so the click before it no longer counts
+-				this.waiting.clear();
+-			}
+-			update(e.previousSessionResource, e.committed);
+-		}));
++		store.add(pane.widget.onDidChangeViewModel(e => update(e.previousSessionResource, e.committed)));
+ 		update();
+ 	}
+ 
+@@ -231,7 +203,7 @@ export class EditorChatTabs extends Disposable implements IWorkbenchContribution
+ 			if (direction) {
+ 				e.preventDefault();
+ 				const next = this.tabs[(this.tabs.indexOf(tab) + direction + this.tabs.length) % this.tabs.length];
+-				void this.open(next.resource).then(isOpen => isOpen && next.element.focus());
++				void this.open(next.resource).then(() => next.element.focus());
+ 			} else if (e.key === 'Delete' || e.key === 'Backspace') {
+ 				e.preventDefault();
+ 				void this.close(tab);
+@@ -240,159 +212,28 @@ export class EditorChatTabs extends Disposable implements IWorkbenchContribution
+ 		return tab;
+ 	}
+ 
+-	private showWaiting(element: HTMLElement | undefined): void {
+-		this.waitingElement?.classList.remove('waiting');
+-		this.waitingElement?.removeAttribute('aria-busy');
+-		this.waitingElement = element;
+-		element?.classList.add('waiting');
+-		element?.setAttribute('aria-busy', 'true');
+-	}
+-
+-	/**
+-	 * A message on its way belongs to the chat that is shown, so a click that would show another chat waits for it.
+-	 * @param resource The chat that the click opens, or none for a new one.
+-	 * @returns false when the click no longer counts: after a later click, a switch to another chat, or without these tabs.
+-	 */
+-	private async whenSent(pane: ChatViewPane, element: HTMLElement, resource?: URI): Promise<boolean> {
+-		this.waiting.clear();
+-		const binding = this.binding.value;
+-		const isSending = pane.widget.isSending;
+-		if (!binding || !isSending.get()) {
+-			return true;
+-		}
+-		const store = this.waiting.value = new DisposableStore();
+-		const source = new CancellationTokenSource();
+-		store.add(toDisposable(() => source.dispose(true)));
+-		this.showWaiting(element);
+-		store.add(toDisposable(() => this.showWaiting(undefined)));
+-		disposableTimeout(() => {
+-			const notice = this.notifications.prompt(Severity.Info, localize('stillSending', "Your message is still being sent. This chat stays open until it is."), [{
+-				label: localize('openInEditor', "Open the Other Chat in an Editor"),
+-				run: () => {
+-					if (this.waiting.value !== store) {
+-						return;
+-					}
+-					this.waiting.clear();
+-					if (resource && isEqual(resource, pane.widget.viewModel?.sessionResource)) {
+-						return;
+-					}
+-					return resource ? this.widgets.openSession(resource, ACTIVE_GROUP) : this.commands.executeCommand('workbench.action.openChat');
+-				}
+-			}], { sticky: true });
+-			store.add(toDisposable(() => notice.close()));
+-		}, 5000, store);
+-		try {
+-			await waitForState(isSending, sending => !sending, undefined, source.token);
+-		} catch {
+-			return false;
+-		}
+-		if (source.token.isCancellationRequested) {
+-			return false;
+-		}
+-		this.waiting.clear();
+-		return this.binding.value === binding && this.views.getActiveViewWithId(ChatViewId) === pane;
+-	}
+-
+-	/** @returns whether the chat pane shows the chat. A chat that is open in an editor is shown there. */
+-	private async open(resource: URI): Promise<boolean> {
++	private async open(resource: URI): Promise<void> {
+ 		const pane = this.views.getActiveViewWithId<ChatViewPane>(ChatViewId);
+-		if (!pane) {
+-			return false;
+-		}
+-		if (isEqual(resource, pane.widget.viewModel?.sessionResource)) {
+-			this.waiting.clear();
+-		} else {
+-			const isInEditor = () => this.editors.findEditors(resource).length > 0;
+-			const tab = this.tabs.find(tab => isEqual(resource, tab.resource));
+-			if (!isInEditor() && !await this.whenSent(pane, tab?.element ?? this.history, resource)) {
+-				return false;
+-			}
+-			// It may have been opened in an editor during the wait
+-			if (isInEditor()) {
+-				this.waiting.clear();
+-				await this.widgets.openSession(resource);
+-				return false;
+-			}
+-			// None when another chat was opened meanwhile
+-			if (!await pane.loadSession(resource)) {
+-				return false;
+-			}
++		if (pane && !isEqual(resource, pane.widget.viewModel?.sessionResource)) {
++			await pane.loadSession(resource);
+ 		}
+-		pane.focusInput();
+-		return true;
+-	}
+-
+-	/** @returns whether the chat has text or attachments that were not sent, also in an earlier message that is being edited. */
+-	private hasDraft(pane: ChatViewPane, tab: IChatTab): boolean {
+-		const { viewModel, inputPart } = pane.widget;
+-		if (isEqual(tab.resource, viewModel?.sessionResource)) {
+-			if (viewModel?.editing && pane.widget.hasRequestEditChanges()) {
+-				return true;
+-			}
+-			// The last keystrokes reach the chat with a delay
+-			inputPart.flushInputStateToModel();
+-		}
+-		const draft = this.chat.getSession(tab.resource)?.inputModel.state.get();
+-		return !!draft?.inputText.trim() || !!draft?.attachments.length;
+-	}
+-
+-	/** @returns the nearest chat that the pane can show instead of a closed one, the right one of two. One that is open in an editor stays there, as two inputs would write to its draft. */
+-	private neighbor(tab: IChatTab): IChatTab | undefined {
+-		const index = this.tabs.indexOf(tab);
+-		for (let distance = 1; distance < this.tabs.length; distance++) {
+-			for (const other of [this.tabs[index + distance], this.tabs[index - distance]]) {
+-				if (other && !this.editors.findEditors(other.resource).length) {
+-					return other;
+-				}
+-			}
+-		}
+-		return undefined;
++		pane?.focusInput();
+ 	}
+ 
+ 	private async close(tab: IChatTab): Promise<void> {
+-		const pane = this.views.getActiveViewWithId<ChatViewPane>(ChatViewId);
+-		if (!pane) {
+-			return;
+-		}
+-		const isShown = () => tab.element.getAttribute('aria-selected') === 'true';
+-		if (isShown() || this.tabs.length === 1) {
+-			if (!await this.whenSent(pane, tab.element, this.neighbor(tab)?.resource)) {
+-				return;
+-			}
+-			// The first message gives its chat another address, and so another tab
+-			tab = this.tabs.includes(tab) ? tab : this.tabs.find(other => other.element.getAttribute('aria-selected') === 'true') ?? tab;
+-		}
+-		if (this.hasDraft(pane, tab)) {
+-			const binding = this.binding.value;
+-			const { confirmed } = await this.dialogs.confirm({
+-				message: localize('closeDraft', "Close this chat without sending your message?"),
+-				detail: localize('closeDraftDetail', "What you typed or attached may be lost."),
+-				primaryButton: localize('closeChat', "Close Chat"),
+-			});
+-			if (!confirmed || !this.tabs.includes(tab) || this.binding.value !== binding || this.views.getActiveViewWithId(ChatViewId) !== pane
+-				|| (isShown() && pane.widget.isSending.get())) {
+-				return;
+-			}
+-			const { viewModel, inputPart } = pane.widget;
+-			if (viewModel && !viewModel.model.hasRequests && isEqual(tab.resource, viewModel.sessionResource)) {
+-				// VS Code would put the draft of an empty chat into the next new chat
+-				inputPart.setValue('', false);
+-				inputPart.attachmentModel.clear(true);
+-				inputPart.flushInputStateToModel();
++		const index = this.tabs.indexOf(tab);
++		const next = this.tabs[index + 1] ?? this.tabs[index - 1];
++		if (!next) {
++			const pane = this.views.getActiveViewWithId<ChatViewPane>(ChatViewId);
++			if (pane && await pane.newChat(undefined, { ownChat: true }) && !isEqual(tab.resource, pane.widget.viewModel?.sessionResource)) {
++				this.remove(tab);
+ 			}
+-		}
+-		if (!isShown() && tab.element.classList.contains('waiting')) {
+-			this.waiting.clear();
+-		}
+-		if (!isShown() && this.tabs.length > 1) {
+-			this.remove(tab);
+ 			return;
+ 		}
+-		const next = this.neighbor(tab);
+-		const isReplaced = next ? await this.open(next.resource) : await pane.newChat(undefined, { ownChat: true }) && !isEqual(tab.resource, pane.widget.viewModel?.sessionResource);
+-		if (isReplaced) {
+-			this.remove(tab);
++		if (tab.element.getAttribute('aria-selected') === 'true') {
++			await this.open(next.resource);
+ 		}
++		this.remove(tab);
+ 	}
+ 
+ 	private remove(tab: IChatTab): void {
+diff --git a/src/vs/workbench/contrib/skin/browser/inlineEdit.ts b/src/vs/workbench/contrib/skin/browser/inlineEdit.ts
+index 525ce1be589ed61299baec24f349b1dfc217414c..775455d03c7910dbb490f8124800adc19fb26fbe 100644
+--- a/src/vs/workbench/contrib/skin/browser/inlineEdit.ts
++++ b/src/vs/workbench/contrib/skin/browser/inlineEdit.ts
+@@ -9,7 +9,6 @@ import { Codicon } from '../../../../base/common/codicons.js';
+ import { isCancellationError } from '../../../../base/common/errors.js';
+ import { KeyCode, KeyMod } from '../../../../base/common/keyCodes.js';
+ import { Disposable, IDisposable, MutableDisposable, toDisposable } from '../../../../base/common/lifecycle.js';
+-import { ResourceMap } from '../../../../base/common/map.js';
+ import { isMacintosh } from '../../../../base/common/platform.js';
+ import { ThemeIcon } from '../../../../base/common/themables.js';
+ import { URI } from '../../../../base/common/uri.js';
+@@ -77,8 +76,6 @@ class InlineEditZone extends ZoneWidget {
+ 	private previewId: string | undefined;
+ 	private selected: IEditModel | undefined;
+ 	private proposal: string | undefined;
+-	private task = '';
+-	private isDone = false;
+ 	private pending = false;
+ 	private activeRequest: URI | undefined;
+ 
+@@ -88,7 +85,6 @@ class InlineEditZone extends ZoneWidget {
+ 		private readonly range: Range,
+ 		private readonly close: () => void,
+ 		private blocked: string | undefined,
+-		private readonly unsent: ResourceMap<string>,
+ 		@ILanguageModelIgnoredFilesService private readonly ignored: ILanguageModelIgnoredFilesService,
+ 		@IChatSessionsService private readonly sessions: IChatSessionsService,
+ 		@IChatService private readonly chat: IChatService,
+@@ -118,7 +114,6 @@ class InlineEditZone extends ZoneWidget {
+ 			}
+ 		}));
+ 		this._disposables.add(toDisposable(() => this.cancellation.dispose(true)));
+-		this.input.value = unsent.get(model.uri) ?? '';
+ 		this.update();
+ 		this.show(new Position(range.startLineNumber - 1, 1), this.height());
+ 		this.focus();
+@@ -236,7 +231,6 @@ class InlineEditZone extends ZoneWidget {
+ 			this.status.textContent = localize('trust', "Restricted Mode");
+ 			return;
+ 		}
+-		this.task = task;
+ 		this.pending = true;
+ 		this.status.title = this.status.textContent = '';
+ 		this.update();
+@@ -367,7 +361,6 @@ class InlineEditZone extends ZoneWidget {
+ 			return;
+ 		}
+ 		const text = this.proposal;
+-		this.isDone = true;
+ 		this.close();
+ 		this.editor.pushUndoStop();
+ 		this.editor.executeEdits('inlineEdit', [{ range: this.range, text }]);
+@@ -376,19 +369,11 @@ class InlineEditZone extends ZoneWidget {
+ 	}
+ 
+ 	private dismiss(): void {
+-		this.isDone = true;
+ 		this.close();
+ 		this.editor.focus();
+ 	}
+ 
+ 	override dispose(): void {
+-		// The file changed, for example. The proposal doesn't fit anymore, but the user's words do.
+-		const unsent = this.input.value.trim() ? this.input.value : this.task;
+-		if (!this.isDone && unsent) {
+-			this.unsent.set(this.model.uri, unsent);
+-		} else {
+-			this.unsent.delete(this.model.uri);
+-		}
+ 		if (this.activeRequest) {
+ 			void this.chat.cancelCurrentRequestForSession(this.activeRequest, 'inlineChatSession');
+ 		}
+@@ -399,8 +384,6 @@ class InlineEditZone extends ZoneWidget {
+ 
+ class InlineEditController extends Disposable {
+ 	static readonly ID = 'editor.contrib.inlineEditProposal';
+-	/** What the user typed for a file here when its inline edit closed on its own, for the next one that opens there. */
+-	private readonly unsent = new ResourceMap<string>();
+ 	private readonly zone = this._register(new MutableDisposable<InlineEditZone>());
+ 	private readonly opening = this._register(new MutableDisposable<IDisposable>());
+ 
+@@ -445,7 +428,7 @@ class InlineEditController extends Disposable {
+ 			return this.commands.executeCommand<void>(ACTION_START);
+ 		}
+ 		if (target === 'proposal') {
+-			this.zone.value = this.instantiation.createInstance(InlineEditZone, this.editor, model, range, () => this.zone.clear(), blocked, this.unsent);
++			this.zone.value = this.instantiation.createInstance(InlineEditZone, this.editor, model, range, () => this.zone.clear(), blocked);
+ 		}
+ 	}
+ }

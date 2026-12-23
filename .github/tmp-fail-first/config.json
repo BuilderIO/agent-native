@@ -1,0 +1,27 @@
+{
+  "vscode": {
+    "repository": "https://github.com/microsoft/vscode.git",
+    "commit": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+    "nodeVersion": "24.22.3",
+    "pnpmVersion": "12.26.0",
+    "productIdentity": {
+      "nameShort": "My Code",
+      "nameLong": "My Code",
+      "applicationName": "my-code",
+      "dataFolderName": ".my-code",
+      "sharedDataFolderName": ".my-code-shared",
+      "darwinBundleIdentifier": "com.agentnative.mycode",
+      "urlProtocol": "my-code"
+    }
+  },
+  "patchSha256": "bf9941206da9382c1344a2140b9f71527dc58d56730521d8cf0b4494f58fc63e",
+  "beforeSha256": "8ac88f491dd9f015f2c0c67b5b5bfb1f5c9bb7d7dfa239588e074aa701869c3d",
+  "beforeBlobs": {
+    "src/vs/workbench/contrib/chat/browser/actions/chatExecuteActions.ts": "ce5919cb05c4f93e7cb110264e23193d29c4469a",
+    "src/vs/workbench/contrib/chat/browser/chat.ts": "30b5d92cffeedd0de19b54faac53d73e96d7c05a",
+    "src/vs/workbench/contrib/chat/browser/widget/chatWidget.ts": "ee27b3762e309c9d4795a120e8950c425c945d9b",
+    "src/vs/workbench/contrib/chat/browser/widgetHosts/viewPane/chatViewPane.ts": "ca26cb65564b881680f5301dd49b548ce0c242d4",
+    "src/vs/workbench/contrib/skin/browser/editorChatTabs.ts": "dd874248d7065899ec7e816614330673edc810e4",
+    "src/vs/workbench/contrib/skin/browser/inlineEdit.ts": "775455d03c7910dbb490f8124800adc19fb26fbe"
+  }
+}
