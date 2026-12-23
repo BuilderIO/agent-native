@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 
 import { getDbExec } from "@agent-native/core/db";
 import {
-  getRequestRunContext,
+
   runWithRequestContext,
 } from "@agent-native/core/server";
 import { assertAccess } from "@agent-native/core/sharing";
@@ -13,10 +13,12 @@ import { getDb, schema } from "../db/index.js";
 import { readEditsRecord, isHeldForRedaction } from "./pending-redactions.js";
 import type { PublicAgentRecording } from "./public-agent-context.js";
 import { deleteStoredMediaUrl } from "./recording-media-cleanup.js";
+import {dispatchPostFinalizeJob} from "./post-finalize-dispatch.js";
 import { renderViewerCopy } from "./render-viewer-copy.js";
-import { viewerCuts, type ViewerCopy } from "./viewer-cuts.js";
+import { viewerCopiesEnabled, viewerCuts, type ViewerCopy } from "./viewer-cuts.js";
 
-const staleAfter = 75 * 60 * 1000;
+const staleAfter = 60_000;
+const maxAttempts = 3;
 
 function generation(raw: string | null | undefined) {
   const id = readEditsRecord(raw)?.viewerCopyId;
@@ -144,7 +146,7 @@ export async function resolveViewerCopy(
     rec.trashedAt ||
     rec.status !== "ready" ||
     rec.editsJson !== raw ||
-    viewerCuts(raw) !== "copy" ||
+    viewerCuts(raw,ownerEmail) !== "copy" ||
     isHeldForRedaction(raw, null)
   )
     return { state: "failed" };
@@ -170,41 +172,56 @@ export async function resolveViewerCopy(
       animation: row.animation_url,
     };
   }
-  if (
-    row &&
-    row.state === "preparing" &&
-    Number(row.started_at) > now - staleAfter
-  )
-    return { state: "preparing" };
-  if (row && !retry) return { state: "failed" };
+  if (row && (row.state === "preparing" || row.state === "queued") && Number(row.started_at) > now - staleAfter) return { state:"preparing" };
+  if (row && !retry && Number(row.tries) >= maxAttempts) return {state:"failed"};
   const attempt = randomUUID();
   const claim = await exec.execute({
     sql: `INSERT INTO clips_viewer_copies (recording_id,generation,revision,state,attempt,started_at,storage_mode)
- VALUES($1,$2,$3,'preparing',$4,$5,$6)
- ON CONFLICT (recording_id,revision) DO UPDATE SET state='preparing',attempt=excluded.attempt,started_at=excluded.started_at
- WHERE clips_viewer_copies.state='failed' OR (clips_viewer_copies.state='preparing' AND clips_viewer_copies.started_at <= $7)
+ VALUES($1,$2,$3,'queued',$4,$5,$6)
+ ON CONFLICT (recording_id,revision) DO UPDATE SET state='queued',attempt=excluded.attempt,started_at=excluded.started_at,
+ tries=CASE WHEN $8 THEN 1 ELSE clips_viewer_copies.tries+1 END
+ WHERE ($8 OR clips_viewer_copies.tries < $9) AND (clips_viewer_copies.state='failed' OR
+ (clips_viewer_copies.state IN ('preparing','queued') AND clips_viewer_copies.started_at <= $7))
  RETURNING revision`,
-    args: [
-      id,
-      generation(raw),
-      revision,
-      attempt,
-      now,
-      rec.storageMode,
-      now - staleAfter,
-    ],
+    args: [id,generation(raw),revision,attempt,now,rec.storageMode,now-staleAfter,retry,maxAttempts],
   });
   if (claim.rows.length) {
-    const job = Promise.resolve(
-      runWithRequestContext(
-        {
-          userEmail: rec.ownerEmail,
-          ...(rec.orgId ? { orgId: rec.orgId } : {}),
-        },
-        () => produce(rec, revision, attempt),
-      ),
-    ).catch(() => console.warn("[clips] Viewer copy failed", id));
-    getRequestRunContext()?.waitUntil?.(job);
+    try {
+      await dispatchPostFinalizeJob({recordingId:id,kind:"viewer-copy",requireAccepted:true});
+    } catch {
+      await exec.execute({sql:"UPDATE clips_viewer_copies SET state='failed' WHERE recording_id=$1 AND attempt=$2 AND state='queued'",args:[id,attempt]});
+      return {state:"failed"};
+    }
   }
-  return { state: "preparing" };
+  return {state:"preparing"};
+}
+
+export async function runViewerCopy(id:string,ownerEmail:string) {
+  if (!viewerCopiesEnabled(ownerEmail)) return;
+  const rec = await current(id,ownerEmail);
+  if (!rec || rec.trashedAt || rec.status!=="ready" || viewerCuts(rec.editsJson,ownerEmail)!=="copy" || isHeldForRedaction(rec.editsJson,null)) return;
+  const revision=revisionOf(rec);
+  const exec=getDbExec();
+  const now=Date.now();
+  const attempt=randomUUID();
+  // A redelivery may reclaim an expired lease, never a running or completed job.
+  const claim=await exec.execute({
+    sql:`UPDATE clips_viewer_copies SET state='preparing', attempt=$3, started_at=$4,
+    tries=CASE WHEN state='queued' THEN tries ELSE tries+1 END
+    WHERE recording_id=$1 AND revision=$2 AND (state='queued' OR
+    (state='preparing' AND started_at <= $5 AND tries < $6)) RETURNING tries`,
+    args:[id,revision,attempt,now,now-staleAfter,maxAttempts]
+  });
+  if(!claim.rows.length) return;
+  const heartbeat=setInterval(()=>{
+    void exec.execute({sql:"UPDATE clips_viewer_copies SET started_at=$3 WHERE recording_id=$1 AND attempt=$2 AND state='preparing'",args:[id,attempt,Date.now()]}).catch(()=>console.warn("[clips] Could not renew viewer job",id));
+  },15_000);
+  try {
+    await produce(rec,revision,attempt);
+  } catch {
+    if(Number(claim.rows[0]?.tries)<maxAttempts) await resolveViewerCopy(id,rec.editsJson,false,ownerEmail);
+    else console.warn("[clips] Viewer job failed",id);
+  } finally {
+    clearInterval(heartbeat);
+  }
 }

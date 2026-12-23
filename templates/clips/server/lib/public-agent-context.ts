@@ -1509,7 +1509,7 @@ export async function loadRecordingMediaFile(
     await writeResponseBodyToFileWithLimit(
       response,
       path,
-      options.render ? 2 * 1024 ** 3 : undefined,
+      options.render ? 250 * 1024 ** 2 : undefined,
     );
     return {
       path,

@@ -2,10 +2,10 @@ import { closeDbExec, getDbExec, runMigrations } from "@agent-native/core/db";
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from "vitest";
 
 import { viewerCopyMigration } from "./viewer-copy-schema.js";
-import { discardCopies, resolveViewerCopy } from "./viewer-copy.js";
+import { discardCopies, resolveViewerCopy, runViewerCopy } from "./viewer-copy.js";
 
 const mock = vi.hoisted(() => ({
-  render: vi.fn(),
+  dispatch:vi.fn(), render: vi.fn(),
   remove: vi.fn(),
   jobs: [] as Promise<void>[],
   row: {
@@ -21,6 +21,7 @@ const mock = vi.hoisted(() => ({
 vi.mock("@agent-native/core/sharing", () => ({
   assertAccess: async () => ({ resource: mock.row }),
 }));
+vi.mock("./post-finalize-dispatch.js",()=>({dispatchPostFinalizeJob:mock.dispatch}));
 vi.mock("../db/index.js", () => ({
   schema: { recordings: { id: "id", ownerEmail: "owner_email" } },
   getDb: () => ({
@@ -54,7 +55,7 @@ beforeAll(async () => {
 }, 60000);
 beforeEach(async () => {
   await getDbExec().execute("DELETE FROM clips_viewer_copies");
-  mock.jobs.length = 0;
+  vi.stubEnv("CLIPS_VIEWER_COPIES","1"); mock.dispatch.mockReset().mockResolvedValue(undefined); mock.jobs.length = 0;
   mock.row.editsJson = raw;
   mock.remove.mockReset().mockResolvedValue(true);
   mock.render.mockReset().mockImplementation(async (_, uploaded: string[]) => {
@@ -68,9 +69,10 @@ afterAll(async () => {
 });
 const read = (retry = false) =>
   resolveViewerCopy("demo", raw, retry, "owner@example.com");
+const work=()=>runViewerCopy("demo",mock.row.ownerEmail);
 it("claims a single job and removes all viewer files on undo", async () => {
   await Promise.all([read(), read(), read()]);
-  await Promise.all(mock.jobs);
+  expect(mock.dispatch).toHaveBeenCalledTimes(1); expect(mock.render).not.toHaveBeenCalled();await Promise.all([work(),work()]);
   expect(mock.render).toHaveBeenCalledTimes(1);
   expect(await read()).toMatchObject({ state: "ready", ...output });
   mock.row.editsJson = "{}";
@@ -80,15 +82,18 @@ it("claims a single job and removes all viewer files on undo", async () => {
   );
   expect(await read()).toEqual({ state: "failed" });
 });
-it("requires an explicit retry after failure", async () => {
-  mock.render.mockRejectedValueOnce(new Error("test failure"));
-  await read();
-  await Promise.allSettled(mock.jobs);
-  expect(await read()).toEqual({ state: "failed" });
-  expect(mock.render).toHaveBeenCalledTimes(1);
-  await read(true);
-  await Promise.allSettled(mock.jobs);
-  expect(await read()).toMatchObject({ state: "ready" });
+it("caps automatic retries and accepts an explicit retry",async()=>{
+ for(let n=0;n<3;n++) mock.render.mockRejectedValueOnce(new Error("test failure"));
+ await read(); await work(); await work(); await work();
+ expect(await read()).toEqual({state:"failed"});
+ expect(mock.dispatch).toHaveBeenCalledTimes(3);
+ await read(true);await work();expect(await read()).toMatchObject({state:"ready"});
+});
+it("reclaims a dead worker without waiting for an editor",async()=>{
+ await read();
+ await getDbExec().execute("UPDATE clips_viewer_copies SET state='preparing',started_at=0");
+ await Promise.all([read(),read()]);expect(mock.dispatch).toHaveBeenCalledTimes(2);
+ await work();expect(await read()).toMatchObject({state:"ready"});
 });
 it("discards an obsolete completion", async () => {
   mock.render.mockImplementationOnce(async (_, files: string[]) => {
@@ -97,7 +102,7 @@ it("discards an obsolete completion", async () => {
     return output;
   });
   await read();
-  await Promise.all(mock.jobs);
+  await work();
   expect(mock.remove).toHaveBeenCalledWith(output.video, expect.anything());
   expect(
     (await getDbExec().execute("SELECT state FROM clips_viewer_copies")).rows[0]

@@ -4,6 +4,9 @@ import {
 } from "@agent-native/core/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+beforeEach(()=>{ vi.stubEnv("CLIPS_VIEWER_COPIES","1"); });
+afterEach(()=>{vi.unstubAllEnvs();});
+
 const mocks = vi.hoisted(() => ({
   rows: [] as unknown[],
   trackRows: [] as unknown[],
@@ -287,7 +290,7 @@ describe("resolveRecordingTrackAccess", () => {
     ).resolves.toMatchObject({ ok: false, statusCode: 409 });
     await expect(
       resolveRecordingDownloadAccess("rec-1", download),
-    ).resolves.toMatchObject({ ok: false, statusCode: 409 });
+    ).resolves.toMatchObject({ ok: true,recording:{editsJson:expect.stringContaining("viewerCopyId")} });
   });
 
   it("serves the track a link was made for, with its stored type", async () => {

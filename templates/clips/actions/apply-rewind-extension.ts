@@ -23,7 +23,7 @@ import {
 import { isS3ObjectUrlBoundToRecording } from "../server/lib/s3-upload-provider.js";
 import { TRANSCRIPT_VERSION_LIMIT } from "../server/lib/transcript-versions.js";
 import {
-  discardPreviousCopy,
+  syncViewerCopy,
   saveViewerCuts,
 } from "../server/lib/viewer-cuts.js";
 import { CHAPTERS_BUSY } from "../shared/stored-chapters.js";
@@ -371,7 +371,7 @@ export default defineAction({
         edits.rewindPreRollId = args.preRollRecordingId;
         edits.mediaStorageLayout = "external";
 
-        const savedEdits = saveViewerCuts(current.editsJson, edits);
+        const savedEdits = saveViewerCuts(current.editsJson, edits,ownerEmail);
         const outcome = await db
           .transaction(async (tx) => {
             await lockRecordingCommentThreads(args.recordingId);
@@ -503,11 +503,10 @@ export default defineAction({
             throw err;
           });
         if (outcome === "applied") {
-          await discardPreviousCopy(
+          await syncViewerCopy(
             args.recordingId,
             current.editsJson,
-            savedEdits,
-          );
+            savedEdits,ownerEmail);
           break;
         }
         if (outcome === "taken") {

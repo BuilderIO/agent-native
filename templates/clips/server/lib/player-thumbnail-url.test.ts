@@ -1,4 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+beforeEach(()=>{ vi.stubEnv("CLIPS_VIEWER_COPIES","1"); });
+afterEach(()=>{vi.unstubAllEnvs();});
 
 import {
   embedThumbnails,

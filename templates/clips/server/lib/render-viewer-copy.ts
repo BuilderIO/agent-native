@@ -47,6 +47,7 @@ export async function renderViewerCopy(
   rec: PublicAgentRecording,
   uploaded: string[],
 ) {
+  if (rec.videoSizeBytes > 250 * 1024 * 1024 || rec.durationMs > 30 * 60_000) throw new Error("Recording exceeds viewer render limits");
   noteExternalWrite("local-disk");
   const dir = await mkdtemp(join(tmpdir(), "clips-viewer-"));
   const path = join(dir, "viewer.mp4"),
@@ -91,16 +92,16 @@ export async function renderViewerCopy(
             "-movflags",
             "+faststart",
             "-fs",
-            "536870912",
+            "167772160",
             path,
           ],
-          { timeoutMs: 60 * 60 * 1000, label: "viewer copy" },
+          { timeoutMs: 10 * 60 * 1000, label: "viewer copy" },
         );
         const actual = await probeMediaDurationMsFromFile(path);
         if (
           actual === null ||
           Math.abs(actual - duration) > 500 ||
-          (await stat(path)).size >= 512 * 1024 * 1024
+          (await stat(path)).size >= 160 * 1024 * 1024
         )
           throw new Error("Incomplete viewer copy");
         await runFfmpeg([

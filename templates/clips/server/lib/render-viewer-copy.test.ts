@@ -114,3 +114,9 @@ it("removes a white frame sequence and tone between black silent intervals", asy
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+it.each([{durationMs:30*60_000+1},{videoSizeBytes:250*1024*1024+1}])("checks the worker budget before downloading %o", async limits=>{
+  media.load.mockClear();
+  await expect(renderViewerCopy(limits as Parameters<typeof renderViewerCopy>[0],[])).rejects.toThrow("exceeds viewer render limits");
+  expect(media.load).not.toHaveBeenCalled();
+});

@@ -9,13 +9,17 @@ import {
 } from "../../app/lib/timestamp-mapping.js";
 import { readEditsRecord } from "./pending-redactions.js";
 
-// Only an actual change to the cut list opts an older clip into rendering.
-// Other edits, including a split marker, must preserve the current generation.
+export function viewerCopiesEnabled(ownerEmail?: string | null) {
+  const enabled = process.env.CLIPS_VIEWER_COPIES?.trim().toLowerCase();
+  return enabled === "1" || Boolean(enabled?.includes("@") && enabled === ownerEmail?.trim().toLowerCase());
+}
+
 export function saveViewerCuts(
   previous: string | null | undefined,
-  next: EditsJson,
+  next: EditsJson, ownerEmail: string | null | undefined,
 ) {
-  if (viewerCuts(previous) === "invalid")
+  if (!viewerCopiesEnabled(ownerEmail)) return serializeEdits(next);
+  if (viewerCuts(previous,ownerEmail) === "invalid")
     throw new Error("Saved trims could not be read.");
   const before = JSON.stringify(cutRangesOf(parseEdits(previous)));
   const cuts = cutRangesOf(next);
@@ -26,11 +30,13 @@ export function saveViewerCuts(
   return serializeEdits(next);
 }
 
-export function viewerCuts(raw: string | null | undefined) {
-  const record = readEditsRecord(raw);
+export function viewerCuts(raw: string | null | undefined,ownerEmail?:string|null) {
+  const rollout=process.env.CLIPS_VIEWER_COPIES?.trim();
+  if (rollout!=="1" && !(rollout?.includes("@") && (ownerEmail === undefined || viewerCopiesEnabled(ownerEmail)))) return "original";
+  const record=readEditsRecord(raw);
+  if (!record) return "original";
+  if (record.viewerCopyId === undefined && (process.env.CLIPS_RENDER_EXISTING_TRIMS!=="1" || !viewerCopiesEnabled(ownerEmail) || !cutRangesOf(parseEdits(raw)).length)) return "original";
   if (
-    !record ||
-    (typeof raw === "string" && !raw.trim()) ||
     (record.version !== undefined && record.version !== 1) ||
     (record.trims !== undefined &&
       (!Array.isArray(record.trims) ||
@@ -45,36 +51,20 @@ export function viewerCuts(raw: string | null | undefined) {
         )))
   )
     return "invalid";
-  if (!record.viewerCopyId && record.viewerCopyId !== undefined)
-    return "invalid";
-  if (!record.viewerCopyId) {
-    if (
-      process.env.CLIPS_RENDER_EXISTING_TRIMS !== "1" ||
-      !cutRangesOf(parseEdits(raw)).length
-    )
-      return "original";
-    return "copy";
-  }
-  return typeof record.viewerCopyId === "string" &&
-    cutRangesOf(parseEdits(raw)).length
-    ? "copy"
-    : "invalid";
+  if (record.viewerCopyId === undefined) return "copy";
+  return typeof record.viewerCopyId === "string" && record.viewerCopyId.length > 0 && cutRangesOf(parseEdits(raw)).length ? "copy" : "invalid";
 }
 
-export async function discardPreviousCopy(
-  id: string,
-  previous: string | null | undefined,
-  next: string,
+export async function syncViewerCopy(
+  id: string, previous: string | null | undefined, next: string, ownerEmail:string|null|undefined
 ) {
-  if (
-    viewerCuts(previous) !== "copy" ||
-    (viewerCuts(next) === "copy" &&
-      readEditsRecord(previous)?.viewerCopyId ===
-        readEditsRecord(next)?.viewerCopyId)
-  )
-    return;
-  const { discardCopies } = await import("./viewer-copy.js");
-  await discardCopies(id, previous);
+  if (!viewerCopiesEnabled(ownerEmail)) return;
+  if (readEditsRecord(previous)?.viewerCopyId === readEditsRecord(next)?.viewerCopyId) return;
+  if (viewerCuts(next,ownerEmail) === "copy") await viewerCopyFor(id,next,ownerEmail);
+  if (viewerCuts(previous,ownerEmail) === "copy") {
+    const { discardCopies } = await import("./viewer-copy.js");
+    await discardCopies(id,previous);
+  }
 }
 
 export type ViewerCopy =
@@ -93,7 +83,7 @@ export async function viewerCopyFor(
   ownerEmail: string | null | undefined,
   retry = false,
 ): Promise<ViewerCopy | null> {
-  const policy = viewerCuts(raw);
+  const policy = viewerCuts(raw,ownerEmail);
   if (policy === "original") return null;
   if (policy === "invalid") return { state: "failed" };
   try {

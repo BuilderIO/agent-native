@@ -15,7 +15,10 @@ const prepared = {
 };
 import { captureRouteError } from "@agent-native/core/server";
 import { AGENT_NATIVE_DEFAULT_SOCIAL_IMAGE } from "@agent-native/core/shared";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+beforeEach(()=>{ vi.stubEnv("CLIPS_VIEWER_COPIES","1"); });
+afterEach(()=>{vi.unstubAllEnvs();});
 
 const mockGetCookie = vi.hoisted(() => vi.fn());
 const mockGetQuery = vi.hoisted(() => vi.fn());

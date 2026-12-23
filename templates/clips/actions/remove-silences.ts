@@ -9,7 +9,7 @@ import { getDb, schema } from "../server/db/index.js";
 import { readEditsRecord } from "../server/lib/pending-redactions.js";
 import { assertRecordingNotExpired } from "../server/lib/recording-read-access.js";
 import {
-  discardPreviousCopy,
+  syncViewerCopy,
   saveViewerCuts,
 } from "../server/lib/viewer-cuts.js";
 import {
@@ -126,9 +126,10 @@ export default defineAction({
   }),
   mcpTool: "search",
   run: async (args) => {
-    assertRecordingNotExpired(
+    const access = assertRecordingNotExpired(
       await assertAccess("recording", args.recordingId, "editor"),
     );
+    const ownerEmail = (access.resource as {ownerEmail?:string}).ownerEmail;
 
     const db = getDb();
     const transcripts = await db
@@ -189,7 +190,7 @@ export default defineAction({
         (edits, range) => mergeExcluded(edits, range.startMs, range.endMs),
         currentEdits,
       );
-      const nextEditsJson = saveViewerCuts(previousEditsJson, next);
+      const nextEditsJson = saveViewerCuts(previousEditsJson, next,ownerEmail);
       if (nextEditsJson === previousEditsJson) {
         return {
           id: args.recordingId,
@@ -213,11 +214,10 @@ export default defineAction({
         .returning({ id: schema.recordings.id });
 
       if (result.length > 0) {
-        await discardPreviousCopy(
+        await syncViewerCopy(
           args.recordingId,
           previousEditsJson,
-          nextEditsJson,
-        );
+          nextEditsJson,ownerEmail);
         try {
           await writeAppState("refresh-signal", { ts: Date.now() });
         } catch (error) {

@@ -19,7 +19,7 @@ import {
 import { getDb, schema } from "../server/db/index.js";
 import { assertRecordingNotExpired } from "../server/lib/recording-read-access.js";
 import {
-  discardPreviousCopy,
+  syncViewerCopy,
   saveViewerCuts,
 } from "../server/lib/viewer-cuts.js";
 import { assertNativeRecordingMedia } from "./lib/native-media.js";
@@ -52,9 +52,10 @@ export default defineAction({
   }),
   mcpTool: "search",
   run: async (args) => {
-    assertRecordingNotExpired(
+    const access = assertRecordingNotExpired(
       await assertAccess("recording", args.recordingId, "editor"),
     );
+    const ownerEmail = (access.resource as {ownerEmail?:string}).ownerEmail;
 
     let incoming: Array<z.infer<typeof TrimSchema>>;
     if (typeof args.trims === "string") {
@@ -127,7 +128,7 @@ export default defineAction({
       isSameSave: (currentTrims) => isSameRecord(currentTrims, trims),
       write: ({ edits, previousEditsJson }) => {
         replacedEdits = previousEditsJson;
-        savedEdits = saveViewerCuts(previousEditsJson, { ...edits, trims });
+        savedEdits = saveViewerCuts(previousEditsJson, { ...edits, trims },ownerEmail);
         return db
           .update(schema.recordings)
           .set({
@@ -151,7 +152,7 @@ export default defineAction({
     const cuts = trims.filter((t) => t.excluded).length;
     if (outcome === "written") {
       if (savedEdits)
-        await discardPreviousCopy(args.recordingId, replacedEdits, savedEdits);
+        await syncViewerCopy(args.recordingId, replacedEdits, savedEdits,ownerEmail);
       await writeAppState("refresh-signal", { ts: Date.now() });
       console.log(
         `Set trims on ${args.recordingId}: ${cuts} cut(s), ${trims.length - cuts} split marker(s)`,

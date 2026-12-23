@@ -11,7 +11,10 @@ const prepared = {
   poster: "https://cdn.example.com/kept.jpg",
   animation: "https://cdn.example.com/kept.gif",
 };
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+beforeEach(()=>{ vi.stubEnv("CLIPS_VIEWER_COPIES","1"); });
+afterEach(()=>{vi.unstubAllEnvs();});
 
 const mockGetQuery = vi.hoisted(() => vi.fn());
 const mockSetResponseHeader = vi.hoisted(() => vi.fn());

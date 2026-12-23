@@ -8,7 +8,7 @@ import { parseEdits, popLastExcluded } from "../app/lib/timestamp-mapping.js";
 import { getDb, schema } from "../server/db/index.js";
 import { assertRecordingNotExpired } from "../server/lib/recording-read-access.js";
 import {
-  discardPreviousCopy,
+  syncViewerCopy,
   saveViewerCuts,
 } from "../server/lib/viewer-cuts.js";
 import { assertNativeRecordingMedia } from "./lib/native-media.js";
@@ -23,9 +23,10 @@ export default defineAction({
   }),
   mcpTool: "search",
   run: async (args) => {
-    assertRecordingNotExpired(
+    const access = assertRecordingNotExpired(
       await assertAccess("recording", args.recordingId, "editor"),
     );
+    const ownerEmail = (access.resource as {ownerEmail?:string}).ownerEmail;
 
     const db = getDb();
 
@@ -48,7 +49,7 @@ export default defineAction({
         return { id: args.recordingId, undone: false, editsJson: after };
       }
 
-      const nextEditsJson = saveViewerCuts(previousEditsJson, after);
+      const nextEditsJson = saveViewerCuts(previousEditsJson, after,ownerEmail);
       const result = await db
         .update(schema.recordings)
         .set({
@@ -66,11 +67,10 @@ export default defineAction({
         .returning({ id: schema.recordings.id });
 
       if (result.length > 0) {
-        await discardPreviousCopy(
+        await syncViewerCopy(
           args.recordingId,
           previousEditsJson,
-          nextEditsJson,
-        );
+          nextEditsJson,ownerEmail);
         await writeAppState("refresh-signal", { ts: Date.now() });
         console.log(
           `Undid last trim on ${args.recordingId} (now ${after.trims.filter((t) => t.excluded).length} excluded ranges)`,

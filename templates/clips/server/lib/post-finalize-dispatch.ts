@@ -10,6 +10,7 @@ import {
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 
 export type PostFinalizeJobKind =
+  | "viewer-copy"
   | "media-ready"
   | "seekable"
   | "thumbnail"
@@ -148,7 +149,7 @@ export async function dispatchPostFinalizeJob(args: {
         ? await requestDurableAcceptance()
         : await post(workerUrl);
     const response =
-      usesDurableBackground && !initialResponse.ok
+      usesDurableBackground && args.kind !== "viewer-copy" && !initialResponse.ok
         ? await post(resolveWorkerUrl(processorRoute))
         : initialResponse;
     if (response.ok) {

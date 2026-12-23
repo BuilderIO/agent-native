@@ -110,13 +110,6 @@ export function recordingDownloadRefusal(
         "This recording has redactions that aren't burned in yet. Apply or clear them, then ask for a download link.",
     };
   }
-  if (viewerCuts(recording.editsJson) !== "original") {
-    return {
-      errorCode: "not_ready",
-      statusCode: 409,
-      message: "This file is unavailable for a trimmed recording.",
-    };
-  }
   return null;
 }
 

@@ -155,7 +155,15 @@ vi.mock("../../../../actions/export-to-brain.js", () => ({
 import requestTranscript from "../../../../actions/request-transcript.js";
 import handler from "./post-finalize-worker.post";
 
+const mockRenderViewer=vi.hoisted(()=>vi.fn());
+vi.mock("../../../lib/viewer-copy.js",()=>({runViewerCopy:mockRenderViewer}));
 describe("post-finalize worker", () => {
+  it("awaits the signed viewer job in the recording owner context",async()=>{
+    mockReadBody.mockResolvedValue({recordingId:"rec-1",kind:"viewer-copy",token:"valid-token"});
+    mockRecordingWithStatus("ready");
+    await expect(handler({} as Parameters<typeof handler>[0])).resolves.toMatchObject({ok:true,kind:"viewer-copy"});
+    expect(mockRenderViewer).toHaveBeenCalledWith("rec-1","owner@example.test");
+  });
   beforeEach(() => {
     vi.clearAllMocks();
     vi.useFakeTimers();

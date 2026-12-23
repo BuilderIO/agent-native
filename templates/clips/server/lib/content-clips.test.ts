@@ -5,16 +5,10 @@ import { pathToFileURL } from "node:url";
 import { getTableConfig, type PgTable } from "drizzle-orm/pg-core";
 import { drizzle, type PgliteDatabase } from "drizzle-orm/pglite";
 import { mockEvent, type H3Event } from "h3";
-import {
-  afterAll,
-  afterEach,
-  beforeAll,
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi,
-} from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+beforeEach(()=>{ vi.stubEnv("CLIPS_VIEWER_COPIES","1"); });
+afterEach(()=>{vi.unstubAllEnvs();});
 
 const CLIPS_URL = "https://clips.example.test";
 const CONTENT_APP = "https://content.example.test";

@@ -4,6 +4,9 @@ vi.mock("../server/lib/viewer-copy.js", () => ({
 }));
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+beforeEach(()=>{ vi.stubEnv("CLIPS_VIEWER_COPIES","1"); });
+afterEach(()=>{vi.unstubAllEnvs();});
+
 const { MockForbiddenError } = vi.hoisted(() => {
   class MockForbiddenError extends Error {}
   return { MockForbiddenError };
