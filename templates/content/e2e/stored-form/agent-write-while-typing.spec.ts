@@ -196,7 +196,9 @@ for (const typing of ["during", "slow", "none", "after"] as const) {
       }
 
       // The newer save. B must hold the agent's text first, as a second
-      // reader of the page would.
+      // reader of the page would. A hidden tab may not sync, so B comes into
+      // view to read and type while A still holds the adoption.
+      await tabs.showAll();
       await expect(b.locator(ACTIVE_EDITOR)).toContainText(agent, {
         timeout: SAVED_WITHIN_MS,
       });
@@ -209,6 +211,8 @@ for (const typing of ["during", "slow", "none", "after"] as const) {
       );
       await typeAtParagraphEnd(b, CHARLIE, ` ${newer}`);
       await saved(newer);
+      // Back to A alone, so A leads again when the adoption is released.
+      await tabs.showOnly(a);
       await read;
       await expect(a.locator(ACTIVE_EDITOR)).toContainText(newer);
       await expect(a.locator(ACTIVE_EDITOR)).not.toContainText(agent);
@@ -227,6 +231,8 @@ for (const typing of ["during", "slow", "none", "after"] as const) {
       // fixed-sleep-ok: A's follow-up save is timed and sends no signal when there is nothing to send
       await a.waitForTimeout(SETTLE_MS);
       await tabs.settled();
+      // B catches up on everything A wrote while B was out of view.
+      await tabs.showAll();
 
       const savedBody = await body();
       const versions = (await (
