@@ -189,7 +189,7 @@ it("keeps app links and visible switching advice in the generated guides", async
     expect(output).toContain("Open a 340 MB PSD");
     // oracle-change: Jobs that take every app under a second are off the page.
     expect(output).not.toMatch(
-      /visual\/layers\.md|Duplicate a layer|Write PNG after Save/,
+      /visual\/layers\.md|Duplicate a layer|Undo the duplication|Write PNG after Save/,
     );
     expect(output).not.toContain("These tasks were timed separately.");
   }

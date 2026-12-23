@@ -261,8 +261,10 @@ it.each(reviews)(
     expect(html).toContain(
       photo ? "curves-photoshop-window.webp" : "riviera-photoshop.webp",
     );
-    // oracle-change: Jobs that take every app under a second are off the page.
-    expect(html).not.toMatch(/Duplicate a layer|Save a layered PSD/);
+    // oracle-change: Tasks that take both apps less than a second are gone.
+    expect(html).not.toMatch(
+      /Duplicate a layer|Save a layered PSD|Write PNG after Save/,
+    );
     // The review and the alternatives page read the same grade.
     const { score: overall, values } = guideScore(report.score);
     // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.

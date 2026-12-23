@@ -6,7 +6,7 @@ The test measures how long an open editor takes to display a selected file. We r
 
 We don’t grade speed from these runs. The editors ran in a fixed order, and some tasks varied by more than 15% between the fastest and slowest run without the five runs that calls for. A fair grade needs rounds in which the editors take turns. Launch includes the Photoshop alert, and saving and blur cover only two editors, so those tasks appear separately.
 
-The guide pages leave out jobs that take every app we timed less than a second at the median. PNG export, the layered save in Photoshop and PhotoCraft, the blur and the [layer shortcuts](layers.md) are recorded here only. PhotoCraft’s review compares only PhotoCraft and Photoshop, which both open the PSD in under a second, so it leaves out the opening time too.
+The guide pages leave out jobs that take every app we timed less than a second at the median. PNG export, the layered save in Photoshop and PhotoCraft, the blur and the [layer shortcuts](layers.md) stay on record but aren’t shown. PhotoCraft’s review compares only PhotoCraft and Photoshop, which both open the PSD in under a second, so it leaves out the opening time too.
 
 | App        | Warm opens in milliseconds         | Median in milliseconds |
 | ---------- | ---------------------------------- | ---------------------: |

@@ -10,10 +10,11 @@ import {
   pilotIds,
   type Reports,
 } from "../components/store-site/store-community-data";
-import type {
-  Fieldwork,
-  Feedback,
-  Trial,
+import {
+  withoutQuickTasks,
+  type Fieldwork,
+  type Feedback,
+  type Trial,
 } from "../components/store-site/store-fieldwork";
 import { evidenceUrl } from "../components/store-site/store-photo-report-data";
 
@@ -5966,6 +5967,7 @@ const reports: Partial<Record<string, Report>> = {
               task: "Open a 340 MB PSD",
               ms: [447.897, 349.963, 368.251, 389.565],
             },
+            { task: "Write PNG after Save", ms: [220.074, 205.562, 215.449] },
           ],
         },
         {
@@ -5975,18 +5977,63 @@ const reports: Partial<Record<string, Report>> = {
               task: "Open a 340 MB PSD",
               ms: [477.861, 449.149, 364.988, 388.458],
             },
+            { task: "Write PNG after Save", ms: [397.569, 400.59, 406.569] },
           ],
         },
         {
           app: "Compositor",
           tasks: [
             { task: "Open a 340 MB PSD", ms: [1588.869, 1187.592, 1209.352] },
+            {
+              task: "Write PNG after Save",
+              ms: [388.884, 407.583, 412.153],
+              attempts: 4,
+            },
           ],
         },
       ],
       images: [],
     },
     additionalTrials: [
+      {
+        timing: { kind: "desktop", apps: ["Photoshop", "PhotoCraft"] },
+        graded: true,
+        metric: "Saving a layered PSD and repeating a blur",
+        scope:
+          "PhotoCraft finished writing the layered copy about 65 ms sooner at the median. All eight layers matched the originals in every saved file. The two editors were too close to call on Gaussian blur.",
+        summary:
+          "Save As used the original 340 MB PSD. Photoshop’s Maximize Compatibility option was on. PhotoCraft used PSD Document. For the filter we used a flat 4096 × 3072 PNG of the same artwork. Repeating the filter avoids timing a preview the editor already drew.",
+        method:
+          "December 22, 2026 · M4 Max · Photoshop 28.1.0 and PhotoCraft 0.24.6. We measured from the last confirmation to the last observed file change, then checked stability for 1.8 seconds. Photoshop went first. We excluded two Photoshop saves with paging. Before every blur we undid the previous pass and checked the clean canvas. The repeat shortcut started the clock. Two matching captures of each editor’s own blurred reference stopped it. The filters may produce different pixels.",
+        source: "visual/large-psd.md#saving-a-layered-copy",
+        runs: [
+          {
+            app: "Photoshop",
+            tasks: [
+              {
+                task: "Save a layered PSD",
+                ms: [797.591, 820.844, 830.749],
+                attempts: 5,
+              },
+              {
+                task: "Repeat a 20 px Gaussian blur on a separate 4K PNG",
+                ms: [129.212, 133.128, 116.136],
+              },
+            ],
+          },
+          {
+            app: "PhotoCraft",
+            tasks: [
+              { task: "Save a layered PSD", ms: [575.836, 787.62, 755.542] },
+              {
+                task: "Repeat a 20 px Gaussian blur on a separate 4K PNG",
+                ms: [151.382, 130.274, 132.261],
+              },
+            ],
+          },
+        ],
+        images: [],
+      },
       {
         timing: {
           kind: "diagnostic",
@@ -6025,6 +6072,57 @@ const reports: Partial<Record<string, Report>> = {
               {
                 task: "Launch to Open dialog",
                 ms: [1292.458, 1048.071, 1193.09],
+              },
+            ],
+          },
+        ],
+        images: [],
+      },
+      {
+        timing: { kind: "diagnostic", apps: ["Photoshop", "Compositor"] },
+        metric: "Duplicating a layer and undoing the copy",
+        scope:
+          "Photoshop updated the Layers panel sooner in all six rounds of both tasks. We measured only these two shortcuts on a small PNG. These shortcuts say little about editing a large project.",
+        summary:
+          "We opened the same 512 × 512 image at 100% in both Mac apps. Command-J added a selected copy above the original. In a separate test, Command-Z removed the copy and selected the original again.",
+        method:
+          "December 21, 2026 · M4 Max · Photoshop 28.1.0 and Compositor 1.9.5 (91). We alternated the starting app after warmup and timed each shortcut through the second consecutive screenshot showing the expected layers and selection. Times include display and screen capture delays.",
+        source: "visual/layers.md",
+        runs: [
+          {
+            app: "Photoshop",
+            tasks: [
+              {
+                task: "Duplicate a layer",
+                ms: [
+                  53.765709, 50.522, 52.078084, 41.145916, 38.164625, 44.615833,
+                ],
+              },
+              {
+                task: "Undo the duplication",
+                ms: [
+                  49.881417, 47.545417, 52.701292, 53.168708, 44.938666,
+                  57.79325,
+                ],
+              },
+            ],
+          },
+          {
+            app: "Compositor",
+            tasks: [
+              {
+                task: "Duplicate a layer",
+                ms: [
+                  133.89375, 146.941291, 133.373416, 136.673125, 133.65075,
+                  129.669375,
+                ],
+              },
+              {
+                task: "Undo the duplication",
+                ms: [
+                  117.8255, 141.305375, 131.762042, 127.832041, 117.022959,
+                  123.500416,
+                ],
               },
             ],
           },
@@ -8418,7 +8516,23 @@ const reports: Partial<Record<string, Report>> = {
 export function ownReports(item: GuideFeedback) {
   return { period: "", ...currentReports<Reports>({ ...item, sources: [] }) };
 }
+/** What a page shows. Tasks that take every app less than a second stay out. */
 export function storeFieldwork(locale: string, slug?: string) {
+  const all = allFieldwork(locale, slug);
+  if (!all) return undefined;
+  const { trial: whole, additionalTrials: extras, ...rest } = all;
+  const trial = whole && withoutQuickTasks(whole);
+  const additionalTrials = extras?.flatMap(
+    (extra) => withoutQuickTasks(extra) ?? [],
+  );
+  return {
+    ...rest,
+    ...(trial && { trial }),
+    ...(additionalTrials?.length && { additionalTrials }),
+  };
+}
+
+function allFieldwork(locale: string, slug?: string): Fieldwork | undefined {
   const own = locale === "en-US" ? guideData(slug) : undefined;
   if (own) {
     const recorded = own.recordedTimings && recordedFieldwork(slug)?.trial;

@@ -1482,6 +1482,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               score={
                 scores.length === 1 ? (scores[0]?.performance ?? null) : null
               }
+              range={
+                scores.length === 1 ? scores[0]?.performanceRange : undefined
+              }
             />
           )}
           {extra && !hasPrimary && (
