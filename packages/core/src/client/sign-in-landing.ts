@@ -13,7 +13,7 @@ import {
   apiBaseUrl,
   appBasePath,
   appHomePath,
-  appPath,
+  appPathFromLocalRoute,
   isWorkspaceRuntime,
 } from "./api-path.js";
 import { serverSignInHref } from "./sign-in-return.js";
@@ -57,8 +57,14 @@ export function signInLandingLoader(
         typeof homePathOrArgs === "object" && homePathOrArgs.authFirst === true;
       // The existing continuation length bound falls back to the plain home.
       const token = authFirst
-        ? encodeContinuation(appPath(homeWithQuery), appBasePath()) ||
-          encodeContinuation(appPath(workspaceHome), appBasePath())
+        ? encodeContinuation(
+            appPathFromLocalRoute(homeWithQuery),
+            appBasePath(),
+          ) ||
+          encodeContinuation(
+            appPathFromLocalRoute(workspaceHome),
+            appBasePath(),
+          )
         : "";
       const destination = authFirst
         ? `${SIGN_IN_ENTRY_PATH}${

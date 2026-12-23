@@ -130,6 +130,21 @@ describe("landing redirects through the SSR router", () => {
     }
   });
 
+  it("mounts the auth-first continuation when the mount matches the home path", async () => {
+    vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE", "1");
+    vi.stubEnv("VITE_APP_BASE_PATH", "/home");
+    const response = await createHandler(undefined, true)("/home/");
+    const location = new URL(
+      response.headers.get("location") ?? "",
+      "https://app.example.test",
+    );
+
+    expect(location.pathname).toBe("/home/sign-in");
+    expect(decodeContinuation(location.searchParams.get("c"), "/home")).toBe(
+      "/home/home",
+    );
+  });
+
   it("preserves separate server sign-in and mounted UI home continuations", async () => {
     vi.stubEnv("VITE_APP_BASE_PATH", "/programs");
     vi.stubGlobal("__AGENT_NATIVE_APP_CONFIG__", {
