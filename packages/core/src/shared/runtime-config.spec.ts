@@ -146,6 +146,46 @@ describe("runtime configuration diagnostics", () => {
     ]);
   });
 
+  it("reports disabled sign-in on every build, but only checked apps at runtime", () => {
+    const codes = (phase: "build" | "runtime", authEnabled: boolean) =>
+      getRuntimeConfigReport(
+        { NODE_ENV: "production", AUTH_DISABLED: "true" },
+        { authEnabled, databaseRequired: false },
+        { phase },
+      ).issues.map((issue) => issue.code);
+    expect(codes("build", false)).toEqual(["auth-disabled-in-production"]);
+    expect(codes("build", true)).toContain("auth-disabled-in-production");
+    expect(codes("runtime", true)).toContain("auth-disabled-in-production");
+    expect(codes("runtime", false)).toEqual([]);
+  });
+
+  it("checks the first database address the server can use", () => {
+    const issues = (env: Record<string, string>) =>
+      getRuntimeConfigReport(
+        { NODE_ENV: "production", ...env },
+        { authEnabled: false },
+        { appName: "my-app" },
+      ).issues.map((issue) => [issue.code, issue.envKeys]);
+    const hosted = "postgres://db.example/app";
+    const invalid = "https://example.invalid";
+    const local = "local-database-in-production";
+    expect(
+      issues({ MY_APP_DATABASE_URL: invalid, DATABASE_URL: hosted }),
+    ).toEqual([]);
+    expect(
+      issues({ DATABASE_URL: "pglite:db", NETLIFY_DATABASE_URL: hosted }),
+    ).toEqual([[local, ["DATABASE_URL"]]]);
+    expect(issues({ MY_APP_DATABASE_URL: " ", DATABASE_URL: invalid })).toEqual(
+      [[local, ["DATABASE_URL"]]],
+    );
+    expect(issues({})).toEqual([
+      [
+        "missing-database-url",
+        ["MY_APP_DATABASE_URL", "DATABASE_URL", "NETLIFY_DATABASE_URL"],
+      ],
+    ]);
+  });
+
   it("checks the database independently when an app opts out of auth", () => {
     const report = getRuntimeConfigReport(
       { NODE_ENV: "production" },

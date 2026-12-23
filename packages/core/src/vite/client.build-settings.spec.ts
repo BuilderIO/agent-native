@@ -6,6 +6,7 @@ import { build, resolveConfig } from "vite";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { _ensureGuardedScaffold } from "../cli/create.js";
+import { getRuntimeDatabaseSource } from "../db/client.js";
 import { agentNative } from "./client.js";
 
 const docs = "https://www.agent-native.com/docs/deployment";
@@ -294,6 +295,51 @@ describe("production build settings", () => {
       await buildApp();
       expect(console.warn).toHaveBeenCalledExactlyOnceWith(
         `[agent-native] Warning. ${explanation} ${docs}`,
+      );
+    });
+
+    it("fails with sign-in disabled even when the app turns the sign-in check off", async () => {
+      fs.writeFileSync(
+        "agent-native.json",
+        JSON.stringify({ runtime: { auth: { enabled: false } } }),
+      );
+      _ensureGuardedScaffold(directory);
+      vi.stubEnv("DATABASE_URL", database);
+      await buildApp();
+      expect(console.warn).not.toHaveBeenCalled();
+      vi.stubEnv("AUTH_DISABLED", "true");
+      await expect(buildApp()).rejects.toThrow(
+        "Authentication is disabled in production. Remove AUTH_DISABLED.",
+      );
+    });
+
+    it.each([
+      "https://example.invalid",
+      "mysql://db.example/app",
+      "postgres://",
+      "db.example/app",
+      "file:example-path",
+    ])("rejects %s, which the server can't open", async (value) => {
+      vi.stubEnv("BETTER_AUTH_SECRET", signingSecret);
+      vi.stubEnv("DATABASE_URL", value);
+      expect(getRuntimeDatabaseSource()).toBe("default");
+      await expect(buildApp()).rejects.toThrow(
+        "Point DATABASE_URL to a hosted PostgreSQL database.",
+      );
+    });
+
+    it("uses the same database as the server when the app's own address is invalid", async () => {
+      vi.stubEnv("APP_NAME", "my-app");
+      vi.stubEnv("BETTER_AUTH_SECRET", signingSecret);
+      vi.stubEnv("MY_APP_DATABASE_URL", "https://example.invalid");
+      vi.stubEnv("DATABASE_URL", database);
+      expect(getRuntimeDatabaseSource()).toBe("DATABASE_URL");
+      await buildApp();
+      expect(console.warn).not.toHaveBeenCalled();
+      vi.stubEnv("DATABASE_URL", "pglite:example-path");
+      vi.stubEnv("NETLIFY_DATABASE_URL", database);
+      await expect(buildApp()).rejects.toThrow(
+        "Point DATABASE_URL to a hosted PostgreSQL database.",
       );
     });
 
