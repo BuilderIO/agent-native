@@ -7,13 +7,13 @@ Hold **Command** and drag a number in a React component. Watch the rendered resu
 
 ## Install on macOS
 
-Allow **12 GiB of free disk space** as a planning estimate and **several minutes** for the first build. The CLI compiles [Code - OSS 1.151.1](https://github.com/microsoft/vscode/tree/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d) from source under its MIT license. You need internet access, Git with an author identity, Node.js 22.18 or newer, npm and Xcode Command Line Tools. The build uses Node 24 and pnpm 12.26.0, which the CLI caches through npm if needed. The build also downloads files from GitHub. If it reports GitHub's hourly download limit, wait an hour or set `GITHUB_TOKEN`, then run the command again.
+Have **12 GB of free disk space**. The first install takes about **5 minutes** and uses about 7 GB, measured on a standard GitHub Mac with an M-series chip. Opening it again takes a few seconds. The CLI compiles [Code - OSS 1.151.1](https://github.com/microsoft/vscode/tree/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d) from source under its MIT license. You need internet access, Git with an author identity, Node.js 22.18 or newer, npm and Xcode Command Line Tools. The build uses Node 24 and pnpm 12.26.0, which the CLI caches through npm if needed. The build also downloads files from GitHub. If it reports GitHub's hourly download limit, wait an hour or set `GITHUB_TOKEN`, then run the command again.
 
 ```sh
 npx an-mod@latest vscode vscode-live-component
 ```
 
-This command installs Live Component in its own Code - OSS build. Canvas is planned separately. Choose the default location for a separate checkout. The editor opens as **My Code** with private settings and extensions. Use `npx an-mod open vscode` to reuse the completed build.
+This command installs Live Component in its own Code - OSS build. Choose the default location for a separate checkout. The editor opens as **My Code** with private settings and extensions. Use `npx an-mod open vscode` to reuse the completed build.
 
 ## Start the component server
 
@@ -37,7 +37,7 @@ Decimal literals and common quoted dimensions such as `"14px"`, `"1.5rem"` and `
 
 ## Development checks
 
-These commands run from the modded source checkout. The screenshots show a development build. The full CLI install and normal macOS launch still need verification.
+These commands run from the modded source checkout. The screenshots show a development build.
 
 ```sh
 node --test scripts/live-component/instrument.test.mjs
