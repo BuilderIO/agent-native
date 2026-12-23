@@ -5955,7 +5955,7 @@ const reports: Partial<Record<string, Report>> = {
       scope:
         "Photoshop and PhotoCraft displayed the image in about four tenths of a second. Compositor 1.9.5 took about 1.2 seconds and needed File → Import.",
       summary:
-        "We used an uncompressed 4096 × 3072 PSD with eight full-size raster layers. One opaque layer hides the others. Compositor listed all eight by name. We verified every exported PNG against the original composite. The file tests throughput on simple artwork, with no editable type or effects.",
+        "We used an uncompressed 4096 × 3072 PSD with eight full-size raster layers. One opaque layer hides the others. Compositor listed all eight by name. The file tests throughput on simple artwork, with no editable type or effects.",
       method:
         "December 22, 2026 · M4 Max, 48 GB, macOS 27.2. Open ran from Return to two matching canvas captures with each app already running. PhotoCraft 0.24.6 went first at 33.3% zoom, then Photoshop 28.1.0 at 50% and Compositor 1.9.5 at 56.9%. Warm caches, fixed order, different zoom levels and scratch space warnings in the first two editors limit the comparison. We leave out jobs that took every app we timed less than a second, such as writing a PNG. Some times also varied by more than 15% from run to run, so we haven’t graded speed.",
       source: "visual/large-psd.md",
@@ -6041,7 +6041,7 @@ const reports: Partial<Record<string, Report>> = {
         },
         metric: "How soon could we open a file after launch?",
         scope:
-          "PhotoCraft and Compositor reached the Open dialog in just over a second. Photoshop took about four seconds, including a low scratch space warning on every launch. We’d clear space and retest before treating that gap as typical.",
+          "PhotoCraft and Compositor 1.9.5 reached the Open dialog in just over a second. Photoshop took about four seconds, including a low scratch space warning on every launch. We’d clear space and retest before treating that gap as typical.",
         summary:
           "Each app started from a fresh process with the system cache warm. Photoshop and PhotoCraft alternated first position in three pairs. Compositor ran afterward. Photoshop’s first run took almost 12 seconds. Its other two took under four.",
         method:

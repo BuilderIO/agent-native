@@ -16,7 +16,7 @@ export const photoshopAlternatives: AlternativesGuide = {
       ],
       bad: [
         "**You never finish paying for it.** Photoshop alone is $22.99 a month in the US with a year’s commitment, or $19.99 in a plan with Lightroom. People also complain about price rises and the fee for leaving early.",
-        "**Crashes and slowdowns come up again and again.** Some people lost work, and one went back to the 2024 version because the 2026 one lagged. It was quick when we timed it on a new Mac.",
+        "**Crashes and slowdowns come up again and again.** Some people lost work, and one went back to the 2024 version because the 2026 one lagged. On a new Mac, it opened our 340 MB test PSD in under a second.",
         "**It changes when you don’t ask it to.** People describe updates that moved things around, and AI features they never wanted.",
       ],
       quotes: [
