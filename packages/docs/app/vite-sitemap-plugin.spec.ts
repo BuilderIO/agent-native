@@ -17,6 +17,7 @@ import { loadSiteContentFromDisk } from "../lib/site-content-node";
 import { inventoryPublicAssets } from "../nitro.config";
 import { DOCS_LOCALES, sitePathForLocale } from "./components/docs-locale";
 import { reviewFor } from "./components/store-site/guides";
+import { heldApps } from "./components/store-site/held-ranking";
 import { alternatives } from "./components/store-site/store-alternatives-data";
 import {
   appDescriptions,
@@ -27,7 +28,6 @@ import { listingCopy } from "./components/store-site/store-listing-copy";
 import { modSummary } from "./components/store-site/store-mods-copy";
 import { mods } from "./components/store-site/store-mods-data";
 import { buildStorePages } from "./components/store-site/store-pages";
-import { rankApps } from "./components/store-site/store-scoring";
 import enUS from "./i18n/en-US";
 import { guideScore } from "./lib/alternatives-pages.server";
 import { storeMessages } from "./lib/store-messages.server";
@@ -95,12 +95,9 @@ describe("docs agent web generation", () => {
       const reviewed = reviewFor(id)?.original === slug;
       expect(reviewed && !byPath.has(review)).toBe(false);
       const destination = reviewed ? review : path + "#score-" + id;
-      // oracle-change: Apps without a place yet are listed by name.
-      const { ranked, testing } = rankApps([guideScore(row)]);
-      const placed = ranked.length + testing.length > 0;
-      expect(index?.includes("(" + destination + ")")).toBe(placed);
-      expect(placed || index?.includes(app.replace(/^Agent-Native /, ""))).toBe(
-        true,
+      // oracle-change: The index keeps the apps it had until every app gets a place.
+      expect(index?.includes("(" + destination + ")")).toBe(
+        heldApps.some((held) => held.id === id),
       );
       const page = byPath.get(path)?.markdown?.split("### [" + app + "](")[1];
       const own = byPath.get(review)?.markdown?.split("### " + app)[1];

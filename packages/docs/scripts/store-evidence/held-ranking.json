@@ -1,0 +1,161 @@
+[
+  {
+    "id": "figcraft",
+    "app": "FigCraft",
+    "slug": "figma",
+    "original": "Figma",
+    "category": "creative",
+    "compares": true,
+    "timed": false,
+    "values": [72.22222222222223, 80.95238095238095, null, 100, null]
+  },
+  {
+    "id": "openpencil",
+    "app": "OpenPencil",
+    "slug": "figma",
+    "original": "Figma",
+    "category": "creative",
+    "compares": true,
+    "timed": true,
+    "values": [
+      61.111111111111114,
+      85.71428571428571,
+      null,
+      77.77777777777779,
+      null
+    ]
+  },
+  {
+    "id": "photocraft",
+    "app": "PhotoCraft",
+    "slug": "photoshop",
+    "original": "Adobe Photoshop",
+    "category": "creative",
+    "compares": true,
+    "timed": false,
+    "values": [
+      72.22222222222223, 77.27272727272727, 83.03471980188513, 100,
+      67.46031746031746
+    ]
+  },
+  {
+    "id": "compositor",
+    "app": "Compositor",
+    "slug": "photoshop",
+    "original": "Adobe Photoshop",
+    "category": "creative",
+    "compares": true,
+    "timed": true,
+    "values": [38.888888888888886, null, null, 100, null]
+  },
+  {
+    "id": "excalidraw",
+    "app": "Excalidraw",
+    "slug": "miro",
+    "original": "Miro",
+    "category": "data",
+    "compares": true,
+    "timed": false,
+    "values": [72.22222222222223, null, null, null, 83.17757009345794]
+  },
+  {
+    "id": "mermaid",
+    "app": "Mermaid Live Editor",
+    "slug": "miro",
+    "original": "Miro",
+    "category": "data",
+    "compares": true,
+    "timed": false,
+    "values": [66.66666666666667, null, null, null, null]
+  },
+  {
+    "id": "code-server",
+    "app": "VS Code (OSS)",
+    "slug": "vs-code",
+    "original": "Visual Studio Code",
+    "category": "editors",
+    "compares": false,
+    "timed": false,
+    "values": [91.37931034482759, null, null, 100, 68.64406779661017]
+  },
+  {
+    "id": "zed",
+    "app": "Zed",
+    "slug": "vs-code",
+    "original": "Visual Studio Code",
+    "category": "editors",
+    "compares": false,
+    "timed": false,
+    "values": [81.03448275862068, null, null, 100, 69.1588785046729]
+  },
+  {
+    "id": "opencode",
+    "app": "OpenCode",
+    "slug": "claude-code",
+    "original": "Claude Code",
+    "category": "editors",
+    "compares": false,
+    "timed": false,
+    "values": [null, null, null, 100, 58.44155844155844]
+  },
+  {
+    "id": "wordcraft",
+    "app": "WordCraft",
+    "slug": "word",
+    "original": "Microsoft Word",
+    "category": "office",
+    "compares": true,
+    "timed": false,
+    "values": [75, null, null, 100, null]
+  },
+  {
+    "id": "gridcraft",
+    "app": "GridCraft",
+    "slug": "excel",
+    "original": "Microsoft Excel",
+    "category": "office",
+    "compares": true,
+    "timed": false,
+    "values": [50, null, null, 100, null]
+  },
+  {
+    "id": "deckcraft",
+    "app": "DeckCraft",
+    "slug": "powerpoint",
+    "original": "Microsoft PowerPoint",
+    "category": "office",
+    "compares": true,
+    "timed": false,
+    "values": [72.72727272727273, null, null, 100, null]
+  },
+  {
+    "id": "brave",
+    "app": "Brave",
+    "slug": "google-chrome",
+    "original": "Google Chrome",
+    "category": "data",
+    "compares": false,
+    "timed": false,
+    "values": [91.66666666666667, null, null, 100, 65]
+  },
+  {
+    "id": "zen",
+    "app": "Zen",
+    "slug": "google-chrome",
+    "original": "Google Chrome",
+    "category": "data",
+    "compares": false,
+    "timed": false,
+    "values": [50, null, null, 100, 67.85714285714286]
+  },
+  {
+    "id": "dbeaver",
+    "app": "DBeaver",
+    "slug": "datagrip",
+    "original": "DataGrip",
+    "category": "data",
+    "compares": false,
+    "timed": false,
+    "values": [92.85714285714286, null, 100, 100, 64]
+  }
+]

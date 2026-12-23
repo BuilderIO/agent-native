@@ -54,7 +54,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: topic(2),
         explanation:
-          "We don’t show speed grades yet, and speed doesn’t count toward the overall grade. Pages with timings show the times themselves. We time desktop-first products in their desktop apps, web-first products in a browser and command-line tools in a terminal. We exclude timings when we can’t confirm which edition ran. When we grade speed, an app will need at least three tasks that match the other apps’, with at least three valid rounds of each. We’ll take its middle time for each task and divide it by the fastest app’s middle time. We’ll combine those ratios with a geometric mean, and the score will be 100 divided by that mean. Taking twice as long will earn 50. Desktop editor timings use the first captured readable text and first visible edit on the M2 Pro. We gave Claude Code and OpenCode the same tasks and checked for the same results. Local scripts used each client’s own protocol. No AI model ran.",
+          "Our guides and reviews don’t show speed grades yet, and speed doesn’t count toward their overall grades. Pages with timings show the times themselves. We time desktop-first products in their desktop apps, web-first products in a browser and command-line tools in a terminal. We exclude timings when we can’t confirm which edition ran. When we grade speed, an app will need at least three tasks that match the other apps’, with at least three valid rounds of each. We’ll take its middle time for each task and divide it by the fastest app’s middle time. We’ll combine those ratios with a geometric mean, and the score will be 100 divided by that mean. Taking twice as long will earn 50. Desktop editor timings use the first captured readable text and first visible edit on the M2 Pro. We gave Claude Code and OpenCode the same tasks and checked for the same results. Local scripts used each client’s own protocol. No AI model ran.",
         sources: [
           ["Timing rules", components + "store-fieldwork.tsx"],
           ["Client trials", evidence + "fieldwork/dev/README.md"],
@@ -102,18 +102,18 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Places in the ranking",
         explanation:
-          "Every app with a features grade has a place. When a grade is missing, the score averages the others and says “so far”, and there’s no letter until every grade that applies is in. Each page checks the features people need when switching from that original, so an app we compare with several has several features grades. The ranking uses one: the original whose main job is closest to what the app’s own maker says it is. That choice doesn’t depend on the scores. At the same score, a complete grade comes before one “so far”. We make some of these apps, so we rank ours only once every grade is in.",
+          "The ranking page still shows the scores from our earlier rule, so they can differ from our guides and reviews. An app has a place there once it has a grade in every category that applies. Performance counts for 20% and user feedback for 10%. We’ll move the page to the rule above.",
         sources: [
-          ["Ranked apps", docs + "app/lib/store-report.server.ts"],
-          ["Ranking rule", components + "store-scoring.ts"],
+          ["Ranked apps", evidence + "held-ranking.json"],
+          ["Ranking rule", components + "held-ranking.ts"],
         ],
       },
       {
         topic: "Changing the weights",
         explanation:
-          "You can move the weights on the ranking page. It reorders the apps there and leaves our guides alone. Setting a weight to zero doesn’t finish the score of an app that’s still missing that grade.",
+          "You can move the weights on the ranking page. It reorders the apps there and leaves our guides alone. Setting a weight to zero doesn’t rank an app that’s still missing that grade.",
         sources: [
-          ["Ranking code", components + "store-benchmark-ranking.tsx"],
+          ["Ranking code", components + "store-benchmarks-held.tsx"],
           ["Adjust the weights", benchmarkIndex.path],
         ],
       },
@@ -159,7 +159,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Coverage depends on the job",
         explanation:
-          "The ranking covers the apps in our guides and reviews that have open source code. Some of them also have paid or closed parts. Each guide uses the default weights above. Changing the weights updates the rankings only. Each original has its own task list, so compare alternatives for the same job first.",
+          "The ranking covers selected comparisons. Each guide uses the default weights above. Changing the weights updates the rankings only. Each original has its own task list, so compare alternatives for the same job first.",
         sources: [
           ["Guide grading code", components + "store-grade-table.tsx"],
           ["Comparison guides", "/apps/alternatives/"],

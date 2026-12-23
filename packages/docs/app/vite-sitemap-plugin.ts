@@ -32,7 +32,6 @@ import {
   type SiteContent,
 } from "../lib/site-content";
 import { loadSiteContentFromDisk } from "../lib/site-content-node";
-import choices from "../scripts/store-evidence/ranking.json";
 import { communityApps } from "./components/community-apps";
 import {
   DOCS_HOME_SLUG,
@@ -47,31 +46,19 @@ import {
 import { isRedirectedDocsPath } from "./components/docs-slug-redirects";
 import { methodologyMarkdown } from "./components/store-site/benchmark-methodology";
 import {
-  benchmarkHref,
   benchmarkIndex,
   benchmarkMethodology,
-  connections,
 } from "./components/store-site/benchmark-pages";
+import { heldMarkdown } from "./components/store-site/held-ranking";
 import {
   alternatives,
   alternativesPath,
 } from "./components/store-site/store-alternatives-data";
-import { display } from "./components/store-site/store-grade";
 import {
   appsMarkdown,
   buildStorePages,
   buildModPages,
 } from "./components/store-site/store-pages";
-import {
-  appValues,
-  gradeColumns,
-  benchmarkFields,
-  gradesMarkdown,
-  notCountedText,
-  rankApps,
-  rankingNote,
-  unrankedNote,
-} from "./components/store-site/store-scoring";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
 import {
@@ -79,7 +66,6 @@ import {
   guideScore,
 } from "./lib/alternatives-pages.server";
 import { storeMessages } from "./lib/store-messages.server";
-import { benchmarkRows } from "./lib/store-report.server";
 import { buildReviewPages } from "./lib/store-review.server";
 
 export const SITE_URL = "https://www.agent-native.com";
@@ -823,32 +809,6 @@ function titleFromSlug(slug: string): string {
 }
 
 function benchmarkPages() {
-  const result = rankApps(benchmarkRows().map(guideScore));
-  const unranked = [
-    unrankedNote(result),
-    ...choices.notRanked.map(({ why }) => why),
-  ]
-    .filter(Boolean)
-    .join(" ");
-  const waiting = result.testing.map((row) => ({ ...row, rank: null }));
-  const ranking = [...result.ranked, ...waiting].map((row) => {
-    const grades = appValues(row);
-    const [overall, ...others] = gradesMarkdown(
-      grades,
-      gradeColumns.map(() => true),
-    ).map((line) => line.slice(2));
-    return [
-      `- ${row.rank === null ? "" : `#${row.rank} · `}[${row.app}](${benchmarkHref(row)}), compared with ${row.original}`,
-      // A letter waits until every grade that counts is in.
-      row.complete
-        ? overall
-        : row.rank === null
-          ? "File test in progress"
-          : `Overall · ${display(row.average)}/100 so far`,
-      ...others,
-      ...(connections[row.id] ? [connections[row.id]] : []),
-    ].join("; ");
-  });
   return [
     ...buildReviewPages(guideScore, SITE_URL),
     {
@@ -858,14 +818,7 @@ function benchmarkPages() {
         "",
         benchmarkIndex.description,
         "",
-        "## Rankings",
-        "",
-        ...[rankingNote(result), notCountedText(benchmarkFields)].flatMap(
-          (note) => (note ? [note, ""] : []),
-        ),
-        ...ranking,
-        "",
-        ...(unranked ? [unranked, ""] : []),
+        ...heldMarkdown(),
         `- [${benchmarkMethodology.title}](${benchmarkMethodology.path})`,
         "",
         `## [All comparison guides](${alternativesPath})`,
