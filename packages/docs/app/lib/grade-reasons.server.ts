@@ -353,11 +353,6 @@ export const gradeReasons: Partial<
           "We haven't timed the same drawing edits across these apps yet.",
         status: "Not tested",
       },
-      Compatibility: {
-        sentence:
-          "We haven't reopened edited drawings in AutoCAD yet to check whether text, layers and dimensions survive.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "CADCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -2545,11 +2540,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We haven't timed the same drawing edits across these apps yet.",
-        status: "Not tested",
-      },
-      Compatibility: {
-        sentence:
-          "We haven't reopened edited drawings in AutoCAD yet to check whether text, layers and dimensions survive.",
         status: "Not tested",
       },
       Development: {
