@@ -322,7 +322,8 @@ test("Interact keeps tall authored content reachable by scrolling the preview", 
 
   await expect(cue).toBeVisible();
   await expect.poll(cueFitsPreview).toBe(false);
-  await cue.scrollIntoViewIfNeeded();
+  await page.locator(INTERACTIVE_FRAME).hover();
+  await page.mouse.wheel(0, 1200);
   await expect.poll(cueFitsPreview).toBe(true);
 });
 

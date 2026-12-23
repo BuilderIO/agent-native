@@ -62,7 +62,8 @@ import {
 } from "../pending-edits";
 import { cancelPrototypeNavigationTransition } from "../prototype-navigation-transition";
 import {
-  computeInteractBottomInset,
+  findInteractToolbar,
+  measureInteractLayout,
   computeInteractZoomToFit,
   findInteractDock,
   mutationsTouchInteractToolbar,
@@ -828,16 +829,9 @@ export function useEditorModes({
     if (!container) return;
     const editorRoot = container.closest("[data-design-editor]") ?? document;
     const measureAvailableSize = () => {
-      const dock = findInteractDock(editorRoot);
-      const inset = computeInteractBottomInset(
-        container.getBoundingClientRect().bottom,
-        dock ? dock.getBoundingClientRect().top : null,
-        container.clientHeight,
-      );
-      const width = Math.max(1, Math.round(container.clientWidth - 48));
-      const height = Math.max(
-        1,
-        Math.round(container.clientHeight - 48 - inset),
+      const { inset, width, height } = measureInteractLayout(
+        editorRoot,
+        container,
       );
       setInteractBottomInset(inset);
       setInteractAvailableSize((current) =>
@@ -853,14 +847,14 @@ export function useEditorModes({
         ? null
         : new ResizeObserver(measureAvailableSize);
     observer?.observe(container);
-    let observedDock = findInteractDock(editorRoot);
+    let observedDock = findInteractDock(findInteractToolbar(editorRoot));
     if (observedDock) observer?.observe(observedDock);
     const mutationObserver =
       typeof MutationObserver === "undefined"
         ? null
         : new MutationObserver((records) => {
             if (!mutationsTouchInteractToolbar(records)) return;
-            const nextDock = findInteractDock(editorRoot);
+            const nextDock = findInteractDock(findInteractToolbar(editorRoot));
             if (nextDock !== observedDock) {
               if (observedDock) observer?.unobserve(observedDock);
               if (nextDock) observer?.observe(nextDock);

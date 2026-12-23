@@ -144,12 +144,38 @@ export function findInteractToolbar(root: ParentNode): HTMLElement | null {
 const INTERACT_CHROME_SELECTOR = `${INTERACT_TOOLBAR_SELECTOR}, [data-design-ask-agent-bar]`;
 
 /** The open Ask Agent bar sits above the toolbar inside the same flex dock. */
-export function findInteractDock(root: ParentNode): HTMLElement | null {
-  const toolbar = findInteractToolbar(root);
+export function findInteractDock(
+  toolbar: HTMLElement | null,
+): HTMLElement | null {
   return (
     toolbar?.closest<HTMLElement>("[data-design-bottom-toolbar-dock]") ??
     toolbar
   );
+}
+
+// The dock sets the visible scroll area. Only the toolbar row sizes the
+// device, so composing a longer question never changes its viewport or zoom.
+export function measureInteractLayout(
+  root: ParentNode,
+  container: HTMLElement,
+) {
+  const bottom = container.getBoundingClientRect().bottom;
+  const overlap = (element: HTMLElement | null) =>
+    computeInteractBottomInset(
+      bottom,
+      element?.getBoundingClientRect().top ?? null,
+      container.clientHeight,
+    );
+  const toolbar = findInteractToolbar(root);
+  const dock = findInteractDock(toolbar);
+  return {
+    inset: overlap(dock),
+    width: Math.max(1, Math.round(container.clientWidth - 48)),
+    height: Math.max(
+      1,
+      Math.round(container.clientHeight - 48 - overlap(toolbar)),
+    ),
+  };
 }
 
 export function mutationsTouchInteractToolbar(
