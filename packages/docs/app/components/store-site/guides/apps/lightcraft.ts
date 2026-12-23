@@ -86,7 +86,7 @@ export const lightcraft: AppGuide = {
   takeaway:
     "**Choose LightCraft if you edit on one computer, now and then, and like what it does with your own photos.** Keep Lightroom for paid work, for editing on your phone, or if you have years of finished edits that must look the same. If you want layers and text as well, Pixelmator Pro costs $49.99 once on a Mac.",
   feedback:
-    "LightCraft has grades for features and development. Compatibility isn't graded, because we haven't checked LightCraft's saved edits in Lightroom, so there's no overall grade. Speed and user feedback aren't graded either. Most of the feature list comes from what each maker publishes. We tried three of the features ourselves in both apps: ratings and flags, comparing two photos, and adjusting one area by hand.",
+    "LightCraft has grades for features and development. Compatibility isn't graded, because we haven't checked LightCraft's saved edits in Lightroom, so its overall score says “so far”. Speed and user feedback aren't graded either. Most of the feature list comes from what each maker publishes. We tried three of the features ourselves in both apps: ratings and flags, comparing two photos, and adjusting one area by hand.",
   original: "lightroom",
   studies: {},
   stories: [

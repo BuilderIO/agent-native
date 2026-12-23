@@ -79,7 +79,7 @@ export const graphviz: AppGuide = {
   takeaway:
     "**Use Graphviz Online for maps of connections**, especially when the list already sits in a spreadsheet or a script. It’s free, and it does the part you’d enjoy least. **Stay with OmniGraffle for floor plans, wireframes and any drawing where you care about each line.** For everyday flowcharts, pick something else, such as Excalidraw. The page’s code hasn’t changed since March 2026, but your text opens in any Graphviz tool, so you won’t be stranded.",
   feedback:
-    "Graphviz Online’s user feedback isn’t graded yet. OmniGraffle’s user feedback comes from Hacker News, Bluesky, the Mac App Store and personal blogs. Mac App Store reviewers were more critical than people on Hacker News or Bluesky. We haven’t used OmniGraffle ourselves, so what we say about it comes from its own pages and the people who use it. Some other grades are missing too, so there’s no overall grade.",
+    "Graphviz Online’s user feedback isn’t graded yet. OmniGraffle’s user feedback comes from Hacker News, Bluesky, the Mac App Store and personal blogs. Mac App Store reviewers were more critical than people on Hacker News or Bluesky. We haven’t used OmniGraffle ourselves, so what we say about it comes from its own pages and the people who use it. Some other grades are missing too, so Graphviz Online’s overall score says “so far”.",
   original: "omnigraffle",
   stories: [
     {

@@ -70,7 +70,7 @@ export const excalidraw: AppGuide = {
   takeaway:
     "**Switch to Excalidraw for thinking, explaining and small-group sketching.** It asks nothing of the people you invite, and that matters more than any missing feature. **Stay with Miro for workshops** with votes, timers and a crowd, or for a board a team will live in for months. Miro changed owners in October 2026 and cut many jobs in December, though it says nothing changes for customers. If that worries you, try your next small meeting in Excalidraw.",
   feedback:
-    "Excalidraw’s user feedback grade comes mostly from Hacker News, where programmers gather, and from Bluesky. People who run workshops for a living may see Miro differently. What we say about Miro comes from its own pages and the people who use it, because we haven’t used it ourselves. Some grades are still missing, so there’s no overall grade.",
+    "Excalidraw’s user feedback grade comes mostly from Hacker News, where programmers gather, and from Bluesky. People who run workshops for a living may see Miro differently. What we say about Miro comes from its own pages and the people who use it, because we haven’t used it ourselves. Some grades are still missing, so both overall scores say “so far”.",
   original: "miro",
   stories: [
     {
