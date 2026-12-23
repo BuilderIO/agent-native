@@ -327,7 +327,8 @@ it.each(["design", "clips"])(
 );
 
 it("says which apps are built with Agent-Native", () => {
-  const labelled = apps.filter((app) => {
+  const labels = new Map<string, string>();
+  for (const app of apps) {
     const { unmount } = render(
       <MemoryRouter>
         <AppDetail app={app} />
@@ -336,13 +337,13 @@ it("says which apps are built with Agent-Native", () => {
     const href = screen
       .queryByRole("link", { name: "store.builtWith" })
       ?.getAttribute("href");
+    if (href) labels.set(app.id, href);
     unmount();
-    if (href) expect(href).toBe("/fr-fr/framework/");
-    return href;
-  });
-  expect(labelled.map(({ id }) => id).sort()).toEqual(
+  }
+  expect([...labels.keys()].sort()).toEqual(
     Object.keys(firstPartyNames).sort(),
   );
+  expect([...new Set(labels.values())]).toEqual(["/fr-fr/framework/"]);
 });
 
 it.each([true, false])(
