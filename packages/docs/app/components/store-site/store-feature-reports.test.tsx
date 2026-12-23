@@ -254,11 +254,30 @@ it("grades a rechecked app on 40 reports in total, unless one source sways it", 
   });
 });
 
+it("flags iPhone and iPad reviews at one fifth of the counted reports", async () => {
+  const { feedbackSummary } = await import("./store-community-data");
+  const label = "Apple App Store (iPhone and iPad)";
+  const note = (mobile: number) =>
+    feedbackSummary({
+      name: "Example",
+      sources: [
+        { label, counts: [2, 1, mobile - 3] },
+        { label: "Hacker News", counts: [40 - mobile, 0, 0] },
+      ],
+      bugReports: { GitHub: 30 },
+    }).phoneNote;
+  expect(note(8)).toBe(
+    "8 of these 40 reports are about its iPhone and iPad app.",
+  );
+  expect(note(7)).toBeUndefined();
+});
+
 it("names phone app reviews for what they are and holds unchecked letters", async () => {
   const { currentReports, feedbackSummary, benchmarkFeedback } =
     await import("./store-community-data");
   const reports = (name: string) => currentReports({ name, sources: [] });
   const sheets = reports("Google Sheets");
+  expect(feedbackSummary(sheets).phoneNote).toBeUndefined();
   expect(feedbackSummary(sheets).plus).toBe(
     "plus 57 App Store reviews of the iPhone and iPad app, which we don’t score",
   );

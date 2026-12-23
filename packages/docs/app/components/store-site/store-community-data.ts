@@ -207,6 +207,13 @@ export function feedbackSummary({ sources, bugReports }: Reports) {
     sources.reduce((sum, source) => sum + (source.counts[i] ?? 0), 0),
   );
   const total = counts.reduce((a, b) => a + b, 0);
+  const mobile = sources
+    .find(({ label }) => label === "Apple App Store (iPhone and iPad)")
+    ?.counts.reduce((sum, n) => sum + n, 0);
+  const phoneNote =
+    mobile && mobile * 5 >= total
+      ? `${mobile} of these ${total} reports are about its iPhone and iPad app.`
+      : undefined;
   const left = Object.entries(bugReports ?? {})
     .filter(([, n]) => n > 0)
     .map(([label, n]) => {
@@ -233,6 +240,7 @@ export function feedbackSummary({ sources, bugReports }: Reports) {
       ? total + (total === 1 ? " report" : " reports")
       : "Still collecting reports",
     plus,
+    phoneNote,
   };
 }
 
@@ -249,7 +257,7 @@ export function feedbackMarkdown({
     [feedbackLabels.love, love],
     [feedbackLabels.miss, miss],
   ].flatMap(([label, body]) => (body ? [`**${label}**\n\n${body}`] : []));
-  const { text, plus } = feedbackSummary(reports);
+  const { text, plus, phoneNote } = feedbackSummary(reports);
   const { score } = benchmarkFeedback(reports.sources);
   const names = reports.sources.map(({ label }) => label).join(", ");
   return [
@@ -260,6 +268,7 @@ export function feedbackMarkdown({
       text + (plus ? ", " + plus : ""),
       ...(names ? ["Sources: " + names] : []),
     ].join(" · "),
+    ...(phoneNote ? [phoneNote] : []),
     ...(topics.length ? topics : takeaway ? [takeaway] : []),
     ...quotes.map(
       ({ text, source, href }) => `> “${text}” [${source}](${href})`,
