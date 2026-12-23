@@ -154,8 +154,8 @@ const docsNavigation: RecordedTrial = {
 type Report = Omit<Fieldwork, "trial" | "additionalTrials"> & {
   trial?: RecordedTrial;
   additionalTrials?: RecordedTrial[];
-  /** Keeps the times on record but off every page, until they earn a grade. */
-  timingsHidden?: true;
+  /** Keeps ungraded times on record but off every page. */
+  hideUngraded?: true;
 };
 const reports: Partial<Record<string, Report>> = {
   "ableton-live": {
@@ -5895,10 +5895,10 @@ const reports: Partial<Record<string, Report>> = {
     ],
   },
   photoshop: {
-    // Remove this once rotating rounds replace these runs and give a grade.
-    timingsHidden: true,
+    hideUngraded: true,
     trial: {
-      // Timed in a fixed order, with too much spread for three runs.
+      // Timed in a fixed order, with too much spread for three runs. Rotating
+      // rounds go in as "desktop", and then the pages show their times.
       timing: {
         kind: "diagnostic",
         apps: ["Photoshop", "PhotoCraft", "Compositor"],
@@ -8469,11 +8469,14 @@ export function ownReports(item: GuideFeedback) {
   return { period: "", ...currentReports<Reports>({ ...item, sources: [] }) };
 }
 /** What a page shows. Tasks that take every app less than a second stay out. */
-export function storeFieldwork(locale: string, slug?: string) {
+export function storeFieldwork(
+  locale: string,
+  slug?: string,
+): Fieldwork | undefined {
   const all = allFieldwork(locale, slug);
   if (!all) return undefined;
   const { trial: whole, additionalTrials: extras, ...rest } = all;
-  if (slug && reports[slug]?.timingsHidden) return rest;
+  if (slug && reports[slug]?.hideUngraded && whole?.unranked) return rest;
   const trial = whole && withoutQuickTasks(whole);
   const additionalTrials = extras?.flatMap(
     (extra) => withoutQuickTasks(extra) ?? [],

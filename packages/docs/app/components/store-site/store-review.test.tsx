@@ -269,7 +269,7 @@ it.each(reviews)(
     expect(html.includes("New: first released October 2026")).toBe(photo);
     expect(timed).toBe(false);
     expect(html + md).not.toMatch(
-      /href="#performance"|340 MB|four tenths|three times as long|Launch to Open dialog|Duplicate a layer|Save a layered PSD|Write PNG after Save/,
+      /(id|value)="performance"|href="#performance"|340 MB|four tenths|three times as long|Launch to Open dialog|Duplicate a layer|Save a layered PSD|Write PNG after Save/,
     );
   },
 );

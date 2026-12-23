@@ -100,7 +100,7 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain('id="matrix"');
   expect(html).toContain('id="matrix-psd-handoff"');
   // oracle-change: No photo editor has a speed grade, so the page and its menu have no performance section.
-  expect(html).not.toMatch(/id="performance"|href="#performance"/);
+  expect(html).not.toMatch(/(id|value)="performance"|href="#performance"/);
   const sections = ["matrix", "file-compatibility"];
   const nav = html
     .match(/<nav[^>]*>.*?<\/nav>/gs)
@@ -186,7 +186,7 @@ it("keeps app links and visible switching advice in the generated guides", async
     expect(output).toContain("https://www.photopea.com/");
     // oracle-change: No photo editor has a speed grade, so neither format shows a time.
     expect(output).not.toMatch(
-      /340 MB|Launch to Open dialog|visual\/layers\.md|Duplicate a layer|Undo the duplication|Write PNG after Save/,
+      /## Performance|340 MB|Launch to Open dialog|visual\/layers\.md|Duplicate a layer|Undo the duplication|Write PNG after Save/,
     );
     expect(output).not.toContain("These tasks were timed separately.");
   }

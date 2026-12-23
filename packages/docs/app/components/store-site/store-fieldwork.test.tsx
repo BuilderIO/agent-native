@@ -606,9 +606,9 @@ it("keeps launch and the excluded saves separate from the three-editor study", (
   );
   assert.isDefined(launch);
   expect(launch.unranked).toBe(true);
-  expect(matchedTasks(["Photoshop", "PhotoCraft"], launch)[0]?.values).toEqual([
-    3898.734, 1000.68,
-  ]);
+  expect(
+    matchedTasks(["Photoshop", "PhotoCraft", "Compositor"], launch)[0]?.values,
+  ).toEqual([3898.734, 1000.68, 1193.09]);
   const save = extra.find(
     (t) => t.runs[0]?.tasks[0]?.task === "Save a layered PSD",
   );
