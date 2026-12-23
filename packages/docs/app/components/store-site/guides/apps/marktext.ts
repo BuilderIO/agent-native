@@ -214,7 +214,7 @@ export const marktext: AppGuide = {
     ],
     [
       "Can MarkText handle long documents?",
-      "We haven’t measured its speed with them. In 2025, someone writing tutorials of more than 50,000 words said it jumped around and was slow to undo. Version 0.24 includes work to speed up large files, but someone using it still reports freezes while scrolling one.",
+      "We haven’t measured its speed with them. Version 0.24 includes work to speed up large files, but someone using it still reports freezes while scrolling one.",
       "The report about scrolling",
       "https://github.com/marktext/marktext/issues/6247",
     ],
@@ -229,17 +229,12 @@ export const marktext: AppGuide = {
     {
       name: "MarkText",
       love: "**People like seeing the finished text right where they type.** Some chose it because it’s open source.",
-      miss: "**Where MarkText puts pictures has annoyed a couple of people.** Someone else wants MarkText on Android. The older complaint that nobody was updating it no longer holds.",
+      miss: "In 2021 one person called MarkText “rather buggy” and said it had lost their data. The older complaint that nobody was updating it no longer holds.",
       quotes: [
         {
           text: "I switch between VS Code and MarkText. It does the job perfectly.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=44097718",
-        },
-        {
-          text: "Unfortunately, MarkText can't deal with properly long documents (I write long-form 50k+ word tutorials)",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/therealpomax.bsky.social/post/3lidoqrghdc2g",
         },
         {
           text: "Mark Text is rather buggy and has frustrated me too many times with lost data to recommend it.",

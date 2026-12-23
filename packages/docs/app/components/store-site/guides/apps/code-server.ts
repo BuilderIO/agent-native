@@ -402,11 +402,6 @@ export const codeServer: AppGuide = {
           source: "Hacker News, April 2024",
           href: "https://news.ycombinator.com/item?id=40034438",
         },
-        {
-          text: "But the sole focus of every update is more and more slop. It's so much buggier and unstable.",
-          source: "Bluesky, April 2026",
-          href: "https://bsky.app/profile/squidz84.bsky.social/post/3mkiwfjfqgc2d",
-        },
       ],
     },
   ],

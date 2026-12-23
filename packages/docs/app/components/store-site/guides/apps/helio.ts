@@ -163,19 +163,9 @@ export const helio: AppGuide = {
   reports: [
     {
       name: "Ableton Live",
-      love: "**People love how fast an idea turns into music in Ableton Live.** Several who came from other programs say it simply feels better to work in.",
-      miss: "**People disagree about how reliable Ableton Live is.** Some report frequent crashes, while others go years without one. Some also want a Linux version.",
+      love: "**People love how fast an idea turns into music in Ableton Live.**",
+      miss: "**They miss a steadier app.** One person says Live crashes in almost every session. Another says it doesn’t work well with Linux.",
       quotes: [
-        {
-          text: "I switched from FL to Ableton a few months ago. workflow feels so much better imo",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/divinity808.bsky.social/post/3md4ud3fc6s23",
-        },
-        {
-          text: "I have not seen any ableton crash for years, while using it almost daily",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/enefkei.bsky.social/post/3maqfgbn5q225",
-        },
         {
           text: "I love Ableton and use it a ton, but man does it crash almost every session for me",
           source: "Hacker News, 2023",

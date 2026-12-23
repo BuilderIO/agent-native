@@ -43,17 +43,13 @@ export const indesignAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "InDesign shows you two facing pages, the way a reader will see them, and you place boxes of text and pictures on them. Pour in a chapter and it runs from box to box. **It feels strict at first and reassuring once the job reaches 40 pages.**",
+        "InDesign shows you two facing pages, the way a reader will see them, and you place boxes of text and pictures on them. Pour in a chapter and it runs from box to box. **It feels strict at first and reassuring once the job reaches 40 pages.** Your files stay tied to it, though: one person who moved to Linux can no longer open the ones they made.",
       good: [
         "**Plain text comes out looking like a book.** One author wrote a book in Google Docs, placed the text here and was blown away by the first PDF.",
         "**One change reaches every page.** Restyle a heading once and all of them follow. Put the page number on a parent page and you never type it again.",
         "**Someone else can finish the job.** InDesign gathers the layout, pictures and fonts into one folder. A colleague or a printer can open that and carry on. Fonts from Adobe’s own library don’t get packed, so they’ll need those too.",
       ],
-      bad: [
-        "**Your old work is tied to Adobe’s app.** One person who moved to Linux still has a decade of files and no way to open the InDesign ones.",
-        "**It misbehaves for some people.** One describes text that disappears until they move its box. Another saw underlines vanish without a warning.",
-        "**It’s a lot for a one-page flyer.** Even someone who calls it the best of its kind remembers it as a pain to learn.",
-      ],
+      bad: [],
       quotes: [
         {
           kind: "good",
@@ -62,22 +58,10 @@ export const indesignAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=35244538",
         },
         {
-          kind: "good",
-          text: "i’ve weaned myself off everything adobe except indesign, there just doesn’t seem to be an alternative w all the functionality i need",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/mollybrooks.bsky.social/post/3lryc5jiiqs2w",
-        },
-        {
           kind: "bad",
           text: "All the documents I created in InDesign are as good as gone.",
           source: "Hacker News, 2022",
           url: "https://news.ycombinator.com/item?id=30521882",
-        },
-        {
-          kind: "bad",
-          text: "InDesign constantly crashes on me and does this thing now where the text just vanishes until I grab the text box and move it.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/wandawalker.bsky.social/post/3mcnjqckg6s2q",
         },
       ],
       link: [
@@ -182,12 +166,6 @@ export const indesignAlternatives: AlternativesGuide = {
           "**You can’t hand back an InDesign file.** It saves its own format, or IDML, which InDesign can open. If a colleague is staying on InDesign, send them a test file first.",
         ],
         quotes: [
-          {
-            kind: "good",
-            text: "I'm impressed. Not perfect, but damn close and achieved exactly what I wanted it to do tonight.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/bluedonkey.mastodon.social.ap.brid.gy/post/3n3oe7ne66ms2",
-          },
           {
             kind: "good",
             text: "I've used it for a few things, mostly making form fillable pdfs with designcraft. Seems pretty cool.",

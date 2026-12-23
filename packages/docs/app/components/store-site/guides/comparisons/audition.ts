@@ -149,25 +149,7 @@ export const audition: GuideData = {
   feedback: [
     {
       name: "Adobe Audition",
-      love: "**People love how well Audition repairs sound**, with the waveform and the spectral view side by side. Some have relied on it for years and find it quick to work in.",
-      miss: "**They miss owning it.** Some dislike paying a subscription. Others mention crashes or how long it took to learn the controls.",
-      quotes: [
-        {
-          text: "the Spectral Analysis + Waveform combo of editing in Audition had yet to be matched by a FOSS alternative",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/kentbye.com/post/3mnfgvnpgps25",
-        },
-        {
-          text: "I love Audition (mostly), I find it easy to use, and I'm gently dreading learning a new DAW",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/benpaddon.net/post/3miw64rpdj22o",
-        },
-        {
-          text: "I love Audition, don’t love paying monthly for it",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/machiela.bsky.social/post/3m2mer65xdc25",
-        },
-      ],
+      miss: "**They miss owning it.**",
     },
     {
       name: "Audacity",
@@ -175,24 +157,9 @@ export const audition: GuideData = {
       miss: "**They miss stability and a clearer layout.** People describe crashes and lost recordings, and some who tried Audacity 4 went back to version 3.",
       quotes: [
         {
-          text: "I already ditched Audition for Audacity, which is *much* simpler to use honestly, and I find I haven't lost anything",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/chrislaumanson.bsky.social/post/3n54wcqp64k2p",
-        },
-        {
           text: "It's probably the oldest piece of software I still use at least weekly. It's simple and just works, plus I can use on my Mac, Linux and Windows machines",
           source: "Hacker News, 2025, before Audacity 4",
           href: "https://news.ycombinator.com/item?id=44500040",
-        },
-        {
-          text: "#Podcasters: Have you tried #Audacity 4 yet? I tried editing an episode yesterday in it (v4.0.2) and it was sooo slow",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/longboxreview.bsky.social/post/3n22at3fpdc2d",
-        },
-        {
-          text: "Audacity 4 started crashing on boot as early as the second time I tried to use it, nothing (not even reinstalling) could fix it, I reverted to 3, that version works as it always has",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/josephgd.bsky.social/post/3n3f4fsl5gc2z",
         },
       ],
     },
@@ -210,11 +177,6 @@ export const audition: GuideData = {
           text: "I spent some time with Soundcraft. It is no way a clone, or even a blurry reflection of any of the leading DAWs like Ableton, FL Studio, Logic, etc. It has some passing resemblance to Reaper, but Soundcraft isn't even close in usability and cohesiveness",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50441208",
-        },
-        {
-          text: "I tried Soundcraft and disliked it for the exact same reasons, plus it wasn't very stable",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/ibrokebatman.bsky.social/post/3my7ohszeds25",
         },
       ],
     },

@@ -270,19 +270,9 @@ export const pixelmator: GuideData = {
           href: "https://apps.apple.com/gb/app/id1289583905?see-all=reviews",
         },
         {
-          text: "One time payment and you’re done. Less capable in some ways, more capable in others. I love it",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/eebik.xyz/post/3m3xvl56vwk2a",
-        },
-        {
           text: "But I do wish their UI had more labeling, especially in the right-hand menu, which is just a giant column of icons.",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=35993214",
-        },
-        {
-          text: "I recently bought one shot Apple Pixelmator Pro to just discover that that the subscription paid version is more advanced and updated.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/lcwarm.bsky.social/post/3mq5l7w6vak2g",
         },
       ],
     },
@@ -309,19 +299,9 @@ export const pixelmator: GuideData = {
       miss: "Others ran into **rough brushes, clumsy text editing** and missing features.",
       quotes: [
         {
-          text: "I've swapped Affinity for the open-source PhotoCraft to add logos and captions to my astrophotos. No subscription, no account, runs across platforms.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/astrocamp.bsky.social/post/3n4ntshqcnn2p",
-        },
-        {
           text: "I downloaded PhotoCraft… and haven’t looked back. It’s free, it’s familiar, and it does everything I need.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50709710",
-        },
-        {
-          text: "I just tried PhotoCraft in the ways that I usually use Photoshop. Conclusion: I can't say too much about other features, but brushes come out pretty pixelized and for my purposes, unusable.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/nariwalsh.bsky.social/post/3mxffxut52c27",
         },
       ],
     },

@@ -265,12 +265,6 @@ export const omnigraffleAlternatives: AlternativesGuide = {
           },
           {
             kind: "good",
-            text: "I use this web viewer / editor for it to make dumb little diagrams a lot",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/zyntaks.ca/post/3mbft7vpvu22w",
-          },
-          {
-            kind: "good",
             text: "Also I use this tool to sketch out graphs quickly",
             source: "Hacker News, 2022",
             url: "https://news.ycombinator.com/item?id=31240755",

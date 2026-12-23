@@ -146,21 +146,6 @@ export const powerpoint: GuideData = {
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=31672767",
         },
-        {
-          text: "As a hard of hearing person I love them, but know it's a turn off for some others.",
-          source: "Bluesky, 2026, on PowerPoint’s automatic subtitles",
-          href: "https://bsky.app/profile/saskchemprof.bsky.social/post/3mzob4f4rx22n",
-        },
-        {
-          text: 'I hate how when you sometimes import a graphic into PowerPoint, it like "suggests" some improvement. There\'s an option to turn it off ONLY until you restart the app.',
-          source: "Bluesky, 2024",
-          href: "https://bsky.app/profile/ajsteinmetz.com/post/3lbcvdtqf722c",
-        },
-        {
-          text: "asked Copilot to take some text and turn it into some Powerpoint slides and I was shocked by how bad it was",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/aessaji.bsky.social/post/3mbsmrdz5dk2q",
-        },
       ],
     },
     {

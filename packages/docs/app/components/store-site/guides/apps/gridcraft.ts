@@ -497,18 +497,6 @@ export const gridcraft: AppGuide = {
       name: "Microsoft Excel",
       love: "**How much it can do.** People trust it with large, complicated workbooks and like having it on every device.",
       miss: "**Fewer crashes and less lost work.** The subscription bothers many people too.",
-      quotes: [
-        {
-          text: "When I type a formula in Excel, I can trust that it will execute it correctly and reproducibly, unless I made an error with the input.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/oddish.net/post/3mtkxue6jss2s",
-        },
-        {
-          text: "Thank you Excel, very cool. I love when you crash for absolutely no reason (logs didn't display any errors) and lose me 2 hours of progress.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/lilithrose.bsky.social/post/3mzq7bvbnqk2e",
-        },
-      ],
     },
   ],
 };

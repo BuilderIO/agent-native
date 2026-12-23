@@ -39,7 +39,6 @@ export const loomAlternatives: AlternativesGuide = {
       bad: [
         "**The free plan runs out.** You get 25 videos of up to five minutes each, and you can’t trim or download them. Unlimited recording starts at $18 a month.",
         "**Some people have lost recordings.** Failed uploads come up again and again in the reviews we read, mostly on iPhone. Do a short test before you record something you can’t repeat.",
-        "**It can pester the people you send videos to.** One person says they had to make an account just to watch, were pushed to pay, and were hounded for weeks.",
       ],
       quotes: [
         {
@@ -53,18 +52,6 @@ export const loomAlternatives: AlternativesGuide = {
           text: "With Loom it’s all one click and it’s ready to share the instant you hit the Stop button.",
           source: "Hacker News, 2023",
           url: "https://news.ycombinator.com/item?id=37858250",
-        },
-        {
-          kind: "bad",
-          text: "Got back to my video and now downloading is a gated featured.",
-          source: "Bluesky, 2024",
-          url: "https://bsky.app/profile/tayloramurphy.dad/post/3lbuyizyl722b",
-        },
-        {
-          kind: "bad",
-          text: "I had to create an account to watch a Loom video, and not only did they try to force me into a paid subscription, they’ve hounded me for weeks.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/superpixels.bsky.social/post/3ms6muisx3k2y",
         },
       ],
       questions: [

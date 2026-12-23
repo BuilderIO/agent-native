@@ -200,7 +200,10 @@ it.each(reviews)(
         ["Users love", "love"],
         ["Users miss", "miss"],
       ] as const)
-        expect(output?.match(new RegExp(label + "\\b", "g"))).toHaveLength(
+        // oracle-change: A page with no summary of that kind has no matches, which counts as zero.
+        expect(
+          output?.match(new RegExp(label + "\\b", "g")) ?? [],
+        ).toHaveLength(
           [review.name, original.name].filter(
             (name) => feedbackFor(report, name)?.[field],
           ).length,
@@ -352,11 +355,9 @@ it.each(reviews.filter(({ id }) => storeApps.some((app) => app.id === id)))(
 );
 
 it("shows quotes only for an app with both a good one and a bad one", () => {
-  // oracle-change: Exclude a rival maker and a secondhand issue report.
+  // oracle-change: Two of the four quotes were taken off the page, so one is left on each side.
   expect(highlightsFor("photocraft").map(({ kind }) => kind)).toEqual([
     "good",
-    "good",
-    "bad",
     "bad",
   ]);
   expect(highlightsFor("notecraft")).toEqual([]);

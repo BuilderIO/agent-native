@@ -240,19 +240,9 @@ export const appleNotes: GuideData = {
       miss: "**Apple Notes can crash while you type.** Some people want to lock a whole folder. Others want an app for Windows or Android. Some people have lost notes.",
       quotes: [
         {
-          text: "Switched to Notes and never looked back. Improvements have made it only better",
-          source: "Bluesky, 2024",
-          href: "https://bsky.app/profile/scottyn.bsky.social/post/3layo64w2p22c",
-        },
-        {
           text: "Apple Notes and Reminders did the job just fine and worked perfectly across devices",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=49153266",
-        },
-        {
-          text: "I love apple notes but I have a windows pc at work and I also use android phone sometimes",
-          source: "Bluesky, 2024",
-          href: "https://bsky.app/profile/danielpourasg.com/post/3lbbzov6bbs23",
         },
         {
           text: "today I went onto my notes app and found out that half of my notes have disappeared",

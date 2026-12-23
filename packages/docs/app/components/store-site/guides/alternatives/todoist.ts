@@ -143,18 +143,6 @@ export const todoistAlternatives: AlternativesGuide = {
           },
           {
             kind: "bad",
-            text: "I really like it, but in that time syncing (to my desktop) has stopped working and importing (from Trello) doesn't work either, so I worry it's a bit fragile.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/dramatispaws.toot.wales.ap.brid.gy/post/3mdf5wuchvzm2",
-          },
-          {
-            kind: "good",
-            text: "I've started using @superproductivity to track my work time, and I absolutely love the confetti celebration at the end of each day.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/avtpiavva.mastodon.social.ap.brid.gy/post/3mz45q2uunhy2",
-          },
-          {
-            kind: "bad",
             text: "Every update breaks basic functions to the point where you're losing notes, losing data, and the app just does not work.",
             source: "App Store (iPhone and iPad), 2026",
             url: "https://apps.apple.com/us/app/id1482572463?see-all=reviews",
@@ -248,12 +236,6 @@ export const todoistAlternatives: AlternativesGuide = {
             text: "I've also been using Vikunja locally for myself, but the UX really isn't the best and it isn't keyboard-driven which is a bit of a shame.",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=44158301",
-          },
-          {
-            kind: "bad",
-            text: "Vikunja is still pretty rough around the edges, and it gets confusing with complex setup.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/mozg-studio.org/post/3n3evacxpvs2t",
           },
         ],
         questions: [

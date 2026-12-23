@@ -214,7 +214,7 @@ export const finalCutPro: GuideData = {
     {
       name: "FilmCraft",
       love: "An editor coming from Premiere liked **the familiar controls**. Another used FilmCraft’s command line to make product videos from phone recordings.",
-      miss: "Editors report **slow exports and frozen previews**. A ProVideo Coalition reviewer couldn’t reconnect missing media.",
+      miss: "A ProVideo Coalition reviewer couldn’t reconnect missing media.",
       quotes: [
         {
           text: "I've been using filmcraft for video editing and I've had no issues",

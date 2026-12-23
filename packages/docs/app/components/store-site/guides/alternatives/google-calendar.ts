@@ -37,12 +37,11 @@ export const googleCalendarAlternatives: AlternativesGuide = {
         "Google Calendar is a grid of colored blocks, one color for each calendar you keep. Click an empty hour, type a name and it’s booked. You can lay your family’s calendar over your own and see the clash before you agree to anything.",
       good: [
         "**A household can run on it.** Make a calendar, share it, and everyone sees the dentist and the school play. One person says it “works way better” than anything their family tried before.",
-        "**It gets your attention.** Reminders pop up on your phone and computer. One person prefers it to the Microsoft calendar at work for that reason.",
+        "**It gets your attention.** Reminders pop up on your phone and computer.",
         "**Other apps can build on it.** It has add-ons, and developers can connect their own apps. Agent-Native Calendar works that way, so you can try it and keep your calendar.",
       ],
       bad: [
         "**Strangers can put things on it.** Spam invitations turn up as events. Choose “Only if the sender is known” in settings to keep strangers’ invitations off your calendar.",
-        "**Some simple repeats aren’t there.** One person can’t set a payday reminder for the last working day of each month.",
         "**Some tools aren’t in a free account.** Taking payment for bookings needs a paid Google plan that includes it. Focus time needs a work or school account that includes it.",
       ],
       quotes: [
@@ -51,18 +50,6 @@ export const googleCalendarAlternatives: AlternativesGuide = {
           text: "Now we use a shared Google calendar, which works way better than prior solutions.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=43647404",
-        },
-        {
-          kind: "bad",
-          text: '…I can\'t set my payday reminder on it to "last working day of each month"',
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/behemous.bsky.social/post/3lo465orjuc2v",
-        },
-        {
-          kind: "good",
-          text: "Google Calendar is better because it reminds you - the Microsoft one at work either forgets or does it so quietly that I don't notice.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/advanced-ict.info/post/3mnwduhns3k2w",
         },
         {
           kind: "bad",

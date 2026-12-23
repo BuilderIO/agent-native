@@ -72,12 +72,6 @@ export const lucidchartAlternatives: AlternativesGuide = {
       quotes: [
         {
           kind: "good",
-          text: "I just threw something together in 5 minutes that would have me gouging out my eyes if I had tried to do it in Visio.",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/getwired.com/post/3lrqg33ghv22g",
-        },
-        {
-          kind: "good",
           text: "Legible text as opposed to whiteboard scribble. Easily rearrange block diagrams.",
           source: "Hacker News, 2021",
           url: "https://news.ycombinator.com/item?id=27981122",
@@ -288,18 +282,6 @@ export const lucidchartAlternatives: AlternativesGuide = {
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=43351613",
           },
-          {
-            kind: "good",
-            text: "I also find mermaid.live to be great for embedding diagrams in GitHub PRs.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/catharz.bsky.social/post/3lku7da4iwk2x",
-          },
-          {
-            kind: "bad",
-            text: "If only I could drag and drop to reposition nodes in the preview window of the live editor.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/2gd4.me/post/3m6glkb7on22v",
-          },
         ],
         questions: [
           {
@@ -388,12 +370,6 @@ export const lucidchartAlternatives: AlternativesGuide = {
           "**It can miss parts of your database.** When you open a SQL file, drawDB brings in the tables but skips saved views. Count what arrived before you trust the picture.",
         ],
         quotes: [
-          {
-            kind: "good",
-            text: "…could not find a tool to do it that didn't have a ridiculous limit of 10 Tables on the Free Tier. But this Project does it astoundingly well",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/tomellm.bsky.social/post/3lnvj3wjbxk2l",
-          },
           {
             kind: "good",
             text: "I'm really enjoying its simplicity. It is lightweight, looks great, and lets you export SQL scripts directly.",

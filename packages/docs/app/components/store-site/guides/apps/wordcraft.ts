@@ -151,7 +151,7 @@ export const wordcraft: AppGuide = {
       kind: "images",
       id: "long-documents",
       heading: "Can WordCraft handle a thesis or a long report?",
-      body: "It has the tools for one. WordCraft builds a contents list from your headings, numbers your footnotes and captions, and sets equations. It formats citations in APA, MLA, Chicago or IEEE style. **It works with Zotero, but not with EndNote or Mendeley.** What to watch is the finish. One person’s thesis came out a page longer than in Word. In November, another struggled to mix Roman and ordinary page numbers. A book full of figures was too big to open. WordCraft’s makers haven’t measured how it copes with 500 pages or more. Start something new in it if you like, but don’t move a finished thesis over in its last week.",
+      body: "It has the tools for one. WordCraft builds a contents list from your headings, numbers your footnotes and captions, and sets equations. It formats citations in APA, MLA, Chicago or IEEE style. **It works with Zotero, but not with EndNote or Mendeley.** What to watch is the finish. A book full of figures was too big to open. WordCraft’s makers haven’t measured how it copes with 500 pages or more. Start something new in it if you like, but don’t move a finished thesis over in its last week.",
       images: [
         {
           label: "A report",
@@ -165,12 +165,7 @@ export const wordcraft: AppGuide = {
         },
       ],
       credit: [
-        "The report and paper are samples that use public visitor counts from the National Park Service. The report’s photo is by Carol M. Highsmith, Library of Congress. The thesis is from ",
-        {
-          text: "a comment on Reddit",
-          href: "https://www.reddit.com/r/ArtCraftAI/comments/1xg2t81/comment/19rp1qrlp72iq/",
-        },
-        ".",
+        "The report and paper are samples that use public visitor counts from the National Park Service. The report’s photo is by Carol M. Highsmith, Library of Congress.",
       ],
     },
   ],

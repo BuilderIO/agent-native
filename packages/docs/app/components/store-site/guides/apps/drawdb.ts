@@ -381,11 +381,6 @@ export const drawdb: AppGuide = {
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43628402",
         },
-        {
-          text: "this Project does it astoundingly well",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/tomellm.bsky.social/post/3lnvj3wjbxk2l",
-        },
       ],
     },
   ],

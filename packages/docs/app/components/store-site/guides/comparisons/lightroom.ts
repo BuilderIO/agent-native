@@ -279,16 +279,6 @@ export const lightroom: GuideData = {
           source: "Mac App Store, 2026",
           href: "https://apps.apple.com/gb/app/id1451544217?see-all=reviews",
         },
-        {
-          text: "I always used Lightroom with photoshop but moving it to a subscription stinks and I don’t use it enough to justify paying for that forever.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/chrishouston.bsky.social/post/3mvq5z5eftk2t",
-        },
-        {
-          text: "At this point I don't know why Adobe aren't embarrassed by how slow Lightroom is to operate nowadays.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/nezza.net/post/3lh4vzyqvxk2a",
-        },
       ],
     },
     {
@@ -296,11 +286,6 @@ export const lightroom: GuideData = {
       love: "Lightroom users say it **feels familiar right away**, and they like that their presets come with them.",
       miss: "Others were let down by **rough masking and healing tools** and by RAW photos that didn't look as good.",
       quotes: [
-        {
-          text: "Overall, it's similar but still a long way from Lightroom. I was able to import all my presets from Lightroom Classic.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/theauricle.bsky.social/post/3mxz7albge22x",
-        },
         {
           text: "LightCraft is basically a Lightroom clone, so everything feels familiar and standard. The problem is that a bunch of stuff is still missing and/or buggy.",
           source: "Hacker News, 2026",

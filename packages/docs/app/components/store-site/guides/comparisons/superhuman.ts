@@ -174,16 +174,6 @@ export const superhuman: GuideData = {
       miss: "**A price that’s easier to justify.** In iPhone and iPad reviews, people also report bugs and trouble cancelling or signing in.",
       quotes: [
         {
-          text: "I’ve only ever been able to get to inbox zero using superhuman.",
-          source: "Bluesky, January 2025",
-          href: "https://bsky.app/profile/jonotron.ca/post/3lfp57bc2722r",
-        },
-        {
-          text: "I like a lot about it, but it still has a few issues for a €33/month service.",
-          source: "Bluesky, June 2026",
-          href: "https://bsky.app/profile/rafapages.com/post/3mofx6gj4qs2z",
-        },
-        {
           text: "I’ve used superhuman for years and the redesign killed some of my favorite features.",
           source: "Apple App Store (iPhone and iPad), October 2026",
           href: "https://apps.apple.com/us/app/id1120837655?see-all=reviews",

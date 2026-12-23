@@ -259,8 +259,8 @@ export const todoist: GuideData = {
     },
     {
       name: "Super Productivity",
-      love: "**Super Productivity helps people keep to their day**, and they like that it’s free and private. One uses the timer for their work hours.",
-      miss: "**Syncing stopped working for one person** who used Super Productivity on a computer. Another lost notes on iOS after updates. Users also asked for a home screen widget, which the iPhone app added in December 2026.",
+      love: "**Super Productivity helps people keep to their day**, and they like that it’s free and private. One person who switched from Todoist likes the time tracking.",
+      miss: "Users asked for **a home screen widget**, which the iPhone app added in December 2026.",
       quotes: [
         {
           text: "I’ve paid for Todoist for 10+ years and this app replaces it for me and adds so much more like detailed project notes and time tracking.",
@@ -271,11 +271,6 @@ export const todoist: GuideData = {
           text: "sync is always on point, I haven’t had any support issues even after months of using it, & the reminders work better than even some paid apps I’ve used.",
           source: "App Store, 2026",
           href: "https://apps.apple.com/us/app/id1482572463?see-all=reviews",
-        },
-        {
-          text: "I really like it, but in that time syncing (to my desktop) has stopped working and importing (from Trello) doesn't work either, so I worry it's a bit fragile.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/dramatispaws.toot.wales.ap.brid.gy/post/3mdf5wuchvzm2",
         },
         {
           text: "It’s very effective, though like with most of the more capable managers, there is a little bit of a learning curve.",

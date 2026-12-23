@@ -138,12 +138,6 @@ export const googleSheetsAlternatives: AlternativesGuide = {
             url: "https://feddit.org/comment/16159822",
           },
           {
-            kind: "good",
-            text: "I don't use office software as my primary thing, but I sometimes read or output files that need to be opened by spreadsheets and Gridcraft and PDFcraft is now what I use.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/apertum.ie/post/3n26ouydro22j",
-          },
-          {
             kind: "bad",
             text: "i can't save the file, i've tried save as then save it to my Desktop and still doesn't work at all",
             source: "GitHub, 2026, about a CSV file",

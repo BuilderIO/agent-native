@@ -42,7 +42,7 @@ export const superhumanAlternatives: AlternativesGuide = {
         "Superhuman shows you one conversation at a time and very little else. You press a key to reply, archive or set a reminder, and the next message appears. Reach the end of your inbox and you get a photograph as a reward.",
       good: [
         "**You rarely need the mouse.** Almost everything has a key. One person says doing “absolutely everything” that way makes a huge difference.",
-        "**It helps some people reach an empty inbox.** One says it’s the only app that ever got them there. You can split your mail into groups and send a message away until the day you need it.",
+        "**You can deal with mail in batches.** Split it into groups, and send a message away until the day you need it.",
         "**It works with Outlook mail too.** Superhuman takes Gmail and Microsoft 365, on a computer or a phone.",
       ],
       bad: [
@@ -51,12 +51,6 @@ export const superhumanAlternatives: AlternativesGuide = {
         "**Your accounts stay apart.** You switch between inboxes instead of seeing them together, which wears on you if you check three.",
       ],
       quotes: [
-        {
-          kind: "good",
-          text: "I’ve only ever been able to get to inbox zero using superhuman.",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/jonotron.ca/post/3lfp57bc2722r",
-        },
         {
           kind: "good",
           text: "The ability to do absolutely everything from the keyboard and being so responsive really makes a huge difference.",

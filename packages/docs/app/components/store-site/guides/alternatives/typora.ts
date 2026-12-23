@@ -37,14 +37,13 @@ export const typoraAlternatives: AlternativesGuide = {
       intro:
         "Typora is one clean page. Start a line with # and a space, and it becomes a heading. Click into a bold word and its ** marks come back so you can change them. There’s no second pane showing a preview, because the page you’re typing on is the preview.",
       good: [
-        "**It stays out of your way.** People keep coming back to how little is on the screen. One calls it their default when they just want to write some notes “without having any bloat.”",
+        "**It stays out of your way.** People keep coming back to how little is on the screen.",
         "**Tables and math don’t break the spell.** Typora’s guide shows how to add rows, drag columns into a new order, and type formulas that end up set like a textbook. One graduate student said it had replaced LaTeX for assignments.",
         "**You pay once.** It’s $14.99 before tax, for three devices, with 15 days to try it first. One person says a subscription was probably the main reason they left Bear, a notes app, for Typora.",
       ],
       bad: [
         "**It’s an editor, not a notebook.** You get a list of folders and a search box. If you want help organizing hundreds of notes, people say it falls short.",
         "**References are left to you.** There’s no built-in link to Zotero, so a paper full of citations is awkward to write here.",
-        "**Some editing tools are missing.** One person who keeps coming back to Typora misses using several cursors at once and selecting a column of text.",
       ],
       quotes: [
         {
@@ -110,29 +109,9 @@ export const typoraAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It can lose table text without warning.** On Linux, MarkText 0.24.0 hid extra cells in table rows wider than their headings. Changing only the title on the formatted page and saving erased them, and Undo didn’t bring them back. Work on copies first. The cells stayed intact when we edited and saved in source view (Ctrl+E on Linux).",
-          "**Try your longest file first.** In early 2025, someone writing 50,000-word tutorials said it lost their place and took “worryingly long” to undo. Version 0.24.0 includes fixes for large documents.",
+          "**Try your longest file first.** Version 0.24.0 includes fixes for large documents, but someone using it still reports freezes while scrolling one.",
           "**A Word file takes extra setup.** MarkText needs Pandoc, a free helper you install yourself, and you switch on its menu in the settings.",
           "**A Mac may stop you at the door.** Apple hasn’t checked the app, so your Mac may refuse to open it the first time. MarkText’s release notes give a Terminal command that allows it.",
-        ],
-        quotes: [
-          {
-            kind: "good",
-            text: "I switched to MarkText for now, which seems like a worthy FOSS alternative",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/pabischoff.bsky.social/post/3mgcvaq7iic2o",
-          },
-          {
-            kind: "good",
-            text: "MarkText can help with cleaning up markdown, it's a good editor.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/ninohardt.bsky.social/post/3lh2z7qzoj22y",
-          },
-          {
-            kind: "bad",
-            text: "Unfortunately, MarkText can't deal with properly long documents (I write long-form 50k+ word tutorials), and gets confused, skipping to the top of the document instead of start of the line, and undo/redo takes worryingly long.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/therealpomax.bsky.social/post/3lidoqrghdc2g",
-          },
         ],
         questions: [
           {
@@ -202,12 +181,6 @@ export const typoraAlternatives: AlternativesGuide = {
             url: "https://news.ycombinator.com/item?id=41326193",
           },
           {
-            kind: "good",
-            text: "Zettlr is an open-source writing tool that I've used for years. It's great.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/noaharroyo.bsky.social/post/3m2xybcmags2l",
-          },
-          {
             kind: "bad",
             text: "I really like Zettlr, but I find it is always crashing when markdown changes behind the scenes and it has the document open.",
             source: "Hacker News, 2026",
@@ -218,12 +191,6 @@ export const typoraAlternatives: AlternativesGuide = {
             text: "All in all I think it is a really good tool for scientific note taking or as a Zettelkasten, although I'm using it less these days since I quit my PhD.",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=41326879",
-          },
-          {
-            kind: "bad",
-            text: "Zettlr was good for me on the old laptop but malfunctioned in my main PC somehow…",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/pseudomon.bsky.social/post/3mzg4yhx3ks2p",
           },
         ],
         questions: [

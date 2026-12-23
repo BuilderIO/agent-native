@@ -355,11 +355,6 @@ export const graphviz: AppGuide = {
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=31240755",
         },
-        {
-          text: "I use this web viewer / editor for it to make dumb little diagrams a lot",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/zyntaks.ca/post/3mbft7vpvu22w",
-        },
       ],
     },
   ],

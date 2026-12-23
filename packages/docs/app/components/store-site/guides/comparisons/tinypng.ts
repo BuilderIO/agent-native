@@ -174,27 +174,11 @@ export const tinypng: GuideData = {
     {
       name: "TinyPNG",
       love: "People love **big savings with no effort**, and pictures that still look good.",
-      miss: "Complaints are about **cookies**, text that turned see-through and the artwork on TinyPNG's homepage.",
       quotes: [
-        {
-          text: "Thank the great developer in the SaaS cloud for TinyPNG. Art assets for homepage are 1.25MB after compression, and there are a LOT of transparent PNGs of detailed objects.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/painpropaganda.com/post/3md7gd7foz22h",
-        },
         {
           text: "You also have things like https://tinypng.com which do (basically) lossy PNG for you. Works pretty well.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=39563382",
-        },
-        {
-          text: "I'm doing my own Web image optimization since TinyPNG has become laden w/ cookies.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/sogerald.bsky.social/post/3mbgnuiftlc27",
-        },
-        {
-          text: "Tinypng lost its soul with this AI abomination :(",
-          source: "Bluesky, 2026, about TinyPNG's homepage",
-          href: "https://bsky.app/profile/sahildave.com/post/3mqreaifxts2u",
         },
       ],
     },

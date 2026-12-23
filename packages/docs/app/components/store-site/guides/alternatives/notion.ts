@@ -24,7 +24,7 @@ export const notionAlternatives: AlternativesGuide = {
         "Notion is a set of blocks you stack into whatever you need. A paragraph, a photo, a checklist or a whole table are all pieces you can drag around. One page might be meeting notes, and the next a calendar your team plans from. Expect to spend some time arranging before it feels like yours.",
       good: [
         "**One table can suit everybody.** You can see a project as cards, a colleague can see it as a calendar, and both of you are editing the same thing.",
-        "**It’s the easy one to share.** Send a link and anyone can read the page. To comment or edit, they need a free Notion account. Some who moved to other note apps come back to Notion when they need to work with others.",
+        "**It’s the easy one to share.** Send a link and anyone can read the page. To comment or edit, they need a free Notion account.",
         "**Your tables can talk to each other.** Link tasks to the project they belong to, then have Notion add up hours or costs across them.",
       ],
       bad: [
@@ -33,18 +33,6 @@ export const notionAlternatives: AlternativesGuide = {
         "**Typing can lag.** Some people also say AI prompts get in the way when they just want to write. AppFlowy and AFFiNE have AI too, so switching won’t end that.",
       ],
       quotes: [
-        {
-          kind: "good",
-          text: "I love Notion for the infinite amount of workflows I can build with it…",
-          source: "Bluesky, 2024",
-          url: "https://bsky.app/profile/denisbondare.bsky.social/post/3lbcy6tdaxs2h",
-        },
-        {
-          kind: "good",
-          text: "Notion is so good to me, and it gets better every year. It's also easy & intuitive. And free.",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/breadsticc.art/post/3macqh2gscc2s",
-        },
         {
           kind: "bad",
           text: "Limiting our blocks now on the free plan, huh? Time to move on to another app, then.",
@@ -151,28 +139,10 @@ export const notionAlternatives: AlternativesGuide = {
         ],
         quotes: [
           {
-            kind: "good",
-            text: "I’ve seen a lot of big improvements to #AppFlowy over the past few months. If you haven’t tried it yet I highly recommend it. If you’re familiar with Notion you’ll be right at home.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/amayasnep.bsky.social/post/3lmlveglpyc2x",
-          },
-          {
-            kind: "bad",
-            text: "First attempt at leaving Notion for something open source and/or AI-free hasn't gone well, as AppFlowy doesn't have the features I need.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/zoy.merveilles.town.ap.brid.gy/post/3m2p432tmma32",
-          },
-          {
             kind: "bad",
             text: "The app really needs to be updated to work on the iPad. Currently it just emulates an iPhone version of the app.",
             source: "App Store (iPhone and iPad), 2025",
             url: "https://apps.apple.com/us/app/id6457261352?see-all=reviews",
-          },
-          {
-            kind: "good",
-            text: "I am in love with the Appflowy note taking app.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/casainho.bsky.social/post/3lgobanzj4s2i",
           },
         ],
         questions: [
@@ -247,26 +217,6 @@ export const notionAlternatives: AlternativesGuide = {
           "**Its tables are simpler than Notion’s.** You can’t link one table to another or write a formula. Imported formulas become plain values that no longer update.",
           "**Work made in a browser can disappear.** It stays in that browser until you turn on sync, and AFFiNE warns it may be cleared when space runs low. The desktop app is the safer place.",
           "**Your extra views need rebuilding.** Each imported table arrives in one plain view. If the same database appears on five Notion pages, expect five separate copies.",
-        ],
-        quotes: [
-          {
-            kind: "good",
-            text: "If you’ve ever wondered what it would be like to have Calendar, Notion and Miro on the same app, this might be exactly what you're looking for.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/bomberstudios.com/post/3lpetqo5qt22o",
-          },
-          {
-            kind: "good",
-            text: "…so far Affine seems to broadly do most of the Miro-y things I’m interested in.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/beewubs.bsky.social/post/3mx4f4als6k2n",
-          },
-          {
-            kind: "bad",
-            text: "I'm back to Notion after my brief test of AFFiNE. Not a huge fan of what seems like arbitrary limits on storage use? It's self host... It's storage I own. What?",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/nickdjm.ca/post/3lkyqyjixms26",
-          },
         ],
         questions: [
           {

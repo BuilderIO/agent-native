@@ -246,7 +246,6 @@ export const premierePro: GuideData = {
     {
       name: "FilmCraft",
       love: "One editor finished a group video with **controls that felt familiar from Premiere**.",
-      miss: "Editors report **slow exports and frozen previews**. One reported a crash while loading 4K HDR footage from XML.",
       quotes: [
         {
           text: "I've been using filmcraft for video editing and I've had no issues",

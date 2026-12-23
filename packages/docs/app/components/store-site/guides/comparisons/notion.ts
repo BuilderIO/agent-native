@@ -260,16 +260,6 @@ export const notion: GuideData = {
       miss: "**Typing can lag in Notion.** Some iPhone and iPad users also say the AI features get in the way. AppFlowy and AFFiNE have AI too, so switching won’t end that.",
       quotes: [
         {
-          text: "Notion is so good to me, and it gets better every year. It's also easy & intuitive. And free.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/breadsticc.art/post/3macqh2gscc2s",
-        },
-        {
-          text: "The lag when typing has become incredibly slow. From what I can tell, I'm not alone in finding Notion painfully slow.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/cruftbox.com/post/3mkljptoedc22",
-        },
-        {
           text: "It was great before they put all their AI features front and center.",
           source: "App Store (iPhone and iPad), 2026",
           href: "https://apps.apple.com/us/app/id1232780281?see-all=reviews",
@@ -287,11 +277,6 @@ export const notion: GuideData = {
       miss: "**AppFlowy’s iPad layout frustrates people**, and one finds editing on mobile clunky. In the bug reports we read, lost or unsynced work came up most, so keep copies of anything important.",
       quotes: [
         {
-          text: "If you’re familiar with Notion you’ll be right at home.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/amayasnep.bsky.social/post/3lmlveglpyc2x",
-        },
-        {
           text: "Clean UI, multi platform, free, open source. It's even offline compatible. This is amazing.",
           source: "App Store (iPhone and iPad), 2025",
           href: "https://apps.apple.com/us/app/id6457261352?see-all=reviews",
@@ -300,11 +285,6 @@ export const notion: GuideData = {
           text: "Block editing and reorganizing is overall quite clunky on the mobile applications as well.",
           source: "App Store (iPhone and iPad), 2026",
           href: "https://apps.apple.com/us/app/id6457261352?see-all=reviews",
-        },
-        {
-          text: "leaving Notion for something open source and/or AI-free hasn't gone well, as AppFlowy doesn't have the features I need.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/zoy.merveilles.town.ap.brid.gy/post/3m2p432tmma32",
         },
       ],
     },

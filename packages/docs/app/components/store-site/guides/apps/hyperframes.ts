@@ -168,11 +168,11 @@ export const hyperframes: AppGuide = {
       "HyperFrames treats a video as a web page that moves. You write the page, or describe what you want and let an AI agent write it, and HyperFrames turns it into a finished movie. If you’ve ever built a website, that will feel natural. If you’ve spent years dragging layers around, it’ll feel like starting over.",
     good: [
       "**The next version takes almost no extra work.** We put three cities and their numbers in a list, and one command made all three videos. The same setup would suit a weekly sales chart or a greeting with each customer’s name.",
-      "**An agent can get you a long way in one go.** One person let theirs look around their app and asked for a demo video. It still needed a lot of polishing, but the first try did enough to make the video feel possible. Another says it has replaced Descript for them.",
+      "**An agent can get you a long way in one go.** One person let theirs look around their app and asked for a demo video. It still needed a lot of polishing, but the first try did enough to make the video feel possible.",
       "**You can stay on your own computer.** HeyGen says its open-source command line tool and the browser editor it opens are free to use without signing in. You’ll need an account for HyperFrames Studio, whether you use it on HeyGen’s website or download the app. You’ll also need one for HeyGen’s voices and avatars.",
     ],
     bad: [
-      "**You may still want a full editor.** One person makes their graphics here, then uses another app for the clips, the sound and the final cut. Someone else edited a whole video in HyperFrames. There’s no green-screen tool.",
+      "**You may still want a full editor.** One person did edit a whole video in HyperFrames, but there’s no green-screen tool.",
       "**Watch the finished movie before you send it.** The preview can draw your lettering heavier than the export does, and the built-in checker didn’t warn us. Add a font file for each weight you use, have the page load them, and the two match.",
       "**Trimming by hand can be a chore.** The person who edited a whole video found the timeline painfully slow on a powerful Linux computer. HeyGen traced it to their camera’s 4K video format, which the app has to convert first on Linux. If your camera can record in H.264, use that.",
     ],

@@ -6,25 +6,7 @@ export const substance3dPainter: GuideData = {
   feedback: [
     {
       name: "Substance 3D Painter",
-      love: "Painting on the model itself. One game artist says it changed everything after years of lining up flat images by hand.",
-      miss: "Fewer crashes. One person has lost hours to them. Another couldn’t open a model because it needed a newer version than the one they’d bought.",
-      quotes: [
-        {
-          text: "when substance painter finally allowed me to paint directly on-model rather than manually lining up unwraps by trial & error it changed everything",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/pupperpotamus.northsky.social/post/3msdaewmmtk25",
-        },
-        {
-          text: "Blah I hate how much substance painter crashes.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/mewssnep.bsky.social/post/3llm5s7ivdc2y",
-        },
-        {
-          text: "Was going to work on a new model but it needs Substance Painter 2025",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/bnuy.ie/post/3lmtzeeld7c26",
-        },
-      ],
+      love: "Painting on the model itself, with layers and masks.",
     },
     {
       name: "TextureCraft",

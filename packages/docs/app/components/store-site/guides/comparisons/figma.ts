@@ -214,11 +214,6 @@ export const figma: GuideData = {
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=46918579",
         },
-        {
-          text: "It was bad enough when companies like Adobe moved to subscription billing, but now we're stacking per-prompt token costs on top of subscriptions.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/aaron.mn/post/3mp2gjaurrs27",
-        },
       ],
     },
     {
@@ -227,19 +222,9 @@ export const figma: GuideData = {
       miss: "**Complete Figma imports** and smoother zooming.",
       quotes: [
         {
-          text: "Ive been using Figcraft for a couple months now and its largely replaced Figma.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/realtechtalk.bsky.social/post/3n54pjqdaz22w",
-        },
-        {
           text: "Most of my time so far spent in this tool was reaching for my regular tools and finding them where Figma keeps them.",
           source: "XDA Developers, 2026",
           href: "https://www.xda-developers.com/ditched-figma-for-free-open-source-clone/",
-        },
-        {
-          text: "…it says it doesn't support patterns, which I am making HEAVY use of in my design…",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/procodesoftware.bsky.social/post/3n2zle5e6ec23",
         },
       ],
     },

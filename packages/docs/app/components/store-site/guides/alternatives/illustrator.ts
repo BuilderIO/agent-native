@@ -63,33 +63,20 @@ export const illustratorAlternatives: AlternativesGuide = {
       intro:
         "Illustrator is a drawing table with a drawer for everything. You place points, bend the lines between them and stack the shapes into a logo, a label or a map. **There’s a tool for almost any job, and most people learn only the ones they need.**",
       good: [
-        "**It’s the one people measure the others against.** One game maker tried other drawing apps and calls it hard to beat. Someone who has used it since the 1990s says they truly enjoy it.",
+        "**Familiar tools are hard to give up.** One person says the shortcuts are burned into their brain, and that they truly enjoy using it.",
         "**Nobody will question your file.** Printers and agencies expect .ai, so you can hand over the original and let them get on with it.",
         "**It gets on with the rest of Adobe.** Draw a shape here and animate it in After Effects, or drop it into an InDesign page. If you use two or three of those apps, that’s hard to give up.",
       ],
       bad: [
-        "**Don’t count on it to save for you.** One person lost 52 minutes of work, though the app was supposed to save every five minutes. Save often, and keep more than one copy.",
         "**It’s easy to forget between projects.** If you open it twice a year, expect to look things up again. The screen may have changed since last time too.",
         "**There’s no version you simply own.** You keep paying for as long as you want to edit in it. One occasional user pays the same as someone who’s in it all day.",
       ],
       quotes: [
         {
           kind: "good",
-          text: "I tried other vector software but this one is hard to beat.",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/smallisbeautiful.bsky.social/post/3lyj2c3le5c2i",
-        },
-        {
-          kind: "good",
           text: "the shortcuts, the workflows are all burned into my brain. I truly enjoy it.",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=50011300",
-        },
-        {
-          kind: "bad",
-          text: "Just lost 52 minutes of work in Adobe Illustrator.",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/razlo.bsky.social/post/3lyyrgf5az224",
         },
         {
           kind: "bad",
@@ -213,7 +200,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         bad: [
           "**Going back to Illustrator is the weak spot.** VectorCraft can save .ai, but its makers don’t call that reliable yet. Files change a little on the way in too. On our map, one label ran into a road sign.",
           "**It isn’t finished, and its makers say so.** They call it an alpha, about two-thirds ready for real work. People have reported crashes on its public bug list.",
-          "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line. On October 26, one person said VectorCraft finally recognized pen pressure with their Wacom stylus.",
+          "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line.",
         ],
         quotes: [
           {
@@ -224,21 +211,9 @@ export const illustratorAlternatives: AlternativesGuide = {
           },
           {
             kind: "good",
-            text: "managed to make my game's multiplayer badges. No crashes, no jankiness.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/warpcoregames.bsky.social/post/3n2uxhmuewk2a",
-          },
-          {
-            kind: "good",
             text: "It's very hard to imagine using Inkscape ever again since I tried VectorCraft.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50571295",
-          },
-          {
-            kind: "bad",
-            text: "Even tried that VectorCraft thing (not great).",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/brainclouds.net/post/3n2cb3lguss2e",
           },
         ],
         questions: [

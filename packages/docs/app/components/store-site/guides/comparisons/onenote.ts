@@ -239,19 +239,9 @@ export const onenote: GuideData = {
       miss: "**OneNote can slow down as notebooks grow.** People also report crashes and trouble syncing. Some people get lost in its loose layout. Others feel locked in, because their notes are hard to take anywhere else.",
       quotes: [
         {
-          text: "It even searches text in images, so you can pop in images of slides and it'll know what's on them",
-          source: "Bluesky, 2024",
-          href: "https://bsky.app/profile/sovereignty.bsky.social/post/3kxqdldsxlg2c",
-        },
-        {
           text: "My life is in there - 20 years worth of todos, lists, thoughts, ideas, etc.. always evolving, perfectly synchronized across computers and mobile",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46236948",
-        },
-        {
-          text: "I used to write about everything in there, but it got ridiculously slow as my notes grew",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/olivierforget.net/post/3lesayxae7s2p",
         },
         {
           text: "I used OneNote for some time but I realized there is a lock-in because it saves its notes in its proprietary format.",

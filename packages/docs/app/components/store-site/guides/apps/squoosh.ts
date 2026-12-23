@@ -241,7 +241,6 @@ export const squoosh: AppGuide = {
     {
       name: "TinyPNG",
       love: "People love **big savings with no effort**, and results that still look good.",
-      miss: "Complaints are about **cookies**, text that turned see-through and the artwork on TinyPNG's homepage.",
       quotes: [
         {
           text: "Tinypng consistently creates better looking jpg and ping files than the Photoshop’s exporting algorithm- at the same filesize.",
@@ -252,16 +251,6 @@ export const squoosh: AppGuide = {
           text: "You also have things like https://tinypng.com which do (basically) lossy PNG for you. Works pretty well.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=39563382",
-        },
-        {
-          text: "I'm doing my own Web image optimization since TinyPNG has become laden w/ cookies.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/sogerald.bsky.social/post/3mbgnuiftlc27",
-        },
-        {
-          text: "Tinypng lost its soul with this AI abomination :(",
-          source: "Bluesky, 2026, about TinyPNG's homepage",
-          href: "https://bsky.app/profile/sahildave.com/post/3mqreaifxts2u",
         },
       ],
     },

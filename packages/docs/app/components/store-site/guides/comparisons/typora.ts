@@ -246,7 +246,6 @@ export const typora: GuideData = {
     {
       name: "Typora",
       love: "**Typora shows the finished page while you type**, and people love how little gets in the way. Its math, and how it handles pasted pictures, earn praise too.",
-      miss: "**People miss editing tools** such as multiple cursors and the option to select a column of text. Others want better ways to organize notes, built-in syncing, or an app for their phone.",
       quotes: [
         {
           text: "Typora is the best markdown authoring experience out there, even surpassing obsidian imho. I wish I could use it every time I interact with markdown.",
@@ -257,16 +256,6 @@ export const typora: GuideData = {
           text: "Thinking and taking notes over typing on Typora is a godsend. Best $15 I have spent. Writing todos as checkable list items in markdown and hitting them off one by one and tracking notes on the same md under different headings works like a charm.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=40871213",
-        },
-        {
-          text: "I have recently come to dig Typora. If they would allow a Zotero connector, I would be one happy camper.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/krantz.io/post/3mil3p4tzd22g",
-        },
-        {
-          text: "I like Typora, it's just not web-based so I can't use it from mobile and/or Chrome OS devices",
-          source: "Bluesky, 2024",
-          href: "https://bsky.app/profile/tezrak.bsky.social/post/3laypq4mfjc2l",
         },
       ],
     },

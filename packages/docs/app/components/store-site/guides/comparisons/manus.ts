@@ -131,7 +131,7 @@ export const manus: GuideData = {
     {
       name: "Manus",
       love: "Finished work from a short request. One person “used it for months for exploring ideas, making reports”. Another says it helped them make “an American football game” and a children’s book.",
-      miss: "Predictable costs. One person ran out of credits “after 12 of the 18 pages. But for those 12 pages, it kinda nailed it”. Another likes the videos it makes, “but the cost is ridiculous”.",
+      miss: "Predictable costs. One person calls the cost “ridiculous”.",
       quotes: [
         {
           text: "used it for months for exploring ideas, making reports",
@@ -144,11 +144,6 @@ export const manus: GuideData = {
           href: "https://apps.apple.com/us/app/id6740909540?see-all=reviews",
         },
         {
-          text: "after 12 of the 18 pages. But for those 12 pages, it kinda nailed it",
-          source: "Bluesky",
-          href: "https://bsky.app/profile/michielberk.com/post/3lmab3rcae22x",
-        },
-        {
           text: "but the cost is ridiculous",
           source: "App Store",
           href: "https://apps.apple.com/us/app/id6740909540?see-all=reviews",
@@ -158,7 +153,7 @@ export const manus: GuideData = {
     {
       name: "OpenClaw",
       love: "Small daily chores and a memory they own. One person uses it for to-do lists and Chinese vocabulary, and “now it uses about 25¢ per week”. Another keeps it on an old MacBook for weekly summaries, and likes that you “send one message from my phone and it does something probably productive”.",
-      miss: "Reliability and restraint. One person who gave up on it says “it seems to fall apart when you give it any real work”. Of a first day with an expensive model, another says “it costs me ~$500”. A third gave it $100 for marketing, and within minutes it had spent the lot on fake followers.",
+      miss: "Reliability and restraint. One person who gave up on it says “it seems to fall apart when you give it any real work”. Of a first day with an expensive model, another says “it costs me ~$500”.",
       quotes: [
         {
           text: "now it uses about 25¢ per week",

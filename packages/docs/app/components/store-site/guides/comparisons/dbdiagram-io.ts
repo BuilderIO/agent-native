@@ -272,11 +272,6 @@ export const dbdiagramIo: GuideData = {
           href: "https://news.ycombinator.com/item?id=43827863",
         },
         {
-          text: "I use dbdiagram.io as a focused way to design DB schemas.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/chiroptical.dev/post/3lsrghq5cis2q",
-        },
-        {
           text: "that one is kinda slow and sometimes messes up the organization just because it felt like it.",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=38528314",
@@ -290,18 +285,12 @@ export const dbdiagramIo: GuideData = {
     },
     {
       name: "drawDB",
-      love: "**One person chose drawDB after finding ten-table limits on free plans elsewhere.**",
       miss: "**Importing can go wrong.** On drawDB’s GitHub page, people report SQL files that wouldn’t open, and one hit an error exporting to MySQL after bringing in DBML. Keeping one diagram open in two tabs can also erase newer work.",
       quotes: [
         {
           text: "But I have been happy with what it offers so far.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=44078255",
-        },
-        {
-          text: "this Project does it astoundingly well",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/tomellm.bsky.social/post/3lnvj3wjbxk2l",
         },
       ],
     },

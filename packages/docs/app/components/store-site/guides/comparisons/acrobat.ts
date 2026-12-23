@@ -193,11 +193,6 @@ export const acrobat: GuideData = {
           href: "https://news.ycombinator.com/item?id=50065902",
         },
         {
-          text: "Its also lightning fast compared to the acrobat pro software.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/watcherdm.com/post/3mzqvckhe5c2p",
-        },
-        {
           text: "Since 0.23.0 page content renders soft.",
           source: "GitHub, 2026",
           href: "https://github.com/storytold/pdfcraft/issues/8820",

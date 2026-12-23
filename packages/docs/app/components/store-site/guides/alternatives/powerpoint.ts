@@ -50,8 +50,8 @@ export const powerpointAlternatives: AlternativesGuide = {
         "**It can do more than show slides.** With macros, one person built a working simulation of a device, buttons and all, that dealers could run without installing anything extra.",
       ],
       bad: [
-        "**It interrupts you.** Design suggestions pop up while you work, in the free web version and in the desktop app if you subscribe to Microsoft 365. You can switch them off, though one person found they came back after a restart.",
-        "**Copilot’s slides are hit and miss.** One person prefers them to slides made with Claude. Another got bullets out of line and content running off the slide, and a third gave up and made the deck by hand.",
+        "**It interrupts you.** Design suggestions pop up while you work, in the free web version and in the desktop app if you subscribe to Microsoft 365. You can switch them off.",
+        "**Copilot’s slides are hit and miss.** One person prefers them to slides made with Claude. Another got bullets out of line and content running off the slide.",
         "**The free web version runs out at awkward moments.** One person couldn’t crop a video or change a title on the master slide, and had to ask a colleague with the desktop app.",
       ],
       quotes: [
@@ -60,12 +60,6 @@ export const powerpointAlternatives: AlternativesGuide = {
           text: "MS PowerPoint is the best for making slides for talks/classes. Used Keynote and Impress seriously, too.",
           source: "Hacker News, 2023",
           url: "https://news.ycombinator.com/item?id=36966870",
-        },
-        {
-          kind: "good",
-          text: "It's great for pausing with each step of a project to discuss/build or loading on YouTube",
-          source: "Bluesky, 2024, on recording in PowerPoint",
-          url: "https://bsky.app/profile/marciklein.bsky.social/post/3lcektcn36c2w",
         },
         {
           kind: "bad",
@@ -92,10 +86,6 @@ export const powerpointAlternatives: AlternativesGuide = {
             [
               "Microsoft on Designer",
               "https://support.microsoft.com/en-us/powerpoint/create-professional-slide-layouts-with-designer",
-            ],
-            [
-              "A user on PowerPoint, on Bluesky",
-              "https://bsky.app/profile/ajsteinmetz.com/post/3lbcvdtqf722c",
             ],
           ],
         },

@@ -197,39 +197,12 @@ export const musescore: AppGuide = {
       name: "Sibelius",
       love: "**People like the flexibility of Sibelius** and how quickly they can enter notes with familiar shortcuts.",
       miss: "**They miss simply opening what they paid for.** Some people have trouble getting Sibelius to accept an existing license.",
-      quotes: [
-        {
-          text: "Sibelius is the most flexible with the most intuitive interface",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/lillypip.bsky.social/post/3lxxe3qvjnc2i",
-        },
-        {
-          text: "trying to get avid link to accept my (existing! Not even new!) Sibelius activation ID",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/andrewrbutler.bsky.social/post/3mcnf7w3ftk2k",
-        },
-      ],
     },
     {
       name: "MuseScore Studio",
-      love: "**People love getting a serious notation app for nothing.** Many are surprised by how good it has become, and by how well its free sounds play a score back.",
+      love: "**People love getting a serious notation app for nothing.**",
       miss: "**They miss a looser way to write.** MuseScore Studio wants every bar to add up as you go, which gets in the way of sketching. Complaints about musescore.com, a separate sheet music site, aren’t counted here.",
       quotes: [
-        {
-          text: "Just as easy to use as any of the big paid notation software while also being completely free",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/jamesareillymusic.bsky.social/post/3lfzshx5sds2h",
-        },
-        {
-          text: "I use MuseScore 4 (free) with the free/excellent MuseSounds packs. These let you play back the compositions and have them sound convincingly good",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/julianday.ca/post/3mgedzqbl6k2s",
-        },
-        {
-          text: "note entry and editing is weirdly cumbersome",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/iamed2.bsky.social/post/3mo7xht2vj22x",
-        },
         {
           text: "incredibly stubborn about making sure that you have exactly the number of notes and durations in each bar",
           source: "Hacker News, 2022",

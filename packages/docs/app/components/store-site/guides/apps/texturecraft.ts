@@ -93,7 +93,7 @@ export const texturecraft: AppGuide = {
     "**The gap is in the files a studio shares.** Adobe documents support for SPP projects, adjustable SBSAR materials from Designer and OpenColorIO color settings. TextureCraft’s guide lists its own project format and shows OpenColorIO as disabled.",
   compatibility: {
     heading: "Can I carry on with my Painter projects?",
-    body: "**Keep the SPP file and a compatible copy of Painter.** TextureCraft’s makers say the app has no SPP reader and can’t save work back to SPP. Even within Painter, check versions before buying a permanent license. One Steam owner reported that a project requiring Painter 2025 wouldn’t open in Painter 2024.\n\nIf you only need the finished surface, export the texture maps from Painter and keep the model with its original UV layout. TextureCraft’s makers describe importing a folder of maps as a single fill layer. You could paint over it, but you’d lose access to the individual masks and layers. We haven’t tried that transfer with a Painter export.",
+    body: "**Keep the SPP file and a compatible copy of Painter.** TextureCraft’s makers say the app has no SPP reader and can’t save work back to SPP.\n\nIf you only need the finished surface, export the texture maps from Painter and keep the model with its original UV layout. TextureCraft’s makers describe importing a folder of maps as a single fill layer. You could paint over it, but you’d lose access to the individual masks and layers. We haven’t tried that transfer with a Painter export.",
     evidence: {
       label: "TextureCraft's plans for Painter files",
       href: "https://github.com/storytold/texturecraft/blob/v0.7.4/ROADMAP.md",
@@ -215,11 +215,6 @@ export const texturecraft: AppGuide = {
     ],
     [
       {
-        text: "A Painter owner on project versions",
-        href: "https://bsky.app/profile/bnuy.ie/post/3lmtzeeld7c26",
-      },
-      " · ",
-      {
         text: "Painter on Steam",
         href: "https://store.steampowered.com/app/4329260/",
       },
@@ -284,30 +279,7 @@ export const texturecraft: AppGuide = {
     },
     {
       name: "Substance 3D Painter",
-      love: "**Painting directly on the model.** One artist said painting on the model changed how they worked after years of lining up flat images by hand. Another liked being able to buy Painter once on Steam.",
-      miss: "**Fewer crashes.** One artist lost hours of work. Another disliked how the brushes blend.",
-      quotes: [
-        {
-          text: "when substance painter finally allowed me to paint directly on-model rather than manually lining up unwraps by trial & error it changed everything",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/pupperpotamus.northsky.social/post/3msdaewmmtk25",
-        },
-        {
-          text: "I bought Substance Painter 2024 two years ago and have been very happy with that purchase.",
-          source: "Bluesky, 2025, on Steam",
-          href: "https://bsky.app/profile/luridcodex.bsky.social/post/3m5yydjpr5c2t",
-        },
-        {
-          text: "Blah I hate how much substance painter crashes.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/mewssnep.bsky.social/post/3llm5s7ivdc2y",
-        },
-        {
-          text: "They dont blend properly and the stabilizer feels awful.",
-          source: "Bluesky, 2025, on its brushes",
-          href: "https://bsky.app/profile/feralfacade.bsky.social/post/3mb6uawz6i22y",
-        },
-      ],
+      love: "**Painting directly on the model.**",
     },
   ],
 };

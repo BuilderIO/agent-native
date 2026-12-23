@@ -36,18 +36,6 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       ],
       quotes: [
         {
-          text: "Well, my fear allayed, Live is just better than Pro Tools.",
-          source: "Bluesky, 2023, days after switching",
-          url: "https://bsky.app/profile/j2ske.bsky.social/post/3kesoc7hxz42f",
-          kind: "good",
-        },
-        {
-          text: "I switched from FL to Ableton a few months ago. workflow feels so much better imo.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/divinity808.bsky.social/post/3md4ud3fc6s23",
-          kind: "good",
-        },
-        {
           text: "I think what makes Ableton Live so valuable to me, is that there is no tinker.",
           source: "Hacker News, 2024, after coming back from Bitwig",
           url: "https://news.ycombinator.com/item?id=38894859",
@@ -59,30 +47,16 @@ export const abletonLiveAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=35538063",
           kind: "bad",
         },
-        {
-          text: "I'd love to use Ableton Live more but it just does not perform as well as Studio One on bigger projects.",
-          source: "Bluesky, 2024",
-          url: "https://bsky.app/profile/carlmylo.bsky.social/post/3lbga7bgwfc2u",
-          kind: "bad",
-        },
       ],
       link: ["Visit Ableton Live", "https://www.ableton.com/en/live/"],
       questions: [
         {
           q: "Does Ableton Live crash a lot?",
-          a: "**It depends on whose computer you ask about.** One person sees a crash in almost every session. Another uses it almost daily and hasn’t seen one for years. Use the 30-day trial with your own plug-ins, because one user warns that a crash takes the whole program down.",
+          a: "**It can.** One person says Live crashes in almost every session. Use the 30-day trial with your own plug-ins.",
           sources: [
             [
               "A user on Live crashing",
               "https://news.ycombinator.com/item?id=35538063",
-            ],
-            [
-              "A daily user on crashes",
-              "https://bsky.app/profile/enefkei.bsky.social/post/3maqfgbn5q225",
-            ],
-            [
-              "A user on what a crash takes down",
-              "https://bsky.app/profile/netrodex.bsky.social/post/3mkv7rdk4is2p",
             ],
             ["Ableton’s free trial", "https://www.ableton.com/en/trial/"],
           ],
@@ -99,12 +73,8 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         },
         {
           q: "Is it worth running Ableton Live on Linux through Wine?",
-          a: "**It depends on your plug-ins.** One person says it works quite well but had to give up some, including iZotope’s. Another had a poor time with it and stopped making music on a computer.",
+          a: "**It’s a gamble.** One former user had trouble running Live through Wine. Try your own plug-ins first.",
           sources: [
-            [
-              "A user on Live through Wine",
-              "https://bsky.app/profile/cryztl.bsky.social/post/3mqx2llduys2o",
-            ],
             [
               "A former user on Live through Wine",
               "https://news.ycombinator.com/item?id=50446167",
@@ -144,12 +114,6 @@ export const abletonLiveAlternatives: AlternativesGuide = {
           "**You can lose a track and not notice.** One person with a small screen keeps losing them, thinks they may be deleting them by accident, and says it can take hours to spot. They’d like a bin to get them back from.",
         ],
         quotes: [
-          {
-            text: "Only played around for 10 minutes, but OMG!! It's so good! How is this possible in a browser?!",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/mikebrondbjerg.bsky.social/post/3mgrj75ikbk2f",
-            kind: "good",
-          },
           {
             text: "The interface looks excellent, and I'm particularly impressed by the instruments, especially the physical modelling synthesis.",
             source: "GitHub, 2026",

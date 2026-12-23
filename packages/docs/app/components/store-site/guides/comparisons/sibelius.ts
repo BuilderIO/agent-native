@@ -135,40 +135,11 @@ export const sibelius: GuideData = {
       name: "Sibelius",
       love: "**People love how well Sibelius fits their hands** once they’ve learned it, and how quickly they can put notes in from the keyboard.",
       miss: "**They miss easy access to what they paid for.** License and sign-in trouble comes up on the desktop. Some people report crashes and lost work on iPhone and iPad. Those reviews don’t count toward user feedback.",
-      quotes: [
-        {
-          text: "I work in Sibelius. I’ve tried many other IDEs (MuseScore, Finale, etc) and Sibelius is the most flexible with the most intuitive interface IMO",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/lillypip.bsky.social/post/3lxxe3qvjnc2i",
-        },
-        {
-          text: "trying to get avid link to accept my (existing! Not even new!) Sibelius activation ID",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/andrewrbutler.bsky.social/post/3mcnf7w3ftk2k",
-        },
-      ],
     },
     {
       name: "MuseScore Studio",
-      love: "**People love that MuseScore Studio is free and good enough to replace paid notation software.** They also praise how easy it is to learn and how its free sounds play back.",
-      miss: "**They miss smoother note entry.** You’ll also see people complain about subscriptions on musescore.com. That’s a separate sheet music site, and you don’t need it for the app.",
-      quotes: [
-        {
-          text: "Started using MuseScore since Finale announced its end-of-life plans and I wish I made the switch sooner. Just as easy to use as any of the big paid notation software while also being completely free",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/jamesareillymusic.bsky.social/post/3lfzshx5sds2h",
-        },
-        {
-          text: "Honestly amazed at how good musescore has become. The design is good, it’s easy to use, honestly a gamechanger for how I interact with sheet music",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/transgirlonfire.bsky.social/post/3lzoyoyz5dc2f",
-        },
-        {
-          text: "Visually it looks fine, industry standard, but note entry and editing is weirdly cumbersome",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/iamed2.bsky.social/post/3mo7xht2vj22x",
-        },
-      ],
+      love: "**People love that MuseScore Studio is free and good enough to replace paid notation software.**",
+      miss: "**They miss smoother note entry.**",
     },
   ],
   questions: [

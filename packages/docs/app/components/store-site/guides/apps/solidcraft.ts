@@ -88,7 +88,7 @@ export const solidcraft: AppGuide = {
       kind: "images",
       id: "change-a-size-later",
       heading: "Can I change a size without starting over?",
-      body: "Yes. SolidCraft keeps every step, so you can open the list of dimensions, type a new length and watch the part rebuild. **In the web version, this enclosure kept its rounded corners, lip and snap clip when we made it longer**, and it took a beveled bottom edge afterward.\n\nThat was a simple box. People making harder shapes have had more trouble. In October, one said beveled edges made SolidCraft unusable for them. In December, another waited 8 to 10 minutes for some rounded and beveled edges to finish. If your parts have a lot of those, try your hardest one before you commit.",
+      body: "Yes. SolidCraft keeps every step, so you can open the list of dimensions, type a new length and watch the part rebuild. **In the web version, this enclosure kept its rounded corners, lip and snap clip when we made it longer**, and it took a beveled bottom edge afterward.\n\nThat was a simple box. If your parts have a lot of rounded or beveled edges, try your hardest one before you commit.",
       images: [
         {
           label: "SolidCraft, rounding the corners",
@@ -257,11 +257,6 @@ export const solidcraft: AppGuide = {
           href: "https://news.ycombinator.com/item?id=46792229",
         },
         {
-          text: "Solidworks (3D CAD) will crash on you in a heartbeat.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/jleep86.blacksky.app/post/3mit5fzuc522d",
-        },
-        {
           text: "I've used both FreeCad and solidworks for hobby stuff. Solidworks will take you perhaps only one quarter of the time to produce parts of similar complexity.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=40433035",
@@ -276,7 +271,7 @@ export const solidcraft: AppGuide = {
     {
       name: "SolidCraft",
       love: "**Describing a part to an AI assistant and getting a model back.** People also call SolidCraft light and easy to pick up, especially if they know Fusion.",
-      miss: "**Rounded and beveled edges they can count on.** Some people also run into bugs, or wait a long time for heavy features to rebuild.",
+      miss: "**Fewer bugs and more speed.** One person found SolidCraft impressive, but slow.",
       quotes: [
         {
           text: "I gave it a photo of a pencil sketch and a paragraph; a few minutes later I had a 3D model.",

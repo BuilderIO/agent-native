@@ -5,12 +5,6 @@ import type { ReviewQuote } from "../types";
 /** What people say about EffectCraft, most useful first. */
 export const effectcraftHighlights: ReviewQuote[] = [
   {
-    kind: "good",
-    text: "Comped a 15 second clip and EffectCraft is surprisingly good. Workflow was almost entirely the same.",
-    source: "Bluesky, 2026",
-    url: "https://bsky.app/profile/peteslattery.bsky.social/post/3mxrh5r5wac2h",
-  },
-  {
     kind: "bad",
     text: "There are issues - ProRes Alpha doesn't work for instance properly in Resolve.",
     source: "Mastodon, 2026",

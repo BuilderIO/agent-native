@@ -8,53 +8,19 @@ export const photoshopAlternatives: AlternativesGuide = {
       "Photoshop is the one to keep if your work arrives as layered PSDs or runs on plug-ins and actions.",
     review: {
       intro:
-        "You probably know Photoshop already. It has a tool for almost any job, and **your files, brushes and habits already fit it**. What wears on people is the monthly bill, the prompts to try AI and an interface that keeps changing.",
+        "You probably know Photoshop already. It has a tool for almost any job, and **your files, brushes and habits already fit it**. It was quick when we timed it on a new Mac. The catch is that you never finish paying for it: it’s $22.99 a month in the US with a year’s commitment, or $19.99 in a plan with Lightroom.",
       good: [
         "**Cutouts and removing large objects are where it pulls ahead of PhotoCraft.** One click separated an owl from its background, wispy feathers and all. Content-Aware Fill replaced a whole bus with mostly believable desert.",
         "**Your PSDs keep everything you can edit.** Text, adjustment layers and Smart Objects (artwork you can swap in one place) all stay that way, so a new logo across a set of mockups can be one change.",
-        "**Some people who left still miss it.** They name photo editing and the 2D animation tools.",
+        "**Simple edits can be harder elsewhere.** One person says some simple Photoshop edits are still a struggle in GIMP.",
       ],
-      bad: [
-        "**You never finish paying for it.** Photoshop alone is $22.99 a month in the US with a year’s commitment, or $19.99 in a plan with Lightroom. People also complain about price rises and the fee for leaving early.",
-        "**Crashes and slowdowns come up again and again.** Some people lost work, and one went back to the 2024 version because the 2026 one lagged. It was quick when we timed it on a new Mac.",
-        "**It changes when you don’t ask it to.** People describe updates that moved things around, and AI features they never wanted.",
-      ],
+      bad: [],
       quotes: [
-        {
-          kind: "good",
-          text: "I switched off Adobe three years ago and I still miss PS every single time I have to do anything related to photo editing. Nothing else comes close to it.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/cwbuecheler.com/post/3mqj5lfc3jc2u",
-        },
-        {
-          kind: "good",
-          text: "the single thing I miss after cancelling my photoshop sub a few years ago is the 2d animation tools and workflow.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/aliceduke.bsky.social/post/3n2gqd6l7ok2z",
-        },
         {
           kind: "good",
           text: "Years pass and some simple things that are a no-brainer in Photoshop are still a nightmare to do in GIMP.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=45566668",
-        },
-        {
-          kind: "bad",
-          text: "Unfortunately my Photoshop subscription price jumped so high in a year (possibly because of all these AI features I don't use) that I cancelled it and moved to Krita.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/castle88.bsky.social/post/3n4tdrdcguk23",
-        },
-        {
-          kind: "bad",
-          text: "I've had the program crash 8 times this week, and there seems to be no option to download the previous version anymore.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/spacepupsilver.com/post/3mywft4og6s2e",
-        },
-        {
-          kind: "bad",
-          text: "Wasn't expecting to have to learn a new UI when I opened it.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/rebervision.bsky.social/post/3n4lgdju6cs2w",
         },
       ],
       questions: [
@@ -136,12 +102,6 @@ export const photoshopAlternatives: AlternativesGuide = {
             text: "…I downloaded PhotoCraft… and haven’t looked back.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50709710",
-          },
-          {
-            kind: "good",
-            text: "I've swapped Affinity for the open-source PhotoCraft to add logos and captions to my astrophotos. No subscription, no account, runs across platforms.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/astrocamp.bsky.social/post/3n4ntshqcnn2p",
           },
           {
             kind: "bad",

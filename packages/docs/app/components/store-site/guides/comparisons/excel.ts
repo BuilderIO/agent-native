@@ -125,13 +125,6 @@ export const excel: GuideData = {
       name: "Microsoft Excel",
       love: "**How much it can do**, from bookkeeping to complex financial models. People also like opening the same files on several devices, and how it copes with big ones.",
       miss: "**Not losing work to a crash** comes up often. So do the subscription, weaker Mac and phone versions, clunky menus and slowness.",
-      quotes: [
-        {
-          text: "Thank you Excel, very cool. I love when you crash for absolutely no reason (logs didn't display any errors) and lose me 2 hours of progress.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/lilithrose.bsky.social/post/3mzq7bvbnqk2e",
-        },
-      ],
     },
     {
       name: "GridCraft",
@@ -149,19 +142,11 @@ export const excel: GuideData = {
       name: "LibreOffice Calc",
       love: "That it **handles everyday spreadsheets**. Some also say their Excel files open well enough to switch.",
       miss: "**Excel features that aren’t there**, and an easier interface. One person found Calc slow and prone to crashes on large sheets.",
-      quotes: [
-        {
-          text: "… cancelling my Office 365 subscription after finally migrating my accounting related Excel sheets successfully into LibreOffice (and getting no complaints from my accountant about the output).",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/foosel.chaos.social.ap.brid.gy/post/3m4ebj35tcst2",
-        },
-      ],
     },
     {
       name: "GenOffice Sheets",
       love: "One blogger uses it often and likes that it has charts and PivotTables.",
       miss: "**Smoother scrolling and quicker filtering.** One person’s workbook lags as they scroll through sheets of about 2,000 rows, and another finds filtering too slow. A third had a chart cut off when they turned a workbook into a PDF with GenOffice’s command-line tool.",
-      quotes: [],
     },
     {
       name: "Univer Sheets",

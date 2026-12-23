@@ -254,21 +254,6 @@ export const onlyoffice: AppGuide = {
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=39669554",
         },
-        {
-          text: "Its headlines and styles can do quite a lot surprisingly.",
-          source: "Bluesky, 2024",
-          href: "https://bsky.app/profile/kathaja.com/post/3l3sq5vu4se2q",
-        },
-        {
-          text: "I need Microsoft Word to stop trying to auto-fill my sentences as I type.",
-          source: "Bluesky, 2024",
-          href: "https://bsky.app/profile/draysongraves.bsky.social/post/3l3t7eotjgn2t",
-        },
-        {
-          text: "love to buy a permanent license for microsoft word that for no clear reason demands regular online reauthentication",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/wiseposter.bsky.social/post/3mgq3qdtjws2w",
-        },
       ],
     },
     {

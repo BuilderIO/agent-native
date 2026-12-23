@@ -178,16 +178,6 @@ export const outlook: GuideData = {
           source: "Hacker News, October 2025",
           href: "https://news.ycombinator.com/item?id=45678056",
         },
-        {
-          text: "Open Firefox Outlook signs me out. Try to log in. Logs me out after logging in.",
-          source: "Bluesky, February 2026",
-          href: "https://bsky.app/profile/asimilon.net/post/3me6nsdftwk2g",
-        },
-        {
-          text: "Love the Outlook app going out of its way to turn the Copilot button in the sidebar back on after I explicitly went into the settings to disable it.",
-          source: "Bluesky, August 2025",
-          href: "https://bsky.app/profile/xoraurea.me/post/3lvqrbasqss2t",
-        },
       ],
     },
     {

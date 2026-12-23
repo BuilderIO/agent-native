@@ -166,11 +166,6 @@ export const googleCalendar: GuideData = {
           source: "Apple App Store (iPhone and iPad), November 2026",
           href: "https://apps.apple.com/gb/app/id909319292?see-all=reviews",
         },
-        {
-          text: "Google Calendar is better because it reminds you - the Microsoft one at work either forgets or does it so quietly that I don't notice.",
-          source: "Bluesky, June 2026",
-          href: "https://bsky.app/profile/advanced-ict.info/post/3mnwduhns3k2w",
-        },
       ],
     },
   ],

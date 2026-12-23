@@ -56,12 +56,6 @@ export const acrobatAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=26753802",
         },
         {
-          kind: "good",
-          text: "Acrobat is much better at OCR of scanned documents than it used to be…",
-          source: "Bluesky, 2024",
-          url: "https://bsky.app/profile/ianhecht.com/post/3lcnlczk2hc2w",
-        },
-        {
           kind: "bad",
           text: "It's way more fiddly and easy to screw up than one would expect.",
           source: "Hacker News, 2025, on redaction",
@@ -158,12 +152,6 @@ export const acrobatAlternatives: AlternativesGuide = {
             text: "…PdfCraft works well enough for me that I cancelled my subscription",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50065902",
-          },
-          {
-            kind: "good",
-            text: "Finally an open-source PDF reader with all the functionalities we need!",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/gonzalezgarcia.bsky.social/post/3mxmuyaalh22e",
           },
           {
             kind: "bad",

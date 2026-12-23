@@ -177,12 +177,7 @@ export const photocraft: AppGuide = {
       blocks: [
         {
           text: [
-            "With a big soft brush, yes. **A small hard brush can leave corners on quick curves.** In our test, the same fast mouse drag gave smooth loops in Photoshop and short straight segments in PhotoCraft, all three times. We didn’t test a pen, but ",
-            {
-              text: "one person using a pen",
-              href: "https://www.reddit.com/r/ArtCraftAI/comments/1ymbwk8/issue_with_pen_strokes_in_photocraft/",
-            },
-            " reported jagged strokes too. If you draw or letter by hand, try that first.",
+            "With a big soft brush, yes. **A small hard brush can leave corners on quick curves.** In our test, the same fast mouse drag gave smooth loops in Photoshop and short straight segments in PhotoCraft, all three times. We didn’t test a pen. If you draw or letter by hand, try that first.",
           ],
         },
         {

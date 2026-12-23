@@ -39,18 +39,6 @@ export const tinypngAlternatives: AlternativesGuide = {
           source: "Hacker News, 2023",
           url: "https://news.ycombinator.com/item?id=36964597",
         },
-        {
-          kind: "good",
-          text: "I usually use a shortcut on my mobile to scale pictures down to 1200x and run it through TinyPNG. This process brings down file sizes from 3-4 MB to 200 kb.",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/fischr.org/post/3lsgrpozfm22q",
-        },
-        {
-          kind: "bad",
-          text: "ohhhhh, i just realize putting my Quest Dialogue images through TinyPNG hac actually been making the text transparent",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/memor-x.bsky.social/post/3muchk27sbk2r",
-        },
       ],
       link: ["Visit TinyPNG", "https://tinypng.com/"],
       questions: [

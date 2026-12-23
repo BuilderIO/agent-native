@@ -6,19 +6,9 @@ export const substance3dDesigner: GuideData = {
   feedback: [
     {
       name: "Substance 3D Designer",
-      love: "Building from connected blocks, and the materials that come out. One person had forgotten how much they love working this way.",
-      miss: "A way to own it without Adobe comes up often. One person loves how it works but hates that it’s Adobe. Others find large projects hard to follow, and one found complex ones very slow back in 2017.",
+      love: "Building from connected blocks, and the materials that come out.",
+      miss: "One artist says complex materials take a lot of effort to make.",
       quotes: [
-        {
-          text: "forgot how much I love procedural workflows",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/skaldaxe.bsky.social/post/3m5x3nqa6z22n",
-        },
-        {
-          text: "I love how Substance Designer works, but hate that it's Adobe.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/binbun3d.bsky.social/post/3mcxkmvxw4226",
-        },
         {
           text: "Truthfully it takes A LOT of effort to create complex materials in SD.",
           source: "Blender Artists, 2017",

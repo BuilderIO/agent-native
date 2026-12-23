@@ -115,11 +115,6 @@ export const amplitude: GuideData = {
       miss: "People miss **clear prices for the bigger plans**, lower bills as they grow and quicker routes to a useful chart.",
       quotes: [
         {
-          text: "And I prefer analytics uis that support exploration and not just dashboards. That’s why I prefer to work with Amplitude.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/timodechau.bsky.social/post/3lfb4qfnmn223",
-        },
-        {
           text: "We got on for the generous free plan, stayed for the simple UX.",
           source: "Hacker News, 2021",
           href: "https://news.ycombinator.com/item?id=28371579",
@@ -155,11 +150,6 @@ export const amplitude: GuideData = {
           text: "I love PostHog (and using in almost all of our web assets/products) but it is overkill for most usage, especially small and personal projects/websites/apps.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=40437019",
-        },
-        {
-          text: "I was planning to self-host PostHog but can't get it to work :/ So I switched to the cloud version",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/ayaz-ac.bsky.social/post/3lj2ycbtdyc2g",
         },
       ],
     },

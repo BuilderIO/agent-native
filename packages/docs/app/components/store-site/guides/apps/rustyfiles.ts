@@ -278,11 +278,6 @@ export const rustyfiles: AppGuide = {
         "It’s too early for a score. The app only became public in November 2026.",
       quotes: [
         {
-          text: "incredibly fast, has a clean UI, dual panes, and instant file previews",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/musicvano.bsky.social/post/3n44fwbylo22h",
-        },
-        {
           text: "On the light theme with the default glass material I genuinely cannot tell which file is selected.",
           source: "GitHub, 2026",
           href: "https://github.com/gelenmedya/rustyfiles/issues/4830",

@@ -28,16 +28,4 @@ export const openclawHighlights: ReviewQuote[] = [
     source: "Hacker News, 2026",
     url: "https://news.ycombinator.com/item?id=47606364",
   },
-  {
-    kind: "bad",
-    text: "Every update is a pain in the ass, and I was spending more time troubleshooting it than actually using or enjoying it.",
-    source: "Bluesky, 2026",
-    url: "https://bsky.app/profile/labb.run/post/3mua5bi5jss2z",
-  },
-  {
-    kind: "bad",
-    text: "OpenClaw is the Linux experience of AI agents. You tinker more with it than you actually use it",
-    source: "Bluesky, 2026",
-    url: "https://bsky.app/profile/mazur.ai/post/3mg7mpx6jak2c",
-  },
 ];

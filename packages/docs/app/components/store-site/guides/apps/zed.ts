@@ -326,16 +326,6 @@ export const zed: AppGuide = {
           source: "Hacker News, April 2026",
           href: "https://news.ycombinator.com/item?id=47952818",
         },
-        {
-          text: "I've been really happy with Zed. Super easy to migrate to from VSCode and it feels a lot better to use. It also doesn't shove anything down your throat, AI is completely optional for example",
-          source: "Bluesky, June 2026",
-          href: "https://bsky.app/profile/volfmatyas.npmx.social/post/3mohqrxi6j222",
-        },
-        {
-          text: "I gave Zed a try a few weeks ago, the Svelte extension is the only I miss to switch.",
-          source: "Bluesky, November 2025",
-          href: "https://bsky.app/profile/axelrock.com/post/3m6nxpxtpx22c",
-        },
       ],
     },
     {
@@ -352,11 +342,6 @@ export const zed: AppGuide = {
           text: "I could instantly get set up with most languages by installing an extension",
           source: "Hacker News, April 2024",
           href: "https://news.ycombinator.com/item?id=40034438",
-        },
-        {
-          text: "But the sole focus of every update is more and more slop. It's so much buggier and unstable.",
-          source: "Bluesky, April 2026",
-          href: "https://bsky.app/profile/squidz84.bsky.social/post/3mkiwfjfqgc2d",
         },
       ],
     },
