@@ -38,6 +38,7 @@ import {
   readOrgMemberRole,
   resolveAppRuntimeUrl,
   resolveVercelDeploymentProtectionHeaders,
+  isBuilderApiTimeoutError,
   normalizeBuilderAgentAttachments,
   runBuilderAgent,
   type BuilderAgentAttachment,
@@ -3541,20 +3542,33 @@ function builderUnavailable(input: {
         "Could not read this workspace's saved connections, so the app was not created. This is temporary - try again.",
     };
   }
-  const sentence = detail.trim().replace(/\.+$/, "");
+  const status = builderResponseStatus(input.err);
   if (reason === "builder-rejected") {
+    // Only Builder's own error body reaches the user, without the project id
+    // its 404 names ("Project \"<id>\" not found").
+    const builderReason = (
+      input.projectId
+        ? detail.split(input.projectId).join("the project")
+        : detail
+    )
+      .trim()
+      .replace(/\.+$/, "");
     return {
       ...base,
       reason,
-      message: `Builder refused to ${input.failedStep}: ${sentence}. Retrying will not help; ask a workspace admin to check the workspace's Builder connection and space membership.`,
+      message:
+        status === 400 || status === 413 || status === 422
+          ? `Builder could not accept this request: ${builderReason}. Check the prompt and attachments, then try again.`
+          : `Builder refused to ${input.failedStep}: ${builderReason}. Ask a workspace admin to check the workspace's Builder connection and space membership.`,
     };
   }
   return {
     ...base,
     reason,
-    message: isTransientBuilderFailure(builderResponseStatus(input.err))
-      ? `Builder could not ${input.failedStep}. This is usually temporary — try again.`
-      : `Builder could not ${input.failedStep}: ${sentence}.`,
+    message:
+      isTransientBuilderFailure(status) || isBuilderApiTimeoutError(input.err)
+        ? `Builder could not ${input.failedStep}. This is usually temporary — try again.`
+        : `Builder could not ${input.failedStep}. Try again, and if it keeps failing, ask a workspace admin to check the workspace's Builder connection.`,
   };
 }
 

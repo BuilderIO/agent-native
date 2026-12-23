@@ -1,3 +1,5 @@
+import { RESERVED_WORKSPACE_APP_IDS } from "./workspace-app-id.js";
+
 export type ChatFirstAppCreationVaultAccessMode = "all-apps" | "manual";
 
 export interface ChatFirstAppCreationResource {
@@ -20,10 +22,13 @@ export interface ChatFirstAppCreationPromptInput {
 
 const APP_NAME_MAX_WORDS = 4;
 const APP_NAME_MAX_LENGTH = 48;
+// "new-app" is a reserved Dispatch route, and the popover has no name field to
+// recover from a reserved id, so the fallback must stay unreserved.
+const APP_NAME_FALLBACK = "untitled-app";
 
 // Words that frame the request rather than name the app.
 const APP_NAME_FILLER = new Set(
-  "a an the my our your me us we i please can could would you want need like to help build create make generate write set up new app application simple small basic quick".split(
+  "a an the my our your me us we i it it's its is should will please can could would you want need like to help build create make generate write set up new app application simple small basic quick".split(
     " ",
   ),
 );
@@ -39,49 +44,65 @@ const APP_NAME_NEVER = new Set(
   "a an the my our your their app application".split(" "),
 );
 
-const APP_NAME_TRAILING_CONNECTORS = new Set(
+const APP_NAME_CONNECTORS = new Set(
   "for to of and or in on by from at about".split(" "),
 );
 
-/**
- * Turns a natural-language app request into a short workspace app id: the
- * first few naming words of its first sentence, cut at a word boundary.
- * "Build a release notes tracker where team members can draft…" becomes
- * "release-notes-tracker".
- */
-export function titleFromChatFirstAppPrompt(prompt: string): string {
-  const firstSentence = prompt.split(/[.!?\n]/)[0] ?? "";
-  const words = firstSentence
+function appNameTokens(sentence: string): string[] {
+  return sentence
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
     .toLowerCase()
-    .replace(/[^a-z0-9\s-]+/g, " ")
-    .split(/[\s-]+/)
+    .split(/\s+/)
+    .map((token) => token.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""))
     .filter(Boolean);
+}
 
+function appNameWords(sentence: string): string[] {
   const nameWords: string[] = [];
-  for (const word of words) {
+  for (const word of appNameTokens(sentence)) {
     if (APP_NAME_CLAUSE_BREAKS.has(word)) {
       if (nameWords.length > 0) break;
       continue;
     }
-    if (nameWords.length === 0 && APP_NAME_FILLER.has(word)) continue;
-    if (nameWords.length === 0 && !/^[a-z]/.test(word)) continue;
+    if (
+      nameWords.length === 0 &&
+      (APP_NAME_FILLER.has(word) ||
+        APP_NAME_CONNECTORS.has(word) ||
+        !/^[a-z]/.test(word))
+    ) {
+      continue;
+    }
     if (APP_NAME_NEVER.has(word)) continue;
     nameWords.push(word);
     if (nameWords.length === APP_NAME_MAX_WORDS) break;
   }
   let last = nameWords.at(-1);
-  while (last !== undefined && APP_NAME_TRAILING_CONNECTORS.has(last)) {
+  while (last !== undefined && APP_NAME_CONNECTORS.has(last)) {
     nameWords.pop();
     last = nameWords.at(-1);
   }
+  return nameWords;
+}
 
-  let slug = "";
-  for (const word of nameWords) {
-    const next = slug ? `${slug}-${word}` : word;
-    if (next.length > APP_NAME_MAX_LENGTH) break;
-    slug = next;
+/**
+ * Turns a natural-language app request into a short workspace app id: the
+ * first few naming words of the first sentence that has any, cut at a word
+ * boundary. "Build a release notes tracker where team members can draft…"
+ * becomes "release-notes-tracker".
+ */
+export function titleFromChatFirstAppPrompt(prompt: string): string {
+  for (const sentence of prompt.split(/[.!?](?=\s|$)|\n/)) {
+    let slug = "";
+    for (const word of appNameWords(sentence)) {
+      const next = slug ? `${slug}-${word}` : word;
+      if (next.length > APP_NAME_MAX_LENGTH) break;
+      slug = next;
+    }
+    if (!slug) continue;
+    return RESERVED_WORKSPACE_APP_IDS.has(slug) ? `${slug}-app` : slug;
   }
-  return slug || "new-app";
+  return APP_NAME_FALLBACK;
 }
 
 export function buildChatFirstAppCreationPrompt(

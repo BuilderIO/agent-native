@@ -27,6 +27,49 @@ vi.mock("./request-context.js", async (importOriginal) => {
   };
 });
 
+const oauthMocks = vi.hoisted(() => ({
+  session: null as null | {
+    ownerEmail: string;
+    orgId: string;
+    accessToken: string;
+  },
+}));
+
+// Passes through unless a test stores an org-scoped grant in oauthMocks.
+vi.mock("./builder-oauth.js", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("./builder-oauth.js")>();
+  const grantFor = (ownerEmail: string, orgId?: string | null) => {
+    const session = oauthMocks.session;
+    return session &&
+      session.ownerEmail === ownerEmail &&
+      session.orgId === orgId
+      ? session
+      : null;
+  };
+  return {
+    ...actual,
+    hasBuilderOAuthSession: async (
+      ...args: Parameters<typeof actual.hasBuilderOAuthSession>
+    ) =>
+      oauthMocks.session
+        ? Boolean(grantFor(args[0], args[1]))
+        : actual.hasBuilderOAuthSession(...args),
+    getBuilderOAuthSession: async (
+      ...args: Parameters<typeof actual.getBuilderOAuthSession>
+    ) => {
+      if (!oauthMocks.session) return actual.getBuilderOAuthSession(...args);
+      const grant = grantFor(args[0], args[1]);
+      return grant
+        ? {
+            accessToken: grant.accessToken,
+            scopes: ["builder:agents:run"],
+            scope: "org" as const,
+          }
+        : null;
+    },
+  };
+});
+
 vi.mock("./credential-provider.js", async (importOriginal) => {
   const actual =
     await importOriginal<typeof import("./credential-provider.js")>();
@@ -2301,11 +2344,18 @@ describe("Builder callback CSRF state", () => {
 
     // Builder runs as the credential's owner and refuses a body naming anyone
     // else, so an org member on the shared connection must not send their own.
-    it("names no user, so Builder runs as the credential's owner", async () => {
-      process.env.BUILDER_PRIVATE_KEY = "bpk-test";
-      process.env.BUILDER_PUBLIC_KEY = "pub-test";
-      process.env.BUILDER_USER_ID = "builder-user-123";
+    it("runs a member's request on the org's grant, recording them only in context", async () => {
+      delete process.env.BUILDER_PRIVATE_KEY;
+      delete process.env.BUILDER_PUBLIC_KEY;
+      delete process.env.BUILDER_USER_ID;
       process.env.BUILDER_API_HOST = "https://api.test.builder.io";
+      resolverMocks.getRequestUserEmail.mockReturnValue("member@example.test");
+      resolverMocks.getRequestOrgId.mockReturnValue("org-1");
+      oauthMocks.session = {
+        ownerEmail: "member@example.test",
+        orgId: "org-1",
+        accessToken: "org-grant-token",
+      };
 
       const fetchSpy = vi.fn().mockResolvedValue(
         new Response(
@@ -2320,16 +2370,29 @@ describe("Builder callback CSRF state", () => {
       );
       vi.stubGlobal("fetch", fetchSpy);
 
-      await runBuilderAgent({
-        prompt: "Create an app",
-        projectId: "project-123",
-      });
+      try {
+        await runBuilderAgent({
+          prompt: "Create an app",
+          projectId: "project-123",
+        });
+      } finally {
+        oauthMocks.session = null;
+        resolverMocks.getRequestUserEmail.mockReset();
+        resolverMocks.getRequestOrgId.mockReset();
+      }
 
       expect(fetchSpy).toHaveBeenCalledTimes(1);
-      const body = JSON.parse(fetchSpy.mock.calls[0][1].body);
+      const [url, init] = fetchSpy.mock.calls[0];
+      expect(new URL(String(url)).searchParams.has("apiKey")).toBe(false);
+      expect(init.headers.Authorization).toBe("Bearer org-grant-token");
+      const body = JSON.parse(init.body);
       // oracle-change: Builder refuses any identity but the credential owner's, so runs name no user and the email fallbacks are gone.
       expect(body).not.toHaveProperty("userEmail");
       expect(body).not.toHaveProperty("userId");
+      expect(body.context).toEqual({
+        requestedBy: "member@example.test",
+        orgId: "org-1",
+      });
     });
 
     it("includes staged chat context in Builder's userPrompt", async () => {

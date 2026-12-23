@@ -74,16 +74,14 @@ export default defineAction({
       };
     }
 
-    const userEmail = getRequestUserEmail() || undefined;
-    const userId = authorization.userId || undefined;
-    if (!userEmail && !userId) {
+    // runBuilderAgent records this user as the branch's requester.
+    if (!getRequestUserEmail()) {
       return {
         status: "not_authenticated",
         projectId,
         description,
         ...(files ? { files: files.split(",").map((f) => f.trim()) } : {}),
-        message:
-          "A signed-in user or Builder user ID is required to start a production code branch.",
+        message: "Sign in to start a production code branch.",
       };
     }
 

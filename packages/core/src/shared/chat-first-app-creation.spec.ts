@@ -4,6 +4,7 @@ import {
   buildChatFirstAppCreationPrompt,
   titleFromChatFirstAppPrompt,
 } from "./chat-first-app-creation.js";
+import { getWorkspaceAppIdValidationError } from "./workspace-app-id.js";
 
 const baseInput = {
   appId: "quality",
@@ -44,7 +45,15 @@ describe("titleFromChatFirstAppPrompt", () => {
     ["Please make a tool to track customer feedback", "tool-to-track-customer"],
     ["Recipe box. Store recipes and plan meals.", "recipe-box"],
     ["2025 budget planner", "budget-planner"],
-    ["Make an app", "new-app"],
+    ["Build a Node.js dashboard for deploys", "node-js-dashboard-for-deploys"],
+    ["Build a v2.5 roadmap tool", "v2-5-roadmap-tool"],
+    ["Build a to-do list for my family", "to-do-list-for-family"],
+    ["Build an app for the team", "team-app"],
+    ["Créer une application de suivi des dépenses", "creer-une-de-suivi"],
+    ["Can you build me an app? It should track expenses.", "track-expenses"],
+    ["Build the vault", "vault-app"],
+    ["I want a new app", "untitled-app"],
+    ["Make an app", "untitled-app"],
   ])("names %j as %j", (prompt, appId) => {
     expect(titleFromChatFirstAppPrompt(prompt)).toBe(appId);
   });
@@ -55,5 +64,17 @@ describe("titleFromChatFirstAppPrompt", () => {
     );
     expect(appId).toBe("internationalization-localization");
     expect(appId).toMatch(/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/);
+  });
+
+  it("never suggests a reserved workspace route", () => {
+    for (const prompt of [
+      "Build a new app",
+      "Build the vault",
+      "Make an app",
+    ]) {
+      expect(
+        getWorkspaceAppIdValidationError(titleFromChatFirstAppPrompt(prompt)),
+      ).toBeNull();
+    }
   });
 });

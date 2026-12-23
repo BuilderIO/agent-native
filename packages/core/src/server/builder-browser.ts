@@ -2541,6 +2541,11 @@ async function fetchBuilderApi(
 
 class BuilderApiTimeoutError extends Error {}
 
+/** Whether a Builder API request was abandoned at its timeout, which a retry may outlast. */
+export function isBuilderApiTimeoutError(error: unknown): boolean {
+  return error instanceof BuilderApiTimeoutError;
+}
+
 async function readBuilderApiObject(
   response: Response,
   operation: string,
@@ -3151,8 +3156,9 @@ export async function runBuilderAgent(
     );
   }
   // Builder runs the agent as the credential's owner and answers 403 when the
-  // body names anyone else, so a member using the org's shared connection must
-  // not send their own identity. Attribution follows the credential.
+  // body names anyone else (userId/userEmail), so a member on the org's shared
+  // connection is recorded in `context`, which Builder stores with the branch
+  // and sends in webhooks but does not treat as an identity.
   const userPrompt = buildBuilderAgentUserPrompt(args.prompt, args.context);
   const attachments = normalizeBuilderAgentAttachments(args.attachments);
 
@@ -3168,6 +3174,11 @@ export async function runBuilderAgent(
     projectId,
   };
   if (args.branchName) body.branchName = args.branchName;
+  const requestedBy = getRequestUserEmail();
+  if (requestedBy) {
+    const orgId = getRequestOrgId();
+    body.context = { requestedBy, ...(orgId ? { orgId } : {}) };
+  }
   const response = await fetchBuilderApi(
     url,
     {

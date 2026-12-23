@@ -905,6 +905,7 @@ export {
   ensureBuilderProject,
   findBuilderProjectForRepo,
   getBuilderBranchProjectId,
+  isBuilderApiTimeoutError,
   isBuilderBranchingEnabled,
   registerBuilderBranchProject,
   requestBuilderBrowserConnection,

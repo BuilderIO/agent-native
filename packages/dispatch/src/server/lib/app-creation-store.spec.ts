@@ -132,6 +132,7 @@ const mocks = vi.hoisted(() => {
       })),
     })),
     resolveBuilderRequestAuthorization: vi.fn(),
+    isBuilderApiTimeoutError: vi.fn((_error: unknown) => false),
     resolveBuilderCredentialsDetailed: vi.fn(async () => ({
       privateKey: null as string | null,
       publicKey: null as string | null,
@@ -240,6 +241,8 @@ vi.mock("@agent-native/core/server", async (importOriginal) => {
   return {
     ...actual,
     readOrgMemberRole: (...args: any[]) => mocks.readOrgMemberRole(...args),
+    isBuilderApiTimeoutError: (error: unknown) =>
+      mocks.isBuilderApiTimeoutError(error),
     resolveBuilderRequestAuthorization: (...args: unknown[]) =>
       mocks.resolveBuilderRequestAuthorization(...args),
     resolveBuilderCredentialsDetailed: (...args: any[]) =>
@@ -332,6 +335,8 @@ afterEach(() => {
   mocks.resolveAccess.mockReset();
   mocks.resolveAccess.mockResolvedValue({ role: "viewer", resource: {} });
   mocks.resolveBuilderRequestAuthorization.mockReset();
+  mocks.isBuilderApiTimeoutError.mockReset();
+  mocks.isBuilderApiTimeoutError.mockReturnValue(false);
   mocks.resolveBuilderCredentialsDetailed.mockResolvedValue({
     privateKey: null,
     publicKey: null,
@@ -4071,7 +4076,9 @@ describe("startWorkspaceAppCreation", () => {
     expect(result.mode).toBe("builder-unavailable");
     expect(result.reason).toBe("builder-error");
     expect(result.detail).toBe("Builder keys are not configured");
-    expect(result.message).not.toContain(leakedProjectId);
+    expect(result.message).toBe(
+      "Builder could not start the app branch. Try again, and if it keeps failing, ask a workspace admin to check the workspace's Builder connection.",
+    );
   });
 
   it("reports Builder's identity rejection as deterministic, not temporary", async () => {
@@ -4115,6 +4122,57 @@ describe("startWorkspaceAppCreation", () => {
       reason: "builder-error",
       message:
         "Builder could not start the app branch. This is usually temporary — try again.",
+    });
+  });
+
+  it("calls a Builder timeout temporary without showing its text", async () => {
+    stubHostedRuntime();
+    stubBuilderProjectConfigured();
+    const timeout = new Error("Builder agent run timed out after 30000ms");
+    mocks.isBuilderApiTimeoutError.mockImplementation(
+      (error: unknown) => error === timeout,
+    );
+    mocks.runBuilderAgent.mockRejectedValueOnce(timeout);
+
+    await expect(create()).resolves.toMatchObject({
+      reason: "builder-error",
+      detail: timeout.message,
+      message:
+        "Builder could not start the app branch. This is usually temporary — try again.",
+    });
+  });
+
+  it("shows Builder's 404 reason without the project id", async () => {
+    stubHostedRuntime();
+    stubBuilderProjectConfigured();
+    mocks.runBuilderAgent.mockRejectedValueOnce(
+      Object.assign(new Error(`Project "${leakedProjectId}" not found`), {
+        builderStatus: 404,
+      }),
+    );
+
+    const result = (await create()) as { reason: string; message: string };
+
+    expect(result.reason).toBe("builder-rejected");
+    expect(result.message).not.toContain(leakedProjectId);
+    expect(result.message).toBe(
+      'Builder refused to start the app branch: Project "the project" not found. Ask a workspace admin to check the workspace\'s Builder connection and space membership.',
+    );
+  });
+
+  it("tells the user to fix a request Builder found invalid", async () => {
+    stubHostedRuntime();
+    stubBuilderProjectConfigured();
+    mocks.runBuilderAgent.mockRejectedValueOnce(
+      Object.assign(new Error("userMessage.userPrompt: Too big"), {
+        builderStatus: 400,
+      }),
+    );
+
+    await expect(create()).resolves.toMatchObject({
+      reason: "builder-rejected",
+      message:
+        "Builder could not accept this request: userMessage.userPrompt: Too big. Check the prompt and attachments, then try again.",
     });
   });
 
