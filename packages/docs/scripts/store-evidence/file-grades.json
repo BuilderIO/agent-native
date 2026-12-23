@@ -41,7 +41,8 @@
     "total": 20,
     "passed": {
       "Zettlr": 4,
-      "MarkText": 7
+      "MarkText": 7,
+      "StackEdit": 7
     }
   }
 }
