@@ -347,7 +347,7 @@ export const autocad: GuideData = {
     ],
   ],
   gridIntro:
-    "**Check the file formats first, then the tools you use to finish a sheet.** CADCraft documents 2D snaps but lacks 3D snaps. QCAD lists linked drawings and sheet viewports as paid features. Unknown means we couldn’t confirm the full feature in that edition.",
+    "**Check the file formats first, then the tools you use to finish a sheet.** CADCraft documents 2D snaps but lacks 3D snaps. QCAD lists linked drawings and sheet viewports as paid features. “Unverified” means we couldn’t confirm the full feature in that edition.",
   takeaway:
     "**Keep AutoCAD** if clients expect editable DWGs, you model in 3D or you manage sheets across drawings.\n\n**Try CADCraft** for personal 2D plans and PDFs. In its browser edition we plotted a sheet in black and ran a room-numbering routine. Save often and keep a backup.\n\n**Try LibreCAD** for single-sheet DXF work, especially if you reuse symbols or need a scaled PDF. Keep a copy of the original layouts.\n\n**Try QCAD Community** for keyboard drafting if your team accepts DXF 2000. Keep the original if you receive newer drawings, and check the sheets after saving.",
   method:
