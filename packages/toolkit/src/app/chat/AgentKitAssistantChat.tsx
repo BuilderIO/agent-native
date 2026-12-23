@@ -10,7 +10,6 @@ import {
 } from "@agent-native/agentkit";
 import {
   MAX_AGENT_REQUEST_ATTACHMENT_DATA_CHARS,
-  isPersistableAttachmentUrl,
   persistableFilePart,
 } from "@agent-native/agentkit/protocol";
 import type {
@@ -162,6 +161,16 @@ import {
   ComposerNoticeScope,
 } from "../../composer/composer-notice.js";
 import { mergeHiddenComposerContextItems } from "../../composer/context-items.js";
+import {
+  asRecord,
+  hasDurableFilePart,
+  isInlineDataUrl,
+  isDurableAttachmentUrl,
+  userMessageForRun,
+  submittedRunIdOf,
+  retryAttachments,
+  canStartLeaseLossSuccessor,
+} from "../agentkit/lease-loss-recovery.js";
 import {
   approvalQuestion,
   approvalRequestKind,
@@ -7233,9 +7242,7 @@ function AgentKitRunFailureCard({
     (run) =>
       runStartedAt !== undefined &&
       ((run.startedAt ?? "") > runStartedAt ||
-        ((timedOut || leaseLost) &&
-          run.startedAt === runStartedAt &&
-          run.id > runId)),
+        (timedOut && run.startedAt === runStartedAt && run.id > runId)),
   );
   const newerCreditsLimitRun =
     isCreditsLimitErrorCode(error.code) &&
@@ -7401,9 +7408,7 @@ function AgentKitRunFailureCard({
         onContinue={leaseLost ? undefined : continueStoppedRun}
         {...(leaseLost &&
         control.canContinueRun &&
-        thread.runs[runId]?.status === "failed" &&
-        !superseded &&
-        !retryRequest.hasUnavailableAttachment &&
+        canStartLeaseLossSuccessor(thread, runId) &&
         continueStoppedRun
           ? { onStartSuccessor: continueStoppedRun }
           : {})}
@@ -7505,22 +7510,13 @@ function retryRequestFrom(message: AgentMessage | undefined) {
     const value = metadata?.[key] ?? custom?.[key];
     return typeof value === "string" && value.trim() ? value : undefined;
   };
-  const fileParts = message?.parts.filter((part) => part.type === "file") ?? [];
-  const parsedRequestAttachments = parseRetryRequestAttachments(
-    custom?.agentNativeRetryRequestAttachments,
-  );
   const mode = metadataString("requestMode");
   const requestMode: "plan" | "act" | undefined =
     mode === "plan" || mode === "act" ? mode : undefined;
   return {
     text: message ? agentMessageText(message) : "",
     textWithContext: message ? rawAgentMessageText(message) : "",
-    fileParts,
-    requestAttachments: parsedRequestAttachments.attachments,
-    hasUnavailableAttachment:
-      custom?.agentNativeRetryAttachmentsUnavailable === true ||
-      fileParts.some((part) => !hasDurableFilePart(part)) ||
-      parsedRequestAttachments.unavailable,
+    ...retryAttachments(message),
     references: Array.isArray(metadata?.references)
       ? (metadata.references as Reference[])
       : [],
@@ -7642,64 +7638,11 @@ function retryAttachmentNames(
   ];
 }
 
-function parseRetryRequestAttachments(value: unknown): {
-  attachments: AgentRequestAttachment[];
-  unavailable: boolean;
-} {
-  if (value === undefined) return { attachments: [], unavailable: false };
-  if (!Array.isArray(value)) return { attachments: [], unavailable: true };
-  const attachments: AgentRequestAttachment[] = [];
-  let unavailable = false;
-  for (const candidate of value) {
-    const record = asRecord(candidate);
-    if (
-      record?.type !== "image" ||
-      typeof record.name !== "string" ||
-      !isDurableAttachmentUrl(record.url) ||
-      record.data !== undefined
-    ) {
-      unavailable = true;
-      continue;
-    }
-    attachments.push({
-      type: "image",
-      name: record.name,
-      ...(typeof record.contentType === "string"
-        ? { contentType: record.contentType }
-        : {}),
-      url: record.url,
-      ...(typeof record.referenceUrl === "string"
-        ? { referenceUrl: record.referenceUrl }
-        : {}),
-    });
-  }
-  return { attachments, unavailable };
-}
-
 /**
  * The custom-metadata flag the server sets on a prompt it refused before any
  * run started (`RUN_NOT_STARTED_METADATA_KEY` in core's shared module).
  */
 const RUN_NOT_STARTED_METADATA_KEY = "agentNativeRunNotStarted";
-
-function submittedRunIdOf(message: AgentMessage): string | undefined {
-  const custom = asRecord(asRecord(message.metadata)?.custom);
-  const id = custom?.submittedRunId ?? custom?.submittedTurnId;
-  return typeof id === "string" ? id : undefined;
-}
-
-/** The user message a run answers, when the server recorded which. */
-function userMessageForRun(
-  messages: readonly AgentMessage[],
-  runId: string,
-): AgentMessage | undefined {
-  return [...messages]
-    .reverse()
-    .find(
-      (message) =>
-        message.role === "user" && submittedRunIdOf(message) === runId,
-    );
-}
 
 /**
  * The prompt a turn refused before its run started left in the thread: marked
@@ -8060,12 +8003,6 @@ function dispatchAgentKitCompatibilityEvent(
   }
 }
 
-function asRecord(value: unknown): Record<string, unknown> | undefined {
-  return value && typeof value === "object" && !Array.isArray(value)
-    ? (value as Record<string, unknown>)
-    : undefined;
-}
-
 const SUBMISSION_REFERENCE_TYPES: ReadonlySet<unknown> = new Set<
   Reference["type"]
 >(["file", "skill", "mention", "agent", "custom-agent"]);
@@ -8105,27 +8042,6 @@ function submissionReferences(values: readonly unknown[]): Reference[] {
       },
     ];
   });
-}
-
-function isInlineDataUrl(value: unknown): value is string {
-  return typeof value === "string" && /^data:/i.test(value.trim());
-}
-
-function isDurableAttachmentUrl(value: unknown): value is string {
-  return isPersistableAttachmentUrl(value);
-}
-
-function hasDurableFilePart(value: unknown): value is FilePart {
-  const filePart = asRecord(value);
-  return (
-    filePart?.type === "file" &&
-    typeof filePart.name === "string" &&
-    filePart.data === undefined &&
-    (isDurableAttachmentUrl(filePart.url) ||
-      (typeof filePart.fileId === "string" &&
-        filePart.fileId.trim().length > 0 &&
-        !isInlineDataUrl(filePart.fileId)))
-  );
 }
 
 function formatErrorDetails(details: unknown): string | undefined {

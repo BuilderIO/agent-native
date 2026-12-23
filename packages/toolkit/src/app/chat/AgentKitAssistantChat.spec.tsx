@@ -12248,39 +12248,54 @@ describe("AgentKitAssistantChat host behavior", () => {
     },
   );
 
-  it.each(["unsupported", "superseded", "running", "missing attachment"])(
-    "does not offer a lease loss successor when %s",
-    async (reason) => {
-      chatMocks.control.canContinueRun = reason !== "unsupported";
-      chatMocks.failureError = {
-        code: "aborted_execution_lease_lost",
-        message: "Run interrupted.",
-        retryable: false,
+  it.each([
+    "unsupported",
+    "superseded",
+    "running",
+    "missing attachment",
+    "tied earlier id",
+    "tied later id",
+  ])("does not offer a lease loss successor when %s", async (reason) => {
+    chatMocks.control.canContinueRun = reason !== "unsupported";
+    chatMocks.failureError = {
+      code: "aborted_execution_lease_lost",
+      message: "Run interrupted.",
+      retryable: false,
+    };
+    chatMocks.thread.runs =
+      reason === "superseded"
+        ? failedThenLaterRun
+        : {
+            "run-1": {
+              ...failedThenLaterRun["run-1"],
+              status: reason === "running" ? "running" : "failed",
+            },
+          };
+    if (reason.startsWith("tied")) {
+      const id = reason === "tied earlier id" ? "run-0" : "run-2";
+      chatMocks.thread.runs = {
+        ...chatMocks.thread.runs,
+        [id]: {
+          ...failedThenLaterRun["run-2"],
+          id,
+          startedAt: failedThenLaterRun["run-1"].startedAt,
+        },
       };
-      chatMocks.thread.runs =
-        reason === "superseded"
-          ? failedThenLaterRun
-          : {
-              "run-1": {
-                ...failedThenLaterRun["run-1"],
-                status: reason === "running" ? "running" : "failed",
-              },
-            };
-      if (reason === "missing attachment")
-        chatMocks.thread.messages = [
-          {
-            id: "attachment",
-            role: "user",
-            parts: [{ type: "file", name: "lost.png", mediaType: "image/png" }],
-          },
-        ];
-      await mount(baseProps());
-      expect(chatMocks.failureProps.onStartSuccessor).toBeUndefined();
-      expect(chatMocks.failureProps.onContinue).toBeUndefined();
-      expect(chatMocks.control.continueRun).not.toHaveBeenCalled();
-      expect(chatMocks.control.sendMessage).not.toHaveBeenCalled();
-    },
-  );
+    }
+    if (reason === "missing attachment")
+      chatMocks.thread.messages = [
+        {
+          id: "attachment",
+          role: "user",
+          parts: [{ type: "file", name: "lost.png", mediaType: "image/png" }],
+        },
+      ];
+    await mount(baseProps());
+    expect(chatMocks.failureProps.onStartSuccessor).toBeUndefined();
+    expect(chatMocks.failureProps.onContinue).toBeUndefined();
+    expect(chatMocks.control.continueRun).not.toHaveBeenCalled();
+    expect(chatMocks.control.sendMessage).not.toHaveBeenCalled();
+  });
 
   it("keeps an ordinary failure with Retry when a different run is retried", async () => {
     chatMocks.failureError = { code: "test-error", message: "Run failed" };

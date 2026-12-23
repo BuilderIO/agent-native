@@ -57,6 +57,7 @@ import {
   AgentInteractionItem,
   AgentKitChat as AgentKitChatImplementation,
   AgentMessageActions,
+  AgentRunFailure,
 } from "./components.js";
 import { AgentKitProvider } from "./context.js";
 
@@ -1112,6 +1113,97 @@ describe("AgentKitChat interactions", () => {
       }
     }
   });
+
+  it.each(["missing attachment", "tied earlier id", "tied later id"] as const)(
+    "withholds a lease-loss successor for %s",
+    async (reason) => {
+      const threadId = "lease-loss-reload";
+      const startedAt = "2026-10-05T00:00:00.000Z";
+      const error = {
+        code: "aborted_execution_lease_lost",
+        message: "Run interrupted.",
+        retryable: false,
+      };
+      const failed = {
+        id: "run-m",
+        threadId,
+        status: "failed" as const,
+        startedAt,
+        lastSequence: 2,
+        error,
+      };
+      const continueRun = vi.fn(async () => ({ runId: "unexpected" }));
+      const client = new AgentKitClient({
+        transport: {
+          async startRun() {
+            return { runId: "unexpected" };
+          },
+          async *subscribeToRun() {},
+          async cancelRun() {},
+          continueRun,
+          async getThreadSnapshot() {
+            return {
+              id: threadId,
+              createdAt: startedAt,
+              updatedAt: startedAt,
+              runs:
+                reason === "missing attachment"
+                  ? [failed]
+                  : [
+                      failed,
+                      {
+                        id: reason === "tied earlier id" ? "run-a" : "run-z",
+                        threadId,
+                        status: "completed",
+                        startedAt,
+                        lastSequence: 2,
+                      },
+                    ],
+              messages: [
+                {
+                  id: "source",
+                  role: "user",
+                  status: "complete",
+                  parts:
+                    reason === "missing attachment"
+                      ? [
+                          {
+                            type: "file",
+                            name: "lost.png",
+                            mediaType: "image/png",
+                          },
+                        ]
+                      : [{ type: "text", text: "Keep working" }],
+                },
+              ],
+            };
+          },
+        },
+      });
+      await client.loadThread(threadId);
+      const container = document.createElement("div");
+      const root = createRoot(container);
+      try {
+        await act(async () => {
+          root.render(
+            <AgentKitProvider controller={client} threadId={threadId}>
+              <AgentRunFailure
+                error={error}
+                threadId={threadId}
+                runId={failed.id}
+              />
+            </AgentKitProvider>,
+          );
+        });
+        expect(container.querySelector(".agentkit-run-failure")).not.toBeNull();
+        expect(container.textContent).not.toContain("Continue");
+        expect(continueRun).not.toHaveBeenCalled();
+      } finally {
+        await act(async () => root.unmount());
+        await client.dispose();
+      }
+    },
+  );
 
   it.each([
     ["resumes the stopped run's turn", true, "stale_run"],
