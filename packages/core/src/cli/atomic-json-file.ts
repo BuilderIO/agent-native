@@ -200,7 +200,7 @@ async function acquireFileLock(
   options: FileLockOptions,
 ): Promise<FileLockMetadata> {
   const startedAt = Date.now();
-  while (true) {
+  for (;;) {
     if (!hasActiveReaper(lockPath, options)) {
       const owner = tryAcquireFileLock(lockPath);
       if (owner) return owner;
