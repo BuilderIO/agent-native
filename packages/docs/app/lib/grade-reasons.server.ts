@@ -2095,9 +2095,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We didn't have a working copy of Substance 3D Painter to time how quickly each app creates the same textures.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps on the same model.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2107,9 +2106,8 @@ export const gradeReasons: Partial<
     },
     "Material Maker": {
       Performance: {
-        sentence:
-          "We didn't have a working copy of Substance 3D Painter to time how quickly each app creates the same textures.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps on the same model.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2119,9 +2117,8 @@ export const gradeReasons: Partial<
     },
     "Substance 3D Painter": {
       Performance: {
-        sentence:
-          "We didn't have a working copy of Substance 3D Painter to time how quickly each app creates the same textures.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps on the same model.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2146,9 +2143,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We didn't have a working copy of Substance 3D Painter to time how quickly each app creates the same textures.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps on the same model.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -4330,9 +4326,8 @@ export const gradeReasons: Partial<
   "reviews/texturecraft": {
     "Substance 3D Painter": {
       Performance: {
-        sentence:
-          "We didn't have a working copy of Substance 3D Painter to time how quickly each app creates the same textures.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps on the same model.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -4357,9 +4352,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We didn't have a working copy of Substance 3D Painter to time how quickly each app creates the same textures.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps on the same model.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
