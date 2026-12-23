@@ -117,7 +117,9 @@ function ImageSection({ study }: { study: ImageStudy }) {
         <Highlights text={study.body} />
       </p>
       {study.models && <p className={paragraph}>{study.models}</p>}
-      <ImageRow images={study.images} pairs={study.pairs} />
+      {study.images.length > 0 && (
+        <ImageRow images={study.images} pairs={study.pairs} />
+      )}
       <p className="m-0 text-sm leading-relaxed text-[var(--b-text-secondary)] [&_a]:underline! [&_a]:underline-offset-4">
         <InlineText parts={study.credit} />
       </p>

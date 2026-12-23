@@ -187,7 +187,10 @@ export const superProductivity: AppGuide = {
     ],
   ],
   notes: {
-    "time-tracking": "Todoist works with separate timers such as Toggl Track.",
+    "time-tracking":
+      "Todoist needs the Toggl Track browser extension and an account for this, and it works only in Todoist’s web app. Toggl says you don’t need one of its paid plans.",
+    "focus-timer":
+      "Todoist’s 2day add-on starts 25-minute focus sessions from a task and reminds you to take breaks. In Super Productivity, turn on Focus mode in the settings first.",
     calendar:
       "Todoist’s calendar needs Pro. In Super Productivity, turn on Schedule in the settings first.",
     "custom-reminders":

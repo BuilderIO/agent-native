@@ -101,7 +101,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "chapters-in-zettlr",
       heading: "Can Zettlr turn chapters into one document?",
-      body: "Yes. **Turn a folder into a project, choose the files and their order, and Zettlr exports them as one document.** Zettlr’s guide explains how to do this. You can keep notes and drafts in the same folder and leave them out. If you add or rename a chapter later, you have to update the list yourself. Typora’s export guide covers one file at a time.",
+      body: "Yes. **Turn a folder into a project, choose the files and their order, and Zettlr exports them as one document.** Zettlr’s guide explains how to do this. You can keep notes and drafts in the same folder and leave them out. If you add or rename a chapter later, you have to update the list yourself. People have asked for this in Typora, and the request is still open.",
       images: [
         {
           label:
@@ -222,7 +222,7 @@ export const zettlr: AppGuide = {
   questions: [
     [
       "Is Zettlr free?",
-      "Yes. It’s free and open source, with nothing held back. Typora costs $14.99 once, after a free 15-day trial.",
+      "Yes. It’s free and open source, with nothing held back. Typora costs $14.99 once, before tax, after a free 15-day trial.",
       "Zettlr on GitHub",
       "https://github.com/Zettlr/Zettlr",
     ],
@@ -282,16 +282,18 @@ export const zettlr: AppGuide = {
   ],
   notes: {
     citations:
-      "In Zettlr, you first save your Zotero library to a file. Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to connect Typora to Zotero. It needs a separate plugin system and Better BibTeX, both set up by hand. We haven’t tried it.",
+      "In Zettlr, you first save your Zotero library to a file. Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to connect Typora to Zotero. It needs a separate plugin system and a Zotero plugin called Better BibTeX, both set up by hand. We haven’t tried it.",
     "one-document":
-      "In Zettlr, a folder can become one project. Typora’s export guide covers one file at a time.",
-    "daily-count": "Typora counts the words in a document.",
+      "In Zettlr, a folder can become one project. People have asked for this in Typora, and the request is still open.",
+    "daily-count":
+      "Typora counts the words in a document. Its guide doesn’t mention a daily total, and its code isn’t public, so we can’t rule it out.",
     "export-word":
       "Typora needs a free helper called Pandoc. Zettlr has it built in.",
     slides:
       "Zettlr’s guide describes slides that open in a browser. Typora needs Pandoc for this.",
     "format-in-place":
-      "In both, the symbols come back while you edit that spot.",
+      "Both turn Markdown into finished text as you type, and show the symbols again when you edit some parts.",
+    tables: "",
     "export-pdf":
       "Zettlr makes a simple PDF on its own. One laid out like a printed paper needs another program, usually LaTeX.",
     themes: "Zettlr comes with five themes, each light and dark.",

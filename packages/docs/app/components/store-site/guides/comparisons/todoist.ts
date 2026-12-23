@@ -20,14 +20,14 @@ export const todoist: GuideData = {
       },
       {
         id: "time-tracking",
-        name: "A built-in timer for your work",
-        values: ["missing", "verified", "missing"],
+        name: "A timer for your work",
+        values: ["partial", "verified", "missing"],
         sources: [
           "https://www.todoist.com/help/todoist/integrations/use-toggl-track-with-todoist-mgRQcf",
           "https://super-productivity.com/docs/explanation/how-time-is-logged/",
-          "https://vikunja.io/pricing/",
+          "https://vikunja.io/pro/",
         ],
-        note: "Todoist works with separate timers such as Toggl Track. A timer is planned for Vikunja Pro, a paid add-on for people who run their own server. It’s in private testing, with a waiting list.",
+        note: "Todoist needs the Toggl Track browser extension and an account for this, and it works only in Todoist’s web app. Toggl says you don’t need one of its paid plans. Vikunja has a timer in Pro, a paid add-on for people who run their own server. It’s in private testing, with a waiting list.",
         tested: [1],
       },
       {
@@ -44,14 +44,14 @@ export const todoist: GuideData = {
       },
       {
         id: "focus-timer",
-        name: "Built-in focus sessions with breaks",
-        values: ["missing", "verified", "missing"],
+        name: "Focus sessions with breaks",
+        values: ["partial", "verified", "missing"],
         sources: [
-          "https://www.todoist.com/integrations",
+          "https://www.todoist.com/integrations/apps/2day",
           "https://super-productivity.com/docs/explanation/timers-and-focus-mode/",
-          "https://vikunja.io/features/",
+          "https://vikunja.io/docs/integrations/",
         ],
-        note: "In Super Productivity, turn on Focus mode in the settings first. Todoist works with separate focus apps.",
+        note: "Todoist’s 2day add-on starts 25-minute focus sessions from a task and reminds you to take breaks. In Super Productivity, turn on Focus mode in the settings first. A separate app for Vikunja on iPhone, iPad and Mac, called mDone, has a focus timer, but its page doesn’t mention breaks.",
         tested: [1],
       },
       {
@@ -61,7 +61,7 @@ export const todoist: GuideData = {
         sources: [
           "https://www.todoist.com/pricing",
           "https://super-productivity.com/docs/explanation/schedule-view/",
-          "https://vikunja.io/help/caldav/",
+          "https://github.com/go-vikunja/vikunja/issues/1364",
         ],
         note: "Todoist’s calendar needs Pro. In Super Productivity, turn on Schedule in the settings first. Vikunja can send tasks to some other apps, such as Apple Reminders, but that part is at an early stage.",
         tested: [1],

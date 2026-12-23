@@ -20,6 +20,7 @@ import { pdfcraft } from "../apps/pdfcraft";
 import { posthog } from "../apps/posthog";
 import { stackedit } from "../apps/stackedit";
 import { superProductivity } from "../apps/super-productivity";
+import { vikunja } from "../apps/vikunja";
 import { wordcraft } from "../apps/wordcraft";
 import { zettlr } from "../apps/zettlr";
 import { acrobat as acrobatData } from "../comparisons/acrobat";
@@ -65,6 +66,7 @@ export const documentsNotes: GuideGroup = {
     memos,
     notecraft,
     superProductivity,
+    vikunja,
     stackedit,
     marktext,
     zettlr,

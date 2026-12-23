@@ -16,10 +16,10 @@ export const marktext: AppGuide = {
     good: [
       "**The page stays clean while you write.** Headings, bold text, links and lists turned into finished text as we typed them. Put your cursor back on a word and its symbols return.",
       "**Code, formulas and diagrams appear in the page.** In our test on Linux, colored code, equations and a flowchart all showed up right in the document.",
-      "**It costs nothing, and it’s being updated again.** New versions have been coming out since May 2026, after more than four years without one. Typora costs $14.99 once.",
+      "**It costs nothing, and it’s being updated again.** New versions have been coming out since May 2026, after more than four years without one. Typora costs $14.99 once, before tax.",
     ],
     bad: [
-      "**It lost table text in two of our 20 files without warning.** On Linux, MarkText 0.24.0 hid cells beyond the last column heading. Even changing the title and saving deleted their contents. To keep them, press Ctrl+E before editing and save in source view.",
+      "**It lost table text in two of our 20 files without warning.** On Linux, MarkText 0.24.0 hid extra cells in table rows wider than their headings. Changing only the title on the formatted page and saving erased them, and Undo didn’t bring them back. To keep them, press Ctrl+E before editing and save in source view.",
       "**Your Mac may block it at first.** Apple hasn’t checked MarkText, and its maker recommends a Terminal command that clears the warning. Only do that if you trust the download.",
       "**Check what you paste and export.** Rows of text we pasted into a table all landed in one cell. We used a command-line tool to check a web page MarkText had saved, and found a picture link pointing to our own computer.",
     ],
@@ -44,7 +44,8 @@ export const marktext: AppGuide = {
     {
       src: "/store-preview/guides/marktext/focus-marktext.webp",
       alt: "MarkText with one line bright and the rest of the page dimmed",
-      caption: "MarkText’s focus mode fades everything but the line you’re on.",
+      caption:
+        "MarkText’s focus mode fades everything but the paragraph you’re on.",
       source: "https://github.com/marktext/marktext",
       width: 1007,
       height: 444,
@@ -52,7 +53,7 @@ export const marktext: AppGuide = {
   ],
   originalLead: "/store-preview/guides/typora/plan-typora.webp",
   headline: "Is MarkText really like Typora?",
-  body: "It’s built on the same idea. **You type on one page, and the Markdown turns into finished text where it stands.** Put your cursor on a word and its symbols come back so you can edit them. That’s how it went when we typed headings, bold text, links and lists on Linux. Both apps can dim everything but the line you’re writing. One person who had paid for Typora called MarkText “maybe 85% there” in 2022.",
+  body: "It’s built on the same idea. **You type on one page, and the Markdown turns into finished text where it stands.** Put your cursor on a word and its symbols come back so you can edit them. That’s how it went when we typed headings, bold text, links and lists on Linux. Both apps can dim everything but the part you’re writing. One person who had paid for Typora called MarkText “maybe 85% there” in 2022.",
   result:
     "MarkText shows a finished page, with the picture and headings in place.",
   snag: "MarkText went more than four years without a finished release, from March 2022 to May 2026. Updates now come quickly, and some have brought new problems with them.",
@@ -195,7 +196,7 @@ export const marktext: AppGuide = {
   questions: [
     [
       "Is MarkText free?",
-      "Yes. It’s free and open source, with no paid version. Typora costs $14.99 once, after a free 15-day trial.",
+      "Yes. It’s free and open source, with no paid version. Typora costs $14.99 once, before tax, after a free 15-day trial.",
       "MarkText on GitHub",
       "https://github.com/marktext/marktext",
     ],
@@ -255,15 +256,18 @@ export const marktext: AppGuide = {
   ],
   notes: {
     "mac-check":
-      "MarkText’s maker tells you to run a Terminal command before you open it on a Mac.",
+      "A Mac’s own command-line check passed Typora and rejected MarkText. MarkText’s maker tells you to run a Terminal command before you open it.",
     slides: "Typora needs a free helper called Pandoc for this.",
     citations:
-      "Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to connect Typora to Zotero. It needs a separate plugin system and Better BibTeX, both set up by hand. We haven’t tried it. We found no link to a reference manager in MarkText 0.24.0, and a request for citations is still open.",
-    "one-document": "The export guides for both cover one file at a time.",
+      "Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to connect Typora to Zotero. It needs a separate plugin system and a Zotero plugin called Better BibTeX, both set up by hand. We haven’t tried it. We found no link to a reference manager in MarkText 0.24.0, and a request for citations is still open.",
+    "one-document":
+      "People have asked for this in both apps, and the requests are still open.",
     "daily-count":
-      "Both count the words in a document. We found no daily total in MarkText 0.24.0’s code.",
+      "Both count the words in a document. We found no daily total in MarkText 0.24.0’s code. Typora’s guide doesn’t mention one, and its code isn’t public, so we can’t rule it out.",
     "format-in-place":
-      "In both, the symbols come back while you edit that spot.",
+      "Both turn Markdown into finished text as you type, and show the symbols again when you edit some parts.",
+    tables:
+      "MarkText can lose text from table rows wider than their headings. When we pasted two rows of tab-separated text into it, everything landed in one cell.",
     "export-word":
       "Both need a free helper called Pandoc. In MarkText, you also switch on its menu in the settings.",
     "export-pdf":

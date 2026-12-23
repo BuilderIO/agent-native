@@ -35,11 +35,11 @@ export const typoraAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Typora is one clean page. Type # and a space, and your line becomes a heading. Click back into it and the # reappears so you can change it. There’s no second pane showing a preview, because the page you’re typing on is the preview.",
+        "Typora is one clean page. Start a line with # and a space, and it becomes a heading. Click into a bold word and its ** marks come back so you can change them. There’s no second pane showing a preview, because the page you’re typing on is the preview.",
       good: [
         "**It stays out of your way.** People keep coming back to how little is on the screen. One calls it their default when they just want to write some notes “without having any bloat.”",
-        "**Tables and math don’t break the spell.** Drag to resize a table, or type a formula and see it set like a textbook. One graduate student said it had replaced LaTeX for assignments.",
-        "**You pay once.** It’s $14.99 before tax, for three devices, with 15 days to try it first. One person says a subscription was probably the main reason they left Bear for Typora.",
+        "**Tables and math don’t break the spell.** Typora’s guide shows how to add rows, drag columns into a new order, and type formulas that end up set like a textbook. One graduate student said it had replaced LaTeX for assignments.",
+        "**You pay once.** It’s $14.99 before tax, for three devices, with 15 days to try it first. One person says a subscription was probably the main reason they left Bear, a notes app, for Typora.",
       ],
       bad: [
         "**It’s an editor, not a notebook.** You get a list of folders and a search box. If you want help organizing hundreds of notes, people say it falls short.",
@@ -102,14 +102,14 @@ export const typoraAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "MarkText looks like Typora’s free cousin: a white page, your words, and formatting that appears as you type. Files open in tabs across the top, with your folder down the side. We’ve used it on Linux but not on a Mac, so much of this comes from its maker’s guide and the people who use it.",
+          "MarkText looks like Typora’s free cousin: a clean page, your words, and formatting that appears as you type. Files open in tabs across the top, with your folder down the side. We’ve used it on Linux but not on a Mac, so much of this comes from its maker’s guide and the people who use it.",
         good: [
           "**You keep the part you like about Typora.** The # and * marks fade once you’ve typed them, and you can switch to the plain source when you need it.",
-          "**It helps you concentrate.** Focus mode fades everything but the line you’re on. Typewriter mode keeps that line in the middle of the screen.",
+          "**It helps you concentrate.** Focus mode fades everything but the paragraph you’re on, and Typewriter mode moves that paragraph toward the middle of the screen. We turned both on together on Linux, and they did just that.",
           "**It’s free, with nothing to unlock.** There’s no trial or license to move between computers, and anyone can read or change its code.",
         ],
         bad: [
-          "**It lost table text in two of our 20 files without warning.** On Linux, MarkText 0.24.0 hid cells beyond the last column heading. Even changing the title and saving deleted their contents. To keep them, press Ctrl+E before editing and save in source view.",
+          "**It lost table text in two of our 20 files without warning.** On Linux, MarkText 0.24.0 hid extra cells in table rows wider than their headings. Changing only the title on the formatted page and saving erased them, about 8,000 words in one file. Undo didn’t bring them back. Zettlr kept every word of the same files. Work on copies first. When we switched to source view before editing (Ctrl+E on Linux) and saved there, nothing was lost.",
           "**Try your longest file first.** In early 2025, someone writing 50,000-word tutorials said it lost their place and took “worryingly long” to undo. Version 0.24.0 includes fixes for large documents, but we haven’t tested them.",
           "**A Word file takes extra setup.** MarkText needs Pandoc, a free helper you install yourself, and you switch on its menu in the settings. We haven’t tried it.",
           "**A Mac may stop you at the door.** Apple hasn’t checked the app, so your Mac may refuse to open it the first time. MarkText’s release notes give a Terminal command that allows it.",
@@ -132,12 +132,6 @@ export const typoraAlternatives: AlternativesGuide = {
             text: "Unfortunately, MarkText can't deal with properly long documents (I write long-form 50k+ word tutorials), and gets confused, skipping to the top of the document instead of start of the line, and undo/redo takes worryingly long.",
             source: "Bluesky, 2025",
             url: "https://bsky.app/profile/therealpomax.bsky.social/post/3lidoqrghdc2g",
-          },
-          {
-            kind: "bad",
-            text: "…it refuses to save any file location properly I tell it to for images…",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/outrun2019.neocities.org/post/3mjhnhkcss22a",
           },
         ],
         questions: [
@@ -191,12 +185,12 @@ export const typoraAlternatives: AlternativesGuide = {
         intro:
           "Zettlr looks more like a workshop than a blank page. Your folders are on the left, your writing is in the middle, and your sources and outline can sit on the right. It’s built for a thesis or a book, where the hard part is keeping track of it all.",
         good: [
-          "**A folder can become a book.** Keep each chapter in its own file, turn the folder into a project, and Zettlr joins them in the order you choose, as one finished document.",
-          "**Your sources come with you.** Point it at a file from Zotero or another reference manager. Zettlr then suggests citations as you type and builds the list of references.",
-          "**Word files need nothing extra.** Typora asks you to install a helper called Pandoc for that. Zettlr has it inside, and it can turn Word documents into Markdown too.",
+          "**A folder can become a book.** Zettlr’s guide says you can keep each chapter in its own file, turn the folder into a project, and save them in the order you choose as one finished document.",
+          "**Your sources come with you.** Zettlr’s guide says you can point it at a file from Zotero or another reference manager. It then suggests citations as you type and builds the list of references.",
+          "**Word files need nothing extra.** Typora asks you to install a helper called Pandoc for that. Zettlr’s guide says it’s already inside, and that it can turn Word documents into Markdown too.",
         ],
         bad: [
-          "**A PDF laid out like a printed paper takes extra setup.** Zettlr makes a simple PDF on its own. For more control over the layout, you usually need a free program called LaTeX.",
+          "**A PDF laid out like a printed paper takes extra setup.** Zettlr’s guide says it makes a simple PDF on its own. For more control over the layout, you usually need a free program called LaTeX.",
           "**It takes some learning.** Citations, projects and export profiles each have their own settings. If all you want is a page to write on, that’s a lot to walk past.",
           "**It can trip over files that change behind its back.** One fan says it crashes when another program edits a file that’s open. That matters if you sync the same folder or edit it elsewhere.",
         ],
@@ -249,13 +243,13 @@ export const typoraAlternatives: AlternativesGuide = {
             sources: [
               [
                 "Zettlr’s guide",
-                "https://docs.zettlr.com/en/export/pdf-engine.html",
+                "https://docs.zettlr.com/en/first-time-users/exporting-files.html",
               ],
             ],
           },
           {
             q: "Will Zettlr update my Zotero references by itself?",
-            a: "Yes, with a free Zotero plugin called Better BibTeX. It keeps a copy of your library up to date in a file, and Zettlr notices when that file changes. Without it, you’d export again after every new source.",
+            a: "Yes, with a free Zotero plugin called Better BibTeX. Choose “Keep updated” when you export your library. The plugin then keeps a copy of your library up to date in a file, and Zettlr notices when that file changes. Without it, you’d export again after every new source.",
             sources: [
               [
                 "Zettlr’s guide",
