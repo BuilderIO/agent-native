@@ -263,6 +263,47 @@ async function openPair(s: Scenario, latencyMs = SAVE_LATENCY_MS) {
   return { first, second, gates };
 }
 
+// Opening a page writes the block IDs it lacks, which on this arm is a body
+// save. It can leave after the tab's editor is ready.
+async function waitForOpeningWrites(s: Scenario, ...tabs: Page[]) {
+  if (BODY_SAVES !== "collab-update") return;
+  for (const tab of tabs)
+    await expect
+      .poll(
+        () =>
+          tab.locator(EDITOR).evaluate((element) => {
+            const { editor } = element as unknown as {
+              editor: {
+                state: {
+                  doc: {
+                    descendants(
+                      visit: (node: {
+                        isTextblock: boolean;
+                        textContent: string;
+                        attrs: Record<string, unknown>;
+                      }) => void,
+                    ): void;
+                  };
+                };
+              };
+            };
+            let lacking = 0;
+            editor.state.doc.descendants((node) => {
+              if (
+                node.isTextblock &&
+                node.textContent &&
+                node.attrs.identityId === null
+              )
+                lacking++;
+            });
+            return lacking;
+          }),
+        { message: `${s.tabs.record(tab).label}'s opening block IDs` },
+      )
+      .toBe(0);
+  await s.tabs.quiet();
+}
+
 async function openDuringPeerSave(s: Scenario) {
   const { first, gates } = await openPair(s, 0);
   await s.tabs.showOnly(first);
@@ -696,6 +737,7 @@ test.describe(
     }, testInfo) => {
       await runScenario("received-edits", testInfo, context, async (s) => {
         const { first, second } = await openPair(s, 0);
+        await waitForOpeningWrites(s, first, second);
         const receivedSaves: Record<string, number> = {};
         for (const [writer, receiver, anchor, label] of [
           [first, second, "Alpha paragraph", "A"],
