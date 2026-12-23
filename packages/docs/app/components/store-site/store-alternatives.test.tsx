@@ -911,3 +911,28 @@ it("shows the same query in both apps in the DataGrip guide and Markdown", async
   expect(markdown).toContain("/guides/datagrip/query-datagrip.webp");
   expect(markdown).toContain("/guides/datagrip/query-dbeaver.webp");
 });
+
+it("says which edition of Pixelmator Pro has the grade", async () => {
+  const path = "/apps/alternatives/pixelmator/";
+  const page = await loader({
+    params: { slug: "pixelmator" },
+    request: new Request(siteUrl + path),
+  });
+  if (!("title" in page)) throw new Error("Missing Pixelmator Pro guide");
+  const html = decodeHtml(
+    renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter initialEntries={[path]}>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    ),
+  );
+  const markdown = buildAlternativesPages("true").find(
+    (item) => item.path === path,
+  )?.markdown;
+  const edition = "We graded version 5.0 of Pixelmator Pro";
+  expect(originalValues(page.originalScores).cells[0]?.value).not.toBeNull();
+  expect(html.split('id="option-original"')[0]).toContain(edition);
+  expect(markdown).toContain(edition);
+});

@@ -1786,16 +1786,6 @@ export const gradeReasons: Partial<
       },
     },
     "Pixelmator Pro": {
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We need a features grade for Pixelmator Pro before we can give it an overall grade.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
