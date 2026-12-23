@@ -9,7 +9,7 @@ import {
 } from "./timestamp-mapping";
 
 export interface ExportProgress {
-  progress: number;
+  progress: number | null;
   stage: "loading-ffmpeg" | "preparing" | "encoding" | "finalizing";
   message?: string;
 }
@@ -470,14 +470,10 @@ export async function exportConcat(
     );
   }
 
-  // ffmpeg.wasm's `progress` ratio is measured against the first input only;
-  // `time` is how far the combined output has been written, in microseconds.
-  const handleProgress = ({ time }: { time?: number }) => {
-    if (!(typeof time === "number" && Number.isFinite(time))) return;
-    onProgress?.({
-      progress: Math.max(0, Math.min(1, time / 1000 / totalDurationMs)),
-      stage: "encoding",
-    });
+  // FFmpeg measures its ratio against the first input. Prefer the output clock.
+  const handleProgress = ({ time,progress }: { time?: number; progress?:number }) => {
+    const fraction=typeof time==="number" && Number.isFinite(time)?Math.max(0, Math.min(1, time / 1000 / totalDurationMs)):progress;
+    onProgress?.({progress:typeof fraction==="number" && fraction>=0 && fraction<=1?fraction:null,stage:"encoding"});
   };
   ffmpeg.on("progress", handleProgress);
 
@@ -523,6 +519,8 @@ export async function exportConcat(
       "veryfast",
       "-crf",
       "22",
+      "-fps_mode",
+      "vfr",
       ...(includesAudio
         ? ["-map", "[outa]", "-c:a", "aac", "-b:a", "128k"]
         : []),

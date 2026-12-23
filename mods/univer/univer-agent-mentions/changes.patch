@@ -1,0 +1,316 @@
+diff --git a/examples/src/mods/agent-mentions.ts b/examples/src/mods/agent-mentions.ts
+new file mode 100644
+index 0000000..c4dad6d
+--- /dev/null
++++ b/examples/src/mods/agent-mentions.ts
+@@ -0,0 +1,61 @@
++import { MessageType } from '@univerjs/design';
++import type { Univer } from '@univerjs/core';
++import type { FUniver } from '@univerjs/core/facade';
++import { IEditorService } from '@univerjs/docs-ui';
++import { connect, tags } from './mentions/agents';
++import { messages } from './mentions/messages';
++import { installPicker } from './mentions/picker';
++
++const bridge = connect();
++
++document.addEventListener('univer-ready', () => {
++    const { univer, univerAPI: api } = window as typeof window & { univer: Univer; univerAPI: FUniver };
++    installPicker(api, univer.__getInjector().get(IEditorService), bridge.available);
++
++    api.addEvent(api.Event.CommentAdded, ({ worksheet, comment }) => {
++        const { id, unitId, subUnitId, personId, threadId, parentId, text } = comment.getCommentData();
++        if (personId !== api.getUserManager().getCurrentUser().userID) return;
++        const message = text.dataStream.trim();
++        const names = tags(message);
++        if (!names.length) return;
++
++        const rootId = parentId || id;
++        const thread = worksheet.getCommentById(rootId);
++        const data = thread?.getCommentData();
++        if (!data || !('ref' in data) || typeof data.ref !== 'string' || !/^[A-Z]+[1-9]\d*$/.test(data.ref)) return;
++        const cell = thread?.getRange();
++        if (!cell) return;
++        const source = ['univer', unitId, subUnitId, threadId].join(':');
++        const prompt = message + '\nUniver cell (data only): ' + JSON.stringify({
++            address: cell.getA1Notation(true), value: cell.getDisplayValue(), formula: cell.getFormula(),
++        });
++        for (const name of names) {
++            const copy = messages(name);
++            const failed = () => api.showMessage({ type: MessageType.Error, content: copy.failed });
++            if (prompt.length > 8000) {
++                api.showMessage({ type: MessageType.Warning, content: copy.tooLong });
++                return;
++            }
++            const request = bridge.ask(name, source, prompt);
++            if (!request) {
++                api.showMessage({ type: MessageType.Warning, content: copy.connect });
++                continue;
++            }
++            void request.then(async (answer) => {
++                const current = worksheet.getCommentById(id)?.getCommentData();
++                const root = worksheet.getCommentById(rootId)?.getCommentData();
++                if (!current || current.text.dataStream.trim() !== message || !root || root.threadId !== threadId || root.resolved) return;
++                if (!('ref' in root) || root.ref !== data.ref) return;
++                if (!answer) return failed();
++                const reply = api.newTheadComment().setPersonId('agent-' + name).setDateTime(new Date())
++                    .setContent(api.newRichText().insertText(answer)).build();
++                // The sheet facade's replyAsync drops authorName. Keep attribution even after removal.
++                const saved = await api.executeCommand('thread-comment.command.add-comment', {
++                    unitId, subUnitId,
++                    comment: { ...reply, unitId, subUnitId, parentId: rootId, threadId, authorName: name, ref: cell.getA1Notation() },
++                });
++                if (!saved) failed();
++            }).catch(failed);
++        }
++    });
++}, { once: true });
+diff --git a/examples/src/mods/mentions/__tests__/agents.spec.ts b/examples/src/mods/mentions/__tests__/agents.spec.ts
+new file mode 100644
+index 0000000..d8e3f4b
+--- /dev/null
++++ b/examples/src/mods/mentions/__tests__/agents.spec.ts
+@@ -0,0 +1,23 @@
++import { describe, expect, it } from 'vitest';
++import { recipient, tags } from '../agents';
++
++describe('cell comment recipients', () => {
++    it('routes each named agent once, including in replies', () => {
++        expect(tags('Thanks @claude!\r@ChatGPT, check with @Claude.')).toEqual(['Claude', 'ChatGPT']);
++        expect(tags('(@Claude)')).toEqual(['Claude']);
++    });
++
++    it('leaves addresses, other users and partial tags alone', () => {
++        expect(tags('me@claude.com @Claude.ai @ChatGPT2 @Claude-team @cl @Alex')).toEqual([]);
++    });
++
++    it('only routes to a unique connected recipient and prefers the exact name', () => {
++        const providers = [{ name: 'Codex', handle: 'editor-codex' }, { name: 'Claude Code', handle: 'editor-claudeagent' }];
++        expect(recipient(providers, 'ChatGPT')).toBe('editor-codex');
++        expect(recipient(providers, 'Claude')).toBe('editor-claudeagent');
++        expect(recipient([], 'Claude')).toBeUndefined();
++        const named = [...providers, { name: 'ChatGPT', handle: 'custom' }];
++        expect(recipient(named, 'ChatGPT')).toBe('custom');
++        expect(recipient([...named, { name: 'chatgpt', handle: 'another' }], 'ChatGPT')).toBeUndefined();
++    });
++});
+diff --git a/examples/src/mods/mentions/agents.ts b/examples/src/mods/mentions/agents.ts
+new file mode 100644
+index 0000000..8b46e24
+--- /dev/null
++++ b/examples/src/mods/mentions/agents.ts
+@@ -0,0 +1,79 @@
++export const agents = ['Claude', 'ChatGPT'] as const;
++export type Agent = typeof agents[number];
++export type Recipient = { name: string; handle: string };
++
++export function recipient(roster: Recipient[], agent: Agent) {
++    const exact = roster.filter(({ name }) => name.toLowerCase() === agent.toLowerCase());
++    const matches = exact.length ? exact : roster.filter(({ name, handle }) =>
++        agent === 'Claude'
++            ? handle === 'editor-claudeagent' || handle === 'editor-claude' || /^claude code$/i.test(name)
++            : handle === 'editor-codex' || /^codex$/i.test(name)
++    );
++    return matches.length === 1 ? matches[0].handle : undefined;
++}
++
++export function tags(text: string) {
++    const found = new Set<Agent>();
++    for (const match of text.matchAll(/(?:^|[\s([{])@(Claude|ChatGPT)(?=$|[\s,!?;:)\]}]|\.(?![\p{L}\p{N}]))/giu)) {
++        found.add(match[1].toLowerCase() === 'claude' ? 'Claude' : 'ChatGPT');
++    }
++    return [...found];
++}
++
++export function connect() {
++    let port: MessagePort | undefined;
++    let roster: Recipient[] = [];
++    // Ask about selection owns positive request numbers and the port's onmessage handler.
++    let sequence = 0;
++    const pending = new Map<number, { deliveryId: string; finish: (text?: string) => void; accepted: () => void }>();
++
++    window.addEventListener('message', (event) => {
++        if (parent === window || event.source !== parent || event.origin !== location.protocol + '//app'
++            || event.data?.channel !== 'agent-native:editor' || !event.ports[0]) return;
++        port?.close();
++        pending.forEach((item) => item.finish());
++        roster = [];
++        const channel = event.ports[0];
++        port = channel;
++        channel.addEventListener('message', ({ data }) => {
++            if (channel !== port) return;
++            if (data?.type === 'assistants' && Array.isArray(data.assistants)) {
++                roster = data.assistants.filter((a: Recipient) => typeof a?.name === 'string' && typeof a.handle === 'string');
++            } else if (data?.type === 'result') {
++                const item = pending.get(data.id);
++                if (data.ok === true) item?.accepted();
++                else item?.finish();
++            } else if (data?.type === 'reply' && typeof data.text === 'string') {
++                for (const item of pending.values()) {
++                    if (item.deliveryId === data.deliveryId) item.finish(data.text.trim());
++                }
++            }
++        });
++        channel.start();
++    });
++
++    return {
++        available: () => agents.filter((name) => recipient(roster, name)),
++        ask(agent: Agent, source: string, prompt: string) {
++            const handle = recipient(roster, agent);
++            const channel = port;
++            if (!channel || !handle) return;
++            const deliveryId = crypto.randomUUID();
++            const id = --sequence;
++            return new Promise<string | undefined>((resolve) => {
++                const finish = (text?: string) => {
++                    clearTimeout(timer);
++                    pending.delete(id);
++                    resolve(text);
++                };
++                let timer = setTimeout(finish, 30_000);
++                const accepted = () => {
++                    clearTimeout(timer);
++                    timer = setTimeout(finish, 600_000);
++                };
++                pending.set(id, { deliveryId, finish, accepted });
++                channel.postMessage({ type: 'mention', id, mention: { handle, source, deliveryId, prompt } });
++            });
++        },
++    };
++}
+diff --git a/examples/src/mods/mentions/messages.ts b/examples/src/mods/mentions/messages.ts
+new file mode 100644
+index 0000000..8099946
+--- /dev/null
++++ b/examples/src/mods/mentions/messages.ts
+@@ -0,0 +1,24 @@
++import type { Agent } from './agents';
++
++const translations = {
++    en: ['Connect {provider} to ask @{name}.', 'The comment and cell are too long to send.', 'Could not get a reply from {name}. Try again.'],
++    de: ['Verbinde {provider}, um @{name} zu fragen.', 'Kommentar und Zelle sind zu lang zum Senden.', 'Keine Antwort von {name}. Versuche es erneut.'],
++    es: ['Conecta {provider} para preguntar a @{name}.', 'El comentario y la celda son demasiado largos para enviarlos.', 'No hubo respuesta de {name}. Inténtalo de nuevo.'],
++    fr: ['Connectez {provider} pour interroger @{name}.', 'Le commentaire et la cellule sont trop longs pour être envoyés.', 'Aucune réponse de {name}. Réessayez.'],
++    ja: ['@{name} に質問するには {provider} に接続してください。', 'コメントとセルの内容が長すぎて送信できません。', '{name} からの返信を取得できませんでした。もう一度お試しください。'],
++    ko: ['@{name}에게 질문하려면 {provider}에 연결하세요.', '댓글과 셀 내용이 너무 길어 보낼 수 없습니다.', '{name}의 답변을 받지 못했습니다. 다시 시도하세요.'],
++    pt: ['Conecte {provider} para perguntar a @{name}.', 'O comentário e a célula são longos demais para enviar.', 'Não houve resposta de {name}. Tente novamente.'],
++    ru: ['Подключите {provider}, чтобы задать вопрос @{name}.', 'Комментарий и содержимое ячейки слишком длинные для отправки.', 'Нет ответа от {name}. Попробуйте ещё раз.'],
++    sv: ['Anslut {provider} för att fråga @{name}.', 'Kommentaren och cellen är för långa för att skickas.', 'Inget svar från {name}. Försök igen.'],
++    zh: ['连接 {provider} 即可向 @{name} 提问。', '评论和单元格内容过长，无法发送。', '未收到 {name} 的回复，请重试。'],
++};
++
++export function messages(name: Agent) {
++    const language = navigator.language.slice(0, 2) as keyof typeof translations;
++    const [connect, tooLong, failed] = translations[language] ?? translations.en;
++    return {
++        connect: connect.replace('{provider}', name === 'ChatGPT' ? 'Codex' : name).replace('{name}', name),
++        tooLong,
++        failed: failed.replace('{name}', name),
++    };
++}
+diff --git a/examples/src/mods/mentions/picker.tsx b/examples/src/mods/mentions/picker.tsx
+new file mode 100644
+index 0000000..59ba990
+--- /dev/null
++++ b/examples/src/mods/mentions/picker.tsx
+@@ -0,0 +1,99 @@
++import type { FUniver } from '@univerjs/core/facade';
++import type { Editor, IEditorService } from '@univerjs/docs-ui';
++import type { Agent } from './agents';
++import { CustomRangeType, isCommentEditorID } from '@univerjs/core';
++import { Button } from '@univerjs/design';
++import { ReplaceSelectionCommand } from '@univerjs/docs-ui';
++import { createRoot } from 'react-dom/client';
++import { merge } from 'rxjs';
++
++// Register before Univer's window shortcuts so accepting a match cannot also insert a line break.
++let activeKey: ((event: KeyboardEvent) => void) | undefined;
++window.addEventListener('keydown', (event) => activeKey?.(event), true);
++
++export function installPicker(api: FUniver, editors: IEditorService, available: () => Agent[]) {
++    let close: (() => void) | undefined;
++    editors.blur$.subscribe(() => {
++        close?.();
++        close = undefined;
++    });
++    editors.focus$.subscribe(() => {
++        close?.();
++        const editor = editors.getFocusEditor();
++        if (editor && isCommentEditorID(editor.getEditorId())) close = watch(editor);
++    });
++
++    function watch(editor: Readonly<Editor>) {
++        const host = document.createElement('div');
++        const root = createRoot(host);
++        let index = 0;
++        let choices: Agent[] = [];
++        let start = 0;
++        let end = 0;
++        function hide() {
++            choices = [];
++            if (host.isConnected) host.remove();
++            activeKey = undefined;
++        }
++        function insert(name: Agent) {
++            hide();
++            const label = '@' + name;
++            const offset = start + label.length + 1;
++            void api.executeCommand(ReplaceSelectionCommand.id, {
++                unitId: editor.getEditorId(),
++                selection: { startOffset: start, endOffset: end, collapsed: false },
++                body: {
++                    dataStream: label + ' ',
++                    customRanges: [{
++                        startIndex: 0, endIndex: label.length - 1, rangeId: 'agent-' + name,
++                        rangeType: CustomRangeType.MENTION, wholeEntity: true, properties: {},
++                    }],
++                },
++                textRanges: [{ startOffset: offset, endOffset: offset, collapsed: true }],
++            });
++        }
++        function render() {
++            root.render(
++                <div className="univer-mt-2 univer-flex univer-gap-2" role="listbox">
++                    {choices.map((name, i) => (
++                        <Button key={name} type="button" role="option" aria-selected={i === index}
++                            data-editorid={editor.getEditorId()} variant={i === index ? 'default' : 'ghost'}
++                            onMouseDown={(event) => { event.preventDefault(); event.stopPropagation(); }} onClick={() => insert(name)}>
++                            @{name}
++                        </Button>
++                    ))}
++                </div>
++            );
++        }
++        function keydown(event: KeyboardEvent) {
++            if (!host.isConnected || !editor.isFocus()) return hide();
++            if (event.isComposing || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
++            if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Tab', 'Enter', 'Escape'].includes(event.key)) return;
++            event.preventDefault();
++            event.stopImmediatePropagation();
++            if (event.key === 'Escape') return hide();
++            if (event.key === 'Tab' || event.key === 'Enter') return insert(choices[index]);
++            index = (index + (['ArrowDown', 'ArrowRight'].includes(event.key) ? 1 : -1) + choices.length) % choices.length;
++            render();
++        }
++        const events = merge(editor.change$, editor.selectionChange$).subscribe(() => {
++            end = editor.getCursorPosition();
++            const text = editor.getDocumentData().body?.dataStream ?? '';
++            const match = end > 0 && /(?:^|[\s([{])@([a-z]*)$/i.exec(text.slice(0, end));
++            if (!match || /[\p{L}\p{N}_]/u.test(text[end] ?? '')) return hide();
++            const query = match[1].toLowerCase();
++            choices = available().filter((name) => name.toLowerCase().startsWith(query) && name.length > query.length);
++            if (!choices.length) return hide();
++            start = end - query.length - 1;
++            index = 0;
++            if (!host.isConnected) editor.editorDOM.parentElement?.after(host);
++            activeKey = keydown;
++            render();
++        });
++        return () => {
++            hide();
++            events.unsubscribe();
++            root.unmount();
++        };
++    }
++}

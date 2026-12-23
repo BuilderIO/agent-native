@@ -81,6 +81,7 @@ export interface ApplyDesignEditorCommandArgs {
   ) => void;
   /** False frames the named screen without selecting it. Defaults to true. */
   selectTargetScreen?: boolean;
+  requestLiveFrameCopy?: () => void;
 }
 
 export function runApplyDesignEditorCommand(
@@ -112,6 +113,7 @@ export function runApplyDesignEditorCommand(
     viewModeRef,
     requestCameraFit,
     selectTargetScreen = true,
+    requestLiveFrameCopy,
   }: ApplyDesignEditorCommandArgs,
   command: DesignEditorCommand | Record<string, unknown>,
 ) {
@@ -153,6 +155,9 @@ export function runApplyDesignEditorCommand(
         : requestedEditorView;
 
   const targetView = editorView ?? viewModeRef.current;
+  if (commandRecord.copyLiveFrame === true && canEditDesign) {
+    requestLiveFrameCopy?.();
+  }
 
   const leftPanel =
     normalizeDesignLeftPanel(command.leftPanel) ??

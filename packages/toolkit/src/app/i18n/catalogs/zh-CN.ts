@@ -721,6 +721,8 @@ const messages: ToolkitAgentChatTranslation = {
     "由于之前的尝试可能已经保存了更改，而我无法确认结果，因此我在再次执行写入操作前停止了。请先检查已保存的内容，再重试。",
   "errorMessages.runUnverified":
     "此对话已无法跟踪智能体，它可能仍在运行。请刷新以查看进度。",
+  "errorMessages.credentialStoreLookupFailed":
+    "无法读取您保存的连接。如果问题仍然存在，请重新连接。",
   "errorMessages.runSignedOut":
     "您已退出登录，因此此对话无法跟踪智能体。请重新登录，然后刷新。",
   "errorMessages.malformedRequestAttachment":
@@ -743,6 +745,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "AI 提供商暂时拒绝了此请求。这种情况通常在一分钟内自行恢复,请重试。",
   "errorMessages.startNewChat": "开始新聊天",
+  "errorMessages.outOfCreditsUntil":
+    "你的积分已用完，将于 {{time}} 恢复。向智能体发送消息需要积分。",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "你的工作区积分已用完，将于 {{time}} 恢复。智能体需要积分才能回复。",
   "errorMessages.addCreditsInBuilder": "在 Builder 中添加积分",
   "feedback.inaccurate": "不准确",
   "feedback.keyboardHint": "{{shortcut}} Enter 发送",

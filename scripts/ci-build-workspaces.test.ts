@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import {
@@ -8,6 +9,18 @@ import {
   parseWorkspaceFilters,
   shardNames,
 } from "./ci-build-workspaces.ts";
+
+test("routes full snapshot builds through the serialized workspace builder", () => {
+  const workflow = readFileSync(".github/workflows/auto-publish.yml", "utf8");
+  assert.match(
+    workflow,
+    /- name: Build all packages\n\s+if: steps\.snapshot\.outputs\.changed == 'true'\n\s+run: node --experimental-strip-types scripts\/ci-build-workspaces\.ts --full[\s\S]*?- name: Publish nightly packages sequentially/,
+  );
+  assert.match(
+    workflow,
+    /- name: Build all packages\n\s+run: node --experimental-strip-types scripts\/ci-build-workspaces\.ts --full[\s\S]*?- name: Publish dev snapshot packages sequentially/,
+  );
+});
 
 test("recognizes a React Router config that prerenders", () => {
   assert.equal(
@@ -110,6 +123,26 @@ test("runs a single pass when nothing selected prerenders", () => {
         "build",
       ],
     ],
+  );
+});
+
+test("deals each heavy app to a different shard", () => {
+  const names = [
+    "@agent-native/docs",
+    "a",
+    "b",
+    "content",
+    "dispatch",
+    "slides",
+    "z",
+  ];
+  assert.deepEqual(
+    [2, 3, 4].map((index) =>
+      shardNames(names, { index, total: 4 }).filter((n) =>
+        ["content", "dispatch", "slides"].includes(n),
+      ),
+    ),
+    [["content"], ["dispatch"], ["slides"]],
   );
 });
 

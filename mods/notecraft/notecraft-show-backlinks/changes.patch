@@ -1,0 +1,578 @@
+diff --git a/crates/store/src/backlinks.rs b/crates/store/src/backlinks.rs
+new file mode 100644
+index 0000000..b2ca24f
+--- /dev/null
++++ b/crates/store/src/backlinks.rs
+@@ -0,0 +1,282 @@
++//! Incoming local links (backlinks) pointing to a page across open notebooks.
++//!
++//! Reuses forward link resolution (`crate::links::resolve_in`) so relative page links,
++//! `notecraft:/` URIs, and `?id=` moved-page links all match the exact same target page
++//! while ignoring external web URLs (`Link::Web`).
++
++use crate::links::{Link, resolve_in};
++use crate::page::load_page;
++use crate::paragraphs::linked_paragraphs;
++use crate::tree::{child_dirs, page_file, read_node};
++use notecraft_formats::{Block, Span, boxes, render};
++use notecraft_model::linked::Kind;
++use std::collections::HashSet;
++use std::path::{Path, PathBuf};
++
++/// One paragraph in another page that refers to the target page.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub struct Backlink {
++    pub source_page: PathBuf,
++    pub source_title: String,
++    pub block_index: usize,
++    pub snippet: String,
++    pub link_text: String,
++    pub href: String,
++}
++
++fn collect_pages(dir: &Path, out: &mut Vec<PathBuf>) {
++    if page_file(dir).is_some() {
++        out.push(dir.to_path_buf());
++    }
++    for child in child_dirs(dir) {
++        collect_pages(&child, out);
++    }
++}
++
++fn canonical_key(path: &Path) -> PathBuf {
++    std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf())
++}
++
++fn spans_links(spans: &[Span], out: &mut Vec<(String, String)>) {
++    let mut current_href: Option<&str> = None;
++    let mut current_text = String::new();
++    for span in spans {
++        match span.link.as_deref() {
++            Some(href) if Some(href) == current_href => {
++                current_text.push_str(&span.text);
++            }
++            Some(href) => {
++                if let Some(prev) = current_href.replace(href) {
++                    out.push((prev.to_string(), current_text.trim().to_string()));
++                }
++                current_text.clear();
++                current_text.push_str(&span.text);
++            }
++            None => {
++                if let Some(prev) = current_href.take() {
++                    out.push((prev.to_string(), current_text.trim().to_string()));
++                    current_text.clear();
++                }
++            }
++        }
++    }
++    if let Some(prev) = current_href {
++        out.push((prev.to_string(), current_text.trim().to_string()));
++    }
++}
++
++fn block_links(block: &Block) -> Vec<(String, String)> {
++    let mut links = Vec::new();
++    match block {
++        Block::Heading { spans, .. }
++        | Block::Paragraph(spans, _)
++        | Block::Item { spans, .. }
++        | Block::Quote(spans, _) => spans_links(spans, &mut links),
++        Block::Table { head, rows, .. } => {
++            for cell in head {
++                spans_links(cell, &mut links);
++            }
++            for row in rows {
++                for cell in row {
++                    spans_links(cell, &mut links);
++                }
++            }
++        }
++        Block::Code { .. }
++        | Block::MathBlock(_, _)
++        | Block::Rule(_)
++        | Block::Image { .. }
++        | Block::Drawing { .. } => {}
++    }
++    links
++}
++
++fn block_snippet(block: &Block) -> String {
++    let plain = render::blocks_to_text(std::slice::from_ref(block))
++        .split_whitespace()
++        .collect::<Vec<_>>()
++        .join(" ");
++    if plain.chars().count() > 140 {
++        format!("{}\u{2026}", plain.chars().take(139).collect::<String>())
++    } else {
++        plain
++    }
++}
++
++/// Finds every paragraph in open notebooks that links to `target_page`.
++///
++/// External URLs (`https://`, `mailto:`, etc.) and self-links from `target_page` itself
++/// are ignored.
++pub fn find_backlinks(root: &Path, elsewhere: &[PathBuf], target_page: &Path) -> Vec<Backlink> {
++    let mut roots = vec![root.to_path_buf()];
++    roots.extend(elsewhere.iter().cloned());
++
++    let target_key = canonical_key(target_page);
++    let mut pages = Vec::new();
++    for notebook in child_dirs(root).into_iter().chain(elsewhere.iter().cloned()) {
++        collect_pages(&notebook, &mut pages);
++    }
++
++    let mut seen_pages = HashSet::new();
++    pages.retain(|dir| seen_pages.insert(canonical_key(dir)));
++
++    let mut found = Vec::new();
++    let mut seen_entries: HashSet<(PathBuf, usize, String)> = HashSet::new();
++
++    for page_dir in pages {
++        let page_key = canonical_key(&page_dir);
++        if page_key == target_key {
++            continue;
++        }
++        let Ok(page) = load_page(&page_dir) else {
++            continue;
++        };
++        let source_title = read_node(&page_dir)
++            .map(|info| info.title)
++            .filter(|title| !title.is_empty())
++            .unwrap_or_else(|| page.title.clone());
++        let (blocks, _) = boxes::read(page.format, &page.body);
++
++        for (block_index, block) in blocks.iter().enumerate() {
++            let links = block_links(block);
++            if links.is_empty() {
++                continue;
++            }
++            let snippet = block_snippet(block);
++            for (href, link_text) in links {
++                match resolve_in(&roots, &page_dir, &href) {
++                    Link::Node(resolved) if canonical_key(&resolved) == target_key => {
++                        let dedup_key = (page_key.clone(), block_index, href.clone());
++                        if seen_entries.insert(dedup_key) {
++                            found.push(Backlink {
++                                source_page: page_dir.clone(),
++                                source_title: source_title.clone(),
++                                block_index,
++                                snippet: if snippet.is_empty() { link_text.clone() } else { snippet.clone() },
++                                link_text,
++                                href,
++                            });
++                        }
++                    }
++                    Link::Web(_) | Link::Node(_) | Link::File(_) | Link::Missing(_) | Link::Outside => {}
++                }
++            }
++        }
++
++        if let Ok(linked) = linked_paragraphs(&page_dir) {
++            for item in linked {
++                if item.source.kind != Kind::Page {
++                    continue;
++                }
++                if let Link::Node(resolved) = resolve_in(&roots, &page_dir, &item.source.target)
++                    && canonical_key(&resolved) == target_key
++                {
++                    let dedup_key = (page_key.clone(), item.block, item.source.target.clone());
++                    if seen_entries.insert(dedup_key) {
++                        let snippet = blocks
++                            .get(item.block)
++                            .map(block_snippet)
++                            .filter(|s| !s.is_empty())
++                            .unwrap_or_else(|| item.source.title.clone());
++                        found.push(Backlink {
++                            source_page: page_dir.clone(),
++                            source_title: source_title.clone(),
++                            block_index: item.block,
++                            snippet,
++                            link_text: item.source.title,
++                            href: item.source.target,
++                        });
++                    }
++                }
++            }
++        }
++    }
++
++    found.sort_by(|a, b| {
++        a.source_title
++            .to_lowercase()
++            .cmp(&b.source_title.to_lowercase())
++            .then_with(|| a.source_page.cmp(&b.source_page))
++            .then_with(|| a.block_index.cmp(&b.block_index))
++    });
++    found
++}
++
++#[cfg(test)]
++#[allow(clippy::unwrap_used)]
++mod tests {
++    use super::*;
++    use crate::Settings;
++    use crate::links::page_uri;
++    use crate::ops::{create_node, create_notebook};
++    use crate::page::save_body;
++    use notecraft_model::{NodeKind, PageFormat};
++
++    #[test]
++    fn finds_relative_and_notecraft_backlinks_and_ignores_external_urls() {
++        let tmp = crate::testing::TempDir::new("backlinks-basic");
++        let root = tmp.path().join("notebooks");
++        std::fs::create_dir_all(&root).unwrap();
++        let settings = Settings::at(tmp.path().join("settings.toml"));
++        let nb = create_notebook(&root, "Project", None, &settings).unwrap();
++        let sec = create_node(&nb, "Planning", NodeKind::Section, None, &settings).unwrap();
++        let target = create_node(&sec, "Release Plan", NodeKind::Page, Some(PageFormat::Cmgfm), &settings).unwrap();
++        let checklist = create_node(&sec, "Launch Checklist", NodeKind::Page, Some(PageFormat::Cmgfm), &settings).unwrap();
++        let html_notes = create_node(&sec, "HTML Notes", NodeKind::Page, Some(PageFormat::Html), &settings).unwrap();
++
++        let uri = page_uri(std::slice::from_ref(&root), &target).unwrap();
++
++        save_body(
++            &target,
++            "Self link to [Release Plan](../release-plan/) and web [Docs](https://example.com/release-plan).",
++        )
++        .unwrap();
++        save_body(
++            &checklist,
++            "First paragraph has [External](https://example.com) only.\n\nSecond paragraph links to [Release Plan](../release-plan/) before launch.",
++        )
++        .unwrap();
++        save_body(
++            &html_notes,
++            &format!("<p>Confirm dates in <a href=\"{uri}\">the release plan</a> and <a href=\"mailto:team@example.com\">email</a>.</p>"),
++        )
++        .unwrap();
++
++        let results = find_backlinks(&root, &[], &target);
++        assert_eq!(results.len(), 2);
++
++        assert_eq!(results[0].source_title, "HTML Notes");
++        assert_eq!(results[0].block_index, 0);
++        assert!(results[0].snippet.contains("Confirm dates in the release plan"));
++        assert_eq!(results[0].link_text, "the release plan");
++
++        assert_eq!(results[1].source_title, "Launch Checklist");
++        assert_eq!(results[1].block_index, 1);
++        assert!(results[1].snippet.contains("Second paragraph links to Release Plan"));
++        assert_eq!(results[1].link_text, "Release Plan");
++    }
++
++    #[test]
++    fn ignores_external_urls_and_unresolved_links() {
++        let tmp = crate::testing::TempDir::new("backlinks-ignore");
++        let root = tmp.path().join("notebooks");
++        std::fs::create_dir_all(&root).unwrap();
++        let settings = Settings::at(tmp.path().join("settings.toml"));
++        let nb = create_notebook(&root, "Notes", None, &settings).unwrap();
++        let sec = create_node(&nb, "General", NodeKind::Section, None, &settings).unwrap();
++        let target = create_node(&sec, "Target", NodeKind::Page, Some(PageFormat::Cmgfm), &settings).unwrap();
++        let other = create_node(&sec, "Other", NodeKind::Page, Some(PageFormat::Cmgfm), &settings).unwrap();
++
++        save_body(
++            &other,
++            "External [Site](https://notecraft.example/target) and broken [Ghost](../ghost-page/).",
++        )
++        .unwrap();
++
++        let results = find_backlinks(&root, &[], &target);
++        assert!(results.is_empty());
++    }
++}
++
++#[cfg(target_arch = "wasm32")]
++use notecraft_model::playground::std;
+diff --git a/crates/store/src/lib.rs b/crates/store/src/lib.rs
+index 087259c..50b7bd6 100644
+--- a/crates/store/src/lib.rs
++++ b/crates/store/src/lib.rs
+@@ -13,6 +13,7 @@
+ 
+ pub mod assets;
+ pub mod authors;
++pub mod backlinks;
+ pub mod backup;
+ pub mod check;
+ pub mod cloud;
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index cb65c92..60ee82b 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -94,6 +94,8 @@ const AUTOSAVE_AFTER: Duration = Duration::from_millis(900);
+ mod customize_ribbon;
+ #[path = "app/linked_notes.rs"]
+ mod linked_notes;
++#[path = "app/backlinks.rs"]
++mod backlinks;
+ #[cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))]
+ mod live_captions;
+ /// The system's microphone privacy settings, for dictation and live captions.
+@@ -2116,6 +2118,8 @@ enum Act {
+     Reveal(PathBuf),
+     /// Put a link to this page on the clipboard, to paste into another page.
+     CopyLink(PathBuf),
++    /// Show incoming links from other pages to this page.
++    ShowBacklinks(PathBuf),
+ }
+ 
+ /// A file the UI's host should deliver through its download facility.
+@@ -2287,6 +2291,8 @@ pub struct NoteCraftApp {
+     accessibility_open: bool,
+     /// Review > Linked Notes: the pane and the session (issue #522).
+     linked_notes: linked_notes::LinkedNotes,
++    /// Incoming local links pointing to a page.
++    backlinks: backlinks::Backlinks,
+     /// View > Live Captions: the bar and the microphone it listens to (issue #300).
+     #[cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))]
+     captions: live_captions::Captions,
+@@ -2721,6 +2727,7 @@ impl NoteCraftApp {
+             last_find: String::new(),
+             accessibility_open: false,
+             linked_notes: linked_notes::LinkedNotes::default(),
++            backlinks: backlinks::Backlinks::default(),
+             #[cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))]
+             captions,
+             section_locks: section_locks::SectionLocks::default(),
+@@ -6992,6 +6999,7 @@ impl NoteCraftApp {
+                 }
+             }
+             Act::CopyLink(path) => self.copy_link_to(&path),
++            Act::ShowBacklinks(path) => self.open_backlinks_for(path),
+             Act::Reveal(path) => match open_folder(&path) {
+                 Ok(()) => self.say(crate::i18n::format_message_id("ui.opened_path", &[("path", &self.shown(&path))])),
+                 Err(e) => {
+@@ -7384,6 +7392,14 @@ impl NoteCraftApp {
+             acts.push(Act::CopyLink(node.path.clone()));
+             ui.close();
+         }
++        if node.info.kind == NodeKind::Page
++            && floating::menu_row(ui, Some(floating::Glyph::Icon(Icon::Link)), "Show backlinks", t)
++                .on_hover_text("Open referring paragraphs in other pages that link here")
++                .clicked()
++        {
++            acts.push(Act::ShowBacklinks(node.path.clone()));
++            ui.close();
++        }
+         if floating::menu_row(ui, Some(floating::Glyph::Icon(Icon::Folder)), crate::tl_id!("ui.open_folder"), t)
+             .on_hover_text(self.shown(&node.path))
+             .clicked()
+@@ -9799,6 +9815,7 @@ impl NoteCraftApp {
+             ribbon::Act::PastePlain => self.paste_plain(),
+             ribbon::Act::PasteMerge => self.paste_merged(),
+             ribbon::Act::CopyParagraphLink(block) => self.copy_link_to_paragraph(block),
++            ribbon::Act::ShowBacklinks => self.open_backlinks_for_current(),
+             ribbon::Act::LinkedNotes => self.toggle_linked_notes(),
+             #[cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))]
+             ribbon::Act::PictureFromCamera => self.picture_from_camera(),
+@@ -20769,6 +20786,7 @@ impl NoteCraftApp {
+         self.recording_bars(ui);
+         self.spelling_panel(ui);
+         self.thesaurus_panel(ui);
++        self.backlinks_panel(ui);
+         self.page_find_bar(ui);
+         // In a phone-width window a pane that fills it leaves no room for the page.
+         if !self.compact_list_fills() && !(self.compact && (self.tags_pane.is_some() || self.templates_pane.is_some())) {
+diff --git a/crates/ui-egui/src/app/backlinks.rs b/crates/ui-egui/src/app/backlinks.rs
+new file mode 100644
+index 0000000..02d570e
+--- /dev/null
++++ b/crates/ui-egui/src/app/backlinks.rs
+@@ -0,0 +1,166 @@
++//! Right-side Backlinks panel: shows every paragraph in open notebooks that links to a page,
++//! and opens the referring paragraph on click.
++
++use super::{NoteCraftApp, search_trail};
++use egui::{Key, Modifiers, Ui};
++use notecraft_store::backlinks::find_backlinks;
++use std::path::PathBuf;
++
++/// Backlinks panel state. Closed by default so idle chrome stays untouched.
++#[derive(Default)]
++pub(super) struct Backlinks {
++    pub open: bool,
++    pub target: Option<PathBuf>,
++    pub pending_block: Option<(PathBuf, usize)>,
++}
++
++impl NoteCraftApp {
++    /// Opens the Backlinks panel for `page`.
++    pub fn open_backlinks_for(&mut self, page: PathBuf) {
++        self.backlinks.target = Some(page);
++        self.backlinks.open = true;
++    }
++
++    /// Opens the Backlinks panel for whichever page is currently open in the editor.
++    pub fn open_backlinks_for_current(&mut self) {
++        if let Some(dir) = self.editor.as_ref().map(|ed| ed.dir.clone()) {
++            self.open_backlinks_for(dir);
++        } else {
++            self.say(crate::tl_id!("ui.open_a_page_first"));
++        }
++    }
++
++    /// Renders the Backlinks side panel when open.
++    pub(super) fn backlinks_panel(&mut self, ui: &mut Ui) {
++        let ctx = ui.ctx().clone();
++
++        // Jump to the referring paragraph once an asynchronous page open settles.
++        if let Some((page, block)) = self.backlinks.pending_block.clone()
++            && !self.opening.as_ref().is_some_and(|o| o.dir == page)
++        {
++            if self.editor.as_ref().is_some_and(|ed| ed.dir == page) {
++                self.go_to_block(&ctx, block);
++            }
++            self.backlinks.pending_block = None;
++        }
++
++        if !self.backlinks.open {
++            return;
++        }
++
++        if self.dialog.is_none() && ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape)) {
++            self.backlinks.open = false;
++            return;
++        }
++
++        let target = self
++            .backlinks
++            .target
++            .clone()
++            .or_else(|| self.editor.as_ref().map(|ed| ed.dir.clone()));
++        let Some(target) = target else {
++            self.backlinks.open = false;
++            return;
++        };
++
++        let target_title = self
++            .title_in_tree(&target)
++            .or_else(|| notecraft_store::tree::read_node(&target).map(|n| n.title))
++            .unwrap_or_else(|| "Untitled page".to_string());
++        let entries = find_backlinks(self.session.root(), self.session.opened_elsewhere(), &target);
++        let trails: Vec<String> = entries
++            .iter()
++            .map(|entry| search_trail(self.session.tree(), &entry.source_page))
++            .collect();
++        let tokens = self.tokens;
++
++        let mut close = false;
++        let mut jump: Option<(PathBuf, usize)> = None;
++
++        let panel = if self.compact {
++            egui::Panel::right("backlinks-compact").resizable(false).exact_size(ui.available_width())
++        } else {
++            egui::Panel::right("backlinks").resizable(true).default_size(300.0).size_range(220.0..=600.0)
++        };
++
++        panel.show(ui, |ui| {
++            ui.add_space(4.0);
++            ui.horizontal(|ui| {
++                ui.strong("Backlinks");
++                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
++                    if ui.button(crate::tl_id!("ui.close")).clicked() {
++                        close = true;
++                    }
++                });
++            });
++            let count_text = match entries.len() {
++                0 => format!("No referring paragraphs link to \"{target_title}\"."),
++                1 => format!("1 referring paragraph links to \"{target_title}\""),
++                n => format!("{n} referring paragraphs link to \"{target_title}\""),
++            };
++            ui.label(egui::RichText::new(count_text).small().color(tokens.muted));
++            ui.separator();
++
++            if entries.is_empty() {
++                ui.add_space(6.0);
++                ui.label(
++                    egui::RichText::new("Links from other pages in open notebooks appear here. External URLs are ignored.")
++                        .small()
++                        .color(tokens.muted),
++                );
++            } else {
++                egui::ScrollArea::vertical().id_salt("backlinks-list").auto_shrink([false, false]).show(ui, |ui| {
++                    for (index, entry) in entries.iter().enumerate() {
++                        let trail = trails.get(index).map(String::as_str).unwrap_or_default();
++                        ui.push_id(index, |ui| {
++                            if ui
++                                .add(
++                                    egui::Button::new(egui::RichText::new(&entry.source_title).strong().color(tokens.text))
++                                        .frame(false)
++                                        .truncate(),
++                                )
++                                .on_hover_text(&entry.href)
++                                .clicked()
++                            {
++                                jump = Some((entry.source_page.clone(), entry.block_index));
++                            }
++                            if !trail.is_empty() {
++                                ui.label(egui::RichText::new(trail).small().color(tokens.muted));
++                            }
++                            if ui
++                                .add(
++                                    egui::Button::new(egui::RichText::new(&entry.snippet).small().color(tokens.text))
++                                        .frame(false)
++                                        .wrap(),
++                                )
++                                .clicked()
++                            {
++                                jump = Some((entry.source_page.clone(), entry.block_index));
++                            }
++                            ui.add_space(4.0);
++                            ui.separator();
++                        });
++                    }
++                });
++            }
++        });
++
++        if close {
++            self.backlinks.open = false;
++            return;
++        }
++        if let Some((page, block)) = jump {
++            let same_page = self.editor.as_ref().is_some_and(|ed| ed.dir == page);
++            if same_page {
++                self.go_to_block(&ctx, block);
++            } else {
++                self.open_page_soon(&page);
++                if self.editor.as_ref().is_some_and(|ed| ed.dir == page) && self.opening.is_none() {
++                    self.go_to_block(&ctx, block);
++                } else {
++                    self.backlinks.pending_block = Some((page, block));
++                }
++            }
++        }
++    }
++}
+diff --git a/crates/ui-egui/src/pagemenu.rs b/crates/ui-egui/src/pagemenu.rs
+index 68c0195..5ee7650 100644
+--- a/crates/ui-egui/src/pagemenu.rs
++++ b/crates/ui-egui/src/pagemenu.rs
+@@ -136,6 +136,10 @@ pub fn show(
+                 acts.push(Act::CopyParagraphLink(block));
+                 picked = true;
+             }
++            if floating::menu_row(ui, Some(Glyph::Icon(Icon::Link)), "Show backlinks", t).clicked() {
++                acts.push(Act::ShowBacklinks);
++                picked = true;
++            }
+         }
+         // The page's lock, as the navigator's menus offer it (issue #441).
+         let (label, icon) =
+diff --git a/crates/ui-egui/src/ribbon.rs b/crates/ui-egui/src/ribbon.rs
+index 4edb08a..ae5e23b 100644
+--- a/crates/ui-egui/src/ribbon.rs
++++ b/crates/ui-egui/src/ribbon.rs
+@@ -160,6 +160,8 @@ pub enum Act {
+     SetReadOnly(bool),
+     /// The page's menu > Copy Link to Paragraph, for the block it was opened over (issue #530).
+     CopyParagraphLink(usize),
++    /// Show incoming links to the current page from other pages in open notebooks.
++    ShowBacklinks,
+     QuickNote,
+     /// Start dictating at the caret, or finish.
+     #[cfg(feature = "voice")]

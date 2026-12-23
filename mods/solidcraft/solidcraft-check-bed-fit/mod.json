@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "solidcraft-check-bed-fit",
+  "app": "solidcraft",
+  "title": "Check bed fit",
+  "description": "Test a solid in all six axis orientations against your printer volume and edge clearance.",
+  "summary": "Test a solid in all six axis orientations against your printer volume and edge clearance.",
+  "base": "dd93d97dabb9425838c3523bcd2a2a827ea37c09",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add a read-only Check Bed Fit tool to the SolidCraft Inspect ribbon. Compare solid bounding boxes in all six orthogonal axis orientations against a chosen printer build volume preset or custom dimensions and edge clearance, rank the best fitting orientation or smallest overage in design units, and close cleanly on Escape without modifying undo history."
+  }
+}

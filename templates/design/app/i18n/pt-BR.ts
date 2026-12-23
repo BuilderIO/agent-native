@@ -1088,10 +1088,23 @@ export default {
     },
   },
   anStudioLimit: {
-    daily: "Você usou os créditos de hoje. Eles são redefinidos às {{time}}.",
-    monthly:
-      "Seu workspace usou os créditos deste mês. Eles são redefinidos às {{time}}.",
-    apps: "Você atingiu o limite de {{count}} apps. Exclua um para criar outro.",
+    daily: "Você está sem créditos até {{time}}",
+    monthly: "Seu espaço de trabalho está sem créditos até {{time}}",
+    apps: "Você atingiu o limite de {{count}} apps",
+    creditsBody:
+      "O agente precisa de créditos para criar ou atualizar apps. Você pode continuar editando seus designs à mão. Seu prompt continua na caixa.",
+    creditsBodyJoined:
+      "O agente precisa de créditos para criar ou atualizar apps. Você pode continuar editando seus designs à mão. Seu prompt continua na caixa. Já registramos seu pedido anterior para a lista de espera.",
+    appsBody:
+      "Exclua um app de que não precisa mais para liberar espaço, ou entre na lista de espera para mais apps. Seu prompt continua na caixa.",
+    appsBodyJoined:
+      "Exclua um app de que não precisa mais para liberar espaço. Seu prompt continua na caixa. Já registramos seu pedido anterior para a lista de espera.",
+    joinWaitlist: "Entrar na lista de espera",
+    ok: "OK",
+    done: "Concluído",
+    close: "Fechar",
+    joinedTitle: "Você está na lista de espera",
+    joinFailed: "Não foi possível entrar na lista de espera. Tente novamente.",
     deleteApp: "Excluir um app antigo",
   },
   appRuns: {
@@ -1753,6 +1766,7 @@ export default {
       copyOf: "Cópia de {{route}}",
       made: "Criada",
       differs: "Diferenças em relação ao ao vivo",
+      leftOut: "Omitido: sem local de origem",
       frames_one: "{{count}} quadro",
       frames_many: "{{count}} quadros",
       frames_other: "{{count}} quadros",
@@ -2501,6 +2515,8 @@ export default {
     copyAgentPrompt: "Copiar prompt do agente",
   },
   layersPanel: {
+    stressText: "Alongar texto",
+    checkTapZones: "Verificar áreas de toque",
     title: "Camadas",
     screens: "Quadros",
     pages: "Páginas",

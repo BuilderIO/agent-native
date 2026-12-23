@@ -560,6 +560,8 @@ export default {
       "此儀表板為空。告訴 AI 助手你想在這裡看到哪些圖表和資料，例如“顯示過去 90 天按歸因來源劃分的註冊數”，它會為你填充此儀表板。",
     editSqlQuery: "編輯 SQL 查詢",
     chartUnavailable: "圖表不可用",
+    invalidPanelSql:
+      "此面板的 SQL 與所選資料來源不相容。請檢查欄位型別與支援的函式。",
     failedToDecodePanel: "無法解碼面板",
     untitledAnalysis: "未命名分析",
     untitledDashboard: "未命名儀表板",
@@ -1458,6 +1460,10 @@ export default {
     promoteCustomBlockMessage:
       "將自訂區塊「{{title}}」提升為可重複使用的原生 Analytics 應用程式碼。",
     fullScreen: "全螢幕",
+    viewData: "檢視資料",
+    panelViewLabel: "面板檢視",
+    chartView: "圖表",
+    dataView: "資料",
     refresh: "重新整理",
     refreshing: "正在重新整理...",
     updating: "更新中",
@@ -1488,6 +1494,8 @@ export default {
     exportingToGoogleSheets: "正在匯出到 Google Sheets...",
     googleSheetsExported: "已匯出到 Google Sheets",
     openGoogleSheet: "開啟試算表",
+    googleSheetsConnectRequired: "連結 Google Sheets 以匯出此面板。",
+    googleSheetsReconnectRequired: "重新連結 Google Sheets 以匯出此面板。",
     googleSheetsExportFailed: "無法匯出到 Google Sheets：{{message}}",
     viewSql: "檢視 SQL",
     dragToReorder: "拖動以重新排序",

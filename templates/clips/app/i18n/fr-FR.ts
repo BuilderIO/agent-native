@@ -1392,6 +1392,8 @@ const messages = {
     redactionsPending:
       "{{title}} a des masquages en attente. Appliquez-les ou abandonnez-les avant d’assembler.",
     uploading: "Téléversement — {{progress}} %.",
+    combiningWithoutProgress:
+      "Combinaison avec ffmpeg.wasm. Les grands assemblages peuvent prendre une minute.",
     combine: "Combiner",
   },
   inviteDialog: {
@@ -1675,6 +1677,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "Supprimer l’espace",
     renameSpace: "Renommer l’espace",
+    nameTaken: "Un espace portant ce nom existe déjà dans cette organisation.",
     deleteTitle: "Supprimer « {{name}} » ?",
     deleteDescription:
       "Cette action supprimera l’espace et le retirera de tous les enregistrements. Elle est irréversible.",
@@ -1827,6 +1830,10 @@ const messages = {
     editLabel: "Edit clip title (Localisé)",
   },
   chapterList: {
+    intro: "Introduction",
+    copyChapters: "Copier les chapitres",
+    loopSelection: "Lire en boucle",
+    stopLoop: "Arrêter la boucle",
     add: "Ajouter des chapitres",
     editLabel: "Modifier les chapitres",
     placeholder: "0:00 Introduction\n1:30 Section suivante",
@@ -2312,6 +2319,7 @@ const messages = {
     flowSavingHistory: "Enregistrement dans l’historique…",
     flowPasted: "Collé",
     flowCopied: "Copié dans le presse-papiers",
+    flowAlsoOnClipboard: "Aussi copié dans le presse-papiers",
     flowPastedHistoryFailed: "Collé, mais non enregistré dans l’historique",
     flowCopiedHistoryFailed: "Copié, mais non enregistré dans l’historique",
     flowHistoryNotSaved: "La dictée n’a pas été enregistrée dans l’historique",

@@ -1,8 +1,4 @@
 import { defineAction } from "@agent-native/core/action";
-import {
-  MAX_TOOL_RESULT_IMAGE_BASE64_CHARS,
-  MAX_TOOL_RESULT_IMAGES,
-} from "@agent-native/core/agent/tool-result-images";
 import { uploadFile } from "@agent-native/core/file-upload";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { z } from "zod";
@@ -15,7 +11,8 @@ import {
 const screenshotResultSchema = toolResultSchema.extend({
   images: z.array(
     z.object({
-      width: z.number(),
+      // Only PNG captures report a width.
+      width: z.number().optional(),
       mediaType: z.string(),
       data: z.string(),
     }),
@@ -38,7 +35,7 @@ export default defineAction({
     projectInstructions: z.string().optional(),
     screenshots: z.array(
       z.object({
-        width: z.number(),
+        width: z.number().optional(),
         // null when file storage is not configured.
         url: z.string().nullable(),
         uploadError: z.string().optional(),
@@ -63,7 +60,7 @@ export default defineAction({
           const uploaded = await uploadFile({
             data: Buffer.from(image.data, "base64"),
             mimeType: image.mediaType,
-            filename: `design-${designId}-app-${image.width}.${image.mediaType.split("/")[1] ?? "png"}`,
+            filename: `design-${designId}-app${image.width ? `-${image.width}` : ""}.${image.mediaType.split("/")[1] ?? "png"}`,
             ...(ownerEmail ? { ownerEmail } : {}),
           });
           return { width: image.width, url: uploaded?.url ?? null };
@@ -81,16 +78,11 @@ export default defineAction({
       output: result.toolResult,
       projectInstructions,
       screenshots,
-      _agentImages: result.images
-        .filter(
-          (image) => image.data.length <= MAX_TOOL_RESULT_IMAGE_BASE64_CHARS,
-        )
-        .slice(0, MAX_TOOL_RESULT_IMAGES)
-        .map((image) => ({
-          data: image.data,
-          mediaType: image.mediaType,
-          label: `${params.path} (${image.width}px)`,
-        })),
+      _agentImages: result.images.map((image) => ({
+        data: image.data,
+        mediaType: image.mediaType,
+        label: image.width ? `${params.path} (${image.width}px)` : params.path,
+      })),
     };
   },
 });

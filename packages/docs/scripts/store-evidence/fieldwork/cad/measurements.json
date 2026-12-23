@@ -1,0 +1,413 @@
+{
+  "web": {
+    "cad:run1:@start:173,206:410,275:740,520:125,205:570,380:620,380:@drawing:87,16:~600": {
+      "downloads": ["Drawing1.dxf"]
+    },
+    "material:run1:767,404:1130,739:~800:@graph:74,50:@format:822,466:~800:26,16:81,231:@export:771,575:~3500": {
+      "downloads": []
+    },
+    "solid:run1:381,650:~1000:@plate:151,16:193,425:~500:151,16:186,494:438,524:604,553:~700": {
+      "downloads": ["Sample Plate.sc"]
+    },
+    "texture:run1:44,14:85,45:820,101:~700:@chosen:855,759:~1800:@blank:510,375,700,494:@stroke:44,14:100,364:@export:1121,738:~3500": {
+      "downloads": ["tile_textures.zip"]
+    },
+    "cad:run2:173,206:410,275:740,520:125,205:570,380:620,380:@drawing:87,16:~600": {
+      "downloads": ["Drawing1.dxf"]
+    },
+    "material:run2:767,404:1130,739:~800:@graph:74,50:@format:822,466:~800:26,16:81,231:@export:771,575:~3500": {
+      "downloads": []
+    },
+    "solid:run2:381,650:~1000:@plate:151,16:193,425:~500:151,16:186,494:438,524:604,553:~700:@mesh:1220,536:~1200": {
+      "downloads": ["Sample Plate.sc", "Sample Plate.stl"]
+    },
+    "texture:run2:44,14:85,45:820,101:~700:@chosen:855,759:~1800:@blank:510,375,700,494:@stroke:44,14:100,364:@export:1121,738:~3500": {
+      "downloads": ["tile_textures.zip"]
+    },
+    "cad:run3:173,206:410,275:740,520:125,205:570,380:620,380:@drawing:87,16:~600": {
+      "downloads": ["Drawing1.dxf"]
+    },
+    "material:run3:767,404:1130,739:~800:@graph:74,50:@format:420,431:822,466:~800:26,16:81,231:@export:771,575:~3500": {
+      "downloads": []
+    },
+    "solid:run3:381,650:~1000:@plate:151,16:193,425:~500:151,16:186,494:438,524:604,553:~700:@mesh:1220,536:~1200": {
+      "downloads": ["Sample Plate.sc", "Sample Plate.stl"]
+    },
+    "texture:run3:44,14:85,45:820,101:~700:@chosen:855,759:~1800:@blank:510,375,700,494:@stroke:44,14:100,364:@export:1121,738:~3500": {
+      "downloads": ["tile_textures.zip"]
+    },
+    "solid:run4:381,650:~1000:@plate:151,16:193,425:~500:151,16:186,494:438,524:604,553:~700:@mesh:1220,536:~1200": {
+      "downloads": ["Sample Plate.sc", "Sample Plate.stl"]
+    },
+    "cad:runLimit:173,206:410,275:740,520:125,205:570,380:620,380:171,16:@undo:87,16:202,16:@redo:87,16": {
+      "downloads": ["Drawing1.dxf", "Drawing1.dxf"]
+    },
+    "solid:runLimit:412,219:~800:151,16:186,494:438,524:604,553:~500": {
+      "downloads": []
+    },
+    "texture:runLimit:44,14:85,45:820,101:~700:@chosen:855,759:~1200": {
+      "downloads": []
+    }
+  },
+  "cli": [
+    [
+      {
+        "args": ["--version"],
+        "ms": 7.28,
+        "status": 0
+      },
+      {
+        "args": [
+          "new",
+          "atomics",
+          "Dial.sbs",
+          "--size",
+          "1024",
+          "--name",
+          "Dial"
+        ],
+        "ms": 471.55,
+        "status": 0
+      },
+      {
+        "args": ["info", "Dial.sbs"],
+        "ms": 521.82,
+        "status": 0
+      },
+      {
+        "args": [
+          "export",
+          "Dial.sbs",
+          "maps",
+          "--format",
+          "png",
+          "--depth",
+          "16",
+          "--size",
+          "1024"
+        ],
+        "ms": 720.72,
+        "status": 0
+      },
+      {
+        "args": [
+          "render",
+          "Dial.sbs",
+          "dial.png",
+          "--size",
+          "512x512",
+          "--scene",
+          "rounded_cube"
+        ],
+        "ms": 1085.88,
+        "status": 0
+      },
+      {
+        "args": [
+          "export",
+          "Dial.sbs",
+          "bad",
+          "--format",
+          "png",
+          "--depth",
+          "7"
+        ],
+        "ms": 421.37,
+        "status": 1
+      }
+    ],
+    [
+      {
+        "args": ["--version"],
+        "ms": 7.01,
+        "status": 0
+      },
+      {
+        "args": [
+          "new",
+          "atomics",
+          "Dial.sbs",
+          "--size",
+          "1024",
+          "--name",
+          "Dial"
+        ],
+        "ms": 449.26,
+        "status": 0
+      },
+      {
+        "args": ["info", "Dial.sbs"],
+        "ms": 566.34,
+        "status": 0
+      },
+      {
+        "args": [
+          "export",
+          "Dial.sbs",
+          "maps",
+          "--format",
+          "png",
+          "--depth",
+          "16",
+          "--size",
+          "1024"
+        ],
+        "ms": 806.99,
+        "status": 0
+      },
+      {
+        "args": [
+          "render",
+          "Dial.sbs",
+          "dial.png",
+          "--size",
+          "512x512",
+          "--scene",
+          "rounded_cube"
+        ],
+        "ms": 1172.35,
+        "status": 0
+      },
+      {
+        "args": [
+          "export",
+          "Dial.sbs",
+          "bad",
+          "--format",
+          "png",
+          "--depth",
+          "7"
+        ],
+        "ms": 453.86,
+        "status": 1
+      }
+    ],
+    [
+      {
+        "args": ["--version"],
+        "ms": 7.28,
+        "status": 0
+      },
+      {
+        "args": [
+          "new",
+          "atomics",
+          "Dial.sbs",
+          "--size",
+          "1024",
+          "--name",
+          "Dial"
+        ],
+        "ms": 493.26,
+        "status": 0
+      },
+      {
+        "args": ["info", "Dial.sbs"],
+        "ms": 535.86,
+        "status": 0
+      },
+      {
+        "args": [
+          "export",
+          "Dial.sbs",
+          "maps",
+          "--format",
+          "png",
+          "--depth",
+          "16",
+          "--size",
+          "1024"
+        ],
+        "ms": 798.06,
+        "status": 0
+      },
+      {
+        "args": [
+          "render",
+          "Dial.sbs",
+          "dial.png",
+          "--size",
+          "512x512",
+          "--scene",
+          "rounded_cube"
+        ],
+        "ms": 1134.34,
+        "status": 0
+      },
+      {
+        "args": [
+          "export",
+          "Dial.sbs",
+          "bad",
+          "--format",
+          "png",
+          "--depth",
+          "7"
+        ],
+        "ms": 460.11,
+        "status": 1
+      }
+    ]
+  ],
+  "verified": [
+    {
+      "dir": "run1/cad/",
+      "downloads": ["Drawing1.dxf"],
+      "sha": "05d0214b60b5fd7c4a83e7a9e004d9dd3b8f17221c67cc67dab9e94e3e8d60c5",
+      "radius": 0.7225433526011562
+    },
+    {
+      "dir": "run2/cad/",
+      "downloads": ["Drawing1.dxf"],
+      "sha": "05d0214b60b5fd7c4a83e7a9e004d9dd3b8f17221c67cc67dab9e94e3e8d60c5",
+      "radius": 0.7225433526011562
+    },
+    {
+      "dir": "run3/cad/",
+      "downloads": ["Drawing1.dxf"],
+      "sha": "05d0214b60b5fd7c4a83e7a9e004d9dd3b8f17221c67cc67dab9e94e3e8d60c5",
+      "radius": 0.7225433526011562
+    },
+    {
+      "dir": "run1/texture/",
+      "downloads": ["tile_textures.zip"],
+      "sha": "eac0ada47cf52524f122fb29bc17256aa622ed7552ca5afb374092d9b43b007b",
+      "maps": {
+        "baseColor": [1024, 1024, 8, 44],
+        "metallic": [1024, 1024, 8, 1],
+        "roughness": [1024, 1024, 8, 52],
+        "height": [1024, 1024, 16, 1],
+        "normal": [1024, 1024, 8, 2]
+      }
+    },
+    {
+      "dir": "run2/texture/",
+      "downloads": ["tile_textures.zip"],
+      "sha": "eac0ada47cf52524f122fb29bc17256aa622ed7552ca5afb374092d9b43b007b",
+      "maps": {
+        "baseColor": [1024, 1024, 8, 44],
+        "metallic": [1024, 1024, 8, 1],
+        "roughness": [1024, 1024, 8, 52],
+        "height": [1024, 1024, 16, 1],
+        "normal": [1024, 1024, 8, 2]
+      }
+    },
+    {
+      "dir": "run3/texture/",
+      "downloads": ["tile_textures.zip"],
+      "sha": "eac0ada47cf52524f122fb29bc17256aa622ed7552ca5afb374092d9b43b007b",
+      "maps": {
+        "baseColor": [1024, 1024, 8, 44],
+        "metallic": [1024, 1024, 8, 1],
+        "roughness": [1024, 1024, 8, 52],
+        "height": [1024, 1024, 16, 1],
+        "normal": [1024, 1024, 8, 2]
+      }
+    },
+    {
+      "dir": "run1/solid/",
+      "downloads": ["Sample Plate.sc"],
+      "features": [
+        "Base",
+        "Extrude1",
+        "Fillet1",
+        "Holes",
+        "Holes",
+        "Boss",
+        "Boss",
+        "Bore",
+        "Bore"
+      ]
+    },
+    {
+      "dir": "run2/solid/",
+      "downloads": ["Sample Plate.sc", "Sample Plate.stl"],
+      "features": [
+        "Base",
+        "Extrude1",
+        "Fillet1",
+        "Holes",
+        "Holes",
+        "Boss",
+        "Boss",
+        "Bore",
+        "Bore"
+      ],
+      "sha": "dd9d4b7882eab16a11a986c05cd29cf6c5f579d44b64769094cae9d29b91a86a",
+      "triangles": 14828,
+      "extents": [80, 50, 22]
+    },
+    {
+      "dir": "run3/solid/",
+      "downloads": ["Sample Plate.sc", "Sample Plate.stl"],
+      "features": [
+        "Base",
+        "Extrude1",
+        "Fillet1",
+        "Holes",
+        "Holes",
+        "Boss",
+        "Boss",
+        "Bore",
+        "Bore"
+      ],
+      "sha": "dd9d4b7882eab16a11a986c05cd29cf6c5f579d44b64769094cae9d29b91a86a",
+      "triangles": 14828,
+      "extents": [80, 50, 22]
+    },
+    {
+      "dir": "run4/solid/",
+      "downloads": ["Sample Plate.sc", "Sample Plate.stl"],
+      "features": [
+        "Base",
+        "Extrude1",
+        "Fillet1",
+        "Holes",
+        "Holes",
+        "Boss",
+        "Boss",
+        "Bore",
+        "Bore"
+      ],
+      "sha": "dd9d4b7882eab16a11a986c05cd29cf6c5f579d44b64769094cae9d29b91a86a",
+      "triangles": 14828,
+      "extents": [80, 50, 22]
+    },
+    {
+      "dir": "run1/material/",
+      "downloads": []
+    },
+    {
+      "dir": "run2/material/",
+      "downloads": []
+    },
+    {
+      "dir": "run3/material/",
+      "downloads": []
+    },
+    {
+      "dir": "run1/cli/",
+      "exportMs": 720.72,
+      "newMs": 471.55,
+      "renderMs": 1085.88,
+      "map": [1024, 1024, 16, 19092],
+      "sha": "c03c18a1afc2a606461273e8b67789f8cb2603e80148300a197e0c89ec143b58"
+    },
+    {
+      "dir": "run2/cli/",
+      "exportMs": 806.99,
+      "newMs": 449.26,
+      "renderMs": 1172.35,
+      "map": [1024, 1024, 16, 19092],
+      "sha": "c03c18a1afc2a606461273e8b67789f8cb2603e80148300a197e0c89ec143b58"
+    },
+    {
+      "dir": "run3/cli/",
+      "exportMs": 798.06,
+      "newMs": 493.26,
+      "renderMs": 1134.34,
+      "map": [1024, 1024, 16, 19092],
+      "sha": "c03c18a1afc2a606461273e8b67789f8cb2603e80148300a197e0c89ec143b58"
+    }
+  ]
+}

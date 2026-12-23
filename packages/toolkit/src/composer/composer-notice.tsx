@@ -157,19 +157,22 @@ export function ComposerNotice({
           </CalloutActions>
         ) : null}
       </div>
+      {/* A bare child of the callout grid lands in the message column on a
+          row of its own; the actions part keeps × at the first line's end. */}
       {onDismiss ? (
-        <IconButton
-          type="button"
-          variant="ghost"
-          color={tone}
-          size="sm"
-          aria-label={dismissLabel}
-          title={dismissLabel}
-          onClick={onDismiss}
-          className="shrink-0"
-        >
-          <IconX aria-hidden="true" className="size-4" />
-        </IconButton>
+        <CalloutActions className="shrink-0">
+          <IconButton
+            type="button"
+            variant="ghost"
+            color={tone}
+            size="sm"
+            aria-label={dismissLabel}
+            title={dismissLabel}
+            onClick={onDismiss}
+          >
+            <IconX aria-hidden="true" className="size-4" />
+          </IconButton>
+        </CalloutActions>
       ) : null}
     </Callout>
   );

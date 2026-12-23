@@ -10,6 +10,7 @@ import {
   copiesOf,
   diffFrameAgainstCapture,
   dismissPendingChange,
+  isAnchored,
   setElementVariant,
   setJustThisOne,
   type PendingChange,
@@ -141,7 +142,9 @@ export function usePendingChanges({
     () =>
       changes.filter((change) => {
         const status = statusByKey?.[changeKey(change)];
-        return !status || !isAlreadyBuilt(status, running);
+        return (
+          isAnchored(change) && (!status || !isAlreadyBuilt(status, running))
+        );
       }),
     [changes, statusByKey, running],
   );

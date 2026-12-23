@@ -1009,10 +1009,23 @@ export default {
     },
   },
   anStudioLimit: {
-    daily: "You've used today's credits. They reset at {{time}}.",
-    monthly:
-      "Your workspace has used this month's credits. They reset at {{time}}.",
-    apps: "You've reached the limit of {{count}} apps. Delete one to create another.",
+    daily: "You're out of credits until {{time}}",
+    monthly: "Your workspace is out of credits until {{time}}",
+    apps: "You've reached the {{count}}-app limit",
+    creditsBody:
+      "The agent needs credits to build or update apps. You can keep editing your designs by hand. Your prompt is still in the box.",
+    creditsBodyJoined:
+      "The agent needs credits to build or update apps. You can keep editing your designs by hand. Your prompt is still in the box. We've noted your earlier waitlist request.",
+    appsBody:
+      "Delete an app you no longer need to make room, or join the waitlist for more apps. Your prompt is still in the box.",
+    appsBodyJoined:
+      "Delete an app you no longer need to make room. Your prompt is still in the box. We've noted your earlier waitlist request.",
+    joinWaitlist: "Join waitlist",
+    ok: "OK",
+    done: "Done",
+    close: "Close",
+    joinedTitle: "You're on the waitlist",
+    joinFailed: "Couldn't join the waitlist. Try again.",
     deleteApp: "Delete an old app",
   },
   appRuns: {
@@ -1667,6 +1680,7 @@ export default {
       copyOf: "Copy of {{route}}",
       made: "Made",
       differs: "Differs from live",
+      leftOut: "Left out: no source location",
       frames_one: "{{count}} frame",
       frames_other: "{{count}} frames",
     },
@@ -2393,6 +2407,8 @@ export default {
     copyAgentPrompt: "Copy agent prompt",
   },
   layersPanel: {
+    stressText: "Stress text",
+    checkTapZones: "Check tap zones",
     title: "Layers",
     screens: "Frames",
     pages: "Pages",

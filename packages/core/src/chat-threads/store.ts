@@ -3392,6 +3392,7 @@ export async function markQueuedSubmissionSubmitted(
     actor: QueuedSubmissionActor;
     message?: QueuedMessage;
     hashInput?: AgentSubmissionPayload;
+    messageIsQueueProjection?: boolean;
   },
 ): Promise<void> {
   const { threadId, messageId, runId } = input;
@@ -3399,7 +3400,7 @@ export async function markQueuedSubmissionSubmitted(
   const existing = await readQueuedSubmissionReceipt(tx, threadId, messageId);
   const payloadHash = input.hashInput
     ? hashQueuedSubmissionPayload(threadId, input.hashInput)
-    : input.message
+    : input.message && !input.messageIsQueueProjection
       ? hashQueuedSubmissionPayload(threadId, input.message)
       : undefined;
   if (existing) {

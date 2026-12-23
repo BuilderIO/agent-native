@@ -1388,6 +1388,8 @@ const messages = {
     redactionsPending:
       "{{title}} hat ausstehende Schwärzungen. Wende sie an oder verwirf sie, bevor du zusammenfügst.",
     uploading: "Wird hochgeladen — {{progress}} %.",
+    combiningWithoutProgress:
+      "Kombinieren mit ffmpeg.wasm. Große Zusammenfügungen können eine Minute dauern.",
     combine: "Kombinieren",
   },
   inviteDialog: {
@@ -1671,6 +1673,8 @@ const messages = {
   spaceDialog: {
     deleteSpace: "Bereich löschen",
     renameSpace: "Bereich umbenennen",
+    nameTaken:
+      "In dieser Organisation gibt es bereits einen Bereich mit diesem Namen.",
     deleteTitle: "„{{name}}“ löschen?",
     deleteDescription:
       "Dadurch wird der Bereich gelöscht und aus allen Aufnahmen entfernt. Diese Aktion kann nicht rückgängig gemacht werden.",
@@ -1820,6 +1824,10 @@ const messages = {
     editLabel: "Edit clip title (Lokalisiert)",
   },
   chapterList: {
+    intro: "Einleitung",
+    copyChapters: "Kapitel kopieren",
+    loopSelection: "Auswahl wiederholen",
+    stopLoop: "Wiederholung stoppen",
     add: "Kapitel hinzufügen",
     editLabel: "Kapitel bearbeiten",
     placeholder: "0:00 Einführung\n1:30 Nächster Abschnitt",
@@ -2302,6 +2310,7 @@ const messages = {
     flowSavingHistory: "Wird im Verlauf gespeichert…",
     flowPasted: "Eingefügt",
     flowCopied: "In die Zwischenablage kopiert",
+    flowAlsoOnClipboard: "Auch in die Zwischenablage kopiert",
     flowPastedHistoryFailed: "Eingefügt, aber nicht im Verlauf gespeichert",
     flowCopiedHistoryFailed: "Kopiert, aber nicht im Verlauf gespeichert",
     flowHistoryNotSaved: "Diktat wurde nicht im Verlauf gespeichert",

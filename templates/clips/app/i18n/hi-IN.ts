@@ -1319,6 +1319,8 @@ const messages = {
     redactionsPending:
       "{{title}} में लंबित रिडैक्शन हैं। जोड़ने से पहले उन्हें लागू करें या हटाएँ।",
     uploading: "अपलोड हो रहा है — {{progress}}%।",
+    combiningWithoutProgress:
+      "ffmpeg.wasm के साथ जोड़ रहा है। बड़े जोड़ में एक मिनट लग सकता है।",
     combine: "जोड़ें",
   },
   inviteDialog: {
@@ -1595,6 +1597,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "स्पेस हटाएं",
     renameSpace: "स्पेस का नाम बदलें",
+    nameTaken: "इस संगठन में इस नाम का स्पेस पहले से मौजूद है।",
     deleteTitle: '"{{name}}" हटाएं?',
     deleteDescription:
       "यह स्पेस को हटा देगा और सभी रिकॉर्डिंग से निकाल देगा। इस कार्रवाई को पूर्ववत नहीं किया जा सकता।",
@@ -1738,6 +1741,10 @@ const messages = {
     editLabel: "Edit clip title (स्थानीयकृत)",
   },
   chapterList: {
+    intro: "परिचय",
+    copyChapters: "अध्याय कॉपी करें",
+    loopSelection: "चयन दोहराएँ",
+    stopLoop: "दोहराना रोकें",
     add: "अध्याय जोड़ें",
     editLabel: "अध्याय संपादित करें",
     placeholder: "0:00 परिचय\n1:30 अगला भाग",
@@ -2206,6 +2213,7 @@ const messages = {
     flowSavingHistory: "इतिहास में सेव हो रहा है…",
     flowPasted: "पेस्ट हो गया",
     flowCopied: "क्लिपबोर्ड पर कॉपी हो गया",
+    flowAlsoOnClipboard: "क्लिपबोर्ड पर भी कॉपी किया गया",
     flowPastedHistoryFailed: "पेस्ट हो गया, लेकिन इतिहास में सेव नहीं हुआ",
     flowCopiedHistoryFailed: "कॉपी हो गया, लेकिन इतिहास में सेव नहीं हुआ",
     flowHistoryNotSaved: "डिक्टेशन इतिहास में सेव नहीं हुआ",

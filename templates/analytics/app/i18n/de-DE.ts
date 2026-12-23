@@ -469,6 +469,8 @@ export default {
       "Dieses Dashboard ist leer. Sag dem KI-Assistenten, welche Diagramme und Daten du hier sehen möchtest, zum Beispiel „Zeige mir Registrierungen nach Attributionsquelle in den letzten 90 Tagen“, und er füllt dieses Dashboard für dich.",
     editSqlQuery: "SQL-Abfrage bearbeiten",
     chartUnavailable: "Diagramm nicht verfügbar",
+    invalidPanelSql:
+      "Das SQL dieses Panels ist für die ausgewählte Datenquelle ungültig. Prüfen Sie die Spaltentypen und unterstützten Funktionen.",
     failedToDecodePanel: "Panel konnte nicht dekodiert werden",
     untitledAnalysis: "Unbenannte Analyse",
     untitledDashboard: "Unbenanntes Dashboard",
@@ -1480,6 +1482,10 @@ export default {
     promoteCustomBlockMessage:
       "Den benutzerdefinierten Block „{{title}}“ in wiederverwendbaren nativen Analytics-App-Code überführen.",
     fullScreen: "Vollbild",
+    viewData: "Daten anzeigen",
+    panelViewLabel: "Panelansicht",
+    chartView: "Diagramm",
+    dataView: "Daten",
     refresh: "Aktualisieren",
     refreshing: "Wird aktualisiert...",
     updating: "Wird aktualisiert",
@@ -1514,6 +1520,10 @@ export default {
     exportingToGoogleSheets: "Export nach Google Sheets...",
     googleSheetsExported: "Nach Google Sheets exportiert",
     openGoogleSheet: "Tabelle öffnen",
+    googleSheetsConnectRequired:
+      "Verbinde Google Sheets, um dieses Panel zu exportieren.",
+    googleSheetsReconnectRequired:
+      "Verbinde Google Sheets erneut, um dieses Panel zu exportieren.",
     googleSheetsExportFailed:
       "Export nach Google Sheets fehlgeschlagen: {{message}}",
     viewSql: "SQL anzeigen",

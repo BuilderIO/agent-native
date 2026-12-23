@@ -1,0 +1,39 @@
+---
+title: "Mod CLI"
+description: "Usa la línea de comandos para descargar una aplicación de código abierto, aplicar un mod y ejecutar tu propia copia."
+---
+
+# Mod CLI
+
+Las [habilidades](/docs/skills/) usan esta CLI por ti. Úsala directamente en scripts o cuando quieras ejecutar cada paso.
+
+## Configura la CLI {#setup}
+
+Node.js ≥ 22.18 · Git · T3 Code (Node.js 26.14.0, pnpm 12.26.0) · OpenCode (Bun 1.4.4)
+
+```bash
+npx an-mod@latest t3-code simple-sidebar
+```
+
+Usa `--plan` para revisar los cambios, `--dir <parent>` para elegir la carpeta principal y `--foreground` para esperar a que se cierre la aplicación.
+
+## Prueba Paste table {#paste-table}
+
+Excalidraw · Node.js 22.18+ (22.x) · Yarn Classic 1.22.22
+
+Revisa el [código fuente de Excalidraw](https://github.com/excalidraw/excalidraw) antes de ejecutar sus scripts.
+
+```bash
+npx an-mod install excalidraw
+npx an-mod find "paste table"
+npx an-mod add excalidraw-paste-table --plan
+```
+
+Comprueba el destino, los archivos y la base en el plan. Cuando coincidan con lo que deseas, aplica el parche y abre el resultado.
+
+```bash
+npx an-mod add excalidraw-paste-table
+npx an-mod open excalidraw
+```
+
+Copia dos filas de celdas, pégalas en el lienzo y elige **Table**. Edita una celda para comprobar que la tabla funciona. Para deshacer el último cambio, ejecuta `npx an-mod rollback --repo excalidraw`.

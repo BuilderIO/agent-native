@@ -1,3 +1,4 @@
+import { AgentConnectionRequiredError } from "@agent-native/core/action";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -262,6 +263,63 @@ describe("export-dashboard-panel-to-google-sheet", () => {
       }),
     ).rejects.toThrow("Connect your BigQuery account");
     expect(mocks.exportDashboardPanelToGoogleSheet).not.toHaveBeenCalled();
+  });
+
+  it("tells the UI to connect Google Sheets when the user has no Sheets connection", async () => {
+    mocks.exportDashboardPanelToGoogleSheet.mockRejectedValue(
+      new AgentConnectionRequiredError(
+        "google_sheets requires an available workspace connection.",
+        { provider: "google_sheets", reason: "connect" },
+      ),
+    );
+
+    await expect(
+      exportDashboardPanelToGoogleSheet.run({
+        dashboardId: "dashboard-1",
+        panelId: "table-1",
+      }),
+    ).rejects.toMatchObject({
+      errorCode: "google_sheets_not_connected",
+      statusCode: 409,
+      details: { reason: "connect" },
+    });
+  });
+
+  it("tells the UI to reconnect Google Sheets when its authorization lapsed", async () => {
+    mocks.exportDashboardPanelToGoogleSheet.mockRejectedValue(
+      new AgentConnectionRequiredError(
+        "Google Sheets needs to be reconnected.",
+        {
+          provider: "google_sheets",
+          reason: "reauthorize",
+        },
+      ),
+    );
+
+    await expect(
+      exportDashboardPanelToGoogleSheet.run({
+        dashboardId: "dashboard-1",
+        panelId: "table-1",
+      }),
+    ).rejects.toMatchObject({
+      errorCode: "google_sheets_not_connected",
+      message: expect.stringContaining("reconnected"),
+      details: { reason: "reauthorize" },
+    });
+  });
+
+  it("leaves another provider's connection error unchanged", async () => {
+    const error = new AgentConnectionRequiredError("Connect BigQuery.", {
+      provider: "bigquery",
+    });
+    mocks.exportDashboardPanelToGoogleSheet.mockRejectedValue(error);
+
+    await expect(
+      exportDashboardPanelToGoogleSheet.run({
+        dashboardId: "dashboard-1",
+        panelId: "table-1",
+      }),
+    ).rejects.toBe(error);
   });
 
   it("requires approval and keeps arbitrary provider writes out of extensions", () => {

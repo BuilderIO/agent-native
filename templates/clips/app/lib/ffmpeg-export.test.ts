@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 let lastExecArgs: string[] = [];
 let ffmpegExitCode = 0;
+let ffmpegProgressValues = [0.42];
 let readFileCount = 0;
 let deletedFiles: string[] = [];
 let deleteFileFailure: Error | null = null;
@@ -31,7 +32,9 @@ class FakeFfmpeg {
     if (hangExec) return new Promise<number>(() => {});
     this.handlers.get("log")?.({ message: "frame=12 fps=30" });
     // ffmpeg.wasm's ratio follows the first input; `time` is the output clock.
-    this.handlers.get("progress")?.({ progress: 0.9, time: 3_500_000 });
+    for (const progress of ffmpegProgressValues) {
+      this.handlers.get("progress")?.({ progress,...(ffmpegProgressValues.length===1?{time:3_500_000}:{}) });
+    }
     return ffmpegExitCode;
   }
 
@@ -69,6 +72,7 @@ const originalWindow = (globalThis as { window?: unknown }).window;
 afterEach(() => {
   lastExecArgs = [];
   ffmpegExitCode = 0;
+  ffmpegProgressValues = [0.42];
   readFileCount = 0;
   deletedFiles = [];
   deleteFileFailure = null;
@@ -254,6 +258,54 @@ describe("exportConcat", () => {
     expect(terminated).toBe(true);
   });
 
+  it("keeps variable-frame-rate timestamps instead of duplicating frames", async () => {
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: {},
+    });
+
+    await exportConcat([
+      { url: "/one.webm", width: 1280, height: 720,durationMs:1000 },
+      { url: "/two.webm", width: 1280, height: 720,durationMs:1000 },
+    ]);
+
+    const flag = lastExecArgs.indexOf("-fps_mode");
+    expect(flag).toBeGreaterThan(-1);
+    expect(lastExecArgs[flag + 1]).toBe("vfr");
+    expect(flag).toBeGreaterThan(lastExecArgs.indexOf("-filter_complex"));
+    expect(flag).toBeLessThan(lastExecArgs.indexOf("stitched.mp4"));
+    expect(lastExecArgs).not.toContain("-r");
+  });
+
+  it("reports invalid progress ratios as unavailable", async () => {
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: {},
+    });
+    ffmpegProgressValues = [
+      -0.42,
+      Number.NaN,
+      Number.POSITIVE_INFINITY,
+      1.7,
+      0.6,
+    ];
+    const updates: ExportProgress[] = [];
+
+    await exportConcat(
+      [
+        { url: "/one.webm", width: 1280, height: 720,durationMs:1000 },
+        { url: "/two.webm", width: 1280, height: 720,durationMs:1000 },
+      ],
+      (progress) => updates.push(progress),
+    );
+
+    expect(
+      updates
+        .filter((progress) => progress.stage === "encoding")
+        .map((progress) => progress.progress),
+    ).toEqual([null, null, null, null, 0.6]);
+  });
+
   it("uses supplied dimensions for fragmented MP4 sources", async () => {
     Object.defineProperty(globalThis, "window", {
       configurable: true,
@@ -303,8 +355,16 @@ describe("exportMp4 progress", () => {
     );
 
     expect(updates.some((progress) => progress.message)).toBe(true);
-    expect(updates.every((progress) => progress.progress >= 0)).toBe(true);
-    expect(updates.every((progress) => progress.progress <= 1)).toBe(true);
+    expect(
+      updates.every(
+        (progress) => progress.progress !== null && progress.progress >= 0,
+      ),
+    ).toBe(true);
+    expect(
+      updates.every(
+        (progress) => progress.progress !== null && progress.progress <= 1,
+      ),
+    ).toBe(true);
     expect(updates.find((progress) => progress.message)?.progress).toBe(0);
   });
 

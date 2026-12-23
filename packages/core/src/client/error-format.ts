@@ -14,6 +14,7 @@ import {
   isContextOverflowMessage,
   isProviderTokenRateLimitMessage,
   isRejectedRequestErrorCode,
+  isStudioLimitMessage,
   PROVIDER_TRANSIENT_REJECTION_ERROR_CODE,
 } from "../agent/engine/error-detail.js";
 import {
@@ -105,6 +106,8 @@ export const CHAT_CAPABILITY_UNAVAILABLE_MESSAGE =
   "We couldn't send your message right now. Please try again shortly.";
 export const CHAT_CAPABILITY_UNSUPPORTED_MESSAGE =
   "This app can't safely retry your saved prompt yet. Update the app, then try again.";
+export const CREDENTIAL_STORE_LOOKUP_FAILED_MESSAGE =
+  "Could not read your saved connections. Reconnect the connection if the issue continues.";
 const ATTACHMENT_REJECTION_PATTERN =
   /\b(?:file_url|image_url|file_data|input_file|media_type|mime\s?type|image\.source|document\s+block)\b/i;
 
@@ -158,15 +161,9 @@ export interface NormalizedChatError {
   details?: string;
 }
 
-// A 429 body can arrive coded as plain `rate_limited` (the status fallback),
-// so the Studio cap is recognised by its server-authored text as well.
-const STUDIO_LIMIT_PATTERN =
-  /^(Daily credit limit reached\.|This workspace's monthly credit limit is reached\.)/;
-
 function isServerChosenVisitorMessage(text: string): boolean {
   return (
-    text === GATEWAY_UNAVAILABLE_VISITOR_MESSAGE ||
-    STUDIO_LIMIT_PATTERN.test(text)
+    text === GATEWAY_UNAVAILABLE_VISITOR_MESSAGE || isStudioLimitMessage(text)
   );
 }
 
@@ -201,6 +198,10 @@ const KNOWN_CHAT_ERROR_KEYS = new Map<string, string>([
   [
     CHAT_CAPABILITY_UNSUPPORTED_MESSAGE,
     "agentChat.errorMessages.capabilityUnsupported",
+  ],
+  [
+    CREDENTIAL_STORE_LOOKUP_FAILED_MESSAGE,
+    "agentChat.errorMessages.credentialStoreLookupFailed",
   ],
   [
     "No LLM provider is connected. Open this app's Manage agent > LLM, then use Builder.io or add a provider key.",
@@ -479,6 +480,14 @@ export function normalizeChatError(
     return {
       message: PRIVATE_WRITE_TOOL_OUTCOME_UNKNOWN_MESSAGE,
       ...(text !== PRIVATE_WRITE_TOOL_OUTCOME_UNKNOWN_MESSAGE
+        ? { details: text }
+        : {}),
+    };
+  }
+  if (code === "credential_store_lookup_failed") {
+    return {
+      message: CREDENTIAL_STORE_LOOKUP_FAILED_MESSAGE,
+      ...(text !== CREDENTIAL_STORE_LOOKUP_FAILED_MESSAGE
         ? { details: text }
         : {}),
     };

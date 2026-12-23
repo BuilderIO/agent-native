@@ -92,7 +92,7 @@ export function deriveGroundingActionNames(
   actions: Record<string, { readonly grounding?: boolean }>,
 ): string[] {
   return Object.entries(actions)
-    .filter(([, entry]) => entry.grounding === true)
+    .filter(([, action]) => action.grounding === true)
     .map(([name]) => name);
 }
 
@@ -100,14 +100,9 @@ export function registerGroundingActions(names: Iterable<string>): void {
   groundingActionNames = new Set(
     [...names].map((name) => normalizeActionToolName(name)),
   );
-  // An empty set is never a real deployment: it means the installed core build
-  // predates `grounding` and dropped it from every definition. Registration
-  // runs at plugin module scope, so throwing here would take the whole server
-  // down for a response-guard heuristic; the failure is raised at first use
-  // instead, where it costs one turn.
   if (groundingActionNames.size === 0) {
     console.error(
-      "[analytics] no loaded action entry declares grounding: true, so the response guard is unusable",
+      "[analytics] no action grounding metadata was found; the response guard will fail closed on data turns",
     );
   }
 }
@@ -119,7 +114,9 @@ function isGroundingActionName(name: string): boolean {
     );
   }
   if (groundingActionNames.size === 0) {
-    throw new Error("no loaded action entry declares grounding: true");
+    throw new Error(
+      "no action grounding metadata was found; the Analytics response guard cannot verify a data query",
+    );
   }
   return groundingActionNames.has(normalizeActionToolName(name));
 }
