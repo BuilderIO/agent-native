@@ -2333,8 +2333,9 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence: "We haven’t finished timing VS Code (OSS) yet.",
-        status: "Not tested",
+        sentence:
+          "We stopped before timing VS Code (OSS) because macOS showed a prompt we couldn’t identify after we started Agent-Native, the app it runs in.",
+        status: "Can't test yet",
       },
       "User feedback": {
         sentence:
@@ -2636,8 +2637,9 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence: "We haven’t finished timing VS Code (OSS) yet.",
-        status: "Not tested",
+        sentence:
+          "We stopped before timing VS Code (OSS) because macOS showed a prompt we couldn’t identify after we started Agent-Native, the app it runs in.",
+        status: "Can't test yet",
       },
       "User feedback": {
         sentence:
