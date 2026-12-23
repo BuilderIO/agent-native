@@ -208,7 +208,7 @@ const omegaNebula: FileView = {
     },
     {
       editor: "PhotoCraft",
-      label: "PhotoCraft for Mac",
+      label: "PhotoCraft for Mac", // i18n-ignore: English editorial edition only.
       src: "/store-preview/samples/psd/m17-pc-off.webp",
     },
   ],
