@@ -297,7 +297,7 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     expect(listed.find((row) => row.app === app)).toEqual({
       rank: "—",
       app,
-      score: "File test in progress",
+      score: "Waiting for a file grade",
     });
     expect(chart(view)).not.toContain(app);
     // Its feedback grade is held back, so no reader hears that it has none.
@@ -471,7 +471,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(find("GridCraft")).toEqual({
     rank: "—",
     app: "GridCraft",
-    score: "File test in progress",
+    score: "Waiting for a file grade",
   });
   const ranks = ranking(view).map(({ rank }) => rank);
   expect(ranks.slice(ranks.indexOf("—")).every((rank) => rank === "—")).toBe(

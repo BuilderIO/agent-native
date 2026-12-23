@@ -723,7 +723,7 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
   };
 }
 
-export const inTest = "File test in progress";
+export const inTest = "Waiting for a file grade";
 export function gradeText({
   reason,
   value,

@@ -26,7 +26,7 @@ export const gridcraft: AppGuide = {
     ],
     bad: [
       "**Deleting filtered rows can destroy data.** GridCraft’s makers say the hidden rows go too. Don’t delete rows while a filter is on.",
-      "**Saving needs some care.** One person couldn’t save a file even with Save As. The version in our Store does save XLSX.",
+      "**Saving needs some care.** One person couldn’t save a file even with Save As.",
       "**Keep team workbooks in Excel.** GridCraft can’t run Excel macros, refresh Power Query or let two people type in one file.",
     ],
   },
