@@ -159,7 +159,7 @@ export async function extractUploadText(
       const pdf = new PDFParse({ data: new Uint8Array(data) });
       try {
         const result = await pdf.getText();
-        return truncateExtractedText(result.text ?? "");
+        return truncateExtractedText(result.text);
       } finally {
         await pdf.destroy();
       }
