@@ -14,7 +14,7 @@ export const memos: AppGuide = {
   reason:
     "Memos suits people who write many short notes and want them on their own machine.",
   slides: [],
-  originalLead: "/store-preview/guides/apple-notes/notes-checklist-photo.png",
+  originalLead: "/store-preview/guides/apple-notes/notes-checklist-photo.webp",
   verdict: {
     intro:
       "Memos is a stream of short notes. It’s free, but the full version runs on a computer or server that you look after.",

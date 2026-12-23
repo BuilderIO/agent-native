@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { cleanup, fireEvent, render, within } from "@testing-library/react";
 import { afterEach, expect, it } from "vitest";
 
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import {
   fileTableMarkdown,
   galleryMarkdown,
@@ -10,8 +12,30 @@ import {
 import { omnigraffle } from "./guides/originals/omnigraffle";
 import { Credits, FileCompatibility } from "./store-guide-parts";
 import { InterfaceGallery } from "./store-interface-gallery";
+import { PictureCredit } from "./store-picture-credit";
 
 afterEach(cleanup);
+
+it("keeps the maker link with a translated picture label", async () => {
+  const messages = await loadDocsMessages("fr-FR");
+  if (!messages) throw new Error("Missing French messages");
+  const view = render(
+    <AgentNativeI18nProvider
+      catalog={docsI18nCatalog}
+      initialLocale="fr-FR"
+      initialMessages={messages}
+      persistPreference={false}
+    >
+      <PictureCredit src="/store-preview/guides/conductor/t3-phone.webp" />
+    </AgentNativeI18nProvider>,
+  );
+  expect(view.container.textContent).toBe(
+    messages.templateLanding.assets.imageCredits + " · T3 Tools",
+  );
+  expect(
+    view.getByRole("link", { name: "T3 Tools" }).getAttribute("href"),
+  ).toBe("https://github.com/pingdotgg/t3code");
+});
 
 it("links each credited work and its license", () => {
   const view = render(

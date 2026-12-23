@@ -15,9 +15,10 @@ function illustration(maker: string, href: string, ...pictures: string[]) {
   for (const picture of pictures)
     credits.set(picture, { prefix: "Illustration: ", maker, href });
 }
+export const picturePrefix = "Picture: ";
 function credit(maker: string, href: string, ...pictures: string[]) {
   for (const picture of pictures)
-    credits.set(picture, { prefix: "Picture: ", maker, href });
+    credits.set(picture, { prefix: picturePrefix, maker, href });
 }
 
 credit(
@@ -294,7 +295,7 @@ credit(
   "/store-preview/guides/opencode-review/opencode-changes.webp",
 );
 
-credits.set("/store-preview/guides/pixelmator/butterfly-pixelmator.png", {
+credits.set("/store-preview/guides/pixelmator/butterfly-pixelmator.webp", {
   prefix: "Photo: ",
   maker: "Wilfredo Rodríguez (CC0)",
   href: "https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg",
@@ -320,6 +321,7 @@ credit(
   "T3 Tools",
   "https://github.com/pingdotgg/t3code",
   "/store-preview/guides/conductor/t3-phone.webp",
+  "/store-preview/guides/t3-review/t3-commit.webp",
 );
 credit(
   "MailCraft contributors",
@@ -366,7 +368,7 @@ for (const picture of Object.values(publisherScreens)) {
   }
 }
 
-for (const file of ["notes-checklist-photo.png", "notes-tags-photo.png"]) {
+for (const file of ["notes-checklist-photo.webp", "notes-tags-photo.webp"]) {
   credits.set("/store-preview/guides/apple-notes/" + file, {
     prefix: "Photo: ",
     maker: "Carol M. Highsmith Archive, Library of Congress",

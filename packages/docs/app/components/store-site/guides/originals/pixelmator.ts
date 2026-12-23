@@ -45,7 +45,7 @@ export const pixelmator: OriginalGuide = {
       height: 1250,
     },
     {
-      src: "/store-preview/guides/pixelmator/butterfly-pixelmator.png",
+      src: "/store-preview/guides/pixelmator/butterfly-pixelmator.webp",
       alt: "A butterfly photo in Pixelmator Pro 5.0 with Hue, Saturation and Vibrance controls open on the right",
       caption:
         "In Pixelmator Pro 5.0 from Apple Creator Studio, you can adjust hue, saturation and vibrance beside the photo. All three sliders are at zero here.",

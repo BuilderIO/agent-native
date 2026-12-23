@@ -11,7 +11,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
       "Apple Notes is the notes app that comes with every Mac, iPhone and iPad.",
     slides: [
       {
-        src: "/store-preview/guides/apple-notes/notes-checklist-photo.png",
+        src: "/store-preview/guides/apple-notes/notes-checklist-photo.webp",
         width: 2032,
         height: 1072,
         alt: "Apple Notes on a Mac showing a checklist with two items ticked above a lighthouse photo",
@@ -19,7 +19,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
           "Our weekend checklist in Apple Notes on a Mac, with a photo below the list.",
       },
       {
-        src: "/store-preview/guides/apple-notes/notes-tags-photo.png",
+        src: "/store-preview/guides/apple-notes/notes-tags-photo.webp",
         width: 2032,
         height: 1072,
         alt: "Apple Notes with #coast and #packing selected and two matching notes, Friday at the shore and Saturday picnic",
