@@ -143,25 +143,28 @@ describe("docs agent web generation", () => {
     expect(index).toContain(
       "Development · A · 100/100 (a release in 12 of 12 months)",
     );
-    // Every page with a photo editor’s file grade says what the files are.
-    const filesNote = "22 small sample files from an open-source test set.";
+    // oracle-change: Both photo editors have a template count without a letter. Every page with it says what the files are.
+    const filesNote =
+      "Based on 19 free Photoshop templates from two design sites";
+    const counts = { PhotoCraft: 16, Compositor: 10 };
     for (const page of [
       index,
       byPath.get("/apps/alternatives/photoshop/")?.markdown,
     ])
-      expect(page).toContain(
-        "PhotoCraft and Compositor: graded on " + filesNote,
-      );
+      for (const [app, count] of Object.entries(counts))
+        expect(page).toMatch(
+          new RegExp(app + "[^:\\n]*: " + count + " of 19 templates"),
+        );
     for (const editor of ["photocraft", "compositor"]) {
       const review = byPath.get("/apps/reviews/" + editor + "/")?.markdown;
-      expect(review).toContain("\n\nGraded on " + filesNote);
+      expect(review).toContain(filesNote);
       // oracle-change: No photo editor has a speed grade, so neither review shows a time.
       expect(review).not.toContain("Open a 340 MB PSD");
       // oracle-change: Both editors have fewer than six full months, so Development drops out of Overall.
       expect(review).toContain(
         editor === "photocraft"
-          ? "- Overall · C · 73.9/100"
-          : "- Overall · D · 39.6/100",
+          ? "- Overall · 72.2/100 so far"
+          : "- Overall · 38.9/100 so far",
       );
     }
     const pilot = "/apps/alternatives/conductor/";

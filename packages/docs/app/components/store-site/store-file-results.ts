@@ -1,12 +1,6 @@
 import catalog from "../../../scripts/store-evidence/editors/catalog/results.json";
 import fileGrades from "../../../scripts/store-evidence/file-grades.json";
 import {
-  compositorPsdGrade,
-  compositorPsdDetail,
-  psdGrade,
-  psdNote,
-} from "./store-file-fidelity";
-import {
   defaults,
   type FileResult,
   fitScore,
@@ -24,27 +18,8 @@ export const extensionResult = {
   total: extensionMatches.length,
   label: "Extension IDs on Open VSX", // i18n-ignore: English benchmark edition.
 };
-const psdLabel =
-  "Sample PSDs that looked right in the app and again in Photoshop"; // i18n-ignore: English benchmark edition.
 const results = new Map<string, FileResult>([
   ["VS Code (OSS)", extensionResult],
-  [
-    "PhotoCraft",
-    {
-      ...psdGrade,
-      label: psdLabel,
-      note: psdNote,
-    },
-  ],
-  [
-    "Compositor",
-    {
-      ...compositorPsdGrade,
-      label: psdLabel,
-      detail: compositorPsdDetail,
-      note: psdNote,
-    },
-  ],
 ]);
 
 type FileResults = Partial<
@@ -102,8 +77,6 @@ export const fileResult = (app: string) =>
 export function guideScore(row: RankingRows[number]) {
   const compatibility =
     fileGrade(row.slug, row.app) ??
-    (["photoshop", "vs-code"].includes(row.slug)
-      ? results.get(row.app)
-      : undefined);
+    (row.slug === "vs-code" ? results.get(row.app) : undefined);
   return fitScore({ ...row, compatibility }, defaults);
 }

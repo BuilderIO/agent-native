@@ -1963,7 +1963,7 @@ export const gradeReasons: Partial<
     PhotoCraft: {
       Development: {
         sentence:
-          "PhotoCraft first came out in October 2026. PhotoCraft’s overall grade went from a B to a C because we now wait until an app has been out for six full months before we grade its development. The app itself didn’t get worse.",
+          "PhotoCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
       Performance: {

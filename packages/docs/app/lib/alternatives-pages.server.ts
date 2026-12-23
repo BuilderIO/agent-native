@@ -64,6 +64,7 @@ import {
 import {
   compositorPsdDetail,
   psdNote,
+  templateMethod,
 } from "../components/store-site/store-file-fidelity";
 import { guideScore } from "../components/store-site/store-file-results";
 import {
@@ -120,7 +121,8 @@ const compatibility: Partial<Record<string, string>> = {
     compositorPsdDetail +
     " " +
     psdNote +
-    " All 26 files saved by PhotoCraft reopened in Photoshop. The edit was only an empty layer, so this doesn’t test changing a mask, text or a filter.",
+    " All 26 files saved by PhotoCraft reopened in Photoshop. The edit was only an empty layer, so this doesn’t test changing a mask, text or a filter. " +
+    templateMethod,
 };
 
 function performance(slug: string, names: readonly string[], trial?: Trial) {
