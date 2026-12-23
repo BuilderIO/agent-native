@@ -507,12 +507,18 @@ export default defineAction({
         viewerMessage: copy.blocked
           ? viewerMessage(copy.state === "preparing" ? "preparing" : "failed")
           : null,
-        videoFormat: copy.ready ? "mp4" : rec.videoFormat,
-        videoSizeBytes: copy.ready ? null : (rec.videoSizeBytes ?? null),
-        // The version of the stored bytes. A redaction burn or a screenshot
-        // edit replaces the file behind a URL that stays the same, so without
-        // this the browser keeps showing the copy it already has.
-        mediaUpdatedAt: copy.ready?.revision ?? rec.mediaUpdatedAt ?? null,
+        // A stable playback URL needs the version of the file actually served.
+        ...(copy.ready
+          ? {
+              videoFormat: "mp4",
+              videoSizeBytes: null,
+              mediaUpdatedAt: copy.ready.revision,
+            }
+          : {
+              videoFormat: rec.videoFormat,
+              videoSizeBytes: rec.videoSizeBytes ?? null,
+              mediaUpdatedAt: rec.mediaUpdatedAt ?? null,
+            }),
         width: rec.width,
         height: rec.height,
         captureMetadata: safeJsonObject(rec.captureMetadataJson),

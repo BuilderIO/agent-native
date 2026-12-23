@@ -1259,31 +1259,39 @@ export default function ShareRoute() {
     );
   }
 
-  if (dataQ.data?.status === 409 && dataQ.data.data?.viewerCopy) {
-    const preparing = dataQ.data.data.viewerCopy === "preparing";
-    return (
-      <EndState
-        title={t(
-          preparing ? "sharePage.preparingCopy" : "sharePage.failedCopy",
-        )}
-        message={t(
-          preparing
-            ? "sharePage.preparingCopyMessage"
-            : "sharePage.failedCopyMessage",
-        )}
-        homeHref={homeHref}
-      />
-    );
-  }
-
-  if (dataQ.data?.status === 409 && dataQ.data.data?.redactionPending) {
+  if (
+    dataQ.data?.status === 409 &&
+    (dataQ.data.data?.viewerCopy || dataQ.data.data?.redactionPending)
+  ) {
+    const { viewerCopy, redactionPending } = dataQ.data.data;
+    const preparing = viewerCopy === "preparing";
     return (
       <>
         {agentDiscovery}
         <EndState
-          icon={<IconLock className="h-5 w-5" aria-hidden="true" />}
-          title={t("sharePage.beingEdited")}
-          message={t("sharePage.beingEditedMessage")}
+          icon={
+            redactionPending ? (
+              <IconLock className="h-5 w-5" aria-hidden="true" />
+            ) : undefined
+          }
+          title={
+            redactionPending
+              ? t("sharePage.beingEdited")
+              : t(
+                  preparing
+                    ? "sharePage.preparingCopy"
+                    : "sharePage.failedCopy",
+                )
+          }
+          message={
+            redactionPending
+              ? t("sharePage.beingEditedMessage")
+              : t(
+                  preparing
+                    ? "sharePage.preparingCopyMessage"
+                    : "sharePage.failedCopyMessage",
+                )
+          }
           homeHref={homeHref}
         />
       </>

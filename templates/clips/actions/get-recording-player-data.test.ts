@@ -429,11 +429,15 @@ describe("get-recording-player-data view count", () => {
           status: "ready",
           videoUrl: "/api/video/rec-1",
           durationMs: 3000,
+          mediaUpdatedAt: "source-version",
           editsJson,
         },
       });
       const result = await action.run({ recordingId: "rec-1" });
       expect(result.recording.durationMs).toBe(role === "viewer" ? 2000 : 3000);
+      expect(result.recording.mediaUpdatedAt).toBe(
+        role === "viewer" ? "new" : "source-version",
+      );
       expect(result.recording.editsJson).toBe(
         role === "viewer" ? "{}" : editsJson,
       );
@@ -528,6 +532,7 @@ describe("get-recording-player-data view count", () => {
         password: null,
         expiresAt: null,
         imageUrl: "https://cdn.example.com/burned.png",
+        mediaUpdatedAt: "burned-version",
         editsJson: JSON.stringify({
           burnInProgress: {
             staleUrls: ["https://cdn.example.com/original.png"],
@@ -547,6 +552,7 @@ describe("get-recording-player-data view count", () => {
 
     const result = await action.run({ recordingId: "rec-1" });
 
+    expect(result.recording.mediaUpdatedAt).toBe("burned-version");
     expect(JSON.stringify(result)).not.toContain("original.png");
   });
 
