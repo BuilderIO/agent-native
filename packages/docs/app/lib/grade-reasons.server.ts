@@ -2625,16 +2625,6 @@ export const gradeReasons: Partial<
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
       },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "Word has no features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
@@ -3969,16 +3959,6 @@ export const gradeReasons: Partial<
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
       },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "Word has no features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
@@ -4742,16 +4722,6 @@ export const gradeReasons: Partial<
       Development: {
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
-      },
-      Features: {
-        sentence:
-          "We couldn't confirm enough of its features to give a fair grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "Word has no features grade, and an app needs one to get an Overall score.",
-        status: "Can't test yet",
       },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
