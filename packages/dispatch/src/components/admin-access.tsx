@@ -29,16 +29,25 @@ export function useDispatchAdminAccess(): DispatchAdminAccess {
     org && !orgAdmin ? dispatchAccessDescriptor.appId : undefined,
   );
 
-  if (orgQuery.error) return { status: "error", error: orgQuery.error };
+  // React Query keeps data when a background refetch fails; an admin already
+  // confirmed by cached data must not be unmounted mid-edit.
+  if (orgAdmin || (org && appAccess.can("administer"))) {
+    return { status: "admin" };
+  }
+  if (!org && orgQuery.error) return { status: "error", error: orgQuery.error };
   if (orgQuery.isLoading) return { status: "loading" };
-  if (orgAdmin) return { status: "admin" };
   if (!org) return { status: "member" };
   if (appAccess.error) return { status: "error", error: appAccess.error };
   if (appAccess.isLoading) return { status: "loading" };
-  return appAccess.can("administer")
-    ? { status: "admin" }
-    : { status: "member" };
+  return { status: "member" };
 }
+
+/** The queries `useDispatchAdminAccess` reads, and nothing else. */
+const ADMIN_ACCESS_QUERY_KEYS = [
+  ["org-me"],
+  ["org-app-roles"],
+  ["action", "list-app-permissions"],
+] as const;
 
 export function DispatchAdminGate({
   title,
@@ -71,7 +80,13 @@ function AdminAccessError({ error }: { error: unknown }) {
   return (
     <ActionQueryError
       error={error}
-      onRetry={() => void queryClient.invalidateQueries()}
+      onRetry={() =>
+        Promise.all(
+          ADMIN_ACCESS_QUERY_KEYS.map((queryKey) =>
+            queryClient.invalidateQueries({ queryKey }),
+          ),
+        )
+      }
     />
   );
 }
@@ -88,7 +103,8 @@ function AdminAccessRestricted() {
       </h3>
       <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
         {t("dispatch.pages.adminAccessRequiredDescription", {
-          defaultValue: "Only workspace owners and admins can open this page.",
+          defaultValue:
+            "Only workspace admins and Dispatch admins can open this page.",
         })}
       </p>
     </div>

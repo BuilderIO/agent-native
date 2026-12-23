@@ -10,7 +10,7 @@ export default {
       ...messages.dispatch.pages,
       adminAccessRequired: "Administratorzugriff erforderlich",
       adminAccessRequiredDescription:
-        "Nur Inhaber und Administratoren des Arbeitsbereichs können diese Seite öffnen.",
+        "Nur Administratoren des Arbeitsbereichs und Dispatch-Administratoren können diese Seite öffnen.",
       workspaceMetricsAdminOnly:
         "Nur Inhaber und Administratoren des Arbeitsbereichs können die Nutzung des Arbeitsbereichs sehen.",
       suggestionCreateAppOperation: "App in diesem Arbeitsbereich erstellen",

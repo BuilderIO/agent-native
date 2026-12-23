@@ -485,7 +485,7 @@ const messages = {
       ...chatFirstPageTranslations["zh-TW"],
       adminAccessRequired: "需要管理員權限",
       adminAccessRequiredDescription:
-        "只有工作區擁有者和管理員可以開啟此頁面。",
+        "只有工作區管理員和 Dispatch 管理員可以開啟此頁面。",
       workspaceMetricsAdminOnly: "只有工作區擁有者和管理員可以檢視工作區用量。",
       suggestionCreateAppOperation: "在此工作區建立應用程式",
       suggestionCustomizeOperation: "自訂",

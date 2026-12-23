@@ -10,7 +10,7 @@ export default {
       ...messages.dispatch.pages,
       adminAccessRequired: "管理者権限が必要です",
       adminAccessRequiredDescription:
-        "このページを開けるのはワークスペースのオーナーと管理者のみです。",
+        "このページを開けるのはワークスペース管理者と Dispatch 管理者のみです。",
       workspaceMetricsAdminOnly:
         "ワークスペースの使用状況を表示できるのはワークスペースのオーナーと管理者のみです。",
       suggestionCreateAppOperation: "このワークスペースにアプリを作成",

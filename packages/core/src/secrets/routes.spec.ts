@@ -1382,6 +1382,53 @@ describe("secrets routes", () => {
     expect(result.some((r) => r.name === "REGISTERED_KEY")).toBe(false);
   });
 
+  it("lists only an organization member's own ad-hoc keys, never shared or Vault rows", async () => {
+    mockGetOrgContext.mockResolvedValue({
+      orgId: "org-qa",
+      email: "alice+qa@example.com",
+      role: "member",
+    });
+    const row = (
+      key: string,
+      scope: string,
+      scopeId: string,
+      last4: string,
+    ) => ({
+      key,
+      scope,
+      scopeId,
+      last4,
+      description: "Synced from Dispatch vault: Google",
+      urlAllowlist: ["https://api.example.test"],
+      createdAt: 1,
+      updatedAt: 2,
+    });
+    mockListAppSecretsForScope.mockImplementation((scope: string) =>
+      Promise.resolve(
+        scope === "user"
+          ? [row("MY_TOKEN", "user", "alice+qa@example.com", "mine")]
+          : scope === "org"
+            ? [row("VAULT_SYNCED_KEY", "org", "org-qa", "1111")]
+            : [row("TEAM_TOKEN", "workspace", "org-qa", "2222")],
+      ),
+    );
+
+    const result = (await createAdHocSecretHandler()(
+      event("/", "GET"),
+    )) as Array<{ name: string }>;
+
+    expect(result.map((entry) => entry.name)).toEqual(["MY_TOKEN"]);
+    expect(JSON.stringify(result)).not.toMatch(/1111|2222/);
+    expect(mockListAppSecretsForScope).not.toHaveBeenCalledWith(
+      "org",
+      expect.anything(),
+    );
+    expect(mockListAppSecretsForScope).not.toHaveBeenCalledWith(
+      "workspace",
+      expect.anything(),
+    );
+  });
+
   it("keeps a row under the older Gemini name at the key's own scope out of the ad-hoc list", async () => {
     mockListRequiredSecrets.mockReturnValue([
       {

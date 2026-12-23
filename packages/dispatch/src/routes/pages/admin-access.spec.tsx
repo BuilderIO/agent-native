@@ -10,6 +10,8 @@ const state = vi.hoisted(() => ({
     role: string;
   } | null,
   orgLoading: false,
+  orgError: null as Error | null,
+  invalidateQueries: vi.fn(async () => undefined),
   canAdminister: false,
   appPermissionsLoading: false,
   queries: [] as Array<{ name: string; args: unknown }>,
@@ -29,7 +31,7 @@ vi.mock("@agent-native/core/client/org", () => ({
   useOrg: () => ({
     data: state.org,
     isLoading: state.orgLoading,
-    error: null,
+    error: state.orgError,
   }),
   useAppPermissions: (appId: string | undefined) => ({
     can: (permission: string) =>
@@ -55,6 +57,10 @@ vi.mock("@agent-native/core/client/hooks", () => ({
     return { data: [], isError: false, isLoading: false, refetch: vi.fn() };
   },
   useActionMutation: () => ({ mutate: vi.fn(), isPending: false }),
+}));
+
+vi.mock("@tanstack/react-query", () => ({
+  useQueryClient: () => ({ invalidateQueries: state.invalidateQueries }),
 }));
 
 vi.mock("@agent-native/core/client/agent-chat", () => ({
@@ -150,6 +156,8 @@ describe("Dispatch admin pages for organization members", () => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     state.org = { orgId: "org-a", role: "member" };
     state.orgLoading = false;
+    state.orgError = null;
+    state.invalidateQueries.mockClear();
     state.canAdminister = false;
     state.appPermissionsLoading = false;
     state.queries.length = 0;
@@ -214,6 +222,35 @@ describe("Dispatch admin pages for organization members", () => {
     ).not.toBeNull();
     expect(container.textContent).not.toContain("Approval policy");
     expect(container.textContent).not.toContain("Admin access required");
+  });
+
+  it("keeps an admin on the page when a background org refetch fails", () => {
+    state.org = { orgId: "org-a", role: "admin" };
+    state.orgError = new Error("org refetch failed");
+
+    render(<ApprovalsRoute />, "/admin/approvals");
+
+    expect(container.textContent).toContain("Approval policy");
+  });
+
+  it("shows an error with no cached org and retries only the access queries", () => {
+    state.org = null;
+    state.orgError = new Error("org unavailable");
+
+    render(<AuditRoute />, "/admin/audit");
+
+    expect(container.textContent).not.toContain("Admin access required");
+    expect(state.queries.map((query) => query.name)).not.toContain(
+      "list-dispatch-audit",
+    );
+    act(() => {
+      container.querySelector("button")?.click();
+    });
+    expect(state.invalidateQueries.mock.calls).toEqual([
+      [{ queryKey: ["org-me"] }],
+      [{ queryKey: ["org-app-roles"] }],
+      [{ queryKey: ["action", "list-app-permissions"] }],
+    ]);
   });
 
   it("hides admin-only pages from a member's admin navigation", () => {
