@@ -51,10 +51,10 @@ export const dbdiagramIo: GuideData = {
         id: "export-sql",
         name: "Export SQL",
         values: ["verified", "verified"],
-        note: "Both free plans include SQL export.",
+        note: "Both free plans include SQL export. drawDB’s PostgreSQL export code writes foreign keys for links between tables.",
         sources: [
           "https://dbdiagram.io/pricing",
-          "https://www.drawdb.app/pricing",
+          "https://github.com/drawdb-io/drawdb/blob/main/src/utils/exportSQL/postgres.js#L103-L139",
         ],
       },
       {
@@ -91,10 +91,10 @@ export const dbdiagramIo: GuideData = {
       {
         id: "auto-arrange",
         name: "Arrange tables for you",
-        values: ["verified", "verified"],
-        note: "The dbdiagram.io forum describes automatic layout. In drawDB, we used a layered layout to arrange linked tables.",
+        values: ["unknown", "verified"],
+        note: "In drawDB, we used a layered layout to arrange linked tables. We couldn’t verify automatic layout in dbdiagram.io.",
         sources: [
-          "https://community.dbdiagram.io/t/improvements-to-auto-arrange-feature/2551",
+          "",
           "https://github.com/drawdb-io/drawdb/blob/main/src/utils/autoArrange.js",
         ],
         tested: [1],
@@ -233,12 +233,9 @@ export const dbdiagramIo: GuideData = {
       {
         id: "self-host",
         name: "Run it on your own server",
-        values: ["missing", "verified"],
-        note: "People have asked for a self-hosted dbdiagram.io. drawDB runs with Docker, without its paid features.",
-        sources: [
-          "https://community.dbdiagram.io/t/feature-request-self-hosted-version/1506",
-          "https://www.drawdb.app/pricing",
-        ],
+        values: ["unknown", "verified"],
+        note: "You can run drawDB on your own server with Docker, without its paid features. We couldn’t verify whether dbdiagram.io offers that option.",
+        sources: ["", "https://www.drawdb.app/pricing"],
       },
       {
         id: "ai-chat",
@@ -263,7 +260,7 @@ export const dbdiagramIo: GuideData = {
     {
       name: "dbdiagram.io",
       love: "**People find dbdiagram.io’s text easy to pick up**, and like keeping it with their code.",
-      miss: "**The complaints vary.** They include having to sign in to export, trouble bringing in SQL, and tables that move after you’ve arranged them.",
+      miss: "**Export and layout.** One user reported needing to sign in to export. Another said the layout sometimes changed unexpectedly.",
       quotes: [
         {
           text: "I enjoyed learning dbml with dbdiagram.io.",
@@ -329,5 +326,5 @@ export const dbdiagramIo: GuideData = {
   takeaway:
     "**Switch to drawDB** if you design databases on your own, want SQL without signing up, or like to mix typing with clicking. It’s free, and your DBML comes with you.\n\n**Stay with dbdiagram.io** if you work on diagrams with a few colleagues, keep DBML files in VS Code, or publish documentation from the same text. For a small group, one paid account there can cost less than a drawDB seat for everyone.\n\nNot sure? Bring one real diagram into drawDB. You don’t need an account to find out.",
   method:
-    "We added tables to a made-up database in drawDB’s web editor without signing in. We also imported a PostgreSQL file and saved a diagram as a PNG. For dbdiagram.io, we used its documentation, pricing page and user reports.",
+    "We added tables to a made-up database in drawDB’s web editor without signing in. We also imported a PostgreSQL file and saved a diagram as a PNG. For dbdiagram.io, we used its documentation, pricing page and user reports. We couldn’t verify whether dbdiagram.io can arrange tables automatically or run on your own server. Those two answers could change its Features grade, so we left Features and Overall ungraded.",
 };

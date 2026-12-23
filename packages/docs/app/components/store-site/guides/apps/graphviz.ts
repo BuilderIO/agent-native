@@ -23,9 +23,9 @@ export const graphviz: AppGuide = {
     ],
     bad: [
       "**You can’t drag a label out of the way.** Graphviz documents a way to pin shapes in some layouts, but you have to type their coordinates.",
-      "**Flowcharts can be hard to follow.** In our flight delay plan, one line crossed a heading and others took long detours. If you need to move the lines yourself, try Excalidraw.",
+      "**Flowcharts can be hard to follow.** In our flight delay plan, one line crossed a heading and others took long detours.",
       "**Save a picture before you go offline.** The editor wouldn’t reload without a connection. It offers PNG and SVG, with no PDF option. Keep the DOT text for later edits.",
-      "**Try part of a large map first.** Two older reports describe large diagrams that wouldn’t draw in the browser.",
+      "**Try part of a large map first.** One person reported in 2022 that a large diagram failed in the web editor.",
     ],
   },
   window: {
@@ -175,13 +175,6 @@ export const graphviz: AppGuide = {
               width: 1154,
               height: 720,
             },
-            {
-              label: "Excalidraw",
-              src: "/store-preview/guides/graphviz-review/board-excalidraw.webp",
-              alt: "The same late flight plan laid out by hand in Excalidraw, in three colored rows",
-              width: 2880,
-              height: 1800,
-            },
           ],
         },
         {
@@ -191,7 +184,7 @@ export const graphviz: AppGuide = {
         },
         {
           text: [
-            "**Falls short:** You can’t pull one line out of the way, as you can in Excalidraw, or as OmniGraffle’s maker describes.",
+            "**Falls short:** You can’t drag a line away from a heading. Try another layout or change the DOT text.",
           ],
         },
       ],
@@ -315,8 +308,8 @@ export const graphviz: AppGuide = {
     ],
     [
       "What if my map is huge?",
-      "**Try part of it first.** Users reported large diagrams failing in the web editor in 2020 and 2022. One person also had trouble with the same diagram on the command line.",
-      "One of those reports",
+      "**Try part of it first.** One person reported in 2022 that a large diagram failed in the web editor.",
+      "The report from 2022",
       "https://github.com/dreampuf/GraphvizOnline/issues/30",
     ],
     [
@@ -357,7 +350,7 @@ export const graphviz: AppGuide = {
     {
       name: "Graphviz Online",
       love: "**Quick answers.** Paste in a list and see the picture, without thinking about where anything goes.",
-      miss: "**Support for large diagrams.** Two older reports describe large diagrams that wouldn’t draw in the browser.",
+      miss: "**Support for large diagrams.** One person reported in 2022 that a large diagram failed in the web editor.",
       quotes: [
         {
           text: "For those working with DOT I've always found it great to be able to copy-paste it right onto a webpage and see the results.",

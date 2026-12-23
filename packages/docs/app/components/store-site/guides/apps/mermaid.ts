@@ -79,15 +79,17 @@ export const mermaid: AppGuide = {
     swimlanes: "Mermaid Live Editor builds the lanes from your text.",
     sequence: "Sequence diagrams show who tells whom, in order.",
     timelines: "Lucidchart’s timeline tool needs a paid plan.",
+    "place-shapes":
+      "Mermaid’s grid layout lets you place a box by row and column in the text.",
     database:
       "In Mermaid Live Editor, type or paste the tables, keys and links.",
-    sql: "Lucidchart’s SQL leaves out the links between tables. Mermaid Live Editor doesn’t write SQL.",
+    sql: "Lucidchart’s help says its SQL export leaves out the links between tables. Mermaid Live Editor draws a diagram from text.",
     spreadsheet:
       "Lucidchart brings the data in once. Keeping it up to date needs the Enterprise plan.",
     icons:
       "Lucidchart’s premium shape sets need a paid plan. In Mermaid Live Editor, you type an icon’s name, such as fa:plane.",
     templates:
-      "Lucidchart’s premium templates need a paid plan. Mermaid Live Editor has a sample of each diagram type.",
+      "Lucidchart’s premium templates need a paid plan. Mermaid Live Editor offers sample diagrams.",
     "keep-many":
       "Lucidchart’s free plan lets you edit three diagrams. Mermaid Live Editor keeps a history in your browser.",
     together: "In Mermaid Live Editor, a link opens a copy.",
@@ -99,14 +101,17 @@ export const mermaid: AppGuide = {
     history:
       "Lucidchart needs the Team plan. Mermaid Live Editor keeps a history in your browser.",
     offline:
-      "In Lucidchart, open the diagram before you lose the connection and keep the tab open. Mermaid Live Editor needs a copy running on your computer.",
+      "In Lucidchart, open the diagram before you lose the connection and keep the tab open. To work offline in Mermaid Live Editor, run a local copy.",
     phone:
-      "Both editors open in a phone’s browser. Lucidchart’s iPhone and iPad app needs the Team plan.",
+      "Lucidchart’s iPhone and iPad app needs the Team plan. We couldn’t verify mobile editing in Mermaid Live Editor.",
     confluence:
       "Lucidchart needs the Team plan. Mermaid’s makers have a separate Confluence app that asks for an account.",
     "open-source": "Mermaid Live Editor uses the MIT license.",
   },
   method: [
+    [
+      "We couldn’t verify whether Lucidchart lets you draw without an account. That answer could change its Features grade, so we left Features and Overall ungraded.",
+    ],
     [
       "What we say about moving a Lucidchart diagram to Mermaid comes from Lucid’s own pages. One lists ",
       {
@@ -169,22 +174,10 @@ export const mermaid: AppGuide = {
               width: 2880,
               height: 1800,
             },
-            {
-              label: "The flight plan in Excalidraw with “swimlane-beta”",
-              src: "/store-preview/guides/mermaid-review/lanes-excalidraw.webp",
-              alt: "The flight delay plan in Excalidraw after changing the first word to swimlane-beta, with three lanes and hand-drawn lines",
-              width: 2880,
-              height: 1800,
-            },
           ],
         },
         {
           text: ["**Works well:** Add a step and Mermaid makes room for it."],
-        },
-        {
-          text: [
-            "**Falls short:** You can’t drag a single box in Mermaid Live Editor. To move the shapes by hand in Excalidraw, change “swimlane” to “swimlane-beta” before pasting the text. That worked for our flight plan.",
-          ],
         },
       ],
     },
@@ -216,7 +209,7 @@ export const mermaid: AppGuide = {
         },
         {
           text: [
-            "**Falls short:** It’s only a picture. Mermaid won’t write SQL or check your design, and drawDB does both.",
+            "**Falls short:** A Mermaid diagram shows how the tables connect. You still need to write the SQL to create them.",
           ],
         },
       ],

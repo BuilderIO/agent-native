@@ -20,7 +20,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
       ],
       bad: [
         "**Export may require an account.** One user reported having to sign in to export a diagram.",
-        "**Your careful arrangement can disappear.** People have reopened a diagram and found the tables moved, as recently as July 2026.",
+        "**Check the layout before presenting.** One user reported that dbdiagram.io sometimes moved their tables.",
         "**Grouping tables costs extra.** dbdiagram.io lists groups, sticky notes and colored headers under Personal Pro, at $8 a month paid yearly.",
       ],
       quotes: [
@@ -48,12 +48,6 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
           source: "Hacker News, 2023",
           url: "https://news.ycombinator.com/item?id=38528314",
         },
-        {
-          kind: "bad",
-          text: "My table layout settings resets to default almost every time I open browser with a page with opened diagram.",
-          source: "dbdiagram.io forum, 2026",
-          url: "https://community.dbdiagram.io/t/loosing-manually-arranged-layout-after-reopening-dbdiagram/5852",
-        },
       ],
       link: ["Visit dbdiagram.io", "https://dbdiagram.io/"],
       questions: [
@@ -69,16 +63,12 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         },
         {
           q: "Can dbdiagram.io draw a database I already have?",
-          a: "Yes. Import the SQL that creates your tables. dbdiagram.io also documents a VS Code extension that can connect to a database. If a large file won’t upload, try the command-line tool. That worked for one reader with 25,000 lines.",
+          a: "Yes. Import the SQL that creates your tables. dbdiagram.io also documents a VS Code extension that can connect to a database.",
           sources: [
             ["dbdiagram.io’s prices", "https://dbdiagram.io/pricing"],
             [
               "dbdiagram.io’s VS Code extension",
               "https://docs.dbdiagram.io/vs-code-extension",
-            ],
-            [
-              "A dbdiagram.io forum thread",
-              "https://community.dbdiagram.io/t/large-ddl-files/6111",
             ],
           ],
         },
