@@ -99,7 +99,7 @@ export const syncthing: AppGuide = {
   takeaway:
     "Switch if you have two or more computers of your own, one can stay on, and you’d rather not pay to store files you already own. **For that job it’s excellent.**\n\nStay with Dropbox if you send links to clients, open files on borrowed computers, or want rescue from mistakes without setting anything up.\n\nBefore you rely on it, turn on file versioning for every folder and set up a separate backup. Syncthing’s own makers say it isn’t a backup.",
   feedback:
-    "Syncthing’s grades cover features, user reports and development. There’s no overall grade yet, because we haven’t finished its file tests. We couldn’t compare its speed with Dropbox.",
+    "Syncthing’s grades cover features, user reports and development. We couldn’t compare its speed with Dropbox.",
   original: "dropbox",
   studies: {},
   method: [
