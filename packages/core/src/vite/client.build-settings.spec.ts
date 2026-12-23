@@ -37,6 +37,19 @@ describe("production build settings", () => {
     fs.writeFileSync("package.json", "{}");
     _ensureGuardedScaffold(directory);
     for (const key of [
+      "NETLIFY",
+      "NETLIFY_LOCAL",
+      "NETLIFY_CONTEXT",
+      "BUILD_ID",
+      "VERCEL",
+      "VERCEL_ENV",
+      "VERCEL_DEPLOYMENT_ID",
+      "RENDER",
+      "RENDER_SERVICE_ID",
+      "KOYEB_APP_ID",
+      "KOYEB_SERVICE_ID",
+      "CF_PAGES",
+      "CF_PAGES_URL",
       "DATABASE_URL",
       "NETLIFY_DATABASE_URL",
       "BETTER_AUTH_SECRET",
@@ -66,18 +79,37 @@ describe("production build settings", () => {
     vi.restoreAllMocks();
   });
 
-  it("fails every attempt when a new app lacks its database and sign-in settings", async () => {
-    const message = `[agent-native] Production build failed. Set BETTER_AUTH_SECRET, DATABASE_URL before deployment. ${optOut} ${docs}`;
-    await expect(buildApp()).rejects.toThrow(new Error(message));
-    await expect(buildApp()).rejects.toThrow(new Error(message));
-    expect(console.warn).not.toHaveBeenCalled();
-  });
+  it.each([
+    ["Netlify", { NETLIFY: "true", BUILD_ID: "build" }],
+    ["Vercel", { VERCEL: "1", VERCEL_DEPLOYMENT_ID: "deployment" }],
+    ["Render", { RENDER: "true" }],
+    ["Koyeb", { KOYEB_APP_ID: "app", KOYEB_SERVICE_ID: "service" }],
+  ])(
+    "fails every build on %s when a new app lacks required settings",
+    async (_host, env) => {
+      for (const [key, value] of Object.entries(env)) vi.stubEnv(key, value);
+      const message = `[agent-native] Production build failed. Set BETTER_AUTH_SECRET, DATABASE_URL before deployment. ${optOut} ${docs}`;
+      await expect(buildApp()).rejects.toThrow(new Error(message));
+      await expect(buildApp()).rejects.toThrow(new Error(message));
+      expect(console.warn).not.toHaveBeenCalled();
+    },
+  );
 
-  it("warns once across build passes after upgrading an existing app", async () => {
-    fs.writeFileSync(
-      "agent-native.json",
-      JSON.stringify({ doctor: { failOnBuild: true } }),
-    );
+  it.each([
+    ["a second local Netlify deploy", { NITRO_PRESET: "netlify" }],
+    ["GitHub Actions", { CI: "true", GITHUB_ACTIONS: "true", NETLIFY: "true" }],
+    ["Docker", { NODE_ENV: "production", NITRO_PRESET: "node" }],
+    ["Cloudflare", { CF_PAGES: "1", WORKERS_CI: "1" }],
+    ["Amplify", { AWS_APP_ID: "app", AWS_JOB_ID: "job" }],
+    [
+      "the Netlify CLI",
+      { NETLIFY: "true", NETLIFY_LOCAL: "true", BUILD_ID: "local" },
+    ],
+    ["a local Vercel build", { VERCEL: "1", VERCEL_ENV: "production" }],
+    ["the Render CLI", { RENDER_SERVICE_ID: "service" }],
+    ["a Koyeb app ID alone", { KOYEB_APP_ID: "app" }],
+  ])("warns once without host settings on %s", async (_host, env) => {
+    for (const [key, value] of Object.entries(env)) vi.stubEnv(key, value);
     await buildApp();
     await buildApp();
     expect(console.warn).toHaveBeenCalledExactlyOnceWith(
@@ -85,121 +117,194 @@ describe("production build settings", () => {
     );
   });
 
-  it("lets hosts provide settings at runtime, even before a strict retry", async () => {
-    vi.stubEnv("AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD", "false");
-    vi.stubEnv("DATABASE_URL", database);
-    await buildApp();
-    expect(console.warn).toHaveBeenCalledExactlyOnceWith(
-      `[agent-native] Warning. Set BETTER_AUTH_SECRET before deployment. ${docs}`,
-    );
-    vi.stubEnv("AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD", undefined);
-    await expect(buildApp()).rejects.toThrow(
-      `Set BETTER_AUTH_SECRET before deployment. ${optOut}`,
-    );
-  });
+  it.each([
+    [
+      "BETTER_AUTH_SECRET",
+      "fictional-example",
+      "BETTER_AUTH_SECRET is too short.",
+    ],
+    [
+      "AUTH_DISABLED",
+      "true",
+      "Authentication is disabled in production (AUTH_DISABLED).",
+    ],
+    ["APP_URL", "invalid-example", "APP_URL is not a valid auth URL."],
+    ["DATABASE_URL", "", "Set DATABASE_URL before deployment."],
+  ])(
+    "keeps explicit true strict locally for %s",
+    async (key, value, explanation) => {
+      fs.writeFileSync(
+        "agent-native.json",
+        JSON.stringify({ diagnostics: { failOnBuild: true } }),
+      );
+      vi.stubEnv("BETTER_AUTH_SECRET", signingSecret);
+      vi.stubEnv("DATABASE_URL", database);
+      vi.stubEnv(key, value);
+      await expect(buildApp()).rejects.toThrow(
+        new Error(
+          `[agent-native] Production build failed. ${explanation} ${optOut} ${docs}`,
+        ),
+      );
+      expect(console.warn).not.toHaveBeenCalled();
+    },
+  );
 
-  it("accepts the manifest opt-out named in the error", async () => {
+  it("lets the environment switch an existing app between all three policies", async () => {
     fs.writeFileSync(
       "agent-native.json",
       JSON.stringify({ diagnostics: { failOnBuild: false } }),
     );
-    vi.stubEnv("BETTER_AUTH_SECRET", signingSecret);
+    const key = "AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD";
+    vi.stubEnv(key, "hosted");
     await buildApp();
-    expect(console.warn).toHaveBeenCalledExactlyOnceWith(
-      `[agent-native] Warning. Set DATABASE_URL before deployment. ${docs}`,
-    );
-  });
-
-  it("warns when a workspace can sign in but lacks its cross-app secret", async () => {
-    vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
-    vi.stubEnv("BETTER_AUTH_SECRET", signingSecret);
-    vi.stubEnv("DATABASE_URL", database);
-    await buildApp();
-    expect(console.warn).toHaveBeenCalledExactlyOnceWith(
-      `[agent-native] Warning. The workspace runtime needs A2A_SECRET. ${docs}`,
-    );
-  });
-
-  it("requires only the workspace secret when it also signs sessions", async () => {
-    vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
-    vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_ID", "my-app");
-    vi.stubEnv("MY_APP_DATABASE_URL", database);
+    expect(console.warn).toHaveBeenCalledOnce();
+    vi.stubEnv("RENDER", "true");
     await expect(buildApp()).rejects.toThrow(
-      new Error(
-        `[agent-native] Production build failed. Set A2A_SECRET before deployment. ${optOut} ${docs}`,
-      ),
+      "Set BETTER_AUTH_SECRET, DATABASE_URL",
     );
-    vi.stubEnv("A2A_SECRET", signingSecret);
-    await buildApp();
-    expect(console.warn).not.toHaveBeenCalled();
-  });
-
-  it("respects app-declared requirements and disabled checks", async () => {
-    fs.writeFileSync(
-      "agent-native.json",
-      JSON.stringify({
-        runtime: {
-          auth: { enabled: false },
-          database: { required: false },
-          environment: { required: ["APP_TEST_REGION"] },
-        },
-      }),
-    );
-    _ensureGuardedScaffold(directory);
+    vi.stubEnv("RENDER", undefined);
+    vi.stubEnv(key, "true");
     await expect(buildApp()).rejects.toThrow(
-      new Error(
-        `[agent-native] Production build failed. Set APP_TEST_REGION before deployment. ${optOut} ${docs}`,
-      ),
+      "Set BETTER_AUTH_SECRET, DATABASE_URL",
     );
-    vi.stubEnv("APP_TEST_REGION", "example");
+    vi.stubEnv(key, "false");
     await buildApp();
-    expect(console.warn).not.toHaveBeenCalled();
+    expect(console.warn).toHaveBeenCalledOnce();
   });
 
-  it("warns about disabled sign-in and a weak workspace secret without blocking startup", async () => {
-    vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE", "true");
-    vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE_APP_ID", "my-app");
-    vi.stubEnv("MY_APP_DATABASE_URL", database);
-    vi.stubEnv("AUTH_DISABLED", "true");
-    vi.stubEnv("A2A_SECRET", "fictional-example");
-    await buildApp();
-    expect(console.warn).toHaveBeenCalledExactlyOnceWith(
-      `[agent-native] Warning. Authentication is disabled in production (AUTH_DISABLED). A2A_SECRET is too short. ${docs}`,
-    );
-  });
+  describe("on a host that supplies build settings", () => {
+    beforeEach(() => {
+      vi.stubEnv("RENDER", "true");
+    });
 
-  it("rejects a local app database even when a shared hosted database is set", async () => {
-    vi.stubEnv("APP_NAME", "my-app");
-    vi.stubEnv("MY_APP_DATABASE_URL", "pglite:example-path");
-    vi.stubEnv("DATABASE_URL", database);
-    vi.stubEnv("BETTER_AUTH_SECRET", signingSecret);
-    await expect(buildApp()).rejects.toThrow(
-      new Error(
-        `[agent-native] Production build failed. Point MY_APP_DATABASE_URL to a hosted PostgreSQL database. ${optOut} ${docs}`,
-      ),
-    );
-    vi.stubEnv("AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD", "false");
-    await buildApp();
-    expect(console.warn).toHaveBeenCalledExactlyOnceWith(
-      `[agent-native] Warning. Point MY_APP_DATABASE_URL to a hosted PostgreSQL database. ${docs}`,
-    );
-  });
+    it("warns once across build passes after upgrading an existing app", async () => {
+      fs.writeFileSync(
+        "agent-native.json",
+        JSON.stringify({ doctor: { failOnBuild: true } }),
+      );
+      await buildApp();
+      await buildApp();
+      expect(console.warn).toHaveBeenCalledExactlyOnceWith(
+        `[agent-native] Warning. Set BETTER_AUTH_SECRET, DATABASE_URL before deployment. ${docs}`,
+      );
+    });
 
-  it("reports only names for local databases, weak secrets and invalid auth URLs", async () => {
-    vi.stubEnv("AUTH_DISABLED", "true");
-    vi.stubEnv("BETTER_AUTH_SECRET", "fictional-example");
-    vi.stubEnv("APP_URL", "invalid-example");
-    vi.stubEnv("DATABASE_URL", "pglite:example-path");
-    await expect(buildApp()).rejects.toThrow(
-      new Error(
-        `[agent-native] Production build failed. Point DATABASE_URL to a hosted PostgreSQL database. Authentication is disabled in production (AUTH_DISABLED). BETTER_AUTH_SECRET is too short. APP_URL is not a valid auth URL. ${optOut} ${docs}`,
-      ),
-    );
-    vi.stubEnv("DATABASE_URL", undefined);
-    vi.stubEnv("NETLIFY_DATABASE_URL", database);
-    await buildApp();
-    expect(console.warn).toHaveBeenCalledExactlyOnceWith(
-      `[agent-native] Warning. Authentication is disabled in production (AUTH_DISABLED). BETTER_AUTH_SECRET is too short. APP_URL is not a valid auth URL. ${docs}`,
-    );
+    it("lets hosts provide settings at runtime, even before a strict retry", async () => {
+      vi.stubEnv("AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD", "false");
+      vi.stubEnv("DATABASE_URL", database);
+      await buildApp();
+      expect(console.warn).toHaveBeenCalledExactlyOnceWith(
+        `[agent-native] Warning. Set BETTER_AUTH_SECRET before deployment. ${docs}`,
+      );
+      vi.stubEnv("AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD", undefined);
+      await expect(buildApp()).rejects.toThrow(
+        `Set BETTER_AUTH_SECRET before deployment. ${optOut}`,
+      );
+    });
+
+    it("accepts the manifest opt-out named in the error", async () => {
+      fs.writeFileSync(
+        "agent-native.json",
+        JSON.stringify({ diagnostics: { failOnBuild: false } }),
+      );
+      vi.stubEnv("BETTER_AUTH_SECRET", signingSecret);
+      await buildApp();
+      expect(console.warn).toHaveBeenCalledExactlyOnceWith(
+        `[agent-native] Warning. Set DATABASE_URL before deployment. ${docs}`,
+      );
+    });
+
+    it("warns when a workspace can sign in but lacks its cross-app secret", async () => {
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+      vi.stubEnv("BETTER_AUTH_SECRET", signingSecret);
+      vi.stubEnv("DATABASE_URL", database);
+      await buildApp();
+      expect(console.warn).toHaveBeenCalledExactlyOnceWith(
+        `[agent-native] Warning. The workspace runtime needs A2A_SECRET. ${docs}`,
+      );
+    });
+
+    it("requires only the workspace secret when it also signs sessions", async () => {
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_ID", "my-app");
+      vi.stubEnv("MY_APP_DATABASE_URL", database);
+      await expect(buildApp()).rejects.toThrow(
+        new Error(
+          `[agent-native] Production build failed. Set A2A_SECRET before deployment. ${optOut} ${docs}`,
+        ),
+      );
+      vi.stubEnv("A2A_SECRET", signingSecret);
+      await buildApp();
+      expect(console.warn).not.toHaveBeenCalled();
+    });
+
+    it("respects app-declared requirements and disabled checks", async () => {
+      fs.writeFileSync(
+        "agent-native.json",
+        JSON.stringify({
+          runtime: {
+            auth: { enabled: false },
+            database: { required: false },
+            environment: { required: ["APP_TEST_REGION"] },
+          },
+        }),
+      );
+      _ensureGuardedScaffold(directory);
+      await expect(buildApp()).rejects.toThrow(
+        new Error(
+          `[agent-native] Production build failed. Set APP_TEST_REGION before deployment. ${optOut} ${docs}`,
+        ),
+      );
+      vi.stubEnv("APP_TEST_REGION", "example");
+      await buildApp();
+      expect(console.warn).not.toHaveBeenCalled();
+    });
+
+    it("warns about disabled sign-in and a weak workspace secret without blocking startup", async () => {
+      vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE", "true");
+      vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE_APP_ID", "my-app");
+      vi.stubEnv("MY_APP_DATABASE_URL", database);
+      vi.stubEnv("AUTH_DISABLED", "true");
+      vi.stubEnv("A2A_SECRET", "fictional-example");
+      await buildApp();
+      expect(console.warn).toHaveBeenCalledExactlyOnceWith(
+        `[agent-native] Warning. Authentication is disabled in production (AUTH_DISABLED). A2A_SECRET is too short. ${docs}`,
+      );
+    });
+
+    it("rejects a local app database even when a shared hosted database is set", async () => {
+      vi.stubEnv("APP_NAME", "my-app");
+      vi.stubEnv("MY_APP_DATABASE_URL", "pglite:example-path");
+      vi.stubEnv("DATABASE_URL", database);
+      vi.stubEnv("BETTER_AUTH_SECRET", signingSecret);
+      await expect(buildApp()).rejects.toThrow(
+        new Error(
+          `[agent-native] Production build failed. Point MY_APP_DATABASE_URL to a hosted PostgreSQL database. ${optOut} ${docs}`,
+        ),
+      );
+      vi.stubEnv("AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD", "false");
+      await buildApp();
+      expect(console.warn).toHaveBeenCalledExactlyOnceWith(
+        `[agent-native] Warning. Point MY_APP_DATABASE_URL to a hosted PostgreSQL database. ${docs}`,
+      );
+    });
+
+    it("reports only names for local databases, weak secrets and invalid auth URLs", async () => {
+      vi.stubEnv("AUTH_DISABLED", "true");
+      vi.stubEnv("BETTER_AUTH_SECRET", "fictional-example");
+      vi.stubEnv("APP_URL", "invalid-example");
+      vi.stubEnv("DATABASE_URL", "pglite:example-path");
+      await expect(buildApp()).rejects.toThrow(
+        new Error(
+          `[agent-native] Production build failed. Point DATABASE_URL to a hosted PostgreSQL database. Authentication is disabled in production (AUTH_DISABLED). BETTER_AUTH_SECRET is too short. APP_URL is not a valid auth URL. ${optOut} ${docs}`,
+        ),
+      );
+      vi.stubEnv("DATABASE_URL", undefined);
+      vi.stubEnv("NETLIFY_DATABASE_URL", database);
+      await buildApp();
+      expect(console.warn).toHaveBeenCalledExactlyOnceWith(
+        `[agent-native] Warning. Authentication is disabled in production (AUTH_DISABLED). BETTER_AUTH_SECRET is too short. APP_URL is not a valid auth URL. ${docs}`,
+      );
+    });
   });
 });

@@ -2398,13 +2398,13 @@ function ensureGuardedScaffold(appDir: string): void {
   manifest.doctor = doctor;
   const diagnostics = manifest.diagnostics;
   if (diagnostics === undefined) {
-    manifest.diagnostics = { failOnBuild: true };
+    manifest.diagnostics = { failOnBuild: "hosted" };
   } else if (
     diagnostics &&
     typeof diagnostics === "object" &&
     !Array.isArray(diagnostics)
   ) {
-    manifest.diagnostics = { failOnBuild: true, ...diagnostics };
+    manifest.diagnostics = { failOnBuild: "hosted", ...diagnostics };
   }
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
 

@@ -2601,14 +2601,10 @@ jobs:
           '
           pnpm install
       - name: Build generated Calendar app
-        env:
-          AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD: "false"
         if: contains(fromJSON(needs.change-scope.outputs.scaffold_workspace_apps), 'calendar')
         run: cd "$SCAFFOLD_WORKSPACE" && pnpm --filter ./apps/calendar build
 
       - name: Build generated Dispatch app
-        env:
-          AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD: "false"
         if: contains(fromJSON(needs.change-scope.outputs.scaffold_workspace_apps), 'dispatch')
         run: cd "$SCAFFOLD_WORKSPACE" && pnpm --filter ./apps/dispatch build
 

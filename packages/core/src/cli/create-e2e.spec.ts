@@ -1383,7 +1383,7 @@ describe("workspace scaffold — required packages", { timeout: 60000 }, () => {
       ),
     ).toMatchObject({
       doctor: { failOnBuild: true },
-      diagnostics: { failOnBuild: true },
+      diagnostics: { failOnBuild: "hosted" },
     });
     expect(fs.readFileSync(path.join(wsDir, "AGENTS.md"), "utf-8")).toContain(
       "Guarded verification",
@@ -1396,7 +1396,7 @@ describe("workspace scaffold — required packages", { timeout: 60000 }, () => {
       ),
     ).toMatchObject({
       doctor: { failOnBuild: false },
-      diagnostics: { failOnBuild: true },
+      diagnostics: { failOnBuild: "hosted" },
     });
     expect(fs.readFileSync(path.join(appDir, "AGENTS.md"), "utf-8")).toContain(
       "Guarded verification",
@@ -1533,7 +1533,7 @@ describe("workspace add-app scaffold", { timeout: 60000 }, () => {
         ),
       ),
     ).toMatchObject({
-      diagnostics: { failOnBuild: true },
+      diagnostics: { failOnBuild: "hosted" },
     });
     expect(
       fs.existsSync(path.join(wsDir, "apps", "dispatch", "package.json")),

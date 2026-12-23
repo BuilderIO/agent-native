@@ -691,7 +691,7 @@ describe("createApp", { timeout: 30000 }, () => {
         ),
       ),
     ).toMatchObject({
-      diagnostics: { failOnBuild: true },
+      diagnostics: { failOnBuild: "hosted" },
     });
     const pkg = JSON.parse(
       fs.readFileSync(path.join(tmpDir, "my-app", "package.json"), "utf-8"),

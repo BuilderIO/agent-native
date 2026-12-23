@@ -48,6 +48,7 @@ import {
   RECURRING_JOBS_BUILD_MARKER_ENV_VAR,
   resolveRecurringJobsBuildMarker,
 } from "../server/agent-chat/recurring-jobs-runtime.js";
+import { hostProvidesBuildSettings } from "../server/deploy-environment.js";
 import {
   hashDatabaseKey,
   removeDevActionDiscoveryFile,
@@ -5118,10 +5119,13 @@ function reportRuntimeConfigDiagnostics(
   }
   for (const name of required) warnings.delete(name);
 
+  const policy = appConfig.diagnostics?.failOnBuild;
   const fail =
     context.isBuild &&
-    appConfig.diagnostics?.failOnBuild === true &&
-    (required.size > 0 || localDatabase !== undefined);
+    (policy === true ||
+      (policy === "hosted" &&
+        (required.size > 0 || localDatabase !== undefined) &&
+        hostProvidesBuildSettings()));
   const message = [
     fail
       ? "[agent-native] Production build failed."

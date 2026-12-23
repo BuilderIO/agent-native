@@ -1627,11 +1627,7 @@ async function buildPresets(
     await step(`build for ${preset} and check its output`, async () => {
       await runLive("pnpm", ["build"], {
         cwd: appDir,
-        env: {
-          ...env,
-          NITRO_PRESET: preset,
-          AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD: "false",
-        },
+        env: { ...env, NITRO_PRESET: preset },
         timeoutMs: BUILD_TIMEOUT_MS,
         label: `build (${preset})`,
       });

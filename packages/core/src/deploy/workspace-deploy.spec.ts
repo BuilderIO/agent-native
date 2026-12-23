@@ -1803,29 +1803,18 @@ describe("workspace deploy", () => {
     expect(fs.existsSync(path.join(assetsDir, "app-aB12_cdE.js"))).toBe(true);
   });
 
-  it.each([
-    [undefined, "false"],
-    ["true", "true"],
-  ])(
-    "allows local build-only deploy checks without A2A_SECRET (override %s)",
-    async (override, expected) => {
-      vi.stubEnv("AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD", override);
-      makeWorkspaceApp(tmpDir, "dispatch");
+  it("allows local build-only deploy checks without A2A_SECRET", async () => {
+    makeWorkspaceApp(tmpDir, "dispatch");
 
-      await runWorkspaceDeploy({
-        workspaceRoot: tmpDir,
-        preset: "netlify",
-        buildOnly: true,
-        execFile: execFile as typeof execFileSync,
-      });
+    await runWorkspaceDeploy({
+      workspaceRoot: tmpDir,
+      preset: "netlify",
+      buildOnly: true,
+      execFile: execFile as typeof execFileSync,
+    });
 
-      expect(execFile).toHaveBeenCalledTimes(1);
-      expect(
-        buildCallForApp("dispatch")?.env
-          ?.AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD,
-      ).toBe(expected);
-    },
-  );
+    expect(execFile).toHaveBeenCalledTimes(1);
+  });
 
   describe("split builds", () => {
     afterEach(() => {
@@ -2027,7 +2016,6 @@ describe("workspace deploy", () => {
   it("continues production workspace deploys when A2A_SECRET is configured", async () => {
     process.env.NETLIFY = "true";
     process.env.A2A_SECRET = "secret";
-    vi.stubEnv("AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD", undefined);
     makeWorkspaceApp(tmpDir, "dispatch");
 
     await runWorkspaceDeploy({
@@ -2038,10 +2026,6 @@ describe("workspace deploy", () => {
     });
 
     expect(execFile).toHaveBeenCalledTimes(1);
-    expect(
-      buildCallForApp("dispatch")?.env
-        ?.AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD,
-    ).toBeUndefined();
   });
 
   it("writes workspace app URLs and preserves explicit manifest metadata", async () => {
