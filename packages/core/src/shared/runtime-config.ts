@@ -384,7 +384,8 @@ export function getRuntimeConfigReport(
         return url ? [{ key, url }] : [];
       });
       const used =
-        configured.find(({ url }) => isUsableDatabaseUrl(url)) ?? configured[0];
+        configured.find(({ url }) => isUsableDatabaseUrl(url)) ??
+        configured.at(0);
       if (!used) {
         addIssue(issues, missingDatabaseUrlIssue(dbKeys), environment);
       } else if (isPgliteUrl(used.url) || !isUsableDatabaseUrl(used.url)) {
