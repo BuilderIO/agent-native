@@ -3217,6 +3217,8 @@ const deDE = {
     bodyWithLinux:
       "Verfügbar für {{mac}} und Linux. Trag dich unten für Windows ein, um zum Start eine E-Mail zu erhalten.",
     bodyAvailable: "Verfügbar für {{platforms}}.",
+    windowsEdgeWarning:
+      "Wenn Edge meldet, dass diese Datei selten heruntergeladen wird, klicke unter „Downloads“ mit der rechten Maustaste auf die Datei und wähle „Beibehalten“. Öffne dann das Menü neben „Löschen“ und wähle „Trotzdem beibehalten“.",
     installWindows:
       "Öffne die heruntergeladene .exe-Datei und folge den Anweisungen des Installationsprogramms.",
     installLinux:

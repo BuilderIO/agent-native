@@ -3198,6 +3198,8 @@ const ptBR = {
     bodyWithLinux:
       "Disponível para {{mac}} e Linux. Entre na lista de espera do Windows abaixo para receber um e-mail quando sua versão estiver pronta.",
     bodyAvailable: "Disponível para {{platforms}}.",
+    windowsEdgeWarning:
+      "Se o Edge avisar que este download é incomum, clique com o botão direito no arquivo em Downloads e escolha Manter. Depois, abra o menu ao lado de Excluir e escolha Manter mesmo assim.",
     installWindows:
       "Abra o arquivo .exe baixado e siga as instruções do instalador.",
     installLinux:
