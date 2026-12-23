@@ -3970,10 +3970,30 @@ describe("production Netlify site concurrency guard", () => {
       (step) => step.name === "Verify the deployed site still caches a miss",
     );
     assert(cacheVerification);
+    const redirectVerification = steps.find(
+      (step) => step.name === "Verify the public host still redirects",
+    );
+    assert(redirectVerification);
+    assert.match(
+      String(redirectVerification.if),
+      /steps\.target\.outputs\.redirects_to != ''/,
+    );
+    assert(
+      steps.indexOf(redirectVerification) > steps.indexOf(cacheVerification),
+    );
     assert(
       steps.indexOf(betaFailureCleanup as Workflow) >
-        steps.indexOf(cacheVerification as Workflow),
+        steps.indexOf(redirectVerification),
     );
+    for (const step of [appSmoke, cacheVerification]) {
+      const publishedUrl = String((step.env as Workflow).PUBLISHED_URL);
+      assert.match(
+        publishedUrl,
+        /redirects_to != '' && \(.*steps\.deploy\.outputs\.deploy_url\)/,
+      );
+      assert.match(publishedUrl, /format\('https:\/\/\{0\}', .*host\)/);
+      assert.match(String(step.run), /"\$PUBLISHED_URL"/);
+    }
 
     assert(previewSmoke);
     assert.equal(

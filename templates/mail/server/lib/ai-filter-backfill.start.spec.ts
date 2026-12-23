@@ -1,3 +1,4 @@
+import { runActionCleanup } from "@agent-native/core/action";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const database = vi.hoisted(() => {
@@ -195,13 +196,18 @@ const mocks = vi.hoisted(() => ({
 
 const dispatch = vi.hoisted(() => ({ fireInternalDispatch: vi.fn() }));
 
-vi.mock("@agent-native/core/action", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@agent-native/core/action")>()),
-  defineAction: (config: unknown) => config,
-  fail: (message: string, details: Record<string, unknown>) => {
-    throw Object.assign(new Error(message), details);
-  },
-}));
+vi.mock("@agent-native/core/action", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("@agent-native/core/action")>();
+  return {
+    ...actual,
+    runActionCleanup: vi.fn(actual.runActionCleanup),
+    defineAction: (config: unknown) => config,
+    fail: (message: string, details: Record<string, unknown>) => {
+      throw Object.assign(new Error(message), details);
+    },
+  };
+});
 vi.mock("@agent-native/core/server", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/server")>()),
   fireInternalDispatch: dispatch.fireInternalDispatch,
@@ -523,6 +529,28 @@ describe("startMailAiFilterBackfill", () => {
     expect(error).not.toContain("example-id");
     expect(error).not.toContain("example-token");
     expect(error.match(/\[redacted\]/g)).toHaveLength(5);
+  });
+
+  it("clears the run claim through runActionCleanup when a backfill finishes", async () => {
+    const finishedRule = rule("finished-rule");
+    mocks.rules = [finishedRule];
+    const state = backfillState([finishedRule]);
+    state.candidates = [];
+    const run = {
+      ...runningRow([finishedRule]),
+      id: "finished-run",
+      status: "queued",
+      stateJson: JSON.stringify(state),
+      createdAt: Date.now(),
+    };
+    database.rows.push(run);
+    vi.mocked(runActionCleanup).mockClear();
+
+    await processMailAiFilterBackfills(ownerEmail);
+
+    expect(run.status).toBe("completed");
+    expect(run.claimId).toBeNull();
+    expect(runActionCleanup).toHaveBeenCalled();
   });
 
   it("skips delayed retries before bounding worker queue candidates", async () => {
