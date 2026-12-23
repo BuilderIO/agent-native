@@ -4030,6 +4030,38 @@ describe("a Suggesting draft typed while another tab saves the Page", () => {
     },
   );
 
+  it("opens another author's suggestion without saving what was typed", async () => {
+    fixture.suggestions = {
+      ...mounted(fixture.suggestions),
+      data: {
+        suggestions: [
+          {
+            ...savedSuggestion(
+              "saved-0",
+              "r1",
+              markdownSuggestionOperations(opened, elsewhere),
+            ),
+            actorKind: "agent",
+          },
+        ],
+      },
+    };
+    fixture.save.mockImplementation(async () => ({
+      ...mounted(fixture.page),
+      preservationRequired: true,
+      reason: "provenance",
+    }));
+    await act(async () => renderEditor({ host: "page" }));
+    vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
+    act(() => fixture.editor?.onChange(typed));
+    await act(async () => fixture.editor?.onActivateSuggestion?.("saved-0"));
+    // Short of the autosave delay, so any save here came from the click.
+    await advance(100);
+    expect(fixture.save).not.toHaveBeenCalled();
+    expect(toastError).not.toHaveBeenCalled();
+    expect(fixture.editor?.suggesting).toBe(false);
+  });
+
   it("stays out of Suggesting when the words typed before it can't be saved", async () => {
     hashOnTestThread();
     await act(async () => renderEditor({ host: "page" }));

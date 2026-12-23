@@ -437,6 +437,7 @@ import {
   canonicalSuggestionRevision,
   createSuggestionDraftSession,
   previewSuggestionDraft,
+  canReopenSuggestionAsDraft,
   editableSuggestionDraft,
   freshestSavedSuggestions,
   recordSuggestionReplacementIntent,
@@ -10545,6 +10546,7 @@ function PageEditorSessionBody({
       );
       if (
         suggestion &&
+        canReopenSuggestionAsDraft(suggestion, session?.email) &&
         !startingSuggestionRef.current &&
         !queuedSuggestionDecisions(documentId).some((entry) =>
           entry.members.some((member) => member.id === suggestionId),
@@ -10583,6 +10585,7 @@ function PageEditorSessionBody({
       isSuggesting,
       prepareSuggestionDraftDocument,
       savedSuggestions,
+      session?.email,
       startSuggestionDraft,
       suggestionThreadOnPage,
     ],
