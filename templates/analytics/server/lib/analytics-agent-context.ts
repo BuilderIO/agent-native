@@ -9,9 +9,9 @@ import { withSourceLeadersFirst } from "./analytics-sources";
 import { renderDataDictionary } from "./data-dictionary-context";
 import {
   loadDbtMetricCatalog,
+  type DbtMetricLookup,
   type DbtSemanticLayerFacts,
 } from "./dbt-metric-catalog";
-import { rememberPrefetchedCatalogCandidates } from "./prefetched-catalog-candidates";
 
 const CATALOG_CANDIDATE_LIMIT = 24;
 const PROMPT_CANDIDATE_LIMIT = 8;
@@ -526,7 +526,6 @@ export async function retrieveAnalyticsPromptReferences(input: {
     searchResults,
     (candidate) => candidate,
   ).slice(0, PROMPT_CANDIDATE_LIMIT);
-  rememberPrefetchedCatalogCandidates(shortlisted);
   const jevPromptCandidates = shortlisted.map((candidate, index) => {
     const id = `analytics-reference-${index + 1}`;
     return {
@@ -552,5 +551,49 @@ export async function retrieveAnalyticsPromptReferences(input: {
       .map((candidate) => candidate.id),
     prefetchStatus: completeStatus("ok"),
     ...(contextNote ? { contextNote } : {}),
+  };
+}
+
+export type RequestCatalogMatches =
+  | { status: "expired" }
+  | {
+      status: "searched";
+      complete: boolean;
+      candidates: AnalyticsQueryCatalogCandidate[];
+    };
+
+// The same search and relevance bar as the prompt prefetch, run again from the
+// request alone, so a check at the end of the run needs no state from its start.
+export async function requestCatalogMatches(input: {
+  request: string;
+  email: string;
+  orgId: string | null;
+  liveDbtMetrics: Promise<DbtMetricLookup>;
+  deadlineAt: number;
+}): Promise<RequestCatalogMatches> {
+  const request = retrievalQuery(input.request);
+  const search = await beforeDeadline(
+    (signal) =>
+      searchAnalyticsDictionaryCatalog({
+        search: request,
+        email: input.email,
+        orgId: input.orgId,
+        limit: CATALOG_CANDIDATE_LIMIT,
+        signal,
+        liveDbtMetrics: input.liveDbtMetrics,
+      }),
+    input.deadlineAt,
+  );
+  if (search.status === "expired") return search;
+  const terms = new Set(relevanceTerms(request));
+  return {
+    status: "searched",
+    complete:
+      search.value.dictionarySearchStatus === "available" &&
+      !search.value.truncated &&
+      !search.value.dictionarySearchTruncated,
+    candidates: search.value.candidates.filter((candidate) =>
+      clearsRelevanceBar(candidate, terms),
+    ),
   };
 }

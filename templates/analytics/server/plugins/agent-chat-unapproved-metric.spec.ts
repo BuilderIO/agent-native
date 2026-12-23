@@ -17,7 +17,7 @@ vi.mock("@agent-native/core/server", async (importOriginal) => ({
   getRequestContext: vi.fn(() => ({})),
   getRequestOrgId: vi.fn(() => null),
   getRequestRunContext: vi.fn(() => null),
-  getRequestUserEmail: vi.fn(() => null),
+  getRequestUserEmail: vi.fn(() => "owner@example.test"),
 }));
 vi.mock("../../.generated/actions-registry.js", async () => {
   const { lazyActionModule } = await import("@agent-native/core/server");
@@ -44,7 +44,11 @@ vi.mock("../../.generated/actions-registry.js", async () => {
     },
   };
 });
+const catalogMatches = vi.hoisted(() => ({
+  find: vi.fn(async (): Promise<unknown> => ({ status: "expired" })),
+}));
 vi.mock("../lib/analytics-agent-context", () => ({
+  requestCatalogMatches: catalogMatches.find,
   retrieveAnalyticsPromptReferences: vi.fn(),
   summarizeAnalyticsRun: vi.fn(() => ({})),
 }));
@@ -53,12 +57,6 @@ const catalogLoader = vi.hoisted(() => ({
 }));
 vi.mock("../lib/dbt-metric-catalog", () => ({
   loadDbtMetricCatalog: catalogLoader.load,
-}));
-const prefetched = vi.hoisted(() => ({
-  candidates: vi.fn((): readonly unknown[] => []),
-}));
-vi.mock("../lib/prefetched-catalog-candidates", () => ({
-  prefetchedCatalogCandidates: prefetched.candidates,
 }));
 vi.mock("../lib/analytics-mcp", () => ({ ANALYTICS_MCP: {} }));
 vi.mock("../lib/analytics-memory-capture.js", () => ({
@@ -69,10 +67,10 @@ vi.mock("../lib/production-serverless-runtime.js", () => ({
   isProductionServerlessRuntime: vi.fn(() => false),
 }));
 
+import type { RequestCatalogMatches } from "../lib/analytics-agent-context";
 import type { DbtMetricLookup } from "../lib/dbt-metric-catalog";
 import {
   dbtFinalResponseGuard,
-  parseUnapprovedMetricVerdict,
   UNAPPROVED_METRIC_LABEL,
   UNCHECKED_METRIC_LABEL,
   unapprovedMetricGuard,
@@ -83,7 +81,7 @@ const CATALOG: DbtMetricLookup = {
   catalogs: [
     {
       status: "ready",
-      totalItems: 2,
+      totalItems: 1,
       connection: { id: "dbt_1", label: "dbt" },
       metrics: [
         {
@@ -92,16 +90,44 @@ const CATALOG: DbtMetricLookup = {
           dimensions: [],
           granularities: ["DAY"],
         },
-        {
-          name: "builder_signups",
-          description: "New Builder accounts created.",
-          dimensions: [],
-          granularities: ["DAY"],
-        },
       ],
     },
   ],
 };
+
+const APPROVED_WIN_RATE = {
+  kind: "data-dictionary",
+  origin: "data-dictionary",
+  score: 10,
+  matchedTerms: ["win", "rate"],
+  id: "entry-1",
+  metric: "Win rate",
+  definition: "Closed won over closed deals.",
+  approved: true,
+};
+
+const DBT_S1S = {
+  kind: "data-dictionary",
+  origin: "dbt-semantic-layer",
+  score: 10,
+  matchedTerms: ["s1s", "created"],
+  id: "dbt-s1s_created",
+  metric: "s1s_created",
+  definition: "Deals that reached Stage 1.",
+  dbtSemanticLayer: {
+    metricName: "s1s_created",
+    dimensions: [],
+    granularities: ["DAY"],
+    connections: [{ id: "dbt_1", label: "dbt" }],
+  },
+};
+
+function searched(candidates: unknown[], complete = true) {
+  return vi.fn(
+    async () =>
+      ({ status: "searched", complete, candidates }) as RequestCatalogMatches,
+  );
+}
 
 function warehouseContext(
   input: {
@@ -142,10 +168,7 @@ function warehouseContext(
   } as unknown as AgentLoopFinalResponseGuardContext;
 }
 
-function judge(reply: string) {
-  return vi.fn(async () => ({ text: reply })) as never;
-}
-
+const loadCatalog = async () => CATALOG;
 const labeled = {
   exhaustedDraftPrefix: UNAPPROVED_METRIC_LABEL,
   maxRetries: 0,
@@ -156,12 +179,12 @@ const unchecked = {
 };
 
 describe("unapproved metric label", () => {
-  it("labels a warehouse metric that has no approved definition", async () => {
+  it("labels a SQL answer when nothing approved defines the metric", async () => {
     const info = vi.spyOn(console, "info").mockImplementation(() => {});
     await expect(
       unapprovedMetricGuard(warehouseContext(), {
-        complete: judge("UNAPPROVED"),
-        loadCatalog: async () => CATALOG,
+        loadCatalog,
+        findMatches: searched([]),
       }),
     ).resolves.toMatchObject(labeled);
     expect(info).toHaveBeenCalledWith(
@@ -174,163 +197,117 @@ describe("unapproved metric label", () => {
     info.mockRestore();
   });
 
-  it("sends the agent to the matching dbt metric once", async () => {
-    const guard = await unapprovedMetricGuard(
-      warehouseContext({
-        question: "How many S1s were created last quarter?",
-        draft: "There were 31 S1s last quarter.",
-      }),
-      { complete: judge("DBT s1s_created"), loadCatalog: async () => CATALOG },
-    );
-    expect(guard).toMatchObject({
+  it("sends the agent to the dbt metric that matches the question once", async () => {
+    await expect(
+      unapprovedMetricGuard(
+        warehouseContext({
+          question: "How many S1s were created last quarter?",
+          draft: "There were 31 S1s last quarter.",
+        }),
+        { loadCatalog, findMatches: searched([DBT_S1S]) },
+      ),
+    ).resolves.toMatchObject({
       maxRetries: 1,
       exhaustedDraftPrefix: UNAPPROVED_METRIC_LABEL,
       retryMessage: expect.stringContaining("`s1s_created`"),
     });
-  });
-
-  it("labels the answer when the retry still skipped the dbt metric", async () => {
     await expect(
       unapprovedMetricGuard(warehouseContext({ retryCount: 1 }), {
-        complete: judge("DBT s1s_created"),
-        loadCatalog: async () => CATALOG,
+        loadCatalog,
+        findMatches: searched([DBT_S1S]),
       }),
     ).resolves.toMatchObject(labeled);
   });
 
-  it("marks the answer unchecked when the check names a metric dbt does not have", async () => {
+  it("leaves the answer when an approved definition matches the question", async () => {
     await expect(
       unapprovedMetricGuard(warehouseContext(), {
-        complete: judge("DBT win_rate"),
-        loadCatalog: async () => CATALOG,
+        loadCatalog,
+        findMatches: searched([APPROVED_WIN_RATE, DBT_S1S]),
       }),
-    ).resolves.toMatchObject(unchecked);
+    ).resolves.toBeNull();
   });
 
-  it("marks the answer unchecked, not unofficial, when the check fails or replies off-format", async () => {
-    const failing = vi.fn(async () => {
-      throw new Error("timeout");
-    }) as never;
-    const error = vi.spyOn(console, "error").mockImplementation(() => {});
-    await expect(
-      unapprovedMetricGuard(warehouseContext(), {
-        complete: failing,
-        loadCatalog: async () => CATALOG,
-      }),
-    ).resolves.toMatchObject(unchecked);
-    error.mockRestore();
-    await expect(
-      unapprovedMetricGuard(warehouseContext(), {
-        complete: judge("maybe"),
-        loadCatalog: async () => CATALOG,
-      }),
-    ).resolves.toMatchObject(unchecked);
-  });
-
-  it("still labels when the dbt metric list could not be read", async () => {
-    await expect(
-      unapprovedMetricGuard(warehouseContext(), {
-        complete: judge("UNAPPROVED"),
-        loadCatalog: async () => ({ status: "unavailable", message: "502" }),
-      }),
-    ).resolves.toMatchObject(labeled);
-  });
-
-  it("leaves record lists and approved metrics unlabeled", async () => {
-    for (const reply of ["NONE", "APPROVED"]) {
+  it("leaves the answer when the turn read an approved definition or queried dbt", async () => {
+    const findMatches = searched([]);
+    for (const extra of [
+      {
+        toolCallId: "find-1",
+        name: "find-data",
+        isError: false,
+        content: JSON.stringify({ results: [APPROVED_WIN_RATE] }),
+      },
+      {
+        toolCallId: "dbt-1",
+        name: "query-dbt-semantic-metric",
+        isError: false,
+        content: JSON.stringify({
+          status: "success",
+          metricName: "s1s_created",
+          rows: [],
+        }),
+      },
+    ]) {
       await expect(
-        unapprovedMetricGuard(warehouseContext(), {
-          complete: judge(reply),
-          loadCatalog: async () => CATALOG,
+        unapprovedMetricGuard(warehouseContext({ extraResults: [extra] }), {
+          loadCatalog,
+          findMatches,
         }),
       ).resolves.toBeNull();
     }
+    expect(findMatches).not.toHaveBeenCalled();
   });
 
-  it("gives the check the dbt metrics and approved definitions in this turn", async () => {
-    const complete = vi.fn(async (_options: { input: string }) => ({
-      text: "APPROVED",
-    }));
-    await unapprovedMetricGuard(
-      warehouseContext({
-        extraResults: [
-          {
-            toolCallId: "find-1",
-            name: "find-data",
-            isError: false,
-            content: JSON.stringify({
-              truncated: false,
-              nextPage: null,
-              results: [
-                {
-                  kind: "data-dictionary",
-                  origin: "data-dictionary",
-                  approved: true,
-                  metric: "Win rate",
-                  definition: "Closed won over closed deals.",
-                },
-              ],
-            }),
-          },
-        ],
-      }),
-      { complete: complete as never, loadCatalog: async () => CATALOG },
-    );
-    const input = complete.mock.calls[0]?.[0].input;
-    expect(input).toContain("s1s_created");
-    expect(input).toContain("Closed won over closed deals.");
+  it("marks the answer unchecked, not unofficial, when the search cannot answer", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const cases: Array<{
+      findMatches: () => Promise<RequestCatalogMatches>;
+      catalog?: DbtMetricLookup;
+    }> = [
+      {
+        findMatches: async () => {
+          throw new Error("database unavailable");
+        },
+      },
+      { findMatches: async () => ({ status: "expired" }) },
+      { findMatches: searched([], false) },
+      {
+        findMatches: searched([]),
+        catalog: { status: "unavailable", message: "502" },
+      },
+    ];
+    for (const { findMatches, catalog } of cases) {
+      await expect(
+        unapprovedMetricGuard(warehouseContext(), {
+          loadCatalog: async () => catalog ?? CATALOG,
+          findMatches,
+        }),
+      ).resolves.toMatchObject(unchecked);
+    }
+    warn.mockRestore();
   });
 
   it("checks answers calculated with Postgres SQL", async () => {
     await expect(
       unapprovedMetricGuard(warehouseContext({ sqlTool: "query-postgres" }), {
-        complete: judge("UNAPPROVED"),
-        loadCatalog: async () => CATALOG,
+        loadCatalog,
+        findMatches: searched([]),
       }),
     ).resolves.toMatchObject(labeled);
   });
 
-  it("gives the check the approved definitions the prefetch put in the prompt", async () => {
-    prefetched.candidates.mockReturnValueOnce([
-      {
-        kind: "data-dictionary",
-        origin: "data-dictionary",
-        approved: true,
-        metric: "Win rate",
-        definition: "Closed won over closed deals, from the prefetch.",
-      },
-    ]);
-    const complete = vi.fn(async (_options: { input: string }) => ({
-      text: "APPROVED",
-    }));
-    await expect(
-      unapprovedMetricGuard(warehouseContext(), {
-        complete: complete as never,
-        loadCatalog: async () => CATALOG,
-      }),
-    ).resolves.toBeNull();
-    expect(complete.mock.calls[0]?.[0].input).toContain(
-      "Closed won over closed deals, from the prefetch.",
-    );
-  });
-
-  it("skips the check for a draft with no figures", async () => {
-    const complete = judge("UNAPPROVED");
+  it("skips drafts with no figures, orgs without dbt, and asked-for warehouse numbers", async () => {
+    const findMatches = searched([]);
     await expect(
       unapprovedMetricGuard(
         warehouseContext({ draft: "The accounts are Acme and Globex." }),
-        { complete, loadCatalog: async () => CATALOG },
+        { loadCatalog, findMatches },
       ),
     ).resolves.toBeNull();
-    expect(complete).not.toHaveBeenCalled();
-  });
-
-  it("skips the check without a dbt connection or when warehouse numbers were asked for", async () => {
-    const complete = judge("UNAPPROVED");
     await expect(
       unapprovedMetricGuard(warehouseContext(), {
-        complete,
         loadCatalog: async () => ({ status: "no-connection" }),
+        findMatches,
       }),
     ).resolves.toBeNull();
     await expect(
@@ -338,27 +315,21 @@ describe("unapproved metric label", () => {
         warehouseContext({
           question: "Calculate our win rate last quarter from BigQuery.",
         }),
-        { complete, loadCatalog: async () => CATALOG },
+        { loadCatalog, findMatches },
       ),
     ).resolves.toBeNull();
-    expect(complete).not.toHaveBeenCalled();
-  });
-
-  it("reads only the four verdicts", () => {
-    expect(parseUnapprovedMetricVerdict("DBT `s1s_created`")).toEqual({
-      kind: "dbt",
-      metricName: "s1s_created",
-    });
-    expect(parseUnapprovedMetricVerdict("approved")).toEqual({
-      kind: "approved",
-    });
-    expect(parseUnapprovedMetricVerdict("YES")).toBeNull();
+    expect(findMatches).not.toHaveBeenCalled();
   });
 
   it("runs from the final-answer guard on a warehouse-only turn", async () => {
     catalogLoader.load.mockResolvedValueOnce(CATALOG);
+    catalogMatches.find.mockResolvedValueOnce({
+      status: "searched",
+      complete: true,
+      candidates: [],
+    });
     await expect(
-      dbtFinalResponseGuard(warehouseContext(), judge("UNAPPROVED")),
+      dbtFinalResponseGuard(warehouseContext()),
     ).resolves.toMatchObject(labeled);
   });
 });
