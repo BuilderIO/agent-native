@@ -5,6 +5,7 @@ import { finalCutProAlternatives } from "../alternatives/final-cut-pro";
 import { premiereProAlternatives } from "../alternatives/premiere-pro";
 import { substance3dDesignerAlternatives } from "../alternatives/substance-3d-designer";
 import { audacity } from "../apps/audacity";
+import { concat } from "../apps/concat";
 import { filmcraft } from "../apps/filmcraft";
 import { helio } from "../apps/helio";
 import { kdenlive } from "../apps/kdenlive";
@@ -44,6 +45,7 @@ export const cadAudioVideo: GuideGroup = {
     kdenlive,
     shotcut,
     filmcraft,
+    concat,
   ],
   alternatives: [
     abletonLiveAlternatives,
