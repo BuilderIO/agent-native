@@ -57,6 +57,7 @@ export const excel: GuideData = {
         id: "pivottables",
         name: "PivotTables",
         values: ["verified", "partial", "verified", "verified", "mod"],
+        mod: "Quick pivot",
         note: "A PivotTable sums up a long list by group. We made a simple one in GridCraft’s Mac app, and its totals matched Excel’s. GridCraft has no calculated items, and a Distinct Count turns into a plain Count if you refresh it in Excel. GenOffice Sheets documents PivotTables, but we haven’t tested them there. Univer Sheets can make a one-time summary with the Quick pivot mod.",
         sources: [
           "https://support.microsoft.com/en-us/excel/calculate-values-in-a-pivottable",
