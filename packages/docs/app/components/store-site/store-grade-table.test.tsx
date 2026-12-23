@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, render, within } from "@testing-library/react";
-import { afterEach, assert, expect, it } from "vitest";
+import { afterEach, assert, expect, it, vi } from "vitest";
 
 import { benchmarkRows, guideScores } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
@@ -42,6 +42,27 @@ import {
 
 afterEach(cleanup);
 
+// oracle-change: PhotoCraft has a template count and no letter now. These checks need an app with a letter, so they keep its earlier one.
+vi.mock(
+  "../../../scripts/store-evidence/file-grades.json",
+  async (importOriginal) => {
+    const { default: grades } = await importOriginal<{
+      default: Record<string, object>;
+    }>();
+    return {
+      default: {
+        ...grades,
+        photoshop: {
+          ...grades.photoshop,
+          total: 22,
+          passed: { PhotoCraft: 17 },
+          note: "Graded on 22 small sample files.",
+        },
+      },
+    };
+  },
+);
+
 const row = benchmarkRows().find((entry) => entry.id === "photocraft");
 const app = alternatives
   .find((guide) => guide.slug === "photoshop")
@@ -51,6 +72,7 @@ assert.isDefined(app);
 
 const full: RankingRows[number] = {
   ...row,
+  testing: false,
   reasons: {},
   performance: 83,
   feedback: 51,

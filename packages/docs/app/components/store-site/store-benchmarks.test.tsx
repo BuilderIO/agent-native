@@ -442,7 +442,8 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     missing + result.testing.filter((row) => row.compatibility?.note).length,
   );
   const one = rows.filter(({ id }) =>
-    ["photocraft", "solidcraft"].includes(id),
+    // oracle-change: PhotoCraft has a count without a letter, so SoundCraft stands in.
+    ["soundcraft", "solidcraft"].includes(id),
   );
   const single = show(<StoreBenchmarks rows={one} />);
   expect(single.container.textContent).toContain(
@@ -546,15 +547,15 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     });
   // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.
   expect(weights()).toEqual([57, 29, 14]);
-  // oracle-change: PhotoCraft is too new for Development. Its other two grades keep their relative weights.
-  expect(find("PhotoCraft")?.score).toBe("C73.9");
+  // oracle-change: SoundCraft is too new for Development. Its other two grades keep their relative weights.
+  expect(find("SoundCraft")?.score).toBe("C72.2");
   // oracle-change: Neither has a weight to adjust while it doesn’t count.
   for (const name of ["Performance", "User feedback"])
     expect(view.queryByRole("slider", { name })).toBeNull();
   slide("Development");
   expect(weights()).toEqual([0, 0, 100]);
   // oracle-change: Only apps with a full release record can rank on Development alone.
-  expect(find("PhotoCraft")?.score).toBe("No score");
+  expect(find("SoundCraft")?.score).toBe("No score");
   expect(value("Brave")).toBe(development("Brave")?.score);
   slide("Compatibility");
   expect(weights()).toEqual([0, 100, 0]);
@@ -582,8 +583,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(chart(view)).not.toContain("FigCraft");
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([57, 29, 14]);
-  // oracle-change: PhotoCraft is too new for Development. Its other two grades keep their relative weights.
-  expect(find("PhotoCraft")?.score).toBe("C73.9");
+  // oracle-change: SoundCraft is too new for Development. Its other two grades keep their relative weights.
+  expect(find("SoundCraft")?.score).toBe("C72.2");
 });
 
 it("switches AppFlowy screenshots, captions and full-size links together", async () => {

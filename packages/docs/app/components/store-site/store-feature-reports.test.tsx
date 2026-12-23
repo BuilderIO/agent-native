@@ -828,7 +828,8 @@ it("gives the Office apps no Compatibility grade without tests on real files", a
   // oracle-change: FigCraft has no file result now that the picture-only test is gone.
   expect(
     ["PhotoCraft", "FigCraft", "VS Code (OSS)"].filter(fileResult),
-  ).toEqual(["PhotoCraft", "VS Code (OSS)"]);
+    // oracle-change: PhotoCraft has a template count and no letter.
+  ).toEqual(["VS Code (OSS)"]);
 });
 
 it("keeps the readable-text claim within every paired observation interval", () => {
@@ -852,12 +853,15 @@ it("accounts for all comparable PSDs without showing the synthetic fixtures", as
   // oracle-change: Both grades now come from the Mac apps, with a saved copy opened in Photoshop.
   expect(psdGrade).toEqual({ passed: 17, total: 22 });
   expect(compositorPsdGrade).toEqual({ passed: 9, total: 22 });
-  // Both letters say what the files are, wherever they appear.
-  const { fileResult } = await import("./store-file-results");
+  // oracle-change: The samples no longer count. Both apps show a template count without a letter.
+  const { fileGrade } = await import("./store-file-results");
   expect(psdNote).toContain("22 small sample files");
   expect(view.container.textContent).toContain(psdNote);
   for (const app of ["PhotoCraft", "Compositor"])
-    expect(fileResult(app)?.note).toContain(psdNote);
+    expect(fileGrade("photoshop", app)).toMatchObject({
+      total: 0,
+      note: expect.stringContaining("of 19 templates"),
+    });
   const figure = view.container.querySelector("#psd-benchmark");
   ok(figure);
   expect(

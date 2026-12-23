@@ -6,7 +6,6 @@ import psds from "../../../scripts/store-evidence/psd-import/sources.json";
 import { benchmarkMethodology } from "./benchmark-pages";
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
-import { Grade } from "./store-grade";
 import { evidenceUrl } from "./store-photo-report-data";
 
 export type FileView = {
@@ -237,9 +236,13 @@ export const compositorPsdGrade = gradePsds("compositor");
 // i18n-ignore: English benchmark edition.
 export const compositorPsdDetail =
   "Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels.";
-/** Shown wherever either app’s letter is. */
+/** What the small samples show, now that they don’t count toward a grade. */
 // i18n-ignore: English benchmark edition.
-export const psdNote = `Graded on ${psdGrade.total} small sample files from an open-source test set. They show whether individual Photoshop features look right, not how large real projects open.`;
+export const psdNote = `These ${psdGrade.total} small sample files come from an open-source test set and don’t count toward a grade. They show whether individual Photoshop features look right, not how large real projects open.`;
+/** How we counted the templates behind the line under the grades. */
+// i18n-ignore: English benchmark edition.
+export const templateMethod =
+  "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We’d planned 20 templates, but only 19 passed our checks. A grade needs 20, so this is only a count. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in PhotoCraft: texture, shine or shading that was missing or flatter when the file opened (3). In all three, the saved copy looked right in Photoshop. Main problems in the templates that failed in Compositor: texture, light or shading that was missing or flatter (7) and clearly different colors (2).";
 
 function PixelBenchmark() {
   return (
@@ -300,7 +303,7 @@ const psdsByDifference = psds
 
 function GradingLinks({ folder }: { folder: "psd-import" }) {
   return (
-    <>
+    <div className="mb-4 flex flex-wrap gap-x-6 gap-y-2">
       <a
         className="underline! underline-offset-4"
         href={benchmarkMethodology.path + "#evidence"}
@@ -313,7 +316,7 @@ function GradingLinks({ folder }: { folder: "psd-import" }) {
       >
         {article.compareCode}
       </a>
-    </>
+    </div>
   );
 }
 
@@ -350,11 +353,15 @@ export function PsdFidelity({
       <h2 className="m-0 text-2xl font-medium tracking-tight">
         {solo?.heading ?? article.psdHeading}
       </h2>
+      {!solo && (
+        <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
+          {templateMethod}
+        </p>
+      )}
       <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
         {solo?.body ?? article.comparison}
       </p>
       <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-        {solo && <Grade value={(psdGrade.passed * 100) / psdGrade.total} />}
         <span>{solo ? article.soloGrade : article.gradeLabel}</span>
       </p>
       <PixelBenchmark />
@@ -469,7 +476,7 @@ const article = {
   resultFiles: "files and results",
   psdHeading: "PSD compatibility",
   exampleScope:
-    "We also tried a layered photo of the Omega Nebula in both Mac apps. This example is separate from the 22 graded files.",
+    "We also tried a layered photo of the Omega Nebula in both Mac apps. This example is separate from the 22 files we counted.",
   gradeLabel:
     "PhotoCraft passed 17 of the 22 files we could compare. Compositor passed nine. " +
     compositorPsdDetail +
@@ -495,12 +502,12 @@ const article = {
   compositorPsdGrade: "Compositor · Max difference",
   pass: "Pass",
   fail: "Fail",
-  unscored: "Unscored",
+  unscored: "Not compared",
   rejected: "Rejected",
-  gradeMethod: "How we grade imports",
+  gradeMethod: "How we checked these files",
   compareCode: "Pixel comparison code",
   comparison:
-    "We tried the same 26 small PSDs in the PhotoCraft 0.24.6 and Compositor 2.1.1 Mac apps. Each isolates a feature such as a blend mode or a color adjustment. To pass, a file has to look right in the app, then open in Photoshop from a saved copy with our edit in place and still look right.",
+    "We also tried the same 26 small PSDs in the PhotoCraft 0.24.6 and Compositor 2.1.1 Mac apps. Each isolates a feature such as a blend mode or a color adjustment. To pass, a file has to look right in the app, then open in Photoshop from a saved copy with our edit in place and still look right.",
   compositor:
     "Compositor opened 23 of the same 26 files and turned down the three 32-bit ones. Before importing most of them, it listed what it would change or leave out. Color adjustments caused most of its misses. It skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference.",
   psdMethod:

@@ -1,4 +1,13 @@
 {
+  "photoshop": {
+    "label": "Photoshop templates that kept our edit and looked right",
+    "total": 19,
+    "passed": {},
+    "counts": {
+      "PhotoCraft": "16 of 19 templates looked right in PhotoCraft’s web edition, version 0.24.6, opened in Photoshop with our edit in place, and still looked right there. All 16 stayed just as editable. Based on 19 free Photoshop templates from two design sites, one short of the 20 a grade needs. None had a separate text layer, and we didn’t test photo edits or paintings.",
+      "Compositor": "10 of 19 templates looked right in Compositor 1.9.5, opened in Photoshop with our edit in place, and still looked right there. All 10 came back less editable, because their Smart Objects had become ordinary pictures. Based on 19 free Photoshop templates from two design sites, one short of the 20 a grade needs. None had a separate text layer, and we didn’t test photo edits or paintings."
+    }
+  },
   "after-effects": {
     "label": "Projects that opened correctly",
     "total": 20,
