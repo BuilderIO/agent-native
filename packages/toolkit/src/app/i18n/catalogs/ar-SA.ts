@@ -778,7 +778,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.invalidAttachment":
     "تعذّر على مزوّد النموذج قراءة هذا المرفق. للصور، استخدم صورة أصغر بصيغة PNG أو JPEG أو GIF أو WebP؛ وللمستندات، استخدم تنسيقًا مدعومًا أو الصق النص ذي الصلة. إذا كان المرفق رابطًا، فتأكد من إمكانية الوصول إليه علنًا ومن عدم انتهاء صلاحيته، ثم أرفقه مجددًا.",
   "errorMessages.noProviderConnected":
-    "لا يوجد موفّر LLM متصل. افتح الإعدادات > الوكيل > موفّرو الذكاء الاصطناعي، ثم اربط Builder.io أو أضف مفتاح موفّر.",
+    "لا يوجد موفّر LLM متصل. افتح الإعدادات > الوكيل > النموذج، ثم اربط Builder.io أو أضف مفتاح موفّر.",
   "errorMessages.openBuilderSpaceSettings": "فتح إعدادات مساحة Builder",
   "errorMessages.providerAuthentication":
     "رفض مزوّد النموذج مفتاح API المحفوظ. حدّث المفتاح من الإعدادات ← عمليات التكامل ← مفاتيح API، ثم أعد المحاولة.",

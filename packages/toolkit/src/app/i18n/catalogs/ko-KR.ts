@@ -775,7 +775,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.invalidAttachment":
     "모델 제공업체가 이 첨부 파일을 읽지 못했습니다. 이미지는 더 작은 PNG, JPEG, GIF 또는 WebP를 사용하고, 문서는 지원되는 형식을 사용하거나 관련 텍스트를 붙여 넣으세요. URL인 경우 공개적으로 접근할 수 있고 만료되지 않았는지 확인한 뒤 다시 첨부하세요.",
   "errorMessages.noProviderConnected":
-    "연결된 LLM 제공업체가 없습니다. 설정 > 에이전트 > AI 제공업체를 열고 Builder.io를 연결하거나 제공업체 키를 추가하세요.",
+    "연결된 LLM 제공업체가 없습니다. 설정 > 에이전트 > 모델을 열고 Builder.io를 연결하거나 제공업체 키를 추가하세요.",
   "errorMessages.openBuilderSpaceSettings": "Builder 스페이스 설정 열기",
   "errorMessages.providerAuthentication":
     "모델 제공업체가 저장된 API 키를 거부했습니다. 설정 → 연동 → API 키에서 키를 업데이트한 후 다시 시도하세요.",

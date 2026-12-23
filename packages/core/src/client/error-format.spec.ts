@@ -796,6 +796,17 @@ describe("localizeKnownChatErrorText", () => {
 describe("credential failures map on the typed code", () => {
   const translateKnown = (key: string) => `localized:${key}`;
 
+  it("localizes missing-provider guidance in new and saved chats", () => {
+    for (const message of [
+      LLM_MISSING_CREDENTIALS_MESSAGE,
+      "No LLM provider is connected. Open Settings > Agent > AI providers, then connect Builder.io or add a provider key.",
+    ]) {
+      expect(localizeKnownChatErrorText(message, translateKnown)).toBe(
+        "localized:agentChat.errorMessages.noProviderConnected",
+      );
+    }
+  });
+
   it("gives every credential code user-facing text the chat card can show", () => {
     const raw = "upstream said something provider-specific";
     for (const code of Object.keys(CREDENTIAL_ERROR_CODES)) {
