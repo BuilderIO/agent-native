@@ -299,7 +299,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     feedbackCount: feedback.count,
     development: development(guide.name)?.score ?? null,
     compares: comparesFiles(guide.slug),
-    fileNote: fileGrade(guide.slug, guide.name)?.note,
+    compatibility: fileGrade(guide.slug, guide.name),
     standard: standardFor(guide.slug, guide.name),
     discontinued: originalGuide(guide.slug)?.discontinued,
   };

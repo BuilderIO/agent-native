@@ -310,8 +310,8 @@ export type OriginalScores = {
   feedback: number | null;
   development: number | null;
   compares: boolean;
-  /** The original’s own file count, when it earns no letter. */
-  fileNote?: string | undefined;
+  /** Includes count-only results, which have no grade. */
+  compatibility?: FileResult | undefined;
   /** Why the original gets an A for files in its own format. */
   standard?: string | undefined;
   discontinued?: boolean | undefined;
@@ -329,6 +329,8 @@ export type GradeValue = {
   range?: ScoreRange | undefined;
   /** What readers need to know beside this grade. Shown under the table. */
   note?: string | undefined;
+  /** The original’s measured result for the panel behind its grade. */
+  fileResult?: FileResult | undefined;
   /** Why this is an A by definition. Unset when we measured the grade. */
   standard?: string | undefined;
   /** A score without every grade that counts. It has no letter. */
@@ -412,8 +414,15 @@ export function originalValues(
   weights: Weights = defaults,
 ): ProductGrades {
   const gone = scores?.discontinued;
-  const standard = scores?.standard;
-  const files = standard ? 100 : null;
+  const resultFiles = scores?.compatibility;
+  const measured =
+    resultFiles && resultFiles.total >= 20 ? resultFiles : undefined;
+  const standard = measured ? undefined : scores?.standard;
+  const files = measured
+    ? (measured.passed * 100) / measured.total
+    : standard
+      ? 100
+      : null;
   const values = [
     gone ? null : (scores?.features ?? null),
     files,
@@ -437,7 +446,8 @@ export function originalValues(
           value: files,
           applies: scores?.compares ?? true,
           standard,
-          note: scores?.fileNote,
+          note: resultFiles?.note,
+          fileResult: measured,
         },
         {
           value: scores?.performance,

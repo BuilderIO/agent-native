@@ -633,7 +633,8 @@ export function gradePanels({
   const files = product.cells.at(1);
   const feedback = product.cells.at(3);
   const row = results?.find(({ id }) => id === product.id);
-  const compatibility = row && guideScore(row).compatibility;
+  const compatibility =
+    files?.fileResult ?? (row && guideScore(row).compatibility);
   const tested = row && comparedFiles[row.slug]?.tested;
   const panels: Record<string, ReactNode> = {
     Features: (
