@@ -59,7 +59,7 @@ export const marktext: AppGuide = {
   snag: "MarkText went more than four years without a finished release, from March 2022 to May 2026. Updates now come quickly, and some have brought new problems with them.",
   comparison: "Features",
   tradeoff:
-    "MarkText costs nothing and gives you Typora’s way of writing, and it can open several folders in one window. You give up a Mac app that Apple has checked. MarkText also sometimes changes text or spacing outside the part you edited. We edited the same 20 files differently in Typora, and none of them lost text.",
+    "MarkText costs nothing and gives you Typora’s way of writing, and it can open several folders in one window. You give up a Mac app that Apple has checked. MarkText also sometimes changes text or spacing outside the part you edited. We made different edits to the same 20 files in Typora’s free trial. A script found no lost text.",
   compatibility: {
     heading: "Can MarkText open my Typora files?",
     body: "Yes. Both apps save ordinary Markdown files in your own folders, so there’s nothing to convert. **Try it on a copy first, because MarkText can change more of a file than you did.** 7 of 20 test files looked right while you write, and 14 of 20 saved copies looked right in Typora. Two long files lost text in their tables, so keep a copy of the original. Some extras are off until you turn them on in MarkText’s Markdown preferences, including footnotes, highlights, superscript and GitHub-style callouts. Keep pictures in the same place beside your files, so the links still work. New ones you paste go to MarkText’s own folder unless you choose one beside your notes in the settings. Your Typora theme stays behind.",
