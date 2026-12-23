@@ -23,8 +23,10 @@ import {
   emptyChat,
   facts,
   notices,
+  openFile,
   pressEvents,
   reviewBar,
+  setAgentPresent,
   titleBar,
   watchForLook,
 } from "./page.mjs";
@@ -93,7 +95,7 @@ function verifyBuild(patched) {
 /** VS Code's own type check, and the unit tests of the files that the look changes here. Only counts and codes are logged. */
 function unitTests() {
   stage = "TYPES";
-  const run = (file, args, env) =>
+  const run = (file, args) =>
     spawnSync(file, args, {
       cwd: src,
       env,
@@ -114,7 +116,6 @@ function unitTests() {
   const types = run(
     join(src, "node_modules/.bin/tsc"),
     ["--project", "./src/tsconfig.json", "--noEmit", "--skipLibCheck"],
-    env,
   );
   const codes = [...types.stdout.matchAll(/error TS(\d+)/g)].map((m) => Number(m[1]));
   check("types", types.status === 0, {
@@ -132,18 +133,16 @@ function unitTests() {
     ]),
   ];
   for (const file of files) assert(fs.existsSync(join(src, file)));
-  const tests = run(
-    join(src, ".build/electron/My Code.app/Contents/MacOS/My Code"),
-    [
+  const start = (list) =>
+    run(join(src, ".build/electron/My Code.app/Contents/MacOS/My Code"), [
       "test/unit/electron/index.js",
       "--use-mock-keychain",
       "--password-store=basic",
       "--reporter",
       "full-json-stream",
-      ...files.flatMap((file) => ["--run", file]),
-    ],
-    env,
-  );
+      ...list.flatMap((file) => ["--run", file]),
+    ]);
+  const tests = start(files);
   let found = { passed: [], failed: [] };
   let problem;
   try {
@@ -165,9 +164,72 @@ function unitTests() {
     "is empty only without views",
     "the chips of the open file and the selection are visible and work (look: true)",
     "the chips of the open file and the selection are visible and work (look: false)",
+    openFileTest,
   ];
   check("new_unit_tests_ran", wanted.every((title) => titles.some((full) => full.includes(title))));
+  proveOpenFile(start);
   fs.rmSync(home, { recursive: true, force: true, maxRetries: 3 });
+}
+
+const openFileTest =
+  "an open file gets the settings of the look when it goes on and VS Code's own when it goes off";
+/**
+ * Takes out the one condition that makes an open file read its settings again. Exactly the new test must fail then, because
+ * nothing was applied, and everything must pass once the condition is back.
+ */
+function proveOpenFile(start) {
+  stage = "PROOF";
+  const path = "vs/workbench/browser/parts/editor/textEditor";
+  const file = join(src, "src", path + ".ts");
+  const own = fs.readFileSync(file, "utf8");
+  const condition = " || SkinDefaults.applying";
+  assert.equal(own.split(condition).length, 2);
+  const built = () => fs.readFileSync(join(src, "out", path + ".js"), "utf8").includes("SkinDefaults.applying");
+  const once = () => {
+    const tests = start(["src/vs/workbench/contrib/skin/test/browser/skinDefaults.test.ts"]);
+    try {
+      return { status: tests.status, ...read(tests.stdout) };
+    } catch (error) {
+      return { status: tests.status, passed: [], failed: [], problem: fixed(error.message) };
+    }
+  };
+  let without;
+  try {
+    fs.writeFileSync(file, own.replace(condition, ""));
+    rebuild();
+    assert(!built());
+    without = once();
+  } finally {
+    fs.writeFileSync(file, own);
+    rebuild();
+  }
+  assert(built());
+  const [fault] = without.failed;
+  check(
+    "open_file_test_fails_without_fix",
+    without.failed.length === 1 &&
+      fault.title === openFileTest &&
+      JSON.stringify(fault.actualJSON) === "[]" &&
+      JSON.stringify(fault.expectedJSON) === '["look","standard"]',
+    { status: without.status, passing: without.passed.length, failing: without.failed.length, report: without.problem ?? "COMPLETE" },
+  );
+  const again = once();
+  check("open_file_test_passes_with_fix", again.status === 0 && !again.failed.length && again.passed.some((test) => test.title === openFileTest), {
+    status: again.status,
+    passing: again.passed.length,
+    failing: again.failed.length,
+    report: again.problem ?? "COMPLETE",
+  });
+  verifyBuild(true);
+}
+
+/** Behind the firewall like everything here. Only the client's changed files are compiled. */
+function rebuild() {
+  execFileSync(process.execPath, ["build/next/build-fast.ts", "--client-only"], {
+    cwd: src,
+    stdio: "ignore",
+    timeout: 10 * 60_000,
+  });
 }
 
 function removeMod() {
@@ -178,16 +240,7 @@ function removeMod() {
     env: { PATH: "/usr/bin:/bin", ...plainGit },
   });
   const start = Date.now();
-  // Behind the firewall like everything here. Only the client's changed files are compiled.
-  execFileSync(
-    process.execPath,
-    ["build/next/build-fast.ts", "--client-only"],
-    {
-      cwd: src,
-      stdio: "ignore",
-      timeout: 10 * 60_000,
-    },
-  );
+  rebuild();
   log("MOD_REMOVED", { seconds: Math.round((Date.now() - start) / 1000) });
 }
 
@@ -303,7 +356,7 @@ async function byHand(name, fields, part) {
     await part();
   } catch (error) {
     const known = error instanceof Stopped || error instanceof Unsafe;
-    check(name, false, { ...fields, result: known ? fixed(error.code) : "FAILED", button: error.button });
+    check(name, false, { ...fields, result: known ? fixed(error.code) : "FAILED", button: error.button, seen: error.seen });
     throw error;
   }
   check(name, true, fields);
@@ -747,6 +800,23 @@ async function closeWindow(page) {
   profile.agents = undefined;
 }
 
+/** The code file that is open must use the look's settings or VS Code's own, without opening it again. */
+async function openFileIs(page, name, on) {
+  stage = "OPEN_FILE";
+  const expected = {
+    editors: 1,
+    font: on ? "look" : "standard",
+    wraps: on,
+    minimap: !on,
+    minimapShown: !on,
+    stickyScroll: !on,
+  };
+  const right = async () => JSON.stringify(await page.evaluate(openFile)) === JSON.stringify(expected);
+  await until(right, 10_000).catch(() => {});
+  const found = await page.evaluate(openFile);
+  check(name, JSON.stringify(found) === JSON.stringify(expected), found);
+}
+
 function plainEditor(name, found, menuFound, readmeFound) {
   check(name + "_look_off", !found.look && found.leftovers === 0, {
     leftovers: found.leftovers,
@@ -871,6 +941,7 @@ const cases = {
     await runMenuOpens(agents);
     await panelStillThere(agents);
 
+    await openFileIs(page, "open_file_on", true);
     stage = "SWITCH_OFF";
     await page.bringToFront();
     setLook(false);
@@ -888,6 +959,7 @@ const cases = {
       off: font(off),
     });
     log("CODE_FACTS", { on: codeFacts(editor), off: codeFacts(off) });
+    await openFileIs(page, "open_file_after_off", false);
     check("switched_chat_status", off.chatStatus);
     const menuOff = await menu(page);
     const readmeOff = await readme(page);
@@ -911,8 +983,10 @@ const cases = {
     });
     check("reload_shows_no_look", !untouched.seen);
     await shot(page, "untouched");
+    await openFileIs(page, "open_file_off", false);
     setLook(true);
     await lookIs(page, true);
+    await openFileIs(page, "open_file_after_on", true);
     const again = await reload(page);
     check("watcher_sees_look", again.seen);
     stage = "DRAG_PANE";
@@ -1058,8 +1132,9 @@ const cases = {
     await shot(page, "answer", false);
     setLook(false);
     await lookIs(page, false);
+    const agentStillPresent = await page.evaluate(setAgentPresent);
     const off = await under();
-    check("answer_buttons_as_without_look", JSON.stringify(on) === JSON.stringify(off), off);
+    check("answer_buttons_as_without_look", JSON.stringify(on) === JSON.stringify(off), { ...off, agentStillPresent });
   },
 
   /** The title bar for someone who isn't signed in: a long title, the look off and on again, and after quitting. */
@@ -1223,9 +1298,19 @@ const runAll = (names) =>
       profile = undefined;
     },
   });
+/** The class names in VS Code's own style sheets. */
+function knownClasses() {
+  const root = join(src, "src/vs");
+  const names = new Set();
+  for (const file of fs.readdirSync(root, { recursive: true }))
+    if (file.endsWith(".css"))
+      for (const [, name] of fs.readFileSync(join(root, file), "utf8").matchAll(/\.([a-z][a-z-]{1,60})(?![\w-])/g)) names.add(name);
+  return names;
+}
 const compareAll = (a, b) =>
   compare(a, b, views, {
     log,
+    known: knownClasses,
     read: (name) => ({
       elements: JSON.parse(fs.readFileSync(join(out, name + ".json"), "utf8"))
         .elements,

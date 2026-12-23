@@ -20,7 +20,7 @@ import { plainGit, verifySource } from "./identity.mjs";
 import { captures, fileOf, published, widths } from "./media.mjs";
 import { armPress, disarmPress, pressEvents } from "./page.mjs";
 import { clickButton, clickButtons, moveAndReturn } from "./press.mjs";
-import { compare, runCases, until } from "./runner.mjs";
+import { compare, differences, runCases, until } from "./runner.mjs";
 import { reviewChanges } from "./project.mjs";
 import { read } from "./report.mjs";
 import { facts, run, shoot } from "./shoot.mjs";
@@ -259,7 +259,9 @@ test("comparison", () => {
   assert.equal(compare("a", "b", ["x", "y"], { read, log }), false);
   assert.deepEqual(codes, [
     ["COMPARE", 1, 1],
+    ["COMPARE_ELEMENTS", undefined, undefined],
     ["COMPARE", 1, 1],
+    ["COMPARE_ELEMENTS", undefined, undefined],
     ["COMPARE_MISSING", undefined, undefined],
   ]);
 });
@@ -436,6 +438,22 @@ test("a button that gets no click is named, and the others are still tried", asy
   ]);
   assert.deepEqual(h.result(), { presses: 3, disarmed: 1 });
 });
+for (const half of [["pointerdown", "pointerup", "click"], ["mousedown"], ["mousedown", "mouseup"], ["pointerdown", "mouseup"]])
+  test(`nothing is pressed or dragged after ${half.join(" and ")} without the rest of the click`, async () => {
+    const h = hand({ events: (n) => (n === 1 ? half.map((type) => ({ type, inside: true })) : all(true)) });
+    // The order of the real case: every button, then the window by its strip.
+    const part = async () => {
+      await clickButtons(h.tools, three);
+      await moveAndReturn(h.tools, [100, 20]);
+    };
+    await assert.rejects(part(), { code: "CLICK_MISSING", seen: half, button: { number: 1, name: "sidebar" } });
+    assert.deepEqual(h.result(), { presses: 1, disarmed: 1 });
+  });
+test("a click that arrives a moment later counts", async () => {
+  let late = false;
+  const h = hand({ events: () => all(true).slice(0, late ? 3 : 2), wait: () => (late = true) });
+  assert.deepEqual(await clickButtons(h.tools, three.slice(0, 1)), []);
+});
 for (const [name, options, code, presses] of [
   ["no button at the point", { armed: false }, "NO_BUTTON_THERE", 0],
   ["a denied press", { answer: () => ({ code: "NOT_ALLOWED" }) }, "NOT_ALLOWED", 1],
@@ -443,6 +461,7 @@ for (const [name, options, code, presses] of [
   ["an answer that isn't a code", { answer: () => ({ code: "some text" }) }, "NO_ANSWER", 1],
   ["a click on another button", { events: (n) => all(n < 2) }, "WRONG_BUTTON", 2],
   ["half a click", { events: () => all(true).slice(0, 2) }, "CLICK_MISSING", 1],
+  ["half a click on another button", { events: () => all(false).slice(0, 2) }, "WRONG_BUTTON", 1],
   ["two clicks", { events: () => [...all(true), ...all(true)] }, "PRESSED_TWICE", 1],
   ["a click that moves the window", { answer: () => ({ movedX: 3 }) }, "CLICK_MOVED_WINDOW", 1],
   ["a move that only the app knows of", { app: (place) => (place.y += 1) }, "CLICK_MOVED_WINDOW", 1],
@@ -496,13 +515,16 @@ function madeUpPage(t) {
   globalThis.removeEventListener = (type) => listeners.delete(type);
   const acted = [];
   const press = (kind) => {
-    for (const type of ["mousedown", "mouseup", "click"]) {
+    let mouse = true;
+    for (const type of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"]) {
+      // The Pointer Events standard: after a pointerdown that was prevented, only the click still follows.
+      if (!mouse && type.startsWith("mouse")) continue;
       let through = true;
       listeners.get(type)?.({
         type,
         composedPath: () => [button[kind]],
         stopImmediatePropagation: () => (through = false),
-        preventDefault() {},
+        preventDefault: () => type === "pointerdown" && (mouse = false),
       });
       if (through) acted.push(kind + " " + type);
     }
@@ -520,12 +542,14 @@ test("Search may act, and nothing else", (t) => {
   assert.deepEqual(acted, []);
   assert(pressEvents().every((e) => !e.inside));
   press("search");
-  assert.deepEqual(acted, ["search mousedown", "search mouseup", "search click"]);
+  const whole = ["pointerdown", "mousedown", "pointerup", "mouseup", "click"];
+  assert.deepEqual(acted, whole.map((type) => "search " + type));
 
   // Without a named button nothing gets through, not even on the right one.
   acted.length = 0;
   assert.equal(armPress({ point: [10, 20] }), true);
   press("search");
+  assert.deepEqual(pressEvents(), whole.map((type) => ({ type, inside: true })));
   press("other");
   assert.deepEqual(acted, []);
   disarmPress();
@@ -543,6 +567,24 @@ test("no strip, no buttons", async () => {
   assert.equal(h.result().presses, 0);
 });
 
+test("elements that differ are named without a word or value of theirs", () => {
+  const row = (name, place, text) => [name, place, "red", "blue", "0", "Menlo", "1", text].join(" | ");
+  const known = new Set(["action-item", "part"]);
+  const a = [row("div.action-item.secret-name", "1,2,3,4", "secret words"), row("a.part", "0,0,1,1", "")];
+  const b = [row("div.action-item.secret-name", "1,2,9,4", "other words"), row("b.unknown", "5,5,5,5", "secret")];
+  const found = differences(a, b, known);
+  assert.deepEqual(found, [
+    { side: "both", name: ["action-item"], parts: ["place", "text"] },
+    { side: "a", name: ["part"] },
+    { side: "b", name: [] },
+  ]);
+  assert(!/secret|words|red|\d/.test(JSON.stringify(found)));
+  const logged = [];
+  const read = (name) => ({ elements: name === "x-agents" ? a : b, picture: Buffer.from(name) });
+  assert(compare("x", "y", ["agents"], { read, log: (code, fields) => logged.push([code, fields]), known: () => known }));
+  assert.deepEqual(logged.map(([code]) => code), ["COMPARE", "COMPARE_ELEMENTS"]);
+  assert.deepEqual([logged[0][1].onlyA, logged[0][1].onlyB, logged[1][1].elements], [2, 2, found]);
+});
 test("a report counts only when it is complete", () => {
   const line = (...event) => JSON.stringify(event);
   const pass = line("pass", { title: "a", fullTitle: "suite a" });

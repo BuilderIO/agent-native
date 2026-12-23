@@ -227,6 +227,50 @@ export async function addAnswer({ question, answer, changes }) {
   return session.scheme;
 }
 
+/**
+ * Sets that same condition again and returns what it was. VS Code forgets it whenever default settings change, and works it
+ * out from its real extensions.
+ */
+export async function setAgentPresent() {
+  const load = (path) =>
+    import(new URL(`vs/${path}.js`, globalThis._VSCODE_FILE_ROOT).href);
+  const [{ getWorkbenchContribution }, { IContextKeyService }] = await Promise.all(
+    ["workbench/common/contributions", "platform/contextkey/common/contextkey"].map(load),
+  );
+  const services = getWorkbenchContribution("workbench.contrib.agentHostContribution")._instantiationService;
+  const keys = services.invokeFunction((accessor) => accessor.get(IContextKeyService));
+  const name = "chatPanelExtensionParticipantRegistered";
+  const before = keys.getContextKeyValue(name) === true;
+  keys.createKey(name, true).set(true);
+  return before;
+}
+
+/** The settings that the open code file really uses, and whether its minimap is on screen. Fixed names, numbers and yes or no. */
+export async function openFile() {
+  const load = (path) =>
+    import(new URL(`vs/${path}.js`, globalThis._VSCODE_FILE_ROOT).href);
+  const [{ getWorkbenchContribution }, { ICodeEditorService }] = await Promise.all(
+    ["workbench/common/contributions", "editor/browser/services/codeEditorService"].map(load),
+  );
+  const services = getWorkbenchContribution("workbench.contrib.agentHostContribution")._instantiationService;
+  const editors = services
+    .invokeFunction((accessor) => accessor.get(ICodeEditorService))
+    .listCodeEditors()
+    .filter((one) => one.getDomNode()?.closest(".part.editor") && one.getModel()?.uri.path.endsWith("/tide.ts"));
+  if (editors.length !== 1) return { editors: editors.length };
+  const used = editors[0].getRawOptions();
+  const font = used.fontFamily ?? "";
+  const map = editors[0].getDomNode().querySelector(".minimap")?.getBoundingClientRect();
+  return {
+    editors: 1,
+    font: /^Menlo, monospace/.test(font) ? "look" : /^Menlo, Monaco/.test(font) ? "standard" : "other",
+    wraps: used.wordWrap === "on",
+    minimap: used.minimap?.enabled === true,
+    minimapShown: !!map && map.width > 0 && map.height > 0,
+    stickyScroll: used.stickyScroll?.enabled === true,
+  };
+}
+
 /** The bar that asks whether to keep a change. Is it whole, inside its editor, and can each of its buttons be reached? */
 export function reviewBar() {
   const shown = (el) => {
@@ -470,7 +514,8 @@ export function armPress({ point, act }) {
     events.push({ type: e.type, inside });
     if (act && inside) return;
     e.stopImmediatePropagation();
-    e.preventDefault();
+    // Without its pointerdown, the browser would leave out mousedown and mouseup too.
+    if (!e.type.startsWith("pointer")) e.preventDefault();
   };
   for (const type of types) addEventListener(type, note, true);
   globalThis.__press = {

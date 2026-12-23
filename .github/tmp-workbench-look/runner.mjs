@@ -28,8 +28,27 @@ export async function runCases(names, { run, close, clean, log }) {
 export const lineOf = (error) =>
   Number(/look\.mjs:(\d+)/.exec(error?.stack ?? "")?.[1] ?? 0);
 
-/** Counts elements that only one of two versions shows. False when one of the views is missing. */
-export function compare(a, b, views, { read, log }) {
+/** What `describe` in page.mjs notes about an element after its name, in this order. */
+const parts = ["place", "color", "background", "border", "font", "opacity", "text"];
+/**
+ * Which elements differ, for the public log: class names from VS Code's own style sheets and icons, and which of their parts
+ * differ. No text and no value of one. An element without a partner of the same name has no `parts`.
+ */
+export function differences(onlyA, onlyB, known) {
+  const split = (row) => row.split(" | ");
+  const name = (row) => split(row)[0].split(".").filter((word, i) => i && (known.has(word) || /^codicon(-[a-z]+)*$/.test(word))).slice(0, 6);
+  const rest = [...onlyB];
+  const pairs = onlyA.map((row) => {
+    const i = rest.findIndex((other) => split(other)[0] === split(row)[0]);
+    if (i < 0) return { side: "a", name: name(row) };
+    const [first, second] = [split(row), split(rest.splice(i, 1)[0])];
+    return { side: "both", name: name(row), parts: parts.filter((_, n) => first[n + 1] !== second[n + 1]) };
+  });
+  return [...pairs, ...rest.map((row) => ({ side: "b", name: name(row) }))];
+}
+
+/** Counts elements that only one of two versions shows, and names them when they are few. False when a view is missing. */
+export function compare(a, b, views, { read, log, known = () => new Set() }) {
   let complete = true;
   const only = (left, right) => {
     const rest = new Map();
@@ -38,7 +57,7 @@ export function compare(a, b, views, { read, log }) {
       const n = rest.get(row) ?? 0;
       if (n) rest.set(row, n - 1);
       return !n;
-    }).length;
+    });
   };
   for (const view of views) {
     let first, second;
@@ -50,15 +69,20 @@ export function compare(a, b, views, { read, log }) {
       log("COMPARE_MISSING", { a, b, view });
       continue;
     }
+    const onlyA = only(first.elements, second.elements);
+    const onlyB = only(second.elements, first.elements);
     log("COMPARE", {
       a,
       b,
       view,
       elements: first.elements.length,
-      onlyA: only(first.elements, second.elements),
-      onlyB: only(second.elements, first.elements),
+      onlyA: onlyA.length,
+      onlyB: onlyB.length,
       samePicture: first.picture.equals(second.picture),
     });
+    const few = onlyA.length + onlyB.length;
+    if (few && few <= 12)
+      log("COMPARE_ELEMENTS", { a, b, view, elements: differences(onlyA, onlyB, known()) });
   }
   return complete;
 }

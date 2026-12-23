@@ -3844,6 +3844,27 @@ index 85927197f1e5455f15b3bdcda3ab11812135c02b..afbdaba60966c5bca9a9cc04589230b0
  		editorActionsToolbar.setActions(prepareActions(primary), prepareActions(secondary));
  		this.editorActionsToolbarHasActions = primary.length > 0 || secondary.length > 0;
  
+diff --git a/src/vs/workbench/browser/parts/editor/textEditor.ts b/src/vs/workbench/browser/parts/editor/textEditor.ts
+index 817d9febf0f10518c5a95d54c22c1bc3ff77bb27..23b2d0f14f68287bc0b60e3d236300ad6e004e1a 100644
+--- a/src/vs/workbench/browser/parts/editor/textEditor.ts
++++ b/src/vs/workbench/browser/parts/editor/textEditor.ts
+@@ -29,6 +29,7 @@ import { IEditorOptions, ITextEditorOptions, TextEditorSelectionRevealType, Text
+ import { ICursorPositionChangedEvent } from '../../../../editor/common/cursorEvents.js';
+ import { IFileService } from '../../../../platform/files/common/files.js';
+ import { IMarkdownString } from '../../../../base/common/htmlContent.js';
++import { SkinDefaults } from '../../../contrib/skin/common/skinDefaults.js';
+ 
+ export interface IEditorConfiguration {
+ 	editor: object;
+@@ -109,7 +110,7 @@ export abstract class AbstractTextEditor<T extends IEditorViewState> extends Abs
+ 	}
+ 
+ 	protected shouldHandleConfigurationChangeEvent(e: ITextResourceConfigurationChangeEvent, resource: URI | undefined): boolean {
+-		return e.affectsConfiguration(resource, 'editor') || e.affectsConfiguration(resource, 'problems.visibility');
++		return e.affectsConfiguration(resource, 'editor') || e.affectsConfiguration(resource, 'problems.visibility') || SkinDefaults.applying;
+ 	}
+ 
+ 	private consumePendingConfigurationChangeEvent(): void {
 diff --git a/src/vs/workbench/browser/parts/titlebar/titlebarPart.ts b/src/vs/workbench/browser/parts/titlebar/titlebarPart.ts
 index c274822a78ac36227bdd5600fddf2c8f16fa7aac..500124d0bd3da488e8f0b9c2cb9796a374d2c194 100644
 --- a/src/vs/workbench/browser/parts/titlebar/titlebarPart.ts
@@ -6704,6 +6725,27 @@ index 81ae2d1bdd87a078ef32464c460b74bea4ca5ed9..1593f4358717ef80e2b48dec2207e720
  			} catch (error) {
  				if (isCancellationError(error) || token.isCancellationRequested) {
  					throw error;
+diff --git a/src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.ts b/src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.ts
+index 7edc0f40116e22e8a1541695ba01bdcf90f0ded7..3a3ab226f647068aa07358da4f120e2bc706713d 100644
+--- a/src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.ts
++++ b/src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.ts
+@@ -30,6 +30,7 @@ import { DEFAULT_EDITOR_ASSOCIATION, EditorInputCapabilities, EditorInputWithOpt
+ import { EditorInput, IEditorCloseHandler } from '../../../common/editor/editorInput.js';
+ import { IEditorResolverService, RegisteredEditorPriority } from '../../../services/editor/common/editorResolverService.js';
+ import { ILanguageSupport, ITextFileEditorModel, ITextFileService, TextFileOperationError, TextFileOperationResult } from '../../../services/textfile/common/textfiles.js';
++import { SkinDefaults } from '../../skin/common/skinDefaults.js';
+ import { MultiDiffEditorIcon } from './icons.contribution.js';
+ import { IMultiDiffSourceResolverService, IResolvedMultiDiffSource, MultiDiffEditorItem } from './multiDiffSourceResolverService.js';
+ 
+@@ -289,7 +290,7 @@ export class MultiDiffEditorInput extends EditorInput implements ILanguageSuppor
+ 					} satisfies IDiffEditorOptions;
+ 				},
+ 				onOptionsDidChange: h => this._textResourceConfigurationService.onDidChangeConfiguration(e => {
+-					if (e.affectsConfiguration(uri, 'editor') || e.affectsConfiguration(uri, 'diffEditor')) {
++					if (e.affectsConfiguration(uri, 'editor') || e.affectsConfiguration(uri, 'diffEditor') || SkinDefaults.applying) {
+ 						h();
+ 					}
+ 				}),
 diff --git a/src/vs/workbench/contrib/sessions/browser/agentHostShortcutsWidget.ts b/src/vs/workbench/contrib/sessions/browser/agentHostShortcutsWidget.ts
 index 95130f77e5c64f1f36dd0f40a74e118845c2f6f0..4d556877f6943ced1de01e90eb6792170fad2d34 100644
 --- a/src/vs/workbench/contrib/sessions/browser/agentHostShortcutsWidget.ts
@@ -11946,10 +11988,10 @@ index 0000000000000000000000000000000000000000..757f388e13b0dfef7e3368bf0ac22ddc
 +}
 diff --git a/src/vs/workbench/contrib/skin/common/skinDefaults.ts b/src/vs/workbench/contrib/skin/common/skinDefaults.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..a848f10ae156221e1e5399b8e7636e852021ea14
+index 0000000000000000000000000000000000000000..9a693250f734c3148f40876aae16e32719d8456d
 --- /dev/null
 +++ b/src/vs/workbench/contrib/skin/common/skinDefaults.ts
-@@ -0,0 +1,80 @@
+@@ -0,0 +1,95 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -11999,6 +12041,16 @@ index 0000000000000000000000000000000000000000..a848f10ae156221e1e5399b8e7636e85
 +
 +/** Entry points declare their defaults without changing the registry before user settings load. */
 +export class SkinDefaults {
++	private static _applying = false;
++
++	/**
++	 * Whether the settings change being announced comes from here. Such an event can't be asked about one resource: its
++	 * previous values are the new ones already. Open editors read their settings again instead.
++	 */
++	static get applying(): boolean {
++		return SkinDefaults._applying;
++	}
++
 +	private readonly defaults: { value: IConfigurationDefaults; allowHighContrast: boolean }[] = [];
 +
 +	add(value: IConfigurationDefaults, allowHighContrast = true): void {
@@ -12024,7 +12076,12 @@ index 0000000000000000000000000000000000000000..a848f10ae156221e1e5399b8e7636e85
 +			}
 +		}
 +		if (addedDefaults.length || removedDefaults.length) {
-+			registry.deltaConfiguration({ addedDefaults, removedDefaults });
++			SkinDefaults._applying = true;
++			try {
++				registry.deltaConfiguration({ addedDefaults, removedDefaults });
++			} finally {
++				SkinDefaults._applying = false;
++			}
 +		}
 +	}
 +}
@@ -12328,20 +12385,31 @@ index 0000000000000000000000000000000000000000..874fa52f552fd88ff834bd6f37b0cca1
 +});
 diff --git a/src/vs/workbench/contrib/skin/test/browser/skinDefaults.test.ts b/src/vs/workbench/contrib/skin/test/browser/skinDefaults.test.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..88824ad4771786439b5a29d12dcb5200dcb8aa80
+index 0000000000000000000000000000000000000000..754b1598db77b440064d08e263787c8eae84ceb9
 --- /dev/null
 +++ b/src/vs/workbench/contrib/skin/test/browser/skinDefaults.test.ts
-@@ -0,0 +1,61 @@
+@@ -0,0 +1,117 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
 + *--------------------------------------------------------------------------------------------*/
 +
 +import assert from 'assert';
++import { Schemas } from '../../../../../base/common/network.js';
++import { URI } from '../../../../../base/common/uri.js';
++import { upcastPartial } from '../../../../../base/test/common/mock.js';
 +import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../base/test/common/utils.js';
++import { ILanguageService } from '../../../../../editor/common/languages/language.js';
++import { IModelService } from '../../../../../editor/common/services/model.js';
++import { TextResourceConfigurationService } from '../../../../../editor/common/services/textResourceConfigurationService.js';
 +import { Extensions, IConfigurationDefaults, IConfigurationRegistry } from '../../../../../platform/configuration/common/configurationRegistry.js';
++import { ConfigurationService } from '../../../../../platform/configuration/common/configurationService.js';
 +import { TestConfigurationService } from '../../../../../platform/configuration/test/common/testConfigurationService.js';
++import { createInMemoryFileService } from '../../../../../platform/files/test/common/inMemoryFileService.js';
++import { NullLogService } from '../../../../../platform/log/common/log.js';
++import { NullPolicyService } from '../../../../../platform/policy/common/policy.js';
 +import { Registry } from '../../../../../platform/registry/common/platform.js';
++import { AbstractTextEditor } from '../../../../browser/parts/editor/textEditor.js';
 +import { SKIN_SETTING_ID } from '../../common/skin.js';
 +import { SkinDefaults } from '../../common/skinDefaults.js';
 +
@@ -12390,6 +12458,51 @@ index 0000000000000000000000000000000000000000..88824ad4771786439b5a29d12dcb5200
 +		} finally {
 +			await configuration.setUserConfiguration(SKIN_SETTING_ID, false);
 +			defaults.apply(configuration);
++		}
++	});
++
++	test('an open file gets the settings of the look when it goes on and VS Code\'s own when it goes off', async () => {
++		const look = new TestConfigurationService({ [SKIN_SETTING_ID]: false });
++		store.add(look.onDidChangeConfigurationEmitter);
++		const registry = Registry.as<IConfigurationRegistry>(Extensions.Configuration);
++		const node = registry.registerConfiguration({ id: 'testOpenFile', properties: { 'editor.testOpenFile': { type: 'string', default: 'standard' } } });
++		const extension: IConfigurationDefaults = { source: 'testExtension', overrides: { 'editor.testOpenFile': 'extension' } };
++		const defaults = new SkinDefaults();
++		defaults.add({ source: 'testOpenFileSkin', donotCache: true, overrides: { 'editor.testOpenFile': 'look' } });
++		try {
++			const configuration = store.add(new ConfigurationService(URI.file('settings.json'), createInMemoryFileService(store, Schemas.file), new NullPolicyService(), new NullLogService()));
++			await configuration.initialize();
++			const settings = store.add(new TextResourceConfigurationService(
++				configuration,
++				upcastPartial<IModelService>({ getModel: () => null }),
++				upcastPartial<ILanguageService>({ guessLanguageIdByFilepathOrFirstLine: () => null }),
++			));
++			const applied: string[] = [];
++			const resource = URI.file('open.txt');
++			// VS Code's own handling of a change, without the rest of an editor pane.
++			const pane = Object.assign(Object.create(AbstractTextEditor.prototype), {
++				textResourceConfigurationService: settings,
++				getActiveResource: () => resource,
++				isVisible: () => true,
++				computeConfiguration: (value: { editor: { testOpenFile: string } }) => ({ testOpenFile: value.editor.testOpenFile }),
++				updateEditorControlOptions: (options: { testOpenFile: string }) => applied.push(options.testOpenFile),
++			});
++			store.add(settings.onDidChangeConfiguration(e => pane.handleConfigurationChangeEvent(e)));
++
++			await look.setUserConfiguration(SKIN_SETTING_ID, true);
++			defaults.apply(look);
++			await look.setUserConfiguration(SKIN_SETTING_ID, false);
++			defaults.apply(look);
++			assert.deepStrictEqual(applied, ['look', 'standard']);
++
++			// Defaults from elsewhere are handled as without the look.
++			registry.registerDefaultConfigurations([extension]);
++			assert.deepStrictEqual({ applied, applying: SkinDefaults.applying }, { applied: ['look', 'standard'], applying: false });
++		} finally {
++			await look.setUserConfiguration(SKIN_SETTING_ID, false);
++			defaults.apply(look);
++			registry.deregisterDefaultConfigurations([extension]);
++			registry.deregisterConfigurations([node]);
 +		}
 +	});
 +});

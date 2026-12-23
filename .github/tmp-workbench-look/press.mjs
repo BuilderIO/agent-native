@@ -40,16 +40,22 @@ async function gesture({ press, bounds }, before, point, by = [0, 0]) {
 export async function clickButton(tools, point, { act } = {}) {
   need(await tools.arm(point, act), "NO_BUTTON_THERE");
   await gesture(tools, await tools.bounds(), point);
-  const events = await tools.events();
-  if (!events.some((e) => ["mousedown", "mouseup", "click"].includes(e.type))) {
+  const types = ["mousedown", "mouseup", "click"];
+  let events = await tools.events();
+  if (!types.every((type) => events.some((e) => e.type === type))) {
+    await tools.wait(500); // The last one may still be on its way.
+    events = await tools.events();
+  }
+  if (!events.some((e) => types.includes(e.type))) {
     const error = new Stopped("CLICK_MISSING");
     // A disabled button still gets the pointer events. A strip that drags the window keeps those too.
     error.pointer = events.some((e) => e.type === "pointerdown");
     throw error;
   }
-  for (const type of ["mousedown", "mouseup", "click"]) {
+  for (const type of types) {
     const seen = events.filter((e) => e.type === type);
-    need(seen.length === 1, seen.length ? "PRESSED_TWICE" : "CLICK_MISSING");
+    if (!seen.length) throw Object.assign(new Stopped("CLICK_MISSING"), { seen: events.map((e) => e.type) });
+    need(seen.length === 1, "PRESSED_TWICE");
     need(seen[0].inside, "WRONG_BUTTON");
   }
 }
