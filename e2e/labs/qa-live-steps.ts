@@ -6,7 +6,7 @@ import {
   waitForQaUrl,
   runQaHistoryNavigation,
 } from "./qa-history-navigation.ts";
-import { resolveReadOnlyQaPath } from "./qa-read-only.ts";
+import { qaAppUrl } from "./qa-shared-target.ts";
 import { QA_SIGN_IN_PATH } from "./qa-sign-in-selectors.ts";
 
 export type QaStep =
@@ -113,9 +113,7 @@ export async function runStep(
   }
   const s = interpolate(step);
   if ("goto" in s) {
-    const route = normalizeQaTargetRoute(target.app, s.goto);
-    const gotoPath = route.startsWith("/") ? route : `/${route}`;
-    await page.goto(`${appBase}${resolveReadOnlyQaPath(target, gotoPath)}`, {
+    await page.goto(qaAppUrl(appBase, target, s.goto), {
       waitUntil: "domcontentloaded",
       timeout: 60_000,
     });

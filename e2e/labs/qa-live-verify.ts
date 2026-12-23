@@ -30,7 +30,6 @@ import {
   type QaEmailLinkFailureStage,
   type SignInStage,
 } from "./qa-email-link.ts";
-import { normalizeQaTargetRoute } from "./qa-history-navigation.ts";
 import {
   runStep,
   signInThroughUi,
@@ -45,10 +44,9 @@ import {
 import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
-  resolveReadOnlyQaPath,
 } from "./qa-read-only.ts";
 import { runSharedObject } from "./qa-shared-object.ts";
-import { validateSharedObjectTarget } from "./qa-shared-target.ts";
+import { qaAppUrl, validateSharedObjectTarget } from "./qa-shared-target.ts";
 import {
   QA_SIGN_IN_PATH,
   QA_SIGN_IN_SELECTORS,
@@ -732,14 +730,10 @@ async function main() {
       });
     }
     await timed("open app", async () => {
-      const route = normalizeQaTargetRoute(target.app, target.path ?? "/");
-      await page.goto(
-        `${appBase}${readOnlyMode ? resolveReadOnlyQaPath(target, route) : route}`,
-        {
-          waitUntil: "domcontentloaded",
-          timeout: 60_000,
-        },
-      );
+      await page.goto(qaAppUrl(appBase, target, target.path), {
+        waitUntil: "domcontentloaded",
+        timeout: 60_000,
+      });
       await page
         .waitForLoadState("networkidle", { timeout: 20_000 })
         .catch(() => undefined);
