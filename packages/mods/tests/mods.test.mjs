@@ -975,6 +975,26 @@ test("the publishing check separates app paths from home folders", () => {
     "+-----BEGIN PRIVATE KEY-----",
   ])
     assert.equal(hasPrivateText(text + next), true, text);
+  const app = 'import HomePage from "@/components/home/HomePage";\n';
+  assert.equal(hasPrivateText(app), false);
+  for (const text of [
+    'const dir="/Users/sam";',
+    'const dir="/home/sam";',
+    "const dir='/Users/sam'",
+    "const dir=`/home/sam`",
+    "HOME=/Users/sam",
+    "cd /home/sam",
+    "cd C:/Users/sam",
+    "file:///Users/sam",
+    "/Users/Sam Lee",
+    'to="/users/settings"',
+    'to="/home/overview"',
+  ])
+    for (const end of ["", "\n", "\r\n", "\nplain text\n"]) {
+      assert.equal(hasPrivateText(text + end), true, text);
+      assert.equal(hasPrivateText(app + "+" + text + end), true, text);
+      assert.equal(hasPrivateText(app + "+" + text + end + app), true, text);
+    }
 });
 
 test("a multi-add publishes nothing on conflict and refuses stale or checked-out results", (t) => {

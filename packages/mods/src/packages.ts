@@ -186,7 +186,7 @@ export function hasPrivateText(text: string) {
   const checked = text.replace(appPath, (path) =>
     path.replace(/\/(?:home|users)(?=\/)/g, "/_"),
   );
-  return /(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_|sk-)[\w-]{20,}|\/(Users|home)\/[^/]+\/|[A-Za-z]:\\Users\\)/i.test(
+  return /(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_|sk-)[\w-]{20,}|\/(?:Users|home)\/[^/]|[A-Za-z]:\\Users\\)/i.test(
     checked,
   );
 }
