@@ -8,6 +8,8 @@ export const appflowy: AppGuide = {
   title: "AppFlowy review: can you have Notion without the cloud?",
   description:
     "AppFlowy suits people who like how Notion works but want their notes on their own computer. Keep Notion if other people depend on your workspace.",
+  intro:
+    "Can you take a project out of Notion and keep working offline? We turned a list of prints into a board in AppFlowy without an account. The surprise came when we checked the loan dates.",
   edition:
     "Tested December 2026 · AppFlowy 0.15.3 on a Mac, without an account (also runs on Windows, Linux, iPhone, iPad, Android and in a browser)",
   choice: "A free, open-source workspace much like Notion",
@@ -39,33 +41,32 @@ export const appflowy: AppGuide = {
     good: [
       "**You can start without signing up.** AppFlowy opens to a page where you can mix text, pictures, checklists and tables. Used this way it’s free, and it keeps working when you’re offline.",
       "**One list can be a table, a board and a calendar.** Add a board or a calendar to a table and it shows the same rows, so there’s only one list to keep up to date. AppFlowy says tables can also link to each other and use formulas.",
-      "**Most of a Notion table comes across.** Export from Notion as Markdown and CSV, and AppFlowy opens those files without an account. In our sample files, it recognized amounts, checkboxes and web links, and turned repeated words into colored tags. Formulas arrive as plain results.",
-      "**You can get your work back out.** Save a page as a PDF, a web page or Markdown, and a table as a CSV file. That’s one page at a time. A small add-on in our Store, called a mod, can save the whole workspace. It leaves out attachments and databases, so your tables and boards aren’t in it.",
+      "**AppFlowy recognizes more than text.** In our sample CSV files it picked out amounts, checkboxes and web links and turned repeated words into colored tags. You’ll need to rebuild formulas from their results.",
+      "**You can get your work back out.** Save a page as a PDF, a web page or Markdown, and a table as a CSV file. The Export Markdown mod in our Store saves a folder of pages at once. Keep separate copies of attachments, chats and databases.",
     ],
     bad: [
-      "**Dates and pictures can go wrong when you move.** Every date we brought in landed a day early, on a Mac set to US Pacific time. Pictures kept in a folder beside the page, the way Notion exports them, never appeared. Move one small table first and check it against Notion.",
-      "**A team pays more than on Notion Plus.** Adding people to AppFlowy’s cloud takes Pro, at $12 a person each month when you pay for a year. Notion Plus is $10. The timeline needs Pro too, and forms need at least a free cloud account.",
-      "**You need a second copy of important work.** In 2024, one person called syncing notes between devices “very unreliable”. Export any page you couldn’t replace.",
+      "**Check dates and pictures before you switch.** On a Mac set to US Pacific time, every date in our sample tables appeared a day early. Pictures stored beside our Markdown pages didn’t appear. Try a small project first and compare it with the original.",
+      "**A team pays more than on Notion Plus.** AppFlowy lists Pro at $12 per person a month with annual billing. Notion Plus costs $10 on the same terms. AppFlowy’s cloud requires Pro to add members or use a timeline.",
     ],
   },
   headline: "How does AppFlowy feel next to Notion?",
   body: "If you know Notion, you can skip the tour. **In AppFlowy, pages nest in a sidebar on the left, and one page can mix pictures, checklists and tables.** AppFlowy opens straight to a page, with no sign-up.",
   result:
-    "AppFlowy feels close enough to Notion that you can start planning right away.",
-  snag: "Without an account, the timeline and forms are switched off in AppFlowy. In its cloud, the timeline needs Pro.",
+    "The same list of tasks can fill a board or a calendar without making a second copy.",
+  snag: "Without an account, we couldn’t use AppFlowy’s timeline or forms.",
   comparison: "Features",
   tradeoff:
-    "AppFlowy gives you Notion’s mix of pages and tables on your own computer. You give up easy sharing with a team. The app is open source. The server that syncs and shares isn’t.",
+    "AppFlowy gives you Notion’s mix of pages and tables on your own computer. Sharing takes more setup. AppFlowy publishes its app as open source and licenses its sync server separately.",
   compatibility: {
     heading: "Can you bring your Notion pages into AppFlowy?",
-    body: "Yes, in one of two ways. Without an account, AppFlowy opens the Markdown and CSV files in a Notion export once you unzip it. **AppFlowy’s cloud takes the whole export and builds a new workspace from it**, and its free plan holds 100 MB. We tried the first way with files we made in Notion’s layout, and every date landed a day early on our Mac, set to US Pacific time.",
+    body: "**For a local copy, choose Markdown and CSV when you export from Notion.** Unzip the download and import the pages and tables separately. In our sample files, dates shifted and pictures went missing. For a whole workspace, AppFlowy’s guide describes a separate import through its cloud.",
     evidence: {
       label: "How to move from Notion to AppFlowy’s cloud",
       href: "https://docs.appflowy.io/docs/guides/import-from-notion",
     },
   },
   takeaway:
-    "**Switch to AppFlowy if you love how Notion works, mostly use it alone at a desk, and want your notes on your own computer.** Stay with Notion if a team shares your workspace.",
+    "**Choose AppFlowy if you mostly work alone and want to keep your pages, boards and calendars on your own computer.** Try one project first and check its dates and pictures. Stay with Notion if your team already shares databases and sets permissions page by page.",
   original: "notion",
   studies: {},
   stories: [
@@ -73,7 +74,7 @@ export const appflowy: AppGuide = {
       kind: "images",
       id: "tables-boards-and-calendars-in-appflowy",
       heading: "Can one AppFlowy table be a board and a calendar too?",
-      body: "Yes, and this is the best reason to choose it. We made a table of eight prints in AppFlowy, then added a board from the menu beside it. **It’s the same list, seen another way.** Our loan dates went onto a calendar just as easily, though each one landed a day early, as you’ll see below. If you plan on a timeline in Notion, you’ll have to pay for one here: in AppFlowy’s cloud it comes with Pro.",
+      body: "**You can group the prints by status without making a second list.** We added a board to the table of prints and used a calendar to see when loans were due. AppFlowy lists the timeline on its Pro plan.",
       images: [
         {
           label: "AppFlowy board",
@@ -94,7 +95,7 @@ export const appflowy: AppGuide = {
       kind: "images",
       id: "moving-dates-and-pictures-to-appflowy",
       heading: "Will my dates and pictures survive the move to AppFlowy?",
-      body: "This is where AppFlowy struggles. It recognized our dates, amounts, checkboxes and links, and turned repeated words into colored tags. **But every date we brought in landed a day early.** Our Mac was set to US Pacific time, and yours may behave differently. Pictures stored in a folder beside the page, the way Notion exports them, never appeared. Import one small table first and check every date in it against Notion before you move the rest.",
+      body: "AppFlowy recognized the dates in our sample CSV files, but **a loan due on March 4 appeared on March 3**. Our Mac was set to US Pacific time. The earlier date was still there when we exported the table as CSV. Pictures stored beside our Markdown pages stayed on “Loading image…”. They appeared when we gave AppFlowy the full path to each file. Compare a few deadlines and open a page with pictures before moving the rest.",
       images: [
         {
           label: "AppFlowy, dates a day early",
@@ -108,14 +109,14 @@ export const appflowy: AppGuide = {
         },
       ],
       credit: [
-        "Files we wrote ourselves in the layout Notion uses, not a real Notion export",
+        "We made these sample Markdown and CSV files ourselves using Notion’s file layout.",
       ],
     },
     {
       kind: "images",
       id: "getting-work-out-of-appflowy",
       heading: "Can you get your work out of AppFlowy again?",
-      body: "Yes. The Export button sits at the top of every AppFlowy page. **Choose PDF, a web page or Markdown.** Our Markdown file came with its pictures in a folder beside it. A table saves as PDF or CSV. A PDF that includes the pages inside a page needs AppFlowy Pro. You do this one page at a time. The Export Markdown mod in our Store can save a whole workspace at once, without its attachments and databases.",
+      body: "**Choose PDF, a web page or Markdown from the page’s Export menu.** Our Markdown file came with its pictures in a folder beside it. A table saves as PDF or CSV. To export a whole workspace, the Export Markdown mod creates a file for each document and folders for nested pages. It skips attachments, chats and databases.",
       images: [
         {
           label: "AppFlowy export menu",
@@ -134,19 +135,19 @@ export const appflowy: AppGuide = {
   questions: [
     [
       "Is AppFlowy really free?",
-      "On your own computer, yes, with no account. Its cloud has a free plan for one person. In that cloud, adding members or publishing pages needs AppFlowy Pro, at $12 a person each month paid yearly. Notion Plus is $10.",
+      "Yes. You can work without an account on your own computer. AppFlowy lists a free cloud plan for one person. Adding members or publishing pages in its cloud requires Pro, at $12 per person a month with annual billing.",
       "AppFlowy pricing",
       "https://appflowy.com/pricing",
     ],
     [
       "Can AppFlowy import from Notion?",
-      "Yes. AppFlowy opens Notion’s Markdown and CSV files on your computer, or its cloud takes the whole export. Check your dates and pictures afterwards.",
+      "AppFlowy’s guide describes a cloud import for the whole workspace. To keep your files local, export Markdown and CSV from Notion and bring the files into AppFlowy separately.",
       "Moving from Notion to AppFlowy’s cloud",
       "https://docs.appflowy.io/docs/guides/import-from-notion",
     ],
     [
       "Does AppFlowy work without the internet?",
-      "Yes. Without an account, everything you make in AppFlowy stays on your computer. You need a connection only to sync or share.",
+      "Yes. We could work on local pages without an account. You’ll need a connection to sync or share them.",
       "AppFlowy on GitHub",
       "https://github.com/AppFlowy-IO/AppFlowy",
     ],
@@ -158,7 +159,7 @@ export const appflowy: AppGuide = {
     ],
     [
       "Does AppFlowy have formulas and linked tables?",
-      "Yes. Links between tables came first, and formulas arrived in AppFlowy 0.14.5 in September 2026. We didn’t test either.",
+      "AppFlowy’s release notes describe both. Version 0.14.5 added formulas in September 2026. We didn’t test either feature.",
       "AppFlowy 0.14.5, which added formulas",
       "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.14.5",
     ],
@@ -202,7 +203,7 @@ export const appflowy: AppGuide = {
   },
   method: [
     [
-      "We used AppFlowy 0.15.3 on a Mac in December 2026, without an account. We brought in two Markdown pages and three CSV files that we wrote ourselves, made a board and a calendar, then saved pages and tables in each format. We didn’t sign in to AppFlowy’s cloud or to Notion. What we say about those comes from their makers’ pages and the people who use them.",
+      "For the feature check we used AppFlowy 0.15.3 on a Mac in December 2026 without an account. We imported two Markdown pages and three CSV files we made in Notion’s format. We made a board and a calendar and exported pages and tables. We didn’t sign in to Notion or AppFlowy’s cloud for this check. For Notion’s features and AppFlowy’s cloud imports, sharing, linked tables and formulas, we used the makers’ guides, pricing pages and release notes.",
     ],
     [
       "The exhibition is a sample plan with made-up rooms, dates and amounts. The prints are real works by Katsushika Hokusai, from ",

@@ -8,24 +8,25 @@ export const stackedit: AppGuide = {
   title:
     "StackEdit review: is it still a good free Typora alternative in 2027?",
   description:
-    "StackEdit is a free Markdown editor in your browser that shows the finished page beside your text. See how it handles math, cloud storage and long documents, and why you should keep copies.",
+    "StackEdit suits short Markdown notes and equations in a browser. Keep Typora for long documents or pictures you store beside your writing.",
   intro:
     "StackEdit is a free Markdown editor that runs in your browser. Unlike Typora, it shows the writing pane and the finished page side by side.",
   verdict: {
     intro:
-      "StackEdit works well for a README, a blog post or a page of math that you’ll save somewhere else. **Don’t let it hold the only copy of anything you’d hate to lose.** Its last update was in May 2023, and it cuts long documents short.",
+      "StackEdit works well for a README, a blog post or a page of math. **Save a copy outside the browser.** When we opened Moby-Dick, StackEdit stopped in the middle of a sentence without warning.",
     good: [
       "**You see your text and the finished page side by side.** The preview keeps up as you type, and the two sides scroll together, so mistakes are easy to spot.",
       "**There’s nothing to install, and you can start without an account.** It’s free to write in and to save as Markdown or a web page. Saving a PDF or a Word document needs a Google sign-in and a sponsorship, from $5 for three months, while Typora costs $14.99 once.",
       "**Formulas are easy to check.** Type one in LaTeX, a way of writing math as text, and StackEdit draws it beside your words. Our square root and fraction came out right.",
     ],
     bad: [
-      "**It cuts long files short and doesn’t tell you.** StackEdit keeps only the first 250,000 characters of a file, roughly 44,000 words. In our test, two of 20 Markdown files were longer than that, and the end of each was missing on the screen. Keep your original if a file is that long.",
-      "**Don’t count on problems being fixed.** People still report bugs, but the last change to its code was in May 2023. In 2025, one person said almost all their notes had disappeared and they couldn’t get them back.",
-      "**Syncing may let you down.** Many people say Google has blocked StackEdit from their Drive since late 2024, and some say syncing scrambled their text. Try it first with a page you don’t need.",
+      "**Long files can lose their endings.** StackEdit limits a document to 250,000 characters. In a headless browser on our Mac, we saw only about a fifth of Moby-Dick. Keep the original and check the last line before you edit.",
+      "**Don’t count on a quick fix.** StackEdit published no releases from December 2025 through November 2026. A user reported losing notes in 2025 and another reported scrambled text in 2026.",
+      "**Check that your backup works.** People have reported Google blocking access to Drive. Try syncing a short note you can afford to lose and check that you can open the copy.",
     ],
   },
-  edition: "Tested December 2026 · StackEdit 5.15.4 · In a browser, on a Mac",
+  edition:
+    "Tested December 2026 · StackEdit 5.15.4 · In a headless browser on a Mac",
   choice: "A free, open-source Markdown editor in your browser",
   reason:
     "StackEdit suits people who want to write a page of Markdown right now, on any computer. **There’s nothing to install and no account to make.**",
@@ -51,15 +52,15 @@ export const stackedit: AppGuide = {
   ],
   originalLead: "/store-preview/guides/typora/plan-typora.webp",
   headline: "How does StackEdit feel next to Typora?",
-  body: "Typora gives you one page, and the Markdown symbols disappear as you type. StackEdit gives you two. **You write on the left and see the finished page on the right**, and the two scroll together. If you like seeing exactly what you typed, StackEdit makes mistakes easy to spot. If symbols distract you, Typora is calmer.",
+  body: "Typora’s guide shows how formatting replaces Markdown symbols as you type on a single page. StackEdit gives you two. **You write on the left and see the finished page on the right**, and the two scroll together. If you like seeing exactly what you typed, StackEdit makes mistakes easy to spot. If symbols distract you, Typora is calmer.",
   result: "StackEdit opens in a browser tab, ready to type.",
-  snag: "StackEdit is no longer being developed. Its last code change was in May 2023, and people still report bugs that nobody has fixed.",
+  snag: "A local picture beside our Markdown file didn’t appear in StackEdit. A picture linked from the web did.",
   comparison: "Features",
   tradeoff:
-    "StackEdit costs nothing, runs in any browser and shows your text beside the result. You give up Typora’s tidy single page, easy tables, pasted pictures and files that live in your own folders.",
+    "StackEdit lets you write for free in a browser with a preview beside your text. Typora’s guides show how to edit tables directly and keep pictures beside the files in your own folders.",
   compatibility: {
     heading: "Can StackEdit open my Typora files?",
-    body: "Yes, one at a time. Both apps use ordinary Markdown, and **our exhibition plan opened in StackEdit with its headings, checklist and table in place**. Pictures are the catch. StackEdit showed the ones that were on the web, but not one stored in a folder beside the file. Going back is as easy: StackEdit saves a Markdown file that Typora can open.",
+    body: "**Try a copy of one page first.** Our exhibition plan opened in StackEdit on a Mac with its headings, checklist and table in place. A picture stored beside the Markdown file didn’t appear. StackEdit can export Markdown, but check the last line before you replace a long original.",
     evidence: {
       label: "StackEdit’s import and export menu",
       href: "https://github.com/benweet/stackedit/blob/master/src/components/menus/ImportExportMenu.vue",
@@ -67,10 +68,7 @@ export const stackedit: AppGuide = {
   },
   method: [
     [
-      "We used StackEdit 5.15.4 in a browser on a Mac in December 2026. We opened an exhibition plan, a page of math and a whole novel, saved a Markdown file and a web page, and wrote with the connection cut. We didn’t link a cloud account or pay for a sponsorship. Typora 1.14.18 was open on the same plan.",
-    ],
-    [
-      "We also ran our own copy of version 5.15.4 on Linux. We opened 20 Markdown files there, added a few words to a heading in each and looked at the result on the screen. The two longest had lost their endings.",
+      "We used StackEdit 5.15.4 in a headless browser on a Mac in December 2026. In a file with a footnote and a local picture, the footnote appeared and the picture didn’t. We opened an exhibition plan, a page of math and Moby-Dick, saved a Markdown file and a web page, and wrote with the connection cut. We didn’t link a cloud account or buy a sponsorship. We opened the same plan in the free trial of Typora 1.14.18.",
     ],
     [
       "The exhibition is a sample plan. The prints are real works by Katsushika Hokusai, from ",
@@ -82,9 +80,7 @@ export const stackedit: AppGuide = {
     ],
   ],
   takeaway:
-    "**Use StackEdit for short pieces you’ll copy or save somewhere else, such as a README, a blog post or a page of math.** Stay with Typora, or choose an app that’s still being updated, for anything long or anything you’d hate to lose.",
-  feedback:
-    "Much of what we read about StackEdit comes from its public list of bug reports, where people go when something breaks.",
+    "**Choose StackEdit for short pieces you’ll save elsewhere**, such as a README, a blog post or a page of math. Stay with Typora if you keep pictures beside your files or work on long manuscripts.",
   original: "typora",
   studies: {},
   stories: [
@@ -92,7 +88,7 @@ export const stackedit: AppGuide = {
       kind: "images",
       id: "preview-in-stackedit",
       heading: "Can I see the finished page while I write in StackEdit?",
-      body: "Yes, and it’s one of the things people like most about StackEdit. **The preview keeps up as you type and scrolls with your text.** It earns its space with tables: in StackEdit a button adds an empty table and you fill it in between the bars, so you’ll want to see the result. In Typora you click into the table and type.",
+      body: "**The preview scrolls with your text, so you can check a table as you fill it in.** StackEdit adds an empty table with a button. You type between the vertical bars on the left and check the columns on the right. Typora’s table guide shows how to type straight into the cells.",
       images: [
         {
           label: "StackEdit, the text and the result",
@@ -116,7 +112,7 @@ export const stackedit: AppGuide = {
       kind: "images",
       id: "math-in-stackedit",
       heading: "Can StackEdit show math equations?",
-      body: "Yes, and it’s free. **Type a formula in LaTeX, the usual way to write math on a computer, and StackEdit draws it beside your text.** Our square root and fraction came out right. If you write a lot of math, know that a shortcut you define works only inside that one formula. Some people report trouble with diagrams, too. Typora does math too, right where you type it.",
+      body: "**Type a formula in LaTeX and StackEdit draws it beside your text.** You can check the square root and fraction in the example as you write. A user reported that a shortcut defined in one formula didn’t carry over to the next. Typora’s math guide shows the formula on the same page as your writing.",
       images: [
         {
           label: "StackEdit, a formula and a table",
@@ -129,17 +125,13 @@ export const stackedit: AppGuide = {
           text: "How shortcuts in formulas work",
           href: "https://github.com/benweet/stackedit/issues/1371",
         },
-        {
-          text: "A diagram drawn wrong",
-          href: "https://github.com/benweet/stackedit/issues/1902",
-        },
       ],
     },
     {
       kind: "images",
       id: "sync-in-stackedit",
       heading: "Does StackEdit sync with Google Drive or Dropbox?",
-      body: "It offers both, plus GitHub and GitLab. **But since late 2024, many people say Google blocks StackEdit from their Drive.** One person’s way round it is to tick Restrict access when you add the account, which limits StackEdit to files you open or create with it. Linking an account doesn’t copy everything: you choose Save on for each document. Signing in with Google is meant to sync them all, to a hidden folder in your Drive. You can also set up a separate workspace that’s meant to sync everything in it to GitHub or GitLab. There’s a Google Drive one too, but it asks for full access to your Drive, and one person who tried it in December 2025 was blocked. Until you sync a document or save a copy, it exists only in the browser you wrote it in. People are split on how well syncing works. One keeps game notes in step with GitHub. Others say syncing jumbled their text, one as recently as February 2026. We didn’t link an account, so we can’t say how it behaves today.",
+      body: "StackEdit offers Google Drive, Dropbox, GitHub and GitLab. **Choosing a service doesn’t mean every document is backed up.** StackEdit’s welcome page describes how to use Save on for individual documents. StackEdit’s menu also offers separate GitHub and GitLab workspaces to sync a whole collection. People have reported Google blocking access to Drive and text getting scrambled during sync. We didn’t link an account. Keep a separate copy until you’ve opened the saved file and checked it.",
       images: [
         {
           label: "StackEdit’s storage choices",
@@ -166,7 +158,7 @@ export const stackedit: AppGuide = {
       kind: "images",
       id: "keeping-notes-safe-in-stackedit",
       heading: "Will my notes be safe in StackEdit?",
-      body: "Not without a copy somewhere else. We gave it a whole novel, and **it kept about the first fifth and dropped the rest without a warning**. The limit is 250,000 characters, or roughly 44,000 words. In a file that’s already at the limit, adding text at the top also removes the same amount from the end. Short notes did survive closing the connection and reloading in our test. Save a separate copy of important notes. For long files, keep the original.",
+      body: "**Keep a copy outside your browser.** StackEdit kept only about the first fifth of Moby-Dick on our Mac. StackEdit’s code limits a document to 250,000 characters. A short note survived going offline and reloading, but clearing the browser’s data can erase your only copy.",
       images: [
         {
           label: "StackEdit, where the novel stops",
@@ -195,14 +187,14 @@ export const stackedit: AppGuide = {
       "https://github.com/benweet/stackedit",
     ],
     [
-      "Is StackEdit still being updated?",
-      "No. Its last code change was in May 2023. The site still works, but don’t count on bugs being fixed.",
-      "StackEdit’s code changes",
-      "https://github.com/benweet/stackedit/commits/master",
+      "Has StackEdit had a recent release?",
+      "StackEdit’s public release history shows no releases from December 2025 through November 2026. If a bug gets in your way, check that you can work around it before moving your notes.",
+      "StackEdit’s releases",
+      "https://github.com/benweet/stackedit/releases",
     ],
     [
       "Where does StackEdit keep my documents?",
-      "In the browser you wrote them in. Linking Dropbox or GitHub doesn’t copy them all: you choose Save on for each document. Signing in with Google is meant to sync them all. Clear that browser’s data, and anything you haven’t saved elsewhere goes too.",
+      "StackEdit keeps your documents in the browser where you wrote them. Save each one as a Markdown file or sync it elsewhere before clearing that browser’s data.",
       "StackEdit’s own welcome page",
       "https://github.com/benweet/stackedit/blob/master/src/data/welcomeFile.md",
     ],
@@ -214,7 +206,7 @@ export const stackedit: AppGuide = {
     ],
     [
       "What’s different about StackEdit in the Agent-Native Store?",
-      "You can add two mods to it: one pastes spreadsheet cells as a table, and one finds heading links that lead nowhere.",
+      "Two optional add-ons, called mods, let you paste spreadsheet cells as a table and find broken links to headings.",
       "StackEdit in our Store",
       "https://www.agent-native.com/apps/store/stackedit/",
     ],
@@ -223,7 +215,7 @@ export const stackedit: AppGuide = {
     {
       name: "StackEdit",
       love: "**People like seeing the finished page beside their text in StackEdit**, and how simple it is to start. Several use it for math, or to keep notes in step with Google Drive or GitHub.",
-      miss: "**Trouble with cloud storage and signing in is the most common complaint about StackEdit** in the bug reports we read. Typing glitches, and gaps in math and diagrams, come next. Some say syncing scrambled their text or files went missing.",
+      miss: "**Some writers had trouble syncing their notes.** They reported blocked access to Google Drive or text that appeared in the wrong place.",
       quotes: [
         {
           text: "StackEdit has fully taken over all of my Markdown note writing. It's a fabulous free little PWA that keeps things simple and gets the job done.",
@@ -280,7 +272,7 @@ export const stackedit: AppGuide = {
       value: "missing",
       source:
         "https://github.com/benweet/stackedit/blob/master/src/components/StatusBar.vue",
-      note: "Both count the words in a document. We couldn’t find a daily total in either.",
+      note: "Both count words in a document. StackEdit’s status bar has no daily total. Typora’s guide doesn’t mention one and its code isn’t public, so we couldn’t confirm it there.",
     },
     "mac-check": {
       value: "missing",
@@ -322,7 +314,8 @@ export const stackedit: AppGuide = {
     },
     footnotes: {
       value: "verified",
-      source: "https://github.com/benweet/stackedit/blob/master/package.json",
+      source:
+        "https://github.com/benweet/stackedit/blob/master/src/extensions/markdownExtension.js",
       tested: true,
     },
     "paste-images": {
@@ -337,8 +330,9 @@ export const stackedit: AppGuide = {
     },
     diagrams: {
       value: "verified",
-      source: "https://stackedit.io/",
-      note: "Some people say StackEdit draws certain diagrams wrong, or not at all.",
+      source:
+        "https://github.com/benweet/stackedit/blob/master/src/extensions/mermaidExtension.js",
+      note: "StackEdit’s code includes Mermaid diagrams. Some people report missing or misplaced parts.",
     },
     "web-page": {
       value: "verified",
