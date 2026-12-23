@@ -1412,12 +1412,12 @@ const frFR = {
     },
     mods: {
       title: "Tout personnaliser avec des mods",
-      body: "Partagez le code de votre app, et chacun peut changer son apparence, la réorganiser et ajouter des fonctionnalités auxquelles vous n’aviez jamais pensé. Il suffit de décrire ce qu’on veut à un agent IA, ou d’ajouter un mod créé par quelqu’un d’autre. Un mod modifie le code même de l’app : aucune partie n’est hors de portée.",
+      body: "Partagez le code de votre app, et chacun peut changer son apparence, la réorganiser et ajouter des fonctionnalités auxquelles vous n’aviez jamais pensé. Il suffit de décrire ce qu’on veut à un agent IA, ou d’ajouter un mod créé par quelqu’un d’autre. Un mod modifie le code même de l’app : aucune partie n’est hors de portée.",
       link: "Créer un mod",
       original: "L’app de calendrier d’origine",
       versions: {
         family: "Calendrier pour une famille",
-        freelancer: "Calendrier pour freelance",
+        freelancer: "Calendrier pour un freelance",
         day: "Calendrier pour un seul jour à la fois",
       },
     },
