@@ -295,16 +295,6 @@ export function useEditorGenerationAndAccess({
     }
   }, []);
   const staleToastShownRef = useRef(false);
-  const replyOnlyToastRef = useRef<string | null>(null);
-  const closeReplyOnlyToast = useCallback(() => {
-    if (replyOnlyToastRef.current === null) return;
-    toast.close(replyOnlyToastRef.current);
-    replyOnlyToastRef.current = null;
-  }, []);
-  useEffect(() => {
-    if (hasPendingGeneration) closeReplyOnlyToast();
-  }, [closeReplyOnlyToast, hasPendingGeneration]);
-  useEffect(() => closeReplyOnlyToast, [closeReplyOnlyToast, id]);
   const generationModelRef = useRef<{
     model?: string;
     engine?: string;
@@ -472,9 +462,9 @@ export function useEditorGenerationAndAccess({
               ? t("designEditor.generationStoppedRetry")
               : t("designEditor.generationStoppedCheckAgent");
           setGenerationIssue(issue);
-          if (preservedForRetry) {
+          if (preservedForRetry && !mayHaveOnlyReplied) {
             const retryToastId = toast.add({
-              ...(mayHaveOnlyReplied ? { timeout: 0 } : { type: "error" }),
+              type: "error",
               title: issue,
               actionProps: {
                 children: t("designEditor.tryAgain"),
@@ -484,7 +474,6 @@ export function useEditorGenerationAndAccess({
                 },
               },
             });
-            if (mayHaveOnlyReplied) replyOnlyToastRef.current = retryToastId;
           }
           staleToastShownRef.current = false;
           return;

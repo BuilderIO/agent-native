@@ -4,8 +4,8 @@ import { InvalidCanvasDimensionsError } from "@shared/canvas-dimensions";
 import type { Dispatch, RefObject, SetStateAction } from "react";
 
 import {
-  ATTACHMENT_ONLY_DIRECTIVE,
   ATTACHMENT_ONLY_MESSAGE,
+  attachmentOnlyDirectives,
   isAttachmentOnlyGeneration,
 } from "@/lib/attachment-only-generation";
 import { formatComposerContext } from "@/lib/composer-context";
@@ -181,8 +181,9 @@ export function runResumePendingGeneration({
       formatComposerContext(pending.contextItems),
       fileContext,
       "",
-      ...(attachmentOnly ? [ATTACHMENT_ONLY_DIRECTIVE] : []),
-      ...generationDirectives,
+      ...(attachmentOnly
+        ? attachmentOnlyDirectives(generationDirectives)
+        : generationDirectives),
       ...figmaReferenceDirectives(pending.contextItems),
     ].join("\n");
 

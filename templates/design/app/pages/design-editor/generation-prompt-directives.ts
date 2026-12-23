@@ -52,7 +52,7 @@ export function formatUploadedFileContext(files: UploadedFile[]): string {
       lines.push(`Extracted text${truncated ? " (truncated)" : ""}:\n${text}`);
       if (truncated) {
         lines.push(
-          `Only the first ${text?.length ?? 0} characters were extracted and the rest of this file was not read; say so rather than guessing at it.`,
+          `Only the first ${text.length} characters were extracted and the rest of this file was not read; say so rather than guessing at it.`,
         );
       }
     } else if (extracted) {

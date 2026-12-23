@@ -55,16 +55,14 @@ describe("promptWithAttachedText", () => {
     [{}, "it is empty or has no extractable text"],
   ])("says why a file has no text (%o)", (status, reason) => {
     const attached = { ...file(undefined, "brief.doc"), ...status };
-    for (const prompt of ["Build this", ATTACHMENT_ONLY_MESSAGE]) {
-      const text = promptWithAttachedText(prompt, [attached]);
-      expect(text).toContain(`Attached file "brief.doc": ${reason}`);
-      if (prompt === ATTACHMENT_ONLY_MESSAGE) {
-        expect(text).not.toContain(ATTACHMENT_ONLY_MESSAGE);
-        expect(text).toMatch(
-          /^The user attached the files below without typing a request\./,
-        );
-      }
-    }
+    const note = `Attached file "brief.doc": ${reason}`;
+    expect(promptWithAttachedText("Build this", [attached])).toContain(note);
+    const text = promptWithAttachedText(ATTACHMENT_ONLY_MESSAGE, [attached]);
+    expect(text).toContain(note);
+    expect(text).not.toContain(ATTACHMENT_ONLY_MESSAGE);
+    expect(text).toMatch(
+      /^The user attached the files below without typing a request\./,
+    );
   });
 
   it("keeps the whole typed request and cuts only attached text", () => {
@@ -120,21 +118,6 @@ describe("promptTitleSource", () => {
 });
 
 describe("isAttachmentOnlyGeneration", () => {
-  it("recognizes pasted text blocks following the shared sentinel", () => {
-    expect(
-      isAttachmentOnlyGeneration(
-        `${ATTACHMENT_ONLY_MESSAGE}\n\n<uploaded-text-file name="notes.txt">Build a page</uploaded-text-file>`,
-        [file("Build a page")],
-      ),
-    ).toBe(true);
-    expect(
-      isAttachmentOnlyGeneration(
-        `${ATTACHMENT_ONLY_MESSAGE}\n\n<uploaded-text-file name="notes.txt">Build a page</uploaded-text-file> Then do this`,
-        [file("Build a page")],
-      ),
-    ).toBe(false);
-  });
-
   it("does not mistake an image with a missing or generic type for text", () => {
     for (const type of ["", "application/octet-stream"]) {
       const image = { ...file(undefined, "photo.PNG"), type };

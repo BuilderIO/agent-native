@@ -15,7 +15,7 @@ import PromptPopover, {
 } from "@/components/editor/PromptDialog";
 import { getDesignHostChannel } from "@/host/design-host-channel";
 import {
-  ATTACHMENT_ONLY_DIRECTIVE,
+  attachmentOnlyDirectives,
   resolveAttachmentOnlyGenerationPrompt,
 } from "@/lib/attachment-only-generation";
 import { figmaReferenceDirectives } from "@/lib/figma-attachment";
@@ -147,26 +147,24 @@ export function renderPromptPopovers({
             design.skipIntakeQuestions !== false;
           let generationDirectives: string[];
           try {
-            generationDirectives = attachmentOnly
-              ? []
-              : shouldExploreVariants
-                ? designVariantGenerationDirectives(
+            generationDirectives = shouldExploreVariants
+              ? designVariantGenerationDirectives(
+                  id,
+                  directivePrompt,
+                  options.designOptions,
+                )
+              : shouldSkipQuestions
+                ? designGenerationDirectives(
                     id,
+                    images.length,
                     directivePrompt,
                     options.designOptions,
                   )
-                : shouldSkipQuestions
-                  ? designGenerationDirectives(
-                      id,
-                      images.length,
-                      directivePrompt,
-                      options.designOptions,
-                    )
-                  : designIntakeQuestionDirectives(
-                      id,
-                      images.length,
-                      directivePrompt,
-                    );
+                : designIntakeQuestionDirectives(
+                    id,
+                    images.length,
+                    directivePrompt,
+                  );
           } catch (error) {
             if (!(error instanceof InvalidCanvasDimensionsError)) throw error;
             const issue = t("designEditor.invalidCanvasDimensions");
@@ -180,8 +178,9 @@ export function renderPromptPopovers({
             ...(attachmentOnly ? [] : [`User request: "${prompt}"`]),
             fileContext,
             "",
-            ...(attachmentOnly ? [ATTACHMENT_ONLY_DIRECTIVE] : []),
-            ...generationDirectives,
+            ...(attachmentOnly
+              ? attachmentOnlyDirectives(generationDirectives)
+              : generationDirectives),
             ...figmaReferenceDirectives(options.contextItems),
           ].join("\n");
           clearGenerationCompleteTimer();

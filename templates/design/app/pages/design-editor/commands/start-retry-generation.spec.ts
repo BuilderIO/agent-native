@@ -1,3 +1,4 @@
+import { DESIGN_MUTATION_REQUIRED_DIRECTIVE } from "@shared/mutation-turn";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -276,7 +277,12 @@ describe("runStartRetryGeneration attachment-only retry", () => {
 
   beforeEach(() => vi.clearAllMocks());
 
+  // oracle-change: a retried task needs the generation rules it would get when typed; the turn is still not forced to change the design
   it("resubmits the shared attachment-only message without a design request", async () => {
+    vi.mocked(designGenerationDirectives).mockReturnValueOnce([
+      "Follow the design generation rules.",
+      DESIGN_MUTATION_REQUIRED_DIRECTIVE,
+    ]);
     const args = createArgs();
 
     await runStartRetryGeneration(
@@ -291,13 +297,11 @@ describe("runStartRetryGeneration attachment-only retry", () => {
     expect(context).not.toContain("User request:");
     expect(context).not.toContain("wants to fill it with design files");
     expect(context).toContain(ATTACHMENT_ONLY_DIRECTIVE);
-    expect(context).not.toContain("Use the `generate-design");
-    expect(designGenerationDirectives).toHaveBeenCalledWith(
-      "design-1",
-      0,
-      "",
-      undefined,
-    );
+    expect(context).toContain("Follow the design generation rules.");
+    expect(context).not.toContain(DESIGN_MUTATION_REQUIRED_DIRECTIVE);
+    expect(
+      vi.mocked(designGenerationDirectives).mock.calls[0]?.slice(0, 3),
+    ).toEqual(["design-1", 0, ""]);
     for (const [, patch] of mocks.patchPendingGeneration.mock.calls) {
       expect(patch).toHaveProperty("prompt", ATTACHMENT_ONLY_MESSAGE);
     }

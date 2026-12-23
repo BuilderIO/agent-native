@@ -1,3 +1,4 @@
+import { DESIGN_MUTATION_REQUIRED_DIRECTIVE } from "@shared/mutation-turn";
 import {
   Children,
   isValidElement,
@@ -182,15 +183,15 @@ describe("Design editor prompt readiness", () => {
 
     expect(agentSubmit).toHaveBeenCalledWith(
       "Use the attached context.",
-      expect.stringContaining(
-        "The user attached files without typing a request",
-      ),
+      expect.stringContaining("The user attached a file with no typed request"),
       expect.anything(),
     );
     const sent = JSON.stringify(agentSubmit.mock.calls);
     expect(sent).toContain("Pricing page with three tiers");
     expect(sent).not.toContain("User request:");
     expect(sent).not.toContain("wants to fill it with design files");
+    expect(sent).toContain("Use `generate-design --designId=");
+    expect(sent).not.toContain(DESIGN_MUTATION_REQUIRED_DIRECTIVE);
   });
 
   it("sends attached text inline to a host chat that takes no files", async () => {
@@ -210,6 +211,7 @@ describe("Design editor prompt readiness", () => {
     expect(hostChannel.send).toHaveBeenCalledWith({
       type: "agentNative.submitChat",
       data: expect.objectContaining({
+        message: "Build this",
         context: expect.stringContaining("Pricing page with three tiers"),
       }),
     });

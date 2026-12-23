@@ -1048,10 +1048,12 @@ export default function Index() {
         const images = imageAttachmentsFromUploadedFiles(files);
         sendToDesignAgentChat({
           message,
+          images,
           context: [
             "The user chose to build a full app from the attached context.",
             ...referenceImageContextDirectives(images.length),
             fileContext,
+            ...referenceImageContextDirectives(images.length),
             ATTACHMENT_ONLY_DIRECTIVE,
             "If the attachment is a task asking for a full app, create a design and call create-builder-app with its instructions. If it is reference material or unclear, summarize it and ask what the user wants before creating anything.",
           ].join("\n\n"),
@@ -1120,7 +1122,7 @@ export default function Index() {
             writePendingGeneration(result.id, {
               prompt: message,
               files,
-              title: result.title ?? title,
+              title: result.title,
               source: "template",
               templateId: selectedTemplate.id,
               templateBaselineFiles: result.templateBaselineFiles,

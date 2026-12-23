@@ -6,8 +6,8 @@ import type { Dispatch, RefObject, SetStateAction } from "react";
 import type { UploadedFile } from "@/components/editor/PromptDialog";
 import { isAgentRunSettled, readAgentRunStatus } from "@/lib/agent-run-status";
 import {
-  ATTACHMENT_ONLY_DIRECTIVE,
   ATTACHMENT_ONLY_MESSAGE,
+  attachmentOnlyDirectives,
   isAttachmentOnlyGeneration,
 } from "@/lib/attachment-only-generation";
 import { formatComposerContext } from "@/lib/composer-context";
@@ -208,8 +208,9 @@ async function startRetryGeneration(
     fileContext,
     "",
     retryLine,
-    ...(attachmentOnly ? [ATTACHMENT_ONLY_DIRECTIVE] : []),
-    ...generationDirectives,
+    ...(attachmentOnly
+      ? attachmentOnlyDirectives(generationDirectives)
+      : generationDirectives),
     ...figmaReferenceDirectives(promptState.contextItems),
   ].join("\n");
   clearGenerationCompleteTimer();
