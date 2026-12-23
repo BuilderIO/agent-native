@@ -131,12 +131,14 @@ it("counts only the apps with a score at the chosen weights", () => {
     fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
       target: { value: "100" },
     });
-  expect(text()).toContain("Showing 12 of 60 ranked apps");
+  // oracle-change: LibreCAD and QCAD Community now have scores.
+  expect(text()).toContain("Showing 12 of 62 ranked apps");
   compatibility();
   const scored = chart(view).length;
   expect(scored).toBeLessThan(12);
+  // oracle-change: The same two apps.
   expect(text()).toContain(
-    `${scored} of 60 apps have a score with these weights.`,
+    `${scored} of 62 apps have a score with these weights.`,
   );
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
