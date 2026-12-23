@@ -56,7 +56,7 @@ export const openslide: AppGuide = {
   snag: "Getting there isn’t PowerPoint-simple. You install Node.js, type three commands and leave a terminal window open while you work. A desktop app is listed as coming soon.",
   comparison: "Features: can Open Slide replace PowerPoint?",
   tradeoff:
-    "Open Slide can stand in for PowerPoint when the talk is yours alone. **It can’t for decks that pass between people.** There’s no working together live and no way to open a PowerPoint file. Transitions and presenter view are there. Comments are notes to your agent, not a conversation with colleagues.",
+    "Open Slide can stand in for PowerPoint when the talk is yours alone. **For decks that several people need to edit, stick with PowerPoint.** There’s no working together live and no way to open a PowerPoint file. Transitions and presenter view are there. Comments are notes to your agent, not a conversation with colleagues.",
   compatibility: {
     heading: "Can you bring your old decks into Open Slide?",
     body: "No. It can’t open PowerPoint, Keynote or Pitch files, so old slides have to be rebuilt. Slides are always widescreen, too. **If you live in an archive of old decks, that settles it.**",
