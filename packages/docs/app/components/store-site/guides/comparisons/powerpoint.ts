@@ -138,8 +138,8 @@ export const powerpoint: GuideData = {
   feedback: [
     {
       name: "Microsoft PowerPoint",
-      love: "People like PowerPoint for **quick diagrams, video and captions**, as well as for talks. Several prefer it to every other slide app they’ve tried.",
-      miss: "People complain about **fiddly steps and interruptions**, subscriptions and sign-in trouble, weak slides from Copilot and a web version that falls short.",
+      love: "People like PowerPoint for **quick diagrams** and for lining things up. One person in academia calls it “the best tool to prepare research presentations”.",
+      miss: "People complain about **fiddly controls**, weak slides from Copilot and a web version that falls short.",
       quotes: [
         {
           text: "I am a fan of Microsoft's Powerpoint because I can use it quickly draw any kind of business or technical diagram I want.",
