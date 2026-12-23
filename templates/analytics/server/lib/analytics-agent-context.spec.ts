@@ -20,6 +20,7 @@ vi.mock("./dbt-metric-catalog", async (importActual) => ({
 }));
 
 import {
+  requestCatalogMatches,
   retrieveAnalyticsPromptReferences,
   summarizeAnalyticsRun,
 } from "./analytics-agent-context";
@@ -810,6 +811,60 @@ describe("live dbt Semantic Layer metrics in the prefetch", () => {
 
     expect(scoreOf("dbt-semantic-layer")).toBeGreaterThan(0);
     expect(scoreOf("dbt-semantic-layer")).toBe(scoreOf("data-dictionary"));
+  });
+});
+
+describe("requestCatalogMatches", () => {
+  const ticketVolume: AnalyticsQueryCatalogCandidate = {
+    kind: "data-dictionary",
+    origin: "data-dictionary",
+    score: 20,
+    matchedTerms: ["ticket", "volume"],
+    id: "support-ticket-volume",
+    metric: "Support ticket volume",
+    definition: "The count of created HubSpot tickets.",
+  };
+  const searchResult = (dictionarySearchStatus: string) => ({
+    candidates: [candidates[1], ticketVolume],
+    searched: 2,
+    of: 2,
+    truncated: false,
+    nextPage: null,
+    searchedDictionaryEntryCount: 2,
+    dictionarySearchTruncated: false,
+    dictionarySearchStatus,
+    sourceIndexStatus: "available",
+  });
+  const request = {
+    request: "Current request: support ticket volume",
+    email: "owner@example.com",
+    orgId: null,
+    liveDbtMetrics: Promise.resolve({ status: "no-connection" } as const),
+  };
+
+  it("keeps only the entries that clear the prefetch's relevance bar", async () => {
+    mocks.searchAnalyticsDictionaryCatalog.mockResolvedValueOnce(
+      searchResult("available"),
+    );
+    await expect(
+      requestCatalogMatches({ ...request, deadlineAt: Date.now() + 1_000 }),
+    ).resolves.toEqual({
+      status: "searched",
+      complete: true,
+      candidates: [ticketVolume],
+    });
+    expect(mocks.searchAnalyticsDictionaryCatalog).toHaveBeenLastCalledWith(
+      expect.objectContaining({ search: "support ticket volume" }),
+    );
+  });
+
+  it("reports a partly read dictionary as incomplete", async () => {
+    mocks.searchAnalyticsDictionaryCatalog.mockResolvedValueOnce(
+      searchResult("partial"),
+    );
+    await expect(
+      requestCatalogMatches({ ...request, deadlineAt: Date.now() + 1_000 }),
+    ).resolves.toMatchObject({ status: "searched", complete: false });
   });
 });
 

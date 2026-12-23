@@ -133,6 +133,7 @@ import {
   loadPublicAgentAccess,
   resolvePublicAgentAccess,
   loadRecordingMediaFile,
+  reserveViewerOutput,
   loadRecordingMediaBytes,
   RecordingMediaFetchError,
   transcriptStatusInstructions,
@@ -1361,6 +1362,30 @@ describe("loadRecordingMediaBytes", () => {
       }
     },
   );
+
+  it("counts the viewer outputs against the shared temporary disk budget", async () => {
+    const available = (128 + 176) * 1024 * 1024 + 3;
+    mockStatfs.mockResolvedValueOnce({ bsize: 1, bavail: available });
+    const release = await reserveViewerOutput();
+    try {
+      mockStatfs.mockResolvedValueOnce({ bsize: 1, bavail: available });
+      await expect(
+        loadRecordingMediaFile(
+          makeRecording({
+            videoUrl: "/api/video/rec-1",
+            videoSizeBytes: 5,
+          }) as PublicAgentRecording,
+          { render: true },
+        ),
+      ).rejects.toMatchObject({ statusCode: 503 });
+      expect(mockAppStateGet).not.toHaveBeenCalled();
+    } finally {
+      release();
+    }
+    mockStatfs.mockResolvedValueOnce({ bsize: 1, bavail: available });
+    const releaseNext = await reserveViewerOutput();
+    releaseNext();
+  });
 
   it("rejects a known oversized local blob before retrieving it when admission is smaller", async () => {
     process.env.CLIPS_AGENT_FRAME_MAX_MEDIA_BYTES = "10";

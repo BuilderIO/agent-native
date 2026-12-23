@@ -1,9 +1,16 @@
+import videos from "../../../../mods/desktop/store/store-mod-videos.json";
+import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import {
   type AppGroupId,
   apps,
   canPromote,
   groupForApp,
 } from "./store-content";
+
+export function modVideo(mod: Mod): StoreClip | undefined {
+  const clips: Record<string, StoreClip> = videos;
+  return clips[mod.id];
+}
 
 export const mods = [
   { id: "simple-sidebar", app: "t3", width: 960, height: 600 },

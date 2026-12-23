@@ -1,4 +1,5 @@
 import type { EventEmitter } from "node:events";
+import { constants } from "node:os";
 
 import {
   KnownCliError,
@@ -47,6 +48,7 @@ export function settleBuildStep(
   handlers: {
     onError: (err: Error) => void;
     onSuccess: () => void;
+    waitForWrites?: (done: () => void) => void;
     onFailure: (
       exitCode: number,
       signal: string | null,
@@ -82,8 +84,16 @@ export function settleBuildStep(
         handlers.onFailure(exitCode, signal ?? null, outputDrainTimedOut);
       }
     };
-    child.once("close", () => finish(false));
-    timer = setTimeout(() => finish(true), drainMs);
+    // Both stages share one deadline. Only missing child output can make
+    // the captured diagnostic tail partial, even when the terminal is slow.
+    let childClosed = false;
+    child.once("close", () => {
+      if (settled) return;
+      childClosed = true;
+      if (handlers.waitForWrites) handlers.waitForWrites(() => finish(false));
+      else finish(false);
+    });
+    timer = setTimeout(() => finish(!childClosed), drainMs);
   });
 }
 
@@ -102,8 +112,8 @@ export function classifyBuildOutput(output: {
 
 /**
  * The error and context for a build step that exited non-zero. The message
- * names only the step: the template is a tag, so one failing step is one issue
- * instead of one per template. The step's output stays on the machine, because
+ * names only the step: the template is a tag, so each recognized signal
+ * groups across templates. The step's output stays on the machine, because
  * build logs hold paths, project names and secrets.
  */
 export function buildStepFailureReport(input: BuildStepFailureInput): {
@@ -122,6 +132,9 @@ export function buildStepFailureReport(input: BuildStepFailureInput): {
       "build-step",
       input.label,
       input.signal ? "signal" : "failed",
+      ...(input.signal && Object.hasOwn(constants.signals, input.signal)
+        ? [input.signal]
+        : []),
     ],
     tags: {
       source: "build-step",

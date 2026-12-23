@@ -510,6 +510,12 @@ const messages = {
       "이 클립의 편집자는 보기, 완료 및 뷰어 세부정보를 볼 수 있습니다.",
   },
   sharePage: {
+    preparingCopy: "클립 준비 중",
+    preparingCopyMessage: "클립이 준비되면 재생이 시작됩니다.",
+    failedCopy: "이 클립을 사용할 수 없습니다",
+    failedCopyMessage: "소유자가 다시 시도할 수 있습니다.",
+    preparingForViewers: "시청자용으로 트리밍한 동영상을 준비하는 중입니다…",
+    failedForViewers: "시청자용 동영상을 준비하지 못했습니다.",
     agentReadableContext: "에이전트가 읽을 수 있는 클립 컨텍스트",
     agentInstructions:
       "먼저 agentContextUrl을 여세요. apis.transcript에서 전체 transcript를 읽고 영상을 확인하도록 recommendedFrames[].url(또는 atMs가 포함된 apis.frame.urlTemplate)을 이미지로 가져오세요. id와 agent_access를 제공된 그대로 유지하세요. 오류가 발생하면 JSON 응답의 failureKind, error, nextStep를 확인하세요. failureKind=access이면 이 링크로는 접근할 수 없다고 설명하고, 비공개 클립은 소유자에게 Clips 공유 메뉴에서 {{shareWithAgents}}를 선택해 생성된 링크를 보내 달라고 요청하세요. transcript는 작동하는데 failureKind=media이면 저장된 미디어를 가져올 수 없다고 설명하세요. 새 링크로 해결되지 않습니다. failureKind=processing이면 nextStep를 따르세요. 이것이 클립 누락이나 잘못된 링크를 뜻하지는 않습니다. failureKind=expired이면 소유자에게 공유 메뉴에서 클립 만료를 연장하거나 해제하고 저장한 뒤 {{shareWithAgents}}를 선택해 새 링크를 보내 달라고 요청하세요.",

@@ -28,6 +28,7 @@ import { RUN_NOT_STARTED_METADATA_KEY } from "../../shared/agent-chat-run-not-st
 import { shouldOmitChatEventFromHistory } from "../../shared/private-snapshot.js";
 import type { ReasoningEffort } from "../../shared/reasoning-effort.js";
 import {
+  AGENT_CHAT_AI_SETUP_REQUIRED_CODE,
   agentEngineStatusUrlForChatApi,
   requireAgentEngineConfiguredForDispatch,
 } from "../agent-engine-readiness.js";
@@ -1496,6 +1497,7 @@ async function readHttpRuntimeError(response: Response): Promise<Error> {
   const activeRunIdValue =
     typeof activeRunId === "string" && activeRunId.length > 0;
   const explicitCode = typeof code === "string" ? code : undefined;
+  const setupState = data?.state ?? payload?.state ?? nestedError?.state;
   const runSlotBusy =
     status === 409 &&
     (explicitCode === "run_slot_busy" ||
@@ -1519,6 +1521,10 @@ async function readHttpRuntimeError(response: Response): Promise<Error> {
     : new Error(runtimeErrorMessage(text, response.status));
   Object.assign(error, {
     code: runSlotBusy ? "run_slot_busy" : errorCode,
+    ...(errorCode === AGENT_CHAT_AI_SETUP_REQUIRED_CODE &&
+    setupState === "missing"
+      ? { state: "missing" }
+      : {}),
     ...(hasActiveRunId ? { activeRunId } : {}),
     ...(typeof submittedRunId === "string" && submittedRunId.length > 0
       ? { submittedRunId }

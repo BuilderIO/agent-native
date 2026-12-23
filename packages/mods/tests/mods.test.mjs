@@ -67,6 +67,7 @@ function setup(t, runnable = false) {
     USERPROFILE: home,
     T3CODE_HOME: join(home, ".agent-native-desktop"),
     AGENT_NATIVE_APPS_DIR: "",
+    GIT_ALLOW_PROTOCOL: "file",
     GIT_CONFIG_GLOBAL: "/dev/null",
     GIT_CONFIG_COUNT: "1",
     GIT_CONFIG_KEY_0: "url.file://" + home + "/.insteadOf",
@@ -751,19 +752,140 @@ test("unsafe patch formats fail closed", () => {
       ),
     );
 });
+test("publish refuses piped approval and JSON without --yes", (t) => {
+  const { home, env, mod, call } = setup(t);
+  const args = [
+    "publish",
+    mod("feature"),
+    "--to",
+    "example/fixture/mods/feature",
+  ];
+  const remote = join(home, "fixture.git");
+  const result = spawnSync(process.execPath, [cli, ...args], {
+    cwd: home,
+    env,
+    input: "yes\n",
+    encoding: "utf8",
+  });
+  assert.equal(git(remote, "branch", "--list", "mods/*"), "");
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /Nothing was pushed.*--yes/);
+  assert.match(call(args, 2).error, /Nothing was pushed.*--yes/);
+  assert.equal(git(remote, "branch", "--list", "mods/*"), "");
+});
+
+if (process.platform === "darwin" || process.platform === "linux")
+  test("publish asks before pushing the exact commit shown in a terminal", async (t) => {
+    const { home, env, mod } = setup(t);
+    const folder = mod("feature");
+    const remote = join(home, "fixture.git");
+    const config = join(home, ".gitconfig");
+    env.GIT_CONFIG_GLOBAL = config;
+    delete env.CI;
+    delete env.GIT_COMMITTER_EMAIL;
+    delete env.GIT_COMMITTER_NAME;
+    const args = [
+      "-c",
+      `import os, pty, sys
+def read(fd):
+    data = os.read(fd, 4096)
+    if not data:
+        raise OSError
+    return data
+sys.exit(os.waitstatus_to_exitcode(pty.spawn(sys.argv[1:], read)))`,
+      process.execPath,
+      cli,
+      "publish",
+      folder,
+      "--to",
+      "example/fixture/mods/feature",
+    ];
+    const branches = () => git(remote, "branch", "--list", "mods/*");
+    for (const answer of ["no\n", "\n", "maybe\n", "\x03", "\x04", "yes\n"]) {
+      writeFileSync(
+        config,
+        "[user]\nname = Publisher\nemail = publish@example.invalid\n",
+      );
+      const child = spawn("python3", args, {
+        cwd: home,
+        env,
+        timeout: 30000,
+      });
+      let output = "";
+      let prompt = "";
+      child.stderr.on("data", (chunk) => (output += chunk));
+      child.stdout.on("data", (chunk) => {
+        output += chunk;
+        if (!prompt && output.includes("[y/N]")) {
+          prompt = output;
+          if (answer === "yes\n") {
+            writeFileSync(join(folder, "README.md"), "late edit");
+            writeFileSync(
+              config,
+              "[user]\nname = Changed\nemail = changed@example.invalid\n",
+            );
+          }
+          child.stdin.write(answer);
+        }
+      });
+      const [code] = await once(child, "close");
+      assert.match(prompt, /GitHub repository: example\/fixture/, output);
+      assert.match(prompt, /Commit message: Publish feature v1/);
+      assert.match(prompt, /public, anyone can see/);
+      for (const name of ["mod.json", "README.md", "changes.patch"])
+        assert.ok(prompt.includes("mods/feature/" + name));
+      assert.match(prompt, /Author: Fixture <test@example.invalid>/);
+      assert.match(prompt, /Committer: Publisher <publish@example.invalid>/);
+      if (answer !== "yes\n") {
+        assert.equal(code, 2, output);
+        assert.match(output, /Nothing was pushed/);
+        assert.equal(branches(), "");
+      } else {
+        assert.equal(code, 0, output);
+        const branch = branches();
+        assert.match(branch, /^mods\/feature-[a-f0-9]{12}$/);
+        assert.ok(prompt.includes(branch));
+        assert.equal(
+          git(remote, "show", branch + ":mods/feature/README.md"),
+          "feature",
+        );
+        assert.equal(
+          git(remote, "show", "-s", "--format=%cn <%ce>", branch),
+          "Publisher <publish@example.invalid>",
+        );
+      }
+    }
+  });
+
 test("publication dry run and immutable Git reference round trip", (t) => {
-  const { call, mod } = setup(t);
+  const { home, call, mod, env } = setup(t);
+  const remote = join(home, "fixture.git");
+  env.GIT_COMMITTER_NAME = "Publisher";
+  env.GIT_COMMITTER_EMAIL = "publish@example.invalid";
   const folder = mod("feature"),
     args = ["publish", folder, "--to", "example/fixture/mods/feature"];
   const dry = call([...args, "--dry-run"]);
   assert.equal(dry.files.length, 3);
-  const published = call(args);
+  assert.equal(git(remote, "branch", "--list", "mods/*"), "");
+  assert.equal(dry.author, "Fixture <test@example.invalid>");
+  assert.equal(dry.committer, "Publisher <publish@example.invalid>");
+  assert.equal(dry.message, "Publish feature v1");
+  assert.match(dry.warning, /public, anyone can see/);
+  const published = call([...args, "--yes"]);
   assert.equal(dry.digest, published.digest);
+  assert.equal(dry.branch, published.branch);
+  assert.equal(
+    git(remote, "show", "-s", "--format=%an <%ae>%n%cn <%ce>%n%B", dry.branch),
+    [dry.author, dry.committer, dry.message].join("\n"),
+  );
+  assert.equal(published.author, dry.author);
+  assert.equal(published.committer, dry.committer);
+  assert.equal(published.message, dry.message);
   const { root } = call(["install", "example/fixture"]);
   const result = call(["add", published.ref], 0, root);
   assert.equal(result.mods[0].source, published.ref);
   writeFileSync(join(folder, "secret.txt"), "private");
-  call(args, 2);
+  call([...args, "--yes"], 2);
 });
 
 test("a multi-add publishes nothing on conflict and refuses stale or checked-out results", (t) => {
@@ -969,6 +1091,7 @@ test("any GitHub URL form installs a published mod and rolls it back", (t) => {
   const { call, mod, base, env } = setup(t);
   const published = call([
     "publish",
+    "--yes",
     mod("feature"),
     "--to",
     "example/fixture/mods/feature",
@@ -1028,6 +1151,7 @@ test("GitHub URLs report missing mods, private or absent repositories and bad re
   const { home, call, mod } = setup(t);
   const published = call([
     "publish",
+    "--yes",
     mod("feature"),
     "--to",
     "example/fixture/mods/feature",
@@ -1655,6 +1779,7 @@ test("update checks close stalled Git transports and recheck edits before report
         cwd: home,
         env: {
           ...env,
+          GIT_ALLOW_PROTOCOL: "http",
           GIT_CONFIG_KEY_0:
             "url.http://127.0.0.1:" + server.address().port + "/.insteadOf",
           no_proxy: "127.0.0.1",
@@ -2418,14 +2543,18 @@ test("one-command source plans require each listing's own pinned app revision", 
   }
 });
 
-test("bundled VS Code mods plan offline against the pinned source", (t) => {
+test("bundled VS Code and FigCraft mods plan offline against their pinned sources", (t) => {
   const { home, call } = setup(t);
   const data = catalogData(
     JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
   );
   const objects = join(home, ".agent-native/mods/objects");
   mkdirSync(objects, { recursive: true });
-  for (const [app, id] of [["vscode", "vscode-live-component"]]) {
+  for (const [app, id, repo] of [
+    ["vscode", "vscode-canvas", "microsoft/vscode"],
+    ["vscode", "vscode-live-component", "microsoft/vscode"],
+    ["figcraft", "figcraft-compare-gaps", "storytold/figcraft"],
+  ]) {
     const { source } = listing(data, id);
     assert.ok(source);
     for (const [file, digest] of [
@@ -2439,8 +2568,135 @@ test("bundled VS Code mods plan offline against the pinned source", (t) => {
     const plan = call([app, id, "--plan"]);
     assert.equal(plan.mod.id, id);
     assert.equal(plan.mod.base, source.base);
-    assert.equal(plan.repo, "microsoft/vscode");
+    assert.equal(plan.repo, repo);
     assert.equal(plan.recipe, undefined);
   }
   assert.equal(existsSync(join(home, ".agent-native/apps")), false);
+});
+
+test("FigCraft upgrades old installs, isolates the build and opens only its own Cargo artifact", (t) => {
+  if (process.platform === "win32")
+    return t.skip("Uses POSIX fixture binaries");
+  const { home, env, call, repo } = setup(t);
+  const files = {
+    "apps/figcraft/src/main.rs":
+      'else { "ai.storyteller.figcraft" }\nfig.set_startup_update_check(true);\n' +
+      "if let Some(root) = launch_profile::current().root() {\n" +
+      'figcraft_ui_egui::channel::install_nightly(env!("FIGCRAFT_BUILT_VERSION"), option_env!("FIGCRAFT_BUILD_SHA"));\n}',
+    "apps/figcraft/src/services.rs":
+      "config_dir_for(crate::launch_profile::current(), &craft_settings::Probe { platform_config_dir: platform_dir(), ..Default::default() })",
+    "crates/text/src/fontdb.rs":
+      "v.extend(craft_font_catalog::font_store_dir(&craft_font_catalog::FontEnv::from_process()));",
+    "crates/engine/src/cmd/image.rs": 'base.join("FigCraft image edits")',
+    "crates/agent/src/session.rs": 'temp_dir().join("figcraft-agent")',
+    "crates/ui-egui/src/framework.rs":
+      'const APP_ID: &str = "ai.storyteller.figcraft";\nid: "figcraft", name: "FigCraft"',
+    "crates/ui-egui/src/channel.rs": 'else { "FigCraft" }',
+    "crates/ui-egui/src/agents.rs":
+      'pub const LAUNCHER_APP_ID: &str = "figcraft";\nconst APP_NAME: &str = "FigCraft";',
+  };
+  for (const [path, text] of Object.entries(files)) {
+    mkdirSync(join(repo, path, ".."), { recursive: true });
+    writeFileSync(join(repo, path), text);
+  }
+  git(repo, "add", ".");
+  execFileSync("git", ["commit", "-qm", "Desktop sources"], { cwd: repo, env });
+  git(home, "clone", "-q", "--bare", repo, "figcraft.git");
+  env.GIT_CONFIG_VALUE_0 = "https://github.com/storytold/";
+  const app = call([
+    "install",
+    "storytold/figcraft@" + git(repo, "rev-parse", "HEAD"),
+  ]);
+  assert.deepEqual(app.setup, [
+    "cargo",
+    "build",
+    "--release",
+    "--locked",
+    "-p",
+    "figcraft",
+  ]);
+  assert.match(app.next, /an-mod open figcraft/);
+  const registrations = join(home, ".agent-native/mods/apps");
+  const file = join(registrations, readdirSync(registrations)[0]);
+  const record = JSON.parse(readFileSync(file, "utf8"));
+  writeFileSync(file, JSON.stringify({ ...record, launch: [], setup: [] }));
+  const open = ["open", "figcraft", "--foreground"];
+  env.PATH = home + ":/usr/bin:/bin";
+  env.FIGCRAFT_CONFIG_DIR = join(home, "stock");
+  env.FIGCRAFT_CONTROL_PORT = "1234";
+  env.FIGCRAFT_BUILD_CHANNEL = "nightly-v1";
+  env.CARGO_TARGET_DIR = join(home, "shared");
+  const rustc = join(home, "rustc");
+  writeFileSync(rustc, "#!/bin/sh\nexit 1\n", { mode: 0o755 });
+  assert.match(call(open, 1).error, /Rust 1\.95.*https:\/\/rustup.rs/);
+  writeFileSync(
+    rustc,
+    '#!/bin/sh\n[ "$RUSTUP_AUTO_INSTALL" = 0 ] && echo rustc 1.95.0\n',
+  );
+  writeFileSync(
+    join(home, "cargo"),
+    `#!/bin/sh
+set -eu
+[ "$*" = "build --release --locked -p figcraft --message-format=json-render-diagnostics" ]
+[ "$FIGCRAFT_BUILD_CHANNEL" = stable ]
+[ "$CARGO_TARGET_DIR" = "$PWD/target" ]
+grep -q 'com.agentnative.myfigcraft' apps/figcraft/src/main.rs
+grep -q 'com.agentnative.myfigcraft' crates/ui-egui/src/framework.rs
+grep -q 'My FigCraft' crates/ui-egui/src/channel.rs
+grep -q 'services::config_dir' apps/figcraft/src/main.rs
+grep -q 'FIGCRAFT_CONFIG_DIR' apps/figcraft/src/services.rs
+grep -q 'FIGCRAFT_CONFIG_DIR' crates/text/src/fontdb.rs
+grep -q 'my-figcraft' crates/ui-egui/src/agents.rs
+grep -q 'My FigCraft image edits' crates/engine/src/cmd/image.rs
+grep -q 'my-figcraft-agent' crates/agent/src/session.rs
+echo '{"reason":"compiler-artifact","target":{"name":"photocraft","kind":["bin"]},"executable":"/wrong"}'
+mkdir -p target/release
+cat > target/release/figcraft <<'FAKE'
+#!/bin/sh
+[ -z "$FIGCRAFT_CONTROL_PORT" ] || exit 2
+printf '%s' "$FIGCRAFT_CONFIG_DIR" > "$HOME/ran"
+FAKE
+chmod +x target/release/figcraft
+printf '{"reason":"compiler-artifact","target":{"name":"figcraft","kind":["bin"]},"executable":"%s"}\\n' "$ARTIFACT"
+exit "$BUILD_STATUS"
+`,
+    { mode: 0o755 },
+  );
+  const common = join(app.root, ".git/agent-native");
+  const cwd = join(common, "launch", app.base);
+  env.ARTIFACT = join(cwd, "target/release/figcraft");
+  env.BUILD_STATUS = "1";
+  assert.match(call(open, 1).error, /FigCraft failed to build/);
+  assert.equal(existsSync(join(home, "ran")), false);
+  env.BUILD_STATUS = "0";
+  const result = call(open);
+  assert.equal(result.state, "closed");
+  assert.equal(result.cwd, cwd);
+  assert.equal(
+    readFileSync(join(home, "ran"), "utf8"),
+    join(common, "figcraft/config"),
+  );
+  assert.equal(existsSync(env.FIGCRAFT_CONFIG_DIR), false);
+  for (const [path, text] of Object.entries(files))
+    assert.equal(readFileSync(join(app.root, path), "utf8"), text);
+  if (process.platform === "darwin") {
+    const plist = join(cwd, "target/My FigCraft.app/Contents/Info.plist");
+    assert.match(readFileSync(plist, "utf8"), /com\.agentnative\.myfigcraft/);
+  }
+  assert.equal(call(open).state, "closed");
+  const config = join(common, "figcraft/config");
+  renameSync(config, config + ".old");
+  symlinkSync(home, config);
+  assert.match(call(open, 2).error, /redirected FigCraft folder/);
+  rmSync(config);
+  renameSync(config + ".old", config);
+  env.ARTIFACT = join(home, "other");
+  assert.match(call(open, 2).error, /outside its build directory/);
+  writeFileSync(
+    join(cwd, "crates/ui-egui/src/channel.rs"),
+    "unrecognized identity",
+  );
+  assert.match(call(open, 2).error, /changed build identity/);
+  writeFileSync(file, JSON.stringify({ ...record, setup: ["cargo", "run"] }));
+  assert.match(call(open, 2).error, /Invalid figcraft command/);
 });

@@ -1322,6 +1322,10 @@ const messages = {
   "recovery.connectingBuilder": "Setting up Builder.io",
   "recovery.copyDebug": "Copy debug",
   "recovery.copyFailed": "Copy failed",
+  "recovery.leaseLost":
+    "The agent run stopped because the server lost track of it. Unsaved output may be missing.",
+  "recovery.leaseAttachmentUnavailable":
+    "A file from the original message is unavailable. Attach it to a new message to continue.",
   "recovery.continueUnavailable":
     "This run can't be continued anymore. Send a message to keep going.",
   "errorMessages.invalidAttachmentNamed":

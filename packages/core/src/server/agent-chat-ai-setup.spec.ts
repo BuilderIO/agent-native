@@ -182,7 +182,7 @@ describe("Agent-Native chat AI setup gate", () => {
   it("rejects chat without Builder or a scoped provider API key", async () => {
     await expect(requireAgentChatAiSetup()).rejects.toMatchObject({
       statusCode: 403,
-      data: { code: AGENT_CHAT_AI_SETUP_REQUIRED_CODE },
+      data: { code: AGENT_CHAT_AI_SETUP_REQUIRED_CODE, state: "missing" },
     });
     const refusal = await requireAgentChatAiSetup().catch(
       (error: unknown) => error,
@@ -262,7 +262,7 @@ describe("Agent-Native chat AI setup gate", () => {
 
     await expect(requireAgentChatAiSetup()).rejects.toMatchObject({
       statusCode: 403,
-      data: { code: AGENT_CHAT_AI_SETUP_REQUIRED_CODE },
+      data: { code: AGENT_CHAT_AI_SETUP_REQUIRED_CODE, state: "missing" },
     });
     expect(credentialMocks.builderReady).toHaveBeenCalledOnce();
     expect(credentialMocks.resolveSecret).toHaveBeenCalled();
