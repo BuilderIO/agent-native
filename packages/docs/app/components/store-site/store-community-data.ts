@@ -1,7 +1,7 @@
 import counts from "../../../scripts/store-evidence/community/december/counts.json";
 import recounts from "../../../scripts/store-evidence/community/december/feedback-counts.json";
 import type { Feedback, Fieldwork } from "./store-fieldwork";
-import { letterGrade } from "./store-grade";
+import { display, letterGrade } from "./store-grade";
 import { evidenceUrl } from "./store-photo-report-data";
 import { notGraded } from "./store-scoring";
 
@@ -254,7 +254,9 @@ export function feedbackMarkdown({
   const names = reports.sources.map(({ label }) => label).join(", ");
   return [
     [
-      score === null ? notGraded : letterGrade(score) + " (" + score + ")",
+      score === null
+        ? notGraded
+        : letterGrade(score) + " (" + display(score) + ")",
       text + (plus ? ", " + plus : ""),
       ...(names ? ["Sources: " + names] : []),
     ].join(" · "),

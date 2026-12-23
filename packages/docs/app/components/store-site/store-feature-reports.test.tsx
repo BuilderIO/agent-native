@@ -210,6 +210,15 @@ it("counts bug reports and support posts apart from user feedback", async () => 
   ).toBeNull();
 });
 
+it("prints the feedback score in Markdown at the same precision as the guide", async () => {
+  const { feedbackMarkdown } = await import("./store-community-data");
+  const report = feedbackMarkdown({
+    name: "Example",
+    sources: [{ label: "Hacker News", counts: [21, 0, 20], rechecked: true }],
+  });
+  expect(report).toContain("C (51.2) · 41 reports");
+});
+
 it("grades a rechecked app on 40 reports in total, unless one source sways it", async () => {
   const { benchmarkFeedback } = await import("./store-community-data");
   type Counts = [number, number, number];
