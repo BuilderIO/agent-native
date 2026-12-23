@@ -972,7 +972,7 @@ test("the publishing check separates app paths from home folders", () => {
     '+tar -C /var -cf dump.tar "./lib/lxc/dev/rootfs/home/sam/work"',
     "diff --git a/mnt/c/Users/sam/a.ts b/mnt/c/Users/sam/b.ts",
     "+ghp_" + "a".repeat(24),
-    "+-----BEGIN PRIVATE KEY-----",
+    "+-----BEGIN " + "PRIVATE KEY-----",
   ])
     assert.equal(hasPrivateText(text + next), true, text);
   const app = 'import HomePage from "@/components/home/HomePage";\n';
