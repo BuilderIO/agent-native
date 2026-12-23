@@ -44,7 +44,6 @@ export const vsCodeAlternatives: AlternativesGuide = {
       bad: [
         "**It can drag.** People describe lag while typing. Microsoft’s Extension Bisect command can help you check whether an extension is responsible.",
         "**Extensions need your trust.** One developer limits how many they install because of the access they get to the computer.",
-        "**Copilot divides opinion.** One developer credits it with helping them switch from Emacs. If you’d rather work without it, Microsoft offers one setting to hide the AI tools.",
       ],
       quotes: [
         {
@@ -222,7 +221,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Your VS Code extensions stay behind.** Zed’s own can’t add a custom panel, so some of them can’t be rebuilt for it at all.",
-          "**Try your own project before you switch.** One Python developer kept returning to PyCharm. Another found VS Code handled an unusual TypeScript setup better.",
+          "**Try your own project before you switch.** One Python developer kept returning to PyCharm. Another found VS Code handled a large TypeScript project better.",
           "**Running a cell is different from editing a notebook.** Zed’s documentation shows how to run sections of an ordinary file. Microsoft’s Jupyter extension gives VS Code a dedicated notebook editor.",
         ],
         quotes: [

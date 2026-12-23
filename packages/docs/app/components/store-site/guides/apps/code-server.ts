@@ -65,7 +65,7 @@ export const codeServer: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** Your code and terminal stay on that computer, whichever screen you use. Several people keep it on a home server or a rented one, and some run it in a container they can throw away.",
+            "**On the plus side:** Your code and terminal stay on that computer, whichever screen you use. Several people keep it on a home server or a rented one, and some run it in a container.",
           ],
         },
         {
@@ -342,7 +342,7 @@ export const codeServer: AppGuide = {
   reports: [
     {
       name: "VS Code (OSS)",
-      love: "People like **coding from a tablet or any browser**, with the real work running on another computer. Several keep it on a server at home.",
+      love: "People like **coding from a tablet or browser**, with the real work running on another computer. Several keep it on a server at home.",
       miss: "**VS Code’s full set of extensions.** People using an iPad also describe losing keyboard shortcuts or getting disconnected when they switch tabs.",
       quotes: [
         {

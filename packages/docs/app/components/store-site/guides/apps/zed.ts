@@ -19,12 +19,12 @@ export const zed: AppGuide = {
     good: [
       "**Eight languages have debuggers built in.** Zed’s list includes Python and TypeScript. We stepped through the same program in Zed and VS Code on a Mac.",
       "**You choose the AI, or none at all.** Zed’s guide lists Claude, Codex, Copilot and OpenCode as outside agents. Zed doesn’t charge to connect them, though your provider may. One setting hides the AI tools.",
-      "**People say it feels light.** They praise how fast it feels, often after leaving VS Code.",
+      "**People say it feels light.** Some who switched from VS Code praise Zed’s speed.",
     ],
     bad: [
       "**Your VS Code extensions stay behind.** Zed has its own catalog. Its documentation lists what an extension can add, and a custom panel such as a database browser isn’t on the list.",
       "**Notebooks and merge conflicts get basic tools.** Zed’s guide shows how to run code cells in an ordinary file, but there’s no finished notebook editor. For a conflict you get three buttons, where VS Code has a full merge editor.",
-      "**Try your project’s language tools first.** One Python developer kept going back to PyCharm. Another said VS Code handled an unusual TypeScript setup better.",
+      "**Try your project’s language tools first.** One Python developer kept going back to PyCharm. Another found VS Code handled a large TypeScript project better.",
     ],
   },
   window: {
@@ -88,7 +88,7 @@ export const zed: AppGuide = {
         },
         {
           text: [
-            "**Falls short:** Agents don’t always behave in Zed as they do in their own apps. One person kept Codex in Zed but went back to Claude’s own app.",
+            "**Falls short:** Agents don’t always behave in Zed as they do in their own apps. One person used Codex in Zed but preferred to use Claude in its own app.",
           ],
         },
       ],

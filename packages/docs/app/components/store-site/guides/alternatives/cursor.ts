@@ -36,7 +36,7 @@ export const cursorAlternatives: AlternativesGuide = {
       intro:
         "Cursor’s newer window **puts a chat with an agent in the middle**, your other agents on the left and what they changed on the right. Want to write the code yourself? Switch to the editor, which looks a lot like VS Code.",
       good: [
-        "**Tab guesses where you’re going.** One user describes it carrying a change from one file into the next, with the right imports. Some people who tried leaving missed it.",
+        "**Tab guesses where you’re going.** One user describes it filling in names across files and adding Python imports with a tap of Tab. Some people who tried leaving missed it.",
         "**You can take back a bad AI edit.** Cursor’s documentation says it saves a point before each big change, so you can return to it and ask again.",
         "**You can import your VS Code setup.** Cursor’s guide says one click brings over settings, shortcuts and extensions. It replaces your current setup, and some Microsoft extensions aren’t available.",
       ],
