@@ -47,7 +47,7 @@ const copy = {
   noMonth: "{{app}} hasn’t been out for a full month yet, so there’s no grade.",
   changes:
     "Changes to its public code each month, {{period}}, automated ones included. ",
-  scale: "The line uses one scale for every app here. ",
+  scale: "All line charts use the same scale. ",
   line: "It doesn’t affect the grade.",
   oneLine: "The line doesn’t affect the grade.",
   month: "This count includes automated changes to public code. ",
@@ -351,7 +351,7 @@ function DevelopmentPanel({
             {!hasLine(charted)
               ? copy.line
               : charts.filter(hasLine).length > 1
-                ? copy.scale + copy.line
+                ? copy.scale + copy.oneLine
                 : copy.oneLine}
           </p>
         </>

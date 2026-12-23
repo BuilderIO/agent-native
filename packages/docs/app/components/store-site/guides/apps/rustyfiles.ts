@@ -70,12 +70,22 @@ export const rustyfiles: AppGuide = {
   studies: {},
   method: [
     [
-      "Last updated December 2026, for RustyFiles 1.3.3 on macOS 26. The Store installs 1.3.0. We copied, moved, renamed and compressed files with it, opened a ZIP, used Undo and measured a folder. Other answers come from its documentation, public source and open bug reports, and Finder’s come from Apple’s Mac User Guide and well-known Finder behavior. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as ",
+      "Last updated December 2026, for RustyFiles 1.3.3 on macOS 26. The Store installs 1.3.0. In 1.3.3, we copied, moved, renamed and compressed files, opened a ZIP, used Undo and measured a folder. Other answers come from its documentation, public source and open bug reports, and Finder’s come from Apple’s Mac User Guide and well-known Finder behavior. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as ",
       {
         text: "its public code",
         href: "https://github.com/gelenmedya/rustyfiles/blob/v1.3.3/crates/rf-archive/src/lib.rs#L1835",
       },
-      " shows. The Store’s 1.3.0 has the same code. Reports include older versions. RustyFiles first came out in November 2026, so it has no full month to count yet. Finder’s picture is Apple’s own, from its Mac User Guide for macOS 27. The photographs in RustyFiles’ pictures are NASA’s.",
+      " shows. The Store’s 1.3.0 has ",
+      {
+        text: "the same code",
+        href: "https://github.com/gelenmedya/rustyfiles/blob/v1.3.0/crates/rf-archive/src/lib.rs#L1828",
+      },
+      ". The open report about ZIPs and skipped files is ",
+      {
+        text: "issue 4021",
+        href: "https://github.com/gelenmedya/rustyfiles/issues/4021",
+      },
+      ". Reports include older versions. RustyFiles first came out in November 2026, so it has no full month to count yet. Finder’s picture is Apple’s own, from its Mac User Guide for macOS 27. The photographs in RustyFiles’ pictures are NASA’s.",
     ],
     [
       "Compatibility. Doesn’t apply. Both apps show the same files on your Mac, so there’s nothing to convert.",
