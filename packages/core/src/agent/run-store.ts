@@ -40,6 +40,7 @@ import {
 } from "../shared/inline-bytes.js";
 import {
   EXECUTION_LEASE_LOST_ABORT_REASON,
+  EXECUTION_LEASE_LOST_ERROR,
   isRequestedStopAbortReason,
 } from "./abort-reasons.js";
 import {
@@ -4179,7 +4180,7 @@ export function terminalEventForAbortReason(
     type: "error",
     error:
       normalized === EXECUTION_LEASE_LOST_ABORT_REASON
-        ? "The agent run stopped because the server lost track of it. Unsaved output may be missing."
+        ? EXECUTION_LEASE_LOST_ERROR.message
         : "The agent run was stopped before it finished.",
     errorCode: `aborted_${normalized}`,
     recoverable: RECOVERABLE_ABORT_REASONS.has(normalized),

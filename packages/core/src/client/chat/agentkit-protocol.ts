@@ -50,6 +50,7 @@ import {
   resumeOptionId,
 } from "@agent-native/agentkit/protocol";
 
+import { EXECUTION_LEASE_LOST_ERROR } from "../../agent/abort-reasons.js";
 import { approvalKeyForPrivateHistory } from "../../agent/approval-key.js";
 import {
   AUTO_CONTINUE_OF_RUN_METADATA_KEY,
@@ -3411,12 +3412,15 @@ export function createAgentKitProtocolAdapter(
           },
         ];
       case "error": {
-        const error: AgentError = {
-          code: event.code ?? "runtime_error",
-          message: event.error,
-          retryable: event.retryable ?? event.recoverable,
-          details: event.details ?? event.cause,
-        };
+        const error: AgentError =
+          event.code === EXECUTION_LEASE_LOST_ERROR.code
+            ? { ...EXECUTION_LEASE_LOST_ERROR }
+            : {
+                code: event.code ?? "runtime_error",
+                message: event.error,
+                retryable: event.retryable ?? event.recoverable,
+                details: event.details ?? event.cause,
+              };
         // An interruption ends this runtime run, not necessarily the turn.
         if (
           runAuthority &&

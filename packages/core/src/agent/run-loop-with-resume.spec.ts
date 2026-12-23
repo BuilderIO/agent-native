@@ -2679,6 +2679,8 @@ describe("clientAbortReason", () => {
       "user",
     );
     expect(clientAbortReason("no_progress")).toBe("user");
+    expect(clientAbortReason("execution_lease_lost")).toBe("user");
+    expect(clientAbortReason(" EXECUTION_LEASE_LOST ")).toBe("user");
     expect(clientAbortReason("RUN_TIMEOUT")).toBe("user");
   });
 

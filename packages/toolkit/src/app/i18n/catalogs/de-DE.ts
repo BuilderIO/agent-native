@@ -980,6 +980,8 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.connectingBuilder": "Builder.io wird eingerichtet",
   "recovery.copyDebug": "Debug-Informationen kopieren",
   "recovery.copyFailed": "Kopieren fehlgeschlagen",
+  "recovery.leaseLost":
+    "Der Server konnte den Agentenlauf nicht mehr verfolgen. Der Lauf wurde gestoppt. Nicht gespeicherte Ausgaben fehlen möglicherweise.",
   "recovery.continueUnavailable":
     "Dieser Lauf kann nicht mehr fortgesetzt werden. Sende eine Nachricht, um weiterzumachen.",
   "errorMessages.invalidAttachmentNamed":

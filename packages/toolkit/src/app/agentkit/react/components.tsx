@@ -7638,9 +7638,12 @@ export function AgentRunFailure({
     };
   }, shallowEqualValues);
   const peerBlocked = isPeerEndpointBlocked(error.code, error.message);
+  const leaseLost = error.code === "aborted_execution_lease_lost";
+  // An explicit Continue starts a successor under the turn's journal. The
+  // fenced execution itself cannot be retried.
   const canContinue =
     !peerBlocked &&
-    error.retryable === true &&
+    (error.retryable === true || leaseLost) &&
     control.canContinueRun &&
     !superseded;
   const continueRun = () => {
@@ -7689,7 +7692,7 @@ export function AgentRunFailure({
         </>
       ) : (
         <CalloutText {...SESSION_REPLAY_MASK_PROPS}>
-          {error.message}
+          {leaseLost ? (labels.runLeaseLost ?? error.message) : error.message}
         </CalloutText>
       )}
       {canContinue ? (

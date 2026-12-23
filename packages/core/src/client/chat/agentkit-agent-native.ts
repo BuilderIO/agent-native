@@ -53,6 +53,10 @@ import {
 } from "@agent-native/agentkit/protocol";
 
 import {
+  EXECUTION_LEASE_LOST_ABORT_REASON,
+  EXECUTION_LEASE_LOST_ERROR,
+} from "../../agent/abort-reasons.js";
+import {
   failedRunIdsWithError,
   isRenderedRunNotStartedNotice,
   projectRootAssistantMessages,
@@ -558,6 +562,12 @@ function runLifecycleError(
     ...(terminalReason ? { terminalReason } : {}),
     ...(abortReason ? { abortReason } : {}),
   };
+  if (
+    sqlStatus === "aborted" &&
+    normalizedAbortReason === EXECUTION_LEASE_LOST_ABORT_REASON
+  ) {
+    return { ...EXECUTION_LEASE_LOST_ERROR, metadata };
+  }
   return {
     code,
     message:
@@ -577,6 +587,13 @@ function mergeRunErrors(
 ): AgentError | undefined {
   if (!row || !live) return row;
   const metadata = { ...row.metadata, ...live.metadata };
+  // A persisted generic assistant failure must not restore retryability.
+  if (
+    row.code === EXECUTION_LEASE_LOST_ERROR.code ||
+    live.code === EXECUTION_LEASE_LOST_ERROR.code
+  ) {
+    return { ...EXECUTION_LEASE_LOST_ERROR, metadata };
+  }
   return {
     ...row,
     ...live,

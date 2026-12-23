@@ -12123,6 +12123,64 @@ describe("createAgentNativeAgentKitTransport", () => {
     await transport.dispose();
   });
 
+  it.each([
+    { abortReason: "execution_lease_lost", terminalReason: null },
+    { abortReason: null, terminalReason: "aborted:execution_lease_lost" },
+  ])(
+    "keeps lease loss non-retryable after reload ($abortReason, $terminalReason)",
+    async ({ abortReason, terminalReason }) => {
+      const threadId = "thread-lease-loss",
+        runId = "run-lease-loss";
+      const transport = createAgentNativeAgentKitTransport({
+        fetch: vi.fn(async (input: string | URL | Request) => {
+          if (String(input).includes("/runs/active"))
+            return json({ active: false, status: "idle" });
+          return json({
+            id: threadId,
+            runLifecycles: {
+              queriedRunIds: [runId],
+              runs: [
+                {
+                  id: runId,
+                  status: "aborted",
+                  startedAt: 1,
+                  completedAt: 2,
+                  errorCode: null,
+                  abortReason,
+                  terminalReason,
+                },
+              ],
+            },
+            threadData: JSON.stringify({
+              messages: [],
+              agentKit: {
+                messages: [],
+                runs: [
+                  { id: runId, threadId, status: "running", lastSequence: 2 },
+                ],
+              },
+            }),
+          });
+        }) as typeof fetch,
+      });
+      const snapshot = await transport.getThreadSnapshot?.({ threadId });
+      expect(snapshot?.runs).toMatchObject([
+        {
+          id: runId,
+          status: "failed",
+          error: {
+            code: "aborted_execution_lease_lost",
+            message:
+              "The agent run stopped because the server lost track of it. Unsaved output may be missing.",
+            retryable: false,
+          },
+        },
+      ]);
+      expect(snapshot?.activeRunIds).not.toContain(runId);
+      await transport.dispose();
+    },
+  );
+
   it("projects SQL lifecycle fields while preserving protocol state and confirmed missing rows", async () => {
     const threadId = "thread-sql-run-lifecycles";
     const transport = createAgentNativeAgentKitTransport({

@@ -1296,6 +1296,8 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.connectingBuilder": "Builder.io सेट अप हो रहा है",
   "recovery.copyDebug": "डीबग जानकारी कॉपी करें",
   "recovery.copyFailed": "कॉपी नहीं हो सका",
+  "recovery.leaseLost":
+    "सर्वर एजेंट की प्रगति को ट्रैक नहीं कर सका, इसलिए एजेंट रुक गया। सेव न किए गए कुछ नतीजे गायब हो सकते हैं।",
   "recovery.continueUnavailable":
     "यह रन अब जारी नहीं रखा जा सकता। आगे बढ़ने के लिए एक संदेश भेजें।",
   "errorMessages.invalidAttachmentNamed":

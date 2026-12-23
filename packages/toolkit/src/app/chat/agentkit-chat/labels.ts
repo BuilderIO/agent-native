@@ -151,6 +151,7 @@ export function agentKitChatLabels(
     error: t("agentChat.error.failed"),
     renderError: t("agentChat.error.render"),
     runFailed: t("agentChat.error.failed"),
+    runLeaseLost: t("agentChat.recovery.leaseLost"),
     continueRun: t("agentChat.common.continue"),
     continueRunUnavailable: t("agentChat.recovery.continueUnavailable"),
     reconnect: t("agentChat.common.reconnect"),

@@ -1114,9 +1114,14 @@ describe("AgentKitChat interactions", () => {
   });
 
   it.each([
-    ["resumes the stopped run's turn", true],
-    ["says so when the run can no longer be continued", false],
-  ])("Continue on a stopped run %s", async (_, accepted) => {
+    ["resumes the stopped run's turn", true, "stale_run"],
+    [
+      "starts a successor only on click after lease loss",
+      true,
+      "aborted_execution_lease_lost",
+    ],
+    ["says so when the run can no longer be continued", false, "stale_run"],
+  ] as const)("Continue on a stopped run %s", async (_, accepted, code) => {
     const continueRun = vi.fn(
       async (
         _input: Parameters<NonNullable<AgentTransport["continueRun"]>>[0],
@@ -1143,9 +1148,9 @@ describe("AgentKitChat interactions", () => {
           sequence: 2,
           type: "run.failed",
           error: {
-            code: "stale_run",
+            code,
             message: "The agent stopped before it could finish.",
-            retryable: true,
+            retryable: code === "stale_run",
           },
         };
       },
@@ -1176,12 +1181,20 @@ describe("AgentKitChat interactions", () => {
     try {
       await act(async () => {
         root.render(
-          <AgentKitProvider controller={client} threadId="thread-continue">
+          <AgentKitProvider
+            controller={client}
+            threadId="thread-continue"
+            labels={{ runLeaseLost: "Unsaved output may be missing." }}
+          >
             <AgentKitChat composer={false} />
           </AgentKitProvider>,
         );
         await Promise.resolve();
       });
+      expect(
+        container.textContent.includes("Unsaved output may be missing."),
+      ).toBe(code === "aborted_execution_lease_lost");
+      expect(continueRun).not.toHaveBeenCalled();
       expect(continueButton()).toBeDefined();
 
       await act(async () => {

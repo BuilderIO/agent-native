@@ -278,6 +278,38 @@ describe("a cleared draft", () => {
 });
 
 describe("createAgentKitProtocolAdapter", () => {
+  it("shows live lease loss once without offering to resume the run", async () => {
+    async function* events(): AsyncIterable<AgentChatRuntimeEvent> {
+      yield {
+        type: "error",
+        code: "aborted_execution_lease_lost",
+        error: "The agent run was stopped before it finished.",
+        recoverable: false,
+      };
+    }
+    const transport = createAgentKitProtocolAdapter(createRuntime(events));
+    await transport.startRun({
+      threadId: "thread-1",
+      messages: [userMessage("Start")],
+    });
+    const received = await drain(
+      transport.subscribeToRun({ threadId: "thread-1", runId: "core-run-1" }),
+    );
+    expect(
+      received.filter((event) => event.type === "run.failed"),
+    ).toMatchObject([
+      {
+        error: {
+          code: "aborted_execution_lease_lost",
+          message:
+            "The agent run stopped because the server lost track of it. Unsaved output may be missing.",
+          retryable: false,
+        },
+      },
+    ]);
+    await transport.dispose();
+  });
+
   it("maps runtime suggestion IDs to the protocol run ID", async () => {
     async function* events(): AsyncIterable<AgentChatRuntimeEvent> {
       yield {
