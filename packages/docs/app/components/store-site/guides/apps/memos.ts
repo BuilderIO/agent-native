@@ -67,7 +67,7 @@ export const memos: AppGuide = {
   takeaway:
     "**Switch to Memos if you write many short notes, want them on your own machine and don’t mind looking after it.** Stay with Apple Notes if you share lists with family, scan paper, write by hand or want notes on an iPhone with nothing to set up.",
   feedback:
-    "Memos has no overall grade yet, because we haven’t finished its file tests. Its public list of bug reports is never scored, because people go there when something breaks.",
+    "Memos’ public list of bug reports is never scored, because people go there when something breaks.",
   original: "apple-notes",
   studies: {},
   stories: [

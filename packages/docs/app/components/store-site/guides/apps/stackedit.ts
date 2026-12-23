@@ -65,7 +65,7 @@ export const stackedit: AppGuide = {
   takeaway:
     "**Use StackEdit for short pieces you’ll copy or save somewhere else, such as a README, a blog post or a page of math.** Stay with Typora, or choose an app that’s still being updated, for anything long or anything you’d hate to lose.",
   feedback:
-    "StackEdit has no overall grade yet, because we haven’t finished its file tests. Much of what we read comes from its public list of bug reports, where people go when something breaks.",
+    "Much of what we read about StackEdit comes from its public list of bug reports, where people go when something breaks.",
   original: "typora",
   studies: {},
   stories: [
