@@ -167,6 +167,7 @@ vi.mock("@agent-native/core/mcp-client", () => ({
 import { runWithRequestContext } from "@agent-native/core/server";
 
 import askAppStatusAction from "../../actions/ask_app_status.js";
+import listMcpAppAccess from "../../actions/list-mcp-app-access.js";
 import {
   appHomeBaseUrl,
   callGrantedDispatchMcpAppAction,
@@ -992,7 +993,17 @@ describe("Dispatch MCP gateway app discovery", () => {
       ),
     );
 
+    const listAccess = () =>
+      runWithRequestContext(request, () => listMcpAppAccess.run({}));
     await expect(open()).rejects.toThrow(/mount resolves/);
+    await expect(open()).rejects.toMatchObject({
+      statusCode: 503,
+      errorCode: "workspace_app_access_unavailable",
+    });
+    await expect(listAccess()).rejects.toMatchObject({
+      statusCode: 503,
+      errorCode: "workspace_app_access_unavailable",
+    });
     await expect(
       runWithRequestContext(request, () =>
         createGrantedDispatchMcpEmbedSession({ url: url + "/actual-mount" }),
@@ -1038,6 +1049,20 @@ describe("Dispatch MCP gateway app discovery", () => {
       statusCode: 500,
       errorCode: "workspace_app_access_record_failed",
     });
+    const permanent = {
+      statusCode: 500,
+      errorCode: "workspace_app_access_record_failed",
+      message: "Workspace app access records require administrator attention.",
+    };
+    await expect(open()).rejects.toMatchObject(permanent);
+    await expect(listAccess()).rejects.toMatchObject(permanent);
+    await expect(
+      runWithRequestContext(request, () =>
+        resolveGrantedDispatchMcpApp("dispatch"),
+      ),
+    ).resolves.toMatchObject({ id: "dispatch", granted: true });
+    expect(mocks.createEmbedSessionTicket).not.toHaveBeenCalled();
+    expect(mocks.managerCallTool).not.toHaveBeenCalled();
     mocks.listWorkspaceApps.mockRejectedValue(
       new Error("private settings read failure"),
     );

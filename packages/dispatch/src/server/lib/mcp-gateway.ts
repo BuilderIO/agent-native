@@ -1247,6 +1247,14 @@ export async function listGrantedDispatchMcpApps(): Promise<
 > {
   const { apps, degradedSources } =
     await listGrantedDispatchMcpAppsWithStatus();
+  assertWorkspaceMountsAvailable(degradedSources);
+  return apps;
+}
+
+export function assertWorkspaceMountsAvailable(
+  degradedSources: DispatchMcpDegradedSource[],
+  unavailableMessage = "Workspace app access is temporarily unavailable.",
+): void {
   const unavailable = degradedSources.find(
     (source) =>
       source.source === "workspace-mounts" && source.status === "unavailable",
@@ -1258,12 +1266,11 @@ export async function listGrantedDispatchMcpApps(): Promise<
     });
   }
   if (unavailable) {
-    fail("Workspace app access is temporarily unavailable.", {
+    fail(unavailableMessage, {
       statusCode: 503,
       errorCode: "workspace_app_access_unavailable",
     });
   }
-  return apps;
 }
 
 export async function listGrantedDispatchMcpAppOrigins(): Promise<string[]> {
@@ -1276,7 +1283,7 @@ export async function resolveGrantedDispatchMcpApp(
 ): Promise<DispatchMcpAccessibleApp> {
   const target = normalizeAppId(app);
   if (!target) throw new Error("app is required");
-  const { apps } = await listDispatchMcpApps();
+  const { apps, degradedSources } = await listDispatchMcpApps();
   const candidates = matchDispatchAppCandidates(apps, target);
   if (candidates.length > 1) {
     throw new Error(
@@ -1295,9 +1302,9 @@ export async function resolveGrantedDispatchMcpApp(
     );
   }
   if (match.mountedPathUnavailable) {
-    throw new Error(
-      `Dispatch MCP app "${match.id}" is unavailable until its Workspace mount resolves. Try again shortly.`,
-    );
+    const message = `Dispatch MCP app "${match.id}" is unavailable until its Workspace mount resolves. Try again shortly.`;
+    assertWorkspaceMountsAvailable(degradedSources, message);
+    throw new Error(message);
   }
   if (!safeAppOrigin(match)) {
     throw new Error(

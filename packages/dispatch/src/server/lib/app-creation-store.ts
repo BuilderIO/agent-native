@@ -2214,15 +2214,20 @@ async function readWorkspaceAppsFromGateway(
 async function workspaceGatewayResponseError(
   response: Response,
 ): Promise<ActionContractError> {
-  if (response.status === 500) {
-    const body: unknown = await response.json().catch(() => null);
-    if (isWorkspaceAccessRecordFailure(response.status, body))
-      return workspaceAppAccessError("access-record-failed");
-  }
-  return new ActionContractError(
+  const gatewayError = new ActionContractError(
     `Workspace apps gateway returned HTTP ${response.status}.`,
     { statusCode: 503, errorCode: `workspace_gateway_http_${response.status}` },
   );
+  if (response.status !== 500) return gatewayError;
+  let body: unknown;
+  try {
+    body = await response.json();
+  } catch {
+    return gatewayError;
+  }
+  return isWorkspaceAccessRecordFailure(response.status, body)
+    ? workspaceAppAccessError("access-record-failed")
+    : gatewayError;
 }
 
 async function readWorkspaceAppsFromGatewayOnce(
@@ -3004,6 +3009,7 @@ export async function scaffoldWorkspaceAppFromTemplate(input: {
   template: string;
   output: string;
   accessRegistration?: "operator-action-required";
+  auditStatus?: "reconciliation-required";
 }> {
   const builderWorkspaceUrl = getBuilderWorkspaceUrl();
   if (builderWorkspaceUrl) {
@@ -3088,17 +3094,33 @@ export async function scaffoldWorkspaceAppFromTemplate(input: {
     throw error;
   }
 
-  await recordAudit({
-    action: "workspace-app.scaffolded",
-    targetType: "workspace-app",
-    targetId: appId,
-    summary: `Scaffolded apps/${appId} from ${template}`,
-    metadata: { template },
-  });
-
-  // The CLI, ownership metadata and audit have committed. A verified list
-  // can reconcile a transient outage. Never replay the scaffold for either fault.
-  const completed = { appId, template, output };
+  // The CLI and ownership metadata have committed. Never ask the caller
+  // to repeat them, even if audit or access registration now needs repair.
+  let auditFailed = false;
+  try {
+    await recordAudit({
+      action: "workspace-app.scaffolded",
+      targetType: "workspace-app",
+      targetId: appId,
+      summary: `Scaffolded apps/${appId} from ${template}`,
+      metadata: { template },
+    });
+  } catch (error) {
+    auditFailed = true;
+    console.error(
+      "[dispatch] workspace app scaffold committed, audit reconciliation required",
+      {
+        appId,
+        ...workspaceAccessFailureDiagnostic(error),
+      },
+    );
+  }
+  const completed = {
+    appId,
+    template,
+    output,
+    ...(auditFailed ? { auditStatus: "reconciliation-required" as const } : {}),
+  };
   try {
     await ensureWorkspaceAppRecords([
       {

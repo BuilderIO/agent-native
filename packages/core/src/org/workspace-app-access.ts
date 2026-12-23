@@ -19,7 +19,7 @@ import { effectiveOrgMemberRole } from "../server/personal-provider-key-policy.j
 import { getRequestContext } from "../server/request-context.js";
 import { workspaceUserGroupsIncludeUser } from "../workspace-connections/groups.js";
 import {
-  isMembershipAuthorityOutage,
+  isMembershipLookupOutage,
   isMissingOrganizationTableError,
 } from "./membership.js";
 import {
@@ -795,7 +795,7 @@ async function claimHostedWorkspaceApp(
 
 function localAccessFailure(error: unknown): WorkspaceAppAccessUnavailable {
   return workspaceAppAccessUnavailable(
-    isMembershipAuthorityOutage(error) ||
+    isMembershipLookupOutage(error) ||
       isTransientDatabaseError(error, { source: "database" })
       ? "local-access-lookup-failed"
       : "access-record-failed",
@@ -1033,7 +1033,7 @@ async function isDispatchWorkspaceAppAccessAllowed(
     );
   } catch (error) {
     if (
-      !isMembershipAuthorityOutage(error) &&
+      !isMembershipLookupOutage(error) &&
       isMissingOrganizationTableError(error) &&
       isStandaloneDispatchRuntime()
     ) {

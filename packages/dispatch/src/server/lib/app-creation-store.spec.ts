@@ -1807,6 +1807,31 @@ describe("listWorkspaceApps", () => {
       },
     );
 
+    it.each([
+      "private workspace detail",
+      JSON.stringify({ code: "unknown", error: "private workspace detail" }),
+    ])("keeps an unrecognized HTTP 500 generic (%#)", async (body) => {
+      const request = vi.fn(async () => new Response(body, { status: 500 }));
+      vi.stubGlobal("fetch", request);
+      await expect(
+        runWithRequestContext({ userEmail: "dev@example.test" }, () =>
+          listWorkspaceApps({ includeAgentCards: false }),
+        ),
+      ).rejects.toMatchObject({
+        statusCode: 503,
+        errorCode: "workspace_gateway_http_500",
+        message: "Workspace apps gateway returned HTTP 500.",
+      });
+      expect(request).toHaveBeenCalledOnce();
+      expect(gatewayFailureLog()).toMatchObject({
+        upstreamStatus: 500,
+        errorCode: "workspace_gateway_http_500",
+      });
+      expect(JSON.stringify(gatewayFailureLog())).not.toContain(
+        "private workspace detail",
+      );
+    });
+
     it("logs the workspace's own request id when it answered with an error", async () => {
       vi.stubGlobal(
         "fetch",

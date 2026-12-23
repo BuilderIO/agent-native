@@ -7,7 +7,7 @@ import { verifyA2AToken } from "../a2a/server.js";
 import { createTestPglite } from "../a2a/test-pglite.js";
 import { resetAppConfigForTests } from "../app-config/index.js";
 import { runWithRequestContext } from "../server/request-context.js";
-import { recordMembershipAuthorityOutage } from "./membership.js";
+import { recordMembershipLookupOutage } from "./membership.js";
 import {
   __resetProcessMemberOrgCacheForTests,
   invalidateMemberOrgCaches,
@@ -216,7 +216,7 @@ describe("isWorkspaceAppAccessAllowed", () => {
       "private authority timeout",
       "TimeoutError",
     );
-    recordMembershipAuthorityOutage(failure);
+    recordMembershipLookupOutage(failure);
     mocks.execute
       .mockResolvedValueOnce({
         rows: [

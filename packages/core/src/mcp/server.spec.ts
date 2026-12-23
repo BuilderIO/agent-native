@@ -2840,6 +2840,18 @@ describe("handleMcpRequest — web-standard runtime fallback (no Node req/res)",
             },
           },
         });
+        const entry = widgetConfig.actions["echo-thing"];
+        if (!entry) throw new Error("Expected fixture widget");
+        await expect(
+          mcpBuildServer.resolveMcpAppResourceSafely(
+            widgetConfig,
+            "echo-thing",
+            entry,
+          ),
+        ).rejects.toMatchObject({
+          message: expect.stringContaining(message),
+          data: { statusCode, errorCode, retryable },
+        });
         const headers = await mcpAppsFullCatalogHeaders();
         const catalog = await callWeb(
           { jsonrpc: "2.0", id: 139, method: "tools/list", params: {} },
@@ -2869,6 +2881,9 @@ describe("handleMcpRequest — web-standard runtime fallback (no Node req/res)",
             { headers, config: widgetConfig },
           );
           expect(out.result).toBeUndefined();
+          expect(JSON.stringify(out.error)).not.toContain(
+            "private authority message",
+          );
           expect(out.error).toMatchObject({
             message: expect.stringContaining(message),
             data: {

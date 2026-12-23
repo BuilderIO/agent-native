@@ -172,6 +172,49 @@ describe("scaffoldWorkspaceAppFromTemplate write observation", () => {
     expect(rmSync).not.toHaveBeenCalled();
   });
 
+  it("reports a committed scaffold requiring audit reconciliation without repeating or deleting it", async () => {
+    const root = workspace();
+    const appDir = path.join(root, "apps", "mail");
+    const removals = observeRemovals();
+    fakeCli({
+      code: 0,
+      beforeExit: () => {
+        fs.mkdirSync(appDir, { recursive: true });
+      },
+    });
+    const diagnostic = vi.spyOn(console, "error").mockImplementation(() => {});
+    spies.push(diagnostic);
+    mocks.recordAudit.mockRejectedValueOnce(new Error("private audit detail"));
+    mocks.execute.mockImplementation(async ({ sql }) => ({
+      rows: [],
+      rowsAffected: sql.includes("INSERT INTO workspace_apps") ? 1 : 0,
+    }));
+    const result = await scaffold();
+    expect(result).toMatchObject({
+      appId: "mail",
+      template: "mail",
+      auditStatus: "reconciliation-required",
+    });
+    expect(result).not.toHaveProperty("retryable");
+    expect(mocks.spawn).toHaveBeenCalledOnce();
+    expect(mocks.putSetting).toHaveBeenCalledOnce();
+    expect(mocks.recordAudit).toHaveBeenCalledOnce();
+    expect(
+      mocks.execute.mock.calls.filter(([query]) =>
+        query.sql.includes("INSERT INTO workspace_apps"),
+      ),
+    ).toHaveLength(1);
+    expect(removals).not.toHaveBeenCalled();
+    expect(fs.existsSync(appDir)).toBe(true);
+    expect(diagnostic).toHaveBeenCalledWith(
+      expect.stringContaining("audit reconciliation required"),
+      expect.objectContaining({ appId: "mail" }),
+    );
+    expect(JSON.stringify([result, diagnostic.mock.calls])).not.toContain(
+      "private audit detail",
+    );
+  });
+
   it.each([
     [
       "08006",

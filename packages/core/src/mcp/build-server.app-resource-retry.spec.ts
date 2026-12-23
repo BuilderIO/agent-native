@@ -19,25 +19,12 @@ describe("MCP app resource resolution", () => {
         },
       },
     ],
-    [
-      500,
-      "workspace_app_access_record_failed",
-      {
-        message:
-          "Workspace app access records require administrator attention.",
-        data: {
-          statusCode: 500,
-          errorCode: "workspace_app_access_record_failed",
-          retryable: false,
-        },
-      },
-    ],
     [503, "workspace_app_access_record_failed", null],
     [500, "workspace_app_access_unavailable", null],
     [403, "workspace_app_access_unavailable", null],
     [503, "other_failure", null],
   ] as const)(
-    "preserves recognized workspace status and code pairs only (%i, %s)",
+    "preserves the retryable workspace status and code pair only (%i, %s)",
     async (statusCode, errorCode, expected) => {
       const error = new ActionContractError("private upstream detail", {
         statusCode,
