@@ -59,7 +59,7 @@ export const stackedit: AppGuide = {
     "StackEdit costs nothing, runs in any browser and shows your text beside the result. You give up Typora’s tidy single page, easy tables, pasted pictures and files that live in your own folders.",
   compatibility: {
     heading: "Can StackEdit open my Typora files?",
-    body: "Yes, one at a time. Both apps use ordinary Markdown, and **our exhibition plan opened in StackEdit with its headings, checklist and table in place**. Pictures are the catch. StackEdit showed the ones that were on the web, but not one stored in a folder beside the file. Going back is as easy: StackEdit saves a Markdown file that Typora can open. We made a small edit in 20 public Markdown files, saved each one and opened it again in StackEdit. In 17, no other text had changed. The two longest lost their endings, and in one a special space became an ordinary one. We haven’t compared how the saved files look in Typora, so StackEdit has no grade for Compatibility.",
+    body: "Yes, one at a time. Both apps use ordinary Markdown, and **our exhibition plan opened in StackEdit with its headings, checklist and table in place**. Pictures are the catch. StackEdit showed the ones that were on the web, but not one stored in a folder beside the file. We also edited 20 Markdown files, saved them and opened them again in StackEdit. All 20 kept our edit, but the two longest lost their endings. We haven’t checked how the saved copies look in Typora, so StackEdit has no grade for Compatibility.",
     evidence: {
       label: "StackEdit’s import and export menu",
       href: "https://github.com/benweet/stackedit/blob/master/src/components/menus/ImportExportMenu.vue",
@@ -70,7 +70,7 @@ export const stackedit: AppGuide = {
       "We used StackEdit 5.15.4 in a browser on a Mac in December 2026. We opened an exhibition plan, a page of math and a whole novel, saved a Markdown file and a web page, and wrote with the connection cut. We didn’t link a cloud account or pay for a sponsorship. Typora 1.14.18 was open on the same plan.",
     ],
     [
-      "On the Mac, we also opened 20 public Markdown files at stackedit.io, added a few words to a heading in each, saved them and opened the saved copies in StackEdit again. A script did the clicking and typing. We compared each saved copy with its original, leaving out our edit and an invisible mark StackEdit adds at the start of every file. We haven’t compared how the saved copies look in Typora, so StackEdit has no grade for Compatibility.",
+      "On the Mac, we also opened 20 public Markdown files at stackedit.io, added a few words to a heading in each, saved them and opened the saved copies in StackEdit again. A script did the clicking and typing. We compared each saved copy with its original, leaving out our edit and an invisible mark StackEdit adds at the start of every file. In 17 files, only our edit had changed. The two longest lost their endings, and we saw no warning on the one we looked at on the screen. In one other file, a space that keeps two words together became an ordinary space.",
     ],
     [
       "We also ran our own copy of version 5.15.4 on Linux. We opened 20 Markdown files there, added a few words to a heading in each and looked at the result on the screen. The two longest had lost their endings.",
@@ -169,7 +169,7 @@ export const stackedit: AppGuide = {
       kind: "images",
       id: "keeping-notes-safe-in-stackedit",
       heading: "Will my notes be safe in StackEdit?",
-      body: "Not without a copy somewhere else. We gave it a whole novel, and **it kept about the first fifth and dropped the rest without a warning**. The limit is 250,000 characters, or roughly 44,000 words. In a file that’s already at the limit, adding text at the top also removes the same amount from the end. Short notes did survive closing the connection and reloading in our test. Save a separate copy of important notes. For long files, keep the original, because the copy you save loses its ending too. We saved one file of about 308,000 characters and one of about 600,000, and StackEdit kept only about 250,000 of each. We looked at the screen after opening the shorter one and saw no warning.",
+      body: "Not without a copy somewhere else. We gave it a whole novel, and **it kept about the first fifth and dropped the rest without a warning**. The limit is 250,000 characters, or roughly 44,000 words. In a file that’s already at the limit, adding text at the top also removes the same amount from the end. Saved copies are cut too. We tried two files of about 308,000 and 600,000 characters, and both copies stopped at about 250,000. Short notes did survive closing the connection and reloading in our test. Save a separate copy of important notes, and keep the original of any long file.",
       images: [
         {
           label: "StackEdit, where the novel stops",
