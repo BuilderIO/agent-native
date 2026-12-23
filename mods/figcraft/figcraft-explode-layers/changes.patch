@@ -1262,10 +1262,10 @@ index d012aa6..4b3942e 100644
      crate::board_bar::show(app, &ctx);
 diff --git a/crates/ui-egui/src/canvas/explode.rs b/crates/ui-egui/src/canvas/explode.rs
 new file mode 100644
-index 0000000..f226c4c
+index 0000000..b91ffaa
 --- /dev/null
 +++ b/crates/ui-egui/src/canvas/explode.rs
-@@ -0,0 +1,1595 @@
+@@ -0,0 +1,1650 @@
 +//! 3D Explode Layers view on the real canvas.
 +//!
 +//! Toggled via `view.explodeLayers` (`Shift+3`, `View ▸ Explode layers`, or Actions). Tilts the
@@ -2198,9 +2198,16 @@ index 0000000..f226c4c
 +    if !app.canvas.explode.as_ref().is_some_and(|st| st.target_open) {
 +        return;
 +    }
-+    let ev = read_pointer_input(&ctx);
-+    let over_hud = ev.hover_pos.is_some_and(|p| app.canvas.explode.as_ref().and_then(|s| s.hud_rect).is_some_and(|r| r.contains(p)));
-+    let over_canvas = resp.hovered() && !over_hud && ev.hover_pos.is_some_and(|p| app.canvas.rect.contains(p));
++    let was_orbiting = app.canvas.explode.as_ref().is_some_and(|st| st.orbiting);
++    let ev = read_pointer_input(&ctx, was_orbiting);
++    let hud_rect = app.canvas.explode.as_ref().and_then(|s| s.hud_rect);
++    let in_canvas = |p: Pos2| app.canvas.rect.contains(p) && !hud_rect.is_some_and(|r| r.contains(p));
++    let over_canvas = resp.hovered() && ev.hover_pos.is_some_and(in_canvas);
++    let press_in_canvas = ev.press_pos.or(ev.hover_pos).is_some_and(in_canvas);
++    let start_over_canvas = press_in_canvas
++        && (resp.hovered()
++            || resp.is_pointer_button_down_on()
++            || (ev.primary_released && !a11y::blocked(app) && ev.release_pos.is_some_and(|r| !in_canvas(r))));
 +
 +    let mut select_and_close: Option<(usize, NodeId)> = None;
 +
@@ -2214,7 +2221,7 @@ index 0000000..f226c4c
 +            ctx.request_repaint();
 +            return;
 +        }
-+        select_and_close = handle_orbit_and_click(st, &cam, &ctx, over_canvas, &ev);
++        select_and_close = handle_orbit_and_click(st, &cam, &ctx, over_canvas, start_over_canvas, &ev);
 +        update_hover_and_cursor(st, &cam, &ctx, over_canvas, ev.hover_pos);
 +    }
 +
@@ -2239,6 +2246,9 @@ index 0000000..f226c4c
 +
 +struct PointerSnapshot {
 +    hover_pos: Option<Pos2>,
++    press_pos: Option<Pos2>,
++    release_pos: Option<Pos2>,
++    drag_points: Vec<Pos2>,
 +    primary_pressed: bool,
 +    primary_down: bool,
 +    primary_released: bool,
@@ -2249,17 +2259,46 @@ index 0000000..f226c4c
 +    space: bool,
 +}
 +
-+fn read_pointer_input(ctx: &egui::Context) -> PointerSnapshot {
-+    ctx.input(|i| PointerSnapshot {
-+        hover_pos: i.pointer.hover_pos(),
-+        primary_pressed: i.pointer.button_pressed(egui::PointerButton::Primary),
-+        primary_down: i.pointer.primary_down(),
-+        primary_released: i.pointer.button_released(egui::PointerButton::Primary),
-+        middle_or_right: i.pointer.button_down(egui::PointerButton::Middle) || i.pointer.button_down(egui::PointerButton::Secondary),
-+        scroll: i.smooth_scroll_delta,
-+        zoom_delta: i.zoom_delta(),
-+        mods: i.modifiers,
-+        space: i.key_down(egui::Key::Space),
++fn read_pointer_input(ctx: &egui::Context, was_orbiting: bool) -> PointerSnapshot {
++    ctx.input(|i| {
++        let (mut press_pos, mut release_pos) = (None, None);
++        let mut drag_points = Vec::new();
++        let mut active = was_orbiting;
++        for e in &i.events {
++            match e {
++                egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed: true, .. } => {
++                    press_pos = Some(*pos);
++                    active = true;
++                    drag_points.clear();
++                    drag_points.push(*pos);
++                }
++                egui::Event::PointerMoved(pos) if active => {
++                    drag_points.push(*pos);
++                }
++                egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed: false, .. } => {
++                    release_pos = Some(*pos);
++                    if active {
++                        drag_points.push(*pos);
++                    }
++                    active = false;
++                }
++                _ => {}
++            }
++        }
++        PointerSnapshot {
++            hover_pos: i.pointer.hover_pos(),
++            press_pos,
++            release_pos,
++            drag_points,
++            primary_pressed: i.pointer.button_pressed(egui::PointerButton::Primary),
++            primary_down: i.pointer.primary_down(),
++            primary_released: i.pointer.button_released(egui::PointerButton::Primary),
++            middle_or_right: i.pointer.button_down(egui::PointerButton::Middle) || i.pointer.button_down(egui::PointerButton::Secondary),
++            scroll: i.smooth_scroll_delta,
++            zoom_delta: i.zoom_delta(),
++            mods: i.modifiers,
++            space: i.key_down(egui::Key::Space),
++        }
 +    })
 +}
 +
@@ -2294,27 +2333,14 @@ index 0000000..f226c4c
 +    false
 +}
 +
-+fn handle_orbit_and_click(
-+    st: &mut ExplodeState,
-+    cam: &Camera3D,
-+    ctx: &egui::Context,
-+    over_canvas: bool,
-+    ev: &PointerSnapshot,
-+) -> Option<(usize, NodeId)> {
-+    if ev.primary_pressed && over_canvas && st.target_open {
-+        st.drag_start = ev.hover_pos;
-+        st.drag_last = ev.hover_pos;
-+        st.drag_distance = 0.0;
-+        st.orbiting = true;
-+    }
-+    if st.orbiting
-+        && ev.primary_down
-+        && let Some(pos) = ev.hover_pos
-+    {
-+        if let Some(prev) = st.drag_last {
-+            let delta = pos - prev;
-+            st.drag_distance += delta.length();
-+            if st.drag_distance >= CLICK_SLOP {
++fn apply_orbit_step(st: &mut ExplodeState, ctx: &egui::Context, pos: Pos2) {
++    if let Some(prev) = st.drag_last {
++        let delta = pos - prev;
++        let step_len = delta.length();
++        if step_len > 0.0 {
++            st.drag_distance += step_len;
++            let total_span = st.drag_start.map_or(0.0, |start| start.distance(pos));
++            if st.drag_distance.max(total_span) >= CLICK_SLOP {
 +                st.target_yaw += delta.x * 0.0075;
 +                st.target_pitch = (st.target_pitch - delta.y * 0.0065).clamp(-1.32, 1.32);
 +                st.yaw = st.target_yaw;
@@ -2322,13 +2348,42 @@ index 0000000..f226c4c
 +                ctx.request_repaint();
 +            }
 +        }
-+        st.drag_last = Some(pos);
++    }
++    st.drag_last = Some(pos);
++}
++
++fn handle_orbit_and_click(
++    st: &mut ExplodeState,
++    cam: &Camera3D,
++    ctx: &egui::Context,
++    over_canvas: bool,
++    start_over_canvas: bool,
++    ev: &PointerSnapshot,
++) -> Option<(usize, NodeId)> {
++    if ev.primary_pressed && start_over_canvas && st.target_open {
++        let start = ev.press_pos.or(ev.hover_pos);
++        st.drag_start = start;
++        st.drag_last = start;
++        st.drag_distance = 0.0;
++        st.orbiting = true;
++    }
++    if st.orbiting && (ev.primary_down || ev.primary_released) {
++        if ev.drag_points.is_empty() {
++            if let Some(pos) = if ev.primary_released { ev.release_pos.or(ev.hover_pos) } else { ev.hover_pos } {
++                apply_orbit_step(st, ctx, pos);
++            }
++        } else {
++            for &pos in &ev.drag_points {
++                apply_orbit_step(st, ctx, pos);
++            }
++        }
 +    }
 +    if !st.orbiting || (!ev.primary_released && ev.primary_down) {
 +        return None;
 +    }
-+    let was_click = st.drag_distance < CLICK_SLOP;
-+    let click_pos = ev.hover_pos.or(st.drag_start);
++    let click_pos = ev.release_pos.or(ev.hover_pos).or(st.drag_start);
++    let end_to_end = st.drag_start.zip(click_pos).map_or(0.0, |(a, b)| a.distance(b));
++    let was_click = st.drag_distance < CLICK_SLOP && end_to_end < CLICK_SLOP;
 +    st.orbiting = false;
 +    st.drag_start = None;
 +    st.drag_last = None;
@@ -2895,10 +2950,10 @@ index e79020e..7a21675 100644
      }
 diff --git a/crates/ui-egui/tests/it/explode_layers.rs b/crates/ui-egui/tests/it/explode_layers.rs
 new file mode 100644
-index 0000000..8b43259
+index 0000000..40ef3ce
 --- /dev/null
 +++ b/crates/ui-egui/tests/it/explode_layers.rs
-@@ -0,0 +1,1123 @@
+@@ -0,0 +1,1204 @@
 +//! Headless UI tests for 3D Explode Layers (`view.explodeLayers`, `Shift+3`):
 +//! - instant tilt within 100 ms using the canvas's existing flat render (never empty/half-drawn),
 +//! - gentle default opening angle where titles, prices, and buried buttons stay readable,
@@ -4021,6 +4076,87 @@ index 0000000..8b43259
 +        h.wait_for_canvas_render();
 +        h.shot(dir, "05-selected-flat.png");
 +    }
++}
++
++#[test]
++fn explode_layers_drag_timings_and_genuine_click() {
++    figcraft_text::scan_system_fonts();
++    let demo = build_demo_scene();
++    let mut h = Harness::new(demo.doc.clone());
++    h.wait_for_canvas_render();
++    h.frame(vec![shift_3(true), shift_3(false)]);
++    h.frame(vec![]);
++    h.wait_for_explode_ready();
++    h.step(35);
++
++    // Start directly on a selectable layer so any misclassified click would select it and exit 3D.
++    let sheet_pos = h.app.explode_plane_screen_point_at(demo.sheet_id, 0.5, 0.5).expect("sheet plane should exist");
++    h.frame(vec![Event::PointerMoved(sheet_pos)]);
++    h.step(2);
++    assert!(h.app.explode_info().unwrap().hovered.is_some(), "drag start should lie on a selectable layer");
++
++    // 1. Move and release in the same frame after pressing in an earlier frame.
++    let before = h.app.explode_info().unwrap();
++    let end_same_frame = sheet_pos + vec2(48.0, -24.0);
++    h.frame(vec![ptr_btn(sheet_pos, true)]);
++    h.frame(vec![Event::PointerMoved(end_same_frame), ptr_btn(end_same_frame, false)]);
++    h.step(3);
++    let after_same_frame = h.app.explode_info().expect("same-frame move+release drag must stay in 3D");
++    assert!(after_same_frame.target_open, "same-frame move+release drag must not exit 3D");
++    assert!((after_same_frame.yaw - before.yaw).abs() > 0.25, "same-frame move+release must orbit yaw");
++    assert!((after_same_frame.pitch - before.pitch).abs() > 0.1, "same-frame move+release must orbit pitch");
++    assert!(h.app.session.selection().is_empty(), "same-frame move+release drag must not select a layer");
++
++    // 2. Press, move, and release all in one frame (plus press-to-release >= 4.5 px without intermediate move).
++    let start_batch = h.app.explode_plane_screen_point_at(demo.sheet_id, 0.5, 0.5).unwrap();
++    let end_batch = start_batch + vec2(-36.0, 18.0);
++    let yaw_before_batch = h.app.explode_info().unwrap().yaw;
++    h.frame(vec![ptr_btn(start_batch, true), Event::PointerMoved(end_batch), ptr_btn(end_batch, false)]);
++    h.step(2);
++    let after_batch = h.app.explode_info().expect("single-frame press+move+release drag must stay in 3D");
++    assert!(after_batch.target_open);
++    assert!((after_batch.yaw - yaw_before_batch).abs() > 0.2, "single-frame batched drag must orbit yaw");
++    assert!(h.app.session.selection().is_empty(), "single-frame batched drag must not select a layer");
++
++    let start_slop = h.app.explode_plane_screen_point_at(demo.sheet_id, 0.5, 0.5).unwrap();
++    let end_slop = start_slop + vec2(5.0, 0.0);
++    let yaw_before_slop = h.app.explode_info().unwrap().yaw;
++    h.frame(vec![ptr_btn(start_slop, true), ptr_btn(end_slop, false)]);
++    h.step(2);
++    let after_slop = h.app.explode_info().expect("5 px press-to-release must stay in 3D");
++    assert!(after_slop.target_open);
++    assert!((after_slop.yaw - yaw_before_slop).abs() > 0.02, "5 px press-to-release must orbit");
++    assert!(h.app.session.selection().is_empty(), "5 px press-to-release must not select a layer");
++
++    // 3. Move across several frames starting directly on a selectable layer.
++    let multi_start = h.app.explode_plane_screen_point_at(demo.sheet_id, 0.5, 0.5).unwrap();
++    let before_multi = h.app.explode_info().unwrap();
++    h.frame(vec![Event::PointerMoved(multi_start)]);
++    h.frame(vec![ptr_btn(multi_start, true)]);
++    let mut cur = multi_start;
++    for step in 1..=6 {
++        cur = multi_start + vec2(step as f32 * 9.0, -(step as f32) * 3.0);
++        h.frame(vec![Event::PointerMoved(cur)]);
++    }
++    h.frame(vec![ptr_btn(cur, false)]);
++    h.step(3);
++    let after_multi = h.app.explode_info().expect("multi-frame drag must stay in 3D");
++    assert!(after_multi.target_open);
++    assert!((after_multi.yaw - before_multi.yaw).abs() > 0.3, "multi-frame drag must orbit yaw");
++    assert!((after_multi.pitch - before_multi.pitch).abs() > 0.08, "multi-frame drag must orbit pitch");
++    assert!(h.app.session.selection().is_empty(), "multi-frame drag must not select a layer");
++
++    // 4. Genuine click (press and release in the same place) selects the real layer and exits 3D.
++    h.frame(vec![Event::Key { key: Key::Num0, physical_key: Some(Key::Num0), pressed: true, repeat: false, modifiers: Modifiers::NONE }]);
++    h.step(35);
++    let btn_pos = h.app.explode_plane_screen_point_at(demo.confirm_button_id, 0.5, 0.82).expect("Confirm Order plane should exist");
++    h.frame(vec![Event::PointerMoved(btn_pos)]);
++    h.step(5);
++    assert_eq!(h.app.explode_info().unwrap().hovered.unwrap().0, demo.confirm_button_id);
++    h.frame(vec![ptr_btn(btn_pos, true)]);
++    h.frame(vec![ptr_btn(btn_pos, false)]);
++    assert!(!h.app.session.ds().unwrap().view.explode_layers, "genuine click must exit 3D");
++    assert_eq!(h.app.session.selection(), vec![demo.confirm_button_id], "genuine click must select the clicked layer");
 +}
 diff --git a/crates/ui-egui/tests/it/main.rs b/crates/ui-egui/tests/it/main.rs
 index 425343b..a473e53 100644
