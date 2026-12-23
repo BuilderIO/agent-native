@@ -270,6 +270,12 @@ for (const picture of [
     suffix: ".",
   });
 }
+credits.set("/store-preview/apps/vectorcraft.webp", {
+  prefix: "Screenshot and Neon Drive artwork by the ",
+  maker: "VectorCraft contributors",
+  href: "https://github.com/storytold/vectorcraft",
+  suffix: " (MIT)",
+});
 credit(
   "Zed Industries",
   "https://zed.dev/blog/parallel-agents",

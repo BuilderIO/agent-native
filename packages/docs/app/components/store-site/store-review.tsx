@@ -121,9 +121,16 @@ export function StoreReview({
     },
   ];
   // One picture has no name under it, so the other app's never stands alone.
-  const hero = editors.flatMap(({ name, icon, shot }) =>
-    windows[0] && shot ? [{ name, icon, shot, alt: shot.alt }] : [],
-  );
+  const hero = editors.flatMap(({ name, icon, shot, slides }) => {
+    if (!windows[0] || !shot) return [];
+    // A licensed opening slide already shows the maker and license below.
+    const first = slides[0];
+    const galleryCreditHref =
+      first?.src === shot.src && first.credit?.license
+        ? first.credit.href
+        : undefined;
+    return [{ name, icon, shot, alt: shot.alt, galleryCreditHref }];
+  });
   const galleries = editors.filter(({ slides }) => slides.length > 0);
   const { verdict } = review;
   const products = [
