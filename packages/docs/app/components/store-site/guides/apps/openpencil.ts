@@ -232,7 +232,7 @@ export const openpencil: AppGuide = {
       kind: "images",
       id: "handoff",
       heading: "Can a developer get what they need?",
-      body: "The basics, yes. Select a layer in OpenPencil’s web version and you see its code. The picture shows a format of its own, and its documentation says you can switch to HTML, React or Vue. It also says holding Option on a Mac shows the distance to the next layer. **There’s no full inspect view like Figma’s Dev Mode**, so expect a few more questions from your developer.",
+      body: "The basics, yes. Select a layer in OpenPencil and you see its code. The picture shows a format of its own, and its documentation says you can switch to HTML, React or Vue. It also says holding Option on a Mac shows the distance to the next layer. **There’s no full inspect view like Figma’s Dev Mode**, so expect a few more questions from your developer.",
       images: [
         {
           label: "Figma",
