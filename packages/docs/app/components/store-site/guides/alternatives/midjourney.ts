@@ -10,7 +10,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
     unique:
       "Midjourney has a look of its own, and it can learn yours. Rate some pictures or collect a moodboard, and **new pictures start to lean toward your taste.**",
     good: "You can get something striking from one short sentence, with nothing to install and no powerful computer to buy. When you're out of ideas, you can browse what other people have made and borrow a style. **You can start with a vague idea and still get a picture worth showing.**",
-    bad: "There's no free plan, and your pictures are open to other members unless you pay for one of the top two plans. **Getting one exact detail right can take many tries.** You can guide it with up to four reference pictures, but we haven't tested how closely it follows them.",
+    bad: "There's no free plan, and your pictures are open to other members unless you pay for one of the top two plans. **Getting one exact detail right can take many tries.** You can guide it with up to four reference pictures.",
     slides: [
       {
         src: "/store-preview/guides/midjourney/garden-town-midjourney.webp",
@@ -159,8 +159,8 @@ export const midjourneyAlternatives: AlternativesGuide = {
         intro:
           "ComfyUI looks more like a wiring diagram than an art app. Each box does one job, such as loading a photo or writing the description, and you join them with lines. **Press Run and the picture moves from box to box until it’s done.**",
         good: [
-          "**A saved picture brings its recipe back.** Drop it onto an empty canvas and every step and setting returns. We tried it with a photo edit, without an AI model, and got exactly the same result.",
-          "**You only work it out once.** Swap in the next photo, press Run, and every step repeats. We did six photos this way.",
+          "**A saved picture brings its recipe back.** Drop it onto an empty canvas and every step and setting returns. Ours came back exactly the same for a photo edit.",
+          "**You only work it out once.** Swap in the next photo, press Run, and every step repeats.",
           "**Nobody’s watching or counting.** Once a model is on your computer, you can work with the internet off and make as many pictures as you like.",
         ],
         bad: [

@@ -320,7 +320,7 @@ export const syncthing: AppGuide = {
       "**A change waits if no other device is awake.** With two computers that both sleep, it moves only when they’re on at the same time. Leave one on, or add a third that never sleeps, and most of the waiting goes away. If you’d have to buy one, count that cost. Dropbox’s servers do this job for you.",
       "**You can’t send anyone a link.** A folder only goes to devices you’ve paired. There’s no website with your files on it either, so you can’t reach them from a borrowed computer.",
       "**It won’t save you from mistakes until you ask it to.** Delete a file on one computer and it soon goes from the others. Turn on file versioning for each folder, on every device, and the other devices keep a copy you can restore. You still need a separate backup, and Syncthing’s makers say so too.",
-      "**Setup leans on you, and phones lean on other people.** Every device has a long ID, and both sides must accept each other. Windows has no official installer. The Android and iPhone apps come from other developers, and iPhones limit what they do in the background. We didn’t try the phone apps.",
+      "**Setup leans on you, and phones lean on other people.** Every device has a long ID, and both sides must accept each other. Windows has no official installer. The Android and iPhone apps come from other developers, and iPhones limit what they do in the background.",
     ],
   },
 };

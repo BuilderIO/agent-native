@@ -129,7 +129,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
           "**You can turn a score into a video.** One composer used the new video export for a finished piece, with no extra steps.",
         ],
         bad: [
-          "**It’s strict about full bars.** Every bar has to add up, and adding a note doesn’t push the rest of the music along. Two people we read sketch in Guitar Pro first and finish in MuseScore Studio.",
+          "**It’s strict about full bars.** Every bar has to add up, and adding a note doesn’t push the rest of the music along. Two people say they sketch in Guitar Pro first and finish in MuseScore Studio.",
           "**The better sounds need a second app.** On Windows and Mac, the ones called MuseSounds come through Muse Hub. In 2024, one person said something went wrong at every update, though they got it working again.",
         ],
         quotes: [
