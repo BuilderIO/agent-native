@@ -30,7 +30,7 @@ export const figma: GuideData = {
         id: "plugins",
         name: "Plugins",
         values: ["verified", "partial", "partial", "partial"],
-        note: "Figma’s plugins don’t run in any of the free apps. FigCraft has a small plugin system of its own. OpenPencil has no plugin panel, but it can run scripts written for Figma’s plugin tools. Agent-Native Design has its own small add-ons, called extensions.",
+        note: "Figma’s plugins don’t run in any of the free apps. FigCraft has a small plugin system of its own. OpenPencil has no plugin panel, but it can run scripts written for Figma’s plugin tools.",
         sources: [
           help + "360042532714-Use-plugins-in-files",
           figcraft + "docs/gaps.md",
