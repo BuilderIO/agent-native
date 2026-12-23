@@ -70,7 +70,12 @@ export const rustyfiles: AppGuide = {
   studies: {},
   method: [
     [
-      "Last updated December 2026, for RustyFiles 1.3.3 on macOS 26. The Store installs 1.3.0. We copied, moved, renamed and compressed files with it, opened a ZIP, used Undo and measured a folder. Other answers come from its documentation, public source and open bug reports, and Finder’s come from Apple’s Mac User Guide and well-known Finder behavior. We checked the ZIP problem ourselves. Reports include older versions. RustyFiles first came out in November 2026, so it has no full month to count yet. Finder’s picture is Apple’s own, from its Mac User Guide for macOS 27. The photographs in RustyFiles’ pictures are NASA’s.",
+      "Last updated December 2026, for RustyFiles 1.3.3 on macOS 26. The Store installs 1.3.0. We copied, moved, renamed and compressed files with it, opened a ZIP, used Undo and measured a folder. Other answers come from its documentation, public source and open bug reports, and Finder’s come from Apple’s Mac User Guide and well-known Finder behavior. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as ",
+      {
+        text: "its public code",
+        href: "https://github.com/gelenmedya/rustyfiles/blob/v1.3.3/crates/rf-archive/src/lib.rs#L1835",
+      },
+      " shows. The Store’s 1.3.0 has the same code. Reports include older versions. RustyFiles first came out in November 2026, so it has no full month to count yet. Finder’s picture is Apple’s own, from its Mac User Guide for macOS 27. The photographs in RustyFiles’ pictures are NASA’s.",
     ],
     [
       "Compatibility. Doesn’t apply. Both apps show the same files on your Mac, so there’s nothing to convert.",
@@ -146,7 +151,7 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "What doesn’t: Making a ZIP is less dependable. **On a Mac it leaves out linked files, and programs inside may not run once unpacked. Nothing warns you.** Use Finder’s Compress when you’re sending software to someone, and unpack software with Finder too. An open report says RustyFiles drops the same things on the way out.",
+            "What doesn’t: Making a ZIP is less dependable. **On a Mac it leaves out linked files, and programs inside may not run once unpacked. Nothing warns you.** An open report says RustyFiles drops the same things on the way out.",
           ],
         },
       ],
@@ -328,7 +333,7 @@ export const rustyfiles: AppGuide = {
       "**There’s nothing to move, and nothing to pay.** It shows the same folders and color tags as Finder, so you can go back at any time. It’s free, with no account and no ads.",
     ],
     bad: [
-      "**It can skip things and not tell you.** On a Mac, the ZIPs RustyFiles makes leave out linked files, which only point to another file, and a program inside may not run once it’s unpacked. Use Finder to zip those. An open report lists other actions that miss a file or stop partway. After a big copy, compare the number of files before you delete the originals.",
+      "**Its ZIPs leave out linked files, and we saw no message.** These are small files that only point to another file, and an app or a code project can stop working without them. An open report lists other actions that miss a file or stop partway. After a big copy, compare the number of files before you delete the originals.",
       "**It’s new, and it shows.** It first came out in November 2026 and needs macOS 26 or later. Dragging worked for us, but two people report trouble with it on their Macs. Another can’t tell which file is selected in the light theme.",
       "**Finder still has jobs to do.** It runs your desktop, and you need it to make a Smart Folder. RustyFiles has AirDrop too, but it’s inside the right-click menu under Send with Ferry. Return opens a file here, where Finder would rename it.",
       "**Be careful where you download it.** Its maker warns that a lookalike site, rustyfiles.org, hands out a copy with a hidden cryptocurrency miner. Use our Store, rustyfiles.com or its GitHub page. The Store’s copy doesn’t update itself.",
