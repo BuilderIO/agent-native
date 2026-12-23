@@ -269,11 +269,7 @@ export function StoreReview({
             <FileCompatibility {...compatibility} />
           )}
           {timings && (
-            <EditorPerformance
-              {...timings}
-              extras={extras}
-              slug={review.id}
-            />
+            <EditorPerformance {...timings} extras={extras} slug={review.id} />
           )}
           <Prices names={grid.apps} plans={original.plans} />
           {reports.length > 0 && (

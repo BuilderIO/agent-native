@@ -280,7 +280,9 @@ it.each(reviews)(
     expect(values[2]).toBeNull();
     // The names run in the trial’s order, not the review’s.
     const legend = speed.split("<details")[0]?.replace(/<[^>]+>/g, "");
-    expect(legend).toMatch(photo ? /PhotoshopPhotoCraft$/ : /PhotoshopCompositor$/);
+    expect(legend).toMatch(
+      photo ? /PhotoshopPhotoCraft$/ : /PhotoshopCompositor$/,
+    );
     expect(speed).not.toMatch(/Not yet graded|97\.9/);
     expect(md).not.toContain("- Performance · ");
     expect(html.includes("New: first released October 2026")).toBe(photo);

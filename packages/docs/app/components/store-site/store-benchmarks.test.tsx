@@ -120,7 +120,10 @@ function ranking(view: ReturnType<typeof show>) {
     .getAllByRole("row")
     .slice(1)
     .map((row) => {
-      const [rank, score] = within(row).getAllByRole("cell");
+      const cells = within(row).getAllByRole("cell");
+      const rank = cells.at(0);
+      const score = cells.at(1);
+      if (!rank || !score) throw new Error("A ranking row has too few cells");
       return {
         rank: rank.textContent,
         app: row.querySelector("th a img + span > span")?.textContent ?? "",
@@ -194,7 +197,11 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     expect(chart(view)).not.toContain(app);
   }
   for (const name of result.ungraded) expect(text).toContain(name);
-  const placed = result.ranked.map((row, i) => ({ ...row, row: listed[i] }));
+  const placed = result.ranked.map((row, i) => {
+    const shown = listed.at(i);
+    if (!shown) throw new Error("The table has no row for " + row.app);
+    return { ...row, row: shown };
+  });
   // A letter means every grade that counts is in.
   for (const { row } of placed.filter(({ complete }) => complete))
     expect(row.score).toMatch(/^[A-D][\d.]+$/);
