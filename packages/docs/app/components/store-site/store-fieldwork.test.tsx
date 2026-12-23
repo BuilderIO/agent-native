@@ -205,7 +205,7 @@ it("keeps sources and feature cells aligned with the products in each English gu
           ["premiere-pro", "final-cut-pro"].includes(guide.slug) &&
           url.startsWith("#")
         )
-          expect(url).toBe("#scoring");
+          assert.equal(url, "#scoring");
         else if (guide.slug === "capcut" && /^[#/]/.test(url))
           assert.match(
             url,
