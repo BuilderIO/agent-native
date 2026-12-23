@@ -460,12 +460,10 @@ export function useEditorGenerationAndAccess({
 
         if (outputState !== "has_output") {
           const preservedForRetry = rememberPendingGenerationForRetry(false);
-          const mayHaveOnlyReplied =
-            outputState === "no_output" &&
-            isAttachmentOnlyGeneration(
-              completedPending?.prompt,
-              completedPending?.files ?? [],
-            );
+          const mayHaveOnlyReplied = isAttachmentOnlyGeneration(
+            completedPending?.prompt,
+            completedPending?.files ?? [],
+          );
           clearPendingGeneration(id);
           setHasPendingGeneration(false);
           setRetryablePrompt(preservedForRetry);
