@@ -1,63 +1,99 @@
 ---
-title: "建立並發佈 mod"
-description: "an-mod-publish 技能把一小份 Git 差異變成原始碼套件。在分享固定提交的連結前，請先在本機審查修補檔。"
+title: "建立並發佈模組"
+description: "CLI 可以將 Git 差異打包成模組，在本機檢查模組，並預覽將要分享到 GitHub 的內容。"
 ---
 
-# 建立並發佈 mod
+# 建立並發佈模組 {#create-and-publish-mods}
 
-一個原始碼 mod 是包含三個檔案的資料夾。`an-mod-publish` 技能可以為審查準備它們，並在你授權推送前精確告訴你它們會放到哪裡。
+原始碼模組把程式碼變更打包，方便他人安裝。你可以使用 [`an-mod-publish` 技能](/docs/skills/)，也可以在本機試試這個例子。
 
 ## 擷取一項變更 {#capture}
 
-假設你改了 Excalidraw 中的一個功能表標籤。在有你編輯內容的檢出中，檢視與起始提交的差異。[CLI](/docs/mod-cli/) 會包含已追蹤的編輯，並排除未追蹤檔案和 `.agent-native` 目錄。
+先確認[從目錄安裝的 Excalidraw 副本](/docs/mod-cli-install/#source)中沒有未提交的變更。開啟 `packages/excalidraw/locales/en.json`。將 `exportImage` 的值從 `Export image...` 改為 `Export drawing as image...` 並儲存。先不要提交。
 
 ```bash
-npx an-mod diff --base HEAD
-npx an-mod init clear-menu-label --base HEAD
+npx an-mod@latest diff --base HEAD
 ```
 
-確認差異裡只包含你想做的變更。CLI 會寫入 `.agent-native/mods/clear-menu-label/` 並拒絕覆寫已有套件。
+確認只改了一行。與目前的提交（`HEAD`）相比，差異中包含已暫存和未暫存的變更，不包括未追蹤的檔案和頂層的 `.agent-native` 資料夾。
 
-## 完成套件內容 {#package}
+```bash
+npx an-mod@latest init clear-menu-label --base HEAD
+```
 
-- **mod.json** 保存身分、版本、目標與意圖。保留產生的 `schemaVersion: 2`、穩定的小寫 `id`、`app` 別名和完整的基底提交。填入 `title`、`summary`、`description` 與 `author`。每次更新都把正整數 `version` 加一。
-- **README.md** 說明改了什麼、如何試用，以及移除後要檢查什麼。
-- **changes.patch** 包含普通的 Git 文字新增與編輯。所有路徑都要保持在目標目錄內。刪除、符號連結和 Git 中繼資料變更會被拒絕。
+## 完成模組套件 {#package}
 
-例如下面 `mod.json` 中的欄位描述了一處英文功能表標籤的變更。請替換為你實際改動的檔案和文字。
+`.agent-native/mods/clear-menu-label/` 中只保留以下三個檔案。
+
+- **mod.json** 標明目標應用程式。請檢查 `app`（`excalidraw`）、`target.repo`（`excalidraw/excalidraw`）和 `target.subdir`（`.` 表示儲存庫根目錄）。
+- **README.md** 應說明如何測試和復原變更。
+- **changes.patch** 儲存差異。只允許在目標資料夾內新增和修改文字，大小上限為 2 MiB。
+
+替換 `mod.json` 中的以下欄位。請使用你公開署名時用的名字。保留其他自動產生的欄位，包括值為 2 的 `schemaVersion` 和值為 1 的 `version`。
 
 ```json
 {
-  "target": { "repo": "excalidraw/excalidraw", "subdir": "." },
+  "title": "Clear menu label",
+  "summary": "Clarifies the image export command.",
+  "description": "The English menu says Export drawing as image.",
+  "author": "Example Author",
   "metadata": {
-    "intent": "Clarify the menu item for exporting an image",
+    "intent": "Clarify the image export command",
     "checks": [
       {
         "file": "packages/excalidraw/locales/en.json",
-        "includes": "Export image"
+        "includes": "Export drawing as image..."
       }
     ]
   }
 }
 ```
 
-檢查會查找字面文字。如果沒有檔案檢查，請把 `metadata.checks` 保持為空陣列。先驗證資料夾，再在另一個乾淨的檢出中測試[套用和移除該 mod](/docs/mod-cli-stack/)。
+在工作目錄的根目錄中驗證模組套件。
 
 ```bash
-npx an-mod validate .agent-native/mods/clear-menu-label
+npx an-mod@latest validate .agent-native/mods/clear-menu-label
 ```
 
-## 分享固定連結 {#share}
+`validate` 檢查格式。`add` 會檢查是否存在與 `includes` 完全一致的文字。使用 `"checks": []` 可跳過文字檢查。
 
-把 `owner/repo` 替換為你掌控的現有 GitHub 儲存庫。預覽會顯示目的地、摘要和檔案清單。
+## 測試模組 {#test-the-mod}
+
+在同一資料夾中，用第二份副本試用模組。
 
 ```bash
-npx an-mod publish .agent-native/mods/clear-menu-label \
+npx an-mod@latest install excalidraw --dir ~/mod-test --no-setup
+npx an-mod@latest add .agent-native/mods/clear-menu-label --dir ~/mod-test --plan
+npx an-mod@latest add .agent-native/mods/clear-menu-label --dir ~/mod-test
+npx an-mod@latest open excalidraw --dir ~/mod-test --foreground
+```
+
+開啟左上角的選單，找到 **Export drawing as image...**。按 **Ctrl+C** 停止應用程式。移除模組並重新開啟測試副本，確認選單恢復為 **Export image...**。
+
+```bash
+npx an-mod@latest remove clear-menu-label --repo excalidraw --dir ~/mod-test
+npx an-mod@latest open excalidraw --dir ~/mod-test --foreground
+```
+
+繼續前再按一次 **Ctrl+C**。
+
+## 分享指向特定提交的連結 {#share}
+
+把 `owner/repo` 換成你管理的 GitHub 儲存庫。
+
+```bash
+npx an-mod@latest publish .agent-native/mods/clear-menu-label \
   --to owner/repo/mods/clear-menu-label --dry-run
 ```
 
-檢查儲存庫的可見性，並通讀三個檔案以確認沒有私密資料。如果你有推送權限，重複同一指令但去掉 `--dry-run`。CLI 會推送一個審查分支，並傳回形如 `owner/repo/mods/clear-menu-label@commit` 的參照。
+確認結果中有 `planned`，且 `digest`（檔案指紋）與 `validate` 的結果一致。預覽時不會連接 GitHub。請在 GitHub 上檢查儲存庫的可見性和你的推送權限。檢查三個檔案中是否有私密資料。
 
-隊友可以把該參照傳給 `npx an-mod add` 並附帶 `--plan`。把更高版本發佈到同一路徑前，先合併審查分支。提交到商店是單獨的一步。
+準備好分享後，去掉 `--dry-run` 再次執行指令。指令會立即推送新分支，無需確認。在公開儲存庫中，任何人都能看到該分支及其提交記錄中的 Git 姓名和電子郵件地址。分享傳回的 `url`，讓團隊成員[檢視並安裝同一個提交](/docs/mod-cli-stack/#github)。發佈到 GitHub 不會將模組提交到商店。
 
-mod 只要上傳到 GitHub 就可以分享。在此期間，任何人都可以立即透過你的 GitHub URL，用 `npx an-mod add <your-github-url>` 安裝你的 mod。`publish` 的結果包含用於分享的固定 `url`。請參閱[從 GitHub URL 安裝任意 mod](/docs/mod-cli-stack/#github)。
+要發佈更新，請先將該分支合併到目標儲存庫的預設分支。保持 `id` 和 `app` 不變，調大整數 `version` 的值。
+
+## 遇到問題時 {#if-something-goes-wrong}
+
+- `Package already exists` 請開啟現有的套件。再次執行 `init` 不會更新修補檔。
+- `Missing manifest text or intent` 請填寫 `title`、`summary`、`description`、`author` 和 `metadata.intent`。
+- `Supply a stable owner/repo/path destination` 請在儲存庫名稱後加上資料夾，省略 `@ref`。

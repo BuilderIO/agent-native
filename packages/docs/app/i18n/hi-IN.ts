@@ -3454,6 +3454,7 @@ const hiIN = {
   nav: {
     mods: "मॉड",
     cli: "CLI",
+    customFrontend: "कस्टम इंटरफ़ेस",
     legacyApps: "पुराने ऐप",
     headlessApps: "बिना इंटरफ़ेस वाले ऐप",
     modStart: "त्वरित शुरुआत",

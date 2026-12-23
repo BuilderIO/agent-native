@@ -3512,6 +3512,7 @@ const jaJP = {
   nav: {
     mods: "Mod",
     cli: "CLI",
+    customFrontend: "カスタム画面",
     legacyApps: "旧アプリ",
     headlessApps: "画面のないアプリ",
     modStart: "クイックスタート",

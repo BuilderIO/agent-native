@@ -3587,6 +3587,7 @@ const frFR = {
   nav: {
     mods: "Mods",
     cli: "CLI",
+    customFrontend: "Interface personnalisée",
     legacyApps: "Anciennes apps",
     headlessApps: "Applications sans interface",
     modStart: "Démarrage rapide",
