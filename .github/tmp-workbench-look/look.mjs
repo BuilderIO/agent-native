@@ -200,14 +200,16 @@ function makeProfile({ look, agents = true, standIn = false }) {
   return { root, work, env, settings, stores };
 }
 
-/** Changes the setting the way the Settings editor does: in the file, while the app runs. */
-function setLook(on) {
-  profile.settings["workbench.skin"] = on;
+/** Changes a setting the way the Settings editor does: in the file, while the app runs. */
+function setSetting(name, value) {
+  profile.settings[name] = value; // Nothing is written for undefined, so that brings the default back.
   for (const file of profile.stores) {
     fs.writeFileSync(file + ".next", JSON.stringify(profile.settings, null, 2));
     fs.renameSync(file + ".next", file);
   }
 }
+
+const setLook = (on) => setSetting("workbench.skin", on);
 
 async function findWindow(selector, known = []) {
   const page = await until(async () => {
@@ -398,12 +400,23 @@ async function realWindow(page, name, id, during) {
 }
 
 /** The title's text must not touch a button, and a click must reach Sign In. Nothing is pressed. */
-async function checkTitle(page, name, { needsSignIn = true, hidden } = {}) {
+async function checkTitle(
+  page,
+  name,
+  { needsSignIn = true, hidden, text = "tide-clock", cutOff = false } = {},
+) {
   stage = "TITLE_BAR";
-  const bar = await page.evaluate(titleBar);
+  // The title itself must show the expected text first. The log only says whether it did.
+  await until(
+    async () => (await page.evaluate(titleBar, text)).expected,
+    10_000,
+  ).catch(() => {});
+  const bar = await page.evaluate(titleBar, text);
   check(
     name,
-    bar.words > 0 === !hidden &&
+    bar.expected &&
+      bar.words > 0 === !hidden &&
+      (hidden || bar.cutOff === cutOff) &&
       bar.titleClear &&
       bar.buttonsClear &&
       (needsSignIn ? bar.signInReached : !bar.signIn.length || bar.signInReached),
@@ -411,12 +424,13 @@ async function checkTitle(page, name, { needsSignIn = true, hidden } = {}) {
   );
 }
 /** The title bar at every width, from narrow to the Store's. Below 650 the look hides the title on purpose. */
-async function titleAtAllWidths(page, name) {
+async function titleAtAllWidths(page, name, long) {
   for (const width of [640, 1024, 1280, undefined]) {
     await sizeWindow(page, widths[width]);
     await settle(page);
     await checkTitle(page, `${name}_${width ?? size.width}`, {
       hidden: width === 640,
+      ...(long && { text: long, cutOff: true }),
     });
     const picture = width ? `${name}-${width}` : name;
     if (titles.includes(picture)) await shot(page, picture);
@@ -725,38 +739,17 @@ const cases = {
     check("chip_back", (await state()).edge === "solid");
   },
 
-  /** The title bar for someone who isn't signed in: a long name, the look off and on again, and after quitting. */
+  /** The title bar for someone who isn't signed in: a long title, the look off and on again, and after quitting. */
   async title() {
     const { page } = await launch({ look: true });
     await lookIs(page, true);
     await titleAtAllWidths(page, "first");
 
-    stage = "LONG_NAME";
-    const long = "how-the-moon-moves-the-water-in-every-harbor-along-the-coast";
-    fs.writeFileSync(
-      join(profile.work, "src", long + ".ts"),
-      "export const pull = 1;\n",
-      { flag: "wx" },
-    );
-    const opened = page
-      .locator(".part.editor .view-line")
-      .filter({ hasText: "pull" })
-      .first();
-    await until(async () => {
-      await page.keyboard.press("Meta+p");
-      await page
-        .locator(".quick-input-widget input:visible")
-        .first()
-        .fill(long);
-      await delay(800);
-      await page.keyboard.press("Enter");
-      await opened.waitFor({ timeout: 2000 }).catch(() => {});
-      if (await opened.isVisible()) return true;
-      await page.keyboard.press("Escape");
-    }, 30_000);
-    await titleAtAllWidths(page, "long");
-    await page.keyboard.press("Meta+w");
-    await opened.waitFor({ state: "hidden" });
+    // Longer than the title bar at every width. The look's own setting shows only the short project name.
+    const long = "The moon moves the water in every harbor along the coast. ".repeat(4).trim();
+    setSetting("window.title", long);
+    await titleAtAllWidths(page, "long", long);
+    setSetting("window.title", undefined);
 
     setLook(false);
     await lookIs(page, false);

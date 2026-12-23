@@ -130,7 +130,7 @@ export function notices() {
 }
 
 /** Where the window title's text and the title bar's buttons really are, and whether a click would reach Sign In. */
-export function titleBar() {
+export function titleBar(expected) {
   const bar = document.querySelector(".part.titlebar");
   const box = (r) => [r.left, r.top, r.right, r.bottom];
   const visible = (el) => {
@@ -138,21 +138,24 @@ export function titleBar() {
     return r.width > 0 && r.height > 0 && el.checkVisibility();
   };
   const title = bar.querySelector(".window-title");
-  const clip = title?.getBoundingClientRect();
   const words = [];
-  const walk = title && document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
-  while (walk?.nextNode()) {
-    const range = document.createRange();
-    range.selectNodeContents(walk.currentNode);
-    for (const r of range.getClientRects())
-      if (r.width > 0)
-        // A long title is cut off at its own box.
-        words.push([
+  if (title && visible(title)) {
+    const clip = title.getBoundingClientRect();
+    const walk = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+      const range = document.createRange();
+      range.selectNodeContents(walk.currentNode);
+      for (const r of range.getClientRects()) {
+        // A long title is cut off at its own box. Only the part that can be seen counts.
+        const seen = [
           Math.max(r.left, clip.left),
           Math.max(r.top, clip.top),
           Math.min(r.right, clip.right),
           Math.min(r.bottom, clip.bottom),
-        ]);
+        ];
+        if (seen[2] > seen[0] && seen[3] > seen[1]) words.push(seen);
+      }
+    }
   }
   const buttons = [
     ...bar.querySelectorAll(".frame-button, .action-item, .window-controls-container"),
@@ -164,6 +167,8 @@ export function titleBar() {
   const reached = (x, y) => signIn.contains(document.elementFromPoint(x, y));
   return {
     words: words.length,
+    expected: title?.textContent.trim() === expected,
+    cutOff: !!title && title.scrollWidth > title.clientWidth + 1,
     title: words.length
       ? [
           Math.round(Math.min(...words.map((w) => w[0]))),
