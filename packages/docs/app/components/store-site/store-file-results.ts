@@ -2,8 +2,9 @@ import catalog from "../../../scripts/store-evidence/editors/catalog/results.jso
 import fileGrades from "../../../scripts/store-evidence/file-grades.json";
 import {
   compositorPsdGrade,
-  compositorPsdNote,
+  compositorPsdDetail,
   psdGrade,
+  psdNote,
 } from "./store-file-fidelity";
 import {
   defaults,
@@ -32,6 +33,7 @@ const results = new Map<string, FileResult>([
     {
       ...psdGrade,
       label: psdLabel,
+      note: psdNote,
     },
   ],
   [
@@ -39,7 +41,8 @@ const results = new Map<string, FileResult>([
     {
       ...compositorPsdGrade,
       label: psdLabel,
-      note: compositorPsdNote,
+      detail: compositorPsdDetail,
+      note: psdNote,
     },
   ],
 ]);
@@ -51,6 +54,12 @@ type FileResults = Partial<
       label: string;
       total: number;
       passed: Partial<Record<string, number>>;
+      /** What the files are, in a sentence that starts “Graded on”. */
+      note?: string;
+      /** For an app with a count and no letter, in place of the set’s note. Leave the app out of “passed”. */
+      counts?: Partial<Record<string, string>>;
+      /** What an app’s count leaves out. Shown in the panel behind its grade. */
+      notes?: Partial<Record<string, string>>;
       /** What to say in place of an app’s count. */
       instead?: Partial<Record<string, string>>;
     }
@@ -68,11 +77,17 @@ export function fileGrade(
 ) {
   const test = tests[slug];
   const passed = test?.passed[app];
+  const count = test?.counts?.[app];
+  // Without a total there is no grade, only the note.
+  if (test && passed === undefined && count)
+    return { passed: 0, total: 0, label: test.label, note: count };
   return test && passed !== undefined
     ? {
         passed,
         total: test.total,
         label: test.label,
+        note: test.note,
+        detail: test.notes?.[app],
         instead: test.instead?.[app],
       }
     : undefined;
@@ -82,7 +97,8 @@ export const fileResult = (app: string) =>
   results.get(app) ??
   Object.keys(fileGrades)
     .map((slug) => fileGrade(slug, app))
-    .find(Boolean);
+    // A count without a letter isn’t a result.
+    .find((result) => result?.total);
 export function guideScore(row: RankingRows[number]) {
   const compatibility =
     fileGrade(row.slug, row.app) ??

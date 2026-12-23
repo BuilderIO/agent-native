@@ -9,7 +9,7 @@ export const effectcraft: AppGuide = {
   description:
     "EffectCraft gives you layers, keyframes and a Graph Editor for free. See how it handles titles and transparent exports.",
   edition:
-    "December 2026 · Get installs the 0.26.0 web edition · We tested the 0.27.0 Mac command-line tool",
+    "December 2026 · We tested project files in the 0.26.0 web edition Get installs, and exports with the 0.27.0 Mac command-line tool",
   choice:
     "A free, open-source After Effects alternative for Mac, Windows, Linux and the browser",
   reason:
@@ -25,7 +25,7 @@ export const effectcraft: AppGuide = {
     "EffectCraft’s documentation lists tracking, keying, 3D cameras, expressions and hundreds of effects. **What it can’t do is run the plug-ins or .ffx presets you’ve collected.** If your signature look comes from one of those, you’d be rebuilding it by hand.",
   compatibility: {
     heading: "Can EffectCraft trade projects with After Effects?",
-    body: "**Try a copy early and send a reference movie.** EffectCraft’s guides describe how to open and save .aep files. Check which effects the importer flags before you start work. We haven’t tried a client’s project.",
+    body: "**None of the 20 projects passed.** EffectCraft’s web edition didn’t show the videos until we chose each clip again. After saving, 8 projects had lost video layers, and After Effects showed color bars in place of the video in the other 12. In the one project we tried, the video came back when we put its clip in the same folder as the project.\n\nWe made the projects ourselves. When we changed only a title and one keyframe and left the missing videos alone, After Effects showed the videos in all 20. If you only want to change a title, leave the missing clips alone, save a copy and open it on the computer where After Effects already finds the original’s clips.\n\nEffectCraft’s web edition showed our Arial titles slightly wider than After Effects did, but the saved files kept Arial.",
     evidence: {
       label: "See what EffectCraft can read from an After Effects project",
       href: "https://github.com/storytold/effectcraft/blob/main/docs/aep-import.md",
@@ -37,7 +37,13 @@ export const effectcraft: AppGuide = {
     "One person uses EffectCraft on a Mac too old for newer versions of After Effects. Another said each frame used more video memory when rendering on a graphics card.",
   method: [
     [
+      "After Effects sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
       "We built 20 different projects in After Effects from public video clips. They aren’t projects downloaded from other people. In EffectCraft’s web edition (0.26.0), the videos in the projects we made were missing until we chose each clip again.",
+    ],
+    [
+      "For the file check, we opened each project in EffectCraft’s web edition (0.26.0), chose each missing clip again, edited a title and moved a keyframe. We saved each project and reopened it in EffectCraft. A missing video layer meant the project failed. We opened 13 of the 20 saved copies in After Effects, including one that had lost a video layer. We didn’t open the other seven in After Effects because they had already lost video layers in EffectCraft. The title and the moved keyframe stayed editable in all 13. Two AI models that didn’t know which file was which compared the pictures for the 12 projects that kept their video layers. Both rejected all 12. We first opened the saved copies from a separate folder. We then opened those 12 again from the folder with the original projects, leaving the clips where the originals expect them. After Effects showed the same color bars. In a separate check, After Effects opened a simple practice project with the moved keyframe still editable. That project wasn’t one of the 20. We ran the same 20 projects twice. The count comes from the first run, where we chose the missing clips again. After seeing that result, we ran them again and left the missing clips alone.",
     ],
     [
       "We checked EffectCraft’s features against its documentation and source code. We exported a transparent ProRes 4444 title with its 0.27.0 Mac command-line tool and checked it over another clip with FFmpeg. Rendering a one-minute film on the CPU with the Mac command-line tool used about 8 GB of memory at its peak.",

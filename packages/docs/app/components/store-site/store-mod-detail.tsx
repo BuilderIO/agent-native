@@ -85,6 +85,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
   const video = modVideo(mod);
 
   const secondary = "id" in detail ? detail.secondary : undefined;
+  const singleFrame = "id" in detail && !detail.before && !secondary;
   const frames =
     "id" in detail && secondary
       ? ([
@@ -142,7 +143,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
       {"id" in detail && example && (
         <p className="m-0 max-w-3xl text-lg leading-relaxed">{example.intro}</p>
       )}
-      {video && (
+      {video && !singleFrame && (
         <div className="mx-auto w-full max-w-4xl rounded-xl">
           <StoreVideo
             clip={video}
@@ -161,6 +162,19 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
               thumbnails={frames}
             >
               {(before) => {
+                if (video && singleFrame)
+                  return (
+                    <div className="rounded-xl">
+                      <StoreVideo
+                        hero
+                        clip={video}
+                        poster={detail.screenshot}
+                        alt={t(`store.modGuides.${detail.id}.alt`, {
+                          defaultValue: detail.alt,
+                        })}
+                      />
+                    </div>
+                  );
                 const frame = before
                   ? (detail.before ?? secondary ?? detail)
                   : detail;

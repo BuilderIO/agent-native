@@ -42,6 +42,20 @@ const CSRF_MARKER_HEADER = "x-agent-native-csrf";
 /** Re-mint this far before the token's own expiry so a long turn cannot age out mid-stream. */
 const SESSION_REFRESH_MARGIN_MS = 5 * 60 * 1000;
 
+/**
+ * A freshly deployed or cold app answers its first requests with gateway
+ * errors. Only GET/HEAD are replayed: a mutation that reached the app before
+ * the gateway failed must never run twice.
+ */
+const UPSTREAM_RETRY_METHODS = new Set(["GET", "HEAD"]);
+const UPSTREAM_RETRY_STATUSES = new Set([502, 503, 504]);
+const UPSTREAM_ATTEMPTS = 3;
+const UPSTREAM_RETRY_BUDGET_MS = 5_000;
+
+function upstreamRetryDelayMs(attempt: number): number {
+  return 250 * 3 ** (attempt - 1) + Math.floor(Math.random() * 100);
+}
+
 const HOP_BY_HOP_HEADERS = new Set([
   "connection",
   "keep-alive",
@@ -395,9 +409,13 @@ function proxyErrorResponse(
 }
 
 export function createWorkspaceAppChatProxyHandler(
-  options: { fetchImpl?: typeof fetch } = {},
+  options: {
+    fetchImpl?: typeof fetch;
+    retryDelayMs?: (attempt: number) => number;
+  } = {},
 ) {
   const fetchImpl = options.fetchImpl ?? fetch;
+  const retryDelayMs = options.retryDelayMs ?? upstreamRetryDelayMs;
   return async (event: WorkspaceAppChatProxyEvent): Promise<Response> => {
     const url = event.url;
     const rawMountedPathname = event.context?._mountedPathname;
@@ -489,23 +507,45 @@ export function createWorkspaceAppChatProxyHandler(
         ? undefined
         : await request.arrayBuffer();
 
-    let upstream: Response;
-    try {
-      upstream = await fetchImpl(target.toString(), {
-        method,
-        headers: upstreamRequestHeaders(request, appSession),
-        ...(body === undefined ? {} : { body }),
-        redirect: "manual",
-      });
-    } catch (error) {
+    const retryable = UPSTREAM_RETRY_METHODS.has(method);
+    const retryDeadline = Date.now() + UPSTREAM_RETRY_BUDGET_MS;
+    let upstream: Response | undefined;
+    let failure: unknown;
+    for (let attempt = 1; ; attempt += 1) {
+      upstream = undefined;
+      failure = undefined;
+      try {
+        upstream = await fetchImpl(target.toString(), {
+          method,
+          headers: upstreamRequestHeaders(request, appSession),
+          ...(body === undefined ? {} : { body }),
+          redirect: "manual",
+        });
+        if (!UPSTREAM_RETRY_STATUSES.has(upstream.status)) break;
+      } catch (error) {
+        failure = error;
+      }
+      const delay = retryDelayMs(attempt);
+      const canRetry =
+        retryable &&
+        attempt < UPSTREAM_ATTEMPTS &&
+        !request.signal.aborted &&
+        Date.now() + delay < retryDeadline;
       console.warn("[dispatch] workspace app chat proxy request failed", {
         app: parsed.appId,
         targetPath: target.pathname,
-        error: errorMessage(error),
+        attempt,
+        willRetry: canRetry,
+        error: upstream ? `HTTP ${upstream.status}` : errorMessage(failure),
       });
+      if (!canRetry) break;
+      await upstream?.body?.cancel().catch(() => undefined);
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+    if (!upstream) {
       return proxyErrorResponse(
         502,
-        `${parsed.appId} chat did not respond: ${errorMessage(error)}`,
+        `${parsed.appId} chat did not respond: ${errorMessage(failure)}`,
       );
     }
 

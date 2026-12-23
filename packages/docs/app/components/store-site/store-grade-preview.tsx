@@ -645,11 +645,12 @@ export function gradePanels({
                   .replace("{{passed}}", String(compatibility.passed))
                   .replace("{{total}}", String(compatibility.total)),
                 tested && copy.tested.replace("{{format}}", tested),
-                compatibility.note,
+                compatibility.detail,
               ]
                 .filter(Boolean)
                 .join(" ")
             : (files?.standard ??
+              compatibility?.note ??
               about(product.id ? copy.noFiles : copy.reference, product))}
       </p>
     ),
