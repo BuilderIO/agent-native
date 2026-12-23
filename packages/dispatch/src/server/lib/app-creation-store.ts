@@ -3058,23 +3058,33 @@ export async function scaffoldWorkspaceAppFromTemplate(input: {
     metadata: { template },
   });
 
-  await ensureWorkspaceAppRecords([
-    {
-      id: appId,
-      name: titleCase(appId),
-      description: "",
-      path: `/${appId}`,
-      homePath: "/home",
-      url: workspaceAppUrl(`/${appId}`),
-      isDispatch: false,
-      audience: DEFAULT_WORKSPACE_APP_AUDIENCE,
-      publicPaths: [],
-      protectedPaths: [],
-      status: "ready",
-      createdBy: currentOwnerEmail(),
-      visibility,
-    },
-  ]);
+  // The CLI, ownership metadata and audit have committed. A verified listing
+  // will reconcile the access record. Never replay the scaffold on that error.
+  try {
+    await ensureWorkspaceAppRecords([
+      {
+        id: appId,
+        name: titleCase(appId),
+        description: "",
+        path: `/${appId}`,
+        homePath: "/home",
+        url: workspaceAppUrl(`/${appId}`),
+        isDispatch: false,
+        audience: DEFAULT_WORKSPACE_APP_AUDIENCE,
+        publicPaths: [],
+        protectedPaths: [],
+        status: "ready",
+        createdBy: currentOwnerEmail(),
+        visibility,
+      },
+    ]);
+  } catch (error) {
+    if (
+      !isActionContractError(error) ||
+      error.errorCode !== "workspace_app_access_unavailable"
+    )
+      throw error;
+  }
   invalidateOrgAppsDirectoryCache();
 
   return { appId, template, output };
