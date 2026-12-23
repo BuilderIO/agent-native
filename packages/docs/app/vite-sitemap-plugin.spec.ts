@@ -165,8 +165,8 @@ describe("docs agent web generation", () => {
     for (const app of ["Microsoft Excel", "GridCraft", "LibreOffice Calc"])
       expect(excel).toContain("- Sort by three columns · " + app + " · ");
     expect(excel).not.toContain("can’t be compared across apps");
-    expect(excel).toMatch(
-      /No timing available for (GenOffice|Univer) Sheets, (GenOffice|Univer) Sheets\./,
+    expect(excel).toContain(
+      "No timing available for GenOffice Sheets, Univer Sheets.",
     );
   });
 

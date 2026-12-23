@@ -2,7 +2,7 @@
 
 Updated December 2026 · [Diagram benchmark](#diagram-benchmark) · [Prompt](#one-prompt-two-diagrams) · [Feature checks](#feature-checks) · [Workflow tests and community feedback](fieldwork/README.md) · [Scorecards](#reading-the-alternatives-scorecards)
 
-A check indicates support confirmed by an official reference or a hands-on result. Expand a feature on the site for the evidence. A mod gets its own link. A partial result names the limitation. Unknown means we could not confirm support. Guide feature grades omit unverified features. The benchmark ranking uses a fixed set of core tasks, where only documented support earns credit.
+A check indicates support confirmed by an official reference or a hands-on result. Expand a feature on the site for the evidence. A mod gets its own link. A partial result names the limitation. Unknown means we could not confirm support. The [method page](https://www.agent-native.com/oss-benchmarks/methodology/) explains how those results become grades.
 
 ## How we grade PhotoCraft
 
@@ -120,24 +120,11 @@ See the [LibreOffice replay and 60 results](libreoffice/README.md) and [GenOffic
 
 ## Reading the alternatives scorecards
 
-Each guide shows separate grades so you can focus on the tasks that matter to you. Select a measure to see its sources and individual results.
+The [method page](https://www.agent-native.com/oss-benchmarks/methodology/) has the current rules for every grade, for Overall and for places in the ranking. These notes cover only what it leaves out.
 
-- **Feature grades.** Built-in support earns one point, partial support and mods earn half, and unavailable features earn zero. Exclude unverified rows. Withhold the grade when no core rows are known. When a guide compares two apps and documents additional features for both, core coverage counts for 75% and the additional checks for 25%. Otherwise we use core coverage alone. A starts at 90%, B at 75%, C at 50%, and D falls below 50%. The letter describes the selected features only. The overall report counts core tasks the original product fully supports.
-- **Performance grades.** We test desktop-first products in their desktop apps, web-first products in a browser and command-line tools in a terminal. We leave a comparison ungraded if the edition is uncertain or we cannot verify the same outcomes on at least three tasks with three valid trials per app per task. Tasks that take every app less than a second don’t count.
-- **Calculating a speed score.** For each task, add a tenth of a second to the fastest median. That’s the longest time that still earns full credit. A task made of eight repeated actions adds a tenth of a second for each action. Divide the app’s median by that time, and count anything below 1 as 1. Combine the ratios with a geometric mean, then divide 100 by the result. For example, an app that earns full credit on two tasks and takes twice the full-credit time on a third scores 100 ÷ 1.26 = 79.4 (B). We assign letters using the unrounded score, with the same cutoffs as the feature grades. Within two points of a cutoff, we work the score out again without each round in turn. If the letter changes, we call the grade borderline and show the range.
-- **Desktop editors.** For VS Code, Lapce, CodeEdit and Zed we use the first captured frame with readable text after launch and the first visible edit on the M2 Pro. Saving and running extension commands are separate checks. The browser edition of VS Code (OSS) has no desktop speed grade.
 - **Customization.** A means you can edit the app source, B means documented extensions, scripting or APIs and C means settings or templates. Check the [specific examples and sources](customization.json). For a Store mod, follow the link under the product. Source access alone does not guarantee redistribution rights.
 - **Median time.** Compare medians on a shared scale only for matched tasks. Show unmatched observations separately. Check the input method, versions and timing boundaries before interpreting differences.
-- **Sampling.** Aim for 40 distinct firsthand accounts per product and source. Disclose shortfalls and keep issue reports separate from broader discussion.
-- **Sentiment.** Each positive report earns one point, mixed earns half and negative earns zero. We exclude GitHub issues and troubleshooting posts from Super User, Adobe Community, Creative COW and Stack Exchange from the scored sample. We divide by the scored sample size, multiply by 100 and round to the nearest whole number. We withhold the score when there are fewer than 20 reports outside those support sources or more than half come from support sources. A bug tracker draws people who need help, so the balance of comments there can be misleading. These scores describe the selected reports. They cannot establish what percentage of customers are happy.
-
-### How we work out Overall
-
-Guides, reviews and the ranking use the same rule. Features weighs 40, Compatibility 20 and Development 10. Performance and User feedback have their own grades and don’t count toward Overall.
-
-We add up each score times its weight, then divide by the combined weight of the scores the app has. When all three apply, that’s about 57% for Features, 29% for Compatibility and 14% for Development. Compatibility doesn’t apply when there are no work files to move, as with a browser. A browser with 100 for Features and 90 for Development scores (100 × 40 + 90 × 10) ÷ 50 = 98.
-
-Overall gets a letter once every grade that applies and counts is in. Until then it says “so far”, or we hold it back. The [method page](https://www.agent-native.com/oss-benchmarks/methodology/) explains when.
+- **User feedback.** An app with 20 or more checked reports but no letter shows a plain count, such as “45 of 74 positive”, and says why it has no grade. Reports describe the people who wrote them. They cannot establish what percentage of customers are happy.
 
 Read the [selection criteria and exclusions](fieldwork/README.md#community-feedback) and the [dedicated samples for design, whiteboard and code editors](community/december/README.md#reading-the-pooled-counts).
 
