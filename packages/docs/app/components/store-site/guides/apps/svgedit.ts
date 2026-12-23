@@ -35,7 +35,7 @@ export const svgedit: AppGuide = {
     intro:
       "SVG-Edit is a free editor that runs in your browser and changes SVG files, the kind often used for icons and logos on websites. **It’s made for small repairs**: a wrong color, a wobbly curve, a typo. You’ll learn it quickly, but you’ll also reach the end of it quickly.",
     good: [
-      "**Recoloring an icon is two clicks.** We opened a National Park Service campground icon, clicked one of its tents and picked a different green from the strip along the bottom. Use Open for this. One person found that a drawing they brought in with Import couldn’t be recolored.",
+      "**Recoloring an icon is two clicks.** In SVG-Edit 7.5.0 we clicked the front tent in a National Park Service campground icon and chose green from the strip along the bottom. The two lines behind it stayed black. Use Open for this. One person found that a drawing they brought in with Import couldn’t be recolored.",
       "**The code is one button away.** Press SVG at the top, change a number or a color, choose Apply Changes and look at the result. If a developer has given you an exact brand color, you can paste it straight in.",
     ],
     bad: [
@@ -76,9 +76,9 @@ export const svgedit: AppGuide = {
         {
           label: "SVG-Edit",
           src: "/store-preview/guides/illustrator/icon-svgedit.webp",
-          alt: "A campground icon in SVG-Edit with one tent selected and the colors along the bottom",
-          width: 2200,
-          height: 1375,
+          alt: "The green front tent selected in SVG-Edit 7.5.0 with the color palette along the bottom",
+          width: 1194,
+          height: 824,
         },
       ],
       credit: [
@@ -94,14 +94,14 @@ export const svgedit: AppGuide = {
       kind: "images",
       id: "edit-code",
       heading: "Can you edit the SVG code in SVG-Edit?",
-      body: "Yes. Press the SVG button at the top, change the code and choose Apply Changes. **The drawing on the page changes to match**, so it's handy for an exact brand color or size.",
+      body: "Yes. We clicked SVG at the top and changed the green fill from #3f7f00 to #00775a. **Apply Changes turned the front tent teal.** The view went back to 100%, so we chose Fit to see the whole icon again.",
       images: [
         {
           label: "SVG-Edit",
           src: "/store-preview/guides/illustrator/code-svgedit.webp",
-          alt: "The code window in SVG-Edit with Apply Changes and Cancel buttons",
-          width: 2200,
-          height: 1375,
+          alt: "SVG-Edit 7.5.0 showing the tent’s fill color in the code window below Apply Changes and Cancel",
+          width: 1194,
+          height: 824,
         },
       ],
       credit: [
