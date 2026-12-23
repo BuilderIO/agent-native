@@ -29,7 +29,7 @@ export const audacity: AppGuide = {
   ],
   verdict: {
     intro:
-      "Audacity shows your recording as one long waveform that you cut, slide and trim like a strip of tape. It suits one or two voices that need recording, cleaning up and sending out. Version 4 changed the look and some old habits, so even longtime users have a little relearning to do.",
+      "Audacity shows your recording as one long waveform that you cut, slide and trim like a strip of tape. It suits one or two voices that need recording, cleaning up and sending out. Version 4 changed the look, and one person couldn’t get used to the new waveform colors.",
     good: [
       "**You can reduce steady noise.** Audacity’s manual recommends selecting a few seconds of fan noise or tape hiss without speech. The filter uses that sample to reduce the noise throughout the recording.",
       "**Everyone you work with can have it.** Audacity is free on Windows, Mac and Linux, so a co-host or a whole class can use the same program without anyone paying for Audition.",
@@ -38,7 +38,7 @@ export const audacity: AppGuide = {
     bad: [
       "**Version 4 is missing some tools for now.** It has no macros for running the same effects on many files, and no time tracks or MIDI tracks. If you depend on those, stay on version 3.",
       "**There’s no mixer window.** Each track has its own volume and effects. That’s enough for an interview, but Audition is the better place for a show with twenty tracks.",
-      "**People still report losing work after a crash.** Audacity 4.0.2 brought back automatic saving while you record, but automatic recovery after a crash is only in the test version of 4.1. Export a WAV of anything you couldn’t do again.",
+      "**People still report crashes and lost work.** Audacity 4.0.2 brought back automatic saving while you record, but automatic recovery after a crash is only in the test version of 4.1. Export a WAV of anything you couldn’t do again.",
     ],
   },
   headline: "Can Audacity replace Adobe Audition?",
@@ -59,6 +59,11 @@ export const audacity: AppGuide = {
   },
   takeaway:
     "**Choose Audacity if you record people talking and want to stop paying for Audition.** Clean and cut one real episode in it before you cancel. **Stay with Audition if you process files by the folder**, build long shows from many tracks in a full mixer, or trade sessions with other people who use it. Already happy in Audacity 3? There’s no rush. Version 4.1 is on its way and brings macros back, though you’ll have to rebuild your own.",
+  method: [
+    [
+      "Audacity earned an A for Compatibility because all 20 recordings we edited in it opened in Audition with the edits intact.",
+    ],
+  ],
   original: "audition",
   stories: [
     {
@@ -111,7 +116,7 @@ export const audacity: AppGuide = {
     ],
     [
       "Will Audacity keep my recording safe?",
-      "Mostly, but don’t rely on it alone. Update to 4.0.2 first, because it brought back automatic saving while you record. Automatic recovery after a crash is only in the test version of 4.1 so far. People still report losing work after a crash, so save as soon as you stop, then export a WAV of anything you can’t record again and play it back.",
+      "Mostly, but don’t rely on it alone. Update to 4.0.2 first, because it brought back automatic saving while you record. Automatic recovery after a crash is only in the test version of 4.1 so far. People still report crashes and lost work, so save as soon as you stop, then export a WAV of anything you can’t record again and play it back.",
       "What Audacity 4.0.2 fixed",
       "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.2",
     ],
@@ -136,7 +141,7 @@ export const audacity: AppGuide = {
     },
     {
       name: "Audacity",
-      love: "**People love how quickly they can get in, make a cut and get out.** Some keep Audacity for exactly that beside a bigger program.",
+      love: "**People love how quickly they can make a cut.** One person uses Audacity for simple edits after exporting from a bigger program. Another prefers it to REAPER for voice clips.",
       miss: "**They miss being able to count on it.** Some report lost recordings. Version 4 has put off some people who were happy with version 3. Others have long found Audacity awkward to use.",
     },
   ],

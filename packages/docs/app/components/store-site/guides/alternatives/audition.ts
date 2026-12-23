@@ -101,7 +101,7 @@ export const auditionAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Audacity is the app many people reach for when they just need to record something and tidy it up. You see the sound, select the bad part and fix it. Version 4 has a new look, and a few old tools haven’t come back yet.",
+          "Some people reach for Audacity when they just need to record something or tidy it up. You see the sound, select the bad part and fix it. Version 4 has a new look, and a few old tools haven’t come back yet.",
         good: [
           "**You can lower music under a voice.** We drew the volume line on the theme so it dipped while the narrator spoke.",
           "**You can switch computers.** One longtime user works on Mac, Windows and Linux.",

@@ -48,6 +48,9 @@ export const soundcraft: AppGuide = {
     "**Choose SoundCraft if your voices are already clean and you want real control over the mix without paying every month.** Keep the original recordings, because its makers still call it pre-alpha. Stay with Audition if you rescue noisy recordings or hand sessions to a team that uses Adobe’s apps.",
   method: [
     [
+      "SoundCraft earned an A for Compatibility because all 20 recordings we edited in its web edition opened in Audition with the edits intact.",
+    ],
+    [
       "On a Mac we mixed six clips of one narrator’s voice with three pieces of music. We made the separate voice and music files with SoundCraft’s command-line tool. On Linux, we tried Bounce Mix on 20 mono field recordings.",
     ],
     [
@@ -183,7 +186,7 @@ export const soundcraft: AppGuide = {
     ],
     [
       "Can SoundCraft run my plug-ins?",
-      "**We couldn’t verify plug-ins in the Store’s web edition.** It found no VST3 or CLAP plug-ins on our machine. SoundCraft documents support for VST3, CLAP and Audio Units in its desktop app. Users reported nearly silent playback on a Mac and a silent exported track on Windows. Check both playback and a short export before you count on a plug-in.",
+      "**We couldn’t verify plug-ins in the Store’s web edition.** It found no VST3 or CLAP plug-ins on our machine. SoundCraft documents support for VST3, CLAP and Audio Units in its desktop app. Check both playback and a short export before you count on a plug-in.",
       "What SoundCraft doesn’t do yet",
       "https://github.com/storytold/soundcraft/blob/main/docs/gaps.md",
     ],
