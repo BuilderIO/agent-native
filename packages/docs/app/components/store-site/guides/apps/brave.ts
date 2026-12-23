@@ -77,6 +77,9 @@ export const brave: AppGuide = {
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.",
     ],
+    [
+      "Google Chrome is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way.",
+    ],
   ],
   stories: [
     {

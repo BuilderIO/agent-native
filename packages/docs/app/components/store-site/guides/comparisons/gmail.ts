@@ -35,7 +35,7 @@ export const gmail: GuideData = {
         id: "share",
         name: "Share a conversation by link",
         values: ["partial", "verified"],
-        note: "With a work or school account, Gmail’s Share in chat sends people a link to the email in Google Chat. Personal accounts don’t have it. In Agent-Native Mail, sharing is off at first. Search Settings for “Labs” and turn on Sharing. You can share a draft without it. When we tried it on the web on December 22, 2026, a link to a draft reply also showed the earlier messages. Both kinds of link showed an email address.",
+        note: "With a work or school account, Gmail’s Share in chat sends people a link to the email in Google Chat. Personal accounts don’t have it. In Agent-Native Mail, sharing is off at first. Search Settings for “Labs” and turn on Sharing. You can share a draft without it. When we shared a conversation from Mail on the web on December 22, 2026, the link showed an email address.",
         sources: ["https://support.google.com/mail/answer/16385817?hl=en", ""],
         tested: [1],
       },
@@ -181,5 +181,5 @@ export const gmail: GuideData = {
   takeaway:
     "**Try Agent-Native Mail if you’d like a project to have its own tab and don’t mind testing an early version.** We made a new tab but couldn’t switch it on, because our test account was at its limit of three. Check that yours catches the right messages. Stay in Gmail if you rely on its phone app or read your mail offline.",
   method:
-    "Gmail’s answers come from Google’s help pages. We used the web version of Agent-Native Mail on December 22, 2026, in one browser with one test account, and only sent messages to that same account. The mods and split tabs come from our published pictures. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features yet. We make Agent-Native Mail.\n\nCompatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.",
+    "Gmail’s answers come from Google’s help pages. We used the web version of Agent-Native Mail on December 22, 2026, in one browser with one test account, and only sent messages to that same account. The mods and split tabs come from our published pictures. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features yet. We make Agent-Native Mail.\n\nCompatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.\n\nGmail is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

@@ -80,7 +80,7 @@ export const googleCalendar: GuideData = {
         id: "booking",
         name: "Booking page",
         values: ["verified", "verified"],
-        note: "A free personal Google account gets one booking page, but Workspace Frontline and Essentials don’t include any. In Agent-Native Calendar, people can open your link without signing in. Times already taken on your main calendar aren’t offered. Guests cancel on their booking page, so tell them to keep it open or save its link. We got no email with it, and they can’t change the time there. Deleting the event yourself doesn’t cancel the booking.",
+        note: "A free personal Google account gets one booking page, but Workspace Frontline and Essentials don’t include any. In Agent-Native Calendar, people can open your link without signing in. Times already taken on your main calendar aren’t offered. Guests can cancel on their booking page but can’t change the time there. Deleting the event frees the time again. The guest’s page says the link no longer works, without saying the booking was canceled.",
         sources: [
           "https://support.google.com/calendar/answer/16287038?hl=en",
           "https://www.agent-native.com/apps/store/calendar/",
@@ -183,7 +183,7 @@ export const googleCalendar: GuideData = {
     ],
     [
       "Is Agent-Native Calendar a free Calendly alternative?",
-      "**Only for simple bookings.** People can open your link and pick a time that isn’t taken on your main calendar. They can cancel on their booking page. Tell them to keep it open or save its link, because we got no email with it. The booking page asks only for a name and email, and we found no way to add your own questions or take payment. A free personal Google account already includes one booking page, so start there.",
+      "**Only for simple bookings.** People can open your link and pick a time that isn’t taken on your main calendar. Ask guests to save the link to their booking page so they can cancel. If you delete the event, tell them directly. Their page just says the link no longer works. The booking page asks only for a name and email, and we found no way to add your own questions or take payment. A free personal Google account already includes one booking page, so start there.",
       "What Google’s free and paid booking pages include",
       "https://support.google.com/calendar/answer/16287038?hl=en",
     ],
@@ -209,5 +209,5 @@ export const googleCalendar: GuideData = {
   takeaway:
     "**Stay with Google Calendar if clients book you, you charge for appointments or you plan from your phone.** Try Agent-Native Calendar if its mods interest you and you have a Google account with nothing important in it.",
   method:
-    "Google Calendar’s answers come from Google’s help pages. We used the web version of Agent-Native Calendar on December 22, 2026, in one browser with one test account, and made the test booking ourselves. The Focus Blocks mod comes from our published picture. Where the table says a feature is missing, we looked for it and didn’t find it. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features yet. Our month view of Google Calendar is a public holiday calendar, opened without an account, so some buttons are missing. We make Agent-Native Calendar.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Calendar.",
+    "Google Calendar’s answers come from Google’s help pages. We used the web version of Agent-Native Calendar on December 22 and 23, 2026, with one test account. We made the bookings ourselves. The Focus Blocks mod comes from our published picture. Where the table says a feature is missing, we looked for it and didn’t find it. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade its features yet. Our month view of Google Calendar is a public holiday calendar, opened without an account, so some buttons are missing. We make Agent-Native Calendar.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Calendar.\n\nGoogle Calendar is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };
