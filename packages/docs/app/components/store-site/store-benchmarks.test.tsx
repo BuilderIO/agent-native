@@ -74,7 +74,8 @@ it.each([390, 1440])(
         "/apps/reviews/photocraft/",
       ],
       [
-        /^DBeaver · /,
+        // oracle-change: The checked DataGrip guide has no timings, so DBeaver has only a row.
+        undefined,
         /^DBeaver, /,
         "/apps/alternatives/datagrip/#score-dbeaver",
       ],
@@ -224,10 +225,10 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(place("Compositor")).toBeLessThan(place("GridCraft"));
   expect(place("GridCraft")).toBeLessThan(place("OpenCode"));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
-  // oracle-change: Brave is no longer timed, so DBeaver, which has every grade, covers the weights.
-  const dbeaverScore = score("DBeaver");
+  // oracle-change: The checked DBeaver guides have no timings, so PhotoCraft, which has every grade, covers the weights.
+  const value = (app: string) => Number(score(app)?.slice(1));
   // oracle-change: An app without a measured performance score has no overall score.
-  expect(dbeaverScore).toMatch(/^[A-D]\d/);
+  expect(score("DBeaver")).toBe("Not yet graded");
   // oracle-change: PhotoCraft’s rechecked reports complete its grades.
   expect(score("PhotoCraft")).toBe("B77.7");
   expect(score("GridCraft")).toBe("Not yet graded");
@@ -235,9 +236,10 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     target: { value: "100" },
   });
   expect(weights()).toEqual([0, 0, 0, 0, 100]);
-  const dbeaver = rows.find((r) => r.app === "DBeaver");
-  if (!dbeaver) throw Error("DBeaver missing");
-  expect(score("DBeaver")).toBe("C" + dbeaver.feedback);
+  const photocraft = rows.find((r) => r.app === "PhotoCraft");
+  if (!photocraft?.feedback || !photocraft.performance)
+    throw Error("PhotoCraft missing a grade");
+  expect(value("PhotoCraft")).toBeCloseTo(photocraft.feedback, 0);
   expect(score("GridCraft")).toBe("Not yet graded");
   fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
     target: { value: "100" },
@@ -253,10 +255,10 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   }
   // oracle-change: Compositor skipped two graded tasks, so it stays ungraded.
   expect(score("Compositor")).toBe("Not yet graded");
-  expect(score("DBeaver")).toBe("A100");
+  expect(value("PhotoCraft")).toBeCloseTo(photocraft.performance, 0);
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
-  expect(score("DBeaver")).toBe(dbeaverScore);
+  expect(score("PhotoCraft")).toBe("B77.7");
 });
 
 it("ranks only apps with every grade and lists the rest with the grades they have", () => {

@@ -3006,6 +3006,8 @@ const zhCN = {
     bodyWithLinux:
       "目前支持 {{mac}} 和 Linux。加入下方的 Windows 候补名单，版本发布时我们会通过邮件通知你。",
     bodyAvailable: "适用于 {{platforms}}。",
+    windowsEdgeWarning:
+      "如果 Edge 提示此文件不常下载，请在“下载”中右键单击该文件，选择“保留”，然后打开“删除”旁的菜单，选择“仍然保留”。",
     installWindows: "打开下载的 .exe 文件，按安装程序的提示操作。",
     installLinux: "使用 chmod +x 让下载的 .AppImage 文件可执行，然后运行它。",
     joined: "已加入候补名单。版本发布时我们会发送邮件通知你。",
@@ -3342,6 +3344,7 @@ const zhCN = {
   nav: {
     mods: "模组",
     cli: "CLI",
+    customFrontend: "自定义界面",
     legacyApps: "旧版应用",
     headlessApps: "无界面应用",
     modStart: "快速入门",

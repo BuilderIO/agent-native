@@ -65,6 +65,43 @@ afterEach(async () => {
 });
 
 describe("design generation when Agent-Native Desktop owns the chat", () => {
+  it.each([
+    ["stored run", { resumingStoredRun: true }],
+    ["question continuation", { ignorePreviousRun: true }],
+  ] as const)(
+    "leaves a %s with Desktop without starting an app watchdog",
+    async (_label, options) => {
+      const onStale = vi.fn();
+      const onFailed = vi.fn();
+      const onAdoptRunningTab = vi.fn();
+      await act(async () => {
+        root.render(
+          <Probe
+            onStale={onStale}
+            onFailed={onFailed}
+            shouldAdoptRunningTab={() => true}
+            onAdoptRunningTab={onAdoptRunningTab}
+          />,
+        );
+      });
+      await act(async () => current().track("host_tab", options));
+      expect(current().generating).toBe(false);
+      await act(async () => {
+        window.dispatchEvent(
+          new CustomEvent("agentNative.chatRunning", {
+            detail: { tabId: "host_tab", isRunning: true },
+          }),
+        );
+        await vi.advanceTimersByTimeAsync(6 * 60_000);
+      });
+      expect(onAdoptRunningTab).not.toHaveBeenCalled();
+      expect(fetch).not.toHaveBeenCalled();
+      expect(onStale).not.toHaveBeenCalled();
+      expect(onFailed).not.toHaveBeenCalled();
+      expect(current().generating).toBe(false);
+    },
+  );
+
   it("hands the prompt to Desktop once and leaves no app spinner or stall", async () => {
     const onStale = vi.fn();
     const onFailed = vi.fn();
