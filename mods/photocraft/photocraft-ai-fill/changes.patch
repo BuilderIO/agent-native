@@ -1,0 +1,672 @@
+diff --git a/apps/photocraft-web/agent-native.js b/apps/photocraft-web/agent-native.js
+index 1b86a00..875b642 100644
+--- a/apps/photocraft-web/agent-native.js
++++ b/apps/photocraft-web/agent-native.js
+@@ -101,7 +101,81 @@
+       saving.state = detail.state;
+     }
+   });
++  let fillStatus = null, operation, answer;
++  const statusListeners = new Set();
++  function setStatus(next) {
++    if (next?.provider !== fillStatus?.provider || !next?.ready) {
++      if (operation?.type === "edit") imageEdit.cancel(operation.id);
++      answer = undefined;
++    }
++    fillStatus = next;
++    for (const listener of statusListeners) listener(imageEdit.status());
++    wake?.();
++  }
++  function exchange(type, id, data, transfer) {
++    if (!connection) return Promise.reject("not_connected");
++    if (operation) return Promise.reject("busy");
++    return new Promise((resolve, reject) => {
++      const timer = setTimeout(() => imageEdit.cancel(id), 245000);
++      operation = { type, id, finish(value, error) {
++        clearTimeout(timer);
++        operation = undefined;
++        if (error) reject(error);
++        else resolve(value);
++      }};
++      try {
++        connection.postMessage({type: "imageEdit", action: type, id, ...data}, transfer);
++      } catch {
++        operation.finish(null, "failed");
++      }
++    });
++  }
++  const imageEdit = {
++    status: () => ({provider: fillStatus?.provider ?? null, ready: fillStatus?.ready === true}),
++    onStatusChange(listener) {
++      statusListeners.add(listener);
++      return () => statusListeners.delete(listener);
++    },
++    configure: () => exchange("configure", crypto.randomUUID(), {}, []),
++    edit({id, imagePng, maskPng, prompt}) {
++      if (!fillStatus?.ready) return Promise.reject("not_connected");
++      return exchange("edit", id, {imagePng, maskPng, prompt, provider: fillStatus.provider}, [imagePng, maskPng]);
++    },
++    cancel(id) {
++      if (!operation || operation.id !== id) return;
++      operation.finish(null, "cancelled");
++      connection?.postMessage({type: "imageEdit", action: "cancel", id});
++    },
++  };
++  let activeFill;
+   const api = {
++    imageEdit,
++    fillProvider: () => fillStatus ? (fillStatus.ready ? fillStatus.provider : "local") : "",
++    setupFill() { void imageEdit.configure().catch(() => {}); },
++    startFill(image, mask, prompt) {
++      const id = crypto.randomUUID();
++      activeFill = id;
++      answer = undefined;
++      const finish = (value) => {
++        if (activeFill !== id) return;
++        answer = value;
++        wake?.();
++      };
++      void imageEdit.edit({id, imagePng: image.slice().buffer, maskPng: mask.slice().buffer, prompt})
++        .then(({imagePng}) => finish({status: "done", image: new Uint8Array(imagePng)}),
++              (status) => finish({status}));
++    },
++    cancelFill() {
++      const id = activeFill;
++      activeFill = answer = undefined;
++      if (id) imageEdit.cancel(id);
++    },
++    fillResult: () => answer?.status ?? "",
++    takeFill() {
++      const bytes = answer?.image;
++      activeFill = answer = undefined;
++      return bytes;
++    },
+     // Answers the pending dirty requests with this frame's verdict. Only "clean" reports clean.
+     documentState(state) {
+       const ids = asked;
+@@ -269,12 +343,28 @@
+     )
+       return;
+     if (creation) api.finishContent(false, canvas);
++    api.cancelFill();
++    operation?.finish(null, "cancelled");
++    setStatus(null);
+     connection?.close();
+     connection = event.ports[0];
+     const port = connection;
+     publishCanvas(canvas);
+     port.onmessage = ({ data }) => {
+       if (port !== connection || !data) return;
++      if (data.type === "imageEditStatus") {
++        const provider = ["chatgpt", "openai", "gemini"].includes(data.provider) ? data.provider : null;
++        setStatus({provider, ready: !!provider && data.ready === true});
++        return;
++      }
++      if (data.type === "imageEditResult") {
++        if (!operation || operation.id !== data.id) return;
++        if (operation.type === "configure") operation.finish(data.ok === true);
++        else if (data.imagePng instanceof ArrayBuffer && data.imagePng.byteLength <= 16777216)
++          operation.finish({imagePng: data.imagePng});
++        else operation.finish(null, typeof data.error === "string" ? data.error : "failed");
++        return;
++      }
+       if (data?.type === "createContent") {
+         const reply = (ok) => port.postMessage({ type: "editResult", id: data.id, ok });
+         const { elements } = data;
+diff --git a/crates/engine-core/src/lib.rs b/crates/engine-core/src/lib.rs
+index c31ba4c..60e3a0e 100644
+--- a/crates/engine-core/src/lib.rs
++++ b/crates/engine-core/src/lib.rs
+@@ -52,6 +52,7 @@ mod scratch;
+ #[cfg(not(target_arch = "wasm32"))]
+ pub use scratch::system_temp_dir;
+ pub mod select_mask_edits;
++pub mod selection_fill;
+ pub mod shell_commands;
+ pub mod shortcut_sets;
+ mod slots;
+diff --git a/crates/engine-core/src/selection_fill.rs b/crates/engine-core/src/selection_fill.rs
+new file mode 100644
+index 0000000..0dc96c4
+--- /dev/null
++++ b/crates/engine-core/src/selection_fill.rs
+@@ -0,0 +1,189 @@
++//! Selection fill for the web editor. Adapted from nickallain's PhotoCraft
++//! #6209 (profile transforms, resampling and bounded decoding), MIT OR Apache-2.0.
++//! See also #41 and ArchersIntel's #6054. Only the interactive shell starts a
++//! request. A document, action recording or automation command cannot consent.
++use crate::{EngineError, Result, Session};
++use craft_cms::{Builtin, Intent, Transform};
++use photocraft_codecs::{self as codecs, ChannelLayout, Format, Image, SampleType as CodecSample};
++use photocraft_color::{ColorMode, PixelFormat, SampleType};
++use photocraft_doc::{DocId, Document, Layer, LayerId, LayerMask};
++use photocraft_geom::Rect;
++use photocraft_raster::Surface;
++
++const MAX_SIDE: u32 = 2048;
++const MAX_BYTES: usize = 16 * 1024 * 1024;
++
++fn other(e: impl std::fmt::Display) -> EngineError {
++    EngineError::Other(e.to_string())
++}
++
++pub fn bounds(doc: &Document) -> Option<Rect> {
++    let b = doc.selection.as_ref()?.content_bounds().intersect(&doc.bounds());
++    (!b.is_empty()).then_some(b)
++}
++
++fn context(b: Rect, canvas: Rect) -> Rect {
++    let margin = (b.width().max(b.height()) * 5 / 64).clamp(64, 320);
++    let (w, h) = (b.width() + 2 * margin, b.height() + 2 * margin);
++    let axis = |a: i32, b: i32, length: u32, min: i32, max: i32| {
++        let length = (length as i32).min(max - min);
++        let origin = (a + (b - a - length).div_euclid(2)).clamp(min, max - length);
++        (origin, origin + length)
++    };
++    let (x0, x1) = axis(b.x0, b.x1, w.max(h / 2), canvas.x0, canvas.x1);
++    let (y0, y1) = axis(b.y0, b.y1, h.max(w / 2), canvas.y0, canvas.y1);
++    Rect::new(x0, y0, x1, y1)
++}
++/// The visible image over `area`, in 8-bit sRGB.
++fn srgb_composite(doc: &Document, area: Rect) -> Result<Surface> {
++    let rgb = PixelFormat::new(ColorMode::Rgb, SampleType::U8, true);
++    let mut surface = Surface::new(rgb);
++    let mut data = Vec::new();
++    photocraft_compose::render_bands(doc, area, 0, |band| -> Result<()> {
++        data.clear();
++        data.resize(band.px.len() * 4, 0.0);
++        for (p, out) in band.px.iter().zip(data.as_chunks_mut::<4>().0.iter_mut()) {
++            photocraft_raster::from_rgba_into(&rgb, *p, out);
++        }
++        surface.write_region(band.rect, &data);
++        Ok(())
++    })?;
++    let t = Transform::new(&crate::color_cmds::composite_profile(doc), Builtin::Srgb.profile(), Intent::RelativeColorimetric, true).map_err(other)?;
++    Ok(crate::color_cmds::convert_surface(&surface, ColorMode::Rgb, rgb, &t))
++}
++
++/// sRGB pixels into the document's mode, depth and profile.
++fn to_document(doc: &Document, s: &Surface) -> Result<Surface> {
++    let fmt = PixelFormat::new(doc.mode, doc.depth, true);
++    let t = Transform::new(Builtin::Srgb.profile(), &crate::color_cmds::document_profile(doc), Intent::RelativeColorimetric, true).map_err(other)?;
++    let converted = crate::color_cmds::convert_surface(s, ColorMode::Rgb, fmt, &t);
++    Ok(if converted.format() == fmt { converted } else { converted.convert(fmt) })
++}
++
++fn decode(bytes: &[u8]) -> Result<(Surface, Rect)> {
++    let opts = codecs::DecodeOptions {
++        limits: codecs::Limits { max_width: MAX_SIDE, max_height: MAX_SIDE, max_pixels: u64::from(MAX_SIDE).pow(2), max_alloc: 96 * 1024 * 1024 },
++        keep_orientation: false,
++    };
++    let format = codecs::detect(bytes)
++        .filter(|f| matches!(f, Format::Png))
++        .ok_or_else(|| other("the image service returned an unreadable image"))?;
++    let img = codecs::decode_as_with(format, bytes, &opts).map_err(|_| other("The returned image could not be opened."))?;
++    let img = img.convert(ChannelLayout::Rgba, CodecSample::U8);
++    let r = Rect::from_xywh(0, 0, img.width(), img.height());
++    if r.is_empty() {
++        return Err(other("the image service returned an empty image"));
++    }
++    let mut s = Surface::new(PixelFormat::new(ColorMode::Rgb, SampleType::U8, true));
++    s.write_interleaved(r, img.data());
++    Ok((s, r))
++}
++
++fn png(layout: ChannelLayout, pixels: Vec<u8>, r: Rect) -> Result<Vec<u8>> {
++    let img = Image::from_u8(r.width(), r.height(), layout, pixels).map_err(other)?;
++    codecs::encode(&img, Format::Png, &Default::default()).map_err(other)
++}
++
++fn blend(selection: &Surface, area: Rect) -> LayerMask {
++    let (w, h) = (area.width() as usize, area.height() as usize);
++    let original = selection.read_region(area);
++    let mut mask = LayerMask::hide_all();
++    let radius = (w.min(h) as f32 / 200.).clamp(0.5, 4.);
++    let inset = photocraft_algo::selection::contract(&original, w, h, radius);
++    let mut soft = photocraft_algo::selection::feather(&inset, w, h, radius);
++    // Thin lines and isolated islands survive erosion. Never grow outside selection.
++    for (v, a) in soft.iter_mut().zip(original) {
++        *v = (*v * a).max(0.08 * a).min(a);
++    }
++    mask.surface.write_region(area, &soft);
++    mask
++}
++
++/// Only the selected area and a narrow border leave the editor.
++pub struct Crop {
++    pub image: Vec<u8>,
++    pub mask: Vec<u8>,
++}
++
++pub struct Pending {
++    document: DocId,
++    revision: u64,
++    layer: Option<LayerId>,
++    generation: u64,
++    area: Rect,
++    mask: LayerMask,
++    remove: bool,
++}
++
++impl Pending {
++    pub fn start(session: &Session, prompt: &str) -> Result<(Self, Crop)> {
++        let st = session.active().ok_or(EngineError::NoDocument)?;
++        let doc = &st.doc;
++        let selected = bounds(doc).ok_or_else(|| other("Select an area first."))?;
++        let area = context(selected, doc.bounds());
++        if area.width().max(area.height()) > MAX_SIDE {
++            return Err(other("Select a smaller area or use local fill."));
++        }
++        let selection = doc.selection.as_ref().ok_or_else(|| other("Select an area first."))?;
++        let mut mask = blend(selection, area);
++        let coverage = mask.surface.try_to_interleaved(area).map_err(other)?;
++        if !coverage.iter().any(|&v| v != 0) {
++            return Err(other("Select an area first."));
++        }
++        // Desktop has already blended soft edges in its reply. Clip the layer
++        // to the same support without applying fractional coverage twice.
++        let support: Vec<_> = coverage.iter().map(|&v| if v == 0 { 0.0 } else { 1.0 }).collect();
++        mask.surface.write_region(area, &support);
++        let pixels = srgb_composite(doc, area)?.try_to_interleaved(area).map_err(other)?;
++        let crop = Crop {
++            image: png(ChannelLayout::Rgba, pixels, area)?,
++            mask: png(ChannelLayout::Gray, coverage, area)?,
++        };
++        if crop.image.len().max(crop.mask.len()) > MAX_BYTES {
++            return Err(other("Select a smaller area or use local fill."));
++        }
++        Ok((Self {
++            document: doc.id,
++            revision: st.revision,
++            layer: st.active_layer,
++            generation: session.active_layer_changes(),
++            area,
++            mask,
++            remove: prompt.trim().is_empty(),
++        }, crop))
++    }
++
++    pub fn current(&self, session: &Session) -> bool {
++        session.active_layer_changes() == self.generation && session.active().is_some_and(|st| {
++            st.doc.id == self.document && st.revision == self.revision && st.active_layer == self.layer
++        })
++    }
++
++    pub fn apply(self, session: &mut Session, bytes: &[u8]) -> Result<()> {
++        if !self.current(session) || session.active_job().is_some() {
++            return Err(other("The picture changed. Fill the selection again."));
++        }
++        if bytes.len() > MAX_BYTES {
++            return Err(other("The returned image is too large."));
++        }
++        let (image, r) = decode(bytes)?;
++        if (r.width(), r.height()) != (self.area.width(), self.area.height()) {
++            return Err(other("The returned image has the wrong size."));
++        }
++        let st = session.active().ok_or(EngineError::NoDocument)?;
++        let pixels = image.try_to_interleaved(r).map_err(other)?;
++        let placed = Surface::from_interleaved(image.format(), self.area, &pixels);
++        let converted = to_document(&st.doc, &placed)?;
++        let mut layer = Layer::raster(if self.remove { "Remove object" } else { "Replace selection" }, converted.format());
++        *layer.surface_mut().ok_or_else(|| other("Could not create the fill layer."))? = converted;
++        layer.mask = Some(self.mask);
++        session.edit("Fill selection", move |doc, active| {
++            *active = Some(doc.insert_above(None, layer));
++            Ok(())
++        })?;
++        Ok(())
++    }
++}
++
++#[cfg(test)]
++mod tests;
+diff --git a/crates/engine-core/src/selection_fill/tests.rs b/crates/engine-core/src/selection_fill/tests.rs
+new file mode 100644
+index 0000000..276f9e0
+--- /dev/null
++++ b/crates/engine-core/src/selection_fill/tests.rs
+@@ -0,0 +1,72 @@
++use super::*;
++use photocraft_geom::Size;
++fn document() -> Document {
++    let mut doc = Document::new("Test", Size::new(300, 220), ColorMode::Rgb, SampleType::U8);
++    let r = Rect::from_xywh(94, 80, 75, 46);
++    let mut sel = Surface::new(PixelFormat::GRAY8);
++    sel.write_region(r, &vec![1.; 75 * 46]);
++    sel.write_region(Rect::from_xywh(124, 95, 6, 6), &[0.; 36]);
++    doc.selection = Some(sel);
++    doc
++}
++
++#[test]
++fn late_reply_inserts_a_single_masked_layer_and_undo_restores_the_original() {
++    let mut s = crate::session();
++    let doc = document();
++    let count = doc.layers.len();
++    s.add_document(doc, None);
++    let (job, crop) = Pending::start(&s, "red vase").unwrap();
++    assert!(job.area.width() < 300 && job.area.height() < 220);
++    job.apply(&mut s, &crop.image).unwrap();
++    let st = s.active().unwrap();
++    assert_eq!(st.doc.layers.len(), count + 1);
++    let mask = st.doc.layer(st.active_layer.unwrap()).unwrap().mask.as_ref().unwrap();
++    assert_eq!(mask.value(110, 90), 1.);
++    assert_eq!(mask.value(125, 97), 0.);
++    assert_eq!(mask.value(93, 90), 0.);
++    assert!(s.undo());
++    assert_eq!(s.active().unwrap().doc.layers.len(), count);
++    assert!(s.active().unwrap().doc.selection.is_some());
++}
++
++#[test]
++fn changed_selection_and_wrong_size_never_insert_a_layer() {
++    let mut s = crate::session();
++    s.add_document(document(), None);
++    let (job, crop) = Pending::start(&s, "").unwrap();
++    let (other_job, _) = Pending::start(&s, "").unwrap();
++    let tiny = png(ChannelLayout::Rgba, vec![0; 4], Rect::from_xywh(0, 0, 1, 1)).unwrap();
++    assert!(other_job.apply(&mut s, &tiny).is_err());
++    s.edit("Deselect", |d, _| { d.selection = None; Ok(()) }).unwrap();
++    assert!(job.apply(&mut s, &crop.image).is_err());
++    assert!(s.undo());
++    assert!(s.active().unwrap().doc.selection.is_some());
++}
++
++#[test]
++fn soft_selection_at_canvas_edge_stays_inside() {
++    let mut doc = document();
++    let mut sel = Surface::new(PixelFormat::GRAY8);
++    sel.write_region(Rect::from_xywh(0, 0, 32, 32), &[0.5; 1024]);
++    doc.selection = Some(sel);
++    let mut s = crate::session();
++    s.add_document(doc, None);
++    let (job, crop) = Pending::start(&s, "").unwrap();
++    assert_eq!((job.area.x0, job.area.y0), (0, 0));
++    let (mask, _) = decode(&crop.mask).unwrap();
++    assert!((0.0..=0.51).contains(&mask.sample_channel(0, 0, 0)));
++    assert!(mask.sample_channel(15, 15, 0) > 0.);
++    assert_eq!(mask.sample_channel(32, 15, 0), 0.);
++}
++
++#[test]
++fn excessive_selection_rejected_before_compositing() {
++    let mut doc = Document::new("Test", Size::new(MAX_SIDE + 1, 1), ColorMode::Rgb, SampleType::U8);
++    let mut sel = Surface::new(PixelFormat::GRAY8);
++    sel.write_region(doc.bounds(), &vec![1.; MAX_SIDE as usize + 1]);
++    doc.selection = Some(sel);
++    let mut s = crate::session();
++    s.add_document(doc, None);
++    assert!(Pending::start(&s, "").is_err());
++}
+diff --git a/crates/ui-egui/src/jobs_ui.rs b/crates/ui-egui/src/jobs_ui.rs
+index dad5764..a908594 100644
+--- a/crates/ui-egui/src/jobs_ui.rs
++++ b/crates/ui-egui/src/jobs_ui.rs
+@@ -168,6 +168,7 @@ pub struct SaveJob {
+ /// The shell's job bookkeeping.
+ #[derive(Default)]
+ pub struct JobsUi {
++    pub(crate) fill: crate::selection_fill::State,
+     /// Background opens, in tab order.
+     pub opens: Vec<OpenTab>,
+     /// Source bytes of a pathless raw background open, kept until its job ends (#12415).
+@@ -534,6 +535,7 @@ fn close_after_saves(app: &mut PhotocraftApp, ctx: &egui::Context) {
+ /// Per frame: apply finished jobs and react to them; keep frames coming while jobs run; Esc
+ /// cancels the job in view.
+ pub fn tick(app: &mut PhotocraftApp, ctx: &egui::Context) {
++    crate::selection_fill::tick(app, ctx);
+     // The active document can have changed since the frame began. Finished
+     // opens inherit its Snap state at the point they attach.
+     app.sync_document_snap();
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index 3dd102e..9f50929 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -50,6 +50,7 @@ mod icon_data;
+ pub mod icons;
+ mod import_data_set_dialog;
+ pub mod jobs_ui;
++mod selection_fill;
+ pub(crate) mod last_brush;
+ pub mod levels_clipping;
+ pub mod links;
+diff --git a/crates/ui-egui/src/prefs/prefs_ui/dialogs.rs b/crates/ui-egui/src/prefs/prefs_ui/dialogs.rs
+index 8443fc5..4e206dd 100644
+--- a/crates/ui-egui/src/prefs/prefs_ui/dialogs.rs
++++ b/crates/ui-egui/src/prefs/prefs_ui/dialogs.rs
+@@ -87,7 +87,8 @@ pub fn invoke(app: &mut PhotocraftApp, ctx: &egui::Context, id: &str, params: &V
+         }
+         // Photoshop's Content-Aware Fill workspace (caf_ui); the engine command with params
+         // still runs directly.
+-        "edit.contentAwareFill" => Some(crate::caf_ui::open(app).map(|_| json!({"contentAwareFill": crate::caf_ui::describe(app)}))),
++        "edit.contentAwareFill" => crate::selection_fill::invoke(app)
++            .or_else(|| Some(crate::caf_ui::open(app).map(|_| json!({"contentAwareFill": crate::caf_ui::describe(app)})))),
+         // Photoshop has no dialog: the menu opens the scale box (with params: the engine).
+         crate::cas_transform::COMMAND => Some(crate::cas_transform::begin(app, ctx)),
+         "edit.presets.presetManager" => Some(Ok(json!({"dialog": super::presets::open_manager(app).value().to_string()}))),
+diff --git a/crates/ui-egui/src/selection_fill.rs b/crates/ui-egui/src/selection_fill.rs
+new file mode 100644
+index 0000000..1cfef36
+--- /dev/null
++++ b/crates/ui-egui/src/selection_fill.rs
+@@ -0,0 +1,157 @@
++//! The existing fill command and image task bar share one pending operation.
++//! Only the embedding host can supply a ready, previously disclosed provider.
++use crate::PhotocraftApp;
++use craft::ui::buttons::Button;
++use craft::ui::contract::{Bind, Show as _};
++use craft::ui::text::TextField;
++use photocraft_engine::selection_fill::{Crop, Pending};
++use serde_json::{Value, json};
++
++const COMMAND: &str = "edit.contentAwareFill";
++
++#[derive(Default)]
++pub(crate) struct State {
++    provider: Option<&'static str>,
++    available: bool,
++    prompt: String,
++    owner: Option<(u64, u64)>,
++    pending: Option<Pending>,
++    crop: Option<Crop>,
++    cancel: bool,
++    configure: bool,
++}
++
++impl State {
++    fn stop(&mut self) {
++        self.cancel |= self.pending.take().is_some();
++        self.crop = None;
++    }
++}
++
++pub(crate) fn invoke(app: &mut PhotocraftApp) -> Option<Result<Value, String>> {
++    if app.automation_input || app.programmatic_playback || app.session.recording.target.is_some()
++        || crate::actions::playback::pending(app) || !app.session.is_enabled(COMMAND)
++        || app.session.active_job().is_some() || app.dialog_open() || crate::canvas::tools::in_gesture(app)
++    {
++        return None;
++    }
++    let state = &mut app.jobs.fill;
++    state.provider?;
++    if state.pending.is_some() {
++        return Some(Err(tl!("A fill is already in progress.").into()));
++    }
++    let st = app.session.active()?;
++    if state.owner != Some((app.session.active_layer_changes(), st.revision)) {
++        state.prompt.clear();
++    }
++    Some(Pending::start(&app.session, &state.prompt).map(|(job, crop)| {
++        state.pending = Some(job);
++        state.crop = Some(crop);
++        json!({"pending": true})
++    }).map_err(|e| e.to_string()))
++}
++
++pub(crate) fn tick(app: &mut PhotocraftApp, ctx: &egui::Context) {
++    let Some(job) = &app.jobs.fill.pending else { return };
++    if !job.current(&app.session) || app.session.active_job().is_some() || app.ui.transform.is_some()
++        || app.ui.text_edit.is_some() || app.live_stroke_busy() || crate::canvas::tools::in_gesture(app)
++        || ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape))
++    {
++        app.jobs.fill.stop();
++    }
++    ctx.request_repaint_after(std::time::Duration::from_millis(100));
++}
++
++pub(crate) fn controls(app: &mut PhotocraftApp, ui: &mut egui::Ui) -> bool {
++    if !app.jobs.fill.available || !app.session.is_enabled(COMMAND) {
++        return false;
++    }
++    let Some(st) = app.session.active() else { return false };
++    let target = (app.session.active_layer_changes(), st.revision);
++    let state = &mut app.jobs.fill;
++    if state.owner != Some(target) {
++        state.owner = Some(target);
++        state.prompt.clear();
++    }
++    if state.pending.is_some() {
++        ui.spinner();
++        // A bare egui label takes the entire available height of a task bar.
++        ui.vertical(|ui| ui.label(tl!("Filling selection…")));
++        if Button::new(tl!("Cancel")).show(ui).clicked() {
++            state.stop();
++        }
++        return true;
++    }
++    let submitted = state.provider.is_some() && TextField::new(tl!("Describe a replacement"), Bind::bound(&mut state.prompt))
++        .placeholder(tl!("Leave blank to remove")).width_chars(24).limit(1000usize).submits().show(ui).submitted;
++    let fill = Button::new(tl!("Fill")).show(ui).clicked() || submitted;
++    let label = state.provider.unwrap_or_else(|| tl!("Connect AI"));
++    if Button::new(label).show(ui).clicked() {
++        state.configure = true;
++    }
++    if fill && let Err(e) = crate::menus::invoke(app, ui.ctx(), COMMAND, json!({})) {
++        crate::notices::error(app, e);
++    }
++    true
++}
++
++impl PhotocraftApp {
++    pub fn fill_provider(&mut self, status: &str) {
++        let state = &mut self.jobs.fill;
++        state.available = !status.is_empty();
++        let provider = match status {
++            "chatgpt" => Some("ChatGPT"),
++            "openai" => Some("OpenAI"),
++            "gemini" => Some("Gemini"),
++            _ => None,
++        };
++        if state.provider != provider {
++            state.stop();
++            state.provider = provider;
++        }
++    }
++
++    pub fn take_fill_cancel(&mut self) -> bool {
++        std::mem::take(&mut self.jobs.fill.cancel)
++    }
++
++    pub fn take_fill_setup(&mut self) -> bool {
++        std::mem::take(&mut self.jobs.fill.configure)
++    }
++
++    pub fn take_fill_crop(&mut self) -> Option<(Crop, String)> {
++        let state = &mut self.jobs.fill;
++        let job = state.pending.as_ref()?;
++        if !job.current(&self.session) {
++            state.stop();
++            return None;
++        }
++        Some((state.crop.take()?, state.prompt.trim().to_owned()))
++    }
++
++    pub fn finish_fill(&mut self, status: &str, image: &[u8]) {
++        let Some(job) = self.jobs.fill.pending.take() else { return };
++        if !job.current(&self.session) || self.dialog_open() || self.live_stroke_busy() || self.ui.transform.is_some()
++            || self.ui.text_edit.is_some() || crate::canvas::tools::in_gesture(self) {
++            return;
++        }
++        let message = match status {
++            "done" => {
++                match job.apply(&mut self.session, image) {
++                    Ok(()) => self.jobs.fill.prompt.clear(),
++                    Err(e) => crate::notices::error(self, e.to_string()),
++                }
++                return;
++            }
++            "cancelled" => return,
++            "offline" => tl!("Check your internet connection and try again."),
++            "limit" => tl!("Your usage limit was reached. Try again later."),
++            "refused" => tl!("Try a different selection or description."),
++            "not_connected" | "not_allowed" => tl!("Connect AI again or use local fill."),
++            "too_large" => tl!("Select a smaller area or use local fill."),
++            "busy" => tl!("A fill is already in progress."),
++            _ => tl!("Couldn’t fill this selection. Try again."),
++        };
++        crate::notices::error(self, message.into());
++    }
++}
+diff --git a/crates/ui-egui/src/tools/place_action_bar.rs b/crates/ui-egui/src/tools/place_action_bar.rs
+index 027b7ed..1386f03 100644
+--- a/crates/ui-egui/src/tools/place_action_bar.rs
++++ b/crates/ui-egui/src/tools/place_action_bar.rs
+@@ -151,6 +151,10 @@ pub fn draw(app: &mut PhotocraftApp, ui: &mut egui::Ui, area: egui::Rect) {
+ ///
+ /// For an empty pixel layer, "Add from device" shows as a text button.
+ fn contents(app: &mut PhotocraftApp, ui: &mut egui::Ui, cx: &mut TaskBarCx<'_>, ctx: &egui::Context) {
++    if crate::selection_fill::controls(app, ui) {
++        cx.more_menu(ui);
++        return;
++    }
+     let target_layer = app.session.active().and_then(|s| s.active_layer);
+     let layer_param = if let Some(id) = target_layer { json!({"layer": id.0}) } else { json!({}) };
+ 
+diff --git a/apps/photocraft-web/src/web.rs b/apps/photocraft-web/src/web.rs
+index fe25657..ade28a0 100644
+--- a/apps/photocraft-web/src/web.rs
++++ b/apps/photocraft-web/src/web.rs
+@@ -456,4 +456,37 @@ impl WebShell {
+ }
+ 
++#[wasm_bindgen::prelude::wasm_bindgen]
++extern "C" {
++    #[wasm_bindgen(js_namespace = agentNative, js_name = fillProvider)]
++    fn fill_provider() -> String;
++    #[wasm_bindgen(js_namespace = agentNative, js_name = startFill)]
++    fn start_fill(image: &[u8], mask: &[u8], prompt: &str);
++    #[wasm_bindgen(js_namespace = agentNative, js_name = cancelFill)]
++    fn cancel_fill();
++    #[wasm_bindgen(js_namespace = agentNative, js_name = setupFill)]
++    fn setup_fill();
++    #[wasm_bindgen(js_namespace = agentNative, js_name = fillResult)]
++    fn fill_result() -> String;
++    #[wasm_bindgen(js_namespace = agentNative, js_name = takeFill)]
++    fn take_fill() -> Option<Vec<u8>>;
++}
++
++fn service_fill(app: &mut PhotocraftApp) {
++    app.fill_provider(&fill_provider());
++    if app.take_fill_cancel() {
++        cancel_fill();
++    }
++    if app.take_fill_setup() {
++        setup_fill();
++    }
++    if let Some((crop, prompt)) = app.take_fill_crop() {
++        start_fill(&crop.image, &crop.mask, &prompt);
++    }
++    let status = fill_result();
++    if !status.is_empty() {
++        app.finish_fill(&status, &take_fill().unwrap_or_default());
++    }
++}
++
+ impl eframe::App for WebShell {
+     fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
+@@ -508,4 +541,5 @@ impl eframe::App for WebShell {
+         self.app.logic_frame(ctx, frame);
+         self.save_presets(ctx);
++        service_fill(&mut self.app);
+     }
+ 
