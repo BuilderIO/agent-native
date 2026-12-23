@@ -1437,6 +1437,34 @@ describe("PromptPopover submit failure recovery", () => {
     },
   );
 
+  it.each([false, true])(
+    "restores typed text that matches the generated message (inline %s)",
+    async (inline) => {
+      const onSubmit = vi.fn().mockRejectedValue(new Error("network down"));
+      await renderPopover({ onSubmit, inline });
+      await act(async () => {
+        mockComposer.current?.onTextChange?.(ATTACHMENT_ONLY_MESSAGE);
+      });
+
+      await act(async () => {
+        await Promise.resolve(
+          mockComposer.current?.onSubmit(
+            ATTACHMENT_ONLY_MESSAGE,
+            [new File(["brief"], "brief.pdf", { type: "application/pdf" })],
+            [],
+            {},
+          ),
+        ).catch(() => {});
+      });
+
+      expect(
+        container
+          ?.querySelector('[data-testid="prompt-composer"]')
+          ?.getAttribute("data-initial-text"),
+      ).toBe(ATTACHMENT_ONLY_MESSAGE);
+    },
+  );
+
   it("does not surface a restore when onSubmit succeeds", async () => {
     const onSubmit = vi.fn().mockResolvedValue(undefined);
     await renderPopover({ onSubmit });

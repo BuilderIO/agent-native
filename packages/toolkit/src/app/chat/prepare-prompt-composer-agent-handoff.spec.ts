@@ -143,6 +143,33 @@ describe("prompt composer agent handoff", () => {
       read.mockRestore();
     }
   });
+  it.each(["", "application/octet-stream"])(
+    "sends an image of type %o as an image",
+    async (type) => {
+      const result = await preparePromptComposerAgentHandoff(
+        [
+          new File(["pixels"], "photo.PNG", { type }),
+          new File(["%PDF"], "brief.pdf", { type }),
+        ],
+        {},
+        "Upload failed",
+      );
+      expect(result.attachments).toEqual([
+        {
+          type: "image",
+          name: "photo.PNG",
+          contentType: "image/png",
+          data: "data:image/png;base64,cGl4ZWxz",
+        },
+        {
+          type: "file",
+          name: "brief.pdf",
+          contentType: "application/octet-stream",
+          data: expect.any(String),
+        },
+      ]);
+    },
+  );
   it("rejects unreadable descriptors rather than submitting without selected context", async () => {
     await expect(
       preparePromptComposerAgentHandoff(

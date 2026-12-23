@@ -32,6 +32,7 @@ import {
   useCallback,
   useRef,
   useMemo,
+  type SetStateAction,
 } from "react";
 import { flushSync } from "react-dom";
 import { useSearchParams } from "react-router";
@@ -233,7 +234,23 @@ export function useEditorGenerationAndAccess({
   const [generationChatTabId, setGenerationChatTabId] = useState<string | null>(
     null,
   );
-  const [generationIssue, setGenerationIssue] = useState<string | null>(null);
+  const [generationIssueState, setGenerationIssueState] = useState<{
+    message: string | null;
+    isNotice: boolean;
+  }>({ message: null, isNotice: false });
+  const generationIssue = generationIssueState.message;
+  const generationIssueIsNotice = generationIssueState.isNotice;
+  const setGenerationIssue = useCallback(
+    (next: SetStateAction<string | null>) =>
+      setGenerationIssueState((current) => {
+        const message =
+          typeof next === "function" ? next(current.message) : next;
+        return message === current.message && !current.isNotice
+          ? current
+          : { message, isNotice: false };
+      }),
+    [],
+  );
 
   useEffect(() => {
     if (!isSignedIn) return;
@@ -461,7 +478,10 @@ export function useEditorGenerationAndAccess({
             preservedForRetry && !mayHaveOnlyReplied
               ? t("designEditor.generationStoppedRetry")
               : t("designEditor.generationStoppedCheckAgent");
-          setGenerationIssue(issue);
+          setGenerationIssueState({
+            message: issue,
+            isNotice: mayHaveOnlyReplied,
+          });
           if (preservedForRetry && !mayHaveOnlyReplied) {
             const retryToastId = toast.add({
               type: "error",
@@ -1934,6 +1954,7 @@ export function useEditorGenerationAndAccess({
     setHasPendingGeneration,
     setGenerationChatTabId,
     generationIssue,
+    generationIssueIsNotice,
     setGenerationIssue,
     retryablePrompt,
     setRetryablePrompt,

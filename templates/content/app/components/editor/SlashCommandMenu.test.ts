@@ -311,12 +311,40 @@ describe("generate command affordances", () => {
   });
 
   // oracle-change: the SlashCommandMenu.tsx grep became the rendered Generate prompt below, which reaches the command by its title; the removed Space shortcut guarded nothing a writer can use
-  it("sends an attachment-only prompt from the Generate popover", async () => {
+  it.each([
+    {
+      kind: "document",
+      prompt: ATTACHMENT_ONLY_MESSAGE,
+      file: new File(["%PDF-1.7"], "brief.pdf", { type: "application/pdf" }),
+      attachment: {
+        type: "file",
+        name: "brief.pdf",
+        contentType: "application/pdf",
+        data: "data:application/pdf;base64,JVBERi0xLjc=",
+      },
+      contextIncludes: [
+        "Only if the attached text is a task",
+        "leave the document unchanged",
+      ],
+      contextExcludes: "update-document --id doc-1",
+    },
+    {
+      kind: "image",
+      prompt: "",
+      file: new File(["pixels"], "chart.png", { type: "image/png" }),
+      attachment: {
+        type: "image",
+        name: "chart.png",
+        contentType: "image/png",
+        data: "data:image/png;base64,cGl4ZWxz",
+      },
+      contextIncludes: ["update-document --id doc-1"],
+      contextExcludes: "leave the document unchanged",
+    },
+  ])("sends a $kind-only prompt from the Generate popover", async (sent) => {
     agentChat.send.mockClear();
-    agentChat.composerPrompt = "";
-    agentChat.composerFiles = [
-      new File(["%PDF-1.7"], "brief.pdf", { type: "application/pdf" }),
-    ];
+    agentChat.composerPrompt = sent.prompt;
+    agentChat.composerFiles = [sent.file];
     const container = document.createElement("div");
     document.body.appendChild(container);
     const root = createRoot(container);
@@ -385,21 +413,13 @@ describe("generate command affordances", () => {
       });
       expect(agentChat.send.mock.calls[0]?.[0]).toMatchObject({
         message: ATTACHMENT_ONLY_MESSAGE,
-        attachments: [
-          {
-            type: "file",
-            name: "brief.pdf",
-            contentType: "application/pdf",
-            data: "data:application/pdf;base64,JVBERi0xLjc=",
-          },
-        ],
+        attachments: [sent.attachment],
         submit: true,
       });
       const context = agentChat.send.mock.calls[0]?.[0].context;
       expect(context).toContain("doc-1");
-      expect(context).toContain("Only if the attached text is a task");
-      expect(context).toContain("leave the document unchanged");
-      expect(context).not.toContain("update-document --id doc-1");
+      for (const text of sent.contextIncludes) expect(context).toContain(text);
+      expect(context).not.toContain(sent.contextExcludes);
       agentChat.composerPrompt = "  outline the launch  ";
       agentChat.composerFiles = [];
     } finally {

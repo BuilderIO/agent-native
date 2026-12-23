@@ -131,14 +131,13 @@ export function renderEditorCanvasArea({
     generating,
     pendingGenerationActive,
     generationIssue,
+    generationIssueIsNotice,
     retryablePrompt,
     handleRetryGeneration,
     designAccessRole,
     pinMode,
     canCommentDesign,
   } = editorGenerationAndAccess;
-  const generationIssueIsNotice =
-    generationIssue === t("designEditor.generationStoppedCheckAgent");
   const { layoutGrids, localhostPreviewTokenQuery, liveScreenSnapshotsById } =
     editorFilesAndSaving;
   const {

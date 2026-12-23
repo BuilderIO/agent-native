@@ -78,7 +78,7 @@ export function NewDashboardDialog({
       const result = await sendToAgentChatAndConfirm({
         ...handoff,
         message,
-        context: isAttachmentOnlyMessage(message)
+        context: isAttachmentOnlyMessage(trimmed)
           ? ATTACHMENT_ONLY_DASHBOARD_CONTEXT
           : DASHBOARD_CONTEXT,
         submit: true,
@@ -97,7 +97,7 @@ export function NewDashboardDialog({
       engine: options.engine,
       effort: options.effort,
       message,
-      context: isAttachmentOnlyMessage(message)
+      context: isAttachmentOnlyMessage(trimmed)
         ? ATTACHMENT_ONLY_DASHBOARD_CONTEXT
         : DASHBOARD_CONTEXT,
       submit: true,

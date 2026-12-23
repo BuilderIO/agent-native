@@ -46,6 +46,7 @@ import { IMAGE_ATTACHMENT_ACCEPT } from "./attachment-accept.js";
 import {
   CHAT_DOCUMENT_ATTACHMENT_ACCEPT,
   PROMPT_DOCUMENT_ATTACHMENT_ACCEPT,
+  rasterImageContentType,
   TextAttachmentAdapter,
 } from "./attachment-accept.js";
 import { ComposerNotice } from "./composer-notice.js";
@@ -465,13 +466,6 @@ export function createChatAttachmentAdapter(
   ]);
 }
 
-function isImageAttachmentFile(file: File): boolean {
-  const type = file.type.split(";", 1)[0]?.trim().toLowerCase() ?? "";
-  if (type.startsWith("image/svg")) return false;
-  if (type.startsWith("image/")) return true;
-  return /\.(?:avif|bmp|gif|jpe?g|png|tiff?|webp)$/i.test(file.name);
-}
-
 function isInlineableTextFile(file: File): boolean {
   if (file.type.startsWith("text/")) return true;
   if (
@@ -575,7 +569,7 @@ export async function buildPromptComposerSubmission(options: {
     options.inlineTextAttachments === false &&
     !rawText.trim() &&
     !pastedTextBlocks.some((block) => block.trim()) &&
-    files.some((file) => !isImageAttachmentFile(file));
+    files.some((file) => rasterImageContentType(file) === null);
 
   return {
     text: attachmentOnlyText

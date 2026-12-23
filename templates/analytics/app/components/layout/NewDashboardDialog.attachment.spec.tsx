@@ -6,6 +6,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 const send = vi.hoisted(() => vi.fn());
+const submission = vi.hoisted(() => ({ text: "", files: [] as File[] }));
 
 vi.mock("@agent-native/toolkit/app/chat/composer/index", () => ({
   PromptComposer: ({
@@ -23,18 +24,7 @@ vi.mock("@agent-native/toolkit/app/chat/composer/index", () => ({
     <button
       type="button"
       data-inline-text-attachments={String(inlineTextAttachments)}
-      onClick={() =>
-        void onSubmit(
-          "",
-          [
-            new File(["%PDF-1.7"], "brief.pdf", {
-              type: "application/pdf",
-            }),
-          ],
-          [],
-          {},
-        )
-      }
+      onClick={() => void onSubmit(submission.text, submission.files, [], {})}
     >
       submit
     </button>
@@ -80,7 +70,9 @@ afterEach(() => {
   container.remove();
 });
 
-it("sends an attachment-only document prompt as a file", async () => {
+async function submitFiles(text: string, files: File[]) {
+  submission.text = text;
+  submission.files = files;
   await act(async () => {
     root.render(<NewDashboardDialog />);
   });
@@ -91,6 +83,13 @@ it("sends an attachment-only document prompt as a file", async () => {
     submit?.click();
     await vi.waitFor(() => expect(send).toHaveBeenCalledOnce());
   });
+  return submit;
+}
+
+it("sends an attachment-only document prompt as a file", async () => {
+  const submit = await submitFiles(ATTACHMENT_ONLY_MESSAGE, [
+    new File(["%PDF-1.7"], "brief.pdf", { type: "application/pdf" }),
+  ]);
 
   expect(submit?.dataset.inlineTextAttachments).toBe("false");
   expect(send).toHaveBeenCalledWith(
@@ -110,4 +109,18 @@ it("sends an attachment-only document prompt as a file", async () => {
       submit: true,
     }),
   );
+});
+
+it("builds a dashboard from an image with no typed text", async () => {
+  await submitFiles("", [
+    new File(["pixels"], "chart.png", { type: "image/png" }),
+  ]);
+
+  const message = send.mock.calls[0]?.[0];
+  expect(message).toMatchObject({
+    message: ATTACHMENT_ONLY_MESSAGE,
+    attachments: [{ type: "image", name: "chart.png" }],
+  });
+  expect(message.context).toContain("create a new analytics dashboard");
+  expect(message.context).not.toContain("do not create or update");
 });

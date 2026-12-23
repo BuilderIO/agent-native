@@ -1106,7 +1106,7 @@ export function SlashCommandMenu({
       const content = (
         editor.storage as unknown as { markdown: { getMarkdown: () => string } }
       ).markdown.getMarkdown();
-      const attachmentOnly = isAttachmentOnlyMessage(message);
+      const attachmentOnly = isAttachmentOnlyMessage(trimmed);
       const allowed = runGeneratePromptIfAllowed(suggestingRef.current, () => {
         setGenerateOpen(false);
         send({

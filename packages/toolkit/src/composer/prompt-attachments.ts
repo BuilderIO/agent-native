@@ -18,6 +18,7 @@ export interface AgentPromptAttachment {
 
 export function escapePromptAttachmentAttribute(value: string): string {
   return value
+    .replace(/[\p{Cc}\u2028\u2029]+/gu, " ")
     .replace(/&/g, "&amp;")
     .replace(/"/g, "&quot;")
     .replace(/</g, "&lt;")

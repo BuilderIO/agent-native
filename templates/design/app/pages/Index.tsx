@@ -1050,10 +1050,10 @@ export default function Index() {
         sendToDesignAgentChat({
           message,
           images,
-          model: options.model,
-          engine: options.engine,
-          effort: options.effort,
-          references: options.references,
+          ...(options.model ? { model: options.model } : {}),
+          ...(options.engine ? { engine: options.engine } : {}),
+          ...(options.effort ? { effort: options.effort } : {}),
+          ...(options.references ? { references: options.references } : {}),
           context: [
             "The user chose to build a full app from the attached context.",
             formatComposerContext(options.contextItems),

@@ -1,4 +1,7 @@
-import { formatUploadedTextFile } from "@agent-native/toolkit/composer";
+import {
+  escapePromptAttachmentAttribute,
+  formatUploadedTextFile,
+} from "@agent-native/toolkit/composer";
 import type { TweakDefinition } from "@shared/api";
 import {
   requestedCanvasDeviceVariants,
@@ -43,7 +46,7 @@ export function formatUploadedFileContext(files: UploadedFile[]): string {
   let remainingChars = MAX_TOTAL_EXTRACTED_TEXT_CHARS;
   files.forEach((file, index) => {
     lines.push(
-      `${index + 1}. ${file.originalName} (${file.type}, ${(file.size / 1024).toFixed(1)}KB) at path: ${file.path}`,
+      `${index + 1}. ${escapePromptAttachmentAttribute(file.originalName)} (${escapePromptAttachmentAttribute(file.type)}, ${(file.size / 1024).toFixed(1)}KB) at path: ${file.path}`,
     );
     const extracted = file.textContent?.trim() ?? "";
     const text = extracted.slice(0, remainingChars);

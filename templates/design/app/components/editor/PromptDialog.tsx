@@ -532,7 +532,7 @@ export default function PromptPopover({
       if (submittingRef.current) return;
       const recoveryText =
         text === ATTACHMENT_ONLY_MESSAGE && files.length > 0
-          ? ""
+          ? (draftTextRef.current ?? "")
           : inline
             ? (draftTextRef.current ?? text)
             : text;

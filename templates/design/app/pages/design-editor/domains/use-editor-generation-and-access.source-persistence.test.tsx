@@ -1053,6 +1053,7 @@ describe("a generation run that completes with nothing saved", () => {
     expect(access().generationIssue).toBe(
       "designEditor.generationStoppedCheckAgent",
     );
+    expect(access().generationIssueIsNotice).toBe(true);
     expect(access().retryablePrompt).toMatchObject({
       prompt: "",
       files: [SPEC_FILE],
@@ -1078,6 +1079,26 @@ describe("a generation run that completes with nothing saved", () => {
       prompt: "Make a pricing page",
     });
     expect(mocks.toast.error).toHaveBeenCalledTimes(1);
+  });
+
+  it("reports a failure without a retry as an error, not a notice", async () => {
+    const access = await complete({
+      prompt: "",
+      files: [
+        {
+          ...SPEC_FILE,
+          originalName: "photo.png",
+          filename: "photo.png",
+          type: "image/png",
+        },
+      ],
+    });
+
+    expect(access().generationIssue).toBe(
+      "designEditor.generationStoppedCheckAgent",
+    );
+    expect(access().retryablePrompt).toBeNull();
+    expect(access().generationIssueIsNotice).toBe(false);
   });
 
   it("still reports an attachment-only turn whose output could not be checked", async () => {

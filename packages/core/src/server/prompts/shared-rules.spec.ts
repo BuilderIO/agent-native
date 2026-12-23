@@ -175,3 +175,10 @@ describe("shared framework prompt rules", () => {
     expect(rule).toContain("update-extension");
   });
 });
+
+it("applies the attachment-only rule to a message that is only inlined file blocks", () => {
+  expect(ATTACHMENT_ONLY_TURN_RULE).toContain(
+    "or nothing but `<uploaded-text-file>` blocks",
+  );
+  expect(ATTACHMENT_ONLY_TURN_RULE_COMPACT).toContain("or no text, with only");
+});

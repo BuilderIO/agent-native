@@ -11,14 +11,15 @@ export function isAttachmentOnlyMessage(
   if (!message) return false;
   const trimmed = message.trim();
   if (trimmed === ATTACHMENT_ONLY_MESSAGE) return true;
-  if (!trimmed.startsWith(ATTACHMENT_ONLY_MESSAGE)) return false;
 
-  let remaining = trimmed.slice(ATTACHMENT_ONLY_MESSAGE.length).trimStart();
+  let remaining = trimmed.startsWith(ATTACHMENT_ONLY_MESSAGE)
+    ? trimmed.slice(ATTACHMENT_ONLY_MESSAGE.length).trimStart()
+    : trimmed;
   let foundBlock = false;
   while (remaining) {
-    const opening = /^<uploaded-text-file\b([^>]*)>/.exec(remaining);
+    const opening = /^<uploaded-text-file\b[^>]*>/.exec(remaining);
     if (!opening) return false;
-    const boundary = /(?:^|\s)boundary="([^"]+)"/.exec(opening[1])?.[1];
+    const boundary = /\sboundary="([^"]+)"/.exec(opening[0])?.[1];
     const closing = boundary
       ? `</uploaded-text-file boundary="${boundary}">`
       : "</uploaded-text-file>";

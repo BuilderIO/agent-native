@@ -21,6 +21,13 @@ describe("isAttachmentOnlyMessage", () => {
     ).toBe(true);
   });
 
+  it("recognizes a message made only of uploaded text blocks", () => {
+    const block = `<uploaded-text-file name="notes.txt">brief</uploaded-text-file>`;
+    expect(isAttachmentOnlyMessage(`${block}\n\n${block}`)).toBe(true);
+    expect(isAttachmentOnlyMessage(`Do this\n\n${block}`)).toBe(false);
+    expect(isAttachmentOnlyMessage(`${block}\n\nDo this`)).toBe(false);
+  });
+
   it("requires the rest of the message to be complete attachment blocks", () => {
     expect(
       isAttachmentOnlyMessage(
