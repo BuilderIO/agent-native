@@ -55,7 +55,7 @@ export const superProductivity: AppGuide = {
     "Super Productivity adds a timer, a daily plan and free reminders. You give up Todoist’s effortless syncing and shared projects.",
   compatibility: {
     heading: "Can you bring your Todoist tasks into Super Productivity?",
-    body: "Yes, with an importer made for Todoist. It connects to your Todoist account with a key you copy from Todoist’s settings, so a CSV file won’t work. Treat that key like a password. **Projects, tasks, labels and due dates come across, and most repeating tasks written in English keep repeating.** Sections, reminders, attached files, finished tasks and labels on subtasks stay behind. Priorities come across only if you choose how. Super Productivity shows you what it found before adding anything. We haven’t moved a real account, so check a project or two before you cancel Todoist.",
+    body: "Yes. The importer connects to your account with a key you copy from Todoist’s settings. Treat that key like a password. The importer can’t read CSV files. **Projects, tasks, labels and due dates come across, and most repeating tasks written in English keep repeating.** Sections, reminders, attached files, finished tasks and labels on subtasks stay behind. Priorities come across only if you choose how. Super Productivity shows you what it found before adding anything. We haven’t moved a real account, so check a project or two before you cancel Todoist.",
     evidence: {
       label: "What Super Productivity imports from Todoist",
       href: "https://super-productivity.com/docs/how-to/import-from-todoist/",

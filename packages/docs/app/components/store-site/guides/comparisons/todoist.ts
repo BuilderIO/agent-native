@@ -300,7 +300,7 @@ export const todoist: GuideData = {
     ],
     [
       "Can I move my tasks out of Todoist?",
-      "Yes. Super Productivity and Vikunja both import them directly. Super Productivity connects to your Todoist account with a key you copy from Todoist, so a CSV file won’t work there. You can still save each project as a CSV file to keep as a copy.",
+      "Yes. Super Productivity and Vikunja both import them directly. Super Productivity needs a key from Todoist’s settings. Its importer can’t read CSV files, but you can save each project as a CSV file for your records.",
       "How to switch from Todoist to Super Productivity",
       "https://super-productivity.com/compare/todoist-vs-super-productivity/",
     ],
