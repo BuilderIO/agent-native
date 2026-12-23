@@ -98,7 +98,7 @@ export const pitchAlternatives: AlternativesGuide = {
         good: [
           "**Keep your own copies.** The terminal version saves the deck as a folder of files. You can keep earlier drafts and publish the one you like on your own site.",
           "**You can ask for several edits at once.** Open Slide’s documentation says that in the terminal version you can pin notes to slides and have your agent work through them together.",
-          "**There’s no paid plan.** Google Fonts, video, PDFs without a watermark and PowerPoint export are all included. Users report that PowerPoint exports lose animations and leave tables hard to edit.",
+          "**There’s no paid plan.** Google Fonts, video, PDFs without a watermark and PowerPoint export are all included. One user reports that PowerPoint exports lose animations, and another says tables are hard to edit.",
         ],
         bad: [
           "**Plan to rebuild old talks.** We found no PowerPoint importer in Open Slide’s 2.6.0 source code. That matters even if your Pitch plan lets you export PowerPoint files.",

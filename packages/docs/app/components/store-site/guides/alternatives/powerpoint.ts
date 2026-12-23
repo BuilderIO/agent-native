@@ -220,7 +220,7 @@ export const powerpointAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Keep your old decks handy.** We found no PowerPoint importer in Open Slide’s 2.6.0 source code. We dropped one PowerPoint file on Home and into an open deck. Chrome downloaded an identical copy each time. No slides were added.",
-          "**Leave time for edits after export.** Users report lost animations and tables that are hard to edit.",
+          "**Leave time for edits after export.** One user reports lost animations, and another says tables are hard to edit.",
           "**Check every page yourself.** In the terminal version, your agent needs a browser tool to check its slides. Without one, text can run past the edge and nobody notices until you present.",
         ],
         quotes: [
