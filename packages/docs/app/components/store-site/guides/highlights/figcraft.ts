@@ -10,10 +10,4 @@ export const figcraftHighlights: ReviewQuote[] = [
     source: "XDA Developers, 2026",
     url: "https://www.xda-developers.com/ditched-figma-for-free-open-source-clone/",
   },
-  {
-    kind: "bad",
-    text: "The importer ignores an instance’s own size and its children’s geometry and takes the main component’s.",
-    source: "Guillaume Ojardias, 2026",
-    url: "https://guillaume.ojardias.info/en/blog/transfer-design-penpot-figcraft-mcp/",
-  },
 ];
