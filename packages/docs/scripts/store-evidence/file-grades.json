@@ -167,10 +167,10 @@
     "total": 12,
     "passed": {},
     "counts": {
-      "WordCraft": "9 of 12 documents from GOV.UK came back right in Word after one small edit. A script made the edit in WordCraft’s web edition. In one document that didn’t come back right, a table lost its black shading, so white headings came back black on white. In WordCraft itself, 5 of the 12 originals looked the way they do in Word. An app needs 20 different files for a letter, so we show only the count.",
-      "LibreOffice Writer": "3 of 12 documents from GOV.UK came back right in Word after one small edit. A script made the edit in Writer without opening a window. In one document that didn’t come back right, the footnotes started at 8 instead of 1. We haven’t checked how the originals look in Writer itself. An app needs 20 different files for a letter, so we show only the count.",
-      "ONLYOFFICE Document Editor": "9 of 12 documents from GOV.UK came back right in Word after one small edit. A script made the edit in ONLYOFFICE’s own window. In one document that didn’t come back right, words were newly hyphenated throughout the text. We haven’t checked how the originals look in ONLYOFFICE itself. An app needs 20 different files for a letter, so we show only the count.",
-      "GenOffice Docs": "11 of 12 documents from GOV.UK came back right in Word after one small edit. A script made the edit with GenOffice’s command-line tool. In the twelfth document, our edit inside a text box was never made. We haven’t checked how the originals look in GenOffice itself. An app needs 20 different files for a letter, so we show only the count."
+      "WordCraft": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in WordCraft’s web edition. In one that didn’t, a table lost its black shading, so white headings came back black on white. In WordCraft itself, 5 of the 12 originals looked the way they do in Word.",
+      "LibreOffice Writer": "3 of 12 GOV.UK documents came back right in Word after a script made one small edit without opening Writer’s window. In one that didn’t, the footnotes started at 8 instead of 1. We haven’t checked how the originals look in Writer itself.",
+      "ONLYOFFICE Document Editor": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in ONLYOFFICE’s own window. In one that didn’t, words were newly hyphenated throughout the text. We haven’t checked how the originals look in ONLYOFFICE itself.",
+      "GenOffice Docs": "11 of 12 GOV.UK documents came back right in Word after a script made one small edit with GenOffice’s command-line tool. In the twelfth, our edit inside a text box was never made. We haven’t checked how the originals look in GenOffice itself."
     }
   }
 }
