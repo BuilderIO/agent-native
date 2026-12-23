@@ -909,6 +909,9 @@ export function buildAlternativesPages(
                 ...choice.sources.map((s) => "- " + link(s.label, s.url)),
               ]
             : []),
+          ...(slug && results.length && guideData(slug)?.method
+            ? ["## " + reviewCopy.methodology, "", guideData(slug)?.method, ""]
+            : []),
           ...(words?.credits
             ? [
                 "## Credits",
