@@ -4,7 +4,7 @@ import type { GuideData } from "./types";
 export const finder: GuideData = {
   slug: "finder",
   gridIntro:
-    "Both cover everyday work: tabs, previews, columns, tags and renaming. **RustyFiles is better for handling a lot of files at once. Finder is better connected to iCloud and the rest of your Mac.**",
+    "Both cover everyday work: tabs, previews, tags and renaming. **RustyFiles is better for handling a lot of files at once. Finder is better connected to iCloud and the rest of your Mac.**",
   grid: {
     apps: ["Finder", "RustyFiles"],
     rows: [
@@ -31,10 +31,10 @@ export const finder: GuideData = {
         id: "make-and-open-zip-files",
         name: "Make and open ZIP files",
         values: ["verified", "partial"],
-        note: "RustyFiles: Linked files can be left out.",
+        note: "RustyFiles: It leaves linked files out of the ZIPs it makes.",
         sources: [
           "https://support.apple.com/guide/mac-help/mchlp2528/mac",
-          "https://github.com/gelenmedya/rustyfiles/issues/4021",
+          "https://github.com/gelenmedya/rustyfiles/blob/v1.3.0/crates/rf-archive/src/lib.rs#L1828",
         ],
         tested: [1],
       },
@@ -42,20 +42,20 @@ export const finder: GuideData = {
         id: "smart-folders",
         name: "Smart Folders",
         values: ["verified", "partial"],
-        note: "RustyFiles: It opens them but can’t make them.",
+        note: "RustyFiles: It opens Smart Folders you create in Finder.",
         sources: [
           "https://support.apple.com/guide/mac-help/mchlp2804/mac",
-          "https://github.com/gelenmedya/rustyfiles/blob/v1.3.3/macos/Sources/RustyFiles/Finderlike.swift",
+          "https://github.com/gelenmedya/rustyfiles/blob/v1.3.0/macos/Sources/RustyFiles/Finderlike.swift",
         ],
       },
       {
         id: "see-whats-filling-your-disk",
         name: "See what’s filling your disk",
-        values: ["partial", "verified"],
-        note: "Finder: It can show folder sizes.",
+        values: ["unknown", "verified"],
+        note: "Finder: We couldn’t confirm it yet.",
         sources: [
-          "https://support.apple.com/guide/mac-help/get-file-folder-and-disk-information-on-mac-mchlp1774/mac",
-          "https://github.com/gelenmedya/rustyfiles/blob/v1.3.3/macos/Sources/RustyFiles/DiskUsage.swift",
+          "",
+          "https://github.com/gelenmedya/rustyfiles/blob/v1.3.0/macos/Sources/RustyFiles/DiskUsage.swift",
         ],
         tested: [1],
       },
@@ -73,12 +73,9 @@ export const finder: GuideData = {
       {
         id: "run-the-desktop-and-its-icons",
         name: "Run the desktop and its icons",
-        values: ["verified", "missing"],
-        note: "RustyFiles: Finder keeps doing that.",
-        sources: [
-          "https://support.apple.com/guide/mac-help/ways-to-organize-files-on-your-mac-desktop-mh35951/mac",
-          "https://github.com/gelenmedya/rustyfiles#readme",
-        ],
+        values: ["unknown", "missing"],
+        note: "RustyFiles: Only its Windows version can.",
+        sources: ["", "https://github.com/gelenmedya/rustyfiles#readme"],
       },
       {
         id: "folder-tabs",
@@ -93,11 +90,11 @@ export const finder: GuideData = {
       {
         id: "airdrop",
         name: "AirDrop",
-        values: ["verified", "verified"],
-        note: "RustyFiles: Right-click, then Send with Ferry.",
+        values: ["verified", "partial"],
+        note: "RustyFiles: Our Store copy has nearby sharing switched off. The maker’s own Mac download has AirDrop.",
         sources: [
           "https://support.apple.com/guide/mac-help/mh35868/mac",
-          "https://github.com/gelenmedya/rustyfiles/blob/v1.3.3/macos/Sources/RustyFiles/StatusCenter.swift",
+          "https://github.com/BuilderIO/agent-native/blob/main/mods/rustyfiles/README.md",
         ],
       },
       {
@@ -113,11 +110,8 @@ export const finder: GuideData = {
       {
         id: "columns",
         name: "Columns",
-        values: ["verified", "verified"],
-        sources: [
-          "https://support.apple.com/guide/mac-help/mchldaafb302/mac",
-          "https://github.com/gelenmedya/rustyfiles#readme",
-        ],
+        values: ["unknown", "verified"],
+        sources: ["", "https://github.com/gelenmedya/rustyfiles#readme"],
         note: "",
       },
       {
@@ -127,7 +121,7 @@ export const finder: GuideData = {
         note: "RustyFiles: and it warns you about clashes.",
         sources: [
           "https://support.apple.com/guide/mac-help/mchlp1144/mac",
-          "https://github.com/gelenmedya/rustyfiles/blob/v1.3.3/macos/Sources/RustyFiles/BulkRename.swift",
+          "https://github.com/gelenmedya/rustyfiles/blob/v1.3.0/macos/Sources/RustyFiles/BulkRename.swift",
         ],
       },
       {
@@ -136,19 +130,16 @@ export const finder: GuideData = {
         values: ["verified", "verified"],
         note: "RustyFiles: It uses the same ones.",
         sources: [
-          "https://support.apple.com/guide/mac-help/tag-files-and-folders-mchlp15236/mac",
+          "https://support.apple.com/guide/mac-help/organize-your-files-in-the-finder-mchle9f0a1b2/mac",
           "https://github.com/gelenmedya/rustyfiles#readme",
         ],
       },
       {
         id: "connect-to-a-server",
         name: "Connect to a server",
-        values: ["verified", "verified"],
-        sources: [
-          "https://support.apple.com/guide/mac-help/connect-mac-shared-computers-servers-mchlp1140/mac",
-          "https://github.com/gelenmedya/rustyfiles#readme",
-        ],
-        note: "",
+        values: ["unknown", "verified"],
+        sources: ["", "https://github.com/gelenmedya/rustyfiles#readme"],
+        note: "Finder: We couldn’t confirm it yet.",
       },
     ],
   },
@@ -187,9 +178,14 @@ export const finder: GuideData = {
       takeaway: "It’s too early to say.",
       quotes: [
         {
-          text: "didn’t work at all",
-          source: "GitHub, 2026",
-          href: "https://github.com/gelenmedya/rustyfiles/issues/4706",
+          text: "I opened one of my photo folders, and the thumbnails appeared almost instantly as I scrolled through the large collection.",
+          source: "How-To Geek, 2026, on Windows",
+          href: "https://www.howtogeek.com/windows-file-explorer-boring-switching-to-free-open-source-file-manager/",
+        },
+        {
+          text: "Initiating a drag operation on files or folders intermittently fails.",
+          source: "GitHub, 2026, on Windows 11",
+          href: "https://github.com/gelenmedya/rustyfiles/issues/1067",
         },
       ],
     },
@@ -197,7 +193,7 @@ export const finder: GuideData = {
   questions: [
     [
       "Can I trust it with my files?",
-      "Finder has decades behind it, and it’s the safe choice for anything you can’t replace.\n\nRustyFiles deserves more care. **Use it to look, sort and rename, and check the result after a big copy or a ZIP.** Keep a backup, as you should with any file manager. When you move something important, count the files at the other end before you delete the first copy.\n\nDownload it only from the Store, from rustyfiles.com or from its GitHub page. Its maker warns that a lookalike site, rustyfiles.org, hands out a copy with a hidden cryptocurrency miner.",
+      "Finder has decades behind it.\n\nRustyFiles deserves more care. **Use it to look, sort and rename, and check the result after a big copy or a ZIP.** Keep a backup, as you should with any file manager. When you move something important, count the files at the other end before you delete the first copy.\n\nDownload it only from the Store, from rustyfiles.com or from its GitHub page. Its maker warns that a lookalike site, rustyfiles.org, hands out a copy with a hidden cryptocurrency miner.",
       "RustyFiles’ source and releases",
       "https://github.com/gelenmedya/rustyfiles",
     ],
@@ -209,7 +205,7 @@ export const finder: GuideData = {
     ],
     [
       "Will RustyFiles replace Finder?",
-      "Not completely. Finder keeps running your desktop. RustyFiles opens in its own window beside it.",
+      "Not completely. RustyFiles opens in its own window beside Finder, and its version of the desktop is only on Windows for now.",
       "RustyFiles’ documentation",
       "https://github.com/gelenmedya/rustyfiles#readme",
     ],
@@ -220,12 +216,6 @@ export const finder: GuideData = {
       "https://github.com/gelenmedya/rustyfiles#readme",
     ],
     [
-      "Can I cut and paste files?",
-      "Yes, but Finder does it its own way. Copy with Command-C, then press Option-Command-V to move the file. In RustyFiles it’s Command-X, then Command-V. Return renames a file in Finder and opens it in RustyFiles. Finder opens with Command-O. In both, Command-Delete moves a file to the Trash, and Shift-Command-Period shows hidden files. A keyboard’s separate forward Delete key also works by itself in RustyFiles.",
-      "Apple’s list of Mac keyboard shortcuts",
-      "https://support.apple.com/102650",
-    ],
-    [
       "Can I look inside a ZIP before unpacking it?",
       "Yes, in RustyFiles. Double-click the ZIP and browse it like a folder, then copy out only what you need.",
       "RustyFiles’ documentation",
@@ -233,9 +223,9 @@ export const finder: GuideData = {
     ],
     [
       "Can I use AirDrop from RustyFiles?",
-      "Yes. Right-click the file, choose Send with Ferry, then AirDrop.",
-      "RustyFiles’ source",
-      "https://github.com/gelenmedya/rustyfiles/blob/v1.3.3/macos/Sources/RustyFiles/StatusCenter.swift",
+      "Not from the copy in our Store, which has nearby sharing switched off. In the maker’s own Mac download, we saw AirDrop under Send with Ferry when you right-click a file. We didn’t send a file with it.",
+      "How our Store copy is set up",
+      "https://github.com/BuilderIO/agent-native/blob/main/mods/rustyfiles/README.md",
     ],
     [
       "Does RustyFiles work on older Macs?",
@@ -245,7 +235,7 @@ export const finder: GuideData = {
     ],
   ],
   takeaway:
-    "Stay with Finder if it does what you need, you live in iCloud, or your Mac runs anything older than macOS 26.\n\nAdd RustyFiles if you sort photos, deliver projects or often work between two folders. **Add it, don’t switch to it.** Keep Finder for anything that can’t go wrong until RustyFiles is out of beta.\n\nLook at ForkLift if you want two panes from a longer-established Mac app and don’t mind paying. It isn’t in our Store and we haven’t graded it.",
+    "Stay with Finder if it does what you need, you live in iCloud, or your Mac runs anything older than macOS 26.\n\nAdd RustyFiles if you sort photos, deliver projects or often work between two folders. **Add it, don’t switch to it.** Keep a backup and check copies before deleting originals.\n\nLook at ForkLift if you want two panes from a longer-established Mac app and don’t mind paying. It isn’t in our Store and we haven’t graded it.",
   method:
-    "Last updated December 2026. Finder answers come from Apple’s Mac User Guide and well-known Finder behavior. We didn’t open Finder for this page. RustyFiles answers come from using version 1.3.3 on a Mac (the Store installs 1.3.0), and from its documentation, public source and open bug reports. A grade needs at least 40 reports in total, and bug reports don’t count. Reports include older versions. Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed. RustyFiles first came out in November 2026, so it has no full month to count yet. Finder’s pictures are Apple’s own, from its Mac User Guide for macOS 27. The photographs in RustyFiles’ pictures are NASA’s.\n\nCompatibility. Doesn’t apply. Both apps show the same files on your Mac, so there’s nothing to convert.",
+    "Last updated December 2026. We used Apple’s guide and support pages for Finder’s features. We couldn’t verify folder sizes, desktop icons, column view or connections to a server. That left too few answers to grade Finder’s features, so we removed that grade. The comments about column view come from Mac users. RustyFiles answers come from its documentation, public source and open bug reports, and from using version 1.3.3 on a Mac. The Store installs 1.3.0. We checked its code and documentation for the features in the table. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as its public code shows. The Store’s 1.3.0 has the same code. The open bug report about ZIPs and skipped files is issue 4021 on RustyFiles’ GitHub page. A grade needs at least 40 reports in total, and bug reports don’t count. Reports include older versions. Finder’s picture comes from an earlier folder copy test in Finder 26.4. The photographs in RustyFiles’ pictures are NASA’s.",
 };
