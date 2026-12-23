@@ -127,10 +127,10 @@ index c31ba4c..60e3a0e 100644
  mod slots;
 diff --git a/crates/engine-core/src/selection_fill.rs b/crates/engine-core/src/selection_fill.rs
 new file mode 100644
-index 0000000..0dc96c4
+index 0000000..479fba3
 --- /dev/null
 +++ b/crates/engine-core/src/selection_fill.rs
-@@ -0,0 +1,189 @@
+@@ -0,0 +1,194 @@
 +//! Selection fill for the web editor. Adapted from nickallain's PhotoCraft
 +//! #6209 (profile transforms, resampling and bounded decoding), MIT OR Apache-2.0.
 +//! See also #41 and ArchersIntel's #6054. Only the interactive shell starts a
@@ -257,6 +257,11 @@ index 0000000..0dc96c4
 +        if area.width().max(area.height()) > MAX_SIDE {
 +            return Err(other("Select a smaller area or use local fill."));
 +        }
++        // The canvas can clip the expanded context to a narrow strip. Avoid
++        // spending a generation on a shape outside the supported 2:1 range.
++        if area.width().max(area.height()) > 2 * area.width().min(area.height()) + 1 {
++            return Err(other("This area is too long and narrow. Select a shorter section or use local fill."));
++        }
 +        let selection = doc.selection.as_ref().ok_or_else(|| other("Select an area first."))?;
 +        let mut mask = blend(selection, area);
 +        let coverage = mask.surface.try_to_interleaved(area).map_err(other)?;
@@ -322,10 +327,10 @@ index 0000000..0dc96c4
 +mod tests;
 diff --git a/crates/engine-core/src/selection_fill/tests.rs b/crates/engine-core/src/selection_fill/tests.rs
 new file mode 100644
-index 0000000..276f9e0
+index 0000000..d2aeea7
 --- /dev/null
 +++ b/crates/engine-core/src/selection_fill/tests.rs
-@@ -0,0 +1,72 @@
+@@ -0,0 +1,86 @@
 +use super::*;
 +use photocraft_geom::Size;
 +fn document() -> Document {
@@ -336,6 +341,20 @@ index 0000000..276f9e0
 +    sel.write_region(Rect::from_xywh(124, 95, 6, 6), &[0.; 36]);
 +    doc.selection = Some(sel);
 +    doc
++}
++
++#[test]
++fn rejects_thin_canvases_before_making_a_request() {
++    for (w, h) in [(500, 50), (50, 500)] {
++        let mut s = crate::session();
++        let mut doc = Document::new("Strip", Size::new(w, h), ColorMode::Rgb, SampleType::U8);
++        let mut sel = Surface::new(PixelFormat::GRAY8);
++        sel.write_region(Rect::from_xywh(0, 0, w, h), &vec![1.; (w * h) as usize]);
++        doc.selection = Some(sel);
++        s.add_document(doc, None);
++        let err = Pending::start(&s, "").err().unwrap();
++        assert!(err.to_string().contains("too long and narrow"));
++    }
 +}
 +
 +#[test]
