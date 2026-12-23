@@ -25,7 +25,13 @@ import {
   checkoutSources,
   validate,
 } from "./packages.ts";
-import { installed, inventory, modInstall, repoId } from "./registry.ts";
+import {
+  installed,
+  inventory,
+  modInstall,
+  repoId,
+  nativeApps,
+} from "./registry.ts";
 import { appHome, check, Failure, git, rootOf, slug } from "./runtime.ts";
 import { installSkills } from "./skills.ts";
 import { project } from "./transaction.ts";
@@ -194,7 +200,9 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     count(1);
     return install(
       first,
-      first.includes("/") ? undefined : (await catalog(file)).data,
+      first.includes("/") || nativeApps.some((a) => a.id === first)
+        ? undefined
+        : (await catalog(file)).data,
       dir,
       !!v.dock,
       !!v["desktop-base"],
@@ -228,7 +236,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     const sources =
       repo && existsSync(repo) ? checkoutSources(rootOf(repo)) : undefined;
     const coordinate = repo?.replace(/^desktop:/, "");
-    const app = data.apps.find((a) =>
+    const matches = data.apps.filter((a) =>
       sources
         ? sources.matches(a.repo)
         : a.id === coordinate ||
@@ -236,9 +244,11 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
           a.aliases?.some(
             (alias) => alias.toLowerCase() === coordinate?.toLowerCase(),
           ),
-    )?.id;
+    );
     return {
-      mods: sources && !app ? [] : search(data, p.join(" "), app ?? repo),
+      mods: search(data, p.join(" ")).filter(
+        (m) => !repo || matches.some((a) => a.id === m.app),
+      ),
       catalogOrigin,
       reason,
     };
@@ -442,8 +452,7 @@ async function prepareAdd(refs: string[], file?: string) {
   };
 }
 
-// Launch runs upstream code. Only use targets and pins shipped with this CLI,
-// never the discovery endpoint, an ambient catalog, or a folder named like a mod.
+// Bare IDs always use the bundled catalog. Explicit paths opt into trusted source packages.
 async function launchMod(
   data: Catalog,
   name: string,
@@ -454,17 +463,43 @@ async function launchMod(
   plan = false,
   foreground = false,
 ) {
-  const id = name === "t3-code" ? "t3" : name;
+  const requested = name === "t3-code" ? "t3" : name;
+  check(
+    data.apps.some((a) => a.id === requested),
+    "Unknown app: " + name,
+  );
+  const row =
+    nativeApps.some((a) => a.id === requested) && isRemote(ref)
+      ? undefined
+      : listing(data, ref);
+  // The legacy vscode search alias belongs to code-server. A listing identifies its own app.
+  const id =
+    requested === "vscode" && row?.app === "code-server" ? row.app : requested;
+  const native = nativeApps.find((a) => a.id === id);
   const target = data.apps.find((a) => a.id === id);
   check(target, "Unknown app: " + name);
-  const row = listing(data, ref);
-  check(row.app === id, "Mod targets " + row.app + ", not " + name);
-  check(
-    row.source && target.base === row.source.base,
-    "This mod needs Desktop or a matching app release. See " + row.url,
-  );
-  const mod = await fromStore(data, ref);
-  validate(mod.manifest, mod.patch, true);
+  let mod: Mod;
+  if (!row) {
+    check(
+      native && native.repo === target.repo && target.base,
+      "Missing native source pin",
+    );
+    mod = existsSync(ref) ? localMod(ref) : remoteMod(ref);
+    check(
+      mod.manifest.app === id &&
+        mod.repo.toLowerCase() === native.repo &&
+        mod.manifest.base === target.base,
+      "Expected a package for " + native.repo + " at " + target.base,
+    );
+  } else {
+    check(row.app === id, "Mod targets " + row.app + ", not " + name);
+    check(
+      row.source && target.base === row.source.base,
+      "This mod needs Desktop or a matching app release. See " + row.url,
+    );
+    mod = await fromStore(data, ref);
+    validate(mod.manifest, mod.patch, true);
+  }
   const { current, custom, remember } = await launchTarget(
     target,
     dir,
@@ -478,13 +513,17 @@ async function launchMod(
       "Installed app differs from the pinned source. Use --dir <new parent>.",
     );
   }
+  const matches = (m: { identity?: string | undefined; digest: string }) =>
+    mod.identity
+      ? m.identity === mod.identity
+      : m.digest === summary(mod).digest;
   const receipt =
     current &&
     project(current.root)
       .status()
       .mods.find((m) => m.id === mod.manifest.id);
   check(
-    !receipt || receipt.identity === mod.identity,
+    !receipt || matches(receipt),
     "A different version is installed. Review the existing stack first.",
   );
   if (plan)
@@ -497,6 +536,10 @@ async function launchMod(
       root: current?.root,
       custom,
     };
+  if (native && !current)
+    console.error(
+      "Installing " + native.name + ". The first build takes several minutes.",
+    );
   const app =
     current ?? (await install(id, data, appHome(dir), false, false, false));
   check(
@@ -504,12 +547,13 @@ async function launchMod(
     "No known launch command. Inspect the app instructions in " + app.root,
   );
   const stack = project(app.root);
-  if (!receipt) stack.change([mod]);
+  if (!receipt) {
+    if (native) console.error("Applying " + mod.manifest.title + "...");
+    stack.change([mod]);
+  }
   const status = stack.status();
   check(
-    status.mods.some(
-      (m) => m.id === mod.manifest.id && m.identity === mod.identity,
-    ),
+    status.mods.some((m) => m.id === mod.manifest.id && matches(m)),
     "Mod is no longer installed",
     3,
   );

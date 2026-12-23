@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "kind": "source",
+  "id": "vscode-live-component",
+  "app": "vscode",
+  "title": "Live Component",
+  "summary": "Drag numbers in React code and watch the component change between the lines.",
+  "description": "Render a JSX tag through your Vite project inside the editor. Scrub a prop in place and undo the whole drag in one step.",
+  "author": "Agent-Native",
+  "defaultOn": false,
+  "version": 1,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-2.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "target": {
+    "repo": "microsoft/vscode",
+    "subdir": "."
+  },
+  "metadata": {
+    "intent": "Render the selected React component inline in a trusted workspace using the project’s local Vite server. Update mounted props during a modified number drag and commit one undoable edit.",
+    "checks": [
+      {
+        "file": "src/vs/workbench/workbench.common.main.ts",
+        "includes": "liveComponent.contribution.js"
+      },
+      {
+        "file": "scripts/live-component.mjs",
+        "includes": "editor-live-component"
+      },
+      {
+        "file": "src/vs/workbench/contrib/liveComponent/browser/numberDrag.ts",
+        "includes": "editor.executeEdits('liveComponent'"
+      }
+    ]
+  }
+}
