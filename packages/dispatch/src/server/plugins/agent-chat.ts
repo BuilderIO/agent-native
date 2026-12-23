@@ -1,11 +1,20 @@
+import nodePath from "node:path";
+
+import { isActionDefinitionError } from "@agent-native/core/action";
 import { getOrgContext } from "@agent-native/core/org";
 import {
+  autoDiscoverActions,
   createAgentChatPlugin,
   getBuilderWorkspaceUrl,
   registerAgentContextAgentFilter,
+  type ActionEntry,
+  type NitroPluginDef,
 } from "@agent-native/core/server";
 
-import { resolveDispatchActions } from "../../actions/index.js";
+import {
+  dispatchActions,
+  resolveDispatchActions,
+} from "../../actions/index.js";
 import { hideHostedAppsWhenOff } from "../lib/hosted-apps-settings.js";
 import { listGrantedDispatchMcpApps } from "../lib/mcp-gateway.js";
 import {
@@ -47,65 +56,141 @@ const INITIAL_TOOL_NAMES = [
   "navigate",
 ];
 
+const FS_UNAVAILABLE_CODES = new Set([
+  "ENOENT",
+  "ENOSYS",
+  "ERR_MODULE_NOT_FOUND",
+  "MODULE_NOT_FOUND",
+]);
+
+function isFilesystemUnavailableError(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const code = (error as { code?: unknown }).code;
+  return typeof code === "string" && FS_UNAVAILABLE_CODES.has(code);
+}
+
+export type DispatchPluginActions =
+  | Record<string, ActionEntry>
+  | (() => Record<string, ActionEntry> | Promise<Record<string, ActionEntry>>);
+
+export interface DispatchAgentChatPluginOptions {
+  /**
+   * App-supplied replacements for existing Dispatch actions. Pass actions
+   * directly (for example `{ "view-screen": myViewScreen }` or
+   * `loadActionsFromStaticRegistry(actionsRegistry)`) so overrides keep
+   * working in bundled/serverless deployments where filesystem discovery is
+   * unavailable. Only names already present in Dispatch's action set are
+   * applied.
+   */
+  actions?: DispatchPluginActions;
+}
+
+function mergeDispatchActionOverrides(
+  packageActions: Record<string, ActionEntry>,
+  candidates: Record<string, ActionEntry>,
+): Record<string, ActionEntry> {
+  const merged: Record<string, ActionEntry> = { ...packageActions };
+  for (const [name, entry] of Object.entries(candidates)) {
+    if (!Object.prototype.hasOwnProperty.call(packageActions, name)) continue;
+    if (entry === dispatchActions[name]) continue;
+    merged[name] = entry;
+  }
+  return merged;
+}
+
+async function resolveDispatchPluginActions(
+  overrideActions?: DispatchPluginActions,
+): Promise<Record<string, ActionEntry>> {
+  const packageActions = resolveDispatchActions();
+  if (overrideActions !== undefined) {
+    const provided =
+      typeof overrideActions === "function"
+        ? await overrideActions()
+        : overrideActions;
+    return mergeDispatchActionOverrides(packageActions, provided);
+  }
+
+  let discovered: Record<string, ActionEntry>;
+  try {
+    discovered = await autoDiscoverActions(
+      nodePath.join(process.cwd(), "actions"),
+    );
+  } catch (error) {
+    if (
+      isActionDefinitionError(error) ||
+      !isFilesystemUnavailableError(error)
+    ) {
+      throw error;
+    }
+    // coercion-ok: edge/bundled runtimes without node:fs or cwd fall back to package actions
+    return packageActions;
+  }
+
+  return mergeDispatchActionOverrides(packageActions, discovered);
+}
+
 registerAgentContextAgentFilter("dispatch", hideHostedAppsWhenOff);
 
-export default createAgentChatPlugin({
-  appId: "dispatch",
-  connectApps: true,
-  durableBackgroundRuns: true,
-  initialToolNames: INITIAL_TOOL_NAMES,
-  mcp: {
-    appApprovalPage: true,
-    readOnlyResources: true,
-    servesAnSkill: true,
-    taskCandidates: async ({ callableActionNames, signal }) => {
-      signal.throwIfAborted();
-      if (!callableActionNames.includes("open_app")) return [];
-      const apps = await listGrantedDispatchMcpApps();
-      signal.throwIfAborted();
-      if (
-        apps.length > 128 ||
-        apps.some(
-          (app) =>
-            app.id.length > 256 ||
-            app.name.length > 256 ||
-            app.description.length > 2000,
-        )
-      ) {
-        throw new Error("App catalog exceeds the task discovery limit");
-      }
-      return apps.map((app) => ({
-        id: `app:${app.id}`,
-        kind: "app" as const,
-        name: app.name,
-        description: app.description || app.name,
-        use: { type: "open_app" as const, app: app.id, path: "/" },
-        callable: true,
-        reason: "Available through the workspace app gateway.",
-      }));
+export function createDispatchAgentChatPlugin(
+  options?: DispatchAgentChatPluginOptions,
+): NitroPluginDef {
+  return createAgentChatPlugin({
+    appId: "dispatch",
+    connectApps: true,
+    durableBackgroundRuns: true,
+    initialToolNames: INITIAL_TOOL_NAMES,
+    mcp: {
+      appApprovalPage: true,
+      readOnlyResources: true,
+      servesAnSkill: true,
+      taskCandidates: async ({ callableActionNames, signal }) => {
+        signal.throwIfAborted();
+        if (!callableActionNames.includes("open_app")) return [];
+        const apps = await listGrantedDispatchMcpApps();
+        signal.throwIfAborted();
+        if (
+          apps.length > 128 ||
+          apps.some(
+            (app) =>
+              app.id.length > 256 ||
+              app.name.length > 256 ||
+              app.description.length > 2000,
+          )
+        ) {
+          throw new Error("App catalog exceeds the task discovery limit");
+        }
+        return apps.map((app) => ({
+          id: `app:${app.id}`,
+          kind: "app" as const,
+          name: app.name,
+          description: app.description || app.name,
+          use: { type: "open_app" as const, app: app.id, path: "/" },
+          callable: true,
+          reason: "Available through the workspace app gateway.",
+        }));
+      },
+      connectorCatalog: [
+        "resources",
+        "list_app_actions",
+        "call_app_action",
+        "read_view",
+        "resolve-integration-source-context",
+        "start-workspace-app-creation",
+        "list-dispatch-usage-metrics",
+      ],
     },
-    connectorCatalog: [
-      "resources",
-      "list_app_actions",
-      "call_app_action",
-      "read_view",
-      "resolve-integration-source-context",
-      "start-workspace-app-creation",
-      "list-dispatch-usage-metrics",
+    resolveOrgId: async (event) => {
+      const ctx = await getOrgContext(event);
+      return ctx.orgId;
+    },
+    actions: () => resolveDispatchPluginActions(options?.actions),
+    actionRouteAuth: workspaceAppActionRouteAuth,
+    actionRoutePublicPaths: [
+      WORKSPACE_APPS_ACTION_PATH,
+      WORKSPACE_APP_CLAIM_ACTION_PATH,
     ],
-  },
-  resolveOrgId: async (event) => {
-    const ctx = await getOrgContext(event);
-    return ctx.orgId;
-  },
-  actions: resolveDispatchActions,
-  actionRouteAuth: workspaceAppActionRouteAuth,
-  actionRoutePublicPaths: [
-    WORKSPACE_APPS_ACTION_PATH,
-    WORKSPACE_APP_CLAIM_ACTION_PATH,
-  ],
-  codeExecution: { production: "sandboxed" },
-  systemPrompt: `You are the central dispatch for this workspace.
+    codeExecution: { production: "sandboxed" },
+    systemPrompt: `You are the central dispatch for this workspace.
 
 Default posture:
 - Treat Slack and Telegram as shared entrypoints into the workspace.
@@ -153,7 +238,10 @@ When a user asks for something like a digest, reminder, routing rule, or saved b
 - First decide whether it should be a resource, a recurring job, a destination, or a delegated task.
 - Keep responses concise and operational.
 - Avoid inventing integrations or destinations that are not configured yet.${builderManagedAppsNote()}`,
-});
+  });
+}
+
+export default createDispatchAgentChatPlugin();
 
 function builderManagedAppsNote(): string {
   const url = getBuilderWorkspaceUrl();
