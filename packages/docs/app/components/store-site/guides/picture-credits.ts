@@ -282,11 +282,6 @@ credit(
   "/store-preview/guides/capcut/editor-capcut-by-capcut.webp",
 );
 credit(
-  "Apple",
-  "https://www.apple.com/final-cut-pro/",
-  "/store-preview/guides/final-cut-pro/search-final-cut-pro.webp",
-);
-credit(
   "OpenCode (Anomaly)",
   "https://opencode.ai/",
   "/store-preview/guides/claude-code/opencode-session.webp",
@@ -332,21 +327,6 @@ credit(
   "ArtCraft",
   "https://github.com/storytold/texturecraft/tree/v0.7.4/docs/images",
   "/store-preview/guides/texturecraft-review/workspace-texturecraft.webp",
-);
-credit(
-  "ComfyUI",
-  "https://docs.comfy.org/",
-  "/store-preview/apps/comfyui.webp",
-);
-credit(
-  "Warp",
-  "https://docs.warp.dev/terminal/blocks/",
-  "/store-preview/guides/warp/warp-blocks.webp",
-);
-credit(
-  "Warp",
-  "https://docs.warp.dev/terminal/editor/",
-  "/store-preview/guides/warp/warp-editor.webp",
 );
 
 credit(

@@ -134,20 +134,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         "A PNG from ComfyUI can remember how it was made. **Drag it back onto the canvas to reopen the recipe**, ready to change.",
       good: "**You can reuse the work.** Once you’ve settled on a size for your shop’s product photos, use the same steps for the next delivery. With a local model you can work offline, too.",
       bad: "**There’s more to set up.** To make pictures from words in the Store edition, you supply the model files. A single download can take several gigabytes.",
-      slides: [
-        {
-          src: "/store-preview/apps/comfyui.webp",
-          alt: "A list of finished pictures in ComfyUI beside the connected steps that made one, a purple bottle",
-          caption:
-            "Each box in ComfyUI is one step. The lines carry the work from the model and the words to the finished picture.",
-          width: 1200,
-          height: 952,
-          credit: {
-            text: "Picture: ComfyUI’s tutorials",
-            href: "https://docs.comfy.org/",
-          },
-        },
-      ],
+      slides: [],
       review: {
         intro:
           "ComfyUI looks like a wiring diagram. You type your words in one box, choose the model in another and set the size in a third. **Follow the lines to see how the picture comes together.**",
