@@ -1937,7 +1937,7 @@ const enUS = {
       faq: {
         question1: "What is Agent-Native Calendar?",
         answer1:
-          "Agent-Native Calendar is a free and open-source AI scheduling assistant that connects to Google Calendar. Use an AI agent to manage events and find meeting times, or share booking links so people can schedule with you.",
+          "The Agent-Native Calendar template is free and open source. It is an AI scheduling assistant that connects to Google Calendar. Use an AI agent to manage events and find meeting times, or share booking links so people can schedule with you.",
         question2: "Which calendars can I connect?",
         answer2:
           "Connect multiple Google accounts to view their events together. New and updated events are written to the selected account's primary calendar. You can also display read-only ICS or webcal feeds; these are not two-way Outlook or Apple Calendar integrations. Shared Google calendars are view-only.",
@@ -2683,7 +2683,7 @@ const enUS = {
       faq: {
         question1: "What is Agent-Native Mail?",
         answer1:
-          "Agent-Native Mail is a free and open-source email client for Gmail with an AI email assistant. Read and search messages, summarize conversations, draft replies, and organize email through the inbox or your AI agent.",
+          "The Agent-Native Mail template is free and open source. It is an email client for Gmail with an AI email assistant. Read and search messages, summarize conversations, draft replies, and organize email through the inbox or your AI agent.",
         question2: "Does Mail work with my existing Gmail account?",
         answer2:
           "Yes. Connect your existing Gmail account to read and send email through Mail. You can connect multiple Gmail accounts and search across them. Mail does not provide a new email address, and it currently supports Gmail rather than Outlook or other email providers.",

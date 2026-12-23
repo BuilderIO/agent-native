@@ -40,8 +40,7 @@ export const calendar: AppGuide = {
     {
       src: "/store-preview/guides/google-calendar-alternatives/month-google-calendar.webp",
       alt: "Google Calendar showing a month of public holidays with details for Thanksgiving Day open",
-      caption:
-        "A month in Google Calendar. This is a public holiday calendar, opened without an account, so some buttons are missing.",
+      caption: "A month in Google Calendar, showing public holidays.",
     },
     {
       src: "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",
@@ -73,7 +72,7 @@ export const calendar: AppGuide = {
   takeaway:
     "**Try Agent-Native Calendar if you already use Google Calendar, like testing new tools and have a spare Google account to test with.** Start with events you wouldn’t mind losing or sharing with another company.\n\n**Stay with Google Calendar if you take bookings from clients, charge for appointments, rely on a phone app or mainly keep a family calendar.** Its free booking page is the safer place to start. Some paid plans add reminders, and some of those add payments.",
   feedback:
-    "Builder.io makes Agent-Native Calendar and runs this site. Nobody has used the app for this review yet. Its built-in features don’t count until someone sees them working, so its features aren’t graded. The one mod in the table is there because a published picture shows it, though we haven’t tried it. We found no public reviews of Agent-Native Calendar, so its user feedback isn’t graded either. Neither app’s development is graded yet, so there’s no overall grade. What we say about Google Calendar’s features comes from Google’s help pages, and its user feedback comes from public posts on Hacker News and Bluesky.",
+    "Builder.io makes Agent-Native Calendar and runs this site. Nobody has used the app for this review yet. Its built-in features don’t count until someone sees them working, so its features aren’t graded. The one mod in the table is there because a published picture shows it, though we haven’t tried it. Agent-Native Calendar doesn’t have a user feedback grade. Neither app’s development is graded, so there’s no overall grade. What we say about Google Calendar’s features comes from Google’s help pages, and its user feedback comes from public posts on Hacker News and Bluesky.",
   original: "google-calendar",
   studies: {},
   stories: [
@@ -95,7 +94,7 @@ export const calendar: AppGuide = {
           text: "Google",
           href: "https://workspace.google.com/resources/appointment-scheduling/",
         },
-        ". We don’t have a picture of a booking page in Agent-Native Calendar yet.",
+        ". We don’t have a picture of a booking page in Agent-Native Calendar.",
       ],
     },
     {
@@ -165,6 +164,14 @@ export const calendar: AppGuide = {
       "**The newer one, which opens in the Agent-Native desktop app.** It’s separate from the open-source version.",
       "Agent-Native Calendar",
       "https://www.agent-native.com/apps/calendar/",
+    ],
+  ],
+  method: [
+    [
+      "Compatibility isn’t graded, because we haven’t tried opening calendar files in Agent-Native Calendar.",
+    ],
+    [
+      "Our picture of a month in Google Calendar is a public holiday calendar, opened without an account, so some buttons are missing.",
     ],
   ],
 };

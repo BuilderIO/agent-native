@@ -1795,7 +1795,7 @@ const messages = {
       faq: {
         question1: "Agent-Native Calendar 是什麼？",
         answer1:
-          "Agent-Native Calendar 是一款免費開放原始碼的 AI 排程助理，可連線至 Google Calendar。使用 AI 代理管理活動、尋找會議時間，或分享預約連結讓其他人可以與你預約。",
+          "Agent-Native Calendar 範本免費且開放原始碼。它是一款 AI 排程助理，可連線至 Google Calendar。使用 AI 代理管理活動、尋找會議時間，或分享預約連結讓其他人可以與你預約。",
         question2: "我可以連線哪些行事曆？",
         answer2:
           "連線多個 Google 帳戶，即可一起檢視它們的活動。新建與更新的活動會寫入所選帳戶的主要行事曆。你也可以顯示唯讀的 ICS 或 webcal 訂閱；這些並非與 Outlook 或 Apple 行事曆的雙向整合。共用的 Google 行事曆僅供檢視。",
@@ -2492,7 +2492,7 @@ const messages = {
       faq: {
         question1: "什麼是 Agent-Native Mail？",
         answer1:
-          "Agent-Native Mail 是一款針對 Gmail 的免費開放原始碼郵件用戶端，內建 AI 郵件助理。你可以閱讀和搜尋郵件、彙整對話、草擬回覆，並透過收件匣或你的 AI 代理整理郵件。",
+          "Agent-Native Mail 範本免費且開放原始碼。它是一款針對 Gmail 的郵件用戶端，內建 AI 郵件助理。你可以閱讀和搜尋郵件、彙整對話、草擬回覆，並透過收件匣或你的 AI 代理整理郵件。",
         question2: "Mail 能配合我現有的 Gmail 帳號使用嗎？",
         answer2:
           "可以。連接你現有的 Gmail 帳號，即可透過 Mail 收發郵件。你可以連接多個 Gmail 帳號並同時搜尋所有帳號。Mail 不會提供新的電子郵件地址，目前也只支援 Gmail，暫不支援 Outlook 或其他郵件服務商。",
