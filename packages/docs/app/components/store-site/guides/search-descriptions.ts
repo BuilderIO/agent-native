@@ -70,11 +70,11 @@ export const searchDescriptions: Partial<Record<string, string>> = {
     "OpenClaw suits people happy to set up software and run small jobs on their own computer. Manus suits people who want finished reports with no setup.",
   midjourney:
     "ComfyUI suits people who want to choose the model and reuse the same steps on many images. Midjourney suits people who’d rather just type a prompt.",
-  miro: "Excalidraw suits sketching live with other people. Mermaid suits diagrams you keep beside your docs. Keep Miro for workshops with sticky notes and voting.",
+  miro: "Sketch together in Excalidraw or turn text into diagrams in Mermaid Live Editor. Choose Miro Starter for workshops with voting.",
   notion:
     "AppFlowy suits pages and databases you use alone on your own computer. AFFiNE suits people who sketch as well as write. Keep Notion for a busy team.",
   omnigraffle:
-    "Graphviz Online suits networks you want arranged for you. Keep OmniGraffle if you place shapes by hand or draw across several pages.",
+    "Sketch together in Excalidraw or let Graphviz Online arrange a network. Keep OmniGraffle if you need layers or draw to scale.",
   onenote:
     "NoteCraft keeps notes as files on your computer and opens OneNote notebooks. AFFiNE suits a fresh start. Keep OneNote for handwriting or notes on your phone.",
   outlook:
@@ -104,11 +104,11 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   tinypng:
     "Squoosh suits photos that have to stay on your device. TinyPNG is easier when you have a whole batch of images to shrink.",
   tldraw:
-    "Excalidraw suits quick diagrams with labeled arrows and private live sketching. Keep tldraw for boards with several pages or guests who should only look.",
+    "Start a shared sketch without accounts in Excalidraw. Keep tldraw for boards with several pages, comments and view-only links.",
   todoist:
     "Super Productivity suits people who track their time. Vikunja suits shared projects on your own server. Keep Todoist if you add most tasks from your phone.",
   typora:
-    "StackEdit suits people who like their Markdown beside the finished page. Typora suits people who’d rather edit the finished page directly.",
+    "MarkText formats your writing in place like Typora. Zettlr helps you manage citations and chapters. Keep Typora for a quiet page to write on.",
   "vs-code":
     "Zed suits people who find VS Code slow or crowded, but it can’t run VS Code’s extensions. VS Code (OSS) suits people who want a VS Code they can change.",
   warp: "Ghostty suits people who want a quiet terminal with no account. Keep Warp if you work on Windows, use its command blocks or want AI close by.",

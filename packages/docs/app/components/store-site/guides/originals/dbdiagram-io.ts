@@ -34,27 +34,12 @@ export const dbdiagramIo: OriginalGuide = {
     "dbdiagram.io is **free for ten diagrams**, with one editor, private diagrams and any number of viewers. Personal Pro costs $14 a month, or $8 a month paid yearly. It adds unlimited diagrams, version history, password-protected links and editing with a few other people. Team costs $100 a month for three editors, or $75 a month paid yearly. Students, teachers and researchers can get Personal Pro free for a year. Prices checked December 2026.",
   choices: [],
   guideLink: "Compare dbdiagram.io alternatives",
-  performance: {
-    summary:
-      "**drawDB imported a small PostgreSQL file sooner in all six rounds**, in about 0.14 seconds against 1.34. Growing the diagram from two tables to five took both about 0.56 seconds.",
-    scope:
-      "Two jobs in the web versions, six rounds each, on one M4 Max. We grade speed on at least three jobs, so it isn’t graded.",
-    method:
-      "On December 20, 2026, we ran both websites in Chromium 159 and switched which one went first each round. The import time includes choosing the file and confirming the import. For the second job we pasted the same longer DBML text into both. Once the expected diagram appeared, our script waited two more animation frames before stopping the clock.",
-    limits:
-      "We checked the drawing every 10 milliseconds, and the two apps were closer than that on the second job. The times include the clicks our script made and the pauses in each app, so they don’t show how fast either app reads a file. We didn’t time the drawDB app from the Store.",
-    evidence: "Test files and measurements",
-    shortLabels: {
-      "Import a two-table PostgreSQL file": "Import a file",
-      "Expand the diagram to five tables": "Add three tables",
-    },
-  },
   studies: [
     {
       kind: "images",
       id: "typing-a-diagram",
       heading: "Can I keep typing my diagrams?",
-      body: "Yes. Save your DBML from dbdiagram.io, open it in drawDB and carry on. **Tables, most links, colors and notes on tables come across.** Table groups and sticky notes don’t, so add those again. drawDB has no single link for a many-to-many relationship, so you’ll need a table in between. In both apps, a new table appears in the diagram as you type it. You can go back, too: drawDB saves DBML that dbdiagram.io can open.",
+      body: "Yes. **Both web editors draw tables as you type in DBML.** When we opened the airline diagram in drawDB, it kept the tables, links and header colors. In a separate file, notes on tables and columns came through, but table groups and sticky notes disappeared. Keep the original if you use them.",
       images: [
         {
           label: "dbdiagram.io",
@@ -80,7 +65,7 @@ export const dbdiagramIo: OriginalGuide = {
       kind: "images",
       id: "reading-the-diagram",
       heading: "Which diagram is easier to read?",
-      body: "**It’s close, and both are easy to follow.** dbdiagram.io fits full column names, though a line can run behind a table. drawDB shortens long names but shows your table colors for free. It also labels every link, and those labels can overlap. We’ve hidden them here, with “Show relationship labels” in the View menu.",
+      body: "**dbdiagram.io leaves more room for column names.** A line can disappear behind a table, but selecting it reveals its path. In drawDB, colors help you pick out related tables. Long names get cut short, and labels on the lines can overlap. We hid those labels in the View menu.",
       images: [
         {
           label: "dbdiagram.io",
@@ -106,7 +91,7 @@ export const dbdiagramIo: OriginalGuide = {
       kind: "images",
       id: "taking-work-out",
       heading: "Can I take my work with me?",
-      body: "Both apps export SQL and pictures for free, but **dbdiagram.io asks you to sign in first and drawDB doesn’t**. drawDB shows you the SQL before you save it, and for PostgreSQL it keeps your tables, keys and links. Try any export on an empty database before you use it on a real one.",
+      body: "**drawDB lets you copy SQL and save a picture without signing in.** dbdiagram.io lists both options on its free plan but asks you to sign in first. The SQL from drawDB’s web editor created the airline tables, keys and links in an empty PostgreSQL database. Try yours on an empty database too.",
       images: [
         {
           label: "drawDB, SQL",

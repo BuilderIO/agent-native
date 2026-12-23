@@ -11,21 +11,21 @@ export const drawdb: AppGuide = {
   edition: "December 2026 · drawDB in a browser",
   choice: "A free, open-source designer for databases",
   reason:
-    "drawDB is the better pick when you design alone. **You get text, mouse and SQL without giving anyone your email address.** dbdiagram.io is easier to share and to edit with other people.",
+    "**drawDB lets you design a database and export SQL without signing in.** For a team editing one diagram together, dbdiagram.io’s guest policy can make it cheaper.",
   verdict: {
     intro:
-      "drawDB is a drawing board that understands databases. Each table is a card you can change by clicking or typing, lines show which tables belong together, and it can write the SQL that creates them. You can do all of that without signing in, so **it suits one person with a design to work out**.",
+      "In drawDB’s web editor, you can start a table by typing and finish it with the mouse. **You can take the SQL straight to an empty database without signing up.** If a colleague needs to edit alongside you, compare the cost of two seats with the guest editors included in dbdiagram.io’s Personal Pro plan.",
     good: [
-      "**You don’t have to start over.** Open your dbdiagram.io text and the tables, links, colors and column notes come with it. You can also begin from a SQL file, or from a query you run on a database you already have.",
-      "**It checks your work.** drawDB warns you about slips such as a table with no primary key. Its PostgreSQL code created every table, key and link in an empty database.",
-      "**It can tidy up after you.** Choose one of five layouts and drawDB arranges the tables. Then gather the ones that belong together into areas and color their headers, which dbdiagram.io charges for.",
+      "**You can bring your DBML.** drawDB reads the text you use in dbdiagram.io. You can also start with the SQL that creates your tables.",
+      "**It checks your work.** drawDB flagged a table without a primary key. Its SQL created the tables, keys and links in our airline example in an empty PostgreSQL database.",
+      "**You can group tables for free.** Gather related tables into a subject area and give them matching colors. dbdiagram.io lists groups and colored headers under Personal Pro.",
       "**You can find your way around a big design.** We opened one with more than 150 tables. That’s far too many to read at once, but there’s a search box and a list of every table.",
     ],
     bad: [
-      "**A second person costs money.** Editing together needs Team Pro, at $17 a month for each of you. drawDB lists version history under Solo Pro, at $14 a month.",
+      "**Live editing costs extra.** drawDB lists it under Team Pro, at $17 a month per person. A colleague who just needs to see the design can use a picture.",
       "**Don’t open Share on a private design.** Opening that window can be enough to put a copy online, and the button that removes it may not work. Send a saved file or a picture instead.",
-      "**Free diagrams stay in one browser.** Clear its data and they can disappear. Opening the same diagram in two tabs can also erase newer changes, so save a file as you go.",
-      "**Check SQL going in and coming out.** drawDB skips views, which are saved queries, when it opens a SQL file. There’s also an open report of errors in its MySQL. Whichever database you use, check the default values and indexes.",
+      "**Free diagrams stay in one browser.** Clearing its data can erase your work. Keep a project file of your own and avoid editing the same diagram in two tabs.",
+      "**Check the SQL in both directions.** drawDB skipped views, which are saved queries, when we imported PostgreSQL. One person also reported errors in MySQL exported from a DBML design.",
     ],
   },
   window: {
@@ -58,28 +58,26 @@ export const drawdb: AppGuide = {
     },
   ],
   headline: "How does drawDB feel next to dbdiagram.io?",
-  body: "drawDB feels familiar until you reach for the mouse and find that it works too. A list of tables sits on the left and the drawing fills the rest. **You can add a column from a menu or type it as text**, and both change the same diagram. dbdiagram.io is built around the text alone, which suits you if you never want to leave the keyboard.",
+  body: "In dbdiagram.io you type the columns of a table and watch it take shape. In drawDB you can also **open the table and change its settings with the mouse**. Switch between Structure and Code at the bottom of the sidebar to see both views of the same database.",
   result:
     "Type a new table in drawDB and the ones you’ve already arranged stay where they are.",
   snag: "Link names pile up on a busy drawDB diagram. Hide them from the View menu before you show anyone.",
   comparison: "Features",
   tradeoff:
-    "For one person designing a database, drawDB does nearly everything dbdiagram.io does and asks for less in return. **The gaps appear when a second person arrives.** drawDB lists live collaboration and version history in its paid plans, the button that takes down a free shared copy may not work, and only dbdiagram.io works inside the code editor VS Code. One $14 dbdiagram.io account can edit with up to four people who don’t pay. Two drawDB editors cost $34 a month.",
+    "**Who needs to edit the diagram with you?** According to dbdiagram.io, one Personal Pro subscriber can invite up to four free editors to a diagram. That costs $14 a month. At drawDB’s monthly Team Pro price, two editors cost $34. For a design you keep alongside your code, dbdiagram.io also offers a VS Code extension.",
   compatibility: {
     heading: "Can drawDB open your dbdiagram.io diagrams?",
-    body: "Yes, and you can go back again. **Your dbdiagram.io text opens in drawDB with its tables, links, colors, two-column keys and any notes on tables or columns.** You’ll need to add table groups and sticky notes again. drawDB saves the same kind of text, and tables and links open in dbdiagram.io from there, without any areas or sticky notes you added. drawDB can also start from a SQL file, though it leaves out views.",
+    body: "**Keep a copy of your original DBML.** In the web editors, drawDB kept the airline tables, links, colors and two-column keys. Notes on tables and columns came through in a separate file, but table groups and sticky notes didn’t. Going back, dbdiagram.io drew all the airline tables and links from drawDB’s DBML and showed warnings. Check the copy before replacing your original.",
     evidence: {
       label: "What drawDB writes to a DBML file",
       href: "https://github.com/drawdb-io/drawdb/blob/main/src/utils/exportAs/dbml.js",
     },
   },
   takeaway:
-    "**Switch to drawDB if you design databases on your own.** It’s free, it needs no account, and your dbdiagram.io diagrams come with you. **Stay with dbdiagram.io to edit with colleagues**, to share a link safely or to keep files in VS Code. Either way, keep a saved file, because free drawDB stores your work only in the browser you used.",
+    "**Switch to drawDB if you design databases on your own** and want to export SQL without an account. Save a project file as you go. **Stay with dbdiagram.io if you edit with colleagues** or use its VS Code extension. Before moving a shared design, have a colleague check the links and notes in a copy.",
   feedback:
-    "User feedback isn’t graded yet for either app. Most of what we read about drawDB is in its own bug tracker, which says little about how happy people are. Speed isn’t graded either, because we timed only two jobs and a grade takes three.",
+    "We used both web editors signed out. Plan details come from the makers. We checked drawDB’s SQL in an empty PostgreSQL 16 database.",
   original: "dbdiagram-io",
-  performance:
-    "**drawDB imported our small PostgreSQL file faster.** In our scripted browser test, drawDB took about 0.14 seconds and dbdiagram.io took 1.34. Adding three tables took both about 0.56 seconds.",
   stories: [
     {
       kind: "story",
@@ -123,7 +121,7 @@ export const drawdb: AppGuide = {
         },
         {
           text: [
-            "**Falls short:** Its text panel starts narrow, though you can widen it, and the new table lands off to one side.",
+            "**Falls short:** The Code panel starts narrow. Long lines can run past the edge, and a new table can land off to one side.",
           ],
         },
       ],
@@ -143,7 +141,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "For ordinary PostgreSQL tables, keys and links, yes. **You can build a working database straight from it.** Check default values, extra rules and indexes yourself.",
+            "**Yes, for ordinary PostgreSQL tables, keys and links.** The SQL from drawDB’s web editor created all three in an empty database. Check default values and indexes before you use it on a live one.",
           ],
         },
         {
@@ -171,7 +169,7 @@ export const drawdb: AppGuide = {
         },
         {
           text: [
-            "**Falls short:** MySQL is less certain, with an open report of errors. Whatever you use, try the SQL on an empty database first.",
+            "**Falls short:** One person reported errors after importing DBML and exporting MySQL. Try the SQL on an empty database first.",
           ],
         },
       ],
@@ -196,7 +194,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. **Choose one of its five layouts, hide the link names, and you have a picture you can put in a document.** With the names showing, they overlap wherever tables sit close together. dbdiagram.io offers four layouts and doesn’t print names, so it looks cleaner before you change anything. Some of its lines run behind a table, though.",
+            "Yes. **Choose a layout and hide the link names in the View menu** before you put the diagram in a document. Labels can overlap where tables sit close together. dbdiagram.io offers four layouts, though some lines ran behind a table in our airline diagram.",
           ],
         },
         {
@@ -267,7 +265,7 @@ export const drawdb: AppGuide = {
         },
         {
           text: [
-            "**Works well:** You can gather tables into areas, then move or hide a whole area at once.",
+            "**Works well:** drawDB’s release notes say you can move or hide a whole area of tables at once.",
           ],
         },
         {
@@ -292,11 +290,8 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "Only if you don’t mind the design being online. **A copy can be published as soon as you open the Share window**, before you press anything else. The button that takes it down may not work, so a shared link can stay online. For a private design, send the saved file or a picture. dbdiagram.io is better here, because it keeps new diagrams private until you publish a link.",
+            "**For a private design, send a file or a picture directly.** In the free web editor, opening Share put a copy online before we clicked anything else. The link still worked after we tried to take it down. dbdiagram.io says new diagrams start out private.",
           ],
-        },
-        {
-          images: [],
         },
       ],
       credit: [
@@ -313,25 +308,25 @@ export const drawdb: AppGuide = {
   questions: [
     [
       "Is drawDB free?",
-      "**Yes. The editor is free with no account and no limit on diagrams.** Solo Pro costs $14 a month for online storage, version history and an AI assistant. Team Pro costs $17 a month for each person and adds live editing. Paid yearly, that’s $12 and $14.",
+      "**You can keep unlimited local diagrams for free without an account.** drawDB lists online storage and version history in Solo Pro at $14 a month. Team Pro adds live editing at $17 per person per month. With annual billing, the monthly prices are $12 and $14 respectively.",
       "drawDB’s prices",
       "https://www.drawdb.app/pricing",
     ],
     [
       "Can I lose my work in drawDB?",
-      "**Yes, if you rely on the browser alone.** Clearing it can erase your diagrams. Having one diagram open in two tabs can also erase newer changes, so keep to one tab and save a file.",
+      "**Yes, if the only copy is in your browser.** Save a project file before you clear browser data or change computers. A bug report describes one tab overwriting changes made in another, so stick to one tab per diagram.",
       "The two-tab report",
       "https://github.com/drawdb-io/drawdb/issues/1250",
     ],
     [
       "Can drawDB connect to my database?",
-      "**Not directly, and that keeps your password safe.** drawDB gives you a query, you run it in your own tool, and you paste back the answer. This covers PostgreSQL, MySQL, MariaDB, SQL Server, SQLite and Oracle.",
+      "**You run the query yourself.** According to drawDB’s release notes, you paste the result into the editor. This works with PostgreSQL, MySQL, MariaDB, SQL Server, SQLite and Oracle.",
       "How the import works",
       "https://github.com/drawdb-io/drawdb/releases/tag/v1.9.0",
     ],
     [
       "Can my company use drawDB?",
-      "**Yes.** You can also run your own copy, though the paid features only work on drawDB’s site. Its AGPL license mostly matters if you change the code and offer it to others as a service.",
+      "**Yes.** drawDB publishes its code under the AGPL. Its pricing page says you can run a copy on your own server, though paid features require drawDB’s site.",
       "drawDB’s license",
       "https://github.com/drawdb-io/drawdb/blob/main/LICENSE",
     ],
@@ -343,7 +338,7 @@ export const drawdb: AppGuide = {
     ],
     [
       "Is drawDB better than Lucidchart for databases?",
-      "**For writing SQL, yes.** drawDB’s SQL includes the links between tables, and Lucidchart’s own help page says its SQL leaves them out. Lucidchart is the better choice if you also need flowcharts and org charts. We haven’t used Lucidchart ourselves.",
+      "**Choose drawDB if you need SQL that connects your tables.** Its PostgreSQL export kept the links we tried. Lucidchart’s help page says its SQL leaves them out. Lucidchart also covers flowcharts and org charts. We based that comparison on Lucid’s documentation.",
       "What Lucidchart’s database export covers",
       "https://help.lucid.co/hc/en-us/articles/16471565238292-Create-an-Entity-Relationship-Diagram-in-Lucidchart",
     ],
@@ -352,7 +347,7 @@ export const drawdb: AppGuide = {
     {
       name: "dbdiagram.io",
       love: "**Text that’s easy to pick up.** People like agreeing on a design with others and changing it as they talk.",
-      miss: "**Tables that stay where you put them.** Others don’t like having to sign in before they can export.",
+      miss: "**Export without signing in.** One user points out that dbdiagram.io requires a login to export.",
       quotes: [
         {
           text: "Like when you have a small group of folks that need to iterate on a DB design, it's super simple to change things.",
@@ -373,8 +368,8 @@ export const drawdb: AppGuide = {
     },
     {
       name: "drawDB",
-      love: "**A free tool without a table limit.** People like pasting in their SQL and seeing the tables appear.",
-      miss: "**Smoother imports.** Views get left out, and an unusual line of SQL can stop a file from opening.",
+      love: "**Importing tables.** One user’s SQLite tables came through intact.",
+      miss: "**Smoother imports.** The same import left out the views.",
       quotes: [
         {
           text: "when I uploaded the schema for one of our SQLite databases, the tables came out perfectly, but the views were ignored.",
