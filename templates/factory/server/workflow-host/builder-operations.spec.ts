@@ -133,7 +133,6 @@ function run(
   return executeBuilderOperation({
     operation: op(operationId),
     fields,
-    owner: "owner@example.com",
     signal,
     deps,
   });
@@ -167,7 +166,6 @@ describe("builder.start", () => {
       prompt: composeBuilderTask("Fix the login bug", [loginReport]),
       projectId: "proj-1",
       branchName: "factory-group-7",
-      userEmail: "owner@example.com",
     });
     expect(result).toEqual({
       ok: true,
@@ -183,15 +181,16 @@ describe("builder.start", () => {
     });
   });
 
-  it("attributes the task to the person the graph names", async () => {
+  it("does not send the deprecated Requested by field to Builder", async () => {
     const builder = fakeBuilder();
     await run(
       "builder.start",
       { ...startFields, userEmail: "pat@example.com" },
       builder.deps,
     );
-    expect(builder.startAgent).toHaveBeenCalledWith(
-      expect.objectContaining({ userEmail: "pat@example.com" }),
+    // oracle-change: Builder refuses any identity but the connected account's, so Factory no longer names the requester.
+    expect(builder.startAgent.mock.calls[0]?.[0]).not.toHaveProperty(
+      "userEmail",
     );
   });
 
@@ -1088,7 +1087,6 @@ describe("builder tripwires", () => {
     return executeBuilderOperation({
       operation: op(operationId),
       fields,
-      owner: "owner@example.com",
       signal: new AbortController().signal,
       tripwire,
       deps: builder.deps,

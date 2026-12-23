@@ -48,7 +48,7 @@ export const vectorcraft: AppGuide = {
     ],
   },
   headline: "How does VectorCraft feel next to Illustrator?",
-  body: "Like sitting at a colleague's desk. VectorCraft's tools run down the left, and layers and properties sit on the right. **Many of the tools are in familiar places.** It's also young, and some people report crashes and drawing tablets that don't respond.",
+  body: "Like sitting at a colleague's desk. VectorCraft's tools run down the left, and layers and properties sit on the right. **Many of the tools are in familiar places.** It's also young, and some people report crashes and pen strokes that don’t register.",
   result:
     "We traced a butterfly photo in VectorCraft 0.25.3 and changed the color of one patch on its wing.",
   snag: "Effects and some brushes arrive in VectorCraft as plain shapes. It can save .ai too, but layers and effects may not survive the trip. Its makers call it about two-thirds ready for professional work.",
@@ -93,7 +93,7 @@ export const vectorcraft: AppGuide = {
   takeaway:
     "**Switch to VectorCraft if you make your own logos, icons, posters or maps and hand over a PDF or an SVG.** Its makers say it can open many older .ai files. Stay with Illustrator if clients expect an editable .ai file back, or if you draw all day with a tablet.",
   feedback:
-    "Early users like how close VectorCraft feels to Illustrator. On its public bug list, people report crashes and drawing tablets that don't respond.",
+    "Early users like how close VectorCraft feels to Illustrator. On its public bug list, people report crashes and pen strokes that don’t register.",
   method: [
     [
       "We tried Image Trace and Expand in the web edition of VectorCraft 0.25.3. In an SVG, we moved one point with Direct Selection and the adjoining curve moved with it. In Separations Preview, we could view just the cyan ink in shades of gray. We didn’t print the drawing. Our information about .ai support comes from the makers’ documentation. We haven’t tested gradient mesh or several artboards in one file.",

@@ -1,14 +1,4 @@
 {
-  "excel": {
-    "label": "Workbooks that look right in the app and back in Excel",
-    "total": 20,
-    "passed": {
-      "LibreOffice Calc": 9,
-      "GenOffice Sheets": 9,
-      "GridCraft": 6,
-      "Univer Sheets": 0
-    }
-  },
   "premiere-pro": {
     "label": "Projects from other editors",
     "total": 7,
@@ -34,15 +24,6 @@
     "total": 35,
     "passed": {
       "PdfCraft": 35
-    }
-  },
-  "typora": {
-    "label": "Markdown files that look right in the app and back in Typora",
-    "total": 20,
-    "passed": {
-      "Zettlr": 4,
-      "MarkText": 7,
-      "StackEdit": 7
     }
   },
   "powerpoint": {

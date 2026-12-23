@@ -6,9 +6,6 @@ import type { Trial } from "./store-fieldwork";
 
 // Keep the measured component or mod in the label when it differs from the app.
 const scopedRuns: Record<string, string> = {
-  Immich: "Rank sharpness mod only",
-  "SVG-Edit": "SVG-Edit with Merge shades",
-  Squoosh: "Squoosh with Limit size",
   MaterialCraft: "MaterialCraft CLI",
   "Univer Sheets": "Univer Sheets Core",
   "Agent-Native Mail": "Agent-Native Mail · reader component",

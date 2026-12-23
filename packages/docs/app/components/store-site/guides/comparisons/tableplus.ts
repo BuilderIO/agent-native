@@ -286,7 +286,7 @@ export const tableplus: GuideData = {
     {
       name: "DBeaver",
       love: "**People like that one free app opens whatever database they’re given.** Several praise its diagrams, and a couple like how it guards live data.",
-      miss: "**DBeaver can feel cluttered.** People complain about popups, too many clicks and a dated look.",
+      miss: "**DBeaver can feel cluttered.** People complain about popups and too many clicks. One person finds it dated.",
       quotes: [
         {
           text: "On a project with very little documentation, it was extremely pleasing to point it to the staging database and be able to visualize the relationships between various entities.",
@@ -314,7 +314,7 @@ export const tableplus: GuideData = {
   questions: [
     [
       "Is TablePlus free?",
-      "**TablePlus has a free version that never expires, with limits.** You get two tabs, two windows, two filters and one dashboard. The free Windows version leaves filters out. A license for one computer costs $99.",
+      "**TablePlus has a free version that never expires, with limits.** You get two tabs, two windows and two advanced filters at a time. A one-time license for one computer costs $99.",
       "What free TablePlus includes",
       "https://tableplus.com/docs/utilities/licensing",
     ],
@@ -338,17 +338,17 @@ export const tableplus: GuideData = {
     ],
     [
       "Can I bring my TablePlus connections to DBeaver?",
-      "**No, you’ll need to enter each one again.** DBeaver imports connections from several other apps, but TablePlus isn’t on its list. If you have a lot, you can list them in a CSV file and import that. Your data stays in your database either way. Copy across any saved queries you want to keep.",
+      "**DBeaver doesn’t list TablePlus as a direct import.** Set up each connection again or import a CSV of connection details. Your data stays in your database either way. Copy across any saved queries you want to keep.",
       "Apps DBeaver can import from",
       "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
     ],
     [
       "Who should stay with TablePlus?",
-      "**Stay if you’ve already paid and it suits you.** The license doesn’t run out. Stay, too, if you rely on its live boards. If it’s the iPhone app you’d miss, TablePro has a free one. And if two tabs are enough, the free version costs nothing for as long as you need it.",
+      "**Stay if you’ve already paid and it suits you.** A one-time desktop license doesn’t run out. Stay, too, if you rely on its live boards. If it’s the iPhone app you’d miss, TablePro has a free one. And if two tabs are enough, the free version costs nothing for as long as you need it.",
       "TablePlus licenses",
       "https://tableplus.com/docs/utilities/licensing",
     ],
   ],
   takeaway:
-    "**Switch to DBeaver** if you’ve outgrown TablePlus and need more depth.\n\n**Stay with TablePlus** if you’ve already paid and it suits you. The license doesn’t expire. You only pay again if you want newer versions. Stay, too, if you use the iPhone app or rely on its dashboards.",
+    "**Switch to DBeaver** if you’ve outgrown TablePlus and need more depth.\n\n**Stay with TablePlus** if you’ve already paid and it suits you. A one-time desktop license doesn’t expire. You only pay again if you want newer versions. Stay, too, if you use the iPhone app or rely on its dashboards.",
 };

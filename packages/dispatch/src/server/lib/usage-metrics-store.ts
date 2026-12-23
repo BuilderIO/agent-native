@@ -169,6 +169,7 @@ export interface DispatchUsageMetrics {
     role: string | null;
     scope: "organization" | "solo";
     totalUsers: number;
+    canViewWorkspace: boolean;
   };
   totals: {
     costCents: number;
@@ -1453,6 +1454,7 @@ export async function listDispatchUsageMetrics(input: {
       role,
       scope: orgId ? "organization" : "solo",
       totalUsers: accessUsers,
+      canViewWorkspace: isMetricsAdmin || !orgId,
     },
     totals: {
       costCents: numberField(totals, "cost_x100") / 100,
