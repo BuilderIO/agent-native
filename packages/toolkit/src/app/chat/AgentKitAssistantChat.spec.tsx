@@ -12219,6 +12219,13 @@ describe("AgentKitAssistantChat host behavior", () => {
     },
   };
 
+  const leaseSource = {
+    id: "lease-source",
+    role: "user",
+    parts: [{ type: "text", text: "Continue this turn" }],
+    metadata: { custom: { submittedRunId: "run-1" } },
+  };
+
   it.each(["live", "reloaded"])(
     "offers only a user-started successor for a %s lease loss",
     async (source) => {
@@ -12232,6 +12239,7 @@ describe("AgentKitAssistantChat host behavior", () => {
         retryable: false,
       };
       chatMocks.thread.runs = { "run-1": failedThenLaterRun["run-1"] };
+      chatMocks.thread.messages = [leaseSource];
       await mount(baseProps());
       expect(chatMocks.failureProps.info).toMatchObject({
         message: "agentChat.recovery.leaseLost",
@@ -12253,6 +12261,8 @@ describe("AgentKitAssistantChat host behavior", () => {
     "superseded",
     "running",
     "missing attachment",
+    "metadata-only image",
+    "unknown source",
     "tied earlier id",
     "tied later id",
   ])("does not offer a lease loss successor when %s", async (reason) => {
@@ -12282,10 +12292,31 @@ describe("AgentKitAssistantChat host behavior", () => {
         },
       };
     }
+    chatMocks.thread.messages =
+      reason === "unknown source" ? [] : [leaseSource];
+    if (reason === "metadata-only image")
+      chatMocks.thread.messages = [
+        {
+          ...leaseSource,
+          metadata: {
+            custom: {
+              submittedRunId: "run-1",
+              agentNativeRetryRequestAttachments: [
+                {
+                  type: "image",
+                  name: "reference.png",
+                  url: "https://files.example.test/reference.png",
+                },
+              ],
+            },
+          },
+        },
+      ];
     if (reason === "missing attachment")
       chatMocks.thread.messages = [
         {
           id: "attachment",
+          metadata: { custom: { submittedRunId: "run-1" } },
           role: "user",
           parts: [{ type: "file", name: "lost.png", mediaType: "image/png" }],
         },

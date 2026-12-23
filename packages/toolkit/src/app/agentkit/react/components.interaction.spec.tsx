@@ -1163,6 +1163,7 @@ describe("AgentKitChat interactions", () => {
                 {
                   id: "source",
                   role: "user",
+                  metadata: { custom: { submittedRunId: "run-m" } },
                   status: "complete",
                   parts:
                     reason === "missing attachment"

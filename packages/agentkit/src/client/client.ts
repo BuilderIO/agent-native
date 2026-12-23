@@ -55,6 +55,7 @@ import {
   createAgentKitProtocolVersionOffer,
   isInlineDataUrl,
   isPersistableAttachmentUrl,
+  persistableFilePart,
   MAX_AGENT_REQUEST_ATTACHMENTS,
   parseAgentEvent,
   parseAgentMessage,
@@ -292,6 +293,70 @@ function metadataRecord(value: unknown): Record<string, unknown> | undefined {
   return value && typeof value === "object" && !Array.isArray(value)
     ? (value as Record<string, unknown>)
     : undefined;
+}
+
+/** An empty list means a known text-only turn. Undefined means a successor
+ * cannot faithfully replay the original turn through the FilePart transport. */
+export function leaseLossContinuationFiles(
+  thread: AgentThreadState,
+  runId: RunId,
+): FilePart[] | undefined {
+  const runs = Object.values(thread.runs);
+  const failed = runs.find((run) => run.id === runId);
+  if (failed?.status !== "failed") return undefined;
+  const startedAt = failed.startedAt;
+  if (
+    runs.some(
+      (other) =>
+        other.id !== runId &&
+        (!startedAt || !other.startedAt || other.startedAt >= startedAt),
+    )
+  )
+    return undefined;
+
+  const prompts = thread.messages.filter((message) => {
+    const custom = metadataRecord(message.metadata?.custom);
+    return (
+      message.role === "user" &&
+      custom?.agentNativeRunNotStarted !== true &&
+      (custom?.submittedRunId ?? custom?.submittedTurnId) === runId
+    );
+  });
+  const [prompt] = prompts;
+  if (!prompt || prompts.length !== 1) return undefined;
+  const custom = metadataRecord(prompt.metadata?.custom);
+  if (custom?.agentNativeRetryAttachmentsUnavailable === true) return undefined;
+
+  const files: FilePart[] = [];
+  for (const part of prompt.parts) {
+    if (part.type !== "file") continue;
+    const stored = persistableFilePart(part);
+    if (
+      part.omitted ||
+      !part.name.trim() ||
+      metadataRecord(part)?.data !== undefined ||
+      (!stored.fileId && !isPersistableAttachmentUrl(stored.url)) ||
+      (part.url !== undefined && !isPersistableAttachmentUrl(part.url))
+    )
+      return undefined;
+    files.push(stored);
+  }
+  // Optimized request images are not a separate continuation payload.
+  const images = custom?.agentNativeRetryRequestAttachments;
+  if (images !== undefined) {
+    if (!Array.isArray(images)) return undefined;
+    for (const image of images) {
+      const item = metadataRecord(image);
+      if (
+        item?.type !== "image" ||
+        item.data !== undefined ||
+        !isPersistableAttachmentUrl(item.url) ||
+        !files.some((file) => file.name === item.name && file.url === item.url)
+      )
+        return undefined;
+    }
+  }
+  return files;
 }
 
 function selectedEngineForDispatch(input: {
@@ -4591,6 +4656,14 @@ export class AgentKitClient implements AgentKitController {
     runId: RunId,
   ): FilePart[] {
     const thread = this.getThread(threadId);
+    if (thread.runs[runId]?.error?.code === "aborted_execution_lease_lost") {
+      const files = leaseLossContinuationFiles(thread, runId);
+      if (!files)
+        throw new AgentKitOperationError(
+          "continuation without the original prompt and files",
+        );
+      return files;
+    }
     const submittedId = this.submittedUserMessages.get(
       this.runKey(threadId, runId),
     );
@@ -5557,9 +5630,31 @@ export class AgentKitClient implements AgentKitController {
     terminalEvent: AgentEvent,
     options: { projectionAlreadyCaughtUp?: boolean } = {},
   ): Promise<void> {
-    this.submittedUserMessages.delete(
-      this.runKey(threadId, terminalEvent.runId),
-    );
+    const key = this.runKey(threadId, terminalEvent.runId);
+    const submittedId = this.submittedUserMessages.get(key);
+    const current = this.getThread(threadId);
+    if (
+      submittedId &&
+      current.runs[terminalEvent.runId]?.error?.code ===
+        "aborted_execution_lease_lost"
+    ) {
+      // Retain the confirmed association before terminal cleanup drops the live map.
+      const messages = current.messages.map((message) => {
+        if (message.id !== submittedId || message.role !== "user")
+          return message;
+        const custom = metadataRecord(message.metadata?.custom);
+        if (custom?.submittedRunId !== undefined) return message;
+        return {
+          ...message,
+          metadata: {
+            ...message.metadata,
+            custom: { ...custom, submittedRunId: terminalEvent.runId },
+          },
+        };
+      });
+      this.setThread(threadId, { ...current, messages });
+    }
+    this.submittedUserMessages.delete(key);
     const snapshotPersistence = this.persistThreadSnapshotToTransport(threadId);
     const completed =
       terminalEvent.type === "run.completed" ||

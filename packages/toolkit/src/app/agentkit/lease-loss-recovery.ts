@@ -1,4 +1,7 @@
-import type { AgentThreadState } from "@agent-native/agentkit";
+import {
+  leaseLossContinuationFiles,
+  type AgentThreadState,
+} from "@agent-native/agentkit";
 import {
   isPersistableAttachmentUrl,
   type AgentMessage,
@@ -102,25 +105,9 @@ export function retryAttachments(message: AgentMessage | undefined) {
   };
 }
 
-// A run id has no chronological meaning. If history can't establish a unique
-// latest failure, a successor might continue a different turn.
 export function canStartLeaseLossSuccessor(
   thread: AgentThreadState,
   runId: string,
 ): boolean {
-  const failed = Object.values(thread.runs).find((run) => run.id === runId);
-  if (failed?.status !== "failed") return false;
-  const startedAt = failed.startedAt;
-  if (
-    Object.values(thread.runs).some(
-      (other) =>
-        other.id !== runId &&
-        (!startedAt || !other.startedAt || other.startedAt >= startedAt),
-    )
-  )
-    return false;
-  const prompt =
-    userMessageForRun(thread.messages, runId) ??
-    thread.messages.findLast((message) => message.role === "user");
-  return !retryAttachments(prompt).hasUnavailableAttachment;
+  return leaseLossContinuationFiles(thread, runId) !== undefined;
 }

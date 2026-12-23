@@ -2771,17 +2771,6 @@ function persistedMessageMetadata(
   const retryRequestAttachments = persistedRetryRequestAttachments(
     custom?.agentNativeRetryRequestAttachments,
   );
-  const keptCustom = {
-    ...refusedCustom,
-    ...(typeof answeredRunId === "string" && answeredRunId
-      ? { agentNativeRecoveryOfRunId: answeredRunId }
-      : {}),
-    ...(retryRequestAttachments.length > 0
-      ? {
-          agentNativeRetryRequestAttachments: retryRequestAttachments,
-        }
-      : {}),
-  };
   const selectionValue = (candidate: unknown): string | undefined => {
     if (
       typeof candidate !== "string" ||
@@ -2793,6 +2782,35 @@ function persistedMessageMetadata(
       return undefined;
     }
     return candidate;
+  };
+  const submittedRunId = selectionValue(custom?.submittedRunId);
+  const submittedTurnId = selectionValue(custom?.submittedTurnId);
+  const requestImages = custom?.agentNativeRetryRequestAttachments;
+  const unavailable =
+    custom?.agentNativeRetryAttachmentsUnavailable === true ||
+    (requestImages !== undefined &&
+      (!Array.isArray(requestImages) ||
+        requestImages.length !== retryRequestAttachments.length)) ||
+    message.parts.some((part) => {
+      if (part.type !== "file") return false;
+      const stored = persistableFilePart(part);
+      return !stored.url && !stored.fileId;
+    });
+  const keptCustom = {
+    ...refusedCustom,
+    ...(message.role === "user" && submittedRunId ? { submittedRunId } : {}),
+    ...(message.role === "user" && submittedTurnId ? { submittedTurnId } : {}),
+    ...(message.role === "user" && unavailable
+      ? { agentNativeRetryAttachmentsUnavailable: true }
+      : {}),
+    ...(typeof answeredRunId === "string" && answeredRunId
+      ? { agentNativeRecoveryOfRunId: answeredRunId }
+      : {}),
+    ...(retryRequestAttachments.length > 0
+      ? {
+          agentNativeRetryRequestAttachments: retryRequestAttachments,
+        }
+      : {}),
   };
   const model = selectionValue(metadata?.model);
   const engine = selectionValue(metadata?.engine);

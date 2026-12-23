@@ -1838,6 +1838,120 @@ describe("AgentKitClient", () => {
     await client.shutdown();
   });
 
+  describe("lease-loss successor after reload", () => {
+    const original = {
+      type: "file" as const,
+      name: "source.png",
+      url: "https://files.example.test/source.png",
+    };
+    const refused = {
+      type: "file" as const,
+      name: "later.png",
+      url: "https://files.example.test/later.png",
+    };
+    async function reload(messages: AgentMessage[]) {
+      const continueRun = vi.fn<NonNullable<AgentTransport["continueRun"]>>(
+        async () => ({ runId: "run-2" }),
+      );
+      const transport = createTransport([]);
+      transport.continueRun = continueRun;
+      transport.getThreadSnapshot = async () => ({
+        id: "thread-1",
+        createdAt: "2026-08-29T00:00:00.000Z",
+        updatedAt: "2026-08-29T00:00:03.000Z",
+        messages: [
+          ...messages,
+          {
+            id: "later",
+            role: "user",
+            parts: [refused],
+            metadata: {
+              custom: {
+                agentNativeRunNotStarted: true,
+                submittedRunId: "run-refused",
+              },
+            },
+          },
+        ],
+        runs: [
+          {
+            id: "run-1",
+            threadId: "thread-1",
+            status: "failed",
+            startedAt: "2026-08-29T00:00:00.000Z",
+            lastSequence: 2,
+            error: {
+              code: "aborted_execution_lease_lost",
+              message: "Run interrupted.",
+              retryable: false,
+            },
+          },
+        ],
+        activeRunIds: [],
+      });
+      const client = new AgentKitClient({ transport });
+      await client.loadThread("thread-1");
+      return { client, continueRun };
+    }
+
+    it("sends only the linked prompt's files even after a later refused prompt", async () => {
+      const { client, continueRun } = await reload([
+        {
+          id: "source",
+          role: "user",
+          parts: [original],
+          metadata: { custom: { submittedRunId: "run-1" } },
+        },
+      ]);
+      expect(continueRun).not.toHaveBeenCalled();
+      await client.continueRun("thread-1", "run-1");
+      expect(continueRun).toHaveBeenCalledTimes(1);
+      expect(continueRun.mock.calls[0]?.[0]).toEqual({
+        threadId: "thread-1",
+        runId: "run-1",
+        attachments: [original],
+      });
+      await client.shutdown();
+    });
+
+    it.each([
+      ["unlinked", {}],
+      [
+        "unavailable",
+        {
+          submittedRunId: "run-1",
+          agentNativeRetryAttachmentsUnavailable: true,
+        },
+      ],
+      [
+        "metadata-only",
+        {
+          submittedRunId: "run-1",
+          agentNativeRetryRequestAttachments: [
+            { type: "image", name: original.name, url: original.url },
+          ],
+        },
+      ],
+    ] as const)(
+      "refuses %s attachments before sending a successor",
+      async (_, custom) => {
+        const { client, continueRun } = await reload([
+          {
+            id: "source",
+            role: "user",
+            parts: [{ type: "text", text: "Look at this" }],
+            metadata: { custom },
+          },
+        ]);
+        await expect(
+          client.continueRun("thread-1", "run-1"),
+        ).rejects.toBeInstanceOf(AgentKitOperationError);
+        expect(continueRun).not.toHaveBeenCalled();
+        await client.shutdown();
+      },
+    );
+  });
+
   it("continues a stopped run with its turn's durable attachments, never bytes", async () => {
     const continueRun = vi.fn<NonNullable<AgentTransport["continueRun"]>>(
       async () => ({ runId: "run-2" }),

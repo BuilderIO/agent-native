@@ -5020,6 +5020,42 @@ describe("createAgentNativeAgentKitTransport", () => {
       await transport.dispose();
     });
 
+    it("retains the submitted run and missing-image marker across reload without inline data", async () => {
+      const threadId = "thread-lease-missing";
+      const transport = threadServer({}, threadId);
+      await transport.persistThreadSnapshot?.({
+        threadId,
+        snapshot: {
+          id: threadId,
+          createdAt: "2026-10-01T00:00:00.000Z",
+          updatedAt: "2026-10-01T00:00:01.000Z",
+          messages: [
+            {
+              id: "original",
+              role: "user",
+              parts: [{ type: "text", text: "Describe this image" }],
+              metadata: {
+                custom: {
+                  submittedRunId: "run-original",
+                  agentNativeRetryAttachmentsUnavailable: true,
+                  ignored: "data:image/png;base64,private-pixels",
+                },
+              },
+            },
+          ],
+        },
+      });
+      const reloaded = await transport.getThreadSnapshot?.({ threadId });
+      expect(reloaded?.messages[0]?.metadata).toEqual({
+        custom: {
+          submittedRunId: "run-original",
+          agentNativeRetryAttachmentsUnavailable: true,
+        },
+      });
+      expect(JSON.stringify(reloaded)).not.toContain("private-pixels");
+      await transport.dispose();
+    });
+
     it("persists only durable retry image fields needed by Continue after reload", async () => {
       const threadId = "thread-continue-resized-image";
       const transport = threadServer({}, threadId);
@@ -5112,6 +5148,7 @@ describe("createAgentNativeAgentKitTransport", () => {
 
       expect(reloaded?.messages[0]?.metadata).toEqual({
         custom: {
+          agentNativeRetryAttachmentsUnavailable: true,
           agentNativeRetryRequestAttachments: [
             {
               type: "image",
