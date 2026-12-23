@@ -127,7 +127,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "export-in-marktext",
       heading: "Can MarkText save a PDF or a Word document?",
-      body: "PDF, yes. **MarkText makes PDFs and web pages by itself, in a choice of three looks.** We saved a short report as a web page, checked its code with a command-line tool and found a link to a picture on our own computer, so check your pictures before you put one online. You can set the paper size and margins and add a line of text at the top or bottom. It has no setting for page numbers, though, and Typora does. We didn’t try Word files. MarkText’s code shows they need Pandoc, a free helper that Typora uses for them too. In MarkText you also switch on the Pandoc menu in the settings.",
+      body: "Yes to both. **MarkText can save PDFs and web pages on its own, in a choice of three looks. Word documents need a free helper called Pandoc.** We saved a short report as a web page, checked its code with a command-line tool and found a link to a picture on our own computer, so check your pictures before you put one online. You can set the paper size and margins and add a line of text at the top or bottom. It has no setting for page numbers, though, and Typora does. We didn’t try Word files. Typora needs Pandoc for them too. In MarkText you also switch on the Pandoc menu in the settings.",
       images: [],
       credit: [
         {

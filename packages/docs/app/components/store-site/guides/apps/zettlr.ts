@@ -13,7 +13,7 @@ export const zettlr: AppGuide = {
     "Zettlr turns Markdown into finished text as you type, like Typora, then adds what a long piece of work needs: citations, chapters, linked notes and Word files.",
   verdict: {
     intro:
-      "Zettlr suits theses, papers and books, and it’s free. **It keeps your sources, chapters and notes in one place, but turn on autosave before you start.** If you link notes to each other, read each export before you send it, because Zettlr’s first settings take those links out, names and all.",
+      "Zettlr suits theses, papers and books, and it’s free. **It keeps your sources, chapters and notes in one place, but turn on autosave before you start.** If you link notes to each other, check the finished document before you send it. By default, Zettlr removes both the links and the names.",
     good: [
       "**Citing a source takes a few letters.** Type @ and part of a name, pick the book, and Zettlr builds the list of references. It reads a file saved from Zotero. Typora has no Zotero link of its own.",
       "**Separate chapters become one document.** Its guide says you put them in a project, choose their order and save them all as one file.",
@@ -21,7 +21,7 @@ export const zettlr: AppGuide = {
     ],
     bad: [
       "**Autosave is off at first.** Twice on Linux we forced Zettlr to quit with a new sentence unsaved, and both times the sentence was gone. Turn autosave on before you write anything.",
-      "**Linked names can vanish from your finished document.** Zettlr’s code shows that its first settings remove links written as [[note name]] completely when you export. The settings also have a choice called “Unlink internal links”, which we haven’t tried. Read the finished document before you send it.",
+      "**Linked names can vanish from your finished document.** Zettlr’s code shows that its default settings remove links written as [[note name]] completely when you export. The settings also have a choice called “Unlink internal links”, which we haven’t tried. Read the finished document before you send it.",
       "**There’s a lot to learn.** One person who wrote a thesis in Zettlr found the learning curve steep. A PDF laid out like a printed paper usually needs LaTeX, another free program.",
     ],
   },
@@ -101,7 +101,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "chapters-in-zettlr",
       heading: "Can Zettlr turn chapters into one document?",
-      body: "Yes. **Turn a folder into a project, choose the files and their order, and Zettlr exports them as one document.** That comes from its guide, not from a test of ours. You can keep notes and drafts in the same folder and leave them out. If you add or rename a chapter later, you have to update the list yourself. Typora’s export guide covers one file at a time.",
+      body: "Yes. **Turn a folder into a project, choose the files and their order, and Zettlr exports them as one document.** Zettlr’s guide explains how to do this. You can keep notes and drafts in the same folder and leave them out. If you add or rename a chapter later, you have to update the list yourself. Typora’s export guide covers one file at a time.",
       images: [
         {
           label:
@@ -121,7 +121,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "notes-in-zettlr",
       heading: "Can I link and search my notes in Zettlr?",
-      body: "Yes. **One search covers a whole folder and shows the words around each match.** Typora searches a folder too. Zettlr adds tags, a list of related notes and links written as [[note name]]. Its guide also describes a map of how notes connect, in the window called More statistics. Check those links when you export, though. Zettlr’s code shows that its first settings remove them completely, so a sentence that uses a note’s name can end up with a gap. The import and export settings also have a choice called “Unlink internal links”. The code says it removes only the brackets, but we haven’t tried it. Zettlr can also open the folder you use with Obsidian, and some people use both apps on it. Close a file in Zettlr before you change it anywhere else. When we changed an open file in another program on Linux, its tab showed the new title but the page kept the old text until we opened it again. One person says Zettlr is “always crashing” when that happens.",
+      body: "Yes. **One search covers a whole folder and shows the words around each match.** Typora searches a folder too. Zettlr adds tags, a list of related notes and links written as [[note name]]. Its guide also describes a map of how notes connect, in the window called More statistics. Check those links when you export, though. Zettlr’s code shows that its default settings remove them completely, so a sentence that uses a note’s name can end up with a gap. The import and export settings also have a choice called “Unlink internal links”. The code says it removes only the brackets, but we haven’t tried it. Zettlr can also open the folder you use with Obsidian, and some people use both apps on it. Close a file in Zettlr before you change it anywhere else. When we changed an open file in another program on Linux, its tab showed the new title but the page kept the old text until we opened it again. One person says Zettlr is “always crashing” when that happens.",
       images: [
         {
           label: "Zettlr, one search across four chapters",
@@ -147,7 +147,7 @@ export const zettlr: AppGuide = {
           href: "https://docs.zettlr.com/en/pkms/graph.html",
         },
         {
-          text: "What the first settings do to linked names",
+          text: "What the default settings do to linked names",
           href: "https://github.com/Zettlr/Zettlr/blob/v4.11.1/source/app/service-providers/config/get-config-template.ts#L361",
         },
         {
