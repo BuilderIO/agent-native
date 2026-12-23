@@ -9,16 +9,7 @@ export const illustratorAlternatives: AlternativesGuide = {
   original: {
     intro:
       "The standard for professional logos, packaging and print, with native support for .ai files.",
-    slides: [
-      {
-        src: "/store-preview/workflows/illustrator-window.webp",
-        alt: "A blue square selected in Adobe Illustrator with the Properties panel open",
-        caption:
-          "Select a shape in Illustrator to see its size and position on the right.",
-        width: 2804,
-        height: 2156,
-      },
-    ],
+    slides: [],
     review: {
       intro:
         "Illustrator is a drawing table with a drawer for everything. You place points, bend the lines between them and stack the shapes into a logo, a label or a map. **There’s a tool for almost any job, and most people learn only the ones they need.**",
