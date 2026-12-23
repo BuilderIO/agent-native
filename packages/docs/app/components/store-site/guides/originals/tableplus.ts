@@ -20,8 +20,9 @@ export const tableplus: OriginalGuide = {
     },
     {
       src: "/store-preview/guides/tableplus/diagram-tableplus.webp",
-      alt: "The tables of an airline database in TablePlus, with linked tables sharing a color.",
-      caption: "TablePlus gives linked tables the same color in its diagram.",
+      alt: "A TablePlus diagram with lines connecting the airline’s tables.",
+      caption:
+        "In TablePlus, follow the line from tickets to bookings to see how the two tables fit together.",
     },
     {
       src: "/store-preview/guides/tableplus/chart-tableplus.webp",
@@ -31,32 +32,32 @@ export const tableplus: OriginalGuide = {
     },
   ],
   plans:
-    "A TablePlus license is **$99 once for one computer**, with a year of updates and use on two iPhones or iPads while those updates last. You keep the computer app after that, and another year of updates costs $59. The free version never expires, but it stops at two tabs, two windows, two filters and one dashboard, with no filters on Windows. Prices checked December 2026.",
+    "A one-time TablePlus license costs **$99 for one computer** and includes a year of updates. You can keep using the last version it covers. The free version allows two tabs, two windows and two advanced filters at a time. Prices checked December 2026.",
   choices: [
     [
       "TablePro",
       "https://tablepro.app/",
-      "for the closest thing to an open source TablePlus, on Mac, Linux, iPhone and iPad. It’s young, and charts need its paid plan",
+      "for a Mac app with a spare layout and a diagram of your tables",
     ],
     [
       "Sequel Ace",
       "https://sequel-ace.com/",
-      "for MySQL and MariaDB on a Mac, with nothing to buy. It saves an edit as soon as you move to another row",
+      "for MySQL on a Mac, if you’re comfortable saving an edit as you move to the next row",
     ],
     [
       "Beekeeper Studio",
       "https://www.beekeeperstudio.io/",
-      "for the same simple approach on Mac, Windows and Linux. Its free edition also stops at two filters, and its maker asks larger organizations to buy a license",
+      "for a simple view of your query and the rows it returns",
     ],
     [
       "DbGate",
-      "https://www.dbgate.io/",
-      "for MongoDB and Redis for free, or an app your team can open in a browser",
+      "https://github.com/dbgate/dbgate#readme",
+      "for working with MongoDB and SQL databases in one free app, according to DbGate’s list of supported databases",
     ],
     [
       "HeidiSQL",
       "https://www.heidisql.com/",
-      "for light, quick work on MySQL and MariaDB, mainly on Windows. It saves an edit as soon as you move to another row",
+      "for editing MySQL tables on Windows, where moving to the next row saves your change",
     ],
   ],
   guideLink: "Compare TablePlus alternatives",
@@ -65,7 +66,7 @@ export const tableplus: OriginalGuide = {
       kind: "images",
       id: "everyday-query",
       heading: "How close do the free apps feel to TablePlus?",
-      body: "Here’s an airline’s flight data in each app, with the routes ranked. **TablePro looks most like TablePlus, and DBeaver looks least like it.** Beekeeper Studio is just as sparing with buttons. Sequel Ace and HeidiSQL have a smaller MySQL copy, ranked by flights instead of revenue.",
+      body: "**TablePro looks closest to TablePlus.** On a Mac, both leave the space around your SQL almost empty. DBeaver Community fits more controls around the same query. Sequel Ace and HeidiSQL use a smaller MySQL copy of the airline database and rank routes by flights instead of revenue.",
       images: [
         {
           label: "TablePlus",
@@ -116,7 +117,7 @@ export const tableplus: OriginalGuide = {
       kind: "images",
       id: "fixing-data",
       heading: "Can I change data as safely as in TablePlus?",
-      body: "TablePlus holds your changes until you commit them. That habit is worth keeping, and DBeaver, TablePro, Beekeeper Studio and DbGate all share it. **Sequel Ace and HeidiSQL don’t: move to another row and your change is already in the database.** Take care with them on live data.",
+      body: "**TablePlus and DBeaver Community both let you review a change before it reaches the database.** TablePro, Beekeeper Studio and DbGate also hold edits. In Sequel Ace and HeidiSQL, moving to the next row saves the change.",
       images: [
         {
           label: "TablePlus",
@@ -167,7 +168,7 @@ export const tableplus: OriginalGuide = {
       kind: "images",
       id: "database-diagram",
       heading: "Can I see how my database fits together?",
-      body: "TablePlus draws a diagram and lets you change tables from it. **DBeaver, TablePro and DbGate draw one for free.** Sequel Ace, Beekeeper Studio’s free edition and HeidiSQL list each table’s structure instead.",
+      body: "**DBeaver Community, TablePro and DbGate draw the links between tables for free.** TablePlus also lets you edit the diagram, according to its guide. The Sequel Ace, Beekeeper Studio and HeidiSQL windows below show one table at a time.",
       images: [
         {
           label: "TablePlus",

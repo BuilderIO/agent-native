@@ -379,7 +379,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   }
   const targetRepo = project(root);
   if (inspect) {
-    const current = targetRepo.status();
+    const current = targetRepo.status(true);
     return {
       ...current,
       next: updateNotice(root, current.commit),

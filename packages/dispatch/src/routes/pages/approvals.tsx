@@ -9,6 +9,7 @@ import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
 import { ActionQueryError } from "../../components/action-query-error";
+import { DispatchAdminGate } from "../../components/admin-access";
 import { DispatchShell } from "../../components/dispatch-shell";
 import { Button } from "../../components/ui/button";
 import {
@@ -23,7 +24,7 @@ export function meta() {
   return [{ title: "Approvals — Dispatch" }];
 }
 
-export default function ApprovalsRoute() {
+function ApprovalsPage() {
   const t = useT();
   const settingsQuery = useActionQuery("get-dispatch-settings", {});
   const approvalsQuery = useActionQuery("list-dispatch-approvals", {});
@@ -198,5 +199,13 @@ export default function ApprovalsRoute() {
         </section>
       </div>
     </DispatchShell>
+  );
+}
+
+export default function ApprovalsRoute() {
+  return (
+    <DispatchAdminGate title="Approvals">
+      <ApprovalsPage />
+    </DispatchAdminGate>
   );
 }

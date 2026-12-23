@@ -193,7 +193,7 @@ export default defineAction({
 
     const screen: Record<string, unknown> = {
       counts: { ...overview.counts, ...vaultOverview },
-      approvalPolicy: overview.settings,
+      ...(overview.settings ? { approvalPolicy: overview.settings } : {}),
     };
     if (navigation) screen.navigation = navigation;
 

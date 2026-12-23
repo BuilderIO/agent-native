@@ -11,6 +11,13 @@ type EditorWindow = {
   alt: string;
   caption?: string | undefined;
 };
+
+/** The page heading: beside its pictures, or one column when it has none. */
+export const heroGrid = (pictures: number) =>
+  "grid items-center gap-8" + (pictures ? " md:grid-cols-2" : "");
+export const heroText = (pictures: number) =>
+  "flex min-w-0 flex-col gap-5" + (pictures ? "" : " lg:max-w-[75%]");
+
 export function EditorWindows({
   windows,
   note,

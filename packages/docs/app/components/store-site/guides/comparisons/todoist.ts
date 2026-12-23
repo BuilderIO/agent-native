@@ -13,10 +13,9 @@ export const todoist: GuideData = {
         sources: [
           "https://www.todoist.com/help/articles/set-a-recurring-due-date-in-todoist-YUYVJJAV",
           "https://super-productivity.com/docs/reference/short-syntax/",
-          "https://vikunja.io/features/",
+          "https://vikunja.io/help/quick-add-magic/",
         ],
         note: "Super Productivity understands “every friday” or “next tuesday 10am” only with an @ in front.",
-        tested: [1, 2],
       },
       {
         id: "time-tracking",
@@ -28,7 +27,6 @@ export const todoist: GuideData = {
           "https://vikunja.io/pro/",
         ],
         note: "Todoist needs the Toggl Track browser extension and an account for this, and it works only in Todoist’s web app. Toggl says you don’t need one of its paid plans. Vikunja has a timer in Pro, a paid add-on for people who run their own server. It’s in private testing, with a waiting list.",
-        tested: [1],
       },
       {
         id: "plan-day",
@@ -40,7 +38,6 @@ export const todoist: GuideData = {
           "https://github.com/go-vikunja/vikunja/issues/46",
         ],
         note: "Super Productivity adds up the hours planned for each day. Todoist Pro lets you give tasks a length and place them on a calendar. Vikunja has no time estimates for tasks.",
-        tested: [1],
       },
       {
         id: "focus-timer",
@@ -52,7 +49,6 @@ export const todoist: GuideData = {
           "https://vikunja.io/docs/integrations/",
         ],
         note: "Todoist’s 2day add-on starts 25-minute focus sessions from a task and reminds you to take breaks. In Super Productivity, turn on Focus mode in the settings first. A separate app for Vikunja on iPhone, iPad and Mac, called mDone, has a focus timer, but its page doesn’t mention breaks.",
-        tested: [1],
       },
       {
         id: "calendar",
@@ -64,7 +60,6 @@ export const todoist: GuideData = {
           "https://github.com/go-vikunja/vikunja/issues/1364",
         ],
         note: "Todoist’s calendar needs Pro. In Super Productivity, turn on Schedule in the settings first. Vikunja has no built-in calendar. People have asked for one.",
-        tested: [1],
       },
       {
         id: "deadlines",
@@ -160,11 +155,10 @@ export const todoist: GuideData = {
         values: ["missing", "verified", "verified"],
         sources: [
           "https://www.todoist.com/security",
-          "https://super-productivity.com/download/",
-          "https://vikunja.io/features/",
+          "https://super-productivity.com/docs/reference/web-app-vs-desktop/",
+          "https://vikunja.io/docs/installing/",
         ],
         note: "Todoist keeps your tasks in its own cloud.",
-        tested: [1, 2],
       },
       {
         id: "repeating",
@@ -176,7 +170,6 @@ export const todoist: GuideData = {
           "https://vikunja.io/help/dates-and-reminders/",
         ],
         note: "Vikunja can repeat every two weeks or on the same day each month, but not on the third Friday.",
-        tested: [1, 2],
       },
       {
         id: "subtasks",
@@ -195,9 +188,8 @@ export const todoist: GuideData = {
         sources: [
           "https://www.todoist.com/pricing",
           "https://super-productivity.com/docs/explanation/board-view/",
-          "https://vikunja.io/features/",
+          "https://vikunja.io/help/views",
         ],
-        tested: [1, 2],
       },
       {
         id: "saved-filters",
@@ -269,6 +261,7 @@ export const todoist: GuideData = {
         },
       ],
     },
+    { name: "Vikunja" },
   ],
   questions: [
     [
@@ -305,5 +298,5 @@ export const todoist: GuideData = {
   takeaway:
     "**Switch to Super Productivity** if you bill by the hour, lose track of your day or want more than a list.\n\n**Switch to Vikunja** if you share projects and want them on your own server.\n\n**Who should stay with Todoist?** Stay if you add most tasks from your phone, or if family and coworkers already share lists with you. Those are the hard parts to replace. If the free plan does the job, there’s nothing to gain by leaving.",
   method:
-    "We used Super Productivity in a browser and ran Vikunja on our own computer. We haven’t signed in to Todoist, so what we say about it comes from its help pages, its price page and the people who use it. The Todoist picture is its maker’s own. We haven’t moved a real Todoist account either. What we say about the Todoist importers comes from the apps and their guides. The warnings about Vikunja and CSV files come from a small file we made ourselves in Todoist’s layout. Prices come from each maker’s own pages.\n\nEach report is one person describing their own use. They were picked from Hacker News and Linux app store reviews, so they show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 40 reports about it, and lists of bug reports never count, because people go there when something breaks.\n\nThe exhibition in our pictures is a sample plan with made-up tasks and dates.",
+    "Our descriptions of Super Productivity and Vikunja come from their guides. We haven’t signed in to Todoist, so what we say about it comes from its help pages, its price page and the people who use it. The Todoist picture is its maker’s own. We haven’t moved a real Todoist account either. Each app’s guide describes its Todoist importer. Prices come from each maker’s own pages.\n\nEach report is one person describing their own use. They were picked from Hacker News and Linux app store reviews, so they show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 40 reports about it, and lists of bug reports never count, because people go there when something breaks.",
 };
