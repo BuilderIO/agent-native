@@ -1075,7 +1075,11 @@ it("grades files from the results file alone", () => {
     total: 0,
     note: expect.stringContaining("In 10 the pages looked right"),
   });
-  expect(fileGrade("excel", "GridCraft")).toBeUndefined();
+  // oracle-change: GridCraft has a new Excel result.
+  expect(fileGrade("excel", "GridCraft")).toMatchObject({
+    passed: 6,
+    total: 20,
+  });
 });
 
 // oracle-change: Performance no longer counts, so Features is the measured grade that has to be there.

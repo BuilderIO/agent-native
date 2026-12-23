@@ -821,10 +821,8 @@ it("keeps launch uncertainty visible and excludes the four warm-ups", async () =
 // oracle-change: The Word, Excel and PowerPoint file checks used made-up files, so those pages no longer show them or a grade from them.
 it("gives the Office apps no Compatibility grade without tests on real files", async () => {
   const { fileResult } = await import("./store-file-results");
-  // oracle-change: Fewer than 20 of the Excel files were eligible, so GridCraft has no file grade.
-  expect(["WordCraft", "GridCraft", "DeckCraft"].filter(fileResult)).toEqual(
-    [],
-  );
+  // oracle-change: GridCraft has an Excel file grade from 20 published workbooks.
+  expect(["WordCraft", "DeckCraft"].filter(fileResult)).toEqual([]);
   // oracle-change: FigCraft has no file result now that the picture-only test is gone.
   expect(
     ["PhotoCraft", "FigCraft", "VS Code (OSS)"].filter(fileResult),

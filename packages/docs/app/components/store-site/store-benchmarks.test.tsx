@@ -137,8 +137,8 @@ it("counts only the apps with a score at the chosen weights", () => {
     fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
       target: { value: "100" },
     });
-  // oracle-change: Ten more apps wait for their file tests, leaving 47 ranked apps apart from the 20 on hold.
-  expect(text()).toContain("Showing 12 of 47 ranked apps");
+  // oracle-change: GridCraft and LibreOffice Calc have a new Excel file result and are back in the ranking.
+  expect(text()).toContain("Showing 12 of 49 ranked apps");
   compatibility();
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
@@ -177,9 +177,9 @@ it("says how many ranked apps have a score when fewer than 12 do", () => {
   const scored = chart(view).length;
   expect(scored).toBe(3);
   expect(scored).toBeLessThan(12);
-  // oracle-change: Changing weights still uses the same 47 ranked apps.
+  // oracle-change: Changing weights still uses the same 49 ranked apps.
   expect(view.container.textContent).toContain(
-    `${scored} of 47 apps have a score with these weights.`,
+    `${scored} of 49 apps have a score with these weights.`,
   );
 });
 
@@ -205,11 +205,11 @@ it("shows only the grades that count for an app on hold", () => {
     row.testing ? { ...row, feedback: 75 } : row,
   );
   expect(rows.filter((row) => row.testing && row.feedback === 75)).toHaveLength(
-    // oracle-change: MuseScore Studio, four Excel apps, Zettlr, three video apps, drawDB and ten more apps are on hold because of their files.
-    20,
+    // oracle-change: GridCraft and LibreOffice Calc have a new Excel file result and are back in the ranking.
+    18,
   );
   const { testing } = rankApps(rows.map(guideScore));
-  // oracle-change: The same 20 apps.
+  // oracle-change: The same apps.
   expect(testing.map(({ app }) => app).sort()).toEqual([
     "AFFiNE",
     "AppFlowy",
@@ -219,9 +219,7 @@ it("shows only the grades that count for an app on hold", () => {
     "FilmCraft",
     "GenOffice Docs",
     "GenOffice Sheets",
-    "GridCraft",
     "Kdenlive",
-    "LibreOffice Calc",
     "LibreOffice Writer",
     "MaterialCraft",
     "MuseScore Studio",
@@ -570,12 +568,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   // oracle-change: FilmCraft is on hold now, so VectorCraft stands in for it.
   for (const app of ["FigCraft", "VectorCraft", "Brave"])
     expect(find(app)).toEqual({ rank: "—", app, score: "No score" });
-  // oracle-change: GridCraft is on hold until it has a new file count.
-  expect(find("GridCraft")).toEqual({
-    rank: "—",
-    app: "GridCraft",
-    score: "Waiting for a file grade",
-  });
+  // oracle-change: Compatibility alone ranks GridCraft by its Excel result.
+  expect(value("GridCraft")).toBeCloseTo(30, 0);
   const ranks = ranking(view).map(({ rank }) => rank);
   expect(ranks.slice(ranks.indexOf("—")).every((rank) => rank === "—")).toBe(
     true,

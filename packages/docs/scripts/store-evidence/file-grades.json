@@ -147,6 +147,15 @@
       "Material Maker": "Can’t open Substance 3D Designer projects"
     }
   },
+  "excel": {
+    "label": "Workbooks that kept the edit and looked right in the app and back in Excel",
+    "total": 20,
+    "note": "Graded on 20 workbooks published by other people. Two of the 20 are sample files that a software library keeps for its own tests.",
+    "passed": {
+      "GridCraft": 6,
+      "LibreOffice Calc": 7
+    }
+  },
   "google-sheets": {
     "label": "Spreadsheets that kept the edit and looked right back in Google Sheets",
     "total": 20,

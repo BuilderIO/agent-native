@@ -742,8 +742,8 @@ export const gradeReasons: Partial<
     "GenOffice Sheets": {
       Compatibility: {
         sentence:
-          "We left out two Excel workbooks, leaving 18 of the 20 needed for a grade.",
-        status: "Can't test yet",
+          "We haven’t finished our new Excel file test, so this app has no final count yet.",
+        status: "Not tested",
       },
       Development: {
         sentence:
@@ -767,37 +767,15 @@ export const gradeReasons: Partial<
       },
     },
     GridCraft: {
-      Compatibility: {
-        sentence:
-          "We left out two Excel workbooks, leaving 18 of the 20 needed for a grade.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
-      Overall: {
-        sentence:
-          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about working with spreadsheets in GridCraft, so we haven’t graded user feedback.",
         status: "Too few reports",
-      },
-    },
-    "LibreOffice Calc": {
-      Compatibility: {
-        sentence:
-          "We left out two Excel workbooks, leaving 18 of the 20 needed for a grade.",
-        status: "Can't test yet",
-      },
-      Overall: {
-        sentence:
-          "We took down the file grade and haven’t replaced it yet. A new grade could change the Overall score a lot.",
-        status: "Not tested",
       },
     },
     "Microsoft Excel": {
@@ -3491,20 +3469,10 @@ export const gradeReasons: Partial<
   },
   "reviews/gridcraft": {
     GridCraft: {
-      Compatibility: {
-        sentence:
-          "We left out two Excel workbooks, leaving 18 of the 20 needed for a grade.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
-      },
-      Overall: {
-        sentence:
-          "We took down the file count and haven't replaced it yet. The new result could change the Overall score a lot.",
-        status: "Not tested",
       },
       "User feedback": {
         sentence:

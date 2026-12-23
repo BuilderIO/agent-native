@@ -21,16 +21,26 @@ function rowsFor(slug: string) {
   return guideScores(guide).rows;
 }
 
-// oracle-change: Fewer than 20 eligible workbooks leave the counts outside the score.
-it("leaves the Excel file grade out of Overall on guides and reviews", () => {
-  for (const row of rowsFor("excel")) {
-    const result = guideScore(row);
-    expect(result.compatibility).toBeUndefined();
-    expect(result.waiting).toContain("Compatibility");
-    expect(result.complete).toBe(false);
-    // An app whose file count we took down has no Overall until a new one is in.
-    expect(result).toMatchObject({ hold: "testing", score: null });
+it("uses each Excel file result on the guide and the reviews", () => {
+  const excel = rowsFor("excel").map(guideScore);
+  const scores = (ids: string[]) => excel.filter((row) => ids.includes(row.id));
+  // oracle-change: These apps have a file grade from 20 published workbooks.
+  expect(
+    Object.fromEntries(
+      scores(["gridcraft", "libreoffice"]).map((row) => [
+        row.id,
+        row.compatibility?.passed,
+      ]),
+    ),
+  ).toEqual({ gridcraft: 6, libreoffice: 7 });
+  for (const result of scores(["gridcraft", "libreoffice"])) {
+    expect(result.hold).toBeUndefined();
+    expect(result.score).not.toBeNull();
   }
+  for (const result of scores(["genoffice", "univer"]))
+    expect(result).toMatchObject({ hold: "testing", score: null });
+  for (const result of scores(["genoffice", "univer"]))
+    expect(result.compatibility).toBeUndefined();
   // oracle-change: GridCraft's own count moves Overall by only five points.
   const sheets = rowsFor("google-sheets");
   const gridcraft = sheets.find((row) => row.id === "gridcraft");
@@ -41,13 +51,16 @@ it("leaves the Excel file grade out of Overall on guides and reviews", () => {
   expect(counted.score).toBeCloseTo(50, 5);
   for (const row of sheets.filter((item) => item.id !== "gridcraft"))
     expect(guideScore(row)).toMatchObject({ hold: "testing", score: null });
-  for (const id of ["gridcraft", "univer"]) {
+  const scoreOf = (id: string) => {
     const review = reviews.find((item) => item.id === id);
     if (!review) throw new Error("Missing review " + id);
-    const result = guideScore(reviewReport(review).score);
-    expect(result.values[1]).toBeNull();
-    expect(result).toMatchObject({ hold: "testing", score: null });
-  }
+    return guideScore(reviewReport(review).score);
+  };
+  expect(scoreOf("univer")).toMatchObject({ hold: "testing", score: null });
+  // oracle-change: The GridCraft review follows its Excel result.
+  expect(scoreOf("gridcraft").score).toBe(
+    excel.find((row) => row.id === "gridcraft")?.score,
+  );
 });
 
 it("keeps the Excel file grades off the Google Sheets guide", () => {
