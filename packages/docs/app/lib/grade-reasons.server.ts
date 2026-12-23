@@ -2091,7 +2091,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     "LibreOffice Writer": {
       Compatibility: {
         sentence:
-          "We haven’t reopened edited documents from this app in Word yet to check whether text and layout stay intact.",
+          "We haven’t finished comparing how these documents look in Writer and in Word.",
         status: "Not tested",
       },
       Performance: {
