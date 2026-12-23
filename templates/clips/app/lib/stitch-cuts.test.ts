@@ -141,8 +141,10 @@ it.each([
     // The first picture is gray after a cut and black for a whole source.
     // Only this picture moves forward, keeping the later change in sync.
     const boundary = opening || late ? 0 : 10;
+    const pixel = frames[boundary];
+    assert.isDefined(pixel, `Missing opening picture at frame ${boundary}`);
     const expectedPixel = late ? 0 : 128;
-    expect(Math.abs(frames[boundary] - expectedPixel)).toBeLessThan(38);
+    expect(Math.abs(pixel - expectedPixel)).toBeLessThan(38);
     const expected = late ? 5.8 : opening ? 2.8 : 3.8;
     const onset = {
       picture: frames.findIndex((v) => v > 230) / 10,
