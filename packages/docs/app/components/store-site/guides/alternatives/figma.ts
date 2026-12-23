@@ -102,7 +102,7 @@ export const figmaAlternatives: AlternativesGuide = {
         },
         {
           q: "Is Figma’s free plan enough for one person?",
-          a: "Yes, for learning and small jobs. You get as many drafts as you like. A shared team folder stops at three design files, and that’s usually when people start paying.",
+          a: "Yes, for learning and small jobs. You get as many drafts as you like. A shared team folder stops at three design files.",
           sources: [["Figma’s prices", "https://www.figma.com/pricing/"]],
         },
       ],

@@ -82,6 +82,9 @@ export const figcraft: AppGuide = {
   feedback: "One reviewer kept finding tools where Figma keeps them.",
   method: [
     [
+      "FigCraft’s Features grade fell from B to C because we now give half credit for its desktop assistant and connecting your own AI account.",
+    ],
+    [
       "In FigCraft 0.20.0, the web edition Get installs, we saw the Share options and a local component with library and Publish controls. We didn’t start a session or publish anything.",
     ],
     [
