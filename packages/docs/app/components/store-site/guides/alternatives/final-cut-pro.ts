@@ -316,7 +316,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Plan to rebuild part of the edit.** FilmCraft’s import code skips titles, separate audio clips, multicam clips and synced clips in FCPXML.",
-          "**Don’t count on gradual speed changes.** FilmCraft 0.21.1 has a Time Remapping control, but an open bug report says it doesn’t change how a clip plays. Its code agrees.",
+          "**Don’t count on gradual speed changes.** FilmCraft 0.21.1 has a Time Remapping control, but it had no effect when we tried it in the browser version. The clip played and exported at normal speed.",
           "**Bring your captions.** FilmCraft’s documentation for version 0.21.1 says speech recognition is switched off in release builds. Its manual lists SRT import and export.",
         ],
         quotes: [
