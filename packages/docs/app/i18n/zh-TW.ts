@@ -300,9 +300,8 @@ const messages = {
       "squoosh-limit-size": {
         task: "把 JPEG 壓縮到 200 KB 限制內",
         workflow:
-          "選擇 MozJPEG，在 Limit size 中輸入 200 KB，按一下 Fit。這張照片的品質從 75 降到 17，檔案大小從 862,478 位元組降到 198,558 位元組。拖曳分隔線以檢查毛髮細節。如果最低品質仍超出限制，請縮小圖片尺寸再試一次。",
-        beforeAlt: "品質為 75 的 JPEG 超過 200 KB 限制。",
-        alt: "同一張照片在品質為 17 時小於 200 KB。",
+          "選擇 MozJPEG，在 Limit size 中輸入 200 KB，按一下 Fit。拖曳分隔線以檢查毛髮細節。如果最低品質仍超出限制，請縮小圖片尺寸再試一次。",
+        alt: "Squoosh 中小貓熊照片上的分隔線和 Limit size 輸入欄位。",
       },
       "univer-compare-sheets": {
         task: "比較試算表的兩個版本",

@@ -348,9 +348,8 @@ const deDE = {
       "squoosh-limit-size": {
         task: "Ein JPEG auf 200 KB komprimieren",
         workflow:
-          "Wähle MozJPEG, gib unter Limit size 200 KB ein und klicke auf Fit. Bei diesem Foto sank die Qualität von 75 auf 17 und die Dateigröße von 862.478 auf 198.558 Byte. Ziehe die Trennlinie über das Fell, um die Details zu prüfen. Ist die Datei selbst bei niedrigster Qualität zu groß, verkleinere die Bildmaße und versuche es erneut.",
-        beforeAlt: "Bei Qualität 75 überschreitet das JPEG 200 KB.",
-        alt: "Bei Qualität 17 bleibt dasselbe Foto unter 200 KB.",
+          "Wähle MozJPEG, gib unter Limit size 200 KB ein und klicke auf Fit. Ziehe die Trennlinie über das Fell, um die Details zu prüfen. Ist die Datei selbst bei niedrigster Qualität zu groß, verkleinere die Bildmaße und versuche es erneut.",
+        alt: "Trennlinie über einem Roten Panda und das Feld „Limit size“ in Squoosh.",
       },
       "univer-compare-sheets": {
         task: "Zwei Fassungen einer Tabelle vergleichen",
