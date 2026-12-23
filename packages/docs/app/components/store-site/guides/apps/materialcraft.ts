@@ -10,7 +10,7 @@ export const materialcraft: AppGuide = {
   description:
     "MaterialCraft suits people who make their own materials and only need the finished images. Keep Substance 3D Designer if others adjust your materials.",
   edition:
-    "Tested December 2026 · MaterialCraft 0.5.0 on Mac and with its command-line tool",
+    "Tested December 2026 · MaterialCraft 0.5.0 on the web, on Mac and with its command-line tool",
   choice: "A free, open-source Substance 3D Designer alternative",
   reason:
     "**Build a surface once and change it with sliders.** Get installs the web edition of MaterialCraft. Keep Designer if your team needs adjustable SBSAR materials.",
@@ -57,7 +57,7 @@ export const materialcraft: AppGuide = {
     "**MaterialCraft has the basic tools and a big library of ready-made parts.** Designer still wins on what happens afterward. Its SBSAR files carry your sliders into other apps. It also gives you more freedom with fonts.",
   compatibility: {
     heading: "Can it open my Designer projects?",
-    body: "**Keep the original SBS project and its resources folder together.** MaterialCraft lists SBS import, but its makers don’t promise you can take every change back to Designer. If you only have a published SBSAR, ask for the SBS project so you can edit the blocks.",
+    body: "**We tried 12 Designer projects in MaterialCraft’s web edition. All 12 opened in MaterialCraft, 7 of the 12 saved copies opened in Designer with our change in place and no repair, and 4 of those 7 looked right to both of our AI readers.** The five that came back without our change are metals built from the same blocks. Keep the original SBS project and its resources folder together. MaterialCraft’s makers don’t promise you can take every change back to Designer. If you only have a published SBSAR, ask for the SBS project so you can edit the blocks.",
     evidence: {
       label: "MaterialCraft’s file formats",
       href: "https://github.com/storytold/materialcraft/blob/v0.5.0/README.md",
@@ -82,7 +82,7 @@ export const materialcraft: AppGuide = {
   takeaway:
     "**Switch if you make your own materials and only need the finished images.** MaterialCraft suits game projects, 3D scenes and anyone learning how materials are built. If you already have Designer projects, open copies of the ones you care about most before you cancel anything.\n\n**Stay with Designer if other people adjust your materials.** The same goes if you sell them, or if a deadline depends on a detailed one. When MaterialCraft stops on a block, you’ll have to simplify it or make the material smaller, and even that doesn’t always help.",
   feedback:
-    "The features grade checks Designer and MaterialCraft against the same 18 tools. We used MaterialCraft on Mac and its command-line tool. We also used its makers’ documentation and source code. Every Designer row comes from Adobe’s documentation. We haven’t finished checking how Designer projects hold up after an edit in MaterialCraft. Designer sets the compatibility standard because SBS is its own format. We didn’t measure that grade. Bug reports illustrate specific problems and don’t count toward user feedback grades.",
+    "The features grade checks Designer and MaterialCraft against the same 18 tools. Get installs MaterialCraft’s web edition. For the features we tried, we used the web edition for Designer projects, and the Mac app and its command-line tool for the rest. We also used its makers’ documentation and source code. Every Designer row comes from Adobe’s documentation. We tried 12 Designer projects in MaterialCraft’s web edition (0.5.0) and Designer 16.1.2, both on Mac. Other people made and published all 12. Five are metals built from the same six blocks with different values. We opened each one in MaterialCraft within 15 minutes, changed one value, saved it as SBS and opened the copy in Designer next to the original with the same change. Partway through, we set a 30-minute limit for recalculating after the change. Two projects got a second try because the first ended without a result, and only the second counts. All 12 opened in MaterialCraft, 7 of the 12 saved copies opened in Designer with our change in place and no repair, and 4 of those 7 looked right to both of our AI readers. Two of the 7, a stone and a rust, showed finer detail than the originals. MaterialCraft saves a picture size of 1024 px into the copy. Those originals set none, so Designer draws them at 256 px. The readers disagreed about the last one, a set of wood planks. The other five copies are the metals. They opened in Designer without the connections between their blocks, and our change wasn’t in place there. In MaterialCraft, their specular and gloss pictures were black, though the originals show colors in Designer. We didn’t score how the other seven looked inside MaterialCraft, because we hadn’t set the two apps to the same picture size or the same 3D light. That was our mistake, and we decided to leave that comparison out after seeing the readers’ answers. We need at least 20 varied projects for a letter, so we only show the counts. Designer sets the compatibility standard because SBS is its own format. We didn’t measure that grade. Bug reports illustrate specific problems and don’t count toward user feedback grades.",
   original: "substance-3d-designer",
   studies: {},
   notes: {
@@ -91,7 +91,7 @@ export const materialcraft: AppGuide = {
     "outside-fonts":
       "MaterialCraft uses a font saved with the project, but has no command to add one. If the font is missing, it normally substitutes Liberation Mono without warning.",
     "sbs-projects":
-      "MaterialCraft lists SBS import. Keep the original project and work on a copy.",
+      "We tried 12 Designer projects in MaterialCraft’s web edition. All 12 opened in MaterialCraft, 7 of the 12 saved copies opened in Designer with our change in place and no repair, and 4 of those 7 looked right to both of our AI readers. MaterialCraft’s makers don’t promise you can take every change back, so keep the original and work on a copy.",
     "adjust-in-painter":
       "Designer’s sliders work in Substance 3D Painter. MaterialCraft’s sliders work in TextureCraft’s desktop app. Its web edition only displays them.",
     "ready-made-blocks":
