@@ -48,3 +48,5 @@ Start in November 2026. Go to December and check for four holidays. Return to No
 We made our own bookings on the web with one test account and invited no guests. In two runs, deleting the event as the host freed the time again. We could then delete each new booking link. The guest’s page said the link no longer worked. It didn’t say the booking was canceled. In one run the page still showed the booking after about 30 seconds and stopped showing it within a minute.
 
 Two inactive links from December 22 still asked us to cancel their bookings before deleting the links. We left both inactive.
+
+On December 22, 2026 we made one booking as a signed-out guest with an invented name. The guest’s page let us cancel the booking, and it offered no way to change the time.
