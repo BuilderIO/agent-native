@@ -13,7 +13,6 @@ https://github.com/storytold/pdfcraft
 
 HyperFrames · Replace narration
 https://github.com/heygen-com/hyperframes
-The close-ups show the original Narration panel rendered in isolation with a sample project and simulated audio. The wider images show the editor.
 
 Squoosh · Compress multiple images
 https://github.com/GoogleChromeLabs/squoosh
@@ -59,10 +58,29 @@ openslide-speaker-notes.webp
 
 openslide-print-handouts.webp
 openslide-print-handouts-detail.webp
-  Product Launch Brief in a local Open Slide build with Print handouts enabled.
+  Papercut Zine Fest 2027, a sample deck from the Open Slide project (MIT), in
+  a local Open Slide build. The first picture shows two pages of the PDF.
 
 openslide-loop-slides.webp
-  Product Launch Brief in a local Open Slide build with Loop slides enabled.
+  Papercut Zine Fest 2027 in a local Open Slide build with Loop slides enabled.
+
+openslide-speaker-teleprompter.webp
+  SELENE-4 Flight Readiness Briefing, a sample deck from the Open Slide project
+  (MIT), in a local Open Slide build with Speaker teleprompter enabled.
+
+univer-keep-latest.webp
+  Local Univer Sheets build with Keep latest enabled on a made-up price list.
+
+super-productivity-focus3.webp and super-productivity-quick-capture.webp
+  Local Super Productivity build with a made-up task list.
+
+squoosh-choose-background.webp
+  Teapot with Begonias by Seifu Yohei III, with the background removed by us
+  The Cleveland Museum of Art, 2022.168, CC0, https://clevelandart.org/art/2022.168
+
+svgedit-merge-shades.webp
+  May Milton by Henri de Toulouse-Lautrec, traced to SVG by us
+  The Cleveland Museum of Art, 1952.10, CC0, https://clevelandart.org/art/1952.10
 
 opencode-diff-bookmarks.webp
   Captured from OpenCode with Diff bookmarks enabled using synthetic diff fixtures.
@@ -159,8 +177,7 @@ DeckCraft uses the Northern Lights example. WordCraft and NoteCraft use sample
 project notes. MailCraft uses its built-in sample mailbox. FilmCraft uses
 demo footage with custom markers and clicks. SoundCraft uses Midnight Groove.
 SolidCraft and TextureCraft use the sample part and Material Ball projects.
-JS Paint shows original butterfly and seamless tile art. Plannotator uses
-a synthetic Markdown document. DBeaver uses a sample SQLite database.
+Plannotator uses a synthetic Markdown document. DBeaver uses a sample SQLite database.
 
 CodeEdit · Review changes
 https://github.com/CodeEditApp/CodeEdit
@@ -217,6 +234,43 @@ The installed handoff helpers ran in disposable profiles with a sample Zed
 selection and fictional route logs. Agent-Native’s Ghostty terminal rendered
 the shell output, including the generated task label, keybindings and saved
 fields inspected with jq. Neither example contacted an assistant.
+
+Excalidraw · Fixed Dark Mode, Highlight words, Paste table and Slides
+https://github.com/excalidraw/excalidraw
+A made-up road trip with photographs from the Carol M. Highsmith Archive,
+Library of Congress, Prints and Photographs Division, no known restrictions:
+Point Montara https://www.loc.gov/item/2011630359/
+Point Arena https://www.loc.gov/item/2013632217/
+Heceta Head https://www.loc.gov/item/2011630340/
+The other Excalidraw pictures show our own sample diagram and floor plan.
+
+FigCraft and SVG-Edit designs
+Made-up shop, coffee and exhibition designs by us with these works from
+The Cleveland Museum of Art, all CC0:
+Rain Below the Mountain by Katsushika Hokusai https://clevelandart.org/art/1940.1002
+May Milton by Henri de Toulouse-Lautrec, traced by us https://clevelandart.org/art/1952.10
+Carp Swimming by Water Weeds by Katsushika Hokusai, traced by us https://clevelandart.org/art/1943.3
+Wisteria Lamp by Clara Wolcott Driscoll, Tiffany Studios https://clevelandart.org/art/2018.261
+Chair by Herter Brothers https://clevelandart.org/art/1982.5
+Roundback Armchair https://clevelandart.org/art/1955.40.1
+Teapot with Begonias by Seifu Yohei III https://clevelandart.org/art/2022.168
+Coffee Pot by Louis Rorimer, Rokesley Shop https://clevelandart.org/art/1991.314.1
+Icons: Phosphor Icons, MIT, https://github.com/phosphor-icons/core
+
+HyperFrames · Copy chapters, Replace narration and Zoom clicks
+A made-up coast trip video with a computer voice (eSpeak NG), our own screen
+recording and photographs from the Carol M. Highsmith Archive, Library of
+Congress, Prints and Photographs Division, no known restrictions:
+Point Montara https://www.loc.gov/item/2011630359/
+Point Arena https://www.loc.gov/item/2013632217/
+Heceta Head https://www.loc.gov/item/2011630340/
+Conservatory of Flowers https://www.loc.gov/item/2013630075/
+
+Graphviz, Mermaid and StackEdit pictures show our own diagrams and texts.
+
+jspaint-tile-preview.webp and jspaint-mirror-brush.webp
+Strawberry Thief, designed by William Morris, about 1936 print
+The Cleveland Museum of Art, 1937.696, CC0, https://clevelandart.org/art/1937.696
 
 PhotoCraft · History wipe
 Recorded in PhotoCraft 0.24.6 with the History wipe mod. The preview and

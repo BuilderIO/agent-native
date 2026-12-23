@@ -13,7 +13,7 @@ import { storeApps } from "./store-content";
 import { storeModMeta } from "./store-meta";
 import * as eligibility from "./store-mod-details";
 import { modName, modSummary } from "./store-mods-copy";
-import { mods, modsForApp } from "./store-mods-data";
+import { modPicture, mods, modsForApp } from "./store-mods-data";
 import {
   buildStorePages,
   publicMod,
@@ -143,7 +143,7 @@ it("keeps the SVG-Edit catalog guide accessible but out of search", () => {
   const svg = publicMod("svgedit-merge-shades");
   if (!svg) throw new Error("Missing SVG-Edit guide");
   expect(modDetail(svg)).toMatchObject({
-    screenshot: "/store-preview/mods/svgedit-merge-shades.webp",
+    screenshot: modPicture("svgedit-merge-shades"),
     before: undefined,
   });
   expect(storeModMeta(svg, undefined, true)).toContainEqual({

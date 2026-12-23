@@ -209,14 +209,14 @@ const deDE = {
         task: "Teil eines Absatzes hervorheben",
         workflow:
           "Doppelklicke ein Textfeld und markiere nur die gewünschten Wörter. Wähle eine Farbe unter Highlight. Wenn sich die Frist verschiebt, bearbeite den Satz direkt an Ort und Stelle. Klicke in die Hervorhebung, um ihre Farbe zu ändern, ohne den Rest des Absatzes zu verschieben.",
-        alt: "Freitagmittag, gelb hervorgehoben, innerhalb eines handschriftlichen Absatzes.",
+        alt: "Die Wörter before Friday 14 May, gelb hervorgehoben, in einer Notiz unter drei Leuchtturmfotos.",
         link: "Warum Excalidraw-Nutzer Hervorhebung auf Wortebene wollten",
       },
       "excalidraw-paste-table": {
         task: "Tabellenzellen als Tabelle einfügen",
         workflow:
           "Kopiere einen Bereich mit Spaltenüberschriften, füge ihn auf die Leinwand ein und wähle Table. Doppelklicke eine Zelle und drücke Enter, um ihren Text zu bearbeiten. Du kannst das ganze Raster verschieben, wenn sich der Plan ändert, und später trotzdem einen einzelnen Meilenstein aktualisieren.",
-        alt: "Ein Einfügedialog zeigt eine Projektübersicht mit getrennten Optionen für Text und Table.",
+        alt: "Ein Reisebudget für sechs Tage, als Tabelle eingefügt neben Fotos von drei Leuchttürmen.",
         detailAlt:
           "Auf der Excalidraw-Zeichenfläche zeigt die eingefügte Tabelle zum Mai-Release die Arbeitsbereiche, Verantwortlichen, Meilensteine und den jeweiligen Status.",
         link: "Die Bitte der Excalidraw-Community um bearbeitbare Tabellen",
@@ -224,8 +224,8 @@ const deDE = {
       "figcraft-compare-gaps": {
         task: "Abstände zwischen Karten messen",
         workflow:
-          "Wähle eine Reihe benachbarter Ebenen oder ihren Rahmen und wähle View → Compare gaps. Lies die Abstände zwischen den Nachbarkarten ab. Hier beträgt der mittlere Abstand 20 Pixel und die übrigen 16 Pixel, sodass du genau siehst, wo die Reihe ihren Rhythmus verliert.",
-        alt: "Vier Dashboard-Karten mit Abständen von 16, 20 und 16 Pixeln und dem mittleren Abstand in Rot markiert.",
+          "Wähle eine Reihe benachbarter Ebenen oder ihren Rahmen und wähle View → Compare gaps. Lies die Abstände zwischen den Nachbarkarten ab. Hier beträgt der letzte Abstand 36 Pixel und die übrigen 24 Pixel, sodass du genau siehst, wo die Reihe ihren Rhythmus verliert.",
+        alt: "Vier Produktkarten mit Abständen von 24, 24 und 36 Pixeln und dem letzten Abstand in Rot markiert.",
       },
       "figcraft-merge-shades": {
         task: "Fast identische Farben zusammenführen",
@@ -235,19 +235,19 @@ const deDE = {
         link: "Wie Figma-Designer mit fast identischen Farben umgehen",
       },
       "figcraft-simulate-colorblindness": {
-        task: "Prüfen, ob Linien unterscheidbar bleiben",
+        task: "Prüfen, ob Diagrammfarben unterscheidbar bleiben",
         workflow:
-          "Öffne View → Color vision und wähle Deuteranopia. Verfolge jede Linie von der Legende bis zum Kreuzungspunkt der beiden Linien. Wenn du die Orientierung verlierst, versuche eine gestrichelte Linie oder eine direkte Beschriftung. Schalte mit Normal zurück zur Originalpalette.",
-        alt: "Ein Verkehrsdiagramm in der Deuteranopia-Vorschau bei geöffnetem Menü Color vision.",
+          "Öffne View → Color vision und wähle Deuteranopia. Vergleiche die Balken links mit den Balken rechts. Wenn sie sich zu ähnlich sehen, ergänze ein Muster oder eine direkte Beschriftung. Schalte mit Normal zurück zur Originalpalette.",
+        alt: "Ein Diagramm mit Tagesumsätzen in der Deuteranopia-Vorschau, in der die grünen Balken grau wirken.",
         beforeAlt:
-          "Das ursprüngliche Besucherdiagramm mit roten und grünen Linien im Modus Normal.",
+          "Das ursprüngliche Diagramm mit Tagesumsätzen im Modus Normal, mit grauen Balken vorher und grünen Balken nachher.",
         link: "Werkzeuge zur Farbwahrnehmung, die Figma-Designer nutzen",
       },
       "figcraft-stress-test-text": {
         task: "Schaltflächentexte vor der Übersetzung testen",
         workflow:
-          "Wähle einen Rahmen und wähle Text → Stress test text. Eine vorübergehende Kopie erscheint etwa 35% länger neben dem Original. Vergleiche die beiden Checkout-Schaltflächen und achte auf abgeschnittene Buchstaben oder eine zweite Zeile, bevor du entscheidest, wie viel Platz du einplanst.",
-        alt: "Eine Tarifkarte neben einer längeren, akzentuierten Fassung, deren Schaltflächentext nicht mehr passt.",
+          "Wähle einen Rahmen und wähle Text → Stress test text. Eine vorübergehende Kopie erscheint etwa 35% länger neben dem Original. Vergleiche die beiden Bestellschaltflächen und achte auf abgeschnittene Buchstaben oder eine zweite Zeile, bevor du entscheidest, wie viel Platz du einplanst.",
+        alt: "Ein Bestellbildschirm für Kaffee neben einer längeren, akzentuierten Fassung, deren Titel und Schaltflächentext nicht mehr passen.",
         link: "Wie Designteams Layouts für mehrere Sprachen prüfen",
       },
       "ghostty-toggle-tabs": {
@@ -312,7 +312,7 @@ const deDE = {
           "Öffne Download und wähle Print handouts. Jede A4-Seite verbindet drei Folienminiaturen mit acht linierten Zeilen pro Folie. Speichere zuerst ein PDF, um kleine Diagrammbeschriftungen zu prüfen, und drucke dann Exemplare für den Raum. Eine kurze letzte Seite behält denselben Platz zum Schreiben.",
         alt: "Zwei Handout-Seiten mit Folienminiaturen links und liniertem Platz für Notizen rechts.",
         detailAlt:
-          "Im Exportmenü von Open Slide ist über der Präsentation „Product Launch Brief“ der Befehl „Print handouts“ hervorgehoben.",
+          "Im Exportmenü von Open Slide ist über der Präsentation „Papercut Zine Fest 2027“ der Befehl „Print handouts“ hervorgehoben.",
         link: "PowerPoint-Nutzer zum Freihalten von Platz für handschriftliche Notizen",
       },
       "pdfcraft-find-blanks": {
@@ -338,14 +338,14 @@ const deDE = {
         workflow:
           "Wähle die Formen und Pfeile aus, klicke mit der rechten Maustaste auf eine Form und wähle Tidy diagram. Die Zweige stehen dann nebeneinander und die Pfeile bleiben verbunden. Gesperrte Formen bleiben an ihrem Platz. Mit Rückgängig stellst du die alte Anordnung wieder her.",
         beforeAlt:
-          "Die Zweige sind unterschiedlich hoch angeordnet, Worker steht weit links.",
-        alt: "Cache und Auth stehen nebeneinander unter Request. Beide führen zu Queue und weiter zu Worker. Das gesperrte Feld bleibt rechts.",
+          "Pfeile kreuzen sich zwischen den Feldern eines Diagramms zum Foto-Upload, einige verlaufen hinter anderen Feldern.",
+        alt: "Dasselbe Diagramm in vier Reihen. Die Pfeile verlaufen von oben nach unten, ohne sich zu kreuzen.",
       },
       "svgedit-merge-shades": {
         task: "Ähnliche Füllfarben in einer SVG-Datei zusammenführen",
         workflow:
           "Wähle im SVG-Edit-Menü die Option Merge shades. Prüfe die Vorschau und entferne die Häkchen bei einfarbigen Füllungen, die getrennt bleiben sollen. Mit Merge übernimmst du die Auswahl, mit Esc brichst du ab. Einmal Rückgängig stellt alle Farbtöne wieder her.",
-        alt: "Der Dialog „Merge shades“ in SVG-Edit zeigt ähnliche Blautöne.",
+        alt: "Der Dialog „Merge shades“ in SVG-Edit fasst ähnliche Farbtöne eines May-Milton-Plakats zusammen.",
       },
       "squoosh-limit-size": {
         task: "Ein JPEG auf 200 KB komprimieren",
@@ -717,8 +717,6 @@ const deDE = {
         "Lade {{app}} kostenlos herunter und passe die App mit Agent-Native an.",
       get: "In Agent-Native holen",
       selectMod: "Wähle im Eintrag für {{app}} unter Mods „{{name}}“.",
-      narrationExample:
-        "Die Nahaufnahme zeigt das separate Narration-Bedienfeld mit Beispieluntertiteln und simuliertem Ton.",
       before: "Vorher",
       after: "Nachher",
       figcraft:

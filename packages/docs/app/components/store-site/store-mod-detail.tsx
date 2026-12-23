@@ -28,24 +28,6 @@ export function ModCloseUp({
   src?: string;
 }) {
   const { focus } = detail;
-  if ("closeUps" in focus) {
-    return (
-      <span
-        className="block overflow-hidden rounded-xl ring-1 ring-[var(--b-border-subtle)]"
-        aria-hidden="true"
-      >
-        <img
-          src={before ? focus.closeUps.before : focus.closeUps.after}
-          width={focus.width}
-          height={focus.height}
-          className="block h-auto w-full"
-          loading="lazy"
-          decoding="async"
-          alt=""
-        />
-      </span>
-    );
-  }
   const [x, y] = before && focus.before ? focus.before : focus.after;
   return (
     <span
@@ -417,24 +399,12 @@ function ModComparison({
             `store.modImages.${detail.key}.${before ? "before" : "after"}`,
           );
           const step = before ? "before" : "screenshot";
-          const shots = detail.otherTheme
-            ? [
-                { src: detail[step], theme: detail.theme },
-                {
-                  src: detail.otherTheme[step],
-                  theme: detail.theme === "light" ? "dark" : "light",
-                },
-              ]
-            : [{ src: detail[step], theme: undefined }];
+          const src = detail[step];
 
-          return shots.map(({ src, theme }) => (
-            <a
-              key={theme ?? "default"}
-              href={src}
-              className={`block min-w-0 cursor-zoom-in rounded-xl ${theme ? "theme-img-" + theme : ""}`}
-            >
+          return (
+            <a href={src} className="block min-w-0 cursor-zoom-in rounded-xl">
               <StoreScreenshot
-                hero={theme !== "dark"}
+                hero
                 src={src}
                 width={detail.width}
                 height={detail.height}
@@ -448,18 +418,13 @@ function ModComparison({
                 <ModCloseUp detail={detail} src={src} before={before} />
               </span>
             </a>
-          ));
+          );
         }}
       </ModGallery>
       <div className="max-w-3xl text-base leading-relaxed">
         {t(`store.modDetail.${detail.key}`, {
           defaultValue: detail.workflow,
         })}
-        {detail.key === "hyperframes" && (
-          <span className="mt-2 block text-sm text-[var(--b-text-secondary)]">
-            {t("store.modDetail.narrationExample")}
-          </span>
-        )}
         {detail.discussion && (
           <a
             href={detail.discussion.url}
