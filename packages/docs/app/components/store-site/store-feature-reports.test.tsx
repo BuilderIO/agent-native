@@ -646,14 +646,15 @@ it("distinguishes the tested button handoff from full design system support", as
   const rows = featureReport("figma")?.rows;
   ok(rows);
   // oracle-change: The checked Figma guide words its own rows and adds Agent-Native Design. The same limits still have to hold.
+  // oracle-change: Agent-Native Design’s linked components and OpenPencil’s live editing each count as partly there.
   for (const [id, values] of [
     ["auto-layout", ["verified", "verified", "verified", "verified"]],
-    ["components", ["verified", "verified", "verified", "unknown"]],
+    ["components", ["verified", "verified", "verified", "partial"]],
     ["handoff", ["verified", "partial", "partial", "partial"]],
     ["open-figma", ["verified", "partial", "partial", "partial"]],
     ["save-figma", ["verified", "partial", "partial", "missing"]],
     ["libraries", ["verified", "partial", "partial", "missing"]],
-    ["live-editing", ["verified", "partial", "verified", "verified"]],
+    ["live-editing", ["verified", "partial", "partial", "verified"]],
   ] as const) {
     const row = rows.find((item) => item.id === id);
     ok(row);
