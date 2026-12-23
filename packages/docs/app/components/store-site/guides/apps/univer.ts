@@ -42,8 +42,7 @@ export const univer: AppGuide = {
     {
       src: "/store-preview/guides/google-sheets/class-data-univer.webp",
       alt: "Google’s sample class list in Univer Sheets",
-      caption:
-        "A script copied the values from Google’s sample class list into **Univer Sheets**. The free version couldn’t open the downloaded workbook.",
+      caption: "Google’s sample class list in **Univer Sheets**.",
       credit: {
         text: "Google’s sample sheet",
         href: "https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit",
@@ -194,7 +193,7 @@ export const univer: AppGuide = {
     "We leave bug reports out of the user feedback grade for every app.",
   method: [
     [
-      "We used Univer Sheets 1.6.3 in December 2026, the release our Store uses, in a copy we built from its free packages. A script ran it in a browser, clicking and typing as a person would. On a made-up sales list of 24 rows, it typed formulas, sorted, filtered, deleted filtered rows, added data bars and started a comment. It also opened every menu to look for charts and for a way to open or save a file. We built a small quote page around the spreadsheet too. We didn’t test the commercial version, large sheets, phones or the Quick pivot mod. What we say about the commercial version, prices, macros and repeat data cleanup comes from Univer’s website and documentation. The Quick pivot details come from the mod’s own notes, the phone problem from a public bug report, and how the Store version saves from its Store listing. The free version couldn’t open any of the 20 Excel workbooks. For the pictures, a script put the data into Univer Sheets. The class list illustrates the interface only. We didn’t move it back to Google Sheets.",
+      "We used Univer Sheets 1.6.3 in December 2026, the release our Store uses, in a copy we built from its free packages. A script ran it in a browser, clicking and typing as a person would. On a made-up sales list of 24 rows, it typed formulas, sorted, filtered, deleted filtered rows, added data bars and started a comment. It also opened every menu to look for charts and for a way to open or save a file. We built a small quote page around the spreadsheet too. We didn’t test the commercial version, large sheets, phones or the Quick pivot mod. What we say about the commercial version, prices, macros and repeat data cleanup comes from Univer’s website and documentation. The Quick pivot details come from the mod’s own notes, the phone problem from a public bug report, and how the Store version saves from its Store listing. The free version couldn’t open any of the 20 Excel workbooks. For the pictures, a script put the data into Univer Sheets. The class list illustrates the interface only.",
     ],
   ],
   original: "excel",

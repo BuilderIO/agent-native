@@ -14,22 +14,14 @@ export const googleSheetsAlternatives: AlternativesGuide = {
   original: {
     intro:
       "The spreadsheet from Google that **a whole team can open from one link**.",
-    slides: [
-      {
-        src: "/store-preview/guides/google-sheets/class-data-google-sheets.webp",
-        alt: "Google’s sample class list open in Google Sheets",
-        caption:
-          "A sample sheet that Google shares with everyone. **It’s view-only, so Google Sheets hides most of its toolbar here.** You get the full set of tools in a sheet of your own.",
-        credit: sample,
-      },
-    ],
+    slides: [],
     review: {
       intro:
         "Google Sheets opens in a browser tab and saves as you type, so **there’s nothing to install and no file to email around**. It’s at its best when several people share one sheet.",
       good: [
         "**One link keeps everyone on the same sheet.** Google lets you choose who can edit, comment or only view, and shows changes as people type.",
         "**You can undo last week’s mistake.** Version history keeps earlier copies of the sheet, and you can bring one back.",
-        "**It’s free on almost any device.** All you need is a Google account. Your sheets share its 15 GB of free storage with Gmail and Google Photos.",
+        "**Google Sheets is free for personal use.** Your sheets share 15 GB of free storage with Gmail and Google Photos.",
       ],
       bad: [
         "**Big sheets can get slow.** Some people notice delays when formulas pull in data from other files.",
@@ -107,9 +99,9 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       slides: [
         {
           src: "/store-preview/guides/google-sheets/class-data-gridcraft.webp",
-          alt: "The same class list open in GridCraft",
+          alt: "Google’s sample class list in GridCraft",
           caption:
-            "The same class list, downloaded from Google Sheets as an Excel file and opened in GridCraft. **The rows, columns and frozen heading came across.** The headings are set to bold, but GridCraft’s web version shows them in regular weight.",
+            "Google’s sample class list in **GridCraft’s web version**. The headings appear in regular type.",
           credit: sample,
         },
       ],
@@ -157,7 +149,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           },
           {
             q: "How do you move a Google Sheet to GridCraft?",
-            a: "In Google Sheets, choose File, then Download, then Microsoft Excel, and open that file in GridCraft. In GridCraft’s web version, Google’s sample class list kept its rows, columns and frozen heading. One Windows user reported missing formulas, so check the totals and keep the original.",
+            a: "In Google Sheets, choose File, then Download, then Microsoft Excel, and open that file in GridCraft. One Windows user reported missing formulas, so check the totals and keep the original.",
             sources: [
               [
                 "Google on downloading a sheet",
@@ -192,9 +184,8 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       slides: [
         {
           src: "/store-preview/guides/google-sheets/class-data-univer.webp",
-          alt: "The same class list recreated in Univer Sheets from Google’s sample data",
-          caption:
-            "A script copied the values into **Univer Sheets** to show the same class list. The free version can’t open the Excel file that Google Sheets downloads.",
+          alt: "Google’s sample class list in Univer Sheets",
+          caption: "Google’s sample class list in **Univer Sheets**.",
           credit: sample,
         },
       ],
