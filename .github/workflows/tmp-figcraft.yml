@@ -51,10 +51,19 @@ jobs:
             packages/docs/public/mods
             mods
             skills
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: "24.22.3"
-          package-manager-cache: false
+      - name: Select preinstalled Node 22.18+ (no GitHub release downloads)
+        run: |
+          for d in "$RUNNER_TOOL_CACHE"/node/24.*/arm64/bin "$RUNNER_TOOL_CACHE"/node/22.*/arm64/bin; do
+            if [ -x "$d/node" ] && "$d/node" -e 'const [maj, min] = process.versions.node.split(".").map(Number); process.exit(maj > 22 || (maj === 22 && min >= 18) ? 0 : 1)'; then
+              echo "$d" >> "$GITHUB_PATH"
+              "$d/node" --version
+              "$d/npm" --version
+              exit 0
+            fi
+          done
+          node --version
+          npm --version
+          node -e 'const [maj, min] = process.versions.node.split(".").map(Number); if (maj < 22 || (maj === 22 && min < 18)) process.exit(1);'
       - name: Provision Rust 1.95.0 on the disposable runner
         run: |
           rustup toolchain install 1.95.0 --profile minimal

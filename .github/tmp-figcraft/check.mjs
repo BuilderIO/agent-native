@@ -633,15 +633,29 @@ async function checkExplodeLayers(bin) {
     const endX = Math.round(cx + 90);
     const endY = Math.round(cy - 35);
     await logPointer("rotate:before");
-    console.log(
-      run(
-        windowTool,
-        "drag",
-        String(child.pid),
-        winId,
-        ...[startX, startY, endX, endY].map(String),
-      ),
-    );
+    try {
+      console.log(
+        run(
+          windowTool,
+          "drag",
+          String(child.pid),
+          winId,
+          ...[startX, startY, endX, endY].map(String),
+        ),
+      );
+    } catch (err) {
+      const details =
+        (err?.stderr ? String(err.stderr).trim() : "") ||
+        (err?.message ? String(err.message) : String(err));
+      writeFileSync(join(out, "explode-drag-error.txt"), details + "\n");
+      console.error("Real mouse drag failed:\n" + details);
+      try {
+        run("screencapture", "-x", join(out, "explode-drag-blocked.png"));
+      } catch {
+        // Best-effort full-screen capture for diagnostics.
+      }
+      throw err;
+    }
     await delay(1000);
     const { state: rotateInspect, doc: afterRotateDoc } = await logPointer(
       "rotate:up-settled",
