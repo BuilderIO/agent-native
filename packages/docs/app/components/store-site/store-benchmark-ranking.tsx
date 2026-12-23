@@ -4,19 +4,20 @@ import { benchmarkHref, connections } from "./benchmark-pages";
 import { outsideApp } from "./guides";
 import { storeApps } from "./store-content";
 import { releaseMonths } from "./store-development";
-import { Grade, display } from "./store-grade";
+import { Grade, display, soFarLabel } from "./store-grade";
 import { GradeLink } from "./store-grade-preview";
 import {
   benchmarkFields,
   defaults,
   doesNotApply,
+  inTest,
   notCounted,
   notGraded,
+  pendingText,
   rankApps,
   rankingFields,
   rankingNote,
   unrankedNote,
-  waitingFor,
   type RankedApp,
   type Weights,
 } from "./store-scoring";
@@ -40,12 +41,9 @@ const text = {
   rank: "Rank",
   app: "App",
   score: "Score",
-  soFar: "so far",
   noScore: "No score",
-  testing: "File test in progress",
   apart: "Not counted yet",
   compared: "Compared with ",
-  average: "This score is a weighted average of its other grades that count.",
   months: "Months with a release",
   open: "See its grades",
 };
@@ -195,13 +193,13 @@ export function Ranking({
                     ))}
                     <span className="absolute end-0 shrink-0 self-center text-end md:static md:mb-1 md:text-center">
                       <strong className="block leading-tight font-medium">
-                        {display(r.average)}
+                        {display(r.score)}
                       </strong>
                       {!r.complete && (
                         <span
                           className={"block text-[10px] leading-tight " + muted}
                         >
-                          {text.soFar}
+                          {soFarLabel}
                         </span>
                       )}
                     </span>
@@ -329,8 +327,8 @@ type Listed = Ranked & {
 const head = "pb-3 align-bottom font-medium";
 const box = rule + " py-3";
 
-const scoreText = ({ average, complete }: Ranked) =>
-  display(average) + (complete ? "" : " " + text.soFar);
+const scoreText = ({ score, complete }: Ranked) =>
+  display(score) + (complete ? "" : " " + soFarLabel);
 
 /** The whole row opens the app’s page. An unfinished score says why first. */
 function Row({
@@ -396,12 +394,12 @@ function Row({
               "inline-block max-w-24 leading-tight whitespace-normal " + fine
             }
           >
-            {text.testing}
+            {inTest}
           </span>
-        ) : r.average === null ? (
+        ) : r.score === null ? (
           <span className={fine}>{text.noScore}</span>
         ) : r.complete ? (
-          <Grade value={r.average} />
+          <Grade value={r.score} />
         ) : (
           <GradeLink
             name={r.app}
@@ -412,20 +410,11 @@ function Row({
             className="relative z-10 inline-flex items-baseline gap-1.5 rounded py-1"
             panel={
               <p className={"m-0 text-sm " + muted}>
-                {waitingFor(r.waiting, r.whyMissing)} {text.average}
+                {pendingText({ waiting: r.waiting, why: r.whyMissing }, r.app)}
               </p>
             }
           >
-            <strong className="text-base font-medium">
-              {display(r.average)}
-            </strong>{" "}
-            <span
-              className={
-                fine + " underline decoration-dotted underline-offset-4"
-              }
-            >
-              {text.soFar}
-            </span>
+            <Grade value={r.score} soFar />
           </GradeLink>
         )}
       </td>

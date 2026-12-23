@@ -108,7 +108,12 @@ describe("docs agent web generation", () => {
       assert.isDefined(scores);
       // oracle-change: A line is left out while no product on the page has that grade.
       expect(/- Overall · [A-D] · /.test(scores)).toBe(
-        guideScore(row).score !== null,
+        // oracle-change: A letter needs every grade that counts, and an unfinished score says “so far”.
+        guideScore(row).complete,
+      );
+      const { score, complete } = guideScore(row);
+      expect(/- Overall · [\d.]+\/100 so far\. /.test(scores)).toBe(
+        score !== null && !complete,
       );
       expect(/- Performance · [A-D] · /.test(scores)).toBe(
         performance !== null,

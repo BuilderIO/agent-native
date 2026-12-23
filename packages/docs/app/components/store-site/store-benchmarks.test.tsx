@@ -298,10 +298,10 @@ it("ranks every open source app once, with unfinished scores marked", () => {
   // A letter means every grade that counts is in.
   for (const { row } of placed.filter(({ complete }) => complete))
     expect(row.score).toMatch(/^[A-D][\d.]+$/);
-  for (const { app, average, waiting, row } of placed.filter(
+  for (const { app, score, waiting, row } of placed.filter(
     ({ complete }) => !complete,
   )) {
-    expect(row.score).toContain(display(average) + " so far");
+    expect(row.score).toContain(display(score) + " so far");
     expect(row.score).not.toMatch(/[A-D]\d/);
     const link = view.getByRole("link", {
       name: (name) => name.startsWith(app + " Score"),

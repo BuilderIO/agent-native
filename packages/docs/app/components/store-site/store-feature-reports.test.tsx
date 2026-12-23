@@ -501,6 +501,27 @@ it("lists the apps in the section menu and marks the one being read", async () =
   }
 });
 
+it("shows an unfinished score in the section menu without a letter", async () => {
+  const { SectionNav } = await import("./store-guide-parts");
+  const view = render(
+    <SectionNav
+      sections={{ interface: true }}
+      apps={[
+        {
+          name: "Kdenlive",
+          icon: null,
+          overall: 84,
+          pending: { waiting: ["Compatibility"] },
+          href: "#option-kdenlive",
+        },
+      ]}
+    />,
+  );
+  expect(view.container.querySelector("[popover] a")?.textContent).toBe(
+    "Kdenlive84 so far",
+  );
+});
+
 it("tracks the current section while reading a comparison", async () => {
   const { SectionNav } = await import("./store-guide-parts");
   const view = render(

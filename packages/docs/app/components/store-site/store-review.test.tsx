@@ -264,7 +264,8 @@ it.each(reviews)(
     const photo = review.id === "photocraft";
     // oracle-change: Both have every grade that counts, so the line about what’s missing is gone.
     for (const output of [html, md])
-      expect(output).not.toContain("No overall grade");
+      // oracle-change: An unfinished score now says “so far” instead of “No overall grade”.
+      expect(output).not.toContain("Scores marked “so far”");
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
       photo ? "curves-photoshop-window.webp" : "riviera-photoshop.webp",
