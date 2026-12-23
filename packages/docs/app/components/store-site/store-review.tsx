@@ -226,7 +226,12 @@ export function StoreReview({
               <Highlights text={review.body} />
             </p>
             {galleries.length > 0 && (
-              <div className="grid min-w-0 gap-6 md:grid-cols-2">
+              <div
+                className={
+                  "grid min-w-0 gap-6 " +
+                  (galleries.length > 1 ? "md:grid-cols-2" : "")
+                }
+              >
                 {galleries.map(({ name, slides }) => (
                   <div className="min-w-0" key={name}>
                     <h3 className="mt-0 mb-3 font-medium">

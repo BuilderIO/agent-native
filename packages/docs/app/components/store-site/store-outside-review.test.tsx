@@ -90,6 +90,19 @@ it("sends readers to the website of an app that isn't in the Store", () => {
   expect(markdown(review)).not.toContain("/apps/store/marktext/");
 });
 
+it("gives the only app with pictures the full width", () => {
+  const app = reviewFor("stackedit");
+  assert.isDefined(app);
+  const section = (review: AppGuide) =>
+    render(review).split('id="interface"')[1]?.split("</section>")[0];
+  const alone = section({ ...app, slides: [] });
+  expect(alone?.match(/<figure/g)).toHaveLength(1);
+  expect(alone).not.toContain("md:grid-cols-2");
+  const both = section(app);
+  expect(both?.match(/<figure/g)).toHaveLength(2);
+  expect(both).toContain("md:grid-cols-2");
+});
+
 it("lists an outside app among related guides once it has a review", () => {
   const stackedit = reviewFor("stackedit");
   assert.isDefined(stackedit);
