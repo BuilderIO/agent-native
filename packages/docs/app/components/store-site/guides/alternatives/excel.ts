@@ -313,7 +313,7 @@ export const excelAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
-            text: "…GenOffice detects the format automatically and opens [tab-delimited or UTF-8 CSV files] cleanly on the first try. That’s a big plus for me.",
+            text: "Excel still can’t open tab-delimited or UTF-8 CSV files in one go, but GenOffice detects the format automatically and opens them cleanly on the first try. That’s a big plus for me.",
             source: "note.com, 2026, translated from Japanese",
             url: "https://note.com/lumidina/n/n18faec84fa4b",
           },

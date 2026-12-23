@@ -159,7 +159,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     AFFiNE: {
       Compatibility: {
         sentence:
-          "None of the 13 notes we could test passed, but seven originals were missing, so we can’t give AFFiNE a compatibility grade.",
+          "Seven of the original notes were missing, so we can’t give AFFiNE a compatibility grade.",
         status: "Can't test yet",
       },
       Performance: {
