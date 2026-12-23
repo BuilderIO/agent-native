@@ -278,6 +278,34 @@ describe("a cleared draft", () => {
 });
 
 describe("createAgentKitProtocolAdapter", () => {
+  it.each([undefined, false, true])(
+    "preserves optional retryability (%s)",
+    async (retryable) => {
+      async function* events(): AsyncIterable<AgentChatRuntimeEvent> {
+        yield {
+          type: "error",
+          error: "fixture failure",
+          ...(retryable === undefined ? {} : { recoverable: retryable }),
+        };
+      }
+      const transport = createAgentKitProtocolAdapter(createRuntime(events));
+      await transport.startRun({
+        threadId: "thread-1",
+        messages: [userMessage("Start")],
+      });
+      const received = await drain(
+        transport.subscribeToRun({ threadId: "thread-1", runId: "core-run-1" }),
+      );
+      const failure = received.find((event) => event.type === "run.failed");
+      expect(failure?.type).toBe("run.failed");
+      expect(Object.hasOwn(failure?.error ?? {}, "retryable")).toBe(
+        retryable !== undefined,
+      );
+      expect(failure?.error.retryable).toBe(retryable);
+      await transport.dispose();
+    },
+  );
+
   it("shows live lease loss once without offering to resume the run", async () => {
     async function* events(): AsyncIterable<AgentChatRuntimeEvent> {
       yield {

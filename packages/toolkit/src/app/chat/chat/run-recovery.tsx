@@ -852,6 +852,7 @@ export function RunErrorRecoveryCard({
   verificationEmail,
   verificationCallbackURL,
   onContinue,
+  onStartSuccessor,
   onRetry,
   onRetryWithoutAttachments,
   onRetryWithoutAttachment,
@@ -868,6 +869,8 @@ export function RunErrorRecoveryCard({
   verificationCallbackURL?: string;
   /** Absent when the stopped run can no longer be continued. */
   onContinue?: () => void;
+  /** User action only. A fenced execution must never be resumed or retried. */
+  onStartSuccessor?: () => void;
   continueError?: string | null;
   onRetry: () => void;
   /** Resends the rejected request without its attachments. */
@@ -910,8 +913,12 @@ export function RunErrorRecoveryCard({
   });
   // Retrying or continuing sends the rejected attachment again.
   const attachmentRejected = info.errorCode === "invalid_attachment";
+  const leaseLost = info.errorCode === "aborted_execution_lease_lost";
   const canRecover =
-    info.recoverable === true && !attachmentRejected && !peerBlocked;
+    !leaseLost &&
+    info.recoverable === true &&
+    !attachmentRejected &&
+    !peerBlocked;
   const manuallyRetryableProviderError = isManuallyRetryableProviderError(
     info.errorCode,
   );
@@ -964,6 +971,7 @@ export function RunErrorRecoveryCard({
   // deployment credential the reader cannot see, let alone edit — rendered a
   // "Connected ✓" panel with no action at all.
   const canRetry =
+    !leaseLost &&
     !peerBlocked &&
     !retryHasUnavailableAttachment &&
     (canRecover ||
@@ -1180,7 +1188,14 @@ export function RunErrorRecoveryCard({
         });
   const reconnectBuilder =
     shouldShowBuilderReconnect && !builderReconnectResolved;
-  const canContinue = canRecover && onContinue;
+  const continueAction = leaseLost
+    ? !peerBlocked && !retryHasUnavailableAttachment
+      ? onStartSuccessor
+      : undefined
+    : canRecover
+      ? onContinue
+      : undefined;
+  const canContinue = Boolean(continueAction);
   const retryLabel = isQueryError
     ? t("agentChat.recovery.diagnoseRetry")
     : t("agentChat.common.retry");
@@ -1275,7 +1290,12 @@ export function RunErrorRecoveryCard({
           </DeferredBuilderConnectPopover>
         )}
         {canContinue && (
-          <Button type="button" size="md" color="accent" onClick={onContinue}>
+          <Button
+            type="button"
+            size="md"
+            color="accent"
+            onClick={continueAction}
+          >
             <IconPlayerPlay aria-hidden="true" />
             {t("agentChat.common.continue")}
           </Button>

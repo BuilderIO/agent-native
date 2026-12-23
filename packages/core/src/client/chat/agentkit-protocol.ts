@@ -3412,13 +3412,14 @@ export function createAgentKitProtocolAdapter(
           },
         ];
       case "error": {
+        const retryable = event.retryable ?? event.recoverable;
         const error: AgentError =
           event.code === EXECUTION_LEASE_LOST_ERROR.code
             ? { ...EXECUTION_LEASE_LOST_ERROR }
             : {
                 code: event.code ?? "runtime_error",
                 message: event.error,
-                retryable: event.retryable ?? event.recoverable,
+                ...(retryable !== undefined ? { retryable } : {}),
                 details: event.details ?? event.cause,
               };
         // An interruption ends this runtime run, not necessarily the turn.

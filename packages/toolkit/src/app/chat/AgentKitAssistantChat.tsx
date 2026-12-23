@@ -7226,13 +7226,16 @@ function AgentKitRunFailureCard({
     );
   }, [authErrorReason, surface.props.tabId, threadId]);
   const setupFailure = isAiSetupRunFailure(error);
+  const leaseLost = error.code === "aborted_execution_lease_lost";
   const runStartedAt = thread.runs[runId]?.startedAt;
   const timedOut = error.code === "run_timeout";
   const superseded = Object.values(thread.runs).some(
     (run) =>
       runStartedAt !== undefined &&
       ((run.startedAt ?? "") > runStartedAt ||
-        (timedOut && run.startedAt === runStartedAt && run.id > runId)),
+        ((timedOut || leaseLost) &&
+          run.startedAt === runStartedAt &&
+          run.id > runId)),
   );
   const newerCreditsLimitRun =
     isCreditsLimitErrorCode(error.code) &&
@@ -7358,19 +7361,21 @@ function AgentKitRunFailureCard({
     error.code === "provider_internal_error" ||
     /^http_5\d\d$/.test(error.code);
   const info: RunErrorInfo = {
-    message: canRetryWithoutAttachment
-      ? t("agentChat.errorMessages.invalidAttachmentNamed", {
-          name: failedAttachmentNames.join(", "),
-        })
-      : genericFailure
-        ? t("actionErrors.failed")
-        : formatAgentKitErrorText(error, t),
+    message: leaseLost
+      ? t("agentChat.recovery.leaseLost")
+      : canRetryWithoutAttachment
+        ? t("agentChat.errorMessages.invalidAttachmentNamed", {
+            name: failedAttachmentNames.join(", "),
+          })
+        : genericFailure
+          ? t("actionErrors.failed")
+          : formatAgentKitErrorText(error, t),
     errorCode: error.code,
     details:
       formatErrorDetails(error.details) ||
       (genericFailure ? error.message : undefined),
     runId,
-    recoverable: error.retryable,
+    recoverable: leaseLost ? false : error.retryable,
   };
   return (
     <>
@@ -7393,7 +7398,15 @@ function AgentKitRunFailureCard({
               })
             : undefined
         }
-        onContinue={continueStoppedRun}
+        onContinue={leaseLost ? undefined : continueStoppedRun}
+        {...(leaseLost &&
+        control.canContinueRun &&
+        thread.runs[runId]?.status === "failed" &&
+        !superseded &&
+        !retryRequest.hasUnavailableAttachment &&
+        continueStoppedRun
+          ? { onStartSuccessor: continueStoppedRun }
+          : {})}
         // A newer run carries the turn now, so a refused Continue is stale and
         // would contradict the Stop button that run shows.
         continueError={
