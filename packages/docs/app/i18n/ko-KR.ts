@@ -222,7 +222,7 @@ const koKR = {
         task: "비슷한 색상 통합하기",
         workflow:
           "정리할 프레임을 선택하고 Edit → Merge shades를 선택합니다. FigCraft가 비슷한 색상을 그룹화하고 각 그룹에서 가장 흔한 색상을 제안합니다. 디자인 시스템이 지정한 색상이 있으면 다른 견본을 선택하고 병합 전에 그룹을 검토합니다.",
-        alt: "May Milton 포스터와 Merge shades 패널에 보이는 비슷한 파란색, 모래색, 산호색, 갈색 견본 그룹.",
+        alt: "Merge shades 패널에 비슷한 회색과 보라색과 녹색 견본 그룹이 보이는 금융 대시보드.",
         link: "비슷한 색상을 다루는 방법에 대해 이야기하는 Figma 디자이너",
       },
       "figcraft-simulate-colorblindness": {

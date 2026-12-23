@@ -222,7 +222,7 @@ const jaJP = {
         task: "ほぼ同じ色をまとめる",
         workflow:
           "整理したいフレームを選んで Edit → Merge shades を選びます。FigCraft が似た色をまとめ、各グループで一番多い色を提案します。デザインシステムで決まった色があれば別のスウォッチを選んで、まとめる前にグループを確認します。",
-        alt: "May Milton のポスターと、Merge shades パネルに並ぶ青、砂色、珊瑚色、茶色の似たスウォッチのグループ。",
+        alt: "Merge shades パネルに灰色と紫と緑の似たスウォッチのグループが見える金融ダッシュボード。",
         link: "ほぼ同じ色の扱いを語る Figma デザイナー",
       },
       "figcraft-simulate-colorblindness": {

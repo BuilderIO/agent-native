@@ -187,7 +187,7 @@ const messages = {
         task: "合併幾乎相同的顏色",
         workflow:
           "選擇要整理的框架，選擇 Edit → Merge shades。FigCraft 會把相似顏色分組，並為每組推薦最常用色。設計系統有指定色就選別的色票，合併前先檢查分組。",
-        alt: "May Milton 海報，旁邊的 Merge shades 面板列出相似的藍色、沙色、珊瑚色和棕色色票分組。",
+        alt: "帶有相似灰色和紫色和綠色色票分組的 Merge shades 面板旁的財務儀表板。",
         link: "談論如何處理幾乎相同顏色的 Figma 設計師",
       },
       "figcraft-simulate-colorblindness": {

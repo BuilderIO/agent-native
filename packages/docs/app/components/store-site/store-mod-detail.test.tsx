@@ -87,6 +87,14 @@ it.each(mods.filter(hasModDetail))(
         ? "agentnative-app://store/app/" + mod.app
         : "agentnative-app://store/mod/" + mod.id,
     );
+    // oracle-change: The note about simulated audio is gone. The new pictures show the whole editor with narration files that play.
+    const narration = ["", "-after"].map((step) =>
+      modPicture(`hyperframes-linked-narration${step}`),
+    );
+    const shown = [...heroes].map((hero) => hero.getAttribute("src"));
+    expect(narration.every((src) => shown.includes(src))).toBe(
+      mod.id === "hyperframes-linked-narration",
+    );
   },
 );
 

@@ -230,7 +230,7 @@ const ptBR = {
         task: "Consolide cores quase idênticas",
         workflow:
           "Selecione a moldura que você quer limpar e escolha Edit → Merge shades. O FigCraft agrupa cores semelhantes e sugere o tom mais comum em cada grupo. Escolha outra amostra se o seu sistema de design especificar uma e revise os grupos antes de mesclar.",
-        alt: "Um pôster de May Milton com grupos de amostras azuis, areia, coral e marrons semelhantes no painel Merge shades.",
+        alt: "Um painel financeiro com grupos de amostras cinzentas, roxas e verdes semelhantes no painel Merge shades.",
         link: "Como designers do Figma lidam com cores quase idênticas",
       },
       "figcraft-simulate-colorblindness": {

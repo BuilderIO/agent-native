@@ -231,7 +231,7 @@ const esES = {
         task: "Unifica colores casi idénticos",
         workflow:
           "Selecciona el marco que quieres limpiar y elige Edit → Merge shades. FigCraft agrupa los colores similares y sugiere el tono más común de cada grupo. Elige otra muestra si tu sistema de diseño especifica una y revisa los grupos antes de fusionar.",
-        alt: "Un cartel de May Milton con grupos de muestras azules, arena, coral y marrones similares en el panel Merge shades.",
+        alt: "Un panel financiero con grupos de muestras grises, moradas y verdes similares en el panel Merge shades.",
         link: "Cómo los diseñadores de Figma tratan los colores casi idénticos",
       },
       "figcraft-simulate-colorblindness": {

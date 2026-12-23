@@ -232,7 +232,7 @@ const enUS = {
         task: "Consolidate near-identical colors",
         workflow:
           "Select the frame you want to clean up and choose Edit → Merge shades. FigCraft groups similar colors and suggests the most common shade in each group. Pick a different swatch if your design system specifies one, then review the groups before merging.",
-        alt: "A May Milton poster with groups of similar blue, sand, coral and brown swatches in the Merge shades panel.",
+        alt: "A finance dashboard with groups of similar gray, purple and green swatches in the Merge shades panel.",
         link: "How Figma designers deal with near-identical colors",
       },
       "figcraft-simulate-colorblindness": {

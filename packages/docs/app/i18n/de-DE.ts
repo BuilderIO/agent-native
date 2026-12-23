@@ -231,7 +231,7 @@ const deDE = {
         task: "Fast identische Farben zusammenführen",
         workflow:
           "Wähle den Rahmen, den du bereinigen willst, und wähle Edit → Merge shades. FigCraft gruppiert ähnliche Farben und schlägt in jeder Gruppe den häufigsten Farbton vor. Wähle einen anderen Farbton, wenn dein Designsystem einen vorgibt, und prüfe die Gruppen vor dem Zusammenführen.",
-        alt: "Ein May-Milton-Plakat mit Gruppen ähnlicher blauer, sandfarbener, korallenroter und brauner Farbflächen im Panel Merge shades.",
+        alt: "Ein Finanz-Dashboard mit Gruppen ähnlicher grauer, violetter und grüner Farbflächen im Panel Merge shades.",
         link: "Wie Figma-Designer mit fast identischen Farben umgehen",
       },
       "figcraft-simulate-colorblindness": {

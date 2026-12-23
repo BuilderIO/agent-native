@@ -187,7 +187,7 @@ const zhCN = {
         task: "合并几乎相同的颜色",
         workflow:
           "选择要整理的框架，选择 Edit → Merge shades。FigCraft 会把相似颜色分组，并为每组推荐最常用色。设计系统有指定色就选别的色板，合并前先检查分组。",
-        alt: "May Milton 海报，旁边的 Merge shades 面板列出相似的蓝色、沙色、珊瑚色和棕色色板分组。",
+        alt: "带有相似灰色和紫色和绿色色板分组的 Merge shades 面板旁的财务仪表盘。",
         link: "谈论如何处理几乎相同颜色的 Figma 设计师",
       },
       "figcraft-simulate-colorblindness": {

@@ -59,7 +59,7 @@ const details: Partial<
     key: "hyperframes",
     width: 2880,
     height: 1800,
-    focus: { after: [2067, 100], width: 813, height: 720 },
+    focus: { after: [2067, 100], width: 813, height: 770 },
     theme: "light",
     before: modPicture("hyperframes-linked-narration"),
     screenshot: modPicture("hyperframes-linked-narration-after"),
