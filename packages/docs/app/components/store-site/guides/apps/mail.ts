@@ -41,7 +41,7 @@ export const mail: AppGuide = {
     },
   ],
   originalLead:
-    "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",
+    "/store-preview/guides/gmail-alternatives/gmail-inbox-by-google.webp",
   headline: "What does Agent-Native Mail look like?",
   body: "It’s less crowded than Gmail. In the picture at the top of this page, tabs run above the messages, one line per conversation fills the page, and a few icons sit at the side. **There’s very little in the inbox besides your messages.** The Priority Inbox mod is added there, which is meant to put important conversations first.",
   result:

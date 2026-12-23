@@ -57,6 +57,10 @@ export const photoshopAlternatives: AlternativesGuide = {
           url: "https://bsky.app/profile/rebervision.bsky.social/post/3n4lgdju6cs2w",
         },
       ],
+      link: [
+        "Visit Adobe Photoshop",
+        "https://www.adobe.com/products/photoshop.html",
+      ],
       questions: [
         {
           q: "Is there a fee to cancel Photoshop early?",

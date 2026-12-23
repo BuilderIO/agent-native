@@ -82,6 +82,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=35993214",
         },
       ],
+      link: ["Visit Pixelmator Pro", "https://www.apple.com/pixelmator-pro/"],
       questions: [
         {
           q: "Is the $49.99 Pixelmator Pro still getting updates?",

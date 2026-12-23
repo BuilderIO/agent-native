@@ -76,6 +76,7 @@ export const superhumanAlternatives: AlternativesGuide = {
           url: "https://apps.apple.com/us/app/id1120837655?see-all=reviews",
         },
       ],
+      link: ["Visit Superhuman Mail", "https://superhuman.com/mail"],
       questions: [
         {
           q: "Does Superhuman work offline?",

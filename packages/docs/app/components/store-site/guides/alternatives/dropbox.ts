@@ -85,6 +85,7 @@ export const dropboxAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=35583438",
         },
       ],
+      link: ["Visit Dropbox", "https://www.dropbox.com/"],
       questions: [
         {
           q: "Can Dropbox staff see your files?",

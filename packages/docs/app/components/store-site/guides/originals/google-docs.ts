@@ -6,12 +6,22 @@ export const googleDocs: OriginalGuide = {
   name: "Google Docs",
   icon: "/store-preview/brands/google-docs.png",
   window: {
-    src: "/store-preview/guides/google-docs/editor-google-docs.webp",
-    width: 1368,
-    height: 1000,
-    alt: "A Google Docs page beside the choice between Pages and Pageless",
+    src: "/store-preview/guides/google-docs/document-google-docs.webp",
+    width: 1200,
+    height: 675,
+    alt: "A project plan open in Google Docs, with the toolbar above the page and a list of document tabs on the left",
   },
   slides: [
+    {
+      src: "/store-preview/guides/google-docs/document-google-docs.webp",
+      alt: "A project plan open in Google Docs, with the toolbar above the page and a list of document tabs on the left",
+      caption:
+        "Google Docs with a sample project plan. The tabs on the left split one long document into parts. Picture by Google.",
+      source:
+        "https://workspaceupdates.googleblog.com/2024/10/tabs-in-google-docs.html",
+      width: 1200,
+      height: 675,
+    },
     {
       src: "/store-preview/guides/google-docs/editor-google-docs.webp",
       alt: "A Google Docs page beside the choice between Pages and Pageless",

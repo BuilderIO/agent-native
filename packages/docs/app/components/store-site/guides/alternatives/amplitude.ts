@@ -11,6 +11,15 @@ export const amplitudeAlternatives: AlternativesGuide = {
       "Amplitude is a product analytics service for teams that want to know what people do before they sign up, stay or leave.",
     slides: [
       {
+        src: "/store-preview/guides/amplitude/home-amplitude.webp",
+        alt: "Amplitude’s home screen, with menus along the top, tools down the left side and a row of user numbers below",
+        caption:
+          "The dashboard version of Amplitude’s home screen, with sample numbers. Picture by Amplitude.",
+        source: "https://amplitude.com/blog/ai-chat-box-tests",
+        width: 2400,
+        height: 1303,
+      },
+      {
         src: "/store-preview/guides/amplitude/chart-amplitude.webp",
         alt: "A bar chart of purchases by product category in Amplitude, using demo data.",
         caption:

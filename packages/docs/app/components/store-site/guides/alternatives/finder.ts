@@ -92,6 +92,10 @@ export const finderAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=45260959",
         },
       ],
+      link: [
+        "Read Apple’s Finder guide",
+        "https://support.apple.com/guide/mac-help/organize-your-files-in-the-finder-mchlp2605/mac",
+      ],
       questions: [
         {
           q: "Can Finder search only the folder you’re in?",

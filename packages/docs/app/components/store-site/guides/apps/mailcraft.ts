@@ -55,7 +55,7 @@ export const mailcraft: AppGuide = {
     },
   ],
   originalLead:
-    "/store-preview/guides/outlook-alternatives/outlook-focused-inbox-setting.webp",
+    "/store-preview/guides/outlook-alternatives/outlook-inbox-by-microsoft.webp",
   headline: "Does MailCraft feel like Outlook?",
   body: "Yes, if you mean classic Outlook. Folders sit on the left, the open message is on the right, and the ribbon keeps Delete, Reply and Move where you’d reach for them. The small habits carry over too, such as colored categories, pinned messages and folders you keep under Favorites. **If the new Outlook is what you’re trying to get away from, MailCraft brings the older layout back.**",
   result:

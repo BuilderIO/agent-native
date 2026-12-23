@@ -42,7 +42,7 @@ export const posthog: AppGuide = {
       source: "https://posthog.com/docs/feature-flags/creating-feature-flags",
     },
   ],
-  originalLead: "/store-preview/guides/amplitude/chart-amplitude.webp",
+  originalLead: "/store-preview/guides/amplitude/home-amplitude.webp",
   verdict: {
     intro:
       "PostHog is analytics for the people who write the code. Charts, session recordings and a full error tracker sit in one app with feature flags, which let you turn something on for some people first. Most of its source code is open. The same breadth can make it hard going for everyone else on the team.",

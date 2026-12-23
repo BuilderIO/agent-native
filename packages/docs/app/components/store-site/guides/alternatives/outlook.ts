@@ -10,6 +10,16 @@ export const outlookAlternatives: AlternativesGuide = {
       "Outlook is Microsoft’s mail and calendar app, and the usual choice wherever a company runs on Microsoft 365.",
     slides: [
       {
+        src: "/store-preview/guides/outlook-alternatives/outlook-inbox-by-microsoft.webp",
+        alt: "The Outlook inbox with folders on the left, messages in the middle and an open message on the right",
+        caption:
+          "The new Outlook for Windows, with sample messages. The summary above the open message comes from Copilot, Microsoft’s AI helper. Used with permission from Microsoft.",
+        source:
+          "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/whats-new-in-microsoft-365-copilot--april-2025/4370396",
+        width: 1106,
+        height: 621,
+      },
+      {
         src: "/store-preview/guides/outlook-alternatives/outlook-focused-inbox-setting.webp",
         alt: "Outlook’s settings window with the Focused Inbox option switched on",
         caption:
@@ -58,6 +68,10 @@ export const outlookAlternatives: AlternativesGuide = {
           source: "Bluesky, 2026",
           url: "https://bsky.app/profile/very-simple.com/post/3mg4c5f4wws2c",
         },
+      ],
+      link: [
+        "Visit Outlook",
+        "https://www.microsoft.com/en-us/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook",
       ],
       questions: [
         {
