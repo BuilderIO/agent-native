@@ -96,7 +96,7 @@ export const filmcraft: AppGuide = {
     bad: [
       "**A Premiere project needs preparation.** FilmCraft 0.21.1 can’t open .prproj files. Export a sequence while you still have access to Premiere, and keep a reference movie for checking the result.",
       "**Check your camera settings.** FilmCraft’s makers list camera RAW as unsupported. They say 10-bit 4:2:2 H.264 and HEVC files need a compatible Mac in this release.",
-      "**The makers still call it an alpha.** Editors have reported frozen previews, crashes and slow exports. Try a complete video with your own footage before taking on paid work.",
+      "**The makers still call it an alpha.** Try a complete video with your own footage before taking on paid work.",
     ],
   },
   headline: "What will feel familiar from Premiere Pro?",

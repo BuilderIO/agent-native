@@ -17,12 +17,6 @@ export const graphvizHighlights: ReviewQuote[] = [
     url: "https://news.ycombinator.com/item?id=26111454",
   },
   {
-    kind: "good",
-    text: "I use this web viewer / editor for it to make dumb little diagrams a lot XD",
-    source: "Bluesky, 2026",
-    url: "https://bsky.app/profile/zyntaks.ca/post/3mbft7vpvu22w",
-  },
-  {
     kind: "bad",
     text: "I really wish Graphviz had some smarter automatic layout algorithms.",
     source: "Hacker News, 2021",

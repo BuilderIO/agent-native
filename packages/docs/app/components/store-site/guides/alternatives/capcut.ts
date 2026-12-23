@@ -500,7 +500,6 @@ export const capcutAlternatives: AlternativesGuide = {
         bad: [
           "**Bring a caption file or type the words.** FilmCraft’s documentation says automatic transcription is disabled in version 0.21.1.",
           "**Check titles after moving a project.** When we saved our edit from FilmCraft as XML and AAF and reopened it, the title disappeared in both.",
-          "**Try your footage before committing to a long edit.** Users have reported frozen previews, slow exports and crashes.",
         ],
         quotes: [
           {

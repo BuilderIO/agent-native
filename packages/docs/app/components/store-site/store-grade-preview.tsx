@@ -447,8 +447,10 @@ function FeedbackPanel({
   gap?: FeedbackGap | undefined;
   reports: Reports | undefined;
 }) {
-  if (!reports) return <p className={line}>{copy.fewReports}</p>;
-  const { counts, text, plus, phoneNote } = feedbackSummary(reports);
+  const summary = reports && feedbackSummary(reports);
+  if (!reports || !summary?.counts)
+    return <p className={line}>{copy.fewReports}</p>;
+  const { counts, text, plus, phoneNote } = summary;
   const sources = reports.sources
     .map(({ label, counts }) => ({
       label,
@@ -459,29 +461,23 @@ function FeedbackPanel({
   return (
     <>
       <p className={title}>{about(copy.reports, product)}</p>
-      {counts && (
-        <div aria-hidden className="mt-3 mb-2 flex h-2 gap-0.5">
-          {counts.map(
-            (n, i) =>
-              n > 0 && (
-                <span
-                  key={i}
-                  className={"rounded-sm " + feedbackColors[i]}
-                  style={{ flex: n }}
-                />
-              ),
-          )}
-        </div>
-      )}
-      <div className="grid gap-1.5">
-        {sources.length > 0 && (
-          <p className={line}>
-            {text}
-            {counts &&
-              ": " + list(counts.map((n, i) => n + " " + feedbackLabels[i]))}
-            .
-          </p>
+      <div aria-hidden className="mt-3 mb-2 flex h-2 gap-0.5">
+        {counts.map(
+          (n, i) =>
+            n > 0 && (
+              <span
+                key={i}
+                className={"rounded-sm " + feedbackColors[i]}
+                style={{ flex: n }}
+              />
+            ),
         )}
+      </div>
+      <div className="grid gap-1.5">
+        <p className={line}>
+          {text}
+          {": " + list(counts.map((n, i) => n + " " + feedbackLabels[i]))}.
+        </p>
         {sources[0] && (
           <p className={line}>
             {sources.length === 1

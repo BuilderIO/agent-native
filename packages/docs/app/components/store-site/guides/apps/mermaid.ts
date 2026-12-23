@@ -306,23 +306,6 @@ export const mermaid: AppGuide = {
       name: "Mermaid Live Editor",
       love: "**A finished diagram in minutes.** People open the page, type or ask AI for the text, and save the picture.",
       miss: "**Moving a box by hand.** When a flowchart comes out awkwardly, there’s nothing to drag.",
-      quotes: [
-        {
-          text: "honestly I can go on mermaid.live and have a fairly complex flow sketched out in minutes",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/jaime-taco.bsky.social/post/3mezd2hfvbc2u",
-        },
-        {
-          text: "I use Mermaid (live editor) to build my sequence diagrams.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/peccigabriel.bsky.social/post/3lyi7zce7vk2w",
-        },
-        {
-          text: "If only I could drag and drop to reposition nodes in the preview window of the live editor.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/2gd4.me/post/3m6glkb7on22v",
-        },
-      ],
     },
   ],
 };

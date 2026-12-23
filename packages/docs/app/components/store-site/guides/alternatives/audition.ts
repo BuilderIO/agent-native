@@ -35,36 +35,10 @@ export const auditionAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Audition lets you see a recording as well as hear it. Coughs, clicks and hums show up as marks on a picture of the sound, and you can brush them away. When it’s clean, you move to a second view and mix it with everything else.",
-      good: [
-        "**It can rescue a take.** The picture of the sound is hard to replace. One person swapped Premiere for a free editor, but hasn’t found a free, open-source match for Audition’s mix of views.",
-        "**It can do the dull edits for you.** One podcaster who was trying to leave Adobe said this is what had kept them: it runs their effects on a whole batch of files and shortens the silences by itself.",
-        "**It’s easier to justify with Premiere.** Another podcaster uses both and says the Adobe bundle is worth it for the pair.",
-      ],
-      bad: [
-        "**Big sessions can cost you work.** One person’s autosave stops at random on very large projects before a crash. They spent nearly a week with Adobe’s support.",
-        "**Not much has changed in years.** A former beta tester compared it with a version almost ten years older in 2022 and counted three differences and some bug fixes.",
-        "**An update can get between you and your mic.** After one in 2026, someone couldn’t record through their USB audio interface.",
-      ],
+        "Audition lets you see a recording as well as hear it. Coughs, clicks and hums show up as marks on a picture of the sound, and you can brush them away. When it’s clean, you move to a second view and mix it with everything else. In 2022, a former beta tester compared it with a version almost ten years older and counted only three differences and some bug fixes.",
+      good: [],
+      bad: [],
       quotes: [
-        {
-          text: "Astonishing piece of kit.",
-          source: "Bluesky, 2026, after removing a crackle",
-          url: "https://bsky.app/profile/rdjarchive.bsky.social/post/3mjf533gth223",
-          kind: "good",
-        },
-        {
-          text: "The audio software I use most is Adobe Audition because it cleans, edits, and mixes audio quickly and easily.",
-          source: "Bluesky, 2024",
-          url: "https://bsky.app/profile/audiobag.bsky.social/post/3l3dislrwrl2l",
-          kind: "good",
-        },
-        {
-          text: "Editing very large projects, autosave just randomly stops working. Then it crashes and you lose work.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/srslywrong.bsky.social/post/3n554jse2js2c",
-          kind: "bad",
-        },
         {
           text: "Anyone who has been paying a subscription for this has been getting ripped off wholesale.",
           source: "Hacker News, 2022, from a former beta tester",
@@ -93,15 +67,11 @@ export const auditionAlternatives: AlternativesGuide = {
         },
         {
           q: "Can I keep using an old copy of Audition?",
-          a: "**It depends on your computer.** One former tester still worked in the CS6 version in 2022. Someone else’s old copy stopped running. Have a second app ready before you change computers.",
+          a: "**It depends on your computer.** One former tester still worked in the CS6 version in 2022. Have a second app ready before you change computers.",
           sources: [
             [
               "A former beta tester on Audition",
               "https://news.ycombinator.com/item?id=32856021",
-            ],
-            [
-              "A user on losing an old copy",
-              "https://bsky.app/profile/libbyheeren.bsky.social/post/3lb6dkgpjth2o",
             ],
           ],
         },
@@ -130,37 +100,17 @@ export const auditionAlternatives: AlternativesGuide = {
         good: [
           "**A cheap mic can sound a lot better.** In 2012, one person removed the hiss from a $9 microphone and couldn’t believe the result.",
           "**It’s the same on every computer.** Another uses it on Mac, Windows and Linux, and has for about two decades.",
-          "**There’s always another trick to learn.** A game maker found a new way to remove mouth noises in late 2026, and now wants to redo the voices in all of their games.",
         ],
         bad: [
-          "**Version 4 can slow you down.** One podcaster found an episode took twice as long to edit in 4.0.2. After an hour they started again in 3.7.9.",
           "**Something you rely on may be missing.** A teacher who used the tape-style speed change in class couldn’t find it in version 4. Check your own list before you update.",
           "**Test unusual microphones.** One person with an 8-channel mic could only choose one or two channels in version 4.",
         ],
         quotes: [
           {
-            text: "I already ditched Audition for Audacity, which is *much* simpler to use honestly, and I find I haven't lost anything.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/chrislaumanson.bsky.social/post/3n54wcqp64k2p",
-            kind: "good",
-          },
-          {
-            text: "I know DaVinci Resolve has a good built in editor but man, it's hard to beat how straight forward and intuitive Audacity is.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/mistakrabs.bsky.social/post/3lqqak7rvzs2b",
-            kind: "good",
-          },
-          {
             text: "I use REAPER for most things, but audacity has found a nice little niche when it comes to recording voice clips because it just does it with less hassle.",
             source: "Hacker News, 2026, from a REAPER user",
             url: "https://news.ycombinator.com/item?id=49549562",
             kind: "good",
-          },
-          {
-            text: "I tried editing an episode yesterday in it (v4.0.2) and it was sooo slow.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/longboxreview.bsky.social/post/3n22at3fpdc2d",
-            kind: "bad",
           },
           {
             text: "I hope aup4 is smaller than aup3, because my number one headache with Audacity is file size bloat.",
@@ -171,27 +121,9 @@ export const auditionAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "Is Audacity easier than Audition?",
-            a: "**Yes, for simple jobs.** One person who switched calls it much simpler. If you repair a lot of difficult recordings, try a bad one in both first.",
-            sources: [
-              [
-                "A user on switching to Audacity",
-                "https://bsky.app/profile/chrislaumanson.bsky.social/post/3n54wcqp64k2p",
-              ],
-              [
-                "A user on what Audition still does best",
-                "https://bsky.app/profile/kentbye.com/post/3mnfgvnpgps25",
-              ],
-            ],
-          },
-          {
             q: "Should I get Audacity 4 or stay on version 3?",
             a: "**It depends on the tools you use.** Version 4 is fine to start with. If you already have a routine that works in 3.7.9, keep it for now. A test version of 4.1, released on December 18, 2026, brings back some of the missing tools, though its makers say to open only copies of your projects in it.",
             sources: [
-              [
-                "A podcaster on Audacity 4.0.2",
-                "https://bsky.app/profile/longboxreview.bsky.social/post/3n22at3fpdc2d",
-              ],
               [
                 "Audacity’s release notes",
                 "https://github.com/audacity/audacity/releases",

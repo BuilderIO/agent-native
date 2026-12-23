@@ -67,12 +67,6 @@ export const wordAlternatives: AlternativesGuide = {
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=50829104",
         },
-        {
-          kind: "good",
-          text: "The best thing I've done for my editing efficiency recently is set up keyboard shortcuts in Word for accepting or rejecting tracked changes in the selected text.",
-          source: "Bluesky, 2024",
-          url: "https://bsky.app/profile/erinkmaher.bsky.social/post/3l4bnsdkrm32o",
-        },
       ],
       questions: [
         {
@@ -441,12 +435,6 @@ export const wordAlternatives: AlternativesGuide = {
           "**You can’t write in it together.** One person edits at a time. It keeps a copy before each change the assistant makes, but not of your own edits.",
         ],
         quotes: [
-          {
-            kind: "good",
-            text: "Hooked it up to my OpenAI sub, works as advertised",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/zottmann.dev/post/3myimsmiwyk24",
-          },
           {
             kind: "bad",
             text: "After updating GenOffice, the application itself is deleted.",

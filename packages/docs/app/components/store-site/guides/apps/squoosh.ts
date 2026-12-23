@@ -64,8 +64,7 @@ export const squoosh: AppGuide = {
   },
   takeaway:
     "**Use Squoosh for the big photo at the top of a page, for pictures you'd rather not upload and for photos over the 5 MB limit on TinyPNG's free website.** Use TinyPNG for the pile of everyday ones, or when a website should shrink its own uploads. Squoosh works well today, but don't count on fixes: its main code last changed in August 2024.",
-  feedback:
-    "Squoosh’s user feedback comes from Bluesky, Hacker News, DEV Community, FC2 Blog, Daifuku Diary and note.com.",
+  feedback: "Squoosh’s user feedback comes from Hacker News.",
   method: [
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Squoosh.",
@@ -244,7 +243,6 @@ export const squoosh: AppGuide = {
     {
       name: "TinyPNG",
       love: "People love **big savings with no effort**, and results that still look good.",
-      miss: "Complaints are about **cookies**, text that turned see-through and the artwork on TinyPNG's homepage.",
       quotes: [
         {
           text: "Tinypng consistently creates better looking jpg and ping files than the Photoshop’s exporting algorithm- at the same filesize.",
@@ -255,16 +253,6 @@ export const squoosh: AppGuide = {
           text: "You also have things like https://tinypng.com which do (basically) lossy PNG for you. Works pretty well.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=39563382",
-        },
-        {
-          text: "I'm doing my own Web image optimization since TinyPNG has become laden w/ cookies.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/sogerald.bsky.social/post/3mbgnuiftlc27",
-        },
-        {
-          text: "Tinypng lost its soul with this AI abomination :(",
-          source: "Bluesky, 2026, about TinyPNG's homepage",
-          href: "https://bsky.app/profile/sahildave.com/post/3mqreaifxts2u",
         },
       ],
     },

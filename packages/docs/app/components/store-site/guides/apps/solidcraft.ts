@@ -88,7 +88,7 @@ export const solidcraft: AppGuide = {
       kind: "images",
       id: "change-a-size-later",
       heading: "Can I change a size without starting over?",
-      body: "Yes. SolidCraft keeps every step, so you can open the list of dimensions, type a new length and watch the part rebuild. **In the web version, this enclosure kept its rounded corners, lip and snap clip when we made it longer**, and it took a beveled bottom edge afterward.\n\nThat was a simple box. People making harder shapes have had more trouble. In October, one said beveled edges made SolidCraft unusable for them. In December, another waited 8 to 10 minutes for some rounded and beveled edges to finish. If your parts have a lot of those, try your hardest one before you commit.",
+      body: "Yes. SolidCraft keeps every step, so you can open the list of dimensions, type a new length and watch the part rebuild. **In the web version, this enclosure kept its rounded corners, lip and snap clip when we made it longer**, and it took a beveled bottom edge afterward.\n\nThat was a simple box. If your parts have a lot of rounded or beveled edges, try your hardest one before you commit.",
       images: [
         {
           label: "SolidCraft, rounding the corners",
@@ -181,7 +181,7 @@ export const solidcraft: AppGuide = {
   takeaway:
     "**Switch if most of your work starts from an empty screen.** SolidCraft suits enclosures, brackets, printed parts and small assemblies, especially on a Mac or Linux. If you only want SOLIDWORKS for a hobby, compare it with the Makers edition first. It costs $48 a year. The desktop edition requires Windows, and a browser option is available. Commercial SOLIDWORKS can’t open native Makers files, but you can share a STEP export.\n\n**Stay with SOLIDWORKS if other people send you its files**, if you look after assemblies that already live there, or if you need machining today. You can still keep SolidCraft beside it for new parts. It costs nothing to find out which side of that line your work falls on.",
   feedback:
-    "The features grade checks SOLIDWORKS and SolidCraft against the same list. In SolidCraft’s web version, we opened and saved STEP files, moved a hinge, checked an assembly for overlaps, made drawings and saved a 3MF. We didn’t draw a part from scratch. The other SolidCraft rows, and every SOLIDWORKS row, come from the makers’ documentation. User feedback for both apps comes from posts on Hacker News and Bluesky. SolidCraft’s bug tracker doesn’t count. SOLIDWORKS sets the standard for its own formats. Its Compatibility A is an unmeasured reference grade. Compatibility isn’t graded, because we had no way to run SOLIDWORKS. It needs a Windows computer that we don’t have. Speed hasn’t been measured for either. SolidCraft is new, so its development grade rests on very little history. We couldn’t confirm enough SOLIDWORKS release dates to grade its development.",
+    "The features grade checks SOLIDWORKS and SolidCraft against the same list. In SolidCraft’s web version, we opened and saved STEP files, moved a hinge, checked an assembly for overlaps, made drawings and saved a 3MF. We didn’t draw a part from scratch. The other SolidCraft rows, and every SOLIDWORKS row, come from the makers’ documentation. User feedback for SOLIDWORKS comes from Hacker News, and for SolidCraft from Hacker News and Linux app store reviews. SolidCraft’s bug tracker doesn’t count. SOLIDWORKS sets the standard for its own formats. Its Compatibility A is an unmeasured reference grade. Compatibility isn’t graded, because we had no way to run SOLIDWORKS. It needs a Windows computer that we don’t have. Speed hasn’t been measured for either. SolidCraft is new, so its development grade rests on very little history. We couldn’t confirm enough SOLIDWORKS release dates to grade its development.",
   original: "solidworks",
   studies: {},
   notes: {
@@ -257,11 +257,6 @@ export const solidcraft: AppGuide = {
           href: "https://news.ycombinator.com/item?id=46792229",
         },
         {
-          text: "Solidworks (3D CAD) will crash on you in a heartbeat.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/jleep86.blacksky.app/post/3mit5fzuc522d",
-        },
-        {
           text: "I've used both FreeCad and solidworks for hobby stuff. Solidworks will take you perhaps only one quarter of the time to produce parts of similar complexity.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=40433035",
@@ -276,7 +271,7 @@ export const solidcraft: AppGuide = {
     {
       name: "SolidCraft",
       love: "**Describing a part to an AI assistant and getting a model back.** People also call SolidCraft light and easy to pick up, especially if they know Fusion.",
-      miss: "**Rounded and beveled edges they can count on.** Some people also run into bugs, or wait a long time for heavy features to rebuild.",
+      miss: "**Fewer bugs and more speed.** One person found SolidCraft impressive, but slow.",
       quotes: [
         {
           text: "I gave it a photo of a pencil sketch and a paragraph; a few minutes later I had a 3D model.",

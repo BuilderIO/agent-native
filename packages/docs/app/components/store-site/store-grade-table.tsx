@@ -121,7 +121,7 @@ function filesAnchor({ slug }: RankingRows[number]) {
 }
 
 const cell =
-  "flex h-14 items-center px-3 no-underline! hover:bg-[var(--b-bg-raised)]";
+  "flex min-h-14 items-center px-3 py-2 no-underline! hover:bg-[var(--b-bg-raised)]";
 const plain = "text-xs leading-snug text-[var(--b-text-secondary)]";
 
 export function GradeTable({
@@ -257,7 +257,7 @@ function Row({
                 </p>
               ),
             });
-          const grade =
+          const mark =
             value == null ? (
               <span className={plain}>{text}</span>
             ) : (
@@ -267,6 +267,16 @@ function Row({
                 soFar={soFar}
               />
             );
+          const grade = item.sourceNote ? (
+            <span className="flex flex-col items-start gap-1">
+              {mark}
+              <span className={plain + " whitespace-normal"}>
+                {item.sourceNote}
+              </span>
+            </span>
+          ) : (
+            mark
+          );
           return (
             <td
               key={copy.columns[i]}
@@ -289,7 +299,9 @@ function Row({
                 <a
                   href={"#" + href}
                   className={cell}
-                  aria-label={[name, copy.columns[i], text].join(" · ")}
+                  aria-label={[name, copy.columns[i], text, item.sourceNote]
+                    .filter(Boolean)
+                    .join(" · ")}
                 >
                   {grade}
                 </a>

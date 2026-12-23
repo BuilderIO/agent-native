@@ -259,8 +259,8 @@ export const todoist: GuideData = {
     },
     {
       name: "Super Productivity",
-      love: "**Super Productivity helps people keep to their day**, and they like that it’s free and private. One uses the timer for their work hours.",
-      miss: "**Syncing stopped working for one person** who used Super Productivity on a computer. Another lost notes on iOS after updates. Users also asked for a home screen widget, which the iPhone app added in December 2026.",
+      love: "**Super Productivity helps people keep to their day**, and they like that it’s free and private. One person who switched from Todoist likes the time tracking.",
+      miss: "Users asked for **a home screen widget**, which the iPhone app added in December 2026.",
       quotes: [
         {
           text: "I’ve paid for Todoist for 10+ years and this app replaces it for me and adds so much more like detailed project notes and time tracking.",
@@ -271,11 +271,6 @@ export const todoist: GuideData = {
           text: "sync is always on point, I haven’t had any support issues even after months of using it, & the reminders work better than even some paid apps I’ve used.",
           source: "App Store, 2026",
           href: "https://apps.apple.com/us/app/id1482572463?see-all=reviews",
-        },
-        {
-          text: "I really like it, but in that time syncing (to my desktop) has stopped working and importing (from Trello) doesn't work either, so I worry it's a bit fragile.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/dramatispaws.toot.wales.ap.brid.gy/post/3mdf5wuchvzm2",
         },
         {
           text: "It’s very effective, though like with most of the more capable managers, there is a little bit of a learning curve.",
@@ -320,5 +315,5 @@ export const todoist: GuideData = {
   takeaway:
     "**Switch to Super Productivity** if you bill by the hour, lose track of your day or want more than a list.\n\n**Switch to Vikunja** if you share projects and want them on your own server.\n\n**Who should stay with Todoist?** Stay if you add most tasks from your phone, or if family and coworkers already share lists with you. Those are the hard parts to replace. If the free plan does the job, there’s nothing to gain by leaving.",
   method:
-    "We used Super Productivity in a browser and ran Vikunja on our own computer. We haven’t signed in to Todoist, so what we say about it comes from its help pages, its price page and the people who use it. The Todoist picture is its maker’s own. We haven’t moved a real Todoist account either. What we say about the Todoist importers comes from the apps and their guides. The warnings about Vikunja and CSV files come from a small file we made ourselves in Todoist’s layout. Prices come from each maker’s own pages.\n\nEach report is one person describing their own use. They were picked from Hacker News, Bluesky, Lemmy and Apple’s App Store, so they show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 40 reports about it, and lists of bug reports never count, because people go there when something breaks. For Todoist we count Apple reviews of both the Mac app and the iPhone and iPad app. Super Productivity has one App Store page for iPhone, iPad and Mac, so its reviews there cover all three.\n\nThe exhibition in our pictures is a sample plan with made-up tasks and dates.",
+    "We used Super Productivity in a browser and ran Vikunja on our own computer. We haven’t signed in to Todoist, so what we say about it comes from its help pages, its price page and the people who use it. The Todoist picture is its maker’s own. We haven’t moved a real Todoist account either. What we say about the Todoist importers comes from the apps and their guides. The warnings about Vikunja and CSV files come from a small file we made ourselves in Todoist’s layout. Prices come from each maker’s own pages.\n\nEach report is one person describing their own use. They were picked from Hacker News and Linux app store reviews, so they show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 40 reports about it, and lists of bug reports never count, because people go there when something breaks.\n\nThe exhibition in our pictures is a sample plan with made-up tasks and dates.",
 };

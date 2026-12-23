@@ -36,11 +36,6 @@ export const creativeChoices = {
     ],
     voices: [
       {
-        label: "A first look at FigCraft on video", // i18n-ignore: English editorial edition only.
-        body: "Jump to 1:16 for the Figma file import or 4:02 for components and auto layout.",
-        url: "https://youtu.be/GViXkqTHVS8?t=76",
-      },
-      {
         label: "Why text can wrap differently after import", // i18n-ignore: English editorial edition only.
         body: "A design can look different even when both editors use the same font. If a character is missing, each editor can choose a different substitute. For a multilingual project, use a typeface that covers all the languages in the design.",
         url: "https://github.com/storytold/figcraft/issues/2524",

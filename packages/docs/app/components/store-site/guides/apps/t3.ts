@@ -130,22 +130,12 @@ export const t3: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** One person moved from Claude Code’s own remote control to T3 Code partway through a conference, and says it “never dropped once”.",
-          ],
-        },
-        {
-          text: [
-            "**The catch:** Another reports dropped connections when their computer is on Airtel broadband in India, so try it on your own network before you rely on it.",
+            "**The catch:** One person reports dropped connections when their computer is on Airtel broadband in India, so try it on your own network before you rely on it.",
           ],
         },
       ],
       credit: [
         "Sources: ",
-        {
-          text: "T3 Code at a conference",
-          href: "https://bsky.app/profile/davideimola.dev/post/3n2lhejmf2l2a",
-        },
-        ", ",
         {
           text: "How T3 Code connects your devices",
           href: "https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md",

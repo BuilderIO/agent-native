@@ -156,7 +156,7 @@ export const materialcraft: AppGuide = {
   takeaway:
     "**Switch if you make your own materials and only need the finished images.** MaterialCraft suits game projects, 3D scenes and anyone learning how materials are built. If you already have Designer projects, open copies of the ones you care about most before you cancel anything.\n\n**Stay with Designer if other people adjust your materials.** The same goes if you sell them, or if a deadline depends on a detailed one. When MaterialCraft stops on a block, you’ll have to simplify it or make the material smaller, and even that doesn’t always help.",
   feedback:
-    "The features grade checks Designer and MaterialCraft against the same 18 tools. We tried 14 of them in MaterialCraft ourselves, in a browser or with its command-line tool on a Mac, but didn’t open its desktop app. The other four MaterialCraft rows come from its makers’ documentation and source code, and every Designer row comes from Adobe’s documentation. We didn’t run Designer. MaterialCraft’s user feedback isn’t graded yet, because we’re still collecting reports. Posts on its bug tracker never count. Designer’s grade comes from Bluesky, Steam and Hacker News. The quotes also include examples outside that sample. Compatibility isn’t graded, because eight shared projects are too few and we haven’t opened a MaterialCraft file in Designer. We haven’t measured either app’s speed. MaterialCraft is too new for a development grade.",
+    "The features grade checks Designer and MaterialCraft against the same 18 tools. We tried 14 of them in MaterialCraft ourselves, in a browser or with its command-line tool on a Mac, but didn’t open its desktop app. The other four MaterialCraft rows come from its makers’ documentation and source code, and every Designer row comes from Adobe’s documentation. We didn’t run Designer. MaterialCraft’s user feedback isn’t graded yet, because we’re still collecting reports. Posts on its bug tracker never count. Designer’s user feedback comes from Hacker News. The quotes also include examples outside that sample. Compatibility isn’t graded, because eight shared projects are too few and we haven’t opened a MaterialCraft file in Designer. We haven’t measured either app’s speed. MaterialCraft is too new for a development grade.",
   original: "substance-3d-designer",
   studies: {},
   notes: {},
@@ -211,30 +211,7 @@ export const materialcraft: AppGuide = {
     },
     {
       name: "Substance 3D Designer",
-      love: "**The materials it makes, and the way you build them.** People enjoy working from connected blocks and say it suits almost any surface.",
-      miss: "**A way out of Adobe.** The subscription comes up often. Others lose track of large projects or find there are too many blocks to learn.",
-      quotes: [
-        {
-          text: "Substance Designer is so cool... it makes texturing and environment art so much more fun.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/nibs-deluxe.bsky.social/post/3n3wwj77or22g",
-        },
-        {
-          text: "Personally I use substance designer since its ideal for making seamless materials of just about every complexity",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/7hrone.bsky.social/post/3lmdflvtaoc2q",
-        },
-        {
-          text: "they bought the company that created them when I thought I was finally free of adobe products so now I STILL have to give them money",
-          source: "Bluesky, 2024",
-          href: "https://bsky.app/profile/runzi333.bsky.social/post/3kvjdaz6w2627",
-        },
-        {
-          text: "The problem is that I'm a bear of little brain and once it gets to noodle soup territory, my synapses go on strike. It's why I never got on with substance designer.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/owenrichardscgi.bsky.social/post/3ltr62xnans2w",
-        },
-      ],
+      love: "**The materials it makes, and the way you build them.**",
     },
   ],
 };

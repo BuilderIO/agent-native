@@ -459,12 +459,6 @@ export const googleDocsAlternatives: AlternativesGuide = {
         ],
         quotes: [
           {
-            kind: "good",
-            text: "Hooked it up to my OpenAI sub, works as advertised",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/zottmann.dev/post/3myimsmiwyk24",
-          },
-          {
             kind: "bad",
             text: "After updating GenOffice, the application itself is deleted.",
             source: "GitHub, 2026",

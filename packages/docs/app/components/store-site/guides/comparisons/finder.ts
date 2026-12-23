@@ -187,11 +187,6 @@ export const finder: GuideData = {
       takeaway: "It’s too early to say.",
       quotes: [
         {
-          text: "incredibly fast",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/musicvano.bsky.social/post/3n44fwbylo22h",
-        },
-        {
           text: "didn’t work at all",
           source: "GitHub, 2026",
           href: "https://github.com/gelenmedya/rustyfiles/issues/4706",

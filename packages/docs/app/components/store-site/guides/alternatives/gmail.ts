@@ -28,33 +28,15 @@ export const gmailAlternatives: AlternativesGuide = {
       ],
       bad: [
         "**Search can bury the message you want.** One person says a single keyword brings back hundreds of unrelated emails. Others still swear by it. Typing from: or has:attachment narrows things down.",
-        "**The AI gets on some people’s nerves.** One person is leaving because Gmail summarizes their mail. If that’s all that bothers you, try turning it off in settings first.",
+        "**You may not want its AI.** If that’s all that bothers you, try turning it off in settings first.",
         "**A full account stops your mail.** Gmail shares 15 GB with Drive and Photos. Fill it with holiday videos and you can’t send or receive email until you clear space or pay.",
       ],
       quotes: [
-        {
-          kind: "good",
-          text: "I love Gmail labels and use them all the time. Many of my email threads have multiple labels and the kb shortcuts work well",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/justingarrison.com/post/3n2hvfz3pok2g",
-        },
         {
           kind: "bad",
           text: "A search for a keyword will return hundreds of unrelated emails.",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=50946923",
-        },
-        {
-          kind: "bad",
-          text: "I'm switching my email away from gmail because I hate that AI summarizes my emails for me.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/smocarski.bsky.social/post/3mj6cj4mc3k2t",
-        },
-        {
-          kind: "good",
-          text: "…Gmail search works as well as it always did for me (which is pretty great especially if you know how to use filter keywords).",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/ivyabid.bsky.social/post/3mrrrzb4ops2l",
         },
       ],
       questions: [

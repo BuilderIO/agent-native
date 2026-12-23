@@ -42,21 +42,9 @@ export const autocadAlternatives: AlternativesGuide = {
           kind: "good",
         },
         {
-          text: "I use it everyday and almost zero issues.",
-          source: "Bluesky, 2024",
-          url: "https://bsky.app/profile/f700es.bsky.social/post/3lbibcyxaqs23",
-          kind: "good",
-        },
-        {
           text: "I tried learning the basics of AutoCAD but after 2 days of tutorials I still felt overwhelmed.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=46338806",
-          kind: "bad",
-        },
-        {
-          text: "I wish they would make an AutoCAD that doesn't crash five times a day, and by they I mean Autodesk!",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/tigerinpearls.bsky.social/post/3lf6ik5gijk2r",
           kind: "bad",
         },
       ],

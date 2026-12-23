@@ -194,14 +194,23 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     expect(html).toContain('id="option-original"');
     // oracle-change: No guide has a speed grade yet, so none has a Performance column.
     expect(html).not.toContain(original + " · Performance");
-    // oracle-change: Photoshop’s reports have been rechecked, so it has a letter again.
-    expect(html).toContain(original + " · User feedback · ");
+    // oracle-change: Photoshop has a report link in its own section and no feedback letter.
+    expect(html).toContain(original + " User feedback ");
+    expect(html?.includes(original + " · User feedback · ")).toBe(
+      original === "Visual Studio Code",
+    );
     const panels = [...(html ?? "").matchAll(/href="#(reports-[^"]+)"/g)];
-    // oracle-change: Only a product with a User feedback grade links to its reports from the table.
+    // oracle-change: At 20 reports the product links to feedback even without a grade.
     const graded = html?.match(/ · User feedback · [A-D] · /g) ?? [];
-    // oracle-change: PhotoCraft’s reports were rechecked, so the Photoshop page has a User feedback grade too.
-    expect(graded.length).toBeGreaterThan(0);
-    expect(new Set(panels.map((panel) => panel[1])).size).toBe(graded.length);
+    const editor = original === "Visual Studio Code";
+    expect(graded).toHaveLength(editor ? 2 : 1);
+    expect(new Set(panels.map((panel) => panel[1]))).toEqual(
+      new Set(
+        editor
+          ? ["reports-original", "reports-code-server", "reports-zed"]
+          : ["reports-original", "reports-photocraft"],
+      ),
+    );
     for (const panel of panels) expect(html).toContain('id="' + panel[1] + '"');
   }
   const fig = pages.get("figma");

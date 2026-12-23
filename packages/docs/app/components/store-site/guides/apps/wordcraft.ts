@@ -60,7 +60,7 @@ export const wordcraft: AppGuide = {
   takeaway:
     "**Switch to WordCraft if you mostly write and edit ordinary documents on your own** and want Word’s layout without the subscription. It’s an especially good fit on Linux, where Word has no desktop app. **Stay with Microsoft Word if a page number in the wrong place has consequences**, if you run macros, or if colleagues edit alongside you. **Stay with Google Docs if you write with other people most days.** You can try WordCraft without giving anything up: open copies of your own files in it for a week, then decide.",
   feedback:
-    "WordCraft’s user feedback comes from Reddit and Hacker News. More than half of the Reddit reports are from its makers’ own community, which may be kinder than most, and many describe versions from October. WordCraft’s bug tracker and Word’s questions on Super User are left out, because people go there when something is broken. Speed and compatibility aren’t graded.",
+    "WordCraft’s user feedback comes from Hacker News and Linux app store reviews. WordCraft’s bug tracker and Word’s questions on Super User are left out, because people go there when something is broken. Speed and compatibility aren’t graded.",
   original: "word",
   studies: {},
   stories: [
@@ -151,7 +151,7 @@ export const wordcraft: AppGuide = {
       kind: "images",
       id: "long-documents",
       heading: "Can WordCraft handle a thesis or a long report?",
-      body: "It has the tools for one. WordCraft builds a contents list from your headings, numbers your footnotes and captions, and sets equations. It formats citations in APA, MLA, Chicago or IEEE style. **It works with Zotero, but not with EndNote or Mendeley.** What to watch is the finish. One person’s thesis came out a page longer than in Word. In November, another struggled to mix Roman and ordinary page numbers. A book full of figures was too big to open. WordCraft’s makers haven’t measured how it copes with 500 pages or more. Start something new in it if you like, but don’t move a finished thesis over in its last week.",
+      body: "It has the tools for one. WordCraft builds a contents list from your headings, numbers your footnotes and captions, and sets equations. It formats citations in APA, MLA, Chicago or IEEE style. **It works with Zotero, but not with EndNote or Mendeley.** What to watch is the finish. A book full of figures was too big to open. WordCraft’s makers haven’t measured how it copes with 500 pages or more. Start something new in it if you like, but don’t move a finished thesis over in its last week.",
       images: [
         {
           label: "A report",
@@ -165,12 +165,7 @@ export const wordcraft: AppGuide = {
         },
       ],
       credit: [
-        "The report and paper are samples that use public visitor counts from the National Park Service. The report’s photo is by Carol M. Highsmith, Library of Congress. The thesis is from ",
-        {
-          text: "a comment on Reddit",
-          href: "https://www.reddit.com/r/ArtCraftAI/comments/1xg2t81/comment/19rp1qrlp72iq/",
-        },
-        ".",
+        "The report and paper are samples that use public visitor counts from the National Park Service. The report’s photo is by Carol M. Highsmith, Library of Congress.",
       ],
     },
   ],

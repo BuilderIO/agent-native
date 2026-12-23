@@ -133,16 +133,6 @@ export const gmail: GuideData = {
           source: "Hacker News, April 2025",
           href: "https://news.ycombinator.com/item?id=43565325",
         },
-        {
-          text: "I love Gmail labels and use them all the time. Many of my email threads have multiple labels and the kb shortcuts work well",
-          source: "Bluesky, November 2026",
-          href: "https://bsky.app/profile/justingarrison.com/post/3n2hvfz3pok2g",
-        },
-        {
-          text: "I'm switching my email away from gmail because I hate that AI summarizes my emails for me.",
-          source: "Bluesky, April 2026",
-          href: "https://bsky.app/profile/smocarski.bsky.social/post/3mj6cj4mc3k2t",
-        },
       ],
     },
   ],

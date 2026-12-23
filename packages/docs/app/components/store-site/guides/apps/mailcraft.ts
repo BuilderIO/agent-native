@@ -137,11 +137,6 @@ export const mailcraft: AppGuide = {
           href: "https://github.com/UCSLabs/mailcraft/issues/2902",
         },
         {
-          text: "Testing MailCraft, I like it! It has lot of promise. Open source ! It's fast !",
-          source: "Bluesky, November 2026",
-          href: "https://bsky.app/profile/ephramstcloud.eu/post/3n2fe5unack2k",
-        },
-        {
           text: "I wanted to configure all my pop3 accounts ( I only have pop3 ) in mailcraft, but it seems to be impossible.",
           source: "GitHub, December 2026",
           href: "https://github.com/UCSLabs/mailcraft/issues/2874",

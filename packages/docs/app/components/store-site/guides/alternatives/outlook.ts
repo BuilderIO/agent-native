@@ -26,37 +26,19 @@ export const outlookAlternatives: AlternativesGuide = {
       good: [
         "**Mail and calendar live together.** An invitation arrives, you see what else is on that day, and you answer it. One person moved their phone over for just that reason and wouldn’t go back.",
         "**It handles a team’s mail.** Several people can look after one shared address, such as accounts@, or an assistant can manage a manager’s calendar.",
-        "**It copes with several accounts.** Work, Gmail and Outlook.com can all sit in the same app. One person who added all three had no problems.",
+        "**It copes with several accounts.** Work, Gmail and Outlook.com can all sit in the same app.",
       ],
       bad: [
         "**The new version leaves things behind.** Older add-ins don’t run in it, and rules and Quick Steps only partly carry over. If your office depends on those, check before you switch the toggle.",
-        "**Finding an old email can be a struggle.** People say search misses messages they know are there. One person hates that it guesses what they want instead of listing matches by date.",
+        "**Finding an old email can be a struggle.** People say search misses messages they know are there.",
         "**It can stop connecting.** Sign-in and sync trouble comes up often in the reviews we read. Before you reinstall, see whether your mail opens at outlook.com.",
       ],
       quotes: [
-        {
-          kind: "bad",
-          text: "Oh ya the Outlook search function is awful now. I hate how it predicts what it thinks you want instead of just being chronological.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/dwmiller18.bsky.social/post/3mvkv3k5mx223",
-        },
         {
           kind: "good",
           text: "I hate having my mail and calendar apps separated, so on the phone moved from Apple Mail+Calendar to the Outlook iOS app. Been using it for a couple of years. Can’t imagine going back.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=45678056",
-        },
-        {
-          kind: "good",
-          text: "Have switched to the Outlook app and have had no problems combining Gmail, Outlook and my work account (using Microsoft servers)",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/pdstevenson.bsky.social/post/3mzy7czktys2o",
-        },
-        {
-          kind: "bad",
-          text: "they didn’t port over various features of old outlook. No, New Outlook, I cannot use a “poll” to replace voting buttons that I use to collect certification responses!",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/very-simple.com/post/3mg4c5f4wws2c",
         },
       ],
       questions: [

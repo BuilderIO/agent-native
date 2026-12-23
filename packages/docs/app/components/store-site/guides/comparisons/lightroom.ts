@@ -279,16 +279,6 @@ export const lightroom: GuideData = {
           source: "Mac App Store, 2026",
           href: "https://apps.apple.com/gb/app/id1451544217?see-all=reviews",
         },
-        {
-          text: "I always used Lightroom with photoshop but moving it to a subscription stinks and I don’t use it enough to justify paying for that forever.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/chrishouston.bsky.social/post/3mvq5z5eftk2t",
-        },
-        {
-          text: "At this point I don't know why Adobe aren't embarrassed by how slow Lightroom is to operate nowadays.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/nezza.net/post/3lh4vzyqvxk2a",
-        },
       ],
     },
     {
@@ -296,11 +286,6 @@ export const lightroom: GuideData = {
       love: "Lightroom users say it **feels familiar right away**, and they like that their presets come with them.",
       miss: "Others were let down by **rough masking and healing tools** and by RAW photos that didn't look as good.",
       quotes: [
-        {
-          text: "Overall, it's similar but still a long way from Lightroom. I was able to import all my presets from Lightroom Classic.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/theauricle.bsky.social/post/3mxz7albge22x",
-        },
         {
           text: "LightCraft is basically a Lightroom clone, so everything feels familiar and standard. The problem is that a bunch of stuff is still missing and/or buggy.",
           source: "Hacker News, 2026",
@@ -349,5 +334,5 @@ export const lightroom: GuideData = {
   takeaway:
     "**Yes, for sorting and editing on one computer.** LightCraft feels familiar straight away, costs nothing and keeps your photos with you. Start with a copy of a shoot you've already finished, keep a backup, and leave your old library where it is until you trust the results.\n\n**Stay with Lightroom if your photos need to follow you.** LightCraft has no phone app, online storage or shared albums. Stay too if you rely on one-click selections or have years of edits that must keep looking the same.\n\n**Compare the color before you cancel.** The same settings can look different in each app, and LightCraft is still alpha software. Edit that shoot in both, then decide.",
   method:
-    "Most of the feature list comes from what the makers publish: LightCraft's own documentation, and Adobe's help pages, product pages and Mac App Store listing for Lightroom. We haven't tested those rows. We tried three rows ourselves in both apps: adjusting one area by hand, using a gradient; star ratings and flags; and comparing two photos side by side. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more, and anything lower is D.\n\nWe used Lightroom 10.1 and LightCraft 0.23.0 for Mac in December 2026. In both, we opened the same Canon RAW photos, compared two side by side, set the same light and color sliders, and darkened a sky with a gradient. Those are our pictures on this page. The other two Lightroom pictures are Adobe's. We checked ratings and flags separately, using LightCraft 0.22.0. The gradients cover slightly different areas, so don't use them to judge color. The version of LightCraft in our Store is older, runs in the browser and can't import catalogs or presets.\n\nThe color tests we mention are by two photographers, PHLEARN and Manuel Rossi. They used earlier versions of LightCraft, and we haven't repeated them.\n\nCompatibility and performance aren't graded. We timed only rating and flagging a photo, and checked one exported JPEG, which is too little to grade.\n\nThe development score is the share of full months with a public release, over the last 12 months or since the first release if that's more recent.\n\nUser feedback comes from firsthand reports on the Mac App Store, Hacker News, Bluesky and a personal blog. The grade is the share that are positive, with mixed reports counting as half, and an app needs at least 40 reports in total to get one. We leave out reviews of Lightroom's iPhone and iPad app, bug trackers, and the community run by LightCraft's own project.",
+    "Most of the feature list comes from what the makers publish: LightCraft's own documentation, and Adobe's help pages, product pages and Mac App Store listing for Lightroom. We haven't tested those rows. We tried three rows ourselves in both apps: adjusting one area by hand, using a gradient; star ratings and flags; and comparing two photos side by side. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more, and anything lower is D.\n\nWe used Lightroom 10.1 and LightCraft 0.23.0 for Mac in December 2026. In both, we opened the same Canon RAW photos, compared two side by side, set the same light and color sliders, and darkened a sky with a gradient. Those are our pictures on this page. The other two Lightroom pictures are Adobe's. We checked ratings and flags separately, using LightCraft 0.22.0. The gradients cover slightly different areas, so don't use them to judge color. The version of LightCraft in our Store is older, runs in the browser and can't import catalogs or presets.\n\nThe color tests we mention are by two photographers, PHLEARN and Manuel Rossi. They used earlier versions of LightCraft, and we haven't repeated them.\n\nCompatibility and performance aren't graded. We timed only rating and flagging a photo, and checked one exported JPEG, which is too little to grade.\n\nThe development score is the share of full months with a public release, over the last 12 months or since the first release if that's more recent.\n\nWe count Hacker News comments for Lightroom and LightCraft. We also count Linux app store reviews for LightCraft. The grade is the share that are positive, with mixed reports counting as half, and an app needs at least 40 reports in total to get one. We leave out reviews of Lightroom's iPhone and iPad app, bug trackers, and the community run by LightCraft's own project.",
 };

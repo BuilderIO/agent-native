@@ -84,12 +84,6 @@ export const figmaAlternatives: AlternativesGuide = {
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=46918579",
         },
-        {
-          kind: "bad",
-          text: "Nearly everything Figma announces is AI-powered now. It was bad enough when companies like Adobe moved to subscription billing, but now we're stacking per-prompt token costs on top of subscriptions.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/aaron.mn/post/3mp2gjaurrs27",
-        },
       ],
       link: ["Visit Figma", "https://www.figma.com/"],
       questions: [
@@ -207,18 +201,6 @@ export const figmaAlternatives: AlternativesGuide = {
             source: "XDA Developers, 2026",
             url: "https://www.xda-developers.com/ditched-figma-for-free-open-source-clone/",
           },
-          {
-            kind: "good",
-            text: "Ive been using Figcraft for a couple months now and its largely replaced Figma.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/realtechtalk.bsky.social/post/3n54pjqdaz22w",
-          },
-          {
-            kind: "bad",
-            text: "…it says it doesn't support patterns, which I am making HEAVY use of in my design…",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/procodesoftware.bsky.social/post/3n2zle5e6ec23",
-          },
         ],
         questions: [
           {
@@ -228,15 +210,11 @@ export const figmaAlternatives: AlternativesGuide = {
           },
           {
             q: "Does FigCraft support pattern fills?",
-            a: "Partly. You can make them in FigCraft, but one designer’s Figma file came in with a message that patterns weren’t supported. FigCraft’s own notes say a pattern is left out when you save a Figma file.",
+            a: "Partly. You can make them in FigCraft. Its own notes say a pattern is left out when you save a Figma file.",
             sources: [
               [
                 "What FigCraft keeps in a Figma file",
                 "https://github.com/storytold/figcraft/blob/f533b99c4247a59361053dc99c989ff48f6e2281/docs/file-format-parity.md",
-              ],
-              [
-                "The designer’s post",
-                "https://bsky.app/profile/procodesoftware.bsky.social/post/3n2zle5e6ec23",
               ],
             ],
           },

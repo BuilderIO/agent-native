@@ -48,18 +48,6 @@ export const appleNotesAlternatives: AlternativesGuide = {
       quotes: [
         {
           kind: "good",
-          text: "Switched to Notes and never looked back. Improvements have made it only better",
-          source: "Bluesky, 2024",
-          url: "https://bsky.app/profile/scottyn.bsky.social/post/3layo64w2p22c",
-        },
-        {
-          kind: "bad",
-          text: "I love Apple Notes but it has become almost unusably unstable.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/beyerstein.bsky.social/post/3n56smy52ns2g",
-        },
-        {
-          kind: "good",
           text: "I love Apple Notes for being easy and “just works” within the Apple Ecosystem. Easy to share with family, notes updated across devices, etc.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=44187587",
@@ -233,26 +221,6 @@ export const appleNotesAlternatives: AlternativesGuide = {
           "**It’s a lot of app for a shopping list.** Boards, databases and collections all sit around your note. If you mostly jot, they’re in the way.",
           "**Your phone and computer don’t match until you set it up.** Notes stay on the device where you wrote them until you sign in and turn on sync. Apple Notes does that part for you.",
           "**Photos and PDFs fill the free cloud plan.** Notes kept only on your computer have no limit. Free syncing holds 10 GB, takes no file over 10 MB and covers three devices, which one person can use up.",
-        ],
-        quotes: [
-          {
-            kind: "good",
-            text: "If you’ve ever wondered what it would be like to have Calendar, Notion and Miro on the same app, this might be exactly what you're looking for.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/bomberstudios.com/post/3lpetqo5qt22o",
-          },
-          {
-            kind: "good",
-            text: "…so far Affine seems to broadly do most of the Miro-y things I’m interested in.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/beewubs.bsky.social/post/3mx4f4als6k2n",
-          },
-          {
-            kind: "bad",
-            text: "I'm back to Notion after my brief test of AFFiNE. Not a huge fan of what seems like arbitrary limits on storage use? It's self host... It's storage I own. What?",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/nickdjm.ca/post/3lkyqyjixms26",
-          },
         ],
         questions: [
           {

@@ -270,19 +270,9 @@ export const pixelmator: GuideData = {
           href: "https://apps.apple.com/gb/app/id1289583905?see-all=reviews",
         },
         {
-          text: "One time payment and you’re done. Less capable in some ways, more capable in others. I love it",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/eebik.xyz/post/3m3xvl56vwk2a",
-        },
-        {
           text: "But I do wish their UI had more labeling, especially in the right-hand menu, which is just a giant column of icons.",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=35993214",
-        },
-        {
-          text: "I recently bought one shot Apple Pixelmator Pro to just discover that that the subscription paid version is more advanced and updated.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/lcwarm.bsky.social/post/3mq5l7w6vak2g",
         },
       ],
     },
@@ -309,19 +299,9 @@ export const pixelmator: GuideData = {
       miss: "Others ran into **rough brushes, clumsy text editing** and missing features.",
       quotes: [
         {
-          text: "I've swapped Affinity for the open-source PhotoCraft to add logos and captions to my astrophotos. No subscription, no account, runs across platforms.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/astrocamp.bsky.social/post/3n4ntshqcnn2p",
-        },
-        {
           text: "I downloaded PhotoCraft… and haven’t looked back. It’s free, it’s familiar, and it does everything I need.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50709710",
-        },
-        {
-          text: "I just tried PhotoCraft in the ways that I usually use Photoshop. Conclusion: I can't say too much about other features, but brushes come out pretty pixelized and for my purposes, unusable.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/nariwalsh.bsky.social/post/3mxffxut52c27",
         },
       ],
     },
@@ -363,5 +343,5 @@ export const pixelmator: GuideData = {
   takeaway:
     "**Not if you already own Pixelmator Pro and it does the job.** You paid once, and neither free app matches its enlarging or templates. If you're only tempted by the subscription for Warp, Compositor and PhotoCraft both list a free version.\n\n**Pick Compositor for simple posters, covers and touch-ups.** It has fewer panels to learn than PhotoCraft, but you need an Apple silicon Mac with macOS 26 or later. Keep the Compositor project, because text turns into pixels when you save a PSD.\n\n**Pick PhotoCraft if you trade Photoshop files or also use Windows or Linux.** Text and most adjustments stay editable in the PSDs you send back. Expect more panels, and check cutouts closely. In our test, they left background to clean up by hand. It's still early alpha, so keep backups.",
   method:
-    "Features come from each app's documentation and from using the apps. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more, and anything lower is D.\n\nPixelmator Pro was version 5.0, the subscription version from Apple Creator Studio. We haven't run the $49.99 app, so its results may differ. In 5.0 we opened one layered PSD without editing it, used Remove Background once on a photo of an owl, and used Repair Selection once on a photo of a bus. The outline around the bus was the same one we used in the free apps. We don't count an earlier try with a wide brush, which covered much more of the photo and did worse. Two AI reviewers judged the three bus pictures without knowing which app made each. Both said partly for Compositor. They disagreed about Pixelmator Pro: one said yes and one said partly. We had decided beforehand to use partly if that happened. They also disagreed about PhotoCraft: one said partly and one said no. We used partly there too. Neither choice changes a Features letter grade. The rest of Pixelmator Pro's column comes from Apple's user guide, product page and App Store listings, checked in December 2026. The template picture is Apple's.\n\nPhotoCraft was version 0.24.6. We edited layered PSDs and ran the cutout and object removal checks in its Mac app. The RAW checks used its command-line tool. Its other features come from its documentation. Compositor was version 2.1.1. In its Mac app, we ran the cutout and object removal checks on the same photos. We ran our PSD checks in version 1.9.5. Two came out wrong, so we repeated them in 2.1.1. Both still came out wrong. In our 2.1.1 test copy, we turned off internet access, update checks and access to folders used by AI coding tools, and changed no other settings. Compositor's other features come from its documentation and code.\n\nPixelmator Pro sets the standard for its own PXD files, so its A for compatibility isn't something we measured. We haven't tested the two free apps on a set of files exported from Pixelmator Pro, so they have no compatibility grade here, and their overall scores say “so far”. Any compatibility grade in their own reviews is for PSD files, compared with Photoshop.\n\nThe development score is the share of full months with a public release, over the last 12 months or since the first release if that's more recent. For Pixelmator Pro, that counts releases of both the one-time and subscription versions.\n\nUser feedback comes from firsthand reports on the Mac App Store, Hacker News, Bluesky, OSXDaily and ProVideo Coalition. The grade is the share that are positive, with mixed reports counting as half, and an app needs at least 40 reports in total to get one. Comments from GitHub never count, because people go there to report problems.",
+    "Features come from each app's documentation and from using the apps. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more, and anything lower is D.\n\nPixelmator Pro was version 5.0, the subscription version from Apple Creator Studio. We haven't run the $49.99 app, so its results may differ. In 5.0 we opened one layered PSD without editing it, used Remove Background once on a photo of an owl, and used Repair Selection once on a photo of a bus. The outline around the bus was the same one we used in the free apps. We don't count an earlier try with a wide brush, which covered much more of the photo and did worse. Two AI reviewers judged the three bus pictures without knowing which app made each. Both said partly for Compositor. They disagreed about Pixelmator Pro: one said yes and one said partly. We had decided beforehand to use partly if that happened. They also disagreed about PhotoCraft: one said partly and one said no. We used partly there too. Neither choice changes a Features letter grade. The rest of Pixelmator Pro's column comes from Apple's user guide, product page and App Store listings, checked in December 2026. The template picture is Apple's.\n\nPhotoCraft was version 0.24.6. We edited layered PSDs and ran the cutout and object removal checks in its Mac app. The RAW checks used its command-line tool. Its other features come from its documentation. Compositor was version 2.1.1. In its Mac app, we ran the cutout and object removal checks on the same photos. We ran our PSD checks in version 1.9.5. Two came out wrong, so we repeated them in 2.1.1. Both still came out wrong. In our 2.1.1 test copy, we turned off internet access, update checks and access to folders used by AI coding tools, and changed no other settings. Compositor's other features come from its documentation and code.\n\nPixelmator Pro sets the standard for its own PXD files, so its A for compatibility isn't something we measured. We haven't tested the two free apps on a set of files exported from Pixelmator Pro, so they have no compatibility grade here, and their overall scores say “so far”. Any compatibility grade in their own reviews is for PSD files, compared with Photoshop.\n\nThe development score is the share of full months with a public release, over the last 12 months or since the first release if that's more recent. For Pixelmator Pro, that counts releases of both the one-time and subscription versions.\n\nWe count Hacker News comments for Pixelmator Pro and PhotoCraft. We also count Linux app store reviews for PhotoCraft. The grade is the share that are positive, with mixed reports counting as half, and an app needs at least 40 reports in total to get one. Comments from GitHub never count, because people go there to report problems.",
 };

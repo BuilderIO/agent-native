@@ -6,21 +6,9 @@ import type { ReviewQuote } from "../types";
 export const posthogHighlights: ReviewQuote[] = [
   {
     kind: "good",
-    text: "Main advantage: we can have one tool for marketing analytics and product analytics.",
-    source: "Bluesky, 2026",
-    url: "https://bsky.app/profile/dumay-sacha.bsky.social/post/3mh6mmb6m552k",
-  },
-  {
-    kind: "good",
     text: "I can ask it a product question, ask it to slice and dice data, etc and it does a really good job of sifting through my events, doing analysis, building dashboards, etc.",
     source: "Hacker News, 2026",
     url: "https://news.ycombinator.com/item?id=48848707",
-  },
-  {
-    kind: "good",
-    text: "Session replays — watching real users navigate TinyFormat is worth more than any survey. You see the exact moment someone gets confused and bounces.",
-    source: "Bluesky, 2026",
-    url: "https://bsky.app/profile/alvivanco.com/post/3mgiluplmv72m",
   },
   {
     kind: "bad",

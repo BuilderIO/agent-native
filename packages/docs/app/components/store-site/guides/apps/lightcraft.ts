@@ -24,7 +24,7 @@ export const lightcraft: AppGuide = {
       "LightCraft sets out to be a free Lightroom, and it looks the part. It suits someone with a folder of photos on one computer who doesn't want to pay $11.99 a month to edit a few of them. It suits you less if you shoot RAW and love how Lightroom makes those files look.",
     good: [
       "**You'll know where things are.** Stars, flags, side-by-side comparison and the light and color sliders are where a Lightroom user would look for them. One person who tried it for color correction found it very similar.",
-      "**Your presets can come with you.** LightCraft's makers say their desktop app reads current and older Lightroom preset files, though not Adobe's own color profiles. One user says every preset they had in Lightroom Classic came across.",
+      "**Your presets can come with you.** LightCraft's makers say their desktop app reads current and older Lightroom preset files, though not Adobe's own color profiles.",
       "**Your originals stay put.** LightCraft saves your edits separately from the photo, on your own computer. If you stop using it, the files you shot are exactly as you left them.",
     ],
     bad: [
@@ -285,11 +285,6 @@ export const lightcraft: AppGuide = {
           text: "I tried Lightcraft (Lightroom alternative) for some color correction. It worked fine and the UI is very similar to Lightroom.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50004576",
-        },
-        {
-          text: "seems to be good enough for me! no problem getting sony ARW files off the card, or working with them, and all the adjustments I usually use seem to behave as expected",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/benadamx.bsky.social/post/3mxu764hss22z",
         },
         {
           text: "I couldn't get any of my photos to look nice, using the workflows I was used to from Lightroom. It felt cheap, unfinished, and barely usable",

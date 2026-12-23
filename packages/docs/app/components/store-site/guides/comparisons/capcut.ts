@@ -318,7 +318,7 @@ export const capcut: GuideData = {
     {
       name: "FilmCraft",
       love: "One editor who finished a group video said **the controls felt familiar from Premiere Pro**.",
-      miss: "Editors report **slow exports, frozen previews and crashes**. One saw the processor do the work even after selecting graphics acceleration.",
+      miss: "One editor saw the processor do the work even after selecting graphics acceleration.",
       quotes: [
         {
           text: "I've been using filmcraft for video editing and I've had no issues.",

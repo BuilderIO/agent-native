@@ -63,12 +63,6 @@ export const solidworksAlternatives: AlternativesGuide = {
           url: "https://news.ycombinator.com/item?id=40436417",
           kind: "bad",
         },
-        {
-          text: "Solidworks (3D CAD) will crash on you in a heartbeat.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/jleep86.blacksky.app/post/3mit5fzuc522d",
-          kind: "bad",
-        },
       ],
       link: ["Visit SOLIDWORKS", "https://www.solidworks.com/"],
       questions: [

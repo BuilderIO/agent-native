@@ -277,18 +277,6 @@ export const pixelmatorAlternatives: AlternativesGuide = {
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50709710",
           },
-          {
-            kind: "good",
-            text: "I've swapped Affinity for the open-source PhotoCraft to add logos and captions to my astrophotos. No subscription, no account, runs across platforms.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/astrocamp.bsky.social/post/3n4ntshqcnn2p",
-          },
-          {
-            kind: "bad",
-            text: "I just tried PhotoCraft in the ways that I usually use Photoshop. Conclusion: I can't say too much about other features, but brushes come out pretty pixelized and for my purposes, unusable.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/nariwalsh.bsky.social/post/3mxffxut52c27",
-          },
         ],
         questions: [
           {

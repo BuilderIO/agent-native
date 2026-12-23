@@ -239,19 +239,9 @@ export const onenote: GuideData = {
       miss: "**OneNote can slow down as notebooks grow.** People also report crashes and trouble syncing. Some people get lost in its loose layout. Others feel locked in, because their notes are hard to take anywhere else.",
       quotes: [
         {
-          text: "It even searches text in images, so you can pop in images of slides and it'll know what's on them",
-          source: "Bluesky, 2024",
-          href: "https://bsky.app/profile/sovereignty.bsky.social/post/3kxqdldsxlg2c",
-        },
-        {
           text: "My life is in there - 20 years worth of todos, lists, thoughts, ideas, etc.. always evolving, perfectly synchronized across computers and mobile",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46236948",
-        },
-        {
-          text: "I used to write about everything in there, but it got ridiculously slow as my notes grew",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/olivierforget.net/post/3lesayxae7s2p",
         },
         {
           text: "I used OneNote for some time but I realized there is a lock-in because it saves its notes in its proprietary format.",
@@ -319,5 +309,5 @@ export const onenote: GuideData = {
   takeaway:
     "**Switch to NoteCraft** if you want your notes as files on your own computer, or need to open old OneNote notebooks. Keep the originals until you trust the copy.\n\n**Switch to AFFiNE** if you’re starting fresh and like to sketch as well as write.\n\n**Who should stay with OneNote?** Stay if you write by hand on a tablet, share notebooks with others or need them on your phone. Stay, too, if your notebooks belong to your school or employer. Even then, export a copy of anything personal while you still can.",
   method:
-    "We used NoteCraft 0.0.42 on a Mac with notes of our own. We also ran its import tool on five real course notebooks that students had shared publicly, and opened one of the five in NoteCraft. Because those notebooks belong to other people, we don’t show them. We used AFFiNE in a browser. We haven’t signed in to OneNote, so what we say about it comes from Microsoft’s help pages and the people who use it. The OneNote picture is Microsoft’s own.\n\nEach report is one person describing their own use. They were picked from Hacker News, Bluesky, Apple’s App Store, Linux app store reviews and XDA Developers, so they show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 40 reports about it, and lists of bug reports never count, because people go there when something breaks. Apple’s App Store reviews cover OneNote on Mac, iPhone and iPad and AFFiNE on iPhone and iPad.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
+    "We used NoteCraft 0.0.42 on a Mac with notes of our own. We also ran its import tool on five real course notebooks that students had shared publicly, and opened one of the five in NoteCraft. Because those notebooks belong to other people, we don’t show them. We used AFFiNE in a browser. We haven’t signed in to OneNote, so what we say about it comes from Microsoft’s help pages and the people who use it. The OneNote picture is Microsoft’s own.\n\nEach report is one person describing their own use. We count Hacker News comments for OneNote and AFFiNE. We also count Linux app store reviews for AFFiNE. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 40 reports about it, and lists of bug reports never count, because people go there when something breaks.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
 };

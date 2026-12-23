@@ -36,44 +36,6 @@ export const excelAlternatives: AlternativesGuide = {
         "**Most plans keep charging you.** Microsoft 365 Personal is $9.99 a month. The free web version leaves out the desktop app.",
         "**The Mac and phone versions let some people down.** They describe missing features and slower work than on Windows.",
       ],
-      quotes: [
-        {
-          kind: "bad",
-          text: "Thank you Excel, very cool. I love when you crash for absolutely no reason (logs didn't display any errors) and lose me 2 hours of progress.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/lilithrose.bsky.social/post/3mzq7bvbnqk2e",
-        },
-        {
-          kind: "good",
-          text: "When I type a formula in Excel, I can trust that it will execute it correctly and reproducibly, unless I made an error with the input.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/oddish.net/post/3mtkxue6jss2s",
-        },
-        {
-          kind: "good",
-          text: "Unless someone comes up with an answer for Power Query,Dynamic Arrays & the likes, Microsoft has everyone beat.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/canuck666.bsky.social/post/3mi5qycwun22u",
-        },
-        {
-          kind: "good",
-          text: "One daily use for me: I use CoPilot to write Excel formulas that can scrub through 5000 rows of a spreadsheet in seconds. It used to take me hours to get through the same data set, with identical outcomes.",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/jimmylittle.bsky.social/post/3lwmc5f3y7c2c",
-        },
-        {
-          kind: "bad",
-          text: "Every day I have a dataset corrupted by having CAS numbers switched to dates. I know I can format as text, but sometimes it doesn't matter, Excel thinks it knows my data better than me.",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/kzrt.bsky.social/post/3lp2usn5z6s2s",
-        },
-        {
-          kind: "bad",
-          text: "Microsoft have just upped my annual subscription by 40%. This infuriates me as I only use Word & Excel & don't want anything else.",
-          source: "Bluesky, 2025",
-          url: "https://bsky.app/profile/amandagillender.bsky.social/post/3lw3eqrtwck24",
-        },
-      ],
       link: [
         "Visit Microsoft Excel",
         "https://www.microsoft.com/en-us/microsoft-365/excel",
@@ -163,18 +125,6 @@ export const excelAlternatives: AlternativesGuide = {
             text: "It's in the same ribbon and has the same name as in Excel. Which means that I can use the muscle memory from Excel.",
             source: "Lemmy, 2026",
             url: "https://feddit.org/comment/16159822",
-          },
-          {
-            kind: "good",
-            text: "PrintCraft, DeckCraft, GridCraft, and WordCraft are viable and useful for most of what I need and they get better daily.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/mergy.self.social.ap.brid.gy/post/3n3u5cvvxfcv2",
-          },
-          {
-            kind: "good",
-            text: "I don't use office software as my primary thing, but I sometimes read or output files that need to be opened by spreadsheets and Gridcraft and PDFcraft is now what I use.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/apertum.ie/post/3n26ouydro22j",
           },
           {
             kind: "bad",
@@ -278,21 +228,9 @@ export const excelAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
-            text: "… cancelling my Office 365 subscription after finally migrating my accounting related Excel sheets successfully into LibreOffice (and getting no complaints from my accountant about the output).",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/foosel.chaos.social.ap.brid.gy/post/3m4ebj35tcst2",
-          },
-          {
-            kind: "good",
             text: "For my use case, mainly science stuff, works like a charm. I find Calc better because I could never get used to the ribbon, and it's also way faster.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50490446",
-          },
-          {
-            kind: "good",
-            text: "LibreOffice Calc is really useful. It handles weird character encodings and CSV dialects much better than Excel.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/davstott.bsky.social/post/3lwdzqd6qfc2q",
           },
           {
             kind: "bad",

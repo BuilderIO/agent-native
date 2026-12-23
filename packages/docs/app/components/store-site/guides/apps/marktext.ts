@@ -182,7 +182,7 @@ export const marktext: AppGuide = {
       "On Linux we wrote and changed sample notes, tried colored code, equations and a flowchart, made a table, pasted a picture, searched a folder and saved a web page. We also opened 20 public files from open-source projects, added two words to each title, saved them and used a command-line tool to compare every line. That test shows whether the text survives, not whether every page looks right, so MarkText has no grade for Compatibility. We have no results of our own for PDFs or Word documents, and we didn’t drag table rows. What we say about PDFs comes from MarkText’s guide. The spelling check marked neither of our two misspellings, and we couldn’t find out why, so try it on your own computer before you rely on it.",
     ],
     [
-      "We saw the missing table text ourselves, twice. What we say about unsaved edits lost in earlier versions comes from its users and its developers. The rest comes from MarkText’s guides, its code, its public bug reports and what people wrote on Hacker News and Bluesky. The focus mode picture is its maker’s and shows an older version. We used Typora 1.14.18 on a Mac in December 2026. We didn’t run the 20-file check on Typora.",
+      "We saw the missing table text ourselves, twice. What we say about unsaved edits lost in earlier versions comes from its users and its developers. The rest comes from MarkText’s guides, its code, its public bug reports and what people wrote on Hacker News. The focus mode picture is its maker’s and shows an older version. We used Typora 1.14.18 on a Mac in December 2026. We didn’t run the 20-file check on Typora.",
     ],
     [
       "The report about the coast is made up, and so is its picture. The exhibition is a sample plan. The prints are real works by Katsushika Hokusai, from ",
@@ -214,7 +214,7 @@ export const marktext: AppGuide = {
     ],
     [
       "Can MarkText handle long documents?",
-      "We haven’t measured its speed with them. In 2025, someone writing tutorials of more than 50,000 words said it jumped around and was slow to undo. Version 0.24 includes work to speed up large files, but someone using it still reports freezes while scrolling one.",
+      "We haven’t measured its speed with them. Version 0.24 includes work to speed up large files, but someone using it still reports freezes while scrolling one.",
       "The report about scrolling",
       "https://github.com/marktext/marktext/issues/6247",
     ],
@@ -229,17 +229,12 @@ export const marktext: AppGuide = {
     {
       name: "MarkText",
       love: "**People like seeing the finished text right where they type.** Some chose it because it’s open source.",
-      miss: "**Where MarkText puts pictures has annoyed a couple of people.** Someone else wants MarkText on Android. The older complaint that nobody was updating it no longer holds.",
+      miss: "In 2021 one person called MarkText “rather buggy” and said it had lost their data. The older complaint that nobody was updating it no longer holds.",
       quotes: [
         {
           text: "I switch between VS Code and MarkText. It does the job perfectly.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=44097718",
-        },
-        {
-          text: "Unfortunately, MarkText can't deal with properly long documents (I write long-form 50k+ word tutorials)",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/therealpomax.bsky.social/post/3lidoqrghdc2g",
         },
         {
           text: "Mark Text is rather buggy and has frustrated me too many times with lost data to recommend it.",

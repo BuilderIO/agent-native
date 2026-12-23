@@ -62,7 +62,6 @@ export const finderAlternatives: AlternativesGuide = {
         "**It behaves like the rest of your Mac.** The shortcuts you know from other apps work here too, and AirDrop, iCloud and color tags are built in.",
       ],
       bad: [
-        "**Search can miss what you know is there.** One Mac user of more than 15 years says finding a file still seems to need magic words.",
         "**Simple things hide.** One longtime Mac user is still waiting to right-click a folder and make a new one inside it. Moving a file by keyboard means copying it, then pressing Option-Command-V.",
         "**Moving things around means juggling.** Seeing two folders side by side takes two windows, and you line them up yourself.",
       ],
@@ -78,12 +77,6 @@ export const finderAlternatives: AlternativesGuide = {
           text: "Whenever I have to sort through a lot of files on Linux or Windows, I get a better experience by exporting a SMB share and sorting on a Mac.",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=49602708",
-        },
-        {
-          kind: "bad",
-          text: "I’ve been a Mac user for more than 15 years, but searching for a file using Finder still is something that seems to require some magic incantations.",
-          source: "Bluesky, 2026",
-          url: "https://bsky.app/profile/peterfriese.dev/post/3mey6khgzxk2i",
         },
         {
           kind: "bad",
@@ -174,12 +167,6 @@ export const finderAlternatives: AlternativesGuide = {
           "**Your fingers have to relearn a key.** Return opens a file here. In Finder it renames one.",
         ],
         quotes: [
-          {
-            kind: "good",
-            text: "I didn’t expect to get excited about a file manager, but I absolutely love rustyfiles!",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/musicvano.bsky.social/post/3n44fwbylo22h",
-          },
           {
             kind: "bad",
             text: "On the light theme with the default glass material I genuinely cannot tell which file is selected.",

@@ -28,11 +28,48 @@ it("gives an app with only bug reports no bar and no grade", () => {
   // oracle-change: Bug reports no longer count as user feedback, so the block says so.
   // oracle-change: Our search missed real posts, so we no longer say an app has too few reports.
   expect(v.getByText("Still collecting reports")).toBeTruthy();
-  expect(v.getByText(/^plus \d+ bug reports on GitHub/)).toBeTruthy();
+  // oracle-change: Support totals stay hidden until the feedback bar appears.
+  expect(v.queryByText(/bug reports on GitHub/)).toBeNull();
   expect(v.queryByRole("img")).toBeNull();
   expect(v.getByRole("heading", { level: 3 }).textContent).toBe(
     "What people say about " + item.name,
   );
+});
+
+it("shows feedback sources, accessible counts and support totals starting at 20", async () => {
+  const { feedbackMarkdown } = await import("./store-community-data");
+  function show(total: number) {
+    const reports = {
+      name: "Example",
+      sources: [
+        {
+          label: "Hacker News",
+          counts: [total - 3, 1, 2] as [number, number, number],
+        },
+      ],
+      bugReports: { GitHub: 7 },
+    };
+    const view = render(
+      <UserFeedback id="reports" name={reports.name} reports={reports} />,
+    );
+    return { view, markdown: feedbackMarkdown(reports) };
+  }
+  const small = show(19);
+  expect(small.view.queryByRole("img")).toBeNull();
+  for (const text of [small.view.container.textContent, small.markdown])
+    expect(text).not.toMatch(
+      /Hacker News|GitHub|19 reports|positive|mixed|negative/,
+    );
+  cleanup();
+  const visible = show(20);
+  expect(visible.view.getByRole("img").getAttribute("aria-label")).toBe(
+    "17 positive, 1 mixed, 2 negative",
+  );
+  for (const text of [visible.view.container.textContent, visible.markdown]) {
+    expect(text).toContain("20 reports");
+    expect(text).toContain("Hacker News");
+    expect(text).toContain("7 bug reports on GitHub");
+  }
 });
 
 it("requires the same repeated task for every product in a speed comparison", () => {

@@ -29,6 +29,7 @@ import {
   communitySample,
   feedbackMarkdown,
   feedbackMeaning,
+  minimumVisibleReports,
   pilotIds,
 } from "../components/store-site/store-community-data";
 import {
@@ -407,7 +408,7 @@ export function buildAlternativesPages(
                               : ""),
                         ]
                       : []),
-                    ...(row.reports
+                    ...(row.reports >= minimumVisibleReports
                       ? ["- Scored reports · " + row.reports]
                       : []),
                     "",

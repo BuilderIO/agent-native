@@ -1,5 +1,4 @@
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
-import { lettersNeedRecheck } from "./store-community-data";
 import { benchmarkFields, defaults, weightsText } from "./store-scoring";
 
 const docs =
@@ -76,9 +75,9 @@ export const methodSections: MethodSection[] = [
       },
       {
         topic: topic(4),
-        explanation: `We need 40 firsthand reports in total across the sources we count. Bug trackers and support forums don’t count. Positive reports earn one point, mixed reports half and negative reports zero, and the score is the average out of 100. We work out the letter again without each source in turn, and give no grade if any result is more than one letter away. With 40 reports, the score is good to about 15 points either way. We changed this rule on December 22, 2026, because a few posts could switch a whole source on or off. ${lettersNeedRecheck ? "An app has no grade until we’ve rechecked it under the new rule." : "We’re rechecking every app under the new rule. Until we get to one, it keeps its earlier grade, which needed 40 reports from a single source."} People with strong opinions may be overrepresented.`,
+        explanation:
+          "A grade needs 40 firsthand reports in total. Positive reports earn one point, mixed reports half a point and negative reports zero. We average the points and multiply by 100. We leave out each source in turn. If at least 20 reports remain and the letter moves by more than one grade, we show no letter. If the letter moves that far but fewer than 20 reports remain, we keep the grade and name the main source beside it. We also name the source when it accounts for every report. With 40 reports, the score is good to about 15 points either way. We changed the rule on December 22, 2026, because a few posts could switch a whole source on or off. On December 23, we added the 20-report minimum for this check, because a handful of reports can’t show that a source changes the grade. People with strong opinions may be overrepresented.",
         sources: [
-          ["How we found reports", evidence + "fieldwork/README.md"],
           [
             "Source counts",
             evidence + "community/december/feedback-counts.json",
@@ -88,7 +87,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "How we collect reports",
         explanation:
-          "For the apps we’ve rechecked, we searched Hacker News and Bluesky for each app’s name, sometimes with a word such as “browser” or “app” added, and read posts from dates we set before scoring, or every post the search returned for less-discussed apps. Those searches missed some posts, partly because Bluesky cut long results short. The set dates are March 10 and September 10 from 2023 to 2026. For less-discussed apps, we went back to January 2023, or to the app’s launch if that’s later. We read app store reviews in date order and keep the short ones. We couldn’t read some Reddit and review site posts again, so we labeled those from our own earlier summaries. Older posts can still appear as quotes without counting toward the grade.",
+          "We search Hacker News by app name, starting on March 10 and September 10 each year from 2023 to 2026. For common names like Arc, we also check for a word like “browser”. We take Linux app store reviews in date order, including short ones. On review sites, we follow the site’s own order. We count each person’s latest opinion on each site. Using an app alone doesn’t mean someone likes it. Two readers judge each report independently. A third settles disagreements. We exclude bug trackers, support forums, automated accounts and people who say they make or sell the app or a competing product.",
         sources: [
           [
             "Source counts",

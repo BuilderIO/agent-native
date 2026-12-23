@@ -260,16 +260,6 @@ export const notion: GuideData = {
       miss: "**Typing can lag in Notion.** Some iPhone and iPad users also say the AI features get in the way. AppFlowy and AFFiNE have AI too, so switching won’t end that.",
       quotes: [
         {
-          text: "Notion is so good to me, and it gets better every year. It's also easy & intuitive. And free.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/breadsticc.art/post/3macqh2gscc2s",
-        },
-        {
-          text: "The lag when typing has become incredibly slow. From what I can tell, I'm not alone in finding Notion painfully slow.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/cruftbox.com/post/3mkljptoedc22",
-        },
-        {
           text: "It was great before they put all their AI features front and center.",
           source: "App Store (iPhone and iPad), 2026",
           href: "https://apps.apple.com/us/app/id1232780281?see-all=reviews",
@@ -287,11 +277,6 @@ export const notion: GuideData = {
       miss: "**AppFlowy’s iPad layout frustrates people**, and one finds editing on mobile clunky. In the bug reports we read, lost or unsynced work came up most, so keep copies of anything important.",
       quotes: [
         {
-          text: "If you’re familiar with Notion you’ll be right at home.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/amayasnep.bsky.social/post/3lmlveglpyc2x",
-        },
-        {
           text: "Clean UI, multi platform, free, open source. It's even offline compatible. This is amazing.",
           source: "App Store (iPhone and iPad), 2025",
           href: "https://apps.apple.com/us/app/id6457261352?see-all=reviews",
@@ -300,11 +285,6 @@ export const notion: GuideData = {
           text: "Block editing and reorganizing is overall quite clunky on the mobile applications as well.",
           source: "App Store (iPhone and iPad), 2026",
           href: "https://apps.apple.com/us/app/id6457261352?see-all=reviews",
-        },
-        {
-          text: "leaving Notion for something open source and/or AI-free hasn't gone well, as AppFlowy doesn't have the features I need.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/zoy.merveilles.town.ap.brid.gy/post/3m2p432tmma32",
         },
       ],
     },
@@ -345,5 +325,5 @@ export const notion: GuideData = {
   takeaway:
     "**Switch to AppFlowy** if you want Notion’s mix of pages and databases on your own computer, and you mostly work alone at a desk.\n\n**Switch to AFFiNE** if you think in sketches and boards as much as in documents, or a few of you want to share without paying for each person.\n\n**Who should stay with Notion?** Stay if other people depend on your workspace. Shared databases, permissions and comments are what you’d miss first. Stay, too, if the free plan has room for everything you keep and you’re happy with your work being online.",
   method:
-    "We used AFFiNE in a browser, and AppFlowy 0.15.3 on a Mac set to US Pacific time, without an account. For AFFiNE we brought in two real Notion exports that other people had shared publicly. The prints in its pictures come from a file we made ourselves in Notion’s format. For AppFlowy we used our own Markdown and CSV files, laid out the way Notion writes them, not a real export. We haven’t signed in to Notion, so what we say about it comes from its help pages, its price page and the people who use it. The Notion picture is its maker’s own.\n\nEach report is one person describing their own use. They were picked from Hacker News, Bluesky, Apple’s App Store, Linux app store reviews, review sites and blogs, so they show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 40 reports about it, and lists of bug reports never count, because people go there when something breaks. The reviews on Apple’s App Store cover the iPhone and iPad apps.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
+    "We used AFFiNE in a browser, and AppFlowy 0.15.3 on a Mac set to US Pacific time, without an account. For AFFiNE we brought in two real Notion exports that other people had shared publicly. The prints in its pictures come from a file we made ourselves in Notion’s format. For AppFlowy we used our own Markdown and CSV files, laid out the way Notion writes them, not a real export. We haven’t signed in to Notion, so what we say about it comes from its help pages, its price page and the people who use it. The Notion picture is its maker’s own.\n\nEach report is one person describing their own use. They were picked from Hacker News, Linux app store reviews and SoftwareSuggest, so they show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 40 reports about it, and lists of bug reports never count, because people go there when something breaks.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
 };

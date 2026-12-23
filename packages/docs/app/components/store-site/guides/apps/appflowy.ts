@@ -171,16 +171,6 @@ export const appflowy: AppGuide = {
       miss: "**Typing can lag in Notion.** Some iPhone and iPad users also say the AI features get in the way. AppFlowy has AI too, so switching won’t end that.",
       quotes: [
         {
-          text: "Notion is so good to me, and it gets better every year. It's also easy & intuitive. And free.",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/breadsticc.art/post/3macqh2gscc2s",
-        },
-        {
-          text: "The lag when typing has become incredibly slow. From what I can tell, I'm not alone in finding Notion painfully slow.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/cruftbox.com/post/3mkljptoedc22",
-        },
-        {
           text: "It was great before they put all their AI features front and center.",
           source: "App Store (iPhone and iPad), 2026",
           href: "https://apps.apple.com/us/app/id1232780281?see-all=reviews",

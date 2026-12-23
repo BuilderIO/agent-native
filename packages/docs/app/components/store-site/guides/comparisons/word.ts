@@ -353,8 +353,8 @@ export const word: GuideData = {
     },
     {
       name: "WordCraft",
-      love: "Writers like how **quickly WordCraft starts** and how familiar its controls are. One person moved files to and from Word with the tables intact. Many of the Reddit reports come from the app’s own community.",
-      miss: "Others report **crashes, comments that are hard to read** and shapes that look wrong when a file returns to Word. Microsoft 365 called one person’s first edited file corrupt.",
+      love: "One writer found it easy to **make a document and print it to PDF**.",
+      miss: "One Mac user says WordCraft **crashed** when they changed a line of text to a heading.",
       quotes: [
         {
           text: "Just get a nice document going -> print -> pdf. Very easy.",
