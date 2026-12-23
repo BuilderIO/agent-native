@@ -74,6 +74,7 @@ import {
   getAgentEngineReadinessAnswerRevision,
   isAgentChatAiSetupRequiredError,
   isLocalRuntimeEngine,
+  rememberAgentEngineSetupRefusal,
   useAgentEngineConfigured,
   type AgentEngineConfiguredState,
 } from "@agent-native/core/client/agent-chat";
@@ -2244,6 +2245,7 @@ const AgentKitAssistantChatBody = forwardRef<
         };
         serverConfirmedSetupMissingForScopeRef.current = refusal;
         setServerConfirmedSetupMissingForScope(refusal);
+        rememberAgentEngineSetupRefusal(readinessSource);
       }
     },
     [readinessSource, setupRefusalScope],

@@ -286,9 +286,16 @@ function rememberLastAnswer(
   store: AgentEngineReadinessStore,
   answer: "configured" | "missing",
 ): void {
-  lastAnswersByKey.delete(store.setupHintKey);
-  lastAnswersByKey.set(store.setupHintKey, answer);
+  setLastAnswer(store.setupHintKey, answer);
   store.answerRevision += 1;
+}
+
+function setLastAnswer(
+  setupHintKey: string,
+  answer: "configured" | "missing",
+): void {
+  lastAnswersByKey.delete(setupHintKey);
+  lastAnswersByKey.set(setupHintKey, answer);
   while (lastAnswersByKey.size > MAX_READINESS_STORES) {
     const oldestKey = lastAnswersByKey.keys().next().value;
     if (oldestKey === undefined) break;
@@ -573,6 +580,22 @@ export function getAgentEngineSetupHint(
     (store.state === "unavailable" &&
       lastAnswersByKey.get(store.setupHintKey) === "missing")
   );
+}
+
+/**
+ * Records that the server refused a send because setup is missing, so every
+ * setup callout for this status source stays up if the recheck goes unanswered.
+ * It is not a status answer: `state` and `answerRevision` do not change.
+ */
+export function rememberAgentEngineSetupRefusal(
+  source?: AgentEngineReadinessSource,
+): void {
+  installInvalidationEvents();
+  const { setupHintKey } = storeFor(source);
+  setLastAnswer(setupHintKey, "missing");
+  for (const store of stores.values()) {
+    if (store.setupHintKey === setupHintKey) publish(store, store.state, true);
+  }
 }
 
 export function subscribeAgentEngineReadiness(

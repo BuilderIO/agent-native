@@ -59,9 +59,9 @@ export function useAgentEngineConfigured(
 
     const applyState = (nextState: AgentEngineConfiguredState) => {
       if (cancelled) return;
+      forceRender();
       if (lastAppliedState === nextState && retryTimer !== undefined) return;
       lastAppliedState = nextState;
-      forceRender();
       if (nextState === "configured" || nextState === "missing") {
         retryAttempt = 0;
         if (retryTimer !== undefined) clearTimeout(retryTimer);
