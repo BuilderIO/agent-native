@@ -76,7 +76,7 @@ export const shotcut: AppGuide = {
       ", its documentation and its ",
       {
         text: "road map",
-        href: "https://www.shotcut.org/roadmap/",
+        href: "https://github.com/mltframework/shotcut_web/blob/d6d4f478fa59abfd8ca727f6bd737f58280228c4/roadmap.md",
       },
       ". That includes captions, automatic ducking, the Audio Mixing Assistant, Reframe and the list of cuts, none of which we ran ourselves. We ran Motion Tracker on one clip, but didn’t attach any text to it.",
     ],
