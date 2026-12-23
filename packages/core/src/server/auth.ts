@@ -79,8 +79,6 @@ import {
   emailAuthLinkLandingPage,
   emailAuthVerificationPath,
   emailAuthVerificationUrl,
-  renderBuilderSignupDisclosureHtml,
-  type EmailAuthLinkBuilderDisclosure,
 } from "./email-auth-links.js";
 import {
   isEmbedCapabilityScope,
@@ -159,6 +157,7 @@ import { putSetting } from "../settings/store.js";
 import {
   AUTH_SIGNUP_DOMAIN_NOT_ALLOWED_CODE,
   AUTH_SIGNUP_INVITE_ONLY_CODE,
+  AUTH_SIGNUP_VERIFIED_EMAIL_REQUIRED_CODE,
   resolveNativeAuthCopy,
   signupDomainNotAllowedMessage,
 } from "../shared/auth-copy.js";
@@ -290,6 +289,7 @@ import {
   oauthCallbackResponse,
   oauthDesktopExchangePage,
   oauthErrorPage,
+  googleCallbackErrorPage,
   resolveOAuthRedirectUri,
   isAllowedOAuthRedirectUri,
   decodeNetlifyPreviewGoogleOAuthRelayState,
@@ -297,6 +297,12 @@ import {
   isNetlifyPreviewGoogleOAuthRelayState,
   wrapNetlifyPreviewGoogleOAuthState,
 } from "./google-oauth.js";
+import {
+  verificationConfig,
+  finishVerification,
+  bindVerificationGrant,
+  googleVerificationCookie,
+} from "./google-verification.js";
 import { clearIdentityGoogleAuthCookie } from "./identity-auth-provider.js";
 import {
   isCanonicalAgentNativeAppRequest,
@@ -356,6 +362,7 @@ import {
   markSessionResolutionUnavailable,
   reportSessionResolutionUnavailable,
 } from "./session-resolution-unavailable.js";
+import { withoutSharedCacheWhenCookiesStaged } from "./staged-cookie-cache-guard.js";
 import { isTestIdentity } from "./test-identity.js";
 import { uiReturnHandler } from "./ui-return.js";
 import { isWorkspaceOAuthCallbackRelayEnabled } from "./workspace-oauth.js";
@@ -1989,7 +1996,7 @@ const EXPECTED_AUTH_FAILURE_PATTERNS: RegExp[] = [
   /already\s+(exists|registered|in\s+use)/i,
   /not\s+verified/i,
   /INVITE_ONLY|invite-only/i,
-  /SIGNUP_DOMAIN_NOT_ALLOWED/i,
+  /SIGNUP_DOMAIN_NOT_ALLOWED|SIGNUP_VERIFIED_EMAIL_REQUIRED/i,
   /sign[_ -]?up.*disabled|SIGNUP_DISABLED/i,
 ];
 
@@ -2107,6 +2114,7 @@ async function resumeIdentityRekeyForSession(email: string): Promise<void> {
 export function publicAuthError(
   error: unknown,
   fallback: string,
+  event?: H3Event,
 ): { message: string; statusCode?: number; code?: string } {
   const authError = error as { code?: unknown; message?: unknown };
   const message =
@@ -2133,6 +2141,16 @@ export function publicAuthError(
       ),
       statusCode: 403,
       code: AUTH_SIGNUP_DOMAIN_NOT_ALLOWED_CODE,
+    };
+  }
+  if (details.includes(AUTH_SIGNUP_VERIFIED_EMAIL_REQUIRED_CODE)) {
+    const copy = event
+      ? requestAuthCopy(event)
+      : resolveNativeAuthCopy(undefined);
+    return {
+      message: copy.signupVerifiedEmailRequired,
+      statusCode: 403,
+      code: AUTH_SIGNUP_VERIFIED_EMAIL_REQUIRED_CODE,
     };
   }
   if (details.includes(AUTH_SIGNUP_INVITE_ONLY_CODE)) {
@@ -2196,6 +2214,7 @@ export function publicAuthError(
 function publicAuthErrorFromPayload(
   payload: Record<string, unknown>,
   fallback: string,
+  event?: H3Event,
 ): { message: string; statusCode?: number; code?: string } {
   const payloadError =
     typeof payload.error === "string" ? payload.error : undefined;
@@ -2213,7 +2232,7 @@ function publicAuthErrorFromPayload(
       : payloadError && code !== payloadError
         ? payloadError
         : undefined;
-  return publicAuthError({ code, message }, fallback);
+  return publicAuthError({ code, message }, fallback, event);
 }
 
 function betterAuthErrorFallback(path: string): string {
@@ -2234,7 +2253,7 @@ function betterAuthErrorFallback(path: string): string {
 async function sanitizeBetterAuthErrorResponse(
   response: Response,
   fallback: string,
-  request: { path: string; method: string },
+  request: { path: string; method: string; event: H3Event },
 ): Promise<Response> {
   if (response.status < 400) return response;
   const payload = await response
@@ -2246,9 +2265,14 @@ async function sanitizeBetterAuthErrorResponse(
   }
   const rawPayload = payload as Record<string, unknown>;
 
-  const authError = publicAuthErrorFromPayload(rawPayload, fallback);
+  const authError = publicAuthErrorFromPayload(
+    rawPayload,
+    fallback,
+    request.event,
+  );
   if (
     authError.code !== AUTH_SIGNUP_INVITE_ONLY_CODE &&
+    authError.code !== AUTH_SIGNUP_VERIFIED_EMAIL_REQUIRED_CODE &&
     authError.code !== AUTH_SIGNUP_DOMAIN_NOT_ALLOWED_CODE
   ) {
     const code =
@@ -3751,10 +3775,11 @@ export function desktopOAuthHandoffResponse(
     new URLSearchParams(query).get("state") ?? undefined,
     "",
   );
-  if (!state.ok || !state.handoffScheme || !state.flowId) return undefined;
+  if (!state.ok || !state.handoffScheme) return undefined;
 
   if (isWorkspaceGoogleOAuthProvider(state.provider)) {
     if (
+      !state.flowId ||
       getCookie(
         event,
         workspaceOAuthFlowCookieName(state.provider, state.flowId),
@@ -3766,7 +3791,9 @@ export function desktopOAuthHandoffResponse(
     state.provider !== undefined ||
     !state.desktop ||
     state.mobile ||
-    !isValidDesktopFlowVerifierHash(state.desktopVerifierHash) ||
+    (state.flowId !== undefined
+      ? !isValidDesktopFlowVerifierHash(state.desktopVerifierHash)
+      : state.desktopVerifierHash !== undefined) ||
     !isValidDesktopFlowVerifierHash(state.desktopBrowserBindingHash) ||
     matchesDesktopOAuthBrowserBinding(event, state.desktopBrowserBindingHash)
   ) {
@@ -4279,32 +4306,6 @@ function desktopMagicLinkVerificationUrl(
   }
 }
 
-function desktopMagicLinkLandingPage(
-  actionUrl: string,
-  fields: Record<string, string>,
-  builderDisclosure?: EmailAuthLinkBuilderDisclosure,
-): Response {
-  const safeActionUrl = escapeHtmlAttr(actionUrl);
-  const hiddenInputs = Object.entries(fields)
-    .map(
-      ([name, value]) =>
-        `<input type="hidden" name="${escapeHtmlAttr(name)}" value="${escapeHtmlAttr(value)}">`,
-    )
-    .join("");
-  const builderLegalHtml = builderDisclosure
-    ? renderBuilderSignupDisclosureHtml(builderDisclosure)
-    : "";
-  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">${documentBuildIdMetaTag()}<meta name="viewport" content="width=device-width,initial-scale=1"><title>Continue sign-in</title></head><body><main><h1>Continue signing in</h1><p>Click continue to finish signing in to the Agent-Native desktop app.</p><form method="post" action="${safeActionUrl}" autocomplete="off">${hiddenInputs}<button type="submit">Continue</button>${builderLegalHtml}</form></main></body></html>`;
-  return new Response(html, {
-    status: 200,
-    headers: {
-      "cache-control": "no-store",
-      "content-type": "text/html; charset=utf-8",
-      "referrer-policy": "no-referrer",
-    },
-  });
-}
-
 function injectLoginSocialImageMeta(
   loginHtml: string,
   event?: H3Event,
@@ -4442,7 +4443,7 @@ function loginHtmlResponse(
       ),
     );
   }
-  return new Response(injectAnalyticsIntoHtml(html), {
+  const response = new Response(injectAnalyticsIntoHtml(html), {
     status: 200,
     headers: {
       "Content-Type": "text/html; charset=utf-8",
@@ -4459,6 +4460,8 @@ function loginHtmlResponse(
       "X-Robots-Tag": "noindex, nofollow",
     },
   });
+  withoutSharedCacheWhenCookiesStaged(event, response.headers);
+  return response;
 }
 
 function isHtmlDocumentRequest(event: H3Event, pathname: string): boolean {
@@ -5472,6 +5475,8 @@ export async function getSession(event: H3Event): Promise<AuthSession | null> {
         ? await backfillSessionOrg(session, event)
         : session;
       if (resolved?.email) await resumeIdentityRekeyForSession(resolved.email);
+      if (resolved && getCookie(event, googleVerificationCookie))
+        bindVerificationGrant(event, resolved, getOrigin(event));
       return resolved;
     })();
   }
@@ -6092,6 +6097,134 @@ ${documentBuildIdMetaTag()}
 </html>`;
 }
 
+/** Shared opt-in path for apps that mount their own Google routes. */
+export async function startGoogleVerification(
+  event: H3Event,
+  redirectUri: string,
+) {
+  const q = getQuery(event);
+  const method = getMethod(event);
+  const desktop =
+    isElectronRequest(event) || q.desktop === "1" || q.desktop === "true";
+  const mobile = q.mobile === "1" || q.mobile === "true";
+  const config =
+    method === "GET" &&
+    !desktop &&
+    !mobile &&
+    redirectUri === getOrigin(event) + "/_agent-native/google/callback" &&
+    getAppConfig().auth.googleVerificationEmail
+      ? verificationConfig(
+          await getBrowserCookieSession(event),
+          getOrigin(event),
+        )
+      : null;
+  if (!config) return new Response(null, { status: 403 });
+  const appId = getOAuthStateAppId();
+  const params = new URLSearchParams({
+    client_id: config.clientId,
+    redirect_uri: redirectUri,
+    response_type: "code",
+    scope: config.scopes.join(" "),
+    access_type: "online",
+    prompt: "consent select_account",
+    state: encodeOAuthState({
+      redirectUri,
+      ...(appId ? { app: appId } : {}),
+      provider: "google-verification",
+      oauthTargetId: config.binding,
+    }),
+  });
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: "https://accounts.google.com/o/oauth2/v2/auth?" + params,
+      "Cache-Control": "no-store",
+    },
+  });
+}
+
+async function exchangeGoogleIdentity(
+  code: string,
+  redirectUri: string,
+  credentials: { clientId: string; clientSecret: string },
+) {
+  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+    },
+    body: new URLSearchParams({
+      code,
+      client_id: credentials.clientId,
+      client_secret: credentials.clientSecret,
+      redirect_uri: redirectUri,
+      grant_type: "authorization_code",
+    }),
+  });
+  const tokens = await tokenRes.json();
+  if (!tokenRes.ok) {
+    throw new Error(
+      tokens.error_description || tokens.error || "Token exchange failed",
+    );
+  }
+
+  const userRes = await fetch("https://www.googleapis.com/oauth2/v2/userinfo", {
+    headers: { Authorization: `Bearer ${tokens.access_token}` },
+  });
+  const user = await userRes.json();
+  const email = user.email as string;
+  if (!email) throw new Error("Could not get email from Google");
+  if (user.verified_email !== true) {
+    throw new Error(
+      "Google account email is not verified. Please verify your email with Google and try again.",
+    );
+  }
+
+  return { user, email, tokens, ok: userRes.ok };
+}
+
+/** Accept only a decoded, signed verification state from this browser. */
+export async function completeGoogleVerification(
+  event: H3Event,
+  state: import("./google-oauth.js").OAuthStatePayload,
+) {
+  const code = getQuery(event).code;
+  const origin = getOrigin(event);
+  if (
+    state.provider !== "google-verification" ||
+    state.redirectUri !== origin + "/_agent-native/google/callback" ||
+    typeof code !== "string" ||
+    !code
+  )
+    return oauthErrorPage(AUTH_GOOGLE_LINK_EXPIRED, 403);
+  const config = verificationConfig(
+    await getBrowserCookieSession(event),
+    origin,
+  );
+  if (!config || config.binding !== state.oauthTargetId)
+    return oauthErrorPage(AUTH_GOOGLE_LINK_EXPIRED, 403);
+  try {
+    const { email, tokens, ok } = await exchangeGoogleIdentity(
+      code,
+      state.redirectUri,
+      config,
+    );
+    if (!ok || email.toLowerCase() !== config.email)
+      return oauthErrorPage(AUTH_GOOGLE_FALLBACK, 403);
+    const requiredProvider = await requiredAuthProviderForEmail(email);
+    if (requiredProvider && requiredProvider !== "google") {
+      return oauthErrorPage(authProviderRequiredMessage(requiredProvider), 403);
+    }
+
+    return (
+      finishVerification(event, config, tokens) ??
+      oauthErrorPage(AUTH_GOOGLE_FALLBACK, 403)
+    );
+  } catch {
+    return oauthErrorPage(AUTH_GOOGLE_FALLBACK, 403);
+  }
+}
+
 async function mountBetterAuthRoutes(
   app: H3App,
   options: AuthOptions,
@@ -6177,6 +6310,17 @@ async function mountBetterAuthRoutes(
             return { error: "Invalid desktop exchange challenge." };
           }
         }
+        if (q.verification === "1")
+          return startGoogleVerification(event, redirectUri);
+        const requestedHandoffScheme =
+          desktop && !mobile
+            ? desktopOAuthHandoffScheme(
+                getHeader(event, DESKTOP_OAUTH_HANDOFF_HEADER),
+              )
+            : undefined;
+        if (requestedHandoffScheme && !desktopBrowserBindingHash) {
+          desktopBrowserBindingHash = prepareDesktopOAuthBrowserBinding(event);
+        }
         const returnQuery = q.return;
         const validated =
           typeof returnQuery === "string"
@@ -6225,10 +6369,10 @@ async function mountBetterAuthRoutes(
           desktopVerifierHash,
           desktopBrowserBindingHash,
           handoffScheme:
-            !mobile && desktopVerifierHash && desktopBrowserBindingHash
-              ? desktopOAuthHandoffScheme(
-                  getHeader(event, DESKTOP_OAUTH_HANDOFF_HEADER),
-                )
+            requestedHandoffScheme &&
+            desktopBrowserBindingHash &&
+            (!flowId || desktopVerifierHash)
+              ? requestedHandoffScheme
               : undefined,
           builderSignupAttemptId:
             typeof q.builder_signup_attempt === "string" &&
@@ -6240,16 +6384,11 @@ async function mountBetterAuthRoutes(
           signupSessionId,
           mcpSignupAttribution: mcpSignupAttribution ?? undefined,
         });
-        const mcpSignupCookie = hasMcpSignupAttributionCookie(
-          signupCookieHeader,
-        )
-          ? (() => {
-              deleteCookie(event, MCP_SIGNUP_ATTRIBUTION_COOKIE_NAME, {
-                path: "/",
-              });
-              return event.res.headers.getSetCookie().at(-1);
-            })()
-          : undefined;
+        if (hasMcpSignupAttributionCookie(signupCookieHeader)) {
+          deleteCookie(event, MCP_SIGNUP_ATTRIBUTION_COOKIE_NAME, {
+            path: "/",
+          });
+        }
         const oauthState = wrapNetlifyPreviewGoogleOAuthState(event, state);
         logGoogleOAuthDebug(event, "auth-url", {
           flowId,
@@ -6282,7 +6421,9 @@ async function mountBetterAuthRoutes(
           // Google sign-in in production. Web `Response` is the proven idiom
           // here — `oauthCallbackResponse`/`oauthErrorPage` use it and work.
           const headers = new Headers({ Location: authUrl });
-          if (mcpSignupCookie) headers.append("Set-Cookie", mcpSignupCookie);
+          for (const cookie of event.res.headers.getSetCookie()) {
+            headers.append("Set-Cookie", cookie);
+          }
           return new Response(null, {
             status: 302,
             headers,
@@ -6310,6 +6451,14 @@ async function mountBetterAuthRoutes(
         let callbackFlowId: string | undefined;
         let callbackDesktop = false;
         let callbackMobile = false;
+        let callbackReturnUrl: string | undefined;
+        const callbackError = (message: string, status = 400) =>
+          googleCallbackErrorPage(message, status, {
+            flowId: callbackFlowId,
+            desktop: callbackDesktop,
+            mobile: callbackMobile,
+            signInHref: () => signInReturnHref(callbackReturnUrl),
+          });
         try {
           const query = getQuery(event);
           const code = query.code as string;
@@ -6328,7 +6477,7 @@ async function mountBetterAuthRoutes(
               message: msg,
               code: state.reason,
             });
-            return oauthErrorPage(msg);
+            return callbackError(msg);
           }
           const {
             redirectUri,
@@ -6347,6 +6496,7 @@ async function mountBetterAuthRoutes(
           callbackFlowId = flowId;
           callbackDesktop = desktop ?? false;
           callbackMobile = mobile ?? false;
+          callbackReturnUrl = returnUrl;
           logGoogleOAuthDebug(event, "callback-start", {
             flowId,
             desktop,
@@ -6384,11 +6534,7 @@ async function mountBetterAuthRoutes(
             // Desktop and mobile keep the status page: they read the exchange
             // error and close the window themselves. A browser sign-in goes
             // back to the app's own sign-in page with the continuation intact.
-            if (flowId || desktop || mobile) return oauthErrorPage(msg);
-            return oauthErrorPage(msg, 400, {
-              backHref: signInReturnHref(returnUrl),
-              backLabel: "Back to sign in",
-            });
+            return callbackError(msg);
           }
           // Defence in depth: the state is HMAC-signed, but if the signing
           // key ever leaked an attacker could mint state with their own
@@ -6412,7 +6558,7 @@ async function mountBetterAuthRoutes(
               desktop,
               message: msg,
             });
-            return oauthErrorPage(msg);
+            return callbackError(msg);
           }
 
           if (flowId) {
@@ -6426,45 +6572,23 @@ async function mountBetterAuthRoutes(
             ) {
               throw new Error("Desktop OAuth browser binding is invalid.");
             }
+          } else if (
+            desktopBrowserBindingHash &&
+            !matchesDesktopOAuthBrowserBinding(event, desktopBrowserBindingHash)
+          ) {
+            throw new Error("Desktop OAuth browser binding is invalid.");
           }
 
-          const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/x-www-form-urlencoded",
-            },
-            body: new URLSearchParams({
-              code,
-              client_id: googleSignInCredentials.clientId,
-              client_secret: googleSignInCredentials.clientSecret,
-              redirect_uri: redirectUri,
-              grant_type: "authorization_code",
-            }),
-          });
-          const tokens = await tokenRes.json();
-          if (!tokenRes.ok) {
-            throw new Error(
-              tokens.error_description ||
-                tokens.error ||
-                "Token exchange failed",
-            );
-          }
-
-          const userRes = await fetch(
-            "https://www.googleapis.com/oauth2/v2/userinfo",
-            { headers: { Authorization: `Bearer ${tokens.access_token}` } },
+          if (state.provider === "google-verification")
+            return completeGoogleVerification(event, state);
+          const { user, email } = await exchangeGoogleIdentity(
+            code,
+            redirectUri,
+            googleSignInCredentials,
           );
-          const user = await userRes.json();
-          const email = user.email as string;
-          if (!email) throw new Error("Could not get email from Google");
-          if (user.verified_email !== true) {
-            throw new Error(
-              "Google account email is not verified. Please verify your email with Google and try again.",
-            );
-          }
           const requiredProvider = await requiredAuthProviderForEmail(email);
           if (requiredProvider && requiredProvider !== "google") {
-            return oauthErrorPage(
+            return callbackError(
               authProviderRequiredMessage(requiredProvider),
               403,
             );
@@ -6566,7 +6690,7 @@ async function mountBetterAuthRoutes(
             flowId,
           });
         } catch (error: any) {
-          const authError = publicAuthError(error, AUTH_GOOGLE_FALLBACK);
+          const authError = publicAuthError(error, AUTH_GOOGLE_FALLBACK, event);
           const msg = authError.message;
           if (callbackFlowId) {
             setDesktopExchangeError(callbackFlowId, {
@@ -6580,7 +6704,7 @@ async function mountBetterAuthRoutes(
             mobile: callbackMobile,
             message: error?.message || msg,
           });
-          return oauthErrorPage(msg, authError.statusCode ?? 400);
+          return callbackError(msg, authError.statusCode ?? 400);
         }
       }),
     );
@@ -7008,24 +7132,33 @@ async function mountBetterAuthRoutes(
         }
       }
       const desktopAcceptLanguage = getHeader(event, "accept-language");
-      const { locale } = resolveLocaleFromRequest(
+      const { locale, dir } = resolveLocaleFromRequest(
         desktopAcceptLanguage ? { acceptLanguage: desktopAcceptLanguage } : {},
       );
       const copy = resolveNativeAuthCopy(locale);
       return mergeStagedCookies(
         event,
-        desktopMagicLinkLandingPage(
+        emailAuthLinkLandingPage(
           getAppUrl(event, DESKTOP_MAGIC_LINK_LANDING_PATH),
           fields,
-          showBuilderDisclosure
-            ? {
-                prefix: copy.builderSignupDisclosure,
-                termsLabel: copy.legalTerms,
-                connector: copy.legalConnector,
-                privacyLabel: copy.legalPrivacy,
-                suffix: copy.legalSuffix,
-              }
-            : undefined,
+          {
+            title: copy.emailLinkContinueTitle,
+            message: copy.emailLinkContinueMessage,
+            action: copy.emailLinkContinueAction,
+            ...(showBuilderDisclosure
+              ? {
+                  builderDisclosure: {
+                    prefix: copy.builderSignupDisclosure,
+                    termsLabel: copy.legalTerms,
+                    connector: copy.legalConnector,
+                    privacyLabel: copy.legalPrivacy,
+                    suffix: copy.legalSuffix,
+                  },
+                }
+              : {}),
+          },
+          locale,
+          dir,
         ),
       );
     }),
@@ -7739,7 +7872,7 @@ async function mountBetterAuthRoutes(
         response = await sanitizeBetterAuthErrorResponse(
           response as Response,
           betterAuthErrorFallback(reqPath),
-          { path: reqPath, method: getMethod(event) },
+          { path: reqPath, method: getMethod(event), event },
         );
         if (isMagicLinkVerification) {
           response = await inviteOnlyMagicLinkResponse(
@@ -8106,7 +8239,16 @@ async function mountBetterAuthRoutes(
           captureAuthError(e, { route: "magic-link", email });
         }
         const authError = publicAuthError(e, AUTH_MAGIC_LINK_FALLBACK);
-        setResponseStatus(event, authError.statusCode ?? 400);
+        const upstreamStatus = e?.statusCode;
+        setResponseStatus(
+          event,
+          authError.statusCode ??
+            (Number.isInteger(upstreamStatus) &&
+            upstreamStatus >= 400 &&
+            upstreamStatus <= 599
+              ? upstreamStatus
+              : 500),
+        );
         return {
           error: authError.message,
           ...(authError.code ? { code: authError.code } : {}),
@@ -8184,7 +8326,7 @@ async function mountBetterAuthRoutes(
         if (!isExpectedAuthFailure(e)) {
           captureAuthError(e, { route: "signup", email });
         }
-        const authError = publicAuthError(e, AUTH_SIGNUP_FALLBACK);
+        const authError = publicAuthError(e, AUTH_SIGNUP_FALLBACK, event);
         setResponseStatus(event, authError.statusCode ?? 500);
         return {
           error: authError.message,
@@ -8435,7 +8577,7 @@ function mountAuthFallbackRoutes(app: H3App): void {
         if (!isExpectedAuthFailure(e)) {
           captureAuthError(e, { route: "signup", email });
         }
-        const authError = publicAuthError(e, AUTH_SIGNUP_FALLBACK);
+        const authError = publicAuthError(e, AUTH_SIGNUP_FALLBACK, event);
         setResponseStatus(event, authError.statusCode ?? 500);
         return {
           error: authError.message,

@@ -1,0 +1,301 @@
+diff --git a/apps/studio-oss/src/providers.ts b/apps/studio-oss/src/providers.ts
+index 66ca8cd..5c779f7 100644
+--- a/apps/studio-oss/src/providers.ts
++++ b/apps/studio-oss/src/providers.ts
+@@ -4,8 +4,9 @@ import { setStudioProviders, unavailableProviders } from '@pireel/studio-engine/
+ 
+ setStudioProviders({
+   ...unavailableProviders(
+-    'Local uploads are unavailable',
++    'Hosted services are unavailable in the local editor',
+   ),
++  uploadPolicy: "lazy",
+   // Uploads go to the local disk route (vite plugin local-assets-plugin.ts): stable
+   // same-origin relative URLs, loadable by the preview iframe and the client export.
+   uploads: {
+diff --git a/packages/studio-engine/src/caption-word-edit.ts b/packages/studio-engine/src/caption-word-edit.ts
+index 7f79d22..a717630 100644
+--- a/packages/studio-engine/src/caption-word-edit.ts
++++ b/packages/studio-engine/src/caption-word-edit.ts
+@@ -31,5 +31,11 @@ export function editedCaptionWords(text: string, source: readonly FxWord[], star
+     }
+   }
+   flush(end);
++  // A correction that drops the first or last word must keep the same display
++  // window. The timeline derives that window from the outermost render words.
++  if (result.length && source.length) {
++    result[0]!.start = source[0]!.start;
++    result[result.length - 1]!.end = source[source.length - 1]!.end;
++  }
+   return result;
+ }
+diff --git a/packages/studio-ui/src/editor.tsx b/packages/studio-ui/src/editor.tsx
+index 57d07a5..68b2171 100644
+--- a/packages/studio-ui/src/editor.tsx
++++ b/packages/studio-ui/src/editor.tsx
+@@ -3,6 +3,7 @@
+ import { useEffect, useState } from 'react';
+ import { IntlProvider } from 'use-intl';
+ import { UiI18nProvider, uiMessagesForLocale } from '@pireel/ui/i18n';
++import { ConfirmHost } from '@pireel/ui/confirm';
+ import { Toaster } from '@pireel/ui/toast';
+ import { studioProviders, setStudioProviders, unavailableProviders, type StudioProviders } from '@pireel/studio-engine/providers';
+ import { HyperframesWorkbench } from './hyperframes-workbench';
+@@ -36,6 +37,7 @@ export function PireelEditor({ projectId, locale = 'zh', providers = LOCAL_SERVI
+       <StudioShellProvider value={extensions}>
+         <div className={`pireel-editor-theme ${className}`}><HyperframesWorkbench key={projectId} projectId={projectId}/></div>
+       </StudioShellProvider>
++      <ConfirmHost/>
+       <Toaster/>
+     </UiI18nProvider>
+   </IntlProvider>;
+diff --git a/packages/studio-ui/src/hyperframes-workbench.tsx b/packages/studio-ui/src/hyperframes-workbench.tsx
+index 836ffb2..dd2dcdd 100644
+--- a/packages/studio-ui/src/hyperframes-workbench.tsx
++++ b/packages/studio-ui/src/hyperframes-workbench.tsx
+@@ -133,6 +133,7 @@ import {
+   newBlock,
+   firstNarrativeAsset,
+   firstNarrativeAssetId,
++  applyCaptionDocumentEdit,
+   primaryNarrativeClips,
+   projectDocumentToComposition,
+   renderBlock,
+@@ -177,7 +178,8 @@ import { canonicalEqual } from '@pireel/studio-engine/stable-json';
+ import { runtimeTranscriptsFollowingDocument } from '@pireel/studio-ui/runtime-transcripts';
+ import { transcriptInputsFor, type DocumentOp } from '@pireel/studio-engine/document-transaction';
+ import { applyEditorDocumentPersistenceMetadata } from '@pireel/studio-engine/project-document';
+-import { DocumentCommitter, fieldCoalesce, type CommitUndo } from '@pireel/studio-ui/document-commit';
++import { captionTranscriptsFromDocument } from '@pireel/studio-ui/caption-transcript-bridge';
++import { restoreOp, DocumentCommitter, fieldCoalesce, type CommitUndo } from '@pireel/studio-ui/document-commit';
+ import { sourceAnchorAt, timelineSecForAnchor } from '@pireel/studio-ui/source-anchor';
+ import type { PlaybookSnapshot } from "@pireel/studio-engine/project-brand-metadata";
+ import { ProjectSync, localPendingTransactionStore, type ProjectSyncDeps, type ProjectSyncSections } from '@pireel/studio-ui/project-sync';
+@@ -1213,7 +1215,7 @@ export function HyperframesWorkbench({
+     setLocateNear(near);
+     setLocateSignal((n) => n + 1);
+   };
+-  const [editingMode, setEditingMode] = useState<EditingMode>(agentView ? "captions" : "chat");
++  const [editingMode, setEditingMode] = useState<EditingMode>("captions");
+   const selectEditingMode = (mode: EditingMode) => {
+     timelineFramePickAutoClosedChatRef.current = false;
+     setTimelineFramePickActive(false);
+@@ -3601,7 +3603,7 @@ export function HyperframesWorkbench({
+     openChat: () => {
+       timelineFramePickAutoClosedChatRef.current = false;
+       setTimelineFramePickActive(false);
+-      setEditingMode("chat");
++      setEditingMode("captions");
+     },
+     restoreChatAfterTimelineFramePick: () => {
+       setTimelineFramePickActive(false);
+@@ -6724,50 +6726,7 @@ export function HyperframesWorkbench({
+   const clipAsrBusyRef = useRef<Set<string>>(new Set());
+   const clipAsrFailRef = useRef<Set<string>>(new Set());
+   const captionsOn = isCaptionsOn(comp);
+-  useEffect(() => {
+-    if (editingMode !== "captions" && !captionsOn) return;
+-    const assetIdByClipId = new Map(primaryNarrativeClips(editorDocumentRef.current).map((clip) => [clip.id, clip.assetId]));
+-    for (const shot of (comp.shots ?? []).filter((s) => s.src)) {
+-      const src = shot.src!;
+-      // The document owns the transcript: a source it already holds (even an empty "no speech"
+-      // result) is never recognized again just because the runtime copy sits under another key.
+-      const assetId = assetIdByClipId.get(shot.id);
+-      if (assetId && Object.prototype.hasOwnProperty.call(editorDocumentRef.current.semantics.transcripts, assetId)) continue;
+-      if (
+-        clipAsrRef.current[src] ||
+-        clipAsrBusyRef.current.has(src) ||
+-        clipAsrFailRef.current.has(src)
+-      )
+-        continue;
+-      clipAsrBusyRef.current.add(src);
+-      void (async () => {
+-        try {
+-          const got = await matteFileForShot(shot); // same source-file location: local = clipFilesRef, remote fetched-and-cached on the fly
+-          if (!got) {
+-            clipAsrFailRef.current.add(src);
+-            return;
+-          }
+-          const segs = await studioProviders().transcriber.transcribe(got.file, { projectId });
+-          // The document owns the transcript: land it on the clip's asset if the source is still
+-          // placed, then mirror the runtime copy so the re-lay below can read it right away.
+-          const landedAssetId = primaryNarrativeClips(editorDocumentRef.current)
+-            .find((clip) => clip.id === shot.id || compRef.current.shots?.some((s) => s.id === clip.id && s.src === src))?.assetId;
+-          if (landedAssetId) {
+-            commit({ op: "transcripts.set", input: { transcripts: { [landedAssetId]: segs } } }, { undo: "none" });
+-          }
+-          setClipAsr((m) => ({ ...m, [src]: segs }));
+-          clipAsrRef.current = { ...clipAsrRef.current, [src]: segs };
+-          // The native caption derivation effect observes clipAsr and relays this source atomically.
+-        } catch (e) {
+-          console.warn("[studio] clip transcribe failed", e);
+-          clipAsrFailRef.current.add(src); // don't retry this session, avoids hammering ASR
+-        } finally {
+-          clipAsrBusyRef.current.delete(src);
+-        }
+-      })();
+-    }
+-    // eslint-disable-next-line react-hooks/exhaustive-deps
+-  }, [editingMode, captionsOn, comp.shots]);
++
+   // Swap main video: the narration source's old track is void, in-progress budgeting cancelled (other sources' tracks persist under their own src keys)
+   useEffect(() => {
+     return () => {
+@@ -7290,7 +7249,7 @@ export function HyperframesWorkbench({
+     projectId,
+     comp,
+     document: editorDocument,
+-    floatWin: editingMode === "captions" && leftPanelVisible ? "script" : null,
++    floatWin: null,
+     asrSentences,
+     compRef,
+     tRef,
+@@ -7372,16 +7331,47 @@ export function HyperframesWorkbench({
+     }
+   };
+   const transcriptControls = captionsPanelProps();
++  const [lines, setLines] = useState<string | null>(null);
++  const zh = locale.startsWith('zh');
++  // Offline caption entry for a fresh clip. Never replace an existing transcript.
++  function addLines() {
++    const before = editorDocumentRef.current;
++    const clip = primaryNarrativeClips(before)[0];
++    const copy = lines?.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
++    if (!clip || !copy?.length || before.semantics.transcripts[clip.assetId]?.length) return;
++    const step = (clip.sourceOutSec - clip.sourceInSec) / copy.length;
++    if (step < 0.1) return toast.error(zh ? '字幕行数过多' : 'Too many lines for this clip');
++    const cues = copy.map((text, i) => ({text, start: clip.sourceInSec + step*i, end: clip.sourceInSec + step*(i+1)}));
++    const transcripts = {...before.semantics.transcripts, [clip.assetId]: cues};
++    const result = applyCaptionDocumentEdit({
++      document: {...before, semantics: {...before.semantics, transcripts}},
++      mainTranscript: null, clipTranscripts: {}, patch: {on:true},
++    });
++    if (!result.ok) return toast.error(editorErrorMessage(result.error));
++    const saved = commit(restoreOp(before, result.document), { origin: 'user' });
++    if (!saved.ok) return toast.error(editorErrorMessage(saved.error));
++    const next = captionTranscriptsFromDocument(saved.document, compRef.current, clipAsrRef.current);
++    setAsrSentences(asrRef.current = next.main);
++    setClipAsr(clipAsrRef.current = next.clips);
++    setLines(null);
++  }
+   const transcriptPanel = (
+     <div data-cap-keep className="flex min-h-0 flex-1 flex-col">
+-      <CaptionsPanel {...transcriptControls}>
++      {lines !== null ? <div className="flex flex-col gap-3 p-4 text-[12px]">
++        <label htmlFor="local-lines">{zh ? '每行一条字幕，在第一个片段中均匀分布。' : 'Write one caption per line. Lines get equal time across the first clip.'}</label>
++        <textarea id="local-lines" autoFocus rows={8} className="border-line bg-canvas rounded-md border p-3 text-sm" value={lines} onChange={e => setLines(e.target.value)} />
++        <div className="flex justify-end gap-3">
++          <button onClick={() => setLines(null)}>{zh ? '取消' : 'Cancel'}</button>
++          <button disabled={!lines.trim()} className="bg-primary text-primary-foreground rounded-md px-3 py-1.5 disabled:opacity-40" onClick={addLines}>{t('captions.extractCaptions')}</button>
++        </div>
++      </div> : <CaptionsPanel {...transcriptControls} onReextract={undefined} translation={undefined}>
+         <TranscriptEditor
+           active={editingMode === "captions" && leftPanelVisible}
+           document={editorDocument}
+           currentTimeSec={tSec}
+           playing={playing}
+           extracting={asrBusy || transcriptControls.generating}
+-          onExtract={transcriptControls.onExtract}
++          onExtract={() => firstNarrativeAssetId(editorDocumentRef.current) ? setLines('') : toast.info(zh ? '请先添加视频' : 'Add a video to the timeline first')}
+           onSeek={(sec) => { setPlaying(false); applyT(Math.max(0, sec)); locateTimeline(true); }}
+           onCut={cutTimelineRanges}
+           onRestore={restoreTimelineRanges}
+@@ -7396,7 +7386,7 @@ export function HyperframesWorkbench({
+           addKinds={shell.curatedAssets ? undefined : ['text', 'media', 'sfx', 'mg']}
+           autoHighlight={studioProviders().autoHighlight}
+         />
+-      </CaptionsPanel>
++      </CaptionsPanel>}
+       {addTarget && <TranscriptAddPopover
+         target={addTarget}
+         draftPrompt={studioProviders().draftInsertPrompt}
+@@ -9496,7 +9486,7 @@ export function HyperframesWorkbench({
+             className="text-ink-3 hover:bg-panel-2/20 hover:text-ink inline-flex size-8 shrink-0 items-center justify-center rounded-md">
+             <ArrowLeft size={16} />
+           </a> : null}
+-          {whiteboardScene ? <span className="text-sm font-medium">{t('ui.hyperframesWorkbench.whiteboardVideo')}</span> : <EditorModeSwitch mode={editingMode} onChange={selectEditingMode} />}
++          {whiteboardScene ? <span className="text-sm font-medium">{t('ui.hyperframesWorkbench.whiteboardVideo')}</span> : <span className="text-sm font-semibold">Pireel</span>}
+         </div>
+         <div className="flex min-w-0 items-center gap-3">
+           {!AccountControls && themeToggle}
+diff --git a/packages/studio-ui/src/messages/en/captions.ts b/packages/studio-ui/src/messages/en/captions.ts
+index 9ae038c..3ad3cac 100644
+--- a/packages/studio-ui/src/messages/en/captions.ts
++++ b/packages/studio-ui/src/messages/en/captions.ts
+@@ -83,7 +83,7 @@ export const CAPTIONS_EN: Record<string, string> = {
+   'captions.clear': 'Clear',
+   'captions.clearAllTranslationsUndoable': 'Clear all translations (undoable)',
+   'captions.clickEditTranslation': 'Click to edit the translation',
+-  'captions.extractCaptions': 'Extract captions',
++  'captions.extractCaptions': 'Add captions',
+   'captions.fullLineStaysEach': 'Full line stays on; each word lights up as spoken',
+   'captions.generatingCaptions': 'Generating captions…',
+   'captions.inUse': 'In use',
+diff --git a/packages/studio-ui/src/messages/en/panels.ts b/packages/studio-ui/src/messages/en/panels.ts
+index 7572ab5..a4f49cf 100644
+--- a/packages/studio-ui/src/messages/en/panels.ts
++++ b/packages/studio-ui/src/messages/en/panels.ts
+@@ -366,7 +366,7 @@ export const PANELS_EN: Record<string, string> = {
+   "customFrame.corner.bottomLeft": "Bottom left",
+   "customFrame.corner.bottomRight": "Bottom right",
+   "panels.noTranscriptYetTranscribe":
+-    "No transcript yet — transcribe it to edit video by text: click a word to delete, select to batch delete, clear silences in one click",
++    "Write captions for the first clip.",
+   "panels.ok": "OK",
+   "panels.opacity": "Opacity",
+   "panels.openOneSeeWhat":
+diff --git a/packages/studio-ui/src/messages/zh/captions.ts b/packages/studio-ui/src/messages/zh/captions.ts
+index 4c6676b..d47f1d3 100644
+--- a/packages/studio-ui/src/messages/zh/captions.ts
++++ b/packages/studio-ui/src/messages/zh/captions.ts
+@@ -83,7 +83,7 @@ export const CAPTIONS_ZH: Record<string, string> = {
+   'captions.clear': '清除',
+   'captions.clearAllTranslationsUndoable': '清除全部译文(可撤销)',
+   'captions.clickEditTranslation': '点击编辑译文',
+-  'captions.extractCaptions': '提取字幕',
++  'captions.extractCaptions': '添加字幕',
+   'captions.fullLineStaysEach': '整句常显，读到哪个词强调哪个词',
+   'captions.generatingCaptions': '字幕生成中…',
+   'captions.inUse': '使用中',
+diff --git a/packages/studio-ui/src/messages/zh/panels.ts b/packages/studio-ui/src/messages/zh/panels.ts
+index 94285cf..744a51f 100644
+--- a/packages/studio-ui/src/messages/zh/panels.ts
++++ b/packages/studio-ui/src/messages/zh/panels.ts
+@@ -347,7 +347,7 @@ export const PANELS_ZH: Record<string, string> = {
+   "customFrame.corner.bottomLeft": "左下",
+   "customFrame.corner.bottomRight": "右下",
+   "panels.noTranscriptYetTranscribe":
+-    "还没有口播稿——提取后就能用稿子剪视频:点词删词、划词批量删、一键清空白",
++    "为第一个片段编写字幕。",
+   "panels.ok": "确定",
+   "panels.opacity": "透明度",
+   "panels.openOneSeeWhat":
+diff --git a/packages/studio-ui/src/my-assets-panel.tsx b/packages/studio-ui/src/my-assets-panel.tsx
+index 501d262..5f56408 100644
+--- a/packages/studio-ui/src/my-assets-panel.tsx
++++ b/packages/studio-ui/src/my-assets-panel.tsx
+@@ -1041,7 +1041,7 @@ export function MyAssetsPanel({
+                     dragProps={dragPropsFor(it, onDragAsset)}
+                     insertLabel={it.kind === 'audio' ? t('panels.useAsBgm') : t('panels.insert')}
+                   />
+-                  {it.sig ? <UploadBadge sig={it.sig} pending={lazyHost && !cloudKeyBySig.get(it.sig)} onRetry={() => retryUpload(it)} /> : null}
++                  {!lazyHost && it.sig ? <UploadBadge sig={it.sig} pending={lazyHost && !cloudKeyBySig.get(it.sig)} onRetry={() => retryUpload(it)} /> : null}
+                 </div>
+               ))}
+             {visibleTrackCards.map((c) =>
+diff --git a/packages/studio-ui/src/use-export.ts b/packages/studio-ui/src/use-export.ts
+index 4e55cbb..5de6587 100644
+--- a/packages/studio-ui/src/use-export.ts
++++ b/packages/studio-ui/src/use-export.ts
+@@ -83,9 +83,8 @@ type SaveFilePicker = (options: {
+   types?: { accept: Record<string, string[]> }[];
+ }) => Promise<FileSystemFileHandle>;
+ 
+-/** True where the browser can ask for a file to save into (Chrome and Edge on desktop). */
+-export const canChooseExportFile = () =>
+-  typeof window !== 'undefined' && typeof (window as unknown as { showSaveFilePicker?: SaveFilePicker }).showSaveFilePicker === 'function';
++// Desktop routes local exports through the session download handler.
++export const canChooseExportFile = () => false;
+ 
+ /**
+  * Ask where to save. The dialog only opens straight from a click, so this runs before anything slow.

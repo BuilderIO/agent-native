@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "openpencil-agent-mentions",
+  "app": "openpencil",
+  "title": "Agent mentions",
+  "description": "Tag @Claude or @ChatGPT on a design pin. Read the reply there and choose which changes to apply.",
+  "summary": "Apply layout and copy fixes from design comments.",
+  "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
+  "version": 3,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add connected local agents to the native @ picker in comments and replies. Send only on post, reply on the same pin and let me apply a suggested layout or text change with Undo."
+  }
+}

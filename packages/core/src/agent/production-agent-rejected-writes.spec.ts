@@ -1,4 +1,12 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 import { z } from "zod";
 
 const currentTurnEvents = vi.hoisted(() =>
@@ -138,6 +146,9 @@ async function runCalls(
       ...(resumed?.history ?? []),
     ],
     actions,
+    // A call on a slow CI runner has taken over a second, and a timed-out
+    // call fails these tests with a confusing missing-write assertion.
+    toolLimits: { timeoutMs: 4000 },
     ...(approveCalls
       ? {
           approvedToolCalls: calls.map(({ name, input }) =>
@@ -191,6 +202,9 @@ function patchAction(written: string[]) {
 beforeEach(() => {
   vi.clearAllMocks();
   currentTurnEvents.mockResolvedValue([]);
+  // web-request with ${keys.NAME} placeholders needs a signed-in caller.
+  vi.stubEnv("AGENT_USER_EMAIL", "owner@example.com");
+  onTestFinished(() => vi.unstubAllEnvs());
 });
 
 describe("web-request write outcomes", () => {

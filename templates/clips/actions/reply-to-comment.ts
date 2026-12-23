@@ -1,6 +1,7 @@
 import { defineAction } from "@agent-native/core/action";
 import { z } from "zod";
 
+import { commentAttachmentsSchema } from "../server/lib/recording-comment-attachments.js";
 import {
   commentIdempotencyKeySchema,
   saveRecordingReply,
@@ -14,13 +15,16 @@ const mentionSchema = z.object({
 export default defineAction({
   mcpApp: { compactCatalog: true },
   description:
-    "Reply to a comment on a recording, as the signed-in user, in that comment's thread. Comment IDs come from get-recording-player-data. The reply is inline Markdown without headings; organization members can be mentioned with @. Returns the new reply's id.",
+    "Reply as the signed-in user with text, up to five uploaded images, or both. Get the comment ID from get-recording-player-data. Text supports inline Markdown and @ mentions of organization members. Returns the reply ID.",
   schema: z.object({
     commentId: z.string().describe("Comment ID to reply to"),
     content: z
       .string()
-      .min(1)
-      .describe("Reply text; inline Markdown is supported, without headings"),
+      .default("")
+      .describe("Inline Markdown without headings. Optional with an image."),
+    attachments: commentAttachmentsSchema
+      .optional()
+      .describe("Uploaded reply images"),
     authorName: z
       .string()
       .optional()

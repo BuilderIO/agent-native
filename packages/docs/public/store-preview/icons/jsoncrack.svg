@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
+  <defs>
+    <linearGradient id="board" x1="9" y1="4" x2="37" y2="42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3d4232"/>
+      <stop offset="1" stop-color="#191f23"/>
+    </linearGradient>
+  </defs>
+  <rect width="44" height="44" rx="11" fill="url(#board)"/>
+  <rect x=".5" y=".5" width="43" height="43" rx="10.5" fill="none" stroke="#e4ed9b" stroke-opacity=".22"/>
+  <path d="M6 11h32M6 17h32M6 23h32M6 29h32M6 35h32M10 7v30m6-30v30m6-30v30m6-30v30m6-30v30" stroke="#d9e6ac" stroke-opacity=".1"/>
+  <path d="M15 22h4a3 3 0 0 0 3-3v-3a3 3 0 0 1 3-3h6M15 22h4a3 3 0 0 1 3 3v3a3 3 0 0 0 3 3h6" fill="none" stroke="#e4ef9f" stroke-width="2.4"/>
+  <rect x="6" y="16" width="12" height="12" rx="3" fill="#eaf9a5"/>
+  <path d="M10 20h4m-4 4h2" stroke="#485335" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="27" y="8" width="11" height="10" rx="2.5" fill="#ffa387"/>
+  <rect x="27" y="26" width="11" height="10" rx="2.5" fill="#90e7d6"/>
+  <path d="M30.5 13h4m-4 18h4" stroke="#273a30" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

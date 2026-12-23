@@ -342,7 +342,12 @@ type ContentDatabaseSourceMetadataMutationPatch = Pick<
     >
   >;
 
+type SourceTransaction = Parameters<
+  Parameters<ReturnType<typeof getDb>["transaction"]>[0]
+>[0];
+
 export async function mutateContentDatabaseSourceMetadata(args: {
+  tx?: SourceTransaction | undefined;
   sourceId: string;
   now: string;
   buildPatch: (
@@ -352,7 +357,7 @@ export async function mutateContentDatabaseSourceMetadata(args: {
     | Promise<ContentDatabaseSourceMetadataMutationPatch>;
   failureMessage?: string;
 }) {
-  const db = getDb();
+  const db = args.tx ?? getDb();
   for (let attempt = 0; attempt < 5; attempt += 1) {
     const [current] = await db
       .select({
@@ -536,6 +541,7 @@ export async function renewBuilderCmsSourceRefreshClaim(args: {
 export const READ_ONLY_SOURCE_REFRESH_CLAIM_LEASE_MS = 2 * 60 * 1000;
 
 export async function claimReadOnlySourceRefresh(args: {
+  requireDetails?: boolean;
   sourceId: string;
   now: string;
 }): Promise<{ claimId: string; metadata: Record<string, unknown> } | null> {
@@ -552,6 +558,8 @@ export async function claimReadOnlySourceRefresh(args: {
         statusCode: 404,
       });
     }
+    if (args.requireDetails && sourceFederation(current)?.role !== "secondary")
+      return null;
     const metadata =
       parseObject<SourceMetadataRecord>(current.metadataJson) ?? {};
     const claimedAt = metadata.readOnlyRefreshClaimedAt
@@ -5299,15 +5307,7 @@ export async function getContentDatabaseSourceSnapshot(
   if ("deletedAt" in database && database.deletedAt) {
     throw new Error(`Database "${database.id}" not found`);
   }
-  const db = getDb();
-  const [source] = await db
-    .select()
-    .from(schema.contentDatabaseSources)
-    .where(eq(schema.contentDatabaseSources.databaseId, database.id))
-    .orderBy(
-      asc(schema.contentDatabaseSources.createdAt),
-      asc(schema.contentDatabaseSources.id),
-    );
+  const source = await getExistingSource(database.id);
   if (!source) return null;
   return loadSourceSnapshot(source, database, {
     includeHeavyBuilderBodyValues: false,
@@ -5351,34 +5351,7 @@ export async function getContentDatabaseSourceSnapshotForWrite(
   documentIds?: string[],
   comparison: BuilderReviewBodyComparisonOptions = {},
 ): Promise<ContentDatabaseSource | null> {
-  const db = getDb();
-  if (sourceId) {
-    const [source] = await db
-      .select()
-      .from(schema.contentDatabaseSources)
-      .where(
-        and(
-          eq(schema.contentDatabaseSources.id, sourceId),
-          eq(schema.contentDatabaseSources.databaseId, database.id),
-        ),
-      );
-    return source
-      ? loadSourceSnapshot(source, database, {
-          includeHeavyBuilderBodyValues: true,
-          documentIds,
-          hydrateExecutionPayloads: documentIds !== undefined,
-          ...comparison,
-        })
-      : null;
-  }
-  const [source] = await db
-    .select()
-    .from(schema.contentDatabaseSources)
-    .where(eq(schema.contentDatabaseSources.databaseId, database.id))
-    .orderBy(
-      asc(schema.contentDatabaseSources.createdAt),
-      asc(schema.contentDatabaseSources.id),
-    );
+  const source = await getExistingSourceForWrite(database.id, sourceId);
   return source
     ? loadSourceSnapshot(source, database, {
         includeHeavyBuilderBodyValues: true,
@@ -5486,25 +5459,10 @@ async function builderReviewSource(
   database: ContentDatabaseRow | ContentDatabase,
   sourceId?: string | null,
 ): Promise<ContentDatabaseSourceRowDb | undefined> {
-  const db = getDb();
-  const [source] = sourceId
-    ? await db
-        .select()
-        .from(schema.contentDatabaseSources)
-        .where(
-          and(
-            eq(schema.contentDatabaseSources.id, sourceId),
-            eq(schema.contentDatabaseSources.databaseId, database.id),
-          ),
-        )
-    : await db
-        .select()
-        .from(schema.contentDatabaseSources)
-        .where(eq(schema.contentDatabaseSources.databaseId, database.id))
-        .orderBy(
-          asc(schema.contentDatabaseSources.createdAt),
-          asc(schema.contentDatabaseSources.id),
-        );
+  const source = await getExistingSourceForWrite(
+    database.id,
+    sourceId ?? undefined,
+  );
   return source;
 }
 
@@ -5662,15 +5620,7 @@ export async function getAllContentDatabaseSourceSnapshots(
   if ("deletedAt" in database && database.deletedAt) {
     throw new Error(`Database "${database.id}" not found`);
   }
-  const db = getDb();
-  const sources = await db
-    .select()
-    .from(schema.contentDatabaseSources)
-    .where(eq(schema.contentDatabaseSources.databaseId, database.id))
-    .orderBy(
-      asc(schema.contentDatabaseSources.createdAt),
-      asc(schema.contentDatabaseSources.id),
-    );
+  const sources = await orderedDatabaseSources(database.id);
   return Promise.all(
     sources.map((source) => {
       return loadSourceSnapshot(source, database, {
@@ -6232,22 +6182,10 @@ async function loadSourceSnapshot(
   let isPrimarySource = true;
   let taggedSourceByDocumentId = new Map<string, string>();
   if (isBuilderSource) {
-    const dbSources = await db
-      .select({
-        id: schema.contentDatabaseSources.id,
-        sourceName: schema.contentDatabaseSources.sourceName,
-      })
-      .from(schema.contentDatabaseSources)
-      .where(eq(schema.contentDatabaseSources.databaseId, database.id))
-      // Same (createdAt, id) ordering as getExistingSource /
-      // getContentDatabaseSourceSnapshot, so "primary" here is definitionally
-      // the same source the write path treats as primary — never a different
-      // pick on a createdAt tie.
-      .orderBy(
-        asc(schema.contentDatabaseSources.createdAt),
-        asc(schema.contentDatabaseSources.id),
-      );
-    isPrimarySource = dbSources[0]?.id === source.id;
+    const dbSources = await orderedDatabaseSources(database.id);
+    isPrimarySource =
+      dbSources[0]?.id === source.id &&
+      sourceFederation(source)?.role !== "secondary";
     const otherSourceIds = dbSources
       .map((row) => row.id)
       .filter((id) => id !== source.id);
@@ -8470,6 +8408,11 @@ export async function resyncMockSourceSnapshot(args: {
   source: ContentDatabaseSourceRowDb;
   now: string;
 }) {
+  if (
+    args.source.sourceTable === args.database.id &&
+    sourceFederation(args.source)?.role === "primary"
+  )
+    return;
   const { properties, response } = await sourceSetupPayload(args.database.id);
   const db = getDb();
 
@@ -9888,6 +9831,7 @@ export async function insertSecondarySource(args: {
 }
 
 export async function storeSecondarySourceRows(args: {
+  tx?: SourceTransaction | undefined;
   sourceId: string;
   ownerEmail: string;
   sourceType: ContentDatabaseSourceType;
@@ -9906,7 +9850,7 @@ export async function storeSecondarySourceRows(args: {
     sourceRowIds.length > 0
       ? inArray(schema.contentDatabaseSourceRows.sourceRowId, sourceRowIds)
       : undefined;
-  await db.transaction(async (tx) => {
+  const write = async (tx: SourceTransaction) => {
     if (args.refreshClaimId) {
       const [claimed = null] = await tx
         .select({ metadataJson: schema.contentDatabaseSources.metadataJson })
@@ -9984,10 +9928,13 @@ export async function storeSecondarySourceRows(args: {
         updatedAt: args.now,
       })),
     );
-  });
+  };
+  if (args.tx) await write(args.tx);
+  else await db.transaction(write);
 }
 
 export async function seedSecondarySourceFields(args: {
+  tx?: SourceTransaction | undefined;
   sourceId: string;
   ownerEmail: string;
   sourceType?: ContentDatabaseSourceType;
@@ -9995,7 +9942,7 @@ export async function seedSecondarySourceFields(args: {
   sampleEntry?: BuilderCmsSourceEntry | undefined;
   now: string;
 }) {
-  const db = getDb();
+  const db = args.tx ?? getDb();
   const existingFields = await db
     .select()
     .from(schema.contentDatabaseSourceFields)
@@ -10202,6 +10149,7 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
 }
 
 export async function updateReadOnlySourceMetadata(args: {
+  tx?: SourceTransaction | undefined;
   sourceId: string;
   sourceType: ContentDatabaseSourceType;
   sourceTable: string;
@@ -10213,6 +10161,7 @@ export async function updateReadOnlySourceMetadata(args: {
   refreshClaimId?: string;
 }) {
   await mutateContentDatabaseSourceMetadata({
+    tx: args.tx,
     sourceId: args.sourceId,
     now: args.now,
     buildPatch: (current) => {
@@ -10243,21 +10192,64 @@ export async function updateReadOnlySourceMetadata(args: {
   });
 }
 
-export async function getExistingSource(databaseId: string) {
-  const db = getDb();
-  const [source] = await db
+export function sourceFederation(source: { metadataJson: string | null }) {
+  return normalizeSourceFederation(
+    parseObject<SourceMetadataRecord>(source.metadataJson)?.federation,
+  );
+}
+
+export function assertCompatibleLocalJoin(
+  source: {
+    sourceType: string;
+    sourceTable: string;
+    databaseId: string;
+    metadataJson: string | null;
+  },
+  side: { keyField: string; normalizationFormula: string },
+) {
+  if (
+    source.sourceType !== "mock-local" ||
+    source.sourceTable !== source.databaseId
+  )
+    return;
+  const current = sourceFederation(source);
+  if (
+    current?.role === "primary" &&
+    (current.keyField !== side.keyField ||
+      current.join.normalizationFormula !== side.normalizationFormula)
+  ) {
+    fail(
+      "Use the same match field and formula as the other sources in this collection.",
+      {
+        errorCode: "source_join_mismatch",
+        statusCode: 409,
+      },
+    );
+  }
+}
+
+async function orderedDatabaseSources(databaseId: string) {
+  const sources = await getDb()
     .select()
     .from(schema.contentDatabaseSources)
     .where(eq(schema.contentDatabaseSources.databaseId, databaseId))
-    // Oldest-first so "the source" is deterministically the primary, matching
-    // getContentDatabaseSourceSnapshot. Without this, a multi-source database
-    // could resolve a non-primary source when a caller omits sourceId. The `id`
-    // tie-break keeps the choice stable when two sources share a createdAt
-    // timestamp (no uniqueness guarantee on created_at).
     .orderBy(
       asc(schema.contentDatabaseSources.createdAt),
       asc(schema.contentDatabaseSources.id),
     );
+  const local = sources.findIndex(
+    (source) =>
+      source.createdAt === sources[0]?.createdAt &&
+      source.sourceType === "mock-local" &&
+      source.sourceTable === databaseId &&
+      sourceFederation(source)?.role === "primary",
+  );
+  if (local > 0) sources.unshift(...sources.splice(local, 1));
+  return sources;
+}
+
+export async function getExistingSource(databaseId: string) {
+  const [source] = await orderedDatabaseSources(databaseId);
   return source ?? null;
 }
 

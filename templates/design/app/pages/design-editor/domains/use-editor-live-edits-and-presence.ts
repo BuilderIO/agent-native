@@ -6,8 +6,7 @@ import {
   type AttributedRecentEdit,
   type OtherPresence,
 } from "@agent-native/core/client/collab";
-import { useHostChat } from "@agent-native/core/client/host-chat";
-import { useLab } from "@agent-native/core/client/labs";
+import { useLab, useLabState } from "@agent-native/core/client/labs";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { resolveSourceCapabilities } from "@shared/capability-resolver";
 import {
@@ -42,7 +41,6 @@ import {
 import type { RuntimeLayerSnapshot } from "../command-types";
 import { ContentUndoManager } from "../content-undo-manager";
 import { hasOpenOverlay, OVERLAY_STATE_ATTRIBUTES } from "../dom-guards";
-import { shouldAutoOpenGenerationAgentPanel } from "../editor-chrome";
 import { LOCAL_EDIT_ORIGIN } from "../editor-session";
 import {
   isStandaloneHttpUrl,
@@ -92,7 +90,6 @@ export function useEditorLiveEditsAndPresence({
   editorActiveScreenAndGeometry: EditorActiveScreenAndGeometry;
   editorCanvasAndScreens: EditorCanvasAndScreens;
 }) {
-  const hostChat = useHostChat();
   const {
     t,
     id,
@@ -821,21 +818,10 @@ export function useEditorLiveEditsAndPresence({
     setFollowingEmail(null);
     stopFollowing();
   }, [stopFollowing]);
-  const hostOwnsChat = hostChat !== null;
   useEffect(() => {
-    if (hostOwnsChat) {
-      setActiveLeftPanel((current) => (current === "agent" ? "file" : current));
-      return;
-    }
-    if (
-      !shouldAutoOpenGenerationAgentPanel({
-        initialGenerationChromeLimited,
-        hostOwnsChat,
-      })
-    )
-      return;
+    if (!initialGenerationChromeLimited) return;
     setActiveLeftPanel("agent");
-  }, [hostOwnsChat, initialGenerationChromeLimited, setActiveLeftPanel]);
+  }, [initialGenerationChromeLimited]);
   const durableLockedLayerCount = useMemo(
     () =>
       saveTemplateOpen
@@ -943,13 +929,22 @@ export function useEditorLiveEditsAndPresence({
     return fusionApp?.previewUrl;
   }, [designDataJson, fusionApp]);
   // Only editors check the app, so only they wait for it: a viewer's saved
-  // status may never move, and loading the URL wakes the container anyway.
+  // status may never move, and viewers can't wake a stopped container.
   const fusionAppStarting = Boolean(
     fullAppBuildingEnabled && canEditDesign && fusionApp?.status === "building",
   );
-  const fusionRunReloadNonce = fusionApp?.lastRunFinishedAt
-    ? Date.parse(fusionApp.lastRunFinishedAt)
-    : 0;
+  // A quiet wake persists nothing, so nothing else tells a frame that loaded
+  // while the container slept to reload once it is up.
+  const [fusionWakeNonce, setFusionWakeNonce] = useState(0);
+  const handleFusionWoke = useCallback(
+    () => setFusionWakeNonce((n) => n + 1),
+    [],
+  );
+  const fusionRunReloadNonce =
+    (fusionApp?.lastRunFinishedAt
+      ? Date.parse(fusionApp.lastRunFinishedAt)
+      : 0) + fusionWakeNonce;
+  const fullAppBuildingResolved = !useLabState(FULL_APP_BUILDING_LAB).isLoading;
 
   const handleActiveRuntimeLayerSnapshot = useCallback(
     (snapshot: RuntimeLayerSnapshot) => {
@@ -1207,6 +1202,8 @@ export function useEditorLiveEditsAndPresence({
     sourceCapabilities,
     fusionApp,
     fullAppBuildingEnabled,
+    fullAppBuildingResolved,
+    handleFusionWoke,
     anStudioEnabled,
     designFusionUrl,
     fusionAppStarting,

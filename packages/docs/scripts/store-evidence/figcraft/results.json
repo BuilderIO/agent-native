@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-19T19:22:27.799Z",
+  "browser": "159.0.8154.6",
+  "cpu": "Apple M4 Max",
+  "sha256": "88c3579c9fb1574b7011bdf2bd1c037ecf5f9b1dea18a68540a1cb809e8cc9dc",
+  "trials": [
+    {
+      "openMs": 69.89999997615814,
+      "exportMs": 44.89999997615814,
+      "bytes": 16413,
+      "pages": 6
+    },
+    {
+      "openMs": 54.199999928474426,
+      "exportMs": 40.5,
+      "bytes": 16413,
+      "pages": 6
+    },
+    {
+      "openMs": 42.60000002384186,
+      "exportMs": 42.89999997615814,
+      "bytes": 16413,
+      "pages": 6
+    },
+    {
+      "openMs": 50.800000071525574,
+      "exportMs": 37.699999928474426,
+      "bytes": 16413,
+      "pages": 6
+    },
+    {
+      "openMs": 47.799999952316284,
+      "exportMs": 33.700000047683716,
+      "bytes": 16413,
+      "pages": 6
+    },
+    {
+      "openMs": 50.699999928474426,
+      "exportMs": 33.39999997615814,
+      "bytes": 16413,
+      "pages": 6
+    },
+    {
+      "openMs": 46.89999997615814,
+      "exportMs": 37,
+      "bytes": 16413,
+      "pages": 6
+    },
+    {
+      "openMs": 47.10000002384186,
+      "exportMs": 31.5,
+      "bytes": 16413,
+      "pages": 6
+    }
+  ],
+  "median_openMs": 47.799999952316284,
+  "median_exportMs": 37
+}

@@ -73,8 +73,7 @@ export const INTERACT_CAPTURE_OPTIONS = [
   ["pick", "capturePick"],
 ] as const;
 export type InteractCaptureTarget =
-  | (typeof INTERACT_CAPTURE_OPTIONS)[number][0]
-  | "refresh";
+  (typeof INTERACT_CAPTURE_OPTIONS)[number][0];
 
 type ToolbarGroup = {
   id: ToolbarGroupId;
@@ -305,7 +304,6 @@ export function DesignBottomToolbar({
   onInteractComment,
   interactCommentActive = false,
   onCapture,
-  refreshFrameName,
   selectCaptureDisabledReason,
   onModeChange,
   showModeTabs,
@@ -332,7 +330,6 @@ export function DesignBottomToolbar({
   onInteractComment?: () => void;
   interactCommentActive?: boolean;
   onCapture?: (target: InteractCaptureTarget) => void;
-  refreshFrameName?: string | null | undefined;
   selectCaptureDisabledReason?: string | null | undefined;
   onModeChange: (mode: EditorMode) => void;
   showModeTabs: boolean;
@@ -408,7 +405,7 @@ export function DesignBottomToolbar({
     active: activeTool === "move" && mode === "edit",
     label: t("designEditor.tools.move"),
     groupLabel: t("designEditor.tools.move"),
-    icon: <CursorArrowIcon className="-translate-x-[0.67px]" />,
+    icon: <CursorArrowIcon data-toolbar-nudge="cursor" />,
     primaryShortcut: MOVE_GROUP_TOOL_PRESENTATIONS.move.shortcut,
     description: t("designEditor.toolHelp.move"),
     onClick: onMove,
@@ -470,7 +467,7 @@ export function DesignBottomToolbar({
     active: activeTool === "comment" && mode === "comment" && pinMode,
     label: t("designEditor.modes.comment"),
     groupLabel: t("designEditor.modes.comment"),
-    icon: <ChatBubbleIcon className="-translate-y-[1.33px]" />,
+    icon: <ChatBubbleIcon data-toolbar-nudge="comment" />,
     primaryShortcut: "C",
     description: t("designEditor.toolHelp.comment"),
     onClick: onCommentPin,
@@ -584,19 +581,6 @@ export function DesignBottomToolbar({
     const label = t("designEditor.responsiveInteract.capture");
     const icon = <CameraIcon />;
     const options = [
-      ...(refreshFrameName
-        ? [
-            {
-              key: "refresh",
-              label: t("designEditor.responsiveInteract.captureRefresh", {
-                name: refreshFrameName,
-              }),
-              icon: null,
-              disabled: Boolean(selectCaptureReason),
-              onSelect: () => onCapture("refresh"),
-            },
-          ]
-        : []),
       ...INTERACT_CAPTURE_OPTIONS.map(([target, key]) => ({
         key: target,
         label: t(`designEditor.responsiveInteract.${key}`),
@@ -666,7 +650,7 @@ export function DesignBottomToolbar({
             ? toggleItem({
                 id: "select",
                 label: t("designEditor.responsiveInteract.selectToEdit"),
-                icon: <CursorArrowIcon className="-translate-x-[0.67px]" />,
+                icon: <CursorArrowIcon data-toolbar-nudge="cursor" />,
                 binding: "V",
                 description: t(
                   "designEditor.responsiveInteract.selectToEditHint",
@@ -680,7 +664,7 @@ export function DesignBottomToolbar({
             ? toggleItem({
                 id: "comment",
                 label: t("designEditor.modes.comment"),
-                icon: <ChatBubbleIcon className="-translate-y-[1.33px]" />,
+                icon: <ChatBubbleIcon data-toolbar-nudge="comment" />,
                 binding: "C",
                 description: t("designEditor.toolHelp.comment"),
                 disabledReason: selectCaptureReason,
@@ -772,7 +756,7 @@ export function DesignBottomToolbar({
       active: mode === "interact",
       label: t("designEditor.modes.interact"),
       description: t("designEditor.toolHelp.interact"),
-      icon: <PlayIcon className="-translate-x-[0.5px]" />,
+      icon: <PlayIcon data-toolbar-nudge="play" />,
       onClick: () => onModeChange("interact"),
     },
     {
@@ -780,9 +764,7 @@ export function DesignBottomToolbar({
       active: mode === "edit" || mode === "comment",
       label: t("designEditor.topBar.modeDesign"),
       description: t("designEditor.toolHelp.design"),
-      icon: (
-        <Pencil1Icon className="-translate-x-[0.53px] translate-y-[0.53px]" />
-      ),
+      icon: <Pencil1Icon data-toolbar-nudge="pencil" />,
       onClick: () => onModeChange("edit"),
     },
   ];

@@ -52,12 +52,73 @@ describe("diffFrameAgainstCapture", () => {
     ).toEqual([]);
   });
 
+  it("marks a text change on data-backed text as fromData and leaves other text unmarked", () => {
+    const dataBaseline = {
+      html: '<html><body><p data-agent-native-node-id="d" data-agent-native-text-from-data="ds.title">One</p><p data-agent-native-node-id="b">Two</p></body></html>',
+      elements: { d: { anchor: at(1) }, b: { anchor: at(2) } },
+    };
+    const changes = diffFrameAgainstCapture(
+      {
+        id: "f1",
+        html: dataBaseline.html
+          .replace(">One<", ">Uno<")
+          .replace(">Two<", ">Dos<"),
+      },
+      dataBaseline,
+    );
+    expect(changes.map((c) => [c.nodeId, c.fromData])).toEqual([
+      ["d", true],
+      ["b", undefined],
+    ]);
+  });
+
+  it("scopes a data-backed text edit to its own list item, not every copy", () => {
+    const listBaseline = {
+      html: '<html><body><p data-agent-native-node-id="x0" data-agent-native-text-from-data="ds.title">A</p><p data-agent-native-node-id="x1" data-agent-native-text-from-data="ds.title">B</p></body></html>',
+      elements: { x0: { anchor: at(1) }, x1: { anchor: at(1) } },
+    };
+    const changes = diffFrameAgainstCapture(
+      {
+        id: "f1",
+        html: listBaseline.html.replace(">B<", ">C<"),
+      },
+      listBaseline,
+    );
+    expect(changes.map((c) => [c.nodeId, c.scope])).toEqual([
+      ["x1", { copyIndex: 1 }],
+    ]);
+  });
+
   it("is empty for an untouched frame, including elements the capture left unmarked", () => {
     const stamped = baseline.html.replace(
       "<i>",
       '<i data-agent-native-node-id="an-new">',
     );
     expect(diff(stamped)).toEqual([]);
+  });
+
+  it("keeps an edit on an element with no source anchor, located by its nearest anchored ancestor", () => {
+    const { b: _b, ...withoutB } = baseline.elements;
+    const changes = diffFrameAgainstCapture(
+      { id: "f1", html: baseline.html.replace(">One<", ">Uno<") },
+      { ...baseline, elements: withoutB },
+    );
+    expect(summary(changes)).toEqual([["b", "text", "One", "Uno"]]);
+    for (const change of changes) {
+      expect(change.anchor).toEqual(at(1));
+      expect(change.inherited).toBe(true);
+      expect(changeLanded(change, baseline.html, withoutB)).toBe(false);
+      expect(reapplyChange(baseline.html, change, withoutB)).toBeNull();
+    }
+  });
+
+  it("still lists an edit with no anchored ancestor, without an anchor", () => {
+    const changes = diffFrameAgainstCapture(
+      { id: "f1", html: baseline.html.replace(">One<", ">Uno<") },
+      { ...baseline, elements: {} },
+    );
+    expect(summary(changes)).toEqual([["b", "text", "One", "Uno"]]);
+    expect(changes[0]?.anchor).toBeUndefined();
   });
 
   it("lists a variant switch as one change and undoes it, and ignores an unchanged variant", () => {
@@ -197,9 +258,9 @@ describe("copies", () => {
         (c) => c.scope,
       );
     expect(scopeOf(unique)).toEqual(["all-copies"]);
-    expect(scopeOf({ ...cards, elements: { c1: cards.elements.c1 } })).toEqual(
-      [],
-    );
+    expect(scopeOf({ ...cards, elements: { c1: cards.elements.c1 } })).toEqual([
+      "all-copies",
+    ]);
     expect(copiesOf(unique.elements, marked, "c2")).toBeNull();
     expect(copiesOf(cards.elements, marked, "missing")).toBeNull();
     expect(copiesOf(cards.elements, marked, "c2")).toEqual({

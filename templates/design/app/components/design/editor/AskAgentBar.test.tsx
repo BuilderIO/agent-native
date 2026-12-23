@@ -11,6 +11,7 @@ import type { AskAgentSubmission } from "@/pages/design-editor/commands/ask-agen
 import {
   AskAgentDock,
   askAgentDraftScope,
+  type AskAgentBuildFrame,
   type AskAgentToolbarControl,
 } from "./AskAgentBar";
 
@@ -33,6 +34,7 @@ vi.mock("@agent-native/core/client/agent-chat", () => chat);
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string, options?: Record<string, unknown>) =>
     options ? `${key}|${Object.values(options).join("x")}` : key,
+  useFormatters: () => ({ formatDate: () => "" }),
 }));
 vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
   const { sonnerShapedToast } =
@@ -103,6 +105,8 @@ async function mount({
   available = true,
   selectedLayers = [] as SelectedLayerTarget[],
   onSubmit = vi.fn(() => submission(true)),
+  buildFrames = [] as AskAgentBuildFrame[],
+  onBuild = vi.fn(),
 } = {}) {
   await act(async () =>
     root.render(
@@ -111,6 +115,8 @@ async function mount({
         designId="design-1"
         selectedLayers={selectedLayers}
         onSubmit={onSubmit}
+        buildFrames={buildFrames}
+        onBuild={onBuild}
       >
         {(next) => {
           control = next;
@@ -126,7 +132,7 @@ async function mount({
       </AskAgentDock>,
     ),
   );
-  return { onSubmit };
+  return { onSubmit, onBuild };
 }
 
 const bar = () => container.querySelector("[data-design-ask-agent-bar]");
@@ -337,6 +343,30 @@ describe("AskAgentDock", () => {
       threadId: "thread-1",
     });
     expect(bar()).not.toBeNull();
+  });
+
+  it("attaches a suggested Build chip and sends it as a build request", async () => {
+    const frame: AskAgentBuildFrame = {
+      id: "copy-1",
+      name: "Home copy",
+      route: "/",
+      places: 2,
+      stale: false,
+    };
+    const { onSubmit, onBuild } = await mount({ buildFrames: [frame] });
+    await clickButton();
+    const suggested = container.querySelector<HTMLButtonElement>(
+      '[data-ask-agent-build-chip="suggested"]',
+    );
+    if (!suggested) throw new Error("build chip not rendered");
+    await act(async () => suggested.click());
+    expect(
+      container.querySelector('[data-ask-agent-build-chip="attached"]'),
+    ).not.toBeNull();
+
+    await act(async () => promptBarProps.current?.onSubmit(""));
+    expect(onBuild).toHaveBeenCalledWith(expect.any(String), [frame]);
+    expect(onSubmit).not.toHaveBeenCalled();
   });
 
   it("falls back to the tab id when the thread is not known yet", async () => {

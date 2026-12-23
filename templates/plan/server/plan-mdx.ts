@@ -9,7 +9,6 @@ import {
 } from "@agent-native/core/blocks/server";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
-import matter from "gray-matter";
 import remarkMdx from "remark-mdx";
 import remarkParse from "remark-parse";
 import remarkStringify from "remark-stringify";
@@ -590,7 +589,7 @@ function frontmatter(data: Record<string, unknown>): string {
   return `---\n${lines.join("\n")}\n---\n\n`;
 }
 
-function parseSimpleFrontmatter(source: string): {
+export function parseSimpleFrontmatter(source: string): {
   data: Record<string, unknown>;
   content: string;
 } {
@@ -3680,35 +3679,33 @@ function parseFragmentElement(source: string, name: string): MdxNode {
   return found;
 }
 
+function splitMdxHeader(source: string): { header: string; content: string } {
+  const { content } = parseSimpleFrontmatter(source);
+  return { header: source.slice(0, source.length - content.length), content };
+}
+
 async function updateMdxSource(
   source: string,
   updater: (tree: MdxNode) => void,
 ): Promise<string> {
-  const parsedMatter = matter(source);
-  const tree = parseMdx(parsedMatter.content);
+  const { header, content } = splitMdxHeader(source);
+  const tree = parseMdx(content);
   updater(tree);
-  const body = stringifyMdx(tree);
-  const withMatter =
-    Object.keys(parsedMatter.data).length > 0
-      ? matter.stringify(body, parsedMatter.data)
-      : body;
-  return formatMdx(withMatter);
+  return formatMdx(header + stringifyMdx(tree));
 }
 
 async function updateMdxSourceIf(
   source: string,
   updater: (tree: MdxNode) => boolean,
 ): Promise<{ source: string; changed: boolean }> {
-  const parsedMatter = matter(source);
-  const tree = parseMdx(parsedMatter.content);
+  const { header, content } = splitMdxHeader(source);
+  const tree = parseMdx(content);
   const changed = updater(tree);
   if (!changed) return { source, changed: false };
-  const body = stringifyMdx(tree);
-  const withMatter =
-    Object.keys(parsedMatter.data).length > 0
-      ? matter.stringify(body, parsedMatter.data)
-      : body;
-  return { source: await formatMdx(withMatter), changed: true };
+  return {
+    source: await formatMdx(header + stringifyMdx(tree)),
+    changed: true,
+  };
 }
 
 type MdxSourceFile = "plan.mdx" | "canvas.mdx" | "prototype.mdx";

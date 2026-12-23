@@ -13,6 +13,7 @@ import { recordAgentRun } from "../observability/metrics.js";
 import { parseServiceIdentityEmail } from "../org/service-identity.js";
 import { ServicePrincipalRefusedError } from "../org/service-principal-guard.js";
 import { captureError } from "../server/capture-error.js";
+import { shouldOmitChatEventFromHistory } from "../shared/private-snapshot.js";
 import { isNonProgressEventType } from "../shared/progress-events.js";
 import {
   EXECUTION_LEASE_LOST_ABORT_REASON,
@@ -39,6 +40,11 @@ import {
   withExecutionFence,
   type ExecutionFence,
 } from "./execution-fence.js";
+import {
+  isHostedRuntime,
+  isLongRunningHostedRuntime,
+  isShortRequestWallRuntime,
+} from "./host-runtime.js";
 import { LeaseRenewalDiagnostics } from "./lease-renewal-diagnostics.js";
 import {
   AGENT_RUN_NO_OUTPUT_ERROR_CODE,
@@ -57,6 +63,7 @@ import {
   markRunAbortedAtSafeBoundary,
   markRunThreadProjectionPending,
   getRunAbortState,
+  isExecutionLeaseRevokedByAbort,
   getRunStatus,
   getRunEventsSince,
   getCurrentTurnRunEventsForThread,
@@ -224,6 +231,14 @@ const MAX_UNSETTLED_HEARTBEATS = 4;
 export const DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS = 40_000;
 
 export const HOSTED_SOFT_TIMEOUT_CEILING_MS = 40_000;
+
+/**
+ * Foreground soft timeout on hosts that stream a response for as long as it
+ * runs (Cloud Run, Fly, Render). It is a checkpoint just under a 30-minute
+ * service request timeout, not a slice: Cloud Run's timeout caps the whole
+ * streamed request, so a run past it would die without a checkpoint.
+ */
+export const LONG_RUNNING_HOST_RUN_SOFT_TIMEOUT_MS = 25 * 60_000;
 
 export const DEFAULT_BACKGROUND_NO_PROGRESS_TIMEOUT_MS =
   RUN_NO_PROGRESS_HARD_TIMEOUT_MS;
@@ -515,42 +530,20 @@ export interface ResolveRunSoftTimeoutOptions {
   backgroundFunction?: boolean;
 }
 
-export function isHostedRuntime(): boolean {
-  if (process.env.NETLIFY_LOCAL === "true") return false;
-  if (process.env.NETLIFY === "false") return false;
-  if (process.env.SITE_ID) return true; // guard:allow-env-credential -- Netlify's read-only public site identifier is a runtime host marker, not a user credential.
-  if (
-    process.env.NETLIFY &&
-    process.env.NETLIFY !== "false" &&
-    process.env.NETLIFY_LOCAL !== "true"
-  ) {
-    return true;
-  }
-  if (
-    process.env.AWS_LAMBDA_FUNCTION_NAME &&
-    process.env.NETLIFY_LOCAL !== "true"
-  ) {
-    return true;
-  }
-  return Boolean(
-    process.env.CF_PAGES ||
-    process.env.VERCEL ||
-    process.env.VERCEL_ENV ||
-    process.env.RENDER ||
-    process.env.FLY_APP_NAME ||
-    process.env.K_SERVICE,
-  );
-}
+export { isHostedRuntime, isShortRequestWallRuntime };
 
 export function resolveRunSoftTimeoutMs(
   overrideMs?: number,
   options?: ResolveRunSoftTimeoutOptions,
 ): number {
   const hosted = isHostedRuntime();
+  const longRunningHost = isLongRunningHostedRuntime();
   const background = options?.backgroundFunction === true;
   const hostedForegroundCeilingMs =
     getAppConfig().agent.hostedRunSoftTimeoutCeilingMs ??
-    HOSTED_SOFT_TIMEOUT_CEILING_MS;
+    (longRunningHost
+      ? LONG_RUNNING_HOST_RUN_SOFT_TIMEOUT_MS
+      : HOSTED_SOFT_TIMEOUT_CEILING_MS);
   const ceiling = background
     ? BACKGROUND_SOFT_TIMEOUT_CEILING_MS
     : hostedForegroundCeilingMs;
@@ -565,9 +558,10 @@ export function resolveRunSoftTimeoutMs(
   if (background) {
     return hosted ? BACKGROUND_SOFT_TIMEOUT_CEILING_MS : 0;
   }
-  return options?.useHostedDefault && hosted
-    ? Math.min(DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS, hostedForegroundCeilingMs)
-    : 0;
+  if (!options?.useHostedDefault || !hosted) return 0;
+  return longRunningHost
+    ? hostedForegroundCeilingMs
+    : Math.min(DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS, hostedForegroundCeilingMs);
 }
 
 export function resolveCompletedRunRetentionMs(): number {
@@ -1047,6 +1041,7 @@ export function startRun(
   threadToRun.set(threadId, runId);
 
   let privateTurn = false;
+  const privateReplyEventsForCompletion = new WeakMap<RunEvent, RunEvent>();
   const safeRunError = (error: unknown) =>
     privateTurn ? new Error("Private content omitted") : error;
 
@@ -1171,6 +1166,36 @@ export function startRun(
       fenceOptions?.outlivesStop ? { ...fence, outlivesStop: true } : fence,
       work,
     );
+  };
+
+  const lostOwnFenceToDurableAbort = async (
+    error: unknown,
+  ): Promise<boolean> => {
+    if (!(error instanceof StaleExecutionFenceError)) return false;
+    const fence = await executionFencePromise;
+    if (
+      fence === undefined ||
+      error.fence.threadId !== fence.threadId ||
+      error.fence.turnId !== fence.turnId ||
+      error.fence.runId !== fence.runId ||
+      error.fence.generation !== fence.generation
+    ) {
+      return false;
+    }
+    try {
+      return await isExecutionLeaseRevokedByAbort(fence);
+    } catch (confirmationError) {
+      captureError(safeRunError(confirmationError), {
+        route: "/_agent-native/agent-chat",
+        aiTraceId: runId,
+        tags: {
+          source: "agent-run-manager",
+          phase: "execution-lease-abort-confirmation",
+        },
+        extra: { runId, threadId, turnId: run.turnId },
+      });
+      return false;
+    }
   };
 
   let persistenceChain: Promise<void> = Promise.resolve();
@@ -2227,10 +2252,29 @@ export function startRun(
       return publication;
     }
     if (privateTurn && runEvent.event.omitFromPersistedHistory !== true) {
-      runEvent = {
-        ...runEvent,
-        event: { ...runEvent.event, omitFromPersistedHistory: true },
-      };
+      if (shouldOmitChatEventFromHistory(runEvent.event, true)) {
+        runEvent = {
+          ...runEvent,
+          event: { ...runEvent.event, omitFromPersistedHistory: true },
+        };
+      } else if (runEvent.event.type === "text") {
+        runEvent = {
+          ...runEvent,
+          event: { type: "text", text: runEvent.event.text },
+        };
+        const omittedReply: AgentChatEvent = {
+          type: "text",
+          text: "",
+          omitFromPersistedHistory: true,
+        };
+        if (carriesAssistantText(runEvent.event)) {
+          retainedPrivateRepliesWithText.add(omittedReply);
+        }
+        privateReplyEventsForCompletion.set(runEvent, {
+          ...runEvent,
+          event: omittedReply,
+        });
+      }
     }
     const eventData = JSON.stringify(runEvent.event);
     const persistedEventData =
@@ -2334,7 +2378,7 @@ export function startRun(
     if (run.status === "aborted" && abort.signal.aborted)
       return Promise.resolve();
     if (event.omitFromPersistedHistory === true) privateTurn = true;
-    const eventWithPrivacy = privateTurn
+    const eventWithPrivacy = shouldOmitChatEventFromHistory(event, privateTurn)
       ? { ...event, omitFromPersistedHistory: true as const }
       : event;
 
@@ -2443,6 +2487,9 @@ export function startRun(
         type: "error",
         error: errorMessage,
         ...(errorCode ? { errorCode } : {}),
+        ...(errorCode === RUN_BUDGET_EXHAUSTED_ERROR_CODE
+          ? { recoverable: true }
+          : {}),
         ...(details ? { details } : {}),
         ...(err instanceof EngineError && err.upgradeUrl
           ? { upgradeUrl: err.upgradeUrl }
@@ -2583,14 +2630,21 @@ export function startRun(
             terminalEventForcesErroredStatus(terminalEvent)
               ? "errored"
               : run.status;
+          const completionEvents = privateTurnForCompletion
+            ? run.events.map(
+                (event) => privateReplyEventsForCompletion.get(event) ?? event,
+              )
+            : run.events;
           const completionRun: ActiveRun =
-            terminalEventForCompletion || completionStatus !== run.status
+            terminalEventForCompletion ||
+            completionStatus !== run.status ||
+            completionEvents !== run.events
               ? {
                   ...run,
                   status: completionStatus,
                   events: completionEvent
-                    ? [...run.events, completionEvent]
-                    : run.events,
+                    ? [...completionEvents, completionEvent]
+                    : completionEvents,
                 }
               : run;
           if (!executionLeaseClaimFailed) {
@@ -2900,9 +2954,15 @@ export function startRun(
               terminalPersistenceEstablished =
                 await abortRunAfterExecutionLeaseClaimFailure(runId, reason);
             } else {
-              terminalPersistenceEstablished =
-                (await withWorkerFence(() => markRunAborted(runId, reason))) ||
-                (await reconcileTerminalRun());
+              try {
+                terminalPersistenceEstablished =
+                  (await withWorkerFence(() =>
+                    markRunAborted(runId, reason),
+                  )) || (await reconcileTerminalRun());
+              } catch (error) {
+                if (!(await lostOwnFenceToDurableAbort(error))) throw error;
+                terminalPersistenceEstablished = true;
+              }
             }
           } catch (error) {
             terminalPersistenceEstablished = false;
@@ -3082,7 +3142,13 @@ export function startRun(
       if (options?.executionLease && !executionLeaseClaimFailed) {
         try {
           const fence = await executionFencePromise;
-          if (fence) await releaseTurnExecutionLease(fence);
+          if (fence) {
+            try {
+              await releaseTurnExecutionLease(fence);
+            } catch (error) {
+              if (!(await lostOwnFenceToDurableAbort(error))) throw error;
+            }
+          }
         } catch (error) {
           captureError(safeRunError(error), {
             route: "/_agent-native/agent-chat",

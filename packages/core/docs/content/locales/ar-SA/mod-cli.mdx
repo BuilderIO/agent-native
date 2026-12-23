@@ -1,0 +1,39 @@
+---
+title: "Mod CLI"
+description: "استخدم سطر الأوامر لتنزيل تطبيق مفتوح المصدر وتطبيق تعديل وتشغيل نسختك الخاصة."
+---
+
+# Mod CLI
+
+تشغّل [المهارات](/docs/skills/) واجهة سطر الأوامر هذه نيابةً عنك. استخدمها مباشرةً في البرامج النصية أو عندما تريد تنفيذ كل خطوة بنفسك.
+
+## إعداد واجهة سطر الأوامر {#setup}
+
+Node.js ≥ 22.18 · Git · T3 Code (Node.js 26.14.0, pnpm 12.26.0) · OpenCode (Bun 1.4.4)
+
+```bash
+npx an-mod@latest t3-code simple-sidebar
+```
+
+استخدم `--plan` لمعاينة التغييرات و`--dir <parent>` لاختيار المجلد الأب و`--foreground` للانتظار حتى إغلاق التطبيق.
+
+## تجربة Paste table {#paste-table}
+
+Excalidraw · Node.js 22.18+ (22.x) · Yarn Classic 1.22.22
+
+راجع [مصدر Excalidraw](https://github.com/excalidraw/excalidraw) قبل تشغيل نصوصه البرمجية.
+
+```bash
+npx an-mod install excalidraw
+npx an-mod find "paste table"
+npx an-mod add excalidraw-paste-table --plan
+```
+
+تحقق من الهدف والملفات والأساس في الخطة. عندما تطابق ما تريد طبق التصحيح وشغل النتيجة.
+
+```bash
+npx an-mod add excalidraw-paste-table
+npx an-mod open excalidraw
+```
+
+انسخ صفي خلايا والصقهما على لوحة الرسم واختر **Table**. حرر خلية للتحقق من عمل الجدول. للتراجع عن آخر تغيير شغل `npx an-mod rollback --repo excalidraw`.

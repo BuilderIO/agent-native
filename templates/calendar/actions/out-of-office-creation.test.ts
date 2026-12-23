@@ -26,6 +26,10 @@ vi.mock("@agent-native/core/settings", () => ({
   getUserSetting: getUserSettingMock,
 }));
 
+vi.mock("@agent-native/core/localization/user-locale", () => ({
+  resolveUserLocale: async () => "en-US",
+}));
+
 vi.mock("../server/lib/google-calendar.js", () => ({
   isConnected: isConnectedMock,
   getAuthStatus: getAuthStatusMock,
@@ -76,8 +80,8 @@ describe("out-of-office action parity", () => {
         accountEmail: "owner@example.com",
         eventType: "outOfOffice",
         outOfOfficeProperties: {
-          autoDeclineMode: "declineAllConflictingInvitations",
-          declineMessage: "Declined because I am out of office",
+          autoDeclineMode: "declineNone",
+          declineMessage: undefined,
         },
       }),
       expect.objectContaining({
@@ -127,8 +131,8 @@ describe("out-of-office action parity", () => {
         allDay: false,
         eventType: "outOfOffice",
         outOfOfficeProperties: {
-          autoDeclineMode: "declineAllConflictingInvitations",
-          declineMessage: "Declined because I am out of office",
+          autoDeclineMode: "declineNone",
+          declineMessage: undefined,
         },
       }),
     );

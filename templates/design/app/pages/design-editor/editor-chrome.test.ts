@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  inspectorFitsViewport,
-  resolveEditorChrome,
-  shouldAutoOpenGenerationAgentPanel,
-} from "./editor-chrome";
+import { inspectorFitsViewport, resolveEditorChrome } from "./editor-chrome";
 
 const standalone = {
   shellMode: false,
@@ -76,39 +72,10 @@ describe("resolveEditorChrome", () => {
   });
 });
 
-describe("shouldAutoOpenGenerationAgentPanel", () => {
-  it("opens the local chat for standalone generation, not when the host owns chat", () => {
-    expect(
-      shouldAutoOpenGenerationAgentPanel({
-        initialGenerationChromeLimited: true,
-        hostOwnsChat: false,
-      }),
-    ).toBe(true);
-    expect(
-      shouldAutoOpenGenerationAgentPanel({
-        initialGenerationChromeLimited: true,
-        hostOwnsChat: true,
-      }),
-    ).toBe(false);
-  });
-});
-
+// oracle-change: minimal UI now docks the inspector, so its every-width floating case is gone
 describe("inspectorFitsViewport", () => {
-  it.each([true, false])(
-    "floats the minimal-UI inspector at every width (mobile viewport: %s)",
-    (isMobileViewport) => {
-      expect(inspectorFitsViewport({ minimalUi: true, isMobileViewport })).toBe(
-        true,
-      );
-    },
-  );
-
   it("hands the docked rail's narrow-screen fallback to the sheet", () => {
-    expect(
-      inspectorFitsViewport({ minimalUi: false, isMobileViewport: true }),
-    ).toBe(false);
-    expect(
-      inspectorFitsViewport({ minimalUi: false, isMobileViewport: false }),
-    ).toBe(true);
+    expect(inspectorFitsViewport({ isMobileViewport: true })).toBe(false);
+    expect(inspectorFitsViewport({ isMobileViewport: false })).toBe(true);
   });
 });

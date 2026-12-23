@@ -1,0 +1,690 @@
+diff --git a/src/app/features/work-view/daily-focus-cap/daily-focus-cap.component.html b/src/app/features/work-view/daily-focus-cap/daily-focus-cap.component.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..8dcfad97dd338318b5ed83ea7c44861f95915b44
+--- /dev/null
++++ b/src/app/features/work-view/daily-focus-cap/daily-focus-cap.component.html
+@@ -0,0 +1,159 @@
++@if (shouldRender()) {
++  <section
++    class="daily-focus-shell"
++    [class.is-active]="isEnabled()"
++    data-testid="daily-focus-cap"
++  >
++    <div class="focus-bar">
++      <div class="focus-bar-left">
++        <mat-icon class="focus-icon">star</mat-icon>
++        <span class="focus-title">Daily Focus 3</span>
++        @if (isEnabled()) {
++          <span
++            class="focus-progress-pill"
++            data-testid="daily-focus-progress"
++          >
++            {{ focusedDoneCount() }} / {{ focusedTotalCount() || 3 }} done
++          </span>
++        }
++      </div>
++
++      <div class="focus-bar-actions">
++        @if (isEnabled() && undoneTasks().length > 0) {
++          <button
++            type="button"
++            mat-button
++            class="focus-action-btn"
++            data-testid="daily-focus-choose-btn"
++            (click)="togglePicker()"
++          >
++            <mat-icon>{{ isPickerOpen() ? 'expand_less' : 'tune' }}</mat-icon>
++            {{ isPickerOpen() ? 'Done picking' : 'Choose 3' }}
++          </button>
++        }
++        <button
++          type="button"
++          mat-stroked-button
++          class="focus-toggle-btn"
++          [class.is-on]="isEnabled()"
++          data-testid="daily-focus-toggle"
++          (click)="toggleEnabled()"
++        >
++          {{ isEnabled() ? 'Focus 3 On' : 'Focus 3 Off' }}
++        </button>
++      </div>
++    </div>
++
++    @if (isEnabled()) {
++      @if (isPickerOpen()) {
++        <div
++          class="focus-picker"
++          data-testid="daily-focus-picker"
++        >
++          <div class="focus-picker-hint">
++            Pin up to 3 must-do tasks for today ({{ effectivePinnedIds().length }}/3 selected).
++            Urgent and due-today deadline tasks always stay visible below.
++          </div>
++          <div class="focus-picker-list">
++            @for (task of undoneTasks(); track task.id) {
++              <button
++                type="button"
++                class="picker-row"
++                [class.is-pinned]="isPinned(task.id)"
++                [disabled]="!isPinned(task.id) && !canPinMore()"
++                (click)="togglePin(task.id)"
++              >
++                <mat-icon class="picker-star">
++                  {{ isPinned(task.id) ? 'star' : 'star_outline' }}
++                </mat-icon>
++                <span class="picker-task-title">{{ task.title }}</span>
++                @if (urgentReason(task); as reason) {
++                  <span class="picker-urgent-badge">{{ reason }}</span>
++                }
++              </button>
++            }
++          </div>
++        </div>
++      }
++
++      <div
++        class="focus-zone"
++        data-testid="daily-focus-pinned-zone"
++      >
++        @if (focusedUndoneTasks().length > 0) {
++          <task-list
++            class="tour-undoneList"
++            [tasks]="focusedUndoneTasks()"
++            listId="PARENT"
++            listModelId="UNDONE"
++          ></task-list>
++        } @else if (focusedDoneCount() > 0) {
++          <div class="focus-complete-banner">
++            <mat-icon>check_circle</mat-icon>
++            <span>All {{ focusedDoneCount() }} focus tasks finished for today.</span>
++          </div>
++        } @else {
++          <div class="focus-empty-banner">
++            No focus tasks pinned yet. Use <strong>Choose 3</strong> to pick your top priorities.
++          </div>
++        }
++      </div>
++
++      @if (urgentOverflowTasks().length > 0) {
++        <div
++          class="urgent-zone"
++          data-testid="daily-focus-urgent-zone"
++        >
++          <div class="zone-header urgent-header">
++            <mat-icon>priority_high</mat-icon>
++            <span>Urgent &amp; Deadlines ({{ urgentOverflowTasks().length }})</span>
++            <span class="zone-subtext">Kept visible even when the queue is collapsed</span>
++          </div>
++          <task-list
++            [tasks]="urgentOverflowTasks()"
++            listId="PARENT"
++            listModelId="UNDONE"
++          ></task-list>
++        </div>
++      }
++
++      @if (queuedTasks().length > 0) {
++        <div
++          class="queue-veil"
++          data-testid="daily-focus-queue-veil"
++        >
++          <button
++            type="button"
++            class="queue-toggle-row"
++            data-testid="daily-focus-queue-toggle"
++            [attr.aria-expanded]="isQueueExpanded()"
++            (click)="toggleQueue()"
++          >
++            <mat-icon>{{ isQueueExpanded() ? 'expand_less' : 'expand_more' }}</mat-icon>
++            <span class="queue-label">
++              {{
++                isQueueExpanded()
++                  ? 'Hide ' + queuedTasks().length + ' queued tasks'
++                  : '+' + queuedTasks().length + ' queued for later today'
++              }}
++            </span>
++            <span class="queue-reassurance">Safe in Today · click to view</span>
++          </button>
++
++          @if (isQueueExpanded()) {
++            <div
++              class="queue-list"
++              data-testid="daily-focus-queue-list"
++            >
++              <task-list
++                [tasks]="queuedTasks()"
++                listId="PARENT"
++                listModelId="UNDONE"
++              ></task-list>
++            </div>
++          }
++        </div>
++      }
++    }
++  </section>
++}
+diff --git a/src/app/features/work-view/daily-focus-cap/daily-focus-cap.component.scss b/src/app/features/work-view/daily-focus-cap/daily-focus-cap.component.scss
+new file mode 100644
+index 0000000000000000000000000000000000000000..9fb81afccce913a2cfbf9517b091ae1bf872e007
+--- /dev/null
++++ b/src/app/features/work-view/daily-focus-cap/daily-focus-cap.component.scss
+@@ -0,0 +1,227 @@
++:host {
++  display: block;
++  margin-bottom: 12px;
++}
++
++.daily-focus-shell {
++  border: 1px solid var(--divider-color, rgba(128, 128, 128, 0.22));
++  border-radius: 12px;
++  background: var(--card-bg, rgba(128, 128, 128, 0.04));
++  padding: 10px 12px;
++}
++
++.focus-bar {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  justify-content: space-between;
++  gap: 8px;
++}
++
++.focus-bar-left {
++  display: flex;
++  align-items: center;
++  gap: 8px;
++}
++
++.focus-icon {
++  font-size: 18px;
++  width: 18px;
++  height: 18px;
++  color: var(--c-primary, #2962ff);
++}
++
++.focus-title {
++  font-size: 13px;
++  font-weight: 600;
++  letter-spacing: 0.01em;
++}
++
++.focus-progress-pill {
++  font-size: 12px;
++  font-weight: 500;
++  padding: 2px 8px;
++  border-radius: 999px;
++  background: rgba(41, 98, 255, 0.12);
++  color: var(--c-primary, #2962ff);
++}
++
++.focus-bar-actions {
++  display: flex;
++  align-items: center;
++  gap: 6px;
++}
++
++.focus-action-btn,
++.focus-toggle-btn {
++  height: 30px;
++  line-height: 28px;
++  font-size: 12px;
++}
++
++.focus-toggle-btn.is-on {
++  border-color: var(--c-primary, #2962ff);
++  color: var(--c-primary, #2962ff);
++}
++
++.focus-picker {
++  margin-top: 10px;
++  padding: 10px;
++  border-radius: 8px;
++  border: 1px solid var(--divider-color, rgba(128, 128, 128, 0.2));
++  background: var(--bg-slightly-lighter, rgba(128, 128, 128, 0.05));
++}
++
++.focus-picker-hint {
++  font-size: 12px;
++  opacity: 0.78;
++  margin-bottom: 8px;
++}
++
++.focus-picker-list {
++  display: flex;
++  flex-direction: column;
++  gap: 4px;
++}
++
++.picker-row {
++  display: flex;
++  align-items: center;
++  gap: 8px;
++  width: 100%;
++  text-align: left;
++  padding: 6px 8px;
++  border: 1px solid transparent;
++  border-radius: 6px;
++  background: transparent;
++  color: inherit;
++  cursor: pointer;
++  font-size: 13px;
++
++  &:hover:not(:disabled) {
++    background: rgba(128, 128, 128, 0.1);
++  }
++
++  &.is-pinned {
++    background: rgba(41, 98, 255, 0.09);
++    border-color: rgba(41, 98, 255, 0.25);
++  }
++
++  &:disabled {
++    opacity: 0.45;
++    cursor: not-allowed;
++  }
++}
++
++.picker-star {
++  font-size: 18px;
++  width: 18px;
++  height: 18px;
++  color: var(--c-primary, #2962ff);
++}
++
++.picker-task-title {
++  flex: 1;
++  min-width: 0;
++  overflow: hidden;
++  text-overflow: ellipsis;
++  white-space: nowrap;
++}
++
++.picker-urgent-badge {
++  font-size: 11px;
++  font-weight: 600;
++  padding: 1px 6px;
++  border-radius: 999px;
++  background: rgba(217, 119, 6, 0.16);
++  color: #b45309;
++}
++
++.focus-zone {
++  margin-top: 8px;
++}
++
++.focus-complete-banner,
++.focus-empty-banner {
++  display: flex;
++  align-items: center;
++  gap: 8px;
++  padding: 10px 12px;
++  border-radius: 8px;
++  font-size: 13px;
++  background: rgba(16, 185, 129, 0.1);
++}
++
++.focus-empty-banner {
++  background: rgba(128, 128, 128, 0.08);
++}
++
++.urgent-zone {
++  margin-top: 12px;
++  padding-top: 10px;
++  border-top: 1px dashed rgba(217, 119, 6, 0.35);
++}
++
++.zone-header {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  gap: 6px;
++  margin-bottom: 6px;
++  font-size: 12px;
++  font-weight: 600;
++}
++
++.urgent-header {
++  color: #b45309;
++
++  mat-icon {
++    font-size: 16px;
++    width: 16px;
++    height: 16px;
++  }
++}
++
++.zone-subtext {
++  font-weight: 400;
++  opacity: 0.78;
++}
++
++.queue-veil {
++  margin-top: 10px;
++  border-top: 1px solid var(--divider-color, rgba(128, 128, 128, 0.18));
++  padding-top: 8px;
++}
++
++.queue-toggle-row {
++  display: flex;
++  align-items: center;
++  gap: 6px;
++  width: 100%;
++  padding: 6px 8px;
++  border: 0;
++  border-radius: 8px;
++  background: rgba(128, 128, 128, 0.07);
++  color: inherit;
++  cursor: pointer;
++  font-size: 13px;
++  text-align: left;
++
++  &:hover {
++    background: rgba(128, 128, 128, 0.13);
++  }
++}
++
++.queue-label {
++  font-weight: 600;
++}
++
++.queue-reassurance {
++  margin-left: auto;
++  font-size: 11px;
++  opacity: 0.7;
++}
++
++.queue-list {
++  margin-top: 8px;
++}
+diff --git a/src/app/features/work-view/daily-focus-cap/daily-focus-cap.component.ts b/src/app/features/work-view/daily-focus-cap/daily-focus-cap.component.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..0576712857051d34a631dace782a7a1420d8636f
+--- /dev/null
++++ b/src/app/features/work-view/daily-focus-cap/daily-focus-cap.component.ts
+@@ -0,0 +1,228 @@
++import {
++  ChangeDetectionStrategy,
++  Component,
++  computed,
++  effect,
++  inject,
++  input,
++  output,
++  signal,
++} from '@angular/core';
++import { MatButton } from '@angular/material/button';
++import { MatIcon } from '@angular/material/icon';
++import { TaskWithSubTasks } from '../../tasks/task.model';
++import { TaskListComponent } from '../../tasks/task-list/task-list.component';
++import { DateService } from '../../../core/date/date.service';
++import { getDbDateStr } from '../../../util/get-db-date-str';
++
++interface PersistedFocusState {
++  enabled: boolean;
++  day: string;
++  pinnedIds: string[];
++  hasUserEditedPins: boolean;
++}
++
++const STORAGE_KEY = 'SP_MOD_DAILY_FOCUS_3_V1';
++const FOCUS_CAP = 3;
++
++const isUrgentPriority = (task: TaskWithSubTasks): boolean =>
++  task.priority === 3 || task.priority === 'high';
++
++const hasUrgentDeadline = (task: TaskWithSubTasks, todayStr: string): boolean => {
++  if (task.deadlineDay && task.deadlineDay <= todayStr) {
++    return true;
++  }
++  if (task.deadlineWithTime) {
++    return getDbDateStr(task.deadlineWithTime) <= todayStr;
++  }
++  return false;
++};
++
++const isUrgentTask = (task: TaskWithSubTasks, todayStr: string): boolean =>
++  isUrgentPriority(task) || hasUrgentDeadline(task, todayStr);
++
++const readStoredState = (todayStr: string): PersistedFocusState => {
++  try {
++    const raw = localStorage.getItem(STORAGE_KEY);
++    if (!raw) {
++      return { enabled: true, day: todayStr, pinnedIds: [], hasUserEditedPins: false };
++    }
++    const parsed = JSON.parse(raw) as Partial<PersistedFocusState>;
++    const sameDay = parsed.day === todayStr;
++    return {
++      enabled: typeof parsed.enabled === 'boolean' ? parsed.enabled : true,
++      day: todayStr,
++      pinnedIds:
++        sameDay && Array.isArray(parsed.pinnedIds)
++          ? parsed.pinnedIds.filter((id): id is string => typeof id === 'string')
++          : [],
++      hasUserEditedPins: sameDay ? !!parsed.hasUserEditedPins : false,
++    };
++  } catch {
++    return { enabled: true, day: todayStr, pinnedIds: [], hasUserEditedPins: false };
++  }
++};
++
++@Component({
++  selector: 'daily-focus-cap',
++  templateUrl: './daily-focus-cap.component.html',
++  styleUrls: ['./daily-focus-cap.component.scss'],
++  changeDetection: ChangeDetectionStrategy.OnPush,
++  imports: [MatButton, MatIcon, TaskListComponent],
++})
++export class DailyFocusCapComponent {
++  private readonly _dateService = inject(DateService);
++
++  readonly undoneTasks = input.required<TaskWithSubTasks[]>();
++  readonly doneTasks = input.required<TaskWithSubTasks[]>();
++  readonly todayStr = input<string>('');
++  readonly activeChange = output<boolean>();
++
++  private readonly _initialDay = this._dateService.todayStr();
++  private readonly _initial = readStoredState(this._initialDay);
++
++  readonly isEnabled = signal<boolean>(this._initial.enabled);
++  readonly pinnedIds = signal<string[]>(this._initial.pinnedIds);
++  readonly hasUserEditedPins = signal<boolean>(this._initial.hasUserEditedPins);
++  readonly isQueueExpanded = signal<boolean>(false);
++  readonly isPickerOpen = signal<boolean>(false);
++
++  readonly effectiveTodayStr = computed(
++    () => this.todayStr() || this._dateService.todayStr(),
++  );
++
++  readonly allTodayTasks = computed(() => [...this.undoneTasks(), ...this.doneTasks()]);
++
++  readonly effectivePinnedIds = computed(() => {
++    const validIds = new Set(this.allTodayTasks().map((t) => t.id));
++    const current = this.pinnedIds().filter((id) => validIds.has(id)).slice(0, FOCUS_CAP);
++    if (current.length > 0 || this.hasUserEditedPins()) {
++      return current;
++    }
++    const today = this.effectiveTodayStr();
++    const sorted = [...this.undoneTasks()].sort((a, b) => {
++      const aUrgent = isUrgentTask(a, today) ? 0 : 1;
++      const bUrgent = isUrgentTask(b, today) ? 0 : 1;
++      return aUrgent - bUrgent;
++    });
++    return sorted.slice(0, FOCUS_CAP).map((t) => t.id);
++  });
++
++  readonly pinnedIdSet = computed(() => new Set(this.effectivePinnedIds()));
++
++  readonly focusedUndoneTasks = computed(() => {
++    const pinned = this.pinnedIdSet();
++    return this.undoneTasks().filter((t) => pinned.has(t.id));
++  });
++
++  readonly focusedDoneCount = computed(() => {
++    const pinned = this.pinnedIdSet();
++    return this.doneTasks().filter((t) => pinned.has(t.id)).length;
++  });
++
++  readonly focusedTotalCount = computed(() => this.effectivePinnedIds().length);
++
++  readonly urgentOverflowTasks = computed(() => {
++    const pinned = this.pinnedIdSet();
++    const today = this.effectiveTodayStr();
++    return this.undoneTasks().filter(
++      (t) => !pinned.has(t.id) && isUrgentTask(t, today),
++    );
++  });
++
++  readonly queuedTasks = computed(() => {
++    const pinned = this.pinnedIdSet();
++    const today = this.effectiveTodayStr();
++    return this.undoneTasks().filter(
++      (t) => !pinned.has(t.id) && !isUrgentTask(t, today),
++    );
++  });
++
++  readonly shouldRender = computed(
++    () => this.undoneTasks().length > 0 || this.doneTasks().length > 0,
++  );
++
++  constructor() {
++    effect(() => {
++      if (this.hasUserEditedPins() || this.pinnedIds().length > 0) {
++        return;
++      }
++      const undone = this.undoneTasks();
++      if (undone.length === 0) {
++        return;
++      }
++      const today = this.effectiveTodayStr();
++      const sorted = [...undone].sort((a, b) => {
++        const aUrgent = isUrgentTask(a, today) ? 0 : 1;
++        const bUrgent = isUrgentTask(b, today) ? 0 : 1;
++        return aUrgent - bUrgent;
++      });
++      this.pinnedIds.set(sorted.slice(0, FOCUS_CAP).map((t) => t.id));
++    });
++
++    effect(() => {
++      const active = this.isEnabled() && this.shouldRender();
++      this.activeChange.emit(active);
++    });
++
++    effect(() => {
++      const state: PersistedFocusState = {
++        enabled: this.isEnabled(),
++        day: this.effectiveTodayStr(),
++        pinnedIds: this.pinnedIds(),
++        hasUserEditedPins: this.hasUserEditedPins(),
++      };
++      try {
++        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
++      } catch {
++        // Ignore storage errors in restricted contexts.
++      }
++    });
++  }
++
++  toggleEnabled(): void {
++    this.isEnabled.update((v) => !v);
++    if (!this.isEnabled()) {
++      this.isPickerOpen.set(false);
++    }
++  }
++
++  toggleQueue(): void {
++    this.isQueueExpanded.update((v) => !v);
++  }
++
++  togglePicker(): void {
++    this.isPickerOpen.update((v) => !v);
++  }
++
++  togglePin(taskId: string): void {
++    const current = this.effectivePinnedIds();
++    this.hasUserEditedPins.set(true);
++    if (current.includes(taskId)) {
++      this.pinnedIds.set(current.filter((id) => id !== taskId));
++      return;
++    }
++    if (current.length >= FOCUS_CAP) {
++      return;
++    }
++    this.pinnedIds.set([...current, taskId]);
++  }
++
++  isPinned(taskId: string): boolean {
++    return this.pinnedIdSet().has(taskId);
++  }
++
++  urgentReason(task: TaskWithSubTasks): string | null {
++    const today = this.effectiveTodayStr();
++    const deadline = hasUrgentDeadline(task, today);
++    const high = isUrgentPriority(task);
++    if (deadline && high) return 'Deadline + High';
++    if (deadline) return 'Deadline';
++    if (high) return 'High priority';
++    return null;
++  }
++
++  canPinMore(): boolean {
++    return this.effectivePinnedIds().length < FOCUS_CAP;
++  }
++}
+diff --git a/src/app/features/work-view/work-view.component.html b/src/app/features/work-view/work-view.component.html
+index 1ad6b136d77f6f4fb6ca6efecfeaa8a958d23a0c..7af1f0033b0906a3260d3d55a4e2b8a96ff89757 100644
+--- a/src/app/features/work-view/work-view.component.html
++++ b/src/app/features/work-view/work-view.component.html
+@@ -417,12 +417,22 @@
+                 }
+               </div>
+             } @else {
+-              <task-list
+-                class="tour-undoneList"
+-                [tasks]="customized.list"
+-                listId="PARENT"
+-                listModelId="UNDONE"
+-              ></task-list>
++              @if (isOnTodayList() && !teamOverview()) {
++                <daily-focus-cap
++                  [undoneTasks]="customized.list"
++                  [doneTasks]="doneTasks()"
++                  [todayStr]="todayStr()"
++                  (activeChange)="dailyFocusActive.set($event)"
++                ></daily-focus-cap>
++              }
++              @if (!isOnTodayList() || teamOverview() || !dailyFocusActive()) {
++                <task-list
++                  class="tour-undoneList"
++                  [tasks]="customized.list"
++                  listId="PARENT"
++                  listModelId="UNDONE"
++                ></task-list>
++              }
+             }
+           }
+ 
+diff --git a/src/app/features/work-view/work-view.component.ts b/src/app/features/work-view/work-view.component.ts
+index 8c9f2923dc6a6d160ac7ab64e0d52e2276939c30..5a1a2266e0fb182a092863be211b7286c834cbf5 100644
+--- a/src/app/features/work-view/work-view.component.ts
++++ b/src/app/features/work-view/work-view.component.ts
+@@ -1,3 +1,4 @@
++import { DailyFocusCapComponent } from './daily-focus-cap/daily-focus-cap.component';
+ import {
+   ChangeDetectionStrategy,
+   ChangeDetectorRef,
+@@ -160,6 +161,7 @@ const INITIAL_CUSTOMIZED_UNDONE_TASKS: CustomizedUndoneTasks = { list: [] };
+   ],
+   changeDetection: ChangeDetectionStrategy.OnPush,
+   imports: [
++    DailyFocusCapComponent,
+     CdkDropListGroup,
+     CdkDropList,
+     CdkDrag,
+@@ -372,6 +374,7 @@ export class WorkViewComponent implements OnInit, OnChanges, OnDestroy {
+   });
+   selectedTaskId = this.taskService.selectedTaskId;
+   isOnTodayList = toSignal(this.workContextService.isTodayList$, { initialValue: false });
++  dailyFocusActive = signal(false);
+   isDoneHidden = signal(!!localStorage.getItem(LS.DONE_TASKS_HIDDEN));
+   // Projected content is built even while its collapsible is closed, so the Done
+   // list is created on first expand only; it is kept afterwards so collapsing

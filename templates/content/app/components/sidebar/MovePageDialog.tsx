@@ -353,6 +353,9 @@ export function MovePageDialog({
   const [pendingParentId, setPendingParentId] = useState<
     string | null | undefined
   >(undefined);
+  const [lastTitle, setLastTitle] = useState(page?.title ?? "");
+  if (page && page.title !== lastTitle) setLastTitle(page.title);
+
   useEffect(() => {
     const timeout = window.setTimeout(() => setQuery(search.trim()), 150);
     return () => window.clearTimeout(timeout);
@@ -396,7 +399,7 @@ export function MovePageDialog({
       >
         <div className="flex min-w-0 items-center gap-2 px-4 pt-4 pb-2 pe-12">
           <DialogTitle className="min-w-0 truncate text-sm font-medium">
-            {t("sidebar.movePageTo", { title: page?.title ?? "" })}
+            {t("sidebar.movePageTo", { title: lastTitle })}
           </DialogTitle>
           {spaces.length > 1 && !confirming ? (
             <DropdownMenu>

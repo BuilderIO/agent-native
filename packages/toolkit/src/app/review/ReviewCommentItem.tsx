@@ -215,7 +215,11 @@ export function formatReviewCommentRelativeTime(
   });
 }
 
-function ReviewCommentAttachmentStrip({ comment }: { comment: ReviewComment }) {
+export function ReviewCommentAttachmentStrip({
+  comment,
+}: {
+  comment: Pick<ReviewComment, "metadata">;
+}) {
   const attachments = reviewCommentImages(comment);
   if (!attachments.length) return null;
   return (

@@ -360,7 +360,8 @@ import {
   isAllowedUploadMimeType,
 } from "./h3-helpers.js";
 import { handleIdentitySso } from "./identity-sso.js";
-import { isDirectLoopbackRequest, isLoopbackRequest } from "./loopback.js";
+import { isLocalDevLoopbackRequest } from "./local-dev-identity.js";
+import { isDirectLoopbackRequest } from "./loopback.js";
 import { createOpenRouteHandler } from "./open-route.js";
 import {
   PERSONAL_PROVIDER_KEYS_RESTRICTED_ERROR_CODE,
@@ -372,6 +373,12 @@ import {
   validateSseMaxDurationMs,
 } from "./poll-events.js";
 import { createPollHandler } from "./poll.js";
+import {
+  everyRequest,
+  privilegedRequestRefusal,
+  privilegedRouteHandler,
+  privilegedSessionRefusal,
+} from "./privileged-operation.js";
 import {
   isHostedRealtimeTransport,
   realtimeRegistrationUnavailable,
@@ -397,6 +404,7 @@ import {
   type ScopedKeySaveRequestScope,
 } from "./scoped-key-storage.js";
 import { createSpeakHandler } from "./speak.js";
+import { withoutSharedCacheWhenCookiesStaged } from "./staged-cookie-cache-guard.js";
 import { shouldDisableInProcessSweeps } from "./sweep-runtime.js";
 import { createTranscribeVoiceHandler } from "./transcribe-voice.js";
 import { mountUiActionCapabilityRoute } from "./ui-action-capability.js";
@@ -1385,6 +1393,8 @@ const BUILDER_WAITLIST_USE_CASES = new Set([
 ]);
 const BUILDER_WAITLIST_USE_CASE_GROUPS = new Map([
   ["design_make_real_waitlist", "design_publish_app"],
+  ["design_more_apps_waitlist", "design_publish_app"],
+  ["design_more_credits_waitlist", "design_publish_app"],
   ["design_system_workflows_waitlist", "design_publish_app"],
   ["design_system_waitlist", "design_publish_app"],
 ]);
@@ -3546,7 +3556,10 @@ export function createCoreRoutesPlugin(
       );
       getH3App(nitroApp).use(
         `${P}/agent-engine/chatgpt-subscription/start`,
-        createChatGPTSubscriptionOAuthStartHandler(),
+        privilegedRouteHandler(
+          createChatGPTSubscriptionOAuthStartHandler(),
+          everyRequest,
+        ),
       );
       getH3App(nitroApp).use(
         CHATGPT_SUBSCRIPTION_CALLBACK_PATH,
@@ -3584,6 +3597,7 @@ export function createCoreRoutesPlugin(
           )) {
             setResponseHeader(event, name, value);
           }
+          withoutSharedCacheWhenCookiesStaged(event, event.res.headers);
           return EMPTY_SPECULATION_RULES;
         }),
       );
@@ -4068,7 +4082,10 @@ export function createCoreRoutesPlugin(
       for (const provider of WORKSPACE_PROVIDER_OAUTH_PROVIDERS) {
         getH3App(nitroApp).use(
           `${P}/connections/oauth/${provider}/start`,
-          createWorkspaceProviderOAuthHandler(provider, "start"),
+          privilegedRouteHandler(
+            createWorkspaceProviderOAuthHandler(provider, "start"),
+            everyRequest,
+          ),
         );
         getH3App(nitroApp).use(
           `${P}/connections/oauth/${provider}/callback`,
@@ -4919,6 +4936,23 @@ export function createCoreRoutesPlugin(
               },
             );
           }
+          const privilegedRefusal = privilegedRequestRefusal(event, ownerEmail);
+          if (privilegedRefusal) {
+            setResponseHeader(
+              event,
+              "Content-Type",
+              "text/html; charset=utf-8",
+            );
+            return createBuilderBrowserCallbackErrorPage(
+              "Sign in to use Builder.io.",
+              {
+                title: "Sign in required",
+                body: privilegedRefusal.error,
+                parentOrigin: getBuilderBrowserOriginForEvent(event),
+                ...(connectAttemptId ? { attemptId: connectAttemptId } : {}),
+              },
+            );
+          }
 
           const connectToken = requestUrl.searchParams.get(
             BUILDER_CONNECT_PARAM,
@@ -5232,8 +5266,10 @@ export function createCoreRoutesPlugin(
 
       getH3App(nitroApp).use(
         `${P}/builder/provision`,
-        createBuilderProvisionHandler((event) =>
-          resolveBuilderOwnerContext(event),
+        privilegedRouteHandler(
+          createBuilderProvisionHandler((event) =>
+            resolveBuilderOwnerContext(event),
+          ),
         ),
       );
 
@@ -6067,6 +6103,8 @@ export function createCoreRoutesPlugin(
             setResponseStatus(event, 405);
             return { error: "Method not allowed" };
           }
+          const privilegedRefusal = await privilegedSessionRefusal(event);
+          if (privilegedRefusal) return privilegedRefusal;
           if (!isSameOriginRequest(event)) {
             setResponseStatus(event, 403);
             return { error: "Cross-origin request rejected" };
@@ -6455,7 +6493,7 @@ export function createCoreRoutesPlugin(
                     orgId,
                     ...(authUserId ? { authUserId } : {}),
                     ...(orgScope ? { orgScope } : {}),
-                    isLoopbackRequest: isLoopbackRequest(event),
+                    isLoopbackRequest: isLocalDevLoopbackRequest(event),
                     isDirectLoopbackRequest: directLoopbackRequest,
                     ...(requestOrigin ? { requestOrigin } : {}),
                   },
@@ -6885,7 +6923,9 @@ export function createCoreRoutesPlugin(
 
       // ─── Ad-hoc secrets (user-created keys) ────────────────────────────
       // Must mount before the generic /secrets handler to avoid shadowing.
-      const adHocSecretHandler = createAdHocSecretHandler();
+      const adHocSecretHandler = privilegedRouteHandler(
+        createAdHocSecretHandler(),
+      );
       getH3App(nitroApp).use(`${P}/secrets/adhoc`, adHocSecretHandler);
 
       // ─── Secrets registry ────────────────────────────────────────────
@@ -6894,8 +6934,12 @@ export function createCoreRoutesPlugin(
       // DELETE /_agent-native/secrets/:key         — remove a secret value
       // POST   /_agent-native/secrets/:key/test    — re-run the validator
       const listSecretsHandler = createListSecretsHandler();
-      const writeSecretHandler = createWriteSecretHandler();
-      const testSecretHandler = createTestSecretHandler();
+      const writeSecretHandler = privilegedRouteHandler(
+        createWriteSecretHandler(),
+      );
+      const testSecretHandler = privilegedRouteHandler(
+        createTestSecretHandler(),
+      );
 
       getH3App(nitroApp).use(
         `${P}/secrets`,

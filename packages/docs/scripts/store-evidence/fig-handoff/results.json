@@ -1,0 +1,286 @@
+{
+  "date": "2026-12-20",
+  "machine": "Apple M4 Max",
+  "web": {
+    "browser": "Chromium Headless Shell 159.0.8154.6",
+    "viewport": [1440, 970],
+    "figcraft": {
+      "version": "0.20.0",
+      "workspace": "f06c27840905765f90093251a72b0d800afb3be3",
+      "wasmSha256": "66896b73fdce67a1b9f9080322019ac49cb2c14925e7b81f42c0ed2a71e8767e"
+    },
+    "openpencil": {
+      "version": "0.18.0",
+      "entry": "https://app.openpencil.dev/assets/main-Bz6xafvU.js",
+      "entrySha256": "617b7ccf13ba8d075eec125716952ae289cabf64a121772d8ba1d73b43152cc0"
+    },
+    "fixture": "open-pencil-gold-preview",
+    "sha256": "8e54efe5f1e11a1bf3cce669a4de8e3fa42047f4325472da2d8cd3b152c2da33",
+    "edits": [
+      "Preline UI Figma - crafted with Tailwind CSS styles",
+      "Preline UI  /  Winter collection 2026",
+      "Preline UI  /  Spring collection 2027"
+    ],
+    "handoffs": [
+      {
+        "writer": "FigCraft",
+        "reader": "FigCraft",
+        "subtitleRetained": true,
+        "secondEditVerified": true,
+        "otherTextMatches": false,
+        "nodeTypeCountsMatch": false,
+        "textNodesBefore": 178,
+        "textNodesAfter": 8,
+        "instancesBefore": 256,
+        "instancesAfter": 0
+      },
+      {
+        "writer": "FigCraft",
+        "reader": "OpenPencil",
+        "subtitleRetained": true,
+        "secondEditVerified": true,
+        "otherTextMatches": false,
+        "nodeTypeCountsMatch": false,
+        "textNodesBefore": 417,
+        "textNodesAfter": 22,
+        "instancesBefore": 614,
+        "instancesAfter": 0
+      },
+      {
+        "writer": "OpenPencil",
+        "reader": "FigCraft",
+        "subtitleRetained": true,
+        "secondEditVerified": true,
+        "otherTextMatches": true,
+        "nodeTypeCountsMatch": true,
+        "textNodesBefore": 178,
+        "textNodesAfter": 178,
+        "instancesBefore": 256,
+        "instancesAfter": 256
+      },
+      {
+        "writer": "OpenPencil",
+        "reader": "OpenPencil",
+        "subtitleRetained": true,
+        "secondEditVerified": true,
+        "otherTextMatches": true,
+        "nodeTypeCountsMatch": true,
+        "textNodesBefore": 417,
+        "textNodesAfter": 417,
+        "instancesBefore": 614,
+        "instancesAfter": 614
+      }
+    ],
+    "figcraftControls": [
+      {
+        "edit": false,
+        "format": "fig",
+        "layersOpened": 2334,
+        "layersReopened": 57,
+        "imagesOpened": 3,
+        "imagesReopened": 0,
+        "subtitlePreserved": true,
+        "textSetPreserved": false
+      },
+      {
+        "edit": true,
+        "format": "figcraft",
+        "layersOpened": 2334,
+        "layersReopened": 2334,
+        "imagesOpened": 3,
+        "imagesReopened": 3,
+        "subtitlePreserved": true,
+        "textSetPreserved": true
+      },
+      {
+        "edit": true,
+        "format": "fig",
+        "layersOpened": 2334,
+        "layersReopened": 57,
+        "imagesOpened": 3,
+        "imagesReopened": 0,
+        "subtitlePreserved": true,
+        "textSetPreserved": false
+      }
+    ]
+  },
+  "cli": {
+    "figcraft": "0.21.0",
+    "fixtures": 25,
+    "figCountsMatch": 22,
+    "figcraftCountsMatch": 25,
+    "strictFigRejected": 3,
+    "figExceptions": [
+      {
+        "id": "open-pencil-gold-preview",
+        "warning": "instances of components that aren't in the file were written as frames",
+        "changed": {
+          "autoLayouts": {
+            "a": 842,
+            "b": 24
+          },
+          "effects": {
+            "a": 67,
+            "b": 5
+          },
+          "exportSettings": {
+            "a": 33,
+            "b": 5
+          },
+          "fills": {
+            "a": 1461,
+            "b": 33
+          },
+          "images": {
+            "a": 3,
+            "b": 0
+          },
+          "layers": {
+            "a": 2336,
+            "b": 58
+          },
+          "layers.COMPONENT": {
+            "a": 63,
+            "b": 0
+          },
+          "layers.COMPONENT_SET": {
+            "a": 10,
+            "b": 0
+          },
+          "layers.ELLIPSE": {
+            "a": 14,
+            "b": 7
+          },
+          "layers.FRAME": {
+            "a": 460,
+            "b": 28
+          },
+          "layers.GROUP": {
+            "a": 25,
+            "b": 5
+          },
+          "layers.INSTANCE": {
+            "a": 614,
+            "b": 0
+          },
+          "layers.PAGE": {
+            "a": 2,
+            "b": 1
+          },
+          "layers.POLYGON": {
+            "a": 23,
+            "b": 0
+          },
+          "layers.RECTANGLE": {
+            "a": 157,
+            "b": 2
+          },
+          "layers.TEXT": {
+            "a": 403,
+            "b": 8
+          },
+          "layers.VECTOR": {
+            "a": 565,
+            "b": 7
+          },
+          "strokes": {
+            "a": 504,
+            "b": 8
+          },
+          "styleLinks": {
+            "a": 450,
+            "b": 8
+          },
+          "variableBindings": {
+            "a": 3190,
+            "b": 34
+          }
+        }
+      },
+      {
+        "id": "open-pencil-slots",
+        "warning": "instance layers that don't come from their main component were left out",
+        "changed": {
+          "autoLayouts": {
+            "a": 43,
+            "b": 35
+          },
+          "fills": {
+            "a": 95,
+            "b": 77
+          },
+          "layers": {
+            "a": 98,
+            "b": 80
+          },
+          "layers.FRAME": {
+            "a": 18,
+            "b": 17
+          },
+          "layers.INSTANCE": {
+            "a": 23,
+            "b": 16
+          },
+          "layers.RECTANGLE": {
+            "a": 8,
+            "b": 7
+          },
+          "layers.TEXT": {
+            "a": 38,
+            "b": 29
+          }
+        }
+      },
+      {
+        "id": "openfig-cli-medium-complex",
+        "warning": "instances of components that aren't in the file were written as frames",
+        "changed": {
+          "effects": {
+            "a": 70,
+            "b": 1
+          },
+          "fills": {
+            "a": 270,
+            "b": 37
+          },
+          "layers": {
+            "a": 389,
+            "b": 49
+          },
+          "layers.BOOLEAN_OPERATION": {
+            "a": 42,
+            "b": 4
+          },
+          "layers.COMPONENT": {
+            "a": 18,
+            "b": 0
+          },
+          "layers.FRAME": {
+            "a": 11,
+            "b": 13
+          },
+          "layers.GROUP": {
+            "a": 3,
+            "b": 1
+          },
+          "layers.INSTANCE": {
+            "a": 33,
+            "b": 0
+          },
+          "layers.PAGE": {
+            "a": 4,
+            "b": 3
+          },
+          "layers.VECTOR": {
+            "a": 261,
+            "b": 11
+          },
+          "strokes": {
+            "a": 37,
+            "b": 1
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "oc": {
+    "release": "https://github.com/anomalyco/opencode/releases/tag/v2.6.6",
+    "version": "v2.6.6",
+    "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.6/opencode-darwin-arm64.zip",
+    "archiveBytes": 114364389,
+    "sha256": "bb743972e90a818371c432e7076646b7fb2872b94c8b3ebd31717de4c636253d",
+    "unpackedBytes": 235042336,
+    "files": 1
+  },
+  "tc": {
+    "release": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.17",
+    "version": "v0.1.17",
+    "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17/t3-0.1.17-darwin-arm64.tar.gz",
+    "archiveBytes": 164344577,
+    "sha256": "602fd5e77515e30f04c9f1b08b7e2ea6f4a1cd8a32b4f375d0d669dd030f8cec",
+    "unpackedBytes": 457172790,
+    "files": 4389
+  }
+}

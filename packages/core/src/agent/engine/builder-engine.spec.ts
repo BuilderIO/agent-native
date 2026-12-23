@@ -2539,6 +2539,43 @@ describe("createBuilderEngine", () => {
     expect(stop?.error).toContain("45s");
   });
 
+  it.each<[string, () => void]>([
+    ["Cloud Run", () => vi.stubEnv("K_SERVICE", "analytics-api")],
+    ["Fly", () => vi.stubEnv("FLY_APP_NAME", "analytics")],
+    ["Render", () => vi.stubEnv("RENDER", "true")],
+  ])(
+    "does not cut a slow first response at 45s on a streaming host (%s)",
+    async (_host, markHost) => {
+      markHost();
+      vi.useFakeTimers();
+      const fetchSpy = vi.fn(
+        (_url: string, init?: RequestInit) =>
+          new Promise<Response>((_resolve, reject) => {
+            init?.signal?.addEventListener("abort", () => {
+              reject(init.signal?.reason ?? new Error("aborted"));
+            });
+          }),
+      );
+      vi.stubGlobal("fetch", fetchSpy);
+
+      const engine = createBuilderEngine();
+      const eventsPromise = collectEvents(engine.stream(BASE_OPTS));
+      let settledEarly = false;
+      void eventsPromise.then(() => {
+        settledEarly = true;
+      });
+      await vi.advanceTimersByTimeAsync(60_000);
+      expect(settledEarly).toBe(false);
+
+      await vi.advanceTimersByTimeAsync(60_000);
+      const events = await eventsPromise;
+
+      const stop = events.find((e) => e.type === "stop");
+      expect(stop?.errorCode).toBe("builder_gateway_timeout");
+      expect(stop?.error).toContain("120s");
+    },
+  );
+
   it("does not let heartbeat frames extend the first-event deadline past 120s", async () => {
     vi.useFakeTimers();
     const fetchSpy = vi.fn(() => {

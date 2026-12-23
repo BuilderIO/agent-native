@@ -49,6 +49,7 @@ export default {
     planPro: "Pro",
     planEnterprise: "Enterprise",
     workspacePlan: "Workspace plan: {{plan}}. Manage plan",
+    organizations: "Organizations",
     inviteCardTitle: "Add members to your team",
     inviteCardDescription: "Invite teammates to design together.",
     dismissInviteCard: "Dismiss invite card",
@@ -64,11 +65,10 @@ export default {
     loadError: "Couldn't load your checklist",
     retry: "Retry",
     steps: {
-      createDesign: "Create your first design",
-      useRealData: "Use your real data",
+      buildApp: "Build your first app",
+      makeEdits: "Make your first edits",
       shareFeedback: "Share for feedback",
       inviteTeammate: "Invite a teammate",
-      saveTemplate: "Save a design as a template",
     },
   },
   settings: {
@@ -152,6 +152,7 @@ export default {
     },
   },
   common: {
+    cancel: "Cancel",
     loading: "Loading...",
     genericError: "Something went wrong",
     notifications: "Notifications",
@@ -1008,10 +1009,23 @@ export default {
     },
   },
   anStudioLimit: {
-    daily: "You've used today's credits. They reset at {{time}}.",
-    monthly:
-      "Your workspace has used this month's credits. They reset at {{time}}.",
-    apps: "You've reached the limit of {{count}} apps. Delete one to create another.",
+    daily: "You're out of credits until {{time}}",
+    monthly: "Your workspace is out of credits until {{time}}",
+    apps: "You've reached the {{count}}-app limit",
+    creditsBody:
+      "The agent needs credits to build or update apps. You can keep editing your designs by hand. Your prompt is still in the box.",
+    creditsBodyJoined:
+      "The agent needs credits to build or update apps. You can keep editing your designs by hand. Your prompt is still in the box. We've noted your earlier waitlist request.",
+    appsBody:
+      "Delete an app you no longer need to make room, or join the waitlist for more apps. Your prompt is still in the box.",
+    appsBodyJoined:
+      "Delete an app you no longer need to make room. Your prompt is still in the box. We've noted your earlier waitlist request.",
+    joinWaitlist: "Join waitlist",
+    ok: "OK",
+    done: "Done",
+    close: "Close",
+    joinedTitle: "You're on the waitlist",
+    joinFailed: "Couldn't join the waitlist. Try again.",
     deleteApp: "Delete an old app",
   },
   appRuns: {
@@ -1213,6 +1227,7 @@ export default {
       hideFilePanel: "Hide file panel",
       showFilePanel: "Show file panel",
       switchPage: "Switch page",
+      newPage: "New page",
     },
     responsiveInteract: {
       deviceCustom: "Custom · {{width}}×{{height}}",
@@ -1305,20 +1320,15 @@ export default {
       tooLarge:
         "This page is too large to capture. Try What's on screen or Pick a part.",
       nothingPicked: "Pick a part of the page first.",
+      liveMenu: {
+        selectForAgent: "Select for agent",
+        comment: "Comment",
+        copyToDesign: "Copy to design",
+      },
       unreadable: "Couldn't read the page to capture it.",
       failed: "Couldn't capture to the canvas.",
-      refreshed: "Refreshed {{name}} from the app",
-      refreshedBuild:
-        "Refreshed {{name}}: {{landed}} landed, {{missed}} missed",
-      pending: "{{count}} pending",
-      pendingHint:
-        "Edits on this frame that aren't in the code yet. Build them from the Build menu.",
-      codeChanged: "Code changed",
-      codeChangedHint:
-        "An agent changed this frame's code. Open the app at this page, then choose Refresh in Capture.",
-      statusUnknown: "Status unknown",
-      statusUnknownHint: "Couldn't check whether this frame's code changed.",
-      origin: "Captured from",
+      notInPreview: "Not in preview",
+      notInPreviewAtWidth: "Not in preview at this width",
       originWidth: "{{width}} px wide",
       askAgent: "Ask the agent",
       openInInteract: "Open in Interact",
@@ -1658,37 +1668,42 @@ export default {
       binary: "Binary file",
       select: "Select a file",
     },
+    liveFrame: {
+      badge: "Live: the running app",
+      building: "Building",
+      locked: "This is the live app. It can't be edited.",
+      makeCopy: "Make a copy",
+      inspectorTitle: "Live · {{route}}",
+      inspectorBody:
+        "The running app. It updates whenever the app changes. Click through it in Interact; it can't be edited.",
+      built: "Built {{name}} into {{route}}",
+      copyOf: "Copy of {{route}}",
+      made: "Made",
+      differs: "Differs from live",
+      leftOut: "Left out: no source location",
+      frames_one: "{{count}} frame",
+      frames_other: "{{count}} frames",
+    },
+    buildChip: {
+      placeholder: "Ask or change selection…",
+      note: "Add a note (optional)",
+      label: "Build {{name}} · {{detail}}",
+      places_one: "{{count}} place",
+      places_other: "{{count}} places",
+      overlap: "Both change {{route}}. The agent will combine them.",
+      stale:
+        "This copy is based on {{route}} from {{time}}. The app has changed since.",
+      buildOnLatest: "Build on latest",
+      refreshFirst: "Refresh copy first",
+      send: "Send",
+      remove: "Remove",
+    },
     build: {
-      trigger: "Build",
-      dismiss: "Dismiss change",
-      text: "Text",
-      loadError: "Couldn't load your changes",
-      truncated: "Only the first 50 frames are checked for changes",
-      cannotDismiss: "This change can't be dismissed here",
-      added: "Added",
-      removed: "Removed",
       copies: "Build changes all {{count}} copies",
       justThisOne: "Just this one",
       justThisOneFailed: "Couldn't change this setting",
-      run: "Build changes",
-      finished: "Build finished",
-      result:
-        "{{landed}} landed, {{missed}} missed, {{waiting}} waiting for refresh",
-      files: "Changed files: {{files}}",
-      filesUnknown: "Which files changed isn't known",
-      statusLanded: "Landed",
-      statusMissed: "Missed",
-      statusSent: "Waiting for refresh",
-      statusFailed: "Not applied",
-      switchTitle: "Leave with unbuilt changes?",
-      switchDescription: "Changes not in the app's code yet: {{count}}.",
-      stay: "Stay",
-      discard: "Discard",
-      textFromData: "This text comes from data. Ask the agent to change it.",
-      askAgent: "Ask agent",
-      turnTitle: "Build your changes before asking the agent?",
-      turnDescription: "Changes not in the app's code yet: {{count}}.",
-      cancel: "Cancel",
+      textFromData:
+        "This text comes from data. Build will change it where that data is defined.",
     },
     signUpToSave: "Sign up",
     signUpToSaveDescription:
@@ -1729,6 +1744,10 @@ export default {
       askAgent: "Ask agent",
       more: "More tools",
       options: "{{tool}} options",
+    },
+    orgAutoSwitch: {
+      switched: "Switched to {{org}}",
+      failed: "Could not switch organization",
     },
     toolHint: {
       done: "Done",
@@ -2388,6 +2407,8 @@ export default {
     copyAgentPrompt: "Copy agent prompt",
   },
   layersPanel: {
+    stressText: "Stress text",
+    checkTapZones: "Check tap zones",
     title: "Layers",
     screens: "Frames",
     pages: "Pages",
@@ -2538,6 +2559,9 @@ export default {
     decideDescription: "Use judgment and keep moving.",
   },
   promptDialog: {
+    experiment: "Diverge",
+    experimentHint:
+      "Explore bolder layouts and interactions while keeping your brief intact.",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets image picker",
     loadingAssetsPicker: "Loading Assets picker",
@@ -2896,6 +2920,8 @@ export default {
     openingDesign: "Opening design...",
     skipToEditor: "Skip to editor",
     failedToCreateDesign: "Failed to create design",
+    anStudioFlagUnavailable:
+      "Could not load design settings. Try again in a moment.",
     describeBuild: "Describe what you want to build...",
     selected: "{{count}} selected",
     clearVisibleSelection: "Clear visible selection",
@@ -3327,10 +3353,14 @@ export default {
   fusionApp: {
     banner: {
       starting: "Starting your app…",
-      building: "Building your app…",
       buildFailed: "Couldn't build your app",
-      firstPromptChat: "The app is up. Have Builder build it.",
       retry: "Retry",
+    },
+    setup: {
+      title: "Getting your app configured",
+      project: "Setting up your project",
+      install: "Installing what it needs",
+      start: "Starting your app",
     },
     menu: {
       previewOrPublish: "Preview or publish app",
