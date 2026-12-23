@@ -131,7 +131,7 @@ export const indesignAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/indesign/booklet-window-designcraft.webp",
           alt: "A spread from an electronics booklet open in DesignCraft, with pages and layers on the right",
           caption:
-            "DesignCraft opened this 28-page InDesign booklet with its pictures and layers. **The last line on the left page no longer fits**, so it's hidden.",
+            "Two facing pages of a booklet in DesignCraft. **The Pages and Layers panels are on the right.**",
           credit: {
             text: "Booklet: Connected Interaction Kit, TU Delft",
             href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
@@ -142,16 +142,6 @@ export const indesignAlternatives: AlternativesGuide = {
           alt: "A paragraph selected in DesignCraft with its style, font and size on the right",
           caption:
             "Click into a paragraph in DesignCraft and **its style and font appear on the right**, ready to change.",
-          credit: {
-            text: "Booklet: Connected Interaction Kit, TU Delft",
-            href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
-          },
-        },
-        {
-          src: "/store-preview/guides/indesign/booklet-stories-designcraft.webp",
-          alt: "Two illustrated pages of the booklet in DesignCraft",
-          caption:
-            "The drawings and columns are in place in DesignCraft. **The pink blocks behind them aren't in the original**, and the line under the heading is missing.",
           credit: {
             text: "Booklet: Connected Interaction Kit, TU Delft",
             href: "https://github.com/id-studiolab/Connected-Interaction-Kit",

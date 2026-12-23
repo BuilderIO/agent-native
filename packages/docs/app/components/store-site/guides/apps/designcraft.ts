@@ -39,7 +39,7 @@ export const designcraft: AppGuide = {
       src: "/store-preview/guides/indesign/booklet-window-designcraft.webp",
       alt: "A booklet spread open in DesignCraft with pages and layers on the right",
       caption:
-        "An InDesign booklet in DesignCraft. You can edit all of it, but the line under the heading is gone and the text has shifted.",
+        "Two facing pages of a booklet in DesignCraft, with the Pages and Layers panels on the right.",
       credit: {
         text: "Booklet: Connected Interaction Kit, TU Delft",
         href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
@@ -49,7 +49,7 @@ export const designcraft: AppGuide = {
       src: "/store-preview/guides/indesign/text-designcraft.webp",
       alt: "A paragraph selected in DesignCraft, with its style, font and size on the right",
       caption:
-        "Select some text in DesignCraft and its style, font and spacing appear on the right, much as in InDesign. The pink shadows aren't in InDesign's PDF of this page.",
+        "Select some text in DesignCraft and its style, font and spacing appear on the right, much as in InDesign.",
       credit: {
         text: "Booklet: Connected Interaction Kit, TU Delft",
         href: "https://github.com/id-studiolab/Connected-Interaction-Kit",

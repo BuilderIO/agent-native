@@ -24,7 +24,8 @@ export const vectorcraft: AppGuide = {
     {
       src: "/store-preview/guides/illustrator/denali-map-window-vectorcraft.webp",
       alt: "A map of the Denali visitor area open in VectorCraft",
-      caption: "VectorCraft opened this map straight from its .ai file.",
+      caption:
+        "A park map in VectorCraft, with tools on the left and properties on the right.",
       width: 2200,
       height: 1375,
       credit: {
@@ -36,7 +37,7 @@ export const vectorcraft: AppGuide = {
       src: "/store-preview/guides/illustrator/zion-map-vectorcraft.webp",
       alt: "A shaded relief map of Zion National Park open in VectorCraft",
       caption:
-        "This Zion map opened in VectorCraft with its shaded mountains, roads and labels.",
+        "A map of Zion National Park in VectorCraft, with shaded mountains, roads and labels.",
       width: 2200,
       height: 1375,
       credit: {
@@ -47,8 +48,7 @@ export const vectorcraft: AppGuide = {
     {
       src: "/store-preview/guides/illustrator/layers-vectorcraft.webp",
       alt: "The Denali map in VectorCraft with 24 named layers listed on the right",
-      caption:
-        "Every one of the map's 24 named layers is there in VectorCraft.",
+      caption: "VectorCraft lists the map's layers by name on the right.",
       width: 2200,
       height: 1375,
       credit: {

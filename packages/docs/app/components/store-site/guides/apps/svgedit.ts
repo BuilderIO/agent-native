@@ -46,7 +46,7 @@ export const svgedit: AppGuide = {
       src: "/store-preview/guides/illustrator/denali-map-window-svgedit.webp",
       alt: "A map of the Denali visitor area open in SVG-Edit",
       caption:
-        "SVG-Edit can't open the Illustrator original, so this is an SVG copy that VectorCraft made.",
+        "A park map in SVG-Edit, with tools down the left and colors along the bottom.",
       width: 2200,
       height: 1375,
       credit: {
@@ -70,7 +70,7 @@ export const svgedit: AppGuide = {
       src: "/store-preview/guides/illustrator/layers-svgedit.webp",
       alt: "SVG-Edit's Layers panel open beside the Denali map",
       caption:
-        "SVG-Edit's Layers panel opens on the right. The map's 24 layers arrived as one.",
+        "SVG-Edit's Layers panel opens on the right, beside your drawing.",
       width: 2200,
       height: 1375,
       credit: {
