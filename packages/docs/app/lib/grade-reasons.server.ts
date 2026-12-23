@@ -1646,7 +1646,8 @@ export const gradeReasons: Partial<
         status: "No dated releases",
       },
       Performance: {
-        sentence: "We can’t finish timing these apps without a private Miro workspace for testing.",
+        sentence:
+          "We can’t finish timing these apps without a private Miro workspace for testing.",
         status: "Not tested",
       },
     },
@@ -1662,7 +1663,8 @@ export const gradeReasons: Partial<
         status: "No dated releases",
       },
       Performance: {
-        sentence: "We can’t finish timing these apps without a private Miro workspace for testing.",
+        sentence:
+          "We can’t finish timing these apps without a private Miro workspace for testing.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1693,7 +1695,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence: "We can’t finish timing these apps without a private Miro workspace for testing.",
+        sentence:
+          "We can’t finish timing these apps without a private Miro workspace for testing.",
         status: "Not tested",
       },
     },
@@ -1706,7 +1709,8 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "We stopped timing these apps before we had results we could compare.",
+        sentence:
+          "We stopped timing these apps before we had results we could compare.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1722,7 +1726,8 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "We stopped timing these apps before we had results we could compare.",
+        sentence:
+          "We stopped timing these apps before we had results we could compare.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1738,7 +1743,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We stopped timing these apps before we had results we could compare.",
+        sentence:
+          "We stopped timing these apps before we had results we could compare.",
         status: "Not tested",
       },
     },
@@ -1958,7 +1964,8 @@ export const gradeReasons: Partial<
   "alternatives/pitch": {
     "Open Slide": {
       Performance: {
-        sentence: "We can’t finish timing these apps without a Pitch test account.",
+        sentence:
+          "We can’t finish timing these apps without a Pitch test account.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1974,7 +1981,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence: "We can’t finish timing these apps without a Pitch test account.",
+        sentence:
+          "We can’t finish timing these apps without a Pitch test account.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2110,7 +2118,8 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "We haven’t finished timing these video editors on the same project.",
+        sentence:
+          "We haven’t finished timing these video editors on the same project.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2131,7 +2140,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We haven’t finished timing these video editors on the same project.",
+        sentence:
+          "We haven’t finished timing these video editors on the same project.",
         status: "Not tested",
       },
     },
@@ -2142,13 +2152,15 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We haven’t finished timing these video editors on the same project.",
+        sentence:
+          "We haven’t finished timing these video editors on the same project.",
         status: "Not tested",
       },
     },
     Shotcut: {
       Performance: {
-        sentence: "We haven’t finished timing these video editors on the same project.",
+        sentence:
+          "We haven’t finished timing these video editors on the same project.",
         status: "Not tested",
       },
     },
@@ -2506,7 +2518,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence: "We couldn’t sign in to Todoist for testing, so we couldn’t finish timing these apps.",
+        sentence:
+          "We couldn’t sign in to Todoist for testing, so we couldn’t finish timing these apps.",
         status: "Not tested",
       },
     },
@@ -2517,7 +2530,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence: "We couldn’t sign in to Todoist for testing, so we couldn’t finish timing these apps.",
+        sentence:
+          "We couldn’t sign in to Todoist for testing, so we couldn’t finish timing these apps.",
         status: "Not tested",
       },
     },
@@ -2528,7 +2542,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence: "We couldn’t sign in to Todoist for testing, so we couldn’t finish timing these apps.",
+        sentence:
+          "We couldn’t sign in to Todoist for testing, so we couldn’t finish timing these apps.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2747,7 +2762,8 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "We stopped timing these apps before we had results we could compare.",
+        sentence:
+          "We stopped timing these apps before we had results we could compare.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2763,7 +2779,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We stopped timing these apps before we had results we could compare.",
+        sentence:
+          "We stopped timing these apps before we had results we could compare.",
         status: "Not tested",
       },
     },
@@ -3302,7 +3319,8 @@ export const gradeReasons: Partial<
         status: "No dated releases",
       },
       Performance: {
-        sentence: "We can’t finish timing these apps without a private Miro workspace for testing.",
+        sentence:
+          "We can’t finish timing these apps without a private Miro workspace for testing.",
         status: "Not tested",
       },
     },
@@ -3328,7 +3346,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence: "We can’t finish timing these apps without a private Miro workspace for testing.",
+        sentence:
+          "We can’t finish timing these apps without a private Miro workspace for testing.",
         status: "Not tested",
       },
     },
@@ -3377,7 +3396,8 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "We haven’t finished timing these video editors on the same project.",
+        sentence:
+          "We haven’t finished timing these video editors on the same project.",
         status: "Not tested",
       },
       "User feedback": {
@@ -3393,7 +3413,8 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We haven’t finished timing these video editors on the same project.",
+        sentence:
+          "We haven’t finished timing these video editors on the same project.",
         status: "Not tested",
       },
     },
@@ -3625,7 +3646,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We haven’t finished timing these video editors on the same project.",
+        sentence:
+          "We haven’t finished timing these video editors on the same project.",
         status: "Not tested",
       },
     },
@@ -3636,7 +3658,8 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We haven’t finished timing these video editors on the same project.",
+        sentence:
+          "We haven’t finished timing these video editors on the same project.",
         status: "Not tested",
       },
     },
@@ -4442,13 +4465,15 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We haven’t finished timing these video editors on the same project.",
+        sentence:
+          "We haven’t finished timing these video editors on the same project.",
         status: "Not tested",
       },
     },
     Shotcut: {
       Performance: {
-        sentence: "We haven’t finished timing these video editors on the same project.",
+        sentence:
+          "We haven’t finished timing these video editors on the same project.",
         status: "Not tested",
       },
     },
@@ -4598,7 +4623,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence: "We couldn’t sign in to Todoist for testing, so we couldn’t finish timing these apps.",
+        sentence:
+          "We couldn’t sign in to Todoist for testing, so we couldn’t finish timing these apps.",
         status: "Not tested",
       },
     },
@@ -4609,7 +4635,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence: "We couldn’t sign in to Todoist for testing, so we couldn’t finish timing these apps.",
+        sentence:
+          "We couldn’t sign in to Todoist for testing, so we couldn’t finish timing these apps.",
         status: "Not tested",
       },
     },
