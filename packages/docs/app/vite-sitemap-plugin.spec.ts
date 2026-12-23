@@ -111,9 +111,10 @@ describe("docs agent web generation", () => {
       const review = byPath.get("/apps/reviews/" + editor + "/")?.markdown;
       expect(review).toContain("Open a 340 MB PSD");
       // oracle-change: PhotoCraft now has a grade in every category. Compositor doesn’t, so it says what is missing.
+      // oracle-change: User feedback no longer counts toward Overall, so PhotoCraft moves from 77.7 to 78.8.
       expect(review).toContain(
         editor === "photocraft"
-          ? "- Overall · B · 77.7/100"
+          ? "- Overall · B · 78.8/100"
           : "No overall grade yet. ",
       );
     }

@@ -4,6 +4,8 @@ import type { AlternativesGuide } from "../types";
 export const acrobatAlternatives: AlternativesGuide = {
   slug: "acrobat",
   lead: "You probably need Acrobat for a few minutes at a time: sign this, combine those, black out an address. It’s a lot of subscription for a little work. PdfCraft offers to do the same jobs for nothing, so what do you give up when you cancel?",
+  overview:
+    "Acrobat Pro and PdfCraft put the document in the middle, with tools on the left and bookmarks on the right. **Open Organize pages in either app and you’ll see the pages laid out as small pictures you can turn or delete.** PdfCraft works on your computer without asking you to sign in.",
   original: {
     intro:
       "Acrobat comes from the company that invented the PDF, and it’s still the one to beat when a file is old, odd or official.",
@@ -139,7 +141,7 @@ export const acrobatAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "PdfCraft will feel familiar if you know Acrobat: tools on the left, the page in the middle, bookmarks at the side. It works on your own computer and never asks you to sign in. It’s also only a few months old, and you’ll notice.",
+          "PdfCraft will feel familiar if you know Acrobat: tools on the left, the page in the middle, bookmarks at the side. It works on your own computer and never asks you to sign in.",
         good: [
           "**Sorting out a long document is a pleasure.** Your pages lie out like prints on a table. Drag, turn or remove them, and nothing in the file changes until you save.",
           "**Private papers stay on your computer.** You don’t upload anything or make an account, which matters for a contract or a medical form.",

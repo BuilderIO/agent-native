@@ -1174,7 +1174,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
   },
   solidworks: {
     app: "SolidCraft",
-    reference: "SolidWorks",
+    reference: "SOLIDWORKS",
     rows: [
       {
         feature: "Part configurations",
@@ -1259,7 +1259,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       {
         feature: "Integrated CNC machining",
         status: "missing",
-        note: "SolidCraft lists its machining workspace as planned. SolidWorks offers CAM as an add-on.",
+        note: "SolidCraft lists its machining workspace as planned. SOLIDWORKS offers CAM as an add-on.",
         url: "https://github.com/tangency-labs/solidcraft/blob/97d97b0cb535c328de0f4f559961b2e1be29ff61/ROADMAP.md?plain=1#L39-L41",
         originalUrl: "https://www.solidworks.com/product/solidworks-cam",
       },
@@ -1267,7 +1267,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
   },
   "substance-3d-designer": {
     app: "MaterialCraft",
-    reference: "Substance Designer",
+    reference: "Substance 3D Designer",
     rows: [
       {
         feature: "Blur",
@@ -1361,7 +1361,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
   },
   "substance-3d-painter": {
     app: "TextureCraft",
-    reference: "Substance Painter",
+    reference: "Substance 3D Painter",
     rows: [
       {
         feature: "Automatic UV unwrapping",

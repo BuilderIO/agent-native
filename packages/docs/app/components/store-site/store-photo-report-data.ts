@@ -338,8 +338,21 @@ export function featureReport(
     }),
   };
 }
-export const evidenceNote =
+// Source access is graded under Customization, so these rows aren’t counted.
+const sourceRows: Record<string, string> = {
+  "open-source": "open source",
+  "source-code": "source code",
+};
+export const countsTowardFeatures = ({ id = "" }: { id?: string }) =>
+  !(id in sourceRows);
+const evidenceNote =
   "Checks indicate support confirmed in testing or from project and extension sources. Expand a row for evidence and limitations.";
+export function featuresNote(rows: FeatureGrid["rows"]) {
+  const row = rows.find((item) => !countsTowardFeatures(item));
+  return row
+    ? `${evidenceNote} The ${sourceRows[row.id]} row isn’t counted here, because source access is part of Customization.`
+    : evidenceNote;
+}
 export function featureReportMarkdown(
   slug: string,
   report = featureReport(slug),
@@ -350,7 +363,7 @@ export function featureReportMarkdown(
     "## " + reportCopy.heading,
     "",
     ...(introduction ? [introduction, ""] : []),
-    evidenceNote,
+    featuresNote(report.rows),
     "",
     "[How we verify features](" + evidenceUrl + "#feature-checks)",
     "",

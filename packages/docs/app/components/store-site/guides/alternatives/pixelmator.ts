@@ -15,53 +15,51 @@ export const pixelmatorAlternatives: AlternativesGuide = {
     bad: "**Paying once no longer gets you everything.** The $49.99 Mac app is separate from the one in Apple Creator Studio, which costs $12.99 a month or $129 a year. Warp, the newest AI image tools and the iPad app come only with the subscription. People also say the tools hide behind small icons without labels.",
     slides: [
       {
-        src: "/store-preview/guides/pixelmator/layers-pixelmator.webp",
-        alt: "Interlocking colorful 3D shapes in Pixelmator Pro with its layers on the left and Arrange controls on the right",
+        src: "/store-preview/guides/pixelmator/layers-pixelmator-5.webp",
+        alt: "The Deep Sky poster in Pixelmator Pro with seven layers listed on the left and Arrange controls on the right",
         caption:
-          "Pixelmator Pro keeps layers on the left and the selected tool's settings on the right. The tools themselves are a column of icons with no names. Picture: Apple.",
-        source:
-          "https://apps.apple.com/us/app/pixelmator-pro/id1289583905?mt=12",
+          "Pixelmator Pro 5.0, from Apple Creator Studio, keeps layers on the left and the selected tool's settings on the right. **The tools themselves are a column of icons with no names.**",
+        width: 2000,
+        height: 1250,
       },
       {
-        src: "/store-preview/guides/pixelmator/cutout-pixelmator.webp",
-        alt: "A portrait in Pixelmator Pro with half of the background removed around curly hair",
+        src: "/store-preview/guides/pixelmator/owl-pixelmator-5.webp",
+        alt: "An eagle owl in Pixelmator Pro with the background removed and a checkerboard showing behind its feathers",
         caption:
-          "Apple's own example of background removal in Pixelmator Pro, with the loose curls kept. Expect simpler backgrounds to work best. Picture: Apple.",
-        source:
-          "https://apps.apple.com/us/app/pixelmator-pro/id1289583905?mt=12",
+          "Pixelmator Pro 5.0, from Apple Creator Studio, after one use of Remove Background. **Most of the fine feathers are still there**, though a little background shows between the feathers of one ear and the pale tip of the other has faded.",
+        width: 2000,
+        height: 1250,
       },
       {
-        src: "/store-preview/guides/pixelmator/color-pixelmator.webp",
-        alt: "A photo of a person in a red jacket in Pixelmator Pro with the Color Adjustments panel open",
+        src: "/store-preview/guides/pixelmator/curves-pixelmator-5.webp",
+        alt: "The Deep Sky poster in Pixelmator Pro with the Curves graph open under a row of color looks",
         caption:
-          "Color controls in Pixelmator Pro sit in one long panel, with ready-made looks at the top. Picture: Apple.",
-        source:
-          "https://apps.apple.com/us/app/pixelmator-pro/id1289583905?mt=12",
+          "The contrast curve in this Photoshop poster **came in as its own layer** in Pixelmator Pro 5.0, from Apple Creator Studio. Its graph shows beside the picture.",
+        width: 2000,
+        height: 1250,
       },
       {
-        src: "/store-preview/guides/pixelmator/type-pixelmator.webp",
-        alt: "A Golden Gate Bridge badge in Pixelmator Pro with curved lettering selected",
+        src: "/store-preview/guides/pixelmator/type-pixelmator-5.webp",
+        alt: "The Deep Sky title selected in Pixelmator Pro with its font, size and line height on the right",
         caption:
-          "Pixelmator Pro can run text along a curve, handy for badges and logos. Picture: Apple.",
-        source:
-          "https://apps.apple.com/us/app/pixelmator-pro/id1289583905?mt=12",
+          "The poster's title **came in from the same Photoshop file as text**, with its font, size and spacing listed. This is Pixelmator Pro 5.0, from Apple Creator Studio.",
+        width: 2000,
+        height: 1250,
       },
       {
         src: "/store-preview/guides/pixelmator/templates-pixelmator.webp",
         alt: "The template browser in Pixelmator Pro with posters and social media posts",
         caption:
-          "Pixelmator Pro starts you off with posters, social posts and product mockups. Neither free app has a gallery like this. Picture: Apple.",
+          "Pixelmator Pro starts you off with posters, social posts and product mockups. **Neither free app has a gallery like this.** Picture: Apple.",
         source:
           "https://apps.apple.com/us/app/pixelmator-pro/id1289583905?mt=12",
-        width: 1435,
-        height: 866,
       },
     ],
     review: {
       intro:
         "Pixelmator Pro looks like it came with your Mac. You pick a tool from a strip of icons and its settings open beside the picture. People often say it's quick to learn.",
       good: [
-        "**It has tools for the fiddly jobs.** Apple's guide covers removing a background, enlarging a small photo and wiping away an object.",
+        "**It has tools for the fiddly jobs.** On the one owl photo we tried, a single use of Remove Background in the subscription version kept most of the fine feathers. Apple's guide also covers enlarging a small photo and wiping away an object.",
         "**One app covers a lot.** Apple lists photo fixes, logo drawing, poster templates and short clips, all in the same program.",
         "**You can still pay once.** The $49.99 Mac app has no monthly fee, which is why many people picked it over Photoshop.",
       ],
@@ -111,7 +109,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         },
         {
           q: "Can Pixelmator Pro open and save Photoshop files?",
-          a: "**Yes, with layers.** Apple doesn't say whether text stays editable in the PSD it saves, so check a copy before you send one to someone.",
+          a: "**Yes, with layers.** The subscription version opened a layered Photoshop poster with its text, mask and color curve as separate layers. Apple doesn't say whether text stays editable in the PSD it saves, so check a copy before you send one to someone.",
           sources: [
             [
               "Pixelmator Pro on the Mac App Store",
@@ -133,7 +131,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       unique:
         "Compositor is **the closest of the two to a simple Mac app**. The options above the canvas change with the tool, so there are few panels to hunt through.",
       good: "You get layers, masks, live text and color adjustments. Its documentation also lists background removal, a tool for bending a layer and light and color controls for RAW photos. **It says Compositor's own projects keep your text and images editable.**",
-      bad: "**You need an Apple silicon Mac with macOS 26 or later.** There are no templates and no pen tool for drawing logos. When you save a PSD for someone else, text turns into pixels and adjustment layers are left out. Check PSDs you open, too. In our tests of an earlier version, edited text lost its last letter and one photo's colors changed.",
+      bad: "**You need an Apple silicon Mac with macOS 26 or later.** There are no templates and no pen tool for drawing logos. When you save a PSD for someone else, text turns into pixels and adjustment layers are left out. Check PSDs you open, too. In our tests, a word lost its last letter until we widened its text box, and a photo of a nebula turned yellow.",
       slides: [
         {
           src: "/store-preview/samples/lake-compositor.webp",
@@ -145,7 +143,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           src: "/store-preview/samples/riviera-compositor.webp",
           alt: "A Riviera travel poster in Compositor with five layers",
           caption:
-            "This poster opened in Compositor with its five layers intact, so you can move the sun without touching the hills.",
+            "A layered poster in Compositor. You can move the sun without touching the hills.",
         },
         {
           src: "/store-preview/samples/compositor-portrait.webp",
@@ -167,7 +165,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It needs a recent Mac.** Compositor runs only on Apple silicon with macOS 26 or later.",
-          "**Photoshop files need checking.** In our tests of an earlier version, edited text lost its last letter and one photo's colors changed.",
+          "**Photoshop files need checking.** In our tests, a word lost its last letter until we widened its text box, and a photo of a nebula turned yellow.",
           "**Logo work is limited.** You get rectangles, ellipses and lines, but no pen tool for drawing your own shapes.",
         ],
         quotes: [
@@ -197,7 +195,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Compositor remove a background?",
-            a: "**Yes.** Choose Remove Background from the Filter menu. Its Advanced setting is meant for hair and fur, but we haven't compared it with Pixelmator Pro.",
+            a: "**Yes.** Choose Remove Background from the Filter menu. In our test on a photo of an owl, it took away nearly all of the background, but left a small patch between the feathers of one ear and trimmed the wispiest ones. On that one photo, Pixelmator Pro's subscription version kept more of the fine feathers, but also left some see-through background in the same spot.",
             sources: [
               [
                 "Compositor’s documentation",
@@ -232,7 +230,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       unique:
         "PhotoCraft **opens and saves layered Photoshop files** with their text and most adjustments still editable. That makes it the better choice when files go back and forth with other people.",
       good: "Its documentation covers some professional jobs that Pixelmator Pro handles less directly, such as editing in CMYK for print and running recorded steps over a folder of images. **It also lists a pen tool for logos and a version for older Intel Macs.**",
-      bad: "**Its makers call it early alpha, so save often and keep copies.** The one-click cutout can leave much of the background attached, and there's no AI enlarging. If you never learned Photoshop, all those panels can feel like more than you asked for.",
+      bad: "**Its makers call it early alpha, so save often and keep copies.** In our test, its one-click cutout left most of the background attached. There's also no AI enlarging. If you never learned Photoshop, all those panels can feel like more than you asked for.",
       slides: [
         {
           src: "/store-preview/samples/lake-photocraft.webp",
@@ -269,7 +267,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It's early software.** Its makers call it early alpha, so save often and keep a copy of anything important.",
-          "**Cutouts need cleanup.** In our test, one click left much of the background attached, and drawing a box around the subject still lost fine feathers.",
+          "**Cutouts need cleanup.** In our test on a photo of an owl, one click left most of the background attached. Drawing a box around the owl still left some behind its head and between its ear tufts.",
           "**It can feel crowded.** If you never learned Photoshop, all those panels are a lot to take in.",
         ],
         quotes: [
@@ -331,4 +329,16 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       },
     },
   },
+  credits: [
+    {
+      text: "Bug Nebula in the Deep Sky poster: ESA/NASA & Albert Zijlstra, CC BY 4.0, cropped and adjusted",
+      href: "https://esahubble.org/images/heic0407a/",
+      license: "https://creativecommons.org/licenses/by/4.0/",
+    },
+    {
+      text: "Bubo bubo portrait (eagle owl): indygnome, CC BY 2.0, background removed",
+      href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
+      license: "https://creativecommons.org/licenses/by/2.0/",
+    },
+  ],
 };

@@ -1,4 +1,6 @@
 import {
+  alternativesGuide,
+  outsideApp,
   reviewFor,
   reviewOriginal,
   reviews,
@@ -6,7 +8,9 @@ import {
 } from "../components/store-site/guides";
 import { highlightsFor } from "../components/store-site/guides/highlights";
 import {
+  fileTableMarkdown,
   inlineMarkdown,
+  pointsMarkdown,
   studyMarkdown,
 } from "../components/store-site/guides/markdown";
 import type { AppGuide } from "../components/store-site/guides/types";
@@ -25,18 +29,18 @@ import type { guideScore as scoreGuide } from "../components/store-site/store-fi
 import {
   labels,
   evidenceUrl,
-  featureReport,
 } from "../components/store-site/store-photo-report-data";
 import { reviewCopy } from "../components/store-site/store-review-data";
 import {
   appValues,
+  featuresText,
   gradeCoverage,
   gradesMarkdown,
   missingGrades,
   originalValues,
 } from "../components/store-site/store-scoring";
 import { ownReports } from "./store-fieldwork.server";
-import { guideScores } from "./store-report.server";
+import { guideScores, reviewGrid } from "./store-report.server";
 
 function requiredCell<T>(cells: T[], index: number) {
   const value = cells.at(index);
@@ -46,8 +50,8 @@ function requiredCell<T>(cells: T[], index: number) {
 export function reviewReport(review: AppGuide) {
   const guide = alternatives.find((g) => g.slug === review.original);
   if (!guide) throw new Error("Missing comparison: " + review.original);
-  const { rows, fieldwork, originalScores } = guideScores(guide);
-  const grid = featureReport(guide.slug, review.id) ?? fieldwork?.grid;
+  const { rows, fieldwork, originalScores } = guideScores(guide, review);
+  const grid = reviewGrid(guide, review) ?? fieldwork?.grid;
   if (!grid) throw new Error("Missing feature grid");
   const score = rows.find((row) => row.id === review.id);
   if (!score) throw new Error("Missing score for " + review.id);
@@ -110,6 +114,7 @@ export function reviewReport(review: AppGuide) {
           ),
       ]
     : [];
+  const guideOutside = alternativesGuide(guide.slug)?.outside ?? [];
   const related = [
     {
       name: reviewOriginal(review).guideLink,
@@ -125,6 +130,28 @@ export function reviewReport(review: AppGuide) {
           ? { name: other.name + " review", path: other.path, icon }
           : { name: app.name, path: "/apps/store/" + app.id + "/", icon };
       }),
+    // These links stay on this site, so an app outside the Store needs a review.
+    // A review can bring its own app before its guide lists it.
+    ...reviews
+      .filter(
+        ({ id, original }) =>
+          id !== review.id &&
+          (original === review.original ||
+            guideOutside.some((app) => app.id === id)) &&
+          !guide.apps.some((app) => app.id === id),
+      )
+      .flatMap((other) => {
+        const app = outsideApp(other.name);
+        return app
+          ? [
+              {
+                name: other.name + " review",
+                path: other.path,
+                icon: "/store-preview/icons/" + app.icon,
+              },
+            ]
+          : [];
+      }),
   ];
   return {
     review,
@@ -133,7 +160,9 @@ export function reviewReport(review: AppGuide) {
     grid: pair,
     trials,
     feedback: [
-      ...(review.reports ?? []).map(ownReports),
+      ...(review.features || review.table
+        ? []
+        : (review.reports ?? []).map(ownReports)),
       ...(fieldwork?.feedback ?? []),
     ],
     speeds,
@@ -149,6 +178,7 @@ export function buildReviewPages(
   return reviews.map((review) => {
     const canonical = new URL(review.path, siteUrl);
     const original = reviewOriginal(review);
+    const outside = outsideApp(review.name);
     const {
       score: row,
       grid,
@@ -173,8 +203,6 @@ export function buildReviewPages(
       return [{ ...item, quotes: name === review.name ? quotes : [] }];
     });
     const { verdict } = review;
-    const list = (points: string[]) =>
-      points.map((point) => "- " + point).join("\n");
     const markdown = [
       "# " + review.title,
       verdict?.intro ?? review.intro ?? review.description,
@@ -185,14 +213,8 @@ export function buildReviewPages(
       "### " + original.name,
       gradesMarkdown(grades[1], coverage.shown).join("\n"),
       missingGrades(review.name, grades[0]),
-      ...(verdict
-        ? [
-            "## " + reviewCopy.good,
-            list(verdict.good),
-            "## " + reviewCopy.bad,
-            list(verdict.bad),
-          ]
-        : []),
+      featuresText(original.name),
+      ...(verdict ? pointsMarkdown(verdict, "##") : []),
       "## " + review.headline,
       review.body,
 
@@ -228,6 +250,9 @@ export function buildReviewPages(
       ),
       ...reviewSections(review).map(studyMarkdown),
       "## " + review.compatibility.heading,
+      ...(review.compatibility.table
+        ? [fileTableMarkdown(review.compatibility.table)]
+        : []),
       `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`,
       ...(trials.length ? ["## Performance", review.edition] : []),
       ...trials.flatMap((t) => [
@@ -274,7 +299,9 @@ export function buildReviewPages(
           `[${label}](${new URL(href, canonical).href})`,
         ],
       ),
-      "[Get " + review.name + "](/apps/store/" + review.id + "/)",
+      outside
+        ? `[${outside.action}](${outside.href})`
+        : "[Get " + review.name + "](/apps/store/" + review.id + "/)",
       "## " + reviewCopy.related,
       ...related.map(
         ({ name, path }) => `- [${name}](${new URL(path, canonical).href})`,

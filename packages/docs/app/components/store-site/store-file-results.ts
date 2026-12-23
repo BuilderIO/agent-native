@@ -2,7 +2,6 @@ import catalog from "../../../scripts/store-evidence/editors/catalog/results.jso
 import {
   compositorPsdGrade,
   compositorPsdNote,
-  designGrades,
   psdGrade,
 } from "./store-file-fidelity";
 import {
@@ -42,15 +41,29 @@ const results = new Map<string, FileResult>([
       note: compositorPsdNote,
     },
   ],
-  ...designGrades.map(
-    ({ app, passed, total }) =>
-      [app, { passed, total, label: ".fig previews within 5% diff" }] as const,
+  ...(
+    [
+      ["LibreOffice Calc", 9],
+      ["GenOffice Sheets", 9],
+      ["GridCraft", 6],
+      ["Univer Sheets", 0],
+    ] as const
+  ).map(
+    ([app, passed]) =>
+      [
+        app,
+        {
+          passed,
+          total: 20,
+          label: "Workbooks that look right in the app and back in Excel", // i18n-ignore: English benchmark edition.
+        },
+      ] as const,
   ),
 ]);
 
 export const fileResult = (app: string) => results.get(app);
 export function guideScore(row: RankingRows[number]) {
-  const compatibility = ["photoshop", "figma", "vs-code"].includes(row.slug)
+  const compatibility = ["photoshop", "vs-code", "excel"].includes(row.slug)
     ? fileResult(row.app)
     : undefined;
   return fitScore({ ...row, compatibility }, defaults);

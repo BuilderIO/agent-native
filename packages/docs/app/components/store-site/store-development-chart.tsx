@@ -110,7 +110,12 @@ export function Development({
       )}
       {charts.length > 0 && (
         <>
-          <ul className="mt-5 mb-0 grid list-none grid-cols-2 gap-x-5 gap-y-6 p-0 sm:gap-x-9 lg:grid-cols-4">
+          <ul
+            className={
+              "mt-5 mb-0 grid list-none gap-x-5 gap-y-6 p-0 sm:grid-cols-2 sm:gap-x-9 lg:grid-cols-4 " +
+              (charts.length > 1 ? "grid-cols-2" : "grid-cols-1")
+            }
+          >
             {charts.map((item) => (
               <li
                 key={item.name}

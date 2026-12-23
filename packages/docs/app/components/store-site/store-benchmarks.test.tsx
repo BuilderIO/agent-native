@@ -7,11 +7,12 @@ import { afterEach, expect, it, vi } from "vitest";
 import { docsI18nCatalog } from "../../i18n";
 import { benchmarkRows } from "../../lib/store-report.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
+import { alternativesGuide } from "./guides";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
 import { StoreBenchmarkMethodology } from "./store-benchmark-methodology";
 import { StoreBenchmarks } from "./store-benchmarks";
-import { openPencilSlides } from "./store-design-comparisons";
+import { development } from "./store-development";
 
 afterEach(() => {
   cleanup();
@@ -36,11 +37,12 @@ async function showGuide(slug: string) {
 }
 
 it("rejects a Photoshop benchmark without a dedicated review", () => {
-  const row = benchmarkRows().find(({ id }) => id === "figcraft");
-  if (!row) throw new Error("Missing FigCraft fixture");
+  // oracle-change: FigCraft has its own review now. Agent-Native Design doesn’t.
+  const row = benchmarkRows().find(({ id }) => id === "design");
+  if (!row) throw new Error("Missing Agent-Native Design fixture");
   expect(() =>
     show(<StoreBenchmarks rows={[{ ...row, slug: "photoshop" }]} />),
-  ).toThrow("Missing Photoshop review for figcraft");
+  ).toThrow("Missing Photoshop review for design");
 });
 
 // oracle-change: The chart now draws only apps with an overall score, so these examples have one.
@@ -74,7 +76,8 @@ it.each([390, 1440])(
         "/apps/reviews/photocraft/",
       ],
       [
-        /^DBeaver · /,
+        // oracle-change: The checked DataGrip guide has no timings, so DBeaver has only a row.
+        undefined,
         /^DBeaver, /,
         "/apps/alternatives/datagrip/#score-dbeaver",
       ],
@@ -180,13 +183,10 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(rows.filter((r) => r.feedback !== null).map((r) => r.app)).toEqual(
     expect.arrayContaining(["DBeaver", "Brave", "OpenCode"]),
   );
-  // oracle-change: The native Photoshop and Figma studies supply individual
-  // task readings for Compositor and Store OpenPencil, without a speed grade.
+  // oracle-change: The checked Figma guide has no timings, so OpenPencil has neither a reading nor a speed grade.
   // oracle-change: The Word guide now compares five apps. The old save timing covered two of them
   // and one checked task, below our three-task minimum, so WordCraft waits for a full test.
-  const readings: Record<string, { task: string; time: string }> = {
-    openpencil: { task: "Move the rectangle 10 units right", time: "55.22 ms" },
-  };
+  const readings: Record<string, { task: string; time: string }> = {};
   // oracle-change: PhotoCraft is graded on four tasks. Compositor ran two of them, so it has no grade.
   expect(rows.find((r) => r.id === "photocraft")?.performance).toBeCloseTo(
     83.035,
@@ -200,6 +200,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     "code-server",
     "gridcraft",
     "deckcraft",
+    "openpencil",
     "wordcraft",
     ...Object.keys(readings),
   ];
@@ -212,7 +213,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   const weights = () =>
     view
       .getAllByRole("slider")
-      .map((slider) => (slider as HTMLInputElement).valueAsNumber);
+      // The page shows whole percentages.
+      .map((slider) => Math.round((slider as HTMLInputElement).valueAsNumber));
   const score = (app: string) =>
     view
       .getByRole("link", { name: (name) => name.startsWith(app + ", ") })
@@ -226,21 +228,27 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(place("PhotoCraft")).toBeLessThan(place("Compositor"));
   expect(place("Compositor")).toBeLessThan(place("GridCraft"));
   expect(place("GridCraft")).toBeLessThan(place("OpenCode"));
-  expect(weights()).toEqual([40, 20, 20, 10, 10]);
-  // oracle-change: Brave is no longer timed, so DBeaver, which has every grade, covers the weights.
-  const dbeaverScore = score("DBeaver");
+  // oracle-change: User feedback no longer counts toward Overall, so the other weights grow in proportion.
+  expect(weights()).toEqual([44, 22, 22, 11]);
+  // oracle-change: The checked DBeaver guides have no timings, so PhotoCraft, which has every grade, covers the weights.
+  const value = (app: string) => Number(score(app)?.slice(1));
   // oracle-change: An app without a measured performance score has no overall score.
-  expect(dbeaverScore).toMatch(/^[A-D]\d/);
+  expect(score("DBeaver")).toBe("Not yet graded");
   // oracle-change: PhotoCraft’s rechecked reports complete its grades.
-  expect(score("PhotoCraft")).toBe("B77.7");
+  // oracle-change: User feedback no longer counts toward Overall, so the other weights grow in proportion.
+  expect(score("PhotoCraft")).toBe("B78.8");
   expect(score("GridCraft")).toBe("Not yet graded");
-  fireEvent.change(view.getByRole("slider", { name: "User feedback" }), {
+  fireEvent.change(view.getByRole("slider", { name: "Development" }), {
     target: { value: "100" },
   });
-  expect(weights()).toEqual([0, 0, 0, 0, 100]);
-  const dbeaver = rows.find((r) => r.app === "DBeaver");
-  if (!dbeaver) throw Error("DBeaver missing");
-  expect(score("DBeaver")).toBe("C" + dbeaver.feedback);
+  // oracle-change: User feedback has no weight to adjust, so Development shows that one category can decide the score.
+  expect(view.queryByRole("slider", { name: "User feedback" })).toBeNull();
+  expect(weights()).toEqual([0, 0, 0, 100]);
+  const photocraft = rows.find((r) => r.app === "PhotoCraft");
+  const releases = development("PhotoCraft")?.score;
+  if (!releases || !photocraft?.performance)
+    throw Error("PhotoCraft missing a grade");
+  expect(value("PhotoCraft")).toBeCloseTo(releases, 0);
   expect(score("GridCraft")).toBe("Not yet graded");
   fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
     target: { value: "100" },
@@ -256,10 +264,11 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   }
   // oracle-change: Compositor skipped two graded tasks, so it stays ungraded.
   expect(score("Compositor")).toBe("Not yet graded");
-  expect(score("DBeaver")).toBe("A100");
+  expect(value("PhotoCraft")).toBeCloseTo(photocraft.performance, 0);
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
-  expect(weights()).toEqual([40, 20, 20, 10, 10]);
-  expect(score("DBeaver")).toBe(dbeaverScore);
+  // oracle-change: User feedback no longer counts toward Overall, so the other weights grow in proportion.
+  expect(weights()).toEqual([44, 22, 22, 11]);
+  expect(score("PhotoCraft")).toBe("B78.8");
 });
 
 it("ranks only apps with every grade and lists the rest with the grades they have", () => {
@@ -291,10 +300,11 @@ it("ranks only apps with every grade and lists the rest with the grades they hav
   expect(names("Not ranked yet")).toHaveLength(3);
 });
 
-it("switches OpenPencil screenshots, captions and full-size links together", async () => {
-  const slides = openPencilSlides;
+it("switches FigCraft screenshots, captions and full-size links together", async () => {
+  // oracle-change: The checked Figma guide brings its own pictures. FigCraft’s gallery is the one with three or more.
+  const slides = alternativesGuide("figma")?.apps.figcraft?.slides ?? [];
   const next = slides.at(1);
-  if (!next) throw Error("Missing the second OpenPencil screenshot");
+  if (!next) throw Error("Missing the second FigCraft screenshot");
   expect(slides.length).toBeGreaterThanOrEqual(3);
   const view = await showGuide("figma");
   const button = view.getByRole("button", { name: next.alt });

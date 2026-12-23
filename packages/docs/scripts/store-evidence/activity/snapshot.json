@@ -601,6 +601,86 @@
       "archived": false,
       "mirror": false,
       "commits": [65, 57, 70, 100, 103, 100]
+    },
+    "RodZill4/material-maker": {
+      "repo": "RodZill4/material-maker",
+      "branch": "master",
+      "oid": "8ab66fa760e241a125cfcacf54a204778d349f51",
+      "created": "2018-07-22",
+      "last": "2026-12-05",
+      "archived": false,
+      "mirror": false,
+      "commits": [72, 128, 16, 37, 118, 27]
+    },
+    "KDE/kdenlive": {
+      "repo": "KDE/kdenlive",
+      "branch": "master",
+      "oid": "5fdc1e75777b98531cd2bf1c6574d4961f49e851",
+      "created": "2015-09-18",
+      "last": "2026-12-22",
+      "archived": false,
+      "mirror": true,
+      "commits": [106, 102, 91, 101, 155, 333]
+    },
+    "mltframework/shotcut": {
+      "repo": "mltframework/shotcut",
+      "branch": "master",
+      "oid": "0aa8d786f0e5e5b3f705603b0735385b9494a55a",
+      "created": "2012-04-23",
+      "last": "2026-12-21",
+      "archived": false,
+      "mirror": false,
+      "commits": [46, 41, 58, 53, 54, 46]
+    },
+    "FreeCAD/FreeCAD": {
+      "repo": "FreeCAD/FreeCAD",
+      "branch": "main",
+      "oid": "6ea69109e84b7e045bf05196c03591639c3c6d84",
+      "created": "2012-09-09",
+      "last": "2026-12-19",
+      "archived": false,
+      "mirror": false,
+      "commits": [408, 380, 508, 621, 348, 278]
+    },
+    "armory3d/armory": {
+      "repo": "armory3d/armory",
+      "branch": "main",
+      "oid": "c592c21da588054d8c99e048add7541536c133dc",
+      "created": "2017-02-06",
+      "last": "2026-12-22",
+      "archived": false,
+      "mirror": false,
+      "commits": [149, 127, 152, 229, 340, 264]
+    },
+    "LibreCAD/LibreCAD": {
+      "repo": "LibreCAD/LibreCAD",
+      "branch": "master",
+      "oid": "947d616173b6f0d674a72ba9c51b9f079083fdfa",
+      "created": "2011-04-10",
+      "last": "2026-12-21",
+      "archived": false,
+      "mirror": false,
+      "commits": [8, 22, 31, 92, 119, 55]
+    },
+    "qcad/qcad": {
+      "repo": "qcad/qcad",
+      "branch": "master",
+      "oid": "5f6dfd081352cc6cc11dd6c83b736cd2a9ba2d87",
+      "created": "2012-04-27",
+      "last": "2026-12-17",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 2, 46, 90, 93, 66]
+    },
+    "jub0t/Concat": {
+      "repo": "jub0t/Concat",
+      "branch": "main",
+      "oid": "08b59d72020972f5a4b31b2aa9c2ca268c5fdb25",
+      "created": "2026-08-25",
+      "last": "2026-12-18",
+      "archived": false,
+      "mirror": false,
+      "commits": [0, 0, 155, 606, 520, 514]
     }
   }
 }
