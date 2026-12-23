@@ -1669,6 +1669,7 @@ export async function loadRecordingMediaFile(
         admission.maxBytes,
         maxFileBytes,
       );
+      // observed-write-ok: temporary input inside this request’s mkdtemp directory, removed by cleanup.
       await writeFile(path, media.bytes).catch(temporaryStorageFailure);
       admission.recordAllocation(
         (await stat(path).catch(temporaryStorageFailure)).blocks,

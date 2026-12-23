@@ -1240,18 +1240,21 @@ describe("loadRecordingMediaBytes", () => {
           (media) => ({ media }),
           (error: unknown) => ({ error }),
         );
-        const actual =
-          "media" in outcome
-            ? await readFile(outcome.media.path, "utf8").finally(() =>
-                outcome.media.cleanup(),
-              )
-            : outcome.error;
-        const expected = zeroProgress
-          ? expect.objectContaining({
-              name: "RecordingMediaFetchError",
-              statusCode: 503,
-            })
-          : "12345";
+        let actual: unknown;
+        if ("media" in outcome) {
+          try {
+            actual = await readFile(outcome.media.path, "utf8");
+          } finally {
+            await outcome.media.cleanup();
+          }
+        } else {
+          actual = outcome.error;
+        }
+        const unavailable = expect.objectContaining({
+          name: "RecordingMediaFetchError",
+          statusCode: 503,
+        });
+        const expected = zeroProgress ? unavailable : "12345";
         expect(actual).toEqual(expected);
       } finally {
         if (originalOpen) mockOpen.mockImplementation(originalOpen);
