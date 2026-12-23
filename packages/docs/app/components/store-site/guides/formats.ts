@@ -18,7 +18,7 @@ export const comparedFiles: Partial<Record<string, Files>> = {
   "ableton-live": { format: ".als", own: true },
   "after-effects": { format: "AEP", own: true },
   "apple-notes": { format: "Markdown", own: false },
-  audition: { format: ".sesx", own: true },
+  audition: { format: "WAV", own: false },
   autocad: { format: "DWG", own: true },
   capcut: { format: "video", own: false },
   "dbdiagram-io": { format: "DBML", own: true },
