@@ -15,10 +15,10 @@ export const abletonLiveAlternatives: AlternativesGuide = {
     bad: "**The price of Ableton Live climbs quickly.** The Intro edition is $99, or $79 until Live 13 arrives, and stops at 16 tracks. The next step up is $349, or $279 for now. Crashes are also among the complaints people raise most, so save often and keep copies of a set before a show.",
     slides: [
       {
-        src: "/store-preview/guides/ableton-live/ableton-live-main.webp",
+        src: "/store-preview/interfaces/ableton-live-12.4-session-view.png",
         alt: "Session View in Ableton Live 12, with a grid of colored clips above a chain of devices",
         caption:
-          "Session View in Ableton Live 12.4. This is Ableton’s own picture. Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
+          "In Session View, the scene controls on the right launch a whole row of clips. Image from Ableton’s Live 12.4 press kit. Ableton AG has not authorized, sponsored or approved this independent guide. Ableton and Live are trademarks of Ableton AG.",
         source: "https://www.ableton.com/en/press/",
       },
     ],

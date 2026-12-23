@@ -16,7 +16,7 @@ export const omnigraffle: OriginalGuide = {
       src: "/store-preview/guides/omnigraffle-alternatives/process-omnigraffle.webp",
       alt: "A large, color-coded process diagram in OmniGraffle, with rulers along the edges",
       caption:
-        "A large process diagram in OmniGraffle, lined up in columns. Maker’s own illustration, courtesy of the Omni Group.",
+        "A large process diagram in OmniGraffle, lined up in columns. Image courtesy of the Omni Group.",
       source: "https://www.omnigroup.com/omnigraffle",
     },
     {
