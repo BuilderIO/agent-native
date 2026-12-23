@@ -274,9 +274,7 @@ function buildCargo(
   env: NodeJS.ProcessEnv,
 ): string {
   const name = app.id === "figcraft" ? "FigCraft" : "PhotoCraft";
-  console.error(
-    "Building " + name + ". The first build can take 20 minutes.",
-  );
+  console.error("Building " + name + ". The first build can take 20 minutes.");
   const build = spawnSync(
     "cargo",
     [...app.setup.slice(1), "--message-format=json-render-diagnostics"],
