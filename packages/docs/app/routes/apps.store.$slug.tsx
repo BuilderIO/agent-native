@@ -42,14 +42,25 @@ export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
   const messages = matches.at(0)?.loaderData.messages;
   const copy = (messages?.store as typeof enUS.store | undefined) ?? enUS.store;
   const { path, title, description, listed } = storeAppPage(app, copy);
-  const tags = pageMeta(title, app.name, description);
-  if (!listed || !STORE_SITE_ENABLED) {
+  const shot = appScreenshots(app).at(0);
+  const tags = pageMeta(
+    title,
+    app.name,
+    description,
+    shot && {
+      url: SITE_URL + shot.src,
+      width: shot.width,
+      height: shot.height,
+      alt: app.name,
+    },
+  );
+  if (!listed || !STORE_SITE_ENABLED || params.locale) {
     return [...tags, { name: "robots", content: "noindex" }];
   }
   const url = SITE_URL + sitePathForLocale(path, params.locale);
   return [
     ...tags,
-    ...(!params.locale ? [markdownAlternate(path)] : []),
+    markdownAlternate(path),
     {
       "script:ld+json": {
         "@context": "https://schema.org",

@@ -1,6 +1,127 @@
+import enUS from "../../i18n/en-US";
 import type { Listing } from "./store-listing-copy";
 
 export const listings: Readonly<Record<string, Listing | undefined>> = {
+  opendesign: {
+    overview: enUS.store.listing.opendesign.overview,
+    features: Object.values(enUS.store.listing.opendesign.features),
+  },
+  pireel: {
+    overview: enUS.store.listing.pireel.overview,
+    features: Object.values(enUS.store.listing.pireel.features),
+  },
+  presenton: {
+    overview: enUS.store.listing.presenton.overview,
+    features: Object.values(enUS.store.listing.presenton.features),
+  },
+  audacity: {
+    alternative: "Adobe Audition",
+    overview:
+      "Record and edit multitrack audio offline on an Apple silicon Mac. This edition keeps external plug-ins and cloud sharing off.",
+    features: [
+      "Record several tracks",
+      "Trim clips in the waveform",
+      "Apply built-in effects",
+    ],
+  },
+  "chrome-devtools": {
+    overview:
+      "Inspect a local page beside Chromium DevTools in a separate session. Your personal browser profile stays separate.",
+    features: [
+      "Inspect elements and computed styles",
+      "Read console messages and network requests",
+      "Check responsive layouts at preset widths",
+    ],
+  },
+  codeedit: {
+    alternative: "Visual Studio Code",
+    overview:
+      "Edit a project in a native Swift editor on an Apple silicon Mac. Other copies of CodeEdit can share recent projects and some macOS preferences.",
+    features: [
+      "Navigate a project tree",
+      "Compare files in split editors",
+      "Run commands in the integrated terminal",
+    ],
+  },
+  compositor: {
+    alternative: "Adobe Photoshop",
+    overview:
+      "Arrange images on a zoomable canvas on an Apple silicon Mac running macOS 26 or later. Recent files can appear in other copies of Compositor.",
+    features: [
+      "Compose images in layers",
+      "Zoom in for detail work",
+      "Keep the whole canvas in view with the built-in Navigator",
+    ],
+  },
+  helio: {
+    alternative: "Ableton Live",
+    overview:
+      "Sketch melodies and arrange MIDI parts in a piano roll on an Apple silicon Mac. Follow scale highlights as you write.",
+    features: [
+      "Arrange multiple MIDI tracks",
+      "Choose a scale for your melody",
+      "Revisit earlier versions of a composition",
+    ],
+  },
+  immich: {
+    alternative: "Google Photos",
+    overview:
+      "Browse a private library of photos and videos on Linux x64. Immich keeps the library on this computer.",
+    features: [
+      "Browse photos on a timeline",
+      "Group photos into albums",
+      "Mark favorites for easy access",
+    ],
+  },
+  lapce: {
+    alternative: "Visual Studio Code",
+    overview:
+      "Write code in a Rust editor with language server support on an Apple silicon Mac. Turn on Vim controls to navigate without leaving the keyboard.",
+    features: [
+      "Navigate files in a workspace",
+      "Edit with Vim keybindings",
+      "Highlight matching brackets",
+    ],
+  },
+  musescore: {
+    alternative: "Sibelius",
+    overview:
+      "Write sheet music and listen to the result on an Apple silicon Mac. Start a score for a single instrument or arrange parts for an ensemble.",
+    features: [
+      "Choose instruments for a score",
+      "Write lead sheets and guitar tablature",
+      "Play back parts while editing",
+    ],
+  },
+  opendaw: {
+    alternative: "Ableton Live",
+    overview:
+      "Arrange audio and MIDI in a multitrack studio. The first build requires Node.js 23 or later and Rust nightly with the wasm32 target.",
+    features: [
+      "Edit melodies in the piano roll",
+      "Mix tracks with synthesizers and samplers",
+      "Trim quiet passages with Strip silence",
+    ],
+  },
+  rustyfiles: {
+    alternative: "Finder",
+    overview:
+      "Browse files in tiles or lists on an Apple silicon Mac running macOS 26 or later. Nearby sharing and automatic organization are off.",
+    features: [
+      "Jump between folders using the path bar",
+      "Browse photos and videos as tiles",
+      "Use a solid window for higher contrast",
+    ],
+  },
+  storybook: {
+    overview:
+      "Open a running local Storybook beside your coding agent. Enter the local address to inspect your component stories in an isolated tab.",
+    features: [
+      "Browse stories for individual components",
+      "Change props using interactive controls",
+      "Check components at different viewport widths",
+    ],
+  },
   design: {
     alternative: "Figma",
     overview:
@@ -28,7 +149,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   mail: {
     alternative: "Superhuman",
     overview:
-      "Agent-Native Mail is an open-source alternative to Superhuman for reading conversations, replying and following up. Messages that need attention come to the front, so a busy inbox gets easier to clear.",
+      "Agent-Native Mail is a free alternative to Superhuman for reading conversations, replying and following up. Messages that need attention come to the front, so a busy inbox gets easier to clear.",
     features: [
       "Read conversations with replies kept beside their history",
       "Bring messages that need attention to the front",
@@ -40,7 +161,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   calendar: {
     alternative: "Google Calendar",
     overview:
-      "Agent-Native Calendar is an open-source alternative to Google Calendar for planning your week and sharing your availability. See how meetings fit together, then let guests pick a slot from your bookable hours.",
+      "Agent-Native Calendar is a free alternative to Google Calendar for planning your week and sharing your availability. See how meetings fit together, then let guests pick a slot from your bookable hours.",
     features: [
       "See your schedule and invitations in one place",
       "Find time that works with colleagues",
@@ -76,13 +197,12 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   "open-webui": {
     alternative: "ChatGPT",
     overview:
-      "Open WebUI is a free, open-source alternative to ChatGPT for chatting with AI models you choose. It starts with nothing connected, and your conversations, prompts and notes stay in a private database on your Mac.",
+      "Open WebUI lets you chat with a model on your Mac or connect to a provider. If you use a remote model, your messages go to that provider.",
     features: [
       "Chat with a model you run yourself",
       "Connect a provider you already use",
       "Keep conversations in a private local database",
       "Save prompts and notes for later",
-      "Start with no account and no data leaving your Mac",
     ],
   },
   zen: {
@@ -130,7 +250,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
       "Track the time you spend on each task",
       "Block out your day with a planner",
       "Keep tasks in local storage with no account",
-      "Install mods for focus limits or an All Tasks view",
+      "Pin three priorities or reschedule overdue tasks",
     ],
   },
   stackedit: {
@@ -141,8 +261,6 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
       "Write in Markdown with headings, links and lists",
       "Preview the formatted page beside your draft",
       "Draft articles, READMEs and notes in the browser",
-      "Work on READMEs, articles and notes",
-      "See headings and lists as you type",
     ],
   },
   brave: {
@@ -154,7 +272,6 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
       "Adjust Shields for an individual site",
       "Ask Leo to summarize a long article",
       "Browse the web with a Chromium-based engine",
-      "Open sites without ad clutter",
     ],
   },
   readest: {
@@ -184,13 +301,11 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   notecraft: {
     alternative: "Microsoft OneNote",
     overview:
-      "NoteCraft is a free, open-source alternative to Microsoft OneNote for keeping written notes, sketches and reference material together. Notebooks live in ordinary folders on your device, so you decide how to organize and back them up.",
+      "NoteCraft is a free, open-source alternative to Microsoft OneNote for sketching beside your notes. Use it as a scratchpad. Save your work elsewhere before refreshing or closing the tab.",
     features: [
       "Keep notes, sketches and references on one page",
       "Place a diagram beside meeting notes",
-      "Store notebooks in ordinary folders on your device",
-      "Organize and back up notebooks your own way",
-      "Edit as long as the tab stays open",
+      "Tag a paragraph or add a to-do",
     ],
   },
   wordcraft: {
@@ -225,7 +340,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
       "Calculate with formulas",
       "Format cells to organize your data",
       "Filter and sort rows",
-      "Comment on cells",
+      "Ask @Claude or @ChatGPT about a cell in a comment",
       "Save each finished edit on your Mac",
     ],
   },
@@ -244,7 +359,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   mailcraft: {
     alternative: "Microsoft Outlook",
     overview:
-      "MailCraft is a free, open-source alternative to Microsoft Outlook that brings messages, appointments, contacts and tasks into one window. It opens with a sample inbox offline, so you can explore the layout right away.",
+      "This offline demo of MailCraft lets you explore mail, appointments, contacts and tasks with sample messages. You can’t connect your Outlook inbox here.",
     features: [
       "Browse messages in a familiar folder and reading pane",
       "Keep appointments, contacts and tasks in one window",
@@ -267,13 +382,13 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   "code-server": {
     alternative: "Visual Studio Code",
     overview:
-      "Code OSS is a free, open-source alternative to Visual Studio Code for writing software in a full editor. It keeps its own private profile and opens only the project folder you choose.",
+      "VS Code (OSS) uses code-server to open a local project in a private profile. Edit files, run terminal commands and review Git changes in the same window.",
     features: [
       "Browse project files in a familiar file tree",
       "Run commands in the built-in terminal",
       "Review and commit changes with Git tools",
       "Install extensions from Open VSX",
-      "Copy selections for a local assistant with optional mods",
+      "Review proposed edits from @Claude or @ChatGPT with Route comments",
     ],
   },
   zed: {
@@ -315,13 +430,12 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   openclaw: {
     alternative: "Manus",
     overview:
-      "OpenClaw is a free, open-source alternative to Manus for chatting with AI agents. It runs on your Mac in a private folder, with channels and cron jobs kept off until you opt in.",
+      "OpenClaw is a free, open-source alternative to Manus for chatting with AI agents. It runs on your Mac in a private folder, with messaging channels and scheduled jobs disabled.",
     features: [
       "Chat with agents in the Control UI",
       "Inspect tool runs as agents work",
       "Manage local sessions on your Mac",
       "Keep your data in a private folder",
-      "Turn on channels and cron jobs when ready",
     ],
   },
   t3: {
@@ -348,9 +462,8 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   plannotator: {
-    alternative: "Google Docs",
     overview:
-      "Plannotator is a free, open-source alternative to Google Docs for reviewing a plan before work begins. Read through a proposal, revise the wording and attach questions to the passages that need a decision.",
+      "Plannotator helps you review a plan before work begins. Read through a proposal, revise the wording and attach questions to the passages that need a decision.",
     features: [
       "Review a plan before work begins",
       "Revise a proposal in a Markdown editor",
@@ -360,9 +473,8 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   jsoncrack: {
-    alternative: "Postman",
     overview:
-      "JSON Crack is a free, open-source alternative to Postman for making sense of JSON responses. It turns a long, nested file into a diagram, so you can see how records fit together.",
+      "JSON Crack helps you visualize JSON responses. It turns a long, nested file into a diagram, so you can see how records fit together.",
     features: [
       "Turn nested data into a visual diagram",
       "See how records fit together at a glance",
@@ -442,9 +554,8 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   worldmonitor: {
-    alternative: "Dataminr",
     overview:
-      "World Monitor is a free, open-source alternative to Dataminr for following global news and events on a live map. It brings reporting, weather and economic data into one dashboard, so you can see where events happen.",
+      "World Monitor helps you follow global news and events on a live map. It brings reporting, weather and economic data into one dashboard, so you can see where events happen.",
     features: [
       "Follow global news on a live map",
       "See weather alongside world events",
@@ -560,9 +671,8 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   jspaint: {
-    alternative: "Adobe Fresco",
     overview:
-      "JS Paint is a free, open-source alternative to Adobe Fresco that brings the familiar feel of classic Microsoft Paint to the browser. Start a quick sketch or simple image edit right away with a small toolbox and a visible palette.",
+      "JS Paint brings the familiar feel of classic Microsoft Paint to the browser. Start a quick sketch or simple image edit right away with a small toolbox and a visible palette.",
     features: [
       "Sketch quickly with a small, familiar toolbox",
       "Draw pixel art with a mouse or touchscreen",
@@ -653,9 +763,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   fontcraft: {
-    alternative: "Glyphs",
+    alternative: "Typeface",
     overview:
-      "FontCraft is a free, open-source alternative to Glyphs for managing the fonts you choose for brands, publications and digital products. Bring your font folders into one visual library and compare how families set the same words.",
+      "FontCraft helps you manage the fonts you choose for brands, publications and digital products. Bring your font folders into one visual library and compare how families set the same words.",
     features: [
       "Bring your font folders into one visual library",
       "Compare how different families set the same words",
@@ -700,9 +810,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   soundcraft: {
     alternative: "Adobe Audition",
     overview:
-      "SoundCraft is a free, open-source alternative to Adobe Audition for recording and editing multitrack audio. Each voice and instrument stays on its own track, so you can revise one part without recording the rest again.",
+      "SoundCraft is a free, open-source alternative to Adobe Audition for mixing multitrack audio. Record your voice in another app, then import the take and balance it against the music on a separate track.",
     features: [
-      "Record a performance onto multiple tracks",
+      "Automate track volume as the mix plays",
       "Arrange recordings alongside software instruments",
       "Mix everything into a finished track",
       "Revise one part without re-recording the rest",

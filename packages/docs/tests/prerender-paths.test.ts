@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 
+import { DOCS_LOCALES, sitePathForLocale } from "../app/components/docs-locale";
 import { isRedirectedDocsPath } from "../app/components/docs-slug-redirects";
 import { storeApps } from "../app/components/store-site/store-content";
 import { isModIndexable } from "../app/components/store-site/store-mod-details";
 import { mods } from "../app/components/store-site/store-mods-data";
+import enUS from "../app/i18n/en-US";
 import {
   buildPrerenderPaths,
   isRequestRenderedAppPath,
@@ -52,8 +54,7 @@ describe("buildPrerenderPaths", () => {
     expect(paths).toContain("/ja-jp/docs/actions-overview/");
     expect(paths).toContain("/about/");
     expect(paths).toContain("/apps/calendar/");
-    // oracle-change: legacy apps are excluded from Store app pages.
-    expect(paths).not.toContain("/apps/store/figcraft/");
+    expect(paths).toContain("/apps/store/figcraft/");
     // oracle-change: Readest returned to the public catalog. Cover the whole current browse list.
     expect(
       paths.filter((path) => path.startsWith("/apps/store/")).sort(),
@@ -72,6 +73,20 @@ describe("buildPrerenderPaths", () => {
         .map((mod) => "/apps/mods/" + mod.id + "/")
         .sort(),
     );
+  });
+
+  it("prerenders translated workflows except the pending SVG-Edit comparison", () => {
+    const rendered = new Set(paths);
+    for (const locale of DOCS_LOCALES) {
+      expect(rendered.has(sitePathForLocale("/apps/mods/", locale))).toBe(
+        false,
+      );
+      for (const id of Object.keys(enUS.store.modGuides)) {
+        const path = sitePathForLocale("/apps/mods/" + id + "/", locale);
+        // oracle-change: Every locale must exclude the pending SVG-Edit comparison until Desktop verification.
+        expect(rendered.has(path)).toBe(id !== "svgedit-merge-shades");
+      }
+    }
   });
 
   it("keeps query-sensitive Getting Started roots on the SSR path", () => {

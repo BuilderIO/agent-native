@@ -1,30 +1,36 @@
+import { alternativesGuide } from "./guides";
+import { guideData } from "./guides/comparisons";
 import {
   appScreenshots,
-  apps,
+  storeApps,
   type App,
+  type appGroups,
   type Screenshot,
 } from "./store-content";
 import { listingCopy } from "./store-listing-copy";
 
 export const alternativesPath = "/apps/alternatives/";
 
-type AppId = (typeof apps)[number]["id"];
+type ListedId = (typeof appGroups)[number]["ids"][number];
 
 // Include adjacent workflows only when the guide explains the narrower fit.
-const additionalMatches = {
+const additionalMatches: Partial<Record<ListedId, string[]>> = {
+  excalidraw: ["tldraw"],
+  zed: ["Visual Studio Code"],
   mail: ["Gmail"],
-  mailspring: ["Microsoft Outlook"],
+  compositor: ["Pixelmator Pro"],
   stackedit: ["Notion"],
   mermaid: ["Miro"],
   filmcraft: ["Premiere Pro", "CapCut"],
-  opencut: ["Premiere Pro"],
   photocraft: ["Pixelmator Pro"],
   lightcraft: ["Pixelmator Pro"],
   dbeaver: ["DataGrip"],
   drawdb: ["Lucidchart"],
   graphviz: ["Lucidchart"],
   wordcraft: ["Google Docs"],
-} satisfies Partial<Record<AppId, string[]>>;
+  univer: ["Microsoft Excel"],
+  openslide: ["Microsoft PowerPoint"],
+};
 
 const slugs: Record<string, string> = {
   "Visual Studio Code": "vs-code",
@@ -40,6 +46,19 @@ export type Comparison = {
   apps: [App, ...App[]];
   shot: Screenshot;
 };
+
+function pageApps(slug: string) {
+  const page = guideData(slug) && alternativesGuide(slug);
+  if (!page) return;
+  const outside = page.outside?.map(({ id }) => id) ?? [];
+  return Object.keys(page.apps)
+    .filter((id) => !outside.includes(id))
+    .map((id) => {
+      const app = storeApps.find((entry) => entry.id === id);
+      if (!app) throw new Error("Unknown app on the " + slug + " page: " + id);
+      return app;
+    });
+}
 
 function buildComparisons() {
   const byProduct = new Map<string, { name: string; apps: App[] }>();
@@ -59,18 +78,27 @@ function buildComparisons() {
       throw new Error("Ambiguous comparison slug: " + slug);
     if (!guide.apps.includes(app)) guide.apps.push(app);
   }
-  for (const app of apps) {
+  for (const app of storeApps) {
     const listing = listingCopy(app.id);
-    if (listing) add(listing.alternative, app);
+    if (!listing) throw new Error("Missing Store listing for " + app.id);
+    if (listing.alternative) add(listing.alternative, app);
   }
   for (const [id, names] of Object.entries(additionalMatches)) {
-    const app = apps.find((entry) => entry.id === id);
-    if (!app) throw new Error("Missing app for alternative: " + id);
+    const app = storeApps.find((entry) => entry.id === id);
+    if (!app) throw new Error("Unlisted alternative: " + id);
     for (const name of names) add(name, app);
   }
-  // The first app supplies both the screenshot and the desktop CTA.
-  const guides = Array.from(byProduct, ([slug, { name, apps }]): Comparison => {
-    const primary = apps.find((app) => appScreenshots(app).length > 0);
+  const recommended: Record<string, string> = {
+    figma: "figcraft",
+    outlook: "mailcraft",
+  };
+  const guides = Array.from(byProduct, ([slug, listed]): Comparison => {
+    const { name } = listed;
+    const chosen = pageApps(slug);
+    const apps = chosen ?? listed.apps;
+    const primary =
+      (chosen ? undefined : apps.find((app) => app.id === recommended[slug])) ??
+      apps.find((app) => appScreenshots(app).length > 0);
     const shot = primary && appScreenshots(primary)[0];
     if (!primary || !shot)
       throw new Error("Missing comparison artwork for " + name);

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+  <linearGradient id="bg" x1=".2" x2=".74" y2="1"><stop offset="0%" stop-color="#ff968d"/><stop offset="50%" stop-color="#f25b68"/><stop offset="100%" stop-color="#973492"/></linearGradient>
+  <linearGradient id="paper" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#dfebff"/></linearGradient>
+  <linearGradient id="ruby" x2="0" y2="1"><stop offset="0%" stop-color="#ffbf73"/><stop offset="50%" stop-color="#ff5465"/><stop offset="100%" stop-color="#c3215e"/></linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#bg)"/>
+  <path fill="none" d="M32 35V49L22 55M32 49L42 55" stroke="#32285c" stroke-width="4"/>
+  <rect x="9" y="15" width="46" height="33" rx="6" fill="#171b48" opacity=".22"/>
+  <rect x="9" y="12" width="46" height="33" rx="6" fill="url(#paper)"/>
+  <rect x="6" y="9" width="52" height="7" rx="3" fill="#362757"/>
+  <path fill="url(#ruby)" d="M26 20V40L43 30Z"/>
+  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>
+</svg>

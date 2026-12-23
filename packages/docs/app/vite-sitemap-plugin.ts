@@ -34,6 +34,7 @@ import {
 import { loadSiteContentFromDisk } from "../lib/site-content-node";
 import { communityApps } from "./components/community-apps";
 import {
+  DOCS_HOME_SLUG,
   DOCS_LOCALES,
   docsLocaleFromSegment,
   docsMarkdownPathForSlug,
@@ -43,10 +44,37 @@ import {
   type DocsLocale,
 } from "./components/docs-locale";
 import { isRedirectedDocsPath } from "./components/docs-slug-redirects";
-import { buildStorePages } from "./components/store-site/store-pages";
+import { methodologyMarkdown } from "./components/store-site/benchmark-methodology";
+import {
+  benchmarkHref,
+  benchmarkIndex,
+  benchmarkMethodology,
+} from "./components/store-site/benchmark-pages";
+import {
+  alternatives,
+  alternativesPath,
+} from "./components/store-site/store-alternatives-data";
+import {
+  appsMarkdown,
+  buildStorePages,
+  buildModPages,
+} from "./components/store-site/store-pages";
+import {
+  appValues,
+  gradeColumns,
+  gradesMarkdown,
+  rankApps,
+  rankingNote,
+} from "./components/store-site/store-scoring";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
-import { buildAlternativesPages } from "./lib/alternatives-pages.server";
+import {
+  buildAlternativesPages,
+  guideScore,
+} from "./lib/alternatives-pages.server";
+import { storeMessages } from "./lib/store-messages.server";
+import { benchmarkRows } from "./lib/store-report.server";
+import { buildReviewPages } from "./lib/store-review.server";
 
 export const SITE_URL = "https://www.agent-native.com";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -75,6 +103,7 @@ function createLastmodLookup(rootDir: string): (filePath: string) => Date {
 }
 
 function siteGeneratorOptions(rootDir: string): AgentWebVitePluginOptions {
+  let pages: AgentWebPage[] | undefined;
   const { VITE_STORE_SITE } = loadEnv(
     process.env.NODE_ENV ?? "production",
     rootDir,
@@ -88,8 +117,28 @@ function siteGeneratorOptions(rootDir: string): AgentWebVitePluginOptions {
     siteUrl: SITE_URL,
     description:
       "Open source framework for building apps where AI agents and UI share one state model.",
-    pages: () => buildAgentWebPages(rootDir),
+    pages: () => (pages ??= buildAgentWebPages(rootDir)),
     sitemapGroup: sitemapGroupForPage,
+    llmsTxtPages(pages) {
+      const directories = [
+        "/apps/",
+        "/apps/alternatives/",
+        benchmarkIndex.path,
+        "/apps/mods/",
+      ];
+      return pages
+        .filter((page) => !docsLocaleFromSegment(page.path.split("/")[1]))
+        .map(({ path, title, description }) => ({
+          path,
+          title,
+          ...(description ? { description } : {}),
+        }))
+        .sort(
+          (a, b) =>
+            Number(directories.includes(b.path)) -
+            Number(directories.includes(a.path)),
+        );
+    },
     whenToUse: [
       ...(VITE_STORE_SITE === "false"
         ? []
@@ -179,9 +228,18 @@ function siteGeneratorOptions(rootDir: string): AgentWebVitePluginOptions {
 }
 
 export function sitemapPlugin(): Plugin {
-  return createAgentWebVitePlugin(
-    siteGeneratorOptions(path.resolve(__dirname, "..")),
-  ) as unknown as Plugin;
+  const options = siteGeneratorOptions(path.resolve(__dirname, ".."));
+  return {
+    ...(createAgentWebVitePlugin(options) as unknown as Plugin),
+    config() {
+      const pages =
+        typeof options.pages === "function" ? options.pages() : options.pages;
+      const paths = pages
+        .filter((page) => sitemapGroupForPage(page) === "en-us")
+        .map((page) => page.path);
+      return { define: { __SITE_PUBLIC_PATHS__: JSON.stringify(paths) } };
+    },
+  };
 }
 
 export function sitemapGroupForPage(page: AgentWebPage): string {
@@ -202,6 +260,7 @@ export function buildPrerenderPaths(): string[] {
     .filter(
       (page) =>
         !draftSlugs.has(page.docSlug) &&
+        page.docSlug !== DOCS_HOME_SLUG &&
         page.docSlug !== "getting-started" &&
         !isRedirectedDocsPath(page.path) &&
         !isRequestRenderedAppPath(page.path) &&
@@ -413,6 +472,7 @@ function buildDocsSitePages(rootDir: string): DocsSitePage[] {
     : [];
 
   const templateSource = fs.readFileSync(templateCardPath, "utf8");
+  const newerHosted = new Set(["mail", "calendar"]);
   const templatePages = parseTemplatePages(templateSource).map((template) => {
     const copy = enUS.templates[template.slug];
     return {
@@ -426,7 +486,11 @@ function buildDocsSitePages(rootDir: string): DocsSitePage[] {
         "",
         `- Replaces or augments: ${copy.replaces}`,
         `- CLI: \`${template.cliCommand}\``,
-        template.demoUrl ? `- Demo: ${template.demoUrl}` : undefined,
+        template.demoUrl
+          ? (newerHosted.has(template.slug)
+              ? "- Newer hosted version, separate from this template: "
+              : "- Demo: ") + template.demoUrl
+          : undefined,
         `- Source: https://github.com/BuilderIO/agent-native/tree/main/templates/${template.slug}`,
         "",
       ]
@@ -619,7 +683,10 @@ ${enUS.store.title} ${enUS.store.tagline}
       path: sitePathForLocale("/apps"),
       title: "Agent-Native Apps",
       description: enUS.store.tagline,
-      markdown: `# Agent-Native Apps\n\n${enUS.store.tagline}\n`,
+      markdown:
+        VITE_STORE_SITE === "false"
+          ? `# Agent-Native Apps\n\n${enUS.store.tagline}\n`
+          : appsMarkdown(),
       lastmod: gitLastmod(
         path.resolve(rootDir, "app/components/store-site/store-content.ts"),
       ),
@@ -643,10 +710,16 @@ ${enUS.store.title} ${enUS.store.tagline}
       lastmod: gitLastmod(path.resolve(rootDir, "app/routes/skills.tsx")),
     },
     ...buildAlternativesPages(VITE_STORE_SITE),
+    ...(VITE_STORE_SITE === "false" ? [] : benchmarkPages()),
     ...buildSiteContentPages(loadSiteContentFromDisk(rootDir)),
     ...docsPages,
     ...localizedDocsPages,
     ...buildStorePages(VITE_STORE_SITE),
+    ...(VITE_STORE_SITE === "false"
+      ? []
+      : DOCS_LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).flatMap(
+          (locale) => buildModPages(locale, storeMessages[locale]),
+        )),
     ...templatePages,
     ...communityPages,
   ]);
@@ -741,4 +814,51 @@ function titleFromSlug(slug: string): string {
     .filter(Boolean)
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join(" ");
+}
+
+function benchmarkPages() {
+  const result = rankApps(benchmarkRows().map(guideScore));
+  const note = rankingNote(result);
+  const list = (title: string, rows: typeof result.ranked) =>
+    rows.length
+      ? [
+          "## " + title,
+          "",
+          ...rows.map((row) =>
+            [
+              `- [${row.app} vs. ${row.original}](${benchmarkHref(row)})`,
+              ...gradesMarkdown(
+                appValues(row),
+                gradeColumns.map(() => true),
+              ).map((line) => line.slice(2)),
+            ].join("; "),
+          ),
+          "",
+        ]
+      : [];
+  return [
+    ...buildReviewPages(guideScore, SITE_URL),
+    {
+      ...benchmarkIndex,
+      markdown: [
+        "# " + benchmarkIndex.title,
+        "",
+        benchmarkIndex.description,
+        "",
+        ...(note ? [note, ""] : []),
+        ...list("Rankings", result.ranked),
+        ...list("Not ranked yet", result.unranked),
+        `- [${benchmarkMethodology.title}](${benchmarkMethodology.path})`,
+        "",
+        `## [All comparison guides](${alternativesPath})`,
+        "",
+        ...alternatives.map(({ name, path }) => `- [${name}](${path})`),
+        "",
+      ].join("\n"),
+    },
+    {
+      ...benchmarkMethodology,
+      markdown: methodologyMarkdown(),
+    },
+  ];
 }

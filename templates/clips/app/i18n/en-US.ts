@@ -1272,6 +1272,8 @@ const messages = {
     titleLabel: "Title",
     combining:
       "Combining with ffmpeg.wasm — {{progress}}%. Large stitches may take a minute.",
+    combiningWithoutProgress:
+      "Combining with ffmpeg.wasm. Large stitches may take a minute.",
     combine: "Combine",
   },
   inviteDialog: {
@@ -1551,6 +1553,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "Delete space",
     renameSpace: "Rename space",
+    nameTaken: "A space with this name already exists in this organization.",
     deleteTitle: 'Delete "{{name}}"?',
     deleteDescription:
       "This will delete the space and remove it from all recordings. This action cannot be undone.",
@@ -1697,6 +1700,10 @@ const messages = {
     editLabel: "Edit clip title",
   },
   chapterList: {
+    intro: "Introduction",
+    copyChapters: "Copy chapters",
+    loopSelection: "Loop selection",
+    stopLoop: "Stop looping",
     add: "Add chapters",
     editLabel: "Edit chapters",
     placeholder: "0:00 Introduction\n1:30 Next section",
@@ -2221,6 +2228,7 @@ const messages = {
     flowSavingHistory: "Saving to history…",
     flowPasted: "Pasted",
     flowCopied: "Copied to clipboard",
+    flowAlsoOnClipboard: "Also copied to your clipboard",
     flowPastedHistoryFailed: "Pasted, but history wasn’t saved",
     flowCopiedHistoryFailed: "Copied, but history wasn’t saved",
     flowHistoryNotSaved: "Dictation history wasn’t saved",

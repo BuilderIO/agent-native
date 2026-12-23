@@ -164,6 +164,28 @@ afterEach(() => {
   window.history.replaceState(null, "", "/");
 });
 
+it("keeps static loader data stable and seeds pages that shuffle Store shelves", async () => {
+  const { loader } = await import("./root");
+  const load = (path: string) =>
+    loader({ url: new URL(path, "https://example.com") } as Parameters<
+      typeof loader
+    >[0]);
+
+  for (const path of [
+    "/docs/actions-defining/",
+    "/ja-jp/docs/",
+    "/apps/store/mail/",
+    "/articles/",
+  ]) {
+    const data = await load(path);
+    expect(data.storeSeed).toBeNull();
+    expect(await load(path)).toEqual(data);
+  }
+  for (const path of ["/", "/es-es/", "/apps", "/fr-fr/apps/mods/"]) {
+    expect((await load(path)).storeSeed).toBeTypeOf("number");
+  }
+});
+
 describe("RootShell tree stability", () => {
   it("keeps page content mounted across the mounted flip", async () => {
     const { RootShell } = await import("./root");

@@ -59,6 +59,7 @@ export interface DesktopDownloadManifest {
   tag: string;
   pub_date: string | null;
   notes?: string;
+  stale?: boolean;
   assets: {
     name: string;
     url: string;
@@ -290,6 +291,7 @@ export async function getDesktopDownloadManifest(
   if (cached) {
     if (now - cached.ts >= CACHE_FRESH_MS) {
       void refreshDesktopDownloadManifest(channel).catch(() => undefined);
+      return { ...cached.data, stale: true };
     }
     return cached.data;
   }

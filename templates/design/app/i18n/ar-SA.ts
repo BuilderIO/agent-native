@@ -1748,6 +1748,7 @@ export default {
       copyOf: "نسخة من {{route}}",
       made: "تاريخ الإنشاء",
       differs: "الاختلافات عن النسخة المباشرة",
+      leftOut: "مستبعد: لا يوجد موقع مصدر",
       frames_zero: "{{count}} إطار",
       frames_one: "{{count}} إطار",
       frames_two: "{{count}} إطاران",
@@ -2493,6 +2494,8 @@ export default {
     copyAgentPrompt: "نسخ موجّه الوكيل",
   },
   layersPanel: {
+    stressText: "إطالة النص",
+    checkTapZones: "فحص مناطق اللمس",
     title: "الطبقات",
     screens: "الإطارات",
     pages: "الصفحات",

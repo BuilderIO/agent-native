@@ -595,7 +595,6 @@ export default function ShareRoute() {
   const [currentMs, setCurrentMs] = useState(startMs);
   const [commentOpen, setCommentOpen] = useState(false);
   const [commentAtMs, setCommentAtMs] = useState(0);
-  const [commentDraft, setCommentDraft] = useState("");
   const [isPlayerFullscreen, setIsPlayerFullscreen] = useState(false);
   const {
     session,
@@ -1721,8 +1720,8 @@ export default function ShareRoute() {
                     }
                     recordingId={recording.id}
                     atMs={commentAtMs}
-                    draft={commentDraft}
-                    onDraftChange={setCommentDraft}
+                    currentUserEmail={session?.email}
+                    orgId={session?.orgId}
                     onClose={() => setCommentOpen(false)}
                     onAdded={() => {
                       void dataQ.refetch();
@@ -1990,6 +1989,7 @@ export default function ShareRoute() {
                         comments={comments}
                         currentMs={playbackMs}
                         getCurrentMs={resolvePlaybackMs}
+                        orgId={session?.orgId}
                         {...(session?.email
                           ? { currentUserEmail: session.email }
                           : {})}
@@ -2075,6 +2075,7 @@ export default function ShareRoute() {
                   accessToken={recording.mediaAccessToken ?? undefined}
                 />
                 <TranscriptPanel
+                  playerRef={playerRef}
                   segments={transcriptSegments}
                   fullText={transcriptFullText}
                   durationMs={recording.durationMs}

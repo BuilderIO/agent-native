@@ -2,6 +2,7 @@ use ignore::WalkBuilder;
 use rayon::prelude::*;
 use regex::Regex;
 use serde::Serialize;
+use sha2::{Digest, Sha256};
 use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -41,10 +42,33 @@ fn has_spaced_brand_violation(line: &str) -> bool {
     WRONG_TITLE_CASE_RE.is_match(line)
 }
 
+// Match the TypeScript guard. Installed mods depend on exact patch, attribution
+// and README bytes. New copy in the same package still gets checked.
+static LEGACY_MOD_READMES: LazyLock<HashMap<String, String>> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("legacy-mod-readmes.json")).unwrap()
+});
+static MOD_MANIFEST: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^mods/[^/]+/[^/]+/mod\.json$").unwrap());
+static LEGACY_AUTHOR: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r#"^\s*"author": "Agent[ ]Native",?$"#).unwrap());
+
 fn check_brand_file(rel: &str, text: &str) -> Vec<String> {
-    if rel == "scripts/guard-agent-native-brand.ts" {
+    if rel == "scripts/guard-agent-native-brand.ts"
+        || (rel.starts_with("mods/") && rel.ends_with(".patch"))
+    {
         return Vec::new();
     }
+    if let Some(expected) = LEGACY_MOD_READMES.get(rel) {
+        let actual: String = Sha256::digest(text.as_bytes())
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect();
+        if actual == *expected {
+            return Vec::new();
+        }
+    }
+    let manifest = MOD_MANIFEST.is_match(rel);
+    let audacity = rel.starts_with("mods/audacity/");
     // Fast prefilter: skip files without "agent" (case-insensitive)
     if !text.as_bytes().windows(5).any(|w| w.eq_ignore_ascii_case(b"agent")) {
         return Vec::new();
@@ -54,10 +78,17 @@ fn check_brand_file(rel: &str, text: &str) -> Vec<String> {
     for (idx, line) in lines.iter().enumerate() {
         let cur_ok = BRAND_PRAGMA_RE.is_match(line);
         let prev_ok = idx > 0 && BRAND_PRAGMA_RE.is_match(lines[idx - 1]);
-        if cur_ok || prev_ok {
+        if cur_ok || prev_ok || (manifest && LEGACY_AUTHOR.is_match(line)) {
             continue;
         }
-        if has_spaced_brand_violation(line) {
+        let menu_copy;
+        let copy = if audacity {
+            menu_copy = line.replace(concat!("Nyquist > Agent", " Native >"), "Nyquist >");
+            menu_copy.as_str()
+        } else {
+            *line
+        };
+        if has_spaced_brand_violation(copy) {
             out.push(format!("{}:{}", rel, idx + 1));
         }
     }

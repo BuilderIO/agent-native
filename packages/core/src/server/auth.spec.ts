@@ -7183,7 +7183,16 @@ describe("server/auth", () => {
       delete process.env.ACCESS_TOKEN;
       delete process.env.ACCESS_TOKENS;
 
+      vi.stubEnv("AUTH_ALLOWED_EMAIL_DOMAINS", "example.com");
       const signUpEmail = vi.fn(async ({ body }: any) => {
+        if (body.email === "new@example.com") {
+          const { enforceSignupAdmission } =
+            await import("../org/signup-admission.js");
+          return enforceSignupAdmission({
+            email: body.email,
+            emailVerified: false,
+          });
+        }
         if (body.email === "existing@example.com") {
           throw new Error("User already exists");
         }
@@ -7255,6 +7264,20 @@ describe("server/auth", () => {
       });
       expect(googleEvent.res.status).toBe(403);
       expect(signUpEmail).toHaveBeenCalledTimes(2);
+
+      const unverifiedEvent = createJsonPostEvent(
+        "/_agent-native/auth/register",
+        {
+          email: "new@example.com",
+          password: "test-password",
+        },
+      );
+      await expect(registerHandler(unverifiedEvent)).resolves.toEqual({
+        code: "SIGNUP_VERIFIED_EMAIL_REQUIRED",
+        error:
+          "This workspace requires a verified email address. Ask your administrator how to sign in.",
+      });
+      expect(unverifiedEvent.res.status).toBe(403);
     });
 
     it("returns 500 for unknown signup failures on the lazy fallback route", async () => {
@@ -9097,26 +9120,20 @@ describe("server/auth", () => {
       expect(JSON.stringify(body)).not.toContain('select "id"');
     });
 
-    it("logs the real Better Auth code/message and reports to Sentry before sanitizing an error body", async () => {
+    it("reports unexpected Better Auth errors and localizes expected signup refusals without reporting them", async () => {
       vi.stubEnv("NODE_ENV", "production");
       delete process.env.ACCESS_TOKEN;
       delete process.env.ACCESS_TOKENS;
 
+      const handler = vi.fn(async () =>
+        Response.json(
+          { code: "INVALID_ORIGIN", message: "Invalid origin" },
+          { status: 403 },
+        ),
+      );
       vi.doMock("./better-auth-instance.js", () => ({
         getBetterAuth: vi.fn(async () => ({
-          handler: vi.fn(
-            async () =>
-              new Response(
-                JSON.stringify({
-                  code: "INVALID_ORIGIN",
-                  message: "Invalid origin",
-                }),
-                {
-                  status: 403,
-                  headers: { "content-type": "application/json" },
-                },
-              ),
-          ),
+          handler,
           api: {
             getSession: vi.fn(async () => null),
             signInEmail: vi.fn(),
@@ -9184,6 +9201,30 @@ describe("server/auth", () => {
         expect.objectContaining({ route: "better-auth" }),
       );
 
+      handler.mockResolvedValueOnce(
+        Response.json(
+          { message: "SIGNUP_VERIFIED_EMAIL_REQUIRED" },
+          { status: 403 },
+        ),
+      );
+      consoleErrorSpy.mockClear();
+      const refused = await baHandler(
+        createJsonPostEvent(
+          "/_agent-native/auth/ba/sign-up/email",
+          { email: "new@example.com", password: "test-password" },
+          { "accept-language": "fr-FR" },
+        ),
+      );
+      const guidance =
+        "Cet espace de travail nécessite une adresse e-mail vérifiée. Demandez à votre administrateur comment vous connecter.";
+      expect(refused.status).toBe(403);
+      await expect(refused.json()).resolves.toEqual({
+        code: "SIGNUP_VERIFIED_EMAIL_REQUIRED",
+        error: guidance,
+        message: guidance,
+      });
+      expect(captureAuthError).toHaveBeenCalledTimes(1);
+      expect(consoleErrorSpy).not.toHaveBeenCalled();
       consoleErrorSpy.mockRestore();
     });
 

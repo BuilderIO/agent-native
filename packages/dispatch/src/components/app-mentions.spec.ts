@@ -1,5 +1,8 @@
 import type { AgentThreadState } from "@agent-native/agentkit/client";
-import { describe, expect, it } from "vitest";
+import { parseQueueMessageInput } from "@agent-native/agentkit/protocol";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
 
 import { firstTaggedAppId } from "../lib/chat-app-marks";
 import {
@@ -8,7 +11,16 @@ import {
   appsUsedByReplyTo,
   isListedAppAgent,
   rankAppMentionItems,
+  useDispatchAppMentionProps,
 } from "./app-mentions";
+
+vi.mock("./layout/Layout", () => ({
+  useDispatchWorkspaceAppLauncher: () => ({
+    workspaceApps: [{ id: "mail", name: "Mail", source: "workspace" }],
+  }),
+}));
+
+vi.mock("@agent-native/core/client/i18n", () => ({ useT: () => String }));
 
 function thread(overrides: Partial<AgentThreadState>): AgentThreadState {
   return {
@@ -27,6 +39,28 @@ const text = (id: string, role: "user" | "assistant") => ({
 });
 
 describe("app mention tokens", () => {
+  it("provides a path accepted by the submission protocol", () => {
+    function Composer() {
+      const item = useDispatchAppMentionProps().composerMentionItems?.[0];
+      if (!item) throw new Error("Expected a workspace app mention");
+      const message = { id: "message", threadId: "thread", text: "Check mail" };
+      const reference = {
+        type: "mention",
+        path: item.refPath || "",
+        name: item.label,
+        source: item.source,
+        refType: item.refType,
+        refId: item.refId,
+      };
+      parseQueueMessageInput({
+        ...message,
+        submissionPayload: { ...message, references: [reference] },
+      });
+      return null;
+    }
+    expect(() => renderToStaticMarkup(createElement(Composer))).not.toThrow();
+  });
+
   it("reads the app id from a mention icon and a sent message", () => {
     expect(appIdFromMentionIcon("app:calendar")).toBe("calendar");
     expect(appIdFromMentionIcon("file")).toBeNull();

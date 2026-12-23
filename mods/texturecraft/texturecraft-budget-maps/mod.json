@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "texturecraft-budget-maps",
+  "app": "texturecraft",
+  "title": "Budget maps",
+  "description": "Estimate delivery memory by set and channel with mip levels, comparing full and half resolution formats.",
+  "summary": "Estimate delivery memory by set and channel with mip levels, comparing full and half resolution formats.",
+  "base": "ba453860ff28cca2a571b95cebbe19753a8713e5",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add a read-only Budget Maps command to the TextureCraft File menu. Estimate delivery GPU memory per texture set (including UDIM tiles) and per channel with exact mip-chain summation, comparing full versus half resolution across explicit pixel format profiles (GPU BC7/BC5/BC4, RGBA8/R8, RGBA16F/R16F, or exact channel storage formats) and optional memory caps, closing cleanly on Escape."
+  }
+}

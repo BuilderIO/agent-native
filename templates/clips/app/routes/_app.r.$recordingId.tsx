@@ -885,7 +885,6 @@ export default function RecordingPage() {
   } | null>(null);
   const [commentOpen, setCommentOpen] = useState(false);
   const [commentAtMs, setCommentAtMs] = useState(0);
-  const [commentDraft, setCommentDraft] = useState("");
   const [isPlayerFullscreen, setIsPlayerFullscreen] = useState(false);
   const [descriptionExpanded, setDescriptionExpanded] = useState(false);
   const [reactionPickerOpen, setReactionPickerOpen] = useState(false);
@@ -3205,6 +3204,7 @@ export default function RecordingPage() {
         comments={comments}
         currentMs={playbackMs}
         getCurrentMs={resolvePlaybackMs}
+        orgId={session?.orgId}
         currentUserEmail={session?.email}
         currentUserName={session?.name}
         enableComments={recording.enableComments}
@@ -3248,6 +3248,7 @@ export default function RecordingPage() {
           />
           <div className="min-h-0 flex-1">
             <TranscriptPanel
+              playerRef={playerRef}
               // A file picked on one clip must not be confirmed onto the
               // next one this page shows.
               key={recording.id}
@@ -3898,8 +3899,8 @@ export default function RecordingPage() {
                         open={commentOpen && canComment}
                         recordingId={recording.id}
                         atMs={commentAtMs}
-                        draft={commentDraft}
-                        onDraftChange={setCommentDraft}
+                        currentUserEmail={session?.email}
+                        orgId={session?.orgId}
                         onClose={() => setCommentOpen(false)}
                         onAdded={() => {
                           if (isCompactLayout) setPanel("comments");

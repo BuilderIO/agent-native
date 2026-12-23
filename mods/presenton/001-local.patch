@@ -1,0 +1,294 @@
+diff --git a/servers/nextjs/app/AgentNativeBridgeMount.tsx b/servers/nextjs/app/AgentNativeBridgeMount.tsx
+new file mode 100644
+index 0000000..dba13a6
+--- /dev/null
++++ b/servers/nextjs/app/AgentNativeBridgeMount.tsx
+@@ -0,0 +1,18 @@
++"use client";
++
++import { editorBridge } from "@/lib/agentNativeBridge";
++
++// Capture the launcher's one-time `agent-native:editor` MessagePort handshake as early as this
++// client module evaluates - before React hydration commits - so a handshake that arrives before the
++// component tree mounts is not missed. Mirrors the univer mod's module-scope registration. Guarded
++// off the server and off a non-embedded (top-level) window; the trusted parent/origin check is
++// enforced inside editorBridge.listen().
++if (typeof window !== "undefined" && window.parent !== window) {
++  editorBridge.listen();
++}
++
++// Rendered by the root layout so this module is always part of the client bundle graph (otherwise
++// the side effect above could be tree-shaken away). Renders nothing.
++export default function AgentNativeBridgeMount() {
++  return null;
++}
+diff --git a/servers/nextjs/app/MixpanelInitializer.tsx b/servers/nextjs/app/MixpanelInitializer.tsx
+index caccf10..61e3a80 100644
+--- a/servers/nextjs/app/MixpanelInitializer.tsx
++++ b/servers/nextjs/app/MixpanelInitializer.tsx
+@@ -1,24 +1,9 @@
+ 'use client';
+ 
+-import { useEffect } from 'react';
+-import { initMixpanel, MixpanelEvent, trackEvent } from '@/utils/mixpanel';
+-import { usePathname } from 'next/navigation';
+-
++// Telemetry is disabled in the Agent Native local build: Mixpanel is never initialized and no
++// analytics event is sent. This stays a passthrough so the layout tree is unchanged.
+ export function MixpanelInitializer({ children }: { children: React.ReactNode }) {
+-  const pathname = usePathname();
+-
+-  // Initialize once
+-  useEffect(() => {
+-    initMixpanel();
+-  }, []);
+-
+-  useEffect(() => {
+-    trackEvent(MixpanelEvent.PageView, { url: pathname });
+-  }, [pathname]);
+-
+   return <>{children}</>;
+ }
+ 
+ export default MixpanelInitializer;
+-
+-
+diff --git a/servers/nextjs/app/layout.tsx b/servers/nextjs/app/layout.tsx
+index 0ea1b7b..0800558 100644
+--- a/servers/nextjs/app/layout.tsx
++++ b/servers/nextjs/app/layout.tsx
+@@ -10,6 +10,7 @@ import { AppDirectionProvider } from "@/components/AppDirectionProvider";
+ import MixpanelInitializer from "./MixpanelInitializer";
+ import { Toaster } from "@/components/ui/sonner";
+ import TailwindBrowserRuntime from "@/components/runtime/TailwindBrowserRuntime";
++import AgentNativeBridgeMount from "./AgentNativeBridgeMount";
+ 
+ const TOAST_TOP_OFFSET = 76;
+ 
+@@ -68,6 +69,7 @@ export default async function RootLayout({
+   return (
+     <html lang={locale} dir={dir}>
+       <body className="antialiased">
++        <AgentNativeBridgeMount />
+         <NextIntlClientProvider locale={locale} messages={messages}>
+           <AppDirectionProvider dir={dir}>
+             <Providers>
+diff --git a/servers/nextjs/lib/agentNativeBridge.ts b/servers/nextjs/lib/agentNativeBridge.ts
+new file mode 100644
+index 0000000..c4b178f
+--- /dev/null
++++ b/servers/nextjs/lib/agentNativeBridge.ts
+@@ -0,0 +1,151 @@
++// Agent Native editor bridge client (Store mod).
++//
++// The launcher transfers a MessagePort to this guest frame with an early
++// `{ channel: "agent-native:editor" }` window message posted from the embedding shell. Over that
++// port the host sends `{ type: "assistants", assistants }` (the @mention roster) and, after a
++// mention, `{ type: "result", id, ok }` then a single `{ type: "reply", deliveryId, text }` that
++// carries the complete answer (the host batches the final reply; it is not streamed in deltas).
++// The guest asks by posting `{ type: "mention", id, mention: { handle, source, deliveryId, prompt } }`.
++// Nothing is sent until the user presses Ask; no LLM key is involved on this path.
++
++export interface EditorAssistant {
++  readonly handle: string;
++  readonly name: string;
++}
++
++export interface SendMentionInput {
++  readonly handle: string;
++  readonly source: string;
++  readonly prompt: string;
++  readonly onReply: (text: string) => void;
++}
++
++export interface EditorListenOptions {
++  readonly target?: Pick<Window, "addEventListener" | "removeEventListener">;
++  readonly parent?: unknown;
++  readonly parentOrigin?: string | undefined;
++}
++
++export interface EditorBridgeClient {
++  attach(port: MessagePort): void;
++  listen(options?: EditorListenOptions): () => void;
++  available(): boolean;
++  getAssistants(): readonly EditorAssistant[];
++  subscribeAssistants(fn: (assistants: readonly EditorAssistant[]) => void): () => void;
++  sendMention(input: SendMentionInput): Promise<boolean>;
++}
++
++// The origin of the shell frame that embeds this guest, when the browser reports it. Mirrors the
++// univer mod: `ancestorOrigins[0]` is the immediate embedder. Returns undefined when unknown, so the
++// handshake still proceeds on the source/channel/port checks alone.
++export function trustedParentOrigin(): string | undefined {
++  if (typeof window === "undefined") return undefined;
++  const origins = (window.location as Location & { ancestorOrigins?: DOMStringList }).ancestorOrigins;
++  const origin = origins?.[0];
++  return origin && origin !== "null" ? origin : undefined;
++}
++
++// Accept the MessagePort handshake only from the trusted embedding parent frame: the message must
++// come from `window.parent` (never this frame itself or any other window), carry the editor channel
++// and a port, and - when the embedder origin is known - match that origin. Pure, for testing.
++export function acceptsEditorHandshake(
++  event: Pick<MessageEvent, "source" | "origin" | "data" | "ports">,
++  parent: unknown,
++  parentOrigin: string | undefined,
++): boolean {
++  if (event.source !== parent || event.data?.channel !== "agent-native:editor" || !event.ports?.[0]) {
++    return false;
++  }
++  return parentOrigin === undefined || event.origin === parentOrigin;
++}
++
++function randomId(): string {
++  const c = (globalThis as { crypto?: Crypto }).crypto;
++  // crypto.randomUUID and the fallback both satisfy the host's deliveryId pattern
++  // /^[a-zA-Z0-9._:-]{1,160}$/.
++  return c?.randomUUID ? c.randomUUID() : `d-${Date.now()}-${Math.random().toString(16).slice(2)}`;
++}
++
++export function createEditorBridgeClient(): EditorBridgeClient {
++  let port: MessagePort | null = null;
++  let assistants: readonly EditorAssistant[] = [];
++  const assistantSubs = new Set<(a: readonly EditorAssistant[]) => void>();
++  const replyHandlers = new Map<string, (text: string) => void>();
++  const pending = new Map<number, (ok: boolean) => void>();
++  // The host requires Number.isSafeInteger(id); a monotonic counter from 1 stays safe.
++  let nextId = 1;
++
++  function onPortMessage(event: MessageEvent) {
++    const data = event.data as Record<string, unknown> | null;
++    if (!data || typeof data !== "object") return;
++    if (data.type === "assistants" && Array.isArray(data.assistants)) {
++      assistants = (data.assistants as unknown[])
++        .filter((a): a is EditorAssistant =>
++          !!a && typeof a === "object" &&
++          typeof (a as EditorAssistant).handle === "string" &&
++          typeof (a as EditorAssistant).name === "string",
++        )
++        .map((a) => ({ handle: a.handle, name: a.name }));
++      for (const fn of assistantSubs) fn(assistants);
++    } else if (data.type === "reply" && typeof data.deliveryId === "string") {
++      // The host delivers the complete reply once; hand it over and drop the handler.
++      const handler = replyHandlers.get(data.deliveryId);
++      if (handler) {
++        replyHandlers.delete(data.deliveryId);
++        handler(typeof data.text === "string" ? data.text : "");
++      }
++    } else if (data.type === "result" && typeof data.id === "number") {
++      pending.get(data.id)?.(data.ok === true);
++      pending.delete(data.id);
++    }
++  }
++
++  function attach(next: MessagePort): void {
++    port?.close();
++    port = next;
++    port.onmessage = onPortMessage;
++    port.start?.();
++  }
++
++  function listen(options: EditorListenOptions = {}): () => void {
++    const target = options.target ?? (typeof window !== "undefined" ? window : undefined);
++    if (!target) return () => undefined;
++    const parent = "parent" in options
++      ? options.parent
++      : typeof window !== "undefined" ? window.parent : undefined;
++    const parentOrigin = "parentOrigin" in options ? options.parentOrigin : trustedParentOrigin();
++    const handler = (event: Event) => {
++      const message = event as MessageEvent;
++      if (!acceptsEditorHandshake(message, parent, parentOrigin)) return;
++      attach(message.ports[0]!);
++    };
++    target.addEventListener("message", handler);
++    return () => target.removeEventListener("message", handler);
++  }
++
++  return {
++    attach,
++    listen,
++    available: () => port !== null,
++    getAssistants: () => assistants,
++    subscribeAssistants(fn) {
++      assistantSubs.add(fn);
++      fn(assistants);
++      return () => assistantSubs.delete(fn);
++    },
++    sendMention({ handle, source, prompt, onReply }) {
++      if (!port) return Promise.resolve(false);
++      const id = nextId++;
++      const deliveryId = randomId();
++      replyHandlers.set(deliveryId, onReply);
++      const active = port;
++      return new Promise<boolean>((resolve) => {
++        pending.set(id, resolve);
++        active.postMessage({ type: "mention", id, mention: { handle, source, deliveryId, prompt } });
++      });
++    },
++  };
++}
++
++/** Process-wide singleton the slide affordance and the early handshake listener share. */
++export const editorBridge: EditorBridgeClient = createEditorBridgeClient();
+diff --git a/servers/nextjs/next.config.mjs b/servers/nextjs/next.config.mjs
+index 90b26dd..a9c0062 100644
+--- a/servers/nextjs/next.config.mjs
++++ b/servers/nextjs/next.config.mjs
+@@ -40,44 +40,7 @@ const nextConfig = {
+     // /opt/Presenton. Next's optimizer writes to <distDir>/cache, so emit direct
+     // image URLs for that build instead of attempting runtime cache writes.
+     unoptimized: isElectronBuild || isElectronRuntime,
+-    remotePatterns: [
+-      {
+-        protocol: "https",
+-        hostname: "pub-7c765f3726084c52bcd5d180d51f1255.r2.dev",
+-      },
+-      {
+-        protocol: "https",
+-        hostname: "pptgen-public.ap-south-1.amazonaws.com",
+-      },
+-      {
+-        protocol: "https",
+-        hostname: "pptgen-public.s3.ap-south-1.amazonaws.com",
+-      },
+-      {
+-        protocol: "https",
+-        hostname: "img.icons8.com",
+-      },
+-      {
+-        protocol: "https",
+-        hostname: "present-for-me.s3.amazonaws.com",
+-      },
+-      {
+-        protocol: "https",
+-        hostname: "yefhrkuqbjcblofdcpnr.supabase.co",
+-      },
+-      {
+-        protocol: "https",
+-        hostname: "images.unsplash.com",
+-      },
+-      {
+-        protocol: "https",
+-        hostname: "picsum.photos",
+-      },
+-      {
+-        protocol: "https",
+-        hostname: "unsplash.com",
+-      },
+-    ],
++    remotePatterns: [],
+   },
+   
+ };
+diff --git a/servers/nextjs/next-env.d.ts b/servers/nextjs/next-env.d.ts
+--- a/servers/nextjs/next-env.d.ts
++++ b/servers/nextjs/next-env.d.ts
+@@ -1,6 +1,6 @@
+ /// <reference types="next" />
+ /// <reference types="next/image-types/global" />
+-import "./.next-build/dev/types/routes.d.ts";
+-import "./.next-build/dev/types/root-params.d.ts";
++import "./.next-build/types/routes.d.ts";
++import "./.next-build/types/root-params.d.ts";
+ 
+ // NOTE: This file should not be edited

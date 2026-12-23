@@ -1,9 +1,10 @@
 import { useT } from "@agent-native/core/client/i18n";
 
+import type enUS from "../../i18n/en-US";
 import { listings } from "./store-listing-data";
 
 export type Listing = {
-  alternative: string;
+  alternative?: string;
   overview: string;
   features: readonly string[];
 };
@@ -14,13 +15,39 @@ export function listingCopy(id: string): Listing | undefined {
   return listings[id];
 }
 
+type StoreCopy = typeof enUS.store | ReturnType<typeof useT>;
+
+function craftTagline(id: string, copy: StoreCopy) {
+  const product = id.endsWith("craft")
+    ? listingCopy(id)?.alternative
+    : undefined;
+  if (!product) return undefined;
+  return typeof copy === "function"
+    ? copy("store.craftTagline", { product })
+    : copy.craftTagline.replace("{{product}}", product);
+}
+
+export function listingText(id: string, copy: StoreCopy) {
+  const summary =
+    typeof copy === "function"
+      ? copy(`store.summaries.${id}`)
+      : copy.summaries[id as keyof typeof copy.summaries];
+  const comparison = craftTagline(id, copy);
+  return {
+    comparison,
+    summary,
+    tagline: comparison ?? summary,
+    description: comparison ? comparison + " · " + summary : summary,
+  };
+}
+
 export function useListingCopy(id: string): Listing | undefined {
   const t = useT();
   const base = listings[id];
   if (!base) return undefined;
   const key = `store.listing.${id}`;
   return {
-    alternative: t(`${key}.alternative`, { defaultValue: base.alternative }),
+    alternative: base.alternative,
     overview: t(`${key}.overview`, { defaultValue: base.overview }),
     features: base.features.map((feature, index) =>
       t(`${key}.features.${index}`, { defaultValue: feature }),

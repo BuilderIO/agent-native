@@ -1,12 +1,14 @@
 import { withSsrHtmlContentType } from "@agent-native/core/shared";
 import {
   redirect,
+  useSearchParams,
   type ClientLoaderFunctionArgs,
   type LoaderFunctionArgs,
 } from "react-router";
 
 import { StoreApps } from "../components/store-site/store-apps";
 import { storeHubMeta } from "../components/store-site/store-meta";
+import { StoreModsPage } from "../components/store-site/store-mods-page";
 import { storeSharePath } from "../components/store-site/store-pages";
 import {
   STORE_SITE_ENABLED,
@@ -14,6 +16,8 @@ import {
   storeRequestEnabled,
   useStoreSite,
 } from "../components/store-site/store-site-flag";
+import type enUS from "../i18n/en-US";
+import type { loader as rootLoader } from "../root";
 import TemplatesPage, {
   loader as loadTemplates,
   meta as templatesMeta,
@@ -38,13 +42,28 @@ export function clientLoader({
   return redirectStoreShare(request) ?? null;
 }
 
-export const meta: import("react-router").MetaFunction = ({ location }) =>
+export const meta: import("react-router").MetaFunction<
+  typeof loader,
+  { root: typeof rootLoader }
+> = ({ location, params, matches }) =>
   STORE_SITE_ENABLED
-    ? storeHubMeta(location.search, false)
+    ? storeHubMeta(
+        location.search,
+        false,
+        params.locale,
+        matches.at(0)?.loaderData.messages as
+          | Pick<typeof enUS, "guides" | "store">
+          | null
+          | undefined,
+      )
     : isPreview(location.search)
       ? [{ name: "robots", content: "noindex" }]
       : templatesMeta();
 
 export default function AppsIndex() {
-  return useStoreSite() ? <StoreApps /> : <TemplatesPage />;
+  const store = useStoreSite();
+  const [params] = useSearchParams();
+  if (!store) return <TemplatesPage />;
+  // Direct links to a mod without its own page still use ?tab=mods&mod=.
+  return params.get("tab") === "mods" ? <StoreModsPage /> : <StoreApps />;
 }

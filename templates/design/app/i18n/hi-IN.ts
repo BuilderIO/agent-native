@@ -1733,6 +1733,7 @@ export default {
       copyOf: "{{route}} की कॉपी",
       made: "बनाई गई",
       differs: "लाइव से अंतर",
+      leftOut: "छोड़ा गया: स्रोत स्थान नहीं",
       frames_one: "{{count}} फ़्रेम",
       frames_other: "{{count}} फ़्रेम",
     },
@@ -2446,6 +2447,8 @@ export default {
     copyAgentPrompt: "एजेंट प्रॉम्प्ट कॉपी करें",
   },
   layersPanel: {
+    stressText: "टेक्स्ट बढ़ाएँ",
+    checkTapZones: "टैप क्षेत्र जाँचें",
     title: "परतें",
     screens: "फ़्रेम",
     pages: "पेज",

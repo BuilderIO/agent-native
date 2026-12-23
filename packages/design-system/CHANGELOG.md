@@ -1,5 +1,42 @@
 # @agent-native/design-system
 
+## 0.246.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.245.5
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.245.4
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.245.3
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.245.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.245.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- de183d8: Align the Design inspector's position and size controls to the Studio grid and reserve space for four-digit minimum and maximum values in compact panels.
+
 ## 0.245.0
 
 ### Patch Changes

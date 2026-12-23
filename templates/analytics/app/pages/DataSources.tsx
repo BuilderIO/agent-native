@@ -32,6 +32,10 @@ import {
   WhoField,
 } from "@agent-native/toolkit/app/settings";
 import {
+  GOOGLE_SHEETS_CONNECT_PATH,
+  GOOGLE_SHEETS_EXPORT_SOURCE_ID,
+} from "@shared/google-sheets-export";
+import {
   IconAlertCircle,
   IconApi,
   IconBrandGithub,
@@ -2204,7 +2208,10 @@ export default function DataSources() {
     focusedSourceResolution.status === "unknown"
       ? focusedSourceResolution.requestedId
       : null;
-  const focusedSourceId = focusedSource?.id ?? "";
+  const focusedSourceId =
+    focusedSourceResolution.status === "entry"
+      ? focusedSourceResolution.id
+      : (focusedSource?.id ?? "");
   const showAskContinuation = searchParams.get("returnTo") === "ask";
   const [search, setSearch] = useState(() => focusedSource?.name ?? "");
   const [activeId, setActiveId] = useState(focusedSourceId);
@@ -2375,13 +2382,13 @@ export default function DataSources() {
   };
 
   const googleSheetsEntry: SourceEntry = {
-    id: "google-sheets-export",
+    id: GOOGLE_SHEETS_EXPORT_SOURCE_ID,
     name: t("dataSources.googleSheetsExport"),
     description: t("dataSources.googleSheetsExportDescription"),
     category: "analytics",
     logo: (
       <SourceLogo
-        id="google-sheets-export"
+        id={GOOGLE_SHEETS_EXPORT_SOURCE_ID}
         name={t("dataSources.googleSheetsExport")}
         fallbackIcon={IconFileSpreadsheet}
       />
@@ -2406,6 +2413,7 @@ export default function DataSources() {
         provider="google_sheets"
         label={t("dataSources.googleSheets")}
         connected={googleSheetsConnected}
+        returnPath={GOOGLE_SHEETS_CONNECT_PATH}
         scope="user"
         showDescription={false}
       />
