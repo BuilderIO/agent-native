@@ -40,7 +40,7 @@ export const mods = [
   { id: "calendar-focus-blocks", app: "calendar", width: 1860, height: 1215 },
   { id: "mail-compose-dock", app: "mail", width: 1440, height: 900 },
   { id: "mail-unanswered-questions", app: "mail", width: 1440, height: 900 },
-  { id: "calendar-meeting-briefs", app: "calendar", width: 1860, height: 1215 },
+  { id: "calendar-meeting-briefs", app: "calendar" },
   { id: "pdfcraft-compare-ocr", app: "pdfcraft", width: 1280, height: 800 },
   {
     id: "hyperframes-linked-narration",
