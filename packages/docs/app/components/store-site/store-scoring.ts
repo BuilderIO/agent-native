@@ -252,6 +252,7 @@ export type GradeValue = {
   standard?: string | undefined;
 };
 export type ProductGrades = {
+  name?: string | undefined;
   overall: number | null;
   cells: GradeValue[];
   /** The app the others are compared with. */
@@ -301,6 +302,7 @@ export function appValues(
   const [features, files, speed, project = releases, feedback] =
     result?.values ?? [];
   return {
+    name: result?.app,
     overall: result?.score ?? null,
     cells: [
       { value: features },
@@ -409,6 +411,25 @@ const everyGrade = ({ overall, cells }: ProductGrades): GradeValue[] => [
   ...cells,
 ];
 
+/**
+ * Says why a page with one alternative leaves User feedback out when only the
+ * original has that grade.
+ */
+export function feedbackNote(products: ProductGrades[]) {
+  const feedback = ({ cells }: ProductGrades) =>
+    cells.at(gradeColumns.indexOf("User feedback") - 1);
+  const others = products.filter(({ original }) => !original);
+  const app = others.at(0);
+  const original = products.find((product) => product.original);
+  if (!app?.name || others.length > 1 || !original) return;
+  const own = feedback(app);
+  if (own?.value != null || feedback(original)?.value == null) return;
+  if (own?.gap === "few")
+    return `${app.name} doesn’t have enough user reports for a grade.`;
+  if (own?.gap === "unsearched")
+    return `We’re still collecting user reports for ${app.name}.`;
+}
+
 /** These columns stay while they’re empty. Every app is due both grades. */
 const alwaysShown = ["Features", "Development"];
 
@@ -438,8 +459,12 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
         !(shown && items.some(({ value }) => value != null)),
     };
   });
+  const reports = feedbackNote(products);
   const missing = columns
-    .filter((column) => column.ungraded)
+    .filter(
+      ({ ungraded, label }) =>
+        ungraded && !(reports && label === "User feedback"),
+    )
     .map(({ label }) => label);
   // Overall is the last to come, so it’s named last.
   const names = [
@@ -449,6 +474,7 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
   const shown = columns.map((column) => column.shown);
   const notes = [
     names.length ? waitingFor(names) : undefined,
+    reports,
     shown[0]
       ? notCountedText(
           columns.flatMap((column) => (column.shown ? [column.label] : [])),
@@ -494,7 +520,7 @@ export function missingGrades(
   }
   const gap = missing
     .map((cell) => cell.gap)
-    .find((entry) => entry && entry !== "few");
+    .find((entry) => entry === "checking" || entry === "split");
   const needed = listed(
     missing.filter((cell) => !gap || cell.gap !== gap).map(({ need }) => need),
   );

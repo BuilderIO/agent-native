@@ -13,7 +13,7 @@ type CategoryId = "all" | "creative" | "editors" | "office" | "data";
 const copy = {
   pageTitle: benchmarkIndex.title,
   intro:
-    "Compare apps with open source code to the products they could replace. Some of these apps also have paid or closed parts. Choose a row to see the feature checks, file tests and measurements behind its score.",
+    "Compare open source apps to the products they could replace. Some of these apps also have paid or closed parts. Choose a row to see the feature checks, file tests and measurements behind its score.",
   methodology: "How we score apps",
   resources: "Further reading",
   guides: "All comparison guides",

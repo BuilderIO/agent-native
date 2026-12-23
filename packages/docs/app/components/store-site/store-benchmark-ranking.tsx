@@ -32,7 +32,7 @@ const text = {
   adjust: "Score weights",
   reset: "Reset",
   gap: "Adjust the weights above to match what matters to you.",
-  top: "The top {{n}} of {{total}}",
+  top: "The first {{n}} of {{total}}",
   rank: "Rank",
   app: "App",
   score: "Score",
@@ -54,6 +54,18 @@ const colors = ["#168477", "#75bfa4", "#daaa49", "#7197c6", "#aa8acc"];
 const muted = "text-[var(--b-text-secondary)]";
 const fine = "text-xs " + muted;
 const rule = "border-t border-[var(--b-border-subtle)]";
+
+// Browsers pick a dark or light track for each accent color. These draw their own, so they all match.
+const slider =
+  "mt-2 mb-1 block h-1.5 w-full cursor-pointer appearance-none rounded-full [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-[var(--fill)] [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[var(--fill)]";
+/** The track is filled up to the middle of the thumb, which is 1rem wide. */
+const sliderFill = (weight: number, color = "currentColor") => {
+  const end = `calc(${weight}% + ${0.5 - weight / 100}rem)`;
+  return {
+    "--fill": color,
+    background: `linear-gradient(to right, ${color} ${end}, color-mix(in oklab, var(--b-text-primary) 18%, transparent) ${end})`,
+  } as React.CSSProperties;
+};
 
 /** Moves one weight and shares the rest of the 100 among the others that count. */
 function redistribute(weights: Weights, index: number, next: number): Weights {
@@ -224,14 +236,14 @@ export function Ranking({
                     </span>
                   </span>
                   <input
-                    className="mt-1 block w-full cursor-pointer"
+                    className={slider}
                     type="range"
                     min="0"
                     max="100"
                     step="1"
                     aria-label={label}
                     value={weight}
-                    style={{ accentColor: colors[i] }}
+                    style={sliderFill(weight, colors[i])}
                     onChange={(event) =>
                       setWeights(
                         redistribute(

@@ -112,6 +112,19 @@ it("shows a Performance column only once an app in the ranking has a speed grade
   expect(headers(83).join()).toContain("Performance");
 });
 
+it("draws the same empty track on every weight", () => {
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  const tracks = view.getAllByRole("slider").map((slider) => {
+    expect(slider.style.accentColor).toBe("");
+    return /color-mix\([^)]*\)[^)]*\)/
+      .exec(slider.getAttribute("style") ?? "")?.[0]
+      .split(" calc")[0];
+  });
+  expect(tracks[0]).toContain("--b-text-primary");
+  expect(new Set(tracks).size).toBe(1);
+  expect(view.container.textContent).toContain("The first 12 of 60");
+});
+
 it("links to every guide, including comparisons outside the ranked sample", () => {
   const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
   const guides = view.getByRole("navigation", {

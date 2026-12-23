@@ -280,7 +280,8 @@ it("names phone app reviews for what they are and holds unchecked letters", asyn
   expect(benchmarkFeedback(none.sources)).toEqual({
     total: 0,
     score: null,
-    gap: "few",
+    // oracle-change: Nobody has searched for its reports under the new rule, so the app isn’t short of them yet.
+    gap: "unsearched",
   });
   expect(feedbackSummary(none).plus).toContain("46 bug reports on GitHub");
 });
