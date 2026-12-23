@@ -326,6 +326,35 @@ describe("CLI execution: JSON args, approvals, --help, inspect, and --remote", (
     });
   });
 
+  it("runs schemas that cannot be converted to JSON Schema", async () => {
+    const dir = makeTempDir("an-cli-custom-schema-");
+    const actionModule = path.resolve(import.meta.dirname, "../action.ts");
+    fs.mkdirSync(path.join(dir, "actions"), { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, "actions/echo.ts"),
+      [
+        `import { defineAction } from ${JSON.stringify(actionModule)};`,
+        'import { z } from "zod";',
+        "export default defineAction({",
+        '  description: "Echo custom-schema input",',
+        '  schema: z.object({ value: z.custom<string>((input) => typeof input === "string") }),',
+        "  run: async (input) => input,",
+        "});",
+        "",
+      ].join("\n"),
+    );
+
+    const logs: string[] = [];
+    vi.spyOn(console, "log").mockImplementation((...args) => {
+      logs.push(args.join(" "));
+    });
+
+    expect(await runActionCli(["echo", "--cwd", dir, "--value", "plain"])).toBe(
+      0,
+    );
+    expect(JSON.parse(logs.join("\n"))).toEqual({ value: "plain" });
+  });
+
   it("calls a remote HTTP endpoint via --remote and --token", async () => {
     const ping = defineAction({
       description: "Remote ping",

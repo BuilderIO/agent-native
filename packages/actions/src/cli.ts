@@ -656,9 +656,16 @@ export async function runActionCli(argv: readonly string[]): Promise<number> {
     return 0;
   }
 
+  let inputSchema: ReturnType<typeof schemaToJsonSchema>;
+  try {
+    inputSchema = schemaToJsonSchema(action.schema, "input", action.toolSchema);
+  } catch (error) {
+    if (action.toolSchema) throw error;
+    inputSchema = null;
+  }
   const input = coerceGatewayStringifiedArgs(
     coerceCliInput(flags, positionals[1]),
-    schemaToJsonSchema(action.schema, "input", action.toolSchema),
+    inputSchema,
   );
   const approvalFlag = flags["approved"] === true;
 
