@@ -55,6 +55,8 @@ export interface BuildAgentWebStaticFilesOptions {
    * and must then match `/^[a-z0-9][a-z0-9-]*$/`.
    */
   sitemapGroup?: (page: AgentWebPage) => string;
+  /** Selects entries for llms.txt without changing the full archive, mirrors or sitemaps. */
+  llmsTxtPages?: (pages: readonly AgentWebPage[]) => AgentWebPage[];
 }
 
 export interface AgentWebSitemapIndexEntry {
@@ -111,7 +113,10 @@ export function buildAgentWebStaticFiles(
   if (options.config.llmsTxt) {
     files.push({
       path: "llms.txt",
-      content: buildLlmsTxt(options),
+      content: buildLlmsTxt({
+        ...options,
+        pages: options.llmsTxtPages?.(options.pages) ?? options.pages,
+      }),
     });
     files.push({
       path: "llms-full.txt",

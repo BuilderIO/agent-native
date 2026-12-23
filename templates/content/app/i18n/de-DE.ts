@@ -40,13 +40,28 @@ const database = {
   githubLinkTitle: "GitHub-Ordner verknüpfen",
   githubNewCollectionTitle: "Neue Sammlung aus einem GitHub-Ordner",
   githubLinkDescription:
-    "Die Dokumente des Ordners erscheinen hier als schreibgeschützte Seiten und aktualisieren sich von selbst, wenn sich die Dateien auf GitHub ändern.",
+    "Die Dokumente des Ordners erscheinen hier als Seiten und aktualisieren sich von selbst, wenn sich die Dateien auf GitHub ändern.",
   githubNewCollectionDescription:
-    "Content erstellt eine Sammlung mit dem Namen des Ordners. Die Dokumente des Ordners erscheinen dort als schreibgeschützte Seiten und aktualisieren sich von selbst, wenn sich die Dateien auf GitHub ändern.",
+    "Content erstellt eine Sammlung mit dem Namen des Ordners. Die Dokumente des Ordners erscheinen dort als Seiten und aktualisieren sich von selbst, wenn sich die Dateien auf GitHub ändern.",
   githubLinkUrlLabel: "Link zum GitHub-Ordner",
   githubLinkUrlHelp:
     "Öffne den Ordner auf GitHub und kopiere die Adresse aus deinem Browser.",
   githubLinkCheck: "Ordner prüfen",
+  githubModeHeading: "Bearbeiten",
+  githubModeViewOnly: "Nur ansehen",
+  githubModeViewOnlyHelp:
+    "Um eine Seite zu ändern, bearbeite ihre Datei auf GitHub.",
+  githubModeReview: "Vor dem Zurückschreiben prüfen",
+  githubModeReviewHelp:
+    "Seiten werden hier bearbeitet. Der GitHub-Bot von Content schlägt diese Änderungen in einem Pull Request vor, und jeder Push wird mit ihnen zusammengeführt.",
+  githubModeBotNotInstalled:
+    "Zum Bearbeiten hier braucht dieses Repository den GitHub-Bot von Content.",
+  githubModeInstallBot: "Bot auf GitHub installieren",
+  githubModeCheckAgain: "Erneut prüfen",
+  githubModeBotSuspended:
+    "Der GitHub-Bot von Content ist auf diesem Repository gesperrt. Wer das Repository verwaltet, kann ihn in den GitHub-Einstellungen wieder aktivieren.",
+  githubModeBotUnreachable:
+    "Der GitHub-Bot von Content konnte für dieses Repository nicht geprüft werden.",
   githubLinkReading: "Ordner auf GitHub wird gelesen…",
   githubConnectChecking: "Deine GitHub-Verbindung wird geprüft…",
   githubConnectPrompt:
@@ -201,6 +216,8 @@ const database = {
     "Seiteninhalte werden geladen: {{done}} von {{total}}",
   sourceEditingGitHub:
     "Du kannst diese Seiten hier nicht bearbeiten. Bearbeite sie auf GitHub.",
+  sourceEditingGitHubReview:
+    "Du kannst diese Seiten hier bearbeiten. Wenn der GitHub-Bot von Content auf diesem Repository installiert ist, schlägt er diese Änderungen in einem Pull Request vor. Jeder Push zu GitHub wird mit ihnen zusammengeführt.",
   sourceEditingNotion:
     "Du kannst die Details aus Notion hier nicht bearbeiten. Bearbeite sie in Notion.",
   sourceEditingBuilderDetails:
@@ -228,6 +245,8 @@ const database = {
   sourceMatchedOn: "Seiten werden über {{field}} zugeordnet.",
   sourceMatchedOnIgnoringCase:
     "Seiten werden über {{field}} zugeordnet, ohne Groß- und Kleinschreibung zu beachten.",
+  sourceAmbiguousMatch:
+    "Einige Zellen sind leer, weil mehrere Quellzeilen passen. Prüfe das Abgleichfeld auf Duplikate.",
   sourceMatchedOnCustom:
     "Seiten werden über {{field}} mit einer eigenen Regel zugeordnet.",
   sourceUnlinkKeepsPages:
@@ -855,6 +874,32 @@ const editor = {
   githubSourceReadOnly:
     "Nur Ansicht. Diese Seite folgt einer Datei in GitHub und wird nach jedem Push aktualisiert.",
   githubSourceOpenFile: "In GitHub öffnen",
+  githubSourceReview:
+    "Diese Seite folgt einer Datei in GitHub. Wenn der GitHub-Bot von Content auf dem Repository installiert ist, schlägt er Änderungen von hier in einem Pull Request vor. Jeder Push wird mit diesen Änderungen zusammengeführt.",
+  githubSourceConflict:
+    "Ein Push zu GitHub hat etwas geändert, das auch hier bearbeitet wurde. Deshalb hat diese Seite ihre Änderungen behalten und diese Version der Datei übersprungen.",
+  githubSourceUseFile: "GitHub-Version verwenden",
+  githubSourceUseFileConfirmTitle: "GitHub-Version dieser Seite verwenden?",
+  githubSourceUseFileConfirmBody:
+    "Text, Titel und Spalten der Seite werden zu denen der Datei. Früherer Text und der Titel bleiben im Verlauf, frühere Spaltenwerte nicht.",
+  githubSourceTakingFile: "GitHub-Version wird übernommen…",
+  githubSourceUseFileFailed:
+    "Die GitHub-Version konnte nicht übernommen werden. Versuche es erneut.",
+  githubSourceUseFileQueued:
+    "Content übernimmt die GitHub-Version bei der nächsten Synchronisierung, sofern niemand die Seite vorher bearbeitet.",
+  githubSourceTryAgain: "Erneut versuchen",
+  githubSourceUseFileHeldAgain:
+    "Die Seite wurde nach der Anfrage bearbeitet. Content hat diese Änderungen behalten und die GitHub-Version nicht übernommen.",
+  githubSourceReviewSends:
+    "Diese Seite folgt einer Datei in GitHub. Änderungen hier gehen in einen Pull Request, und jeder Push wird mit ihnen zusammengeführt.",
+  githubWriteBackInPullRequest: "In PR #{{number}}",
+  githubWriteBackWaiting: "Neue Änderungen warten",
+  githubWriteBackWaitingReason:
+    "Neue Änderungen an dieser Seite warten darauf, an GitHub gesendet zu werden.",
+  githubWriteBackRefused: "Neue Änderungen nicht gesendet",
+  githubWriteBackRefusedReason:
+    "Neue Änderungen an dieser Seite können nicht an GitHub gesendet werden.",
+  githubWriteBackLine: "Siehe Zeile {{line}} der Datei.",
   syncedPageBuilder: "Diese Seite stammt aus dem Modell {{name}} in Builder.",
   syncedPageBuilderReadOnly:
     "Änderungen hier werden nicht an Builder gesendet.",
@@ -1072,6 +1117,8 @@ const editor = {
     imageAdded: "Bild hinzugefügt",
     imagesAdded: "Bilder hinzugefügt",
     imageBroken: "Bild konnte nicht geladen werden",
+    audioBroken: "Audio konnte nicht geladen werden",
+    videoBroken: "Video konnte nicht geladen werden",
     imageCopied: "Bild kopiert.",
     imageDownloadStarted: "Bild-Download gestartet.",
     imageLinkHint: "Funktioniert mit jedem Bild aus dem Internet",
@@ -1606,10 +1653,12 @@ const rawLiterals = {
   publicDocument: {
     chat: "Chat",
     freeAndOpenSource: "Kostenlos und Open Source auf GitHub",
+    openToRead: "Öffne diese Seite in Content, um sie zu lesen.",
     pagePath: "Seitenpfad",
     privateDescription:
       "Bitte den Eigentümer, es mit deinem Konto oder Arbeitsbereich zu teilen, bevor du diesen Link öffnest.",
     privateTitle: "Dieses Dokument ist privat",
+    restInContent: "Das ist der Anfang der Seite. Der Rest steht in Content.",
     signIn: "Anmelden",
     signUp: "Registrieren",
     signUpFree: "Kostenlos registrieren",
@@ -1791,6 +1840,8 @@ const exactEnglish = {
       "Der Text wurde nach dem Annehmen bearbeitet, daher bleibt der Vorschlag angenommen. Ändere den Text selbst zurück.",
     suggestionUndoAcceptDecidedAgain:
       "Er wurde seitdem erneut geöffnet oder angenommen und bleibt daher, wie er ist.",
+    suggestionRedoAcceptChanged:
+      "Er wurde nach dem Rückgängigmachen des Annehmens geändert und bleibt daher, wie er ist.",
     suggestionDecisionReverted:
       "Er ist wieder offen. Alles, was Sie seitdem eingegeben haben, bleibt erhalten.",
     proposalDecisionReverted:
@@ -2176,6 +2227,9 @@ const overrides = {
     labDependencies: "Abhängigkeiten",
     labDependenciesDescription:
       "Gibt einer Sammlung die Spalten „Blockiert durch“ und „Blockiert“, damit eine Zeile angeben kann, auf welche Zeilen sie wartet.",
+    labSaveCheck: "Prüfung des Speicherns",
+    labSaveCheckDescription:
+      "Vergleicht beim Schreiben, was Content speichert, mit dem, was die neue Art zu speichern speichern würde. Deine Seiten werden wie gewohnt gespeichert, und die Ergebnisse enthalten nie deine Texte.",
     labSlashAdvancedCode: "Erweiterte Codeblöcke",
     labSlashAdvancedCodeDescription:
       "Fügt Code- und Code-Tab-Blöcke zum Slash-Menü hinzu.",

@@ -27,6 +27,38 @@ Com `ORG_CREATION=closed`, a criação de organizações é recusada até que `A
 
 Mantenha um endereço de administrador de bootstrap verificado disponível para a configuração inicial e a recuperação.
 
+## Deixe seu aplicativo decidir quem pode se cadastrar
+
+Com `AUTH_SIGNUP=app`, o seu próprio código decide quem recebe uma conta, como alguém que já pagou. Registre uma política de cadastro em um plugin do servidor:
+
+```ts filename="server/plugins/signup.ts"
+import { registerSignupAdmission } from "@agent-native/core/org";
+import { defineNitroPlugin } from "@agent-native/core/server";
+
+import { hasPaid } from "../lib/customers.js";
+
+export default defineNitroPlugin(() => {
+  registerSignupAdmission({
+    id: "customers",
+    async admit({ email, hasPendingInvitation }) {
+      const admitted = hasPendingInvitation || (await hasPaid(email));
+      return { status: admitted ? "admitted" : "refused" };
+    },
+  });
+});
+```
+
+Salvo as exceções abaixo, uma conta só é criada se uma política retornar `admitted`. Retornar `undefined` significa que ela não tem opinião. Um erro, ou a falta de resposta em cinco segundos, conta como recusa. Se você registrar várias, basta uma recusa.
+
+- **Endereços não confirmados:** `emailVerified` é `false` em um cadastro por senha, porque a política é executada antes de a pessoa confirmar o endereço. Também é `false` no SSO corporativo e no login por outro aplicativo. Mantenha `AUTH_REQUIRE_EMAIL_VERIFICATION=1` para que uma conta com senha só possa ser usada depois de confirmar o endereço.
+- **Convites:** neste modo, um convite sozinho não admite ninguém. Verifique `hasPendingInvitation`, como no exemplo.
+- **Quem não passa pela política:** os endereços em `AUTH_BOOTSTRAP_ADMINS` e as contas criadas por SCIM. `AUTH_ALLOWED_EMAIL_DOMAINS` continua valendo primeiro.
+- **Efeitos colaterais:** um mesmo cadastro pode consultar a política mais de uma vez, então ela não deve alterar dados.
+- **O que a pessoa recusada vê:** uma mensagem de que o workspace é somente para convidados. Se os cadastros por senha precisarem verificar o e-mail, ela é orientada a verificar a caixa de entrada, para que a página não revele quais endereços têm conta.
+- **Desenvolvimento local:** a conta automática `dev@local.test` também passa pela política.
+
+Com `open` ou `invited`, uma política registrada pode recusar alguém que essa configuração admitiria. Ela não pode admitir alguém que a configuração recusaria.
+
 ## Chaves e funções da empresa
 
 Em uma implantação administrada, um proprietário ou administrador salva a chave LLM da empresa para a organização na configuração do provedor e ativa **Restringir chaves de API pessoais** (`manage-provider-key-policy`) para manter os membros nos provedores da empresa. A restrição impede que os membros salvem ou usem chaves pessoais de provedores; as chaves armazenadas são preservadas e voltam a funcionar quando a configuração é desativada. Proprietários e administradores ainda podem manter uma chave pessoal como alternativa.

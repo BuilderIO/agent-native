@@ -43,6 +43,12 @@ export default defineAction({
       .describe("Optional department filter (e.g. 'Sales', 'Marketing')"),
     limit: z.number().int().min(1).max(200).optional().default(50),
     nextPage: z.string().max(64).optional(),
+    excludeSourceKind: z
+      .enum(["dbt"])
+      .optional()
+      .describe(
+        "Optional: leave out generated source-index entries of this kind",
+      ),
   }),
   http: { method: "GET" },
   mcpTool: true,
@@ -85,6 +91,11 @@ export default defineAction({
       sourceIndexStatus = sourceIndex.status;
       if (sourceIndex.status === "available") {
         for (const entry of sourceIndexDictionaryEntries(sourceIndex.bundle)) {
+          if (
+            args.excludeSourceKind &&
+            entry.sourceKind === args.excludeSourceKind
+          )
+            continue;
           collect(entry);
         }
       }
@@ -164,7 +175,9 @@ export default defineAction({
               result.scopeRank === 2 || result.trustRank > strongestScopeTrust,
           )
         : ranked;
-    const cursorSearch = `${q.toLowerCase()}\n${dept}`;
+    const cursorSearch = `${q.toLowerCase()}\n${dept}${
+      args.excludeSourceKind ? `\n${args.excludeSourceKind}` : ""
+    }`;
     const page = paginateSearchResults({
       search: cursorSearch,
       results: scopeFiltered.map(({ entry }) => entry),

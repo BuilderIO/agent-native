@@ -107,7 +107,7 @@ function OwnerProbe() {
 }
 
 const mounted: Array<{ root: Root; container: HTMLDivElement }> = [];
-let releasePendingWrite: (() => void) | undefined;
+let releasePendingStorage: (() => void) | undefined;
 async function mount(client: QueryClient, gated: boolean) {
   const container = document.createElement("div");
   document.body.appendChild(container);
@@ -129,21 +129,26 @@ async function mount(client: QueryClient, gated: boolean) {
   return container;
 }
 
+function renderedOwner(container: HTMLDivElement) {
+  return container.querySelector("[data-testid=owner]")?.textContent;
+}
+
 async function waitForText(container: HTMLDivElement, text: string) {
   await expect
-    .poll(() => container.querySelector("[data-testid=owner]")?.textContent, {
+    .poll(() => renderedOwner(container), {
       timeout: 3_500,
     })
     .toBe(text);
 }
 
 afterEach(async () => {
-  releasePendingWrite?.();
-  releasePendingWrite = undefined;
+  releasePendingStorage?.();
+  releasePendingStorage = undefined;
   for (const entry of mounted.splice(0)) {
     await act(async () => entry.root.unmount());
     entry.container.remove();
   }
+  vi.useRealTimers();
   await clearActionQueryCache();
   setActionQueryCacheStorage(undefined);
   sessionState.set(null);
@@ -152,8 +157,10 @@ afterEach(async () => {
 });
 
 it("releases the real Gate on a stalled key scan and stops its late cleanup at the next scope", async () => {
+  vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
   sessionState.set(USER_A);
   const heldKeys = deferred<string[]>();
+  releasePendingStorage = () => heldKeys.resolve([]);
   const firstKeysStarted = deferred<void>();
   const firstKeysFinished = deferred<void>();
   const records = new Map<string, PersistedClient>([
@@ -199,7 +206,10 @@ it("releases the real Gate on a stalled key scan and stops its late cleanup at t
   await firstKeysStarted.promise;
 
   // Cleanup has not completed, so the bounded restore path must not begin.
-  await waitForText(container, "fresh A");
+  expect(fetchMock).not.toHaveBeenCalled();
+  await act(async () => vi.advanceTimersByTimeAsync(2_000));
+  await act(async () => vi.advanceTimersByTimeAsync(1));
+  expect(renderedOwner(container)).toBe("fresh A");
   expect(getCalls).toEqual([]);
   expect(deleteCalls).toEqual([]);
   expect(records.has(SCOPE_A)).toBe(true);
@@ -209,12 +219,13 @@ it("releases the real Gate on a stalled key scan and stops its late cleanup at t
   // A later verified scope binds normally. The first cleanup is allowed to
   // finish, but its stale generation must not delete B's live record.
   await act(async () => sessionState.set(USER_B));
-  await waitForText(container, "cached B");
+  await act(async () => vi.advanceTimersByTimeAsync(1));
+  expect(renderedOwner(container)).toBe("cached B");
   expect(getCalls).toEqual([SCOPE_B]);
   expect(records.has(SCOPE_B)).toBe(true);
   heldKeys.resolve([SCOPE_B]);
   await firstKeysFinished.promise;
-  await new Promise((resolve) => setTimeout(resolve, 0));
+  await act(async () => vi.advanceTimersByTimeAsync(0));
   expect(deleteCalls).not.toContain(SCOPE_B);
   expect(records.has(SCOPE_B)).toBe(true);
   expect(setCalls).not.toContain(SCOPE_A);
@@ -223,7 +234,7 @@ it("releases the real Gate on a stalled key scan and stops its late cleanup at t
 it("releases the real Gate when an older storage write never settles, without restoring the new scope late", async () => {
   const writeStarted = deferred<void>();
   const releaseWrite = deferred<void>();
-  releasePendingWrite = () => releaseWrite.resolve();
+  releasePendingStorage = () => releaseWrite.resolve();
   const records = new Map<string, PersistedClient>();
   const getCalls: string[] = [];
   const setCalls: string[] = [];

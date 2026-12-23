@@ -6,13 +6,17 @@ import {
   type GuidedQuestionAnswers,
 } from "@agent-native/toolkit/app/chat/agentkit-chat";
 import { type PromptComposerSubmitOptions } from "@agent-native/toolkit/app/chat/composer/index";
+import type { DesignHarnessOptions } from "@shared/design-harness/options";
 import { DESIGN_MUTATION_REQUIRED_DIRECTIVE } from "@shared/mutation-turn";
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
 import { formatComposerContext } from "@/lib/composer-context";
 import {
+  AFTER_VARIANT_PICK,
+  GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
   designCanvasIntentDirectives,
+  designTaskDirectives,
   variantContentDirective,
 } from "@/pages/design-editor/generation-prompt-directives";
 
@@ -23,6 +27,7 @@ export interface QuestionFlowModelSelection {
 }
 
 export interface QuestionFlowGenerationBrief {
+  designOptions?: DesignHarnessOptions;
   contextItems?: PromptComposerSubmitOptions["contextItems"];
   prompt?: string;
   images?: string[];
@@ -104,10 +109,12 @@ function continueDesignInstruction(
   if (!designId) {
     return "Now continue the design. Honor any answer about variations: use variants only if requested; otherwise generate one polished direction.";
   }
-  return (
-    `Now continue the design. Honor any answer about variations: if the user asked to explore options, call present-design-variants with 2-5 concise directions. ${variantContentDirective(brief?.prompt, brief?.images?.length)}` +
-    ' Wait for their chat pick, delete each unchosen variant screen at most once, call get-design-snapshot exactly once with fileId for the kept screen, then call edit-design exactly once on that same fileId in a bounded pass. Use mode "replace-file" when expanding the representative placeholder into a complete but compact product UI in the chosen direction. Prioritize the primary workflow and render secondary details as visible controls, states, or affordances if the feature list is too large for one reliable edit. Do not repeat delete/snapshot cycles. Do not call generate-design after a variant pick. Stop after the first successful edit-design save. Otherwise call generate-design with one complete, renderable index.html first. Do not ask another question unless a required decision is still genuinely missing.'
-  );
+  return [
+    "Honor the answers. Only if the user requested alternatives, call present-design-variants with 2–5 distinct directions.",
+    variantContentDirective(brief?.prompt, brief?.images?.length),
+    AFTER_VARIANT_PICK,
+    "Otherwise use generate-design for one complete, renderable index.html or the files assigned by generate-screens. Ask another question only if a required decision is missing.",
+  ].join(" ");
 }
 
 export function useQuestionFlow(
@@ -153,39 +160,54 @@ export function useQuestionFlow(
         .join(" "),
   });
 
+  const [isContinuing, setIsContinuing] = useState(false);
   const sendContinuation = useCallback(
-    async (message: string, context?: string) => {
+    async (
+      message: string,
+      context?: string,
+      { requireBrief = true }: { requireBrief?: boolean } = {},
+    ) => {
       const selection = getModelSelection?.() ?? {};
       const { model, engine, effort } = selection;
       const brief = getGenerationBrief?.() ?? null;
-      if (getGenerationBrief && !brief) {
+      if (requireBrief && getGenerationBrief && !brief) {
         flow.clear();
         return;
       }
-      const previousRunBaselinePromise =
-        getPreviousRunBaseline?.(continuationTabId) ?? null;
-      flow.clear();
-      const previousRunBaseline = await previousRunBaselinePromise;
-      const briefContext = buildGenerationBriefContext(brief);
-      const tabId = sendToDesignAgentChat({
-        message,
-        context: [
-          briefContext,
-          designCanvasIntentDirectives(brief?.prompt).join("\n"),
-          context,
-          DESIGN_MUTATION_REQUIRED_DIRECTIVE,
-        ]
-          .filter(Boolean)
-          .join("\n\n"),
-        submit: true,
-        newTab: true,
-        ...(brief?.images?.length ? { images: brief.images } : {}),
-        ...(continuationTabId ? { tabId: continuationTabId } : {}),
-        ...(model ? { model } : {}),
-        ...(engine ? { engine } : {}),
-        ...(effort ? { effort } : {}),
-      });
-      onContinue?.(tabId, previousRunBaseline);
+      setIsContinuing(true);
+      try {
+        const previousRunBaselinePromise =
+          getPreviousRunBaseline?.(continuationTabId) ?? null;
+        flow.clear();
+        const previousRunBaseline = await previousRunBaselinePromise;
+        const briefContext = buildGenerationBriefContext(brief);
+        const tabId = sendToDesignAgentChat({
+          message,
+          context: [
+            briefContext,
+            ...designTaskDirectives(
+              brief?.designOptions,
+              brief?.images?.length,
+            ),
+            GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
+            designCanvasIntentDirectives(brief?.prompt).join("\n"),
+            context,
+            DESIGN_MUTATION_REQUIRED_DIRECTIVE,
+          ]
+            .filter(Boolean)
+            .join("\n\n"),
+          submit: true,
+          newTab: true,
+          ...(brief?.images?.length ? { images: brief.images } : {}),
+          ...(continuationTabId ? { tabId: continuationTabId } : {}),
+          ...(model ? { model } : {}),
+          ...(engine ? { engine } : {}),
+          ...(effort ? { effort } : {}),
+        });
+        onContinue?.(tabId, previousRunBaseline);
+      } finally {
+        setIsContinuing(false);
+      }
     },
     [
       continuationTabId,
@@ -235,16 +257,41 @@ export function useQuestionFlow(
 
   const handleSkip = useCallback(() => {
     if (flow.isSubmissionBlocked) return;
+    const customSkipMessage = flow.payload?.skipMessage?.trim();
+    if (customSkipMessage) {
+      // The payload's submitContext carries the original brief, so this works
+      // after the pending-generation brief is gone.
+      void sendContinuation(
+        customSkipMessage,
+        [
+          existingDesignContext,
+          flow.payload?.submitContext,
+          "The user rejected every direction in the current variant set. Call present-design-variants again for the same original request with another, distinct set of 2-5 directions. Do not pick, keep, or expand any previous direction, and do not delete the earlier screens.",
+        ]
+          .filter(Boolean)
+          .join("\n\n"),
+        { requireBrief: false },
+      );
+      return;
+    }
     void sendContinuation(
       t("agentChat.guided.skipMessage"), // i18n-key-ignore shared framework catalog
       designId
         ? `${existingDesignContext} The user skipped the pre-generation questions for design ${designId}. Proceed with reasonable defaults. Generate one polished first direction unless the original prompt explicitly requested options.`
         : "The user skipped the pre-generation questions. Proceed with reasonable defaults. Generate one polished first direction unless the original prompt explicitly requested options.",
     );
-  }, [designId, flow.isSubmissionBlocked, sendContinuation, t]);
+  }, [
+    designId,
+    existingDesignContext,
+    flow.isSubmissionBlocked,
+    flow.payload,
+    sendContinuation,
+    t,
+  ]);
 
   return {
     ...flow,
+    isContinuing,
     handleSubmit,
     handleSkip,
   };

@@ -44,6 +44,7 @@ import {
   GUARD_EXIT_COULD_NOT_RUN,
   requireAddedLines,
 } from "./lib/changed-lines.mjs";
+import { applyGraduatedBaseline } from "./lib/graduated-baselines.mjs";
 
 const GUARD_NAME = "guard:action-output-schema";
 const rootDir = path.resolve(import.meta.dirname, "..");
@@ -554,6 +555,13 @@ function main() {
     findings.push(...findOutputSchemaProblems(rel, source, lineNumbers));
   }
 
+  const { remaining } = applyGraduatedBaseline(
+    "action-output-schema",
+    findings,
+    (finding) => finding.file,
+    { root: rootDir },
+  );
+  findings.splice(0, findings.length, ...remaining);
   if (findings.length === 0) {
     console.log(
       `${GUARD_NAME}: OK (${inspected} changed file(s) defining actions inspected)`,

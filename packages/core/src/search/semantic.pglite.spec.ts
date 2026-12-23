@@ -129,6 +129,20 @@ async function drain() {
   await search.drainSemanticIndex(registration, Date.now() + 10_000);
 }
 
+function longBody(ending: string): string {
+  const filler = `${"word ".repeat(200)}end.`;
+  return [...Array.from({ length: 38 }, () => filler), ending].join(" ");
+}
+
+async function withChunkLimit(limit: number, test: () => Promise<void>) {
+  registration.semanticChunkLimit = limit;
+  try {
+    await test();
+  } finally {
+    delete registration.semanticChunkLimit;
+  }
+}
+
 async function pendingIds(): Promise<string[]> {
   const { rows } = await run(
     `SELECT resource_id FROM app_resource_changes WHERE consumer = 'search-embeddings' ORDER BY resource_id`,
@@ -298,6 +312,84 @@ describe("the meaning lane", () => {
     // The other organization's page matches too, but isn't in this reader's audiences.
     expect(result.hits.map((hit) => hit.id)[0]).toBe("refunds");
     expect(result.hits.map((hit) => hit.id)).not.toContain("other-org");
+  });
+
+  it("embeds a long page past 12 chunks when its registration raises the limit, 32 chunks a call", async () => {
+    const body = longBody("Holiday requests go to your manager.");
+    await withChunkLimit(40, async () => {
+      try {
+        await insertPage("long-call", "Weekly sync", body);
+        await settle();
+        await drain();
+        const chunks = search.semanticChunks(
+          { id: "long-call", title: "Weekly sync", body },
+          40,
+        );
+        expect(chunks.length).toBeGreaterThan(32);
+        expect(chunks.length).toBeLessThan(40);
+        const calls = embedCalls.filter((call) =>
+          call.texts.some((text) => text.startsWith("Weekly sync")),
+        );
+        expect(calls.map((call) => call.texts.length)).toEqual([
+          32,
+          chunks.length - 32,
+        ]);
+        expect(
+          store.keys().filter((key) => key.startsWith("wiki/page/long-call/")),
+        ).toHaveLength(chunks.length);
+        const result = await searchAs(
+          { userEmail: "reader@a.com", orgId: "org-a" },
+          "when can I take pto",
+        );
+        expect(result).toMatchObject({ status: "used" });
+        if (result.status !== "used") return;
+        expect(result.hits.map((hit) => hit.id)).toContain("long-call");
+      } finally {
+        await run(`DELETE FROM pages WHERE id = 'long-call'`);
+        await settle();
+        await drain();
+      }
+    });
+    expect(
+      search.semanticChunks({ id: "long-call", title: "Weekly sync", body }),
+    ).toHaveLength(12);
+  });
+
+  it("sends a long page's calls together, so it takes about as long as one", async () => {
+    const body = longBody("Holiday requests go to your manager.");
+    const embed = family.embed;
+    let inFlight = 0;
+    let most = 0;
+    family.embed = async (inputs, purpose, options) => {
+      inFlight += 1;
+      most = Math.max(most, inFlight);
+      try {
+        return await embed(inputs, purpose, options);
+      } finally {
+        inFlight -= 1;
+      }
+    };
+    await withChunkLimit(40, async () => {
+      try {
+        await insertPage("together", "Weekly sync", body);
+        await settle();
+        await drain();
+        expect(most).toBe(2);
+        expect(
+          store.keys().filter((key) => key.startsWith("wiki/page/together/")),
+        ).toHaveLength(
+          search.semanticChunks(
+            { id: "together", title: "Weekly sync", body },
+            40,
+          ).length,
+        );
+      } finally {
+        family.embed = embed;
+        await run(`DELETE FROM pages WHERE id = 'together'`);
+        await settle();
+        await drain();
+      }
+    });
   });
 
   it("drops matches below the model's similarity floor", async () => {
@@ -2033,6 +2125,48 @@ describe("with an indexing budget every server shares", () => {
     } finally {
       await cleanUp("paced-");
     }
+  });
+
+  it("takes every call a long page needs from the budget at once, so a page that doesn't fit waits whole", async () => {
+    const ids = ["budget-long-1", "budget-long-2"];
+    const purposes: string[] = [];
+    const paced = budgeted(
+      async (inputs, purpose, options) => {
+        purposes.push(purpose);
+        return family.embed(inputs, purpose, options);
+      },
+      undefined,
+      3,
+    );
+    await withChunkLimit(40, async () => {
+      for (const id of ids) {
+        await insertPage(id, "Budget sync", longBody("New laptops arrive."));
+      }
+      await settle();
+      resolveTo(() => paced);
+      try {
+        await drain();
+        expect(purposes).toEqual(["document", "document"]);
+        const first = embedded(ids);
+        expect(first).toHaveLength(1);
+        expect(await waiting("budget-long-", 1)).toEqual(
+          ids.filter((id) => !first.includes(id)),
+        );
+
+        await passTime();
+        await settle();
+        await drain();
+        expect(embedded(ids)).toEqual(ids);
+        expect(purposes).toEqual([
+          "document",
+          "document",
+          "document",
+          "document",
+        ]);
+      } finally {
+        await cleanUp("budget-long-");
+      }
+    });
   });
 
   it("holds indexing back on every server when a search is rate limited, so the next searches get the provider", async () => {

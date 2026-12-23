@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "photocraft-check-fringes",
+  "app": "photocraft",
+  "title": "Check fringes",
+  "description": "Inspect translucent mask edges on dark and light matte previews to spot halo fringes.",
+  "summary": "Spot white and dark matte halo fringes in Select and Mask.",
+  "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Open Select and Mask and enable Check fringes in View Mode. Compare translucent edge pixels against nearby opaque pixels on dark and light matte previews using the existing preview proxy, jump directly between flagged halo regions, and turn it off or close the dialog to revert without editing pixels."
+  }
+}

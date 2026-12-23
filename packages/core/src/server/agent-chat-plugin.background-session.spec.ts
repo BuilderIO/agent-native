@@ -129,8 +129,10 @@ import { PDF_BASE64 } from "../file-upload/test-image-fixtures.js";
 import { signInternalToken } from "../integrations/internal-token.js";
 import { createAgentChatPlugin } from "./agent-chat-plugin.js";
 import * as processRunFailure from "./agent-chat/process-run-failure.js";
+import * as promptResources from "./agent-chat/prompt-resources.js";
 import * as agentRunContext from "./agent-run-context.js";
 import { seedAgentRunOwnerContext } from "./agent-run-context.js";
+import * as agentTeams from "./agent-teams.js";
 import {
   registerErrorCaptureProvider,
   type CaptureErrorContext,
@@ -371,6 +373,123 @@ describe("background agent sessions through the agent-chat plugin", () => {
       consoleError.mockRestore();
       seedOwner.mockRestore();
       await runStore.markRunAborted(runId, "user");
+      if (previousA2ASecret === undefined) delete process.env.A2A_SECRET;
+      else process.env.A2A_SECRET = previousA2ASecret;
+    }
+  });
+
+  it("loads the task owner's app resources when preparing a queued sub-agent run", async () => {
+    const previousA2ASecret = process.env.A2A_SECRET;
+    process.env.A2A_SECRET = "fixture-a2a-secret";
+    const loadResources = vi
+      .spyOn(promptResources, "loadResourcesForPrompt")
+      .mockResolvedValue("<resource>task owner resources</resource>");
+    let prepared: agentTeams.AgentTeamRunConfig | undefined;
+    const processRun = vi
+      .spyOn(agentTeams, "processAgentTeamRun")
+      .mockImplementation(async (opts) => {
+        prepared = await opts.resolveConfig({
+          payload: { description: "do the thing" },
+          ownerEmail: "task-owner@example.com",
+          orgId: "task-org",
+        });
+        return { ok: true };
+      });
+
+    try {
+      const response = await fetch("/_agent-native/agent-teams/_process-run", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${signInternalToken("task-1")}`,
+        },
+        body: JSON.stringify({ taskId: "task-1" }),
+      });
+
+      expect(response.status).toBe(200);
+      expect(loadResources).toHaveBeenCalledWith(
+        "task-owner@example.com",
+        expect.anything(),
+        BACKGROUND_APP_ID,
+        "task-org",
+        expect.anything(),
+      );
+      expect(prepared?.resourcePrompt).toBe(
+        "<resource>task owner resources</resource>",
+      );
+      expect(
+        loadResources.mock.calls[0][4]?.disabledFrameworkGroups?.has(
+          "workspaceApps",
+        ),
+      ).toBe(true);
+    } finally {
+      processRun.mockRestore();
+      loadResources.mockRestore();
+      if (previousA2ASecret === undefined) delete process.env.A2A_SECRET;
+      else process.env.A2A_SECRET = previousA2ASecret;
+    }
+  });
+
+  it.each([
+    {
+      name: "drops docs and runtime tool hints for a restricted action list",
+      allowed: ["view-screen"] as string[] | undefined,
+      expected: expect.objectContaining({
+        skillReadTool: null,
+        runtimeToolHints: false,
+      }),
+    },
+    {
+      name: "drops runtime tool hints without an action list",
+      allowed: undefined,
+      expected: expect.objectContaining({ runtimeToolHints: false }),
+    },
+  ])("$name for a queued sub-agent run", async ({ allowed, expected }) => {
+    const previousA2ASecret = process.env.A2A_SECRET;
+    process.env.A2A_SECRET = "fixture-a2a-secret";
+    const loadResources = vi
+      .spyOn(promptResources, "loadResourcesForPrompt")
+      .mockResolvedValue("<resource>scoped resources</resource>");
+    const processRun = vi
+      .spyOn(agentTeams, "processAgentTeamRun")
+      .mockImplementation(async (opts) => {
+        await opts.resolveConfig({
+          payload: {
+            description: "do the thing",
+            allowedActionNames: allowed,
+          },
+          ownerEmail: "task-owner@example.com",
+          orgId: "task-org",
+        });
+        return { ok: true };
+      });
+
+    try {
+      const response = await fetch("/_agent-native/agent-teams/_process-run", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${signInternalToken("task-scoped")}`,
+        },
+        body: JSON.stringify({ taskId: "task-scoped" }),
+      });
+
+      expect(response.status).toBe(200);
+      expect(loadResources).toHaveBeenCalledWith(
+        "task-owner@example.com",
+        expect.anything(),
+        BACKGROUND_APP_ID,
+        "task-org",
+        expected,
+      );
+      expect(
+        loadResources.mock.calls[0][4]?.disabledFrameworkGroups?.has(
+          "workspaceApps",
+        ),
+      ).toBe(true);
+    } finally {
+      processRun.mockRestore();
+      loadResources.mockRestore();
       if (previousA2ASecret === undefined) delete process.env.A2A_SECRET;
       else process.env.A2A_SECRET = previousA2ASecret;
     }
@@ -660,7 +779,8 @@ describe("background agent sessions through the agent-chat plugin", () => {
         OWNER,
         session.threadId,
         "editor",
-        { orgId: undefined },
+        {},
+        expect.objectContaining({ id: session.threadId }),
       );
     } finally {
       denyAccess.mockRestore();
@@ -775,7 +895,7 @@ describe("background agent sessions through the agent-chat plugin", () => {
           .join("\n"),
       ).not.toContain("<chat-attachment-processing-error");
       expect(uploadFile).toHaveBeenCalledOnce();
-      expect(findProvider).toHaveBeenCalledWith(url);
+      expect(findProvider).toHaveBeenCalledWith(url, expect.any(AbortSignal));
       expect((await handle.status()).status).toBe("completed");
       const workerDispatch = requests
         .slice(requestStart)
@@ -958,7 +1078,7 @@ describe("background agent sessions through the agent-chat plugin", () => {
     harness.requireAgentChatAiSetup.mockRejectedValueOnce(
       Object.assign(new Error("Connect AI first"), {
         statusCode: 403,
-        data: { code: "AGENT_CHAT_AI_SETUP_REQUIRED" },
+        data: { code: "AGENT_CHAT_AI_SETUP_REQUIRED", state: "missing" },
       }),
     );
 

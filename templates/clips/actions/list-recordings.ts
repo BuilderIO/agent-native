@@ -19,7 +19,11 @@ import {
 } from "drizzle-orm";
 import { z } from "zod";
 
-import { effectiveDuration, parseEdits } from "../app/lib/timestamp-mapping.js";
+import {
+  cutRangesOf,
+  effectiveDuration,
+  parseEdits,
+} from "../app/lib/timestamp-mapping.js";
 import { parseRedactions } from "../app/lib/video-redactions.js";
 import { getDb, schema } from "../server/db/index.js";
 import {
@@ -226,7 +230,7 @@ export default defineAction({
     openWorldHint: false,
   },
   description:
-    "List recordings visible to the current user. Supports filtering by view (library/shared/space/archive/trash/all/from-content), folder, space, tag, creation date, visibility, whether you've shared it with anyone, whether a person or an agent made it, where it came from, free-text, and sort. Public/unlisted recordings are discoverable only when owned by or previously viewed by the current user; the shared view returns accessible recordings owned by someone else. Library leaves out Clips uploaded from Agent-Native Content pages unless source or filters asks for them; each such Clip has `contentPageUrl`. Library lists only recordings outside folders until source or filters narrows it; then it looks inside every folder. The from-content view lists those uploads wherever they're filed, for older callers. For the exact list the user sees in Library, pass the filters from their Library link. Read-only: call navigate with view='library' and search='<query>' when showing matching clips in the Library UI.",
+    "List recordings visible to the current user. Supports filtering by view (library/shared/space/archive/trash/all/from-content), folder, space, tag, creation date, visibility, whether you've shared it with anyone, whether a person or an agent made it, where it came from, free-text, and sort. Trash returns only recordings owned by the current user, even when an organization share exists. Public/unlisted recordings are discoverable only when owned by or previously viewed by the current user; the shared view returns accessible recordings owned by someone else. Library leaves out Clips uploaded from Agent-Native Content pages unless source or filters asks for them; each such Clip has `contentPageUrl`. Library lists only recordings outside folders until source or filters narrows it; then it looks inside every folder. The from-content view lists those uploads wherever they're filed, for older callers. For the exact list the user sees in Library, pass the filters from their Library link. Read-only: call navigate with view='library' and search='<query>' when showing matching clips in the Library UI.",
   schema: listRecordingsSchema,
   http: { method: "GET" },
   mcpScript: "read",
@@ -315,6 +319,12 @@ export default defineAction({
     }
 
     if (args.view === "trash") {
+      const email = ctx?.userEmail ?? getRequestUserEmail();
+      whereClauses.push(
+        email
+          ? ownerEmailMatches(schema.recordings.ownerEmail, email)
+          : sql`1 = 0`,
+      );
       whereClauses.push(isNotNull(schema.recordings.trashedAt));
       if (orgId) {
         whereClauses.push(eq(schema.recordings.organizationId, orgId));
@@ -663,6 +673,11 @@ export default defineAction({
         width: r.width,
         height: r.height,
         ...resolveListRecordingMedia(r, args.includeMedia),
+        // Stitching re-encodes the stored media, so it needs the cuts and the
+        // media revision it can prove the export still matches.
+        ...(args.includeMedia && args.view === "library"
+          ? { cuts: cutRangesOf(edits), mediaUpdatedAt: r.mediaUpdatedAt }
+          : {}),
         transcriptStatus: row.transcriptStatus ?? null,
         transcriptHasText: Number(row.transcriptHasText ?? 0) > 0,
         ...(contentPages.has(r.id)

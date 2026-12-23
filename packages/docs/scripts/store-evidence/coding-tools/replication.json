@@ -1,0 +1,62 @@
+{
+  "oc": {
+    "fresh": {
+      "n": 6,
+      "htmlMs": {
+        "median": 247,
+        "min": 188,
+        "max": 1927
+      },
+      "entryMs": {
+        "median": 252,
+        "min": 202,
+        "max": 1940
+      },
+      "runsWith503": 0
+    },
+    "restart": {
+      "n": 6,
+      "htmlMs": {
+        "median": 118.5,
+        "min": 94,
+        "max": 129
+      },
+      "entryMs": {
+        "median": 121,
+        "min": 113,
+        "max": 131
+      },
+      "runsWith503": 0
+    }
+  },
+  "tc": {
+    "fresh": {
+      "n": 6,
+      "htmlMs": {
+        "median": 1108.5,
+        "min": 1041,
+        "max": 2510
+      },
+      "entryMs": {
+        "median": 1169.5,
+        "min": 1099,
+        "max": 2519
+      },
+      "runsWith503": 6
+    },
+    "restart": {
+      "n": 6,
+      "htmlMs": {
+        "median": 493,
+        "min": 461,
+        "max": 504
+      },
+      "entryMs": {
+        "median": 522,
+        "min": 514,
+        "max": 544
+      },
+      "runsWith503": 6
+    }
+  }
+}

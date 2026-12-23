@@ -74,7 +74,8 @@ import {
   getEmbedSessionOrigin,
   validateEmbedRequestOrigin,
 } from "../server/embed-request-origin.js";
-import { refusesLocalDevCredential } from "../server/local-dev-identity.js";
+import { publicFrameworkPath } from "../server/framework-route-prefix.js";
+import { refusesPrivilegedOperation } from "../server/privileged-operation.js";
 import {
   getRequestContext,
   getRequestOrgId,
@@ -86,7 +87,10 @@ import {
   agentNativeMcpInstructions,
   agentNativeToolTitle,
 } from "../shared/agent-mcp-metadata.js";
-import { withCollapsedAgentSidebarParam } from "../shared/agent-sidebar-url.js";
+import {
+  AGENT_NATIVE_OPEN_PATH,
+  withCollapsedAgentSidebarParam,
+} from "../shared/agent-sidebar-url.js";
 import {
   createMcpDirectoryWidgetReadCapability,
   createMcpDirectoryWidgetWriteCapability,
@@ -126,6 +130,7 @@ import {
   createMcpSkillCatalog,
   filterAuthorizedMcpSkills,
   resolveConfiguredMcpSkills,
+  withMcpSkillsPointer,
   type McpSkillAuthContext,
   type McpSkillCatalog,
   type McpSkillConfig,
@@ -412,10 +417,57 @@ export interface McpDirectoryWidgetTarget {
   writeActions?: readonly string[];
 }
 
+export type McpCallerContext = {
+  /** Mirrors the admitted A2A marker, not proof of a particular sender or user. */
+  firstPartyMcp: boolean;
+  /** A signed subject is not proof of local issuance or a verified person; a connect subject also matched a local token row. */
+  principal:
+    | { kind: "signed-subject"; email: string }
+    | { kind: "connect-subject"; email: string }
+    | { kind: "service"; email: string }
+    | { kind: "org-member"; email: string }
+    | { kind: "asserted-user"; email: string }
+    | { kind: "owner-hint"; email: string }
+    | { kind: "organization" }
+    | { kind: "anonymous" };
+  /** Organization admitted for this identity and the provenance of its domain. */
+  organization: {
+    /** An omitted scope may still require email resolution. */
+    scope: { kind: "identity"; orgId: string | null } | { kind: "unresolved" };
+    domain:
+      | { kind: "signed-claim"; value: string }
+      | { kind: "local-metadata"; value: string }
+      | { kind: "absent" };
+  };
+  /** The verified JWT's own issue time, not the OAuth grant time. */
+  issuedAt: { valueMs: number; source: "jwt-iat" } | null;
+  /** The signed time selected by the existing widget logout-revocation policy. */
+  revocationAnchor: {
+    valueMs: number;
+    source: "signed-grant-created-at" | "jwt-iat";
+  } | null;
+} & (
+  | {
+      credentialKind: "oauth" | "connect-oauth";
+      oauth: { scopes: string[]; clientId: string };
+    }
+  | {
+      credentialKind:
+        | "connect-legacy"
+        | "a2a-deployment"
+        | "a2a-organization"
+        | "a2a-org-member"
+        | "static"
+        | "dev-open";
+      /** No OAuth scope restriction was supplied; this is not general authorization. */
+      oauth: null;
+    }
+);
+
 export interface MCPCallerIdentity {
   userEmail: string | undefined;
   identityAssurance?: "user" | "org-member" | "organization" | "service";
-  /** Issue time, in milliseconds, from a verified app-issued MCP credential. */
+  /** Legacy widget revocation anchor from a verified MCP credential, in milliseconds. */
   mcpCredentialIssuedAtMs?: number;
   /** Dedicated host chat grant anchor from an audience-verified user assertion. */
   workspaceAppChatIssuedAtMs?: number;
@@ -1050,15 +1102,9 @@ export function validateMcpDirectoryProfile(
     config,
     withoutToolSearch(sourceActions),
   );
-  const reserved = new Set([
-    ...COMPACT_MCP_APP_CATALOG_BUILTINS,
-    "ask-agent",
-    "ask-app",
-    "ask_app",
-  ]);
   for (const name of names) {
     if (
-      reserved.has(name) ||
+      RESERVED_MCP_TOOL_NAMES.has(name) ||
       /^(?:provider-api-|db-(?:schema|query|exec|patch)$|seed-)/i.test(name)
     ) {
       throw new McpDirectoryProfileValidationError(
@@ -1414,6 +1460,14 @@ const COMPACT_MCP_APP_CATALOG_BUILTINS = new Set([
   TOOL_SEARCH_TOOL_NAME,
 ]);
 
+/** The framework's own tools, whatever action an app registers by that name. */
+const RESERVED_MCP_TOOL_NAMES = new Set([
+  ...COMPACT_MCP_APP_CATALOG_BUILTINS,
+  "ask-agent",
+  "ask-app",
+  "ask_app",
+]);
+
 function isActionAdvertisedInCompactMcpAppCatalog(
   name: string,
   entry: ActionEntry,
@@ -1537,6 +1591,7 @@ interface McpAppResourceContext {
 interface VersionedMcpAppResourceUri {
   uri: string;
   legacyUris?: string[];
+  resultView?: true;
 }
 
 export function metadataObject(value: unknown): Record<string, unknown> {
@@ -2666,6 +2721,10 @@ function safeUiSegment(value: string | undefined, fallback: string): string {
 
 const MCP_APP_RESOURCE_SHELL_VERSION = "shell-v65";
 const MCP_DIRECTORY_APP_RESOURCE_SHELL_VERSION = "shell-v69";
+// A host may keep a resource's HTML by its URI, so an action that moves from
+// the app view to a result view gets a URI of its own.
+const MCP_RESULT_VIEW_SHELL_VERSION = "result-v1";
+const MCP_RESULT_VIEW_VERSIONED_PATH = /^([^?#]*)\/result-v\d+\/*(?=[?#]|$)/;
 
 export function getMcpDirectoryWidgetResourceUri(
   appId: string | undefined,
@@ -2741,8 +2800,14 @@ function matchesMcpAppResourceUri(
   const requested = requestedUri.trim();
   if (resourceUri.uri === requested) return true;
   if (resourceUri.legacyUris?.includes(requested)) return true;
-  const requestedBase = normalizeMcpAppResourceUriForMatch(requested);
-  const currentBase = normalizeMcpAppResourceUriForMatch(resourceUri.uri);
+  const baseOf = (value: string) =>
+    normalizeMcpAppResourceUriForMatch(
+      resourceUri.resultView
+        ? value.replace(MCP_RESULT_VIEW_VERSIONED_PATH, "$1")
+        : value,
+    );
+  const requestedBase = baseOf(requested);
+  const currentBase = baseOf(resourceUri.uri);
   return Boolean(requestedBase && currentBase && requestedBase === currentBase);
 }
 
@@ -2755,6 +2820,13 @@ function getMcpAppResourceUri(
   if (!resource) return null;
   const baseUri =
     resource.uri?.trim() || legacyDefaultMcpAppUri(config, actionName);
+  if (resource.resultView && config.catalogMode !== "directory") {
+    const viewUri = versionMcpAppResourceUri(
+      baseUri,
+      MCP_RESULT_VIEW_SHELL_VERSION,
+    );
+    return viewUri && { ...viewUri, resultView: true };
+  }
   const actionResource = versionMcpAppResourceUri(baseUri);
   if (
     !actionResource ||
@@ -2942,8 +3014,13 @@ export async function resolveMcpAppResourceSafely(
   entry: ActionEntry,
   requestMeta?: MCPRequestMeta,
 ): Promise<ResolvedMcpAppResource | null> {
-  const resource = entry.mcpApp?.resource;
-  if (!resource) return null;
+  const declaredResource = entry.mcpApp?.resource;
+  if (!declaredResource) return null;
+  const directoryResource = declaredResource.resultView?.directoryResource;
+  const resource =
+    config.catalogMode === "directory" && directoryResource
+      ? directoryResource
+      : declaredResource;
   // A directory listing only mounts scoped widgets. Elsewhere a tool whose
   // resource needs an embed session and has no widget target mounts the full
   // app from the session ticket its own result carries.
@@ -2956,9 +3033,10 @@ export async function resolveMcpAppResourceSafely(
   }
   const resolvedUri = getMcpAppResourceUri(config, actionName, entry);
   if (!resolvedUri) return null;
-  const opensFullApp =
-    resource.requiresEmbedSession === true &&
-    (!widgetTargets || !Object.hasOwn(widgetTargets, actionName));
+  const needsOrigin =
+    resource.resultView !== undefined ||
+    (resource.requiresEmbedSession === true &&
+      (!widgetTargets || !Object.hasOwn(widgetTargets, actionName)));
   let requestOrigin: string | undefined;
   try {
     requestOrigin = requestMeta?.resolveEmbedRequestOrigin
@@ -2967,17 +3045,17 @@ export async function resolveMcpAppResourceSafely(
         ? undefined
         : validateEmbedRequestOrigin(requestMeta.origin);
   } catch (error) {
-    // A full-app tool falls back to its link; one rejected origin must not
-    // fail the whole catalog it is listed in.
-    if (!opensFullApp) throw error;
+    // A full-app or result-view tool falls back to its link; one rejected
+    // origin must not fail the whole catalog it is listed in.
+    if (!needsOrigin) throw error;
     console.warn(
       `[mcp] ${actionName} opens as a link: the server rejects this request's embed origin: ${describeThrownForLog(error)}`,
     );
     return null;
   }
-  if (opensFullApp && !requestOrigin) {
-    // A full-app session is minted for the request's origin; without one the
-    // tool answers with a link.
+  if (needsOrigin && !requestOrigin) {
+    // A full-app session is minted for the request's origin, and a result view
+    // loads its page from there; without one the tool answers with a link.
     return null;
   }
   try {
@@ -3107,16 +3185,89 @@ async function getMcpAppResources(
   });
 }
 
+/**
+ * Whether `tools/call` runs this entry for this name, and no call of it can
+ * write.
+ */
+function isResultViewReadTool(name: string, entry: ActionEntry): boolean {
+  return (
+    !RESERVED_MCP_TOOL_NAMES.has(name) &&
+    name !== CALL_TOOL_NAME &&
+    !MCP_SCRIPT_TOOL_NAMES.has(name) &&
+    !isFrameworkMcpTool(entry) &&
+    isMcpReadOnlyTool(entry)
+  );
+}
+
+/**
+ * Throws for a result view whose read tool no caller could use. It reads only
+ * what the app registered: an operator's `denyActions` or a caller's grant
+ * takes the tool from a view without making the app wrong.
+ */
+function validateResultViewReads(config: MCPConfig): void {
+  const actions = withoutExternalOptOuts(
+    config,
+    config.productionActions ?? config.actions,
+    new Set(),
+  );
+  for (const [name, entry] of Object.entries(actions)) {
+    const readTool = entry.mcpApp?.resource?.resultView?.read?.tool;
+    if (readTool === undefined) continue;
+    const target = actionNamed(actions, readTool);
+    if (target && isResultViewReadTool(readTool, target)) continue;
+    throw new Error(
+      `${name}'s result view reads with "${readTool}", which is not an action of this app that external agents can call and that never writes.`,
+    );
+  }
+}
+
+/**
+ * Whether a result view may call its declared read tool. `served` holds the
+ * actions this request's `tools/call` resolves, and `surface` the ones the app
+ * registered for it.
+ */
+function canReadResultView(
+  actionName: string,
+  served: Record<string, ActionEntry>,
+  surface: Record<string, ActionEntry>,
+): boolean {
+  const readTool = actionNamed(served, actionName)?.mcpApp?.resource?.resultView
+    ?.read?.tool;
+  if (readTool === undefined) return false;
+  const target = actionNamed(served, readTool);
+  if (
+    target &&
+    target === actionNamed(surface, readTool) &&
+    isResultViewReadTool(readTool, target)
+  ) {
+    return true;
+  }
+  console.warn(
+    `[mcp] ${actionName}'s result view cannot read its item again here: this caller is not served a read-only "${readTool}".`,
+  );
+  return false;
+}
+
 function renderMcpAppHtml(
   resource: ResolvedMcpAppResource,
   actionName: string,
   config: MCPConfig,
+  served: Record<string, ActionEntry>,
+  surface: Record<string, ActionEntry>,
+  basePath?: string,
 ): string {
   if (typeof resource.html === "function") {
     return resource.html({
       actionName,
       appId: config.appId,
       requestOrigin: resource.requestOrigin,
+      basePath: basePath ?? getConfiguredAppBasePath(),
+      resultView: {
+        openPath: publicFrameworkPath(AGENT_NATIVE_OPEN_PATH),
+        canRead:
+          config.catalogMode !== "directory" &&
+          canReadResultView(actionName, served, surface),
+      },
       catalogMode: config.catalogMode,
       startToolName:
         config.catalogMode === "directory" &&
@@ -3675,6 +3826,8 @@ export async function createMCPServerForRequest(
   if (directoryCatalog) {
     validateMcpDirectoryProfile(config, baseActions);
     validateMcpDirectoryWidgetDomain(config.widgetDomain);
+  } else {
+    validateResultViewReads(config);
   }
   const fullCatalogRequested =
     !appCatalog &&
@@ -4064,19 +4217,22 @@ export async function createMCPServerForRequest(
     configuredSkills.length > 0 &&
     hasEligibleMcpSkillsIdentity(effectiveIdentity);
   const server = new Server(mcpServerInfo(config, requestMeta), {
-    instructions: directoryCatalog
-      ? config.directoryProfile?.instructions
-      : scriptCatalog
-        ? mcpScriptInstructions({ writes: scriptWrites })
-        : withMcpScriptCatalogPointer(
-            agentNativeMcpInstructions(
-              config.instructions,
-              servedKeyToolNames,
-              TOOL_SEARCH_TOOL_NAME in advertisedActions &&
-                isAdvertisable(TOOL_SEARCH_TOOL_NAME),
+    instructions: withMcpSkillsPointer(
+      directoryCatalog
+        ? config.directoryProfile?.instructions
+        : scriptCatalog
+          ? mcpScriptInstructions({ writes: scriptWrites })
+          : withMcpScriptCatalogPointer(
+              agentNativeMcpInstructions(
+                config.instructions,
+                servedKeyToolNames,
+                TOOL_SEARCH_TOOL_NAME in advertisedActions &&
+                  isAdvertisable(TOOL_SEARCH_TOOL_NAME),
+              ),
+              pointedScriptCatalog,
             ),
-            pointedScriptCatalog,
-          ),
+      servesSkills ? configuredSkills : [],
+    ),
     capabilities: {
       tools: {},
       ...(supportsMcpApps || servesSkills
@@ -4427,14 +4583,19 @@ export async function createMCPServerForRequest(
         );
   }
 
-  async function grantedResourceActions(
-    actionName: string,
-  ): Promise<typeof advertisedActions> {
-    return Object.fromEntries(
-      Object.entries(await grantedServedActions(actionName)).filter(
+  const withMcpAppResource = (
+    served: typeof advertisedActions,
+  ): typeof advertisedActions =>
+    Object.fromEntries(
+      Object.entries(served).filter(
         ([name, entry]) => entry.mcpApp?.resource && isAdvertisable(name),
       ),
     );
+
+  async function grantedResourceActions(
+    actionName: string,
+  ): Promise<typeof advertisedActions> {
+    return withMcpAppResource(await grantedServedActions(actionName));
   }
 
   server.setRequestHandler("tools/list", async (request: any, ctx: any) => {
@@ -5543,8 +5704,9 @@ export async function createMCPServerForRequest(
             emitRead({ resourceName: uri });
             return skillFile;
           }
-          const grantedActions =
-            await grantedResourceActions("mcp:resources/read");
+          const servedActions =
+            await grantedServedActions("mcp:resources/read");
+          const grantedActions = withMcpAppResource(servedActions);
           return await withCallerContext(async () => {
             let found: {
               actionName: string;
@@ -5596,6 +5758,9 @@ export async function createMCPServerForRequest(
                     found.resource,
                     found.actionName,
                     config,
+                    advertisable(servedActions),
+                    baseActions,
+                    requestMeta.basePath,
                   ),
                   ...(found.resource._meta
                     ? { _meta: found.resource._meta }
@@ -5751,6 +5916,8 @@ export class McpIdentityVerificationRefusedError extends Error {
 
 interface VerifiedMcpA2AIdentity {
   payload: Record<string, unknown>;
+  credentialKind: "a2a-deployment" | "a2a-organization" | "a2a-org-member";
+  issuedAt: number | undefined;
   identityAssurance?: "org-member";
   deploymentSecretVerified?: boolean;
   audienceVerified?: boolean;
@@ -5802,6 +5969,7 @@ async function verifyA2AJwtForMcp(
       delegatedIdentity = await verifyA2AToken(token, event, {
         expectedAudience: audiences,
         requireAudience: true,
+        includeClaims: true,
       });
     } catch (error) {
       if (isA2AIdentityVerificationUnavailableError(error)) {
@@ -5825,6 +5993,8 @@ async function verifyA2AJwtForMcp(
           : {}),
       },
       identityAssurance: "org-member",
+      credentialKind: "a2a-org-member",
+      issuedAt: delegatedIdentity.claims?.iat,
     };
   }
 
@@ -5879,7 +6049,13 @@ async function verifyA2AJwtForMcp(
             organization,
           ) as Record<string, unknown> | null;
           return claims
-            ? { payload: claims, audienceVerified: verified.audienceVerified }
+            ? {
+                payload: claims,
+                audienceVerified: verified.audienceVerified,
+                credentialKind: "a2a-organization",
+                issuedAt:
+                  typeof payload.iat === "number" ? payload.iat : undefined,
+              }
             : null;
         }
       }
@@ -5898,6 +6074,8 @@ async function verifyA2AJwtForMcp(
       ) {
         return {
           payload,
+          credentialKind: "a2a-deployment",
+          issuedAt: typeof payload.iat === "number" ? payload.iat : undefined,
           deploymentSecretVerified: true,
           audienceVerified: verified.audienceVerified,
         };
@@ -5923,6 +6101,8 @@ async function verifyA2AJwtForMcp(
               org_domain: verifiedOrganization.orgDomain,
             }
           : payload,
+        credentialKind: "a2a-deployment",
+        issuedAt: typeof payload.iat === "number" ? payload.iat : undefined,
         deploymentSecretVerified: true,
         audienceVerified: verified.audienceVerified,
       };
@@ -5954,7 +6134,15 @@ async function verifyA2AJwtForMcp(
     organization,
   ) as Record<string, unknown> | null;
   return claims
-    ? { payload: claims, audienceVerified: verified.audienceVerified }
+    ? {
+        payload: claims,
+        audienceVerified: verified.audienceVerified,
+        credentialKind: "a2a-organization",
+        issuedAt:
+          typeof verified.payload.iat === "number"
+            ? verified.payload.iat
+            : undefined,
+      }
     : null;
 }
 
@@ -5997,28 +6185,41 @@ async function markConnectTokenUsed(jti: string | undefined): Promise<void> {
   }
 }
 
-export type VerifyAuthResult = {
-  authed: boolean;
+type McpAdmissionSuccess = {
+  authed: true;
   identity?: MCPCallerIdentity;
   fullSurface?: boolean;
   fullCatalog?: boolean;
-  /**
-   * The token verified, but its standing could not be checked: the
-   * connect-token lookup, the retired-address check, or the
-   * membership check hit a database or identity-authority error. Answer with
-   * a retryable error, not an auth challenge: signing in again would not help.
-   */
-  unavailable?: true;
-  /**
-   * Why a presented bearer token was refused. Absent when no token was
-   * presented, and when the refusal is `unavailable`.
-   */
-  refusal?: BearerCredentialRefusal;
+  unavailable?: never;
+  refusal?: never;
 };
 
+type McpAuthFailure = {
+  authed: false;
+  identity?: never;
+  callerContext?: never;
+  fullSurface?: never;
+  fullCatalog?: never;
+} & (
+  | {
+      /** Verification or admission could not complete; retry rather than reauthenticate. */
+      unavailable: true;
+      refusal?: never;
+    }
+  | {
+      unavailable?: never;
+      /** Absent when no bearer token was presented. */
+      refusal?: BearerCredentialRefusal;
+    }
+);
+
+export type VerifyAuthResult =
+  | (McpAdmissionSuccess & { callerContext: McpCallerContext })
+  | McpAuthFailure;
+
 /**
- * A verified MCP credential this app issued: an MCP OAuth access token
- * (Connect mints these too), or a connect token in the older A2A format.
+ * A verified MCP OAuth access token, or a connect token in the older A2A
+ * format. Signature verification alone does not establish the issuing app.
  */
 type IssuedMcpCredential = {
   userEmail: string;
@@ -6027,22 +6228,30 @@ type IssuedMcpCredential = {
   orgDomain: string | undefined;
   /** Set for connect tokens, whose standing lives in `mcp_connect_tokens`. */
   connect?: { jti: string | undefined };
-  oauthScopes?: string[];
-  oauthClientId?: string;
   oauthResource?: string;
   catalogScope?: "full";
-  /** Immutable server-recorded OAuth grant creation time, in milliseconds. */
+  /** Signed OAuth grant creation-time claim, in milliseconds. */
   grantCreatedAtMs?: number;
   /** `iat`, in seconds. */
   issuedAt: number | undefined;
-};
+} & (
+  | {
+      credentialKind: "connect-legacy";
+      oauthScopes?: never;
+      oauthClientId?: never;
+    }
+  | {
+      credentialKind: "oauth" | "connect-oauth";
+      oauthScopes: string[];
+      oauthClientId: string;
+    }
+);
 
 /**
  * Connect tokens minted before Connect used the MCP OAuth format: an
  * A2A-shaped JWT with `scope: "mcp-connect"` and no audience, signed with this
- * deployment's A2A_SECRET. They are this app's own credentials, not cross-app
- * assertions, so organization secrets and organization-principal rules never
- * apply to them: their identity is their stored row.
+ * deployment's A2A_SECRET. Organization secrets and organization-principal
+ * rules never apply to them: admission also requires a matching stored row.
  */
 async function verifyLegacyConnectToken(
   token: string,
@@ -6070,6 +6279,7 @@ async function verifyLegacyConnectToken(
   }
   return {
     userEmail: payload.sub,
+    credentialKind: "connect-legacy",
     orgId: orgIdClaim.orgId,
     orgDomain:
       typeof payload.org_domain === "string" ? payload.org_domain : undefined,
@@ -6083,7 +6293,7 @@ async function verifyLegacyConnectToken(
 
 /**
  * Classifies a bearer token by the credential it declares itself to be, then
- * verifies it as that. A token claiming to be one this app issued never
+ * verifies it as that. A token claiming to be an MCP credential never
  * reaches the A2A checks, even when it fails to verify: that is
  * `unverified`. Null means it makes no such claim.
  */
@@ -6110,6 +6320,10 @@ async function verifyIssuedMcpCredential(
   if (!oauth) return "unverified";
   return {
     userEmail: oauth.userEmail,
+    credentialKind:
+      oauth.clientId === MCP_CONNECT_OAUTH_CLIENT_ID
+        ? "connect-oauth"
+        : "oauth",
     orgId: oauth.orgId,
     orgDomain: oauth.orgDomain,
     ...(oauth.clientId === MCP_CONNECT_OAUTH_CLIENT_ID
@@ -6126,8 +6340,19 @@ async function verifyIssuedMcpCredential(
   };
 }
 
+function signedJwtIssuedAt(
+  issuedAt: number | undefined,
+): McpCallerContext["issuedAt"] {
+  if (typeof issuedAt !== "number" || !Number.isFinite(issuedAt)) return null;
+  const valueMs = issuedAt * 1000;
+  return Number.isFinite(valueMs) &&
+    Math.abs(valueMs) <= Number.MAX_SAFE_INTEGER
+    ? { valueMs, source: "jwt-iat" }
+    : null;
+}
+
 /**
- * The one admission path for MCP credentials this app issued. A connect token
+ * The one admission path for MCP OAuth and connect credentials. A connect token
  * is admitted only while its stored row exists, is unrevoked, and names the
  * token's subject and org claim; the row also supplies the org of a token
  * without a claim and marks service identities. Every credential then passes
@@ -6160,8 +6385,26 @@ async function admitIssuedMcpCredential(
     }
     stored = lookup;
   }
-  const orgId =
-    credential.orgId !== undefined ? credential.orgId : stored?.orgId;
+  let orgId = credential.orgId !== undefined ? credential.orgId : stored?.orgId;
+  if (
+    credential.credentialKind === "oauth" &&
+    orgId === undefined &&
+    credential.orgDomain !== undefined
+  ) {
+    try {
+      orgId = await resolveOrgIdFromDomain(credential.orgDomain);
+    } catch (error) {
+      if (error instanceof McpIdentityVerificationUnavailableError) {
+        if (!error.retryable) throw error;
+        return { authed: false, unavailable: true };
+      }
+      if (error instanceof McpIdentityVerificationRefusedError) {
+        return { authed: false, refusal: "invalid" };
+      }
+      throw error;
+    }
+    if (!orgId?.trim()) return { authed: false, refusal: "invalid" };
+  }
   // Access tokens signed before grant times existed carry no claim, and the
   // directory widget refuses to mint a session without an issue time. Their
   // signed `iat` is the only anchor they have. `iat` moves on every refresh, so
@@ -6244,7 +6487,8 @@ async function admitIssuedMcpCredential(
       await recordOAuthClientActivity({
         clientId: credential.oauthClientId,
         email: credential.userEmail,
-        orgId: orgId ?? null,
+        // Activity is keyed by the issued grant, even when admission resolved its domain.
+        orgId: credential.orgId ?? null,
         resource: credential.oauthResource,
       });
     } catch (error) {
@@ -6252,12 +6496,54 @@ async function admitIssuedMcpCredential(
       console.warn("[mcp] Could not record client activity", error);
     }
   }
-  return admitted;
+  if (!admitted.authed) return admitted;
+  const callerCredential =
+    credential.credentialKind === "connect-legacy"
+      ? { credentialKind: credential.credentialKind, oauth: null }
+      : {
+          credentialKind: credential.credentialKind,
+          oauth: {
+            scopes: credential.oauthScopes,
+            clientId: credential.oauthClientId,
+          },
+        };
+  return {
+    ...admitted,
+    callerContext: {
+      ...callerCredential,
+      firstPartyMcp: false,
+      principal: {
+        kind:
+          stored?.kind === "service"
+            ? "service"
+            : stored
+              ? "connect-subject"
+              : "signed-subject",
+        email: credential.userEmail,
+      },
+      organization: mcpOrganizationContext(
+        orgId,
+        credential.orgDomain === undefined
+          ? { kind: "absent" }
+          : { kind: "signed-claim", value: credential.orgDomain },
+      ),
+      issuedAt: signedJwtIssuedAt(credential.issuedAt),
+      revocationAnchor:
+        mcpCredentialIssuedAtMs === undefined
+          ? null
+          : {
+              valueMs: mcpCredentialIssuedAtMs,
+              source:
+                credential.grantCreatedAtMs !== undefined
+                  ? "signed-grant-created-at"
+                  : "jwt-iat",
+            },
+    },
+  };
 }
 
 /**
- * Credentials this app issues (MCP OAuth access tokens and connect tokens)
- * carry the organization chosen when they were issued: the signed `org_id`
+ * MCP OAuth access tokens and connect tokens carry the signed `org_id`
  * claim, or the stored org of a connect token. Membership can end after
  * issuance, so that org is admitted only while the subject is still a member
  * here. The action-route bearer path reuses verifyAuth and gets the same
@@ -6267,11 +6553,11 @@ async function admitIssuedMcpCredential(
  * credential signed for it before the change is refused, Personal or not.
  */
 async function admitIssuedCredential(
-  result: VerifyAuthResult & { identity: MCPCallerIdentity },
+  result: McpAdmissionSuccess & { identity: MCPCallerIdentity },
   requestOrigin: string | undefined,
   storedConnectToken: StoredConnectTokenIdentity | undefined,
   issuedAt: number | undefined,
-): Promise<VerifyAuthResult> {
+): Promise<McpAdmissionSuccess | McpAuthFailure> {
   const admitted = await checkIssuedCredential(
     result,
     requestOrigin,
@@ -6287,8 +6573,8 @@ async function admitIssuedCredential(
  * email is not service-shaped returns before any database read.
  */
 async function admitServicePrincipal(
-  result: VerifyAuthResult,
-): Promise<VerifyAuthResult> {
+  result: McpAdmissionSuccess,
+): Promise<McpAdmissionSuccess | McpAuthFailure> {
   const email = result.identity?.userEmail;
   try {
     await assertServicePrincipalMayRun(
@@ -6319,11 +6605,11 @@ async function admitServicePrincipal(
 }
 
 async function checkIssuedCredential(
-  result: VerifyAuthResult & { identity: MCPCallerIdentity },
+  result: McpAdmissionSuccess & { identity: MCPCallerIdentity },
   requestOrigin: string | undefined,
   storedConnectToken: StoredConnectTokenIdentity | undefined,
   issuedAt: number | undefined,
-): Promise<VerifyAuthResult> {
+): Promise<McpAdmissionSuccess | McpAuthFailure> {
   const { checkCredentialEmailRetirement, checkCredentialOrgMembership } =
     await import("./credential-membership.js");
   if (result.identity.userEmail) {
@@ -6352,8 +6638,8 @@ async function checkIssuedCredential(
 
 /**
  * Verify the inbound auth header. Returns:
- *   - { authed: true, identity } when verified. A credential this app issued
- *     (an MCP OAuth access token or a connect token) supplies its subject and
+ *   - { authed: true, identity } when verified. An MCP OAuth or connect
+ *     credential supplies its subject and
  *     org, checked against live membership. A deployment-secret A2A JWT may
  *     supply its asserted user (`sub`), while an org-secret JWT supplies only
  *     verified organization scope. Static-token auth gets identity from
@@ -6363,7 +6649,7 @@ async function checkIssuedCredential(
  *   - { authed: false, refusal? } on rejection; `refusal` is set whenever a
  *     presented token was refused.
  *
- * Credentials this app issued are recognized and verified before any A2A
+ * MCP OAuth and connect credentials are recognized and verified before any A2A
  * rule runs, so a change to cross-app trust cannot reclassify them. Both A2A
  * paths bind `org_domain` to local organization metadata. The MCP endpoint
  * wraps tool runs in `runWithRequestContext({ userEmail, orgId })`. Without
@@ -6416,7 +6702,7 @@ export async function verifyAuth(
         );
       }
       if (issued) {
-        if (refusesLocalDevCredential(issued.userEmail, options.event)) {
+        if (refusesPrivilegedOperation(issued.userEmail, options.event)) {
           return { authed: false, refusal: "local-dev-identity" };
         }
         return admitIssuedMcpCredential(issued, options.requestOrigin);
@@ -6427,9 +6713,11 @@ export async function verifyAuth(
     if (options.allowDevOpen === false) {
       return { authed: false };
     }
+    const identity = deriveStaticTokenIdentity(trustedOwnerHeader);
     return {
       authed: true,
-      identity: deriveStaticTokenIdentity(trustedOwnerHeader),
+      identity,
+      callerContext: staticCallerContext("dev-open", identity),
       fullSurface: !!(trustedOwnerHeader && trustedOwnerHeader.trim()),
     };
   }
@@ -6505,7 +6793,7 @@ export async function verifyAuth(
     ) {
       return { authed: false, refusal: "invalid" };
     }
-    const admitted = {
+    const candidate = {
       authed: true,
       identity: {
         userEmail: typeof payload.sub === "string" ? payload.sub : undefined,
@@ -6542,15 +6830,15 @@ export async function verifyAuth(
       },
       fullSurface: true,
       fullCatalog: payload.catalog_scope === "full",
-    } satisfies VerifyAuthResult;
+    } satisfies McpAdmissionSuccess;
     if (
       typeof delegatedCredentialIssuedAtMs === "number" &&
-      typeof admitted.identity.userEmail === "string"
+      typeof candidate.identity.userEmail === "string"
     ) {
       const { checkCredentialEmailRetirement } =
         await import("./credential-membership.js");
       const retirement = await checkCredentialEmailRetirement({
-        email: admitted.identity.userEmail,
+        email: candidate.identity.userEmail,
         issuedAt: Math.floor(delegatedCredentialIssuedAtMs / 1000),
       });
       if (retirement !== "current") {
@@ -6559,7 +6847,38 @@ export async function verifyAuth(
           : { authed: false, refusal: "email-retired" };
       }
     }
-    return admitServicePrincipal(admitted);
+    const admitted = await admitServicePrincipal(candidate);
+    if (!admitted.authed) return admitted;
+    const email = admitted.identity?.userEmail;
+    const principal: McpCallerContext["principal"] = email
+      ? {
+          kind:
+            verifiedA2AIdentity.credentialKind === "a2a-org-member"
+              ? "org-member"
+              : "asserted-user",
+          email,
+        }
+      : verifiedA2AIdentity.credentialKind === "a2a-organization" ||
+          typeof admitted.identity?.orgId === "string"
+        ? { kind: "organization" }
+        : { kind: "anonymous" };
+    return {
+      ...admitted,
+      callerContext: {
+        credentialKind: verifiedA2AIdentity.credentialKind,
+        firstPartyMcp: admitted.identity?.firstPartyMcp === true,
+        principal,
+        organization: mcpOrganizationContext(
+          admitted.identity?.orgId,
+          admitted.identity?.orgDomain === undefined
+            ? { kind: "absent" }
+            : { kind: "local-metadata", value: admitted.identity.orgDomain },
+        ),
+        oauth: null,
+        issuedAt: signedJwtIssuedAt(verifiedA2AIdentity.issuedAt),
+        revocationAnchor: null,
+      },
+    };
   }
 
   // A token that declares the member-delegation type must pass that verifier;
@@ -6576,6 +6895,36 @@ export async function verifyAuth(
       refusal: "invalid",
     }
   );
+}
+
+function mcpOrganizationContext(
+  orgId: string | null | undefined,
+  domain: McpCallerContext["organization"]["domain"],
+): McpCallerContext["organization"] {
+  return {
+    scope:
+      orgId === undefined
+        ? { kind: "unresolved" }
+        : { kind: "identity", orgId },
+    domain,
+  };
+}
+
+function staticCallerContext(
+  credentialKind: "static" | "dev-open",
+  identity: MCPCallerIdentity | undefined,
+): McpCallerContext {
+  return {
+    credentialKind,
+    firstPartyMcp: false,
+    principal: identity?.userEmail
+      ? { kind: "owner-hint", email: identity.userEmail }
+      : { kind: "anonymous" },
+    organization: mcpOrganizationContext(undefined, { kind: "absent" }),
+    oauth: null,
+    issuedAt: null,
+    revocationAnchor: null,
+  };
 }
 
 /**
@@ -6607,6 +6956,7 @@ async function matchStaticAccessToken(
   return {
     authed: true,
     identity,
+    callerContext: staticCallerContext("static", identity),
     fullSurface: true,
   };
 }

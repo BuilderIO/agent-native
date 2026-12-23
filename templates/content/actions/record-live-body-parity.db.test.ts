@@ -2,7 +2,9 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+import { registerLabs } from "@agent-native/core/labs/registry";
 import { runWithRequestContext } from "@agent-native/core/server";
+import { putUserSetting } from "@agent-native/core/settings";
 import {
   afterAll,
   afterEach,
@@ -15,20 +17,15 @@ import {
 } from "vitest";
 
 const counted = vi.hoisted(() => [] as Record<string, unknown>[]);
-const shadowFlag = vi.hoisted(() => ({ enabled: true }));
 
-vi.mock("@agent-native/core/feature-flags", async (importOriginal) => ({
-  ...(await importOriginal<
-    typeof import("@agent-native/core/feature-flags")
-  >()),
-  isFeatureFlagEnabled: async () => shadowFlag.enabled,
-}));
 vi.mock("@agent-native/core/tracking", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/tracking")>()),
   countOutcome: (event: string, dimensions: Record<string, unknown>) => {
     if (event === "content_live_body_parity_counts") counted.push(dimensions);
   },
 }));
+
+import { CONTENT_LABS, CONTENT_SAVE_CHECK } from "../shared/labs.js";
 
 const TEST_DB_PATH = join(
   tmpdir(),
@@ -50,20 +47,29 @@ beforeAll(async () => {
     .default;
   const plugin = (await import("../server/plugins/db.js")).default;
   await plugin(undefined as any);
+  registerLabs(CONTENT_LABS);
 }, 60000);
 
 afterAll(() => {
   rmSync(TEST_DB_PATH, { force: true, recursive: true });
 });
 
-beforeEach(() => {
+beforeEach(async () => {
   counted.length = 0;
-  shadowFlag.enabled = true;
+  await setSaveCheck(true);
 });
 
 afterEach(() => {
   vi.restoreAllMocks();
 });
+
+async function setSaveCheck(enabled: boolean | null) {
+  await putUserSetting(
+    OWNER,
+    "labs",
+    enabled === null ? {} : { [CONTENT_SAVE_CHECK.key]: enabled },
+  );
+}
 
 let counter = 0;
 
@@ -127,8 +133,11 @@ describe("record-live-body-parity", () => {
     );
   });
 
-  it("counts nothing while the flag is off on the server", async () => {
-    shadowFlag.enabled = false;
+  it.each([
+    ["off", false],
+    ["never chosen", null],
+  ])("counts nothing while the lab is %s", async (_state, choice) => {
+    await setSaveCheck(choice);
     const id = await privatePage();
 
     await expect(record(id)).resolves.toEqual({ recorded: false });

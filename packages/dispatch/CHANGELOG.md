@@ -1,5 +1,225 @@
 # @agent-native/dispatch
 
+## 0.43.25
+
+### Patch Changes
+
+- cd65324: Classify explicit Builder credit-limit failures as `quota_exhausted` in model-call metrics and run-error telemetry.
+- 8919994: Retry the Dispatch workspace-app registry and the workspace apps gateway when a cold upstream answers 502/503/504 or drops the connection, so app previews stop failing with 503 while Dispatch boots. Server-rendered app entry routes now redirect to the app's configured `homePath` instead of `/home`, and a composer notice's dismiss button stays on the message's line.
+- 81c35f5: Report a target app that does not expose `create_embed_session` as a typed 424 `embed_session_tool_unavailable` error instead of an unhandled 500. Only the locally refused, never-sent call is mapped; other embed errors are unchanged.
+- eaa37d9: Launching an app from the chat-home Apps grid with no chat open now opens the app as the main surface instead of leaving the empty new-chat screen. With a chat already open, the app still opens beside it.
+- 2f1c6d6: Polish Dispatch identity, members and Usage surfaces:
+  - A sign-in through the identity authority replaces an email-derived placeholder name with the display name the authority sends, so profiles and member lists show "Dave Buster" instead of a raw email.
+  - Avatar initials share one helper that reads names by word ("Dave Buster" → "DB") and an email's local part without its `+tag` or domain.
+  - App roles can declare `orgAdminsHaveAccess`; Dispatch does, so an unassigned org owner or admin reads "Full access" instead of "Not assigned" in the members list, and the server policy comes from the same flag.
+  - The Dispatch sidebar Usage button opens Settings › Usage, the same page as the account menu. Credit amounts on the Admin › Metrics chart axis stay on one line ("0 credits", not "0credits").
+  - The Builder credit panel on Settings › Usage shows its skeleton only while the balance is loading, and a failed read shows Retry at once instead of a skeleton through three retries.
+  - New app describes access in plain words ("All saved keys", "2 keys and 1 resource pack") instead of "all keys · no resources", and its access step scrolls as one panel within the viewport instead of clipping resource cards.
+  - A Builder-managed Dispatch workspace's account menu no longer offers Create organization.
+
+- 7eb2f2c: Give workspace apps named Chat and Docs their standard distinct icons and colors in the Dispatch app switcher even when their app IDs are custom.
+- b96afaa: Keep loaded Community apps visible when a catalog refresh fails.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [8919994]
+- Updated dependencies [e8ad119]
+- Updated dependencies [2f1c6d6]
+- Updated dependencies [7940973]
+- Updated dependencies
+- Updated dependencies [e55c7e2]
+- Updated dependencies [46ccf5e]
+  - @agent-native/toolkit@0.246.0
+  - @agent-native/agentkit@0.246.0
+  - @agent-native/design-system@0.246.0
+
+## 0.43.24
+
+### Patch Changes
+
+- b0d61be: Return the images an app action produces, such as Clips recording frames, from Dispatch's `call_app_action` as real image blocks. They used to arrive as base64 text inside one text block, so Claude Desktop and other connector clients could not see the screen. The `an` skill now names `get-recording-frames` for looking at a recording.
+- ffe3767: Fix chat submissions rejected when an app was selected from the Dispatch mention picker.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [8ad294b]
+- Updated dependencies
+- Updated dependencies [2f3314a]
+  - @agent-native/agentkit@0.245.5
+  - @agent-native/design-system@0.245.5
+  - @agent-native/toolkit@0.245.5
+
+## 0.43.23
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [68571b1]
+- Updated dependencies [b6f0277]
+- Updated dependencies
+  - @agent-native/toolkit@0.245.4
+  - @agent-native/agentkit@0.245.4
+  - @agent-native/design-system@0.245.4
+
+## 0.43.22
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.245.3
+  - @agent-native/design-system@0.245.3
+  - @agent-native/toolkit@0.245.3
+
+## 0.43.21
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.245.2
+  - @agent-native/design-system@0.245.2
+  - @agent-native/toolkit@0.245.2
+
+## 0.43.20
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [47608cd]
+- Updated dependencies
+- Updated dependencies [de183d8]
+  - @agent-native/toolkit@0.245.1
+  - @agent-native/agentkit@0.245.1
+  - @agent-native/design-system@0.245.1
+
+## 0.43.19
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- d39d31f: The package test script now scopes Vitest to `src` with `--dir`, so passing test files runs only those files.
+- Updated dependencies [0d06a35]
+- Updated dependencies
+- Updated dependencies [0d06a35]
+  - @agent-native/design-system@0.245.0
+  - @agent-native/agentkit@0.245.0
+  - @agent-native/toolkit@0.245.0
+
+## 0.43.18
+
+### Patch Changes
+
+- d16d1ed: `send-platform-message` and `create-pylon-ticket` send with stored credentials, so they now refuse identities every visitor shares, such as the `AUTH_DISABLED` identity outside local development.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+- Updated dependencies [ceb29db]
+  - @agent-native/agentkit@0.244.0
+  - @agent-native/design-system@0.244.0
+  - @agent-native/toolkit@0.244.0
+
+## 0.43.17
+
+### Patch Changes
+
+- 73fc96c: Keep custom Dispatch workspaces focused on their own apps and direct connections. Offer the desktop download from the account menu and hide public app catalogs.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [05e6b13]
+- Updated dependencies
+- Updated dependencies [6723853]
+- Updated dependencies [3838da5]
+- Updated dependencies [c58e609]
+- Updated dependencies [0c648b5]
+  - @agent-native/toolkit@0.243.0
+  - @agent-native/agentkit@0.243.0
+  - @agent-native/design-system@0.243.0
+
+## 0.43.16
+
+### Patch Changes
+
+- 2167fd5: Show a live, scaled-down preview of each app on its Apps page tile instead of only its icon.
+- 90b9084: Search pinned and workspace apps from an empty chat.
+- 05cafd3: Clear the saved app pane when switching chats so new conversations open without a false restore warning.
+- Release all public npm packages with a patch version bump.
+- d59e218: Keep sonner toasts from picking up the design system's `.toast` styles, which collapsed top-positioned toasts to their padding.
+- Updated dependencies [329a214]
+- Updated dependencies [c06cf4a]
+- Updated dependencies [1ffe092]
+- Updated dependencies [bff0172]
+- Updated dependencies [e419d7f]
+- Updated dependencies [329a214]
+- Updated dependencies [936e9fd]
+- Updated dependencies [2756e5e]
+- Updated dependencies [d5fb1dc]
+- Updated dependencies [a2ab717]
+- Updated dependencies
+- Updated dependencies [0be3ef7]
+- Updated dependencies [e419d7f]
+- Updated dependencies [e419d7f]
+- Updated dependencies [fcddfd8]
+- Updated dependencies [34512ab]
+- Updated dependencies [d59e218]
+- Updated dependencies [02aff73]
+- Updated dependencies [57cc356]
+- Updated dependencies [ed2988f]
+  - @agent-native/toolkit@0.242.0
+  - @agent-native/design-system@0.242.0
+  - @agent-native/agentkit@0.242.0
+
+## 0.43.15
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.241.1
+  - @agent-native/design-system@0.241.1
+  - @agent-native/toolkit@0.241.1
+
+## 0.43.14
+
+### Patch Changes
+
+- e5e0dee: Return a conflict response when the workspace organization domain is unavailable.
+- 2d97711: Show a retry when Messaging setup cannot load, and offer Add to Slack when saved Slack app credentials are ready for a workspace installation.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [7b3baa8]
+- Updated dependencies [cb86b70]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [4ca645e]
+- Updated dependencies [7b3baa8]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [d680a08]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [dd6b083]
+- Updated dependencies [dd6b083]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [9357270]
+- Updated dependencies [760efbd]
+- Updated dependencies [9357270]
+- Updated dependencies [d77cee5]
+- Updated dependencies [9357270]
+- Updated dependencies
+- Updated dependencies [0f0a321]
+- Updated dependencies [9357270]
+- Updated dependencies [e5f4ea0]
+- Updated dependencies [d77cee5]
+- Updated dependencies [e376052]
+- Updated dependencies [9357270]
+- Updated dependencies [49cb6a1]
+- Updated dependencies [10fc029]
+- Updated dependencies [1402ffa]
+- Updated dependencies [7d49bf4]
+- Updated dependencies [9357270]
+  - @agent-native/toolkit@0.241.0
+  - @agent-native/design-system@0.241.0
+  - @agent-native/agentkit@0.241.0
+
 ## 0.43.13
 
 ### Patch Changes
@@ -1665,267 +1885,5 @@
 - Updated dependencies [116c315]
 - Updated dependencies
   - @agent-native/toolkit@0.20.3
-
-## 0.38.0
-
-### Minor Changes
-
-- 99e1584: Expose the opt-in labs flag for the Connect Apps surface.
-
-### Patch Changes
-
-- bd9b451: Infer a root home route for workspace apps that do not define a `/home` route, and keep local and autonomous app discovery aligned with the deployed registry.
-- Release all public npm packages with a patch version bump.
-- c9cb7de: Remove retired Macros app references from dispatch and toolkit surfaces.
-- Updated dependencies
-- Updated dependencies [c9cb7de]
-  - @agent-native/toolkit@0.20.2
-
-## 0.37.0
-
-### Minor Changes
-
-- 0d80d8d: Support multiple app roles per organization member, invitation role pre-assignment, and organization-admin-editable app permission mappings.
-
-  The additive migration drops only the prior unique index on `(org_id, app_id, LOWER(email))` and replaces it with one including `role`; it does not change or delete assignment rows.
-
-  The new array-based client fields are additive for this minor release: `role`, `myRole`, and the deprecated `useSetAppMemberRole` adapter remain available while callers migrate to `roles`, `myRoles`, and `useSetAppMemberRoles`.
-
-### Patch Changes
-
-- bd46fc2: Fix the "Import an agent" pickers offering files the import cannot read. The
-  "Choose folder" input never received `webkitdirectory`, because the effect that
-  set it ran before Radix mounted the tab panel and left the ref null, so the
-  button opened an unfiltered multi-file picker instead of a folder picker. The
-  attribute is now set declaratively. "Choose file" also accepted any file the
-  user selected past the `accept` hint and pasted the decoded bytes into the
-  definition field; it now rejects unsupported files. Both pickers and
-  `normalizeAgentPack` share one list of importable extensions, and skipped
-  folder files are summarized instead of listed one per line.
-- c509af1: Treat an agent pack response that is missing its `files` array as unreadable
-  instead of spreading it during render. The throw escaped to the router error
-  boundary and replaced the whole page with "Something went wrong", so the Agent
-  pack dialog could never report the failure. The dialog now stays open and says
-  the pack could not be read, and an empty pack is still distinct from an
-  unreadable one.
-- 09bcc96: Give a tool that stops on a missing integration something to click. `connectRequiredResult()` from `@agent-native/core/shared` is the shared shape a gated tool spreads into its own result, and chat renders a Connect control by matching that shape rather than by knowing the tool's name, so a newly gated tool gets the affordance without an allow-list entry.
-
-  Dispatch app creation was the reported case: every Builder authorization failure collapsed into the transient `builder-error` reason ("try again in a moment") even when the real cause was a disconnected Builder account, so the agent narrated a dead end and the `builder-not-connected` Connect control that the create-app popover and `NewWorkspaceAppFlow` already implement could never render. `startWorkspaceAppCreation` (and `remix-workspace-template` through it) now classifies a missing Builder connection as `builder-not-connected` with a connect action attached, and keeps an unreadable credential store as its own retryable `credential-store-unavailable` reason.
-
-  Because the renderer matches by shape, a card can arrive from an MCP server or a remote A2A agent, so the contract only accepts a root-relative path or an absolute http(s) URL as a connect target and drops anything else before it reaches an `href`.
-
-  A Builder API call that comes back 401 now raises a `builder_not_connected` contract error instead of a plain one, so a credential revoked upstream also reaches the Connect action rather than retry prose. A 403 stays an ordinary error, since Builder also returns it for a Space membership problem where reconnecting is the wrong advice.
-
-  The blocker card asks for a reconnect rather than showing a Connected badge, because Builder can revoke a credential upstream without that landing in the local connection status.
-
-- a57a72b: Bound Neon Drizzle transaction acquisition and keep hosted workspace registry authorization failures visible instead of silently falling back to an incomplete local app list.
-- Release all public npm packages with a patch version bump.
-- 1233458: Use beta Dispatch SSO for Google sign-in from immutable Netlify deploy previews.
-- 5b75762: Support passing validated file and URL attachments to Builder workspace app creation runs.
-- Updated dependencies [9f08f5d]
-- Updated dependencies [cd40555]
-- Updated dependencies [1f43d89]
-- Updated dependencies [25dc407]
-- Updated dependencies [e32e1d5]
-- Updated dependencies
-- Updated dependencies [657bba1]
-- Updated dependencies [25dc407]
-- Updated dependencies [6ba23d3]
-  - @agent-native/toolkit@0.20.1
-
-## 0.36.2
-
-### Patch Changes
-
-- c7688dd: Give the chat-first rail one owner for active state so exactly one entry ever
-  reads as active. `activeAppId` alone could not distinguish "no surface resolved
-  yet" from "a nav surface is active with no app selected", so every app icon kept
-  its in-color active treatment whenever Search Chats, Scheduled, Integrations, or
-  New chat owned the main area. Search Chats was worse: it rendered outside the
-  tablist with hover-only styling and no `ChatFirstPrimaryTab` member, so it could
-  never show an active state at all.
-
-  `ChatFirstPrimaryTab` now includes `search`, `ChatFirstAppsRail` accepts
-  `activeTab`, and both the rail and the primary navigation derive their
-  active/inactive presentation from the shared `chatFirstActiveSurface`,
-  `chatFirstAppIconState`, and `chatFirstNavTabActive` helpers.
-
-- 97564cd: Add reusable AppSidebar in toolkit and core, support top-left configurable alpha badges, and update app layouts to match the new sidebar design.
-- 71e22e1: Add canonical cross-app and lifecycle tracking signals across templates.
-- 210c7d0: Keep Dispatch covered by the AgentKit framework changeset contract.
-- 048bbe1: Stop the usage dashboard from reporting zero spend for the signed-in user when usage rows carry no organization id. `token_usage.org_id` is filled from the request context, so recurring jobs, automations, and every row written before that column was populated are NULL, and the org-equality read filter hid them from a query already narrowed to that user. Unattributed rows are admitted only for the viewer's own usage; workspace roll-ups and admin-selected members keep strict organization equality, so unattributed spend is never claimed for an organization that cannot be shown to own it.
-- b9bda76: Prevent repeated transient inline submissions, allow inline frames to shrink to content, route workspace apps to their authenticated homes, preserve sibling-app navigation from chat handoffs, and coalesce active-run cursor updates.
-- Release all public npm packages with a patch version bump.
-- 4515fe2: Settings gets a top-level API keys tab for every app, with a provider-tile empty state and a "+ New" menu that searches the keys the app declares or adds a custom one; the Integrations tab becomes one alphabetical provider list (MCP, messaging platforms, and Email together) with Builder.io featured at the top, and the two tabs link to each other. The Dispatch Vault uses the same "+ New" key picker. OpenRouter, Google Gemini, Groq, Mistral, and Cohere keys are registered so they appear wherever keys are added.
-- 5c40943: Tell MCP hosts to route granted app requests through their existing Dispatch connection.
-- Updated dependencies [210c7d0]
-- Updated dependencies [743039f]
-- Updated dependencies [bd3e96e]
-- Updated dependencies [b83d472]
-- Updated dependencies [875f793]
-- Updated dependencies [97564cd]
-- Updated dependencies [64e6346]
-- Updated dependencies [64e6346]
-- Updated dependencies [a30a54d]
-- Updated dependencies [587297c]
-- Updated dependencies
-- Updated dependencies [210c7d0]
-- Updated dependencies [7a9238c]
-- Updated dependencies [ccad889]
-  - @agent-native/toolkit@0.20.0
-
-## 0.36.1
-
-### Patch Changes
-
-- b7c56a1: Settings → Integrations → Keys now reports the value each app actually uses and where it comes from (personal, workspace, Vault, or environment) instead of only the row it wrote itself, so keys synced from the Dispatch Vault no longer look unset. The "+ New" menu keeps a custom-key row visible and turns typed text into a custom key. The Dispatch Vault add/edit dialogs are key-first, and its access card explains how apps see Vault keys.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [35eb1e6]
-- Updated dependencies [4676e71]
-- Updated dependencies
-  - @agent-native/toolkit@0.19.7
-
-## 0.36.0
-
-### Minor Changes
-
-- 774e549: Add scoped DAU and WAU trends and tabbed Dispatch metrics navigation.
-- 46391ca: Store the rendered HTML/text body of every transactional email send alongside the existing send-log record, and show it in the Dispatch send log detail dialog so an org admin can see exactly what was sent, not just the redacted provider request. Magic links, password-reset/verification links, JWT-shaped tokens, and OTP/verification codes are redacted from the body before it is persisted, since `email_log` is org-admin readable. The list query never returns bodies (fetched lazily per row via a new `get-email-log-body` action once a row is opened), and the sandboxed HTML preview now carries a restrictive CSP so a body can't load remote tracking images/styles.
-
-### Patch Changes
-
-- b6bd189: Suppress telemetry for `+autoz` QA identities across the shared tracking paths.
-- 840cb6c: Add recipient, sender, and template inclusion and exclusion filters to the transactional email send log action and Dispatch controls.
-- 554c771: Keep share dialogs readable while additive migrations are pending, and let
-  ordinary iframe pages load cross-origin subresources. Improve new-project setup
-  and Slack identity recovery guidance. Keep Cloudflare Workers builds below the
-  static-header rule limit, allow local Ollama endpoints on local non-production
-  servers, surface provider-setting errors, keep one PGlite client across dev
-  reload realms, permit the optional terminal build in fresh scaffolds, and
-  clarify standalone deployment.
-- 4822dad: Preserve Vite assets for colliding workspace app ids and reconcile deployed app registry records.
-- Release all public npm packages with a patch version bump.
-- 934301f: Give Dispatch app cards a subtle surface and remove hover feedback from their non-clickable containers.
-- 4822dad: Restore Dispatch access for all authenticated organization members.
-- e89b114: Keep Google and email authentication as the only visible sign-in choices while optionally bootstrapping a Dispatch session and local cross-app session after sign-in. The handoff uses a short-lived, one-time server-side handle and preserves existing local accounts and cookies.
-- 6b397ca: Create and persist a Builder project from the starter template when no project ID is configured.
-- Updated dependencies [e8b291e]
-- Updated dependencies [4915b82]
-- Updated dependencies
-- Updated dependencies [3bde94f]
-  - @agent-native/toolkit@0.19.6
-
-## 0.35.0
-
-### Minor Changes
-
-- 48a4eca: Add a durable audit trail for every transactional email send attempt. The shared `sendEmail()` transport now records the outbound request payload (with auth links and message bodies redacted) and the raw provider response/status for both successes and failures, so Dispatch can show exactly what was sent, to whom, and why a send failed. The `list-email-log` action gained filters for recipient, sender, status, provider, and date range with stable pagination, and a new searchable "Send log" section was added to `/admin/transactional-email`. Magic-link sign-in emails are now tagged with a `core.magic-link` template id so they show up alongside other auth emails in the catalog and send log.
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- c050912: Search fields that draw their own clear button no longer also show WebKit's native cancel widget, so only one clear control renders.
-- Updated dependencies
-- Updated dependencies [58d9dc3]
-  - @agent-native/toolkit@0.19.5
-
-## 0.34.0
-
-### Minor Changes
-
-- cc2a915: Standardize framework persistence on PostgreSQL. Local development uses PGlite,
-  hosted deployments use PostgreSQL, and the database client, schema, migrations,
-  templates, docs, and tooling now target PostgreSQL directly.
-
-### Patch Changes
-
-- cb3a95f: Add opt-in canonical organization federation across Agent-Native app deployments.
-- Release all public npm packages with a patch version bump.
-- f24d3ec: Fix Dispatch metrics app adoption cards to handle unavailable values, rank apps by tracked usage, and progressively reveal the app list.
-- Updated dependencies [e29fee8]
-- Updated dependencies [cef8c06]
-- Updated dependencies
-- Updated dependencies [73c36ce]
-  - @agent-native/toolkit@0.19.4
-
-## 0.33.2
-
-### Patch Changes
-
-- 1466345: Nudge users toward their host agent chat from prompt popovers and shared
-  sidebar surfaces.
-- 9c3eded: Keep the Dispatch Open app action usable for mounted web apps.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-- Updated dependencies [760d108]
-  - @agent-native/toolkit@0.19.3
-
-## 0.33.1
-
-### Patch Changes
-
-- 485642e: Keep hosted Dispatch app launches inline outside Builder editor sessions.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-- Updated dependencies [0566ce9]
-  - @agent-native/toolkit@0.19.2
-
-## 0.33.0
-
-### Minor Changes
-
-- 1fc5184: Add friendly automation schedules and webhook triggers.
-
-### Patch Changes
-
-- 4d86bff: Update shared auth pages with per-app product previews and learn-more links.
-- bbbac69: Keep pending Builder app reservations visible for 30 days.
-- Release all public npm packages with a patch version bump.
-- 4deb8a1: Make hosted ask_app submissions retry-safe and return before the MCP transport deadline.
-- Updated dependencies [e74593d]
-- Updated dependencies
-  - @agent-native/toolkit@0.19.1
-
-## 0.32.0
-
-### Minor Changes
-
-- d7d12c0: Add owner-scoped app adoption metrics to the Dispatch admin.
-
-### Patch Changes
-
-- 46abef1: Declare managed Google OAuth capability in app health contracts so deploy verification checks only apps that own the managed connection.
-- d142c4f: Fix workspace app embed session mint returning a 500 for apps whose discovered agent URL is a deep link (e.g. Clips share links). The target MCP connection and A2A audience now resolve through the app's home origin instead of the raw discovered URL.
-- b89ceb2: Hide empty optional sidebar slots when organization controls are unavailable.
-- Release all public npm packages with a patch version bump.
-- 307bd64: Match the Dispatch sidebar mark to its text color and tighten its size.
-- 349ce5c: Persist Agent-Native prompt drafts synchronously and keep prompt surfaces isolated across refreshes.
-- 353f95a: Split template marketing home routes from authenticated app entries and add the shared browser auth handoff.
-- 7c1565b: Register the workspace connection catalog action in Dispatch's server action surface.
-- 01d2112: Retry transient 502–504 gateway responses from workspace app MCP hosts, including HTML error pages.
-- f0fb6c5: Use the cube spinner for shared loading indicators and the worded loader for full-page states across apps.
-- Updated dependencies
-- Updated dependencies [349ce5c]
-- Updated dependencies [353f95a]
-- Updated dependencies [a1869cc]
-- Updated dependencies [f0fb6c5]
-- Updated dependencies [03711a6]
-  - @agent-native/toolkit@0.19.0
-
-## 0.31.29
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- 5820376: Use a monochrome Agent-Native mark in app sidebars.
-- ea6123a: Remove the legacy settings view from agent chat surfaces.
-- 5b7a8ea: Replace flashing skeleton pulses with a smooth whole-surface loading shine.
-- Updated dependencies [844fa10]
-- Updated dependencies [4af2889]
-- Updated dependencies
-- Updated dependencies [dcc9f89]
-- Updated dependencies [163dd55]
-- Updated dependencies [5b7a8ea]
-  - @agent-native/toolkit@0.18.0
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

@@ -169,9 +169,10 @@ vi.mock(
 );
 
 const schema = await import("../server/db/schema.js");
+const { guardWrite } = await import("../server/lib/guarded-writes");
 const { WRITE_RECEIPTS_MIGRATION_SQL } =
   await import("../server/lib/write-receipts-migration");
-const { listDashboardSummaries } =
+const { listDashboardSummaries, upsertDashboardWithRetryOutcome } =
   await import("../server/lib/dashboards-store");
 const actions = {
   archive: (await import("./archive-dashboard")).default,
@@ -1024,6 +1025,76 @@ describe("AMCP-10: deleting over MCP", () => {
 });
 
 describe("write receipts", () => {
+  it("replays only an authorized matching legacy ops receipt without reapplying the edit", async () => {
+    const id = "legacy";
+    await seedDashboard(id);
+    harness.shares.set("dashboard:legacy", new Map([[BOB, "editor"]]));
+    as(BOB);
+    const ops = [{ op: "remove", path: "/panels/0" }];
+    const idempotencyKey = newKey();
+    const request = { dashboardId: id, ops, idempotencyKey };
+    // Recreate the legacy transaction that removed panel a. Reapplying
+    // its pointer against the current row would instead remove panel b.
+    const legacy = guardWrite({
+      action: "update-dashboard",
+      target: { kind: "dashboard", id },
+      caller: IN_APP.caller,
+      scope: { email: BOB, orgId: null },
+      idempotencyKey,
+      request: { ops, config: null, panelOrder: null, allowEmptyResult: false },
+    });
+    const applied = await upsertDashboardWithRetryOutcome(
+      id,
+      { email: BOB, orgId: null },
+      () => ({
+        kind: "sql",
+        body: { ...seedConfig(), panels: [demoPanel("b")] },
+      }),
+      undefined,
+      legacy.store,
+    );
+    expect(applied.didWrite).toBe(true);
+    expect(legacy.receipt?.outcome).toBe("applied");
+    await peerWrite("dashboard", id);
+    const before = await everything();
+    expect(before.receipts).toHaveLength(1);
+    expect(await run(actions.update, request, IN_APP)).toMatchObject({
+      replayed: true,
+      writeReceipt: {
+        receiptId: legacy.receipt?.receiptId,
+        idempotency: { result: "replayed" },
+      },
+    });
+    expect(await everything()).toEqual(before);
+    await expect(
+      run(
+        actions.update,
+        { ...request, ops: [{ op: "remove", path: "/panels/1" }] },
+        IN_APP,
+      ),
+    ).rejects.toMatchObject({
+      errorCode: "IDEMPOTENCY_KEY_REUSED",
+      statusCode: 409,
+    });
+    await expect(
+      run(actions.update, { ...request, idempotencyKey: newKey() }, IN_APP),
+    ).rejects.toMatchObject({
+      errorCode: "expected_updated_at_required",
+      statusCode: 400,
+    });
+    as(ALICE);
+    await expect(run(actions.update, request, IN_APP)).rejects.toMatchObject({
+      errorCode: "expected_updated_at_required",
+      statusCode: 400,
+    });
+    as(BOB);
+    harness.shares.set("dashboard:legacy", new Map([[BOB, "viewer"]]));
+    await expect(run(actions.update, request, IN_APP)).rejects.toMatchObject({
+      statusCode: 403,
+    });
+    expect(await everything()).toEqual(before);
+  });
+
   it("replays after later edits without undoing them", async () => {
     await seedDashboard("d1");
     const request = rename("d1", "Renamed", SEED_AT);

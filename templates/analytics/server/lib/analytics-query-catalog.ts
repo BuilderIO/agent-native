@@ -21,6 +21,11 @@ import {
 } from "./analytics-term-matcher";
 export { relevanceTerms, searchTerms } from "./analytics-term-matcher";
 
+import {
+  countBySource,
+  withSourceLeadersFirst,
+  type AnalyticsReferenceSource,
+} from "./analytics-sources";
 import { dashboardCatalogEntries } from "./dashboard-catalog";
 import {
   isDashboardCertified,
@@ -206,6 +211,7 @@ export type DbtSemanticLayerSearchStatus = ReturnType<
 
 export type AnalyticsQueryCatalogSearchResult = {
   candidates: AnalyticsQueryCatalogCandidate[];
+  sourceMatches: Record<AnalyticsReferenceSource, number>;
   searched: number;
   of: number;
   truncated: boolean;
@@ -231,6 +237,7 @@ export type AnalyticsQueryCatalogSearchResult = {
 
 export type AnalyticsDictionarySearchResult = {
   candidates: AnalyticsQueryCatalogCandidate[];
+  sourceMatches: Record<AnalyticsReferenceSource, number>;
   searched: number;
   of: number;
   truncated: boolean;
@@ -2866,6 +2873,7 @@ export function rankAnalyticsQueryCatalogPage(args: {
   of: number;
   truncated: boolean;
   nextPage: string | null;
+  sourceMatches: Record<AnalyticsReferenceSource, number>;
 } {
   const rankingIntent = stripNonPositiveInstructions(args.search);
   const candidates = [
@@ -3027,7 +3035,7 @@ export function rankAnalyticsQueryCatalogPage(args: {
   }
   const page = paginateSearchResults({
     search: args.search,
-    results: deduped,
+    results: withSourceLeadersFirst(deduped, (candidate) => candidate),
     searched: args.dashboards.length + args.dictionaryEntries.length,
     limit: args.limit,
     offset: args.offset ?? 0,
@@ -3038,6 +3046,7 @@ export function rankAnalyticsQueryCatalogPage(args: {
     of: page.of,
     truncated: page.truncated,
     nextPage: page.nextPage,
+    sourceMatches: countBySource(deduped),
   };
 }
 

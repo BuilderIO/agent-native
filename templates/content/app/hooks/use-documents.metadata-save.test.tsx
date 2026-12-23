@@ -202,6 +202,55 @@ describe("a save that sends no body", () => {
     expect(reads()).toHaveLength(1);
   });
 
+  it.each([{ description: "Revised" }, { icon: "📄" }])(
+    "refreshes a held GitHub edit after saving %o and keeps its pull request",
+    async (patch) => {
+      const pullRequest = {
+        number: 12,
+        url: "https://github.com/acme/site/pull/12",
+      };
+      const held: Document = {
+        ...opened,
+        source: {
+          mode: "github",
+          writeMode: "review",
+          githubWriteBack: {
+            pullRequest,
+            note: { reason: "refused", message: "Could not write this value." },
+          },
+        },
+      };
+      const databaseKey = [
+        "action",
+        "get-content-database",
+        { databaseId: "db-1" },
+      ];
+      queryClient.setQueryData(documentQueryKey(opened.id), held);
+      queryClient.setQueryData(databaseKey, {
+        database: { id: "db-1" },
+        items: [{ id: "item-1", document: held }],
+      });
+      const fresh = {
+        ...opened,
+        ...patch,
+        source: { ...held.source, githubWriteBack: { pullRequest } },
+      };
+      server.respond = (name) =>
+        Promise.resolve(
+          name === "update-document"
+            ? { ...fresh, urlPath: "/page/doc-1", softDeletedDatabaseIds: [] }
+            : fresh,
+        );
+      await act(async () => {
+        await save({ id: opened.id, ...patch });
+      });
+      await vi.waitFor(() =>
+        expect(cached()?.source?.githubWriteBack).toEqual({ pullRequest }),
+      );
+      expect(queryClient.getQueryState(databaseKey)?.isInvalidated).toBe(true);
+    },
+  );
+
   it("gives list and database rows the answer's timestamp while the page keeps its body", async () => {
     const databaseKey = [
       "action",

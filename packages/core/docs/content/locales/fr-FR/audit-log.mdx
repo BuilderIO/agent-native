@@ -5,9 +5,9 @@ description: "Un enregistrement durable, en ajout uniquement, indiquant qui a mo
 
 # Journal d'audit
 
-Chaque application native d'agent reçoit immédiatement un journal d'audit : un enregistrement durable, complet, avec accès limité et en ajout uniquement, indiquant ** qui a muté quelles données d'application, quand, d'où et - quand il s'agissait de l'agent - dans quelle exécution. ** La capture est automatique au niveau de l'action ; vous n'écrivez aucun code pour cela.
+Chaque application native d'agent reçoit immédiatement un journal d'audit : un enregistrement durable, complet, avec accès limité et en ajout uniquement, indiquant **qui a muté quelles données d'application, quand, d'où et - quand il s'agissait de l'agent - dans quelle exécution.** La capture est automatique au niveau de l'action ; vous n'écrivez aucun code pour cela.
 
-Étant donné que l'agent peut modifier les données en votre nom, la question principale à laquelle un journal d'audit répond ici n'est pas seulement « qui a modifié cet enregistrement » – c'est ** « était-ce moi ou l'agent, et quelle tournure l'a causé ? »** Aucun autre système du framework ne peut répondre à cette question.
+Étant donné que l'agent peut modifier les données en votre nom, la question principale à laquelle un journal d'audit répond ici n'est pas seulement « qui a modifié cet enregistrement » – c'est **« était-ce moi ou l'agent, et quelle tournure l'a causé ? »** Aucun autre système du framework ne peut répondre à cette question.
 
 ## Audit vs observabilité vs suivi {#which}
 

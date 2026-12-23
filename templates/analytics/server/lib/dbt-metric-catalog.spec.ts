@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   resolveWorkspaceConnectionsForApp: vi.fn(),
@@ -151,6 +151,91 @@ describe("loadDbtMetricCatalog", () => {
     expect(mocks.executeProviderApiRequest).toHaveBeenCalledTimes(1);
   });
 
+  describe("after the cache expires", () => {
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ["Date"] });
+    });
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it("answers from the expired catalog while one refresh replaces it", async () => {
+      mocks.executeProviderApiRequest.mockResolvedValueOnce(
+        metricPage(1, 1, ["revenue"]),
+      );
+      await loadDbtMetricCatalog({ orgId: "org-1" });
+      vi.setSystemTime(Date.now() + 11 * 60_000);
+      const refresh = deferred<ReturnType<typeof metricPage>>();
+      mocks.executeProviderApiRequest.mockReturnValueOnce(refresh.promise);
+
+      const [stale, concurrent] = await Promise.all([
+        loadDbtMetricCatalog({ orgId: "org-1", maxWaitMs: 5 }),
+        loadDbtMetricCatalog({ orgId: "org-1", maxWaitMs: 5 }),
+      ]);
+
+      for (const lookup of [stale, concurrent]) {
+        expect(
+          lookup.status === "loaded" &&
+            lookup.catalogs[0]?.status === "ready" &&
+            lookup.catalogs[0].metrics.map((metric) => metric.name),
+        ).toEqual(["revenue"]);
+      }
+      expect(mocks.executeProviderApiRequest).toHaveBeenCalledTimes(2);
+
+      refresh.resolve(metricPage(1, 1, ["revenue", "churn"]));
+      await vi.waitFor(async () => {
+        const next = await loadDbtMetricCatalog({ orgId: "org-1" });
+        expect(
+          next.status === "loaded" &&
+            next.catalogs[0]?.status === "ready" &&
+            next.catalogs[0].metrics.map((metric) => metric.name),
+        ).toEqual(["revenue", "churn"]);
+      });
+      expect(mocks.executeProviderApiRequest).toHaveBeenCalledTimes(2);
+    });
+
+    it("stops answering from the expired catalog once its refresh fails", async () => {
+      mocks.executeProviderApiRequest.mockResolvedValueOnce(
+        metricPage(1, 1, ["revenue"]),
+      );
+      await loadDbtMetricCatalog({ orgId: "org-1" });
+      vi.setSystemTime(Date.now() + 11 * 60_000);
+      mocks.executeProviderApiRequest.mockRejectedValue(
+        new Error("dbt Cloud unavailable"),
+      );
+
+      const stale = await loadDbtMetricCatalog({ orgId: "org-1" });
+      expect(stale.status === "loaded" && stale.catalogs[0]?.status).toBe(
+        "ready",
+      );
+
+      await vi.waitFor(async () => {
+        const next = await loadDbtMetricCatalog({ orgId: "org-1" });
+        expect(next.status === "loaded" && next.catalogs[0]?.status).toBe(
+          "failed",
+        );
+      });
+    });
+
+    it("waits for a fresh catalog once the old one is more than an hour past expiry", async () => {
+      mocks.executeProviderApiRequest.mockResolvedValueOnce(
+        metricPage(1, 1, ["revenue"]),
+      );
+      await loadDbtMetricCatalog({ orgId: "org-1" });
+      vi.setSystemTime(Date.now() + 71 * 60_000);
+      mocks.executeProviderApiRequest.mockReturnValueOnce(
+        deferred<ReturnType<typeof metricPage>>().promise,
+      );
+
+      const lookup = await loadDbtMetricCatalog({
+        orgId: "org-1",
+        maxWaitMs: 5,
+      });
+
+      expect(lookup).toEqual({ status: "pending" });
+    });
+  });
+
   it("reports a failed catalog read as failed, not as a catalog with no metrics", async () => {
     mocks.executeProviderApiRequest.mockResolvedValue({
       response: {
@@ -260,5 +345,58 @@ describe("loadDbtMetricCatalog", () => {
       "unavailable",
     );
     expect(mocks.executeProviderApiRequest).not.toHaveBeenCalled();
+  });
+});
+
+describe("summarizeDbtMetricLookup", () => {
+  const catalog = (metrics: Array<Record<string, unknown>>) => ({
+    status: "loaded" as const,
+    catalogs: [
+      {
+        status: "ready" as const,
+        connection: { id: "conn-prod", label: "Prod dbt" },
+        totalItems: metrics.length,
+        metrics: metrics.map((metric) => ({
+          dimensions: [],
+          granularities: ["DAY"],
+          ...metric,
+        })) as never,
+      },
+    ],
+  });
+
+  it("lists every metric of a small catalog with the first paragraph of its description", () => {
+    const summary = summarizeDbtMetricLookup(
+      catalog([
+        {
+          name: "weekly_active_builders",
+          type: "CUMULATIVE",
+          description:
+            "Pod 2 North Star. Distinct users who built in the trailing\n7 days.\n\n- Content edit: a write.",
+        },
+        { name: "arr" },
+      ]),
+    );
+
+    expect(summary.metrics).toEqual([
+      { name: "arr" },
+      {
+        name: "weekly_active_builders",
+        type: "CUMULATIVE",
+        summary:
+          "Pod 2 North Star. Distinct users who built in the trailing 7 days.",
+      },
+    ]);
+  });
+
+  it("leaves a large catalog to search instead of listing it", () => {
+    const summary = summarizeDbtMetricLookup(
+      catalog(
+        Array.from({ length: 26 }, (_, index) => ({ name: `m_${index}` })),
+      ),
+    );
+
+    expect(summary.liveMetricCount).toBe(26);
+    expect(summary).not.toHaveProperty("metrics");
   });
 });

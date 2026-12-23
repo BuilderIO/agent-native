@@ -8,10 +8,12 @@ const mocks = vi.hoisted(() => ({
   getCredentialContextFromEvent: vi.fn(),
   resolveOrgRole: vi.fn(),
   saveCredential: vi.fn(),
+  privilegedRequestRefusal: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/server", () => ({
   readBody: mocks.readBody,
+  privilegedRequestRefusal: mocks.privilegedRequestRefusal,
 }));
 vi.mock("h3", async (importOriginal) => ({
   ...(await importOriginal<typeof import("h3")>()),
@@ -40,6 +42,29 @@ describe("POST /api/credentials", () => {
       userEmail: "ada@example.com",
       orgId: "org-1",
     });
+  });
+
+  it("returns the privileged refusal for a shared identity without saving", async () => {
+    const refusal = {
+      error: "refused",
+      errorCode: "privileged_operation_refused",
+    };
+    mocks.getCredentialContextFromEvent.mockResolvedValue({
+      userEmail: "dev@local.test",
+      orgId: null,
+    });
+    mocks.privilegedRequestRefusal.mockReturnValue(refusal);
+    mocks.readBody.mockResolvedValue({
+      vars: [{ key: "GA4_PROPERTY_ID", value: "123" }],
+    });
+    const event = {};
+
+    await expect(handler(event as never)).resolves.toBe(refusal);
+    expect(mocks.privilegedRequestRefusal).toHaveBeenCalledWith(
+      event,
+      "dev@local.test",
+    );
+    expect(mocks.saveCredential).not.toHaveBeenCalled();
   });
 
   it.each([

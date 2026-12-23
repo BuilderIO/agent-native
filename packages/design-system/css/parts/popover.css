@@ -160,6 +160,10 @@
     gap: var(--space-1);
     min-inline-size: 0;
   }
+  .popover-header-title > .select-trigger {
+    width: auto;
+    max-inline-size: 100%;
+  }
   .popover-header-title > .popover-title {
     overflow: hidden;
     text-overflow: ellipsis;

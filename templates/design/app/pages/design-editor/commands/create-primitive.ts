@@ -2,6 +2,7 @@ import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { buildCodeLayerProjection } from "@shared/code-layer";
 import type { Dispatch, RefObject, SetStateAction } from "react";
 
+import { armPendingTextCapture } from "@/components/design/design-canvas/pending-text-capture";
 import type {
   CanvasPrimitiveInsert,
   ScreenProjectionNodeIdentity,
@@ -312,6 +313,14 @@ export function runCreatePrimitive(
     }
     pendingTextEditNodeIdRef.current =
       primitive.kind === "text" ? nodeId : null;
+    if (primitive.kind === "text") {
+      // Arm the keystroke capture now, at request time: creation completes
+      // through an async insert effect, and characters typed in that window
+      // have nowhere to land until primitive-created adopts this capture.
+      armPendingTextCapture({ owner: targetFile.id, atRequest: true }).bind(
+        nodeId,
+      );
+    }
     runtimeStructureInsertRevisionRef.current += 1;
     setRuntimeStructureInsertRequest({
       requestId: runtimeStructureInsertRevisionRef.current,
@@ -508,6 +517,15 @@ export function runCreatePrimitive(
     pendingTextEditNodeIdRef.current = acceptedNode
       ? (acceptedNode.dataAttributes["data-agent-native-node-id"] ?? null)
       : null;
+    if (acceptedNode) {
+      const acceptedTextNodeId =
+        acceptedNode.dataAttributes["data-agent-native-node-id"];
+      if (acceptedTextNodeId) {
+        armPendingTextCapture({ owner: targetFile.id, atRequest: true }).bind(
+          acceptedTextNodeId,
+        );
+      }
+    }
   } else {
     pendingTextEditNodeIdRef.current = null;
   }

@@ -5754,9 +5754,16 @@ export function nitroServerCodeSplittingGroupsForPreset(targetPreset: string) {
     : [];
 }
 
-export function nitroServerCodeSplittingConfigForPreset(targetPreset: string) {
+export function nitroServerRolldownConfigForPreset(targetPreset: string) {
   const groups = nitroServerCodeSplittingGroupsForPreset(targetPreset);
-  return groups.length > 0 ? { output: { codeSplitting: { groups } } } : {};
+  return {
+    output: {
+      // The minifier otherwise renames every function, so production stack
+      // traces, and the database callers a slow chat setup logs, read `Xyi`.
+      keepNames: true,
+      ...(groups.length > 0 ? { codeSplitting: { groups } } : {}),
+    },
+  };
 }
 
 const NETLIFY_FUNCTION_SIZE_BUDGET_BYTES = 120 * 1024 * 1024;
@@ -7328,8 +7335,7 @@ export default bundle;
     preset,
     nitroEnvironment,
   );
-  const nitroServerCodeSplittingConfig =
-    nitroServerCodeSplittingConfigForPreset(preset);
+  const nitroServerRolldownConfig = nitroServerRolldownConfigForPreset(preset);
   const nodeExternalPreset =
     preset === "netlify" ||
     preset === "vercel" ||
@@ -7402,7 +7408,7 @@ export default bundle;
         resolveRequiredEnvBuildReplacement(nitroAgentConfig),
       nitroAgentConfig,
     ),
-    rolldownConfig: nitroServerCodeSplittingConfig,
+    rolldownConfig: nitroServerRolldownConfig,
     rollupConfig: {
       ...(nodeExternalPreset
         ? { external: ["yjs", ...optionalPeerExternals] }

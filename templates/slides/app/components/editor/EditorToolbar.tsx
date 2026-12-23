@@ -93,6 +93,7 @@ import { isStorageSetupRequiredError } from "@/lib/image-drop-to-agent";
 import {
   cleanupUploadedPromptFiles,
   formatPromptUploadFailure,
+  promptStorageFailureMessage,
   isPromptUploadAuthRequiredError,
   isPromptUploadLimitError,
   isPromptUploadNetworkError,
@@ -503,6 +504,7 @@ export default function EditorToolbar({
     } catch (err) {
       console.error("Import failed:", err);
       const storageSetupRequired = isStorageSetupRequiredError(err);
+      const storageMessage = promptStorageFailureMessage(err, t);
       if (storageSetupRequired) void storageQuery.refetch();
       // A timeout, a gateway page or a dropped connection says nothing about
       // the file, so the same import is offered again rather than a new pick.
@@ -521,8 +523,8 @@ export default function EditorToolbar({
           : {}),
         description: formatPromptUploadFailure(
           err,
-          storageSetupRequired
-            ? t("home.fileStorageSetupRequired")
+          storageMessage || storageSetupRequired
+            ? (storageMessage ?? t("home.fileStorageSetupRequired"))
             : err instanceof DeckBackupError
               ? t("editorToolbar.invalidBackup")
               : isPromptUploadAuthRequiredError(err)
@@ -536,6 +538,7 @@ export default function EditorToolbar({
                       : err instanceof Error
                         ? err.message
                         : t("editorToolbar.importFailedDescription"),
+          t("home.importMenu.unsupportedFileType"),
         ),
       });
     } finally {
