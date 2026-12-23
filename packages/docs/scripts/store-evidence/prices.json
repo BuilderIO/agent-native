@@ -261,8 +261,8 @@
   },
   "Lucidchart": {
     "label": "Free tier",
-    "note": "The Free plan allows three editable documents with up to 60 shapes each.",
-    "url": "https://lucid.co/lucidchart/trial"
+    "note": "The Free plan allows three editable documents with up to 75 shapes each.",
+    "url": "https://lucid.co/pricing/lucidchart"
   },
   "MailCraft": {
     "label": "Free",
@@ -421,7 +421,7 @@
   },
   "Sibelius": {
     "label": "Free tier",
-    "note": "Sibelius First supports scores with up to four staves. Larger scores require a paid edition to edit.",
+    "note": "Sibelius First supports scores with up to eight staves. Larger scores require a paid edition to edit.",
     "url": "https://www.avid.com/sibelius/comparison"
   },
   "SolidCraft": {
@@ -546,7 +546,7 @@
   },
   "dbdiagram.io": {
     "label": "Free tier",
-    "note": "The Free plan includes public diagrams. Private diagrams require a paid plan.",
+    "note": "The Free plan includes up to 10 diagrams, which can be private. You need a paid plan to invite other people to edit your diagrams.",
     "url": "https://dbdiagram.io/pricing"
   },
   "drawDB": {

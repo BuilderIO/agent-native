@@ -1,7 +1,9 @@
 import { withSsrHtmlContentType } from "@agent-native/core/shared";
+import { useEffect } from "react";
 import {
   redirect,
   useLoaderData,
+  useLocation,
   useParams,
   type ClientLoaderFunctionArgs,
   type LoaderFunctionArgs,
@@ -30,13 +32,19 @@ function routeLocale(params: LoaderFunctionArgs["params"]) {
   return docsLocaleFromSegment(params.locale) ?? DEFAULT_DOCS_LOCALE;
 }
 
+function cloudSetupPath(
+  search: string,
+  locale: ReturnType<typeof routeLocale>,
+) {
+  return gettingStartedTabFromSearch(search) === "cloud"
+    ? `${docsPathForSlug("getting-started", locale)}?tab=cloud`
+    : undefined;
+}
+
 export async function loader({ params, url }: LoaderFunctionArgs) {
   const locale = routeLocale(params);
-  if (gettingStartedTabFromSearch(url.search) === "cloud") {
-    return withSsrHtmlContentType(
-      redirect(`${docsPathForSlug("getting-started", locale)}?tab=cloud`, 301),
-    );
-  }
+  const cloudPath = cloudSetupPath(url.search, locale);
+  if (cloudPath) return withSsrHtmlContentType(redirect(cloudPath, 301));
   const doc = await loadDocRespectingDraftVisibility(DOCS_HOME_SLUG, locale);
   if (!doc) throw new Error("The docs start page is missing.");
   return doc;
@@ -70,6 +78,12 @@ export const meta = ({
 export default function DocsHome() {
   const doc = useLoaderData<typeof loader>();
   const locale = routeLocale(useParams());
+  const { search } = useLocation();
+
+  useEffect(() => {
+    const cloudPath = cloudSetupPath(search, locale);
+    if (cloudPath) window.location.replace(cloudPath);
+  }, [locale, search]);
 
   return (
     <DocsLayout

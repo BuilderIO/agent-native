@@ -152,7 +152,11 @@ export default defineEventHandler(async (event: H3Event) => {
 
   const recording = accessResult.access.recording;
   const { transcript, agentSegments: sourceSegments } =
-    await loadAgentTranscript(recording.id, recording.durationMs);
+    await loadAgentTranscript(
+      recording.id,
+      recording.durationMs,
+      recording.editsJson,
+    );
   const timeline = buildAgentEditedTimeline(
     recording.editsJson,
     recording.durationMs,
