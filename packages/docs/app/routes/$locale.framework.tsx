@@ -1,1 +1,1 @@
-export { clientLoader, default, loader, meta } from "./framework";
+export { default, loader, meta } from "./framework";

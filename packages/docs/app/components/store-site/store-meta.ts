@@ -3,6 +3,7 @@ import { localeAlternates } from "../../lib/site-content-seo";
 import {
   DEFAULT_SOCIAL_IMAGE,
   SITE_URL,
+  storeSocialImageMeta,
   agentNativeSocialImageUrl,
   socialImageTitle,
   withDefaultSocialImage,
@@ -18,7 +19,7 @@ export function pageMeta(
   title: string,
   imageTitle: string | null = title,
   description: string = tagline,
-  screenshot?: { url: string; alt: string; width: number; height: number },
+  card?: string,
 ) {
   return withDefaultSocialImage(
     [
@@ -26,17 +27,7 @@ export function pageMeta(
       { name: "description", content: description },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      ...(screenshot
-        ? [
-            { property: "og:image", content: screenshot.url },
-            { property: "og:image:secure_url", content: screenshot.url },
-            { property: "og:image:alt", content: screenshot.alt },
-            { property: "og:image:width", content: String(screenshot.width) },
-            { property: "og:image:height", content: String(screenshot.height) },
-            { name: "twitter:image", content: screenshot.url },
-            { name: "twitter:image:alt", content: screenshot.alt },
-          ]
-        : []),
+      ...storeSocialImageMeta(card, imageTitle ?? title),
     ],
     imageTitle === null
       ? DEFAULT_SOCIAL_IMAGE
@@ -114,6 +105,7 @@ export function storeModMeta(
   locale: string | undefined,
   enabled: boolean,
   copy = enUS.store,
+  card?: string,
 ) {
   const { path, title, description, detail, name, app } = storeModPage(
     mod,
@@ -121,12 +113,7 @@ export function storeModMeta(
   );
   const url = SITE_URL + sitePathForLocale(path, locale);
   const image = SITE_URL + detail.screenshot;
-  const tags = pageMeta(title, name, description, {
-    url: image,
-    alt: "id" in detail ? detail.alt : copy.modImages[detail.key].after,
-    width: detail.width,
-    height: detail.height,
-  });
+  const tags = pageMeta(title, name, description, card);
   if (!enabled || !isModIndexable(mod)) {
     return [...tags, { name: "robots", content: "noindex" }];
   }

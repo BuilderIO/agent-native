@@ -19,19 +19,19 @@ import {
   storeRequestEnabled,
 } from "../components/store-site/store-site-flag";
 import enUS from "../i18n/en-US";
+import { socialCard } from "../lib/social-card.server";
 import type { loader as rootLoader } from "../root";
 import { SITE_URL } from "../seo";
 
-function loadApp({
+export function loader({
   params,
   request,
 }: Pick<LoaderFunctionArgs, "params" | "request">) {
   const app = apps.find((a) => a.id === params.slug);
   if (!app || !storeRequestEnabled(request)) return data(null, { status: 404 });
-  return { app };
+  const page = storeAppPage(app);
+  return { app, card: page.listed ? socialCard(page.path) : undefined };
 }
-export const loader = loadApp;
-export const clientLoader = loadApp;
 export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
   loaderData,
   matches,
@@ -42,18 +42,7 @@ export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
   const messages = matches.at(0)?.loaderData.messages;
   const copy = (messages?.store as typeof enUS.store | undefined) ?? enUS.store;
   const { path, title, description, listed } = storeAppPage(app, copy);
-  const shot = appScreenshots(app).at(0);
-  const tags = pageMeta(
-    title,
-    app.name,
-    description,
-    shot && {
-      url: SITE_URL + shot.src,
-      width: shot.width,
-      height: shot.height,
-      alt: app.name,
-    },
-  );
+  const tags = pageMeta(title, app.name, description, loaderData.card);
   if (!listed || !STORE_SITE_ENABLED || params.locale) {
     return [...tags, { name: "robots", content: "noindex" }];
   }

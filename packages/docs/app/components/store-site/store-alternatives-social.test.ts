@@ -1,8 +1,9 @@
-import { readFileSync } from "node:fs";
+import { expect, it, vi } from "vitest";
 
-import { expect, it } from "vitest";
-
+import { cardVersion, fitText } from "../../../scripts/render-social-card";
+import { socialCards } from "../../../scripts/social-cards";
 import { loader, meta } from "../../routes/apps.alternatives.$slug";
+import { agentNativeSocialImageUrl } from "../../seo";
 import { canonicalPathForPath } from "../docs-seo";
 import {
   benchmarkIndex,
@@ -13,13 +14,31 @@ import { alternatives } from "./store-alternatives-data";
 
 const site = "https://www.agent-native.com";
 
-function expectSocialCard(image: string) {
-  const path = new URL(image).pathname;
-  const bytes = readFileSync(
-    new URL("../../../public" + path, import.meta.url),
+vi.mock("../../lib/social-card.server", async () => {
+  const { agentNativeSocialImageUrl } = await import("../../seo");
+  const { socialCards } = await import("../../../scripts/social-cards");
+  const cards = new Map(
+    Array.from(socialCards("public"), (card) => [
+      card.path,
+      card.pictures
+        ? "https://www.agent-native.com/store-preview/social/" +
+          card.key +
+          ".jpg?v=test"
+        : agentNativeSocialImageUrl(card.title),
+    ]),
   );
-  expect(bytes.readUInt16BE(0)).toBe(0xffd8);
-}
+  return {
+    socialCard: (path: string) => cards.get(path),
+  };
+});
+
+it("invalidates the URL when picture bytes change and rejects unbreakable titles", () => {
+  const card = socialCards("public").next().value!;
+  expect(cardVersion(card, [Buffer.from("first")])).not.toBe(
+    cardVersion(card, [Buffer.from("second")]),
+  );
+  expect(() => fitText("W".repeat(40), 600)).toThrow("Cannot fit");
+});
 
 it("shares the right large card without duplicating the root canonical or Open Graph tags", async () => {
   const titles = new Map<string, string>();
@@ -55,8 +74,9 @@ it("shares the right large card without duplicating the root canonical or Open G
     expect(documentTitle.title).not.toContain("Features and user feedback");
     expect(page.title).not.toContain("and user feedback");
     const image =
-      site + "/store-preview/social/" + (slug ?? "index") + ".jpg?v=2";
-    expectSocialCard(image);
+      slug === "amplitude"
+        ? agentNativeSocialImageUrl("Best free Amplitude alternatives")
+        : site + "/store-preview/social/" + (slug ?? "index") + ".jpg?v=test";
     const canonical = site + canonicalPathForPath(pathname);
     expect(canonical).toBe(site + pathname);
     expect(head).toContainEqual({
@@ -91,7 +111,7 @@ it("shares the right large card without duplicating the root canonical or Open G
       "og:locale": locale ? "fr_FR" : "en_US",
       "og:image": image,
       "og:image:secure_url": image,
-      "og:image:type": "image/jpeg",
+      "og:image:type": slug === "amplitude" ? "image/png" : "image/jpeg",
       "og:image:width": "1200",
       "og:image:height": "630",
       // oracle-change: The new cards lead with the guide title, including the alternatives index.
@@ -139,8 +159,13 @@ it("shares distinct cards for the benchmark index and methodology", () => {
   for (const page of [benchmarkIndex, benchmarkMethodology]) {
     const app = page.path.split("/")[2];
     const meta = benchmarkMeta(page);
+    const image =
+      site +
+      "/store-preview/social/benchmarks/" +
+      (app || "index") +
+      ".jpg?v=test";
     const tags = meta({
-      loaderData: true,
+      loaderData: { card: image },
       params: { app },
       matches: [],
       location: {
@@ -151,11 +176,6 @@ it("shares distinct cards for the benchmark index and methodology", () => {
         key: "share",
       },
     });
-    const image =
-      site +
-      "/store-preview/social/benchmarks/" +
-      (app || "index") +
-      ".jpg?v=2";
     expect(
       tags?.filter((tag) => "property" in tag && tag.property === "og:image"),
     ).toEqual([{ property: "og:image", content: image }]);
@@ -167,7 +187,7 @@ it("shares distinct cards for the benchmark index and methodology", () => {
         { name: "twitter:card", content: "summary_large_image" },
       ]),
     );
-    expectSocialCard(image);
+
     images.add(image);
   }
   expect(images.size).toBe(2);

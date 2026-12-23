@@ -30,6 +30,8 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
 }));
 afterEach(cleanup);
 
+const cardFor = (id: string) =>
+  site + "/store-preview/social/mods/" + id + ".jpg?v=test";
 const site = "https://www.agent-native.com";
 const { hasModDetail, isModIndexable, modDetail } = eligibility;
 const published = mods.filter(hasModDetail);
@@ -70,14 +72,14 @@ it.each(published)(
         ),
       ).toBe(true);
       const head = meta({
-        loaderData: { mod },
+        loaderData: { mod, card: cardFor(mod.id) },
         matches: [],
         params: { slug: mod.id },
         location: router.state.location,
       });
       expect(head).toContainEqual({
         property: "og:image",
-        content: site + modDetail(mod)?.screenshot,
+        content: cardFor(mod.id),
       });
       expect(JSON.stringify(head)).not.toContain("unrelated");
       const link = screen.getByRole("link", {
@@ -143,7 +145,7 @@ it("publishes the flowchart result but holds the unreleased SVG comparison", () 
   expect(pages.some((page) => page.path === storeModPath(svg))).toBe(false);
 });
 
-it("indexes only complete records and uses each original screenshot for sharing", () => {
+it("indexes only complete records and shares cards while retaining original screenshots in structured data", () => {
   const pages = buildStorePages(undefined).filter(
     (p) => p.path.startsWith("/apps/mods/") && p.path !== "/apps/mods/",
   );
@@ -161,15 +163,21 @@ it("indexes only complete records and uses each original screenshot for sharing"
   for (const mod of published) {
     const detail = modDetail(mod);
     if (!detail) throw new Error(mod.id);
-    const tags = storeModMeta(mod, undefined, true);
+    const tags = storeModMeta(mod, undefined, true, undefined, cardFor(mod.id));
     const path = "/apps/mods/" + mod.id + "/";
     expect(storeModMeta(mod, undefined, false)).toContainEqual({
       name: "robots",
       content: "noindex",
     });
     const image = site + detail.screenshot;
-    expect(tags).toContainEqual({ property: "og:image", content: image });
-    expect(tags).toContainEqual({ name: "twitter:image", content: image });
+    expect(tags).toContainEqual({
+      property: "og:image",
+      content: cardFor(mod.id),
+    });
+    expect(tags).toContainEqual({
+      name: "twitter:image",
+      content: cardFor(mod.id),
+    });
     const indexable = isModIndexable(mod);
     expect(
       tags.filter((tag) => "name" in tag && tag.name === "robots"),
@@ -278,11 +286,11 @@ it("publishes an eligible record in the sitemap input, both related mirrors and 
     pages.find((page) => page.path === "/apps/store/figcraft/")?.markdown,
   ).toContain("](/apps/alternatives/figma/)");
   expect(buildStorePages("false")).toEqual([]);
-  const tags = storeModMeta(mod, "de-de", true, deDE.store);
+  const tags = storeModMeta(mod, "de-de", true, deDE.store, cardFor(mod.id));
   expect(tags).toContainEqual(
     expect.objectContaining({
       property: "og:image:alt",
-      content: deDE.store.modImages.figcraft.after,
+      content: storeModPage(mod, deDE.store).name,
     }),
   );
   expect(tags).toContainEqual(

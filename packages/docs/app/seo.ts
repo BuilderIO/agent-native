@@ -94,14 +94,19 @@ export function withDefaultSocialImage(
 }
 
 export function storeSocialImageMeta(
-  key: string,
+  image: string | undefined,
   title: string,
 ): MetaDescriptor[] {
-  const image = SITE_URL + "/store-preview/social/" + key + ".jpg?v=2";
+  if (!image) return [];
   return [
     { property: "og:image", content: image },
     { property: "og:image:secure_url", content: image },
-    { property: "og:image:type", content: "image/jpeg" },
+    {
+      property: "og:image:type",
+      content: new URL(image).pathname.endsWith(".png")
+        ? "image/png"
+        : "image/jpeg",
+    },
     { property: "og:image:width", content: "1200" },
     { property: "og:image:height", content: "630" },
     { property: "og:image:alt", content: title },

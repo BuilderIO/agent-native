@@ -1,0 +1,68 @@
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { agentNativeSocialImageUrl } from "../app/seo";
+import { cardVersion, renderCard } from "./render-social-card";
+import { socialCards } from "./social-cards";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const publicDir = join(root, "public");
+const folder = "/store-preview/social/";
+const output = join(publicDir, folder);
+const read = (src: string) => readFileSync(join(publicDir, src.split("?")[0]));
+const manifest: Record<string, string> = {};
+const start = performance.now();
+let bytes = 0;
+let count = 0;
+const retiredComparisons: string[] = [];
+for (const card of socialCards(publicDir)) {
+  try {
+    if (card.pictures === null) {
+      manifest[card.path] = agentNativeSocialImageUrl(card.title);
+      if (card.path.startsWith("/apps/alternatives/"))
+        retiredComparisons.push(card.key);
+      console.log("Text card", card.path);
+      continue;
+    }
+    const pictures = card.pictures.map(read);
+    const icon = card.icon ? read(card.icon) : undefined;
+    const hash = cardVersion(card, pictures, icon);
+    const jpg = await renderCard(card, pictures, icon);
+    const path = folder + card.key + ".jpg";
+    const file = join(publicDir, path);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, jpg);
+    manifest[card.path] = path + "?v=" + hash;
+    bytes += jpg.length;
+    count++;
+  } catch (error) {
+    throw new Error("Failed to build social card for " + card.path, {
+      cause: error,
+    });
+  }
+}
+// Keep old comparison links alive while their new shares use the text endpoint.
+for (const key of retiredComparisons) {
+  copyFileSync(join(output, "index.jpg"), join(output, key + ".jpg"));
+}
+// Legacy links for the retired report and individual benchmark pages.
+for (const key of [
+  "report",
+  ..."brave codeedit compositor dbeaver deckcraft excalidraw figcraft gridcraft lapce mermaid opencode-vs-t3-code opencode openpencil photoshop vs-code-oss wordcraft zed"
+    .split(" ")
+    .map((id) => "benchmarks/" + id),
+]) {
+  copyFileSync(
+    join(output, "benchmarks/index.jpg"),
+    join(output, key + ".jpg"),
+  );
+}
+mkdirSync(join(root, ".generated"), { recursive: true });
+writeFileSync(
+  join(root, ".generated/social-cards.json"),
+  JSON.stringify(manifest),
+);
+console.log(
+  `Built ${count} social cards, ${bytes} bytes in ${((performance.now() - start) / 1000).toFixed(1)}s`,
+);

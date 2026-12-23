@@ -44,10 +44,10 @@ function loadApp(slug: string) {
 it("publishes a matching app identity and Markdown link only for listed apps", () => {
   const result = loadApp("figcraft");
   if (!("app" in result)) throw new Error("Missing Store detail");
-  const { app } = result;
+  const { app, card } = result;
   function tags(slug: string) {
     return meta({
-      loaderData: { app: { ...app, id: slug } },
+      loaderData: { card, app: { ...app, id: slug } },
       matches: [],
       params: { slug },
       location: {

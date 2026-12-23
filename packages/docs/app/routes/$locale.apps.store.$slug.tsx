@@ -1,1 +1,1 @@
-export { clientLoader, default, loader, meta } from "./apps.store.$slug";
+export { default, loader, meta } from "./apps.store.$slug";

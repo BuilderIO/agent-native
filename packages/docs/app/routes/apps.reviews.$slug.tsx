@@ -8,8 +8,9 @@ import {
 import { reviewFor } from "../components/store-site/guides";
 import { StoreReview } from "../components/store-site/store-review";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
+import { socialCard } from "../lib/social-card.server";
 import { reviewReport } from "../lib/store-review.server";
-import { SITE_URL, withDefaultSocialImage } from "../seo";
+import { SITE_URL, storeSocialImageMeta, withDefaultSocialImage } from "../seo";
 
 export function loader({
   params,
@@ -18,13 +19,13 @@ export function loader({
   const review = reviewFor(params.slug);
   if (!review || !storeRequestEnabled(request))
     return data(null, { status: 404 });
-  return reviewReport(review);
+  return { ...reviewReport(review), card: socialCard(review.path) };
 }
 
 export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
   if (!loaderData) return [{ name: "robots", content: "noindex" }];
   const { title, description, path, window, name } = loaderData.review;
-  const { src: image, alt } = window;
+  const { src: image } = window;
   const url = SITE_URL + path;
   return withDefaultSocialImage([
     { title },
@@ -33,8 +34,7 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
     { property: "og:type", content: "article" },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
-    { property: "og:image", content: SITE_URL + image },
-    { property: "og:image:alt", content: alt },
+    ...storeSocialImageMeta(loaderData.card, title),
     {
       tagName: "link",
       rel: "alternate",

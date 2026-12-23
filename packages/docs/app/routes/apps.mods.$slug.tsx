@@ -11,7 +11,7 @@ import {
 import { storeModMeta } from "../components/store-site/store-meta";
 import { StoreModDetail } from "../components/store-site/store-mod-detail";
 import { ModHost } from "../components/store-site/store-mods";
-import { publicMod } from "../components/store-site/store-pages";
+import { publicMod, storeModPath } from "../components/store-site/store-pages";
 import { StoreDisclaimer } from "../components/store-site/store-parts";
 import {
   STORE_SITE_ENABLED,
@@ -23,19 +23,17 @@ import {
   PageSection,
 } from "../components/website-redesign/page-grid";
 import type enUS from "../i18n/en-US";
+import { socialCard } from "../lib/social-card.server";
 import type { loader as rootLoader } from "../root";
 
-function loadMod({
+export function loader({
   params,
   request,
 }: Pick<LoaderFunctionArgs, "params" | "request">) {
   const mod = publicMod(params.slug);
   if (!mod || !storeRequestEnabled(request)) return data(null, { status: 404 });
-  return { mod };
+  return { mod, card: socialCard(storeModPath(mod)) };
 }
-
-export const loader = loadMod;
-export const clientLoader = loadMod;
 export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
   loaderData,
   params,
@@ -49,6 +47,7 @@ export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
         matches.at(0)?.loaderData.messages?.store as
           | typeof enUS.store
           | undefined,
+        loaderData.card,
       )
     : [{ name: "robots", content: "noindex" }];
 

@@ -15,6 +15,7 @@ import {
 } from "../lib/site-content";
 import { loadSiteContentFromDisk } from "../lib/site-content-node";
 import { inventoryPublicAssets } from "../nitro.config";
+import { socialCards } from "../scripts/social-cards";
 import { DOCS_LOCALES, sitePathForLocale } from "./components/docs-locale";
 import { reviewFor } from "./components/store-site/guides";
 import { alternatives } from "./components/store-site/store-alternatives-data";
@@ -66,6 +67,53 @@ describe("docs agent web generation", () => {
   beforeAll(() => {
     pages = buildAgentWebPages(rootDir);
   }, AGENT_WEB_GENERATION_TIMEOUT_MS);
+
+  it("covers each indexed Store detail, guide, benchmark and framework page with a social card", () => {
+    const publicDir = path.join(rootDir, "public");
+    const cards = new Map(
+      Array.from(socialCards(publicDir), (card) => [card.path, card]),
+    );
+    for (const card of cards.values()) {
+      if (!card.pictures) continue;
+      expect(card.pictures.join(" "), card.path).not.toMatch(/denali-|zion-/i);
+    }
+    const manifestFile = path.join(rootDir, ".generated/social-cards.json");
+    const manifest = fs.existsSync(manifestFile)
+      ? JSON.parse(fs.readFileSync(manifestFile, "utf8"))
+      : undefined;
+    for (const { path: page } of pages) {
+      if (
+        !/^\/(?:apps\/(?:(?:mods|store|reviews)\/[^/]+|alternatives(?:\/[^/]+)?)|oss-benchmarks(?:\/methodology)?|framework)\/$/.test(
+          page,
+        )
+      )
+        continue;
+      const card = cards.get(page);
+      if (!card) throw new Error("Missing card for " + page);
+      if (!card.pictures) {
+        if (manifest)
+          expect(new URL(manifest[page]).searchParams.get("title")).toBe(
+            card.title,
+          );
+        continue;
+      }
+      for (const src of card.pictures)
+        expect(
+          fs.existsSync(path.join(publicDir, src.split("?")[0])),
+          page,
+        ).toBe(true);
+      if (manifest) {
+        const image = manifest[page];
+        expect(image, page).toMatch(/\.jpg\?v=[a-f0-9]{16}$/);
+        expect(
+          fs
+            .readFileSync(path.join(publicDir, image.split("?")[0]))
+            .readUInt16BE(0),
+          page,
+        ).toBe(0xffd8);
+      }
+    }
+  });
 
   // oracle-change: Each comparison has one canonical page for the article and its benchmark results.
   it("publishes one guide per comparison and links every score from the benchmark index", () => {

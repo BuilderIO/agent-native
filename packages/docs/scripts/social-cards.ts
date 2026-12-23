@@ -1,0 +1,148 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
+import {
+  benchmarkIndex,
+  benchmarkMethodology,
+} from "../app/components/store-site/benchmark-pages";
+import { outsideApp, reviews } from "../app/components/store-site/guides";
+import {
+  alternatives,
+  alternativesPath,
+} from "../app/components/store-site/store-alternatives-data";
+import {
+  comparisonPage,
+  withoutPublicSource,
+} from "../app/components/store-site/store-comparison";
+import { storeApps } from "../app/components/store-site/store-content";
+import {
+  appIcon,
+  brandIcon,
+} from "../app/components/store-site/store-even-icon";
+import {
+  listingCopy,
+  listingText,
+} from "../app/components/store-site/store-listing-copy";
+import { modImage, mods } from "../app/components/store-site/store-mods-data";
+import {
+  publicMod,
+  storeAppPage,
+  storeModPage,
+} from "../app/components/store-site/store-pages";
+import { byApp } from "../app/components/store-site/store-palettes";
+import en from "../app/i18n/en-US";
+
+// Remove an id when its replacement screenshots are published.
+const textOnlyIds = new Set([
+  "posthog",
+  "appflowy-export-markdown",
+  "excalidraw-tidy-diagram",
+  "excalidraw-select-branch",
+  "mailspring-split-inbox",
+]);
+const benchmarkApps = ["photocraft", "texturecraft", "filmcraft", "lightcraft"];
+const frameworkPicture = "/store-preview/framework/chat-dark.webp";
+const picture = (id: string) => "/store-preview/apps/" + id + ".webp";
+
+export interface SocialCard {
+  path: string;
+  key: string;
+  title: string;
+  subtitle?: string;
+  icon?: string;
+  pictures: string[] | null;
+  glow?: string;
+}
+
+export function* socialCards(publicDir: string): Generator<SocialCard> {
+  for (const app of storeApps) {
+    const product = listingCopy(app.id)?.alternative;
+    yield {
+      path: storeAppPage(app).path,
+      key: "apps/" + app.id,
+      title: app.name,
+      subtitle: product
+        ? (withoutPublicSource.has(app.id) ? "" : "Open source ") +
+          product +
+          " alternative"
+        : listingText(app.id, en.store).summary,
+      icon: appIcon(app),
+      pictures: textOnlyIds.has(app.id) ? null : [picture(app.id)],
+      glow: byApp[app.id]?.style["--night-c"],
+    };
+  }
+  for (const mod of mods) {
+    if (!publicMod(mod.id)) continue;
+    const { app, name, path } = storeModPage(mod);
+    const src =
+      textOnlyIds.has(app.id) || textOnlyIds.has(mod.id) ? null : modImage(mod);
+    if (src === undefined) throw new Error("Missing picture for " + path);
+    yield {
+      path,
+      key: "mods/" + mod.id,
+      title: name,
+      subtitle: "A mod for " + app.name,
+      icon: appIcon(app),
+      pictures: src === null ? null : [src],
+      glow: byApp[app.id]?.style["--night-c"],
+    };
+  }
+  for (const review of reviews) {
+    const listed = storeApps.find((app) => app.id === review.id);
+    const app = listed ?? outsideApp(review.name);
+    if (!app) throw new Error("Missing app for " + review.path);
+    const [title, subtitle] = review.title
+      .replace(/ (?:in )?20\d\d\b/g, "")
+      .split(/: (.+)/);
+    yield {
+      path: review.path,
+      key: "reviews/" + review.id,
+      title,
+      subtitle,
+      icon: appIcon(app),
+      pictures: textOnlyIds.has(review.id)
+        ? null
+        : [listed ? picture(listed.id) : review.window.src],
+      glow: byApp[review.id]?.style["--night-c"],
+    };
+  }
+  for (const guide of [undefined, ...alternatives]) {
+    const candidates = guide
+      ? [guide.cover, ...guide.apps]
+      : alternatives.map((item) => item.cover);
+    const allowed = [...new Set(candidates)].filter(
+      (app) => !textOnlyIds.has(app.id),
+    );
+    const cover = allowed[0];
+    const icon = guide && brandIcon(guide.slug);
+    yield {
+      path: guide?.path ?? alternativesPath,
+      key: guide?.slug ?? "index",
+      title: comparisonPage("en-US", en, guide).title.replace(/ in 2027$/, ""),
+      subtitle: cover
+        ? allowed
+            .slice(0, 2)
+            .map((app) => app.name)
+            .join(", ") + " and more"
+        : undefined,
+      icon: icon && existsSync(join(publicDir, icon)) ? icon : undefined,
+      pictures: cover ? [picture(cover.id)] : null,
+      glow: cover ? byApp[cover.id]?.style["--night-c"] : undefined,
+    };
+  }
+  for (const page of [benchmarkIndex, benchmarkMethodology]) {
+    yield {
+      path: page.path,
+      key:
+        page === benchmarkIndex ? "benchmarks/index" : "benchmarks/methodology",
+      title: "Open source\napp benchmarks",
+      pictures: benchmarkApps.map(picture),
+    };
+  }
+  yield {
+    path: "/framework/",
+    key: "framework",
+    title: "The framework\nfor apps that\nadapt to\nevery user",
+    pictures: [frameworkPicture],
+  };
+}
