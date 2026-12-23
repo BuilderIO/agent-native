@@ -176,6 +176,23 @@ describe("landing redirects through the SSR router", () => {
     expect(response.headers.get("location")).toBe("/brain/home?filter=unread");
   });
 
+  it.each(["/home?filter=unread", "/home"])(
+    "mounts the home redirect when the mount matches the home path (%s)",
+    async (destination) => {
+      vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE", "1");
+      vi.stubEnv("VITE_APP_BASE_PATH", "/home");
+      const request = createHandler("/home");
+      const query = destination.slice("/home".length);
+
+      expect(
+        await dataRedirect(await request(`/home.data${query}`)),
+      ).toMatchObject({ redirect: destination });
+      const response = await request(`/home/${query}`);
+      expect(response.status).toBe(302);
+      expect(response.headers.get("location")).toBe(`/home${destination}`);
+    },
+  );
+
   it("renders the root when homePath is explicitly root", async () => {
     vi.stubEnv("VITE_APP_BASE_PATH", "/programs");
     const response = await createHandler("/")("/programs/");

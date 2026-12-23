@@ -2,6 +2,7 @@ import { redirectDocument } from "react-router";
 
 import { withSsrHtmlContentType } from "../shared/cache-control.js";
 import {
+  APP_LOCAL_REDIRECT_HEADER,
   SIGN_IN_ENTRY_PATH,
   SIGN_IN_CONTINUATION_PARAM,
   encodeContinuation,
@@ -66,9 +67,10 @@ export function signInLandingLoader(
         : // Router-relative: the router adds its basename on client navigation and
           // the SSR handler adds the mount to document redirects.
           homeWithQuery;
-      return withSsrHtmlContentType(redirectDocument(destination), {
-        varyByQuery: true,
-      });
+      const redirect = redirectDocument(destination);
+      // Both destinations are app-local, even a home path that equals the mount.
+      redirect.headers.set(APP_LOCAL_REDIRECT_HEADER, "1");
+      return withSsrHtmlContentType(redirect, { varyByQuery: true });
     }
   }
   if (!base) return redirectDocument(SIGN_IN_ENTRY_PATH);
