@@ -11,7 +11,9 @@ export type FileResult = {
   total: number;
   label: string;
   /** What the count leaves out. Always shown with it. */
-  note?: string;
+  note?: string | undefined;
+  /** Shown in place of the count, when there was nothing to count. */
+  instead?: string | undefined;
 };
 export type RankedApp = RankingRows[number] & {
   /** One of our own apps. */
@@ -289,10 +291,13 @@ export function originalValues(
   };
 }
 
+/** An app outside the feature table has no result, but can have a release history. */
 export function appValues(
   result: ReturnType<typeof fitScore> | undefined,
+  releases?: number | null,
 ): ProductGrades {
-  const [features, files, speed, development, feedback] = result?.values ?? [];
+  const [features, files, speed, project = releases, feedback] =
+    result?.values ?? [];
   return {
     overall: result?.score ?? null,
     cells: [
@@ -300,7 +305,7 @@ export function appValues(
       { value: files, applies: result?.compares ?? true },
       { value: speed },
       { value: feedback, gap: result?.feedbackGap },
-      { value: development },
+      { value: project },
     ],
   };
 }
@@ -421,15 +426,19 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
       ({ value, original }) => value != null && !original,
     );
     const applies = items.some((item) => item.applies !== false);
+    const shown = applies && (graded || alwaysShown.includes(label));
     return {
       label,
-      graded,
-      applies,
-      shown: applies && (graded || alwaysShown.includes(label)),
+      shown,
+      // A column on show with the original’s grade in it isn’t ungraded.
+      ungraded:
+        applies &&
+        !graded &&
+        !(shown && items.some(({ value }) => value != null)),
     };
   });
   const missing = columns
-    .filter((column) => !column.graded && column.applies)
+    .filter((column) => column.ungraded)
     .map(({ label }) => label);
   // Overall is the last to come, so it’s named last.
   const names = [

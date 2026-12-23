@@ -398,9 +398,10 @@ export function buildAlternativesPages(
                           "- " +
                             compatibility.label +
                             " · " +
-                            compatibility.passed +
-                            "/" +
-                            compatibility.total +
+                            (compatibility.instead ??
+                              compatibility.passed +
+                                "/" +
+                                compatibility.total) +
                             (compatibility.note
                               ? ". " + compatibility.note
                               : ""),

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { options, prices } from "./store-comparison-sources";
 import type { App } from "./store-content";
+import { development } from "./store-development";
 import { appIcon, EvenIcon } from "./store-even-icon";
 import type { Fieldwork } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
@@ -94,7 +95,7 @@ export function appGrades(
     listed,
     href,
     icon: <EvenIcon src={appIcon(app)} size={28} />,
-    ...linked(appValues(row && guideScore(row)), [
+    ...linked(appValues(row && guideScore(row), development(app.name)?.score), [
       "matrix",
       row ? filesAnchor(row) : "scoring",
       row && isTimed(row, fieldwork) ? "performance" : "scoring",

@@ -19,6 +19,7 @@ import {
   featureScore,
   fitScore,
   gradeColumns,
+  gradeCoverage,
   featuresText,
   gradesMarkdown,
   missingGrades,
@@ -543,21 +544,54 @@ it("judges a letter before rounding, and never shows a number above it", () => {
   expect(letterGrade(even.score ?? 0)).toBe("A");
 });
 
+it("only says a grade is missing when nothing in its column has one", () => {
+  const cells = (...values: (number | null)[]) =>
+    values.map((value) => ({ value }));
+  const original = {
+    original: true,
+    overall: null,
+    cells: cells(92.3, null, 97.9, null, 100),
+  };
+  const app = { overall: null, cells: cells(null, null, null, null, null) };
+  // Features and Development stay on show with the original’s grades in them.
+  // Performance is left out, so the page has no grade for it to point at.
+  expect(gradeCoverage([original, app]).note).toBe(
+    "Compatibility, performance, user feedback and overall aren’t graded yet.",
+  );
+  expect(gradeCoverage([app]).note).toBe(
+    "Features, compatibility, performance, user feedback, development and overall aren’t graded yet.",
+  );
+});
+
+it("shows the release history of an app outside the feature table", () => {
+  const { overall, cells } = appValues(undefined, 16.7);
+  expect(overall).toBeNull();
+  expect(cells.map(({ value }) => value ?? null)).toEqual([
+    null,
+    null,
+    null,
+    null,
+    16.7,
+  ]);
+});
+
 it("grades files from the results file alone", () => {
   const typora = {
     label: "Files",
     total: 20,
     passed: { Zettlr: 7, StackEdit: 0 },
-    notes: { Zettlr: "Ten more were close." },
+    instead: { StackEdit: "No way to open Typora themes" },
   };
   expect(fileGrade("typora", "Zettlr", { typora })).toEqual({
     passed: 7,
     total: 20,
     label: "Files",
-    note: "Ten more were close.",
   });
   // None is a result too, not a missing one.
-  expect(fileGrade("typora", "StackEdit", { typora })?.passed).toBe(0);
+  expect(fileGrade("typora", "StackEdit", { typora })).toMatchObject({
+    passed: 0,
+    instead: "No way to open Typora themes",
+  });
   expect(fileGrade("typora", "MarkText", { typora })).toBeUndefined();
   // A result only counts on the guide it was tested for.
   expect(fileGrade("excel", "GridCraft")?.passed).toBe(6);

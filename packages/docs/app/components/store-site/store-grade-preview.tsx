@@ -603,20 +603,23 @@ export function gradePanels({
     ),
     Compatibility: (
       <p className={line}>
-        {compatibility?.total
-          ? (
-              fileTests[row?.slug ?? ""] ??
-              compatibility.label + ": {{passed}} of {{total}}."
-            )
-              .replace("{{passed}}", String(compatibility.passed))
-              .replace("{{total}}", String(compatibility.total))
-          : (files?.standard ??
-            about(product.id ? copy.noFiles : copy.reference, product))}
-        {compatibility?.note
-          ? " " + compatibility.note
-          : compatibility?.total && tested
-            ? " " + copy.tested.replace("{{format}}", tested)
-            : null}
+        {compatibility?.instead
+          ? compatibility.instead + "."
+          : compatibility?.total
+            ? [
+                (
+                  fileTests[row?.slug ?? ""] ??
+                  compatibility.label + ": {{passed}} of {{total}}."
+                )
+                  .replace("{{passed}}", String(compatibility.passed))
+                  .replace("{{total}}", String(compatibility.total)),
+                tested && copy.tested.replace("{{format}}", tested),
+                compatibility.note,
+              ]
+                .filter(Boolean)
+                .join(" ")
+            : (files?.standard ??
+              about(product.id ? copy.noFiles : copy.reference, product))}
       </p>
     ),
     Performance: (
