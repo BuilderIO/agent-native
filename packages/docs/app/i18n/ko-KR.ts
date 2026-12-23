@@ -3477,6 +3477,7 @@ const koKR = {
   nav: {
     mods: "모드",
     cli: "CLI",
+    customFrontend: "사용자 지정 화면",
     legacyApps: "이전 앱",
     headlessApps: "화면 없는 앱",
     modStart: "빠른 시작",

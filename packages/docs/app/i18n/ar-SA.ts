@@ -3472,6 +3472,7 @@ const arSA = {
   nav: {
     mods: "التعديلات",
     cli: "CLI",
+    customFrontend: "واجهة مخصصة",
     legacyApps: "التطبيقات القديمة",
     headlessApps: "تطبيقات بلا واجهة",
     modStart: "البدء السريع",
