@@ -40,6 +40,11 @@ type NavGroupConfig = {
 const APPS_ITEMS: NavItemConfig[] = [
   { id: "desktop", labelKey: "gettingStarted", slug: "desktop" },
   { id: "mods", labelKey: "mods", slug: "mods" },
+  {
+    id: "custom-frontends",
+    labelKey: "customFrontend",
+    slug: "custom-frontends",
+  },
 ];
 
 const SKILLS_ITEMS: NavItemConfig[] = [

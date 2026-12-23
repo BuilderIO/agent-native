@@ -3013,6 +3013,8 @@ const messages = {
     bodyWithLinux:
       "目前支援 {{mac}} 和 Linux。加入下方的 Windows 候補名單，版本推出時我們會以電子郵件通知你。",
     bodyAvailable: "適用於 {{platforms}}。",
+    windowsEdgeWarning:
+      "如果 Edge 提示此檔案不常下載，請在「下載」中以滑鼠右鍵按一下該檔案，選擇「保留」，再開啟「刪除」旁的選單，選擇「仍要保留」。",
     installWindows: "開啟下載的 .exe 檔案，依照安裝程式的指示操作。",
     installLinux: "使用 chmod +x 讓下載的 .AppImage 檔案可執行，然後執行它。",
     joined: "已加入候補名單。版本推出時我們會以電子郵件通知你。",
@@ -3349,6 +3351,7 @@ const messages = {
   nav: {
     mods: "模組",
     cli: "CLI",
+    customFrontend: "自訂介面",
     legacyApps: "舊版應用程式",
     headlessApps: "無介面應用程式",
     modStart: "快速入門",

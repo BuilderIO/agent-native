@@ -61,7 +61,7 @@ export const onlyoffice: AppGuide = {
   takeaway:
     "**Choose ONLYOFFICE if Word files come to you all the time** and you want to read, edit and return them without paying. It’s also the one to try if a small team wants to write together without Microsoft or Google. **Stay with Microsoft Word if you need mail merge or macros on your computer**, or if your team already shares files in OneDrive or SharePoint. **For a novel or a thesis, try LibreOffice Writer first.** Before you switch, open three files you’ve already finished in Word and compare the page counts. That tells you more than any review.",
   feedback:
-    "ONLYOFFICE’s user feedback comes from Hacker News and Bluesky. Reviews of its phone and tablet app aren’t counted. Word’s questions on Super User are left out, because people go there when something is wrong. Speed, compatibility and the overall grade aren’t in yet.",
+    "ONLYOFFICE’s user feedback comes from Hacker News and Bluesky. Reviews of its phone and tablet app aren’t counted. Word’s questions on Super User are left out, because people go there when something is wrong. Speed and compatibility aren’t graded yet.",
   original: "word",
   studies: {},
   stories: [
@@ -177,7 +177,7 @@ export const onlyoffice: AppGuide = {
   questions: [
     [
       "Is ONLYOFFICE really free?",
-      "**Yes, on your own computer.** The desktop app is free and open source for Windows, Mac and Linux. The company sells paid cloud and server plans. Microsoft Word costs $9.99 a month or $99.99 a year with Microsoft 365 Personal, or $179.99 once with Office Home 2024. A simpler version is free in a browser.",
+      "**Yes, on your own computer.** The desktop app is free and open source for Windows, Mac and Linux. If you reuse its code, you also have to keep ONLYOFFICE’s legal notices, and some of its artwork has separate terms. The company sells paid cloud and server plans. Microsoft Word costs $9.99 a month or $99.99 a year with Microsoft 365 Personal, or $179.99 once with Office Home 2024. A simpler version is free in a browser.",
       "Download ONLYOFFICE",
       "https://www.onlyoffice.com/desktop.aspx",
     ],

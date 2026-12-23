@@ -24,7 +24,6 @@ export const audacity: AppGuide = {
       alt: "A narrated episode in Audacity 4, with a colored track each for the narrator, theme, underscore and closing music",
       caption:
         "A podcast episode in Audacity 4. The green line on the theme is its volume, pulled down while the narrator speaks. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-      source: "https://incompetech.com/music/royalty-free/faq.html",
     },
   ],
   verdict: {
@@ -109,7 +108,7 @@ export const audacity: AppGuide = {
     ],
     [
       "Will Audacity keep my recording safe?",
-      "Mostly, but don’t rely on it alone. Update to 4.0.2 first, because it brought back automatic saving while you record. Automatic recovery after a crash is only in the test version of 4.1 so far. People still report losing work after a crash, so save as soon as you stop, then export a WAV of anything you can’t record again and play it back.",
+      "Mostly, but don’t rely on it alone. Update to 4.0.2 first, because it brought back automatic saving while you record. Automatic recovery after a crash is only in the test version of 4.1 so far. People still report losing work after a crash, so save as soon as you stop, then export a WAV of anything you can’t record again and play it back. We tested WAV exports on Linux. We opened 20 five-second recordings in Audacity 4.0.2 and tried to turn down one second of each. One was already silent in that second. We exported all 20 as WAVs and opened them again in Audacity. All 19 edits were kept.",
       "What Audacity 4.0.2 fixed",
       "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.2",
     ],

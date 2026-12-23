@@ -13,25 +13,31 @@ it("links each credited work and its license", () => {
     <Credits
       items={[
         { text: "Heath: Kees, CC BY 4.0", href: "/photo", license: "/by-4" },
+        { text: "Icons: Ada", href: "/icons", license: "MIT" },
         { text: "Clips were trimmed." },
       ]}
     />,
   );
   expect(view.getAllByRole("listitem").map((item) => item.textContent)).toEqual(
-    ["Heath: Kees, CC BY 4.0 · License", "Clips were trimmed."],
+    [
+      "Heath: Kees, CC BY 4.0 · License",
+      "Icons: Ada · MIT",
+      "Clips were trimmed.",
+    ],
   );
   expect(
     view.getAllByRole("link").map((item) => item.getAttribute("href")),
-  ).toEqual(["/photo", "/by-4"]);
+  ).toEqual(["/photo", "/by-4", "/icons"]);
 });
 
-it("credits a picture’s author instead of calling it a publisher screenshot", () => {
+it("credits a picture’s author instead of calling it a publisher image", () => {
   const credit = { text: "Kees, CC BY-SA 4.0", href: "/photo", license: "/by" };
   const slide = { src: "/a.webp", alt: "A heath", caption: "A heath." };
   const view = render(
     <InterfaceGallery slides={[{ ...slide, source: "/photo", credit }]} />,
   );
-  expect(view.queryByText("Publisher screenshot")).toBeNull();
+  // oracle-change: The label now says "Publisher image", because some of these pictures are illustrations.
+  expect(view.queryByText("Publisher image")).toBeNull();
   expect(
     view.getByRole("link", { name: "Kees, CC BY-SA 4.0" }).getAttribute("href"),
   ).toBe("/photo");
@@ -57,9 +63,11 @@ it("shows how each app did with the test files, before the text", () => {
     />,
   );
   const shown = view.getByRole("table");
-  const [, calc, univer] = within(shown).getAllByRole("row");
-  expect(calc?.textContent).toBe("LibreOffice CalcOpens14Looks right0");
-  expect(univer?.textContent).toBe("Univer SheetsCan’t open them.");
+  const rows = within(shown).getAllByRole("row").slice(1);
+  expect(rows.map((row) => row.textContent)).toEqual([
+    "LibreOffice CalcOpens14Looks right0",
+    "Univer SheetsCan’t open them.",
+  ]);
   expect(
     shown.compareDocumentPosition(view.getByText("Some do.")) &
       Node.DOCUMENT_POSITION_FOLLOWING,

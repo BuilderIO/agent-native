@@ -27,6 +27,7 @@ import { matchedTasks } from "./store-fieldwork";
 import { Prices } from "./store-guide-parts";
 import { listingGuides } from "./store-pages";
 import { StoreReview } from "./store-review";
+import { decodeHtml } from "./store-test-pages";
 
 it.each(reviews)(
   "keeps $name scores, edition and evidence together",
@@ -56,6 +57,7 @@ it.each(reviews)(
         </MemoryRouter>
       </AgentNativeI18nProvider>,
     );
+    const shown = decodeHtml(html);
     const anchors = [...html.matchAll(/ id="(score-[^"]+)"/g)].map((m) => m[1]);
     expect(anchors).toEqual(["score-" + review.id]);
     for (const id of [
@@ -84,12 +86,12 @@ it.each(reviews)(
     for (const src of windows)
       expect(html.split("</header>")[0]).toContain(src);
     expect(hero).toContain('decoding="async"');
-    expect(html).toContain(review.headline);
+    expect(shown).toContain(review.headline);
     const intro = html.split('id="interface"')[1]?.split("</p>")[0];
     expect(intro).toContain("<strong");
     expect(intro).not.toContain("**");
     expect(html).not.toContain("Show differences only");
-    expect(html).toContain(review.edition);
+    expect(shown).toContain(review.edition);
     expect(html.split("</header>")[0]).not.toContain(review.edition);
     expect(html.indexOf('id="recommendation"')).toBeGreaterThan(
       html.indexOf('id="reports"'),
@@ -136,7 +138,7 @@ it.each(reviews)(
         `aria-label="Customize with mods · ${review.name}"`,
       ),
     ).toBe(listed);
-    const mods = html.split('id="mods"')[1]?.split("</section>")[0];
+    const mods = html.split('id="mods"').at(1)?.split("</section>").at(0);
     // The app’s icon is on the picture, not beside the mod’s name.
     expect(Boolean(mods)).toBe(listed);
     for (const title of mods?.split("<h3").slice(1) ?? [])
@@ -155,14 +157,7 @@ it.each(reviews)(
     for (const output of [html, md])
       for (const label of ["The good", "The bad"])
         expect(output?.includes(label)).toBe(Boolean(verdict));
-    const prose = html
-      .replace(/<[^>]+>/g, "")
-      .replaceAll("&#x27;", "'")
-      .replaceAll("&quot;", '"')
-      // oracle-change: WordCraft's quote has arrows in it, which the page escapes.
-      .replaceAll("&gt;", ">")
-      .replaceAll("&lt;", "<")
-      .replaceAll("&amp;", "&");
+    const prose = decodeHtml(html.replace(/<[^>]+>/g, ""));
     const words = verdict
       ? [verdict.intro, ...verdict.good, ...verdict.bad]
       : [];
@@ -183,7 +178,7 @@ it.each(reviews)(
     expect(prose).not.toContain("**");
     for (const { text, url } of quotes) {
       expect(prose).toContain(text);
-      expect(html).toContain(`href="${url.replaceAll("&", "&amp;")}"`);
+      expect(shown).toContain(`href="${url}"`);
       expect(md).toContain(`(${url})`);
     }
     expect(md).toContain(review.result);
@@ -229,19 +224,19 @@ it.each(reviews)(
     for (const study of studies) {
       const text = study.kind === "edit" ? study.result : study.body;
       // oracle-change: Bold text is markup in the page, so check every part of it.
-      for (const part of text.split("**")) expect(html).toContain(part);
+      for (const part of text.split("**")) expect(shown).toContain(part);
       expect(md).toContain(text);
       expect(study.images.length).toBeGreaterThan(1);
-      expect(html).toContain(study.heading);
+      expect(shown).toContain(study.heading);
       expect(md).toContain(study.heading);
       for (const credit of study.kind === "images" ? study.credit : []) {
-        expect(html).toContain(
+        expect(shown).toContain(
           typeof credit === "string" ? credit : credit.text,
         );
       }
       for (const { src, alt } of study.images) {
         expect(html).toContain(src.split("/").at(-1));
-        expect(html).toContain(alt);
+        expect(shown).toContain(alt);
         expect(md).toContain(src);
       }
     }
@@ -267,11 +262,9 @@ it.each(reviews)(
     ).toContain(dataDate("performance"));
     expect(html).toContain("creativecommons.org/licenses/by/4.0/");
     const photo = review.id === "photocraft";
-    // oracle-change: PhotoCraft’s rechecked reports complete its grades, so the line about what’s missing is gone.
+    // oracle-change: Both have every grade that counts, so the line about what’s missing is gone.
     for (const output of [html, md])
-      expect(output?.match(/No overall grade yet\. \w+ needs/)?.at(0)).toBe(
-        photo ? undefined : "No overall grade yet. Compositor needs",
-      );
+      expect(output).not.toContain("No overall grade");
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
       photo ? "curves-photoshop-window.webp" : "riviera-photoshop.webp",
@@ -281,22 +274,17 @@ it.each(reviews)(
     expect(html.includes("Save a layered PSD")).toBe(photo);
     // The review and the alternatives page read the same grade.
     const { score: overall, values } = guideScore(report.score);
-    // oracle-change: Compositor ran two of the four graded tasks, so it has no
-    // performance grade and therefore no overall grade.
-    expect([overall, values[2]].map((v) => v?.toFixed(1))).toEqual(
-      // oracle-change: User feedback no longer counts toward Overall, so the other weights grow in proportion.
-      photo ? ["78.8", "83.0"] : [undefined, undefined],
+    // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.
+    expect(overall?.toFixed(1)).toBe(photo ? "77.6" : "48.2");
+    // oracle-change: The timings stay, but no page shows a speed grade for now.
+    expect(values[2]).toBeNull();
+    // The names run in the trial’s order, not the review’s.
+    const legend = speed.split("<details")[0]?.replace(/<[^>]+>/g, "");
+    expect(legend).toMatch(
+      photo ? /PhotoshopPhotoCraft$/ : /PhotoshopCompositor$/,
     );
-    // The bars run in the trial’s order, not the review’s.
-    const bars = html
-      .split('id="performance"')[1]
-      ?.split("<details")[0]
-      ?.replace(/<[^>]+>/g, "");
-    expect(bars).toMatch(
-      photo
-        ? /PhotoshopA97\.9PhotoCraftB83/
-        : /PhotoshopA97\.9CompositorNot yet graded/,
-    );
+    expect(speed).not.toMatch(/Not yet graded|97\.9/);
+    expect(md).not.toContain("- Performance · ");
     expect(html.includes("New: first released October 2026")).toBe(photo);
     const trial = report.trials[0];
     assert(trial);
@@ -350,6 +338,7 @@ it.each(reviews.filter(({ id }) => storeApps.some((app) => app.id === id)))(
       const guide =
         {
           dbeaver: "tableplus",
+          filmcraft: "final-cut-pro",
           // oracle-change: Mail’s listing names Superhuman, and its new review compares it with Gmail.
           mail: "superhuman",
           openslide: "pitch",

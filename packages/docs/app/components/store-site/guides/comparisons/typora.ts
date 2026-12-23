@@ -278,7 +278,7 @@ export const typora: GuideData = {
     ],
     [
       "What is the best free Typora alternative?",
-      "On paper, MarkText is the closest match, because its maker describes the same way of writing. We haven’t opened it ourselves. Zettlr is the better choice for long or academic work.",
+      "On paper, MarkText is the closest match, because its maker describes the same way of writing. We’ve used it on Linux, but not on a Mac, and it dropped text from two of our 20 files. Zettlr is the better choice for long or academic work.",
       "Zettlr",
       "https://www.zettlr.com/",
     ],
@@ -298,5 +298,5 @@ export const typora: GuideData = {
   takeaway:
     "**Switch to MarkText** if you like how Typora works and want open source.\n\n**Switch to Zettlr** if you’re writing a thesis, a book or anything with sources.\n\n**Who should stay with Typora?** Stay if you’ve bought it and enjoy it. It’s polished, it’s still being updated, and your files are never locked in. You can change your mind any day.",
   method:
-    "We opened an exhibition plan in Typora 1.14.18 and a four-chapter guide in Zettlr 4.11.1, both on a Mac. We searched the guide and looked at the export menu, but we didn’t save finished documents from either app. We haven’t opened MarkText. What we say about it, and its pictures, come from its maker, and so does the Typora picture of a folder search. Prices come from each maker’s own pages.\n\nEach report is one person describing their own use. They were picked from Hacker News, Bluesky and blogs, so they show patterns, not what everyone thinks. Lists of bug reports are never scored, because people go there when something breaks. Most of the Typora reports come from Hacker News, which attracts programmers.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
+    "We opened an exhibition plan in Typora 1.14.18 and a four-chapter guide in Zettlr 4.11.1, both on a Mac. We searched the guide and looked at the export menu, but we didn’t save finished documents from either app. We also changed the titles in 20 files in MarkText on Linux and saved them. We haven’t used it on a Mac. Most of what we say about it, and its pictures, come from its maker, and so does the Typora picture of a folder search. Prices come from each maker’s own pages.\n\nEach report is one person describing their own use. They were picked from Hacker News, Bluesky and blogs, so they show patterns, not what everyone thinks. Lists of bug reports are never scored, because people go there when something breaks. Most of the Typora reports come from Hacker News, which attracts programmers.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
 };

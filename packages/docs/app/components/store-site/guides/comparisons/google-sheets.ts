@@ -139,7 +139,7 @@ export const googleSheets: GuideData = {
     {
       name: "Google Sheets",
       love: "**Sharing a sheet with other people**, and not having to install or save anything. Many also use it to run small things in their lives, such as budgets and trip plans.",
-      miss: "**Speed in large sheets** comes up often. So do crashes, limits on automation and Gemini getting things wrong.",
+      miss: "People report **slowdowns in large sheets**, crashes, limits on automation and mistakes by Gemini.",
       quotes: [
         {
           text: "… google sheets is so much easier if you have more than one person interacting with the data. It just works, easily, every time.",

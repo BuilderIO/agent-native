@@ -597,11 +597,14 @@ export function resolveAgentPanelIntegrationsHref(
   return href;
 }
 
-export function getAgentPanelShortcutHints(isMac: boolean) {
+export function getAgentPanelShortcutHints(
+  isMac: boolean,
+  collapseShortcut?: string,
+) {
   return {
     closeTab: isMac ? "⌃W" : "⌥W",
     closeAllTabs: isMac ? "⌃⌥W" : "^⌥W",
-    toggleSidebar: isMac ? "⌘\\" : "^\\",
+    toggleSidebar: collapseShortcut ?? (isMac ? "⌘\\" : "^\\"),
     widenChat: isMac ? "⌘⇧\\" : "^⇧\\",
   };
 }
@@ -633,6 +636,8 @@ export interface AgentPanelProps extends Omit<
   className?: string;
   style?: React.CSSProperties;
   onCollapse?: () => void;
+  /** Shortcut shown when the embedding editor owns the collapse action. */
+  collapseShortcut?: string;
   showCollapseButton?: boolean;
   isFullscreen?: boolean;
   /** @deprecated Fullscreen sidebar controls are no longer rendered. */
@@ -857,6 +862,7 @@ function AgentPanelInner({
   dynamicSuggestions,
   showHeader = true,
   onCollapse,
+  collapseShortcut,
   showCollapseButton = true,
   isFullscreen,
   onToggleFullscreen,
@@ -943,7 +949,7 @@ function AgentPanelInner({
     closeAllTabs: closeAllTabsHint,
     toggleSidebar: toggleSidebarHint,
     widenChat: widenChatHint,
-  } = getAgentPanelShortcutHints(isMac);
+  } = getAgentPanelShortcutHints(isMac, collapseShortcut);
 
   const [mode, setMode] = useState<PanelMode>(() => {
     try {
@@ -1796,6 +1802,7 @@ function AgentPanelInner({
       wideDrawerAction,
       wideDrawerLabel,
       onAgentShareHandoff,
+      toggleSidebarHint,
       widenChatHint,
     ],
   );

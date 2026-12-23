@@ -3131,6 +3131,8 @@ const koKR = {
     bodyWithLinux:
       "{{mac}}과 Linux에서 사용할 수 있습니다. 아래에서 Windows 대기자 명단에 등록하면 출시 시 이메일로 알려드립니다.",
     bodyAvailable: "{{platforms}}에서 사용할 수 있습니다.",
+    windowsEdgeWarning:
+      "Edge에서 이 파일이 일반적으로 다운로드되지 않는다는 경고가 표시되면 다운로드에서 파일을 마우스 오른쪽 버튼으로 클릭하고 유지를 선택하세요. 그런 다음 삭제 옆의 메뉴를 열고 그래도 유지를 선택하세요.",
     installWindows:
       "다운로드한 .exe 파일을 열고 설치 프로그램의 안내를 따르세요.",
     installLinux:
@@ -3477,6 +3479,7 @@ const koKR = {
   nav: {
     mods: "모드",
     cli: "CLI",
+    customFrontend: "사용자 지정 화면",
     legacyApps: "이전 앱",
     headlessApps: "화면 없는 앱",
     modStart: "빠른 시작",

@@ -251,7 +251,7 @@ export const t3: AppGuide = {
     },
   },
   takeaway:
-    "**Switch to T3 Code if you work on Windows or Linux**, carry an Android phone, or want an open-source app you can change.\n\n**Stay with Conductor if you want agents running in the cloud** without looking after a machine, or like having the last steps before a merge laid out for you. Both are free on your own computer, so you can try T3 Code for a week before you decide.",
+    "**Switch to T3 Code if you work on Windows or Linux**, carry an Android phone, or want an open-source app you can change.\n\n**Stay with Conductor if you want agents running in the cloud** without looking after a machine, or like having the last steps before a merge laid out for you. Both are free on your own computer, so you can try T3 Code for a week before you decide.\n\nAgent-Native Desktop, which we make, is built on T3 Code.",
   activity:
     "**T3 Code is changing very quickly.** Its public code went from about 400 changes in June 2026 to more than 6,700 in November. The count includes automated changes. Fast work brings fixes sooner, but it also means the app you learn this month may look different next month.",
   method: [
@@ -259,16 +259,13 @@ export const t3: AppGuide = {
       "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. What we say about both apps comes from their makers’ documentation and from people who use them. We opened T3 Code for the picture of its message box, but we didn’t run any jobs in it, and we didn’t use a Conductor account.",
     ],
     [
-      "Speed isn’t graded yet, so there’s no overall grade. Compatibility doesn’t apply, because both apps work on the same Git projects. How good the code is depends on the agent and model you connect, so it isn’t part of any grade.",
+      "Speed isn’t graded yet. Compatibility doesn’t apply, because both apps work on the same Git projects. How good the code is depends on the agent and model you connect, so it isn’t part of any grade.",
     ],
     [
       "Development is the share of full months with a public release since the first one, counting at most the last 12. Conductor had one in all 12. T3 Code first came out in March 2026 and has had one in each of the 8 full months since.",
     ],
     [
       "The picture of T3 Code’s message box is ours. The others are the makers’ own, and some show made-up projects.",
-    ],
-    [
-      "Agent-Native, which publishes this review, makes a desktop app in the same field.",
     ],
   ],
   original: "conductor",

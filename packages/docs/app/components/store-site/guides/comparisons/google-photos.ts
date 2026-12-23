@@ -20,7 +20,7 @@ export const googlePhotos: GuideData = {
         id: "share-an-album-with-someone-who-has-no-account",
         name: "Share an album with someone who has no account",
         values: ["verified", "partial"],
-        note: "Immich can protect a link with a password and an end date, but your server must be reachable from outside your home. Not in the Immich from our Store.",
+        note: "Immich can protect a link with a password and an end date, but anyone opening the link must be able to reach your server. Not in the Immich from our Store.",
         sources: [
           "https://support.google.com/photos/answer/6131416?hl=en",
           "https://docs.immich.app/features/sharing",
@@ -90,7 +90,7 @@ export const googlePhotos: GuideData = {
         id: "automatic-phone-backup",
         name: "Automatic phone backup",
         values: ["verified", "verified"],
-        note: "Both have iPhone and Android apps that back up in the background. Not in the Immich from our Store.",
+        note: "Both can back up photos automatically on iPhone and Android once you turn on backup. In Immich, you choose which albums to include. The Store edition of Immich leaves this out.",
         sources: [
           "https://support.google.com/photos/answer/6193313?hl=en",
           "https://docs.immich.app/features/mobile-backup",
@@ -186,7 +186,7 @@ export const googlePhotos: GuideData = {
     {
       name: "Immich",
       love: "**Owning their files without losing the comforts of Google Photos.** The phone apps get a lot of praise.",
-      miss: "**Simple sharing outside the home, and updates they can trust.** Both ask for some know-how.",
+      miss: "**An easier way to share with friends and updates they can trust.** Both ask for some know-how.",
       quotes: [
         {
           text: "I still keep the Google Photos app around for it's editing features but other than that, the Immich app does everything I need.",
@@ -227,13 +227,13 @@ export const googlePhotos: GuideData = {
     ],
     [
       "Does it work when I'm out of the house?",
-      "Yes, once you've set up a safe way in, such as a private network app like Tailscale. Without that, you can't browse the library while you're out, but new photos can wait and back up when you get home.",
+      "Yes, once you've set up a safe way in. If your server is only available on your home network, new photos can wait until you reconnect. A private connection such as Tailscale lets you reach it while you’re away.",
       "Reaching Immich away from home",
       "https://docs.immich.app/guides/remote-access",
     ],
     [
       "Can I run it on my Mac?",
-      "You can try it there. For a family library that must always be on, use a Linux computer.",
+      "You can try it there. Immich’s makers recommend Linux and offer limited help with Macs. Your server needs to be running when someone wants to reach it.",
       "Immich's requirements",
       "https://docs.immich.app/install/requirements",
     ],
@@ -241,5 +241,5 @@ export const googlePhotos: GuideData = {
   takeaway:
     "**Stay with Google Photos if you want to forget about it.** If the family relies on you and you don't want to be the one who fixes things at night, a couple of dollars a month is a fair trade.\n\n**Choose Immich if you have a lot of photos and you're comfortable with computers.** Large libraries, many videos or a wish to own your memories all point here. Plan for a second copy in another place from day one.\n\n**Use both for a while.** Plenty of people keep Google for convenience and Immich as the copy nobody can lock them out of. **Start there, and let the app you open most make the decision.**",
   method:
-    "We compared what each product offers from its own documentation and plans, and read firsthand reports from people who use them. We opened Immich 4.0.1 only to take its pictures. We didn't test its phone backup, search or face groups. We describe the full version of Immich, not the smaller Store edition.\n\nThe Google Photos pictures are Google's own. They aren't from our own test. The Immich pictures are ours. The photos in them come from NASA and from Wilfredo Rodríguez on Wikimedia Commons (CC0), and the map is from OpenStreetMap.\n\nSpeed isn't graded yet, so there's no overall grade for either app.\n\nThe development grade is the share of full months, over the last year, with a dated public release. Immich had releases in 9 of the last 12 months. Google Photos isn't graded yet.\n\nFor features, a full yes counts as one, partly as half and no as nothing. Google Photos scores 12.5 of 15. Immich scores 11 of 15.\n\nFor user feedback, we read firsthand reports from public forums and social posts. A product only gets a grade when we have at least 40 of them in total. We don't turn public bug lists into scores, because people go there to report problems.",
+    "We compared what each product offers from its own documentation and plans, and read firsthand reports from people who use them. We opened Immich 4.0.1 only to take its pictures. We didn't test its phone backup, search or face groups. We describe the full version of Immich, not the smaller Store edition.\n\nThe Google Photos pictures are Google's own. They aren't from our own test. The Immich pictures are ours. The photos in them come from NASA and from Wilfredo Rodríguez on Wikimedia Commons (CC0), and the map is from OpenStreetMap.\n\nSpeed isn't graded yet for either app.\n\nThe development grade is the share of full months, over the last year, with a dated public release. Immich had releases in 9 of the last 12 months. Google Photos isn't graded yet.\n\nFor features, a full yes counts as one, partly as half and no as nothing. Google Photos scores 12.5 of 15. Immich scores 11 of 15.\n\nFor user feedback, we read firsthand accounts on Hacker News, Bluesky, Lemmy, DEV Community and personal blogs. A product only gets a grade when we have at least 40 of them in total. We don't turn public bug lists into scores, because people go there to report problems.",
 };

@@ -19,13 +19,13 @@ export const audition: OriginalGuide = {
       src: "/store-preview/guides/audition/audition-spectral.webp",
       alt: "Audition’s spectral view of a voice recording, with one of two bright bars selected",
       caption:
-        "Audition’s spectral view shows pitch as height. We added two beeps to this narration, and they show up as bright bars you can select on their own, apart from the voice. Narration: Farthest North, LibriVox, public domain.",
+        "Audition’s spectral view shows frequency as height. A beep shows up as a bright bar you can select on its own, apart from the voice. Narration: Farthest North, LibriVox, public domain.",
     },
     {
       src: "/store-preview/guides/audition/audition-mixer.webp",
       alt: "Audition’s mixer while an episode plays, with the narrator’s meter high and the music lower",
       caption:
-        "The same episode playing in Audition’s mixer, with a fader, an EQ and effects for every track. The theme music sits well below the narrator.",
+        "The same episode playing in Audition’s mixer, with a fader, an EQ and effects for every track. The underscore is almost silent here. Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
     },
   ],
   studies: [],

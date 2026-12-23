@@ -4,6 +4,8 @@ import type { AlternativesGuide } from "../types";
 export const powerpointAlternatives: AlternativesGuide = {
   slug: "powerpoint",
   lead: "Most of us learned to present in PowerPoint, and most of the decks we get sent were made there. So the real question isn’t whether another app can make slides. It’s whether DeckCraft or Open Slide can take over the decks you already have, and whether your colleagues would notice.",
+  overview:
+    "PowerPoint for Mac and DeckCraft put the slide list on the left, the tools across the top and your notes below. DeckCraft opens and saves PowerPoint’s PPTX files. **Open Slide puts the formatting controls beside the slide in your browser, but you can’t bring an existing PPTX file into it.**",
   original: {
     intro:
       "PowerPoint is the presentation app whose file format everyone else has to read, with the deepest set of slide tools of the three.",
@@ -133,7 +135,7 @@ export const powerpointAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/powerpoint/galaxy-deckcraft.webp",
           alt: "The same galaxy slide open in DeckCraft, with tabs across the top and thumbnails on the left.",
           caption:
-            "DeckCraft opens the same PowerPoint file, with its slides and speaker notes in place.",
+            "DeckCraft keeps thumbnails on the left and speaker notes under the slide.",
         },
         {
           src: "/store-preview/guides/powerpoint/cover-deckcraft.webp",
@@ -157,7 +159,7 @@ export const powerpointAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/powerpoint/transitions-deckcraft.webp",
           alt: "The Transitions tab in DeckCraft above a NASA slide.",
           caption:
-            "DeckCraft keeps the transitions already in the file and lets you change them.",
+            "The Transitions tab in DeckCraft sets how one slide gives way to the next.",
         },
       ],
       review: {

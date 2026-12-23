@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { fireEvent, render, cleanup, within } from "@testing-library/react";
 import { it, expect, afterEach, vi } from "vitest";
 
+import feedbackCounts from "../../../scripts/store-evidence/community/december/feedback-counts.json";
 import readable from "../../../scripts/store-evidence/editors/readable/trials.json";
 import saves from "../../../scripts/store-evidence/editors/save/results.json";
 import designImports from "../../../scripts/store-evidence/fig-import/results.json";
@@ -209,6 +210,15 @@ it("counts bug reports and support posts apart from user feedback", async () => 
   ).toBeNull();
 });
 
+it("prints the feedback score in Markdown at the same precision as the guide", async () => {
+  const { feedbackMarkdown } = await import("./store-community-data");
+  const report = feedbackMarkdown({
+    name: "Example",
+    sources: [{ label: "Hacker News", counts: [21, 0, 20], rechecked: true }],
+  });
+  expect(report).toContain("C (51.2) · 41 reports");
+});
+
 it("grades a rechecked app on 40 reports in total, unless one source sways it", async () => {
   const { benchmarkFeedback } = await import("./store-community-data");
   type Counts = [number, number, number];
@@ -244,18 +254,48 @@ it("grades a rechecked app on 40 reports in total, unless one source sways it", 
   });
 });
 
+it("flags iPhone and iPad reviews at one fifth of the counted reports", async () => {
+  const { feedbackSummary } = await import("./store-community-data");
+  const label = "Apple App Store (iPhone and iPad)";
+  const note = (mobile: number) =>
+    feedbackSummary({
+      name: "Example",
+      sources: [
+        { label, counts: [2, 1, mobile - 3] },
+        { label: "Hacker News", counts: [40 - mobile, 0, 0] },
+      ],
+      bugReports: { GitHub: 30 },
+    }).phoneNote;
+  expect(note(8)).toBe(
+    "8 of these 40 reports are about its iPhone and iPad app.",
+  );
+  expect(note(7)).toBeUndefined();
+});
+
 it("names phone app reviews for what they are and holds unchecked letters", async () => {
   const { currentReports, feedbackSummary, benchmarkFeedback } =
     await import("./store-community-data");
   const reports = (name: string) => currentReports({ name, sources: [] });
-  expect(feedbackSummary(reports("Google Sheets")).plus).toBe(
+  const sheets = reports("Google Sheets");
+  expect(feedbackSummary(sheets).phoneNote).toBeUndefined();
+  expect(feedbackSummary(sheets).plus).toBe(
     "plus 57 App Store reviews of the iPhone and iPad app, which we don’t score",
   );
-  // oracle-change: Google Sheets has been rechecked and has new counts.
-  expect(benchmarkFeedback(reports("Google Sheets").sources).score).toBeCloseTo(
-    49.2,
-    1,
-  );
+  // oracle-change: Check the published sample independently of the grade calculation.
+  let total = 0;
+  let points = 0;
+  for (const { counts } of feedbackCounts["Google Sheets"].sources) {
+    expect(counts).toHaveLength(3);
+    const positive = counts.at(0);
+    const mixed = counts.at(1);
+    ok(positive !== undefined && mixed !== undefined);
+    total += counts.reduce((sum, count) => sum + count, 0);
+    points += positive + mixed / 2;
+  }
+  expect(benchmarkFeedback(sheets.sources)).toEqual({
+    total,
+    score: (100 * points) / total,
+  });
   // oracle-change: Photoshop has been rechecked. Todoist hasn’t.
   const held = reports("Todoist");
   expect(benchmarkFeedback(held.sources)).toMatchObject({
@@ -268,7 +308,8 @@ it("names phone app reviews for what they are and holds unchecked letters", asyn
   expect(benchmarkFeedback(none.sources)).toEqual({
     total: 0,
     score: null,
-    gap: "few",
+    // oracle-change: Nobody has searched for its reports under the new rule, so the app isn’t short of them yet.
+    gap: "unsearched",
   });
   expect(feedbackSummary(none).plus).toContain("46 bug reports on GitHub");
 });
@@ -714,9 +755,12 @@ it("keeps the readable-text claim within every paired observation interval", () 
 
 // oracle-change: Keep a fixed, explained threshold and the complete raw data behind a gallery of real artwork.
 it("accounts for all comparable PSDs without showing the synthetic fixtures", async () => {
-  const { PsdFidelity, psdGrade } = await import("./store-file-fidelity");
+  const { compositorPsdGrade, PsdFidelity, psdGrade } =
+    await import("./store-file-fidelity");
   const view = render(<PsdFidelity />);
+  // oracle-change: Both grades now come from the Mac apps, with a saved copy opened in Photoshop.
   expect(psdGrade).toEqual({ passed: 17, total: 22 });
+  expect(compositorPsdGrade).toEqual({ passed: 9, total: 22 });
   const figure = view.container.querySelector("#psd-benchmark");
   ok(figure);
   expect(

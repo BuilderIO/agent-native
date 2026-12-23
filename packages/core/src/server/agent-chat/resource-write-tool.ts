@@ -137,6 +137,14 @@ export function createResourceWriteEntry(resources: ActionEntry): ActionEntry {
       const gate = resources.needsApproval;
       return typeof gate === "function" ? gate(normalized) : (gate ?? false);
     },
+    approvalLabel: (args) => {
+      try {
+        return resources.approvalLabel?.(resourceWriteArgs(args)) ?? "";
+      } catch {
+        // coercion-ok: invalid input is already gated; the card keeps its generic question.
+        return "";
+      }
+    },
     allowPersistentApproval: false,
     run: (args, context) => resources.run(resourceWriteArgs(args), context),
   };

@@ -16,6 +16,7 @@ import { Development } from "./store-development-chart";
 import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
 import { EditorWindows } from "./store-editor-windows";
+import { appIcon, EvenIcon } from "./store-even-icon";
 import { PsdFidelity } from "./store-file-fidelity";
 import { guideScore } from "./store-file-results";
 import { gradePanels } from "./store-grade-preview";
@@ -37,7 +38,6 @@ import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
 import { reviewCopy as copy } from "./store-review-data";
 import { appValues, missingGrades } from "./store-scoring";
-import { AppIcon } from "./store-tiles";
 
 const text =
   "m-0 max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]";
@@ -58,7 +58,6 @@ export function StoreReview({
   grid,
   trials,
   feedback,
-  speeds,
   highlights,
   related,
 }: ReturnType<typeof reviewReport>) {
@@ -76,22 +75,13 @@ export function StoreReview({
     {
       id: "reports-" + review.id,
       name: review.name,
-      icon: <AppIcon app={app} size={20} />,
+      icon: <EvenIcon src={appIcon(app)} size={20} />,
       highlights,
     },
     {
       id: "reports-original",
       name: original.name,
-      icon: (
-        <img
-          src={original.icon}
-          width={20}
-          height={20}
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-      ),
+      icon: <EvenIcon src={original.icon} size={20} />,
       highlights: [],
     },
   ].flatMap((product) => {
@@ -114,7 +104,7 @@ export function StoreReview({
   const editors = [
     {
       name: app.name,
-      icon: "/store-preview/icons/" + app.icon,
+      icon: appIcon(app),
       shot: windows[0],
       slides: pairs ? [pairs.slides[0]] : review.slides,
     },
@@ -158,7 +148,7 @@ export function StoreReview({
         <GridInner className="flex flex-col gap-10 px-[var(--b-hero-px)] py-[var(--spacing-12)] md:gap-14">
           <header className="grid items-center gap-8 md:grid-cols-2">
             <div className="flex min-w-0 flex-col gap-5">
-              <AppIcon app={app} size={72} />
+              <EvenIcon src={appIcon(app)} size={72} />
               <h1 className="m-0 text-balance text-[clamp(2.25rem,4.5vw,4.5rem)] font-medium leading-[1.06] tracking-[-0.04em]">
                 {app.name}
                 <span className="mt-2 block text-[clamp(1.25rem,2vw,2rem)] leading-tight font-normal tracking-[-0.02em] text-[var(--b-text-secondary)]">
@@ -279,12 +269,7 @@ export function StoreReview({
             <FileCompatibility {...compatibility} />
           )}
           {timings && (
-            <EditorPerformance
-              {...timings}
-              extras={extras}
-              slug={review.id}
-              speeds={speeds}
-            />
+            <EditorPerformance {...timings} extras={extras} slug={review.id} />
           )}
           <Prices names={grid.apps} plans={original.plans} />
           {reports.length > 0 && (
@@ -318,17 +303,7 @@ export function StoreReview({
             title={copy.related}
             items={related.map(({ icon, ...item }) => ({
               ...item,
-              icon: (
-                <img
-                  alt=""
-                  src={icon}
-                  width={32}
-                  height={32}
-                  loading="lazy"
-                  decoding="async"
-                  className="size-8 shrink-0 rounded-[22%] object-contain"
-                />
-              ),
+              icon: <EvenIcon src={icon} size={32} />,
             }))}
           />
           <HowWeGrade original={original.name}>

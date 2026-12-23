@@ -148,9 +148,9 @@ export const notion: GuideData = {
         sources: [
           "https://www.notion.com/pricing",
           "https://github.com/AppFlowy-IO/AppFlowy",
-          "https://affine.pro/pricing",
+          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/LICENSE",
         ],
-        note: "AppFlowy’s app and AFFiNE’s editor are open source. Their servers have separate licenses.",
+        note: "AppFlowy’s app and AFFiNE’s editor are open source. Their servers have separate licenses, and so does some native code in AFFiNE’s desktop app.",
       },
       {
         id: "publish",
@@ -257,7 +257,7 @@ export const notion: GuideData = {
     {
       name: "Notion",
       love: "**Notion keeps everything in one linked place.** People love how far its databases bend, and that a whole team can work in it.",
-      miss: "**Notion’s phone app draws the most complaints**, then slow pages, then AI features people didn’t ask for. AppFlowy and AFFiNE have AI too, so switching won’t end that.",
+      miss: "**Typing can lag in Notion.** Some iPhone and iPad users also say the AI features get in the way. AppFlowy and AFFiNE have AI too, so switching won’t end that.",
       quotes: [
         {
           text: "Notion is so good to me, and it gets better every year. It's also easy & intuitive. And free.",
@@ -308,6 +308,7 @@ export const notion: GuideData = {
         },
       ],
     },
+    { name: "AFFiNE" },
   ],
   questions: [
     [
@@ -324,7 +325,7 @@ export const notion: GuideData = {
     ],
     [
       "Is Notion open source?",
-      "No. AppFlowy’s app and AFFiNE’s editor are. The servers that sync and share your work in AppFlowy and AFFiNE have separate licenses.",
+      "No. AppFlowy’s app and AFFiNE’s editor are. The servers that sync and share your work in AppFlowy and AFFiNE have separate licenses, and so does some native code in AFFiNE’s desktop app.",
       "AppFlowy’s server and its license",
       "https://github.com/AppFlowy-IO/AppFlowy-SelfHost-Commercial",
     ],

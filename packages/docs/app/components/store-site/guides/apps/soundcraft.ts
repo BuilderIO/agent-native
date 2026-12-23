@@ -28,24 +28,18 @@ export const soundcraft: AppGuide = {
       caption:
         "The episode in SoundCraft’s mixer. The voice has its own EQ, de-esser and compressor, and a maximizer sets the loudness of the whole show.",
     },
-    {
-      src: "/store-preview/guides/audition/soundcraft-long-recording-cut.webp",
-      alt: "A long recording that stops at 93 minutes, well before a marker showing where it should end",
-      caption:
-        "A recording of 1 hour 55 minutes after SoundCraft imported it. The last 22 minutes are missing.",
-    },
   ],
   headline: "Can SoundCraft replace Audition?",
   body: "**For mixing a podcast with music, yes, if you check your work.** SoundCraft is laid out like Pro Tools, with a timeline for arranging and a separate mixer for balancing. It looks intimidating until you notice that every voice and every piece of music has the same strip with the same few controls.",
   result:
-    "SoundCraft can bring a whole show up to -16 LUFS, **the loudness many podcasters aim for**, with one control.",
-  snag: "**SoundCraft can lose the end of a long recording and not tell you.** A recording of 1 hour 55 minutes can come in as 1 hour 33. If you record long interviews, compare the length before you cut anything.",
+    "We adjusted the master maximizer and measured the exported episode at -16 LUFS with FFmpeg.",
+  snag: "SoundCraft cut about 22 minutes from our 115-minute recording when converting from 44.1 to 48 kHz. At 44.1 kHz it kept the full recording. Check the length before editing.",
   comparison: "Features",
   tradeoff:
     "SoundCraft mixes better than it repairs. **It has a de-esser and a noise gate, but nothing that learns a fan or a hum and takes it out.** The Store version can’t record from a microphone either, so do your recording and cleanup somewhere else.",
   compatibility: {
     heading: "Can I bring in my Audition sessions?",
-    body: "**You can bring the sound, not the session.** Export each Audition track as a WAV that starts at zero and they’ll line up in SoundCraft, with your cuts and effects baked in. SoundCraft opens MP3 and saves WAV, AIFF or FLAC, so you’ll need another app for the final MP3.",
+    body: "**Keep your Audition session for future edits.** To move the audio, export each track as a WAV from the same starting point and check the timing in SoundCraft. We haven’t tested that transfer. SoundCraft opens MP3 and saves WAV, AIFF or FLAC, so you’ll need another app for the final MP3.",
     evidence: {
       label: "See which files SoundCraft opens and saves",
       href: "https://github.com/storytold/soundcraft/blob/main/docs/file-format-parity.md",
@@ -86,7 +80,7 @@ export const soundcraft: AppGuide = {
       kind: "images",
       id: "podcast-loudness",
       heading: "Can SoundCraft get a podcast to the right loudness?",
-      body: "**Yes, with one control.** Soft narration and music often come out far too quiet. Pull down the threshold on the maximizer and the whole show gets louder without clipping. What doesn’t work so well: SoundCraft tells you the loudness only after you export, so expect to export more than once.",
+      body: "**Use the maximizer on the master track.** Lowering the threshold raised the level of our episode. SoundCraft shows loudness after export, so check the finished mix and adjust again if needed.",
       images: [
         {
           label: "SoundCraft",
@@ -113,7 +107,7 @@ export const soundcraft: AppGuide = {
       kind: "images",
       id: "long-recording",
       heading: "Can SoundCraft handle a long recording?",
-      body: "**One long recording, yes, if the session matches it. If it doesn’t, SoundCraft can lose the ending without telling you.** Both pictures show the same recording, and the yellow marker is where it should end. New sessions use 48 kHz and plenty of recordings are 44.1 kHz. In the first picture SoundCraft had to convert it, and the last 22 minutes are gone. Start the session at 44.1 kHz and the whole recording comes in. Several hour-long tracks are riskier: SoundCraft’s makers say sessions like that can run out of memory.",
+      body: "**Check the sample rate before importing a long interview.** We marked where the same 44.1 kHz recording should end in both pictures. In a 48 kHz session it stopped about 22 minutes early without warning. Both the app and the command-line tool cut it short. In a 44.1 kHz session the recording reached the marker.",
       images: [
         {
           label: "48 kHz session",
@@ -146,6 +140,7 @@ export const soundcraft: AppGuide = {
     ],
     bad: [
       "**Check that long recordings are all there.** In version 0.21.0, our recording of nearly two hours came in 22 minutes short and nothing told us. It happens when a long file’s sample rate doesn’t match the session’s. Choose the recording’s rate, often 44.1 kHz, when you create the session.",
+      "**A mono voice comes out in stereo, with each side 3 dB lower.** On Linux, Bounce Mix in version 0.21.0 did this to all 20 of our mono field recordings, so check the level before you send a file on. To keep a recording mono at its original level, select the clips you want, press Cmd+Shift+K on Mac or Ctrl+Shift+K on Windows and Linux, and choose a folder. You’ll get a separate WAV for each clip, without anything you did in the mixer. If you need the mixer, raise the voice’s track by 3 dB. The file will still be stereo.",
       "**You’ll need a second app for rescue work.** A noise gate can hush the gaps between words, but nothing here learns a fan or a hum and takes it out. Clean the voice in Audacity, then bring it over as WAV.",
       "**You’re left to work it out yourself.** On GitHub in October 2026, a newcomer who knew Audacity couldn’t find any help files and found the menus confusing. Its makers call it pre-alpha, so keep your original recordings.",
     ],
@@ -167,7 +162,7 @@ export const soundcraft: AppGuide = {
     ],
     [
       "Can SoundCraft run my plug-ins?",
-      "**Not in the Store version.** The desktop version from its own site can load VST3, CLAP and Audio Units. Version 0.21.0 lifted a block on plug-ins from other makers on Macs, but some still play silently or very quietly, or export as silence. Try yours, short export included, before you count on it.",
+      "**Not in the Store version.** The desktop version from its own site can load VST3, CLAP and Audio Units. Users reported nearly silent playback on a Mac and a silent exported track on Windows. Check both playback and a short export before you count on a plug-in.",
       "What SoundCraft doesn’t do yet",
       "https://github.com/storytold/soundcraft/blob/main/docs/gaps.md",
     ],

@@ -39,7 +39,7 @@ export const designcraft: AppGuide = {
       src: "/store-preview/guides/indesign/booklet-window-designcraft.webp",
       alt: "A booklet spread open in DesignCraft with pages and layers on the right",
       caption:
-        "An InDesign booklet in DesignCraft. You can edit all of it, but the line under the heading is gone and the text has shifted.",
+        "Two facing pages of a booklet in DesignCraft, with the Pages and Layers panels on the right.",
       credit: {
         text: "Booklet: Connected Interaction Kit, TU Delft",
         href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
@@ -49,7 +49,7 @@ export const designcraft: AppGuide = {
       src: "/store-preview/guides/indesign/text-designcraft.webp",
       alt: "A paragraph selected in DesignCraft, with its style, font and size on the right",
       caption:
-        "Select some text in DesignCraft and its style, font and spacing appear on the right, much as in InDesign. The pink shadows aren't in InDesign's PDF of this page.",
+        "Select some text in DesignCraft and its style, font and spacing appear on the right, much as in InDesign.",
       credit: {
         text: "Booklet: Connected Interaction Kit, TU Delft",
         href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
@@ -60,7 +60,7 @@ export const designcraft: AppGuide = {
   body: "Familiar. The tools are on the left, pages and layers are on the right, and text runs through linked frames. **If you've made a booklet in InDesign, you'll know your way around DesignCraft.** It's also very new. Its makers call it pre-alpha, and say it has had little testing on Windows and Linux.",
   result:
     "Opened with its command-line tool, DesignCraft kept the pictures, named styles and nearly all the text of a 28-page InDesign booklet. Body text mostly landed where it should, and some pages looked almost the same.",
-  snag: "The line under the booklet's headings disappeared throughout, and text was cut off in three places.",
+  snag: "The line under the booklet’s headings disappeared throughout, and text was cut off in three places. Pink shadows appeared behind four drawings that weren’t in InDesign’s PDF.",
   comparison: "Features",
   tradeoff:
     "DesignCraft covers columns, linked text, styles, tables, data merge and print PDFs. **It can't save an .indd file, build one index for a whole book or collect comments through a link.** InDesign does all three.",
@@ -75,7 +75,7 @@ export const designcraft: AppGuide = {
   takeaway:
     "**Choose DesignCraft for your own flyers, menus, zines and small booklets, or to get into an old .indd file.** Stay with InDesign for paid work with a deadline, for long books and for anyone who expects an .indd back.",
   feedback:
-    "DesignCraft has grades for features and development. Speed, compatibility and user feedback aren't graded yet, so there's no overall grade.",
+    "DesignCraft has grades for features and development. Compatibility isn't graded yet, so there's no overall grade. Speed and user feedback aren't graded either.",
   original: "indesign",
   studies: {},
   stories: [

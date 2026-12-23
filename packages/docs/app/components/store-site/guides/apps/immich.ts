@@ -22,7 +22,7 @@ export const immich: AppGuide = {
     intro:
       "Immich is for people who want their whole photo history at home but don't want to give up the search, faces and phone backup they're used to in Google Photos. The photo side is familiar. The real question is whether you want to run a small server, because your photos are only as safe as the care you give it. We opened version 4.0.1 only to take pictures of its screens and didn't test it, so this review draws on Immich's guides, its release notes and what users say.",
     good: [
-      "**Your photos stay in your house.** Phone backup, face groups and search by description all run on a server you own. Your library doesn't depend on one company's account rules or prices.",
+      "**You choose where to keep your photos.** Phone backup, face groups and search by description all run on your server. Your library doesn't depend on one company's account rules or prices.",
       "**There's no monthly bill for space.** A bigger library means a bigger drive, not a bigger plan. Immich's makers also promise that no feature will ever go behind a payment.",
       "**The whole family can have an account.** Each person gets their own library on the same server, and partners can share theirs with each other automatically.",
     ],
@@ -44,7 +44,7 @@ export const immich: AppGuide = {
   body: "On screen, the layout is close. Photos run by date, and albums, favorites, the map and sharing are down the side. **The unfamiliar part is behind the scenes.** Someone has to set up the server, add an account for each person and keep an eye on the drive. This review is about that full version. The Immich in our Store is a smaller one, for browsing copies of your photos on one Linux computer.",
   result:
     "Immich has no monthly fee and no storage limit except the size of your drive. Google gives you 15 GB free, shared with Gmail and Drive.",
-  snag: "Immich needs a computer that stays on, a second copy of everything and someone to handle updates.",
+  snag: "With Immich, you look after the server, the updates and a second copy of everything.",
   comparison: "Features",
   tradeoff:
     "Immich covers phone backup, search by description, faces, maps, memories and shared albums. **It only crops, rotates and flips photos, and it can't answer a full question about them.** Google Photos has light, color and object-removal tools, and its Ask Photos answers questions on phones where it's available.",
@@ -57,9 +57,9 @@ export const immich: AppGuide = {
     },
   },
   takeaway:
-    "**Choose Immich if you have a big library, a computer you can leave on and a plan for backups.** Stay with Google Photos if you never want to think about any of that. Running both for a few months is a sensible way to find out.",
+    "**Choose Immich if you have a big library, a computer to run it on and a plan for backups.** Stay with Google Photos if you never want to think about any of that. Running both for a few months is a sensible way to find out.",
   feedback:
-    "Speed and compatibility aren't graded yet, so Immich has no overall grade. The feature list comes from each app's own documentation. Many of the people quoted here enjoy running a server, so a beginner may find it harder.",
+    "Compatibility isn't graded yet, so Immich has no overall grade. Speed isn't graded either. The feature list comes from each app's own documentation. Many of the people quoted here enjoy running a server, so a beginner may find it harder.",
   original: "google-photos",
   studies: {},
   stories: [
@@ -100,7 +100,7 @@ export const immich: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, on iPhone and Android, according to Immich's backup guide. Pick the albums you want and leave out the ones you don't, such as WhatsApp pictures. New photos go up when you open the app and now and then in the background, over Wi-Fi unless you change it. **iPhones decide when background apps may run**, and some Android phones stop them to save battery, so open Immich every so often, especially after a trip.",
+            "Yes, on iPhone and Android, according to Immich's backup guide. Pick the albums you want, leave out the ones you don’t and turn on backup. New photos go up when you open the app and now and then in the background, over Wi-Fi unless you change it. **iPhones decide when background apps may run**, and some Android phones stop them to save battery, so open Immich every so often, especially after a trip.",
           ],
         },
         {
@@ -130,7 +130,7 @@ export const immich: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, according to Immich's sharing guide. People with an account on your server can add their own photos to an album. For everyone else, make a link with a password and an end date. You can let guests upload through it, which is off unless you allow it. **The catch is that your server has to be reachable from outside your home**, and setting that up safely takes some know-how. If grandparents just want to tap a link, Google Photos is less work.",
+            "Yes, according to Immich's sharing guide. People with an account on your server can add their own photos to an album. For everyone else, make a link with a password and an end date. You can let guests upload through it, which is off unless you allow it. **The catch is that everyone opening the link needs a way to reach your server**, and setting that up safely takes some know-how. If grandparents just want to tap a link, Google Photos is less work.",
           ],
         },
         {
@@ -173,7 +173,7 @@ export const immich: AppGuide = {
     ],
     [
       "What kind of computer does Immich need?",
-      "One that stays on, with at least 6 GB of memory. **Linux is the safe choice.** A Mac or Windows PC can run it through Docker, but Immich's makers advise against it and offer little help there.",
+      "Immich’s makers recommend a Linux computer with 8 GB of memory. They ask for at least 6 GB, though 4 GB can work if you turn off features such as face recognition. A Mac or Windows PC can run Immich through Docker, but its makers advise against it and offer little help there.",
       "Immich's requirements",
       "https://docs.immich.app/install/requirements",
     ],
@@ -191,7 +191,7 @@ export const immich: AppGuide = {
     ],
     [
       "Can I use Immich when I'm away from home?",
-      "Yes. For your own phone and computer, a private network app such as Tailscale is a safe way in. **To send links to other people, your server needs a secure public web address**, which takes more setup. Don't open the server straight to the internet without that.",
+      "Yes. For your own phone and computer, a private network app such as Tailscale is a safe way in. **For someone to open your link, they need access to your server.** You can give them a private connection or set up a secure public web address. Don't open the server straight to the internet without that.",
       "Reaching Immich away from home",
       "https://docs.immich.app/guides/remote-access",
     ],
@@ -228,7 +228,7 @@ export const immich: AppGuide = {
     {
       name: "Immich",
       love: "**Owning their photos without giving up search.** One now uses Google Photos only for editing.",
-      miss: "**Updates they can trust, and simple sharing outside the home.** Both ask for some know-how.",
+      miss: "**Updates they can trust and an easier way to share with friends.** Both ask for some know-how.",
       quotes: [
         {
           text: "I still keep the Google Photos app around for it's editing features but other than that, the Immich app does everything I need.",

@@ -6215,7 +6215,16 @@ export class AgentKitClient implements AgentKitController {
     const approvalRunIds =
       snapshot.approvals === undefined
         ? hydrated.approvalRunIds
-        : snapshotApprovalRunIds;
+        : Object.fromEntries(
+            Object.keys(snapshotApprovals).flatMap((approvalId) => {
+              if (Object.hasOwn(snapshotApprovalRunIds, approvalId)) {
+                return [[approvalId, snapshotApprovalRunIds[approvalId]]];
+              }
+              if (!Object.hasOwn(hydrated.approvalRunIds, approvalId))
+                return [];
+              return [[approvalId, hydrated.approvalRunIds[approvalId]]];
+            }),
+          );
     const mergedRuns = this.mergeRuns(hydrated.runs, runs);
     for (const runId of eventProjectionRunIds) {
       const eventRun = hydrated.runs[runId];

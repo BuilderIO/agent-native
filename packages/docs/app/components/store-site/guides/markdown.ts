@@ -22,12 +22,10 @@ export function fileTableMarkdown({ columns, rows, caption }: FileResults) {
   const table = [
     row(["App", ...columns]),
     row(["App", ...columns].map(() => "---")),
-    ...rows.map(({ app, cells = [], note }) =>
-      row([
-        app,
-        ...columns.map((_, i) => (i ? cells[i] : (note ?? cells[i])) ?? ""),
-      ]),
-    ),
+    ...rows.map(({ app, cells = [], note }) => {
+      const shown = note ? [note] : cells;
+      return row([app, ...columns.map((_, i) => shown.at(i) ?? "")]);
+    }),
   ].join("\n");
   return caption ? table + "\n\n" + caption : table;
 }

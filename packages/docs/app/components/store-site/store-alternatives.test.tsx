@@ -19,8 +19,11 @@ import {
 import { feedbackMarkdown } from "./store-community-data";
 import { appScreenshots, storeApps } from "./store-content";
 import { hasGuideTimings } from "./store-fieldwork";
+import { guideScore } from "./store-file-results";
 import { listingCopy } from "./store-listing-copy";
 import { modsForApp } from "./store-mods-data";
+import { appValues } from "./store-scoring";
+import { decodeHtml } from "./store-test-pages";
 
 const siteUrl = "https://www.agent-native.com";
 
@@ -88,8 +91,8 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain('href="/apps/reviews/compositor/"');
   // oracle-change: The 2027 edition compares free editors across photo and design work.
   expect(html).toContain("Best free Photoshop alternatives in 2027");
-  // oracle-change: The grade now covers four tasks, including saving and blur.
-  expect(html).toContain("opening, saving and exporting a 340 MB PSD");
+  // oracle-change: The timings show without a grade, so the line starts with the tasks.
+  expect(html).toContain("Opening, saving and exporting a 340 MB PSD");
   // oracle-change: Installed visitors can open the app inside the Get dialog.
   expect(html).not.toContain('href="agentnative-app:');
   expect(html).toContain("layered PSD");
@@ -125,8 +128,9 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain("Toggle Last State");
   // oracle-change: The feature summary keeps the version and method in the linked evidence.
   // oracle-change: The file count moved from the feature note to PSD compatibility.
-  // oracle-change: The result now says the files ran in the web version.
-  expect(html).toContain("PhotoCraft’s web version opened all 26 files");
+  // oracle-change: The files now run in both Mac apps, so the grade names each app's count.
+  expect(html).toContain("PhotoCraft passed 17 of the 22 files");
+  expect(html).toContain("Compositor passed nine");
   expect(html).toContain("photocraft/editing/README.md");
   // oracle-change: One support mark accepts primary sources or direct results.
   expect(html).toContain(
@@ -150,7 +154,9 @@ it("keeps app links and visible switching advice in the generated guides", async
   // oracle-change: The actual migration test is now the lead, without generic FAQs.
   // oracle-change: The visible lead highlights key phrases while metadata stays plain.
   expect(page.description).not.toContain("**");
-  expect(html.replace(/<\/?strong[^>]*>/g, "")).toContain(page.description);
+  expect(decodeHtml(html.replace(/<\/?strong[^>]*>/g, ""))).toContain(
+    page.description,
+  );
   expect(html).not.toContain("How can I customize");
   expect(html.split('id="score-photocraft"')[0]).not.toContain(
     'href="/download/#store=app/photocraft"',
@@ -255,7 +261,7 @@ it.each([
     // oracle-change: Both editors are visible before the core matrix. The optional prose comparison follows it.
     // oracle-change: Credit the official panel guide independently of our own captures.
     assert(page.decision);
-    expect(html).toContain(page.decision.reference.url);
+    expect(decodeHtml(html)).toContain(page.decision.reference.url);
     expect(html.indexOf(page.decision.reference.label)).toBeGreaterThan(
       html.indexOf('id="interface"'),
     );
@@ -354,8 +360,7 @@ it("leads the Figma guide with FigCraft, its mods and everyone’s price", async
 
 it.each([
   "photoshop",
-  // oracle-change: Acrobat, Word, Lightroom and Figma now bring their own checked page files, without the old exercise.
-  "illustrator",
+  // oracle-change: Acrobat, Word, Lightroom, Figma and Illustrator now bring their own checked page files, without the old exercise.
   // oracle-change: The checked tldraw guide has no exercise, which is tested below.
 ])(
   "puts the decision and sources before the %s exercise on both surfaces",
@@ -382,14 +387,15 @@ it.each([
       (entry) => entry.path === path,
     )?.markdown;
     // oracle-change: Design guides now introduce the request inline beside the mod examples.
-    expect(html).toContain(page.decision ? choice.prompt : "<blockquote");
+    const shown = decodeHtml(html);
+    expect(shown).toContain(page.decision ? choice.prompt : "<blockquote");
     expect(markdown).toContain("> " + choice.prompt);
     expect(html).toContain(
       "/apps/mods/?app=" + page.items[0]?.path.split("/").at(-2),
     );
     if (slug === "photoshop") {
       // oracle-change: The PSD handoff section replaces the old two-editor summary.
-      for (const content of [html, markdown]) {
+      for (const content of [shown, markdown]) {
         assert.isDefined(content);
         for (const term of [
           "/apps/reviews/photocraft/",
@@ -409,12 +415,12 @@ it.each([
         const phrase = parts.at(1);
         assert.isDefined(phrase);
         expect(phrase.trim()).toBeTruthy();
-        expect(html).toContain(">" + phrase + "</strong>");
+        expect(shown).toContain(">" + phrase + "</strong>");
         expect(markdown).toContain("**" + phrase + "**");
       }
     }
     expect(html).not.toContain("**");
-    for (const content of [html, markdown]) {
+    for (const content of [shown, markdown]) {
       if (!content) throw new Error("No comparison content");
       expect(content).toContain("Where they differ");
       for (const { url } of [...choice.voices, ...choice.sources])
@@ -542,8 +548,8 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   const words =
     alternativesGuide("miro")?.apps.excalidraw?.review?.intro.split("**")[0];
   assert.isDefined(words);
-  expect(intro).not.toContain(words);
-  expect(html).toContain(words);
+  expect(decodeHtml(intro)).not.toContain(words);
+  expect(decodeHtml(html)).toContain(words);
   expect(intro).not.toContain("agentnative-app:");
   // oracle-change: Both editors now appear before any install action.
   // oracle-change: The checked guide introduces each app with its own first picture.
@@ -611,43 +617,37 @@ it.each(["capcut", "google-photos"])(
     expect(html.indexOf('id="recommendation"')).toBeGreaterThan(
       html.indexOf('id="reports"'),
     );
-    const perspective = page.reading?.perspective;
     const markdown = buildAlternativesPages(undefined).find(
       (entry) => entry.path === path,
     )?.markdown;
     assert.isDefined(markdown);
-    if (slug === "google-photos") {
-      // oracle-change: This guide brings its own recommendation and sources.
-      const guide = guideData(slug);
-      assert.isDefined(guide?.takeaway);
-      expect(markdown).toContain(guide.takeaway);
-      const url = "https://docs.immich.app/features/command-line-interface";
-      expect(html).toContain(url);
-      expect(markdown).toContain(url);
-    } else {
-      assert.isDefined(perspective?.source);
-      expect(markdown).toContain(perspective.text);
-      expect(html).toContain(perspective.source.url);
-      expect(markdown).toContain(perspective.source.url);
-    }
+    // oracle-change: Both guides bring their own recommendation and sources.
+    const guide = guideData(slug);
+    assert.isDefined(guide?.takeaway);
+    expect(markdown).toContain(guide.takeaway);
+    const url =
+      slug === "google-photos"
+        ? "https://docs.immich.app/features/command-line-interface"
+        : "https://www.capcut.com/help/export-videos-in-capcut";
+    expect(html).toContain(url);
+    expect(markdown).toContain(url);
 
     expect(page.description).not.toContain("x64");
     expect(html).not.toContain("**");
     const opening = html.split("<h1")[0];
     // oracle-change: Each comparison opens with the product readers want to replace.
     expect(opening).toContain("/store-preview/brands/" + slug + ".png");
-    // oracle-change: CapCut readers see the optional Zoom clicks tool in the opening screenshot.
+    // oracle-change: The opening picture is the first picture of the guide's first app.
+    const guidePage = alternativesGuide(slug);
     const heroSrc =
-      slug === "capcut"
-        ? "/store-preview/mods/filmcraft-zoom-clicks.webp"
-        : // oracle-change: The opening picture now shows the same screen as Immich's own section.
-          alternativesGuide(slug)?.apps.immich.slides?.[0].src;
+      guidePage?.apps[slug === "capcut" ? "concat" : "immich"]?.slides?.at(
+        0,
+      )?.src;
+    assert.isDefined(heroSrc);
     const hero = html.indexOf('src="' + heroSrc);
     expect(firstAction).toBeLessThan(hero);
     expect(hero).toBeLessThan(table);
-    expect(html.slice(hero, table).includes("optional Zoom clicks mod")).toBe(
-      slug === "capcut",
-    );
+    expect(html.slice(hero, table)).not.toContain("optional Zoom clicks mod");
     // oracle-change: A single app has Get in its own section too, like every other app.
     expect(
       html.split("/download/#store=app/" + app.toLowerCase()),
@@ -707,16 +707,29 @@ it("gives every English comparison a table and sourced questions that start clos
     expect(table.match(/scope="row"/g)).toHaveLength(
       1 + page.items.length + (alternativesGuide(slug)?.outside?.length ?? 0),
     );
-    // oracle-change: Every grade that applies to the page has a column, and a missing one reads “Not yet graded”. Only Compatibility can be left out.
-    const columns = [
-      "Overall",
-      "Features",
-      "Compatibility",
-      "Performance",
-      "User feedback",
-      "Development",
-    ].filter((column) => !table.includes(">" + column + "</th>"));
-    expect(columns.filter((column) => column !== "Compatibility")).toEqual([]);
+    // oracle-change: A column is left out until one of the alternatives has a grade in it. Features and Development always stay.
+    const grades = (page.scores ?? []).map((row) => appValues(guideScore(row)));
+    const graded = [
+      ["Overall", grades.some(({ overall }) => overall !== null)],
+      ["Features", true],
+      ...(["Compatibility", "Performance", "User feedback"] as const).map(
+        (label, i) =>
+          [
+            label,
+            grades.some(({ cells }) => cells[i + 1]?.value != null),
+          ] as const,
+      ),
+      ["Development", true],
+    ] as const;
+    expect(
+      graded.map(([column]) => [
+        column,
+        table.includes(">" + column + "</th>"),
+      ]),
+    ).toEqual(graded);
+    const columns = graded.flatMap(([column, shown]) =>
+      shown ? [] : [column],
+    );
     for (const column of columns)
       expect(html).not.toMatch(new RegExp(" · " + column + " · [A-D] · "));
     // Each Store app's own section can get it, even when the page has only one.
@@ -729,6 +742,7 @@ it("gives every English comparison a table and sourced questions that start clos
       expect(section).toContain("Get " + name);
     }
     expect(html).toContain('id="prices"');
+    expect(html.includes("position in all six trials")).toBe(slug === "miro");
     if (slug === "photoshop") {
       assert.include(html, "If you keep that plan for Lightroom");
       assert.include(

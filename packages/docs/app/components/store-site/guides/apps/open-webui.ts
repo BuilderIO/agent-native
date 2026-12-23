@@ -213,7 +213,7 @@ export const openWebui: AppGuide = {
       "For the import, we built a file of three chats in ChatGPT’s format. It wasn’t a real account’s export.",
     ],
     [
-      "Speed isn’t graded yet, so there’s no overall grade. Compatibility doesn’t apply, because chat apps have no shared file type to pass back and forth. The quality of the answers depends on the model you connect, so it isn’t part of any grade.",
+      "Speed isn’t graded yet. Compatibility doesn’t apply, because chat apps have no shared file type to pass back and forth. The quality of the answers depends on the model you connect, so it isn’t part of any grade.",
     ],
     [
       "Development is the share of the last 12 full months with a public release. Both had one every month.",
@@ -227,7 +227,7 @@ export const openWebui: AppGuide = {
   questions: [
     [
       "Is Open WebUI really free?",
-      "**Yes, for any number of people.** You only pay for a hosted model or a rented server, if you use one. A group of more than 50 has to keep Open WebUI’s name and logo on it, or buy a license. ChatGPT is free with limits, then $8 a month for Go, $20 for Plus and from $100 for Pro.",
+      "**Yes, for any number of people.** You only pay for a hosted model or a rented server, if you use one. The code is public, but a group of more than 50 has to keep Open WebUI’s name and logo unless it gets permission or buys a license. ChatGPT is free with limits, then $8 a month for Go, $20 for Plus and from $100 for Pro.",
       "Open WebUI’s license, explained",
       "https://docs.openwebui.com/license/",
     ],

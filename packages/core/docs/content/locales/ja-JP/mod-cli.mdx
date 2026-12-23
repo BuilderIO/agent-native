@@ -1,39 +1,68 @@
 ---
 title: "Mod CLI"
-description: "コマンドラインでオープンソース アプリをダウンロードし、Mod を適用して、自分用のコピーを起動します。"
+description: "an-mod コマンドはアプリのローカルコピーに Mod を適用します。ここでは Excalidraw に Paste table を追加し、その変更を取り消す方法を紹介します。"
 ---
 
-# Mod CLI
+# Mod CLI {#mod-cli}
 
-[スキル](/docs/skills/)はこの CLI を代わりに実行します。スクリプトで使う場合や、手順を自分で実行したい場合は、直接使ってください。
+Claude Code や Codex などのコーディング エージェントをお使いなら、このページを飛ばして[スキル](/docs/skills/)から始めてください。スキルがこのコマンドラインツールを代わりに実行します。
+
+スクリプトで使う場合や各手順を自分で実行する場合は、`an-mod` を直接使います。Agent-Native Desktop もアカウントも必要ありません。
 
 ## CLI をセットアップする {#setup}
 
-Node.js ≥ 22.18 · Git · T3 Code (Node.js 26.14.0, pnpm 12.26.0) · OpenCode (Bun 1.4.4)
+Node.js 22.18 以降、npm、Git が必要です。空のフォルダーでツールと Git のユーザー情報を確認します。
 
 ```bash
-npx an-mod@latest t3-code simple-sidebar
+node --version
+git --version
+git var GIT_AUTHOR_IDENT
+npx an-mod@latest --help
 ```
 
-`--plan` で変更を確認し、`--dir <parent>` で親フォルダーを指定できます。`--foreground` を使うとアプリの終了を待ちます。
+Git がユーザーを識別できない場合は、[名前とメールアドレスを設定します](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup)。お使いの環境での [Excalidraw の動作要件](/docs/mod-cli-install/#launch)も確認してください。
 
-## Paste table を試す {#paste-table}
+## Mod を手順に沿って適用する {#paste-table}
 
-Excalidraw · Node.js 22.18+ (22.x) · Yarn Classic 1.22.22
-
-実行前にスクリプトを確認できるよう、[Excalidraw のソース](https://github.com/excalidraw/excalidraw)を確認してください。
+[Paste table](/apps/mods/excalidraw-paste-table/) はコピーしたセルを編集可能な表に変えます。まず [Excalidraw のソースコード](https://github.com/excalidraw/excalidraw)を確認してください。インストール時に依存関係がダウンロードされ、アプリを開くとスクリプトが実行されます。
 
 ```bash
-npx an-mod install excalidraw
-npx an-mod find "paste table"
-npx an-mod add excalidraw-paste-table --plan
+npx an-mod@latest install excalidraw
+npx an-mod@latest find "paste table"
+npx an-mod@latest add excalidraw-paste-table --plan
 ```
 
-プランでターゲット、ファイル、ベースを確認してください。内容が希望どおりであれば、パッチを適用して結果を起動します。
+`(source)` と表示された `excalidraw-paste-table` を探します。適用前に、計画の `target`（既定値は `~/.agent-native/apps/excalidraw`）と `steps` にあるファイルを確認します。
 
 ```bash
-npx an-mod add excalidraw-paste-table
-npx an-mod open excalidraw
+npx an-mod@latest add excalidraw-paste-table
+npx an-mod@latest status --repo excalidraw
+npx an-mod@latest open excalidraw --foreground
 ```
 
-セルを 2 行コピーしてキャンバスに貼り付け、**テーブル**を選択します。セルを編集してテーブルが動作することを確認してください。直前の変更を取り消すには、`npx an-mod rollback --repo excalidraw` を実行します。
+`mods` に `excalidraw-paste-table` があることを確認します。ターミナルは開いたままにします。ブラウザーが開かない場合は、ターミナルの **Local** に表示された URL を開きます。
+
+次の 2 行をコピーしてキャンバスに貼り付け、**Table** を選びます。**Lee** と書かれたセルをダブルクリックし、**Enter** を押して別の名前を入力します。
+
+```text
+Name,Team
+Lee,Blue
+```
+
+**Ctrl+C** でアプリを停止してから、直前の変更を取り消します。
+
+```bash
+npx an-mod@latest rollback --repo excalidraw
+npx an-mod@latest status --repo excalidraw
+```
+
+新しいコピーなら、これで `mods` は空になります。後から加えた変更を残すには、代わりに [Paste table だけを削除します](/docs/mod-cli-stack/#undo)。
+
+## うまくいかないときは {#if-something-goes-wrong}
+
+- `Already installed. Use open excalidraw or specify a different --dir.` `npx an-mod@latest list --apps` でパスを確認します。そのコピーを使う場合はインストールをスキップします。
+- `Cannot read properties of undefined (reading 'endsWith')` Node.js が古すぎます。22.18 以降をインストールしてください。
+- `Already installed: excalidraw-paste-table` 2 つの `add` コマンドは飛ばし、`status` と `open` に進みます。
+- `Nothing to roll back` `status --repo excalidraw` で対象のコピーとインストール済みの Mod を確認します。
+
+[CLI リファレンス](/docs/mod-cli-reference/)では、1 つのコマンドで済ませる方法、フラグ、終了コードを説明します。

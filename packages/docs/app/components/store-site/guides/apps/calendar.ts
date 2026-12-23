@@ -21,7 +21,7 @@ export const calendar: AppGuide = {
     ],
     bad: [
       "**It may change your real events.** Our privacy policy describes permission to create, move and delete them. Start with a spare calendar, not the one your team relies on.",
-      "**Too much is still unchecked.** We haven’t confirmed booking links, invitations or reminders. If you take bookings for work, keep the tool you have.",
+      "**It’s too early for work bookings.** Booking links, invitations and reminders are all unconfirmed. If you take bookings for work, keep the tool you have.",
     ],
   },
   window: {

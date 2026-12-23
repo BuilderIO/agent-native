@@ -202,5 +202,5 @@ export const googleCalendar: GuideData = {
   takeaway:
     "**Stay with Google Calendar if clients book you, you charge for appointments or you plan from your phone.** Try Agent-Native Calendar if its mods interest you and you have a Google account with nothing important in it.",
   method:
-    "We compared Google Calendar’s help pages with Agent-Native Calendar’s public pages and pictures. We haven’t connected an account to Agent-Native Calendar, so anything we couldn’t confirm is marked unknown. Too much is unknown to grade its features yet. We make Agent-Native Calendar.",
+    "We compared Google Calendar’s help pages with Agent-Native Calendar’s public pages and pictures. We haven’t connected an account to Agent-Native Calendar, so anything we couldn’t confirm is marked unknown. Too much is unknown to grade its features yet. Our month view of Google Calendar is a public holiday calendar, opened without an account, so some buttons are missing. We make Agent-Native Calendar.",
 };

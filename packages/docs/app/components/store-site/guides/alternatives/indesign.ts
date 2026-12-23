@@ -4,6 +4,8 @@ import type { AlternativesGuide } from "../types";
 export const indesignAlternatives: AlternativesGuide = {
   slug: "indesign",
   lead: "The menu, the catalog, the parish newsletter: once a layout lives in InDesign, you keep paying just to change a phone number. DesignCraft is free, looks familiar and can open those files. It's also very young, and a page can shift on the way in. **It's a good place for your next layout, and a risky one for tomorrow's print deadline.**",
+  overview:
+    "InDesign and DesignCraft’s web version show facing pages, with a list of pages on the right. Click a paragraph and you’ll find its font and style there too. **DesignCraft’s Preflight list points you to pages where the text no longer fits.**",
   original: {
     intro:
       "The professional standard for books, magazines, catalogs and anything else with many pages going to print.",
@@ -129,7 +131,7 @@ export const indesignAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/indesign/booklet-window-designcraft.webp",
           alt: "A spread from an electronics booklet open in DesignCraft, with pages and layers on the right",
           caption:
-            "DesignCraft opened this 28-page InDesign booklet with its pictures and layers. **The last line on the left page no longer fits**, so it's hidden.",
+            "Two facing pages of a booklet in DesignCraft. **The Pages and Layers panels are on the right.**",
           credit: {
             text: "Booklet: Connected Interaction Kit, TU Delft",
             href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
@@ -140,16 +142,6 @@ export const indesignAlternatives: AlternativesGuide = {
           alt: "A paragraph selected in DesignCraft with its style, font and size on the right",
           caption:
             "Click into a paragraph in DesignCraft and **its style and font appear on the right**, ready to change.",
-          credit: {
-            text: "Booklet: Connected Interaction Kit, TU Delft",
-            href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
-          },
-        },
-        {
-          src: "/store-preview/guides/indesign/booklet-stories-designcraft.webp",
-          alt: "Two illustrated pages of the booklet in DesignCraft",
-          caption:
-            "The drawings and columns are in place in DesignCraft. **The pink blocks behind them aren't in the original**, and the line under the heading is missing.",
           credit: {
             text: "Booklet: Connected Interaction Kit, TU Delft",
             href: "https://github.com/id-studiolab/Connected-Interaction-Kit",
@@ -185,7 +177,7 @@ export const indesignAlternatives: AlternativesGuide = {
           "**You can take a layout into PowerPoint.** Its makers say it can save slides that people can edit, and ebooks too. We haven’t tried either.",
         ],
         bad: [
-          "**A page can lose its last line.** That happened on the worst page of our booklet, and a printed rule went too. Compare every page with an old PDF before you print.",
+          "**A page can lose its last line.** That happened on the worst page of our booklet, and the line under the heading disappeared too. On another spread, pink blocks appeared behind the drawings that weren’t in InDesign’s PDF. Compare every page with an old PDF before you print.",
           "**It’s still an early test version.** Its makers call it pre-alpha. Their own to-do list includes copy and paste failing on some Windows and Linux computers, and fonts that don’t show up.",
           "**You can’t hand back an InDesign file.** It saves its own format, or IDML, which InDesign can open. If a colleague is staying on InDesign, send them a test file first.",
         ],

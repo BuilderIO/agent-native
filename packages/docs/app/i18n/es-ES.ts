@@ -3212,6 +3212,8 @@ const esES = {
     bodyWithLinux:
       "Disponible para {{mac}} y Linux. Apúntate a la lista de espera de Windows para recibir un correo cuando tu versión esté disponible.",
     bodyAvailable: "Disponible para {{platforms}}.",
+    windowsEdgeWarning:
+      "Si Edge te avisa de que esta descarga es poco frecuente, haz clic con el botón derecho en el archivo en Descargas y elige Conservar. Luego abre el menú junto a Eliminar y elige Conservar de todos modos.",
     installWindows:
       "Abre el archivo .exe descargado y sigue los pasos del instalador.",
     installLinux:
@@ -3562,6 +3564,7 @@ const esES = {
   nav: {
     mods: "Mods",
     cli: "CLI",
+    customFrontend: "Interfaz propia",
     legacyApps: "Apps anteriores",
     headlessApps: "Apps sin interfaz",
     modStart: "Inicio rápido",

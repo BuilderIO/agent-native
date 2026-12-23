@@ -1,9 +1,6 @@
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
-// The Premiere Pro guide isn’t published yet, so this review carries its own table and link.
-// When it is, list Shotcut under that guide’s `outside` and delete `outside`, `table`, `reports`
-// and the last two sentences of `tradeoff` here.
 export const shotcut: AppGuide = {
   id: "shotcut",
   name: "Shotcut",
@@ -55,23 +52,23 @@ export const shotcut: AppGuide = {
   snag: "Slip and slide tools are still on the makers’ to-do list, so changing which part of a shot plays without moving it takes extra steps. You can still drag a cut between two clips, and close the gap as you trim.",
   comparison: "Features",
   tradeoff:
-    "**On paper, Shotcut covers most of a simple edit:** captions, color wheels, steadying shaky shots, animated zooms and loudness meters. **Its gaps show up on bigger jobs.** It has no multicam editing and can’t cut a person out without a green screen. Each track has a volume slider, but we found no way to record the moves you make on it. For color, there are wheels and scopes, but curves are still on the makers’ to-do list. The table below checks 15 features. Our Premiere Pro page uses a shorter list, so Premiere Pro’s Features score there is a little different.",
+    "**On paper, Shotcut covers most of a simple edit:** captions, color wheels, steadying shaky shots, animated zooms and loudness meters. **Its gaps show up on bigger jobs.** It has no multicam editing and can’t cut a person out without a green screen. Each track has a volume slider, but we found no way to record the moves you make on it. For color, there are wheels and scopes, but curves are still on the makers’ to-do list.",
   notes: {},
   compatibility: {
     heading: "Can I bring my Premiere Pro projects with me?",
-    body: "**Plan on bringing only your footage and finished videos.** We found no way to open a Premiere Pro project in Shotcut, or to bring in a timeline Premiere has exported. OpenTimelineIO, a format editors use to swap timelines, is on the Shotcut makers’ to-do list. Before you cancel Premiere, export a high-quality movie of every project and keep the original footage beside it.\n\n**Going the other way is limited too.** Shotcut can save an EDL, a simple list of cuts. Its makers say Premiere can read one, with limits. It covers one video track and leaves out titles, effects, color and speed changes, so the other editor has to rebuild those. We haven’t tried one in Premiere.\n\n**When you start fresh in Shotcut, keep everything in one folder.** A Shotcut project only points to your clips and doesn’t contain them, so moving the project on its own leaves the footage behind.",
+    body: "**Plan on bringing only your footage and finished videos.** We tried seven files in Shotcut 26.11.15: three Premiere Pro projects and one each of Final Cut Pro 7 XML, FCPXML, OpenTimelineIO and EDL. None opened as an edit. The Premiere projects come from a public test collection, whose records say they were saved in Premiere Pro 26.5 and changed slightly afterward. Shotcut’s maker lists EDL and OpenTimelineIO import as future work. Shotcut can export a basic cut list (EDL). Before you cancel Premiere, export a high-quality movie of every project and keep the original footage beside it.\n\n**Going the other way is limited too.** Its makers say Premiere can read Shotcut’s EDL, with limits. It covers one video track and leaves out titles, effects, color and speed changes, so the other editor has to rebuild those. We haven’t tried one in Premiere.\n\n**When you start fresh in Shotcut, keep everything in one folder.** A Shotcut project only points to your clips and doesn’t contain them, so moving the project on its own leaves the footage behind.",
     evidence: {
-      label: "What Shotcut puts in a list of cuts",
-      href: "https://forum.shotcut.org/t/file-export-edl/12948",
+      label: "What Shotcut’s makers plan to add",
+      href: "https://github.com/mltframework/shotcut_web/blob/d6d4f478fa59abfd8ca727f6bd737f58280228c4/roadmap.md#L37-L39",
     },
   },
   takeaway:
     "**Choose Shotcut if you make your own videos from start to finish.** It’s a good fit for tutorials, talking heads, school projects and family films. Make one short video in it, watch the whole export, and only then cancel anything.\n\n**Stay with Premiere Pro if other people send you projects**, if you film with several cameras, or if your titles and graphics come from After Effects. **Stay with Final Cut Pro if you rely on its magnetic timeline**, its multicam or its footage search. If you want a free editor with multicam, look at Kdenlive first.",
   feedback:
-    "Shotcut is graded on features and development so far. We’re still collecting people’s reports, and we haven’t graded performance or how well files move between it and Premiere Pro. So there’s no overall grade yet.",
+    "Shotcut’s user feedback comes from Bluesky, Linux app store reviews and Hacker News. We haven’t graded performance.",
   method: [
     [
-      "We opened three finished projects in Shotcut’s window on a Mac and looked through its menus, tools and filters. It crashed on us once, while panels were being moved. We haven’t edited a whole film in it by hand. The rest comes from Shotcut’s ",
+      "We opened three finished projects in Shotcut’s window on a Mac and looked through its menus, tools and filters. It crashed on us once, while panels were being moved. We haven’t edited a whole film in it by hand. We tried the seven files in Shotcut 26.11.15 on Linux, and the Final Cut Pro 7 XML again on Windows. The rest comes from Shotcut’s ",
       {
         text: "feature list",
         href: "https://www.shotcut.org/features/",
@@ -290,165 +287,6 @@ export const shotcut: AppGuide = {
       ],
     },
   ],
-  outside: {
-    id: "shotcut",
-    name: "Shotcut",
-    icon: "shotcut.png",
-    href: "https://www.shotcut.org/",
-    action: "Visit Shotcut",
-  },
-  table: {
-    apps: ["Premiere Pro", "Shotcut"],
-    rows: [
-      {
-        id: "prproj",
-        name: "Opens Premiere Pro projects",
-        values: ["verified", "missing"],
-        note: "We found no way to open a Premiere Pro project in Shotcut. Finish open projects in Premiere Pro first.",
-        sources: [
-          "https://blog.frame.io/2024/09/30/ultimate-guide-to-premiere-pro-productions/",
-          "https://www.shotcut.org/features/",
-        ],
-      },
-      {
-        id: "exchange",
-        name: "Timelines to and from other editors",
-        values: ["verified", "partial"],
-        note: "Shotcut can save a basic list of cuts, but can’t open one. Titles, effects, color and speed changes are left out.",
-        sources: [
-          "https://developer.adobe.com/premiere-pro/uxp/ppro-reference/classes/projectconverter",
-          "https://forum.shotcut.org/t/file-export-edl/12948",
-        ],
-      },
-      {
-        id: "multicam",
-        name: "Multicam editing",
-        values: ["verified", "missing"],
-        note: "Multicam editing is on the Shotcut makers’ to-do list. For now you can line clips up by their sound and cut between tracks by hand.",
-        sources: [
-          "https://blog.frame.io/2023/04/10/editors-guide-syncing-premiere-pro-projects/",
-          "https://www.shotcut.org/roadmap/",
-        ],
-      },
-      {
-        id: "nest",
-        name: "Grouping clips into one",
-        values: ["verified", "partial"],
-        note: "Shotcut can group clips so they move together, or place a saved project on the timeline as one clip.",
-        sources: [
-          "https://blog.frame.io/2022/10/03/7-simple-video-editing-tricks/",
-          "https://www.shotcut.org/features/",
-        ],
-      },
-      {
-        id: "cutout",
-        name: "Cutting out a person without a green screen",
-        values: ["verified", "missing"],
-        note: "Background removal is on the Shotcut makers’ to-do list. Shotcut can remove a green screen.",
-        sources: [
-          "https://helpx.adobe.com/premiere/desktop/add-video-effects/work-with-masks/object-masking.html",
-          "https://www.shotcut.org/roadmap/",
-        ],
-        tested: [0],
-      },
-      {
-        id: "mixer",
-        name: "Mixer that records fader moves",
-        values: ["verified", "partial"],
-        note: "Shotcut has a volume slider and level meter on each track, and you can set volume changes point by point. We found no way to record your moves.",
-        sources: [
-          "https://blog.frame.io/2018/01/22/premiere-pro-audio-tools/",
-          "https://www.shotcut.org/blog/new-release-26.9.27/",
-        ],
-      },
-      {
-        id: "linux",
-        name: "Runs on Linux",
-        values: ["missing", "verified"],
-        sources: [
-          "https://news.ycombinator.com/item?id=34721721",
-          "https://www.shotcut.org/",
-        ],
-      },
-      {
-        id: "trims",
-        name: "Ripple trims",
-        values: ["verified", "verified"],
-        sources: [
-          "https://blog.frame.io/2022/09/26/lesser-known-premiere-pro-tools/",
-          "https://forum.shotcut.org/t/trimming-clips/49216",
-        ],
-      },
-      {
-        id: "proxies",
-        name: "Proxies for heavy footage",
-        values: ["verified", "verified"],
-        sources: [
-          "https://blog.frame.io/2024/07/29/updated-guide-premiere-pro-proxies-and-proxy-workflows/",
-          "https://forum.shotcut.org/t/settings-proxy-editing/18517",
-        ],
-      },
-      {
-        id: "captions",
-        name: "Automatic captions",
-        values: ["verified", "verified"],
-        note: "Shotcut downloads a speech file once, from inside the app, and then works on your own computer.",
-        sources: [
-          "https://blog.frame.io/2021/09/20/adobe-premiere-pro-speech-to-text/",
-          "https://www.shotcut.org/blog/new-release-250726/",
-        ],
-        tested: [0],
-      },
-      {
-        id: "srt",
-        name: "Caption files (SRT)",
-        values: ["verified", "verified"],
-        sources: [
-          "https://blog.frame.io/2023/10/16/premiere-pro-text-based-editing/",
-          "https://forum.shotcut.org/t/view-subtitles/45312",
-        ],
-        tested: [0],
-      },
-      {
-        id: "color",
-        name: "Color wheels and scopes",
-        values: ["verified", "verified"],
-        sources: [
-          "https://blog.frame.io/2024/08/25/complete-2024-premiere-pro-color-correction-guide/",
-          "https://forum.shotcut.org/t/color-grading-video-filter/12836",
-        ],
-        tested: [0],
-      },
-      {
-        id: "keyframes",
-        name: "Animated zooms and movement",
-        values: ["verified", "verified"],
-        sources: [
-          "https://blog.frame.io/2023/09/20/insider-tips-use-keyframe-interpolation-for-smoother-animation-premiere-pro/",
-          "https://forum.shotcut.org/t/size-position-rotate-video-filter/12881",
-        ],
-        tested: [0],
-      },
-      {
-        id: "steady",
-        name: "Steadying shaky video",
-        values: ["verified", "verified"],
-        sources: [
-          "https://blog.frame.io/2024/07/29/updated-guide-premiere-pro-proxies-and-proxy-workflows/",
-          "https://forum.shotcut.org/t/stabilize-video-filter/12884",
-        ],
-      },
-      {
-        id: "loudness",
-        name: "Loudness meters",
-        values: ["verified", "verified"],
-        sources: [
-          "https://blog.frame.io/2022/09/26/lesser-known-premiere-pro-tools/",
-          "https://forum.shotcut.org/t/audio-loudness-scope/12917",
-        ],
-      },
-    ],
-  },
   questions: [
     [
       "Can Shotcut add captions automatically?",
@@ -486,61 +324,5 @@ export const shotcut: AppGuide = {
       "The security notice for version 26.9",
       "https://www.shotcut.org/blog/new-release-26.9.27/",
     ],
-  ],
-  reports: [
-    {
-      name: "Premiere Pro",
-      love: "**The praise is practical.** Switching to proxies made editing much better for one person, and autosave rescued most of another’s work. A third says nothing else matches Adobe’s apps for sharing one project between them.",
-      miss: "**They miss being able to trust it.** Crashes and lost edits come up again and again, along with the monthly bill.",
-      quotes: [
-        {
-          text: "there is no competition if you need compatible project between different programs (dynamic link)",
-          source: "Hacker News, 2023",
-          href: "https://news.ycombinator.com/item?id=34721721",
-        },
-        {
-          text: "Premiere Pro, it's worth it",
-          source: "Hacker News, 2023",
-          href: "https://news.ycombinator.com/item?id=38450446",
-        },
-        {
-          text: "I was a die hard Premiere pro fan and now I haven't used it in years since I moved to Davinci Resolve all because Adobe went all in on subs.",
-          source: "Hacker News, 2023",
-          href: "https://news.ycombinator.com/item?id=35876918",
-        },
-        {
-          text: "Premiere Pro kept crashing frequently and was a bit tedious to use for simple tasks.",
-          source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=49508384",
-        },
-      ],
-    },
-    {
-      name: "Shotcut",
-      love: "**People love that Shotcut gets a simple video finished.** Several prefer it to Kdenlive because there’s less to work out.",
-      miss: "**They miss being able to trust it with a long edit.** Crashes come up again and again. Beginners also want more help getting started.",
-      quotes: [
-        {
-          text: "Shotcut to me is what Windows Movie Maker should have become. A handful of useful tools, a simple layout, just enough to get the job done, and a good bit of depth if you really want to get your feet wet with video editing.",
-          source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=47838892",
-        },
-        {
-          text: "Joining, cropping and editing the footage was straightforward",
-          source: "Linux app store, 2025",
-          href: "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut",
-        },
-        {
-          text: "I had to learn to expect a crash and work defensively",
-          source: "Hacker News, 2024",
-          href: "https://news.ycombinator.com/item?id=39025406",
-        },
-        {
-          text: "I think there should be a tutorial in the app to teach you how to use it.",
-          source: "Linux app store, 2026",
-          href: "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut",
-        },
-      ],
-    },
   ],
 };

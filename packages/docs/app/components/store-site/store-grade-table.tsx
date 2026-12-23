@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 
 import { options, prices } from "./store-comparison-sources";
 import type { App } from "./store-content";
-import { EvenIcon } from "./store-even-icon";
+import { development } from "./store-development";
+import { appIcon, EvenIcon } from "./store-even-icon";
 import type { Fieldwork } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { Grade } from "./store-grade";
@@ -12,6 +13,7 @@ import { validSeries } from "./store-performance-reading";
 import {
   appValues,
   gradeColumns,
+  feedbackNote,
   gradeCoverage,
   gradeText,
   originalValues,
@@ -42,6 +44,7 @@ export type GradedProduct = {
   icon: ReactNode;
   href?: string | undefined;
   overall: number | null;
+  original?: boolean | undefined;
   cells: Cell[];
 };
 
@@ -57,7 +60,7 @@ export function originalGrades(
     name,
     listed,
     href,
-    icon: <EvenIcon src={icon} size={28} rounded />,
+    icon: <EvenIcon src={icon} size={28} />,
     ...linked(originalValues(scores), [
       "matrix",
       "scoring",
@@ -68,9 +71,13 @@ export function originalGrades(
   };
 }
 
-function linked({ overall, cells }: ProductGrades, anchors: string[]) {
+function linked(
+  { overall, original, cells }: ProductGrades,
+  anchors: string[],
+) {
   return {
     overall,
+    original,
     cells: cells.map((item, i) => ({ ...item, href: anchors[i] ?? "scoring" })),
   };
 }
@@ -88,14 +95,8 @@ export function appGrades(
     name: app.name,
     listed,
     href,
-    icon: (
-      <EvenIcon
-        src={"/store-preview/icons/" + app.icon}
-        size={28}
-        rounded={app.id === "immich"}
-      />
-    ),
-    ...linked(appValues(row && guideScore(row)), [
+    icon: <EvenIcon src={appIcon(app)} size={28} />,
+    ...linked(appValues(row && guideScore(row), development(app.name)?.score), [
       "matrix",
       row ? filesAnchor(row) : "scoring",
       row && isTimed(row, fieldwork) ? "performance" : "scoring",
@@ -133,12 +134,10 @@ export function GradeTable({
   /** Adds a panel to every grade of a product. */
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
 }) {
-  const coverage = gradeCoverage(products);
-  const shown = gradeColumns.map(
-    (_, i) =>
-      i === 0 || products.some(({ cells }) => cells[i - 1]?.applies !== false),
-  );
-  const note = ownNote ?? coverage.note;
+  const { shown, note: coverage } = gradeCoverage(products);
+  const note = ownNote
+    ? [ownNote, feedbackNote(products)].filter(Boolean).join(" ")
+    : coverage;
   const labels = copy.columns.filter((_, i) => shown[i] ?? true);
   return (
     <div>
@@ -273,7 +272,7 @@ function Row({
               <GradeLink name={name} {...panel} side="bottom" className={cell}>
                 {grade}
               </GradeLink>
-            ) : value == null && i ? (
+            ) : value == null ? (
               <span className={"flex h-14 items-center px-3 " + plain}>
                 {text}
               </span>

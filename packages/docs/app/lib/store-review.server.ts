@@ -24,7 +24,6 @@ import { questionsFor } from "../components/store-site/store-comparison-question
 import { editorPrice } from "../components/store-site/store-comparison-sources";
 import { dataDate } from "../components/store-site/store-data-date";
 import { developmentMarkdown } from "../components/store-site/store-development";
-import { speedRatios } from "../components/store-site/store-fieldwork";
 import type { guideScore as scoreGuide } from "../components/store-site/store-file-results";
 import {
   labels,
@@ -34,6 +33,7 @@ import { reviewCopy } from "../components/store-site/store-review-data";
 import {
   appValues,
   featuresText,
+  feedbackNote,
   gradeCoverage,
   gradesMarkdown,
   missingGrades,
@@ -71,19 +71,6 @@ export function reviewReport(review: AppGuide) {
     })),
   };
   const shared = fieldwork?.trial;
-  // Graded against every editor in the guide, so both pages show the same number.
-  const ratios = speedRatios(
-    grid.apps,
-    shared,
-    guide.slug,
-    fieldwork?.additionalTrials,
-  );
-  const speeds = Object.fromEntries(
-    names.map((name, i) => [
-      name,
-      requiredCell(ratios, requiredCell(indices, i)),
-    ]),
-  );
   // Without performance text the page has no timing section, so Markdown skips it too.
   const trials = review.performance
     ? [
@@ -165,7 +152,6 @@ export function reviewReport(review: AppGuide) {
         : (review.reports ?? []).map(ownReports)),
       ...(fieldwork?.feedback ?? []),
     ],
-    speeds,
     highlights: highlightsFor(review.id),
     related,
   };
@@ -190,8 +176,12 @@ export function buildReviewPages(
     } = reviewReport(review);
     const result = guideScore(row);
     const { project } = result;
-    const grades = [appValues(result), originalValues(originalScores)] as const;
+    const grades = [
+      { ...appValues(result), name: review.name },
+      originalValues(originalScores),
+    ] as const;
     const coverage = gradeCoverage([...grades]);
+    const missing = missingGrades(review.name, grades[0]);
     const quotes = highlights.map(({ url: href, ...quote }) => ({
       ...quote,
       href,
@@ -212,7 +202,7 @@ export function buildReviewPages(
       gradesMarkdown(grades[0], coverage.shown).join("\n"),
       "### " + original.name,
       gradesMarkdown(grades[1], coverage.shown).join("\n"),
-      missingGrades(review.name, grades[0]),
+      ...(missing ? [missing, feedbackNote([...grades])] : [coverage.note]),
       featuresText(original.name),
       ...(verdict ? pointsMarkdown(verdict, "##") : []),
       "## " + review.headline,

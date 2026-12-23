@@ -19,7 +19,7 @@ export const mail: AppGuide = {
       "**Filters you’ve already made should still run.** They’re set up in Gmail, and Google uses them to sort new mail.",
     ],
     bad: [
-      "**Too much is still unchecked.** We haven’t confirmed the everyday jobs, such as snoozing, reminders and shortcuts. Test the ones you depend on first.",
+      "**It may not do every job you need.** Snoozing, reminders and shortcuts are all unconfirmed. Test the ones you depend on first.",
       "**Disconnecting doesn’t delete what it stored.** Removing its access in your Google Account stops it reading your mail. The privacy policy says you have to ask to have anything already stored deleted.",
     ],
   },
