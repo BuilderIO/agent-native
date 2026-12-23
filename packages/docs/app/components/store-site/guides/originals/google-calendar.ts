@@ -5,12 +5,6 @@ export const googleCalendar: OriginalGuide = {
   slug: "google-calendar",
   name: "Google Calendar",
   icon: "/store-preview/brands/google-calendar.png",
-  window: {
-    src: "/store-preview/guides/google-calendar-alternatives/month-google-calendar.webp",
-    width: 1440,
-    height: 900,
-    alt: "Google Calendar showing a month of public holidays with details for Thanksgiving Day open",
-  },
   slides: [
     {
       src: "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",

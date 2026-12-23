@@ -11,11 +11,6 @@ export const googleCalendarAlternatives: AlternativesGuide = {
       "Google Calendar is the shared calendar many families and offices already use, free with any Google account.",
     slides: [
       {
-        src: "/store-preview/guides/google-calendar-alternatives/month-google-calendar.webp",
-        alt: "Google Calendar showing a month of public holidays with details for Thanksgiving Day open",
-        caption: "A month in Google Calendar, showing public holidays.",
-      },
-      {
         src: "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",
         alt: "Google’s illustration of setting bookable hours in Google Calendar",
         caption:
