@@ -30,7 +30,7 @@ export const notionAlternatives: AlternativesGuide = {
       bad: [
         "**A full free plan can’t be emptied.** Every paragraph, list item and table row counts toward a limit. Deleting old pages doesn’t give you any of it back, so the only way on is to pay.",
         "**You have to plan for losing your connection.** On the free plan you mark each page for offline use, subpages separately. Only the first 50 rows of a table come along.",
-        "**The phone app draws the most complaints.** Slow pages come next, then AI prompts in places people used to just write. AppFlowy and AFFiNE have AI too, so switching won’t end that.",
+        "**Typing can lag.** Some people also say AI prompts get in the way when they just want to write. AppFlowy and AFFiNE have AI too, so switching won’t end that.",
       ],
       quotes: [
         {

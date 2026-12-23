@@ -37,17 +37,11 @@ const review = (quotes: ReviewQuote[]) => (
   />
 );
 
-it("serves every grade panel, highlight and answer in the page", async () => {
-  const photocraft = alternativesGuide("photoshop")?.apps.photocraft;
-  if (!photocraft) throw new Error("Missing PhotoCraft");
-  onTestFinished(() => {
-    delete photocraft.review;
-  });
-  photocraft.review = text([quote("good", "a"), quote("bad", "b")]);
+const servedPage = async (slug: string) => {
   const request = new Request(
-    "https://www.agent-native.com/apps/alternatives/photoshop/",
+    "https://www.agent-native.com/apps/alternatives/" + slug + "/",
   );
-  const page = await loader({ params: { slug: "photoshop" }, request });
+  const page = await loader({ params: { slug }, request });
   if (!("title" in page)) throw new Error("Expected a comparison");
   const root = document.createElement("div");
   root.innerHTML = renderToStaticMarkup(
@@ -63,6 +57,28 @@ it("serves every grade panel, highlight and answer in the page", async () => {
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
+  return root;
+};
+
+it("draws an app's icon the same way everywhere on a guide", async () => {
+  const root = await servedPage("excel");
+  const icons = [
+    ...root.querySelectorAll<HTMLImageElement>('img[src$="/brands/excel.png"]'),
+  ];
+  expect(icons.length).toBeGreaterThan(5);
+  expect(new Set(icons.map((icon) => icon.style.scale))).toEqual(
+    new Set(["1.25"]),
+  );
+});
+
+it("serves every grade panel, highlight and answer in the page", async () => {
+  const photocraft = alternativesGuide("photoshop")?.apps.photocraft;
+  if (!photocraft) throw new Error("Missing PhotoCraft");
+  onTestFinished(() => {
+    delete photocraft.review;
+  });
+  photocraft.review = text([quote("good", "a"), quote("bad", "b")]);
+  const root = await servedPage("photoshop");
   const section = root.querySelector("#option-photocraft");
   const panels = [...(section?.querySelectorAll("[popover]") ?? [])];
   const names = [...(section?.querySelectorAll("a[aria-controls]") ?? [])].map(

@@ -7,10 +7,14 @@ export const dropbox: OriginalGuide = {
   icon: "/store-preview/brands/dropbox.png",
   slides: [
     {
-      src: "/store-preview/guides/dropbox/dropbox-folder.webp",
-      alt: "Dropbox, its folder in a file window",
-      caption: "Dropbox, its folder in a file window. Illustration by Dropbox",
-      source: "https://www.dropbox.com/desktop",
+      src: "/store-preview/guides/dropbox/dropbox-files.webp",
+      alt: "A Dropbox folder in a web browser, with a team folder, a photo of a pink hibiscus and a PDF",
+      caption:
+        "Dropbox on the web shows a preview of each file. Picture by Dropbox, with profile photos covered",
+      source:
+        "https://learn.dropbox.com/video-library/add-dropbox-to-file-explorer",
+      width: 1920,
+      height: 1080,
     },
     {
       src: "/store-preview/guides/dropbox/dropbox-online-only.webp",
@@ -47,9 +51,9 @@ export const dropbox: OriginalGuide = {
   guideLink: "Best Dropbox alternatives",
   studies: [],
   window: {
-    src: "/store-preview/guides/dropbox/dropbox-folder.webp",
-    width: 2400,
-    height: 1500,
-    alt: "Dropbox, its folder in a file window",
+    src: "/store-preview/guides/dropbox/dropbox-files.webp",
+    width: 1920,
+    height: 1080,
+    alt: "A Dropbox folder in a web browser, with a team folder, a photo of a pink hibiscus and a PDF",
   },
 };

@@ -21,7 +21,7 @@ export const gridcraft: AppGuide = {
     good: [
       "**You can start working right away.** The tabs, the Name Box and the formula bar are in their Excel places, so most of what you know still applies.",
       "**It aims well past adding up a column.** A GridCraft PivotTable gave the same totals as Excel’s. The documentation also lists Flash Fill to finish a column for you, and Goal Seek to work backward from an answer, though we haven’t used those two.",
-      "**There’s no file to convert.** GridCraft opens and saves XLSX, and formulas from our saved files kept working in Excel.",
+      "**There’s no file to convert.** GridCraft opens and saves XLSX, and formulas we saved from its web version kept working in Excel.",
       "**It costs nothing and runs on Windows, Mac and Linux.** There’s a browser version too, and you can add mods, such as one that highlights what changed between two sheets.",
     ],
     bad: [
@@ -42,7 +42,7 @@ export const gridcraft: AppGuide = {
       src: "/store-preview/guides/excel/dash-gridcraft.webp",
       alt: "Microsoft’s Project Planner template open in GridCraft",
       caption:
-        "In **GridCraft**, the planner’s bars cover the right dates. Stripes become solid colors, and # signs replace the numbers that don’t fit.",
+        "In **GridCraft**, the planner’s bars cover the right periods. Stripes become solid colors, and # signs replace the numbers that don’t fit.",
     },
   ],
   pairs: {
@@ -65,7 +65,7 @@ export const gridcraft: AppGuide = {
         src: "/store-preview/guides/excel/dash-gridcraft.webp",
         alt: "Microsoft’s Project Planner template open in GridCraft",
         caption:
-          "In **GridCraft**, the planner’s bars cover the right dates. Stripes become solid colors, and # signs replace the numbers that don’t fit.",
+          "In **GridCraft**, the planner’s bars cover the right periods. Stripes become solid colors, and # signs replace the numbers that don’t fit.",
         width: 1600,
         height: 1000,
       },
@@ -325,7 +325,7 @@ export const gridcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "The right numbers, but maybe not the right look. We changed one figure in this report and saved it. **The blue table header is gone, and its white headings are now invisible on a white page.** The colors aren’t just hidden. They’re no longer in the file, so your colleague would have to add them again.",
+            "The right numbers, but maybe not the right look. We changed one figure in this report and saved it from GridCraft’s web version, as we did for the other pictures here. **The blue table header is gone, and its white headings are now invisible on a white page.** The colors aren’t just hidden. They’re no longer in the file, so your colleague would have to add them again.",
           ],
         },
         {
@@ -408,19 +408,19 @@ export const gridcraft: AppGuide = {
   ],
   compatibility: {
     heading: "Can GridCraft and Excel share the same files?",
-    body: "Usually, but check even a plain table. **Excel opened every XLSX workbook we checked after a GridCraft save, without asking to repair any.** That doesn’t mean they all looked right, as the pictures above show. Someone else put about 400 real workbooks through GridCraft’s command-line tool and had the same result, though about a third of those files changed in some way. People do report trouble with pictures placed inside cells. Excel had to repair those workbooks or couldn’t open them, and one person lost every picture. Some PivotTables lose fields or disappear when GridCraft saves. GridCraft also drops slicers and timelines when it saves. Keep your original, and look at the copy in Excel before you send it.",
+    body: "They can, but open every copy in Excel before you send it. **Excel opened all 20 XLSX workbooks we saved from GridCraft’s web version, without asking to repair any.** But nine of the 20 looked different there, and only six looked right in both apps. Someone else put about 400 real workbooks through GridCraft’s command-line tool and also saw no repair messages, though about a third of those files changed in some way. People do report trouble with pictures placed inside cells. Excel had to repair those workbooks or couldn’t open them, and one person lost every picture. Some PivotTables lose fields or disappear when GridCraft saves. GridCraft also drops slicers and timelines when it saves. Keep your original.",
     evidence: {
       label: "See the test of 400 workbooks",
       href: "https://github.com/storytold/gridcraft/issues/891",
     },
   },
   takeaway:
-    "**Switch to GridCraft if the spreadsheets are yours.** A household budget, a stock list or a project tracker will feel familiar on day one, and you can stop paying for Excel. Turn on AutoSave and keep a backup.\n\n**Stay with Excel if other people depend on the file.** That means macros, Power Query, several editors, very large workbooks or reports that must look exactly right. If you’re in between, try GridCraft on copies of your five most important workbooks and check them in Excel before you cancel.",
+    "**Switch to GridCraft if the spreadsheets are yours.** A household budget, a stock list or a project tracker will feel familiar on day one, and you can stop paying for Excel. Turn on AutoSave and keep a backup.\n\n**Stay with Excel if other people depend on the file.** That means macros, Power Query, several editors, very large workbooks, and anything you send back and forth with people on Excel. If you’re in between, try GridCraft on copies of your five most important workbooks and check them in Excel before you cancel.\n\n**Look at LibreOffice Calc too.** It covers more of what Excel does, and 9 of our 20 test workbooks looked right both in it and back in Excel, against 6 for GridCraft. GridCraft’s advantage is that it looks and works more like Excel.",
   feedback:
     "Reports about GridCraft from Reddit, Hacker News, Bluesky, app reviews and blogs count as user feedback. Bug reports and its makers’ own Reddit community don’t, because each leans one way.",
   method: [
     [
-      "GridCraft is one of the apps in our Store. We looked for the problems people report as well as what works. We changed one cell in each of 19 public workbooks, saved them from GridCraft’s web version and opened the results in Excel for Mac. We built the same PivotTable and XLOOKUP in Excel and in GridCraft’s Mac app. Everyday formulas, ordinary charts, opening and saving Excel files, and what happens to macros were checked in use too. Lost PivotTable fields, sorting and filtering, live editing, Power Query and desktop app problems come from GridCraft’s documentation and public reports, linked beside each section.",
+      "GridCraft is one of the apps in our Store. We looked for the problems people report as well as what works. We opened 20 public workbooks in GridCraft’s web version, compared the first screen with Excel’s, changed one cell, saved, and opened the results in Excel for Mac. We built the same PivotTable and XLOOKUP in Excel and in GridCraft’s Mac app. Everyday formulas, ordinary charts, opening and saving Excel files, and what happens to macros were checked in use too. Lost PivotTable fields, problems with sorting from the filter menu and deleting filtered rows, live editing, Power Query and desktop app problems come from GridCraft’s documentation and public reports, linked beside each section.",
     ],
   ],
   activity:

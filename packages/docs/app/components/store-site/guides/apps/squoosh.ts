@@ -65,7 +65,7 @@ export const squoosh: AppGuide = {
   takeaway:
     "**Use Squoosh for the big photo at the top of a page, for pictures you'd rather not upload and for photos over the 5 MB limit on TinyPNG's free website.** Use TinyPNG for the pile of everyday ones, or when a website should shrink its own uploads. Squoosh works well today, but don't count on fixes: its main code last changed in August 2024.",
   feedback:
-    "Squoosh has grades for features and development. Its speed isn't graded yet, so there's no overall grade.",
+    "Squoosh’s user feedback comes from Bluesky, Hacker News, DEV Community, FC2 Blog, Daifuku Diary and note.com.",
   original: "tinypng",
   studies: {},
   stories: [
@@ -263,7 +263,7 @@ export const squoosh: AppGuide = {
     {
       name: "TinyPNG",
       love: "People love **big savings with no effort**, and results that still look good.",
-      miss: "Complaints are about **cookies**, text that turned see-through and what one person calls an “AI abomination”.",
+      miss: "Complaints are about **cookies**, text that turned see-through and the artwork on TinyPNG's homepage.",
       quotes: [
         {
           text: "Tinypng consistently creates better looking jpg and ping files than the Photoshop’s exporting algorithm- at the same filesize.",
@@ -282,7 +282,7 @@ export const squoosh: AppGuide = {
         },
         {
           text: "Tinypng lost its soul with this AI abomination :(",
-          source: "Bluesky, 2026",
+          source: "Bluesky, 2026, about TinyPNG's homepage",
           href: "https://bsky.app/profile/sahildave.com/post/3mqreaifxts2u",
         },
       ],

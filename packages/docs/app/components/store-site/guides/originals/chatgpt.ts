@@ -24,7 +24,7 @@ export const chatgpt: OriginalGuide = {
     },
   ],
   plans:
-    "Free with limits. Free and Go may show ads. Go costs $8 a month, Plus $20 and Pro from $100. Checked December 2026.",
+    "ChatGPT is free with limits. Free and Go may show ads. Go costs $8 a month, Plus $20 and Pro from $100. Checked December 2026.",
   choices: [
     [
       "Jan",

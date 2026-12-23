@@ -254,6 +254,7 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     setRightSidebarWidthState(width);
     writeStoredSidebarWidth(INSPECTOR_WIDTH_STORAGE_KEY, width);
   }, []);
+  const [uiHidden, setUiHidden] = useState(false);
   const [minimalUiRequested, setMinimalUi] = useState(minimalUiByDefault);
   const minimalUi = minimalUiRequested || minimalUiLocked;
   const leftPanelDocked = !hostOwnsChrome && !minimalUi;
@@ -692,23 +693,35 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
   }, [selectedElement, selectedLayerIdsState]);
 
   useEffect(() => {
+    if (hostChat || hostOwnsChrome || minimalUiLocked) return;
     const openAgentPanel = () => {
+      setUiHidden(false);
+      setMinimalUi(false);
       setActiveLeftPanel("agent");
       focusAgentComposer();
     };
-    const toggleAgentPanel = () =>
-      setActiveLeftPanel((current) => {
-        const next = current === "agent" ? "file" : "agent";
-        if (next === "agent") focusAgentComposer();
-        return next;
-      });
+    const toggleAgentPanel = () => {
+      if (!minimalUi && !uiHidden && activeLeftPanel === "agent") {
+        setActiveLeftPanel("file");
+      } else {
+        openAgentPanel();
+      }
+    };
     window.addEventListener("agent-panel:open", openAgentPanel);
     window.addEventListener("agent-panel:toggle", toggleAgentPanel);
     return () => {
       window.removeEventListener("agent-panel:open", openAgentPanel);
       window.removeEventListener("agent-panel:toggle", toggleAgentPanel);
     };
-  }, []);
+  }, [
+    activeLeftPanel,
+    hostChat,
+    hostOwnsChrome,
+    minimalUi,
+    minimalUiLocked,
+    setActiveLeftPanel,
+    uiHidden,
+  ]);
   useEffect(
     () => clearPendingOverviewLayerSelectionTimer,
     [clearPendingOverviewLayerSelectionTimer],
@@ -1318,6 +1331,8 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     setLeftSidebarWidth,
     rightSidebarWidth,
     setRightSidebarWidth,
+    uiHidden,
+    setUiHidden,
     minimalUi,
     setMinimalUi,
     isMobileViewport,

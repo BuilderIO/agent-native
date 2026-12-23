@@ -79,7 +79,12 @@ async function chatGreeting({
   designIsEmpty: boolean;
 }) {
   const sidebar = renderLeftSidebar({
-    editorCore: { t: (key: string) => key, mode: "edit", isSignedIn: true },
+    editorCore: {
+      t: (key: string) => key,
+      mode: "edit",
+      isSignedIn: true,
+      shortcut: (binding: string) => binding,
+    },
     editorHistory: {},
     editorGenerationAndAccess: { designDataReady },
     editorFilesAndSaving: {},

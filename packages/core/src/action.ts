@@ -1027,6 +1027,8 @@ export type ActionPlanModeEffect = "read" | "write" | "unknown";
 export interface ActionChangeResource {
   resourceType: string;
   resourceId: string;
+  /** The changed row's organization, required for custom delivery policies. */
+  resourceOrgId?: string;
 }
 
 export interface ActionPlanModeConfig<TInput = unknown> {
