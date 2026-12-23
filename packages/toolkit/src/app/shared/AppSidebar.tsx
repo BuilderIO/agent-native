@@ -22,16 +22,19 @@ import { FeedbackButton } from "../feedback/FeedbackButton.js";
 import { AgentNativeIcon } from "./AgentNativeIcon.js";
 import { EnvironmentBadge } from "./EnvironmentBadge.js";
 
-function resolvesToRoute(routes: RouteObject[], path: string): boolean {
+function matchedPattern(routes: RouteObject[], path: string): string[] | null {
   const matches = matchRoutes(routes, path.split(/[?#]/, 1)[0] || "/");
-  return Boolean(matches && !matches.at(-1)?.route.path?.endsWith("*"));
+  if (!matches) return null;
+  return matches
+    .flatMap((match) => match.route.path?.split("/") ?? [])
+    .filter(Boolean);
 }
 
 // Router links add the basename themselves, so a mounted app passing
-// `appPath("/home")` would land on `/<app>/<app>/home`. Strip the mount only
-// when the given path matches no route and the stripped one does: an app whose
-// own route repeats its mount name (Tasks at /tasks has a `/tasks` route) keeps
-// its link.
+// `appPath("/home")` would land on `/<app>/<app>/home`. Keep the path as given
+// only when a static route segment names the mount (Tasks at /tasks has a
+// `/tasks` route); a dynamic `:id` or splat route also matches the mount name,
+// so it does not count.
 function useRouterRelativeDestination(destination: string): string {
   const base = useHref("/").replace(/\/+$/, "");
   const routes = useContext(UNSAFE_DataRouterContext)?.router.routes;
@@ -40,12 +43,12 @@ function useRouterRelativeDestination(destination: string): string {
   if (pathname !== base && !pathname.startsWith(`${base}/`)) {
     return destination;
   }
+  const head = matchedPattern(routes, destination)?.[0];
+  if (head && !head.startsWith(":") && head !== "*") return destination;
   const rest = destination.slice(base.length);
   const stripped = rest.startsWith("/") ? rest : `/${rest}`;
-  return !resolvesToRoute(routes, destination) &&
-    resolvesToRoute(routes, stripped)
-    ? stripped
-    : destination;
+  const strippedPattern = matchedPattern(routes, stripped);
+  return strippedPattern && strippedPattern[0] !== "*" ? stripped : destination;
 }
 
 export const RouterSidebarLink = forwardRef<

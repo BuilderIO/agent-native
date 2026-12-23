@@ -181,6 +181,17 @@ describe("AppSidebar (router links)", () => {
       expect(url).toBe(expected.split("?")[0]);
     });
 
+    it.each([[":memberId"], [":view/:threadId"]])(
+      "strips the mount when only a dynamic %s route matches it",
+      (dynamicRoute) => {
+        const brandHref =
+          dynamicRoute === ":memberId" ? "/team-pulse" : "/team-pulse/home";
+        const { href, url } = renderMounted(brandHref, [dynamicRoute]);
+        expect(href).toBe(brandHref);
+        expect(url).toBe(brandHref);
+      },
+    );
+
     it("keeps a real route that repeats the mount name", () => {
       const { href, url } = renderMounted("/team-pulse", ["team-pulse"]);
       expect(href).toBe("/team-pulse/team-pulse");
