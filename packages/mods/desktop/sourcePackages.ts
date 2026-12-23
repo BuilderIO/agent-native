@@ -120,7 +120,7 @@ import wordcraftFindRepeats from "../../../mods/wordcraft/wordcraft-find-repeats
 export const sourcePackages = {
   "vscode-agent-workbench": {
     manifest: vscodeAgentWorkbench,
-    patchId: "409acba2ef16fd603fafca32ff280483efe79e4cf1988a73f087d80648bc6c45",
+    patchId: "da42f85725c205a2550654d58ea36f5ea78c5aaa94327e626543280289e3847e",
   },
   "vscode-canvas": {
     manifest: vscodeCanvas,
