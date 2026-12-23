@@ -14,7 +14,7 @@ export const calendar: AppGuide = {
     "Agent-Native Calendar suits Google Calendar users who like trying new tools early. **You can try it without moving to a new calendar.** If other people depend on your bookings, stay with Google Calendar for now.",
   verdict: {
     intro:
-      "Agent-Native Calendar is another way to work with the Google Calendar you already use. We make it. It’s a newer version, separate from the open-source one. **Everyday planning works: adding events, dragging them to a new time, and switching between day, week and month.** Its booking page is more basic than Google’s. We used the web version for one evening with a test account, so keep Google Calendar as your main calendar for now.",
+      "Agent-Native Calendar is another way to work with the Google Calendar you already use. We make it. It’s a newer version, separate from the open-source one. **Everyday planning works: adding events, dragging them to a new time, and switching between day, week and month.** Its booking page is more basic than Google’s. We used the web version with a test account, so keep Google Calendar as your main calendar for now.",
     good: [
       "**There’s nothing to import.** It works with the Google Calendar you already have.",
       "**The booking page hides times already taken on your main calendar.** People can open your link without signing in. If you keep other calendars, check which ones the link uses before you share it. You can ask for a day’s notice, set an end date or make a link that works only once.",
@@ -23,7 +23,7 @@ export const calendar: AppGuide = {
     ],
     bad: [
       "**It can change your real events.** It can create, move and delete them. Start with a spare calendar, not the one your team relies on.",
-      "**Tell guests to keep their booking page open or save its link.** That’s where they cancel, and we got no email with it. They can’t change the time there. Deleting the event yourself doesn’t cancel the booking either.",
+      "**Tell guests if you cancel.** Guests can cancel on their booking page, but they can’t change the time there. If you delete the event, the time opens up again. The guest’s booking page just says the link no longer works. It doesn’t say you canceled.",
       "**It’s too basic for most work bookings.** The booking page asks guests only for a name and email. We found no way to add your own questions or take payment. If you take bookings for work, keep the tool you have.",
     ],
   },
@@ -63,7 +63,7 @@ export const calendar: AppGuide = {
   takeaway:
     "**Try Agent-Native Calendar if you already use Google Calendar, like testing new tools and have a spare Google account to test with.** Start with events you wouldn’t mind losing or sharing with another company.\n\n**Stay with Google Calendar if you take bookings from clients, charge for appointments, rely on a phone app or mainly keep a family calendar.** Its free booking page is the safer place to start. Some paid plans add reminders, and some of those add payments.",
   feedback:
-    "Builder.io makes Agent-Native Calendar and runs this site. We’ve used the web version for one evening. Too many features in the table are still unknown, so its features aren’t graded yet. The one mod in the table is there because a published picture shows it, though we haven’t tried it. Agent-Native Calendar doesn’t have a user feedback grade. Neither app’s development is graded. Agent-Native Calendar gets an overall score only once every grade is in. What we say about Google Calendar’s features comes from Google’s help pages, and its user feedback comes from public posts on Hacker News and Bluesky.",
+    "Builder.io makes Agent-Native Calendar and runs this site. Too many features in the table are still unknown, so its features aren’t graded yet. The one mod in the table is there because a published picture shows it, though we haven’t tried it. Agent-Native Calendar doesn’t have a user feedback grade. Neither app’s development is graded. Agent-Native Calendar gets an overall score only once every grade is in. What we say about Google Calendar’s features comes from Google’s help pages, and its user feedback comes from public posts on Hacker News and Bluesky.",
   original: "google-calendar",
   studies: {},
   stories: [
@@ -71,7 +71,7 @@ export const calendar: AppGuide = {
       kind: "images",
       id: "bookings",
       heading: "Do I need another app to let people book me?",
-      body: "Maybe not. A free personal Google account can make one booking page: you set your hours, share the link and people choose a time. **Some paid plans add the extras.** With those plans, you can check several calendars at once, so a dentist appointment on your personal one blocks a work call. They can also remind guests by email, and some take payment through Stripe. Agent-Native Calendar has a booking page too. It leaves out times already taken on your main calendar, and the booking appears there. It asks guests only for a name and email, and we found no way to take payment. Guests can cancel on their booking page. Tell them to keep it open or save its link, because we got no email with it. If you delete the event yourself, the booking isn’t canceled. Don’t send its links to clients.",
+      body: "Maybe not. A free personal Google account can make one booking page: you set your hours, share the link and people choose a time. **Some paid plans add the extras.** With those plans, you can check several calendars at once, so a dentist appointment on your personal one blocks a work call. They can also remind guests by email, and some take payment through Stripe. Agent-Native Calendar has a booking page too. It leaves out times already taken on your main calendar, and the booking appears there. It asks guests only for a name and email, and we found no way to take payment. Ask guests to save the link to their booking page so they can cancel. If you delete the event, the time opens up again. Tell them directly, because their page only says the link no longer works.",
       images: [
         {
           label: "Google Calendar, on a paid plan",
@@ -159,7 +159,7 @@ export const calendar: AppGuide = {
   ],
   method: [
     [
-      "We used the web version of Agent-Native Calendar on December 22, 2026, in one browser with one test account. We made the test booking ourselves. We haven’t tried the mods.",
+      "We used the web version of Agent-Native Calendar on December 22 and 23, 2026, with one test account. We made the bookings ourselves. We haven’t tried the mods.",
     ],
     [
       "Compatibility isn’t graded, because we haven’t tried opening calendar files in Agent-Native Calendar.",
