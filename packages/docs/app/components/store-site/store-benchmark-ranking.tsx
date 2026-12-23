@@ -374,7 +374,7 @@ function Row({
             className="relative z-10 inline-flex items-baseline gap-1.5 rounded py-1"
             panel={
               <p className={"m-0 text-sm " + muted}>
-                {waitingFor(r.missing, r.whyMissing)} {text.average}
+                {waitingFor(r.waiting, r.whyMissing)} {text.average}
               </p>
             }
           >

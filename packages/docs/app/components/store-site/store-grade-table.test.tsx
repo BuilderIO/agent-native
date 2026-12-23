@@ -25,6 +25,7 @@ import {
   missingGrades,
   originalValues,
   overallWeights,
+  type RankingRows,
   rankApps,
   rankingNote,
   unrankedNote,
@@ -214,7 +215,7 @@ it("shows a column once one of the alternatives has a grade in it", () => {
     "reports",
   );
   expect(original.overall).not.toBeNull();
-  const table = (change: Partial<typeof full>) =>
+  const table = (change: Partial<RankingRows[number]>) =>
     render(
       <GradeTable
         products={[

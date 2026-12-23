@@ -194,8 +194,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     [photo, "Adobe Photoshop"],
   ]) {
     expect(html).toContain('id="option-original"');
-    // oracle-change: Only a guide with timings has a Performance column.
-    expect(html?.includes(original + " · Performance")).toBe(html === photo);
+    // oracle-change: No guide has a speed grade yet, so none has a Performance column.
+    expect(html).not.toContain(original + " · Performance");
     // oracle-change: Photoshop’s reports have been rechecked, so it has a letter again.
     expect(html).toContain(original + " · User feedback · ");
     const panels = [...(html ?? "").matchAll(/href="#(reports-[^"]+)"/g)];

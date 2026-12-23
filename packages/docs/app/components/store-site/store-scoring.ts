@@ -1,11 +1,11 @@
-import type { benchmarkRows } from "../../lib/store-report.server";
+import type { guideScores } from "../../lib/store-report.server";
 import { guideData } from "./guides/comparisons";
 import type { FeedbackGap } from "./store-community-data";
 import { development } from "./store-development";
 import { display, letterGrade, setsTheStandard } from "./store-grade";
 import { countsTowardFeatures, type Status } from "./store-photo-report-data";
 
-export type RankingRows = ReturnType<typeof benchmarkRows>;
+export type RankingRows = ReturnType<typeof guideScores>["rows"];
 export type FileResult = {
   passed: number;
   total: number;
@@ -21,7 +21,7 @@ export type RankedApp = RankingRows[number] & {
   /** Its file test has started and could still move its score a long way. */
   testing?: boolean | undefined;
   /** Why a grade isn’t coming, by category. */
-  whyMissing?: Partial<Record<string, string>> | undefined;
+  whyMissing?: Partial<Record<string, string | undefined>> | undefined;
   compatibility?: FileResult | undefined;
 };
 export const benchmarkFields = [
@@ -38,12 +38,6 @@ const fieldWeights = [40, 20, 20, 10, 10];
  * their weights relative to each other.
  */
 export const notCounted: readonly string[] = ["Performance", "User feedback"];
-
-/**
- * Whether pages show a speed grade. They show the timings alone until the
- * tests meet the standard on the method page.
- */
-export const speedGrades: boolean = false;
 
 /** One weight per field, adding up to 100. A field that doesn’t count has none. */
 export type Weights = readonly (number | undefined)[];
@@ -156,7 +150,7 @@ function overallGrade(
   );
   const average = sum ? parts.reduce((a, b) => a + b, 0) : null;
   return {
-    missing,
+    waiting: missing,
     complete: missing.length === 0,
     parts,
     average,
@@ -211,7 +205,7 @@ export function rankApps(
     (row) =>
       row.testing &&
       !own.includes(row) &&
-      row.missing.includes("Compatibility"),
+      row.waiting.includes("Compatibility"),
   );
   const others = scored.filter(
     (row) => !own.includes(row) && !testing.includes(row),
@@ -397,7 +391,7 @@ const isUngraded = (names: readonly string[]) =>
 /** The grades a score “so far” is waiting for, or why one isn’t coming. */
 export function waitingFor(
   missing: readonly string[],
-  why: Partial<Record<string, string>> = {},
+  why: Partial<Record<string, string | undefined>> = {},
 ): string {
   const waiting = missing.filter((name) => !why[name]);
   return [
@@ -405,9 +399,7 @@ export function waitingFor(
       why[name] ? [`${name} isn’t graded. ${why[name]}`] : [],
     ),
     ...(waiting.length
-      ? [
-          capital(listed(lower(waiting))) + isUngraded(waiting),
-        ]
+      ? [capital(listed(lower(waiting))) + isUngraded(waiting)]
       : []),
   ].join(" ");
 }
