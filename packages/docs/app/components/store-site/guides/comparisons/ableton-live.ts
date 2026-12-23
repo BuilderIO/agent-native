@@ -69,7 +69,7 @@ export const abletonLive: GuideData = {
         sources: [
           "https://www.ableton.com/en/manual/midi-and-key-remote-control/",
           "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
-          "",
+          "https://github.com/helio-fm/helio-sequencer/blob/3.18/Docs/getting-started.md?plain=1#L270-L310",
         ],
       },
       {
@@ -110,7 +110,7 @@ export const abletonLive: GuideData = {
         id: "vst",
         name: "VST plug-ins",
         values: ["verified", "missing", "verified"],
-        note: "Helio hosts them on a computer, not a phone. A report that the Vital synth crashes Helio is still open. openDAW only runs WebCLAP plug-ins, which are made for the browser.",
+        note: "Helio hosts them on a computer, not a phone. One musician reported that the VST version of Vital crashed Helio. openDAW only runs WebCLAP plug-ins, which are made for the browser.",
         sources: [
           "https://www.ableton.com/en/live/compare-editions/",
           "https://opendaw.studio/manuals/community-webclaps",
@@ -250,7 +250,7 @@ export const abletonLive: GuideData = {
     ],
   ],
   takeaway:
-    "**Choose openDAW** if you make beats and arrangements with built-in sounds, teach music, or want something you can open in a browser on any computer.\n\n**Choose Helio** if you write melodies first and worry about production later.\n\n**Stay with Ableton Live** if you perform, record singers or instruments, or have years of sounds tied up in plug-ins. You pay for it once, and neither free app replaces those things today.",
+    "**Choose openDAW** if you make beats and arrangements with built-in sounds, teach music, or want something you can open in a browser on any computer.\n\n**Choose Helio** if you write melodies first and worry about production later.\n\n**Stay with Ableton Live** if you build a performance from the best parts of several takes.",
   method:
-    "Ableton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using openDAW and Helio, from their source code and from the makers’ own help pages. A feedback score needs 40 firsthand reports, and we’re still collecting them for openDAW and Helio. Bug trackers attract people with problems, so they’re quoted and never scored.\n\nPerformance has no grade because we haven’t timed the three apps on one Mac.",
+    "Ableton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using openDAW and Helio, from their source code and from the makers’ own help pages. A feedback score needs 40 firsthand reports, and we’re still collecting them for openDAW and Helio. Bug trackers attract people with problems, so they’re quoted and never scored.",
 };
