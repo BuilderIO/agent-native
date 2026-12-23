@@ -7,6 +7,12 @@ description: "CLI로 Git 변경 내역을 모드로 만들고 로컬에서 검�
 
 소스 모드는 다른 사람이 설치할 수 있도록 코드 변경 사항을 패키지로 묶은 것입니다. [`an-mod-publish` 스킬](/docs/skills/)을 사용하거나 이 예시를 로컬에서 따라 해 보세요.
 
+<Callout tone="warning">
+  `an-mod publish`는 확인을 요청하지 않고 즉시 새 브랜치를 GitHub에 푸시합니다.
+  공개 저장소에서는 누구나 해당 브랜치와 커밋에 기록된 Git 이름 및 이메일을 볼
+  수 있습니다. 먼저 `--dry-run`을 붙여 실행하세요.
+</Callout>
+
 ## 변경 사항 하나 추출하기 {#capture}
 
 [카탈로그에서 설치한 Excalidraw 사본](/docs/mod-cli-install/#source)에서 커밋하지 않은 변경 사항이 없는 상태로 시작하세요. `packages/excalidraw/locales/en.json`을 여세요. `exportImage` 값을 `Export image...`에서 `Export drawing as image...`로 바꾸고 저장하세요. 아직 커밋하지 마세요.
@@ -68,7 +74,7 @@ npx an-mod@latest add .agent-native/mods/clear-menu-label --dir ~/mod-test
 npx an-mod@latest open excalidraw --dir ~/mod-test --foreground
 ```
 
-왼쪽 위 메뉴를 열고 **Export drawing as image...** 항목을 찾으세요. **Ctrl+C**로 앱을 중지하세요. 모드를 제거하고 테스트용 사본을 다시 열어 **Export image...**가 다시 표시되는지 확인하세요.
+왼쪽 위 메뉴를 열고 **Export drawing as image...** 항목을 찾으세요. **Ctrl+C**로 앱을 중지하세요. 모드를 제거하고 테스트용 사본을 다시 열어 **Export image...** 가 다시 표시되는지 확인하세요.
 
 ```bash
 npx an-mod@latest remove clear-menu-label --repo excalidraw --dir ~/mod-test

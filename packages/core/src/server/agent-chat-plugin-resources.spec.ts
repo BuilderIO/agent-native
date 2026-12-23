@@ -56,6 +56,8 @@ const queueDrainHarness = vi.hoisted(() => ({
 const handlerHarness = vi.hoisted(() => ({
   options: [] as Array<{
     actions: Record<string, unknown>;
+    disableAutomaticContextPrefetch?: boolean;
+    initialToolNames?: string[];
     reasoningEffort?: string;
     systemPrompt: (event: unknown) => Promise<string>;
   }>,
@@ -3025,6 +3027,30 @@ describe("loadResourcesForPrompt", () => {
     expect(prompt).toContain("is not approval for shared writes");
   });
 
+  it("omits the compact memory note when automatic context prefetch is disabled", async () => {
+    const prompt = await loadResourcesForPrompt(
+      "user@example.test",
+      true,
+      undefined,
+      null,
+      {
+        runtimeToolHints: true,
+        disableAutomaticContextPrefetch: true,
+      },
+    );
+
+    expect(prompt).not.toContain("save-memory` writes personal memory");
+    expect(prompt).toContain("# Workspace Instructions");
+    expect(mocks.getRuntimeSkillsForUser).not.toHaveBeenCalled();
+    expect(mocks.discoverAgents).not.toHaveBeenCalled();
+    expect(
+      mocks.resourceGetByPath.mock.calls.map((call) => call[1]),
+    ).not.toContain("memory/MEMORY.md");
+    expect(mocks.resourceGetByPath.mock.calls.map((call) => call[1])).toContain(
+      "memory/INSTRUCTIONS.md",
+    );
+  });
+
   it("fails the prompt build when Lab-gated skill state cannot be read", async () => {
     const failure = new Error("Labs settings unavailable");
     mocks.getRuntimeSkillsForUser.mockRejectedValueOnce(failure);
@@ -3697,7 +3723,14 @@ describe("compact skills summary and the request registry", () => {
     frameworkTools: AgentChatPluginOptions["frameworkTools"],
     pluginOptions: Pick<
       AgentChatPluginOptions,
-      "validateDataWidget" | "reasoningEffort"
+      | "validateDataWidget"
+      | "reasoningEffort"
+      | "actions"
+      | "lazyContext"
+      | "disableAutomaticContextPrefetch"
+      | "initialToolNames"
+      | "leanPrompt"
+      | "systemPrompt"
     > = {},
   ) {
     createAgentChatPlugin({
@@ -3745,6 +3778,80 @@ describe("compact skills summary and the request registry", () => {
     // The lean prompt omits the compact framework prompt, so it carries the
     // batching rule itself.
     expect(systemPrompt).toContain("emit them in the same step");
+  });
+
+  it.each([
+    {
+      lazyContext: true,
+      disableAutomaticContextPrefetch: true,
+      deferred: false,
+    },
+    {
+      lazyContext: false,
+      disableAutomaticContextPrefetch: true,
+      deferred: true,
+    },
+    {
+      lazyContext: true,
+      disableAutomaticContextPrefetch: false,
+      deferred: true,
+    },
+  ])(
+    "limits widget hints to permitted starter tools for lazy=$lazyContext opt-out=$disableAutomaticContextPrefetch",
+    async ({ lazyContext, disableAutomaticContextPrefetch, deferred }) => {
+      const widget = (renderer: string) => ({
+        tool: {
+          description: "Render a chart",
+          parameters: { type: "object" as const, properties: {} },
+        },
+        chatUI: { renderer },
+        run: async () => ({}),
+      });
+      const { handler } = await mountLeanHandler("minimal", {
+        leanPrompt: false,
+        lazyContext,
+        disableAutomaticContextPrefetch,
+        initialToolNames: ["starter-chart", "hidden-chart"],
+        actions: () => ({
+          "starter-chart": widget("starter-widget"),
+          "deferred-chart": widget("deferred-widget"),
+          "hidden-chart": widget("hidden-widget"),
+        }),
+      });
+      const prompt = await runWithRequestContext(
+        {
+          userEmail: "user@example.test",
+          orgScope: "personal",
+          run: { allowedActionNames: ["starter-chart", "deferred-chart"] },
+        },
+        () =>
+          handler.systemPrompt(
+            new H3Event(new Request("https://app.example.test/chat")),
+          ),
+      );
+      expect(prompt).toContain("starter-widget");
+      expect(prompt.includes("deferred-widget")).toBe(deferred);
+      expect(prompt).not.toContain("hidden-widget");
+      expect(handler.actions).toHaveProperty("deferred-chart");
+    },
+  );
+
+  it("forwards the context opt-out and keeps starter tools on the standard prompt path", async () => {
+    const { handler, systemPrompt } = await mountLeanHandler(
+      { preset: "minimal", docs: true },
+      {
+        disableAutomaticContextPrefetch: true,
+        initialToolNames: ["starter-action"],
+        leanPrompt: false,
+        systemPrompt: "App-owned system prompt",
+      },
+    );
+
+    expect(handler.disableAutomaticContextPrefetch).toBe(true);
+    expect(handler.initialToolNames).toContain("starter-action");
+    expect(handler.actions).toHaveProperty("tool-search");
+    expect(systemPrompt).toContain("App-owned system prompt");
+    expect(systemPrompt).not.toContain("save-memory` writes personal memory");
   });
 
   it("forwards the widget validator and configured reasoning effort to the runtime handler", async () => {

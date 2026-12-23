@@ -11,8 +11,10 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { ToolkitProvider } from "../../../provider.js";
 import { ToolCallDisplay } from "../../chat/chat/tool-call-display.js";
 import {
+  ApprovalCard,
   approvalOptionDecision,
   approvalRequestKind,
 } from "./approval-card.js";
@@ -453,5 +455,44 @@ describe("approvalRequestKind", () => {
     expect(approvalRequestKind({ kind: "input", input: { id: "name" } })).toBe(
       "input",
     );
+  });
+});
+
+describe("ApprovalCard menu", () => {
+  it("draws Approve and its arrow with the app's own button", async () => {
+    await act(async () =>
+      root.render(
+        <ToolkitProvider
+          components={{
+            Button: ({ variant, size, ...props }) => (
+              <button {...props} data-app-button={`${variant} ${size}`} />
+            ),
+          }}
+        >
+          <ApprovalCard
+            title="Refund the order?"
+            status="Approval needed"
+            actions={[
+              {
+                id: "approve",
+                label: "Approve",
+                intent: "primary",
+                onPress: vi.fn(),
+              },
+            ]}
+            menu={{
+              label: "More ways to approve",
+              items: [{ id: "always", label: "Always allow" }],
+              onAction: vi.fn(),
+            }}
+          />
+        </ToolkitProvider>,
+      ),
+    );
+
+    const look = (selector: string) =>
+      container.querySelector(selector)?.getAttribute("data-app-button");
+    expect(look('[data-approval-action="approve"]')).toBe("default default");
+    expect(look('[aria-label="More ways to approve"]')).toBe("default default");
   });
 });

@@ -4519,6 +4519,28 @@ describe("buildUserContentWithAttachments", () => {
     expect(initialTools).not.toContain("ordinary-rare-tool");
   });
 
+  it("keeps prompt-advertised memory and documentation tools alongside app starters", () => {
+    const tools = actionsToEngineTools(
+      attachToolSearch({
+        starter: actionEntry({ readOnly: true }),
+        resources: actionEntry({ readOnly: true }),
+        "save-memory": actionEntry({ readOnly: true }),
+        "docs-search": actionEntry({ readOnly: true }),
+        "rare-tool": actionEntry({ readOnly: true }),
+      }),
+    );
+
+    expect(
+      filterInitialEngineTools(tools, ["starter"]).map((tool) => tool.name),
+    ).toEqual([
+      "starter",
+      "resources",
+      "save-memory",
+      "docs-search",
+      "tool-search",
+    ]);
+  });
+
   it("adds universal discovery tools to a configured starter list", () => {
     const tools = actionsToEngineTools(
       attachToolSearch({
@@ -14008,9 +14030,7 @@ describe("runAgentLoop", () => {
       },
     });
     const allTools = actionsToEngineTools(actions);
-    const initialTools = allTools.filter((tool) =>
-      ["starter", "tool-search"].includes(tool.name),
-    );
+    const initialTools = filterInitialEngineTools(allTools, ["starter"]);
     const seenTools: string[][] = [];
     let streamCalls = 0;
 

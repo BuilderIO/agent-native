@@ -1,4 +1,15 @@
+const mockViewerCopy = vi.hoisted(() => vi.fn());
+vi.mock("../server/lib/viewer-copy.js", () => ({
+  resolveViewerCopy: mockViewerCopy,
+}));
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+beforeEach(() => {
+  vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 const { MockForbiddenError } = vi.hoisted(() => {
   class MockForbiddenError extends Error {}
@@ -396,6 +407,43 @@ describe("get-recording-player-data view count", () => {
     mockPlayerQuery.build = null;
   });
 
+  it.each(["viewer", "editor", "owner"])(
+    "uses the correct playback timeline for a signed-in %s",
+    async (role) => {
+      const editsJson = JSON.stringify({
+        viewerCopyId: "active",
+        trims: [{ startMs: 1000, endMs: 2000, excluded: true }],
+      });
+      mockViewerCopy.mockResolvedValue({
+        state: "ready",
+        video: "https://cdn.example.com/kept.mp4",
+        revision: "new",
+      });
+      mockShareLimit.mockResolvedValue([{ id: "share-1" }]);
+      mockResolveAccess.mockResolvedValue({
+        role,
+        resource: {
+          id: "rec-1",
+          visibility: "public",
+          ownerEmail: "owner@example.com",
+          status: "ready",
+          videoUrl: "/api/video/rec-1",
+          durationMs: 3000,
+          mediaUpdatedAt: "source-version",
+          editsJson,
+        },
+      });
+      const result = await action.run({ recordingId: "rec-1" });
+      expect(result.recording.durationMs).toBe(role === "viewer" ? 2000 : 3000);
+      expect(result.recording.mediaUpdatedAt).toBe(
+        role === "viewer" ? "new" : "source-version",
+      );
+      expect(result.recording.editsJson).toBe(
+        role === "viewer" ? "{}" : editsJson,
+      );
+      expect(JSON.stringify(result)).not.toContain("kept.mp4");
+    },
+  );
   it("returns the counted-view total for the recording", async () => {
     mockCountRecordingViews.mockResolvedValue(9);
 
@@ -484,6 +532,7 @@ describe("get-recording-player-data view count", () => {
         password: null,
         expiresAt: null,
         imageUrl: "https://cdn.example.com/burned.png",
+        mediaUpdatedAt: "burned-version",
         editsJson: JSON.stringify({
           burnInProgress: {
             staleUrls: ["https://cdn.example.com/original.png"],
@@ -503,6 +552,7 @@ describe("get-recording-player-data view count", () => {
 
     const result = await action.run({ recordingId: "rec-1" });
 
+    expect(result.recording.mediaUpdatedAt).toBe("burned-version");
     expect(JSON.stringify(result)).not.toContain("original.png");
   });
 

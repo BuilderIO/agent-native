@@ -7,6 +7,12 @@ description: "CLI किसी Git डिफ़ को मॉड में ब�
 
 सोर्स मॉड कोड में किए बदलाव को ऐसे पैकेज में रखता है जिसे दूसरे लोग इंस्टॉल कर सकें। आप [`an-mod-publish` स्किल](/docs/skills/) इस्तेमाल कर सकते हैं या यह उदाहरण स्थानीय तौर पर आज़मा सकते हैं।
 
+<Callout tone="warning">
+  `an-mod publish` बिना पूछे तुरंत GitHub पर नई ब्रांच पुश करता है। सार्वजनिक
+  रिपॉज़िटरी में कोई भी ब्रांच और उसके कमिट में दर्ज Git नाम और ईमेल देख सकता
+  है। पहले इसे `--dry-run` के साथ चलाएँ।
+</Callout>
+
 ## एक बदलाव दर्ज करें {#capture}
 
 [कैटलॉग से ली गई Excalidraw की प्रति](/docs/mod-cli-install/#source) में साफ़ चेकआउट से शुरुआत करें। `packages/excalidraw/locales/en.json` खोलें। `exportImage` का मान `Export image...` से बदलकर `Export drawing as image...` करें और फ़ाइल सहेजें। बदलाव अभी कमिट न करें।

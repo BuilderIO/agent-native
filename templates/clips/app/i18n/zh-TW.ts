@@ -480,6 +480,12 @@ const messages = {
       "此剪輯的編輯者可以查看觀看次數、完成率與觀看者詳細資料。",
   },
   sharePage: {
+    preparingCopy: "正在準備影片",
+    preparingCopyMessage: "影片準備就緒後就會開始播放。",
+    failedCopy: "這部影片目前無法播放",
+    failedCopyMessage: "擁有者可以再試一次。",
+    preparingForViewers: "正在為觀眾準備裁剪後的影片…",
+    failedForViewers: "無法為觀眾準備裁剪後的影片。",
     agentReadableContext: "代理可讀的剪輯脈絡",
     agentInstructions:
       "先開啟 agentContextUrl。使用 apis.transcript 閱讀完整逐字稿，並將 recommendedFrames[].url（或帶有 atMs 的 apis.frame.urlTemplate）當作圖片擷取。請原樣保留 id 和 agent_access。發生錯誤時，請檢查 JSON 中的 failureKind、error 和 nextStep。如果 failureKind=access，請說明此連結無法授予存取權；私人剪輯請讓擁有者在 Clips 分享選單中選擇 {{shareWithAgents}} 並傳送產生的連結。如果逐字稿可用但 failureKind=media，請說明無法取得儲存的媒體，換連結也無法解決。如果 failureKind=processing，請遵循 nextStep；這不代表剪輯缺失或連結無效。如果 failureKind=expired，請讓擁有者在分享選單延長或取消剪輯的到期時間並儲存，接著選擇 {{shareWithAgents}} 並傳送新連結。",

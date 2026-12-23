@@ -111,6 +111,7 @@
   "univer/univer-unpivot-columns": "5fa324362da7b46221e82048444d36c5b638050ed8d4a06c202d6b4ff2a91ac2",
   "vectorcraft/vectorcraft-compare-gaps": "1e1a11194d72a7cc3d1e987428070a9b08528f9910859607ed7e66497de46e8b",
   "vectorcraft/vectorcraft-flag-fractional-edges": "659e4ffb5ab9174a04c825cfb4aba5ad28b6db6d5e13894f5c5f90e60d14d0ed",
+  "vscode/vscode-live-component": "b6f2c270f75e87e605011e7e83cd0a2530fff61cacfb8c9ce2be62f20d8b05aa",
   "wordcraft/wordcraft-check-acronyms": "8985f3129e037a158912629de78b16baf974a77c0699b2ca52c81367651b0f08",
   "wordcraft/wordcraft-find-repeats": "a5b30411ec9fafd2c70c23798fcfac1b557c64198802482981322e72ec135ff4"
 }

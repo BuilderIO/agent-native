@@ -30,6 +30,7 @@ import {
 import { getOverviewScreenFileIds } from "../shared/design-files.js";
 import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
 import { assertDesignHtmlWellFormed } from "../shared/html-integrity.js";
+import { VARIANT_PICK_RETRY } from "../shared/mutation-turn.js";
 import { widthToPrefix } from "../shared/responsive-classes.js";
 import {
   getResponsiveBreakpointWidths,
@@ -95,17 +96,22 @@ function designDeepLink(designId: string): string {
   });
 }
 
+const VARIANT_CHOICE_INSTRUCTIONS =
+  "Use the inline picker if it is visible. Otherwise, share the overview link " +
+  "and screen names in your reply and ask the user to choose one by name. " +
+  "End this turn without editing or deleting any screens. Only after an explicit choice, ";
+
 const FALLBACK_INSTRUCTIONS =
-  "The generated directions have been saved as normal screens on the Design " +
-  "overview board. The chat shows one button per screen. Ask the user to pick " +
-  "a screen by name if the inline buttons are not available; after they pick, " +
+  "The directions are saved on the Design overview board. " +
+  VARIANT_CHOICE_INSTRUCTIONS +
   "delete each other variant screen at most once, call get-design-snapshot with fileId for " +
   "the kept screen once, then call edit-design on that same fileId in a bounded pass. " +
   'Use mode "replace-file" to replace the representative direction screen with ' +
   "the actual requested product UI; make the result complete but compact and " +
   "prefer visible controls/affordances over exhaustive content if the request is large. " +
   "Do not leave a direction board, summary card, or variant brief as the final result. " +
-  "Do not call generate-design after a variant pick.";
+  "Do not call generate-design after a variant pick. " +
+  VARIANT_PICK_RETRY;
 
 const VARIANT_PICK_SUBMIT_MESSAGE =
   "Use this design direction. Keep the selected screen, clean up each other " +
@@ -119,7 +125,8 @@ const VARIANT_PICK_SUBMIT_MESSAGE =
   "If a cleanup action reports a screen was " +
   "already missing, continue. Use the exact file ids and tool instructions in " +
   "the selected answer below. Do not repeat cleanup/read cycles, do not create " +
-  "a new index.html, and stop after the first successful screen update.";
+  "a new index.html, and stop after the first successful screen update. " +
+  "Follow the selected answer’s retry exception only if the first update was explicitly rejected without saving any changes.";
 
 const variantSchema = z.object({
   id: z.string().min(1).describe("Stable variant id, e.g. 'minimal-focus'"),
@@ -800,7 +807,7 @@ export default defineAction({
   allowsAgentNavigation: true,
   description:
     "Present generated design directions as normal screens on the Design " +
-    "overview board and ask the user to choose one with inline chat buttons. " +
+    "overview board and ask the user to choose one using the inline picker or by name. " +
     "Provide 2-5 variants (3 is the sweet spot). Use this for design " +
     "exploration before follow-up refinement. After the user's choice, keep " +
     "the chosen screen, delete the other generated variant screens, and " +
@@ -1220,7 +1227,8 @@ export default defineAction({
               value:
                 `Keep "${screen.label}" (${screen.filename}, file id ${screen.id}) ` +
                 `from variant set ${variantSetId}. Delete each other variant screen at most once: ${otherScreens}. If delete-file says a screen is already missing, continue. ` +
-                `Then call get-design-snapshot exactly once with designId ${designId} and fileId ${screen.id} (filename ${screen.filename}), then call edit-design with fileId ${screen.id} on that same kept file in a bounded single-file pass. Use mode "replace-file" to replace the representative direction screen with a complete but compact requested app/product UI in the chosen visual style. Prioritize the primary workflow; if the full feature list is too large for one reliable edit, render secondary details as visible controls, states, or affordances instead of expanding the action input. The final saved screen must be the actual usable UI requested by the user, not a direction board, variant brief, summary card, or description of the direction. Expand the kept direction into that, not into a generic version of it. Do not call generate-design after this variant pick, do not repeat delete/snapshot cycles, do not create index.html, and do not resend a huge payload. Stop after the first successful edit-design save.`,
+                `Then call get-design-snapshot exactly once with designId ${designId} and fileId ${screen.id} (filename ${screen.filename}), then call edit-design with fileId ${screen.id} on that same kept file in a bounded single-file pass. Use mode "replace-file" to replace the representative direction screen with a complete but compact requested app/product UI in the chosen visual style. Prioritize the primary workflow; if the full feature list is too large for one reliable edit, render secondary details as visible controls, states, or affordances instead of expanding the action input. The final saved screen must be the actual usable UI requested by the user, not a direction board, variant brief, summary card, or description of the direction. Expand the kept direction into that, not into a generic version of it. Do not call generate-design after this variant pick, do not repeat delete/snapshot cycles, do not create index.html, and do not resend a huge payload. ` +
+                VARIANT_PICK_RETRY,
             };
           }),
         },
@@ -1263,7 +1271,9 @@ export default defineAction({
         : {}),
       fallbackInstructions: FALLBACK_INSTRUCTIONS,
       nextRequiredAction:
-        'Wait for the user to pick a screen in chat. Then delete each unchosen variant screen with delete-file at most once, call get-design-snapshot exactly once with fileId for the chosen screen, and call edit-design with that same fileId in a bounded pass. Use mode "replace-file" to replace the representative direction screen with a complete but compact requested app/product UI in the chosen visual style. Prioritize the primary workflow and render secondary details as visible controls, states, or affordances if the full feature list is too large for one reliable edit. Do not leave a direction board, variant brief, or summary card as the final result. Do not repeat delete/snapshot cycles. Do not call generate-design after a variant pick. Stop after the first successful edit-design save.',
+        VARIANT_CHOICE_INSTRUCTIONS +
+        'delete each unchosen variant screen with delete-file at most once, call get-design-snapshot exactly once with fileId for the chosen screen, and call edit-design with that same fileId in a bounded pass. Use mode "replace-file" to replace the representative direction screen with a complete but compact requested app/product UI in the chosen visual style. Prioritize the primary workflow and render secondary details as visible controls, states, or affordances if the full feature list is too large for one reliable edit. Do not leave a direction board, variant brief, or summary card as the final result. Do not repeat delete/snapshot cycles. Do not call generate-design after a variant pick. ' +
+        VARIANT_PICK_RETRY,
     };
   }),
   link: ({ result }) => {

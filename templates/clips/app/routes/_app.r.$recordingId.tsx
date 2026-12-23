@@ -537,6 +537,40 @@ export function meta() {
 }
 
 type SidePanel = "transcript" | "comments" | "debug" | "settings" | "agent";
+
+/** Search params after dropping the legacy agent-sidebar param, or null when
+ * the URL needs no rewrite. The Desktop host has no local Agent panel, so it
+ * never keeps or produces `panel=agent`. */
+export function normalizeAgentPanelParams(
+  params: URLSearchParams,
+  desktopHostChat: boolean,
+): URLSearchParams | null {
+  const legacyAgentSidebar = params.get(AGENT_SIDEBAR_QUERY_PARAM);
+  const hostAgentPanel = desktopHostChat && params.get("panel") === "agent";
+  if (legacyAgentSidebar === null && !hostAgentPanel) return null;
+  const next = new URLSearchParams(params);
+  next.delete(AGENT_SIDEBAR_QUERY_PARAM);
+  if (desktopHostChat) {
+    if (hostAgentPanel) next.delete("panel");
+  } else if (
+    !next.has("panel") &&
+    legacyAgentSidebar === AGENT_SIDEBAR_QUERY_VALUE_OPEN
+  ) {
+    next.set("panel", "agent");
+  }
+  return next;
+}
+
+/** Search params with edit mode turned off, or null when it is already off. */
+export function paramsWithoutEditor(
+  params: URLSearchParams,
+): URLSearchParams | null {
+  if (!params.has("edit")) return null;
+  const next = new URLSearchParams(params);
+  next.delete("edit");
+  return next;
+}
+
 type ToolbarPanel = Exclude<SidePanel, "comments">;
 
 const WORKFLOW_MENU_ITEMS: Array<{
@@ -796,8 +830,11 @@ export default function RecordingPage() {
   const agentPanelContentRef = useRef<HTMLDivElement | null>(null);
   const focusAgentComposerRef = useRef(false);
   const selectionHandoffRevisionRef = useRef(0);
+  const cancelComposerFocusRef = useRef<(() => void) | null>(null);
   const focusAgentComposer = useCallback(() => {
+    cancelComposerFocusRef.current?.();
     const focus = (attempt = 0) => {
+      cancelComposerFocusRef.current = null;
       const composer = agentPanelContentRef.current?.querySelector<HTMLElement>(
         ".ProseMirror, textarea",
       );
@@ -809,9 +846,13 @@ export default function RecordingPage() {
         composer.focus();
         return;
       }
-      if (attempt < 40) window.setTimeout(() => focus(attempt + 1), 50);
+      if (attempt < 40) {
+        const timer = window.setTimeout(() => focus(attempt + 1), 50);
+        cancelComposerFocusRef.current = () => window.clearTimeout(timer);
+      }
     };
-    requestAnimationFrame(() => focus());
+    const frame = requestAnimationFrame(() => focus());
+    cancelComposerFocusRef.current = () => cancelAnimationFrame(frame);
   }, []);
 
   const [panel, setPanel] = useState<SidePanel | null>("comments");
@@ -821,6 +862,7 @@ export default function RecordingPage() {
   useEffect(
     () => () => {
       selectionHandoffRevisionRef.current += 1;
+      cancelComposerFocusRef.current?.();
     },
     [],
   );
@@ -933,7 +975,14 @@ export default function RecordingPage() {
   ]);
   const openAgentPanel = useCallback(
     (options?: { leaveEditor?: boolean }) => {
-      if (desktopChat) return;
+      if (desktopChat) {
+        // The Agent panel is the host's, but leaving the editor still applies.
+        const nextParams = options?.leaveEditor
+          ? paramsWithoutEditor(searchParams)
+          : null;
+        if (nextParams) setSearchParams(nextParams, { replace: true });
+        return;
+      }
       if (recordingId) {
         trackEvent("builtin_agent_used", {
           app_name: "clips",
@@ -946,7 +995,7 @@ export default function RecordingPage() {
       }
       openSidePanel("agent", options);
     },
-    [desktopChat, openSidePanel, recordingId],
+    [desktopChat, openSidePanel, recordingId, searchParams, setSearchParams],
   );
   const transcriptKickedRef = useRef<string | null>(null);
   const [processingTimeout, setProcessingTimeout] = useState(false);
@@ -1035,6 +1084,8 @@ export default function RecordingPage() {
       refetchInterval: (q) => {
         const data = q.state.data as any;
         const rec = data?.recording;
+        if (rec?.viewerCopy === "preparing") return 3000;
+        if (rec?.viewerMessage) return false;
         if (!rec) return false;
         // Poll while the recording is still being assembled / transcoded so
         // the page auto-upgrades from "Processing" to the real player the
@@ -1409,7 +1460,8 @@ export default function RecordingPage() {
       (!canEdit && panel === "settings") ||
       (!browserDiagnostics && panel === "debug") ||
       (recording && !canReadComments && panel === "comments") ||
-      (isImage && panel === "transcript")
+      (isImage && panel === "transcript") ||
+      (desktopChat && panel === "agent")
     ) {
       setPanel(defaultPanel);
     }
@@ -1418,24 +1470,15 @@ export default function RecordingPage() {
     canEdit,
     canReadComments,
     defaultPanel,
+    desktopChat,
     isImage,
     panel,
     recording,
   ]);
 
   useEffect(() => {
-    const legacyAgentSidebar = searchParams.get(AGENT_SIDEBAR_QUERY_PARAM);
-    if (legacyAgentSidebar !== null) {
-      const nextParams = new URLSearchParams(searchParams);
-      nextParams.delete(AGENT_SIDEBAR_QUERY_PARAM);
-      if (
-        !nextParams.has("panel") &&
-        legacyAgentSidebar === AGENT_SIDEBAR_QUERY_VALUE_OPEN
-      ) {
-        nextParams.set("panel", "agent");
-      }
-      setSearchParams(nextParams, { replace: true });
-    }
+    const nextParams = normalizeAgentPanelParams(searchParams, desktopChat);
+    if (nextParams) setSearchParams(nextParams, { replace: true });
 
     if (panelParam === "agent") {
       setPanel(desktopChat ? defaultPanel : "agent");
@@ -1463,6 +1506,7 @@ export default function RecordingPage() {
   }, [
     browserDiagnostics,
     canEdit,
+    defaultPanel,
     desktopChat,
     isCompactLayout,
     panelParam,
@@ -2595,6 +2639,15 @@ export default function RecordingPage() {
       } as any);
     }
   };
+  const retryViewerCopy = useActionMutation<
+    { state: string },
+    { recordingId: string }
+  >("retry-viewer-copy", {
+    onSuccess: () => {
+      void playerDataQ.refetch();
+    },
+    onError: handleBackgroundAiError,
+  });
   const addReaction = useActionMutation("react-to-recording" as any);
   const aiRequestBusy =
     regenerateTitle.isPending ||
@@ -2828,6 +2881,26 @@ export default function RecordingPage() {
             {t("libraryGrid.retry")}
           </Button>
         </EmptyContent>
+      </Empty>
+    );
+  }
+
+  if (recording?.viewerMessage) {
+    const preparing = recording.viewerCopy === "preparing";
+    return (
+      <Empty className="min-h-[calc(100dvh-3.5rem)] rounded-none border-0">
+        <EmptyHeader>
+          <EmptyTitle>
+            {t(preparing ? "sharePage.preparingCopy" : "sharePage.failedCopy")}
+          </EmptyTitle>
+          <EmptyDescription>
+            {t(
+              preparing
+                ? "sharePage.preparingCopyMessage"
+                : "sharePage.failedCopyMessage",
+            )}
+          </EmptyDescription>
+        </EmptyHeader>
       </Empty>
     );
   }
@@ -3702,6 +3775,34 @@ export default function RecordingPage() {
                 data-clips-scroll-content
                 className="mx-auto flex min-h-0 w-full flex-1 flex-col gap-0 sm:gap-4 lg:max-w-[min(100%,1600px,calc(177.778dvh-35.556rem))]"
               >
+                {canEdit &&
+                  (recording.viewerCopy === "preparing" ||
+                    recording.viewerCopy === "failed") && (
+                    <div
+                      role="status"
+                      className="flex items-center gap-2 text-sm text-muted-foreground"
+                    >
+                      {recording.viewerCopy === "preparing" ? (
+                        t("sharePage.preparingForViewers")
+                      ) : (
+                        <>
+                          {t("sharePage.failedForViewers")}
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            disabled={retryViewerCopy.isPending}
+                            onClick={() =>
+                              retryViewerCopy.mutate({
+                                recordingId: recording.id,
+                              })
+                            }
+                          >
+                            {t("agentChat.common.retry")}
+                          </Button>
+                        </>
+                      )}
+                    </div>
+                  )}
                 <div className="flex w-full shrink-0 justify-center">
                   {/* Let the viewer grow on wide displays without pushing the
                     discussion below the first scrollable viewport. The comments
