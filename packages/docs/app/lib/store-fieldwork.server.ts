@@ -2240,7 +2240,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "We timed each shortcut until the target line appeared in a window capture and checked it again at least 300 ms later. Six of 20 pairs passed our checks for disk activity, memory paging and CPU load.",
       method:
-        "December 20, 2026 · M2 Pro · Cursor 3.13.13 and Zed 0.174.6. To run a similar test, make a JavaScript file with 20,002 lines: a comment, 20,000 constant declarations and a second comment, with no line break at the end. Open a copy in each editor with the network off. Run Cursor without extensions or updates, and Zed without language servers. Our windows measured 1,280 × 800 points in Cursor and 1,024 × 701 in Zed. Press Command–Down Arrow to reach the last line and Command–Up Arrow to return. We timed from the key press to the first window capture that showed the line, so capture time is included. Change which editor goes first each round. We ran both editors inside a macOS sandbox. Cursor’s own Chromium sandbox couldn’t start there, so we turned it off. We did not test completions or AI edits.",
+        "December 20, 2026 · M2 Pro · Cursor 3.13.13 and Zed 0.174.6. Both ran offline in a macOS sandbox. Cursor ran without extensions, updates or its inner Chromium sandbox. Zed had no language servers. The windows measured 1,280 × 800 and 1,024 × 701 points respectively. Capture time is included. We did not test completions or AI edits.",
       source: "dev/README.md#offline-file-navigation",
       runs: [
         {
@@ -2587,7 +2587,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 20, 2026 · Shared M4 Max · Chromium 159. We alternated which editor went first across six pairs. Import included file selection and each editor’s confirmation step. We then pasted the same expanded DBML. Timers ended after the expected diagram appeared plus two animation frames. The earlier December 19 tasks used different inputs and are shown separately.",
       scope:
-        "We ran six pairs in the hosted web editors on the same Mac. Import includes validation and confirmation. Both drew the expanded schema in about 0.56 seconds. We checked the diagram every 10 milliseconds, and the difference was smaller than that. We didn’t time the installed Store package. These grades don’t count toward Overall for now.",
+        "We ran six pairs in the hosted web editors on the same Mac. Import includes validation and confirmation. Both drew the expanded schema in about 0.56 seconds. We checked the diagram every 10 milliseconds, and the difference was smaller than that. We didn’t time the installed Store package. Speed isn’t graded yet, because we grade it on at least three jobs and timed two.",
       source: "db/README.md#matched-schema-workflows",
       runs: [
         {
@@ -8531,15 +8531,12 @@ export function storeFieldwork(locale: string, slug?: string) {
   if (own) {
     const recorded = own.recordedTimings && recordedFieldwork(slug)?.trial;
     // The guide has its own pictures, so the recorded ones stay out of its galleries.
-    const timings = recorded && { ...recorded, images: [] };
-    const graded = own.recordedTimings === "graded";
-    const trial = own.trial ?? (graded ? timings : undefined);
-    const extras =
-      own.additionalTrials ?? (timings && !graded ? [timings] : undefined);
+    const trial =
+      own.trial ?? (recorded && { ...recorded, images: [], unranked: true });
     return {
       grid: own.grid,
       ...(trial && { trial }),
-      ...(extras && { additionalTrials: extras }),
+      ...(own.additionalTrials && { additionalTrials: own.additionalTrials }),
       feedback: own.feedback.map(ownReports),
     };
   }
