@@ -133,14 +133,14 @@ it("counts only the apps with a score at the chosen weights", () => {
     fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
       target: { value: "100" },
     });
-  // oracle-change: LibreCAD, QCAD Community, ArmorPaint and Material Maker now have scores.
-  expect(text()).toContain("Showing 12 of 64 ranked apps");
+  // oracle-change: LibreCAD, QCAD Community, ArmorPaint, Material Maker and Zettlr now have scores.
+  expect(text()).toContain("Showing 12 of 65 ranked apps");
   compatibility();
   const scored = chart(view).length;
   expect(scored).toBeLessThan(12);
-  // oracle-change: The same four apps.
+  // oracle-change: The same five apps.
   expect(text()).toContain(
-    `${scored} of 64 apps have a score with these weights.`,
+    `${scored} of 65 apps have a score with these weights.`,
   );
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
@@ -172,7 +172,8 @@ it("shows only the grades that count for an app on hold", () => {
     rows.some(({ testing, feedback }) => testing && feedback !== null),
   ).toBe(true);
   const { testing } = rankApps(rows.map(guideScore));
-  expect(testing.length).toBe(4);
+  // oracle-change: The Zettlr file test is finished.
+  expect(testing.length).toBe(3);
   for (const { values } of testing)
     expect([values[1], values[2], values[4]]).toEqual([null, null, null]);
 });
