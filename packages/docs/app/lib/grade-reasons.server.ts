@@ -671,6 +671,11 @@ export const gradeReasons: Partial<
   },
   "alternatives/figma": {
     "Agent-Native Design": {
+      Compatibility: {
+        sentence:
+          "We haven't tested Figma designs in the edition of Agent-Native Design that Get installs.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We don't have a fair way to time opening the same editable layers and exporting matching images across these apps.",
@@ -683,6 +688,11 @@ export const gradeReasons: Partial<
       },
     },
     FigCraft: {
+      Compatibility: {
+        sentence:
+          "We couldn’t sign in to Figma with our test account, so we couldn’t test how Figma designs hold up in FigCraft.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "FigCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -707,6 +717,11 @@ export const gradeReasons: Partial<
       },
     },
     OpenPencil: {
+      Compatibility: {
+        sentence:
+          "We couldn’t sign in to Figma with our test account, so we couldn’t test how Figma designs hold up in OpenPencil.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "We don't have a fair way to time opening the same editable layers and exporting matching images across these apps.",
@@ -2657,6 +2672,11 @@ export const gradeReasons: Partial<
   },
   "reviews/figcraft": {
     FigCraft: {
+      Compatibility: {
+        sentence:
+          "We couldn’t sign in to Figma with our test account, so we couldn’t test how Figma designs hold up in FigCraft.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "FigCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -3447,6 +3467,11 @@ export const gradeReasons: Partial<
       },
     },
     OpenPencil: {
+      Compatibility: {
+        sentence:
+          "We couldn’t sign in to Figma with our test account, so we couldn’t test how Figma designs hold up in OpenPencil.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "We don't have a fair way to time opening the same editable layers and exporting matching images across these apps.",
