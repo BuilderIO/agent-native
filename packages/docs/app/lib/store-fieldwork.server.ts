@@ -2586,7 +2586,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 20, 2026 · Shared M4 Max · Chromium 159. We alternated which editor went first across six pairs. Import included file selection and each editor’s confirmation step. We then pasted the same expanded DBML. Timers ended after the expected diagram appeared plus two animation frames. The earlier December 19 tasks used different inputs and are shown separately.",
       scope:
-        "We ran six pairs in the hosted web editors on the same Mac. Import includes validation and confirmation. Both drew the expanded schema in about 0.56 seconds. We checked the diagram every 10 milliseconds, and the difference was smaller than that. We didn’t time the installed Store package. Speed isn’t graded yet, because we grade it on at least three jobs and timed two.",
+        "We ran six pairs in the hosted web editors on the same Mac. Import includes validation and confirmation. Both drew the expanded schema in about 0.56 seconds. We checked the diagram every 10 milliseconds, and the difference was smaller than that. We didn’t time the installed Store package. Speed isn’t graded, because a grade takes at least three jobs and we timed two.",
       source: "db/README.md#matched-schema-workflows",
       runs: [
         {

@@ -82,13 +82,13 @@ export function matchedTasks(names: readonly string[], trial: Trial) {
   });
 }
 
-/** Every task that counts toward a grade, with the apps that ran it. */
+/** Every task that counts toward a grade, once each, with the apps that ran it. */
 export function gradedTasks(
   names: readonly string[],
   trial: Trial,
   extras: readonly Trial[] = [],
 ) {
-  return [
+  const rows = [
     ...matchedTasks(names, trial).map((row) => ({ ...row, names })),
     ...extras
       .filter((extra) => extra.graded)
@@ -102,9 +102,11 @@ export function gradedTasks(
         }));
       }),
   ];
+  const tasks = rows.map(({ task }) => task.trim());
+  return rows.filter((row, i) => tasks.indexOf(row.task.trim()) === i);
 }
 
-/** The fewest shared tasks that earn a grade. Each needs three valid runs. */
+/** The fewest different shared tasks that earn a grade. Each needs three valid runs. */
 const fewestTasks = 3;
 
 /** How each app’s times compare with the fastest, over all the graded tasks. */
