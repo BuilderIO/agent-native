@@ -311,14 +311,17 @@ it("keeps a continuous tone smooth with 5 ms of packet jitter", async () => {
     let maxStep = 0,
       quiet = 0,
       longestQuiet = 0;
-    for (let i = 0; i < samples.length; i++) {
+    let previous = 0;
+    for (const [i, sample] of samples.entries()) {
+      const step = Math.abs(sample - previous);
+      previous = sample;
       const position = i % 48000;
       if (position < 2400 || position >= 45600) {
         quiet = 0;
         continue;
       }
-      maxStep = Math.max(maxStep, Math.abs(samples[i]! - samples[i - 1]!));
-      quiet = Math.abs(samples[i]!) < 100 ? quiet + 1 : 0;
+      maxStep = Math.max(maxStep, step);
+      quiet = Math.abs(sample) < 100 ? quiet + 1 : 0;
       longestQuiet = Math.max(longestQuiet, quiet);
     }
     expect(maxStep).toBeLessThan(600);
