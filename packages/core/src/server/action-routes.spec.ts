@@ -920,14 +920,13 @@ describe("mountActionRoutes", () => {
     );
 
     it("lets a full-app panel owner's frontend perform an approval-gated action", async () => {
-      vi.stubEnv("OAUTH_STATE_SECRET", "full-app-panel-test-secret");
       mockEmbedDbExecute.mockReset().mockResolvedValue({ rows: [] });
-      const { signEmbedSessionToken } = await import("./embed-session.js");
-      const token = signEmbedSessionToken({
-        ownerEmail: "owner@example.com",
+      const token = "full-app-panel-test-token";
+      mockResolveEmbedSessionFromRequest.mockResolvedValue({
+        email: "owner@example.com",
+        token,
         orgId: "org-1",
         targetPath: "/tasks-2",
-        audienceHost: "https://app.example.com",
         scope: "full-app",
       });
       const { mountActionRoutes } = await import("./action-routes.js");
@@ -955,7 +954,7 @@ describe("mountActionRoutes", () => {
       );
       const event: any = {
         _method: "POST",
-        _useRealEmbedSession: true,
+        _presentsFullAppEmbedToken: true,
         _headers: {
           authorization: `Bearer ${token}`,
           "x-agent-native-embed-target": "/tasks-2",
@@ -974,7 +973,9 @@ describe("mountActionRoutes", () => {
         },
       };
 
-      const result = await mounted[0]!.handler(event);
+      const route = mounted.at(0);
+      if (!route) throw new Error("Expected the action route to be mounted");
+      const result = await route.handler(event);
 
       expect(event._status).toBeUndefined();
       expect(result).toEqual({ ok: true });
@@ -987,7 +988,7 @@ describe("mountActionRoutes", () => {
           context: {},
           _headers: { ...event._headers, [bridge]: "1" },
         };
-        const refusal = await mounted[0]!.handler(bridged);
+        const refusal = await route.handler(bridged);
         expect(bridged._status).toBe(409);
         expect(refusal).toMatchObject({ errorCode: "approval_required" });
       }
