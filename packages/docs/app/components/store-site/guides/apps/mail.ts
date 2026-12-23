@@ -36,12 +36,6 @@ export const mail: AppGuide = {
       caption:
         "The Unanswered questions mod compares your reply with what you were asked. Email addresses are removed.",
     },
-    {
-      src: "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",
-      alt: "Google’s illustration of the Gmail compose window with a message being written",
-      caption: "Writing a message in Gmail. This is Google’s own illustration.",
-      source: "https://workspace.google.com/products/gmail/",
-    },
   ],
   originalLead:
     "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",
