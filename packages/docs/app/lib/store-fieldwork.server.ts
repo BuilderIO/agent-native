@@ -3194,7 +3194,7 @@ const reports: Partial<Record<string, Report>> = {
           values: ["verified", "verified"],
           note: "RustyFiles reads and changes Finder tags on your files. It keeps its own list of tag names and colors for the menu and sidebar.",
           sources: [
-            "https://support.apple.com/guide/mac-help/organize-your-files-in-the-finder-mchle9f0a1b2/mac",
+            "https://support.apple.com/guide/mac-help/tag-files-and-folders-mchlp15236/mac",
             "https://github.com/gelenmedya/rustyfiles/blob/e8df0b4388445d16aad6bc0143b88ce3465b6105/macos/Sources/RustyFiles/ContextMenus.swift#L157-L178",
           ],
         },

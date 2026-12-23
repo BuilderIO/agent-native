@@ -168,8 +168,6 @@ const summaries: Partial<Record<Mod["id"], string>> = {
     "Turn monthly columns into rows on a new sheet and keep the original intact.",
   "hyperframes-copy-chapters":
     "Paste a finished list of chapter titles and timestamps straight into a video description.",
-  "mailspring-split-inbox":
-    "For existing Mailspring installs. Switch from a crowded inbox to conversations with people while newsletters wait in their own view.",
   "memos-carry-unfinished":
     "Start a linked draft with only the unchecked tasks from a memo.",
   "memos-split-headings":
@@ -247,12 +245,6 @@ const summaries: Partial<Record<Mod["id"], string>> = {
     "Jump straight between logs and a shell even when six other tabs sit between them.",
   "helio-custom-scale":
     "Add a blues scale you can edit. Use this if you haven’t added custom scales yet.",
-  "mailspring-check-recipients":
-    "For existing Mailspring installs. Catch a reply headed to the whole group and switch to the sender before sending.",
-  "mailspring-palette":
-    "For existing Mailspring installs. Type an action and apply it to the selected message.",
-  "mailspring-smart-followups":
-    "For existing Mailspring installs. Flag sent threads still awaiting a reply with one-click snooze or follow-up draft.",
   "openclaw-prompt-preflight":
     "Spot a risky action in your prompt before it runs.",
   "openclaw-session-brief-export":
