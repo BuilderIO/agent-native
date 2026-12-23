@@ -91,7 +91,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
   apps: {
     posthog: {
       intro:
-        "PostHog is an open source toolkit for engineers that puts product analytics, session replay, feature flags and error tracking in one place.",
+        "PostHog is an open source toolkit for engineers that puts product analytics, session replay, feature flags and error tracking in one place. Its enterprise features have a separate, proprietary license, and PostHog Cloud includes them.",
       slides: [
         {
           src: "/store-preview/guides/amplitude/dashboard-posthog.webp",

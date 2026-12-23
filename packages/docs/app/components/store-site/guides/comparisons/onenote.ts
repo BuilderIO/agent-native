@@ -128,8 +128,9 @@ export const onenote: GuideData = {
           "https://onenote.cloud.microsoft/en-us/",
           "https://github.com/AlienTechSoftware/notecraft",
           "https://affine.pro/pricing",
+          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/LICENSE",
         ],
-        note: "AFFiNE’s editor is open source. Its server has a separate license.",
+        note: "AFFiNE’s editor is open source. Its server and some of the desktop app’s native code have separate licenses.",
       },
       {
         id: "record-audio",

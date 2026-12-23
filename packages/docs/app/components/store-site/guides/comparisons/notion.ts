@@ -149,8 +149,9 @@ export const notion: GuideData = {
           "https://www.notion.com/pricing",
           "https://github.com/AppFlowy-IO/AppFlowy",
           "https://affine.pro/pricing",
+          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/LICENSE",
         ],
-        note: "AppFlowy’s app and AFFiNE’s editor are open source. Their servers have separate licenses.",
+        note: "AppFlowy’s app and AFFiNE’s editor are open source. Their servers have separate licenses, and so does some native code in AFFiNE’s desktop app.",
       },
       {
         id: "publish",
@@ -324,7 +325,7 @@ export const notion: GuideData = {
     ],
     [
       "Is Notion open source?",
-      "No. AppFlowy’s app and AFFiNE’s editor are. The servers that sync and share your work in AppFlowy and AFFiNE have separate licenses.",
+      "No. AppFlowy’s app and AFFiNE’s editor are. The servers that sync and share your work in AppFlowy and AFFiNE have separate licenses, and so does some native code in AFFiNE’s desktop app.",
       "AppFlowy’s server and its license",
       "https://github.com/AppFlowy-IO/AppFlowy-SelfHost-Commercial",
     ],

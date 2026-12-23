@@ -509,7 +509,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   posthog: {
     alternative: "Amplitude",
     overview:
-      "PostHog is a free, open-source alternative to Amplitude for seeing how people use your product through dashboards and funnels. It connects to your own PostHog Cloud project, so you need a PostHog account.",
+      "PostHog is a free alternative to Amplitude for seeing how people use your product through dashboards and funnels. It connects to your own PostHog Cloud project, so you need a PostHog account. Most of PostHog is open source. The enterprise features in Cloud aren’t.",
     features: [
       "Review product usage on dashboards",
       "Analyze funnels step by step",
