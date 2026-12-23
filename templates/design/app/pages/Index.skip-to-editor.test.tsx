@@ -1,6 +1,5 @@
 // @vitest-environment happy-dom
 
-import { MAX_TEMPLATE_PROMPT_CHARS } from "@shared/template-prompt";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
@@ -784,33 +783,35 @@ describe("Index skip to editor", () => {
     expect(shouldClose).toBe(false);
   });
 
-  it("sends a pasted spec with the chosen template and names the copy after it", async () => {
+  it("keeps attachment-only files pending when copying a template", async () => {
+    const file = {
+      path: "brief.pdf",
+      originalName: "brief.pdf",
+      filename: "brief.pdf",
+      type: "application/pdf",
+      size: 100,
+      textContent: "Build a page from this brief.",
+    };
     await act(async () => {
       mocks.promptProps?.onTemplateChange("saved-template");
     });
     await act(async () => {
       await mocks.promptProps?.onSubmit(
         "Use the attached context.",
-        [
-          {
-            path: "/uploads/pasted-text-1.txt",
-            originalName: "pasted-text-1.txt",
-            filename: "pasted-text-1.txt",
-            type: "text/plain",
-            size: 40_000,
-            textContent: `Pricing page. ${"Three tiers. ".repeat(3_000)}`,
-          },
-        ],
+        [file],
         {},
       );
     });
 
-    const [request] = mocks.createFromTemplate.mock.lastCall ?? [];
-    expect(request.title).toContain("Pricing page");
-    expect(request.prompt).toContain("Three tiers.");
-    expect(request.prompt).not.toContain("Use the attached context.");
-    expect(request.prompt).toHaveLength(MAX_TEMPLATE_PROMPT_CHARS);
-    expect(request.prompt.endsWith("(truncated)")).toBe(true);
+    expect(mocks.writePendingGeneration).toHaveBeenCalledWith(
+      "copied-design",
+      expect.objectContaining({
+        prompt: "Use the attached context.",
+        files: [file],
+        templateId: "saved-template",
+        templateBaselineFiles: [{ id: "file-1", contentHash: "baseline" }],
+      }),
+    );
   });
 
   it("keeps the template-copy retry identity stable across a lost response", async () => {
