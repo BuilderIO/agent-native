@@ -2,6 +2,7 @@ import { chromium, type Page } from "@playwright/test";
 import { describe, expect, it } from "vitest";
 
 import { editorChromeBridgeScript } from "../../../../.generated/bridge/editor-chrome.generated";
+import { isSelectionElementInfoPayload } from "../design-canvas/element-payload";
 
 // oracle-change: removed the plain click on a label case; the hero-copy click and shield-path click cases still pin direct nested selection
 
@@ -10,7 +11,7 @@ type Surface = { boardSurface?: boolean; readOnly?: boolean };
 type SelectionPacket = {
   type: string;
   payload?: { sourceId?: string } | { sourceId?: string }[];
-  intent?: { additive?: boolean; shiftKey?: boolean };
+  intent?: { additive?: boolean; shiftKey?: boolean; final?: boolean };
 };
 
 function hydratedScreenBridge({
@@ -406,7 +407,15 @@ function expectSurvivors(packet: SelectionPacket, sourceIds: string[]) {
       ? packet.payload.map((entry) => entry.sourceId)
       : undefined,
   ).toEqual(sourceIds);
-  expect(packet.intent).toMatchObject({ additive: false, shiftKey: false });
+  expect(packet.intent).toMatchObject({
+    additive: false,
+    shiftKey: false,
+    final: true,
+  });
+  expect(
+    Array.isArray(packet.payload) &&
+      packet.payload.every(isSelectionElementInfoPayload),
+  ).toBe(true);
 }
 
 const passiveSelections = (page: Page) =>
