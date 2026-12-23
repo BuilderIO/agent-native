@@ -84,8 +84,8 @@ photocraft-darkroom-after.webp
   Moraine Lake by Andrew Svk, https://unsplash.com/photos/00VPCxkLBbo
 
 excalidraw-tidy-diagram.mp4
-excalidraw-dark.mp4
-  Excalidraw with each mod on our own sample release and Launch plan diagrams.
+excalidraw-code-window.mp4
+  Excalidraw with each mod on our own sample release and Launch plan diagrams. The code in the window is made up.
 
 Additional workflow images from the Agent-Native Desktop Store
 

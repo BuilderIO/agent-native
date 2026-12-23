@@ -8,8 +8,8 @@ import {
 } from "./store-content";
 
 const siteClips: Record<string, StoreClip> = {
-  "excalidraw-dark": {
-    src: "/store-preview/mods/excalidraw-dark.mp4?v=9e9017880e",
+  "excalidraw-code-window": {
+    src: "/store-preview/mods/excalidraw-code-window.mp4?v=4f567c591e",
     width: 1280,
     height: 800,
   },
