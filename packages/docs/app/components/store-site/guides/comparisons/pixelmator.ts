@@ -10,7 +10,7 @@ export const pixelmator: GuideData = {
         id: "remove-a-background",
         name: "Remove a background",
         values: ["verified", "verified", "partial"],
-        note: "Apple says Pixelmator Pro works best on plain backgrounds. We tried each app's automatic tool on one photo of an owl. Pixelmator Pro's subscription version kept most of the fine feathers, but left some see-through background between the feathers of one ear and faded the pale tip of the other. Compositor's Remove Background took away nearly all of the background, but left a small patch between the feathers of one ear and trimmed the wispiest ones. One click in PhotoCraft left most of the background attached. Drawing a box around the owl still left some behind its head and between its ear tufts.",
+        note: "Apple says Pixelmator Pro works best on plain backgrounds. We tried each app's automatic tool on one photo of an owl. Pixelmator Pro's subscription version kept most of the fine feathers, but left some see-through background between the feathers of one ear and faded the pale tip of the other. Compositor's Remove Background took away nearly all of the background, but left a small patch between the feathers of one ear and trimmed the wispiest ones. One click in PhotoCraft's Mac app left most of the background attached. Drawing a box around the owl still left some behind its head and between its ear tufts.",
         sources: [
           "https://support.apple.com/guide/pixelmator-pro/remove-or-hide-an-image-background-pix9c48d501c/mac",
           "https://github.com/robbietilton/Compositor/blob/56447ac7a2b1fee9630e6649072bd8844dd5869a/Compositor/Document/SubjectRemoval.swift",
@@ -22,7 +22,7 @@ export const pixelmator: GuideData = {
         id: "remove-an-object",
         name: "Remove an object from a photo",
         values: ["partial", "partial", "partial"],
-        note: "Expect some cleanup after removing something large in any of the three. We drew the same outline around a bus in each app and ran its automatic fill once. Pixelmator Pro's subscription version came closest, but left a copied piece of hill and a doubled pile of rocks. Compositor left a gap in the horizon, and PhotoCraft left a mound of repeated rock with a visible outline. Both free apps removed a small star, which we didn't try in Pixelmator Pro.",
+        note: "Expect some cleanup after removing something large in any of the three. We drew the same outline around a bus in each app and ran its automatic fill once. Pixelmator Pro's subscription version came closest, but left a copied piece of hill and a doubled pile of rocks. Compositor left a gap in the horizon, and PhotoCraft's Mac app left a mound of repeated rock with a visible outline. Both free apps removed a small star, which we didn't try in Pixelmator Pro.",
         sources: [
           "https://support.apple.com/guide/pixelmator-pro/repair-remove-and-clone-objects-in-images-pixc5f9d789e/mac",
           "https://github.com/robbietilton/Compositor/blob/56447ac7a2b1fee9630e6649072bd8844dd5869a/Compositor/Document/ContentFill.swift",

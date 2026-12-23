@@ -184,13 +184,13 @@ export const dropbox: GuideData = {
   questions: [
     [
       "Is it safe to rely on?",
-      "Dropbox protects you from most accidents without being asked. **Deleted files wait 30 days on Basic and Plus**, 180 days on Professional and Standard, and a year on the larger team plans.\n\nSyncthing starts with no safety net. **Delete a photo on one computer and it disappears from the others too.** Turn on file versioning for every folder that matters, on every device, before you add anything. Then remember where to look: the computer where you deleted a file keeps no copy, but the others do if versioning is on there.\n\nNeither one replaces a real backup. If you leave Dropbox, set one up on the same day.",
+      "Dropbox protects you from most accidents without being asked. **On the free Basic plan, deleted files wait 30 days.**\n\nSyncthing starts with no safety net. **Delete a photo on one computer and it disappears from the others too.** Turn on file versioning for every folder that matters, on every device, before you add anything. Then remember where to look: the computer where you deleted a file keeps no copy, but the others do if versioning is on there.\n\nNeither one replaces a real backup. If you leave Dropbox, set one up on the same day.",
       "Syncthing’s guide to file versioning",
       "https://docs.syncthing.net/users/versioning.html",
     ],
     [
       "What do they cost?",
-      "Dropbox Basic is free, with 2 GB for three devices. Plus has 2 TB for one person at $9.99 a month paid yearly, or $11.99 paid monthly. Standard starts at 3 TB for a team, at $15 a person each month, paid yearly.\n\nSyncthing is free for any use. **The real cost is a computer that stays on**, if you want your devices to catch up at any hour. An old laptop or a small home server will do.",
+      "Dropbox Basic is free, with 2 GB. Plus has 2 TB for one person, at US$9.99 a month paid yearly or US$11.99 paid monthly.\n\nSyncthing is free for any use. **The real cost is a computer that stays on**, if you want your devices to catch up at any hour. An old laptop or a small home server will do.",
       "Dropbox plans",
       "https://www.dropbox.com/plans",
     ],
@@ -234,5 +234,5 @@ export const dropbox: GuideData = {
   takeaway:
     "Stay with Dropbox if clients open your links, you work from borrowed computers, or you want deleted files rescued without thinking about it.\n\nSwitch to Syncthing if it’s mostly you and your own computers, privacy matters to you, and something at home can stay on.\n\nLook at Nextcloud if you want links and an online copy, and can run a server yourself. It isn’t in our Store and we haven’t graded it.\n\nUse both if that sounds like most of your files but not all of them. **A free Dropbox account for links, with Syncthing for the heavy folders, can end the subscription without ending the convenience.**",
   method:
-    "Last updated December 2026. We used Syncthing 2.2 as three separate devices on one Mac. We haven’t used Dropbox, so its answers come from its own help and pricing pages.\n\nCompatibility. Doesn’t apply. Both apps keep ordinary files in sync, so there’s nothing to convert.",
+    "Last updated December 2026. We used Syncthing 2.2.0 as three separate devices on one Mac. We haven’t used Dropbox, so its answers come from its own help and pricing pages.\n\nCompatibility. Doesn’t apply. Both apps keep ordinary files in sync, so there’s nothing to convert.",
 };
