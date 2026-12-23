@@ -231,3 +231,29 @@ it("tells a code block's own lines from the paragraphs after it", () => {
     sentence(edit(tilde, last, last, "middle\n"), "insert_text"),
   ).not.toContain("Add paragraph");
 });
+
+it("strikes only the renamed words in a code block, not the code between them", () => {
+  const page = [
+    "Load the row:",
+    "",
+    "```ts",
+    "const [expense] = await db.select().from(expenses);",
+    "console.log(expense.total);",
+    "return expense;",
+    "```",
+  ].join("\n");
+  const from = page.indexOf("expense]");
+  const to = page.lastIndexOf("expense") + "expense".length;
+  const renamed = page.slice(from, to).replace(/\bexpense\b/g, "receipt");
+  const html = renderToStaticMarkup(
+    <SuggestionChange operations={[edit(page, from, to, renamed)]} wordLevel />,
+  );
+  const removed = new DOMParser()
+    .parseFromString(html, "text/html")
+    .querySelector('[data-suggestion-change-text="removed"]');
+  const struck = [...(removed?.querySelectorAll(".line-through") ?? [])].map(
+    (node) => node.textContent,
+  );
+  expect(struck.length).toBeGreaterThan(0);
+  expect(new Set(struck)).toEqual(new Set(["expense"]));
+});

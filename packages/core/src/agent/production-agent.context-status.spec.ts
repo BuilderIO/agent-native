@@ -82,6 +82,23 @@ vi.mock("../observability/experiments.js", async (importOriginal) => ({
   resolveActiveExperimentConfig: mockResolveActiveExperimentConfig,
 }));
 
+const contextPreloadCalls = vi.hoisted(() => [] as unknown[]);
+vi.mock("../server/agent-chat/prompt-resources.js", async (importOriginal) => {
+  const original =
+    await importOriginal<
+      typeof import("../server/agent-chat/prompt-resources.js")
+    >();
+  return {
+    ...original,
+    preloadJevContextWithStatus: (
+      options: Parameters<typeof original.preloadJevContextWithStatus>[0],
+    ) => {
+      contextPreloadCalls.push(options);
+      return original.preloadJevContextWithStatus(options);
+    },
+  };
+});
+
 const instrumented = vi.hoisted(
   () =>
     [] as Array<{
@@ -293,6 +310,32 @@ describe("reference prefetch status", () => {
     const { text } = await firstPrompt({ prepareRequest });
 
     expect(text).not.toContain("<context-note>");
+  });
+});
+
+describe("Jev context preload", () => {
+  it("ranks context for the request's owner and org, with workspace apps when call-agent exists", async () => {
+    contextPreloadCalls.length = 0;
+
+    await firstPrompt({
+      actions: {
+        "call-agent": {
+          tool: {
+            description: "Ask another app",
+            parameters: { type: "object" },
+          },
+          run: async () => "ok",
+        } as ActionEntry,
+      },
+    });
+
+    expect(contextPreloadCalls).toEqual([
+      expect.objectContaining({
+        owner: "owner@example.com",
+        orgId: null,
+        workspaceAppsEnabled: true,
+      }),
+    ]);
   });
 });
 

@@ -838,6 +838,37 @@ describe("scoped review agent actions", () => {
       expect(boardContext.anchorNode).toEqual({ status: "no_anchor" });
     });
 
+    it("lets the agent edit an inline frame in an app design", async () => {
+      const row = await insertRow({ status: "running" });
+      mocks.design = {
+        ...mocks.design,
+        data: JSON.stringify({ sourceType: "localhost" }),
+      };
+
+      const context = await inRun(row, (ctx) =>
+        getReviewAgentContext.run({}, ctx),
+      );
+      expect(context.capabilities).toEqual({ canApply: true });
+    });
+
+    it("still holds back a frame whose own metadata says localhost", async () => {
+      const row = await insertRow({ status: "running" });
+      mocks.design = {
+        ...mocks.design,
+        data: JSON.stringify({
+          screenMetadata: { [SCREEN_ID]: { sourceType: "localhost" } },
+        }),
+      };
+
+      const context = await inRun(row, (ctx) =>
+        getReviewAgentContext.run({}, ctx),
+      );
+      expect(context.capabilities).toEqual({
+        canApply: false,
+        reason: "not_inline",
+      });
+    });
+
     it("keeps the root and the newest comments when a thread has outgrown its limits", async () => {
       const row = await insertRow({ status: "running" });
       for (let index = 0; index < 130; index += 1) {

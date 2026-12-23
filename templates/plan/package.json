@@ -32,7 +32,6 @@
     "@tiptap/y-tiptap": "catalog:",
     "diff": "9.0.0",
     "drizzle-orm": "^0.45.2",
-    "gray-matter": "^4.0.3",
     "h3": "catalog:",
     "html2canvas": "^1.4.1",
     "isbot": "^5",

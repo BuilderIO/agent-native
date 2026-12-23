@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { benchmarkRedirects } from "./lib/benchmark-redirects";
+
 export function inventoryPublicAssets(publicDir: string): string[] {
   function files(dir: string): string[] {
     return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -18,6 +20,13 @@ export function inventoryPublicAssets(publicDir: string): string[] {
 }
 
 export default {
+  // Nitro also emits these rules in the static Netlify _redirects file.
+  routeRules: Object.fromEntries(
+    Array.from(benchmarkRedirects, ([from, to]) => [
+      from,
+      { redirect: { to, status: 301 } },
+    ]),
+  ),
   virtual: {
     "virtual:docs-markdown-inventory": "export default null;",
   },

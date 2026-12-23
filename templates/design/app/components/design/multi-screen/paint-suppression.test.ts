@@ -4,9 +4,8 @@ import { describe, expect, it } from "vitest";
 
 import type { OverscannedViewportBounds } from "./culling";
 import {
-  applyScreenPaintSuppression,
+  bindScreenPaintTargets,
   observeScreenPaintTargets,
-  resolveSuppressedScreenIds,
   type ScreenPaintCandidate,
   type ScreenPaintTarget,
 } from "./paint-suppression";
@@ -27,6 +26,26 @@ const viewport = (left: number, right: number): OverscannedViewportBounds => ({
   bottom: 1_000,
 });
 
+function suppressedScreenIds(
+  candidates: readonly ScreenPaintCandidate[],
+  ...camera: [
+    OverscannedViewportBounds | null,
+    OverscannedViewportBounds?,
+    number?,
+  ]
+): Set<string> {
+  const targets = candidates.map(({ id }) => ({
+    screenId: id,
+    element: document.createElement("div"),
+  }));
+  bindScreenPaintTargets(targets)(candidates, ...camera);
+  return new Set(
+    targets
+      .filter(({ element }) => element.dataset.screenPaintSuppressed === "true")
+      .map(({ screenId }) => screenId),
+  );
+}
+
 describe("overview paint suppression", () => {
   it("keeps a culled screen painting once the live camera brings it on screen", () => {
     const candidates: ScreenPaintCandidate[] = [
@@ -34,14 +53,14 @@ describe("overview paint suppression", () => {
       { id: "far-away", geometry: frame(10_000), tier: "culled" },
     ];
 
-    expect([
-      ...resolveSuppressedScreenIds(candidates, viewport(-50, 400)),
-    ]).toEqual(["far-away"]);
+    expect([...suppressedScreenIds(candidates, viewport(-50, 400))]).toEqual([
+      "far-away",
+    ]);
   });
 
   it("never suppresses the visible tier", () => {
     expect(
-      resolveSuppressedScreenIds(
+      suppressedScreenIds(
         [{ id: "screen", geometry: frame(0), tier: "visible" }],
         viewport(50_000, 60_000),
       ).size,
@@ -58,7 +77,7 @@ describe("overview paint suppression", () => {
     ];
 
     expect([
-      ...resolveSuppressedScreenIds(
+      ...suppressedScreenIds(
         candidates,
         viewport(50_000, 60_000),
         viewport(-50, 400),
@@ -73,7 +92,7 @@ describe("overview paint suppression", () => {
     ];
 
     expect([
-      ...resolveSuppressedScreenIds(
+      ...suppressedScreenIds(
         candidates,
         viewport(-50, 400),
         viewport(-50, 900),
@@ -83,7 +102,7 @@ describe("overview paint suppression", () => {
 
   it("suppresses nothing until the surface has been measured", () => {
     expect(
-      resolveSuppressedScreenIds(
+      suppressedScreenIds(
         [{ id: "screen", geometry: frame(10_000), tier: "culled" }],
         null,
       ).size,
@@ -108,6 +127,7 @@ describe("overview paint suppression", () => {
     expect(updates[0]).toEqual([{ element: firstShell, screenId: "first" }]);
 
     first.append(document.createElement("em"));
+    first.dataset.frameId = "non-shell";
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(updates).toHaveLength(1);
 
@@ -145,13 +165,16 @@ describe("overview paint suppression", () => {
   it("marks a suppressed shell and leaves the inline visibility React owns alone", () => {
     const element = document.createElement("span");
     element.style.setProperty("visibility", "visible");
-    const targets = [{ element, screenId: "screen" }];
+    const update = bindScreenPaintTargets([{ element, screenId: "screen" }]);
+    const candidates: ScreenPaintCandidate[] = [
+      { id: "screen", geometry: frame(0), tier: "culled" },
+    ];
 
-    applyScreenPaintSuppression(targets, new Set(["screen"]));
+    update(candidates, viewport(500, 900));
     expect(element.dataset.screenPaintSuppressed).toBe("true");
     expect(element.style.visibility).toBe("visible");
 
-    applyScreenPaintSuppression(targets, new Set());
+    update(candidates, viewport(-50, 400));
     expect(element.dataset.screenPaintSuppressed).toBeUndefined();
     expect(element.style.visibility).toBe("visible");
   });
@@ -163,11 +186,11 @@ describe("overview paint suppression", () => {
       tier: "culled",
     };
 
+    expect([...suppressedScreenIds([below], viewport(-50, 400))]).toEqual([
+      "label-showing",
+    ]);
     expect([
-      ...resolveSuppressedScreenIds([below], viewport(-50, 400)),
-    ]).toEqual(["label-showing"]);
-    expect([
-      ...resolveSuppressedScreenIds(
+      ...suppressedScreenIds(
         [below],
         viewport(-50, 400),
         viewport(-50, 400),
@@ -178,26 +201,60 @@ describe("overview paint suppression", () => {
 
   it("defers hiding a culled screen mid-gesture but still shows it again", () => {
     const element = document.createElement("span");
-    const targets = [{ element, screenId: "culled" }];
-    const deferHide = (screenId: string) => screenId === "culled";
+    const update = bindScreenPaintTargets([{ element, screenId: "culled" }]);
+    const candidates: ScreenPaintCandidate[] = [
+      { id: "culled", geometry: frame(0), tier: "culled" },
+    ];
+    const offScreen = viewport(500, 900);
 
-    applyScreenPaintSuppression(targets, new Set(["culled"]), { deferHide });
+    update(candidates, offScreen, offScreen, 0, true);
     expect(element.dataset.screenPaintSuppressed).toBeUndefined();
 
-    applyScreenPaintSuppression(targets, new Set(["culled"]));
+    update(candidates, offScreen);
     expect(element.dataset.screenPaintSuppressed).toBe("true");
 
-    applyScreenPaintSuppression(targets, new Set(), { deferHide });
+    update(candidates, viewport(-50, 400), offScreen, 0, true);
     expect(element.dataset.screenPaintSuppressed).toBeUndefined();
   });
 
   it("hides a placeholder shell mid-gesture even while culled screens are deferred", () => {
     const placeholder = document.createElement("span");
-    const targets = [{ element: placeholder, screenId: "placeholder" }];
-
-    applyScreenPaintSuppression(targets, new Set(["placeholder"]), {
-      deferHide: (screenId) => screenId === "culled",
-    });
+    const offScreen = viewport(500, 900);
+    bindScreenPaintTargets([{ element: placeholder, screenId: "placeholder" }])(
+      [{ id: "placeholder", geometry: frame(0), tier: "placeholder" }],
+      offScreen,
+      offScreen,
+      0,
+      true,
+    );
     expect(placeholder.dataset.screenPaintSuppressed).toBe("true");
+  });
+
+  it("refreshes rotated bounds and clears stale markers when wrappers are rebound", () => {
+    const element = document.createElement("div");
+    const update = bindScreenPaintTargets([{ element, screenId: "screen" }]);
+    const visible = viewport(-100, 0);
+    const candidate: ScreenPaintCandidate = {
+      id: "screen",
+      geometry: { x: 20, y: 0, width: 20, height: 200 },
+      tier: "culled",
+    };
+
+    update([candidate], visible);
+    expect(element.dataset.screenPaintSuppressed).toBe("true");
+
+    update(
+      [{ ...candidate, geometry: { ...candidate.geometry, rotation: 90 } }],
+      visible,
+    );
+    expect(element.dataset.screenPaintSuppressed).toBeUndefined();
+
+    update([candidate], visible);
+    expect(element.dataset.screenPaintSuppressed).toBe("true");
+    bindScreenPaintTargets([{ element, screenId: "other" }])(
+      [candidate],
+      visible,
+    );
+    expect(element.dataset.screenPaintSuppressed).toBeUndefined();
   });
 });

@@ -549,7 +549,6 @@ describe("Calendar direct MCP writes", () => {
     { attendees: [{ email: "guest@example.com", optional: true }] },
     { sendUpdates: "all", attendees: "guest@example.com" },
     { sendUpdates: "externalOnly", attendees: "guest@example.com" },
-    { eventType: "outOfOffice" },
     {
       eventType: "outOfOffice",
       autoDeclineMode: "declineOnlyNewConflictingInvitations",
@@ -608,6 +607,7 @@ describe("Calendar direct MCP writes", () => {
     { attendees: "guest@example.com", sendUpdates: "none" },
     { sendUpdates: "all" },
     { attendees: [], sendUpdates: "externalOnly" },
+    { eventType: "outOfOffice" },
     { eventType: "outOfOffice", autoDeclineMode: "declineNone" },
   ])("allows create-event when nobody will be notified: %j", async (patch) => {
     const client = await clientFor();

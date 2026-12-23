@@ -1,0 +1,19 @@
+diff --git a/src/client/lazy-app/sw-bridge/index.ts b/src/client/lazy-app/sw-bridge/index.ts
+--- a/src/client/lazy-app/sw-bridge/index.ts
++++ b/src/client/lazy-app/sw-bridge/index.ts
+@@ -60,6 +60,7 @@
+
+ /** Set up the service worker and monitor changes */
+ export async function offliner(showSnack: SnackBarElement['showSnackbar']) {
++  if (!/^https?:$/.test(location.protocol)) return;
+   if (__PRODUCTION__) navigator.serviceWorker.register(swUrl);
+
+   const hasController = !!navigator.serviceWorker.controller;
+@@ -101,6 +102,7 @@
+  * heard about this, cache the heavier assets like codecs.
+  */
+ export async function mainAppLoaded() {
++  if (!/^https?:$/.test(location.protocol)) return;
+   // If the user has already interacted, no need to tell the service worker anything.
+   const userInteracted = await get<boolean | undefined>('user-interacted');
+   if (userInteracted) return;

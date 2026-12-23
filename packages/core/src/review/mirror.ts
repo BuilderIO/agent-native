@@ -618,15 +618,20 @@ export async function linkMirroredReviewReplies(
  * footage added at the start of a video moves every comment on it later. The
  * app makes the move, so no write hook runs and the anchor's kind is kept.
  * Each moved comment's revision goes up; deleted comments, and comments on
- * another resource, are left alone.
+ * another resource, are left alone. With `keepUpdatedAt`, a moved comment's
+ * update time stays as it was, for an app that shows it as when the comment
+ * was last edited.
  */
 export async function moveMirroredReviewAnchors(
   resource: ReviewMirrorResource,
   moves: ReadonlyArray<{ id: string; anchor: unknown }>,
+  options: { keepUpdatedAt?: boolean } = {},
 ): Promise<{ moved: number }> {
   if (moves.length === 0) return { moved: 0 };
   await prepareTables();
-  const updatedAt = new Date().toISOString();
+  const updatedAt = options.keepUpdatedAt
+    ? sql`updated_at`
+    : sql.value(new Date().toISOString());
   return inWrite(async (client) => {
     let moved = 0;
     for (const batch of chunks(moves)) {
@@ -636,7 +641,7 @@ export async function moveMirroredReviewAnchors(
       );
       const result = await client.execute(sql`UPDATE agent_review_comments
             SET anchor_json = CASE id ${sql.join(anchors, sql` `)} ELSE anchor_json END,
-                updated_at = ${sql.value(updatedAt)},
+                updated_at = ${updatedAt},
                 revision = revision + 1
           WHERE id IN ${sql.in(batch.map((move) => move.id))}
             AND resource_type = ${sql.value(resource.resourceType)}

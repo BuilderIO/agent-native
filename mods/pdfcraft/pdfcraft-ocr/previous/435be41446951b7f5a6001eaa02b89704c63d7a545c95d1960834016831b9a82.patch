@@ -1,0 +1,1204 @@
+diff --git a/crates/edit/src/lib.rs b/crates/edit/src/lib.rs
+index 886bfc3522145d3d0a5eedbae75b66516fade24c..9af585dd41d3db5548fe2248f72c66be6ff99b21 100644
+--- a/crates/edit/src/lib.rs
++++ b/crates/edit/src/lib.rs
+@@ -62,7 +62,7 @@ pub mod paragraph_align;
+ pub mod text;
+ pub use text::{
+     BlockKey, BlockStyle, LineEdit, MAX_FORM_DEPTH, MAX_FORM_VISITS, RangeStyle, ReadingBlocks, RunSources, TextBlock, TextLine, TextSession,
+-    block_overlapping, clear_block, glyph_text_lines, reading_blocks, reading_blocks_checked, replace_block, replace_line, rewrite_block,
++    block_overlapping, clear_block, glyph_text_lines, reading_blocks, reading_blocks_checked, remove_text_in_rects, replace_block, replace_line, rewrite_block,
+     text_blocks, text_lines,
+ };
+ pub mod printer_marks;
+diff --git a/crates/edit/src/text.rs b/crates/edit/src/text.rs
+index 01a736ef9fd6c6d16ad9c10fc9933ffe60b91518..fbe634805b9758aa5c5686bd2dbe005e493c796e 100644
+--- a/crates/edit/src/text.rs
++++ b/crates/edit/src/text.rs
+@@ -71,7 +71,7 @@ pub(crate) use lines::{
+ };
+ pub use lines::{MAX_FORM_DEPTH, MAX_FORM_VISITS, glyph_text_lines, text_lines};
+ use lines::{page_dict, word_lines};
+-pub use rewrite::{LineEdit, replace_line, rewrite_block};
++pub use rewrite::{LineEdit, remove_text_in_rects, replace_line, rewrite_block};
+ use rewrite::{coincident_ops, rewrite_block_from};
+ pub(crate) use rewrite::{paragraph_ops, reveal_ops, selectable_blocks, show_starts, translate_blocks};
+ #[cfg(test)]
+diff --git a/crates/edit/src/text/rewrite.rs b/crates/edit/src/text/rewrite.rs
+index b9c7f21c8acd1664b242f78610c9f7766203ffbb..e53e5539ffd015792219ec57cd50fc34072293fb 100644
+--- a/crates/edit/src/text/rewrite.rs
++++ b/crates/edit/src/text/rewrite.rs
+@@ -1531,3 +1531,63 @@ pub(crate) fn translate_blocks(doc: &mut Document, page: usize, indexes: &[usize
+     doc.update_dict(p.obj, |d| d.set(b"Contents".to_vec(), contents))?;
+     Ok(())
+ }
++
++/// Remove embedded text lines on `page` whose user-space bounding box overlaps any rectangle in
++/// `rects`, without modifying images, vectors, or text outside those rectangles. Prepares
++/// text-bearing form XObjects first so invisible OCR layers wrapped in a form XObject are
++/// cleaned cleanly too.
++pub fn remove_text_in_rects(doc: &mut Document, page: usize, rects: &[[f64; 4]]) -> Result<usize, EditError> {
++    if rects.is_empty() {
++        return Ok(0);
++    }
++    let _ = super::forms::prepare(doc, page)?;
++    let lines = text_lines(doc, page)?;
++    let matched: Vec<&TextLine> = lines.iter().filter(|line| rects.iter().any(|r| rect_overlaps_line(line.rect, *r))).collect();
++    if matched.is_empty() {
++        return Ok(0);
++    }
++    let mut drops = coincident_ops(&lines, &matched);
++    for line in &matched {
++        drops.extend(line.ops.iter().copied());
++    }
++    refuse_clipping_text(&lines, &drops)?;
++    let p = page_dict(doc, page)?;
++    let res = p.dict.get(b"Resources").map(|r| doc.resolve(r)).and_then(|r| r.as_dict().cloned()).unwrap_or_default();
++    let streams = content_streams(doc, &p.dict)?;
++    let pieces = joined(&streams);
++    let ops = pieces.parse().ops;
++    let mut advances = dropped_advances(doc, &ops, &res, &drops);
++    let new_data = splice(&pieces, &ops, |i| {
++        let keep = !drops.contains(&i);
++        let mut insert = dropped_side_effects(&ops, i, keep, None);
++        insert.extend(advances.remove(&i));
++        (insert, keep)
++    });
++    let contents = rewritten_contents(doc, &streams, new_data)?;
++    let _ = doc.update_dict(p.obj, |d| {
++        d.set(b"Contents".to_vec(), contents);
++    });
++    drop_unused_fallback_fonts(doc, page);
++    Ok(matched.len())
++}
++
++fn rect_overlaps_line(line: [f64; 4], target: [f64; 4]) -> bool {
++    let lx0 = line[0].min(line[2]);
++    let ly0 = line[1].min(line[3]);
++    let lx1 = line[0].max(line[2]);
++    let ly1 = line[1].max(line[3]);
++    let tx0 = target[0].min(target[2]) - 2.0;
++    let ty0 = target[1].min(target[3]) - 2.0;
++    let tx1 = target[0].max(target[2]) + 2.0;
++    let ty1 = target[1].max(target[3]) + 2.0;
++    let ox = (lx1.min(tx1) - lx0.max(tx0)).max(0.0);
++    let oy = (ly1.min(ty1) - ly0.max(ty0)).max(0.0);
++    if ox <= 0.0 || oy <= 0.0 {
++        return false;
++    }
++    let line_area = ((lx1 - lx0).max(0.5)) * ((ly1 - ly0).max(0.5));
++    let cx = (lx0 + lx1) * 0.5;
++    let cy = (ly0 + ly1) * 0.5;
++    let center_inside = cx >= tx0 && cx <= tx1 && cy >= ty0 && cy <= ty1;
++    center_inside || (ox * oy) / line_area >= 0.25
++}
+diff --git a/crates/engine/src/edit.rs b/crates/engine/src/edit.rs
+index bd65f1fa5f99c9a5f0413acc67c7b37c6c20bb34..b38a24a39fb22537e493f9fe94742c7f41e756e6 100644
+--- a/crates/engine/src/edit.rs
++++ b/crates/engine/src/edit.rs
+@@ -489,6 +489,13 @@ pub enum Edit {
+         page: usize,
+         words: Vec<pdfcraft_ocr::PlacedWord>,
+     },
++    /// Scan & OCR ▸ Compare embedded text: remove old embedded text in `remove_rects` and place
++    /// fresh OCR `words` in one atomic edit.
++    ReplaceOcrRegions {
++        page: usize,
++        remove_rects: Vec<[f64; 4]>,
++        words: Vec<pdfcraft_ocr::PlacedWord>,
++    },
+     /// Scan & OCR ▸ Enhance ▸ Scanned document: put the scan images
+     /// [`ScanCleanJob::run`](crate::scan_clean::ScanCleanJob::run) cleaned in place of the old
+     /// ones (each object must still be an image). Built by
+diff --git a/crates/engine/src/edit/labels.rs b/crates/engine/src/edit/labels.rs
+index 829afea51671c1df42336c289664bdc91413c1d8..bf81a34e4c11f2fb15929007234fe923b869bcd2 100644
+--- a/crates/engine/src/edit/labels.rs
++++ b/crates/engine/src/edit/labels.rs
+@@ -285,6 +285,7 @@ impl Edit {
+             Edit::MarkTagArtifact { .. } => Label::of("Mark content as artifact"),
+             Edit::LayoutTableToBlocks { .. } => Label::of("Change tag properties"),
+             Edit::AddOcrText { .. } => Label::of("Recognize text"),
++            Edit::ReplaceOcrRegions { .. } => Label::of("Replace OCR text"),
+             Edit::EnhanceScan { .. } => Label::of("Enhance scanned file"),
+             Edit::ApplyScriptChanges { .. } => Label::of("Run JavaScript"),
+             Edit::XfaEvent { .. } => Label::of("Run form script"),
+diff --git a/crates/engine/src/edit/run.rs b/crates/engine/src/edit/run.rs
+index 8397e39655ee7e8ee4d6d2079d0dcf0716ea0672..7099097fffd5a880194294418497b426e39c464a 100644
+--- a/crates/engine/src/edit/run.rs
++++ b/crates/engine/src/edit/run.rs
+@@ -157,6 +157,7 @@ pub(crate) fn check_permission(edit: &Edit, p: &pdfcraft_cos::Permissions) -> Re
+         | Edit::MarkTagArtifact { .. }
+         | Edit::LayoutTableToBlocks { .. }
+         | Edit::AddOcrText { .. }
++        | Edit::ReplaceOcrRegions { .. }
+         | Edit::EnhanceScan { .. }
+         | Edit::SetDocumentScript { .. }
+         | Edit::SetFieldScript { .. }
+@@ -934,6 +935,12 @@ pub(crate) fn run_edit(doc: &mut pdfcraft_cos::Document, edit: &Edit, cx: &mut E
+         Edit::AddOcrText { page, words } => {
+             crate::ocr::layer::add_text(doc, *page, words)?;
+         }
++        Edit::ReplaceOcrRegions { page, remove_rects, words } => {
++            pdfcraft_edit::remove_text_in_rects(doc, *page, remove_rects)?;
++            if !words.is_empty() {
++                crate::ocr::layer::add_text(doc, *page, words)?;
++            }
++        }
+         Edit::EnhanceScan { images } => crate::scan_clean::write_back(doc, images)?,
+         Edit::EditPageImage { page, index, change } => run_edit_page_image(doc, *page, *index, change)?,
+         Edit::MoveObjects { page, objects, offset } => pdfcraft_edit::move_objects(doc, *page, objects, *offset)?,
+diff --git a/crates/engine/src/history.rs b/crates/engine/src/history.rs
+index 7df69f0ac088ae44992b7b0751dc9f3d3d0047fd..83b6cb0338da387daf56b11140dfb3331a328da5 100644
+--- a/crates/engine/src/history.rs
++++ b/crates/engine/src/history.rs
+@@ -111,7 +111,8 @@ pub(crate) fn scope_of(edit: &Edit) -> Scope {
+         // Recognized text is an invisible text layer stamped on its page, with its font in the
+         // page's resources (#6310): a full re-inspection made applying one word cost seconds on
+         // a large file.
+-        | Edit::AddOcrText { .. } => Scope::Content,
++        | Edit::AddOcrText { .. }
++        | Edit::ReplaceOcrRegions { .. } => Scope::Content,
+         Edit::Batch { edits, .. } => {
+             let mut scopes = edits.iter().map(scope_of);
+             let first = scopes.next().unwrap_or(Scope::Full);
+diff --git a/crates/engine/src/ocr.rs b/crates/engine/src/ocr.rs
+index b2a4717e46cc3414cc8786cd468882857fbbedde..1375a26020ffbf65da58b9d372dc630760e8ce16 100644
+--- a/crates/engine/src/ocr.rs
++++ b/crates/engine/src/ocr.rs
+@@ -125,6 +125,9 @@ pub struct OcrSettings {
+     /// Read pages even when the skip options would leave them alone ("Force OCR (override
+     /// skip options)").
+     pub force_ocr: bool,
++    /// Compare embedded text on already-OCR'd scanned pages with a fresh OCR pass instead of
++    /// skipping overlapping regions (#9827).
++    pub compare_embedded: bool,
+     /// Which engine reads the pages.
+     pub engine: EngineChoice,
+     /// How the engines' readings combine (see [`MergeStrategy`]).
+@@ -199,6 +202,7 @@ impl Default for OcrSettings {
+             native_text_only: false,
+             skip_text_files: false,
+             force_ocr: false,
++            compare_embedded: false,
+             engine: EngineChoice::default(),
+             strategy: MergeStrategy::default(),
+             auto_rotate: false,
+@@ -793,7 +797,7 @@ impl OcrSteps {
+             .text
+             .map(|t| t.glyphs.iter().filter(|g| !g.text.trim().is_empty()).map(|g| g.rect).collect())
+             .unwrap_or_default();
+-        if settings.skip_text_pages && !settings.force_ocr && !existing.is_empty() && has_own_text(r, page) {
++        if settings.skip_text_pages && !settings.force_ocr && !settings.compare_embedded && !existing.is_empty() && has_own_text(r, page) {
+             return Err(skip("the page already contains text"));
+         }
+         // A scan is read at its own resolution (enlarging it only blurs the letters), at
+@@ -839,6 +843,7 @@ impl OcrSteps {
+             pixels_per_point: shot.width as f32 / info.width.max(1e-3),
+             info,
+             existing,
++            compare_embedded: settings.compare_embedded,
+             strategy: settings.strategy,
+             options: pdfcraft_ocr::RecognizeOptions { language: settings.language.clone() },
+             output_mode: settings.output_mode,
+@@ -862,6 +867,7 @@ pub struct OcrShot {
+     info: PageInfo,
+     /// The boxes of the page's own text, in view space.
+     existing: Vec<[f32; 4]>,
++    compare_embedded: bool,
+     strategy: MergeStrategy,
+     options: pdfcraft_ocr::RecognizeOptions,
+     output_mode: OutputMode,
+@@ -927,7 +933,7 @@ impl OcrShot {
+                     bounds
+                 },
+             );
+-            covered(bounds, &self.existing) < ALREADY_ON_PAGE
++            self.compare_embedded || covered(bounds, &self.existing) < ALREADY_ON_PAGE
+         });
+         let words = fresh.into_iter().map(|w| PlacedWord::place(w, to_user)).collect::<Vec<_>>();
+         let mut notes = outcome.notes;
+@@ -1058,6 +1064,61 @@ impl Session {
+         self.apply_ocr(id, found).map_err(|e| e.to_string())
+     }
+
++    /// Compare embedded text on each read page with the fresh OCR words in `found`, returning
++    /// every discrepant region grouped by page (#9827).
++    pub fn compare_embedded_ocr(&self, id: DocId, found: &[OcrPage]) -> std::collections::BTreeMap<usize, Vec<OcrDiscrepancy>> {
++        let mut out = std::collections::BTreeMap::new();
++        let Some(doc) = self.get(id) else { return out };
++        let mut renderer = PageRenderer::new(
++            doc.bytes.clone(),
++            RenderConfig { password: doc.password.as_deref().map(Arc::from), ..Default::default() },
++        );
++        for pg in found {
++            if pg.skipped.is_some() {
++                continue;
++            }
++            let Some(info) = doc.info.pages.get(pg.page) else { continue };
++            let page_text = renderer
++                .render(RenderRequest { page: pg.page, kind: RequestKind::Text, scale: 1.0, ..Default::default() })
++                .text;
++            let glyphs: Vec<([f32; 4], &str)> = page_text
++                .as_ref()
++                .map(|t| t.glyphs.iter().map(|g| (g.rect, g.text.as_str())).collect())
++                .unwrap_or_default();
++            let diffs = compute_discrepancies(&glyphs, info, &pg.words);
++            if !diffs.is_empty() {
++                out.insert(pg.page, diffs);
++            }
++        }
++        out
++    }
++
++    /// Replace selected embedded-text regions on one or more pages as ONE single undoable edit
++    /// (`Edit::Batch`), refusing stale documents (#9827).
++    pub fn apply_ocr_replacements_checked(
++        &mut self,
++        id: DocId,
++        replacements: &[OcrRegionReplacement],
++        guard: &OcrGuard,
++    ) -> Result<usize, String> {
++        if guard.doc != id {
++            return Err("the result belongs to another document".into());
++        }
++        if let Some(why) = self.stale_reason(guard) {
++            return Err(why);
++        }
++        let edits: Vec<Edit> = replacements
++            .iter()
++            .filter(|r| !r.remove_rects.is_empty() || !r.words.is_empty())
++            .map(|r| Edit::ReplaceOcrRegions { page: r.page, remove_rects: r.remove_rects.clone(), words: r.words.clone() })
++            .collect();
++        let words: usize = replacements.iter().map(|r| r.words.len()).sum();
++        if !edits.is_empty() {
++            self.apply(id, Edit::Batch { label: "Replace OCR text".into(), edits }).map_err(|e| e.to_string())?;
++        }
++        Ok(words)
++    }
++
+     /// The editable-text output: a NEW document with the recognized words as VISIBLE text at
+     /// their original boxes and no scan image — one page per source page, blank where nothing
+     /// was recognized, each page the displayed size of its source. The open document is never
+@@ -2389,3 +2450,262 @@ mod tests {
+         assert!(errors * 100 <= want.len(), "{errors} word errors in {} words:\n{read}", want.len());
+     }
+ }
++
++/// One discrepant region comparing embedded text against a fresh OCR pass (#9827).
++#[derive(Clone, Debug, PartialEq)]
++pub struct OcrDiscrepancy {
++    /// Highlight rectangle in page view space `[x0, y0, x1, y1]`.
++    pub view_rect: [f32; 4],
++    /// Removal rectangle in page user space `[x0, y0, x1, y1]`.
++    pub user_rect: [f64; 4],
++    /// Original embedded text currently stored in the PDF for this region.
++    pub embedded_text: String,
++    /// Fresh OCR reading for this region.
++    pub fresh_text: String,
++    /// Indices into `OcrPage::words` belonging to this region.
++    pub word_indices: Vec<usize>,
++}
++
++/// Per-page batch payload for `Session::apply_ocr_replacements_checked`.
++#[derive(Clone, Debug, PartialEq)]
++pub struct OcrRegionReplacement {
++    pub page: usize,
++    pub remove_rects: Vec<[f64; 4]>,
++    pub words: Vec<PlacedWord>,
++}
++
++struct EmbeddedRegion {
++    view_rect: [f32; 4],
++    text: String,
++}
++
++fn word_view_rect(w: &PlacedWord, info: &PageInfo) -> [f32; 4] {
++    let corners = [
++        w.origin,
++        [w.origin[0] + w.across[0], w.origin[1] + w.across[1]],
++        [w.origin[0] + w.across[0] + w.up[0], w.origin[1] + w.across[1] + w.up[1]],
++        [w.origin[0] + w.up[0], w.origin[1] + w.up[1]],
++    ];
++    corners.into_iter().fold([f32::INFINITY, f32::INFINITY, f32::NEG_INFINITY, f32::NEG_INFINITY], |mut b, p| {
++        let v = info.user_to_view(p[0] as f32, p[1] as f32);
++        b[0] = b[0].min(v[0]);
++        b[1] = b[1].min(v[1]);
++        b[2] = b[2].max(v[0]);
++        b[3] = b[3].max(v[1]);
++        b
++    })
++}
++
++fn view_to_user_rect(view: [f32; 4], info: &PageInfo) -> [f64; 4] {
++    let pts = [
++        info.view_to_user(view[0], view[1]),
++        info.view_to_user(view[2], view[1]),
++        info.view_to_user(view[2], view[3]),
++        info.view_to_user(view[0], view[3]),
++    ];
++    pts.into_iter().fold([f64::INFINITY, f64::INFINITY, f64::NEG_INFINITY, f64::NEG_INFINITY], |mut b, p| {
++        b[0] = b[0].min(f64::from(p[0]));
++        b[1] = b[1].min(f64::from(p[1]));
++        b[2] = b[2].max(f64::from(p[0]));
++        b[3] = b[3].max(f64::from(p[1]));
++        b
++    })
++}
++
++fn group_embedded_glyphs(glyphs: &[([f32; 4], &str)]) -> Vec<EmbeddedRegion> {
++    let mut non_empty: Vec<([f32; 4], &str)> = glyphs.iter().copied().filter(|(_, t)| !t.trim().is_empty()).collect();
++    non_empty.sort_by(|a, b| {
++        let ya = (a.0[1] + a.0[3]) * 0.5;
++        let yb = (b.0[1] + b.0[3]) * 0.5;
++        let h = ((a.0[3] - a.0[1]).max(b.0[3] - b.0[1])).max(4.0);
++        if (ya - yb).abs() <= h * 0.55 {
++            a.0[0].total_cmp(&b.0[0])
++        } else {
++            ya.total_cmp(&yb)
++        }
++    });
++    let mut rows: Vec<Vec<([f32; 4], &str)>> = Vec::new();
++    for g in non_empty {
++        let gy = (g.0[1] + g.0[3]) * 0.5;
++        let gh = (g.0[3] - g.0[1]).max(4.0);
++        let placed = rows.iter_mut().find(|row| {
++            let Some(last) = row.last() else { return false };
++            let ly = (last.0[1] + last.0[3]) * 0.5;
++            let lh = (last.0[3] - last.0[1]).max(4.0);
++            (gy - ly).abs() <= gh.max(lh) * 0.55
++        });
++        if let Some(row) = placed {
++            row.push(g);
++        } else {
++            rows.push(vec![g]);
++        }
++    }
++    let mut regions = Vec::new();
++    for mut row in rows {
++        row.sort_by(|a, b| a.0[0].total_cmp(&b.0[0]));
++        let mut rect = [f32::INFINITY, f32::INFINITY, f32::NEG_INFINITY, f32::NEG_INFINITY];
++        let mut text = String::new();
++        let mut prev_right: Option<f32> = None;
++        for (gr, gt) in &row {
++            let h = (gr[3] - gr[1]).max(4.0);
++            if let Some(pr) = prev_right {
++                if gr[0] - pr > h * 0.22 && !text.ends_with(' ') {
++                    text.push(' ');
++                }
++            }
++            text.push_str(gt.trim());
++            prev_right = Some(gr[2]);
++            rect[0] = rect[0].min(gr[0]);
++            rect[1] = rect[1].min(gr[1]);
++            rect[2] = rect[2].max(gr[2]);
++            rect[3] = rect[3].max(gr[3]);
++        }
++        let norm = normalize_text(&text);
++        if !norm.is_empty() && rect[0].is_finite() {
++            regions.push(EmbeddedRegion { view_rect: rect, text: norm });
++        }
++    }
++    regions
++}
++
++fn normalize_text(s: &str) -> String {
++    s.split_whitespace().collect::<Vec<_>>().join(" ")
++}
++
++fn rects_match_region(word: [f32; 4], region: [f32; 4]) -> bool {
++    let wh = (word[3] - word[1]).max(1.0);
++    let rh = (region[3] - region[1]).max(1.0);
++    let oy = (word[3].min(region[3]) - word[1].max(region[1])).max(0.0);
++    if oy < wh.min(rh) * 0.35 {
++        return false;
++    }
++    let pad = rh * 0.6;
++    word[2] >= region[0] - pad && word[0] <= region[2] + pad
++}
++
++fn union_rect(a: [f32; 4], b: [f32; 4]) -> [f32; 4] {
++    [a[0].min(b[0]), a[1].min(b[1]), a[2].max(b[2]), a[3].max(b[3])]
++}
++
++pub(crate) fn compute_discrepancies(glyphs: &[([f32; 4], &str)], info: &PageInfo, words: &[PlacedWord]) -> Vec<OcrDiscrepancy> {
++    let embedded = group_embedded_glyphs(glyphs);
++    let word_rects: Vec<[f32; 4]> = words.iter().map(|w| word_view_rect(w, info)).collect();
++    let mut out = Vec::new();
++    for region in &embedded {
++        let mut matched: Vec<(usize, f32)> = Vec::new();
++        let mut combined_view = region.view_rect;
++        for (wi, wr) in word_rects.iter().enumerate() {
++            if rects_match_region(*wr, region.view_rect) {
++                matched.push((wi, wr[0]));
++                combined_view = union_rect(combined_view, *wr);
++            }
++        }
++        matched.sort_by(|a, b| a.1.total_cmp(&b.1));
++        let word_indices: Vec<usize> = matched.into_iter().map(|(wi, _)| wi).collect();
++        let fresh_raw: String = word_indices
++            .iter()
++            .filter_map(|&wi| words.get(wi))
++            .map(|w| w.text.as_str())
++            .collect::<Vec<_>>()
++            .join(" ");
++        let fresh_text = normalize_text(&fresh_raw);
++        if !fresh_text.is_empty() && fresh_text != region.text {
++            out.push(OcrDiscrepancy {
++                view_rect: combined_view,
++                user_rect: view_to_user_rect(combined_view, info),
++                embedded_text: region.text.clone(),
++                fresh_text,
++                word_indices,
++            });
++        }
++    }
++    out
++}
++
++#[cfg(test)]
++mod compare_embedded_tests {
++    use super::*;
++
++    fn make_scanned_pdf_with_embedded_text(session: &Session) -> Arc<Vec<u8>> {
++        let mut content = String::new();
++        content.push_str("q 1 0 0 1 0 0 cm 1 1 1 rg 0 0 612 792 re f Q\n");
++        content.push_str("BT /PCHelv 18 Tf 3 Tr 72 700 Td (Arbe1tsbeschermgung) Tj ET\n");
++        content.push_str("BT /PCHelv 18 Tf 3 Tr 72 640 Td (Rentenversmherungsnummer) Tj ET\n");
++        let mut doc = pdfcraft_create::from_contents(&[(612.0, 792.0, pdfcraft_cos::Dict::new(), content.into_bytes())]).unwrap();
++        let mut font = pdfcraft_cos::Dict::new();
++        font.set(b"Type".to_vec(), pdfcraft_cos::Object::name("Font"));
++        font.set(b"Subtype".to_vec(), pdfcraft_cos::Object::name("Type1"));
++        font.set(b"BaseFont".to_vec(), pdfcraft_cos::Object::name("Helvetica"));
++        font.set(b"Encoding".to_vec(), pdfcraft_cos::Object::name("WinAnsiEncoding"));
++        let fr = doc.add(font);
++        let page_ref = pdfcraft_model::pages(&doc)[0].obj;
++        let _ = doc.update_dict(page_ref, |d| {
++            let mut res = pdfcraft_cos::Dict::new();
++            let mut fonts = pdfcraft_cos::Dict::new();
++            fonts.set(b"PCHelv".to_vec(), pdfcraft_cos::Object::Ref(fr));
++            res.set(b"Font".to_vec(), pdfcraft_cos::Object::Dict(fonts));
++            d.set(b"Resources".to_vec(), pdfcraft_cos::Object::Dict(res));
++        });
++        session.write_new(&doc).unwrap()
++    }
++
++    #[test]
++    fn compare_keep_one_replace_one_no_duplicates_and_single_undo() {
++        let mut session = Session::new().with_clock(|| 1_700_000_000);
++        let bytes = make_scanned_pdf_with_embedded_text(&session);
++        let id = session.open("scan.pdf", None, bytes, None).unwrap();
++        let pixels_before = crate::export::Exporter::new(session.get(id).unwrap()).png(0, 72.0).unwrap();
++        let guard = session.ocr_guard(id).unwrap();
++
++        let fresh_words = vec![
++            PlacedWord {
++                text: "Arbeitsbescheinigung".into(),
++                origin: [72.0, 696.0],
++                across: [190.0, 0.0],
++                up: [0.0, 20.0],
++                confidence: Some(96.0),
++                source: "ocrs".into(),
++            },
++            PlacedWord {
++                text: "Rentenversicherungsnummer".into(),
++                origin: [72.0, 636.0],
++                across: [230.0, 0.0],
++                up: [0.0, 20.0],
++                confidence: Some(95.0),
++                source: "ocrs".into(),
++            },
++        ];
++        let found = vec![OcrPage { page: 0, words: fresh_words.clone(), already_on_page: 0, skipped: None, notes: Vec::new() }];
++        let diffs = session.compare_embedded_ocr(id, &found);
++        let page_diffs = diffs.get(&0).expect("expected 2 discrepant regions");
++        assert_eq!(page_diffs.len(), 2);
++        assert_eq!(page_diffs[0].embedded_text, "Arbe1tsbeschermgung");
++        assert_eq!(page_diffs[0].fresh_text, "Arbeitsbescheinigung");
++        assert_eq!(page_diffs[1].embedded_text, "Rentenversmherungsnummer");
++        assert_eq!(page_diffs[1].fresh_text, "Rentenversicherungsnummer");
++
++        // Keep region 0 original, replace ONLY region 1 as ONE undoable edit.
++        let keep_first = &page_diffs[1];
++        let replacement = OcrRegionReplacement {
++            page: 0,
++            remove_rects: vec![keep_first.user_rect],
++            words: keep_first.word_indices.iter().map(|&i| fresh_words[i].clone()).collect(),
++        };
++        let written = session.apply_ocr_replacements_checked(id, &[replacement], &guard).unwrap();
++        assert_eq!(written, 1);
++
++        let after = crate::tests::page_texts(&session, id)[0].clone();
++        assert!(after.contains("Arbe1tsbeschermgung"), "region 0 kept original: {after}");
++        assert!(after.contains("Rentenversicherungsnummer"), "region 1 replaced: {after}");
++        assert!(!after.contains("Rentenversmherungsnummer"), "old region 1 text removed (no duplicate): {after}");
++        assert_eq!(after.matches("Rentenversicherungsnummer").count(), 1, "no duplicate text: {after}");
++        assert_eq!(crate::export::Exporter::new(session.get(id).unwrap()).png(0, 72.0).unwrap(), pixels_before);
++
++        // Single undo restores the exact original embedded text.
++        assert!(session.undo(id).is_ok());
++        let undone = crate::tests::page_texts(&session, id)[0].clone();
++        assert!(undone.contains("Arbe1tsbeschermgung"), "undone keeps region 0: {undone}");
++        assert!(undone.contains("Rentenversmherungsnummer"), "single undo restores region 1: {undone}");
++        assert!(!undone.contains("Rentenversicherungsnummer"), "replaced text gone after single undo: {undone}");
++    }
++}
+diff --git a/crates/ocr/src/ocrs.rs b/crates/ocr/src/ocrs.rs
+index 03bbfef808e9c5101c8c50775b102f1e200fae00..98189cdbba49314e2a0194c49ffc6df93625679e 100644
+--- a/crates/ocr/src/ocrs.rs
++++ b/crates/ocr/src/ocrs.rs
+@@ -191,7 +191,7 @@ impl Ocr {
+         let before: Vec<Option<RectF>> = lines.iter_mut().map(|l| pad_line(l)).collect();
+         let read = self.engine.recognize_text(&input, &lines).map_err(|e| err(&e))?;
+         use ocrs::TextItem;
+-        Ok(read
++        let raw_lines: Vec<Line> = read
+             .into_iter()
+             .zip(before)
+             .filter_map(|(line, before)| line.map(|l| (l, before)))
+@@ -206,7 +206,8 @@ impl Ocr {
+                     .collect(),
+             })
+             .filter(|l| !l.words.is_empty())
+-            .collect())
++            .collect();
++        Ok(dedup_overlapping_words(raw_lines))
+     }
+
+     /// The words in a page, `rgb` (1 or 3 bytes per pixel) prepared as `page`. A page at least
+@@ -408,3 +409,112 @@ mod tests {
+         );
+     }
+ }
++
++/// Drop duplicate word detections that cover the same ink (#9821): when the detector reports one
++/// word twice (for instance both "Förderband." and an overlapping "rderband."), keep the more
++/// complete reading and drop the subsumed duplicate.
++pub(crate) fn dedup_overlapping_words(lines: Vec<Line>) -> Vec<Line> {
++    let mut flat: Vec<(usize, usize, Word)> = Vec::new();
++    for (li, line) in lines.into_iter().enumerate() {
++        for (wi, word) in line.words.into_iter().enumerate() {
++            flat.push((li, wi, word));
++        }
++    }
++    let mut dropped = vec![false; flat.len()];
++    for i in 0..flat.len() {
++        if dropped[i] {
++            continue;
++        }
++        for j in (i + 1)..flat.len() {
++            if dropped[j] {
++                continue;
++            }
++            if !same_ink(&flat[i].2.rect, &flat[j].2.rect) {
++                continue;
++            }
++            if prefers_first(&flat[i].2, &flat[j].2) {
++                dropped[j] = true;
++            } else {
++                dropped[i] = true;
++                break;
++            }
++        }
++    }
++    let mut max_line = 0usize;
++    for (li, _, _) in &flat {
++        if *li >= max_line {
++            max_line = li + 1;
++        }
++    }
++    let mut out: Vec<Vec<Word>> = vec![Vec::new(); max_line];
++    for ((li, _, word), drop_it) in flat.into_iter().zip(dropped) {
++        if !drop_it {
++            if let Some(bucket) = out.get_mut(li) {
++                bucket.push(word);
++            }
++        }
++    }
++    out.into_iter().filter(|words| !words.is_empty()).map(|words| Line { words }).collect()
++}
++
++fn same_ink(a: &[f32; 4], b: &[f32; 4]) -> bool {
++    let (aw, ah) = ((a[2] - a[0]).max(0.0), (a[3] - a[1]).max(0.0));
++    let (bw, bh) = ((b[2] - b[0]).max(0.0), (b[3] - b[1]).max(0.0));
++    if aw <= 0.0 || ah <= 0.0 || bw <= 0.0 || bh <= 0.0 {
++        return false;
++    }
++    let ox = (a[2].min(b[2]) - a[0].max(b[0])).max(0.0);
++    let oy = (a[3].min(b[3]) - a[1].max(b[1])).max(0.0);
++    if ox <= 0.0 || oy <= 0.0 {
++        return false;
++    }
++    let min_w = aw.min(bw);
++    let min_h = ah.min(bh);
++    if oy / min_h >= 0.5 && ox / min_w >= 0.5 {
++        return true;
++    }
++    let inter = f64::from(ox) * f64::from(oy);
++    let area_a = f64::from(aw) * f64::from(ah);
++    let area_b = f64::from(bw) * f64::from(bh);
++    let union = area_a + area_b - inter;
++    union > 0.0 && (inter / union) >= 0.45
++}
++
++fn prefers_first(a: &Word, b: &Word) -> bool {
++    let la = a.text.trim().chars().count();
++    let lb = b.text.trim().chars().count();
++    if la != lb {
++        return la > lb;
++    }
++    let wa = (a.rect[2] - a.rect[0]).max(0.0);
++    let wb = (b.rect[2] - b.rect[0]).max(0.0);
++    if (wa - wb).abs() > 1.0 {
++        return wa > wb;
++    }
++    a.confidence.unwrap_or(0.0) >= b.confidence.unwrap_or(0.0)
++}
++
++#[cfg(test)]
++mod dedup_tests {
++    use super::*;
++
++    #[test]
++    fn dedup_drops_overlapping_duplicate_word_keeps_distinct_neighbors() {
++        let lines = vec![
++            Line {
++                words: vec![
++                    Word::new("Großformat-Drucker", [10.3, 20.0, 154.2, 48.0], "ocrs"),
++                    Word::new("mit", [164.3, 20.0, 181.9, 48.0], "ocrs"),
++                    Word::new("Förderband.", [189.4, 20.0, 245.8, 48.0], "ocrs"),
++                    Word::new("Mit", [284.9, 20.0, 300.0, 48.0], "ocrs"),
++                ],
++            },
++            Line {
++                words: vec![Word::new("rderband.", [209.4, 20.0, 275.3, 48.0], "ocrs")],
++            },
++        ];
++        let cleaned = dedup_overlapping_words(lines);
++        let texts: Vec<&str> = cleaned.iter().flat_map(|l| &l.words).map(|w| w.text.as_str()).collect();
++        assert_eq!(texts, vec!["Großformat-Drucker", "mit", "Förderband.", "Mit"]);
++    }
++}
+diff --git a/crates/ui-egui/src/workflows/ocr_ui.rs b/crates/ui-egui/src/workflows/ocr_ui.rs
+index 3b43427e60da42cbd8f0cbfdd9e7901a76444525..96f1099df1f20bff2579af2b807dd03532f891d7 100644
+--- a/crates/ui-egui/src/workflows/ocr_ui.rs
++++ b/crates/ui-egui/src/workflows/ocr_ui.rs
+@@ -58,6 +58,8 @@ pub struct OcrDraft {
+     pub skip_text_pages: bool,
+     /// Batch: read everything, overriding both skips.
+     pub force_ocr: bool,
++    /// Compare embedded text on already-recognized scanned pages against a fresh OCR pass (#9827).
++    pub compare_embedded: bool,
+     /// Batch: where the searchable copies go (None: ask each time). Remembered from the last
+     /// batch's folder pick, so a repeated export into the same place does not re-ask.
+     pub output_folder: Option<String>,
+@@ -82,6 +84,7 @@ impl Default for OcrDraft {
+             skip_text_files: false,
+             skip_text_pages: true,
+             force_ocr: false,
++            compare_embedded: false,
+             output_folder: None,
+         }
+     }
+@@ -103,6 +106,7 @@ impl OcrDraft {
+             skip_text_files: self.skip_text_files,
+             skip_text_pages: self.skip_text_pages && !self.text_pages,
+             force_ocr: self.force_ocr,
++            compare_embedded: self.compare_embedded,
+             ..Default::default()
+         }
+     }
+diff --git a/crates/ui-egui/src/workflows/ocr_verify.rs b/crates/ui-egui/src/workflows/ocr_verify.rs
+index aaaa39dd6aa4f005807989021a859a08371088ab..0ddd3e64182177e1b9a7be7ffc0607cfc90aa61d 100644
+--- a/crates/ui-egui/src/workflows/ocr_verify.rs
++++ b/crates/ui-egui/src/workflows/ocr_verify.rs
+@@ -12,12 +12,12 @@
+ //! Accept/Reject/Re-OCR are ignored outside ReviewReady instead of acting on nothing (Reject
+ //! also throws away a reading whose Accept failed).
+
+-use std::collections::BTreeSet;
++use std::collections::{BTreeMap, BTreeSet};
+ use std::path::PathBuf;
+ use std::sync::Arc;
+
+ use craft::host::queue::Priority;
+-use pdfcraft_engine::ocr::{OcrGuard, OcrPage, OcrSettings, OutputMode, PlacedWord, clamp_region};
++use pdfcraft_engine::ocr::{OcrDiscrepancy, OcrGuard, OcrPage, OcrRegionReplacement, OcrSettings, OutputMode, PlacedWord, clamp_region};
+ use pdfcraft_engine::{DocId, Session};
+
+ // PLAN: assumed `super::job_count::JobCount` (pdf-print-ocr-w6): `Default`, `set(done, total)`, `read() -> (usize, usize)`, `cancel()`, `cancelled() -> bool`.
+@@ -85,6 +85,12 @@ pub enum Op {
+         before: Vec<PlacedWord>,
+         keys: PageKeys,
+     },
++    /// Toggle Keep original vs Replace with OCR for one discrepant region.
++    RegionDecision {
++        key: (usize, usize),
++        before: bool,
++        after: bool,
++    },
+ }
+
+ /// One page's positional review marks (word indices), saved when its word list is replaced.
+@@ -221,6 +227,12 @@ pub struct OcrVerify {
+     pub doc: Option<DocId>,
+     /// The recognition results, in page order, as read (review edits mutate them).
+     pub pages: Vec<OcrPage>,
++    /// Discrepant regions comparing embedded text vs fresh OCR, per page (#9827).
++    pub discrepancies: BTreeMap<usize, Vec<OcrDiscrepancy>>,
++    /// Per-discrepancy decision: `true` = Replace with OCR, `false` / absent = Keep original.
++    pub region_replace: BTreeMap<(usize, usize), bool>,
++    /// Currently highlighted discrepant region `(page, index)`.
++    pub selected_discrepancy: Option<(usize, usize)>,
+     /// What applying the results still expects of the document.
+     pub guard: Option<OcrGuard>,
+     pub review: Review,
+@@ -280,6 +292,9 @@ impl Default for OcrVerify {
+             phase: Phase::Idle,
+             doc: None,
+             pages: Vec::new(),
++            discrepancies: BTreeMap::new(),
++            region_replace: BTreeMap::new(),
++            selected_discrepancy: None,
+             guard: None,
+             review: Review::default(),
+             selected: None,
+@@ -305,6 +320,9 @@ impl OcrVerify {
+         self.doc = Some(doc);
+         self.guard = Some(guard);
+         self.pages = found;
++        self.discrepancies.clear();
++        self.region_replace.clear();
++        self.selected_discrepancy = None;
+         self.review = Review::default();
+         self.selected = None;
+         self.region = None;
+@@ -628,6 +646,10 @@ impl OcrVerify {
+                 }
+                 self.restore_page_keys(page, keys);
+             }
++            Op::RegionDecision { key, before, .. } => {
++                self.region_replace.insert(key, before);
++                self.selected_discrepancy = Some(key);
++            }
+         }
+         true
+     }
+@@ -802,6 +824,44 @@ impl OcrVerify {
+             .collect()
+     }
+
++    /// Discrepant regions on `page`, if compare-embedded ran and found differences.
++    pub fn page_discrepancies(&self, page: usize) -> &[OcrDiscrepancy] {
++        self.discrepancies.get(&page).map(Vec::as_slice).unwrap_or(&[])
++    }
++
++    pub fn has_discrepancies(&self) -> bool {
++        self.discrepancies.values().any(|v| !v.is_empty())
++    }
++
++    pub fn discrepancy_count(&self) -> usize {
++        self.discrepancies.values().map(Vec::len).sum()
++    }
++
++    pub fn is_region_replaced(&self, key: (usize, usize)) -> bool {
++        self.region_replace.get(&key).copied().unwrap_or(false)
++    }
++
++    pub fn replaced_region_count(&self) -> usize {
++        self.discrepancies
++            .iter()
++            .map(|(page, list)| (0..list.len()).filter(|&di| self.is_region_replaced((*page, di))).count())
++            .sum()
++    }
++
++    pub fn set_region_replace(&mut self, key: (usize, usize), replace: bool) -> bool {
++        if !self.in_review() || self.page_discrepancies(key.0).get(key.1).is_none() {
++            return false;
++        }
++        let before = self.is_region_replaced(key);
++        self.selected_discrepancy = Some(key);
++        if before == replace {
++            return false;
++        }
++        self.region_replace.insert(key, replace);
++        self.review.history.push(Op::RegionDecision { key, before, after: replace });
++        true
++    }
++
+     /// Accept in searchable mode: apply the reviewed words as ONE undoable step on the open
+     /// document, but only while the session is still the one that was read. Ignored outside
+     /// ReviewReady; zero words and a stale session are typed failures (edits kept).
+@@ -812,6 +872,46 @@ impl OcrVerify {
+         }
+         let Some(guard) = self.guard.clone() else { return Ok(0) };
+         let Some(doc) = self.doc else { return Ok(0) };
++        if self.has_discrepancies() {
++            let mut replacements = Vec::new();
++            for (&page, list) in &self.discrepancies {
++                let Some(pg) = self.page(page) else { continue };
++                let mut remove_rects = Vec::new();
++                let mut words = Vec::new();
++                for (di, disc) in list.iter().enumerate() {
++                    if !self.is_region_replaced((page, di)) {
++                        continue;
++                    }
++                    remove_rects.push(disc.user_rect);
++                    for &wi in &disc.word_indices {
++                        if !self.review.removed.contains(&(page, wi)) {
++                            if let Some(w) = pg.words.get(wi) {
++                                if !w.text.trim().is_empty() {
++                                    words.push(w.clone());
++                                }
++                            }
++                        }
++                    }
++                }
++                if !remove_rects.is_empty() || !words.is_empty() {
++                    replacements.push(OcrRegionReplacement { page, remove_rects, words });
++                }
++            }
++            if replacements.is_empty() {
++                return Err("Choose at least one region to replace, or click Reject to keep the original text".into());
++            }
++            return match session.apply_ocr_replacements_checked(doc, &replacements, &guard) {
++                Ok(n) => {
++                    self.finish();
++                    Ok(n)
++                }
++                Err(why) => {
++                    self.phase = Phase::RecoverableError;
++                    self.message = why.clone();
++                    Err(why)
++                }
++            };
++        }
+         // Pages accepted page-by-page are already in the document; never write them twice.
+         let applied = &self.review.applied_pages;
+         let pages: Vec<OcrPage> = self.live_pages().into_iter().filter(|p| !applied.contains(&p.page)).collect();
+@@ -1121,6 +1221,9 @@ impl OcrVerify {
+         let read = found.iter().filter(|p| p.skipped.is_none()).count();
+         let found_words: usize = found.iter().map(|p| p.words.len()).sum();
+         self.pages = found;
++        self.discrepancies.clear();
++        self.region_replace.clear();
++        self.selected_discrepancy = None;
+         self.review = Review::default();
+         self.selected = None;
+         self.region = None;
+@@ -1219,7 +1322,7 @@ impl OcrVerify {
+         app.verify_jobs.run_inline(1);
+         while let Some(done) = app.verify_jobs.try_recv() {
+             match (done.key, done.result) {
+-                (VerifyJob::Run(ticket), VerifyDone::Run(result)) => self.land_run(ticket, result),
++                (VerifyJob::Run(ticket), VerifyDone::Run(result)) => self.land_run(app, ticket, result),
+                 (VerifyJob::Reread(ticket), VerifyDone::Reread(result)) => self.land_reread(app, ticket, result),
+                 _ => {}
+             }
+@@ -1244,7 +1347,7 @@ impl OcrVerify {
+
+     /// Store a finished run, unless it is not the run in flight. A cancel keeps the pages the
+     /// run had read.
+-    fn land_run(&mut self, ticket: u64, result: Result<Vec<OcrPage>, String>) {
++    fn land_run(&mut self, app: &PdfCraftApp, ticket: u64, result: Result<Vec<OcrPage>, String>) {
+         let Some((current, count)) = &self.run else { return };
+         if *current != ticket {
+             return;
+@@ -1252,7 +1355,26 @@ impl OcrVerify {
+         let cancelled = count.cancelled();
+         self.run = None;
+         match result {
+-            Ok(found) => self.finished(found, cancelled),
++            Ok(found) => {
++                let compare = app.ocr_draft.compare_embedded;
++                let doc = self.doc;
++                self.finished(found, cancelled);
++                if compare {
++                    if let Some(doc) = doc {
++                        self.discrepancies = app.session.compare_embedded_ocr(doc, &self.pages);
++                        self.selected_discrepancy = self
++                            .discrepancies
++                            .iter()
++                            .find_map(|(&p, list)| (!list.is_empty()).then_some((p, 0)));
++                        let count = self.discrepancy_count();
++                        if count > 0 {
++                            self.message = format!(
++                                "Compared embedded text with fresh OCR: {count} discrepant region(s) found. Keep original or replace selected regions, then Accept."
++                            );
++                        }
++                    }
++                }
++            }
+             Err(why) => self.failed(&why),
+         }
+     }
+@@ -1282,6 +1404,13 @@ fn apply(app: &mut PdfCraftApp, ctx: &egui::Context, n: Intents) {
+         if let Some(k) = n.select_word {
+             v.select(k);
+         }
++        if let Some(dk) = n.select_discrepancy {
++            v.selected_discrepancy = Some(dk);
++            v.current = dk.0;
++        }
++        if let Some((page, di, replace)) = n.toggle_region_replace {
++            v.set_region_replace((page, di), replace);
++        }
+         if n.toggle_page_verified {
+             let on = !v.review.verified_pages.contains(&v.current);
+             v.set_page_verified(v.current, on);
+diff --git a/crates/ui-egui/src/workflows/ocr_verify/panes.rs b/crates/ui-egui/src/workflows/ocr_verify/panes.rs
+index 9834364..3355769 100644
+--- a/crates/ui-egui/src/workflows/ocr_verify/panes.rs
++++ b/crates/ui-egui/src/workflows/ocr_verify/panes.rs
+@@ -4,11 +4,12 @@
+ use std::borrow::Cow;
+
+ use craft::behavior::{DisplayOrder, ItemSource, Selection, SelectionChange};
+-use craft::theme::TypeRole;
++use craft::theme::variant::{Emphasis, Tone};
++use craft::theme::{TypeRole, Variant};
+ use craft::ui::buttons::Button;
+ use craft::ui::choice::Checkbox;
+ use craft::ui::contract::{Bind, CollectionEvent, Props as _, SelectMode, Show as _, ShowCollection as _, ShowContainer as _};
+-use craft::ui::display::{Picture, Shade, Text};
++use craft::ui::display::{Badge, Divider, Picture, Shade, Text};
+ use craft::ui::layout_components::{Row, Stack};
+ use craft::ui::list::{List, ListRow, ThumbAspect};
+ use craft::ui::patterns::panels::Inspector;
+@@ -90,6 +91,50 @@ pub(super) fn pages(app: &PdfCraftApp, ui: &mut egui::Ui, n: &mut Intents) {
+ pub(super) fn text(app: &PdfCraftApp, ui: &mut egui::Ui, n: &mut Intents) {
+     let v = &app.ocr_verify;
+     let Some(pg) = v.page(v.current) else { return };
++    let diffs = v.page_discrepancies(pg.page);
++    if !diffs.is_empty() {
++        let replaced = (0..diffs.len()).filter(|&di| v.is_region_replaced((pg.page, di))).count();
++        Text::new(format!("{} discrepant region(s) · {} marked to replace", diffs.len(), replaced))
++            .role(TypeRole::Caption)
++            .shade(Shade::Muted)
++            .show(ui);
++        Stack::new().scroll(craft::ui::contract::Scroll::vertical()).room_height(260.0).show(ui, |ui, _| {
++            for (di, disc) in diffs.iter().enumerate() {
++                let key = (pg.page, di);
++                let replace = v.is_region_replaced(key);
++                let selected = v.selected_discrepancy == Some(key);
++                if di > 0 {
++                    Divider::horizontal().show(ui);
++                }
++                Row::new().wrap(true).show(ui, |ui, _| {
++                    let region_variant = if selected { Variant::PRIMARY } else { Variant::SECONDARY };
++                    if Button::new(format!("Region {}", di + 1)).variant(region_variant).show(ui).clicked() {
++                        n.select_discrepancy = Some(key);
++                    }
++                    if selected {
++                        Badge::new("Selected").variant(Variant::look(Emphasis::Soft, Tone::Neutral)).show(ui);
++                    }
++                    let (label, tone) = if replace { ("Will replace", Tone::Good) } else { ("Keeping original", Tone::Warn) };
++                    Badge::new(label).variant(Variant::look(Emphasis::Soft, tone)).show(ui);
++                });
++                Text::new(format!("Embedded: {}", disc.embedded_text)).role(TypeRole::Caption).shade(Shade::Muted).show(ui);
++                Text::new(format!("Fresh OCR: {}", disc.fresh_text)).role(TypeRole::Caption).show(ui);
++                Row::new().wrap(true).show(ui, |ui, _| {
++                    let keep_variant = if !replace { Variant::PRIMARY } else { Variant::SECONDARY };
++                    let rep_variant = if replace { Variant::PRIMARY } else { Variant::SECONDARY };
++                    if Button::new(format!("Keep original #{}", di + 1)).variant(keep_variant).show(ui).clicked() {
++                        n.select_discrepancy = Some(key);
++                        n.toggle_region_replace = Some((pg.page, di, false));
++                    }
++                    if Button::new(format!("Replace region #{}", di + 1)).variant(rep_variant).show(ui).clicked() {
++                        n.select_discrepancy = Some(key);
++                        n.toggle_region_replace = Some((pg.page, di, true));
++                    }
++                });
++            }
++        });
++        return;
++    }
+     if let Some(why) = &pg.skipped {
+         Text::new(why.clone()).shade(Shade::Muted).role(TypeRole::Caption).show(ui);
+         return;
+diff --git a/crates/ui-egui/src/workflows/ocr_verify/screen.rs b/crates/ui-egui/src/workflows/ocr_verify/screen.rs
+index adcd0b91736fe8b368c073ccbbe23d147d077068..b94557a5ecaa82a8f2f46afeec365e2de64397e3 100644
+--- a/crates/ui-egui/src/workflows/ocr_verify/screen.rs
++++ b/crates/ui-egui/src/workflows/ocr_verify/screen.rs
+@@ -43,6 +43,8 @@ pub(super) struct Intents {
+     pub(super) reject_page: bool,
+     pub(super) select_page: Option<usize>,
+     pub(super) select_word: Option<(usize, usize)>,
++    pub(super) select_discrepancy: Option<(usize, usize)>,
++    pub(super) toggle_region_replace: Option<(usize, usize, bool)>,
+     pub(super) correct: Option<String>,
+     pub(super) set_removed: Option<bool>,
+     pub(super) set_word_verified: Option<bool>,
+@@ -196,7 +198,7 @@ fn options_bar(app: &mut PdfCraftApp, ui: &mut Ui, n: &mut Intents) {
+     let d = &mut app.ocr_draft;
+     let review = v.phase == Phase::ReviewReady;
+     let run_enabled = v.can_run() && v.reread.is_none();
+-    let accept_enabled = review && v.word_count() + v.review.applied_pages.len() > 0;
++    let accept_enabled = review && if v.has_discrepancies() { v.replaced_region_count() > 0 } else { v.word_count() + v.review.applied_pages.len() > 0 };
+     let (running, rereading, can_reject) = (v.phase == Phase::Running, v.reread.is_some(), v.can_reject());
+     let page_done = review && v.review.verified_pages.contains(&v.current);
+
+@@ -235,8 +237,13 @@ fn options_bar(app: &mut PdfCraftApp, ui: &mut Ui, n: &mut Intents) {
+             (&mut d.deskew, tl!("Deskew"), tl!("Straightens skewed text lines before reading")),
+             (&mut d.denoise, tl!("Denoise"), tl!("A 3×3 median filter against scan speckle")),
+             (&mut d.binarize, tl!("Binarize"), tl!("Sauvola binarization: ink to black, paper to white")),
++            (
++                &mut d.compare_embedded,
++                tl!("Compare embedded text"),
++                tl!("Re-read scanned pages that already have an embedded text layer and highlight discrepant regions"),
++            ),
+         ] {
+-            Checkbox::new(Bind::bound(flag)).label(label).tooltip(format!("{label} \u{2014} {why}")).show(ui);
++            Checkbox::new(Bind::bound(flag)).label(label).tooltip(format!("{label} - {why}")).show(ui);
+         }
+     };
+     let mut scope = |ui: &mut Ui| {
+diff --git a/crates/ui-egui/src/workflows/ocr_verify/source.rs b/crates/ui-egui/src/workflows/ocr_verify/source.rs
+index 0c264d2..9971dfd 100644
+--- a/crates/ui-egui/src/workflows/ocr_verify/source.rs
++++ b/crates/ui-egui/src/workflows/ocr_verify/source.rs
+@@ -56,6 +56,27 @@ pub(super) fn page_state(app: &PdfCraftApp, ctx: &egui::Context, doc: DocId, pag
+ }
+
+ /// One recognized word as the pane draws and hits it, in view-space points.
++struct DiscrepancyShape {
++    key: (usize, usize),
++    rect: [f32; 4],
++    replace: bool,
++    selected: bool,
++}
++
++fn discrepancy_shapes(app: &PdfCraftApp, page: usize) -> Vec<DiscrepancyShape> {
++    let v = &app.ocr_verify;
++    v.page_discrepancies(page)
++        .iter()
++        .enumerate()
++        .map(|(di, d)| DiscrepancyShape {
++            key: (page, di),
++            rect: d.view_rect,
++            replace: v.is_region_replaced((page, di)),
++            selected: v.selected_discrepancy == Some((page, di)),
++        })
++        .collect()
++}
++
+ struct WordShape {
+     key: (usize, usize),
+     /// The corners in order.
+@@ -141,6 +162,7 @@ enum Finished {
+ /// region needs no further mapping.
+ pub(super) struct RegionTool {
+     words: Vec<WordShape>,
++    discrepancies: Vec<DiscrepancyShape>,
+     region: Option<[f32; 4]>,
+     page: Size,
+     drag: Option<Drag>,
+@@ -150,7 +172,19 @@ pub(super) struct RegionTool {
+ impl RegionTool {
+     /// A tool over a page of `page` view-space points showing `words` and the chosen `region`.
+     fn new(words: Vec<WordShape>, region: Option<[f32; 4]>, page: Size) -> Self {
+-        RegionTool { words, region, page, drag: None, finished: None }
++        RegionTool { words, discrepancies: Vec::new(), region, page, drag: None, finished: None }
++    }
++
++    fn with_discrepancies(mut self, discrepancies: Vec<DiscrepancyShape>) -> Self {
++        self.discrepancies = discrepancies;
++        self
++    }
++
++    fn hit_discrepancy(&self, at: Pos2) -> Option<(usize, usize)> {
++        self.discrepancies
++            .iter()
++            .find(|d| at.x >= d.rect[0] - 2.0 && at.x <= d.rect[2] + 2.0 && at.y >= d.rect[1] - 2.0 && at.y <= d.rect[3] + 2.0)
++            .map(|d| d.key)
+     }
+
+     /// `at` kept on the page.
+@@ -218,27 +252,47 @@ impl CanvasTool for RegionTool {
+
+     fn paint(&self, draw: &Draw<'_>, cx: &ToolContext<'_>) {
+         let (Some(space), Some(style)) = (cx.space(), cx.style()) else { return };
+-        let on_screen = |quad: &[Pos2; 4]| quad.map(|p| space.view.to_screen(Point::new(f64::from(p.x), f64::from(p.y)))).to_vec();
+-        for word in &self.words {
+-            let quad = on_screen(&word.quad);
+-            if word.removed {
+-                // Removed: dimmed, struck through — still there, still restorable.
+-                draw.fill(&PaintShape::Polygon(quad.clone()), style.tone_fill(Tone::Neutral));
+-                draw.stroke(&PaintShape::Path(vec![quad[0], quad[2]]), StrokeWidth::Thin, style.tone(Tone::Neutral));
+-                continue;
++        if self.discrepancies.is_empty() {
++            let on_screen = |quad: &[Pos2; 4]| quad.map(|p| space.view.to_screen(Point::new(f64::from(p.x), f64::from(p.y)))).to_vec();
++            for word in &self.words {
++                let quad = on_screen(&word.quad);
++                if word.removed {
++                    // Removed: dimmed, struck through — still there, still restorable.
++                    draw.fill(&PaintShape::Polygon(quad.clone()), style.tone_fill(Tone::Neutral));
++                    draw.stroke(&PaintShape::Path(vec![quad[0], quad[2]]), StrokeWidth::Thin, style.tone(Tone::Neutral));
++                    continue;
++                }
++                if let Some(band) = word.band {
++                    draw.fill(&PaintShape::Polygon(quad.clone()), style.tone_fill(band_tone(band)));
++                }
++                let outline = if word.selected {
++                    (StrokeWidth::Medium, style.color(style.tokens.color.accent.solid))
++                } else if word.corrected {
++                    (StrokeWidth::Thin, style.color(style.tokens.color.text.normal))
++                } else {
++                    // The band's outline; a word without a confidence reads as unmeasured.
++                    (StrokeWidth::Hairline, style.tone(word.band.map_or(Tone::Neutral, band_tone)))
++                };
++                draw.stroke(&PaintShape::Polygon(quad), outline.0, outline.1);
+             }
+-            if let Some(band) = word.band {
+-                draw.fill(&PaintShape::Polygon(quad.clone()), style.tone_fill(band_tone(band)));
++        }
++        // Discrepant regions comparing embedded text vs fresh OCR (#9827).
++        // Outline only (no opaque tone_fill) so scanned page ink stays sharp and readable.
++        // Keep/replace uses semantic tone (Warn = keeping original, Good = will replace);
++        // selection draws a distinct outer accent ring so selected state stays visible for both.
++        for disc in &self.discrepancies {
++            let a = space.view.to_screen(Point::new(f64::from(disc.rect[0]), f64::from(disc.rect[1])));
++            let b = space.view.to_screen(Point::new(f64::from(disc.rect[2]), f64::from(disc.rect[3])));
++            let r = Rect::from_two_pos(a, b).expand(3.0);
++            let tone = if disc.replace { Tone::Good } else { Tone::Warn };
++            draw.stroke(&PaintShape::Rect(r, egui::CornerRadius::same(3)), StrokeWidth::Medium, style.tone(tone));
++            if disc.selected {
++                draw.stroke(
++                    &PaintShape::Rect(r.expand(3.0), egui::CornerRadius::same(5)),
++                    StrokeWidth::Medium,
++                    style.color(style.tokens.color.accent.solid),
++                );
+             }
+-            let outline = if word.selected {
+-                (StrokeWidth::Medium, style.color(style.tokens.color.accent.solid))
+-            } else if word.corrected {
+-                (StrokeWidth::Thin, style.color(style.tokens.color.text.normal))
+-            } else {
+-                // The band's outline; a word without a confidence reads as unmeasured.
+-                (StrokeWidth::Hairline, style.tone(word.band.map_or(Tone::Neutral, band_tone)))
+-            };
+-            draw.stroke(&PaintShape::Polygon(quad), outline.0, outline.1);
+         }
+         // The chosen region and the one being drawn right now.
+         let drawn = self.drag.map(|d| Rect::from_two_pos(space.view.to_screen(d.start), space.view.to_screen(d.at)));
+@@ -265,7 +319,7 @@ pub(super) fn show(app: &mut PdfCraftApp, ui: &mut Ui, n: &mut Intents) {
+     let look = ThumbPaint::default().states(StateLook::Captioned);
+     let size = Size::new(f64::from(info.width.max(1.0)), f64::from(info.height.max(1.0)));
+     let pixels = PixelSize::new(info.width.ceil().max(1.0) as u32, info.height.ceil().max(1.0) as u32);
+-    let mut tool = RegionTool::new(word_shapes(app, &info, page), app.ocr_verify.region, size);
++    let mut tool = RegionTool::new(word_shapes(app, &info, page), app.ocr_verify.region, size).with_discrepancies(discrepancy_shapes(app, page));
+
+     // PLAN: assumed a kept `Bind<CanvasView>` lets the canvas own its view, fitted to the page when first shown (no `ToolHostResponse::view` copy).
+     let shown = Canvas::new(tl!("Source page")).view(Bind::kept()).document(ViewTarget::new(size)).show(ui, |ui, body| {
+@@ -287,6 +341,11 @@ pub(super) fn show(app: &mut PdfCraftApp, ui: &mut Ui, n: &mut Intents) {
+
+     match tool.finished.take() {
+         Some(Finished::Region(region)) => app.ocr_verify.region = Some(region),
+-        Some(Finished::Click(at)) => n.select_word = tool.hit(at),
++        Some(Finished::Click(at)) => {
++            if let Some(dk) = tool.hit_discrepancy(at) {
++                n.select_discrepancy = Some(dk);
++            }
++            n.select_word = tool.hit(at);
++        }
+         None => {}
+     }

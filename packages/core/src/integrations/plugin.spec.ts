@@ -1,6 +1,14 @@
 import { createHmac } from "node:crypto";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 
 import { resetAppConfigForTests } from "../app-config/index.js";
 import { decodeOAuthState, encodeOAuthState } from "../server/google-oauth.js";
@@ -58,6 +66,9 @@ const failIntegrationCampaignTaskDeliveryContainmentMock = vi.hoisted(() =>
 );
 const markTaskCompletedMock = vi.hoisted(() => vi.fn());
 const markTaskFailedMock = vi.hoisted(() => vi.fn());
+const queueIntegrationFailureNoticeMock = vi.hoisted(() =>
+  vi.fn(async () => "unavailable"),
+);
 const markTaskRetryableMock = vi.hoisted(() => vi.fn());
 const markTaskDeliveryRetryableMock = vi.hoisted(() => vi.fn());
 const stageTaskDeliveryPayloadMock = vi.hoisted(() => vi.fn());
@@ -242,6 +253,11 @@ vi.mock("./integration-durable-dispatch.js", async () => {
   };
 });
 
+vi.mock("./integration-failure-notice.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./integration-failure-notice.js")>()),
+  queueIntegrationFailureNotice: queueIntegrationFailureNoticeMock,
+}));
+
 vi.mock("./google-docs-poller.js", () => ({
   startGoogleDocsPoller: startGoogleDocsPollerMock,
   stopGoogleDocsPoller: stopGoogleDocsPollerMock,
@@ -265,6 +281,15 @@ vi.mock("../resources/store.js", () => ({
     owner === "workspace" || owner.startsWith("workspace:"),
   ensurePersonalDefaults: vi.fn(async () => {}),
   resourceGet: resourceGetMock,
+  resourceGetMany: (ids: string[]) =>
+    Promise.all(ids.map(() => resourceGetMock())),
+  resourceGetManySettled: (ids: string[]) =>
+    Promise.allSettled(ids.map(() => resourceGetMock())),
+  withResourceReadSnapshot: (
+    _owners: unknown,
+    _paths: unknown,
+    read: () => Promise<unknown>,
+  ) => read(),
   resourceGetByPath: resourceGetByPathMock,
   resourceList: resourceListMock,
   resourceListAccessible: resourceListAccessibleMock,
@@ -823,6 +848,54 @@ describe("integrations plugin routes", () => {
       },
     });
   });
+
+  it("refuses a Slack install from the AUTH_DISABLED identity off loopback", async () => {
+    getSessionMock.mockResolvedValue({ email: "dev@local.test" });
+    getOrgContextMock.mockResolvedValue({ orgId: null, role: null });
+    isLoopbackRequestMock.mockReturnValue(false);
+    onTestFinished(() => {
+      isLoopbackRequestMock.mockReturnValue(true);
+    });
+    const nitroApp = createNitroApp();
+    await createIntegrationsPlugin({ adapters: [] })(nitroApp);
+
+    const result = await dispatch(
+      nitroApp,
+      "/_agent-native/integrations/slack/oauth/install?return=%2Fmessaging",
+    );
+
+    expect(result.status).toBe(403);
+    expect(result.body).toMatchObject({
+      errorCode: "privileged_operation_refused",
+    });
+    expect(resolveSecretMock).not.toHaveBeenCalled();
+  });
+
+  it.each(["disconnect", "test"])(
+    "refuses to %s a Slack installation for the AUTH_DISABLED identity off loopback",
+    async (action) => {
+      getSessionMock.mockResolvedValue({ email: "dev@local.test" });
+      isLoopbackRequestMock.mockReturnValue(false);
+      onTestFinished(() => {
+        isLoopbackRequestMock.mockReturnValue(true);
+      });
+      const nitroApp = createNitroApp();
+      await createIntegrationsPlugin({ adapters: [] })(nitroApp);
+
+      const result = await dispatch(
+        nitroApp,
+        "/_agent-native/integrations/installations",
+        "POST",
+        { id: "install-1", action },
+      );
+
+      expect(result.status).toBe(403);
+      expect(result.body).toMatchObject({
+        errorCode: "privileged_operation_refused",
+      });
+      expect(getOrgContextMock).not.toHaveBeenCalled();
+    },
+  );
 
   it("resolves Slack OAuth credentials inside the signed-in request context", async () => {
     getSessionMock.mockResolvedValue({
@@ -2451,6 +2524,61 @@ describe("integrations plugin routes", () => {
         expect(markTaskRetryableMock).not.toHaveBeenCalled();
       }
       expect(markTaskCompletedMock).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([
+    { notice: "queued", retried: 0, failed: 0 },
+    { notice: "busy", retried: 1, failed: 0 },
+    { notice: "unavailable", retried: 0, failed: 1 },
+  ])(
+    "handles a last failed try when the failure notice is $notice",
+    async ({ notice, retried, failed }) => {
+      process.env.NODE_ENV = "development";
+      const task = {
+        id: "last-try-task",
+        platform: "fake",
+        externalThreadId: "thread-last-try",
+        payload: JSON.stringify({
+          incoming: {
+            platform: "fake",
+            externalThreadId: "thread-last-try",
+            text: "hello",
+            platformContext: {},
+            timestamp: 1,
+          },
+        }),
+        ownerEmail: "owner+qa@example.com",
+        orgId: null,
+        status: "processing",
+        attempts: 3,
+        errorMessage: null,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        completedAt: null,
+      };
+      claimPendingTaskMock.mockResolvedValueOnce(task);
+      processIntegrationTaskMock.mockRejectedValueOnce(
+        new Error("setup failed"),
+      );
+      queueIntegrationFailureNoticeMock.mockResolvedValueOnce(notice);
+      const nitroApp = createNitroApp();
+      await createIntegrationsPlugin({ adapters: [adapter] })(nitroApp);
+
+      const result = await dispatch(
+        nitroApp,
+        "/_agent-native/integrations/process-task",
+        "POST",
+        { taskId: task.id },
+      );
+
+      expect(result.status).toBe(500);
+      expect(queueIntegrationFailureNoticeMock).toHaveBeenCalledWith(
+        task.id,
+        "setup failed",
+      );
+      expect(markTaskRetryableMock).toHaveBeenCalledTimes(retried);
+      expect(markTaskFailedMock).toHaveBeenCalledTimes(failed);
     },
   );
 

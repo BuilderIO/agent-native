@@ -2,13 +2,18 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
 import type { DbExec } from "../db/client.js";
+import { registerErrorCaptureProvider } from "../server/capture-error.js";
 import {
   StaleExecutionFenceError,
+  withExecutionFence,
   withFencedExecutionWrite,
 } from "./execution-fence.js";
 import type { ActiveRun } from "./run-manager.js";
 
 let pglite: Awaited<ReturnType<typeof createTestPglite>>;
+let failAbortConfirmation = false;
+let failRelease = false;
+let afterAbortConfirmation: null | (() => Promise<unknown>) = null;
 
 function getExecutor(): DbExec {
   return {
@@ -17,13 +22,38 @@ function getExecutor(): DbExec {
         await pglite.exec(input);
         return { rows: [], rowsAffected: 0 };
       }
+      const confirmsAbort = input.sql.includes(
+        "JOIN agent_execution_leases AS lease",
+      );
+      if (failAbortConfirmation && confirmsAbort) {
+        throw new Error("abort confirmation unavailable");
+      }
       const result = await pglite.query(input.sql, input.args ?? []);
+      if (confirmsAbort) await afterAbortConfirmation?.();
       return {
         rows: result.rows,
         rowsAffected: result.affectedRows ?? result.rowCount ?? 0,
       };
     },
-    transaction: (fn) => pglite.transaction((tx) => fn(tx)),
+    transaction: (fn) =>
+      pglite.transaction((tx) =>
+        fn({
+          ...tx,
+          execute: async (input) => {
+            if (
+              failRelease &&
+              typeof input !== "string" &&
+              input.sql.includes("AND lease_expires_at > clock_timestamp()") &&
+              /SET lease_expires_at = clock_timestamp\(\),\s+updated_at/.test(
+                input.sql,
+              )
+            ) {
+              throw new Error("release unavailable");
+            }
+            return tx.execute(input);
+          },
+        }),
+      ),
   };
 }
 
@@ -73,15 +103,22 @@ vi.mock("../db/ddl-guard.js", () => ({
   ensureTableExists: async () => true,
 }));
 
-const { abortRunAndTurnDurably, abortRunDurably, startRun } =
-  await import("./run-manager.js");
+const {
+  abortRun,
+  abortRunAndTurnDurably,
+  abortTurnByRefDurably,
+  abortRunDurably,
+  startRun,
+} = await import("./run-manager.js");
 const {
   AgentRunEventNotPersistedError,
-  ensureRunTables,
-  insertRun,
+  claimTaskExecutionLease,
   claimTurnExecutionLease,
-  markRunAborted,
+  ensureRunTables,
+  getRunEventsSince,
+  insertRun,
   isTurnAborted,
+  markRunAborted,
   updateRunStatusIfRunning,
 } = await import("./run-store.js");
 const { buildAssistantTurnFromRunJournal } =
@@ -209,7 +246,523 @@ function savedText(reply: { content: { type: string; text?: string }[] }) {
     .join("");
 }
 
+it("projects the reply from a private run's journal with its tool data redacted", async () => {
+  const runId = "run-private-reply";
+  const threadId = "thread-private-reply";
+  const input = { body: "omitted-tool-input" };
+  const result = "omitted-tool-result";
+  const reply = "I found the requested record.";
+  const run = startRun(
+    runId,
+    threadId,
+    async (send) => {
+      await send({ type: "text", text: "I’ll check the record." });
+      await send({
+        type: "tool_start",
+        tool: "read",
+        id: "read-1",
+        input,
+        omitFromPersistedHistory: true,
+      });
+      await send({
+        type: "tool_done",
+        tool: "read",
+        id: "read-1",
+        input,
+        result,
+      });
+      await send({ type: "clear", allText: true });
+      await send({ type: "thinking", text: "omitted-reasoning" });
+      await send({
+        type: "text",
+        text: "omitted-explicit-text",
+        omitFromPersistedHistory: true,
+      });
+      const finalText = { type: "text" as const, text: reply, result };
+      await send(finalText);
+    },
+    undefined,
+    { softTimeoutMs: 0, noProgressTimeoutMs: 0, executionLease: true },
+  );
+  await run.finalized;
+
+  const journal = await getRunEventsSince(runId, 0);
+  expect(journal.map(({ eventData }) => JSON.parse(eventData))).toEqual(
+    expect.arrayContaining([
+      { type: "text", text: reply },
+      expect.objectContaining({
+        type: "tool_done",
+        input: {},
+        result: "[Private content omitted]",
+        omitFromPersistedHistory: true,
+      }),
+    ]),
+  );
+  const { assistant } = await buildAssistantTurnFromRunJournal({
+    threadId,
+    turnId: run.turnId,
+    runId,
+    runEvents: run.events,
+  });
+  expect(assistant?.content).toEqual([
+    expect.objectContaining({
+      type: "tool-call",
+      args: {},
+      argsText: "{}",
+      result: "[Private content omitted]",
+    }),
+    { type: "text", text: reply, omitFromModelHistory: true },
+  ]);
+  expect(JSON.stringify({ journal, assistant })).not.toMatch(
+    /omitted-(tool-input|tool-result|reasoning|explicit-text)/,
+  );
+});
+
 describe("a stopped leased run's completion", () => {
+  it("finalizes a locally stopped run without reporting a stale release", async () => {
+    const runId = "run-local-abort-release";
+    const { run, ready } = startStoppableRun({
+      runId,
+      threadId: "thread-local-abort-release",
+      text: "Saved before stopping",
+    });
+    const captures: Array<{ phase?: string; code?: unknown }> = [];
+    const unregister = registerErrorCaptureProvider(
+      "local-abort-release",
+      (error, context) => {
+        captures.push({
+          phase: context.tags.phase,
+          code: (error as { code?: unknown }).code,
+        });
+      },
+    );
+    try {
+      await ready;
+      await abortRunAndTurnDurably(runId, "user");
+      await expect(run.finalized).resolves.toBeUndefined();
+      const { rows } = await pglite.query(
+        `SELECT r.status, r.abort_reason, l.lease_expires_at > clock_timestamp() AS live,
+                (SELECT event_data FROM agent_run_events WHERE run_id = r.id ORDER BY seq DESC LIMIT 1) AS event
+         FROM agent_runs r JOIN agent_execution_leases l ON l.owner_run_id = r.id WHERE r.id = ?`,
+        [runId],
+      );
+      expect(rows[0]).toMatchObject({
+        status: "aborted",
+        abort_reason: "user",
+        live: false,
+        event: '{"type":"done","reason":"user"}',
+      });
+      expect(await savedReply(runId)).toContain("Saved before stopping");
+      expect(
+        captures.filter(({ phase }) => phase === "execution-lease-release"),
+      ).toEqual([]);
+    } finally {
+      unregister();
+    }
+  });
+
+  it("finalizes an externally aborted run after observing its durable stop", async () => {
+    const runId = "run-external-abort";
+    const { run, ready } = startStoppableRun({
+      runId,
+      threadId: "thread-external-abort",
+    });
+    const captures: Array<{ phase?: string; code?: unknown }> = [];
+    const unregister = registerErrorCaptureProvider(
+      "external-abort",
+      (error, context) => {
+        captures.push({
+          phase: context.tags.phase,
+          code: (error as { code?: unknown }).code,
+        });
+      },
+    );
+    try {
+      await ready;
+      await expect(markRunAborted(runId, "user")).resolves.toBe(true);
+      await expect(run.finalized).resolves.toBeUndefined();
+      const { rows } = await pglite.query(
+        `SELECT r.status, r.abort_reason, l.lease_expires_at > clock_timestamp() AS live,
+                (SELECT event_data FROM agent_run_events WHERE run_id = r.id ORDER BY seq DESC LIMIT 1) AS event
+         FROM agent_runs r JOIN agent_execution_leases l ON l.owner_run_id = r.id WHERE r.id = ?`,
+        [runId],
+      );
+      expect(rows[0]).toMatchObject({
+        status: "aborted",
+        abort_reason: "user",
+        live: false,
+        event: '{"type":"done","reason":"user"}',
+      });
+      expect(await savedReply(runId)).toBeNull();
+      expect(
+        captures.filter(
+          ({ phase }) =>
+            phase === "terminal-status-persistence" ||
+            phase === "execution-lease-release",
+        ),
+      ).toEqual([]);
+    } finally {
+      unregister();
+    }
+  });
+
+  it("finalizes a locally stopped turn without reporting a stale release", async () => {
+    const runId = "run-local-turn-abort";
+    const { run, ready } = startStoppableRun({
+      runId,
+      threadId: "thread-local-turn-abort",
+    });
+    const captures: Array<{ phase?: string; code?: unknown }> = [];
+    const unregister = registerErrorCaptureProvider(
+      "local-turn-abort",
+      (error, context) => {
+        captures.push({
+          phase: context.tags.phase,
+          code: (error as { code?: unknown }).code,
+        });
+      },
+    );
+    try {
+      await ready;
+      await expect(
+        abortTurnByRefDurably(run.threadId, run.turnId, "user"),
+      ).resolves.toBe("aborted");
+      await expect(run.finalized).resolves.toBeUndefined();
+      const { rows } = await pglite.query(
+        "SELECT status, terminal_reason FROM agent_runs WHERE id = ?",
+        [runId],
+      );
+      expect(rows[0]).toMatchObject({
+        status: "aborted",
+        terminal_reason: "aborted:user",
+      });
+      expect(
+        captures.filter(
+          ({ phase }) =>
+            phase === "terminal-status-persistence" ||
+            phase === "execution-lease-release",
+        ),
+      ).toEqual([]);
+    } finally {
+      unregister();
+    }
+  });
+
+  it.each([
+    {
+      name: "aborts before this worker sees it",
+      id: "unseen",
+      stop: async () => {},
+    },
+    {
+      name: "aborts for another reason than this worker recorded",
+      id: "other-reason",
+      stop: async (runId: string) => {
+        abortRun(runId, "superseded");
+      },
+    },
+  ])(
+    "does not report a stale release when another process $name",
+    async ({ id, stop }) => {
+      const runId = `run-durable-first-${id}`;
+      const releaseFailures: unknown[] = [];
+      const unregister = registerErrorCaptureProvider(
+        `durable-first-${id}`,
+        (error, context) => {
+          if (context.tags.phase === "execution-lease-release")
+            releaseFailures.push(error);
+        },
+      );
+      try {
+        const run = startRun(
+          runId,
+          `thread-durable-first-${id}`,
+          async () => {
+            await markRunAborted(runId, "user");
+            await stop(runId);
+          },
+          undefined,
+          { executionLease: true, softTimeoutMs: 0, noProgressTimeoutMs: 0 },
+        );
+        await run.finalized.catch(() => {});
+        const { rows } = await pglite.query(
+          "SELECT status, abort_reason FROM agent_runs WHERE id = ?",
+          [runId],
+        );
+        expect(rows[0]).toMatchObject({
+          status: "aborted",
+          abort_reason: "user",
+        });
+        expect(releaseFailures).toEqual([]);
+      } finally {
+        unregister();
+      }
+    },
+  );
+
+  it("recognizes a durable stop that recorded what the browser had shown", async () => {
+    const releaseFailures: unknown[] = [];
+    const unregister = registerErrorCaptureProvider(
+      "stop-with-cutoff",
+      (error, context) => {
+        if (context.tags.phase === "execution-lease-release")
+          releaseFailures.push(error);
+      },
+    );
+    try {
+      await stopOnAnotherServer(
+        {
+          runId: "run-stop-with-cutoff",
+          threadId: "thread-stop-with-cutoff",
+          text: "Shown then hidden",
+        },
+        (run) => seqOfText(run, "Shown "),
+      );
+      expect(releaseFailures).toEqual([]);
+    } finally {
+      unregister();
+    }
+  });
+
+  it("confirms a durable stop from one read when a later write changes its event", async () => {
+    const runId = "run-stop-event-changes";
+    const releaseFailures: unknown[] = [];
+    const unregister = registerErrorCaptureProvider(
+      "stop-event-changes",
+      (error, context) => {
+        if (context.tags.phase === "execution-lease-release")
+          releaseFailures.push(error);
+      },
+    );
+    const changeEvent = vi.fn(() =>
+      pglite.query(
+        `UPDATE agent_run_events SET event_data = '{"type":"done","reason":"user"}'
+         WHERE run_id = $1 AND seq = (SELECT MAX(seq) FROM agent_run_events WHERE run_id = $1)`,
+        [runId],
+      ),
+    );
+    afterAbortConfirmation = changeEvent;
+    try {
+      await stopOnAnotherServer(
+        {
+          runId,
+          threadId: "thread-stop-event-changes",
+          text: "Shown then hidden",
+        },
+        (run) => seqOfText(run, "Shown "),
+      );
+      expect(changeEvent).toHaveBeenCalled();
+      expect(releaseFailures).toEqual([]);
+    } finally {
+      afterAbortConfirmation = null;
+      unregister();
+    }
+  });
+
+  it("does not accept an abort whose terminal event is missing", async () => {
+    const runId = "run-external-abort-missing-event";
+    const { run, ready } = startStoppableRun({
+      runId,
+      threadId: "thread-external-abort-missing-event",
+    });
+    const captures: Array<{ phase?: string; code?: unknown }> = [];
+    const unregister = registerErrorCaptureProvider(
+      "external-abort-missing-event",
+      (error, context) => {
+        captures.push({
+          phase: context.tags.phase,
+          code: (error as { code?: unknown }).code,
+        });
+      },
+    );
+    try {
+      await ready;
+      await markRunAborted(runId, "user");
+      await pglite.query("DELETE FROM agent_run_events WHERE run_id = ?", [
+        runId,
+      ]);
+      await expect(run.finalized).resolves.toBeUndefined();
+      expect(captures).toContainEqual({
+        phase: "execution-lease-release",
+        code: "stale_execution_fence",
+      });
+    } finally {
+      unregister();
+    }
+  });
+
+  it("reports an unreadable abort confirmation and still attempts release", async () => {
+    const runId = "run-external-abort-confirmation-unavailable";
+    const { run, ready } = startStoppableRun({
+      runId,
+      threadId: "thread-external-abort-confirmation-unavailable",
+    });
+    const captures: Array<{ phase?: string; code?: unknown }> = [];
+    const unregister = registerErrorCaptureProvider(
+      "external-abort-confirmation-unavailable",
+      (error, context) => {
+        captures.push({
+          phase: context.tags.phase,
+          code: (error as { code?: unknown }).code,
+        });
+      },
+    );
+    try {
+      await ready;
+      await markRunAborted(runId, "user");
+      failAbortConfirmation = true;
+      await expect(run.finalized).resolves.toBeUndefined();
+      expect(captures.map(({ phase }) => phase)).toContain(
+        "execution-lease-abort-confirmation",
+      );
+      expect(captures).toContainEqual({
+        phase: "execution-lease-release",
+        code: "stale_execution_fence",
+      });
+    } finally {
+      failAbortConfirmation = false;
+      unregister();
+    }
+  });
+
+  it("does not mistake a successor lease for the stopped worker's revoked lease", async () => {
+    const runId = "run-external-abort-reclaimed";
+    const threadId = "thread-external-abort-reclaimed";
+    const successorId = "run-external-abort-successor";
+    const { run, ready } = startStoppableRun({
+      runId,
+      threadId,
+      beforeStopSaved: async (completed) => {
+        await insertRun(successorId, threadId, completed.turnId);
+        await claimTurnExecutionLease(threadId, completed.turnId, successorId);
+      },
+    });
+    const captures: Array<{ phase?: string; code?: unknown }> = [];
+    const unregister = registerErrorCaptureProvider(
+      "external-abort-reclaimed",
+      (error, context) => {
+        captures.push({
+          phase: context.tags.phase,
+          code: (error as { code?: unknown }).code,
+        });
+      },
+    );
+    try {
+      await ready;
+      await markRunAborted(runId, "user");
+      await expect(run.finalized).resolves.toBeUndefined();
+      const { rows } = await pglite.query(
+        `SELECT owner_run_id, lease_expires_at > clock_timestamp() AS live
+         FROM agent_execution_leases WHERE thread_id = ? AND turn_id = ?`,
+        [threadId, run.turnId],
+      );
+      expect(rows[0]).toMatchObject({ owner_run_id: successorId, live: true });
+      expect(captures).toContainEqual({
+        phase: "execution-lease-release",
+        code: "stale_execution_fence",
+      });
+    } finally {
+      unregister();
+    }
+  });
+
+  it("does not treat a stale parent fence as the stopped worker's lease", async () => {
+    const parent = await claimTaskExecutionLease(
+      "parent-task-thread",
+      "parent-task-turn",
+      "parent-task-owner",
+    );
+    const runId = "run-stopped-under-stale-parent";
+    const { run, ready } = withExecutionFence(parent, () =>
+      startStoppableRun({
+        runId,
+        threadId: "thread-stopped-under-stale-parent",
+      }),
+    );
+    await ready;
+    await markRunAborted(runId, "user");
+    await pglite.query(
+      "UPDATE agent_execution_leases SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp() WHERE owner_run_id = ?",
+      [parent.runId],
+    );
+    await expect(run.finalized).resolves.toBeUndefined();
+  });
+
+  it("still reports an expired lease without a durable abort", async () => {
+    const runId = "run-unexplained-lease-expiry";
+    const threadId = "thread-unexplained-lease-expiry";
+    const { run, ready } = startStoppableRun({ runId, threadId });
+    const captures: Array<{ phase?: string; code?: unknown }> = [];
+    const unregister = registerErrorCaptureProvider(
+      "unexplained-lease-expiry",
+      (error, context) => {
+        captures.push({
+          phase: context.tags.phase,
+          code: (error as { code?: unknown }).code,
+        });
+      },
+    );
+    try {
+      await ready;
+      await pglite.query(
+        "UPDATE agent_execution_leases SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp() WHERE owner_run_id = ?",
+        [runId],
+      );
+      await expect(run.finalized).resolves.toBeUndefined();
+      const { rows } = await pglite.query(
+        "SELECT status FROM agent_runs WHERE id = ?",
+        [runId],
+      );
+      expect(rows[0]).toMatchObject({ status: "running" });
+      expect(captures).toContainEqual({
+        phase: "execution-lease-release",
+        code: "stale_execution_fence",
+      });
+    } finally {
+      unregister();
+    }
+  });
+
+  it("still reports unrelated release failures for a completed run", async () => {
+    const captures: Array<{ phase?: string; message?: string }> = [];
+    const unregister = registerErrorCaptureProvider(
+      "release-unavailable",
+      (error, context) => {
+        captures.push({
+          phase: context.tags.phase,
+          message: (error as Error).message,
+        });
+      },
+    );
+    try {
+      failRelease = true;
+      const run = startRun(
+        "run-release-unavailable",
+        "thread-release-unavailable",
+        async () => {},
+        undefined,
+        {
+          executionLease: true,
+          softTimeoutMs: 0,
+          noProgressTimeoutMs: 0,
+        },
+      );
+      await expect(run.finalized).resolves.toBeUndefined();
+      const { rows } = await pglite.query(
+        "SELECT status FROM agent_runs WHERE id = ?",
+        [run.runId],
+      );
+      expect(rows[0]).toMatchObject({ status: "completed" });
+      expect(captures).toContainEqual({
+        phase: "execution-lease-release",
+        message: "release unavailable",
+      });
+    } finally {
+      failRelease = false;
+      unregister();
+    }
+  });
+
   it("saves the partial reply the run streamed before Stop, marked as stopped", async () => {
     const runId = "run-user-stop-partial";
     const threadId = "thread-user-stop-partial";
@@ -400,6 +953,15 @@ describe("a stopped leased run's completion", () => {
 
     expect(completion.error).toMatchObject({ code: "stale_execution_fence" });
     expect(await savedReply(runId)).toBeUndefined();
+    const { rows } = await pglite.query(
+      `SELECT owner_run_id, lease_expires_at > clock_timestamp() AS live
+       FROM agent_execution_leases WHERE thread_id = ? AND turn_id = ?`,
+      [threadId, run.turnId],
+    );
+    expect(rows[0]).toMatchObject({
+      owner_run_id: "run-user-stop-successor",
+      live: true,
+    });
   });
 
   it("leaves a stopped run whose save failed for the projection retry", async () => {
@@ -539,7 +1101,8 @@ describe("durable abort with queued batch events", () => {
     );
     try {
       await entered.promise;
-      expect(await updateRunStatusIfRunning(runId, "aborted")).toBe(true);
+      // oracle-change: a reaper's errored status displaces the run; an aborted row is now always adopted as a Stop, which no longer races into this path.
+      expect(await updateRunStatusIfRunning(runId, "errored")).toBe(true);
       await vi.waitFor(() => expect(run.abort.signal.aborted).toBe(true), {
         timeout: 6_000,
       });
@@ -578,7 +1141,7 @@ describe("durable abort with queued batch events", () => {
         [runId],
       );
       expect(state.rows[0]).toEqual({
-        status: "aborted",
+        status: "errored",
         owner_run_id: `${runId}-successor`,
       });
     } finally {

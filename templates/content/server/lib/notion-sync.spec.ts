@@ -1,8 +1,10 @@
 import crypto from "node:crypto";
 
+import { runActionCleanup } from "@agent-native/core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { canonicalizeNotionNfm } from "../../shared/nfm.js";
+import type { StoredComment } from "./document-comment-store.test-fixture.js";
 import { createAndLinkNotionPage } from "./notion-sync.js";
 
 /** A baseline as main hashed it: no prefix, over its own canonical form. */
@@ -29,7 +31,7 @@ const testState = vi.hoisted(() => ({
     updatedAt: "2026-06-01T10:00:00.000Z",
   },
   link: null as any,
-  comments: [] as Array<Record<string, unknown>>,
+  comments: [] as StoredComment[],
   versions: [] as Array<Record<string, unknown>>,
 }));
 
@@ -105,6 +107,11 @@ vi.mock("drizzle-orm", async (importOriginal) => {
   };
 });
 
+vi.mock("@agent-native/core", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@agent-native/core")>();
+  return { ...actual, runActionCleanup: vi.fn(actual.runActionCleanup) };
+});
+
 vi.mock("@agent-native/core/collab", () => ({
   deleteCollabState: vi.fn(),
   releaseDoc: vi.fn(),
@@ -133,13 +140,6 @@ vi.mock("../db/index.js", async () => {
       title: "documentVersions.title",
       content: "documentVersions.content",
       createdAt: "documentVersions.createdAt",
-    },
-    documentComments: {
-      id: "documentComments.id",
-      documentId: "documentComments.documentId",
-      ownerEmail: "documentComments.ownerEmail",
-      authorEmail: "documentComments.authorEmail",
-      notionCommentId: "documentComments.notionCommentId",
     },
   };
 
@@ -189,7 +189,6 @@ vi.mock("../db/index.js", async () => {
             if (table === schema.documentSyncLinks) {
               return testState.link ? [testState.link] : [];
             }
-            if (table === schema.documentComments) return testState.comments;
             return [];
           };
           return {
@@ -228,12 +227,6 @@ vi.mock("../db/index.js", async () => {
               testState.document = { ...testState.document, ...updates };
               return [{ id: testState.document.id }];
             }
-            if (table === schema.documentComments) {
-              testState.comments = testState.comments.map((row) =>
-                matches(row, where) ? { ...row, ...updates } : row,
-              );
-              return [];
-            }
             if (table === schema.documentSyncLinks) {
               if (!testState.link || !matches(testState.link, where)) {
                 return [];
@@ -254,15 +247,6 @@ vi.mock("../db/index.js", async () => {
     delete: (table: unknown) => ({
       where: (where: unknown) => {
         const apply = async () => {
-          if (table === schema.documentComments) {
-            const deleted = testState.comments.filter((row) =>
-              matches(row, where),
-            );
-            testState.comments = testState.comments.filter(
-              (row) => !deleted.includes(row),
-            );
-            return deleted;
-          }
           if (
             table === schema.documentSyncLinks &&
             testState.link &&
@@ -291,11 +275,18 @@ vi.mock("./documents.js", () => ({
 
 vi.mock("./notion.js", () => notionMocks);
 
-vi.mock("./document-comment-mirror.js", () => ({
-  prepareDocumentCommentMirror: vi.fn(),
-  mirrorDocumentComments: vi.fn(),
-  deleteMirroredDocumentComments: vi.fn(),
-}));
+vi.mock("./document-comment-store.js", async () => {
+  const { commentStoreInMemory } =
+    await import("./document-comment-store.test-fixture.js");
+  return commentStoreInMemory({
+    rows: () => testState.comments,
+    remove: (ids) => {
+      testState.comments = testState.comments.filter(
+        ({ id }) => !ids.includes(String(id)),
+      );
+    },
+  });
+});
 
 vi.mock("./live-body-writer.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./live-body-writer.js")>()),
@@ -736,6 +727,30 @@ describe("refreshDocumentSyncStatus", () => {
 
     expect(notionMocks.readNotionPageAsDocument).toHaveBeenCalled();
     expect(testState.document.content).toBe("Remote edit from Notion");
+  });
+
+  it("releases the sync claim through runActionCleanup so a cancelled agent run cannot strand it", async () => {
+    const { refreshDocumentSyncStatus } = await import("./notion-sync.js");
+    notionMocks.fetchNotionPage.mockResolvedValue({
+      id: "notion-page",
+      last_edited_time: "2026-06-01T10:30:00.000Z",
+    });
+    notionMocks.readNotionPageAsDocument.mockResolvedValue({
+      pageId: "notion-page",
+      title: "Local title",
+      icon: null,
+      content: "Remote edit from Notion",
+      lastEditedTime: "2026-06-01T10:30:00.000Z",
+      warnings: [],
+    });
+    vi.mocked(runActionCleanup).mockClear();
+
+    await refreshDocumentSyncStatus("alice@example.com", "doc-1", {
+      autoSync: true,
+    });
+
+    expect(runActionCleanup).toHaveBeenCalledTimes(1);
+    expect(testState.link?.syncClaimedAt).toBeNull();
   });
 
   it("skips the pull instead of racing when another instance already holds the sync claim", async () => {

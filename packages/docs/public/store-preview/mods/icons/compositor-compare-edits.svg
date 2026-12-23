@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="ce-bg" x1=".14" x2=".88" y2="1"><stop stop-color="#ff9dbb"/><stop offset=".55" stop-color="#b266f0"/><stop offset="1" stop-color="#5b3fd0"/></linearGradient>
+    <linearGradient id="ce-sky" x2="0" y2="1"><stop stop-color="#ff8fb5"/><stop offset="1" stop-color="#ffc58a"/></linearGradient>
+    <clipPath id="ce-card"><rect x="9" y="12" width="46" height="40" rx="7"/></clipPath>
+    <clipPath id="ce-l"><rect x="0" y="0" width="32" height="64"/></clipPath>
+    <clipPath id="ce-r"><rect x="32" y="0" width="32" height="64"/></clipPath>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#ce-bg)"/>
+  <rect x=".6" y=".6" width="62.8" height="62.8" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.2"/>
+  <rect x="9" y="15" width="46" height="40" rx="7" fill="#2a1a7a" fill-opacity=".28"/>
+  <g clip-path="url(#ce-card)">
+    <g clip-path="url(#ce-l)">
+      <rect x="9" y="12" width="46" height="40" fill="#ece6fb"/>
+      <circle cx="32" cy="26" r="7" fill="#cdc2ee"/>
+      <path d="M9 45l12-13 9 9 10-12 15 16v7H9z" fill="#b9abe6"/>
+    </g>
+    <g clip-path="url(#ce-r)">
+      <rect x="9" y="12" width="46" height="40" fill="url(#ce-sky)"/>
+      <circle cx="32" cy="26" r="7" fill="#ffe27a"/>
+      <path d="M9 45l12-13 9 9 10-12 15 16v7H9z" fill="#5b3fd0"/>
+      <path d="M40 29l6 8 9-3v-22H40z" fill="#fff" fill-opacity=".14"/>
+    </g>
+  </g>
+  <path d="M32 12v40" stroke="#fff" stroke-width="2.6"/>
+  <circle cx="32" cy="41" r="6.4" fill="#fff"/>
+  <circle cx="32" cy="41" r="6.4" fill="none" stroke="#5b3fd0" stroke-opacity=".25" stroke-width="1"/>
+  <path d="M30 38.6L27.6 41L30 43.4M34 38.6L36.4 41L34 43.4" fill="none" stroke="#5b3fd0" stroke-width="1.8"/>
+</svg>

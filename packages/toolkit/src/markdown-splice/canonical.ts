@@ -26,6 +26,29 @@ export function contentChildren(node: MdNode): MdNode[] {
 
 const normalizeEol = (value: string) => value.replace(/\r\n?/g, "\n");
 const normalizeSpace = (value: string) => value.replace(/[ \t\r\n]+/g, " ");
+const isBlank = (char: string | undefined) => char === " " || char === "\t";
+
+/**
+ * Where a paragraph wraps is layout, but spaces typed on one line are text:
+ * Markdown keeps both of two spaces in a row, and so do editors that read it.
+ * Each line is trimmed by hand, since a `[ \t]*\n` regex rescans every run of
+ * spaces that no line break follows.
+ */
+function normalizeWrap(value: string): string {
+  const lines = value.split(/\r\n|\r|\n/);
+  if (lines.length === 1) return value;
+  return lines
+    .map((line, index) => {
+      let start = 0;
+      let end = line.length;
+      if (index > 0) while (start < end && isBlank(line[start])) start++;
+      if (index < lines.length - 1) {
+        while (end > start && isBlank(line[end - 1])) end--;
+      }
+      return line.slice(start, end);
+    })
+    .join(" ");
+}
 
 function referenceTarget(
   node: MdNode,
@@ -52,12 +75,12 @@ function canonicalChildren(node: MdNode, definitions: Definitions): unknown[] {
       continue;
     }
     if (pendingText !== null) {
-      out.push(["text", normalizeSpace(pendingText)]);
+      out.push(["text", normalizeWrap(pendingText)]);
       pendingText = null;
     }
     out.push(canonical(child, definitions));
   }
-  if (pendingText !== null) out.push(["text", normalizeSpace(pendingText)]);
+  if (pendingText !== null) out.push(["text", normalizeWrap(pendingText)]);
   return out;
 }
 
@@ -65,7 +88,7 @@ export function canonical(node: MdNode, definitions: Definitions): unknown {
   const value = node.value ?? "";
   switch (node.type) {
     case "text":
-      return ["text", normalizeSpace(value)];
+      return ["text", normalizeWrap(value)];
     case "inlineCode":
       return ["inlineCode", value.replace(/\r\n?|\n/g, " ")];
     case "html":

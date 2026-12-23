@@ -1,0 +1,22 @@
+import fs from 'node:fs'
+import {performance} from 'node:perf_hooks'
+const [port,app]=process.argv.slice(2)
+const pages=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json()
+const page=pages.find(p=>p.type==='page' && (app==='vs'?p.url.includes('workbench'):p.url.startsWith('http://127.0.0.1:')))
+if (!page) throw Error('no isolated target')
+const ws=new WebSocket(page.webSocketDebuggerUrl)
+await new Promise(ok=>ws.onopen=ok)
+let i=0
+const rpc=(method,params={})=>new Promise((ok,fail)=>{
+ ws.onmessage=e=>{let r=JSON.parse(e.data);if(r.id===i)r.error?fail(r.error):ok(r.result)}
+ ws.send(JSON.stringify({id:++i,method,params}))
+})
+const pause=ms=>new Promise(ok=>setTimeout(ok,ms))
+async function key(key,code,num,mods=0){
+ for (const type of ['rawKeyDown','keyUp'])await rpc('Input.dispatchKeyEvent',{type,key,code,windowsVirtualKeyCode:num,modifiers:mods})
+}
+const evaluate=async expression=>(await rpc('Runtime.evaluate',{expression,returnByValue:true})).result.value
+await rpc('Page.bringToFront')
+await pause(400)
+console.log("ready");await new Promise(resolve=>process.stdin.once("end",resolve).resume())
+ws.close();process.exit(0)

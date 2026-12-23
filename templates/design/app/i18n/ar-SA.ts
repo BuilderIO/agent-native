@@ -118,6 +118,7 @@ export default {
     planPro: "احترافي",
     planEnterprise: "للمؤسسات",
     workspacePlan: "خطة مساحة العمل: {{plan}}. إدارة الخطة",
+    organizations: "المنظمات",
     inviteCardTitle: "أضف أعضاء إلى فريقك",
     inviteCardDescription: "ادعُ زملاءك للتصميم معًا.",
     dismissInviteCard: "إغلاق بطاقة الدعوة",
@@ -133,11 +134,10 @@ export default {
     loadError: "تعذّر تحميل القائمة",
     retry: "إعادة المحاولة",
     steps: {
-      createDesign: "أنشئ تصميمك الأول",
-      useRealData: "استخدم بياناتك الحقيقية",
+      buildApp: "أنشئ تطبيقك الأول",
+      makeEdits: "أجرِ أولى تعديلاتك",
       shareFeedback: "شارك للحصول على ملاحظات",
       inviteTeammate: "ادعُ زميلًا",
-      saveTemplate: "احفظ تصميمًا كقالب",
     },
   },
   settings: {
@@ -220,6 +220,7 @@ export default {
     },
   },
   common: {
+    cancel: "إلغاء",
     loading: "جارٍ التحميل...",
     genericError: "حدث خطأ ما",
     notifications: "الإشعارات",
@@ -1077,10 +1078,23 @@ export default {
     },
   },
   anStudioLimit: {
-    daily: "لقد استخدمت رصيد اليوم. تتم إعادة تعيينه في {{time}}.",
-    monthly:
-      "استخدمت مساحة العمل رصيد هذا الشهر. تتم إعادة تعيينه في {{time}}.",
-    apps: "لقد بلغت الحد الأقصى وهو {{count}} تطبيقات. احذف تطبيقًا لإنشاء آخر.",
+    daily: "نفدت أرصدتك حتى {{time}}",
+    monthly: "نفدت أرصدة مساحة عملك حتى {{time}}",
+    apps: "وصلت إلى حد {{count}} تطبيقات",
+    creditsBody:
+      "يحتاج الوكيل إلى أرصدة لإنشاء التطبيقات أو تحديثها. يمكنك مواصلة تعديل تصميماتك يدويًا. ما زال طلبك في المربع.",
+    creditsBodyJoined:
+      "يحتاج الوكيل إلى أرصدة لإنشاء التطبيقات أو تحديثها. يمكنك مواصلة تعديل تصميماتك يدويًا. ما زال طلبك في المربع. سجّلنا طلبك السابق للانضمام إلى قائمة الانتظار.",
+    appsBody:
+      "احذف تطبيقًا لم تعد تحتاجه لإفساح المجال، أو انضم إلى قائمة الانتظار لمزيد من التطبيقات. ما زال طلبك في المربع.",
+    appsBodyJoined:
+      "احذف تطبيقًا لم تعد تحتاجه لإفساح المجال. ما زال طلبك في المربع. سجّلنا طلبك السابق للانضمام إلى قائمة الانتظار.",
+    joinWaitlist: "الانضمام إلى قائمة الانتظار",
+    ok: "حسنًا",
+    done: "تم",
+    close: "إغلاق",
+    joinedTitle: "أنت في قائمة الانتظار",
+    joinFailed: "تعذّر الانضمام إلى قائمة الانتظار. حاول مرة أخرى.",
     deleteApp: "حذف تطبيق قديم",
   },
   appRuns: {
@@ -1277,6 +1291,7 @@ export default {
       hideFilePanel: "إخفاء لوحة الملفات",
       showFilePanel: "إظهار لوحة الملفات",
       switchPage: "تبديل الصفحة",
+      newPage: "صفحة جديدة",
     },
     responsiveInteract: {
       deviceCustom: "مخصص · {{width}}×{{height}}",
@@ -1384,20 +1399,15 @@ export default {
       tooLarge:
         "هذه الصفحة كبيرة جدًا على الالتقاط. جرّب What's on screen أو Pick a part.",
       nothingPicked: "اختر جزءًا من الصفحة أولًا.",
+      liveMenu: {
+        selectForAgent: "اختيار للوكيل",
+        comment: "تعليق",
+        copyToDesign: "نسخ إلى التصميم",
+      },
       unreadable: "تعذّرت قراءة الصفحة لالتقاطها.",
       failed: "تعذّر الالتقاط إلى اللوحة.",
-      refreshed: "تم تحديث {{name}} من التطبيق",
-      refreshedBuild:
-        "تم تحديث {{name}}: {{landed}} تم تطبيقها، {{missed}} لم تُطبَّق",
-      pending: "{{count}} معلّقة",
-      pendingHint:
-        "تعديلات على هذا الإطار لم تُضف إلى الكود بعد. أنشئها من قائمة الإنشاء.",
-      codeChanged: "تغيّر الكود",
-      codeChangedHint:
-        "غيّر وكيل كود هذا الإطار. افتح التطبيق على هذه الصفحة، ثم اختر تحديث من الالتقاط.",
-      statusUnknown: "الحالة غير معروفة",
-      statusUnknownHint: "تعذّر التحقق مما إذا كان كود هذا الإطار قد تغيّر.",
-      origin: "تم الالتقاط من",
+      notInPreview: "غير معروض في المعاينة",
+      notInPreviewAtWidth: "غير معروض في المعاينة بهذا العرض",
       originWidth: "بعرض {{width}} بكسل",
       askAgent: "اسأل الوكيل",
       openInInteract: "فتح في Interact",
@@ -1726,37 +1736,50 @@ export default {
       binary: "ملف ثنائي",
       select: "اختر ملفًا",
     },
+    liveFrame: {
+      badge: "مباشر: التطبيق قيد التشغيل",
+      building: "جارٍ البناء",
+      locked: "هذا هو التطبيق المباشر. لا يمكن تعديله.",
+      makeCopy: "إنشاء نسخة",
+      inspectorTitle: "مباشر · {{route}}",
+      inspectorBody:
+        "التطبيق قيد التشغيل. يتحدّث كلما تغيّر التطبيق. تصفّحه في وضع التفاعل؛ لا يمكن تعديله.",
+      built: "تم بناء {{name}} في {{route}}",
+      copyOf: "نسخة من {{route}}",
+      made: "تاريخ الإنشاء",
+      differs: "الاختلافات عن النسخة المباشرة",
+      leftOut: "مستبعد: لا يوجد موقع مصدر",
+      frames_zero: "{{count}} إطار",
+      frames_one: "{{count}} إطار",
+      frames_two: "{{count}} إطاران",
+      frames_few: "{{count}} إطارات",
+      frames_many: "{{count}} إطارًا",
+      frames_other: "{{count}} إطار",
+    },
+    buildChip: {
+      placeholder: "اسأل أو غيّر التحديد…",
+      note: "أضف ملاحظة (اختياري)",
+      label: "بناء {{name}} · {{detail}}",
+      places_zero: "{{count}} مكان",
+      places_one: "{{count}} مكان",
+      places_two: "{{count}} مكانان",
+      places_few: "{{count}} أماكن",
+      places_many: "{{count}} مكانًا",
+      places_other: "{{count}} مكان",
+      overlap: "كلاهما يغيّر {{route}}. سيدمجهما الوكيل.",
+      stale:
+        "هذه النسخة مبنية على {{route}} من {{time}}. تغيّر التطبيق منذ ذلك الحين.",
+      buildOnLatest: "البناء على الأحدث",
+      refreshFirst: "تحديث النسخة أولًا",
+      send: "إرسال",
+      remove: "إزالة",
+    },
     build: {
-      trigger: "تنفيذ",
-      dismiss: "تجاهل التغيير",
-      text: "النص",
-      loadError: "تعذّر تحميل تغييراتك",
-      truncated: "يتم فحص أول 50 إطارًا فقط بحثًا عن التغييرات",
-      cannotDismiss: "لا يمكن تجاهل هذا التغيير هنا",
-      added: "مضاف",
-      removed: "محذوف",
       copies: "سيغيّر البناء جميع النسخ ({{count}})",
       justThisOne: "هذه النسخة فقط",
       justThisOneFailed: "تعذّر تغيير هذا الإعداد",
-      run: "بناء التغييرات",
-      finished: "اكتمل البناء",
-      result:
-        "{{landed}} تم تطبيقها، {{missed}} لم تُطبَّق، {{waiting}} بانتظار التحديث",
-      files: "الملفات المتغيرة: {{files}}",
-      filesUnknown: "الملفات التي تغيرت غير معروفة",
-      statusLanded: "تم التطبيق",
-      statusMissed: "لم يُطبَّق",
-      statusSent: "بانتظار التحديث",
-      statusFailed: "لم يُطبَّق",
-      switchTitle: "المغادرة مع تغييرات غير مبنية؟",
-      switchDescription: "التغييرات التي ليست في كود التطبيق بعد: {{count}}.",
-      stay: "البقاء",
-      discard: "تجاهل",
-      textFromData: "هذا النص يأتي من البيانات. اطلب من الوكيل تغييره.",
-      askAgent: "اسأل الوكيل",
-      turnTitle: "هل تريد بناء تغييراتك قبل سؤال الوكيل؟",
-      turnDescription: "تغييرات ليست في كود التطبيق بعد: {{count}}.",
-      cancel: "إلغاء",
+      textFromData:
+        "هذا النص يأتي من البيانات. سيغيّره Build حيث تُعرَّف هذه البيانات.",
     },
     signUpToSave: "سجل",
     signUpToSaveDescription:
@@ -1797,6 +1820,10 @@ export default {
       askAgent: "اسأل الوكيل",
       more: "أدوات أخرى",
       options: "خيارات {{tool}}",
+    },
+    orgAutoSwitch: {
+      switched: "تم التبديل إلى {{org}}",
+      failed: "تعذّر تبديل المؤسسة",
     },
     toolHint: {
       done: "تم",
@@ -2467,6 +2494,8 @@ export default {
     copyAgentPrompt: "نسخ موجّه الوكيل",
   },
   layersPanel: {
+    stressText: "إطالة النص",
+    checkTapZones: "فحص مناطق اللمس",
     title: "الطبقات",
     screens: "الإطارات",
     pages: "الصفحات",
@@ -2618,6 +2647,8 @@ export default {
     decideDescription: "استخدم الحكم واستمر.",
   },
   promptDialog: {
+    experiment: "استكشاف",
+    experimentHint: "استكشف تخطيطات وتفاعلات أكثر جرأة مع الالتزام بمتطلباتك.",
     assetsTitle: "Assets",
     assetsImagePicker: "Assets منتقي الصور",
     loadingAssetsPicker: "تحميل منتقي Assets",
@@ -2978,6 +3009,8 @@ export default {
     openingDesign: "جارٍ فتح التصميم...",
     skipToEditor: "الانتقال إلى المحرر",
     failedToCreateDesign: "تعذر إنشاء التصميم",
+    anStudioFlagUnavailable:
+      "تعذر تحميل إعدادات التصميم. حاول مرة أخرى بعد قليل.",
     describeBuild: "صف ما تريد إنشاءه...",
     selected: "تم تحديد {{count}}",
     clearVisibleSelection: "مسح التحديد المرئي",
@@ -3439,10 +3472,14 @@ export default {
   fusionApp: {
     banner: {
       starting: "جارٍ تشغيل تطبيقك…",
-      building: "جارٍ إنشاء تطبيقك…",
       buildFailed: "تعذّر إنشاء تطبيقك",
-      firstPromptChat: "التطبيق يعمل الآن. اطلب من Builder بناءه.",
       retry: "إعادة المحاولة",
+    },
+    setup: {
+      title: "جارٍ إعداد تطبيقك",
+      project: "جارٍ إعداد مشروعك",
+      install: "جارٍ تثبيت ما يحتاجه",
+      start: "جارٍ تشغيل تطبيقك",
     },
     menu: {
       previewOrPublish: "معاينة التطبيق أو نشره",

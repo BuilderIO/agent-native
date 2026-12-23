@@ -25,8 +25,9 @@ The draft queue is for teammate-requested emails that need the owner to review b
 - `ownerEmail` accepts more than an exact email: `resolveOrgMemberEmail` also
   matches an unambiguous local-part prefix (e.g. `"jane"` matches
   `jane@co.com` if she's the only `jane*` member). If more than one member
-  matches the prefix, the action throws listing all org member emails instead
-  of guessing — pass the full email in that case.
+  matches the prefix, the action throws listing only the matching candidate
+  emails instead of guessing — pass the full email in that case. When nothing
+  matches, the error lists no member emails; use `list-org-members`.
 - Use `send-queued-drafts` only when the queued draft owner explicitly asks to send.
 - Use `open-queued-draft` when the user wants to manually tweak a queued draft in the compose panel.
 

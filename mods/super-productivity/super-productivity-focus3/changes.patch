@@ -1,0 +1,291 @@
+diff --git a/src/app/features/tasks/task-list/task-list.component.html b/src/app/features/tasks/task-list/task-list.component.html
+index 00a8a37..eef633c 100644
+--- a/src/app/features/tasks/task-list/task-list.component.html
++++ b/src/app/features/tasks/task-list/task-list.component.html
+@@ -31,7 +31,7 @@
+   (cdkDropListDropped)="drop($event)"
+   [attr.data-list-id]="listId()"
+   [@taskList]="
+-    (dropListService.isBlockAniAfterDrop$ | async)
++    todayPins()?.ids()?.length || (dropListService.isBlockAniAfterDrop$ | async)
+       ? 'BLOCK'
+       : $safeNavigationMigration(filteredTasks()?.length)
+   "
+@@ -44,6 +44,7 @@
+       [isInSubTaskList]="isSubTaskList()"
+       [isBacklog]="isBacklog()"
+       [task]="task"
++      [todayPins]="todayPins()"
+       cdkDrag
+       [cdkDragStartDelay]="dragDelayForTouch()"
+       [cdkDragLockAxis]="isXs() ? 'y' : ''"
+diff --git a/src/app/features/tasks/task-list/task-list.component.ts b/src/app/features/tasks/task-list/task-list.component.ts
+index 3e39a0d..00ed070 100644
+--- a/src/app/features/tasks/task-list/task-list.component.ts
++++ b/src/app/features/tasks/task-list/task-list.component.ts
+@@ -1,6 +1,7 @@
+ import { PLAINSPACE_PROJECT_ROWS } from '../../plainspace/plainspace-shared-task.model';
+ import { TaskMultiDragService } from '../task-multi-drag.service';
+ import { TaskGroupDragPreviewComponent } from '../task-group-drag-preview/task-group-drag-preview.component';
++import type { TodayPins } from '../today-pins';
+ import {
+   AfterViewInit,
+   ChangeDetectionStrategy,
+@@ -150,6 +151,7 @@ export class TaskListComponent implements OnDestroy, AfterViewInit {
+   // beside a side-nav or other drop targets that require horizontal dragging.
+   protected readonly isXs = this._layoutService.isXs;
+ 
++  todayPins = input<TodayPins>();
+   tasks = input<TaskWithSubTasks[]>([]);
+   isHideDone = input(false);
+   isHideAll = input(false);
+diff --git a/src/app/features/tasks/task/task.component.html b/src/app/features/tasks/task/task.component.html
+index 4703184..ffd6568 100644
+--- a/src/app/features/tasks/task/task.component.html
++++ b/src/app/features/tasks/task/task.component.html
+@@ -131,6 +131,24 @@
+               class="hover-controls"
+             ></task-hover-controls>
+           }
++          @if (todayPins(); as pins) {
++            @let pinned = pins.ids().includes(t.id);
++            @if (pinned || (!t.isDone && !pins.full())) {
++              @let label = pinned ? 'Unpin from today' : 'Pin for today';
++              <button
++                type="button"
++                mat-icon-button
++                class="ico-btn today-pin"
++                [class.pinned]="pinned"
++                [attr.aria-pressed]="pinned"
++                [attr.aria-label]="label"
++                [matTooltip]="label"
++                (click)="pins.toggle(t.id)"
++              >
++                <mat-icon>star</mat-icon>
++              </button>
++            }
++          }
+           @if (t.attachments?.length || t.issueAttachmentNr) {
+             <button
+               (click)="toggleShowAttachments()"
+diff --git a/src/app/features/tasks/task/task.component.scss b/src/app/features/tasks/task/task.component.scss
+index 72e95c7..070cfcb 100644
+--- a/src/app/features/tasks/task/task.component.scss
++++ b/src/app/features/tasks/task/task.component.scss
+@@ -3,6 +3,15 @@
+ @use './task-base';
+ @use './task-controls';
+ 
++.today-pin.pinned mat-icon {
++  color: var(--c-primary);
++  font-variation-settings: 'FILL' 1;
++}
++
++:host(:not(:focus-within, .isSelected)) .first-line:not(:hover) .today-pin:not(.pinned) {
++  display: none;
++}
++
+ :host.isDragReady:not(.cdk-drag-placeholder) {
+   background: var(--bg-lighter);
+   box-shadow: var(--whiteframe-shadow-8dp);
+diff --git a/src/app/features/tasks/task/task.component.ts b/src/app/features/tasks/task/task.component.ts
+index d36f67e..7e93e9f 100644
+--- a/src/app/features/tasks/task/task.component.ts
++++ b/src/app/features/tasks/task/task.component.ts
+@@ -1,3 +1,4 @@
++import type { TodayPins } from '../today-pins';
+ import {
+   AfterViewInit,
+   ChangeDetectionStrategy,
+@@ -229,6 +230,7 @@ export class TaskComponent implements OnDestroy, AfterViewInit {
+   readonly layoutService = inject(LayoutService);
+   readonly globalTrackingIntervalService = inject(GlobalTrackingIntervalService);
+ 
++  todayPins = input<TodayPins>();
+   task = input.required<TaskWithSubTasks>();
+   isBacklog = input<boolean>(false);
+   isInSubTaskList = input<boolean>(false);
+diff --git a/src/app/features/tasks/today-pins.ts b/src/app/features/tasks/today-pins.ts
+new file mode 100644
+index 0000000..0397545
+--- /dev/null
++++ b/src/app/features/tasks/today-pins.ts
+@@ -0,0 +1,97 @@
++import { computed, linkedSignal, Signal } from '@angular/core';
++import { getDbDateStr } from '../../util/get-db-date-str';
++import { TaskWithSubTasks } from './task.model';
++
++const STORAGE_KEY = 'SP_MOD_DAILY_FOCUS_3_V1';
++const LIMIT = 3;
++
++const readPins = (day: string): string[] => {
++  try {
++    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
++    // Earlier versions also saved automatic picks. Only restore deliberate pins.
++    if (
++      stored?.day === day &&
++      stored.enabled &&
++      stored.hasUserEditedPins &&
++      Array.isArray(stored.pinnedIds)
++    ) {
++      return stored.pinnedIds
++        .filter((id: unknown) => typeof id === 'string')
++        .slice(0, LIMIT);
++    }
++  } catch {
++    // Local storage can be disabled.
++  }
++  return [];
++};
++
++export class TodayPins {
++  private readonly _stored = linkedSignal(() => readPins(this._day()));
++  readonly ids = computed(() => {
++    const ids = this._stored();
++    if (!ids.length) return ids;
++    return ids.filter(
++      (id) =>
++        this._undone().some((t) => t.id === id) || this._done().some((t) => t.id === id),
++    );
++  });
++
++  readonly full = computed(() => this.ids().length >= LIMIT);
++  readonly expanded = linkedSignal(() => !this.full());
++
++  constructor(
++    private readonly _day: Signal<string>,
++    private readonly _undone: Signal<TaskWithSubTasks[]>,
++    private readonly _done: Signal<TaskWithSubTasks[]>,
++  ) {}
++
++  toggle(id: string): void {
++    const ids = this.ids();
++    const pinned = ids.includes(id);
++    if (!pinned && this.full()) return;
++    const pinnedIds = pinned ? ids.filter((item) => item !== id) : [...ids, id];
++    this._stored.set(pinnedIds);
++    try {
++      localStorage.setItem(
++        STORAGE_KEY,
++        JSON.stringify({
++          day: this._day(),
++          enabled: true,
++          hasUserEditedPins: true,
++          pinnedIds,
++        }),
++      );
++    } catch {
++      // Keep the in-memory selection usable.
++    }
++  }
++
++  split(tasks: TaskWithSubTasks[]): {
++    tasks: TaskWithSubTasks[];
++    other?: TaskWithSubTasks[];
++    pins?: TodayPins;
++  } {
++    const ids = this.ids();
++    if (!ids.length) return { tasks, pins: this };
++    const pinned: TaskWithSubTasks[] = [];
++    const urgent: TaskWithSubTasks[] = [];
++    const other: TaskWithSubTasks[] = [];
++    const day = this._day();
++    for (const task of tasks) {
++      if (ids.includes(task.id)) {
++        pinned.push(task);
++      } else if (
++        task.priority === 3 ||
++        task.priority === 'high' ||
++        (task.deadlineDay && task.deadlineDay <= day) ||
++        (task.deadlineWithTime && getDbDateStr(task.deadlineWithTime) <= day)
++      ) {
++        urgent.push(task);
++      } else {
++        other.push(task);
++      }
++    }
++    if (!pinned.length) return { tasks, pins: this };
++    return { tasks: [...pinned, ...urgent], other, pins: this };
++  }
++}
+diff --git a/src/app/features/work-view/work-view.component.html b/src/app/features/work-view/work-view.component.html
+index 1ad6b13..6b7f680 100644
+--- a/src/app/features/work-view/work-view.component.html
++++ b/src/app/features/work-view/work-view.component.html
+@@ -417,12 +417,31 @@
+                 }
+               </div>
+             } @else {
++              @let rows = todayRows();
+               <task-list
+                 class="tour-undoneList"
+-                [tasks]="customized.list"
++                [tasks]="rows.tasks"
++                [todayPins]="rows.pins"
+                 listId="PARENT"
+                 listModelId="UNDONE"
+               ></task-list>
++              @if (rows.other && rows.other.length) {
++                <collapsible
++                  class="task-section"
++                  title="Other tasks"
++                  [isExpanded]="todayPins.expanded()"
++                  (isExpandedChange)="todayPins.expanded.set($event)"
++                  [isIconBefore]="true"
++                  [isGroup]="true"
++                >
++                  <task-list
++                    [tasks]="rows.other"
++                    [todayPins]="rows.pins"
++                    listId="PARENT"
++                    listModelId="UNDONE"
++                  ></task-list>
++                </collapsible>
++              }
+             }
+           }
+ 
+@@ -620,6 +639,7 @@
+                         | translate
+                     "
+                     [tasks]="doneTasks()"
++                    [todayPins]="isOnTodayList() && !teamOverview() ? todayPins : undefined"
+                     listId="PARENT"
+                     listModelId="DONE"
+                   ></task-list>
+diff --git a/src/app/features/work-view/work-view.component.ts b/src/app/features/work-view/work-view.component.ts
+index 8c9f292..a6dbb10 100644
+--- a/src/app/features/work-view/work-view.component.ts
++++ b/src/app/features/work-view/work-view.component.ts
+@@ -1,3 +1,4 @@
++import { TodayPins } from '../tasks/today-pins';
+ import {
+   ChangeDetectionStrategy,
+   ChangeDetectorRef,
+@@ -372,6 +373,13 @@ export class WorkViewComponent implements OnInit, OnChanges, OnDestroy {
+   });
+   selectedTaskId = this.taskService.selectedTaskId;
+   isOnTodayList = toSignal(this.workContextService.isTodayList$, { initialValue: false });
++  readonly todayPins = new TodayPins(this.todayStr, this.undoneTasks, this.doneTasks);
++  readonly todayRows = computed(() => {
++    const tasks = this.customizedUndoneTasks().list;
++    if (!this.isOnTodayList() || this.teamOverview())
++      return { tasks, pins: undefined, other: undefined };
++    return this.todayPins.split(tasks);
++  });
+   isDoneHidden = signal(!!localStorage.getItem(LS.DONE_TASKS_HIDDEN));
+   // Projected content is built even while its collapsible is closed, so the Done
+   // list is created on first expand only; it is kept afterwards so collapsing
+@@ -1125,6 +1133,12 @@ export class WorkViewComponent implements OnInit, OnChanges, OnDestroy {
+     // parent) AND in `overdueTasks` (top-level). The `else if` therefore picks a
+     // winner rather than stating an impossibility, and opening only the first
+     // match is correct: the row is rendered in that panel too.
++    if (
++      !this.todayPins.expanded() &&
++      this._hasTaskInList(this.todayRows().other ?? [], taskId)
++    ) {
++      this.todayPins.expanded.set(true);
++    }
+     if (this.isDoneHidden() && this._hasTaskInList(this.doneTasks(), taskId)) {
+       this.isDoneHidden.set(false);
+     } else if (

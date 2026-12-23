@@ -1,0 +1,341 @@
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MemoryRouter } from "react-router";
+import { assert, expect, it } from "vitest";
+
+import { docsI18nCatalog } from "../../i18n";
+import { guideScore } from "../../lib/alternatives-pages.server";
+import { buildReviewPages } from "../../lib/store-review.server";
+import { loader } from "../../routes/apps.reviews.$slug";
+import { DOCS_LOCALES } from "../docs-locale";
+import {
+  reviewOriginal,
+  reviews,
+  reviewSections,
+  reviewStudies,
+} from "./guides";
+import { highlightsFor } from "./guides/highlights";
+import { feedbackFor } from "./store-community-data";
+import { questionsFor } from "./store-comparison-questions";
+import { prices } from "./store-comparison-sources";
+import { dataDate } from "./store-data-date";
+import { matchedTasks } from "./store-fieldwork";
+import { Prices } from "./store-guide-parts";
+import { listingGuides } from "./store-pages";
+import { StoreReview } from "./store-review";
+
+it.each(reviews)(
+  "keeps $name scores, edition and evidence together",
+  (review) => {
+    const siteUrl = "https://www.agent-native.com";
+    const report = loader({
+      params: { slug: review.id },
+      request: new Request(siteUrl + review.path),
+    });
+    assert("score" in report);
+    const original = reviewOriginal(review);
+    const photos = review.original === "photoshop";
+    const timed = report.trials.length > 0;
+    expect(report.grid.apps).toEqual([review.name, original.name]);
+    expect(
+      report.grid.rows.every(
+        (row) => row.values.length === 2 && row.sources.length === 2,
+      ),
+    ).toBe(true);
+    expect(
+      report.trials.every((t) => t.runs.some((run) => run.app === review.name)),
+    ).toBe(true);
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter initialEntries={[review.path]}>
+          <StoreReview {...report} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const anchors = [...html.matchAll(/ id="(score-[^"]+)"/g)].map((m) => m[1]);
+    expect(anchors).toEqual(["score-" + review.id]);
+    for (const id of [
+      "matrix",
+      "reports",
+      "development",
+      "scoring",
+      "prices",
+      ...(timed ? ["performance"] : []),
+      "file-compatibility",
+    ])
+      expect(html).toContain('id="' + id + '"');
+    expect(html).toContain('href="/download/#store=app/' + review.id + '"');
+    // oracle-change: A review can bring its own matched pair of windows.
+    const windows = review.pairs?.windows.map(({ src }) => src) ?? [
+      review.window.src,
+      ...(original.window ? [original.window.src] : []),
+    ];
+    const hero = html
+      .split(">")
+      .find((tag) => tag.includes(`src="${windows[0]}"`));
+    expect(hero).toContain('loading="eager"');
+    for (const src of windows)
+      expect(html.split("</header>")[0]).toContain(src);
+    expect(hero).toContain('decoding="async"');
+    expect(html).toContain(review.headline);
+    const intro = html.split('id="interface"')[1]?.split("</p>")[0];
+    expect(intro).toContain("<strong");
+    expect(intro).not.toContain("**");
+    expect(html).not.toContain("Show differences only");
+    expect(html).toContain(review.edition);
+    expect(html.split("</header>")[0]).not.toContain(review.edition);
+    expect(html.indexOf('id="recommendation"')).toBeGreaterThan(
+      html.indexOf('id="reports"'),
+    );
+    // oracle-change: Reviews and guides share one section order.
+    const order = [
+      "interface",
+      "matrix",
+      "file-compatibility",
+      ...(timed ? ["performance"] : []),
+      "prices",
+      "reports",
+      "development",
+      "customization",
+      "mods",
+      "recommendation",
+      "questions",
+      "related-guides",
+      "scoring",
+    ];
+    expect(
+      [...html.matchAll(/ id="([^"]+)"/g)]
+        .map(([, id]) => id)
+        .filter((id) => order.some((section) => section === id)),
+    ).toEqual(order);
+    for (const match of html.matchAll(/href="#([^"]+)"/g))
+      expect(html).toContain('id="' + match[1] + '"');
+    const csv = decodeURIComponent(
+      html.split("data:text/csv;charset=utf-8,")[1]?.split('"')[0] ?? "",
+    );
+    // oracle-change: Only a review with timings has a table to download.
+    expect(csv.includes(review.name)).toBe(timed);
+    const customization = html
+      .split('id="customization"')[1]
+      ?.split("</section>")[0];
+    assert.isDefined(customization);
+    expect(customization.match(/href="#mods"/g)).toHaveLength(1);
+    expect(customization).toContain(
+      `aria-label="Customize with mods · ${review.name}"`,
+    );
+    const mods = html.split('id="mods"')[1]?.split("</section>")[0];
+    // The app’s icon is on the picture, not beside the mod’s name.
+    assert.isDefined(mods);
+    for (const title of mods.split("<h3").slice(1))
+      expect(title.split("</h3>")[0]).not.toContain("src=");
+    expect(mods).toContain(`href="/apps/mods/?app=${review.id}"`);
+    // oracle-change: The review explains mods in its own words.
+    expect(html).toContain("Mods change how an app looks or works.");
+    const md = buildReviewPages(guideScore, siteUrl).find(
+      (r) => r.path === review.path,
+    )?.markdown;
+    const { verdict } = review;
+    for (const output of [html, md])
+      for (const label of ["The good", "The bad"])
+        expect(output?.includes(label)).toBe(Boolean(verdict));
+    const prose = html
+      .replace(/<[^>]+>/g, "")
+      .replaceAll("&#x27;", "'")
+      .replaceAll("&quot;", '"')
+      .replaceAll("&amp;", "&");
+    const words = verdict
+      ? [verdict.intro, ...verdict.good, ...verdict.bad]
+      : [];
+    for (const text of words) {
+      expect(prose).toContain(text.replaceAll("**", ""));
+      expect(md).toContain(text);
+    }
+    // Without a verdict there’s no heading, so this holds for every review.
+    expect(html.indexOf("The good")).toBeLessThan(
+      html.indexOf('id="interface"'),
+    );
+    const quotes = highlightsFor(review.id);
+    expect(prose.includes("user report highlight")).toBe(quotes.length > 0);
+    // One set of quotes or the other, never both.
+    expect(prose.split("In their words").length - 1).toBeLessThanOrEqual(
+      quotes.length ? 1 : 2,
+    );
+    expect(prose).not.toContain("**");
+    for (const { text, url } of quotes) {
+      expect(prose).toContain(text);
+      expect(html).toContain(`href="${url.replaceAll("&", "&amp;")}"`);
+      expect(md).toContain(`(${url})`);
+    }
+    expect(md).toContain(review.result);
+    expect(md).toContain("### " + original.name + "\n\n- ");
+    expect(md?.includes("## Performance")).toBe(timed);
+    const related = html
+      .split('id="related-guides"')[1]
+      ?.split('id="scoring"')[0];
+    assert.isDefined(related);
+    expect(related).toContain(`href="/apps/alternatives/${review.original}/"`);
+    for (const item of reviews.filter((r) => r.original === review.original)) {
+      expect(related.includes(`href="${item.path}"`)).toBe(item !== review);
+      expect(md?.includes(`](${siteUrl}${item.path})`)).toBe(item !== review);
+    }
+    for (const output of [html, md]) {
+      // oracle-change: Both page types use the same two labels.
+      // oracle-change: A product with only bug reports has no summary of what people love or miss.
+      for (const [label, field] of [
+        ["Users love", "love"],
+        ["Users miss", "miss"],
+      ] as const)
+        expect(output?.match(new RegExp(label + "\\b", "g"))).toHaveLength(
+          [review.name, original.name].filter(
+            (name) => feedbackFor(report, name)?.[field],
+          ).length,
+        );
+    }
+    const faq = questionsFor(review.id);
+    assert.isDefined(faq);
+    for (const [, , label, href] of faq) {
+      const target = href.startsWith("#")
+        ? siteUrl + review.path + href
+        : new URL(href, siteUrl).href;
+      expect(md).toContain(`[${label}](${target})`);
+    }
+    for (const [, , , href] of faq.filter(([, , , url]) =>
+      url.startsWith("#"),
+    )) {
+      expect(html).toContain(`id="${href.slice(1)}"`);
+    }
+    const studies = reviewStudies(review);
+    expect(studies.map(({ id }) => id)).toEqual(Object.keys(review.studies));
+    for (const study of studies) {
+      const text = study.kind === "edit" ? study.result : study.body;
+      // oracle-change: Bold text is markup in the page, so check every part of it.
+      for (const part of text.split("**")) expect(html).toContain(part);
+      expect(md).toContain(text);
+      expect(study.images.length).toBeGreaterThan(1);
+      expect(html).toContain(study.heading);
+      expect(md).toContain(study.heading);
+      for (const credit of study.kind === "images" ? study.credit : []) {
+        expect(html).toContain(
+          typeof credit === "string" ? credit : credit.text,
+        );
+      }
+      for (const { src, alt } of study.images) {
+        expect(html).toContain(src.split("/").at(-1));
+        expect(html).toContain(alt);
+        expect(md).toContain(src);
+      }
+    }
+    expect(html + md).not.toMatch(
+      /Lake Day|Lake Night|jungle-|info-label|SPIN → PLAY/,
+    );
+    expect(md).not.toContain("undefined");
+    for (const section of reviewSections(review)) {
+      expect(html).toContain('id="' + section.id + '"');
+      expect(md).toContain("## " + section.heading);
+    }
+    expect(html).not.toContain("Median read");
+    if (!photos) return;
+
+    const speed = html.split('id="performance"')[1]?.split("</section>")[0];
+    assert.isDefined(speed);
+    expect(speed.match(/<details/g)).toHaveLength(1);
+    expect(speed.split("</details>")[1]).toContain(dataDate("performance"));
+    expect(speed).toContain("Show all timings");
+    expect(speed).toContain("Open a 340 MB PSD");
+    expect(
+      md?.split("## Performance")[1]?.split("## What does it cost?")[0],
+    ).toContain(dataDate("performance"));
+    expect(html).toContain("creativecommons.org/licenses/by/4.0/");
+    const photo = review.id === "photocraft";
+    // oracle-change: PhotoCraft’s rechecked reports complete its grades, so the line about what’s missing is gone.
+    for (const output of [html, md])
+      expect(output?.match(/No overall grade yet\. \w+ needs/)?.at(0)).toBe(
+        photo ? undefined : "No overall grade yet. Compositor needs",
+      );
+    // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
+    expect(html).toContain(
+      photo ? "curves-photoshop-window.webp" : "riviera-photoshop.webp",
+    );
+    expect(csv).not.toContain(photo ? "Compositor" : "PhotoCraft");
+    expect(html.includes("Duplicate a layer")).toBe(!photo);
+    expect(html.includes("Save a layered PSD")).toBe(photo);
+    // The review and the alternatives page read the same grade.
+    const { score: overall, values } = guideScore(report.score);
+    // oracle-change: Compositor ran two of the four graded tasks, so it has no
+    // performance grade and therefore no overall grade.
+    expect([overall, values[2]].map((v) => v?.toFixed(1))).toEqual(
+      // oracle-change: PhotoCraft now has a grade in every category.
+      photo ? ["77.7", "83.0"] : [undefined, undefined],
+    );
+    // The bars run in the trial’s order, not the review’s.
+    const bars = html
+      .split('id="performance"')[1]
+      ?.split("<details")[0]
+      ?.replace(/<[^>]+>/g, "");
+    expect(bars).toMatch(
+      photo
+        ? /PhotoshopA97\.9PhotoCraftB83/
+        : /PhotoshopA97\.9CompositorNot yet graded/,
+    );
+    expect(html.includes("New: first released October 2026")).toBe(photo);
+    const trial = report.trials[0];
+    assert(trial);
+    expect(
+      matchedTasks(
+        trial.runs.map((run) => run.app),
+        trial,
+      )[0],
+    ).toEqual({
+      task: "Open a 340 MB PSD",
+      values: [
+        expect.closeTo(378.908, 3),
+        expect.closeTo(photo ? 418.804 : 1209.352, 3),
+      ],
+    });
+  },
+);
+it("does not route unknown apps to a default review", () => {
+  const result = loader({
+    params: { slug: "unknown" },
+    request: new Request("https://www.agent-native.com/apps/reviews/unknown/"),
+  });
+  assert("init" in result);
+  expect(result.init?.status).toBe(404);
+});
+
+it("rejects an editor with no price in both the table and review Markdown", () => {
+  const price = prices.Compositor;
+  assert.isDefined(price);
+  try {
+    delete prices.Compositor;
+    expect(() =>
+      renderToStaticMarkup(<Prices names={["Photoshop", "Compositor"]} />),
+    ).toThrow("Missing price for Compositor");
+    expect(() =>
+      buildReviewPages(guideScore, "https://www.agent-native.com"),
+    ).toThrow("Missing price for Compositor");
+  } finally {
+    prices.Compositor = price;
+  }
+});
+
+it.each(reviews)(
+  "links to the $name review only from English listings",
+  (review) => {
+    expect(listingGuides(review.id, "en-US").readingPath).toBe(review.path);
+    for (const locale of DOCS_LOCALES.filter((id) => id !== "en-US")) {
+      const links = listingGuides(review.id, locale);
+      expect(links.review).toBeUndefined();
+      // oracle-change: Open Slide's listing compares it with Pitch, while its review compares it with PowerPoint.
+      const original = review.id === "openslide" ? "pitch" : review.original;
+      expect(links.readingPath).toBe(`/apps/alternatives/${original}/`);
+    }
+  },
+);
+
+it("shows quotes only for an app with both a good one and a bad one", () => {
+  expect(highlightsFor("photocraft")).toHaveLength(6);
+  expect(highlightsFor("notecraft")).toEqual([]);
+  expect(highlightsFor("rustyfiles")).toEqual([]);
+  expect(highlightsFor("unknown")).toEqual([]);
+});

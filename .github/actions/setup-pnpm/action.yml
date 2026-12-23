@@ -26,8 +26,9 @@ inputs:
     default: full
   filter:
     description: >-
-      A workspace project to install alone (`pnpm install --filter`), for jobs
-      that only run that project's own tools. Empty installs the workspace.
+      Space-separated workspace projects to install alone (`pnpm install
+      --filter`), for jobs that only run those projects' own tools. Empty
+      installs the workspace.
     required: false
     default: ""
   restore-dist-cache:
@@ -77,6 +78,8 @@ runs:
           packages/*/dist
           packages/*/node_modules/.cache/tsbuildinfo
         key: dist-${{ hashFiles('packages/*/src/**', 'packages/*/package.json', 'scripts/prebuild-workspace-packages.ts', 'pnpm-lock.yaml') }}
+        # A PR that edits package source misses the exact key; a stale dist still lets the postinstall tsc rebuild incrementally from the cached tsbuildinfo.
+        restore-keys: dist-
 
     - name: Install native canvas build dependencies
       if: runner.os == 'Linux' && inputs.install == 'full' && inputs.native-canvas-deps == 'true'
@@ -101,9 +104,9 @@ runs:
       shell: bash
       run: |
         filter=()
-        if [ -n "${{ inputs.filter }}" ]; then
-          filter=(--filter "${{ inputs.filter }}")
-        fi
+        for f in ${{ inputs.filter }}; do
+          filter+=(--filter "$f")
+        done
         if [ "${{ inputs.install }}" = "no-scripts" ]; then
           pnpm install --frozen-lockfile --ignore-scripts "${filter[@]}"
         else

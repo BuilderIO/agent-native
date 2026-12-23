@@ -1,0 +1,15 @@
+import {spawn,execFileSync} from 'node:child_process'
+import {mkdtempSync,rmSync,readFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {createHash} from 'node:crypto'
+import {setTimeout as wait} from 'node:timers/promises'
+const dir=mkdtempSync(tmpdir()+'/harbor-')
+if(createHash('sha256').update(readFileSync('memos.tgz')).digest('hex')!=='bfb9a69d71b109bac9d5f4f5240dfe3610ddf35fff02f8fdcceceb0ddaf4d458')throw Error('archive')
+execFileSync('tar',['xf','memos.tgz','-C',dir,'memos'])
+const proc=spawn(dir+'/memos',['--addr','127.0.0.1','--port','18475','--data',dir],{stdio:'ignore'})
+try{
+await wait(1800)
+if(proc.exitCode!==null)throw Error('Memos startup failed')
+execFileSync('sqlite3',[dir+'/memos_prod.db'],{input:readFileSync('seed.sql')})
+await Promise.all(['memos','note','super','stack'].map(k=>new Promise((ok,fail)=>spawn(process.execPath,['run.ts',k],{stdio:'inherit'}).on('exit',code=>code?fail(Error(k)):ok(code)))))
+}finally{proc.kill();await wait(500);rmSync(dir,{recursive:true,force:true})}

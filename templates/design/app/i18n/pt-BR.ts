@@ -121,6 +121,7 @@ export default {
     planPro: "Pro",
     planEnterprise: "Enterprise",
     workspacePlan: "Plano do workspace: {{plan}}. Gerenciar plano",
+    organizations: "Organizações",
     inviteCardTitle: "Adicione membros à sua equipe",
     inviteCardDescription: "Convide colegas para criar juntos.",
     dismissInviteCard: "Dispensar cartão de convite",
@@ -136,11 +137,10 @@ export default {
     loadError: "Não foi possível carregar sua lista",
     retry: "Tentar novamente",
     steps: {
-      createDesign: "Crie seu primeiro design",
-      useRealData: "Use seus dados reais",
+      buildApp: "Crie seu primeiro app",
+      makeEdits: "Faça suas primeiras edições",
       shareFeedback: "Compartilhe para receber feedback",
       inviteTeammate: "Convide um colega",
-      saveTemplate: "Salve um design como modelo",
     },
   },
   settings: {
@@ -226,6 +226,7 @@ export default {
     },
   },
   common: {
+    cancel: "Cancelar",
     loading: "Carregando...",
     genericError: "Algo deu errado",
     notifications: "Notificações",
@@ -1087,10 +1088,23 @@ export default {
     },
   },
   anStudioLimit: {
-    daily: "Você usou os créditos de hoje. Eles são redefinidos às {{time}}.",
-    monthly:
-      "Seu workspace usou os créditos deste mês. Eles são redefinidos às {{time}}.",
-    apps: "Você atingiu o limite de {{count}} apps. Exclua um para criar outro.",
+    daily: "Você está sem créditos até {{time}}",
+    monthly: "Seu espaço de trabalho está sem créditos até {{time}}",
+    apps: "Você atingiu o limite de {{count}} apps",
+    creditsBody:
+      "O agente precisa de créditos para criar ou atualizar apps. Você pode continuar editando seus designs à mão. Seu prompt continua na caixa.",
+    creditsBodyJoined:
+      "O agente precisa de créditos para criar ou atualizar apps. Você pode continuar editando seus designs à mão. Seu prompt continua na caixa. Já registramos seu pedido anterior para a lista de espera.",
+    appsBody:
+      "Exclua um app de que não precisa mais para liberar espaço, ou entre na lista de espera para mais apps. Seu prompt continua na caixa.",
+    appsBodyJoined:
+      "Exclua um app de que não precisa mais para liberar espaço. Seu prompt continua na caixa. Já registramos seu pedido anterior para a lista de espera.",
+    joinWaitlist: "Entrar na lista de espera",
+    ok: "OK",
+    done: "Concluído",
+    close: "Fechar",
+    joinedTitle: "Você está na lista de espera",
+    joinFailed: "Não foi possível entrar na lista de espera. Tente novamente.",
     deleteApp: "Excluir um app antigo",
   },
   appRuns: {
@@ -1291,6 +1305,7 @@ export default {
       hideFilePanel: "Ocultar painel de arquivos",
       showFilePanel: "Mostrar painel de arquivos",
       switchPage: "Trocar de página",
+      newPage: "Nova página",
     },
     responsiveInteract: {
       deviceCustom: "Personalizado · {{width}}×{{height}}",
@@ -1388,21 +1403,15 @@ export default {
       tooLarge:
         "Esta página é grande demais para capturar. Tente What's on screen ou Pick a part.",
       nothingPicked: "Selecione primeiro uma parte da página.",
+      liveMenu: {
+        selectForAgent: "Selecionar para o agente",
+        comment: "Comentar",
+        copyToDesign: "Copiar para o Design",
+      },
       unreadable: "Não foi possível ler a página para capturá-la.",
       failed: "Não foi possível capturar no canvas.",
-      refreshed: "{{name}} atualizado a partir do app",
-      refreshedBuild:
-        "{{name}} atualizado: {{landed}} aplicadas, {{missed}} perdidas",
-      pending: "{{count}} pendentes",
-      pendingHint:
-        "Edições neste quadro que ainda não estão no código. Aplique-as pelo menu Build.",
-      codeChanged: "Código alterado",
-      codeChangedHint:
-        "Um agente alterou o código deste quadro. Abra o app nesta página e escolha Atualizar em Capturar.",
-      statusUnknown: "Status desconhecido",
-      statusUnknownHint:
-        "Não foi possível verificar se o código deste quadro mudou.",
-      origin: "Capturado de",
+      notInPreview: "Não está na prévia",
+      notInPreviewAtWidth: "Não está na prévia nesta largura",
       originWidth: "{{width}} px de largura",
       askAgent: "Perguntar ao agente",
       openInInteract: "Abrir no Interact",
@@ -1745,39 +1754,44 @@ export default {
       binary: "Arquivo binário",
       select: "Selecione um arquivo",
     },
+    liveFrame: {
+      badge: "Ao vivo: o app em execução",
+      building: "Construindo",
+      locked: "Este é o app ao vivo. Ele não pode ser editado.",
+      makeCopy: "Fazer uma cópia",
+      inspectorTitle: "Ao vivo · {{route}}",
+      inspectorBody:
+        "O app em execução. Ele se atualiza sempre que o app muda. Navegue por ele em Interagir; ele não pode ser editado.",
+      built: "{{name}} construído em {{route}}",
+      copyOf: "Cópia de {{route}}",
+      made: "Criada",
+      differs: "Diferenças em relação ao ao vivo",
+      leftOut: "Omitido: sem local de origem",
+      frames_one: "{{count}} quadro",
+      frames_many: "{{count}} quadros",
+      frames_other: "{{count}} quadros",
+    },
+    buildChip: {
+      placeholder: "Pergunte ou altere a seleção…",
+      note: "Adicionar uma nota (opcional)",
+      label: "Construir {{name}} · {{detail}}",
+      places_one: "{{count}} lugar",
+      places_many: "{{count}} lugares",
+      places_other: "{{count}} lugares",
+      overlap: "Ambos alteram {{route}}. O agente vai combiná-los.",
+      stale:
+        "Esta cópia é baseada em {{route}} de {{time}}. O app mudou desde então.",
+      buildOnLatest: "Construir sobre o mais recente",
+      refreshFirst: "Atualizar a cópia primeiro",
+      send: "Enviar",
+      remove: "Remover",
+    },
     build: {
-      trigger: "Build",
-      dismiss: "Descartar alteração",
-      text: "Texto",
-      loadError: "Não foi possível carregar suas alterações",
-      truncated: "Somente os primeiros 50 frames são verificados",
-      cannotDismiss: "Esta alteração não pode ser descartada aqui",
-      added: "Adicionado",
-      removed: "Removido",
       copies: "O Build altera todas as {{count}} cópias",
       justThisOne: "Só este",
       justThisOneFailed: "Não foi possível alterar esta configuração",
-      run: "Executar Build",
-      finished: "Build concluído",
-      result:
-        "{{landed}} aplicadas, {{missed}} perdidas, {{waiting}} aguardando atualização",
-      files: "Arquivos alterados: {{files}}",
-      filesUnknown: "Não se sabe quais arquivos mudaram",
-      statusLanded: "Aplicada",
-      statusMissed: "Perdida",
-      statusSent: "Aguardando atualização",
-      statusFailed: "Não aplicada",
-      switchTitle: "Sair com alterações não construídas?",
-      switchDescription:
-        "Alterações que ainda não estão no código do app: {{count}}.",
-      stay: "Ficar",
-      discard: "Descartar",
-      textFromData: "Este texto vem de dados. Peça ao agente para alterá-lo.",
-      askAgent: "Perguntar ao agente",
-      turnTitle: "Executar o Build das alterações antes de falar com o agente?",
-      turnDescription:
-        "Alterações que ainda não estão no código do app: {{count}}.",
-      cancel: "Cancelar",
+      textFromData:
+        "Este texto vem de dados. O Build vai alterá-lo onde esses dados são definidos.",
     },
     signUpToSave: "Criar conta",
     signUpToSaveDescription:
@@ -1819,6 +1833,10 @@ export default {
       askAgent: "Perguntar ao agente",
       more: "Mais ferramentas",
       options: "Opções de {{tool}}",
+    },
+    orgAutoSwitch: {
+      switched: "Você mudou para {{org}}",
+      failed: "Não foi possível trocar de organização",
     },
     toolHint: {
       done: "Concluir",
@@ -2497,6 +2515,8 @@ export default {
     copyAgentPrompt: "Copiar prompt do agente",
   },
   layersPanel: {
+    stressText: "Alongar texto",
+    checkTapZones: "Verificar áreas de toque",
     title: "Camadas",
     screens: "Quadros",
     pages: "Páginas",
@@ -2650,6 +2670,9 @@ export default {
     decideDescription: "Use julgamento e siga em frente.",
   },
   promptDialog: {
+    experiment: "Explorar",
+    experimentHint:
+      "Explore layouts e interações mais ousados sem fugir do seu pedido.",
     assetsTitle: "Assets",
     assetsImagePicker: "Seletor de imagens Assets",
     loadingAssetsPicker: "Carregando o seletor Assets",
@@ -3011,6 +3034,8 @@ export default {
     openingDesign: "Abrindo design...",
     skipToEditor: "Ir para o editor",
     failedToCreateDesign: "Não foi possível criar o design",
+    anStudioFlagUnavailable:
+      "Não foi possível carregar as configurações do design. Tente novamente em instantes.",
     describeBuild: "Descreva o que você quer criar...",
     selected: "{{count}} selecionado",
     clearVisibleSelection: "Limpar seleção visível",
@@ -3454,10 +3479,14 @@ export default {
   fusionApp: {
     banner: {
       starting: "Iniciando seu app…",
-      building: "Criando seu app…",
       buildFailed: "Não foi possível criar seu app",
-      firstPromptChat: "O app está no ar. Peça ao Builder para construí-lo.",
       retry: "Tentar novamente",
+    },
+    setup: {
+      title: "Configurando seu app",
+      project: "Preparando seu projeto",
+      install: "Instalando o necessário",
+      start: "Iniciando seu app",
     },
     menu: {
       previewOrPublish: "Visualizar ou publicar o app",

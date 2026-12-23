@@ -2,11 +2,13 @@ import { describe, expect, it } from "vitest";
 
 import {
   DATABASE_COLUMN_MAX_WIDTH,
+  databaseCellOptionsRoom,
   databaseColumnFitWidth,
   databaseColumnSizing,
   databaseColumnWidth,
   databaseColumnWrapsByDefault,
   databaseHeaderFitWidth,
+  databaseOptionsInRoom,
 } from "./database-table-column-sizing";
 
 const measure = (text: string) => text.length * 6;
@@ -215,5 +217,27 @@ describe("wrap defaults", () => {
     ] as const) {
       expect(databaseColumnWrapsByDefault(kind)).toBe(false);
     }
+  });
+});
+
+describe("options in a cell", () => {
+  it("gives them the column less its border and the inset on both sides", () => {
+    expect(databaseCellOptionsRoom(180, 12)).toBe(155);
+  });
+
+  it("leaves room for the count before choosing what to show", () => {
+    const names = ["AA", "BB"];
+    const both = 24 + 4 + 24;
+    expect(databaseOptionsInRoom(names, both, measure)).toEqual({
+      shown: [0, 1],
+      fullWidth: both,
+    });
+    expect(databaseOptionsInRoom(names, both - 1, measure).shown).toEqual([0]);
+  });
+
+  it("shows one option that is wider than the cell", () => {
+    expect(databaseOptionsInRoom(["Wide option"], 20, measure).shown).toEqual([
+      0,
+    ]);
   });
 });

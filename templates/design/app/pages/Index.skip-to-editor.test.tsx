@@ -9,6 +9,8 @@ import Index from "./Index";
 
 const mocks = vi.hoisted(() => ({
   createDesign: vi.fn(),
+  callAction: vi.fn(async (..._args: unknown[]): Promise<unknown> => ({})),
+  anStudio: false,
   createFromTemplate: vi.fn(),
   generateTitle: vi.fn(),
   navigate: vi.fn(),
@@ -58,7 +60,9 @@ const mocks = vi.hoisted(() => ({
   trackDesignRelay: vi.fn(),
 }));
 
-vi.mock("../lib/an-studio", () => ({ useAnStudioEnabled: () => false }));
+vi.mock("../lib/an-studio", () => ({
+  useAnStudioFlag: () => ({ value: mocks.anStudio, status: "ready" }),
+}));
 vi.mock("@/lib/design-relay-tracking", () => ({
   trackDesignRelay: (...args: unknown[]) => mocks.trackDesignRelay(...args),
   runWhenTabVisible: (callback: () => void) => (callback(), () => {}),
@@ -139,7 +143,7 @@ vi.mock("@agent-native/core/client/org", async (importOriginal) => ({
 
 vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/client/hooks")>()),
-  callAction: async () => ({}),
+  callAction: (...args: unknown[]) => mocks.callAction(...args),
   actionErrorMessage: (error: unknown) =>
     error instanceof Error ? error.message : undefined,
   useActionQuery: (
@@ -250,7 +254,10 @@ vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
 
 vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/client/i18n")>()),
-  useFormatters: () => ({ formatDate: (value: string) => value }),
+  useFormatters: () => ({
+    formatDate: (value: string) => value,
+    formatResetTime: (value: string) => value,
+  }),
   useT: () => (key: string) => {
     if (key === "home.untitledDesign") return "Untitled Design";
     if (key === "home.starterDashboardPrompt") return mocks.starterPrompt;
@@ -411,6 +418,8 @@ beforeEach(async () => {
   mocks.promptProps = null;
   mocks.setComposerText.mockReset();
   mocks.fullAppBuilding = false;
+  mocks.anStudio = false;
+  mocks.callAction.mockImplementation(async () => ({}));
   mocks.suggestionSession = {
     authUserId: "viewer-a",
     userId: "viewer-a",
@@ -480,6 +489,31 @@ describe("Index skip to editor", () => {
       createdBy: "all",
       search: "checkout",
     });
+  });
+
+  it("lists every accessible design on a fresh profile", async () => {
+    await act(async () => root.unmount());
+    mocks.listParams = null;
+    mocks.ownCount = 1;
+    mocks.ownedCount = 1;
+    root = createRoot(container);
+
+    await act(async () => root.render(<Index />));
+
+    expect(mocks.listParams).toMatchObject({ createdBy: "all" });
+  });
+
+  it("keeps an explicitly saved Mine filter", async () => {
+    await act(async () => root.unmount());
+    window.localStorage.setItem("design:design-filter", "mine");
+    mocks.listParams = null;
+    mocks.ownCount = 1;
+    mocks.ownedCount = 1;
+    root = createRoot(container);
+
+    await act(async () => root.render(<Index />));
+
+    expect(mocks.listParams).toMatchObject({ createdBy: "me" });
   });
 
   // oracle-change(templates/design/app/pages/Index.skip-to-editor.test.tsx): the library row's search moved to the sidebar, so the home page no longer renders or writes a search input.
@@ -609,7 +643,8 @@ describe("Index skip to editor", () => {
       showModelSelector: true,
       modelStatusChecksEnabled: true,
     });
-    expect(mocks.promptProps?.onBeforeSubmit).toBeUndefined();
+    // oracle-change: the home page's own hook only checks Studio limits; provider admission stays with the shared composer.
+    await expect(mocks.promptProps?.onBeforeSubmit()).resolves.toBe(true);
     expect(mocks.promptProps?.composerComponent).toBeDefined();
     expect(
       mocks.requireAgentEngineConfiguredForDispatch,
@@ -649,7 +684,7 @@ describe("Index skip to editor", () => {
       showModelSelector: true,
       modelStatusChecksEnabled: true,
     });
-    expect(mocks.promptProps?.onBeforeSubmit).toBeUndefined();
+    await expect(mocks.promptProps?.onBeforeSubmit()).resolves.toBe(true);
     expect(container.textContent).not.toContain("Connect AI");
     expect(container.querySelector("[data-testid='ai-setup-card']")).toBeNull();
   });
@@ -670,7 +705,8 @@ describe("Index skip to editor", () => {
       showModelSelector: true,
       modelStatusChecksEnabled: true,
     });
-    expect(mocks.promptProps?.onBeforeSubmit).toBeUndefined();
+    // oracle-change: the home page's own hook only checks Studio limits; provider admission stays with the shared composer.
+    await expect(mocks.promptProps?.onBeforeSubmit()).resolves.toBe(true);
     expect(
       mocks.requireAgentEngineConfiguredForDispatch,
     ).not.toHaveBeenCalled();
@@ -1395,5 +1431,31 @@ describe("home funnel tracking", () => {
     });
     expect(mocks.navigate).toHaveBeenCalledWith("/design/design-1");
     mocks.trackDesignRelay.mockReset();
+  });
+});
+
+describe("home app limits", () => {
+  it("explains a reached limit before creating anything, keeping the prompt", async () => {
+    mocks.anStudio = true;
+    mocks.callAction.mockImplementation(async (name: unknown) =>
+      name === "check-app-limits"
+        ? {
+            limit: { kind: "daily", resetsAt: "2026-12-17T00:00:00.000Z" },
+            onWaitlist: false,
+          }
+        : {},
+    );
+    await act(async () => root.render(<Index />));
+
+    let proceed: unknown;
+    await act(async () => {
+      proceed = await mocks.promptProps?.onBeforeSubmit();
+    });
+
+    expect(proceed).toBe(false);
+    expect(mocks.createDesign).not.toHaveBeenCalled();
+    expect(mocks.toastError).not.toHaveBeenCalled();
+    expect(document.body.textContent).toContain("anStudioLimit.daily");
+    expect(document.body.textContent).toContain("anStudioLimit.joinWaitlist");
   });
 });
