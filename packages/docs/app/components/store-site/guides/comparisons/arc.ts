@@ -56,7 +56,7 @@ export const arc: GuideData = {
         id: "old-tabs-cleared-away",
         name: "Old tabs cleared away",
         values: ["verified", "mod", "unknown"],
-        note: "Zen: Archive idle tabs. We couldn’t confirm whether Brave can do this.",
+        note: "Zen: Archive idle tabs. We couldn’t confirm whether Brave automatically clears idle tabs.",
         sources: [
           "https://news.ycombinator.com/item?id=38147071",
           "https://www.agent-native.com/apps/mods/zen-tab-cleanup/",
@@ -68,7 +68,7 @@ export const arc: GuideData = {
         id: "peek-at-a-link-without-leaving-the-page",
         name: "Peek at a link without leaving the page",
         values: ["verified", "verified", "unknown"],
-        note: "Zen: It’s called Glance. We didn’t find a link preview in Brave.",
+        note: "Zen: It’s called Glance. We couldn’t confirm whether Brave can preview a link over the current page.",
         sources: [
           "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
           "https://docs.zen-browser.app/user-manual/glance",
