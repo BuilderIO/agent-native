@@ -64,7 +64,7 @@ it("plays an app’s clip in place of its first picture only", () => {
   const page = renderPage();
   const stills = page.querySelectorAll(`img[src="${clip.poster}"]`);
   expect(stills).toHaveLength(1);
-  const still = stills[0];
+  const still = stills.item(0);
   expect(still.getAttribute("alt")).toBe(clip.alt);
   expect(still.getAttribute("loading")).toBe("eager");
   // The other pictures don’t open on their own, so this one doesn’t either.
