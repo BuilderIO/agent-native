@@ -277,7 +277,7 @@ export const pixelmator: GuideData = {
     },
     {
       name: "Compositor",
-      love: "Early users call it **light, quick to start and easy to pick up** if they know Photoshop.",
+      love: "Early users call it **light, quick to start and straightforward to use**.",
       miss: "They ask for **smoother saving and undo**, more editing tools and support for older versions of macOS.",
       quotes: [
         {
