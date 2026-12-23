@@ -13,11 +13,9 @@ export async function start(a) {
   const root =
     a === "svg"
       ? "package/dist/editor"
-      : a === "sq"
-        ? "squoosh/build"
-        : a === "imm"
-          ? ""
-          : a + "/" + fs.readdirSync(a)[0];
+      : a === "imm"
+        ? ""
+        : a + "/" + fs.readdirSync(a)[0];
   const p = await b.newPage({
     viewport: { width: 1440, height: 960 },
     serviceWorkers: "block",

@@ -2,7 +2,7 @@
 
 19 December 2026 · Apple M4 Max, macOS 27.2 · Chrome for Testing 159.0.8154.6 · Playwright Core 1.66.1 · Node 26.13.0.
 
-We made five consecutive attempts per task. For the three Craft exports we report file checks only. For SVG-Edit, Squoosh and the Immich mod we report the median of five attempts, including browser automation. The Mac was shared with other workloads. Background load varied and some runs overlapped. App startup, sample preparation and subsequent file validation are outside the timers. The operations differ, and we have no equivalent timings for the commercial apps. The web builds ran locally at 1440 × 960 with service workers blocked and page requests restricted to the test origin.
+We made five consecutive attempts per task. For the three Craft exports we report file checks only. For SVG-Edit and the Immich mod we report the median of five attempts, including browser automation. The Mac was shared with other workloads. Background load varied and some runs overlapped. App startup, sample preparation and subsequent file validation are outside the timers. The operations differ, and we have no equivalent timings for the commercial apps. The web builds ran locally at 1440 × 960 with service workers blocked and page requests restricted to the test origin.
 
 ## What worked
 
@@ -12,10 +12,9 @@ We made five consecutive attempts per task. For the three Craft exports we repor
 | [DesignCraft 0.22.0](design.json)               |            | The sample magazine produced four pages. The cover headline and text on each page could be extracted. [Page character counts and SVG pixel differences](checks.json). We did not check print readiness or IDML.                                                                          |
 | [LightCraft 0.22.0](light.json)                 |            | A 3900 × 3900 photo marked Pick and rated five stars produced a 2048 × 2048 JPEG at quality 90, sRGB. Its XMP included the five-star rating. There was no Pick field in the XMP. The five JPEGs matched a previously verified export byte for byte.                                      |
 | [SVG-Edit 7.5.0 with Merge shades](svg.json)    |    65.6 ms | [Merged SVG](merged1.svg) contained all 12 shapes, using six fills. Undo restored every original fill in order.                                                                                                                                                                          |
-| [Squoosh with Limit size](sq.json)              | 3,747.8 ms | For the bundled red panda image, MozJPEG dropped from quality 75 and 862,478 bytes to quality 17 and 198,558 bytes. Dimensions stayed 3872 × 2592. An exploratory download before Fit finished returned the prior file. We waited for the finished result in all five measured attempts. |
 | [Rank sharpness extension for Immich](imm.json) |    69.5 ms | We supplied a simulated row with a blurred image, unreadable image and sharp image. The mod sorted them sharpest first, unreadable last. It left the existing keep choice alone and restored the original order. This checks only the mod, with no Immich server or library.             |
 
-For each Craft app we reused one open document and saved all five downloads. SVG-Edit ran from the Merge click after preview to dialog dismissal and reading back the fills. Squoosh ran from Fit to the expected ready byte count, polling every 50 ms. Rank sharpness ran from the menu action to the first visible badge. Each mod run used a fresh browser context.
+For each Craft app we reused one open document and saved all five downloads. SVG-Edit ran from the Merge click after preview to dialog dismissal and reading back the fills. Rank sharpness ran from the menu action to the first visible badge. Each mod run used a fresh browser context.
 
 ## Repeat the Craft exports
 
@@ -55,23 +54,11 @@ curl -fL https://registry.npmjs.org/svgedit/-/svgedit-7.5.0.tgz -o svg.tgz
 shasum -a 256 -c "$src/archives.sha256"
 tar -xf svg.tgz -C "$PWD" package/dist/editor
 node web.ts imm svg
-git clone https://github.com/GoogleChromeLabs/squoosh.git squoosh
-(
-  cd squoosh
-  git checkout --detach e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3
-  git apply ../desktop/agent-native/mods/squoosh/001-local.patch
-  git apply ../desktop/agent-native/mods/squoosh/squoosh-limit-size/changes.patch
-  npm ci --prefix "$PWD" --legacy-peer-deps
-  npm run build
-)
-node web.ts sq
 ```
-
-Squoosh used an existing build at the revision above. Its replay checks the exact byte counts observed here, so a different encoder may time out. Inspect the new size before drawing a conclusion.
 
 ## Images and credits
 
-Apollo 11 frame AS11-40-5878 by NASA / Edwin “Buzz” Aldrin. [NASA caption](https://science.nasa.gov/resource/apollo-11-bootprint/) and [Lunar and Planetary Institute scan](https://www.lpi.usra.edu/resources/apollo/images/print/AS11/40/5878.jpg). The compression image and the small sharpness samples come from [Squoosh’s bundled demo photo](https://github.com/GoogleChromeLabs/squoosh/blob/e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3/src/shared/prerendered-app/Intro/imgs/demos/demo-large-photo.jpg). The magazine is DesignCraft’s built-in sample.
+Apollo 11 frame AS11-40-5878 by NASA / Edwin “Buzz” Aldrin. [NASA caption](https://science.nasa.gov/resource/apollo-11-bootprint/) and [Lunar and Planetary Institute scan](https://www.lpi.usra.edu/resources/apollo/images/print/AS11/40/5878.jpg). The small sharpness samples come from [Squoosh’s bundled demo photo](https://github.com/GoogleChromeLabs/squoosh/blob/e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3/src/shared/prerendered-app/Intro/imgs/demos/demo-large-photo.jpg). The magazine is DesignCraft’s built-in sample.
 
 ## Keeping a rating in a resized JPEG
 
@@ -123,20 +110,7 @@ The two inputs exercise different masks and blends. We did not check the fidelit
 
 ## December 20 shared M5 Pro tests
 
-We used a 48 GiB M5 Pro running macOS 27.2 under variable background load. Squoosh times in milliseconds follow trial order. The two series used different browsers and file operations.
-
-### Stock Squoosh
-
-We opened [Squoosh](https://squoosh.app/) signed out in Chromium 159.0.8154.6 at 1360 × 900, alternating file and setting order in fresh contexts. The web build was unpinned. We timed file selection through saving the download. Adjusted settings include waiting for the default encode first. We excluded pilots and checked the downloaded images separately. Both 1280 × 800 synthetic inputs were opaque. All six runs per setting produced identical bytes within that setting.
-
-| Setting            | Output bytes | Six observations (ms)                                |
-| ------------------ | -----------: | ---------------------------------------------------- |
-| OxiPNG effort 2    |       90,057 | 1866.52, 1841.36, 2346.41, 1824.55, 1830.47, 2330.99 |
-| OxiPNG 256 colors  |      121,024 | 2347.68, 2359.87, 2346.03, 2337.68, 2342.14, 2359.00 |
-| MozJPEG quality 75 |       75,467 | 815.38, 341.09, 330.91, 328.80, 344.26, 331.50       |
-| MozJPEG quality 55 |       42,254 | 511.16, 502.79, 503.81, 507.00, 500.33, 505.03       |
-
-The original gradient PNG occupied 124,762 bytes. The default PNG preserved every pixel while the 256-color version with dithering introduced visible differences. The landscape JPEG input occupied 560,090 bytes at quality 96. Mean absolute channel error was 4.03 at quality 75 and 4.43 at quality 55 on an 8-bit scale. TinyPNG rejected both files with HTTP 401 and 400 responses. Error times are excluded.
+We used a 48 GiB M5 Pro running macOS 27.2 under variable background load.
 
 ### PhotoCraft layered poster
 

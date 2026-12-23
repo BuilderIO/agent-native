@@ -299,9 +299,8 @@ const zhCN = {
       "squoosh-limit-size": {
         task: "把 JPEG 压缩到 200 KB 限制内",
         workflow:
-          "选择 MozJPEG，在 Limit size 中输入 200 KB，点击 Fit。这张照片的质量从 75 降至 17，文件大小从 862,478 字节降至 198,558 字节。拖动分隔线，检查毛发细节。如果最低质量仍超出限制，请缩小图片尺寸再试。",
-        beforeAlt: "质量为 75 的 JPEG 超出 200 KB 限制。",
-        alt: "同一张照片在质量为 17 时小于 200 KB。",
+          "选择 MozJPEG，在 Limit size 中输入 200 KB，点击 Fit。拖动分隔线，检查毛发细节。如果最低质量仍超出限制，请缩小图片尺寸再试。",
+        alt: "Squoosh 中小熊猫照片上的分隔线和 Limit size 输入框。",
       },
       "univer-compare-sheets": {
         task: "比较电子表格的两个版本",

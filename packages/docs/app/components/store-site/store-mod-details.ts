@@ -205,12 +205,6 @@ const comparisons: Partial<
     height: 1800,
     verifiedInApp: true,
   },
-  "squoosh-limit-size": {
-    step: "after",
-    width: 2880,
-    height: 1800,
-    verifiedInApp: true,
-  },
   "figcraft-simulate-colorblindness": {
     step: "before",
     width: 1728,
@@ -259,11 +253,6 @@ const detailSizes: Partial<Record<GuideId, [number, number]>> = {
 
 // Keep full guest captures separate from the cropped catalog artwork.
 const guideFrames: Partial<Record<GuideId, ModFrame>> = {
-  "squoosh-limit-size": {
-    screenshot: "/store-preview/mods/squoosh-limit-size-before.webp",
-    width: 2880,
-    height: 1800,
-  },
   "excalidraw-tidy-diagram": {
     screenshot: "/store-preview/mods/excalidraw-tidy-diagram-result.webp",
     width: 2880,

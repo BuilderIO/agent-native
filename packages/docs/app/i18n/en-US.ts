@@ -347,9 +347,8 @@ const enUS = {
       "squoosh-limit-size": {
         task: "Compress a JPEG to fit a 200 KB limit",
         workflow:
-          "Choose MozJPEG, enter 200 KB in Limit size and click Fit. For this photo, Fit lowered the quality from 75 to 17 and the file size from 862,478 to 198,558 bytes. Drag the divider over the fur to check the detail. If even the lowest quality exceeds the limit, resize the image and try again.",
-        beforeAlt: "The JPEG at quality 75 exceeds the 200 KB limit.",
-        alt: "The same photo at quality 17 fits under 200 KB.",
+          "Choose MozJPEG, enter 200 KB in Limit size and click Fit. Drag the divider over the fur to check the detail. If even the lowest quality exceeds the limit, resize the image and try again.",
+        alt: "Squoosh shows a divider over a red panda and the Limit size field.",
       },
       "univer-compare-sheets": {
         task: "Compare two versions of a spreadsheet",
