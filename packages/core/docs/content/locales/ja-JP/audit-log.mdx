@@ -84,7 +84,7 @@ export default defineAction({
 
 ## 軌跡を読む {#reading}
 
-3 つの読み取り actions は、エージェント ** および ** すべてのアプリのフロントエンドで使用でき、呼び出し元に対して SQL にスコープされます。これらは別のテナントの行を返すことはありません。
+3 つの読み取り actions は、エージェント **および** すべてのアプリのフロントエンドで使用でき、呼び出し元に対して SQL にスコープされます。これらは別のテナントの行を返すことはありません。
 
 - **`list-audit-events`** — `targetType` / `targetId`、`actorKind` (`agent` | `human` | `system`)、`status`、`threadId` / `turnId`、`action`、でフィルターします。 `sinceMs`、`limit`。
 - **`get-audit-event`** — ID による 1 つのイベント (編集された入力ペイロードを含む)。
