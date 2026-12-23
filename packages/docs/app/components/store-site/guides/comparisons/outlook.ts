@@ -82,9 +82,12 @@ export const outlook: GuideData = {
       {
         id: "m365",
         name: "Microsoft 365 work mail",
-        values: ["unknown", "verified"],
-        note: "Your company may need to approve MailCraft before you can sign in.",
-        sources: ["", "https://github.com/UCSLabs/mailcraft"],
+        values: ["unknown", "partial"],
+        note: "MailCraft’s desktop app can connect to it, though your company may need to approve that first. The edition in our Store can’t.",
+        sources: [
+          "",
+          "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/README.md?plain=1#L98",
+        ],
       },
       {
         id: "other-mail",
@@ -109,9 +112,12 @@ export const outlook: GuideData = {
       {
         id: "pst",
         name: "Open old Outlook data files (.pst)",
-        values: ["unknown", "verified"],
-        note: "MailCraft imports the file for free, but can’t save one.",
-        sources: ["", "https://github.com/UCSLabs/mailcraft"],
+        values: ["unknown", "partial"],
+        note: "MailCraft’s desktop app imports the file for free, but can’t save one. The edition in our Store can’t import it.",
+        sources: [
+          "",
+          "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/crates/ui-egui/src/import_pst.rs#L88-L91",
+        ],
       },
       {
         id: "rules",

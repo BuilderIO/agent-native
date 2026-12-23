@@ -45,13 +45,14 @@ export const onenote: GuideData = {
       {
         id: "own-computer",
         name: "Keep your notes on your own computer",
-        values: ["unknown", "verified", "verified"],
+        values: ["unknown", "partial", "verified"],
         sources: [
           "",
-          "https://github.com/AlienTechSoftware/notecraft",
+          "https://github.com/AlienTechSoftware/notecraft/blob/v0.0.34/docs/gaps.md#L6-L17",
           "https://affine.pro/download",
         ],
         tested: [1],
+        note: "NoteCraft’s desktop app keeps each page in a folder on your computer. The edition in our Store loses your notes when you close the tab.",
       },
       {
         id: "no-account",
@@ -133,13 +134,13 @@ export const onenote: GuideData = {
       {
         id: "record-audio",
         name: "Record sound in your notes",
-        values: ["unknown", "verified", "partial"],
+        values: ["unknown", "partial", "partial"],
         sources: [
           "",
-          "https://github.com/AlienTechSoftware/notecraft",
+          "https://github.com/AlienTechSoftware/notecraft/blob/v0.0.34/docs/gaps.md#L798-L816",
           "https://docs.affine.pro/features/meeting-macos",
         ],
-        note: "AFFiNE records meetings, on a Mac only.",
+        note: "NoteCraft’s desktop app records sound, but the edition in our Store can’t. AFFiNE records meetings, on a Mac only.",
       },
       {
         id: "search-pictures",
@@ -155,13 +156,13 @@ export const onenote: GuideData = {
       {
         id: "password",
         name: "Lock notes with a password",
-        values: ["unknown", "verified", "missing"],
+        values: ["unknown", "partial", "missing"],
         sources: [
           "",
-          "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
+          "https://github.com/AlienTechSoftware/notecraft/blob/v0.0.34/docs/feature-parity.md?plain=1#L36",
           "https://github.com/toeverything/AFFiNE/discussions/13683",
         ],
-        note: "NoteCraft can’t import password-protected sections. We found no password lock for notes in AFFiNE 0.27.4’s public code, and a request for one is still open.",
+        note: "NoteCraft’s desktop app can lock a section, but the edition in our Store can’t. Neither can import OneNote’s password-protected sections. We found no password lock for notes in AFFiNE 0.27.4’s public code, and a request for one is still open.",
       },
       {
         id: "handwriting",
