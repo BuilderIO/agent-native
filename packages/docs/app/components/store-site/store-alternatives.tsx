@@ -89,8 +89,8 @@ import {
 import {
   publisherScreens,
   interfaceReferences,
-  webScreens,
 } from "./store-interface-sources";
+import { screenshotAlt } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { ModRows } from "./store-mods";
 import { modImage } from "./store-mods-data";
@@ -528,7 +528,7 @@ const heroDescriptions: Partial<Record<string, string>> = {
   vectorcraft: "A neon poster with its vector objects in the Layers panel",
   designcraft: "A two-page spread with columns and layout guides",
   lightcraft: "A black-and-white landscape with a filmstrip and tone controls",
-  clips: "A video library with screen recording options open",
+  clips: "The Copy chapters mod with five chapter titles and start times",
   mermaid: "Diagram source beside a server and database diagram",
   graphviz: "DOT source beside a network of connected places",
   openclaw: "A conversation about choosing a cover photo for a trail guide",
@@ -570,7 +570,6 @@ const heroMods: Partial<Record<string, { mod: string; alt: string }>> = {
 // Captions accompany the English-only editorial screenshots.
 const englishCaptions = {
   mailcraft: "This sample inbox can’t send or receive mail.",
-  squoosh: "With the Limit size mod, 2.79 MB became 199 kB.",
 };
 function heroImage(
   page: Page,
@@ -669,16 +668,6 @@ function heroImage(
       },
       alt: "MailCraft with a sample meeting update open in the reading pane",
       caption: englishCaptions.mailcraft,
-    };
-  if (app.id === "squoosh")
-    return {
-      shot: {
-        src: "/store-preview/workflows/visual-sq-after.webp",
-        width: 1440,
-        height: 960,
-      },
-      alt: "Squoosh comparing the fur on a red panda before and after JPEG compression",
-      caption: englishCaptions.squoosh,
     };
   if (app.id === "stackedit" && slug === "notion")
     return {
@@ -834,8 +823,6 @@ export function guideScreens(
       ...(posterFirst ? [] : [decision.originalDetail, decision.reference]),
     ]);
   }
-  const web = page.locale === "en-US" && sharedEntry(webScreens, guide.slug);
-  if (web) captures.set(guide.name, [web]);
   const publisher = sharedEntry(publisherScreens, guide.slug);
   const reference = sharedEntry(interfaceReferences, guide.slug);
   if (publisher)
@@ -1193,7 +1180,7 @@ function AppSections({
                     <StoreScreenshot
                       {...(guideIllustration(page, app.id) ?? {
                         ...shot,
-                        alt: app.name,
+                        alt: screenshotAlt(shot.src, t) ?? app.name,
                       })}
                       hero={false}
                       className="block h-auto w-full rounded-xl border border-[var(--b-border-subtle)]"

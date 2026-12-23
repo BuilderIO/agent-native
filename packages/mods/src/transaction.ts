@@ -33,6 +33,8 @@ import {
   oid,
   rootOf,
   save,
+  shellQuote,
+  slug,
   withLease,
 } from "./runtime.ts";
 
@@ -96,28 +98,185 @@ export function project(dir: string) {
   const head = git(root, ["rev-parse", "HEAD"]);
   const branch = () => git(root, ["rev-parse", "--abbrev-ref", "HEAD"]);
   const name = branch();
-  const ref =
-    "refs/heads/agent-native/mods/" +
-    hash(name === "HEAD" ? head : name).slice(0, 16);
+  const prefix = "refs/heads/agent-native/mods/";
+  const modRef = (key: string) => prefix + hash(key).slice(0, 16);
+  const ref = modRef(name === "HEAD" ? head : name);
   const repo = origin(root);
   const record = join(common, "agent-native", "base.json");
   const installed = existsSync(record) ? json(record) : undefined;
   const target = () =>
     git(root, ["for-each-ref", "--format=%(objectname)", ref]);
   const tree = (commit: string) => git(root, ["rev-parse", commit + "^{tree}"]);
-  function state(expected = target()) {
+  function readLock(base: string) {
+    if (!git(root, ["ls-tree", base, "--", lock])) return;
+    return git(root, ["show", base + ":" + lock]);
+  }
+  function parseStack(text: string | undefined) {
+    if (text === undefined) return;
+    const stack: Stack = JSON.parse(text);
+    check(
+      stack.schemaVersion === 1 &&
+        oid(stack.upstream) &&
+        typeof stack.repo === "string" &&
+        Array.isArray(stack.mods) &&
+        stack.mods.every(
+          (m) =>
+            slug(m.id) &&
+            oid(m.commit) &&
+            Array.isArray(m.checks) &&
+            m.checks.every(
+              (c) =>
+                typeof c.file === "string" && typeof c.includes === "string",
+            ),
+        ),
+      "Invalid mods lock",
+    );
+    return stack;
+  }
+  function savedStacks() {
+    const refs = git(root, [
+      "for-each-ref",
+      "--format=%(refname) %(objectname)",
+      prefix,
+    ]);
+    const unreadable: string[] = [];
+    const sets = refs.split("\n").flatMap((line) => {
+      const [branch, commit] = line.split(" ");
+      if (
+        !branch ||
+        !commit ||
+        !/^[a-f0-9]{16}$/.test(branch.slice(prefix.length))
+      )
+        return [];
+      let stack: Stack | undefined;
+      try {
+        stack = parseStack(readLock(commit));
+      } catch {
+        unreadable.push(branch.slice(11));
+      }
+      if (!stack?.mods.length) return [];
+      return [
+        {
+          branch: branch.slice(11),
+          commit,
+          mods: stack.mods.map((mod) => mod.id),
+          detached:
+            branch === modRef(stack.upstream) ? stack.upstream : undefined,
+        },
+      ];
+    });
+    return { sets, unreadable };
+  }
+  function unreadableNote(branches: string[]) {
+    return branches.length
+      ? ["These saved mods can't be read: " + branches.join(", ") + "."]
+      : [];
+  }
+  function availableBranch(base: string) {
+    let candidate = base;
+    for (let n = 2; git(root, ["branch", "--list", candidate]); n++)
+      candidate = base + "-" + n;
+    return candidate;
+  }
+  function recovery(
+    { sets, unreadable }: ReturnType<typeof savedStacks>,
+    damaged?: string,
+  ) {
+    const backupBranch = availableBranch("my-work-" + head.slice(0, 8));
+    const command = "git -C " + shellQuote(root);
+    const save = `${command} branch ${backupBranch} HEAD`;
+    const savedMods = sets.map(({ detached, ...entry }) => {
+      const destination = detached
+        ? "--detach " + detached
+        : "-c " +
+          availableBranch("mods-" + entry.commit.slice(0, 8)) +
+          " " +
+          entry.commit;
+      return {
+        ...entry,
+        recover: `${save} && ${command} switch --no-overwrite-ignore ${destination}`,
+      };
+    });
+    const brief = [
+      damaged
+        ? `The mods on ${damaged} can't be read.`
+        : name === "HEAD"
+          ? "This copy is on a different commit. Your saved mods are not active here."
+          : `Branch ${name} changed after you added mods. Your saved mods are not active here.`,
+      ...(git(root, ["status", "--porcelain"])
+        ? ["Commit or stash your uncommitted changes first."]
+        : []),
+      ...unreadableNote(unreadable.filter((branch) => branch !== damaged)),
+      ...(damaged && !target()
+        ? [`Restore ${lock} from an earlier commit.`]
+        : []),
+      ...(sets.length > 1 ? ["Choose one set of mods."] : []),
+      ...(sets.length
+        ? [
+            `Run this to save your commits on ${backupBranch} and return to your mods:`,
+          ]
+        : []),
+      ...savedMods.map(
+        (s) => s.mods.join(", ") + " (" + s.branch + ")\n" + s.recover,
+      ),
+      ...(name === "HEAD" && !damaged
+        ? [
+            "Or keep working without these mods on a new branch:",
+            `${command} switch -c ${backupBranch}`,
+          ]
+        : []),
+    ].join("\n");
+    return { savedMods, brief, backupBranch };
+  }
+  function stop({ brief, ...details }: ReturnType<typeof recovery>): never {
+    throw new Failure(3, brief, details);
+  }
+  function state(expected = target(), inspect = false) {
     check(!expected || oid(expected), "Invalid result reference", 3);
-    if (expected)
-      check(
-        existsSync(join(common, "agent-native", "operations")),
-        "Unrecognized result branch",
-        3,
-      );
+    const managed = existsSync(join(common, "agent-native", "operations"));
+    check(!expected || managed, "Unrecognized result branch", 3);
     const base = expected || head;
-    if (!git(root, ["ls-tree", base, "--", lock]))
+    const text = readLock(base);
+    let stack: Stack | undefined;
+    try {
+      stack = parseStack(text);
+    } catch {
+      const place =
+        name === "HEAD" ? "commit " + head.slice(0, 8) : "branch " + name;
+      stop(
+        recovery(
+          managed ? savedStacks() : { sets: [], unreadable: [] },
+          expected ? ref.slice(11) : place,
+        ),
+      );
+    }
+    if (!stack) {
+      const saved =
+        !expected && managed && (inspect || name === "HEAD")
+          ? savedStacks()
+          : { sets: [], unreadable: [] };
+      const found = saved.sets.length + saved.unreadable.length > 0;
+      const inactive = found && name === "HEAD" ? recovery(saved) : undefined;
+      if (inactive && !inspect) stop(inactive);
       return {
         expected,
         base,
+        notice:
+          inactive ??
+          (found
+            ? {
+                note: [
+                  ...(saved.sets.length
+                    ? [
+                        "Mods saved elsewhere: " +
+                          saved.sets.map((s) => s.branch).join(", ") +
+                          ".",
+                      ]
+                    : []),
+                  ...unreadableNote(saved.unreadable),
+                ].join(" "),
+              }
+            : undefined),
         stack: {
           schemaVersion: 1,
           upstream: installed?.base ?? head,
@@ -126,27 +285,30 @@ export function project(dir: string) {
           payload: tree(head),
           mods: [],
           recipe: installed?.recipe ?? [],
-        } as Stack,
+        } satisfies Stack,
       };
-    const stack: Stack = JSON.parse(git(root, ["show", base + ":" + lock]));
-    check(
-      stack.schemaVersion === 1 &&
-        oid(stack.upstream) &&
-        Array.isArray(stack.mods) &&
-        stack.mods.every((m) => oid(m.commit)),
-      "Invalid mods lock",
-    );
-    if (expected)
+    }
+    if (
+      expected &&
+      stack.upstream !== head &&
+      git(root, ["rev-list", "--max-count=1", head, "^" + expected])
+    ) {
+      const saved = savedStacks();
       check(
-        stack.upstream === head ||
-          git(root, ["merge-base", head, expected]) === head,
-        "Checkout changed since publication",
+        saved.sets.length + saved.unreadable.length,
+        "Branch " +
+          name +
+          " changed. No saved mods remain on " +
+          ref.slice(11) +
+          ".",
         3,
       );
+      stop(recovery(saved));
+    }
     return { base, expected, stack };
   }
-  const status = () => {
-    const { base, expected, stack } = state();
+  const status = (inspect = false) => {
+    const { base, expected, stack, notice } = state(target(), inspect);
     return {
       branch: ref.slice(11),
       commit: base,
@@ -154,6 +316,7 @@ export function project(dir: string) {
       head,
       root,
       ...stack,
+      ...notice,
     };
   };
   const journal = (id: string) =>
@@ -708,6 +871,7 @@ export function project(dir: string) {
     );
     return withLease(common, (attempt, directory) => {
       const o: Operation = json(journal(id));
+      if (o.head !== head) state();
       check(
         o.id === id &&
           o.workspace === join(common, "agent-native", "candidates", id) &&

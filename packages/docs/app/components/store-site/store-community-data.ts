@@ -28,7 +28,7 @@ const apps: Record<Id, [string, string, string, string]> = {
     "Compositor",
     "icons/compositor.svg",
     "",
-    "Users missed **precise text selection**. Resizing a few letters could change the whole layer. Some shortcuts failed on non-English keyboards.",
+    "Resizing a few letters could change the whole layer. Some shortcuts failed on non-English keyboards.",
   ],
   openpencil: [
     "OpenPencil",
@@ -39,13 +39,13 @@ const apps: Record<Id, [string, string, string, string]> = {
   photocraft: [
     "PhotoCraft",
     "icons/photocraft.png",
-    "Photoshop users felt at home with **layers and masks**. Several praised its speed.",
-    "Artists wanted **smoother brush strokes**. They reported lag and jagged edges. Others struggled to get a clean cutout with Select Subject.",
+    "Photoshop users felt at home with **PhotoCraft’s controls**. Several praised its speed.",
+    "People wanted **smoother brush strokes**. Some reported lag, and one saw sharp corners on curves. Another found subject selection too clumsy to make the switch.",
   ],
   photoshop: [
     "Photoshop",
     "brands/photoshop.png",
-    "People valued **precise brushes and selections** for retouching fine details.",
+    "People liked Photoshop’s **brushes and selection tools**.",
     "Some longtime users missed **buying Photoshop outright**. Subscription costs and cancellation fees were recurring complaints.",
   ],
   figcraft: [
@@ -64,7 +64,7 @@ const apps: Record<Id, [string, string, string, string]> = {
     "Miro",
     "brands/miro.png",
     "**Live collaboration** helped more people join workshops.",
-    "Some described **getting lost on large boards**.",
+    "One user found a growing board **hard to manage**.",
   ],
   mermaid: [
     "Mermaid",

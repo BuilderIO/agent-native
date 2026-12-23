@@ -73,17 +73,15 @@ it.each(reviews)(
       listed,
     );
     // oracle-change: A review can bring its own matched pair of windows.
-    const windows = (
-      review.pairs?.windows ?? [review.window, original.window]
-    ).flatMap((shot) => shot?.src ?? []);
-    const header = html.split("</header>")[0];
+    const pair = review.pairs?.windows ?? [review.window, original.window];
+    // oracle-change: The other app's window never stands alone, because one picture has no name under it.
+    const windows = pair[0] ? pair.flatMap((shot) => shot?.src ?? []) : [];
+    const header = html.split("</header>").at(0);
     // oracle-change: A review can have no picture we may show, and then its heading has none.
     expect(header?.includes("aspect-[8/5]")).toBe(windows.length > 0);
     for (const src of windows) expect(header).toContain(src);
-    if (windows[0]) {
-      const hero = html
-        .split(">")
-        .find((tag) => tag.includes(`src="${windows[0]}"`));
+    for (const src of windows.slice(0, 1)) {
+      const hero = html.split(">").find((tag) => tag.includes(`src="${src}"`));
       expect(hero).toContain('loading="eager"');
       expect(hero).toContain('decoding="async"');
     }

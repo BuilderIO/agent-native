@@ -72,8 +72,8 @@ it("shares the right large card without duplicating the root canonical or Open G
       site + "/store-preview/social/" + (slug ?? "index") + ".jpg?v=2";
     const shared = withoutCard.includes(slug ?? "");
     const image = shared ? DEFAULT_SOCIAL_IMAGE : own;
-    if (shared) expect(existsSync(cardFile(own))).toBe(false);
-    else expectSocialCard(own);
+    expect(existsSync(cardFile(own))).toBe(!shared);
+    if (!shared) expectSocialCard(own);
     expect(existsSync(cardFile(image))).toBe(true);
     const canonical = site + canonicalPathForPath(pathname);
     expect(canonical).toBe(site + pathname);

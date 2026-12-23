@@ -154,12 +154,12 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
     "verified",
     "verified",
   ]);
-  // oracle-change: The row says how much of the FilmCraft export we checked, and the method names the tool.
+  // oracle-change: The FilmCraft check now covers its web edition at two and seven seconds, in the row and in the method.
   expect(watermark?.note).toContain(
-    "In FilmCraft 0.21.1 we checked just the first five seconds",
+    "We saw no watermark at two or seven seconds in either the 720p MP4 or the MOV.",
   );
   expect(guideData("capcut")?.method).toContain(
-    "just its first five seconds with FilmCraft’s command-line tool",
+    "We checked the words and sound at two and seven seconds. We checked those frames for watermarks too.",
   );
   for (const [slug, id] of [
     // oracle-change: The checked guides call this row captions and don't always list FilmCraft last.
