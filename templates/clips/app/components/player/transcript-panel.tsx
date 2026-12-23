@@ -810,10 +810,10 @@ function friendlyTranscriptFailure(
   t: ReturnType<typeof useT>,
   failureCode?: TranscriptFailureCode | null,
 ): string {
-  if (!reason) return t("transcriptPanel.noTranscriptCaptured");
   if (failureCode === "FFMPEG_UNAVAILABLE") {
     return t("transcriptPanel.ffmpegUnavailable");
   }
+  if (!reason) return t("transcriptPanel.noTranscriptCaptured");
   const normalized = reason.toLowerCase();
   if (
     normalized.includes("builder transcription failed") ||

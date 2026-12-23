@@ -107,6 +107,26 @@ describe("TranscriptPanel no-audio failures", () => {
     );
     expect(container.textContent).toContain("transcriptPanel.regenerate");
     expect(container.textContent).not.toContain("requires ffmpeg to extract");
+
+    act(() => {
+      root.render(
+        <TranscriptPanel
+          segments={[]}
+          currentMs={0}
+          onSeek={vi.fn()}
+          status="failed"
+          failureCode="FFMPEG_UNAVAILABLE"
+          audience="creator"
+        />,
+      );
+    });
+
+    expect(container.textContent).toContain(
+      "transcriptPanel.ffmpegUnavailable",
+    );
+    expect(container.textContent).not.toContain(
+      "transcriptPanel.noTranscriptCaptured",
+    );
   });
 
   it("shows captured segments with a partial marker when a transcript failed after capturing text", () => {
