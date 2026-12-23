@@ -161,8 +161,8 @@ export const gradeReasons: Partial<
     AFFiNE: {
       Compatibility: {
         sentence:
-          "Seven of the original notes were missing, so we can’t give AFFiNE a compatibility grade.",
-        status: "Can't test yet",
+          "None of the 13 notes we tried passed in AFFiNE. The other seven weren’t in Apple Notes’ export, so we can’t give a grade.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -178,8 +178,8 @@ export const gradeReasons: Partial<
     "Apple Notes": {
       Compatibility: {
         sentence:
-          "Apple Notes didn’t import every file, leaving fewer than the 20 exported notes needed for a grade.",
-        status: "Can't test yet",
+          "We could export only 13 of the 20 notes needed for a grade because Apple Notes didn’t import every file.",
+        status: "Not graded",
       },
       Development: {
         sentence:
@@ -3119,8 +3119,8 @@ export const gradeReasons: Partial<
     "Apple Notes": {
       Compatibility: {
         sentence:
-          "Apple Notes didn’t import every file, leaving fewer than the 20 exported notes needed for a grade.",
-        status: "Can't test yet",
+          "We could export only 13 of the 20 notes needed for a grade because Apple Notes didn’t import every file.",
+        status: "Not graded",
       },
       Development: {
         sentence:
