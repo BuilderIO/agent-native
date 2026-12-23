@@ -144,7 +144,8 @@ jobs:
 
       - name: Take the mod out and compare with plain VS Code, offline
         id: plain
-        if: ${{ !cancelled() && steps.look_files.outcome == 'success' && steps.unit.outputs.network_restored == 'true' }}
+        # The pictures it compares stay on the runner. A missing one fails the comparison.
+        if: ${{ !cancelled() && steps.look.outputs.network_restored == 'true' && steps.unit.outputs.network_restored == 'true' }}
         timeout-minutes: 25
         run: bash "$LOOK/offline.sh" plain
       - name: Pick the pictures of plain VS Code

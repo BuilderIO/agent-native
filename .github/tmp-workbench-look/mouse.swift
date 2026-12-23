@@ -1,11 +1,12 @@
 // Presses the real mouse on one window of the My Code that the test launched. Only on a disposable GitHub Mac.
 // It asks for no permission. Everything is checked again right before the button goes down. Any doubt means no press,
 // and a doubt during a drag releases the button and ends the gesture.
-// Arguments: window pid left top width height x y [dx dy], or "allowed", or "selftest", which uses only stand-ins.
+// Arguments: window pid left top width height x y [dx dy [1]], or "allowed", or "selftest", which uses only stand-ins.
+// The last 1 means that the window has to stay where it is during the drag.
 import AppKit
 
 struct Window: Equatable { var id: Int, pid: Int, frame: CGRect }
-struct Request { let window: Window, x: Double, y: Double, by: CGSize? }
+struct Request { let window: Window, x: Double, y: Double, by: CGSize?; var still = false }
 
 protocol Screen: AnyObject {
     var allowed: Bool { get }
@@ -50,13 +51,13 @@ func gesture(_ screen: Screen, _ r: Request) -> [String: Any] {
     if let by = r.by {
         for step in 1...12 {
             // The window follows the pointer or stays. It must be the same one, still in front, on its way to the goal.
-            guard let now = screen.window(r.window.id), now.pid == r.window.pid, now.frame.size == start.size,
+            guard screen.allowed, screen.ours(r.window.pid), let now = screen.window(r.window.id), now.pid == r.window.pid, now.frame.size == start.size,
                   screen.front.pid == r.window.pid, screen.front.window == r.window.id,
                   screen.prompts == 0, !screen.stopAsked, screen.hit(point) == r.window.id
             else { lost = "LOST_DURING_DRAG"; break }
             let movedX: CGFloat = now.frame.minX - start.minX
             let movedY: CGFloat = now.frame.minY - start.minY
-            guard onTheWay(movedX, by.width), onTheWay(movedY, by.height) else { lost = "LOST_DURING_DRAG"; break }
+            guard onTheWay(movedX, by.width), onTheWay(movedY, by.height), !r.still || now.frame == start else { lost = "LOST_DURING_DRAG"; break }
             let part: CGFloat = CGFloat(step) / 12
             let dx: CGFloat = by.width * part
             let dy: CGFloat = by.height * part
@@ -158,10 +159,10 @@ final class StandIn: Screen {
 func selftest() -> Bool {
     let home = CGRect(x: 0, y: 30, width: 1440, height: 900)
     var ok = true
-    func expect(_ name: String, _ code: String, drag: Bool = false, _ events: Int, moved: [Int]? = nil, _ set: (StandIn) -> Void) {
+    func expect(_ name: String, _ code: String, drag: Bool = false, still: Bool = false, _ events: Int, moved: [Int]? = nil, _ set: (StandIn) -> Void) {
         let s = StandIn()
         set(s)
-        let r = gesture(s, Request(window: Window(id: 5, pid: 7, frame: home), x: 100, y: 20, by: drag ? CGSize(width: 60, height: 40) : nil))
+        let r = gesture(s, Request(window: Window(id: 5, pid: 7, frame: home), x: 100, y: 20, by: drag ? CGSize(width: 60, height: 40) : nil, still: still))
         let downs = s.posted.filter { $0 == .leftMouseDown }.count, ups = s.posted.filter { $0 == .leftMouseUp }.count
         let got = r["code"] as? String ?? ""
         let x = r["movedX"] as? Int ?? -1, y = r["movedY"] as? Int ?? -1
@@ -199,6 +200,11 @@ func selftest() -> Bool {
     expect("other_app_in_drag", "LOST_DURING_DRAG", drag: true, 6, later(5) { $0.front.pid = 8 })
     expect("window_gone_in_drag", "LOST_DURING_DRAG", drag: true, 6, later(5) { $0.shown = nil })
     expect("wrong_way_in_drag", "LOST_DURING_DRAG", drag: true, 6, later(5) { $0.shown?.frame.origin.x = -9 })
+    expect("denied_in_drag", "LOST_DURING_DRAG", drag: true, 6, later(5) { $0.allowed = false })
+    expect("other_program_in_drag", "LOST_DURING_DRAG", drag: true, 6, later(5) { $0.bundle = false })
+    expect("prompt_in_drag", "LOST_DURING_DRAG", drag: true, 6, later(5) { $0.prompts = 1 })
+    expect("still_window_moves", "LOST_DURING_DRAG", drag: true, still: true, 4) { $0.follows = true }
+    expect("still_window_stays", "OK", drag: true, still: true, 15, moved: [0, 0]) { _ in }
     expect("stopped_in_drag", "LOST_DURING_DRAG", drag: true, 6, later(5) { $0.stopAsked = true })
     expect("window_gone_after_click", "WINDOW_LOST", 3, later(3) { $0.shown = nil })
     expect("other_app_after_click", "NOT_IN_FRONT_AFTER", 3, later(3) { $0.front.pid = 8 })
@@ -214,8 +220,8 @@ if args == ["selftest"] { exit(selftest() ? 0 : 1) }
 guard ProcessInfo.processInfo.environment["GITHUB_ACTIONS"] == "true" else { finish(["code": "NOT_A_RUNNER"]) }
 if args == ["allowed"] { finish(["code": "MOUSE", "allowed": CGPreflightPostEventAccess()]) }
 let n = args.compactMap { Int($0) }
-guard n.count == args.count, n.count == 8 || n.count == 10 else { finish(["code": "BAD_REQUEST"]) }
+guard n.count == args.count, [8, 10, 11].contains(n.count), n.count < 11 || n[10] == 1 else { finish(["code": "BAD_REQUEST"]) }
 let request = Request(
     window: Window(id: n[0], pid: n[1], frame: CGRect(x: n[2], y: n[3], width: n[4], height: n[5])),
-    x: Double(n[6]), y: Double(n[7]), by: n.count == 10 ? CGSize(width: n[8], height: n[9]) : nil)
+    x: Double(n[6]), y: Double(n[7]), by: n.count >= 10 ? CGSize(width: n[8], height: n[9]) : nil, still: n.count == 11)
 finish(gesture(RealScreen(), request))

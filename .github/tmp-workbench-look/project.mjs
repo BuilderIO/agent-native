@@ -164,6 +164,35 @@ console.assert(!readTide(nextHigh.getTime()).rising, "it falls after that");
 `,
 };
 
+/** The made-up answer of the review case: each change with its place, as VS Code's text edits want it. */
+export function reviewChanges(folder) {
+  const changes = {
+    "src/tide.ts": [
+      ["  readonly nextHigh: Date;\n", "  readonly nextLow: Date;\n"],
+      [
+        "    nextHigh: nextHighTide(time, harbor),\n",
+        "    nextLow: new Date(nextHighTide(time + CYCLE / 2, harbor).getTime() - CYCLE / 2),\n",
+      ],
+    ],
+    "src/clock.ts": [
+      [
+        "  context.fillText(`${tide.harbor}, high tide in ${minutes} min`, 120, 240);\n",
+        "  context.fillText(`Low tide at ${tide.nextLow.toLocaleTimeString()}`, 120, 270);\n",
+      ],
+    ],
+  };
+  return Object.entries(changes).map(([name, added]) => ({
+    path: join(folder, name),
+    edits: added.map(([after, text]) => {
+      const [before, rest, ...more] = files[name].split(after);
+      if (rest === undefined || more.length) throw Error("place");
+      const line = (before + after).split("\n").length;
+      const range = { startLineNumber: line, startColumn: 1, endLineNumber: line, endColumn: 1 };
+      return { range, text };
+    }),
+  }));
+}
+
 export function makeProject(folder) {
   for (const [name, text] of Object.entries(files)) {
     mkdirSync(dirname(join(folder, name)), { recursive: true });

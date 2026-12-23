@@ -1,5 +1,8 @@
 // The rules for the real mouse, apart from the app so that they can be tried with stand-ins.
-// Whatever isn't exactly as expected stops the case. No other gesture follows.
+// Whatever isn't exactly as expected stops the case. No other gesture follows. The one exception is a click that safely
+// had no effect: the window stayed, the mouse helper found nothing wrong, and the page heard nothing.
+import { Unsafe, fixed } from "./rules.mjs";
+
 export class Stopped extends Error {
   constructor(code) {
     super(code);
@@ -22,7 +25,7 @@ async function gesture({ press, bounds }, before, point, by = [0, 0]) {
   need(same(await bounds(), before), "WINDOW_NOT_IN_PLACE");
   const moves = by.some(Boolean);
   const { code, movedX, movedY } = await press(before, point, moves ? by : []);
-  need(code === "OK", /^[A-Z_]{2,30}$/.test(code) ? code : "NO_ANSWER");
+  need(code === "OK", fixed(code));
   const ok =
     movedX === by[0] &&
     movedY === by[1] &&
@@ -38,19 +41,35 @@ export async function clickButton(tools, point, { act } = {}) {
   need(await tools.arm(point, act), "NO_BUTTON_THERE");
   await gesture(tools, await tools.bounds(), point);
   const events = await tools.events();
+  if (!events.some((e) => ["mousedown", "mouseup", "click"].includes(e.type))) {
+    const error = new Stopped("CLICK_MISSING");
+    // A disabled button still gets the pointer events. A strip that drags the window keeps those too.
+    error.pointer = events.some((e) => e.type === "pointerdown");
+    throw error;
+  }
   for (const type of ["mousedown", "mouseup", "click"]) {
     const seen = events.filter((e) => e.type === type);
     need(seen.length === 1, seen.length ? "PRESSED_TWICE" : "CLICK_MISSING");
     need(seen[0].inside, "WRONG_BUTTON");
   }
 }
-export async function clickButtons(tools, points) {
-  need(points.length, "NO_BUTTONS");
+/** Clicks every button. Returns those that got no click at all, and stops at anything else. */
+export async function clickButtons(tools, buttons) {
+  need(buttons.length, "NO_BUTTONS");
+  const missed = [];
   try {
-    for (const point of points) await clickButton(tools, point);
+    for (const { point, number, name } of buttons)
+      await clickButton(tools, point).catch((error) => {
+        if (error.code !== "CLICK_MISSING" || error.pointer === undefined) {
+          if (error instanceof Stopped || error instanceof Unsafe) error.button = { number, name };
+          throw error;
+        }
+        missed.push({ number, name, pointer: error.pointer });
+      });
   } finally {
     await tools.disarm();
   }
+  return missed;
 }
 
 /** Moves the window by a free point of its strip, and back to exactly where it was. */

@@ -3,7 +3,7 @@
     "repository": "BuilderIO/agent-native",
     "commit": "0fca16ab2b569ffe4e50776b9ab5452a995a58e0",
     "patchPath": "mods/vscode/vscode-agent-workbench/changes.patch",
-    "patchSha256": "409acba2ef16fd603fafca32ff280483efe79e4cf1988a73f087d80648bc6c45"
+    "patchSha256": "da42f85725c205a2550654d58ea36f5ea78c5aaa94327e626543280289e3847e"
   },
   "vscode": {
     "repository": "https://github.com/microsoft/vscode.git",

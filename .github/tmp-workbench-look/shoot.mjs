@@ -14,14 +14,28 @@ import {
   size,
   wholePicture,
 } from "./media.mjs";
+import { answer } from "./rules.mjs";
 
-class Refused extends Error {}
-const need = (ok, code) => {
-  if (!ok) throw new Refused(code);
+/**
+ * `step` says which part had the fault, and `number` is what the recorder adds to its code. With `goesOn` only this one
+ * clip is missing: the recorder ended by itself with a fixed code, so the next capture may follow.
+ */
+class Refused extends Error {
+  constructor(code, { step = "CAPTURE", number = 0, goesOn = false } = {}) {
+    super(code);
+    Object.assign(this, { code, step, number, goesOn });
+  }
+}
+const need = (ok, code, fields) => {
+  if (!ok) throw new Refused(code, fields);
 };
+const report = (error) =>
+  error instanceof Refused
+    ? { code: error.code, step: error.step, number: error.number, goesOn: error.goesOn }
+    : { code: "CAPTURE_FAILED", step: "CAPTURE", number: 0, goesOn: false };
 
 /** Runs one helper to its end and proves by its process number that it is gone. */
-export function run(file, args, timeout = 20_000) {
+export function run(step, file, args, timeout = 20_000) {
   const r = spawnSync(file, args, {
     encoding: "utf8",
     timeout,
@@ -34,15 +48,35 @@ export function run(file, args, timeout = 20_000) {
   } catch (error) {
     gone = error.code === "ESRCH";
   }
-  need(r.pid > 0 && gone, "HELPER_STILL_THERE");
-  need(r.status === 0, "HELPER_FAILED");
+  need(r.pid > 0 && gone, "HELPER_STILL_THERE", { step });
+  need(r.error?.code !== "ETIMEDOUT", "HELPER_TOO_SLOW", { step });
+  need(!r.signal, "HELPER_CRASHED", { step });
+  if (r.status !== 0) {
+    // Status 3 with a fixed code is how record.swift reports a fault of its own.
+    const { code, number } = answer({ out: r.stdout });
+    const own = r.status === 3 && code !== "NO_ANSWER" && code !== "OK";
+    throw new Refused(own ? code : "HELPER_FAILED", { step, number: own ? number : r.status, goesOn: own });
+  }
   return r.stdout;
 }
+/** What inspect.swift found. Text that isn't JSON is a fault of that step, and nothing of it is reported. */
+export function facts(step, args, inspector) {
+  const out = run(step, inspector, args);
+  try {
+    return JSON.parse(out);
+  } catch {
+    throw new Refused("NOT_READABLE", { step });
+  }
+}
 
-/** Answers every capture of the list or throws. `dir` is a private folder that nothing uploads. */
+/**
+ * Answers every capture of the list or throws. Returns the clips that the recorder couldn't make. `dir` is a private
+ * folder that nothing uploads.
+ */
 export async function shoot({ dir, out, program, tools, wait = delay }) {
   const stopped = () => !absent(join(dir, "stop"));
-  need(tools.prompts() === 0, "SYSTEM_PROMPT");
+  need(tools.prompts() === 0, "SYSTEM_PROMPT", { step: "PROMPTS" });
+  const missing = [];
   for (const capture of captures) {
     const { name, kind, windows } = capture;
     const request = join(dir, name + ".want");
@@ -50,8 +84,8 @@ export async function shoot({ dir, out, program, tools, wait = delay }) {
       need(!stopped(), "STOPPED_EARLY");
       await wait(50);
     }
-    const answer = (code) =>
-      writeFileSync(join(dir, name + ".done"), JSON.stringify({ code }), {
+    const reply = (fields) =>
+      writeFileSync(join(dir, name + ".done"), JSON.stringify(fields), {
         flag: "wx",
         mode: 0o600,
       });
@@ -86,8 +120,11 @@ export async function shoot({ dir, out, program, tools, wait = delay }) {
       need([final, fresh, marker].every(absent), "FILE_EXISTS");
       sameWindow();
       if (kind === "clip") {
-        tools.clip(id, pid, fresh, marker);
-        sameWindow();
+        try {
+          tools.clip(id, pid, fresh, marker);
+        } finally {
+          sameWindow(); // Whatever the recorder says, a changed window or a prompt stops everything.
+        }
         const clip = tools.inspectClip(fresh);
         need(
           readOwn(fresh, 20 * 1024 ** 2).length > 0 &&
@@ -97,6 +134,7 @@ export async function shoot({ dir, out, program, tools, wait = delay }) {
             clip.audio === 0 &&
             Math.abs(clip.seconds - 7) < 0.2,
           "CLIP_INCOMPLETE",
+          { step: "CLIP_FACTS", number: Math.round(clip.seconds * 1000) || 0, goesOn: true },
         );
       } else {
         tools.still(id, fresh);
@@ -108,39 +146,41 @@ export async function shoot({ dir, out, program, tools, wait = delay }) {
       }
       linkSync(fresh, final); // Never replaces a file.
       unlinkSync(fresh);
-      answer("OK");
+      reply({ code: "OK" });
     } catch (error) {
-      answer(error instanceof Refused ? error.message : "CAPTURE_FAILED");
-      throw error;
+      const fields = report(error);
+      reply(fields);
+      if (!fields.goesOn) throw error;
+      missing.push({ name, ...fields });
     }
   }
+  return missing;
 }
 
 if (import.meta.main) {
   const [dir, out, program, recorder, inspector] = process.argv.slice(2);
   try {
-    await shoot({
+    const missing = await shoot({
       dir,
       out,
       program: realpathSync(program),
       tools: {
-        prompts: () => JSON.parse(run(inspector, ["prompts"])).prompts,
-        window: (id) => JSON.parse(run(inspector, ["window", String(id)])),
-        inspectClip: (file) => JSON.parse(run(inspector, ["clip", file])),
+        prompts: () => facts("PROMPTS", ["prompts"], inspector).prompts,
+        window: (id) => facts("WINDOW", ["window", String(id)], inspector),
+        inspectClip: (file) => facts("CLIP_FACTS", ["clip", file], inspector),
         still: (id, file) =>
-          run("/usr/sbin/screencapture", ["-x", "-o", "-l", String(id), file]),
+          run("STILL", "/usr/sbin/screencapture", ["-x", "-o", "-l", String(id), file]),
         clip: (id, pid, file, marker) =>
-          run(recorder, [String(id), file, marker, String(pid)], 40_000),
+          run("RECORD", recorder, [String(id), file, marker, String(pid)], 40_000),
       },
     });
-    console.log(JSON.stringify({ code: "CAPTURES_OK" }));
+    for (const { name, code: reason, step, number } of missing)
+      console.log(JSON.stringify({ code: "CLIP_MISSING", name, reason, step, number }));
+    if (missing.length) process.exitCode = 1;
+    else console.log(JSON.stringify({ code: "CAPTURES_OK" }));
   } catch (error) {
-    console.log(
-      JSON.stringify({
-        code: "CAPTURES_STOPPED",
-        reason: error instanceof Refused ? error.message : "CAPTURE_FAILED",
-      }),
-    );
+    const { code: reason, step, number } = report(error);
+    console.log(JSON.stringify({ code: "CAPTURES_STOPPED", reason, step, number }));
     process.exitCode = 1;
   }
 }

@@ -21,7 +21,9 @@ import { captures, fileOf, published, widths } from "./media.mjs";
 import { armPress, disarmPress, pressEvents } from "./page.mjs";
 import { clickButton, clickButtons, moveAndReturn } from "./press.mjs";
 import { compare, runCases, until } from "./runner.mjs";
-import { run, shoot } from "./shoot.mjs";
+import { reviewChanges } from "./project.mjs";
+import { read } from "./report.mjs";
+import { facts, run, shoot } from "./shoot.mjs";
 import { stage } from "./stage.mjs";
 
 const folder = (t) => {
@@ -50,6 +52,7 @@ async function shooting(t, { before, window = () => ({}), ...tools } = {}) {
   let current = 0;
   let looks = 0;
   let reason = "OK";
+  let missing = [];
   await shoot({
     dir,
     out,
@@ -58,7 +61,7 @@ async function shooting(t, { before, window = () => ({}), ...tools } = {}) {
     tools: {
       prompts: () => 0,
       window(id) {
-        current = readdirSync(out).length;
+        current = readdirSync(dir).filter((name) => name.endsWith(".done")).length;
         return {
           prompts: 0,
           pid: 700,
@@ -81,8 +84,11 @@ async function shooting(t, { before, window = () => ({}), ...tools } = {}) {
       }),
       ...tools,
     },
-  }).catch((error) => (reason = error.message));
-  return { dir, reason, files: readdirSync(out).sort() };
+  }).then(
+    (clips) => (missing = clips),
+    (error) => (reason = error.message),
+  );
+  return { dir, reason, missing, files: readdirSync(out).sort() };
 }
 
 test("takes the five fixed captures", async (t) => {
@@ -156,23 +162,54 @@ for (const [name, options, reason] of [
     if (name.includes("already"))
       assert.equal(readFileSync(join(r.dir, "out/editor.png"), "utf8"), "old");
   });
-for (const [name, options] of [
-  ["a clip with sound", { audio: 1 }],
-  ["a clip that is too short", { seconds: 3 }],
+const stills = ["agents.png", "editor-after.png", "editor.png"];
+const helper = (script) => run("RECORD", "/bin/sh", ["-c", script], 1000);
+for (const [name, options, code, number, step] of [
+  ["a clip with sound", { inspectClip: () => ({ width: 1280, height: 800, video: 1, audio: 1, seconds: 7 }) }, "CLIP_INCOMPLETE", 7000, "CLIP_FACTS"],
+  ["a clip that is too short", { inspectClip: () => ({ width: 1280, height: 800, video: 1, audio: 0, seconds: 3 }) }, "CLIP_INCOMPLETE", 3000, "CLIP_FACTS"],
+  ["a recorder without permission", { clip: () => helper(`echo '{"code":"NOT_ALLOWED","number":0}'; exit 3`) }, "NOT_ALLOWED", 0, "RECORD"],
+  ["a recorder that failed", { clip: () => helper(`echo '{"code":"FAILED_CAPTURE","number":-3805}'; exit 3`) }, "FAILED_CAPTURE", -3805, "RECORD"],
 ])
-  test("stops at " + name, async (t) => {
-    const good = { width: 1280, height: 800, video: 1, audio: 0, seconds: 7 };
-    const r = await shooting(t, {
-      inspectClip: () => ({ ...good, ...options }),
-    });
-    assert.equal(r.reason, "CLIP_INCOMPLETE");
+  test("only the clips are missing after " + name, async (t) => {
+    const r = await shooting(t, options);
+    assert.equal(r.reason, "OK");
+    assert.deepEqual(r.files, stills);
+    assert.deepEqual(
+      r.missing,
+      ["look-1", "look-2"].map((clip) => ({ name: clip, code, step, number, goesOn: true })),
+    );
+    const told = JSON.parse(readFileSync(join(r.dir, "look-1.done"), "utf8"));
+    assert.deepEqual(told, { code, step, number, goesOn: true });
+  });
+for (const [name, options, reason] of [
+  ["a recorder that crashed", { clip: () => helper("kill -TRAP $$") }, "HELPER_CRASHED"],
+  ["a recorder that ends without a word", { clip: () => helper("exit 3") }, "HELPER_FAILED"],
+  ["a recorder with another end", { clip: () => helper(`echo '{"code":"NO_FRAMES"}'; exit 1`) }, "HELPER_FAILED"],
+  [
+    "a prompt that the recorder caused",
+    {
+      clip: () => helper(`echo '{"code":"NOT_ALLOWED"}'; exit 3`),
+      window: (id, n) => (n > 3 ? { prompts: 1 } : {}),
+    },
+    "SYSTEM_PROMPT",
+  ],
+  ["a clip whose facts can't be read", { inspectClip: () => facts("CLIP_FACTS", ["x"], "/bin/echo") }, "NOT_READABLE"],
+])
+  test("everything stops after " + name, async (t) => {
+    const r = await shooting(t, options);
+    assert.equal(r.reason, reason);
     assert.deepEqual(r.files, ["editor.png"]);
   });
 test("a helper must succeed, end in time and be gone", () => {
-  assert.equal(run("/bin/echo", ["x"]), "x\n");
-  assert.throws(() => run("/usr/bin/false", []), /HELPER_FAILED/);
-  assert.throws(() => run("/bin/sleep", ["5"], 100), /HELPER_FAILED/);
-  assert.throws(() => run("/nowhere", []), /HELPER_STILL_THERE/);
+  assert.equal(run("STILL", "/bin/echo", ["x"]), "x\n");
+  assert.deepEqual(facts("WINDOW", ['{"prompts":0}'], "/bin/echo"), { prompts: 0 });
+  const fails = (args, code, fields = {}) =>
+    assert.throws(() => run("STILL", ...args), { message: code, step: "STILL", goesOn: false, ...fields });
+  fails(["/usr/bin/false", []], "HELPER_FAILED", { number: 1 });
+  fails(["/bin/sh", ["-c", "echo secret words; exit 3"], 1000], "HELPER_FAILED", { number: 3 });
+  fails(["/bin/sh", ["-c", "kill -TRAP $$"]], "HELPER_CRASHED");
+  fails(["/bin/sleep", ["5"], 100], "HELPER_TOO_SLOW");
+  fails(["/nowhere", []], "HELPER_STILL_THERE");
 });
 
 async function cases(run, close = async () => true) {
@@ -376,16 +413,28 @@ function hand({ armed = true, events, answer = () => ({}), app = () => {}, wait 
     result: () => ({ presses, disarmed }),
   };
 }
-const three = [[10, 20], [40, 20], [70, 20]];
+const three = [
+  { point: [10, 20], number: 1, name: "sidebar" },
+  { point: [40, 20], number: 4, name: "panel" },
+  { point: [70, 20], number: 5, name: "chat" },
+];
 const all = (inside) =>
   ["mousedown", "mouseup", "click"].map((type) => ({ type, inside }));
 test("real clicks and drags that go well", async () => {
   const click = hand();
-  await clickButtons(click.tools, three);
+  assert.deepEqual(await clickButtons(click.tools, three), []);
   assert.deepEqual(click.result(), { presses: 3, disarmed: 1 });
   const drag = hand();
   await moveAndReturn(drag.tools, [100, 20]);
   assert.equal(drag.result().presses, 2);
+});
+test("a button that gets no click is named, and the others are still tried", async () => {
+  const h = hand({ events: (n) => (n === 2 ? [{ type: "pointerdown", inside: true }] : n === 3 ? [] : all(true)) });
+  assert.deepEqual(await clickButtons(h.tools, three), [
+    { number: 4, name: "panel", pointer: true },
+    { number: 5, name: "chat", pointer: false },
+  ]);
+  assert.deepEqual(h.result(), { presses: 3, disarmed: 1 });
 });
 for (const [name, options, code, presses] of [
   ["no button at the point", { armed: false }, "NO_BUTTON_THERE", 0],
@@ -393,14 +442,15 @@ for (const [name, options, code, presses] of [
   ["a covered window", { answer: (n) => (n === 2 ? { code: "COVERED" } : {}) }, "COVERED", 2],
   ["an answer that isn't a code", { answer: () => ({ code: "some text" }) }, "NO_ANSWER", 1],
   ["a click on another button", { events: (n) => all(n < 2) }, "WRONG_BUTTON", 2],
-  ["a click that never came", { events: () => [] }, "CLICK_MISSING", 1],
+  ["half a click", { events: () => all(true).slice(0, 2) }, "CLICK_MISSING", 1],
   ["two clicks", { events: () => [...all(true), ...all(true)] }, "PRESSED_TWICE", 1],
   ["a click that moves the window", { answer: () => ({ movedX: 3 }) }, "CLICK_MOVED_WINDOW", 1],
   ["a move that only the app knows of", { app: (place) => (place.y += 1) }, "CLICK_MOVED_WINDOW", 1],
 ])
   test("stops at " + name, async () => {
     const h = hand(options);
-    await assert.rejects(clickButtons(h.tools, three), { code });
+    const { number, name: button } = three[Math.max(0, presses - 1)];
+    await assert.rejects(clickButtons(h.tools, three), { code, button: { number, name: button } });
     assert.deepEqual(h.result(), { presses, disarmed: 1 });
   });
 for (const [name, options, code, presses] of [
@@ -429,7 +479,7 @@ test("notices a window that drifts after the return", async () => {
 function madeUpPage(t) {
   const button = (kind) => ({
     kind,
-    closest: (selector) => (selector === ".disabled" ? null : button[kind]),
+    closest: (selector) => (selector.includes("disabled") ? null : button[kind]),
     matches: (selector) => selector === "." + kind,
   });
   for (const kind of ["search", "other"]) button[kind] = button(kind);
@@ -491,4 +541,26 @@ test("no strip, no buttons", async () => {
   await assert.rejects(moveAndReturn(h.tools, undefined), { code: "NO_STRIP" });
   await assert.rejects(clickButtons(h.tools, []), { code: "NO_BUTTONS" });
   assert.equal(h.result().presses, 0);
+});
+
+test("a report counts only when it is complete", () => {
+  const line = (...event) => JSON.stringify(event);
+  const pass = line("pass", { title: "a", fullTitle: "suite a" });
+  const end = (passes, failures) => line("end", { passes, failures });
+  assert.equal(read(["noise", pass, end(1, 0)].join("\n")).passed.length, 1);
+  assert.equal(read([pass, line("fail", { title: "b" }), end(1, 1)].join("\n")).failed.length, 1);
+  for (const [text, code] of [
+    ["", "REPORT_NOT_FINISHED"],
+    [pass, "REPORT_NOT_FINISHED"],
+    [end(0, 0), "NOTHING_PASSED"],
+    [pass + "\n" + end(2, 0), "COUNT_DIFFERS"],
+    ['["pass",{', "REPORT_BROKEN"],
+  ])
+    assert.throws(() => read(text), { message: code });
+});
+test("the made-up answer fits the made-up project", () => {
+  const [tide, clock] = reviewChanges("/x");
+  assert.deepEqual([tide.path, clock.path], ["/x/src/tide.ts", "/x/src/clock.ts"]);
+  assert.deepEqual(tide.edits.map((e) => e.range.startLineNumber), [12, 38]);
+  assert.equal(clock.edits.length, 1);
 });

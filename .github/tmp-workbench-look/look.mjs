@@ -13,18 +13,25 @@ import { sandboxed, trustOnly } from "../tmp-chat-standin/trust.ts";
 import { IdentityError, plainGit, verifySource } from "./identity.mjs";
 import { absent, captures, size, titles, views, widths } from "./media.mjs";
 import {
+  addAnswer,
+  answerButtons,
   armPress,
+  chips,
   describe,
   disarmPress,
   dragMarks,
+  emptyChat,
   facts,
   notices,
   pressEvents,
+  reviewBar,
   titleBar,
   watchForLook,
 } from "./page.mjs";
 import { Stopped, clickButton, clickButtons, moveAndReturn } from "./press.mjs";
-import { makeProject } from "./project.mjs";
+import { makeProject, reviewChanges } from "./project.mjs";
+import { read } from "./report.mjs";
+import { Programs, Unsafe, answer, fixed } from "./rules.mjs";
 import { compare, lineOf, runCases, until } from "./runner.mjs";
 
 const [phase, srcArg, outArg, patchArg, asks, mouse] = process.argv.slice(2);
@@ -46,6 +53,12 @@ let profile;
 let caseName = "";
 let stage = "START";
 let failed = false;
+/** The mouse helper's processes. Nothing is pressed after one of them didn't end. */
+const programs = new Programs();
+/** What the chat showed for the open file and a selection, by case. Stays on the runner. */
+const chipsSeen = {};
+/** The text of the empty chat, by case. Stays on the runner. */
+const emptySeen = {};
 
 const log = (code, fields = {}) => {
   console.log(JSON.stringify({ code, ...fields }));
@@ -87,7 +100,7 @@ function unitTests() {
       encoding: "utf8",
       timeout: 9 * 60_000,
       killSignal: "SIGKILL",
-      maxBuffer: 64 * 1024 ** 2,
+      maxBuffer: 512 * 1024 ** 2,
       stdio: ["ignore", "pipe", "pipe"],
     });
   const home = fs.realpathSync(fs.mkdtempSync("/tmp/cs-"));
@@ -110,36 +123,50 @@ function unitTests() {
     first: codes.slice(0, 5),
   });
   stage = "UNIT_TESTS";
+  // Every test file that the mod changes or adds, and two that cover code it changes.
   const files = [
-    "vs/workbench/test/browser/layout.test.ts",
-    "vs/workbench/test/browser/parts/auxiliaryBarPart.test.ts",
-    "vs/workbench/contrib/skin/test/browser/skinDefaults.test.ts",
-    "vs/sessions/test/browser/titlebarPart.test.ts",
-    "vs/sessions/test/browser/workbench.test.ts",
+    ...new Set([
+      ...[...fs.readFileSync(patch, "utf8").matchAll(/^\+\+\+ b\/(src\/\S+\.test\.ts)$/gm)].map((m) => m[1]),
+      "src/vs/workbench/test/browser/parts/auxiliaryBarPart.test.ts",
+      "src/vs/sessions/test/browser/titlebarPart.test.ts",
+    ]),
   ];
+  for (const file of files) assert(fs.existsSync(join(src, file)));
   const tests = run(
     join(src, ".build/electron/My Code.app/Contents/MacOS/My Code"),
     [
       "test/unit/electron/index.js",
       "--use-mock-keychain",
       "--password-store=basic",
-      ...files.flatMap((file) => ["--run", "src/" + file]),
+      "--reporter",
+      "full-json-stream",
+      ...files.flatMap((file) => ["--run", file]),
     ],
     env,
   );
-  const count = (word) =>
-    Number(new RegExp(`^\\s*(\\d+) ${word}\\b`, "m").exec(tests.stdout)?.[1] ?? 0);
-  check("unit_tests", tests.status === 0 && count("passing") > 100 && !count("failing"), {
+  let found = { passed: [], failed: [] };
+  let problem;
+  try {
+    found = read(tests.stdout);
+  } catch (error) {
+    problem = fixed(error.message);
+  }
+  check("unit_tests", tests.status === 0 && !problem && found.passed.length > 100 && !found.failed.length, {
     status: tests.status,
-    passing: count("passing"),
-    failing: count("failing"),
+    files: files.length,
+    passing: found.passed.length,
+    failing: found.failed.length,
+    report: problem ?? "COMPLETE",
   });
-  check(
-    "new_unit_tests_ran",
-    ["comes back on every start at its width", "stays closed once closed", "is empty only without views"].every(
-      (title) => tests.stdout.includes(title),
-    ),
-  );
+  const titles = found.passed.map((test) => test.fullTitle ?? "");
+  const wanted = [
+    "comes back on every start at its width",
+    "stays closed once closed",
+    "is empty only without views",
+    "the chips of the open file and the selection are visible and work (look: true)",
+    "the chips of the open file and the selection are visible and work (look: false)",
+  ];
+  check("new_unit_tests_ran", wanted.every((title) => titles.some((full) => full.includes(title))));
   fs.rmSync(home, { recursive: true, force: true, maxRetries: 3 });
 }
 
@@ -258,14 +285,15 @@ async function hand(page, id) {
     arm: (point, act) => page.evaluate(armPress, { point, act }),
     events: () => page.evaluate(pressEvents),
     disarm: () => page.evaluate(disarmPress),
-    press: (b, point, by) =>
-      JSON.parse(
-        execFileSync(
-          mouse,
-          [id, app.process().pid, b.x, b.y, b.width, b.height, ...point, ...by].map(String),
-          { encoding: "utf8", timeout: 20_000, env: { GITHUB_ACTIONS: "true" } },
-        ),
-      ),
+    async press(b, point, by) {
+      const numbers = [id, app.process().pid, b.x, b.y, b.width, b.height, ...point, ...by];
+      const result = await programs.run(mouse, numbers.map(String), 8000);
+      if (!result) return { code: "TIMEOUT" };
+      const { code } = answer(result);
+      if (code !== "OK") return { code };
+      const { movedX, movedY } = JSON.parse(result.out);
+      return { code, movedX, movedY };
+    },
   };
 }
 /** Runs one part with the real mouse. Anything unexpected is logged as a fixed code and ends the case. */
@@ -274,8 +302,8 @@ async function byHand(name, fields, part) {
   try {
     await part();
   } catch (error) {
-    const result = error instanceof Stopped ? error.code : "FAILED";
-    check(name, false, { ...fields, result });
+    const known = error instanceof Stopped || error instanceof Unsafe;
+    check(name, false, { ...fields, result: known ? fixed(error.code) : "FAILED", button: error.button });
     throw error;
   }
   check(name, true, fields);
@@ -286,10 +314,12 @@ async function pressTop(page, id, name, strips) {
   const found = [];
   for (const strip of strips)
     found.push(await page.evaluate(dragMarks, { ...strip, height: 40 }));
-  const { buttons } = found[0];
-  await byHand(name + "_buttons_get_clicks", { buttons: buttons.length }, () =>
-    clickButtons(tools, buttons),
-  );
+  const { buttons, disabled, covered } = found[0];
+  await byHand(name + "_buttons_pressed", { buttons: buttons.length, disabled, covered }, async () => {
+    // A button without its click is a fault of its own. The window is still where it was, so the strips are tried too.
+    const missed = await clickButtons(tools, buttons);
+    check(name + "_buttons_get_clicks", !missed.length, { missed });
+  });
   for (const [n, { strip }] of found.entries())
     await byHand(`${name}_strip_${n + 1}_moves_window`, {}, () =>
       moveAndReturn(tools, strip),
@@ -470,7 +500,10 @@ async function shot(page, view, wait = true) {
   return found;
 }
 
-/** Asks shoot.mjs, outside the firewall group, for the next real picture or clip of this window. */
+/**
+ * Asks shoot.mjs, outside the firewall group, for the next real picture or clip of this window. When only the recorder
+ * had a fault, that clip is missing and the case goes on.
+ */
 async function realWindow(page, name, id, during) {
   stage = "WINDOW_" + captures.find((c) => c.name === name).kind.toUpperCase();
   await quiet(page);
@@ -486,12 +519,15 @@ async function realWindow(page, name, id, during) {
     await until(() => done() || !absent(file(".recording")), 30_000);
     if (!done()) await during();
   }
-  const { code } = await until(
+  const { code, step, number, goesOn } = await until(
     () => JSON.parse(fs.readFileSync(file(".done"), "utf8")),
     75_000,
   );
-  log("WINDOW", { name, result: code });
-  assert.equal(code, "OK");
+  check("window_" + name, code === "OK", {
+    result: code === "OK" ? code : fixed(code),
+    ...(code !== "OK" && { step: fixed(step), number: Number.isSafeInteger(number) ? number : 0 }),
+  });
+  assert(code === "OK" || goesOn === true);
   await quiet(page);
 }
 
@@ -579,6 +615,35 @@ async function showControls(page, pane) {
   }, 20_000);
 }
 
+/** Chooses who answers in the chat pane. The look hides that picker behind its menu. */
+async function pickAgent(page, name) {
+  stage = "AGENT";
+  const pane = page.locator(".part.auxiliarybar");
+  const picker = pane.locator(".chat-session-target-picker-item:visible").first();
+  if (!(await until(() => picker.isVisible(), 5000).catch(() => false))) await showControls(page, pane);
+  await picker.waitFor();
+  const chosen = () =>
+    picker.evaluate(
+      (el, name) =>
+        new RegExp(`\\b${name}\\b`, "i").test(
+          [el.innerText, ...[el, ...el.querySelectorAll("[aria-label]")].map((n) => n.ariaLabel)].join(" "),
+        ),
+      name,
+    );
+  await until(async () => {
+    if (await chosen()) return true;
+    await picker.click({ timeout: 3000 });
+    await page
+      .locator(".action-widget .monaco-list-row:visible")
+      .filter({ hasText: name === "Local" ? /^\s*Local\b/ : /\bCodex\b/ })
+      .first()
+      .click({ timeout: 2500 })
+      .catch(() => page.keyboard.press("Escape"));
+    await delay(800);
+    return chosen();
+  }, 60_000);
+}
+
 async function menu(page) {
   stage = "MENU";
   const word = page
@@ -630,6 +695,48 @@ async function openAgents(page, on) {
     .first()
     .waitFor({ timeout: 40_000 });
   return { agents, id };
+}
+/** The arrow beside Run opens VS Code's own task menu. Nothing in it is chosen. */
+async function runMenuOpens(agents) {
+  stage = "RUN_MENU";
+  const row = agents.locator(".action-widget .monaco-list-row:visible").filter({ hasText: "Add Task" });
+  const opened = await (async () => {
+    await agents
+      .locator(".part.titlebar .titlebar-right .action-item:has(.codicon-play) .dropdown-action-container .action-label")
+      .click({ timeout: 5000 });
+    await row.first().waitFor({ timeout: 5000 });
+    return true;
+  })().catch(() => false);
+  check("agents_run_menu_opens", opened);
+  await shot(agents, "run", false);
+  await agents.keyboard.press("Escape");
+  await row.first().waitFor({ state: "hidden", timeout: 5000 });
+}
+/** The panel's button is hidden here, so its command must be in the palette, with its shortcut. It isn't run. */
+async function panelStillThere(agents) {
+  stage = "PANEL_COMMAND";
+  await agents.keyboard.press("Meta+Shift+p");
+  const box = agents.locator(".quick-input-widget:visible");
+  await box.locator("input:visible").first().fill(">Toggle Panel Visibility");
+  const row = box.locator(".monaco-list-row:visible").filter({ hasText: "Toggle Panel Visibility" }).first();
+  const command = await row.waitFor({ timeout: 8000 }).then(() => true, () => false);
+  const keys = command ? await row.locator(".monaco-keybinding-key:visible").allInnerTexts() : [];
+  check("agents_panel_command", command && keys.includes("J"), { command, shortcut: keys.includes("J") });
+  await agents.keyboard.press("Escape");
+  await box.waitFor({ state: "hidden", timeout: 5000 });
+}
+/** Fixed names and numbers about the code's font. A name that isn't on the list is only called "other". */
+function codeFacts({ code, codeSize, codeLine, codeEditors, codeFirstShown }) {
+  const known = ["Menlo", "Monaco", "Courier New", "monospace", "SF Mono", "Consolas"];
+  const families = (code ?? "").split(",").map((name) => name.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
+  return {
+    fonts: families.slice(0, 8).map((name) => (known.includes(name) ? name : "other")),
+    count: families.length,
+    size: parseFloat(codeSize) || 0,
+    line: parseFloat(codeLine) || 0,
+    editors: codeEditors,
+    firstShown: codeFirstShown,
+  };
 }
 async function closeWindow(page) {
   const closed = page.waitForEvent("close", { timeout: 10_000 }).catch(() => {});
@@ -729,12 +836,17 @@ const cases = {
     await lookIs(page, true);
     const editor = await shot(page, "editor");
     check("sign_in_visible", editor.signIn);
+    check("chat_status_shown", editor.chatStatus);
     const menuOn = await menu(page);
     check("edit_inline", menuOn.inlineEdit);
     const readmeOn = await readme(page);
     check("markdown_switch", readmeOn.markdownSwitch);
     const { agents } = await openAgents(page, true);
+    // The project arrives in the new window a moment later, and Run with it.
+    await until(async () => (await agents.evaluate(facts)).run !== "none", 15_000).catch(() => {});
     const agentsOn = await shot(agents, "agents");
+    check("agents_run_beside_layout_buttons", agentsOn.run === "right", { run: agentsOn.run });
+    check("agents_no_panel_button", !agentsOn.panelButton);
     check(
       "agents_account_below",
       agentsOn.accountBelow && !agentsOn.accountAbove,
@@ -753,7 +865,11 @@ const cases = {
     });
     check("agents_buttons_marked", top.buttons.length > 0 && top.clear, {
       buttons: top.buttons.length,
+      disabled: top.disabled,
+      covered: top.covered,
     });
+    await runMenuOpens(agents);
+    await panelStillThere(agents);
 
     stage = "SWITCH_OFF";
     await page.bringToFront();
@@ -762,13 +878,24 @@ const cases = {
     await delay(3000);
     caseName = "switched";
     const off = await shot(page, "editor");
-    for (const name of ["code", "codeBackground", "composer"])
+    for (const name of ["codeBackground", "composer"])
       check(name + "_changed", off[name] && editor[name] && off[name] !== editor[name]);
+    // Both fonts start with Menlo, so the log says which list it is, and everything else that could explain a surprise.
+    const font = ({ code }) =>
+      !code ? "none" : /^Menlo, monospace/.test(code) ? "look" : /^Menlo, Monaco/.test(code) ? "standard" : "other";
+    check("code_changed", font(editor) === "look" && font(off) === "standard", {
+      on: font(editor),
+      off: font(off),
+    });
+    log("CODE_FACTS", { on: codeFacts(editor), off: codeFacts(off) });
+    check("switched_chat_status", off.chatStatus);
     const menuOff = await menu(page);
     const readmeOff = await readme(page);
     plainEditor("switched", off, menuOff, readmeOff);
     check("path_row_lower", parseInt(readmeOff.pathRow) < parseInt(readmeOn.pathRow));
-    plainAgents("switched", await shot(agents, "agents"));
+    const agentsOff = await shot(agents, "agents");
+    plainAgents("switched", agentsOff);
+    check("switched_agents_run_in_center", agentsOff.run === "center", { run: agentsOff.run });
     const plainTop = await agents.evaluate(dragMarks, { from: 90, to: 1440, height: 36 });
     check("switched_agents_marks", plainTop.strip && plainTop.clear, {
       buttons: plainTop.buttons.length,
@@ -889,52 +1016,50 @@ const cases = {
     ]);
   },
 
-  /** Step 2: the quiet chip for the open file, with the offline stand-in agent of the chat test. */
-  async chip() {
+  /** The bar that asks whether to keep a change, whole at the normal and at a narrow width. */
+  async review() {
     const { page } = await launch({ look: true, standIn: true });
     await lookIs(page, true);
-    const pane = page.locator(".part.auxiliarybar");
-    stage = "AGENT";
-    const picker = pane.locator(".chat-session-target-picker-item:visible").first();
-    if (!(await picker.isVisible())) await showControls(page, pane);
-    await picker.waitFor();
-    const chosen = () =>
-      picker.evaluate((el) =>
-        /\bcodex\b/i.test(el.innerText + el.ariaLabel + el.innerHTML),
+    await pickAgent(page, "Local");
+    stage = "ADD_ANSWER";
+    await page.evaluate(addAnswer, {
+      question: "Show the next low tide too",
+      answer: "The clock now shows the next low tide below the high one.",
+      changes: reviewChanges(profile.work),
+    });
+    for (const width of [undefined, 1024]) {
+      stage = "REVIEW_BAR";
+      await sizeWindow(page, widths[width]);
+      await until(async () => (await page.evaluate(reviewBar)).keepAll, 15_000).catch(() => {});
+      await shot(page, width ? "bar-" + width : "bar");
+      const bar = await page.evaluate(reviewBar);
+      const { bars, insideEditor, itemsInside, itemsApart, wordsWhole, reached, separators, ...rest } = bar;
+      check(
+        "review_bar_whole_" + (width ?? size.width),
+        bars === 1 && [insideEditor, itemsInside, itemsApart, wordsWhole, reached, separators].every((ok) => ok === true),
+        { bars, insideEditor, itemsInside, itemsApart, wordsWhole, reached, separators },
       );
-    await until(async () => {
-      if (await chosen()) return true;
-      await picker.click({ timeout: 3000 });
-      await page
-        .locator(".action-widget .monaco-list-row:visible")
-        .filter({ hasText: /\bCodex\b/ })
-        .first()
-        .click({ timeout: 2500 })
-        .catch(() => page.keyboard.press("Escape"));
-      await delay(800);
-      return chosen();
-    }, 60_000);
-    stage = "CHIP";
-    const chip = pane
-      .locator(".chat-attached-context-attachment.implicit:visible")
-      .filter({ hasText: "tide.ts" })
-      .first();
-    await chip.waitFor({ timeout: 45_000 });
-    const state = () =>
-      chip.evaluate((el) => ({
-        quiet: !el.classList.contains("disabled"),
-        edge: getComputedStyle(el).borderTopStyle,
-      }));
-    const included = await state();
-    check("chip_included", included.quiet && included.edge === "solid");
-    await shot(page, "included");
-    await chip.click();
-    await until(async () => !(await state()).quiet, 5000);
-    check("chip_excluded", (await state()).edge === "dashed");
-    await shot(page, "excluded");
-    await chip.click();
-    await until(async () => (await state()).quiet, 5000);
-    check("chip_back", (await state()).edge === "solid");
+      check(
+        "review_bar_buttons_" + (width ?? size.width),
+        rest.keep && rest.undo && rest.keepAll && !rest.undoAll && rest.fileArrows === 2 && rest.toggleDiff,
+        rest,
+      );
+    }
+    // VS Code's own buttons under an answer, the same with the look on and off.
+    stage = "ANSWER_BUTTONS";
+    await sizeWindow(page, widths[undefined]);
+    const under = async () => {
+      await page.locator(".part.auxiliarybar .interactive-response").last().hover();
+      await until(async () => Object.values(await page.evaluate(answerButtons)).every(Boolean), 8000).catch(() => {});
+      return page.evaluate(answerButtons);
+    };
+    const on = await under();
+    check("answer_buttons", on.helpful && on.unhelpful && on.retry, on);
+    await shot(page, "answer", false);
+    setLook(false);
+    await lookIs(page, false);
+    const off = await under();
+    check("answer_buttons_as_without_look", JSON.stringify(on) === JSON.stringify(off), off);
   },
 
   /** The title bar for someone who isn't signed in: a long title, the look off and on again, and after quitting. */
@@ -974,6 +1099,81 @@ const cases = {
   },
 };
 cases.plain = cases.off;
+/** Step 2: VS Code's own chips for the open file and a selection. One case for each look and agent, all the same. */
+const chipCases = [];
+for (const agent of ["Codex", "Local"])
+  for (const look of [true, false]) {
+    const name = `chips-${look ? "on" : "off"}-${agent.toLowerCase()}`;
+    chipCases.push(name);
+    cases[name] = async () => {
+      const { page } = await launch({ look, standIn: true });
+      await lookIs(page, look);
+      await pickAgent(page, agent);
+      const seen = {};
+      const note = async (part) => {
+        stage = "CHIPS_" + part.toUpperCase();
+        await shot(page, part);
+        // Every case has its own throwaway folder, and a chip's label names it.
+        const list = JSON.stringify(await page.evaluate(chips));
+        seen[part] = JSON.parse(list.replaceAll(profile.root, ""));
+      };
+      const has = (test) =>
+        until(async () => (await page.evaluate(chips)).some(test), 20_000).catch(() => {});
+      await has((chip) => chip.text.includes("tide.ts"));
+      await note("file");
+      emptySeen[name] = await page.evaluate(emptyChat);
+      await page
+        .locator(".part.editor .view-line")
+        .filter({ hasText: "function heightAt" })
+        .first()
+        .click({ position: { x: 90, y: 9 } });
+      await page.keyboard.press("Home");
+      await page.keyboard.press("Shift+End");
+      await has((chip) => chip.byItself && /tide\.ts:\d/.test(chip.text));
+      await note("selection");
+      // Its own button, as a person would use it.
+      await page.keyboard.press("Home");
+      await has((chip) => chip.byItself && !/tide\.ts:\d/.test(chip.text));
+      const button = page
+        .locator(".part.auxiliarybar .chat-attached-context-attachment.implicit:visible .monaco-button")
+        .first();
+      if (await button.isVisible()) await button.click();
+      await note("clicked");
+      chipsSeen[name] = seen;
+      log("CHIPS", {
+        case: name,
+        ...Object.fromEntries(
+          Object.entries(seen).map(([part, list]) => [
+            part,
+            list.map(({ byItself, suggested, buttons }) => ({ byItself, suggested, buttons: buttons.length })),
+          ]),
+        ),
+      });
+      // Known from VS Code's own code: Codex shows a suggestion for the open file, and every chat shows a selection.
+      if (agent === "Codex") check("open_file_shown", seen.file.length === 1 && seen.file[0].suggested);
+      check("selection_shown", seen.selection.some((chip) => chip.byItself && !chip.suggested));
+    };
+  }
+/** The look must not hide a chip that VS Code shows, or show another one. */
+function compareChips() {
+  caseName = "chips";
+  for (const agent of ["codex", "local"]) {
+    const [on, off] = ["on", "off"].map((look) => chipsSeen[`chips-${look}-${agent}`]);
+    for (const part of ["file", "selection", "clicked"])
+      check(
+        `same_${part}_${agent}`,
+        !!on?.[part] && JSON.stringify(on[part]) === JSON.stringify(off?.[part]),
+        { on: on?.[part]?.length, off: off?.[part]?.length },
+      );
+    // The text of an empty chat must stay. A Local chat always has one.
+    const [textOn, textOff] = ["on", "off"].map((look) => emptySeen[`chips-${look}-${agent}`]);
+    check(
+      `same_empty_chat_text_${agent}`,
+      typeof textOn === "string" && textOn === textOff && (agent !== "local" || textOn.length > 0),
+      { on: textOn?.length, off: textOff?.length },
+    );
+  }
+}
 
 /** True only when the app has ended and no process still names this case's throwaway folder. */
 async function closeApp() {
@@ -1050,8 +1250,9 @@ try {
     assert(["store", "look", "mouse"].includes(phase));
     verifyBuild(true);
     const names =
-      phase === "look" ? ["on", "again", "title", "chip", "off"] : [phase];
+      phase === "look" ? ["on", "again", "title", "review", ...chipCases, "off"] : [phase];
     if (!(await runAll(names))) failed = true;
+    if (phase === "look") compareChips();
   }
   if (!failed) {
     fs.writeFileSync(join(out, phase + ".ok"), phase, { flag: "wx" });
@@ -1062,5 +1263,9 @@ try {
   if (error instanceof IdentityError)
     log("IDENTITY", { phase, result: error.code, ...error.fields });
   log("FAILED", { phase, stage, line: lineOf(error) });
+}
+if (!(await programs.close())) {
+  failed = true;
+  log("HELPER_STILL_THERE", { phase });
 }
 process.exitCode = failed ? 1 : 0;

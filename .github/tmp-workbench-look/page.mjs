@@ -49,8 +49,8 @@ export function describe() {
 /** What the look adds and changes, as plain facts. */
 export function facts() {
   const root = document.querySelector(".monaco-workbench");
-  const seen = (selector) =>
-    [...document.querySelectorAll(selector)].some((el) => {
+  const shown = (selector) =>
+    [...document.querySelectorAll(selector)].filter((el) => {
       const r = el.getBoundingClientRect();
       return (
         r.width > 0 &&
@@ -58,6 +58,9 @@ export function facts() {
         el.checkVisibility({ opacityProperty: true, visibilityProperty: true })
       );
     });
+  const seen = (selector) => shown(selector).length > 0;
+  const runMenu = (side) =>
+    seen(`.part.titlebar .titlebar-${side} .action-item:has(.codicon-play) .dropdown-action-container .action-label`);
   const css = (selector, name) => {
     const el = document.querySelector(selector);
     return el ? getComputedStyle(el)[name] : null;
@@ -79,6 +82,12 @@ export function facts() {
     markdownSwitch: seen(".markdown-switch button"),
     pathRow: css(".breadcrumbs-below-tabs, .breadcrumbs-control", "height"),
     code: css(".part.editor .view-lines", "fontFamily"),
+    codeLine: css(".part.editor .view-lines", "lineHeight"),
+    // How many code editors are on screen, and whether the first one in the page, which is measured here, is one of them.
+    codeEditors: shown(".part.editor .view-lines").length,
+    codeFirstShown:
+      shown(".part.editor .view-lines")[0] === document.querySelector(".part.editor .view-lines"),
+    codeSize: css(".part.editor .view-lines", "fontSize"),
     codeBackground: css(
       ".part.editor .monaco-editor .monaco-editor-background, .part.editor .monaco-editor",
       "backgroundColor",
@@ -91,6 +100,10 @@ export function facts() {
     sidebar: width(".part.sidebar"),
     // The whole column. VS Code's own look leaves a gap around the pane inside it.
     chat: width(".split-view-view:has(> .part.auxiliarybar)"),
+    chatStatus: seen('.part.statusbar [id="chat.statusBarEntry"]'),
+    // Where VS Code's Run button with its task menu is in the Agents window. "both" would be one too many.
+    run: ["both", "right", "center", "none"][runMenu("right") ? (runMenu("center") ? 0 : 1) : runMenu("center") ? 2 : 3],
+    panelButton: seen(".part.titlebar :is(.codicon-layout-panel, .codicon-layout-panel-off)"),
     accountBelow: seen(".part.sidebar .sessions-account-titlebar-widget"),
     accountAbove: seen(".part.titlebar .sessions-account-titlebar-widget"),
     accountBusy: seen(
@@ -102,6 +115,167 @@ export function facts() {
     planOrBuild: composer.includes("Plan or build anything"),
     pitchYourIdea: composer.includes("Pitch your idea"),
     thisComputer: /\bThis Computer\b/.test(composer),
+  };
+}
+
+/** The text of an empty chat, without its icon and title, which the look hides. Stays on the runner. */
+export function emptyChat() {
+  return [
+    ...document.querySelectorAll(
+      ".part.auxiliarybar .chat-welcome-view > :is(.chat-welcome-view-message, .chat-welcome-view-disclaimer)",
+    ),
+  ]
+    .filter((el) => el.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+    .map((el) => el.innerText.trim())
+    .join("\n");
+}
+
+/** Which of VS Code's own buttons are visible under the last answer. */
+export function answerButtons() {
+  const footer = [
+    ...document.querySelectorAll(".part.auxiliarybar .interactive-response .chat-footer-toolbar"),
+  ].at(-1);
+  const has = (icon) =>
+    [...(footer?.querySelectorAll(".action-label.codicon-" + icon) ?? [])].some((el) => {
+      const r = el.getBoundingClientRect();
+      return (
+        r.width > 0 &&
+        r.height > 0 &&
+        el.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+      );
+    });
+  return { helpful: has("thumbsup"), unhelpful: has("thumbsdown"), retry: has("refresh") };
+}
+
+/** Every visible chip in the chat's input, exactly as a person sees it: its words, whether it is quiet, and its buttons. */
+export function chips() {
+  const seen = (el) => {
+    const r = el.getBoundingClientRect();
+    return (
+      r.width > 0 &&
+      r.height > 0 &&
+      el.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+    );
+  };
+  return [
+    ...document.querySelectorAll(".part.auxiliarybar .chat-attached-context-attachment"),
+  ]
+    .filter(seen)
+    .map((el) => ({
+      text: el.innerText.trim(),
+      label: el.ariaLabel,
+      byItself: el.classList.contains("implicit"),
+      suggested: el.classList.contains("disabled"),
+      buttons: [...el.querySelectorAll(".monaco-button")]
+        .filter(seen)
+        .map((button) => [
+          button.ariaLabel,
+          [...(button.querySelector(".codicon") ?? button).classList].filter((c) => /^codicon-/.test(c)).join(),
+        ]),
+    }));
+}
+
+/**
+ * Shows two changed files the way VS Code's own reviewEdits does: a finished answer with text edits in the open chat.
+ * No agent runs and nothing is sent. VS Code shows the thumbs only when an extension brings a chat agent, as Copilot
+ * does. That extension is off here, so this sets the same condition. Works only in this development build, which can load its own modules.
+ */
+export async function addAnswer({ question, answer, changes }) {
+  const load = (path) =>
+    import(new URL(`vs/${path}.js`, globalThis._VSCODE_FILE_ROOT).href);
+  const [
+    { getWorkbenchContribution },
+    { IChatWidgetService },
+    { IChatService },
+    { ChatRequestParser },
+    { URI },
+    { MarkdownString },
+    { IContextKeyService },
+  ] = await Promise.all(
+    [
+      "workbench/common/contributions",
+      "workbench/contrib/chat/browser/chat",
+      "workbench/contrib/chat/common/chatService/chatService",
+      "workbench/contrib/chat/common/requestParser/chatRequestParser",
+      "base/common/uri",
+      "base/common/htmlContent",
+      "platform/contextkey/common/contextkey",
+    ].map(load),
+  );
+  const services = getWorkbenchContribution("workbench.contrib.agentHostContribution")._instantiationService;
+  const [widgets, chats, keys] = services.invokeFunction((accessor) =>
+    [IChatWidgetService, IChatService, IContextKeyService].map((id) => accessor.get(id)),
+  );
+  keys.createKey("chatPanelExtensionParticipantRegistered", true).set(true);
+  const session = widgets.getWidgetsByLocations("panel")[0].viewModel.sessionResource;
+  const model = chats.getSession(session);
+  const parsed = services.createInstance(ChatRequestParser).parseChatRequest(session, question);
+  const { response } = model.addRequest(parsed, { variables: [] }, 0, {
+    kind: undefined,
+    telemetryModeId: "agent",
+    modeInstructions: undefined,
+    isBuiltin: true,
+  });
+  response.updateContent({ kind: "markdownContent", content: new MarkdownString(answer) });
+  for (const { path, edits } of changes) {
+    const uri = URI.file(path);
+    response.updateContent({ kind: "textEdit", uri, edits: [], done: false });
+    response.updateContent({ kind: "textEdit", uri, edits, done: false });
+    response.updateContent({ kind: "textEdit", uri, edits: [], done: true });
+  }
+  response.complete();
+  return session.scheme;
+}
+
+/** The bar that asks whether to keep a change. Is it whole, inside its editor, and can each of its buttons be reached? */
+export function reviewBar() {
+  const shown = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  };
+  const bars = [...document.querySelectorAll(".chat-editor-overlay-widget")].filter(shown);
+  const bar = bars[0];
+  if (!bar) return { bars: 0 };
+  const box = (el) => el.getBoundingClientRect();
+  const within = (a, b) =>
+    a.left >= b.left - 1 && a.top >= b.top - 1 && a.right <= b.right + 1 && a.bottom <= b.bottom + 1;
+  const apart = (a, b) =>
+    a.right <= b.left + 1 || b.right <= a.left + 1 || a.bottom <= b.top + 1 || b.bottom <= a.top + 1;
+  const items = [...bar.querySelectorAll(".action-item:not(:has(> .separator))")].filter(shown);
+  const words = items.map((el) => el.innerText.trim());
+  const has = (word) => words.some((text) => word.test(text));
+  const icons = (name) => bar.querySelectorAll(`.action-label.codicon-${name}`).length;
+  const whole = (el) => el.scrollWidth <= el.clientWidth + 1 || getComputedStyle(el).overflowX === "visible";
+  return {
+    bars: bars.length,
+    items: items.length,
+    rows: items
+      .map((el) => box(el).top)
+      .sort((a, b) => a - b)
+      .filter((top, i, all) => !i || top - all[i - 1] > 8).length,
+    width: Math.round(box(bar).width),
+    editor: Math.round(box(bar.closest(".editor-group-container")).width),
+    insideEditor: within(box(bar), box(bar.closest(".editor-group-container"))),
+    itemsInside: items.every((el) => within(box(el), box(bar))),
+    itemsApart: items.every((a, i) => items.slice(i + 1).every((b) => apart(box(a), box(b)))),
+    wordsWhole: items.every((el) => [...el.querySelectorAll(".action-label")].every(whole)),
+    reached: items.every((el) => {
+      const r = box(el);
+      return el.contains(document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2));
+    }),
+    // A separator at either end, or two in a row, would look like something is missing.
+    separators: (() => {
+      const row = [...bar.querySelectorAll(".action-item")]
+        .filter(shown)
+        .map((el) => !!el.querySelector(":scope > .separator"));
+      return !row[0] && !row.at(-1) && !row.some((s, i) => s && row[i + 1]);
+    })(),
+    keep: has(/^Keep(?! all)/i),
+    undo: has(/^Undo(?! all)/i),
+    keepAll: has(/^Keep all/i),
+    toggleDiff: icons("diff-single") + icons("go-to-file") === 1,
+    undoAll: /undo all/i.test(bar.innerText),
+    fileArrows: icons("chevron-left") + icons("chevron-right"),
   };
 }
 
@@ -204,7 +378,9 @@ export function titleBar(expected) {
 /**
  * What the page marks for dragging the window. Where marks overlap, the Mac app takes the last one in page order,
  * whatever is painted on top. `strip` is a free point of the bar at the top, between `from` and `to`. `buttons` are the
- * places of the visible buttons up there, and `clear` says that a click on each belongs to the button.
+ * visible buttons up there that can be used, and `clear` says that a click on each belongs to the button. Each has its
+ * number from the left, among all visible ones, and the fixed name of its icon in the code. `disabled` counts the buttons
+ * that can't be used right now, and `covered` lists those that something else lies over.
  * It reads the marks and moves nothing.
  */
 export function dragMarks({ from, to, height }) {
@@ -232,32 +408,46 @@ export function dragMarks({ from, to, height }) {
   const free = [];
   for (let x = from; x < to; x += 2)
     if ([-10, 0, 10].every((d) => drags(x + d, y))) free.push(x);
-  const buttons = [
+  const icon = (el) => {
+    const own = /--skin-icon-([a-z]{2,20})\b/.exec(
+      el.querySelector(".skin-glyph")?.getAttribute("style") ?? "",
+    )?.[1];
+    return own ?? [...el.classList].find((c) => /^codicon-[a-z-]{2,40}$/.test(c)) ?? "text";
+  };
+  const shown = [
     ...document.querySelectorAll(
-      ".part.titlebar :is(.frame-button, .action-item:not(.separator) > .action-label), .chat-composite-bar-toolbar-floating .action-label",
+      ".part.titlebar :is(.frame-button, .action-item:not(.separator) > .action-label, .monaco-dropdown-with-default .action-label), .chat-composite-bar-toolbar-floating .action-label",
     ),
   ]
-    .filter((el) => {
-      const r = el.getBoundingClientRect();
-      return (
+    .map((el) => ({ el, r: el.getBoundingClientRect() }))
+    .filter(
+      ({ el, r }) =>
         r.width > 0 &&
         r.height > 0 &&
         r.bottom <= height + 4 &&
-        el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
-        !el.closest(".disabled") &&
-        el.contains(
-          document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2),
-        )
-      );
-    })
-    .map((el) => {
-      const r = el.getBoundingClientRect();
-      return [Math.round((r.left + r.right) / 2), Math.round((r.top + r.bottom) / 2)];
+        el.checkVisibility({ opacityProperty: true, visibilityProperty: true }),
+    )
+    .sort((a, b) => a.r.left - b.r.left)
+    .map(({ el, r }, i) => {
+      const middle = [(r.left + r.right) / 2, (r.top + r.bottom) / 2];
+      return {
+        point: middle.map(Math.round),
+        number: i + 1,
+        name: icon(el),
+        off: !!el.closest(".disabled, :disabled"),
+        free: el.contains(document.elementFromPoint(...middle)),
+      };
     });
+  const usable = shown.filter((b) => !b.off);
+  const buttons = usable
+    .filter((b) => b.free)
+    .map(({ point, number, name }) => ({ point, number, name }));
   return {
     strip: free.length ? [free[free.length >> 1], y] : undefined,
     buttons,
-    clear: buttons.every(([a, b]) => !drags(a, b)),
+    disabled: shown.length - usable.length,
+    covered: usable.filter((b) => !b.free).map(({ number, name }) => ({ number, name })),
+    clear: buttons.every(({ point: [a, b] }) => !drags(a, b)),
   };
 }
 
@@ -271,7 +461,7 @@ export function armPress({ point, act }) {
   const button = document
     .elementFromPoint(...point)
     ?.closest(".frame-button, .action-label");
-  if (!button || button.closest(".disabled")) return false;
+  if (!button || button.closest(".disabled, :disabled")) return false;
   if (act && !button.matches(act)) return false;
   const types = ["pointerdown", "mousedown", "pointerup", "mouseup", "click", "dblclick"];
   const events = [];

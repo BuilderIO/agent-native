@@ -40,10 +40,15 @@ export const titles = [
 export const published = {
   store: captures.map((c) => "window/" + fileOf(c)),
   look: [
-    ...pictures("on", views),
+    ...pictures("on", [...views, "run"]),
     ...pictures("switched", [...views, "untouched", "chosen-on", "chosen-off"]),
     ...pictures("again", ["first", "third", "closed", "off"]),
-    ...pictures("chip", ["included", "excluded"]),
+    ...pictures("review", ["bar", "bar-1024", "answer"]),
+    ...["on", "off"].flatMap((look) =>
+      ["codex", "local"].flatMap((agent) =>
+        pictures(`chips-${look}-${agent}`, ["file", "selection", "clicked"]),
+      ),
+    ),
     ...pictures("off", views),
     ...pictures("title", titles),
   ],
