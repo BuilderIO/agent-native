@@ -138,13 +138,11 @@ it.each([
       samples = await readFile(sound);
     const firstFrame = await readFile(first);
     expect(firstFrame.length).toBe(1);
-    if (!late) {
-      // The gray picture arrives 900 ms into this piece. Only that first
-      // picture moves forward, leaving the later change on the audio clock.
-      const boundary = opening ? 0 : 10;
-      expect(frames[boundary]).toBeGreaterThan(90);
-      expect(frames[boundary]).toBeLessThan(170);
-    }
+    // The first picture is gray after a cut and black for a whole source.
+    // Only this picture moves forward, keeping the later change in sync.
+    const boundary = opening || late ? 0 : 10;
+    const expectedPixel = late ? 0 : 128;
+    expect(Math.abs(frames[boundary] - expectedPixel)).toBeLessThan(38);
     const expected = late ? 5.8 : opening ? 2.8 : 3.8;
     const onset = {
       picture: frames.findIndex((v) => v > 230) / 10,
