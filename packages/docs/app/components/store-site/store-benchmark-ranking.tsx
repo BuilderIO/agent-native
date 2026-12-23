@@ -35,6 +35,7 @@ const text = {
   heading: "Rankings",
   untested: "Not tested",
   blocked: "Can't test yet",
+  counted: "Not graded",
   started: "In progress",
   adjust: "Score weights",
   reset: "Reset",
@@ -324,7 +325,7 @@ export function Ranking({
         </table>
       )}
       {[...ranked, ...testing].some(
-        ({ values, compatibility }) => values[1] != null && compatibility?.note,
+        ({ compatibility }) => compatibility?.note,
       ) && (
         <p
           className={
@@ -457,7 +458,7 @@ function Row({
             key={field}
             className={box + " hidden ps-3 text-end lg:table-cell"}
           >
-            {testing && apart ? null : value !== null && files ? (
+            {testing && apart ? null : files ? (
               <GradeLink
                 name={r.app}
                 label={field}
@@ -468,7 +469,8 @@ function Row({
                 panel={
                   <p className={"m-0 text-sm " + muted}>
                     {[
-                      `${files.label}: ${files.passed} of ${files.total}.`,
+                      files.total > 0 &&
+                        `${files.label}: ${files.passed} of ${files.total}.`,
                       files.detail,
                       files.note,
                     ]
@@ -477,7 +479,11 @@ function Row({
                   </p>
                 }
               >
-                <Grade value={value} />
+                {value === null ? (
+                  <span className={fine}>{text.counted}</span>
+                ) : (
+                  <Grade value={value} />
+                )}
               </GradeLink>
             ) : value !== null ? (
               <>

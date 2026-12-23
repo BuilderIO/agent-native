@@ -56,6 +56,8 @@ type FileResults = Partial<
       passed: Partial<Record<string, number>>;
       /** What the files are, in a sentence that starts “Graded on”. */
       note?: string;
+      /** For an app with a count and no letter, in place of the set’s note. Leave the app out of “passed”. */
+      counts?: Partial<Record<string, string>>;
       /** What an app’s count leaves out. Shown in the panel behind its grade. */
       notes?: Partial<Record<string, string>>;
       /** What to say in place of an app’s count. */
@@ -75,6 +77,10 @@ export function fileGrade(
 ) {
   const test = tests[slug];
   const passed = test?.passed[app];
+  const count = test?.counts?.[app];
+  // Without a total there is no grade, only the note.
+  if (test && passed === undefined && count)
+    return { passed: 0, total: 0, label: test.label, note: count };
   return test && passed !== undefined
     ? {
         passed,
@@ -91,7 +97,8 @@ export const fileResult = (app: string) =>
   results.get(app) ??
   Object.keys(fileGrades)
     .map((slug) => fileGrade(slug, app))
-    .find(Boolean);
+    // A count without a letter isn’t a result.
+    .find((result) => result?.total);
 export function guideScore(row: RankingRows[number]) {
   const compatibility =
     fileGrade(row.slug, row.app) ??

@@ -350,7 +350,8 @@ it("ranks every open source app once, with unfinished scores marked", () => {
   );
   expect(
     view.getAllByText("Not tested").length +
-      view.getAllByText("Can't test yet").length,
+      view.getAllByText("Can't test yet").length +
+      view.queryAllByText("Not graded").length,
   ).toBe(missing);
   const one = rows.filter(({ id }) =>
     ["photocraft", "solidcraft"].includes(id),
