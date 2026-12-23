@@ -18,7 +18,6 @@ const withoutCard = [
   "after-effects",
   "amplitude",
   "chatgpt",
-  "dbdiagram-io",
   "gmail",
   "google-calendar",
   "google-photos",
@@ -70,7 +69,7 @@ it("shares the right large card without duplicating the root canonical or Open G
     expect(documentTitle.title).not.toContain("Features and user feedback");
     expect(page.title).not.toContain("and user feedback");
     const own =
-      site + "/store-preview/social/" + (slug ?? "index") + ".jpg?v=2";
+      site + "/store-preview/social/" + (slug ?? "index") + ".jpg?v=3";
     const shared = withoutCard.includes(slug ?? "");
     const image = shared ? DEFAULT_SOCIAL_IMAGE : own;
     expect(existsSync(cardFile(own))).toBe(!shared);
@@ -176,7 +175,7 @@ it("shares distinct cards for the benchmark index and methodology", () => {
       site +
       "/store-preview/social/benchmarks/" +
       (app || "index") +
-      ".jpg?v=2";
+      ".jpg?v=3";
     expect(
       tags?.filter((tag) => "property" in tag && tag.property === "og:image"),
     ).toEqual([{ property: "og:image", content: image }]);

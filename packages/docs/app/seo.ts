@@ -89,7 +89,6 @@ const guidesWithoutCard: readonly string[] = [
   "after-effects",
   "amplitude",
   "chatgpt",
-  "dbdiagram-io",
   "gmail",
   "google-calendar",
   "google-photos",
@@ -105,7 +104,7 @@ export function storeSocialImageMeta(
   title: string,
 ): MetaDescriptor[] {
   if (guidesWithoutCard.includes(key)) return [];
-  const image = SITE_URL + "/store-preview/social/" + key + ".jpg?v=2";
+  const image = SITE_URL + "/store-preview/social/" + key + ".jpg?v=3";
   return [
     { property: "og:image", content: image },
     { property: "og:image:secure_url", content: image },
