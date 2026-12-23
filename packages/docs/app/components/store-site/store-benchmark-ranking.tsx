@@ -449,7 +449,7 @@ function Row({
               <span className={fine}>
                 {testing
                   ? text.started
-                  : r.whyMissing?.Compatibility
+                  : r.whyMissing.Compatibility
                     ? text.blocked
                     : text.untested}
               </span>
