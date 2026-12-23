@@ -870,8 +870,8 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
   ],
   memos: [[1448, 1086]],
   mermaid: [
-    [2880, 1800, "f7006a73aa4a"],
     [2880, 1800, "45436e167cdf"],
+    [2880, 1800, "f7006a73aa4a"],
   ],
   musescore: [
     [1600, 1000],
