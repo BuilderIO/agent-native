@@ -5,7 +5,8 @@
       "tasks": [
         {
           "task": "Export a five-minute film",
-          "ms": [42800, 44100, 40400]
+          "ms": [42800, 44100, 40400],
+          "rounds": [1, 2, 3]
         }
       ]
     },
@@ -14,7 +15,8 @@
       "tasks": [
         {
           "task": "Export a five-minute film",
-          "ms": [98300, 98700, 98700]
+          "ms": [98300, 98700, 98700],
+          "rounds": [1, 2, 3]
         }
       ]
     },
@@ -23,7 +25,8 @@
       "tasks": [
         {
           "task": "Export a five-minute film",
-          "ms": [98800, 99800, 99900]
+          "ms": [98800, 99800, 99900],
+          "rounds": [1, 2, 3]
         }
       ]
     },
@@ -32,7 +35,8 @@
       "tasks": [
         {
           "task": "Export a five-minute film",
-          "ms": [186600, 186000, 186100]
+          "ms": [186600, 186000, 186100],
+          "rounds": [1, 2, 3]
         }
       ]
     }
@@ -43,7 +47,8 @@
       "tasks": [
         {
           "task": "Open a ten-minute project",
-          "ms": [1167, 1152, 1226]
+          "ms": [1167, 1152, 1226],
+          "rounds": [1, 2, 3]
         }
       ]
     },
@@ -52,7 +57,8 @@
       "tasks": [
         {
           "task": "Open a ten-minute project",
-          "ms": [793, 791, 777]
+          "ms": [793, 791, 777],
+          "rounds": [1, 2, 3]
         }
       ]
     },
@@ -61,7 +67,8 @@
       "tasks": [
         {
           "task": "Open a ten-minute project",
-          "ms": [1054, 1126, 1084]
+          "ms": [1054, 1126, 1084],
+          "rounds": [1, 2, 3]
         }
       ]
     }
