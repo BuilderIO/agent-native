@@ -33,6 +33,12 @@ jobs:
         with:
           node-version: "24.22.3"
           package-manager-cache: false
+      - name: Keep this runner away from raw.githubusercontent.com
+        run: |
+          # The name points at this Mac, where nothing answers. A step that needs the host fails instead of reaching it.
+          printf '127.0.0.1 raw.githubusercontent.com\n::1 raw.githubusercontent.com\n' | sudo tee -a /etc/hosts >/dev/null
+          sudo dscacheutil -flushcache
+          node .github/tmp-workbench-install/raw-host.mjs
       - name: Install, use, reopen and remove Agent Workbench
         env:
           # Read-only. Shared runner addresses exhaust GitHub's anonymous API limit.

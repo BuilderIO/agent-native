@@ -2,6 +2,7 @@
 // The public log only gets fixed step names, numbers and codes. Command output stays on the runner.
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
+import { createHash } from "node:crypto";
 import { once } from "node:events";
 import {
   appendFileSync,
@@ -19,6 +20,8 @@ import {
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
+
+import { rawHostBlocked } from "./raw-host.mjs";
 
 const mod = "vscode-agent-workbench";
 assert.equal(process.env.GITHUB_ACTIONS, "true");
@@ -247,6 +250,22 @@ try {
       ...quiet,
     });
   });
+  // The command downloads a package file only when its bundled copy is missing. Both must be here and exact.
+  await step("BUNDLED_FILES", async () => {
+    assert(!existsSync(join(home, ".agent-native/mods")));
+    const { source } = json(join(pkg, "dist/catalog.json")).mods.find(
+      (m) => m.id === mod,
+    );
+    for (const [name, digest] of [
+      ["mod.json", source.manifest],
+      ["changes.patch", source.patch],
+    ]) {
+      const bundled = readFileSync(join(pkg, "dist/objects", digest));
+      assert.equal(createHash("sha256").update(bundled).digest("hex"), digest);
+      assert(bundled.equals(readFileSync(resolve("mods/vscode", mod, name))));
+    }
+    await rawHostBlocked();
+  });
   run("git", "config", "--global", "user.name", "Local Fixture");
   run("git", "config", "--global", "user.email", "fixture");
   run("swiftc", join(import.meta.dirname, "window.swift"), "-o", windowTool);
@@ -328,6 +347,7 @@ try {
   assert.equal(stock.command, false);
   await step("QUIT_WITHOUT_MOD", () => quit(active.pid));
   active = undefined;
+  await step("STILL_BLOCKED", () => rawHostBlocked());
   current = "KEYCHAIN";
   assert.equal(watcher.exitCode, null);
   assert.match(read(keychain), /^No keychain dialog observed/);
