@@ -78,7 +78,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
   apps: {
     posthog: {
       intro:
-        "PostHog puts product analytics, session replay, feature flags and error tracking in one place. Most of its code is open source. Enterprise features have a separate license.",
+        "PostHog is a mostly open source toolkit for engineers that puts product analytics, session replay, feature flags and error tracking in one place. Its enterprise features have a separate, paid license, and PostHog Cloud includes them.",
       slides: [],
       review: {
         intro:

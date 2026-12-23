@@ -134,7 +134,7 @@ export const warp: GuideData = {
   feedback: [
     {
       name: "Warp",
-      love: "One person calls it “the only terminal where I can actually edit a long command in place”. Another, who runs servers over SSH, says it makes them “feel like a wizard”.",
+      love: "One person calls it “the only terminal where I can actually edit a long command in place”. Another says connecting to their home server over SSH makes them “feel like a wizard”.",
       miss: "A plain start. One person writes that “when i open a new tab in warp now it defaults to their agent and not my actual terminal”. Others left over memory use or an old requirement to sign in, which Warp has since dropped.",
       quotes: [
         {
@@ -156,8 +156,8 @@ export const warp: GuideData = {
     },
     {
       name: "Ghostty",
-      love: "“Ghostty just feels fast, clean, and out of the way,” says one person who works in it all day. Another likes that their whole setup is “3 lines long”.",
-      miss: "Lower memory use and quicker starts on Linux. One person “switched mostly back to konsole for only one reason: memory usage”, and another left over “horrendous startup time on linux”. The memory complaint came before its author had tried version 1.4, which Ghostty’s makers say uses less.",
+      love: "“Ghostty just feels fast, clean, and out of the way,” says one person who uses it as their main terminal at work. Another likes that their config file is “3 lines long”.",
+      miss: "Lower memory use and quicker starts on Linux. One person “switched mostly back to konsole for only one reason: memory usage”, and another left over “horrendous startup time on linux”. The first person said they’d reconsider after reading about version 1.4.",
       quotes: [
         {
           text: "Ghostty just feels fast, clean, and out of the way",
@@ -217,5 +217,5 @@ export const warp: GuideData = {
   takeaway:
     "**Switch to Ghostty** if you turned Warp’s AI off, want a quiet terminal with no account, or already run a coding agent such as Claude Code inside it.\n\n**Stay with Warp** if you use blocks every day, share output with a team, write long commands or work on Windows.",
   method:
-    "Versions. Ghostty 1.4.0 on an M2 Pro Mac and Warp Stable 0.2026.12.16, December 2026. Features and prices come from each product’s own pages, read December 22, 2026. We used Ghostty ourselves. What we say about Warp comes from its maker and its users.\n\nFeature score. One point for supported, half for partial or a working mod, none for missing, across 12 rows. Warp scores 11.5. Ghostty scores 8.5.\n\nCompatibility. Doesn’t apply. A terminal has no files of its own to exchange.\n\nUser feedback. We read Hacker News comments for both terminals and Linux app store reviews for Warp. A positive report is worth one point and a mixed one half.\n\nDevelopment. The number of months with a dated public release, out of the last 12 full months, or every full month since the first release if that’s shorter. Warp had releases in 12 of 12 months. Ghostty had them in 2, March and October 2026. That measures how often Ghostty ships, not how well it’s kept up: its code changed in each of the 12 weeks to December 19, 2026.\n\nPictures. The pictures of Warp are its maker’s own, and some show earlier versions. The pictures of Ghostty are ours, and the repository in them is Git, GPL version 2.\n\nA Claude model wrote this page, and Gemini and Muse models helped sort the user reviews. Their makers, Anthropic, Google and Meta, all make coding agents that compete with the one in Warp.",
+    "Versions. Ghostty 1.4.0 on an M2 Pro Mac and Warp Stable, December 2026. Features and prices come from each product’s own pages, read December 22, 2026. We used Ghostty ourselves. What we say about Warp comes from its maker and its users.\n\nFeature score. One point for supported, half for partial or a working mod, none for missing, across 12 rows. Warp scores 11.5. Ghostty scores 8.5.\n\nCompatibility. Doesn’t apply. A terminal has no files of its own to exchange.\n\nUser feedback. We read Hacker News comments for both terminals and Linux app store reviews for Warp. A positive report is worth one point and a mixed one half.\n\nDevelopment. The number of months with a dated public release, out of the last 12 full months, or every full month since the first release if that’s shorter. Warp had releases in 12 of 12 months. Ghostty had them in 2, March and October 2026. Ghostty’s public code changed every month from June through November 2026.\n\nPictures. The pictures of Warp are its maker’s own, and some show earlier versions. The pictures of Ghostty are ours, and the repository in them is Git, GPL version 2.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse models helped sort the user reviews. Their makers, Anthropic, OpenAI, Google and Meta, all make coding agents that compete with the one in Warp.",
 };

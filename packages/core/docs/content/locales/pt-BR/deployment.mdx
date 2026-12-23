@@ -46,6 +46,8 @@ Salve a URL de conexão do banco como `DATABASE_URL` no host. O arquivo `.env` l
 
 Defina um valor fixo para `BETTER_AUTH_SECRET` para assinar as sessões. Gere o valor uma única vez com `openssl rand -hex 32` e salve-o nas configurações de segredos do host. Workspaces hospedados também precisam de `A2A_SECRET` para assinar requisições entre apps e repassar tarefas a processos em segundo plano. Consulte a [referência de variáveis de ambiente](/docs/deployment-environment-variables).
 
+Em apps novos, `diagnostics.failOnBuild` vem definido como `"hosted"` em `agent-native.json`. Na Netlify, na Vercel, no Render e na Koyeb, o build de produção para se faltar uma configuração obrigatória, se o banco de dados for local ou se `AUTH_DISABLED` estiver ativado. Em builds locais e em outros provedores, aparece apenas um aviso. Use `false` para exibir apenas avisos em todos os ambientes ou `true` para interromper o build em caso de qualquer problema.
+
 ### Execute as migrações {#run-migrations}
 
 Na pasta do app independente, execute `pnpm migrate:production` no banco de dados de produção antes do primeiro acesso e após cada atualização. O comando cria e atualiza as tabelas. Siga o guia do host para incluir essa etapa no processo de publicação.
