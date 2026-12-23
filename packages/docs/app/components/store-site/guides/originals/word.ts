@@ -43,17 +43,12 @@ export const word: OriginalGuide = {
       kind: "images",
       id: "word-file-layout",
       heading: "Will your Word files look the same?",
-      body: "All four free apps open ordinary Word files with the words, pictures and tables in place. Most differences are in the layout. We ran each app’s command-line tool on published Word files and compared the pages with the PDFs their authors had made in Word. WordCraft and ONLYOFFICE kept the page count in 18 of 22 files, GenOffice Docs in 18 of the 21 it finished, and LibreOffice Writer in 15 of 22. We left out an Arabic and a Chinese file, because we couldn’t match their fonts. WordCraft most often kept each line in place. GenOffice Docs can go badly wrong on formal documents with special first pages. This page shifts more than most in LibreOffice Writer: its first line moves back to the page before, so the note under the last heading fits too. Of these four, a separate benchmark scores ONLYOFFICE highest and WordCraft second. When you save, tracked changes, comments and footnotes normally stay in the file, though in two documents ONLYOFFICE kept a hidden comment but lost its link to the page. In another, it dropped spaces from the picture captions, so words ran together. We haven’t yet reopened the saved files in Word, so send your colleague one test document before you rely on any of them.",
+      body: "**Check where the pages break.** We compared PDFs from each app’s command-line tool with PDFs the authors made in Word. WordCraft most often kept words close to their original positions. In this guide, LibreOffice Writer moved the first line to the previous page. In GenOffice Docs, check the first page of a letter for a missing letterhead.\n\n**Keep your original if you need to pass edits back and forth.** We checked the contents of the saved files. That doesn’t tell us how they’ll look in Word. In files saved from ONLYOFFICE’s desktop window, hidden comments sometimes lost their links to the page and words ran together in picture captions.",
       images: [
         {
           label: "Microsoft Word",
           src: "/store-preview/guides/word/word-file-microsoft-word.webp",
           alt: "Page 2 of a library’s licensing guide as Microsoft Word lays it out",
-        },
-        {
-          label: "WordCraft",
-          src: "/store-preview/guides/word/word-file-wordcraft.webp",
-          alt: "The same page in WordCraft, with every line where Word puts it",
         },
         {
           label: "LibreOffice Writer",

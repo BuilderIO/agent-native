@@ -1015,6 +1015,11 @@ export const gradeReasons: Partial<
   },
   "alternatives/google-docs": {
     "GenOffice Docs": {
+      Compatibility: {
+        sentence:
+          "We didn’t reopen the edited documents in Google Docs to check how they looked.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "GenOffice Docs first came out in August 2026, so we have fewer than six full months of releases to check.",
@@ -1032,6 +1037,11 @@ export const gradeReasons: Partial<
       },
     },
     "Google Docs": {
+      Compatibility: {
+        sentence:
+          "We haven’t checked enough Word files exported from Google Docs to tell whether formatting and edits survive when they return.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "We couldn’t verify every month of Google Docs updates on the web from Google’s announcements.",
@@ -1044,6 +1054,11 @@ export const gradeReasons: Partial<
       },
     },
     "LibreOffice Writer": {
+      Compatibility: {
+        sentence:
+          "We didn’t reopen the edited documents in Google Docs to check how they looked.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We couldn’t time opening, editing and exporting the same long report the same way in the browser and the desktop editors.",
@@ -1051,6 +1066,11 @@ export const gradeReasons: Partial<
       },
     },
     "ONLYOFFICE Document Editor": {
+      Compatibility: {
+        sentence:
+          "We didn’t reopen the edited documents in Google Docs to check how they looked.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We couldn’t time opening, editing and exporting the same long report the same way in the browser and the desktop editors.",
@@ -1063,6 +1083,11 @@ export const gradeReasons: Partial<
       },
     },
     WordCraft: {
+      Compatibility: {
+        sentence:
+          "We didn’t reopen the edited documents in Google Docs to check how they looked.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "WordCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -2340,6 +2365,11 @@ export const gradeReasons: Partial<
   },
   "alternatives/word": {
     "GenOffice Docs": {
+      Compatibility: {
+        sentence:
+          "We haven’t finished comparing how these documents look in GenOffice and in Word.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "GenOffice Docs first came out in August 2026, so we have fewer than six full months of releases to check.",
@@ -2357,6 +2387,11 @@ export const gradeReasons: Partial<
       },
     },
     "LibreOffice Writer": {
+      Compatibility: {
+        sentence:
+          "We haven’t finished comparing how these documents look in Writer and in Word.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
@@ -2368,6 +2403,16 @@ export const gradeReasons: Partial<
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
       },
+      Features: {
+        sentence:
+          "We couldn't confirm enough of its features to give a fair grade.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "Word has only one of the two grades needed for an overall grade.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
@@ -2375,6 +2420,11 @@ export const gradeReasons: Partial<
       },
     },
     "ONLYOFFICE Document Editor": {
+      Compatibility: {
+        sentence:
+          "We haven’t finished comparing how these documents look in ONLYOFFICE and in Word.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
@@ -2387,6 +2437,11 @@ export const gradeReasons: Partial<
       },
     },
     WordCraft: {
+      Compatibility: {
+        sentence:
+          "We haven’t finished comparing how these documents look in WordCraft and in Word.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "WordCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -3577,6 +3632,16 @@ export const gradeReasons: Partial<
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
       },
+      Features: {
+        sentence:
+          "We couldn't confirm enough of its features to give a fair grade.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "Word has only one of the two grades needed for an overall grade.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
@@ -3584,6 +3649,11 @@ export const gradeReasons: Partial<
       },
     },
     "ONLYOFFICE Document Editor": {
+      Compatibility: {
+        sentence:
+          "We haven’t finished comparing how these documents look in ONLYOFFICE and in Word.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
@@ -4250,6 +4320,16 @@ export const gradeReasons: Partial<
         sentence: "We couldn't check a full year of dated releases for Word.",
         status: "No public record",
       },
+      Features: {
+        sentence:
+          "We couldn't confirm enough of its features to give a fair grade.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "Word has only one of the two grades needed for an overall grade.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "We couldn't verify the same editing controls in each app, or tell when each had finished updating a long contents page.",
@@ -4257,6 +4337,11 @@ export const gradeReasons: Partial<
       },
     },
     WordCraft: {
+      Compatibility: {
+        sentence:
+          "We haven’t finished comparing how these documents look in WordCraft and in Word.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "WordCraft first came out in October 2026, so we have fewer than six full months of releases to check.",

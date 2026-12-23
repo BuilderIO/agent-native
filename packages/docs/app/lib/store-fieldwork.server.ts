@@ -3618,12 +3618,13 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "PDF export",
           id: "pdf-export",
-          values: ["verified", "verified"],
-          note: "Both can produce a PDF for readers who only need the finished report.",
+          values: ["verified", "partial"],
+          note: "In WordCraft, we tried File → Export → PDF. In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
           sources: [
             "https://support.google.com/a/users/answer/9299931?hl=en",
-            "https://github.com/storytold/wordcraft#readme",
+            "",
           ],
+          tested: [1],
         },
       ],
     },
@@ -8097,12 +8098,13 @@ const reports: Partial<Record<string, Report>> = {
         {
           name: "PDF export",
           id: "pdf-export",
-          values: ["verified", "verified"],
-          note: "Either editor can produce a fixed copy once the wording is final.",
+          values: ["verified", "partial"],
+          note: "In WordCraft, we tried File → Export → PDF. In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
           sources: [
             "https://support.microsoft.com/en-us/word/word-features-comparison-word-for-the-web-vs-desktop",
-            "https://github.com/storytold/wordcraft#readme",
+            "",
           ],
+          tested: [1],
         },
       ],
     },
