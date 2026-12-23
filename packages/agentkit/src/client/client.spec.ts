@@ -1849,7 +1849,10 @@ describe("AgentKitClient", () => {
       name: "later.png",
       url: "https://files.example.test/later.png",
     };
-    async function reload(messages: AgentMessage[]) {
+    async function reload(
+      messages: AgentMessage[],
+      code = "aborted_execution_lease_lost",
+    ) {
       const continueRun = vi.fn<NonNullable<AgentTransport["continueRun"]>>(
         async () => ({ runId: "run-2" }),
       );
@@ -1881,7 +1884,7 @@ describe("AgentKitClient", () => {
             startedAt: "2026-08-29T00:00:00.000Z",
             lastSequence: 2,
             error: {
-              code: "aborted_execution_lease_lost",
+              code,
               message: "Run interrupted.",
               retryable: false,
             },
@@ -2263,6 +2266,48 @@ describe("AgentKitClient", () => {
       });
       await client.shutdown();
     });
+
+    it("continues another stopped run with its linked prompt's files", async () => {
+      const { client, continueRun } = await reload(
+        [
+          {
+            id: "source",
+            role: "user",
+            parts: [original],
+            metadata: { custom: { submittedRunId: "run-1" } },
+          },
+        ],
+        "stale_run",
+      );
+      await client.continueRun("thread-1", "run-1");
+      expect(continueRun).toHaveBeenCalledTimes(1);
+      expect(continueRun.mock.calls[0]?.[0]).toEqual({
+        threadId: "thread-1",
+        runId: "run-1",
+        attachments: [original],
+      });
+      await client.shutdown();
+    });
+
+    it.each([0, 2])(
+      "blocks stopped-run continuation with attachments and %i associated prompts",
+      async (count) => {
+        const { client, continueRun } = await reload(
+          Array.from({ length: count }, (_, index) => ({
+            id: `source-${index}`,
+            role: "user" as const,
+            parts: [original],
+            metadata: { custom: { submittedRunId: "run-1" } },
+          })),
+          "stale_run",
+        );
+        await expect(
+          client.continueRun("thread-1", "run-1"),
+        ).rejects.toBeInstanceOf(AgentKitOperationError);
+        expect(continueRun).not.toHaveBeenCalled();
+        await client.shutdown();
+      },
+    );
 
     it.each([
       ["unlinked", {}],

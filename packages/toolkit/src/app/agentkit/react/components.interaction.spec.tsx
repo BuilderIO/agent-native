@@ -1205,11 +1205,9 @@ describe("AgentKitChat interactions", () => {
         expect(container.textContent).not.toContain("Continue");
         const attachmentGuidance =
           englishMessages["recovery.leaseAttachmentUnavailable"];
-        if (reason === "missing attachment") {
-          expect(container.textContent).toContain(attachmentGuidance);
-        } else {
-          expect(container.textContent).not.toContain(attachmentGuidance);
-        }
+        expect(container.textContent.includes(attachmentGuidance)).toBe(
+          reason === "missing attachment",
+        );
         expect(continueRun).not.toHaveBeenCalled();
       } finally {
         await act(async () => root.unmount());

@@ -295,6 +295,32 @@ function metadataRecord(value: unknown): Record<string, unknown> | undefined {
     : undefined;
 }
 
+function continuationPromptForRun(
+  thread: AgentThreadState,
+  runId: RunId,
+  source?: string,
+): AgentMessage | undefined {
+  const matchesSource = (message: AgentMessage) =>
+    source !== undefined &&
+    (message.id === source ||
+      metadataRecord(message.metadata?.custom)?.agentKitMessageId === source);
+  const prompts = thread.messages.filter((message) => {
+    if (message.role !== "user") return false;
+    const custom = metadataRecord(message.metadata?.custom);
+    return (
+      (custom?.submittedRunId ?? custom?.submittedTurnId) === runId ||
+      matchesSource(message)
+    );
+  });
+  const prompt = prompts.at(0);
+  if (!prompt || prompts.length !== 1) return undefined;
+  if (
+    metadataRecord(prompt.metadata?.custom)?.agentNativeRunNotStarted === true
+  )
+    return undefined;
+  return source === undefined || matchesSource(prompt) ? prompt : undefined;
+}
+
 /** Undefined means the run or its source is ambiguous. Only report a missing
  * attachment once the original prompt has been uniquely identified. */
 export function resolveLeaseLossContinuation(
@@ -331,25 +357,9 @@ export function resolveLeaseLossContinuation(
   const source = failures.at(0)?.metadata?.["x-agent-native.startMessageId"];
   if (source != null && (typeof source !== "string" || !source.trim()))
     return undefined;
-  const prompts = thread.messages.filter((message) => {
-    if (message.role !== "user") return false;
-    const custom = metadataRecord(message.metadata?.custom);
-    return (
-      (custom?.submittedRunId ?? custom?.submittedTurnId) === runId ||
-      (typeof source === "string" &&
-        (message.id === source || custom?.agentKitMessageId === source))
-    );
-  });
-  const prompt = prompts.at(0);
-  if (!prompt || prompts.length !== 1) return undefined;
+  const prompt = continuationPromptForRun(thread, runId, source ?? undefined);
+  if (!prompt) return undefined;
   const custom = metadataRecord(prompt.metadata?.custom);
-  if (custom?.agentNativeRunNotStarted === true) return undefined;
-  if (
-    typeof source === "string" &&
-    prompt.id !== source &&
-    custom?.agentKitMessageId !== source
-  )
-    return undefined;
   const submitted = custom?.submittedRunId ?? custom?.submittedTurnId;
   if (submitted !== runId) {
     if (
@@ -4741,17 +4751,30 @@ export class AgentKitClient implements AgentKitController {
     const submittedId = this.submittedUserMessages.get(
       this.runKey(threadId, runId),
     );
-    const message =
-      (submittedId &&
-        thread.messages.find((candidate) => candidate.id === submittedId)) ||
-      [...thread.messages].reverse().find(({ role }) => role === "user");
-    return (
-      message?.parts.filter(
-        (part): part is FilePart =>
-          part.type === "file" &&
-          !part.omitted &&
-          (part.fileId !== undefined || isPersistableAttachmentUrl(part.url)),
-      ) ?? []
+    const message = continuationPromptForRun(thread, runId, submittedId);
+    if (!message) {
+      if (
+        thread.messages.some((candidate) => {
+          if (candidate.role !== "user") return false;
+          const custom = metadataRecord(candidate.metadata?.custom);
+          return (
+            candidate.parts.some((part) => part.type === "file") ||
+            custom?.agentNativeRetryAttachmentsUnavailable === true ||
+            custom?.agentNativeRetryRequestAttachments !== undefined
+          );
+        })
+      ) {
+        throw new AgentKitOperationError(
+          "continuation without the original prompt and files",
+        );
+      }
+      return [];
+    }
+    return message.parts.filter(
+      (part): part is FilePart =>
+        part.type === "file" &&
+        !part.omitted &&
+        (part.fileId !== undefined || isPersistableAttachmentUrl(part.url)),
     );
   }
 
@@ -5707,14 +5730,15 @@ export class AgentKitClient implements AgentKitController {
     const key = this.runKey(threadId, terminalEvent.runId);
     const current = this.getThread(threadId);
     const startId = terminalEvent.metadata?.["x-agent-native.startMessageId"];
+    const leaseLost =
+      current.runs[terminalEvent.runId]?.error?.code ===
+      "aborted_execution_lease_lost";
     const submittedId =
       this.submittedUserMessages.get(key) ??
-      (typeof startId === "string" && startId.trim() ? startId : undefined);
-    if (
-      submittedId &&
-      current.runs[terminalEvent.runId]?.error?.code ===
-        "aborted_execution_lease_lost"
-    ) {
+      (leaseLost && typeof startId === "string" && startId.trim()
+        ? startId
+        : undefined);
+    if (submittedId) {
       const candidates = current.messages.filter((message) => {
         const custom = metadataRecord(message.metadata?.custom);
         return (
