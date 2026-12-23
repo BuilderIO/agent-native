@@ -279,6 +279,7 @@ export const todoist: GuideData = {
         },
       ],
     },
+    { name: "Vikunja" },
   ],
   questions: [
     [

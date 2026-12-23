@@ -259,6 +259,7 @@ export const typora: GuideData = {
         },
       ],
     },
+    { name: "Zettlr" },
   ],
   questions: [
     [
