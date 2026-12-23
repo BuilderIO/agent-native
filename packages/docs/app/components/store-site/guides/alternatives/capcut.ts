@@ -5,10 +5,32 @@ export const capcutAlternatives: AlternativesGuide = {
   slug: "capcut",
   lead: "CapCut gives you templates and automatic captions, but a single Pro effect can hold up a free export. If you switch to **Concat**, **Kdenlive**, **Shotcut** or **FilmCraft**, what can you keep from your last edit, and how do you caption the next one for free?",
   overview:
-    "These four editors are free and open source. We saw no watermark on exports from Concat, Kdenlive or Shotcut, or on the first five seconds we exported with FilmCraft’s command-line tool. **For automatic captions**, Concat and Shotcut document a speech model you can download. Kdenlive also needs Python, and the FilmCraft release we checked needs typed or imported captions.",
+    "**Concat looks the most like CapCut.** Both put your clips on the left, the picture in the middle, settings on the right and the timeline along the bottom. Kdenlive lists your clips beside the picture, and Shotcut shows its filters there. FilmCraft shows more panels at once and looks closer to Premiere Pro. **For captions, CapCut and Concat list the words to the right of the picture.** Shotcut and FilmCraft put that list on the left.",
   original: {
     intro:
       "CapCut combines a phone template gallery with automatic captions and editors for desktop and web.",
+    slides: [
+      {
+        src: "/store-preview/guides/capcut/editor-capcut-by-capcut.webp",
+        alt: "CapCut’s desktop editor with a skateboarder in the preview, clips on the left, settings on the right and the timeline below",
+        caption:
+          "CapCut’s desktop editor, with clips on the left, settings on the right and the timeline below. This is CapCut’s own App Store picture.",
+        source:
+          "https://apps.apple.com/us/app/capcut-video-photo-editor/id1500855883?platform=mac",
+        width: 2200,
+        height: 1158,
+      },
+      {
+        src: "/store-preview/guides/capcut/captions-capcut-by-capcut.webp",
+        alt: "CapCut with a caption over a woman talking and the caption list enlarged on the right",
+        caption:
+          "Automatic captions in CapCut, with the words in a list you can edit. This is CapCut’s own App Store picture.",
+        source:
+          "https://apps.apple.com/us/app/capcut-video-photo-editor/id1500855883?platform=mac",
+        width: 2200,
+        height: 1158,
+      },
+    ],
     review: {
       intro:
         "If you start videos on your phone and finish them on a computer, check which templates and caption tools CapCut offers on each.",
