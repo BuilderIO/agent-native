@@ -105,11 +105,12 @@ export const amplitudeAlternatives: AlternativesGuide = {
         "PostHog is an open source toolkit for engineers that puts product analytics, session replay, feature flags and error tracking in one place. Its enterprise features have a separate, proprietary license, and PostHog Cloud includes them.",
       slides: [
         {
-          src: "/store-preview/guides/amplitude/dashboard-posthog.webp",
-          alt: "A PostHog dashboard for a made-up video service, with trends and a funnel.",
+          src: "/store-preview/guides/amplitude/dashboard-demo-posthog.webp",
+          alt: "Part of a PostHog dashboard with demo data: a chart of weekly signups above a funnel from signing up to upgrading.",
           caption:
-            "PostHog fits trends and a funnel on one dashboard. The picture is PostHog’s own, from 2024, and HogFlix is its made-up demo company.",
-          source: "https://posthog.com/docs/product-analytics/dashboards",
+            "PostHog puts trends and funnels on one dashboard. This is part of one, with PostHog’s demo data.",
+          width: 1330,
+          height: 1920,
         },
       ],
       review: {
