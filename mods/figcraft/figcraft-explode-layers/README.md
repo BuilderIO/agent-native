@@ -39,5 +39,5 @@ Glass and background blur keep a snapshot of what was behind them when you opene
 ## Remove
 
 ```bash
-npx an-mod@latest remove figcraft figcraft-explode-layers
+npx an-mod@latest remove figcraft-explode-layers --repo figcraft
 ```
