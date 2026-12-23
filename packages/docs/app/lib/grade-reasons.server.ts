@@ -1317,6 +1317,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "alternatives/notion": {
     AFFiNE: {
+      Compatibility: {
+        sentence:
+          "We couldn’t finish bringing the edited pages back into Notion, so there’s no file grade yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AFFiNE.",
@@ -1324,6 +1329,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     AppFlowy: {
+      Compatibility: {
+        sentence:
+          "We couldn’t finish bringing the edited pages back into Notion, so there’s no file grade yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AppFlowy.",
@@ -2108,6 +2118,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/appflowy": {
     AppFlowy: {
+      Compatibility: {
+        sentence:
+          "We couldn’t finish bringing the edited pages back into Notion, so there’s no file grade yet.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for AppFlowy.",
