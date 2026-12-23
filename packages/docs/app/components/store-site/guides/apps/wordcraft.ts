@@ -67,10 +67,10 @@ export const wordcraft: AppGuide = {
       "We removed Word’s Features grade because we couldn’t confirm enough of the features on our list. Without it, Word has no overall grade either.",
     ],
     [
-      "We changed and saved 28 published Word files with WordCraft 0.21.0’s command-line tool on a Mac. We inspected the contents of the saved files. This check did not include opening them in Word.",
+      "We changed and saved published Word files with WordCraft 0.21.0’s command-line tool on a Mac. We inspected the contents of the saved files. This check did not include opening them in Word.",
     ],
     [
-      "We compared the command-line tool’s PDFs with PDFs the authors made in Word. Of 22 documents, 18 kept their page count. We couldn’t match the fonts for two additional files, one Arabic and one Chinese. Each gained a page. A separate benchmark by the maker of a competing tool ranked ONLYOFFICE’s server edition ahead of an older WordCraft, version 0.19.1.",
+      "To check page breaks separately, we compared the command-line tool’s PDFs with PDFs the authors made in Word. Of 22 documents, 18 kept their page count. We couldn’t match the fonts for two additional files, one Arabic and one Chinese. Each gained a page. A separate benchmark by the maker of a competing tool ranked ONLYOFFICE’s server edition ahead of an older WordCraft, version 0.19.1.",
     ],
   ],
   studies: {},

@@ -408,8 +408,8 @@ export const googleDocs: GuideData = {
     },
     {
       name: "LibreOffice Writer",
-      love: "People praise LibreOffice Writer for **long work**, such as a novel or a dissertation.",
-      miss: "One person reports **lost alignment and mangled styles**. The Mac App Store copy costs $8.99. The download on LibreOffice’s own site is free.",
+      love: "Two people praise LibreOffice Writer for **long work**: one for a novel, one for a whole dissertation. Another **trades files with Word users** and rarely has a problem.",
+      miss: "Several people had trouble **exchanging files with Word**. One says their Word files still look different in LibreOffice. A small family business switched back because its documents came out misaligned. The Mac App Store copy costs $8.99. The download on LibreOffice’s own site is free.",
       quotes: [
         {
           text: "Writing a novel in Writer is a pleasure.",
@@ -422,9 +422,14 @@ export const googleDocs: GuideData = {
           href: "https://news.ycombinator.com/item?id=48342551",
         },
         {
-          text: "works in general, but loses some alignment, magles styles etc.",
-          source: "Hacker News, 2021",
-          href: "https://news.ycombinator.com/item?id=29268403",
+          text: "I can use it and exchange documents with people using Word without problem in the enormous majority of the cases.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50047499",
+        },
+        {
+          text: "…when existing documents showed up visually misaligned, they had to switch back.",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=43493180",
         },
       ],
     },
@@ -452,17 +457,12 @@ export const googleDocs: GuideData = {
     },
     {
       name: "GenOffice Docs",
-      miss: "People have reported **misplaced letterheads and missing pictures** to GenOffice’s makers. The letterhead problem quoted here has since been fixed. The picture problem is fixed for .docx files, but drawings in older .doc files can still go missing.",
+      miss: "One reader saw **headers and footers shift** when converting older .doc files to .docx.",
       quotes: [
         {
-          text: "The same file displays all images properly when opened in Microsoft Word",
+          text: "the conversion frequently breaks the layout (table widths, page setup, fonts, headers/footers drift)",
           source: "GitHub, 2026",
-          href: "https://github.com/genspark-ai/genoffice/issues/2688",
-        },
-        {
-          text: "The body text overlaps the header area and covers the image inside it",
-          source: "GitHub, 2026",
-          href: "https://github.com/genspark-ai/genoffice/issues/2116",
+          href: "https://github.com/genspark-ai/genoffice/issues/2958",
         },
       ],
     },

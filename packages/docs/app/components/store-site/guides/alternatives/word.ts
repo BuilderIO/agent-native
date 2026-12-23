@@ -63,7 +63,7 @@ export const wordAlternatives: AlternativesGuide = {
         },
         {
           kind: "bad",
-          text: "Nonetheless, eventually I transitioned to LibreOffice, as MS Office started to become worse, not better, in its user interface…",
+          text: "…MS Office started to become worse, not better, in its user interface, so LibreOffice Writer became better than MS Word for what I need…",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=50829104",
         },
@@ -264,10 +264,16 @@ export const wordAlternatives: AlternativesGuide = {
             url: "https://news.ycombinator.com/item?id=48342551",
           },
           {
+            kind: "good",
+            text: "I can use it and exchange documents with people using Word without problem in the enormous majority of the cases.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=50047499",
+          },
+          {
             kind: "bad",
-            text: "…works in general, but loses some alignment, magles styles etc.",
-            source: "Hacker News, 2021",
-            url: "https://news.ycombinator.com/item?id=29268403",
+            text: "…when existing documents showed up visually misaligned, they had to switch back.",
+            source: "Hacker News, 2025",
+            url: "https://news.ycombinator.com/item?id=43493180",
           },
           {
             kind: "bad",
@@ -343,9 +349,9 @@ export const wordAlternatives: AlternativesGuide = {
           "**It feels familiar after Word.** You’ll find Home, Insert and Layout along the top, with a sample of each style on the Home tab.",
         ],
         bad: [
-          "**Check captions and comments.** In files saved from ONLYOFFICE’s desktop window, words ran together in some picture captions and two hidden comments lost their links to the page.",
+          "**Check captions and comments.** In files saved from ONLYOFFICE’s desktop window, words ran together in some picture captions and some hidden comments lost their links to the page.",
           "**Mail merge needs an online document.** ONLYOFFICE’s help says you can’t merge a list of names into a letter stored on your computer. Macros written for Word also need rewriting.",
-          "**One person lost days of work.** They moved off it after bugs in how it tracked changes to a file. Keep a backup before you combine several drafts.",
+          "**One team lost days of work.** They moved off it after bugs in how it tracked changes to a file. Keep a backup before you combine several drafts.",
         ],
         quotes: [
           {
@@ -441,9 +447,9 @@ export const wordAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "bad",
-            text: "After updating GenOffice, the application itself is deleted.",
+            text: "MathType equations appear blank when I open Word documents in GenOffice, although they display correctly in Microsoft Word.",
             source: "GitHub, 2026",
-            url: "https://github.com/genspark-ai/genoffice/issues/3324",
+            url: "https://github.com/genspark-ai/genoffice/issues/2316",
           },
         ],
         questions: [

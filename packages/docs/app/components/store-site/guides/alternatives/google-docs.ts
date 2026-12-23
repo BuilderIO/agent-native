@@ -50,7 +50,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
       intro:
         "Google Docs puts a blank page in a browser tab. Share a link and your co-author’s cursor appears beside yours. Google saves each change, so you can pick up the same draft on another computer.",
       good: [
-        "**Everyone edits the same copy.** One writer described reviewing a book with an editor in Google Docs, then exporting it for layout.",
+        "**Everyone edits the same copy.** One person described how a writer and editor reviewed a book in Google Docs before it was exported for layout.",
         "**You can undo a whole afternoon.** Google’s version history lets you bring back Monday’s draft if someone deletes a section on Tuesday.",
         "**Your work isn’t tied to one computer.** Sign in on a borrowed laptop or your phone and the document is there, as you left it.",
       ],
@@ -271,10 +271,16 @@ export const googleDocsAlternatives: AlternativesGuide = {
             url: "https://news.ycombinator.com/item?id=48342551",
           },
           {
+            kind: "good",
+            text: "I can use it and exchange documents with people using Word without problem in the enormous majority of the cases.",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=50047499",
+          },
+          {
             kind: "bad",
-            text: "…works in general, but loses some alignment, magles styles etc.",
-            source: "Hacker News, 2021",
-            url: "https://news.ycombinator.com/item?id=29268403",
+            text: "…when existing documents showed up visually misaligned, they had to switch back.",
+            source: "Hacker News, 2025",
+            url: "https://news.ycombinator.com/item?id=43493180",
           },
           {
             kind: "bad",
@@ -351,8 +357,8 @@ export const googleDocsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Sharing isn’t one click any more.** Everyone needs access to the same cloud service, or somebody has to look after a server. In Docs, you’d send a link.",
-          "**Check captions and comments.** In files saved from ONLYOFFICE’s desktop window, words ran together in some picture captions and two hidden comments lost their links to the page.",
-          "**One person lost days of work.** They moved off it after bugs in how it tracked changes to a file. Keep a backup before you combine several drafts.",
+          "**Check captions and comments.** In files saved from ONLYOFFICE’s desktop window, words ran together in some picture captions and some hidden comments lost their links to the page.",
+          "**One team lost days of work.** They moved off it after bugs in how it tracked changes to a file. Keep a backup before you combine several drafts.",
         ],
         quotes: [
           {
@@ -448,9 +454,9 @@ export const googleDocsAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "bad",
-            text: "After updating GenOffice, the application itself is deleted.",
+            text: "MathType equations appear blank when I open Word documents in GenOffice, although they display correctly in Microsoft Word.",
             source: "GitHub, 2026",
-            url: "https://github.com/genspark-ai/genoffice/issues/3324",
+            url: "https://github.com/genspark-ai/genoffice/issues/2316",
           },
         ],
         questions: [

@@ -375,8 +375,8 @@ export const word: GuideData = {
     },
     {
       name: "LibreOffice Writer",
-      love: "People praise LibreOffice Writer for **long work**, such as a novel or a dissertation.",
-      miss: "One person reports **lost alignment and mangled styles**. The Mac App Store copy costs $8.99. The download on LibreOffice’s own site is free.",
+      love: "Two people praise LibreOffice Writer for **long work**: one for a novel, one for a whole dissertation. Another **trades files with Word users** and rarely has a problem.",
+      miss: "Several people had trouble **exchanging files with Word**. One says their Word files still look different in LibreOffice. A small family business switched back because its documents came out misaligned. The Mac App Store copy costs $8.99. The download on LibreOffice’s own site is free.",
       quotes: [
         {
           text: "Writing a novel in Writer is a pleasure.",
@@ -389,9 +389,14 @@ export const word: GuideData = {
           href: "https://news.ycombinator.com/item?id=48342551",
         },
         {
-          text: "works in general, but loses some alignment, magles styles etc.",
-          source: "Hacker News, 2021",
-          href: "https://news.ycombinator.com/item?id=29268403",
+          text: "I can use it and exchange documents with people using Word without problem in the enormous majority of the cases.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50047499",
+        },
+        {
+          text: "…when existing documents showed up visually misaligned, they had to switch back.",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=43493180",
         },
       ],
     },
@@ -419,17 +424,12 @@ export const word: GuideData = {
     },
     {
       name: "GenOffice Docs",
-      miss: "People have reported **misplaced letterheads and missing pictures** to GenOffice’s makers. The letterhead problem quoted here has since been fixed. The picture problem is fixed for .docx files, but drawings in older .doc files can still go missing.",
+      miss: "One reader saw **headers and footers shift** when converting older .doc files to .docx.",
       quotes: [
         {
-          text: "The same file displays all images properly when opened in Microsoft Word",
+          text: "the conversion frequently breaks the layout (table widths, page setup, fonts, headers/footers drift)",
           source: "GitHub, 2026",
-          href: "https://github.com/genspark-ai/genoffice/issues/2688",
-        },
-        {
-          text: "The body text overlaps the header area and covers the image inside it",
-          source: "GitHub, 2026",
-          href: "https://github.com/genspark-ai/genoffice/issues/2116",
+          href: "https://github.com/genspark-ai/genoffice/issues/2958",
         },
       ],
     },
@@ -443,7 +443,7 @@ export const word: GuideData = {
     ],
     [
       "Will my tracked changes survive?",
-      "**We found existing tracked changes in all four apps’ saved copies.** We also made a new edit in a file with tracking on. WordCraft, LibreOffice Writer and ONLYOFFICE saved it as a tracked change, but GenOffice Docs’ command-line tool saved it as plain text. We haven’t reopened the copies in Word. Send one test file to your colleague before you rely on it.",
+      "**We found existing tracked changes in all four apps’ saved copies.** We also made a new edit in a file with tracking on. WordCraft, LibreOffice Writer and ONLYOFFICE saved it as a tracked change, but GenOffice Docs’ command-line tool saved it as plain text. We haven’t finished checking how the edited copies look in Word. Send one test file to your colleague before you rely on it.",
       "Tracked changes in ONLYOFFICE",
       "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/review",
     ],
@@ -473,7 +473,7 @@ export const word: GuideData = {
     ],
   ],
   method:
-    "We removed Word’s Features grade because we couldn’t confirm enough of the features on our list. Without it, Word has no overall grade either.\n\nTo compare line and page breaks, we tried 22 published Word files with each of the four alternatives’ command-line tools. For WordCraft that was version 0.21.0’s command-line tool on a Mac. The Store installs the web edition, which we haven’t put through these checks. GenOffice Docs finished 21, and the others finished all 22. We compared the pages with PDFs their authors made in Word. WordCraft and ONLYOFFICE kept the page count in 18 of 22 files, GenOffice Docs in 18 of the 21 it finished and LibreOffice Writer in 15 of 22. We left out an Arabic and a Chinese file because we couldn’t match their fonts. A separate benchmark ranked ONLYOFFICE’s server edition first and an older WordCraft, 0.19.1, second among these four.\n\nFor editing and saving, we used ONLYOFFICE’s own window, a script that ran LibreOffice Writer without opening a window, and the command-line tools for WordCraft and GenOffice Docs. In two documents ONLYOFFICE kept a hidden comment but lost its link to the page, and in another it dropped spaces from picture captions. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs.\n\nLibreOffice Writer’s user feedback grade went from a C to a D after we read the reports again. We added three that were negative, removed one that was also negative and judged two others less favorably. The score fell from about 51 to about 46, and a C needs 50. The change comes from our count, not from a new version of Writer.",
+    "We removed Word’s Features grade because we couldn’t confirm enough of the features on our list. Without it, Word has no overall grade either.\n\nTo compare line and page breaks, we tried 22 published Word files with each of the four alternatives’ command-line tools. For WordCraft that was version 0.21.0’s command-line tool on a Mac. The Store installs the web edition, which we haven’t put through these checks. GenOffice Docs finished 21, and the others finished all 22. We compared the pages with PDFs their authors made in Word. WordCraft and ONLYOFFICE kept the page count in 18 of 22 files, GenOffice Docs in 18 of the 21 it finished and LibreOffice Writer in 15 of 22. We left out an Arabic and a Chinese file because we couldn’t match their fonts. A separate benchmark ranked ONLYOFFICE’s server edition first and an older WordCraft, 0.19.1, second among these four.\n\nFor editing and saving, we used ONLYOFFICE’s own window, a script that ran LibreOffice Writer without opening a window, and the command-line tools for WordCraft and GenOffice Docs. ONLYOFFICE sometimes dropped spaces from picture captions or lost the link between a hidden comment and the page. For the Compatibility grade, we still need to compare the edited copies in each app and in Word. We haven’t tried writing together in ONLYOFFICE or the AI assistant in GenOffice Docs.\n\nLibreOffice Writer’s user feedback grade went from a C to a D after we read the reports again. We added three that were negative, removed one that was also negative and judged two others less favorably. The score fell from about 51 to about 46, and a C needs 50. The change comes from our count, not from a new version of Writer.",
   takeaway:
     "**For documents of your own, start with LibreOffice Writer.** For a familiar layout, try WordCraft and ONLYOFFICE side by side. **Stay with Word if other people edit your documents every day**, if you depend on macros, or if a page number in the wrong place has consequences.",
 };

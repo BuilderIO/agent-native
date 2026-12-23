@@ -2069,7 +2069,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     "GenOffice Docs": {
       Compatibility: {
         sentence:
-          "We haven’t reopened edited documents from this app in Word yet to check whether text and layout stay intact.",
+          "We haven’t finished comparing how these documents look in GenOffice and in Word.",
         status: "Not tested",
       },
       Development: {
@@ -2124,7 +2124,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     "ONLYOFFICE Document Editor": {
       Compatibility: {
         sentence:
-          "We haven’t reopened edited documents from this app in Word yet to check whether text and layout stay intact.",
+          "We haven’t finished comparing how these documents look in ONLYOFFICE and in Word.",
         status: "Not tested",
       },
       Performance: {
@@ -2141,7 +2141,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     WordCraft: {
       Compatibility: {
         sentence:
-          "We haven’t reopened edited documents from this app in Word yet to check whether text and layout stay intact.",
+          "We haven’t finished comparing how these documents look in WordCraft and in Word.",
         status: "Not tested",
       },
       Development: {
@@ -3238,7 +3238,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     "ONLYOFFICE Document Editor": {
       Compatibility: {
         sentence:
-          "We haven’t reopened edited documents from this app in Word yet to check whether text and layout stay intact.",
+          "We haven’t finished comparing how these documents look in ONLYOFFICE and in Word.",
         status: "Not tested",
       },
       Performance: {
@@ -3858,7 +3858,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
     WordCraft: {
       Compatibility: {
         sentence:
-          "We haven’t reopened edited documents from this app in Word yet to check whether text and layout stay intact.",
+          "We haven’t finished comparing how these documents look in WordCraft and in Word.",
         status: "Not tested",
       },
       Development: {
