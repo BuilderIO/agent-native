@@ -14,7 +14,7 @@ export const clips: AppGuide = {
     "Agent-Native Clips suits people who’ve hit Loom’s 25-video limit or only pay Loom to trim. **You connect storage for your videos yourself.**",
   verdict: {
     intro:
-      "Agent-Native Clips records your screen, lets you tidy the result and gives you a link to send. **It’s worth a look if you’ve hit Loom’s limit of 25 videos, or you only pay Loom so you can trim them.** It’s still in beta, and you have to set up storage. We recorded a screen in a browser, trimmed it, hid part of the picture and opened the sharing options. The rest of what we say comes from its public documentation, its code and bug reports. We make Clips, so weigh our opinion with that in mind.",
+      "Agent-Native Clips records your screen, lets you tidy the result and gives you a link to send. **It’s worth a look if you’ve hit Loom’s limit of 25 videos, or you only pay Loom so you can trim them.** It’s still in beta, and you have to set up storage. We recorded a screen in a browser, trimmed it, hid part of the picture and opened the sharing options. The rest of what we say comes from its public documentation and code. We make Clips, so weigh our opinion with that in mind.",
     good: [
       "**A bad cut isn’t permanent.** We cut both ends off a recording, then brought one back.",
       "**It warns you about a half-hidden secret.** Cover something private, and a line under the video says everything still shows until you make the cover permanent.",
@@ -23,7 +23,7 @@ export const clips: AppGuide = {
     bad: [
       "**New recordings start out public, unless you or an admin choose otherwise.** Anyone with the link can watch until you change that, and the web recorder tries to copy the link for you when you finish. Check who can see a video before you paste it anywhere.",
       "**Hiding details took us several tries.** Making the cover permanent failed twice on one recording and worked on another. Leave yourself time, and watch the finished video before you send it.",
-      "**Test joining and downloading before you switch.** One person couldn’t join a 12-minute video to a 3-minute one, and that report was still open on December 22, 2026. Our own short edited video was still being prepared for download when we stopped waiting, though that may have been our test browser.",
+      "**Test downloading before you switch.** Our own short edited video was still being prepared for download when we stopped waiting, though that may have been our test browser.",
     ],
   },
   window: {

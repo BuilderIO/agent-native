@@ -49,12 +49,9 @@ export const loom: GuideData = {
       {
         id: "join",
         name: "Join videos together",
-        values: ["partial", "partial"],
-        note: "Loom needs its Business plan. Agent-Native Clips can join videos, but there’s an open report of it failing with longer ones.",
-        sources: [
-          "https://www.loom.com/pricing",
-          "https://github.com/BuilderIO/agent-native/issues/11178",
-        ],
+        values: ["partial", "unknown"],
+        note: "Loom needs its Business plan. We haven’t tried this in Agent-Native Clips.",
+        sources: ["https://www.loom.com/pricing", ""],
       },
       {
         id: "hide",
