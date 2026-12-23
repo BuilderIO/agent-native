@@ -188,3 +188,10 @@ The installed handoff helpers ran in disposable profiles with a sample Zed
 selection and fictional route logs. Agent-Native’s Ghostty terminal rendered
 the shell output, including the generated task label, keybindings and saved
 fields inspected with jq. Neither example contacted an assistant.
+
+PhotoCraft · History wipe
+Recorded in PhotoCraft 0.24.6 with the History wipe mod. The preview and
+poster show the same fictional Riptide film festival design. The surfing
+photograph by Jess Loiterton is used under the Pexels License.
+https://www.pexels.com/photo/man-creating-waves-wile-surfi-5232570/
+https://www.pexels.com/license/
