@@ -653,11 +653,6 @@ async function checkExplodeLayers(bin) {
         (err?.message ? String(err.message) : String(err));
       writeFileSync(join(out, "explode-drag-error.txt"), details + "\n");
       console.error("Real mouse drag failed:\n" + details);
-      try {
-        run("screencapture", "-x", join(out, "explode-drag-blocked.png"));
-      } catch {
-        // Best-effort full-screen capture for diagnostics.
-      }
       throw err;
     }
     await delay(1000);
