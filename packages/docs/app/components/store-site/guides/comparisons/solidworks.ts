@@ -232,7 +232,7 @@ export const solidworks: GuideData = {
     ],
   },
   gridIntro:
-    "**The biggest differences come after you draw a part.** SolidCraft’s web version can save it for a 3D printer. FreeCAD on Linux can also plan cuts for a mill. If the next person needs your original SOLIDWORKS sketches or mates, a STEP export won’t carry them.",
+    "**The biggest differences come after you draw a part.** SolidCraft’s web version can save it for a 3D printer. FreeCAD on Linux can also plan cuts for a mill. If the next person needs your original SOLIDWORKS sketches or mates, a STEP export won’t carry them. We graded SOLIDWORKS on its Standard plan, so product renders, which need a higher plan, count as unavailable.",
   feedback: [
     {
       name: "SOLIDWORKS",
