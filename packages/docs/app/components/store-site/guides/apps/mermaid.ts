@@ -75,6 +75,21 @@ export const mermaid: AppGuide = {
   feedback:
     "Mermaid Live Editor’s user feedback isn’t graded yet. We leave out posts about Mermaid, the language it uses. We haven’t used Lucidchart ourselves, so what we say about it comes from its own pages and the people who use it. Some other grades are missing too, so both overall scores say “so far”.",
   original: "lucidchart",
+  method: [
+    [
+      "What we say about moving a Lucidchart diagram to Mermaid comes from Lucid’s own pages. One lists ",
+      {
+        text: "the plans that can connect an AI assistant",
+        href: "https://help.lucid.co/hc/en-us/articles/42578801807508-Integrate-Lucid-with-AI-tools-using-the-Lucid-MCP-server",
+      },
+      ". Another, from November 2026, says ",
+      {
+        text: "Lucid doesn’t currently export to Mermaid",
+        href: "https://community.lucid.co/ideas/how-would-you-want-to-export-lucid-diagrams-as-text-mermaid-json-and-more-14264",
+      },
+      ".",
+    ],
+  ],
   stories: [
     {
       kind: "story",
