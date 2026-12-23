@@ -1,7 +1,6 @@
 import { getDbExec } from "@agent-native/core/db";
+import { runWithRequestContext } from "@agent-native/core/server";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-
-import { runAsPersonalUser } from "../server/test-support/personal-user.js";
 
 const beforeCompare = vi.hoisted(() => ({
   run: undefined as (() => Promise<void>) | undefined,
@@ -58,7 +57,7 @@ const ctxFor = (userEmail: string) => ({
   userEmail,
 });
 const as = <T>(userEmail: string, run: () => Promise<T>) =>
-  runAsPersonalUser(userEmail, run);
+  runWithRequestContext({ userEmail, orgScope: "personal" }, run);
 
 async function createPage(commenters: readonly string[] = []) {
   const id = `mirror-lock-page-${crypto.randomUUID()}`;
