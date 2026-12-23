@@ -2585,7 +2585,7 @@ const reports: Partial<Record<string, Report>> = {
       method:
         "December 20, 2026 · Shared M4 Max · Chromium 159. We alternated which editor went first across six pairs. Import included file selection and each editor’s confirmation step. We then pasted the same expanded DBML. Timers ended after the expected diagram appeared plus two animation frames. The earlier December 19 tasks used different inputs and are shown separately.",
       scope:
-        "We ran six pairs in the hosted web editors on the same Mac. Import includes validation and confirmation. Both drew the expanded schema in about 0.56 seconds. We checked the diagram every 10 milliseconds, and the difference was smaller than that. We didn’t time the installed Store package. Speed isn’t graded yet, because we grade it on at least three jobs and timed two.",
+        "We ran six pairs in the hosted web editors on the same Mac. Import includes validation and confirmation. Both drew the expanded schema in about 0.56 seconds. We checked the diagram every 10 milliseconds, and the difference was smaller than that. We didn’t time the installed Store package. Speed isn’t graded, because a grade takes at least three jobs and we timed two.",
       source: "db/README.md#matched-schema-workflows",
       runs: [
         {
@@ -5956,7 +5956,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "We used an uncompressed 4096 × 3072 PSD with eight full-size raster layers. One opaque layer hides the others. Compositor listed all eight by name. We verified every exported PNG against the original composite. The file tests throughput on simple artwork, with no editable type or effects.",
       method:
-        "December 22, 2026 · M4 Max, 48 GB, macOS 27.2. Open ran from Return to two matching canvas captures with each app already running. PhotoCraft 0.24.6 went first at 33.3% zoom, then Photoshop 28.1.0 at 50% and Compositor 1.9.5 at 56.9%. For PNG we timed the last confirmation through the last file change, using Quick Export in Photoshop, Save As in PhotoCraft and Export in Compositor, in that order. Preparation before Save and compression settings can differ. Warm caches, fixed order, different zoom levels and scratch space warnings in the first two editors limit the comparison. We also timed saving and blur, but not in Compositor. Some times also varied by more than 15% from run to run, so we haven’t graded speed yet.",
+        "December 22, 2026 · M4 Max, 48 GB, macOS 27.2. Open ran from Return to two matching canvas captures with each app already running. PhotoCraft 0.24.6 went first at 33.3% zoom, then Photoshop 28.1.0 at 50% and Compositor 1.9.5 at 56.9%. For PNG we timed the last confirmation through the last file change, using Quick Export in Photoshop, Save As in PhotoCraft and Export in Compositor, in that order. Preparation before Save and compression settings can differ. Warm caches, fixed order, different zoom levels and scratch space warnings in the first two editors limit the comparison. We also timed saving and blur, but not in Compositor. Some times also varied by more than 15% from run to run, so we haven’t graded speed.",
       source: "visual/large-psd.md",
       runs: [
         {

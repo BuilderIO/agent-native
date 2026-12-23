@@ -145,7 +145,10 @@ function overallGrade(
     compares: boolean;
     /** One of our own apps. */
     own?: boolean;
-    /** Its file test has started and could still move its score a long way. */
+    /**
+     * Its file test has started and could still move its score a long way. The
+     * wait ends when its Compatibility grade is in.
+     */
     testing?: boolean;
   },
 ) {
@@ -332,7 +335,8 @@ export function originalValues(
     name: scores?.name,
     original: true,
     overall: result.score,
-    pending: pendingFor(result),
+    // A product nobody can get any more isn’t waiting for grades.
+    pending: gone ? undefined : pendingFor(result),
     cells: [
       { value: values[0], gone },
       { value: files, applies: scores?.compares ?? true, standard },
@@ -400,9 +404,9 @@ export function weightsText(left = notCounted) {
     capital(listed(counted)).replace(" for ", " count for ") + ".",
     notCountedText(benchmarkFields, left),
     left.includes("Performance")
-      ? "We’re still testing speed, and we’ll count it once enough apps have a grade."
+      ? "We’re still testing speed, and too few apps have a grade to count it."
       : undefined,
-    `An app gets a score once it has a features grade, and a letter once it has a grade in ${everyCategory(left)}. Until then its score says “so far”. A score of 90 earns an A, 75 a B and 50 a C.`,
+    `An app needs a features grade to get a score, and a grade in ${everyCategory(left)} to get a letter. Until then its score says “so far”. We hold back the score of an app we make until every grade is in, and of an app whose file test could still change it a lot. A score of 90 earns an A, 75 a B and 50 a C.`,
   ]
     .filter(Boolean)
     .join(" ");
@@ -517,12 +521,14 @@ export function feedbackNote(products: ProductGrades[]) {
 
 /** These columns stay while they’re empty. Every app is due both grades. */
 const alwaysShown = ["Features", "Development"];
+/** The original’s own grade is enough to show these. */
+const withOriginal = ["Overall", "User feedback"];
 
 /** Says why the apps without a score have none, one sentence per reason. */
 function heldBack(products: ProductGrades[]) {
   return (["features", "testing", "own"] as const).flatMap((reason) => {
-    const names = products.flatMap(({ name, pending, cells }) =>
-      name && pending?.hold === reason && !cells.at(0)?.gone ? [name] : [],
+    const names = products.flatMap(({ name, pending }) =>
+      name && pending?.hold === reason ? [name] : [],
     );
     return names.length ? [holdNotes[reason](names)] : [];
   });
@@ -530,42 +536,49 @@ function heldBack(products: ProductGrades[]) {
 
 /**
  * Which grades a page shows. Overall comes with the first app that has a score,
- * the original included. Any other column comes with the first alternative that
- * has a grade in it. There the original’s own grade isn’t enough, because
- * there’s nothing to compare it with.
+ * the original included, and so does User feedback. Any other column comes with
+ * the first alternative that has a grade in it. There the original’s own grade
+ * isn’t enough, because there’s nothing to compare it with. The note names it
+ * instead, since it can still count toward the original’s Overall.
  */
 export function gradeCoverage(products: ProductGrades[], left = notCounted) {
+  const lead = products.find(({ original }) => original)?.name;
   const columns = gradeColumns.map((label, i) => {
     const items = products.map((product) => ({
       ...everyGrade(product)[i],
       original: product.original,
     }));
     const graded = items.some(
-      ({ value, original }) => value != null && (!original || i === 0),
+      ({ value, original }) =>
+        value != null && (!original || withOriginal.includes(label)),
     );
     const applies = items.some((item) => item.applies !== false);
     const shown = applies && (graded || alwaysShown.includes(label));
+    const some = items.some(({ value }) => value != null);
     return {
       label,
       shown,
+      leadOnly: Boolean(lead) && some,
       // A column on show with the original’s grade in it isn’t ungraded.
-      ungraded:
-        i > 0 &&
-        applies &&
-        !graded &&
-        !(shown && items.some(({ value }) => value != null)),
+      ungraded: i > 0 && applies && !graded && !(shown && some),
     };
   });
   const reports = feedbackNote(products);
-  const names = columns
-    .filter(
-      ({ ungraded, label }) =>
-        ungraded && !(reports && label === "User feedback"),
-    )
-    .map(({ label }) => label);
+  const missing = columns.filter(
+    ({ ungraded, label }) =>
+      ungraded && !(reports && label === "User feedback"),
+  );
+  const names = (leadOnly: boolean) =>
+    missing.flatMap((column) =>
+      column.leadOnly === leadOnly ? [column.label] : [],
+    );
+  const [nobody, alone] = [names(false), names(true)];
   const shown = columns.map((column) => column.shown);
   const notes = [
-    names.length ? waitingFor(names) : undefined,
+    nobody.length ? waitingFor(nobody) : undefined,
+    alone.length
+      ? `Only ${lead} has ${alone.length > 1 ? "" : "a "}${listed(lower(alone))} ${alone.length > 1 ? "grades" : "grade"}.`
+      : undefined,
     reports,
     shown[0]
       ? notCountedText(

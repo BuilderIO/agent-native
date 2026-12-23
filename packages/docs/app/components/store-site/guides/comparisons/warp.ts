@@ -51,7 +51,10 @@ export const warp: GuideData = {
         name: "Get a command from plain English",
         values: ["verified", "mod"],
         note: "Ghostty gets this from the Suggest commands mod, on Mac only.",
-        sources: ["https://docs.warp.dev/", ""],
+        sources: [
+          "https://docs.warp.dev/",
+          "https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal",
+        ],
         mod: "Suggest commands",
       },
       {

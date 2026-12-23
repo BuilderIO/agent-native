@@ -24,7 +24,11 @@ export const googleChrome: GuideData = {
         name: "Google Account passwords, bookmarks and tabs",
         values: ["verified", "missing", "missing"],
         note: "Brave: Move passwords by hand. Zen: Move passwords by hand.",
-        sources: ["https://support.google.com/chrome/answer/165139", "", ""],
+        sources: [
+          "https://support.google.com/chrome/answer/165139",
+          "",
+          "https://docs.zen-browser.app/faq",
+        ],
         tested: [1],
       },
       {

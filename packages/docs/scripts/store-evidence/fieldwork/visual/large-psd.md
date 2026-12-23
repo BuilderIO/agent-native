@@ -4,7 +4,7 @@ We tested Photoshop 2027 28.1.0, [Compositor 1.9.5 build 91](https://github.com/
 
 The test measures how long an open editor takes to display a selected file. We ran PhotoCraft first, then Photoshop, then Compositor. The file cache was warm. PhotoCraft and Photoshop reported low scratch space. Each fit the picture to its own workspace, at 33.3% in PhotoCraft, 50% in Photoshop and 56.9% in Compositor. These conditions limit what the results tell us about other projects.
 
-We don’t grade speed from these runs. The editors ran in a fixed order, and some tasks varied by more than 15% between the fastest and slowest run without the five runs that calls for. We’ll replace them with rounds in which the editors take turns. Launch includes the Photoshop alert, and saving and blur cover only two editors, so those tasks appear separately.
+We don’t grade speed from these runs. The editors ran in a fixed order, and some tasks varied by more than 15% between the fastest and slowest run without the five runs that calls for. A fair grade needs rounds in which the editors take turns. Launch includes the Photoshop alert, and saving and blur cover only two editors, so those tasks appear separately.
 
 | App        | Warm opens in milliseconds         | Median in milliseconds |
 | ---------- | ---------------------------------- | ---------------------: |

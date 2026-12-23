@@ -65,7 +65,7 @@ export const rustyfiles: AppGuide = {
   takeaway:
     "Add it if you sort photos, deliver projects or keep opening ZIPs to find one file. **The more files you handle, the more two panes help.**\n\nWait if you’d hand it files you can’t replace. Let it leave beta first.\n\nStay with Finder if your day runs on iCloud, or your Mac runs anything older than macOS 26.",
   feedback:
-    "Only RustyFiles’ features are graded so far. It’s too new for a development grade, and speed isn’t graded yet.",
+    "Only RustyFiles’ features are graded so far. It’s too new for a development grade, and speed isn’t graded.",
   original: "finder",
   studies: {},
   method: [

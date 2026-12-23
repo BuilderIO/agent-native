@@ -65,6 +65,7 @@ const copy = {
   weight: "{{n}}% of the grade",
   soFar: "How {{app}}’s score adds up so far",
   weightSoFar: "{{n}}% of the score",
+  gone: "{{app}} is no longer available, so it has no overall score.",
   method: "How we grade",
 };
 const go: Partial<Record<string, string>> = {
@@ -519,7 +520,8 @@ function OverallPanel({
   const reason = pending && (
     <p className={line}>{pendingText(pending, product.name)}</p>
   );
-  if (overall === null) return reason;
+  if (overall === null)
+    return reason ?? <p className={line}>{about(copy.gone, product)}</p>;
   const counted = grades.filter(({ label }) => weightOf[label] !== undefined);
   const weights = counted.map(({ label, value }) =>
     value === null ? 0 : (weightOf[label] ?? 0),
@@ -693,8 +695,12 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
   const since = item && newSince(item);
   // The table at the top of the page says what isn't graded yet.
   const { shown } = gradeCoverage(props.products);
-  const graded = gradePanels(props).filter(
-    ({ label, value }) => value !== null && shown[gradeColumns.indexOf(label)],
+  // Enough reports for a bar are worth reading before there’s a grade.
+  const bar = props.reports && feedbackSummary(props.reports).counts;
+  const graded = gradePanels(props).filter(({ label, value }) =>
+    value === null
+      ? label === "User feedback" && bar
+      : shown[gradeColumns.indexOf(label)],
   );
   if (!graded.length && !since) return null;
   return (
@@ -712,7 +718,15 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
               {label}
             </span>
             <span className="mt-0.5 flex min-h-7 items-center">
-              <Grade value={value} standard={Boolean(standard)} soFar={soFar} />
+              {value === null ? (
+                <span className="text-sm">{notGraded}</span>
+              ) : (
+                <Grade
+                  value={value}
+                  standard={Boolean(standard)}
+                  soFar={soFar}
+                />
+              )}
             </span>
           </GradeLink>
         ))}

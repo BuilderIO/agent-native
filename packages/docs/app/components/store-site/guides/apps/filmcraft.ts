@@ -103,13 +103,13 @@ export const filmcraft: AppGuide = {
   body: "**The project bin, source monitor and program monitor are where a Premiere editor would look for them.** Switch to Color and the scopes sit beside the shot. For a phone video, the Vertical workspace gives the tall picture more room.",
   result:
     "In the standalone Mac app, our corrected caption appeared in both MP4 and MOV when we burned it in. In the stock browser version, MOV worked but the MP4 export wouldn’t start. Our Mac clip was silent, so check sound separately.",
-  snag: "We built the pictured FilmCraft edits with its command-line tool, then opened them in the Mac app. We edited a caption by hand in a separate project. We haven’t cut a full film by hand or tested recovery after a crash.",
+  snag: "We haven’t cut a full film by hand in FilmCraft or tested how it recovers after a crash, so start with a short project and keep copies.",
   comparison: "Features",
   tradeoff:
     "FilmCraft’s documentation covers multicam editing, nested sequences and mixing. **Bring your own captions and check your plug-ins.** The makers say version 0.21.1 can’t transcribe speech or load VST3, Audio Units or OpenFX plug-ins.",
   compatibility: {
     heading: "Can I bring my Premiere Pro projects with me?",
-    body: "**Keep Premiere available until you’ve checked the new edit.** FilmCraft 0.21.1 lists Final Cut Pro 7 XML, AAF and OpenTimelineIO for moving a sequence. It can’t open a Premiere project directly. We haven’t tried a sequence exported from Premiere or sent one back. The makers describe partial project import in later test builds, which we haven’t tried.\n\n**Keep a copy of your titles.** We used FilmCraft’s command-line tool to export and reopen one edit in FilmCraft. Final Cut Pro 7 XML kept the cuts, dissolves, speed change, zoom, music level and basic color adjustments but dropped the title. AAF also dropped the speed change, zoom and color adjustments.\n\n**Check transitions against a reference movie.** When FilmCraft’s command-line tool opened a Kdenlive OpenTimelineIO export, it linked the footage and music and treated three unrecognized transitions as crossfades. The titles were missing, and the color adjustments had already disappeared on export from Kdenlive.",
+    body: "**Keep Premiere available until you’ve checked the new edit.** FilmCraft 0.21.1 lists Final Cut Pro 7 XML, AAF and OpenTimelineIO for moving a sequence. It can’t open a Premiere project directly. We haven’t tried a sequence exported from Premiere or sent one back. The makers describe partial project import in later test builds, which we haven’t tried.\n\n**Keep a copy of your titles.** You may lose them when you export an edit from FilmCraft as Final Cut Pro 7 XML or AAF, even if you reopen it in FilmCraft. With one edit, Final Cut Pro 7 XML kept the cuts, dissolves, speed change, zoom, music level and basic color adjustments but dropped the title. AAF also dropped the speed change, zoom and color adjustments.\n\n**Check transitions against a reference movie.** Move a project from Kdenlive to FilmCraft and some transitions may turn into crossfades. In one short film, that happened to three of them. The footage and music came through, but the titles were missing, and Kdenlive had already left out the color adjustments.",
     evidence: {
       label: "FilmCraft’s timeline formats",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216-L224",
@@ -161,7 +161,7 @@ export const filmcraft: AppGuide = {
       kind: "images",
       id: "vertical",
       heading: "Can FilmCraft make vertical videos for TikTok and Reels?",
-      body: "**The Vertical workspace gives the picture a tall panel of its own.** You can see whether the title still fits on a phone screen. **Filling a 9:16 frame with 16:9 footage crops away about two thirds of the width.** We used FilmCraft’s command-line tool to enlarge and reposition the aurora footage. Its makers describe Auto Reframe as approximate, so check the subject stays in view.",
+      body: "**The Vertical workspace gives the picture a tall panel of its own.** You can see whether the title still fits on a phone screen. **Filling a 9:16 frame with 16:9 footage crops away about two thirds of the width.** In the picture, the aurora footage has been enlarged and moved to fill the frame. FilmCraft’s makers describe Auto Reframe as approximate, so check the subject stays in view.",
       images: [
         {
           label: "FilmCraft",
@@ -192,7 +192,7 @@ export const filmcraft: AppGuide = {
   },
   method: [
     [
-      "We edited a caption in the standalone FilmCraft 0.21.1 Mac app and checked the silent MP4 and MOV exports. We also tried the browser version separately. The pictured FilmCraft projects were built with its command-line tool and opened on a Mac. We used the same tool for timeline exchange. We checked the other FilmCraft features in its workspaces and versioned documentation. In Premiere Pro 27.0.1 we tried captions, SRT files, color controls, keyframes, a mask on one frame and timeline import. We checked its other controls in menus and documentation.",
+      "In a separate project, we edited a caption by hand in the standalone FilmCraft 0.21.1 Mac app and checked the silent MP4 and MOV exports. We also tried the browser version separately. We built the pictured projects with FilmCraft’s command-line tool and opened them in the Mac app. We used that tool to enlarge and reposition the aurora footage. It also opened one short film exported from Kdenlive as OpenTimelineIO and treated three unrecognized transitions as crossfades. Separately, we used it to export one FilmCraft edit as Final Cut Pro 7 XML and AAF and reopen both files. We checked the other FilmCraft features in its workspaces and versioned documentation. In Premiere Pro 27.0.1 we tried captions, SRT files, color controls, keyframes, a mask on one frame and timeline import. We checked its other controls in menus and documentation.",
     ],
     [
       "Premiere sets the standard for its own project format. So its A isn’t something we measured. We haven’t moved a Premiere sequence to FilmCraft and back or timed the two editors on the same tasks. Development measures the share of full months with a public release since launch, up to the last 12. FilmCraft’s only full month was November 2026. We couldn’t verify enough months for Premiere.",
