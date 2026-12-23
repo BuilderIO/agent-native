@@ -299,6 +299,24 @@ async function pick(p,button,text,chosen){
     await wait(900);
   },45000);
 }
+// Our look keeps the agent picker behind this menu entry. A menu ignores a click in its first 100 ms, so wait a
+// moment, and click again only while the controls are still closed.
+async function showControls(p){
+  const open=()=>p.locator(editorPanel+' .chat-viewpane-container.show-session-controls').count();
+  const entry=p.locator('.monaco-menu .action-label:visible').filter({hasText:/Toggle Session Controls/i}).first();
+  await until(async()=>{
+    if(await open())return true;
+    try{
+      await p.locator(editorPanel+' > .composite.title .codicon-toolbar-more').first().click({timeout:3000});
+      await entry.waitFor({timeout:1500});
+      await wait(300);
+      await entry.click({timeout:1500});
+      await until(open,2000);
+      return true;
+    }catch{}
+    await p.keyboard.press('Escape');
+  },20000);
+}
 async function choose(p,s,agents) {
   stage='OPEN_CHAT';
   if(!agents){
@@ -331,10 +349,7 @@ async function choose(p,s,agents) {
   stage='TARGET';
   const picker=p.locator(agents?'.sessions-chat-session-type-picker:visible':editorPanel+' .chat-session-target-picker-item:visible').first();
   if(!agents&&!await picker.isVisible())await picker.waitFor({timeout:3000}).catch(()=>{});
-  if(!agents&&!await picker.isVisible()&&await p.locator('.monaco-workbench.skin').count()){
-    await p.locator(editorPanel+' > .composite.title .codicon-toolbar-more').first().click();
-    await p.locator('.monaco-menu .action-label:visible').filter({hasText:/Toggle Session Controls/i}).first().click();
-  }
+  if(!agents&&!await picker.isVisible()&&await p.locator('.monaco-workbench.skin').count())await showControls(p);
   await picker.waitFor({timeout:20000});
   const chosen=()=>picker.evaluate(el=>/\bcodex\b/i.test([el.innerText,el.ariaLabel,...[...el.querySelectorAll('[aria-label]')].map(n=>n.ariaLabel)].join(' ')));
   const initialCodex=await chosen();
@@ -383,8 +398,8 @@ async function hit(p,locator){
   },5000);
   await p.mouse.click(point.x,point.y);
 }
-// VS Code shows an attached file as a pill inside the input. It counts there as this link and one space.
-const pill=String.raw`\[palette\.ts\]\(file:\/\/\/[^\s()]+\/palette\.ts\) `;
+// VS Code shows an attached file as a pill inside the input. There it reads as this mention and one space. Codex gets a link.
+const pill=String.raw`#attachment:palette\.ts `;
 async function draft(box,text,attached=false){
   return box.evaluate((el,{value,pill})=>{
     const widget=globalThis.__audit.widgets.getWidgetsByLocations('panel').find(w=>{
