@@ -7,11 +7,27 @@ export const openclaw: AppGuide = {
   path: "/apps/reviews/openclaw/",
   title: "OpenClaw review: should you run your own assistant in 2027?",
   description:
-    "OpenClaw is a free assistant that runs on your own computer and can answer you in WhatsApp, Telegram or Slack. What it does well, what it gets wrong, and who should stay with Manus.",
+    "OpenClaw suits people who like running their own software and have small jobs that repeat. Choose Manus if you want finished reports with no setup.",
   edition: "Checked December 2026 · OpenClaw 2026.12.17 · Apple silicon Mac",
   choice: "A free assistant you run yourself",
   reason:
     "OpenClaw suits people who like running their own things. **You pick the computer, the model and the chat app**, and it’s at its best with small jobs that repeat.",
+  verdict: {
+    intro:
+      "OpenClaw is an assistant you run on your own computer and message from the chat apps you already use. Asking for a chore is the easy part. Setting it up, limiting what it can touch and keeping it running are up to you.",
+    good: [
+      "**It’s good at small jobs that repeat.** Describe the job in plain words, pick a day and time, and the answer comes to your chat. One person gets the price of silver every morning. You can pause a job or run it by hand.",
+      "**You choose the model and where OpenClaw runs.** The app works on Mac, Windows and Linux, or on a server you rent. A model on your own computer has no usage bill. Small models are easier to trick with instructions hidden in an email or web page, so keep those away from both.",
+      "**You own what it remembers.** Its memory is kept in files you can read and edit, and it stays with you when you change models. One person keeps it in their own notes.",
+      "**You can teach it a job in plain English.** A set of instructions is called a skill. Dozens come with it, and there’s a public library of more. Anyone can add to that library, so read a skill before you turn it on.",
+    ],
+    bad: [
+      "**It starts out allowed to do almost anything.** A new installation can edit files and run commands anywhere on the computer without asking. Choose “Ask me” before your first real task, make it the default for new chats, and check scheduled jobs separately. Don’t give it a way to pay, either. One owner’s $100 marketing budget went on fake followers within minutes.",
+      "**The cost depends on the model and how you use it.** The app is free, but a hosted model charges by use unless you connect a plan you already pay for. One person pays about 25 cents a week for small chores, after about $10 to set it up. Another spent about $500 on the first day with an expensive model.",
+      "**You’re the one who looks after it.** The settings are written for developers, and some people say updates broke things. The computer has to be awake for a job to run on time. If you’d rather get a finished report with no upkeep, choose Manus.",
+      "**The edition in our Store does less.** It leaves out schedules and chat apps. Get OpenClaw from its own site if those are why you want it.",
+    ],
+  },
   window: {
     src: "/store-preview/guides/manus/openclaw-chat.webp",
     width: 1728,

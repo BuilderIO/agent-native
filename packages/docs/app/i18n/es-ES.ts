@@ -3562,6 +3562,7 @@ const esES = {
   nav: {
     mods: "Mods",
     cli: "CLI",
+    customFrontend: "Interfaz propia",
     legacyApps: "Apps anteriores",
     headlessApps: "Apps sin interfaz",
     modStart: "Inicio rápido",

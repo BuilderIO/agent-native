@@ -1451,21 +1451,29 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {desktopEditors && <ExtensionCatalog />}
 
       {decision && guide.slug === "figma" && <DesignSamples />}
-      {group && guide.slug === "miro" && <BoardSamples />}
-      {page.locale === "en-US" && !decision && comparisonTrial(guide.slug) && (
-        <details className="group scroll-mt-32" id="sample-files">
-          <summary className="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
-            {article.samples}
-            <IconChevronDown
-              size={16}
-              aria-hidden
-              className="transition-transform group-open:rotate-180"
-            />
-          </summary>
-          <StoreTrial slug={guide.slug} />
-        </details>
+      {group && guide.slug === "miro" && !guideData(guide.slug) && (
+        <BoardSamples />
       )}
-      {guide.slug === "tldraw" && <DiagramTrial reverse={page.reverse} />}
+      {page.locale === "en-US" &&
+        !decision &&
+        !guideData(guide.slug) &&
+        comparisonTrial(guide.slug) && (
+          <details className="group scroll-mt-32" id="sample-files">
+            <summary className="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
+              {article.samples}
+              <IconChevronDown
+                size={16}
+                aria-hidden
+                className="transition-transform group-open:rotate-180"
+              />
+            </summary>
+            <StoreTrial slug={guide.slug} />
+          </details>
+        )}
+      {guide.slug === "tldraw" &&
+        !(page.locale === "en-US" && guideData(guide.slug)) && (
+          <DiagramTrial reverse={page.reverse} />
+        )}
       {decision && guide.slug === "photoshop" && <PsdFidelity />}
       {decision && guide.slug === "figma" && <DesignFidelity />}
       {sharing && <FileCompatibility {...sharing} />}
@@ -1518,7 +1526,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           )}
         </>
       )}
-      {group && guide.slug === "miro" && <DiagramTiming />}
+      {group && guide.slug === "miro" && !guideData(guide.slug) && (
+        <DiagramTiming />
+      )}
       {page.locale !== "en-US" &&
         !group &&
         !page.choice &&

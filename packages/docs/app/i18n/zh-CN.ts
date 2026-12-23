@@ -3342,6 +3342,7 @@ const zhCN = {
   nav: {
     mods: "模组",
     cli: "CLI",
+    customFrontend: "自定义界面",
     legacyApps: "旧版应用",
     headlessApps: "无界面应用",
     modStart: "快速入门",

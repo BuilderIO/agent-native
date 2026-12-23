@@ -1,63 +1,99 @@
 ---
 title: "Créer et publier des mods"
-description: "La compétence an-mod-publish transforme un petit diff Git en un paquet source. Examinez le correctif localement avant de partager un lien épinglé par commit."
+description: "La CLI peut transformer un diff Git en mod, le vérifier localement et afficher un aperçu de ce que vous partageriez sur GitHub."
 ---
 
-# Créer et publier des mods
+# Créer et publier des mods {#create-and-publish-mods}
 
-Un mod source est un dossier avec trois fichiers. La compétence `an-mod-publish` peut les préparer pour examen et vous montrer exactement où ils iraient avant que vous autorisiez un envoi.
+Un mod source regroupe une modification du code dans un paquet que d’autres peuvent installer. Utilisez la [compétence `an-mod-publish`](/docs/skills/) ou essayez cet exemple en local.
 
-## Capturer un changement {#capture}
+## Capturer une modification {#capture}
 
-Supposons que vous avez modifié un libellé de menu dans Excalidraw. Dans le checkout avec vos modifications, examinez le diff par rapport au commit de départ. La [CLI](/docs/mod-cli/) inclut les modifications suivies et exclut les fichiers non suivis et le dossier `.agent-native`.
+Partez d’une copie de travail sans modifications d’[Excalidraw provenant du catalogue](/docs/mod-cli-install/#source). Ouvrez `packages/excalidraw/locales/en.json`. Remplacez la valeur de `exportImage`, actuellement `Export image...`, par `Export drawing as image...` et enregistrez le fichier. Ne faites pas de commit.
 
 ```bash
-npx an-mod diff --base HEAD
-npx an-mod init clear-menu-label --base HEAD
+npx an-mod@latest diff --base HEAD
 ```
 
-Vérifiez que le diff ne contient que le changement voulu. La CLI écrit `.agent-native/mods/clear-menu-label/` et refuse d'écraser un paquet existant.
+Vérifiez qu’une seule ligne a changé. Le diff par rapport au commit actuel (`HEAD`) inclut les modifications indexées et non indexées. Il exclut les fichiers non suivis et le dossier `.agent-native` à la racine.
+
+```bash
+npx an-mod@latest init clear-menu-label --base HEAD
+```
 
 ## Compléter le paquet {#package}
 
-- **mod.json** contient l'identité, la version, la cible et l'intention. Gardez le `schemaVersion: 2` généré, un `id` stable en minuscules, le slug `app` et le commit de base complet. Renseignez `title`, `summary`, `description` et `author`. Augmentez l'entier positif `version` à chaque mise à jour.
-- **README.md** explique ce qui change, comment l'essayer et quoi vérifier après le retrait.
-- **changes.patch** contient des ajouts et des modifications de texte Git ordinaires. Gardez chaque chemin dans le dossier cible. Les suppressions, les liens symboliques et les changements de métadonnées Git sont refusés.
+Gardez exactement trois fichiers dans `.agent-native/mods/clear-menu-label/`.
 
-Par exemple, les champs suivants dans `mod.json` décrivent un changement d'un libellé de menu en anglais. Remplacez le fichier et le texte par ceux que vous avez réellement modifiés.
+- **mod.json** identifie l’application. Vérifiez `app` (`excalidraw`), `target.repo` (`excalidraw/excalidraw`) et `target.subdir` (`.` pour la racine du dépôt).
+- **README.md** doit expliquer comment tester et annuler la modification.
+- **changes.patch** contient le diff. Seuls les ajouts et modifications de texte dans le dossier cible sont autorisés, dans la limite de 2 Mio.
+
+Remplacez ces champs dans `mod.json`. Utilisez votre nom d’auteur public. Conservez les autres champs générés, dont `schemaVersion` à 2 et `version` à 1.
 
 ```json
 {
-  "target": { "repo": "excalidraw/excalidraw", "subdir": "." },
+  "title": "Clear menu label",
+  "summary": "Clarifies the image export command.",
+  "description": "The English menu says Export drawing as image.",
+  "author": "Example Author",
   "metadata": {
-    "intent": "Clarify the menu item for exporting an image",
+    "intent": "Clarify the image export command",
     "checks": [
       {
         "file": "packages/excalidraw/locales/en.json",
-        "includes": "Export image"
+        "includes": "Export drawing as image..."
       }
     ]
   }
 }
 ```
 
-Les vérifications cherchent du texte littéral. Si vous n'avez pas de vérifications de fichier, gardez `metadata.checks` comme un tableau vide. Validez le dossier, puis testez [l'application et le retrait du mod](/docs/mod-cli-stack/) dans un checkout propre séparé.
+Validez le paquet depuis la racine de la copie de travail.
 
 ```bash
-npx an-mod validate .agent-native/mods/clear-menu-label
+npx an-mod@latest validate .agent-native/mods/clear-menu-label
 ```
 
-## Partager un lien épinglé {#share}
+`validate` vérifie le format. `add` recherche le texte exact de `includes`. Utilisez `"checks": []` pour ignorer les contrôles du texte.
 
-Remplacez `owner/repo` par un dépôt GitHub existant que vous contrôlez. L'aperçu montre la destination, le digest et la liste des fichiers.
+## Tester le mod {#test-the-mod}
+
+Depuis le même dossier, essayez le mod sur une deuxième copie.
 
 ```bash
-npx an-mod publish .agent-native/mods/clear-menu-label \
+npx an-mod@latest install excalidraw --dir ~/mod-test --no-setup
+npx an-mod@latest add .agent-native/mods/clear-menu-label --dir ~/mod-test --plan
+npx an-mod@latest add .agent-native/mods/clear-menu-label --dir ~/mod-test
+npx an-mod@latest open excalidraw --dir ~/mod-test --foreground
+```
+
+Ouvrez le menu en haut à gauche et cherchez **Export drawing as image...**. Arrêtez l’application avec **Ctrl+C**. Retirez le mod et rouvrez la copie de test pour vérifier que **Export image...** réapparaît.
+
+```bash
+npx an-mod@latest remove clear-menu-label --repo excalidraw --dir ~/mod-test
+npx an-mod@latest open excalidraw --dir ~/mod-test --foreground
+```
+
+Appuyez à nouveau sur **Ctrl+C** avant de continuer.
+
+## Partager un lien vers un commit précis {#share}
+
+Remplacez `owner/repo` par un dépôt GitHub que vous contrôlez.
+
+```bash
+npx an-mod@latest publish .agent-native/mods/clear-menu-label \
   --to owner/repo/mods/clear-menu-label --dry-run
 ```
 
-Vérifiez la visibilité du dépôt et lisez les trois fichiers pour repérer des données privées. Lorsque vous avez l'autorisation d'envoyer, répétez la commande sans `--dry-run`. La CLI envoie une branche d'examen et renvoie une référence sous la forme `owner/repo/mods/clear-menu-label@commit`.
+Cherchez `planned` et vérifiez que `digest` (l’empreinte des fichiers) correspond au résultat de `validate`. Cet aperçu ne contacte pas GitHub. Vérifiez sur GitHub la visibilité du dépôt et vos droits d’envoi. Assurez-vous qu’aucun des trois fichiers ne contient de données privées.
 
-Un collègue peut passer cette référence à `npx an-mod add` avec `--plan`. Fusionnez la branche d'examen avant de publier une version supérieure au même chemin. La soumission au Store est une étape séparée.
+Quand vous souhaitez partager le mod, répétez la commande sans `--dry-run`. Elle envoie immédiatement une nouvelle branche sans demander confirmation. Dans un dépôt public, tout le monde peut voir la branche ainsi que le nom et l’adresse e-mail Git du commit. Partagez la valeur renvoyée dans `url` pour que votre équipe puisse [examiner et installer ce commit précis](/docs/mod-cli-stack/#github). Publier sur GitHub ne soumet pas le mod à la Boutique.
 
-Votre mod est partageable dès qu'il est sur GitHub. En attendant, tout le monde peut installer votre mod dès maintenant directement depuis votre URL GitHub avec `npx an-mod add <your-github-url>`. Le résultat de `publish` inclut l'`url` épinglée à partager. Voir [Installer n'importe quel mod depuis une URL GitHub](/docs/mod-cli-stack/#github).
+Pour les mises à jour, fusionnez d’abord la branche dans la branche par défaut du dépôt cible. Conservez `id` et `app` et augmentez la valeur entière de `version`.
+
+## En cas de problème {#if-something-goes-wrong}
+
+- `Package already exists` Ouvrez le paquet existant. Relancer `init` ne met pas son correctif à jour.
+- `Missing manifest text or intent` Renseignez `title`, `summary`, `description`, `author` et `metadata.intent`.
+- `Supply a stable owner/repo/path destination` Indiquez un dossier après le nom du dépôt et omettez `@ref`.
