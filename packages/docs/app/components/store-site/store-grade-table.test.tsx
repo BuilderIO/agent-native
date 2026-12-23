@@ -21,6 +21,7 @@ import {
   countText,
   defaults,
   featureScore,
+  fileNotes,
   fitScore,
   gradeColumns,
   gradeNotesMarkdown,
@@ -562,6 +563,8 @@ it("records which files every guide compares", () => {
     expect([slug, Boolean(comparedFiles[slug])]).toEqual([slug, applies]);
     expect(applies || standardFor(slug, name) === undefined).toBe(true);
   }
+  expect(comparedFiles.audition).toEqual({ format: "WAV", own: false });
+  expect(standardFor("audition", "Adobe Audition")).toBeUndefined();
   expect(standardFor("lightroom", "Adobe Lightroom")).toBeUndefined();
   expect(standardFor("after-effects", "Adobe After Effects")).toContain(
     "After Effects’ own format",
@@ -1020,6 +1023,22 @@ it("grades files from the results file alone", () => {
     instead: "No way to open Typora themes",
   });
   expect(fileGrade("typora", "MarkText", { typora })).toBeUndefined();
+  // oracle-change: the scope sentence is now the note shown with the grade,
+  // and the per-app fact moves to detail.
+  expect(fileGrade("audition", "Audacity")).toMatchObject({
+    passed: 20,
+    total: 20,
+    note: "Graded on 20 five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
+    detail:
+      "Audacity’s copies had very faint noise added outside the part we edited, too small to see in Audition’s normal view.",
+  });
+  expect(fileGrade("audition", "SoundCraft")).toMatchObject({
+    passed: 20,
+    total: 20,
+    note: "Graded on 20 five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
+    detail:
+      "SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger.",
+  });
   // A result only counts on the guide it was tested for.
   // oracle-change: GridCraft’s Excel file grade is gone, so PdfCraft’s Acrobat result shows this.
   expect(fileGrade("acrobat", "PdfCraft")?.passed).toBe(35);
@@ -1069,4 +1088,41 @@ it("keeps the sole source beside the feedback grade and in Markdown", () => {
   expect(
     gradesMarkdown(appValues(guideScore(full)), Array(6).fill(true)).join(" "),
   ).not.toContain(feedbackSource);
+});
+
+it("says once, in the open, which files a letter comes from", () => {
+  const files = { passed: 9, total: 10, label: "Files" };
+  const graded = (name: string, note?: string) => ({
+    ...appValues(
+      fitScore(
+        { ...full, app: name, compatibility: { ...files, note } },
+        defaults,
+      ),
+    ),
+    name,
+  });
+  const note = "Graded on ten small files.";
+  // One note for the set, and an app’s own remark only in its panel.
+  expect(
+    fileGrade("sample", "One", {
+      sample: { ...files, passed: { One: 9 }, note, notes: { One: "Remark." } },
+    }),
+  ).toMatchObject({ note, detail: "Remark." });
+  const pair = [graded("One", note), graded("Two", note), graded("Three")];
+  expect(fileNotes(pair)).toEqual(["One and Two: graded on ten small files."]);
+  expect(gradeNotesMarkdown(gradeCoverage(pair))).toContain(
+    "One and Two: graded on ten small files.",
+  );
+  // A review has one app beside the original, so it needs no name.
+  expect(fileNotes([graded("One", note)])).toEqual([note]);
+  expect(fileNotes([graded("Three")])).toEqual([]);
+  const view = render(
+    <GradeTable
+      products={[
+        photoshop(null),
+        appGrades(app, "PhotoCraft", full, undefined, "reports"),
+      ]}
+    />,
+  );
+  expect(view.getByText(/^Graded on 22 small sample files/)).toBeTruthy();
 });

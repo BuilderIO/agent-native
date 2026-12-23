@@ -50,6 +50,8 @@ const text = {
   compared: "Compared with ",
   months: "Months with a release",
   open: "See its grades",
+  files:
+    "Some file grades come from small samples. Select a grade to see which files we used.",
 };
 const development = "Development";
 const performance = "Performance";
@@ -321,6 +323,19 @@ export function Ranking({
           </tbody>
         </table>
       )}
+      {[...ranked, ...testing].some(
+        ({ values, compatibility }) => values[1] != null && compatibility?.note,
+      ) && (
+        <p
+          className={
+            rule +
+            " mt-0 mb-0 hidden py-4 text-sm leading-relaxed lg:block " +
+            muted
+          }
+        >
+          {text.files}
+        </p>
+      )}
       {unranked && (
         <p
           className={rule + " mt-0 mb-0 pt-4 text-sm leading-relaxed " + muted}
@@ -433,12 +448,38 @@ function Row({
       </td>
       {columns.map(({ field, i, apart }) => {
         const value = r.values[i] ?? null;
+        const files =
+          field === "Compatibility" && r.compatibility?.note
+            ? r.compatibility
+            : undefined;
         return (
           <td
             key={field}
             className={box + " hidden ps-3 text-end lg:table-cell"}
           >
-            {testing && apart ? null : value !== null ? (
+            {testing && apart ? null : value !== null && files ? (
+              <GradeLink
+                name={r.app}
+                label={field}
+                href={r.href}
+                go={text.open}
+                side="bottom"
+                className="relative z-10 inline-flex rounded py-1"
+                panel={
+                  <p className={"m-0 text-sm " + muted}>
+                    {[
+                      `${files.label}: ${files.passed} of ${files.total}.`,
+                      files.detail,
+                      files.note,
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
+                  </p>
+                }
+              >
+                <Grade value={value} />
+              </GradeLink>
+            ) : value !== null ? (
               <>
                 <Grade
                   value={value}
