@@ -127,7 +127,7 @@ export const todoistAlternatives: AlternativesGuide = {
         good: [
           "**It warns you when a day is too full.** The planner adds up your estimates for each day and turns red once they go past your working hours, so you can move something before the day starts.",
           "**You get all of it for free, with no account.** Repeating tasks, reminders, the timer and focus sessions aren’t held back for a paid plan. There isn’t one.",
-          "**Your Todoist projects can come with you.** Its importer brings in open tasks, subtasks, labels and due dates. You choose which projects to take, and it never changes what’s already in Super Productivity. It needs a key from Todoist’s settings and can’t read CSV files.",
+          "**Your Todoist projects can come with you.** Its importer brings in open tasks, subtasks, labels and due dates. You choose which projects to take, and it never changes what’s already in Super Productivity. The importer needs a key from Todoist’s settings and can’t read CSV files.",
         ],
         bad: [
           "**Syncing is your job.** You connect each device yourself, through Dropbox, Nextcloud or its own service, which is still a test version. Sync trouble is among the most common complaints, mostly in its bug reports.",
