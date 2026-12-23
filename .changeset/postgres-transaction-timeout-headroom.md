@@ -2,4 +2,4 @@
 "@agent-native/core": patch
 ---
 
-Account for setup round-trip time when tightening transaction statement timeouts, reserving at least 50ms or 125% of the first setup round trip for the second. Predicted caps can be lower than before, so queries may be canceled sooner; the timeout and its headroom are best-effort because network transit time is unknown.
+Account for setup time when tightening transaction statement timeouts. The second setup reserves the larger of 50 ms and 125% of the first round trip, limited so the cap stays at or above half the remaining budget unless an existing cap is stricter. Restore the prior timeout after a delayed acknowledgement and roll back if the connection state is uncertain. Network timing can still cause earlier cancellation.
