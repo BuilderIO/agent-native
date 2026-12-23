@@ -321,6 +321,23 @@ describe("mountDevActionForwardRoute", () => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
+  it("refuses forwarded db script argv with a --db override or non-string args", async () => {
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const handler = mountedHandler({});
+    for (const cliArgs of [
+      ["--db", "other"],
+      ["--format", "json", "--db=other"],
+      ["--sql", 1],
+    ]) {
+      const event = proxiedEvent({}, { name: "db-exec", cliArgs });
+      expect(await handler(event)).toEqual({
+        ok: false,
+        error: 'Action "db-exec" not found.',
+      });
+      expect(event._status).toBe(404);
+    }
+  });
+
   it("rejects with 401 on a production deploy, before checking the token", async () => {
     mockResolveDeployEnvironment.mockReturnValue("production");
     const handler = mountedHandler({});
