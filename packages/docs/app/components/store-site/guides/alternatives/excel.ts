@@ -441,10 +441,10 @@ export const excelAlternatives: AlternativesGuide = {
         "A free spreadsheet for the browser that **developers can put inside their own web apps**.",
       slides: [
         {
-          src: "/store-preview/guides/excel/dash-univer.webp",
-          alt: "The Project Planner rebuilt in Univer Sheets",
+          src: "/store-preview/guides/univer/univer-sales.webp",
+          alt: "A sales list in Univer Sheets with orange data bars, and three formulas beside it",
           caption:
-            "The planner rebuilt in **Univer Sheets**. The open-source version can’t open the Excel file, so we put in the data and colors with code.",
+            "A sales list in **Univer Sheets**, with orange data bars and three formulas beside it.",
         },
       ],
       review: {

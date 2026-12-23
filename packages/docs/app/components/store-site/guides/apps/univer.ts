@@ -40,10 +40,13 @@ export const univer: AppGuide = {
   },
   slides: [
     {
-      src: "/store-preview/guides/excel/dash-univer.webp",
-      alt: "Microsoft’s Project Planner rebuilt in Univer Sheets",
-      caption:
-        "We rebuilt this planner in **Univer Sheets** with code, because the free version can’t open the original file. The colored bars are only cell colors, so they won’t move if you change a date.",
+      src: "/store-preview/guides/google-sheets/class-data-univer.webp",
+      alt: "Google’s sample class list in Univer Sheets",
+      caption: "Google’s sample class list in **Univer Sheets**.",
+      credit: {
+        text: "Google’s sample sheet",
+        href: "https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit",
+      },
       width: 1600,
       height: 1000,
     },
