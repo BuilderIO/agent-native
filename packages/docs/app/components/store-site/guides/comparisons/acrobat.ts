@@ -227,6 +227,12 @@ export const acrobat: GuideData = {
       "How PdfCraft works",
       "https://github.com/storytold/pdfcraft#readme",
     ],
+    [
+      "Can PdfCraft fill in and sign forms?",
+      "**Yes, for ordinary forms.** PdfCraft’s command-line tool kept our answers in three of them. It doesn’t fully support the older kind some governments use. PdfCraft can also add a signature or sign with a certificate, but other people’s PDF readers don’t trust a certificate you make yourself.",
+      "PdfCraft’s forms and signing",
+      "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",
+    ],
   ],
   takeaway:
     "**Stay with Acrobat if you need trusted timestamps.** Adobe’s guide explains how to add one to a signature. **Don’t use PdfCraft to redact scans, pages with photos or anything truly sensitive.**\n\n**Choose PdfCraft** if your PDF work is reading, commenting, combining, rearranging and filling in ordinary forms. PdfCraft is still alpha, so install it, print something, use it for your next few documents, and cancel Acrobat only once nothing has sent you back.",
