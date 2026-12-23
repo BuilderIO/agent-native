@@ -15,13 +15,7 @@ export const todoist: OriginalGuide = {
       source: "https://www.todoist.com/brand-assets/todoist-screenshots.zip",
     },
   ],
-  choices: [
-    [
-      "Vikunja",
-      "https://vikunja.io",
-      "for sharing projects from your own server",
-    ],
-  ],
+  choices: [],
   guideLink: "See Todoist alternatives",
   studies: [],
 };

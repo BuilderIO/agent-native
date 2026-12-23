@@ -7,7 +7,7 @@ export const notecraft: AppGuide = {
   path: "/apps/reviews/notecraft/",
   title: "NoteCraft review: can it replace OneNote?",
   description:
-    "NoteCraft is a free, open-source app that looks like OneNote, opens OneNote notebooks and keeps your notes as ordinary files. See what works and what doesn’t yet.",
+    "NoteCraft suits people who like OneNote’s pages but want their notes on their own computer. Keep OneNote if you write by hand or need notes on your phone.",
   edition:
     "Tested December 2026 · NoteCraft 0.0.42 on a Mac (also runs on Windows and Linux, with an Android test version)",
   choice: "A free, open-source notebook much like OneNote",
@@ -27,6 +27,22 @@ export const notecraft: AppGuide = {
     },
   ],
   originalLead: "/store-preview/guides/onenote/official-onenote.webp",
+  verdict: {
+    intro:
+      "NoteCraft gives you OneNote’s layout on top of ordinary files. If you mostly type, you’ll feel at home right away, and your notes stay in folders you control. It’s also new and unfinished, so don’t keep your only copy in it.",
+    good: [
+      "**You can type anywhere on the page.** Click an empty spot and start. Each piece of text gets its own box that you can move, and pictures go wherever you like. Notebooks, sections and the ribbon are where a OneNote user would look for them.",
+      "**It can bring in years of OneNote notes.** The desktop app opens exported notebooks with their typed notes, slides and pictures, even ones with more than a thousand pictures. A few pictures or files can go missing, and password-protected sections and page dates stay behind. Keep the original.",
+      "**One search covers every notebook.** The results stay beside your page while you read, so you don’t lose your place.",
+      "**Your notes don’t depend on NoteCraft.** Every page is a folder with its text and pictures inside, and you can read it without the app. Keep your notebooks in Dropbox or iCloud and you can use them on a second computer. There’s no account and nothing to pay.",
+    ],
+    bad: [
+      "**Handwriting is the weak spot.** On a Mac, NoteCraft can’t tell how hard you press. On the two marked-up pages we checked after importing, underlines and highlights sat about two lines above their words. It’s fine for an arrow or a word in the margin, but OneNote is safer for whole pages.",
+      "**It’s not ready to trust on its own.** Its makers call it an early version and tell you to keep a backup. Trouble installing or starting it came up most in the bug reports we read. Your computer may also warn you about the download, because it isn’t signed with a trusted certificate.",
+      "**It’s hard to share or take with you.** Two people can use the same folder, but they have to take turns. There’s no iPhone or iPad app, and the Android one is a test version.",
+      "**The browser version keeps nothing.** Your edits last only while the tab is open. The edition in our Store works the same way, so use it to look around and get the desktop app from GitHub for real notes.",
+    ],
+  },
   headline: "How does NoteCraft feel next to OneNote?",
   body: "Familiar from the first minute. **NoteCraft has notebooks, sections and pages down the side, and a ribbon with pens, tags and checklists.** It opens without an account. Every page is a folder with its text and pictures inside, which you can read without NoteCraft. To keep two computers in step, put your notebook in a folder you already sync, such as Dropbox or iCloud.",
   result: "In NoteCraft, you already know where everything is.",
@@ -36,7 +52,7 @@ export const notecraft: AppGuide = {
     "NoteCraft gives you OneNote’s layout in files you own. You give up shared editing, an iPhone or iPad app and dependable handwriting.",
   compatibility: {
     heading: "Can NoteCraft open my OneNote notebooks?",
-    body: "Yes. **NoteCraft converted all five real notebooks we gave it, and two of them held more than a thousand pictures each.** On both marked-up pages we checked, though, underlines and highlights sat about two lines above their words. A few pictures or files were missing from two of the notebooks. Password-protected sections and page dates don’t come across, and tags survive only in simple sections. To get a notebook out, use OneNote on the web for a personal account, or OneNote for Windows for a work or school one. On a Mac, copy a work notebook’s sections into a personal one first. Keep the original.",
+    body: "Yes. **NoteCraft’s import tool converted all five real notebooks we gave it, and two of them held more than a thousand pictures each.** On both marked-up pages we checked, though, underlines and highlights sat about two lines above their words. A few pictures or files were missing from two of the notebooks. Password-protected sections and page dates don’t come across, and tags survive only in simple sections. To get a notebook out, use OneNote on the web for a personal account, or OneNote for Windows for a work or school one. On a Mac, copy a work notebook’s sections into a personal one first. Keep the original.",
     evidence: {
       label: "What NoteCraft brings in from OneNote",
       href: "https://github.com/AlienTechSoftware/notecraft#readme",
@@ -45,7 +61,7 @@ export const notecraft: AppGuide = {
   takeaway:
     "**Switch to NoteCraft if you type more than you draw, want your notes as files on your own computer, and will keep a backup.** Stay with OneNote if you write by hand, share notebooks or need your notes on an iPhone or iPad.",
   feedback:
-    "NoteCraft has no overall grade yet, because its speed hasn’t been measured. People’s opinions aren’t graded either, because all we have is its public list of bug reports, where people go when something breaks.",
+    "NoteCraft has no overall grade yet, because its speed hasn’t been measured. Its public list of bug reports is never scored, because people go there when something breaks.",
   original: "onenote",
   studies: {},
   stories: [
@@ -136,7 +152,7 @@ export const notecraft: AppGuide = {
   ],
   notes: {
     "open-onenote":
-      "NoteCraft converted all five real notebooks we gave it, but pen marks sat about two lines too high on both pages we checked.",
+      "NoteCraft’s import tool converted all five real notebooks we gave it, but pen marks sat about two lines too high on both pages we checked.",
     "take-out":
       "OneNote saves notebooks in its own format. The web version does this for personal accounts only, and OneNote for Windows can do it for work and school ones. In NoteCraft, every page is already an ordinary file.",
     "edit-together": "NoteCraft can’t merge two people’s edits.",

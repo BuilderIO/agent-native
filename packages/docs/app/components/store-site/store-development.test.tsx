@@ -32,7 +32,7 @@ it("scores the known months that had a release", () => {
 
 it("grades originals and alternatives by the same rule, under either name", () => {
   expect(required("Adobe Photoshop")).toEqual(required("Photoshop"));
-  // oracle-change: Adobe dates its December 2025 and March 2026 releases, so only October has none and Photoshop has a grade.
+  // oracle-change: Adobe dates its December 2025 and March 2026 releases, so only September has none and Photoshop has a grade.
   expect(required("Photoshop").score).toBeCloseTo(91.7, 1);
   expect(required("Adobe Acrobat").score).toBeNull();
   expect(required("Adobe InDesign").score).toBeCloseTo(83.3, 1);
@@ -51,6 +51,9 @@ it("grades originals and alternatives by the same rule, under either name", () =
   );
   expect(releaseSummary(required("LibreOffice Calc"))).toBe(
     "public releases in 11 of the last 12 months",
+  );
+  expect(releaseSummary(required("Photoshop"))).toBe(
+    "public releases in 11 of the last 12 months. Adobe calls 27.11 its September release, but it came out on October 5.",
   );
   expect(releaseSummary(required("Notion"))).toBe(
     "a public release in all 11 months we could check, out of the last 12",
@@ -77,8 +80,8 @@ it("starts each chart in the month the project began and keeps later zeros", () 
   expect(labels("GridCraft")).toEqual(["Oct", "Nov"]);
   // Its repository dates from 2018, so a quiet month counts.
   expect(required("Lapce").changes?.commits).toEqual([0, 0, 0, 17, 0, 7]);
-  // Its repository dates from the last day of July.
-  expect(labels("GenOffice Sheets")?.[0]).toBe("Jul");
+  // Its repository was made on the last day of July, before it had any code.
+  expect(labels("GenOffice Sheets")?.[0]).toBe("Aug");
   const { changes } = required("MaterialCraft");
   expect(changes?.period).toBe("November 2026");
   const view = render(<Development names={["MaterialCraft"]} />);

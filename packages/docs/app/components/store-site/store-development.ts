@@ -57,14 +57,13 @@ function activity(name: string) {
   if (stats.mirror) return;
   if (stats.commits.length !== months.length)
     throw new Error("Incomplete activity for " + project.repo);
-  // Leave out the months before the code existed. An imported project can have
-  // changes that are older than its repository.
-  const created = months.findIndex(
-    (month) => month >= stats.created.slice(0, 7),
-  );
-  const changed = stats.commits.findIndex(Boolean);
-  const start = Math.min(...[created, changed].filter((i) => i >= 0));
-  if (!Number.isFinite(start)) return;
+  // Leave out the months before the code existed. A new project starts at its
+  // first change, because its repository can be made before any code is in it.
+  const start =
+    stats.created.slice(0, 7) < firstMonth
+      ? 0
+      : stats.commits.findIndex(Boolean);
+  if (start < 0) return;
   return {
     start,
     labels: months.slice(start).map((month) => monthLabel(month, "short")),
@@ -96,7 +95,12 @@ export function newSince({ releases }: ProductDevelopment) {
   return `New: first released ${monthLabel(month)} ${month.slice(0, 4)}`;
 }
 
-export function releaseSummary({ score, releases }: ProductDevelopment) {
+const releaseNotes: Partial<Record<string, string>> = {
+  Photoshop:
+    "Adobe calls 27.11 its September release, but it came out on October 5.",
+};
+
+export function releaseSummary({ name, score, releases }: ProductDevelopment) {
   if (score === null || !releases)
     return releases?.unversioned
       ? "no numbered versions or dated notes, so not yet graded"
@@ -110,10 +114,15 @@ export function releaseSummary({ score, releases }: ProductDevelopment) {
     return every
       ? `a public release in all ${known} months we could check, out of the last ${counted}`
       : `public releases in ${released} of the ${known} months we could check, out of the last ${counted}`;
-  if (counted >= 12 || !first)
-    return every
-      ? `a public release in each of the last ${counted} months`
-      : `public releases in ${released} of the last ${counted} months`;
+  if (counted >= 12 || !first) {
+    const note = releaseNotes[name];
+    return (
+      (every
+        ? `a public release in each of the last ${counted} months`
+        : `public releases in ${released} of the last ${counted} months`) +
+      (note ? ". " + note : "")
+    );
+  }
   // The first, partial month never counts, so name the months that do.
   const from = new Date(lastMonth + "-01T00:00:00Z");
   from.setUTCMonth(from.getUTCMonth() - counted + 1);
