@@ -1,0 +1,15 @@
+# Clean cutout
+
+In PhotoCraft Web, choose **Remove Background** for an editable layer mask or **Select Subject** for a selection. On a supported Mac, Agent-Native Desktop processes the picture locally. No account or file access is needed.
+
+Keep editing while PhotoCraft finds the subject. Escape cancels when the current tool is idle. If you change the picture, layer or document, the old result is discarded. If Desktop is unavailable or the picture exceeds its limits, PhotoCraft uses its own cutout at the original size.
+
+## Verify and undo
+
+Try both commands on a photo with a soft edge. Undo once to restore the original and redo to bring the mask or selection back. Start again with a selection active and press Escape. Check that the selection survives. Paint while waiting and check that only the stroke enters history.
+
+The illustration shows how the commands differ. It is not a sample of a processed photo.
+
+## Source
+
+Apply the patch to PhotoCraft 0.24.6 at the revision in the manifest. The Web shell uses the private editor port supplied by the native adapter. Keep the command handlers and the shell together when adapting to another revision. Remove the mod to restore the original commands.

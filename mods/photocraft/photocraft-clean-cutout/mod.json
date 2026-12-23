@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "photocraft-clean-cutout",
+  "app": "photocraft",
+  "title": "Clean cutout",
+  "description": "Use your Mac’s built-in subject detection for Remove Background and Select Subject. PhotoCraft handles pictures your Mac can’t process.",
+  "summary": "Cut out a subject on your Mac.",
+  "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/commands.svg",
+  "screenshots": ["assets/commands.svg"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Run Remove Background or Select Subject on the active picture. Keep the editor responsive and preserve soft edges. Escape cancels the request. Discard a late result after an edit or a change of target."
+  }
+}

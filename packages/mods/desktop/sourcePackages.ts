@@ -72,6 +72,7 @@ import pdfcraftInterleaveScans from "../../../mods/pdfcraft/pdfcraft-interleave-
 import pdfcraftOcr from "../../../mods/pdfcraft/pdfcraft-ocr/mod.json" with { type: "json" };
 import pdfcraftSplitSpreads from "../../../mods/pdfcraft/pdfcraft-split-spreads/mod.json" with { type: "json" };
 import photocraftCheckFringes from "../../../mods/photocraft/photocraft-check-fringes/mod.json" with { type: "json" };
+import photocraftCleanCutout from "../../../mods/photocraft/photocraft-clean-cutout/mod.json" with { type: "json" };
 import photocraftHistory from "../../../mods/photocraft/photocraft-history/mod.json" with { type: "json" };
 import photocraftLayerNames from "../../../mods/photocraft/photocraft-layer-names/mod.json" with { type: "json" };
 import photocraftSeparateTexture from "../../../mods/photocraft/photocraft-separate-texture/mod.json" with { type: "json" };
@@ -350,6 +351,10 @@ export const sourcePackages = {
   "figcraft-check-tap-zones": {
     manifest: figcraftCheckTapZones,
     patchId: "68d53558ca0ed61c5bcddd1b5349acb311f0b7bb93e3f9d47835ae821c327ec7",
+  },
+  "photocraft-clean-cutout": {
+    manifest: photocraftCleanCutout,
+    patchId: "81291bbb5bd90504f5925e3e4b380df0b8cdf38f886b813030d686739cdb349a",
   },
   "photocraft-history": {
     manifest: photocraftHistory,
