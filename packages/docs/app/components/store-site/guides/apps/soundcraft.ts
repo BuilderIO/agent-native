@@ -48,7 +48,7 @@ export const soundcraft: AppGuide = {
     "**Choose SoundCraft if your voices are already clean and you want real control over the mix without paying every month.** Keep the original recordings, because its makers still call it pre-alpha. Stay with Audition if you rescue noisy recordings or hand sessions to a team that uses Adobe’s apps.",
   method: [
     [
-      "All 20 recordings we edited in its web edition opened in Audition with the edits intact.",
+      "The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited in its web edition opened in Audition with the edits intact.",
     ],
     [
       "On a Mac we mixed six clips of one narrator’s voice with three pieces of music. We made the separate voice and music files with SoundCraft’s command-line tool. On Linux, we tried Bounce Mix on 20 mono field recordings.",
