@@ -85,6 +85,9 @@ export const pdfcraft: AppGuide = {
     "**Try PdfCraft if you mainly read, comment, combine files or rearrange pages.** Before cancelling Acrobat, open a copy of a real document in the Store’s web edition, save it and print a page.\n\n**Keep Acrobat if you need trusted timestamps.** Adobe’s guide explains how to add one. Check your plan’s cancellation terms before you subscribe.\n\n**Use another tool for sensitive redactions.** Check both the page and the hidden information before sharing.",
   method: [
     [
+      "We removed Acrobat’s Features grade because we couldn’t verify text editing, Word export, form filling or signing in Acrobat Pro.",
+    ],
+    [
       "We tried PdfCraft 0.23.2 for Mac and Acrobat Pro 26.003.22210 for Mac. The screenshots show the desktop apps. We used PdfCraft’s command-line tool on a Mac for text edits, forms, signatures, comments, page changes and reading scans. We tested redaction in both Mac apps and with PdfCraft’s command-line tool. Other features come from the makers’ documentation. Problems on PdfCraft’s public issue list don’t affect a grade.",
     ],
     [
