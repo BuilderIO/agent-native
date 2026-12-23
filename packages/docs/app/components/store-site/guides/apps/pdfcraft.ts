@@ -61,7 +61,7 @@ export const pdfcraft: AppGuide = {
   takeaway:
     "**Switch if your PDF work is reading, commenting, combining, rearranging and filling in ordinary forms.** Print something before you cancel, because printing draws a lot of the complaints. Check your renewal date too, because leaving a yearly plan early can cost you. **Stay with Acrobat if you redact, rewrite PDFs, turn them into Word files or need trusted timestamps.**",
   feedback:
-    "PdfCraft’s grades cover features, compatibility and development. Compatibility is the share of 35 public PDFs whose copies passed every check. The files included a NASA picture book, a US tax form and 26 presentations. We turned the first page and deleted the second with PdfCraft’s command-line tool. Each copy had to open in Acrobat 26.003.22210 with no new error, repair message or question about saving, keep both changes, and look right in both Acrobat and PdfCraft. In Acrobat, we compared 139 of the 1,760 pages with the originals. A program compared the same pages as drawn by PdfCraft’s command-line tool, and we looked at the 24 biggest differences ourselves. Before the test, we decided that a message saying only that a signed file had changed wouldn’t count as a failure. Acrobat said the certification on the original PDF of the US Constitution was valid. On our copy it said the certification was invalid, because the document “has been altered or corrupted since the Certification was applied”. Our two edits did change it, so the copy passed under that rule. All 35 passed, so PdfCraft gets an A. The test says nothing about edited text, forms or redaction. Acrobat’s A is for setting the PDF standard, because Adobe created PDF. We didn’t measure it. Acrobat’s development isn’t graded because Adobe’s release notes couldn’t be read. The features grade counts how many of 14 common PDF jobs each app can do, with half a point for a job that works with a limit. We tried editing, forms, signing, comments, combining, splitting and rearranging pages, redaction and reading scans in PdfCraft 0.23.2 on a Mac. We did the redaction in its window and again with its command-line tool, and everything else with the command-line tool. A word replacement kept its font on all five pages we tried, though bullets and indents shifted on one. We filled in three US government forms, signed a PDF with a certificate we made and added a field. We split a 200-page book into ten files. We ran the redaction in Acrobat Pro twice, with its cleanup of hidden information off and then on. With it on, the word was gone everywhere we looked, but Acrobat turned 155 of the 200 pages into pictures. Everything else, including dragging pages into order in the window, comes from each maker’s documentation. For the scan test, we turned ten English pages into scan-like pictures. Development is the share of full months since the first release that brought a new version. PdfCraft has had only one full month so far. Problems on PdfCraft’s public issue list don’t affect a grade.",
+    "PdfCraft’s grades cover features, compatibility and development. Compatibility is the share of 35 public PDFs whose copies passed every check. The files included a NASA picture book, a US tax form and 26 presentations. We turned the first page and deleted the second with PdfCraft’s command-line tool. Each copy had to open in Acrobat 26.003.22210 with no new error, repair message or question about saving, keep both changes, and look right in both Acrobat and PdfCraft. In Acrobat, we compared 139 of the 1,760 pages with the originals. A program compared the same pages as drawn by PdfCraft’s command-line tool, and we looked at the 24 biggest differences ourselves. Before the test, we decided that a message saying only that a signed file had changed wouldn’t count as a failure. Acrobat said the certification on the original PDF of the US Constitution was valid. On our copy it said the certification was invalid, because the document “has been altered or corrupted since the Certification was applied”. Our two edits did change it, so the copy passed under that rule. All 35 passed, so PdfCraft gets an A. The test says nothing about edited text, forms or redaction. Acrobat’s A is for setting the PDF standard, because Adobe created PDF. We didn’t measure it. Acrobat’s development isn’t graded because Adobe’s release notes couldn’t be read. The features grade counts how many of 14 common PDF jobs each app can do, with half a point for a job that works with a limit. We tried editing, forms, signing, comments, combining, splitting and rearranging pages, redaction and reading scans in PdfCraft 0.23.2 on a Mac. We did the redaction in its window and again with its command-line tool, and everything else with the command-line tool. A word replacement kept its font on all five pages we tried, though bullets and indents shifted on one. We filled in three US government forms, signed a PDF with a certificate we made and added a field. We split a 200-page book into ten files. We ran the redaction in Acrobat Pro twice, with its cleanup of hidden information off and then on. With it on, the word was gone everywhere we looked, but Acrobat turned 155 of the 200 pages into pictures. Everything else, including dragging pages into order in the window, comes from each maker’s documentation. For the scan test, we turned ten English pages into scan-like pictures. Development is the share of full months since the first release that brought a new version. PdfCraft has had only one full month so far. Complaints quoted here come from PdfCraft’s public issue list, where people go when something breaks, and don’t affect a grade.",
   activity:
     "**PdfCraft is changing quickly.** Its first version came out in October 2026, and nearly all of this work landed in October and November. The count includes automated changes. A busy chart doesn’t mean a finished app: its makers rate it about 55% ready for everyday work.",
   original: "acrobat",
@@ -251,4 +251,38 @@ export const pdfcraft: AppGuide = {
     "sign-documents":
       "We tried typed and certificate signatures in PdfCraft. Its documentation lists drawn ones too.",
   },
+  reports: [
+    {
+      name: "PdfCraft",
+      love: "Fans like **getting away from the subscription**. One has already cancelled Acrobat.",
+      miss: "People miss **printing they can count on and sharp text**. These complaints come from PdfCraft’s public issue list, where people go when something breaks.",
+      quotes: [
+        {
+          text: "PdfCraft works well enough for me that I cancelled my subscription",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50065902",
+        },
+        {
+          text: "And the pdfCraft is so much better than every pdf site on the internet.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50052553",
+        },
+        {
+          text: "it prints in color",
+          source: "GitHub, 2026, on ticking the grayscale box",
+          href: "https://github.com/storytold/pdfcraft/issues/9275",
+        },
+        {
+          text: "Since 0.23.0 page content renders soft.",
+          source: "GitHub, 2026",
+          href: "https://github.com/storytold/pdfcraft/issues/8820",
+        },
+        {
+          text: "recognising a scanned German page turns every accented letter into „?“",
+          source: "GitHub, 2026",
+          href: "https://github.com/storytold/pdfcraft/issues/524",
+        },
+      ],
+    },
+  ],
 };

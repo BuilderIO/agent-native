@@ -285,23 +285,28 @@ export const solidworks: GuideData = {
     },
     {
       name: "FreeCAD",
-      love: "**The interface got better.** One user found it much improved after the 1.0 release.",
-      miss: "**Tools can be hard to find.** Even a regular user struggles to discover what the interface can do.",
+      love: "Two users found FreeCAD easier to use or more reliable to edit in after version 1.0.",
+      miss: "One user prefers the way SOLIDWORKS works, and another describes crashes in FreeCAD.",
       quotes: [
         {
-          text: "Have you tried FreeCAD since release 1.0 came out? It has a much improved user interface.",
+          text: "It so far has suited all my needs as well as being significantly easier to use than the pre 1.0 versions.",
           source: "Hacker News, 2025",
-          href: "https://news.ycombinator.com/item?id=45262339",
+          href: "https://news.ycombinator.com/item?id=46341391",
         },
         {
-          text: 'I use FreeCAD a lot, and the word I would use last to describe the UI is "discoverable".',
+          text: "It now seems to be as robust in editing as solidworks or onshape is.. and is now quite usable.",
+          source: "Hacker News, 2025, on version 1.0",
+          href: "https://news.ycombinator.com/item?id=43174928",
+        },
+        {
+          text: "For [non-EDA] CAD, I use SolidWorks, as I find FreeCAD (and OpenSCAD) is not in the same quality and user-experience tier.",
           source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=47501144",
+          href: "https://news.ycombinator.com/item?id=47093023",
         },
         {
-          text: "I use FreeCAD, but it definitely leaves some UX refinement to be desired.",
-          source: "Hacker News, 2025",
-          href: "https://news.ycombinator.com/item?id=43888444",
+          text: "Now, if the random crashing were fixed, that would make a real difference for me...",
+          source: "Hacker News, 2025, on version 1.0",
+          href: "https://news.ycombinator.com/item?id=46344879",
         },
       ],
     },

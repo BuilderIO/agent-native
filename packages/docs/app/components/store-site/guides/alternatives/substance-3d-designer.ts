@@ -130,7 +130,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         good: [
           "**One person likes it better than Designer.** They tried it after Adobe’s takeover, found it easier and more enjoyable, and called Designer clumsy.",
           "**You can end up making textures for fun.** One game maker only wanted help with bumpy surfaces, then found that making whole textures from scratch was fun.",
-          "**You can change a pattern without starting over.** One person liked how quickly they could adjust shapes and textures.",
+          "**It suits stylized games as well as realistic ones.** One person used it for fake pixel art, so they can change the pattern or colors and the details follow.",
         ],
         bad: [
           "**Painter won’t get your sliders.** Material Maker doesn’t make the SBSAR files Designer hands over, so whoever paints with your material gets finished images.",
@@ -138,16 +138,22 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         ],
         quotes: [
           {
-            kind: "good",
             text: "Surprisingly I found it much easier and enjoyable to use.",
             source: "Hacker News, 2023",
             url: "https://news.ycombinator.com/item?id=36614669",
+            kind: "good",
           },
           {
+            text: "It's free and fabulous.",
+            source: "Hacker News, 2025",
+            url: "https://news.ycombinator.com/item?id=44663316",
             kind: "good",
+          },
+          {
             text: "I honestly only got Material Maker to help me out with making some normal maps but it turns out making your own textures from scratch is actually pretty fun",
             source: "Bluesky, 2026",
             url: "https://bsky.app/profile/youmegravity.itch.io/post/3myhiq3lzws2m",
+            kind: "good",
           },
         ],
         questions: [

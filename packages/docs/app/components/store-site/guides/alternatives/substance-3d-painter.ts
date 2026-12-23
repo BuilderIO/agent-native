@@ -221,15 +221,40 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         bad: [
           "**Its maker tells you to read the manual before you buy,** to learn which parts still need work. That’s fair warning, and good advice.",
           "**Layers confused one experienced user.** In 2023 they called ArmorPaint’s layers baffling and preferred an add-on they found for Blender. That was before version 1.0, so see for yourself.",
+          "**It’s hard to find fresh lessons.** One person looking for tutorials on the newer versions couldn’t find any.",
+        ],
+        quotes: [
+          {
+            text: "Honestly not quite the same but its promissing.",
+            source: "Bluesky, 2026",
+            url: "https://bsky.app/profile/darkdraketom.bsky.social/post/3mys3s5j3ts2i",
+            kind: "good",
+          },
+          {
+            text: "ArmorPaint, and it has a beautiful UI",
+            source: "Hacker News, 2021",
+            url: "https://news.ycombinator.com/item?id=26084254",
+            kind: "good",
+          },
+          {
+            text: "ArmorPaint feels pre pre alpha.",
+            source: "Hacker News, 2023, before version 1.0",
+            url: "https://news.ycombinator.com/item?id=35509621",
+            kind: "bad",
+          },
         ],
         questions: [
           {
             q: "Can I get ArmorPaint for free?",
-            a: "**Yes, if you build it from the source code.** The ready-made download costs $19 once.",
+            a: "**Yes, if you build it from the source code.** One person says that isn’t too difficult, though you’ll need some comfort with developer tools. Otherwise it’s $19 once.",
             sources: [
               [
                 "ArmorPaint’s download page",
                 "https://armorpaint.org/download.html",
+              ],
+              [
+                "One user on ArmorPaint",
+                "https://bsky.app/profile/fluffypuppykasey.com/post/3n57adkd4gc2g",
               ],
             ],
           },
@@ -268,16 +293,22 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         ],
         quotes: [
           {
-            kind: "good",
-            text: "Surprisingly I found it much easier and enjoyable to use.",
+            text: "MM has some manual painting capabilities, but it's not a full-fledged painting app.",
             source: "Hacker News, 2023",
             url: "https://news.ycombinator.com/item?id=36614669",
+            kind: "bad",
           },
           {
+            text: "It's free and fabulous.",
+            source: "Hacker News, 2025",
+            url: "https://news.ycombinator.com/item?id=44663316",
             kind: "good",
+          },
+          {
             text: "I honestly only got Material Maker to help me out with making some normal maps but it turns out making your own textures from scratch is actually pretty fun",
             source: "Bluesky, 2026",
             url: "https://bsky.app/profile/youmegravity.itch.io/post/3myhiq3lzws2m",
+            kind: "good",
           },
         ],
         questions: [

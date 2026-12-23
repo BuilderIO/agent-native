@@ -133,28 +133,28 @@ export const conductor: GuideData = {
   feedback: [
     {
       name: "Conductor",
-      love: "**Separate workspaces are easy to set up.** People run several coding agents at once without having to manage a copy of the project for each one.",
-      miss: "**Crashes interrupted work.** One early user had to restart their laptop twice a day. Another couldn’t get Conductor to start one morning.",
+      love: "“A beautiful clean UI, great UX and just an overall smooth experience,” writes one person, who calls it “a huge productivity boost”. For another, the automatic copy of the project for each agent is “the killer feature”.",
+      miss: "Openness and stability. “I don’t want to give up my freedom and get heavily reliant on closed source,” says one person who otherwise likes it. An early user stopped when their laptop “needed to be rebooted twice a day”. Older complaints about controlling it from elsewhere are out of date, because its iPhone app can now do that.",
       quotes: [
         {
-          text: "Worktrees took way too much setup and hand-holding for me, but https://conductor.build made it easy!",
+          text: "a huge productivity boost",
           source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=46492661",
+          href: "https://news.ycombinator.com/item?id=50370579",
         },
         {
-          text: "I'm using conductor.build and running both Claude Code and Codex. It's taken 95% of my workflow and I'm loving it",
-          source: "Hacker News, 2025",
-          href: "https://news.ycombinator.com/item?id=46029331",
+          text: "the killer feature",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=47619699",
         },
         {
-          text: "I really didn't like the extra stuff conductor added to the UX (the text rendering always drove me nuts).",
+          text: "I don't want to give up my freedom and get heavily reliant on closed source",
           source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=48239761",
+          href: "https://news.ycombinator.com/item?id=46936390",
         },
         {
-          text: "Conductor's been crashing on startup all morning, and nothing I try fixes it.",
+          text: "needed to be rebooted twice a day",
           source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=47650258",
+          href: "https://news.ycombinator.com/item?id=47871275",
         },
       ],
     },
@@ -227,5 +227,5 @@ export const conductor: GuideData = {
   takeaway:
     "**Switch to T3 Code** if you use Windows, Linux or Android, or want an app you can inspect and change.\n\n**Stay with Conductor** if you want agents running in the cloud without looking after a server, or its path from task to merged pull request already suits you.\n\nAgent-Native Desktop, which we make, is built on T3 Code.",
   method:
-    "Versions. Conductor 0.107.2 and T3 Code 0.1.17 (Beta), December 2026. Features and prices come from each product’s own pages, read December 22, 2026.\n\nFeature score. One point for supported, half for partial, none for missing, across 12 rows. Conductor scores 10.5 and T3 Code 11.\n\nCompatibility. Doesn’t apply. Both work on ordinary Git repositories, so nothing has to be converted.\n\nUser feedback. T3 Code’s grade comes from Hacker News, Bluesky and blogs. A positive report is worth one point and a mixed one half. Its public issue list only collects problems, so it doesn’t count. Conductor’s user feedback isn’t graded yet.\n\nDevelopment. The number of months with a dated public release, out of the last 12 full months, or every full month since the first release if that’s shorter. Conductor had releases in 12 of 12 months. T3 Code’s first release was in March 2026, and it has had one in each of the 8 full months since.\n\nPictures. All the pictures of Conductor and T3 Code are their makers’ own, and some show made-up projects. We didn’t use a Conductor account, so nothing about Conductor comes from our own testing. What we say about T3 Code comes from its documentation and its users.\n\nA Claude model wrote this page, and Gemini, Muse and GPT models helped sort the user reviews. Conductor is now part of Meta, which also makes Muse, and Anthropic, Google and OpenAI have their own apps for running coding agents.",
+    "Versions. Conductor 0.107.2 and T3 Code 0.1.17 (Beta), December 2026. Features and prices come from each product’s own pages, read December 22, 2026.\n\nFeature score. One point for supported, half for partial, none for missing, across 12 rows. Conductor scores 10.5 and T3 Code 11.\n\nCompatibility. Doesn’t apply. Both work on ordinary Git repositories, so nothing has to be converted.\n\nUser feedback. T3 Code’s grade comes from Hacker News, Bluesky and blogs. A positive report is worth one point and a mixed one half. Its public issue list only collects problems, so it doesn’t count. Conductor’s user feedback isn’t graded yet.\n\nDevelopment. The number of months with a dated public release, out of the last 12 full months, or every full month since the first release if that’s shorter. Conductor had releases in 12 of 12 months. T3 Code’s first release was in March 2026, and it has had one in each of the 8 full months since.\n\nPictures. All the pictures of Conductor and T3 Code are their makers’ own, and some show made-up projects. We didn’t use a Conductor account, so nothing about Conductor comes from our own testing. What we say about T3 Code comes from its documentation and its users.\n\nA Claude model wrote this page, and Gemini and Muse models helped sort the user reviews. Conductor is now part of Meta, which also makes Muse, and Anthropic and Google have their own apps for running coding agents.",
 };

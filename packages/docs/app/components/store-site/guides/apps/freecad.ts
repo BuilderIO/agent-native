@@ -258,5 +258,32 @@ export const freecad: AppGuide = {
         },
       ],
     },
+    {
+      name: "FreeCAD",
+      love: "One user found FreeCAD **easier to use** after the 1.0 update. Another found editing earlier operations more reliable.",
+      miss: "One user preferred working in SOLIDWORKS. Another reported **unexpected crashes** in FreeCAD 1.0.",
+      quotes: [
+        {
+          text: "It so far has suited all my needs as well as being significantly easier to use than the pre 1.0 versions.",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=46341391",
+        },
+        {
+          text: "It now seems to be as robust in editing as solidworks or onshape is.. and is now quite usable.",
+          source: "Hacker News, 2025, on version 1.0",
+          href: "https://news.ycombinator.com/item?id=43174928",
+        },
+        {
+          text: "For [non-EDA] CAD, I use SolidWorks, as I find FreeCAD (and OpenSCAD) is not in the same quality and user-experience tier.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=47093023",
+        },
+        {
+          text: "Now, if the random crashing were fixed, that would make a real difference for me...",
+          source: "Hacker News, 2025, on version 1.0",
+          href: "https://news.ycombinator.com/item?id=46344879",
+        },
+      ],
+    },
   ],
 };

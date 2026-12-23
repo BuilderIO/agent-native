@@ -206,6 +206,30 @@ export const vikunja: AppGuide = {
       "https://try.vikunja.io",
     ],
   ],
+  reports: [
+    {
+      name: "Vikunja",
+      love: "**People like that Vikunja is theirs to run.** One moved to it to get away from apps that hold features back for subscribers. Others share it with a partner or a team.",
+      miss: "**Some find Vikunja rough around the edges.** One person who tried it in place of Microsoft To Do missed its subtasks. Vikunja handles them by linking separate tasks. Another, in a 2025 post, wished it worked better from the keyboard and had trouble with the mobile version. That was before the new Android app, which is out for testing.",
+      quotes: [
+        {
+          text: "Finally I found vikunja, put it on my home cluster, and it's been a game changer. We never run out of milk due to a lack of communication",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=44867593",
+        },
+        {
+          text: "I tried just about every task management app out there, and Vikunja was the only one that ticked all the boxes for me.",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=45801077",
+        },
+        {
+          text: "Vikunja is still pretty rough around the edges, and it gets confusing with complex setup.",
+          source: "Bluesky, 2026",
+          href: "https://bsky.app/profile/mozg-studio.org/post/3n3evacxpvs2t",
+        },
+      ],
+    },
+  ],
   notes: {
     "typed-dates": "",
     "plan-day":
