@@ -26,6 +26,13 @@ const slides = [original, ...sections].map(
   (item) => [item, item.slides] as const,
 );
 
+const shot = {
+  src: "/made-up.webp",
+  width: 1600,
+  height: 1000,
+  alt: "A made-up window",
+};
+
 /** Any review, without its pictures. */
 function bare(id: string): AppGuide {
   const review = reviewFor(id);
@@ -125,12 +132,6 @@ it("gives a guide without pictures one column, no frame and no gallery", async (
 });
 
 it("shows the only picture left on its own", async () => {
-  const shot = {
-    src: "/made-up.webp",
-    width: 1600,
-    height: 1000,
-    alt: "A made-up window",
-  };
   reviews.splice(
     reviews.findIndex(({ id }) => id === "zettlr"),
     1,
@@ -189,8 +190,14 @@ it("borrows no Store screenshot on a translated guide either", async () => {
       ({ src }) => html.includes(src) || JSON.stringify(page).includes(src),
     );
   expect(used(await guide("typora", "fr-fr"))).toEqual([]);
-  // With their pictures back, the same guide shows them.
-  reviews.splice(0, reviews.length, ...published);
+  // Once those reviews have a picture, the same guide shows them.
+  reviews.splice(
+    0,
+    reviews.length,
+    ...published.map((review) =>
+      bareIds.includes(review.id) ? { ...review, window: shot } : review,
+    ),
+  );
   expect(used(await guide("typora", "fr-fr"))).not.toEqual([]);
 });
 
