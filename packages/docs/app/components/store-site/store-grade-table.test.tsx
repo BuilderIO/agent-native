@@ -21,6 +21,7 @@ import {
   countText,
   defaults,
   featureScore,
+  fileNotes,
   fitScore,
   gradeColumns,
   gradeNotesMarkdown,
@@ -1069,4 +1070,41 @@ it("keeps the sole source beside the feedback grade and in Markdown", () => {
   expect(
     gradesMarkdown(appValues(guideScore(full)), Array(6).fill(true)).join(" "),
   ).not.toContain(feedbackSource);
+});
+
+it("says once, in the open, which files a letter comes from", () => {
+  const files = { passed: 9, total: 10, label: "Files" };
+  const graded = (name: string, note?: string) => ({
+    ...appValues(
+      fitScore(
+        { ...full, app: name, compatibility: { ...files, note } },
+        defaults,
+      ),
+    ),
+    name,
+  });
+  const note = "Graded on ten small files.";
+  // One note for the set, and an app’s own remark only in its panel.
+  expect(
+    fileGrade("sample", "One", {
+      sample: { ...files, passed: { One: 9 }, note, notes: { One: "Remark." } },
+    }),
+  ).toMatchObject({ note, detail: "Remark." });
+  const pair = [graded("One", note), graded("Two", note), graded("Three")];
+  expect(fileNotes(pair)).toEqual(["One and Two: graded on ten small files."]);
+  expect(gradeNotesMarkdown(gradeCoverage(pair))).toContain(
+    "One and Two: graded on ten small files.",
+  );
+  // A review has one app beside the original, so it needs no name.
+  expect(fileNotes([graded("One", note)])).toEqual([note]);
+  expect(fileNotes([graded("Three")])).toEqual([]);
+  const view = render(
+    <GradeTable
+      products={[
+        photoshop(null),
+        appGrades(app, "PhotoCraft", full, undefined, "reports"),
+      ]}
+    />,
+  );
+  expect(view.getByText(/^Graded on 22 small sample files/)).toBeTruthy();
 });
