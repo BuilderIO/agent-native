@@ -220,8 +220,9 @@ function checkVideo(data: Buffer) {
   }
   function one(entries: ReturnType<typeof boxes>, type: string) {
     const matches = entries.filter((entry) => entry.type === type);
-    requireValid(matches.length === 1, "MP4 " + type);
-    return matches[0]!.body;
+    const match = matches.at(0);
+    requireValid(match && matches.length === 1, "MP4 " + type);
+    return match.body;
   }
   const top = boxes(data);
   const movie = one(top, "moov");

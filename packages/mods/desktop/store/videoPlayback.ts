@@ -6,7 +6,7 @@ export function attachVideo(
   control: HTMLButtonElement,
   update: (paused: boolean) => void,
 ) {
-  if (!window.IntersectionObserver || !window.matchMedia) return;
+  if (!("IntersectionObserver" in window) || !("matchMedia" in window)) return;
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const data = window.matchMedia("(prefers-reduced-data: reduce)");
   const connection = (navigator as Navigator & { connection?: Connection })
@@ -80,7 +80,7 @@ export function attachVideo(
     clear();
   };
   const changes = [motion, data, connection];
-  for (const source of changes) source?.addEventListener?.("change", sync);
+  for (const source of changes) source?.addEventListener("change", sync);
   document.addEventListener("visibilitychange", sync);
   control.addEventListener("click", toggle);
   video.addEventListener("playing", show);
@@ -93,7 +93,7 @@ export function attachVideo(
     disposed = true;
     loading.disconnect();
     playing.disconnect();
-    for (const source of changes) source?.removeEventListener?.("change", sync);
+    for (const source of changes) source?.removeEventListener("change", sync);
     document.removeEventListener("visibilitychange", sync);
     control.removeEventListener("click", toggle);
     video.removeEventListener("playing", show);
