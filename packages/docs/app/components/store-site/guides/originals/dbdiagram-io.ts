@@ -38,7 +38,7 @@ export const dbdiagramIo: OriginalGuide = {
     summary:
       "**drawDB imported a small PostgreSQL file sooner in all six rounds**, in about 0.14 seconds against 1.34.",
     scope:
-      "One import in the web versions, six rounds each, on one M4 Max. We grade speed on at least three jobs, so it isn’t graded.",
+      "An import in the web versions, six rounds each, on one M4 Max. We grade speed on at least three jobs and timed fewer, so it isn’t graded.",
     method:
       "On December 20, 2026, we ran both websites in Chromium 159 and switched which one went first each round. The import time includes choosing the file and confirming the import. Once the expected diagram appeared, our script waited two more animation frames before stopping the clock.",
     limits:
