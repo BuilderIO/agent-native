@@ -1,6 +1,5 @@
 // @vitest-environment happy-dom
 
-import "./__tests__/mock-selection-cleanup";
 import { docToNfm, nfmToDoc } from "@shared/nfm";
 import {
   VISUAL_INDENT,
@@ -40,6 +39,7 @@ import * as Y from "yjs";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
 
+import { mockSelectionSync } from "./__tests__/mock-selection-cleanup";
 import {
   createSuggestionDraftSession,
   previewSuggestionDraft,
@@ -5965,6 +5965,7 @@ describe("VisualEditor markdown round-tripping", () => {
         ),
       );
 
+    mockSelectionSync("page-a");
     const adoptionServer = fakeSnapshotAdoptionServer();
     try {
       act(() => {
