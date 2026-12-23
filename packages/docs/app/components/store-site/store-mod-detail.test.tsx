@@ -17,6 +17,7 @@ import {
 import { modExample } from "./store-mod-examples";
 import { ModPromoGrid, ModsBrowser } from "./store-mods";
 import { mods } from "./store-mods-data";
+import { StoreVideo } from "./store-video";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
   ...(await original<typeof import("@agent-native/core/client/i18n")>()),
@@ -377,5 +378,32 @@ it.each(["zed-open-workspace", "zed-compare-syntax"])(
       modExample(mod.id, "en-US")?.sample,
     );
     expect(screen.queryByRole("table")).toBeNull();
+  },
+);
+
+it.each([720, 800])(
+  "reserves the 1280 by %i clip before loading media",
+  (height) => {
+    const { container } = render(
+      <StoreVideo
+        clip={{ src: "/clip.mp4", width: 1280, height }}
+        poster="/still.webp"
+        alt="History wipe"
+      />,
+    );
+    const video = container.querySelector("video");
+    expect(
+      Number.parseFloat(video?.parentElement?.style.aspectRatio ?? ""),
+    ).toBeCloseTo(1280 / height);
+    expect(video?.getAttribute("src")).toBeNull();
+    expect(video?.preload).toBe("none");
+    expect(video?.loop).toBe(true);
+    expect(video?.muted).toBe(true);
+    expect(video?.playsInline).toBe(true);
+    expect(video?.controls).toBe(false);
+    expect(container.querySelector("img")?.getAttribute("src")).toBe(
+      "/still.webp",
+    );
+    expect(container.querySelector("button")?.hidden).toBe(true);
   },
 );

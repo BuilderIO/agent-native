@@ -3,12 +3,14 @@ import { useT } from "@agent-native/core/client/i18n";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 
+import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import { type App, appScreenshots, homeCatalog } from "./store-content";
 import { listingText } from "./store-listing-copy";
 import type { TileTheme } from "./store-palettes";
 import { Rail } from "./store-rail";
 import { useFeaturedShelf } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
+import { StoreVideo } from "./store-video";
 
 const asset = "/store-preview/icons/";
 export const storeTitle =
@@ -78,6 +80,7 @@ export function FeatureCard({
   name,
   summary,
   image,
+  video,
   dimensions,
   srcSet,
   eager = false,
@@ -92,6 +95,7 @@ export function FeatureCard({
   name: string;
   summary: string;
   image: string;
+  video?: StoreClip | undefined;
   dimensions?: { width: number; height: number };
   srcSet?: string | undefined;
   eager?: boolean;
@@ -131,35 +135,55 @@ export function FeatureCard({
       </Link>
     );
   }
-  return (
-    <Link
-      data-an-prefetch="viewport"
-      to={to}
-      data-art={theme.finish}
-      style={theme.style}
-      className="store-poster group @container block h-full overflow-hidden rounded-2xl no-underline hover:no-underline"
+  const card = {
+    "data-art": theme.finish,
+    style: theme.style,
+    className:
+      "store-poster group @container block h-full overflow-hidden rounded-2xl no-underline hover:no-underline",
+  };
+  const content = (
+    <div
+      className={`flex h-full min-h-[215px] items-center justify-between gap-[3cqw] p-[5cqw] @min-[470px]:min-h-[255px] ${closeUp ? "@max-[500px]:flex-col-reverse @max-[500px]:gap-5" : ""}`}
     >
       <div
-        className={`flex h-full min-h-[215px] items-center justify-between gap-[3cqw] p-[5cqw] @min-[470px]:min-h-[255px] ${closeUp ? "@max-[500px]:flex-col-reverse @max-[500px]:gap-5" : ""}`}
+        className={`flex w-[44%] min-w-0 flex-col items-start gap-3 ${closeUp ? "@max-[500px]:w-full" : ""}`}
       >
-        <div
-          className={`flex w-[44%] min-w-0 flex-col items-start gap-3 ${closeUp ? "@max-[500px]:w-full" : ""}`}
-        >
-          <h3 className="m-0 flex items-center gap-3 text-[clamp(14px,5.5cqw,32px)] font-bold leading-[1.08] tracking-[-0.035em] [overflow-wrap:anywhere]">
-            {closeUp && badge}
-            {name}
-          </h3>
-          <p className="m-0 text-[clamp(13px,3cqw,16px)] leading-snug">
-            {summary}
-          </p>
-          <span className="mt-1 max-w-full rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-inherit">
-            {action}
-          </span>
-        </div>
-        <div
-          className={`relative w-[53%] min-w-0 motion-safe:transition-transform motion-safe:group-hover:scale-[1.025] ${closeUp ? "@max-[500px]:w-full" : ""}`}
-        >
-          {closeUp ?? (
+        <h3 className="m-0 flex items-center gap-3 text-[clamp(14px,5.5cqw,32px)] font-bold leading-[1.08] tracking-[-0.035em] [overflow-wrap:anywhere]">
+          {closeUp && badge}
+          {video ? (
+            <Link
+              data-an-prefetch="viewport"
+              to={to}
+              className="text-inherit no-underline after:absolute after:inset-0 after:z-10 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2"
+            >
+              {name}
+            </Link>
+          ) : (
+            name
+          )}
+        </h3>
+        <p className="m-0 text-[clamp(13px,3cqw,16px)] leading-snug">
+          {summary}
+        </p>
+        <span className="mt-1 max-w-full rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-inherit">
+          {action}
+        </span>
+      </div>
+      <div
+        className={`relative w-[53%] min-w-0 ${video ? "pointer-events-none" : "motion-safe:transition-transform motion-safe:group-hover:scale-[1.025]"} ${closeUp ? "@max-[500px]:w-full" : ""}`}
+      >
+        {video ? (
+          <div
+            className="mx-auto rounded-lg shadow-xl"
+            style={{
+              maxWidth:
+                ((carousel ? 30 : 40) * video.width) / video.height + "cqw",
+            }}
+          >
+            <StoreVideo clip={video} poster={image} alt="" tile />
+          </div>
+        ) : (
+          (closeUp ?? (
             <StoreScreenshot
               hero={eager}
               srcSet={srcSet}
@@ -173,10 +197,19 @@ export function FeatureCard({
               alt=""
               className={`mx-auto block max-w-full rounded-lg shadow-xl ${carousel ? "max-h-[30cqw]" : "max-h-[40cqw]"}`}
             />
-          )}
-          {!closeUp && badge && <CornerBadge>{badge}</CornerBadge>}
-        </div>
+          ))
+        )}
+        {!closeUp && badge && <CornerBadge>{badge}</CornerBadge>}
       </div>
+    </div>
+  );
+  return video ? (
+    <div {...card} className={card.className + " relative"}>
+      {content}
+    </div>
+  ) : (
+    <Link data-an-prefetch="viewport" to={to} {...card}>
+      {content}
     </Link>
   );
 }
