@@ -34,6 +34,8 @@ const agentChatMocks = vi.hoisted(() => ({
 
 vi.mock("@/lib/agent-chat", () => agentChatMocks);
 
+import { GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE } from "@/pages/design-editor/generation-prompt-directives";
+
 import {
   buildGenerationBriefContext,
   useQuestionFlow,
@@ -278,6 +280,106 @@ describe("useQuestionFlow sendContinuation tab tracking", () => {
 
     await cleanup();
   });
+
+  it.each([
+    ["answering", "handleSubmit", "Create a LinkedIn ad"],
+    ["skipping", "handleSkip", "Create a LinkedIn ad"],
+    [
+      "answering a responsive prompt",
+      "handleSubmit",
+      "Create a simple birthday invitation card",
+    ],
+    [
+      "skipping a responsive prompt",
+      "handleSkip",
+      "Create a simple birthday invitation card",
+    ],
+  ] as const)(
+    "tells the generating continuation to read saved markup before screenshot repairs when %s",
+    async (_label, action, prompt) => {
+      const { cleanup } = await renderProbe({
+        designId: "design-1",
+        continuationTabId: null,
+        getGenerationBrief: () => ({ prompt }),
+      });
+
+      await act(async () => {
+        if (!latestHook) throw new Error("The question flow was not mounted");
+        if (action === "handleSubmit")
+          latestHook.handleSubmit({ q1: "answer" });
+        else latestHook.handleSkip();
+      });
+
+      const call = agentChatMocks.sendToDesignAgentChat.mock.calls[0]?.[0] as
+        | {
+            context?: string;
+          }
+        | undefined;
+      if (!call) throw new Error("Expected a question continuation");
+      const context = call.context ?? "";
+      const snapshot = context.indexOf("get-design-snapshot");
+      const screenshot = context.indexOf("take-design-screenshot");
+
+      expect(context).toContain("pass each `savedFiles[].id` it returns");
+      expect(context).toContain(
+        GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
+      );
+      expect(context).toContain(
+        "For `present-design-variants`, follow the variant pick instructions.",
+      );
+      expect(screenshot).toBeGreaterThan(-1);
+      expect(snapshot).toBeGreaterThan(-1);
+      expect(snapshot).toBeLessThan(screenshot);
+
+      await cleanup();
+    },
+  );
+
+  it.each([
+    ["answering", "handleSubmit"],
+    ["skipping", "handleSkip"],
+  ] as const)(
+    "keeps the variant pick flow and carries the generate-design-scoped repair directive for an explicit variant prompt when %s",
+    async (_label, action) => {
+      const { cleanup } = await renderProbe({
+        designId: "design-1",
+        continuationTabId: null,
+        getGenerationBrief: () => ({
+          prompt: "Explore 3 directions for a habit tracker app",
+        }),
+      });
+
+      await act(async () => {
+        if (!latestHook) throw new Error("The question flow was not mounted");
+        if (action === "handleSubmit")
+          latestHook.handleSubmit({ q1: "answer" });
+        else latestHook.handleSkip();
+      });
+
+      const call = agentChatMocks.sendToDesignAgentChat.mock.calls[0]?.[0] as
+        | {
+            context?: string;
+          }
+        | undefined;
+      if (!call) throw new Error("Expected a question continuation");
+      const context = call.context ?? "";
+
+      expect(context).toContain("pass each `savedFiles[].id` it returns");
+      expect(context).toContain(
+        GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
+      );
+      expect(context).toContain(
+        "For `present-design-variants`, follow the variant pick instructions.",
+      );
+      expect(context).toContain(
+        action === "handleSubmit"
+          ? "Call `get-design-snapshot` exactly once with the kept screen's fileId"
+          : "unless the original prompt explicitly requested options",
+      );
+
+      await cleanup();
+    },
+  );
 
   it("reads the selection at send time, not at render time", async () => {
     const selectionRef: {
