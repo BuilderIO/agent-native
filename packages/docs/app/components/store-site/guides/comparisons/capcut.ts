@@ -36,15 +36,15 @@ export const capcut: GuideData = {
       {
         id: "ramps",
         name: "Gradual speed changes",
-        values: ["verified", "verified", "verified", "verified", "unknown"],
+        values: ["verified", "verified", "verified", "verified", "missing"],
         sources: [
           "https://www.capcut.com/tools/slow-motion-video-editor",
           "#scoring",
           "https://docs.kdenlive.org/en/cutting_and_assembling/editing.html#time-remapping",
           "https://www.shotcut.org/features/",
-          "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md",
+          "https://github.com/storytold/filmcraft/issues/510",
         ],
-        note: "In Concat on Linux, the Hero speed curve shortened our narration and moved the captions with it. The Montage curve shortened a video clip and left a gap before the next one. Check the next cut after changing speed. We couldn’t confirm speed curves in FilmCraft 0.21.1.",
+        note: "In Concat on Linux, the Hero speed curve shortened our narration and moved the captions with it. The Montage curve shortened a video clip and left a gap before the next one. Check the next cut after changing speed. FilmCraft 0.21.1 has a Time Remapping control, but an open bug report says it doesn’t change how a clip plays.",
         tested: [1],
       },
       {
