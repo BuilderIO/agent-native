@@ -104,7 +104,7 @@ export const photocraft: AppGuide = {
     "**Switch if you edit photos for yourself and can live with an early alpha.** Save often, because people still report crashes. PhotoCraft is also a good second editor for opening and fixing PSDs.\n\n**Stay with Photoshop if you depend on plug-ins, clean cutouts, Generative Fill or warped Smart Objects.** PhotoCraft can flatten a warped mockup when you swap the picture inside. A free editor gets expensive quickly if you have to redo that work by hand.",
   method: [
     [
-      "We haven’t graded performance, and we leave out jobs that both apps finish in less than a second, such as opening the 340 MB PSD. ",
+      "We haven’t graded performance. ",
       {
         text: "How we timed it",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/large-psd.md",

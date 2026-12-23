@@ -582,8 +582,7 @@ it("uses the same PSD import and PNG write observations for all three native edi
     ].map((r) => r.map((v) => expect.closeTo(v, 3))),
   );
   const extras = recordedFieldwork("photoshop")?.additionalTrials;
-  // oracle-change: The editors ran in a fixed order with too much spread, so the
-  // times stay on the page without a grade.
+  // oracle-change: The editors ran in a fixed order with too much spread, so the times have no grade.
   expect(speedRatios(apps, trial, extras)).toEqual([null, null, null]);
   // oracle-change: Only opening the PSD takes any of them a second, and one task isn’t enough for a grade.
   const valid = { ...trial, unranked: false };
@@ -593,18 +592,10 @@ it("uses the same PSD import and PNG write observations for all three native edi
   expect(speedRatios(apps, valid, extras)).toEqual([null, null, null]);
 });
 
-it("shows only the Photoshop timings that take one of the apps a second", () => {
-  const data = storeFieldwork("en-US", "photoshop");
-  assert.isDefined(data?.trial);
-  expect(
-    [data.trial, ...(data.additionalTrials ?? [])].map(({ runs }) =>
-      runs.map(({ app, tasks }) => [app, ...tasks.map(({ task }) => task)]),
-    ),
-  ).toEqual(
-    ["Open a 340 MB PSD", "Launch to Open dialog"].map((task) =>
-      ["Photoshop", "PhotoCraft", "Compositor"].map((app) => [app, task]),
-    ),
-  );
+// oracle-change: No photo editor has a speed grade, so the times stay on record and off the pages.
+it("keeps the ungraded Photoshop timings off the pages", () => {
+  expect(recordedFieldwork("photoshop")?.trial?.runs).toHaveLength(3);
+  expect(storeFieldwork("en-US", "photoshop")).toEqual({});
 });
 
 it("keeps launch and the excluded saves separate from the three-editor study", () => {
@@ -615,9 +606,9 @@ it("keeps launch and the excluded saves separate from the three-editor study", (
   );
   assert.isDefined(launch);
   expect(launch.unranked).toBe(true);
-  expect(matchedTasks(["Photoshop", "PhotoCraft"], launch)[0]?.values).toEqual([
-    3898.734, 1000.68,
-  ]);
+  expect(
+    matchedTasks(["Photoshop", "PhotoCraft", "Compositor"], launch)[0]?.values,
+  ).toEqual([3898.734, 1000.68, 1193.09]);
   const save = extra.find(
     (t) => t.runs[0]?.tasks[0]?.task === "Save a layered PSD",
   );
