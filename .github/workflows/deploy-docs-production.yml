@@ -58,154 +58,22 @@ jobs:
       contents: read
     outputs:
       current: ${{ steps.freshness.outputs.current }}
+      snapshot: ${{ steps.freshness.outputs.snapshot }}
     steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: .github/actions/docs-source-freshness/action.yml
+          sparse-checkout-cone-mode: false
+
       - name: Verify docs source is current before production side effects
         id: freshness
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        env:
-          SOURCE_REF: ${{ inputs.source_ref || github.sha }}
+        uses: ./.github/actions/docs-source-freshness
         with:
-          script: |
-            core.setOutput("current", "false");
-            const sourceRef = process.env.SOURCE_REF.trim().toLowerCase();
-            if (!/^[0-9a-f]{40}$/.test(sourceRef)) {
-              core.setFailed("Docs production source must be a full 40-character commit SHA.");
-              return;
-            }
-
-            const mainSha = (await github.rest.git.getRef({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              ref: "heads/main",
-            })).data.object.sha.toLowerCase();
-            if (sourceRef === mainSha) {
-              core.setOutput("current", "true");
-              return;
-            }
-
-            const comparison = await github.rest.repos.compareCommits({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              base: sourceRef,
-              head: mainSha,
-              per_page: 100,
-              page: 1,
-            });
-            const firstPage = comparison.data;
-            if (!["ahead", "identical"].includes(firstPage.status)) {
-              core.setFailed(`Docs production source ${sourceRef} is no longer an ancestor of main ${mainSha}.`);
-              return;
-            }
-
-            const totalCommits = firstPage.total_commits;
-            const files = firstPage.files;
-            if (
-              !Number.isInteger(totalCommits) ||
-              totalCommits < 0 ||
-              !Array.isArray(firstPage.commits) ||
-              !Array.isArray(files) ||
-              !files.every(
-                (file) =>
-                  typeof file?.filename === "string" &&
-                  (file.previous_filename === undefined ||
-                    typeof file.previous_filename === "string"),
-              ) ||
-              files.length >= 300
-            ) {
-              core.setFailed("Cannot verify all newer docs deployment inputs; refusing to publish this queued source.");
-              return;
-            }
-
-            const pageSize = 100;
-            const pageCount = Math.max(1, Math.ceil(totalCommits / pageSize));
-            const commits = [];
-            const commitShas = new Set();
-            for (let page = 1; page <= pageCount; page += 1) {
-              const data = page === 1
-                ? firstPage
-                : (await github.rest.repos.compareCommits({
-                    owner: context.repo.owner,
-                    repo: context.repo.repo,
-                    base: sourceRef,
-                    head: mainSha,
-                    per_page: pageSize,
-                    page,
-                  })).data;
-              const expectedPageCommits = Math.min(
-                pageSize,
-                totalCommits - commits.length,
-              );
-              if (
-                data.status !== firstPage.status ||
-                data.total_commits !== totalCommits ||
-                !Array.isArray(data.commits) ||
-                data.commits.length !== expectedPageCommits
-              ) {
-                core.setFailed("Cannot verify every newer commit in the docs comparison; refusing to publish this queued source.");
-                return;
-              }
-              for (const commit of data.commits) {
-                if (typeof commit.sha !== "string" || commitShas.has(commit.sha)) {
-                  core.setFailed("Docs comparison returned a missing or duplicate commit; refusing to publish this queued source.");
-                  return;
-                }
-                commitShas.add(commit.sha);
-                commits.push(commit);
-              }
-            }
-            if (commits.length !== totalCommits) {
-              core.setFailed("Cannot verify every newer commit in the docs comparison; refusing to publish this queued source.");
-              return;
-            }
-
-            const docsPaths = [
-              ".nvmrc",
-              "package.json",
-              "pnpm-lock.yaml",
-              "pnpm-workspace.yaml",
-              "packages/actions/**",
-              "packages/agentkit/**",
-              "packages/core/**",
-              "packages/core-corpus/**",
-              "packages/design-system/**",
-              "packages/docs/**",
-              "packages/recap-cli/**",
-              "packages/toolkit/**",
-              "scripts/netlify-prebuilt-target.ts",
-              "scripts/netlify-prebuilt-build.ts",
-              "scripts/netlify-migration-url.ts",
-              "scripts/netlify-api-error.ts",
-              "scripts/netlify-api-request.ts",
-              "scripts/netlify-production-sites.json",
-              "scripts/check-function-size-baseline.mjs",
-              "scripts/ssr-boot-smoke.mjs",
-              "scripts/check-production-cache-contract.mjs",
-              ".github/actions/docs-source-freshness/action.yml",
-              ".github/workflows/deploy-docs-production.yml",
-              ".github/workflows/deploy-netlify-prebuilt.yml",
-            ];
-            const matchesDocsPath = (path) => {
-              if (typeof path !== "string") return false;
-              return docsPaths.some((pattern) => {
-                if (!pattern.endsWith("/**")) return path === pattern;
-                const directory = pattern.slice(0, -3);
-                return path === directory || path.startsWith(`${directory}/`);
-              });
-            };
-            const newerDocsChange = files.some((file) =>
-              [file.filename, file.previous_filename].some(matchesDocsPath),
-            );
-            if (newerDocsChange) {
-              const message = `Docs source ${sourceRef} is stale: main contains newer docs deployment inputs.`;
-              if (context.eventName === "workflow_dispatch") {
-                core.setFailed(`Requested ${message}`);
-                return;
-              }
-              core.notice(`Skipping queued ${message}`);
-              return;
-            }
-
-            core.setOutput("current", "true");
+          source-ref: ${{ inputs.source_ref || github.sha }}
+          select-snapshot: "true"
 
   deploy:
     name: docs production prebuilt deploy
@@ -223,7 +91,7 @@ jobs:
       target: production
       site: fw
       caller: docs
-      source_ref: ${{ inputs.source_ref || github.sha }}
+      source_ref: ${{ needs.docs-source-freshness.outputs.snapshot || inputs.source_ref || github.sha }}
       build_context: production
       deploy: true
       deploy_mode: production
@@ -273,11 +141,25 @@ jobs:
         with:
           node-version-file: .nvmrc
 
+      # Compare the pinned snapshot with production, as the publisher does
+      # before migration and upload. A later push keeps its own queue entry.
+      - name: Identify the production site for a delayed push
+        if: needs.docs-source-freshness.outputs.snapshot != ''
+        id: catch_up
+        run: |
+          node >> "$GITHUB_OUTPUT" <<'NODE'
+          const id = require("./scripts/netlify-production-sites.json").fw?.siteId;
+          if (!/^[a-f0-9-]{36}$/i.test(id)) throw Error("Missing docs site ID");
+          console.log("site_id=" + id);
+          NODE
+
       - name: Verify docs source is current after waiting for production site
         id: docs_post_queue_freshness
         uses: ./.docs-freshness-action/.github/actions/docs-source-freshness
         with:
-          source-ref: ${{ inputs.source_ref || github.sha }}
+          source-ref: ${{ needs.docs-source-freshness.outputs.snapshot || inputs.source_ref || github.sha }}
+          live-site-id: ${{ steps.catch_up.outputs.site_id }}
+          netlify-auth-token: ${{ steps.catch_up.outputs.site_id && secrets.NETLIFY_AUTH_TOKEN || '' }}
 
       - name: Disable the docs site's Git-connected Netlify builds
         id: pause
@@ -457,7 +339,9 @@ jobs:
     needs: [pause-netlify-builds, deploy]
     # A queued source rejected before the pause has nothing to restore or hand off.
     # A failed pause may have changed Netlify, so it still needs cleanup.
-    if: ${{ always() && !cancelled() && needs.pause-netlify-builds.result != 'skipped' }}
+    if: >-
+      ${{ always() && !cancelled() && needs.pause-netlify-builds.result != 'skipped' &&
+      (needs.pause-netlify-builds.result == 'failure' || needs.pause-netlify-builds.outputs.freshness_current == 'true') }}
     runs-on: ubuntu-latest
     concurrency:
       group: agent-native-production-site-fw
@@ -574,7 +458,8 @@ jobs:
     # production starts failing or publishes again, not once per merge.
     if: >-
       ${{ !cancelled() && github.event_name == 'push' &&
-      (needs.docs-source-freshness.result == 'failure' || needs.pause-netlify-builds.result != 'skipped') }}
+      (needs.docs-source-freshness.result == 'failure' || needs.pause-netlify-builds.result == 'failure' ||
+      needs.pause-netlify-builds.outputs.freshness_current == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -645,7 +530,7 @@ jobs:
               }
             }
 
-            const commit = context.sha.slice(0, 10);
+            const commit = (needs["docs-source-freshness"].outputs?.snapshot || context.sha).slice(0, 10);
             const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
             if (!published && previous !== "failed") {
               core.setOutput(

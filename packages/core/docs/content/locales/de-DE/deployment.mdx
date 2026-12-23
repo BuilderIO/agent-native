@@ -1,116 +1,69 @@
 ---
 title: "Deployment"
-description: "Stellen Sie eine Agent-Native-App oder einen Workspace auf einer Nitro-kompatiblen Plattform mit einer persistenten PostgreSQL-Datenbank bereit."
+description: "Wählen Sie einen Hoster für eine eigenständige App oder einen Workspace. Vergleichen Sie Node.js, Docker, Serverless-Funktionen und Workers und planen Sie die Datenspeicherung, die Anmeldung und längere Agentenläufe."
+search: "Deployment bereitstellen App Workspace Hosting Datenbank Nitro Node.js Render Docker Vercel Netlify Cloudflare"
 ---
 
-# Deployment
+# Deployment {#deployment}
 
-Agent-Native-Apps laufen auf [Nitro](https://nitro.build). Dieselbe App lässt
-sich daher auf Node.js, Serverless-Funktionen, Edge-Workern oder einem
-verwalteten Hoster bereitstellen. Wählen Sie den Weg, der zu dem passt, was Sie
-ausliefern:
+## Eine App bereitstellen {#deploy-an-app}
 
-<Cards columns={2}>
+Für eine einzelne eigenständige App beginnen Sie mit [Eine App bereitstellen](/docs/deploy-an-app). Dort lernen Sie die fünf Schritte kennen, die bei allen Hostern gleich sind. Folgen Sie anschließend der Anleitung für Ihren Hoster weiter unten.
 
-### :server: [Eine App bereitstellen](/docs/deploy-an-app)
+## Einen Workspace bereitstellen {#deploy-a-workspace}
 
-Bauen und starten Sie eine einzelne eigenständige App auf Node.js, Docker,
-Vercel, Netlify oder Cloudflare Workers.
+Für mehrere Apps mit gemeinsamer Anmeldung unter einer Webadresse folgen Sie der Anleitung [Einen Workspace bereitstellen](/docs/workspace-deployment). Sie erklärt, wie Anfragen zur richtigen App gelangen und wie Apps die Konfiguration gemeinsam nutzen.
 
-### :network: [Einen Workspace bereitstellen](/docs/workspace-deployment)
+## Einen Hoster wählen {#supported-deployment-targets}
 
-Bauen Sie mehrere Apps hinter einem Origin, mit gemeinsamem Login und
-Kommunikation von App zu App über denselben Origin.
+Nitro erstellt den Server. Für jeden Hoster gibt es ein Preset, das vorgibt, welche Dateien Nitro erzeugen soll. Die folgenden Anleitungen enthalten jeweils die Befehle für den Build und den Start oder Upload.
 
-</Cards>
+- [Node.js](/docs/node-js) eignet sich für eine virtuelle Maschine oder einen Dienst, der einen Node-Prozess dauerhaft ausführt. Ein Prozess stellt die Seiten und die API bereit.
+- [Docker](/docs/docker) verpackt diesen Server samt Abhängigkeiten in einem Container-Image. Wählen Sie Docker, wenn Ihr Hoster Container ausführt.
+- [Vercel](/docs/vercel) führt den Server als Funktionen aus. Das bietet sich an, wenn Sie dort bereits Projekte verwalten und ein [vorab erstelltes Deployment](https://vercel.com/docs/cli/deploy#prebuilt) hochladen möchten.
+- [Netlify](/docs/netlify) liefert die fertige Website aus und führt Funktionen aus. Für längere Agentenanfragen unterstützt Netlify auch [Hintergrundfunktionen](/docs/durable-background-runs).
+- [Cloudflare Workers](/docs/cloudflare) führt Ihre App in der Worker-Laufzeitumgebung von Cloudflare aus. Prüfen Sie bei jeder zusätzlichen Serverbibliothek die [Kompatibilität mit den Node.js-APIs](https://developers.cloudflare.com/workers/runtime-apis/nodejs/).
 
-## Agenten, die ihre Funktionen überleben {#durable-agents}
+Weitere Anleitungen gibt es für [Render](/docs/render), [Koyeb](/docs/koyeb), [Deno Deploy](/docs/deno-deploy), [AWS Amplify](/docs/aws-amplify), [AWS Lambda](/docs/aws-lambda) und [Azure Static Web Apps](/docs/azure-static-web-apps).
 
-Agent-Läufe hängen nicht davon ab, dass die Funktion, die sie gestartet hat,
-weiterläuft. Jeder Lauf wird in Ihrer Datenbank geführt: Ein Durchgang, der das
-Zeitlimit einer Serverless-Funktion erreicht, wird in einem neuen Aufruf
-fortgesetzt, ein Browser, der sich neu verbindet, holt die Antwort dort ab, wo
-sie stand, und eine Funktion, die mitten im Durchgang ausfällt, wird
-wiederhergestellt, statt den Chat hängen zu lassen. Deshalb läuft derselbe Agent
-kostengünstig auf Serverless-Hosts, wechselt ohne Codeänderungen den Anbieter
-und teilt sich die Bereitstellung mit dem Rest Ihrer App. Siehe
-[Agenten, die auf jedem Host überleben](/docs/durable-background-runs#survive-any-host).
+### Längere Agentenläufe {#durable-agents}
 
-## Vor dem Deployment: eine persistente Datenbank wählen {#persistent-database}
+Serverless-Hoster begrenzen die Laufzeit einzelner Anfragen. Das Framework speichert den Fortschritt des Agenten in der Datenbank, damit der Browser die Verbindung zu einem Lauf wiederherstellen kann. Wenn Ihr Agent mehrere Minuten arbeitet, prüfen Sie, wie Ihr Hoster [Fortsetzung und Wiederherstellung](/docs/durable-background-runs#survive-any-host) unterstützt, und testen Sie vor dem Start eine lange Anfrage.
 
-Jede bereitgestellte App braucht eine persistente PostgreSQL-Datenbank. Die
-lokale Entwicklung kann die PGlite-Datenbank unter `data/pglite` verwenden, aber
-die Dateisysteme von Containern, Previews und Serverless-Umgebungen können
-jederzeit zurückgesetzt werden.
+## Eine persistente Datenbank wählen {#persistent-database}
 
-<Steps>
+Die lokale Entwicklungsdatenbank liegt auf der Festplatte. Viele Hoster ersetzen diese bei einem erneuten Deployment. Verwenden Sie für App-Daten und Konten eine persistente PostgreSQL-Datenbank. Richten Sie für hochgeladene Dateien den [Dateispeicher](/docs/file-uploads) separat ein.
 
-### Einen Anbieter wählen
+### Einen Anbieter wählen {#choose-a-provider}
 
-Verwenden Sie einen gehosteten PostgreSQL-Anbieter wie [Neon](/docs/neon),
-[Supabase](/docs/supabase), [Prisma Postgres](/docs/prisma-postgres), Railway, Render, [Amazon RDS for PostgreSQL](/docs/aws-rds),
-[Cloud SQL for PostgreSQL](/docs/cloud-sql) oder [Azure Database for PostgreSQL](/docs/azure-postgresql).
-Für andere verwaltete Dienste und selbst gehostete PostgreSQL-Server gibt es die
-Anleitung [Plain Postgres](/docs/postgres). Das Framework konfiguriert
-PostgreSQL anhand der Verbindungs-URL.
+Bietet Ihr Hoster PostgreSQL an, halten Sie mit einer Datenbank in derselben Region die Wege für Anfragen kurz. Andernfalls verwenden Sie [Neon](/docs/neon), [Supabase](/docs/supabase) oder [Prisma Postgres](/docs/prisma-postgres). Für bestehende Datenbanken siehe [Amazon RDS](/docs/aws-rds), [Cloud SQL](/docs/cloud-sql), [Azure Database for PostgreSQL](/docs/azure-postgresql) oder [andere PostgreSQL-Server](/docs/postgres).
 
-### Den Verbindungsstring setzen
+### Verbindungszeichenfolge festlegen {#set-the-connection-string}
 
-Setzen Sie `DATABASE_URL` vor dem ersten Produktions-Deployment in den
-Einstellungen für Umgebungsvariablen oder Secrets Ihres Hosters. Eine lokale
-`.env` konfiguriert nur Ihren eigenen Computer und wird vom Deploy-Befehl nicht
-hochgeladen.
+Speichern Sie die Verbindungs-URL der Datenbank beim Hoster als `DATABASE_URL`. Eine lokale `.env` gilt nur für Ihren Rechner. Apps im Workspace erben `DATABASE_URL` aus dem Stammverzeichnis, sofern Sie für die einzelne App keine eigene Variable `<APP_NAME>_DATABASE_URL` setzen.
 
-### Produktions-Secrets hinzufügen
+### Secrets für die Produktion hinzufügen {#add-production-secrets}
 
-Erzeugen Sie mit `openssl rand -hex 32` ein stabiles Signatur-Secret und setzen
-Sie es bei einer eigenständigen App als `BETTER_AUTH_SECRET`. Ein Workspace
-braucht zusätzlich `A2A_SECRET`, wenn er signierte App-übergreifende Anfragen
-oder Hintergrundübergaben verwendet. Die [Referenz der Umgebungsvariablen für
-das Deployment](/docs/deployment-environment-variables) deckt die übrige
-Produktionskonfiguration ab.
+Legen Sie zum Signieren von Sitzungen ein dauerhaftes `BETTER_AUTH_SECRET` fest. Erzeugen Sie es einmal mit `openssl rand -hex 32` und speichern Sie es in den Secret-Einstellungen des Hosters. Gehostete Workspaces benötigen außerdem `A2A_SECRET`, um Anfragen zwischen Apps zu signieren und Aufgaben an Hintergrundprozesse zu übergeben. Siehe [Referenz der Umgebungsvariablen](/docs/deployment-environment-variables).
 
-### Migrationen ausführen
+### Migrationen ausführen {#run-migrations}
 
-Führen Sie `pnpm migrate:production` vor dem ersten Aufruf gegen die
-Produktionsdatenbank aus. Der Befehl erstellt die Tabellen, die die App braucht.
-Führen Sie ihn nach jedem Upgrade erneut aus, bevor die neue Version live geht.
-Jede Hosting-Anleitung zeigt, wo dieser Schritt hingehört.
+Führen Sie vor dem ersten Aufruf und nach jedem Upgrade im Ordner der eigenständigen App `pnpm migrate:production` für die Produktionsdatenbank aus. Der Befehl erstellt und aktualisiert Tabellen. Wie Sie ihn in den Release-Prozess einbinden, erfahren Sie in der Anleitung Ihres Hosters.
 
-</Steps>
+## Entscheiden, ob Sie E-Mail benötigen {#email-provider}
 
-<Callout tone="info">
+Mit den Standardeinstellungen und ohne E-Mail-Anbieter registrieren sich Benutzer mit E-Mail-Adresse und Passwort und melden sich damit an. Die App kann nicht prüfen, ob ihnen die Adresse gehört. Für die Bestätigung der Adresse, das Zurücksetzen von Passwörtern, Einladungen oder Anmeldelinks richten Sie beim Hoster einen Absender ein.
 
-In einem Workspace übernimmt jede App standardmäßig die `DATABASE_URL` aus dem
-Root. Setzen Sie `<APP_NAME>_DATABASE_URL` nur, wenn eine App eine andere
-Datenbank braucht.
+- **Resend** verwendet `RESEND_API_KEY`. Setzen Sie `EMAIL_FROM` auf eine Absenderadresse Ihrer [verifizierten Domain](https://resend.com/docs/dashboard/domains/introduction).
+- **SendGrid** benötigt `SENDGRID_API_KEY` und `EMAIL_FROM`. Verwenden Sie einen [verifizierten Absender](https://www.twilio.com/docs/sendgrid/ui/sending-email/sender-verification).
 
-</Callout>
+Die Optionen für Anmeldung und Verifizierung finden Sie unter [Authentifizierung](/docs/authentication#email-verification-policy).
 
-## E-Mail-Zustellung ist optional, aber empfohlen {#email-provider}
+### E-Mails des Frameworks anpassen {#email-templates}
 
-Für die Authentifizierung mit E-Mail und Passwort ist kein E-Mail-Anbieter
-erforderlich. Ohne Anbieter verwendet eine bereitgestellte App E-Mail und
-Passwort für Registrierung und Anmeldung, überspringt die E-Mail-Verifizierung
-bei der Registrierung und bietet keine Magic-Link-Authentifizierung an.
+Das Framework bestimmt den Empfänger und stellt die Nachricht zu. Ein Server-Plugin kann Betreff und Inhalt ändern. Dieses Beispiel passt die E-Mail an, die beim Teilen einer Ressource gesendet wird.
 
-Agent-Native enthält kein Konto für die E-Mail-Zustellung. Verbinden Sie vor dem
-Deployment Resend oder SendGrid, wenn Sie Magic Links, E-Mail-Verifizierung,
-Passwortzurücksetzungen, Einladungen oder Freigabebenachrichtigungen möchten.
-Setzen Sie `RESEND_API_KEY` oder `SENDGRID_API_KEY` in der
-Deployment-Umgebung. SendGrid braucht zusätzlich `EMAIL_FROM`. Unter
-[Authentifizierung](/docs/authentication) finden Sie die verfügbaren
-Authentifizierungsmodi.
-
-### Framework-E-Mails anpassen {#email-templates}
-
-Jede E-Mail, die das Framework sendet, hat eine Standardvorlage. Um Ihr eigenes
-Design zu verwenden, registrieren Sie in einem Server-Plugin einen Override. Das
-Framework wählt weiterhin Empfänger und Absender und stellt die Nachricht zu.
-Ihr Override bestimmt, was die Nachricht sagt und wie sie aussieht.
-
-```ts
-// server/plugins/email-templates.ts
+```ts filename="server/plugins/email-templates.ts"
 import {
   escapeEmailHtml,
   overrideTransactionalEmail,
@@ -126,183 +79,42 @@ export default function registerEmailTemplates(): void {
 }
 ```
 
-| E-Mail-ID                        | Props                                                                              |
-| -------------------------------- | ---------------------------------------------------------------------------------- |
-| `core.verify-signup`             | `email`, `verifyUrl`                                                               |
-| `core.reset-password`            | `email`, `resetUrl`                                                                |
-| `core.magic-link`                | `email`, `magicLinkUrl`                                                            |
-| `core.change-email-confirmation` | `email`, `newEmail`, `confirmationUrl`                                             |
-| `core.change-email-verification` | `email`, `verifyUrl`                                                               |
-| `core.organization-invite`       | `invitee`, `orgName`, `inviter`, `acceptUrl`                                       |
-| `core.builder-credit-limit`      | `subject`, `heading`, `body`, `upgradeLabel`, `upgradeUrl`                         |
-| `core.resource-shared`           | `recipientEmail`, `sender`, `resource` (`type`, `title`, `url`), `role`, `message` |
+Die Tabelle zeigt, welche Felder für die Anpassung der einzelnen E-Mails verfügbar sind. Eine `resource` hat die Felder `type`, `label`, `title` und `url`. Manche Felder sind optional.
 
-Jeder Override erhält zusätzlich `app` (`name`, `logoUrl`). Ein zweites Argument
-enthält das Standard-Rendering, damit Sie dessen Betreff oder Text
-wiederverwenden können.
+| E-Mail-ID                        | Eigenschaften                                                                   |
+| -------------------------------- | ------------------------------------------------------------------------------- |
+| `core.verify-signup`             | `email`, `verifyUrl`                                                            |
+| `core.reset-password`            | `email`, `resetUrl`                                                             |
+| `core.magic-link`                | `email`, `magicLinkUrl`                                                         |
+| `core.change-email-confirmation` | `email`, `newEmail`, `confirmationUrl`                                          |
+| `core.change-email-verification` | `email`, `verifyUrl`                                                            |
+| `core.organization-invite`       | `invitee`, `orgName`, `inviter`, `acceptUrl`                                    |
+| `core.builder-credit-limit`      | `subject`, `heading`, `body`, `upgradeLabel`, `upgradeUrl`                      |
+| `core.resource-shared`           | `recipientEmail`, `sender`, `resource`, `role`, `message`, `heroHtml`, `extras` |
+| `core.access-requested`          | `recipientEmail`, `requester`, `resource`, `reviewUrl`, `note`                  |
+| `core.access-granted`            | `recipientEmail`, `approver`, `resource`, `role`                                |
 
-- Props sind Rohwerte. Maskieren Sie sie mit `escapeEmailHtml`, bevor Sie sie
-  in einen HTML-String einsetzen.
-- Geben Sie `react` mit einem React-Element statt `html` zurück, um eine
-  Komponente zu rendern. React maskiert Props für Sie.
-- Lassen Sie `subject` weg, um den Standardbetreff zu behalten. Lassen Sie
-  `text` weg, um den Klartext aus Ihrem HTML abzuleiten.
-- Wenn ein Override einen Fehler wirft, schlägt der Versand fehl. Das Framework
-  fällt nicht auf das Standarddesign zurück. Die Vorschau für
-  Transaktions-E-Mails rendert Ihren Override. Prüfen Sie ihn also dort.
+Jede Anpassungsfunktion erhält außerdem `app` (`name`, `logoUrl`). Ein zweites Argument enthält die Standardausgabe, aus der Sie Betreff oder Text übernehmen können.
 
-## Unterstützte Deployment-Ziele {#supported-deployment-targets}
+- Die Werte in `props` sind nicht maskiert. Maskieren Sie sie mit `escapeEmailHtml()`, bevor Sie sie in einen HTML-String einfügen.
+- Um eine React-Komponente zu rendern, geben Sie sie im Feld `react` zurück. React maskiert die Props für Sie.
+- Lassen Sie `subject` weg, um den Standardbetreff beizubehalten. Ohne `text` wird die Klartextversion aus Ihrem HTML abgeleitet.
+- Löst die Anpassungsfunktion einen Fehler aus, schlägt der Versand fehl. Prüfen Sie das Ergebnis vor dem Versand mit `renderTransactionalEmailPreviewAsync("core.resource-shared")` aus `@agent-native/core/server`.
 
-Für jedes Ziel gibt es eine Schritt-für-Schritt-Anleitung. Der App-Code und die
-Datenbank bleiben gleich, egal welches Ziel Sie wählen. Nur das Build-Preset und
-der Deploy-Befehl ändern sich.
-
-<!-- i18n-copy-ignore: renderer-only Diagram attributes keep this shared UI block in clean mode. -->
-
-<Diagram id="doc-block-deployment-targets" title="Unterstützte Deployment-Ziele" summary="Agent-Native-Apps lassen sich auf Node.js, Docker, Vercel, Netlify und Cloudflare Workers bereitstellen." frame="hide" renderMode="design">
-
-```html
-<!-- i18n-copy-ignore: deployment target logo markup is visual-only; labels are unchanged. -->
-<div class="deployment-target-grid">
-  <a class="deployment-target" href="/docs/node-js">
-    <span class="deployment-target-mark">
-      <img
-        class="deployment-target-logo"
-        src="/integration-logos/nodejs.svg"
-        alt=""
-      />
-    </span>
-    <strong>Node.js</strong>
-  </a>
-  <a class="deployment-target" href="/docs/docker">
-    <span class="deployment-target-mark">
-      <img
-        class="deployment-target-logo"
-        src="/integration-logos/docker.svg"
-        alt=""
-      />
-    </span>
-    <strong>Docker</strong>
-  </a>
-  <a class="deployment-target" href="/docs/vercel">
-    <span class="deployment-target-mark">
-      <img
-        class="deployment-target-logo deployment-target-logo-light"
-        src="/integration-logos/vercel.svg"
-        alt=""
-      />
-      <img
-        class="deployment-target-logo deployment-target-logo-dark"
-        src="/integration-logos/vercel-white.svg"
-        alt=""
-        aria-hidden="true"
-      />
-    </span>
-    <strong>Vercel</strong>
-  </a>
-  <a class="deployment-target" href="/docs/netlify">
-    <span class="deployment-target-mark">
-      <!-- i18n-copy-ignore: Netlify's light/dark logo pair is image markup; localized deployment pages have no logo grid. -->
-      <img
-        class="deployment-target-logo deployment-target-logo-light"
-        src="/integration-logos/netlify.svg"
-        alt=""
-      />
-      <img
-        class="deployment-target-logo deployment-target-logo-dark"
-        src="/integration-logos/netlify-darkmode.svg"
-        alt=""
-        aria-hidden="true"
-      />
-    </span>
-    <strong>Netlify</strong>
-  </a>
-  <a class="deployment-target" href="/docs/cloudflare#cloudflare-workers">
-    <span class="deployment-target-mark">
-      <img src="/integration-logos/cloudflare.svg" alt="" />
-    </span>
-    <strong>Cloudflare Workers</strong>
-  </a>
-</div>
-```
-
-```css
-.deployment-target-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-.deployment-target {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 58px;
-  padding: 10px 12px;
-  border: 1px solid hsl(var(--border));
-  border-radius: 10px;
-  color: inherit;
-  text-decoration: none;
-}
-.deployment-target:hover {
-  border-color: hsl(var(--primary));
-}
-.deployment-target-mark {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  place-items: center;
-  flex: 0 0 auto;
-}
-.deployment-target-logo {
-  display: block;
-  width: 26px;
-  height: 26px;
-  object-fit: contain;
-}
-.deployment-target-logo-dark {
-  display: none;
-}
-[data-theme="dark"] .deployment-target-logo-light {
-  display: none;
-}
-[data-theme="dark"] .deployment-target-logo-dark {
-  display: block;
-}
-@media (max-width: 640px) {
-  .deployment-target-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-```
-
-</Diagram>
-
-## Erweitertes Deployment {#advanced-deployment}
-
-Beginnen Sie mit dem Weg oben. Nutzen Sie diese Seiten, wenn Sie
-anbieterspezifische Einstellungen oder Steuerungsmöglichkeiten für die
-Produktion brauchen:
-
-- [**Node.js**](/docs/node-js) - das Standard-Server-Preset von Nitro ausführen
-- [**Docker**](/docs/docker) - den Node.js-Server in einen Container packen
-- [**Vercel**](/docs/vercel), [**Netlify**](/docs/netlify) und [**Cloudflare Workers**](/docs/cloudflare#cloudflare-workers) - gehostete Ziele konfigurieren
-- [**SSR-Caching**](/docs/ssr-caching) - den Cache für die öffentliche Shell konfigurieren
-- [**Umgebungsvariablen für das Deployment**](/docs/deployment-environment-variables) - Produktions-Secrets, Laufzeit-Flags und Vererbung im Workspace
-- [**Zugriff für Produktionsagenten**](/docs/actions-agent-tools) - Framework-Tools und Codeausführung steuern
-- [**UI in der Produktion aktualisieren**](/docs/updating-ui-in-production) - den verwalteten Workflow für visuelles Bearbeiten verstehen
+## Erweiterte Deployment-Optionen {#advanced-deployment}
 
 <a id="self-host-quickstart"></a>
+
+- [Hosten Sie einen Workspace selbst mit Docker Compose](/docs/workspace-deployment#workspace-docker-compose), um Apps, Datenbank und Webproxy gemeinsam auszuführen.
+- [Agentenzugriff in der Produktion](/docs/actions-agent-tools) legt fest, welche Tools und welchen Code der Agent ausführen darf.
+- [Seiten-Caching](/docs/ssr-caching) erklärt, welche Inhalte Sie gefahrlos für mehrere Besucher gemeinsam nutzen können.
+
 <a id="skip-ensure-tables"></a>
 
-Diese Anker sorgen dafür, dass ältere Links weiter funktionieren. Selbst-Hosting
-mit einem Container behandelt die [Docker-Anleitung](/docs/docker). Hinweise zur
-Schema-Einrichtung und zum Kaltstart finden Sie in der [Referenz der
-Umgebungsvariablen für das Deployment](/docs/deployment-environment-variables#skip-ensure-tables).
+Wenn Sie bei jedem Release Migrationen ausführen, lesen Sie vor dem Ändern der Standardeinstellungen, [wann Sie Tabellenprüfungen bei Bedarf überspringen können](/docs/deployment-environment-variables#skip-ensure-tables).
 
-## Was kommt als nächstes? {#whats-next}
+## Wie geht es weiter? {#whats-next}
 
-- [**Eine App bereitstellen**](/docs/deploy-an-app)
-- [**Einen Workspace bereitstellen**](/docs/workspace-deployment)
-- [**Datenbank**](/docs/server-database#production)
-- [**Sicherheit**](/docs/security)
-- [**Authentifizierung**](/docs/authentication)
+- [Eine App bereitstellen](/docs/deploy-an-app)
+- [Einen Workspace bereitstellen](/docs/workspace-deployment)
+- [Sicherheit in der Produktion prüfen](/docs/security#production-checklist)

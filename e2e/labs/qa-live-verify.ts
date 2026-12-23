@@ -3,12 +3,21 @@ import path from "node:path";
 
 import { chromium, type Browser, type Page } from "@playwright/test";
 
-import { waitForVerificationEmail } from "../signup/lib/mailosaur.ts";
+import {
+  requestFailure,
+  waitForVerificationEmail,
+} from "../signup/lib/mailosaur.ts";
 import {
   readQaBuildEvidence,
   type QaBuildWitness,
 } from "./qa-build-evidence.ts";
+import {
+  prepareCalendarQaFixture,
+  shouldPrepareCalendarQaFixture,
+  type CalendarQaFixtureSeedResult,
+} from "./qa-calendar-fixture.ts";
 import { readCalendarSettingsFocus } from "./qa-calendar-focus.ts";
+import { DECKS_HOME_READ_ONLY_TARGET } from "./qa-decks-home.ts";
 import {
   formatQaEmailLinkFailure,
   formatQaSetupFailure,
@@ -21,12 +30,13 @@ import {
   type QaEmailLinkFailureStage,
   type SignInStage,
 } from "./qa-email-link.ts";
-import { expectQaText } from "./qa-fixture-title.ts";
+import { normalizeQaTargetRoute } from "./qa-history-navigation.ts";
 import {
-  normalizeQaTargetRoute,
-  runQaHistoryNavigation,
-  waitForQaUrl,
-} from "./qa-history-navigation.ts";
+  runStep,
+  signInThroughUi,
+  type QaStep as Step,
+  type QaStepRuntime,
+} from "./qa-live-steps.ts";
 import {
   MAIL_SNIPPETS_LAB_KEY,
   needsMailSnippetsLab,
@@ -34,7 +44,6 @@ import {
 } from "./qa-mail-snippets-lab.ts";
 import {
   assertContentQaReady,
-  readOnlyQaVisibleSelector,
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
   resolveReadOnlyQaPath,
@@ -48,38 +57,15 @@ import {
   qaAuthMode,
 } from "./qa-sign-in-selectors.ts";
 
-type Step =
-  | { goto: string }
-  | { click: string }
-  | { press: string }
-  | { reload: true }
-  | { history: "back" | "forward" }
-  | { freshSignIn: true }
-  | { ifVisible: string; then: Step[] }
-  | { expectUrl: string }
-  | { fill: string; value: string }
-  | { expectText: string }
-  | { expectVisible: string }
-  | { expectAttr: string; attr: string; value: string }
-  | { expectValue: string; value: string }
-  | {
-      action: string;
-      input?: Record<string, unknown>;
-      as?: string;
-      method?: "GET" | "POST";
-      expect?: Record<string, string | number | boolean>;
-    }
-  | { screenshot: string };
-
 interface Target {
   app: string;
   ref?: string;
   path?: string;
   write?: "forms" | "app-state" | "none" | "shared-object";
   sharedObject?: { peerSlot: string };
-  steps?: Step[];
-  verify?: Step[];
-  cleanup?: { action: string; input?: Record<string, unknown> }[];
+  steps?: readonly Step[];
+  verify?: readonly Step[];
+  cleanup?: readonly { action: string; input?: Record<string, unknown> }[];
 }
 
 interface StepResult {
@@ -90,6 +76,7 @@ interface StepResult {
 }
 
 const PRESETS: Record<string, Target> = {
+  "decks-home-read-only": DECKS_HOME_READ_ONLY_TARGET,
   "forms-seeded": {
     app: "forms-2",
     write: "forms",
@@ -173,17 +160,24 @@ async function bb<T>(method: string, url: string, body?: unknown): Promise<T> {
   const key = process.env.BROWSERBASE_API_KEY?.trim();
   if (!key)
     throw new Error("BROWSERBASE_API_KEY is required for provider=browserbase");
-  const res = await fetch(`${BB_API}${url}`, {
-    method,
-    headers: { "X-BB-API-Key": key, "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-    signal: AbortSignal.timeout(30_000),
-  });
-  const text = await res.text();
-  if (!res.ok)
-    throw new Error(
-      `Browserbase ${method} ${url}: HTTP ${res.status} ${text.slice(0, 200)}`,
-    );
+  const request =
+    method === "POST"
+      ? "Browserbase POST /sessions"
+      : "Browserbase GET /sessions/:id";
+  let res: Response;
+  let text: string;
+  try {
+    res = await fetch(`${BB_API}${url}`, {
+      method,
+      headers: { "X-BB-API-Key": key, "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(30_000),
+    });
+    text = await res.text();
+  } catch (error) {
+    throw requestFailure(request, error);
+  }
+  if (!res.ok) throw new Error(`${request}: HTTP ${res.status}`);
   return JSON.parse(text) as T;
 }
 
@@ -309,27 +303,15 @@ async function shot(page: Page, name: string) {
   shots.push(path.basename(file));
 }
 
-async function signInThroughUi(page: Page, email: string, password: string) {
-  await page.goto(`${appBase}/`, {
-    waitUntil: "domcontentloaded",
-    timeout: 60_000,
-  });
-  const emailInput = page.locator('input[type="email"]:visible').first();
-  await emailInput.waitFor({ timeout: 30_000 });
-  await emailInput.fill(email);
-  await page.getByRole("button", { name: "Use a password instead" }).click();
-  await page
-    .locator('input[placeholder="Enter password"]:visible')
-    .fill(password);
-  await page.locator('input[type="email"]:visible').first().fill(email);
-  await page
-    .locator('button[type="submit"]:visible', { hasText: /^Sign in$/ })
-    .click();
-  await page.waitForURL((url) => !url.pathname.includes("/sign-in"), {
-    timeout: 45_000,
-  });
-  await assertQaIdentity(page, email);
-}
+const stepRuntime: QaStepRuntime = {
+  target,
+  appBase,
+  vars,
+  actionReadbacks,
+  interpolate,
+  callAction,
+  shot,
+};
 
 async function assertQaIdentity(page: Page, email: string) {
   const session = await inPage<{ email?: string }>(
@@ -503,118 +485,18 @@ async function signInWithQaEmailLink(page: Page, qaSlot = slot) {
   }
 }
 
-let repeatSignIn: ((page: Page) => Promise<void>) | undefined;
-
 async function legacySignIn(): Promise<(page: Page) => Promise<void>> {
   const { prepareUser, qaIdentity } = await import("./labs-qa-users.ts");
   await prepareUser(slot, { readOnly: readOnlyMode });
   const { email, password } = qaIdentity(slot);
-  return (page) => signInThroughUi(page, email, password);
-}
-
-async function runStep(page: Page, step: Step): Promise<void> {
-  if ("ifVisible" in step) {
-    const shown = await page
-      .locator(interpolate(step.ifVisible))
-      .first()
-      .waitFor({ state: "visible", timeout: 5_000 })
-      .then(
-        () => true,
-        () => false,
-      );
-    if (shown) for (const inner of step.then) await runStep(page, inner);
-    return;
-  }
-  const s = interpolate(step);
-  if ("goto" in s) {
-    const route = normalizeQaTargetRoute(target.app, s.goto);
-    const gotoPath = route.startsWith("/") ? route : `/${route}`;
-    await page.goto(
-      `${appBase}${readOnlyMode ? resolveReadOnlyQaPath(target, gotoPath) : gotoPath}`,
-      {
-        waitUntil: "domcontentloaded",
-        timeout: 60_000,
-      },
-    );
-  } else if ("click" in s)
-    await page.locator(s.click).first().click({ timeout: 20_000 });
-  else if ("press" in s) await page.keyboard.press(s.press);
-  else if ("history" in s) await runQaHistoryNavigation(page, s.history);
-  else if ("freshSignIn" in s) {
-    if (!repeatSignIn) throw new Error("QA sign-in is unavailable");
-    await page.context().clearCookies();
-    await repeatSignIn(page);
-  } else if ("reload" in s)
-    await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
-  else if ("expectUrl" in s)
-    await waitForQaUrl(
+  return (page) =>
+    signInThroughUi({
       page,
-      target.app,
-      normalizeQaTargetRoute(target.app, s.expectUrl),
-      origin,
-    );
-  else if ("fill" in s)
-    await page.locator(s.fill).first().fill(s.value, { timeout: 20_000 });
-  else if ("expectText" in s)
-    await expectQaText(
-      target.app,
-      page.url(),
-      s.expectText,
-      () =>
-        page
-          .getByText(s.expectText)
-          .first()
-          .waitFor({ state: "visible", timeout: 20_000 }),
-      (input) => callAction(page, "search-documents", input, "GET"),
-    );
-  else if ("expectVisible" in s)
-    await page
-      .locator(
-        readOnlyMode
-          ? readOnlyQaVisibleSelector(
-              target.app,
-              page.url(),
-              appBase,
-              s.expectVisible,
-            )
-          : s.expectVisible,
-      )
-      .first()
-      .waitFor({ state: "visible", timeout: 20_000 });
-  else if ("expectValue" in s) {
-    const actual = await page
-      .locator(s.expectValue)
-      .first()
-      .inputValue({ timeout: 20_000 });
-    if (actual !== s.value)
-      throw new Error(
-        `value=${JSON.stringify(actual)}, want ${JSON.stringify(s.value)}`,
-      );
-  } else if ("expectAttr" in s) {
-    const loc = page.locator(s.expectAttr).first();
-    await loc.waitFor({ timeout: 20_000 });
-    const actual = await loc.getAttribute(s.attr);
-    if (actual !== s.value)
-      throw new Error(
-        `${s.attr}=${JSON.stringify(actual)}, want ${JSON.stringify(s.value)}`,
-      );
-  } else if ("action" in s) {
-    const out = await callAction(page, s.action, s.input, s.method);
-    if (s.as) vars[s.as] = out;
-    for (const [dotted, want] of Object.entries(s.expect ?? {})) {
-      const got = dotted
-        .split(".")
-        .reduce<unknown>(
-          (acc, part) => (acc as Record<string, unknown> | undefined)?.[part],
-          out,
-        );
-      actionReadbacks.push({ action: s.action, path: dotted, got });
-      if (got !== want)
-        throw new Error(
-          `${s.action} ${dotted}=${JSON.stringify(got)}, want ${JSON.stringify(want)}`,
-        );
-    }
-  } else if ("screenshot" in s) await shot(page, s.screenshot);
+      appBase,
+      email,
+      password,
+      assertIdentity: assertQaIdentity,
+    });
 }
 
 interface Readback {
@@ -755,7 +637,7 @@ async function main() {
   const cleanups: (() => Promise<void>)[] = [];
   try {
     const signIn = emailLinkMode ? signInWithQaEmailLink : await legacySignIn();
-    repeatSignIn = signIn;
+    stepRuntime.repeatSignIn = signIn;
 
     if (provider === "browserbase") {
       setupStage = "start the Browserbase session";
@@ -882,6 +764,44 @@ async function main() {
       });
       contentReady = true;
     }
+    if (shouldPrepareCalendarQaFixture(target.app, readOnlyMode)) {
+      await timed("prepare Calendar-2 QA calendar", async () => {
+        const settings = await callAction<{
+          displayTimeZones?: { id: string; role: string }[];
+        }>(page, "get-calendar-view-settings", {}, "GET");
+        const calendarFixture = await prepareCalendarQaFixture({
+          now: new Date(),
+          displayTimeZone:
+            settings.displayTimeZones?.find(({ role }) => role === "primary")
+              ?.id ?? null,
+          browserTimeZone: await page.evaluate(
+            () => Intl.DateTimeFormat().resolvedOptions().timeZone,
+          ),
+          seed: (input) =>
+            callAction<CalendarQaFixtureSeedResult>(
+              page,
+              "seed-demo-calendar",
+              input,
+            ),
+          reload: async () => {
+            await page.reload({
+              waitUntil: "domcontentloaded",
+              timeout: 60_000,
+            });
+            await page
+              .locator('button[aria-label="Calendar view"]')
+              .first()
+              .waitFor({ state: "visible", timeout: 30_000 });
+          },
+        });
+        receipt.calendarFixture = {
+          created: calendarFixture.created,
+          calendarCount: calendarFixture.calendarCount,
+          eventCount: calendarFixture.eventCount,
+          refused: calendarFixture.refused,
+        };
+      });
+    }
     buildEvidence.before = await readQaBuildEvidence(
       page,
       appBase,
@@ -891,7 +811,7 @@ async function main() {
     await shot(page, "before");
     for (const [i, step] of (target.steps ?? []).entries()) {
       await timed(`step ${i + 1} ${JSON.stringify(step).slice(0, 120)}`, () =>
-        runStep(page, step),
+        runStep(page, step, stepRuntime),
       );
     }
     if (target.sharedObject) {
@@ -931,7 +851,7 @@ async function main() {
       try {
         await timed(
           `verify ${i + 1} ${JSON.stringify(step).slice(0, 120)}`,
-          () => runStep(page, step),
+          () => runStep(page, step, stepRuntime),
         );
       } catch (error) {
         if (beforeFocus) {
