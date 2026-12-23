@@ -94,6 +94,7 @@ describe("selection measurement lifecycle", () => {
         await act(async () =>
           window.dispatchEvent(
             new MessageEvent("message", {
+              origin: window.location.origin,
               source: target.contentWindow,
               data: {
                 type: "agent-native:selection-measured",
@@ -216,6 +217,7 @@ describe("selection measurement lifecycle", () => {
         act(async () =>
           window.dispatchEvent(
             new MessageEvent("message", {
+              origin: window.location.origin,
               source: frame.contentWindow,
               data: {
                 type: "agent-native:selection-measured",
@@ -307,6 +309,7 @@ describe("selection measurement lifecycle", () => {
       await act(async () =>
         window.dispatchEvent(
           new MessageEvent("message", {
+            origin: window.location.origin,
             source: frame.contentWindow,
             data: {
               type: "agent-native:selection-measured",
@@ -325,9 +328,14 @@ describe("selection measurement lifecycle", () => {
       );
       expect(current).toMatchObject({ computedStyles: { color: "green" } });
       expect(post).toHaveBeenCalledTimes(1);
+      await act(async () =>
+        updateSelection({ ...initial, computedStyles: { width: "75%" } }),
+      );
+      expect(post).toHaveBeenCalledTimes(2);
+      post.mockClear();
       await act(async () => updateSelection(null));
       await act(async () => updateSelection(initial));
-      expect(post).toHaveBeenCalledTimes(2);
+      expect(post).toHaveBeenCalledTimes(1);
     } finally {
       await act(async () => root.unmount());
       post.mockRestore();
@@ -336,7 +344,7 @@ describe("selection measurement lifecycle", () => {
     }
   });
 
-  it("does not remeasure an unrelated selection sharing the selector", async () => {
+  it("measures a fresh pixel-sized selection sharing a selector only after the breakpoint changes", async () => {
     const container = document.createElement("div");
     document.body.append(container);
     const frame = document.createElement("iframe");
@@ -384,6 +392,7 @@ describe("selection measurement lifecycle", () => {
       await act(async () =>
         window.dispatchEvent(
           new MessageEvent("message", {
+            origin: window.location.origin,
             source: frame.contentWindow,
             data: {
               type: "agent-native:selection-measured",
@@ -395,10 +404,12 @@ describe("selection measurement lifecycle", () => {
         ),
       );
       await act(async () => selectOther());
+      expect(post).toHaveBeenCalledTimes(1);
       await act(async () =>
         root.render(createElement(Harness, { breakpointWidth: 390 })),
       );
-      expect(post).toHaveBeenCalledTimes(1);
+      // oracle-change: a breakpoint invalidates even a freshly selected pixel-sized element.
+      expect(post).toHaveBeenCalledTimes(2);
     } finally {
       await act(async () => root.unmount());
       post.mockRestore();
@@ -454,6 +465,7 @@ describe("selection measurement lifecycle", () => {
       await act(async () =>
         window.dispatchEvent(
           new MessageEvent("message", {
+            origin: window.location.origin,
             source: frame.contentWindow,
             data: {
               type: "agent-native:selection-measured",
@@ -475,6 +487,7 @@ describe("selection measurement lifecycle", () => {
       await act(async () =>
         window.dispatchEvent(
           new MessageEvent("message", {
+            origin: window.location.origin,
             source: frame.contentWindow,
             data: {
               type: "agent-native:selection-measured",
@@ -551,6 +564,7 @@ describe("requestSelectionMeasurement", () => {
       postMessage: (message: { correlationId: string }) => {
         window.dispatchEvent(
           new MessageEvent("message", {
+            origin: window.location.origin,
             data: {
               type: "agent-native:selection-measured",
               correlationId: message.correlationId,
@@ -565,6 +579,44 @@ describe("requestSelectionMeasurement", () => {
     } as unknown as Window;
     return target;
   }
+
+  it("ignores a matching reply from a navigated window until its expected origin replies", async () => {
+    const target = {
+      postMessage: vi.fn((request: { correlationId: string }) => {
+        for (const origin of [
+          "https://other.invalid",
+          window.location.origin,
+        ]) {
+          window.dispatchEvent(
+            new MessageEvent("message", {
+              source: target,
+              origin,
+              data: {
+                type: "agent-native:selection-measured",
+                correlationId: request.correlationId,
+                screenId: "screen-1",
+                payload:
+                  origin === window.location.origin
+                    ? complete
+                    : { ...complete, tagName: "aside" },
+              },
+            }),
+          );
+        }
+      }),
+    } as unknown as Window;
+    const result = await requestSelectionMeasurement({
+      targetWindows: () => [target],
+      screenId: "screen-1",
+      attempts: 1,
+      timeoutMs: 40,
+    });
+    expect(result).toEqual(complete);
+    expect(target.postMessage).toHaveBeenCalledWith(
+      expect.anything(),
+      window.location.origin,
+    );
+  });
 
   it("resolves with the measurement from the frame that has the element", async () => {
     const measured = await requestSelectionMeasurement({
@@ -656,6 +708,7 @@ describe("requestSelectionMeasurement", () => {
         post();
         window.dispatchEvent(
           new MessageEvent("message", {
+            origin: window.location.origin,
             data: {
               type: "agent-native:selection-measured",
               correlationId: message.correlationId,
@@ -791,6 +844,7 @@ describe("requestSelectionMeasurement", () => {
         ready = true;
         window.dispatchEvent(
           new MessageEvent("message", {
+            origin: window.location.origin,
             data: {
               type: "agent-native:selection-measured",
               correlationId: message.correlationId,
@@ -837,6 +891,7 @@ describe("requestSelectionMeasurement", () => {
     });
     window.dispatchEvent(
       new MessageEvent("message", {
+        origin: window.location.origin,
         data: {
           type: "agent-native:selection-measured",
           correlationId: "measure-anything",
@@ -877,6 +932,7 @@ describe("requestSelectionMeasurement", () => {
         if (!installed) return;
         window.dispatchEvent(
           new MessageEvent("message", {
+            origin: window.location.origin,
             data: {
               type: "agent-native:selection-measured",
               correlationId: message.correlationId,

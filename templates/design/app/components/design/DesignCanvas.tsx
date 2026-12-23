@@ -4816,7 +4816,24 @@ export function DesignCanvas({
         return;
       }
       if (e.data.type === "element-select") {
-        if (!isSelectionElementInfoPayload(e.data.payload)) return;
+        if (!isSelectionElementInfoPayload(e.data.payload)) {
+          // A malformed mirror reply must not trigger another echo.
+          if (!e.data.hostEcho) {
+            const selector = selectedSelectorRef.current;
+            iframeRef.current?.contentWindow?.postMessage(
+              selector
+                ? {
+                    type: "select-element",
+                    selector,
+                    selectorCandidates: selectedSelectorCandidatesRef.current,
+                    mirror: true,
+                  }
+                : { type: "clear-selection" },
+              e.origin === "null" ? "*" : e.origin,
+            );
+          }
+          return;
+        }
         if (e.data.hostEcho === true && !selectedSelectorRef.current) return;
         const generation = e.data.selectionGeneration;
         iframePointerSelectionGenerationRef.current =
@@ -4876,12 +4893,10 @@ export function DesignCanvas({
         e.data.type === "agent-native:layer-marquee-selection" ||
         e.data.type === "element-marquee-select"
       ) {
-        if (
-          !Array.isArray(e.data.payload) ||
-          !e.data.payload.every(isSelectionElementInfoPayload)
-        )
-          return;
-        onElementMarqueeSelect?.(e.data.payload, e.data.intent);
+        if (!Array.isArray(e.data.payload)) return;
+        const validHits = e.data.payload.filter(isSelectionElementInfoPayload);
+        if (validHits.length || e.data.payload.length === 0)
+          onElementMarqueeSelect?.(validHits, e.data.intent);
         return;
       }
       if (e.data.type === "element-hover") {

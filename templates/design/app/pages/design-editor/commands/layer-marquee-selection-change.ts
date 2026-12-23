@@ -245,7 +245,7 @@ export function runLayerMarqueeSelectionChange(
   const primary = selectedResolved[selectedResolved.length - 1];
   if (primary) {
     setActiveFileId(primary.screenId);
-    setSelectedElement(primary.elementInfo);
+    if (intent.final !== false) setSelectedElement(primary.elementInfo);
   } else if (additive && before) {
     if (before.activeFileId) setActiveFileId(before.activeFileId);
     setSelectedElement(before.selectedElement);

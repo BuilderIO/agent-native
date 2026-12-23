@@ -5,179 +5,14 @@ import {
   type RefObject,
   type SetStateAction,
 } from "react";
-import { z } from "zod";
 
-import { isElementInfoPayload } from "../design-canvas/element-payload";
+import { isSelectionElementInfoPayload } from "../design-canvas/element-payload";
 import { sizeNeedsMeasurement } from "../edit-panel/element-classification";
 import type { ElementInfo } from "../types";
 import {
   findCanvasIframeForScreen,
   getBreakpointIframeId,
 } from "./iframe-targeting";
-
-const point = z.object({ x: z.number().finite(), y: z.number().finite() });
-const rect = point.extend({
-  width: z.number().finite(),
-  height: z.number().finite(),
-});
-const framework = z.enum(["html", "react", "vue", "svelte", "angular", "lwc"]);
-const method = z.enum([
-  "data-attribute",
-  "debug-source",
-  "debug-stack",
-  "debug-stack-remapped",
-  "vue-inspector",
-  "svelte-meta",
-]);
-
-function isPortableSnapshot(value: unknown): boolean {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
-  const snapshot = value as Record<string, unknown>;
-  if (
-    snapshot.version !== 1 ||
-    !Array.isArray(snapshot.nodes) ||
-    (snapshot.rootSourceId !== undefined &&
-      typeof snapshot.rootSourceId !== "string")
-  )
-    return false;
-  return snapshot.nodes.every((node: unknown) => {
-    if (!node || typeof node !== "object" || Array.isArray(node)) return false;
-    const entry = node as Record<string, unknown>;
-    if (
-      (entry.sourceId !== undefined && typeof entry.sourceId !== "string") ||
-      !Array.isArray(entry.path) ||
-      !entry.path.every(Number.isFinite) ||
-      !entry.styles ||
-      typeof entry.styles !== "object" ||
-      Array.isArray(entry.styles)
-    )
-      return false;
-    return Object.values(entry.styles).every(
-      (style) => typeof style === "string",
-    );
-  });
-}
-
-const measurementMetadata = z
-  .object({
-    componentName: z.string(),
-    componentAnnotation: z.string(),
-    id: z.string(),
-    pendingNodeId: z.string(),
-    primitiveKind: z.string(),
-    textContent: z.string(),
-    htmlContent: z.string(),
-    imageSource: z.string(),
-    parentDisplay: z.string(),
-    hasOwnText: z.boolean(),
-    wholeTextStyleRoot: z.boolean(),
-    isGroup: z.boolean(),
-    vectorStrokeCanAlign: z.boolean(),
-    styleSnapshotCaptureFailed: z.boolean(),
-    styleSnapshotReadOnDemand: z.boolean(),
-    textContentTruncated: z.boolean(),
-    htmlContentTruncated: z.boolean(),
-    isGridContainer: z.boolean(),
-    childElementCount: z.number().finite(),
-    confidence: z.number().finite(),
-    parentBoundingRect: rect,
-    positionReferenceRect: rect,
-    positionContainingBlockOrigin: point,
-    absoluteSiblingVisualOrigin: point,
-    positionContainingBlockTransform: z.object({
-      a: z.number().finite(),
-      b: z.number().finite(),
-      c: z.number().finite(),
-      d: z.number().finite(),
-    }),
-    svgShapeOffset: point.nullable(),
-    relativeContainingBlockDirection: z.enum(["ltr", "rtl"]),
-    portableStyleSnapshot: z.custom(isPortableSnapshot),
-    childLayouts: z.object({
-      children: z.array(
-        z.object({
-          nodeId: z.string().optional(),
-          tagName: z.string(),
-          position: z.string(),
-          display: z.string(),
-          flexGrow: z.string(),
-          alignSelf: z.string(),
-          justifySelf: z.string(),
-          float: z.string(),
-          width: z.string().optional(),
-          height: z.string().optional(),
-          rect,
-        }),
-      ),
-      complete: z.boolean(),
-      looseText: z.boolean(),
-    }),
-    parentAutoLayout: z.object({
-      display: z.string().optional(),
-      selector: z.string().optional(),
-      sourceId: z.string().optional(),
-      boundingRect: rect,
-    }),
-    parentLayout: z
-      .object({
-        display: z.string(),
-        flexDirection: z.string(),
-        alignItems: z.string(),
-        justifyContent: z.string(),
-        gap: z.string(),
-        gridAutoFlow: z.string(),
-        gridTemplateColumns: z.string(),
-        gridTemplateRows: z.string(),
-        position: z.string(),
-      })
-      .partial(),
-    repeat: z.object({
-      sourceSelector: z.string(),
-      instanceCount: z.number().finite(),
-      instanceIndex: z.number().finite(),
-      xFor: z.string(),
-      itemIndex: z.number().finite(),
-      textBinding: z.string(),
-      keyExpression: z.string(),
-      itemKey: z.string(),
-    }),
-    provenance: z
-      .object({
-        framework,
-        sourceFile: z.string(),
-        line: z.number().finite(),
-        column: z.number().finite(),
-        component: z.string(),
-        ownerSourceFile: z.string(),
-        ownerLine: z.number().finite(),
-        ownerColumn: z.number().finite(),
-        ownerComponentName: z.string(),
-        ownerKey: z.string(),
-        method,
-        ownerMethod: method,
-        unavailableReason: z.enum([
-          "not-framework",
-          "not-react",
-          "no-debug-info",
-        ]),
-      })
-      .partial(),
-    runtimeComponent: z.object({
-      componentId: z.string(),
-      instanceId: z.string(),
-      name: z.string(),
-      framework,
-      sourceFile: z.string().optional(),
-      line: z.number().finite().optional(),
-      column: z.number().finite().optional(),
-      method: method.optional(),
-      ownerKey: z.string().optional(),
-      props: z.array(z.object({ name: z.string(), value: z.string() })),
-      writeCapability: z.enum(["authored-jsx-literal", "unsupported"]),
-      reason: z.string().optional(),
-    }),
-  })
-  .partial();
 
 export function selectionMeasurementBreakpoint(
   viewMode: "single" | "overview",
@@ -210,6 +45,7 @@ export function useSelectionMeasurement({
     element: ElementInfo;
     identity: string;
     scope: string;
+    size: string;
   } | null>(null);
   const scope = JSON.stringify([
     screenId,
@@ -227,19 +63,32 @@ export function useSelectionMeasurement({
     selectedElement?.runtimeSourceId,
     selectionSelector,
   ]);
+  const size = JSON.stringify([
+    selectedElement?.computedStyles.width,
+    selectedElement?.computedStyles.height,
+  ]);
+  const previous = lastMeasured.current;
   const selector =
     selectedElement &&
     (selectedElement.needsLiveMeasurement ||
       (sizeNeedsMeasurement(selectedElement.computedStyles) &&
-        (lastMeasured.current?.identity !== identity ||
-          lastMeasured.current.scope !== scope)) ||
-      (lastMeasured.current?.identity === identity &&
-        lastMeasured.current.scope !== scope))
+        (previous?.identity !== identity || previous.size !== size)) ||
+      (previous?.identity === identity && previous.scope !== scope))
       ? selectionSelector
       : null;
   useEffect(() => {
-    if (lastMeasured.current?.identity !== identity)
+    if (!selectedElement || lastMeasured.current?.identity !== identity)
       lastMeasured.current = null;
+    // A fresh click can already have pixel dimensions. Remember where it
+    // came from so a later breakpoint change invalidates those dimensions.
+    if (selectedElement && !selector) {
+      lastMeasured.current = {
+        element: selectedElement,
+        identity,
+        scope,
+        size,
+      };
+    }
     if (
       !selector ||
       !selectedElement ||
@@ -277,7 +126,15 @@ export function useSelectionMeasurement({
         ...measurement,
         needsLiveMeasurement: false,
       };
-      lastMeasured.current = { element: next, identity, scope };
+      lastMeasured.current = {
+        element: next,
+        identity,
+        scope,
+        size: JSON.stringify([
+          next.computedStyles.width,
+          next.computedStyles.height,
+        ]),
+      };
       setSelectedElement((prev) =>
         prev === selectedElement && activeFileIdRef.current === screenId
           ? next
@@ -298,6 +155,7 @@ export function useSelectionMeasurement({
     activeFileIdRef,
     setSelectedElement,
     scope,
+    size,
     identity,
   ]);
 }
@@ -391,12 +249,35 @@ async function measureWithRetry(
   return result;
 }
 
+function expectedFrameOrigin(target: Window): string {
+  // The embedding document owns the declared URL. A navigated WindowProxy
+  // retains its identity, so never take the allowed origin from its reply.
+  const frame = Array.from(document.querySelectorAll("iframe")).find(
+    (candidate) => candidate.contentWindow === target,
+  );
+  if (!frame) return window.location.origin;
+  if (
+    frame.hasAttribute("sandbox") &&
+    !frame.sandbox.contains("allow-same-origin")
+  )
+    return "null";
+  if (frame.hasAttribute("srcdoc") || !frame.src || frame.src === "about:blank")
+    return window.location.origin;
+  try {
+    return new URL(frame.src, document.baseURI).origin;
+  } catch {
+    return window.location.origin;
+  }
+}
+
 function measureOnce(args: MeasureArgs): Promise<SelectionMeasurement> {
   const targets = args.targetWindows().filter((w): w is Window => Boolean(w));
   if (targets.length === 0) return Promise.resolve({ status: "no-frame" });
   const correlationId = `measure-${globalThis.crypto.randomUUID()}`;
   return new Promise((resolve) => {
-    const uniqueTargets = new Set(targets);
+    const origins = new Map(
+      targets.map((target) => [target, expectedFrameOrigin(target)]),
+    );
     const missing = new Set<Window>();
     const notReady = new Set<Window>();
     const settle = (value: SelectionMeasurement) => {
@@ -416,27 +297,24 @@ function measureOnce(args: MeasureArgs): Promise<SelectionMeasurement> {
         event.data.type !== "agent-native:selection-measured" ||
         event.data.correlationId !== correlationId ||
         event.data.screenId !== args.screenId ||
-        !targets.includes(event.source as Window)
+        origins.get(event.source as Window) !== event.origin
       ) {
         return;
       }
       const payload: unknown = event.data.payload;
-      if (
-        isElementInfoPayload(payload) &&
-        measurementMetadata.safeParse(payload).success
-      ) {
-        settle({ status: "measured", info: payload as ElementInfo });
+      if (isSelectionElementInfoPayload(payload)) {
+        settle({ status: "measured", info: payload });
         return;
       }
       missing.add(event.source as Window);
       if (event.data.ready !== true) notReady.add(event.source as Window);
-      if (missing.size === uniqueTargets.size) {
+      if (missing.size === origins.size) {
         settle({ status: notReady.size > 0 ? "not-ready" : "not-found" });
       }
     };
     window.addEventListener("message", listener);
     args.signal?.addEventListener("abort", abort, { once: true });
-    for (const target of targets) {
+    for (const [target, origin] of origins) {
       target.postMessage(
         {
           type: "agent-native:measure-selection",
@@ -444,7 +322,7 @@ function measureOnce(args: MeasureArgs): Promise<SelectionMeasurement> {
           screenId: args.screenId,
           selector: args.selector,
         },
-        "*",
+        origin === "null" ? "*" : origin,
       );
     }
   });

@@ -233,6 +233,7 @@ describe("runLayerMarqueeSelectionChange", () => {
       [{ screenId: "screen-a", info: card }],
       bridgeIntent,
     );
+    expect(args.setSelectedElement).not.toHaveBeenCalled();
     runLayerMarqueeSelectionChange(
       args,
       [

@@ -82,6 +82,7 @@ describe("DesignCanvas live embedded-frame offset", () => {
         const frameWindow = iframe?.contentWindow;
         expect(frameWindow).toBeTruthy();
         if (!frameWindow) throw new Error("Missing preview iframe window");
+        const post = vi.spyOn(frameWindow, "postMessage");
         const send = async (data: unknown) =>
           act(async () =>
             window.dispatchEvent(
@@ -112,7 +113,14 @@ describe("DesignCanvas live embedded-frame offset", () => {
         expect(onElementSelect).not.toHaveBeenCalled();
         expect(onElementDblClickText).not.toHaveBeenCalled();
         expect(onElementHover).not.toHaveBeenCalled();
-        expect(onElementMarqueeSelect).not.toHaveBeenCalled();
+        // oracle-change: invalid hits no longer discard valid siblings.
+        expect(onElementMarqueeSelect).toHaveBeenCalledWith([valid], undefined);
+        expect(post).toHaveBeenCalledWith(
+          { type: "clear-selection" },
+          window.location.origin,
+        );
+        onElementMarqueeSelect.mockClear();
+        post.mockRestore();
         expect(onIframeContextMenu).not.toHaveBeenCalled();
         for (const malformed of [
           { ...valid, provenance: { sourceFile: 42 } },
