@@ -33,6 +33,12 @@
  * secret dependency to code that must run inside a CDN-cached public document.
  */
 
+/**
+ * Marks a redirect whose `Location` is app-local, so the SSR handler always
+ * adds the mount. Without it, `/home` under mount `/home` reads as mounted.
+ */
+export const APP_LOCAL_REDIRECT_HEADER = "x-agent-native-app-local-redirect";
+
 export const SIGN_IN_CONTINUATION_PARAM = "c";
 
 export const SIGN_IN_LEGACY_RETURN_PARAM = "return";
