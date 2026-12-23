@@ -282,7 +282,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I have a teammate check a reply before I send it?",
-      "**Yes, but they can only read it.** Send them a link to the draft. If it’s a reply, anyone with the link can see the whole conversation, including new messages. Turn the link off before you send, because there’s no button for it afterwards. Shared drafts don’t take comments, so they’ll need to get back to you some other way.",
+      "**Yes, but they can only read it.** Send them a link to the draft. When we tried it on the web on December 22, 2026, a link to a draft reply also showed the earlier messages. Mail’s share box said the link shows future messages too. Turn the link off before you send. Stop sharing worked while the draft was still unsent. Shared drafts don’t take comments, so they’ll need to get back to you some other way.",
       "About Agent-Native Mail",
       "/apps/store/mail/",
     ],
