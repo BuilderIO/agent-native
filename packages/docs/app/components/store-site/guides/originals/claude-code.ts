@@ -25,7 +25,7 @@ export const claudeCode: OriginalGuide = {
     },
   ],
   plans:
-    "Included with Claude Pro at $20 a month or $200 a year, and with the $100 and $200 plans. API accounts pay by use. Checked December 2026.",
+    "Claude Code is included with Claude Pro at $20 a month or $200 a year, and with the $100 and $200 plans. API accounts pay by use. Checked December 2026.",
   choices: [
     [
       "Codex CLI",

@@ -28,7 +28,7 @@ export const cursor: OriginalGuide = {
     },
   ],
   plans:
-    "Free with limits. Plus $8, Premium $30, Super $100 and Ultra $200 a month. Cloud agents start at Premium. Models from other companies are billed separately. Checked December 2026.",
+    "Cursor is free with limits. Plus costs $8, Premium $30, Super $100 and Ultra $200 a month. Cloud agents start at Premium. Models from other companies are billed separately. Checked December 2026.",
   choices: [
     [
       "OpenCode",

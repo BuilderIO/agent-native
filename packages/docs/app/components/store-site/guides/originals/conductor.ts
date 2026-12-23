@@ -26,7 +26,7 @@ export const conductor: OriginalGuide = {
     },
   ],
   plans:
-    "Free on your Mac, using your own plans or keys for each agent. Conductor Cloud needs a paid plan, and its public pages don’t show the price. Checked December 2026.",
+    "Conductor is free on your Mac, using your own plans or keys for each agent. Conductor Cloud needs a paid plan, and its public pages don’t show the price. Checked December 2026.",
   choices: [
     [
       "Paradev",
