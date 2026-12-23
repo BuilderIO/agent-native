@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const gmailAlternatives: AlternativesGuide = {
   slug: "gmail",
-  lead: "You probably don’t want a new email address. You want fewer messages in the way of the ones that matter. Agent-Native Mail is made for the Gmail account you already have, and gives you another inbox to read it in. **So is it worth reading the same mail somewhere else?**",
+  lead: "Gmail sorts promotions and social updates into tabs. **Can Agent-Native Mail help you follow one project without changing your Gmail address?**",
   overview:
-    "Try Agent-Native Mail if you want a project to have its own tab in your inbox and don’t mind testing an early version. We made a new tab but couldn’t switch it on, because our test account was at its limit of three. Check that yours catches the right messages. Gmail already has free tabs for promotions and social mail. Stay in Gmail if you check your mail on your phone or read it offline. We haven’t confirmed either in Agent-Native Mail.",
+    "**Keep Gmail if you read mail offline or on your phone.** We haven’t confirmed either option in Agent-Native Mail. If you’d like to group mail by project, try making a tab from a search. Our test account hit a limit of three active tabs, so we couldn’t turn on a fourth. Check which messages land in yours before you rely on it.",
   original: {
     intro:
       "Gmail is Google’s free mail, with spam filtering, labels and automatic sorting built in.",
@@ -27,7 +27,7 @@ export const gmailAlternatives: AlternativesGuide = {
         "**It works before you set anything up.** Your account, address and mail are in one place, on the web and your phone. An app that connects to Gmail still depends on it.",
       ],
       bad: [
-        "**Search can bury the message you want.** One person says a single keyword brings back hundreds of unrelated emails. Others still swear by it. Typing from: or has:attachment narrows things down.",
+        "**A broad search can bury the message you want.** Try limiting it to one sender with from: or looking only for messages with files using has:attachment.",
         "**You may not want its AI.** If that’s all that bothers you, try turning it off in settings first.",
         "**A full account stops your mail.** Gmail shares 15 GB with Drive and Photos. Fill it with holiday videos and you can’t send or receive email until you clear space or pay.",
       ],
@@ -66,7 +66,7 @@ export const gmailAlternatives: AlternativesGuide = {
   apps: {
     mail: {
       intro:
-        "Agent-Native Mail is a free inbox made for the Gmail account you already have. We make Agent-Native Mail. It’s an alpha, which means an early version.",
+        "We make Agent-Native Mail, a free inbox for your Gmail account. It’s still in alpha.",
       slides: [
         {
           src: "/store-preview/guides/gmail-alternatives/mail-priority-inbox.webp",
@@ -78,15 +78,15 @@ export const gmailAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/gmail-alternatives/mail-unanswered-questions.webp",
           alt: "A reply in Agent-Native Mail with the Unanswered questions mod listing what the reply hasn’t covered",
           caption:
-            "The Unanswered questions mod in Agent-Native Mail points out what your reply missed.",
+            "In this published example, Agent-Native Mail’s Unanswered questions mod points out a question the reply missed.",
         },
       ],
       review: {
         intro:
-          "Agent-Native Mail is another place to read the Gmail account you already have. You can search, reply, add labels, snooze a message and send one later. There’s an older, open-source Mail app too. This is the newer one. We used the web version for one evening with a test account, so we don’t know how it copes with years of real mail.",
+          "Agent-Native Mail lets you search, reply, add labels, snooze a message and send one later. We tried the newer web app for one evening with a test account. It’s separate from the older open-source version, and we don’t know how it handles years of mail.",
         good: [
           "**You keep your address and your mail.** It connects to Gmail, so there’s nothing to import and nobody needs a new address for you.",
-          "**Your Gmail filters should still run.** They’re set up in Gmail, and Google uses them to sort new mail.",
+          "**Your Gmail filters should still run.** Google applies them to incoming mail. We haven’t tested them with Agent-Native Mail, so check yours after you connect.",
           "**You can clear your inbox from the keyboard.** J and K move through the list, R replies and E archives. Press H to send a message away until later.",
         ],
         bad: [
