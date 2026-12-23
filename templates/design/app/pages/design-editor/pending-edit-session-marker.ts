@@ -8,6 +8,19 @@ export type PendingEditSessionMarkerResult =
   | { status: "present"; marker: PendingEditSessionMarker }
   | { status: "unavailable"; reason: string };
 
+/** Keeps the current state when the marker is unchanged, so an edit does not re-render the editor. */
+export function updatePendingEditSessionMarkerState(
+  next: Exclude<PendingEditSessionMarkerResult, { status: "present" }>,
+): (current: PendingEditSessionMarkerResult) => PendingEditSessionMarkerResult {
+  return (current) => {
+    if (current.status !== next.status) return next;
+    if (current.status === "unavailable" && next.status === "unavailable") {
+      return current.reason === next.reason ? current : next;
+    }
+    return current;
+  };
+}
+
 const STORAGE_KEY_PREFIX = "agent-native:visual-edit-pending:";
 
 function storageKey(designId: string): string {
