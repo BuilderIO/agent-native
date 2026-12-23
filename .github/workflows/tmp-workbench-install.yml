@@ -28,7 +28,8 @@ jobs:
           set -euo pipefail
           stop() { echo "{\"code\":\"$1\"}"; exit 1; }
           if env | grep -iE '^((https?|all)_proxy|npm_config_(https_)?proxy|node_use_env_proxy)=.' >/dev/null; then stop PROXY_SET; fi
-          if scutil --proxy | grep -E '(Enable|Discovery[A-Za-z]*) : 1$' >/dev/null; then stop SYSTEM_PROXY_SET; fi
+          proxy=$(scutil --proxy) && [ -n "$proxy" ] || stop SYSTEM_PROXY_UNKNOWN
+          if echo "$proxy" | grep -E '(Enable|Discovery[A-Za-z]*) : 1$' >/dev/null; then stop SYSTEM_PROXY_SET; fi
           printf '127.0.0.1 raw.githubusercontent.com\n::1 raw.githubusercontent.com\n' | sudo tee -a /etc/hosts >/dev/null
           sudo dscacheutil -flushcache
           found=$(dscacheutil -q host -a name raw.githubusercontent.com | awk '/^ip(v6)?_address:/ { print $2 }' | LC_ALL=C sort -u | tr '\n' ' ')
