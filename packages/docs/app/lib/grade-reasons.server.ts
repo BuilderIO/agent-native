@@ -756,6 +756,11 @@ export const gradeReasons: Partial<
   },
   "alternatives/final-cut-pro": {
     FilmCraft: {
+      Compatibility: {
+        sentence:
+          "We haven’t opened a real Final Cut project in FilmCraft or Kdenlive yet.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "FilmCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -773,6 +778,11 @@ export const gradeReasons: Partial<
       },
     },
     Kdenlive: {
+      Compatibility: {
+        sentence:
+          "We haven’t opened a real Final Cut project in FilmCraft or Kdenlive yet.",
+        status: "Not tested",
+      },
       Overall: {
         sentence:
           "We’re still checking its files. The result could change its Overall score a lot.",
