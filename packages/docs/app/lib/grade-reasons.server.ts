@@ -555,6 +555,11 @@ export const gradeReasons: Partial<
       },
     },
     drawDB: {
+      Compatibility: {
+        sentence:
+          "We haven’t tested enough diagrams to grade how well they move between dbdiagram.io and drawDB.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We couldn’t verify three comparable tasks in both editors while signed out, so we left speed ungraded.",
@@ -2715,6 +2720,11 @@ export const gradeReasons: Partial<
       },
     },
     drawDB: {
+      Compatibility: {
+        sentence:
+          "We haven’t tested enough diagrams to grade how well they move between dbdiagram.io and drawDB.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "We couldn’t verify three comparable tasks in both editors while signed out, so we left speed ungraded.",
