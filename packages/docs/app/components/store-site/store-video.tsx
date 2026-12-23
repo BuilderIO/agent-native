@@ -34,12 +34,14 @@ export function StoreVideo({
   alt,
   tile = false,
   hero = false,
+  zoom = hero,
 }: {
   clip: StoreClip;
   poster: string;
   alt: string;
   tile?: boolean;
   hero?: boolean;
+  zoom?: boolean;
 }) {
   const t = useT();
   const video = useRef<HTMLVideoElement>(null);
@@ -79,7 +81,7 @@ export function StoreVideo({
       style={{ aspectRatio: width / height }}
       className="relative block w-full rounded-[inherit]"
     >
-      {hero ? (
+      {zoom ? (
         <a
           href={poster}
           className="absolute inset-0 cursor-zoom-in rounded-[inherit]"
