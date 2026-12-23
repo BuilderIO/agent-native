@@ -283,7 +283,7 @@ export const capcutAlternatives: AlternativesGuide = {
           {
             kind: "bad",
             text: "even adding the most basic effects will cause a slideshow when scrubbing and during normal playback in the preview window.",
-            source: "nickjj on Hacker News, 2026, using Linux",
+            source: "Hacker News, 2026, using Linux",
             url: "https://news.ycombinator.com/item?id=49624068",
           },
         ],
@@ -562,6 +562,4 @@ export const capcutAlternatives: AlternativesGuide = {
       text: "Scripts trimmed, color corrected and titled the clips for this comparison.",
     },
   ],
-  heroNote:
-    "We opened the same scripted projects in all four alternatives. CapCut’s details come from its help pages and user reports.",
 };
