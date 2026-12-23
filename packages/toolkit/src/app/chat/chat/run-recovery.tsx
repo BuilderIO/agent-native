@@ -873,7 +873,7 @@ export function RunErrorRecoveryCard({
   /** User action only. A fenced execution must never be resumed or retried. */
   onStartSuccessor?: () => void;
   continueError?: string | null;
-  onRetry: () => void;
+  onRetry?: () => void;
   /** Resends the rejected request without its attachments. */
   onRetryWithoutAttachments?: () => void;
   onRetryWithoutAttachment?: () => void;
@@ -973,6 +973,7 @@ export function RunErrorRecoveryCard({
   // deployment credential the reader cannot see, let alone edit — rendered a
   // "Connected ✓" panel with no action at all.
   const canRetry =
+    onRetry &&
     !leaseLost &&
     !peerBlocked &&
     !retryHasUnavailableAttachment &&
@@ -1020,7 +1021,7 @@ export function RunErrorRecoveryCard({
 
   const handleProviderConnected = useCallback(() => {
     onProviderConnected?.();
-    if (retryHasUnavailableAttachment) return;
+    if (!onRetry || retryHasUnavailableAttachment) return;
     onRetry();
     onDismiss();
   }, [onDismiss, onProviderConnected, onRetry, retryHasUnavailableAttachment]);
@@ -1029,7 +1030,8 @@ export function RunErrorRecoveryCard({
     onProviderConnected?.();
   }, [onProviderConnected]);
   const handleMissingProviderRetry = useCallback(() => {
-    if (retryRequestedRef.current || retryHasUnavailableAttachment) return;
+    if (!onRetry || retryRequestedRef.current || retryHasUnavailableAttachment)
+      return;
     retryRequestedRef.current = true;
     onRetry();
   }, [onRetry, retryHasUnavailableAttachment]);
@@ -1077,7 +1079,7 @@ export function RunErrorRecoveryCard({
               : handleMissingProviderConnected
           }
           onRetry={
-            retryHasUnavailableAttachment
+            !onRetry || retryHasUnavailableAttachment
               ? undefined
               : handleMissingProviderRetry
           }
@@ -1152,7 +1154,8 @@ export function RunErrorRecoveryCard({
         </CalloutText>
         <CalloutActions>{dismiss}</CalloutActions>
         {hideCommercial ? (
-          canRecover && (
+          canRecover &&
+          onRetry && (
             <div>
               <Button type="button" size="md" onClick={onRetry}>
                 {t("agentChat.common.retry")}

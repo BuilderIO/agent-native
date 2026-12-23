@@ -297,7 +297,7 @@ function metadataRecord(value: unknown): Record<string, unknown> | undefined {
     : undefined;
 }
 
-function continuationPromptsForRun(
+export function continuationPromptsForRun(
   thread: AgentThreadState,
   runId: RunId,
   source?: string,

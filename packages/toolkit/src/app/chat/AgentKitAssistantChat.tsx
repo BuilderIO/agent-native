@@ -4,6 +4,7 @@ import {
   selectAgentSuggestions,
   isCurrentAgentSuggestion,
   resolveLeaseLossContinuation,
+  continuationPromptsForRun,
   AGENT_NATIVE_SUBMISSION_EXPIRES_AT_METADATA_KEY,
   type AgentKitGuidedAnswer,
   type AgentKitUploadDriver,
@@ -7239,7 +7240,10 @@ function AgentKitRunFailureCard({
   const leaseContinuation = leaseLost
     ? resolveLeaseLossContinuation(thread, runId)
     : undefined;
-  const runStartedAt = thread.runs[runId]?.startedAt;
+  const failedRun = Object.hasOwn(thread.runs, runId)
+    ? thread.runs[runId]
+    : undefined;
+  const runStartedAt = failedRun?.startedAt;
   const timedOut = error.code === "run_timeout";
   const superseded = Object.values(thread.runs).some(
     (run) =>
@@ -7259,8 +7263,16 @@ function AgentKitRunFailureCard({
   const lastUserMessage = [...thread.messages]
     .reverse()
     .find((message) => message.role === "user");
-  const failedPrompt = userMessageForRun(thread.messages, runId);
-  const retryRequest = retryRequestFrom(failedPrompt ?? lastUserMessage);
+  const continuationPromptId = failedRun?.continuationPromptId;
+  const failedPrompt =
+    continuationPromptId === undefined
+      ? userMessageForRun(thread.messages, runId)
+      : continuationPromptsForRun(thread, runId, continuationPromptId).prompt;
+  const canRetryPrompt =
+    continuationPromptId === undefined || failedPrompt !== undefined;
+  const retryPrompt =
+    failedPrompt ?? (canRetryPrompt ? lastUserMessage : undefined);
+  const retryRequest = retryRequestFrom(retryPrompt);
   const failedAttachmentNames = retryAttachmentNames(retryRequest);
   const canRetryWithoutAttachment =
     error.code === "invalid_attachment" && failedAttachmentNames.length > 0;
@@ -7268,7 +7280,7 @@ function AgentKitRunFailureCard({
     thread.messages,
     runId,
     failedPrompt?.id,
-    lastUserMessage?.id,
+    continuationPromptId === undefined ? lastUserMessage?.id : undefined,
   );
   const retryFailedTurn = () => sendRetryRequest(surface, retryRequest, runId);
   const retryWithoutAttachments =
@@ -7291,8 +7303,9 @@ function AgentKitRunFailureCard({
           )
       : undefined;
   const resumeAfterSetup = useResumeAfterAiSetup(
-    `${threadId}:${(failedPrompt ?? lastUserMessage)?.id ?? runId}`,
+    `${threadId}:${retryPrompt?.id ?? runId}`,
     setupFailure &&
+      canRetryPrompt &&
       !superseded &&
       !alreadyRetried &&
       !retryRequest.hasUnavailableAttachment,
@@ -7315,7 +7328,9 @@ function AgentKitRunFailureCard({
           resumeAfterSetup();
         }}
         onRetry={
-          retryRequest.hasUnavailableAttachment ? undefined : resumeAfterSetup
+          canRetryPrompt && !retryRequest.hasUnavailableAttachment
+            ? resumeAfterSetup
+            : undefined
         }
       />
     );
@@ -7422,7 +7437,7 @@ function AgentKitRunFailureCard({
             ? t("agentChat.recovery.continueUnavailable")
             : null
         }
-        onRetry={() => void retryFailedTurn()}
+        onRetry={canRetryPrompt ? () => void retryFailedTurn() : undefined}
         onRetryWithoutAttachments={retryWithoutAttachments}
         leaseAttachmentUnavailable={
           leaseContinuation?.status === "attachment-unavailable"

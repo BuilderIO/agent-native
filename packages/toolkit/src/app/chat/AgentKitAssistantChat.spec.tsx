@@ -11420,6 +11420,71 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(chatMocks.control.uploadFiles).not.toHaveBeenCalled();
   });
 
+  it.each(["linked", "missing"] as const)(
+    "uses only the %s original prompt when retrying a failed successor",
+    async (source) => {
+      const original = {
+        type: "file",
+        name: "original.csv",
+        mediaType: "text/csv",
+        fileId: "original-file",
+      };
+      const sourceMessage = {
+        id: "restored-prompt",
+        role: "user",
+        parts: [{ type: "text", text: "Retry the original export" }, original],
+        metadata: {
+          custom: { submittedRunId: "run-1", agentKitMessageId: "source" },
+        },
+      };
+      chatMocks.failureRunIds = ["run-2"];
+      chatMocks.failureError = {
+        code: "runtime_error",
+        message: "Run failed",
+        retryable: true,
+      };
+      chatMocks.thread.runs = {
+        "run-2": {
+          id: "run-2",
+          status: "failed",
+          continuationPromptId: "source",
+        },
+      };
+      chatMocks.thread.messages = [
+        ...(source === "linked" ? [sourceMessage] : []),
+        {
+          id: "refused-prompt",
+          role: "user",
+          parts: [
+            { type: "text", text: "A separate request" },
+            { ...original, name: "other.csv", fileId: "other-file" },
+          ],
+          metadata: { custom: { agentNativeRunNotStarted: true } },
+        },
+      ];
+      await mount(baseProps());
+
+      await act(async () => {
+        chatMocks.failureProps.onRetry?.();
+        await Promise.resolve();
+      });
+
+      expect(
+        chatMocks.control.sendMessage.mock.calls.map(([input]) => ({
+          text: input.text,
+          attachments: input.attachments,
+        })),
+      ).toEqual(
+        source === "linked"
+          ? [{ text: "Retry the original export", attachments: [original] }]
+          : [],
+      );
+      expect(typeof chatMocks.failureProps.onRetry).toBe(
+        source === "linked" ? "function" : "undefined",
+      );
+    },
+  );
+
   it("resends the resized vision image from its durable URL when retrying", async () => {
     const originalUrl = "https://files.example.test/reference.png";
     const resizedAttachment = {
