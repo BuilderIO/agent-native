@@ -104,6 +104,14 @@ export const kdenlive: AppGuide = {
       "The export example is one 35-second film. We saved it from Kdenlive 26.12 as OpenTimelineIO and opened it with FilmCraft 0.21.1’s command-line tool, without its window.",
     ],
     [
+      "The export times come from Kdenlive 26.12.0 and Final Cut Pro 13.0.1 on one M5 Pro MacBook Pro in December 2026, three rounds each. ",
+      {
+        text: "See how we timed them",
+        href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/video-speed.md",
+      },
+      ".",
+    ],
+    [
       "The crash reports come from public posts and reviews. We haven’t reproduced them.",
     ],
   ],
@@ -266,7 +274,7 @@ export const kdenlive: AppGuide = {
     ],
     [
       "Is Kdenlive a good replacement for Final Cut Pro?",
-      "It is if you’re leaving the Mac or want something free. You’ll miss the magnetic timeline, finding a shot by describing it, and automatic framing for vertical video. Kdenlive does have multicam, color wheels and object tracking.",
+      "It is if you’re leaving the Mac or want something free. You’ll miss the magnetic timeline, finding a shot by describing it, and automatic framing for vertical video. Kdenlive does have multicam, color wheels and object tracking. Exports take longer, too: on our Mac, a five-minute film took 99 seconds in Kdenlive and 43 in Final Cut Pro.",
       "How editing works in Kdenlive",
       "https://docs.kdenlive.org/en/cutting_and_assembling/editing.html",
     ],

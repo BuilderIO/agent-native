@@ -31,6 +31,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
       good: [
         "**Find a shot by describing it.** Apple says you can search for an action in the picture or a phrase in the dialogue on a Mac with Apple silicon. Apple lists Visual Search in U.S. English only.",
         "**Try another take in place.** Apple’s guide shows how to use Auditions to compare several shots in the same spot on the timeline.",
+        "**Get finished videos out quickly.** Final Cut Pro exported our five-minute film in 43 seconds. The next app, Kdenlive, took 99.",
         "**Buy once and keep getting updates.** Apple still sells Final Cut Pro for Mac separately for $299.99 in the U.S.",
       ],
       bad: [
@@ -385,6 +386,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Allow time for titles and effects.** Shotcut lists text and sizing controls under Filters. One former Final Cut Pro user missed the ready-made effects.",
+          "**Leave time for exports.** Shotcut took 186 seconds to export our five-minute film, nearly twice as long as Kdenlive or FilmCraft.",
           "**Plan your camera cuts by hand.** Shotcut lists audio alignment, but we found no multicam switcher in the app or its feature list.",
         ],
         quotes: [
