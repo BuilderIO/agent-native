@@ -1,9 +1,11 @@
 import {
+  handoffRecordIdentity,
   handoffRecordSlot,
   sameHandoffRecordValue,
   type VisualEditHandoffRecord,
 } from "@shared/visual-edit-handoff";
 
+import type { PendingEditSessionMarkerResult } from "./pending-edit-session-marker";
 import type { TweakHandoffChange } from "./tweak-handoff";
 
 export type { VisualEditHandoffRecord };
@@ -60,6 +62,62 @@ export function deliveredLocalRecords(
   return local.filter((record) =>
     handoff.records.some((delivered) => isSameHandoffRecord(delivered, record)),
   );
+}
+
+export function applyBatchKeys(input: {
+  local: VisualEditHandoffRecord[];
+  remote?: {
+    revision?: number | null;
+    records?: VisualEditHandoffRecord[];
+  };
+  suggestion?: { revision?: number | null; text: string };
+  recovery?: { visible: boolean; marker: PendingEditSessionMarkerResult };
+}): string[] {
+  const { remote, suggestion, recovery } = input;
+  const localSlots = new Set(input.local.map(handoffRecordSlot));
+  return [
+    ...input.local.map(handoffRecordIdentity),
+    ...(remote
+      ? [
+          `remote\u0000${remote.revision ?? ""}`,
+          ...(remote.records ?? [])
+            .filter((record) => !localSlots.has(handoffRecordSlot(record)))
+            .map(handoffRecordIdentity),
+        ]
+      : []),
+    ...(suggestion
+      ? [`suggestion\u0000${suggestion.revision ?? ""}\u0000${suggestion.text}`]
+      : []),
+    ...(recovery?.visible ? [recoveryBatchKey(recovery.marker)] : []),
+  ];
+}
+
+export function submittedApplyBatchKeys(input: {
+  handoff: ApplyHandoff;
+  remote?: { revision?: number | null; reviewOnly?: boolean };
+  suggestion?: { revision?: number | null; text: string };
+  recovery?: { visible: boolean; marker: PendingEditSessionMarkerResult };
+}): string[] {
+  const { handoff, remote, suggestion, recovery } = input;
+  return [
+    ...handoff.records.map(handoffRecordIdentity),
+    ...(handoff.remote ? [`remote\u0000${remote?.revision ?? ""}`] : []),
+    ...(remote?.reviewOnly && suggestion
+      ? [`suggestion\u0000${suggestion.revision ?? ""}\u0000${suggestion.text}`]
+      : []),
+    ...(recovery?.visible ? [recoveryBatchKey(recovery.marker)] : []),
+  ];
+}
+
+function recoveryBatchKey(marker: PendingEditSessionMarkerResult): string {
+  switch (marker.status) {
+    case "present":
+      return `recovery\u0000present\u0000${marker.marker.count}\u0000${marker.marker.updatedAt}`;
+    case "unavailable":
+      return `recovery\u0000unavailable\u0000${marker.reason}`;
+    case "absent":
+      return "recovery\u0000absent";
+  }
 }
 
 export function getDurableApplyHandoff(handoff: ApplyHandoff) {

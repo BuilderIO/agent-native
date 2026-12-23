@@ -1615,8 +1615,9 @@ describe("cross-screen drag identity provenance", () => {
   });
 
   it("keeps each released drop tied to its modifier snapshot across later drags and blur", async () => {
-    // Only Date is faked so same-millisecond timestamps can't tie and reorder.
-    vi.useFakeTimers({ toFake: ["Date"] });
+    // Keep release timestamps and the 50 ms probe timeout on the same clock.
+    // A slow act() must not settle the first drop before its source replies.
+    vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
     const onCrossScreenElementDrop = vi.fn();
     await act(async () => {
       root.render(

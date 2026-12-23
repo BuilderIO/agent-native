@@ -235,6 +235,19 @@ describe("slash command undo", () => {
   });
 
   it("brings back the query of a command that only opens a prompt", async () => {
+    const guardedFetch = globalThis.fetch;
+    onTestFinished(() => {
+      globalThis.fetch = guardedFetch;
+    });
+    globalThis.fetch = (input, init) => {
+      if (
+        input === "/_agent-native/actions/manage-agent-engine" &&
+        init?.method === "POST" &&
+        init.body === JSON.stringify({ action: "list" })
+      )
+        return Promise.resolve(Response.json({ engines: [], current: {} }));
+      return guardedFetch(input, init);
+    };
     const { container, editor, unmount } = await mountSlashMenu();
     try {
       act(() => {

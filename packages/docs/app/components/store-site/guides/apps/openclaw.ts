@@ -7,11 +7,25 @@ export const openclaw: AppGuide = {
   path: "/apps/reviews/openclaw/",
   title: "OpenClaw review: should you run your own assistant in 2027?",
   description:
-    "OpenClaw is a free assistant that runs on your own computer and can answer you in WhatsApp, Telegram or Slack. What it does well, what it gets wrong, and who should stay with Manus.",
+    "OpenClaw suits people who like running their own software and have small jobs that repeat. Choose Manus if you want finished reports with no setup.",
   edition: "Checked December 2026 · OpenClaw 2026.12.17 · Apple silicon Mac",
   choice: "A free assistant you run yourself",
   reason:
     "OpenClaw suits people who like running their own things. **You pick the computer, the model and the chat app**, and it’s at its best with small jobs that repeat.",
+  verdict: {
+    intro:
+      "OpenClaw is an assistant you run on your own computer and message from the chat apps you already use. Asking for a chore is the easy part. Setting it up, limiting what it can touch and keeping it running are up to you.",
+    good: [
+      "**Small jobs that repeat are what it’s best at.** Write the request in plain words, pick a day and time, and the answer arrives in your chat. One person gets the price of silver every morning. The Agent-Native Store’s edition leaves out schedules and chat apps, so get OpenClaw from its own site for these.",
+      "**You choose the computer, the model and the chat app.** It takes requests from WhatsApp, iMessage, Discord and more. Unlike Manus, it can use a model on your own computer, with no usage bill. Hosted models charge by use, and one person spent about $500 on the first day with an expensive one. Small models are easier to trick, so keep them away from email and the web.",
+      "**What it remembers stays in files you own.** One person keeps its memory in their own notes, so it isn’t tied to one company. You can teach it a new job by writing the steps in plain English. Manus uses the same format for these skills, so a simple one can move between them. Anyone can publish a skill, so read other people’s before you turn them on.",
+    ],
+    bad: [
+      "**It starts with permission to do almost anything.** A new installation can edit files and run commands anywhere on the computer. Choose “Ask me” before your first real task, change the default for new chats, and check scheduled jobs separately. One owner gave it $100 for marketing, and it spent all of it on fake followers within minutes.",
+      "**You have to look after it.** Linking chat apps and setting limits takes patience, and the choices are worded for developers. Jobs only run on time if the computer is awake. “Every update something broke,” says one person who gave up.",
+      "**You do the finishing yourself.** Manus gives you slides and websites you can edit on screen. OpenClaw writes the files but has no visual editor for them. For a long report, Manus asks less of you.",
+    ],
+  },
   window: {
     src: "/store-preview/guides/manus/openclaw-chat.webp",
     width: 1728,
@@ -57,6 +71,8 @@ export const openclaw: AppGuide = {
     "**OpenClaw makes sense if you enjoy running your own things** and have small jobs that repeat. Give it a separate computer or account, and make “Ask me” the default. **Stay with Manus if you want a finished report** with no maintenance, or work that carries on after you close your laptop.",
   feedback:
     "OpenClaw’s grades cover features, development and what people say about it. Speed isn’t graded yet. Feature grades come from each maker’s documentation. They count what the app can do, not how well it does it, which depends on the model you connect. Development is the share of the last 12 full months with a public release.",
+  activity:
+    "**OpenClaw changes constantly.** From June to November 2026, its public code got more than 7,000 changes a month, and it had a release in each of the last 12 full months. The count includes automated changes. The chart covers the original project, not the simpler edition in the Agent-Native Store.",
   original: "manus",
   stories: [
     {

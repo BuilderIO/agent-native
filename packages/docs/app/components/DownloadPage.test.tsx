@@ -57,6 +57,7 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
         "downloadPage.bodyWithIntel":
           "Available for Mac with Apple silicon or Intel.",
         "downloadPage.bodyWithLinux": "Available for Mac and Linux.",
+        "downloadPage.windowsEdgeWarning": enUS.downloadPage.windowsEdgeWarning,
         "downloadPage.installWindows": "Open the downloaded .exe file.",
         "downloadPage.platforms.windows.primary": "Download for Windows (x64)",
         "downloadPage.platforms.windows.primaryArm64":
@@ -93,6 +94,7 @@ vi.mock("./TemplateCard", () => ({ trackEvent }));
 
 import { MemoryRouter } from "react-router";
 
+import enUS from "../i18n/en-US";
 import Page from "../routes/download";
 import { useDesktopRelease } from "./desktop-download";
 import { DesktopLinkDialog } from "./store-site/desktop-link";
@@ -929,7 +931,9 @@ describe("DownloadPage", () => {
         screen.getByRole("link", { name: /^arm64 exe/ }).getAttribute("href"),
       ).toBe(arm.url);
       expect(screen.queryByRole("button", { name: /notified/ })).toBeNull();
+      expect(screen.queryByText(/Keep anyway/)).toBeNull();
       fireEvent.click(primary);
+      expect(screen.getByText(/Keep anyway/)).toBeTruthy();
       expect(screen.getByText("Open the downloaded .exe file.")).toBeTruthy();
       expect(trackEvent).toHaveBeenCalledWith(
         "desktop download",
@@ -945,6 +949,24 @@ describe("DownloadPage", () => {
           .getByRole("link", { name: "Open Excalidraw" })
           .getAttribute("href"),
       ).toBe("agentnative-app://store/app/excalidraw");
+    });
+
+    it("omits Edge guidance when a Mac visitor downloads the Windows installer", async () => {
+      Object.defineProperty(navigator, "userAgent", {
+        configurable: true,
+        value: "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0)",
+      });
+      fetchMock.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          ...productionManifest,
+          assets: [installer("arm64")],
+        }),
+      });
+      render(<DownloadPage />);
+      fireEvent.click(await screen.findByRole("link", { name: /^arm64 exe/ }));
+      expect(screen.getByText("Open the downloaded .exe file.")).toBeTruthy();
+      expect(screen.queryByText(/Keep anyway/)).toBeNull();
     });
 
     it("refuses untrusted paths, wrong architectures, empty files and links for a different release", async () => {

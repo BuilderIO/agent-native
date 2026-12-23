@@ -212,6 +212,7 @@ import {
 } from "../server/an-studio-service-account.js";
 import { captureError } from "../server/capture-error.js";
 import {
+  assertCredentialStoreReadable,
   canUseDeployCredentialFallbackForRequest,
   getProviderCredentialAuthFailure,
   isBuilderGatewayDeployConfigured,
@@ -346,6 +347,7 @@ import {
   BUILDER_GATEWAY_INTERNAL_ERROR_CODE,
   isContextOverflowCode,
   isContextOverflowMessage,
+  isBuilderCreditLimitErrorCode,
   isInvalidAttachmentProviderMessage,
   isProviderConnectionErrorMessage,
   isProviderTokenRateLimitMessage,
@@ -850,20 +852,16 @@ async function readAppStateForBrowserTab<T>(
   return (await readAppState(tabKey)) as T | null;
 }
 
+type OwnerKeyLookupFailureHandler = (cause: unknown) => void;
+
 async function getOwnerApiKeyDetailed(
   provider: string,
   ownerEmail: string | null | undefined,
-  options?: { onLookupFailure?: () => void },
+  options?: { onLookupFailure?: OwnerKeyLookupFailureHandler },
 ): Promise<
   { apiKey: string; credentialProvenance: CredentialProvenance } | undefined
 > {
   if (!ownerEmail) return undefined;
-  let lookupFailed = false;
-  const reportLookupFailure = (): void => {
-    if (!lookupFailed) return;
-    options?.onLookupFailure?.();
-    lookupFailed = false;
-  };
   const secretKey =
     PROVIDER_TO_ENV[provider] ?? `${provider.toUpperCase()}_API_KEY`;
   const syntheticTraffic = getRequestContext()?.isSyntheticTraffic === true;
@@ -882,9 +880,8 @@ async function getOwnerApiKeyDetailed(
           ? { email: ownerEmail, orgId: policyOrgId }
           : { email: ownerEmail },
       ));
-  } catch {
-    lookupFailed = true;
-    reportLookupFailure();
+  } catch (error) {
+    options?.onLookupFailure?.(error);
     return undefined;
   }
   try {
@@ -922,15 +919,11 @@ async function getOwnerApiKeyDetailed(
         }
       }
     }
-  } catch {
-    lookupFailed = true;
-    reportLookupFailure();
+  } catch (error) {
+    options?.onLookupFailure?.(error);
     return undefined;
   }
-  if (syntheticTraffic || personalRestricted) {
-    reportLookupFailure();
-    return undefined;
-  }
+  if (syntheticTraffic || personalRestricted) return undefined;
   try {
     const { getSetting } = await import("../settings/store.js");
     const stored = await getSetting(`user-api-key:${provider}:${ownerEmail}`);
@@ -969,14 +962,10 @@ async function getOwnerApiKeyDetailed(
           },
         };
       }
-      reportLookupFailure();
-      return undefined;
     }
-    reportLookupFailure();
     return undefined;
-  } catch {
-    lookupFailed = true;
-    reportLookupFailure();
+  } catch (error) {
+    options?.onLookupFailure?.(error);
     return undefined;
   }
 }
@@ -984,7 +973,7 @@ async function getOwnerApiKeyDetailed(
 export async function getOwnerApiKey(
   provider: string,
   ownerEmail: string | null | undefined,
-  options?: { onLookupFailure?: () => void },
+  options?: { onLookupFailure?: OwnerKeyLookupFailureHandler },
 ): Promise<string | undefined> {
   return (await getOwnerApiKeyDetailed(provider, ownerEmail, options))?.apiKey;
 }
@@ -1138,14 +1127,14 @@ export async function getOwnerApiKeyForEngine(
   ownerEmail: string | null | undefined,
   options?: {
     allowDeploymentFallback?: boolean;
-    onLookupFailure?: () => void;
+    onLookupFailure?: OwnerKeyLookupFailureHandler;
   },
 ): Promise<ResolvedOwnerApiKey> {
   const lookupState: { failed: boolean } = { failed: false };
-  const reportLookupFailure = (): void => {
+  const reportLookupFailure: OwnerKeyLookupFailureHandler = (cause) => {
     if (lookupState.failed) return;
     lookupState.failed = true;
-    options?.onLookupFailure?.();
+    options?.onLookupFailure?.(cause);
   };
   try {
     const provider = engineToProvider(engineName);
@@ -1180,8 +1169,8 @@ export async function getOwnerApiKeyForEngine(
       };
     }
     return NO_OWNER_API_KEY;
-  } catch {
-    reportLookupFailure();
+  } catch (error) {
+    reportLookupFailure(error);
     return NO_OWNER_API_KEY;
   }
 }
@@ -1240,16 +1229,33 @@ export async function resolveOwnerEngineApiKey(input: {
     return NO_OWNER_API_KEY;
   }
 
+  const resolveForEngine = async (
+    engine: string,
+  ): Promise<ResolvedOwnerApiKey> => {
+    let failure = { failed: false } as
+      | { failed: false }
+      | { failed: true; cause: unknown };
+    const resolved = await getOwnerApiKeyForEngine(engine, input.ownerEmail, {
+      onLookupFailure: (cause) => {
+        failure = { failed: true, cause };
+      },
+    });
+    if (!resolved.apiKey && failure.failed) {
+      assertCredentialStoreReadable({
+        lookupFailed: true,
+        cause: failure.cause,
+      });
+    }
+    return resolved;
+  };
+
   const engineName = explicitEngineName(input.engineOption);
   let activeEngineSetting:
     | { status: "available"; engine: string }
     | { status: "unavailable"; error: unknown }
     | undefined;
   if (engineName) {
-    const resolved = await getOwnerApiKeyForEngine(
-      engineName,
-      input.ownerEmail,
-    );
+    const resolved = await resolveForEngine(engineName);
     if (resolved.apiKey) return resolved;
   } else {
     try {
@@ -1264,10 +1270,7 @@ export async function resolveOwnerEngineApiKey(input: {
       activeEngineSetting = { status: "unavailable", error };
     }
     if (activeEngineSetting.status === "available") {
-      const activeKey = await getOwnerApiKeyForEngine(
-        activeEngineSetting.engine,
-        input.ownerEmail,
-      );
+      const activeKey = await resolveForEngine(activeEngineSetting.engine);
       if (activeKey.apiKey) return { ...activeKey, apiKeyEnvVar: undefined };
     }
   }
@@ -2987,6 +2990,13 @@ function toolInputActivityLabel(toolName?: string): string {
  */
 export function isContextTooLongError(err: unknown): boolean {
   if (!(err instanceof Error)) return false;
+  if (
+    err instanceof EngineError &&
+    (isBuilderCreditLimitErrorCode(err.errorCode) ||
+      (err.errorCode?.trim().toLowerCase() === "http_402" &&
+        err.providerRetryable === false))
+  )
+    return false;
   if (err instanceof EngineError && err.contextOverflow === true) return true;
   if (isContextOverflowMessage(err.message)) return true;
   if (err instanceof EngineError && isContextOverflowCode(err.errorCode)) {
@@ -3002,7 +3012,8 @@ export function isRetryableError(err: unknown): boolean {
   const engineErr = err instanceof EngineError ? err : null;
   const code = (engineErr?.errorCode ?? "").toLowerCase();
 
-  if (code === "builder_gateway_timeout") return false;
+  if (code === "builder_gateway_timeout" || isBuilderCreditLimitErrorCode(code))
+    return false;
   if (
     code === "rate_limit_exceeded" ||
     msg.includes("daily gateway request cap")
@@ -5120,6 +5131,7 @@ export function isResumableEngineError(err: unknown): boolean {
     err instanceof EngineError ? (err.errorCode ?? "").toLowerCase() : "";
   if (
     (err instanceof EngineError && err.providerRetryable === false) ||
+    isBuilderCreditLimitErrorCode(code) ||
     isRejectedRequestErrorCode(code)
   ) {
     return false;
@@ -5174,6 +5186,7 @@ export function isTransientProviderRateLimitError(err: unknown): boolean {
   const text = errorSearchText(err);
 
   if (
+    isBuilderCreditLimitErrorCode(code) ||
     code === "rate_limit_exceeded" ||
     text.includes("daily gateway request cap")
   ) {
@@ -9953,8 +9966,17 @@ async function runAgentLoopInternal(opts: {
             executionMode: opts.executionMode ?? "act",
           });
         } catch (err) {
-          await send({ type: "clear" });
-          throw err;
+          if (isSignalAborted(signal)) throw err;
+          captureError(err, {
+            route: "agent-chat",
+            errorMessagePolicy: "omit",
+            tags: { source: "agent-chat", phase: "final-response-guard" },
+          });
+          guard = {
+            retryMessage:
+              "I couldn't safely verify this response, so I can't present it as complete. Please retry.",
+            maxRetries: 0,
+          };
         }
       }
       if (hasEmptyFinalResponse && !canSettleEmptyFinal && !guard) {
@@ -13044,6 +13066,7 @@ export function isRecoverableContinuationError(event: {
   if (
     event.providerRetryable === false ||
     event.recoverable === false ||
+    isBuilderCreditLimitErrorCode(code) ||
     code === "builder_gateway_error" ||
     isRejectedRequestErrorCode(code)
   ) {
