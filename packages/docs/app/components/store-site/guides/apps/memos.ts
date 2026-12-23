@@ -219,7 +219,7 @@ export const memos: AppGuide = {
   },
   method: [
     [
-      "We ran Memos 26.11.3 on a Mac in December 2026 and used it in a browser. We shared a note with a second person on the same server, tried notes on both sides of the length limit, and opened the export to check that every note and picture was there. For search we loaded 2,432 pages of public documentation. We haven’t used Apple Notes for this review. What we say about it comes from ",
+      "We ran Memos 26.11.3 on a Mac in December 2026 and used it in a browser. We shared a note with a second person on the same server, tried notes on both sides of the length limit, and opened the export to check that every note and picture was there. For search we loaded 2,432 pages of public documentation. We also timed moving between the first and last items in a 100-item sample note in Memos and Apple Notes. Everything else we say about Apple Notes comes from ",
       {
         text: "Apple’s App Store description of Notes",
         href: "https://apps.apple.com/us/app/notes/id1110145109",

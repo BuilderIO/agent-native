@@ -259,7 +259,7 @@ export function feedbackMarkdown({
     [feedbackLabels.miss, miss],
   ].flatMap(([label, body]) => (body ? [`**${label}**\n\n${body}`] : []));
   const { counts, text, plus, phoneNote } = feedbackSummary(reports);
-  const { score, count } = benchmarkFeedback(reports.sources);
+  const { score, count, gap } = benchmarkFeedback(reports.sources);
   const names = reports.sources.map(({ label }) => label).join(", ");
   return [
     [
@@ -271,7 +271,7 @@ export function feedbackMarkdown({
       text + (plus ? ", " + plus : ""),
       ...(counts && names ? ["Sources: " + names] : []),
     ].join(" · "),
-    ...(count ? [count.reason] : []),
+    ...(count && gap !== "split" ? [count.reason] : []),
     ...(phoneNote ? [phoneNote] : []),
     ...(topics.length ? topics : takeaway ? [takeaway] : []),
     ...quotes.map(
@@ -315,9 +315,10 @@ export type FeedbackGap = "few" | "unsearched" | "checking" | "split";
 const reportsNeeded = 40;
 /** What a page shows for enough checked reports that didn’t earn a letter. */
 export type FeedbackCount = { positive: number; total: number; reason: string };
-const countReasons = {
+export const countReasons = {
   few: `A grade needs ${reportsNeeded} reports.`,
-  split: "The sources disagree too much for a grade.",
+  split:
+    "The grade changes too much when we leave out one source, so we show only the count.",
 };
 // Turn this on to take the letter away from every app that hasn’t been rechecked.
 export const lettersNeedRecheck: boolean = false;

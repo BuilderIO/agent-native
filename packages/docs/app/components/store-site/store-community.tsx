@@ -69,7 +69,7 @@ export function UserFeedback({
   level?: "h3" | "h4";
 }) {
   const { sources, love, miss, takeaway, quotes = [], href } = reports;
-  const { score, count } = benchmarkFeedback(sources);
+  const { score, count, gap } = benchmarkFeedback(sources);
   const [open, setOpen] = useState(false);
   const panel = id + "-more";
   const summary = feedbackSummary(reports);
@@ -99,7 +99,8 @@ export function UserFeedback({
         <FeedbackBar {...summary} />
         {count && (
           <p className="mt-2 mb-0 text-sm text-[var(--b-text-secondary)]">
-            {countText(count) + ". " + count.reason}
+            {countText(count)}
+            {gap !== "split" && ". " + count.reason}
           </p>
         )}
         {summary.counts && sources.length > 0 && (

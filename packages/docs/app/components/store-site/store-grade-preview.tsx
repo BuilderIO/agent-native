@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 import { comparedFiles } from "./guides/formats";
 import {
+  countReasons,
   feedbackSummary,
   type FeedbackCount,
   type FeedbackGap,
@@ -65,7 +66,6 @@ const copy = {
   times: "How long each task took",
   faster: "Lower is faster.",
   fewReports: "We’re still collecting reports. We grade once we have 40.",
-  split: "The sources disagree too much for a grade.",
   held: "We’re still checking how we sorted these reports, so there’s no grade yet.",
   oneSource: "The reports we counted come from {{source}}.",
   reports: "What people say about {{app}}",
@@ -449,7 +449,7 @@ const gapText = {
   few: copy.fewReports,
   unsearched: copy.fewReports,
   checking: copy.held,
-  split: copy.split,
+  split: countReasons.split,
 } satisfies Record<FeedbackGap, string>;
 
 function FeedbackPanel({

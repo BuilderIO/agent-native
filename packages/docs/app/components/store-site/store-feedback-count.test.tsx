@@ -7,6 +7,7 @@ import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
 import {
   benchmarkFeedback,
+  countReasons,
   feedbackMarkdown,
   type Reports,
 } from "./store-community-data";
@@ -76,7 +77,9 @@ it.each([
     counts: split,
     // oracle-change: A checked disagreement shows the count alone and explains it below the table.
     cell: "46 of 74 positive",
-    reason: "The sources disagree too much for a grade.",
+    // oracle-change: Describe the leave-one-source-out check.
+    reason:
+      "The grade changes too much when we leave out one source, so we show only the count.",
   },
 ] satisfies { counts: Counts[]; cell: string; reason?: string }[])(
   "shows $cell for $counts",
@@ -89,8 +92,19 @@ it.each([
     const { shown } = coverage;
     if (counts === split) {
       expect(values.cells.at(3)?.reason).toBeUndefined();
+      // oracle-change: Explain the split once below the table, including in Markdown.
+      expect(feedbackMarkdown(item)).not.toContain(countReasons.split);
+      const page = render(
+        <>
+          <GradeTable products={[product(item)]} />
+          <UserFeedback id="reports" name="Example" reports={item} />
+        </>,
+      );
+      expect(
+        page.container.textContent?.split(countReasons.split),
+      ).toHaveLength(2);
       expect(gradeNotesMarkdown(coverage)).toContain(
-        "**User feedback:** The sources disagree too much for a grade.",
+        "**User feedback:** The grade changes too much when we leave out one source, so we show only the count.",
       );
     }
     expect(shown[4]).toBe(cell !== "Too few reports");

@@ -810,7 +810,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "We only had Chrome to test, so we couldn’t compare browser speeds.",
+          "Of these browsers, only Chrome was on the Mac we used for timing, so we couldn’t compare their speeds.",
         status: "Can't test yet",
       },
     },
@@ -822,7 +822,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "We only had Chrome to test, so we couldn’t compare browser speeds.",
+          "Of these browsers, only Chrome was on the Mac we used for timing, so we couldn’t compare their speeds.",
         status: "Can't test yet",
       },
     },
@@ -834,7 +834,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "We only had Chrome to test, so we couldn’t compare browser speeds.",
+          "Of these browsers, only Chrome was on the Mac we used for timing, so we couldn’t compare their speeds.",
         status: "Can't test yet",
       },
     },
@@ -2124,7 +2124,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "We only had Chrome to test, so we couldn’t compare browser speeds.",
+          "Of these browsers, only Chrome was on the Mac we used for timing, so we couldn’t compare their speeds.",
         status: "Can't test yet",
       },
     },
@@ -2136,7 +2136,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "We only had Chrome to test, so we couldn’t compare browser speeds.",
+          "Of these browsers, only Chrome was on the Mac we used for timing, so we couldn’t compare their speeds.",
         status: "Can't test yet",
       },
     },
