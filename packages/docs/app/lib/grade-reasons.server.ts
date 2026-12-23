@@ -1676,6 +1676,11 @@ export const gradeReasons: Partial<
   },
   "alternatives/powerpoint": {
     DeckCraft: {
+      Compatibility: {
+        sentence:
+          "The earlier check used a command-line tool, and we couldn’t find enough permitted PowerPoint files for DeckCraft’s web version.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "DeckCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -1693,6 +1698,16 @@ export const gradeReasons: Partial<
       },
     },
     "Microsoft PowerPoint": {
+      Overall: {
+        sentence:
+          "PowerPoint has only one of the two grades needed for an overall grade.",
+        status: "Can't test yet",
+      },
+      Features: {
+        sentence:
+          "We couldn't confirm enough of its features to give a fair grade.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "We couldn't check a full year of dated releases for PowerPoint.",
@@ -2547,6 +2562,11 @@ export const gradeReasons: Partial<
   },
   "reviews/deckcraft": {
     DeckCraft: {
+      Compatibility: {
+        sentence:
+          "The earlier check used a command-line tool, and we couldn’t find enough permitted PowerPoint files for DeckCraft’s web version.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "DeckCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -2564,6 +2584,16 @@ export const gradeReasons: Partial<
       },
     },
     "Microsoft PowerPoint": {
+      Overall: {
+        sentence:
+          "PowerPoint has only one of the two grades needed for an overall grade.",
+        status: "Can't test yet",
+      },
+      Features: {
+        sentence:
+          "We couldn't confirm enough of its features to give a fair grade.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "We couldn't check a full year of dated releases for PowerPoint.",
@@ -3506,6 +3536,16 @@ export const gradeReasons: Partial<
   },
   "reviews/openslide": {
     "Microsoft PowerPoint": {
+      Overall: {
+        sentence:
+          "PowerPoint has only one of the two grades needed for an overall grade.",
+        status: "Can't test yet",
+      },
+      Features: {
+        sentence:
+          "We couldn't confirm enough of its features to give a fair grade.",
+        status: "Can't test yet",
+      },
       Development: {
         sentence:
           "We couldn't check a full year of dated releases for PowerPoint.",
