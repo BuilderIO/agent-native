@@ -1,3 +1,4 @@
+import { isActionContractError } from "@agent-native/core/action";
 import { listIntegrationInstallations } from "@agent-native/core/integrations";
 import { registerOnboardingStep } from "@agent-native/core/onboarding";
 import {
@@ -36,7 +37,13 @@ export function registerDispatchOnboardingSteps(): void {
           includeArchived: true,
         });
         return apps.some((app) => !app.isDispatch);
-      } catch {
+      } catch (error) {
+        if (
+          isActionContractError(error) &&
+          error.statusCode === 503 &&
+          error.errorCode === "workspace_app_access_unavailable"
+        )
+          throw error;
         return false;
       }
     },

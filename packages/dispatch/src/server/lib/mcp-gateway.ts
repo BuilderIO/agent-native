@@ -1249,7 +1249,21 @@ export async function listGrantedDispatchMcpApps(): Promise<
 }
 
 export async function listGrantedDispatchMcpAppOrigins(): Promise<string[]> {
-  const apps = await listGrantedDispatchMcpApps();
+  const { apps, degradedSources } =
+    await listGrantedDispatchMcpAppsWithStatus();
+  if (
+    degradedSources.some(
+      (source) =>
+        source.source === "workspace-mounts" &&
+        source.status === "unavailable" &&
+        source.httpStatus === 503,
+    )
+  ) {
+    fail("Workspace app access is temporarily unavailable.", {
+      statusCode: 503,
+      errorCode: "workspace_app_access_unavailable",
+    });
+  }
   return Array.from(new Set(apps.flatMap((app) => safeAppOrigin(app) ?? [])));
 }
 

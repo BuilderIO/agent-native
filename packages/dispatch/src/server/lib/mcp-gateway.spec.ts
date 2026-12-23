@@ -992,6 +992,13 @@ describe("Dispatch MCP gateway app discovery", () => {
     );
 
     await expect(open()).rejects.toThrow(/mount resolves/);
+    await expect(
+      runWithRequestContext(request, listGrantedDispatchMcpAppOrigins),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      errorCode: "workspace_app_access_unavailable",
+      message: "Workspace app access is temporarily unavailable.",
+    });
     const result = await runWithRequestContext(request, listDispatchMcpApps);
     expect(result.degradedSources).toEqual([
       {
@@ -1001,6 +1008,12 @@ describe("Dispatch MCP gateway app discovery", () => {
         usingCache: false,
       },
     ]);
+    mocks.listWorkspaceApps.mockRejectedValue({ status: 403 });
+    const origins = await runWithRequestContext(
+      request,
+      listGrantedDispatchMcpAppOrigins,
+    );
+    expect(origins).not.toContain(url);
   });
 
   it("keeps last-known remote manifests when strict connected discovery fails", async () => {

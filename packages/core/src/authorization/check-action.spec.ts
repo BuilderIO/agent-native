@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { defineAction } from "../action.js";
+import { ActionContractError, defineAction } from "../action.js";
 
 const mocks = vi.hoisted(() => ({
   checkWorkspaceAppAccess: vi.fn(),
@@ -13,7 +13,11 @@ vi.mock("../org/workspace-app-access.js", () => ({
     "Workspace app access is temporarily unavailable.",
 }));
 
-import { checkAction, type ActionAccessConfig } from "./check-action.js";
+import {
+  assertActionAccess,
+  checkAction,
+  type ActionAccessConfig,
+} from "./check-action.js";
 
 describe("checkAction", () => {
   beforeEach(() => {
@@ -89,7 +93,39 @@ describe("checkAction", () => {
       ),
     ).rejects.toMatchObject({
       statusCode: 503,
+      errorCode: "workspace_app_access_unavailable",
       message: "Workspace app access is temporarily unavailable.",
     });
+  });
+
+  it("distinguishes an unavailable workspace from denial before invoking the action", async () => {
+    const ctx = {
+      caller: "http" as const,
+      appId: "calendar",
+      userEmail: "member@example.com",
+    };
+    const run = vi.fn(async () => "unreachable");
+    const action = defineAction({
+      description: "Check app access",
+      access: { scope: "app" },
+      run,
+    });
+    mocks.checkWorkspaceAppAccess.mockResolvedValue({
+      status: "unavailable",
+      reason: "a2a-secret-missing",
+    });
+    await expect(
+      assertActionAccess({ scope: "app" }, {}, ctx),
+    ).rejects.toBeInstanceOf(ActionContractError);
+    await expect(action.run({}, ctx)).rejects.toMatchObject({
+      statusCode: 503,
+      errorCode: "workspace_app_access_unavailable",
+      message: "Workspace app access is temporarily unavailable.",
+    });
+    mocks.checkWorkspaceAppAccess.mockResolvedValue(false);
+    await expect(action.run({}, ctx)).rejects.toThrow(
+      "not available to this organization member",
+    );
+    expect(run).not.toHaveBeenCalled();
   });
 });
