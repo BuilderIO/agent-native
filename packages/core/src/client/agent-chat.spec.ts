@@ -1957,6 +1957,7 @@ describe("sendToAgentChat", () => {
       next: initial,
     });
 
+    vi.useFakeTimers();
     expect(publishAgentChatContextItems(items, { persist: false })).toBe(
       initial,
     );
@@ -1966,7 +1967,8 @@ describe("sendToAgentChat", () => {
     expect(
       publishAgentChatContextItems(items, { updatedAt: 9, persist: true }),
     ).toBe(initial);
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    await vi.runAllTimersAsync();
+    vi.useRealTimers();
     expect(fetchSpy).toHaveBeenCalledTimes(2);
     fetchSpy.mockResolvedValueOnce(contextRead(initial));
     expect(publishAgentChatContextItems(items, { updatedAt: 10 })).toBe(
@@ -2045,8 +2047,10 @@ describe("sendToAgentChat", () => {
       persist: false,
       updatedAt: 12,
     });
+    vi.useFakeTimers();
     read.resolve(contextRead(null));
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    await vi.runAllTimersAsync();
+    vi.useRealTimers();
     expect(getAgentChatContextState()).toBe(replacement);
     expect(fetchSpy.mock.calls.map(([, init]) => init?.method)).toEqual([
       "GET",
