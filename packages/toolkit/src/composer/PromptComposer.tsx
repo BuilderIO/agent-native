@@ -53,7 +53,7 @@ import { ComposerNotice } from "./composer-notice.js";
 import type { ComposerContextMenuItem } from "./ComposerContextMenu.js";
 import type { ComposerTerminalModeControl } from "./ComposerPlusMenu.js";
 import type { ComposerContextSnapshot } from "./context-items.js";
-import { isPastedTextAttachmentName } from "./pasted-text.js";
+import { isPastedTextFile } from "./pasted-text.js";
 import { PastedTextChip } from "./PastedTextChip.js";
 import {
   formatUploadedTextFile,
@@ -536,7 +536,7 @@ export async function buildPromptComposerSubmission(options: {
     const a = att as Attachment;
     if ("file" in a && a.file instanceof File) {
       const file = a.file;
-      if (isPastedTextAttachmentName(file.name)) {
+      if (isPastedTextFile(file)) {
         try {
           pastedTextBlocks.push(await file.text());
         } catch {
@@ -744,7 +744,7 @@ export function AttachmentChip({
     );
   }
 
-  if (isPastedTextAttachmentName(attachment.name)) {
+  if (isPastedTextFile(attachment.file)) {
     return <PastedTextChip attachment={attachment} onRemove={onRemove} />;
   }
 
@@ -1007,7 +1007,7 @@ function PromptComposerInner({
   const attachmentFiles = useMemo(
     () =>
       attachments.flatMap((attachment) =>
-        attachment.file && !isPastedTextAttachmentName(attachment.name)
+        attachment.file && !isPastedTextFile(attachment.file)
           ? [attachment.file]
           : [],
       ),

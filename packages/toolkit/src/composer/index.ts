@@ -153,6 +153,7 @@ export {
   type AgentPromptAttachmentReadError,
   type ReadAgentPromptAttachmentOptions,
 } from "./prompt-attachments.js";
+export { isPastedTextFile } from "./pasted-text.js";
 export { MentionChip, type MentionChipProps } from "./MentionChip.js";
 export {
   MentionMediaRendererProvider,

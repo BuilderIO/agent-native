@@ -1,12 +1,18 @@
 // @vitest-environment happy-dom
 
 import { ATTACHMENT_ONLY_MESSAGE } from "@agent-native/core/shared";
+import { createPastedTextFile } from "@agent-native/toolkit/composer/pasted-text";
+import { buildPromptComposerSubmission } from "@agent-native/toolkit/composer/PromptComposer";
 import { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 const send = vi.hoisted(() => vi.fn());
-const submission = vi.hoisted(() => ({ text: "", files: [] as File[] }));
+const submission = vi.hoisted(() => ({
+  text: "",
+  files: [] as File[],
+  attachments: [] as { file: File; name: string }[],
+}));
 
 vi.mock("@agent-native/toolkit/app/chat/composer/index", () => ({
   PromptComposer: ({
@@ -24,7 +30,11 @@ vi.mock("@agent-native/toolkit/app/chat/composer/index", () => ({
     <button
       type="button"
       data-inline-text-attachments={String(inlineTextAttachments)}
-      onClick={() => void onSubmit(submission.text, submission.files, [], {})}
+      onClick={() =>
+        void onSubmit(submission.text, submission.files, [], {
+          attachments: submission.attachments,
+        })
+      }
     >
       submit
     </button>
@@ -38,11 +48,6 @@ vi.mock("@agent-native/toolkit/app/chat", async () => ({
 
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
-}));
-
-vi.mock("@tabler/icons-react", () => ({
-  IconPlus: () => null,
-  IconChartBar: () => null,
 }));
 
 vi.mock("@/components/ui/popover", () => ({
@@ -60,6 +65,7 @@ let root: Root;
 
 beforeEach(() => {
   send.mockClear();
+  submission.attachments = [];
   container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);
@@ -121,6 +127,51 @@ it("builds a dashboard from an image with no typed text", async () => {
     message: ATTACHMENT_ONLY_MESSAGE,
     attachments: [{ type: "image", name: "chart.png" }],
   });
+  expect(message.context).toContain("create a new analytics dashboard");
+  expect(message.context).not.toContain("do not create or update");
+});
+
+async function submitOnlyFile(file: File) {
+  const attachments = [{ file, name: file.name }];
+  const built = await buildPromptComposerSubmission({
+    text: "",
+    attachments,
+    inlineTextAttachments: false,
+  });
+  submission.attachments = attachments;
+  await submitFiles(built.text, built.files);
+  return send.mock.calls[0]?.[0];
+}
+
+it("asks about notes uploaded under a pasted-text name instead of building from them", async () => {
+  const message = await submitOnlyFile(
+    new File(["Meeting notes"], "pasted-text-notes.txt", {
+      type: "text/plain",
+    }),
+  );
+
+  expect(message).toMatchObject({
+    message: ATTACHMENT_ONLY_MESSAGE,
+    attachments: [
+      {
+        type: "file",
+        name: "pasted-text-notes.txt",
+        contentType: "text/plain",
+        data: `data:text/plain;base64,${btoa("Meeting notes")}`,
+      },
+    ],
+  });
+  expect(message.context).toContain("do not create or update a dashboard yet");
+  expect(message.context).not.toContain("create a new analytics dashboard");
+});
+
+it("takes a real paste as the dashboard request", async () => {
+  const message = await submitOnlyFile(
+    createPastedTextFile("Weekly signups by plan"),
+  );
+
+  expect(message.message).toBe("Weekly signups by plan");
+  expect(message).not.toHaveProperty("attachments");
   expect(message.context).toContain("create a new analytics dashboard");
   expect(message.context).not.toContain("do not create or update");
 });

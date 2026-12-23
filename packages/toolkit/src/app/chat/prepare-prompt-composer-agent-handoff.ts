@@ -5,7 +5,7 @@ import {
   MAX_ESTIMATED_BODY_BYTES,
   rasterImageContentType,
 } from "../../composer/attachment-accept.js";
-import { isPastedTextAttachmentName } from "../../composer/pasted-text.js";
+import { isPastedTextFile } from "../../composer/pasted-text.js";
 
 function readFile(file: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -43,11 +43,7 @@ async function prepareHandoff(
         );
       if (hasDurableContent) pending.delete(value.file);
       else {
-        if (
-          !isPastedTextAttachmentName(value.file.name) ||
-          pending.has(value.file)
-        )
-          pending.add(value.file);
+        if (!isPastedTextFile(value.file)) pending.add(value.file);
         continue;
       }
     }

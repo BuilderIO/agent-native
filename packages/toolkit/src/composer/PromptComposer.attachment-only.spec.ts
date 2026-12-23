@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { createPastedTextFile } from "./pasted-text.js";
 import { buildPromptComposerSubmission } from "./PromptComposer.js";
 
 const ATTACHMENT_ONLY_MESSAGE = "Use the attached context.";
@@ -47,6 +48,16 @@ describe("a file with no typed request, for a host that extracts uploads", () =>
     },
   );
 
+  it("treats an upload named like a paste as a file, not as the request", async () => {
+    const file = new File(["Meeting notes"], "pasted-text-notes.txt", {
+      type: "text/plain",
+    });
+    await expect(submit(file, "")).resolves.toEqual({
+      text: ATTACHMENT_ONLY_MESSAGE,
+      files: [file],
+    });
+  });
+
   it("leaves typed text as the whole request", async () => {
     const file = new File(["Pasted notes"], "brief.pdf", {
       type: "application/pdf",
@@ -58,9 +69,7 @@ describe("a file with no typed request, for a host that extracts uploads", () =>
   });
 
   it("treats pasted text beside a document as the typed request", async () => {
-    const pasted = new File(["Build a pricing page"], "pasted-text-1.txt", {
-      type: "text/plain",
-    });
+    const pasted = createPastedTextFile("Build a pricing page");
     const brief = new File(["%PDF-1.7"], "brief.pdf", {
       type: "application/pdf",
     });

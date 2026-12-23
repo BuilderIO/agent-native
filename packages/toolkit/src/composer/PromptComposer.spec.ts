@@ -4,6 +4,7 @@ import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { createPastedTextFile } from "./pasted-text.js";
 import {
   buildPromptComposerSubmission,
   createChatAttachmentAdapter,
@@ -96,9 +97,7 @@ describe("buildPromptComposerSubmission", () => {
   });
   describe("synthetic pasted text", () => {
     function pastedFile() {
-      return new File(["Pasted notes"], "pasted-text-example.txt", {
-        type: "text/plain",
-      });
+      return createPastedTextFile("Pasted notes");
     }
     function attachmentOf(file: File) {
       return [{ file, name: file.name, id: "paste", type: "document" }];

@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, expect, it, vi } from "vitest";
 
+import { createPastedTextFile } from "../../composer/pasted-text.js";
 import { preparePromptComposerAgentHandoff } from "./prepare-prompt-composer-agent-handoff.js";
 
 describe("prompt composer agent handoff", () => {
@@ -112,6 +113,27 @@ describe("prompt composer agent handoff", () => {
         name: "context.txt",
         url: "https://example.test/context.txt",
         contentType: undefined,
+      },
+    ]);
+  });
+  it("sends an upload named like a paste, and not a paste already in the text", async () => {
+    const upload = new File(["Meeting notes"], "pasted-text-notes.txt", {
+      type: "text/plain",
+    });
+    const paste = createPastedTextFile("Meeting notes");
+    const result = await preparePromptComposerAgentHandoff(
+      [],
+      {
+        attachments: [upload, paste].map((file) => ({ file, name: file.name })),
+      },
+      "Upload failed",
+    );
+    expect(result.attachments).toEqual([
+      {
+        type: "file",
+        name: "pasted-text-notes.txt",
+        contentType: "text/plain",
+        data: "data:text/plain;base64,TWVldGluZyBub3Rlcw==",
       },
     ]);
   });
