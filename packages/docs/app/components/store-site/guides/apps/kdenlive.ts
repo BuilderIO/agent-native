@@ -21,7 +21,44 @@ export const kdenlive: AppGuide = {
     height: 2000,
     alt: "A travel film open in Kdenlive, with its clips at the top left, a snowy fjord in the preview, and titles, footage and music on the timeline",
   },
-  slides: [],
+  slides: [
+    {
+      src: "/store-preview/guides/premiere-pro/color-kdenlive.webp",
+      alt: "Kdenlive with its color tools beside a frozen waterfall",
+      caption: "Kdenlive. Color controls and scopes beside the shot.",
+      credit: {
+        text: "Footage by anotherview, CC BY 3.0",
+        href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+        license: "https://creativecommons.org/licenses/by/3.0/",
+      },
+      width: 3200,
+      height: 2000,
+    },
+    {
+      src: "/store-preview/guides/premiere-pro/captions-kdenlive.webp",
+      alt: "Kdenlive with captions on a scene from Tears of Steel",
+      caption: "Kdenlive. The film’s own subtitles on the timeline.",
+      credit: {
+        text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
+        href: "https://mango.blender.org/",
+        license: "https://creativecommons.org/licenses/by/3.0/",
+      },
+      width: 3200,
+      height: 2000,
+    },
+    {
+      src: "/store-preview/guides/premiere-pro/audio-kdenlive.webp",
+      alt: "Kdenlive with its audio mixer open",
+      caption: "Kdenlive. The mixer and the sound on the timeline.",
+      credit: {
+        text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
+        href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
+        license: "https://creativecommons.org/licenses/by/3.0/",
+      },
+      width: 3200,
+      height: 2000,
+    },
+  ],
   verdict: {
     intro:
       "Kdenlive has the parts you’d expect from a paid editor: a bin of clips, a large preview, and a stack of tracks below. It’s a good home for videos you start and finish yourself, from a product demo to a documentary. What it asks in return is some care, because its weak spot is reliability.",

@@ -233,7 +233,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
         intro:
           "Zed gives most of the window to your code. The file tree sits on the right, there are few buttons, and the keyboard gets you almost everywhere. **If VS Code feels crowded, you’ll notice the quiet first.**",
         good: [
-          "**Speed is what people praise most.** Those who switched talk about less lag and more free memory. We haven’t finished timing it ourselves.",
+          "**People praise how fast it feels.** One person who switched says it doesn’t lag or eat all their memory. We haven’t graded its speed.",
           "**You can edit search results right where they are.** Search the whole project, then fix every match in one scrolling view without opening each file.",
           "**Pairing doesn’t need an extension.** Share your project with a teammate and type in the same files. Voice chat is built in too.",
         ],

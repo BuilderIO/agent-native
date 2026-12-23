@@ -61,7 +61,7 @@ export const chatgpt: GuideData = {
         id: "ask-about-picture",
         name: "Ask about a picture",
         values: ["verified", "verified"],
-        note: "Open WebUI needs a model that can see pictures.",
+        note: "Open WebUI needs a model that can see pictures. The small one on our Mac wrote a museum label and table about a photo of space, and got some of the science wrong.",
         sources: [
           "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview",
           "https://docs.openwebui.com/features/chat/",

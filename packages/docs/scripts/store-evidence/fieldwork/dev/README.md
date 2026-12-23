@@ -89,6 +89,16 @@ Both process trees ran offline under a macOS sandbox. Cursor ran without extensi
 
 Seven setups stopped before warmup. We excluded 12 warmup actions across three blocks. The second block waited for a quiet interval. The third buffered capture writes until both editors finished. We rejected both sides of a pair together for disk throughput, disk transaction rate, pageouts or competing CPU load. Flags can overlap. Six pairs remained, four with Zed first.
 
+To run a similar test:
+
+1. Make a JavaScript file with 20,002 lines. Put a comment with the first marker on line 1, 20,000 constant declarations after it and a comment with the second marker on the last line. Leave out the final line break. We don’t publish our copy, so a rebuilt file will match this description but not every character.
+2. Use the versions above on one Mac. Give each editor its own copy, with the network off and the windows at the sizes above. Start Cursor without extensions or updates and Zed without language servers.
+3. Warm up both editors first and save a capture of each marker as the reference.
+4. Press Command-Down. Stop the timer at the first window capture that shows the last line, and check again at least 300 ms later. Press Command-Up and do the same for the first line.
+5. Run several pairs and swap which editor goes first each time. We ran 20 across three blocks and discarded both editors’ results whenever a pair failed our computer activity checks. The table shows why we discarded each pair.
+
+These notes don’t include our capture script, the exact sandbox settings or the numerical limits for the activity checks, so you can repeat the job but not our exact measurement.
+
 Times below are milliseconds. Each row covers both commands in both editors.
 
 | Pair | First editor | Cursor end |    Zed end | Cursor start |  Zed start | Decision                                          |

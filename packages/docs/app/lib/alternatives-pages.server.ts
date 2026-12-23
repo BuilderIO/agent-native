@@ -161,7 +161,7 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
       trial.method,
       link("Methodology", trial.source),
     );
-  } else if (slug === "miro" && !guideData(slug)) {
+  } else if (slug === "miro") {
     return [
       sampleFindings.boards,
       "",

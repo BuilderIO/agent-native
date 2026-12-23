@@ -450,7 +450,6 @@ it("shows the isolated Cursor and Zed measurements without a speed grade", () =>
 
 it.each([
   "vs-code",
-  "cursor",
   "warp",
   "conductor",
   "claude-code",
@@ -461,7 +460,6 @@ it.each([
   "miro",
   "lucidchart",
   "omnigraffle",
-  "dbdiagram-io",
   "tldraw",
   "sibelius",
 ])("leaves old timings out of the %s guide", (slug) => {
@@ -471,6 +469,34 @@ it.each([
   expect(data.additionalTrials ?? []).toEqual(
     guideData(slug)?.additionalTrials ?? [],
   );
+});
+
+// oracle-change: Two guides show their recorded timings again. Lucidchart and the rest still leave theirs out.
+it("shows the recorded database timings and grades in the dbdiagram.io guide", () => {
+  const data = storeFieldwork("en-US", "dbdiagram-io");
+  const recorded = recordedFieldwork("dbdiagram-io")?.trial;
+  assert.isDefined(data?.trial);
+  assert.isDefined(recorded);
+  expect(data.trial.runs).toEqual(recorded.runs);
+  expect(data.trial.scope).toContain("don’t count toward Overall for now");
+  expect(data.trial.images).toEqual([]);
+  expect(data.additionalTrials).toBeUndefined();
+  const ratios = speedRatios(data.grid.apps, data.trial, "dbdiagram-io");
+  expect(ratios[data.grid.apps.indexOf("drawDB")]).toBeCloseTo(1, 2);
+  expect(ratios[data.grid.apps.indexOf("dbdiagram.io")]).toBeGreaterThan(5);
+});
+
+it("shows the recorded Cursor and Zed timings without a grade", () => {
+  const data = storeFieldwork("en-US", "cursor");
+  const recorded = recordedFieldwork("cursor")?.trial;
+  assert.isDefined(data);
+  assert.isDefined(recorded);
+  expect(data.trial).toBeUndefined();
+  expect(data.additionalTrials).toEqual([{ ...recorded, images: [] }]);
+  expect(data.additionalTrials?.[0]?.unranked).toBe(true);
+  expect(
+    speedRatios(data.grid.apps, data.trial, "cursor", data.additionalTrials),
+  ).toEqual(data.grid.apps.map(() => null));
 });
 
 it("uses the same PSD import and PNG write observations for all three native editors", () => {
