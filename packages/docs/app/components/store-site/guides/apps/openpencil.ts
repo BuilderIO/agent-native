@@ -119,6 +119,9 @@ export const openpencil: AppGuide = {
     "People who like OpenPencil talk about bringing Figma work over intact. They miss clickable prototypes, and one found it laggy.",
   method: [
     [
+      "Figma sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
       "We tried OpenPencil 0.18.0 in three ways. We tried opening 21 public Figma files with its command-line tool, saved copies of the 19 that opened and exported the pictures we compared. The code panel close-up and the food app check come from its web version. The large window pictures and the auto layout close-up are its Mac app, which warned that some fonts in the wallet design were missing or had been replaced. We haven’t repeated the file checks there.",
     ],
     [

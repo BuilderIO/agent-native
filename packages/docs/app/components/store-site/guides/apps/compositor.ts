@@ -82,6 +82,9 @@ export const compositor: AppGuide = {
     "Compositor’s performance isn’t graded. We timed opening a PSD and writing a PNG, but not saving or blur.",
   method: [
     [
+      "Photoshop sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
       "We used Compositor 2.1.1 for the sample PSDs, cutouts, object removal, the space photo, the city name and the Smart Object template. Our copy ran offline, with update checks and access to ChatGPT’s and Claude’s settings turned off. The timings, moving the sun on the poster, the copy we sent back to Photoshop, the project we saved and reopened, and the other pictures of the window come from version 1.9.5, without those limits. So do the pictures of the space photo and the city name, because 2.1.1 had the same problems.",
     ],
     [

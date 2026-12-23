@@ -267,5 +267,5 @@ export const illustrator: GuideData = {
   takeaway:
     "**Switch to VectorCraft if you make your own logos, icons, posters or maps and hand over a PDF or an SVG.** Its makers say it can open many older .ai files. Stay with Illustrator if clients expect an editable .ai file back, or if you draw all day with a tablet.\n\n**Use SVG-Edit for the odd repair: a color, a curve, a word in an icon.** Its maintainer is stepping down and looking for someone to take over, so don't build a business on it.",
   method:
-    "What we say about VectorCraft’s .ai support comes from its makers’ documentation.",
+    "Illustrator sets the standard for its own files, so we didn't measure its A for compatibility.\n\nWhat we say about VectorCraft’s .ai support comes from its makers’ documentation.",
 };

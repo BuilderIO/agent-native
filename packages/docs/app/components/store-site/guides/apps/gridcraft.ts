@@ -260,6 +260,9 @@ export const gridcraft: AppGuide = {
     "Reports about GridCraft from Hacker News and Linux app store reviews count as user feedback. Bug reports and its makers’ own Reddit community don’t, because each leans one way.",
   method: [
     [
+      "Excel sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
       "We removed GridCraft’s earlier file grade because only 18 of the 20 workbooks count now. We’ve also left out GridCraft’s file counts because we need to run its test again. GridCraft has no overall score until a new count is in. We also wait six full months before grading development, so GridCraft is still too new for that grade. In a separate test, someone else ran ",
       {
         text: "a collection of 663 workbooks",

@@ -66,6 +66,9 @@ export const deckcraft: AppGuide = {
   original: "powerpoint",
   method: [
     [
+      "PowerPoint sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
       "All 26 decks had the same slide count when drawn by DeckCraft’s command-line tool and by Microsoft’s free web version of PowerPoint. We also opened a chart deck saved by DeckCraft’s command-line tool in PowerPoint, where the patterns and bold labels were still there.",
     ],
     [
