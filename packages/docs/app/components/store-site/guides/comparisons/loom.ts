@@ -56,7 +56,7 @@ export const loom: GuideData = {
         id: "hide",
         name: "Blur private details",
         values: ["partial", "partial"],
-        note: "Loom blurs websites before or while you record, on a paid plan and in Chrome. It doesn’t work on Google Docs, Notion or Figma. In Clips you draw a box over the area after recording.",
+        note: "Loom blurs websites before or while you record, on a paid plan and in Chrome. It doesn’t work on Google Docs, Notion or Figma. In Clips you draw a box over the area after recording. Nothing is hidden until you choose Burn in, which deletes the original for good.",
         sources: [
           "https://support.atlassian.com/loom/docs/blur-sensitive-information/",
           "https://www.agent-native.com/docs/template-clips-features",
