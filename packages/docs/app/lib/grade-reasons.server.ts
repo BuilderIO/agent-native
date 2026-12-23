@@ -298,6 +298,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "alternatives/autocad": {
     CADCraft: {
+      Compatibility: {
+        sentence:
+          "We haven't reopened edited drawings in AutoCAD yet to check whether text, layers and dimensions survive.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "CADCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -2143,6 +2148,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/cadcraft": {
     CADCraft: {
+      Compatibility: {
+        sentence:
+          "We haven't reopened edited drawings in AutoCAD yet to check whether text, layers and dimensions survive.",
+        status: "Not tested",
+      },
       Development: {
         sentence:
           "CADCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
