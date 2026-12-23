@@ -10,7 +10,7 @@ export const zettlr: AppGuide = {
   description:
     "Zettlr is a free, open-source writing app for papers, theses and books. See how it handles citations, chapters and linked notes, what to check before you export, and why Typora is still the calmer place for single pages.",
   intro:
-    "Zettlr turns Markdown into finished text as you type, like Typora, then adds what a long piece of work needs: citations, chapters, linked notes and Word files.",
+    "Zettlr formats much of your Markdown as you type, a bit like Typora, then adds what a long piece of work needs: citations, chapters, linked notes and Word files.",
   verdict: {
     intro:
       "Zettlr suits theses, papers and books, and it’s free. **It keeps your sources, chapters and notes in one place, but turn on autosave before you start.** If you link notes to each other, check the finished document before you send it. By default, Zettlr removes both the links and the names.",
@@ -54,7 +54,7 @@ export const zettlr: AppGuide = {
   ],
   originalLead: "/store-preview/guides/typora/plan-typora.webp",
   headline: "How does Zettlr feel next to Typora?",
-  body: "The page itself is familiar. **Headings, pictures and tables look finished as you type, and the symbols come back only where your cursor is.** What’s around the page is different. Zettlr can show your files on one side, an outline on the other and a row of buttons on top. It has a distraction-free mode for when you want them gone. Typora leaves you nearly alone with your words from the start.",
+  body: "The page itself is familiar. **Zettlr shows headings, pictures and tables as you type, but some symbols stay visible and some tables appear as plain text.** What’s around the page is different. Zettlr can show your files on one side, an outline on the other and a row of buttons on top. It has a distraction-free mode for when you want them gone. Typora leaves you nearly alone with your words from the start.",
   result:
     "Writing in Zettlr feels much like Typora. Finding your way around takes longer.",
   snag: "Zettlr asks more of you. There are panels to learn, autosave starts off, and you have to check what an export does to linked notes.",
@@ -263,7 +263,7 @@ export const zettlr: AppGuide = {
     slides:
       "Zettlr’s guide describes slides that open in a browser. Typora needs Pandoc for this.",
     "format-in-place":
-      "Both turn Markdown into finished text as you type, and show the symbols again when you edit some parts.",
+      "Both format your writing as you type. Some symbols stay visible, and others come back when you edit that part of the page.",
     tables: "",
     "export-pdf":
       "Zettlr makes a simple PDF on its own. One laid out like a printed paper needs another program, usually LaTeX.",

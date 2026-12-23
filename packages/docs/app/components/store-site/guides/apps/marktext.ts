@@ -12,9 +12,9 @@ export const marktext: AppGuide = {
     "MarkText is a free Markdown editor for Mac, Windows and Linux that works much like Typora. After four quiet years, it’s being updated again.",
   verdict: {
     intro:
-      "MarkText gives you Typora’s idea for free: one clean page, with the Markdown symbols hidden until you need them. **It’s a pleasant place to write, but it can change parts of a file you never touched.** We used it on Linux, not on a Mac, because Apple hasn’t checked its Mac download.",
+      "MarkText gives you Typora’s idea for free. You write on one page, and many of the Markdown symbols disappear as you type. **It’s a pleasant place to write, but it can change parts of a file you never touched.** We used it on Linux, not on a Mac, because Apple hasn’t checked its Mac download.",
     good: [
-      "**The page stays clean while you write.** Headings, bold text, links and lists turned into finished text as we typed them. Put your cursor back on a word and its symbols return.",
+      "**Simple notes look finished as you write.** Headings, bold text, links and lists turned into finished text as we typed them. Put your cursor back on a word and its symbols return.",
       "**Code, formulas and diagrams appear in the page.** Colored code, equations and a flowchart all showed up right in the document.",
       "**It costs nothing, and it’s being updated again.** New versions have been coming out since May 2026, after more than four years without one. Typora costs $14.99 once, before tax.",
     ],
@@ -265,7 +265,7 @@ export const marktext: AppGuide = {
     "daily-count":
       "Both count the words in a document. We found no daily total in MarkText 0.24.0’s code. Typora’s guide doesn’t mention one, and its code isn’t public, so we can’t rule it out.",
     "format-in-place":
-      "Both turn Markdown into finished text as you type, and show the symbols again when you edit some parts.",
+      "Both format your writing as you type. Some symbols stay visible, and others come back when you edit that part of the page.",
     tables:
       "MarkText can lose text from table rows wider than their headings. When we pasted two rows of tab-separated text into it, everything landed in one cell.",
     "export-word":
