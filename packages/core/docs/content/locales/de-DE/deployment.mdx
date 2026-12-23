@@ -46,6 +46,8 @@ Speichern Sie die Verbindungs-URL der Datenbank beim Hoster als `DATABASE_URL`. 
 
 Legen Sie zum Signieren von Sitzungen ein dauerhaftes `BETTER_AUTH_SECRET` fest. Erzeugen Sie es einmal mit `openssl rand -hex 32` und speichern Sie es in den Secret-Einstellungen des Hosters. Gehostete Workspaces benötigen außerdem `A2A_SECRET`, um Anfragen zwischen Apps zu signieren und Aufgaben an Hintergrundprozesse zu übergeben. Siehe [Referenz der Umgebungsvariablen](/docs/deployment-environment-variables).
 
+Bei neuen Apps schlägt der Produktionsbuild fehl, wenn erforderliche Einstellungen fehlen. Ältere Apps ohne `diagnostics.failOnBuild` erhalten eine einzige Warnung. Fehlende optionale Einstellungen führen nur zu einer Warnung. Stellt der Hoster die Einstellungen erst beim Start bereit, setzen Sie `diagnostics.failOnBuild` in der `agent-native.json` der App auf `false` oder führen Sie für einen einzelnen Build `AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false pnpm build` aus.
+
 ### Migrationen ausführen {#run-migrations}
 
 Führen Sie vor dem ersten Aufruf und nach jedem Upgrade im Ordner der eigenständigen App `pnpm migrate:production` für die Produktionsdatenbank aus. Der Befehl erstellt und aktualisiert Tabellen. Wie Sie ihn in den Release-Prozess einbinden, erfahren Sie in der Anleitung Ihres Hosters.

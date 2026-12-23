@@ -46,6 +46,8 @@ search: "デプロイ アプリ ワークスペース ホスティング デー�
 
 セッションの署名には、固定の `BETTER_AUTH_SECRET` を設定します。`openssl rand -hex 32` で一度だけ生成し、ホストのシークレット設定に保存してください。ホスト上のワークスペースでは、アプリ間のリクエストへの署名とバックグラウンドプロセスへの作業の引き渡しに `A2A_SECRET` も必要です。[環境変数リファレンス](/docs/deployment-environment-variables)を参照してください。
 
+新しいアプリでは、必須の設定が不足すると本番ビルドが失敗します。従来のアプリで `diagnostics.failOnBuild` を指定していない場合は、警告が 1 件だけ表示されます。任意の設定がない場合も警告だけです。ホスティングサービスが起動時に設定を渡す場合は、アプリの `agent-native.json` で `diagnostics.failOnBuild` を `false` にします。今回のビルドだけに適用するには `AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false pnpm build` を実行します。
+
 ### マイグレーションを実行する {#run-migrations}
 
 初回アクセス前とアップグレード後に、単体アプリのフォルダから本番データベースに対して `pnpm migrate:production` を実行します。これでテーブルが作成、更新されます。ホストのガイドに従ってリリース手順に組み込んでください。

@@ -117,7 +117,7 @@ pnpm dev
 
 要在本地使用你自己的模型提供商，请在同一个 `.env` 中放入诸如 `ANTHROPIC_API_KEY` 之类的密钥。否则，应用仍会以示例数据打开，而在你使用智能体时，智能体侧边栏会提供共享的 Use Builder.io 或 Custom keys 设置。
 
-只有在你要求部署或提供商已配置时，skill 才会部署。一次正常的本地构建仍会打印一个 "production configuration errors" 块，退出码为 0。这就是部署清单：稳定的 `BETTER_AUTH_SECRET` 和持久的 `DATABASE_URL`，以及工作区内应用所需的 `A2A_SECRET`。skill 会将这些报告为待办步骤，并且不会创建占位值。请参阅[部署应用](/docs/deploy-an-app)和[部署工作区](/docs/workspace-deployment)。
+只有在你要求部署或提供商已配置时，skill 才会部署。在本地验证时，即使缺少设置，构建也只会发出警告。skill 会列出缺少的设置，不会填入虚构的值。请参阅[部署应用](/docs/deploy-an-app)和[部署工作区](/docs/workspace-deployment)。
 
 最终报告以你的应用开头：skill 打开了本地构建时是 "Your app is open at …"（否则说明应用在哪里以及如何打开）。托管应用在 Dispatch 启动了构建时是 Builder 链接，否则是 Dispatch 自己的消息。接着说明如何修改应用、每个控件的作用，以及应用自带的功能，例如集成、自动化和一个 MCP 服务器。细节放在后面单独的标题下，各项证据分别标注：本地运行中、本地已验证、可构建、已部署和线上已验证是不同的状态，报告绝不会让其中一个代替另一个。
 

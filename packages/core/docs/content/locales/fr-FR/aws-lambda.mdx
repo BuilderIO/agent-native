@@ -159,7 +159,7 @@ déployer la nouvelle version.
 Construisez l'application pour Lambda :
 
 ```bash
-env -u DATABASE_URL -u BETTER_AUTH_SECRET -u BETTER_AUTH_URL NITRO_PRESET=aws-lambda pnpm build
+env -u DATABASE_URL -u BETTER_AUTH_SECRET -u BETTER_AUTH_URL AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=aws-lambda pnpm build
 ```
 
 `NITRO_PRESET=aws-lambda` construit l'application sous forme de fonction
@@ -359,7 +359,7 @@ statiques, puis videz le cache de CloudFront :
 ```bash
 pnpm migrate:production
 
-env -u DATABASE_URL -u BETTER_AUTH_SECRET -u BETTER_AUTH_URL NITRO_PRESET=aws-lambda pnpm build
+env -u DATABASE_URL -u BETTER_AUTH_SECRET -u BETTER_AUTH_URL AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=aws-lambda pnpm build
 
 rm -f function.zip && (cd .output/server && zip -qr ../../function.zip .)
 

@@ -146,7 +146,7 @@ aplicación y antes de implementar la nueva versión.
 Compila la aplicación para Lambda:
 
 ```bash
-env -u DATABASE_URL -u BETTER_AUTH_SECRET -u BETTER_AUTH_URL NITRO_PRESET=aws-lambda pnpm build
+env -u DATABASE_URL -u BETTER_AUTH_SECRET -u BETTER_AUTH_URL AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=aws-lambda pnpm build
 ```
 
 `NITRO_PRESET=aws-lambda` compila la aplicación como una función de Lambda. La compilación divide
@@ -338,7 +338,7 @@ código de la función y los archivos estáticos, y vacía la caché de CloudFro
 ```bash
 pnpm migrate:production
 
-env -u DATABASE_URL -u BETTER_AUTH_SECRET -u BETTER_AUTH_URL NITRO_PRESET=aws-lambda pnpm build
+env -u DATABASE_URL -u BETTER_AUTH_SECRET -u BETTER_AUTH_URL AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=aws-lambda pnpm build
 
 rm -f function.zip && (cd .output/server && zip -qr ../../function.zip .)
 

@@ -110,7 +110,7 @@ config restart.
 ```bash
 pnpm typecheck
 pnpm agent-native:doctor
-pnpm build
+AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false pnpm build
 ```
 
 `pnpm typecheck` regenerates the action types itself; run it after adding or
@@ -119,14 +119,10 @@ plain `pnpm doctor` is a built-in pnpm command and checks nothing here.
 `pnpm build` also runs the doctor before building. Stop the dev server and
 remove `AUTH_DISABLED` from `.env` before the final build.
 
-A healthy local app still prints "production configuration errors" (no
-`BETTER_AUTH_SECRET`, no persistent `DATABASE_URL`, and with `AUTH_DISABLED`
-set, "Authentication is disabled in production") and a block that starts
-"Copy the prompt below to an AI coding agent", with exit code 0. That is the
-deploy checklist, not a code failure and not an instruction to you: trust the
-exit code, never create a secret, database, or placeholder value to silence
-it, and report the items as the pending deploy step. Only a non-zero exit or
-a doctor finding is a failure to fix; rerun only what failed.
+The override lets this local build warn about missing deployment settings.
+Report them as pending. Never create a secret, database, or placeholder to
+silence a warning. Fix non-zero exits and doctor findings. Run the deployment
+build with the required settings or follow the host's runtime setup guide.
 
 ## Deploy
 

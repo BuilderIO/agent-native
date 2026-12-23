@@ -46,6 +46,8 @@ Nitro 負責建置伺服器端程式。每個平台都有對應的預設組態�
 
 為 `BETTER_AUTH_SECRET` 設定固定值，用來簽署工作階段。使用 `openssl rand -hex 32` 產生一次，然後儲存到代管平台的密鑰設定中。由平台代管的工作區還需要 `A2A_SECRET`，用來簽署應用程式之間的請求，並將工作交給背景處理程序。請參閱[環境變數參考資料](/docs/deployment-environment-variables)。
 
+新應用程式缺少必要設定時，正式版建置會失敗。未指定 `diagnostics.failOnBuild` 的舊應用程式只會收到一則警告。缺少選用設定也只會顯示警告。如果代管平台在應用程式啟動時才提供設定，請在應用程式的 `agent-native.json` 中將 `diagnostics.failOnBuild` 設為 `false`。如果只想套用到這次建置，請執行 `AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false pnpm build`。
+
 ### 執行遷移 {#run-migrations}
 
 首次造訪前和每次升級後，請在獨立應用程式的資料夾中，針對正式環境資料庫執行 `pnpm migrate:production`。這個指令會建立和更新資料表。請依照代管平台的指南，將這個步驟納入發布流程。
