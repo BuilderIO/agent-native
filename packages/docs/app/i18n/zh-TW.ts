@@ -180,29 +180,30 @@ const messages = {
       "figcraft-compare-gaps": {
         task: "測量卡片之間的間隙",
         workflow:
-          "選擇一行同級圖層或其外層框架，選擇 View → Compare gaps。讀取相鄰卡片之間的距離。中間間隙是 20 像素，其他是 16 像素，所以能準確看出這一行節奏在哪裡斷了。",
-        alt: "四張儀表板卡片，間隙分別為 16 像素和 20 像素和 16 像素，紅色標出中間距離。",
+          "選擇一行同級圖層或其外層框架，選擇 View → Compare gaps。讀取相鄰卡片之間的距離。最後一個間隙是 36 像素，其他是 24 像素，所以能準確看出這一行節奏在哪裡斷了。",
+        alt: "四張商品卡片，間隙分別為 24、24 和 36 像素，紅色標出最後一段距離。",
       },
       "figcraft-merge-shades": {
         task: "合併幾乎相同的顏色",
         workflow:
           "選擇要整理的框架，選擇 Edit → Merge shades。FigCraft 會把相似顏色分組，並為每組推薦最常用色。設計系統有指定色就選別的色票，合併前先檢查分組。",
-        alt: "帶有相似灰色和紫色和綠色色票分組的 Merge shades 面板旁的財務儀表板。",
+        alt: "May Milton 海報，旁邊的 Merge shades 面板列出相似的藍色、沙色、珊瑚色和棕色色票分組。",
         link: "談論如何處理幾乎相同顏色的 Figma 設計師",
       },
       "figcraft-simulate-colorblindness": {
-        task: "檢查圖表線條是否仍可區分",
+        task: "檢查圖表顏色是否仍可區分",
         workflow:
-          "打開 View → Color vision 並選擇 Deuteranopia。從圖例開始沿每條線看到兩線交叉處。如果跟丟了，試試虛線描邊或直接標籤。切回 Normal 檢查原始配色。",
-        alt: "Color vision 選單打開時 Deuteranopia 預覽下的交通圖表。",
-        beforeAlt: "一般模式下的原始流量圖，紅線與綠線清楚可辨。",
+          "打開 View → Color vision 並選擇 Deuteranopia。對比左側和右側的長條。如果看起來太相似，就加上圖案或直接標籤。切回 Normal 檢查原始配色。",
+        alt: "Deuteranopia 預覽下的每日營收圖表，綠色長條看起來變成了灰色。",
+        beforeAlt:
+          "Normal 模式下的原始每日營收圖表，前半段是灰色長條，後半段是綠色長條。",
         link: "Figma 設計師使用的色覺工具",
       },
       "figcraft-stress-test-text": {
         task: "翻譯前測試按鈕標籤",
         workflow:
-          "選擇一個框架，選擇 Text → Stress test text。旁邊會出現約長 35% 的臨時副本。對比兩個結帳按鈕，檢查是否有截斷文字或第二行，再決定留多少空間。",
-        alt: "計畫卡片旁是更長的重音版本，按鈕文字已放不下。",
+          "選擇一個框架，選擇 Text → Stress test text。旁邊會出現約長 35% 的臨時副本。對比兩個下單按鈕，檢查是否有截斷文字或第二行，再決定留多少空間。",
+        alt: "咖啡點單畫面旁是更長的重音版本，標題和按鈕文字已放不下。",
         link: "談論如何跨語言檢查版式的設計團隊",
       },
       "ghostty-toggle-tabs": {
@@ -636,8 +637,6 @@ const messages = {
       appInfo: "免費下載 {{app}}，並透過 Agent-Native 自訂功能。",
       get: "在 Agent-Native 中取得",
       selectMod: "在 {{app}} 頁面的模組清單中選取「{{name}}」。",
-      narrationExample:
-        "特寫圖單獨呈現 Narration 面板，使用範例字幕和模擬音訊。",
       before: "修改前",
       after: "修改後",
       figcraft:

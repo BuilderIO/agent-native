@@ -180,29 +180,30 @@ const zhCN = {
       "figcraft-compare-gaps": {
         task: "测量卡片之间的间隙",
         workflow:
-          "选择一行同级图层或其外层框架，选择 View → Compare gaps。读取相邻卡片之间的距离。中间间隙是 20 像素，其他是 16 像素，所以能准确看出这一行节奏在哪里断了。",
-        alt: "四张仪表盘卡片，间隙分别为 16 像素和 20 像素和 16 像素，红色标出中间距离。",
+          "选择一行同级图层或其外层框架，选择 View → Compare gaps。读取相邻卡片之间的距离。最后一个间隙是 36 像素，其他是 24 像素，所以能准确看出这一行节奏在哪里断了。",
+        alt: "四张商品卡片，间隙分别为 24、24 和 36 像素，红色标出最后一段距离。",
       },
       "figcraft-merge-shades": {
         task: "合并几乎相同的颜色",
         workflow:
           "选择要整理的框架，选择 Edit → Merge shades。FigCraft 会把相似颜色分组，并为每组推荐最常用色。设计系统有指定色就选别的色板，合并前先检查分组。",
-        alt: "带有相似灰色和紫色和绿色色板分组的 Merge shades 面板旁的财务仪表盘。",
+        alt: "May Milton 海报，旁边的 Merge shades 面板列出相似的蓝色、沙色、珊瑚色和棕色色板分组。",
         link: "谈论如何处理几乎相同颜色的 Figma 设计师",
       },
       "figcraft-simulate-colorblindness": {
-        task: "检查图表线条是否仍可区分",
+        task: "检查图表颜色是否仍可区分",
         workflow:
-          "打开 View → Color vision 并选择 Deuteranopia。从图例开始沿每条线看到两线交叉处。如果跟丢了，试试虚线描边或直接标签。切回 Normal 检查原始配色。",
-        alt: "Color vision 菜单打开时 Deuteranopia 预览下的交通图表。",
-        beforeAlt: "正常模式下的原始流量图，红线和绿线清晰可辨。",
+          "打开 View → Color vision 并选择 Deuteranopia。对比左侧和右侧的柱子。如果看起来太相似，就加上图案或直接标签。切回 Normal 检查原始配色。",
+        alt: "Deuteranopia 预览下的每日收入图表，绿色柱子看起来变成了灰色。",
+        beforeAlt:
+          "Normal 模式下的原始每日收入图表，前半段是灰色柱子，后半段是绿色柱子。",
         link: "Figma 设计师使用的色觉工具",
       },
       "figcraft-stress-test-text": {
         task: "翻译前测试按钮标签",
         workflow:
-          "选择一个框架，选择 Text → Stress test text。旁边会出现约长 35% 的临时副本。对比两个结账按钮，检查是否有截断文字或第二行，再决定留多少空间。",
-        alt: "计划卡片旁是更长的重音版本，按钮文字已放不下。",
+          "选择一个框架，选择 Text → Stress test text。旁边会出现约长 35% 的临时副本。对比两个下单按钮，检查是否有截断文字或第二行，再决定留多少空间。",
+        alt: "咖啡点单界面旁是更长的重音版本，标题和按钮文字已放不下。",
         link: "谈论如何跨语言检查版式的设计团队",
       },
       "ghostty-toggle-tabs": {
@@ -632,8 +633,6 @@ const zhCN = {
       appInfo: "免费下载 {{app}}，并通过 Agent-Native 进行自定义。",
       get: "在 Agent-Native 中获取",
       selectMod: "在 {{app}} 页面上的模组列表中选择“{{name}}”。",
-      narrationExample:
-        "特写图单独展示了 Narration 面板，使用的是示例字幕和模拟音频。",
       before: "修改前",
       after: "修改后",
       figcraft:

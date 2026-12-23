@@ -16,7 +16,7 @@ import {
 } from "./store-mod-details";
 import { modExample } from "./store-mod-examples";
 import { ModPromoGrid, ModsBrowser } from "./store-mods";
-import { mods } from "./store-mods-data";
+import { modPicture, mods } from "./store-mods-data";
 import { StoreVideo } from "./store-video";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
@@ -86,9 +86,6 @@ it.each(mods.filter(hasModDetail))(
       "openApp" in mod
         ? "agentnative-app://store/app/" + mod.app
         : "agentnative-app://store/mod/" + mod.id,
-    );
-    expect(!!screen.queryByText("store.modDetail.narrationExample")).toBe(
-      mod.id === "hyperframes-linked-narration",
     );
   },
 );
@@ -200,15 +197,10 @@ it("compares the selected mod and hands its public ID to Desktop", () => {
   expect(screen.getByText(/View → Panels/)).toBeTruthy();
   const shots = () =>
     screen.getAllByRole("img").map((img) => img.getAttribute("src"));
-  const afterShots = [
-    "/store-preview/mods/figcraft-classic-tools-light-after.webp",
-    "/store-preview/mods/figcraft-classic-tools-dark-after.webp",
-  ];
   // oracle-change: Both images are visible together, so tab selection and focus no longer apply.
   expect(shots()).toEqual([
-    "/store-preview/mods/figcraft-classic-tools-light-before.webp",
-    "/store-preview/mods/figcraft-classic-tools-dark-before.webp",
-    ...afterShots,
+    modPicture("figcraft-classic-tools-before"),
+    modPicture("figcraft-classic-tools"),
   ]);
 });
 
@@ -231,8 +223,6 @@ it("keeps unillustrated listings and incomplete comparisons out of search", () =
       if (detail.before) images.push(detail.before.screenshot);
     } else {
       images.push(detail.before);
-      if (detail.otherTheme)
-        images.push(detail.otherTheme.before, detail.otherTheme.screenshot);
     }
     expect(detail.workflow.length).toBeGreaterThan(0);
     expect("id" in detail ? detail.alt : detail.before).toBeTruthy();
@@ -286,8 +276,8 @@ it("pairs the Classic toolbar close-up with a populated editor", () => {
       image.getAttribute("src"),
     ),
   ).toEqual([
-    "/store-preview/mods/figcraft-classic-tools.webp",
-    "/store-preview/mods/figcraft-classic-tools-light-after.webp",
+    modPicture("figcraft-classic-tools"),
+    modPicture("figcraft-classic-tools"),
   ]);
 });
 
@@ -303,15 +293,9 @@ it("frames feature close-ups within the original Store captures", () => {
     const art = modArtwork(mod);
     if (!art) throw new Error(`Missing artwork for ${mod.id}`);
     const { focus, width, height, screenshot } = art;
-    const closeUps = "closeUps" in focus ? focus.closeUps : undefined;
-    const displayed = closeUps?.after ?? screenshot;
-    expect(container.querySelector(`img[src="${displayed}"]`)).toBeTruthy();
-    const files = closeUps
-      ? [screenshot, closeUps.before, closeUps.after]
-      : [screenshot];
-    expect(missingFiles(files)).toEqual([]);
-    const origins =
-      "after" in focus ? [focus.after, focus.before ?? focus.after] : [];
+    expect(container.querySelector(`img[src="${screenshot}"]`)).toBeTruthy();
+    expect(missingFiles([screenshot])).toEqual([]);
+    const origins = [focus.after, focus.before ?? focus.after];
     for (const [x, y] of origins) {
       expect(x).toBeGreaterThanOrEqual(0);
       expect(y).toBeGreaterThanOrEqual(0);

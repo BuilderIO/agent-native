@@ -225,30 +225,30 @@ const enUS = {
       "figcraft-compare-gaps": {
         task: "Measure the gaps between cards",
         workflow:
-          "Select a row of sibling layers or the frame around them and choose View → Compare gaps. Read the distances between neighboring cards. Here the middle gap is 20 pixels while the others are 16, so you can see exactly where the row loses its rhythm.",
-        alt: "Four dashboard cards with gaps of 16, 20 and 16 pixels and the middle distance marked in red.",
+          "Select a row of sibling layers or the frame around them and choose View → Compare gaps. Read the distances between neighboring cards. Here the last gap is 36 pixels while the others are 24, so you can see exactly where the row loses its rhythm.",
+        alt: "Four product cards with gaps of 24, 24 and 36 pixels and the last distance marked in red.",
       },
       "figcraft-merge-shades": {
         task: "Consolidate near-identical colors",
         workflow:
           "Select the frame you want to clean up and choose Edit → Merge shades. FigCraft groups similar colors and suggests the most common shade in each group. Pick a different swatch if your design system specifies one, then review the groups before merging.",
-        alt: "A finance dashboard with groups of similar gray, purple and green swatches in the Merge shades panel.",
+        alt: "A May Milton poster with groups of similar blue, sand, coral and brown swatches in the Merge shades panel.",
         link: "How Figma designers deal with near-identical colors",
       },
       "figcraft-simulate-colorblindness": {
-        task: "Check whether chart lines stay distinguishable",
+        task: "Check whether chart colors stay distinguishable",
         workflow:
-          "Open View → Color vision and choose Deuteranopia. Follow each line from the legend to the point where the two lines cross. If you lose track, try a dashed stroke or a direct label. Switch back to Normal to check the original palette.",
-        alt: "A traffic chart under the Deuteranopia preview with the Color vision menu open.",
+          "Open View → Color vision and choose Deuteranopia. Compare the bars on the left with the bars on the right. If they look too similar, add a pattern or a direct label. Switch back to Normal to check the original palette.",
+        alt: "A daily revenue chart under the Deuteranopia preview, with the green bars turned gray.",
         beforeAlt:
-          "The original traffic chart with separate red and green lines in Normal mode.",
+          "The original daily revenue chart in Normal mode, with gray bars before and green bars after.",
         link: "Color vision tools used by Figma designers",
       },
       "figcraft-stress-test-text": {
         task: "Test button labels before translation",
         workflow:
-          "Select a frame and choose Text → Stress test text. A temporary copy appears beside the original with labels about 35% longer. Compare the two checkout buttons and look for clipped letters or a second line before deciding how much space to leave.",
-        alt: "A plan card beside a longer accented version whose button text no longer fits.",
+          "Select a frame and choose Text → Stress test text. A temporary copy appears beside the original with labels about 35% longer. Compare the two order buttons and look for clipped letters or a second line before deciding how much space to leave.",
+        alt: "A coffee order screen beside a longer accented version whose title and button text no longer fit.",
         link: "How design teams check layouts across languages",
       },
       "ghostty-toggle-tabs": {
@@ -712,8 +712,6 @@ const enUS = {
       appInfo: "Download {{app}} for free and customize it with Agent-Native.",
       get: "Get it in Agent-Native",
       selectMod: "In the {{app}} listing, choose {{name}} under Mods.",
-      narrationExample:
-        "The close-up shows the Narration panel on its own with sample captions and simulated audio.",
       before: "Before",
       after: "After",
       figcraft:

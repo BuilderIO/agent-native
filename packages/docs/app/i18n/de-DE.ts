@@ -224,30 +224,30 @@ const deDE = {
       "figcraft-compare-gaps": {
         task: "Abstände zwischen Karten messen",
         workflow:
-          "Wähle eine Reihe benachbarter Ebenen oder ihren Rahmen und wähle View → Compare gaps. Lies die Abstände zwischen den Nachbarkarten ab. Hier beträgt der mittlere Abstand 20 Pixel und die übrigen 16 Pixel, sodass du genau siehst, wo die Reihe ihren Rhythmus verliert.",
-        alt: "Vier Dashboard-Karten mit Abständen von 16, 20 und 16 Pixeln und dem mittleren Abstand in Rot markiert.",
+          "Wähle eine Reihe benachbarter Ebenen oder ihren Rahmen und wähle View → Compare gaps. Lies die Abstände zwischen den Nachbarkarten ab. Hier beträgt der letzte Abstand 36 Pixel und die übrigen 24 Pixel, sodass du genau siehst, wo die Reihe ihren Rhythmus verliert.",
+        alt: "Vier Produktkarten mit Abständen von 24, 24 und 36 Pixeln und dem letzten Abstand in Rot markiert.",
       },
       "figcraft-merge-shades": {
         task: "Fast identische Farben zusammenführen",
         workflow:
           "Wähle den Rahmen, den du bereinigen willst, und wähle Edit → Merge shades. FigCraft gruppiert ähnliche Farben und schlägt in jeder Gruppe den häufigsten Farbton vor. Wähle einen anderen Farbton, wenn dein Designsystem einen vorgibt, und prüfe die Gruppen vor dem Zusammenführen.",
-        alt: "Ein Finanz-Dashboard mit Gruppen ähnlicher grauer, violetter und grüner Farbflächen im Panel Merge shades.",
+        alt: "Ein May-Milton-Plakat mit Gruppen ähnlicher blauer, sandfarbener, korallenroter und brauner Farbflächen im Panel Merge shades.",
         link: "Wie Figma-Designer mit fast identischen Farben umgehen",
       },
       "figcraft-simulate-colorblindness": {
-        task: "Prüfen, ob Linien unterscheidbar bleiben",
+        task: "Prüfen, ob Diagrammfarben unterscheidbar bleiben",
         workflow:
-          "Öffne View → Color vision und wähle Deuteranopia. Verfolge jede Linie von der Legende bis zum Kreuzungspunkt der beiden Linien. Wenn du die Orientierung verlierst, versuche eine gestrichelte Linie oder eine direkte Beschriftung. Schalte mit Normal zurück zur Originalpalette.",
-        alt: "Ein Verkehrsdiagramm in der Deuteranopia-Vorschau bei geöffnetem Menü Color vision.",
+          "Öffne View → Color vision und wähle Deuteranopia. Vergleiche die Balken links mit den Balken rechts. Wenn sie sich zu ähnlich sehen, ergänze ein Muster oder eine direkte Beschriftung. Schalte mit Normal zurück zur Originalpalette.",
+        alt: "Ein Diagramm mit Tagesumsätzen in der Deuteranopia-Vorschau, in der die grünen Balken grau wirken.",
         beforeAlt:
-          "Das ursprüngliche Besucherdiagramm mit roten und grünen Linien im Modus Normal.",
+          "Das ursprüngliche Diagramm mit Tagesumsätzen im Modus Normal, mit grauen Balken vorher und grünen Balken nachher.",
         link: "Werkzeuge zur Farbwahrnehmung, die Figma-Designer nutzen",
       },
       "figcraft-stress-test-text": {
         task: "Schaltflächentexte vor der Übersetzung testen",
         workflow:
-          "Wähle einen Rahmen und wähle Text → Stress test text. Eine vorübergehende Kopie erscheint etwa 35% länger neben dem Original. Vergleiche die beiden Checkout-Schaltflächen und achte auf abgeschnittene Buchstaben oder eine zweite Zeile, bevor du entscheidest, wie viel Platz du einplanst.",
-        alt: "Eine Tarifkarte neben einer längeren, akzentuierten Fassung, deren Schaltflächentext nicht mehr passt.",
+          "Wähle einen Rahmen und wähle Text → Stress test text. Eine vorübergehende Kopie erscheint etwa 35% länger neben dem Original. Vergleiche die beiden Bestellschaltflächen und achte auf abgeschnittene Buchstaben oder eine zweite Zeile, bevor du entscheidest, wie viel Platz du einplanst.",
+        alt: "Ein Bestellbildschirm für Kaffee neben einer längeren, akzentuierten Fassung, deren Titel und Schaltflächentext nicht mehr passen.",
         link: "Wie Designteams Layouts für mehrere Sprachen prüfen",
       },
       "ghostty-toggle-tabs": {
@@ -717,8 +717,6 @@ const deDE = {
         "Lade {{app}} kostenlos herunter und passe die App mit Agent-Native an.",
       get: "In Agent-Native holen",
       selectMod: "Wähle im Eintrag für {{app}} unter Mods „{{name}}“.",
-      narrationExample:
-        "Die Nahaufnahme zeigt das separate Narration-Bedienfeld mit Beispieluntertiteln und simuliertem Ton.",
       before: "Vorher",
       after: "Nachher",
       figcraft:

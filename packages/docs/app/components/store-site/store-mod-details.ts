@@ -10,19 +10,12 @@ type ModFrame = {
 
 export type ModArtwork = ModFrame & {
   listing?: { narrow: ModFrame; wide: ModFrame };
-  // Use an original high-density capture when the editor frame has too few pixels.
-  focus:
-    | {
-        before?: [number, number];
-        after: [number, number];
-        width: number;
-        height: number;
-      }
-    | {
-        closeUps: { before: string; after: string };
-        width: number;
-        height: number;
-      };
+  focus: {
+    before?: [number, number];
+    after: [number, number];
+    width: number;
+    height: number;
+  };
 };
 
 export type ModComparisonDetail = ModArtwork & {
@@ -31,7 +24,6 @@ export type ModComparisonDetail = ModArtwork & {
   before: string;
   discussion?: { url: string; key: keyof typeof workflows };
   theme: "light" | "dark";
-  otherTheme?: { before: string; screenshot: string };
   verifiedInApp?: true;
 };
 
@@ -43,20 +35,16 @@ const details: Partial<
   "figcraft-classic-tools": {
     verifiedInApp: true,
     key: "figcraft",
-    width: 1280,
-    height: 800,
-    focus: { before: [380, 653], after: [0, 38], width: 355, height: 147 },
+    width: 2880,
+    height: 1800,
+    focus: { before: [1159, 1543], after: [0, 38], width: 620, height: 257 },
     theme: "light",
     discussion: {
       url: "https://forum.figma.com/ask-the-community-7/restore-the-old-top-tool-bar-18803",
       key: "toolbarDiscussion",
     },
-    before: "/store-preview/mods/figcraft-classic-tools-light-before.webp",
-    screenshot: "/store-preview/mods/figcraft-classic-tools-light-after.webp",
-    otherTheme: {
-      before: "/store-preview/mods/figcraft-classic-tools-dark-before.webp",
-      screenshot: "/store-preview/mods/figcraft-classic-tools-dark-after.webp",
-    },
+    before: modPicture("figcraft-classic-tools-before"),
+    screenshot: modPicture("figcraft-classic-tools"),
   },
   "pdfcraft-compare-ocr": {
     key: "pdfcraft",
@@ -69,35 +57,26 @@ const details: Partial<
   },
   "hyperframes-linked-narration": {
     key: "hyperframes",
-    width: 1440,
-    height: 900,
-    focus: {
-      width: 1008,
-      height: 654,
-      closeUps: {
-        before:
-          "/store-preview/mods/hyperframes-linked-narration-cues-before.webp",
-        after:
-          "/store-preview/mods/hyperframes-linked-narration-cues-after.webp",
-      },
-    },
+    width: 2880,
+    height: 1800,
+    focus: { after: [2067, 100], width: 813, height: 720 },
     theme: "light",
-    before: "/store-preview/mods/hyperframes-linked-narration.webp",
-    screenshot: "/store-preview/mods/hyperframes-linked-narration-after.webp",
+    before: modPicture("hyperframes-linked-narration"),
+    screenshot: modPicture("hyperframes-linked-narration-after"),
   },
 };
 
 // A useful single capture can illustrate a card without qualifying for a separate page.
 const cardArt: Partial<Record<Mod["id"], Omit<ModArtwork, "screenshot">>> = {
   "figcraft-classic-tools": {
-    width: 1280,
-    height: 800,
-    focus: { after: [0, 38], width: 355, height: 147 },
+    width: 2880,
+    height: 1800,
+    focus: { after: [0, 38], width: 620, height: 257 },
   },
   "excalidraw-code-window": {
-    width: 2720,
-    height: 1588,
-    focus: { after: [715, 520], width: 1290, height: 490 },
+    width: 2880,
+    height: 1800,
+    focus: { after: [1195, 500], width: 1685, height: 640 },
   },
   "super-productivity-focus3": {
     width: 2880,
@@ -207,8 +186,8 @@ const comparisons: Partial<
   },
   "figcraft-simulate-colorblindness": {
     step: "before",
-    width: 1728,
-    height: 1080,
+    width: 2880,
+    height: 1800,
     verifiedInApp: true,
   },
   "openpencil-simulate-colorblindness": {

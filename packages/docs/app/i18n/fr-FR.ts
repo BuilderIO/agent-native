@@ -227,30 +227,30 @@ const frFR = {
       "figcraft-compare-gaps": {
         task: "Mesure les espaces entre les cartes",
         workflow:
-          "Sélectionne une rangée de calques voisins ou le cadre qui les entoure et choisis View → Compare gaps. Lis les distances entre les cartes voisines. Ici l'espace central fait 20 pixels alors que les autres font 16, tu vois exactement où la rangée perd son rythme.",
-        alt: "Quatre cartes de tableau de bord avec des espaces de 16, 20 et 16 pixels et la distance centrale marquée en rouge.",
+          "Sélectionne une rangée de calques voisins ou le cadre qui les entoure et choisis View → Compare gaps. Lis les distances entre les cartes voisines. Ici le dernier espace fait 36 pixels alors que les autres font 24, tu vois exactement où la rangée perd son rythme.",
+        alt: "Quatre cartes de produits avec des espaces de 24, 24 et 36 pixels et la dernière distance marquée en rouge.",
       },
       "figcraft-merge-shades": {
         task: "Regroupe les couleurs presque identiques",
         workflow:
           "Sélectionne le cadre à nettoyer et choisis Edit → Merge shades. FigCraft regroupe les couleurs similaires et propose la teinte la plus courante dans chaque groupe. Choisis un autre échantillon si ton système de design en impose un, puis vérifie les groupes avant de fusionner.",
-        alt: "Un tableau financier avec des groupes d'échantillons gris, violets et verts similaires dans le panneau Merge shades.",
+        alt: "Une affiche May Milton avec des groupes d'échantillons bleus, sable, corail et bruns similaires dans le panneau Merge shades.",
         link: "Comment les designers Figma gèrent les couleurs presque identiques",
       },
       "figcraft-simulate-colorblindness": {
-        task: "Vérifie si les lignes du graphique restent distinctes",
+        task: "Vérifie si les couleurs du graphique restent distinctes",
         workflow:
-          "Ouvre View → Color vision et choisis Deuteranopia. Suis chaque ligne depuis la légende jusqu'au point où les deux lignes se croisent. Si tu perds le fil, essaie un trait en pointillés ou une étiquette directe. Reviens à Normal pour vérifier la palette d'origine.",
-        alt: "Un graphique de trafic sous l'aperçu Deuteranopia avec le menu Color vision ouvert.",
+          "Ouvre View → Color vision et choisis Deuteranopia. Compare les barres de gauche avec celles de droite. Si elles se ressemblent trop, ajoute un motif ou une étiquette directe. Reviens à Normal pour vérifier la palette d'origine.",
+        alt: "Un graphique du chiffre d'affaires quotidien sous l'aperçu Deuteranopia, où les barres vertes paraissent grises.",
         beforeAlt:
-          "Le graphique de trafic d’origine avec des lignes rouges et vertes en mode Normal.",
+          "Le graphique d'origine du chiffre d'affaires quotidien en mode Normal, avec des barres grises avant et vertes après.",
         link: "Outils de vision des couleurs utilisés par les designers Figma",
       },
       "figcraft-stress-test-text": {
         task: "Teste les libellés de boutons avant la traduction",
         workflow:
-          "Sélectionne un cadre et choisis Text → Stress test text. Une copie temporaire apparaît à côté de l'original avec des libellés environ 35% plus longs. Compare les deux boutons d'achat et cherche des lettres coupées ou une deuxième ligne avant de décider de l'espace à laisser.",
-        alt: "Une carte d'offre à côté d'une version plus longue avec accents dont le texte du bouton ne tient plus.",
+          "Sélectionne un cadre et choisis Text → Stress test text. Une copie temporaire apparaît à côté de l'original avec des libellés environ 35% plus longs. Compare les deux boutons de commande et cherche des lettres coupées ou une deuxième ligne avant de décider de l'espace à laisser.",
+        alt: "Un écran de commande de café à côté d'une version plus longue avec accents dont le titre et le texte du bouton ne tiennent plus.",
         link: "Comment les équipes design vérifient les mises en page dans plusieurs langues",
       },
       "ghostty-toggle-tabs": {
@@ -722,8 +722,6 @@ const frFR = {
       get: "Obtenir dans Agent-Native",
       selectMod:
         "Sur la fiche de {{app}}, choisissez « {{name}} » dans les mods.",
-      narrationExample:
-        "Le gros plan montre le panneau Narration seul, avec des sous-titres d’exemple et un son simulé.",
       before: "Avant",
       after: "Après",
       figcraft:

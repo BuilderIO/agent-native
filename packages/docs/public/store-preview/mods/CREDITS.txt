@@ -12,7 +12,6 @@ https://github.com/storytold/pdfcraft
 
 HyperFrames · Replace narration
 https://github.com/heygen-com/hyperframes
-The close-ups show the original Narration panel rendered in isolation with a sample project and simulated audio. The wider images show the editor.
 
 Squoosh · Compress multiple images
 https://github.com/GoogleChromeLabs/squoosh
@@ -155,8 +154,7 @@ DeckCraft uses the Northern Lights example. WordCraft and NoteCraft use sample
 project notes. MailCraft uses its built-in sample mailbox. FilmCraft uses
 demo footage with custom markers and clicks. SoundCraft uses Midnight Groove.
 SolidCraft and TextureCraft use the sample part and Material Ball projects.
-JS Paint · Mirror brush shows original butterfly art. Plannotator uses
-a synthetic Markdown document. DBeaver uses a sample SQLite database.
+Plannotator uses a synthetic Markdown document. DBeaver uses a sample SQLite database.
 
 CodeEdit · Review changes
 https://github.com/CodeEditApp/CodeEdit
@@ -223,7 +221,31 @@ Point Arena https://www.loc.gov/item/2013632217/
 Heceta Head https://www.loc.gov/item/2011630340/
 The other Excalidraw pictures show our own sample diagram and floor plan.
 
-jspaint-tile-preview.webp
+FigCraft and SVG-Edit designs
+Made-up shop, coffee and exhibition designs by us with these works from
+The Cleveland Museum of Art, all CC0:
+Rain Below the Mountain by Katsushika Hokusai https://clevelandart.org/art/1940.1002
+May Milton by Henri de Toulouse-Lautrec, traced by us https://clevelandart.org/art/1952.10
+Carp Swimming by Water Weeds by Katsushika Hokusai, traced by us https://clevelandart.org/art/1943.3
+Wisteria Lamp by Clara Wolcott Driscoll, Tiffany Studios https://clevelandart.org/art/2018.261
+Chair by Herter Brothers https://clevelandart.org/art/1982.5
+Roundback Armchair https://clevelandart.org/art/1955.40.1
+Teapot with Begonias by Seifu Yohei III https://clevelandart.org/art/2022.168
+Coffee Pot by Louis Rorimer, Rokesley Shop https://clevelandart.org/art/1991.314.1
+Icons: Phosphor Icons, MIT, https://github.com/phosphor-icons/core
+
+HyperFrames · Copy chapters, Replace narration and Zoom clicks
+A made-up coast trip video with a computer voice (eSpeak NG), our own screen
+recording and photographs from the Carol M. Highsmith Archive, Library of
+Congress, Prints and Photographs Division, no known restrictions:
+Point Montara https://www.loc.gov/item/2011630359/
+Point Arena https://www.loc.gov/item/2013632217/
+Heceta Head https://www.loc.gov/item/2011630340/
+Conservatory of Flowers https://www.loc.gov/item/2013630075/
+
+Graphviz, Mermaid and StackEdit pictures show our own diagrams and texts.
+
+jspaint-tile-preview.webp and jspaint-mirror-brush.webp
 Strawberry Thief, designed by William Morris, about 1936 print
 The Cleveland Museum of Art, 1937.696, CC0, https://clevelandart.org/art/1937.696
 
