@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import enUS from "../../i18n/en-US";
+import { SnackbarProvider } from "./ds/snackbar";
 import { FrameworkHome } from "./framework-home";
 
 afterEach(cleanup);
@@ -22,7 +23,9 @@ describe("FrameworkHome", () => {
           initialMessages={enUS}
           persistPreference={false}
         >
-          <FrameworkHome />
+          <SnackbarProvider>
+            <FrameworkHome />
+          </SnackbarProvider>
         </AgentNativeI18nProvider>
       </MemoryRouter>,
     );
