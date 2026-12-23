@@ -13,18 +13,35 @@ import {
 import { alternatives } from "./store-alternatives-data";
 
 const site = "https://www.agent-native.com";
-// oracle-change: These guides lost their card with its picture, and share the site’s default.
+// oracle-change: These guides use the site’s default card in every locale.
 const withoutCard = [
   "after-effects",
   "amplitude",
+  "apple-notes",
+  "autocad",
   "chatgpt",
+  "cursor",
+  "dropbox",
   "gmail",
   "google-calendar",
+  "google-chrome",
+  "google-docs",
   "google-photos",
+  "google-sheets",
+  "indesign",
+  "lightroom",
   "loom",
+  "midjourney",
+  "notion",
+  "onenote",
+  "pitch",
+  "powerpoint",
   "solidworks",
+  "substance-3d-designer",
   "superhuman",
   "vs-code",
+  "warp",
+  "word",
 ];
 
 const cardFile = (image: string) =>
