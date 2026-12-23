@@ -20,7 +20,7 @@ export const immich: AppGuide = {
   },
   verdict: {
     intro:
-      "Immich is for people who want their whole photo history at home but don't want to give up the search, faces and phone backup they're used to in Google Photos. The photo side is familiar. The real question is whether you want to run a small server, because your photos are only as safe as the care you give it. We opened version 4.0.1 only to take pictures of its screens and didn't test it, so this review draws on Immich's guides, its release notes and what users say.",
+      "Immich is for people who want their whole photo history at home but don't want to give up the search, faces and phone backup they're used to in Google Photos. The photo side is familiar. The real question is whether you want to run a small server, because your photos are only as safe as the care you give it.",
     good: [
       "**You choose where to keep your photos.** Phone backup, face groups and search by description all run on your server. Your library doesn't depend on one company's account rules or prices.",
       "**There's no monthly bill for space.** A bigger library means a bigger drive, not a bigger plan. Immich's makers also promise that no feature will ever go behind a payment.",
@@ -59,7 +59,7 @@ export const immich: AppGuide = {
   takeaway:
     "**Choose Immich if you have a big library, a computer to run it on and a plan for backups.** Stay with Google Photos if you never want to think about any of that. Running both for a few months is a sensible way to find out.",
   feedback:
-    "Compatibility isn't graded yet, so Immich has no overall grade. Speed isn't graded either. The feature list comes from each app's own documentation. Many of the people quoted here enjoy running a server, so a beginner may find it harder.",
+    "Compatibility isn't graded yet, so Immich has no overall grade. Speed isn't graded either. The feature list comes from each app's own documentation. Many of the people quoted here enjoy running a server, so a beginner may find it harder. We opened version 4.0.1 only to take pictures of its screens and didn't test it, so this review draws on Immich's guides, its release notes and what users say.",
   original: "google-photos",
   studies: {},
   stories: [

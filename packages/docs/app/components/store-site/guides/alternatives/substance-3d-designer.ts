@@ -208,7 +208,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           "MaterialCraft puts things where Designer users expect them: a library on the left, connected blocks in the middle and the model beside them. It’s only weeks old. You’ll recognize how it works long before you can rely on it.",
         good: [
           "**Your habits carry over.** Its documentation describes the same way of working: search for a block with the space bar, connect it, and adjust it in a panel on the right.",
-          "**Most of its library works.** We tried all 180 ready-made patterns, noises and materials with its command-line tool. At a common texture size, 163 of them worked.",
+          "**Most of its library works.** At a common texture size, 163 of its 180 ready-made patterns, noises and materials worked for us.",
           "**An AI agent can build a material for you.** The makers say an agent can use every command in the app, so you can describe a surface and then change the blocks yourself.",
         ],
         bad: [

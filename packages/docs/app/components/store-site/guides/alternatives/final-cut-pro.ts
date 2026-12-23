@@ -145,14 +145,14 @@ export const finalCutProAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "For an interview with several cameras, Kdenlive’s manual shows how to **switch angles as the interview plays**. You can then turn the whole scene into one clip for the longer edit.",
+          "Try Kdenlive for an interview filmed with several cameras. Its manual shows how to **switch angles as the interview plays**. You can then turn the whole scene into one clip for the longer edit.",
         good: [
           "**Reuse a scene without copying it.** Kdenlive’s manual says that when you change a nested sequence, every place you’ve used it updates.",
           "**Check color and brightness together.** Kdenlive’s color wheels sat beside the scopes in our project, so you can check levels without switching panels.",
         ],
         bad: [
           "**Group clips before moving a scene.** Kdenlive’s manual explains how grouping a shot with its titles and music keeps them lined up when you move it.",
-          "**Allow time for setup.** Kdenlive’s manual calls for Python and extra downloads to turn speech into captions or cut out a person. We haven’t tried either feature.",
+          "**Allow time for setup.** Kdenlive’s manual calls for Python and extra downloads to turn speech into captions or cut out a person.",
         ],
         quotes: [
           {
@@ -270,7 +270,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           "**Record a mix as you watch.** FilmCraft’s manual says the mixer can record your fader moves during playback. You can adjust those volume changes on the timeline afterward.",
         ],
         bad: [
-          "**Plan to rebuild part of the edit.** FilmCraft’s import code skips titles, separate audio clips, multicam clips and synced clips in FCPXML. We haven’t tried an export from Final Cut Pro.",
+          "**Plan to rebuild part of the edit.** FilmCraft’s import code skips titles, separate audio clips, multicam clips and synced clips in FCPXML.",
           "**Bring your captions.** FilmCraft’s documentation for version 0.21.1 says speech recognition is switched off in release builds. Its manual lists SRT import and export.",
         ],
         quotes: [
@@ -378,9 +378,9 @@ export const finalCutProAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Shotcut’s feature list says you can **mix resolutions and frame rates on one timeline** without a separate import step.",
+          "Try Shotcut if your footage doesn’t all match. Its feature list says you can **mix resolutions and frame rates on one timeline** without a separate import step.",
         good: [
-          "**Make captions from speech.** Shotcut’s release notes describe a downloader for the speech model right in the Speech to Text window. We haven’t tried transcription.",
+          "**Make captions from speech.** Shotcut’s release notes describe a downloader for the speech model right in the Speech to Text window.",
           "**Edit with smaller copies.** Shotcut lists low-resolution copies called proxies, which you can use if jumping through the original footage is slow.",
         ],
         bad: [

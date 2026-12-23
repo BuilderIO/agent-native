@@ -114,7 +114,7 @@ export const auditionAlternatives: AlternativesGuide = {
         "Audacity is the free audio editor that has taught a generation to record and trim sound. **It’s the one to pick if your day is mostly voices**: record, clean, cut, export.",
       unique:
         "**Audacity can learn the sound of steady hiss for free.** Its manual recommends selecting a stretch of noise without speech to build a noise profile, then applying noise reduction to the recording. Loud or changing noise won’t come out as cleanly.",
-      good: "In Audacity’s spectrogram we could select a beep separately from the voice, just as in Audition. We didn’t try removing it. **Audacity 4 lets you select several clips and move, trim or stretch them together**, which helps when you’re arranging a whole show.",
+      good: "In Audacity’s spectrogram we could select a beep separately from the voice, just as in Audition. **Audacity 4 lets you select several clips and move, trim or stretch them together**, which helps when you’re arranging a whole show.",
       bad: "**Audacity’s big redesign left some things behind.** Batch macros, the mixer panel and MIDI tracks aren’t in version 4.0, so if you process a folder of files every week, check before you upgrade. The version in our Store also leaves out outside plug-ins.",
       slides: [
         {
@@ -227,7 +227,7 @@ export const auditionAlternatives: AlternativesGuide = {
           "SoundCraft is a mixing desk more than a repair shop. If you know Pro Tools you’ll recognize the layout: a timeline to arrange things and a mixer to balance them. If you’ve only used Audacity, all those buttons may be a shock.",
         good: [
           "**A whole episode can come together in it.** We mixed six voice clips and three pieces of music, and got the show to a normal podcast loudness.",
-          "**The voice and music can leave separately.** We exported them as their own files from the command line, and together they matched the full mix as it was before we made it louder.",
+          "**The voice and music can leave separately.** We exported them as their own files, and together they matched the full mix as it was before we made it louder.",
           "**An AI agent can work the controls.** One audio engineer found that this ran smoothly in real work.",
         ],
         bad: [

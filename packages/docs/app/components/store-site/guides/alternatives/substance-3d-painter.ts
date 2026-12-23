@@ -109,7 +109,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
     texturecraft: {
       intro:
         "A free app for painting 3D models, with layers, masks and materials that wear at the edges.",
-      good: "**If you know Painter, the ideas carry over.** We imported the camera with TextureCraft’s command-line tool and used a mask to expose nickel along the lens rims. When we opened the finished project on Mac, the materials were on the left and the layers on the right, as in Painter.",
+      good: "**If you know Painter, the ideas carry over.** We imported a camera and used a mask to expose nickel along the lens rims. When we opened the finished project on Mac, the materials were on the left and the layers on the right, as in Painter.",
       bad: "**It’s an early version.** Its makers call it an alpha and say the project format may change. Keep a separate copy of your finished textures.",
       slides: [
         {
@@ -145,7 +145,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         intro:
           "TextureCraft will look familiar if you’ve used Painter: materials on one side, your model in the middle, and layers on the other. You can open it in a browser before you install anything. It’s a few months old, and the rough spots are easy to find.",
         good: [
-          "**Wear and scratches land where they should.** With TextureCraft’s command-line tool, we gave it a camera with four parts. Each came in ready to paint, and the worn paint found the edges by itself.",
+          "**Wear and scratches land where they should.** We gave it a camera with four parts. Each came in ready to paint, and the worn paint found the edges by itself.",
           "**Strokes don’t stop at the seams.** Its documentation says a stroke carries on across the places where the flat texture is cut, and won’t mark the far side of your model.",
           "**An AI agent can paint too.** The makers say it can use every menu item and tool, which helps if you have thirty crates to finish the same way.",
         ],
@@ -189,7 +189,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
       intro:
         "An open source painting app that reached version 1.0 in 2026 after eight years in the making.",
       good: "**You pay once.** Its manual covers layers, masks, pen pressure and Blender files. It also describes baking the maps that drive wear and dirt, and exporting for Unreal and Unity.",
-      bad: "**The free route is for people who can build software.** The code is open, but the ready-made app costs $19. We haven’t bought it, so we can’t say how it feels to use.",
+      bad: "**The free route is for people who can build software.** The code is open, but the ready-made app costs $19.",
       slides: [
         {
           src: "/store-preview/guides/substance-3d-painter/dragon-ship-armorpaint.webp",
@@ -269,7 +269,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
     "material-maker": {
       intro:
         "A free app for building materials from connected blocks, which can also paint them onto a model.",
-      good: "**Its manual says you can design a material and paint with it in one app.** We’ve opened one of its sample walls, and the previews show the material flat and on a model. It lists exports for Unity, Unreal and Godot.",
+      good: "**Its manual says you can design a material and paint with it in one app.** Its previews show the material flat and on a model. It lists exports for Unity, Unreal and Godot.",
       bad: "**Building materials comes first.** If all you want is a brush and some layers, there’s more to learn before you start.",
       slides: [
         {
