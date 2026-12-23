@@ -14,6 +14,7 @@ import {
 import { editorChoice } from "./store-choices";
 import { appScreenshots } from "./store-content";
 import { designComparison } from "./store-design-comparisons";
+import { notPlainlyOpenSource } from "./store-license";
 import { listingCopy, listingText } from "./store-listing-copy";
 import { isModIndexable, modDetail } from "./store-mod-details";
 import { modSummary } from "./store-mods-copy";
@@ -32,8 +33,7 @@ export const modGuide = {
   example: "For example, try",
 };
 
-// Their source isn't public, so translated titles can't call them open source.
-export const withoutPublicSource = new Set(["mail", "calendar"]);
+export { notPlainlyOpenSource };
 
 export function guideTitle(
   guide: Comparison,
@@ -76,10 +76,13 @@ export function comparisonPage(
         guide,
         primary && listed.length === 1
           ? locale === "en-US"
-            ? primary.name + ", a free, open-source alternative to {{product}}"
+            ? primary.name +
+              (notPlainlyOpenSource.has(primary.id)
+                ? ", a free alternative to {{product}}"
+                : ", a free, open-source alternative to {{product}}")
             : primary.name +
               " · " +
-              (withoutPublicSource.has(primary.id)
+              (notPlainlyOpenSource.has(primary.id)
                 ? "{{product}}"
                 : store.freeAlternative)
           : copy.title,
