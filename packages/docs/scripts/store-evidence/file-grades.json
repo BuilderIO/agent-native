@@ -8,5 +8,15 @@
       "GridCraft": 6,
       "Univer Sheets": 0
     }
+  },
+  "premiere-pro": {
+    "label": "Projects from other editors",
+    "total": 5,
+    "passed": {
+      "Shotcut": 0
+    },
+    "instead": {
+      "Shotcut": "No way to open Premiere Pro projects"
+    }
   }
 }
