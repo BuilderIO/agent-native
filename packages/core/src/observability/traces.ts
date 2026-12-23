@@ -2105,13 +2105,17 @@ export async function instrumentAgentLoop(opts: {
               !trip.stopReason ||
               trip.stopReason === "error",
             // Only the last call's failure can be the one that ended the run.
+            // A thrown HTTP status may come from later non-model work, so it
+            // counts only if that call was still active when the run failed.
             errorCode:
               trip.errorCode ??
               (tripIndex === modelRoundTrips.length - 1
                 ? (runTerminalCode ??
-                  (errorHttpStatus === undefined
-                    ? undefined
-                    : `http_${errorHttpStatus}`))
+                  ((tripIndex === interruptedModelRoundTrip ||
+                    pendingModelCallFailed) &&
+                  errorHttpStatus !== undefined
+                    ? `http_${errorHttpStatus}`
+                    : undefined))
                 : undefined),
             inputTokens: trip.usage?.inputTokens,
             outputTokens: trip.usage?.outputTokens,
