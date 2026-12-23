@@ -796,9 +796,37 @@ export function useEditorGenerationAndAccess({
       retryablePrompt &&
       !readPendingGeneration(id, { allowUntimestamped: true })
     ) {
-      const { autoRetry: _autoRetry, ...brief } = retryablePrompt;
+      const {
+        prompt,
+        files,
+        designOptions,
+        model,
+        engine,
+        effort,
+        contextItems,
+        references,
+        attempt,
+        source,
+        templateId,
+        outputBaselineFiles,
+        templateBaselineFiles,
+      } = retryablePrompt;
       patchPendingGeneration(id, {
-        ...brief,
+        prompt,
+        files,
+        ...(designOptions !== undefined ? { designOptions } : {}),
+        ...(model !== undefined ? { model } : {}),
+        ...(engine !== undefined ? { engine } : {}),
+        ...(effort !== undefined ? { effort } : {}),
+        ...(contextItems !== undefined ? { contextItems } : {}),
+        ...(references !== undefined ? { references } : {}),
+        ...(attempt !== undefined ? { attempt } : {}),
+        ...(source !== undefined ? { source } : {}),
+        ...(templateId !== undefined ? { templateId } : {}),
+        ...(outputBaselineFiles !== undefined ? { outputBaselineFiles } : {}),
+        ...(templateBaselineFiles !== undefined
+          ? { templateBaselineFiles }
+          : {}),
         autoGenerate: false,
         createdAt: Date.now(),
       });
