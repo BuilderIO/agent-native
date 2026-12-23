@@ -968,6 +968,8 @@ test("the publishing check separates app paths from home folders", () => {
     "+const file = `src/foo-/home/sam/work/a.ts`;",
     '+const file = "src/Users/sam/work/a.ts";',
     "--- a/var/home/sam/a.ts",
+    '{"main":"lib/home/sam/work/index.js"}',
+    '+tar -C /var -cf dump.tar "./lib/lxc/dev/rootfs/home/sam/work"',
     "diff --git a/mnt/c/Users/sam/a.ts b/mnt/c/Users/sam/b.ts",
     "+ghp_" + "a".repeat(24),
     "+-----BEGIN PRIVATE KEY-----",

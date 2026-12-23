@@ -179,7 +179,7 @@ export function validate(input: unknown, patch: string, legacy = false) {
 const filenames = ["mod.json", "README.md", "changes.patch"];
 const segment = String.raw`(?:\w+(?:[.-]\w+)*|\(\w[\w-]*\)|\[\w[\w-]*\])`;
 const appPath = new RegExp(
-  String.raw`(?:["'\x60](?:@/|\./)?|^(?:---|\+\+\+) [ab]/|^diff --git a/|(?<=^diff --git \S+) b/)(?:app|components|features|lib|packages|pages|routes|src|templates)(?:/${segment})+`,
+  String.raw`(?:["'\x60](?:@/|\./)?|^(?:---|\+\+\+) [ab]/|^diff --git a/|(?<=^diff --git \S+) b/)(?:app|components|features|packages|pages|routes|src|templates)(?:/${segment})+`,
   "gm",
 );
 export function hasPrivateText(text: string) {
