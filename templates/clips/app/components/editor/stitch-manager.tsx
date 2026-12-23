@@ -7,6 +7,7 @@ import {
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { FileStorageSetupPopover } from "@agent-native/toolkit/app/chat/FileStorageSetupPopover";
+import { needsPrivateStitch } from "@shared/stitch-visibility";
 import {
   IconPuzzle,
   IconGripVertical,
@@ -52,6 +53,9 @@ interface RecordingLite {
   height: number;
   hasAudio?: boolean;
   hasCamera?: boolean;
+  visibility?: string;
+  hasPassword?: boolean;
+  expiresAt?: string | null;
   pendingRedactions?: number;
   cuts?: CutRange[];
   mediaUpdatedAt?: string;
@@ -73,7 +77,7 @@ export function StitchManager({
   const [queue, setQueue] = useState<RecordingLite[]>([]);
   const [busy, setBusy] = useState(false);
   const [phase, setPhase] = useState<"combining" | "uploading">("combining");
-  const [progress, setProgress] = useState<number|null>(0);
+  const [progress, setProgress] = useState<number | null>(0);
   const [title, setTitle] = useState(t("stitchManager.defaultTitle"));
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [storageSetupOpen, setStorageSetupOpen] = useState(false);
@@ -181,7 +185,7 @@ export function StitchManager({
       const rows = (fresh.data?.recordings ?? []) as RecordingLite[];
       const sources = queue.map((queued) => {
         const row = rows.find((r) => r.id === queued.id);
-        if (!row?.videoUrl || !row.mediaUpdatedAt) {
+        if (!row?.videoUrl || !row.mediaUpdatedAt || !Array.isArray(row.cuts)) {
           throw new Error(t("stitchManager.videoUrlMissing"));
         }
         if ((row.pendingRedactions ?? 0) > 0) {
@@ -189,18 +193,23 @@ export function StitchManager({
             t("stitchManager.redactionsPending", { title: row.title }),
           );
         }
-        return row;
+        return {
+          ...row,
+          videoUrl: row.videoUrl,
+          mediaUpdatedAt: row.mediaUpdatedAt,
+          cuts: row.cuts,
+        };
       });
 
       const { blob, width, height, durationMs } = await exportConcat(
         sources.map((r) => ({
-          url: r.videoUrl!,
+          url: r.videoUrl,
           format: r.videoFormat ?? "webm",
           width: r.width,
           height: r.height,
           hasAudio: r.hasAudio !== false,
           durationMs: r.durationMs,
-          cuts: r.cuts ?? [],
+          cuts: r.cuts,
         })),
         (p) => setProgress(p.progress),
       );
@@ -218,6 +227,9 @@ export function StitchManager({
       >("create-recording", {
         title,
         titleSource: "manual",
+        ...(needsPrivateStitch(sources)
+          ? { visibility: "private" as const }
+          : {}),
         recordingPlatform: "web",
         recordingSource: "file_upload",
         hasAudio,
@@ -241,12 +253,11 @@ export function StitchManager({
       await stitch.mutateAsync({
         recordingId: target.id,
         sourceRecordingIds: sources.map((r) => r.id),
-        sourceSnapshots: sources.map((r) => {
-          if (!r.mediaUpdatedAt) {
-            throw new Error(t("stitchManager.videoUrlMissing"));
-          }
-          return { recordingId: r.id, mediaUpdatedAt: r.mediaUpdatedAt };
-        }),
+        sourceSnapshots: sources.map((r) => ({
+          recordingId: r.id,
+          mediaUpdatedAt: r.mediaUpdatedAt,
+          cuts: r.cuts,
+        })),
       });
       await uploadBlobInChunks({
         blob,
@@ -424,12 +435,14 @@ export function StitchManager({
         {busy && (
           <div className="flex shrink-0 items-center gap-2 pt-3 text-xs text-muted-foreground">
             <IconLoader2 className="w-4 h-4 animate-spin" />
-            {progress===null?t("stitchManager.combiningWithoutProgress"):t(
-              phase === "combining"
-                ? "stitchManager.combining"
-                : "stitchManager.uploading",
-              { progress: Math.round(progress * 100) },
-            )}
+            {progress === null
+              ? t("stitchManager.combiningWithoutProgress")
+              : t(
+                  phase === "combining"
+                    ? "stitchManager.combining"
+                    : "stitchManager.uploading",
+                  { progress: Math.round(progress * 100) },
+                )}
           </div>
         )}
 

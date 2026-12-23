@@ -9,7 +9,11 @@ import { writeAppState } from "@agent-native/core/application-state";
 import { and, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 
-import { parseEdits, serializeEdits } from "../app/lib/timestamp-mapping.js";
+import {
+  cutRangesOf,
+  parseEdits,
+  serializeEdits,
+} from "../app/lib/timestamp-mapping.js";
 import { getDb, schema } from "../server/db/index.js";
 import {
   isHeldForRedaction,
@@ -23,11 +27,22 @@ import {
   ownerEmailMatches,
 } from "../server/lib/recordings.js";
 import { isS3ObjectUrlBoundToRecording } from "../server/lib/s3-upload-provider.js";
+import { needsPrivateStitch } from "../shared/stitch-visibility.js";
 import { assertNativeRecordingMedia } from "./lib/native-media.js";
 
 type RecordingRow = typeof schema.recordings.$inferSelect;
 
+const cutSchema = z.object({
+  startMs: z.number().nonnegative(),
+  endMs: z.number().nonnegative(),
+});
+const storedTrims = z.array(
+  cutSchema
+    .extend({ excluded: z.boolean() })
+    .refine((t) => t.endMs >= t.startMs),
+);
 const sourceSnapshotSchema = z.object({
+  cuts: z.array(cutSchema).default([]),
   recordingId: z.string().min(1).max(128),
   mediaUpdatedAt: z.string().min(1).max(64),
 });
@@ -43,10 +58,7 @@ function assertSourcesUnchanged(
   snapshots: SourceSnapshot[] | undefined,
 ) {
   const snapshotById = new Map(
-    (snapshots ?? []).map((snapshot) => [
-      snapshot.recordingId,
-      snapshot.mediaUpdatedAt,
-    ]),
+    (snapshots ?? []).map((snapshot) => [snapshot.recordingId, snapshot]),
   );
   const aligned =
     snapshots !== undefined &&
@@ -59,7 +71,17 @@ function assertSourcesUnchanged(
       { errorCode: "stitch_source_revisions_required", statusCode: 400 },
     );
   }
-  if (sources.some((s) => s.mediaUpdatedAt !== snapshotById.get(s.id))) {
+  if (
+    sources.some((s) => {
+      const snapshot = snapshotById.get(s.id);
+      return (
+        !snapshot ||
+        s.mediaUpdatedAt !== snapshot.mediaUpdatedAt ||
+        JSON.stringify(snapshot.cuts) !==
+          JSON.stringify(cutRangesOf(parseEdits(s.editsJson)))
+      );
+    })
+  ) {
     fail(
       "A source recording changed while it was being stitched, for example a redaction was applied. Stitch it again.",
       { errorCode: "stitch_source_changed", statusCode: 409 },
@@ -70,8 +92,8 @@ function assertSourcesUnchanged(
 /**
  * Records the sources of a stitched upload that create-recording already
  * reserved and configured storage for. The row keeps its upload lifecycle;
- * only the provenance is written, and only for sources of the same
- * organization as the row.
+ * the sources must belong to its organization. A source with restricted
+ * access makes the destination private before the first chunk is sent.
  */
 async function markStitched(
   db: ReturnType<typeof getDb>,
@@ -105,7 +127,10 @@ async function markStitched(
     });
   }
   const edits = parseEdits(uploaded.editsJson);
-  if (edits.stitchedFrom && edits.stitchedFrom.join() !== ids.join()) {
+  if (
+    edits.stitchedFrom &&
+    JSON.stringify(edits.stitchedFrom) !== JSON.stringify(ids)
+  ) {
     fail("This recording is already stitched from other recordings.", {
       errorCode: "stitch_sources_conflict",
       statusCode: 409,
@@ -116,12 +141,16 @@ async function markStitched(
   const updated = await db
     .update(schema.recordings)
     .set({
+      ...(needsPrivateStitch(sources)
+        ? { visibility: "private" as const }
+        : {}),
       editsJson: serializeEdits(edits),
       updatedAt: new Date().toISOString(),
     })
     .where(
       and(
         eq(schema.recordings.id, uploaded.id),
+        eq(schema.recordings.editsJson, uploaded.editsJson),
         ownerEmailMatches(schema.recordings.ownerEmail, ownerEmail),
       ),
     )
@@ -159,7 +188,7 @@ export default defineAction({
       .enum(["private", "org", "public"])
       .optional()
       .describe(
-        "Visibility for the new recording. When omitted, uses the organization default and falls back to public.",
+        "Visibility for the new recording. Restricted sources always produce a private recording. Otherwise the usual default applies.",
       ),
     videoUrl: z
       .string()
@@ -179,7 +208,7 @@ export default defineAction({
       .max(100)
       .optional()
       .describe(
-        "Required when recordingId marks an existing upload as stitched: each source's mediaUpdatedAt from the list-recordings (includeMedia) response the export was built from. Refused if a source's media changed since.",
+        "Required when recordingId marks an existing upload as stitched: each source's cuts and mediaUpdatedAt from the list-recordings (includeMedia) response the export was built from. Refused if a source's media changed since.",
       ),
   }),
   needsApproval: (args, ctx) =>
@@ -226,9 +255,24 @@ export default defineAction({
     }
 
     const byId = new Map(sources.map((s) => [s.id, s]));
-    const ordered = ids.map((id) => byId.get(id)!);
+    const ordered = ids.map((id) => {
+      const source = byId.get(id);
+      if (!source) throw new Error("A source recording was not found.");
+      return source;
+    });
     for (const source of ordered) {
       assertNativeRecordingMedia(source);
+      const raw = readEditsRecord(source.editsJson);
+      if (
+        raw &&
+        raw.trims !== undefined &&
+        !storedTrims.safeParse(raw.trims).success
+      ) {
+        fail("The source cuts could not be read.", {
+          errorCode: "stitch_edits_unreadable",
+          statusCode: 409,
+        });
+      }
       // The stored media is what gets copied; a pending redaction box is not
       // burned into it yet, so the stitched copy would show what it hides.
       if (isHeldForRedaction(source.editsJson, null)) {
@@ -239,6 +283,12 @@ export default defineAction({
       }
     }
     const organizationId = ordered[0].organizationId;
+    if (ids.includes(args.recordingId ?? "")) {
+      fail("The destination must be a new recording.", {
+        errorCode: "stitch_sources_conflict",
+        statusCode: 409,
+      });
+    }
 
     if (args.recordingId && !videoUrl) {
       const uploaded = (
@@ -252,6 +302,12 @@ export default defineAction({
             ),
           )
       ).find((row) => row.id === args.recordingId);
+      if (!uploaded && args.sourceSnapshots) {
+        fail("The upload is no longer available.", {
+          errorCode: "stitch_upload_unavailable",
+          statusCode: 409,
+        });
+      }
       if (uploaded) {
         return await markStitched(
           db,
@@ -263,11 +319,22 @@ export default defineAction({
         );
       }
     }
-    const visibility = await getDefaultRecordingVisibility(
-      organizationId,
-      actionContext?.userEmail ?? ownerEmail,
-      args.visibility,
-    );
+    // Older clients send a prebuilt file with no reliable record of its cuts.
+    if (
+      ordered.some((source) => cutRangesOf(parseEdits(source.editsJson)).length)
+    ) {
+      fail("Use the Stitch dialog to combine recordings with cuts.", {
+        errorCode: "stitch_source_revisions_required",
+        statusCode: 409,
+      });
+    }
+    const visibility = needsPrivateStitch(ordered)
+      ? "private"
+      : await getDefaultRecordingVisibility(
+          organizationId,
+          actionContext?.userEmail ?? ownerEmail,
+          args.visibility,
+        );
 
     const totalDuration =
       args.durationMs ??

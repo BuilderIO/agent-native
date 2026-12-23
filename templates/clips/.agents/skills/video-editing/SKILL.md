@@ -228,7 +228,7 @@ Flow from the UI:
    output timeline and its encode budget scales with the combined length.
 3. `create-recording` (with `sizeBytes`) reserves the row and storage, then
    `stitch-recordings` with that `recordingId` and no `videoUrl` validates the
-   sources (owner, same organization, no pending redactions) and writes
+   ownership, organization, redaction state, current cuts and media revision, then writes
    `editsJson.stitchedFrom`.
 4. `uploadBlobInChunks()` sends the blob in `UPLOAD_SLICE_BYTES` chunks to the
    row's chunk URL; the final chunk finalizes it. A refused chunk or a
@@ -236,7 +236,10 @@ Flow from the UI:
    aborted. The editor never reports success before the server has the video.
 
 The older `videoUrl` path of `stitch-recordings` (insert a ready row from an
-already-uploaded URL) remains for other callers.
+already-uploaded URL) accepts only sources without cuts. The dialog reads
+owner media and applies each source’s cuts exactly once. If any source is
+private, organization-only, password-protected or expiring, Clips creates a
+private recording. The owner can change sharing afterward.
 
 ### Waveform peak caching
 

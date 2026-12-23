@@ -24,7 +24,7 @@ vi.mock("../server/db/index.js", async () => ({
 }));
 vi.mock("../server/lib/recordings.js", () => ({
   getCurrentOwnerEmail: () => "owner@example.com",
-  getDefaultRecordingVisibility: async () => "private",
+  getDefaultRecordingVisibility: async () => "public",
   ownerEmailMatches: () => undefined,
 }));
 vi.mock("@agent-native/core/application-state", () => ({
@@ -70,6 +70,7 @@ function source(id: string, extra: Record<string, unknown> = {}) {
   return {
     id,
     organizationId: "org-1",
+    visibility: "public",
     editsJson: "{}",
     mediaUpdatedAt: "rev-1",
     videoUrl: `/api/video/${id}`,
@@ -133,6 +134,95 @@ describe("stitch-recordings provenance", () => {
       trims: [{ startMs: 1, endMs: 2, excluded: true }],
     });
     expect(insertValues).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { visibility: "private" },
+    { visibility: "org" },
+    { password: "set" },
+    { expiresAt: "2030-01-01" },
+  ])(
+    "keeps a join private when one source is restricted (%o)",
+    async (restriction) => {
+      const sources = [
+        source("recording-one"),
+        source("recording-two", restriction),
+      ];
+      selectResults.queue = [
+        sources,
+        [
+          {
+            id: "stitched-upload",
+            organizationId: "org-1",
+            status: "uploading",
+            visibility: "public",
+            editsJson: "{}",
+          },
+        ],
+      ];
+      await run();
+      expect(updated.set).toMatchObject({ visibility: "private" });
+      selectResults.queue = [sources];
+      await run({ videoUrl: "https://example.test/join.mp4" });
+      expect(insertValues).toHaveBeenCalledWith(
+        expect.objectContaining({ visibility: "private" }),
+      );
+    },
+  );
+  it("preserves the usual default for two public sources", async () => {
+    selectResults.queue = [[source("recording-one"), source("recording-two")]];
+    await run({ videoUrl: "https://example.test/join.mp4" });
+    expect(insertValues).toHaveBeenCalledWith(
+      expect.objectContaining({ visibility: "public" }),
+    );
+  });
+  it("rechecks cuts when the source file itself has not changed", async () => {
+    const cut = { startMs: 1000, endMs: 2000 };
+    const sources = [
+      source("recording-one"),
+      source("recording-two", {
+        editsJson: JSON.stringify({
+          viewerCopyId: "revision-2",
+          trims: [{ ...cut, excluded: true }],
+        }),
+      }),
+    ];
+    const upload = [
+      {
+        id: "stitched-upload",
+        organizationId: "org-1",
+        status: "uploading",
+        editsJson: "{}",
+      },
+    ];
+    selectResults.queue = [sources, upload];
+    await expect(run()).rejects.toMatchObject({
+      errorCode: "stitch_source_changed",
+    });
+    selectResults.queue = [sources, upload];
+    await expect(
+      run({
+        sourceSnapshots: snapshots().map((s, i) => ({
+          ...s,
+          cuts: i ? [cut] : [],
+        })),
+      }),
+    ).resolves.toMatchObject({ id: "stitched-upload" });
+    selectResults.queue = [sources];
+    await expect(
+      run({ videoUrl: "https://example.test/old.mp4" }),
+    ).rejects.toMatchObject({ errorCode: "stitch_source_revisions_required" });
+  });
+  it("refuses malformed cut ranges", async () => {
+    selectResults.queue = [
+      [
+        source("recording-one"),
+        source("recording-two", { editsJson: '{"trims":[{"startMs":200}]}' }),
+      ],
+    ];
+    await expect(run()).rejects.toMatchObject({
+      errorCode: "stitch_edits_unreadable",
+    });
   });
 
   it("refuses a source that still has pending redaction boxes", async () => {
@@ -253,6 +343,17 @@ describe("stitch-recordings provenance", () => {
       errorCode: "stitch_sources_conflict",
     });
     expect(updated.set).toBeNull();
+  });
+
+  it("does not recreate a missing destination after export", async () => {
+    selectResults.queue = [
+      [source("recording-one"), source("recording-two")],
+      [],
+    ];
+    await expect(run()).rejects.toMatchObject({
+      errorCode: "stitch_upload_unavailable",
+    });
+    expect(insertValues).not.toHaveBeenCalled();
   });
 
   it("reports an update that did not land", async () => {

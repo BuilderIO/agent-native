@@ -675,7 +675,7 @@ export default defineAction({
         ...resolveListRecordingMedia(r, args.includeMedia),
         // Stitching re-encodes the stored media, so it needs the cuts and the
         // media revision it can prove the export still matches.
-        ...(args.includeMedia
+        ...(args.includeMedia && args.view === "library"
           ? { cuts: cutRangesOf(edits), mediaUpdatedAt: r.mediaUpdatedAt }
           : {}),
         transcriptStatus: row.transcriptStatus ?? null,

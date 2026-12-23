@@ -366,7 +366,11 @@ function keptRangesOf(
   }
   const kept = getKeptRanges(source.durationMs, {
     ...DEFAULT_EDITS,
-    trims: (source.cuts ?? []).map((cut) => ({ ...cut, excluded: true })),
+    trims: (source.cuts ?? []).map((cut) => ({
+      startMs: Math.min(cut.startMs, source.durationMs),
+      endMs: Math.min(cut.endMs, source.durationMs),
+      excluded: true,
+    })),
   });
   if (kept.length === 0) {
     throw new Error(`Recording ${position} has nothing left after its cuts.`);
@@ -471,9 +475,24 @@ export async function exportConcat(
   }
 
   // FFmpeg measures its ratio against the first input. Prefer the output clock.
-  const handleProgress = ({ time,progress }: { time?: number; progress?:number }) => {
-    const fraction=typeof time==="number" && Number.isFinite(time)?Math.max(0, Math.min(1, time / 1000 / totalDurationMs)):progress;
-    onProgress?.({progress:typeof fraction==="number" && fraction>=0 && fraction<=1?fraction:null,stage:"encoding"});
+  const handleProgress = ({
+    time,
+    progress,
+  }: {
+    time?: number;
+    progress?: number;
+  }) => {
+    const fraction =
+      typeof time === "number" && Number.isFinite(time)
+        ? Math.max(0, Math.min(1, time / 1000 / totalDurationMs))
+        : progress;
+    onProgress?.({
+      progress:
+        typeof fraction === "number" && fraction >= 0 && fraction <= 1
+          ? fraction
+          : null,
+      stage: "encoding",
+    });
   };
   ffmpeg.on("progress", handleProgress);
 

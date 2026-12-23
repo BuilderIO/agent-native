@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 let lastExecArgs: string[] = [];
 let ffmpegExitCode = 0;
 let ffmpegProgressValues = [0.42];
+let outputTime: number | undefined;
 let readFileCount = 0;
 let deletedFiles: string[] = [];
 let deleteFileFailure: Error | null = null;
@@ -33,7 +34,10 @@ class FakeFfmpeg {
     this.handlers.get("log")?.({ message: "frame=12 fps=30" });
     // ffmpeg.wasm's ratio follows the first input; `time` is the output clock.
     for (const progress of ffmpegProgressValues) {
-      this.handlers.get("progress")?.({ progress,...(ffmpegProgressValues.length===1?{time:3_500_000}:{}) });
+      this.handlers.get("progress")?.({
+        progress,
+        time: outputTime,
+      });
     }
     return ffmpegExitCode;
   }
@@ -73,6 +77,7 @@ afterEach(() => {
   lastExecArgs = [];
   ffmpegExitCode = 0;
   ffmpegProgressValues = [0.42];
+  outputTime = undefined;
   readFileCount = 0;
   deletedFiles = [];
   deleteFileFailure = null;
@@ -203,6 +208,7 @@ describe("exportConcat", () => {
   });
 
   it("reports progress along the combined output, not the first input", async () => {
+    outputTime = 3_500_000;
     Object.defineProperty(globalThis, "window", {
       configurable: true,
       value: {},
@@ -265,8 +271,8 @@ describe("exportConcat", () => {
     });
 
     await exportConcat([
-      { url: "/one.webm", width: 1280, height: 720,durationMs:1000 },
-      { url: "/two.webm", width: 1280, height: 720,durationMs:1000 },
+      { url: "/one.webm", width: 1280, height: 720, durationMs: 1000 },
+      { url: "/two.webm", width: 1280, height: 720, durationMs: 1000 },
     ]);
 
     const flag = lastExecArgs.indexOf("-fps_mode");
@@ -293,8 +299,8 @@ describe("exportConcat", () => {
 
     await exportConcat(
       [
-        { url: "/one.webm", width: 1280, height: 720,durationMs:1000 },
-        { url: "/two.webm", width: 1280, height: 720,durationMs:1000 },
+        { url: "/one.webm", width: 1280, height: 720, durationMs: 1000 },
+        { url: "/two.webm", width: 1280, height: 720, durationMs: 1000 },
       ],
       (progress) => updates.push(progress),
     );
