@@ -363,7 +363,7 @@ function installInvalidationEvents(): void {
     for (const store of stores.values()) {
       invalidateStore(store);
       store.answerRevision += 1;
-      publish(store, "unknown");
+      publish(store, "unknown", true);
     }
   };
   let awaitingFirstIdentity = currentSessionIdentity() === undefined;

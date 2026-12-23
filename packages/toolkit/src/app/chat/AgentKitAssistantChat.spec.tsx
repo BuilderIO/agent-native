@@ -130,6 +130,7 @@ const chatMocks = vi.hoisted(() => ({
   readiness: { canChat: true, missing: false, state: "configured" },
   readinessOptions: null as unknown,
   rememberSetupRefusal: vi.fn(),
+  readinessSession: 7,
   fetchProviderState: vi.fn(async () => chatMocks.readiness.state),
   fileUploadStatus: {
     data: { configured: true },
@@ -767,7 +768,7 @@ vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => {
     ...actual,
     getAgentEngineReadinessAnswerRevision: () =>
       chatMocks.readiness.answerRevision ?? 0,
-    getAgentEngineReadinessSession: () => 7,
+    getAgentEngineReadinessSession: () => chatMocks.readinessSession,
     rememberAgentEngineSetupRefusal: chatMocks.rememberSetupRefusal,
     readAssistantChatComposerDraft: (key: string) =>
       chatMocks.composerDrafts.get(key) ?? null,
@@ -1243,6 +1244,7 @@ beforeEach(() => {
   chatMocks.connectionError = null;
   chatMocks.readinessOptions = null;
   chatMocks.rememberSetupRefusal.mockReset();
+  chatMocks.readinessSession = 7;
   chatMocks.setupCardProps = null;
   chatMocks.setupCardPropsHistory = [];
   chatMocks.providerGateProps = null;
@@ -9494,6 +9496,109 @@ describe("AgentKitAssistantChat host behavior", () => {
     ).not.toBeNull();
     expect(chatMocks.setupCardProps).toMatchObject({ attached: true });
     expect(chatMocks.providerGateProps).toBeNull();
+  });
+
+  describe("a setup refusal and the session it was sent in", () => {
+    const UNREADABLE = {
+      canChat: false,
+      missing: false,
+      setupHint: false,
+      answerRevision: 1,
+      state: "unavailable",
+    };
+    const NEWLY_CONFIGURED = {
+      canChat: true,
+      missing: false,
+      setupHint: false,
+      answerRevision: 2,
+      state: "configured",
+    };
+    const OWN_CARD = {};
+    const HOST_CARD = { setupCardOwner: "host", showMissingApiKeySetup: false };
+    const setupCard = () =>
+      container.querySelector('[data-testid="builder-setup-card"]');
+
+    async function sendAwaitingAnswer(overrides: object) {
+      chatMocks.readiness = { ...UNREADABLE };
+      const start = Promise.withResolvers<{ runId: string }>();
+      const startRun = vi.fn<AgentTransport["startRun"]>(() => start.promise);
+      chatMocks.useRealChat = true;
+      chatMocks.useRealRoot = true;
+      await useRealComposer(startRun);
+      const props = baseProps(overrides);
+      await mount(props);
+      let sent: Promise<unknown> = Promise.resolve();
+      await act(async () => {
+        sent = Promise.allSettled([
+          chatMocks.composerProps.onSubmit("Send a message", [], [], {
+            intent: "immediate",
+          }),
+        ]);
+      });
+      await vi.waitFor(() => expect(startRun).toHaveBeenCalledOnce());
+      return {
+        rerender: () =>
+          act(async () => root.render(<AgentKitAssistantChat {...props} />)),
+        refuse: () =>
+          act(async () => {
+            start.reject(
+              Object.assign(new Error("Setup required"), {
+                code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+                state: "missing",
+                status: 403,
+              }),
+            );
+            await sent;
+            await flush();
+          }),
+      };
+    }
+
+    it.each([
+      ["its own card, status unreadable", OWN_CARD, UNREADABLE],
+      ["a host card, status unreadable", HOST_CARD, UNREADABLE],
+      ["its own card, AI newly connected", OWN_CARD, NEWLY_CONFIGURED],
+      ["a host card, AI newly connected", HOST_CARD, NEWLY_CONFIGURED],
+    ])(
+      "ignores a refusal that arrives after the session ended: %s",
+      async (_name, overrides, readiness) => {
+        const send = await sendAwaitingAnswer(overrides);
+        chatMocks.readinessSession += 1;
+        chatMocks.readiness = { ...readiness };
+        await send.rerender();
+        await send.refuse();
+
+        expect(setupCard()).toBeNull();
+        expect(chatMocks.rememberSetupRefusal).not.toHaveBeenCalled();
+      },
+    );
+
+    it("ignores a refusal that arrives before the chat renders the new session", async () => {
+      const send = await sendAwaitingAnswer(HOST_CARD);
+      chatMocks.readinessSession += 1;
+      await send.refuse();
+
+      expect(setupCard()).toBeNull();
+      expect(chatMocks.rememberSetupRefusal).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ["its own card", OWN_CARD],
+      ["a host card", HOST_CARD],
+    ])(
+      "shows a refusal from the current session and drops it when the session ends: %s",
+      async (_name, overrides) => {
+        const send = await sendAwaitingAnswer(overrides);
+        await send.refuse();
+        expect(setupCard()).not.toBeNull();
+        expect(chatMocks.rememberSetupRefusal).toHaveBeenCalledOnce();
+
+        chatMocks.readinessSession += 1;
+        await send.rerender();
+
+        expect(setupCard()).toBeNull();
+      },
+    );
   });
 
   it("uses a server-confirmed missing refusal to update an unavailable setup card", async () => {

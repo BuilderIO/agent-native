@@ -18,13 +18,14 @@ import { useAgentEngineConfigured } from "./use-agent-engine-configured.js";
 describe("server setup refusal", () => {
   let container: HTMLDivElement;
   let root: Root;
-  let answer: () => Response;
+  let answer: () => Response | Promise<Response>;
   const chatSource = { credentials: "include" as const };
 
   function HostPage() {
     const status = useAgentEngineConfigured();
     return (
       <output
+        data-session={getAgentEngineReadinessSession()}
         data-state={status.state}
         data-setup-hint={String(status.setupHint)}
       />
@@ -115,6 +116,23 @@ describe("server setup refusal", () => {
     await ensureAgentEngineReadiness({ fresh: true });
 
     expect(getAgentEngineSetupHint()).toBe(false);
+  });
+
+  it("gives subscribers the new session even while the status is still unknown", async () => {
+    answer = () => new Promise<Response>(() => {});
+    await act(async () => root.render(<HostPage />));
+    expect(hostPage().state).toBe("unknown");
+    const session = container.querySelector("output")?.dataset.session;
+
+    await act(async () => announceSessionInvalidated());
+
+    expect(hostPage().state).toBe("unknown");
+    expect(container.querySelector("output")?.dataset.session).toBe(
+      String(getAgentEngineReadinessSession()),
+    );
+    expect(container.querySelector("output")?.dataset.session).not.toBe(
+      session,
+    );
   });
 
   it("ignores a refusal that arrives after the session it was sent in has ended", async () => {

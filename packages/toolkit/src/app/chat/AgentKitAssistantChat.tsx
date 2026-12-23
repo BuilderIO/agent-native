@@ -2127,6 +2127,7 @@ export const AgentKitAssistantChat = forwardRef<
 });
 
 interface SetupRefusalScope {
+  readinessSession: number;
   readinessSource: ReturnType<typeof useChatReadinessSource>;
   setupSessionKey: string;
 }
@@ -2170,9 +2171,10 @@ const AgentKitAssistantChatBody = forwardRef<
     setupSession?.orgId ?? null,
     setupSession?.authUserId ?? null,
   ]);
+  const readinessSession = getAgentEngineReadinessSession();
   const setupRefusalScope = useMemo<SetupRefusalScope>(
-    () => ({ readinessSource, setupSessionKey }),
-    [readinessSource, setupSessionKey],
+    () => ({ readinessSession, readinessSource, setupSessionKey }),
+    [readinessSession, readinessSource, setupSessionKey],
   );
   const currentSetupRefusalScopeRef = useRef(setupRefusalScope);
   currentSetupRefusalScopeRef.current = setupRefusalScope;
@@ -2232,11 +2234,11 @@ const AgentKitAssistantChatBody = forwardRef<
     providerChecksEnabled &&
     serverConfirmedSetupMissingForScope?.scope === setupRefusalScope &&
     !serverRefusalSupersededByConfiguredAnswer;
-  const readinessSession = getAgentEngineReadinessSession();
   const rememberServerSetupRefusal = useCallback(
     (error: unknown) => {
       if (
         currentSetupRefusalScopeRef.current === setupRefusalScope &&
+        readinessSession === getAgentEngineReadinessSession() &&
         isAgentChatAiSetupRequiredError(error) &&
         asRecord(error)?.state === "missing"
       ) {
