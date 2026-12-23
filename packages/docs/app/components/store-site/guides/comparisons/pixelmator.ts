@@ -138,8 +138,8 @@ export const pixelmator: GuideData = {
       {
         id: "edit-svg-files",
         name: "Edit the shapes in an SVG",
-        values: ["partial", "missing", "partial"],
-        note: "Pixelmator Pro's subscription version opened an SVG as five separate shapes, and we could move a single point. We haven't checked whether it can save one, so it gets half credit. PhotoCraft opens an SVG as editable shapes but can't save one. Compositor imports it as a picture, so its shapes can't be changed.",
+        values: ["verified", "missing", "partial"],
+        note: "Pixelmator Pro's subscription version opened an SVG as five separate shapes, and we could move a single point. The SVG we exported kept its separate shapes and the moved point. PhotoCraft opens an SVG as editable shapes but can't save one. Compositor imports it as a picture, so its shapes can't be changed.",
         sources: [
           "",
           "https://github.com/robbietilton/Compositor/blob/56447ac7a2b1fee9630e6649072bd8844dd5869a/Compositor/IO/ImageImporter.swift#L89-L104",
