@@ -28,7 +28,11 @@ it("leaves the Excel file grade out of Overall on guides and reviews", () => {
     expect(result.compatibility).toBeUndefined();
     expect(result.waiting).toContain("Compatibility");
     expect(result.complete).toBe(false);
+    // An app whose file count we took down has no Overall until a new one is in.
+    expect(result).toMatchObject({ hold: "testing", score: null });
   }
+  for (const row of rowsFor("google-sheets"))
+    expect(guideScore(row)).toMatchObject({ hold: "testing", score: null });
   for (const id of ["gridcraft", "univer"]) {
     const review = reviews.find((item) => item.id === id);
     if (!review) throw new Error("Missing review " + id);

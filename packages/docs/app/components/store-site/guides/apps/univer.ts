@@ -117,7 +117,7 @@ export const univer: AppGuide = {
     "We leave bug reports out of the user feedback grade for every app.",
   method: [
     [
-      "We checked Univer’s feature list, prices and documentation for the open-source edition and the paid tools. The Quick pivot details come from the mod’s notes, the phone problem from a public bug report and the way our Store version saves from its listing. Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app. The overall score is higher in part because it no longer includes a file grade. That change doesn’t mean the app improved.",
+      "We checked Univer’s feature list, prices and documentation for the open-source edition and the paid tools. The Quick pivot details come from the mod’s notes, the phone problem from a public bug report and the way our Store version saves from its listing. Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app. We took down its earlier file count, so it has no overall score until a new one is in.",
     ],
     [
       "Univer Sheets’ features grade went from a D to a C because we now give half a point for features its maker sells in the paid commercial version. The free version didn’t change.",

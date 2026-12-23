@@ -588,6 +588,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
           "GenOffice Sheets first came out in August 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       Performance: {
         sentence:
           "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc.",
@@ -610,6 +615,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
           "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about working with spreadsheets in GridCraft, so we haven’t graded user feedback.",
@@ -621,6 +631,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
         sentence:
           "We left out two Excel workbooks, leaving 18 of the 20 needed for a grade.",
         status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
       },
     },
     "Microsoft Excel": {
@@ -634,6 +649,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
         sentence:
           "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
         status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
       },
       Performance: {
         sentence:
@@ -984,6 +1004,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
           "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about working with spreadsheets in GridCraft, so we haven’t graded user feedback.",
@@ -995,6 +1020,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
         sentence:
           "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
         status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2717,6 +2747,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
           "GridCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
         status: "New",
       },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
+      },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about working with spreadsheets in GridCraft, so we haven’t graded user feedback.",
@@ -3747,6 +3782,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
         sentence:
           "Univer’s maker says the free edition can’t import or export Excel files, but we haven’t confirmed that in the app.",
         status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We took down its file count and haven’t replaced it yet. The new result could change its Overall score a lot.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
