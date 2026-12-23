@@ -258,9 +258,9 @@ export const finalCutPro: GuideData = {
   ],
   trial: {
     unranked: true,
-    metric: "Jumping around and exporting",
+    metric: "Exporting a finished film",
     summary:
-      "**Final Cut Pro exported a five-minute film in less than half the time of the other three.** After a jump, all four usually showed the new picture in under a fifth of a second.",
+      "**Final Cut Pro exported a five-minute film in less than half the time of the other three.**",
     method:
       "December 22, 2026 · Three rounds each in Final Cut Pro 13.0.1, Kdenlive 26.12.0, FilmCraft 0.21.1 and Shotcut 26.11.15 on an M5 Pro MacBook Pro.",
     source: speedNotes,
