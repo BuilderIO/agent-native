@@ -30,20 +30,14 @@ export const notionAlternatives: AlternativesGuide = {
       bad: [
         "**A full free plan can’t be emptied.** Every paragraph, list item and table row counts toward a limit. Deleting old pages doesn’t give you any of it back, so the only way on is to pay.",
         "**You have to plan for losing your connection.** On the free plan you mark each page for offline use, subpages separately. Only the first 50 rows of a table come along.",
-        "**Typing can lag.** Some people also say AI prompts get in the way when they just want to write. AppFlowy and AFFiNE have AI too, so switching won’t end that.",
+        "**It can be hard to find your way around.** One person finds Notion clunky to move through once pages sit under other pages.",
       ],
       quotes: [
         {
           kind: "bad",
-          text: "Limiting our blocks now on the free plan, huh? Time to move on to another app, then.",
-          source: "App Store (iPhone and iPad), 2026",
-          url: "https://apps.apple.com/us/app/id1232780281?see-all=reviews",
-        },
-        {
-          kind: "bad",
-          text: "However, their decision to push numerous incredibly *intrusive* AI features on top of replacing essential UI components with AI toggles, have really left me with immense frustration.",
-          source: "App Store (iPhone and iPad), 2026",
-          url: "https://apps.apple.com/us/app/id1232780281?see-all=reviews",
+          text: "Everything is in your face and navigation seems clunky when you organise things one under the other.",
+          source: "Hacker News, 2025",
+          url: "https://news.ycombinator.com/item?id=45214412",
         },
       ],
       questions: [
@@ -134,15 +128,14 @@ export const notionAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Check your dates after moving.** Every date in the tables we brought in landed one day early on a Mac set to US Pacific time. If deadlines matter, compare a few before you delete anything in Notion.",
-          "**Keep copies of important work.** Lost or unsynced work came up most in the bug reports we read. One person who ran their own server lost a whole document, before a fix in version 0.15.3.",
-          "**An iPad gets the phone app, stretched.** People who like AppFlowy on a computer keep asking for a proper iPad layout.",
+          "**Keep copies of important work.** In 2024, one person called syncing notes between devices “very unreliable”.",
         ],
         quotes: [
           {
             kind: "bad",
-            text: "The app really needs to be updated to work on the iPad. Currently it just emulates an iPhone version of the app.",
-            source: "App Store (iPhone and iPad), 2025",
-            url: "https://apps.apple.com/us/app/id6457261352?see-all=reviews",
+            text: "One particular issue I have is the sync function. It is just very unreliable when you add and edit notes from different devices.",
+            source: "Linux app store, 2024",
+            url: "https://odrs.gnome.org/1.0/reviews/api/app/io.appflowy.AppFlowy#629858",
           },
         ],
         questions: [

@@ -261,18 +261,18 @@ export const pixelmator: GuideData = {
   feedback: [
     {
       name: "Pixelmator Pro",
-      love: "People love **leaving Photoshop behind without a monthly bill**. They praise how quick and pleasant it is for everyday photos and graphics.",
-      miss: "**A clearer interface** comes up often, including tools that are easier to find. People who paid once are also unhappy that newer features went to the subscription.",
+      love: "One person is **happy to have left Photoshop** and Illustrator for it.",
+      miss: "**Clearer labels.** One person says the right-hand menu is “just a giant column of icons”.",
       quotes: [
-        {
-          text: "I used Photoshop for years, then transitioned to this, and oh my goodness, it’s snappy, lightweight and super pretty.",
-          source: "Mac App Store, 2026",
-          href: "https://apps.apple.com/gb/app/id1289583905?see-all=reviews",
-        },
         {
           text: "But I do wish their UI had more labeling, especially in the right-hand menu, which is just a giant column of icons.",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=35993214",
+        },
+        {
+          text: "Another happy Pixelmator user, migrated across from Photoshop and Illustrator.",
+          source: "Hacker News, 2024",
+          href: "https://news.ycombinator.com/item?id=40594669",
         },
       ],
     },

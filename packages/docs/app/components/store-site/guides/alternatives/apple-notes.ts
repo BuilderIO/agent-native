@@ -3,7 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const appleNotesAlternatives: AlternativesGuide = {
   slug: "apple-notes",
-  lead: "Apple Notes is already on your Mac and your phone, it costs nothing, and it’s better than most people give it credit for. That makes it hard to replace. The usual reasons to try are practical ones: a Windows or Android device joins the family, you want your notes kept somewhere you control, or the app has started to crash.",
+  lead: "Apple Notes is already on your Mac and your phone, it costs nothing, and it’s better than most people give it credit for. That makes it hard to replace. There are practical reasons to try, though: a Windows or Android device joins the family, or you want your notes kept somewhere you control.",
   overview:
     "Memos is a private stream of quick notes that you host yourself and open in any browser that can reach it. AFFiNE is for notes that keep growing into plans, documents and drawings. **If everyone you share with uses Apple devices, neither is as effortless as Apple Notes.**",
   original: {
@@ -41,9 +41,9 @@ export const appleNotesAlternatives: AlternativesGuide = {
         "**A shared list is one everybody can use.** Invite your family to a note and they can add to it and tick things off, not only read it.",
       ],
       bad: [
-        "**One Windows or Android device spoils it.** From there you’re using a website, with no app to install. That’s a recurring reason people start looking.",
+        "**One Windows or Android device spoils it.** From there you’re using a website, with no app to install.",
         "**Getting your notes out takes some work.** The app saves one note at a time, as PDF or Markdown. For everything at once, you can ask Apple for a copy of your iCloud data in many countries.",
-        "**When it goes wrong, it can go badly.** Some people describe crashes in the middle of typing, and a few have lost notes. Save a copy of anything you couldn’t replace.",
+        "**Two people editing at once can scramble a note.** One person says their shared shopping list “gets mangled” that way.",
       ],
       quotes: [
         {
@@ -54,9 +54,9 @@ export const appleNotesAlternatives: AlternativesGuide = {
         },
         {
           kind: "bad",
-          text: "today I went onto my notes app and found out that half of my notes have disappeared…",
-          source: "App Store (iPhone and iPad), 2026",
-          url: "https://apps.apple.com/gb/app/id1110145109?see-all=reviews",
+          text: "I use it for sharing things like shopping lists with my wife. If I edit something while she's also editing, it gets mangled.",
+          source: "Hacker News, 2024",
+          url: "https://news.ycombinator.com/item?id=41690522",
         },
       ],
       questions: [

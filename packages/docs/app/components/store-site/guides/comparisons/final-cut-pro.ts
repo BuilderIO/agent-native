@@ -170,7 +170,7 @@ export const finalCutPro: GuideData = {
     {
       name: "Final Cut Pro",
       love: "Editors praise **how quickly they can edit**. Longtime owners also value the updates included with a single purchase.",
-      miss: "Some editors reported **crashes or trouble syncing camera angles** in version 13. Apple’s 13.0.1 notes describe a fix for one alignment command.",
+      miss: "One developer reported **a crash importing XML** when the file they generated didn’t match what Final Cut Pro expects.",
       quotes: [
         {
           text: "FCP is just faster to edit and has a smoother end-to-end workflow",

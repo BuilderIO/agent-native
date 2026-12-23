@@ -121,12 +121,6 @@ export const excelAlternatives: AlternativesGuide = {
         ],
         quotes: [
           {
-            kind: "good",
-            text: "It's in the same ribbon and has the same name as in Excel. Which means that I can use the muscle memory from Excel.",
-            source: "Lemmy, 2026",
-            url: "https://feddit.org/comment/16159822",
-          },
-          {
             kind: "bad",
             text: "i can't save the file, i've tried save as then save it to my Desktop and still doesn't work at all",
             source: "GitHub, 2026, about a CSV file",

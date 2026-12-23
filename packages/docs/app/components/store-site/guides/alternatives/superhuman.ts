@@ -47,7 +47,6 @@ export const superhumanAlternatives: AlternativesGuide = {
       ],
       bad: [
         "**It’s a lot to pay for email.** Starter is $30 a month, or $25 if you pay yearly, and there’s no free plan. Replies drafted before you ask, and answers to questions about your mail, cost more: $40, or $33 yearly.",
-        "**The new look upset some regulars.** In iPhone and iPad reviews from autumn 2026, people say the redesign took away features they relied on.",
         "**Your accounts stay apart.** You switch between inboxes instead of seeing them together, which wears on you if you check three.",
       ],
       quotes: [
@@ -62,12 +61,6 @@ export const superhumanAlternatives: AlternativesGuide = {
           text: "At the end I dropped it because of the price.",
           source: "Hacker News, 2021",
           url: "https://news.ycombinator.com/item?id=25627119",
-        },
-        {
-          kind: "bad",
-          text: "I’ve used superhuman for years and the redesign killed some of my favorite features.",
-          source: "App Store (iPhone and iPad), 2026",
-          url: "https://apps.apple.com/us/app/id1120837655?see-all=reviews",
         },
       ],
       questions: [

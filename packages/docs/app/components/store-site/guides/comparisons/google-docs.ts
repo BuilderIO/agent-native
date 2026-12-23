@@ -364,8 +364,8 @@ export const googleDocs: GuideData = {
   feedback: [
     {
       name: "Google Docs",
-      love: "People choose Google Docs for **drafting together**: reports with several authors, or a manuscript reviewed with an editor.",
-      miss: "Others **draft in Google Docs and finish in Word**, because references, numbering or formatting didn’t hold up.",
+      love: "**Writing together.** One person prefers its comments and live editing to Word’s. Another likes not sending files back and forth.",
+      miss: "**Keeping the formatting.** One person calls that “a huge pain”.",
       quotes: [
         {
           text: "I've come to enjoy the comment/live editing functionality of Google Docs more than Word.",
@@ -408,8 +408,8 @@ export const googleDocs: GuideData = {
     },
     {
       name: "LibreOffice Writer",
-      love: "Long-time users praise LibreOffice Writer for **novels, dissertations and other long work**.",
-      miss: "Others report **styles and alignment changing on the way to Word**. On the Mac, some report slow or jerky scrolling, and a few had trouble with the paid App Store edition. The download on LibreOffice’s own site is free.",
+      love: "People praise LibreOffice Writer for **long work**, such as a novel or a dissertation.",
+      miss: "One person reports **lost alignment and mangled styles**. The Mac App Store copy costs $8.99. The download on LibreOffice’s own site is free.",
       quotes: [
         {
           text: "Writing a novel in Writer is a pleasure.",
@@ -431,7 +431,7 @@ export const googleDocs: GuideData = {
     {
       name: "ONLYOFFICE Document Editor",
       love: "People like **how it handles Word files** and how they can write together.",
-      miss: "One person left after **losing several days of work** a few years ago. Another found that character styles don’t work properly, and another couldn’t use Bengali text.",
+      miss: "One person left after **losing several days of work** a few years ago.",
       quotes: [
         {
           text: 'I edit things like "my resume" in both word and onlyoffice and see no formatting differences.',

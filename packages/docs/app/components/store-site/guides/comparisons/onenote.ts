@@ -235,8 +235,8 @@ export const onenote: GuideData = {
   feedback: [
     {
       name: "Microsoft OneNote",
-      love: "**OneNote keeps the same notes on every device**, and its search finds words even inside pictures. Some people have relied on it for well over ten years.",
-      miss: "**OneNote can slow down as notebooks grow.** People also report crashes and trouble syncing. Some people get lost in its loose layout. Others feel locked in, because their notes are hard to take anywhere else.",
+      love: "**Notes that stay in step everywhere.** One person has 20 years of lists and ideas in it, “perfectly synchronized across computers and mobile”.",
+      miss: "**An easier way out.** One person felt locked in, because OneNote saves notes in its own format.",
       quotes: [
         {
           text: "My life is in there - 20 years worth of todos, lists, thoughts, ideas, etc.. always evolving, perfectly synchronized across computers and mobile",
@@ -252,8 +252,8 @@ export const onenote: GuideData = {
     },
     {
       name: "NoteCraft",
-      love: "**NoteCraft feels like the OneNote replacement some people were waiting for.** Three say so, each while reporting something that’s missing.",
-      miss: "**Trouble installing or starting NoteCraft came up most** in the bug reports we read, then fonts and formatting, then bringing in OneNote notebooks. These points and quotes come from its bug list, where people go when something breaks.",
+      love: "**One person says NoteCraft is the OneNote alternative they’d finally found**, though they’re waiting for its touch and pen support to work. Another likes what it adds over OneNote.",
+      miss: "**Bringing notebooks over in one piece.** In an earlier version, one person lost some text, links and images when they imported theirs. These quotes come from its bug list, where people go when something breaks.",
       quotes: [
         {
           text: "I love the app! I've finally found an alternative to OneNote. Unfortunately, I can't really use it yet because the touch and pen support isn't working properly",

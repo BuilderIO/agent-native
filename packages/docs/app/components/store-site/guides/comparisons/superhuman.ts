@@ -170,13 +170,18 @@ export const superhuman: GuideData = {
   feedback: [
     {
       name: "Superhuman",
-      love: "**Clearing a full inbox in less time.** People credit Superhuman’s shortcuts and quick response.",
-      miss: "**A price that’s easier to justify.** In iPhone and iPad reviews, people also report bugs and trouble cancelling or signing in.",
+      love: "**Speed and shortcuts.** One person says doing “absolutely everything” from the keyboard, in an app that responds so fast, makes a huge difference.",
+      miss: "**A price that’s easier to justify.** One person stopped using it because of what it cost.",
       quotes: [
         {
-          text: "I’ve used superhuman for years and the redesign killed some of my favorite features.",
-          source: "Apple App Store (iPhone and iPad), October 2026",
-          href: "https://apps.apple.com/us/app/id1120837655?see-all=reviews",
+          text: "The ability to do absolutely everything from the keyboard and being so responsive really makes a huge difference.",
+          source: "Hacker News, 2020",
+          href: "https://news.ycombinator.com/item?id=23868917",
+        },
+        {
+          text: "At the end I dropped it because of the price.",
+          source: "Hacker News, 2021",
+          href: "https://news.ycombinator.com/item?id=25627119",
         },
       ],
     },

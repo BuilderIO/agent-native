@@ -256,35 +256,35 @@ export const notion: GuideData = {
   feedback: [
     {
       name: "Notion",
-      love: "**Notion keeps everything in one linked place.** People love how far its databases bend, and that a whole team can work in it.",
-      miss: "**Typing can lag in Notion.** Some iPhone and iPad users also say the AI features get in the way. AppFlowy and AFFiNE have AI too, so switching won’t end that.",
+      love: "**Working together.** One person finds Notion’s collaboration tools “really powerful”.",
+      miss: "**An easier way around.** One person finds Notion clunky to move through once pages sit under other pages.",
       quotes: [
         {
-          text: "It was great before they put all their AI features front and center.",
-          source: "App Store (iPhone and iPad), 2026",
-          href: "https://apps.apple.com/us/app/id1232780281?see-all=reviews",
+          text: "The collaborative components feel really powerful.",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=43378851",
         },
         {
-          text: "Limiting our blocks now on the free plan, huh? Time to move on to another app, then. I suggest Obsidian.",
-          source: "App Store (iPhone and iPad), 2026",
-          href: "https://apps.apple.com/us/app/id1232780281?see-all=reviews",
+          text: "Everything is in your face and navigation seems clunky when you organise things one under the other.",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=45214412",
         },
       ],
     },
     {
       name: "AppFlowy",
-      love: "**AppFlowy feels familiar to people coming from Notion.** They also like that it’s free, open source and works offline.",
-      miss: "**AppFlowy’s iPad layout frustrates people**, and one finds editing on mobile clunky. In the bug reports we read, lost or unsynced work came up most, so keep copies of anything important.",
+      love: "**AppFlowy feels familiar if you know Notion.** One person likes its “notion-like features”, and that it works offline.",
+      miss: "**Sync they can rely on.** In 2024, one person called it “very unreliable” when they edited notes on different devices. Keep copies of anything important.",
       quotes: [
         {
-          text: "Clean UI, multi platform, free, open source. It's even offline compatible. This is amazing.",
-          source: "App Store (iPhone and iPad), 2025",
-          href: "https://apps.apple.com/us/app/id6457261352?see-all=reviews",
+          text: "The app is good in the sense that it has lots of notion-like features and can work offline.",
+          source: "Linux app store, 2024",
+          href: "https://odrs.gnome.org/1.0/reviews/api/app/io.appflowy.AppFlowy#621694",
         },
         {
-          text: "Block editing and reorganizing is overall quite clunky on the mobile applications as well.",
-          source: "App Store (iPhone and iPad), 2026",
-          href: "https://apps.apple.com/us/app/id6457261352?see-all=reviews",
+          text: "One particular issue I have is the sync function. It is just very unreliable when you add and edit notes from different devices.",
+          source: "Linux app store, 2024",
+          href: "https://odrs.gnome.org/1.0/reviews/api/app/io.appflowy.AppFlowy#629858",
         },
       ],
     },

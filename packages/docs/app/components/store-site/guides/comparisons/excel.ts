@@ -123,8 +123,20 @@ export const excel: GuideData = {
   feedback: [
     {
       name: "Microsoft Excel",
-      love: "**How much it can do**, from bookkeeping to complex financial models. People also like opening the same files on several devices, and how it copes with big ones.",
-      miss: "**Not losing work to a crash** comes up often. So do the subscription, weaker Mac and phone versions, clunky menus and slowness.",
+      love: "**Trying out an idea quickly.** One person says nothing beats how you can think, make a change and see the result.",
+      miss: "**Macros that work on every computer.** One person says macros from colleagues on Windows still break regularly on their Mac.",
+      quotes: [
+        {
+          text: 'the experience of "think/change/see-results" is second to none',
+          source: "Hacker News, 2023",
+          href: "https://news.ycombinator.com/item?id=37452416",
+        },
+        {
+          text: "Excel on Mac has been closing the gap, but VBA macros from Windows colleagues still break regularly",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=47322931",
+        },
+      ],
     },
     {
       name: "GridCraft",

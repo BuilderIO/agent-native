@@ -285,14 +285,9 @@ export const datagrip: GuideData = {
   feedback: [
     {
       name: "DataGrip",
-      love: "**DataGrip’s fans talk about its suggestions more than anything else.** A few still rely on it after leaving JetBrains’ other apps.",
-      miss: "**They wish DataGrip were lighter.** Slow starts, memory use and the odd crash come up again and again.",
+      love: "**A welcome switch.** One person moved from DBeaver to DataGrip and “couldn’t be happier”.",
+      miss: "**A quicker start.** One person hates opening DataGrip, and compares it to starting a hand-cranked car.",
       quotes: [
-        {
-          text: "DataGrip is the one JetBrains IDE I can’t work without and continue to pay for.",
-          source: "Lemmy, 2023",
-          href: "https://lemmy.ca/comment/2149775",
-        },
         {
           text: "Switched from DBeaver to DataGrip and I couldn't be happier.",
           source: "Hacker News, 2026",

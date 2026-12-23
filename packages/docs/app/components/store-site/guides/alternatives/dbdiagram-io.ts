@@ -150,12 +150,6 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         ],
         quotes: [
           {
-            kind: "good",
-            text: "I'm really enjoying its simplicity. It is lightweight, looks great, and lets you export SQL scripts directly.",
-            source: "LinkedIn, 2026",
-            url: "https://www.linkedin.com/posts/jaci-turazzi-dba_drawdb-database-opensource-activity-7414330411679420416-9Agz",
-          },
-          {
             kind: "bad",
             text: "Navigating large diagrams is hard currently.",
             source: "GitHub, 2026",

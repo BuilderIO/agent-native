@@ -236,8 +236,8 @@ export const appleNotes: GuideData = {
   feedback: [
     {
       name: "Apple Notes",
-      love: "**Apple Notes is quick to jot things down in**, and it keeps an iPhone, iPad and Mac in step. Many people have used it for years.",
-      miss: "**Apple Notes can crash while you type.** Some people want to lock a whole folder. Others want an app for Windows or Android. Some people have lost notes.",
+      love: "**Apple Notes keeps an iPhone, iPad and Mac in step.** One person says it “worked perfectly across devices”.",
+      miss: "**Editing a shared list at the same time.** One person says theirs “gets mangled” when two of them do it.",
       quotes: [
         {
           text: "Apple Notes and Reminders did the job just fine and worked perfectly across devices",
@@ -245,16 +245,16 @@ export const appleNotes: GuideData = {
           href: "https://news.ycombinator.com/item?id=49153266",
         },
         {
-          text: "today I went onto my notes app and found out that half of my notes have disappeared",
-          source: "App Store (iPhone and iPad), 2026",
-          href: "https://apps.apple.com/gb/app/id1110145109?see-all=reviews",
+          text: "I use it for sharing things like shopping lists with my wife. If I edit something while she's also editing, it gets mangled.",
+          source: "Hacker News, 2024",
+          href: "https://news.ycombinator.com/item?id=41690522",
         },
       ],
     },
     {
       name: "Memos",
-      love: "**Memos makes it quick to write something down.** People also like running it on a machine of their own.",
-      miss: "**Updates that break something are the most common complaint** in the bug reports we read, then trouble setting Memos up and signing in. Most of the update complaints name an older version.",
+      love: "**Memos is built around time.** One person says it’s the first notes app they’ve gone all in on that puts time front and center.",
+      miss: "**Shared checklists and an easier way to find notes.** One person says others can’t tick off items on a list they’ve shared. Another finds old notes hard to find in one long scroll.",
       quotes: [
         {
           text: "I've been using https://www.usememos.com/ as of late, so the concept resonates with me. It's the first note taking app I've went all in on that seems to make time a first-class feature",

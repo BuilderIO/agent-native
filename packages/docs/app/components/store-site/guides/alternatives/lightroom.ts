@@ -63,21 +63,19 @@ export const lightroomAlternatives: AlternativesGuide = {
       intro:
         "Lightroom keeps sorting and editing in one place. You go through a shoot, star the good ones, fix the light on one photo and carry that look across the rest.",
       good: [
-        "**Your photos are everywhere you are.** People start on one device and finish on another, so you can star a few shots on the way home and edit them on your laptop.",
+        "**Your photos are everywhere you are.** Start on one device and finish on another. You can star a few shots on the way home and edit them on your laptop.",
         "**Selections do the hard part.** Adobe says Lightroom can find the sky, a person or just their hair, so you can brighten a face without lighting up the wall behind it.",
-        "**Dark photos can be saved.** People praise its Denoise for making grainy, low-light shots usable again.",
+        "**Dark photos can be saved.** Its Denoise tool cleans up grainy, low-light shots. One person can use it on RAW photos they shot years ago.",
       ],
       bad: [
         "**The bill never ends.** It's $11.99 a month on Adobe's one-year plan, and going month to month with Adobe costs more.",
-        "**It can feel slow.** People report long waits even on capable computers.",
-        "**Some people report crashes,** and a few, including phone users, say they lost edits.",
       ],
       quotes: [
         {
           kind: "good",
-          text: "Being able to combine Macbook and iPad in one workflow make me a lot more productive.",
-          source: "Mac App Store, 2024",
-          url: "https://apps.apple.com/gb/app/id1451544217?see-all=reviews",
+          text: "I can apply today’s lightroom NR to raws I shot years ago.",
+          source: "Hacker News, 2026",
+          url: "https://news.ycombinator.com/item?id=47503358",
         },
       ],
       link: [

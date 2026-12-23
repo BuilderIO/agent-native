@@ -6,20 +6,14 @@ import type { ReviewQuote } from "../types";
 export const appflowyHighlights: ReviewQuote[] = [
   {
     kind: "good",
-    text: "Before we started this we didn’t have a good system for collaboration on projects. Now app flowy solved this. We use it for our international business and project management",
-    source: "App Store (iPhone and iPad), 2026",
-    url: "https://apps.apple.com/us/app/id6457261352?see-all=reviews",
+    text: "The app is good in the sense that it has lots of notion-like features and can work offline.",
+    source: "Linux app store, 2024",
+    url: "https://odrs.gnome.org/1.0/reviews/api/app/io.appflowy.AppFlowy#621694",
   },
   {
     kind: "bad",
-    text: "The app really needs to be updated to work on the iPad. Currently it just emulates an iPhone version of the app.",
-    source: "App Store (iPhone and iPad), 2025",
-    url: "https://apps.apple.com/us/app/id6457261352?see-all=reviews",
-  },
-  {
-    kind: "bad",
-    text: "This app could be great, but you can’t even restore or import a backup without using servers!",
-    source: "App Store (iPhone and iPad), 2026",
-    url: "https://apps.apple.com/us/app/id6457261352?see-all=reviews",
+    text: "One particular issue I have is the sync function. It is just very unreliable when you add and edit notes from different devices.",
+    source: "Linux app store, 2024",
+    url: "https://odrs.gnome.org/1.0/reviews/api/app/io.appflowy.AppFlowy#629858",
   },
 ];

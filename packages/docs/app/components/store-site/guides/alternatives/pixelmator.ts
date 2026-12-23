@@ -3,16 +3,16 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pixelmatorAlternatives: AlternativesGuide = {
   slug: "pixelmator",
-  lead: "Pixelmator Pro is the Mac editor many people chose so they could stop paying for Photoshop. Now its newest tools come with a monthly subscription of their own. Compositor keeps things simple and Mac-only for free, and PhotoCraft feels much closer to Photoshop itself. **What would you give up by moving to one of them?**",
+  lead: "Pixelmator Pro is a Mac photo editor you can still buy once, instead of paying every month. But its newest tools come with a monthly subscription of their own. Compositor keeps things simple and Mac-only for free, and PhotoCraft feels much closer to Photoshop itself. **What would you give up by moving to one of them?**",
   overview:
     "If the Pixelmator Pro you own still does the job, you don't need to go anywhere. Look at Compositor for posters, covers and touch-ups on a recent Mac. Look at PhotoCraft if you trade Photoshop files or also work on Windows or Linux. **Neither one opens Pixelmator Pro's own files**, so keep a PSD copy of anything you may want to edit later.",
   original: {
     intro:
-      "Pixelmator Pro is Apple's photo and graphics editor for the Mac, and many people pick it to replace Photoshop without a subscription.",
+      "Pixelmator Pro is Apple's photo and graphics editor for the Mac, and you can still buy it without a subscription.",
     unique:
       "Photo editing, vector drawing, ready-made templates and light video work all live in one Mac app. **Few editors at this price cover so much.**",
-    good: "People say it's quick to pick up for everyday work. Apple's guide covers tools for cutting out a background, enlarging a small photo and removing an object, though a large object still needed cleanup when we tried it in the subscription version. **For many people who edit now and then, it has replaced Photoshop altogether.**",
-    bad: "**Paying once no longer gets you everything.** The $49.99 Mac app is separate from the one in Apple Creator Studio, which costs $12.99 a month or $129 a year. Warp, the newest AI image tools and the iPad app come only with the subscription. People also say the tools hide behind small icons without labels.",
+    good: "Apple's guide covers tools for cutting out a background, enlarging a small photo and removing an object, though a large object still needed cleanup when we tried it in the subscription version. **One person happily moved to it from Photoshop and Illustrator.**",
+    bad: "**Paying once no longer gets you everything.** The $49.99 Mac app is separate from the one in Apple Creator Studio, which costs $12.99 a month or $129 a year. Warp, the newest AI image tools and the iPad app come only with the subscription. One person also wishes its column of small icons had more labels.",
     slides: [
       {
         src: "/store-preview/guides/pixelmator/layers-pixelmator-5.webp",
@@ -57,29 +57,29 @@ export const pixelmatorAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Pixelmator Pro looks like it came with your Mac. You pick a tool from a strip of icons and its settings open beside the picture. People often say it's quick to learn.",
+        "Pixelmator Pro looks like it came with your Mac. You pick a tool from a strip of icons and its settings open beside the picture.",
       good: [
         "**It has tools for the fiddly jobs.** On our photo of an owl, Remove Background in the subscription version kept most of the fine feathers. The subscription version also came closest of the three apps at removing a bus from a photo, though the result still needed cleanup. Apple's guide covers enlarging a small photo too.",
         "**One app covers a lot.** Apple lists photo fixes, logo drawing, poster templates and short clips, all in the same program.",
-        "**You can still pay once.** The $49.99 Mac app has no monthly fee, which is why many people picked it over Photoshop.",
+        "**You can still pay once.** The $49.99 Mac app has no monthly fee.",
       ],
       bad: [
         "**The newest tools cost extra.** Warp, Generate Fill and the iPad app come only with Apple Creator Studio, at $12.99 a month or $129 a year.",
-        "**Tools can be hard to find.** They sit in a column of small icons with no names, and it's a common complaint.",
+        "**Tools can be hard to find.** They sit in a column of small icons, and one person wishes they had more labels.",
         "**It stays with Apple.** There's no Windows version, so a shared project can leave a coworker out.",
       ],
       quotes: [
-        {
-          kind: "good",
-          text: "I used Photoshop for years, then transitioned to this, and oh my goodness, it’s snappy, lightweight and super pretty.",
-          source: "Mac App Store, 2026",
-          url: "https://apps.apple.com/gb/app/id1289583905?see-all=reviews",
-        },
         {
           kind: "bad",
           text: "But I do wish their UI had more labeling, especially in the right-hand menu, which is just a giant column of icons.",
           source: "Hacker News, 2023",
           url: "https://news.ycombinator.com/item?id=35993214",
+        },
+        {
+          kind: "good",
+          text: "Another happy Pixelmator user, migrated across from Photoshop and Illustrator.",
+          source: "Hacker News, 2024",
+          url: "https://news.ycombinator.com/item?id=40594669",
         },
       ],
       questions: [
