@@ -3058,6 +3058,22 @@
       }
     },
     {
+      "id": "excalidraw-run-diagram",
+      "app": "excalidraw",
+      "title": "Run diagram",
+      "summary": "Send a pulse through connected shapes to see where a request goes.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/excalidraw/excalidraw-run-diagram",
+      "status": "source",
+      "source": {
+        "id": "excalidraw-run-diagram",
+        "version": 1,
+        "base": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+        "manifest": "eff047cd788d553857f7a3fb59044d5388b5f5c8e9a75f61337d8532e303c277",
+        "patch": "f13c89bc38e74c0661ab767346ce90623e0455137ba42056125a67420fc512e7",
+        "identity": "f13c89bc38e74c0661ab767346ce90623e0455137ba42056125a67420fc512e7"
+      }
+    },
+    {
       "id": "figcraft-explode-layers",
       "app": "figcraft",
       "title": "Explode layers",

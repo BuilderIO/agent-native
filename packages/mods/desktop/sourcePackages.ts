@@ -15,6 +15,7 @@ import excalidrawExportGrid from "../../../mods/excalidraw/excalidraw-export-gri
 import excalidrawHighlightWords from "../../../mods/excalidraw/excalidraw-highlight-words/mod.json" with { type: "json" };
 import excalidrawInsertEquation from "../../../mods/excalidraw/excalidraw-insert-equation/mod.json" with { type: "json" };
 import excalidrawPasteTable from "../../../mods/excalidraw/excalidraw-paste-table/mod.json" with { type: "json" };
+import excalidrawRunDiagram from "../../../mods/excalidraw/excalidraw-run-diagram/mod.json" with { type: "json" };
 import excalidrawSelectBranch from "../../../mods/excalidraw/excalidraw-select-branch/mod.json" with { type: "json" };
 import excalidrawSlides from "../../../mods/excalidraw/excalidraw-slides/mod.json" with { type: "json" };
 import excalidrawTidyDiagram from "../../../mods/excalidraw/excalidraw-tidy-diagram/mod.json" with { type: "json" };
@@ -655,6 +656,10 @@ export const sourcePackages = {
     previousPatchIds: [
       "b809c326e8b0b632cb34bc8686fee14eef3cd514cdf3dc6f773e917cc4ec6647",
     ],
+  },
+  "excalidraw-run-diagram": {
+    manifest: excalidrawRunDiagram,
+    patchId: "f13c89bc38e74c0661ab767346ce90623e0455137ba42056125a67420fc512e7",
   },
   "excalidraw-select-branch": {
     manifest: excalidrawSelectBranch,

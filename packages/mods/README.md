@@ -72,6 +72,8 @@ npx an-mod add excalidraw-paste-table
 npx an-mod open excalidraw
 ```
 
+[Run diagram](../../mods/excalidraw/excalidraw-run-diagram/README.md) traces a path through connected shapes. Run `npx an-mod excalidraw excalidraw-run-diagram`, select a shape and press Play.
+
 On macOS, add `--dock` to the install command for a launcher. It creates `~/Applications/Excalidraw Custom.app`. Drag the bundle to the Dock to keep it there. Manage it with `shortcut add excalidraw` and `shortcut remove excalidraw`. The CLI leaves Dock preferences alone.
 
 Install accepts a catalog slug or `owner/repo@ref`. It checks out a pinned commit in `~/.agent-native/apps/<slug>`. Use `--dir <apps-home>` or `AGENT_NATIVE_APPS_DIR` to change the parent directory. The pinned Excalidraw revision requires Node 22.x and Yarn Classic 1.22.22. On macOS and Linux (arm64/x64), install and open reuse a compatible pair on PATH or use npm to cache a pinned pair just for the app. If unavailable, put both on PATH for those commands only. Use `an-mod open` so the same selection applies to modded checkouts. Use `--no-setup` to skip its dependency install. Other projects report the inferred setup and launch commands. Review the repository before running its scripts. Open starts the project's start or dev script, using a detached worktree for a published result. A started process still needs a functional check.
