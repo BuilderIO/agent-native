@@ -9,53 +9,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
   original: {
     intro:
       "Lucidchart is a web app for polished diagrams of almost every kind, built for teams.",
-    slides: [
-      {
-        src: "/store-preview/guides/lucidchart-alternatives/swimlane-lucidchart.webp",
-        alt: "An order-picking flowchart in Lucidchart, with a lane each for the supervisor, picker and shipper",
-        caption:
-          "Lucidchart keeps each team’s steps in its own lane. Lucidchart’s own illustration.",
-        source: "https://lucid.co/diagram/flowchart",
-        width: 1440,
-        height: 1080,
-      },
-      {
-        src: "/store-preview/guides/lucidchart-alternatives/shapes-lucidchart.webp",
-        alt: "Lucidchart’s shape library open beside a flowchart with lanes",
-        caption:
-          "Lucidchart’s shapes wait in a library beside the page. Lucidchart’s own illustration.",
-        source: "https://lucid.co/diagram/flowchart",
-        width: 1440,
-        height: 1080,
-      },
-      {
-        src: "/store-preview/guides/lucidchart-alternatives/database-lucidchart.webp",
-        alt: "Linked database tables in Lucidchart beside its library of shapes, with two people’s cursors",
-        caption:
-          "Lucidchart draws database tables from the same shape library. Lucidchart’s own illustration.",
-        source: "https://lucid.co/diagram/erd",
-        width: 1440,
-        height: 1080,
-      },
-      {
-        src: "/store-preview/guides/lucidchart-alternatives/ai-lucidchart.webp",
-        alt: "A customer support flowchart in Lucidchart beside the request that made it",
-        caption:
-          "Lucidchart’s AI turns a request into a flowchart. Lucidchart’s own illustration.",
-        source: "https://lucid.co/platform/intelligent-diagramming",
-        width: 1360,
-        height: 1020,
-      },
-      {
-        src: "/store-preview/guides/lucidchart-alternatives/import-lucidchart.webp",
-        alt: "Lucidchart’s window for importing a spreadsheet",
-        caption:
-          "Lucidchart can build a diagram from a spreadsheet. Lucidchart’s own illustration.",
-        source: "https://lucid.co/platform/intelligent-diagramming",
-        width: 1360,
-        height: 1020,
-      },
-    ],
+    slides: [],
     review: {
       intro:
         "Lucidchart feels like office software for diagrams. You drag neat shapes from a library beside the page, and the lines between them stay connected as you move things around. **It’s made for work you’d show a customer or a manager.**",

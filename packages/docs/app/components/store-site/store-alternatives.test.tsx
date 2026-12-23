@@ -840,8 +840,8 @@ it.each(["tinypng", "lucidchart", "outlook"])(
       html.matchAll(/<[i]mg\s[^>]*loading="eager"[^>]*>/g),
       (match) => match[0],
     );
-    // oracle-change: The checked Lucidchart guide compares four products, and the checked TinyPNG and Outlook guides open with both app windows.
-    const count = { tinypng: 2, lucidchart: 4, outlook: 2 }[slug];
+    // oracle-change: Only the three alternatives have cleared screenshots on the Lucidchart guide.
+    const count = { tinypng: 2, lucidchart: 3, outlook: 2 }[slug];
     expect(screenshots).toHaveLength(count ?? 0);
     for (const screenshot of screenshots) {
       const alt = screenshot.match(/alt="([^"]+)"/)?.[1];

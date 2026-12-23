@@ -129,13 +129,6 @@ export const mermaid: AppGuide = {
               height: 1800,
             },
             {
-              label: "Lucidchart’s own illustration",
-              src: "/store-preview/guides/mermaid-review/swimlane-lucidchart.webp",
-              alt: "An order-picking flowchart in Lucidchart, with each team’s steps in its own lane",
-              width: 1440,
-              height: 1080,
-            },
-            {
               label: "The same Mermaid text, opened in Excalidraw",
               src: "/store-preview/guides/mermaid-review/lanes-excalidraw.webp",
               alt: "The same plan in Excalidraw after its Mermaid text was pasted in, with its three lanes and hand-drawn lines",
@@ -152,14 +145,6 @@ export const mermaid: AppGuide = {
             "**Falls short:** You can’t drag the one box that’s in the way, though you can type a row and column for it in an ordinary flowchart. To finish by hand, paste the text into Excalidraw. If it has lanes, change the first word to “swimlane-beta” first.",
           ],
         },
-      ],
-      credit: [
-        "Sources: ",
-        {
-          text: "Lucidchart picture from its maker",
-          href: "https://lucid.co/diagram/flowchart",
-        },
-        ".",
       ],
     },
     {
@@ -181,13 +166,6 @@ export const mermaid: AppGuide = {
               width: 2880,
               height: 1800,
             },
-            {
-              label: "Lucidchart’s own illustration",
-              src: "/store-preview/guides/mermaid-review/database-lucidchart.webp",
-              alt: "Linked database tables in Lucidchart beside its library of shapes",
-              width: 1440,
-              height: 1080,
-            },
           ],
         },
         {
@@ -204,8 +182,8 @@ export const mermaid: AppGuide = {
       credit: [
         "Sources: ",
         {
-          text: "Lucidchart picture from its maker",
-          href: "https://lucid.co/diagram/erd",
+          text: "Lucidchart’s guide to database diagrams",
+          href: "https://help.lucid.co/hc/en-us/articles/16471565238292-Create-an-Entity-Relationship-Diagram-in-Lucidchart",
         },
         ", ",
         {
