@@ -53,7 +53,7 @@ export const SIGNUPS = {
   chartType: "line",
   width: 2,
   sql: "SELECT week, signups FROM t WHERE r = '{{timeRange}}'",
-  config: { xKey: "week", yKey: "signups", colors: ["#0284C7"] },
+  config: { xKey: "week", yKey: "signups" },
 };
 
 export function dashboard(
@@ -91,7 +91,7 @@ export const CTX = {
 };
 
 beforeEach(() => {
-  process.env.DASHBOARD_REPORT_BASE_URL = "https://analytics.example.test";
+  vi.stubEnv("DASHBOARD_REPORT_BASE_URL", "https://analytics.example.test");
   mocks.getDashboard.mockReset();
   mocks.getDashboard.mockResolvedValue(dashboard());
   mocks.loadBuiltin.mockReset();

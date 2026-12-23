@@ -44,7 +44,7 @@ describe("captureDashboardPanel", () => {
       },
       filters: { timeRange: "90d" },
       filterSummary: "Range: Last 90 days",
-      chart: { xKey: "week", yKey: "signups", colors: ["#0284C7"] },
+      chart: { xKey: "week", yKey: "signups" },
       columns: ["week", "signups"],
       truncated: false,
       capturedAt: "2026-11-07T17:00:00.000Z",
