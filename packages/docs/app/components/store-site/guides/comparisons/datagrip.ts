@@ -144,7 +144,7 @@ export const datagrip: GuideData = {
         id: "less-common-databases",
         name: "Firebird and Teradata",
         values: ["partial", "verified"],
-        note: "DataGrip connects to both with basic support, and people have asked for more for years. Free DBeaver lists both.",
+        note: "DataGrip connects to both with basic support. Free DBeaver lists both.",
         sources: [
           "https://www.jetbrains.com/help/datagrip/other-databases.html",
           "https://github.com/dbeaver/dbeaver#readme",
@@ -274,7 +274,7 @@ export const datagrip: GuideData = {
         id: "postgres-debugger",
         name: "Step through PostgreSQL functions",
         values: ["missing", "partial"],
-        note: "It’s one of DataGrip’s most wanted additions. Free DBeaver needs an extension, and your server needs one too.",
+        note: "There’s a request for this in DataGrip. Free DBeaver needs an extension, and your server needs one too.",
         sources: [
           "https://youtrack.jetbrains.com/issue/DBE-4377",
           "https://github.com/dbeaver/dbeaver/wiki/PGDebugger",
