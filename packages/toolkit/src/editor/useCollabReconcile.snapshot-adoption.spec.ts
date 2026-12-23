@@ -1605,6 +1605,30 @@ describe("useCollabReconcile — adopted text reaches the host", () => {
   const PEER = `${BASELINE}\n\nPeer paragraph.`;
   const BOTH = `${OUTSIDE}\n\nPeer paragraph.`;
 
+  it("reports the adopted body once when its adoption settles", async () => {
+    vi.useFakeTimers();
+    const tabs = makeTabs(1, { visible: true, adoption: "server" });
+    const reported: string[] = [];
+    tabs.setOptions({
+      onRemoteSnapshotChange: (markdown) => reported.push(markdown),
+    });
+    try {
+      tabs.render(FIRST);
+      await act(async () => vi.advanceTimersByTimeAsync(30));
+      tabs.saveRevision(SECOND.revision);
+      tabs.render(SECOND);
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+      tabs.holdAnswersFor(0);
+      await act(async () => tabs.settleAdoptionsUnrelayed());
+      await act(async () => tabs.deliverHeldAnswers());
+      await act(async () => vi.advanceTimersByTimeAsync(8000));
+
+      expect(reported).toEqual([OUTSIDE]);
+    } finally {
+      tabs.dispose();
+    }
+  });
+
   it.each([
     ["nothing is typed here", "", BOTH],
     ["this tab types while the adoption is out", "Typed ", `Typed ${BOTH}`],
