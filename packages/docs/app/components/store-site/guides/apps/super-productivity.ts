@@ -14,7 +14,6 @@ export const superProductivity: AppGuide = {
   reason:
     "Super Productivity suits people who overfill their days. **Give each task a time estimate and the planner adds them up.**",
   slides: [],
-  originalLead: "/store-preview/guides/todoist/official-todoist.webp",
   verdict: {
     intro:
       "Super Productivity plans your day in hours as well as tasks. You guess how long each job will take, time it as you work and see whether the plan fits. It’s free, but it asks more of you than Todoist does.",

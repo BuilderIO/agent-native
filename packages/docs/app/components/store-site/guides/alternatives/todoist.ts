@@ -9,14 +9,7 @@ export const todoistAlternatives: AlternativesGuide = {
   original: {
     intro:
       "Todoist is a to-do list that turns a typed sentence into a task with a date.",
-    slides: [
-      {
-        src: "/store-preview/guides/todoist/official-todoist.webp",
-        alt: "Todoist’s Today view with tasks from three projects in one list",
-        caption: "Todoist, the Today view. This is the maker’s own picture.",
-        source: "https://www.todoist.com/brand-assets/todoist-screenshots.zip",
-      },
-    ],
+    slides: [],
     review: {
       intro:
         "Todoist is a plain list that you type sentences into. Write “water the plants every Friday” and you get a repeating task with the date already set. Its Today view then gathers what’s due from all your projects, so you can ignore everything else until tomorrow.",

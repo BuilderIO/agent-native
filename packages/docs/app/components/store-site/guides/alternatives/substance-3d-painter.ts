@@ -16,7 +16,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/substance-3d-painter/paint-machine-painter.webp",
         alt: "A green painting machine with jars of color in Substance 3D Painter, with materials on the left and layers on the right",
         caption:
-          "A painted machine in Substance 3D Painter, with its materials and layers. Adobe’s own picture.",
+          "A painted machine in Substance 3D Painter, with its materials and layers.",
         source:
           "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/home",
         width: 1300,
@@ -158,7 +158,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/substance-3d-painter/dragon-ship-armorpaint.webp",
           alt: "A carved dragon ship holding paintbrushes in ArmorPaint, with layers and materials on the right",
           caption:
-            "A brush holder shaped like a dragon ship in ArmorPaint, with its layers and materials. The maker’s own picture.",
+            "A brush holder shaped like a dragon ship in ArmorPaint, with its layers and materials.",
           source: "https://armorpaint.org/",
           width: 1920,
           height: 1080,
@@ -166,8 +166,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/substance-3d-painter/pilot-suit-armorpaint.webp",
           alt: "A blue pilot suit in ArmorPaint beside the connected blocks that make up its fabric",
-          caption:
-            "A fabric in ArmorPaint, with the images that make it up. The maker’s own picture.",
+          caption: "A fabric in ArmorPaint, with the images that make it up.",
           source: "https://armorpaint.org/",
           width: 1586,
           height: 900,

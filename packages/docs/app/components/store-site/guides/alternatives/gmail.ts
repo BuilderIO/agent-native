@@ -13,8 +13,7 @@ export const gmailAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",
         alt: "Google’s illustration of the Gmail compose window with a message being written",
-        caption:
-          "Writing a message in Gmail. This is Google’s own illustration, not a screenshot.",
+        caption: "Writing a message in Gmail.",
         source: "https://workspace.google.com/products/gmail/",
       },
     ],

@@ -998,7 +998,7 @@ const frFR = {
     terms: "Conditions",
   },
   feedback: {
-    label: "Retour",
+    label: "Donner mon avis",
     placeholder: "Dites-nous comment améliorer cette documentation.",
   },
   demoVideo: {

@@ -15,34 +15,32 @@ export const cadcraft: AppGuide = {
     "CADCraft’s web app is an option for a 2D plan that won’t go back to AutoCAD, if you can get a DXF. **Keep AutoCAD if a client needs an editable drawing back.**",
   verdict: {
     intro:
-      "The Store installs CADCraft’s web edition. Its drawing tools sit on the left, with a command line below the plan and the Properties panel on the right.",
+      "Agent-Native installs CADCraft’s web edition. Its drawing tools sit on the left, with a command line below the plan and the Properties panel on the right.",
     good: [
       "**Keep holes clear when you shade a part.** The hatch on our panel left the holes clear. We could still change its scale after reopening the DXF in the web app. A monochrome plot turned the cyan hatch black in a one-page A4 PDF.",
       "**Line up walls precisely.** CADCraft lists tools that snap to the end or midpoint of a line and to the intersection of two lines.",
       "**Show a drawing at scale.** CADCraft’s guide describes how to set the scale of a view on a sheet while keeping the drawing at full size.",
     ],
     bad: [
-      "**The Store’s web app can’t open DWG files or attach linked drawings.** It rejected a DWG we tried to attach and opened a DXF in a separate tab. Neither drawing listed a link. CADCraft says its desktop app can open DWGs and link drawings, but saving a DWG can drop objects.",
+      "**The Agent-Native version can’t open DWG files or attach linked drawings.** It rejected a DWG we tried to attach and opened a DXF in a separate tab. Neither drawing listed a link. CADCraft says its desktop app can open DWGs and link drawings, but saving a DWG can drop objects.",
       "**Save before closing the tab.** CADCraft’s notes say the browser edition has no autosave.",
       "**Check your office tools first.** CADCraft’s notes list gaps in Visual LISP and say it can’t import AutoCAD’s binary plot styles.",
     ],
   },
   window: {
-    src: "/store-preview/apps/cadcraft.webp",
-    width: 1600,
-    height: 1000,
-    alt: "An apartment floor plan in CADCraft, with a room schedule and the Properties panel on the right",
+    src: "/store-preview/guides/cadcraft/twin-vent.png",
+    width: 1440,
+    height: 900,
+    alt: "Our sample plate in CADCraft with the left circle selected and its radius of 49 shown on the right",
   },
   slides: [
     {
-      src: "/store-preview/apps/cadcraft.webp",
-      alt: "An apartment floor plan in CADCraft, with a room schedule and the Properties panel on the right",
+      src: "/store-preview/guides/cadcraft/twin-vent.png",
+      width: 1440,
+      height: 900,
+      alt: "Our sample plate in CADCraft with the left circle selected and its radius of 49 shown on the right",
       caption:
-        "The plan shows the rooms and their measurements. The table lists each room’s area.",
-      credit: {
-        text: "Image from CADCraft 0.21.0",
-        href: "https://raw.githubusercontent.com/storytold/cadcraft/v0.21.0/docs/images/ui-apartment.png",
-      },
+        "We drew this plate with two vents for CADCraft 0.21.0 on the web. Select a circle to see its center and radius in Properties.",
     },
   ],
   headline: "Which DXF version should I ask for?",
@@ -64,7 +62,7 @@ export const cadcraft: AppGuide = {
   takeaway:
     "**Consider CADCraft for personal 2D plans that don’t need to go back to AutoCAD.** Ask for DXF files if you start from someone else’s drawing. Save often and keep a backup.\n\n**Keep AutoCAD for client DWGs, 3D modeling or multi-drawing sheet sets.** Keep it too if a routine you depend on needs Visual LISP.",
   feedback:
-    "We used CADCraft web 0.21.0 to fill the Jubilee back panel by Joshua Vasquez (CC BY 4.0), print a monochrome PDF and edit the hatch after reopening the DXF. We also tried attaching a DWG and a DXF as references. Other features come from CADCraft’s documentation and public code. For DWG, hatches, plot styles, 3D modeling, sheet layouts and DXF, we read the sources for the Store’s web version, 0.21.0. We also used 0.22.1 documentation and code, including the desktop app for DWG, CSV links and linked drawings. The apartment picture comes from CADCraft’s own guide. We used Autodesk’s documentation for AutoCAD.\n\nFor compatibility, we used CADCraft web 0.21.0 and 20 public drawings. A drawing had to look right in CADCraft and again in AutoCAD, with the same page tabs and units. We counted only copies that kept our edit without any other changes. Unused entries that an app adds or drops, such as an empty layer or a spare line type, count as a change. CADCraft added an empty layer to 17 copies. In another, two lines under the drill notes were cut short. It couldn’t open the two DWGs, and none of the 20 passed. AutoCAD couldn’t open one of the copies CADCraft saved. In 14, the drawing itself looked right in both apps. The 20 drawings are public files showing machine parts, panels and building components, published by seven companies and open hardware projects. Most show a single part, and eight have fewer than 20 shapes. They don’t show how an app handles a full set of construction sheets. AutoCAD sets the standard for its own files, so we didn't measure its A for compatibility.\n\nEach feature counts equally, with half credit for partial support. Last updated December 2026.",
+    "We used CADCraft web 0.21.0 to fill the Jubilee back panel by Joshua Vasquez (CC BY 4.0), print a monochrome PDF and edit the hatch after reopening the DXF. We also tried attaching a DWG and a DXF as references. Other features come from CADCraft’s documentation and public code. For DWG, hatches, plot styles, 3D modeling, sheet layouts and DXF, we read the sources for the Agent-Native version, 0.21.0. We also used 0.22.1 documentation and code, including the desktop app for DWG, CSV links and linked drawings. We used Autodesk’s documentation for AutoCAD.\n\nFor compatibility, we used CADCraft web 0.21.0 and 20 public drawings. A drawing had to look right in CADCraft and again in AutoCAD, with the same page tabs and units. We counted only copies that kept our edit without any other changes. Unused entries that an app adds or drops, such as an empty layer or a spare line type, count as a change. CADCraft added an empty layer to 17 copies. In another, two lines under the drill notes were cut short. It couldn’t open the two DWGs, and none of the 20 passed. AutoCAD couldn’t open one of the copies CADCraft saved. In 14, the drawing itself looked right in both apps. The 20 drawings are public files showing machine parts, panels and building components, published by seven companies and open hardware projects. Most show a single part, and eight have fewer than 20 shapes. They don’t show how an app handles a full set of construction sheets. AutoCAD sets the standard for its own files, so we didn’t measure its A for compatibility.\n\nEach feature counts equally, with half credit for partial support. Last updated December 2026.",
   original: "autocad",
   studies: {},
   notes: {

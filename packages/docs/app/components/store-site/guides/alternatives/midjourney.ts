@@ -13,19 +13,6 @@ export const midjourneyAlternatives: AlternativesGuide = {
     bad: "**Getting one exact detail right can take several tries.** A reference picture gives Midjourney inspiration. We haven’t tested how closely it follows one.",
     slides: [
       {
-        src: "/store-preview/guides/midjourney/garden-town-midjourney.webp",
-        alt: "Finished Midjourney image of a riverside town with glass domes and hanging gardens",
-        caption:
-          "Dennis Sylvester Hurd shared this finished Midjourney image. Look at the gardens spilling over the balconies along the river.",
-        credit: {
-          text: "Dennis Sylvester Hurd, CC0",
-          href: "https://commons.wikimedia.org/wiki/File:%27The_Neighbourhood%27_scifi_burough_by_AI.jpg",
-          license: "https://creativecommons.org/publicdomain/zero/1.0/",
-        },
-        width: 2048,
-        height: 1024,
-      },
-      {
         src: "/store-preview/guides/midjourney/castle-midjourney.webp",
         alt: "Finished Midjourney image of a castle on a wooded hill at sunset",
         caption:
@@ -37,6 +24,19 @@ export const midjourneyAlternatives: AlternativesGuide = {
         },
         width: 1728,
         height: 864,
+      },
+      {
+        src: "/store-preview/guides/midjourney/garden-town-midjourney.webp",
+        alt: "Finished Midjourney image of a riverside town with glass domes and hanging gardens",
+        caption:
+          "Dennis Sylvester Hurd shared this finished Midjourney image. Look at the gardens spilling over the balconies along the river.",
+        credit: {
+          text: "Dennis Sylvester Hurd, CC0",
+          href: "https://commons.wikimedia.org/wiki/File:%27The_Neighbourhood%27_scifi_burough_by_AI.jpg",
+          license: "https://creativecommons.org/publicdomain/zero/1.0/",
+        },
+        width: 2048,
+        height: 1024,
       },
       {
         src: "/store-preview/guides/midjourney/bear-midjourney.webp",

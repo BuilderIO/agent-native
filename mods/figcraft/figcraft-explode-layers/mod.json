@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "figcraft-explode-layers",
+  "app": "figcraft",
+  "title": "Explode layers",
+  "description": "Tilt the current frame in 3D on the canvas and spread its layers with soft shadows to inspect and select buried layers without changing the document.",
+  "summary": "Pull the current frame's layers apart in 3D on the canvas.",
+  "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Press Shift+3 or choose View > Explode layers to tilt the active frame back in 3D on the real canvas and separate its layers with soft shadows, orbit by dragging, adjust spread by scrolling or dragging the Spread slider, hover for layer names, and click any buried layer to select it and return flat without modifying the document or undo history."
+  }
+}

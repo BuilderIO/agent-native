@@ -96,7 +96,7 @@ export const vectorcraft: AppGuide = {
     "Early users like how close VectorCraft feels to Illustrator. On its public bug list, people report crashes and pen strokes that don’t register.",
   method: [
     [
-      "Illustrator sets the standard for its own files, so we didn't measure its A for compatibility.",
+      "Illustrator sets the standard for its own files, so we didn’t measure its A for compatibility.",
     ],
     [
       "We tried Image Trace and Expand in the web edition of VectorCraft 0.25.3. In an SVG, we moved one point with Direct Selection and the adjoining curve moved with it. In Separations Preview, we could view just the cyan ink in shades of gray. We didn’t print the drawing. Our information about .ai support comes from the makers’ documentation. We haven’t tested gradient mesh or several artboards in one file.",

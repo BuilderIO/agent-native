@@ -1,6 +1,7 @@
 Mod workflow screenshots
 
-The images show the apps listed below with optional Agent-Native mods.
+Most images are captures of the apps listed below with optional Agent-Native mods.
+Images listed as illustrations are drawings with made-up content, not screenshots.
 Product names and marks identify the software shown. No endorsement is implied.
 The app license notices are in ../apps/CREDITS.txt.
 
@@ -68,6 +69,24 @@ opencode-diff-bookmarks.webp
 
 mailspring-smart-followups.webp
   Illustration of Follow-up nudges with made-up mail, not a screenshot of Mailspring.
+
+mailspring-split-inbox.webp
+  Illustration of Split inbox with made-up mail, not a screenshot of Mailspring.
+
+openpencil-preview-breakpoints.webp
+  Illustration of Preview breakpoints with a made-up page, not a screenshot of OpenPencil.
+
+posthog-pin-baseline.webp
+  Illustration of Pin baseline with made-up numbers, not a screenshot of PostHog.
+
+posthog-rotate-dashboards.webp
+  Illustration of Rotate dashboards with made-up numbers, not a screenshot of PostHog.
+
+appflowy-export-markdown.webp
+  Illustration of Export Markdown with a made-up page, not a screenshot of AppFlowy.
+
+zen-agent-split-view.webp
+  Illustration of Agent Split View with a made-up page and chat, not a screenshot of Zen Browser or Agent-Native.
 
 mailspring-check-recipients.webp
   Captured in Mailspring with Check recipients and fictional mail.

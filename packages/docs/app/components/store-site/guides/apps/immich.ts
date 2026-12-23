@@ -80,13 +80,6 @@ export const immich: AppGuide = {
           ],
         },
       ],
-      credit: [
-        "Picture: ",
-        {
-          text: "Immich",
-          href: "https://immich.app/",
-        },
-      ],
     },
     {
       kind: "story",
@@ -108,13 +101,6 @@ export const immich: AppGuide = {
               height: 1430,
             },
           ],
-        },
-      ],
-      credit: [
-        "Picture: ",
-        {
-          text: "Immich",
-          href: "https://immich.app/",
         },
       ],
     },

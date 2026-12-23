@@ -2246,6 +2246,18 @@ https://raw.githubusercontent.com/marktext/marktext/develop/LICENSE
   /store-preview/guides/typora/table-marktext.webp
   Source file: https://raw.githubusercontent.com/marktext/marktext/develop/docs/assets/marktext.png
 
+VectorCraft
+Copyright (c) 2026 ArtCraft Team and the VectorCraft contributors
+MIT License
+https://raw.githubusercontent.com/storytold/vectorcraft/v0.25.3/LICENSE-MIT
+https://github.com/storytold/vectorcraft/blob/v0.25.3/ASSETS.md
+  /store-preview/apps/vectorcraft.webp
+  Source file: https://raw.githubusercontent.com/storytold/vectorcraft/v0.25.3/docs/images/shot-1-neon.png
+  Artwork: examples/neon-drive.vectorcraft
+  /store-preview/apps/vectorcraft-2.webp
+  Source file: https://raw.githubusercontent.com/storytold/vectorcraft/v0.25.3/docs/images/shot-2-ribbons.png
+  Artwork: examples/ribbons.vectorcraft
+
 TextureCraft
 Copyright (c) 2026 ArtCraft Team and the TextureCraft contributors
 Copyright (c) 2026 ArtCraft Team and the PhotoCraft contributors (adapted Linux pen and display probing code)
@@ -2272,14 +2284,47 @@ https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/LICENSE-MIT
   /store-preview/guides/outlook-alternatives/mailcraft-inbox.webp
   Source file: https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/docs/images/mail-light.png
 
+CADCraft
+  /store-preview/guides/cadcraft/twin-vent.png
+  Our screenshot of our own sample drawing in CADCraft 0.21.0 for the web.
+
+DesignCraft
+  /store-preview/guides/designcraft/coastal-light.png
+  Our screenshot of our own sample spread in DesignCraft 0.22.0 for the web.
+  Photo: Point Montara Lighthouse in California, Carol M. Highsmith (photographer).
+  Photographs in the Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
+  https://www.loc.gov/item/2011630359/
+  No known restrictions on publication. Cropped to fit the left page.
+
+Apple Notes
+  /store-preview/guides/apple-notes/notes-checklist-photo.png
+  /store-preview/guides/apple-notes/notes-tags-photo.png
+  Our screenshots of our own example notes in Apple Notes 4.13 for Mac.
+  Photo: Point Arena Lighthouse in California, Carol M. Highsmith (photographer).
+  Photographs in the Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
+  https://www.loc.gov/item/2013632217/
+  No known restrictions on publication.
+
+Pixelmator Pro
+  /store-preview/guides/pixelmator/butterfly-pixelmator.png
+  Our screenshot of Pixelmator Pro 5.0, Apple Creator Studio edition.
+  Photo: Chlosyne lacinia, Wilfredo Rodríguez, CC0 1.0.
+  https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg
+  https://creativecommons.org/publicdomain/zero/1.0/
+
 Open Slide
 Copyright (c) 2026 Yiwei Ho
 MIT License
 https://raw.githubusercontent.com/open-slide/open-slide/main/LICENSE
   /store-preview/guides/openslide-review/agent-openslide.webp
   Source file: https://raw.githubusercontent.com/open-slide/open-slide/main/.github/assets/agent-panel.webp
-  /store-preview/guides/openslide-review/comment-openslide.webp
-  Source file: https://raw.githubusercontent.com/open-slide/open-slide/main/.github/assets/comment-mode.webp
+  /store-preview/guides/openslide-review/coast-walk-comment.png
+  Our screenshot of an original slide in the Agent-Native version of Open Slide 2.6.0.
+  Open Slide source: https://github.com/open-slide/open-slide/commit/94bd950352398dff9066ef6962dc7b26428fdf9b
+  Photo: Point Arena Lighthouse in California, Carol M. Highsmith (photographer).
+  Photographs in the Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
+  https://www.loc.gov/item/2013632217/
+  No known restrictions on publication. Cropped and tinted blue on the slide.
 
 T3 Code
 Copyright (c) 2026 T3 Tools Inc.

@@ -82,7 +82,7 @@ export const graphviz: AppGuide = {
     "We used Graphviz Online in a browser. An OmniGraffle trial required an account, so our comparison of its editing tools comes from the maker’s documentation and user reports. Graphviz Online’s user feedback isn’t graded yet. OmniGraffle’s user feedback comes from Hacker News.",
   method: [
     [
-      "OmniGraffle sets the standard for its own files, so we didn't measure its A for compatibility.",
+      "OmniGraffle sets the standard for its own files, so we didn’t measure its A for compatibility.",
     ],
   ],
   original: "omnigraffle",
@@ -193,14 +193,6 @@ export const graphviz: AppGuide = {
           ],
         },
       ],
-      credit: [
-        "OmniGraffle: ",
-        {
-          text: "Image courtesy of the Omni Group",
-          href: "https://www.omnigroup.com/omnigraffle",
-        },
-        ".",
-      ],
     },
     {
       kind: "story",
@@ -225,12 +217,7 @@ export const graphviz: AppGuide = {
         },
       ],
       credit: [
-        "OmniGraffle: ",
-        {
-          text: "Image courtesy of the Omni Group",
-          href: "https://www.omnigroup.com/omnigraffle",
-        },
-        ". Source: ",
+        "Source: ",
         {
           text: "How to pin a position in Graphviz",
           href: "https://graphviz.org/docs/attrs/pin/",

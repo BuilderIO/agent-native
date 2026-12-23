@@ -137,8 +137,8 @@ it("counts only the apps with a score at the chosen weights", () => {
     fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
       target: { value: "100" },
     });
-  // oracle-change: Ten more apps wait for their file tests, leaving 46 ranked apps apart from the 21 on hold.
-  expect(text()).toContain("Showing 12 of 46 ranked apps");
+  // oracle-change: Ten more apps wait for their file tests, leaving 47 ranked apps apart from the 20 on hold.
+  expect(text()).toContain("Showing 12 of 47 ranked apps");
   compatibility();
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
@@ -177,9 +177,9 @@ it("says how many ranked apps have a score when fewer than 12 do", () => {
   const scored = chart(view).length;
   expect(scored).toBe(3);
   expect(scored).toBeLessThan(12);
-  // oracle-change: Changing weights still uses the same 46 ranked apps.
+  // oracle-change: Changing weights still uses the same 47 ranked apps.
   expect(view.container.textContent).toContain(
-    `${scored} of 46 apps have a score with these weights.`,
+    `${scored} of 47 apps have a score with these weights.`,
   );
 });
 
@@ -205,11 +205,11 @@ it("shows only the grades that count for an app on hold", () => {
     row.testing ? { ...row, feedback: 75 } : row,
   );
   expect(rows.filter((row) => row.testing && row.feedback === 75)).toHaveLength(
-    // oracle-change: MuseScore Studio, four Excel apps, StackEdit, Zettlr, three video apps, drawDB and ten more apps are on hold because of their files.
-    21,
+    // oracle-change: MuseScore Studio, four Excel apps, Zettlr, three video apps, drawDB and ten more apps are on hold because of their files.
+    20,
   );
   const { testing } = rankApps(rows.map(guideScore));
-  // oracle-change: The same 21 apps.
+  // oracle-change: The same 20 apps.
   expect(testing.map(({ app }) => app).sort()).toEqual([
     "AFFiNE",
     "AppFlowy",
@@ -226,7 +226,6 @@ it("shows only the grades that count for an app on hold", () => {
     "MaterialCraft",
     "MuseScore Studio",
     "ONLYOFFICE Document Editor",
-    "StackEdit",
     "TextureCraft",
     "Univer Sheets",
     "WordCraft",

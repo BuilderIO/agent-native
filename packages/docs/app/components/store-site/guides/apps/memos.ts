@@ -14,7 +14,7 @@ export const memos: AppGuide = {
   reason:
     "Memos suits people who write many short notes and want them on their own machine.",
   slides: [],
-  originalLead: "/store-preview/guides/apple-notes/official-apple-notes.webp",
+  originalLead: "/store-preview/guides/apple-notes/notes-checklist-photo.png",
   verdict: {
     intro:
       "Memos is a stream of short notes. It’s free, but the full version runs on a computer or server that you look after.",
@@ -109,12 +109,12 @@ export const memos: AppGuide = {
       "We removed the Development grade for Apple Notes because Apple’s security updates date macOS releases without saying when Notes changed.",
     ],
     [
-      "For Memos we used its documentation, published code and user reports. Apart from a file import test, what we say about Apple Notes comes from ",
+      "For Memos we used its documentation, published code and user reports. We tried importing files into Apple Notes and made a sample checklist on a Mac. We also used ",
       {
         text: "Apple’s App Store description of Notes",
         href: "https://apps.apple.com/us/app/notes/id1110145109",
       },
-      " and its Mac import and export guide. The picture of Notes is Apple’s own.",
+      " and its Mac import and export guide. The pictures show our own notes in Apple Notes 4.13.",
     ],
   ],
 };

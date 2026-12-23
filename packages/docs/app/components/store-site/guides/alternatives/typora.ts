@@ -29,7 +29,7 @@ export const typoraAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/typora/official-typora.webp",
         alt: "Typora with matching files in the sidebar and the search word highlighted in the open document",
         caption:
-          "Typora, searching a folder of notes. This is the maker’s own picture.",
+          "Typora highlights the search term and lists the matching files.",
         source: "https://typora.io/presskit.zip",
       },
     ],
@@ -89,15 +89,16 @@ export const typoraAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/typora/table-marktext.webp",
           alt: "MarkText in a dark theme with a heading, a table, a block of code and a formula on one page",
           caption:
-            "MarkText, with a table and code in place. This is the maker’s own picture.",
+            "MarkText shows a table and a block of code on the same page.",
           source: "https://github.com/marktext/marktext",
         },
         {
-          src: "/store-preview/guides/typora/outline-marktext.webp",
-          alt: "MarkText in a light theme with headings, code and a quote, and an outline of the page on the left",
+          src: "/store-preview/guides/marktext/restored-marktext.webp",
+          alt: "MarkText in a dark theme with files and section headings beside a draft about tides",
           caption:
-            "MarkText, with an outline of the page beside it. This is the maker’s own picture.",
-          source: "https://github.com/marktext/marktext",
+            "MarkText 0.24.0 on Linux shows the files and the outline to the left of the page.",
+          width: 1920,
+          height: 1200,
         },
       ],
       review: {
