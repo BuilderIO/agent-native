@@ -344,8 +344,8 @@ const questions: Partial<Record<string, Question[]>> = {
   photoshop: [
     [
       "Can I send a PhotoCraft PSD back to someone using Photoshop?",
-      "**Yes, for the revisions we tried.** Photoshop could still change the glow in a photo and restore an effects group in a second design. If your client needs to replace a photo inside a Smart Object, try that separately before committing to the switch.",
-      "See the before and after",
+      "**Yes, for the revision we tried.** In PhotoCraft’s Mac app, we changed the city name on a poster and saved a PSD. Photoshop could still edit the text. If your client needs to replace a photo inside a Smart Object, try that separately before committing to the switch.",
+      "See the travel poster",
       "/apps/reviews/photocraft/#template-test",
     ],
     [
