@@ -9,7 +9,10 @@ import {
   resetAppConfigForTests,
 } from "../app-config/index.js";
 import { signInLandingLoader } from "../client/sign-in-landing.js";
-import { decodeContinuation } from "../shared/sign-in-journey.js";
+import {
+  APP_LOCAL_REDIRECT_HEADER,
+  decodeContinuation,
+} from "../shared/sign-in-journey.js";
 import { createH3SSRHandler } from "./ssr-handler.js";
 
 function createHandler(homePath?: string, authFirst = false) {
@@ -205,6 +208,7 @@ describe("landing redirects through the SSR router", () => {
       const response = await request(`/home/${query}`);
       expect(response.status).toBe(302);
       expect(response.headers.get("location")).toBe(`/home${destination}`);
+      expect(response.headers.has(APP_LOCAL_REDIRECT_HEADER)).toBe(false);
     },
   );
 
