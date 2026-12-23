@@ -2416,11 +2416,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/word": {
     "GenOffice Docs": {
-      Compatibility: {
-        sentence:
-          "We haven’t finished comparing how these documents look in GenOffice and in Word.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "GenOffice Docs first came out in August 2026, so we have fewer than six full months of releases to check.",
@@ -2428,8 +2423,8 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
-        status: "Not tested",
+          "We’ve checked how these documents look back in Word, but not yet in GenOffice itself. That could change the Overall score a lot, so we’re holding it back.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
@@ -2442,15 +2437,10 @@ export const gradeReasons: Partial<
       },
     },
     "LibreOffice Writer": {
-      Compatibility: {
-        sentence:
-          "We haven’t finished comparing how these documents look in Writer and in Word.",
-        status: "Not tested",
-      },
       Overall: {
         sentence:
-          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
-        status: "Not tested",
+          "Only 3 of 12 documents came back right in Word. Counting that would lower the Overall score a lot, so we’re holding it back.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
@@ -2478,15 +2468,10 @@ export const gradeReasons: Partial<
       },
     },
     "ONLYOFFICE Document Editor": {
-      Compatibility: {
-        sentence:
-          "We haven’t finished comparing how these documents look in ONLYOFFICE and in Word.",
-        status: "Not tested",
-      },
       Overall: {
         sentence:
-          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
-        status: "Not tested",
+          "We’ve checked how these documents look back in Word, but not yet in ONLYOFFICE itself. That could change the Overall score a lot, so we’re holding it back.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
@@ -2499,11 +2484,6 @@ export const gradeReasons: Partial<
       },
     },
     WordCraft: {
-      Compatibility: {
-        sentence:
-          "We haven’t finished comparing how these documents look in WordCraft and in Word.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "WordCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -2511,8 +2491,8 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
-        status: "Not tested",
+          "Only 4 of the 12 documents looked right both in WordCraft and back in Word. Counting that would lower the Overall score a lot, so we’re holding it back.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
@@ -3777,15 +3757,10 @@ export const gradeReasons: Partial<
       },
     },
     "ONLYOFFICE Document Editor": {
-      Compatibility: {
-        sentence:
-          "We haven’t finished comparing how these documents look in ONLYOFFICE and in Word.",
-        status: "Not tested",
-      },
       Overall: {
         sentence:
-          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
-        status: "Not tested",
+          "We’ve checked how these documents look back in Word, but not yet in ONLYOFFICE itself. That could change the Overall score a lot, so we’re holding it back.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",
@@ -4485,11 +4460,6 @@ export const gradeReasons: Partial<
       },
     },
     WordCraft: {
-      Compatibility: {
-        sentence:
-          "We haven’t finished comparing how these documents look in WordCraft and in Word.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "WordCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -4497,8 +4467,8 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We haven’t finished our file test. The Overall score will follow, because the result could change it a lot.",
-        status: "Not tested",
+          "Only 4 of the 12 documents looked right both in WordCraft and back in Word. Counting that would lower the Overall score a lot, so we’re holding it back.",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t finished timing these apps yet.",

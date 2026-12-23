@@ -52,7 +52,7 @@ export const onlyoffice: AppGuide = {
     "ONLYOFFICE’s help covers the everyday work: styles, contents lists, footnotes, tracked changes and PDFs. **Many of the extras are plugins or need something connected.** Citations come from Zotero or Mendeley plugins, grammar checks are a plugin too, and AI help uses an account or a model you connect yourself. The dictation plugin doesn’t work in the desktop app. Earlier versions of a document are kept only when it’s stored online. That’s fine if you want a light app and add what you need. It’s a nuisance if you expect it all to be there on the first day.",
   compatibility: {
     heading: "Can you send ONLYOFFICE files back to someone using Word?",
-    body: "ONLYOFFICE saves Word files, but **we haven’t finished comparing the edited copies in ONLYOFFICE and Word**. Ask someone who uses Word to check your first draft. We used a script to change a phrase in published Word files and save them in ONLYOFFICE’s desktop window. We then looked inside the saved files. The words, tables and footnotes were still there. In some picture captions, words ran together. In heavily edited documents, ONLYOFFICE split tracked changes into smaller pieces, so there may be more to accept or reject. Some hidden comments lost their links to the page, so Word may not show them. One person edits a résumé in both apps and sees no difference. If a file carries comments you can’t lose, keep a copy of the original.",
+    body: "ONLYOFFICE saves Word files, but **the layout can change on the way back to Word**. In one of our documents, words were newly hyphenated throughout the text. Ask someone who uses Word to check your first draft. We used a script to change a phrase in published Word files and save them in ONLYOFFICE’s desktop window. We then looked inside the saved files. The words, tables and footnotes were still there. In some picture captions, words ran together. In heavily edited documents, ONLYOFFICE split tracked changes into smaller pieces, so there may be more to accept or reject. Some hidden comments lost their links to the page, so Word may not show them. One person edits a résumé in both apps and sees no difference. If a file carries comments you can’t lose, keep a copy of the original.",
     evidence: {
       label: "How ONLYOFFICE handles tracked changes",
       href: "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/review",
@@ -66,6 +66,12 @@ export const onlyoffice: AppGuide = {
   method: [
     [
       "Word sets the standard for its own files, so we didn't measure its A for compatibility.",
+    ],
+    [
+      "We took 20 Word documents published on GOV.UK, the UK government’s website. A script made one small edit in each document and saved it. We used ONLYOFFICE 10.0.0’s own window. We opened the saved copies in Microsoft Word and compared their pages with the originals. Only 12 of the documents count, because the other eight use fonts that weren’t on both of our test Macs.",
+    ],
+    [
+      "The count shows whether a document came back right in Word, not whether it looked right in the app. AI models compared the pages without knowing which app had saved them. After our first count, we added a check. In the eight documents where the edit itself could have moved something, we made the same edit in Word and compared again. A change that Word makes too doesn’t count against an app. We set that rule before we saw the new results. One AI model, Claude Opus 5.6, did this second comparison. It added one document to ONLYOFFICE’s count. We haven’t checked how the originals look in ONLYOFFICE itself.",
     ],
     [
       "We couldn’t verify a full year of dated releases for Word, so we removed its Development grade.",
