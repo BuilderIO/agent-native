@@ -20,6 +20,7 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
+import { pathToFileURL } from "node:url";
 
 import { liveComponentCommand, shortcut } from "../src/apps.ts";
 import { catalogData, listing } from "../src/catalog.ts";
@@ -1601,6 +1602,42 @@ test("Desktop source and project discovery follows the saved edition without exe
   assert.equal(call(["list", "--apps"]).warnings.length, 1);
 });
 
+test("both commands explain the Node requirement before loading the CLI", () => {
+  for (const entry of [cli, resolve("../an-mod/cli.js")]) {
+    for (const version of ["18.19.0", "22.17.1", "22.18.0"]) {
+      const preload = `
+        import { registerHooks } from "node:module";
+        Object.defineProperty(process.versions, "node", { value: "${version}" });
+        registerHooks({
+          resolve(id, context, next) {
+            if (id === "./index.ts" && "${version}" !== "22.18.0") throw Error("Loaded CLI too early");
+            return next(id === "@agent-native/mod/cli" ? ${JSON.stringify(pathToFileURL(cli).href)} : id, context);
+          }
+        });
+      `;
+      const result = spawnSync(
+        process.execPath,
+        [
+          "--import",
+          "data:text/javascript," + encodeURIComponent(preload),
+          entry,
+          "--help",
+        ],
+        { encoding: "utf8" },
+      );
+      if (version === "22.18.0") {
+        assert.equal(result.status, 0, result.stderr);
+        assert.match(result.stdout, /an-mod/);
+      } else {
+        assert.equal(result.status, 1);
+        assert.ok(result.stderr.includes("Node.js 22.18.0 or newer"));
+        assert.ok(result.stderr.includes(version));
+        assert.equal(result.stdout, "");
+      }
+    }
+  }
+});
+
 test("Excalidraw verifies a scoped runtime before setup and reuses the checkout on retry", (t) => {
   if (
     !["darwin", "linux"].includes(process.platform) ||
@@ -1677,6 +1714,28 @@ test("Excalidraw verifies a scoped runtime before setup and reuses the checkout 
   assert.equal(
     readFileSync(log, "utf8"),
     "install v22.24.0\nrun v22.24.0\nrun v22.24.0\n",
+  );
+  env.PATH = home + ":/usr/bin:/bin";
+  script(join(home, "npm"), 'echo "$HOME/runtime:$PATH"');
+  const parent = join(home, "apps here");
+  const skipped = call([
+    "install",
+    "excalidraw",
+    "--catalog",
+    catalog,
+    "--no-setup",
+    "--dir",
+    parent,
+  ]);
+  assert.equal(skipped.prepared, false);
+  assert.equal(skipped.next, `npx an-mod open excalidraw --dir '${parent}'`);
+  assert.equal(
+    readFileSync(log, "utf8"),
+    "install v22.24.0\nrun v22.24.0\nrun v22.24.0\n",
+  );
+  call([...open, "--dir", parent]);
+  assert.ok(
+    readFileSync(log, "utf8").endsWith("install v22.24.0\nrun v22.24.0\n"),
   );
 });
 
