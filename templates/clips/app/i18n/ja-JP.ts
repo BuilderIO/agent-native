@@ -1349,8 +1349,6 @@ const messages = {
     title: "録画を結合",
     pickAtLeastTwo: "結合する録画を少なくとも 2 件選択してください",
     videoUrlMissing: "1 件以上の録画に準備済みの動画 URL がありません",
-    connectStorage:
-      "録画を結合する前に Builder.io ストレージ（無料プランのストレージと AI）または S3 互換ストレージを使用してください。",
     created: "結合録画を作成しました",
     timeout:
       "録画の結合がタイムアウトしました。録画を短くするか、もう一度お試しください。",
@@ -1362,6 +1360,9 @@ const messages = {
     titleLabel: "タイトル",
     combining:
       "ffmpeg.wasm で結合中 — {{progress}}%。大きな結合は 1 分ほどかかる場合があります。",
+    redactionsPending:
+      "{{title}} には保留中の墨消しがあります。結合する前に適用するか破棄してください。",
+    uploading: "アップロード中 — {{progress}}%。",
     combiningWithoutProgress:
       "ffmpeg.wasm で結合中。大きな結合は 1 分ほどかかる場合があります。",
     combine: "結合",

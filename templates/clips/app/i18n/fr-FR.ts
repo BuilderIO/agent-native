@@ -1386,8 +1386,6 @@ const messages = {
     pickAtLeastTwo: "Choisissez au moins 2 enregistrements à assembler",
     videoUrlMissing:
       "Un ou plusieurs enregistrements n’ont pas encore d’URL vidéo prête",
-    connectStorage:
-      "Utilisez le stockage Builder.io (stockage et IA dans l’offre gratuite) ou un stockage compatible S3 avant d’assembler les enregistrements.",
     created: "Enregistrement assemblé créé",
     timeout:
       "L’assemblage des enregistrements a expiré. Essayez des enregistrements plus courts ou réessayez.",
@@ -1399,6 +1397,9 @@ const messages = {
     titleLabel: "Titre",
     combining:
       "Combinaison avec ffmpeg.wasm — {{progress}} %. Les grands assemblages peuvent prendre une minute.",
+    redactionsPending:
+      "{{title}} a des masquages en attente. Appliquez-les ou abandonnez-les avant d’assembler.",
+    uploading: "Téléversement — {{progress}} %.",
     combiningWithoutProgress:
       "Combinaison avec ffmpeg.wasm. Les grands assemblages peuvent prendre une minute.",
     combine: "Combiner",

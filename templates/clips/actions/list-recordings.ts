@@ -19,7 +19,11 @@ import {
 } from "drizzle-orm";
 import { z } from "zod";
 
-import { effectiveDuration, parseEdits } from "../app/lib/timestamp-mapping.js";
+import {
+  cutRangesOf,
+  effectiveDuration,
+  parseEdits,
+} from "../app/lib/timestamp-mapping.js";
 import { parseRedactions } from "../app/lib/video-redactions.js";
 import { getDb, schema } from "../server/db/index.js";
 import {
@@ -669,6 +673,11 @@ export default defineAction({
         width: r.width,
         height: r.height,
         ...resolveListRecordingMedia(r, args.includeMedia),
+        // Stitching re-encodes the stored media, so it needs the cuts and the
+        // media revision it can prove the export still matches.
+        ...(args.includeMedia && args.view === "library"
+          ? { cuts: cutRangesOf(edits), mediaUpdatedAt: r.mediaUpdatedAt }
+          : {}),
         transcriptStatus: row.transcriptStatus ?? null,
         transcriptHasText: Number(row.transcriptHasText ?? 0) > 0,
         ...(contentPages.has(r.id)

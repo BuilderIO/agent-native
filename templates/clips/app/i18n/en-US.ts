@@ -1265,8 +1265,6 @@ const messages = {
     title: "Stitch recordings",
     pickAtLeastTwo: "Pick at least 2 recordings to stitch together",
     videoUrlMissing: "One or more recordings don't have a ready video URL yet",
-    connectStorage:
-      "Use Builder.io storage (free tier storage + AI) or S3-compatible storage before stitching recordings.",
     created: "Stitched recording created",
     timeout:
       "Combining recordings timed out. Try shorter recordings or try again.",
@@ -1278,6 +1276,9 @@ const messages = {
     titleLabel: "Title",
     combining:
       "Combining with ffmpeg.wasm — {{progress}}%. Large stitches may take a minute.",
+    redactionsPending:
+      "{{title}} has pending redactions. Apply or discard them before stitching.",
+    uploading: "Uploading — {{progress}}%.",
     combiningWithoutProgress:
       "Combining with ffmpeg.wasm. Large stitches may take a minute.",
     combine: "Combine",

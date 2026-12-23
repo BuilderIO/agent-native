@@ -1328,8 +1328,6 @@ const messages = {
     title: "녹화 이어붙이기",
     pickAtLeastTwo: "이어붙일 녹화를 2개 이상 선택하세요",
     videoUrlMissing: "하나 이상의 녹화에 준비된 동영상 URL이 아직 없습니다",
-    connectStorage:
-      "녹화를 이어 붙이기 전에 Builder.io 스토리지(무료 티어 스토리지 및 AI) 또는 S3 호환 스토리지를 사용하세요.",
     created: "이어붙인 녹화가 생성됨",
     timeout:
       "녹화 결합 시간이 초과되었습니다. 더 짧은 녹화를 사용하거나 다시 시도하세요.",
@@ -1341,6 +1339,9 @@ const messages = {
     titleLabel: "제목",
     combining:
       "ffmpeg.wasm으로 결합 중 — {{progress}}%. 큰 이어붙이기는 1분 정도 걸릴 수 있습니다.",
+    redactionsPending:
+      "{{title}}에 보류 중인 가리기 처리가 있습니다. 결합하기 전에 적용하거나 취소하세요.",
+    uploading: "업로드 중 — {{progress}}%.",
     combiningWithoutProgress:
       "ffmpeg.wasm으로 결합 중입니다. 큰 이어붙이기는 1분 정도 걸릴 수 있습니다.",
     combine: "결합",
