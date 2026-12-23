@@ -170,6 +170,32 @@ describe("database scripts while another process holds PGlite", () => {
     }
   });
 
+  it("reads db-schema through the dev server as text and JSON", async () => {
+    const text = await runAction("db-schema");
+    expect(text.stdout).toContain("Table: notes (3 columns)");
+    const json = await runAction("db-schema", ["--format", "json"]);
+    expect(JSON.parse(json.stdout)).toMatchObject({
+      database: url,
+      tables: [
+        { name: "notes" },
+        { name: "oauth_tokens" },
+        { name: "settings" },
+      ],
+    });
+
+    const other = join(root, "other-schema-db");
+    const local = await runAction("db-schema", [
+      "--db",
+      other,
+      "--format",
+      "json",
+    ]);
+    expect(JSON.parse(local.stdout)).toEqual({
+      database: "pglite:" + other,
+      tables: [],
+    });
+  });
+
   it("runs db-exec through the dev server against its scoped database", async () => {
     const result = await runAction("db-exec", [
       "--sql",
