@@ -128,8 +128,7 @@ npx @agent-native/core@latest content .
           }
         }
       ],
-      "components": "components",
-      "extensions": "extensions"
+      "components": "components"
     }
   }
 }
@@ -137,5 +136,4 @@ npx @agent-native/core@latest content .
 
 移行時は `mode: "local-files"` と `AGENT_NATIVE_MODE=local-files` を
 削除し、roots を残して `source` を追加します。frontmatter の ID は名前変更や
-移動でもページ識別を保ちます。ローカルコンポーネントと拡張機能は引き続き信頼
-されたローカルブリッジ経由で読み込まれます。
+移動でもページ識別を保ちます。ローカルコンポーネントは設定済みの `components/` フォルダーに置いたまま、信頼されたローカルブリッジ経由でのみ読み込まれます。

@@ -16,20 +16,13 @@ description: "تحكّم في أدوات الإطار وقدرات تنفيذ ا
 export default createAgentChatPlugin({
   frameworkTools: {
     database: "read", // "write" | "read" | "off", default "read"
-    extensions: true, // default false
     sharing: false, // this app has no share surface
     review: false,
   },
 });
 ```
 
-```ts filename="server/plugins/core-routes.ts"
-export default createCoreRoutesPlugin({
-  extensionTools: true,
-});
-```
-
-يقبل `database` و`extensions` نفس القيم التي كانت تقبلها الأعلام القديمة على المستوى الأعلى:
+يقبل `database` القيم نفسها التي كان يقبلها الخيار السابق في المستوى الأعلى:
 
 - `database: "read"`. الافتراضي. يسجّل فقط `db-schema` و`db-query`.
   يفحص الوكلاء البيانات باستخدام SQL ولكن يجب أن يستخدموا إجراءات التطبيق
@@ -39,10 +32,6 @@ export default createCoreRoutesPlugin({
   الحالية وتغييرات المخطط محظورة.
 - `database: "off"` أو `false`. يزيل أدوات قاعدة البيانات الخام من
   سطح الوكيل بحيث تكون إجراءات التطبيق هي مسار الوصول الوحيد للبيانات.
-- `extensions: true`. يُدخل التطبيق في إجراءات إدارة الإضافات الخاصة
-  بالإطار وتوجيهات المطالبة (`create-extension`، و`update-extension`، وما إلى ذلك).
-  اضبط `extensionTools: true` على إضافة core-routes أيضًا للسماح
-  بإنشاء REST مصادَق عليه. الإضافات مُعطَّلة افتراضيًا.
 
 المجموعات المتبقية هي قيم منطقية، جميعها مُفعَّلة افتراضيًا: `sharing`، و`review`،
 و`history`، و`featureFlags`، و`localization`، و`audit`، و`contextXray`،
@@ -67,10 +56,9 @@ export default createCoreRoutesPlugin({
 أو فورًا إذا سمّاها التطبيق في `initialToolNames`.
 
 <Callout tone="warning">
-  الخياران `databaseTools` و`extensionTools` على المستوى الأعلى مهجوران لصالح
-  `frameworkTools.database` و`frameworkTools.extensions`. لا يزالان مدعومين،
-  ولكن ضبط علم على المستوى الأعلى ومكافئه في `frameworkTools` على قيم متعارضة
-  يرمي خطأً عند بدء تشغيل الإضافة بدلاً من الإقلاع بسطح أدوات لم يختره أحد.
+  أصبح خيار المستوى الأعلى `databaseTools` قديمًا. استخدم
+  `frameworkTools.database`. لا يزال الخيار القديم ساريًا، لكن تعارض القيمتين
+  يؤدي إلى خطأ عند بدء تشغيل المكوّن الإضافي لتجنّب تفعيل أدوات لم يخترها أحد.
 </Callout>
 
 ## تنفيذ الكود الإنتاجي {#production-code-execution}

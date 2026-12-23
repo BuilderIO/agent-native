@@ -3761,7 +3761,7 @@ const frFR = {
     workspaceGovernance: "Gouvernance du workspace",
     recurringJobs: "Tâches récurrentes",
     automations: "Automatisations",
-    extensions: "Rallonges",
+    modYourApp: "Modder votre propre application",
     dataPrograms: "Programmes de données",
     multiAppWorkspaces: "Workspaces multi-apps",
     onboardingApiKeys: "Onboarding et clés API",

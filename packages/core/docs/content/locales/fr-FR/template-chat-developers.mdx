@@ -170,14 +170,6 @@ ajouter un fichier de route suffit à le monter.
       note: "/observability : traces de l'agent, coût, évaluations et retours",
     },
     {
-      path: "app/routes/extensions._index.tsx",
-      note: "/extensions : redirige vers /settings/extensions, qui n'existe que lorsque les Extensions sont activées",
-    },
-    {
-      path: "app/routes/extensions.$id.tsx",
-      note: "/extensions/:id (et /extensions/:id/:slug) : exécute une extension enregistrée",
-    },
-    {
       path: "app/components/chat/ChatRouteContent.tsx",
       note: "la surface du chat en pleine page. Modifiez ici l'état vide, le composeur et les emplacements de message",
     },
@@ -200,13 +192,6 @@ un navigateur et éditeur de tables direct sur la base de données SQL de l'appl
 que tous les modèles reçoivent. Il affiche les traces, le coût, les évaluations et les
 retours pour chaque exécution de l'agent, calculés à partir de données déjà présentes dans votre propre base de données.
 Consultez [Observabilité de l'agent](/docs/observability).
-
-**Les extensions** sont des mini-apps Alpine.js isolées. Chat monte les routes qui
-permettent de les voir et de les exécuter (`/extensions/:id`) et redirige `/extensions` vers
-`/settings/extensions`. Chat laisse les extensions désactivées à deux endroits. La page
-Paramètres n'apparaît que lorsque `app/routes/settings.tsx` passe `extensionTools: true`
-à `useAgentSettingsTabs()`. L'agent ne peut créer des extensions qu'une fois
-`frameworkTools.extensions` activé dans `server/plugins/agent-chat.ts`. Consultez [Extensions](/docs/extensions) pour ce qu'elles peuvent et ne peuvent pas faire.
 
 ## Le personnaliser {#customizing}
 
@@ -646,5 +631,4 @@ du lait et des œufs ». Les deux notes figurent dans la liste.
 - [**Interface de chat native**](/docs/native-chat-ui) : primitives de la surface de chat et options de runtime
 - [**Base de données**](/docs/server-database) : connecter PostgreSQL et le modèle de données du framework
 - [**Observabilité de l'agent**](/docs/observability) : ce que suit le tableau de bord et comment
-- [**Extensions**](/docs/extensions) : créer des mini-apps à l'intérieur d'un modèle
 - [**Authentification**](/docs/authentication) : sessions, organisations et routes protégées

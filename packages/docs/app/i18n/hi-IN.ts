@@ -3626,7 +3626,7 @@ const hiIN = {
     workspaceGovernance: "Workspace governance",
     recurringJobs: "आवर्ती नौकरियाँ",
     automations: "स्वचालन",
-    extensions: "एक्सटेंशन",
+    modYourApp: "अपने ऐप के लिए मॉड बनाएँ",
     dataPrograms: "डेटा प्रोग्राम",
     multiAppWorkspaces: "Multi-app workspaces",
     onboardingApiKeys: "Onboarding और API Keys",

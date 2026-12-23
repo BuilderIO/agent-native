@@ -3686,7 +3686,7 @@ const jaJP = {
     workspaceGovernance: "Workspace ガバナンス",
     recurringJobs: "定期ジョブ",
     automations: "自動化",
-    extensions: "拡張",
+    modYourApp: "自分のアプリを Mod する",
     dataPrograms: "データプログラム",
     multiAppWorkspaces: "マルチアプリ Workspaces",
     onboardingApiKeys: "オンボーディングと API キー",

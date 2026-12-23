@@ -424,31 +424,10 @@ fill and hug sizing, min and max sizes, auto-fit grid columns), not through
 per-width overrides. Device frames and resized screens preview that one
 document at other widths.
 
-## Editor extensions
-
-The editor includes an **Extensions** inspector tab after **Tweaks**. It works
-like a Design-specific plugin lane: users can click **+ Extension** to ask the
-agent to build an extension, or install an extension that declares the
-`design.editor.inspector` slot, using the framework's `create-extension`,
-`add-extension-slot-target`, and `install-extension` actions, not a
-Design-specific action.
-
-Design extensions render inline beside the artboard through the standard
-extension sandbox. The host passes `window.slotContext` and
-`window.onSlotContext(...)` updates with the current `designId`, active file,
-screen list, selected screen ids, selected element metadata, view mode, zoom,
-active tool, and tweak values. That lets an extension show information about
-the current selection, offer style controls, or build compact workflows around
-the open design.
-
-For deterministic work, extensions can call app actions through the extension
-bridge. For AI-driven changes, have the extension call
-`agentNative.chat.send(...)` with the selected element selector/source id and
-requested change. The agent should call `view-screen` first, then use
-`apply-visual-edit` for element style, class, text, or move changes, or
-`update-design` / `generate-design` with `canvasFrames` for artboard placement
-changes. See [Extensions](/docs/extensions#capabilities) for the
-sandbox, persistent state, and bridge APIs.
+When the agent edits a design, it calls `view-screen` first to read the current
+selection. `apply-visual-edit` changes an element's text, style, classes or
+position. `update-design` moves an existing screen with `dataOperations` on
+`canvasFrames`. `generate-design` takes `canvasFrames` to place new screens.
 
 ## Routes reference
 
@@ -485,8 +464,7 @@ sandbox, persistent state, and bridge APIs.
 />
 
 Other routes under `templates/design/app/routes/`: `examples.tsx`,
-`extensions.tsx` and its nested routes, `observability.tsx`, plus
-`settings.tsx` and `team.tsx`.
+`observability.tsx`, `settings.tsx` and `team.tsx`.
 
 ## Customizing it
 
@@ -507,4 +485,3 @@ The agent edits routes, components, actions, and SQL-backed models as needed. Se
 - [**Design in a Multi-App Workspace**](/docs/template-design-integrations) — how these actions get exposed to other apps and external agents
 - [**Actions**](/docs/actions-overview) — the action system this template is built on
 - [**Sharing**](/docs/sharing) — the share-grant model `design_shares` uses
-- [**Extensions**](/docs/extensions) — the sandbox and bridge APIs behind the editor's extension slot

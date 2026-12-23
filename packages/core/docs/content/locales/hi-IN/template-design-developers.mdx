@@ -462,33 +462,7 @@ Single-screen मोड स्क्रॉलिंग, प्रोटोटा
 न्यूनतम और अधिकतम साइज़, ऑटो-फ़िट ग्रिड कॉलम)। डिवाइस फ़्रेम और रीसाइज़
 की गई स्क्रीन उसी दस्तावेज़ का दूसरी चौड़ाइयों पर प्रीव्यू दिखाती हैं।
 
-## एडिटर एक्सटेंशन
-
-एडिटर में **Tweaks** के बाद एक **Extensions** इंस्पेक्टर टैब शामिल है।
-यह एक Design-स्पेसिफ़िक plugin lane की तरह काम करता है: यूज़र
-**+ Extension** पर क्लिक करके एजेंट से एक्सटेंशन बनवा सकते हैं, या ऐसा
-एक्सटेंशन इंस्टॉल कर सकते हैं जो `design.editor.inspector` स्लॉट घोषित
-करता है, फ़्रेमवर्क के `create-extension`, `add-extension-slot-target`,
-और `install-extension` actions का इस्तेमाल करते हुए, न कि किसी
-Design-स्पेसिफ़िक action से।
-
-Design एक्सटेंशन स्टैंडर्ड extension sandbox के ज़रिए artboard के बगल
-में इनलाइन रेंडर होते हैं। host `window.slotContext` और
-`window.onSlotContext(...)` अपडेट में मौजूदा `designId`, एक्टिव फ़ाइल,
-स्क्रीन लिस्ट, सिलेक्टेड स्क्रीन ids, सिलेक्टेड एलिमेंट मेटाडेटा, व्यू
-मोड, ज़ूम, एक्टिव टूल, और ट्वीक वैल्यू भेजता है। इससे कोई एक्सटेंशन
-मौजूदा सिलेक्शन की जानकारी दिखा सकता है, स्टाइल कंट्रोल दे सकता है, या
-खुले डिज़ाइन के आसपास कॉम्पैक्ट वर्कफ़्लो बना सकता है।
-
-डिटरमिनिस्टिक काम के लिए, एक्सटेंशन extension bridge के ज़रिए ऐप actions
-कॉल कर सकते हैं। AI-ड्रिवन बदलावों के लिए, एक्सटेंशन से
-`agentNative.chat.send(...)` कॉल करवाएं, साथ में सिलेक्टेड एलिमेंट
-selector/source id और मांगा गया बदलाव दें। एजेंट को पहले `view-screen`
-कॉल करना चाहिए, फिर एलिमेंट स्टाइल, क्लास, टेक्स्ट, या मूव बदलावों के
-लिए `apply-visual-edit`, या आर्टबोर्ड प्लेसमेंट बदलावों के लिए
-`canvasFrames` के साथ `update-design` / `generate-design` इस्तेमाल करना
-चाहिए। sandbox, persistent state, और bridge APIs के लिए
-[Extensions](/docs/extensions#capabilities) देखें।
+डिज़ाइन बदलते समय एजेंट पहले `view-screen` कॉल करके मौजूदा चयन पढ़ता है। `apply-visual-edit` किसी एलिमेंट का टेक्स्ट, स्टाइल, क्लास या स्थान बदलता है। `update-design` मौजूदा स्क्रीन को खिसकाने के लिए `canvasFrames` पर `dataOperations` का इस्तेमाल करता है। `generate-design` नई स्क्रीन रखने के लिए `canvasFrames` लेता है।
 
 ## रूट्स रेफ़रेंस
 
@@ -528,7 +502,7 @@ selector/source id और मांगा गया बदलाव दें।
 />
 
 `templates/design/app/routes/` के तहत बाकी रूट्स: `examples.tsx`,
-`extensions.tsx` और उसके नेस्टेड रूट्स, `observability.tsx`, प्लस
+`observability.tsx`, प्लस
 `settings.tsx` और `team.tsx`।
 
 ## इसे कस्टमाइज़ करना
@@ -554,4 +528,3 @@ agent-native टेम्पलेट है तो [शुरुआत कर�
 - [**मल्टी-ऐप वर्कस्पेस में Design**](/docs/template-design-integrations) — ये actions दूसरे ऐप्स और एक्सटर्नल एजेंट्स को कैसे एक्सपोज़ होते हैं
 - [**Actions**](/docs/actions-overview) — action सिस्टम जिस पर यह टेम्पलेट बना है
 - [**साझाकरण**](/docs/sharing) — शेयर-ग्रांट मॉडल जो `design_shares` इस्तेमाल करता है
-- [**Extensions**](/docs/extensions) — एडिटर के एक्सटेंशन स्लॉट के पीछे का sandbox और bridge APIs

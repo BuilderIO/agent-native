@@ -102,7 +102,6 @@ description: "使い慣れた一貫性のある共有機能をフレームワー
 - **フォーム** — フォーム定義
 - **カレンダー** — イベントと予約リンク
 - **Analytics** — dashboards, saved analyses, and tokenized session replays
-- **拡張機能** — サンドボックス化されたミニアプリ ([Extensions](/docs/extensions#sharing) を参照)
 
 これらはすべて、同じ `ownableColumns()` スキーマ ヘルパー、同じ `share-resource` アクション、および同じ `<ShareButton>` UI を使用します。あるテンプレートから別のテンプレートに移動すると、共有ダイアログは同じように見えます。
 
@@ -337,20 +336,20 @@ registerShareableResource({
 
 ```ts
 registerShareableResource({
-  type: "extension",
-  resourceTable: schema.extensions,
-  sharesTable: schema.extensionShares,
+  type: "data_program",
+  resourceTable: schema.dataPrograms,
+  sharesTable: schema.dataProgramShares,
   // ...
   allowPublic: false, // Reject set-resource-visibility → "public"
   requireOrgMemberForUserShares: true, // Reject user grants to non-org emails
 });
 ```
 
-`allowPublic: false` は、呼び出し元 (エージェントまたは UI) がリソースの可視性を `public` に設定できないようにします。 `requireOrgMemberForUserShares: true` は、リソース所有者の組織外の電子メール アドレスに対する個々のユーザーの許可を拒否します。拡張機能は両方を設定します。拡張機能の HTML は、actions と DB を _viewer_ として呼び出す iframe 内で実行されるため、パブリック アクセスはビューアの資格情報を使用した任意のコードになります。
+`allowPublic: false` は、呼び出し元 (エージェントまたは UI) がリソースの可視性を `public` に設定できないようにします。 `requireOrgMemberForUserShares: true` は、リソース所有者の組織外の電子メール アドレスに対する個々のユーザーの許可を拒否します。[データプログラム](/docs/data-programs)では両方を設定します。コードは閲覧者の認証情報で実行されるため、公開すると誰でも自分の権限で実行できてしまいます。
 
 <Callout id="doc-block-1ehh444" tone="risk">
 
-For resources that execute code or carry elevated trust (like extensions), set `allowPublic: false` and `requireOrgMemberForUserShares: true`. Otherwise a public share becomes arbitrary code running with the _viewer's_ credentials.
+データプログラムのようにコードを実行するリソースや高い信頼性が必要なリソースでは、`allowPublic: false` と `requireOrgMemberForUserShares: true` を設定してください。そうしないと、公開共有によって閲覧者の認証情報で任意のコードが実行されます。
 
 </Callout>
 
@@ -364,7 +363,6 @@ For resources that execute code or carry elevated trust (like extensions), set `
 
 - [**Security — Data Scoping**](/docs/security#data-scoping) — 共有の基盤となるアクセスフィルターと所有権モデル
 - [**Authentication**](/docs/authentication) — セッション、組織、リクエストコンテキストへの ID の流れ
-- [**Extensions**](/docs/extensions#sharing) — サンドボックス化されたミニアプリサーフェスでの共有
 - [**Creating Templates**](/docs/creating-templates) — 新しいテンプレートのスキーマへの `ownableColumns` の組み込み
 
 ## 共有チャット履歴

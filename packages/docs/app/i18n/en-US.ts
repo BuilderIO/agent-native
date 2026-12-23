@@ -3676,7 +3676,7 @@ const enUS = {
     workspaceGovernance: "Workspace Governance",
     recurringJobs: "Recurring Jobs",
     automations: "Automations",
-    extensions: "Extensions",
+    modYourApp: "Mod your own app",
     dataPrograms: "Data Programs",
     multiAppWorkspaces: "Multi-App Workspaces",
     onboardingApiKeys: "Onboarding & API Keys",

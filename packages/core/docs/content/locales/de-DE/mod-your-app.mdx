@@ -1,0 +1,137 @@
+---
+title: "Die eigene App mit Mods anpassen"
+description: "Speichern Sie eine Änderung an Ihrer selbst entwickelten App als Mod. Fügen Sie ihn einer anderen Kopie hinzu, machen Sie die Änderung rückgängig oder wenden Sie sie nach einem Update erneut an."
+---
+
+# Die eigene App mit Mods anpassen {#mod-your-own-app}
+
+Ein Mod speichert eine einzelne Änderung am Code einer App als kleines Paket. Sie können ihn einer anderen Kopie der App hinzufügen, wieder entfernen oder mit anderen Mods stapeln. Das funktioniert auch bei Apps, die Sie mit Agent-Native entwickeln und die nicht im Store stehen.
+
+<Callout tone="info">
+  **Suchen Sie nach Erweiterungen**? Sie sind veraltet. Verwenden Sie sie daher
+  nicht für neue Projekte. Ihre bisherigen Erweiterungen funktionieren weiter.
+  Wenn Sie Zugriff auf den Code der App haben, nehmen Sie Änderungen direkt dort
+  vor und speichern Sie sie als Mods.
+</Callout>
+
+## Was Sie brauchen {#requirements}
+
+- **Eine Kopie des App-Codes** in einem Git-Repository auf Ihrem Computer. Wer Ihren Mod hinzufügen möchte, braucht ebenfalls eine Kopie.
+- **Die GitHub-Adresse der App** als `origin`, bevor Sie den Mod speichern. In jeder Kopie, der Sie den Mod hinzufügen, muss dieselbe Adresse als `origin` oder `upstream` eingetragen sein.
+- **Node.js ab Version 22.18**. Führen Sie die einzelnen Schritte mit dem [Befehl `an-mod`](/docs/mod-cli/) aus oder lassen Sie Ihren Programmieragenten das übernehmen.
+
+<Callout tone="info">
+  Eine gehostete App lässt sich noch nicht direkt in der App mit Mods anpassen.
+  Agent-Native Desktop kann Mods ebenfalls nur für Apps aus dem Store
+  installieren. Verwenden Sie für Ihre eigene App daher die Befehlszeile.
+</Callout>
+
+In den Beispielen fügen Sie der App `my-app`, die mit der [Chat-Vorlage](/docs/template-chat) erstellt wurde, einen Wortzähler hinzu.
+
+## 1. Änderung vornehmen {#make}
+
+Erstellen Sie zuerst einen Commit für Ihre bisherige Arbeit und prüfen Sie die GitHub-Adresse der App.
+
+```bash
+git remote get-url origin
+```
+
+Falls noch keine eingetragen ist, fügen Sie sie mit `git remote add origin https://github.com/YOUR-NAME/my-app.git` hinzu.
+
+Bitten Sie Ihren Programmieragenten dann um eine einzelne Änderung:
+
+> Erstelle die Action `count-words` in `actions/count-words.ts`. Füge der Startseite ein Textfeld und die Schaltfläche „Wörter zählen“ hinzu und zeige dort das Ergebnis der Action an.
+
+Probieren Sie die Änderung in der laufenden App aus. Erstellen Sie dafür noch keinen Commit.
+
+Neue Apps enthalten eine Datei `AGENTS.md` und Skills, die Programmieragenten den Aufbau der App erklären. Wenn Sie eine Funktion als [Action](/docs/actions-overview) umsetzen, kann ein einziger Mod die Schaltfläche und das Tool für den Agenten hinzufügen.
+
+## 2. Änderung als Mod speichern {#save}
+
+Führen Sie diese Befehle im App-Ordner aus. Git zeigt neue Dateien erst im Diff an, wenn sie im Index stehen. Fügen Sie Ihre Datei daher zuerst hinzu.
+
+```bash
+git add actions/count-words.ts
+git diff HEAD --stat
+npx an-mod@latest init count-words --base HEAD
+```
+
+Prüfen Sie, ob alle geänderten Dateien aufgeführt sind. Der Mod liegt jetzt in `.agent-native/mods/count-words/`. Füllen Sie in seiner `mod.json` die Felder `title`, `summary`, `description`, `author` und `metadata.intent` wie unter [Mods erstellen und veröffentlichen](/docs/mod-cli-publish/#package) beschrieben aus. Prüfen Sie anschließend den Mod.
+
+```bash
+npx an-mod@latest validate .agent-native/mods/count-words
+```
+
+## 3. Mod einer unveränderten Kopie hinzufügen {#add}
+
+Klonen Sie die App in einen zweiten Ordner. Wenn Sie einen lokalen Ordner klonen, tragen Sie die GitHub-Adresse aus Schritt 1 erneut ein.
+
+```bash
+cd ..
+git clone my-app my-app-copy
+git -C my-app-copy remote set-url origin https://github.com/YOUR-NAME/my-app.git
+npx an-mod@latest add ./my-app/.agent-native/mods/count-words --repo ./my-app-copy
+```
+
+`add` legt das Ergebnis auf einem eigenen lokalen Branch ab, lässt die Dateien in `my-app-copy` unverändert und gibt den Namen des Branches aus. Um die App mit dem Mod auszuführen, öffnen Sie diesen Branch in einem separaten Ordner. Ersetzen Sie `BRANCH` durch den angezeigten Namen.
+
+```bash
+git -C my-app-copy worktree add --detach ../my-app-with-mods BRANCH
+```
+
+Installieren Sie die Pakete in `my-app-with-mods` und starten Sie die App dort wie gewohnt. Öffnen Sie für die nächsten Schritte ein weiteres Terminal im übergeordneten Ordner von `my-app` und `my-app-copy`.
+
+Um den Mod weiterzugeben, teilen Sie seinen Ordner. Die andere Person führt denselben Befehl `add` mit ihrer eigenen Kopie des App-Codes aus.
+
+## 4. Änderung rückgängig machen {#undo}
+
+`remove` entfernt einen Mod und behält die anderen bei. Der Ordner der laufenden App aktualisiert sich nicht automatisch. Wechseln Sie dort zum neuen Ergebnis und prüfen Sie, ob der Wortzähler verschwunden ist. `BRANCH` ist derselbe Name wie in Schritt 3.
+
+```bash
+npx an-mod@latest remove count-words --repo ./my-app-copy
+git -C my-app-with-mods switch --detach BRANCH
+```
+
+`rollback` macht den gesamten letzten Schritt rückgängig. Direkt nach `remove` stellt es den Mod wieder her.
+
+```bash
+npx an-mod@latest rollback --repo ./my-app-copy
+git -C my-app-with-mods switch --detach BRANCH
+```
+
+## 5. App aktualisieren {#update}
+
+Mods werden nicht automatisch auf eine neue Version übertragen. Gehen Sie von der neuen Version aus und fügen Sie die Mods erneut hinzu.
+
+- **Für eine neue Kopie** klonen Sie die neue Version und führen wie in Schritt 3 `add` aus.
+- **In einer Kopie mit Mods** rufen Sie die neue Version mit einem Pull ab. `npx an-mod@latest status --repo ./my-app-copy` endet dann mit Exit-Code `3`, weil sich die App seit dem Hinzufügen der Mods geändert hat. Erstellen Sie dort einen Branch und fügen Sie jeden Mod erneut hinzu.
+
+```bash
+git -C my-app-copy switch -c updated
+npx an-mod@latest add ./my-app/.agent-native/mods/count-words --repo ./my-app-copy
+```
+
+Bei Erfolg gibt `add` den Namen eines neuen Branches aus. Öffnen Sie ihn in Ihrem Testordner, installieren Sie alle geänderten Pakete, starten Sie die App neu und probieren Sie sie aus.
+
+```bash
+git -C my-app-with-mods switch --detach NEW-BRANCH
+```
+
+### Wenn der Mod nicht mehr passt {#conflicts}
+
+Hat das Update dieselben Zeilen geändert wie der Mod, endet `add` mit Exit-Code `4` und legt einen Reparaturordner an. Die Meldung enthält den Ordner und eine Vorgangs-ID.
+
+1. Öffnen Sie die aufgeführten Dateien im Reparaturordner. Behalten Sie beide Änderungen bei und entfernen Sie die Konfliktmarkierungen. Ihr Coding-Agent kann das für Sie übernehmen.
+2. Führen Sie die beiden folgenden Befehle aus. Ersetzen Sie `OPERATION` durch die ID. Erstellen Sie den Commit erst, wenn `verified` erscheint.
+3. Öffnen Sie wie oben beschrieben den von `--commit` ausgegebenen Branch in Ihrem Testordner und probieren Sie beide Funktionen aus.
+
+```bash
+npx an-mod@latest resolve OPERATION --repo ./my-app-copy --verify
+npx an-mod@latest resolve OPERATION --repo ./my-app-copy --commit
+```
+
+## Nächste Schritte {#next-steps}
+
+- [Mods finden und stapeln](/docs/mod-cli-stack/) erläutert Pläne, Stapel und Reparaturen im Detail.
+- Die [Mod CLI-Referenz](/docs/mod-cli-reference/) listet alle Befehle und Exit-Codes auf.
+- [Eine App mit Mods anpassen](/docs/mods/) behandelt Apps aus dem Store.

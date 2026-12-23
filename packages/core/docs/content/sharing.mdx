@@ -107,7 +107,6 @@ Every template that stores user-authored work uses this model. Concretely:
 - **Analytics** — dashboards, saved analyses, and tokenized session replays
 - **Assets** — asset libraries
 - **Brain** — sources, knowledge entries, proposals, and projects
-- **Extensions** — sandboxed mini-apps (see [Extensions](/docs/extensions#sharing))
 
 Every one of these uses the same `ownableColumns()` schema helper, the same `share-resource` action, and the same `<ShareButton>` UI. Move from one template to another and the share dialog looks identical.
 
@@ -388,20 +387,20 @@ After that, list/read queries pass through `accessFilter()` and write actions us
 
 ```ts
 registerShareableResource({
-  type: "extension",
-  resourceTable: schema.extensions,
-  sharesTable: schema.extensionShares,
+  type: "data_program",
+  resourceTable: schema.dataPrograms,
+  sharesTable: schema.dataProgramShares,
   // ...
   allowPublic: false, // Reject set-resource-visibility → "public"
   requireOrgMemberForUserShares: true, // Reject user grants to non-org emails
 });
 ```
 
-`allowPublic: false` prevents any caller — agent or UI — from setting the resource's visibility to `public`. `requireOrgMemberForUserShares: true` rejects individual user grants to email addresses outside the resource owner's org. Extensions set both: an extension's HTML runs inside an iframe that calls actions and DB as the _viewer_, so public access would be arbitrary code with the viewer's credentials.
+`allowPublic: false` prevents any caller — agent or UI — from setting the resource's visibility to `public`. `requireOrgMemberForUserShares: true` rejects individual user grants to email addresses outside the resource owner's org. [Data programs](/docs/data-programs) set both: a program's code runs with the _viewer's_ credentials, so public access would let anyone run it as themselves.
 
 <Callout id="doc-block-1ehh444" tone="risk">
 
-For resources that execute code or carry elevated trust (like extensions), set `allowPublic: false` and `requireOrgMemberForUserShares: true`. Otherwise a public share becomes arbitrary code running with the _viewer's_ credentials.
+For resources that execute code or carry elevated trust (like data programs), set `allowPublic: false` and `requireOrgMemberForUserShares: true`. Otherwise a public share becomes arbitrary code running with the _viewer's_ credentials.
 
 </Callout>
 
@@ -415,6 +414,5 @@ Sharing rides on the framework's broader data-scoping model — list/read/write 
 
 - [**Security — Data Scoping**](/docs/security#data-scoping) — the access-filter and ownership model that sharing rides on
 - [**Authentication**](/docs/authentication) — sessions, organizations, and how identity flows into the request context
-- [**Extensions**](/docs/extensions#sharing) — sharing in the sandboxed mini-app surface
 - [**Creating Templates**](/docs/creating-templates) — wiring `ownableColumns` into a new template's schema
 - [**Toolkit piece: Sharing Kit**](/docs/toolkit-sharing) — the share button, share dialog, and visibility badge built on this model
