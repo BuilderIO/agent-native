@@ -2,7 +2,14 @@ import type { guideScores } from "../../lib/store-report.server";
 import { guideData } from "./guides/comparisons";
 import type { FeedbackGap } from "./store-community-data";
 import { development } from "./store-development";
-import { display, letterGrade, setsTheStandard } from "./store-grade";
+import {
+  borderline,
+  display,
+  letterGrade,
+  rangeText,
+  setsTheStandard,
+  type ScoreRange,
+} from "./store-grade";
 import { countsTowardFeatures, type Status } from "./store-photo-report-data";
 
 export type RankingRows = ReturnType<typeof guideScores>["rows"];
@@ -266,6 +273,8 @@ export type OriginalScores = {
   feedbackGap?: FeedbackGap | undefined;
   features: number | null;
   performance: number | null;
+  /** Set when the speed grade is borderline. */
+  performanceRange?: ScoreRange | undefined;
   feedback: number | null;
   development: number | null;
   compares: boolean;
@@ -278,6 +287,8 @@ export type GradeValue = {
   applies?: boolean;
   gap?: FeedbackGap | undefined;
   gone?: boolean | undefined;
+  /** A borderline speed grade’s lowest and highest score. */
+  range?: ScoreRange | undefined;
   /** Why this is an A by definition. Unset when we measured the grade. */
   standard?: string | undefined;
   /** A score without every grade that counts. It has no letter. */
@@ -340,7 +351,7 @@ export function originalValues(
     cells: [
       { value: values[0], gone },
       { value: files, applies: scores?.compares ?? true, standard },
-      { value: scores?.performance, gone },
+      { value: scores?.performance, range: scores?.performanceRange, gone },
       { value: scores?.feedback, gap: scores?.feedbackGap },
       { value: values[3], gone },
     ],
@@ -363,7 +374,7 @@ export function appValues(
     cells: [
       { value: features },
       { value: files, applies: result?.compares ?? true },
-      { value: speed },
+      { value: speed, range: result?.performanceRange },
       { value: feedback, gap: result?.feedbackGap },
       { value: project },
     ],
@@ -602,6 +613,7 @@ export function gradeText({
   standard,
   soFar,
   testing,
+  range,
 }: GradeValue) {
   if (value != null && soFar) return display(value) + "/100 so far";
   return value == null
@@ -614,7 +626,8 @@ export function gradeText({
           : notGraded
     : letterGrade(value) +
         " · " +
-        (standard ? setsTheStandard : display(value) + "/100");
+        (standard ? setsTheStandard : display(value) + "/100") +
+        (range ? ", " + borderline + " (" + rangeText(range) + ")" : "");
 }
 
 export function gradesMarkdown(product: ProductGrades, shown: boolean[]) {

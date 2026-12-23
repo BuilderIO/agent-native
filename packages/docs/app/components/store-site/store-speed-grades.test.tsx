@@ -1,0 +1,202 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { expect, it } from "vitest";
+
+import {
+  gradedTasks,
+  matchedTasks,
+  speedRatios,
+  speedScores,
+  withoutQuickTasks,
+  type Trial,
+} from "./store-fieldwork";
+import { Grade } from "./store-grade";
+import { gradeText } from "./store-scoring";
+
+type Rounds = readonly number[];
+type Job = {
+  /** Seconds. One number stands for three steady rounds. */
+  times: Partial<Record<string, number | Rounds>>;
+  actions?: 1 | 8;
+};
+const rounds = (time: number | Rounds) =>
+  (typeof time === "number" ? [time, time, time] : time).map((s) => s * 1000);
+
+/** Every number in these trials is made up. */
+function trialOf(jobs: readonly Job[]): Trial {
+  const apps = [...new Set(jobs.flatMap(({ times }) => Object.keys(times)))];
+  return {
+    summary: "",
+    method: "",
+    source: "",
+    images: [],
+    runs: apps.map((app) => ({
+      app,
+      tasks: jobs.flatMap(({ times, actions }, i) => {
+        const time = times[app];
+        return time === undefined
+          ? []
+          : [
+              {
+                task: "Job " + i,
+                ms: rounds(time),
+                ...(actions && { actions }),
+              },
+            ];
+      }),
+    })),
+  };
+}
+const pair = (fast: number | Rounds, slow: number | Rounds, actions?: 1 | 8) =>
+  ({ times: { Fast: fast, Slow: slow }, ...(actions && { actions }) }) as Job;
+const names = ["Fast", "Slow"];
+const three = (job: Job) => trialOf([job, job, job]);
+
+it.each([
+  { fast: 0.06, slow: 1, credit: 16 },
+  { fast: 1, slow: 1.3, credit: 84.62 },
+  { fast: 40, slow: 100, credit: 40.1 },
+  { fast: 1, slow: 1.1, credit: 100 },
+])(
+  "gives $slow s against $fast s a credit of $credit",
+  ({ fast, slow, credit }) => {
+    // Three equal jobs, so the score is the credit for one of them.
+    expect(speedScores(names, three(pair(fast, slow)))).toEqual([
+      { score: 100 },
+      { score: expect.closeTo(credit, 2) },
+    ]);
+  },
+);
+
+it.each([
+  [0.05, 0.1],
+  [0.4, 0.5],
+  [0.999, 0.999],
+])("leaves out a job that takes %s s and %s s", (fast, slow) => {
+  const trial = three(pair(fast, slow));
+  expect(withoutQuickTasks(trial)).toBeUndefined();
+  expect(gradedTasks(names, trial)).toEqual([]);
+  expect(speedScores(names, trial)).toEqual([null, null]);
+});
+
+const mixed = [
+  pair(0.05, 0.1),
+  pair(0.4, 0.5),
+  pair(0.06, 1),
+  pair(1, 1.3),
+  pair(40, 100),
+];
+
+it("gives quick jobs no credit beside slower ones", () => {
+  const trial = trialOf(mixed);
+  expect(speedScores(names, trial)).toEqual([
+    { score: 100 },
+    { score: expect.closeTo(37.86, 2) },
+  ]);
+  const shown = withoutQuickTasks(trial);
+  expect(shown && matchedTasks(names, shown).map(({ task }) => task)).toEqual([
+    "Job 2",
+    "Job 3",
+    "Job 4",
+  ]);
+  // Fewer than three jobs left, so there’s no score.
+  expect(speedScores(names, trialOf(mixed.slice(0, 4)))).toEqual([null, null]);
+});
+
+it("keeps a quick job that takes another app more than a second", () => {
+  const job = { times: { Fast: 0.4, Slow: 0.5, Third: 1.2 } };
+  const all = ["Fast", "Slow", "Third"];
+  expect(speedScores(all, three(job))).toEqual([
+    { score: 100 },
+    { score: 100 },
+    { score: expect.closeTo(41.67, 2) },
+  ]);
+  // The whole group decides, even on a page that shows only two of the apps.
+  expect(gradedTasks(names, three(job))).toHaveLength(3);
+});
+
+it("grades the timed apps on a page that lists others", () => {
+  const trial = trialOf([pair(1, 2.2), pair(2, 4.2), pair(3, 6.2)]);
+  expect(speedScores(["Fast", "Untimed", "Slow"], trial)).toEqual([
+    { score: 100 },
+    null,
+    { score: expect.closeTo(50, 10) },
+  ]);
+  // One that skipped a graded task still gets nothing.
+  const extra = trialOf([{ times: { Fast: 1, Slow: 1, Third: 1 } }]);
+  const third = {
+    ...trial,
+    runs: [
+      ...trial.runs,
+      { app: "Third", tasks: extra.runs[2]?.tasks.slice(0, 1) ?? [] },
+    ],
+  };
+  const all = ["Fast", "Slow", "Third"];
+  expect(gradedTasks(all, third)).toHaveLength(1);
+  expect(speedScores(all, third)).toEqual([null, null, null]);
+});
+
+it("allows a tenth of a second for each repeated action", () => {
+  expect(speedScores(names, three(pair(0.8, 6.4, 8)))).toEqual([
+    { score: 100 },
+    { score: expect.closeTo(25, 10) },
+  ]);
+  expect(speedScores(names, three(pair(0.8, 1.6, 8)))).toEqual([
+    { score: 100 },
+    { score: 100 },
+  ]);
+  expect(withoutQuickTasks(three(pair(0.4, 0.8, 8)))).toBeUndefined();
+  // Eight actions in one app can’t be compared with one in another.
+  const trial = three(pair(1, 2));
+  const uneven = {
+    ...trial,
+    runs: trial.runs.map((run) => ({
+      ...run,
+      tasks: run.tasks.map((task) =>
+        run.app === "Slow" ? { ...task, actions: 8 as const } : task,
+      ),
+    })),
+  };
+  expect(matchedTasks(names, uneven)).toEqual([]);
+});
+
+it("calls a grade borderline when leaving out one round changes its letter", () => {
+  const trial = three(pair(1, [1.2, 1.23, 1.25]));
+  const range = [expect.closeTo(88.71, 2), expect.closeTo(90.53, 2)];
+  expect(speedScores(names, trial)).toEqual([
+    { score: 100 },
+    { score: expect.closeTo(89.43, 2), range },
+  ]);
+  // Close to the cutoff, but every check stays below it.
+  expect(speedScores(names, three(pair(1, [1.23, 1.24, 1.25])))[1]).toEqual({
+    score: expect.closeTo((100 * 1.1) / 1.24, 10),
+  });
+  // More than two points away, so we don’t check, even though a letter changes.
+  expect(speedScores(names, three(pair(1, [1.1, 1.26, 1.26])))[1]).toEqual({
+    score: expect.closeTo((100 * 1.1) / 1.26, 10),
+  });
+  // Every job keeps its place in the checks, so a missing round changes nothing.
+  const shorter = trialOf([
+    pair(1, [1.2, 1.23, 1.25]),
+    pair(1, [1.2, 1.23, 1.25]),
+    pair(1, 1.3),
+    pair(1, [1, 1, 1, 1]),
+  ]);
+  expect(speedRatios(names, shorter)[1]).toBeCloseTo(
+    ((1.23 / 1.1) ** 2 * (1.3 / 1.1)) ** (1 / 4),
+    10,
+  );
+});
+
+it("shows a borderline grade with its range", () => {
+  const range = [88.71, 90.53] as const;
+  expect(gradeText({ value: 89.43, range })).toBe(
+    "B · 89.4/100, borderline (88.7 to 90.5)",
+  );
+  const html = renderToStaticMarkup(<Grade value={89.43} range={range} />);
+  expect(html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")).toContain(
+    "B 89.4 borderline 88.7 to 90.5",
+  );
+  expect(renderToStaticMarkup(<Grade value={89.43} />)).not.toContain(
+    "borderline",
+  );
+});

@@ -611,6 +611,7 @@ export function gradePanels({
             label: gradeColumns.at(i + 1) ?? "",
             value: cell.value ?? null,
             standard: cell.standard,
+            range: cell.range,
             href: cell.href,
           },
         ]
@@ -661,12 +662,13 @@ export function gradePanels({
       label: gradeColumns.at(0) ?? "",
       value: product.overall,
       standard: undefined,
+      range: undefined,
       soFar: overallValue(product).soFar,
       href: "#scoring",
       go: go.Overall ?? "",
       panel: <OverallPanel product={product} grades={grades} />,
     },
-    ...grades.map(({ label, value, standard, href }) => {
+    ...grades.map(({ label, value, standard, range, href }) => {
       // Nothing to jump to until the tests are on the page.
       const untested =
         value === null &&
@@ -677,6 +679,7 @@ export function gradePanels({
         label,
         value,
         standard,
+        range,
         soFar: undefined,
         href: "#" + target,
         go: (target === "scoring" ? copy.method : go[label]) ?? "",
@@ -720,7 +723,7 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
   return (
     <div>
       <div className="flex flex-wrap gap-x-9 gap-y-4">
-        {graded.map(({ label, value, standard, soFar, ...rest }) => (
+        {graded.map(({ label, value, standard, range, soFar, ...rest }) => (
           <GradeLink
             key={label}
             name={props.product.name}
@@ -738,6 +741,7 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
                 <Grade
                   value={value}
                   standard={Boolean(standard)}
+                  range={range}
                   soFar={soFar}
                 />
               )}

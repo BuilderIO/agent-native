@@ -5,7 +5,7 @@ import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
 import { EditorOpen } from "./store-editor-open";
 import { ExpandRows } from "./store-expand-rows";
-import { Grade } from "./store-grade";
+import { Grade, type ScoreRange } from "./store-grade";
 import { Highlights } from "./store-highlights";
 import {
   desktopEditors,
@@ -146,6 +146,7 @@ export function TimingSection({
   id = "performance",
   heading = article.performance,
   score,
+  range,
   summary,
   children,
   more,
@@ -154,6 +155,7 @@ export function TimingSection({
   id?: string;
   heading?: string;
   score?: number | null | undefined;
+  range?: ScoreRange | undefined;
   summary: string;
   children: ReactNode;
   more: ReactNode;
@@ -166,7 +168,7 @@ export function TimingSection({
     >
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="m-0 text-2xl font-medium tracking-tight">{heading}</h2>
-        <Grade value={score ?? null} />
+        <Grade value={score ?? null} range={range} />
       </div>
       <p className="my-4 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
         <Highlights text={summary} />

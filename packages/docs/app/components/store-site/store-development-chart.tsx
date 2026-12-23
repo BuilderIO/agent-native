@@ -144,9 +144,9 @@ export function Development({
             {charts.map((item) => (
               <li
                 key={item.name}
-                className="row-span-3 grid min-w-0 grid-rows-subgrid gap-y-0"
+                className="row-span-3 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-y-0"
               >
-                <div className="mb-2 flex items-end justify-between gap-x-3">
+                <div className="mb-2 flex flex-col items-start justify-end gap-x-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
                   <a
                     href={item.changes.url}
                     className="min-w-0 font-medium underline-offset-4 hover:underline"

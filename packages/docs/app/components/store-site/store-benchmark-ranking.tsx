@@ -48,6 +48,7 @@ const text = {
   open: "See its grades",
 };
 const development = "Development";
+const performance = "Performance";
 /** How many apps the chart has room for. */
 const charted = 12;
 /** The grades that count come first, then the ones beside them. */
@@ -427,7 +428,10 @@ function Row({
           >
             {testing && apart ? null : value !== null ? (
               <>
-                <Grade value={value} />
+                <Grade
+                  value={value}
+                  range={field === performance ? r.performanceRange : undefined}
+                />
                 {field === development && (
                   <span className={"block whitespace-nowrap " + fine}>
                     {releaseMonths(r.project)}

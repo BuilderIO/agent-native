@@ -187,9 +187,10 @@ it("keeps app links and visible switching advice in the generated guides", async
     expect(output).toContain("https://www.photopea.com/");
     // oracle-change: Individual times and sources stay in the expanded chart.
     expect(output).toContain("Open a 340 MB PSD");
-    expect(output).toContain("visual/layers.md");
-    expect(output).toContain("Duplicate a layer");
-    expect(output).toContain("Undo the duplication");
+    // oracle-change: Tasks that take every app less than a second are gone.
+    expect(output).not.toContain("visual/layers.md");
+    expect(output).not.toContain("Duplicate a layer");
+    expect(output).not.toContain("Undo the duplication");
     expect(output).not.toContain("These tasks were timed separately.");
   }
   expect(

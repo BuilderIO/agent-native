@@ -22,7 +22,7 @@ import {
   storeApps,
 } from "../components/store-site/store-content";
 import { development } from "../components/store-site/store-development";
-import { speedRatios } from "../components/store-site/store-fieldwork";
+import { speedScores } from "../components/store-site/store-fieldwork";
 import { featureReport } from "../components/store-site/store-photo-report-data";
 import {
   comparesFiles,
@@ -209,12 +209,16 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const { byApp, products, fieldwork, grid, original, originalFeatures } =
     readGuide(guide, review);
   const trial = fieldwork?.trial;
-  const ratios = speedRatios(grid.apps, trial, fieldwork?.additionalTrials);
-  const speed = (ratio: number | null | undefined) =>
-    ratio && speedGraded.has(guide.slug) ? 100 / ratio : null;
+  const speeds = speedScores(grid.apps, trial, fieldwork?.additionalTrials);
+  const speed = (index: number) => {
+    const result = speedGraded.has(guide.slug) ? speeds[index] : null;
+    return {
+      performance: result?.score ?? null,
+      ...(result?.range && { performanceRange: result.range }),
+    };
+  };
   const rows = byApp.flatMap((row) => {
     const index = products.findIndex((p) => p.product === row.app);
-    const ratio = ratios[index];
     const app = [
       ...guide.apps,
       ...(review?.features || review?.table ? [review] : []),
@@ -234,7 +238,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         outside: Boolean(outside),
         slug: guide.slug,
         original: guide.name,
-        performance: speed(ratio),
+        ...speed(index),
         feedback: feedback.score,
         feedbackGap: feedback.gap,
         reports: feedback.total,
@@ -251,12 +255,11 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
       },
     ];
   });
-  const ratio = ratios.at(original);
   const feedback = benchmarkFeedback(products.at(original)?.sources ?? []);
   const originalScores = {
     name: guide.name,
     features: originalFeatures,
-    performance: speed(ratio),
+    ...speed(original),
     feedback: feedback.score,
     feedbackGap: feedback.gap,
     development: development(guide.name)?.score ?? null,

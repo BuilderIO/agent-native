@@ -10,10 +10,11 @@ import {
   pilotIds,
   type Reports,
 } from "../components/store-site/store-community-data";
-import type {
-  Fieldwork,
-  Feedback,
-  Trial,
+import {
+  withoutQuickTasks,
+  type Fieldwork,
+  type Feedback,
+  type Trial,
 } from "../components/store-site/store-fieldwork";
 import { evidenceUrl } from "../components/store-site/store-photo-report-data";
 
@@ -8515,7 +8516,23 @@ const reports: Partial<Record<string, Report>> = {
 export function ownReports(item: GuideFeedback) {
   return { period: "", ...currentReports<Reports>({ ...item, sources: [] }) };
 }
+/** What a page shows. Tasks that take every app less than a second stay out. */
 export function storeFieldwork(locale: string, slug?: string) {
+  const all = allFieldwork(locale, slug);
+  if (!all) return undefined;
+  const { trial: whole, additionalTrials: extras, ...rest } = all;
+  const trial = whole && withoutQuickTasks(whole);
+  const additionalTrials = extras?.flatMap(
+    (extra) => withoutQuickTasks(extra) ?? [],
+  );
+  return {
+    ...rest,
+    ...(trial && { trial }),
+    ...(additionalTrials?.length && { additionalTrials }),
+  };
+}
+
+function allFieldwork(locale: string, slug?: string): Fieldwork | undefined {
   const own = locale === "en-US" ? guideData(slug) : undefined;
   if (own) {
     const recorded = own.recordedTimings && recordedFieldwork(slug)?.trial;
