@@ -2510,3 +2510,150 @@ test("bundled VS Code mods plan offline against the pinned source", (t) => {
   }
   assert.equal(existsSync(join(home, ".agent-native/apps")), false);
 });
+
+function personalCommit(root) {
+  writeFileSync(join(root, "work.txt"), "personal");
+  git(root, "add", "work.txt");
+  git(
+    root,
+    "-c",
+    "user.name=Fixture",
+    "-c",
+    "user.email=test@example.invalid",
+    "commit",
+    "-qm",
+    "My work",
+  );
+  return git(root, "rev-parse", "HEAD");
+}
+
+function recover(report, saved, env, home) {
+  const message = report.brief ?? report.error;
+  assert.ok(message.includes(saved.branch));
+  assert.ok(message.includes(saved.recover));
+  execFileSync("/bin/sh", ["-ec", saved.recover], {
+    env,
+    cwd: home,
+    stdio: "pipe",
+  });
+}
+
+test("detached commits keep saved mods visible and block unmodified launches and changes", (t) => {
+  const { home, call, mod, env, base } = setup(t, true);
+  const parent = join(home, "My apps' folder");
+  const { root } = call([
+    "install",
+    "example/fixture",
+    "--dir",
+    parent,
+    "--no-setup",
+  ]);
+  const first = call(["add", mod("first"), "--repo", root]);
+  const personal = personalCommit(root);
+  writeFileSync(join(root, "draft.txt"), "draft");
+  const status = () => call(["status", "--repo", root]);
+  const dirty = status();
+  assert.match(dirty.brief, /commit or stash/i);
+  assert.equal(readFileSync(join(root, "draft.txt"), "utf8"), "draft");
+  rmSync(join(root, "draft.txt"));
+  const report = status();
+  assert.equal(report.published, false);
+  assert.equal(report.commit, personal);
+  assert.deepEqual(report.mods, []);
+  assert.match(report.brief, /not active here/);
+  assert.ok(!report.brief.includes("stash"));
+  assert.equal(report.savedMods.length, 1);
+  const [saved] = report.savedMods;
+  assert.equal(saved.branch, first.branch);
+  assert.equal(saved.commit, first.commit);
+  assert.deepEqual(saved.mods, ["first"]);
+  assert.ok(saved.recover.includes(base));
+  const output = execFileSync(
+    process.execPath,
+    [cli, "status", "--repo", root],
+    { env, encoding: "utf8" },
+  );
+  assert.equal(output.trim(), report.brief);
+  const open = ["open", "fixture", "--dir", parent, "--foreground"];
+  for (const args of [
+    open,
+    ["add", mod("second"), "--repo", root],
+    ["remove", "first", "--repo", root],
+    ["rollback", "--repo", root],
+  ]) {
+    const blocked = call(args, 3);
+    assert.equal(blocked.error, report.brief);
+    assert.deepEqual(blocked.savedMods, report.savedMods);
+  }
+  const refused = spawnSync(process.execPath, [cli, ...open], {
+    env,
+    encoding: "utf8",
+  });
+  assert.equal(refused.status, 3);
+  assert.equal(refused.stderr.trim(), report.brief);
+  assert.ok(!existsSync(join(home, "ran")));
+  assert.equal(git(root, "rev-parse", "HEAD"), personal);
+  assert.equal(git(root, "rev-parse", first.branch), first.commit);
+  recover(report, saved, env, home);
+  assert.equal(git(root, "rev-parse", "HEAD"), base);
+  assert.equal(git(root, "rev-parse", report.backupBranch), personal);
+  assert.equal(
+    git(root, "show", report.backupBranch + ":work.txt"),
+    "personal",
+  );
+  assert.equal(status().mods[0].id, "first");
+  writeFileSync(
+    join(home, "npm"),
+    '#!/bin/sh\nif [ "$1" = run ]; then cat item.txt > "$HOME/ran"; fi\n',
+    { mode: 0o755 },
+  );
+  env.PATH = home + ":/usr/bin:/bin";
+  assert.equal(call(open).commit, first.commit);
+  assert.equal(readFileSync(join(home, "ran"), "utf8"), "first\n");
+});
+
+test("a new named branch opens without the mods saved on another branch", (t) => {
+  const { call, mod, home } = setup(t, true);
+  const { root } = call(["install", "example/fixture"]);
+  const saved = call(["add", mod("first"), "--repo", root]);
+  git(root, "switch", "-qc", "my-changes");
+  const personal = personalCommit(root);
+  const report = call(["list"], 0, root);
+  assert.deepEqual(report.mods, []);
+  assert.ok(report.note.includes(saved.branch));
+  assert.equal(call(["open", "fixture", "--foreground"]).commit, personal);
+  assert.equal(readFileSync(join(home, "ran"), "utf8"), root);
+  assert.equal(git(root, "rev-parse", saved.branch), saved.commit);
+});
+
+test("a changed branch explains how to save commits and recover each mod set", (t) => {
+  const { call, mod, home, env, repo } = setup(t);
+  const first = call(["add", mod("first")], 0, repo);
+  git(repo, "switch", "-qc", "other");
+  const second = call(["add", mod("second")], 0, repo);
+  git(repo, "switch", "-q", "main");
+  const personal = personalCommit(repo);
+  git(repo, "branch", "mods-" + first.commit.slice(0, 8), personal);
+  const report = call(["status"], 3, repo);
+  assert.match(report.error, /main.*changed/);
+  assert.match(report.error, /choose one/i);
+  assert.equal(report.savedMods.length, 2);
+  assert.equal(git(repo, "rev-parse", "HEAD"), personal);
+  git(repo, "switch", "-q", "--detach", personal);
+  const detached = call(["status"], 0, repo);
+  assert.deepEqual(detached.savedMods, report.savedMods);
+  assert.match(detached.brief, /choose one/i);
+  git(repo, "switch", "-q", "main");
+  for (const original of [first, second]) {
+    const stale = call(["rollback"], 3, repo);
+    const saved = stale.savedMods.find((s) => s.branch === original.branch);
+    assert.deepEqual(saved.mods, [original.mods[0].id]);
+    assert.ok(saved.recover.includes(original.commit));
+    recover(stale, saved, env, home);
+    assert.equal(git(repo, "rev-parse", stale.backupBranch), personal);
+    assert.equal(git(repo, "rev-parse", "main"), personal);
+    assert.equal(git(repo, "rev-parse", "HEAD"), original.commit);
+    assert.equal(call(["status"], 0, repo).mods[0].id, original.mods[0].id);
+    git(repo, "switch", "-q", "main");
+  }
+});

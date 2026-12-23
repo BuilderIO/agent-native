@@ -30,6 +30,9 @@ export class Failure extends Error {
 export function check(ok: unknown, message: string, code = 2): asserts ok {
   if (!ok) throw new Failure(code, message);
 }
+export function shellQuote(s: string) {
+  return "'" + s.replaceAll("'", "'\\''") + "'";
+}
 export const hash = (data: string | Buffer) =>
   createHash("sha256").update(data).digest("hex");
 export const oid = (s: string) => /^[0-9a-f]{40}$/.test(s);
