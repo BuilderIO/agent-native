@@ -535,16 +535,7 @@ export function buildAlternativesPages(
                               publisher.src,
                             ) +
                               " · " +
-                              (publisher.credit
-                                ? link(
-                                    publisher.credit.text,
-                                    publisher.credit.href ?? publisher.source,
-                                  ) +
-                                  (publisher.credit.license
-                                    ? " · " +
-                                      link("License", publisher.credit.license)
-                                    : "")
-                                : link("Source", publisher.source)),
+                              link("Source", publisher.source),
                             "",
                           ]
                         : []),

@@ -1,5 +1,3 @@
-import type { Credit } from "./guides/types";
-
 // Credited publisher examples are separate from the timed workflow captures.
 export const publisherScreens: Partial<
   Record<
@@ -8,11 +6,7 @@ export const publisherScreens: Partial<
       app: string;
       src: string;
       caption: string;
-      /** A shorter description, when the caption also carries a notice. */
-      alt?: string;
       source: string;
-      /** Takes the place of the source link. */
-      credit?: Credit;
       width?: number;
       height?: number;
     }
@@ -30,15 +24,9 @@ export const publisherScreens: Partial<
     app: "VS Code",
     src: "/store-preview/interfaces/devui-vs-code.png",
     caption: // i18n-ignore: Credited English-edition interface caption.
-      "Visual Studio Code splits the workspace into editor groups. Here, two source files sit beside a Markdown preview.",
+      "Visual Studio Code splits the workspace into editor groups. Here, two source files sit beside a Markdown preview. Side-by-side editor. © Microsoft Corporation. Creative Commons Attribution 3.0 United States (creativecommons.org/licenses/by/3.0/us). Unchanged PNG.",
     source:
       "https://code.visualstudio.com/assets/docs/editing/userinterface/sidebyside.png",
-    credit: {
-      // i18n-ignore: Credited English-edition interface caption.
-      text: "Side-by-side editor. © Microsoft Corporation. Creative Commons Attribution 3.0 United States. Unchanged PNG.",
-      href: "https://code.visualstudio.com/assets/docs/editing/userinterface/sidebyside.png",
-      license: "https://creativecommons.org/licenses/by/3.0/us/",
-    },
   },
   "claude-code": {
     app: "Claude Code",
@@ -54,7 +42,6 @@ export const publisherScreens: Partial<
     src: "/store-preview/interfaces/devui-google-chrome.webp",
     caption: // i18n-ignore: Credited English-edition interface caption.
       "Google shows Gemini alongside a recipe in Chrome, with the phone view on the left. Google Chrome is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
-    alt: "Google shows Gemini alongside a recipe in Chrome, with the phone view on the left.", // i18n-ignore: Credited English-edition interface caption.
     width: 2020,
     height: 1137,
     source: "https://www.google.com/chrome/",
