@@ -15,6 +15,7 @@ import { loader } from "../../routes/oss-benchmarks.$app";
 import { benchmarkHref, benchmarkIndex } from "./benchmark-pages";
 import { reviewFor } from "./guides";
 import { StoreAlternatives } from "./store-alternatives";
+import { decodeHtml } from "./store-test-pages";
 
 const site = "https://www.agent-native.com";
 
@@ -152,7 +153,7 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
       if (!listed) continue;
       expect(page.scores).toContainEqual(row);
       expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
-      expect(html).toContain(row.app);
+      expect(decodeHtml(html)).toContain(row.app);
     }
     // oracle-change: The ranking no longer quotes single timings. Each guide shows its own.
     pages.set(slug, html);

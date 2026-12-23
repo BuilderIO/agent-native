@@ -314,7 +314,8 @@ it("keeps additional tasks outside a matched comparison and withholds invalid me
   const matched = view.getByRole("figure");
   const separate = view.getByRole("term");
   // oracle-change: Both matched tasks show two bars, with six submillisecond-precision samples per series.
-  expect(matched.querySelectorAll("[style*=width]")).toHaveLength(4);
+  // oracle-change: App icons set their own width now, so count only the bars.
+  expect(matched.querySelectorAll(":not(img)[style*=width]")).toHaveLength(4);
   const details = view.getByText("Methodology").closest("details");
   const milliseconds = new Intl.NumberFormat("en-US", {
     maximumFractionDigits: 2,

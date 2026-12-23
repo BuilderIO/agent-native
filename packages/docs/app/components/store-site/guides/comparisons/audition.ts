@@ -21,12 +21,13 @@ export const audition: GuideData = {
         id: "spectral-selection",
         name: "Selecting a sound by pitch",
         values: ["verified", "verified", "missing"],
-        note: "Audition and Audacity can isolate a sound by time and pitch. SoundCraft selects a stretch of time across tracks.",
+        note: "We selected a beep by time and frequency in both Audition and Audacity. We didn’t test removing it. SoundCraft selects a stretch of time across tracks.",
         sources: [
           "https://helpx.adobe.com/audition/desktop/editing-audio-files/selecting-audio.html",
           "https://www.audacityteam.org/manual/effects/spectral-tools/spectral-delete",
           "https://github.com/storytold/soundcraft/blob/8e700934fd37f74377b21d8625329ac517012e54/crates/engine/src/cmd/edit.rs#L499-L535",
         ],
+        tested: [0, 1],
       },
       {
         id: "multitrack",
@@ -61,7 +62,7 @@ export const audition: GuideData = {
           "https://www.audacityteam.org/manual/clips/clip-gain",
           "https://github.com/storytold/soundcraft",
         ],
-        tested: [2],
+        tested: [1, 2],
       },
       {
         id: "wav-mix",
@@ -226,13 +227,13 @@ export const audition: GuideData = {
     ],
     [
       "Can Audacity remove fan noise without hurting the voice?",
-      "**Usually, if you’re gentle.** Select a second or two of just the fan, let Audacity learn it, then listen to what it plans to remove. If you can hear words in there, turn it down.",
+      "**Steady fan noise is the best case.** Audacity’s guide recommends taking a noise profile from a stretch with just the fan. Listen to what the filter would remove. If you hear words, reduce the strength.",
       "Audacity’s noise reduction guide",
       "https://www.audacityteam.org/manual/effects/noise-removal-and-repair/noise-reduction",
     ],
     [
       "Can I use my VST plug-ins?",
-      "**In Audacity from its own site, yes, if they’re VST3.** SoundCraft from its own site can load them too. Version 0.21.0 lifted a block on Macs, but some people still get little or no sound from certain plug-ins, so try yours first. The Store versions of both don’t load outside plug-ins.",
+      "**In Audacity from its own site, yes, if they’re VST3.** SoundCraft from its own site can load them too. SoundCraft users have reported very quiet playback on Mac and silent exports on Windows. Try a short export before mixing a whole show. The Store versions of both don’t load outside plug-ins.",
       "What Audacity 4 supports",
       "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.0",
     ],
@@ -244,7 +245,7 @@ export const audition: GuideData = {
     ],
     [
       "What should I send someone who has to change the music later?",
-      "**Separate files for voice and music that start at the same moment.** Once they’re mixed into one file, nobody can pull them apart cleanly.",
+      "**Separate files for voice and music that start at the same moment.** That way the editor can replace or lower the music without changing the voice.",
       "Exporting from Audacity",
       "https://www.audacityteam.org/manual/getting-started/export-your-audio",
     ],
@@ -252,5 +253,5 @@ export const audition: GuideData = {
   takeaway:
     "**Choose Audacity** if you record and clean up voices: podcasts, narration, lectures, interviews. For most of that work you won’t miss Audition.\n\n**Choose SoundCraft** if your recordings are already clean and you want to mix them properly with music.\n\n**Stay with Audition** if you rescue difficult recordings for a living, rely on particular plug-ins, or trade projects with a team that uses Adobe’s apps.",
   method:
-    "Audition, Audacity and SoundCraft were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from the makers’ own help pages. A feedback score needs 40 firsthand reports. Some of Audacity’s are older than the current version. We’re still collecting reports for SoundCraft.\n\nPerformance has no grade because the demanding jobs haven’t been timed on one Mac: opening an hour-long recording, limiting it and mixing twelve tracks. Moving session files between the apps hasn’t been tested either, so there’s no grade for it.",
+    "Audition, Audacity and SoundCraft were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from the makers’ own help pages. We combine firsthand opinions across sources. Bug trackers and support forums help us identify problems but don’t count toward a feedback grade.\n\nPerformance has no grade because the demanding jobs haven’t been timed on one Mac: opening an hour-long recording, limiting it and mixing twelve tracks. Audition sets the standard for its own .sesx files. Neither alternative has a compatibility grade yet because we haven’t tested moving separate WAV tracks from Audition.",
 };

@@ -168,11 +168,6 @@ export const sibelius: GuideData = {
           source: "Bluesky, 2026",
           href: "https://bsky.app/profile/iamed2.bsky.social/post/3mo7xht2vj22x",
         },
-        {
-          text: "I love their composing software but absolutely cannot stand the music sharing site. The fact that now pressing full screen on a score is NOT full screen just so MS can promote “other versions of this score” is so stupid",
-          source: "Bluesky, 2025",
-          href: "https://bsky.app/profile/ericlbacon.bsky.social/post/3lh2nbnj3yk2w",
-        },
       ],
     },
   ],
