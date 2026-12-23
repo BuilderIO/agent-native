@@ -189,7 +189,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
       intro:
         "An open source painting app that reached version 1.0 in 2026 after eight years in the making.",
       good: "**You pay once.** Its manual covers layers, masks, pen pressure and Blender files. It also describes baking the maps that drive wear and dirt, and exporting for Unreal and Unity.",
-      bad: "**The free route is for people who can build software.** The code is open, but the ready-made app costs $19. We haven’t bought it, so we can’t say how it feels to use.",
+      bad: "**The free route is for people who can build software.** The code is open, but the ready-made app costs $19. We built and tried ArmorPaint 1.1 on Linux. We haven’t bought the $19 download.",
       slides: [
         {
           src: "/store-preview/guides/substance-3d-painter/dragon-ship-armorpaint.webp",

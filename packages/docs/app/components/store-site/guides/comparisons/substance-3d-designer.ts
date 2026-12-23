@@ -78,7 +78,7 @@ export const substance3dDesigner: GuideData = {
         id: "adjust-in-painter",
         name: "Adjusting a material in a painting app",
         values: ["verified", "partial", "partial"],
-        note: "Designer’s sliders work in Substance 3D Painter. MaterialCraft’s work in TextureCraft’s desktop app, but the browser edition of TextureCraft only shows them. On Linux, we turned yellow bricks blue inside Material Maker’s own painting project, after rewiring the color. We haven’t moved an adjustable material from it to another app.",
+        note: "Designer’s sliders work in Substance 3D Painter. MaterialCraft’s work in TextureCraft’s desktop app, but the browser edition of TextureCraft only shows them. On Linux, after reconnecting the color control, we changed the bricks from yellow to blue inside Material Maker. We haven’t moved an adjustable material from it to another app.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/manage-parameters/exposing-a-parameter",
           "https://github.com/storytold/texturecraft/blob/v0.7.4/crates/engine/tests/it/materialcraft_link.rs",
@@ -90,7 +90,7 @@ export const substance3dDesigner: GuideData = {
         id: "ready-made-blocks",
         name: "Ready-made patterns and noises",
         values: ["verified", "partial", "verified"],
-        note: "MaterialCraft has a large library. Of its 180 patterns, noises and finished materials, 163 worked with its command-line tool. The rest showed an error or were still running after a minute. Material Maker comes with adjustable patterns and noises too, such as bricks.",
+        note: "MaterialCraft has a large library. Of its 180 patterns, noises and finished materials, 163 worked with its command-line tool. The rest showed an error or were still running after a minute. We changed the brick pattern in Material Maker on Linux.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/nodes-reference-for-substance-graphs/node-library/texture-generators/texture-generators",
           "https://github.com/storytold/materialcraft/issues/548",
@@ -209,7 +209,7 @@ export const substance3dDesigner: GuideData = {
         id: "value-functions",
         name: "Writing your own value functions",
         values: ["verified", "verified", "partial"],
-        note: "Calculate a single value and use it anywhere. Material Maker’s number fields accept formulas, but we couldn’t confirm a way to reuse the result across a project.",
+        note: "Calculate a single value and use it anywhere. Most decimal-number fields in Material Maker accept formulas. We couldn’t confirm a way to share a calculated result throughout the project.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/nodes-reference-for-substance-graphs/atomic-nodes/value-processor",
           "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-workflow.md",
@@ -296,5 +296,5 @@ export const substance3dDesigner: GuideData = {
   takeaway:
     "**Stay with Substance 3D Designer** if other people adjust your materials, or if you rely on its library.\n\n**Look at Material Maker** if you make materials for games or your own 3D work and don’t have Designer projects to bring along. Its manual says it exports for Unity, Unreal and Godot. On Linux, its Blender export gave us six images that opened. Try it on something small first.\n\n**Try MaterialCraft** if you have SBS projects or want a layout like Designer’s, and only need the finished images. Open copies of the projects you care about most before you cancel anything.",
   method:
-    "We checked Substance 3D Designer against Adobe’s documentation and didn’t run it. We tried 14 of the 18 tools in MaterialCraft 0.5.0, in a browser or with its command-line tool on a Mac, and opened eight shared Designer projects in it. The other four rows come from its makers’ documentation and source code. We also tried its 180 ready-made patterns, noises and materials with its command-line tool. 163 worked, and the rest showed an error or were still running after a minute.\n\nWe tried Material Maker 1.8 on Linux. Each row says what we tried, and the rest comes from its documentation and source code. An unknown counts as no. Performance isn’t graded because we haven’t compared these apps on the same material yet.",
+    "We checked Substance 3D Designer against Adobe’s documentation and didn’t run it. We tried 14 of the 18 tools in MaterialCraft 0.5.0, in a browser or with its command-line tool on a Mac, and opened eight shared Designer projects in it. The other four rows come from its makers’ documentation and source code. We also tried its 180 ready-made patterns, noises and materials with its command-line tool. 163 worked, and the rest showed an error or were still running after a minute.\n\nWe tried Material Maker 1.8 on Linux. Each row says what we tried, and the rest comes from its documentation and source code. An unknown counts as no. Performance isn’t graded because we haven’t timed these apps on the same material.",
 };

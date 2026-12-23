@@ -105,7 +105,7 @@ export const substance3dPainter: GuideData = {
         id: "smart-materials",
         name: "Materials that wear at the edges",
         values: ["verified", "verified", "partial", "unknown"],
-        note: "Adobe documents a Metal Edge Wear generator. In TextureCraft’s command-line tool, we used an edge wear mask to expose nickel around the lens. In ArmorPaint on Linux, we got bright edges by using a baked map as a mask, which is a workaround. We couldn’t confirm edge wear in Material Maker, because the map it needs came out blank.",
+        note: "Adobe documents a Metal Edge Wear generator. In TextureCraft’s command-line tool, we used an edge wear mask to expose nickel around the lens. In ArmorPaint on Linux, we got bright edges by using a baked map as a mask, which is a workaround. We couldn’t confirm edge wear in Material Maker. Our curvature map came out blank, and we don’t know why.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/effects/generators/metal-edge-wear",
           "https://github.com/storytold/texturecraft/blob/v0.7.4/docs/features.md#layers-masks-and-smart-materials",
@@ -118,7 +118,7 @@ export const substance3dPainter: GuideData = {
         id: "mesh-map-baking",
         name: "Baking maps from the model",
         values: ["verified", "verified", "verified", "unknown"],
-        note: "Baking records details such as the curvature of a surface so a mask can follow its edges. We baked the camera with TextureCraft’s command-line tool. ArmorPaint’s included plug-in baked three maps of a shoe on Linux. Material Maker’s curvature map came out blank there, and we don’t know why.",
+        note: "Baking records details such as the curvature of a surface so a mask can follow its edges. We baked the camera with TextureCraft’s command-line tool. ArmorPaint’s included plug-in baked three maps of a shoe on Linux. We couldn’t get a curvature map out of Material Maker there.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/baking/how-to-bake-mesh-maps",
           "https://github.com/storytold/texturecraft/blob/v0.7.4/docs/features.md#bake-and-export",
@@ -131,11 +131,11 @@ export const substance3dPainter: GuideData = {
         id: "export-presets",
         name: "Presets for game engines",
         values: ["verified", "verified", "verified", "verified"],
-        note: "Adobe and TextureCraft list presets for Unreal, Unity and Roblox. TextureCraft also lists Godot 4. ArmorPaint’s Unreal and Unity presets put shine and metal in the expected color channels when we exported on Linux. Material Maker lists Unreal, Unity and Godot. Check how the maps look in your engine.",
+        note: "Adobe and TextureCraft list presets for Unreal, Unity and Roblox. TextureCraft also lists Godot 4. We exported with ArmorPaint’s Unreal and Unity presets on Linux and found the metal and roughness information in the expected channels. We didn’t run either engine. Material Maker lists Unreal, Unity and Godot.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/export/output-templates/default-output-templates/default-presets",
           "https://github.com/storytold/texturecraft/blob/v0.7.4/crates/formats/src/presets.rs",
-          "https://github.com/armory3d/armory/blob/4ee0896ae5956deac93aa6d83cb805dee9454953/paint/sources/ui/box_export.c#L128-L145",
+          "https://armorpaint.org/manual",
           "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/doc/export.rst#L7-L42",
         ],
         tested: [2],
@@ -186,7 +186,7 @@ export const substance3dPainter: GuideData = {
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/interface/layer-stack/blending-modes",
           "https://github.com/storytold/texturecraft/blob/v0.7.4/docs/features.md#layers-masks-and-smart-materials",
-          "https://github.com/armory3d/armory/blob/4ee0896ae5956deac93aa6d83cb805dee9454953/paint/sources/ui/tab_layers.c#L811-L828",
+          "https://github.com/armory3d/armory/blob/4ee0896ae5956deac93aa6d83cb805dee9454953/paint/sources/render/make_mesh.c#L369-L426",
           "https://github.com/RodZill4/material-maker/blob/7d6daae3c74c09720afe4138ce09699ab3591ce1/material_maker/panels/paint/paint_layers.gd#L294-L360",
         ],
       },
@@ -289,7 +289,7 @@ export const substance3dPainter: GuideData = {
   gridIntro:
     "**TextureCraft lists most of a painter’s daily tools.** ArmorPaint has the basics, from masks to baking and game exports. Material Maker is a material builder first, and too many of its painting tools are unconfirmed for a grade.",
   takeaway:
-    "**Stay with Substance 3D Painter** if you share projects with a team or have old projects to finish.\n\n**Try TextureCraft** for new props of your own, if you can live with an early version. Keep copies of your work, because its file format may still change.\n\n**Look at ArmorPaint** if you’d rather pay a little once for an app that’s past 1.0. It has fewer of Painter’s tools than TextureCraft, and wear at the edges takes more work.\n\n**Look at Material Maker** if you enjoy building materials and only sometimes paint. It has the fewest painting tools here, and we couldn’t get edge wear working.",
+    "**Stay with Substance 3D Painter** if you share projects with a team or have old projects to finish.\n\n**Try TextureCraft** for new props of your own, if you can live with an early version. Keep copies of your work, because its file format may still change.\n\n**Look at ArmorPaint** if you’d rather pay a little once for an app that’s past 1.0. It has fewer of Painter’s tools than TextureCraft, and wear at the edges takes more work.\n\n**Look at Material Maker** if you enjoy building materials and only sometimes paint. It has the fewest confirmed painting tools here, and we couldn’t confirm edge wear.",
   method:
-    "We checked Substance 3D Painter against Adobe’s documentation and didn’t run it. We used TextureCraft 0.7.4 to bring in a camera model, bake it, add leather, metal and glass with masks and edge wear, and render it, all with its command-line tool. That covers four of the 16 rows: layers and masks, materials that wear at the edges, baking maps from the model, and the realistic preview. The other 12 come from its makers’ documentation and source code. We also opened the finished camera in the desktop app, but didn’t paint in it. We built ArmorPaint 1.1 from its source code on Linux and tried its layers, masks, baking, exports and texture tiles. We haven’t bought the $19 app. We also tried Material Maker 1.8 on Linux. Each row says what we tried, and the rest comes from each app’s manual and source code. An unknown counts as no, and an app with more than one unknown in five gets no features grade. The features grade covers 16 tools: full support counts as one point, partial support as half, and every tool counts the same. Performance isn’t graded because we haven’t timed any of these apps yet. The camera is Camera 01 by Rajil Jose Macatangay, from Poly Haven. Last updated December 2026.",
+    "We checked Substance 3D Painter against Adobe’s documentation and didn’t run it. We used TextureCraft 0.7.4 to bring in a camera model, bake it, add leather, metal and glass with masks and edge wear, and render it, all with its command-line tool. That covers four of the 16 rows: layers and masks, materials that wear at the edges, baking maps from the model, and the realistic preview. The other 12 come from its makers’ documentation and source code. We also opened the finished camera in the desktop app, but didn’t paint in it. We built ArmorPaint 1.1 from its source code on Linux and tried its layers, masks, baking, exports and texture tiles. We haven’t bought the $19 app. We also tried Material Maker 1.8 on Linux. Each row says what we tried, and the rest comes from each app’s manual and source code. An unknown counts as no, and an app with more than one unknown in five gets no features grade. The features grade covers 16 tools: full support counts as one point, partial support as half, and every tool counts the same. Performance isn’t graded because we haven’t timed any of these apps. The camera is Camera 01 by Rajil Jose Macatangay, from Poly Haven. Last updated December 2026.",
 };
