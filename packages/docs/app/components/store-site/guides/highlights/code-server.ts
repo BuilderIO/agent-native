@@ -18,9 +18,9 @@ export const vsCodeOssHighlights: ReviewQuote[] = [
   },
   {
     kind: "good",
-    text: 'I\'ve been running "VSCode" via code-server as a self-hosted solution so I can fire up an IDE on any device including my iPad.',
+    text: "…it's pretty much the exact same experience no matter where I'm connecting from.",
     source: "Hacker News, 2026",
-    url: "https://news.ycombinator.com/item?id=46502971",
+    url: "https://news.ycombinator.com/item?id=47616866",
   },
   {
     kind: "bad",

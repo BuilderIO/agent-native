@@ -1,8 +1,9 @@
 import { Link } from "react-router";
 
 import type { reviewReport } from "../../lib/store-review.server";
+import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { reviewOriginal, reviewSections } from "./guides";
+import { outsideApp, reviewOriginal, reviewSections } from "./guides";
 import { GuideStudies, InlineText } from "./guides/studies";
 import { GoodAndBad } from "./store-app-review";
 import { FeedbackMethod, UserFeedback } from "./store-community";
@@ -15,6 +16,7 @@ import { Development } from "./store-development-chart";
 import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
 import { EditorWindows } from "./store-editor-windows";
+import { appIcon, EvenIcon } from "./store-even-icon";
 import { PsdFidelity } from "./store-file-fidelity";
 import { guideScore } from "./store-file-results";
 import { gradePanels } from "./store-grade-preview";
@@ -36,7 +38,6 @@ import { FeatureReport } from "./store-photo-report";
 import { evidenceUrl } from "./store-photo-report-data";
 import { reviewCopy as copy } from "./store-review-data";
 import { appValues, missingGrades } from "./store-scoring";
-import { AppIcon } from "./store-tiles";
 
 const text =
   "m-0 max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]";
@@ -57,11 +58,13 @@ export function StoreReview({
   grid,
   trials,
   feedback,
-  speeds,
   highlights,
   related,
 }: ReturnType<typeof reviewReport>) {
-  const app = storeApps.find((entry) => entry.id === review.id);
+  const listed = storeApps.find((entry) => entry.id === review.id);
+  // An app that isn't in the Store links to its own website instead.
+  const outside = listed ? undefined : outsideApp(review.name);
+  const app = listed ?? outside;
   if (!app) throw new Error("Unknown app: " + review.id);
   const original = reviewOriginal(review);
   const trial = trials.at(0);
@@ -72,22 +75,13 @@ export function StoreReview({
     {
       id: "reports-" + review.id,
       name: review.name,
-      icon: <AppIcon app={app} size={20} />,
+      icon: <EvenIcon src={appIcon(app)} size={20} />,
       highlights,
     },
     {
       id: "reports-original",
       name: original.name,
-      icon: (
-        <img
-          src={original.icon}
-          width={20}
-          height={20}
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-      ),
+      icon: <EvenIcon src={original.icon} size={20} />,
       highlights: [],
     },
   ].flatMap((product) => {
@@ -110,7 +104,7 @@ export function StoreReview({
   const editors = [
     {
       name: app.name,
-      icon: "/store-preview/icons/" + app.icon,
+      icon: appIcon(app),
       shot: windows[0],
       slides: pairs ? [pairs.slides[0]] : review.slides,
     },
@@ -127,9 +121,19 @@ export function StoreReview({
           ),
     },
   ];
+  const galleries = editors.filter(({ slides }) => slides.length > 0);
   const { verdict } = review;
   const products = [
-    appGrades(app, review.name, score, fieldwork, "reports-" + app.id),
+    appGrades(
+      app,
+      review.name,
+      score,
+      fieldwork,
+      // An app nobody has reviewed yet has no reports to jump to.
+      reports.some(({ id }) => id === "reports-" + app.id)
+        ? "reports-" + app.id
+        : "scoring",
+    ),
     originalGrades(
       original.name,
       original.name,
@@ -144,7 +148,7 @@ export function StoreReview({
         <GridInner className="flex flex-col gap-10 px-[var(--b-hero-px)] py-[var(--spacing-12)] md:gap-14">
           <header className="grid items-center gap-8 md:grid-cols-2">
             <div className="flex min-w-0 flex-col gap-5">
-              <AppIcon app={app} size={72} />
+              <EvenIcon src={appIcon(app)} size={72} />
               <h1 className="m-0 text-balance text-[clamp(2.25rem,4.5vw,4.5rem)] font-medium leading-[1.06] tracking-[-0.04em]">
                 {app.name}
                 <span className="mt-2 block text-[clamp(1.25rem,2vw,2rem)] leading-tight font-normal tracking-[-0.02em] text-[var(--b-text-secondary)]">
@@ -160,9 +164,14 @@ export function StoreReview({
               </p>
 
               <div className="flex flex-wrap items-center gap-5">
-                <StoreActions type="app" id={app.id} />
-                {app.source && (
-                  <a className={link} href={app.source}>
+                {listed && <StoreActions type="app" id={listed.id} />}
+                {outside && (
+                  <Button variant="cta" href={outside.href}>
+                    {outside.action}
+                  </Button>
+                )}
+                {listed?.source && (
+                  <a className={link} href={listed.source}>
                     {copy.source}
                   </a>
                 )}
@@ -216,16 +225,18 @@ export function StoreReview({
             <p className={text}>
               <Highlights text={review.body} />
             </p>
-            <div className="grid min-w-0 gap-6 md:grid-cols-2">
-              {editors.map(({ name, slides }) => (
-                <div className="min-w-0" key={name}>
-                  <h3 className="mt-0 mb-3 font-medium">
-                    <EditorLabel name={name} />
-                  </h3>
-                  <InterfaceGallery slides={slides} />
-                </div>
-              ))}
-            </div>
+            {galleries.length > 0 && (
+              <div className="grid min-w-0 gap-6 md:grid-cols-2">
+                {galleries.map(({ name, slides }) => (
+                  <div className="min-w-0" key={name}>
+                    <h3 className="mt-0 mb-3 font-medium">
+                      <EditorLabel name={name} />
+                    </h3>
+                    <InterfaceGallery slides={slides} />
+                  </div>
+                ))}
+              </div>
+            )}
             <p className={text}>
               <Highlights text={review.result} />
             </p>
@@ -258,12 +269,7 @@ export function StoreReview({
             <FileCompatibility {...compatibility} />
           )}
           {timings && (
-            <EditorPerformance
-              {...timings}
-              extras={extras}
-              slug={review.id}
-              speeds={speeds}
-            />
+            <EditorPerformance {...timings} extras={extras} slug={review.id} />
           )}
           <Prices names={grid.apps} plans={original.plans} />
           {reports.length > 0 && (
@@ -297,20 +303,10 @@ export function StoreReview({
             title={copy.related}
             items={related.map(({ icon, ...item }) => ({
               ...item,
-              icon: (
-                <img
-                  alt=""
-                  src={icon}
-                  width={32}
-                  height={32}
-                  loading="lazy"
-                  decoding="async"
-                  className="size-8 shrink-0 rounded-[22%] object-contain"
-                />
-              ),
+              icon: <EvenIcon src={icon} size={32} />,
             }))}
           />
-          <HowWeGrade>
+          <HowWeGrade original={original.name}>
             <p className={text}>{review.edition}</p>
             {review.feedback && <p className={text}>{review.feedback}</p>}
             {review.method?.map((parts, i) => (

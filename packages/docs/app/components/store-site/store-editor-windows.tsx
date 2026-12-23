@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { EvenIcon } from "./store-even-icon";
 import { Highlights } from "./store-highlights";
 import { StoreScreenshot } from "./store-tiles";
 
@@ -71,17 +72,9 @@ export function EditorWindows({
               key={name}
               aria-pressed={active === i}
               onClick={() => setActive(i)}
-              className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-sm text-[var(--b-text-secondary)] hover:bg-white/5 aria-pressed:bg-white/10 aria-pressed:text-[var(--b-text-primary)]"
+              className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-sm text-[var(--b-text-secondary)] hover:bg-white/5 aria-pressed:bg-white/10 light:hover:bg-black/4 light:aria-pressed:bg-black/7 aria-pressed:text-[var(--b-text-primary)]"
             >
-              <img
-                decoding="async"
-                loading="lazy"
-                src={icon}
-                alt=""
-                className="size-[22px] object-contain"
-                width={22}
-                height={22}
-              />
+              <EvenIcon src={icon} size={22} />
               {name}
             </button>
           ))}

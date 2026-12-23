@@ -70,7 +70,7 @@ export function storeModPage(mod: Mod, copy = enUS.store) {
 // English app reviews take precedence over the main comparison. Keep other
 // comparisons in the related section, without repeating the primary link.
 export function listingGuides(appId: string, locale: string) {
-  const guides = alternativesForApp(appId);
+  const guides = alternativesForApp(appId, locale);
   const review = locale === "en-US" ? reviewFor(appId) : undefined;
   const alternative = listingCopy(appId)?.alternative;
   const comparisonGuide = guides.find((guide) => guide.name === alternative);
@@ -236,7 +236,9 @@ export function appsMarkdown() {
         const page = storeAppPage(app);
         return [
           `- [${app.name}](${page.path}) · ${page.description}`,
-          ...alternativesForApp(app.id).map((guide) => comparisonLink(guide)),
+          ...alternativesForApp(app.id, "en-US").map((guide) =>
+            comparisonLink(guide),
+          ),
         ].join(" · ");
       }),
       "",

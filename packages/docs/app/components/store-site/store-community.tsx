@@ -17,7 +17,7 @@ const colors = ["bg-emerald-300", "bg-amber-200", "bg-rose-300"];
 const labels = ["positive", "mixed", "negative"];
 
 function FeedbackBar({ reports }: { reports: Reports }) {
-  const { counts, text, plus } = feedbackSummary(reports);
+  const { counts, text, plus, phoneNote } = feedbackSummary(reports);
   return (
     <div className="text-sm">
       <div className="flex items-center gap-3">
@@ -36,8 +36,13 @@ function FeedbackBar({ reports }: { reports: Reports }) {
         )}
         <span className="shrink-0 tabular-nums">{text}</span>
       </div>
-      {plus && (
-        <p className="mt-2 mb-0 text-[var(--b-text-secondary)]">{plus}</p>
+      {[phoneNote, plus].map(
+        (note) =>
+          note && (
+            <p key={note} className="mt-2 mb-0 text-[var(--b-text-secondary)]">
+              {note}
+            </p>
+          ),
       )}
     </div>
   );

@@ -432,12 +432,6 @@ export const wordAlternatives: AlternativesGuide = {
             "GenOffice Docs lists the headings beside the page and keeps the report’s chart.",
         },
         {
-          src: "/store-preview/guides/word/paper-genoffice-docs.webp",
-          alt: "A research paper with equations in GenOffice Docs",
-          caption:
-            "GenOffice Docs opens Word’s equations, but check the symbols. Here, the bar over the last y is out of place.",
-        },
-        {
           src: "/store-preview/guides/word/letter-genoffice-docs.webp",
           alt: "A newsletter with a wide nebula photograph in GenOffice Docs",
           caption: "GenOffice Docs keeps the photograph across the page.",
