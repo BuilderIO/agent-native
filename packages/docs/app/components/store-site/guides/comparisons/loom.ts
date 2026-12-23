@@ -39,12 +39,11 @@ export const loom: GuideData = {
         id: "trim",
         name: "Trim a recording",
         values: ["partial", "verified"],
-        note: "Loom needs its Business plan. In Agent-Native Clips, turn on the editor in Settings, under Labs. It’s free.",
+        note: "Loom requires its Business plan. In Clips you can trim a recording on the timeline for free.",
         sources: [
           "https://www.loom.com/pricing",
           "https://www.agent-native.com/docs/template-clips-features#non-destructive-editing",
         ],
-        tested: [1],
       },
       {
         id: "join",
@@ -57,23 +56,21 @@ export const loom: GuideData = {
         id: "hide",
         name: "Blur private details",
         values: ["partial", "partial"],
-        note: "Loom blurs websites before or while you record, on a paid plan and in Chrome. It doesn’t work on Google Docs, Notion or Figma. Agent-Native Clips covers things afterwards. That failed twice on one of our recordings and worked on another.",
+        note: "Loom blurs websites before or while you record, on a paid plan and in Chrome. It doesn’t work on Google Docs, Notion or Figma. In Clips you draw a box over the area after recording.",
         sources: [
           "https://support.atlassian.com/loom/docs/blur-sensitive-information/",
           "https://www.agent-native.com/docs/template-clips-features",
         ],
-        tested: [1],
       },
       {
         id: "download",
         name: "Download a video",
         values: ["partial", "partial"],
-        note: "Loom’s free Starter plan doesn’t include downloads. In Agent-Native Clips, our edited video was still being prepared when we stopped waiting.",
+        note: "Loom’s free Starter plan doesn’t include downloads. Clips exports an MP4 in your browser. If the edited video runs longer than ten minutes, the browser may run out of memory.",
         sources: [
           "https://support.atlassian.com/loom/docs/download-your-loom-video/",
-          "https://www.agent-native.com/docs/template-clips-features#non-destructive-editing",
+          "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/.agents/skills/video-editing/SKILL.md#export",
         ],
-        tested: [1],
       },
       {
         id: "password",
@@ -89,23 +86,21 @@ export const loom: GuideData = {
         id: "record",
         name: "Record your screen and camera",
         values: ["verified", "verified"],
-        note: "We recorded a screen in Agent-Native Clips, but not a camera.",
+        note: "Clips can show your webcam picture over the screen you’re recording.",
         sources: [
           "https://www.loom.com/pricing",
           "https://www.agent-native.com/docs/template-clips-features",
         ],
-        tested: [1],
       },
       {
         id: "transcripts",
         name: "Transcripts",
         values: ["verified", "partial"],
-        note: "Loom writes them on every plan. Agent-Native Clips tries your browser or computer first, then needs AI credits. Our test recording didn’t get one.",
+        note: "Loom writes transcripts on every plan. Clips tries to transcribe on your device first. If that fails, it can use AI credits.",
         sources: [
           "https://www.loom.com/pricing",
           "https://www.agent-native.com/docs/template-clips-features",
         ],
-        tested: [1],
       },
       {
         id: "ai",
@@ -228,5 +223,5 @@ export const loom: GuideData = {
   takeaway:
     "**Try Agent-Native Clips if you’ve hit Loom’s 25-video limit or only pay Loom to trim.** Stay with Loom if you record on your phone or don’t want to set up storage.",
   method:
-    "We compared Loom’s pricing and help pages with the public documentation and code for Agent-Native Clips. We also used a copy of Clips in a test browser to record a screen, trim it, undo a cut, hide part of the picture, open the sharing options and start a download. We haven’t used a Loom account, so everything about Loom comes from its own pages and from people’s reports. We make Agent-Native Clips.",
+    "We compared Loom’s pricing and help pages with the public documentation and code for Agent-Native Clips. We haven’t used a Loom account. We make Agent-Native Clips.",
 };

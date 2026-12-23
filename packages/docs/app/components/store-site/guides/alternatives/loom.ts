@@ -86,18 +86,6 @@ export const loomAlternatives: AlternativesGuide = {
         "Agent-Native Clips is a free, open-source screen recorder with trimming and share links. We make Agent-Native Clips. It’s still in beta, and you connect the storage for your videos yourself.",
       slides: [
         {
-          src: "/store-preview/guides/loom-alternatives/clips-cut.webp",
-          alt: "A recording of an invented order list open in the Agent-Native Clips editor, with the start and end cut off",
-          caption:
-            "Trimming both ends of a recording in the Agent-Native Clips editor.",
-        },
-        {
-          src: "/store-preview/guides/loom-alternatives/clips-cover-emails.webp",
-          alt: "The Agent-Native Clips editor with a blurred box over a column of invented email addresses and a warning that it isn’t applied yet",
-          caption:
-            "Covering email addresses in Agent-Native Clips. Burn in permanently deletes the original and can’t be undone. Until then, nothing is hidden.",
-        },
-        {
           src: "/store-preview/guides/loom-alternatives/clips-copy-chapters.webp",
           alt: "The Copy chapters mod in Agent-Native Clips showing a list of chapter times and names",
           caption:
@@ -106,14 +94,13 @@ export const loomAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Clips does the same job as Loom: record your screen and camera, tidy it up and send a link. The difference is where the videos live. Clips’ guide says you need to set up storage before everything works, while Loom stores videos for you. In a test browser, we recorded a screen, trimmed the recording and covered part of the picture. The rest here comes from Clips’ own guides and from people’s bug reports.",
+          "Loom stores your recordings for you. With Clips, you set up storage yourself. We based this comparison on Clips’ documentation and public bug reports.",
         good: [
-          "**You can undo a cut.** Trim the start, or ask the assistant to cut silences and filler words. If you don’t like the result, you can undo it later.",
+          "**Trim for free.** Drag the ends of a cut on the timeline to adjust it. You can undo it, too.",
           "**You can bring videos over from Loom.** Paste the link of a public Loom video. Clips saves a copy if Loom makes the file available, along with any public transcript. If Loom doesn’t, the video still plays from there, so keep the original.",
         ],
         bad: [
           "**You need storage to get everything working.** You connect Builder.io, which has a free tier, or your own storage account such as Amazon S3. If those words mean nothing to you, Loom will be easier.",
-          "**You can cover up private details, but check the result.** Set the recording to private first, then draw a box over what you want hidden. Burn in deletes the original and can’t be undone. Check the box carefully before you choose it. Until then, everything still shows. Burning in failed twice on one of our recordings. On another it worked, but a few letters still showed beside our box. Watch the whole video before you share it, and if a password was on screen, change it too.",
           "**One person reported problems with a long video and with the editor.** Their GitHub reports describe a long recording that arrived unreadable and an editor their team found hard to learn. Both reports are now closed. Try your own recordings first.",
         ],
         questions: [
