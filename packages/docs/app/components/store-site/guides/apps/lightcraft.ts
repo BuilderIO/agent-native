@@ -8,7 +8,10 @@ export const lightcraft: AppGuide = {
   title: "LightCraft review: Can it replace Lightroom in 2027?",
   description:
     "LightCraft suits people who edit now and then on one computer. Keep Lightroom for paid work, phone editing or edits that must keep the same colors.",
-  edition: "Checked December 2026 · LightCraft 0.22.0 and 0.23.0 for Mac",
+  intro:
+    "LightCraft puts the photos, ratings and sliders where a Lightroom user would look for them. But will your favorite RAW files still look the same?",
+  edition:
+    "December 2026 · We tried the 0.22.0 web edition that Get installs and versions 0.22.0 and 0.23.0 for Mac.",
   choice:
     "A free, open-source Lightroom alternative for Mac, Windows and Linux",
   reason:
@@ -17,20 +20,20 @@ export const lightcraft: AppGuide = {
     src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
     width: 2160,
     height: 1350,
-    alt: "A misty purple heath at sunrise in LightCraft, with thumbnails below and light and color sliders on the right",
+    alt: "A misty purple heath at sunrise in LightCraft for Mac, with thumbnails below and light and color sliders on the right",
   },
   verdict: {
     intro:
       "LightCraft sets out to be a free Lightroom, and it looks the part. It suits someone with a folder of photos on one computer who doesn't want to pay $11.99 a month to edit a few of them. It suits you less if you shoot RAW and love how Lightroom makes those files look.",
     good: [
-      "**You'll know where things are.** Stars, flags, side-by-side comparison and the light and color sliders are where a Lightroom user would look for them. One person who tried it for color correction found it very similar.",
-      "**Your presets can come with you.** LightCraft's makers say their desktop app reads current and older Lightroom preset files, though not Adobe's own color profiles.",
-      "**Your originals stay put.** LightCraft saves your edits separately from the photo, on your own computer. If you stop using it, the files you shot are exactly as you left them.",
+      "**You can check focus on two shots at once.** In LightCraft for Mac, zoom in on one photo and the other follows. You can rate your pick without leaving the comparison.",
+      "**The desktop app can read Lightroom presets.** Its makers say it accepts both .xmp and .lrtemplate files. Check the color afterwards, especially if the preset needs a separate profile.",
+      "**Your originals stay put.** LightCraft’s makers say the desktop app saves your edits separately on your computer.",
     ],
     bad: [
-      "**RAW photos may not look the way you expect.** For many cameras, LightCraft estimates the colors, so the same slider values give you a different picture. Several photographers found their RAW files flat, washed out or simply worse than in Lightroom.",
-      "**Masks let people down.** Darkening a sky by hand worked for us. For most photos, the one-click Sky and Subject buttons follow simple rules instead of using an AI model, according to LightCraft's documentation.",
-      "**It stays on one computer.** There's no phone app, no cloud library and no way to share an album as a web page. With Lightroom, you can start an edit on your phone and finish it on a laptop.",
+      "**Check the colors in RAW photos.** LightCraft’s makers say it estimates color for many cameras from the JPEG inside the RAW file. Matching Lightroom’s slider settings can give you a different picture.",
+      "**Check what the automatic masks select.** On one photo in the web edition, Sky included the mountains and Subject drew a soft circle in the middle. Neither followed the edges in the photo.",
+      "**You need your own backup.** LightCraft has no cloud library or shared web albums. Keep Lightroom if you want to start an edit on your phone and finish it on a laptop.",
     ],
   },
   slides: [
@@ -38,7 +41,7 @@ export const lightcraft: AppGuide = {
       src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
       alt: "A misty purple heath at sunrise in LightCraft, with light and color sliders on the right",
       caption:
-        "LightCraft puts thumbnails below the photo and sliders on the right. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
+        "LightCraft for Mac puts thumbnails below the photo and sliders on the right. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
       width: 2160,
       height: 1350,
       credit: {
@@ -50,7 +53,7 @@ export const lightcraft: AppGuide = {
       src: "/store-preview/guides/lightroom/compare-lightcraft.webp",
       alt: "Two sunrise photos of a heath side by side in LightCraft with stars under each",
       caption:
-        "The same pair in LightCraft. **Zoom into one and the other follows,** so you can check focus on both.",
+        "The same pair in LightCraft for Mac. **Zoom into one and the other follows,** so you can check focus on both.",
       credit: {
         text: "Photo: Kees, CC0",
         href: "https://discuss.pixls.us/t/13804",
@@ -60,7 +63,7 @@ export const lightcraft: AppGuide = {
       src: "/store-preview/guides/lightroom/mask-lightcraft.webp",
       alt: "The heath photo in LightCraft with a red overlay across the sky and a panel of mask tools",
       caption:
-        "Darkening the sky in LightCraft. **Two lines on the photo show where the change starts and ends.**",
+        "Darkening the sky in LightCraft for Mac. **Two lines on the photo show where the change starts and ends.**",
       credit: {
         text: "Photo: Kees, CC0",
         href: "https://discuss.pixls.us/t/13804",
@@ -68,25 +71,25 @@ export const lightcraft: AppGuide = {
     },
   ],
   headline: "How does LightCraft feel next to Lightroom?",
-  body: "Very familiar. The photo sits in the middle, thumbnails run along the bottom, and the editing panels come in much the same order: light, color, effects, detail. **If you've used Lightroom, you can start straight away.** It's also young. The first version came out in October 2026, its makers still call it alpha software, and people run into tools that are missing or don't work well yet.",
+  body: "LightCraft for Mac puts thumbnails along the bottom and the editing panels on the right. **Light, color, effects and detail follow much the same order as in Lightroom.** LightCraft’s makers still call it alpha software.",
   result:
     "In our test, LightCraft for Mac kept a five-star rating and a Pick flag after a restart. The stars also went into the exported JPEG.",
-  snag: "The Pick flag didn't. It stayed in LightCraft's own library, so use stars for anything another app needs to see.",
+  snag: "The Pick flag stayed in the Mac app’s library. We couldn’t find it in the exported JPEG, so use stars if you want the rating in the file.",
   comparison: "Features",
   tradeoff:
-    "LightCraft covers the everyday work: ratings, albums, comparing shots, brightening one area by hand and copying edits across a shoot. **Lightroom adds phone editing, cloud sync, web albums and AI enlarging.** Several other tools exist in LightCraft but do less, such as sky and subject selection, object removal and noise cleanup. LightCraft needs no account, and it also runs on Linux.",
+    "In LightCraft for Mac we compared photos, rated them and darkened a sky by hand. **Lightroom adds phone editing, cloud sync and shared web albums.** If you use those every day, switching means changing how you organize and share your work.",
   compatibility: {
     heading: "Will your RAW photos look right in LightCraft?",
-    body: "They'll probably open, but don't count on Lightroom's look. LightCraft's makers have checked 557 of the 1,446 cameras on Adobe's list with real files, and estimate that those cover most photographers. **Color is the weaker part.** For many cameras LightCraft works it out from the small JPEG inside the RAW file, and its makers say it's close to Lightroom's but not the same. Some files open only as a preview, so you can't edit the full RAW. They include Nikon High Efficiency files, compressed Olympus and OM System files, uncompressed files from a few Nikons, and files from some older or medium-format cameras. Try ten of your own photos before you move a whole shoot.",
+    body: "**Check your camera and the kind of RAW file it saves.** LightCraft’s makers verified files from 557 of the 1,446 camera models on Adobe’s list for version 0.23.0. They say Nikon High Efficiency files and compressed Olympus and OM System files open only as previews.\n\n**Compare the color with a finished photo.** We opened the same Canon RAW files in Lightroom and LightCraft for Mac. Matching the sliders didn’t give us identical pictures. Keep your original edits until you’re happy with the results.",
     evidence: {
       label: "What LightCraft's makers say about RAW files",
       href: "https://github.com/storytold/lightcraft/blob/v0.23.0/docs/raw-parity.md",
     },
   },
   takeaway:
-    "**Choose LightCraft if you edit on one computer, now and then, and like what it does with your own photos.** Keep Lightroom for paid work, for editing on your phone, or if you have years of finished edits that must look the same. If you want layers and text as well, Pixelmator Pro costs $49.99 once on a Mac.",
+    "**Try LightCraft if you sort and edit on one computer.** Start with a copy of a finished shoot. Keep Lightroom if you edit on your phone, share web albums or need years of finished edits to look the same.",
   feedback:
-    "LightCraft has grades for features and development. Compatibility isn't graded, because we haven't checked LightCraft's saved edits in Lightroom, so its overall score says “so far”. Speed and user feedback aren't graded either. Most of the feature list comes from what each maker publishes. We tried three of the features ourselves in both apps: ratings and flags, comparing two photos, and adjusting one area by hand.",
+    "We compared photos and darkened a sky in Lightroom 10.1 and LightCraft 0.23.0 for Mac. We checked ratings and flags in Lightroom and LightCraft 0.22.0 for Mac. In the web edition of LightCraft, we compared two photos, brightened a sky with a gradient and gave a sample photo four stars and a Pick flag.",
   original: "lightroom",
   studies: {},
   stories: [
@@ -97,13 +100,13 @@ export const lightcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Pick two photos, open Compare and zoom in. **Both move together, so you see the same detail in each.** You can star or flag the better one without leaving. In the LightCraft from our Store, the free Blink Compare mod flips between the two in the same spot, which makes a small change in focus easier to see. Both photos stay selected after you flag one, so click your favorite before you export.",
+            "In LightCraft for Mac, pick two photos, open Compare and zoom in. **Both move together, so you see the same detail in each.** Flagging a favorite can leave both photos selected. Click just the one you want before exporting. The optional Blink Compare mod switches between the two shots at the same zoom.",
           ],
         },
         {
           images: [
             {
-              label: "LightCraft",
+              label: "LightCraft for Mac",
               src: "/store-preview/guides/lightroom/compare-lightcraft.webp",
               alt: "Two sunrise photos of a heath side by side in LightCraft, with stars under each",
               width: 2160,
@@ -113,7 +116,7 @@ export const lightcraft: AppGuide = {
               label: "LightCraft",
               src: "/store-preview/guides/lightroom/blink-compare-lightcraft.webp",
               alt: "A flower picture filling LightCraft's window while the Blink Compare mod shows the second of two versions",
-              detail: "with the mod",
+              detail: "Blink Compare mod",
               width: 1280,
               height: 800,
             },
@@ -137,10 +140,10 @@ export const lightcraft: AppGuide = {
       kind: "images",
       id: "darken-the-sky",
       heading: "Can you darken just the sky in LightCraft?",
-      body: "Yes. Drag a gradient down from the top and only that part of the photo changes. **The red shows what LightCraft will darken**, and it fades out as it reaches the flowers. Lightroom does it the same way. For a skyline or a person, Lightroom's one-click selections are probably the safer bet, though we haven't compared them. LightCraft has Sky and Subject buttons too, but its documentation says that for most photos they follow simple rules instead of using an AI model, and users complain about the results.",
+      body: "Yes. In LightCraft for Mac and Lightroom, we dragged a gradient down from the top of the photo. **The red shows where the sky will darken.** The effect fades before it reaches the flowers. We placed the gradients by hand, so they cover slightly different areas.",
       images: [
         {
-          label: "LightCraft",
+          label: "LightCraft for Mac",
           src: "/store-preview/guides/lightroom/mask-lightcraft.webp",
           alt: "The heath photo in LightCraft with a red overlay across the sky and a panel of mask tools",
           width: 2160,
@@ -201,11 +204,11 @@ export const lightcraft: AppGuide = {
     {
       kind: "images",
       id: "ratings-travel",
-      heading: "Do LightCraft's star ratings show up in other apps?",
-      body: "They should. With Metadata set to All, LightCraft wrote our five stars into the JPEG in both of the usual places, EXIF and XMP. **We haven't opened that file in Lightroom, so try one before you rely on it.** The same window makes a smaller copy for email or a website, and can leave out where the photo was taken.",
+      heading: "Does a LightCraft star rating travel with a JPEG?",
+      body: "**The five stars made it into the JPEG.** In LightCraft 0.22.0 for Mac, we set Metadata to All and found the rating in both EXIF and XMP. We couldn’t find the Pick flag in either. We haven’t opened that JPEG in Lightroom.",
       images: [
         {
-          label: "LightCraft",
+          label: "LightCraft for Mac",
           src: "/store-preview/guides/lightroom/export-lightcraft.webp",
           alt: "LightCraft's Export window with the size set to 2048 pixels, Metadata set to All and a box for removing location info",
           width: 1440,
@@ -230,13 +233,13 @@ export const lightcraft: AppGuide = {
     ],
     [
       "Can I move my Lightroom Classic library to LightCraft?",
-      "Yes, according to LightCraft's documentation for its desktop app. It says LightCraft reads your catalog without changing it and brings over ratings, flags, keywords, collections and the edits it supports. **Edits won't look exactly the same**, and Smart Collections turn into ordinary albums. Keep Lightroom until you've checked the photos you care about.",
+      "LightCraft’s desktop guide says the app reads your catalog without changing it and brings over ratings, flags, keywords, collections and supported edits. **Edits can look different**, and Smart Collections become ordinary albums. In the web edition, Import Lightroom Catalog closed the menu without letting us choose a file.",
       "What LightCraft brings over from Lightroom",
       "https://github.com/storytold/lightcraft/blob/v0.23.0/docs/lightroom-catalog-import.md",
     ],
     [
       "Will my Lightroom presets work in LightCraft?",
-      "Many should, though they may look a little different. LightCraft's documentation says presets built on Lightroom's basic profiles, such as Adobe Color, use its own versions. **A preset that gets its whole look from a separate profile file may change nothing in version 0.23.0.** The report about that is still open.",
+      "LightCraft’s makers say the desktop app reads Lightroom presets and substitutes its own version of Adobe Color. **A preset that needs a separate profile may have no visible effect in version 0.23.0.** On the web, Import Profiles & Presets closed the menu without letting us choose a file.",
       "The report about presets",
       "https://github.com/storytold/lightcraft/issues/1001",
     ],
@@ -247,8 +250,8 @@ export const lightcraft: AppGuide = {
       "https://www.agent-native.com/apps/alternatives/pixelmator/",
     ],
     [
-      "Is the LightCraft in the Agent-Native Store the full version?",
-      "Not quite. It imports, sorts, edits and exports photos, but it can't open a Lightroom Classic catalog or import Lightroom presets. **For those, use the desktop app from LightCraft's makers.**",
+      "Which edition of LightCraft does Get install?",
+      "Get installs LightCraft 0.22.0 for the web. **Our pictures show the Mac app.** On the web we could rate and compare photos, but Print and Contact Sheet PDF were unavailable even with a photo selected.",
       "How the Store version differs",
       "https://www.agent-native.com/apps/alternatives/lightroom/",
     ],
@@ -278,7 +281,7 @@ export const lightcraft: AppGuide = {
     },
     {
       name: "LightCraft",
-      love: "**A familiar layout and Lightroom presets that carry over**, for free.",
+      love: "**Familiar controls for editing color.** One person who tried color correction found the layout very similar to Lightroom.",
       miss: "**Better color from RAW files, and masks they can trust.**",
       quotes: [
         {

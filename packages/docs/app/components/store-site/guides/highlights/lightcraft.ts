@@ -20,6 +20,6 @@ export const lightcraftHighlights: ReviewQuote[] = [
     kind: "bad",
     text: "LightCraft's exposure slider doesn't even work well. Blows everything out.",
     source: "Hacker News, 2026",
-    url: "https://news.ycombinator.com/item?id=50068894",
+    url: "https://news.ycombinator.com/item?id=50070262",
   },
 ];
