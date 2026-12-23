@@ -20,7 +20,7 @@ export const illustrator: OriginalGuide = {
       width: 2200,
       height: 1375,
       credit: {
-        text: "Map: U.S. National Park Service",
+        text: "Map: U.S. National Park Service (public domain)",
         href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
       },
     },
@@ -32,7 +32,7 @@ export const illustrator: OriginalGuide = {
       width: 2200,
       height: 1375,
       credit: {
-        text: "Map: U.S. National Park Service",
+        text: "Map: U.S. National Park Service (public domain)",
         href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
       },
     },
@@ -44,7 +44,7 @@ export const illustrator: OriginalGuide = {
       width: 2200,
       height: 1375,
       credit: {
-        text: "Map: U.S. National Park Service",
+        text: "Map: U.S. National Park Service (public domain)",
         href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
       },
     },
@@ -56,13 +56,13 @@ export const illustrator: OriginalGuide = {
       width: 2200,
       height: 1375,
       credit: {
-        text: "Map: U.S. National Park Service",
+        text: "Map: U.S. National Park Service (public domain)",
         href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
       },
     },
   ],
   plans:
-    "Illustrator costs $22.99 a month on a yearly plan in the US, with a 7-day free trial. Checked December 2026.",
+    "Illustrator requires a subscription. Check Adobe’s current terms before choosing a plan.",
   choices: [
     [
       "Inkscape",
@@ -71,43 +71,5 @@ export const illustrator: OriginalGuide = {
     ],
   ],
   guideLink: "Compare all the free Illustrator alternatives",
-  studies: [
-    {
-      kind: "images",
-      id: "denali-map",
-      heading: "The same Illustrator map, opened in VectorCraft",
-      body: "About 1% of the picture changed when VectorCraft opened this map. Most of that is lettering that moved slightly. **Look near the bottom for the label that runs into its road sign.** We made the VectorCraft copy with its command-line tool.",
-      images: [
-        {
-          label: "Original",
-          src: "/store-preview/guides/illustrator/denali-map-original.webp",
-          alt: "The National Park Service’s own PDF of the Denali map",
-          width: 3200,
-          height: 2295,
-        },
-        {
-          label: "VectorCraft",
-          src: "/store-preview/guides/illustrator/denali-map-vectorcraft.webp",
-          alt: "The same map exported from VectorCraft",
-          width: 3200,
-          height: 2294,
-        },
-        {
-          label: "What changed",
-          src: "/store-preview/guides/illustrator/denali-map-difference.webp",
-          alt: "The differences between the two maps marked in red",
-          width: 3200,
-          height: 2295,
-        },
-      ],
-      credit: [
-        "Map: ",
-        {
-          text: "U.S. National Park Service",
-          href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
-        },
-        ", public domain.",
-      ],
-    },
-  ],
+  studies: [],
 };

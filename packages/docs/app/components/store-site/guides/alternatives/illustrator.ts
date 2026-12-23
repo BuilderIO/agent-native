@@ -3,12 +3,12 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const illustratorAlternatives: AlternativesGuide = {
   slug: "illustrator",
-  lead: "All three of these apps can fix a simple logo. The trouble starts when a client sends an Illustrator file, or a printer asks for one. VectorCraft gets surprisingly close to Illustrator for everyday drawing. SVG-Edit is all you need to fix a small icon. **Choose by the files you have to hand over, and the rest is easy.**",
+  lead: "A logo for a website and a logo a client wants to edit in Illustrator can look identical. Can VectorCraft or SVG-Edit give you the file you need to hand over?",
   overview:
     "Illustrator and VectorCraft’s web version put the drawing tools on the left and the settings on the right. Both let you hide or lock individual layers. **SVG-Edit opens in your browser with a white canvas and a small strip of tools. It needs an SVG copy of an Illustrator drawing.**",
   original: {
     intro:
-      "The standard for professional logos, packaging and print, and the file format everyone else asks for.",
+      "Adobe’s drawing app for logos, packaging and print, with its own editable .ai format.",
     slides: [
       {
         src: "/store-preview/guides/illustrator/denali-map-window-illustrator.webp",
@@ -18,7 +18,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         width: 2200,
         height: 1375,
         credit: {
-          text: "Map: U.S. National Park Service",
+          text: "Map: U.S. National Park Service (public domain)",
           href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
         },
       },
@@ -30,7 +30,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         width: 2200,
         height: 1375,
         credit: {
-          text: "Map: U.S. National Park Service",
+          text: "Map: U.S. National Park Service (public domain)",
           href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
         },
       },
@@ -42,7 +42,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         width: 2200,
         height: 1375,
         credit: {
-          text: "Map: U.S. National Park Service",
+          text: "Map: U.S. National Park Service (public domain)",
           href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
         },
       },
@@ -54,22 +54,22 @@ export const illustratorAlternatives: AlternativesGuide = {
         width: 2200,
         height: 1375,
         credit: {
-          text: "Map: U.S. National Park Service",
+          text: "Map: U.S. National Park Service (public domain)",
           href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
         },
       },
     ],
     review: {
       intro:
-        "Illustrator is a drawing table with a drawer for everything. You place points, bend the lines between them and stack the shapes into a logo, a label or a map. **There’s a tool for almost any job, and most people learn only the ones they need.**",
+        "In Illustrator you place points, bend the lines between them and stack the shapes into a logo, a label or a map. **You can keep the lettering on one layer while you redraw the shapes underneath.**",
       good: [
         "**Familiar tools are hard to give up.** One person says the shortcuts are burned into their brain, and that they truly enjoy using it.",
-        "**Nobody will question your file.** Printers and agencies expect .ai, so you can hand over the original and let them get on with it.",
-        "**It gets on with the rest of Adobe.** Draw a shape here and animate it in After Effects, or drop it into an InDesign page. If you use two or three of those apps, that’s hard to give up.",
+        "**You can hand over the original.** If an agency asks for an editable .ai file, you can keep the layers and effects in Illustrator.",
+        "**You can check each ink before printing.** Turn off one color in Separations Preview to see which parts of a label use it.",
       ],
       bad: [
         "**It’s easy to forget between projects.** If you open it twice a year, expect to look things up again. The screen may have changed since last time too.",
-        "**There’s no version you simply own.** You keep paying for as long as you want to edit in it. One occasional user pays the same as someone who’s in it all day.",
+        "**There’s no version you simply own.** You keep paying for as long as you want to edit in it. If you only need it for an occasional edit, check the plan length before you subscribe.",
       ],
       quotes: [
         {
@@ -80,9 +80,10 @@ export const illustratorAlternatives: AlternativesGuide = {
         },
         {
           kind: "bad",
-          text: "As a casual user, I used to be able to use their tools fairly proficiently, but now I find them virtually unusable.",
-          source: "Hacker News, 2025, about Photoshop and Illustrator",
-          url: "https://news.ycombinator.com/item?id=43928237",
+          text: "The movement to expensive subscription plans sucks for artists.",
+          source:
+            "Hacker News, 2024, about Illustrator, Photoshop and After Effects",
+          url: "https://news.ycombinator.com/item?id=42157859",
         },
       ],
       link: [
@@ -91,32 +92,22 @@ export const illustratorAlternatives: AlternativesGuide = {
       ],
       questions: [
         {
-          q: "Is there a free version of Illustrator?",
-          a: "No. There’s a seven-day free trial of the full app. Put the end date in your calendar before you start it.",
+          q: "What should I give someone who needs to edit a logo in SVG-Edit?",
+          a: "Save an SVG copy and keep your Illustrator original. If the other person needs to correct a name, leave the lettering as editable text.",
           sources: [
             [
-              "Illustrator’s plans",
-              "https://www.adobe.com/products/illustrator/plans.html",
-            ],
-          ],
-        },
-        {
-          q: "Does it cost anything to cancel Illustrator early?",
-          a: "It depends which plan you picked. A yearly plan that you pay monthly has a fee after the first 14 days: half of what’s left on the year. Check which plan you’re on before you cancel.",
-          sources: [
-            [
-              "Adobe on cancelling",
-              "https://helpx.adobe.com/account/individual/terms-policies-and-regulations/adobe-subscription-terms.html",
+              "SVG-Edit’s file tools",
+              "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/extensions/ext-opensave/ext-opensave.js",
             ],
           ],
         },
         {
           q: "Will an .ai file open in other apps?",
-          a: "It depends how it was saved. Adobe says the file needs its PDF-compatible option switched on, and even then another app may not be able to edit all of it. VectorCraft did open two of our maps that were saved without it. If you’re about to leave Illustrator, save SVG and PDF copies of your work first.",
+          a: "VectorCraft supports .ai, but some effects and brushes become plain shapes. For SVG-Edit, ask for an SVG copy. Keep the original if you’ll need to change the effects later.",
           sources: [
             [
-              "Adobe on .ai files",
-              "https://www.adobe.com/creativecloud/file-types/image/vector/ai-file.html",
+              "VectorCraft’s format guide",
+              "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",
             ],
           ],
         },
@@ -136,7 +127,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           width: 2200,
           height: 1375,
           credit: {
-            text: "Map: U.S. National Park Service",
+            text: "Map: U.S. National Park Service (public domain)",
             href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
           },
         },
@@ -148,7 +139,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           width: 2200,
           height: 1375,
           credit: {
-            text: "Map: U.S. National Park Service",
+            text: "Map: U.S. National Park Service (public domain)",
             href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
           },
         },
@@ -160,7 +151,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           width: 2200,
           height: 1375,
           credit: {
-            text: "Map: U.S. National Park Service",
+            text: "Map: U.S. National Park Service (public domain)",
             href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
           },
         },
@@ -172,33 +163,33 @@ export const illustratorAlternatives: AlternativesGuide = {
           width: 2200,
           height: 1375,
           credit: {
-            text: "Map: U.S. National Park Service",
+            text: "Map: U.S. National Park Service (public domain)",
             href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
           },
         },
         {
-          src: "/store-preview/guides/illustrator/zion-map-vectorcraft.webp",
-          alt: "Shaded relief map of Zion National Park open in VectorCraft",
+          src: "/store-preview/guides/illustrator/text-vectorcraft.webp",
+          alt: "A map label selected in VectorCraft with type controls on the right",
           caption:
-            "A map of Zion National Park in VectorCraft, **with shaded mountains, roads and labels**.",
+            "Select a label in VectorCraft to see its font and size on the right.",
           width: 2200,
           height: 1375,
           credit: {
-            text: "Map: U.S. National Park Service",
+            text: "Map: U.S. National Park Service (public domain)",
             href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
           },
         },
       ],
       review: {
         intro:
-          "Open VectorCraft and you could mistake it for Illustrator, with the same column of tools on the left and settings on the right. **Your habits come with you**, down to many of the shortcuts. It’s also only months old, so save as you go.",
+          "The drawing tools sit on the left and settings on the right, **just as in Illustrator**. Get installs the web edition 0.25.3. We used the web edition and command-line tool in 0.27.0.",
         good: [
-          "**It opens real Illustrator files.** The park maps we tried all opened. On one, about 1% of the picture looked different.",
-          "**What comes in can still be changed.** That map kept its 24 named layers, and its labels were still text. Install the original font before you retype one.",
+          "**You can work on one part at a time.** Lock the rivers on a map while you redraw a road, or hide the trails to check a label.",
+          "**You can check the inks separately.** Show only cyan, for example, to see where it will print.",
           "**It has the tools you’d miss first.** Its makers list Pathfinder, gradient mesh, image tracing and several artboards in one file. The browser version means you can look around before you install anything.",
         ],
         bad: [
-          "**Going back to Illustrator is the weak spot.** VectorCraft can save .ai, but its makers don’t call that reliable yet. Files change a little on the way in too. On our map, one label ran into a road sign.",
+          "**Going back to Illustrator is the weak spot.** VectorCraft can save .ai, but its makers don’t call that reliable yet. Keep Illustrator if your client needs to adjust layers and effects.",
           "**It isn’t finished, and its makers say so.** They call it an alpha, about two-thirds ready for real work. People have reported crashes on its public bug list.",
           "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line.",
         ],
@@ -208,6 +199,12 @@ export const illustratorAlternatives: AlternativesGuide = {
             text: "I spent over a decade looking for an Illustrator alternative. Muscle memory and specific workflows won out. VectorCraft is extremely close.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50570957",
+          },
+          {
+            kind: "bad",
+            text: "Handling of variable fonts just sucks. There are currently no slider controls.",
+            source: "Signs101, 2026",
+            url: "https://www.signs101.com/threads/vectorcraft-is-anyone-using-it.184260/#post-1702201",
           },
           {
             kind: "good",
@@ -266,7 +263,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           width: 2200,
           height: 1375,
           credit: {
-            text: "Icon: U.S. National Park Service",
+            text: "Icon: U.S. National Park Service (public domain)",
             href: "https://github.com/nationalparkservice/symbol-library",
           },
         },
@@ -278,7 +275,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           width: 2200,
           height: 1375,
           credit: {
-            text: "Icon: U.S. National Park Service",
+            text: "Icon: U.S. National Park Service (public domain)",
             href: "https://github.com/nationalparkservice/symbol-library",
           },
         },
@@ -290,7 +287,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           width: 2200,
           height: 1375,
           credit: {
-            text: "Map: U.S. National Park Service",
+            text: "Map: U.S. National Park Service (public domain)",
             href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
           },
         },
@@ -302,7 +299,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           width: 2200,
           height: 1375,
           credit: {
-            text: "Map: U.S. National Park Service",
+            text: "Map: U.S. National Park Service (public domain)",
             href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
           },
         },
@@ -314,23 +311,23 @@ export const illustratorAlternatives: AlternativesGuide = {
           width: 2200,
           height: 1375,
           credit: {
-            text: "Map: U.S. National Park Service",
+            text: "Map: U.S. National Park Service (public domain)",
             href: "https://www.nps.gov/subjects/hfc/npmaps.htm",
           },
         },
       ],
       review: {
         intro:
-          "SVG-Edit is a small drawing page in your browser, with a strip of tools down the side and a white canvas in the middle. It looks a bit like software from fifteen years ago. **You open it, fix one thing and close the tab.**",
+          "SVG-Edit is a small drawing page in your browser, with a strip of tools down the side and a white canvas in the middle. **You open it, fix one thing and close the tab.**",
         good: [
-          "**You can be done in a couple of minutes.** There’s nothing to install and no account. Open the file, click the shape, pick a new color and save.",
+          "**No account or installation needed.** Open the file, click the shape, pick a new color and save.",
           "**You can type the exact answer.** Open the code behind the drawing and change a width or a color by hand. That’s handy when a website needs one precise shade.",
-          "**Illustrator can open what you save.** SVG is a format both understand, so a quick fix here doesn’t cut you off from anyone.",
+          "**You can fix a typo in place.** Double-click a text label to edit it. If a whole group is selected, choose Ungroup first.",
         ],
         bad: [
           "**It won’t open an .ai file.** Somebody has to save the drawing as SVG first, so it can’t rescue old Illustrator work alone.",
-          "**A detailed drawing can lose its order.** We saved our park map from VectorCraft as SVG, and its 24 layers arrived here as one, because SVG-Edit only recognizes its own kind of layer. The lettering changed to another font too.",
-          "**It may not be looked after for long.** The current maintainer plans to stop and is asking for someone to take over. It still works, but don’t expect much new.",
+          "**You have to build complex shapes by hand.** There’s no tool to cut one shape out of another or trace a picture.",
+          "**It may not be looked after for long.** The current maintainer plans to stop and is asking for someone to take over. Check who maintains it before you build it into a website.",
         ],
         quotes: [
           {
@@ -360,18 +357,18 @@ export const illustratorAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "Will my text look the same in SVG-Edit?",
-            a: "It depends on the font. If it isn’t there, you’ll see another one, which is what happened to our map. For a logo, turn the letters into outlines in Illustrator before you save the SVG. You won’t be able to retype them, so keep a copy with live text.",
+            q: "Where do I change the size and color of a label in SVG-Edit?",
+            a: "Select the text and use the size control at the top. Pick a color along the bottom. If you select several labels together, choose Ungroup first.",
             sources: [
               [
-                "Adobe on outlining text",
-                "https://helpx.adobe.com/illustrator/desktop/design-with-text/edit-format-text/convert-type-to-outlines-and-set-anti-aliasing.html",
+                "SVG-Edit’s text tools",
+                "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/locale/lang.en.js",
               ],
             ],
           },
           {
             q: "Can SVG-Edit make a PDF for a printer?",
-            a: "No, not one a printer will want. Its PDF holds a flat picture of your drawing, so edges can go soft when it’s enlarged. Send the SVG, or make the PDF in VectorCraft or Illustrator.",
+            a: "Ask what the printer needs. SVG-Edit’s PDF holds a flat picture of your drawing, so edges can go soft when it’s enlarged. Send the SVG, or make the PDF in VectorCraft or Illustrator.",
             sources: [
               [
                 "SVG-Edit’s PDF code",
@@ -381,7 +378,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           },
           {
             q: "Is SVG-Edit good enough to design a logo?",
-            a: "No, not from scratch. You can’t cut one shape out of another, and most logos need that sooner or later. It’s better for fixing a logo you already have. VectorCraft is free too and has the tools.",
+            a: "For simple shapes, yes. If you need to cut one shape out of another, SVG-Edit lacks that tool. It’s better for fixing a logo you already have. VectorCraft is free too and has the tools.",
             sources: [
               [
                 "SVG-Edit’s list of tools",
@@ -398,8 +395,8 @@ export const illustratorAlternatives: AlternativesGuide = {
     },
   },
   compatibility: {
-    heading: "Will your Illustrator files open in VectorCraft?",
-    body: "Usually. On this Denali map, **about 1% of the picture differed from the Park Service's own PDF**, mostly lettering that moved slightly. On other maps, some pale-edged labels faded and one lost its mountain shading. Install the original fonts first, then compare the result with a PDF.",
+    heading: "What if your client needs an editable .ai file?",
+    body: "VectorCraft supports .ai files, but its makers warn that layers and live effects can change when you save in that format. **If a client needs to edit the original in Illustrator, keep working in Illustrator.** Agree on a PDF or SVG first if you’re switching.",
     evidence: {
       label: "What VectorCraft reads and writes",
       href: "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",

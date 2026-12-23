@@ -10,7 +10,7 @@ export const illustrator: GuideData = {
         id: "open-ai-files",
         name: "Open .ai files",
         values: ["verified", "partial", "missing"],
-        note: "VectorCraft opens many .ai files, including some saved without a PDF copy inside. Objects with effects, several fills or some brushes come in as plain shapes. SVG-Edit needs an SVG.",
+        note: "VectorCraft supports .ai files, but some brushes and effects are editable only as plain shapes. SVG-Edit needs an SVG copy.",
         sources: [
           "https://helpx.adobe.com/illustrator/desktop/get-started/learn-the-basics/supported-file-formats.html",
           "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",
@@ -144,13 +144,13 @@ export const illustrator: GuideData = {
         id: "edit-svg-files",
         name: "Edit SVG files",
         values: ["verified", "verified", "verified"],
-        note: "SVG is the safest format for moving a logo between all three.",
+        note: "All three can edit SVG artwork. Keep a separate copy of your original.",
         sources: [
           "https://helpx.adobe.com/illustrator/desktop/get-started/learn-the-basics/supported-file-formats.html",
           "https://github.com/storytold/vectorcraft#readme",
           "https://github.com/SVG-Edit/svgedit#readme",
         ],
-        tested: [1, 2],
+        tested: [2],
       },
       {
         id: "draw-and-reshape-curves",
@@ -177,17 +177,23 @@ export const illustrator: GuideData = {
     ],
   },
   gridIntro:
-    "VectorCraft covers logos, icons, posters and maps, with gradient mesh, image tracing and several artboards in one file. It has no review links for clients and can't draw from a written description. SVG-Edit covers shapes, curves, text, layers and gradients. It can't cut one shape out of another, trace a picture or work on several artboards. For a new logo, use VectorCraft or Illustrator.",
+    "VectorCraft’s web edition can trace a picture into shapes. Its makers also list gradient mesh and several artboards in one file. It has no review links for clients and can't draw from a written description. SVG-Edit covers shapes, curves, text, layers and gradients. It can't cut one shape out of another, trace a picture or work on several artboards. For a new logo, use VectorCraft or Illustrator.",
   feedback: [
     {
       name: "Adobe Illustrator",
-      love: "**Other apps struggle to match it.** Some people stay because they know it by heart.",
-      miss: "**Crashes and the cost** are common complaints. Beginners also find it hard to learn.",
+      love: "One person knows **Illustrator’s shortcuts by heart** and enjoys using it.",
+      miss: "One person says Adobe’s move to **expensive subscriptions** hurts artists.",
       quotes: [
         {
           text: "the shortcuts, the workflows are all burned into my brain. I truly enjoy it.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50011300",
+        },
+        {
+          text: "The movement to expensive subscription plans sucks for artists.",
+          source:
+            "Hacker News, 2024, about Illustrator, Photoshop and After Effects",
+          href: "https://news.ycombinator.com/item?id=42157859",
         },
       ],
     },
@@ -200,6 +206,11 @@ export const illustrator: GuideData = {
           text: "I spent over a decade looking for an Illustrator alternative. Muscle memory and specific workflows won out. VectorCraft is extremely close.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50570957",
+        },
+        {
+          text: "Handling of variable fonts just sucks. There are currently no slider controls.",
+          source: "Signs101, 2026",
+          href: "https://www.signs101.com/threads/vectorcraft-is-anyone-using-it.184260/#post-1702201",
         },
       ],
     },
@@ -234,7 +245,7 @@ export const illustrator: GuideData = {
   questions: [
     [
       "Can VectorCraft open my .ai files?",
-      "Usually, yes. The artwork tends to look right, but effects and some brushes can't be adjusted afterwards. Keep your originals.",
+      "VectorCraft supports .ai, but some effects and brushes can’t be adjusted separately. Keep your originals.",
       "VectorCraft's supported formats",
       "https://github.com/storytold/vectorcraft#readme",
     ],
@@ -264,7 +275,7 @@ export const illustrator: GuideData = {
     ],
   ],
   takeaway:
-    "**Switch to VectorCraft if you make your own logos, icons, posters or maps and hand over a PDF or an SVG.** It's also a good way to open old .ai files after you stop paying Adobe. Stay with Illustrator if clients expect an editable .ai file back, or if you draw all day with a tablet.\n\n**Use SVG-Edit for the odd repair: a color, a curve, a word in an icon.** Its maintainer is stepping down and looking for someone to take over, so don't build a business on it.",
+    "**Switch to VectorCraft if you make your own logos, icons, posters or maps and hand over a PDF or an SVG.** Stay with Illustrator if clients expect an editable .ai file back, or if you draw all day with a tablet.\n\n**Use SVG-Edit for the odd repair: a color, a curve, a word in an icon.** Its maintainer is stepping down and looking for someone to take over, so don't build a business on it.",
   method:
-    "We gave VectorCraft’s command-line tool nine National Park Service maps saved as .ai, and all nine opened.",
+    "Get installs VectorCraft’s web edition 0.25.3. We used the web edition and command-line tool in 0.27.0.",
 };
