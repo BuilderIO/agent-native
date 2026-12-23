@@ -7,7 +7,10 @@ import {
   groupForApp,
 } from "./store-content";
 
-const siteClips: Record<string, StoreClip> = {
+/** `poster` is the clip’s own first frame, for its mod page; cards keep their picture. */
+export type ModClip = StoreClip & { poster?: string };
+
+const siteClips: Record<string, ModClip> = {
   "excalidraw-code-window": {
     src: "/store-preview/mods/excalidraw-code-window.mp4?v=4f567c591e",
     width: 1280,
@@ -18,6 +21,13 @@ const siteClips: Record<string, StoreClip> = {
     width: 1280,
     height: 800,
   },
+  "figcraft-simulate-colorblindness": {
+    src: "/store-preview/mods/figcraft-simulate-colorblindness.mp4?v=20cb5a65cb",
+    poster:
+      "/store-preview/mods/figcraft-simulate-colorblindness-clip.webp?v=295d58bc68",
+    width: 1280,
+    height: 800,
+  },
   "photocraft-darkroom": {
     src: "/store-preview/mods/photocraft-darkroom.mp4?v=8eace7bdb3",
     width: 1280,
@@ -25,7 +35,7 @@ const siteClips: Record<string, StoreClip> = {
   },
 };
 
-export function modVideo(mod: Mod): StoreClip | undefined {
+export function modVideo(mod: Mod): ModClip | undefined {
   const clips: Record<string, StoreClip> = videos;
   return siteClips[mod.id] ?? clips[mod.id];
 }

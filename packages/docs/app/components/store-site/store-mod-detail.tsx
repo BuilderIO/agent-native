@@ -129,7 +129,7 @@ export function StoreModDetail({ mod }: { mod: Mod }) {
         <div className="mx-auto w-full max-w-4xl rounded-xl">
           <StoreVideo
             clip={video}
-            poster={modImage(mod) ?? detail.screenshot}
+            poster={video.poster ?? modImage(mod) ?? detail.screenshot}
             alt={name}
           />
         </div>
