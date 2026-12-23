@@ -82,13 +82,16 @@ describe("DesignCanvas live embedded-frame offset", () => {
         const frameWindow = iframe?.contentWindow;
         expect(frameWindow).toBeTruthy();
         if (!frameWindow) throw new Error("Missing preview iframe window");
+        // Happy DOM gives srcdoc an opaque origin. Model the sender rather than
+        // assigning the embedding window's origin to a different document.
+        const frameOrigin = frameWindow.location.origin;
         const post = vi.spyOn(frameWindow, "postMessage");
         const send = async (data: unknown) =>
           act(async () =>
             window.dispatchEvent(
               new MessageEvent("message", {
                 data,
-                origin: window.location.origin,
+                origin: frameOrigin,
                 source: frameWindow,
               }),
             ),
@@ -117,7 +120,7 @@ describe("DesignCanvas live embedded-frame offset", () => {
         expect(onElementMarqueeSelect).toHaveBeenCalledWith([valid], undefined);
         expect(post).toHaveBeenCalledWith(
           { type: "clear-selection" },
-          window.location.origin,
+          frameOrigin === "null" ? "*" : frameOrigin,
         );
         onElementMarqueeSelect.mockClear();
         post.mockRestore();
