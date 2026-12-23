@@ -69,7 +69,7 @@ export const powerpoint: OriginalGuide = {
       id: "opening-powerpoint-decks",
       pairs: true,
       heading: "What happens to a PowerPoint deck in DeckCraft?",
-      body: "In our test with DeckCraft’s command-line tool, all 26 decks opened with the right number of slides. That tool drew the DeckCraft pictures here, and Microsoft’s free web version drew the PowerPoint ones. **The two things to check are charts and fonts.** Charts keep their numbers, but DeckCraft can show them without custom fills and label styling. If a deck uses a font you don’t have, DeckCraft picks a stand-in and text can spill out of its box, so install the font first.",
+      body: "**Check charts and fonts before you present.** We compared pictures from DeckCraft’s command-line tool with the same slides in PowerPoint’s free web version. Charts keep their numbers, but DeckCraft can show them without custom fills and label styling. If a deck uses a font you don’t have, DeckCraft picks a stand-in and text can spill out of its box, so install the font first.",
       images: [
         {
           label: "PowerPoint, photo slide",

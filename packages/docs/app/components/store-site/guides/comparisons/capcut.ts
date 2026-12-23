@@ -357,7 +357,7 @@ export const capcut: GuideData = {
     ],
     [
       "Can I open my CapCut projects in another editor?",
-      "Try Open project in Concat and select the project folder itself. On Linux we opened one unencrypted project in CapCut’s format. We created it outside CapCut and never opened it there. We could edit the title in Concat but found no way to send the editable timeline back. Keep the original.",
+      "Try Open project in Concat and select the project folder itself. We could edit the title on Linux in an unencrypted project made outside CapCut and never opened there. **Keep the original.** We found no way to send an editable timeline back.",
       "What Concat’s importer leaves out",
       "https://github.com/jub0t/Concat/blob/v0.2.14/src/crates/concat-host/src/capcut.rs#L90-L95",
     ],
