@@ -117,8 +117,12 @@ export function Ranking({
   const result = rankApps(rows, weights);
   const compared = result.ranked.filter((row) => row.compares);
   const missing = compared.filter((row) => row.values[1] == null).length;
+  const subject =
+    compared.length === 1
+      ? "The only ranked app that needs a file test"
+      : `${missing} of the ${compared.length} ranked apps that need a file test`;
   const note = missing
-    ? `${missing} of the ${compared.length} ranked apps that need a file test still lack a file grade, so their scores could change.`
+    ? `${subject} ${missing === 1 ? "doesn't" : "don't"} have a grade for it yet. ${missing === 1 ? "Its score says" : "Their scores say"} “so far” and could change.`
     : rankingNote(result);
   const unranked = [unrankedNote(result), ...notes].filter(Boolean).join(" ");
   const listed = <T extends RankedApp>(row: T) => {
