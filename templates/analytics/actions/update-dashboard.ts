@@ -1106,7 +1106,7 @@ export default defineAction({
       .optional()
       .describe("Legacy alias for dashboardId. Prefer dashboardId."),
     ops: jsonOpsInputSchema.describe(
-      "Legacy low-level JSON-pointer compatibility ops. Agents should use mutate-dashboard for existing dashboard edits; only use this when the user explicitly requests raw JSON-pointer operations.",
+      "Legacy low-level JSON-pointer compatibility ops. Every call requires expectedUpdatedAt from the dashboard version it was based on, including calls from the app UI. Prefer mutate-dashboard for existing dashboard edits; only use this when the user explicitly requests raw JSON-pointer operations.",
     ),
     panelOrder: panelOrderInputSchema.describe(
       "Legacy compatibility reorder input. Agents should use mutate-dashboard id-based move methods for ordinary chart/section moves.",
@@ -1119,7 +1119,7 @@ export default defineAction({
       .min(1)
       .optional()
       .describe(
-        `${expectedUpdatedAtDescription("dashboard")} Applies to every mode; with \`ops\` or \`panelOrder\` it turns off the re-read-and-reapply merge. Omit only for a brand-new dashboard or a one-shot in-app write that isn't derived from a prior read; an agent save without it is still rejected if the dashboard changed while the save was being verified.`,
+        `${expectedUpdatedAtDescription("dashboard")} Required for every \`ops\` call, including app UI calls; with \`ops\` or \`panelOrder\` it turns off the re-read-and-reapply merge. For \`config\`, omit only for a brand-new dashboard or a one-shot in-app write that isn't derived from a prior read. An agent save without it is still rejected if the dashboard changed while the save was being verified.`,
       ),
     idempotencyKey: idempotencyKeyArg,
     allowEmptyResult: z
@@ -1172,7 +1172,9 @@ export default defineAction({
 
     const scope = resolveScope();
     const ctx = { email: scope.email, orgId: scope.orgId };
-    const agentCaller = isAgentCaller(actionContext?.caller);
+    const agentCaller =
+      isAgentCaller(actionContext?.caller) ||
+      (args.ops !== undefined && actionContext?.caller === "cli");
     const verificationMemo = new Map<string, PanelVerification>();
     // Only in-app callers create here; external clients use compose-dashboard.
     const external = actionContext?.caller === "mcp";
@@ -1191,15 +1193,26 @@ export default defineAction({
       },
     });
     guard.requireKey();
-    guard.requireFence();
+    // An authorized receipt answers an already committed write, even when
+    // the original indexed edit predates the revision requirement.
+    const unfencedOps = args.ops !== undefined && !guard.expectedUpdatedAt;
+    if (!unfencedOps) guard.requireFence();
     // Rechecked before a replay after a failed write, so it reads fresh: a
     // dashboard the caller can no longer see is not a create.
     const replayed = await guard.preflight(async () => {
-      if (external || (await isDashboardIdTaken(dashboardId))) {
+      if (external || unfencedOps || (await isDashboardIdTaken(dashboardId))) {
         await requireDashboardAccess(dashboardId, ctx, "editor");
       }
     });
     if (replayed) return { id: dashboardId, dashboardId, ...replayed };
+    if (unfencedOps) {
+      fail(
+        "`ops` edit panels by array index, which shifts when the dashboard changes, so every `ops` call requires expectedUpdatedAt and this call was refused before saving. " +
+          "Use `mutate-dashboard` for existing dashboard edits: its typed operations and `code` address panels by stable id. " +
+          "Only when the user explicitly asked for raw JSON-pointer ops, read the dashboard with `get-sql-dashboard` and resend with expectedUpdatedAt set to its updatedAt.",
+        { errorCode: "expected_updated_at_required", statusCode: 400 },
+      );
+    }
     const replayedResult = (replay: WriteReplay) => ({
       id: dashboardId,
       dashboardId,
