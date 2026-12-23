@@ -45,4 +45,4 @@ Start in November 2026. Go to December and check for four holidays. Return to No
 
 ## Shared drafts in Agent-Native Mail on December 22
 
-On December 22, 2026 we tried sharing a draft reply from Agent-Native Mail on the web. The link also showed the earlier messages and an email address. Agent-Native Mail's share box says anyone with the link can read future messages. We didn't send a later message to check it.
+On December 22, 2026 we tried sharing a draft reply from Agent-Native Mail on the web. The link also showed the earlier messages and an email address. Agent-Native Mail's share box said anyone with the link could read future messages. We didn't send a later message to check it.
