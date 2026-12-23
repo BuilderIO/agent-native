@@ -2297,8 +2297,8 @@ DesignCraft
   No known restrictions on publication. Cropped to fit the left page.
 
 Apple Notes
-  /store-preview/guides/apple-notes/notes-checklist-photo.png
-  /store-preview/guides/apple-notes/notes-tags-photo.png
+  /store-preview/guides/apple-notes/notes-checklist-photo.webp
+  /store-preview/guides/apple-notes/notes-tags-photo.webp
   Our screenshots of our own example notes in Apple Notes 4.13 for Mac.
   Photo: Point Arena Lighthouse in California, Carol M. Highsmith (photographer).
   Photographs in the Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
@@ -2306,7 +2306,7 @@ Apple Notes
   No known restrictions on publication.
 
 Pixelmator Pro
-  /store-preview/guides/pixelmator/butterfly-pixelmator.png
+  /store-preview/guides/pixelmator/butterfly-pixelmator.webp
   Our screenshot of Pixelmator Pro 5.0, Apple Creator Studio edition.
   Photo: Chlosyne lacinia, Wilfredo Rodríguez, CC0 1.0.
   https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg
@@ -2335,6 +2335,8 @@ https://raw.githubusercontent.com/pingdotgg/t3code/main/LICENSE
   /store-preview/guides/t3-review/t3-commit.webp
   Source file: https://raw.githubusercontent.com/pingdotgg/t3code/main/.github/readme/hero.webp
   Cropped to show the completed task.
+  /store-preview/guides/t3-review/t3-task-setup.webp
+  Our screenshot of the message box in T3 Code 0.1.17 for Mac with the public VS Code repository open.
 
 Immich
 Immich project contributors. No separate copyright holder is identified on the documentation image.
