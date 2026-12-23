@@ -81,7 +81,7 @@ export const excelAlternatives: AlternativesGuide = {
           "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",
         ],
         bad: [
-          "**Check the saved workbook in Excel.** One person saw a repair prompt for a workbook with pictures. Check your pictures and PivotTable fields.",
+          "**Check the saved workbook in Excel.** We saved workbooks in GridCraft’s web version. Of 20 copies, six kept our edit and looked right in both GridCraft and Excel. One person saw a repair prompt for a workbook with pictures. Check your pictures and PivotTable fields.",
           "**Some reported bugs can cost you work.** Deleting rows while a filter is on also deletes the hidden ones, so clear the filter first. One person lost work when GridCraft closed without asking to save.",
           "**Saving can be awkward.** In GridCraft’s own Mac app, Save As can leave out XLSX or close the app.",
           "**There are no Excel macros, Power Query or live co-editing.** If your team works in one file together, this isn’t the app for it.",
