@@ -130,7 +130,7 @@ export const finder: GuideData = {
         values: ["verified", "verified"],
         note: "RustyFiles: It uses the same ones.",
         sources: [
-          "https://support.apple.com/guide/mac-help/organize-your-files-in-the-finder-mchle9f0a1b2/mac",
+          "https://support.apple.com/guide/mac-help/tag-files-and-folders-mchlp15236/mac",
           "https://github.com/gelenmedya/rustyfiles#readme",
         ],
       },
