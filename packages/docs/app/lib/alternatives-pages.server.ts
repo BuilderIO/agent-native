@@ -414,7 +414,7 @@ export function buildAlternativesPages(
                       " missing, " +
                       row.unknown +
                       " unverified",
-                    ...(compatibility
+                    ...(compatibility?.total
                       ? [
                           "- " +
                             compatibility.label +
