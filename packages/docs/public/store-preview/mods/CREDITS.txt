@@ -67,7 +67,7 @@ opencode-diff-bookmarks.webp
   Captured from OpenCode with Diff bookmarks enabled using synthetic diff fixtures.
 
 mailspring-smart-followups.webp
-  Captured from Mailspring with Follow-up nudges enabled using purely synthetic local fixtures.
+  Illustration of Follow-up nudges with made-up mail, not a screenshot of Mailspring.
 
 mailspring-check-recipients.webp
   Captured in Mailspring with Check recipients and fictional mail.
