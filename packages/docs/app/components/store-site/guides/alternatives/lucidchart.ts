@@ -284,9 +284,9 @@ export const lucidchartAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
-            text: "I use Mermaid (live editor) to build my sequence diagrams. That's an amazing tool for all diagram types.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/peccigabriel.bsky.social/post/3lyi7zce7vk2w",
+            text: "…it lets me generate my diagrams in code rather than drawing them out by hand, which means I can version control them…",
+            source: "Hacker News, 2025",
+            url: "https://news.ycombinator.com/item?id=43351613",
           },
           {
             kind: "good",
@@ -396,9 +396,9 @@ export const lucidchartAlternatives: AlternativesGuide = {
           },
           {
             kind: "good",
-            text: "I just moved my project from DBDiagram.io to drawDB (since it is easier for newcomers, and it is awesome!)",
-            source: "GitHub, 2024",
-            url: "https://github.com/drawdb-io/drawdb/issues/56",
+            text: "I'm really enjoying its simplicity. It is lightweight, looks great, and lets you export SQL scripts directly.",
+            source: "LinkedIn, 2026",
+            url: "https://www.linkedin.com/posts/jaci-turazzi-dba_drawdb-database-opensource-activity-7414330411679420416-9Agz",
           },
           {
             kind: "bad",

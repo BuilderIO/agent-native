@@ -284,9 +284,9 @@ export const miroAlternatives: AlternativesGuide = {
           },
           {
             kind: "good",
-            text: "I use Mermaid (live editor) to build my sequence diagrams.",
-            source: "Bluesky, 2025",
-            url: "https://bsky.app/profile/peccigabriel.bsky.social/post/3lyi7zce7vk2w",
+            text: "…it lets me generate my diagrams in code rather than drawing them out by hand, which means I can version control them…",
+            source: "Hacker News, 2025",
+            url: "https://news.ycombinator.com/item?id=43351613",
           },
           {
             kind: "bad",

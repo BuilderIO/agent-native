@@ -24,9 +24,9 @@ export const lightcraftHighlights: ReviewQuote[] = [
   },
   {
     kind: "bad",
-    text: "I couldn't get any of my photos to look nice, using the workflows I was used to from Lightroom. It felt cheap, unfinished, and barely usable…",
-    source: "Hacker News, 2026",
-    url: "https://news.ycombinator.com/item?id=50056533",
+    text: "The result isn’t the same, though: same preset, same photo, and in most cases you can see the difference, especially with colour presets.",
+    source: "manuelrossi.com, 2026",
+    url: "https://www.manuelrossi.com/en/blog/lightroom-presets-lightcraft/",
   },
   {
     kind: "bad",
