@@ -327,6 +327,66 @@ test("Interact keeps tall authored content reachable by scrolling the preview", 
   await expect.poll(cueFitsPreview).toBe(true);
 });
 
+test("Interact keeps the fitted preview reachable with Ask Agent open", async ({
+  app,
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await app.open(await app.seed(FIXTURE_HTML));
+  await enterInteractOnceSettled(page);
+
+  await page
+    .locator('[data-design-bottom-toolbar] button[aria-label="Ask agent"]')
+    .click();
+  await expect(page.locator("[data-design-ask-agent-bar]")).toBeVisible();
+
+  const scrollState = () =>
+    page.evaluate(() => {
+      const frame = document.querySelector<HTMLElement>(
+        '[data-screen-interact-mode="true"] iframe[data-design-preview-iframe]',
+      );
+      const canvas = document.querySelector<HTMLElement>(
+        '[data-hotkeys-scope="canvas"]',
+      );
+      const dock = document.querySelector<HTMLElement>(
+        "[data-design-bottom-toolbar-dock]",
+      );
+      if (!frame || !canvas || !dock) return null;
+      return {
+        frameBottom: frame.getBoundingClientRect().bottom,
+        canvasClientHeight: canvas.clientHeight,
+        canvasScrollHeight: canvas.scrollHeight,
+        canvasRect: canvas.getBoundingClientRect().toJSON(),
+        dockTop: dock.getBoundingClientRect().top,
+      };
+    });
+
+  await expect
+    .poll(async () => {
+      const state = await scrollState();
+      return state
+        ? state.canvasScrollHeight > state.canvasClientHeight
+        : false;
+    })
+    .toBe(true);
+  const clipped = await scrollState();
+  expect(clipped).not.toBeNull();
+  expect(clipped!.frameBottom).toBeGreaterThan(clipped!.dockTop);
+
+  const clippedState = clipped!;
+  await page.mouse.move(
+    clippedState.canvasRect.x + 2,
+    clippedState.canvasRect.y + clippedState.canvasRect.height / 2,
+  );
+  await page.mouse.wheel(0, 1200);
+  await expect
+    .poll(async () => {
+      const state = await scrollState();
+      return state ? state.frameBottom <= state.dockTop : false;
+    })
+    .toBe(true);
+});
+
 test("the Interact page starts below the right column head", async ({
   app,
   page,
