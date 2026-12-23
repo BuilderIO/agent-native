@@ -2484,14 +2484,17 @@ test("one-command source plans require each listing's own pinned app revision", 
   }
 });
 
-test("bundled VS Code mods plan offline against the pinned source", (t) => {
+test("bundled VS Code and FigCraft mods plan offline against their pinned sources", (t) => {
   const { home, call } = setup(t);
   const data = catalogData(
     JSON.parse(readFileSync("../docs/public/mods/index.json", "utf8")),
   );
   const objects = join(home, ".agent-native/mods/objects");
   mkdirSync(objects, { recursive: true });
-  for (const [app, id] of [["vscode", "vscode-live-component"]]) {
+  for (const [app, id, repo] of [
+    ["vscode", "vscode-live-component", "microsoft/vscode"],
+    ["figcraft", "figcraft-compare-gaps", "storytold/figcraft"],
+  ]) {
     const { source } = listing(data, id);
     assert.ok(source);
     for (const [file, digest] of [
@@ -2505,8 +2508,135 @@ test("bundled VS Code mods plan offline against the pinned source", (t) => {
     const plan = call([app, id, "--plan"]);
     assert.equal(plan.mod.id, id);
     assert.equal(plan.mod.base, source.base);
-    assert.equal(plan.repo, "microsoft/vscode");
+    assert.equal(plan.repo, repo);
     assert.equal(plan.recipe, undefined);
   }
   assert.equal(existsSync(join(home, ".agent-native/apps")), false);
+});
+
+test("FigCraft upgrades old installs, isolates the build and opens only its own Cargo artifact", (t) => {
+  if (process.platform === "win32")
+    return t.skip("Uses POSIX fixture binaries");
+  const { home, env, call, repo } = setup(t);
+  const files = {
+    "apps/figcraft/src/main.rs":
+      'else { "ai.storyteller.figcraft" }\nfig.set_startup_update_check(true);\n' +
+      "if let Some(root) = launch_profile::current().root() {\n" +
+      'figcraft_ui_egui::channel::install_nightly(env!("FIGCRAFT_BUILT_VERSION"), option_env!("FIGCRAFT_BUILD_SHA"));\n}',
+    "apps/figcraft/src/services.rs":
+      "config_dir_for(crate::launch_profile::current(), &craft_settings::Probe { platform_config_dir: platform_dir(), ..Default::default() })",
+    "crates/text/src/fontdb.rs":
+      "v.extend(craft_font_catalog::font_store_dir(&craft_font_catalog::FontEnv::from_process()));",
+    "crates/engine/src/cmd/image.rs": 'base.join("FigCraft image edits")',
+    "crates/agent/src/session.rs": 'temp_dir().join("figcraft-agent")',
+    "crates/ui-egui/src/framework.rs":
+      'const APP_ID: &str = "ai.storyteller.figcraft";\nid: "figcraft", name: "FigCraft"',
+    "crates/ui-egui/src/channel.rs": 'else { "FigCraft" }',
+    "crates/ui-egui/src/agents.rs":
+      'pub const LAUNCHER_APP_ID: &str = "figcraft";\nconst APP_NAME: &str = "FigCraft";',
+  };
+  for (const [path, text] of Object.entries(files)) {
+    mkdirSync(join(repo, path, ".."), { recursive: true });
+    writeFileSync(join(repo, path), text);
+  }
+  git(repo, "add", ".");
+  execFileSync("git", ["commit", "-qm", "Desktop sources"], { cwd: repo, env });
+  git(home, "clone", "-q", "--bare", repo, "figcraft.git");
+  env.GIT_CONFIG_VALUE_0 = "https://github.com/storytold/";
+  const app = call([
+    "install",
+    "storytold/figcraft@" + git(repo, "rev-parse", "HEAD"),
+  ]);
+  assert.deepEqual(app.setup, [
+    "cargo",
+    "build",
+    "--release",
+    "--locked",
+    "-p",
+    "figcraft",
+  ]);
+  assert.match(app.next, /an-mod open figcraft/);
+  const registrations = join(home, ".agent-native/mods/apps");
+  const file = join(registrations, readdirSync(registrations)[0]);
+  const record = JSON.parse(readFileSync(file, "utf8"));
+  writeFileSync(file, JSON.stringify({ ...record, launch: [], setup: [] }));
+  const open = ["open", "figcraft", "--foreground"];
+  env.PATH = home + ":/usr/bin:/bin";
+  env.FIGCRAFT_CONFIG_DIR = join(home, "stock");
+  env.FIGCRAFT_CONTROL_PORT = "1234";
+  env.FIGCRAFT_BUILD_CHANNEL = "nightly-v1";
+  env.CARGO_TARGET_DIR = join(home, "shared");
+  const rustc = join(home, "rustc");
+  writeFileSync(rustc, "#!/bin/sh\nexit 1\n", { mode: 0o755 });
+  assert.match(call(open, 1).error, /Rust 1\.95.*https:\/\/rustup.rs/);
+  writeFileSync(
+    rustc,
+    '#!/bin/sh\n[ "$RUSTUP_AUTO_INSTALL" = 0 ] && echo rustc 1.95.0\n',
+  );
+  writeFileSync(
+    join(home, "cargo"),
+    `#!/bin/sh
+set -eu
+[ "$*" = "build --release --locked -p figcraft --message-format=json-render-diagnostics" ]
+[ "$FIGCRAFT_BUILD_CHANNEL" = stable ]
+[ "$CARGO_TARGET_DIR" = "$PWD/target" ]
+grep -q 'com.agentnative.myfigcraft' apps/figcraft/src/main.rs
+grep -q 'com.agentnative.myfigcraft' crates/ui-egui/src/framework.rs
+grep -q 'My FigCraft' crates/ui-egui/src/channel.rs
+grep -q 'services::config_dir' apps/figcraft/src/main.rs
+grep -q 'FIGCRAFT_CONFIG_DIR' apps/figcraft/src/services.rs
+grep -q 'FIGCRAFT_CONFIG_DIR' crates/text/src/fontdb.rs
+grep -q 'my-figcraft' crates/ui-egui/src/agents.rs
+grep -q 'My FigCraft image edits' crates/engine/src/cmd/image.rs
+grep -q 'my-figcraft-agent' crates/agent/src/session.rs
+echo '{"reason":"compiler-artifact","target":{"name":"photocraft","kind":["bin"]},"executable":"/wrong"}'
+mkdir -p target/release
+cat > target/release/figcraft <<'FAKE'
+#!/bin/sh
+[ -z "$FIGCRAFT_CONTROL_PORT" ] || exit 2
+printf '%s' "$FIGCRAFT_CONFIG_DIR" > "$HOME/ran"
+FAKE
+chmod +x target/release/figcraft
+printf '{"reason":"compiler-artifact","target":{"name":"figcraft","kind":["bin"]},"executable":"%s"}\\n' "$ARTIFACT"
+exit "$BUILD_STATUS"
+`,
+    { mode: 0o755 },
+  );
+  const common = join(app.root, ".git/agent-native");
+  const cwd = join(common, "launch", app.base);
+  env.ARTIFACT = join(cwd, "target/release/figcraft");
+  env.BUILD_STATUS = "1";
+  assert.match(call(open, 1).error, /FigCraft failed to build/);
+  assert.equal(existsSync(join(home, "ran")), false);
+  env.BUILD_STATUS = "0";
+  const result = call(open);
+  assert.equal(result.state, "closed");
+  assert.equal(result.cwd, cwd);
+  assert.equal(
+    readFileSync(join(home, "ran"), "utf8"),
+    join(common, "figcraft/config"),
+  );
+  assert.equal(existsSync(env.FIGCRAFT_CONFIG_DIR), false);
+  for (const [path, text] of Object.entries(files))
+    assert.equal(readFileSync(join(app.root, path), "utf8"), text);
+  if (process.platform === "darwin") {
+    const plist = join(cwd, "target/My FigCraft.app/Contents/Info.plist");
+    assert.match(readFileSync(plist, "utf8"), /com\.agentnative\.myfigcraft/);
+  }
+  assert.equal(call(open).state, "closed");
+  const config = join(common, "figcraft/config");
+  renameSync(config, config + ".old");
+  symlinkSync(home, config);
+  assert.match(call(open, 2).error, /redirected FigCraft folder/);
+  rmSync(config);
+  renameSync(config + ".old", config);
+  env.ARTIFACT = join(home, "other");
+  assert.match(call(open, 2).error, /outside its build directory/);
+  writeFileSync(
+    join(cwd, "crates/ui-egui/src/channel.rs"),
+    "unrecognized identity",
+  );
+  assert.match(call(open, 2).error, /changed build identity/);
+  writeFileSync(file, JSON.stringify({ ...record, setup: ["cargo", "run"] }));
+  assert.match(call(open, 2).error, /Invalid figcraft command/);
 });

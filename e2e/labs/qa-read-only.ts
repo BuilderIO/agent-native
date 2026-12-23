@@ -104,3 +104,35 @@ export function assertReadOnlyQaTarget(target: ReadOnlyTarget): void {
     }
   }
 }
+
+export function assertContentQaReady(
+  status: number,
+  firstRun: unknown,
+  setupDialogVisible: boolean,
+): void {
+  if (status !== 200 || typeof firstRun !== "boolean")
+    throw new Error(`Content-2 first-run status unreadable (HTTP ${status})`);
+  if (firstRun || setupDialogVisible)
+    throw new Error(
+      "QA precondition: read-only Content-2 needs a fixture with workspace setup already complete.",
+    );
+}
+
+export function readOnlyQaVisibleSelector(
+  app: string,
+  currentUrl: string,
+  appBase: string,
+  selector: string,
+): string {
+  const current = new URL(currentUrl);
+  const home = new URL(appBase + "/home");
+  if (
+    app === "content-2" &&
+    current.origin === home.origin &&
+    current.pathname === home.pathname &&
+    selector === 'text="Ask AI"'
+  ) {
+    return 'role=button[name="Ask AI"s]';
+  }
+  return selector;
+}

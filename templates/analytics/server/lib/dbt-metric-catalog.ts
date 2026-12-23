@@ -21,7 +21,7 @@ const MAX_DIMENSIONS = 60;
 
 const LIST_METRICS = `query AnalyticsMetricCatalog($environmentId: BigInt!, $pageNum: Int!) {
   metricsPaginated(environmentId: $environmentId, pageNum: $pageNum, pageSize: 100) {
-    items { name description type dimensions { name } queryableGranularities }
+    items { name description type dimensions { name } queryableTimeGranularities }
     totalItems
     totalPages
   }
@@ -112,12 +112,10 @@ function parseMetric(value: unknown): DbtLiveMetric | null {
       .map((dimension) => record(dimension).name)
       .filter((name): name is string => typeof name === "string" && !!name)
       .slice(0, MAX_DIMENSIONS),
-    granularities: (Array.isArray(item.queryableGranularities)
-      ? item.queryableGranularities
+    granularities: (Array.isArray(item.queryableTimeGranularities)
+      ? item.queryableTimeGranularities
       : []
-    )
-      .filter((grain): grain is string => typeof grain === "string")
-      .map((grain) => grain.toUpperCase()),
+    ).filter((grain): grain is string => typeof grain === "string"),
   };
 }
 

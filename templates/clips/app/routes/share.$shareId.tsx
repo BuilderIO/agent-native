@@ -681,6 +681,11 @@ export default function ShareRoute() {
     enabled: !!shareId,
     refetchInterval: (q) => {
       const payload = (q.state.data as { data?: any } | undefined)?.data;
+      if (
+        payload?.viewerCopy === "preparing" ||
+        payload?.recording?.viewerCopy === "preparing"
+      )
+        return 3000;
       const rec = payload?.recording;
       if (!rec) return false;
       // Poll while the recording is still being assembled / transcoded so the
@@ -1280,14 +1285,39 @@ export default function ShareRoute() {
     );
   }
 
-  if (dataQ.data?.status === 409 && dataQ.data.data?.redactionPending) {
+  if (
+    dataQ.data?.status === 409 &&
+    (dataQ.data.data?.viewerCopy || dataQ.data.data?.redactionPending)
+  ) {
+    const { viewerCopy, redactionPending } = dataQ.data.data;
+    const preparing = viewerCopy === "preparing";
     return (
       <>
         {agentDiscovery}
         <EndState
-          icon={<IconLock className="h-5 w-5" aria-hidden="true" />}
-          title={t("sharePage.beingEdited")}
-          message={t("sharePage.beingEditedMessage")}
+          icon={
+            redactionPending ? (
+              <IconLock className="h-5 w-5" aria-hidden="true" />
+            ) : undefined
+          }
+          title={
+            redactionPending
+              ? t("sharePage.beingEdited")
+              : t(
+                  preparing
+                    ? "sharePage.preparingCopy"
+                    : "sharePage.failedCopy",
+                )
+          }
+          message={
+            redactionPending
+              ? t("sharePage.beingEditedMessage")
+              : t(
+                  preparing
+                    ? "sharePage.preparingCopyMessage"
+                    : "sharePage.failedCopyMessage",
+                )
+          }
           homeHref={homeHref}
         />
       </>

@@ -1,4 +1,26 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+const viewerCopy = vi.hoisted(() => vi.fn());
+vi.mock("../../../lib/viewer-copy.js", () => ({
+  resolveViewerCopy: viewerCopy,
+}));
+const cutEdits = JSON.stringify({
+  viewerCopyId: "new",
+  trims: [{ startMs: 1000, endMs: 2000, excluded: true }],
+});
+const prepared = {
+  state: "ready",
+  revision: "current",
+  video: "https://cdn.example.com/kept.mp4",
+  poster: "https://cdn.example.com/kept.jpg",
+  animation: "https://cdn.example.com/kept.gif",
+};
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+beforeEach(() => {
+  vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 const mockGetRouterParam = vi.hoisted(() => vi.fn());
 const mockGetCookie = vi.hoisted(() => vi.fn());
@@ -215,6 +237,79 @@ describe("/api/video/:recordingId route", () => {
     });
     mockGetDb.mockReturnValue(createDbWithSelectResult([]));
   });
+
+  it.each(["preparing", "failed"])(
+    "holds existing playback URLs while %s",
+    async (state) => {
+      viewerCopy.mockResolvedValue({ state });
+      mockResolveAccess.mockResolvedValue({
+        role: "viewer",
+        resource: {
+          editsJson: cutEdits,
+          visibility: "public",
+          videoUrl: "https://cdn.example.com/original.webm",
+        },
+      });
+      const event = makeEvent();
+      await handler(event as unknown as Parameters<typeof handler>[0]);
+      expect(event.status).toBe(409);
+      expect(mockReadAppState).not.toHaveBeenCalled();
+      expect(fetch).not.toHaveBeenCalled();
+    },
+  );
+  it.each(["owner", "editor"])(
+    "keeps the source available to an authenticated %s for export",
+    async (role) => {
+      viewerCopy.mockClear();
+      mockResolveAccess.mockResolvedValue({
+        role,
+        resource: {
+          editsJson: cutEdits,
+          visibility: "private",
+          videoUrl: "https://cdn.example.com/original.webm",
+        },
+      });
+      mockReadAppState.mockResolvedValue({ data: "c291cmNl" });
+      const result = await handler(
+        makeEvent() as unknown as Parameters<typeof handler>[0],
+      );
+      expect(result).toEqual(Buffer.from("source"));
+      expect(viewerCopy).not.toHaveBeenCalled();
+    },
+  );
+  it.each([true, false])(
+    "serves ranges from the viewer copy with downloads=%s",
+    async (enableDownloads) => {
+      viewerCopy.mockResolvedValue(prepared);
+      mockResolveAccess.mockResolvedValue({
+        role: "viewer",
+        resource: {
+          enableDownloads,
+          editsJson: cutEdits,
+          visibility: "public",
+          videoUrl: "https://cdn.example.com/original.webm",
+        },
+      });
+      mockReadAppState.mockResolvedValue({ data: "c291cmNl" });
+      mockFetchS3ObjectByUrl.mockResolvedValue(
+        new Response("kept", {
+          status: 206,
+          headers: { "content-type": "video/mp4" },
+        }),
+      );
+      const event = makeEvent();
+      event.headers.set("range", "bytes=0-3");
+      const result = await handler(
+        event as unknown as Parameters<typeof handler>[0],
+      );
+      expect(await (result as Response).text()).toBe("kept");
+      expect(mockFetchS3ObjectByUrl).toHaveBeenCalledWith(
+        prepared.video,
+        expect.objectContaining({ range: "bytes=0-3" }),
+      );
+      expect(mockReadAppState).not.toHaveBeenCalled();
+    },
+  );
 
   it.each(["viewer", "editor", "admin"])(
     "does not serve a trashed recording to a %s with an existing media token",
@@ -1196,6 +1291,28 @@ describe("/api/video/:recordingId route", () => {
       videoUrl,
     };
 
+    it("uses the prepared video for a transferable download", async () => {
+      mockGetSession.mockResolvedValue(null);
+      viewerCopy.mockResolvedValue(prepared);
+      mockResolveRecordingDownloadAccess.mockResolvedValue({
+        ok: true,
+        recording: { ...privateRecording, editsJson: cutEdits },
+      });
+      mockFetchS3ObjectByUrl.mockResolvedValue(
+        new Response("kept", { headers: { "content-type": "video/mp4" } }),
+      );
+      const event = makeEvent();
+      event.query = { download_access: "download-token" };
+      const result = await handler(
+        event as unknown as Parameters<typeof handler>[0],
+      );
+      expect(await (result as Response).text()).toBe("kept");
+      expect(mockFetchS3ObjectByUrl).toHaveBeenCalledWith(
+        prepared.video,
+        expect.anything(),
+      );
+      expect(mockReadAppState).not.toHaveBeenCalled();
+    });
     it("serves a private, password-protected recording as its owner without a session", async () => {
       mockGetSession.mockResolvedValue(null);
       mockResolveRecordingDownloadAccess.mockResolvedValue({
