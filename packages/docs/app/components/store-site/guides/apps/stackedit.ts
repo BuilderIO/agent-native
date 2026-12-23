@@ -226,7 +226,7 @@ export const stackedit: AppGuide = {
     citations: {
       value: "missing",
       source: "https://github.com/benweet/stackedit/issues/1580",
-      note: "People have asked StackEdit for citations. Typora has no built-in Zotero link, but a free add-on offers one with extra setup.",
+      note: "One person asked StackEdit for citations. Typora has no built-in Zotero link, but a free add-on offers one with extra setup.",
     },
     "one-document": {
       value: "missing",
@@ -260,7 +260,7 @@ export const stackedit: AppGuide = {
     phone: {
       value: "partial",
       source: "https://github.com/benweet/stackedit/issues/1903",
-      note: "StackEdit opens in a phone’s browser, but people report typing trouble on Android and a hidden sync button on an iPhone.",
+      note: "StackEdit opens in a phone’s browser, but people report typing trouble on Android.",
     },
     tables: {
       value: "partial",
@@ -297,7 +297,7 @@ export const stackedit: AppGuide = {
       value: "verified",
       source:
         "https://github.com/benweet/stackedit/blob/6dce2a5e36b755a0c244522b48a06c91a2df0f59/src/extensions/mermaidExtension.js",
-      note: "StackEdit’s code includes Mermaid diagrams. Some people report missing or misplaced parts.",
+      note: "StackEdit’s code includes Mermaid diagrams. One person reported a missing box in a sequence diagram.",
     },
     "web-page": {
       value: "verified",

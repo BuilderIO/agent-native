@@ -84,7 +84,7 @@ export const tableplusAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Will TablePlus stop working after the first year?",
-          a: "A one-time desktop license lets you keep the last version covered by your year of updates. One TablePlus user reports an automatic update to a version their license didn’t cover. Check the renewal terms separately if you’re on a yearly team plan.",
+          a: "A one-time desktop license lets you keep the last version covered by your year of updates. One TablePlus user thinks the app updated itself to a version their license didn’t cover. Check the renewal terms separately if you’re on a yearly team plan.",
           sources: [
             [
               "TablePlus on licenses",
