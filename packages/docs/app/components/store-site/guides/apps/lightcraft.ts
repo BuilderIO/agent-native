@@ -32,7 +32,7 @@ export const lightcraft: AppGuide = {
     ],
     bad: [
       "**Check the colors in RAW photos.** LightCraft’s makers say it estimates color for many cameras from the JPEG inside the RAW file. Matching Lightroom’s slider settings can give you a different picture.",
-      "**Check what the automatic masks select.** On one photo in the web edition, Sky included the mountains and Subject drew a soft circle in the middle. Neither followed the edges in the photo.",
+      "**Check what the automatic masks select.** On a lake photo in the web edition, Sky included part of the mountains and Subject selected a soft patch in the middle.",
       "**You need your own backup.** LightCraft has no cloud library or shared web albums. Keep Lightroom if you want to start an edit on your phone and finish it on a laptop.",
     ],
   },
@@ -89,7 +89,7 @@ export const lightcraft: AppGuide = {
   takeaway:
     "**Try LightCraft if you sort and edit on one computer.** Start with a copy of a finished shoot. Keep Lightroom if you edit on your phone, share web albums or need years of finished edits to look the same.",
   feedback:
-    "We compared photos and darkened a sky in Lightroom 10.1 and LightCraft 0.23.0 for Mac. We checked ratings and flags in Lightroom and LightCraft 0.22.0 for Mac. In the web edition of LightCraft, we compared two photos, brightened a sky with a gradient and gave a sample photo four stars and a Pick flag.",
+    "We compared photos and darkened a sky in Lightroom 10.1 and LightCraft 0.23.0 for Mac. We checked ratings and flags in Lightroom and LightCraft 0.22.0 for Mac. In LightCraft’s web edition, we drew a gradient over the sky on a lake photo and set Exposure to +2.34. On a JPEG of the northern lights, we set Noise Reduction to 58.",
   original: "lightroom",
   studies: {},
   stories: [
@@ -100,7 +100,7 @@ export const lightcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "In LightCraft for Mac, pick two photos, open Compare and zoom in. **Both move together, so you see the same detail in each.** Flagging a favorite can leave both photos selected. Click just the one you want before exporting. The optional Blink Compare mod switches between the two shots at the same zoom.",
+            "In LightCraft for Mac, pick two photos, open Compare and zoom in. **Both move together, so you see the same detail in each.** Flagging a favorite can leave both photos selected. Click just the one you want before exporting. In the Store’s edition, the optional Blink Compare mod switches between the two shots at the same zoom.",
           ],
         },
         {
@@ -233,13 +233,13 @@ export const lightcraft: AppGuide = {
     ],
     [
       "Can I move my Lightroom Classic library to LightCraft?",
-      "LightCraft’s desktop guide says the app reads your catalog without changing it and brings over ratings, flags, keywords, collections and supported edits. **Edits can look different**, and Smart Collections become ordinary albums. In the web edition, Import Lightroom Catalog closed the menu without letting us choose a file.",
+      "LightCraft’s desktop guide says the app reads your catalog without changing it and brings over ratings, flags, keywords, collections and supported edits. **Edits can look different**, and Smart Collections become ordinary albums. In the web edition, no file picker appeared when we chose Import Lightroom Catalog.",
       "What LightCraft brings over from Lightroom",
       "https://github.com/storytold/lightcraft/blob/v0.23.0/docs/lightroom-catalog-import.md",
     ],
     [
       "Will my Lightroom presets work in LightCraft?",
-      "LightCraft’s makers say the desktop app reads Lightroom presets and substitutes its own version of Adobe Color. **A preset that needs a separate profile may have no visible effect in version 0.23.0.** On the web, Import Profiles & Presets closed the menu without letting us choose a file.",
+      "LightCraft’s makers say the desktop app reads Lightroom presets and substitutes its own version of Adobe Color. **A preset that needs a separate profile may have no visible effect in version 0.23.0.** In the web edition, no file picker appeared when we chose Import Profiles & Presets.",
       "The report about presets",
       "https://github.com/storytold/lightcraft/issues/1001",
     ],
@@ -251,7 +251,7 @@ export const lightcraft: AppGuide = {
     ],
     [
       "Which edition of LightCraft does Get install?",
-      "Get installs LightCraft 0.22.0 for the web. **Our pictures show the Mac app.** On the web we could rate and compare photos, but Print and Contact Sheet PDF were unavailable even with a photo selected.",
+      "Get installs LightCraft 0.22.0 for the web. In that edition, no file picker appeared when we chose Import Lightroom Catalog or Import Profiles & Presets. For the Mac app, download LightCraft from its makers. Our three heath pictures show the Mac app.",
       "How the Store version differs",
       "https://www.agent-native.com/apps/alternatives/lightroom/",
     ],

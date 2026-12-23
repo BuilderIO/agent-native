@@ -128,7 +128,7 @@ export const lightroomAlternatives: AlternativesGuide = {
   apps: {
     lightcraft: {
       intro:
-        "LightCraft is a free photo organizer and RAW editor. **Get installs the 0.22.0 web edition. Our pictures show LightCraft 0.23.0 for Mac.**",
+        "LightCraft is a free photo editor and organizer. **Get installs the 0.22.0 web edition. Our pictures show LightCraft 0.23.0 for Mac.**",
       slides: [
         {
           src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
@@ -165,13 +165,13 @@ export const lightroomAlternatives: AlternativesGuide = {
         intro:
           "In LightCraft for Mac, you can go from comparing two shots to adjusting the light without leaving the app. Look closely at the colors before you move a whole library.",
         good: [
-          "**The desktop app can import a Classic catalog.** LightCraft’s makers say it imports ratings, flags, collections and many edits. In our web test, neither the catalog nor the preset command opened a file picker.",
+          "**The desktop app can import a Classic catalog.** LightCraft’s makers say it imports ratings, flags, collections and many edits. In our web test, no file picker appeared when we chose either the catalog or the preset import command.",
           "**You keep the originals.** LightCraft’s makers say the desktop app saves changes separately on your computer.",
-          "**Sorting feels familiar.** In both the web and Mac editions, we compared two shots side by side, rated photos and flagged favorites.",
+          "**Sorting feels familiar.** In LightCraft for Mac, we compared two shots side by side, rated photos and flagged favorites.",
         ],
         bad: [
           "**Check the color of your RAW files.** PHLEARN and Manuel Rossi both found that older versions of LightCraft gave their photos a flatter look than Lightroom. Compare a few of your own pictures before switching.",
-          "**Check the edges of automatic masks.** In our web test, Sky selected the mountains too. We brightened the sky by dragging a gradient over it ourselves.",
+          "**Check the edges of automatic masks.** On a lake photo in the web edition, Sky selected part of the mountains too. For more control, draw a gradient by hand.",
           "**Keep a backup.** LightCraft’s makers call it alpha software. It doesn’t keep a second copy of your library online.",
         ],
         quotes: [
@@ -215,7 +215,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I print from LightCraft?",
-            a: "**Print and Contact Sheet PDF were unavailable in our web test**, even with a photo selected. LightCraft’s makers say the desktop app can save a print layout as a PDF. Open it in another app to print it.",
+            a: "LightCraft’s makers say **the desktop app can save a print layout as a PDF.** Open the PDF in another app to print it.",
             sources: [
               [
                 "LightCraft’s feature list",

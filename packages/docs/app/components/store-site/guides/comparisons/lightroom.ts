@@ -50,7 +50,7 @@ export const lightroom: GuideData = {
         id: "select-sky-or-subject",
         name: "Select the sky or subject in one click",
         values: ["verified", "partial"],
-        note: "For most photos, LightCraft's Sky and Subject buttons follow simple rules instead of using an AI model. When we tried its web edition, the sky selection took in the mountains too. Its desktop app can also select what you click or describe, but you have to get and set up a large AI model yourself first.",
+        note: "For most photos, LightCraft's Sky and Subject buttons follow simple rules instead of using an AI model. When we tried its web edition on a lake photo, the sky selection took in the mountains too. Its desktop app can also select what you click or describe, but you have to get and set up a large AI model yourself first.",
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/edit-photos/masking.html",
           "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/parity-checklist.md?plain=1#L302",
@@ -81,7 +81,7 @@ export const lightroom: GuideData = {
         id: "clean-up-noise",
         name: "Rescue very grainy photos",
         values: ["verified", "partial"],
-        note: "LightCraft's desktop app has a one-switch cleanup for RAW files from most cameras, but not Fujifilm X-Trans files or JPEGs. It doesn't use an AI model unless you add one. Both apps also have noise sliders for any photo.",
+        note: "LightCraft's desktop app has a one-switch cleanup for RAW files from most cameras, but not Fujifilm X-Trans files or JPEGs. It doesn't use an AI model unless you add one. Both apps also have noise sliders you set yourself.",
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/edit-photos/enhance-details.html",
           "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/denoise.md",
@@ -211,7 +211,7 @@ export const lightroom: GuideData = {
         id: "ratings-and-flags",
         name: "Star ratings and flags",
         values: ["verified", "verified"],
-        note: "Rate your favorites and reject the misses in either app. Some shortcut keys differ. We tried this in both Mac apps and in LightCraft's web edition.",
+        note: "Rate your favorites and reject the misses in either app. Some shortcut keys differ. We tried this in both Mac apps.",
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/organize-photos/organize-photos.html",
           "https://github.com/storytold/lightcraft/tree/v0.23.0#readme",
@@ -222,7 +222,7 @@ export const lightroom: GuideData = {
         id: "compare-two-photos",
         name: "Compare two photos side by side",
         values: ["verified", "verified"],
-        note: "Both can zoom the two photos together, which helps when you're checking focus. We compared two photos in both Mac apps and in LightCraft's web edition.",
+        note: "Both can zoom the two photos together, which helps when you're checking focus. We compared two photos in both Mac apps.",
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/organize-photos/compare-photos.html",
           "https://github.com/storytold/lightcraft/tree/v0.23.0#readme",
@@ -302,7 +302,7 @@ export const lightroom: GuideData = {
   questions: [
     [
       "Can I move my Lightroom library to LightCraft?",
-      "**Yes, if it's a Lightroom Classic catalog.** Get LightCraft's desktop app from its makers, because the one in our Store imports photos only. Presets, printing and the grain cleanup need the desktop app too. Your original files stay in place. LightCraft can't bring in a library from Adobe's cloud. You can download those photos, but plan to rebuild albums and check your edits.",
+      "**Yes, if it's a Lightroom Classic catalog.** Use LightCraft's desktop app from its makers, whose guide covers the move. Get installs the web edition. When we chose its catalog and preset imports, no file picker appeared. Your original files stay in place. LightCraft can't bring in a library from Adobe's cloud. You can download those photos, but plan to rebuild albums and check your edits.",
       "What LightCraft imports from Lightroom Classic",
       "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/lightroom-catalog-import.md",
     ],
@@ -334,5 +334,5 @@ export const lightroom: GuideData = {
   takeaway:
     "**Yes, for sorting and editing on one computer.** LightCraft feels familiar straight away, costs nothing and keeps your photos with you. Start with a copy of a shoot you've already finished, keep a backup, and leave your old library where it is until you trust the results.\n\n**Stay with Lightroom if your photos need to follow you.** LightCraft has no phone app, online storage or shared albums. Stay too if you rely on one-click selections or have years of edits that must keep looking the same.\n\n**Compare the color before you cancel.** The same settings can look different in each app, and LightCraft is still alpha software. Edit that shoot in both, then decide.",
   method:
-    "Most of the feature list comes from what the makers publish: LightCraft's own documentation, and Adobe's help pages, product pages and Mac App Store listing for Lightroom. We haven't tested most of those rows. We tried three rows ourselves in both apps: adjusting one area by hand, using a gradient; star ratings and flags; and comparing two photos side by side. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more, and anything lower is D.\n\nWe used Lightroom 10.1 and LightCraft 0.23.0 for Mac in December 2026. In both, we opened the same Canon RAW photos, compared two side by side, set the same light and color sliders, and darkened a sky with a gradient. Those are our pictures on this page. The other two Lightroom pictures are Adobe's. We checked ratings and flags separately, using LightCraft 0.22.0 for Mac. The gradients cover slightly different areas, so don't use them to judge color. Get installs a different edition, LightCraft 0.22.0 for the web. It runs in the browser and can't import catalogs or presets, or print. We tried the same three rows there with its demo photos, plus the Sky and Subject buttons and the noise slider.\n\nThe color tests we mention are by two photographers, PHLEARN and Manuel Rossi. They used earlier versions of LightCraft, and we haven't repeated them.\n\nWe count months with a dated release over the last year. We only grade apps with at least six full months of release history.\n\nWe count Hacker News comments for Lightroom and LightCraft. We also count Linux app store reviews for LightCraft. The grade is the share that are positive, with mixed reports counting as half, and an app needs at least 40 reports in total to get one. We leave out reviews of Lightroom's iPhone and iPad app, bug trackers, and the community run by LightCraft's own project.",
+    "Most of the feature list comes from what the makers publish: LightCraft's own documentation, and Adobe's help pages, product pages and Mac App Store listing for Lightroom. We haven't tested most of those rows. We tried three rows ourselves in both apps: adjusting one area by hand, using a gradient; star ratings and flags; and comparing two photos side by side. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more, and anything lower is D.\n\nWe used Lightroom 10.1 and LightCraft 0.23.0 for Mac in December 2026. In both, we opened the same Canon RAW photos, compared two side by side, set the same light and color sliders, and darkened a sky with a gradient. Those are our pictures on this page. The other two Lightroom pictures are Adobe's. We checked ratings and flags separately, using LightCraft 0.22.0 for Mac. The gradients cover slightly different areas, so don't use them to judge color. Get installs a different edition, LightCraft 0.22.0 for the web. It runs in the browser. We tried it with two of its demo photos. On a lake photo, we brightened the sky with a straight gradient and used the Sky and Subject buttons. On a photo of the northern lights, we moved the noise slider.\n\nThe color tests we mention are by two photographers, PHLEARN and Manuel Rossi. They used earlier versions of LightCraft, and we haven't repeated them.\n\nWe count months with a dated release over the last year. We only grade apps with at least six full months of release history.\n\nWe count Hacker News comments for Lightroom and LightCraft. We also count Linux app store reviews for LightCraft. The grade is the share that are positive, with mixed reports counting as half, and an app needs at least 40 reports in total to get one. We leave out reviews of Lightroom's iPhone and iPad app, bug trackers, and the community run by LightCraft's own project.",
 };
