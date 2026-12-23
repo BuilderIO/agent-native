@@ -29,7 +29,7 @@ export const vsCode: OriginalGuide = {
     },
   ],
   plans:
-    "Free for Windows, macOS and Linux. AI plans are optional. Checked December 2026.",
+    "VS Code is free for Windows, macOS and Linux. AI plans are optional. Checked December 2026.",
   choices: [
     [
       "VSCodium",

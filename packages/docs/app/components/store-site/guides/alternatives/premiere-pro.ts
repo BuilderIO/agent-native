@@ -264,7 +264,6 @@ export const premiereProAlternatives: AlternativesGuide = {
             ],
           },
         ],
-        link: ["Visit Kdenlive", "https://kdenlive.org/"],
       },
     },
     filmcraft: {
@@ -496,7 +495,6 @@ export const premiereProAlternatives: AlternativesGuide = {
             ],
           },
         ],
-        link: ["Visit Shotcut", "https://www.shotcut.org/"],
       },
     },
   },

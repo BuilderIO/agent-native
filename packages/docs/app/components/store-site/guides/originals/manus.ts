@@ -33,7 +33,7 @@ export const manus: OriginalGuide = {
     },
   ],
   plans:
-    "Free with 300 credits a day, up to 1,500 a month, for the lightest model. Pro starts at $20 a month for 4,000 credits, with 17% off for paying yearly. Checked December 2026.",
+    "Manus is free with 300 credits a day, up to 1,500 a month, for the lightest model. Pro starts at $20 a month for 4,000 credits, with 17% off for paying yearly. Checked December 2026.",
   choices: [
     [
       "Hermes Agent",

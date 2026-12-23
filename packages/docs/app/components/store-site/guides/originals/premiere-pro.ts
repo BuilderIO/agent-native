@@ -56,7 +56,7 @@ export const premierePro: OriginalGuide = {
     },
   ],
   plans:
-    "$22.99 a month in the US on a yearly plan, billed monthly. There’s a 7-day free trial that turns into a paid plan unless you cancel. Checked December 2026.",
+    "Premiere Pro costs $22.99 a month in the US on a yearly plan, billed monthly. There’s a 7-day free trial that turns into a paid plan unless you cancel. Checked December 2026.",
   choices: [
     [
       "Flowblade",
