@@ -779,7 +779,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "Google Calendar searches on Google's servers while Agent-Native Calendar searches on your computer, so the times wouldn't compare the same work.",
+          "We couldn’t verify that both calendars searched and displayed the same set of events.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -796,7 +796,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "Google Calendar searches on Google's servers while Agent-Native Calendar searches on your computer, so the times wouldn't compare the same work.",
+          "We couldn’t verify that both calendars searched and displayed the same set of events.",
         status: "Can't test yet",
       },
     },
@@ -810,7 +810,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "Our installation rules let us test only Chrome, so we couldn’t compare browser speeds.",
+          "We only had Chrome to test, so we couldn’t compare browser speeds.",
         status: "Can't test yet",
       },
     },
@@ -822,7 +822,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "Our installation rules let us test only Chrome, so we couldn’t compare browser speeds.",
+          "We only had Chrome to test, so we couldn’t compare browser speeds.",
         status: "Can't test yet",
       },
     },
@@ -834,7 +834,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "Our installation rules let us test only Chrome, so we couldn’t compare browser speeds.",
+          "We only had Chrome to test, so we couldn’t compare browser speeds.",
         status: "Can't test yet",
       },
     },
@@ -2124,7 +2124,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "Our installation rules let us test only Chrome, so we couldn’t compare browser speeds.",
+          "We only had Chrome to test, so we couldn’t compare browser speeds.",
         status: "Can't test yet",
       },
     },
@@ -2136,7 +2136,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "Our installation rules let us test only Chrome, so we couldn’t compare browser speeds.",
+          "We only had Chrome to test, so we couldn’t compare browser speeds.",
         status: "Can't test yet",
       },
     },
@@ -2174,7 +2174,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "Google Calendar searches on Google's servers while Agent-Native Calendar searches on your computer, so the times wouldn't compare the same work.",
+          "We couldn’t verify that both calendars searched and displayed the same set of events.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -2191,7 +2191,7 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
       Performance: {
         sentence:
-          "Google Calendar searches on Google's servers while Agent-Native Calendar searches on your computer, so the times wouldn't compare the same work.",
+          "We couldn’t verify that both calendars searched and displayed the same set of events.",
         status: "Can't test yet",
       },
     },
