@@ -244,8 +244,10 @@ export const gridcraft: AppGuide = {
       ],
     },
   ],
+  launch:
+    "We timed starting each app and opening the workbook, but these times don’t count toward the grade.",
   performance:
-    "**GridCraft’s Mac app sorted a large workbook much faster than Excel** but took longer to open it. We used scripts to time both Mac apps on the same workbook of 120,000 rows. Sorting took 2.7 seconds in GridCraft and 9.6 in Excel. Starting up and opening the workbook took 6.4 seconds in GridCraft and 4.9 in Excel. Recalculating, filtering and refreshing a PivotTable took GridCraft’s Mac app **1.7 to 1.9 seconds each**. Excel’s middle time for each of those was under 0.6 seconds. The speed grades also count LibreOffice Calc, which we timed on the same workbook. These times don’t cover the web version you get from our Store.",
+    "**GridCraft’s Mac app sorted a large workbook much faster than Excel** but took longer to open it. We used scripts to time both Mac apps on the same workbook of 120,000 rows. Sorting took 2.7 seconds in GridCraft and 9.6 in Excel. Starting up and opening the workbook took 6.4 seconds in GridCraft and 4.9 in Excel. Each app used its own window size for that, so it doesn’t count toward the speed grade. Recalculating, filtering and refreshing a PivotTable took GridCraft’s Mac app **1.7 to 1.9 seconds each**. Excel’s middle time for each of those was under 0.6 seconds. The speed grades also count LibreOffice Calc, which we timed on the same workbook. These times don’t cover the web version you get from our Store.",
   compatibility: {
     heading: "Can GridCraft and Excel share the same files?",
     body: "They can, but **keep the original and open every copy in Excel before you send it.** One person saw a repair prompt in Excel for a workbook with pictures. In a separate test, Excel couldn’t open some files saved by an early version of GridCraft’s command-line tool. GridCraft’s documentation says it drops slicers and timelines when it saves.",

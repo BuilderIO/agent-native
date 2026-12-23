@@ -488,8 +488,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ),
   ).toEqual([
     ["Zed", "89.7"],
-    ["GridCraft", "34.3"],
-    ["LibreOffice Calc", "75.7"],
+    // oracle-change: Opening the workbook no longer counts, because each app used its own window size.
+    ["GridCraft", "29.0"],
+    ["LibreOffice Calc", "77.0"],
   ]);
   const view = show(<StoreBenchmarks rows={rows} />);
   const weights = () =>
