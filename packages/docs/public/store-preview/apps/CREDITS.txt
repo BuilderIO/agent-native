@@ -2240,3 +2240,73 @@ The pireel.webp, pireel-2.webp and pireel-3.webp screenshots show the product in
 marks belong to their respective owners.
 The demo clip uses James Wheeler’s photograph of Moraine Lake.
 https://www.pexels.com/photo/lake-and-mountain-417074/ (Pexels License)
+
+Guide and review screenshots
+============================
+
+The MIT License entries below use the full MIT License in this file with
+the shared application notices beginning with CADCraft. Each project’s
+copyright notices apply to the files listed under its name.
+
+MarkText
+Copyright (c) 2017-present Luo Ran
+Copyright (c) 2018-present MarkText Contributors
+MIT License
+https://raw.githubusercontent.com/marktext/marktext/develop/LICENSE
+  /store-preview/guides/typora/table-marktext.webp
+  Source file: https://raw.githubusercontent.com/marktext/marktext/develop/docs/assets/marktext.png
+
+TextureCraft
+Copyright (c) 2026 ArtCraft Team and the TextureCraft contributors
+Copyright (c) 2026 ArtCraft Team and the PhotoCraft contributors (adapted Linux pen and display probing code)
+MIT License
+https://raw.githubusercontent.com/storytold/texturecraft/v0.7.4/LICENSE-MIT
+  /store-preview/guides/texturecraft-review/workspace-texturecraft.webp
+  Source file: https://raw.githubusercontent.com/storytold/texturecraft/v0.7.4/docs/images/texturecraft-workspace.png
+
+Compositor
+Copyright (c) 2026 Wonder Assembly LLC
+MIT License
+https://raw.githubusercontent.com/robbietilton/Compositor/v1.9.5/LICENSE
+  /store-preview/samples/compositor-portrait.webp
+  Source file: https://raw.githubusercontent.com/robbietilton/Compositor/v1.9.5/docs/images/compositor.webp
+
+MailCraft
+Copyright (c) 2026 the MailCraft contributors
+MIT License
+https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/LICENSE-MIT
+  /store-preview/guides/outlook-alternatives/mailcraft-calendar-week.webp
+  Source file: https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/docs/images/calendar-week.png
+  /store-preview/guides/outlook-alternatives/mailcraft-import-pst.webp
+  Source file: https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/docs/images/import-pst.png
+  /store-preview/guides/outlook-alternatives/mailcraft-inbox.webp
+  Source file: https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/docs/images/mail-light.png
+
+Open Slide
+Copyright (c) 2026 Yiwei Ho
+MIT License
+https://raw.githubusercontent.com/open-slide/open-slide/main/LICENSE
+  /store-preview/guides/openslide-review/agent-openslide.webp
+  Source file: https://raw.githubusercontent.com/open-slide/open-slide/main/.github/assets/agent-panel.webp
+  /store-preview/guides/openslide-review/comment-openslide.webp
+  Source file: https://raw.githubusercontent.com/open-slide/open-slide/main/.github/assets/comment-mode.webp
+
+T3 Code
+Copyright (c) 2026 T3 Tools Inc.
+MIT License
+https://raw.githubusercontent.com/pingdotgg/t3code/main/LICENSE
+  /store-preview/guides/conductor/t3-phone.webp
+  Source file: https://raw.githubusercontent.com/pingdotgg/t3code/main/.github/readme/hero.webp
+  /store-preview/guides/t3-review/t3-finish.webp
+  Source file: https://raw.githubusercontent.com/pingdotgg/t3code/main/.github/readme/hero.webp
+  Cropped to show the completed task.
+
+Immich
+Immich project contributors. No separate copyright holder is identified on the documentation image.
+GNU Affero General Public License, version 3. See the full GNU AFFERO
+GENERAL PUBLIC LICENSE, Version 3, 19 November 2007, in this file.
+https://raw.githubusercontent.com/immich-app/immich/main/LICENSE
+  /store-preview/guides/immich/shared-album-immich.webp
+  Source file: https://raw.githubusercontent.com/immich-app/immich/main/docs/docs/features/img/shared-album.webp
+  Documentation: https://docs.immich.app/features/sharing
+  Changes: none. The WebP is identical to the source file.

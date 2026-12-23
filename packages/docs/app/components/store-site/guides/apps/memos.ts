@@ -37,14 +37,14 @@ export const memos: AppGuide = {
       "Memos is for people who jot. You type in a box, press Save and move on, and everything you’ve written sits in one stream in your browser. It’s free, but it runs on a computer or server that you look after.",
     good: [
       "**Writing something down takes no decisions.** There’s no title to think up and no folder to choose. A note can still hold a checklist, a table or pictures, and a # turns any word into a tag.",
-      "**Old notes are easy to find.** Search shows each matching note in full with your word highlighted, and the first few letters are enough. If you only remember roughly when you wrote it, look through the calendar. Apple Notes goes further and finds words in handwriting and photos.",
+      "**Old notes are easy to find.** Search shows each matching note in full with your word highlighted, and the first few letters are enough. If you only remember roughly when you wrote it, look through the calendar. Apple Notes can also search the text in a scan.",
       "**You can share a note for a limited time.** Make a link that stops working after a day, a week or a month. That’s handy for showing someone a note, but not for working on it together.",
       "**You can take everything with you.** One button saves all your notes and pictures as ordinary files in a zip. Only the person who runs the server can use it. In our Store edition the button may not save the file yet, so check that it arrived.",
     ],
     bad: [
       "**It’s a poor fit for a family list.** Other people on your server can read a shared list and comment on it, but only its writer or an admin can tick things off. An admin can also read everyone’s private notes.",
       "**You do the upkeep.** Updates that break something are the most common complaint in the bug reports we read. Back up the database and attachments before each one, because the export leaves out accounts and settings. Our Store edition needs no setup, but it keeps your notes on one Mac.",
-      "**Your Apple Notes won’t come with you.** Memos only imports notes that came out of Memos, so you’d copy each Apple note across by hand. It’s easier to leave the old ones where they are and start fresh.",
+      "**Keep your Apple Notes for now.** We couldn’t verify a way to import them into Memos. Try it with new notes before moving your archive.",
       "**It isn’t made for long documents.** A new server refuses any note over about 8,000 characters until you raise the limit in the settings. Even then, a stream can feel like a pile if you often go back and rework what you wrote.",
     ],
   },
@@ -58,7 +58,7 @@ export const memos: AppGuide = {
     "Memos covers checklists, tables, pictures, tags, a calendar and search. You give up Apple Notes’ scanner, its full handwriting tools and easy shared lists.",
   compatibility: {
     heading: "Can I bring my Apple Notes into Memos?",
-    body: "Not in one go. Memos has an import button, but **it only accepts notes that came out of Memos**. From Apple Notes, you copy each note across and add its pictures by hand. Consider leaving the old notes where they are and writing only new ones in Memos.",
+    body: "Memos explains how to restore its own backups. We couldn’t verify a way to import files from Apple Notes. **Start with a note you use often.** Copy the text into Memos, add the pictures and check the result alongside the original.",
     evidence: {
       label: "What Memos can import and export",
       href: "https://usememos.com/docs/usage/export-import",
@@ -75,7 +75,7 @@ export const memos: AppGuide = {
       kind: "images",
       id: "finding-a-note-in-memos",
       heading: "Can I find a note months later in Memos?",
-      body: "Yes, and it’s one of the best things about Memos. Search shows whole notes with your word highlighted, and the first few letters are enough. **When you’ve forgotten the words but remember the week, the Memos calendar shows what you wrote each day.** There are no ordinary folders to browse, so add tags as you go. Apple Notes also finds words in handwriting and photos.",
+      body: "Yes, and it’s one of the best things about Memos. Search shows whole notes with your word highlighted, and the first few letters are enough. **When you’ve forgotten the words but remember the week, the Memos calendar shows what you wrote each day.** There are no ordinary folders to browse, so add tags as you go.",
       images: [
         {
           label: "Memos search",
@@ -146,8 +146,8 @@ export const memos: AppGuide = {
     {
       kind: "images",
       id: "taking-notes-out-of-memos",
-      heading: "Can I take everything out of Memos again?",
-      body: "Yes, more easily than from Apple Notes. **One button saves every note you wrote, with its pictures, in a single zip.** Each note in it is an ordinary text file. Only the person who runs the Memos server can export, so if a friend hosts yours, you’ll have to ask. In the edition from our Store, the button may not save the file yet, so check that it really arrived.",
+      heading: "Can I get my notes and pictures out of Memos?",
+      body: "If you run the server, **one button saves your notes and pictures in a single zip.** Each note in the zip is an ordinary text file. On a Mac, Apple Notes exports one note at a time. Only the person who runs the Memos server can export, so if a friend hosts yours, you’ll have to ask. In the edition from our Store, the button may not save the file yet, so check that it really arrived.",
       images: [
         {
           label: "Memos export",
@@ -177,7 +177,7 @@ export const memos: AppGuide = {
     ],
     [
       "Does Memos work on my phone?",
-      "Yes, in the phone’s browser, as long as the phone can reach the computer Memos runs on. Away from home, that takes a rented server or a private network. Other people also make phone apps for it, such as Moe Memos, which works offline. We used it only on a computer. One person says placing the cursor on their Android phone is unreliable.",
+      "Yes, in the phone’s browser, as long as the phone can reach the computer Memos runs on. Away from home, that takes a rented server or a private network. Other people also make phone apps for it, such as Moe Memos, which works offline. We used it only on a computer.",
       "Moe Memos, a phone app made by other people",
       "https://github.com/mudkipme/MoeMemos",
     ],
@@ -210,7 +210,7 @@ export const memos: AppGuide = {
     handwriting:
       "In Memos, you draw in a separate sketch or on a picture, not in the note itself. We haven’t tried it.",
     "import-folder":
-      "Apple Notes can import a whole folder of Markdown files. Memos only accepts notes that came out of Memos.",
+      "Apple’s guide says Notes can import a whole folder of Markdown files. Memos documents how to restore its own backups.",
     "save-all":
       "Apple’s guide describes exporting one note at a time. Memos puts every note and picture in one zip.",
     "open-source": "",
@@ -221,10 +221,10 @@ export const memos: AppGuide = {
     [
       "We ran Memos 26.11.3 on a Mac in December 2026 and used it in a browser. We shared a note with a second person on the same server, tried notes on both sides of the length limit, and opened the export to check that every note and picture was there. For search we loaded 2,432 pages of public documentation. We haven’t used Apple Notes for this review. What we say about it comes from ",
       {
-        text: "Apple’s guide",
-        href: "https://support.apple.com/guide/notes/welcome/mac",
+        text: "Apple’s App Store description of Notes",
+        href: "https://apps.apple.com/us/app/notes/id1110145109",
       },
-      ", and its pictures are Apple’s own.",
+      " and its Mac import and export guide. The picture of Notes is Apple’s own.",
     ],
     [
       "The exhibition is a sample plan. The prints are by Katsushika Hokusai, from ",

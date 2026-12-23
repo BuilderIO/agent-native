@@ -1,3 +1,4 @@
+import speed from "../../../../../scripts/store-evidence/fieldwork/excel/speed.json";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -173,6 +174,19 @@ export const excel: GuideData = {
       ],
     },
   ],
+  trial: {
+    metric: "Six everyday jobs on one large workbook",
+    scope:
+      "Starting the app and opening a large workbook, then recalculating, filtering, sorting, refreshing a PivotTable and saving it, in the Mac apps on one M4 Max",
+    summary:
+      "All three apps ran the same six jobs on the same workbook, one after another, and the order changed every round. We checked that each result was correct before counting its time.",
+    method:
+      "December 22, 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0 and LibreOffice 26.8.3. The workbook has 120,000 rows and about 600,000 formulas. Scripts gave every command. The times leave out how long a command takes to reach each app. Any app within a tenth of a second of the fastest gets full credit. We chose this rule about small differences after these runs. Without it, LibreOffice Calc would get a C, and the other grades would stay the same.",
+    source:
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/excel/speed.md",
+    runs: speed.runs,
+    images: [],
+  },
   questions: [
     [
       "What’s the best free alternative to Excel?",

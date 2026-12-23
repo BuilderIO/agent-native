@@ -265,6 +265,16 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
   }
 });
 
+it("prints a guide's own grading notes in its Markdown edition", () => {
+  const method = guideData("acrobat")?.method;
+  assert.isDefined(method);
+  const guide = alternatives.find(({ slug }) => slug === "acrobat");
+  const page = buildAlternativesPages(undefined).find(
+    ({ path }) => path === guide?.path,
+  );
+  expect(page?.markdown).toContain("## How we grade\n\n" + method);
+});
+
 it("keeps every review complete, with its pictures and Markdown edition", () => {
   const pages = buildReviewPages(guideScore, "https://www.agent-native.com");
   expect(pages.map(({ path }) => path)).toEqual(

@@ -73,7 +73,12 @@ export function EditorPerformance({
             <span className="mb-3 block text-xs text-[var(--b-text-secondary)]">
               {copy.mini}
             </span>
-            <span className="grid grid-cols-4 gap-2 pb-1 sm:flex sm:gap-6">
+            <span
+              className={
+                "gap-2 pb-1 sm:flex sm:gap-6 " +
+                (graded.length < 4 ? "flex" : "grid grid-cols-4")
+              }
+            >
               {graded.map((row) => {
                 const fastest = Math.min(...row.values);
                 return (
@@ -126,7 +131,7 @@ export function EditorPerformance({
               .filter((t) => t.source.split("#")[0] !== trial.source)
               .map((extra) => (
                 <a key={extra.source} href={extra.source}>
-                  {text.extraEvidence ?? text.evidence}
+                  {text.evidence}
                 </a>
               ))}
             <MeasurementsDownload
