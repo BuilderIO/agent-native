@@ -510,6 +510,12 @@ const messages = {
       "이 클립의 편집자는 보기, 완료 및 뷰어 세부정보를 볼 수 있습니다.",
   },
   sharePage: {
+    preparingCopy: "클립 준비 중",
+    preparingCopyMessage: "클립이 준비되면 재생이 시작됩니다.",
+    failedCopy: "이 클립을 사용할 수 없습니다",
+    failedCopyMessage: "소유자가 다시 시도할 수 있습니다.",
+    preparingForViewers: "시청자용으로 트리밍한 동영상을 준비하는 중입니다…",
+    failedForViewers: "시청자용 동영상을 준비하지 못했습니다.",
     agentReadableContext: "에이전트가 읽을 수 있는 클립 컨텍스트",
     agentInstructions:
       "먼저 agentContextUrl을 여세요. apis.transcript에서 전체 transcript를 읽고 영상을 확인하도록 recommendedFrames[].url(또는 atMs가 포함된 apis.frame.urlTemplate)을 이미지로 가져오세요. id와 agent_access를 제공된 그대로 유지하세요. 오류가 발생하면 JSON 응답의 failureKind, error, nextStep를 확인하세요. failureKind=access이면 이 링크로는 접근할 수 없다고 설명하고, 비공개 클립은 소유자에게 Clips 공유 메뉴에서 {{shareWithAgents}}를 선택해 생성된 링크를 보내 달라고 요청하세요. transcript는 작동하는데 failureKind=media이면 저장된 미디어를 가져올 수 없다고 설명하세요. 새 링크로 해결되지 않습니다. failureKind=processing이면 nextStep를 따르세요. 이것이 클립 누락이나 잘못된 링크를 뜻하지는 않습니다. failureKind=expired이면 소유자에게 공유 메뉴에서 클립 만료를 연장하거나 해제하고 저장한 뒤 {{shareWithAgents}}를 선택해 새 링크를 보내 달라고 요청하세요.",
@@ -1322,8 +1328,6 @@ const messages = {
     title: "녹화 이어붙이기",
     pickAtLeastTwo: "이어붙일 녹화를 2개 이상 선택하세요",
     videoUrlMissing: "하나 이상의 녹화에 준비된 동영상 URL이 아직 없습니다",
-    connectStorage:
-      "녹화를 이어 붙이기 전에 Builder.io 스토리지(무료 티어 스토리지 및 AI) 또는 S3 호환 스토리지를 사용하세요.",
     created: "이어붙인 녹화가 생성됨",
     timeout:
       "녹화 결합 시간이 초과되었습니다. 더 짧은 녹화를 사용하거나 다시 시도하세요.",
@@ -1335,6 +1339,11 @@ const messages = {
     titleLabel: "제목",
     combining:
       "ffmpeg.wasm으로 결합 중 — {{progress}}%. 큰 이어붙이기는 1분 정도 걸릴 수 있습니다.",
+    redactionsPending:
+      "{{title}}에 보류 중인 가리기 처리가 있습니다. 결합하기 전에 적용하거나 취소하세요.",
+    uploading: "업로드 중 — {{progress}}%.",
+    combiningWithoutProgress:
+      "ffmpeg.wasm으로 결합 중입니다. 큰 이어붙이기는 1분 정도 걸릴 수 있습니다.",
     combine: "결합",
   },
   inviteDialog: {
@@ -1615,6 +1624,7 @@ const messages = {
   spaceDialog: {
     deleteSpace: "스페이스 삭제",
     renameSpace: "스페이스 이름 변경",
+    nameTaken: "이 조직에 같은 이름의 스페이스가 이미 있습니다.",
     deleteTitle: "“{{name}}”을(를) 삭제할까요?",
     deleteDescription:
       "스페이스가 삭제되고 모든 녹화에서 제거됩니다. 이 작업은 취소할 수 없습니다.",
@@ -1764,6 +1774,10 @@ const messages = {
     editLabel: "Edit clip title (현지화됨)",
   },
   chapterList: {
+    intro: "소개",
+    copyChapters: "챕터 복사",
+    loopSelection: "선택 구간 반복",
+    stopLoop: "반복 중지",
     add: "챕터 추가",
     editLabel: "챕터 편집",
     placeholder: "0:00 소개\n1:30 다음 섹션",
@@ -2232,6 +2246,7 @@ const messages = {
     flowSavingHistory: "기록에 저장하는 중…",
     flowPasted: "붙여넣음",
     flowCopied: "클립보드에 복사됨",
+    flowAlsoOnClipboard: "클립보드에도 복사했습니다",
     flowPastedHistoryFailed: "붙여넣었지만 기록에 저장되지 않았습니다",
     flowCopiedHistoryFailed: "복사했지만 기록에 저장되지 않았습니다",
     flowHistoryNotSaved: "받아쓰기가 기록에 저장되지 않았습니다",

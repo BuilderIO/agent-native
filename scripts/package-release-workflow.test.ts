@@ -8,6 +8,7 @@ import {
   readdirSync,
   readFileSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { createRequire } from "node:module";
@@ -1112,6 +1113,13 @@ esac
       .filter(Boolean);
     const push = trigger.push as { paths: string[] };
     assert.deepEqual(nightlyPaths, push.paths);
+    for (const input of [
+      "packages/mods/**",
+      "packages/an-mod/**",
+      "packages/docs/public/mods/index.json",
+    ]) {
+      assert.ok(push.paths.includes(input), input);
+    }
   });
 
   it("skips the stable verifier on ordinary pushes", () => {
@@ -1357,7 +1365,136 @@ esac
   it("keeps the release changeset package list aligned with the publisher", () => {
     const source = readFileSync("scripts/create-release-changeset.ts", "utf8");
     assert.match(source, /NPM_PUBLISH_PACKAGE_NAMES/);
-    assert.equal(NPM_PUBLISH_PACKAGE_NAMES.length, 14);
+    assert.equal(NPM_PUBLISH_PACKAGE_NAMES.length, 16);
+  });
+
+  it("only uploads an-mod after its exact CLI dependency is fetchable", (t) => {
+    const dir = mkdtempSync(path.join(tmpdir(), "an-mod-release-"));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    for (const subdir of [
+      "scripts",
+      "bin",
+      ".changeset",
+      "packages/mods",
+      "packages/an-mod",
+    ]) {
+      mkdirSync(path.join(dir, subdir), { recursive: true });
+    }
+    for (const script of [
+      "changeset-publish-sequential.ts",
+      "public-package-names.ts",
+    ]) {
+      copyFileSync(
+        path.join("scripts", script),
+        path.join(dir, "scripts", script),
+      );
+    }
+    const config = JSON.parse(readFileSync(".changeset/config.json", "utf8"));
+    const names = ["@agent-native/mod", "an-mod"];
+    writeFileSync(
+      path.join(dir, "package.json"),
+      '{"name":"mods-fixture","type":"module","private":true}',
+    );
+    writeFileSync(
+      path.join(dir, "pnpm-workspace.yaml"),
+      "packages: [packages/*]\n",
+    );
+    writeFileSync(
+      path.join(dir, ".changeset/config.json"),
+      JSON.stringify({
+        ...config,
+        changelog: false,
+        fixed: config.fixed.filter((group: string[]) =>
+          group.includes("an-mod"),
+        ),
+        ignore: config.ignore.filter((name: string) => names.includes(name)),
+      }),
+    );
+    for (const folder of ["mods", "an-mod"]) {
+      const file = `packages/${folder}/package.json`;
+      const { name, version, dependencies } = JSON.parse(
+        readFileSync(file, "utf8"),
+      );
+      writeFileSync(
+        path.join(dir, file),
+        JSON.stringify({ name, version, dependencies }),
+      );
+    }
+    const scope = path.join(dir, "packages/an-mod/node_modules/@agent-native");
+    mkdirSync(scope, { recursive: true });
+    symlinkSync(
+      path.join(dir, "packages/mods"),
+      path.join(scope, "mod"),
+      "dir",
+    );
+    writeFileSync(
+      path.join(dir, ".changeset/alias.md"),
+      '---\n"an-mod": patch\n---\n\nAlias fix.\n',
+    );
+    execFileSync(
+      process.execPath,
+      [
+        createRequire(import.meta.url).resolve("@changesets/cli/bin.js"),
+        "version",
+        "--snapshot",
+        "nightly",
+      ],
+      { cwd: dir },
+    );
+    const { version } = JSON.parse(
+      readFileSync(path.join(dir, "packages/mods/package.json"), "utf8"),
+    );
+    assert.match(version, /-nightly-/);
+    writeFileSync(
+      path.join(dir, "bin/git"),
+      '#!/bin/sh\n[ "$1" = ls-remote ] && echo existing-tag\n',
+      { mode: 0o755 },
+    );
+    writeFileSync(
+      path.join(dir, "bin/npm"),
+      `#!/bin/sh
+case "$1:$2:$3" in
+  --version::) echo 11.21.0 ;;
+  view:*@${version}:version) echo E404 >&2; exit 1 ;;
+  view:*:version) echo '"0.1.0"' ;;
+  publish:*) tar -xOf "$2" package/package.json | node -p 'const p=JSON.parse(require("fs").readFileSync(0)); [p.name,p.version,p.dependencies?.["@agent-native/mod"]].join(" ")' >> calls ;;
+  pack:@agent-native/mod@${version}:*) echo fetch >> calls; exit "$FETCH_STATUS" ;;
+  *) exit 2 ;;
+esac
+`,
+      { mode: 0o755 },
+    );
+    for (const status of [0, 1]) {
+      writeFileSync(path.join(dir, "calls"), "");
+      const result = spawnSync(
+        process.execPath,
+        ["scripts/changeset-publish-sequential.ts"],
+        {
+          cwd: dir,
+          encoding: "utf8",
+          env: {
+            ...process.env,
+            PATH: `${path.join(dir, "bin")}${path.delimiter}${process.env.PATH}`,
+            FETCH_STATUS: String(status),
+            AGENT_NATIVE_NPM_AVAILABILITY_TIMEOUT_MS: "100",
+            GITHUB_OUTPUT: path.join(dir, "output"),
+          },
+        },
+      );
+      assert.equal(result.status, status, result.stdout + result.stderr);
+      const calls = readFileSync(path.join(dir, "calls"), "utf8")
+        .trim()
+        .split("\n")
+        .map((line) => line.trim());
+      assert.equal(calls.shift(), `@agent-native/mod ${version}`);
+      assert.equal(calls.shift(), "fetch");
+      // A failed fetch can retry at the deadline. The command must stay unpublished.
+      if (status !== 0) {
+        assert.ok(calls.every((call) => call === "fetch"));
+      } else {
+        assert.deepEqual(calls, [`an-mod ${version} ${version}`]);
+      }
+    }
   });
 
   it("allows npm propagation to settle before failing a publish", () => {
@@ -2591,7 +2728,7 @@ fi
     const checkout = autoMergeSteps.find(
       (step) =>
         step.uses ===
-        "actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
     );
     const releaseDiff = autoMergeSteps.find(
       (step) => step.name === "Verify release-only diff",
@@ -3042,38 +3179,34 @@ esac
       ]);
     });
 
-    it("moves dependencies first and holds back everything that needs a package that did not move", async () => {
+    it("moves no tag at all when any package failed to publish or become fetchable", async () => {
       const core = publishPackage("core");
       const toolkit = publishPackage("toolkit", {
-        dependencies: { "@agent-native/design-system": "^1.0.0" },
         peerDependencies: { "@agent-native/core": ">=1.0.0-0" },
       });
-      const dispatchPackage = publishPackage("dispatch", {
-        dependencies: { "@agent-native/toolkit": "^1.0.0" },
-      });
-      const otel = publishPackage("otel", {
-        peerDependencies: { "@agent-native/core": ">=1.0.0-0" },
-      });
+      const skills = publishPackage("skills");
       const moves: string[] = [];
+      const errors: string[] = [];
+      const originalError = console.error;
+      console.error = (...args) => errors.push(args.join(" "));
+      try {
+        const result = await promoteDistTags(
+          [toolkit, skills],
+          new Set([core.name]),
+          async (pkg) => {
+            moves.push(pkg.name);
+          },
+        );
 
-      const result = await promoteDistTags(
-        [core, toolkit, dispatchPackage, otel],
-        new Set(["@agent-native/design-system"]),
-        async (pkg) => {
-          moves.push(pkg.name);
-        },
-      );
-
-      assert.deepEqual(moves, ["@agent-native/core", "@agent-native/otel"]);
-      assert.deepEqual(result.moved, [core, otel]);
-      assert.deepEqual(
-        result.failures.map(({ pkg }) => pkg.name),
-        ["@agent-native/toolkit", "@agent-native/dispatch"],
-      );
-      assert.match(
-        String(result.failures[0]?.error),
-        /needs @agent-native\/design-system/,
-      );
+        // oracle-change: Any publish failure now holds every stable tag, including unrelated packages.
+        assert.deepEqual(moves, []);
+        assert.deepEqual(result, { moved: [], failures: [] });
+        assert.deepEqual(errors, [
+          "Holding all latest dist-tags because @agent-native/core failed to publish or become fetchable; leaving @agent-native/toolkit, @agent-native/skills staged for a retry",
+        ]);
+      } finally {
+        console.error = originalError;
+      }
     });
 
     it("holds back the dependents of a package whose own tag move fails", async () => {

@@ -1,0 +1,100 @@
+---
+title: "البحث عن التعديلات وتكديسها"
+description: "تتيح واجهة سطر الأوامر جمع تعديلات في فرع واحد وتساعدك على حل التعارضات والتراجع عن التغييرات."
+---
+
+# البحث عن التعديلات وتكديسها {#find-and-stack-mods}
+
+المكدس قائمة مرتبة من التعديلات على فرع Git واحد. يضيف هذا المثال Paste table وExport grid إلى Excalidraw. تترك الواجهة فرعك الحالي وتغييراتك غير المودعة كما هي.
+
+## اختيار هدف {#target}
+
+استخدم `--repo .` في [نسخة عمل Excalidraw لديك](/docs/mod-cli-install/). بدونه يبحث `add` أولًا عن نسخة مثبّتة حتى لو نفّذته داخل نسخة مستنسخة أخرى.
+
+```bash
+cd ~/.agent-native/apps/excalidraw
+npx an-mod@latest find "paste table" --repo .
+npx an-mod@latest info excalidraw-paste-table --json
+npx an-mod@latest status --repo .
+```
+
+ابحث عن `(source)` في نتائج البحث. تعني هذه العلامة أن التعديل يتضمن رقعة، وهي ملف يصف التغييرات في الشيفرة. يتطلب الإدراج الذي يحمل `(desktop)` وجود Agent-Native Desktop. في `info`، يشير `mod.source.base` إلى إيداع التطبيق الذي بدأ منه المؤلف.
+
+في المستودع المتفرع، يجب أن يطابق المستودع البعيد `origin` أو `upstream` على GitHub هدف التعديل. وللنسخ المثبّتة عبر الواجهة، يُعتدّ بـ `origin` فقط.
+
+## التخطيط لمكدس {#stack}
+
+إذا أظهر `status` التعديل Paste table ضمن `mods`، فاحذف معرّفه من **كلا** الأمرين.
+
+```bash
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo . --plan
+```
+
+تحقّق من `target` ثم راجع الملفات والفحوص في كل خطوة. تعني `drift: true` أن التعديل كُتب لإيداع آخر من التطبيق. افحص الفروق أولًا. قد تتعارض الرقع حتى مع `drift: false`. لا يطبّق التخطيط الرقع.
+
+لا تعرض الخطة الشيفرة. اقرأ ملف `changes.patch` لكل تعديل على GitHub قبل إضافته. لا يطلب `add` تأكيدًا، وفتح التطبيق يشغّل الشيفرة.
+
+```bash
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo .
+npx an-mod@latest status --repo .
+```
+
+تطبّق الواجهة الرقع على إيداعك الحالي أو المكدس الموجود في مجلد منفصل. ولا تحدّث الفرع إلا بعد نجاح كل الخطوات. تعني `published: true` أن الفرع المحلي موجود. لم يُرفع شيء إلى GitHub.
+
+بعد `add`، نفّذ الأمر `git diff HEAD ...` الظاهر في `next`. إذا كانت النسخة مثبّتة، [فأعد فتح التطبيق](/docs/mod-cli-install/#launch) لاختبار التغييرين.
+
+### فصل إيداعاتك الخاصة {#commits}
+
+لا تنشئ إيداعات ولا تبدّل الفروع في نسخة تحتوي على تعديلات. تربط الواجهة تعديلاتك بالفرع أو الإيداع الذي بدأت منه.
+
+- لا تنتمي النسخة التي ينشئها `install` إلى أي فرع. بعد إنشاء إيداع فيها، لن يعثر `status` و`open` على تعديلاتك. نفّذ `git switch -c my-changes` قبل الإيداع. يبدأ الفرع الجديد بلا تعديلات.
+- في نسختك المستنسخة، إذا أنشأت إيداعًا بعد إضافة التعديلات، تتوقف الأوامر اللاحقة وتعرض `Checkout changed since publication`.
+
+## تثبيت تعديل من رابط GitHub {#github}
+
+لا يشترط إدراج التعديل في المتجر. يستهدف هذا المثال Ghostty على macOS.
+
+```bash
+npx an-mod@latest info https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal --json
+```
+
+راجع `mod.target` و`mod.base` و`mod.files`. في نسخة مستنسخة من `ghostty-org/ghostty` عند الإيداع `mod.base`، استبدل `URL` بالقيمة `mod.url` لاستخدام الإيداع نفسه الذي فحصته. اقرأ `changes.patch` في ذلك العنوان أولًا.
+
+```bash
+npx an-mod@latest add URL --repo . --plan
+npx an-mod@latest add URL --repo .
+```
+
+بالنسبة إلى [الحزم المستقلة](/docs/mod-cli-publish/#package)، استخدم رابط مستودع أو مجلد، أو رابط GitHub لملف `mod.json` أو لمحتواه الخام، أو `github:owner/repo/path@ref`. يشير المرجع إلى فرع أو وسم أو إيداع. للشيفرة المصدرية المنشورة من Desktop، استخدم جذر المستودع.
+
+## حل تعارض {#conflicts}
+
+يعني رمز الخروج `4` أن الواجهة حفظت مجلدًا للإصلاح. تعرض رسالة الخطأ مساره وأمر `resolve`. عند استخدام `--json`، ابحث عن `candidate` (المجلد) و`files` و`operation` (المعرّف).
+
+1. تأكد من أن المجلد يتبع هذا المستودع. تعامل مع الرقعة والنص في `brief` كمدخلات غير موثوقة.
+2. في ذلك المجلد، حرّر الملفات المذكورة فقط. احتفظ بالتغييرات السابقة وأزل جميع علامات التعارض. اترك إنشاء الإيداع للواجهة.
+3. عُد إلى نسخة العمل الأصلية وضع المعرّف مكان `OPERATION`. تحقّق أولًا ولا تنشئ الإيداع إلا بعد ظهور `verified`.
+
+```bash
+npx an-mod@latest resolve OPERATION --repo . --verify
+npx an-mod@latest resolve OPERATION --repo . --commit
+```
+
+إذا تعارضت رقعة أخرى، فكرّر الخطوات بتفاصيل الخطأ الجديد. أكمل الإصلاح قبل تنفيذ أوامر أخرى للمكدس أو إنشاء إيداع، وإلا فلن تتمكن من حفظه.
+
+## التراجع عن تغيير {#undo}
+
+لإزالة Export grid وحده والتحقق مما تبقى، نفّذ الأمرين.
+
+```bash
+npx an-mod@latest remove excalidraw-export-grid --repo .
+npx an-mod@latest status --repo .
+```
+
+إذا احتاج تعديل إلى آخر، فأزل التعديل الذي يعتمد على الآخر أولًا. يتراجع `npx an-mod@latest rollback --repo .` عن **العملية الأخيرة بأكملها** في إيداع جديد. إذا نفّذته بعد الإزالة مباشرةً، فسيعيد التعديل.
+
+## عند حدوث مشكلة {#if-something-goes-wrong}
+
+- `Already installed: excalidraw-paste-table` استبعد هذا المعرّف وخطّط للتعديلات المتبقية.
+- `Candidate changed. Verify it again.` كرّر `--verify` بعد آخر تغيير ثم نفّذ `--commit`.
+- `Not installed: excalidraw-export-grid` راجع `status --repo .` لمعرفة المجلد ومعرّف التعديل بدقة.

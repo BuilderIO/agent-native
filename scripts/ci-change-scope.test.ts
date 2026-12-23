@@ -4576,6 +4576,7 @@ test("still runs changed root script tests when the change set is full", () => {
     ".github/workflows/ci.yml",
     "scripts/ci-run-script-tests.ts",
     "scripts/package-release-workflow.test.ts",
+    "scripts/package-release-nightly-timeout.test.ts",
     "scripts/guard-no-unbounded-table-reads.mjs",
   ]);
   assert.equal(scope.full, true);
@@ -4584,6 +4585,7 @@ test("still runs changed root script tests when the change set is full", () => {
     "scripts/ci-run-script-tests.test.ts",
     "scripts/feedback-fix-proof.test.ts",
     "scripts/guard-no-unbounded-table-reads.test.ts",
+    "scripts/package-release-nightly-timeout.test.ts",
     "scripts/package-release-workflow.test.ts",
   ]);
 });
@@ -4600,8 +4602,18 @@ test("selects the release workflow test when the publish workflow changes", () =
   const scope = classifyChangedPaths([".github/workflows/auto-publish.yml"]);
 
   assert.deepEqual(scope.scriptTests, [
+    "scripts/auto-publish-build-options.test.ts",
+    "scripts/auto-publish-build-step.test.ts",
+    "scripts/nightly-publish-build.test.ts",
+    "scripts/package-release-nightly-timeout.test.ts",
     "scripts/package-release-workflow.test.ts",
   ]);
+});
+
+test("selects the workspace build test when the workspace build script changes", () => {
+  const scope = classifyChangedPaths(["scripts/ci-build-workspaces.ts"]);
+
+  assert.deepEqual(scope.scriptTests, ["scripts/ci-build-workspaces.test.ts"]);
 });
 
 test("scopes qa_static_apps to changed template slugs for template-only edits", () => {
@@ -4838,6 +4850,9 @@ void test("runs story tests for the stories, the source they render, and their c
     "packages/toolkit/.storybook/preview.tsx",
     "packages/toolkit/src/ui/base-ui/table.tsx",
     "packages/toolkit/src/app/settings/SettingsSection.tsx",
+    "templates/design/app/components/design/edit-panel/layout-section.tsx",
+    "templates/design/app/components/design/inspector/AutoLayoutMatrix.tsx",
+    "templates/design/storybook/inspector-geometry.ts",
     "packages/design-system/css/parts/table.css",
     "packages/design-system/src/index.ts",
     "packages/design-system-react/package.json",
@@ -4853,6 +4868,7 @@ void test("runs story tests for the stories, the source they render, and their c
   }
   for (const path of [
     "packages/toolkit/src/ui/base-ui/table.spec.tsx",
+    "templates/design/app/components/design/inspector/AutoLayoutMatrix.test.tsx",
     "packages/design-system/src/palette.test.ts",
     "packages/toolkit/vitest.config.ts",
     "packages/core/src/feature-flags/registry.ts",
@@ -5009,11 +5025,16 @@ test(
         "scripts/design-e2e-regression-pins.test.ts",
         "scripts/guard-no-unbounded-table-reads.test.ts",
         "scripts/deploy-alerts-workflow.test.ts",
+        "scripts/auto-publish-build-options.test.ts",
+        "scripts/auto-publish-build-step.test.ts",
+        "scripts/nightly-publish-build.test.ts",
         "scripts/package-release-workflow.test.ts",
+        "scripts/package-release-nightly-timeout.test.ts",
         "scripts/feedback-fix-proof.test.ts",
         "scripts/qa-deploy-paths-lib.ts",
         "scripts/design-e2e-regression-pins.ts",
         "scripts/design-e2e-spec-selection.ts",
+        ".github/workflows/auto-publish.yml",
         ".github/workflows/ci.yml",
         ".github/workflows/slides-authoring-nightly.yml",
         ".github/workflows/slides-authoring-image.yml",

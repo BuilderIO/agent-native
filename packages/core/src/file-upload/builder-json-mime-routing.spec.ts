@@ -7,7 +7,7 @@ const resolveBuilderApiAuthorizationMock = vi.hoisted(() => vi.fn());
 const resolveBuilderRequestAuthorizationMock = vi.hoisted(() => vi.fn());
 
 vi.mock("../server/builder-api-auth.js", () => ({
-  resolveBuilderApiAuthorization: resolveBuilderApiAuthorizationMock,
+  resolveBuilderApiAuthorizationWithSource: resolveBuilderApiAuthorizationMock,
   resolveBuilderRequestAuthorization: resolveBuilderRequestAuthorizationMock,
 }));
 
@@ -40,7 +40,10 @@ describe("builderFileUploadProvider JSON/text-plain MIME routing", () => {
       privateKey: "bpk-secret",
       publicKey: "public-key",
     });
-    resolveBuilderApiAuthorizationMock.mockResolvedValue("Bearer bpk-secret");
+    resolveBuilderApiAuthorizationMock.mockResolvedValue({
+      authorization: "Bearer bpk-secret",
+      source: "legacy",
+    });
     resolveBuilderRequestAuthorizationMock.mockResolvedValue({
       token: "bpk-secret",
       authorization: "Bearer bpk-secret",

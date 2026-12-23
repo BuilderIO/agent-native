@@ -15,13 +15,18 @@ import {
 } from "@agent-native/core/action";
 import { describeErrorWithCauses } from "@agent-native/core/agent/engine/error-detail";
 import { getAppConfig } from "@agent-native/core/app-config";
-import { getDbExec } from "@agent-native/core/db";
+import { getDbExec, isTransientDatabaseError } from "@agent-native/core/db";
 import { and, eq, inArray } from "@agent-native/core/db/schema";
 import {
-  checkWorkspaceAppAccessFromRows,
+  checkWorkspaceAppAccessFromRowsOutcome,
+  type WorkspaceAppAccessCheck,
   getOrgA2ASecret,
   getOrgDomain,
-  isWorkspaceAppAccessAllowed,
+  checkWorkspaceAppAccess,
+  workspaceAppAccessFailure,
+  isWorkspaceAccessRecordFailure,
+  type WorkspaceAppAccessUnavailable,
+  workspaceAccessFailureDiagnostic,
   workspaceApps,
 } from "@agent-native/core/org";
 import {
@@ -101,6 +106,16 @@ const WORKSPACE_APPS_ENV_KEY = "AGENT_NATIVE_WORKSPACE_APPS_JSON";
 const WORKSPACE_APPS_MANIFEST_FILE = "workspace-apps.json";
 const WORKSPACE_APPS_GATEWAY_PATH = "/_workspace/apps";
 const WORKSPACE_APPS_GATEWAY_TIMEOUT_MS = 2_500;
+// A cold gateway misses the first deadline or answers with a gateway error
+// while it boots; one more attempt usually reaches the warm instance.
+const WORKSPACE_APPS_GATEWAY_RETRY_DELAY_MS = 500;
+const TRANSIENT_WORKSPACE_GATEWAY_ERROR_CODES = new Set([
+  "workspace_gateway_timeout",
+  "workspace_gateway_unavailable",
+  "workspace_gateway_http_502",
+  "workspace_gateway_http_503",
+  "workspace_gateway_http_504",
+]);
 const MAX_PENDING_APPS = 50;
 const PENDING_WORKSPACE_APP_TTL_MS = 30 * 24 * 60 * 60 * 1_000;
 const AGENT_CARD_PATH = "/.well-known/agent-card.json";
@@ -202,6 +217,31 @@ function requireWorkspaceAppOrgId(): string {
   const orgId = currentOrgId();
   if (!orgId) throw new WorkspaceAppOrgRequiredError();
   return orgId;
+}
+
+function workspaceAppAccessError(
+  reason: WorkspaceAppAccessUnavailable["reason"],
+): ActionContractError {
+  const failure = workspaceAppAccessFailure(reason);
+  return new ActionContractError(failure.message, failure);
+}
+
+function workspaceAccessRecordError(
+  error: unknown,
+  operation: string,
+): ActionContractError {
+  const unavailable =
+    (isActionContractError(error) &&
+      error.statusCode === 503 &&
+      error.errorCode === "workspace_app_access_unavailable") ||
+    isTransientDatabaseError(error, { source: "database" });
+  console.error(
+    unavailable ? operation : operation + " (operator action required)",
+    workspaceAccessFailureDiagnostic(error),
+  );
+  return workspaceAppAccessError(
+    unavailable ? "local-access-lookup-failed" : "access-record-failed",
+  );
 }
 
 class WorkspaceAppsGatewayAuthorizationError extends ActionContractError {
@@ -318,6 +358,7 @@ export interface ListWorkspaceAppsOptions {
   includeAgentCards?: boolean;
   includeArchived?: boolean;
   audience?: WorkspaceAppAudience | "all";
+  appId?: string | null;
 }
 
 export interface AvailableWorkspaceTemplate {
@@ -1688,8 +1729,6 @@ async function ensureWorkspaceAppRecords(
   // Read-only calls (persist: false) are allowed without an org; any call that
   // may write must have one before it touches the database.
   const orgId = shouldPersist ? requireWorkspaceAppOrgId() : null;
-  const metadata = await readWorkspaceAppMetadataSettings();
-  const db = getDbExec();
   const records = new Map<
     string,
     {
@@ -1702,6 +1741,8 @@ async function ensureWorkspaceAppRecords(
   const unresolvedIds: string[] = [];
 
   try {
+    const metadata = await readWorkspaceAppMetadataSettings();
+    const db = getDbExec();
     const existingRecords = new Map<
       string,
       {
@@ -1730,14 +1771,16 @@ async function ensureWorkspaceAppRecords(
       }
     }
 
+    const overrides: Partial<WorkspaceAppMetadataSettings["apps"]> =
+      metadata.apps;
     for (const app of readyApps) {
-      const existing = existingRecords.get(app.id);
+      const override = overrides[app.id];
+      let existing = existingRecords.get(app.id);
       if (!existing) {
         if (!shouldPersist) {
           unresolvedIds.push(app.id);
           continue;
         }
-        const override = metadata.apps[app.id];
         // Never infer ownership from the person who happened to list apps.
         // Legacy manifests without trusted creation metadata remain
         // ownerless until an admin-controlled migration/claim flow exists.
@@ -1751,10 +1794,11 @@ async function ensureWorkspaceAppRecords(
                 ? "private"
                 : "org";
         const createdAt = appRecordTimestamp(app.createdAt);
-        await db.execute({
+        const inserted = await db.execute({
           sql: `INSERT INTO workspace_apps
                 (id, owner_email, org_id, visibility, name, description, path, created_at, updated_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT (id) DO NOTHING`,
           args: [
             app.id,
             ownerEmail,
@@ -1767,72 +1811,38 @@ async function ensureWorkspaceAppRecords(
             Date.now(),
           ],
         });
-        records.set(app.id, {
-          ownerEmail,
-          orgId,
-          visibility,
-          orgEnabled: true,
-        });
-      } else {
-        const existingOwnerEmail =
-          cleanOptionalText(existing.owner_email) ?? "";
-        const existingOrgId = cleanOptionalText(existing.org_id) ?? null;
-        if (!shouldPersist || (existingOrgId && existingOrgId !== orgId)) {
+        if (inserted.rowsAffected > 0) {
           records.set(app.id, {
-            ownerEmail: existingOwnerEmail,
-            orgId: existingOrgId,
-            visibility: existing.visibility === "private" ? "private" : "org",
-            orgEnabled:
-              existing.org_enabled !== false &&
-              existing.org_enabled !== 0 &&
-              existing.org_enabled !== "false" &&
-              existing.org_enabled !== "0",
+            ownerEmail,
+            orgId,
+            visibility,
+            orgEnabled: true,
           });
           continue;
         }
-
-        const override = metadata.apps[app.id];
-        const ownerEmail =
-          cleanOptionalText(override?.createdBy) ?? existingOwnerEmail;
-        const nextOrgId = existingOrgId;
-        const nextDescription = app.description || null;
-        const existingName =
-          typeof existing.name === "string" ? existing.name : "";
-        const existingDescription =
-          typeof existing.description === "string"
-            ? existing.description
-            : null;
-        const existingPath =
-          typeof existing.path === "string" ? existing.path : "";
-        const presentationChanged =
-          existingName !== app.name ||
-          existingDescription !== nextDescription ||
-          existingPath !== app.path;
-        const ownershipChanged =
-          ownerEmail !== existingOwnerEmail || nextOrgId !== existingOrgId;
-
-        if (presentationChanged || ownershipChanged) {
-          const orgPredicate = existingOrgId ? "org_id = ?" : "org_id IS NULL";
-          await db.execute({
-            sql: `UPDATE workspace_apps
-                  SET owner_email = ?, org_id = ?, name = ?, description = ?, path = ?, updated_at = ?
-                  WHERE id = ? AND ${orgPredicate}`,
-            args: [
-              ownerEmail,
-              nextOrgId,
-              app.name,
-              nextDescription,
-              app.path,
-              Date.now(),
-              app.id,
-              ...(existingOrgId ? [existingOrgId] : []),
-            ],
-          });
-        }
-
+        // Another listing won registration. Authorize against that row only,
+        // without updating its owner, visibility, or organization.
+        const winner = await db.execute({
+          sql: "SELECT id, owner_email, org_id, visibility, org_enabled FROM workspace_apps WHERE id = ?",
+          args: [app.id],
+        });
+        const registered: Record<string, unknown> | undefined = winner.rows[0];
+        if (winner.rows.length === 0)
+          throw workspaceAppAccessError("local-access-lookup-failed");
+        if (winner.rows.length !== 1 || !registered || registered.id !== app.id)
+          throw new Error("Invalid workspace app registration result.");
+        existing = registered;
+      }
+      const existingOwnerEmail = cleanOptionalText(existing.owner_email) ?? "";
+      const existingOrgId = cleanOptionalText(existing.org_id) ?? null;
+      if (
+        !existingRecords.has(app.id) ||
+        !shouldPersist ||
+        (existingOrgId && existingOrgId !== orgId)
+      ) {
         records.set(app.id, {
-          ownerEmail,
-          orgId: nextOrgId,
+          ownerEmail: existingOwnerEmail,
+          orgId: existingOrgId,
           visibility: existing.visibility === "private" ? "private" : "org",
           orgEnabled:
             existing.org_enabled !== false &&
@@ -1840,7 +1850,54 @@ async function ensureWorkspaceAppRecords(
             existing.org_enabled !== "false" &&
             existing.org_enabled !== "0",
         });
+        continue;
       }
+
+      const ownerEmail =
+        cleanOptionalText(override?.createdBy) ?? existingOwnerEmail;
+      const nextOrgId = existingOrgId;
+      const nextDescription = app.description || null;
+      const existingName =
+        typeof existing.name === "string" ? existing.name : "";
+      const existingDescription =
+        typeof existing.description === "string" ? existing.description : null;
+      const existingPath =
+        typeof existing.path === "string" ? existing.path : "";
+      const presentationChanged =
+        existingName !== app.name ||
+        existingDescription !== nextDescription ||
+        existingPath !== app.path;
+      const ownershipChanged =
+        ownerEmail !== existingOwnerEmail || nextOrgId !== existingOrgId;
+
+      if (presentationChanged || ownershipChanged) {
+        await db.execute({
+          sql: existingOrgId
+            ? "UPDATE workspace_apps SET owner_email = ?, org_id = ?, name = ?, description = ?, path = ?, updated_at = ? WHERE id = ? AND org_id = ?"
+            : "UPDATE workspace_apps SET owner_email = ?, org_id = ?, name = ?, description = ?, path = ?, updated_at = ? WHERE id = ? AND org_id IS NULL",
+          args: [
+            ownerEmail,
+            nextOrgId,
+            app.name,
+            nextDescription,
+            app.path,
+            Date.now(),
+            app.id,
+            ...(existingOrgId ? [existingOrgId] : []),
+          ],
+        });
+      }
+
+      records.set(app.id, {
+        ownerEmail,
+        orgId: nextOrgId,
+        visibility: existing.visibility === "private" ? "private" : "org",
+        orgEnabled:
+          existing.org_enabled !== false &&
+          existing.org_enabled !== 0 &&
+          existing.org_enabled !== "false" &&
+          existing.org_enabled !== "0",
+      });
     }
 
     if (unresolvedIds.length > 0) {
@@ -1849,8 +1906,10 @@ async function ensureWorkspaceAppRecords(
       );
     }
   } catch (error) {
-    console.warn("[dispatch] workspace app access records unavailable", error);
-    return apps;
+    throw workspaceAccessRecordError(
+      error,
+      "[dispatch] workspace app access record lookup failed",
+    );
   }
 
   for (const [id, record] of records) {
@@ -1917,10 +1976,21 @@ async function filterWorkspaceAppsByAccess(
       continue;
     }
     if (app.isDispatch) {
-      const dispatchAccess = await isWorkspaceAppAccessAllowed("dispatch", {
-        email: userEmail,
-        orgId,
-      });
+      let dispatchAccess: WorkspaceAppAccessCheck;
+      try {
+        dispatchAccess = await checkWorkspaceAppAccess("dispatch", {
+          email: userEmail,
+          ...(orgId ? { orgId } : {}),
+        });
+      } catch (error) {
+        throw workspaceAccessRecordError(
+          error,
+          "[dispatch] workspace app Dispatch access check failed",
+        );
+      }
+      if (typeof dispatchAccess !== "boolean") {
+        throw workspaceAppAccessError(dispatchAccess.reason);
+      }
       if (dispatchAccess === true) {
         visibleIds.add(app.id);
       }
@@ -1939,23 +2009,30 @@ async function filterWorkspaceAppsByAccess(
       );
       for (const id of access.keys()) visibleIds.add(id);
     } catch (error) {
-      console.warn("[dispatch] workspace app access lookup failed", error);
+      throw workspaceAccessRecordError(
+        error,
+        "[dispatch] workspace app batch access lookup failed",
+      );
     }
   }
 
   const admittedFromRows = await Promise.all(
     otherOrgApps.map(async (app) => {
+      let allowed: WorkspaceAppAccessCheck;
       try {
-        return (await checkWorkspaceAppAccessFromRows(app.id, {
+        allowed = await checkWorkspaceAppAccessFromRowsOutcome(app.id, {
           email: userEmail,
           ...(orgId ? { orgId } : {}),
-        }))
-          ? app.id
-          : null;
+        });
       } catch (error) {
-        console.warn("[dispatch] workspace app row access check failed", error);
-        return null;
+        throw workspaceAccessRecordError(
+          error,
+          "[dispatch] workspace app row access check failed",
+        );
       }
+      if (allowed === true) return app.id;
+      if (allowed === false) return null;
+      throw workspaceAppAccessError(allowed.reason);
     }),
   );
   for (const id of admittedFromRows) {
@@ -2114,7 +2191,48 @@ function readWorkspaceAppsFromEnv(): WorkspaceAppSummary[] | null {
   return null;
 }
 
-async function readWorkspaceAppsFromGateway(): Promise<WorkspaceAppDiscovery | null> {
+async function readWorkspaceAppsFromGateway(
+  appId?: string | null,
+): Promise<WorkspaceAppDiscovery | null> {
+  try {
+    return await readWorkspaceAppsFromGatewayOnce(appId);
+  } catch (error) {
+    if (
+      !(error instanceof ActionContractError) ||
+      error instanceof WorkspaceAppsGatewayAuthorizationError ||
+      !TRANSIENT_WORKSPACE_GATEWAY_ERROR_CODES.has(error.errorCode)
+    ) {
+      throw error;
+    }
+    await new Promise((resolve) =>
+      setTimeout(resolve, WORKSPACE_APPS_GATEWAY_RETRY_DELAY_MS),
+    );
+    return readWorkspaceAppsFromGatewayOnce(appId);
+  }
+}
+
+async function workspaceGatewayResponseError(
+  response: Response,
+): Promise<ActionContractError> {
+  const gatewayError = new ActionContractError(
+    `Workspace apps gateway returned HTTP ${response.status}.`,
+    { statusCode: 503, errorCode: `workspace_gateway_http_${response.status}` },
+  );
+  if (response.status !== 500) return gatewayError;
+  let body: unknown;
+  try {
+    body = await response.json();
+  } catch {
+    return gatewayError;
+  }
+  return isWorkspaceAccessRecordFailure(response.status, body)
+    ? workspaceAppAccessError("access-record-failed")
+    : gatewayError;
+}
+
+async function readWorkspaceAppsFromGatewayOnce(
+  appId?: string | null,
+): Promise<WorkspaceAppDiscovery | null> {
   const configuredBase = getAppConfig().workspace.gatewayUrl?.trim();
   if (!configuredBase) return null;
   const baseUrl = workspaceGatewayBaseUrl();
@@ -2282,13 +2400,7 @@ async function readWorkspaceAppsFromGateway(): Promise<WorkspaceAppDiscovery | n
         );
       }
       if (localResponse.status !== 404 && localResponse.status !== 200) {
-        throw new ActionContractError(
-          `Workspace apps gateway returned HTTP ${localResponse.status}.`,
-          {
-            statusCode: 503,
-            errorCode: `workspace_gateway_http_${localResponse.status}`,
-          },
-        );
+        throw await workspaceGatewayResponseError(localResponse);
       }
       if (localResponse.status === 200) {
         return await readAppsResponse(localResponse);
@@ -2299,6 +2411,7 @@ async function readWorkspaceAppsFromGateway(): Promise<WorkspaceAppDiscovery | n
     const actionUrl = gatewayUrl(WORKSPACE_APPS_ACTION_PATH);
     actionUrl.searchParams.set("includeAgentCards", "false");
     actionUrl.searchParams.set("audience", "all");
+    if (appId) actionUrl.searchParams.set("appId", appId);
     const actionResponse = await fetch(actionUrl, {
       headers,
       ...protectedRedirect,
@@ -2313,13 +2426,7 @@ async function readWorkspaceAppsFromGateway(): Promise<WorkspaceAppDiscovery | n
     }
     if (actionResponse.status === 404) return null;
     if (actionResponse.status !== 200) {
-      throw new ActionContractError(
-        `Workspace apps gateway returned HTTP ${actionResponse.status}.`,
-        {
-          statusCode: 503,
-          errorCode: `workspace_gateway_http_${actionResponse.status}`,
-        },
-      );
+      throw await workspaceGatewayResponseError(actionResponse);
     }
     return await readAppsResponse(actionResponse);
   } catch (error) {
@@ -2536,16 +2643,28 @@ export async function getWorkspaceInfo(): Promise<WorkspaceInfo> {
   };
 }
 
+type AppMetadataDefaults = Map<
+  string,
+  Pick<WorkspaceAppSummary, "name" | "description">
+>;
+
 async function applyArchivedAndPending(
   apps: WorkspaceAppSummary[],
+  defaults?: AppMetadataDefaults,
 ): Promise<WorkspaceAppSummary[]> {
   const [withPending, archivedIds, metadataSettings] = await Promise.all([
     appendPendingWorkspaceApps(apps),
     listArchivedAppIds(),
-    readWorkspaceAppMetadataSettings(),
+    readWorkspaceAppMetadataSettings().catch((error: unknown) => {
+      throw workspaceAccessRecordError(
+        error,
+        "[dispatch] workspace app metadata lookup failed",
+      );
+    }),
   ]);
   const archivedSet = new Set(archivedIds);
   const annotated = withPending.map((app) => {
+    defaults?.set(app.id, { name: app.name, description: app.description });
     const withMetadata = applyWorkspaceAppMetadataOverride(
       app,
       metadataSettings,
@@ -2589,10 +2708,15 @@ export async function updateWorkspaceAppMetadata(input: {
     throw new WorkspaceAppMetadataAuthorizationError();
   }
 
-  const apps = await listWorkspaceApps({
-    includeAgentCards: false,
-    includeArchived: true,
-  });
+  const defaults: AppMetadataDefaults = new Map();
+  const apps = await listWorkspaceAppsWithPrincipal(
+    {
+      includeAgentCards: false,
+      includeArchived: true,
+    },
+    "user",
+    defaults,
+  );
   const app = apps.find((candidate) => candidate.id === appId);
   if (!app) throw new Error(`Workspace app "${appId}" was not found.`);
 
@@ -2601,11 +2725,6 @@ export async function updateWorkspaceAppMetadata(input: {
     Object.hasOwn(input, "description") && input.description !== undefined;
   const whenToUseProvided =
     Object.hasOwn(input, "whenToUse") && input.whenToUse !== undefined;
-  const name = nameProvided ? (input.name?.trim() ?? null) : app.name;
-  const description = descriptionProvided
-    ? (input.description?.trim() ?? null)
-    : (app.description ?? undefined);
-  const whenToUse = whenToUseProvided ? (input.whenToUse ?? []) : app.whenToUse;
   const metadataOverride: Parameters<
     typeof writeWorkspaceAppMetadataOverride
   >[0] = {
@@ -2618,50 +2737,53 @@ export async function updateWorkspaceAppMetadata(input: {
   }
   if (whenToUseProvided) metadataOverride.whenToUse = input.whenToUse ?? [];
   if (nameProvided || descriptionProvided) metadataOverride.generated = false;
-  await writeWorkspaceAppMetadataOverride({
-    ...metadataOverride,
-  });
+  const settings = await writeWorkspaceAppMetadataOverride(metadataOverride);
+  const updated = applyWorkspaceAppMetadataOverride(
+    { ...app, ...defaults.get(appId) },
+    settings,
+  );
   invalidateOrgAppsDirectoryCache();
 
   await recordAudit({
     action: "workspace-app.metadata-updated",
     targetType: "workspace-app",
     targetId: appId,
-    summary: `Updated workspace app details for ${name ?? app.name}`,
+    summary: `Updated workspace app details for ${updated.name}`,
     metadata: {
-      name: name ?? app.name,
-      descriptionConfigured: !!description,
-      whenToUseCount: whenToUse?.length ?? 0,
+      name: updated.name,
+      descriptionConfigured: !!updated.description,
+      whenToUseCount: updated.whenToUse?.length ?? 0,
     },
   });
 
-  const updated = (
-    await listWorkspaceApps({
-      includeAgentCards: false,
-      includeArchived: true,
-    })
-  ).find((candidate) => candidate.id === appId);
-  return (
-    updated ?? {
-      ...app,
-      name: name ?? app.name,
-      description: description ?? app.description,
-      whenToUse,
-    }
-  );
+  return {
+    ...app,
+    name: updated.name,
+    description: updated.description,
+    ...(updated.whenToUse !== undefined
+      ? { whenToUse: updated.whenToUse }
+      : {}),
+  };
 }
 
 async function listWorkspaceAppsWithPrincipal(
   options: ListWorkspaceAppsOptions = {},
   principal: "user" | "organization" = "user",
+  defaults?: AppMetadataDefaults,
 ): Promise<WorkspaceAppSummary[]> {
   const finalize = async (
     apps: WorkspaceAppSummary[],
     { persist = true }: FinalizeWorkspaceAppsOptions = {},
   ) => {
-    const annotated = await applyArchivedAndPending(apps);
+    const targetedApps = options.appId
+      ? apps.filter((app) => app.id === options.appId)
+      : apps;
+    const annotated = await applyArchivedAndPending(targetedApps, defaults);
+    const requestedApps = options.appId
+      ? annotated.filter((app) => app.id === options.appId)
+      : annotated;
     const recordOrgIds = new Map<string, string | null>();
-    const recorded = await ensureWorkspaceAppRecords(annotated, {
+    const recorded = await ensureWorkspaceAppRecords(requestedApps, {
       persist: persist && currentOrgId() !== null,
       recordOrgIds,
     });
@@ -2681,7 +2803,7 @@ async function listWorkspaceAppsWithPrincipal(
   let gatewayDenial: WorkspaceAppsGatewayAuthorizationError | null = null;
   let gatewayApps: WorkspaceAppDiscovery | null = null;
   try {
-    gatewayApps = await readWorkspaceAppsFromGateway();
+    gatewayApps = await readWorkspaceAppsFromGateway(options.appId);
   } catch (error) {
     if (!(error instanceof WorkspaceAppsGatewayAuthorizationError)) throw error;
     gatewayDenial = error;
@@ -2882,7 +3004,13 @@ const SCAFFOLD_TIMEOUT_MS = 90_000;
 export async function scaffoldWorkspaceAppFromTemplate(input: {
   template: string;
   appId?: string | null;
-}): Promise<{ appId: string; template: string; output: string }> {
+}): Promise<{
+  appId: string;
+  template: string;
+  output: string;
+  accessRegistration?: "operator-action-required";
+  auditStatus?: "reconciliation-required";
+}> {
   const builderWorkspaceUrl = getBuilderWorkspaceUrl();
   if (builderWorkspaceUrl) {
     throw new Error(builderManagedCreationResult(builderWorkspaceUrl).message);
@@ -2966,34 +3094,69 @@ export async function scaffoldWorkspaceAppFromTemplate(input: {
     throw error;
   }
 
-  await recordAudit({
-    action: "workspace-app.scaffolded",
-    targetType: "workspace-app",
-    targetId: appId,
-    summary: `Scaffolded apps/${appId} from ${template}`,
-    metadata: { template },
-  });
+  // The CLI and ownership metadata have committed. Never ask the caller
+  // to repeat them, even if audit or access registration now needs repair.
+  let auditFailed = false;
+  try {
+    await recordAudit({
+      action: "workspace-app.scaffolded",
+      targetType: "workspace-app",
+      targetId: appId,
+      summary: `Scaffolded apps/${appId} from ${template}`,
+      metadata: { template },
+    });
+  } catch (error) {
+    auditFailed = true;
+    console.error(
+      "[dispatch] workspace app scaffold committed, audit reconciliation required",
+      {
+        appId,
+        ...workspaceAccessFailureDiagnostic(error),
+      },
+    );
+  }
+  const completed = {
+    appId,
+    template,
+    output,
+    ...(auditFailed ? { auditStatus: "reconciliation-required" as const } : {}),
+  };
+  try {
+    await ensureWorkspaceAppRecords([
+      {
+        id: appId,
+        name: titleCase(appId),
+        description: "",
+        path: `/${appId}`,
+        homePath: "/home",
+        url: workspaceAppUrl(`/${appId}`),
+        isDispatch: false,
+        audience: DEFAULT_WORKSPACE_APP_AUDIENCE,
+        publicPaths: [],
+        protectedPaths: [],
+        status: "ready",
+        createdBy: currentOwnerEmail(),
+        visibility,
+      },
+    ]);
+  } catch (error) {
+    if (!isActionContractError(error)) throw error;
+    if (
+      error.statusCode === 500 &&
+      error.errorCode === "workspace_app_access_record_failed"
+    ) {
+      return { ...completed, accessRegistration: "operator-action-required" };
+    }
+    if (
+      error.statusCode !== 503 ||
+      error.errorCode !== "workspace_app_access_unavailable"
+    )
+      throw error;
+  } finally {
+    invalidateOrgAppsDirectoryCache();
+  }
 
-  await ensureWorkspaceAppRecords([
-    {
-      id: appId,
-      name: titleCase(appId),
-      description: "",
-      path: `/${appId}`,
-      homePath: "/home",
-      url: workspaceAppUrl(`/${appId}`),
-      isDispatch: false,
-      audience: DEFAULT_WORKSPACE_APP_AUDIENCE,
-      publicPaths: [],
-      protectedPaths: [],
-      status: "ready",
-      createdBy: currentOwnerEmail(),
-      visibility,
-    },
-  ]);
-  invalidateOrgAppsDirectoryCache();
-
-  return { appId, template, output };
+  return completed;
 }
 
 function runScaffoldCli(input: {

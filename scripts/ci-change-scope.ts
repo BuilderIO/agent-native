@@ -92,6 +92,7 @@ const RELATED_SCRIPT_TESTS = new Map<string, string | readonly string[]>([
   ["scripts/feedback-fix-proof.ts", "scripts/feedback-fix-proof.test.ts"],
   ["scripts/ci-run-script-tests.ts", "scripts/ci-run-script-tests.test.ts"],
   ["scripts/ci-wait.ts", "scripts/ci-wait.test.ts"],
+  ["scripts/ci-build-workspaces.ts", "scripts/ci-build-workspaces.test.ts"],
   [
     "scripts/chat-health.mjs",
     ["scripts/chat-health.test.ts", "scripts/chat-health-terminal.test.ts"],
@@ -111,7 +112,13 @@ const RELATED_SCRIPT_TESTS = new Map<string, string | readonly string[]>([
   ],
   [
     ".github/workflows/auto-publish.yml",
-    "scripts/package-release-workflow.test.ts",
+    [
+      "scripts/package-release-workflow.test.ts",
+      "scripts/auto-publish-build-options.test.ts",
+      "scripts/auto-publish-build-step.test.ts",
+      "scripts/nightly-publish-build.test.ts",
+      "scripts/package-release-nightly-timeout.test.ts",
+    ],
   ],
 ]);
 const GUARD_SCOPE_FILES = new Set([
@@ -1295,6 +1302,9 @@ export function scriptTestsForPaths(
 }
 
 const STORYBOOK_TEST_PREFIXES = [
+  "templates/design/app/components/design/edit-panel/",
+  "templates/design/app/components/design/inspector/",
+  "templates/design/storybook/",
   "packages/design-system/",
   "packages/design-system-react/",
   "packages/toolkit/src/",
@@ -1303,6 +1313,10 @@ const STORYBOOK_TEST_PREFIXES = [
 ] as const;
 
 const STORYBOOK_TEST_FILES = new Set([
+  "templates/design/app/components/design/EditPanel.tsx",
+  "templates/design/app/global.css",
+  "templates/design/app/i18n/en-US.ts",
+  "templates/design/shared/layout-model.ts",
   "packages/toolkit/vitest.storybook.config.ts",
   "packages/toolkit/package.json",
   ".github/workflows/storybook-tests.yml",

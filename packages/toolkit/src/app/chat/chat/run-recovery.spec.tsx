@@ -113,6 +113,11 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useFormatters: () => ({
     formatNumber: (value: number) =>
       new Intl.NumberFormat(i18nMock.locale).format(value),
+    formatResetTime: (value: string) =>
+      new Intl.DateTimeFormat(i18nMock.locale, {
+        hour: "numeric",
+        minute: "2-digit",
+      }).format(new Date(value)),
   }),
   useT: () => (key: string, options?: Record<string, unknown>) => {
     const translations: Record<string, Record<string, string>> = {
@@ -126,9 +131,15 @@ vi.mock("@agent-native/core/client/i18n", () => ({
         "agentChat.common.connect": "Connect",
         "agentChat.common.continue": "Continue",
         "agentChat.common.retry": "Retry",
+        "agentChat.setup.providerStatusUnavailable":
+          "Couldn't confirm AI is ready.",
         "agentChat.common.details": "Details",
         "agentChat.toolCells.timedOut": englishMessages["toolCells.timedOut"],
         "agentChat.common.dismiss": "Dismiss",
+        "agentChat.errorMessages.outOfCreditsUntil":
+          englishMessages["errorMessages.outOfCreditsUntil"],
+        "agentChat.errorMessages.workspaceOutOfCreditsUntil":
+          englishMessages["errorMessages.workspaceOutOfCreditsUntil"],
         "agentChat.common.copied": "Copied",
         "agentChat.usage.inviteFriends": "Invite friends",
         "agentChat.usage.inviteCredits":
@@ -227,6 +238,7 @@ vi.mock("../../settings/useBuilderStatus.js", () => ({
   },
 }));
 
+import { formatChatErrorText } from "@agent-native/core/client/agent-chat";
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 
 import englishMessages from "../../i18n/catalogs/en-US.js";
@@ -391,6 +403,87 @@ describe("run recovery surfaces", () => {
         'a[href^="https://builder.io/account/subscription"]',
       ),
     ).toBeNull();
+  });
+
+  // A 429 body without a code arrives as plain `rate_limited` or `http_429`.
+  it.each(["an_studio_limit_reached", "rate_limited", "http_429"])(
+    "shows a Studio credit limit coded %s as its local reset time, with nothing to retry or buy",
+    async (errorCode) => {
+      await act(async () => {
+        root.render(
+          <AgentNativeI18nProvider
+            initialLocale="en-US"
+            initialPreference="en-US"
+            persistPreference={false}
+          >
+            <RunErrorRecoveryCard
+              info={{
+                message: formatChatErrorText(
+                  "Daily credit limit reached. It resets at 2026-12-03T00:00:00.000Z.",
+                  undefined,
+                  errorCode,
+                ),
+                errorCode,
+                recoverable: true,
+              }}
+              onContinue={vi.fn()}
+              onRetry={vi.fn()}
+              onDismiss={vi.fn()}
+            />
+          </AgentNativeI18nProvider>,
+        );
+      });
+
+      const time = new Intl.DateTimeFormat("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+      }).format(new Date("2026-12-03T00:00:00.000Z"));
+      expect(container.textContent).toContain("You're out of credits until");
+      expect(container.textContent).toContain(time);
+      expect(container.textContent).not.toContain("2026-12-03T00:00:00");
+      const buttons = Array.from(container.querySelectorAll("button"));
+      expect(
+        buttons.map((button) => button.getAttribute("aria-label")),
+      ).toEqual(["Dismiss"]);
+      expect(container.querySelector("a")).toBeNull();
+    },
+  );
+
+  it("says a workspace's monthly Studio cap belongs to the workspace", async () => {
+    await act(async () => {
+      root.render(
+        <AgentNativeI18nProvider
+          initialLocale="en-US"
+          initialPreference="en-US"
+          persistPreference={false}
+        >
+          <RunErrorRecoveryCard
+            info={{
+              message: formatChatErrorText(
+                "This workspace's monthly credit limit is reached. It resets at 2027-01-01T00:00:00.000Z.",
+                undefined,
+                "rate_limited",
+              ),
+              errorCode: "rate_limited",
+              recoverable: true,
+            }}
+            onContinue={vi.fn()}
+            onRetry={vi.fn()}
+            onDismiss={vi.fn()}
+          />
+        </AgentNativeI18nProvider>,
+      );
+    });
+
+    expect(container.textContent).toContain(
+      "Your workspace is out of credits until",
+    );
+    expect(container.textContent).not.toContain("2027-01-01T00:00:00");
+    expect(
+      Array.from(container.querySelectorAll("button")).map((button) =>
+        button.getAttribute("aria-label"),
+      ),
+    ).toEqual(["Dismiss"]);
   });
 
   it("offers only a retry for credit limits where commercial surfaces are hidden", async () => {
@@ -1860,6 +1953,84 @@ describe("run recovery surfaces", () => {
     });
     expect(onRetry).toHaveBeenCalledTimes(1);
     expect((retryButton as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it("labels the setup card unavailable and keeps Connect and a repeatable Retry", async () => {
+    const onRetry = vi.fn();
+    const card = (statusUnavailable: boolean) => (
+      <AgentNativeI18nProvider
+        initialLocale="en-US"
+        initialPreference="en-US"
+        persistPreference={false}
+      >
+        <BuilderSetupCard
+          statusUnavailable={statusUnavailable}
+          onRetry={onRetry}
+        />
+      </AgentNativeI18nProvider>
+    );
+    const retryButton = () =>
+      container.querySelector<HTMLButtonElement>('button[aria-label="Retry"]');
+
+    await act(async () => root.render(card(false)));
+    await act(async () => retryButton()?.click());
+    expect(onRetry).toHaveBeenCalledTimes(1);
+    expect(retryButton()?.disabled).toBe(true);
+
+    await act(async () => root.render(card(true)));
+    expect(container.querySelector('[role="status"]')?.textContent).toBe(
+      "Couldn't confirm AI is ready.",
+    );
+    expect(container.textContent).not.toContain("Connect AI");
+    expect(
+      [...container.querySelectorAll("button")].some(
+        (button) => button.textContent.trim() === "Use Builder.io",
+      ),
+    ).toBe(true);
+    expect(retryButton()?.disabled).toBe(false);
+
+    await act(async () => retryButton()?.click());
+    expect(retryButton()?.disabled).toBe(false);
+    await act(async () => retryButton()?.click());
+    expect(retryButton()?.disabled).toBe(false);
+    expect(onRetry).toHaveBeenCalledTimes(3);
+
+    await act(async () => root.render(card(false)));
+    expect(container.querySelector('[role="status"]')).toBeNull();
+    expect(container.textContent).toContain("Connect AI");
+  });
+
+  it("keeps the Connect AI label and a repeatable Retry when only retryRepeatable is set", async () => {
+    const onRetry = vi.fn();
+    const card = (retryRepeatable: boolean) => (
+      <AgentNativeI18nProvider
+        initialLocale="en-US"
+        initialPreference="en-US"
+        persistPreference={false}
+      >
+        <BuilderSetupCard retryRepeatable={retryRepeatable} onRetry={onRetry} />
+      </AgentNativeI18nProvider>
+    );
+    const retryButton = () =>
+      container.querySelector<HTMLButtonElement>('button[aria-label="Retry"]');
+
+    await act(async () => root.render(card(true)));
+    expect(container.textContent).toContain("Connect AI");
+    expect(container.querySelector('[role="status"]')).toBeNull();
+    await act(async () => retryButton()?.click());
+    expect(retryButton()?.disabled).toBe(false);
+    await act(async () => retryButton()?.click());
+    expect(retryButton()?.disabled).toBe(false);
+    expect(onRetry).toHaveBeenCalledTimes(2);
+
+    onRetry.mockClear();
+    await act(async () => root.render(card(false)));
+    await act(async () => {
+      retryButton()?.click();
+      retryButton()?.click();
+    });
+    expect(onRetry).toHaveBeenCalledTimes(1);
+    expect(retryButton()?.disabled).toBe(true);
   });
 
   it("keeps the Builder mark out of the shared Use Builder.io button", async () => {

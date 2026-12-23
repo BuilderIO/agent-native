@@ -160,7 +160,20 @@ export default function CalendarTemplate() {
               {t("templatesPage.downloadDesktopApp")}
             </Link>
           }
-          description={<p>{t("templateLanding.calendar.heroDescription")}</p>}
+          description={
+            <>
+              <p>{t("templateLanding.calendar.heroDescription")}</p>
+              <p>
+                {t("templatesPage.newerAppNote", { name: template.name })}{" "}
+                <a
+                  className="underline underline-offset-4"
+                  href="https://github.com/BuilderIO/agent-native/tree/main/templates/calendar"
+                >
+                  {t("store.source")}
+                </a>
+              </p>
+            </>
+          }
           descriptionPlacement="below-title"
           mediaOverlapsHeader
           media={

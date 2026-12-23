@@ -1,0 +1,66 @@
+---
+title: "克隆并启动应用"
+description: "CLI 可以下载可编辑的应用副本，在不同文件夹中保留多个副本，并创建 macOS 启动器。"
+---
+
+# 克隆并启动应用 {#clone-and-launch-apps}
+
+使用 [`an-install` 技能](/docs/skills/)或 [CLI](/docs/mod-cli/#setup) 可以设置可编辑的应用副本。运行前，你可以先查看代码。
+
+## 选择来源 {#source}
+
+目录中的 ID 对应特定的 Git 提交。使用 `--no-setup` 可以推迟安装依赖。如果你已按[快速入门](/docs/mod-cli/#paste-table)操作，请跳过第一条命令。
+
+```bash
+npx an-mod@latest install excalidraw --no-setup
+```
+
+这会创建 `~/.agent-native/apps/excalidraw`。要把第二份副本放在 `~/Projects/apps/excalidraw`，请加上 `--dir`。也可以用 GitHub 的 `owner/repo@ref` 代替目录 ID。可选的 `@ref` 用于指定分支、标签或提交。
+
+```bash
+npx an-mod@latest install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84 --dir ~/Projects/apps
+npx an-mod@latest list --apps
+```
+
+`--dir` 指定**包含应用的文件夹**。以后的命令也要带上它，或者把 `AGENT_NATIVE_APPS_DIR` 设为该文件夹。如果已经有克隆副本，可以[改用 `--repo`](/docs/mod-cli-stack/#target)。
+
+## 检查启动命令 {#launch}
+
+安装结果会显示文件夹（`root`）、提交（`base`）、依赖安装命令（`setup`）和启动命令（`launch`）。执行前请查看项目的 README 和脚本。
+
+默认情况下，只有从目录安装 Excalidraw 时，`install` 才会安装依赖。上面两个例子中，`open` 都会补装缺少的依赖。对于显示 `prepared: false` 的其他应用，请查看项目要求。如果结果中提供了 `setup` 命令，请在 `root` 中运行它。
+
+Excalidraw 使用 Node.js 22.x 和 Yarn Classic 1.22.22。在 macOS 和 Linux（arm64 或 x64）上，CLI 可通过 npm 获取这两个工具。在其他平台上，请将 Node.js 22.x 系列中的 22.18 或更高版本和 Yarn 1.22.22 加入可执行文件搜索路径。选择一个副本打开。
+
+```bash
+npx an-mod@latest open excalidraw --dir ~/.agent-native/apps --foreground
+```
+
+```bash
+npx an-mod@latest open excalidraw --dir ~/Projects/apps --foreground
+```
+
+`--foreground` 会显示应用输出，你可以按 **Ctrl+C** 停止应用。省略该标志时，应用会在后台运行，`open` 会返回进程 ID。CLI 没有 `stop` 命令，想方便地停止应用，请使用 `--foreground`。确认应用能正常加载。
+
+添加模组后，`open` 会在单独的文件夹中运行修改后的应用，不包含你尚未提交的改动。[请勿在有模组的副本中提交改动](/docs/mod-cli-stack/#commits)。
+
+## 在程序坞中保留启动器 {#dock}
+
+在 macOS 上，可以将 `--dock` 加到 `install` 命令中，也可以为现有副本创建启动器。
+
+```bash
+npx an-mod@latest shortcut add excalidraw --dir ~/.agent-native/apps
+```
+
+在 Finder 中打开 `~/Applications`，将 **Excalidraw Custom.app** 拖到程序坞。要撤销此操作，请先把图标拖出程序坞，再移除启动器。工作副本会留在原处。
+
+```bash
+npx an-mod@latest shortcut remove excalidraw --dir ~/.agent-native/apps
+```
+
+## 遇到问题时 {#if-something-goes-wrong}
+
+- `command not found: yarn` 使用 `--no-setup` 后，`next` 中的建议可能假定你已安装 Yarn。请使用上面的 [Excalidraw `open` 命令](#launch)，让 CLI 为你选择 Yarn。
+- `Destination already exists` 请选择其他 `--dir`。CLI 不会覆盖该文件夹。
+- `Excalidraw needs Node 22.x and Yarn Classic 1.22.22.` 请检查能否访问 npm，或按上文说明准备好这些工具。如果 `list --apps` 已列出该副本，请重试 `open`。
+- `No known launch command` 请按项目 README 中的说明操作。对于大多数应用，CLI 会依次查找名为 `start`、`dev` 或 `serve` 的包脚本。

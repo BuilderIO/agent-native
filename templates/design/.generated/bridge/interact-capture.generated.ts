@@ -1842,7 +1842,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
           resourceFragments.push("");
           continue;
         }
-        if (!rawUrl || rawUrl.startsWith("#") || /^(?:data|about):/i.test(rawUrl)) {
+        if (!rawUrl || rawUrl.startsWith("#") || rawUrl.startsWith(EXPORT_RESOURCE_PLACEHOLDER_PREFIX) || /^(?:data|about):/i.test(rawUrl)) {
           groupKeys.push(null);
           resourceFragments.push("");
           continue;
@@ -1971,8 +1971,10 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var externalStylesheets = Array.from(
       parsed.querySelectorAll("link[rel~='stylesheet']")
     );
+    var inlinedStylesheets = /* @__PURE__ */ new Set();
     for (var link of externalStylesheets) {
       var replacementStyle = parsed.createElement("style");
+      inlinedStylesheets.add(replacementStyle);
       if (link.media) replacementStyle.media = link.media;
       if (link.title) replacementStyle.title = link.title;
       try {
@@ -2002,7 +2004,9 @@ export const interactCaptureBridgeScript: string = `"use strict";
     }
     var styledNodes = Array.from(
       parsed.querySelectorAll("[style], style")
-    );
+    ).filter(function(node) {
+      return !inlinedStylesheets.has(node);
+    });
     for (var styledNode of styledNodes) {
       if (styledNode.localName === "style") {
         var stylesheetBaseUrl = styledNode.getAttribute("data-agent-native-stylesheet-base") || document.baseURI;
@@ -2142,6 +2146,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var MAX_CHAIN = 64;
     var INLINE_RESOURCE_BUDGET_BYTES = 5e6;
     var SOURCE_MAP_WAIT_MS = 3e3;
+    var PAGE_SETTLE_WAIT_MS = 8e3;
     var STATE_PARAM = "an-state";
     var selecting = false;
     var altPickOn = false;
@@ -2959,6 +2964,19 @@ export const interactCaptureBridgeScript: string = `"use strict";
         width: window.innerWidth
       };
     }
+    function pageIsLoading() {
+      return document.readyState !== "complete" || document.querySelector('[role="status"][aria-label*="loading" i]') !== null;
+    }
+    var pageSettled = false;
+    async function waitForPageToSettle() {
+      var deadline = Date.now() + PAGE_SETTLE_WAIT_MS;
+      while (!pageSettled && pageIsLoading() && Date.now() < deadline) {
+        await new Promise(function(resolve) {
+          setTimeout(resolve, 200);
+        });
+      }
+      if (!pageIsLoading()) pageSettled = true;
+    }
     async function capture(requestId, mode, inlineResources, withCodeLocations) {
       if (capturing) {
         captureFailure(requestId, "busy");
@@ -2971,6 +2989,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
       }
       capturing = true;
       try {
+        if (!part) await waitForPageToSettle();
         var snapshot;
         var partRect = null;
         var partNodeId = "";

@@ -622,6 +622,8 @@ const messages = {
   "composer.sessionExpired":
     "Your session expired. Sign in again, then send your message.",
   "composer.unsupportedFileType": "This file type isn't supported.",
+  "composer.uploadBuilderReconnect":
+    "Your Builder.io connection needs to be reconnected. Reconnect Builder in Settings, then try again.",
   "composer.uploadUnavailable":
     "File uploads are unavailable right now. Try again in a moment.",
   "composer.uploadOffline":
@@ -770,6 +772,8 @@ const messages = {
     "I stopped before running a write action again because an earlier attempt may have already saved changes and I could not confirm the result. Check what was saved before retrying.",
   "errorMessages.runUnverified":
     "This chat lost track of the agent, which may still be running. Reload to see its progress.",
+  "errorMessages.credentialStoreLookupFailed":
+    "Could not read your saved connections. Reconnect the connection if the issue continues.",
   "errorMessages.runSignedOut":
     "You're signed out, so this chat can't follow the agent. Sign in again, then reload.",
   "errorMessages.malformedRequestAttachment":
@@ -793,6 +797,10 @@ const messages = {
   "errorMessages.providerTransientRejection":
     "The AI provider temporarily refused this request. This usually clears within a minute — retry.",
   "errorMessages.startNewChat": "Start new chat",
+  "errorMessages.outOfCreditsUntil":
+    "You're out of credits until {{time}}. Messages to the agent need credits.",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "Your workspace is out of credits until {{time}}. The agent needs credits to reply.",
   "errorMessages.addCreditsInBuilder": "Add credits in Builder",
   "feedback.inaccurate": "Inaccurate",
   "feedback.keyboardHint": "{{shortcut}} Enter to send",

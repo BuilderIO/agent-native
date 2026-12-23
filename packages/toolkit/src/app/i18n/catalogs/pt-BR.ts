@@ -1340,6 +1340,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.sessionExpired":
     "Sua sessão expirou. Entre novamente e envie sua mensagem outra vez.",
   "composer.unsupportedFileType": "Este tipo de arquivo não é compatível.",
+  "composer.uploadBuilderReconnect":
+    "Sua conexão com o Builder.io precisa ser restabelecida. Reconecte o Builder em Configurações e tente novamente.",
   "composer.uploadUnavailable":
     "O upload de arquivos não está disponível no momento. Tente novamente em instantes.",
   "composer.uploadOffline":
@@ -1501,6 +1503,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Parei antes de repetir uma ação de gravação porque uma tentativa anterior pode já ter salvo alterações e não consegui confirmar o resultado. Verifique o que foi salvo antes de tentar novamente.",
   "errorMessages.runUnverified":
     "Este chat perdeu o acompanhamento do agente, que ainda pode estar em execução. Recarregue para ver o progresso.",
+  "errorMessages.credentialStoreLookupFailed":
+    "Não foi possível ler suas conexões salvas. Reconecte a conexão se o problema continuar.",
   "errorMessages.runSignedOut":
     "Você saiu da sua conta, então este chat não consegue acompanhar o agente. Entre novamente e recarregue.",
   "errorMessages.malformedRequestAttachment":
@@ -1525,6 +1529,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "O provedor de IA recusou temporariamente esta solicitação. Isso costuma se resolver em menos de um minuto — tente novamente.",
   "errorMessages.startNewChat": "Iniciar novo chat",
+  "errorMessages.outOfCreditsUntil":
+    "Você está sem créditos até {{time}}. Mensagens para o agente precisam de créditos.",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "Seu espaço de trabalho está sem créditos até {{time}}. O agente precisa de créditos para responder.",
   "errorMessages.addCreditsInBuilder": "Adicionar créditos no Builder",
   "feedback.inaccurate": "Impreciso",
   "feedback.keyboardHint": "{{shortcut}} Enter para enviar",

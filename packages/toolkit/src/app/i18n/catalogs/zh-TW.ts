@@ -590,6 +590,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.fileTooLarge": "此檔案超過 {{size}} MB 的上傳大小限制。",
   "composer.sessionExpired": "工作階段已逾期。請重新登入，然後再傳送訊息。",
   "composer.unsupportedFileType": "不支援此檔案類型。",
+  "composer.uploadBuilderReconnect":
+    "您的 Builder.io 連線需要重新建立。請在設定中重新連接 Builder，然後再試一次。",
   "composer.uploadUnavailable": "目前無法上傳檔案。請稍後再試。",
   "composer.uploadOffline": "上傳無法連線至伺服器。請檢查網路連線後再試一次。",
   "composer.submissionNotReady": "聊天尚未準備好傳送。請稍候片刻再傳送。",
@@ -722,6 +724,8 @@ const messages: ToolkitAgentChatTranslation = {
     "由於先前的嘗試可能已經儲存了變更，而我無法確認結果，因此我在再次執行寫入操作前停止了。請先檢查已儲存的內容，再重試。",
   "errorMessages.runUnverified":
     "此對話已無法追蹤代理，它可能仍在執行。請重新載入以查看進度。",
+  "errorMessages.credentialStoreLookupFailed":
+    "無法讀取您儲存的連線。如果問題仍然存在，請重新連線。",
   "errorMessages.runSignedOut":
     "您已登出，因此此對話無法追蹤代理。請重新登入，然後重新載入。",
   "errorMessages.malformedRequestAttachment":
@@ -745,6 +749,10 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerTransientRejection":
     "AI 供應商暫時拒絕了這個請求。這種情況通常會在一分鐘內恢復,請重試。",
   "errorMessages.startNewChat": "開始新聊天",
+  "errorMessages.outOfCreditsUntil":
+    "你的點數已用完，將於 {{time}} 恢復。傳送訊息給代理程式需要點數。",
+  "errorMessages.workspaceOutOfCreditsUntil":
+    "你的工作區點數已用完，將於 {{time}} 恢復。代理程式需要點數才能回覆。",
   "errorMessages.addCreditsInBuilder": "在 Builder 中新增點數",
   "feedback.inaccurate": "不準確",
   "feedback.keyboardHint": "{{shortcut}} Enter 送出",

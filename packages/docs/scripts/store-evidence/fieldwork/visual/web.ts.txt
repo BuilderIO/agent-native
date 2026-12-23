@@ -1,0 +1,156 @@
+import { b, start, repo } from "./base.ts";
+import fs from "node:fs";
+import assert from "node:assert/strict";
+import { execFileSync as run } from "node:child_process";
+const photo = "squoosh/build/c/demo-large-photo-a6b23f7b.jpg";
+const data = (f) => "data:image/jpeg;base64," + fs.readFileSync(f).toString("base64");
+try {
+  for (const a of process.argv.slice(2)) {
+    const rows = [];
+    for (let i = 1; i <= 5; i++) {
+      const p = await start(a),
+        shot = (name) => p.screenshot({ path: a + "-" + name + ".png" });
+      try {
+        let result;
+        if (a === "sq") {
+          async function ready(expected) {
+            const end = performance.now() + 90000;
+            while (performance.now() < end) {
+              let state = await p
+                .evaluate(async () => {
+                  const a = [...document.querySelectorAll("a[download]")].at(-1);
+                  if (!a?.href.startsWith("blob:")) return null;
+                  return {
+                    bytes: (await (await fetch(a.href)).blob()).size,
+                    busy: /Fitting/.test(document.body.innerText),
+                  };
+                })
+                .catch(() => null);
+              if (state?.bytes === expected && !state.busy) return;
+              await p.waitForTimeout(50);
+            }
+            throw Error("timeout waiting for " + expected);
+          }
+          await p.setInputFiles("input[type=file]", photo);
+          await ready(862478);
+          await p.locator("input[type=number]").first().fill("200");
+          if (i === 1) await shot("before");
+          const fit = p.getByRole("button", { name: /^Fit/ }),
+            t = performance.now();
+          await fit.click();
+          await ready(198558);
+          const ms = +(performance.now() - t).toFixed(1);
+          const dl = p.waitForEvent("download"),
+            file = "sq" + i + ".jpg";
+          await p.locator("a[download]").last().click();
+          await (await dl).saveAs(file);
+          const size = run("magick", ["identify", "-format", "%m %wx%h", file]).toString();
+          assert.equal(size, "JPEG 3872x2592");
+          const bytes = fs.statSync(file).size;
+          assert(bytes <= 200000);
+          result = {
+            file,
+            ms,
+            bytes,
+            size,
+            quality: await p.locator("input[type=number]").last().inputValue(),
+          };
+        } else if (a === "svg") {
+          await p.waitForFunction(() => window.svgEditor?.svgCanvas);
+          await p.waitForTimeout(1200);
+          await p.evaluate(
+            (s) => {
+              svgEditor.svgCanvas.setSvgString(s);
+              svgEditor.zoomChanged(window, "canvas");
+            },
+            fs.readFileSync("fixture.svg", "utf8"),
+          );
+          const mods = await import(repo + "/apps/desktop/src/electron/localWeb/svgeditMods.ts");
+          await p.evaluate(mods.svgeditMods.find((x) => x.id === "merge-shades").script);
+          const fills = () =>
+            p
+              .locator("#svgcontent [fill]")
+              .evaluateAll((es) => es.map((e) => e.getAttribute("fill")));
+          const orig = await fills();
+          await p.waitForTimeout(500);
+          if (i === 1) await shot("before");
+          await p.locator("#main_button").click();
+          await p.getByText("Merge shades", { exact: true }).click();
+          const btn = p.getByRole("button", { name: "Merge", exact: true });
+          await btn.waitFor();
+          if (i === 1) await shot("dialog");
+          const t = performance.now();
+          await btn.click();
+          await p.locator("#an-svgedit-merge-dialog").waitFor({ state: "detached" });
+          const out = await fills(),
+            ms = +(performance.now() - t).toFixed(1);
+          assert(new Set(out).size < new Set(orig).size);
+          assert.equal(out.length, orig.length);
+          const file = "merged" + i + ".svg";
+          fs.writeFileSync(file, await p.evaluate(() => svgEditor.svgCanvas.getSvgString()));
+          run("xmllint", ["--noout", file]);
+          if (i === 1) await shot("after");
+          await p.evaluate(() => svgEditor.svgCanvas.undoMgr.undo());
+          assert.deepEqual(await fills(), orig);
+          result = { file, ms, orig, out, undo: true };
+        } else {
+          await p.evaluate(
+            (imgs) => {
+              document.body.innerHTML =
+                '<h2>Isolated fixture · Immich Rank sharpness</h2><div><button>Keep all</button></div><div class="overflow-x-auto"><div class="flex-nowrap" style="display:flex">' +
+                imgs
+                  .map(
+                    (x, i) =>
+                      '<div><button aria-pressed="' +
+                      (i === 0) +
+                      '"><img width="320" height="320" src="' +
+                      x +
+                      '"></button></div>',
+                  )
+                  .join("") +
+                "</div></div>";
+            },
+            [data("blur.jpg"), "data:image/jpeg;base64,AAAA", data("sharp.jpg")],
+          );
+          await p.evaluate(
+            fs.readFileSync(repo + "/agent-native/mods/immich/rank-sharpness/mod.js", "utf8"),
+          );
+          await p.locator("[data-sharpness]").click();
+          const action = p.locator("[popover] button");
+          await action.waitFor();
+          const t = performance.now();
+          await action.click();
+          await p.locator("[data-rank]").first().waitFor();
+          const ms = +(performance.now() - t).toFixed(1);
+          const orders = () =>
+            p.locator(".flex-nowrap > div").evaluateAll((es) => es.map((e) => e.style.order));
+          assert.deepEqual(await orders(), ["1", "2", "0"]);
+          assert.deepEqual(
+            await p
+              .locator("button[aria-pressed]")
+              .evaluateAll((es) => es.map((e) => e.ariaPressed)),
+            ["true", "false", "false"],
+          );
+          if (i === 1) await shot("ranked");
+          await p.locator("[data-sharpness]").click();
+          await action.click();
+          assert.deepEqual(await orders(), ["", "", ""]);
+          result = { ms, order: ["sharp", "blur", "broken"], restore: true, keep: true };
+        }
+        if (i === 1 && a === "sq") await shot("after");
+        console.log(a, i, result.ms);
+        rows.push(result);
+        fs.writeFileSync(a + ".json", JSON.stringify(rows, null, 2));
+      } catch (e) {
+        console.error(a, e.message);
+        await shot("error");
+        process.exitCode = 1;
+        break;
+      } finally {
+        await p.close();
+      }
+    }
+  }
+} finally {
+  await b.close();
+}

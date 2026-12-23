@@ -377,6 +377,23 @@ function isExpectedTerminalFollowup(
   );
 }
 
+function retireApprovals(
+  thread: AgentThreadState,
+  retire: (runId: RunId) => boolean,
+): AgentThreadState {
+  const retired = Object.entries(thread.approvalRunIds).filter(([, runId]) =>
+    retire(runId),
+  );
+  if (retired.length === 0) return thread;
+  const approvals = { ...thread.approvals };
+  const approvalRunIds = { ...thread.approvalRunIds };
+  for (const [id] of retired) {
+    delete approvals[id];
+    delete approvalRunIds[id];
+  }
+  return { ...thread, approvals, approvalRunIds };
+}
+
 /** Drops requests still waiting on the user whose run `retire` selects. */
 function retireConnectionRequests(
   thread: AgentThreadState,
@@ -608,7 +625,10 @@ export function settleRunProjection(
   // a failed or cancelled one can no longer use the answer.
   return runStatus === "completed"
     ? settled
-    : retireConnectionRequests(settled, (id) => id === runId);
+    : retireConnectionRequests(
+        retireApprovals(settled, (id) => id === runId),
+        (id) => id === runId,
+      );
 }
 
 /**
@@ -898,6 +918,11 @@ export function reduceAgentEvent(
     currentRun &&
     isTerminalRunStatus(currentRun.status) &&
     !isExpectedTerminalFollowup(currentRun.status, event) &&
+    !(
+      !hasTerminalEvent &&
+      event.type === "run.status" &&
+      event.status === currentRun.status
+    ) &&
     (currentRun.status !== "failed" || hasTerminalEvent)
   ) {
     return thread;

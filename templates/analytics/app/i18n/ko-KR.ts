@@ -448,6 +448,8 @@ export default {
       "이 대시보드는 비어 있습니다. AI 어시스턴트에게 여기서 보고 싶은 차트와 데이터를 말하세요. 예를 들어 “지난 90일 동안 유입 경로별 가입을 보여줘”라고 하면 이 대시보드를 채워 줍니다.",
     editSqlQuery: "SQL 쿼리 편집",
     chartUnavailable: "차트를 사용할 수 없음",
+    invalidPanelSql:
+      "이 패널의 SQL은 선택한 데이터 소스에 유효하지 않습니다. 열 형식과 지원되는 함수를 확인하세요.",
     failedToDecodePanel: "패널을 디코딩하지 못했습니다",
     untitledAnalysis: "제목 없는 분석",
     untitledDashboard: "제목 없는 대시보드",
@@ -1424,6 +1426,10 @@ export default {
     promoteCustomBlockMessage:
       '사용자 지정 블록 "{{title}}"을 재사용 가능한 네이티브 Analytics 앱 코드로 승격합니다.',
     fullScreen: "전체 화면",
+    viewData: "데이터 보기",
+    panelViewLabel: "패널 보기",
+    chartView: "차트",
+    dataView: "데이터",
     refresh: "새로고침",
     refreshing: "새로고침 중...",
     updating: "업데이트 중",
@@ -1455,6 +1461,10 @@ export default {
     exportingToGoogleSheets: "Google Sheets로 내보내는 중...",
     googleSheetsExported: "Google Sheets로 내보냈습니다",
     openGoogleSheet: "시트 열기",
+    googleSheetsConnectRequired:
+      "이 패널을 내보내려면 Google Sheets를 연결하세요.",
+    googleSheetsReconnectRequired:
+      "이 패널을 내보내려면 Google Sheets를 다시 연결하세요.",
     googleSheetsExportFailed:
       "Google Sheets로 내보내지 못했습니다: {{message}}",
     viewSql: "SQL 보기",

@@ -3,28 +3,26 @@ title: "Créer une application avec un agent IA"
 description: "Donnez un seul prompt à Claude, ChatGPT, Codex, Cursor ou un autre agent IA et laissez-le créer et démarrer pour vous une nouvelle application Agent-Native."
 ---
 
-# Créer une application avec un agent IA
+# Créer une application avec un agent IA {#create-an-app-with-an-ai-agent}
 
 Vous pouvez demander à un agent IA de créer votre application Agent-Native. Vous collez un prompt, l’agent exécute les commandes d’installation et vous montre une application en cours d’exécution à la fin.
 
 Si vous préférez saisir les commandes vous-même, suivez plutôt [Démarrage](/docs/getting-started).
 
-## Avant de commencer
+## Avant de commencer {#before-you-start}
 
 - Un agent IA capable d’exécuter des commandes de terminal, comme Claude Code, Codex ou Cursor. Les agents qui ne font que discuter, comme ChatGPT ou Claude sur le web, peuvent quand même aider. Voir [Agents qui ne peuvent pas exécuter de commandes](#chat-only-agents).
-- [Node.js](https://nodejs.org) 22.22 ou version ultérieure.
+- [Node.js](https://nodejs.org) 22.22 ou version ultérieure. En cas de doute, collez quand même le prompt. L’agent commence par vérifier la version.
 - Un dossier vide où la nouvelle application pourra vivre.
 
-Vous n’avez pas besoin de clé d’API pour créer l’application. Il en faut une seulement lorsque vous voulez que l’agent de l’application vous réponde. Voir [Connecter un LLM](/docs/getting-started#connect-an-llm).
+Vous pouvez créer l’application sans connecter de modèle d’IA. Il en faudra un pour que l’agent de l’application vous réponde. Vous pouvez vous connecter à Builder.io ou ajouter une clé fournie par un prestataire d’IA. Voir [Connecter un LLM](/docs/getting-started#connect-an-llm).
 
-## Collez ce prompt
+## Collez ce prompt {#paste-this-prompt}
 
-Ouvrez votre agent dans le dossier vide et collez le prompt ci-dessous. Remplacez `my-app` dans la première ligne par le nom de votre choix. Vous ne devez le changer qu’une seule fois.
+Ouvrez votre agent dans le dossier vide et collez le prompt ci-dessous. Sur la première ligne, remplacez `my-app` par le nom de votre application. Commencez par une lettre minuscule et utilisez uniquement des minuscules, des chiffres et des traits d’union, comme dans `support-tracker`. Il suffit de changer le nom une fois.
 
 ```markdown
-Crée une nouvelle application Agent-Native dans un nouveau dossier
-nommé my-app et démarre-la. Utilise ce nom partout où une étape
-ci-dessous indique APP_NAME.
+Crée une application Agent-Native dans un nouveau dossier nommé my-app et démarre-la. Utilise ce nom partout où les étapes suivantes indiquent APP_NAME.
 
 1. Vérifie que Node.js est en version 22.22 ou ultérieure et que pnpm
    est disponible. Si pnpm est absent, exécute `corepack enable`. Si
@@ -35,8 +33,7 @@ ci-dessous indique APP_NAME.
    npx --yes @agent-native/core@latest create APP_NAME \
     --standalone --template chat
 3. Dans le nouveau dossier APP_NAME, exécute `pnpm install`.
-4. Lis APP_NAME/AGENTS.md pour savoir comment l’application est
-   organisée.
+4. Lis AGENTS.md dans ce dossier pour comprendre l’organisation de l’application.
 5. Démarre l’application avec `pnpm dev --no-open` et laisse-la tourner en
    arrière-plan.
 6. Lis l’URL locale affichée par `pnpm dev`. Vérifie qu’elle répond,
@@ -44,23 +41,20 @@ ci-dessous indique APP_NAME.
    doit contenir `"message":"pong"` et un statut de configuration
    `"ok"`. N’ouvre pas de navigateur et n’utilise pas d’outils de
    navigateur headless. J’ouvrirai l’application moi-même.
-7. Dans le dossier APP_NAME, lance `pnpm action hello`. Cela exécute
-   l’action d’exemple de l’application, qui doit afficher
-   « Hello, world! ».
+7. Dans le dossier APP_NAME, lance `pnpm action hello`. Cette commande exécute l’action fournie en exemple. La sortie doit contenir "Hello, world!".
 8. Montre-moi le résultat. Donne-moi l’URL locale et ce qu’ont
    affiché les deux vérifications. Ne te contente pas de dire que
    l’installation est terminée.
 
 Règles :
 
-- N’invente pas de clés d’API et ne me demande pas d’en coller.
-  Connecter un LLM est facultatif et je le ferai moi-même.
+- N’invente pas de clés d’API et ne m’en demande pas. La connexion d’un modèle d’IA est facultative et je m’en chargerai.
 - N’affiche pas les secrets d’un fichier .env.
 - Si une commande échoue, montre-moi l’erreur et ce que tu as
   essayé. Ne la cache pas.
 ```
 
-## Ce que l’agent doit faire
+## Ce que l’agent doit faire {#what-the-agent-should-do}
 
 Une bonne exécution se termine par ces résultats, et vous pouvez vérifier chacun d’eux vous-même :
 
@@ -68,9 +62,9 @@ Une bonne exécution se termine par ces résultats, et vous pouvez vérifier cha
 - `pnpm dev` en cours d’exécution sans erreur.
 - Une URL locale, généralement `http://localhost:8080`, dont l’agent a vérifié qu’elle répond.
 - Une réponse de `<url>/_agent-native/ping?configuration=1` avec le statut de configuration `ok`.
-- `pnpm action hello`, qui affiche « Hello, world! ».
+- `pnpm action hello`, qui affiche `Hello, world!`.
 
-Ouvrez ensuite l’URL locale dans votre propre navigateur. Sur l’écran d’accueil, choisissez **Continue as local dev**. La page Get started s’affiche.
+Ouvrez ensuite l’URL locale dans votre navigateur. Sur l’écran « Bienvenue », choisissez **Continuer comme développeur local**. La page « Commencer » s’affiche. Pour envoyer des messages dans le chat, vous devez d’abord [connecter un modèle d’IA](/docs/getting-started#connect-an-llm). Vous pouvez le faire plus tard.
 
 Si l’un d’eux manque, demandez à l’agent de montrer la dernière commande qu’il a exécutée et sa sortie.
 
@@ -80,16 +74,28 @@ Si les commandes échouent avec des erreurs de dépendances peer, une ancienne c
 
 </Callout>
 
-## Choisir la bonne méthode pour votre agent
+## Arrêter, redémarrer ou supprimer l’application {#stop-or-remove}
 
-| Type d’agent                | Exemples                                                | Fonctionnement                                               |
-| --------------------------- | ------------------------------------------------------- | ------------------------------------------------------------ |
-| Agents de terminal et d’IDE | Claude Code, Codex, Cursor, GitHub Copilot dans VS Code | Collez le prompt. L’agent exécute chaque commande pour vous. |
-| Agents de chat uniquement   | ChatGPT, Claude sur le web                              | Demandez les commandes, puis exécutez-les vous-même.         |
+- **Arrêter.** Demandez à votre agent d’arrêter l’application qu’il a lancée. Si vous l’avez lancée vous-même dans un terminal, appuyez sur **Ctrl+C** dans ce terminal.
+- **Redémarrer.** Ouvrez votre agent dans le dossier de l’application, par exemple `my-app`, et demandez-lui de la démarrer. Vous pouvez aussi ouvrir un terminal dans ce dossier et exécuter `pnpm dev`.
+- **Supprimer.** Arrêtez l’application, puis supprimez son dossier. Vous supprimez aussi tout ce que vous avez enregistré dans l’application sur cet ordinateur, y compris les conversations.
+
+## Résoudre les problèmes courants {#troubleshooting}
+
+- **L’agent indique que Node.js est trop ancien.** Installez la version 22.22 ou une version ultérieure depuis [nodejs.org](https://nodejs.org), puis collez à nouveau le prompt.
+- **Le dossier existe déjà.** Modifiez `my-app` sur la première ligne du prompt.
+- **La page ne se charge plus ou un message d’erreur de la base de données indique « already owned ».** Deux instances de l’application sont en cours d’exécution. Demandez à votre agent de les arrêter toutes les deux et d’en lancer une seule.
+
+La page [Démarrage](/docs/getting-started#troubleshooting) présente d’autres erreurs.
+
+## Choisir la bonne méthode pour votre agent {#pick-the-right-setup-for-your-agent}
+
+- **Claude Code, Codex, Cursor, GitHub Copilot dans VS Code et autres agents ayant accès au terminal.** Collez le prompt. L’agent exécute toutes les commandes.
+- **Applications de chat qui ne peuvent pas exécuter de commandes sur votre ordinateur.** Demandez les commandes et exécutez-les vous-même comme indiqué ci-dessous.
 
 ### Agents qui ne peuvent pas exécuter de commandes {#chat-only-agents}
 
-Un agent de chat uniquement ne peut pas ouvrir de terminal, donc il ne peut pas créer l’application. Collez quand même le prompt et ajoutez cette ligne au début :
+Un agent limité au chat ne peut pas utiliser votre terminal et ne peut donc pas créer l’application. Collez tout de même le prompt et ajoutez cette ligne au début.
 
 ```markdown
 Tu ne peux pas exécuter de commandes. Donne-moi chaque commande à
@@ -99,24 +105,30 @@ qui s’est passé avant de continuer.
 
 L’agent vous guide à travers les mêmes étapes et vous aide en cas de problème.
 
-## Votre agent et l’agent de l’application
+## Votre agent et l’agent de l’application {#your-agent-and-the-apps-agent}
 
 Deux agents peuvent travailler sur votre application, et ils n’ont pas le même rôle.
 
 - **Votre propre agent** est celui dans lequel vous avez collé le prompt, comme Claude Code, Codex ou Cursor. Il vit en dehors de l’application, dans votre terminal ou votre éditeur.
 - **L’agent de l’application** est le chat intégré à l’application. Vous l’ouvrez dans le navigateur pendant que l’application tourne.
 
-|                                           | Votre propre agent (hors de l’application)                                                                                                                          | L’agent de l’application (dans l’application)                                                                                                                        |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Où vous l’utilisez                        | Votre terminal ou votre éditeur                                                                                                                                     | Le chat de l’application dans le navigateur                                                                                                                          |
-| Sur quoi il travaille                     | Les fichiers de votre projet                                                                                                                                        | Les données de l’application et l’écran que vous regardez                                                                                                            |
-| Ce qu’il peut faire                       | Créer le projet, installer des paquets, exécuter `pnpm dev`, écrire et modifier des actions, des pages et des tables de base de données, et préparer un déploiement | Appeler les actions de l’application comme des outils, lire et mettre à jour les données de l’application et répondre aux questions sur ce qui est affiché à l’écran |
-| Nécessite un LLM connecté à l’application | Non, il utilise son propre modèle                                                                                                                                   | Oui. Voir [Connecter un LLM](/docs/getting-started#connect-an-llm)                                                                                                   |
-| Idéal pour                                | Construire et modifier l’application                                                                                                                                | Utiliser l’application et effectuer son travail quotidien                                                                                                            |
+**Votre propre agent**
 
-Votre propre agent construit l’application. L’agent de l’application la fait fonctionner. Quand votre propre agent ajoute une action, l’agent de l’application peut l’appeler tout de suite, car les deux utilisent la même action.
+- Travaille sur les fichiers du projet depuis votre terminal ou votre éditeur.
+- Crée le projet, installe les paquets, lance `pnpm dev`, écrit les actions, les pages et les tables de la base de données et prépare le déploiement.
+- Utilise son propre modèle d’IA.
+- Convient surtout à la création et à la modification de l’application.
 
-### Aider votre propre agent à bien construire
+**L’agent de l’application**
+
+- Travaille sur les données depuis le chat de l’application et sait quel écran vous consultez.
+- Exécute les [actions](/docs/actions-overview) de l’application, c’est-à-dire les opérations qu’elle permet, et répond à vos questions sur les données.
+- A besoin d’un modèle [connecté à l’application](/docs/getting-started#connect-an-llm).
+- Convient surtout au travail quotidien dans l’application.
+
+Votre propre agent crée l’application. L’agent de l’application la fait fonctionner. Quand votre agent ajoute une action, celui de l’application peut lui aussi la trouver et l’utiliser tant que `pnpm dev` est en cours d’exécution.
+
+### Aider votre agent à développer l’application {#help-your-own-agent-build-well}
 
 L’application générée est configurée pour que votre propre agent y travaille bien sans instructions supplémentaires.
 
@@ -128,7 +140,7 @@ Quand vous demandez quelque chose de nouveau, vous pouvez dire à l’agent de l
 
 Pour que votre propre agent utilise les outils d’une application en cours d’exécution plutôt que son code, voir [Agents externes](/docs/external-agents).
 
-## Demander votre première modification
+## Demander votre première modification {#ask-for-your-first-change}
 
 Une fois l’application lancée, demandez à votre agent une petite modification et regardez-le travailler. Voici quelques exemples :
 
@@ -150,7 +162,7 @@ en ligne.
 
 L’agent modifie les mêmes actions que celles utilisées par l’interface et par l’agent de l’application. Ce modèle d’actions partagé explique pourquoi une modification apparaît partout. [Concepts clés](/docs/key-concepts) explique comment tout s’articule.
 
-## Étapes suivantes
+## Étapes suivantes {#next-steps}
 
 <Cards>
 

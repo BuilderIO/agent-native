@@ -461,6 +461,8 @@ export default {
       "Este dashboard está vazio. Diga ao assistente de IA quais gráficos e dados você quer ver aqui; por exemplo, “mostre cadastros por fonte de atribuição nos últimos 90 dias”, e ele preencherá este dashboard para você.",
     editSqlQuery: "Editar consulta SQL",
     chartUnavailable: "Gráfico indisponível",
+    invalidPanelSql:
+      "O SQL deste painel é inválido para a fonte de dados selecionada. Verifique os tipos de coluna e as funções compatíveis.",
     failedToDecodePanel: "Falha ao decodificar o painel",
     untitledAnalysis: "Análise sem título",
     untitledDashboard: "Painel sem título",
@@ -1465,6 +1467,10 @@ export default {
     promoteCustomBlockMessage:
       'Promova o bloco personalizado "{{title}}" para código nativo e reutilizável do Analytics.',
     fullScreen: "Tela cheia",
+    viewData: "Ver dados",
+    panelViewLabel: "Visualização do painel",
+    chartView: "Gráfico",
+    dataView: "Dados",
     refresh: "Atualizar",
     refreshing: "Atualizando...",
     updating: "Atualizando",
@@ -1498,6 +1504,10 @@ export default {
     exportingToGoogleSheets: "Exportando para o Google Sheets...",
     googleSheetsExported: "Exportado para o Google Sheets",
     openGoogleSheet: "Abrir planilha",
+    googleSheetsConnectRequired:
+      "Conecte o Google Sheets para exportar este painel.",
+    googleSheetsReconnectRequired:
+      "Reconecte o Google Sheets para exportar este painel.",
     googleSheetsExportFailed:
       "Não foi possível exportar para o Google Sheets: {{message}}",
     viewSql: "Ver SQL",

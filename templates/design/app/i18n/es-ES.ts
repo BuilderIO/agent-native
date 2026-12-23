@@ -1091,10 +1091,23 @@ export default {
     },
   },
   anStudioLimit: {
-    daily: "Has usado los créditos de hoy. Se restablecen a las {{time}}.",
-    monthly:
-      "Tu espacio de trabajo ha usado los créditos de este mes. Se restablecen a las {{time}}.",
-    apps: "Has alcanzado el límite de {{count}} aplicaciones. Elimina una para crear otra.",
+    daily: "Te has quedado sin créditos hasta {{time}}",
+    monthly: "Tu espacio de trabajo se ha quedado sin créditos hasta {{time}}",
+    apps: "Has alcanzado el límite de {{count}} apps",
+    creditsBody:
+      "El agente necesita créditos para crear o actualizar apps. Puedes seguir editando tus diseños a mano. Tu prompt sigue en el cuadro.",
+    creditsBodyJoined:
+      "El agente necesita créditos para crear o actualizar apps. Puedes seguir editando tus diseños a mano. Tu prompt sigue en el cuadro. Ya tenemos registrada tu solicitud anterior para la lista de espera.",
+    appsBody:
+      "Elimina una app que ya no necesites para hacer sitio, o únete a la lista de espera para más apps. Tu prompt sigue en el cuadro.",
+    appsBodyJoined:
+      "Elimina una app que ya no necesites para hacer sitio. Tu prompt sigue en el cuadro. Ya tenemos registrada tu solicitud anterior para la lista de espera.",
+    joinWaitlist: "Unirme a la lista de espera",
+    ok: "Aceptar",
+    done: "Listo",
+    close: "Cerrar",
+    joinedTitle: "Estás en la lista de espera",
+    joinFailed: "No se pudo unir a la lista de espera. Inténtalo de nuevo.",
     deleteApp: "Eliminar una app antigua",
   },
   appRuns: {
@@ -1760,6 +1773,7 @@ export default {
       copyOf: "Copia de {{route}}",
       made: "Creada",
       differs: "Diferencias con la versión en vivo",
+      leftOut: "Omitido: sin ubicación de origen",
       frames_one: "{{count}} marco",
       frames_many: "{{count}} marcos",
       frames_other: "{{count}} marcos",
@@ -2509,10 +2523,13 @@ export default {
     copyAgentPrompt: "Copiar prompt del agente",
   },
   layersPanel: {
+    stressText: "Alargar texto",
+    checkTapZones: "Revisar zonas táctiles",
     title: "Capas",
     screens: "Marcos",
     pages: "Páginas",
     components: "Componentes",
+    noComponents: "No hay componentes",
     resizeScreens: "Cambiar el tamaño de la sección de páginas",
     thumbnail: "Miniatura",
     addScreen: "Añadir página",
