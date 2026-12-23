@@ -53,7 +53,7 @@ export const deckcraft: AppGuide = {
     "DeckCraft covers layouts, sections, tables, charts, transitions, animations and comments. SmartArt is limited, there’s no password protection, and files with macros (.pptm) aren’t supported. Saving over one can damage it, so keep your only copy out of DeckCraft.",
   compatibility: {
     heading: "Can I send a DeckCraft deck back to a PowerPoint user?",
-    body: "Save it as PPTX and nearly all the words, notes and links go back with it. We saved our 30 test decks with DeckCraft’s command-line tool, not its window. Three that we saved again from the window came out identical. All 30 then opened in PowerPoint for Mac without a repair message. **We changed a word, saved and reopened 27 of them. In 26, no message appeared and the new word was kept.** In the other, PowerPoint said while saving that it couldn’t read some content and had removed it. The original deck didn’t do that. What it dropped includes the untouched original of a blurred photo. We haven’t compared how that deck’s slides look yet, and we’ve checked only a few slides in the others. Some animation details changed or went missing in six of the 30 saved decks, such as color changes. We played a busy slide in just one of those six, and its 20 animations looked the same as before, so keep your original. If you change a number in a chart, the Excel sheet behind it is removed, so your colleague may not be able to edit its data in PowerPoint.",
+    body: "**Usually, yes, as PPTX, though keep the original.** Our saved copies kept nearly all their words, notes and links and opened in PowerPoint for Mac without a repair message, though we checked only a few slides closely. In one of the 27 decks we edited and saved again, PowerPoint removed content it couldn’t read, including the original behind a blurred photo.\n\n**Rehearse the animations and keep the chart data.** Animation details can change or disappear. Changing a number in a chart removes the Excel sheet behind it, so your colleague may no longer be able to edit its data in PowerPoint.",
     evidence: {
       label: "DeckCraft’s tests for embedded workbooks",
       href: "https://github.com/storytold/deckcraft/blob/99f845c691382f9d6e38d224cd19b617ac49096d/crates/pptx/tests/it/chart_embed.rs#L94-L144",
@@ -64,12 +64,20 @@ export const deckcraft: AppGuide = {
   feedback:
     "Most of DeckCraft’s user reports come from its issue tracker, where people go when something breaks.",
   original: "powerpoint",
+  method: [
+    [
+      "We compared 26 decks drawn by DeckCraft’s command-line tool with Microsoft’s free web version of PowerPoint. All kept their slide counts. We also opened a chart deck saved by that tool in PowerPoint, where the patterns and bold labels were still there.",
+    ],
+    [
+      "All 30 decks saved with DeckCraft’s command-line tool opened in PowerPoint for Mac without a repair message. Three saved again from DeckCraft’s window matched exactly. We changed a word, saved and reopened 27 in PowerPoint. In 26 the edit stayed and no message appeared. In the other, PowerPoint removed content on saving. The original didn’t have that problem. We haven’t compared that deck visually and checked only a few slides in the others. Six of the 30 had changed or missing animation details, including color changes. We played one busy slide from one of those six and its 20 animations looked unchanged.",
+    ],
+  ],
   studies: {
     "opening-powerpoint-decks": {
       pairs: false,
       heading:
         "Can DeckCraft open my PowerPoint files and keep them looking right?",
-      body: "Mostly. We compared 26 decks as drawn by DeckCraft’s command-line tool and by Microsoft’s free web version of PowerPoint. Every deck had the right number of slides, and photo slides looked nearly identical. **Fonts and charts are where the look slips.** When a font is missing, DeckCraft tells you and picks a similar one, but lines can wrap and spill out of a box, as they do in the green one here. Charts keep their numbers, but DeckCraft can show them without patterned fills and bold labels. When we saved this chart deck with that tool and opened it in PowerPoint, the patterns and bold labels were still there. One person found equations drawn wrongly.",
+      body: "Mostly. Photo slides looked nearly identical when we compared them with PowerPoint’s web version. **Fonts and charts are where the look slips.** When a font is missing, DeckCraft tells you and picks a similar one, but lines can wrap and spill out of a box, as they do in the green one here. Even with the font installed, a quote on one slide of a NASA deck wraps onto a third line and crowds the name below it in both DeckCraft’s window and its PDF. Charts keep their numbers, but DeckCraft can show them without patterned fills and bold labels. When we saved this chart deck and reopened it in PowerPoint, the patterns and bold labels were still there. One person found equations drawn wrongly.",
       images: [
         {
           label: "PowerPoint web viewer, text slide",
@@ -96,8 +104,6 @@ export const deckcraft: AppGuide = {
         "Text: Caliptra workshop, CHIPS Alliance, Apache-2.0",
         " · ",
         "Chart: ICS course, nesfit, GPL-3.0",
-        " · ",
-        "PowerPoint: Used with permission from Microsoft.",
         " · ",
         "DeckCraft shows a copy of each deck shortened to eight slides.",
         " · ",
@@ -132,7 +138,7 @@ export const deckcraft: AppGuide = {
           href: "https://svs.gsfc.nasa.gov/14175",
         },
         " · ",
-        "PowerPoint: Used with permission from Microsoft.",
+        "PowerPoint pictures are our own screenshots.",
         " · ",
         {
           text: "Crash with a Touch Bar",
@@ -189,7 +195,7 @@ export const deckcraft: AppGuide = {
           href: "https://svs.gsfc.nasa.gov/14175",
         },
         " · ",
-        "PowerPoint: Used with permission from Microsoft.",
+        "PowerPoint pictures are our own screenshots.",
         " · ",
         {
           text: "A font that isn’t recognized",
@@ -225,7 +231,7 @@ export const deckcraft: AppGuide = {
           href: "https://svs.gsfc.nasa.gov/14175",
         },
         " · ",
-        "PowerPoint: Used with permission from Microsoft.",
+        "PowerPoint pictures are our own screenshots.",
         " · ",
         {
           text: "The Paste button",

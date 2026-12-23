@@ -125,13 +125,14 @@ describe("docs agent web generation", () => {
       .filter((line) => / compared with /.test(line));
     // oracle-change: LibreCAD, QCAD Community, ArmorPaint and Material Maker now have a place in the ranking.
     expect(rows).toHaveLength(68);
-    // oracle-change: The Excel timings turn the field on, for every app except the four on hold.
+    // oracle-change: Two Excel apps have a speed grade, too few to show the field.
     expect(benchmarkRows().some((row) => row.performance !== null)).toBe(true);
     expect(
       rows?.filter((line) => line.includes("; Performance · ")),
-    ).toHaveLength(64);
+    ).toHaveLength(0);
     const held = rows?.filter((line) => line.includes("File test in progress"));
-    expect(held).toHaveLength(4);
+    // oracle-change: OpenPencil and HyperFrames came off hold, so only MuseScore Studio is left.
+    expect(held).toHaveLength(1);
     expect(held?.join()).not.toMatch(
       /; (Performance|User feedback|Compatibility) · /,
     );
@@ -140,10 +141,8 @@ describe("docs agent web generation", () => {
     );
     for (const editor of ["photocraft", "compositor"]) {
       const review = byPath.get("/apps/reviews/" + editor + "/")?.markdown;
-      // oracle-change: PhotoCraft and Photoshop both open it in under a second, so PhotoCraft’s review leaves it out.
-      expect(review?.includes("Open a 340 MB PSD")).toBe(
-        editor === "compositor",
-      );
+      // oracle-change: No photo editor has a speed grade, so neither review shows a time.
+      expect(review).not.toContain("Open a 340 MB PSD");
       // oracle-change: Performance no longer counts toward Overall. PhotoCraft moves from 78.8 to 77.6, and Compositor’s file grade completes its own.
       expect(review).toContain(
         editor === "photocraft"

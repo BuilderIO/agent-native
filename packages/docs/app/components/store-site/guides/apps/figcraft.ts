@@ -29,11 +29,11 @@ export const figcraft: AppGuide = {
       "FigCraft is a free design app for Mac, Windows and Linux. It feels a lot like Figma, but it runs on your own computer and works offline. **It’s a great fit for a new project that you’ll design by yourself.** Think harder if your team shares a library, or if someone expects a Figma file at the end.",
     good: [
       "**You can show how an app will work, not just how it looks.** In the web version, you can link two screens of a food app, press play and click from a recipe to its comments. Select a layer and a developer gets its size, font and color, with code to copy.",
-      "**Most Figma files should open.** Nearly all the public designs we tried did, and most looked right. The others had small faults, such as a button label on two lines or a headline that came out too heavy. Install a design’s fonts first, or FigCraft swaps in others.",
+      "**FigCraft can open older Figma designs with their photos intact.** We saw that in a food app from 2022. Install the design’s fonts first, or FigCraft substitutes others.",
       "**There’s very little to relearn.** The auto layout settings for direction, size, gap and padding sit where Figma puts them. You don’t have to make an account to start.",
     ],
     bad: [
-      "**The trip back to Figma is rough.** Most of the designs we saved as Figma files lost layers. The one we opened in Figma had no header, no text and only one button on its first screen. FigCraft’s own format, .figcraft, holds on to far more, so work in that.",
+      "**The trip back to Figma is rough.** When we opened our saved wallet design in Figma, its first screen had no header, no text and only one button. Keep the original and work in FigCraft’s own format, .figcraft.",
       "**Sharing takes more care than in Figma.** There are no team accounts, and sharing online puts your file on the project’s public server unless you set up your own. A prototype you export for a client leaves out scrolling and overlays. The edition in our Store has no live sessions at all.",
       "**It’s an alpha, with the gaps you’d expect.** The makers say it’s about halfway to replacing paid tools for real work. An 86 MB kit wouldn’t open for us, and Figma’s plugins don’t run. Some people have reported lag or jumpy zooming, and the makers have released a speed-up since the lag report.",
     ],
@@ -80,7 +80,7 @@ export const figcraft: AppGuide = {
   headline: "How does FigCraft feel next to Figma?",
   body: "Familiar, with less polish. Pages and layers are on the left, settings are on the right and the tools sit along the bottom, so **you won’t need to relearn how to design.** What you notice is what isn’t there: no team space to land in, no Figma plugins to reach for. It’s just your files on your computer.",
   result:
-    "Most Figma files should open and look right. With FigCraft’s command-line tool, 20 of 21 public designs opened, and 15 of those looked as they should.",
+    "Our food app opened with its photos and colors in place. In other designs, we saw a button label wrap onto two lines and a headline come out too heavy.",
   snag: "A Figma file saved from FigCraft can lose much of the design, and very large kits may not open.",
   comparison: "Features",
   tradeoff:
@@ -105,7 +105,7 @@ export const figcraft: AppGuide = {
     "open-figma":
       "Very large kits may not open in FigCraft, and it replaces a font you don’t have.",
     "save-figma":
-      "In our command-line tests, Figma files saved by FigCraft often lost layers, including text and components. Comments and developer notes are left out too.",
+      "In our command-line tests, FigCraft lost layers, including text and components, when saving to Figma’s format. Comments and developer notes are left out too.",
     components:
       "Change the main button and every copy follows, in Figma and in FigCraft.",
     "auto-layout": "Both can resize and space a design as its contents change.",
@@ -127,10 +127,10 @@ export const figcraft: AppGuide = {
     "People like that FigCraft feels familiar and costs nothing. The complaints are about missing pieces after an import, such as pattern fills, and lag.",
   method: [
     [
-      "We tried FigCraft 0.21.0 in two ways. The windows, the prototype and the comment come from its web version. We tried opening 21 public Figma files with its command-line tool, saved copies of the 20 that opened and exported the pictures we compared. We haven’t repeated those checks in the desktop app.",
+      "We used FigCraft 0.21.0 in the browser to link screens and leave a comment. We used its command-line tool to open public Figma designs, edit text, save copies and export pictures. We haven’t repeated those checks in the desktop app.",
     ],
     [
-      "In each of those 20 we changed one line of text, saved a new Figma file and opened that copy in FigCraft again. In 14 of the copies, layers were missing. The largest file, a health site, had close to 200,000 layers. We opened one copy in Figma itself and compared two screens.",
+      "We checked for missing layers when we reopened the copies in FigCraft and compared the wallet design in Figma. Compatibility is not yet graded because we couldn’t get all the fonts needed for a fair comparison.",
     ],
     [
       "The Agent tab, live sessions, shared libraries, plugins and version history come from ",
@@ -322,7 +322,7 @@ export const figcraft: AppGuide = {
     ],
     [
       "Does the FigCraft in your Store do everything the full app does?",
-      "**No.** The Store edition leaves out live sessions, shared libraries and the AI Agent tab. Get the desktop app if you want to work with other people or have AI built in.",
+      "**No.** The Store edition leaves out live sessions, shared libraries and the AI Agent tab. Get the desktop app if you want to work with other people or have AI built in. macOS may block FigCraft 0.21.0 the first time you open it, because the copy we downloaded from FigCraft’s GitHub release wasn’t notarized by Apple.",
       "What the Store editions leave out",
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/figcraft/editing/README.md#store-editions",
     ],

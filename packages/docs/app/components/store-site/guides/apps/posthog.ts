@@ -9,37 +9,48 @@ export const posthog: AppGuide = {
   description:
     "PostHog suits teams where engineers own the analytics. Keep Amplitude if product managers and marketers do most of the exploring.",
   edition:
-    "Reviewed December 2026 · PostHog Cloud · From its documentation, demo pictures and user reports",
+    "Reviewed December 2026 · PostHog Cloud · From its documentation and user reports, with pictures from our own copy",
   choice: "A mostly open source Amplitude alternative for engineering teams",
   reason:
     "PostHog suits teams where engineers own the analytics. Charts, recordings, error tracking and feature flags share one place, and most of the code is open.",
   window: {
-    src: "/store-preview/guides/posthog/dashboard-posthog.webp",
-    width: 1644,
-    height: 1164,
-    alt: "A PostHog dashboard for a made-up video service, with viewer trends and a free trial funnel.",
+    src: "/store-preview/guides/posthog/window-posthog.webp",
+    width: 2400,
+    height: 1844,
+    alt: "A PostHog dashboard with demo data for a made-up file storage service: weekly signups, countries, a funnel and retention, beside PostHog’s long menu.",
   },
   slides: [
     {
-      src: "/store-preview/guides/posthog/funnel-posthog.webp",
-      alt: "A three-step purchase funnel in PostHog with the people who left and the time taken at each step.",
+      src: "/store-preview/guides/posthog/signup-funnel-posthog.webp",
+      alt: "A PostHog funnel with demo data: 403 people viewed the home page, 42 viewed the signup page and 21 signed up.",
       caption:
-        "PostHog counts the people you lost at each step and shows how long the others took. Picture from PostHog’s guide.",
-      source: "https://posthog.com/docs/product-analytics/funnels",
+        "PostHog counts the people you lose at each step. We took this picture in our own copy, with PostHog’s demo data.",
+      width: 1590,
+      height: 1080,
     },
     {
-      src: "/store-preview/guides/posthog/paths-posthog.webp",
-      alt: "A PostHog paths chart following visitors from a home page through the documentation to pricing.",
+      src: "/store-preview/guides/posthog/first-steps-posthog.webp",
+      alt: "The start of a PostHog paths chart with demo data, from the home page to files, pricing and login.",
       caption:
-        "PostHog’s paths show the routes people really take. Picture from PostHog’s guide.",
-      source: "https://posthog.com/docs/product-analytics/paths",
+        "PostHog’s paths show where people go next. In its demo data, most go from the home page to files. The rest go to pricing or login.",
+      width: 1330,
+      height: 1480,
     },
     {
-      src: "/store-preview/guides/posthog/flag-editor-posthog.webp",
-      alt: "The feature flag editor in PostHog, beside a long menu of its other tools.",
+      src: "/store-preview/guides/posthog/flag-variants-posthog.webp",
+      alt: "A feature flag in PostHog’s demo project that splits people between three versions: 34%, 33% and 33%.",
       caption:
-        "PostHog’s menu runs from dashboards to surveys, and feature flags share it. Picture from PostHog’s guide.",
-      source: "https://posthog.com/docs/feature-flags/creating-feature-flags",
+        "A feature flag can show different people different versions. This one, from PostHog’s demo project, has three.",
+      width: 900,
+      height: 448,
+    },
+    {
+      src: "/store-preview/guides/posthog/replay-player-posthog.webp",
+      alt: "PostHog playing back a visit to a made-up file manager. The mouse pointer is on a file, above a timeline.",
+      caption:
+        "PostHog plays a visit back with the mouse pointer and a timeline. We recorded this one on a made-up site, with made-up files.",
+      width: 2010,
+      height: 1218,
     },
   ],
   originalLead: "/store-preview/guides/amplitude/home-amplitude.webp",
@@ -88,8 +99,8 @@ export const posthog: AppGuide = {
       images: [
         {
           label: "PostHog",
-          src: "/store-preview/guides/posthog/funnel-posthog.webp",
-          alt: "PostHog’s purchase funnel: view product, add to cart and checkout, with people lost and time taken.",
+          src: "/store-preview/guides/posthog/signup-funnel-posthog.webp",
+          alt: "PostHog’s funnel with demo data: from the home page to the signup page to signing up, with the people lost at each step.",
         },
         {
           label: "Amplitude",
@@ -98,12 +109,7 @@ export const posthog: AppGuide = {
         },
       ],
       credit: [
-        "Pictures by the makers, with different sample data. PostHog’s is from ",
-        {
-          text: "its funnel guide",
-          href: "https://posthog.com/docs/product-analytics/funnels",
-        },
-        ". Amplitude’s is a simplified illustration from ",
+        "The pictures show different sample data. We took PostHog’s in our own copy, with its demo data: of 403 people who viewed the home page, 42 reached the signup page and 21 signed up. Amplitude’s is a simplified illustration from ",
         {
           text: "its website",
           href: "https://amplitude.com/web-analytics",
@@ -150,12 +156,12 @@ export const posthog: AppGuide = {
       images: [
         {
           label: "PostHog",
-          src: "/store-preview/guides/posthog/experiment-posthog.webp",
-          alt: "PostHog experiment results: two new versions against the original, for signups and purchase value.",
+          src: "/store-preview/guides/posthog/running-test-posthog.webp",
+          alt: "A running test in PostHog’s demo data: two new versions, red and blue, against the original on two measures. One comparison has no result yet.",
         },
       ],
       credit: [
-        "Picture by PostHog, with sample data, from ",
+        "We took this picture in our own copy of PostHog, with its demo data. The test had 648 people and was still running, and these results show no winner. PostHog explains the numbers in ",
         {
           text: "its guide to reading results",
           href: "https://posthog.com/docs/experiments/analyzing-results",

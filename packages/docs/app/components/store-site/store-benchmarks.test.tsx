@@ -15,7 +15,7 @@ import { StoreBenchmarks } from "./store-benchmarks";
 import { development } from "./store-development";
 import { guideScore } from "./store-file-results";
 import { display } from "./store-grade";
-import { rankApps } from "./store-scoring";
+import { rankApps, speedColumnMinimum } from "./store-scoring";
 
 afterEach(() => {
   cleanup();
@@ -90,15 +90,18 @@ it.each([390, 1440])(
   },
 );
 
-it("shows a Performance column only once an app in the ranking has a speed grade", () => {
+it("shows a Performance column only once enough listed apps have a speed grade", () => {
   const rows = benchmarkRows();
-  const headers = (performance: number | null) => {
+  const listed = new Set(rankApps(rows).ranked.map(({ id }) => id));
+  const graded = rows.filter(({ id }) => listed.has(id)).map(({ id }) => id);
+  // oracle-change: The column used to come with the first speed grade. It now waits for enough of them.
+  const headers = (count: number) => {
+    const withGrade = new Set(graded.slice(0, count));
     const view = show(
       <StoreBenchmarks
-        // oracle-change: GridCraft has a speed grade now, so clear every other grade first.
         rows={rows.map((row) => ({
           ...row,
-          performance: row.id === "photocraft" ? performance : null,
+          performance: withGrade.has(row.id) ? 83 : null,
         }))}
       />,
     );
@@ -106,12 +109,12 @@ it("shows a Performance column only once an app in the ranking has a speed grade
       .getAllByRole("columnheader")
       .map((header) => header.textContent);
     cleanup();
-    return names;
+    return names.join();
   };
-  const before = headers(null);
-  expect(before.join()).not.toContain("Performance");
-  expect(before.join()).toContain("User feedback");
-  expect(headers(83).join()).toContain("Performance");
+  for (const count of [0, 1, speedColumnMinimum - 1])
+    expect(headers(count)).not.toContain("Performance");
+  expect(headers(0)).toContain("User feedback");
+  expect(headers(speedColumnMinimum)).toContain("Performance");
 });
 
 it("draws the same empty track on every weight", () => {
@@ -133,14 +136,14 @@ it("counts only the apps with a score at the chosen weights", () => {
     fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
       target: { value: "100" },
     });
-  // oracle-change: LibreCAD, QCAD Community, ArmorPaint and Material Maker now have scores.
-  expect(text()).toContain("Showing 12 of 64 ranked apps");
+  // oracle-change: OpenPencil and HyperFrames came off hold, so they have scores too.
+  expect(text()).toContain("Showing 12 of 67 ranked apps");
   compatibility();
   const scored = chart(view).length;
   expect(scored).toBeLessThan(12);
-  // oracle-change: The same four apps.
+  // oracle-change: The same two apps.
   expect(text()).toContain(
-    `${scored} of 64 apps have a score with these weights.`,
+    `${scored} of 67 apps have a score with these weights.`,
   );
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
@@ -172,7 +175,8 @@ it("shows only the grades that count for an app on hold", () => {
     rows.some(({ testing, feedback }) => testing && feedback !== null),
   ).toBe(true);
   const { testing } = rankApps(rows.map(guideScore));
-  expect(testing.length).toBe(4);
+  // oracle-change: OpenPencil’s file test stopped and HyperFrames has none booked.
+  expect(testing.length).toBe(1);
   for (const { values } of testing)
     expect([values[1], values[2], values[4]]).toEqual([null, null, null]);
 });

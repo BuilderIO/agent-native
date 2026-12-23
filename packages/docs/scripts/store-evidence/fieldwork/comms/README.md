@@ -45,4 +45,10 @@ Start in November 2026. Go to December and check for four holidays. Return to No
 
 ## Shared drafts in Agent-Native Mail on December 22
 
-On December 22, 2026 we tried sharing a draft reply from Agent-Native Mail on the web. The link also showed the earlier messages and an email address. Agent-Native Mail's share box says anyone with the link can read future messages. We didn't send a later message to check it.
+On December 22, 2026 we tried sharing a draft reply from Agent-Native Mail on the web. The link also showed the earlier messages and an email address. Agent-Native Mail's share box said anyone with the link could read future messages. We didn't send a later message to check it.
+
+## December 23, 2026 · Agent-Native Calendar bookings
+
+We made our own bookings on the web with one test account and invited no guests. In two runs, deleting the event as the host freed the time again. We could then delete each new booking link. The guest’s page said the link no longer worked. It didn’t say the booking was canceled. In one run the page still showed the booking after about 30 seconds and stopped showing it within a minute.
+
+Two inactive links from December 22 still asked us to cancel their bookings before deleting the links. We left both inactive.

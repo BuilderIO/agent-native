@@ -138,10 +138,7 @@ export const openslide: AppGuide = {
           href: "https://svs.gsfc.nasa.gov/14175",
         },
         " · ",
-        {
-          text: "PowerPoint pictures used with permission from Microsoft",
-          href: "https://www.microsoft.com/en-us/legal/copyright/permissions",
-        },
+        "PowerPoint pictures are our own screenshots.",
       ],
     },
     {
@@ -216,10 +213,7 @@ export const openslide: AppGuide = {
           href: "https://svs.gsfc.nasa.gov/14175",
         },
         " · ",
-        {
-          text: "PowerPoint pictures used with permission from Microsoft",
-          href: "https://www.microsoft.com/en-us/legal/copyright/permissions",
-        },
+        "PowerPoint pictures are our own screenshots.",
       ],
     },
   ],

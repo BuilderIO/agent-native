@@ -138,7 +138,7 @@ export const figma: GuideData = {
         id: "save-figma",
         name: "Save Figma files",
         values: ["verified", "partial", "partial", "missing"],
-        note: "In our command-line tests, Figma files saved by FigCraft often lost layers, including text and components. OpenPencil’s copies kept their layers, and the one we opened in Figma looked right on the two screens we compared. OpenPencil’s own guide warns that complex files can still change. Agent-Native Design exports pictures Figma can edit, not Figma files.",
+        note: "In our command-line tests, FigCraft lost layers when saving to Figma’s format. The wallet design we saved with OpenPencil looked right on the screens we checked in Figma. OpenPencil’s own guide warns that complex files can still change. Agent-Native Design exports pictures Figma can edit, not Figma files.",
         sources: [
           help + "8403626871063-Save-a-local-copy-of-files",
           figcraft + "docs/file-format-parity.md",
@@ -150,7 +150,7 @@ export const figma: GuideData = {
         id: "components",
         name: "Reusable components",
         values: ["verified", "verified", "verified", "unknown"],
-        note: "Change the main button and every copy follows in Figma, FigCraft and OpenPencil. Agent-Native Design has components too. Its documentation is out of date on this, and we haven’t tried it in the app yet.",
+        note: "Change the main button and every copy follows in Figma, FigCraft and OpenPencil. Agent-Native Design’s documentation doesn’t say whether changing a main button’s color updates its copies, and we haven’t tested that.",
         sources: [
           help + "39723547036055-Components-collection-Library-fundamentals",
           figcraft + "docs/components-parity.md",
@@ -281,7 +281,7 @@ export const figma: GuideData = {
     ],
     [
       "Will my Figma components still work?",
-      "**In FigCraft and OpenPencil, usually.** The trouble starts when you save. In our command-line tests, OpenPencil kept the components in the Figma files it saved. FigCraft often turned them into plain frames, so save in its own format. In Agent-Native Design, a Figma file becomes web pages. Its documentation is out of date on linked components, and we haven’t tried them in the app yet.",
+      "**OpenPencil kept the wallet design’s components.** We saved the design with each app’s command-line tool and opened the copies in Figma. FigCraft turned the components into plain frames, so keep the original and work in FigCraft’s own format. We haven’t tested Figma imports in Agent-Native Design.",
       "What FigCraft keeps in a Figma file",
       "https://github.com/storytold/figcraft/blob/f533b99c4247a59361053dc99c989ff48f6e2281/docs/file-format-parity.md",
     ],
@@ -307,5 +307,5 @@ export const figma: GuideData = {
   takeaway:
     "**Yes, if you design on your own.** Start new work in FigCraft, and use OpenPencil for Figma files you have to send back. Stay with Figma if your team shares a library, depends on plugins or passes files around all day.",
   method:
-    "Features come from each project’s documentation and from using the apps. We used FigCraft and OpenPencil ourselves, mostly in their web versions, and Figma’s Mac app. Everything about Agent-Native Design comes from its public documentation. We make that app, we haven’t tested it for this page, and we count its limits the same way. We count its components row as missing until we’ve tried it in the app. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more.\n\nFor compatibility, we ran 21 public Figma files through the command-line tools of FigCraft 0.21.0 and OpenPencil 0.18.0. FigCraft opened 20, and in 15 the part we compared looked right. OpenPencil opened 19, and 8 looked right. One of those that didn’t had a smudged label, which we saw in its Mac app. We tried to change one line of text in each file that opened, then saved a new Figma file and opened it again in the same app. The number of layers, text layers and component copies was the same in 6 of FigCraft’s copies and all 19 of OpenPencil’s. OpenPencil refused one of those changes because the font was missing. We don’t count a missing font against either app. One 86 MB kit stopped both, though OpenPencil could open it once we gave it more memory. A grade also needs those copies to open and look right in Figma. We’ve checked only one from each app there, so neither is graded yet. Figma sets the standard for its own file format, so it gets an A without a test. Agent-Native Design hasn’t been through this test.\n\nThe development score is the share of full months with a public release, over the last 12 months or since the first release if that’s more recent. FigCraft first came out in October 2026, so its score rests on one full month.\n\nFigma’s user feedback grade comes from Hacker News and Bluesky. The grade is the share that are positive, with mixed reports counting as half, and an app needs 40 reports to get one. We’re still collecting reports for FigCraft, OpenPencil and Agent-Native Design. Problems reported on GitHub never count toward a grade.",
+    "Features come from each project’s documentation and from using the apps. We used FigCraft and OpenPencil ourselves, mostly in their web versions, and Figma’s Mac app. We rated our own app, Agent-Native Design, from its documentation. We haven’t tested its design tools. We count its reusable components as missing until we’ve tested them. Our own apps get no Overall score until every grade is in. The Features score is the share of the list an app covers, with partial support counting as half.\n\nWe used the command-line tools in FigCraft 0.21.0 and OpenPencil 0.18.0 to open public Figma designs, try text edits and save copies. We reopened the copies in the app that saved them and checked the wallet design in Figma. We couldn’t get all the fonts needed for a fair comparison, so Compatibility is not yet graded for either app. Figma sets the standard for its own file format, so it gets an A without a test. We didn’t import any files into Agent-Native Design.\n\nThe development score is the share of full months with a public release, over the last 12 months or since the first release if that’s more recent. FigCraft first came out in October 2026, so its score rests on one full month.\n\nFigma’s user feedback grade comes from Hacker News and Bluesky. The grade is the share that are positive, with mixed reports counting as half, and an app needs 40 reports to get one. We’re still collecting reports for FigCraft, OpenPencil and Agent-Native Design. Problems reported on GitHub never count toward a grade.",
 };

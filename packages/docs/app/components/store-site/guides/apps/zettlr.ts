@@ -10,7 +10,7 @@ export const zettlr: AppGuide = {
   description:
     "Zettlr is a free, open-source writing app for papers, theses and books. See how it handles citations, chapters and linked notes, what to check before you export, and why Typora is still the calmer place for single pages.",
   intro:
-    "Zettlr turns Markdown into finished text as you type, like Typora, then adds what a long piece of work needs: citations, chapters, linked notes and Word files.",
+    "Zettlr is a free Markdown editor for longer work, with tools for citations, chapters, linked notes and Word files.",
   verdict: {
     intro:
       "Zettlr suits theses, papers and books, and it’s free. **It keeps your sources, chapters and notes in one place, but turn on autosave before you start.** If you link notes to each other, check the finished document before you send it. By default, Zettlr removes both the links and the names.",
@@ -54,7 +54,7 @@ export const zettlr: AppGuide = {
   ],
   originalLead: "/store-preview/guides/typora/plan-typora.webp",
   headline: "How does Zettlr feel next to Typora?",
-  body: "The page itself is familiar. **Headings, pictures and tables look finished as you type, and the symbols come back only where your cursor is.** What’s around the page is different. Zettlr can show your files on one side, an outline on the other and a row of buttons on top. It has a distraction-free mode for when you want them gone. Typora leaves you nearly alone with your words from the start.",
+  body: "The page itself is familiar. **Zettlr shows headings, pictures and tables as you type, but some symbols stay visible and some tables appear as plain text.** What’s around the page is different. Zettlr can show your files on one side, an outline on the other and a row of buttons on top. It has a distraction-free mode for when you want them gone. Typora leaves you nearly alone with your words from the start.",
   result:
     "Writing in Zettlr feels much like Typora. Finding your way around takes longer.",
   snag: "Zettlr asks more of you. There are panels to learn, autosave starts off, and you have to check what an export does to linked notes.",
@@ -63,7 +63,7 @@ export const zettlr: AppGuide = {
     "Zettlr costs nothing, and it handles citations, whole books and linked notes. You give up some of Typora’s calm, and you’ll spend longer setting it up.",
   compatibility: {
     heading: "Can Zettlr open my Typora files?",
-    body: "Yes. **Both use ordinary Markdown files, so you open your folder in Zettlr and carry on.** Typora can still open the same files. Before you switch, look over your pictures, formulas and diagrams. Typora’s guide resizes pictures with web code, an <img> tag. In our test Zettlr showed one of those as code, and its guide says such code doesn’t work in a Word document or a PDF. Rewrite them as ordinary Markdown pictures. Keep all pictures where they are beside your text. Your Typora theme stays behind. We haven’t opened a file made in Typora. On Linux we opened 20 public files, added two words to a heading in each and saved them. A small program we wrote then found no other change in any of them. How they looked is another matter. We compared pictures of 18 of them in both apps, and 16 looked different somewhere. Mostly Zettlr showed leftover bits of code, from stray symbols to whole blocks. In one file four tables stayed as plain text, and in another a diagram was missing or drawn over its neighbor. Zettlr can also import Word files, turning each one into a new Markdown file. Neither app syncs by itself, so keep your folder in Dropbox or iCloud if you use two computers.",
+    body: "Yes. **Both use ordinary Markdown files, so you open your folder in Zettlr and carry on.** Typora can still open the same files. Before you switch, look over your pictures, formulas and diagrams. Typora’s guide resizes pictures with web code, an <img> tag. In our test Zettlr showed one of those as code, and its guide says such code doesn’t work in a Word document or a PDF. Rewrite them as ordinary Markdown pictures. Keep all pictures where they are beside your text. Your Typora theme stays behind. We haven’t opened a file made in Typora. All 20 test files came back from Zettlr intact. But only 4 of 20 looked finished while you write, because Zettlr leaves some Markdown and HTML code visible and doesn’t draw every table. In one file, a diagram was also missing or drawn over its neighbor. Zettlr can also import Word files, turning each one into a new Markdown file. Neither app syncs by itself, so keep your folder in Dropbox or iCloud if you use two computers.",
     evidence: {
       label: "Zettlr’s guide to workspaces",
       href: "https://docs.zettlr.com/en/first-time-users/workspaces.html",
@@ -208,7 +208,7 @@ export const zettlr: AppGuide = {
       "On Linux we wrote four short chapters, edited a table, cited books from a small file we made, and linked notes. We also tried a footnote, a formula, a diagram, the outline, two looks and the daily word count. The rest of the feature table comes from each app’s guides or code. We also forced Zettlr to quit twice, and added two words to a heading in each of 20 public files to see whether anything else in them changed. We didn’t edit the tables in those files. Linux can behave differently from a Mac, above all when Zettlr quits or another program changes a file.",
     ],
     [
-      "We didn’t connect Zotero itself or open a file made in Typora. We didn’t find the map of links that Zettlr’s guide describes. We have no results of our own for PDFs, web pages, Word files or slides saved from Zettlr. What we say about those comes from its guides and its code. Spelling suggestions worked, but we saw none for two sentences with wrong grammar. On the Mac, Typora 1.14.18 was open on an exhibition plan. We also opened 18 of the 20 public files there and compared pictures of them with Zettlr’s. Zettlr has no grade for Compatibility. We haven’t finished checking the saved files in Typora.",
+      "We didn’t connect Zotero itself or open a file made in Typora. We didn’t find the map of links that Zettlr’s guide describes. We have no results of our own for PDFs, web pages, Word files or slides saved from Zettlr. What we say about those comes from its guides and its code. Spelling suggestions worked, but we saw none for two sentences with wrong grammar. On the Mac, Typora 1.14.18 was open on an exhibition plan. We also compared pictures of the 20 public files in both apps, and opened Zettlr’s saved copies in Typora. A file passed only if it looked right in Zettlr, its saved copy opened in Typora with our edit, and that copy looked right there. Where Typora itself drew a file wrong, we didn’t count it against Zettlr. All 20 copies looked right in Typora, so every miss was in how Zettlr showed the file.",
     ],
     [
       "The chapters about the coast are made up. The exhibition is a sample. The prints are real works by Katsushika Hokusai, from ",
@@ -263,7 +263,7 @@ export const zettlr: AppGuide = {
     slides:
       "Zettlr’s guide describes slides that open in a browser. Typora needs Pandoc for this.",
     "format-in-place":
-      "Both turn Markdown into finished text as you type, and show the symbols again when you edit some parts.",
+      "Both format your writing as you type. Some symbols stay visible, and others come back when you edit that part of the page.",
     tables: "",
     "export-pdf":
       "Zettlr makes a simple PDF on its own. One laid out like a printed paper needs another program, usually LaTeX.",

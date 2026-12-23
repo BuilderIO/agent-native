@@ -154,6 +154,8 @@ const docsNavigation: RecordedTrial = {
 type Report = Omit<Fieldwork, "trial" | "additionalTrials"> & {
   trial?: RecordedTrial;
   additionalTrials?: RecordedTrial[];
+  /** Keeps ungraded times on record but off every page. */
+  hideUngraded?: true;
 };
 const reports: Partial<Record<string, Report>> = {
   "ableton-live": {
@@ -5893,9 +5895,10 @@ const reports: Partial<Record<string, Report>> = {
     ],
   },
   photoshop: {
+    hideUngraded: true,
     trial: {
-      // Timed in a fixed order, with too much spread for three runs. Set this
-      // back to "desktop" to grade speed once rotating rounds replace these.
+      // Timed in a fixed order, with too much spread for three runs. Rotating
+      // rounds go in as "desktop", and then the pages show their times.
       timing: {
         kind: "diagnostic",
         apps: ["Photoshop", "PhotoCraft", "Compositor"],
@@ -5906,7 +5909,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "We used an uncompressed 4096 × 3072 PSD with eight full-size raster layers. One opaque layer hides the others. Compositor listed all eight by name. The file tests throughput on simple artwork, with no editable type or effects.",
       method:
-        "December 22, 2026 · M4 Max, 48 GB, macOS 27.2. Open ran from Return to two matching canvas captures with each app already running. PhotoCraft 0.24.6 went first at 33.3% zoom, then Photoshop 28.1.0 at 50% and Compositor 1.9.5 at 56.9%. Warm caches, fixed order, different zoom levels and scratch space warnings in the first two editors limit the comparison. We leave out jobs that took every app we timed less than a second, such as writing a PNG. Some times also varied by more than 15% from run to run, so we haven’t graded speed.",
+        "December 22, 2026 · M4 Max, 48 GB, macOS 27.2. Open ran from Return to two matching canvas captures with each app already running. PhotoCraft 0.24.6 went first at 33.3% zoom, then Photoshop 28.1.0 at 50% and Compositor 1.9.5 at 56.9%. Warm caches, fixed order, different zoom levels and scratch space warnings in the first two editors limit the comparison. We leave out jobs with a median under a second in every app we timed. Some times also varied by more than 15% from run to run, so we haven’t graded speed.",
       source: "visual/large-psd.md",
       runs: [
         {
@@ -8466,10 +8469,14 @@ export function ownReports(item: GuideFeedback) {
   return { period: "", ...currentReports<Reports>({ ...item, sources: [] }) };
 }
 /** What a page shows. Tasks that take every app less than a second stay out. */
-export function storeFieldwork(locale: string, slug?: string) {
+export function storeFieldwork(
+  locale: string,
+  slug?: string,
+): Fieldwork | undefined {
   const all = allFieldwork(locale, slug);
   if (!all) return undefined;
   const { trial: whole, additionalTrials: extras, ...rest } = all;
+  if (slug && reports[slug]?.hideUngraded && whole?.unranked) return rest;
   const trial = whole && withoutQuickTasks(whole);
   const additionalTrials = extras?.flatMap(
     (extra) => withoutQuickTasks(extra) ?? [],

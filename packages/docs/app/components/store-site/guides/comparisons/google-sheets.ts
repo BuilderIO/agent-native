@@ -182,7 +182,7 @@ export const googleSheets: GuideData = {
     ],
     [
       "What gets left behind when I move a sheet?",
-      "**Sharing, version history and anything live.** The Excel file you download is a copy, so the people you shared the sheet with, its earlier versions and its Apps Script stay with the original. In GridCraft, formulas that only Google has keep their last result, and some FILTER and SORT formulas went wrong in its command-line tool. Don’t delete the original until you’ve checked the copy.",
+      "**Sharing, version history and anything live.** The Excel file you download is a copy, so the people you shared the sheet with, its earlier versions and its Apps Script stay with the original. In GridCraft, formulas that only Google has keep their last result, and some FILTER and SORT formulas failed in our test outside the main app. Don’t delete the original until you’ve checked the copy.",
       "How Google Sheets downloads a file",
       "https://support.google.com/docs/answer/9331167?hl=en",
     ],

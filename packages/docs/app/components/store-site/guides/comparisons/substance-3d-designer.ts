@@ -33,7 +33,6 @@ export const substance3dDesigner: GuideData = {
     {
       name: "Material Maker",
       love: "**Making textures from scratch can be fun.** One person came for help with normal maps and stayed to make whole textures. Another found it easier to use than Substance Designer.",
-      miss: "**One person had to restart the app often.** Another found that the default lighting made materials look flat in the preview.",
       quotes: [
         {
           text: "Surprisingly I found it much easier and enjoyable to use.",
@@ -44,16 +43,6 @@ export const substance3dDesigner: GuideData = {
           text: "I honestly only got Material Maker to help me out with making some normal maps but it turns out making your own textures from scratch is actually pretty fun",
           source: "Bluesky, 2026",
           href: "https://bsky.app/profile/youmegravity.itch.io/post/3myhiq3lzws2m",
-        },
-        {
-          text: "It also crashes or bugs out and needs restarting too often.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/ninealex.bsky.social/post/3mqjktlizks2y",
-        },
-        {
-          text: "materials in Material Maker always feel flat and muted due to their default lighting for the preview mesh.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/alapidis.bsky.social/post/3mcuup64e3k2y",
         },
       ],
     },
@@ -89,7 +78,7 @@ export const substance3dDesigner: GuideData = {
         id: "sbs-projects",
         name: "Opening SBS projects",
         values: ["verified", "partial", "missing"],
-        note: "Five of the eight shared projects we opened in MaterialCraft gave usable images. Colors may need a different export setting, and its makers don’t promise that every project survives. Material Maker opens only its own projects.",
+        note: "More than half of the shared projects we opened in MaterialCraft gave usable images, while others failed or stalled. Colors may need a different export setting, and its makers don’t promise that every project survives. Material Maker opens only its own projects.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",
           "https://github.com/storytold/materialcraft/issues/376#issuecomment-7606990116",
@@ -113,7 +102,7 @@ export const substance3dDesigner: GuideData = {
         id: "ready-made-blocks",
         name: "Ready-made patterns and noises",
         values: ["verified", "partial", "verified"],
-        note: "MaterialCraft has a large library. Of its 180 patterns, noises and finished materials, 163 worked with its command-line tool. The rest showed an error or were still running after a minute. We changed the brick pattern in Material Maker on Linux.",
+        note: "MaterialCraft has a large library. Most of the patterns, noises and finished materials worked in our check, but some gave an error or were still running after a minute. We changed the brick pattern in Material Maker on Linux.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/nodes-reference-for-substance-graphs/node-library/texture-generators/texture-generators",
           "https://github.com/storytold/materialcraft/issues/548",
@@ -319,5 +308,5 @@ export const substance3dDesigner: GuideData = {
   takeaway:
     "**Stay with Substance 3D Designer** if other people adjust your materials, or if you rely on its library.\n\n**Look at Material Maker** if you make materials for games or your own 3D work and don’t have Designer projects to bring along. Its manual says it exports for Unity, Unreal and Godot. On Linux, its Blender export gave us six images that opened. In a separate test there, the app crashed once, then worked when we ran it again. Try it on something small first.\n\n**Try MaterialCraft** if you have SBS projects or want a layout like Designer’s, and only need the finished images. Open copies of the projects you care about most before you cancel anything.",
   method:
-    "We checked Substance 3D Designer against Adobe’s documentation and didn’t run it. We tried 14 of the 18 tools in MaterialCraft 0.5.0, in a browser or with its command-line tool on a Mac, and opened eight shared Designer projects in it. The other four rows come from its makers’ documentation and source code. We also tried its 180 ready-made patterns, noises and materials with its command-line tool. 163 worked, and the rest showed an error or were still running after a minute.\n\nWe tried Material Maker 1.8 on Linux. Each row says what we tried, and the rest comes from its documentation and source code. An unknown counts as no. Performance isn’t graded because we haven’t timed these apps on the same material.",
+    "We checked Substance 3D Designer against Adobe’s documentation and didn’t run it. We tried 14 of the 18 tools in MaterialCraft 0.5.0, in a browser or with its command-line tool on a Mac. The other four rows come from its makers’ documentation and source code. We also opened eight shared Designer projects in MaterialCraft: five gave usable images, two stopped with an error and one didn’t finish. We also tried its 180 ready-made patterns, noises and materials with its command-line tool. 163 worked, and the rest showed an error or were still running after a minute.\n\nWe tried Material Maker 1.8 on Linux. Each row says what we tried, and the rest comes from its documentation and source code. An unknown counts as no. Performance isn’t graded because we haven’t timed these apps on the same material.",
 };
