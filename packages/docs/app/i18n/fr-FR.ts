@@ -351,9 +351,8 @@ const frFR = {
       "squoosh-limit-size": {
         task: "Compresse un JPEG pour tenir dans une limite de 200 KB",
         workflow:
-          "Sélectionnez MozJPEG, entrez 200 KB dans Limit size et cliquez sur Fit. Sur cette photo, la qualité passe de 75 à 17 et la taille de 862 478 à 198 558 octets. Faites glisser la séparation sur le pelage pour vérifier les détails. Si le fichier dépasse encore la limite à la qualité minimale, réduisez les dimensions et réessayez.",
-        beforeAlt: "À la qualité 75, le JPEG dépasse 200 Ko.",
-        alt: "À la qualité 17, la même photo pèse moins de 200 Ko.",
+          "Sélectionnez MozJPEG, entrez 200 KB dans Limit size et cliquez sur Fit. Faites glisser la séparation sur le pelage pour vérifier les détails. Si le fichier dépasse encore la limite à la qualité minimale, réduisez les dimensions et réessayez.",
+        alt: "Squoosh affiche le séparateur sur un panda roux et le champ Limit size.",
       },
       "univer-compare-sheets": {
         task: "Compare deux versions d'un tableur",

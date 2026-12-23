@@ -34,7 +34,7 @@ export const effectcraft: AppGuide = {
   takeaway:
     "**Choose EffectCraft if you make graphics for your own channel or company and the subscription is what bothers you.** Stay with After Effects if clients send you projects, if a paid plug-in is part of your style, or if a late delivery would cost you the client. EffectCraft’s own makers call it an alpha and don’t recommend it for client work yet.",
   feedback:
-    "One person uses EffectCraft on a Mac too old for newer versions of After Effects. Another reported that memory use climbed with every frame during export.",
+    "One person uses EffectCraft on a Mac too old for newer versions of After Effects. Another said each frame used more video memory when rendering on a graphics card.",
   method: [
     [
       "We checked EffectCraft’s features against its documentation and source code. We used its 0.27.0 Mac command-line tool to export a transparent ProRes 4444 title and checked it over another clip with FFmpeg. We measured memory during a separate one-minute export with software rendering.",

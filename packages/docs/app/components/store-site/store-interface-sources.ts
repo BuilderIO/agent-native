@@ -131,12 +131,6 @@ export const webScreens: Partial<
     caption: // i18n-ignore: English guide screenshot.
       "CapCut’s web editor keeps text templates on the left and formatting controls on the right. The orange clip shows how long the title stays on screen.",
   },
-  tinypng: {
-    src: "/store-preview/interfaces/web-tinypng.png",
-    alt: "TinyPNG’s empty drop zone with automatic conversion to AVIF and WebP selected", // i18n-ignore: English guide screenshot.
-    caption: // i18n-ignore: English guide screenshot.
-      "TinyPNG lets you choose several output formats before uploading a batch. Here, AVIF and WebP are selected.",
-  },
   manus: {
     src: "/store-preview/interfaces/web-manus-slides.png",
     alt: "An unsent weekly sales report prompt above four presentation templates in Manus", // i18n-ignore: English guide screenshot.

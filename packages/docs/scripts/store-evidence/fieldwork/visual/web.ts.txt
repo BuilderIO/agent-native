@@ -2,7 +2,6 @@ import { b, start, repo } from "./base.ts";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import { execFileSync as run } from "node:child_process";
-const photo = "squoosh/build/c/demo-large-photo-a6b23f7b.jpg";
 const data = (f) => "data:image/jpeg;base64," + fs.readFileSync(f).toString("base64");
 try {
   for (const a of process.argv.slice(2)) {
@@ -12,50 +11,7 @@ try {
         shot = (name) => p.screenshot({ path: a + "-" + name + ".png" });
       try {
         let result;
-        if (a === "sq") {
-          async function ready(expected) {
-            const end = performance.now() + 90000;
-            while (performance.now() < end) {
-              let state = await p
-                .evaluate(async () => {
-                  const a = [...document.querySelectorAll("a[download]")].at(-1);
-                  if (!a?.href.startsWith("blob:")) return null;
-                  return {
-                    bytes: (await (await fetch(a.href)).blob()).size,
-                    busy: /Fitting/.test(document.body.innerText),
-                  };
-                })
-                .catch(() => null);
-              if (state?.bytes === expected && !state.busy) return;
-              await p.waitForTimeout(50);
-            }
-            throw Error("timeout waiting for " + expected);
-          }
-          await p.setInputFiles("input[type=file]", photo);
-          await ready(862478);
-          await p.locator("input[type=number]").first().fill("200");
-          if (i === 1) await shot("before");
-          const fit = p.getByRole("button", { name: /^Fit/ }),
-            t = performance.now();
-          await fit.click();
-          await ready(198558);
-          const ms = +(performance.now() - t).toFixed(1);
-          const dl = p.waitForEvent("download"),
-            file = "sq" + i + ".jpg";
-          await p.locator("a[download]").last().click();
-          await (await dl).saveAs(file);
-          const size = run("magick", ["identify", "-format", "%m %wx%h", file]).toString();
-          assert.equal(size, "JPEG 3872x2592");
-          const bytes = fs.statSync(file).size;
-          assert(bytes <= 200000);
-          result = {
-            file,
-            ms,
-            bytes,
-            size,
-            quality: await p.locator("input[type=number]").last().inputValue(),
-          };
-        } else if (a === "svg") {
+        if (a === "svg") {
           await p.waitForFunction(() => window.svgEditor?.svgCanvas);
           await p.waitForTimeout(1200);
           await p.evaluate(
@@ -137,7 +93,6 @@ try {
           assert.deepEqual(await orders(), ["", "", ""]);
           result = { ms, order: ["sharp", "blur", "broken"], restore: true, keep: true };
         }
-        if (i === 1 && a === "sq") await shot("after");
         console.log(a, i, result.ms);
         rows.push(result);
         fs.writeFileSync(a + ".json", JSON.stringify(rows, null, 2));
