@@ -1217,7 +1217,7 @@ export const gradeReasons: Partial<
     LightCraft: {
       Compatibility: {
         sentence:
-          "We haven't checked whether Lightroom can read edits saved in LightCraft.",
+          "LightCraft’s documentation says it reads some of Lightroom’s edits but saves its own in a different format. We haven’t tested its files in Lightroom.",
         status: "Not tested",
       },
       Development: {
@@ -3238,7 +3238,7 @@ export const gradeReasons: Partial<
     LightCraft: {
       Compatibility: {
         sentence:
-          "We haven't checked whether Lightroom can read edits saved in LightCraft.",
+          "LightCraft’s documentation says it reads some of Lightroom’s edits but saves its own in a different format. We haven’t tested its files in Lightroom.",
         status: "Not tested",
       },
       Development: {
