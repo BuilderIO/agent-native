@@ -367,9 +367,15 @@ function Row({
                 {columns.map(({ field, i, apart }) => {
                   const value = r.values[i] ?? null;
                   return apart || value === null ? null : (
-                    <span key={field} className="flex items-baseline gap-1.5">
-                      {field} <Grade value={value} />{" "}
-                      {field === development && releaseMonths(r.project)}
+                    <span
+                      key={field}
+                      className="flex flex-wrap items-baseline gap-x-1.5 whitespace-nowrap"
+                    >
+                      <span>{field}</span>
+                      <Grade value={value} />
+                      {field === development && (
+                        <span>{releaseMonths(r.project)}</span>
+                      )}
                     </span>
                   );
                 })}
