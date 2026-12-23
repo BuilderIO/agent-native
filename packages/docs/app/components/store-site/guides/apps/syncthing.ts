@@ -16,9 +16,9 @@ export const syncthing: AppGuide = {
     "Syncthing keeps folders the same across your own computers, with no account and no storage bill.",
   slides: [
     {
-      src: "/store-preview/guides/dropbox/syncthing-dec23-folder.png",
+      src: "/store-preview/guides/dropbox/syncthing-dec23-folder-cropped.png",
       width: 1110,
-      height: 882,
+      height: 864,
       alt: "Earth from Above in Syncthing, shared with Laptop and marked Up to Date",
       caption:
         "Syncthing shows which device shares this folder. Studio Mac sends and receives changes here.",
@@ -67,7 +67,7 @@ export const syncthing: AppGuide = {
   headline: "How do I share a folder?",
   body: "**Start with the two computers you want to connect.** Syncthing’s setup guide says to add the laptop’s device ID on the desktop and the desktop’s ID on the laptop. Share a folder from one computer, then accept it on the other and choose where to save it.\n\nWe used a script to pair two copies of Syncthing on one Mac and share three folders. We called the two copies Studio and Laptop. Studio appears as “Studio Mac” in the pictures.\n\nDropbox’s pictures show a shortcut for sending one file to a client. On a Mac, you can copy a Dropbox link from Finder. The client can open it in a browser.",
   result:
-    "A blank test JPEG and its caption matched on both copies. When we edited the caption twice and deleted the JPEG on Studio, all three changes reached Laptop. We added a draft to the receive-only folder on Laptop. Eleven seconds after the draft was added, it was absent from Studio.",
+    "A blank test JPEG and its caption matched on both copies. When we edited the caption twice and deleted the JPEG on Studio, all three changes reached Laptop.",
   snag: "For someone who just wants to read a PDF, pairing devices is a lot to ask.",
   comparison: "Features",
   tradeoff:

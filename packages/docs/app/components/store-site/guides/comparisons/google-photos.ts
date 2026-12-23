@@ -159,7 +159,7 @@ export const googlePhotos: GuideData = {
     ],
   },
   gridIntro:
-    "For everyday use, the two are remarkably close. **Google wins on search by question, editing and not needing care. Immich wins on space and ownership.**",
+    "We confirmed 12 of these 15 features in full for Google Photos. For Immich, we confirmed four in full and seven in part. **Google wins on search by question, editing and not needing care. Immich wins on space and ownership.**",
   feedback: [
     {
       name: "Google Photos",

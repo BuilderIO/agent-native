@@ -141,7 +141,7 @@ export const audition: GuideData = {
           "https://www.agent-native.com/apps/store/audacity/",
           "https://github.com/storytold/soundcraft/blob/8e700934fd37f74377b21d8625329ac517012e54/README.md?plain=1#L124",
         ],
-        mod: "audacity-tame-sibilance",
+        mod: "Tame sibilance",
         tested: [2],
       },
     ],
