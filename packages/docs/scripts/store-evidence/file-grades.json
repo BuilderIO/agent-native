@@ -28,5 +28,12 @@
     "instead": {
       "Shotcut": "No way to open Final Cut Pro projects"
     }
+  },
+  "acrobat": {
+    "label": "PDFs that kept their page changes and looked right in the app and in Acrobat",
+    "total": 35,
+    "passed": {
+      "PdfCraft": 35
+    }
   }
 }
