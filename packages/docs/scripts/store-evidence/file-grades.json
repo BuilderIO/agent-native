@@ -1,4 +1,12 @@
 {
+  "after-effects": {
+    "label": "Projects that opened correctly",
+    "total": 20,
+    "passed": {},
+    "counts": {
+      "EffectCraft": "0 of 20 projects opened correctly. We made the projects ourselves."
+    }
+  },
   "audition": {
     "label": "Edited recordings that opened correctly in Audition",
     "total": 20,

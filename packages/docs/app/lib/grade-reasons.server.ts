@@ -102,6 +102,11 @@ export const gradeReasons: Partial<
       },
     },
     EffectCraft: {
+      Compatibility: {
+        sentence:
+          "We built these 20 projects ourselves, so they don’t count toward a file grade.",
+        status: "Not graded",
+      },
       Development: {
         sentence:
           "EffectCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -109,8 +114,8 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We're still checking the files. The result could change the Overall score a lot.",
-        status: "Not tested",
+          "We made the test projects ourselves, so they don’t earn a grade. Counting them would change Overall a lot, so we’re holding it back.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -2914,6 +2919,11 @@ export const gradeReasons: Partial<
       },
     },
     EffectCraft: {
+      Compatibility: {
+        sentence:
+          "We built these 20 projects ourselves, so they don’t count toward a file grade.",
+        status: "Not graded",
+      },
       Development: {
         sentence:
           "EffectCraft first came out in October 2026, so we have fewer than six full months of releases to check.",
@@ -2921,8 +2931,8 @@ export const gradeReasons: Partial<
       },
       Overall: {
         sentence:
-          "We're still checking the files. The result could change the Overall score a lot.",
-        status: "Not tested",
+          "We made the test projects ourselves, so they don’t earn a grade. Counting them would change Overall a lot, so we’re holding it back.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
