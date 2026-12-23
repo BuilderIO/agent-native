@@ -270,8 +270,8 @@ importers:
         specifier: 8.1.1
         version: 8.1.1
       prettier:
-        specifier: ^3.6.2
-        version: 3.8.3
+        specifier: ^3.10.3
+        version: 3.10.3
       tsrs:
         specifier: 0.25.0-ts7.1.0-beta
         version: 0.25.0-ts7.1.0-beta
@@ -3036,8 +3036,8 @@ importers:
         specifier: 'catalog:'
         version: 1.63.0
       prettier:
-        specifier: ^3.8.3
-        version: 3.8.3
+        specifier: ^3.10.3
+        version: 3.10.3
       react:
         specifier: 19.2.7
         version: 19.2.7
@@ -4319,19 +4319,19 @@ importers:
         version: 2.2.2
       '@storybook/addon-a11y':
         specifier: 10.6.7
-        version: 10.6.7(storybook@10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7))
+        version: 10.6.7(storybook@10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7))
       '@storybook/addon-docs':
         specifier: 10.6.7
-        version: 10.6.7(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7))
+        version: 10.6.7(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7))
       '@storybook/addon-mcp':
         specifier: 10.6.7
-        version: 10.6.7(@storybook/addon-vitest@10.6.7(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(react@19.2.7)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7))(vitest@5.1.2))(storybook@10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7))(typescript@6.0.3)
+        version: 10.6.7(@storybook/addon-vitest@10.6.7(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(react@19.2.7)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7))(vitest@5.1.2))(storybook@10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7))(typescript@6.0.3)
       '@storybook/addon-vitest':
         specifier: 10.6.7
-        version: 10.6.7(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(react@19.2.7)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7))(vitest@5.1.2)
+        version: 10.6.7(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(react@19.2.7)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7))(vitest@5.1.2)
       '@storybook/react-vite':
         specifier: 10.6.7
-        version: 10.6.7(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rollup@4.62.2)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7))(typescript@6.0.3)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.0))
+        version: 10.6.7(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rollup@4.62.2)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7))(typescript@6.0.3)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.0))
       '@tailwindcss/vite':
         specifier: 'catalog:'
         version: 4.3.1(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.0))
@@ -4400,7 +4400,7 @@ importers:
         version: 11.0.0
       storybook:
         specifier: 10.6.7
-        version: 10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7)
+        version: 10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7)
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.1
@@ -5906,7 +5906,7 @@ importers:
     dependencies:
       '@agent-native/core':
         specifier: ^0.219.0
-        version: 0.219.0(e8e99a81f3c3741b13d2a4a5bdfb2386)
+        version: 0.219.0(2e7ff4d00f5b1a2f3422f696fbd24cae)
       postgres:
         specifier: ^3.4.9
         version: 3.4.9
@@ -7651,8 +7651,8 @@ importers:
         specifier: ^0.4.6
         version: 0.4.6(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       prettier:
-        specifier: ^3.8.3
-        version: 3.8.3
+        specifier: ^3.10.3
+        version: 3.10.3
       react-day-picker:
         specifier: ^9.14.0
         version: 9.14.0(react@19.2.7)
@@ -7807,8 +7807,8 @@ importers:
         specifier: 4.0.1
         version: 4.0.1
       prettier:
-        specifier: ^3.9.6
-        version: 3.9.6
+        specifier: ^3.10.3
+        version: 3.10.3
       react:
         specifier: 19.2.7
         version: 19.2.7
@@ -8951,10 +8951,6 @@ packages:
     resolution: {integrity: sha512-brcMGQaVzIeUb+6/bs1Av0f8YuNNjKY2JyvfRCsFuFsdKccEQ5Ges2y74D74NZ1Rz8lKJ9ksJkfqwQFJ/iNEyQ==}
     engines: {node: '>=6.9.0'}
 
-  '@babel/helper-string-parser@7.29.15':
-    resolution: {integrity: sha512-C2FuapQ2Kh1OnVHAoLi5rD3GBJ8COb9Q609T6HEpLqaBAo560PDP5OxBE5dCI/h951MBO/+bCUYU5SZ+8ZlV+w==}
-    engines: {node: '>=6.9.0'}
-
   '@babel/helper-string-parser@7.29.20':
     resolution: {integrity: sha512-sPRQqeKNPZPktD7DhGmytVyH0Ay2SSAMww5db18ElaHSYjeQAJU6sDteBQSNRK9lJyOMPReVD5AzsFDAE2vhew==}
     engines: {node: '>=6.9.0'}
@@ -9481,10 +9477,6 @@ packages:
   '@babel/traverse@8.1.0':
     resolution: {integrity: sha512-oQ0QI6MR4cm6bOR/Ua5HLPxvO7vborT7Le5HNt9GmZUKpNsaPl2yj4gsQ440lXaZjc4vmUbSeVgEcK4cHuCL2A==}
     engines: {node: ^22.18.0 || >=24.11.0}
-
-  '@babel/types@7.29.15':
-    resolution: {integrity: sha512-/XKpKDakL//LZ66bq1XsZOswuqeI5MZqPLDu18o3XdkU1fNJ7bdPtzgnc4ZNS+bBGHV0FJG8jjb8SwcC3nNVQQ==}
-    engines: {node: '>=6.9.0'}
 
   '@babel/types@7.29.20':
     resolution: {integrity: sha512-Ba/6lOf3owPUZdMZL2e28M8VRCJ9MTC8Kni0sIdTAneihvp+frPRIuVDBMktmpx2Wpk74ZH7OYQ+SZq+KN58Kg==}
@@ -23778,18 +23770,13 @@ packages:
     engines: {node: '>=10.13.0'}
     hasBin: true
 
-  prettier@3.8.3:
-    resolution: {integrity: sha512-7igPTM53cGHMW8xWuVTydi2KO233VFiTNyF5hLJqpilHfmn8C8gPf+PS7dUT64YcXFbiMGZxS9pCSxL/Dxm/Jw==}
+  prettier@3.10.3:
+    resolution: {integrity: sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==}
     engines: {node: '>=14'}
     hasBin: true
 
   prettier@3.9.4:
     resolution: {integrity: sha512-yWG/o/4oJfo036EKAfK6ACAoDOfHeRHx4tuxkfBZiauURiaSmYwlpOr5LQqKtIkRD2z1PLteme2WoxEnj4tHTg==}
-    engines: {node: '>=14'}
-    hasBin: true
-
-  prettier@3.9.6:
-    resolution: {integrity: sha512-OpN0zzVdiaiAhxpuuj5efpIS4sY9j7bY6uR5mnj5yPzGkdkjNKSJeUThPb60Jw29QuAZgA4o+/iB49kFiaBX6g==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -26357,7 +26344,7 @@ snapshots:
   '@agent-native/core-corpus@0.246.0':
     optional: true
 
-  '@agent-native/core@0.219.0(e8e99a81f3c3741b13d2a4a5bdfb2386)':
+  '@agent-native/core@0.219.0(2e7ff4d00f5b1a2f3422f696fbd24cae)':
     dependencies:
       '@agent-native/agentkit': 0.219.0
       '@agent-native/recap-cli': 0.5.88(playwright@1.63.0)
@@ -26446,7 +26433,7 @@ snapshots:
       mammoth: 1.12.0
       node-pty: 1.1.0
       officeparser: 7.3.0
-      prettier: 3.9.6
+      prettier: 3.10.3
       react-router: 8.3.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       sharp: 0.35.6(@types/node@26.6.5)
       tailwindcss: 4.3.3
@@ -27039,7 +27026,7 @@ snapshots:
 
   '@babel/helper-annotate-as-pure@7.29.7':
     dependencies:
-      '@babel/types': 7.29.7
+      '@babel/types': 7.29.20
 
   '@babel/helper-compilation-targets@7.29.17':
     dependencies:
@@ -27125,13 +27112,13 @@ snapshots:
   '@babel/helper-member-expression-to-functions@7.29.7':
     dependencies:
       '@babel/traverse': 7.29.20
-      '@babel/types': 7.29.7
+      '@babel/types': 7.29.20
     transitivePeerDependencies:
       - supports-color
 
   '@babel/helper-module-imports@7.18.6':
     dependencies:
-      '@babel/types': 7.29.7
+      '@babel/types': 7.29.20
 
   '@babel/helper-module-imports@7.29.17':
     dependencies:
@@ -27143,7 +27130,7 @@ snapshots:
   '@babel/helper-module-imports@7.29.7':
     dependencies:
       '@babel/traverse': 7.29.20
-      '@babel/types': 7.29.7
+      '@babel/types': 7.29.20
     transitivePeerDependencies:
       - supports-color
 
@@ -27160,7 +27147,7 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.7
       '@babel/helper-module-imports': 7.29.7
-      '@babel/helper-validator-identifier': 7.29.7
+      '@babel/helper-validator-identifier': 7.29.20
       '@babel/traverse': 7.29.20
     transitivePeerDependencies:
       - supports-color
@@ -27171,7 +27158,7 @@ snapshots:
 
   '@babel/helper-optimise-call-expression@7.29.7':
     dependencies:
-      '@babel/types': 7.29.7
+      '@babel/types': 7.29.20
 
   '@babel/helper-plugin-utils@7.29.17': {}
 
@@ -27223,11 +27210,9 @@ snapshots:
   '@babel/helper-skip-transparent-expression-wrappers@7.29.7':
     dependencies:
       '@babel/traverse': 7.29.20
-      '@babel/types': 7.29.7
+      '@babel/types': 7.29.20
     transitivePeerDependencies:
       - supports-color
-
-  '@babel/helper-string-parser@7.29.15': {}
 
   '@babel/helper-string-parser@7.29.20': {}
 
@@ -27259,27 +27244,27 @@ snapshots:
 
   '@babel/helper-wrap-function@7.29.7':
     dependencies:
-      '@babel/template': 7.29.7
+      '@babel/template': 7.29.17
       '@babel/traverse': 7.29.20
-      '@babel/types': 7.29.7
+      '@babel/types': 7.29.20
     transitivePeerDependencies:
       - supports-color
 
   '@babel/helpers@7.29.7':
     dependencies:
-      '@babel/template': 7.29.7
-      '@babel/types': 7.29.7
+      '@babel/template': 7.29.17
+      '@babel/types': 7.29.20
 
   '@babel/highlight@7.25.9':
     dependencies:
-      '@babel/helper-validator-identifier': 7.29.7
+      '@babel/helper-validator-identifier': 7.29.20
       chalk: 2.4.2
       js-tokens: 4.0.0
       picocolors: 1.1.1
 
   '@babel/parser@7.29.15':
     dependencies:
-      '@babel/types': 7.29.15
+      '@babel/types': 7.29.20
 
   '@babel/parser@7.29.21':
     dependencies:
@@ -27468,7 +27453,7 @@ snapshots:
       '@babel/core': 7.29.7
       '@babel/helper-annotate-as-pure': 7.29.7
       '@babel/helper-compilation-targets': 7.29.7
-      '@babel/helper-globals': 7.29.7
+      '@babel/helper-globals': 7.29.17
       '@babel/helper-plugin-utils': 7.29.7
       '@babel/helper-replace-supers': 7.29.7(@babel/core@7.29.7)
       '@babel/traverse': 7.29.20
@@ -27688,7 +27673,7 @@ snapshots:
       '@babel/helper-module-imports': 7.29.7
       '@babel/helper-plugin-utils': 7.29.7
       '@babel/plugin-syntax-jsx': 7.29.7(@babel/core@7.29.7)
-      '@babel/types': 7.29.7
+      '@babel/types': 7.29.20
     transitivePeerDependencies:
       - supports-color
 
@@ -27799,9 +27784,9 @@ snapshots:
 
   '@babel/template@7.29.7':
     dependencies:
-      '@babel/code-frame': 7.29.7
-      '@babel/parser': 7.29.7
-      '@babel/types': 7.29.7
+      '@babel/code-frame': 7.29.20
+      '@babel/parser': 7.29.21
+      '@babel/types': 7.29.20
 
   '@babel/template@8.1.5':
     dependencies:
@@ -27842,11 +27827,6 @@ snapshots:
       '@babel/template': 8.1.5
       '@babel/types': 8.1.8
       obug: 3.0.0
-
-  '@babel/types@7.29.15':
-    dependencies:
-      '@babel/helper-string-parser': 7.29.15
-      '@babel/helper-validator-identifier': 7.29.7
 
   '@babel/types@7.29.20':
     dependencies:
@@ -29441,12 +29421,12 @@ snapshots:
 
   '@expo/json-file@10.2.0':
     dependencies:
-      '@babel/code-frame': 7.29.7
+      '@babel/code-frame': 7.29.20
       json5: 2.2.3
 
   '@expo/json-file@11.2.1':
     dependencies:
-      '@babel/code-frame': 7.29.7
+      '@babel/code-frame': 7.29.20
       json5: 2.2.3
 
   '@expo/local-build-cache-provider@58.0.8(typescript@6.0.3)':
@@ -29485,9 +29465,9 @@ snapshots:
   '@expo/metro-config@58.0.17(expo@58.0.19)(typescript@6.0.3)':
     dependencies:
       2g: 1.0.1(typescript@6.0.3)
-      '@babel/code-frame': 7.29.7
+      '@babel/code-frame': 7.29.20
       '@babel/core': 7.29.7
-      '@babel/generator': 7.29.7
+      '@babel/generator': 7.29.21
       '@expo/config': 58.0.8(typescript@6.0.3)
       '@expo/env': 2.5.3
       '@expo/json-file': 11.2.1
@@ -29660,7 +29640,7 @@ snapshots:
 
   '@expo/require-utils@55.0.6(typescript@6.0.3)':
     dependencies:
-      '@babel/code-frame': 7.29.7
+      '@babel/code-frame': 7.29.20
       '@babel/core': 7.29.7
       '@babel/plugin-transform-modules-commonjs': 7.29.7(@babel/core@7.29.7)
     optionalDependencies:
@@ -29670,7 +29650,7 @@ snapshots:
 
   '@expo/require-utils@58.0.4(typescript@6.0.3)':
     dependencies:
-      '@babel/code-frame': 7.29.7
+      '@babel/code-frame': 7.29.20
       '@babel/core': 7.29.7
       '@babel/plugin-transform-modules-commonjs': 7.29.7(@babel/core@7.29.7)
     optionalDependencies:
@@ -29733,7 +29713,7 @@ snapshots:
 
   '@expo/xcpretty@4.4.7':
     dependencies:
-      '@babel/code-frame': 7.29.7
+      '@babel/code-frame': 7.29.20
       chalk: 4.1.2
       js-yaml: 4.1.1
 
@@ -34203,7 +34183,7 @@ snapshots:
   '@react-native/codegen@0.88.0(@babel/core@7.29.7)':
     dependencies:
       '@babel/core': 7.29.7
-      '@babel/parser': 7.29.7
+      '@babel/parser': 7.29.21
       flow-parser: 0.327.0
       invariant: 2.2.4
       nullthrows: 1.1.1
@@ -35469,20 +35449,20 @@ snapshots:
 
   '@standard-schema/utils@0.3.0': {}
 
-  '@storybook/addon-a11y@10.6.7(storybook@10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7))':
+  '@storybook/addon-a11y@10.6.7(storybook@10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7))':
     dependencies:
       '@storybook/global': 5.0.0
       axe-core: 4.13.0
-      storybook: 10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7)
+      storybook: 10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7)
 
-  '@storybook/addon-docs@10.6.7(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7))':
+  '@storybook/addon-docs@10.6.7(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7))':
     dependencies:
       '@mdx-js/react': 3.1.1(@types/react@19.2.17)(react@19.2.7)
       '@storybook/icons': 2.2.0(react@19.2.7)
-      '@storybook/react-dom-shim': 10.6.7(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7))
+      '@storybook/react-dom-shim': 10.6.7(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7))
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)
-      storybook: 10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7)
+      storybook: 10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7)
       ts-dedent: 2.3.0
       unplugin: 2.3.11
     optionalDependencies:
@@ -35490,24 +35470,24 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react-dom'
 
-  '@storybook/addon-mcp@10.6.7(@storybook/addon-vitest@10.6.7(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(react@19.2.7)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7))(vitest@5.1.2))(storybook@10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7))(typescript@6.0.3)':
+  '@storybook/addon-mcp@10.6.7(@storybook/addon-vitest@10.6.7(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(react@19.2.7)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7))(vitest@5.1.2))(storybook@10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7))(typescript@6.0.3)':
     dependencies:
       '@tmcp/adapter-valibot': 0.1.7(tmcp@1.20.1(typescript@6.0.3))(valibot@1.4.1(typescript@6.0.3))
       '@tmcp/transport-http': 0.8.6(tmcp@1.20.1(typescript@6.0.3))
-      storybook: 10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7)
+      storybook: 10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7)
       tmcp: 1.20.1(typescript@6.0.3)
       valibot: 1.4.1(typescript@6.0.3)
     optionalDependencies:
-      '@storybook/addon-vitest': 10.6.7(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(react@19.2.7)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7))(vitest@5.1.2)
+      '@storybook/addon-vitest': 10.6.7(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(react@19.2.7)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7))(vitest@5.1.2)
     transitivePeerDependencies:
       - '@tmcp/auth'
       - typescript
 
-  '@storybook/addon-vitest@10.6.7(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(react@19.2.7)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7))(vitest@5.1.2)':
+  '@storybook/addon-vitest@10.6.7(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(react@19.2.7)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7))(vitest@5.1.2)':
     dependencies:
       '@storybook/global': 5.0.0
       '@storybook/icons': 2.2.0(react@19.2.7)
-      storybook: 10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7)
+      storybook: 10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7)
     optionalDependencies:
       '@vitest/browser': 5.1.2(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.0))(vitest@5.1.2)
       '@vitest/browser-playwright': 5.1.2(playwright@1.63.0)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.0))(vitest@5.1.2)
@@ -35515,9 +35495,9 @@ snapshots:
     transitivePeerDependencies:
       - react
 
-  '@storybook/builder-vite@10.6.7(storybook@10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7))(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.0))':
+  '@storybook/builder-vite@10.6.7(storybook@10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7))(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.0))':
     dependencies:
-      storybook: 10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7)
+      storybook: 10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7)
       ts-dedent: 2.3.0
       vite: 8.3.8(@types/node@24.13.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.0)
 
@@ -35527,28 +35507,28 @@ snapshots:
     dependencies:
       react: 19.2.7
 
-  '@storybook/react-dom-shim@10.6.7(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7))':
+  '@storybook/react-dom-shim@10.6.7(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7))':
     dependencies:
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)
-      storybook: 10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7)
+      storybook: 10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7)
     optionalDependencies:
       '@types/react': 19.2.17
       '@types/react-dom': 19.2.3(@types/react@19.2.17)
 
-  '@storybook/react-vite@10.6.7(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rollup@4.62.2)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7))(typescript@6.0.3)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.0))':
+  '@storybook/react-vite@10.6.7(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rollup@4.62.2)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7))(typescript@6.0.3)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.0))':
     dependencies:
       '@joshwooding/vite-plugin-react-docgen-typescript': 0.7.0(typescript@6.0.3)(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.0))
       '@rollup/pluginutils': 5.5.1(rollup@4.62.2)
-      '@storybook/builder-vite': 10.6.7(storybook@10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7))(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.0))
-      '@storybook/react': 10.6.7(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7))(typescript@6.0.3)
+      '@storybook/builder-vite': 10.6.7(storybook@10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7))(vite@8.3.8(@types/node@24.13.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.0))
+      '@storybook/react': 10.6.7(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7))(typescript@6.0.3)
       empathic: 2.1.0
       magic-string: 1.4.3
       react: 19.2.7
       react-docgen: 8.0.4
       react-dom: 19.2.7(react@19.2.7)
       resolve: 1.22.12
-      storybook: 10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7)
+      storybook: 10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7)
       tsconfig-paths: 4.2.0
       vite: 8.3.8(@types/node@24.13.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.0)
     optionalDependencies:
@@ -35559,15 +35539,15 @@ snapshots:
       - rollup
       - supports-color
 
-  '@storybook/react@10.6.7(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7))(typescript@6.0.3)':
+  '@storybook/react@10.6.7(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7))(typescript@6.0.3)':
     dependencies:
       '@storybook/global': 5.0.0
-      '@storybook/react-dom-shim': 10.6.7(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7))
+      '@storybook/react-dom-shim': 10.6.7(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(storybook@10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7))
       react: 19.2.7
       react-docgen: 8.0.4
       react-docgen-typescript: 2.4.0(typescript@6.0.3)
       react-dom: 19.2.7(react@19.2.7)
-      storybook: 10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7)
+      storybook: 10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7)
     optionalDependencies:
       '@types/react': 19.2.17
       '@types/react-dom': 19.2.3(@types/react@19.2.17)
@@ -36407,24 +36387,24 @@ snapshots:
 
   '@types/babel__core@7.20.5':
     dependencies:
-      '@babel/parser': 7.29.7
-      '@babel/types': 7.29.7
+      '@babel/parser': 7.29.21
+      '@babel/types': 7.29.20
       '@types/babel__generator': 7.27.0
       '@types/babel__template': 7.4.4
       '@types/babel__traverse': 7.28.0
 
   '@types/babel__generator@7.27.0':
     dependencies:
-      '@babel/types': 7.29.7
+      '@babel/types': 7.29.20
 
   '@types/babel__template@7.4.4':
     dependencies:
-      '@babel/parser': 7.29.7
-      '@babel/types': 7.29.7
+      '@babel/parser': 7.29.21
+      '@babel/types': 7.29.20
 
   '@types/babel__traverse@7.28.0':
     dependencies:
-      '@babel/types': 7.29.7
+      '@babel/types': 7.29.20
 
   '@types/better-sqlite3@7.6.13':
     dependencies:
@@ -37872,7 +37852,7 @@ snapshots:
 
   '@vue/compiler-core@3.5.46':
     dependencies:
-      '@babel/parser': 7.29.15
+      '@babel/parser': 7.29.21
       '@vue/shared': 3.5.46
       entities: 7.0.1
       estree-walker: 2.0.2
@@ -38252,7 +38232,7 @@ snapshots:
       '@babel/core': 7.29.7
       '@babel/helper-module-imports': 7.18.6
       '@babel/plugin-syntax-jsx': 7.29.7(@babel/core@7.29.7)
-      '@babel/types': 7.29.7
+      '@babel/types': 7.29.20
       html-entities: 2.3.3
       parse5: 7.3.0
 
@@ -38289,7 +38269,7 @@ snapshots:
 
   babel-plugin-react-compiler@1.0.0:
     dependencies:
-      '@babel/types': 7.29.7
+      '@babel/types': 7.29.20
 
   babel-plugin-react-native-web@0.21.4: {}
 
@@ -40316,7 +40296,7 @@ snapshots:
 
   expo-modules-cli@0.3.2:
     dependencies:
-      '@babel/parser': 7.29.7
+      '@babel/parser': 7.29.21
       arg: 5.0.2
 
   expo-modules-core@58.0.26(react-native-worklets@0.13.0(@babel/core@7.29.7)(@react-native/metro-config@0.86.0(@babel/core@7.29.7))(react-native@0.88.0(@babel/core@7.29.7)(@react-native/metro-config@0.86.0(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.7))(react@19.2.7))(react-native@0.88.0(@babel/core@7.29.7)(@react-native/metro-config@0.86.0(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.7))(react@19.2.7):
@@ -42277,8 +42257,8 @@ snapshots:
 
   magicast@0.5.5:
     dependencies:
-      '@babel/parser': 7.29.15
-      '@babel/types': 7.29.15
+      '@babel/parser': 7.29.21
+      '@babel/types': 7.29.20
       source-map-js: 1.2.4
 
   makeerror@1.0.12:
@@ -42709,7 +42689,7 @@ snapshots:
   metro-source-map@0.87.1:
     dependencies:
       '@babel/traverse': 7.29.20
-      '@babel/types': 7.29.7
+      '@babel/types': 7.29.20
       flow-enums-runtime: 0.0.6
       invariant: 2.2.4
       metro-symbolicate: 0.87.1
@@ -42756,8 +42736,8 @@ snapshots:
   metro-transform-plugins@0.87.1:
     dependencies:
       '@babel/core': 7.29.7
-      '@babel/generator': 7.29.7
-      '@babel/template': 7.29.7
+      '@babel/generator': 7.29.21
+      '@babel/template': 7.29.17
       '@babel/traverse': 7.29.20
       flow-enums-runtime: 0.0.6
       nullthrows: 1.1.1
@@ -42787,9 +42767,9 @@ snapshots:
   metro-transform-worker@0.87.1:
     dependencies:
       '@babel/core': 7.29.7
-      '@babel/generator': 7.29.7
-      '@babel/parser': 7.29.7
-      '@babel/types': 7.29.7
+      '@babel/generator': 7.29.21
+      '@babel/parser': 7.29.21
+      '@babel/types': 7.29.20
       flow-enums-runtime: 0.0.6
       metro: 0.87.1
       metro-babel-transformer: 0.87.1
@@ -42851,13 +42831,13 @@ snapshots:
 
   metro@0.87.1:
     dependencies:
-      '@babel/code-frame': 7.29.7
+      '@babel/code-frame': 7.29.20
       '@babel/core': 7.29.7
-      '@babel/generator': 7.29.7
-      '@babel/parser': 7.29.7
-      '@babel/template': 7.29.7
+      '@babel/generator': 7.29.21
+      '@babel/parser': 7.29.21
+      '@babel/template': 7.29.17
       '@babel/traverse': 7.29.20
-      '@babel/types': 7.29.7
+      '@babel/types': 7.29.20
       accepts: 2.0.0
       connect: 3.7.0
       debug: 4.4.3
@@ -43487,7 +43467,7 @@ snapshots:
 
   noxcturnal@0.1.9:
     dependencies:
-      '@babel/code-frame': 7.29.7
+      '@babel/code-frame': 7.29.20
       '@oxc-project/types': 0.154.0
     optionalDependencies:
       '@noxcturnal/noxcturnal-darwin-arm64': 0.1.9
@@ -44154,11 +44134,9 @@ snapshots:
 
   prettier@2.8.8: {}
 
-  prettier@3.8.3: {}
+  prettier@3.10.3: {}
 
   prettier@3.9.4: {}
-
-  prettier@3.9.6: {}
 
   pretty-format@27.5.1:
     dependencies:
@@ -44512,7 +44490,7 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.7
       '@babel/traverse': 7.29.20
-      '@babel/types': 7.29.7
+      '@babel/types': 7.29.20
       '@types/babel__core': 7.20.5
       '@types/babel__traverse': 7.28.0
       '@types/doctrine': 0.0.9
@@ -45867,9 +45845,9 @@ snapshots:
 
   solid-refresh@0.6.3(solid-js@1.9.13):
     dependencies:
-      '@babel/generator': 7.29.7
+      '@babel/generator': 7.29.21
       '@babel/helper-module-imports': 7.29.7
-      '@babel/types': 7.29.7
+      '@babel/types': 7.29.20
       solid-js: 1.9.13
     transitivePeerDependencies:
       - supports-color
@@ -45961,7 +45939,7 @@ snapshots:
 
   stdin-discarder@0.2.2: {}
 
-  storybook@10.6.7(@types/react@19.2.17)(prettier@3.9.6)(react@19.2.7):
+  storybook@10.6.7(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.7):
     dependencies:
       '@storybook/global': 5.0.0
       '@storybook/icons': 2.2.0(react@19.2.7)
@@ -45982,7 +45960,7 @@ snapshots:
       ws: 8.22.0
     optionalDependencies:
       '@types/react': 19.2.17
-      prettier: 3.9.6
+      prettier: 3.10.3
     transitivePeerDependencies:
       - bufferutil
       - react
