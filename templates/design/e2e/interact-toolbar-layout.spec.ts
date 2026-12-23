@@ -333,7 +333,17 @@ test("Interact keeps the fitted preview reachable with Ask Agent open", async ({
 }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await app.open(await app.seed(FIXTURE_HTML));
-  await enterInteractOnceSettled(page);
+  await page.waitForURL(/editorView=overview/);
+  const screenId = await page
+    .locator("[data-screen-shell]")
+    .getAttribute("data-frame-id");
+  if (!screenId) throw new Error("Interact screen is missing");
+  const interactUrl = new URL(page.url());
+  interactUrl.searchParams.set("editorView", "single");
+  interactUrl.searchParams.set("screen", screenId);
+  interactUrl.searchParams.set("mode", "interact");
+  await page.goto(interactUrl.toString());
+  await expect(page.locator("iframe[data-design-preview-iframe]")).toBeVisible();
 
   await page
     .locator(
@@ -346,32 +356,30 @@ test("Interact keeps the fitted preview reachable with Ask Agent open", async ({
   const scrollState = () =>
     page.evaluate(() => {
       const frame = document.querySelector<HTMLElement>(
-        '[data-screen-interact-mode="true"] iframe[data-design-preview-iframe]',
+        "iframe[data-design-preview-iframe]",
       );
-      let canvas: HTMLElement | null = frame;
-      while (canvas) {
-        const overflowY = getComputedStyle(canvas).overflowY;
-        if (
-          (overflowY === "auto" || overflowY === "scroll") &&
-          canvas.scrollHeight > canvas.clientHeight
-        ) {
-          break;
-        }
-        canvas = canvas.parentElement;
-      }
+      const canvas = document.querySelector<HTMLElement>(
+        '[data-hotkeys-scope="canvas"]',
+      );
       const dock = document.querySelector<HTMLElement>(
         "[data-design-bottom-toolbar-dock]",
       );
       if (!frame || !canvas || !dock) return null;
+      const overflowY = getComputedStyle(canvas).overflowY;
       return {
         frameBottom: frame.getBoundingClientRect().bottom,
         canvasRect: canvas.getBoundingClientRect().toJSON(),
         canvasScrollTop: canvas.scrollTop,
+        canvasCanScroll:
+          (overflowY === "auto" || overflowY === "scroll") &&
+          canvas.scrollHeight > canvas.clientHeight,
         dockTop: dock.getBoundingClientRect().top,
       };
     });
 
-  await expect.poll(scrollState).not.toBeNull();
+  await expect
+    .poll(async () => (await scrollState())?.canvasCanScroll ?? false)
+    .toBe(true);
   const clipped = await scrollState();
   if (!clipped) throw new Error("Interact preview or dock is missing");
   expect(clipped.frameBottom).toBeGreaterThan(clipped.dockTop);
