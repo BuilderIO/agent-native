@@ -9515,8 +9515,11 @@ describe("AgentKitAssistantChat host behavior", () => {
     };
     const OWN_CARD = {};
     const HOST_CARD = { setupCardOwner: "host", showMissingApiKeySetup: false };
-    const setupCard = () =>
-      container.querySelector('[data-testid="builder-setup-card"]');
+    // The refused prompt keeps its own card in the transcript, to resend it.
+    const composerSetupCards = () =>
+      chatMocks.setupCardPropsHistory.filter(
+        (card: { attached?: boolean }) => card.attached,
+      );
 
     async function sendAwaitingAnswer(overrides: object) {
       chatMocks.readiness = { ...UNREADABLE };
@@ -9568,7 +9571,7 @@ describe("AgentKitAssistantChat host behavior", () => {
         await send.rerender();
         await send.refuse();
 
-        expect(setupCard()).toBeNull();
+        expect(composerSetupCards()).toEqual([]);
         expect(chatMocks.rememberSetupRefusal).not.toHaveBeenCalled();
       },
     );
@@ -9578,7 +9581,7 @@ describe("AgentKitAssistantChat host behavior", () => {
       chatMocks.readinessSession += 1;
       await send.refuse();
 
-      expect(setupCard()).toBeNull();
+      expect(composerSetupCards()).toEqual([]);
       expect(chatMocks.rememberSetupRefusal).not.toHaveBeenCalled();
     });
 
@@ -9590,13 +9593,14 @@ describe("AgentKitAssistantChat host behavior", () => {
       async (_name, overrides) => {
         const send = await sendAwaitingAnswer(overrides);
         await send.refuse();
-        expect(setupCard()).not.toBeNull();
+        expect(composerSetupCards()).not.toEqual([]);
         expect(chatMocks.rememberSetupRefusal).toHaveBeenCalledOnce();
 
         chatMocks.readinessSession += 1;
+        chatMocks.setupCardPropsHistory = [];
         await send.rerender();
 
-        expect(setupCard()).toBeNull();
+        expect(composerSetupCards()).toEqual([]);
       },
     );
   });
