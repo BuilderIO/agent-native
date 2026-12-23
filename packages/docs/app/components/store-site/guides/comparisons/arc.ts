@@ -82,13 +82,13 @@ export const arc: GuideData = {
       {
         id: "links-that-open-in-the-right-space",
         name: "Links that open in the right space",
-        values: ["verified", "verified", "missing"],
+        values: ["verified", "verified", "unknown"],
         sources: [
           "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
           "https://zen-browser.app/release-notes/",
           "",
         ],
-        note: "",
+        note: "We couldn’t confirm whether Brave can do this.",
       },
       {
         id: "change-how-a-site-looks",
@@ -227,19 +227,19 @@ export const arc: GuideData = {
   questions: [
     [
       "What should I do before I delete Arc?",
-      "**Your tabs are still on your computer.** The maker has closed every account and says it deletes personal data within 30 days, but what Arc saved on your device stays there.\n\n1. Leave Arc installed.\n\n2. Import into your new browser, and check that every space arrived. If you kept separate Arc profiles, choose “All profiles” when Zen asks.\n\n3. Open Arc once. You’ll see a signed-out screen that can still export your tabs as a list of links. Save it somewhere safe.\n\n4. Then remove Arc.\n\n**Anything that lived only in your Arc account may already be out of reach.** If your work was in Easels, look for copies you shared or saved elsewhere, because the list of links may not include them.",
+      "**Keep Arc installed while you move.** The maker has closed every account and says it deletes personal data within 30 days, but what Arc saved on your device stays there.\n\n1. Import into your new browser, and check that every space arrived. If you kept separate Arc profiles, choose “All profiles” when Zen asks.\n\n2. Open Arc once. You’ll see a signed-out screen that can still export your tabs as a list of links. Save it somewhere safe.\n\n3. Check your tabs and sign-ins before you decide whether to remove Arc.\n\n**Anything that lived only in your Arc account may already be out of reach.** If your work was in Easels, look for copies you shared or saved elsewhere, because the list of links may not include them.",
       "The Browser Company’s notice",
       "https://arc.net/",
     ],
     [
       "Will my spaces really come across?",
-      "To Zen, yes, as long as Arc is still installed. By its release notes and source, spaces, pinned tabs, folders and renamed tabs all come over. We couldn’t try it, because Arc had already closed. **Tabs you hadn’t pinned stay behind**, so pick those up from the list of links. Only very deep folders, more than five levels down, get flattened. Favorites become Essentials, Zen’s row of sites that stay at the top. If work and home had separate sign-ins, open one site in each before you rely on them.\n\nWe didn’t find a way to import from Arc in Brave. Use the list of links from Arc’s signed-out screen, open what you still need and put each project in its own tab group. Set aside some time. It’s a fair moment to let old tabs go.\n\nPasswords don’t appear in that list of links. If yours were saved in Arc, see whether your new browser’s import offers them before you remove it. Dia’s import does.",
+      "Zen says it can import them from an installed copy of Arc. By its release notes and source, spaces, pinned tabs, folders and renamed tabs all come over. We couldn’t try it, because Arc had already closed. **Tabs you hadn’t pinned stay behind**, so pick those up from the list of links. Only very deep folders, more than five levels down, get flattened. Favorites become Essentials, Zen’s row of sites that stay at the top. If work and home had separate sign-ins, open one site in each before you rely on them.\n\nWe didn’t find a way to import from Arc in Brave. Use the list of links from Arc’s signed-out screen, open what you still need and put each project in its own tab group. Set aside some time. It’s a fair moment to let old tabs go.\n\nPasswords don’t appear in that list of links. If yours were saved in Arc, see whether your new browser’s import offers them before you remove it. Dia’s import does.",
       "Zen’s release notes",
       "https://zen-browser.app/release-notes/",
     ],
     [
       "What about Dia?",
-      "Dia is the browser Arc’s maker built to replace it. It imports the most: passwords, history, spaces, folders, pinned tabs and extensions, on Mac and Windows. Your spaces become profiles there. It’s free without its AI features, and paid plans start at $10 a month. It isn’t open source, so it isn’t graded here. **Choose it if an easy move matters more to you than choosing a different maker.**",
+      "Dia is the browser Arc’s maker built to replace it. The Browser Company says Dia can import passwords, history, spaces, folders, pinned tabs and extensions, on Mac and Windows. Your spaces become profiles there. It’s free without its AI features, and paid plans start at $10 a month. It isn’t open source, so it isn’t graded here. **Choose Dia if you want to bring passwords and extensions over from Arc and prefer to stay with the same company.**",
       "Dia’s plans",
       "https://www.diabrowser.com/pricing",
     ],
@@ -269,13 +269,13 @@ export const arc: GuideData = {
     ],
     [
       "What replaces Boosts?",
-      "Zen has its own feature called Boosts for changing how a site looks. Your Arc ones don’t come across, so you’ll make them again.",
+      "Zen’s release notes describe its own feature called Boosts, for changing how a site looks. Expect to make yours again, because Boosts aren’t in the list of what Zen imports from Arc.",
       "Zen’s release notes",
       "https://zen-browser.app/release-notes/",
     ],
   ],
   takeaway:
-    "Choose Zen if spaces were the reason you used Arc. **It’s the one we’d try first.**\n\nChoose Brave if you depend on a Chrome extension, watch streaming services in your browser, or want the same browser on your phone.\n\nChoose Dia if you want the easiest import and don’t mind staying with the same company.",
+    "Choose Zen if spaces were the reason you used Arc. **It’s the one we’d try first.**\n\nChoose Brave if you depend on a Chrome extension, watch streaming services in your browser, or want the same browser on your phone.\n\nChoose Dia if you want to bring passwords and extensions over from Arc and prefer to stay with the same company.",
   method:
     "Last updated December 2026. Zen 1.27 and Brave 1.101 on a Mac, each with a new, empty profile. Everything about Arc’s closing comes from its maker’s site, read on the day it closed. We couldn’t use Arc or try importing into Zen, because Arc had already closed. What Zen imports comes from its release notes and source code. The list covers what Arc people ask for, so these grades differ from the ones on our Chrome page. Zen’s video answer is for Mac and Windows. Where Brave has a no, we found no such feature in its settings or release notes. The pages in the pictures are from NASA and the National Park Service.",
 };
