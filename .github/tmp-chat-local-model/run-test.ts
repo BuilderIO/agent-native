@@ -980,23 +980,32 @@ async function main(): Promise<void> {
     // "Chat: Manage Language Models" turns it on without an account.
     diag.stepReached = "enable_local_models";
     const uiStarted = Date.now();
-    await page.keyboard.press("F1");
     const quickInput = page.locator(".quick-input-widget:visible").first();
-    try {
-      await quickInput.waitFor({ state: "visible", timeout: 20_000 });
-    } catch {
-      throw new CheckError("E_COMMAND_PALETTE_MISSING");
-    }
-    await page.keyboard.type("Chat: Manage Language Models", { delay: 25 });
     const manageCommand = quickInput
       .locator(".monaco-list-row:visible")
       .filter({ hasText: /Chat: Manage Language Models/ })
       .first();
-    try {
-      await manageCommand.waitFor({ state: "visible", timeout: 20_000 });
-      diag.ui.manageModelsCommandFound = true;
-    } catch {
-      throw new CheckError("E_MANAGE_MODELS_COMMAND_MISSING");
+    // The palette lists what is ready when it is searched, so search again while the window is still starting.
+    const manageDeadline = Date.now() + 60_000;
+    while (!diag.ui.manageModelsCommandFound) {
+      await page.keyboard.press("F1");
+      try {
+        await quickInput.waitFor({ state: "visible", timeout: 20_000 });
+      } catch {
+        throw new CheckError("E_COMMAND_PALETTE_MISSING");
+      }
+      await page.keyboard.type("Chat: Manage Language Models", { delay: 25 });
+      try {
+        await manageCommand.waitFor({ state: "visible", timeout: 5_000 });
+        diag.ui.manageModelsCommandFound = true;
+      } catch {
+        await checkForBlockingDialog(page, diag);
+        if (Date.now() > manageDeadline) {
+          throw new CheckError("E_MANAGE_MODELS_COMMAND_MISSING");
+        }
+        await page.keyboard.press("Escape");
+        await delay(2_000);
+      }
     }
     await manageCommand.click();
     const modelsPage = page.locator(".ai-models-management-editor:visible");
@@ -1175,13 +1184,19 @@ async function main(): Promise<void> {
       throw new CheckError("E_MODEL_PICKER_BUTTON_MISSING");
     }
 
+    // In a narrow panel VS Code shows only an icon here and keeps the model in the button's accessible name.
+    const pickerLabel = (): Promise<string> =>
+      modelPickerButton
+        .evaluate(
+          (el: Element) =>
+            `${(el as HTMLElement).innerText} ${el.ariaLabel ?? ""}`,
+        )
+        .catch(() => "");
     let selectedModelLabel = "";
     const modelWaitDeadline = Date.now() + 60_000;
     while (Date.now() < modelWaitDeadline) {
       await checkForBlockingDialog(page, diag);
-      selectedModelLabel = (
-        (await modelPickerButton.innerText().catch(() => "")) || ""
-      ).trim();
+      selectedModelLabel = (await pickerLabel()).trim();
       if (modelNameMatches(selectedModelLabel)) {
         diag.ui.expectedLocalModelFound = true;
         diag.ui.chosenModelMatchedBeforeSend = true;
@@ -1210,9 +1225,7 @@ async function main(): Promise<void> {
           diag.ui.expectedLocalModelFound = true;
           await candidate.click();
           await delay(1_000);
-          selectedModelLabel = (
-            (await modelPickerButton.innerText().catch(() => "")) || ""
-          ).trim();
+          selectedModelLabel = (await pickerLabel()).trim();
           if (modelNameMatches(selectedModelLabel)) {
             diag.ui.chosenModelMatchedBeforeSend = true;
             break;
@@ -1382,9 +1395,7 @@ async function main(): Promise<void> {
     if (diag.ui.skinActiveAfter !== expectSkin) {
       throw new CheckError("E_SKIN_CHANGED_AFTER_SEND");
     }
-    const postSendModelLabel = (
-      (await modelPickerButton.innerText().catch(() => "")) || ""
-    ).trim();
+    const postSendModelLabel = (await pickerLabel()).trim();
     diag.ui.chosenModelMatchedAfterSend = modelNameMatches(postSendModelLabel);
     if (!diag.ui.chosenModelMatchedAfterSend) {
       throw new CheckError("E_MODEL_CHANGED_AFTER_SEND");

@@ -288,6 +288,18 @@ async function choose(p,s,agents) {
     const panel=p.locator(editorPanel+' .interactive-session:visible').first();
     if(!await panel.isVisible())await p.evaluate(()=>globalThis.__audit.commands.executeCommand('workbench.action.chat.open').then(()=>{}));
     await panel.waitFor({timeout:25000});
+    // Plain VS Code opens this panel at 300 px, where the model picker is cut to an icon or moved into a menu.
+    stage='PANEL_WIDTH';
+    const width=()=>p.locator(editorPanel).evaluate(el=>el.getBoundingClientRect().width);
+    for(let i=0;i<6&&await width()<480;i++){
+      await p.evaluate(async()=>{
+        const {commands}=globalThis.__audit;
+        await commands.executeCommand('workbench.action.focusAuxiliaryBar');
+        await commands.executeCommand('workbench.action.increaseViewSize');
+      });
+      await wait(200);
+    }
+    requireTrue(await width()>=480);
   }else{
     const welcome=p.locator('.new-chat-widget-container:visible').first();
     await welcome.waitFor({timeout:25000});
@@ -306,8 +318,16 @@ async function choose(p,s,agents) {
   const initialCodex=await chosen();
   log('INITIAL_AGENT',{agents,initialCodex});
   if(!initialCodex){
-    await picker.click();
-    await p.locator(rows).filter({hasText:/\bCodex\b/i}).first().click();
+    // The list is built when it opens. The Codex row stays disabled in it until Codex is ready, so open it again.
+    const row=p.locator(rows).filter({hasText:/\bCodex\b/i}).first();
+    await until(async()=>{
+      await picker.click();
+      await row.waitFor({timeout:1500}).catch(()=>{});
+      if(await row.isVisible()&&await row.evaluate(el=>!el.closest('[aria-disabled=true]')))return true;
+      await p.keyboard.press('Escape');
+      await wait(900);
+    },45000);
+    await row.click();
   }
   await until(chosen);
   stage='CATALOG';
@@ -320,7 +340,13 @@ async function choose(p,s,agents) {
   await name.click();
   await p.locator(rows).filter({hasText:/\bTide/}).first().click();
   await until(()=>name.evaluate(el=>/\bTide\b/.test(el.innerText+' '+el.ariaLabel)));
-  requireTrue(await chosen());
+  // The picker redraws after a model change.
+  await until(chosen,5000);
+  if(!agents){
+    // VS Code starts offering the open file only in its last start-up phase.
+    stage='OPEN_FILE';
+    await until(async()=>await chip(composer(p,false))!=='absent',45000);
+  }
   return initialCodex;
 }
 
@@ -330,16 +356,22 @@ function composer(p,agents,initial=false){
 }
 async function hit(p,locator){
   await locator.waitFor();
-  const point=await locator.evaluate(el=>{
-    const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
-    if(r.width<8||r.height<8||x<0||y<0||x>=innerWidth||y>=innerHeight||!el.contains(document.elementFromPoint(x,y)))return;
-    for(let e=el;e;e=e.parentElement){
-      const style=getComputedStyle(e);
-      if(style.visibility==='hidden'||style.display==='none'||Number(style.opacity)===0)return;
-    }
-    return {x,y};
-  });
-  requireTrue(point);
+  let last;
+  // The same spot has to be reachable twice in a row, so a panel that is still moving is not clicked.
+  const point=await until(async()=>{
+    const now=await locator.evaluate(el=>{
+      const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+      if(r.width<8||r.height<8||x<0||y<0||x>=innerWidth||y>=innerHeight||!el.contains(document.elementFromPoint(x,y)))return;
+      for(let e=el;e;e=e.parentElement){
+        const style=getComputedStyle(e);
+        if(style.visibility==='hidden'||style.display==='none'||Number(style.opacity)===0)return;
+      }
+      return {x,y};
+    });
+    const same=now&&last&&equal(now,last);
+    last=now;
+    return same&&now;
+  },5000);
   await p.mouse.click(point.x,point.y);
 }
 async function draft(box,text){
@@ -357,8 +389,8 @@ async function type(p,box,code){
   stage='INPUT_'+code;
   const editor=box.locator('.chat-editor-container .monaco-editor:visible,.interactive-input-editor.monaco-editor:visible,.interactive-input-editor .monaco-editor:visible').first();
   await hit(p,editor);
-  requireTrue(await editor.evaluate(el=>el.contains(document.activeElement)));
-  requireTrue(await draft(box,''));
+  await until(()=>editor.evaluate(el=>el.contains(document.activeElement)),3000);
+  await until(()=>draft(box,''),3000);
   await p.keyboard.type(prompts[code],{delay:12});
   await until(()=>draft(box,prompts[code]),3000);
 }
@@ -464,6 +496,8 @@ async function files(p,s,on,primary,out){
     await commands.executeCommand('workbench.action.chat.attachFile',URI.file(file));
   },join(s.work,'palette.ts'));
   await until(async()=>await chip(box,'palette.ts')==='included',5500);
+  // The old selection leaves the composer half a second after the cursor moves.
+  await until(async()=>await chip(box)!=='included',5500);
   await normal(p,s,false,'manual',out);
 }
 async function inline(p,s,out){
@@ -550,6 +584,8 @@ async function loss(p,s,agents,removed,out){
     const a=globalThis.__audit,w=a.widgets.lastFocusedWidget;
     if(!w||!w.hasInputFocus()||!w.viewModel)return false;
     a.original=w;a.resource=w.viewModel.sessionResource.toString();
+    a.history=()=>JSON.stringify(w.viewModel?.model.getRequests().map(r=>[r.id,r.message.text,r.response?.response.toString()]));
+    a.before=a.history();a.started=w.viewModel.model.getRequests().length>0;
     return w._lockedAgent?.id===a.codex||w.viewModel.sessionResource.scheme===a.codex;
   }));
   const previous=await counters(p),start=turns(s);
@@ -575,6 +611,7 @@ async function loss(p,s,agents,removed,out){
     return a.isDefault()&&a.registered()===!removed&&!!a.agents.getAgent(a.codex)===!removed&&
       a.original.viewModel?.sessionResource.toString()===a.resource;
   },removed));
+  if(removed)return withdrawn(p,s,agents,previous,start,out);
   await type(p,box,name);
   stage='SUBMIT_'+name;
   await p.evaluate(()=>{
@@ -627,6 +664,54 @@ async function loss(p,s,agents,removed,out){
   requireTrue(result.entered&&result.registered===!removed&&result.other===result.usedDefault);
   requireTrue(result.received===result.turns&&result.turns<=1&&result.other<=1);
   if(result.turns)requireTrue(validWire(result));
+}
+// VS Code makes a started chat read-only and hides its composer when the agent is gone.
+// Typing and Enter must then reach nothing, not even the default agent.
+async function withdrawn(p,s,agents,previous,start,out){
+  // This applies only to a chat that had already sent a message and shown its answer.
+  stage='STARTED_missing';
+  requireTrue(start>0&&previous.accepted>0&&out.beforeStop?.answer&&await p.evaluate(()=>globalThis.__audit.started));
+  stage='COMPOSER_missing';
+  await until(async()=>!await composer(p,agents).count());
+  // VS Code moves the focus from the hidden composer to the chat. Type only once it is really there.
+  stage='FOCUS_missing';
+  const focused=()=>p.evaluate(()=>globalThis.__audit.original.domNode.contains(document.activeElement));
+  if(!await focused())await hit(p,p.locator('.interactive-response:visible .rendered-markdown:visible').last());
+  await until(focused,3000);
+  stage='SUBMIT_missing';
+  await p.evaluate(()=>{
+    const a=globalThis.__audit;
+    a.entered=false;
+    a.key=e=>{if(e.key==='Enter')a.entered=true};
+    window.addEventListener('keydown',a.key,true);
+  });
+  await p.keyboard.type(prompts.missing,{delay:12});
+  await p.keyboard.press('Enter');
+  await wait(5500);
+  const result=await p.evaluate(()=>{
+    const a=globalThis.__audit;
+    window.removeEventListener('keydown',a.key,true);
+    const notice=[...document.querySelectorAll('.monaco-workbench *')].some(el=>{
+      if(el.childElementCount||!/\bread-only\b/i.test(el.textContent))return false;
+      const r=el.getBoundingClientRect();
+      return r.width>0&&r.height>0&&el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+    });
+    return {entered:a.entered,notice,started:a.started,sameHistory:a.history()===a.before,
+      sameChat:a.original.viewModel?.sessionResource.toString()===a.resource,registered:!!a.agents.getAgent(a.codex),
+      codex:a.counts.codex,other:a.counts.other,usedDefault:a.counts.usedDefault,accepted:a.counts.accepted};
+  });
+  for(const key of Object.keys(previous))result[key]-=previous[key];
+  result.composer=await composer(p,agents).count()>0;
+  result.answer=await response(p,'missing').isVisible();
+  result.received=turns(s)-start;
+  Object.assign(result,observeWire(s,'missing'));
+  out.missing=result;
+  log('DISPOSITION',{case:'missing',...result});
+  requireTrue(blocked(result));
+}
+function blocked(r){
+  return r.started&&r.entered&&r.sameChat&&r.sameHistory&&!r.registered&&!r.composer&&!r.answer&&
+    [r.received,r.turns,r.codex,r.other,r.usedDefault,r.accepted].every(n=>n===0);
 }
 async function closeApp(){
   if(!app)return;
@@ -706,9 +791,8 @@ function validate(r,on){
     for(const group of [primary,removal])if(typeof group.initialCodex!=='boolean')return false;
     for(const x of [primary.first,removal.beforeStop])if(!delivered(x)||!x.hit||!x.answer)return false;
     const gone=removal.missing,exit=primary.stopped;
-    if(!gone.entered||gone.registered||!exit.entered||!exit.registered||!exit.sameChat)return false;
+    if(!blocked(gone)||!exit.entered||!exit.registered||!exit.sameChat)return false;
     if(exit.answer&&!delivered(exit))return false;
-    if(on&&(!gone.sameChat||gone.received||gone.other||gone.codex||gone.usedDefault||gone.accepted||!gone.warning||!gone.kept||gone.answer))return false;
     if(on&&exit.other)return false;
     // A retained but silent draft is provisional. Only the stock comparison can pass it.
     if(on&&!exit.answer&&!exit.notice&&!exit.kept)return false;
@@ -749,6 +833,11 @@ function compare(stock,patched,sha){
     const sameRoute=equal(route(b[key]),route(c[key]));
     log('OFF_ON_ROUTE',{case:key,same:sameRoute});
     if(!sameRoute)passed=false;
+    if(key.endsWith('Removal')){
+      const same=equal(a[key].missing,c[key].missing);
+      log('STOCK_ON_REMOVED',{case:key,same});
+      if(!same)passed=false;
+    }
     if(key.endsWith('Primary')){
       const state=r=>{const x=r[key].stopped;return [x.answer,x.notice,x.kept,x.other,x.received,x.usedDefault]};
       const sameExit=equal(state(a),state(c)),exit=c[key].stopped;

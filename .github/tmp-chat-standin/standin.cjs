@@ -24,7 +24,7 @@ const answer = code => code === 'inline' ? '<replacement>\nexport const seashell
 const unanswered = [
   'account/login/start','account/logout','config/batchWrite','config/mcpServer/reload','mcpServer/resource/read',
   'mcpServer/tool/call','thread/approveGuardianDeniedAction','thread/archive','thread/compact/start','thread/fork',
-  'thread/revert','thread/settings/update','thread/turns/list','thread/unarchive','thread/unsubscribe',
+  'thread/revert','thread/settings/update','thread/turns/list','thread/unarchive',
   'turn/interrupt','turn/settings/update','turn/steer'
 ];
 module.exports = { models, prompts, answer };
@@ -128,6 +128,7 @@ createInterface({input:process.stdin}).on('line',line=>{
         approvalPolicy:'never',approvalsReviewer:'user',reasoningEffort:'medium',sandbox:{type:'readOnly',networkAccess:false},
         disabledPluginIds:[],instructionSources:[]});
     }
+    case 'thread/unsubscribe':return reply({status:'unsubscribed'});
     case 'thread/read':{
       const thread=load(p.threadId);return thread?reply({thread}):missing();
     }
