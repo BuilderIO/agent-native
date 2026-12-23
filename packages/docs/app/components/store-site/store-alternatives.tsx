@@ -17,6 +17,7 @@ import {
 } from "./guides";
 import { guideData, sharedEntry } from "./guides/comparisons";
 import { GuideStudies } from "./guides/studies";
+import type { Credit } from "./guides/types";
 import {
   alternatives,
   alternativesPath,
@@ -769,7 +770,7 @@ function ComparisonHero({
         width: reference.width,
         height: reference.height,
       },
-      alt: reference.caption,
+      alt: reference.alt ?? reference.caption,
     });
   }
   return <EditorWindows windows={windows} note={words?.heroNote} />;
@@ -782,7 +783,7 @@ export function guideScreens(
 ) {
   const captures = new Map<
     string,
-    { src: string; alt: string; caption: string }[]
+    { src: string; alt: string; caption: string; credit?: Credit }[]
   >();
   const { decision } = page;
   const primary = apps.at(0);
@@ -836,8 +837,9 @@ export function guideScreens(
     captures.set(publisher.app, [
       {
         src: publisher.src,
-        alt: publisher.caption,
+        alt: publisher.alt ?? publisher.caption,
         caption: publisher.caption,
+        ...(publisher.credit && { credit: publisher.credit }),
       },
     ]);
   const trials = [

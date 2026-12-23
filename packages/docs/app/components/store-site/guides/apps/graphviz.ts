@@ -182,9 +182,9 @@ export const graphviz: AppGuide = {
         },
       ],
       credit: [
-        "Sources: ",
+        "OmniGraffle: ",
         {
-          text: "OmniGraffle image courtesy of the Omni Group",
+          text: "Image courtesy of the Omni Group",
           href: "https://www.omnigroup.com/omnigraffle",
         },
         ".",
@@ -213,12 +213,12 @@ export const graphviz: AppGuide = {
         },
       ],
       credit: [
-        "Sources: ",
+        "OmniGraffle: ",
         {
-          text: "OmniGraffle image courtesy of the Omni Group",
+          text: "Image courtesy of the Omni Group",
           href: "https://www.omnigroup.com/omnigraffle",
         },
-        ", ",
+        ". Source: ",
         {
           text: "How to pin a position in Graphviz",
           href: "https://graphviz.org/docs/attrs/pin/",
