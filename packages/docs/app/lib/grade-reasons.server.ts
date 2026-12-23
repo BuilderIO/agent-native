@@ -273,6 +273,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "alternatives/audition": {
     "Adobe Audition": {
+      Performance: {
+        sentence:
+          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        status: "Not tested",
+      },
       Compatibility: {
         sentence:
           "We haven’t tested yet whether Audition’s own WAV files keep their edits when it opens them again.",
@@ -290,9 +295,9 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     SoundCraft: {
-      Compatibility: {
+      Performance: {
         sentence:
-          "We haven’t finished testing whether recordings edited in SoundCraft open correctly in Audition.",
+          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
         status: "Not tested",
       },
       Development: {
@@ -304,6 +309,13 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
         sentence:
           "We verified fewer than 40 firsthand opinions about the SoundCraft audio editor, so we haven’t graded user feedback.",
         status: "Too few reports",
+      },
+    },
+    Audacity: {
+      Performance: {
+        sentence:
+          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        status: "Not tested",
       },
     },
   },
@@ -2134,6 +2146,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/audacity": {
     "Adobe Audition": {
+      Performance: {
+        sentence:
+          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        status: "Not tested",
+      },
       Compatibility: {
         sentence:
           "We haven’t tested yet whether Audition’s own WAV files keep their edits when it opens them again.",
@@ -2148,6 +2165,13 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Adobe Audition.",
         status: "Too few reports",
+      },
+    },
+    Audacity: {
+      Performance: {
+        sentence:
+          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        status: "Not tested",
       },
     },
   },
@@ -3514,6 +3538,11 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
   },
   "reviews/soundcraft": {
     "Adobe Audition": {
+      Performance: {
+        sentence:
+          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        status: "Not tested",
+      },
       Compatibility: {
         sentence:
           "We haven’t tested yet whether Audition’s own WAV files keep their edits when it opens them again.",
@@ -3531,9 +3560,9 @@ export const gradeReasons: Record<string, Record<string, GradeReasons>> = {
       },
     },
     SoundCraft: {
-      Compatibility: {
+      Performance: {
         sentence:
-          "We haven’t finished testing whether recordings edited in SoundCraft open correctly in Audition.",
+          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
         status: "Not tested",
       },
       Development: {

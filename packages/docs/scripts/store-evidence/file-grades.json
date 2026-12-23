@@ -3,10 +3,12 @@
     "label": "Edited recordings that opened correctly in Audition",
     "total": 20,
     "passed": {
-      "Audacity": 20
+      "Audacity": 20,
+      "SoundCraft": 20
     },
     "notes": {
-      "Audacity": "Audacity’s copies had very faint noise added outside the part we edited, too small to see in Audition’s normal view."
+      "Audacity": "Audacity’s copies had very faint noise added outside the part we edited, too small to see in Audition’s normal view.",
+      "SoundCraft": "SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger."
     }
   },
   "excel": {

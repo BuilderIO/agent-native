@@ -38,7 +38,7 @@ export const soundcraft: AppGuide = {
     "SoundCraft mixes better than it repairs. **It has a de-esser and a noise gate, but nothing that learns a fan or a hum and takes it out.** The Store version can’t record from a microphone either, so do your recording and cleanup somewhere else.",
   compatibility: {
     heading: "Can I bring in my Audition sessions?",
-    body: "**Keep your Audition session for future edits.** To move the audio, export each track as a WAV from the same starting point and check the timing in SoundCraft. We haven’t tested that transfer. SoundCraft opens MP3 and saves WAV, AIFF or FLAC, so you’ll need another app for the final MP3.",
+    body: "**Keep your Audition session for future edits.** To move the audio, export each track as a WAV from the same starting point and check the timing in SoundCraft. We haven’t tested that transfer. SoundCraft opens MP3 and saves WAV, AIFF or FLAC, so you’ll need another app for the final MP3.\n\nIn the other direction, **all 20 short mono WAV recordings we edited in SoundCraft opened in Audition with the edits intact.** SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger.",
     evidence: {
       label: "See which files SoundCraft opens and saves",
       href: "https://github.com/storytold/soundcraft/blob/main/docs/file-format-parity.md",
@@ -49,6 +49,9 @@ export const soundcraft: AppGuide = {
   method: [
     [
       "On a Mac we mixed six clips of one narrator’s voice with three pieces of music. We made the separate voice and music files with SoundCraft’s command-line tool. On Linux, we tried Bounce Mix on 20 mono field recordings.",
+    ],
+    [
+      "In SoundCraft’s web edition (0.21.0), we made one second of each of 20 short mono recordings 3 dB quieter. We used Export Clips as Files and opened the WAV copies in Audition. We didn’t judge the sound by ear.",
     ],
   ],
   original: "audition",

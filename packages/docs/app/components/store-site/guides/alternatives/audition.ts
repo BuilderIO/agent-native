@@ -223,7 +223,7 @@ export const auditionAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Can I keep working on my Audition sessions?",
-    body: "**Keep the Audition session if you need editable cuts, fades or effects.** For Audacity or SoundCraft, export a WAV for each track from the same starting point and place them all at the start of the new project. Check the timing against a reference mix. We haven’t tried this transfer from Audition.\n\nIn the other direction, **all 20 short mono WAV recordings we edited in Audacity opened in Audition with the edits intact.** Audacity’s copies had very faint noise added outside the part we edited, too small to see in Audition’s normal view.",
+    body: "**Keep the Audition session if you need editable cuts, fades or effects.** For Audacity or SoundCraft, export a WAV for each track from the same starting point and place them all at the start of the new project. Check the timing against a reference mix. We haven’t tried this transfer from Audition.\n\nIn the other direction, **all 20 short mono WAV recordings we edited in Audacity and all 20 we edited in SoundCraft opened in Audition with the edits intact.** Audacity’s copies had very faint noise added outside the part we edited, too small to see in Audition’s normal view. SoundCraft’s copies didn’t have it. SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger.",
     evidence: {
       label: "Exporting from Audition",
       href: "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html",
