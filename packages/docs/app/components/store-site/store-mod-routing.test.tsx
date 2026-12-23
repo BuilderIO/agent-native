@@ -41,7 +41,7 @@ function cardFor(id: string) {
   if (!card) throw new Error("Missing mod card " + id);
   return card.pictures
     ? site + "/store-preview/social/" + card.key + ".jpg?v=test"
-    : agentNativeSocialImageUrl(card.title);
+    : agentNativeSocialImageUrl(card.title, card.subtitle);
 }
 const { hasModDetail, isModIndexable, modDetail } = eligibility;
 const published = mods.filter(hasModDetail);

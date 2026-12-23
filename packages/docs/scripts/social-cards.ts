@@ -45,6 +45,7 @@ export const textOnlyKeys = new Set([
   "apps/designcraft",
   "apps/drawdb",
   "apps/effectcraft",
+  "apps/excalidraw",
   "apps/ghostty",
   "apps/hyperframes",
   "apps/immich",
@@ -66,6 +67,7 @@ export const textOnlyKeys = new Set([
   "apps/soundcraft",
   "apps/squoosh",
   "apps/stackedit",
+  "apps/super-productivity",
   "apps/syncthing",
   "apps/univer",
   "apps/wordcraft",
@@ -118,6 +120,22 @@ export interface SocialCard {
   glow?: string;
 }
 
+// Open WebUI restricts rebranding and PostHog separately licenses enterprise features.
+const omitOpenSource = new Set([
+  ...withoutPublicSource,
+  "open-webui",
+  "posthog",
+]);
+
+function appSubtitle(id: string) {
+  const product = listingCopy(id)?.alternative;
+  return product
+    ? (omitOpenSource.has(id) ? "" : "Open source ") + product + " alternative"
+    : listingText(id, en.store).summary;
+}
+
+export const maxTextSubtitle = 60;
+
 export function* socialCards(publicDir: string): Generator<SocialCard> {
   for (const id of benchmarkApps) {
     if (textOnlyKeys.has("apps/" + id)) {
@@ -125,16 +143,11 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
     }
   }
   for (const app of storeApps) {
-    const product = listingCopy(app.id)?.alternative;
     yield {
       path: storeAppPage(app).path,
       key: "apps/" + app.id,
       title: app.name,
-      subtitle: product
-        ? (withoutPublicSource.has(app.id) ? "" : "Open source ") +
-          product +
-          " alternative"
-        : listingText(app.id, en.store).summary,
+      subtitle: appSubtitle(app.id),
       icon: appIcon(app),
       pictures: textOnlyKeys.has("apps/" + app.id) ? null : [picture(app.id)],
       glow: byApp[app.id]?.style["--night-c"],
@@ -166,7 +179,10 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
       path: review.path,
       key: "reviews/" + review.id,
       title,
-      subtitle,
+      subtitle:
+        listed && subtitle?.length > maxTextSubtitle
+          ? appSubtitle(listed.id)
+          : subtitle,
       icon: appIcon(app),
       pictures:
         textOnlyKeys.has("apps/" + review.id) ||
@@ -180,11 +196,11 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
     const candidates = guide
       ? [guide.cover, ...guide.apps]
       : alternatives.map((item) => item.cover);
-    const allowed = [...new Set(candidates)].filter(
-      (app) => !textOnlyKeys.has("apps/" + app.id),
-    );
+    const apps = [...new Set(candidates)];
+    const allowed = apps.filter((app) => !textOnlyKeys.has("apps/" + app.id));
     const cover = allowed[0];
-    const names = allowed.slice(0, 2).map((app) => app.name);
+    const featured = cover ? allowed : apps;
+    const names = featured.slice(0, 2).map((app) => app.name);
     const icon = guide && brandIcon(guide.slug);
     yield {
       path: guide?.path ?? alternativesPath,
@@ -194,7 +210,7 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
         "",
       ),
       subtitle:
-        allowed.length > 2
+        featured.length > 2
           ? names.join(", ") + " and more"
           : names.join(" and ") || undefined,
       icon: icon && existsSync(join(publicDir, icon)) ? icon : undefined,

@@ -11,6 +11,7 @@ import {
   benchmarkMeta,
 } from "./benchmark-pages";
 import { alternatives } from "./store-alternatives-data";
+import { mods } from "./store-mods-data";
 
 const site = "https://www.agent-native.com";
 
@@ -24,7 +25,7 @@ vi.mock("../../lib/social-card.server", async () => {
         ? "https://www.agent-native.com/store-preview/social/" +
           card.key +
           ".jpg?v=test"
-        : agentNativeSocialImageUrl(card.title),
+        : agentNativeSocialImageUrl(card.title, card.subtitle),
     ]),
   );
   return {
@@ -38,6 +39,26 @@ it("invalidates the URL when picture bytes change and rejects unbreakable titles
     cardVersion(card, [Buffer.from("second")]),
   );
   expect(() => fitText("W".repeat(40), 600)).toThrow("Cannot fit");
+});
+
+it("avoids blanket open source claims on cards for restricted or mixed licenses", () => {
+  const restricted = new Set(["mail", "calendar", "open-webui", "posthog"]);
+  const keys = new Set([
+    ...Array.from(restricted).flatMap((id) => ["apps/" + id, "reviews/" + id]),
+    ...mods
+      .filter((mod) => restricted.has(mod.app))
+      .map((mod) => "mods/" + mod.id),
+    ...alternatives
+      .filter((guide) =>
+        [guide.cover, ...guide.apps].some((app) => restricted.has(app.id)),
+      )
+      .map((guide) => guide.slug),
+  ]);
+  for (const card of socialCards("public")) {
+    if (!keys.has(card.key)) continue;
+    expect(card.subtitle, card.path).toBeTruthy();
+    expect(card.subtitle, card.path).not.toMatch(/open source/i);
+  }
 });
 
 it("shares the right large card without duplicating the root canonical or Open Graph tags", async () => {
@@ -80,7 +101,7 @@ it("shares the right large card without duplicating the root canonical or Open G
     if (!card) throw new Error("Missing card for " + pathname);
     const image = card.pictures
       ? site + "/store-preview/social/" + card.key + ".jpg?v=test"
-      : agentNativeSocialImageUrl(card.title);
+      : agentNativeSocialImageUrl(card.title, card.subtitle);
     const canonical = site + canonicalPathForPath(pathname);
     expect(canonical).toBe(site + pathname);
     expect(head).toContainEqual({

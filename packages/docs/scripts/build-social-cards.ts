@@ -11,7 +11,12 @@ import { fileURLToPath } from "node:url";
 import { agentNativeSocialImageUrl } from "../app/seo";
 import { buildAgentWebPages } from "../app/vite-sitemap-plugin";
 import { cardVersion, renderCard } from "./render-social-card";
-import { socialCardPaths, socialCards, textOnlyKeys } from "./social-cards";
+import {
+  maxTextSubtitle,
+  socialCardPaths,
+  socialCards,
+  textOnlyKeys,
+} from "./social-cards";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const publicDir = join(root, "public");
@@ -33,7 +38,15 @@ for (const key of textOnlyKeys) {
 for (const card of cards) {
   try {
     if (card.pictures === null) {
-      manifest[card.path] = agentNativeSocialImageUrl(card.title);
+      if (!card.subtitle?.trim() || card.subtitle.length > maxTextSubtitle) {
+        throw new Error(
+          `Expected a subtitle of 1–${maxTextSubtitle} characters for ${card.path}`,
+        );
+      }
+      manifest[card.path] = agentNativeSocialImageUrl(
+        card.title,
+        card.subtitle,
+      );
       if (card.path.startsWith("/apps/alternatives/"))
         retiredComparisons.push(card.key);
       console.log("Text card", card.path);

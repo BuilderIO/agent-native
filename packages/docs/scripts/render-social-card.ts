@@ -9,7 +9,7 @@ import { resolveOgFontFiles } from "../../core/src/server/og-fonts";
 import { Logo } from "../app/components/website-redesign/ds/logo";
 import type { SocialCard } from "./social-cards";
 
-const version = 1;
+const version = 2;
 const logo = renderToStaticMarkup(
   createElement(Logo, { width: 188, height: 22 }),
 ).replaceAll("currentColor", "#FAF9F5");
@@ -54,6 +54,7 @@ export function fitText(value: string, weight: 400 | 600) {
         if (measure(word, weight) > limit) return;
         const next = line ? line + " " + word : word;
         if (measure(next, weight) > limit) {
+          if (title && paragraphs.length > 1) return;
           lines.push(line);
           line = word;
         } else line = next;
