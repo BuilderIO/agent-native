@@ -123,16 +123,16 @@ export const superhuman: GuideData = {
       {
         id: "snippets",
         name: "Snippets for text you reuse",
-        values: ["verified", "partial"],
-        note: "In Agent-Native Mail, we could put saved text into a new message, but not into one that was already open.",
+        values: ["verified", "verified"],
+        note: "Agent-Native Mail put our saved text into a new message. To add it to a message that’s already open, search Settings for “Labs” and turn on Snippets, which is off at first. Then type ; in the message to pick one.",
         sources: ["https://superhuman.com/plans/mail", ""],
         tested: [1],
       },
       {
         id: "share",
         name: "Share a conversation and comment on it",
-        values: ["verified", "missing"],
-        note: "In Agent-Native Mail, we found no way to share a whole conversation. You can share a draft by link, but we found no place to comment on the page people see.",
+        values: ["verified", "partial"],
+        note: "In Agent-Native Mail, sharing is off at first. Search Settings for “Labs” and turn on Sharing. We saw a comment box on the shared page but didn’t post anything. You can share a draft without turning it on, but if it’s a reply, the link shows the whole conversation, including email addresses.",
         sources: ["https://superhuman.com/plans/mail", ""],
         tested: [1],
       },
@@ -224,7 +224,7 @@ export const superhuman: GuideData = {
     ],
   ],
   takeaway:
-    "**Try Agent-Native Mail if you use Gmail and mostly pay Superhuman for snoozing, keyboard shortcuts and split tabs.** Check that your tabs catch the right messages before you cancel. Keep Superhuman if you use Microsoft 365 mail, rely on its phone apps, share conversations with your team or want the replies its Business plan drafts for you.",
+    "**Try Agent-Native Mail if you use Gmail and mostly pay Superhuman for snoozing, keyboard shortcuts and split tabs.** Check that your tabs catch the right messages before you cancel. Keep Superhuman if you use Microsoft 365 mail, rely on its phone apps or want the replies its Business plan drafts for you.",
   method:
     "Superhuman’s answers come from its plans and help pages, and we haven’t used it. We used the web version of Agent-Native Mail on December 22, 2026, in one browser with one test account, and only sent messages to that same account. Its split tabs come from our published picture. Anything we couldn’t confirm is marked unknown, and too much is unknown to grade Agent-Native Mail’s features yet. We make Agent-Native Mail. Compatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.",
 };

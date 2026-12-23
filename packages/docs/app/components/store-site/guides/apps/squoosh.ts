@@ -66,6 +66,11 @@ export const squoosh: AppGuide = {
     "**Use Squoosh for the big photo at the top of a page, for pictures you'd rather not upload and for photos over the 5 MB limit on TinyPNG's free website.** Use TinyPNG for the pile of everyday ones, or when a website should shrink its own uploads. Squoosh works well today, but don't count on fixes: its main code last changed in August 2024.",
   feedback:
     "Squoosh’s user feedback comes from Bluesky, Hacker News, DEV Community, FC2 Blog, Daifuku Diary and note.com.",
+  method: [
+    [
+      "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Squoosh.",
+    ],
+  ],
   original: "tinypng",
   studies: {},
   stories: [

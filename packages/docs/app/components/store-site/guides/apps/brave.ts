@@ -74,6 +74,9 @@ export const brave: AppGuide = {
     [
       "Last updated December 2026. Brave 1.101 and Google Chrome 159 on a Mac, both with new, empty profiles. We used tab groups, vertical tabs, split view, Shields and Brave’s copy of uBlock Origin, and imported bookmarks from a Chrome profile made for the purpose. The number for National Geographic comes from four visits in each browser, and those for CNN and The Guardian from one. We didn’t try linking a phone. Answers about phones, sync and prices come from Brave’s own pages. The pages in the pictures are from NASA and the National Park Service. The photograph on Brave’s new tab is credited there to Queensland.",
     ],
+    [
+      "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.",
+    ],
   ],
   stories: [
     {

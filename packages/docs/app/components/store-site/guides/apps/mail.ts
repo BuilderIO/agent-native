@@ -21,7 +21,7 @@ export const mail: AppGuide = {
       "**The assistant can start a reply for you.** It finds the message, writes a draft and leaves the sending to you. It needs an AI account, which may cost money.",
     ],
     bad: [
-      "**You may miss a few things.** We found no way to share a whole conversation. You can share a draft by link. We could put saved text into a new message, but not into one that was already open.",
+      "**Some features are off and hard to find.** The button for sharing a conversation is hidden, and you can’t add saved text to a message that’s already open, until you turn on Sharing and Snippets under Labs. Labs isn’t in the Settings list, so search Settings for it.",
       "**It may not replace the Gmail app on your phone.** We haven’t confirmed a phone app, offline mail or several accounts in one list.",
       "**Disconnecting doesn’t delete what it stored.** Removing its access in your Google Account stops it reading your mail. The privacy policy says you have to ask to have anything already stored deleted.",
     ],
@@ -49,7 +49,7 @@ export const mail: AppGuide = {
   snag: "Agent-Native Mail is still an alpha. **Keep Gmail on your phone**, and look there first if a message seems to be missing.",
   comparison: "Features",
   tradeoff:
-    "**Both apps have labels, snoozing, sending later and keyboard shortcuts.** Gmail does more that we can confirm. It has filters, a reading pane, its own phone apps and offline mail in Chrome, though some of those need switching on. It also summarizes long conversations for free in some languages. Agent-Native Mail’s assistant summed up our short test conversation when we named it, but we haven’t tried a long one. It needs an AI account, which may cost money. A blank for Agent-Native Mail means we haven’t confirmed it. Gmail’s answers come from Google’s help pages.",
+    "**Both apps have labels, snoozing, sending later and keyboard shortcuts.** Gmail does more that we can confirm. It has filters, a reading pane, its own phone apps and offline mail in Chrome, though some of those need switching on. It also summarizes long conversations for free in some languages. Agent-Native Mail’s assistant summed up our short test conversation when we named it, but we haven’t tried a long one. It needs an AI account, which may cost money. A question mark for Agent-Native Mail means we haven’t confirmed it. Gmail’s answers come from Google’s help pages.",
   compatibility: {
     heading: "Does Agent-Native Mail work with Outlook or several accounts?",
     body: "Our listing names only Gmail, not Outlook, iCloud or Yahoo. **If you want those in the same list, Gmail’s phone app already does that.** On a computer, Gmail lets you switch from one Google account to another, and Thunderbird is a free app that can show them all in one inbox. Agent-Native Mail’s menu offers to add another account, but we haven’t tried it with two, so don’t switch for that reason alone.",
@@ -158,6 +158,9 @@ export const mail: AppGuide = {
     ],
     [
       "Compatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.",
+    ],
+    [
+      "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.",
     ],
   ],
 };
