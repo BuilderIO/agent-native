@@ -186,12 +186,14 @@ npx wrangler deploy --config .output/server/wrangler.json
 
 ## نشر التحديثات {#deploy-updates}
 
+الإعدادات محفوظة لدى موفّر الاستضافة، لذا يمكن بناء التطبيق محليًا من دونها، لكن ترحيل قاعدة البيانات ما زال يتطلب `DATABASE_URL`.
+
 لإصدار نسخة جديدة، شغّل أوامر الترحيل والبناء والنشر مرة أخرى من مجلد التطبيق:
 
 ```bash
 pnpm migrate:production
 
-NITRO_PRESET=cloudflare_module pnpm build
+AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=cloudflare_module pnpm build
 
 npx wrangler deploy --config .output/server/wrangler.json
 ```

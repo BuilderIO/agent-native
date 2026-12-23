@@ -149,12 +149,14 @@ npx wrangler deploy --config .output/server/wrangler.json
 
 ## 업데이트 배포하기 {#deploy-updates}
 
+설정이 호스팅 서비스에 이미 저장되어 있어 로컬 빌드에는 필요하지 않지만 마이그레이션에는 여전히 `DATABASE_URL`이 필요합니다.
+
 새 버전을 배포하려면 앱 폴더에서 마이그레이션, 빌드, 배포 명령을 다시 실행하세요.
 
 ```bash
 pnpm migrate:production
 
-NITRO_PRESET=cloudflare_module pnpm build
+AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=cloudflare_module pnpm build
 
 npx wrangler deploy --config .output/server/wrangler.json
 ```

@@ -206,12 +206,14 @@ npx @azure/static-web-apps-cli deploy .output/public --api-location .output/serv
 
 ## نشر التحديثات {#deploy-updates}
 
+الإعدادات محفوظة لدى موفّر الاستضافة، لذا يمكن بناء التطبيق محليًا من دونها، لكن ترحيل قاعدة البيانات ما زال يتطلب `DATABASE_URL`.
+
 لإصدار نسخة جديدة، شغّل عمليات الترحيل، وابنِ التطبيق مرة أخرى، ثم ارفعه:
 
 ```bash
 pnpm migrate:production
 
-NITRO_PRESET=azure-swa pnpm build
+AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=azure-swa pnpm build
 
 node -e "const fs = require('node:fs'); const file = 'staticwebapp.config.json'; const config = JSON.parse(fs.readFileSync(file, 'utf8')); config.platform = { ...config.platform, apiRuntime: 'node:22' }; fs.writeFileSync(file, JSON.stringify(config, null, 2));"
 

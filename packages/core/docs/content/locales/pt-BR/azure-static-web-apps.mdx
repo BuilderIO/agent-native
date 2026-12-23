@@ -216,12 +216,14 @@ Quando o comando termina, ele mostra o endereço do app, que termina em
 
 ## Implante atualizações {#deploy-updates}
 
+Como o provedor já salvou as configurações, o build local pode dispensá-las, mas a migração ainda precisa de `DATABASE_URL`.
+
 Para publicar uma nova versão, execute as migrações, faça o build novamente e envie o build:
 
 ```bash
 pnpm migrate:production
 
-NITRO_PRESET=azure-swa pnpm build
+AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=azure-swa pnpm build
 
 node -e "const fs = require('node:fs'); const file = 'staticwebapp.config.json'; const config = JSON.parse(fs.readFileSync(file, 'utf8')); config.platform = { ...config.platform, apiRuntime: 'node:22' }; fs.writeFileSync(file, JSON.stringify(config, null, 2));"
 

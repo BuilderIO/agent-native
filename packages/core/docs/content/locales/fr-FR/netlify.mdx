@@ -228,13 +228,15 @@ l'application. Ouvrez-la et créez le premier compte.
 
 ## Déployer les mises à jour {#deploy-updates}
 
+Les paramètres étant déjà enregistrés chez l’hébergeur, le build local peut s’en passer, mais la migration nécessite toujours `DATABASE_URL`.
+
 Pour publier une nouvelle version, exécutez de nouveau les commandes de
 migration, de build et de déploiement depuis le dossier de l'application :
 
 ```bash
 pnpm migrate:production
 
-NITRO_PRESET=netlify pnpm build
+AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=netlify pnpm build
 
 npx netlify deploy --prod --no-build --dir=dist --functions=.netlify/functions-internal
 ```
@@ -322,7 +324,7 @@ export AGENT_NATIVE_ENABLE_KEEP_WARM=1
 
 export AGENT_NATIVE_KEEP_WARM_SCHEDULE='*/5 * * * *'
 
-NITRO_PRESET=netlify pnpm build
+AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=netlify pnpm build
 ```
 
 Déployez ensuite comme d'habitude.

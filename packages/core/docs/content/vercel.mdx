@@ -187,13 +187,16 @@ create the first account.
 
 ## Deploy updates
 
+The host already has the settings, so the build can skip them, but the
+migration still needs `DATABASE_URL`.
+
 To ship a new version, run the migrate, build, and deploy commands again from
 the app's folder:
 
 ```bash
 pnpm migrate:production
 
-NITRO_PRESET=vercel pnpm build
+AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=vercel pnpm build
 
 npx vercel deploy --prebuilt --prod
 ```

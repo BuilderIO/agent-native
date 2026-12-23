@@ -155,12 +155,14 @@ deno deploy --prod
 
 ## 업데이트 배포하기 {#deploy-updates}
 
+설정이 호스팅 서비스에 이미 저장되어 있어 로컬 빌드에는 필요하지 않지만 마이그레이션에는 여전히 `DATABASE_URL`이 필요합니다.
+
 새 버전을 배포하려면 마이그레이션을 실행하고, 다시 빌드한 다음, `.output` 폴더에서 배포하세요.
 
 ```bash
 pnpm migrate:production
 
-NITRO_PRESET=deno_deploy pnpm build
+AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=deno_deploy pnpm build
 
 cd .output
 

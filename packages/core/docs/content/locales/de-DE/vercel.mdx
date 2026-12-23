@@ -198,13 +198,15 @@ Sie sie und erstellen Sie das erste Konto.
 
 ## Updates bereitstellen {#deploy-updates}
 
+Da der Hoster die Einstellungen gespeichert hat, kommt der lokale Build ohne sie aus, für die Migration brauchen Sie aber weiterhin `DATABASE_URL`.
+
 Um eine neue Version auszuliefern, führen Sie die Befehle zum Migrieren, Bauen
 und Deployen im Ordner der App erneut aus:
 
 ```bash
 pnpm migrate:production
 
-NITRO_PRESET=vercel pnpm build
+AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=vercel pnpm build
 
 npx vercel deploy --prebuilt --prod
 ```

@@ -198,13 +198,15 @@ Cuando el comando termina, muestra la dirección de la aplicación, que tiene un
 
 ## Implementa actualizaciones {#deploy-updates}
 
+Como los ajustes ya están guardados en el servidor, la compilación local puede prescindir de ellos, aunque la migración sigue necesitando `DATABASE_URL`.
+
 Para publicar una nueva versión, ejecuta las migraciones, vuelve a compilar e implementa desde la
 carpeta `.output`:
 
 ```bash
 pnpm migrate:production
 
-NITRO_PRESET=deno_deploy pnpm build
+AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=deno_deploy pnpm build
 
 cd .output
 

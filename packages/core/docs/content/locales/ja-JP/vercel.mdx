@@ -149,12 +149,14 @@ npx vercel deploy --prebuilt --prod
 
 ## 更新をデプロイする {#deploy-updates}
 
+設定はホスティングサービスに保存済みなので、ローカルでのビルドには不要ですが、マイグレーションには引き続き `DATABASE_URL` が必要です。
+
 新しいバージョンをリリースするには、アプリのフォルダーからマイグレーション、ビルド、デプロイのコマンドをもう一度実行します。
 
 ```bash
 pnpm migrate:production
 
-NITRO_PRESET=vercel pnpm build
+AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=vercel pnpm build
 
 npx vercel deploy --prebuilt --prod
 ```

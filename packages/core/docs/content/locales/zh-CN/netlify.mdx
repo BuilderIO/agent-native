@@ -183,12 +183,14 @@ npx netlify deploy --prod --no-build --dir=dist --functions=.netlify/functions-i
 
 ## 部署更新 {#deploy-updates}
 
+设置已保存在托管平台上，本地构建时无需再次提供，但迁移数据库仍需 `DATABASE_URL`。
+
 要发布新版本，请在应用的文件夹中再次运行迁移、构建和部署命令：
 
 ```bash
 pnpm migrate:production
 
-NITRO_PRESET=netlify pnpm build
+AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=netlify pnpm build
 
 npx netlify deploy --prod --no-build --dir=dist --functions=.netlify/functions-internal
 ```
@@ -244,7 +246,7 @@ export AGENT_NATIVE_ENABLE_KEEP_WARM=1
 
 export AGENT_NATIVE_KEEP_WARM_SCHEDULE='*/5 * * * *'
 
-NITRO_PRESET=netlify pnpm build
+AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=netlify pnpm build
 ```
 
 然后照常部署。

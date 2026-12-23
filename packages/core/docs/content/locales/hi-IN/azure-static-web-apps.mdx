@@ -215,12 +215,14 @@ Command पूरा होने पर यह ऐप का address print क�
 
 ## Updates deploy करें {#deploy-updates}
 
+सेटिंग होस्ट पर सेव हैं, इसलिए लोकल बिल्ड उनके बिना चल सकता है, लेकिन माइग्रेशन के लिए अब भी `DATABASE_URL` ज़रूरी है।
+
 नया version ship करने के लिए, migrations चलाएं, फिर से build करें, और upload करें:
 
 ```bash
 pnpm migrate:production
 
-NITRO_PRESET=azure-swa pnpm build
+AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=azure-swa pnpm build
 
 node -e "const fs = require('node:fs'); const file = 'staticwebapp.config.json'; const config = JSON.parse(fs.readFileSync(file, 'utf8')); config.platform = { ...config.platform, apiRuntime: 'node:22' }; fs.writeFileSync(file, JSON.stringify(config, null, 2));"
 

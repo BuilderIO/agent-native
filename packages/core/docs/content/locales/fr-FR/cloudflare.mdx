@@ -203,13 +203,15 @@ termine par `workers.dev`. Ouvrez-la et créez le premier compte.
 
 ## Déployer les mises à jour {#deploy-updates}
 
+Les paramètres étant déjà enregistrés chez l’hébergeur, le build local peut s’en passer, mais la migration nécessite toujours `DATABASE_URL`.
+
 Pour publier une nouvelle version, exécutez de nouveau les commandes de
 migration, de build et de déploiement depuis le dossier de l'application :
 
 ```bash
 pnpm migrate:production
 
-NITRO_PRESET=cloudflare_module pnpm build
+AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=cloudflare_module pnpm build
 
 npx wrangler deploy --config .output/server/wrangler.json
 ```

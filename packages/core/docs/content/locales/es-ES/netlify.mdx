@@ -210,13 +210,15 @@ crea la primera cuenta.
 
 ## Implementa actualizaciones {#deploy-updates}
 
+Como los ajustes ya están guardados en el servidor, la compilación local puede prescindir de ellos, aunque la migración sigue necesitando `DATABASE_URL`.
+
 Para publicar una nueva versión, vuelve a ejecutar los comandos de migración, compilación e implementación desde
 la carpeta de la aplicación:
 
 ```bash
 pnpm migrate:production
 
-NITRO_PRESET=netlify pnpm build
+AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=netlify pnpm build
 
 npx netlify deploy --prod --no-build --dir=dist --functions=.netlify/functions-internal
 ```
@@ -298,7 +300,7 @@ export AGENT_NATIVE_ENABLE_KEEP_WARM=1
 
 export AGENT_NATIVE_KEEP_WARM_SCHEDULE='*/5 * * * *'
 
-NITRO_PRESET=netlify pnpm build
+AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=netlify pnpm build
 ```
 
 Después, implementa como de costumbre.

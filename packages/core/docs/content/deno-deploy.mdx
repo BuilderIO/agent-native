@@ -201,13 +201,16 @@ When the command finishes, it prints the app's address, which looks like
 
 ## Deploy updates
 
+The host already has the settings, so the build can skip them, but the
+migration still needs `DATABASE_URL`.
+
 To ship a new version, run the migrations, build again, and deploy from the
 `.output` folder:
 
 ```bash
 pnpm migrate:production
 
-NITRO_PRESET=deno_deploy pnpm build
+AGENT_NATIVE_CONFIG_DIAGNOSTICS_FAIL_ON_BUILD=false NITRO_PRESET=deno_deploy pnpm build
 
 cd .output
 
