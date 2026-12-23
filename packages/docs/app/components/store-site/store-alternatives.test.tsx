@@ -720,6 +720,8 @@ it("gives every English comparison a table and sourced questions that start clos
     expect(html).not.toMatch(
       /What we tried|What people reported|At a glance|What did .*? keep in 20 /,
     );
+    // A Features grade’s panel lists the features behind it.
+    expect(html).not.toMatch(/checked enough of [^<]*features to grade them/);
     // oracle-change: Every guide opens with the same grade table, one row per product.
     const table =
       html.split('aria-label="Grades for each app"')[1]?.split("</table>")[0] ??
