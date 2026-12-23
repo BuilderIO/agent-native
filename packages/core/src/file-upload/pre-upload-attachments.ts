@@ -654,10 +654,10 @@ export async function preUploadAttachments(opts: {
         ).slice(0, 500);
       }
       recordStorageGap(att);
-      if (!recovery)
-        uploadError ??= (
-          err instanceof Error ? err.message : String(err)
-        ).slice(0, 500);
+      uploadError ??= (err instanceof Error ? err.message : String(err)).slice(
+        0,
+        500,
+      );
       console.warn(
         "[agent-native] pre-upload of chat attachment failed:",
         recovery ?? (err instanceof Error ? err.message : String(err)),

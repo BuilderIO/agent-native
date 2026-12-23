@@ -6689,9 +6689,12 @@ export function createCoreRoutesPlugin(
             // status the active provider happened to respond with. Use 503
             // (not 502/504) since gateway statuses get rewritten by the CDN
             // layer anyway — see cdnSafeOriginStatus.
-            console.error("[file-upload] provider upload failed", error);
-            setResponseStatus(event, 503);
             const recovery = builderStorageRecovery(error);
+            console.error(
+              "[file-upload] provider upload failed",
+              recovery ?? error,
+            );
+            setResponseStatus(event, 503);
             if (recovery === "operator")
               return {
                 error:
