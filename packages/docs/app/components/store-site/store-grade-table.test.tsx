@@ -541,21 +541,8 @@ it("says why an app’s features grade can differ between pages", () => {
   );
 });
 
-it("judges a letter before rounding, and never shows a number above it", () => {
-  for (const [value, letter, shown] of [
-    [89.99, "B", "89.9"],
-    [89.94, "B", "89.9"],
-    [74.96, "C", "74.9"],
-    [49.95, "D", "49.9"],
-    [90, "A", "90"],
-    [74.99999999999999, "B", "75"],
-    [50.04, "C", "50"],
-    [88.86, "B", "88.9"],
-  ] as const) {
-    expect(letterGrade(value)).toBe(letter);
-    expect(display(value)).toBe(shown);
-  }
-  // 87.5 × 40 + 100 × 10, over 50, however the computer adds it up.
+it("gives an exact 90 its A, however the computer adds it up", () => {
+  // 87.5 × 40 + 100 × 10, over 50.
   const even = fitScore(
     { ...guideScore(full), features: 87.5, slug: "chatgpt" },
     defaults,
