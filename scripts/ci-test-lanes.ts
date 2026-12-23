@@ -907,7 +907,7 @@ function toLanes(bins: LaneBin[], coreMode: "changed" | "full"): Lane[] {
 }
 
 const BROWSER_IMPORT_RE =
-  /^\s*import\s+(?!type\s)[^;]*?from\s*["'][^"']*(?:playwright|chromium)|(?:require|import)\s*\(\s*["'][^"']*(?:playwright|chromium)/m;
+  /^\s*import\s+(?!type\s)[^;]*?from\s*["'][^"']*(?:playwright|chromium)|(?:require\w*|\w+Require|import)(?:\.resolve)?\s*\(\s*["'][^"']*(?:playwright|chromium)/m;
 
 function packageTestFiles(dir: string, tests?: string[]): string[] {
   return (tests ?? listTestFiles(dir)).map((file) =>
