@@ -150,6 +150,15 @@ function picture(id, name) {
   run("screencapture", "-x", "-o", "-l", id, shot);
   assert(statSync(shot).size > 0);
 }
+/** The chat pane must be in the window's picture. Returns its width. */
+function chatPane(name) {
+  const width = Number(run(windowTool, "pane", join(out, name + ".png")));
+  const record = { code: "CHAT_PANE", name, width };
+  console.log(JSON.stringify(record));
+  appendFileSync(join(out, "panes.jsonl"), JSON.stringify(record) + "\n");
+  assert(width >= 200 && width <= 400);
+  return width;
+}
 async function opened(app, name) {
   const { pid, cwd, launch } = app;
   assert.equal(app.state, "started");
@@ -303,16 +312,24 @@ try {
     await step("FIRST_OPEN", () => opened(first, "00-first-open")),
     modded,
   );
+  const [mainWindow] = windows(first.pid);
+  chatPane("00-first-open");
   await step("USE", () => use(first.pid));
+  const width = await step("BEFORE_QUIT", () => {
+    picture(mainWindow, "06-before-quit");
+    return chatPane("06-before-quit");
+  });
   await step("QUIT", () => quit(first.pid));
   active = undefined;
 
   active = await step("REOPEN", () => invoke(["open", "vscode"]));
   assert.equal(active.cwd, first.cwd);
   assert.deepEqual(
-    await step("REOPENED", () => opened(active, "06-reopened")),
+    await step("REOPENED", () => opened(active, "07-reopened")),
     modded,
   );
+  // The same profile. VS Code opens an empty window here, because its settings restore none.
+  assert.equal(chatPane("07-reopened"), width);
   assert.deepEqual(stamps(), before, "reopening rebuilt the app");
   await step("QUIT_REOPENED", () => quit(active.pid));
   active = undefined;
@@ -343,7 +360,7 @@ try {
     "",
   );
   const stock = await step("OPENED_WITHOUT_MOD", () =>
-    opened(active, "07-removed"),
+    opened(active, "08-removed"),
   );
   assert.equal(stock.look, null);
   assert.equal(stock.minimap, true);
