@@ -33,7 +33,7 @@ const recommendations: Record<string, string> = {
   audition:
     "For steady fan noise, use Audacity’s noise profile or keep Audition for your usual plug-ins. For music under narration, try SoundCraft and **check the exported level**. In three exports from SoundCraft 0.21.0’s web version, each channel was 3 dB below the original mono track.",
   "after-effects":
-    "Try **EffectCraft for layered titles** or HyperFrames for a chart you update every week. Both MP4 exports failed on our Mac in HyperFrames Studio 0.10.42 from the Store. With a browser already set up, the 0.10.42 command-line tool and the 0.10.62 browser editor both worked. Keep After Effects if a client needs an editable .aep.",
+    "Try **EffectCraft for layered titles** or HyperFrames for a chart you update every week. Check MP4 export in the edition Get installs before you commit. Keep After Effects if a client needs an editable .aep.",
   "final-cut-pro":
     "For a review copy, FilmCraft for Mac can **burn captions into an MP4 or MOV**. Keep the original Final Cut Pro library if another editor needs to move the interview and its connected cutaways together.",
   "premiere-pro":

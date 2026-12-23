@@ -38,7 +38,6 @@ export const afterEffects: GuideData = {
           "https://github.com/storytold/effectcraft",
           "https://hyperframes.heygen.com/concepts/compositions",
         ],
-        tested: [1, 2],
       },
       {
         id: "easing",
@@ -50,7 +49,6 @@ export const afterEffects: GuideData = {
           "https://github.com/storytold/effectcraft",
           "https://hyperframes.heygen.com/studio/canvas",
         ],
-        tested: [1, 2],
       },
       {
         id: "expressions",
@@ -88,23 +86,23 @@ export const afterEffects: GuideData = {
       {
         id: "mp4",
         name: "MP4 export",
-        values: ["verified", "verified", "verified"],
-        note: "HyperFrames Studio’s browser download failed in our Store installation. With a browser already configured, the newer browser editor and command line both exported the film.",
+        values: ["verified", "partial", "partial"],
+        note: "EffectCraft’s source code lists H.264 MP4 export. We couldn’t confirm it in the 0.26.0 web edition Get installs. HyperFrames’ rendering guide describes how to make an MP4 from the command line. We couldn’t confirm MP4 export in the HyperFrames editor Get installs.",
         sources: [
           "https://helpx.adobe.com/after-effects/desktop/render-and-export/export-h-264-from-the-after-effects/exporting-h264-from-the-after-effects-render-queue.html",
           "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/crates/project/src/render_queue.rs#L518-L522",
-          "https://github.com/heygen-com/hyperframes",
+          "https://hyperframes.heygen.com/guides/rendering",
         ],
-        tested: [2],
       },
       {
         id: "mattes",
         name: "Track mattes",
-        values: ["verified", "verified", "unknown"],
+        values: ["verified", "verified", "partial"],
+        note: "HyperFrames shows how to reveal a gradient through the shapes of letters using code. We couldn’t confirm that you can use another video track as the mask.",
         sources: [
           "https://helpx.adobe.com/after-effects/desktop/work-with-transparency-and-compositing/work-with-track-mattes-and-traveling-mattes/track-mattes-and-traveling-mattes.html",
           "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/README.md?plain=1#L103",
-          "",
+          "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/docs/catalog/components/svg-mask-reveal.mdx?plain=1#L207-L301",
         ],
       },
       {
@@ -117,7 +115,6 @@ export const afterEffects: GuideData = {
           "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/README.md?plain=1#L102",
           "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/docs/concepts/compositions.mdx",
         ],
-        tested: [1],
       },
       {
         id: "motion-blur",
@@ -157,8 +154,8 @@ export const afterEffects: GuideData = {
   feedback: [
     {
       name: "Adobe After Effects",
-      love: "**People love that nothing else does motion graphics as well.** They also praise its plug-ins, its tutorials and how it works with Premiere Pro and Photoshop.",
-      miss: "**They miss stability, speed and a fair price.** Crashes, heavy memory use and the subscription come up again and again.",
+      love: "**Motion graphics nothing else matches.** Two people say no other app comes close. Another says its plug-ins, tutorials and templates are too useful to ignore.",
+      miss: "**More speed.** One person calls it “super slow” and says newer computers don’t seem to help much.",
       quotes: [
         {
           text: "Replacing After Effects, no one has ever accomplished, even remotely close.",
@@ -190,7 +187,14 @@ export const afterEffects: GuideData = {
     },
     {
       name: "HyperFrames",
-      love: "**People love describing a video to an AI agent and getting it back.** They also like that it runs free on their own computer.",
+      love: "**A useful first draft.** One person said the first version made the job feel possible, though it still needed a lot of polishing.",
+      quotes: [
+        {
+          text: "It needed a lot of polishing after that, but the start was the 80% I needed to make this feel possible.",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50121790",
+        },
+      ],
     },
   ],
   questions: [
@@ -202,7 +206,7 @@ export const afterEffects: GuideData = {
     ],
     [
       "Can I send an EffectCraft project back to someone using After Effects?",
-      "**Yes, but expect repairs.** We exported one .aep from EffectCraft in the browser. After we relinked the footage in After Effects, we saw black frames under both glowing titles. We switched off Glow only on the opening title, and the frame we checked came back. The copy also lost the color grade and a Light font style. Send a reference movie with the project.",
+      "**EffectCraft’s export guide describes how to save a copy as an .aep.** Send the footage and a reference movie too, so the recipient can check that the copy looks right.",
       "What EffectCraft writes to an .aep",
       "https://github.com/storytold/effectcraft/blob/main/docs/aep-export.md",
     ],
@@ -214,7 +218,7 @@ export const afterEffects: GuideData = {
     ],
     [
       "Which one can export a title with a transparent background?",
-      "**All three can.** In EffectCraft, hide the background layer, then choose ProRes 4444 with RGB + Alpha in the Render Queue. In HyperFrames, leave the background empty and export a MOV for a video editor or a WebM for a web page. Use those formats instead of the standard H.264 MP4 if you need transparency.",
+      "**All three can.** We hid the background layers and used EffectCraft 0.27.0’s Mac command-line tool to export a transparent ProRes 4444 title. HyperFrames’ rendering guide says to leave the background empty and export a MOV for a video editor or a WebM for a web page. Use those formats instead of the standard H.264 MP4 if you need transparency.",
       "HyperFrames export formats",
       "https://hyperframes.heygen.com/guides/rendering",
     ],
@@ -234,5 +238,5 @@ export const afterEffects: GuideData = {
   takeaway:
     "**Choose EffectCraft** if you make titles, lower thirds and layered graphics for your own channel or company, and you’re tired of paying monthly for it. Start with something new and leave a deadline project where it is.\n\n**Choose HyperFrames** if you make the same video over and over with new words or numbers, or you already work with a coding agent.\n\n**Stay with After Effects** if clients send you .aep files, your look depends on paid plug-ins, or a late delivery costs more than the subscription.",
   method:
-    "After Effects, EffectCraft and HyperFrames were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from using the apps, from their source code and from Adobe’s own help pages. We combine firsthand opinions across sources. Bug trackers and support forums help us identify problems but don’t count toward a feedback grade.\n\nPerformance has no grade because the demanding jobs haven’t been timed on one Mac: opening a heavy project, jumping around it and exporting a minute of video. We measured EffectCraft’s memory use while exporting 1080p video with its command-line tool. We exported EffectCraft’s H.264 film and the two identical HyperFrames files from the command line too. We used FFmpeg to check EffectCraft’s transparent title over a different clip.",
+    "After Effects, EffectCraft and HyperFrames were compared on what each can do, what people say about them, what they cost and how actively they’re developed. Feature marks come from the apps’ documentation and source code, and from Adobe’s own help pages. We combine firsthand opinions across sources. Bug trackers and support forums help us identify problems but don’t count toward a feedback grade.\n\nWe checked EffectCraft’s documentation and source code. We measured memory use during a one-minute 1080p export with EffectCraft’s 0.27.0 Mac command-line tool. We used the same tool to export a transparent ProRes 4444 title and checked it over another clip with FFmpeg. We checked HyperFrames features against its documentation and source code.",
 };
