@@ -341,9 +341,7 @@ const deDE = {
         task: "Ähnliche Füllfarben in einer SVG-Datei zusammenführen",
         workflow:
           "Wähle im SVG-Edit-Menü die Option Merge shades. Prüfe die Vorschau und entferne die Häkchen bei einfarbigen Füllungen, die getrennt bleiben sollen. Mit Merge übernimmst du die Auswahl, mit Esc brichst du ab. Einmal Rückgängig stellt alle Farbtöne wieder her.",
-        beforeAlt:
-          "Die Vorschau gruppiert vier blaue, zwei grüne und drei rote Formen.",
-        alt: "SVG-Edit meldet neun zusammengeführte Formen. Das orangefarbene und das dunkelblaue Rechteck behalten ihre Farben.",
+        alt: "Der Dialog „Merge shades“ in SVG-Edit zeigt ähnliche Blautöne.",
       },
       "squoosh-limit-size": {
         task: "Ein JPEG auf 200 KB komprimieren",

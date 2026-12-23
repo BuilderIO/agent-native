@@ -331,9 +331,7 @@ const koKR = {
         task: "SVG에서 거의 같은 채우기 색상 통합하기",
         workflow:
           "SVG-Edit 메뉴에서 Merge shades를 선택하세요. 미리 보기에서 따로 유지하려는 단색 채우기의 체크를 해제하세요. Merge를 눌러 선택한 그룹을 적용하거나 Esc로 취소하세요. 실행 취소 한 번으로 모든 색상이 복원됩니다.",
-        beforeAlt:
-          "미리 보기에 파란 도형 4개, 초록 도형 2개, 빨간 도형 3개가 색상별로 묶여 있습니다.",
-        alt: "SVG-Edit에 도형 9개를 처리했다는 메시지가 보입니다. 주황색과 남색 직사각형은 원래 색을 유지합니다.",
+        alt: "SVG-Edit의 Merge shades 대화 상자에 비슷한 파란색이 묶여 있습니다.",
       },
       "squoosh-limit-size": {
         task: "200 KB 제한에 맞게 JPEG 압축하기",

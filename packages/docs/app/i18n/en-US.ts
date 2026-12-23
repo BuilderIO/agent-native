@@ -342,9 +342,7 @@ const enUS = {
         task: "Merge near-identical fill colors in an SVG",
         workflow:
           "Choose Merge shades from the SVG-Edit menu. Check the preview and uncheck any solid fills you want to keep separate. Choose Merge to apply the checked groups or press Escape to cancel. One Undo restores all the original shades.",
-        beforeAlt:
-          "The preview groups four blue shapes, two green shapes and three red shapes.",
-        alt: "SVG-Edit reports nine shapes merged. The orange and navy rectangles keep their colors.",
+        alt: "The Merge shades dialog in SVG-Edit groups similar shades of blue.",
       },
       "squoosh-limit-size": {
         task: "Compress a JPEG to fit a 200 KB limit",

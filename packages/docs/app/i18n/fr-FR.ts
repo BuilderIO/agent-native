@@ -344,9 +344,7 @@ const frFR = {
         task: "Regrouper les couleurs de remplissage presque identiques d’un SVG",
         workflow:
           "Dans le menu de SVG-Edit, choisissez Merge shades. Vérifiez l’aperçu et décochez les aplats à garder distincts. Cliquez sur Merge pour appliquer les groupes cochés ou appuyez sur Échap pour quitter sans modification. Annuler restaure toutes les nuances en une fois.",
-        beforeAlt:
-          "L’aperçu regroupe quatre formes bleues, deux vertes et trois rouges.",
-        alt: "SVG-Edit indique que neuf formes ont été traitées. Les rectangles orange et bleu marine gardent leurs couleurs.",
+        alt: "La fenêtre Merge shades de SVG-Edit regroupe des nuances de bleu proches.",
       },
       "squoosh-limit-size": {
         task: "Compresse un JPEG pour tenir dans une limite de 200 KB",
