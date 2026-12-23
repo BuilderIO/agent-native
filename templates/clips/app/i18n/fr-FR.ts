@@ -533,7 +533,7 @@ const messages = {
   sharePage: {
     preparingCopy: "Préparation du clip",
     preparingCopyMessage: "La lecture commencera dès que le clip sera prêt.",
-    failedCopy: "Ce clip est indisponible",
+    failedCopy: "Ce clip n’est pas disponible pour le moment.",
     failedCopyMessage: "Son propriétaire peut réessayer.",
     preparingForViewers:
       "Préparation de la vidéo découpée pour les spectateurs…",

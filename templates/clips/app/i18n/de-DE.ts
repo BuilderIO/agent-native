@@ -534,7 +534,7 @@ const messages = {
   sharePage: {
     preparingCopy: "Clip wird vorbereitet",
     preparingCopyMessage: "Die Wiedergabe beginnt, sobald der Clip bereit ist.",
-    failedCopy: "Dieser Clip ist nicht verfügbar",
+    failedCopy: "Dieser Clip ist momentan nicht verfügbar.",
     failedCopyMessage: "Der Eigentümer kann es erneut versuchen.",
     preparingForViewers:
       "Das zugeschnittene Video wird für Zuschauer vorbereitet…",

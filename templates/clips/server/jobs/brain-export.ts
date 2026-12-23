@@ -21,14 +21,12 @@ let running = false;
 
 // Collect before writing any state: a successful export or newly seeded row
 // leaves its query, so offset pagination while writing would skip candidates.
-async function* eligibleRecordings(sql: string, args: (string | number)[]) {
+async function* eligibleRecordings(
+  fetchPage: (limit: number, offset: number) => Promise<{ rows: unknown[] }>,
+) {
   const pageSize = DISCOVERY_LIMIT;
-  const limit = args.length + 1;
   for (let offset = 0; ; offset += pageSize) {
-    const { rows } = await getDbExec().execute({
-      sql: sql + ` LIMIT $${limit} OFFSET $${limit + 1}`,
-      args: [...args, pageSize, offset],
-    });
+    const { rows } = await fetchPage(pageSize, offset);
     for (const row of rows as Array<Record<string, unknown>>) {
       const recordingId = typeof row.id === "string" ? row.id.trim() : "";
       const ownerEmail =
@@ -56,8 +54,9 @@ async function* eligibleRecordings(sql: string, args: (string | number)[]) {
 
 async function seedRecentBrainExports(): Promise<void> {
   const now = new Date();
-  const candidates = eligibleRecordings(
-    `SELECT recordings.id, recordings.owner_email, recordings.org_id, recordings.edits_json
+  const candidates = eligibleRecordings((limit, offset) =>
+    getDbExec().execute({
+      sql: `SELECT recordings.id, recordings.owner_email, recordings.org_id, recordings.edits_json
       FROM recordings
       INNER JOIN recording_transcripts
         ON recording_transcripts.recording_id = recordings.id
@@ -72,15 +71,19 @@ async function seedRecentBrainExports(): Promise<void> {
           WHERE LOWER(TRIM(application_state.session_id)) = LOWER(recordings.owner_email)
             AND application_state.key = $4 || recordings.id
         )
-      ORDER BY recordings.created_at DESC, recordings.id DESC`,
-    [
-      "ready",
-      new Date(
-        now.getTime() - BACKFILL_DAYS * 24 * 60 * 60 * 1000,
-      ).toISOString(),
-      "ready",
-      BRAIN_EXPORT_STATE_PREFIX,
-    ],
+      ORDER BY recordings.created_at DESC, recordings.id DESC
+      LIMIT $5 OFFSET $6`,
+      args: [
+        "ready",
+        new Date(
+          now.getTime() - BACKFILL_DAYS * 24 * 60 * 60 * 1000,
+        ).toISOString(),
+        "ready",
+        BRAIN_EXPORT_STATE_PREFIX,
+        limit,
+        offset,
+      ],
+    }),
   );
   const batch = [];
   for await (const candidate of candidates) {
@@ -102,8 +105,9 @@ async function seedRecentBrainExports(): Promise<void> {
 
 export async function runBrainExportSweepOnce(): Promise<void> {
   await seedRecentBrainExports();
-  const candidates = eligibleRecordings(
-    `SELECT recordings.id, recordings.owner_email, recordings.org_id,
+  const candidates = eligibleRecordings((limit, offset) =>
+    getDbExec().execute({
+      sql: `SELECT recordings.id, recordings.owner_email, recordings.org_id,
             recordings.edits_json, application_state.session_id, application_state.value
       FROM application_state
       INNER JOIN recordings
@@ -112,8 +116,16 @@ export async function runBrainExportSweepOnce(): Promise<void> {
       WHERE recordings.status = 'ready'
         AND recordings.trashed_at IS NULL
         AND (application_state.value LIKE $2 OR application_state.value LIKE $3)
-      ORDER BY application_state.updated_at ASC, application_state.key, application_state.session_id`,
-    [BRAIN_EXPORT_STATE_PREFIX, '%"status":"pending"%', '%"status":"failed"%'],
+      ORDER BY application_state.updated_at ASC, application_state.key, application_state.session_id
+      LIMIT $4 OFFSET $5`,
+      args: [
+        BRAIN_EXPORT_STATE_PREFIX,
+        '%"status":"pending"%',
+        '%"status":"failed"%',
+        limit,
+        offset,
+      ],
+    }),
   );
   const now = Date.now();
   const batch = [];

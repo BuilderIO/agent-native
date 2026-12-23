@@ -111,6 +111,7 @@ describe("Brain export recovery sweep", () => {
         0,
       ],
     });
+    // raw-sql-ok: This matcher checks the ordering of the captured statement.
     expect(mocks.execute).toHaveBeenNthCalledWith(2, {
       sql: expect.stringContaining("ORDER BY application_state.updated_at ASC"),
       args: [
@@ -200,7 +201,7 @@ describe("Brain export recovery sweep", () => {
       mocks.writeAppState.mockReset();
       await db.close();
     }
-  }, 20000);
+  });
 
   it("scans beyond held pages before applying both work limits", async () => {
     const { PGlite } = await import("@electric-sql/pglite");
@@ -281,5 +282,5 @@ describe("Brain export recovery sweep", () => {
       mocks.execute.mockReset();
       await db.close();
     }
-  }, 20_000);
+  });
 });

@@ -55,6 +55,7 @@ export async function canReadRecordingState(
       viewerCuts(recording.editsJson, recording.ownerEmail) === "original"
     );
   } catch {
+    // coercion-ok: An access lookup failure denies the read, just like a missing entry.
     return false;
   }
 }

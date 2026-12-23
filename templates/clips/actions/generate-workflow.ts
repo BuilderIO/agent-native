@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import {
   compareAndSetManyAppState,
   readAppState,
@@ -92,7 +92,10 @@ export default defineAction({
         !canViewWhileRedacting(access.role) &&
         viewerCuts(rec.editsJson, rec.ownerEmail) !== "original"
       )
-        throw new Error("This clip isn't available right now.");
+        fail("This clip isn't available right now.", {
+          errorCode: "recording_unavailable",
+          statusCode: 403,
+        });
       const [transcript] = await db
         .select()
         .from(schema.recordingTranscripts)

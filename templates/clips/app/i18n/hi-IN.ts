@@ -500,7 +500,7 @@ const messages = {
   sharePage: {
     preparingCopy: "क्लिप तैयार हो रही है",
     preparingCopyMessage: "क्लिप तैयार होते ही चलने लगेगी।",
-    failedCopy: "यह क्लिप उपलब्ध नहीं है",
+    failedCopy: "यह क्लिप अभी उपलब्ध नहीं है।",
     failedCopyMessage: "इसके मालिक फिर से कोशिश कर सकते हैं।",
     preparingForViewers: "दर्शकों के लिए ट्रिम किया हुआ वीडियो तैयार हो रहा है…",
     failedForViewers: "दर्शकों के लिए ट्रिम किया हुआ वीडियो तैयार नहीं हो सका।",

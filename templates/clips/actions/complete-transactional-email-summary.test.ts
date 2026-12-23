@@ -9,9 +9,6 @@ const mocks = vi.hoisted(() => ({
 vi.mock("./list-transactional-email-ai-requests.js", () => ({
   canCompleteEmailSummary: mocks.canComplete,
 }));
-vi.mock("@agent-native/core/action", () => ({
-  defineAction: (options: unknown) => options,
-}));
 vi.mock("../server/lib/recordings.js", () => ({
   getCurrentOwnerEmail: () => mocks.claimant,
 }));

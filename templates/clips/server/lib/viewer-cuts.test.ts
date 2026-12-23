@@ -46,6 +46,7 @@ it("requires an owner in a scoped rollout", () => {
   expect(() => saveViewerCuts("{}", parseEdits(legacy), undefined)).toThrow(
     "Recording owner is required",
   );
+  expect(viewerCuts(current, owner)).toBe("invalid");
   expect(viewerCuts(current, undefined)).toBe("invalid");
   expect(viewerCuts("{", owner)).toBe("invalid");
   expect(viewerCuts("{", "other@example.com")).toBe("invalid");
