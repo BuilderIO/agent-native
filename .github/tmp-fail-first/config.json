@@ -14,7 +14,7 @@
       "urlProtocol": "my-code"
     }
   },
-  "patchSha256": "bf9941206da9382c1344a2140b9f71527dc58d56730521d8cf0b4494f58fc63e",
+  "patchSha256": "da42f85725c205a2550654d58ea36f5ea78c5aaa94327e626543280289e3847e",
   "beforeSha256": "8ac88f491dd9f015f2c0c67b5b5bfb1f5c9bb7d7dfa239588e074aa701869c3d",
   "beforeBlobs": {
     "src/vs/workbench/contrib/chat/browser/actions/chatExecuteActions.ts": "ce5919cb05c4f93e7cb110264e23193d29c4469a",

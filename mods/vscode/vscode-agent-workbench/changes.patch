@@ -5770,7 +5770,7 @@ index de4f33bcdf0046ebed15eda4580692318887e5f7..a657a0580f8989beb26f96379f5892e9
 +	}
  });
 diff --git a/src/vs/workbench/contrib/chat/test/browser/chatEditing/chatEditingService.test.ts b/src/vs/workbench/contrib/chat/test/browser/chatEditing/chatEditingService.test.ts
-index 36dc2a39107ca3701d9ee2526b3be40926194dea..2033dda8481abc4f077f1dc36a14beeba59a3e84 100644
+index 36dc2a39107ca3701d9ee2526b3be40926194dea..9246c96dde2142dddd48ca83c4c10e30653da69f 100644
 --- a/src/vs/workbench/contrib/chat/test/browser/chatEditing/chatEditingService.test.ts
 +++ b/src/vs/workbench/contrib/chat/test/browser/chatEditing/chatEditingService.test.ts
 @@ -10,7 +10,7 @@ import { autorun, constObservable, IReader, observableValue, waitForState } from
@@ -5791,7 +5791,11 @@ index 36dc2a39107ca3701d9ee2526b3be40926194dea..2033dda8481abc4f077f1dc36a14beeb
  import { MockContextKeyService } from '../../../../../../platform/keybinding/test/common/mockKeybindingService.js';
  import { IWorkbenchAssignmentService } from '../../../../../services/assignment/common/assignmentService.js';
  import { NullWorkbenchAssignmentService } from '../../../../../services/assignment/test/common/nullAssignmentService.js';
-@@ -36,6 +38,7 @@ import { TestMcpService } from '../../../../mcp/test/common/testMcpService.js';
+@@ -33,9 +35,11 @@ import { IWorkspaceEditingService } from '../../../../../services/workspaces/com
+ import { TestWorkerService } from '../../../../inlineChat/test/browser/testWorkerService.js';
+ import { IMcpService } from '../../../../mcp/common/mcpTypes.js';
+ import { TestMcpService } from '../../../../mcp/test/common/testMcpService.js';
++import { IAiEditTelemetryService } from '../../../../editTelemetry/browser/telemetry/aiEditTelemetry/aiEditTelemetryService.js';
  import { IMultiDiffSourceResolver, IMultiDiffSourceResolverService } from '../../../../multiDiffEditor/browser/multiDiffSourceResolverService.js';
  import { NotebookTextModel } from '../../../../notebook/common/model/notebookTextModel.js';
  import { INotebookService } from '../../../../notebook/common/notebookService.js';
@@ -5799,7 +5803,18 @@ index 36dc2a39107ca3701d9ee2526b3be40926194dea..2033dda8481abc4f077f1dc36a14beeb
  import { ChatEditingMultiDiffSourceResolver, ChatEditingService } from '../../../browser/chatEditing/chatEditingServiceImpl.js';
  import { ChatSessionsService } from '../../../browser/chatSessions/chatSessions.contribution.js';
  import { ChatAgentService, IChatAgentData, IChatAgentImplementation, IChatAgentService } from '../../../common/participants/chatAgents.js';
-@@ -304,6 +307,35 @@ suite('ChatEditingService', function () {
+@@ -110,6 +114,10 @@ suite('ChatEditingService', function () {
+ 			}
+ 		});
+ 
++		collection.set(IAiEditTelemetryService, new class extends mock<IAiEditTelemetryService>() {
++			override handleCodeAccepted(): void { }
++			override handleCodeRejected(): void { }
++		});
+ 		collection.set(IWorkspaceEditingService, new class extends mock<IWorkspaceEditingService>() {
+ 			override readonly onDidEnterWorkspace = Event.None;
+ 		});
+@@ -304,6 +312,35 @@ suite('ChatEditingService', function () {
  		return entry;
  	}
  
@@ -5877,7 +5892,7 @@ index 0000000000000000000000000000000000000000..a29eff5421d6e69f27e6def926a8bb15
 +	});
 +});
 diff --git a/src/vs/workbench/contrib/chat/test/browser/widget/chatWidget.test.ts b/src/vs/workbench/contrib/chat/test/browser/widget/chatWidget.test.ts
-index edbae2d99caae6a11682735491b09e0bd536a638..584faccf2d7d59d4c606bc82f2de310abbe81fc2 100644
+index edbae2d99caae6a11682735491b09e0bd536a638..9947d633f10bd3b76b9c87893627d5e789d57e49 100644
 --- a/src/vs/workbench/contrib/chat/test/browser/widget/chatWidget.test.ts
 +++ b/src/vs/workbench/contrib/chat/test/browser/widget/chatWidget.test.ts
 @@ -16,7 +16,8 @@ import { Disposable, DisposableStore, IDisposable, MutableDisposable, toDisposab
@@ -5959,8 +5974,8 @@ index edbae2d99caae6a11682735491b09e0bd536a638..584faccf2d7d59d4c606bc82f2de310a
  			_onDidSubmitAgent: { value: store.add(new Emitter<void>()) },
 +			_sendsUnderWay: { value: sendsUnderWay },
 +			isSending: { value: sendsUnderWay.map(count => count > 0) },
-+			_requestToolsSources: { value: new WeakMap(), writable: true },
-+			_requestToolsWidget: { value: observableValue('requestToolsWidget', undefined) },
++			_requestToolsSources: { value: new WeakMap(), writable: true, configurable: true },
++			_requestToolsWidget: { value: observableValue('requestToolsWidget', undefined), configurable: true },
  			onDidChangeViewModel: { value: onDidChangeViewModel.event },
  			onDidHide: { value: Event.None },
  			visible: { value: true, configurable: true },
@@ -6237,7 +6252,7 @@ index edbae2d99caae6a11682735491b09e0bd536a638..584faccf2d7d59d4c606bc82f2de310a
 +			const during = tabs.describe();
 +			if (change === 'the look is switched off') {
 +				await fixture.configurationService.setUserConfiguration(SKIN_SETTING_ID, false);
-+				fixture.configurationService.onDidChangeConfigurationEmitter.fire(upcastPartial({ affectsConfiguration: () => true }));
++				fixture.configurationService.onDidChangeConfigurationEmitter.fire(upcastPartial<IConfigurationChangeEvent>({ affectsConfiguration: () => true }));
 +			} else if (change === 'another chat is shown') {
 +				tabs.show('c');
 +			} else {
@@ -12494,7 +12509,7 @@ index 6ef6ef0388b4fe69c6a17cd523ac1b9824c5f1e7..9fba4743d8d3d82fa9477c02a9492ab0
  	if (configurationService.getValue<boolean>(LayoutSettings.COMMAND_CENTER)) {
  		return false;
 diff --git a/src/vs/workbench/test/browser/layout.test.ts b/src/vs/workbench/test/browser/layout.test.ts
-index d57536f8807a4717227eb35be3b26026151ead47..d198a98581963a7131ccefbecc1291ec99ea6394 100644
+index d57536f8807a4717227eb35be3b26026151ead47..a7057487d6e7ebd0f5edd3f5f52838e273a2d6a0 100644
 --- a/src/vs/workbench/test/browser/layout.test.ts
 +++ b/src/vs/workbench/test/browser/layout.test.ts
 @@ -14,13 +14,17 @@ import { Emitter, Event } from '../../../base/common/event.js';
@@ -12505,6 +12520,7 @@ index d57536f8807a4717227eb35be3b26026151ead47..d198a98581963a7131ccefbecc1291ec
 +import { TestExperimentConfigurationService } from '../../../platform/configuration/test/common/testConfigurationService.js';
 +import { Layout, LayoutStateModel } from '../../browser/layout.js';
  import { Part, updateSashEndpoints } from '../../browser/part.js';
++import { IBrowserWorkbenchEnvironmentService } from '../../services/environment/browser/environmentService.js';
  import { IPartsLayoutState, PanelAlignment, Parts, Position, positionToString } from '../../services/layout/browser/layoutService.js';
  import { NullExtensionService } from '../../services/extensions/common/extensions.js';
  import { NullTelemetryService } from '../../../platform/telemetry/common/telemetryUtils.js';
@@ -12512,11 +12528,10 @@ index d57536f8807a4717227eb35be3b26026151ead47..d198a98581963a7131ccefbecc1291ec
  import { Extensions as ViewExtensions, IViewDescriptor, IViewsRegistry, ViewContainer, ViewContainerLocation } from '../../common/views.js';
 +import { SKIN_SETTING_ID } from '../../contrib/skin/common/skin.js';
 +import { TestContextService, TestStorageService } from '../common/workbenchTestServices.js';
-+import { TestEnvironmentService } from './workbenchTestServices.js';
  import '../../browser/media/floatingPanels.css';
  import '../../browser/parts/panel/media/panelpart.css';
  
-@@ -1943,3 +1947,78 @@ suite('Workbench layout chat part', () => {
+@@ -1943,3 +1947,81 @@ suite('Workbench layout chat part', () => {
  		});
  	});
  });
@@ -12544,6 +12559,9 @@ index d57536f8807a4717227eb35be3b26026151ead47..d198a98581963a7131ccefbecc1291ec
 +		return (Reflect.get(layout, 'isAuxiliaryBarEmpty') as () => boolean).call(layout);
 +	}
 +
++	/** In a browser VS Code hides this part unless there is a remote. With one, the browser follows the same path as the desktop app. */
++	const environment = upcastPartial<IBrowserWorkbenchEnvironmentService>({ remoteAuthority: 'test' });
++
 +	/** One window after another on the same storage, as after quitting and opening again. */
 +	function windows() {
 +		const storage = store.add(new TestStorageService());
@@ -12556,7 +12574,7 @@ index d57536f8807a4717227eb35be3b26026151ead47..d198a98581963a7131ccefbecc1291ec
 +				'workbench.statusBar.visible': true,
 +			});
 +			store.add(configuration.onDidChangeConfigurationEmitter);
-+			const model = store.add(new LayoutStateModel(storage, configuration, new TestContextService(), TestEnvironmentService));
++			const model = store.add(new LayoutStateModel(storage, configuration, new TestContextService(), environment));
 +			model.load({ compact: look, mainContainerDimension: { width: 1440, height: 900 }, resetLayout: false });
 +			const get = (key: { name: string }) => (Reflect.get(model, 'stateCache') as Map<string, unknown>).get(key.name);
 +			const state = { hidden: get(HIDDEN), size: get(SIZE) };
