@@ -262,6 +262,70 @@ describe("CLI execution: JSON args, approvals, --help, inspect, and --remote", (
     });
   });
 
+  it("coerces schema-declared array and object flags while preserving scalars", async () => {
+    const dir = makeTempDir("an-cli-structured-flags-");
+    const actionModule = path.resolve(import.meta.dirname, "../action.ts");
+    fs.mkdirSync(path.join(dir, "actions"), { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, "actions/echo.ts"),
+      [
+        `import { defineAction } from ${JSON.stringify(actionModule)};`,
+        'import { z } from "zod";',
+        "export default defineAction({",
+        '  description: "Echo structured flags",',
+        "  schema: z.object({",
+        "    name: z.string(),",
+        "    count: z.number(),",
+        "    items: z.array(z.object({ name: z.string() })),",
+        "    settings: z.object({ origin: z.string() }),",
+        "    nullableItems: z.array(z.string()).nullable().optional(),",
+        "    jsonText: z.string(),",
+        "  }),",
+        "  run: async (input) => input,",
+        "});",
+        "",
+      ].join("\n"),
+    );
+
+    const logs: string[] = [];
+    const errs: string[] = [];
+    vi.spyOn(console, "log").mockImplementation((...args) => {
+      logs.push(args.join(" "));
+    });
+    vi.spyOn(console, "error").mockImplementation((...args) => {
+      errs.push(args.join(" "));
+    });
+
+    const code = await runActionCli([
+      "echo",
+      "--cwd",
+      dir,
+      "--name",
+      "plain text",
+      "--count",
+      "7",
+      "--items",
+      '[{"name":"rice"}]',
+      "--settings",
+      '{"origin":"cli"}',
+      "--nullableItems",
+      '["a","b"]',
+      "--jsonText",
+      '{"keep":"as text"}',
+    ]);
+
+    expect(errs).toEqual([]);
+    expect(code).toBe(0);
+    expect(JSON.parse(logs.join("\n"))).toEqual({
+      name: "plain text",
+      count: 7,
+      items: [{ name: "rice" }],
+      settings: { origin: "cli" },
+      nullableItems: ["a", "b"],
+      jsonText: '{"keep":"as text"}',
+    });
+  });
+
   it("calls a remote HTTP endpoint via --remote and --token", async () => {
     const ping = defineAction({
       description: "Remote ping",
@@ -291,7 +355,7 @@ describe("CLI execution: JSON args, approvals, --help, inspect, and --remote", (
       const code = await runActionCli([
         "ping",
         "--text",
-        "hello-remote",
+        '{"keep":"as text"}',
         "--remote",
         `http://127.0.0.1:${addr.port}/api/agent-native/actions`,
         "--token",
@@ -299,7 +363,7 @@ describe("CLI execution: JSON args, approvals, --help, inspect, and --remote", (
       ]);
       expect(code).toBe(0);
       expect(JSON.parse(logs.join("\n"))).toEqual({
-        text: "hello-remote",
+        text: '{"keep":"as text"}',
         auth: "Bearer tok_123",
       });
     } finally {
