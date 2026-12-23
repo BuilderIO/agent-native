@@ -65,6 +65,7 @@ const copy = {
   weight: "{{n}}% of the grade",
   soFar: "How {{app}}’s score adds up so far",
   weightSoFar: "{{n}}% of the score",
+  gone: "{{app}} is no longer available, so it has no overall score.",
   method: "How we grade",
 };
 const go: Partial<Record<string, string>> = {
@@ -519,7 +520,8 @@ function OverallPanel({
   const reason = pending && (
     <p className={line}>{pendingText(pending, product.name)}</p>
   );
-  if (overall === null) return reason;
+  if (overall === null)
+    return reason ?? <p className={line}>{about(copy.gone, product)}</p>;
   const counted = grades.filter(({ label }) => weightOf[label] !== undefined);
   const weights = counted.map(({ label, value }) =>
     value === null ? 0 : (weightOf[label] ?? 0),

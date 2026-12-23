@@ -309,7 +309,8 @@ it("shows a column once one of the alternatives has a grade in it", () => {
     empty.getByText(
       // oracle-change: Some of these tests aren’t planned, so the line no longer says “yet”.
       // oracle-change: PhotoCraft has a score “so far”, so Overall isn’t in this list.
-      "Compatibility, performance and user feedback aren’t graded. Scores marked “so far” use only the grades we have.",
+      // oracle-change: Photoshop has all three, so the page can’t say they aren’t graded.
+      "Only Adobe Photoshop has compatibility, performance and user feedback grades. Scores marked “so far” use only the grades we have.",
     ),
   ).toBeTruthy();
   cleanup();
@@ -498,7 +499,8 @@ it("can leave categories out of the overall grade with one setting", () => {
   );
   expect(weightsText([])).toMatch(
     // oracle-change: Extension support counts under Features, so only files are named here.
-    /^Features count for 40%, file compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app gets a score once it has a features grade, and a letter once it has a grade in every category that applies\. Until then its score says “so far”\./,
+    // oracle-change: It names the two kinds of app whose score waits, which the old sentence denied.
+    /^Features count for 40%, file compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app needs a features grade to get a score, and a grade in every category that applies to get a letter\. Until then its score says “so far”\. We hold back the score of an app we make until every grade is in, and of an app whose file test could still change it a lot\./,
   );
 });
 
@@ -665,7 +667,8 @@ it("says why User feedback is left out when only the original has that grade", (
   expect(note(product("Compositor", null, "unsearched"))).toBe(
     others + " We’re still collecting user reports for Compositor.",
   );
-  const general = "Compatibility, performance and user feedback aren’t graded.";
+  // oracle-change: Photoshop has a user feedback grade, so the page can’t say it isn’t graded.
+  const general = others + " Only Photoshop has a user feedback grade.";
   expect(note(product("Compositor", null, "checking"))).toBe(general);
   // With several alternatives, the sentence would single one out.
   expect(
@@ -701,6 +704,44 @@ it("only says a grade is missing when nothing in its column has one", () => {
     // oracle-change: Overall has its own sentence when it’s missing, so it isn’t in this list.
     "Features, compatibility, performance, user feedback and development aren’t graded.",
   );
+});
+
+it("says which grades only the original has, since they count toward its score", () => {
+  const original = originalValues({
+    name: "Figma",
+    features: 90,
+    performance: null,
+    feedback: null,
+    development: 100,
+    compares: true,
+    standard: "It made the format.",
+  });
+  const app = graded({ slug: "miro" });
+  const note = (from: typeof original) => gradeCoverage([from, app]).note;
+  expect(original.pending).toBeUndefined();
+  expect(gradeCoverage([original, app]).shown[2]).toBe(false);
+  expect(note(original)).toContain("Only Figma has a compatibility grade.");
+  expect(note(original)).not.toContain("ompatibility isn’t graded");
+  // The first alternative with the grade brings the column back.
+  const tested = gradeCoverage([original, graded({})]);
+  expect(tested.shown[2]).toBe(true);
+  expect(tested.note).not.toContain("Only Figma");
+});
+
+it("doesn’t wait for grades of a product that’s no longer available", () => {
+  const arc = originalValues({
+    name: "Arc",
+    features: null,
+    performance: null,
+    feedback: null,
+    development: null,
+    compares: false,
+    discontinued: true,
+  });
+  expect(arc.pending).toBeUndefined();
+  expect(overallLine(arc)).toBe("- Overall · No longer available");
+  const zen = graded({ slug: "arc" });
+  expect(gradeCoverage([arc, zen]).note ?? "").not.toContain("Arc");
 });
 
 it("shows the release history of an app outside the feature table", () => {
