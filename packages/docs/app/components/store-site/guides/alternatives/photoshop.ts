@@ -31,6 +31,12 @@ export const photoshopAlternatives: AlternativesGuide = {
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=45566668",
         },
+        {
+          kind: "bad",
+          text: "I'm really tired of shelling out $90/month for Photoshop, Illustrator and Acrobat...",
+          source: "Hacker News, 2025",
+          url: "https://news.ycombinator.com/item?id=43396187",
+        },
       ],
       link: [
         "Visit Adobe Photoshop",
