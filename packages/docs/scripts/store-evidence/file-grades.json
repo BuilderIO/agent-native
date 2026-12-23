@@ -41,10 +41,12 @@
   },
   "typora": {
     "label": "Markdown files that passed",
-    "total": 18,
-    "passed": {},
+    "total": 20,
+    "note": "Graded on 20 public Markdown files from open-source projects. One is only a short footnote sample. Typora itself got 7 right out of the 18 we counted for it.",
+    "passed": {
+      "StackEdit": 11
+    },
     "counts": {
-      "StackEdit": "9 of 18 Markdown files from open-source projects passed so far. Two more aren’t included yet. An app needs 20 different files for a letter, so we show only the count. Typora itself got 7 of these 18 right.",
       "MarkText": "8 of 18 Markdown files from open-source projects passed. An app needs 20 different files for a letter, so we show only the count. Typora itself got 7 of these 18 right.",
       "Zettlr": "3 of 18 Markdown files from open-source projects passed. An app needs 20 different files for a letter, so we show only the count. Typora itself got 7 of these 18 right.",
       "Typora": "7 of 18 Markdown files from open-source projects displayed correctly in its free trial on a Mac and kept our heading edit. We didn’t give Typora a letter because this test is for the apps you’d switch to."
