@@ -9,43 +9,7 @@ export const miroAlternatives: AlternativesGuide = {
   original: {
     intro:
       "Miro is a shared whiteboard with nearly everything a workshop needs, from sticky notes to votes.",
-    slides: [
-      {
-        src: "/store-preview/guides/miro-alternatives/sticky-notes-miro.webp",
-        alt: "Miro with rows of colored sticky notes and three named cursors",
-        caption:
-          "Miro shows who is moving which note. Miro’s own illustration.",
-        source: "https://miro.com/brainstorming/",
-        width: 1600,
-        height: 1200,
-      },
-      {
-        src: "/store-preview/guides/miro-alternatives/flowchart-miro.webp",
-        alt: "An order flowchart in Miro with purple, blue and yellow shapes",
-        caption:
-          "Miro’s flowchart shapes look finished from the start. Miro’s own illustration.",
-        source: "https://miro.com/flowchart/",
-        width: 1600,
-        height: 1200,
-      },
-      {
-        src: "/store-preview/guides/miro-alternatives/templates-miro.webp",
-        alt: "Miro’s template window open on the ideation and brainstorming section",
-        caption:
-          "Miro’s templates give a workshop a starting point. Miro’s own illustration.",
-        source: "https://miro.com/whiteboard/",
-        width: 1600,
-        height: 1200,
-      },
-      {
-        src: "/store-preview/guides/miro-alternatives/vote-timer-miro.webp",
-        alt: "Miro with a timer counting down above colored sticky notes that people are voting on",
-        caption: "Miro runs a vote against the clock. Miro’s own illustration.",
-        source: "https://miro.com/whiteboard/",
-        width: 792,
-        height: 528,
-      },
-    ],
+    slides: [],
     review: {
       intro:
         "Miro is one huge board that never runs out of room. You put sticky notes, arrows, documents and tables wherever you like, and other people’s cursors move around you as they work. There’s a lot of it, so **expect to ignore half the buttons at first**.",

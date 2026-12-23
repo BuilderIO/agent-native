@@ -92,13 +92,6 @@ export const excalidraw: AppGuide = {
               width: 2880,
               height: 1800,
             },
-            {
-              label: "Miro",
-              src: "/store-preview/guides/excalidraw-review/sticky-notes-miro.webp",
-              alt: "Miro’s own picture of a brainstorm, with rows of colored sticky notes and three named cursors",
-              width: 1600,
-              height: 1200,
-            },
           ],
         },
         {
@@ -111,14 +104,6 @@ export const excalidraw: AppGuide = {
             "**Falls short:** Everyone with the live link can edit. If people should only look, send a fixed copy or pay for Plus.",
           ],
         },
-      ],
-      credit: [
-        "Sources: ",
-        {
-          text: "Miro picture from its maker",
-          href: "https://miro.com/brainstorming/",
-        },
-        ".",
       ],
     },
     {
@@ -169,7 +154,7 @@ export const excalidraw: AppGuide = {
       blocks: [
         {
           text: [
-            "This is where people disagree. **You can straighten the lines and pick a plain font, but the result never looks like a formal document.** For a workshop or a design review, that’s a strength. One person who draws at work says the look “makes it clear designs are rough and not blueprints”. Miro’s shapes look finished from the start.",
+            "This is where people disagree. **You can straighten the lines and pick a plain font, but the result never looks like a formal document.** For a workshop or a design review, that’s a strength. One person who draws at work says the look “makes it clear designs are rough and not blueprints”.",
           ],
         },
         {
@@ -180,13 +165,6 @@ export const excalidraw: AppGuide = {
               alt: "A late flight plan in Excalidraw, with colored rows for operations, crew and passengers and two sticky notes",
               width: 2880,
               height: 1800,
-            },
-            {
-              label: "Miro",
-              src: "/store-preview/guides/excalidraw-review/flowchart-miro.webp",
-              alt: "Miro’s own picture of an order flowchart with neat purple, blue and yellow shapes",
-              width: 1600,
-              height: 1200,
             },
           ],
         },
@@ -203,11 +181,6 @@ export const excalidraw: AppGuide = {
       ],
       credit: [
         "Sources: ",
-        {
-          text: "Miro picture from its maker",
-          href: "https://miro.com/flowchart/",
-        },
-        ", ",
         {
           text: "The person who likes the rough look",
           href: "https://news.ycombinator.com/item?id=47571719",
@@ -253,7 +226,7 @@ export const excalidraw: AppGuide = {
       "https://plus.excalidraw.com/pricing",
     ],
     [
-      "Is Excalidraw Plus or Miro better value for a team?",
+      "Should a team choose Excalidraw Plus or Miro?",
       "**Choose by what your team needs.** Excalidraw Plus adds folders and comments. Miro lists voting and a timer from Starter up.",
       "Miro’s plans",
       "https://miro.com/pricing/",

@@ -346,10 +346,10 @@ export const miro: GuideData = {
       "https://plus.excalidraw.com/docs/self-hosting/excalidraw-open-source-selfhosting",
     ],
     [
-      "What does Miro’s new owner change?",
-      "**Miro cut many jobs in December 2026, and says nothing changes for customers.** We found no announced price change.",
-      "Miro’s note about the job cuts",
-      "https://miro.com/blog/important-update-miro-team/",
+      "What did Miro announce about Bending Spoons?",
+      "Miro announced in September 2026 that it had agreed to be acquired by Bending Spoons.",
+      "Miro’s announcement",
+      "https://miro.com/blog/miro-bending-spoons/",
     ],
     [
       "Who should switch, and who should stay with Miro?",
