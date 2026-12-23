@@ -378,7 +378,7 @@ export const premiereProAlternatives: AlternativesGuide = {
     },
     shotcut: {
       intro:
-        "Shotcut is a free desktop editor with one viewer for both source footage and the finished cut. It gets a D overall because it can’t open Premiere Pro projects.",
+        "Shotcut is a free desktop editor with one viewer for both source footage and the finished cut. It gets a D overall because we found no way to open a Premiere Pro project or an editable timeline from Premiere in it.",
       slides: [
         {
           src: "/store-preview/guides/premiere-pro/main-shotcut.webp",

@@ -299,7 +299,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Arc stopped working on Mac and Windows on December 22, 2026, so we couldn't time it.",
+          "Arc stopped working on Mac and Windows on December 22, 2026, so we have no Arc times to compare with.",
         status: "Can't test yet",
       },
     },
@@ -311,7 +311,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Arc stopped working on Mac and Windows on December 22, 2026, so we couldn't time it.",
+          "Arc stopped working on Mac and Windows on December 22, 2026, so we have no Arc times to compare with.",
         status: "Can't test yet",
       },
     },
@@ -549,22 +549,12 @@ export const gradeReasons: Partial<
           "Both tools work directly on your code, so you can switch without converting a project file.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence:
-          "We’re checking our speed test results before we publish them.",
-        status: "Not graded",
-      },
     },
     OpenCode: {
       Compatibility: {
         sentence:
           "Both tools work directly on your code, so you can switch without converting a project file.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence:
-          "We’re checking our speed test results before we publish them.",
-        status: "Not graded",
       },
     },
   },
@@ -657,9 +647,8 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence:
-          "We’re checking our speed test results before we publish them.",
-        status: "Not graded",
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
       },
     },
     DataGrip: {
@@ -669,9 +658,8 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence:
-          "We’re checking our speed test results before we publish them.",
-        status: "Not graded",
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
       },
     },
   },
@@ -688,7 +676,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence: "We haven’t timed dbdiagram.io and drawDB yet.",
+        sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
       },
       "User feedback": {
@@ -709,7 +697,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "We haven’t timed dbdiagram.io and drawDB yet.",
+        sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2439,9 +2427,8 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence:
-          "We’re checking our speed test results before we publish them.",
-        status: "Not graded",
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
       },
     },
     TablePlus: {
@@ -2451,9 +2438,8 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence:
-          "We’re checking our speed test results before we publish them.",
-        status: "Not graded",
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
       },
     },
   },
@@ -3130,9 +3116,8 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence:
-          "We’re checking our speed test results before we publish them.",
-        status: "Not graded",
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
       },
     },
     DataGrip: {
@@ -3142,9 +3127,8 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence:
-          "We’re checking our speed test results before we publish them.",
-        status: "Not graded",
+        sentence: "We haven’t finished timing these apps yet.",
+        status: "Not tested",
       },
     },
   },
@@ -3248,7 +3232,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence: "We haven’t timed dbdiagram.io and drawDB yet.",
+        sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
       },
       "User feedback": {
@@ -3269,7 +3253,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "We haven’t timed dbdiagram.io and drawDB yet.",
+        sentence: "We haven’t finished timing these apps yet.",
         status: "Not tested",
       },
       "User feedback": {
@@ -4202,22 +4186,12 @@ export const gradeReasons: Partial<
           "Both tools work directly on your code, so you can switch without converting a project file.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence:
-          "We’re checking our speed test results before we publish them.",
-        status: "Not graded",
-      },
     },
     OpenCode: {
       Compatibility: {
         sentence:
           "Both tools work directly on your code, so you can switch without converting a project file.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence:
-          "We’re checking our speed test results before we publish them.",
-        status: "Not graded",
       },
     },
   },
@@ -4975,7 +4949,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Arc stopped working on Mac and Windows on December 22, 2026, so we couldn't time it.",
+          "Arc stopped working on Mac and Windows on December 22, 2026, so we have no Arc times to compare with.",
         status: "Can't test yet",
       },
     },
