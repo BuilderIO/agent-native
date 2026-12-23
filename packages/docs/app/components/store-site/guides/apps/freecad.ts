@@ -37,9 +37,12 @@ export const freecad: AppGuide = {
       src: "/store-preview/guides/freecad-review/extruder.webp",
       alt: "A red and black 3D printer toolhead on a rail in FreeCAD, with its parts listed on the left",
       caption:
-        "We opened this STEP assembly by hand and selected the tube in the tree. We didn’t edit or move the assembly. Stealthburner CW2.5 by Voron Design contributors, GPL v3.",
-      source:
-        "https://github.com/VoronDesign/Voron-Stealthburner/blob/1572a42e6df5d2f0ddf04a2145be4dc9c3693723/CAD/Stealthburner_CW2.5_Assembly.step",
+        "We opened this STEP assembly by hand and selected the tube in the tree. We didn’t edit or move the assembly.",
+      credit: {
+        text: "Stealthburner CW2.5 by Voron Design contributors, GPL v3",
+        href: "https://github.com/VoronDesign/Voron-Stealthburner/blob/1572a42e6df5d2f0ddf04a2145be4dc9c3693723/CAD/Stealthburner_CW2.5_Assembly.step",
+        license: "https://www.gnu.org/licenses/gpl-3.0.html",
+      },
     },
     {
       src: "/store-preview/guides/freecad-review/carrier.webp",
@@ -51,9 +54,12 @@ export const freecad: AppGuide = {
       src: "/store-preview/guides/freecad-review/drawing.webp",
       alt: "An A3 sheet in FreeCAD showing four views of the carrier and six dimensions",
       caption:
-        "Our first drawing still needs hole callouts and a pocket depth. A3 template by Benjamin May, CC0.",
-      source:
-        "https://github.com/FreeCAD/FreeCAD/blob/26.3/src/Mod/TechDraw/Templates/ISO/A3_Landscape_ISO5457_minimal.svg",
+        "Our first drawing still needs hole callouts and a pocket depth.",
+      credit: {
+        text: "A3 template by Benjamin May, CC0",
+        href: "https://github.com/FreeCAD/FreeCAD/blob/26.3/src/Mod/TechDraw/Templates/ISO/A3_Landscape_ISO5457_minimal.svg",
+        license: "https://creativecommons.org/publicdomain/zero/1.0/",
+      },
     },
     {
       src: "/store-preview/guides/freecad-review/valve.webp",
@@ -61,17 +67,9 @@ export const freecad: AppGuide = {
       caption:
         "FreeCAD refused the valve. The plate behind the message is the part we already had open.",
     },
-    {
-      src: "/store-preview/guides/freecad-review/control-panel-solidworks.webp",
-      alt: "SOLIDWORKS highlights small fasteners in blue on a control panel",
-      caption:
-        "SOLIDWORKS shows the fasteners selected together. The maker’s picture uses a different assembly.",
-      source:
-        "https://blogs.solidworks.com/products/solidworks/whats-new-in-solidworks-2026-design",
-    },
   ],
   originalLead:
-    "/store-preview/guides/freecad-review/control-panel-solidworks.webp",
+    "/store-preview/guides/solidworks/control-panel-solidworks.webp",
   headline: "Where are the tools I know from SOLIDWORKS?",
   body: "The tree on the left will look familiar. Open a sketch there to change the outline, or edit the step called Pad to change how thick the part is. **The workbench you pick at the top determines which tools you see.** We used Part Design for the solid, TechDraw for the sheet and CAM for the cuts.\n\nWhat you select matters too. On our bent bracket the wall tool stayed gray when we picked the narrow face. Selecting the edge brought it to life.",
   result:

@@ -38,28 +38,26 @@ export const qcad: AppGuide = {
       src: "/store-preview/guides/qcad-review/01-plan.webp",
       alt: "Garden House floor plan open in QCAD Community with the glazing layer selected in the layer list",
       caption:
-        "QCAD puts the layer list above the properties of the selected line. We made the glazing cyan so it stood out against the walls. Our drawing, CC0. QCAD project icons, CC BY 3.0.",
-      source:
-        "https://github.com/qcad/qcad/blob/14047b788a2fe33ff0ff034d23e7624ae5e3efc4/LICENSE.txt",
+        "QCAD puts the layer list above the properties of the selected line. We made the glazing cyan so it stood out against the walls.",
+      credit: {
+        text: "Our drawing, CC0. QCAD project icons, CC BY 3.0",
+        href: "https://github.com/qcad/qcad/blob/14047b788a2fe33ff0ff034d23e7624ae5e3efc4/LICENSE.txt",
+        license: "https://creativecommons.org/licenses/by/3.0/",
+      },
     },
     {
       src: "/store-preview/guides/qcad-review/02-keyboard.webp",
       alt: "A keyboard plate in QCAD Community with an orange edge above the switch openings",
       caption:
-        "We recolored the top edge to check that a change survived saving. Atomic plate by OLKB, adapted under CC BY-SA 4.0. QCAD project icons, CC BY 3.0.",
-      source:
-        "https://github.com/OLKB/olkb_parts/blob/b3693b0c0fa690420ca8233ea394299650219434/atomic/tops/TOPAUN50.dxf",
-    },
-    {
-      src: "/store-preview/guides/qcad-review/office-plan-autocad.webp",
-      alt: "An office plan in AutoCAD for Mac with chairs selected in green beside the Detect palette",
-      caption:
-        "Autodesk’s picture of AutoCAD for Mac shows repeated chairs in an office plan. It’s a different drawing.",
-      source:
-        "https://help.autodesk.com/cloudhelp/2027/ENU/AutoCAD-MAC-WhatsNew/files/GUID-81FF4C76-6077-4D2B-9081-250BDBEA645D.htm",
+        "We recolored the top edge to check that a change survived saving.",
+      credit: {
+        text: "Atomic plate by OLKB, adapted under CC BY-SA 4.0. QCAD project icons, CC BY 3.0",
+        href: "https://github.com/OLKB/olkb_parts/blob/b3693b0c0fa690420ca8233ea394299650219434/atomic/tops/TOPAUN50.dxf",
+        license: "https://creativecommons.org/licenses/by-sa/4.0/",
+      },
     },
   ],
-  originalLead: "/store-preview/guides/qcad-review/office-plan-autocad.webp",
+  originalLead: "/store-preview/guides/autocad/office-plan-autocad.webp",
   headline: "How much of my AutoCAD routine carries over?",
   body: "You can type below the drawing and check a selected line in the Property Editor on the right. On our house plan, we used the layer list above it to hide the glass while working on nearby lines, then locked the glass so we couldn’t select it by mistake.\n\n**Try your three most common commands before a deadline.** L started a line as expected. TR started a rectangular selection when we wanted to trim. C and O gave errors. We used C2 for a circle, LP for a parallel line and the Trim tool for the cut.",
   result:
