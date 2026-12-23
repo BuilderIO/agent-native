@@ -94,9 +94,10 @@ upload commands.
 ```
 
 ```css
+/* i18n-copy-ignore: column widths only, no words changed. */
 .deployment-target-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(max(150px, 30%), 1fr));
   gap: 10px;
 }
 .deployment-target {
@@ -134,11 +135,6 @@ upload commands.
 }
 [data-theme="dark"] .deployment-target-logo-dark {
   display: block;
-}
-@media (max-width: 640px) {
-  .deployment-target-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 ```
 
