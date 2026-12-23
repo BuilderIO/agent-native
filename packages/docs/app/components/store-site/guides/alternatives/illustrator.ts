@@ -8,7 +8,7 @@ export const illustratorAlternatives: AlternativesGuide = {
     "Illustrator and VectorCraft’s web version put the drawing tools on the left and the settings on the right. Both let you hide or lock individual layers. **SVG-Edit opens in your browser with a white canvas and a small strip of tools. It needs an SVG copy of an Illustrator drawing.**",
   original: {
     intro:
-      "The standard for professional logos, packaging and print, and the file format everyone else asks for.",
+      "The standard for professional logos, packaging and print, with native support for .ai files.",
     slides: [
       {
         src: "/store-preview/workflows/illustrator-window.webp",
@@ -188,7 +188,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         good: [
           "**You can be done in a couple of minutes.** There’s nothing to install and no account. Open the file, click the shape, pick a new color and save.",
           "**You can type the exact answer.** Open the code behind the drawing and change a width or a color by hand. That’s handy when a website needs one precise shade.",
-          "**Illustrator can open what you save.** SVG is a format both understand, so a quick fix here doesn’t cut you off from anyone.",
+          "**Illustrator can open SVG files.** Both apps support the format, so you can take a simple edit back to Illustrator.",
         ],
         bad: [
           "**It won’t open an .ai file.** Somebody has to save the drawing as SVG first, so it can’t rescue old Illustrator work alone.",
@@ -233,7 +233,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           },
           {
             q: "Can SVG-Edit make a PDF for a printer?",
-            a: "No, not one a printer will want. Its PDF holds a flat picture of your drawing, so edges can go soft when it’s enlarged. Send the SVG, or make the PDF in VectorCraft or Illustrator.",
+            a: "SVG-Edit puts a flat picture of your drawing inside the PDF, so edges can go soft when it’s enlarged. Ask your printer whether that works, or make the PDF in VectorCraft or Illustrator.",
             sources: [
               [
                 "SVG-Edit’s PDF code",

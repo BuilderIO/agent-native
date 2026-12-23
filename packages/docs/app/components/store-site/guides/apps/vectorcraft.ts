@@ -36,7 +36,7 @@ export const vectorcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "VectorCraft is a free drawing app for logos, icons, posters and maps, laid out so much like Illustrator that you can follow most tutorials written for it. **It’s at its best when you hand over a finished PDF or SVG.** The first version only came out in October 2026, so keep copies of anything you care about.",
+      "VectorCraft is a free drawing app for logos, icons, posters and maps, with a layout familiar to Illustrator users. **It’s at its best when you hand over a finished PDF or SVG.** The first version only came out in October 2026, so keep copies of anything you care about.",
     good: [
       "**VectorCraft’s makers list .ai support.** You can try opening the original before asking for an SVG copy.",
       "**It goes well past basic shapes.** The makers list Image Trace, gradient mesh and several artboards in one file.",
@@ -47,7 +47,7 @@ export const vectorcraft: AppGuide = {
     ],
   },
   headline: "How does VectorCraft feel next to Illustrator?",
-  body: "Like sitting at a colleague's desk. VectorCraft's tools run down the left, and layers and properties sit on the right. **You can follow an Illustrator tutorial and find most of the buttons.** It's also young, and some people report crashes and drawing tablets that don't respond.",
+  body: "Like sitting at a colleague's desk. VectorCraft's tools run down the left, and layers and properties sit on the right. **Many of the tools are in familiar places.** It's also young, and some people report crashes and drawing tablets that don't respond.",
   result:
     "VectorCraft puts the drawing tools on the left and the settings for the selected object on the right.",
   snag: "Effects and some brushes arrive in VectorCraft as plain shapes. It can save .ai too, but layers and effects may not survive the trip. Its makers call it about two-thirds ready for professional work.",

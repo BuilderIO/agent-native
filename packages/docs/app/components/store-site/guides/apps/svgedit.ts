@@ -123,7 +123,7 @@ export const svgedit: AppGuide = {
     ],
     [
       "Can SVG-Edit make a PDF for a printer?",
-      "No, not one a printer will want. Its PDF holds a flat picture of your drawing, so edges can go soft when it’s enlarged. Send the SVG, or make the PDF in VectorCraft or Illustrator.",
+      "SVG-Edit puts a flat picture of your drawing inside the PDF, so edges can go soft when it’s enlarged. Ask your printer whether that works, or make the PDF in VectorCraft or Illustrator.",
       "SVG-Edit’s PDF code",
       "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/packages/svgcanvas/core/svg-exec.js",
     ],
