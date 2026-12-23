@@ -99,7 +99,7 @@ export function development(product: string) {
     score: record ? releaseScore(record) : null,
     releases: record,
     changes,
-  };
+  } as const;
 }
 export type ProductDevelopment = NonNullable<ReturnType<typeof development>>;
 
