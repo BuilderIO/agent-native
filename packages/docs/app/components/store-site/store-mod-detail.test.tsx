@@ -91,10 +91,12 @@ it.each(mods.filter(hasModDetail))(
     const narration = ["", "-after"].map((step) =>
       modPicture(`hyperframes-linked-narration${step}`),
     );
-    const shown = [...heroes].map((hero) => hero.getAttribute("src"));
-    expect(narration.every((src) => shown.includes(src))).toBe(
-      mod.id === "hyperframes-linked-narration",
-    );
+    const shown = [...heroes].map((hero) => hero.getAttribute("src") ?? "");
+    if (mod.id === "hyperframes-linked-narration") {
+      expect(shown).toEqual(narration);
+    } else {
+      expect(shown.filter((src) => narration.includes(src))).toEqual([]);
+    }
   },
 );
 
