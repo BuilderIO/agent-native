@@ -15,7 +15,7 @@ export const cadcraft: AppGuide = {
     "CADCraft’s web app is an option for a 2D plan that won’t go back to AutoCAD, if you can get a DXF. **Keep AutoCAD if a client needs an editable drawing back.**",
   verdict: {
     intro:
-      "Agent-Native installs CADCraft’s web edition. Its drawing tools sit on the left, with a command line below the plan and the Properties panel on the right.",
+      "Agent-Native installs CADCraft’s web edition. Its drawing tools sit on the left, with a command line below the drawing and the Properties panel on the right.",
     good: [
       "**Keep holes clear when you shade a part.** The hatch on our panel left the holes clear. We could still change its scale after reopening the DXF in the web app. A monochrome plot turned the cyan hatch black in a one-page A4 PDF.",
       "**Line up walls precisely.** CADCraft lists tools that snap to the end or midpoint of a line and to the intersection of two lines.",

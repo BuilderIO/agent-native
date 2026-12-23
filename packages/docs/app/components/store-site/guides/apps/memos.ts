@@ -13,7 +13,15 @@ export const memos: AppGuide = {
   choice: "A free, open-source stream of quick notes",
   reason:
     "Memos suits people who write many short notes and want them on their own machine.",
-  slides: [],
+  slides: [
+    {
+      src: "/store-preview/guides/memos/memos-notes.png",
+      alt: "Memos with one note, Balcony garden, first jobs, a checklist of three tasks and the tags garden and spring in the sidebar",
+      caption: "Memos 26.11.3 with a made-up note.",
+      width: 2880,
+      height: 1800,
+    },
+  ],
   originalLead: "/store-preview/guides/apple-notes/notes-checklist-photo.webp",
   verdict: {
     intro:
@@ -114,7 +122,7 @@ export const memos: AppGuide = {
         text: "Apple’s App Store description of Notes",
         href: "https://apps.apple.com/us/app/notes/id1110145109",
       },
-      " and its Mac import and export guide. The pictures show our own notes in Apple Notes 4.13.",
+      " and its Mac import and export guide. The pictures show our own notes in Memos 26.11.3 and Apple Notes 4.13.",
     ],
   ],
 };
