@@ -1139,7 +1139,8 @@ function sqlClaimsMetrics(
       if (start !== undefined) close.set(start, i);
     }
     if (token.kind === "word" && token.value === "select") {
-      if (opens.length > 0) nestedQueries.add(opens[opens.length - 1]);
+      const open = opens.length ? opens[opens.length - 1] : undefined;
+      if (open !== undefined) nestedQueries.add(open);
     }
   }
   if (hasUnsupportedResultClaim(sql.slice(offset))) return true;
@@ -1154,14 +1155,14 @@ function sqlClaimsMetrics(
       if (code[start] === "on" && code[start + 1] === "(")
         start = (close.get(start + 1) ?? start) + 1;
     }
-    const alias = tokens[end - 1];
+    const alias = end > start ? tokens[end - 1] : undefined;
     if (end - start >= 2 && code[end - 2] === "as") end -= 2;
     else if (
       end - start >= 2 &&
-      (alias.kind === "quoted-identifier" || alias.kind === "word") &&
+      (alias?.kind === "quoted-identifier" || alias?.kind === "word") &&
       code[end - 1] !== "end" &&
       code[end - 2] !== "::" &&
-      (tokens[end - 2].kind === "number" ||
+      (tokens[end - 2]?.kind === "number" ||
         code[end - 2] === ")" ||
         code[end - 2] === "end" ||
         numericType.test(code[end - 2] ?? ""))
