@@ -35,7 +35,7 @@ export function InstallCommand({ location }: { location: StartCtaLocation }) {
     <button
       type="button"
       dir="ltr"
-      onClick={handleCopy}
+      onClick={() => void handleCopy()}
       aria-label={`${t("homepage.install.copyCommand")}: ${INSTALL_COMMAND}`}
       className={CLASSES}
     >

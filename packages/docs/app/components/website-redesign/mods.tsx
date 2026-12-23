@@ -22,7 +22,10 @@ function Example() {
   const root = useRef<HTMLDivElement>(null);
   const shots = useRef<Partial<Record<Version, HTMLImageElement | null>>>({});
   const wanted = useRef<Version>("family");
-  const [shown, setShown] = useState<{ now: Version; last?: Version }>({
+  const [shown, setShown] = useState<{
+    now: Version;
+    last?: Version | undefined;
+  }>({
     now: "family",
   });
   const [paused, setPaused] = useState(false);
@@ -79,9 +82,6 @@ function Example() {
                   className="framework-mods-shot"
                 >
                   <img
-                    ref={(img) => {
-                      shots.current[version] = img;
-                    }}
                     src={`${PICTURES}${version}.webp`}
                     srcSet={`${PICTURES}${version}-800.webp 800w, ${PICTURES}${version}.webp 1600w`}
                     sizes="(min-width: 1024px) 660px, 80vw"
@@ -91,6 +91,9 @@ function Example() {
                     loading="lazy"
                     decoding="async"
                     className={beforeAfterShot}
+                    ref={(img) => {
+                      shots.current[version] = img;
+                    }}
                   />
                 </span>
               ))}
