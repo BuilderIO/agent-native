@@ -32,35 +32,11 @@ export const substance3dPainter: GuideData = {
     },
     {
       name: "ArmorPaint",
-      love: "**Painting directly on a model appealed to people.** One user made a brush for painting fur in layers.",
-      miss: "**Getting started took time.** One person struggled with the basics and wanted more tutorials. Another found the layer controls confusing.",
-      quotes: [
-        {
-          text: "All I wanted to do was drag and drop in 3D objects and color them and the software does that perfectly.",
-          source: "Bluesky, 2024",
-          href: "https://bsky.app/profile/miithrii.vtubers.social/post/3larkw5vurc2t",
-        },
-        {
-          text: "In the end I was able to create a satisfactory fur brush that can be used for layering much like in other digital painting programs.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/hexacyclus.bsky.social/post/3motdmcgmbc2p",
-        },
-        {
-          text: "There needs to be more YouTube tutorials.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/ohmdragonlightning.bsky.social/post/3mkbmebik4s24",
-        },
-        {
-          text: "Tried ArmorPaint but it feels like my hands are tied with that software, so would love to see other alternatives pop up.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/nostalgianinja.com/post/3mdwcq6elnk2s",
-        },
-      ],
+      miss: "**One person found the layer controls confusing.**",
     },
     {
       name: "Material Maker",
       love: "**Making textures from scratch can be fun.** One person came for help with normal maps and stayed to make whole textures. Another found it easier to use than Substance Designer.",
-      miss: "**One person had to restart the app often.** Another found that the default lighting made materials look flat in the preview.",
       quotes: [
         {
           text: "Surprisingly I found it much easier and enjoyable to use.",
@@ -71,16 +47,6 @@ export const substance3dPainter: GuideData = {
           text: "I honestly only got Material Maker to help me out with making some normal maps but it turns out making your own textures from scratch is actually pretty fun",
           source: "Bluesky, 2026",
           href: "https://bsky.app/profile/youmegravity.itch.io/post/3myhiq3lzws2m",
-        },
-        {
-          text: "It also crashes or bugs out and needs restarting too often.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/ninealex.bsky.social/post/3mqjktlizks2y",
-        },
-        {
-          text: "materials in Material Maker always feel flat and muted due to their default lighting for the preview mesh.",
-          source: "Bluesky, 2026",
-          href: "https://bsky.app/profile/alapidis.bsky.social/post/3mcuup64e3k2y",
         },
       ],
     },

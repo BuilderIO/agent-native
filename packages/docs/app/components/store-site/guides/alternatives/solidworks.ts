@@ -269,12 +269,6 @@ export const solidworksAlternatives: AlternativesGuide = {
             url: "https://news.ycombinator.com/item?id=45262339",
           },
           {
-            kind: "good",
-            text: "OpenSCAD is great when you want to script everything, but FreeCAD's workflow for tweaking geometry beats re-running code.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/hansreloaded.bsky.social/post/3mgp7bozeny2y",
-          },
-          {
             kind: "bad",
             text: 'I use FreeCAD a lot, and the word I would use last to describe the UI is "discoverable".',
             source: "Hacker News, 2026",

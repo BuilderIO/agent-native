@@ -149,18 +149,6 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
             source: "Bluesky, 2026",
             url: "https://bsky.app/profile/youmegravity.itch.io/post/3myhiq3lzws2m",
           },
-          {
-            kind: "bad",
-            text: "It also crashes or bugs out and needs restarting too often.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/ninealex.bsky.social/post/3mqjktlizks2y",
-          },
-          {
-            kind: "bad",
-            text: "materials in Material Maker always feel flat and muted due to their default lighting for the preview mesh.",
-            source: "Bluesky, 2026",
-            url: "https://bsky.app/profile/alapidis.bsky.social/post/3mcuup64e3k2y",
-          },
         ],
         questions: [
           {
