@@ -105,7 +105,7 @@ export const univer: AppGuide = {
   ],
   compatibility: {
     heading: "Can Univer Sheets open an Excel workbook?",
-    body: "**Univer lists Excel import and export as paid features.** We haven’t tried the commercial version. For a small list, you can copy the cells and check the result. To work on a whole workbook without paying, consider LibreOffice Calc.",
+    body: "**Univer lists Excel import and export as paid features.** We haven’t tried the commercial version. For a small list, you can copy the cells and check the result. To work on a whole workbook without paying, consider LibreOffice Calc, and check the copy in Excel before you send it.",
     evidence: {
       label: "See what’s in each version",
       href: "https://univer.ai/pricing/",

@@ -188,7 +188,7 @@ export const excelAlternatives: AlternativesGuide = {
           "**It’s less eager to make dates.** When a script entered the part number 1-2 in Calc, it stayed as text. Excel for Mac and GenOffice Sheets treated it as a date.",
         ],
         bad: [
-          "**Sending files back to Excel is the risk.** Excel asked to repair six of the 18 workbooks a script saved in Calc, so open your copy there before you send it.",
+          "**Check the copy in Excel.** We saved workbooks in Calc with a script. Of 20 copies, seven kept our edit and looked right in both apps.",
           "**Large sheets can slow it down.** One person found Calc slow with many rows and prone to crashes.",
           "**Some newer charts don’t work.** A Pareto chart stayed blank in our test, and a funnel chart came out slanted.",
         ],
@@ -275,11 +275,11 @@ export const excelAlternatives: AlternativesGuide = {
         intro:
           "The ribbon in GenOffice Sheets is close to Excel’s, so **you won’t hunt for much**, and an AI agent sits beside the sheet. It’s only months old, so keep a backup.",
         good: [
-          "**Most copies looked right back in Excel.** Of the 18 workbooks we saved with GenOffice’s command-line tool, 17 looked right in Excel. We haven’t tested saving from the app’s window.",
           "**Its command-line tool kept the macros** in the files we saved. GenOffice Sheets can’t run them.",
           "**It’s careful with codes in a CSV file.** 1-2 stayed as it was, and 00123 kept its zeros. Typing them is different: 1-2 becomes a date and 00123 loses its zeros.",
         ],
         bad: [
+          "**Check the copy in Excel.** We haven’t finished our new Excel file test, so this app has no final count yet. We haven’t tested saving from the app’s window.",
           "**A designed workbook can be hard to read on screen.** In some templates, black areas hid the text in GenOffice Sheets. The colors stayed in the copies we saved with its command-line tool.",
           "**It can’t run macros, refresh Power Query or let several people edit at once.** In December 2026 its team said live editing together wasn’t on the roadmap.",
         ],
@@ -383,13 +383,13 @@ export const excelAlternatives: AlternativesGuide = {
         "How we saved it",
       ],
       rows: [
-        { app: "GenOffice Sheets", cells: [17, 17, 8, "Command-line tool"] },
-        { app: "LibreOffice Calc", cells: [12, 9, 7, "Script"] },
+        { app: "GridCraft", cells: [20, 11, 6, "Web version"] },
+        { app: "LibreOffice Calc", cells: [14, 9, 7, "Script"] },
       ],
       caption:
-        "We left out two Excel workbooks, leaving 18 of the 20 needed for a grade.",
+        "We finished 20 workbooks in GridCraft and LibreOffice Calc. The count for GenOffice Sheets isn’t final yet.",
     },
-    body: "Of the 18 workbooks saved with **GenOffice Sheets’ command-line tool**, 17 opened in Excel with our edit and looked right there. Eight looked right in GenOffice Sheets too. We haven’t tested saving from its window.\n\nOf the 18 saved by a script in **LibreOffice Calc**, 12 opened in Excel with our edit. Nine looked right in Excel and seven looked right in both apps. In one sheet, Calc turned a count of units into dollars.\n\nUniver lists Excel import and export as paid features.",
+    body: "We changed one cell in each workbook and opened the saved copy in Excel. **Check a copy of your own workbook before you send it.** We used GridCraft’s web version and a script in LibreOffice Calc.\n\nUniver lists Excel import and export as paid features.",
     evidence: {
       label: "What Univer’s paid version adds",
       href: "https://univer.ai/pricing/",
