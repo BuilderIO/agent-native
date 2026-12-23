@@ -692,7 +692,7 @@ describe("listWorkspaceApps", () => {
         })),
       );
       expect(run).toHaveBeenCalledTimes(2);
-    }, 15_000);
+    });
 
     it.each(["membership", "claim"])(
       "reports claim %s failures as unavailable",

@@ -2724,7 +2724,9 @@ export async function updateWorkspaceAppMetadata(input: {
     ...app,
     name: updated.name,
     description: updated.description,
-    whenToUse: updated.whenToUse,
+    ...(updated.whenToUse !== undefined
+      ? { whenToUse: updated.whenToUse }
+      : {}),
   };
 }
 
