@@ -84,6 +84,9 @@ const {
 } = await import("./build-server.js");
 const { hasMcpOAuthScope, signMcpOAuthAccessToken } =
   await import("./oauth-token.js");
+const { getMcpOAuthBearerSession } = await import("../server/auth.js");
+const { isCredentialMembershipUnavailable } =
+  await import("../server/credential-membership-unavailable.js");
 
 const SECRET = "verify-auth-secret";
 
@@ -1048,9 +1051,6 @@ describe("verifyAuth — connect-token revoke check", () => {
   ])(
     "checks domain-only OAuth through MCP and action bearer admission for %s",
     async (_name, mapping, membership, outcome) => {
-      const { getMcpOAuthBearerSession } = await import("../server/auth.js");
-      const { isCredentialMembershipUnavailable } =
-        await import("../server/credential-membership-unavailable.js");
       const issuer = "https://mail.example.test";
       const resource = issuer + "/mcp";
       const email = "oauth@example.com";
@@ -1096,25 +1096,34 @@ describe("verifyAuth — connect-token revoke check", () => {
         requestOrigin: issuer,
       });
       const session = await getMcpOAuthBearerSession(event);
-      if (outcome === "accepted") {
-        expect(res.identity?.orgId).toBe("org-domain");
-        expect(res.callerContext?.organization).toEqual({
-          scope: { kind: "identity", orgId: "org-domain" },
-          domain: { kind: "signed-claim", value: "example.test" },
-        });
-        expect(await resolveMcpIdentityOrgId(res.identity)).toBe("org-domain");
-        expect(session).toMatchObject({ email, orgId: "org-domain" });
-        expect(recordOAuthClientActivityMock).toHaveBeenCalledTimes(2);
-      } else {
-        expect(res).toEqual(
-          outcome === "unavailable"
-            ? { authed: false, unavailable: true }
-            : { authed: false, refusal: outcome },
-        );
-        expect(session).toBeNull();
-        expect(recordOAuthClientActivityMock).not.toHaveBeenCalled();
-        expect(touchTokenUsedMock).not.toHaveBeenCalled();
-      }
+      const accepted = outcome === "accepted";
+      const expectedAuth = accepted
+        ? expect.objectContaining({
+            authed: true,
+            identity: expect.objectContaining({ orgId: "org-domain" }),
+            callerContext: expect.objectContaining({
+              organization: {
+                scope: { kind: "identity", orgId: "org-domain" },
+                domain: { kind: "signed-claim", value: "example.test" },
+              },
+            }),
+          })
+        : outcome === "unavailable"
+          ? { authed: false, unavailable: true }
+          : { authed: false, refusal: outcome };
+      expect(res).toEqual(expectedAuth);
+      expect(
+        res.identity ? await resolveMcpIdentityOrgId(res.identity) : undefined,
+      ).toBe(accepted ? "org-domain" : undefined);
+      expect(session).toEqual(
+        accepted
+          ? expect.objectContaining({ email, orgId: "org-domain" })
+          : null,
+      );
+      expect(recordOAuthClientActivityMock).toHaveBeenCalledTimes(
+        accepted ? 2 : 0,
+      );
+      expect(touchTokenUsedMock).not.toHaveBeenCalled();
       expect(isCredentialMembershipUnavailable(event)).toBe(
         outcome === "unavailable",
       );
