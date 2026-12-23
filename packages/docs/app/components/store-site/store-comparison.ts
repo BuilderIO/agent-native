@@ -1,6 +1,6 @@
 import type en from "../../i18n/en-US";
 import type { DocsLocale } from "../docs-locale";
-import { alternativesGuide } from "./guides";
+import { alternativesGuide, withoutPictures } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { searchDescriptions } from "./guides/search-descriptions";
 import { alternativeGuide } from "./store-alternative-guides";
@@ -134,7 +134,10 @@ export function comparisonPage(
         features:
           locale === "en-US" ? listingCopy(app.id)?.features : undefined,
         image:
-          appScreenshots(app)[0]?.src ?? "/store-preview/icons/" + app.icon,
+          (locale === "en-US" && withoutPictures(app.id)
+            ? undefined
+            : appScreenshots(app)[0]?.src) ??
+          "/store-preview/icons/" + app.icon,
         source: app.source,
       }))
     : alternatives.map((entry) => ({

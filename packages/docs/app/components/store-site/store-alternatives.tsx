@@ -4,7 +4,7 @@ import {
   IconArrowRight,
   IconArrowUpRight,
 } from "@tabler/icons-react";
-import { useState } from "react";
+import { useState, type ComponentProps } from "react";
 import { Link } from "react-router";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
@@ -14,6 +14,7 @@ import {
   inPageOrder,
   originalGuide,
   reviewFor,
+  withoutPictures,
 } from "./guides";
 import { guideData, sharedEntry } from "./guides/comparisons";
 import { GuideStudies } from "./guides/studies";
@@ -51,7 +52,7 @@ import {
   EditorTiming,
   DesignSamples,
 } from "./store-editor-timing";
-import { EditorWindows } from "./store-editor-windows";
+import { EditorWindows, heroGrid, heroText } from "./store-editor-windows";
 import { appIcon, brandIcon, EvenIcon } from "./store-even-icon";
 import { ExtensionCatalog } from "./store-extension-catalog";
 import {
@@ -584,10 +585,7 @@ function heroImage(
   ) {
     const review = reviewFor(app.id);
     if (review)
-      return {
-        shot: review.window,
-        alt: review.window.alt,
-      };
+      return review.window && { shot: review.window, alt: review.window.alt };
   }
   const shots = appScreenshots(app);
   const shot = index === 0 ? page.shot : shots.at(0);
@@ -692,7 +690,8 @@ function heroImage(
   return { shot, alt: description ? app.name + ". " + description : app.name };
 }
 
-function ComparisonHero({
+/** The pictures beside a guide’s heading. A guide can have none. */
+function heroWindows({
   apps,
   page,
   slug,
@@ -702,7 +701,7 @@ function ComparisonHero({
   page: Page;
   slug: string;
   originalName: string;
-}) {
+}): ComponentProps<typeof EditorWindows> {
   const { decision } = page;
   const words = page.locale === "en-US" ? alternativesGuide(slug) : undefined;
   if (words && (words.outside || guideData(slug))) {
@@ -710,7 +709,9 @@ function ComparisonHero({
       ...inPageOrder(slug, [...apps, ...(words.outside ?? [])]).map((app) => ({
         name: app.name,
         icon: appIcon(app),
-        slide: reviewFor(app.id)?.window ?? words.apps[app.id]?.slides?.[0],
+        slide: withoutPictures(app.id)
+          ? undefined
+          : (reviewFor(app.id)?.window ?? words.apps[app.id]?.slides?.[0]),
       })),
       {
         name: originalName,
@@ -718,22 +719,20 @@ function ComparisonHero({
         slide: originalGuide(slug)?.window ?? words.original.slides?.[0],
       },
     ];
-    return (
-      <EditorWindows
-        note={words.heroNote}
-        windows={tour.flatMap(({ slide, ...item }) =>
-          slide
-            ? [
-                {
-                  ...item,
-                  shot: { width: 1600, height: 1000, ...slide },
-                  alt: slide.alt,
-                },
-              ]
-            : [],
-        )}
-      />
-    );
+    return {
+      note: words.heroNote,
+      windows: tour.flatMap(({ slide, ...item }) =>
+        slide
+          ? [
+              {
+                ...item,
+                shot: { width: 1600, height: 1000, ...slide },
+                alt: slide.alt,
+              },
+            ]
+          : [],
+      ),
+    };
   }
 
   const windows = apps
@@ -772,7 +771,7 @@ function ComparisonHero({
       alt: reference.caption,
     });
   }
-  return <EditorWindows windows={windows} note={words?.heroNote} />;
+  return { windows, note: words?.heroNote };
 }
 
 export function guideScreens(
@@ -1259,6 +1258,12 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     ? [primary, ...listed.filter((app) => app !== primary)]
     : [];
   const screens = guideScreens(guide, apps, page);
+  const hero = heroWindows({
+    slug: guide.slug,
+    originalName: screens.displayName(guide.name),
+    apps,
+    page,
+  });
   const single = apps.length === 1;
   const original = originalGuide(guide.slug);
   const scores = page.scores ?? [];
@@ -1346,8 +1351,8 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     .slice(0, 3);
   return (
     <>
-      <div className="grid items-center gap-8 md:grid-cols-2">
-        <div className="flex min-w-0 flex-col gap-5">
+      <div className={heroGrid(hero.windows.length)}>
+        <div className={heroText(hero.windows.length)}>
           <EvenIcon src={brandIcon(guide.slug)} size={52} />
           <h1 className={title}>{page.title}</h1>
           <p className={intro}>
@@ -1374,13 +1379,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             </div>
           )}
         </div>
-        <ComparisonHero
-          key={guide.slug}
-          slug={guide.slug}
-          originalName={screens.displayName(guide.name)}
-          apps={apps}
-          page={page}
-        />
+        {hero.windows.length > 0 && (
+          <EditorWindows key={guide.slug} {...hero} />
+        )}
       </div>
       {page.locale === "en-US" && scores.length > 0 && (
         <GradeTable products={products} />
