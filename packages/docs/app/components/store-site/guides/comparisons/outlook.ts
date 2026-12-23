@@ -86,7 +86,7 @@ export const outlook: GuideData = {
         note: "MailCraft’s desktop app can connect to it, though your company may need to approve that first. The edition in our Store can’t.",
         sources: [
           "",
-          "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/README.md?plain=1#L98",
+          "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/README.md?plain=1#L43-L98",
         ],
       },
       {
@@ -116,7 +116,7 @@ export const outlook: GuideData = {
         note: "MailCraft’s desktop app imports the file for free, but can’t save one. The edition in our Store can’t import it.",
         sources: [
           "",
-          "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/crates/ui-egui/src/import_pst.rs#L88-L91",
+          "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/docs/file-format-parity.md?plain=1#L17",
         ],
       },
       {

@@ -61,7 +61,7 @@ export const notecraft: AppGuide = {
   takeaway:
     "**Switch to NoteCraft if you type more than you draw, want your notes as files on your own computer, and will keep a backup.** Stay with OneNote if you write by hand, share notebooks or need your notes on an iPhone or iPad.",
   feedback:
-    "NoteCraft’s Features grade is a C because the edition in our Store can’t keep your notes after you close the tab, record sound or lock notes with a password. The desktop app can.\n\nNoteCraft’s public list of bug reports is never scored, because people go there when something breaks.",
+    "NoteCraft’s Features grade is a C because the edition in our Store loses your notes when you close the tab. Recording sound and locking sections with a password also need the desktop app.\n\nNoteCraft’s public list of bug reports is never scored, because people go there when something breaks.",
   original: "onenote",
   studies: {},
   stories: [
