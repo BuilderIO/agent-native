@@ -8,11 +8,12 @@ export const vectorcraft: AppGuide = {
   title: "VectorCraft review: Can it replace Illustrator in 2027?",
   description:
     "VectorCraft suits people who make their own logos, icons, posters or maps and hand over a PDF or SVG. Keep Illustrator if clients need an editable .ai file.",
-  edition: "Checked December 2026 · VectorCraft 0.27.0, from its own guides",
+  edition:
+    "Checked December 2026 · Get installs VectorCraft 0.25.3 for the web",
   choice:
     "A free, open-source Illustrator alternative for Mac, Windows, Linux and the browser",
   reason:
-    "VectorCraft puts the tools, panels and shortcuts where an Illustrator user expects them, and it opens many .ai files directly.",
+    "VectorCraft puts the tools, panels and shortcuts where an Illustrator user expects them, and its makers say it opens many .ai files.",
   window: {
     src: "/store-preview/apps/vectorcraft.webp",
     alt: "The Neon Drive poster in VectorCraft with the title selected",
@@ -37,7 +38,7 @@ export const vectorcraft: AppGuide = {
     intro:
       "VectorCraft is a free drawing app for logos, icons, posters and maps, laid out so much like Illustrator that you can follow most tutorials written for it. **It’s at its best when you hand over a finished PDF or SVG.** The first version only came out in October 2026, so keep copies of anything you care about.",
     good: [
-      "**You can open Illustrator files directly.** There’s no need to convert an .ai file to SVG first.",
+      "**VectorCraft’s makers list .ai support.** You can try opening the original before asking for an SVG copy.",
       "**It goes well past basic shapes.** The makers list Image Trace, gradient mesh and several artboards in one file.",
     ],
     bad: [

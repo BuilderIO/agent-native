@@ -106,7 +106,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         intro:
           "Open VectorCraft and you could mistake it for Illustrator, with the same column of tools on the left and settings on the right. **Your habits come with you**, down to many of the shortcuts. It’s also only months old, so save as you go.",
         good: [
-          "**You can open Illustrator files directly.** There’s no need to convert an .ai file to SVG first.",
+          "**VectorCraft’s makers list .ai support.** You can try opening the original before asking for an SVG copy.",
           "**It has the tools you’d miss first.** Its makers list Pathfinder, gradient mesh, image tracing and several artboards in one file. The browser version means you can look around before you install anything.",
         ],
         bad: [

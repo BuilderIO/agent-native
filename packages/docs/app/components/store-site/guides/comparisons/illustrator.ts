@@ -10,7 +10,7 @@ export const illustrator: GuideData = {
         id: "open-ai-files",
         name: "Open .ai files",
         values: ["verified", "partial", "missing"],
-        note: "VectorCraft opens .ai files. Objects with effects, several fills or some brushes come in as plain shapes. SVG-Edit needs an SVG.",
+        note: "VectorCraft’s makers say it opens many .ai files. Objects with effects, several fills or some brushes come in as plain shapes. SVG-Edit needs an SVG.",
         sources: [
           "https://helpx.adobe.com/illustrator/desktop/get-started/learn-the-basics/supported-file-formats.html",
           "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",
@@ -148,7 +148,7 @@ export const illustrator: GuideData = {
           "https://github.com/storytold/vectorcraft#readme",
           "https://github.com/SVG-Edit/svgedit#readme",
         ],
-        tested: [1, 2],
+        tested: [2],
       },
       {
         id: "draw-and-reshape-curves",
