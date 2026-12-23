@@ -1,0 +1,163 @@
+diff --git a/crates/engine-core/src/cmd/smart_cmds/contents.rs b/crates/engine-core/src/cmd/smart_cmds/contents.rs
+index 5b88773..9d8bf1a 100644
+--- a/crates/engine-core/src/cmd/smart_cmds/contents.rs
++++ b/crates/engine-core/src/cmd/smart_cmds/contents.rs
+@@ -27,17 +27,26 @@ pub(super) fn set_source(
+     let id = layer_param(s, p)?;
+     let doc = &s.active().ok_or(EngineError::NoDocument)?.doc;
+     let new = make(&doc.metadata, &smart(doc, id)?.source)?;
+-    set_shared_source(s, id, label, keep_psd, new)
++    set_shared_source(s, id, label, keep_psd, new, None)
+ }
+ 
+ // Keep the shared-instance transaction out of the per-command source-builder instantiations.
+-fn set_shared_source(s: &mut Session, id: LayerId, label: &str, keep_psd: bool, new: SmartSource) -> Result<Value> {
++fn set_shared_source(s: &mut Session, id: LayerId, label: &str, keep_psd: bool, new: SmartSource, replacement: Option<super::Size>) -> Result<Value> {
+     let (parent, contents_id, changed, warnings) = s.edit(label, |doc, _| {
+         let contents_id = smart(doc, id)?.contents_id;
+         let changed = instances(doc, contents_id);
+         let mut warnings = std::collections::BTreeSet::new();
+         for &instance in &changed {
+-            smart_mut(doc, instance)?.source = new.clone();
++            let sm = smart_mut(doc, instance)?;
++            if let (Some(size), Some(warp)) = (replacement, sm.warp.as_mut()) {
++                // Parameterize the same surface over the new image. Keep
++                // output control points and placement in the old frame.
++                let bounds = [0., 0., f64::from(size.width), f64::from(size.height)];
++                if warp.bounds != bounds && !warp.is_identity() {
++                    *warp = photocraft_geom::warp::Warp::custom(warp.to_mesh(1, 1), bounds);
++                }
++            }
++            sm.source = new.clone();
+             if !keep_psd {
+                 detach_psd(doc.layer_mut(instance).ok_or(EngineError::NoLayer(instance))?);
+             }
+@@ -110,8 +119,8 @@ pub fn replace_contents_from_bytes(s: &mut Session, p: &Value, file_name: &str,
+ 
+ /// Replace Contents from a file's name and bytes: what the desktop and web file pickers hand over.
+ pub fn replace_contents_bytes(s: &mut Session, id: LayerId, file_name: &str, bytes: Vec<u8>) -> Result<Value> {
+-    decode_source(file_name, &bytes)?; // fail before touching the document
+-    set_shared_source(s, id, "Replace Contents", false, SmartSource::Embedded { file_name: file_name.to_string(), bytes: Arc::new(bytes) })
++    let size = decode_source(file_name, &bytes)?.size; // fail before touching the document
++    set_shared_source(s, id, "Replace Contents", false, SmartSource::Embedded { file_name: file_name.to_string(), bytes: Arc::new(bytes) }, Some(size))
+ }
+ 
+ /// The file name and bytes of smart object `id`'s contents.
+diff --git a/crates/engine-core/src/cmd/smart_cmds/tests.rs b/crates/engine-core/src/cmd/smart_cmds/tests.rs
+index 30cf979..3897ebf 100644
+--- a/crates/engine-core/src/cmd/smart_cmds/tests.rs
++++ b/crates/engine-core/src/cmd/smart_cmds/tests.rs
+@@ -2045,3 +2045,35 @@ fn placed_box_is_the_source_rect_through_the_placement() {
+     let d = s.active().unwrap();
+     assert!(placed_box(&d.doc, d.doc.layer(LayerId(id)).unwrap()).is_none(), "a warped object keeps the warp's own box");
+ }
++
++#[test]
++fn replacement_fits_a_warp_even_after_a_psd_round_trip() {
++    let mut s = session(8);
++    paint(&mut s);
++    convert(&mut s);
++    s.execute("edit.transform.warp", json!({"style":"arc", "bend":30})).unwrap();
++    let before = active_smart(&s);
++    let original = before.warp.unwrap().to_mesh(1, 1);
++    let id = s.active().unwrap().active_layer.unwrap();
++    let replacement = Document::with_background("wide", Size::new(80, 20), ColorMode::Rgb, SampleType::U8, photocraft_color::Color::rgba(1., 0., 0., 1.));
++    let png = photocraft_io::export(&replacement, "png", &Default::default()).unwrap().bytes;
++    replace_contents_bytes(&mut s, id, "wide.png", png.clone()).unwrap();
++    let check = |sm: &SmartObject| {
++        let w = sm.warp.as_ref().unwrap();
++        for (u, v) in [(0., 0.), (0.4, 0.25), (1., 1.)] {
++            let [x, y] = original.eval(u, v);
++            let (px, py) = w.map(u * 80., v * 20.);
++            assert!((px - x).hypot(py - y) < 1e-6);
++            let (a, b) = placement(sm).apply(px, py);
++            let [m, n, r, t, dx, dy] = before.transform.m;
++            assert!((a - (m * x + r * y + dx)).hypot(b - (n * x + t * y + dy)) < 1e-6);
++        }
++    };
++    check(&active_smart(&s));
++    let psd = photocraft_io::export(&s.active().unwrap().doc, "psd", &Default::default()).unwrap().bytes;
++    let reopened = photocraft_io::import("check.psd", &psd).unwrap().document;
++    let layer = reopened.walk().into_iter().find(|(_, _, l)| matches!(l.content, LayerContent::Smart(_))).unwrap().2;
++    let LayerContent::Smart(sm) = &layer.content else { panic!("missing smart object") };
++    check(sm);
++    assert_eq!(*contents_of(&reopened, layer.id).unwrap().1, png);
++}
+diff --git a/crates/io/src/blocks.rs b/crates/io/src/blocks.rs
+index 45e44e5..fbcf36e 100644
+--- a/crates/io/src/blocks.rs
++++ b/crates/io/src/blocks.rs
+@@ -694,7 +694,7 @@ pub fn parse_placed_warp(key: &[u8; 4], data: &[u8]) -> Option<photocraft_geom::
+ /// A `warp` or `quiltWarp` descriptor (the `SoLd` key, or the whole descriptor after a `PlLd`
+ /// record's corners) as a warp: `Some(None)` for no warp (`warpNone`, or a warp that moves
+ /// nothing), `None` when it can't be read (an unknown style, missing bounds, a mesh that is
+-/// neither one 4 × 4 patch nor a consistent quilt grid, a cylinder that isn't a horizontal one
++/// neither one supported patch nor a consistent quilt grid, a cylinder that isn't a horizontal one
+ /// without perspective, the only kind measured).
+ pub(crate) fn warp_of(w: &Descriptor) -> Option<Option<photocraft_geom::warp::Warp>> {
+     use photocraft_geom::warp::{BezierMesh, Warp, WarpStyle};
+@@ -732,7 +732,8 @@ pub(crate) fn warp_of(w: &Descriptor) -> Option<Option<photocraft_geom::warp::Wa
+             return None;
+         }
+         let points: Vec<[f64; 2]> = xs.iter().zip(&ys).map(|(x, y)| [*x, *y]).collect();
+-        let mesh = if points.len() == 16 && env.get("quiltSliceX").is_none() {
++        let mesh = if points.len() <= 16 && env.get("quiltSliceX").is_none() {
++            let points = cubic_patch(w, points)?;
+             BezierMesh { us: vec![0.0, 1.0], vs: vec![0.0, 1.0], points }
+         } else {
+             quilt_mesh(w, env, points)?
+@@ -743,6 +744,54 @@ pub(crate) fn warp_of(w: &Descriptor) -> Option<Option<photocraft_geom::warp::Wa
+     Some((!warp.is_identity()).then_some(warp))
+ }
+ 
++/// A single custom patch can be linear along one axis and cubic along
++/// the other (#10207). Degree elevation preserves every point on the
++/// surface, including the extrema of the linear control polygon used to
++/// recover placement. The renderer and PSD writer both use bicubics.
++fn cubic_patch(w: &Descriptor, points: Vec<[f64; 2]>) -> Option<Vec<[f64; 2]>> {
++    if points.len() == 16 {
++        return Some(points);
++    }
++    let along_rows = match (num(w.get("uOrder"))?, num(w.get("vOrder"))?, points.len()) {
++        (4.0, 2.0, 8) => true,
++        (2.0, 4.0, 8) => false,
++        _ => return None,
++    };
++    let mut cubic = Vec::with_capacity(16);
++    for y in 0..4 {
++        for x in 0..4 {
++            let (a, b, i) = if along_rows { (points[x], points[x + 4], y) } else { (points[2 * y], points[2 * y + 1], x) };
++            cubic.push(match i {
++                0 => a,
++                3 => b,
++                _ => std::array::from_fn(|k| a[k] + (b[k] - a[k]) * (i as f64 / 3.0)),
++            });
++        }
++    }
++    Some(cubic)
++}
++
++#[test]
++fn linear_axis_in_a_custom_patch_preserves_the_cubic_wave() {
++    use photocraft_geom::warp::BezierMesh;
++    let mut points = Vec::new();
++    for y in [0., 90.] {
++        for (x, rise) in [(0., 0.), (20., -60.), (40., 60.), (60., 0.)] {
++            points.push([x, y + rise]);
++        }
++    }
++    let desc = Descriptor::new("warp").with("uOrder", Value::Integer(4)).with("vOrder", Value::Integer(2));
++    let mesh = BezierMesh { us: vec![0., 1.], vs: vec![0., 1.], points: cubic_patch(&desc, points).unwrap() };
++    assert!(mesh.is_valid());
++    for u in [0.0, 0.25, 0.5, 0.75, 1.0] {
++        let rise = 180.0 * u * (1.0 - u) * (2.0 * u - 1.0);
++        for v in [0.0, 0.3, 1.0] {
++            let [x, y] = mesh.eval(u, v);
++            assert!((x - 60.0 * u).abs() < 1e-8 && (y - (90.0 * v + rise)).abs() < 1e-8);
++        }
++    }
++}
++
+ /// The most patches a `quiltWarp` is read with along each side.
+ pub(crate) const QUILT_MAX_PATCHES: usize = 64;
+ 

@@ -3106,6 +3106,22 @@
       }
     },
     {
+      "id": "photocraft-keep-the-warp",
+      "app": "photocraft",
+      "title": "Keep the warp",
+      "summary": "Keep the bend when swapping pictures in a PSD.",
+      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/photocraft/photocraft-keep-the-warp",
+      "status": "source",
+      "source": {
+        "id": "photocraft-keep-the-warp",
+        "version": 1,
+        "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+        "manifest": "41927a0913ef5d88a6b7ebdbea086c5136860a311e36aa3bea60f027105a5ef0",
+        "patch": "8b0ce5f5010f5abf9fa548cf2a5a795a7e8888a0fc0e230329e01fb7fd5008c1",
+        "identity": "8b0ce5f5010f5abf9fa548cf2a5a795a7e8888a0fc0e230329e01fb7fd5008c1"
+      }
+    },
+    {
       "id": "photocraft-layer-names",
       "app": "photocraft",
       "title": "Find and replace layer names",
