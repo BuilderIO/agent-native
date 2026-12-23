@@ -144,7 +144,6 @@ export const kdenlive: AppGuide = {
           images: [
             {
               label: "Kdenlive",
-              detail: "all the captions on one track above the footage",
               src: "/store-preview/guides/kdenlive/captions-kdenlive.webp",
               alt: "A caption selected in Kdenlive, shown over two people on a bridge, on the timeline and in a text box on the right",
               width: 3200,
@@ -186,7 +185,6 @@ export const kdenlive: AppGuide = {
           images: [
             {
               label: "Kdenlive",
-              detail: "scopes on the left and color wheels on the right",
               src: "/store-preview/guides/kdenlive/color-kdenlive.webp",
               alt: "The Color layout in Kdenlive, with red, green and blue scopes and a vectorscope beside a frozen waterfall, and three color wheels on the right",
               width: 3200,

@@ -1458,7 +1458,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {desktopEditors && <ExtensionCatalog />}
 
       {decision && guide.slug === "figma" && <DesignSamples />}
-      {group && guide.slug === "miro" && <BoardSamples />}
+      {page.locale === "en-US" && guide.slug === "miro" && <BoardSamples />}
       {page.locale === "en-US" &&
         !decision &&
         !guideData(guide.slug) &&
