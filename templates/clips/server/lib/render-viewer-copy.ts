@@ -48,7 +48,7 @@ export function viewerGraph(
     // Fill missing samples with silence before cutting, including late starts.
     const labels = ranges.map((_, i) => `[s${i}]`).join("");
     filters.push(
-      `[0:a:0]aresample=async=1:first_pts=0:min_hard_comp=0.001,apad=whole_dur=${durationMs / 1000},asplit=${ranges.length}${labels}`,
+      `[0:a:0]aresample=async=1:first_pts=0:min_hard_comp=0.05,apad=whole_dur=${durationMs / 1000},asplit=${ranges.length}${labels}`,
     );
     for (const [i, r] of ranges.entries()) {
       const start = r.startMs / 1000;

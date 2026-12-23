@@ -257,3 +257,73 @@ it("holds the last picture through a final interval without frames", async () =>
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+it("keeps a continuous tone smooth with 5 ms of packet jitter", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "clips-jitter-"));
+  try {
+    const source = join(dir, "tone.webm"),
+      input = join(dir, "jitter.webm"),
+      audio = join(dir, "tone.pcm");
+    await runFfmpeg([
+      "-f",
+      "lavfi",
+      "-i",
+      "color=gray:s=16x16:r=10:d=3",
+      "-f",
+      "lavfi",
+      "-i",
+      "sine=frequency=440:sample_rate=48000:duration=3",
+      "-c:v",
+      "libvpx",
+      "-c:a",
+      "libopus",
+      source,
+    ]);
+    await runFfmpeg([
+      "-i",
+      source,
+      "-c",
+      "copy",
+      "-bsf:a",
+      "setts=ts='TS+5*(mod(N\\,3)-1)'",
+      input,
+    ]);
+    await runFfmpeg([
+      "-i",
+      input,
+      "-filter_complex",
+      viewerGraph(edits, 3000, true).graph + ";[v]nullsink",
+      "-map",
+      "[a]",
+      "-f",
+      "s16le",
+      audio,
+    ]);
+    const bytes = await readFile(audio);
+    const samples = new Int16Array(
+      bytes.buffer,
+      bytes.byteOffset,
+      bytes.length / 2,
+    );
+    expect(samples.length).toBe(96000);
+    // Ignore encoder edges and the edit itself. A 440 Hz sine at 48 kHz
+    // changes by about 236 per sample and crosses zero every 55 samples.
+    let maxStep = 0,
+      quiet = 0,
+      longestQuiet = 0;
+    for (let i = 0; i < samples.length; i++) {
+      const position = i % 48000;
+      if (position < 2400 || position >= 45600) {
+        quiet = 0;
+        continue;
+      }
+      maxStep = Math.max(maxStep, Math.abs(samples[i]! - samples[i - 1]!));
+      quiet = Math.abs(samples[i]!) < 100 ? quiet + 1 : 0;
+      longestQuiet = Math.max(longestQuiet, quiet);
+    }
+    expect(maxStep).toBeLessThan(600);
+    expect(longestQuiet).toBeLessThan(5);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
