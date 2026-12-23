@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="lc-darkroom-bg" x1="10" y1="2" x2="54" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#47474b"/>
+      <stop offset="1" stop-color="#1e1e1f"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#lc-darkroom-bg)"/>
+  <rect x="10" y="12" width="32" height="40" rx="6" fill="#d2d2d8"/>
+  <path fill="#6c6c76" d="M10 42l9-11 7 8 6-7 10 11v3a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z"/>
+  <circle cx="32" cy="22" r="4" fill="#f04e7e"/>
+  <rect x="47" y="12" width="8" height="40" rx="4" fill="#303033" stroke="#9c9ca6" stroke-width="1.5"/>
+  <circle cx="51" cy="20" r="2.5" fill="#f04e7e"/>
+  <circle cx="51" cy="29" r="2.5" fill="#f4f4f6"/>
+  <circle cx="51" cy="38" r="2.5" fill="#f4f4f6"/>
+</svg>

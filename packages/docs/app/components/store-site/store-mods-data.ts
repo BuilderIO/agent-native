@@ -19,7 +19,7 @@ const siteClips: Record<string, StoreClip> = {
     height: 800,
   },
   "photocraft-darkroom": {
-    src: "/store-preview/mods/photocraft-darkroom.mp4?v=8eace7bdb3",
+    src: "/store-preview/mods/photocraft-darkroom.mp4?v=39edee143c",
     width: 1280,
     height: 720,
   },
@@ -876,7 +876,7 @@ export function modPicture(name: string) {
 
 export function modImage(mod: Mod) {
   if (mod.id === "photocraft-darkroom")
-    return "/store-preview/mods/photocraft-darkroom.webp?v=fed0b251c0";
+    return "/store-preview/mods/photocraft-darkroom.webp?v=7653d325b3";
   if (mod.id === "photocraft-history-wipe")
     return "/store-preview/mods/photocraft-history-wipe.webp?v=3e33b6e4da";
   if (mod.id === "helio-custom-scale") return "/store-preview/apps/helio.webp";
