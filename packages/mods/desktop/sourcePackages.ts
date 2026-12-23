@@ -337,7 +337,10 @@ export const sourcePackages = {
   },
   "figcraft-stress-test-text": {
     manifest: figcraftStressTestText,
-    patchId: "f7a944af80c71593183bb3c0cb5e3da8c72835785999649c1c64bcc5e0fee5f1",
+    patchId: "0365ba18cfa1b389e44bc5c5ec43990d5bff65444df005dc5da007ca99cff285",
+    previousPatchIds: [
+      "f7a944af80c71593183bb3c0cb5e3da8c72835785999649c1c64bcc5e0fee5f1",
+    ],
   },
   "figcraft-simulate-colorblindness": {
     manifest: figcraftSimulateColorblindness,
