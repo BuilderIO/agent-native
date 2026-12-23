@@ -365,7 +365,7 @@ describe("poll event SSE handler", () => {
       description: "Update ticket",
       schema: z.object({ row: z.string() }),
       run: async ({ row }) => {
-        const rows: Record<string, { id: string; org: string }> = {
+        const rows: Partial<Record<string, { id: string; org: string }>> = {
           a: { id: "shared-id", org: "org-a" },
           b: { id: "shared-id", org: "org-b" },
           restricted: { id: "restricted-id", org: "org-a" },
@@ -384,8 +384,9 @@ describe("poll event SSE handler", () => {
     });
     const stream = async (email: string, orgId: string) => {
       mockSession.value = { email, orgId };
-      const event = { pushed: [] as unknown[], close: undefined as any };
-      await (createPollEventsHandler() as any)(event);
+      const event: { pushed: unknown[]; close?: () => void } = { pushed: [] };
+      const handler = createPollEventsHandler();
+      await handler(event as unknown as Parameters<typeof handler>[0]);
       return event;
     };
     const readerA = await stream("reader@example.com", "org-a");
@@ -429,8 +430,7 @@ describe("poll event SSE handler", () => {
           resourceType: "sse-org-ticket-test",
           resourceId: result.id,
         });
-        if (includeOrg) expect(marker?.resourceOrgId).toBe(result.org);
-        else expect(marker?.resourceOrgId).toBeUndefined();
+        expect(marker?.resourceOrgId).toBe(includeOrg ? result.org : undefined);
         return session;
       };
       const sessionA = await write("a");
