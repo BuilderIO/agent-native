@@ -1,7 +1,8 @@
 import { ATTACHMENT_ONLY_MESSAGE } from "@agent-native/core/shared";
+import { escapePromptAttachmentAttribute } from "@agent-native/toolkit/composer";
+import { DESIGN_MUTATION_REQUIRED_DIRECTIVE } from "@shared/mutation-turn";
 
 import type { UploadedFile } from "@/components/editor/PromptDialog";
-import { escapePromptAttachmentAttribute } from "@agent-native/toolkit/composer";
 import {
   isVisualImageAttachment,
   type VisualImageAttachment,
@@ -126,3 +127,14 @@ export function resolveAttachmentOnlyGenerationPrompt(
 
 export const ATTACHMENT_ONLY_DIRECTIVE =
   "The user attached a file with no typed request. Follow the directives below only if the attached text is a task asking you to create or change this design. If it is reference material or unclear, summarize it and ask what they want; do not call generation, edit, or question actions yet.";
+
+export function attachmentOnlyDirectives(
+  taskDirectives: readonly string[],
+): string[] {
+  return [
+    ATTACHMENT_ONLY_DIRECTIVE,
+    ...taskDirectives.filter(
+      (directive) => directive !== DESIGN_MUTATION_REQUIRED_DIRECTIVE,
+    ),
+  ];
+}

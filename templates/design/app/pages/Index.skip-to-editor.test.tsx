@@ -5,6 +5,8 @@ import { createRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { sendToDesignAgentChat } from "@/lib/agent-chat";
+
 import Index from "./Index";
 
 const mocks = vi.hoisted(() => ({
@@ -1462,6 +1464,43 @@ describe("home funnel tracking", () => {
     });
     expect(mocks.navigate).toHaveBeenCalledWith("/design/design-1");
     mocks.trackDesignRelay.mockReset();
+  });
+});
+
+describe("a full app started from attachments alone", () => {
+  it("hands the attached images to the agent with the document", async () => {
+    mocks.anStudio = true;
+    await act(async () => root.render(<Index />));
+    const image = "data:image/png;base64,aGVsbG8=";
+    const upload = (name: string, type: string, extra: object) => ({
+      path: name,
+      originalName: name,
+      filename: name,
+      type,
+      size: 10,
+      ...extra,
+    });
+
+    await act(async () => {
+      await mocks.promptProps?.onSubmit(
+        "Use the attached context.",
+        [
+          upload("brief.pdf", "application/pdf", {
+            textContent: "Build an app like the screenshot.",
+          }),
+          upload("screen.png", "image/png", { dataUrl: image }),
+        ],
+        {},
+      );
+    });
+
+    expect(sendToDesignAgentChat).toHaveBeenCalledWith(
+      expect.objectContaining({
+        images: [image],
+        context: expect.stringContaining("1 visual reference image(s)"),
+      }),
+    );
+    expect(mocks.createDesign).not.toHaveBeenCalled();
   });
 });
 

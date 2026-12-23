@@ -491,7 +491,7 @@ function formatInlineTextFile(name: string, text: string): string {
   const body = truncated ? text.slice(0, MAX_INLINE_TEXT_FILE_CHARS) : text;
   return [
     `<uploaded-text-file name="${escapePromptAttachmentAttribute(name)}">`,
-    body,
+    body.replace(/<(?=\s*\/?\s*uploaded-text-file)/gi, "&lt;"),
     truncated
       ? `[Truncated after ${MAX_INLINE_TEXT_FILE_CHARS} characters.]`
       : "",
@@ -541,7 +541,6 @@ export async function buildPromptComposerSubmission(options: {
 }): Promise<{ text: string; files: File[] }> {
   const files: File[] = [];
   const pastedTextBlocks: string[] = [];
-  const pastedTextAttachmentBlocks: string[] = [];
   const rawText = options.text;
 
   for (const att of options.attachments ?? []) {
@@ -550,11 +549,7 @@ export async function buildPromptComposerSubmission(options: {
       const file = a.file;
       if (isPastedTextAttachmentName(file.name)) {
         try {
-          const text = await file.text();
-          pastedTextBlocks.push(text);
-          pastedTextAttachmentBlocks.push(
-            formatInlineTextFile(file.name, text),
-          );
+          pastedTextBlocks.push(await file.text());
         } catch {
           files.push(file);
         }
@@ -564,9 +559,9 @@ export async function buildPromptComposerSubmission(options: {
           isInlineableTextFile(file)
         ) {
           try {
-            const text = formatInlineTextFile(file.name, await file.text());
-            pastedTextBlocks.push(text);
-            pastedTextAttachmentBlocks.push(text);
+            pastedTextBlocks.push(
+              formatInlineTextFile(file.name, await file.text()),
+            );
           } catch {
             // Keep the upload path fallback below.
           }
@@ -584,13 +579,12 @@ export async function buildPromptComposerSubmission(options: {
   const attachmentOnlyText =
     options.inlineTextAttachments === false &&
     !rawText.trim() &&
+    !pastedTextBlocks.some((block) => block.trim()) &&
     files.some((file) => !isImageAttachmentFile(file));
 
   return {
     text: attachmentOnlyText
-      ? [ATTACHMENT_ONLY_MESSAGE, ...pastedTextAttachmentBlocks]
-          .filter(Boolean)
-          .join("\n\n")
+      ? ATTACHMENT_ONLY_MESSAGE
       : pastedTextBlocks.length
         ? [rawText.trim(), ...pastedTextBlocks].filter(Boolean).join("\n\n")
         : rawText,

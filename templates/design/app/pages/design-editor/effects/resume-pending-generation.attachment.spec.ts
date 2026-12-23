@@ -1,3 +1,4 @@
+import { DESIGN_MUTATION_REQUIRED_DIRECTIVE } from "@shared/mutation-turn";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -69,7 +70,12 @@ describe("attachment-only start", () => {
     textContent: "Build a pricing page with three tiers.",
   };
 
+  // oracle-change: an attached task needs the generation rules it would get when typed; the turn is still not forced to change the design
   it("sends the shared attachment-only message with the file text, not a synthetic design request", async () => {
+    vi.mocked(designGenerationDirectives).mockReturnValueOnce([
+      "Follow the design generation rules.",
+      DESIGN_MUTATION_REQUIRED_DIRECTIVE,
+    ]);
     const fileContext =
       "Extracted text:\nBuild a pricing page with three tiers.";
     mocks.formatUploadedFileContext.mockReturnValue(fileContext);
@@ -88,8 +94,11 @@ describe("attachment-only start", () => {
     expect(context).toContain(fileContext);
     expect(context).not.toContain("User request:");
     expect(context).toContain("attached a file with no typed request");
-    expect(context).not.toContain("Use the `generate-design");
-    expect(designGenerationDirectives).not.toHaveBeenCalled();
+    expect(context).toContain("Follow the design generation rules.");
+    expect(context).not.toContain(DESIGN_MUTATION_REQUIRED_DIRECTIVE);
+    expect(
+      vi.mocked(designGenerationDirectives).mock.calls[0]?.slice(0, 3),
+    ).toEqual(["design-1", 0, ""]);
   });
 
   it("keeps copied-template preservation directives for attachment-only retries", async () => {
