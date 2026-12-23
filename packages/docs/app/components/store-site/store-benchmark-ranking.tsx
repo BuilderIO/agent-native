@@ -174,7 +174,7 @@ export function Ranking({
                   <span className="flex w-28 shrink-0 items-center gap-2 md:order-last md:mt-3 md:w-full md:flex-col md:gap-1">
                     <AppIcon app={r.icon} size={22} />
                     <span
-                      className="max-w-full truncate leading-tight group-hover:underline md:text-[11px]"
+                      className="line-clamp-2 max-w-full min-w-0 leading-tight group-hover:underline md:text-center md:text-[11px]"
                       title={r.app}
                     >
                       {r.app}
