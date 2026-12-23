@@ -358,7 +358,7 @@ describe("update-dashboard saves that outlive their read", () => {
       },
     );
 
-    it("refuses a frontend claim without a verified UI capability", async () => {
+    it("requires a revision even when an app-page request carries the frontend header", async () => {
       save(dashboard(panel("a")));
       const before = structuredClone(row);
       await expect(

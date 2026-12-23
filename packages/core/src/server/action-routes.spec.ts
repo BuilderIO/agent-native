@@ -171,9 +171,7 @@ vi.mock("./embed-session.js", async (importOriginal) => ({
     >
   ) =>
     args[0]._useRealEmbedSession
-      ? importOriginal<typeof import("./embed-session.js")>().then((actual) =>
-          actual.presentsFullAppEmbedToken(...args),
-        )
+      ? realEmbedSessions.presentsFullAppEmbedToken(...args)
       : (args[0]._presentsFullAppEmbedToken ?? false),
   hasLiveEmbedCapabilityCookie: (event: any) =>
     event._hasLiveEmbedCapabilityCookie ?? false,
@@ -195,9 +193,7 @@ vi.mock("./embed-session.js", async (importOriginal) => ({
     >
   ) =>
     args[0]._useRealEmbedSession
-      ? importOriginal<typeof import("./embed-session.js")>().then((actual) =>
-          actual.resolveEmbedSessionFromRequest(...args),
-        )
+      ? realEmbedSessions.resolveEmbedSessionFromRequest(...args)
       : mockResolveEmbedSessionFromRequest(...args),
   resolvedEmbedCapabilityScope: (session: { scope?: string } | null) =>
     session?.scope?.startsWith("capability:") ? session.scope : undefined,
@@ -214,6 +210,10 @@ vi.mock("./ui-action-capability.js", () => ({
     mockHasUiActionCapability(...args),
 }));
 
+const realEmbedSessions =
+  await vi.importActual<typeof import("./embed-session.js")>(
+    "./embed-session.js",
+  );
 describe("mountActionRoutes", () => {
   afterEach(() => {
     delete process.env.AGENT_USER_EMAIL;
@@ -920,13 +920,17 @@ describe("mountActionRoutes", () => {
     );
 
     it("lets a full-app panel owner's frontend perform an approval-gated action", async () => {
+      vi.stubEnv("OAUTH_STATE_SECRET", "full-app-panel-test-secret");
       mockEmbedDbExecute.mockReset().mockResolvedValue({ rows: [] });
-      const token = "full-app-panel-test-token";
-      mockResolveEmbedSessionFromRequest.mockResolvedValue({
-        email: "owner@example.com",
-        token,
+      vi.spyOn(realEmbedSessions.embedSessionsStore, "ready").mockResolvedValue(
+        undefined,
+      );
+      const { signEmbedSessionToken } = realEmbedSessions;
+      const token = signEmbedSessionToken({
+        ownerEmail: "owner@example.com",
         orgId: "org-1",
         targetPath: "/tasks-2",
+        audienceHost: "https://app.example.com",
         scope: "full-app",
       });
       const { mountActionRoutes } = await import("./action-routes.js");
@@ -954,7 +958,7 @@ describe("mountActionRoutes", () => {
       );
       const event: any = {
         _method: "POST",
-        _presentsFullAppEmbedToken: true,
+        _useRealEmbedSession: true,
         _headers: {
           authorization: `Bearer ${token}`,
           "x-agent-native-embed-target": "/tasks-2",
