@@ -1,4 +1,14 @@
 {
+  "autocad": {
+    "label": "Drawings that matched the original apart from our edit",
+    "total": 20,
+    "passed": {
+      "QCAD Community": 0
+    },
+    "notes": {
+      "QCAD Community": "12 of 20 drawings looked right in QCAD and again when we reopened them in AutoCAD, but QCAD added an empty page tab to each, so none counts as an exact copy."
+    }
+  },
   "premiere-pro": {
     "label": "Projects from other editors",
     "total": 7,

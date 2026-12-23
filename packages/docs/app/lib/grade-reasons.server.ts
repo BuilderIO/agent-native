@@ -323,6 +323,11 @@ export const gradeReasons: Partial<
       },
     },
     LibreCAD: {
+      Compatibility: {
+        sentence:
+          "8 of the 18 drawings we could judge passed. We need 20 for a grade.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "We haven't timed the same drawing edits across these apps yet.",
@@ -2953,6 +2958,11 @@ export const gradeReasons: Partial<
   },
   "reviews/librecad": {
     LibreCAD: {
+      Compatibility: {
+        sentence:
+          "8 of the 18 drawings we could judge passed. We need 20 for a grade.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "We haven't timed the same drawing edits across these apps yet.",

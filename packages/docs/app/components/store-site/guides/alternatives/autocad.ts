@@ -275,7 +275,7 @@ export const autocadAlternatives: AlternativesGuide = {
     qcad: {
       intro: "QCAD Community is the free 2D edition of QCAD.",
       good: "**Protect a layer while you draw.** In QCAD Community on Linux, locking the glass layer kept us from selecting it by mistake. We could also hide it and bring it back.",
-      bad: "**Ask for DXF.** QCAD Community on Linux couldn’t open either DWG we tried. Even if a DWG opens in the Professional trial, check that you have a DXF before the trial ends.",
+      bad: "**Ask for DXF.** QCAD Community on Linux couldn’t open any of the DWGs we tried. Even if a DWG opens in the Professional trial, check that you have a DXF before the trial ends.",
       slides: [
         {
           src: "/store-preview/guides/qcad-review/01-plan.webp",
@@ -297,7 +297,7 @@ export const autocadAlternatives: AlternativesGuide = {
           "**Start tools with two letters.** QCAD lists two-letter shortcuts for Community. On Linux, TR selected a rectangle, so use the Trim tool to shorten a line.",
         ],
         bad: [
-          "**Ask for DXF.** QCAD Community on Linux couldn’t open either DWG we tried. Even if a DWG opens in the Professional trial, check that you have a DXF before the trial ends.",
+          "**Ask for DXF.** QCAD Community on Linux couldn’t open any of the DWGs we tried. Even if a DWG opens in the Professional trial, check that you have a DXF before the trial ends.",
           "**Check every sheet after saving.** In QCAD Community on Linux, the two sheets we added a plan to reopened empty. QCAD lists sheet viewports and linked drawings as Professional features.",
         ],
         quotes: [
@@ -361,7 +361,7 @@ export const autocadAlternatives: AlternativesGuide = {
   ],
   compatibility: {
     heading: "Can I send the drawing back to someone using AutoCAD?",
-    body: "**Keep the original DWG and agree on a return format first.** If DXF is acceptable, send a copy with one edit. Ask the recipient to open it in AutoCAD, try changing your edit, switch layouts and check linked drawings. We haven’t verified a return in AutoCAD.\n\nThe Store edition of CADCraft needs DXF. Its makers warn that the separate desktop app can lose objects when saving DWG. One user reported that a DWG saved by CADCraft opened in AutoCAD but let them switch layouts only once.\n\nFor LibreCAD and QCAD Community, ask for a PDF of each sheet as well as the DXF. Both lost sheet content in our Linux checks. A drawing can look right in model space while its print layouts are empty.",
+    body: "**Keep the original DWG and agree on a return format first.** If DXF is acceptable, send a copy with one edit. Ask the recipient to open it in AutoCAD, try changing your edit, switch layouts and check linked drawings. We haven’t checked a CADCraft copy in AutoCAD.\n\nThe Store edition of CADCraft needs DXF. Its makers warn that the separate desktop app can lose objects when saving DWG. One user reported that a DWG saved by CADCraft opened in AutoCAD but let them switch layouts only once.\n\n**Ask for a PDF of each sheet as well as the DXF.** A drawing can look right even when the file has changed. None of the 20 drawings passed in QCAD Community. The 12 that looked right in QCAD and AutoCAD all gained an empty page tab. In LibreCAD, check the units as well as the page tabs.",
     evidence: {
       label: "Read the CADCraft layout report",
       href: "https://github.com/storytold/cadcraft/issues/3451",
