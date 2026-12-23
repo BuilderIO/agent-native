@@ -184,7 +184,7 @@ export const additionalFeatures: Partial<Record<string, Tracker>> = {
       {
         feature: "Content-Aware Fill workspace",
         status: "partial",
-        note: "Choose the sampling area through a general dialog. The dedicated fill workspace is incomplete.",
+        note: "In the 0.24.6 Mac app, it opens in its own window with sampling brushes, fill settings and a preview. PhotoCraft’s documentation still lists the workspace as incomplete.",
         url: photocraft + "/docs/scorecard.md?plain=1#L221",
         originalUrl:
           "https://helpx.adobe.com/photoshop/desktop/repair-retouch/remove-objects-fill-space/adjust-content-aware-fill-settings.html",

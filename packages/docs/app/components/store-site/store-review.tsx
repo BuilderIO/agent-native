@@ -58,7 +58,6 @@ export function StoreReview({
   grid,
   trials,
   feedback,
-  speeds,
   highlights,
   related,
 }: ReturnType<typeof reviewReport>) {
@@ -274,7 +273,6 @@ export function StoreReview({
               {...timings}
               extras={extras}
               slug={review.id}
-              speeds={speeds}
             />
           )}
           <Prices names={grid.apps} plans={original.plans} />

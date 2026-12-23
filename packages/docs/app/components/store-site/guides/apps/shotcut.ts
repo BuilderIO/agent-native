@@ -56,19 +56,19 @@ export const shotcut: AppGuide = {
   notes: {},
   compatibility: {
     heading: "Can I bring my Premiere Pro projects with me?",
-    body: "**Plan on bringing only your footage and finished videos.** We found no way to open a Premiere Pro project in Shotcut, or to bring in a timeline Premiere has exported. OpenTimelineIO, a format editors use to swap timelines, is on the Shotcut makers’ to-do list. Before you cancel Premiere, export a high-quality movie of every project and keep the original footage beside it.\n\n**Going the other way is limited too.** Shotcut can save an EDL, a simple list of cuts. Its makers say Premiere can read one, with limits. It covers one video track and leaves out titles, effects, color and speed changes, so the other editor has to rebuild those. We haven’t tried one in Premiere.\n\n**When you start fresh in Shotcut, keep everything in one folder.** A Shotcut project only points to your clips and doesn’t contain them, so moving the project on its own leaves the footage behind.",
+    body: "**Plan on bringing only your footage and finished videos.** We tried seven files in Shotcut 26.11.15: three Premiere Pro projects and one each of Final Cut Pro 7 XML, FCPXML, OpenTimelineIO and EDL. None opened as an edit. The Premiere projects come from a public test collection, whose records say they were saved in Premiere Pro 26.5 and changed slightly afterward. Shotcut’s maker lists EDL and OpenTimelineIO import as future work. Shotcut can export a basic cut list (EDL). Before you cancel Premiere, export a high-quality movie of every project and keep the original footage beside it.\n\n**Going the other way is limited too.** Its makers say Premiere can read Shotcut’s EDL, with limits. It covers one video track and leaves out titles, effects, color and speed changes, so the other editor has to rebuild those. We haven’t tried one in Premiere.\n\n**When you start fresh in Shotcut, keep everything in one folder.** A Shotcut project only points to your clips and doesn’t contain them, so moving the project on its own leaves the footage behind.",
     evidence: {
-      label: "What Shotcut puts in a list of cuts",
-      href: "https://forum.shotcut.org/t/file-export-edl/12948",
+      label: "What Shotcut’s makers plan to add",
+      href: "https://github.com/mltframework/shotcut_web/blob/d6d4f478fa59abfd8ca727f6bd737f58280228c4/roadmap.md#L37-L39",
     },
   },
   takeaway:
     "**Choose Shotcut if you make your own videos from start to finish.** It’s a good fit for tutorials, talking heads, school projects and family films. Make one short video in it, watch the whole export, and only then cancel anything.\n\n**Stay with Premiere Pro if other people send you projects**, if you film with several cameras, or if your titles and graphics come from After Effects. **Stay with Final Cut Pro if you rely on its magnetic timeline**, its multicam or its footage search. If you want a free editor with multicam, look at Kdenlive first.",
   feedback:
-    "Shotcut’s user feedback comes from Bluesky, Linux app store reviews and Hacker News. We haven’t graded performance or how well files move between Shotcut and Premiere Pro.",
+    "Shotcut’s user feedback comes from Bluesky, Linux app store reviews and Hacker News. We haven’t graded performance.",
   method: [
     [
-      "We opened three finished projects in Shotcut’s window on a Mac and looked through its menus, tools and filters. It crashed on us once, while panels were being moved. We haven’t edited a whole film in it by hand. The rest comes from Shotcut’s ",
+      "We opened three finished projects in Shotcut’s window on a Mac and looked through its menus, tools and filters. It crashed on us once, while panels were being moved. We haven’t edited a whole film in it by hand. We tried the seven files in Shotcut 26.11.15 on Linux, and the Final Cut Pro 7 XML again on Windows. The rest comes from Shotcut’s ",
       {
         text: "feature list",
         href: "https://www.shotcut.org/features/",

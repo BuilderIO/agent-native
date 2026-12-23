@@ -31,7 +31,7 @@ import { UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
 import { modGuide, guideTitle, type comparisonPage } from "./store-comparison";
 import { ComparisonQuestions } from "./store-comparison-questions";
-import { desktopSuites } from "./store-comparison-sources";
+import { desktopSuites, prices } from "./store-comparison-sources";
 import {
   appScreenshots,
   appGroups,
@@ -1309,12 +1309,24 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       ),
     ),
   ];
+  const { shown } = gradeCoverage(products);
   const titleFor = useGuideTitle();
   const [modHost, setModHost] = useState("");
   const scoreGrid =
     page.locale === "en-US"
       ? (page.fieldwork?.grid ?? featureReport(guide.slug))
       : undefined;
+  // An app outside the feature table can still have a price, releases and options.
+  const named = [
+    ...(scoreGrid?.apps ?? []),
+    ...products.flatMap(({ id, name }) =>
+      id &&
+      !scores.some((row) => row.id === id) &&
+      !scoreGrid?.apps.includes(name)
+        ? [name]
+        : [],
+    ),
+  ];
   const desktop = sharedEntry(desktopSuites, guide.slug);
   const modTasks = page.tasks;
   const modApps = apps.filter((app) =>
@@ -1376,14 +1388,19 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       )}
       {page.locale === "en-US" && (
         <SectionNav
-          apps={products}
+          apps={
+            // The menu shows Overall beside each app, like the table.
+            shown[0]
+              ? products
+              : products.map((product) => ({ ...product, overall: null }))
+          }
           sections={{
             interface: true,
             matrix: true,
             [files ?? "file-compatibility"]: Boolean(files),
             performance: desktopEditors || hasPrimary || Boolean(extra),
             prices: true,
-            development: scoreGrid?.apps.some(development) ?? false,
+            development: Boolean(scoreGrid) && named.some(development),
             customization: true,
             "editor-mods": modApps.length > 0,
           }}
@@ -1541,7 +1558,14 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             </div>
           </section>
         )}
-      {scoreGrid && <Prices names={scoreGrid.apps} plans={original?.plans} />}
+      {scoreGrid && (
+        <Prices
+          names={named.filter(
+            (name) => scoreGrid.apps.includes(name) || prices[name],
+          )}
+          plans={original?.plans}
+        />
+      )}
       {desktop && scoreGrid && (
         <section className="border-t border-[var(--b-border-subtle)] pt-8">
           <h2 className="m-0 text-2xl font-medium tracking-tight">
@@ -1570,10 +1594,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </div>
         </section>
       )}
-      {scoreGrid && <Development names={scoreGrid.apps} />}
+      {scoreGrid && <Development names={named} />}
       {scoreGrid && (
         <Customization
-          names={scoreGrid.apps}
+          names={named}
           modLinks={
             new Map(
               modApps.map((app) => [

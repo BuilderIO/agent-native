@@ -4889,7 +4889,7 @@ const reports: Partial<Record<string, Report>> = {
         timing: { kind: "diagnostic", apps: ["Lucidchart", "Graphviz Online"] },
         metric: "Finding a field and restoring the full diagram",
         scope:
-          "Both apps revealed the same fields in about 0.6 seconds. Graphviz Online restored the full diagram in 187 ms versus 569 ms in Lucidchart. This separate two-app study does not determine the four-app speed grade.",
+          "Both apps revealed the same fields in about 0.6 seconds. Graphviz Online restored the full diagram in 187 ms versus 569 ms in Lucidchart. We timed only these two apps on these tasks.",
         summary:
           "We moved each diagram 835 pixels left and 240 up to reveal Schedules and its Target date. For the second task, we started with Schedule history clipped and checked that all three entities, nine attributes and two relationships came back into view.",
         method:
@@ -5963,11 +5963,11 @@ const reports: Partial<Record<string, Report>> = {
       geometric: true,
       metric: "Opening a 340 MB PSD and writing a full-size PNG",
       scope:
-        "Photoshop and PhotoCraft displayed the image in about four tenths of a second. Compositor took about 1.2 seconds and needed File → Import. All three wrote identical pixels, though Photoshop produced the smallest PNG and finished sooner after we clicked Save.",
+        "Photoshop and PhotoCraft displayed the image in about four tenths of a second. Compositor 1.9.5 took about 1.2 seconds and needed File → Import. All three wrote identical pixels, though Photoshop produced the smallest PNG and finished sooner after we clicked Save.",
       summary:
         "We used an uncompressed 4096 × 3072 PSD with eight full-size raster layers. One opaque layer hides the others. Compositor listed all eight by name. We verified every exported PNG against the original composite. The file tests throughput on simple artwork, with no editable type or effects.",
       method:
-        "December 22, 2026 · M4 Max, 48 GB, macOS 27.2. Open ran from Return to two matching canvas captures with each app already running. PhotoCraft 0.24.6 went first at 33.3% zoom, then Photoshop 28.1.0 at 50% and Compositor 1.9.5 at 56.9%. For PNG we timed the last confirmation through the last file change, using Quick Export in Photoshop, Save As in PhotoCraft and Export in Compositor, in that order. Preparation before Save and compression settings can differ. Warm caches, fixed order, different zoom levels and scratch space warnings in the first two editors limit the comparison. The grade also counts saving and blur. We haven’t timed those in Compositor, so it isn’t graded yet.",
+        "December 22, 2026 · M4 Max, 48 GB, macOS 27.2. Open ran from Return to two matching canvas captures with each app already running. PhotoCraft 0.24.6 went first at 33.3% zoom, then Photoshop 28.1.0 at 50% and Compositor 1.9.5 at 56.9%. For PNG we timed the last confirmation through the last file change, using Quick Export in Photoshop, Save As in PhotoCraft and Export in Compositor, in that order. Preparation before Save and compression settings can differ. Warm caches, fixed order, different zoom levels and scratch space warnings in the first two editors limit the comparison. We also timed saving and blur. We haven’t timed those in Compositor.",
       source: "visual/large-psd.md",
       runs: [
         {

@@ -32,6 +32,7 @@ import {
   type SiteContent,
 } from "../lib/site-content";
 import { loadSiteContentFromDisk } from "../lib/site-content-node";
+import choices from "../scripts/store-evidence/ranking.json";
 import { communityApps } from "./components/community-apps";
 import {
   DOCS_HOME_SLUG,
@@ -49,11 +50,13 @@ import {
   benchmarkHref,
   benchmarkIndex,
   benchmarkMethodology,
+  connections,
 } from "./components/store-site/benchmark-pages";
 import {
   alternatives,
   alternativesPath,
 } from "./components/store-site/store-alternatives-data";
+import { display } from "./components/store-site/store-grade";
 import {
   appsMarkdown,
   buildStorePages,
@@ -62,9 +65,12 @@ import {
 import {
   appValues,
   gradeColumns,
+  benchmarkFields,
   gradesMarkdown,
+  notCountedText,
   rankApps,
   rankingNote,
+  unrankedNote,
 } from "./components/store-site/store-scoring";
 import enUS from "./i18n/en-US";
 import { LEGAL_POLICY_METADATA } from "./legal-policy-list";
@@ -818,24 +824,31 @@ function titleFromSlug(slug: string): string {
 
 function benchmarkPages() {
   const result = rankApps(benchmarkRows().map(guideScore));
-  const note = rankingNote(result);
-  const list = (title: string, rows: typeof result.ranked) =>
-    rows.length
-      ? [
-          "## " + title,
-          "",
-          ...rows.map((row) =>
-            [
-              `- [${row.app} vs. ${row.original}](${benchmarkHref(row)})`,
-              ...gradesMarkdown(
-                appValues(row),
-                gradeColumns.map(() => true),
-              ).map((line) => line.slice(2)),
-            ].join("; "),
-          ),
-          "",
-        ]
-      : [];
+  const unranked = [
+    unrankedNote(result),
+    ...choices.notRanked.map(({ why }) => why),
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const waiting = result.testing.map((row) => ({ ...row, rank: null }));
+  const ranking = [...result.ranked, ...waiting].map((row) => {
+    const grades = appValues(row);
+    const [overall, ...others] = gradesMarkdown(
+      grades,
+      gradeColumns.map(() => true),
+    ).map((line) => line.slice(2));
+    return [
+      `- ${row.rank === null ? "" : `#${row.rank} · `}[${row.app}](${benchmarkHref(row)}), compared with ${row.original}`,
+      // A letter waits until every grade that counts is in.
+      row.complete
+        ? overall
+        : row.rank === null
+          ? "File test in progress"
+          : `Overall · ${display(row.average)}/100 so far`,
+      ...others,
+      ...(connections[row.id] ? [connections[row.id]] : []),
+    ].join("; ");
+  });
   return [
     ...buildReviewPages(guideScore, SITE_URL),
     {
@@ -845,9 +858,14 @@ function benchmarkPages() {
         "",
         benchmarkIndex.description,
         "",
-        ...(note ? [note, ""] : []),
-        ...list("Rankings", result.ranked),
-        ...list("Not ranked yet", result.unranked),
+        "## Rankings",
+        "",
+        ...[rankingNote(result), notCountedText(benchmarkFields)].flatMap(
+          (note) => (note ? [note, ""] : []),
+        ),
+        ...ranking,
+        "",
+        ...(unranked ? [unranked, ""] : []),
         `- [${benchmarkMethodology.title}](${benchmarkMethodology.path})`,
         "",
         `## [All comparison guides](${alternativesPath})`,

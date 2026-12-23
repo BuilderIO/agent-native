@@ -251,7 +251,7 @@ export const t3: AppGuide = {
     },
   },
   takeaway:
-    "**Switch to T3 Code if you work on Windows or Linux**, carry an Android phone, or want an open-source app you can change.\n\n**Stay with Conductor if you want agents running in the cloud** without looking after a machine, or like having the last steps before a merge laid out for you. Both are free on your own computer, so you can try T3 Code for a week before you decide.",
+    "**Switch to T3 Code if you work on Windows or Linux**, carry an Android phone, or want an open-source app you can change.\n\n**Stay with Conductor if you want agents running in the cloud** without looking after a machine, or like having the last steps before a merge laid out for you. Both are free on your own computer, so you can try T3 Code for a week before you decide.\n\nAgent-Native Desktop, which we make, is built on T3 Code.",
   activity:
     "**T3 Code is changing very quickly.** Its public code went from about 400 changes in June 2026 to more than 6,700 in November. The count includes automated changes. Fast work brings fixes sooner, but it also means the app you learn this month may look different next month.",
   method: [
@@ -266,9 +266,6 @@ export const t3: AppGuide = {
     ],
     [
       "The picture of T3 Code’s message box is ours. The others are the makers’ own, and some show made-up projects.",
-    ],
-    [
-      "Agent-Native, which publishes this review, makes a desktop app in the same field.",
     ],
   ],
   original: "conductor",

@@ -19,8 +19,10 @@ import {
 import { feedbackMarkdown } from "./store-community-data";
 import { appScreenshots, storeApps } from "./store-content";
 import { hasGuideTimings } from "./store-fieldwork";
+import { guideScore } from "./store-file-results";
 import { listingCopy } from "./store-listing-copy";
 import { modsForApp } from "./store-mods-data";
+import { appValues } from "./store-scoring";
 import { decodeHtml } from "./store-test-pages";
 
 const siteUrl = "https://www.agent-native.com";
@@ -89,8 +91,8 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain('href="/apps/reviews/compositor/"');
   // oracle-change: The 2027 edition compares free editors across photo and design work.
   expect(html).toContain("Best free Photoshop alternatives in 2027");
-  // oracle-change: The grade now covers four tasks, including saving and blur.
-  expect(html).toContain("opening, saving and exporting a 340 MB PSD");
+  // oracle-change: The timings show without a grade, so the line starts with the tasks.
+  expect(html).toContain("Opening, saving and exporting a 340 MB PSD");
   // oracle-change: Installed visitors can open the app inside the Get dialog.
   expect(html).not.toContain('href="agentnative-app:');
   expect(html).toContain("layered PSD");
@@ -126,8 +128,9 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain("Toggle Last State");
   // oracle-change: The feature summary keeps the version and method in the linked evidence.
   // oracle-change: The file count moved from the feature note to PSD compatibility.
-  // oracle-change: The result now says the files ran in the web version.
-  expect(html).toContain("PhotoCraft’s web version opened all 26 files");
+  // oracle-change: The files now run in both Mac apps, so the grade names each app's count.
+  expect(html).toContain("PhotoCraft passed 17 of the 22 files");
+  expect(html).toContain("Compositor passed nine");
   expect(html).toContain("photocraft/editing/README.md");
   // oracle-change: One support mark accepts primary sources or direct results.
   expect(html).toContain(
@@ -704,16 +707,29 @@ it("gives every English comparison a table and sourced questions that start clos
     expect(table.match(/scope="row"/g)).toHaveLength(
       1 + page.items.length + (alternativesGuide(slug)?.outside?.length ?? 0),
     );
-    // oracle-change: Every grade that applies to the page has a column, and a missing one reads “Not yet graded”. Only Compatibility can be left out.
-    const columns = [
-      "Overall",
-      "Features",
-      "Compatibility",
-      "Performance",
-      "User feedback",
-      "Development",
-    ].filter((column) => !table.includes(">" + column + "</th>"));
-    expect(columns.filter((column) => column !== "Compatibility")).toEqual([]);
+    // oracle-change: A column is left out until one of the alternatives has a grade in it. Features and Development always stay.
+    const grades = (page.scores ?? []).map((row) => appValues(guideScore(row)));
+    const graded = [
+      ["Overall", grades.some(({ overall }) => overall !== null)],
+      ["Features", true],
+      ...(["Compatibility", "Performance", "User feedback"] as const).map(
+        (label, i) =>
+          [
+            label,
+            grades.some(({ cells }) => cells[i + 1]?.value != null),
+          ] as const,
+      ),
+      ["Development", true],
+    ] as const;
+    expect(
+      graded.map(([column]) => [
+        column,
+        table.includes(">" + column + "</th>"),
+      ]),
+    ).toEqual(graded);
+    const columns = graded.flatMap(([column, shown]) =>
+      shown ? [] : [column],
+    );
     for (const column of columns)
       expect(html).not.toMatch(new RegExp(" · " + column + " · [A-D] · "));
     // Each Store app's own section can get it, even when the page has only one.

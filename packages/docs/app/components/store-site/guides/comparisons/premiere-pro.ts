@@ -16,7 +16,7 @@ export const premierePro: GuideData = {
           "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/gaps.md?plain=1#L55",
           "https://forum.shotcut.org/t/prproj-files/31796",
         ],
-        note: "We found no documented way to open a Premiere project file in the current releases of these three. FilmCraft’s makers describe partial import in later test builds. We haven’t tried it.",
+        note: "We found no documented way to open a Premiere project file in the current releases of these three. The three Premiere Pro projects we tried didn’t open in Shotcut. FilmCraft’s makers describe partial import in later test builds. We haven’t tried it.",
       },
       {
         id: "exchange",

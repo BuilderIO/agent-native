@@ -253,7 +253,7 @@ export const finalCutPro: GuideData = {
     },
   ],
   method:
-    "We opened the same script-built projects in Kdenlive, FilmCraft and Shotcut on a Mac. The subtitles came from the film. We saw Kdenlive’s color wheels and scopes together. In FilmCraft and Shotcut we saw the scopes and checked the wheels in the documentation. We also looked through the three editors’ menus and tools for missing features. The other feature checks come from the makers’ documentation and public source code. We used FilmCraft’s command line to reopen its own XML. We haven’t used Final Cut Pro for this guide or tested a transfer to or from it. The Final Cut Pro details and pictures come from Apple and the user comments come from linked reports. December 2026.",
+    "We opened the same script-built projects in Kdenlive, FilmCraft and Shotcut on a Mac. The subtitles came from the film. We saw Kdenlive’s color wheels and scopes together. In FilmCraft and Shotcut we saw the scopes and checked the wheels in the documentation. We also looked through the three editors’ menus and tools for missing features. The other feature checks come from the makers’ documentation and public source code. We used FilmCraft’s command line to reopen its own XML. We haven’t used Final Cut Pro for this guide. We tried one public sample FCPXML file in Shotcut 26.11.15 on Linux, and it didn’t open. The Final Cut Pro details and pictures come from Apple and the user comments come from linked reports. December 2026.",
   takeaway:
     "**Stay with Final Cut Pro** if you need to revise existing libraries or rely on the way connected clips move with a scene. Keep access to a Mac until you’ve checked an entire project in the new editor.\n\n**Choose Kdenlive** for a new multicamera project on Windows or Linux. Its manual shows how to cut between angles during playback and turn a scene into a reusable sequence.\n\n**Try FilmCraft** on a copy of a short edit if you want to experiment with XML. Its makers call it an alpha, and we haven’t verified a handoff to Final Cut Pro.\n\n**Choose Shotcut** for a single-camera edit with captions. Its release notes describe a built-in speech model downloader, and its feature list includes SRT import if you already have the words.",
   questions: [
@@ -262,6 +262,12 @@ export const finalCutPro: GuideData = {
       "Concat’s makers list an optional magnetic timeline. We found no equivalent to Final Cut Pro’s combination of automatic gap closing and connected clips in Kdenlive, FilmCraft or Shotcut.",
       "Concat",
       "https://github.com/jub0t/Concat/blob/v0.2.14/README.md",
+    ],
+    [
+      "Can Shotcut open a Final Cut Pro project?",
+      "**No.** Its maker answered “No” to that question on Shotcut’s forum in March 2021. The FCPXML file we tried in version 26.11.15 didn’t open either. Finish open projects in Final Cut Pro first.",
+      "Shotcut’s maker answering in March 2021",
+      "https://forum.shotcut.org/t/import-final-cut-pro-x-project/26250",
     ],
     [
       "Can I open a Final Cut Pro library on Windows?",
