@@ -446,9 +446,8 @@ async function writeAllFrameMediaBytes(file: FileHandle, bytes: Uint8Array) {
   let offset = 0;
   while (offset < bytes.byteLength) {
     // observed-write-ok: request-scoped frame file, removed by the media cleanup handler.
-    const { bytesWritten } = await file
-      .write(bytes.subarray(offset))
-      .catch(temporaryStorageFailure);
+    const write = file.write(bytes.subarray(offset));
+    const { bytesWritten } = await write.catch(temporaryStorageFailure);
     if (bytesWritten <= 0) temporaryStorageFailure();
     offset += bytesWritten;
   }
