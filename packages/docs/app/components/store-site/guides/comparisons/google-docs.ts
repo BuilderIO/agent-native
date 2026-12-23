@@ -21,7 +21,7 @@ export const googleDocs: GuideData = {
           "https://workspace.google.com/products/docs/",
           "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
           "https://help.libreoffice.org/latest/en-US/text/shared/guide/collab.html",
-          "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/collaborative-editing",
+          "https://helpcenter.onlyoffice.com/desktop/connection/desktop-connect-saas",
           "https://github.com/genspark-ai/genoffice/issues/2003",
         ],
       },
@@ -83,7 +83,7 @@ export const googleDocs: GuideData = {
         id: "ai-writing-help",
         name: "AI writing help",
         values: ["partial", "partial", "verified", "partial", "verified"],
-        note: "Gemini in Google Docs needs a paid plan that includes it. ONLYOFFICE needs an AI service or a model on your own computer that you connect yourself. GenOffice Docs lets you sign in with Genspark or connect another AI. Some services charge for use. LibreOffice Writer’s free LibreThinker extension includes an AI assistant you can use without connecting your own model. WordCraft has none of its own, but you can connect an outside one, such as Claude, with some technical setup.",
+        note: "Gemini in Google Docs needs an eligible Google Workspace or Google AI plan. ONLYOFFICE needs an AI service or a model on your own computer that you connect yourself. GenOffice Docs lets you sign in with Genspark or connect another AI. Some services charge for use. LibreOffice Writer’s free LibreThinker extension includes an AI assistant you can use without connecting your own model. WordCraft has none of its own, but you can connect an outside one, such as Claude, with some technical setup.",
         sources: [
           "https://support.google.com/docs/answer/13447609",
           "https://github.com/storytold/wordcraft/blob/main/docs/mcp.md",

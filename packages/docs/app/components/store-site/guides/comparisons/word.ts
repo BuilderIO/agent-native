@@ -21,7 +21,7 @@ export const word: GuideData = {
           "https://support.microsoft.com/en-us/word/word-features-comparison-word-for-the-web-vs-desktop",
           "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
           "https://help.libreoffice.org/latest/en-US/text/shared/guide/collab.html",
-          "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/collaborative-editing",
+          "https://helpcenter.onlyoffice.com/desktop/connection/desktop-connect-saas",
           "https://github.com/genspark-ai/genoffice/issues/2003",
         ],
       },
