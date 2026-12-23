@@ -7,7 +7,10 @@ import {
   designHarnessContext,
   type DesignHarnessOptions,
 } from "@shared/design-harness/options";
-import { DESIGN_MUTATION_REQUIRED_DIRECTIVE } from "@shared/mutation-turn";
+import {
+  DESIGN_MUTATION_REQUIRED_DIRECTIVE,
+  VARIANT_PICK_RETRY,
+} from "@shared/mutation-turn";
 import { hasSpecifiedDesignPrompt } from "@shared/specified-design-prompt";
 
 import type { UploadedFile } from "@/components/editor/PromptDialog";
@@ -194,8 +197,12 @@ export function designTaskDirectives(
   ];
 }
 
+export const GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE =
+  "For screens saved with `generate-design`, pass each `savedFiles[].id` it returns as `fileId` to `get-design-snapshot` before any screenshot-driven repair. Saving normalizes the markup. Build `edit-design` searches from the saved snapshot. For `present-design-variants`, follow the variant pick instructions.";
+
 export const AFTER_VARIANT_PICK =
-  "Wait for the user's pick. Delete each unchosen variant screen at most once. Call `get-design-snapshot` exactly once with the kept screen's fileId, then `edit-design` exactly once on that fileId. Refine the primary workflow within a bounded pass. Use replace-file only when expanding a representative placeholder. Do not repeat the delete/snapshot cycle or call `generate-design` after a variant pick. Stop after the first successful edit-design save.";
+  "Wait for the user's pick. Delete each unchosen variant screen at most once. Call `get-design-snapshot` exactly once with the kept screen's fileId, then `edit-design` exactly once on that fileId. Refine the primary workflow within a bounded pass. Use replace-file only when expanding a representative placeholder. Do not repeat the delete/snapshot cycle or call `generate-design` after a variant pick. " +
+  VARIANT_PICK_RETRY;
 
 export function designVariantGenerationDirectives(
   designId: string,
@@ -287,6 +294,7 @@ export function designGenerationDirectives(
     `Use \`generate-design --designId="${designId}"\` after planning. For one screen, save one complete, renderable \`index.html\`. For multiple pages use the filenames assigned by \`generate-screens\`. The design already exists - DO NOT call create-design.`,
     WEBSITE_STYLE_REFERENCE_DIRECTIVE,
     ...referenceImageDirectives(referenceImageCount, prompt),
+    GENERATED_SCREEN_SNAPSHOT_BEFORE_REPAIR_DIRECTIVE,
     ...designCanvasIntentDirectives(prompt),
     "Keep each screen self-contained with Alpine.js and Tailwind CDN. Add 3–6 tweaks only when they naturally fit the design.",
     DESIGN_MUTATION_REQUIRED_DIRECTIVE,

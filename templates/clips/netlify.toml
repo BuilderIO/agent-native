@@ -27,3 +27,6 @@ timeout = 75
 
 [functions.clips-brain-export-sweep-background]
 timeout = 120
+
+[functions.server-agent-background]
+timeout = 900

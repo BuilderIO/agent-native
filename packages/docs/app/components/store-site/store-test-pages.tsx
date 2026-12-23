@@ -36,3 +36,12 @@ export function StorePages({ at }: { at: string }) {
     </MemoryRouter>
   );
 }
+
+export function decodeHtml(html: string) {
+  return html
+    .replaceAll("&#x27;", "'")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&gt;", ">")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&amp;", "&");
+}

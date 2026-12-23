@@ -327,6 +327,12 @@ async function isProvenUiRequest(
   embedded: boolean,
   embedSession: ResolvedEmbedSession | null,
 ): Promise<boolean> {
+  // Bridge requests share the host's browser credentials, even in a panel.
+  if (
+    getHeader(event, "x-agent-native-tool-bridge") === "1" ||
+    getHeader(event, "x-agent-native-extension-bridge") === "1"
+  )
+    return false;
   // A full-app panel's own requests: the host's agent can navigate the panel
   // but cannot send them, so they carry the owner's UI authority.
   if (embedSession && embedSession.scope === FULL_APP_EMBED_SCOPE) {
@@ -1721,6 +1727,9 @@ function mountActionRoutesInternal(
                     }
                   : {}),
                 ...(event.req?.signal ? { signal: event.req.signal } : {}),
+                ...((event.req as { signal?: AbortSignal } | undefined)?.signal
+                  ? { signalSource: "http-request" as const }
+                  : {}),
                 actionName: name,
                 ...(caller === "mcp"
                   ? mcpCallAttribution({

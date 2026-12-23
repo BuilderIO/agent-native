@@ -85,6 +85,7 @@ describe("ComposerNotice", () => {
         <ComposerNotice
           noticeId="warning"
           title="Lead"
+          actions={<button type="button">Retry</button>}
           onDismiss={onDismiss}
           dismissLabel="Dismiss"
         >
@@ -107,6 +108,7 @@ describe("ComposerNotice", () => {
       'button[aria-label="Dismiss"]',
     )!;
     expect(dismiss.dataset.size).toBe("sm");
+    expect(dismiss.closest(".callout-actions")?.parentElement).toBe(warning);
     await act(async () => dismiss.click());
     expect(onDismiss).toHaveBeenCalledOnce();
 

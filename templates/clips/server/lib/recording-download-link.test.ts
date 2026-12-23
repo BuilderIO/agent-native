@@ -4,6 +4,13 @@ import {
 } from "@agent-native/core/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+beforeEach(() => {
+  vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
+
 const mocks = vi.hoisted(() => ({
   rows: [] as unknown[],
   trackRows: [] as unknown[],
@@ -256,6 +263,41 @@ describe("resolveRecordingTrackAccess", () => {
   beforeEach(() => {
     mocks.rows = [rich];
     mocks.trackRows = [screen];
+  });
+
+  it.each([
+    "screen",
+    "camera",
+    "mic",
+    "system",
+    "transcript",
+    "manifest",
+  ] as const)("rechecks a prior %s grant after a cut", async (file) => {
+    const token = createRecordingTrackGrant({
+      recordingId: "rec-1",
+      ownerEmail: ready.ownerEmail,
+      file,
+      ttlSeconds: 600,
+    }).token;
+    const download = grantFor();
+    mocks.rows = [
+      {
+        ...rich,
+        editsJson: JSON.stringify({
+          viewerCopyId: "cut",
+          trims: [{ startMs: 1000, endMs: 2000, excluded: true }],
+        }),
+      },
+    ];
+    await expect(
+      resolveRecordingTrackAccess("rec-1", file, token),
+    ).resolves.toMatchObject({ ok: false, statusCode: 409 });
+    await expect(
+      resolveRecordingDownloadAccess("rec-1", download),
+    ).resolves.toMatchObject({
+      ok: true,
+      recording: { editsJson: expect.stringContaining("viewerCopyId") },
+    });
   });
 
   it("serves the track a link was made for, with its stored type", async () => {

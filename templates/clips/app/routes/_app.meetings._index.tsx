@@ -15,6 +15,7 @@ import { toast } from "sonner";
 
 import { AppEmptyState } from "@/components/library/empty-state";
 import { PageBreadcrumb, PageHeader } from "@/components/library/page-header";
+import { SearchShortcut } from "@/components/library/search-shortcut";
 import {
   AgendaCard,
   AgendaCardSkeleton,
@@ -48,7 +49,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
-import { Kbd } from "@/components/ui/kbd";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useCalendarConnect } from "@/hooks/use-calendar-connect";
@@ -57,7 +57,6 @@ import {
   buildMeetingHistoryQuery,
   MEETING_HISTORY_PAGE_SIZE,
 } from "@/lib/meeting-history-query";
-import { shortcutLabel } from "@/lib/utils";
 
 export function meta() {
   return [{ title: enMessages.meetingsRoute.pageTitle }];
@@ -532,14 +531,8 @@ function MeetingsHeader({
             >
               <IconX className="size-3.5" />
             </Button>
-          ) : (
-            <Kbd
-              aria-hidden="true"
-              className="absolute end-1.5 top-1/2 h-5 -translate-y-1/2 px-1 font-mono text-[10px]"
-            >
-              {shortcutLabel("cmd+k")}
-            </Kbd>
-          )}
+          ) : null}
+          <SearchShortcut inputRef={inputRef} showHint={!query} />
         </div>
         <div className="ms-auto flex items-center gap-2">
           <CalendarAccountMenu

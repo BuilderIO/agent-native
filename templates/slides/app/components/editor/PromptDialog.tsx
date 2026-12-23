@@ -29,6 +29,7 @@ import {
 import {
   deleteUploadedPromptFile,
   formatPromptUploadFailure,
+  promptStorageFailureMessage,
   isPromptUploadAuthRequiredError,
   isPromptUploadLimitError,
   isPromptUploadNetworkError,
@@ -99,6 +100,7 @@ interface PromptPopoverProps {
   modelStatusChecksEnabled?: boolean;
   requireAgentEngine?: boolean;
   showMissingApiKeySetup?: boolean;
+  hideProviderStatusNotice?: boolean;
   anchorRef?: React.RefObject<HTMLElement | null>;
   centered?: boolean;
   presentation?: "popover" | "inline";
@@ -140,6 +142,7 @@ export default function PromptPopover({
   modelStatusChecksEnabled,
   requireAgentEngine,
   showMissingApiKeySetup,
+  hideProviderStatusNotice,
   anchorRef,
   centered = false,
   presentation = "popover",
@@ -322,12 +325,13 @@ export default function PromptPopover({
         )
           return;
         const storageSetupRequired = isStorageSetupRequiredError(error);
+        const storageMessage = promptStorageFailureMessage(error, t);
         if (storageSetupRequired) void storageQuery.refetch();
         toast.error(t("raw.uploadFailed"), {
           description: formatPromptUploadFailure(
             error,
-            storageSetupRequired
-              ? t("home.fileStorageSetupRequired")
+            storageMessage || storageSetupRequired
+              ? (storageMessage ?? t("home.fileStorageSetupRequired"))
               : isPromptUploadNetworkError(error)
                 ? t("home.importMenu.networkFailed")
                 : isPromptUploadAuthRequiredError(error)
@@ -459,12 +463,13 @@ export default function PromptPopover({
         setSubmitting(false);
         submittingRef.current = false;
         const storageSetupRequired = isStorageSetupRequiredError(error);
+        const storageMessage = promptStorageFailureMessage(error, t);
         if (storageSetupRequired) void storageQuery.refetch();
         toast.error(t("raw.uploadFailed"), {
           description: formatPromptUploadFailure(
             error,
-            storageSetupRequired
-              ? t("home.fileStorageSetupRequired")
+            storageMessage || storageSetupRequired
+              ? (storageMessage ?? t("home.fileStorageSetupRequired"))
               : isPromptUploadNetworkError(error)
                 ? t("home.importMenu.networkFailed")
                 : isPromptUploadAuthRequiredError(error)
@@ -616,6 +621,7 @@ export default function PromptPopover({
                 modelStatusChecksEnabled={modelStatusChecksEnabled}
                 requireAgentEngine={requireAgentEngine}
                 showMissingApiKeySetup={showMissingApiKeySetup}
+                hideProviderStatusNotice={hideProviderStatusNotice}
                 submissionDisabled={submissionDisabled}
                 maxDocumentAttachmentBytes={MAX_REFERENCE_FILE_BYTES}
                 documentAttachmentLimitLabel="Slides reference files"

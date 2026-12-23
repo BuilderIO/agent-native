@@ -20,9 +20,9 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   audition:
     "Audacity suits recording and cleaning up speech. SoundCraft suits mixing narration with music. Keep Audition if you rely on your usual plug-ins.",
   autocad:
-    "CADCraft suits 2D plans you share as DXF files. Keep AutoCAD if you work with DWG files, which the CADCraft version in our store can’t open or save.",
+    "Use DXF for LibreCAD and QCAD Community. Try CADCraft for personal 2D plans and PDFs. Keep AutoCAD if clients need editable DWGs.",
   capcut:
-    "FilmCraft suits interviews and screen recordings you cut on a computer. Keep CapCut for automatic captions and making videos on your phone.",
+    "Choose Concat for captioned shorts or Kdenlive for color work and subtitles. Keep CapCut for iPhone editing and its phone templates.",
   chatgpt:
     "Open WebUI suits people who want private chats or models from several companies. Keep ChatGPT if you want no setup, image making or a phone app.",
   "claude-code":
@@ -30,19 +30,19 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   conductor:
     "T3 Code suits people who run several coding agents and use Windows, Linux or Android. Conductor suits Mac users who want agents running in the cloud.",
   cursor:
-    "Zed suits people who want to choose which AI suggests their code. Keep Cursor if your project uses different rules for different files.",
+    "Zed suits people who already use Claude Code or Codex, or want a free editor. Keep Cursor for its Tab autocomplete or its cloud agents.",
   datagrip:
     "DBeaver’s free edition suits queries, edits and CSV exports. Keep DataGrip to copy differences between tables, which DBeaver only does in paid editions.",
   "dbdiagram-io":
-    "drawDB suits drawing a database by hand on your own computer, with no account. Keep dbdiagram.io if you write DBML or your team reviews changes in it.",
+    "drawDB suits designing a database on your own, with no account. Keep dbdiagram.io to edit with colleagues or keep DBML files in VS Code.",
   dropbox:
     "Syncthing keeps your own computers in step, free and with no account. Keep Dropbox if you send people links or your devices are rarely on together.",
   excel:
-    "GridCraft suits budgets and charts in XLSX files. Univer Sheets suits lists and sums, but can’t open XLSX files. Keep Excel for macros and editing together.",
+    "LibreOffice Calc is the best free alternative to Excel. GridCraft looks most like it, and GenOffice adds AI. Keep Excel for files you send back and forth.",
   figma:
     "FigCraft suits one person designing screens and clickable prototypes. OpenPencil suits screens without prototypes. Keep Figma if your team edits together.",
   "final-cut-pro":
-    "FilmCraft suits videos you edit and finish yourself. Keep Final Cut Pro if another editor needs your project or you want automatic captions.",
+    "Choose Kdenlive for multicamera interviews or Shotcut for a single camera and captions. Keep Final Cut Pro if you still work in your existing libraries.",
   finder:
     "RustyFiles suits moving files between two folders and pulling single files out of a ZIP. Its Mac version is a beta, so keep using Finder too.",
   gmail:
@@ -56,16 +56,16 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "google-photos":
     "Immich suits a private photo library on your own Linux computer. Keep Google Photos if you want your phone backed up without running a server.",
   "google-sheets":
-    "Univer Sheets suits a private budget on your own computer. Keep Google Sheets for editing together, seeing who changed what and working with Excel files.",
+    "GridCraft suits spreadsheets only you use. Univer Sheets suits developers building an app. Stay with Google Sheets if your team edits together.",
   illustrator:
     "VectorCraft suits logos and print PDFs. SVG-Edit suits simple SVG files in a browser. Keep Illustrator if someone else needs to edit your AI files.",
   indesign:
     "DesignCraft suits new layouts you finish yourself and send as a PDF. Keep InDesign if the next designer needs an editable INDD file.",
   lightroom:
     "LightCraft suits sorting and editing RAW photos on one computer. Keep Lightroom if you also edit on your phone or rely on a Classic catalog.",
-  loom: "Agent-Native Clips suits people who want recordings, meetings and voice notes in one place. Keep Loom if you’d rather not connect storage to share a link.",
+  loom: "Agent-Native Clips suits people who’ve hit Loom’s 25-video limit or only pay to trim. Keep Loom if you record on your phone or don’t want to set up storage.",
   lucidchart:
-    "Mermaid suits diagrams in your docs, drawDB suits databases and Graphviz suits networks. Keep Lucidchart if your team edits diagrams together.",
+    "Excalidraw suits quick sketches, Mermaid suits diagrams in your docs and drawDB suits databases. Keep Lucidchart for shared, formal diagrams or Visio files.",
   manus:
     "OpenClaw suits people happy to set up software and run small jobs on their own computer. Manus suits people who want finished reports with no setup.",
   midjourney:
@@ -78,7 +78,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   onenote:
     "NoteCraft keeps notes as files on your computer and opens OneNote notebooks. AFFiNE suits a fresh start. Keep OneNote for handwriting or notes on your phone.",
   outlook:
-    "The MailCraft version in our store is a demo with sample mail, so you can look around before you decide. Keep Outlook to send and receive real mail.",
+    "MailCraft suits people who miss classic Outlook or have an old .pst file to open. Keep Outlook if you book meeting rooms or do your mail on an iPhone.",
   photoshop:
     "PhotoCraft suits most people leaving Photoshop. Compositor is a simpler editor for newer Macs. Keep Photoshop for plug-ins, actions and Smart Object mockups.",
   pitch:
@@ -92,7 +92,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   sibelius:
     "MuseScore Studio suits writing scores and making parts for free. Keep Sibelius for music your players already rehearse from, since page turns can move.",
   solidworks:
-    "SolidCraft suits designing your own parts and sharing them as STEP or STL. Keep SolidWorks for existing assemblies, which SolidCraft can’t open.",
+    "Try SolidCraft for 3D printing or FreeCAD for CNC machining. Keep SOLIDWORKS when customers need to edit the original sketches and assemblies.",
   "substance-3d-designer":
     "MaterialCraft suits a surface with a fixed look, made on a Mac. Keep Substance Designer if other artists need SBSAR files with controls they can adjust.",
   "substance-3d-painter":

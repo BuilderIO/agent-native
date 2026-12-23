@@ -314,12 +314,13 @@ export interface GenAiChatMetric {
   outputTokens?: number;
 }
 
-// Error codes are thrower-supplied strings, so only HTTP statuses and the
-// closed trouble-cause set reach the label; everything else stays `_OTHER`.
+// Error codes are thrower-supplied strings, so only HTTP statuses, the closed
+// trouble-cause set, and explicitly recognized codes reach the label.
 function boundedGenAiErrorType(errorCode: string | undefined): string {
   const normalized = errorCode?.trim().toLowerCase();
   if (isBuilderCreditLimitErrorCode(normalized)) return "quota_exhausted";
   if (normalized && /^http_[45]\d\d$/.test(normalized)) return normalized;
+  if (normalized === "email_verification_required") return normalized;
   return agentTroubleCauseForCode(normalized) ?? "_OTHER";
 }
 
@@ -371,6 +372,8 @@ function boundedTerminalReason(reason: string): string {
 export interface AgentRunMetric {
   status: string;
   terminalReason: string;
+  /** The terminal error code of an errored run, bounded before it becomes `error.type`. */
+  errorCode?: string;
   requestModel?: string;
   providerName?: string;
   supportedModels?: readonly string[];
@@ -380,6 +383,9 @@ export function recordAgentRun(run: AgentRunMetric): void {
   instruments()?.agentRuns.add(1, {
     status: run.status,
     terminal_reason: boundedTerminalReason(run.terminalReason),
+    ...(run.status === "errored"
+      ? { "error.type": boundedGenAiErrorType(run.errorCode) }
+      : {}),
     ...(run.requestModel
       ? {
           "gen_ai.request.model": boundedModel(

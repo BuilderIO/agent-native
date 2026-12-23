@@ -530,6 +530,14 @@ const messages = {
       "Las vistas, la finalización y los detalles del espectador son visibles para los editores de este clip.",
   },
   sharePage: {
+    preparingCopy: "Preparando el clip",
+    preparingCopyMessage:
+      "La reproducción comenzará cuando el clip esté listo.",
+    failedCopy: "Este clip no está disponible",
+    failedCopyMessage: "Su propietario puede volver a intentarlo.",
+    preparingForViewers: "Preparando el vídeo recortado para los espectadores…",
+    failedForViewers:
+      "No se pudo preparar el vídeo recortado para los espectadores.",
     agentReadableContext: "Contexto de clip legible por el agente",
     agentInstructions:
       "Abre primero agentContextUrl. Lee la transcripción completa con apis.transcript y carga recommendedFrames[].url (o apis.frame.urlTemplate con atMs) como imágenes. Conserva exactamente id y agent_access. Ante cualquier error, consulta failureKind, error y nextStep en la respuesta JSON. Si failureKind=access, explica que el enlace no concede acceso; para un clip privado, pide al propietario que elija {{shareWithAgents}} en el menú Compartir de Clips y envíe el enlace generado. Si failureKind=media y la transcripción funciona, explica que no se pudo recuperar el vídeo almacenado y que otro enlace no lo solucionará. Si failureKind=processing, sigue nextStep; no significa que falte el vídeo ni que el enlace sea inválido. Si failureKind=expired, pide al propietario que amplíe o quite la caducidad del clip en el menú Compartir, guarde el cambio y después elija {{shareWithAgents}} y envíe el enlace nuevo.",
@@ -1375,8 +1383,6 @@ const messages = {
     pickAtLeastTwo: "Elige al menos 2 grabaciones para unir",
     videoUrlMissing:
       "Una o más grabaciones aún no tienen una URL de video lista",
-    connectStorage:
-      "Usa el almacenamiento de Builder.io (almacenamiento e IA en el plan gratuito) o almacenamiento compatible con S3 antes de unir grabaciones.",
     created: "Grabación unida creada",
     timeout:
       "Se agotó el tiempo al unir las grabaciones. Prueba con grabaciones más cortas o inténtalo de nuevo.",
@@ -1388,6 +1394,9 @@ const messages = {
     titleLabel: "Título",
     combining:
       "Combinando con ffmpeg.wasm — {{progress}}%. Las uniones grandes pueden tardar un minuto.",
+    redactionsPending:
+      "{{title}} tiene ocultaciones pendientes. Aplícalas o descártalas antes de unir.",
+    uploading: "Subiendo — {{progress}}%.",
     combiningWithoutProgress:
       "Combinando con ffmpeg.wasm. Las uniones grandes pueden tardar un minuto.",
     combine: "Combinar",

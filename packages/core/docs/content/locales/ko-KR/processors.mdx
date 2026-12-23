@@ -99,7 +99,7 @@ const coverageGate: Processor = {
 
 ## `TripWire`로 중단 {#tripwire}
 
-후크는 **`TripWire`**를 발생시키는 `abort(reason, meta?)`를 호출하여 실행을 중단합니다. 루프는 이를 포착하고 단일 **`tripwire` 이벤트**를 발생시키고 완전히 중지한 후 최종 보조 메시지로 이유를 표시합니다.
+후크는 **`TripWire`** 를 발생시키는 `abort(reason, meta?)`를 호출하여 실행을 중단합니다. 루프는 이를 포착하고 단일 **`tripwire` 이벤트**를 발생시키고 완전히 중지한 후 최종 보조 메시지로 이유를 표시합니다.
 
 ```ts
 import { TripWire } from "@agent-native/core";

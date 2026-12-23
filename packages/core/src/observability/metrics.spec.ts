@@ -237,6 +237,8 @@ describe("GenAI and agent metrics", () => {
       "credits-limit-monthly",
       "credits-limit-daily",
       "http_402",
+      "email_verification_required",
+      "email_verification_required_v2",
       "http_200",
       "Prompt from user@example.com",
       undefined,
@@ -266,6 +268,8 @@ describe("GenAI and agent metrics", () => {
       "quota_exhausted",
       "quota_exhausted",
       "http_402",
+      "email_verification_required",
+      "_OTHER",
       "_OTHER",
       "_OTHER",
       "_OTHER",
@@ -338,6 +342,7 @@ describe("GenAI and agent metrics", () => {
         attributes: {
           status: "errored",
           terminal_reason: "error",
+          "error.type": "_OTHER",
           "gen_ai.request.model": "claude-test",
         },
       },
@@ -347,6 +352,33 @@ describe("GenAI and agent metrics", () => {
         attributes: { status: "completed", terminal_reason: "done" },
       },
     ]);
+  });
+
+  it("bounds a terminal run's error code as error.type and omits it on success", () => {
+    const meterProvider = createTestMeterProvider();
+    register({ meterProvider });
+
+    for (const errorCode of [
+      "http_429",
+      "provider_network_error",
+      "Prompt from user@example.com",
+      undefined,
+    ]) {
+      recordAgentRun({
+        status: "errored",
+        terminalReason: `error:${errorCode}`,
+        errorCode,
+      });
+    }
+    recordAgentRun({
+      status: "completed",
+      terminalReason: "done",
+      errorCode: "http_429",
+    });
+
+    expect(
+      meterProvider.recorded.map((entry) => entry.attributes?.["error.type"]),
+    ).toEqual(["http_429", "provider_error", "_OTHER", "_OTHER", undefined]);
   });
 
   it("keeps built-in tool names and collapses app tools to other", () => {

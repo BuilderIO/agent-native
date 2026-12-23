@@ -1,10 +1,6 @@
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 import { lettersNeedRecheck } from "./store-community-data";
-import {
-  benchmarkFields,
-  defaults,
-  feedbackCountsTowardOverall,
-} from "./store-scoring";
+import { benchmarkFields, defaults, weightsText } from "./store-scoring";
 
 const docs =
   "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/";
@@ -14,7 +10,7 @@ const components = docs + "app/components/store-site/";
 const topic = (i: number) =>
   [
     benchmarkFields[i],
-    ...(defaults[i] ? [Math.round(defaults[i]) + "%"] : []),
+    defaults[i] ? Math.round(defaults[i]) + "%" : "Not counted yet",
   ].join(" · ");
 
 type MethodSection = {
@@ -48,9 +44,11 @@ export const methodSections: MethodSection[] = [
       {
         topic: topic(1),
         explanation:
-          "We score the share of comparable files or extension IDs that pass each check. For VS Code (OSS), we look up the recommended extensions of three projects in Open VSX by publisher and ID. This measures catalog availability only. For PSD and Figma files we check visual differences. A decoder check alone earns no compatibility score.",
+          "Only work files you can move between apps count here. We choose one set of files for each comparison and use it for every app we test there. A test can stop as soon as a step fails. The steps are to open a file, make a small edit, save a copy and open that copy in the original. A file passes if it looks right in the app, the original opens the copy with the edit in place, and the copy looks right there too. The grade is the share that pass. For Photoshop the files are PSDs. For Excel they’re 20 workbooks, where we change one cell and Excel has to open the copy without asking to repair it. For video editors they’re projects and the timeline formats other editors export, such as XML, EDL and OpenTimelineIO. An app gets 0 when it has no way to open the files and its maker’s own pages agree. An app that could open them but hasn’t been tested has no grade. We don’t grade .fig files yet. Extension support counts under Features. For VS Code (OSS), we also look up the extensions three projects recommend in Open VSX, but that’s background information. When the files are in the original app’s own format, such as PSD for Photoshop, the original gets an A that says “Sets the standard” instead of a score. We don’t measure that grade. It counts as 100 in the original’s overall grade.",
         sources: [
           ["File test criteria", benchmarkMethodology.path + "#evidence"],
+          ["Workbook tests", "/apps/alternatives/excel/#file-compatibility"],
+          ["Shotcut tests", "/apps/reviews/shotcut/#file-compatibility"],
           ["Recorded file comparisons", components + "store-file-results.ts"],
           ["Extension catalog checks", evidence + "editors/catalog/README.md"],
         ],
@@ -58,7 +56,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: topic(2),
         explanation:
-          "We time desktop-first products in their desktop apps, web-first products in a browser and command-line tools in a terminal. We exclude timings when we can’t confirm which edition ran. A score requires at least two matching tasks with three or more trials per app for each task. For each task we divide the app’s median time by the fastest median in its group. The score is 100 divided by the median of those ratios. Taking twice as long earns 50. For Photoshop and its alternatives we combine the ratios with a geometric mean instead, and grade only the editors that ran every task. Desktop editor scores use the first captured readable text and first visible edit on the M2 Pro. We gave Claude Code and OpenCode the same tasks and checked for the same results. Local scripts used each client’s own protocol. No AI model ran.",
+          "We don’t show speed grades yet, and speed doesn’t count toward the overall grade. Pages with timings show the times themselves. We time desktop-first products in their desktop apps, web-first products in a browser and command-line tools in a terminal. We exclude timings when we can’t confirm which edition ran. When we grade speed, an app will need at least three tasks that match the other apps’, with at least three valid rounds of each. We’ll take its middle time for each task and divide it by the fastest app’s middle time. We’ll combine those ratios with a geometric mean, and the score will be 100 divided by that mean. Taking twice as long will earn 50. Desktop editor timings use the first captured readable text and first visible edit on the M2 Pro. We gave Claude Code and OpenCode the same tasks and checked for the same results. Local scripts used each client’s own protocol. No AI model ran.",
         sources: [
           ["Timing rules", components + "store-fieldwork.tsx"],
           ["Client trials", evidence + "fieldwork/dev/README.md"],
@@ -90,7 +88,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "How we collect reports",
         explanation:
-          "For the apps we’ve rechecked, we search Hacker News and Bluesky for the app’s name alone on eight fixed dates, March 10 and September 10 from 2023 to 2026, and label everything we find. If that gives fewer than 40 opinions, we take every mention since January 2023 or since the app’s launch if that’s later. We read app store reviews in date order and keep the short ones. We couldn’t read some Reddit and review site posts again, so we labeled those from our own earlier summaries. Older posts can still appear as quotes without counting toward the grade.",
+          "For the apps we’ve rechecked, we searched Hacker News and Bluesky for each app’s name, sometimes with a word such as “browser” or “app” added, and read posts from dates we set before scoring, or every post the search returned for less-discussed apps. Those searches missed some posts, partly because Bluesky cut long results short. The set dates are March 10 and September 10 from 2023 to 2026. For less-discussed apps, we went back to January 2023, or to the app’s launch if that’s later. We read app store reviews in date order and keep the short ones. We couldn’t read some Reddit and review site posts again, so we labeled those from our own earlier summaries. Older posts can still appear as quotes without counting toward the grade.",
         sources: [
           [
             "Source counts",
@@ -100,13 +98,22 @@ export const methodSections: MethodSection[] = [
       },
       {
         topic: "Overall grades",
-        explanation: `An app gets an overall grade and a place in the ranking once it has a grade in every category that applies to it${feedbackCountsTowardOverall ? "" : ", apart from user feedback"}. Our guides and reviews use the same rule and weights. Compatibility doesn’t apply when there are no files or extensions to compare, as with a browser, so we leave it out and share its weight among the rest. A browser with 100 for features, 96 for performance, 100 for development and 65 for user feedback scores ${feedbackCountsTowardOverall ? "(100 × 40 + 96 × 20 + 100 × 10 + 65 × 10) ÷ 80 = 94.6" : "(100 × 40 + 96 × 20 + 100 × 10) ÷ 70 = 98.9, because user feedback doesn’t count toward it"}. Overall grades start at 90 for A, 75 for B and 50 for C. Lower scores earn D.`,
+        explanation: `${weightsText()} Our guides and reviews use the same rule and weights. Compatibility doesn’t apply when there are no work files to move, as with a browser, so we leave it out and share its weight among the rest. A browser with 100 for features and 90 for development scores (100 × 40 + 90 × 10) ÷ 50 = 98. The other grades still have their own columns once an app has one.`,
         sources: [["Grading code", components + "store-scoring.ts"]],
+      },
+      {
+        topic: "Places in the ranking",
+        explanation:
+          "We rank eligible open source alternatives that have a features grade. The ranking page explains why some apps don’t have a place yet. When a grade that counts is missing, the score is a weighted average of the others and says “so far”. A letter waits for every grade that applies and counts. We hold our own apps until they have a letter. We also hold a score when our file tests suggest it could change by more than 10 points. Each page checks the features people need when switching from that original, so an app we compare with several has several features grades. The ranking uses one: the original whose main job is closest to what the app’s own maker says it is. That choice doesn’t depend on the scores. Apps that show the same score share a place, and a complete grade is listed before one “so far”.",
+        sources: [
+          ["Ranked apps", docs + "app/lib/store-report.server.ts"],
+          ["Ranking rule", components + "store-scoring.ts"],
+        ],
       },
       {
         topic: "Changing the weights",
         explanation:
-          "You can move the weights on the ranking page. It reorders the apps there and leaves our guides alone. Setting a weight to zero doesn’t rank an app that’s still missing that grade.",
+          "You can move the weights on the ranking page. It reorders the apps there and leaves our guides alone. Setting a weight to zero doesn’t finish the score of an app that’s still missing that grade.",
         sources: [
           ["Ranking code", components + "store-benchmark-ranking.tsx"],
           ["Adjust the weights", benchmarkIndex.path],
@@ -130,21 +137,11 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Compare the pixels",
         explanation:
-          "We scripted Photoshop and drove PhotoCraft in a browser. Both opened 26 PSDs. Three needed tone mapping and one exported at different dimensions. Of 22 comparable pairs, 12 matched exactly on black and white backgrounds. With a tolerance of eight levels per color channel, 17 passed. A small patch can change the design even when most pixels match.",
+          "We tried 26 PSDs in the PhotoCraft 0.24.6 and Compositor 2.1.1 Mac apps and compared each exported PNG with Photoshop’s, over black and white backgrounds. Then we added an empty layer, saved a copy and opened it in Photoshop. That doesn’t test changing a mask, text or a filter. We didn’t save copies of files that already looked wrong in Compositor. Three 32-bit files, which Compositor turned down, and one with an artboard aren’t counted. With a tolerance of eight levels per color channel, 17 of the other 22 passed in PhotoCraft and nine in Compositor. Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels. A small patch can change the design even when most pixels match.",
         sources: [
           ["Photoshop study", "/apps/alternatives/photoshop/"],
-          ["PSD protocol", evidence + "psd-import/README.md"],
+          ["PSD protocol", evidence + "psd-import/mac-apps/README.md"],
           ["Pixel comparison code", evidence + "psd-import/compare.py"],
-        ],
-      },
-      {
-        topic: "Grade Figma imports",
-        explanation:
-          "FigCraft and OpenPencil opened all 25 public Figma files. We could compare 21 nonblank designs to embedded previews at the same crop and scale. Three files lacked previews and another had no page content. We count a pixel as different if any RGB channel shifts by more than 16 levels out of 255. A file passes if at most 5% of its pixels differ. The grade is 100 × passes ÷ 21, rounded to one decimal place. These cutoffs allow for small rendering differences. A stale preview or a missing font can still affect this visual check.",
-        sources: [
-          ["Design files", evidence + "fig-files/manifest.json"],
-          ["Rendering protocol", evidence + "fig-files/README.md"],
-          ["Per-file results", evidence + "fig-files/report.json"],
         ],
       },
       {
@@ -164,7 +161,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Coverage depends on the job",
         explanation:
-          "The ranking covers selected comparisons. Each guide uses the default weights above. Changing the weights updates the rankings only. Each original has its own task list, so compare alternatives for the same job first.",
+          "The ranking covers the apps in our guides and reviews that have open source code. Some of them also have paid or closed parts. Each guide uses the default weights above. Changing the weights updates the rankings only. Each original has its own task list, so compare alternatives for the same job first.",
         sources: [
           ["Guide grading code", components + "store-grade-table.tsx"],
           ["Comparison guides", "/apps/alternatives/"],

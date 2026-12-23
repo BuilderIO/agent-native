@@ -18,7 +18,7 @@ vi.mock("@agent-native/core/sharing", () => ({
   assertAccess: vi.fn(async () => ({ role: "editor", resource: {} })),
 }));
 vi.mock("../server/lib/recording-read-access.js", () => ({
-  assertRecordingNotExpired: () => undefined,
+  assertRecordingNotExpired: (access: unknown) => access,
 }));
 vi.mock("./lib/native-media.js", () => ({
   assertNativeRecordingMedia: () => undefined,

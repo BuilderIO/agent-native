@@ -5,6 +5,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 
 import {
   formatPromptUploadFailure,
+  promptStorageFailureMessage,
   isPromptUploadAuthRequiredError,
   isPromptUploadLimitError,
   isPromptUploadNetworkError,
@@ -110,6 +111,8 @@ export function usePromptImport({
         if (isPromptUploadLimitError(cause)) {
           return fail(t("home.importMenu.uploadLimitExceeded"), cause);
         }
+        const storageMessage = promptStorageFailureMessage(cause, t);
+        if (storageMessage) return fail(storageMessage, cause);
         const actionMessage = actionErrorMessage(cause);
         if (actionMessage) return fail(actionMessage, cause);
         if (

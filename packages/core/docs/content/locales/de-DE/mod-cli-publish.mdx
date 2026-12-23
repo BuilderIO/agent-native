@@ -1,63 +1,106 @@
 ---
 title: "Mods erstellen und veröffentlichen"
-description: "Der Skill an-mod-publish verwandelt ein kleines Git-Diff in ein Quellpaket. Prüfen Sie den Patch lokal, bevor Sie einen an einen Commit gebundenen Link teilen."
+description: "Die CLI kann aus einem Git-Diff einen Mod erstellen, ihn lokal prüfen und vorab zeigen, was Sie auf GitHub teilen würden."
 ---
 
-# Mods erstellen und veröffentlichen
+# Mods erstellen und veröffentlichen {#create-and-publish-mods}
 
-Ein Quell-Mod ist ein Ordner mit drei Dateien. Der Skill `an-mod-publish` kann sie für die Prüfung vorbereiten und Ihnen genau zeigen, wohin sie gelangen würden, bevor Sie einen Push freigeben.
+Ein Quell-Mod verpackt eine Codeänderung so, dass andere sie installieren können. Verwenden Sie den [Skill `an-mod-publish`](/docs/skills/) oder probieren Sie dieses Beispiel lokal aus.
 
-## Erfassen Sie eine Änderung {#capture}
+<Callout tone="warning">
+  `an-mod publish` pusht sofort und ohne Nachfrage einen neuen Branch zu GitHub.
+  In einem öffentlichen Repository sind der Branch sowie Git-Name und
+  E-Mail-Adresse des Commits für alle sichtbar. Führen Sie den Befehl zuerst mit
+  `--dry-run` aus.
+</Callout>
 
-Angenommen, Sie haben eine Menübeschriftung in Excalidraw geändert. Prüfen Sie im Checkout mit Ihren Änderungen das Diff gegen den Commit, von dem Sie gestartet sind. Die [CLI](/docs/mod-cli/) umfasst verfolgte Bearbeitungen und schließt nicht verfolgte Dateien und das Verzeichnis `.agent-native` aus.
+## Eine Änderung erfassen {#capture}
+
+Beginnen Sie in der [Excalidraw-Kopie aus dem Katalog](/docs/mod-cli-install/#source) mit einem sauberen Checkout. Öffnen Sie `packages/excalidraw/locales/en.json`. Ändern Sie den Wert von `exportImage` von `Export image...` in `Export drawing as image...` und speichern Sie die Datei. Erstellen Sie noch keinen Commit.
 
 ```bash
-npx an-mod diff --base HEAD
-npx an-mod init clear-menu-label --base HEAD
+npx an-mod@latest diff --base HEAD
 ```
 
-Prüfen Sie, ob das Diff nur Ihre beabsichtigte Änderung enthält. Die CLI schreibt `.agent-native/mods/clear-menu-label/` und verweigert das Überschreiben eines vorhandenen Pakets.
+Prüfen Sie, ob sich genau eine Zeile geändert hat. Der Vergleich mit dem aktuellen Commit (`HEAD`) umfasst Änderungen mit und ohne Aufnahme in den Index. Unversionierte Dateien und der Ordner `.agent-native` auf oberster Ebene bleiben außen vor.
 
-## Vervollständigen Sie das Paket {#package}
+```bash
+npx an-mod@latest init clear-menu-label --base HEAD
+```
 
-- **mod.json** enthält Identität, Version, Ziel und Absicht. Behalten Sie das generierte `schemaVersion: 2`, eine stabile `id` in Kleinschreibung, den `app`-Slug und den vollständigen Basis-Commit. Füllen Sie `title`, `summary`, `description` und `author` aus. Erhöhen Sie die positive ganzzahlige `version` bei jedem Update.
-- **README.md** erklärt, was sich ändert, wie man es ausprobiert und was nach dem Entfernen zu prüfen ist.
-- **changes.patch** enthält gewöhnliche Text-Ergänzungen und Bearbeitungen von Git. Behalten Sie jeden Pfad innerhalb des Zielverzeichnisses. Löschungen, Symlinks und Änderungen an Git-Metadaten werden abgelehnt.
+## Paket vervollständigen {#package}
 
-Zum Beispiel beschreiben diese Felder in `mod.json` eine Änderung an einer englischen Menübeschriftung. Ersetzen Sie Datei und Text durch die von Ihnen tatsächlich geänderten.
+Lassen Sie in `.agent-native/mods/clear-menu-label/` genau drei Dateien stehen.
+
+- **mod.json** identifiziert die App. Prüfen Sie `app` (`excalidraw`), `target.repo` (`excalidraw/excalidraw`) und `target.subdir` (`.` für das Stammverzeichnis des Repositorys).
+- **README.md** sollte erklären, wie Sie die Änderung testen und rückgängig machen.
+- **changes.patch** enthält den Diff. Erlaubt sind nur Ergänzungen und Änderungen an Text im Zielordner bis insgesamt 2 MiB.
+
+Ersetzen Sie diese Felder in `mod.json`. Verwenden Sie Ihren öffentlichen Autorennamen. Behalten Sie die übrigen generierten Felder bei, darunter `schemaVersion` mit dem Wert 2 und `version` mit dem Wert 1.
 
 ```json
 {
-  "target": { "repo": "excalidraw/excalidraw", "subdir": "." },
+  "title": "Clear menu label",
+  "summary": "Clarifies the image export command.",
+  "description": "The English menu says Export drawing as image.",
+  "author": "Example Author",
   "metadata": {
-    "intent": "Clarify the menu item for exporting an image",
+    "intent": "Clarify the image export command",
     "checks": [
       {
         "file": "packages/excalidraw/locales/en.json",
-        "includes": "Export image"
+        "includes": "Export drawing as image..."
       }
     ]
   }
 }
 ```
 
-Prüfungen suchen nach wörtlichem Text. Wenn Sie keine Dateiprüfungen haben, behalten Sie `metadata.checks` als leeres Array. Validieren Sie den Ordner und testen Sie dann das [Anwenden und Entfernen des Mods](/docs/mod-cli-stack/) in einem separaten sauberen Checkout.
+Validieren Sie das Paket im Stammverzeichnis des Checkouts.
 
 ```bash
-npx an-mod validate .agent-native/mods/clear-menu-label
+npx an-mod@latest validate .agent-native/mods/clear-menu-label
 ```
 
-## Teilen Sie einen gebundenen Link {#share}
+`validate` prüft das Format. `add` sucht nach dem exakten Text aus `includes`. Mit `"checks": []` überspringen Sie die Textprüfungen.
 
-Ersetzen Sie `owner/repo` durch ein vorhandenes GitHub-Repository, das Sie kontrollieren. Die Vorschau zeigt Ziel, Digest und Dateiliste.
+## Mod testen {#test-the-mod}
+
+Testen Sie den Mod vom selben Ordner aus an einer zweiten Kopie.
 
 ```bash
-npx an-mod publish .agent-native/mods/clear-menu-label \
+npx an-mod@latest install excalidraw --dir ~/mod-test --no-setup
+npx an-mod@latest add .agent-native/mods/clear-menu-label --dir ~/mod-test --plan
+npx an-mod@latest add .agent-native/mods/clear-menu-label --dir ~/mod-test
+npx an-mod@latest open excalidraw --dir ~/mod-test --foreground
+```
+
+Öffnen Sie das Menü oben links und suchen Sie nach **Export drawing as image...**. Beenden Sie die App mit **Ctrl+C**. Entfernen Sie den Mod und öffnen Sie die Testkopie erneut. Prüfen Sie, ob **Export image...** wieder angezeigt wird.
+
+```bash
+npx an-mod@latest remove clear-menu-label --repo excalidraw --dir ~/mod-test
+npx an-mod@latest open excalidraw --dir ~/mod-test --foreground
+```
+
+Drücken Sie erneut **Ctrl+C**, bevor Sie fortfahren.
+
+## Link zu einem festen Commit teilen {#share}
+
+Ersetzen Sie `owner/repo` durch ein GitHub-Repository, das Sie verwalten.
+
+```bash
+npx an-mod@latest publish .agent-native/mods/clear-menu-label \
   --to owner/repo/mods/clear-menu-label --dry-run
 ```
 
-Prüfen Sie die Sichtbarkeit des Repositorys und lesen Sie alle drei Dateien auf private Daten. Wenn Sie die Berechtigung zum Pushen haben, wiederholen Sie den Befehl ohne `--dry-run`. Die CLI pusht einen Prüf-Branch und gibt eine Referenz in der Form `owner/repo/mods/clear-menu-label@commit` zurück.
+Achten Sie auf `planned` und denselben `digest` (Dateifingerabdruck) wie bei `validate`. Die Vorschau nimmt keinen Kontakt zu GitHub auf. Prüfen Sie dort die Sichtbarkeit des Repositorys und Ihre Push-Berechtigung. Prüfen Sie alle drei Dateien auf private Daten.
 
-Ein Teammitglied kann diese Referenz mit `--plan` an `npx an-mod add` übergeben. Fügen Sie den Prüf-Branch zusammen, bevor Sie eine höhere Version an demselben Pfad veröffentlichen. Die Store-Einreichung ist ein separater Schritt.
+Wenn Sie bereit sind, wiederholen Sie den Befehl ohne `--dry-run`. Er pusht sofort und ohne Nachfrage einen neuen Branch. In einem öffentlichen Repository sind der Branch sowie Git-Name und E-Mail-Adresse des Commits für alle sichtbar. Teilen Sie den zurückgegebenen Wert von `url`, damit Ihr Team [genau diesen Commit prüfen und installieren kann](/docs/mod-cli-stack/#github). Eine Veröffentlichung auf GitHub reicht den Mod nicht beim Store ein.
 
-Ihr Mod lässt sich teilen, sobald er auf GitHub liegt. In der Zwischenzeit kann jeder Ihren Mod sofort direkt über Ihre GitHub-URL mit `npx an-mod add <your-github-url>` installieren. Das Ergebnis von `publish` enthält die angepinnte `url` zum Teilen. Siehe [Jeden Mod über eine GitHub-URL installieren](/docs/mod-cli-stack/#github).
+Führen Sie für Updates den Branch zuerst mit dem Standardbranch des Zielrepositorys zusammen. Behalten Sie `id` und `app` bei und erhöhen Sie die ganze Zahl in `version`.
+
+## Bei Problemen {#if-something-goes-wrong}
+
+- `Package already exists` Öffnen Sie das vorhandene Paket. Ein erneuter Aufruf von `init` aktualisiert den Patch nicht.
+- `Missing manifest text or intent` Füllen Sie `title`, `summary`, `description`, `author` und `metadata.intent` aus.
+- `Supply a stable owner/repo/path destination` Geben Sie nach dem Repositorynamen einen Ordner an und lassen Sie `@ref` weg.

@@ -12,15 +12,15 @@ export const photocraft: AppGuide = {
     "Open PhotoCraft and you might reach for your favorite Photoshop shortcut without thinking. The panels are where you left them, and your PSDs open with their layers intact. So what would you miss if you cancelled Photoshop?",
   verdict: {
     intro:
-      "If you’ve spent years in Photoshop, PhotoCraft won’t ask you to start again. The tools and layers are where you expect them, and every PSD we tried in its web version opened with its layers. **It’s enough for a lot of everyday editing, but not if you rely on Photoshop plug-ins or Generative Fill.** Its makers call it early alpha and say it isn’t ready to replace Photoshop for daily professional work.",
+      "If you’ve spent years in Photoshop, PhotoCraft won’t ask you to start again. The tools and layers are where you expect them, and every PSD we tried opened with its layers. **It’s enough for a lot of everyday editing, but not if you rely on Photoshop plug-ins or Generative Fill.** Its makers call it early alpha and say it isn’t ready to replace Photoshop for daily professional work.",
     good: [
-      "**You can share PSDs with people who use Photoshop.** Every sample file we saved from PhotoCraft’s web version opened in Photoshop with its layers, and text we changed could still be edited there. When a PSD comes to you, check masks, pattern fills, Hue/Saturation layers, artboards, 32-bit color and clipped layers with blend modes. PhotoCraft may show them differently.",
+      "**You can share PSDs with people who use Photoshop.** Every sample file we saved opened in Photoshop with its layers, and text we changed could still be edited there. When a PSD comes to you, check masks, pattern fills, Hue/Saturation layers, artboards, 32-bit color and clipped layers with blend modes. PhotoCraft may show them differently.",
       "**It costs nothing, and you don’t need an account.** With a year’s commitment, Photoshop is $22.99 a month in the US, or $19.99 in a plan with Lightroom. PhotoCraft is open source, with versions for Mac, Windows and Linux. Its documentation says it works offline too.",
       "**A large, simple PSD opens and saves about as fast as in Photoshop.** That was one file in the Mac app on a fast Mac, so try one of your own. PNG export took nearly twice as long, which adds up if you do it all day.",
     ],
     bad: [
       "**Crashes and slowdowns still happen.** People report it closing while they work, including one on Windows who was merging layers in version 0.24.6. Save often and keep the original file. If it feels slow, check that it’s using your graphics card and has enough memory. That fixed it for one person.",
-      "**Cutouts and big removals take handwork.** A one-click cutout can leave much of the background behind, even when Photoshop’s comes out clean. Removing something large can leave a rough patch to rebuild with the Clone Stamp. Small spots on a soft background disappear cleanly.",
+      "**Cutouts and big removals take handwork.** In PhotoCraft’s Mac app, one click left most of the background around an owl, while Photoshop’s cutout came out clean. Removing a bus left a rough patch you’d have to rebuild with the Clone Stamp. A small star on a soft background disappeared cleanly.",
       "**Fast lines with a small, hard brush can look jagged.** A quick mouse stroke that was smooth in Photoshop came out as short, straight pieces in PhotoCraft. Big soft brushes were fine. We haven’t tested a pen, so try yours first if you draw for a living.",
     ],
   },
@@ -107,16 +107,27 @@ export const photocraft: AppGuide = {
     "**Switch if you edit photos for yourself and can live with an early alpha.** Save often, because people still report crashes. PhotoCraft is also a good second editor for opening and fixing PSDs.\n\n**Stay with Photoshop if you depend on plug-ins, clean cutouts, Generative Fill or warped Smart Objects.** PhotoCraft can flatten a warped mockup when you swap the picture inside. A free editor gets expensive quickly if you have to redo that work by hand.",
   method: [
     [
-      "Performance covers opening, saving and exporting one 340 MB PSD, plus a blur on a separate 4K PNG, all in the Mac apps on one M4 Max. We take the median of at least three runs per task. The apps ran one after another, not in alternating rounds.",
+      "We timed opening, saving and exporting one 340 MB PSD, plus a blur on a separate 4K PNG, all in the Mac apps on one M4 Max. We take the median of at least three runs per task. The apps ran one after another, not in alternating rounds, and some times varied by more than 15%. So we haven’t graded performance yet.",
     ],
     [
-      "PSD compatibility uses 22 exports from a set of 26 small sample files. Those files, the mountain landscape and our own checks in the feature table ran in PhotoCraft’s web version. We haven’t repeated the full set in the Mac app. The other features in the table come mostly from PhotoCraft’s documentation.",
+      "PSD compatibility counts 22 of our 26 small sample files. We opened and saved all 26 in the Mac app. The 22 we count scored the same as in our earlier web test. To pass, a file has to look right in PhotoCraft, then open in Photoshop from a saved copy with our edit in place and still look right. The edit was only an empty layer, so this doesn’t test changing a mask, text or a filter. ",
+      {
+        text: "All 26 results",
+        href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/psd-import/mac-apps/README.md",
+      },
     ],
     [
-      "The timings and the editing examples ran in the Mac app. The Smart Object, cutout and object removal examples used the command-line tool that ships inside it.",
+      "The mountain landscape and most of our own checks in the feature table ran in PhotoCraft’s web version. The camera RAW check used its command-line tool. The other features in the table come mostly from PhotoCraft’s documentation.",
     ],
     [
-      "Those three examples, along with brush strokes and Generative Fill, don’t count toward the features grade. If you rely on them, weigh them yourself.",
+      "The timings and the editing examples ran in the Mac app, including the cutouts, object removal and Smart Object swaps. We kept PhotoCraft’s default settings for those three. ",
+      {
+        text: "Steps and results",
+        href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/cutouts-and-removal.md",
+      },
+    ],
+    [
+      "Cutouts, object removal, Smart Object swaps, brush strokes and Generative Fill don’t count toward the features grade. If you rely on them, weigh them yourself.",
     ],
     [
       "The crash and slowdown reports are on GitHub: ",
@@ -148,14 +159,14 @@ export const photocraft: AppGuide = {
     "**PhotoCraft is changing quickly.** Nearly all of this work landed in October and November. The count includes automated changes, so it doesn’t tell you how many new features shipped.",
   original: "photoshop",
   performance:
-    "**On a large, simple PSD, most waits feel the same.** A 340 MB file opens in about four tenths of a second in either editor, and saving it back is slightly quicker in PhotoCraft. A blur on a separate 4K image lands almost instantly in both. PNG export is the exception. It takes about 1.9 times as long as in Photoshop, which adds up if you export large files all day.",
+    "**On a large, simple PSD, most waits feel the same.** A 340 MB file opens in about four tenths of a second in either editor, and saving it back takes about as long in both. A blur on a separate 4K image lands almost instantly in both. PNG export is the exception. It takes about 1.9 times as long as in Photoshop, which adds up if you export large files all day.",
   performanceText: {
     scope:
       "Opening, saving and exporting a 340 MB PSD, plus blurring a separate 4K PNG, in the Mac apps on one M4 Max",
     method:
-      "All four tasks count toward the grade. For each task we take the median of at least three runs and divide it by the faster editor’s median. We combine the four ratios with a geometric mean, so one slow task can’t decide the grade alone. The score is 100 divided by that mean. Each small chart compares speed within one task.",
+      "We haven’t graded speed yet, because the apps ran in a fixed order and some times varied by more than 15% from run to run. The times here are medians of at least three runs, and each small chart compares speed within one task.",
     limits:
-      "We tested on one M4 Max with warm caches. The apps ran one after another, not in alternating rounds. That order, different zoom levels and low scratch space may have affected the results. PNG timing starts at the final Save confirmation, so it excludes earlier preparation. The linked notes explain an earlier grade based on two tasks. The download has every run behind the current one.",
+      "We tested on one M4 Max with warm caches. The fixed order, different zoom levels and low scratch space may have affected the results. PNG timing starts at the final Save confirmation, so it excludes earlier preparation. The download has every run we counted.",
     evidence: "How we timed the 340 MB PSD",
   },
   stories: [
@@ -212,7 +223,12 @@ export const photocraft: AppGuide = {
       blocks: [
         {
           text: [
-            "This is the feature we’d miss most. Photoshop’s one click separates the owl from the background and keeps the wispy feathers. **PhotoCraft leaves much of it attached.** Drawing a box around the owl helps, but you’d still have to erase what’s behind the head and between the ears. For hair, fur or feathers, expect to paint the mask by hand.",
+            "This is the feature we’d miss most. Photoshop’s one click separates the owl from the background and keeps the wispy feathers. **PhotoCraft leaves much of it attached.** Drawing a box around the owl helps, but it trims the fine feathers along the face, and you’d still have to erase what’s behind the head and between the ears. For hair, fur or feathers, expect to paint the mask by hand. If you mostly need cutouts and have a recent Mac, try ",
+            {
+              text: "Compositor",
+              href: "/apps/reviews/compositor/#cutouts",
+            },
+            ", which is also free. It took away nearly all of the background behind the same owl.",
           ],
         },
         {
@@ -265,7 +281,7 @@ export const photocraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Small ones, yes. **Large objects are another story.** We outlined this bus and ran Content-Aware Fill in both apps. Photoshop replaces it with mostly believable desert. PhotoCraft covers it with rough, repeated rock and leaves a visible outline, so you’d be rebuilding that area with the Clone Stamp.",
+            "Small ones, yes. **Large objects are another story.** We outlined this bus and ran Content-Aware Fill in both Mac apps. Photoshop replaces it with mostly believable desert. PhotoCraft covers it with a mound of rough, repeated rock and leaves a visible outline, so you’d be rebuilding that area with the Clone Stamp.",
           ],
         },
         {

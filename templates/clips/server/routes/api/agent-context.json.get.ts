@@ -30,6 +30,7 @@ import {
 } from "../../lib/public-agent-context.js";
 import { listRecordingComments } from "../../lib/recording-comments.js";
 import { hydrateCommentAuthorNames } from "../../lib/user-identities.js";
+import { viewerCuts } from "../../lib/viewer-cuts.js";
 
 export default defineEventHandler(async (event: H3Event) => {
   applyAgentJsonHeaders(event);
@@ -48,6 +49,13 @@ export default defineEventHandler(async (event: H3Event) => {
   }
 
   const recording = accessResult.access.recording;
+  if (
+    !accessResult.access.viewerIsOwner &&
+    viewerCuts(recording.editsJson) === "invalid"
+  ) {
+    setResponseStatus(event, 409);
+    return { error: "This clip is unavailable." };
+  }
   const commentsReadable = canReadRecordingComments({
     enableComments: recording.enableComments,
     viewerIsOwner: accessResult.access.viewerIsOwner,
@@ -77,7 +85,11 @@ export default defineEventHandler(async (event: H3Event) => {
     browserDiagnostics,
     bugReport,
   ] = await Promise.all([
-    loadAgentTranscript(recording.id, recording.durationMs),
+    loadAgentTranscript(
+      recording.id,
+      recording.durationMs,
+      recording.editsJson,
+    ),
     commentsReadable
       ? listRecordingComments(recording.id).then((rows) =>
           rows.filter((row) =>

@@ -3,6 +3,7 @@ import {
   useAgentEngineConfigured,
   useChatModels,
 } from "@agent-native/core/client/agent-chat";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { BuilderSetupCard } from "@agent-native/toolkit/app/chat/chat/run-recovery";
 import { isLocalRuntimeEngine } from "@agent-native/toolkit/composer";
@@ -75,7 +76,48 @@ interface QuickAskSidebarProps {
   segments?: TranscriptSegment[] | null;
 }
 
-export function QuickAskSidebar({
+export function QuickAskSidebar(props: QuickAskSidebarProps) {
+  if (useHostChat() === "desktop") {
+    return <DesktopQuickAskHandoff {...props} />;
+  }
+  return <QuickAskPanel {...props} />;
+}
+
+function DesktopQuickAskHandoff({
+  meetingId,
+  meetingTitle,
+  segments,
+}: QuickAskSidebarProps) {
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const askParam = params.get("ask")?.trim();
+    if (askParam) {
+      sendToAgentChat({
+        message: askParam,
+        context: JSON.stringify({
+          meetingId,
+          meetingTitle: meetingTitle ?? null,
+          transcript: (segments ?? []).slice(-200),
+        }),
+        submit: true,
+        openSidebar: false,
+        background: false,
+      });
+    }
+    if (!params.has("chat") && !params.has("ask")) return;
+    params.delete("chat");
+    params.delete("ask");
+    const nextQuery = params.toString();
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ""}${window.location.hash}`,
+    );
+  }, [meetingId, meetingTitle, segments]);
+  return null;
+}
+
+function QuickAskPanel({
   meetingId,
   meetingTitle,
   segments,

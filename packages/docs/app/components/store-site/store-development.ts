@@ -25,6 +25,9 @@ const siteNames: Partial<Record<string, string>> = {
   "Visual Studio Code": "VS Code",
   "Brave Browser": "Brave",
   "Zen Browser": "Zen",
+  // One download, so one release history.
+  "ONLYOFFICE Document Editor": "ONLYOFFICE",
+  "ONLYOFFICE Spreadsheet Editor": "ONLYOFFICE",
 };
 
 export function releaseScore({ counted, released, unknown = 0 }: Releases) {
@@ -95,7 +98,20 @@ export function newSince({ releases }: ProductDevelopment) {
   return `New: first released ${monthLabel(month)} ${month.slice(0, 4)}`;
 }
 
-export function releaseSummary({ score, releases }: ProductDevelopment) {
+/** How many of the months behind a grade had a release, such as "1 of 1 month". */
+export function releaseMonths(project: ProductDevelopment | undefined) {
+  if (!project?.releases || project.score === null) return;
+  const { counted, released, unknown = 0 } = project.releases;
+  const known = counted - unknown;
+  return `${released} of ${known} ${known === 1 ? "month" : "months"}`;
+}
+
+const releaseNotes: Partial<Record<string, string>> = {
+  Photoshop:
+    "Adobe calls 27.11 its September release, but it came out on October 5.",
+};
+
+export function releaseSummary({ name, score, releases }: ProductDevelopment) {
   if (score === null || !releases)
     return releases?.unversioned
       ? "no numbered versions or dated notes, so not yet graded"
@@ -109,10 +125,15 @@ export function releaseSummary({ score, releases }: ProductDevelopment) {
     return every
       ? `a public release in all ${known} months we could check, out of the last ${counted}`
       : `public releases in ${released} of the ${known} months we could check, out of the last ${counted}`;
-  if (counted >= 12 || !first)
-    return every
-      ? `a public release in each of the last ${counted} months`
-      : `public releases in ${released} of the last ${counted} months`;
+  if (counted >= 12 || !first) {
+    const note = releaseNotes[name];
+    return (
+      (every
+        ? `a public release in each of the last ${counted} months`
+        : `public releases in ${released} of the last ${counted} months`) +
+      (note ? ". " + note : "")
+    );
+  }
   // The first, partial month never counts, so name the months that do.
   const from = new Date(lastMonth + "-01T00:00:00Z");
   from.setUTCMonth(from.getUTCMonth() - counted + 1);

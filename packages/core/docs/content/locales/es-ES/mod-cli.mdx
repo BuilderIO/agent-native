@@ -1,39 +1,68 @@
 ---
 title: "Mod CLI"
-description: "Usa la línea de comandos para descargar una aplicación de código abierto, aplicar un mod y ejecutar tu propia copia."
+description: "El comando an-mod aplica mods a una copia local de una aplicación. Este ejemplo añade Paste table a Excalidraw y muestra cómo deshacer el cambio."
 ---
 
-# Mod CLI
+# Mod CLI {#mod-cli}
 
-Las [habilidades](/docs/skills/) usan esta CLI por ti. Úsala directamente en scripts o cuando quieras ejecutar cada paso.
+Si usas Claude Code, Codex u otro agente de código, empieza por las [habilidades](/docs/skills/) y sáltate esta página. Las habilidades ejecutan esta herramienta de línea de comandos por ti.
+
+Usa `an-mod` directamente en scripts o para ejecutar cada paso por tu cuenta. No necesitas Agent-Native Desktop ni una cuenta.
 
 ## Configura la CLI {#setup}
 
-Node.js ≥ 22.18 · Git · T3 Code (Node.js 26.14.0, pnpm 12.26.0) · OpenCode (Bun 1.4.4)
+Necesitas Node.js 22.18 o posterior, npm y Git. Comprueba las herramientas y tu identidad de Git en una carpeta vacía.
 
 ```bash
-npx an-mod@latest t3-code simple-sidebar
+node --version
+git --version
+git var GIT_AUTHOR_IDENT
+npx an-mod@latest --help
 ```
 
-Usa `--plan` para revisar los cambios, `--dir <parent>` para elegir la carpeta principal y `--foreground` para esperar a que se cierre la aplicación.
+Si Git no te identifica, [configura tu nombre y correo electrónico](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup). Consulta los [requisitos de Excalidraw](/docs/mod-cli-install/#launch) para tu plataforma.
 
-## Prueba Paste table {#paste-table}
+## Aplica un mod paso a paso {#paste-table}
 
-Excalidraw · Node.js 22.18+ (22.x) · Yarn Classic 1.22.22
-
-Revisa el [código fuente de Excalidraw](https://github.com/excalidraw/excalidraw) antes de ejecutar sus scripts.
+[Paste table](/apps/mods/excalidraw-paste-table/) convierte las celdas copiadas en una tabla editable. Revisa primero el [código fuente de Excalidraw](https://github.com/excalidraw/excalidraw). La instalación descarga las dependencias y al abrir la aplicación se ejecutan sus scripts.
 
 ```bash
-npx an-mod install excalidraw
-npx an-mod find "paste table"
-npx an-mod add excalidraw-paste-table --plan
+npx an-mod@latest install excalidraw
+npx an-mod@latest find "paste table"
+npx an-mod@latest add excalidraw-paste-table --plan
 ```
 
-Comprueba el destino, los archivos y la base en el plan. Cuando coincidan con lo que deseas, aplica el parche y abre el resultado.
+Busca `excalidraw-paste-table` con la marca `(source)`. Antes de aplicarlo, comprueba en el plan el valor de `target` (por defecto, `~/.agent-native/apps/excalidraw`) y los archivos de `steps`.
 
 ```bash
-npx an-mod add excalidraw-paste-table
-npx an-mod open excalidraw
+npx an-mod@latest add excalidraw-paste-table
+npx an-mod@latest status --repo excalidraw
+npx an-mod@latest open excalidraw --foreground
 ```
 
-Copia dos filas de celdas, pégalas en el lienzo y elige **Table**. Edita una celda para comprobar que la tabla funciona. Para deshacer el último cambio, ejecuta `npx an-mod rollback --repo excalidraw`.
+Busca `excalidraw-paste-table` en `mods`. Deja abierto el terminal. Si el navegador no se abre, sigue la URL que aparece junto a **Local** en el terminal.
+
+Copia ambas líneas, pégalas en el lienzo y elige **Table**. Haz doble clic en la celda que contiene **Lee**, pulsa **Enter** y escribe otro nombre.
+
+```text
+Name,Team
+Lee,Blue
+```
+
+Detén la aplicación con **Ctrl+C** y deshaz el último cambio.
+
+```bash
+npx an-mod@latest rollback --repo excalidraw
+npx an-mod@latest status --repo excalidraw
+```
+
+En una copia nueva, `mods` ahora está vacío. Para conservar los cambios posteriores, [quita solo Paste table](/docs/mod-cli-stack/#undo).
+
+## Si algo sale mal {#if-something-goes-wrong}
+
+- `Already installed. Use open excalidraw or specify a different --dir.` Comprueba la ruta con `npx an-mod@latest list --apps`. Para reutilizar la copia, omite la instalación.
+- `Cannot read properties of undefined (reading 'endsWith')` Tu versión de Node.js es demasiado antigua. Instala la 22.18 o una posterior.
+- `Already installed: excalidraw-paste-table` Omite los dos comandos `add` y pasa directamente a `status` y `open`.
+- `Nothing to roll back` Comprueba con `status --repo excalidraw` que sea la copia correcta y revisa los mods instalados.
+
+La [referencia de la CLI](/docs/mod-cli-reference/) explica cómo hacerlo todo con un solo comando y detalla las opciones y los códigos de salida.

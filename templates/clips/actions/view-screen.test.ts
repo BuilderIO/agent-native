@@ -1,5 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+beforeEach(() => {
+  vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
+
 const context = vi.hoisted(() => ({
   navigation: {
     view: "library",
@@ -491,6 +498,14 @@ describe("view-screen recording access", () => {
       expect(screen.commentsUnavailableReason).toBeUndefined();
     },
   );
+
+  it("keeps untimed source words out of a trimmed viewer’s screen context", async () => {
+    recording.editsJson = JSON.stringify({
+      viewerCopyId: "new",
+      trims: [{ startMs: 1000, endMs: 2000, excluded: true }],
+    });
+    expect(await action.run({})).not.toContain("Fake secret spoken words");
+  });
 
   it("propagates transcript query failures instead of reporting an empty transcript", async () => {
     const failure = new Error("Fake transcript query failure");
