@@ -1,0 +1,17 @@
+{
+  "comparedWith": {},
+  "fileTestInProgress": ["zettlr"],
+  "noFileTest": {},
+  "notRanked": [
+    {
+      "id": "open-webui",
+      "category": "data",
+      "why": "Open WebUI’s code is public, but its license restricts rebranding, so we don’t count it as open source."
+    },
+    {
+      "id": "warp",
+      "category": "editors",
+      "why": "Warp is open source too, but we only graded it against its own feature list, so it isn’t ranked."
+    }
+  ]
+}

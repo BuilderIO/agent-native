@@ -284,8 +284,8 @@ it.each(reviews)(
     // oracle-change: Compositor ran two of the four graded tasks, so it has no
     // performance grade and therefore no overall grade.
     expect([overall, values[2]].map((v) => v?.toFixed(1))).toEqual(
-      // oracle-change: User feedback no longer counts toward Overall, so the other weights grow in proportion.
-      photo ? ["78.8", "83.0"] : [undefined, undefined],
+      // oracle-change: Performance no longer counts toward Overall, so the other weights grow in proportion.
+      photo ? ["77.6", "83.0"] : [undefined, undefined],
     );
     // The bars run in the trial’s order, not the review’s.
     const bars = html

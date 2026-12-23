@@ -62,7 +62,7 @@ export const deckcraft: AppGuide = {
   takeaway:
     "**DeckCraft makes sense if you write and give your own talks**, want to stop paying and can rehearse on the computer you’ll use. Stay with PowerPoint if several people edit the same deck, or if you rely on video, macros or complex animations.\n\nDeckCraft is free and open source, under the MIT or Apache 2.0 license, and needs no account. Mods are small changes you add to an open source app. Two help on a deadline: **Flag overflow** finds text that no longer fits its box, and **Estimate pacing** finds slides whose notes take too long to say.",
   feedback:
-    "DeckCraft has no overall grade yet, because its speed hasn’t been measured. Most user reports come from its issue tracker, where people go when something breaks.",
+    "DeckCraft has no overall grade yet, because we haven’t finished its file tests. Most user reports come from its issue tracker, where people go when something breaks.",
   original: "powerpoint",
   studies: {
     "opening-powerpoint-decks": {

@@ -13,25 +13,29 @@ export const benchmarkIndex = {
   path: "/oss-benchmarks/",
   title: "Open Source App Benchmarks", // i18n-ignore: English research pages only.
   /* i18n-ignore: English research pages only. */ description:
-    "Compare open-source alternatives on features, compatibility, performance, development and user feedback. Open any ranking to see the measurements.",
+    "See how open-source alternatives rank on features, compatibility and development, with user feedback beside each score. Open any app to see its checks.",
 };
 export const benchmarkMethodology = {
   path: "/oss-benchmarks/methodology/",
   title: "How we benchmark open-source apps", // i18n-ignore: English research pages only.
   /* i18n-ignore: English research pages only. */ description:
-    "See how we choose tasks, check exported files, measure performance and grade open-source alternatives. Follow the results back to the test files and code.",
+    "See how we choose tasks, check exported files, time apps and grade open-source alternatives. Follow the results back to the test files and code.",
 };
 
+/** What readers should know about our ties to an app we rank. */
+export const connections: Partial<Record<string, string>> = {
+  t3: "Agent-Native Desktop, which we make, is built on T3 Code.",
+};
+
+/** The page an app’s grades in the ranking come from. */
 export function benchmarkHref(
   { slug, id }: { slug: string; id: string },
   guidePath: (path: string) => string = (path) => path,
 ) {
-  if (slug === "photoshop") {
-    const review = reviewFor(id);
-    if (!review) throw new Error("Missing Photoshop review for " + id);
-    return review.path;
-  }
-  return guidePath(alternativesPath + slug + "/") + "#score-" + id;
+  const review = reviewFor(id);
+  return review?.original === slug
+    ? review.path
+    : guidePath(alternativesPath + slug + "/") + "#score-" + id;
 }
 
 export function benchmarkMeta(page: typeof benchmarkIndex): MetaFunction {

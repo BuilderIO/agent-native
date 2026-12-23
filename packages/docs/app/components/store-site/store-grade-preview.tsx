@@ -19,7 +19,13 @@ import { Grade } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
 import { Mark } from "./store-photo-report";
 import type { FeatureGrid } from "./store-photo-report-data";
-import { defaults, gradeColumns, type RankingRows } from "./store-scoring";
+import {
+  defaults,
+  gradeColumns,
+  gradeCoverage,
+  notCountedText,
+  type RankingRows,
+} from "./store-scoring";
 
 // i18n-ignore: English comparison guides.
 const copy = {
@@ -642,23 +648,30 @@ export function gradePanels({
         value === null &&
         (label === "Compatibility" || label === "Performance");
       const target = untested ? "scoring" : href;
+      const apart = notCountedText([label]);
       return {
         label,
         value,
         standard,
         href: "#" + target,
         go: (target === "scoring" ? copy.method : go[label]) ?? "",
-        panel:
-          label === "User feedback" ? (
-            <FeedbackPanel
-              product={product}
-              graded={value !== null}
-              gap={feedback?.gap}
-              reports={reports}
-            />
-          ) : (
-            panels[label]
-          ),
+        panel: (
+          <>
+            {label === "User feedback" ? (
+              <FeedbackPanel
+                product={product}
+                graded={value !== null}
+                gap={feedback?.gap}
+                reports={reports}
+              />
+            ) : (
+              panels[label]
+            )}
+            {value !== null && apart && (
+              <p className={line + " mt-1.5"}>{apart}</p>
+            )}
+          </>
+        ),
       };
     }),
   ];
@@ -670,7 +683,10 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
     development(props.product.name) ?? development(props.product.listed);
   const since = item && newSince(item);
   // The table at the top of the page says what isn't graded yet.
-  const graded = gradePanels(props).filter(({ value }) => value !== null);
+  const { shown } = gradeCoverage(props.products);
+  const graded = gradePanels(props).filter(
+    ({ label, value }) => value !== null && shown[gradeColumns.indexOf(label)],
+  );
   if (!graded.length && !since) return null;
   return (
     <div>

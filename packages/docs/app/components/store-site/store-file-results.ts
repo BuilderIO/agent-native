@@ -1,4 +1,5 @@
 import catalog from "../../../scripts/store-evidence/editors/catalog/results.json";
+import fileGrades from "../../../scripts/store-evidence/file-grades.json";
 import { psdGrade } from "./store-file-fidelity";
 import { defaults, fitScore, type RankingRows } from "./store-scoring";
 
@@ -25,30 +26,41 @@ const results = new Map<
       label: "Exact or close PSD matches", // i18n-ignore: English benchmark edition.
     },
   ],
-  ...(
-    [
-      ["LibreOffice Calc", 9],
-      ["GenOffice Sheets", 9],
-      ["GridCraft", 6],
-      ["Univer Sheets", 0],
-    ] as const
-  ).map(
-    ([app, passed]) =>
-      [
-        app,
-        {
-          passed,
-          total: 20,
-          label: "Workbooks that look right in the app and back in Excel", // i18n-ignore: English benchmark edition.
-        },
-      ] as const,
-  ),
 ]);
 
-export const fileResult = (app: string) => results.get(app);
-export function guideScore(row: RankingRows[number]) {
-  const compatibility = ["photoshop", "vs-code", "excel"].includes(row.slug)
-    ? fileResult(row.app)
+type FileResults = Partial<
+  Record<
+    string,
+    { label: string; total: number; passed: Partial<Record<string, number>> }
+  >
+>;
+/**
+ * How an app did with the files a guide compares. A new result is a new number
+ * in file-grades.json, under the guide it was tested for. The Compatibility
+ * grade, Overall and the ranking follow from it.
+ */
+export function fileGrade(
+  slug: string,
+  app: string,
+  tests: FileResults = fileGrades,
+) {
+  const test = tests[slug];
+  const passed = test?.passed[app];
+  return test && passed !== undefined
+    ? { passed, total: test.total, label: test.label }
     : undefined;
+}
+
+export const fileResult = (app: string) =>
+  results.get(app) ??
+  Object.keys(fileGrades)
+    .map((slug) => fileGrade(slug, app))
+    .find(Boolean);
+export function guideScore(row: RankingRows[number]) {
+  const compatibility =
+    fileGrade(row.slug, row.app) ??
+    (["photoshop", "vs-code"].includes(row.slug)
+      ? results.get(row.app)
+      : undefined);
   return fitScore({ ...row, compatibility }, defaults);
 }

@@ -19,8 +19,10 @@ import {
 import { feedbackMarkdown } from "./store-community-data";
 import { appScreenshots, storeApps } from "./store-content";
 import { hasGuideTimings } from "./store-fieldwork";
+import { guideScore } from "./store-file-results";
 import { listingCopy } from "./store-listing-copy";
 import { modsForApp } from "./store-mods-data";
+import { appValues } from "./store-scoring";
 
 const siteUrl = "https://www.agent-native.com";
 
@@ -707,16 +709,29 @@ it("gives every English comparison a table and sourced questions that start clos
     expect(table.match(/scope="row"/g)).toHaveLength(
       1 + page.items.length + (alternativesGuide(slug)?.outside?.length ?? 0),
     );
-    // oracle-change: Every grade that applies to the page has a column, and a missing one reads “Not yet graded”. Only Compatibility can be left out.
-    const columns = [
-      "Overall",
-      "Features",
-      "Compatibility",
-      "Performance",
-      "User feedback",
-      "Development",
-    ].filter((column) => !table.includes(">" + column + "</th>"));
-    expect(columns.filter((column) => column !== "Compatibility")).toEqual([]);
+    // oracle-change: A column is left out until one of the alternatives has a grade in it. Features and Development always stay.
+    const grades = (page.scores ?? []).map((row) => appValues(guideScore(row)));
+    const graded = [
+      ["Overall", grades.some(({ overall }) => overall !== null)],
+      ["Features", true],
+      ...(["Compatibility", "Performance", "User feedback"] as const).map(
+        (label, i) =>
+          [
+            label,
+            grades.some(({ cells }) => cells[i + 1]?.value != null),
+          ] as const,
+      ),
+      ["Development", true],
+    ] as const;
+    expect(
+      graded.map(([column]) => [
+        column,
+        table.includes(">" + column + "</th>"),
+      ]),
+    ).toEqual(graded);
+    const columns = graded.flatMap(([column, shown]) =>
+      shown ? [] : [column],
+    );
     for (const column of columns)
       expect(html).not.toMatch(new RegExp(" · " + column + " · [A-D] · "));
     // Each Store app's own section can get it, even when the page has only one.

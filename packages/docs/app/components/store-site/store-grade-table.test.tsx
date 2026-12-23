@@ -7,7 +7,8 @@ import { methodologyMarkdown } from "./benchmark-methodology";
 import { comparedFiles, standardFor } from "./guides/formats";
 import { alternatives } from "./store-alternatives-data";
 import { EvenIcon } from "./store-even-icon";
-import { guideScore } from "./store-file-results";
+import { fileGrade, guideScore } from "./store-file-results";
+import { display, letterGrade } from "./store-grade";
 import { gradePanels } from "./store-grade-preview";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
 import { featureReportMarkdown } from "./store-photo-report-data";
@@ -25,6 +26,8 @@ import {
   overallWeights,
   rankApps,
   rankingNote,
+  unrankedNote,
+  waitingFor,
   weightsText,
 } from "./store-scoring";
 
@@ -64,7 +67,10 @@ it("gives an overall grade only to a product graded in every category that count
   expect(guideScore(full).score).not.toBeNull();
   // oracle-change: User feedback no longer counts toward Overall, so an app can have an overall grade without it.
   expect(guideScore({ ...full, feedback: null }).score).not.toBeNull();
-  expect(guideScore({ ...full, performance: null }).score).toBeNull();
+  // oracle-change: Performance no longer counts toward Overall, so an app can have an overall grade without it too.
+  expect(guideScore({ ...full, performance: null }).score).not.toBeNull();
+  for (const missing of [{ features: null }, { slug: "miro" }])
+    expect(guideScore({ ...full, ...missing }).score).toBeNull();
   const view = render(
     <GradeTable
       products={[
@@ -140,10 +146,10 @@ it("says why user feedback has no grade", () => {
             feedbackGap,
             performance: performance || null,
           }),
-          overallWeights(true),
+          overallWeights([]),
         ),
       ),
-      true,
+      [],
     );
   expect(line("few")).toBe(
     "No overall grade yet. PhotoCraft needs more user reports.",
@@ -168,44 +174,99 @@ it("counts a category that doesn’t apply as complete, not as missing", () => {
   expect(guideScore({ ...chat, slug: "miro" }).score).toBeNull();
 });
 
-// oracle-change: A grade nobody has yet keeps its column. Only one that doesn’t apply to the page is left out.
-it("keeps every grade column that applies to the page", () => {
+// oracle-change: An empty column is left out until the first alternative has a grade in it. The original’s own grade isn’t enough.
+it("shows a column once one of the alternatives has a grade in it", () => {
   const headers = (view: ReturnType<typeof render>) =>
-    view.getAllByRole("columnheader").map((cell) => cell.textContent);
-  const products = (feedback: number | null) => [
-    photoshop(feedback),
-    appGrades(
-      app,
-      "PhotoCraft",
-      { ...full, performance: null, feedback: null },
-      undefined,
-      "reports",
-    ),
-  ];
-  const empty = render(<GradeTable products={products(null)} />);
-  expect(headers(empty).slice(1, 7)).toEqual([...gradeColumns]);
-  for (const name of ["PhotoCraft", "Adobe Photoshop"])
-    expect(cells(empty, name)[0]).toBe("Not yet graded");
+    view
+      .getAllByRole("columnheader")
+      .map((cell) => cell.textContent)
+      .slice(1, -2);
+  const original = originalGrades(
+    "Adobe Photoshop",
+    "Photoshop",
+    "",
+    {
+      features: 100,
+      performance: 90,
+      feedback: 60,
+      development: 100,
+      compares: true,
+      standard: "Its own format.",
+    },
+    "reports",
+  );
+  expect(original.overall).not.toBeNull();
+  const table = (change: Partial<typeof full>) =>
+    render(
+      <GradeTable
+        products={[
+          original,
+          appGrades(
+            app,
+            "PhotoCraft",
+            { ...full, ...change },
+            undefined,
+            "reports",
+          ),
+        ]}
+      />,
+    );
+  // On the Miro page nobody has tested PhotoCraft’s files.
+  const empty = table({ slug: "miro", performance: null, feedback: null });
+  expect(headers(empty)).toEqual(["Features", "Development"]);
+  expect(empty.container.textContent).not.toContain("Not yet graded");
   expect(
     empty.getByText(
-      // oracle-change: Some of these tests may never happen, so the note no longer promises a grade.
-      "Performance, user feedback and overall aren’t graded yet.",
+      "Compatibility, performance, user feedback and overall aren’t graded yet.",
     ),
   ).toBeTruthy();
   cleanup();
-  const weak = render(<GradeTable products={products(12)} />);
-  expect(headers(weak)).toContain("User feedback");
-  const column = headers(weak).indexOf("User feedback") - 1;
-  expect(cells(weak, "Adobe Photoshop")[column]).toBe("D12");
-  expect(cells(weak, "PhotoCraft")[column]).toBe("Not yet graded");
+  // Each column comes back with its first grade.
+  expect(headers(table({ performance: null, feedback: null }))).toEqual([
+    "Overall",
+    "Features",
+    "Compatibility",
+    "Development",
+  ]);
+  cleanup();
+  const all = table({});
+  expect(headers(all)).toEqual([...gradeColumns]);
   expect(
-    // oracle-change: Same new wording, for two names.
-    weak.getByText("Performance and overall aren’t graded yet."),
+    all.getByText(
+      "Performance and user feedback don’t count toward the overall grade yet.",
+    ),
   ).toBeTruthy();
+  cleanup();
+  // An app without the grade says so beside one that has it.
+  const mixed = render(
+    <GradeTable
+      products={[
+        original,
+        appGrades(app, "PhotoCraft", full, undefined, "reports"),
+        {
+          ...appGrades(
+            app,
+            "PhotoCraft",
+            { ...full, performance: null },
+            undefined,
+            "reports",
+          ),
+          name: "Another app",
+        },
+      ]}
+    />,
+  );
+  expect(cells(mixed, "Another app").at(3)).toBe("Not yet graded");
+  cleanup();
+  // The alternatives have no files to compare, whatever the original has.
+  expect(headers(table({ slug: "chatgpt" }))).not.toContain("Compatibility");
   cleanup();
   const web = render(
     <GradeTable
-      products={products(12).map((product) => ({
+      products={[
+        photoshop(12),
+        appGrades(app, "PhotoCraft", full, undefined, "reports"),
+      ].map((product) => ({
         ...product,
         cells: product.cells.map((cell, i) =>
           i === 1 ? { ...cell, value: null, applies: false } : cell,
@@ -231,10 +292,10 @@ it("gives the original an A for its own file format, without a number", () => {
     "PSD is Photoshop’s own format, so it’s the standard we compare the others with. We didn’t measure it.",
   );
   // It counts as 100, and the other grades are still needed.
-  const own = originalValues({ ...scores, standard }, overallWeights(true));
+  const own = originalValues({ ...scores, standard }, overallWeights([]));
   expect(own.overall).toBeCloseTo(32 + 20 + 18 + 10 + 6);
   expect(
-    originalValues({ ...scores, standard, performance: null }).overall,
+    originalValues({ ...scores, standard, development: null }).overall,
   ).toBeNull();
   expect(gradesMarkdown(own, Array(6).fill(true))).toContain(
     "- Compatibility · A · Sets the standard. " + standard,
@@ -247,10 +308,15 @@ it("gives the original an A for its own file format, without a number", () => {
     { ...scores, standard },
     "reports",
   );
+  // oracle-change: The column needs a graded alternative, so PhotoCraft joins the table.
+  const products = [
+    product,
+    appGrades(app, "PhotoCraft", full, undefined, "reports"),
+  ];
   const view = render(
     <GradeTable
-      products={[product]}
-      panels={(item) => gradePanels({ product: item, products: [product] })}
+      products={products}
+      panels={(item) => gradePanels({ product: item, products })}
     />,
   );
   const cell = cells(view, "Photoshop").at(
@@ -261,7 +327,7 @@ it("gives the original an A for its own file format, without a number", () => {
   expect(cell).not.toContain("100");
   cleanup();
   // The guides’ table has no other panels, and still gives the reason.
-  const guide = render(<GradeTable products={[product]} />);
+  const guide = render(<GradeTable products={products} />);
   expect(
     cells(guide, "Photoshop").at(gradeColumns.indexOf("Compatibility")),
   ).toContain(standard);
@@ -283,58 +349,159 @@ it("records which files every guide compares", () => {
   );
 });
 
-it("can leave user feedback out of the overall grade with one setting", () => {
-  const on = overallWeights(true);
-  const off = overallWeights(false);
-  // oracle-change: User feedback no longer counts toward Overall, so the other weights grow in proportion.
+it("can leave categories out of the overall grade with one setting", () => {
+  const on = overallWeights([]);
+  const off = overallWeights(["Performance", "User feedback"]);
+  // oracle-change: Performance no longer counts toward Overall either.
   expect(defaults).toEqual(off);
+  expect(on).toEqual([40, 20, 20, 10, 10]);
+  expect(overallWeights(["User feedback"]).at(2)).toBeCloseTo(200 / 9);
   const measured = guideScore(full);
-  const silent = { ...measured, feedback: null };
+  const silent = { ...measured, feedback: null, performance: null };
   expect(fitScore(silent, on).score).toBeNull();
-  // Without feedback the other four keep 40 : 20 : 20 : 10.
-  const [features = 0, files = 0, speed = 0, development = 0] =
-    measured.values.map((value) => value ?? 0);
-  const expected = (features * 4 + files * 2 + speed * 2 + development) / 9;
+  // Without the two, the others keep 40 : 20 : 10.
+  const [features = 0, files = 0, , development = 0] = measured.values.map(
+    (value) => value ?? 0,
+  );
+  const expected = (features * 4 + files * 2 + development) / 7;
   expect(fitScore(silent, off).score).toBeCloseTo(expected);
   expect(fitScore(measured, off).score).toBeCloseTo(expected);
-  // The grade itself still shows, and every other category is still needed.
-  expect(fitScore(measured, off).values.at(4)).toBe(51);
-  expect(fitScore({ ...silent, performance: null }, off).score).toBeNull();
+  // The grades themselves still show, and every other category is still needed.
+  expect(fitScore(measured, off).values.slice(2)).toEqual([
+    83,
+    development,
+    51,
+  ]);
+  expect(fitScore({ ...silent, features: null }, off).score).toBeNull();
 
   const original = {
     features: 100,
-    performance: 80,
+    performance: null,
     feedback: null,
-    development: 100,
+    development: 90,
     compares: false,
   };
   expect(originalValues(original, on).overall).toBeNull();
-  expect(originalValues(original, off).overall).toBeCloseTo(660 / 7);
+  expect(originalValues(original, off).overall).toBeCloseTo(98);
 
-  const gap = appValues(fitScore({ ...silent, performance: null }, off));
-  expect(missingGrades("PhotoCraft", gap, true)).toContain("more user reports");
-  expect(missingGrades("PhotoCraft", gap, false)).toBe(
+  const gap = appValues(fitScore(silent, on));
+  expect(missingGrades("PhotoCraft", gap, [])).toBe(
+    "No overall grade yet. PhotoCraft needs speed tests and more user reports.",
+  );
+  expect(missingGrades("PhotoCraft", gap, ["User feedback"])).toBe(
     "No overall grade yet. PhotoCraft needs speed tests.",
   );
-  expect(rankApps([silent], on).ranked).toEqual([]);
-  expect(rankApps([silent], off).ranked).toHaveLength(1);
-  expect(rankingNote(rankApps([silent], on), true)).not.toContain("apart from");
-  expect(weightsText(true)).toContain("user feedback for 10%");
-  expect(weightsText(false)).toContain("doesn’t count toward the overall one");
+  expect(weightsText([])).toMatch(
+    /^Features count for 40%, file or extension compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app gets an overall grade once it has a grade in every category that applies\./,
+  );
 });
 
-it("shows user feedback beside the overall grade, not as a share of it", () => {
+it("shows performance and user feedback beside the overall grade, not as a share of it", () => {
   const product = appGrades(app, "PhotoCraft", full, undefined, "reports");
   const panels = gradePanels({ product, products: [product] });
-  expect(panels.map(({ label }) => label)).toContain("User feedback");
-  const panel = panels.find(({ label }) => label === "Overall")?.panel;
-  const { container } = render(<>{panel}</>);
-  expect(container.textContent).toContain("Development11% of the grade");
-  expect(container.textContent).not.toContain("User feedback");
-  expect(weightsText()).toContain(
-    "User feedback has its own grade and doesn’t count toward the overall one.",
+  const text = (name: string) => {
+    const panel = panels.find(({ label }) => label === name)?.panel;
+    assert.isDefined(panel);
+    return render(<>{panel}</>).container.textContent;
+  };
+  expect(text("Overall")).toContain("Development14% of the grade");
+  expect(text("Overall")).not.toMatch(/User feedback|Performance/);
+  for (const name of ["Performance", "User feedback"])
+    expect(text(name)).toContain(
+      name + " doesn’t count toward the overall grade yet.",
+    );
+  expect(text("Development")).not.toContain("overall grade");
+  // oracle-change: Performance no longer counts toward Overall either.
+  expect(weightsText()).toMatch(
+    /^Features count for 57%, file or extension compatibility for 29% and development for 14%\. Performance and user feedback don’t count toward the overall grade yet\. We’re still testing speed/,
   );
-  expect(methodologyMarkdown()).not.toMatch(/User feedback · \d+%/);
+  expect(methodologyMarkdown()).not.toMatch(
+    /(User feedback|Performance) · \d+%/,
+  );
+  expect(methodologyMarkdown()).toContain("### Performance · Not counted yet");
+});
+
+it("ranks every app on the grades it has, and our own only when they’re complete", () => {
+  const entry = (
+    name: string,
+    features: number | null,
+    files: number | null,
+    own = false,
+  ) => ({
+    ...full,
+    // Only PhotoCraft’s name has a release history behind it, always 100.
+    id: name,
+    original: name,
+    features,
+    own,
+    compatibility:
+      files === null ? undefined : { passed: files, total: 100, label: "" },
+  });
+  const rows = [
+    entry("complete", 80, 60),
+    entry("tied", 80, 60),
+    entry("unfinished", 90, null),
+    entry("unchecked", null, 100),
+    entry("ours", 100, null, true),
+    entry("ours, complete", 50, 50, true),
+    { ...entry("in test", 95, null), testing: true },
+    { ...entry("tested", 70, 40), testing: true },
+  ];
+  const places = (...weights: Parameters<typeof rankApps>[1][]) =>
+    rankApps(rows, ...weights).ranked.map(({ id, rank }) => [id, rank]);
+  const result = rankApps(rows);
+  expect(places()).toEqual([
+    ["unfinished", 1],
+    ["complete", 2],
+    ["tied", 2],
+    ["tested", 4],
+    ["ours, complete", 5],
+  ]);
+  // A test in progress keeps an app out only until its Compatibility grade is in.
+  expect(result.testing.map(({ id }) => id)).toEqual(["in test"]);
+  // 90 × 40 and 100 × 10, over the 50 those two grades weigh.
+  expect(result.ranked.at(0)).toMatchObject({
+    average: 92,
+    score: null,
+    missing: ["Compatibility"],
+  });
+  expect(result.ranked.at(1)?.score).toBeCloseTo((3200 + 1200 + 1000) / 70);
+  expect(result.ungraded).toHaveLength(1);
+  expect(result.own).toHaveLength(1);
+  expect(rankingNote(result)).toContain("Scores marked “so far” will change");
+  expect(
+    unrankedNote({
+      ...result,
+      ungraded: ["A", "B"],
+      own: ["Agent-Native Clips", "Agent-Native Design"],
+    }),
+  ).toBe(
+    "Not ranked yet: A and B. We haven’t checked enough of their features. We make Agent-Native Clips and Design, so we rank them only once every grade is in.",
+  );
+  // All the weight on a grade it doesn’t have leaves an app nothing to rank on.
+  expect(places([0, 100, undefined, 0, undefined])).toEqual([
+    ["complete", 1],
+    ["tied", 1],
+    ["ours, complete", 3],
+    ["tested", 4],
+    ["unfinished", null],
+  ]);
+  // At the same score, a complete one is listed before one “so far”.
+  const even = rankApps([entry("a", 80, null), entry("b", 80, 84)]);
+  expect(even.ranked.map(({ id, rank }) => [id, rank])).toEqual([
+    ["b", 1],
+    ["a", 1],
+  ]);
+  expect(waitingFor(["Compatibility", "Development"])).toBe(
+    "Compatibility and development aren’t graded yet.",
+  );
+  // It never promises a test that isn’t coming.
+  expect(
+    waitingFor(["Compatibility", "Development"], "We can’t open its files."),
+  ).toBe(
+    "Compatibility isn’t graded. We can’t open its files. Development isn’t graded yet.",
+  );
+  expect(rankingNote(rankApps(rows.slice(0, 2)))).toBeUndefined();
 });
 
 it("says why an app’s features grade can differ between pages", () => {
@@ -349,12 +516,49 @@ it("says why an app’s features grade can differ between pages", () => {
   );
 });
 
-it("gives no overall score without a measured performance score", () => {
+it("judges a letter before rounding, and never shows a number above it", () => {
+  for (const [value, letter, shown] of [
+    [89.99, "B", "89.9"],
+    [89.94, "B", "89.9"],
+    [74.96, "C", "74.9"],
+    [49.95, "D", "49.9"],
+    [90, "A", "90"],
+    [74.99999999999999, "B", "75"],
+    [50.04, "C", "50"],
+    [88.86, "B", "88.9"],
+  ] as const) {
+    expect(letterGrade(value)).toBe(letter);
+    expect(display(value)).toBe(shown);
+  }
+  // 87.5 × 40 + 100 × 10, over 50, however the computer adds it up.
+  const even = fitScore(
+    { ...guideScore(full), features: 87.5, slug: "chatgpt" },
+    defaults,
+  );
+  expect(display(even.score)).toBe("90");
+  expect(letterGrade(even.score ?? 0)).toBe("A");
+});
+
+it("grades files from the results file alone", () => {
+  const typora = { label: "Files", total: 20, passed: { Zettlr: 7 } };
+  expect(fileGrade("typora", "Zettlr", { typora })).toEqual({
+    passed: 7,
+    total: 20,
+    label: "Files",
+  });
+  expect(fileGrade("typora", "MarkText", { typora })).toBeUndefined();
+  // A result only counts on the guide it was tested for.
+  expect(fileGrade("excel", "GridCraft")?.passed).toBe(6);
+  expect(fileGrade("google-sheets", "GridCraft")).toBeUndefined();
+});
+
+// oracle-change: Performance no longer counts, so Features is the measured grade that has to be there.
+it("gives no overall score without a features grade", () => {
   const measured = guideScore(full);
   expect(fitScore(measured, defaults).score).not.toBeNull();
-  expect(fitScore({ ...measured, performance: null }, defaults)).toMatchObject({
+  expect(fitScore({ ...measured, features: null }, defaults)).toMatchObject({
     score: null,
-    parts: [0, 0, 0, 0, 0],
+    missing: ["Features"],
   });
 });
 

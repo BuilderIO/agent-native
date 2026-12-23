@@ -64,7 +64,7 @@ export const superProductivity: AppGuide = {
   takeaway:
     "**Switch to Super Productivity if you bill by the hour, overfill your days or work mostly at one computer.** Stay with Todoist if you add tasks from your phone all day, or share projects with other people.",
   feedback:
-    "Super Productivity has no overall grade yet, because its speed hasn’t been measured.",
+    "Super Productivity has no overall grade yet, because we haven’t finished its file tests.",
   original: "todoist",
   studies: {},
   stories: [

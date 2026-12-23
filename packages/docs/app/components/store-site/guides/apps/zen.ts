@@ -72,7 +72,7 @@ export const zen: AppGuide = {
   takeaway:
     "Switch if you came from Arc, or if you juggle several projects and accounts at a computer. **It’s the most natural home for a tidy mind with too many tabs.**\n\nWait if you stream shows in your browser, or rely on a Chrome extension with no Firefox version.\n\nLook elsewhere if you want one browser on your computer and your phone. Zen syncs with Firefox on a phone, but it doesn’t have an app of its own.",
   feedback:
-    "Zen’s grades cover features, user reports and development. Speed isn’t graded yet, so there’s no overall grade.",
+    "Zen’s grades cover features, user reports and development. Speed isn’t graded yet.",
   original: "arc",
   studies: {},
   method: [

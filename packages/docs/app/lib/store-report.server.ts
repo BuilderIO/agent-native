@@ -1,3 +1,4 @@
+import ranking from "../../scripts/store-evidence/ranking.json";
 import {
   alternativesGuide,
   originalGuide,
@@ -16,10 +17,12 @@ import {
   communitySample,
   benchmarkFeedback,
 } from "../components/store-site/store-community-data";
-import { storeApps } from "../components/store-site/store-content";
+import {
+  firstPartyNames,
+  storeApps,
+} from "../components/store-site/store-content";
 import { development } from "../components/store-site/store-development";
 import { speedRatios } from "../components/store-site/store-fieldwork";
-import { performanceReading } from "../components/store-site/store-performance-reading";
 import { featureReport } from "../components/store-site/store-photo-report-data";
 import {
   comparesFiles,
@@ -167,13 +170,7 @@ const groups = {
     "typora",
     "word",
   ],
-  editors: [
-    "claude-code",
-    "conductor",
-    "cursor",
-    "vs-code",
-    "warp",
-  ],
+  editors: ["claude-code", "conductor", "cursor", "vs-code", "warp"],
   data: [
     "amplitude",
     "arc",
@@ -229,14 +226,6 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         slug: guide.slug,
         original: guide.name,
         performance: ratio ? 100 / ratio : null,
-        reading: ratio
-          ? undefined
-          : performanceReading(
-              row.app,
-              [trial, ...(fieldwork?.additionalTrials ?? [])].find((t) =>
-                t?.runs.some((run) => run.app === row.app),
-              ) ?? trial,
-            ),
         feedback: feedback.score,
         feedbackGap: feedback.gap,
         reports: feedback.total,
@@ -259,8 +248,20 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
 }
 
 /**
- * Every open source app we compare, once. An app on several pages has the
- * grades from its review, or from the first guide that lists it.
+ * Choices about the ranking, by app id. "comparedWith" is the original an app
+ * is ranked against when we compare it with several: the one whose main job is
+ * closest to what the app’s makers say it is, picked by someone who hadn’t seen
+ * any scores.
+ */
+const comparedWith = new Map<string, string>(
+  Object.entries(ranking.comparedWith),
+);
+const noFileTest = new Map<string, string>(Object.entries(ranking.noFileTest));
+
+/**
+ * Every open source app we compare, once. An app on several pages is ranked
+ * against its fixed original. Without one, that’s the original its review is
+ * about, or the first guide that lists it.
  */
 export function benchmarkRows() {
   const reviewed = reviews.flatMap((review) => {
@@ -273,9 +274,19 @@ export function benchmarkRows() {
     ...reviewed,
     ...alternatives.flatMap((guide) => guideScores(guide).rows),
   ])
-    if (!rows.has(row.id)) rows.set(row.id, row);
-  return [...rows.values()].filter(({ id }) => {
-    const listed = storeApps.find((app) => app.id === id);
-    return !listed || listed.source;
+    if (!rows.has(row.id) || comparedWith.get(row.id) === row.slug)
+      rows.set(row.id, row);
+  return [...rows.values()].flatMap((row) => {
+    const listed = storeApps.find((app) => app.id === row.id);
+    if (listed && !listed.source) return [];
+    if (ranking.notRanked.some(({ id }) => id === row.id)) return [];
+    return [
+      {
+        ...row,
+        own: Object.hasOwn(firstPartyNames, row.id),
+        testing: ranking.fileTestInProgress.includes(row.id),
+        noFileTest: noFileTest.get(row.id),
+      },
+    ];
   });
 }

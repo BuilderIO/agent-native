@@ -42,6 +42,7 @@ export type GradedProduct = {
   icon: ReactNode;
   href?: string | undefined;
   overall: number | null;
+  original?: boolean | undefined;
   cells: Cell[];
 };
 
@@ -68,9 +69,13 @@ export function originalGrades(
   };
 }
 
-function linked({ overall, cells }: ProductGrades, anchors: string[]) {
+function linked(
+  { overall, original, cells }: ProductGrades,
+  anchors: string[],
+) {
   return {
     overall,
+    original,
     cells: cells.map((item, i) => ({ ...item, href: anchors[i] ?? "scoring" })),
   };
 }
@@ -133,12 +138,8 @@ export function GradeTable({
   /** Adds a panel to every grade of a product. */
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
 }) {
-  const coverage = gradeCoverage(products);
-  const shown = gradeColumns.map(
-    (_, i) =>
-      i === 0 || products.some(({ cells }) => cells[i - 1]?.applies !== false),
-  );
-  const note = ownNote ?? coverage.note;
+  const { shown, note: coverage } = gradeCoverage(products);
+  const note = ownNote ?? coverage;
   const labels = copy.columns.filter((_, i) => shown[i] ?? true);
   return (
     <div>
@@ -273,7 +274,7 @@ function Row({
               <GradeLink name={name} {...panel} side="bottom" className={cell}>
                 {grade}
               </GradeLink>
-            ) : value == null && i ? (
+            ) : value == null ? (
               <span className={"flex h-14 items-center px-3 " + plain}>
                 {text}
               </span>

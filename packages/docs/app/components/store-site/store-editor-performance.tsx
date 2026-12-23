@@ -13,7 +13,7 @@ import {
 } from "./store-fieldwork";
 import { Grade } from "./store-grade";
 import { Highlights } from "./store-highlights";
-import { notGraded } from "./store-scoring";
+import { notCountedText, notGraded } from "./store-scoring";
 
 // i18n-ignore: Only English reviews and the en-US Photoshop report render this chart.
 const copy = {
@@ -59,7 +59,7 @@ export function EditorPerformance({
     >
       <h2 className="m-0 text-2xl font-medium tracking-tight">{copy.title}</h2>
       <p className="mt-3 mb-4 max-w-[74ch] leading-relaxed text-[var(--b-text-secondary)]">
-        <Highlights text={summary} />
+        <Highlights text={summary} /> {notCountedText(["Performance"])}
       </p>
       <div className="mt-3 mb-5 flex flex-wrap justify-between gap-2 text-sm text-[var(--b-text-secondary)]">
         <span>{text.scope}</span>

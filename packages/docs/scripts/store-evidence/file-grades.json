@@ -1,0 +1,12 @@
+{
+  "excel": {
+    "label": "Workbooks that look right in the app and back in Excel",
+    "total": 20,
+    "passed": {
+      "LibreOffice Calc": 9,
+      "GenOffice Sheets": 9,
+      "GridCraft": 6,
+      "Univer Sheets": 0
+    }
+  }
+}
