@@ -99,7 +99,7 @@ export const qcad: AppGuide = {
       kind: "images",
       id: "repeated-holes",
       heading: "Can I lay out a circle of bolt holes?",
-      body: "Yes. In Rotate, we chose Multiple Copies and spaced seven copies 45 degrees apart. Editing the shared block then changed all eight positions. **The hole shape can follow a single edit.** We didn’t establish whether you can change the spacing of the whole pattern afterward.",
+      body: "Yes. In Rotate, we chose Multiple Copies and spaced seven copies 45 degrees apart. Editing the shared block then changed all eight positions. **The hole shape can follow a single edit.** The copies are separate objects, so you can’t change the spacing of the whole circle afterward.",
       images: [
         {
           label: "QCAD, repeated holes",
@@ -188,7 +188,7 @@ export const qcad: AppGuide = {
     "dwg-files":
       "Both R14 DWGs failed to open twice each. QCAD lists DWG as a Professional feature.",
     hatches:
-      "We filled rings and kept the holes clear. We didn’t test automatic fill of complex boundaries. QCAD reserves that for Professional.",
+      "We filled rings and kept the holes clear by selecting both circles. QCAD reserves automatic fill of complex boundaries for Professional.",
     "formatted-notes":
       "We changed a title’s typeface and height. Bold, italic and line spacing are there too, but the text editor has no controls for tabs, indents or columns.",
     "linked-tables":
@@ -200,7 +200,7 @@ export const qcad: AppGuide = {
     "reusable-blocks":
       "Editing one block updated eight copies. QCAD reserves block attributes for Professional.",
     "object-snaps":
-      "We snapped to intersections in 2D. QCAD Community is a 2D drafting tool.",
+      "We snapped to intersections in 2D. QCAD Community also lists endpoint, midpoint and center snaps.",
     "sheet-set-manager":
       "QCAD Community has no tool for organizing sheets across several drawings.",
     "trace-overlays":
@@ -221,9 +221,9 @@ export const qcad: AppGuide = {
     "dxf-files":
       "Our free build opened some newer DXFs, including DXF 2018. Save As offered only DXF 2000 (R15).",
     "grid-and-circle-copies":
-      "We made circular copies. QCAD Community can also repeat a block in rows and columns. We didn’t confirm changing a circular pattern’s spacing afterward.",
+      "We made circular copies, but they’re separate objects, so you can’t change the spacing of the whole circle afterward. You can change the rows, columns and spacing of a block repeated in a grid.",
     "drawing-comparison":
-      "QCAD Community can merge two drawings, but it has no tool to highlight what changed between them.",
+      "QCAD Community has a command-line tool that merges drawings, but nothing that highlights what changed between them.",
   },
   reports: [
     {

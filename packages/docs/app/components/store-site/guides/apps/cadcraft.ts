@@ -180,7 +180,7 @@ export const cadcraft: AppGuide = {
   takeaway:
     "**Try CADCraft for personal 2D plans you share as PDFs.** Ask for a DXF if you use the Store edition, and save often. If a colleague needs an editable copy, agree on the format and have them check a sample first.\n\n**Keep AutoCAD for client DWGs, 3D modeling or multi-drawing sheet sets.** Keep it too if a routine you depend on needs Visual LISP.",
   feedback:
-    "We opened a DWG in CADCraft 0.22.1 on desktop and used its command-line tool to make a DXF and a sheet layout. In the browser edition we used a cropped copy of that DXF to check hatches, sheet layouts, plot styles, 3D tools and saving and reopening DXF. In the browser we also numbered rooms with AutoLISP and tried a Visual LISP call that failed. Other feature rows and the limits on saving DWG come from documentation and public source code. We used Autodesk’s documentation for AutoCAD. Each feature counts equally, with half credit for partial support. AutoCAD sets the DWG standard by definition. We didn’t measure return compatibility or speed, so CADCraft has no compatibility grade and neither app has a speed grade. Development measures the share of full months with a public release since launch, up to twelve months. Bug reports don’t count toward user feedback.",
+    "We opened a DWG in CADCraft 0.22.1 on desktop and used its command-line tool to make a DXF and a sheet layout. The feature marks combine the desktop app and the browser edition. In the browser edition we used a cropped copy of that DXF, which CADCraft had converted itself, to check hatches, sheet layouts, plot styles, 3D tools and saving and reopening DXF. In the browser we also numbered rooms with AutoLISP and tried a Visual LISP call that failed. Other feature rows and the limits on saving DWG come from documentation and public source code. We used Autodesk’s documentation for AutoCAD. Each feature counts equally, with half credit for partial support. AutoCAD sets the DWG standard by definition. We didn’t measure return compatibility or speed, so CADCraft has no compatibility grade and neither app has a speed grade. Development measures the share of full months with a public release since launch, up to twelve months. Bug reports don’t count toward user feedback.",
   original: "autocad",
   studies: {},
   notes: {
@@ -189,9 +189,9 @@ export const cadcraft: AppGuide = {
     hatches:
       "In CADCraft’s browser edition we filled a room and left two openings clear. Its makers list fewer patterns than AutoCAD and no preview in the hatch dialog.",
     "reusable-blocks":
-      "AutoCAD can create dynamic blocks. CADCraft lets you adjust an existing one, such as a door that flips direction, but can’t create one.",
+      "Edit a block in CADCraft and its copies update. You can adjust an existing dynamic block, such as a door that flips direction, but you can’t create one.",
     "object-snaps":
-      "CADCraft’s documentation lists common snaps such as endpoint, midpoint, center and intersection. It has no 3D snaps.",
+      "CADCraft’s documentation lists endpoint, midpoint, center and intersection snaps. It has no 3D snaps.",
     "3d-modeling":
       "CADCraft’s browser edition showed disabled solid tools and didn’t recognize BOX. Its documentation rules out 3D modeling.",
     "layer-controls":
@@ -201,9 +201,9 @@ export const cadcraft: AppGuide = {
     "sheet-layouts":
       "AutoCAD and CADCraft support scaled views. We put the plan on a sheet in CADCraft’s browser edition and made a separate layout with its command-line tool.",
     "linked-drawings":
-      "AutoCAD and CADCraft can attach, reload and unload a drawing. CADCraft’s notes say the unloaded state lasts only until you close the drawing.",
+      "CADCraft’s desktop app can attach, reload and unload a drawing. It forgets which ones you unloaded when you close the drawing. The browser edition can’t load linked drawings.",
     "dxf-files":
-      "CADCraft’s browser edition reopened our saved DXF with its dimensions and hatch intact. Its documentation lists DXF 2000 through 2018 for saving.",
+      "CADCraft’s browser edition reopened our saved DXF with its dimensions and hatch intact. Its documentation says a note with several arrows can lose some of its editing points. It can save DXF 2000 through 2018, but not the old R12 version.",
     "grid-and-circle-copies":
       "AutoCAD and CADCraft let you change the number and spacing of copies in a grid or circle.",
   },

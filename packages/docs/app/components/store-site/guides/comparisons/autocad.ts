@@ -66,7 +66,7 @@ export const autocad: GuideData = {
         id: "dwg-files",
         name: "DWG files",
         values: ["verified", "partial", "missing", "missing"],
-        note: "CADCraft’s desktop app opened a DWG, but its makers warn that saving can drop objects. Its browser edition needs DXF. LibreCAD on Linux gave import errors. All five DWG files we tried failed to open. QCAD Community on Linux found no DWG importer for either file we tried.",
+        note: "CADCraft’s desktop app opened a DWG, but its makers warn that saving can drop objects. Its browser edition needs DXF. LibreCAD has a basic DWG importer, but all five files we tried on Linux failed to open. QCAD Community on Linux found no DWG importer for either file we tried.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-5692ECA7-091D-446B-B946-BC8FF893E296.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/file-format-parity.md",
@@ -78,12 +78,12 @@ export const autocad: GuideData = {
       {
         id: "hatches",
         name: "Hatches",
-        values: ["verified", "partial", "partial", "partial"],
-        note: "CADCraft’s browser edition left two openings clear. Its hatch dialog lacks a preview. In LibreCAD and QCAD Community on Linux, selecting both circles kept the hole clear after saving. We didn’t test automatic fills of complex areas in LibreCAD. QCAD reserves those for Professional.",
+        values: ["verified", "verified", "verified", "verified"],
+        note: "All three free apps filled an area and kept its openings clear. We used CADCraft’s browser edition, and LibreCAD and QCAD Community on Linux. CADCraft’s hatch dialog lacks a preview. In the two Linux apps we selected the outlines ourselves. We didn’t test automatic fills of complex areas in LibreCAD, and QCAD reserves those for Professional.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-27C104F2-B687-4025-B50B-A58E37329832.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
-          "",
+          "https://github.com/LibreCAD/LibreCAD/blob/29179cdc09fbec439a1cb0931d92e67f4c0f6622/librecad/src/lib/engine/rs_hatch.cpp#L193-L235",
           "https://qcad.org/en/features/",
         ],
         tested: [1, 2, 3],
@@ -141,11 +141,11 @@ export const autocad: GuideData = {
       {
         id: "reusable-blocks",
         name: "Reusable blocks",
-        values: ["verified", "partial", "partial", "partial"],
-        note: "AutoCAD can create dynamic blocks. CADCraft can adjust existing ones but can’t create them. In LibreCAD and QCAD Community on Linux, editing one block updated all its copies. LibreCAD can’t create dynamic blocks. QCAD reserves block attributes for Professional.",
+        values: ["verified", "verified", "verified", "verified"],
+        note: "Edit a block in any of these apps and its copies update. We checked that in LibreCAD and QCAD Community on Linux. Only AutoCAD can create dynamic blocks, though CADCraft can adjust existing ones. QCAD reserves block attributes for Professional.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-7410E7FB-3E0D-4411-B8F6-DBD59C71E87D.htm",
-          "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/ui-parity.md",
+          "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md#L29",
           "https://docs.librecad.org/en/latest/guides/blocks.html",
           "https://qcad.org/en/features/",
         ],
@@ -154,8 +154,8 @@ export const autocad: GuideData = {
       {
         id: "object-snaps",
         name: "Object snaps",
-        values: ["verified", "partial", "partial", "partial"],
-        note: "CADCraft’s documentation lists common snaps such as endpoint, midpoint, center and intersection. It has no 3D snaps. On Linux we snapped to endpoints in LibreCAD and intersections in QCAD Community. Both apps are for 2D drawings.",
+        values: ["verified", "verified", "verified", "verified"],
+        note: "All four apps list snaps for endpoints, midpoints, centers and intersections. On Linux we snapped to endpoints in LibreCAD and intersections in QCAD Community. AutoCAD also has 3D snaps, which the three free apps lack.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-OnBoarding/files/ACD_FOUNDATIONS_MAIN6.html",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/ui-parity.md#object-snaps--45",
@@ -267,7 +267,7 @@ export const autocad: GuideData = {
         id: "linked-drawings",
         name: "Linked drawings",
         values: ["verified", "verified", "missing", "missing"],
-        note: "AutoCAD and CADCraft can attach, reload and unload a drawing. CADCraft’s notes say the unloaded state lasts only until you close the drawing. QCAD reserves external references for Professional. LibreCAD copies an imported drawing into the file as a block, with no link back to the original.",
+        note: "AutoCAD and CADCraft’s desktop app can attach, reload and unload a drawing. CADCraft’s browser edition can’t load linked drawings, and its desktop app forgets which ones you unloaded when you close the drawing. QCAD reserves external references for Professional. LibreCAD copies an imported drawing into the file as a block, with no link back to the original.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-70599862-DF52-4291-B64B-8A4C45599F39.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
@@ -278,11 +278,11 @@ export const autocad: GuideData = {
       {
         id: "dxf-files",
         name: "DXF files",
-        values: ["verified", "verified", "partial", "partial"],
-        note: "CADCraft’s browser edition reopened the saved DXF with dimensions and hatching intact. On Linux, LibreCAD saved a DXF 2007 copy. QCAD Community opened some DXF 2018 drawings but offered only DXF 2000 (R15) for saving. Both Linux apps lost content on paper sheets.",
+        values: ["verified", "partial", "partial", "partial"],
+        note: "CADCraft’s browser edition reopened the saved DXF with dimensions and hatching intact. Its documentation says a note with several arrows can lose some of its editing points, and that it can’t save the old R12 version. On Linux, LibreCAD saved a DXF 2007 copy. QCAD Community opened some DXF 2018 drawings but offered only DXF 2000 (R15) for saving. Both Linux apps lost content on paper sheets.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-5692ECA7-091D-446B-B946-BC8FF893E296.htm",
-          "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/file-format-parity.md",
+          "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md#L76-L77",
           "https://dokuwiki.librecad.org/doku.php/usage:faq",
           "https://qcad.org/en/features/",
         ],
@@ -292,12 +292,12 @@ export const autocad: GuideData = {
         id: "grid-and-circle-copies",
         name: "Copies in a grid or circle",
         values: ["verified", "verified", "partial", "partial"],
-        note: "AutoCAD and CADCraft let you change the count and spacing of copies. On Linux, LibreCAD and QCAD Community made circular patterns. Both can also repeat a block in rows and columns. We didn’t confirm changing the spacing of a circular pattern afterward.",
+        note: "AutoCAD and CADCraft let you change the count and spacing of copies in a grid or circle. LibreCAD and QCAD Community let you do that for a block repeated in rows and columns. On Linux both made circular patterns too, but those copies are separate objects, so you can’t change the spacing of the whole circle afterward.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-07CB282A-2C71-46FE-937F-BC3DFB2C068B.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
-          "https://docs.librecad.org/en/latest/guides/blocks.html",
-          "https://qcad.org/en/features/",
+          "https://github.com/LibreCAD/LibreCAD/blob/29179cdc09fbec439a1cb0931d92e67f4c0f6622/librecad/src/ui/forms/qg_dlginsert.cpp#L90-L109",
+          "https://github.com/qcad/qcad/blob/14047b788a2fe33ff0ff034d23e7624ae5e3efc4/src/core/RBlockReferenceEntity.cpp#L202-L211",
         ],
         tested: [2, 3],
       },
@@ -305,7 +305,7 @@ export const autocad: GuideData = {
         id: "drawing-comparison",
         name: "Comparing two drawings",
         values: ["verified", "verified", "missing", "missing"],
-        note: "AutoCAD and CADCraft highlight changes. CADCraft compares the current tab, so check each layout separately. LibreCAD and QCAD Community have no tool for this.",
+        note: "AutoCAD and CADCraft highlight changes. AutoCAD compares only model space. CADCraft compares the current tab, so check each layout separately. LibreCAD and QCAD Community have no tool for this.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-2D69E78D-5C82-464F-B864-CD29D5720EB9.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
@@ -348,9 +348,9 @@ export const autocad: GuideData = {
     ],
   ],
   gridIntro:
-    "**Check the file formats first, then the tools you use to finish a sheet.** CADCraft documents 2D snaps but lacks 3D snaps. QCAD lists linked drawings and sheet viewports as paid features. These rows measure every app against AutoCAD’s professional tools. For simple 2D plans, look first at layers, blocks, snaps and DXF.",
+    "**Check the file formats first, then the tools you use to finish a sheet.** CADCraft’s marks combine its desktop app and browser edition. The Store has the browser edition, which can’t open DWG or load linked drawings. QCAD lists linked drawings and sheet viewports as paid features. These rows measure every app against AutoCAD’s professional tools. For simple 2D plans, look first at layers, blocks, snaps and DXF.",
   takeaway:
     "**Keep AutoCAD** if clients expect editable DWGs, you model in 3D or you manage sheets across drawings.\n\n**Try CADCraft** for personal 2D plans and PDFs. In its browser edition we plotted a sheet in black and ran a room-numbering routine. Save often and keep a backup.\n\n**Try LibreCAD** for single-sheet DXF work, especially if you reuse symbols or need a scaled PDF. Keep a copy of the original layouts.\n\n**Try QCAD Community** for keyboard drafting if your team accepts DXF 2000. Keep the original if you receive newer drawings, and check the sheets after saving.",
   method:
-    "We used Autodesk’s documentation for AutoCAD. In CADCraft 0.22.1 we opened the church DWG on desktop, then used the command-line tool to lay out a sheet and convert the DWG to DXF. In the browser edition we checked a cropped DXF, hatches, sheet layouts, plot styles and 3D tools. We saved a DXF and reopened it in the browser. We also ran a room-numbering script there and tried a Visual LISP call that failed. We didn’t test saving a DWG.\n\nWe tested LibreCAD 2.2.1.6 and QCAD Community 27.1.0.0 in their windows on Linux. We built the free QCAD edition from source with small code changes for Linux and Qt compatibility. The church screenshot shows a separate QCAD 3.33.1 Professional trial.\n\nWe tried each DWG twice. LibreCAD failed on five files, including two R14 drawings. QCAD Community failed on both R14 files we tried. We used different file sets and edits, so the results can’t rank the apps. We checked saved DXFs in each app and used scripts to inspect sheet contents. We also tried snaps, layers, blocks, hatches and circular copies in both apps. Other feature details come from the makers’ documentation and public source code.\n\nEach feature counts equally, with half credit for partial support. For LibreCAD and QCAD Community, we marked a feature missing when we couldn’t find it in the maker’s documentation or the public source code for the version we tested. Tools found only in QCAD Professional don’t count for Community. AutoCAD sets the DWG standard by definition. We didn’t measure return compatibility or speed. Development measures the share of full months with a public release since launch, up to twelve months. Bug reports don’t count toward user feedback. Last updated December 2026.",
+    "We used Autodesk’s documentation for AutoCAD. In CADCraft 0.22.1 we opened the church DWG on desktop, then used the command-line tool to lay out a sheet and convert the DWG to DXF. CADCraft’s marks combine its desktop app and browser edition, and the notes say which one we used where it matters. In the browser edition we checked a cropped DXF that CADCraft had converted itself, hatches, sheet layouts, plot styles and 3D tools. We saved a DXF and reopened it in the browser. We also ran a room-numbering script there and tried a Visual LISP call that failed. We didn’t test saving a DWG.\n\nWe tested LibreCAD 2.2.1.6 and QCAD Community 27.1.0.0 in their windows on Linux. We built the free QCAD edition from source with small code changes for Linux and Qt compatibility. The church screenshot shows a separate QCAD 3.33.1 Professional trial.\n\nIn the two Linux apps, we tried each DWG twice. LibreCAD failed on five files, including two R14 drawings. QCAD Community failed on both R14 files we tried. We used different file sets and edits, so the results can’t rank the apps. We checked saved DXFs in each app and used scripts to inspect sheet contents. We also tried snaps, layers, blocks, hatches and circular copies in both apps. Other feature details come from the makers’ documentation and public source code.\n\nEach feature counts equally, with half credit for partial support. For LibreCAD and QCAD Community, we marked a feature missing when we couldn’t find it in the maker’s documentation or the public source code for the version we tested. Tools found only in QCAD Professional don’t count for Community. AutoCAD sets the DWG standard by definition. We didn’t measure return compatibility or speed. Development measures the share of full months with a public release since launch, up to twelve months. Bug reports don’t count toward user feedback. Last updated December 2026.",
 };

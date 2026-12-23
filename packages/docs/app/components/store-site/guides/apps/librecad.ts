@@ -193,9 +193,9 @@ export const librecad: AppGuide = {
   ],
   notes: {
     "dwg-files":
-      "All five DWG files we tried failed to open. We tried each twice. Four fell within the range listed for LibreCAD’s reader.",
+      "LibreCAD has a basic DWG importer, but all five files we tried failed to open. We tried each twice. Four fell within the range listed for LibreCAD’s reader.",
     hatches:
-      "We filled rings and kept the holes clear. We didn’t test automatic fill of complex boundaries.",
+      "We filled rings and kept the holes clear by selecting both circles. We didn’t test automatic fill of complex boundaries.",
     "formatted-notes":
       "We added multiline notes. You can change fonts and line spacing, but the editor has no controls for tabs, indents or columns.",
     "linked-tables":
@@ -207,7 +207,7 @@ export const librecad: AppGuide = {
     "reusable-blocks":
       "Editing one block updated three copies. LibreCAD can’t create dynamic blocks.",
     "object-snaps":
-      "We snapped to endpoints in 2D. LibreCAD’s manual flags a limit on intersections with polylines.",
+      "We snapped to endpoints in 2D. LibreCAD also lists midpoint, center and intersection snaps. Its manual flags a limit on intersections with polylines.",
     "sheet-set-manager":
       "LibreCAD has no tool for organizing sheets across several drawings.",
     "trace-overlays":
@@ -228,7 +228,7 @@ export const librecad: AppGuide = {
     "dxf-files":
       "LibreCAD saved our edits as DXF 2007. Its FAQ lists limits on DXF versions.",
     "grid-and-circle-copies":
-      "We made circular copies. LibreCAD can also repeat a block in rows and columns. We didn’t confirm changing a circular pattern’s spacing afterward.",
+      "We made circular copies, but they’re separate objects, so you can’t change the spacing of the whole circle afterward. You can change the rows, columns and spacing of a block repeated in a grid.",
     "drawing-comparison":
       "LibreCAD has no tool to highlight changes between two drawings.",
   },
