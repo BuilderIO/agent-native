@@ -45,7 +45,7 @@ export const appflowy: AppGuide = {
     bad: [
       "**Dates and pictures can go wrong when you move.** Every date we brought in landed a day early, on a Mac set to US Pacific time. Pictures kept in a folder beside the page, the way Notion exports them, never appeared. Move one small table first and check it against Notion.",
       "**A team pays more than on Notion Plus.** Adding people to AppFlowy’s cloud takes Pro, at $12 a person each month when you pay for a year. Notion Plus is $10. The timeline needs Pro too, and forms need at least a free cloud account.",
-      "**You need a second copy of important work.** In 2024, one person called syncing notes between devices “very unreliable”. Export any page you couldn’t replace.",
+      "**You need a second copy of important work.** In June 2026, one Linux user said AppFlowy “completely broke” after an update, and reinstalling didn’t help. Export any page you couldn’t replace.",
     ],
   },
   headline: "How does AppFlowy feel next to Notion?",
