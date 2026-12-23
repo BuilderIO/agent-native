@@ -9515,10 +9515,9 @@ describe("AgentKitAssistantChat host behavior", () => {
     };
     const OWN_CARD = {};
     const HOST_CARD = { setupCardOwner: "host", showMissingApiKeySetup: false };
-    // The refused prompt keeps its own card in the transcript, to resend it.
     const composerSetupCards = () =>
       chatMocks.setupCardPropsHistory.filter(
-        (card: { attached?: boolean }) => card.attached,
+        (card) => (card as { attached?: boolean }).attached,
       );
 
     async function sendAwaitingAnswer(overrides: object) {
