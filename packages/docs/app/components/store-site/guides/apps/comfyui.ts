@@ -16,14 +16,14 @@ export const comfyui: AppGuide = {
     src: "/store-preview/apps/comfyui.webp",
     width: 1200,
     height: 952,
-    alt: "A ComfyUI canvas with connected steps on the right and the finished picture, a purple bottle, on the left",
+    alt: "A list of finished pictures in ComfyUI beside the connected steps that made one, a purple bottle",
   },
   slides: [
     {
       src: "/store-preview/apps/comfyui.webp",
-      alt: "A ComfyUI canvas with connected steps on the right and the finished picture, a purple bottle, on the left",
+      alt: "A list of finished pictures in ComfyUI beside the connected steps that made one, a purple bottle",
       caption:
-        "Follow the lines in ComfyUI from the model and the words to the finished picture on the right.",
+        "Follow the lines in ComfyUI from the model and the words to the finished picture.",
       width: 1200,
       height: 952,
       credit: {
