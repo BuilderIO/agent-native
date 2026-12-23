@@ -190,7 +190,7 @@ export type AppGuide = {
   /** The original this review leads with. */
   original: string;
   /** This app's answers to the guide's feature rows, keyed by row id, when the guide leaves the app out. */
-  features?: Record<string, ReviewFeature>;
+  features?: Partial<Record<string, ReviewFeature>>;
   /** The whole feature table, when the review is out before its guide. The review then uses only its own `reports`, and no timings. */
   table?: FeatureGrid;
   /** Set for an app that isn't in the Store, unless its guide already lists it under `outside`. */

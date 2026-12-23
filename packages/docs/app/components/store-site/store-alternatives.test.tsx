@@ -620,20 +620,19 @@ it.each(["capcut", "google-photos"])(
       (entry) => entry.path === path,
     )?.markdown;
     assert.isDefined(markdown);
-    if (slug === "google-photos") {
-      // oracle-change: This guide brings its own recommendation and sources.
-      const guide = guideData(slug);
-      assert.isDefined(guide?.takeaway);
-      expect(markdown).toContain(guide.takeaway);
-      const url = "https://docs.immich.app/features/command-line-interface";
-      expect(html).toContain(url);
-      expect(markdown).toContain(url);
-    } else {
-      assert.isDefined(perspective?.source);
-      expect(markdown).toContain(perspective.text);
-      expect(decodeHtml(html)).toContain(perspective.source.url);
-      expect(markdown).toContain(perspective.source.url);
-    }
+    // oracle-change: The Google Photos guide brings its own recommendation and sources.
+    const [advice, source] =
+      slug === "google-photos"
+        ? [
+            guideData(slug)?.takeaway,
+            "https://docs.immich.app/features/command-line-interface",
+          ]
+        : [perspective?.text, perspective?.source?.url];
+    assert.isDefined(advice);
+    assert.isDefined(source);
+    expect(markdown).toContain(advice);
+    expect(decodeHtml(html)).toContain(source);
+    expect(markdown).toContain(source);
 
     expect(page.description).not.toContain("x64");
     expect(html).not.toContain("**");
@@ -645,7 +644,10 @@ it.each(["capcut", "google-photos"])(
       slug === "capcut"
         ? "/store-preview/mods/filmcraft-zoom-clicks.webp"
         : // oracle-change: The opening picture now shows the same screen as Immich's own section.
-          alternativesGuide(slug)?.apps.immich.slides?.[0].src;
+          new Map(Object.entries(alternativesGuide(slug)?.apps ?? {}))
+            .get("immich")
+            ?.slides?.at(0)?.src;
+    assert.isDefined(heroSrc);
     const hero = html.indexOf('src="' + heroSrc);
     expect(firstAction).toBeLessThan(hero);
     expect(hero).toBeLessThan(table);
